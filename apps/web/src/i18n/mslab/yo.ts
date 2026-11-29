@@ -59,4 +59,6 @@ export const mslabYo = {
   "missingData.download": "Gbà sílẹ̀",
   "missingData.downloadOf": "Gba {name} sílẹ̀",
   "missingData.later": "Kì í ṣe báyìí",
+  "missingData.tooLarge":
+    "Fáìlì náà tóbi ju {max} tí MobSimLab yìí ń ṣí lọ, nítorí náà a ṣí i láìsí: {list}.",
 } satisfies MslabMessages;

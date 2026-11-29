@@ -59,4 +59,6 @@ export const mslabId = {
   "missingData.download": "Unduh",
   "missingData.downloadOf": "Unduh {name}",
   "missingData.later": "Nanti saja",
+  "missingData.tooLarge":
+    "Berkas lebih besar dari {max} yang dibuka MobSimLab ini, jadi dibuka tanpa: {list}.",
 } satisfies MslabMessages;

@@ -15,7 +15,8 @@ import {
   withSaved,
 } from "./savedFiles";
 
-const NAMES: Record<SavedDataId, MessageKey> = {
+/** The name of each kind of data, as Saved project files lists it. */
+export const SAVED_DATA_NAMES: Record<SavedDataId, MessageKey> = {
   design: "savedFiles.design",
   vehicles: "savedFiles.vehicles",
   processed: "savedFiles.processed",
@@ -130,7 +131,7 @@ export function SavedFilesSection({
           const always = ALWAYS_SAVED.has(id);
           const on = savedIn(preferences, id);
           const target = updateTarget(id);
-          const name = t(NAMES[id]);
+          const name = t(SAVED_DATA_NAMES[id]);
           const size =
             id === "viewerMap"
               ? t("savedFiles.whenSaving")
