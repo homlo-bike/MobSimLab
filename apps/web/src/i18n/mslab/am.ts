@@ -57,4 +57,5 @@ export const mslabAm = {
   "missingData.download": "አውርድ",
   "missingData.downloadOf": "{name} አውርድ",
   "missingData.later": "አሁን አይደለም",
+  "missingData.tooLarge": "ፋይሉ ይህ MobSimLab ከሚከፍተው {max} ይበልጣል፣ ስለዚህ ያለ እነዚህ ተከፍቷል፦ {list}።",
 } satisfies MslabMessages;

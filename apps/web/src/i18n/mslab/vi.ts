@@ -59,4 +59,5 @@ export const mslabVi = {
   "missingData.download": "Tải xuống",
   "missingData.downloadOf": "Tải xuống {name}",
   "missingData.later": "Để sau",
+  "missingData.tooLarge": "Tệp lớn hơn {max} mà MobSimLab này mở được, nên đã mở mà không có: {list}.",
 } satisfies MslabMessages;

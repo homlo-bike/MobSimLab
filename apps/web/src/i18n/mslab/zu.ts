@@ -60,4 +60,6 @@ export const mslabZu = {
   "missingData.download": "Landa",
   "missingData.downloadOf": "Landa {name}",
   "missingData.later": "Hhayi manje",
+  "missingData.tooLarge":
+    "Ifayela likhulu kune-{max} elivulwa yile MobSimLab, ngakho livulwe ngaphandle kwalokhu: {list}.",
 } satisfies MslabMessages;

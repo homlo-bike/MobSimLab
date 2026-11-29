@@ -59,4 +59,6 @@ export const mslabFa = {
   "missingData.download": "بارگیری",
   "missingData.downloadOf": "بارگیری {name}",
   "missingData.later": "حالا نه",
+  "missingData.tooLarge":
+    "فایل از {max} که این MobSimLab باز می‌کند بزرگ‌تر است، بنابراین بدون این موارد باز شد: {list}.",
 } satisfies MslabMessages;

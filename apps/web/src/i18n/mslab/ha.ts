@@ -59,4 +59,6 @@ export const mslabHa = {
   "missingData.download": "Sauke",
   "missingData.downloadOf": "Sauke {name}",
   "missingData.later": "Ba yanzu ba",
+  "missingData.tooLarge":
+    "Fayil ɗin ya fi {max} da wannan MobSimLab ke buɗewa girma, don haka an buɗe shi ba tare da: {list} ba.",
 } satisfies MslabMessages;

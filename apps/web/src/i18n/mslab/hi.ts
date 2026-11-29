@@ -59,4 +59,6 @@ export const mslabHi = {
   "missingData.download": "डाउनलोड",
   "missingData.downloadOf": "{name} डाउनलोड करें",
   "missingData.later": "अभी नहीं",
+  "missingData.tooLarge":
+    "फ़ाइल उस {max} से बड़ी है जो यह MobSimLab खोलता है, इसलिए यह इनके बिना खुली: {list}।",
 } satisfies MslabMessages;

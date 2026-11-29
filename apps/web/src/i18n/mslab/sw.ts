@@ -59,4 +59,6 @@ export const mslabSw = {
   "missingData.download": "Pakua",
   "missingData.downloadOf": "Pakua {name}",
   "missingData.later": "Si sasa",
+  "missingData.tooLarge":
+    "Faili ni kubwa kuliko {max} ambazo MobSimLab hii hufungua, kwa hivyo limefunguliwa bila: {list}.",
 } satisfies MslabMessages;
