@@ -15,6 +15,7 @@ import {
   ShareDialog,
 } from "./ProjectDialogs";
 import { missingData, type SavedDataId } from "../workspace/savedFiles";
+import { SAVED_DATA_NAMES, sizeText } from "../workspace/SavedFilesSection";
 import type { Tab } from "../shell/route";
 import { engineErrorText } from "../i18n/engine";
 
@@ -139,11 +140,18 @@ export function ProjectsHome({
     void act(async () => {
       setOpening(true);
       try {
-        const { project, skipped, queued } = await api.importMslab(file);
+        const { project, skipped, queued, tooLarge, maxBytes } = await api.importMslab(file);
         setProjects((ps) => [project, ...(ps ?? [])]);
         setNotice(
           [
             t("home.openedMslab", { name: project.name }),
+            // A file larger than this MobSimLab opens came without its largest downloadable data.
+            tooLarge.length && maxBytes
+              ? t("missingData.tooLarge", {
+                  max: sizeText(maxBytes, language),
+                  list: tooLarge.map((id) => t(SAVED_DATA_NAMES[id])).join(", "),
+                })
+              : "",
             skipped.length ? t("home.leftOut", { list: skipped.join("; ") }) : "",
           ]
             .filter(Boolean)

@@ -61,6 +61,8 @@ export const mslabEn = {
   "missingData.download": "Download",
   "missingData.downloadOf": "Download {name}",
   "missingData.later": "Not now",
+  "missingData.tooLarge":
+    "The file is larger than the {max} this MobSimLab opens, so it opened without: {list}.",
 } as const;
 
 export type MslabMessages = Record<keyof typeof mslabEn, string>;

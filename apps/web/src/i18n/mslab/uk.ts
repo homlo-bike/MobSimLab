@@ -60,4 +60,6 @@ export const mslabUk = {
   "missingData.download": "Завантажити",
   "missingData.downloadOf": "Завантажити: {name}",
   "missingData.later": "Не зараз",
+  "missingData.tooLarge":
+    "Файл більший за {max}, які відкриває цей MobSimLab, тому його відкрито без: {list}.",
 } satisfies MslabMessages;

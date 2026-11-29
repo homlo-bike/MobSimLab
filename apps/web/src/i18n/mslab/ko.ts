@@ -59,4 +59,5 @@ export const mslabKo = {
   "missingData.download": "다운로드",
   "missingData.downloadOf": "{name} 다운로드",
   "missingData.later": "나중에",
+  "missingData.tooLarge": "파일이 이 MobSimLab이 여는 {max}보다 커서 다음을 빼고 열었습니다: {list}.",
 } satisfies MslabMessages;

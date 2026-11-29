@@ -59,4 +59,6 @@ export const mslabTe = {
   "missingData.download": "డౌన్‌లోడ్",
   "missingData.downloadOf": "{name} డౌన్‌లోడ్ చేయండి",
   "missingData.later": "ఇప్పుడు కాదు",
+  "missingData.tooLarge":
+    "ఈ MobSimLab తెరిచే {max} కంటే ఫైల్ పెద్దది, కాబట్టి ఇవి లేకుండా తెరవబడింది: {list}.",
 } satisfies MslabMessages;
