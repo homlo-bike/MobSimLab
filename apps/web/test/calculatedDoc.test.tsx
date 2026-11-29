@@ -46,6 +46,10 @@ describe("the drawing the tabs calculate from", () => {
     h.rerender({ doc: { tracks: [1, 2] }, on: true });
     expect(h.result.current.doc).toEqual({ tracks: [1] });
     expect(h.result.current.stale).toBe(true);
+    // The same object on every render while out of date, so the tabs do not calculate again.
+    const shown = h.result.current.doc;
+    h.rerender({ doc: { tracks: [1, 2] }, on: true });
+    expect(h.result.current.doc).toBe(shown);
     // The change undone: the results are those of the drawing again.
     h.rerender({ doc: { tracks: [1] }, on: true });
     expect(h.result.current.stale).toBe(false);
