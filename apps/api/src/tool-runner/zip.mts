@@ -80,7 +80,8 @@ function scanZip(at: (pos: number, len: number) => Buffer, fileSize: number, lim
   let total = 0;
   let p = 0;
   for (let n = 0; n < count; n++) {
-    if (p + 46 > b.length || b.readUInt32LE(p) !== 0x02014b50) throw new ZipError("the ZIP directory is damaged");
+    if (p + 46 > b.length || b.readUInt32LE(p) !== 0x02014b50)
+      throw new ZipError("the ZIP directory is damaged");
     const madeBy = b.readUInt16LE(p + 4) >> 8;
     const flags = b.readUInt16LE(p + 8);
     const method = b.readUInt16LE(p + 10);
@@ -291,7 +292,12 @@ function pack(name: string, value: Uint8Array | string): PackedEntry {
   dir.writeUInt32LE(body.length, 20);
   dir.writeUInt32LE(data.length, 24);
   dir.writeUInt16LE(nameBuf.length, 28);
-  return { head: Buffer.concat([head, nameBuf]), body, dir: Buffer.concat([dir, nameBuf]), size: data.length };
+  return {
+    head: Buffer.concat([head, nameBuf]),
+    body,
+    dir: Buffer.concat([dir, nameBuf]),
+    size: data.length,
+  };
 }
 
 /** Purpose: the end of central directory record. */
