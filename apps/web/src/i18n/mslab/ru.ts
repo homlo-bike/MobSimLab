@@ -60,4 +60,6 @@ export const mslabRu = {
   "missingData.download": "Загрузить",
   "missingData.downloadOf": "Загрузить: {name}",
   "missingData.later": "Не сейчас",
+  "missingData.tooLarge":
+    "Файл больше {max}, которые открывает этот MobSimLab, поэтому он открыт без: {list}.",
 } satisfies MslabMessages;

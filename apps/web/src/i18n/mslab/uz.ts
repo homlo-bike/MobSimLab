@@ -59,4 +59,6 @@ export const mslabUz = {
   "missingData.download": "Yuklab olish",
   "missingData.downloadOf": "{name}ni yuklab olish",
   "missingData.later": "Hozir emas",
+  "missingData.tooLarge":
+    "Fayl ushbu MobSimLab ochadigan {max} dan katta, shuning uchun quyidagilarsiz ochildi: {list}.",
 } satisfies MslabMessages;

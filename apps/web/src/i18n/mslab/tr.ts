@@ -59,4 +59,6 @@ export const mslabTr = {
   "missingData.download": "İndir",
   "missingData.downloadOf": "{name} indir",
   "missingData.later": "Şimdi değil",
+  "missingData.tooLarge":
+    "Dosya, bu MobSimLab'in açtığı {max} boyutundan büyük; bu yüzden şunlar olmadan açıldı: {list}.",
 } satisfies MslabMessages;

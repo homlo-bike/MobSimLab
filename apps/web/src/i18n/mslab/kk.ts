@@ -59,4 +59,6 @@ export const mslabKk = {
   "missingData.download": "Жүктеу",
   "missingData.downloadOf": "{name} жүктеу",
   "missingData.later": "Қазір емес",
+  "missingData.tooLarge":
+    "Файл осы MobSimLab ашатын {max} көлемінен үлкен, сондықтан мыналарсыз ашылды: {list}.",
 } satisfies MslabMessages;
