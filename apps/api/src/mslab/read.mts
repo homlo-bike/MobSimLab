@@ -296,7 +296,9 @@ function readFetched(files: Map<string, Buffer>, ctx: ToolContext): ReadFetched 
  */
 export function readMslab(input: Buffer, ctx: ToolContext): MslabReadResult {
   // A large upload is handed over as a file and unpacked one entry at a time (a file of up to a gigabyte).
-  const files = ctx.inputFile ? openZipFile(ctx.inputFile, MSLAB_ZIP_LIMITS) : readZip(input, MSLAB_ZIP_LIMITS);
+  const files = ctx.inputFile
+    ? openZipFile(ctx.inputFile, MSLAB_ZIP_LIMITS)
+    : readZip(input, MSLAB_ZIP_LIMITS);
   try {
     return readFiles(files, ctx);
   } finally {
