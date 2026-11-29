@@ -42,8 +42,9 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
 
-    # Uploads: .mslab project files up to 200 MB, population files up to MOBSIMLAB_POPULATION_UPLOAD_MB.
-    client_max_body_size 200m;
+    # Uploads: .mslab project files up to 1 GB (MOBSIMLAB_MSLAB_MAX_MB), population files up to
+    # MOBSIMLAB_POPULATION_UPLOAD_MB.
+    client_max_body_size 1024m;
     # Long simulation and analysis requests.
     proxy_read_timeout 300s;
 
@@ -103,7 +104,7 @@ In Nginx Proxy Manager, add a Proxy Host: scheme `http`, forward hostname `mobsi
 `X-Forwarded-For` and `X-Forwarded-Proto` itself. For large uploads and long requests add, under **Advanced**:
 
 ```nginx
-client_max_body_size 200m;
+client_max_body_size 1024m;
 proxy_read_timeout 300s;
 ```
 

@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { readFileSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   BadRequestException,
@@ -28,7 +30,7 @@ import { projectChain } from "../audit/audit.service";
 import { COMMENT_OBJECT_TYPES, MAX_COMMENTS_PER_PROJECT } from "../comments/comments.service";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-history";
 import { ToolFailedError, ToolInputError, ToolRunner } from "../tool-runner/runner";
-import { writeZip } from "../tool-runner/zip.mts";
+import { ZipFileWriter } from "../tool-runner/zip.mts";
 import {
   FILES,
   FINISHED_RUN_STATUSES,
@@ -51,6 +53,7 @@ import {
   type HistoryFile,
 } from "./format.mts";
 import type { MslabReadResult } from "./read.mts";
+import { mslabMaxBytes } from "./upload";
 import { storedPolygons } from "../projects/area-polygons";
 import { areaRoundDrawing } from "../projects/project-area";
 import { type MapDataSummary, MslabMapService } from "./map-data";
@@ -77,12 +80,16 @@ const APP_VERSION = (() => {
 /** Room left in a file for its manifest and attribution when fetched data fills it. */
 const FETCHED_MARGIN_BYTES = 8 * 1024 * 1024;
 
-/** Limits of the sandboxed reader: a file of up to 200 MB that unpacks to up to 512 MB. */
+/**
+ * Limits of the sandboxed reader: a file of up to 1 GB (or less, MOBSIMLAB_MSLAB_MAX_MB) that unpacks to up to
+ * 2 GB. It reads the file from disk one entry at a time, so its memory holds about one entry (at most
+ * `fileBytes`), not the file.
+ */
 const READ_LIMITS = {
-  inputBytes: MAX_MSLAB_BYTES,
+  inputBytes: mslabMaxBytes(),
   memoryMb: 2048,
-  cpuSeconds: 120,
-  wallMs: 180_000,
+  cpuSeconds: 600,
+  wallMs: 900_000,
   outputBytes: 1024 * 1024,
   fileBytes: MSLAB_ZIP_LIMITS.fileBytes,
 };
@@ -280,6 +287,17 @@ export function mslabFileName(name: string): string {
 }
 
 /** What an import created and what it left out. */
+/** A `.mslab` file written to disk for download. */
+export interface SavedMslab {
+  fileName: string;
+  /** Size of the file. */
+  bytes: number;
+  /** Where it was written (a temporary folder of its own). */
+  path: string;
+  /** Removes the file and its folder; call once it was sent. */
+  done: () => Promise<void>;
+}
+
 export interface ImportOutcome {
   project: ProjectSummary;
   /** What the file holds that this MobSimLab could not take, each with the reason. */
@@ -317,8 +335,8 @@ export class MslabService {
    * `includeComments` and `includeHistory` add the comments and the history of changed values (format 1.5);
    * `fetched` names the kinds of fetched and imported data to add (format 1.6): location facts, live tiles,
    * elevation and population layers.
-   * Output: the file name and bytes.
-   * Side effects: audit `project.exported` (runs included, size).
+   * Output: the file name, its size and where it was written; call `done` once it was sent.
+   * Side effects: writes the file to a temporary folder; audit `project.exported` (runs included, size).
    */
   async export(
     actor: ProjectActor,
@@ -330,7 +348,7 @@ export class MslabService {
     includeComments = true,
     includeHistory = true,
     fetched: FetchedChoice = ALL_FETCHED,
-  ): Promise<{ fileName: string; bytes: Buffer }> {
+  ): Promise<SavedMslab> {
     if ((await this.projects.get(actor, id)).viaPublic)
       throw new ForbiddenException("public projects are read-only; ask the owner for access");
     const p = await this.db
@@ -362,14 +380,24 @@ export class MslabService {
       .orderBy("plugin_id")
       .execute();
 
-    const files: [string, Buffer][] = [];
+    // The file is written to disk one entry at a time, so a project of a gigabyte is saved without holding it in
+    // memory; the manifest goes last, with the checksum of every entry.
+    const dir = await mkdtemp(join(tmpdir(), "msl-save-"));
+    const path = join(dir, "project.mslab");
+    const zip = new ZipFileWriter(path);
+    const listed: Manifest["files"] = {};
+    const put = (name: string, body: Buffer, packed?: ReturnType<ZipFileWriter["pack"]>) => {
+      zip.add(name, packed ?? body);
+      listed[name] = { sha256: sha256(body), bytes: body.length };
+    };
     const add = (name: string, value: unknown) =>
-      files.push([
+      put(
         name,
         Buffer.isBuffer(value)
           ? value
           : Buffer.from(typeof value === "string" ? value : JSON.stringify(value, null, 1)),
-      ]);
+      );
+    try {
 
     const project: ProjectFile = {
       id: p.id,
@@ -419,7 +447,7 @@ export class MslabService {
         computedAt: r.computed_at.toISOString(),
         doc,
       };
-      files.push([FILES.result(r.kind), Buffer.from(JSON.stringify(file))]);
+      put(FILES.result(r.kind), Buffer.from(JSON.stringify(file)));
       resultCount++;
     }
 
@@ -601,16 +629,23 @@ export class MslabService {
       map = m.summary;
     }
     // The data the project fetched or imported (format 1.6), as far as it fits in what a file may hold.
-    const held = files.reduce((n, [, b]) => n + b.length, 0);
-    const got = await this.fetched.files(
-      id,
-      polygons,
-      fetched,
-      Math.max(0, MSLAB_ZIP_LIMITS.totalBytes - held - FETCHED_MARGIN_BYTES),
-    );
-    for (const [name, body] of got.files) add(name, body);
+    // Each kind is weighed packed and unpacked before it goes in: the file may be up to MAX_MSLAB_BYTES and unpack
+    // to up to the ZIP limit; a kind that no longer fits is left out and named.
+    const got = await this.fetched.files(id, polygons, fetched, (part) => {
+      const packed = part.map(([name, body]) => [name, body, zip.pack(name, body)] as const);
+      const unpacked = part.reduce((n, [, b]) => n + b.length, 0);
+      const bytes = packed.reduce((n, [, , e]) => n + e.head.length + e.body.length + e.dir.length, 0);
+      if (
+        zip.unpacked + unpacked > MSLAB_ZIP_LIMITS.totalBytes - FETCHED_MARGIN_BYTES ||
+        zip.bytes + bytes > MAX_MSLAB_BYTES - FETCHED_MARGIN_BYTES ||
+        zip.count + part.length > MSLAB_ZIP_LIMITS.entries - 10
+      )
+        return false;
+      for (const [name, body, e] of packed) put(name, body, e);
+      return true;
+    });
     // The oldest version that holds what the file carries, so that older readers still open it.
-    const formatVersion = got.files.length
+    const formatVersion = got.count
       ? FORMAT_VERSION
       : commentCount || historyCount || runFileCount
         ? FORMAT_VERSION_COMMENTS
@@ -640,9 +675,10 @@ export class MslabService {
       createdAt: new Date().toISOString(),
       project: { id: p.id, name: p.name },
       includes: includeMap ? { runs: includeRuns, map: true } : { runs: includeRuns },
-      files: Object.fromEntries(files.map(([n, b]) => [n, { sha256: sha256(b), bytes: b.length }])),
+      files: listed,
     };
-    const bytes = writeZip([[FILES.manifest, JSON.stringify(manifest, null, 1)], ...files]);
+    zip.add(FILES.manifest, JSON.stringify(manifest, null, 1));
+    const bytes = zip.finish();
     await this.projects.logProject(
       actor,
       id,
@@ -660,11 +696,21 @@ export class MslabService {
         elevationTiles: got.summary.elevationTiles,
         populationLayers: got.summary.populationLayers.length,
         leftOut: got.summary.leftOut,
-        bytes: bytes.length,
+        bytes,
       },
       this.db,
     );
-    return { fileName: mslabFileName(p.name), bytes };
+    return {
+      fileName: mslabFileName(p.name),
+      bytes,
+      path,
+      done: () => rm(dir, { recursive: true, force: true }),
+    };
+    } catch (e) {
+      zip.abort();
+      await rm(dir, { recursive: true, force: true });
+      throw e;
+    }
   }
 
   /**
@@ -675,7 +721,8 @@ export class MslabService {
    * by a newer version of a tool are left out and listed in `skipped`.
    * Side effects: audit `project.created` and `project.imported` on the new project's chain.
    */
-  async import(actor: ProjectActor, bytes: Buffer): Promise<ImportOutcome> {
+  async import(actor: ProjectActor, upload: Buffer | { file: string; bytes: number }): Promise<ImportOutcome> {
+    const bytes = { length: Buffer.isBuffer(upload) ? upload.length : upload.bytes };
     let newId: string;
     let skipped: string[];
     let migratedFrom: string | null;
@@ -683,7 +730,7 @@ export class MslabService {
     try {
       ({ newId, skipped, migratedFrom, queued } = await this.tools.run(
         "mslab-read",
-        bytes,
+        upload,
         async (raw, scratch) => {
           const r = readResult.safeParse(raw);
           if (!r.success) throw new ToolFailedError("mslab-read returned an unexpected result");
