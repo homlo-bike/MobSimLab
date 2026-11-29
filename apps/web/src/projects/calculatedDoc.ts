@@ -6,7 +6,7 @@
  * (projects/keptAnswers.ts), so it is saved with the project and travels in its `.mslab` file next to the answers
  * worked out from it.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { answersReady, recallAnswer, rememberAnswer } from "./keptAnswers";
 
 /** What the tabs calculate from, and whether the drawing has changed since. */
@@ -65,14 +65,16 @@ export function useCalculatedDoc<T>(
     // Read once per project, when its drawings and answers are there.
   }, [ready, key]);
   const current = kept?.key === key ? kept.json : undefined;
-  let keptDoc: T | null = null;
-  if (current !== undefined && current !== liveJson) {
+  // One object per kept drawing: the tabs work out again whenever the railway object changes, so a new parse
+  // on every render would keep them calculating while the results are out of date.
+  const keptDoc = useMemo<T | null>(() => {
+    if (current === undefined) return null;
     try {
-      keptDoc = JSON.parse(current) as T | null;
+      return JSON.parse(current) as T | null;
     } catch {
-      keptDoc = null;
+      return null;
     }
-  }
+  }, [current]);
   // Nothing was calculated from an empty drawing: the first thing drawn is worked out without asking.
   const follow = current !== undefined && current !== liveJson && isEmpty(keptDoc);
   useEffect(() => {
