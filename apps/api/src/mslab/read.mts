@@ -3,7 +3,7 @@ import { inflateSync } from "node:zlib";
 import AjvModule from "ajv/dist/2020.js";
 import { ToolError } from "../tool-runner/errors.mts";
 import type { ToolContext } from "../tool-runner/tools.mts";
-import { readZip } from "../tool-runner/zip.mts";
+import { openZipFile, readZip, ZipFileEntries } from "../tool-runner/zip.mts";
 import DRAWING_SCHEMAS from "./drawing-schemas.generated.json" with { type: "json" };
 import {
   DRAWING_FILE_SCHEMA,
@@ -291,12 +291,24 @@ function readFetched(files: Map<string, Buffer>, ctx: ToolContext): ReadFetched 
 
 /**
  * Purpose: read and check a `.mslab` file.
- * Inputs: the uploaded bytes and the tool context (scratch folder). Output: what to create, see MslabReadResult.
+ * Inputs: the uploaded bytes, or `ctx.inputFile`, and the tool context (scratch folder). Output: what to create, see MslabReadResult.
  * Throws a ToolError (MslabError or ZipError) with a plain message when the file cannot be opened.
  */
 export function readMslab(input: Buffer, ctx: ToolContext): MslabReadResult {
-  let files: Map<string, Buffer>;
-  files = readZip(input, MSLAB_ZIP_LIMITS);
+  // A large upload is handed over as a file and unpacked one entry at a time (a file of up to a gigabyte).
+  const files = ctx.inputFile
+    ? openZipFile(ctx.inputFile, MSLAB_ZIP_LIMITS)
+    : readZip(input, MSLAB_ZIP_LIMITS);
+  try {
+    return readFiles(files, ctx);
+  } finally {
+    if (files instanceof ZipFileEntries) files.close();
+  }
+}
+
+/** Purpose: check the unpacked files of a `.mslab` and write what to save to the scratch folder. */
+function readFiles(input: Map<string, Buffer>, ctx: ToolContext): MslabReadResult {
+  let files = input;
   if (!files.has(FILES.manifest))
     throw new MslabError("this is not a MobSimLab project file (no manifest.json)");
 

@@ -11,6 +11,7 @@ import {
   Res,
   StreamableFile,
 } from "@nestjs/common";
+import { createReadStream } from "node:fs";
 import type { Response } from "express";
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
@@ -19,6 +20,7 @@ import type { ProjectActor } from "../projects/projects.service";
 import { MSLAB_MEDIA_TYPE } from "./format.mts";
 import { MslabContentsService } from "./contents";
 import { MslabService } from "./mslab.service";
+import { MslabUpload } from "./upload";
 
 const uuid = z.uuid();
 const exportQuery = z.strictObject({
@@ -79,7 +81,7 @@ export class MslabController {
     const q = exportQuery.safeParse(query ?? {});
     const pid = uuid.safeParse(id);
     if (!q.success || !pid.success) throw new BadRequestException("not a valid request");
-    const { fileName, bytes } = await this.mslab.export(
+    const saved = await this.mslab.export(
       this.actor(req),
       pid.data,
       q.data.runs === "true",
@@ -99,13 +101,19 @@ export class MslabController {
         osm: q.data.osm !== "false",
       },
     );
+    const { fileName } = saved;
     res.setHeader("Content-Type", MSLAB_MEDIA_TYPE);
+    res.setHeader("Content-Length", String(saved.bytes));
     res.setHeader(
       "Content-Disposition",
       `attachment; filename="${fileName.replace(/[^\x20-\x7e]|"/g, "_")}"; filename*=UTF-8''${encodeURIComponent(fileName)}`,
     );
     res.setHeader("Cache-Control", "private, no-store");
-    return new StreamableFile(bytes);
+    // Sent from disk; the file is removed once the answer is finished or the download stopped.
+    const stream = createReadStream(saved.path);
+    stream.on("close", () => void saved.done());
+    res.on("close", () => stream.destroy());
+    return new StreamableFile(stream);
   }
 
   /**
@@ -122,13 +130,13 @@ export class MslabController {
 
   /**
    * Purpose: open a `.mslab` file as a new project owned by the caller. Body: the file (raw bytes, at most
-   * 200 MB). Output: `{ project, skipped, migratedFrom, queued }`. 400 with a plain message when the file cannot be opened.
+   * MOBSIMLAB_MSLAB_MAX_MB, at most 1 GB, written to a temporary file by `mslabUpload`). Output: `{ project, skipped, migratedFrom, queued }`. 400 with a plain message when the file cannot be opened.
    */
   @Post("import")
   @Requires("projects.create")
   async import(@Body() body: unknown, @Req() req: MslRequest) {
-    if (!Buffer.isBuffer(body) || body.length === 0)
+    if (!(body instanceof MslabUpload) || body.bytes === 0)
       throw new BadRequestException("send the .mslab file as the request body (application/octet-stream)");
-    return this.mslab.import(this.actor(req), body);
+    return this.mslab.import(this.actor(req), { file: body.file, bytes: body.bytes });
   }
 }

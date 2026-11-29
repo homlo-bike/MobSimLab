@@ -17,6 +17,8 @@ import { sandboxCheck } from "./check.mts";
 export interface ToolContext {
   /** Write a file into the scratch folder. Names: letters, digits, `-`, `_` and one `.` extension. */
   write(name: string, data: Uint8Array | string): void;
+  /** The input as a file the tool may read, when it was handed over on disk (the input bytes are then empty). */
+  inputFile?: string;
 }
 
 /** A tool: takes the uploaded bytes, returns a JSON-serialisable result (or a promise of one). */
