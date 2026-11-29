@@ -1,10 +1,10 @@
 import { tNow } from "../../i18n/i18n";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { TileFetcher } from "../street-lines/types";
-import type { RailEngine, RailEngineLoader, RailView } from "./types";
+import type { LonLat, RailEngine, RailEngineLoader, RailView } from "./types";
 import { noteSource, withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
-import { CachedDesigner } from "./designerCache";
+import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainToken } from "./designerCache";
 import { answersReady, codeVersion } from "../../projects/keptAnswers";
 
 /**
@@ -74,7 +74,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
     terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)),
     addTerrainTile: (x, y, heights) => {
       const h = JSON.stringify(heights);
-      c.change(`terrain\u0000${x}\u0000${y}\u0000${h}`, (e) => e.add_terrain_tile(x, y, h));
+      c.change(terrainToken(x, y, h), (e) => e.add_terrain_tile(x, y, h));
     },
     existingSnap: ([lon, lat], maxM) => JSON.parse(d().existing_snap(lon, lat, maxM)),
     setStreetSetups: (s) => {
@@ -143,6 +143,72 @@ function publishInWorker(
     };
     worker.postMessage({ topology, lines, serviceId, options });
   });
+}
+
+/** A railway engine in a Web Worker, for building with terrain and planning a day's service (railAway.ts). */
+export interface RailEngineAway {
+  build(doc: unknown): Promise<RailView>;
+  missingTerrainTiles(): Promise<[number, number][]>;
+  terrainTilePoints(x: number, y: number): LonLat[];
+  addTerrainTile(x: number, y: number, heights: (number | null)[]): void;
+  publishLines(lines: unknown, serviceId: string): Promise<ReturnType<RailEngine["publishLines"]>>;
+  /** Ends the worker, if one was started. */
+  dispose(): void;
+}
+
+/** Purpose: whether railways can be built away from the page here (not in tests or very old browsers). */
+export const canBuildAway = () => typeof Worker !== "undefined";
+
+/**
+ * Purpose: an engine that builds and plans in a Web Worker (railBuild.worker.ts), so the page keeps painting
+ * and answering input meanwhile (building and planning the Damascus network held the page for half a minute).
+ * Its answers are kept as the page's own engine keeps them. The worker starts with the first call that has no
+ * kept answer. Side effects: loads the WebAssembly module and the project's saved answers; may start a worker.
+ */
+export async function loadRailEngineAway(): Promise<RailEngineAway> {
+  const [wasm] = await Promise.all([initWasm(), answersReady()]);
+  let worker: Worker | null = null;
+  let next = 0;
+  const waiting = new Map<number, { resolve: (out: string) => void; reject: (e: Error) => void }>();
+  const fail = (e: Error) => {
+    for (const w of waiting.values()) w.reject(e);
+    waiting.clear();
+  };
+  const run = (call: AwayCall) =>
+    new Promise<string>((resolve, reject) => {
+      if (!worker) {
+        worker = new Worker(new URL("./railBuild.worker.ts", import.meta.url), { type: "module" });
+        worker.onmessage = (
+          e: MessageEvent<{ id: number } & ({ out: string } | { error: string; msg?: EngineMsg })>,
+        ) => {
+          const w = waiting.get(e.data.id);
+          if (!w) return;
+          waiting.delete(e.data.id);
+          if ("error" in e.data) w.reject(errorWithMsg(e.data.error, e.data.msg));
+          else w.resolve(e.data.out);
+        };
+        worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
+      }
+      const id = next++;
+      waiting.set(id, { resolve, reject });
+      worker.postMessage({ id, ...call });
+    });
+  const c = new CachedDesignerAway(run, ENGINE_VERSION);
+  return {
+    build: async (doc) => JSON.parse(await c.build(JSON.stringify(doc), 0)) as RailView,
+    missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
+    terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)) as LonLat[],
+    addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
+    publishLines: async (lines, serviceId) =>
+      JSON.parse(await c.publishLines(JSON.stringify(lines), serviceId)) as ReturnType<
+        RailEngine["publishLines"]
+      >,
+    dispose: () => {
+      worker?.terminate();
+      worker = null;
+      fail(new Error("the rail engine was closed"));
+    },
+  };
 }
 
 /** Purpose: fetch one railway tile from the API (existing OSM railways, cached server-side). */

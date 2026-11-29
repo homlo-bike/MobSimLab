@@ -22,6 +22,11 @@ function publishToken(lines: string, serviceId: string, options?: string) {
   return `publish\u0000${serviceId}\u0000${options ?? ""}\u0000${lines}`;
 }
 
+/** Purpose: what adding a terrain tile is known by in an engine's fingerprint (heights as JSON text). */
+export function terrainToken(x: number, y: number, heights: string) {
+  return `terrain\u0000${x}\u0000${y}\u0000${heights}`;
+}
+
 /** Purpose: forget every kept answer (tests). */
 export function forgetDesignerAnswers() {
   forgetAnswers();
@@ -125,5 +130,85 @@ export class CachedDesigner<D extends Designer> {
 
   missingTerrainTiles(): string {
     return this.fromBuild("missing-terrain", (d) => d.missing_terrain_tiles());
+  }
+}
+
+/** The engine calls a railway is built and planned with away from the page (railBuild.worker.ts). */
+export type AwayCall =
+  | { method: "build"; args: [doc: string, draft: number] }
+  | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
+  | { method: "missing_terrain_tiles"; args: [] }
+  | { method: "publish_lines"; args: [lines: string, serviceId: string] };
+
+/**
+ * Purpose: {@link CachedDesigner} for an engine that runs elsewhere (a Web Worker), so building and planning a
+ * large railway do not hold the page. The answers are kept and found by the same fingerprints, so either one
+ * reads what the other worked out. Every call waits until the engine is asked something it has no kept answer
+ * for; a railway whose answers are all kept never starts the engine.
+ * Inputs: `run` sends a call to the engine and resolves with its answer (calls are answered in order);
+ * `version` names the engine as for `CachedDesigner`.
+ * Side effects: keeps answers in memory for the page and saves them with the open project.
+ */
+export class CachedDesignerAway {
+  private inputs: string;
+  private built = "";
+  private behind: AwayCall[] = [];
+
+  constructor(
+    private readonly run: (call: AwayCall) => Promise<string>,
+    version = "",
+  ) {
+    this.inputs = hashText(`engine\u0000${version}`);
+  }
+
+  /** Purpose: run the calls skipped so far, in order. */
+  private async catchUp() {
+    const calls = this.behind;
+    this.behind = [];
+    for (const c of calls) await this.run(c);
+  }
+
+  /** Purpose: add a terrain tile (heights as JSON text); the next build has its gradients. */
+  addTerrainTile(x: number, y: number, heights: string) {
+    this.inputs = hashText(`${this.inputs}\u0000${terrainToken(x, y, heights)}`);
+    this.behind.push({ method: "add_terrain_tile", args: [x, y, heights] });
+  }
+
+  async build(doc: string, draft: number): Promise<string> {
+    const key = hashText(`${this.inputs}\u0000build\u0000${draft}\u0000${doc}`);
+    const call: AwayCall = { method: "build", args: [doc, draft] };
+    const v = recall(key);
+    if (v !== undefined) {
+      this.behind.push(call);
+      this.built = key;
+      return v;
+    }
+    await this.catchUp();
+    const out = await this.run(call);
+    this.built = key;
+    remember(key, out);
+    return out;
+  }
+
+  private async fromBuild(token: string, call: AwayCall): Promise<string> {
+    const built = this.built;
+    const key = hashText(`${built}\u0000${token}`);
+    const v = built ? recall(key) : undefined;
+    if (v !== undefined) return v;
+    await this.catchUp();
+    const out = await this.run(call);
+    if (built) remember(key, out);
+    return out;
+  }
+
+  publishLines(lines: string, serviceId: string): Promise<string> {
+    return this.fromBuild(publishToken(lines, serviceId), {
+      method: "publish_lines",
+      args: [lines, serviceId],
+    });
+  }
+
+  missingTerrainTiles(): Promise<string> {
+    return this.fromBuild("missing-terrain", { method: "missing_terrain_tiles", args: [] });
   }
 }
