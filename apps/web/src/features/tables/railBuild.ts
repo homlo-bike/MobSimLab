@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import {
   buildWithTerrain,
+  buildWithTerrainAway,
   fetchTerrainHeights,
   type HeightsFetcher,
   loadAllTerrain,
 } from "../railways/terrainTiles";
-import { loadRailEngine, nextTask } from "../railways/engine";
+import { canBuildAway, loadRailEngine, loadRailEngineAway, nextTask } from "../railways/engine";
+import { tNow } from "../../i18n/i18n";
 import { engineLines } from "../railways/serviceLines";
 import type { Timetable } from "../journey-planner/types";
 import type { LineReport, Network, RailEngine, RailEngineLoader, RailView } from "../railways/types";
@@ -40,6 +42,12 @@ export async function buildRailway(
   loadRail: RailEngineLoader = loadRailEngine,
   fetchHeights: HeightsFetcher = defaultHeights,
 ): Promise<Omit<RailBuild, "terrain">> {
+  if (loadRail === loadRailEngine && canBuildAway()) {
+    const r = await buildAway(railway, fetchHeights);
+    if (r.terrain === "failed")
+      throw new Error(tNow("rail.terrainRequired", { reason: r.terrainError ?? "" }));
+    return { view: r.view, reports: r.reports, timetable: r.timetable };
+  }
   const engine = await loadRail();
   try {
     // Building and publishing are a second or more each on a large railway: the page answers in between.
@@ -47,6 +55,33 @@ export async function buildRailway(
     const view = await buildWithTerrain(engine, railway, fetchHeights);
     await nextTask();
     return { view, ...publish(engine, railway) };
+  } finally {
+    engine.dispose();
+  }
+}
+
+/**
+ * Purpose: build a railway with its terrain heights and plan its weekday service in a Web Worker, so the page
+ * stays responsive; answers kept with the project are read back without starting the worker.
+ * Output: the build; with terrain "failed" no service was planned. Side effects: fetches heights; may start
+ * and end a worker.
+ */
+async function buildAway(railway: Network, fetchHeights: HeightsFetcher): Promise<RailBuild> {
+  const engine = await loadRailEngineAway();
+  try {
+    const { view, failed } = await buildWithTerrainAway(engine, railway, fetchHeights);
+    if (failed) return { view, reports: {}, terrain: "failed", terrainError: failed };
+    const reports: Record<string, LineReport> = {};
+    const lines = engineLines(railway);
+    if (lines.length)
+      try {
+        const pub = await engine.publishLines(lines, "weekday");
+        for (const r of pub.lines) reports[r.id] = r;
+        return { view, reports, timetable: pub.timetable, terrain: "ready" };
+      } catch {
+        // Lines that cannot be published show without service.
+      }
+    return { view, reports, terrain: "ready" };
   } finally {
     engine.dispose();
   }
@@ -93,6 +128,11 @@ export function useRailBuild(
       return;
     }
     (async () => {
+      if (loadRail === loadRailEngine && canBuildAway()) {
+        const b = await buildAway(railway, fetchHeights);
+        if (live) setBuild(b);
+        return;
+      }
       const engine = await loadRail();
       try {
         let view = engine.build(railway, null);
