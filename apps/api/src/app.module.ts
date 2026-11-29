@@ -8,6 +8,9 @@ import { AuthController } from "./auth/auth.controller";
 import { BasemapsController } from "./basemaps/basemaps.controller";
 import { BasemapsService } from "./basemaps/basemaps.service";
 import { EsriImageryClient } from "./basemaps/esri.client";
+import { IomDtmClient } from "./displacement/iom-dtm.client";
+import { IomDtmController } from "./displacement/iom-dtm.controller";
+import { IomDtmService } from "./displacement/iom-dtm.service";
 import { MapLayersController } from "./basemaps/map-layers.controller";
 import { MapLayersService } from "./basemaps/map-layers.service";
 import { OgcClient } from "./basemaps/ogc.client";
@@ -92,6 +95,7 @@ export class AppModule {
         BasemapsController,
         MapLayersController,
         StreetPhotosController,
+        IomDtmController,
         RunsController,
         MslabController,
         PopulationLayersController,
@@ -109,6 +113,8 @@ export class AppModule {
         { provide: OgcClient, useFactory: () => new OgcClient() },
         StreetPhotosService,
         { provide: PanoramaxClient, useFactory: () => new PanoramaxClient() },
+        IomDtmService,
+        { provide: IomDtmClient, useFactory: () => new IomDtmClient() },
         CommentsService,
         OidcService,
         ProjectsService,

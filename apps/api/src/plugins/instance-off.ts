@@ -24,3 +24,4 @@ export function forgetPluginsOff(db: Database): void {
 
 export const ESRI_PLUGIN = "org.mobsimlab.esri-imagery";
 export const OGC_PLUGIN = "org.mobsimlab.ogc-layers";
+export const IOM_DTM_PLUGIN = "org.mobsimlab.iom-dtm";

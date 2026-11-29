@@ -5,6 +5,9 @@ import { CredentialVault } from "./credential-vault";
 /** Where the Esri key is stored, bound into its encryption. */
 export const ESRI_KEY_PLACE = "iam.instance.esri_api_key";
 
+/** Where the IOM DTM subscription key is stored, bound into its encryption. */
+export const IOM_DTM_KEY_PLACE = "iam.instance.iom_dtm_api_key";
+
 /** Where a map service's password or key is stored, bound into its encryption with the service's id. */
 export const mapLayerSecretPlace = (serviceId: string) => `plugin.map_layer_service.auth_secret:${serviceId}`;
 
@@ -33,7 +36,10 @@ export class CredentialsAtRest implements OnApplicationBootstrap {
   /** Purpose: encrypt or re-encrypt every stored credential that needs it. Output: how many were written. */
   async reseal(): Promise<number> {
     let written = 0;
-    const inst = await this.db.selectFrom("iam.instance").select("esri_api_key").executeTakeFirst();
+    const inst = await this.db
+      .selectFrom("iam.instance")
+      .select(["esri_api_key", "iom_dtm_api_key"])
+      .executeTakeFirst();
     const esri = inst?.esri_api_key;
     if (esri && this.vault.needsReseal(esri)) {
       const next = this.again(esri, ESRI_KEY_PLACE, "the Esri key");
@@ -42,6 +48,18 @@ export class CredentialsAtRest implements OnApplicationBootstrap {
           .updateTable("iam.instance")
           .set({ esri_api_key: next })
           .where("esri_api_key", "=", esri)
+          .executeTakeFirst();
+        written += Number(r.numUpdatedRows);
+      }
+    }
+    const dtm = inst?.iom_dtm_api_key;
+    if (dtm && this.vault.needsReseal(dtm)) {
+      const next = this.again(dtm, IOM_DTM_KEY_PLACE, "the IOM DTM key");
+      if (next) {
+        const r = await this.db
+          .updateTable("iam.instance")
+          .set({ iom_dtm_api_key: next })
+          .where("iom_dtm_api_key", "=", dtm)
           .executeTakeFirst();
         written += Number(r.numUpdatedRows);
       }

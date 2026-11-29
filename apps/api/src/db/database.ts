@@ -67,6 +67,10 @@ export interface DB {
     esri_api_key: string | null;
     esri_terms_accepted_at: Date | null;
     esri_terms_accepted_by: string | null;
+    /** IOM DTM API subscription key (db/migrations/0030_iom_dtm.sql), encrypted; never sent to browsers. */
+    iom_dtm_api_key: string | null;
+    iom_dtm_key_saved_at: Date | null;
+    iom_dtm_key_saved_by: string | null;
     /** Plugins an Admin turned off for the whole instance (db/migrations/0026_plugins_off.sql). */
     plugins_off: ColumnType<string[], never, string[]>;
   };
