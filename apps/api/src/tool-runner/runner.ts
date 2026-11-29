@@ -134,19 +134,21 @@ export class ToolRunner {
 
   /**
    * Purpose: run a tool on untrusted bytes in the sandbox.
-   * Inputs: the tool name (tools.mts), the input bytes, `use` which gets the tool's JSON result and its scratch
+   * Inputs: the tool name (tools.mts), the input bytes (or a file on disk and its size, which the tool may read
+   * but not change: a large upload is not held in memory), `use` which gets the tool's JSON result and its scratch
    * files, and limits. Output: what `use` returns.
    * Throws ToolInputError when the tool refused the input (message for the person), ToolFailedError when it
    * crashed, ran over a limit or broke the protocol. The scratch folder is removed when `use` settles.
    */
   async run<T>(
     tool: string,
-    input: Buffer,
+    input: Buffer | { file: string; bytes: number },
     use: (result: unknown, scratch: ToolScratch) => Promise<T>,
     limits: Partial<ToolLimits> = {},
   ): Promise<T> {
     const l = { ...DEFAULT_TOOL_LIMITS, ...limits };
-    if (input.length > l.inputBytes) throw new ToolInputError("the file is too large");
+    if ((Buffer.isBuffer(input) ? input.length : input.bytes) > l.inputBytes)
+      throw new ToolInputError("the file is too large");
     const scratch = await mkdtemp(join(tmpdir(), "msl-tool-"));
     try {
       const result = await this.spawn(tool, input, scratch, l);
@@ -174,12 +176,19 @@ export class ToolRunner {
   }
 
   /** Purpose: start the host, feed it the input, and parse its one line of JSON. */
-  private spawn(tool: string, input: Buffer, scratch: string, l: ToolLimits): Promise<unknown> {
+  private spawn(
+    tool: string,
+    input: Buffer | { file: string },
+    scratch: string,
+    l: ToolLimits,
+  ): Promise<unknown> {
+    const file = Buffer.isBuffer(input) ? null : input.file;
     const node = [
       "--permission",
       `--allow-fs-read=${this.root}`,
       `--allow-fs-read=${this.packages}`,
       `--allow-fs-read=${scratch}`,
+      ...(file ? [`--allow-fs-read=${file}`] : []),
       `--allow-fs-write=${scratch}`,
       `--max-old-space-size=${l.memoryMb}`,
       ...(WORKER_TOOLS.has(tool) ? ["--allow-worker"] : []),
@@ -188,6 +197,7 @@ export class ToolRunner {
       this.host,
       tool,
       String(l.inputBytes),
+      ...(file ? [file] : []),
     ];
     let argv: string[] = [process.execPath, ...node];
     if (this.prlimit)
@@ -248,7 +258,7 @@ export class ToolRunner {
         if (msg.ok === false && typeof msg.error === "string") return reject(new ToolInputError(msg.error));
         reject(new ToolFailedError(`tool ${tool} broke the protocol`));
       });
-      child.stdin.end(input);
+      child.stdin.end(Buffer.isBuffer(input) ? input : undefined);
     });
   }
 }

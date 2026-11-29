@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { readFileSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   BadRequestException,
@@ -28,7 +30,7 @@ import { projectChain } from "../audit/audit.service";
 import { COMMENT_OBJECT_TYPES, MAX_COMMENTS_PER_PROJECT } from "../comments/comments.service";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-history";
 import { ToolFailedError, ToolInputError, ToolRunner } from "../tool-runner/runner";
-import { writeZip } from "../tool-runner/zip.mts";
+import { ZipFileWriter } from "../tool-runner/zip.mts";
 import {
   FILES,
   FINISHED_RUN_STATUSES,
@@ -51,6 +53,7 @@ import {
   type HistoryFile,
 } from "./format.mts";
 import type { MslabReadResult } from "./read.mts";
+import { mslabMaxBytes } from "./upload";
 import { storedPolygons } from "../projects/area-polygons";
 import { areaRoundDrawing } from "../projects/project-area";
 import { type MapDataSummary, MslabMapService } from "./map-data";
@@ -77,12 +80,16 @@ const APP_VERSION = (() => {
 /** Room left in a file for its manifest and attribution when fetched data fills it. */
 const FETCHED_MARGIN_BYTES = 8 * 1024 * 1024;
 
-/** Limits of the sandboxed reader: a file of up to 200 MB that unpacks to up to 512 MB. */
+/**
+ * Limits of the sandboxed reader: a file of up to 1 GB (or less, MOBSIMLAB_MSLAB_MAX_MB) that unpacks to up to
+ * 2 GB. It reads the file from disk one entry at a time, so its memory holds about one entry (at most
+ * `fileBytes`), not the file.
+ */
 const READ_LIMITS = {
-  inputBytes: MAX_MSLAB_BYTES,
+  inputBytes: mslabMaxBytes(),
   memoryMb: 2048,
-  cpuSeconds: 120,
-  wallMs: 180_000,
+  cpuSeconds: 600,
+  wallMs: 900_000,
   outputBytes: 1024 * 1024,
   fileBytes: MSLAB_ZIP_LIMITS.fileBytes,
 };
@@ -280,6 +287,17 @@ export function mslabFileName(name: string): string {
 }
 
 /** What an import created and what it left out. */
+/** A `.mslab` file written to disk for download. */
+export interface SavedMslab {
+  fileName: string;
+  /** Size of the file. */
+  bytes: number;
+  /** Where it was written (a temporary folder of its own). */
+  path: string;
+  /** Removes the file and its folder; call once it was sent. */
+  done: () => Promise<void>;
+}
+
 export interface ImportOutcome {
   project: ProjectSummary;
   /** What the file holds that this MobSimLab could not take, each with the reason. */
@@ -317,8 +335,8 @@ export class MslabService {
    * `includeComments` and `includeHistory` add the comments and the history of changed values (format 1.5);
    * `fetched` names the kinds of fetched and imported data to add (format 1.6): location facts, live tiles,
    * elevation and population layers.
-   * Output: the file name and bytes.
-   * Side effects: audit `project.exported` (runs included, size).
+   * Output: the file name, its size and where it was written; call `done` once it was sent.
+   * Side effects: writes the file to a temporary folder; audit `project.exported` (runs included, size).
    */
   async export(
     actor: ProjectActor,
@@ -330,7 +348,7 @@ export class MslabService {
     includeComments = true,
     includeHistory = true,
     fetched: FetchedChoice = ALL_FETCHED,
-  ): Promise<{ fileName: string; bytes: Buffer }> {
+  ): Promise<SavedMslab> {
     if ((await this.projects.get(actor, id)).viaPublic)
       throw new ForbiddenException("public projects are read-only; ask the owner for access");
     const p = await this.db
@@ -362,309 +380,336 @@ export class MslabService {
       .orderBy("plugin_id")
       .execute();
 
-    const files: [string, Buffer][] = [];
+    // The file is written to disk one entry at a time, so a project of a gigabyte is saved without holding it in
+    // memory; the manifest goes last, with the checksum of every entry.
+    const dir = await mkdtemp(join(tmpdir(), "msl-save-"));
+    const path = join(dir, "project.mslab");
+    const zip = new ZipFileWriter(path);
+    const listed: Manifest["files"] = {};
+    const put = (name: string, body: Buffer, packed?: ReturnType<ZipFileWriter["pack"]>) => {
+      zip.add(name, packed ?? body);
+      listed[name] = { sha256: sha256(body), bytes: body.length };
+    };
     const add = (name: string, value: unknown) =>
-      files.push([
+      put(
         name,
         Buffer.isBuffer(value)
           ? value
           : Buffer.from(typeof value === "string" ? value : JSON.stringify(value, null, 1)),
-      ]);
-
-    const project: ProjectFile = {
-      id: p.id,
-      name: p.name,
-      description: p.description,
-      areaName: p.area_name,
-      modes: p.modes,
-      createdAt: p.created_at.toISOString(),
-      updatedAt: p.updated_at.toISOString(),
-    };
-    const polygons = storedPolygons(p.area_polygons);
-    if (polygons.length) project.areaPolygons = polygons;
-    add(FILES.project, project);
-    const pluginsFile: PluginsFile = {
-      plugins: plugins.map((r) => ({ id: r.plugin_id, enabled: r.enabled, version: r.version })),
-    };
-    add(FILES.plugins, pluginsFile);
-    for (const d of drawings)
-      add(FILES.drawing(d.kind), {
-        kind: d.kind,
-        schemaVersion: d.schema_version,
-        updatedAt: d.updated_at.toISOString(),
-        doc: d.doc,
-      });
-
-    // Results the project's tools worked out (format 1.2), so the project opens with them, also in the static
-    // viewer, without working them out again.
-    const results = !includeResults
-      ? []
-      : await this.db
-          .selectFrom("project.result")
-          .select(["kind", "inputs", "body", "computed_at"])
-          .where("project_id", "=", id)
-          .orderBy("kind")
-          .execute();
-    let resultCount = 0;
-    for (const r of results) {
-      let doc: unknown;
-      try {
-        doc = JSON.parse(gunzipSync(r.body).toString("utf8"));
-      } catch {
-        continue;
-      }
-      const file: ResultFile = {
-        kind: r.kind,
-        inputs: r.inputs,
-        computedAt: r.computed_at.toISOString(),
-        doc,
+      );
+    try {
+      const project: ProjectFile = {
+        id: p.id,
+        name: p.name,
+        description: p.description,
+        areaName: p.area_name,
+        modes: p.modes,
+        createdAt: p.created_at.toISOString(),
+        updatedAt: p.updated_at.toISOString(),
       };
-      files.push([FILES.result(r.kind), Buffer.from(JSON.stringify(file))]);
-      resultCount++;
-    }
+      const polygons = storedPolygons(p.area_polygons);
+      if (polygons.length) project.areaPolygons = polygons;
+      add(FILES.project, project);
+      const pluginsFile: PluginsFile = {
+        plugins: plugins.map((r) => ({ id: r.plugin_id, enabled: r.enabled, version: r.version })),
+      };
+      add(FILES.plugins, pluginsFile);
+      for (const d of drawings)
+        add(FILES.drawing(d.kind), {
+          kind: d.kind,
+          schemaVersion: d.schema_version,
+          updatedAt: d.updated_at.toISOString(),
+          doc: d.doc,
+        });
 
-    let runCount = 0;
-    let runFileCount = 0;
-    if (includeRuns) {
-      const runs = await this.db
-        .selectFrom("simulation.run as r")
-        .leftJoin("simulation.run_replay as rp", "rp.run_id", "r.id")
-        .select([
-          "r.id",
-          "r.kind",
-          "r.status",
-          "r.input",
-          "r.network",
-          "r.lines",
-          "r.progress",
-          "r.result",
-          "r.error",
-          "r.created_at",
-          "r.started_at",
-          "r.finished_at",
-          "rp.data as replay",
-        ])
-        .where("r.project_id", "=", id)
-        .where("r.status", "in", [...FINISHED_RUN_STATUSES])
-        .orderBy("r.created_at")
-        .execute();
-      // The files the runs saved next to their results (a demand run's OD matrices), up to the size one file in
-      // a .mslab may have.
-      const runFiles = runs.length
-        ? await this.db
-            .selectFrom("simulation.run_file")
-            .select(["run_id", "name", "media_type", "content"])
-            .where(
-              "run_id",
-              "in",
-              runs.map((r) => r.id),
-            )
-            .orderBy("run_id")
-            .orderBy("name")
-            .execute()
-        : [];
-      for (const r of runs) {
-        const saved = runFiles.filter(
-          (f) => f.run_id === r.id && f.content.length <= MSLAB_ZIP_LIMITS.fileBytes,
-        );
-        for (const f of saved) add(FILES.runFile(r.id, f.name), f.content);
-        runFileCount += saved.length;
-        const run: RunFile = {
-          id: r.id,
+      // Results the project's tools worked out (format 1.2), so the project opens with them, also in the static
+      // viewer, without working them out again.
+      const results = !includeResults
+        ? []
+        : await this.db
+            .selectFrom("project.result")
+            .select(["kind", "inputs", "body", "computed_at"])
+            .where("project_id", "=", id)
+            .orderBy("kind")
+            .execute();
+      let resultCount = 0;
+      for (const r of results) {
+        let doc: unknown;
+        try {
+          doc = JSON.parse(gunzipSync(r.body).toString("utf8"));
+        } catch {
+          continue;
+        }
+        const file: ResultFile = {
           kind: r.kind,
-          status: r.status as RunFile["status"],
-          input: r.input,
-          progress: r.progress ?? null,
-          result: withRunFiles(
-            r.kind,
-            r.result ?? null,
-            saved.map((f) => f.name),
-          ),
-          error: r.error,
-          createdAt: r.created_at.toISOString(),
-          startedAt: r.started_at?.toISOString() ?? null,
-          finishedAt: r.finished_at?.toISOString() ?? null,
+          inputs: r.inputs,
+          computedAt: r.computed_at.toISOString(),
+          doc,
         };
-        if (saved.length) run.files = saved.map((f) => ({ name: f.name, mediaType: f.media_type }));
-        add(FILES.run(r.id), run);
-        add(FILES.runNetwork(r.id), r.network);
-        add(FILES.runLines(r.id), r.lines);
-        if (r.replay) add(FILES.runReplay(r.id), r.replay);
-        runCount++;
+        put(FILES.result(r.kind), Buffer.from(JSON.stringify(file)));
+        resultCount++;
       }
-    }
-    // Comments with their threads (format 1.5): the names of who wrote and resolved them as text, since the
-    // people may not exist on the instance that opens the file.
-    let commentCount = 0;
-    if (includeComments) {
-      const rows = await this.db
-        .selectFrom("collab.comment as c")
-        .leftJoin("iam.user as a", "a.id", "c.author_id")
-        .leftJoin("iam.user as rb", "rb.id", "c.resolved_by")
-        .select([
-          "c.id",
-          "c.object_type",
-          "c.object_id",
-          "c.parent_id",
-          "c.body",
-          "c.created_at",
-          "c.edited_at",
-          "c.resolved_at",
-          "c.file_author",
-          "c.file_resolved_by",
-          "a.display_name as author_name",
-          "rb.display_name as resolved_by_name",
-        ])
-        .where("c.project_id", "=", id)
-        .orderBy("c.created_at")
-        .orderBy("c.id")
-        .execute();
-      if (rows.length) {
-        const comments: CommentsFile = {
-          comments: rows.map((c) => ({
-            id: c.id,
-            objectType: c.object_type,
-            objectId: c.object_id,
-            parentId: c.parent_id,
-            body: c.body,
-            author: (c.author_name ?? c.file_author)?.slice(0, 200) ?? null,
-            createdAt: c.created_at.toISOString(),
-            editedAt: c.edited_at?.toISOString() ?? null,
-            resolvedAt: c.resolved_at?.toISOString() ?? null,
-            resolvedBy: c.resolved_at
-              ? ((c.resolved_by_name ?? c.file_resolved_by)?.slice(0, 200) ?? null)
-              : null,
-          })),
-        };
-        add(FILES.comments, comments);
-        commentCount = rows.length;
+
+      let runCount = 0;
+      let runFileCount = 0;
+      if (includeRuns) {
+        const runs = await this.db
+          .selectFrom("simulation.run as r")
+          .leftJoin("simulation.run_replay as rp", "rp.run_id", "r.id")
+          .select([
+            "r.id",
+            "r.kind",
+            "r.status",
+            "r.input",
+            "r.network",
+            "r.lines",
+            "r.progress",
+            "r.result",
+            "r.error",
+            "r.created_at",
+            "r.started_at",
+            "r.finished_at",
+            "rp.data as replay",
+          ])
+          .where("r.project_id", "=", id)
+          .where("r.status", "in", [...FINISHED_RUN_STATUSES])
+          .orderBy("r.created_at")
+          .execute();
+        // The files the runs saved next to their results (a demand run's OD matrices), up to the size one file in
+        // a .mslab may have.
+        const runFiles = runs.length
+          ? await this.db
+              .selectFrom("simulation.run_file")
+              .select(["run_id", "name", "media_type", "content"])
+              .where(
+                "run_id",
+                "in",
+                runs.map((r) => r.id),
+              )
+              .orderBy("run_id")
+              .orderBy("name")
+              .execute()
+          : [];
+        for (const r of runs) {
+          const saved = runFiles.filter(
+            (f) => f.run_id === r.id && f.content.length <= MSLAB_ZIP_LIMITS.fileBytes,
+          );
+          for (const f of saved) add(FILES.runFile(r.id, f.name), f.content);
+          runFileCount += saved.length;
+          const run: RunFile = {
+            id: r.id,
+            kind: r.kind,
+            status: r.status as RunFile["status"],
+            input: r.input,
+            progress: r.progress ?? null,
+            result: withRunFiles(
+              r.kind,
+              r.result ?? null,
+              saved.map((f) => f.name),
+            ),
+            error: r.error,
+            createdAt: r.created_at.toISOString(),
+            startedAt: r.started_at?.toISOString() ?? null,
+            finishedAt: r.finished_at?.toISOString() ?? null,
+          };
+          if (saved.length) run.files = saved.map((f) => ({ name: f.name, mediaType: f.media_type }));
+          add(FILES.run(r.id), run);
+          add(FILES.runNetwork(r.id), r.network);
+          add(FILES.runLines(r.id), r.lines);
+          if (r.replay) add(FILES.runReplay(r.id), r.replay);
+          runCount++;
+        }
       }
-    }
-    // The history of changed values (format 1.5), newest first: the project's own changes, then the history it
-    // was opened with, when it came from a file.
-    let historyCount = 0;
-    if (includeHistory) {
-      const own = await this.db
-        .selectFrom("audit.record as r")
-        .leftJoin("iam.user as u", "u.id", "r.actor_id")
-        .select(["r.at", "u.display_name", "r.action", "r.object_id", "r.before", "r.after", "r.reason"])
-        .where("r.chain", "=", projectChain(id))
-        .where("r.object_type", "=", VALUE_OBJECT)
-        .where("r.action", "in", [VALUE_CHANGED, VALUE_REASON])
-        .orderBy("r.seq", "desc")
-        .limit(MAX_FILE_HISTORY)
-        .execute();
-      const opened = await this.db
-        .selectFrom("project.file_value_history")
-        .selectAll()
-        .where("project_id", "=", id)
-        .orderBy("n")
-        .limit(MAX_FILE_HISTORY)
-        .execute();
-      const entries: HistoryFile["entries"] = [
-        ...own
-          .filter((r) => r.object_id)
-          .map((r) => ({
-            id: r.object_id!,
-            kind: r.action === VALUE_REASON ? ("reason" as const) : ("changed" as const),
+      // Comments with their threads (format 1.5): the names of who wrote and resolved them as text, since the
+      // people may not exist on the instance that opens the file.
+      let commentCount = 0;
+      if (includeComments) {
+        const rows = await this.db
+          .selectFrom("collab.comment as c")
+          .leftJoin("iam.user as a", "a.id", "c.author_id")
+          .leftJoin("iam.user as rb", "rb.id", "c.resolved_by")
+          .select([
+            "c.id",
+            "c.object_type",
+            "c.object_id",
+            "c.parent_id",
+            "c.body",
+            "c.created_at",
+            "c.edited_at",
+            "c.resolved_at",
+            "c.file_author",
+            "c.file_resolved_by",
+            "a.display_name as author_name",
+            "rb.display_name as resolved_by_name",
+          ])
+          .where("c.project_id", "=", id)
+          .orderBy("c.created_at")
+          .orderBy("c.id")
+          .execute();
+        if (rows.length) {
+          const comments: CommentsFile = {
+            comments: rows.map((c) => ({
+              id: c.id,
+              objectType: c.object_type,
+              objectId: c.object_id,
+              parentId: c.parent_id,
+              body: c.body,
+              author: (c.author_name ?? c.file_author)?.slice(0, 200) ?? null,
+              createdAt: c.created_at.toISOString(),
+              editedAt: c.edited_at?.toISOString() ?? null,
+              resolvedAt: c.resolved_at?.toISOString() ?? null,
+              resolvedBy: c.resolved_at
+                ? ((c.resolved_by_name ?? c.file_resolved_by)?.slice(0, 200) ?? null)
+                : null,
+            })),
+          };
+          add(FILES.comments, comments);
+          commentCount = rows.length;
+        }
+      }
+      // The history of changed values (format 1.5), newest first: the project's own changes, then the history it
+      // was opened with, when it came from a file.
+      let historyCount = 0;
+      if (includeHistory) {
+        const own = await this.db
+          .selectFrom("audit.record as r")
+          .leftJoin("iam.user as u", "u.id", "r.actor_id")
+          .select(["r.at", "u.display_name", "r.action", "r.object_id", "r.before", "r.after", "r.reason"])
+          .where("r.chain", "=", projectChain(id))
+          .where("r.object_type", "=", VALUE_OBJECT)
+          .where("r.action", "in", [VALUE_CHANGED, VALUE_REASON])
+          .orderBy("r.seq", "desc")
+          .limit(MAX_FILE_HISTORY)
+          .execute();
+        const opened = await this.db
+          .selectFrom("project.file_value_history")
+          .selectAll()
+          .where("project_id", "=", id)
+          .orderBy("n")
+          .limit(MAX_FILE_HISTORY)
+          .execute();
+        const entries: HistoryFile["entries"] = [
+          ...own
+            .filter((r) => r.object_id)
+            .map((r) => ({
+              id: r.object_id!,
+              kind: r.action === VALUE_REASON ? ("reason" as const) : ("changed" as const),
+              before: valueState(r.before),
+              after: valueState(r.after),
+              reason: r.reason?.slice(0, 500) ?? null,
+              at: r.at.toISOString(),
+              by: r.display_name?.slice(0, 200) ?? null,
+            })),
+          ...opened.map((r) => ({
+            id: r.value_id,
+            kind: r.action,
             before: valueState(r.before),
             after: valueState(r.after),
-            reason: r.reason?.slice(0, 500) ?? null,
+            reason: r.reason,
             at: r.at.toISOString(),
-            by: r.display_name?.slice(0, 200) ?? null,
+            by: r.by_name,
           })),
-        ...opened.map((r) => ({
-          id: r.value_id,
-          kind: r.action,
-          before: valueState(r.before),
-          after: valueState(r.after),
-          reason: r.reason,
-          at: r.at.toISOString(),
-          by: r.by_name,
-        })),
-      ].slice(0, MAX_FILE_HISTORY);
-      if (entries.length) {
-        add(FILES.history, { entries } satisfies HistoryFile);
-        historyCount = entries.length;
+        ].slice(0, MAX_FILE_HISTORY);
+        if (entries.length) {
+          add(FILES.history, { entries } satisfies HistoryFile);
+          historyCount = entries.length;
+        }
       }
-    }
-    // Map data for the static viewer (format 1.4): the OpenStreetMap tiles, water, population and country
-    // figures of the project area.
-    let map: MapDataSummary | null = null;
-    if (includeMap) {
-      const m = await this.map.files({
-        projectId: id,
-        docs: Object.fromEntries(drawings.map((d) => [d.kind, d.doc])),
-        plugins: plugins.map((r) => ({ id: r.plugin_id, enabled: r.enabled })),
+      // Map data for the static viewer (format 1.4): the OpenStreetMap tiles, water, population and country
+      // figures of the project area.
+      let map: MapDataSummary | null = null;
+      if (includeMap) {
+        const m = await this.map.files({
+          projectId: id,
+          docs: Object.fromEntries(drawings.map((d) => [d.kind, d.doc])),
+          plugins: plugins.map((r) => ({ id: r.plugin_id, enabled: r.enabled })),
+        });
+        for (const [name, body] of m.files) add(name, body);
+        map = m.summary;
+      }
+      // The data the project fetched or imported (format 1.6), as far as it fits in what a file may hold.
+      // Each kind is weighed packed and unpacked before it goes in: the file may be up to MAX_MSLAB_BYTES and unpack
+      // to up to the ZIP limit; a kind that no longer fits is left out and named.
+      const got = await this.fetched.files(id, polygons, fetched, (part) => {
+        const packed = part.map(([name, body]) => [name, body, zip.pack(name, body)] as const);
+        const unpacked = part.reduce((n, [, b]) => n + b.length, 0);
+        const bytes = packed.reduce((n, [, , e]) => n + e.head.length + e.body.length + e.dir.length, 0);
+        if (
+          zip.unpacked + unpacked > MSLAB_ZIP_LIMITS.totalBytes - FETCHED_MARGIN_BYTES ||
+          zip.bytes + bytes > MAX_MSLAB_BYTES - FETCHED_MARGIN_BYTES ||
+          zip.count + part.length > MSLAB_ZIP_LIMITS.entries - 10
+        )
+          return false;
+        for (const [name, body, e] of packed) put(name, body, e);
+        return true;
       });
-      for (const [name, body] of m.files) add(name, body);
-      map = m.summary;
-    }
-    // The data the project fetched or imported (format 1.6), as far as it fits in what a file may hold.
-    const held = files.reduce((n, [, b]) => n + b.length, 0);
-    const got = await this.fetched.files(
-      id,
-      polygons,
-      fetched,
-      Math.max(0, MSLAB_ZIP_LIMITS.totalBytes - held - FETCHED_MARGIN_BYTES),
-    );
-    for (const [name, body] of got.files) add(name, body);
-    // The oldest version that holds what the file carries, so that older readers still open it.
-    const formatVersion = got.files.length
-      ? FORMAT_VERSION
-      : commentCount || historyCount || runFileCount
-        ? FORMAT_VERSION_COMMENTS
-        : includeMap
-          ? FORMAT_VERSION_MAP
-          : polygons.length
-            ? FORMAT_VERSION_POLYGONS
-            : resultCount
-              ? FORMAT_VERSION_RESULTS
-              : FORMAT_VERSION_WITHOUT_MAP;
-    add(
-      FILES.attribution,
-      attribution(
-        project,
-        drawings.map((d) => ({ kind: d.kind, doc: d.doc })),
-        runCount,
-        formatVersion,
-        map,
-        got.summary,
-      ),
-    );
+      // The oldest version that holds what the file carries, so that older readers still open it.
+      const formatVersion = got.count
+        ? FORMAT_VERSION
+        : commentCount || historyCount || runFileCount
+          ? FORMAT_VERSION_COMMENTS
+          : includeMap
+            ? FORMAT_VERSION_MAP
+            : polygons.length
+              ? FORMAT_VERSION_POLYGONS
+              : resultCount
+                ? FORMAT_VERSION_RESULTS
+                : FORMAT_VERSION_WITHOUT_MAP;
+      add(
+        FILES.attribution,
+        attribution(
+          project,
+          drawings.map((d) => ({ kind: d.kind, doc: d.doc })),
+          runCount,
+          formatVersion,
+          map,
+          got.summary,
+        ),
+      );
 
-    const manifest: Manifest = {
-      format: FORMAT_NAME,
-      formatVersion,
-      app: { name: "MobSimLab", version: APP_VERSION },
-      createdAt: new Date().toISOString(),
-      project: { id: p.id, name: p.name },
-      includes: includeMap ? { runs: includeRuns, map: true } : { runs: includeRuns },
-      files: Object.fromEntries(files.map(([n, b]) => [n, { sha256: sha256(b), bytes: b.length }])),
-    };
-    const bytes = writeZip([[FILES.manifest, JSON.stringify(manifest, null, 1)], ...files]);
-    await this.projects.logProject(
-      actor,
-      id,
-      "project.exported",
-      null,
-      {
+      const manifest: Manifest = {
+        format: FORMAT_NAME,
         formatVersion,
-        runs: runCount,
-        results: resultCount,
-        comments: commentCount,
-        history: historyCount,
-        map: map ? map.tiles : 0,
-        facts: got.summary.facts,
-        liveTiles: got.summary.liveTiles + got.summary.liveHeights,
-        elevationTiles: got.summary.elevationTiles,
-        populationLayers: got.summary.populationLayers.length,
-        leftOut: got.summary.leftOut,
-        bytes: bytes.length,
-      },
-      this.db,
-    );
-    return { fileName: mslabFileName(p.name), bytes };
+        app: { name: "MobSimLab", version: APP_VERSION },
+        createdAt: new Date().toISOString(),
+        project: { id: p.id, name: p.name },
+        includes: includeMap ? { runs: includeRuns, map: true } : { runs: includeRuns },
+        files: listed,
+      };
+      zip.add(FILES.manifest, JSON.stringify(manifest, null, 1));
+      const bytes = zip.finish();
+      await this.projects.logProject(
+        actor,
+        id,
+        "project.exported",
+        null,
+        {
+          formatVersion,
+          runs: runCount,
+          results: resultCount,
+          comments: commentCount,
+          history: historyCount,
+          map: map ? map.tiles : 0,
+          facts: got.summary.facts,
+          liveTiles: got.summary.liveTiles + got.summary.liveHeights,
+          elevationTiles: got.summary.elevationTiles,
+          populationLayers: got.summary.populationLayers.length,
+          leftOut: got.summary.leftOut,
+          bytes,
+        },
+        this.db,
+      );
+      return {
+        fileName: mslabFileName(p.name),
+        bytes,
+        path,
+        done: () => rm(dir, { recursive: true, force: true }),
+      };
+    } catch (e) {
+      zip.abort();
+      await rm(dir, { recursive: true, force: true });
+      throw e;
+    }
   }
 
   /**
@@ -675,7 +720,11 @@ export class MslabService {
    * by a newer version of a tool are left out and listed in `skipped`.
    * Side effects: audit `project.created` and `project.imported` on the new project's chain.
    */
-  async import(actor: ProjectActor, bytes: Buffer): Promise<ImportOutcome> {
+  async import(
+    actor: ProjectActor,
+    upload: Buffer | { file: string; bytes: number },
+  ): Promise<ImportOutcome> {
+    const bytes = { length: Buffer.isBuffer(upload) ? upload.length : upload.bytes };
     let newId: string;
     let skipped: string[];
     let migratedFrom: string | null;
@@ -683,7 +732,7 @@ export class MslabService {
     try {
       ({ newId, skipped, migratedFrom, queued } = await this.tools.run(
         "mslab-read",
-        bytes,
+        upload,
         async (raw, scratch) => {
           const r = readResult.safeParse(raw);
           if (!r.success) throw new ToolFailedError("mslab-read returned an unexpected result");

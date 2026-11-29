@@ -40,7 +40,9 @@ and bus network for Damascus.
 ## Safety
 
 Files are checked before anything is saved: every file inside must match the checksum in the manifest and the
-published JSON Schemas, and the file must not unpack to more than 512 MB. The upload is read in a separate,
+published JSON Schemas, and the file must not be larger than 1 GB or unpack to more than 2 GB. An administrator
+can set a lower limit with `MOBSIMLAB_MSLAB_MAX_MB`. The upload is written to a temporary file on the server, not
+kept in memory, and read one part at a time in a separate,
 locked-down process with no network and no access to the server's files (see
 [the tool-runner](../../apps/api/src/tool-runner/README.md)).
 
