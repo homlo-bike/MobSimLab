@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { deflateSync } from "node:zlib";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { migrate } from "../src/mslab/migrations.mts";
 import { ToolInputError, ToolRunner } from "../src/tool-runner/runner";
-import { writeZip } from "../src/tool-runner/zip.mts";
+import { openZipFile, readZip, writeZip, ZipFileWriter } from "../src/tool-runner/zip.mts";
 
 /** The sandboxed .mslab reader (ADR-0021): fixtures of each format version, and files it must refuse. */
 const FIXTURES = join(__dirname, "fixtures", "mslab");
@@ -379,5 +380,74 @@ describe("mslab reader", () => {
     expect(out.version).toBe("1.0.0");
     expect([...out.files.keys()]).toEqual(["a", "b"]);
     expect(migrate(new Map(), "1.0.0", steps).version).toBe("1.0.0");
+  });
+});
+
+describe("large mslab files", () => {
+  const runner = new ToolRunner();
+  const tmp = mkdtempSync(join(tmpdir(), "msl-large-test-"));
+  afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+  const onDisk = (name: string, zip: Buffer) => {
+    const file = join(tmp, name);
+    writeFileSync(file, zip);
+    return { file, bytes: zip.length };
+  };
+
+  it("reads a file from disk, one entry at a time, as it reads the same bytes", async () => {
+    const zip = writeZip(folder(join(FIXTURES, "1.0.0")));
+    const fromBytes = await runner.run("mslab-read", zip, async (r) => r);
+    const fromFile = await runner.run("mslab-read", onDisk("a.mslab", zip), async (r, scratch) => {
+      expect((await scratch.read("drawing-railway.json")).length).toBeGreaterThan(0);
+      return r;
+    });
+    expect(fromFile).toEqual(fromBytes);
+  });
+
+  it("refuses a changed or unsafe file on disk as it refuses the bytes", async () => {
+    const changed = folder(join(FIXTURES, "1.0.0"));
+    changed.set(
+      "project.json",
+      Buffer.from(changed.get("project.json")!.toString().replace("Lakeside", "Sea")),
+    );
+    const e = await runner
+      .run("mslab-read", onDisk("b.mslab", writeZip(changed)), async (r) => r)
+      .catch((err: unknown) => err);
+    expect(e).toBeInstanceOf(ToolInputError);
+    expect((e as Error).message).toMatch(/does not match its checksum/);
+    const bomb = await runner
+      .run(
+        "mslab-read",
+        onDisk("c.mslab", writeZip([["bomb.json", Buffer.alloc(8 * 1024 * 1024)]])),
+        async (r) => r,
+      )
+      .catch((err: unknown) => err);
+    expect((bomb as Error).message).toMatch(/ZIP bomb/);
+  });
+
+  it("writes a ZIP to disk entry by entry with the same bytes as in memory, and reads it back lazily", () => {
+    const files: [string, string | Buffer][] = [
+      ["manifest.json", "{}"],
+      ["data/a.json", JSON.stringify({ a: 1 })],
+      ["fetched/osm-1.osm.pbf", Buffer.alloc(300_000, 7)],
+    ];
+    const path = join(tmp, "w.zip");
+    const w = new ZipFileWriter(path);
+    for (const [n, v] of files) w.add(n, v);
+    const size = w.finish();
+    const bytes = readFileSync(path);
+    expect(size).toBe(bytes.length);
+    expect(bytes.equals(writeZip(files))).toBe(true);
+
+    const limits = { zipBytes: 1e9, entries: 100, fileBytes: 1e9, totalBytes: 1e9, maxRatio: 1e6 };
+    const lazy = openZipFile(path, limits);
+    try {
+      expect([...lazy.keys()]).toEqual(files.map(([n]) => n));
+      expect(lazy.sizeOf("fetched/osm-1.osm.pbf")).toBe(300_000);
+      expect(lazy.get("data/a.json")!.toString()).toBe('{"a":1}');
+      expect(new Map(lazy)).toEqual(readZip(bytes, limits));
+      expect(() => openZipFile(path, { ...limits, totalBytes: 1000 })).toThrow(/unpacks to more than/);
+    } finally {
+      lazy.close();
+    }
   });
 });

@@ -291,18 +291,20 @@ export class MslabFetchedService {
   ) {}
 
   /**
-   * Purpose: the files of the project's fetched and imported data for a `.mslab` file.
+   * Purpose: the files of the project's fetched and imported data for a `.mslab` file, handed over one kind at a
+   * time so the file is written as it goes and never held whole in memory.
    * Inputs: the project, its area polygons (GLO-30 tiles outside the full-detail ones are saved at about 90 m),
-   * which kinds to save, and how many bytes the files may take together; a kind that no longer fits is left out
-   * and named in the summary. Output: the files and what they hold. Side effects: none.
+   * which kinds to save, and `take`, which writes a kind's files when they still fit and says whether it did; a
+   * kind that no longer fits is left out and named in the summary. The largest kind (the map extract) comes last.
+   * Output: how many files were written and what they hold. Side effects: none of its own.
    */
   async files(
     projectId: string,
     polygons: readonly AreaPolygon[],
     choice: FetchedChoice,
-    budgetBytes: number,
-  ): Promise<{ files: [string, Buffer][]; summary: FetchedSummary }> {
-    const files: [string, Buffer][] = [];
+    write: (part: [string, Buffer][]) => boolean,
+  ): Promise<{ count: number; summary: FetchedSummary }> {
+    let count = 0;
     const summary: FetchedSummary = {
       facts: 0,
       liveTiles: 0,
@@ -314,16 +316,13 @@ export class MslabFetchedService {
       osmVia: null,
       leftOut: [],
     };
-    let left = budgetBytes;
     /** Adds a kind's files when they fit; otherwise names the kind as left out. */
     const take = (label: string, part: [string, Buffer][]): boolean => {
-      const bytes = part.reduce((s, [, b]) => s + b.length, 0);
-      if (bytes > left) {
+      if (!write(part)) {
         summary.leftOut.push(label);
         return false;
       }
-      left -= bytes;
-      files.push(...part);
+      count += part.length;
       return true;
     };
 
@@ -378,7 +377,7 @@ export class MslabFetchedService {
         summary.osmVia = part.via;
       }
     }
-    return { files, summary };
+    return { count, summary };
   }
 
   /** Purpose: the extract of the project's current OpenStreetMap import, in parts, with its index. */

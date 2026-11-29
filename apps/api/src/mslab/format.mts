@@ -58,8 +58,8 @@ export const FORMAT_NAME = "mslab";
 /** Media type of a `.mslab` file. */
 export const MSLAB_MEDIA_TYPE = "application/vnd.mobsimlab.project+zip";
 
-/** Largest `.mslab` file accepted for import. */
-export const MAX_MSLAB_BYTES = 200 * 1024 * 1024;
+/** Largest `.mslab` file a MobSimLab saves or opens (an instance may open less: MOBSIMLAB_MSLAB_MAX_MB). */
+export const MAX_MSLAB_BYTES = 1024 * 1024 * 1024;
 
 /** ZIP limits for import (05 §3.3): entries, sizes and compression ratio. */
 export const MSLAB_ZIP_LIMITS = {
@@ -67,7 +67,7 @@ export const MSLAB_ZIP_LIMITS = {
   entries: 5000,
   // A road run's network is up to 64 MB of text (db/migrations/0009_road_runs.sql).
   fileBytes: 70 * 1024 * 1024,
-  totalBytes: 512 * 1024 * 1024,
+  totalBytes: 2 * 1024 * 1024 * 1024,
   maxRatio: 500,
 } as const;
 

@@ -99,7 +99,7 @@ project works without downloading it again.
   width × height float32 values, and every feature line; the API checks the indexes and lines once more.
 - Project preferences → Saved project files switches decide which kinds a file holds (`facts`, `economy`,
   `otherFetched`, `liveTiles`, `elevation`, `population`, `uploads` `=false` on the export). A kind that would
-  take the file beyond the 512 MB a file may unpack to is left out and named in `ATTRIBUTION.md`. Only a file
+  take the file beyond what a file may hold (see Large files below) is left out and named in `ATTRIBUTION.md`. Only a file
   holding fetched data is saved as 1.6.0. `tools/static-site/add-projects.mjs` reads 1.0 to 1.6.
 - `fetched/osm.json` and `fetched/osm-<n>.osm.pbf` (added 2026-11-25, the day 1.6.0 was introduced): the
   OpenStreetMap extract the project's current import cut to the project area, in parts of at most 48 MB, with its
@@ -118,3 +118,17 @@ project works without downloading it again.
   four decimals) and read from the project before the depth service. Both are location facts of the group
   `otherFetched`, with the OpenStreetMap areas the benefit catchments look up, so `fetched/facts.json` carries
   them without a change to the format.
+
+## Large files (2026-11-29)
+
+- A file may be up to 1 GB (`MAX_MSLAB_BYTES`) and unpack to up to 2 GB; each file inside stays at most 70 MB,
+  and there is no ZIP64. An instance may open less: `MOBSIMLAB_MSLAB_MAX_MB` (1 to 1024, default 1024).
+- Saving writes the ZIP to a temporary file one entry at a time (`ZipFileWriter`), weighing each kind of fetched
+  data packed and unpacked before it goes in, and streams the file to the browser; the manifest is the last
+  entry. Readers find entries by name, so the order does not matter.
+- Opening writes the upload to a temporary file (`mslab/upload.ts`, only for a signed-in person) and hands the
+  sandboxed reader that one file to read (`--allow-fs-read` for that path only, stdin empty). The reader opens it
+  with the same ZIP checks and unpacks one entry at a time (`openZipFile`), so neither the API nor the sandbox
+  holds the whole file in memory. The reader may run for up to 10 CPU minutes.
+- The format version stays 1.6.0: the files inside are the same, only the limits changed. A MobSimLab from before
+  this change refuses a file over 200 MB as too large.
