@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { type Me, send } from "../session/api";
-import { AgentIcon, ShieldIcon, SlidersIcon, UserIcon } from "./icons";
+import { AgentIcon, DocIcon, InfoIcon, PlayIcon, ShieldIcon, UserIcon } from "./icons";
 import { anchorOf, Popover } from "./Popover";
 import { serverName } from "./serverNames";
 
@@ -17,23 +17,62 @@ export function initials(name: string | null | undefined): string {
   return letters.toUpperCase();
 }
 
+/**
+ * The person's round picture: their profile picture from the sign-in provider (Authentik's avatar, for example),
+ * or their initials when there is none or it does not load.
+ */
+export function Avatar({
+  name,
+  picture,
+  className = "h-9 w-9",
+}: {
+  name: string;
+  /** The picture's version from `Me` (null: none). */
+  picture: string | null | undefined;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState<string | null>(null);
+  const shown = picture && failed !== picture;
+  return (
+    <span className={`avatar overflow-hidden ${className}`} aria-hidden="true">
+      {shown ? (
+        <img
+          src={`/api/auth/picture?v=${encodeURIComponent(picture)}`}
+          alt=""
+          className="h-full w-full object-cover"
+          onError={() => setFailed(picture)}
+        />
+      ) : (
+        initials(name)
+      )}
+    </span>
+  );
+}
+
 export type SettingsSection = "user" | "app" | "server";
 
 /**
- * The account button and its menu: user settings, app settings, connected agents, admin settings (Owners and
- * Admins only) and sign out.
+ * The account button and its menu: user settings (with the app settings), connected agents, admin settings
+ * (Owners and Admins only), the guide, the tour (in a project), About, and sign out.
  */
 export function UserMenu({
   me,
   onSettings,
   onAgents,
   onAdmin,
+  onGuide,
+  onTour,
+  onAbout,
   onSignedOut,
 }: {
   me: Me;
   onSettings: (s: SettingsSection) => void;
   onAgents: () => void;
   onAdmin: () => void;
+  onGuide: () => void;
+  /** Starts the project tour; absent outside a project. */
+  onTour?: (() => void) | null;
+  onAbout: () => void;
   onSignedOut: () => void;
 }) {
   const { t } = useI18n();
@@ -64,18 +103,20 @@ export function UserMenu({
     <>
       <button
         type="button"
-        className="avatar h-10 w-10 hover:ring-2 hover:ring-blue-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        className="shrink-0 rounded-full hover:ring-2 hover:ring-blue-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         aria-label={t("user.menu")}
+        title={t("user.menu")}
         aria-haspopup="menu"
         aria-expanded={Boolean(at)}
+        data-tour="help"
         onClick={(e) => setAt(at ? null : anchorOf(e.currentTarget))}
       >
-        {initials(name)}
+        <Avatar name={name} picture={user.picture} className="h-10 w-10" />
       </button>
       {at && (
         <Popover at={at} align="right" label={t("user.menu")} onClose={() => setAt(null)}>
           <div className="flex items-center gap-3 border-b border-slate-200 px-3 pt-2 pb-3">
-            <span className="avatar h-11 w-11">{initials(name)}</span>
+            <Avatar name={name} picture={user.picture} className="h-11 w-11" />
             <div className="min-w-0">
               <div className="truncate font-semibold">{name}</div>
               <div className="truncate text-xs text-slate-500">
@@ -90,13 +131,6 @@ export function UserMenu({
             <span>
               {t("user.userSettings")}
               <span className={sub}>{t("user.userSettingsHint")}</span>
-            </span>
-          </button>
-          <button type="button" role="menuitem" className="menu-item" onClick={run(() => onSettings("app"))}>
-            <SlidersIcon />
-            <span>
-              {t("user.appSettings")}
-              <span className={sub}>{t("user.appSettingsHint")}</span>
             </span>
           </button>
           {agents && (
@@ -117,6 +151,27 @@ export function UserMenu({
               </button>
             </>
           )}
+          <div className="caps px-3 pt-3 pb-1">{t("help.menu")}</div>
+          <button type="button" role="menuitem" className="menu-item" onClick={run(onGuide)}>
+            <DocIcon />
+            <span>
+              {t("guide.title")}
+              <span className={sub}>{t("guide.hint")}</span>
+            </span>
+          </button>
+          {onTour && (
+            <button type="button" role="menuitem" className="menu-item" onClick={run(onTour)}>
+              <PlayIcon />
+              <span>
+                {t("help.tour")}
+                <span className={sub}>{t("help.tourHint")}</span>
+              </span>
+            </button>
+          )}
+          <button type="button" role="menuitem" className="menu-item" onClick={run(onAbout)}>
+            <InfoIcon />
+            {t("about.title")}
+          </button>
           {!local && (
             <>
               <hr className="my-1.5 border-slate-200" />

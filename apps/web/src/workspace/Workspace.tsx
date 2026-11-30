@@ -83,15 +83,20 @@ import { can, type Project, type ProjectsApi } from "../projects/api";
 import {
   BackIcon,
   CargoBikeIcon,
+  CheckCircleIcon,
+  ErrorIcon,
   GearIcon,
   LayersIcon,
   PenIcon,
   PlayIcon,
   RedoIcon,
   SchematicIcon,
+  SyncIcon,
   TableIcon,
   UndoIcon,
+  WarningIcon,
 } from "../shell/icons";
+import { ProjectName } from "./ProjectName";
 import { ChecksProvider } from "../shell/checks";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { PINNED_LAYERS, type PinnedLayer, PinnedLayersContext } from "../map/pinnedLayers";
@@ -230,6 +235,7 @@ export function Workspace({
   onHome,
   onAbout,
   onOpenProject,
+  onTourReady,
   existingRailways = false,
   userId = null,
   onRefreshSession,
@@ -247,6 +253,8 @@ export function Workspace({
   onAbout: () => void;
   /** Open another project (a notice of a new comment there was chosen in the bell). */
   onOpenProject?: (id: string) => void;
+  /** Hands the account menu a way to start this project's tour (null once the project closes). */
+  onTourReady?: (start: (() => void) | null) => void;
   /** Draw existing railways from OpenStreetMap in the railway tool (app setting). */
   existingRailways?: boolean;
   /** The signed-in person, so they can edit and delete their own comments. */
@@ -314,6 +322,10 @@ export function Workspace({
   // The track topology last built in the railway tool, so street lines wait at its level crossings.
   const [railTopology, setRailTopology] = useState<unknown>(null);
   const [touring, setTouring] = useState(false);
+  useEffect(() => {
+    onTourReady?.(() => setTouring(true));
+    return () => onTourReady?.(null);
+  }, [onTourReady]);
   // The object whose comments show in a dialog: a notice in the bell was chosen.
   const [commentsOf, setCommentsOf] = useState<{ type: CommentNotice["objectType"]; id: string } | null>(
     null,
@@ -932,6 +944,7 @@ export function Workspace({
   const top = (
     <TopBar
       brand={brand}
+      short
       onHome={onHome}
       onAbout={onAbout}
       account={account}
@@ -963,7 +976,8 @@ export function Workspace({
               </>
             )}
             <ChecksMenu notices={notices} onOpenNotice={openNotice} objectLabel={noticeLabel} />
-            <HelpMenu onTour={() => setTouring(true)} />
+            {/* Help is in the account menu; the static viewer has none. */}
+            {!account && <HelpMenu onTour={() => setTouring(true)} />}
           </>
         )
       }
@@ -972,7 +986,11 @@ export function Workspace({
         <BackIcon />
       </button>
       <span className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-700">
-        <span className="truncate font-medium">{project?.name ?? "…"}</span>
+        {project && editable ? (
+          <ProjectName api={api} project={project} onRenamed={setProject} />
+        ) : (
+          <span className="truncate font-medium">{project?.name ?? "…"}</span>
+        )}
         {project && !editable && (
           <span className="tag bg-slate-100 text-slate-700">
             {commenter ? t("comments.canComment") : t("project.viewOnly")}
@@ -1656,40 +1674,62 @@ function SaveStatus({ drawings, onRetry }: { drawings: Drawings; onRetry: () => 
     return () => clearTimeout(timer);
   }, [drawings.restored]);
   if (s === "conflict") return null;
-  // A refused save never reads as saved: it says so, with a way to try again.
-  if (s === "failed")
-    return (
-      <span className="flex min-w-0 items-center gap-1.5 text-xs text-red-700">
-        <span
-          role="status"
-          className="max-w-56 truncate"
-          title={t("save.failed", { error: drawings.error ?? "" })}
-        >
-          {t("save.failed", { error: drawings.error ?? "" })}
-        </span>
-        <button type="button" className="btn min-h-8 shrink-0 px-2 text-xs" onClick={onRetry}>
-          {t("save.retry")}
-        </button>
-      </span>
-    );
-  const text =
-    restoredNote && (s === "saved" || s === "saving")
+  // A symbol only (green check, grey arrows, yellow warning, red error) to leave the top bar to the project and
+  // its tabs; the words are its tooltip and are read out.
+  const failed = s === "failed";
+  const text = failed
+    ? t("save.failed", { error: drawings.error ?? "" })
+    : restoredNote && (s === "saved" || s === "saving")
       ? t("save.restored")
       : s === "saved"
         ? t("save.saved")
         : s === "saving"
           ? t("save.saving")
-          : s === "offline"
-            ? t("save.offline")
-            : t("save.failed", { error: drawings.error ?? "" });
+          : t("save.offline");
+  const icon = failed ? (
+    <ErrorIcon />
+  ) : s === "offline" ? (
+    <WarningIcon />
+  ) : s === "saving" ? (
+    <SyncIcon />
+  ) : (
+    <CheckCircleIcon />
+  );
+  const colour = failed
+    ? "text-red-600"
+    : s === "offline"
+      ? "text-amber-500"
+      : s === "saving"
+        ? "text-slate-400"
+        : "text-green-600";
+  // A refused save never reads as saved: its symbol is a button that tries again.
+  if (failed)
+    return (
+      <button
+        type="button"
+        className={`icon-btn shrink-0 ${colour}`}
+        title={`${text} · ${t("save.retry")}`}
+        aria-label={`${text} · ${t("save.retry")}`}
+        data-tour="save"
+        onClick={onRetry}
+      >
+        {icon}
+        <span role="status" className="sr-only">
+          {text}
+        </span>
+      </button>
+    );
   return (
     <span
-      role="status"
       title={text}
       data-tour="save"
-      className={`hidden max-w-56 truncate text-xs sm:inline ${s === "offline" ? "text-red-700" : "text-slate-500"}`}
+      data-save-status={s}
+      className={`inline-flex h-8 w-7 shrink-0 items-center justify-center ${colour}`}
     >
-      {text}
+      {icon}
+      <span role="status" className="sr-only">
+        {text}
+      </span>
     </span>
   );
 }

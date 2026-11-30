@@ -18,6 +18,7 @@ import { AuthService } from "./auth/auth.service";
 import { CommentNoticesController, CommentsController } from "./comments/comments.controller";
 import { CommentsService } from "./comments/comments.service";
 import { OidcService } from "./auth/oidc.service";
+import { PictureService } from "./auth/picture.service";
 import { SessionService } from "./auth/session.service";
 import { ConfigModule } from "./config/config.module";
 import { CredentialsAtRest } from "./config/credentials-at-rest";
@@ -111,6 +112,7 @@ export class AppModule {
         { provide: PanoramaxClient, useFactory: () => new PanoramaxClient() },
         CommentsService,
         OidcService,
+        PictureService,
         ProjectsService,
         RateLimitService,
         SessionService,
