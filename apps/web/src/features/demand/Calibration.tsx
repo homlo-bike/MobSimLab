@@ -167,7 +167,7 @@ export function ObservedCard({
       <p className="mt-2 text-sm text-slate-600">{t("dem.obs.intro")}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {SHARE_MODES.map((m) => (
-          <label key={m} className="block text-sm">
+          <label key={m} className="flex flex-col justify-between text-sm">
             <span className="font-medium">{t("dem.obs.share", { mode: t(MODE_LABEL[m]) })}</span>
             <input
               key={`${m}:${o.shares?.[m] ?? ""}`}
@@ -182,7 +182,7 @@ export function ObservedCard({
             />
           </label>
         ))}
-        <label className="block text-sm">
+        <label className="flex flex-col justify-between text-sm">
           <span className="font-medium">{t("dem.obs.carKm")}</span>
           <input
             key={`km:${o.meanCarKm ?? ""}`}

@@ -385,6 +385,9 @@ export const tablesZh = {
   "tt.tbl.railError": "无法规划铁路线路：{error}",
   "tt.tbl.gtfsError": "无法生成 GTFS 数据：{error}",
   "tt.tbl.empty": "还没有线路。请在“创建”标签页绘制一条街道线路或带运营线路的铁路。",
+  "tt.tbl.drawingErrors":
+    "铁路图纸有错误，因此铁路线路还没有时刻表和车辆运用。请在“创建”选项卡中修正：顶部的“检查”会列出每个错误并显示其位置。",
+  "tt.tbl.drawingErrorsShow": "显示错误（{count}）",
   "tt.tbl.departures": "发车时刻，{day}",
   "tt.tbl.line": "线路",
   "tt.tbl.noTrips": "该日类型没有班次。",

@@ -557,9 +557,6 @@ export const editorsRu = {
   "setup.lay.mode": "Разметка улицы",
   "setup.lay.osm": "По OSM",
   "setup.lay.custom": "Своя разметка",
-  "setup.lay.osmNote":
-    "Эти полосы взяты из OpenStreetMap. Настройте улицу, чтобы их изменить: вы начнёте с этих полос.",
-  "setup.lay.customise": "Настроить эту улицу",
   "setup.lay.sections": "Участки, слева направо",
   "setup.lay.optionLabel": "{name}, {width} м",
   "setup.lay.total": "Всего {total} м",

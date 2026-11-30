@@ -545,8 +545,6 @@ export const editorsAr = {
   "setup.lay.mode": "تخطيط الشارع",
   "setup.lay.osm": "افتراضي OSM",
   "setup.lay.custom": "تخطيط مخصّص",
-  "setup.lay.osmNote": "هذه الحارات من OpenStreetMap. خصّص الشارع لتغييرها: تبدأ من هذه الحارات.",
-  "setup.lay.customise": "خصّص هذا الشارع",
   "setup.lay.sections": "الأقسام، من اليسار إلى اليمين",
   "setup.lay.optionLabel": "{name}، {width} م",
   "setup.lay.total": "المجموع {total} م",

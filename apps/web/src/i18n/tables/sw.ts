@@ -401,6 +401,9 @@ export const tablesSw = {
     "Vipakuliwa vina kila njia kwa kila aina ya siku: CSV kila muda wa kituo na zamu ya gari lake, PDF ukurasa mmoja kwa kila njia na aina ya siku, na mlisho wa GTFS aina nne za siku pamoja na sikukuu za umma za mradi.",
   "tt.tbl.railError": "Njia za reli hazikuweza kupangwa: {error}",
   "tt.tbl.gtfsError": "Mlisho wa GTFS haukuweza kutengenezwa: {error}",
+  "tt.tbl.drawingErrors":
+    "Mchoro wa reli una makosa, kwa hiyo njia za reli bado hazina ratiba wala vitalu vya magari. Yarekebishe kwenye kichupo cha «Unda»: «Ukaguzi» juu huorodhesha kila kosa na kuonyesha lilipo.",
+  "tt.tbl.drawingErrorsShow": "Onyesha makosa ({count})",
   "tt.tbl.empty":
     "Bado hakuna njia. Chora njia ya barabarani au reli yenye njia za huduma katika kichupo cha Unda.",
   "tt.tbl.departures": "Kuondoka, {day}",

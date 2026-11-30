@@ -511,9 +511,6 @@ export const editorsId = {
   "setup.lay.mode": "Tata letak jalan",
   "setup.lay.osm": "Bawaan OSM",
   "setup.lay.custom": "Tata letak sendiri",
-  "setup.lay.osmNote":
-    "Lajur ini berasal dari OpenStreetMap. Sesuaikan jalan untuk mengubahnya: Anda mulai dari lajur ini.",
-  "setup.lay.customise": "Sesuaikan jalan ini",
   "setup.lay.sections": "Bagian, dari kiri ke kanan",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Total {total} m",

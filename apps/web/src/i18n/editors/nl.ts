@@ -516,9 +516,6 @@ export const editorsNl = {
   "setup.lay.mode": "Straatindeling",
   "setup.lay.osm": "OSM-standaard",
   "setup.lay.custom": "Eigen indeling",
-  "setup.lay.osmNote":
-    "Deze rijstroken komen uit OpenStreetMap. Pas de straat aan om ze te wijzigen: u begint met deze rijstroken.",
-  "setup.lay.customise": "Deze straat aanpassen",
   "setup.lay.sections": "Stroken, van links naar rechts",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Totaal {total} m",

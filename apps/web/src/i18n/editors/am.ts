@@ -496,8 +496,6 @@ export const editorsAm = {
   "setup.lay.mode": "የመንገድ አደረጃጀት",
   "setup.lay.osm": "OSM ነባሪ",
   "setup.lay.custom": "የራስ አደረጃጀት",
-  "setup.lay.osmNote": "እነዚህ መስመሮች ከOpenStreetMap የመጡ ናቸው። ለመለወጥ መንገዱን ያብጁ፦ ከእነዚህ መስመሮች ይጀምራሉ።",
-  "setup.lay.customise": "ይህን መንገድ አብጅ",
   "setup.lay.sections": "ክፍሎች፣ ከግራ ወደ ቀኝ",
   "setup.lay.optionLabel": "{name}፣ {width} ሜ",
   "setup.lay.total": "ጠቅላላ {total} ሜ",

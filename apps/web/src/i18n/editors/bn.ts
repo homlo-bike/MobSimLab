@@ -506,9 +506,6 @@ export const editorsBn = {
   "setup.lay.mode": "রাস্তার বিন্যাস",
   "setup.lay.osm": "OSM ডিফল্ট",
   "setup.lay.custom": "নিজের বিন্যাস",
-  "setup.lay.osmNote":
-    "এই লেনগুলো OpenStreetMap থেকে। বদলাতে রাস্তাটি নিজের মতো করুন: এই লেনগুলো থেকেই শুরু করবেন।",
-  "setup.lay.customise": "এই রাস্তা নিজের মতো করুন",
   "setup.lay.sections": "অংশ, বাঁ থেকে ডানে",
   "setup.lay.optionLabel": "{name}, {width} মি",
   "setup.lay.total": "মোট {total} মি",

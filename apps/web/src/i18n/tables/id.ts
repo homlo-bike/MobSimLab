@@ -395,6 +395,9 @@ export const tablesId = {
   "tt.tbl.railError": "Jalur kereta tidak dapat direncanakan: {error}",
   "tt.tbl.gtfsError": "Feed GTFS tidak dapat dibuat: {error}",
   "tt.tbl.empty": "Belum ada jalur. Gambar jalur jalan atau rel dengan jalur layanan di tab Buat.",
+  "tt.tbl.drawingErrors":
+    "Gambar jalur kereta memiliki kesalahan, jadi jalur kereta belum memiliki jadwal atau blok kendaraan. Perbaiki di tab «Buat»: «Pemeriksaan» di bagian atas mencantumkan setiap kesalahan dan menunjukkan letaknya.",
+  "tt.tbl.drawingErrorsShow": "Tampilkan kesalahan ({count})",
   "tt.tbl.departures": "Keberangkatan, {day}",
   "tt.tbl.line": "Jalur",
   "tt.tbl.noTrips": "Tidak ada perjalanan pada jenis hari ini.",

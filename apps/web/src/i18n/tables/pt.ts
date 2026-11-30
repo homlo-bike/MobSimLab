@@ -399,6 +399,9 @@ export const tablesPt = {
   "tt.tbl.railError": "Não foi possível planejar as linhas ferroviárias: {error}",
   "tt.tbl.gtfsError": "Não foi possível criar o feed GTFS: {error}",
   "tt.tbl.empty": "Ainda não há linhas. Desenhe uma linha de rua ou uma ferrovia com linhas na aba Criar.",
+  "tt.tbl.drawingErrors":
+    "O desenho ferroviário tem erros, por isso as linhas ferroviárias ainda não têm horários nem blocos de veículos. Corrija-os na aba «Criar»: «Verificações», no topo, lista cada erro e mostra onde está.",
+  "tt.tbl.drawingErrorsShow": "Mostrar os erros ({count})",
   "tt.tbl.departures": "Partidas, {day}",
   "tt.tbl.line": "Linha",
   "tt.tbl.noTrips": "Nenhuma viagem neste tipo de dia.",

@@ -508,9 +508,6 @@ export const editorsMr = {
   "setup.lay.mode": "रस्त्याची मांडणी",
   "setup.lay.osm": "OSM मूळ",
   "setup.lay.custom": "स्वतःची मांडणी",
-  "setup.lay.osmNote":
-    "या लेन OpenStreetMap मधून आहेत. त्या बदलण्यासाठी रस्ता सानुकूल करा: तुम्ही याच लेनपासून सुरू करता.",
-  "setup.lay.customise": "हा रस्ता सानुकूल करा",
   "setup.lay.sections": "भाग, डावीकडून उजवीकडे",
   "setup.lay.optionLabel": "{name}, {width} मी",
   "setup.lay.total": "एकूण {total} मी",

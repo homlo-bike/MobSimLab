@@ -805,7 +805,11 @@ function JunctionForm({
           ))}
         </ul>
       )}
-      <div role="group" aria-label={t("setup.junction.lights")} className="seg [&>button]:min-h-11">
+      <div
+        role="group"
+        aria-label={t("setup.junction.lights")}
+        className="seg [&>button]:min-h-11 [&>button]:min-w-0 [&>button]:py-1 [&>button]:leading-tight [&>button]:whitespace-normal"
+      >
         <button type="button" aria-pressed={state === "osm"} disabled={!editable} onClick={() => onSet(null)}>
           {t("setup.junction.asOsm")}
         </button>
@@ -937,8 +941,10 @@ function MultiStreetForm({
           ).map(([field, label, win]) => {
             const v = sameOf(field);
             return (
-              <label key={field} className="flex flex-col gap-1 text-sm">
-                <span>{t(label, { from: clock(win?.[0]), to: clock(win?.[1]) })}</span>
+              <label key={field} className="flex flex-col justify-between gap-1 text-sm">
+                <span className="text-balance">
+                  {t(label, { from: clock(win?.[0]), to: clock(win?.[1]) })}
+                </span>
                 <span className="flex items-center gap-1.5">
                   <input
                     type="number"
@@ -1074,17 +1080,7 @@ function StreetForm({
           onChange={(sections) => onPatch({ ...OSM_LANES, sections })}
         />
       ) : (
-        <>
-          <CrossSection e={e} oneway={e.oneway} lanes={lanes} />
-          <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <p className="text-sm text-slate-700">{t("setup.lay.osmNote")}</p>
-            {editable && (
-              <button type="button" className="btn btn-dark w-full" onClick={customise}>
-                {t("setup.lay.customise")}
-              </button>
-            )}
-          </div>
-        </>
+        <CrossSection e={e} oneway={e.oneway} lanes={lanes} />
       )}
 
       <fieldset disabled={!editable} className="flex flex-col gap-3.5">
@@ -1109,8 +1105,10 @@ function StreetForm({
                   ],
                 ] as const
               ).map(([field, label, win]) => (
-                <label key={field} className="flex flex-col gap-1 text-sm">
-                  <span>{t(label, { from: clock(win?.[0]), to: clock(win?.[1]) })}</span>
+                <label key={field} className="flex flex-col justify-between gap-1 text-sm">
+                  <span className="text-balance">
+                    {t(label, { from: clock(win?.[0]), to: clock(win?.[1]) })}
+                  </span>
                   <span className="flex items-center gap-1.5">
                     <input
                       type="number"

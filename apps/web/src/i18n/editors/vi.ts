@@ -488,9 +488,6 @@ export const editorsVi = {
   "setup.lay.mode": "Bố trí đường",
   "setup.lay.osm": "Mặc định OSM",
   "setup.lay.custom": "Bố trí riêng",
-  "setup.lay.osmNote":
-    "Các làn này lấy từ OpenStreetMap. Tùy chỉnh con đường để thay đổi: bạn bắt đầu từ các làn này.",
-  "setup.lay.customise": "Tùy chỉnh đường này",
   "setup.lay.sections": "Các phần, từ trái sang phải",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Tổng {total} m",

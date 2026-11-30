@@ -471,8 +471,6 @@ export const editorsZh = {
   "setup.lay.mode": "街道布置",
   "setup.lay.osm": "OSM 默认",
   "setup.lay.custom": "自定义布置",
-  "setup.lay.osmNote": "这些车道来自 OpenStreetMap。要更改,请自定义这条街道:从这些车道开始。",
-  "setup.lay.customise": "自定义这条街道",
   "setup.lay.sections": "分段,从左到右",
   "setup.lay.optionLabel": "{name},{width} 米",
   "setup.lay.total": "共 {total} 米",

@@ -485,9 +485,6 @@ export const editorsJa = {
   "setup.lay.mode": "道路の配置",
   "setup.lay.osm": "OSM 標準",
   "setup.lay.custom": "カスタム配置",
-  "setup.lay.osmNote":
-    "これらの車線は OpenStreetMap のものです。変えるには通りをカスタマイズします:この車線から始めます。",
-  "setup.lay.customise": "この通りをカスタマイズ",
   "setup.lay.sections": "区画(左から右)",
   "setup.lay.optionLabel": "{name}、{width} m",
   "setup.lay.total": "合計 {total} m",

@@ -36,6 +36,9 @@ import {
   type VehicleBlock,
 } from "../src/features/timetables/blocks";
 
+import { errorWithMsg } from "../src/i18n/engine";
+import type { Network } from "../src/features/railways/types";
+
 const H = 3600;
 
 afterEach(cleanup);
@@ -329,6 +332,81 @@ describe("timetables in the Tables tab", () => {
   it("says when there is nothing to schedule", () => {
     render(<TimetableTables railway={null} streetLines={null} preferences={null} />);
     expect(screen.getByText(/No lines yet/)).toBeTruthy();
+  });
+
+  it("says in a sentence that the railway drawing has errors, and lists them on request", async () => {
+    const station = (id: number, x: number) => ({
+      id,
+      name: `S${id}`,
+      x,
+      y: 0,
+      rotation_deg: 0,
+      level: "street" as const,
+      side_platforms: 2,
+      island_platforms: 0,
+      platform_length_m: 120,
+    });
+    const railway = {
+      origin: [4.9, 52.37],
+      mode: "metro",
+      stations: [station(1, 0), station(2, 2000)],
+      tracks: [
+        {
+          id: 10,
+          name: "Main",
+          start: { type: "station", station: 1, end: 1, tracks: [0, 1] },
+          end: { type: "station", station: 2, end: 0, tracks: [0, 1] },
+          points: [],
+          tracks: 2,
+          level: "street",
+          power: "auto",
+          use: "running",
+          bed: "auto",
+          lead_start_m: 30,
+          lead_end_m: 30,
+        },
+      ],
+      switches: [],
+      lines: [
+        {
+          id: "M1",
+          name: "M1",
+          color: "#0055aa",
+          stations: [1, 2],
+          vehicle: "alstom_metropolis-amsterdam-m5-6-car",
+          units: 1,
+          first_min: 300,
+          last_min: 1440,
+          peak_headway_min: 5,
+          offpeak_headway_min: 10,
+        },
+      ],
+    } as unknown as Network;
+    const errors = "track 3: radius below the minimum; switch 4: overlaps track 7";
+    const loadRail = () =>
+      Promise.reject(
+        errorWithMsg(`the design has errors: ${errors}`, {
+          key: "rail.model.design_has_errors",
+          args: { errors },
+        }),
+      );
+    render(
+      <TimetableTables
+        railway={railway}
+        streetLines={null}
+        preferences={{ values: {} }}
+        loadRail={loadRail as never}
+      />,
+    );
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toMatch(/The railway drawing has errors/);
+    expect(alert.textContent).not.toMatch(/could not be planned/);
+    fireEvent.click(within(alert).getByText("Show the errors (2)"));
+    expect(
+      within(alert)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual(["track 3: radius below the minimum", "switch 4: overlaps track 7"]);
   });
 });
 

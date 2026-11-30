@@ -517,9 +517,6 @@ export const editorsUz = {
   "setup.lay.mode": "Ko'cha rejasi",
   "setup.lay.osm": "OSM bo'yicha",
   "setup.lay.custom": "O'z rejam",
-  "setup.lay.osmNote":
-    "Bu yo'laklar OpenStreetMap'dan olingan. O'zgartirish uchun ko'chani sozlang: shu yo'laklardan boshlaysiz.",
-  "setup.lay.customise": "Bu ko'chani sozlash",
   "setup.lay.sections": "Bo'laklar, chapdan o'ngga",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Jami {total} m",
