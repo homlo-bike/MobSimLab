@@ -26,6 +26,7 @@ import { AuthRateLimit } from "../iam/rate-limit.service";
 import { Public, Requires } from "../iam/requires";
 import { AuthService } from "./auth.service";
 import { describeOidcError, OidcNotConfiguredError, OidcService } from "./oidc.service";
+import { PictureService, pictureUrl } from "./picture.service";
 import { ABSOLUTE_MS, hashToken, type MslRequest, SessionService } from "./session.service";
 
 /** The project layers a person can keep shown on every map tab (web `PINNED_LAYERS`). */
@@ -82,6 +83,7 @@ export class AuthController {
     private readonly auth: AuthService,
     private readonly sessions: SessionService,
     private readonly audit: AuditService,
+    private readonly pictures: PictureService,
     @Inject(DATABASE) private readonly db: Database,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -98,10 +100,12 @@ export class AuthController {
     const prefs = s
       ? await this.db
           .selectFrom("iam.user")
-          .select("preferences")
+          .select(["preferences", "picture_url", "picture_hash", "picture_checked_at"])
           .where("id", "=", s.actor.userId)
           .executeTakeFirst()
       : undefined;
+    // A picture changed at the sign-in provider shows up within the hour, without signing out.
+    if (s && prefs) this.pictures.refreshIfStale(s.actor.userId, prefs.picture_url, prefs.picture_checked_at);
     return {
       instance: {
         mode: inst.mode,
@@ -117,11 +121,37 @@ export class AuthController {
             role: s.actor.role,
             email: s.email,
             displayName: s.displayName,
+            // The profile picture's version (`GET /api/auth/picture?v=...`), or null when there is none.
+            picture: prefs?.picture_hash ?? null,
             preferences: preferencesBody.catch({}).parse(prefs?.preferences ?? {}),
           }
         : undefined,
       csrfToken: s ? this.sessions.csrfToken(s.tokenHash) : undefined,
     };
+  }
+
+  /**
+   * Purpose: one's own profile picture, from the sign-in provider. The address carries the picture's version
+   * (`?v=`), so the browser may keep it; a new picture has a new address.
+   * Output: the image, or 404 when there is none.
+   */
+  @Get("picture")
+  @Requires("session.own")
+  async picture(@Req() req: MslRequest, @Res() res: Response): Promise<void> {
+    const s = req.session;
+    if (!s) throw new NotFoundException();
+    const row = await this.db
+      .selectFrom("iam.user")
+      .select(["picture", "picture_type"])
+      .where("id", "=", s.actor.userId)
+      .executeTakeFirst();
+    if (!row?.picture || !row.picture_type) throw new NotFoundException("no profile picture");
+    res.setHeader("Content-Type", row.picture_type);
+    res.setHeader("Cache-Control", "private, max-age=604800, immutable");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    // An SVG opened on its own runs nothing and loads nothing.
+    res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+    res.end(row.picture);
   }
 
   /**
@@ -221,6 +251,7 @@ export class AuthController {
     const meta = { ipHash: this.sessions.ipHash(req.ip), requestId: req.requestId ?? null };
     const outcome = await this.auth.signIn(identity, meta);
     if (!outcome.ok) return fail(outcome.reason);
+    await this.pictures.update(outcome.userId, pictureUrl(identity.picture, identity.issuer));
     if (req.session) await this.sessions.revoke(req.session.tokenHash);
     const token = await this.sessions.create(outcome.userId, new Date(), identity.idToken);
     res.cookie(this.sessions.cookieName, token, this.sessions.cookieOptions(ABSOLUTE_MS));

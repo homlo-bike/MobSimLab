@@ -448,6 +448,42 @@ describe("projects home", () => {
 });
 
 describe("project workspace", () => {
+  it("renames the project from its name in the top bar", async () => {
+    const calls = stubApi(owner, {
+      [`PATCH /api/projects/${P1}`]: { project: project(P1, "Lakeside BRT", "owner") },
+    });
+    window.history.replaceState(null, "", `/projects/${P1}/schematic`);
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /^Rename project:/ }, { timeout: 5000 }));
+    const field = screen.getByRole("textbox", { name: "Rename project" });
+    fireEvent.change(field, { target: { value: "  Lakeside BRT " } });
+    fireEvent.keyDown(field, { key: "Enter" });
+    fireEvent.submit(field.closest("form")!);
+    expect(await screen.findByRole("button", { name: /^Rename project:/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Rename project:/ }).textContent).toBe("Lakeside BRT");
+    expect(calls.filter((c) => c.method === "PATCH").map((c) => c.body)).toEqual([{ name: "Lakeside BRT" }]);
+  });
+
+  it("puts the name back on Escape without saving", async () => {
+    const calls = stubApi(owner);
+    window.history.replaceState(null, "", `/projects/${P1}/schematic`);
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /^Rename project:/ }, { timeout: 5000 }));
+    const field = screen.getByRole("textbox", { name: "Rename project" });
+    fireEvent.change(field, { target: { value: "Something else" } });
+    fireEvent.keyDown(field, { key: "Escape" });
+    expect(screen.getByRole("button", { name: /^Rename project:/ }).textContent).toBe("Lakeside network");
+    expect(calls.some((c) => c.method === "PATCH")).toBe(false);
+  });
+
+  it("lets a viewer read the project's name but not change it", async () => {
+    stubApi(owner);
+    window.history.replaceState(null, "", `/projects/${P3}/schematic`);
+    render(<App />);
+    expect(await screen.findByText("City-wide 2030", {}, { timeout: 5000 })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Rename project:/ })).toBeNull();
+  });
+
   it("opens an existing project on the Simulator tab and moves between tabs", async () => {
     stubApi(owner);
     render(<App />);
@@ -987,6 +1023,50 @@ describe("project workspace", () => {
 });
 
 describe("user menu and settings", () => {
+  it("holds the guide and About, and no separate App settings", async () => {
+    stubApi(owner);
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: "Projects" })).toBeTruthy();
+    // No About (!) button of its own in the top bar.
+    expect(screen.queryByRole("button", { name: "About MobSimLab" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Account and settings" }));
+    expect(screen.queryByRole("menuitem", { name: /App settings/ })).toBeNull();
+    // The tour needs a project.
+    expect(screen.queryByRole("menuitem", { name: /Take the tour/ })).toBeNull();
+    fireEvent.click(screen.getByRole("menuitem", { name: /Guide/ }));
+    const guide = screen.getByRole("dialog", { name: "Guide" });
+    expect(within(guide).getByRole("heading", { name: "The top bar" })).toBeTruthy();
+    expect(within(guide).getByText(/Open a project to take the tour/)).toBeTruthy();
+    fireEvent.click(within(guide).getAllByRole("button", { name: "Close" })[0]!);
+    fireEvent.click(screen.getByRole("button", { name: "Account and settings" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "About MobSimLab" }));
+    expect(screen.getByRole("dialog", { name: "About MobSimLab" })).toBeTruthy();
+  });
+
+  it("shows the profile picture from the sign-in provider, else the initials", async () => {
+    stubApi({ ...owner, user: { ...owner.user!, picture: "abc123" } });
+    render(<App />);
+    const button = await screen.findByRole("button", { name: "Account and settings" });
+    expect(button.querySelector("img")?.getAttribute("src")).toBe("/api/auth/picture?v=abc123");
+    fireEvent.error(button.querySelector("img")!);
+    expect(button.textContent).toBe("AS");
+  });
+
+  it("starts the tour from the menu and the guide in a project", async () => {
+    stubApi(owner);
+    window.history.replaceState(null, "", `/projects/${P1}/schematic`);
+    render(<App />);
+    expect(await screen.findByRole("button", { name: /^Rename project:/ }, { timeout: 5000 })).toBeTruthy();
+    // Inside a project the top bar shows MSL and keeps the full name as its label.
+    expect(screen.getByRole("link", { name: "MobSimLab" }).textContent).toBe("MSL");
+    fireEvent.click(screen.getByRole("button", { name: "Account and settings" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Guide/ }));
+    fireEvent.click(
+      within(screen.getByRole("dialog", { name: "Guide" })).getByRole("button", { name: /Take the tour/ }),
+    );
+    expect(await screen.findByText("The project's tabs")).toBeTruthy();
+  });
+
   it("shows Admin settings to Owners only", async () => {
     stubApi(owner);
     render(<App />);
@@ -1023,7 +1103,8 @@ describe("user menu and settings", () => {
     const calls = stubApi(owner);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Account and settings" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /App settings/ }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /User settings/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "App settings" }));
     fireEvent.click(screen.getByRole("switch", { name: "Larger touch targets" }));
     expect(document.documentElement.classList.contains("larger-targets")).toBe(true);
     await waitFor(() =>
@@ -1035,7 +1116,8 @@ describe("user menu and settings", () => {
     const calls = stubApi(owner);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Account and settings" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /App settings/ }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /User settings/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "App settings" }));
     const group = screen.getByRole("radiogroup", { name: "Appearance" });
     expect(within(group).getByRole("radio", { name: "System" }).getAttribute("aria-checked")).toBe("true");
     fireEvent.click(within(group).getByRole("radio", { name: "Dark" }));
@@ -1059,7 +1141,8 @@ describe("user menu and settings", () => {
     const calls = stubApi(owner);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Account and settings" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /App settings/ }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /User settings/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "App settings" }));
     const toggle = screen.getByRole("switch", { name: "Show existing railways from OpenStreetMap" });
     expect(toggle.getAttribute("aria-checked")).toBe("false");
     fireEvent.click(toggle);

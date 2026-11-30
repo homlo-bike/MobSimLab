@@ -144,7 +144,17 @@ export class UsersService {
         const now = new Date();
         await tx
           .updateTable("iam.user")
-          .set({ status: "deleted", email: null, display_name: null, role_override: false, deleted_at: now })
+          .set({
+            status: "deleted",
+            email: null,
+            display_name: null,
+            picture_url: null,
+            picture: null,
+            picture_type: null,
+            picture_hash: null,
+            role_override: false,
+            deleted_at: now,
+          })
           .where("id", "=", id)
           .execute();
         await tx

@@ -82,6 +82,13 @@ export interface DB {
     last_login_at: Date | null;
     deleted_at: ColumnType<Date | null, never, Date | null>;
     preferences: ColumnType<Record<string, unknown>, never, string>;
+    /** Where the profile picture came from (the provider's `picture` claim), or null when it gave none. */
+    picture_url: ColumnType<string | null, never, string | null>;
+    picture: ColumnType<Buffer | null, never, Buffer | null>;
+    picture_type: ColumnType<string | null, never, string | null>;
+    /** A short hash of the picture's bytes: the web app's address for it changes when the picture does. */
+    picture_hash: ColumnType<string | null, never, string | null>;
+    picture_checked_at: ColumnType<Date | null, never, Date | null>;
   };
   "iam.identity": {
     issuer: string;

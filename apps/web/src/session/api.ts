@@ -16,6 +16,8 @@ export interface Me {
     role: string;
     email: string | null;
     displayName: string | null;
+    /** The profile picture's version from the sign-in provider (`/api/auth/picture?v=...`), or null. */
+    picture?: string | null;
     preferences?: Preferences;
   };
   csrfToken?: string;

@@ -11,6 +11,8 @@ export interface OidcIdentity {
   emailVerified: boolean;
   name: string | null;
   groups: string[];
+  /** The `picture` claim as given (Authentik's avatar, for example), or absent. */
+  picture?: string | null;
   /** The raw ID token, kept with the session only to send as `id_token_hint` at sign-out. */
   idToken?: string;
 }
@@ -126,6 +128,7 @@ export class OidcService {
       emailVerified: c.email_verified === true,
       name: typeof c.name === "string" ? c.name : null,
       groups,
+      picture: typeof c.picture === "string" ? c.picture : null,
       idToken: tokens.id_token,
     };
   }
