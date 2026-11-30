@@ -496,9 +496,6 @@ export const editorsYo = {
   "setup.lay.mode": "Ìṣètò òpópónà",
   "setup.lay.osm": "Àyípadà OSM",
   "setup.lay.custom": "Ìṣètò tèmi",
-  "setup.lay.osmNote":
-    "Àwọn ọ̀nà wọ̀nyí wá láti OpenStreetMap. Ṣe òpópónà ní ọ̀nà tìrẹ láti yí wọn padà: o bẹ̀rẹ̀ láti àwọn ọ̀nà wọ̀nyí.",
-  "setup.lay.customise": "Ṣe òpópónà yìí ní ọ̀nà tìrẹ",
   "setup.lay.sections": "Àwọn apá, láti òsì sí ọ̀tún",
   "setup.lay.optionLabel": "{name}, mítà {width}",
   "setup.lay.total": "Àpapọ̀ mítà {total}",

@@ -388,6 +388,9 @@ export const tablesAm = {
   "tt.tbl.railError": "የባቡር መስመሮችን ማቀድ አልተቻለም፦ {error}",
   "tt.tbl.gtfsError": "የGTFS መረጃ መፍጠር አልተቻለም፦ {error}",
   "tt.tbl.empty": "እስካሁን መስመሮች የሉም። በፍጠር ትር ላይ የመንገድ መስመር ወይም የአገልግሎት መስመሮች ያሉት ባቡር ይሳሉ።",
+  "tt.tbl.drawingErrors":
+    "የባቡር መስመሩ ስዕል ስህተቶች አሉት፣ ስለዚህ የባቡር መስመሮቹ ገና የጊዜ ሰሌዳ ወይም የተሽከርካሪ ብሎኮች የላቸውም። በ«ፍጠር» ትር ውስጥ አስተካክሏቸው፦ ከላይ ያሉት «ፍተሻዎች» እያንዳንዱን ስህተት ይዘረዝራሉ፣ የት እንዳለም ያሳያሉ።",
+  "tt.tbl.drawingErrorsShow": "ስህተቶቹን አሳይ ({count})",
   "tt.tbl.departures": "መነሻዎች፣ {day}",
   "tt.tbl.line": "መስመር",
   "tt.tbl.noTrips": "በዚህ የቀን ዓይነት ጉዞዎች የሉም።",

@@ -491,9 +491,6 @@ export const editorsIg = {
   "setup.lay.mode": "Nhazi okporo ụzọ",
   "setup.lay.osm": "Ndabara OSM",
   "setup.lay.custom": "Nhazi nke m",
-  "setup.lay.osmNote":
-    "Ụzọ ndị a sitere na OpenStreetMap. Hazie okporo ụzọ iji gbanwee ha: ị na-amalite site n'ụzọ ndị a.",
-  "setup.lay.customise": "Hazie okporo ụzọ a",
   "setup.lay.sections": "Akụkụ, site n'aka ekpe gaa n'aka nri",
   "setup.lay.optionLabel": "{name}, mita {width}",
   "setup.lay.total": "Ngụkọta mita {total}",

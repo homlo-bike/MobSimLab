@@ -502,9 +502,6 @@ export const editorsTr = {
   "setup.lay.mode": "Cadde düzeni",
   "setup.lay.osm": "OSM varsayılanı",
   "setup.lay.custom": "Özel düzen",
-  "setup.lay.osmNote":
-    "Bu şeritler OpenStreetMap'ten gelir. Değiştirmek için caddeyi özelleştirin: bu şeritlerden başlarsınız.",
-  "setup.lay.customise": "Bu caddeyi özelleştir",
   "setup.lay.sections": "Bölümler, soldan sağa",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Toplam {total} m",

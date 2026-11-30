@@ -396,7 +396,11 @@ describe("Street setup editor", () => {
     expect(within(layout).getByRole("button", { name: "OSM default" }).getAttribute("aria-pressed")).toBe(
       "true",
     );
-    fireEvent.click(screen.getByRole("button", { name: "Customise this street" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Street layout" })).getByRole("button", {
+        name: "Custom layout",
+      }),
+    );
     expect(onChange).toHaveBeenLastCalledWith([
       expect.objectContaining({
         way: 100,
@@ -447,7 +451,11 @@ describe("Street setup editor", () => {
     // Back to OpenStreetMap's lanes.
     fireEvent.click(within(layout).getByRole("button", { name: "OSM default" }));
     expect(onChange).toHaveBeenLastCalledWith([]);
-    fireEvent.click(screen.getByRole("button", { name: "Customise this street" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Street layout" })).getByRole("button", {
+        name: "Custom layout",
+      }),
+    );
     expect(screen.getByText("Streets set up · 1")).toBeTruthy();
 
     // Traffic peaks: empty shows the road type's default; a typed value is saved per direction.
@@ -557,7 +565,11 @@ describe("Street setup editor", () => {
     expect((section.children[1] as HTMLElement).style.flex).toMatch(/^2\.5 1 0/);
 
     // Customising starts from the street's own lanes, and the layout is drawn on the map.
-    fireEvent.click(screen.getByRole("button", { name: "Customise this street" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Street layout" })).getByRole("button", {
+        name: "Custom layout",
+      }),
+    );
     await waitFor(() =>
       expect(engine.build).toHaveBeenLastCalledWith(
         keys,
@@ -730,7 +742,11 @@ describe("Street setup editor", () => {
     await waitFor(() => expect(sources.get("ss-streets")!.setData).toHaveBeenCalled());
     await waitFor(() => expect(screen.queryByText("Loading streets…")).toBeNull());
     tap(100);
-    fireEvent.click(screen.getByRole("button", { name: "Customise this street" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Street layout" })).getByRole("button", {
+        name: "Custom layout",
+      }),
+    );
     const sections = (onChange.mock.lastCall![0] as StreetSetup[])[0]!.sections;
     tapShift(200);
     const panel = screen.getByRole("region", { name: "Streets selected: 2" });
@@ -832,7 +848,11 @@ describe("Street setup changes that re-route saved bus lines", () => {
     await waitFor(() => expect(sources.get("ss-streets")!.setData).toHaveBeenCalled());
     await waitFor(() => expect(screen.queryByText("Loading streets…")).toBeNull());
     tap(100);
-    fireEvent.click(screen.getByRole("button", { name: "Customise this street" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Street layout" })).getByRole("button", {
+        name: "Custom layout",
+      }),
+    );
     expect(onChange).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Trams and people only" }));
     const ask = screen.getByRole("alertdialog", { name: /sends saved bus lines round a street/ });

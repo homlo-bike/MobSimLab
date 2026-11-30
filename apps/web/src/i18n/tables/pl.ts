@@ -401,6 +401,9 @@ export const tablesPl = {
   "tt.tbl.railError": "Nie udało się zaplanować linii kolejowych: {error}",
   "tt.tbl.gtfsError": "Nie udało się utworzyć kanału GTFS: {error}",
   "tt.tbl.empty": "Brak linii. Narysuj linię uliczną lub kolej z liniami na karcie Tworzenie.",
+  "tt.tbl.drawingErrors":
+    "Rysunek kolei zawiera błędy, więc linie kolejowe nie mają jeszcze rozkładów ani obiegów pojazdów. Popraw je w karcie „Tworzenie”: „Kontrole” u góry wymieniają każdy błąd i pokazują, gdzie jest.",
+  "tt.tbl.drawingErrorsShow": "Pokaż błędy ({count})",
   "tt.tbl.departures": "Odjazdy, {day}",
   "tt.tbl.line": "Linia",
   "tt.tbl.noTrips": "Brak kursów w tym typie dnia.",

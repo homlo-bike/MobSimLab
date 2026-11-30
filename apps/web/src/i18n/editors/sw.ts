@@ -521,9 +521,6 @@ export const editorsSw = {
   "setup.lay.mode": "Mpangilio wa barabara",
   "setup.lay.osm": "Chaguo-msingi la OSM",
   "setup.lay.custom": "Mpangilio wangu",
-  "setup.lay.osmNote":
-    "Njia hizi zinatoka OpenStreetMap. Ibadilishe barabara ili kuzibadilisha: utaanza na njia hizi.",
-  "setup.lay.customise": "Badilisha barabara hii",
   "setup.lay.sections": "Sehemu, kutoka kushoto kwenda kulia",
   "setup.lay.optionLabel": "{name}, mita {width}",
   "setup.lay.total": "Jumla mita {total}",

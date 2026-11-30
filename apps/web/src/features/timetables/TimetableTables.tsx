@@ -237,7 +237,13 @@ export function TimetableTables({
   const [day, setDay] = useState<DayTypeId>("weekday");
   const calKey = JSON.stringify(calendarFrom(preferences));
   const cal = useMemo(() => JSON.parse(calKey) as ServiceCalendar, [calKey]);
-  const { publications, busy, error } = useRailPublications(railway, cal, options, prefs, loadRail);
+  const { publications, busy, error, designErrors } = useRailPublications(
+    railway,
+    cal,
+    options,
+    prefs,
+    loadRail,
+  );
   // The cable car plugin may be turned off for the project: its lines then leave the tables.
   const plugins = activePlugins();
   const ropeways = useMemo(
@@ -335,9 +341,33 @@ export function TimetableTables({
         )}
       </div>
       {!nothing && <p className="mt-1 text-xs text-slate-500">{t("tt.tbl.downloadsNote")}</p>}
-      {(error || failed) && (
+      {designErrors ? (
+        <div
+          role="alert"
+          className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          <p className="m-0 font-medium">{t("tt.tbl.drawingErrors")}</p>
+          <details className="mt-1">
+            <summary className="cursor-pointer text-red-700">
+              {t("tt.tbl.drawingErrorsShow", { count: designErrors.length })}
+            </summary>
+            <ul className="mt-1 list-disc ps-5">
+              {designErrors.map((e, i) => (
+                <li key={i}>{e}</li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      ) : (
+        (error || failed) && (
+          <p role="alert" className="mt-3 text-sm text-red-700">
+            {error ? t("tt.tbl.railError", { error }) : t("tt.tbl.gtfsError", { error: failed ?? "" })}
+          </p>
+        )
+      )}
+      {designErrors && failed && (
         <p role="alert" className="mt-3 text-sm text-red-700">
-          {error ? t("tt.tbl.railError", { error }) : t("tt.tbl.gtfsError", { error: failed ?? "" })}
+          {t("tt.tbl.gtfsError", { error: failed })}
         </p>
       )}
       {nothing ? (

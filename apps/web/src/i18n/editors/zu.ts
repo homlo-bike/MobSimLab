@@ -533,9 +533,6 @@ export const editorsZu = {
   "setup.lay.mode": "Uhlelo lomgwaqo",
   "setup.lay.osm": "Okuzenzakalelayo kwe-OSM",
   "setup.lay.custom": "Uhlelo lwami",
-  "setup.lay.osmNote":
-    "Le mizila ivela ku-OpenStreetMap. Lungisa umgwaqo ukuze uyishintshe: uqala kule mizila.",
-  "setup.lay.customise": "Lungisa lo mgwaqo",
   "setup.lay.sections": "Izingxenye, kusukela kwesobunxele kuya kwesokudla",
   "setup.lay.optionLabel": "{name}, amamitha angu-{width}",
   "setup.lay.total": "Isamba amamitha angu-{total}",

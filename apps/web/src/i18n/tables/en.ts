@@ -420,6 +420,9 @@ export const tablesEn = {
     "The downloads hold every line on every day type: the CSV every stop time with its vehicle block, the PDF a page per line and day type, and the GTFS feed the four day types with the project's public holidays.",
   "tt.tbl.railError": "The rail lines could not be planned: {error}",
   "tt.tbl.gtfsError": "The GTFS feed could not be made: {error}",
+  "tt.tbl.drawingErrors":
+    "The railway drawing has errors, so the rail lines have no timetables or vehicle blocks yet. Fix them in the Create tab: Checks, at the top, lists each error and shows where it is.",
+  "tt.tbl.drawingErrorsShow": "Show the errors ({count})",
   "tt.tbl.empty": "No lines yet. Draw a street line or a railway with service lines in the Create tab.",
   "tt.tbl.departures": "Departures, {day}",
   "tt.tbl.line": "Line",

@@ -516,9 +516,6 @@ export const editorsHa = {
   "setup.lay.mode": "Tsarin titi",
   "setup.lay.osm": "Na asali na OSM",
   "setup.lay.custom": "Tsarina",
-  "setup.lay.osmNote":
-    "Waɗannan hanyoyi daga OpenStreetMap suke. Keɓance titin don canza su: za ka fara daga waɗannan hanyoyin.",
-  "setup.lay.customise": "Keɓance wannan titi",
   "setup.lay.sections": "Sassa, daga hagu zuwa dama",
   "setup.lay.optionLabel": "{name}, mita {width}",
   "setup.lay.total": "Jimla mita {total}",

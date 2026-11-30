@@ -535,9 +535,6 @@ export const editorsFr = {
   "setup.lay.mode": "Aménagement de la rue",
   "setup.lay.osm": "Par défaut (OSM)",
   "setup.lay.custom": "Aménagement personnalisé",
-  "setup.lay.osmNote":
-    "Ces voies viennent d'OpenStreetMap. Personnalisez la rue pour les changer : vous partez de ces voies.",
-  "setup.lay.customise": "Personnaliser cette rue",
   "setup.lay.sections": "Sections, de gauche à droite",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Total {total} m",

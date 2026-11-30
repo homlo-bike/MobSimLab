@@ -393,6 +393,9 @@ export const tablesIg = {
   "tt.tbl.railError": "Enweghị ike ịhazi ahịrị ụzọ ígwè: {error}",
   "tt.tbl.gtfsError": "Enweghị ike ịme nri GTFS: {error}",
   "tt.tbl.empty": "Enwebeghị ahịrị. See ahịrị okporo ụzọ ma ọ bụ ụzọ ígwè nwere ahịrị ọrụ na taabụ Mepụta.",
+  "tt.tbl.drawingErrors":
+    "Eserese ụzọ ụgbọ oloko nwere njehie, ya mere ahịrị ụgbọ oloko enweghị usoro oge ma ọ bụ ngọngọ ụgbọ ala ugbu a. Dozie ha na taabụ «Mepụta»: «Nlele» n'elu na-edepụta njehie ọ bụla ma gosi ebe ọ dị.",
+  "tt.tbl.drawingErrorsShow": "Gosi njehie ndị ahụ ({count})",
   "tt.tbl.departures": "Mpụ, {day}",
   "tt.tbl.line": "Ahịrị",
   "tt.tbl.noTrips": "Enweghị njem n'ụdị ụbọchị a.",
