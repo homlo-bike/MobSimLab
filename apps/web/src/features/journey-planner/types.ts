@@ -240,8 +240,13 @@ export interface ReachEngine {
    * The same as `reach` for many questions in a row: the stop ids once (`stopIds`), then seconds after
    * midnight per stop in that order, -1 where the stop cannot be reached. Absent: `reach` is used.
    */
-  stopIds?(): string[];
+  stopIds?(): string[] | Promise<string[]>;
   reachTimes?(from: LonLat, t0: number): Float64Array;
+  /**
+   * `reachTimes` for several departure times at once, answered later: an engine that runs in a Web Worker has
+   * this, and the benefit tables then ask it once per zone. Absent: `reachTimes` or `reach` is used.
+   */
+  reachMany?(from: LonLat, t0s: readonly number[]): Promise<Float64Array[]>;
   dispose(): void;
 }
 

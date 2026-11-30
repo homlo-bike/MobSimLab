@@ -8,6 +8,7 @@ import { isConstruction } from "../costs/model";
 import type { Triple } from "./params";
 import {
   access,
+  DEPARTURES_S,
   matrix,
   matrixRow,
   type Prepared,
@@ -39,11 +40,16 @@ export async function accessByScenario(
     const engine = await load(part, {});
     try {
       const m: number[][] = [];
-      const reach = reachFn(engine);
+      const many = engine.reachMany && engine.stopIds ? engine.reachMany.bind(engine) : null;
+      const index = new Map<string, number>();
+      if (many) (await engine.stopIds!()).forEach((id, k) => index.set(id, k));
+      const reach = many ? null : reachFn(engine);
       // Row by row, letting the page answer every ~50 ms: a scenario of a city-wide network takes seconds.
       let since = performance.now();
       for (let i = 0; i < P.zones.length; i++) {
-        m.push(matrixRow(i, P.zones, stopsOf, reach, P.walk));
+        // An engine in a worker answers a zone's departures in one go; the row is then worked out from them.
+        const asked = many ? timesFn(index, DEPARTURES_S, await many(P.zones[i]!.at, DEPARTURES_S)) : reach;
+        m.push(matrixRow(i, P.zones, stopsOf, asked, P.walk));
         if (performance.now() - since > 50) {
           await new Promise<void>((r) => setTimeout(r, 0));
           since = performance.now();
@@ -62,26 +68,34 @@ export async function accessByScenario(
  * read once and each answer is a list of numbers, not JSON with every stop id (much faster for many questions).
  */
 function reachFn(engine: ReachEngine): ReachFn {
-  if (engine.reachTimes && engine.stopIds) {
+  const ids = engine.reachTimes && engine.stopIds ? engine.stopIds() : null;
+  if (engine.reachTimes && Array.isArray(ids)) {
     const index = new Map<string, number>();
-    engine.stopIds().forEach((id, k) => index.set(id, k));
+    ids.forEach((id, k) => index.set(id, k));
     const times = engine.reachTimes.bind(engine);
-    return (from, t0) => {
-      const r = times(from, t0);
-      return {
-        get: (id) => {
-          const k = index.get(id);
-          if (k === undefined) return undefined;
-          const a = r[k]!;
-          return a < 0 ? null : a;
-        },
-      };
-    };
+    return (from, t0) => lookup(index, times(from, t0));
   }
   return (from, t0) => {
     const r = engine.reach(from, t0);
     return new Map(r.stop_ids.map((id, i) => [id, r.arrive_s[i] ?? null]));
   };
+}
+
+/** Purpose: one reach answer (seconds per stop, -1 where it cannot be reached) as a lookup by stop id. */
+function lookup(index: Map<string, number>, r: Float64Array): ReturnType<ReachFn> {
+  return {
+    get: (id) => {
+      const k = index.get(id);
+      if (k === undefined) return undefined;
+      const a = r[k]!;
+      return a < 0 ? null : a;
+    },
+  };
+}
+
+/** Purpose: the answers already fetched for one zone (one per departure time) as a `ReachFn`. */
+function timesFn(index: Map<string, number>, t0s: readonly number[], answers: Float64Array[]): ReachFn {
+  return (_from, t0) => lookup(index, answers[t0s.indexOf(t0)]!);
 }
 
 type Group = keyof Spending;
