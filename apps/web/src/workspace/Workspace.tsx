@@ -11,7 +11,6 @@ import type { DemandDoc } from "../features/demand/zones";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import { benefitsApi } from "../features/benefits/data";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
-import { MapDataPanel } from "../features/geodata/MapDataPanel";
 import { terrainVersion } from "../features/geodata/api";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
@@ -31,14 +30,9 @@ import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
 import { economyApi } from "../features/costs/economy";
 import { useProjectCurrency } from "../features/costs/currency";
-import type { CostsDoc } from "../features/costs/CostTables";
 import { journeySettingsFrom } from "../features/journey-planner/projectSettings";
 import { feedHolidays, projectFeed } from "../features/timetables/feed";
 import { publishOptionsFrom } from "../features/timetables/railPublish";
-import type { AppraisalDoc } from "../features/appraisal/model";
-import type { FaresDoc } from "../features/fares/model";
-import type { ScenariosDoc } from "../features/tables/scenarioModel";
-import { noiseCalculationIn } from "../features/noise/plugin";
 import {
   type PluginLineInput,
   type ServiceDay,
@@ -49,14 +43,10 @@ import type { GtfsFeed, GtfsNetworkDoc } from "../features/gtfs/types";
 import type { Timetable } from "../features/journey-planner/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
 import type { Network } from "../features/railways/types";
-import { LineList } from "../features/street-lines/LineList";
-import { StreetLinePicker } from "../features/street-lines/StreetLinePicker";
 import { PlannedModesProvider, plansRail, plansStreet } from "../projects/plannedModes";
-import { ToolPalette } from "../features/street-lines/ToolPalette";
 import {
   lineInput,
   newLineId,
-  nextLineColor,
   withLineColors,
   type SavedStreetLine,
   type StreetLinesDoc,
@@ -84,10 +74,8 @@ import {
   type SavedPluginLine,
   toolLineKeys,
 } from "../kits/saved";
-import type { SpanDoc } from "../kits/SpanLineEditor";
 import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { LonLat, Pier } from "../kits/types";
-import type { WaterDoc } from "../kits/WaterRouteEditor";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
 import { pluginTabs, type PluginTool } from "../plugins/registry";
@@ -123,7 +111,6 @@ import {
   designTextsFrom,
   designValuesFrom,
   type PreferencesDoc,
-  paramNumber,
   sameNameStationM,
   streetRulesFrom,
   choiceValue,
@@ -140,9 +127,11 @@ import type { DelayShares } from "../features/street-lines/types";
 import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { type Drawings, useDrawings } from "./useDrawings";
-import { PluginCalculations } from "../plugins/code/PluginCalculations";
-import { TablePart, TablesSection } from "../features/tables/sections";
-import { shownPart, TablesNav } from "../features/tables/TablesNav";
+import { TablesTab } from "./TablesTab";
+import { CreateTools } from "./CreateTools";
+import { GisPanel } from "./GisPanel";
+import { type SimView, SimulatorPanel } from "./SimulatorPanel";
+import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
 import { CommentsProvider } from "../features/comments/Comments";
@@ -156,54 +145,20 @@ import {
 } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
-import { UnroutedNotice } from "../features/tables/UnroutedNotice";
 import { engineErrorText } from "../i18n/engine";
 import { climatePlace } from "./climate";
 import { ClimateKeeper } from "./ClimateKeeper";
 import { networkPolylines } from "./climateZones";
 
 // Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
-const BenefitTables = lazyNamed(() => import("../features/benefits/BenefitTables"), "BenefitTables");
-const DemandSection = lazyNamed(() => import("../features/demand/DemandSection"), "DemandSection");
-const DemandZoneEditor = lazyNamed(() => import("../features/demand/ZoneEditor"), "DemandZoneEditor");
-const RegionEditor = lazyNamed(() => import("../features/benefits/RegionEditor"), "RegionEditor");
-const PopulationPanel = lazyNamed(() => import("../features/population/PopulationPanel"), "PopulationPanel");
 const CargoBikeTab = lazyNamed(() => import("../features/cargo-bike/CargoBikeTab"), "CargoBikeTab");
-const CapacityRun = lazyNamed(() => import("../features/capacity/CapacityRun"), "CapacityRun");
-const RoadSimulation = lazyNamed(() => import("../features/road-sim/RoadSimulation"), "RoadSimulation");
-const CostTables = lazyNamed(() => import("../features/costs/CostTables"), "CostTables");
-const WalkAnalysis = lazyNamed(() => import("../features/walk/WalkAnalysis"), "WalkAnalysis");
 const JourneyPlanner = lazyNamed(
   () => import("../features/journey-planner/JourneyPlanner"),
   "JourneyPlanner",
 );
-const NoiseMap = lazyNamed(() => import("../features/noise/NoiseMap"), "NoiseMap");
-const NetworkTables = lazyNamed(() => import("../features/tables/NetworkTables"), "NetworkTables");
-const TimetableTables = lazyNamed(() => import("../features/timetables/TimetableTables"), "TimetableTables");
-const FareTables = lazyNamed(() => import("../features/fares/FareTables"), "FareTables");
-const AppraisalSection = lazyNamed(
-  () => import("../features/appraisal/AppraisalSection"),
-  "AppraisalSection",
-);
-const Scenarios = lazyNamed(() => import("../features/tables/Scenarios"), "Scenarios");
-const RailwayEditor = lazyNamed(() => import("../features/railways/RailwayEditor"), "RailwayEditor");
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
-const StreetLineEditor = lazyNamed(
-  () => import("../features/street-lines/StreetLineEditor"),
-  "StreetLineEditor",
-);
-const LanesBackdrop = lazyNamed(() => import("../features/street-setup/LanesBackdrop"), "LanesBackdrop");
-const StreetSetupEditor = lazyNamed(
-  () => import("../features/street-setup/StreetSetupEditor"),
-  "StreetSetupEditor",
-);
-const SpanLineEditor = lazyNamed(() => import("../kits/SpanLineEditor"), "SpanLineEditor");
-const WaterRouteEditor = lazyNamed(() => import("../kits/WaterRouteEditor"), "WaterRouteEditor");
-const ZoneEditor = lazyNamed(() => import("../kits/ZoneEditor"), "ZoneEditor");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
-const CalendarRun = lazyNamed(() => import("../features/calendar-run/CalendarRun"), "CalendarRun");
-const DepotEditor = lazyNamed(() => import("../features/depots/DepotEditor"), "DepotEditor");
 
 type IconFn = (p: { size?: number }) => ReactNode;
 const TAB_ICONS: Record<CoreTab, IconFn> = {
@@ -226,7 +181,6 @@ const NO_SETUPS: StreetSetup[] = [];
 const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
 
-type SimView = "test" | "journey" | "road" | "calendar";
 /** What the tabs that calculate read besides the railway, as they were at the last calculation. */
 interface CalculatedOthers {
   streetLines: StreetLinesDoc | null;
@@ -241,7 +195,6 @@ function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
   delete rest.visuals;
   return rest;
 }
-type GisView = "streets" | "regions" | "zones" | "population" | "data";
 const NO_REGIONS: Region[] = [];
 const NO_FEEDS: GtfsFeed[] = [];
 const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
@@ -312,7 +265,6 @@ export function Workspace({
   const [tablesView, setTablesView] = useState("network");
   // The section chosen in each group of the Tables tab; a group opens on its first section.
   const [tablesParts, setTablesParts] = useState<Record<string, string>>({});
-  const tablesScroll = useRef<HTMLDivElement>(null);
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
@@ -464,6 +416,7 @@ export function Workspace({
     preloadRailEngine();
     return () => closeAnswers(projectId);
     // The right to save follows `editable` from the call above while rendering.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the right to save follows `editable` from the call above while rendering
   }, [answersApi, projectId]);
   const calendarRuns = useMemo(
     () => (projectKey && typeof api.calendarRuns === "function" ? api.calendarRuns(projectKey) : null),
@@ -482,10 +435,12 @@ export function Workspace({
   const [populationVersion, setPopulationVersion] = useState(0);
   const fetchPeople = useMemo(
     () => (population ? (bbox: [number, number, number, number]) => population.grid(bbox) : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new function when the population data changes
     [population, populationVersion],
   );
   const benefitsApiOfProject = useMemo(
     () => (population ? benefitsApi(undefined, population.catchments) : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new API when the population data changes
     [population, populationVersion],
   );
 
@@ -499,6 +454,7 @@ export function Workspace({
     if (api !== firstApi.current && drawings.status === "failed") drawings.retry();
     firstApi.current = api;
     // Only a new API client (a new CSRF token) is a reason to try again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new API client (a new CSRF token) is a reason to try again
   }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
@@ -598,6 +554,7 @@ export function Workspace({
   const others = useCalculatedDoc(projectId, "others", liveOthers, drawings.loaded, noOthers, wantsResults);
   useEffect(() => {
     if (others.ready && others.pending) others.adopt(liveOthers);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- adopted once, when the kept answers are ready and none are kept yet
   }, [others.ready, others.pending]);
   const keptOthers = others.stale ? others.doc : null;
   const calcStreetLines = keptOthers ? keptOthers.streetLines : streetLines;
@@ -672,6 +629,7 @@ export function Workspace({
     if (calcBusy) return;
     calculated.settle();
     others.settle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the calculation ends
   }, [calcBusy]);
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
   const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
@@ -733,6 +691,7 @@ export function Workspace({
       : null;
   useEffect(() => {
     if (sideToSet) drawings.set("preferences", withCountryDrivingSide(preferences, placeCountry)!);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- set once per project, when the country's side becomes known
   }, [sideToSet, projectId]);
   // Where the project's climate is asked for (Project preferences → Climate; kept by ClimateKeeper).
   const climateAt = climatePlace(areaView?.bbox, place);
@@ -770,6 +729,7 @@ export function Workspace({
     const local = loadSetups(projectId);
     if (local.length && !drawings.doc("street-setups")) drawings.set("street-setups", local);
     forgetSetups(projectId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- moved once, when the drawings have loaded
   }, [drawings.loaded, editable, projectId]);
   const savedStreet = streetLines?.lines ?? NO_STREET_LINES;
   // The project layers kept shown on every map tab (Map layers → Always show), from the person's account.
@@ -810,6 +770,7 @@ export function Workspace({
       ...streetLines,
       lines: withLineColors(streetLines.lines.map((l) => (l.id ? l : { ...l, id: newLineId() }))),
     } satisfies StreetLinesDoc);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `drawings.set` is read when the lines need ids or colours
   }, [drawings.loaded, editable, streetLines]);
   // No line is open until one is picked, so its settings only show for it; a project without lines starts a new one.
   const editedStreet: number | null =
@@ -1035,6 +996,7 @@ export function Workspace({
         railLines ?? null,
         Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
       ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `pluginKey` stands for the plugin lines
     [streetLines, railLines, pluginKey],
   );
 
@@ -1212,236 +1174,71 @@ export function Workspace({
               pluginLines={pluginSaved}
             />
           )}
-          {/* The streets lane by lane, with the GIS tab's setups, faded under the tools from zoom 16. */}
-          {project && drawings.loaded && tab === "create" && (
-            <Suspense fallback={null}>
-              <LanesBackdrop map={map} setups={setups} trafficSide={streetRules.traffic_side} />
-            </Suspense>
-          )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosen === "street" &&
-            editedStreet === null && (
-              <StreetLinePicker
-                map={map}
-                panel={panel}
-                lines={savedStreet}
-                onPick={switchStreet}
-                onNew={() => switchStreet(savedStreet.length)}
-              />
-            )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosen === "street" &&
-            editedStreet !== null && (
-              <Suspense fallback={null}>
-                <StreetLineEditor
-                  key={`${projectId}-${drawings.generation("street-lines")}-${streetSwitch}`}
-                  map={map}
-                  panel={panel}
-                  onLineChange={setLine}
-                  streetSetups={setups}
-                  delays={delays}
-                  initial={savedStreet[editedStreet] ?? null}
-                  onSave={saveStreet}
-                  defaultName={t("street.lineN", { n: editedStreet + 1 })}
-                  defaultColor={
-                    withLineColors(savedStreet)[editedStreet]?.color ??
-                    nextLineColor(savedStreet.map((l) => l.color))
-                  }
-                  otherLines={otherStreet}
-                  onPickLine={(id) => {
-                    const i = savedStreet.findIndex((l) => l.id === id);
-                    if (i >= 0) switchStreet(i);
-                  }}
-                  lineList={
-                    <LineList
-                      names={savedStreet.map((l) => l.name)}
-                      ids={savedStreet.map((l) => l.id)}
-                      current={editedStreet}
-                      onSelect={switchStreet}
-                      onNew={() => switchStreet(savedStreet.length)}
-                      onDelete={deleteStreet}
-                      onClose={savedStreet.length > 0 ? () => switchStreet(null) : undefined}
-                    />
-                  }
-                  railTopology={railTopology}
-                  projectRules={streetRules}
-                  depots={depotsDoc?.depots ?? NO_DEPOTS}
-                  onOpenDepots={() => setBuild("depots")}
-                />
-              </Suspense>
-            )}
-          {project && drawings.loaded && tab === "create" && editable && chosen === "depots" && (
-            // Depots are a street-route tool: the street palette stays on the map with Bus depot pressed, and
-            // any other tool goes back to the street lines.
-            <ToolPalette
-              tool="depot"
-              onTool={(x) => {
-                if (x !== "depot") setBuild("street");
-              }}
-            />
-          )}
-          {project && drawings.loaded && tab === "create" && editable && chosen === "depots" && (
-            <Suspense fallback={null}>
-              <DepotEditor
-                key={`${projectId}-${drawings.generation("depots")}`}
-                map={map}
-                panel={panel}
-                doc={depotsDoc ?? null}
-                onDoc={(d) => drawings.set("depots", d)}
-                lines={savedStreet}
-                prefs={preferences?.values}
-              />
-            </Suspense>
-          )}
-          {project && drawings.loaded && tab === "create" && editable && chosen === "rail" && (
-            <Suspense fallback={null}>
-              <RailwayEditor
-                key={`${projectId}-${drawings.generation("railway")}`}
-                map={map}
-                panel={panel}
-                streetSetups={setups}
-                delays={delays}
-                designValues={designValues}
-                designTexts={designTexts}
-                prefValues={preferences?.values}
-                calendar={calendarFrom(preferences)}
-                switchChoice={switchChoice}
-                stationGroupingM={paramNumber("analysis.station_grouping_m", preferences?.values)}
-                existingRailways={existingRailways}
-                initial={railway}
-                onDocChange={(d) => drawings.set("railway", d)}
-                onTopologyChange={setRailTopology}
-                onPublish={(tt) => tt && drawings.set("rail-timetable", tt)}
-              />
-            </Suspense>
-          )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosenPlugin?.kit === "straight-spans" && (
-              <Suspense fallback={null}>
-                <SpanLineEditor
-                  key={`${projectId}-${lineKey}-${drawings.generation("plugin-lines")}`}
-                  map={map}
-                  panel={panel}
-                  tool={chosenPlugin}
-                  storageKey={`mobsimlab:${lineKey}:${projectId}`}
-                  initial={
-                    (pluginSaved[lineKey!]?.doc as Partial<SpanDoc> | undefined) ??
-                    (lineKey !== chosenPlugin.id
-                      ? { name: t("ferry.lineN", { n: toolKeys.length + 1 }) }
-                      : undefined)
-                  }
-                  onSave={(x) => savePluginLine(lineKey!, x)}
-                  preferences={preferences?.values}
-                  {...lineList(chosenPlugin, lineKey!)}
-                />
-              </Suspense>
-            )}
-          {project && tab === "create" && editable && chosenPlugin?.kit === "service-zone" && (
-            <Suspense fallback={null}>
-              <ZoneEditor
-                key={`${projectId}-${chosenPlugin.id}`}
-                map={map}
-                panel={panel}
-                tool={chosenPlugin}
-                storageKey={`mobsimlab:${chosenPlugin.id}:${projectId}`}
-                onZoneChange={(z) => setDemandZones((p) => ({ ...p, [chosenPlugin.id]: z }))}
-                preferences={preferences?.values}
-              />
-            </Suspense>
-          )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosenPlugin?.kit === "water-route" && (
-              <Suspense fallback={null}>
-                <WaterRouteEditor
-                  key={`${projectId}-${lineKey}-${drawings.generation("plugin-lines")}`}
-                  map={map}
-                  panel={panel}
-                  tool={chosenPlugin}
-                  storageKey={`mobsimlab:${lineKey}:${projectId}`}
-                  initial={
-                    (pluginSaved[lineKey!]?.doc as Partial<WaterDoc> | undefined) ??
-                    (lineKey !== chosenPlugin.id
-                      ? { name: t("ferry.lineN", { n: toolKeys.length + 1 }) }
-                      : undefined)
-                  }
-                  onSave={(x) => savePluginLine(lineKey!, x)}
-                  preferences={preferences?.values}
-                  {...lineList(chosenPlugin, lineKey!)}
-                />
-              </Suspense>
-            )}
-          {project && drawings.loaded && tab === "gis" && gis === "regions" && (
-            <Suspense fallback={null}>
-              <RegionEditor
-                map={map}
-                panel={panel}
-                regions={regions}
-                onChange={(next) => drawings.set("regions", { regions: next } satisfies RegionsDoc)}
-                editable={editable}
-                currency={currency?.code ?? costInfo?.currency ?? null}
-                area={editable && typeof api.area === "function" ? api.area(projectId) : null}
-              />
-            </Suspense>
-          )}
-          {project && tab === "gis" && gis === "data" && (
-            <MapDataPanel
-              key={projectId}
-              api={geodata}
+          {tab === "create" && (
+            <CreateTools
+              project={project}
+              drawings={drawings}
+              projectId={projectId}
+              editable={editable}
+              chosen={chosen}
+              chosenPlugin={chosenPlugin}
+              setBuild={setBuild}
+              map={map}
               panel={panel}
-              onOsmImport={(id) => setDataProject(projectId, id)}
-              onTerrainImports={setTerrainImports}
+              preferences={preferences}
+              setups={setups}
+              delays={delays}
+              streetRules={streetRules}
+              savedStreet={savedStreet}
+              editedStreet={editedStreet}
+              streetSwitch={streetSwitch}
+              switchStreet={switchStreet}
+              setLine={setLine}
+              saveStreet={saveStreet}
+              deleteStreet={deleteStreet}
+              otherStreet={otherStreet}
+              railTopology={railTopology}
+              setRailTopology={setRailTopology}
+              depotsDoc={depotsDoc}
+              depots={depotsDoc?.depots ?? NO_DEPOTS}
+              designValues={designValues}
+              designTexts={designTexts}
+              switchChoice={switchChoice}
+              existingRailways={existingRailways}
+              railway={railway}
+              lineKey={lineKey}
+              toolKeys={toolKeys}
+              pluginSaved={pluginSaved}
+              savePluginLine={savePluginLine}
+              lineList={lineList}
+              setDemandZones={setDemandZones}
             />
           )}
-          {project && drawings.loaded && tab === "gis" && gis === "zones" && (
-            <Suspense fallback={null}>
-              <DemandZoneEditor
-                map={map}
-                panel={panel}
-                timetable={networkTimetable}
-                preferences={preferences}
-                doc={drawings.doc<DemandDoc>("demand")}
-                onDoc={editable ? (d) => drawings.set("demand", d) : undefined}
-              />
-            </Suspense>
-          )}
-          {project && tab === "gis" && gis === "population" && (
-            <Suspense fallback={null}>
-              <PopulationPanel
-                map={map}
-                panel={panel}
-                api={population}
-                editable={editable}
-                onPrimaryChange={() => setPopulationVersion((n) => n + 1)}
-              />
-            </Suspense>
-          )}
-          {project && drawings.loaded && tab === "gis" && gis === "streets" && (
-            <Suspense fallback={null}>
-              <StreetSetupEditor
-                map={map}
-                panel={panel}
-                setups={setups}
-                onChange={changeSetups}
-                junctions={junctionSetups}
-                onJunctionsChange={changeJunctions}
-                editable={editable}
-                delays={delays}
-                trafficSide={streetRules.traffic_side}
-                streetLines={savedStreet}
-              />
-            </Suspense>
+          {tab === "gis" && (
+            <GisTools
+              project={project}
+              drawings={drawings}
+              api={api}
+              projectId={projectId}
+              gis={gis}
+              editable={editable}
+              map={map}
+              panel={panel}
+              regions={regions}
+              regionCurrency={currency?.code ?? costInfo?.currency ?? null}
+              geodata={geodata}
+              networkTimetable={networkTimetable}
+              preferences={preferences}
+              population={population}
+              setPopulationVersion={setPopulationVersion}
+              setups={setups}
+              changeSetups={changeSetups}
+              junctionSetups={junctionSetups}
+              changeJunctions={changeJunctions}
+              delays={delays}
+              trafficSide={streetRules.traffic_side}
+              savedStreet={savedStreet}
+            />
           )}
           {project && drawings.loaded && pluginTab?.view === "cargo-bike" && (
             <Suspense fallback={null}>
@@ -1577,212 +1374,43 @@ export function Workspace({
           </div>
         )}
         {!onMap && tab === "tables" && (
-          <div ref={tablesScroll} className="min-h-0 flex-1 overflow-y-auto bg-slate-50">
-            <section aria-label={t("tables.title")} className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-10">
-              <p className="text-slate-600">{t("tables.intro")}</p>
-              {project && drawings.loaded && calculated.ready ? (
-                <div className="mt-6 md:flex md:items-start md:gap-8">
-                  {/* One group of tables at a time, chosen here: a list beside them on wide screens, a row on top on
-                      narrow ones. Every group stays mounted (only hidden), because the appraisal reads the costs,
-                      benefits and fares the other groups work out. */}
-                  <TablesNav
-                    t={t}
-                    view={tablesView}
-                    parts={tablesParts}
-                    onGroup={(g) => {
-                      setTablesView(g);
-                      tablesScroll.current?.scrollTo?.({ top: 0 });
-                    }}
-                    onPart={(g, part) => {
-                      setTablesView(g);
-                      setTablesParts((p) => ({ ...p, [g]: part }));
-                      tablesScroll.current?.scrollTo?.({ top: 0 });
-                    }}
-                  />
-                  <TablesSection.Provider value={shownPart(tablesView, tablesParts)}>
-                    <div className="min-w-0 flex-1">
-                      {/* Every group reads the street lines' saved routes: a route with parts not found is named
-                          above them all. */}
-                      <UnroutedNotice streetLines={streetLines} />
-                      {railwayNotice && <div className="mb-4">{railwayNotice}</div>}
-                      <div
-                        id="tables-network"
-                        role="region"
-                        aria-labelledby="tables-tab-network"
-                        hidden={tablesView !== "network"}
-                      >
-                        <LoadingScreen>
-                          <NetworkTables
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginSaved}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            riders={riders}
-                            onEnergy={setEnergyEst}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-timetables"
-                        role="region"
-                        aria-labelledby="tables-tab-timetables"
-                        hidden={tablesView !== "timetables"}
-                      >
-                        <LoadingScreen>
-                          <TimetableTables
-                            projectName={project.name}
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginSaved}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-costs"
-                        role="region"
-                        aria-labelledby="tables-tab-costs"
-                        hidden={tablesView !== "costs"}
-                      >
-                        <LoadingScreen>
-                          <CostTables
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginSaved}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            costs={drawings.doc<CostsDoc>("costs")}
-                            onCosts={editable ? (d) => drawings.set("costs", d) : undefined}
-                            currency={currency}
-                            onEstimate={onCostEstimate}
-                            results={results}
-                            canSave={editable}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-benefits"
-                        role="region"
-                        aria-labelledby="tables-tab-benefits"
-                        hidden={tablesView !== "benefits"}
-                      >
-                        <LoadingScreen>
-                          <BenefitTables
-                            api={benefitsApiOfProject}
-                            timetable={networkTimetable}
-                            regions={regions}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            doc={benefitsDoc}
-                            onDoc={editable ? (d) => drawings.set("benefits", d) : undefined}
-                            costs={costInfo}
-                            onEstimate={onBenefitEstimate}
-                            ridership={usedRidership}
-                            results={results}
-                            canSave={editable}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-demand"
-                        role="region"
-                        aria-labelledby="tables-tab-demand"
-                        hidden={tablesView !== "demand"}
-                      >
-                        <LoadingScreen>
-                          <DemandSection
-                            timetable={networkTimetable}
-                            regions={regions}
-                            preferences={calcPreferences}
-                            doc={drawings.doc<DemandDoc>("demand")}
-                            onDoc={editable ? (d) => drawings.set("demand", d) : undefined}
-                            costs={costInfo}
-                            runs={demandRuns}
-                            canRun={editable}
-                            streetSetups={setups}
-                            stopAccess={stopAccess}
-                            onPreferences={setPreferencesInTab}
-                            api={benefitsApiOfProject}
-                          />
-                        </LoadingScreen>
-                        <TablePart id="demand.results">
-                          <PluginCalculations
-                            data={{ timetable: networkTimetable, streetLines: streetLines?.lines ?? [] }}
-                          />
-                        </TablePart>
-                      </div>
-                      <div
-                        id="tables-fares"
-                        role="region"
-                        aria-labelledby="tables-tab-fares"
-                        hidden={tablesView !== "fares"}
-                      >
-                        <LoadingScreen>
-                          <FareTables
-                            benefits={benefitEst}
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginLineList}
-                            prefs={calcPreferences?.values}
-                            schematic={drawings.doc<SchematicDoc>("schematic")}
-                            boardings={benefitsDoc?.boardings}
-                            prices={farePrices}
-                            doc={drawings.doc<FaresDoc>("fares")}
-                            onDoc={editable ? (d) => drawings.set("fares", d) : undefined}
-                            onInput={setFareInput}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-appraisal"
-                        role="region"
-                        aria-labelledby="tables-tab-appraisal"
-                        hidden={tablesView !== "appraisal"}
-                      >
-                        <LoadingScreen>
-                          <AppraisalSection
-                            costs={appraisalCosts}
-                            benefits={benefitEst}
-                            fares={fareInput}
-                            demand={usedRidership}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            doc={drawings.doc<AppraisalDoc>("appraisal")}
-                            onDoc={editable ? (d) => drawings.set("appraisal", d) : undefined}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-scenarios"
-                        role="region"
-                        aria-labelledby="tables-tab-scenarios"
-                        hidden={tablesView !== "scenarios"}
-                      >
-                        <LoadingScreen>
-                          <Scenarios
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            preferences={calcPreferences}
-                            doc={drawings.doc<ScenariosDoc>("scenarios")}
-                            currency={currency}
-                            onChange={editable ? (d) => drawings.set("scenarios", d) : undefined}
-                            results={results}
-                            canSave={editable}
-                          />
-                        </LoadingScreen>
-                      </div>
-                    </div>
-                  </TablesSection.Provider>
-                </div>
-              ) : (
-                <p role="status" className="mt-6 text-slate-500">
-                  {t("common.loading")}
-                </p>
-              )}
-            </section>
-          </div>
+          <TablesTab
+            project={project}
+            drawings={drawings}
+            editable={editable}
+            calculated={calculated}
+            tablesView={tablesView}
+            tablesParts={tablesParts}
+            setTablesView={setTablesView}
+            setTablesParts={setTablesParts}
+            streetLines={streetLines}
+            railwayNotice={railwayNotice}
+            calcStreetLines={calcStreetLines}
+            calcPluginSaved={calcPluginSaved}
+            calcPreferences={calcPreferences}
+            setPreferencesInTab={setPreferencesInTab}
+            riders={riders}
+            setEnergyEst={setEnergyEst}
+            currency={currency}
+            onCostEstimate={onCostEstimate}
+            results={results}
+            benefitsApiOfProject={benefitsApiOfProject}
+            networkTimetable={networkTimetable}
+            regions={regions}
+            benefitsDoc={benefitsDoc}
+            costInfo={costInfo}
+            onBenefitEstimate={onBenefitEstimate}
+            usedRidership={usedRidership}
+            demandRuns={demandRuns}
+            setups={setups}
+            stopAccess={stopAccess}
+            benefitEst={benefitEst}
+            calcPluginLineList={calcPluginLineList}
+            farePrices={farePrices}
+            setFareInput={setFareInput}
+            appraisalCosts={appraisalCosts}
+            fareInput={fareInput}
+          />
         )}
         {!project && !missing && (
           <p role="status" className="absolute inset-x-0 top-4 text-center text-slate-500">
@@ -1846,72 +1474,32 @@ export function Workspace({
             )}
             {/* Scrolls on its own, both ways for text wider than the panel, and never scrolls the page or the map. */}
             <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
-              {tab === "simulator" && sim === "test" && (
-                <LoadingScreen>
-                  <CapacityRun
-                    map={map}
-                    visuals={preferences?.visuals}
-                    demandRidership={usedRidership}
-                    runs={runs}
-                    results={results}
-                    canRun={editable}
-                    railway={railway}
-                    streetLines={streetLines?.lines}
-                    prefs={preferences?.values}
-                    ridership={
-                      project && drawings.loaded
-                        ? {
-                            timetable: networkTimetable,
-                            regions,
-                            prefs: preferences?.values,
-                            doc: benefitsDoc,
-                            country: drawings.doc<{ country?: string | null }>("costs")?.country ?? null,
-                          }
-                        : null
-                    }
-                    ownBoardings={benefitsDoc?.boardings}
-                    onOwnBoardings={
-                      editable
-                        ? (b) => drawings.set("benefits", { ...(benefitsDoc ?? {}), boardings: b })
-                        : undefined
-                    }
-                  />
-                </LoadingScreen>
-              )}
-              {tab === "simulator" && sim === "road" && (
-                <LoadingScreen>
-                  <RoadSimulation
-                    api={roadRuns}
-                    canRun={editable}
-                    map={map}
-                    streetLines={streetLines?.lines}
-                    depots={depotsDoc?.depots}
-                    setups={setups}
-                    junctions={junctionSetups}
-                    prefs={preferences?.values}
-                    visuals={preferences?.visuals}
-                  />
-                </LoadingScreen>
-              )}
-              {tab === "simulator" && sim === "calendar" && (
-                <LoadingScreen>
-                  <CalendarRun
-                    api={calendarRuns}
-                    canRun={editable}
-                    railway={railway}
-                    streetLines={savedStreet}
-                    preferences={preferences}
-                    onPreferences={
-                      editable && drawings.loaded
-                        ? (d: PreferencesDoc) => drawings.set("preferences", d)
-                        : undefined
-                    }
-                    tables={tableFigures}
-                    currency={costInfo?.currency ?? null}
-                    onOpenTables={() => onTab("tables")}
-                    onOpenPreferences={() => onTab("preferences")}
-                  />
-                </LoadingScreen>
+              {tab === "simulator" && (
+                <SimulatorPanel
+                  project={project}
+                  drawings={drawings}
+                  sim={sim}
+                  editable={editable}
+                  onTab={onTab}
+                  map={map}
+                  preferences={preferences}
+                  usedRidership={usedRidership}
+                  runs={runs}
+                  results={results}
+                  railway={railway}
+                  streetLines={streetLines}
+                  networkTimetable={networkTimetable}
+                  regions={regions}
+                  benefitsDoc={benefitsDoc}
+                  roadRuns={roadRuns}
+                  depotsDoc={depotsDoc}
+                  setups={setups}
+                  junctionSetups={junctionSetups}
+                  calendarRuns={calendarRuns}
+                  savedStreet={savedStreet}
+                  tableFigures={tableFigures}
+                  costCurrency={costInfo?.currency ?? null}
+                />
               )}
               {tab === "create" && !editable && (
                 <div className="px-4 py-5 md:px-5">
@@ -1943,55 +1531,24 @@ export function Workspace({
               )}
               {/* The street line tool, railway editor, journey planner and street setup render their panels here. */}
               <div key={`${tab}-${sim}-${chosen}-${gis}`} ref={setPanel} />
-              {/* Walk to a stop is a demand analysis: it shows under Demand zones only. */}
-              {tab === "gis" && gis === "zones" && project && drawings.loaded && (
-                <div className="border-t border-slate-200 px-4 py-5 md:px-5">
-                  {/* Folded away until asked for, so the zones' own settings come first. */}
-                  <button
-                    type="button"
-                    aria-expanded={walkOpen}
-                    className="flex w-full items-center justify-between gap-2 text-start text-xs font-semibold tracking-wider text-slate-500 uppercase"
-                    onClick={() => setWalkOpen((o) => !o)}
-                  >
-                    {t("walk.title")}
-                    <span aria-hidden="true">{walkOpen ? "▾" : "▸"}</span>
-                  </button>
-                </div>
-              )}
-              {tab === "gis" && gis === "zones" && project && drawings.loaded && walkOpen && (
-                <div className="px-4 pb-5 md:px-5">
-                  <LoadingScreen>
-                    <WalkAnalysis
-                      map={map}
-                      fetchPeople={fetchPeople}
-                      streetLines={streetLines}
-                      railway={railway}
-                      preferences={preferences?.values}
-                      junctions={junctionSetups}
-                      results={results}
-                      canSave={editable}
-                    />
-                  </LoadingScreen>
-                </div>
-              )}
-              {/* The noise map is map data: it shows under Map data only. */}
-              {tab === "gis" && gis === "data" && project && drawings.loaded && noiseCalculationIn("gis") && (
-                <div className="border-t border-slate-200 px-4 py-5 md:px-5">
-                  <LoadingScreen>
-                    <NoiseMap
-                      map={map}
-                      fetchPeople={fetchPeople}
-                      streetLines={streetLines}
-                      railway={railway}
-                      pluginLines={pluginSaved}
-                      preferences={preferences?.values}
-                      scenarios={drawings.doc<ScenariosDoc>("scenarios")}
-                      roadRuns={roadRuns}
-                      results={results}
-                      canSave={editable}
-                    />
-                  </LoadingScreen>
-                </div>
+              {tab === "gis" && (
+                <GisPanel
+                  project={project}
+                  drawings={drawings}
+                  gis={gis}
+                  editable={editable}
+                  walkOpen={walkOpen}
+                  setWalkOpen={setWalkOpen}
+                  map={map}
+                  fetchPeople={fetchPeople}
+                  streetLines={streetLines}
+                  railway={railway}
+                  preferences={preferences}
+                  junctionSetups={junctionSetups}
+                  results={results}
+                  pluginSaved={pluginSaved}
+                  roadRuns={roadRuns}
+                />
               )}
             </div>
           </aside>
@@ -2137,6 +1694,7 @@ function usePlaceCountry(place: readonly [number, number] | null): string | null
     return () => {
       stop = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` stands for the place; `code` is what this effect sets
   }, [key]);
   return code && code.key === key ? code.iso2 : null;
 }

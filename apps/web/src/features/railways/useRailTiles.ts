@@ -52,7 +52,7 @@ export function useRailTiles({
     if (!ready || !e) return;
     e.setStreetSetups(JSON.parse(setupsJson) as StreetSetup[]);
     setStreets((n) => n + 1);
-  }, [ready, setupsJson]);
+  }, [engine, ready, setupsJson]);
   // The project's delays in traffic (a tram's running time in streets) and design rules per mode; a change rebuilds.
   const delaysJson = delays ? JSON.stringify(delays) : "";
   const rules = { ...designTexts, ...designValues };
@@ -71,7 +71,7 @@ export function useRailTiles({
       ...(rulesJson ? (JSON.parse(rulesJson) as Record<string, number | string>) : {}),
     });
     setStreets((n) => n + 1);
-  }, [ready, delaysJson, rulesJson]);
+  }, [engine, ready, delaysJson, rulesJson]);
   // The switches the project uses and its default turnouts; a change rebuilds.
   const switchJson = switchChoice ? JSON.stringify(switchChoice) : "";
   const switchSet = useRef(false);
@@ -83,7 +83,7 @@ export function useRailTiles({
       switchJson ? (JSON.parse(switchJson) as SwitchChoice) : { off: [], default_turnout: {} },
     );
     setStreets((n) => n + 1);
-  }, [ready, switchJson]);
+  }, [engine, ready, switchJson]);
   useEffect(() => {
     if (!map || !ready) return;
     // Turning existing railways off forgets them; turning them on reloads the tiles on screen.
@@ -91,6 +91,8 @@ export function useRailTiles({
       engine.current?.clearRails();
       setStreets((n) => n + 1);
     }
+    // The one set of loaded tiles, emptied when the map or what is loaded changes.
+    const loaded = tiles.current;
     let busy = false;
     let again = false;
     let stopped = false;
@@ -172,8 +174,8 @@ export function useRailTiles({
     return () => {
       stopped = true;
       map.off("moveend", onMove);
-      tiles.current.clear();
+      loaded.clear();
     };
-  }, [map, ready, fetchTile, fetchRails, existingRailways]);
+  }, [engine, map, ready, fetchTile, fetchRails, existingRailways]);
   return { streets, setStreets, streetNote };
 }

@@ -251,6 +251,7 @@ export function PinnedLayers({
       }
     };
     // `key` stands for `pinned`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` stands for `pinned`
   }, [map, key]);
 
   useEffect(() => {
@@ -258,6 +259,7 @@ export function PinnedLayers({
     for (const id of ORDER)
       if (pinned.has(id))
         (map.getSource(SOURCE[id]) as GeoJSONSource | undefined)?.setData(fc(features[id]) as never);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` stands for `pinned`
   }, [map, key, features]);
 
   return null;

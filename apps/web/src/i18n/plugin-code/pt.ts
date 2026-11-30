@@ -42,7 +42,7 @@ export const pluginCodePt = {
   "map.overlays": "Sobreposições",
   "maplayers.title": "Camadas de mapa WMS, WMTS e XYZ",
   "maplayers.intro":
-    "Adicione camadas de mapa de serviços WMS, WMTS ou de blocos XYZ, como mapas topográficos ou cobertura do solo. Os membros as veem no seletor de camadas do mapa nos projetos que usam este plugin. Os blocos passam por este MobSimLab, então os navegadores nunca veem os dados de acesso, e não são armazenados. As camadas devem ser oferecidas em Web Mercator (EPSG:3857).",
+    "Adicione camadas de mapa de serviços WMS, WMTS ou de blocos XYZ, como mapas topográficos ou cobertura do solo. Os membros as veem no seletor de camadas do mapa nos projetos que usam este plugin. Os blocos passam por este MobSimLab, então os navegadores nunca veem os dados de acesso. Os blocos ficam na memória por no máximo uma hora e nunca são gravados em disco. As camadas devem ser oferecidas em Web Mercator (EPSG:3857).",
   "maplayers.none": "Nenhum serviço adicionado ainda.",
   "maplayers.layers": "Camadas: {list}",
   "maplayers.asBasemap": "Mapa base",

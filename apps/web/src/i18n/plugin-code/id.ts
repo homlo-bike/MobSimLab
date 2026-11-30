@@ -42,7 +42,7 @@ export const pluginCodeId = {
   "map.overlays": "Lapisan atas",
   "maplayers.title": "Lapisan peta WMS, WMTS, dan XYZ",
   "maplayers.intro":
-    "Tambahkan lapisan peta dari layanan WMS, WMTS, atau ubin XYZ, seperti peta topografi atau tutupan lahan. Anggota melihatnya di pemilih lapisan peta pada proyek yang memakai plugin ini. Ubin lewat MobSimLab ini, jadi peramban tidak pernah melihat data masuk, dan ubin tidak disimpan. Lapisan harus tersedia dalam Web Mercator (EPSG:3857).",
+    "Tambahkan lapisan peta dari layanan WMS, WMTS, atau ubin XYZ, seperti peta topografi atau tutupan lahan. Anggota melihatnya di pemilih lapisan peta pada proyek yang memakai plugin ini. Ubin lewat MobSimLab ini, jadi peramban tidak pernah melihat data masuk. Ubin disimpan di memori paling lama satu jam dan tidak pernah ditulis ke disk. Lapisan harus tersedia dalam Web Mercator (EPSG:3857).",
   "maplayers.none": "Belum ada layanan yang ditambahkan.",
   "maplayers.layers": "Lapisan: {list}",
   "maplayers.asBasemap": "Peta dasar",

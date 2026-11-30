@@ -42,7 +42,7 @@ export const pluginCodeUz = {
   "map.overlays": "Ustki qatlam",
   "maplayers.title": "WMS, WMTS va XYZ xarita qatlamlari",
   "maplayers.intro":
-    "Topografik xaritalar yoki yer qoplami kabi WMS, WMTS yoki XYZ plitka xizmatlaridan xarita qatlamlarini qo‘shing. Ushbu plaginni ishlatadigan loyihalarda a’zolar ularni xaritaning qatlam tanlovida ko‘radi. Plitkalar shu MobSimLab orqali keladi, shuning uchun brauzerlar kirish ma’lumotlarini hech qachon ko‘rmaydi, plitkalar esa saqlanmaydi. Qatlamlar Web Mercator (EPSG:3857) da taqdim etilishi kerak.",
+    "Topografik xaritalar yoki yer qoplami kabi WMS, WMTS yoki XYZ plitka xizmatlaridan xarita qatlamlarini qo‘shing. Ushbu plaginni ishlatadigan loyihalarda a’zolar ularni xaritaning qatlam tanlovida ko‘radi. Plitkalar shu MobSimLab orqali keladi, shuning uchun brauzerlar kirish ma’lumotlarini hech qachon ko‘rmaydi. Plitkalar xotirada ko‘pi bilan bir soat turadi va hech qachon diskka yozilmaydi. Qatlamlar Web Mercator (EPSG:3857) da taqdim etilishi kerak.",
   "maplayers.none": "Hali xizmat qo‘shilmagan.",
   "maplayers.layers": "Qatlamlar: {list}",
   "maplayers.asBasemap": "Asosiy xarita",

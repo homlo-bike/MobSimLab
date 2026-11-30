@@ -83,7 +83,8 @@ export function NetworkTables({
   const engineText = useEngineText();
   const { build, error } = useRailBuild(railway, loadRail, fetchHeights);
   const prefs = preferences?.values;
-  const lines = streetLines?.lines ?? [];
+  // One list while there are no street lines, so the tables are not worked out again on every render.
+  const lines = useMemo(() => streetLines?.lines ?? [], [streetLines?.lines]);
   // The cable car plugin may be turned off for the project: its lines then leave the tables.
   const plugins = activePlugins();
   const ropeways = useMemo(

@@ -171,9 +171,11 @@ export function WalkAnalysis({
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `railKey` stands for the railway
   }, [railKey, loadRail]);
 
   const streetKey = JSON.stringify(streetLines ?? null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `streetKey` stands for the street lines
   const network = useMemo(() => mergeNetworks(streetNetwork(streetLines), rail), [streetKey, rail]);
   const names = useMemo(() => new Map(network.stops.map((s) => [s.id, s])), [network]);
 
@@ -269,6 +271,7 @@ export function WalkAnalysis({
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `spacingInputs` stands for the preferences and step-free choice; a result this effect saves does not start it again
   }, [network, names, graphVersion, loadWalk, keptSpacing.loaded, keptSpacing.state, spacingInputs]);
 
   const gaps: GapPoint[] = useMemo(

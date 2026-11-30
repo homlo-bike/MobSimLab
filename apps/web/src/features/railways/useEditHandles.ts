@@ -161,7 +161,22 @@ export function useEditHandles({
       cancelAnimationFrame(frame);
       made.forEach((m) => m.remove());
     };
-  }, [map, hold, handleKey, sel?.pi, connLocal, connectionAt, trackEndAt, minLead]);
+  }, [
+    map,
+    hold,
+    handleKey,
+    sel?.pi,
+    connLocal,
+    connectionAt,
+    trackEndAt,
+    minLead,
+    // Refs and state setters: always the same.
+    dragging,
+    engine,
+    latest,
+    setDoc,
+    setSel,
+  ]);
   // Keep handles on the fitted geometry while not being dragged.
   useEffect(() => {
     for (const h of handles) {

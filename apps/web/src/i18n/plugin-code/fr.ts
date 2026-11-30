@@ -42,7 +42,7 @@ export const pluginCodeFr = {
   "map.overlays": "Superpositions",
   "maplayers.title": "Couches de carte WMS, WMTS et XYZ",
   "maplayers.intro":
-    "Ajoutez des couches de carte issues de services WMS, WMTS ou de tuiles XYZ, comme des cartes topographiques ou l’occupation du sol. Les membres les voient dans le sélecteur de couches de la carte dans les projets qui utilisent ce plugin. Les tuiles passent par ce MobSimLab : les navigateurs ne voient jamais les identifiants, et elles ne sont pas stockées. Les couches doivent être proposées en Web Mercator (EPSG:3857).",
+    "Ajoutez des couches de carte issues de services WMS, WMTS ou de tuiles XYZ, comme des cartes topographiques ou l’occupation du sol. Les membres les voient dans le sélecteur de couches de la carte dans les projets qui utilisent ce plugin. Les tuiles passent par ce MobSimLab : les navigateurs ne voient jamais les identifiants. Les tuiles restent en mémoire une heure au plus et ne sont jamais écrites sur le disque. Les couches doivent être proposées en Web Mercator (EPSG:3857).",
   "maplayers.none": "Aucun service ajouté pour l’instant.",
   "maplayers.layers": "Couches : {list}",
   "maplayers.asBasemap": "Fond de carte",

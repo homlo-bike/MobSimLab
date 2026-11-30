@@ -213,6 +213,7 @@ export function useRailPublications(
       live = false;
     };
     // The key holds every input.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the key holds every input
   }, [key, none, loadRail, fetchHeights]);
   if (none) return { publications: NONE, view: null, busy: false, error: null };
   const current = state?.key === key ? state : null;

@@ -251,6 +251,7 @@ export function BenefitTables({
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `areasKey` stands for the catchment areas and the stations
   }, [areasKey, api]);
 
   const rate = costs?.rate ?? 1;
@@ -274,6 +275,7 @@ export function BenefitTables({
       ]),
     );
     // `prefs` only gives the catchment sizes, which `prepPrefs` holds.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `prefs` only gives the catchment sizes, which `prepPrefs` holds
   }, [timetable, net, pop, popError, country, regions, prepPrefs]);
   // The buildings and places are read only when the zones have to be worked out: with kept zones, opening the
   // tables asks OpenStreetMap for nothing (up to 120 tile requests held the browser's connections before).
@@ -284,6 +286,7 @@ export function BenefitTables({
     return hashText(
       JSON.stringify([PREPARED_VERSION, "tiles", withProject(""), catchmentTiles(st).slice(0, MAX_TILES)]),
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `areasKey` changes with the catchment sizes `prefs` gives
   }, [areasKey, net]);
   const keptTiles = useMemo(() => {
     const v = tilesKey ? recallAnswer(tilesKey) : undefined;
@@ -310,6 +313,7 @@ export function BenefitTables({
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `tilesKey` stands for the stations and the catchment sizes
   }, [wantTiles, tilesKey, api]);
   const loaded = tiles && tiles.key === tilesKey ? tiles : null;
   const lastPrepared = useRef<{ key: string; value: Prepared } | null>(null);
@@ -337,7 +341,7 @@ export function BenefitTables({
     }
     lastPrepared.current = { key: preparedKey, value };
     return value;
-  }, [preparedKey, timetable, loaded, pop, country, regions, prepPrefs]);
+  }, [preparedKey, tilesKey, timetable, loaded, pop, country, regions, prepPrefs]);
   const tileCounts = loaded ? countsOf(loaded) : prepared ? keptTiles : null;
 
   // The travel times with and without each line (the journey planner step) are saved with the project: they
@@ -390,6 +394,7 @@ export function BenefitTables({
       live = false;
     };
     // A saved result read later, or saved by this effect, does not start it again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a saved result read later, or saved by this effect, does not start it again
   }, [prepared, timetable, loadReach, keptAcc.loaded, recalc]);
 
   const spending = useMemo(() => spendingFrom(costs?.estimate ?? null), [costs?.estimate]);

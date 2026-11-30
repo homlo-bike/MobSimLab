@@ -42,7 +42,7 @@ export const pluginCodeIg = {
   "map.overlays": "Ihe mkpuchi",
   "maplayers.title": "Ọkwa maapụ WMS, WMTS na XYZ",
   "maplayers.intro":
-    "Tinye ọkwa maapụ sitere na ọrụ WMS, WMTS ma ọ bụ taịl XYZ, dị ka maapụ ọdịdị ala ma ọ bụ ihe kpuchiri ala. Ndị otu na-ahụ ha na nhọrọ ọkwa maapụ n'ọrụ ndị na-eji plugin a. Taịl na-esi n'MobSimLab a, ya mere ihe nchọgharị anaghị ahụ nkọwa nbanye, a naghịkwa echekwa taịl. Ọkwa ga-adị na Web Mercator (EPSG:3857).",
+    "Tinye ọkwa maapụ sitere na ọrụ WMS, WMTS ma ọ bụ taịl XYZ, dị ka maapụ ọdịdị ala ma ọ bụ ihe kpuchiri ala. Ndị otu na-ahụ ha na nhọrọ ọkwa maapụ n'ọrụ ndị na-eji plugin a. Taịl na-esi n'MobSimLab a, ya mere ihe nchọgharị anaghị ahụ nkọwa nbanye. A na-edebe taịl na ebe nchekwa ruo otu awa kacha, a naghịkwa ede ha na diski. Ọkwa ga-adị na Web Mercator (EPSG:3857).",
   "maplayers.none": "Atinyebeghị ọrụ ọ bụla.",
   "maplayers.layers": "Ọkwa: {list}",
   "maplayers.asBasemap": "Maapụ ntọala",

@@ -178,6 +178,7 @@ export function ZoneEditor({
     if (!map) return;
     ensureKitLayers(map, PREFIX, color);
     return () => removeKitLayers(map, PREFIX);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the layers are made once per map; setKitColor follows the colour
   }, [map]);
   useEffect(() => {
     if (map) setKitColor(map, PREFIX, color);

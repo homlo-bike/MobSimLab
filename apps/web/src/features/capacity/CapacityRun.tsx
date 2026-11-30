@@ -430,6 +430,7 @@ export function CapacityRun({
     );
     setFinished(null);
     // Saved once, with the state the finished run left.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- saved once, with the state the finished run left
   }, [finished]);
   const restored = useRef(false);
   useEffect(() => {
@@ -449,6 +450,7 @@ export function CapacityRun({
     setStreetResults(s.value.streetResults);
     setLoads(s.value.loads);
     // Restored once, when the saved run has loaded.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restored once, when the saved run has loaded
   }, [kept.saved]);
 
   /** What the engine is loaded from, before the stops' dwells. */
@@ -741,6 +743,7 @@ export function CapacityRun({
     if (!r) throw new Error(t("capacity.replay.none"));
     return r;
     // Made once per finished run: later edits to the settings do not change the run it replays.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- made once per finished run: later edits do not change the run it replays
   }, [replayFor]);
 
   const body = (

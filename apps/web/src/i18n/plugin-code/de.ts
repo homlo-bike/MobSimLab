@@ -42,7 +42,7 @@ export const pluginCodeDe = {
   "map.overlays": "Überlagerungen",
   "maplayers.title": "WMS-, WMTS- und XYZ-Kartenebenen",
   "maplayers.intro":
-    "Fügen Sie Kartenebenen aus WMS-, WMTS- oder XYZ-Kacheldiensten hinzu, etwa topografische Karten oder Landbedeckung. Mitglieder sehen sie in der Ebenenauswahl der Karte in Projekten, die dieses Plugin nutzen. Die Kacheln laufen über dieses MobSimLab, Browser sehen die Anmeldedaten also nie, und sie werden nicht gespeichert. Ebenen müssen in Web Mercator (EPSG:3857) angeboten werden.",
+    "Fügen Sie Kartenebenen aus WMS-, WMTS- oder XYZ-Kacheldiensten hinzu, etwa topografische Karten oder Landbedeckung. Mitglieder sehen sie in der Ebenenauswahl der Karte in Projekten, die dieses Plugin nutzen. Die Kacheln laufen über dieses MobSimLab, Browser sehen die Anmeldedaten also nie. Die Kacheln bleiben höchstens eine Stunde im Arbeitsspeicher und werden nie auf die Festplatte geschrieben. Ebenen müssen in Web Mercator (EPSG:3857) angeboten werden.",
   "maplayers.none": "Noch keine Dienste hinzugefügt.",
   "maplayers.layers": "Ebenen: {list}",
   "maplayers.asBasemap": "Grundkarte",
