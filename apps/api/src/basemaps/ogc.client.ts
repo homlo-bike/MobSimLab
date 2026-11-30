@@ -1,5 +1,12 @@
-import { lookup } from "node:dns/promises";
-import { gbfsUrlAllowed, publicAddress } from "../gateway/gbfs.client";
+import {
+  NotPublicError,
+  PublicHosts,
+  publicFetch,
+  publicUrlAllowed,
+  readLimited,
+  resolveHost,
+  USER_AGENT,
+} from "../gateway/public-fetch";
 import {
   type Capabilities,
   capabilitiesUrl,
@@ -21,8 +28,6 @@ import { isSecretKey } from "../logging/redact";
  * lookup, so a service cannot point the API inside its own network), no redirects, a timeout and a size limit.
  * Credentials go only to the host the Admin typed, and never into an error message.
  */
-
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 
 /** How a service wants to be signed in to. The secret stays on the server. */
 export type OgcAuth =
@@ -46,16 +51,13 @@ export interface OgcOptions {
 /** Error with a status the API can pass on and a message an Admin can act on; never holds a URL or secret. */
 export class OgcError extends TileError {}
 
-/** How long a host's checked addresses are trusted before they are looked up again. */
-const RESOLVE_CACHE_MS = 5 * 60_000;
-
 /**
  * Purpose: whether an address an Admin typed may be read: https, a public host name, no user name or password in
  * it (those go in the sign-in fields, where they are kept secret).
  */
 export function serviceUrlAllowed(raw: string): boolean {
   // XYZ templates: judge the address of a real tile.
-  return gbfsUrlAllowed(fillXyz(raw.trim(), 0, 0, 0));
+  return publicUrlAllowed(fillXyz(raw.trim(), 0, 0, 0));
 }
 
 /**
@@ -99,7 +101,7 @@ export function requestUrl(service: string, raw: string): { url: URL; ownHost: b
       if (![...u.searchParams.keys()].some((x) => x.toLowerCase() === k.toLowerCase()))
         u.searchParams.set(k, v);
   }
-  if (u.username || u.password || !gbfsUrlAllowed(u.toString())) return null;
+  if (u.username || u.password || !publicUrlAllowed(u.toString())) return null;
   return { url: u, ownHost };
 }
 
@@ -121,17 +123,18 @@ export function signed(
 
 export class OgcClient {
   private readonly o: OgcOptions;
-  private readonly checked = new Map<string, number>();
+  private readonly hosts: PublicHosts;
 
   constructor(options: Partial<OgcOptions> = {}) {
     this.o = {
       timeoutMs: 15_000,
       maxCapabilitiesBytes: 10 * 1024 * 1024,
       maxTileBytes: 5 * 1024 * 1024,
-      fetchImpl: (...a) => fetch(...a),
-      resolveImpl: async (host) => (await lookup(host, { all: true })).map((a) => a.address),
+      fetchImpl: publicFetch,
+      resolveImpl: resolveHost,
       ...options,
     };
+    this.hosts = new PublicHosts((host) => this.o.resolveImpl(host));
   }
 
   /**
@@ -231,6 +234,8 @@ export class OgcClient {
         signal: AbortSignal.timeout(this.o.timeoutMs),
       });
     } catch (e) {
+      if (e instanceof NotPublicError)
+        throw new OgcError("the service address must be an https address of a public server", 400);
       const timeout = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
       throw new OgcError(
         timeout ? "the service did not answer in time" : "the service could not be reached",
@@ -267,43 +272,18 @@ export class OgcClient {
     return why.length > 200 ? `${why.slice(0, 199)}…` : why;
   }
 
-  /** Purpose: refuse hosts that resolve inside a private network (SSRF), remembering good hosts for a while. */
+  /** Purpose: refuse hosts that resolve inside a private network (SSRF). */
   private async checkHost(host: string): Promise<void> {
-    const at = this.checked.get(host);
-    if (at !== undefined && Date.now() - at < RESOLVE_CACHE_MS) return;
-    let addresses: string[];
-    try {
-      addresses = await this.o.resolveImpl(host);
-    } catch {
-      throw new OgcError("the service could not be reached", 502);
-    }
-    if (addresses.length === 0 || !addresses.every(publicAddress))
+    const r = await this.hosts.check(host);
+    if (r === "unreachable") throw new OgcError("the service could not be reached", 502);
+    if (r === "not-public")
       throw new OgcError("the service address must be an https address of a public server", 400);
-    if (this.checked.size > 1000) this.checked.clear();
-    this.checked.set(host, Date.now());
   }
 
   /** Purpose: the body, stopping as soon as it passes `max` bytes (a huge answer is never held in full). */
   private async limited(res: Response, max: number, what: string): Promise<Buffer> {
-    const length = Number(res.headers.get("content-length") ?? "0");
-    if (length > max) {
-      await res.body?.cancel().catch(() => undefined);
-      throw new OgcError(`the service's ${what} is too large`, 502);
-    }
-    if (!res.body) return Buffer.alloc(0);
-    const chunks: Uint8Array[] = [];
-    let size = 0;
-    const reader = res.body.getReader();
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > max) {
-        await reader.cancel().catch(() => undefined);
-        throw new OgcError(`the service's ${what} is too large`, 502);
-      }
-      chunks.push(value);
-    }
-    return Buffer.concat(chunks);
+    const body = await readLimited(res, max);
+    if (!body) throw new OgcError(`the service's ${what} is too large`, 502);
+    return body;
   }
 }
