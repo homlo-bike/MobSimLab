@@ -1209,6 +1209,15 @@
   retrieved: 2026-11-30
   checked_via: direct
 
+- id: uk-tag-a1-1-2025
+  title: "TAG unit A1.1 Cost-Benefit Analysis (May 2025): section 2.3, appraisal period ending 60 years after scheme opening"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/webtag-tag-unit-a1-1-cost-benefit-analysis-may-2018
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-11-30
+  checked_via: direct
+
 - id: uk-tag-discount-change-2026
   title: "Forthcoming change: discount rate changes in TAG (updated 5 November 2026; TAG units A1.1, A3, A4.1 and the data book, expected December 2026)"
   publisher: Department for Transport

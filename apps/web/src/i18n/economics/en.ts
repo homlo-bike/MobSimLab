@@ -621,6 +621,7 @@ export const economicsEn = {
   "apr.test.demand-20": "Ridership −20 %",
   "apr.test.delay2": "Opening 2 years later",
   "apr.test.opex10": "Operating cost +10 %",
+  "apr.test.period-long": "Appraisal period of {years} years",
   "apr.test.rate-eu": "Discount rate {rate}: EU guide, cohesion countries",
   "apr.test.rate-us": "Discount rate {rate}: US DOT guidance",
   "apr.test.rate-adb": "Discount rate {rate}: Asian Development Bank",

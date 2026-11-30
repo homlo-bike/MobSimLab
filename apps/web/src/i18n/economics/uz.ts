@@ -625,6 +625,7 @@ export const economicsUz = {
   "apr.test.demand-20": "Talab −20%",
   "apr.test.delay2": "Ochilish 2 yil kechikadi",
   "apr.test.opex10": "Ekspluatatsiya xarajati +10%",
+  "apr.test.period-long": "Baholash davri: {years} yil",
   "apr.test.rate-eu": "Diskont stavkasi {rate}: YI qoʻllanmasi, jipslashuv siyosati mamlakatlari",
   "apr.test.rate-us": "Diskont stavkasi {rate}: US DOT",
   "apr.test.rate-adb": "Diskont stavkasi {rate}: Osiyo taraqqiyot banki",

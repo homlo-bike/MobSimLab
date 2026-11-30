@@ -637,6 +637,7 @@ export const economicsDe = {
   "apr.test.demand-20": "Nachfrage −20 %",
   "apr.test.delay2": "Eröffnung 2 Jahre später",
   "apr.test.opex10": "Betriebskosten +10 %",
+  "apr.test.period-long": "Betrachtungszeitraum: {years} Jahre",
   "apr.test.rate-eu": "Diskontsatz {rate}: EU-Leitfaden, Kohäsionsländer",
   "apr.test.rate-us": "Diskontsatz {rate}: US DOT",
   "apr.test.rate-adb": "Diskontsatz {rate}: Asiatische Entwicklungsbank",

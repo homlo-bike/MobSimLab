@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "運賃収受費用：運賃収入に対する割合（券売機、販売、カード手数料、検札）",
     "appraisal.build_years": "建設期間：着工から開業までの年数",
     "appraisal.period_years": "評価期間：開業後に算入する営業年数",
+    "appraisal.test.period_long": "標準テスト – 評価期間：開業後に算入する営業年数",
     "appraisal.discount.financial": "財務割引率（実質）",
     "appraisal.discount.social_high": "社会的割引率（実質）、高所得国",
     "appraisal.discount.after_30": "社会的割引率、高所得国: 30年目より後はこの分だけ低くする",

@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Koszt poboru opłat: udział przychodów z biletów (automaty, sprzedaż, prowizje kart, kontrola)",
     "appraisal.build_years": "Okres budowy: lata od rozpoczęcia prac do otwarcia",
     "appraisal.period_years": "Okres oceny: lata eksploatacji liczone po otwarciu",
+    "appraisal.test.period_long": "Test standardowy – Okres oceny: lata eksploatacji liczone po otwarciu",
     "appraisal.discount.financial": "Finansowa stopa dyskontowa (realna)",
     "appraisal.discount.social_high": "Społeczna stopa dyskontowa (realna), kraje o wysokim dochodzie",
     "appraisal.discount.after_30": "Społeczna stopa dyskontowa, kraje o wysokim dochodzie: niższa o tyle po roku 30",

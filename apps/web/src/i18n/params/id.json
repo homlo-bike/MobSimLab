@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Biaya penarikan: bagian dari pendapatan tarif (mesin, penjualan, biaya kartu, pemeriksaan)",
     "appraisal.build_years": "Masa konstruksi: tahun dari mulai konstruksi hingga pembukaan",
     "appraisal.period_years": "Masa penilaian: tahun operasi yang dihitung setelah pembukaan",
+    "appraisal.test.period_long": "Uji standar – Masa penilaian: tahun operasi yang dihitung setelah pembukaan",
     "appraisal.discount.financial": "Tingkat diskonto finansial (riil)",
     "appraisal.discount.social_high": "Tingkat diskonto sosial (riil), negara berpendapatan tinggi",
     "appraisal.discount.after_30": "Tingkat diskonto sosial, negara berpendapatan tinggi: lebih rendah sebesar ini setelah tahun ke-30",

@@ -39,7 +39,7 @@
     "*": [
      25,
      30,
-     40
+     60
     ],
     "bus": [
      15,
@@ -104,6 +104,17 @@
      0,
      0.0025,
      0.0025
+    ]
+   }
+  },
+  "appraisal.test.period_long": {
+   "label": "Standard test: long appraisal period, years of operation after opening",
+   "unit": "years",
+   "values": {
+    "*": [
+     60,
+     60,
+     60
     ]
    }
   },

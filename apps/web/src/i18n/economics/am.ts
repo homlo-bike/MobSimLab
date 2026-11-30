@@ -590,6 +590,7 @@ export const economicsAm = {
   "apr.test.demand-20": "ፍላጎት −20%",
   "apr.test.delay2": "መክፈቻው በ2 ዓመት ዘግይቷል",
   "apr.test.opex10": "የሥራ ማስኬጃ ወጪ +10%",
+  "apr.test.period-long": "የግምገማ ጊዜ፡ ከመከፈት በኋላ የሥራ ዓመታት: {years} ዓመት",
   "apr.test.rate-eu": "የቅናሽ መጠን {rate}: የአውሮፓ ህብረት መመሪያ, የትስስር አገሮች",
   "apr.test.rate-us": "የቅናሽ መጠን {rate}: US DOT",
   "apr.test.rate-adb": "የቅናሽ መጠን {rate}: የእስያ ልማት ባንክ",

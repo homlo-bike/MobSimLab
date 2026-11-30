@@ -615,6 +615,7 @@ export const economicsVi = {
   "apr.test.demand-20": "Nhu cầu −20 %",
   "apr.test.delay2": "Khai trương muộn 2 năm",
   "apr.test.opex10": "Chi phí vận hành +10 %",
+  "apr.test.period-long": "Kỳ đánh giá: {years} năm",
   "apr.test.rate-eu": "Suất chiết khấu {rate}: hướng dẫn của EU, các nước thuộc chính sách gắn kết",
   "apr.test.rate-us": "Suất chiết khấu {rate}: US DOT",
   "apr.test.rate-adb": "Suất chiết khấu {rate}: Ngân hàng Phát triển Châu Á",

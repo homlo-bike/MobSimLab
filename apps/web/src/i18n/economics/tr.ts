@@ -624,6 +624,7 @@ export const economicsTr = {
   "apr.test.demand-20": "Talep −%20",
   "apr.test.delay2": "Açılış 2 yıl sonra",
   "apr.test.opex10": "İşletme maliyeti +%10",
+  "apr.test.period-long": "Değerlendirme dönemi: {years} yıl",
   "apr.test.rate-eu": "Iskonto oranı {rate}: AB kılavuzu, uyum ülkeleri",
   "apr.test.rate-us": "Iskonto oranı {rate}: US DOT",
   "apr.test.rate-adb": "Iskonto oranı {rate}: Asya Kalkınma Bankası",

@@ -21,7 +21,7 @@ At the bottom of the **Tables** tab, the appraisal weighs what the lines cost ag
 
 - The **tornado chart** shows how far the ENPV moves when one value goes to its low or its high. Hover a bar for the numbers, or open the table under it.
 - **Switching values** tell how much an item can change before the ENPV reaches 0.
-- **Standard tests**: construction cost +20 % and +40 %, ridership −20 %, opening two years later, operating cost +10 %, and the result at the discount rates other guides ask for (5 % EU guide for cohesion countries, 7 % US DOT, 9 % Asian Development Bank), each as one rate for every year, so you can see whether the result depends on the rate.
+- **Standard tests**: construction cost +20 % and +40 %, ridership −20 %, opening two years later, operating cost +10 %, an appraisal period of 60 years (UK TAG; the default of 30 follows the EU guide and most development banks), and the result at the discount rates other guides ask for (5 % EU guide for cohesion countries, 7 % US DOT, 9 % Asian Development Bank), each as one rate for every year, so you can see whether the result depends on the rate.
 
 ## Multi-criteria analysis
 

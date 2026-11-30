@@ -621,10 +621,10 @@ function SwitchingAndTests({ a, money }: { a: Appraisal; money: (v: number) => s
               >
                 <td className={td}>
                   {hasMessage(`apr.test.${x.id}`)
-                    ? t(
-                        `apr.test.${x.id}` as MessageKey,
-                        x.rate === undefined ? undefined : { rate: pct(x.rate) },
-                      )
+                    ? t(`apr.test.${x.id}` as MessageKey, {
+                        rate: x.rate === undefined ? "" : pct(x.rate),
+                        years: x.years ?? "",
+                      })
                     : x.label}
                 </td>
                 <td className={num}>{money(x.result.enpv)}</td>

@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Ụgwọ nnakọta: òkè nke ego ụgwọ njem (igwe, ire ere, ụgwọ kaadị, nyocha)",
     "appraisal.build_years": "Oge iwu: afọ site na mmalite iwu ruo mmeghe",
     "appraisal.period_years": "Oge nyocha: afọ ọrụ mgbe mmeghe gasịrị",
+    "appraisal.test.period_long": "Nnwale nkịtị – Oge nyocha: afọ ọrụ mgbe mmeghe gasịrị",
     "appraisal.discount.financial": "Ọnụego mbelata ego (n'ezie)",
     "appraisal.discount.social_high": "Ọnụego mbelata ọha (n'ezie), mba ndị nwere ego dị elu",
     "appraisal.discount.after_30": "Ọnụego mbelata ọha, mba ndị nwere ego dị elu: dị ala n'ego a mgbe afọ nke 30 gasịrị",

@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "票款收取成本：占票款收入的比例（售票机、销售、刷卡手续费、查票）",
     "appraisal.build_years": "建设期：从开工到开通的年数",
     "appraisal.period_years": "评价期：开通后计入的运营年数",
+    "appraisal.test.period_long": "标准测试 – 评价期：开通后计入的运营年数",
     "appraisal.discount.financial": "财务折现率（实际）",
     "appraisal.discount.social_high": "社会折现率（实际），高收入国家",
     "appraisal.discount.after_30": "社会折现率，高收入国家: 第30年之后降低这么多",

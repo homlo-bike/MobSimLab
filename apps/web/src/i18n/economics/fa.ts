@@ -606,6 +606,7 @@ export const economicsFa = {
   "apr.test.demand-20": "تقاضا −۲۰٪",
   "apr.test.delay2": "افتتاح ۲ سال دیرتر",
   "apr.test.opex10": "هزینه بهره‌برداری +۱۰٪",
+  "apr.test.period-long": "دوره ارزیابی: {years} سال",
   "apr.test.rate-eu": "نرخ تنزیل {rate}: راهنمای اتحادیه اروپا, کشورهای همبستگی",
   "apr.test.rate-us": "نرخ تنزیل {rate}: US DOT",
   "apr.test.rate-adb": "نرخ تنزیل {rate}: بانک توسعه آسیایی",

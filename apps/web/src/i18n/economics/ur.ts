@@ -605,6 +605,7 @@ export const economicsUr = {
   "apr.test.demand-20": "طلب −20%",
   "apr.test.delay2": "افتتاح 2 سال تاخیر سے",
   "apr.test.opex10": "آپریٹنگ لاگت +10%",
+  "apr.test.period-long": "جائزے کی مدت: {years} سال",
   "apr.test.rate-eu": "رعایتی شرح {rate}: یورپی یونین کی رہنما کتاب, ہم آہنگی والے ممالک",
   "apr.test.rate-us": "رعایتی شرح {rate}: US DOT",
   "apr.test.rate-adb": "رعایتی شرح {rate}: ایشیائی ترقیاتی بینک",

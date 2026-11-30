@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Yigʻish xarajati: yoʻl haqi daromadining ulushi (avtomatlar, sotuv, karta komissiyalari, nazorat)",
     "appraisal.build_years": "Qurilish davri: qurilish boshlanishidan ochilishgacha yillar",
     "appraisal.period_years": "Baholash davri: ochilishdan keyingi ekspluatatsiya yillari",
+    "appraisal.test.period_long": "Standart sinov – Baholash davri: ochilishdan keyingi ekspluatatsiya yillari",
     "appraisal.discount.financial": "Moliyaviy diskont stavkasi (real)",
     "appraisal.discount.social_high": "Ijtimoiy diskont stavkasi (real), yuqori daromadli mamlakatlar",
     "appraisal.discount.after_30": "Ijtimoiy diskont stavkasi, yuqori daromadli mamlakatlar: 30-yildan keyin shuncha past",

@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Gharama ya ukusanyaji: sehemu ya mapato ya nauli (mashine, mauzo, ada za kadi, ukaguzi)",
     "appraisal.build_years": "Kipindi cha ujenzi: miaka kutoka kuanza ujenzi hadi ufunguzi",
     "appraisal.period_years": "Kipindi cha tathmini: miaka ya uendeshaji baada ya ufunguzi",
+    "appraisal.test.period_long": "Jaribio la kawaida – Kipindi cha tathmini: miaka ya uendeshaji baada ya ufunguzi",
     "appraisal.discount.financial": "Kiwango cha punguzo la kifedha (halisi)",
     "appraisal.discount.social_high": "Kiwango cha punguzo la kijamii (halisi), nchi zenye kipato cha juu",
     "appraisal.discount.after_30": "Kiwango cha punguzo la kijamii, nchi zenye kipato cha juu: chini kwa kiasi hiki baada ya mwaka wa 30",

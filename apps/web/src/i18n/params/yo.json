@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Iye owó gbígbà: ìpín owó ọkọ̀ tí a gbà (ẹ̀rọ, títà, owó káàdì, àyẹ̀wò)",
     "appraisal.build_years": "Àkókò ìkọ́lé: ọdún láti ìbẹ̀rẹ̀ ìkọ́lé sí ṣíṣí",
     "appraisal.period_years": "Àkókò ìgbéyẹ̀wò: ọdún ìṣiṣẹ́ lẹ́yìn ṣíṣí",
+    "appraisal.test.period_long": "Ìdánwò déédéé – Àkókò ìgbéyẹ̀wò: ọdún ìṣiṣẹ́ lẹ́yìn ṣíṣí",
     "appraisal.discount.financial": "Ìwọ̀n ẹ̀dínwó ìnáwó (gidi)",
     "appraisal.discount.social_high": "Ìwọ̀n ẹ̀dínwó àwùjọ (gidi), àwọn orílẹ̀-èdè olówó ọ̀yà gíga",
     "appraisal.discount.after_30": "Ìwọ̀n ẹ̀dínwó àwùjọ, àwọn orílẹ̀-èdè olówó ọ̀yà gíga: dín kù ní iye yìí lẹ́yìn ọdún 30",

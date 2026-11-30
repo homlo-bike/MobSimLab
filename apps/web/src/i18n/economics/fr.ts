@@ -639,6 +639,7 @@ export const economicsFr = {
   "apr.test.demand-20": "Demande −20 %",
   "apr.test.delay2": "Ouverture 2 ans plus tard",
   "apr.test.opex10": "Coût d'exploitation +10 %",
+  "apr.test.period-long": "Période d'évaluation: {years} ans",
   "apr.test.rate-eu": "Taux d'actualisation {rate}: guide de l'UE, pays de la cohésion",
   "apr.test.rate-us": "Taux d'actualisation {rate}: US DOT",
   "apr.test.rate-adb": "Taux d'actualisation {rate}: Banque asiatique de développement",

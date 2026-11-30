@@ -637,6 +637,7 @@ export const economicsUk = {
   "apr.test.demand-20": "Попит −20 %",
   "apr.test.delay2": "Відкриття на 2 роки пізніше",
   "apr.test.opex10": "Експлуатаційні витрати +10 %",
+  "apr.test.period-long": "Період оцінки: {years} років",
   "apr.test.rate-eu": "Ставка дисконтування {rate}: настанова ЄС, країни політики згуртованості",
   "apr.test.rate-us": "Ставка дисконтування {rate}: US DOT",
   "apr.test.rate-adb": "Ставка дисконтування {rate}: Азійський банк розвитку",

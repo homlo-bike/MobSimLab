@@ -112,7 +112,7 @@ describe("discounting", () => {
   });
 
   it("takes the project's value as the medium and moves low and high with it", () => {
-    expect(paramValue("appraisal.period_years", "tram", undefined)).toEqual([25, 30, 40]);
+    expect(paramValue("appraisal.period_years", "tram", undefined)).toEqual([25, 30, 60]);
     expect(paramValue("appraisal.period_years", "bus", undefined)).toEqual([15, 20, 25]);
     expect(paramValue("appraisal.period_years", "bus", { "appraisal.period_years.bus": 40 })).toEqual([
       30, 40, 50,
@@ -270,6 +270,23 @@ describe("worked example", () => {
     expect(by["rate-us"]!.result.rate).toBe(0.07);
     // The rate of return does not depend on the discount rate.
     expect(by["rate-us"]!.result.err).toBeCloseTo(by["base"]!.result.err!, 9);
+  });
+
+  it("shows the result over 60 years, with the renewal after 40 and the value left", () => {
+    expect(paramValue("appraisal.period_years", "tram", undefined)).toEqual([25, 30, 60]);
+    const t = at("HIC").tests.find((x) => x.id === "period-long")!;
+    expect(t.years).toBe(60);
+    // 50 a year for 60 years: 30 at 3 %, then 30 at 2.5 %.
+    const b30 = (1 - 1.025 ** -30) / 0.025;
+    const df = (year: number) => 1 / (1.03 ** 30 * 1.025 ** (year - 30));
+    // The civil works are built again in year 41 of operation and half their life is left after year 60.
+    const capital = 1000 + 1000 * df(41) - 500 * df(60);
+    expect(t.result.capital).toBeCloseTo(capital, 6);
+    expect(t.result.capital).toBeCloseTo(1215.79, 2);
+    expect(t.result.enpv).toBeCloseTo(50 * (a30 + b30 / 1.03 ** 30) - capital, 6);
+    expect(t.result.enpv).toBeCloseTo(195.38, 2);
+    // The medium case keeps the 40 years.
+    expect(at("HIC").rows.find((x) => x.scope === "total")!.timeline.period).toBe(40);
   });
 
   it("varies the steps in the tornado chart only where the high-income rate applies", () => {

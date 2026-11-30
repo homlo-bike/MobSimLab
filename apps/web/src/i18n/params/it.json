@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Costo di riscossione: quota dei ricavi tariffari (emettitrici, vendita, commissioni carte, controlli)",
     "appraisal.build_years": "Periodo di costruzione: anni dall'inizio dei lavori all'apertura",
     "appraisal.period_years": "Periodo di valutazione: anni di esercizio contati dopo l'apertura",
+    "appraisal.test.period_long": "Prova standard – Periodo di valutazione: anni di esercizio contati dopo l'apertura",
     "appraisal.discount.financial": "Tasso di sconto finanziario (reale)",
     "appraisal.discount.social_high": "Tasso di sconto sociale (reale), paesi ad alto reddito",
     "appraisal.discount.after_30": "Tasso di sconto sociale, paesi ad alto reddito: ridotto di questo valore dopo l'anno 30",
