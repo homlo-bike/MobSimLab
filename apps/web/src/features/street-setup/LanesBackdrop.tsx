@@ -81,6 +81,8 @@ export function LanesBackdrop({
   useEffect(() => {
     let alive = true;
     let e: LaneEngine | null = null;
+    // The one set this backdrop keeps, emptied with its engine.
+    const seen = added.current;
     loadLanes()
       .then((x) => {
         if (!alive) return x?.dispose();
@@ -93,7 +95,7 @@ export function LanesBackdrop({
     return () => {
       alive = false;
       e?.dispose();
-      added.current.clear();
+      seen.clear();
     };
   }, [loadLanes]);
 

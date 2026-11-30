@@ -121,6 +121,7 @@ export function Scenarios({
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `currentKey` stands for the railway, the street lines and the preferences
   }, [currentKey, loadRail]);
 
   // The figures of the saved scenarios (every railway built by the engine) are saved with the project and
@@ -129,6 +130,7 @@ export function Scenarios({
   const savedInputs = useMemo(
     () => (list.length ? inputKey({ scenarios: list, prefs: prefs ?? null }) : null),
     // The scenario ids and the preferences stand for the scenarios: a scenario is never edited, only replaced.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the scenario ids and the preferences stand for the scenarios
     [savedKey],
   );
   const measured = useLiveResult<Record<string, Figures>>(

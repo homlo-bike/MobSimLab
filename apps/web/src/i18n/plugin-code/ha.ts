@@ -42,7 +42,7 @@ export const pluginCodeHa = {
   "map.overlays": "Lulluɓi",
   "maplayers.title": "Layukan taswira na WMS, WMTS da XYZ",
   "maplayers.intro":
-    "Ƙara layukan taswira daga sabis na WMS, WMTS ko tayal na XYZ, kamar taswirar ƙasa ko murfin ƙasa. Membobi suna ganin su a zaɓin layukan taswira a ayyukan da ke amfani da wannan plugin. Tayal suna zuwa ta wannan MobSimLab, don haka masu bincike ba sa ganin bayanan shiga, kuma ba a ajiye tayal ba. Dole ne a ba da layukan a Web Mercator (EPSG:3857).",
+    "Ƙara layukan taswira daga sabis na WMS, WMTS ko tayal na XYZ, kamar taswirar ƙasa ko murfin ƙasa. Membobi suna ganin su a zaɓin layukan taswira a ayyukan da ke amfani da wannan plugin. Tayal suna zuwa ta wannan MobSimLab, don haka masu bincike ba sa ganin bayanan shiga. Ana riƙe tayal a ƙwaƙwalwa na tsawon awa ɗaya a mafi yawa, kuma ba a taɓa rubuta su a faifai ba. Dole ne a ba da layukan a Web Mercator (EPSG:3857).",
   "maplayers.none": "Ba a ƙara sabis ba tukuna.",
   "maplayers.layers": "Layuka: {list}",
   "maplayers.asBasemap": "Taswirar tushe",

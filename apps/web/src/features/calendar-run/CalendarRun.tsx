@@ -156,6 +156,7 @@ export function CalendarRun({
   const shares = useMemo(
     () => dayShares(railway, streetLines, cal, publications),
     // The calendar is compared by its content.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `calKey` stands for the calendar, compared by its content
     [railway, streetLines, calKey, publications],
   );
   // The energy a year from the weekday timetables when the Tables tab has not worked it out, so the Energy
@@ -219,6 +220,7 @@ export function CalendarRun({
   };
   const periods = useMemo(
     () => periodsWith(0),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `periodsWith` reads only the values listed
     [mode, preferences, today, date, from, to, months, climates, weather, hvacFull],
   );
   const tooMany = mode === "days" && periods.length > MAX_DAYS;

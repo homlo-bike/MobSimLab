@@ -42,7 +42,7 @@ export const pluginCodeKo = {
   "map.overlays": "오버레이",
   "maplayers.title": "WMS, WMTS 및 XYZ 지도 레이어",
   "maplayers.intro":
-    "지형도나 토지 피복 같은 WMS, WMTS 또는 XYZ 타일 서비스의 지도 레이어를 추가합니다. 이 플러그인을 쓰는 프로젝트에서 구성원은 지도의 레이어 선택에서 볼 수 있습니다. 타일은 이 MobSimLab을 거쳐 오므로 브라우저는 로그인 정보를 볼 수 없고, 타일은 저장되지 않습니다. 레이어는 Web Mercator(EPSG:3857)로 제공되어야 합니다.",
+    "지형도나 토지 피복 같은 WMS, WMTS 또는 XYZ 타일 서비스의 지도 레이어를 추가합니다. 이 플러그인을 쓰는 프로젝트에서 구성원은 지도의 레이어 선택에서 볼 수 있습니다. 타일은 이 MobSimLab을 거쳐 오므로 브라우저는 로그인 정보를 볼 수 없습니다. 타일은 최대 1시간 동안 메모리에 보관되며 디스크에는 기록되지 않습니다. 레이어는 Web Mercator(EPSG:3857)로 제공되어야 합니다.",
   "maplayers.none": "아직 추가된 서비스가 없습니다.",
   "maplayers.layers": "레이어: {list}",
   "maplayers.asBasemap": "배경 지도",

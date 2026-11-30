@@ -83,6 +83,7 @@ export function StreetPhotoPanel({ map, onClose }: { map: MapLibreMap | null; on
         // The map is gone.
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the source is compared by its id
   }, [map, source?.id]);
 
   useEffect(() => {

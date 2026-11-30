@@ -78,6 +78,7 @@ export function CalendarSection({
   latest.current = preferences;
   const missing = useMemo(
     () => (country ? list.filter((y) => !cal.fetched?.[String(y)] && !session[`${country}/${y}`]) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the first and last year stand for the list of years
     [country, years.first, years.last, cal.fetched, session],
   );
   // The calendar with the session's holidays for years the project has no copy of, and the country's weekend
@@ -89,12 +90,14 @@ export function CalendarSection({
       if (!c.fetched?.[String(y)] && s) c = withFetched(c, y, s);
     }
     return withCountryCustoms(c, country);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the first and last year stand for the list of years
   }, [cal, session, country, years.first, years.last]);
 
   // A project saved before the country's weekend and Eid days were known keeps them once the planner can edit.
   const customs = withCountryCustoms(cal, country);
   useEffect(() => {
     if (editable && customs !== cal) onPreferences(withCalendar(latest.current, customs));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the customs start to differ from the saved calendar; the latest preferences come from a ref
   }, [editable, JSON.stringify(customs) !== JSON.stringify(cal)]);
 
   useEffect(() => {
@@ -119,6 +122,7 @@ export function CalendarSection({
     return () => {
       stop = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- asked again only when the missing years or the country change; the rest is read when the answer arrives
   }, [missing.join(), country, attempt]);
 
   const setCal = (next: typeof cal) => onPreferences(withCalendar(preferences, next));

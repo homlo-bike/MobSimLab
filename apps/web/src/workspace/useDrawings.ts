@@ -366,8 +366,10 @@ export function useDrawings(
         if (e.dirty && !e.inFlight && e.clash === undefined && live.current.editable)
           void live.current.api.saveDrawing(projectId, k, e.doc, e.version).catch(() => undefined);
       }
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- the session counter is meant to be read when the cleanup runs
       session.current++;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loaded once per project and retry; `push` reads the entries when it runs
   }, [projectId, attempt]);
 
   const unsaved = [...entries.current.values()].some((e) => e.dirty || e.inFlight);

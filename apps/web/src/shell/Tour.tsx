@@ -62,6 +62,7 @@ export function Tour({
   useEffect(() => {
     if (step.tab) onTab(step.tab);
     // Only when the step changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the step changes
   }, [i]);
 
   // Find the step's part once the tab has drawn, or pass over the step when it is not there.

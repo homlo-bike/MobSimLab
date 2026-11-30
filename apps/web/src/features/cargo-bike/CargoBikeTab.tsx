@@ -186,6 +186,7 @@ export function CargoBikeTab({
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `startKey` stands for the start, rounded so small moves do not ask again
   }, [economy, startKey, priceYear]);
   const localCurrency = country.conv ? (country.currency ?? "EUR") : "EUR";
   // German prices in the country's currency, then in the project's currency (Project preferences). Without
@@ -250,6 +251,9 @@ export function CargoBikeTab({
   pickRef.current = picking;
   const localRef = useRef(local);
   localRef.current = local;
+  // The map's click and drag handlers stay for the map: they save through the latest `update`.
+  const updateRef = useRef(update);
+  updateRef.current = update;
   useEffect(() => {
     if (!map) return;
     const onClick = (e: MapMouseEvent) => {
@@ -258,10 +262,10 @@ export function CargoBikeTab({
       const p: LonLat = [e.lngLat.lng, e.lngLat.lat];
       const cur = localRef.current;
       if (which === "start") {
-        update({ ...cur, start: p });
+        updateRef.current({ ...cur, start: p });
         setPicking(cur.destination ? null : "destination");
       } else {
-        update({ ...cur, destination: p });
+        updateRef.current({ ...cur, destination: p });
         setPicking(null);
       }
     };
@@ -297,11 +301,11 @@ export function CargoBikeTab({
         .addTo(map);
       nm.on("dragend", () => {
         const ll = nm.getLngLat();
-        update({ ...localRef.current, [key]: [ll.lng, ll.lat] });
+        updateRef.current({ ...localRef.current, [key]: [ll.lng, ll.lat] });
       });
       markers.current[key] = nm;
     }
-  }, [map, start, destination]);
+  }, [map, start, destination, t]);
   useEffect(
     () => () => {
       markers.current.start?.remove();

@@ -164,6 +164,7 @@ export function useRailBuild(
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `json` stands for the railway
   }, [json, loadRail, fetchHeights]);
   return { build, error };
 }

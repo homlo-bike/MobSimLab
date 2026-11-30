@@ -53,7 +53,7 @@ export function useTerrainHeights({
       });
     }, 400);
     return () => clearTimeout(timer);
-  }, [view, draft, fetchHeights, attempt]);
+  }, [engine, setStreets, view, draft, fetchHeights, attempt]);
 
   /**
    * Purpose: load every terrain tile the drawing needs before a timetable is planned on it, so that the

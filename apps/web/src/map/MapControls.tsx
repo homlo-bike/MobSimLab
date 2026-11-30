@@ -163,6 +163,7 @@ function PlaceSearch({ map, onClose }: { map: MapLibreMap | null; onClose: () =>
     const timer = setTimeout(() => search(q), TYPE_DELAY_MS);
     return () => clearTimeout(timer);
     // `search` reads the map centre when it runs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `search` reads the map centre and the language when it runs
   }, [q]);
   useEffect(() => () => request.current?.abort(), []);
 
