@@ -765,6 +765,39 @@ describe("benefit tables", () => {
     expect(reach.mock.calls.length).toBe(calls);
   });
 
+  it("opens again from the kept zones without reading buildings or places", async () => {
+    const timetable = network();
+    const costs = {
+      estimate: { items: [], lines: [], modes: [], notes: [] } as unknown as CostEstimate,
+      currency: "EUR",
+      country: "NLD",
+    };
+    const props = {
+      timetable,
+      regions: [],
+      preferences: null,
+      doc: null,
+      costs,
+      loadReach: fakeReach,
+      draws: 30,
+    };
+    const first = render(<BenefitTables {...props} api={fakeApi()} />);
+    expect(await screen.findByRole("heading", { name: "Ridership" }, { timeout: 5000 })).toBeTruthy();
+    const sources = () => [...document.querySelectorAll("details li")].map((li) => li.textContent).join("\n");
+    const before = sources();
+    expect(before).toMatch(/OpenStreetMap/);
+    first.unmount();
+
+    const buildingTile = vi.fn(async () => buildings());
+    const placeTile = vi.fn(async () => PLACES);
+    render(<BenefitTables {...props} api={fakeApi({ buildingTile, placeTile })} />);
+    expect(await screen.findByRole("heading", { name: "Ridership" }, { timeout: 5000 })).toBeTruthy();
+    expect(buildingTile).not.toHaveBeenCalled();
+    expect(placeTile).not.toHaveBeenCalled();
+    // The sources still say how many buildings and places the zones came from.
+    expect(sources()).toBe(before);
+  });
+
   it("says when there is nothing to estimate", () => {
     render(
       <BenefitTables
