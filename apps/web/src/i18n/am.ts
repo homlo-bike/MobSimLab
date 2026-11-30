@@ -485,8 +485,6 @@ export const am: Messages = {
   "map.group.journey": "የጉዞ ዕቅድ አውጪ",
   "map.group.agents": "የAI ወኪል ሁኔታ",
   "map.group.projectArea": "የፕሮጀክት ክልል",
-  "map.group.issuesError": "የስህተት ምልክቶች",
-  "map.group.issuesWarning": "የማስጠንቀቂያ ምልክቶች",
   "help.menu": "እገዛ",
   "help.tour": "ጉብኝቱን ጀምር",
   "help.tourHint": "በፕሮጀክቱ ትሮችና መሣሪያዎች አጭር ጉብኝት",

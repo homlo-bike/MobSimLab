@@ -496,8 +496,6 @@ export const vi: Messages = {
   "map.group.journey": "Lập kế hoạch hành trình",
   "map.group.agents": "Kịch bản của tác tử AI",
   "map.group.projectArea": "Khu vực dự án",
-  "map.group.issuesError": "Dấu lỗi",
-  "map.group.issuesWarning": "Dấu cảnh báo",
   "help.menu": "Trợ giúp",
   "help.tour": "Xem hướng dẫn",
   "help.tourHint": "Đi nhanh qua các thẻ và công cụ của dự án",

@@ -493,8 +493,6 @@ export const en = {
   "map.group.journey": "Journey planner",
   "map.group.agents": "AI agent scenario",
   "map.group.projectArea": "Project area",
-  "map.group.issuesError": "Error markers",
-  "map.group.issuesWarning": "Warning markers",
   "help.menu": "Help",
   "help.tour": "Take the tour",
   "help.tourHint": "A short walk through the project's tabs and tools",

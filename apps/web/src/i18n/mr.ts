@@ -496,8 +496,6 @@ export const mr: Messages = {
   "map.group.journey": "प्रवास नियोजक",
   "map.group.agents": "AI एजंट परिस्थिती",
   "map.group.projectArea": "प्रकल्प क्षेत्र",
-  "map.group.issuesError": "त्रुटी चिन्हे",
-  "map.group.issuesWarning": "इशारा चिन्हे",
   "help.menu": "मदत",
   "help.tour": "ओळख फेरी घ्या",
   "help.tourHint": "प्रकल्पाच्या टॅब आणि साधनांची छोटी फेरी",

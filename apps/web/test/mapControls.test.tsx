@@ -192,23 +192,6 @@ describe("basemaps and project layers", () => {
     // Each layer gets back what its tool gave it.
     expect(vis).toMatchObject({ "rd-tracks": "visible", "rd-connections": "none" });
   });
-
-  it("hides the error and the warning markers on their own, and with their tool", () => {
-    const { map, vis } = fakeMap(["rd-tracks", "rd-issues-warning", "rd-issues-error"]);
-    expect(groupOf("rd-issues-error")).toBe("railways");
-    expect(groupsOnMap(map)).toEqual(["railways", "issuesError", "issuesWarning"]);
-    applyHidden(map, new Set(["issuesWarning"]));
-    expect(vis).toMatchObject({ "rd-issues-warning": "none" });
-    expect(vis["rd-issues-error"]).toBeUndefined();
-    expect(vis["rd-tracks"]).toBeUndefined();
-    // Both switches off for a marker: it comes back only when neither hides it.
-    applyHidden(map, new Set(["issuesWarning", "railways"]));
-    expect(vis).toMatchObject({ "rd-tracks": "none", "rd-issues-error": "none" });
-    applyHidden(map, new Set(["issuesWarning"]));
-    expect(vis).toMatchObject({ "rd-issues-warning": "none", "rd-issues-error": "visible" });
-    applyHidden(map, new Set());
-    expect(vis["rd-issues-warning"]).toBe("visible");
-  });
 });
 
 describe("map controls", () => {

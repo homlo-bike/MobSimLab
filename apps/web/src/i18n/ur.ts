@@ -498,8 +498,6 @@ export const ur: Messages = {
   "map.group.journey": "سفر منصوبہ ساز",
   "map.group.agents": "اے آئی ایجنٹ کا منظرنامہ",
   "map.group.projectArea": "منصوبے کا علاقہ",
-  "map.group.issuesError": "خرابی کے نشانات",
-  "map.group.issuesWarning": "انتباہ کے نشانات",
   "help.menu": "مدد",
   "help.tour": "تعارفی دورہ کریں",
   "help.tourHint": "منصوبے کے ٹیبز اور ٹولز کا مختصر دورہ",

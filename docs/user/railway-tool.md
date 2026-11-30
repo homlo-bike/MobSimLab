@@ -215,7 +215,7 @@ The graph also shows conflicts with other trains:
 
 ## Checks
 
-The panel lists errors and warnings as you draw. Click one to go to it. The map rings each one with a position, red for an error and amber for a warning; on a large network the layers menu hides them with **Error markers** and **Warning markers**, and the list in the panel stays. Among them:
+The panel lists errors and warnings as you draw. Click one to go to it. Among them:
 
 - radius below the mode's minimum (error) or the recommended value (warning)
 - switches that do not fit, overlap, or sit on a curve, ramp or spread zone

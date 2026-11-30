@@ -424,19 +424,17 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
         "circle-stroke-width": 1.5,
       },
     },
-    // One layer per severity, so the layer control can hide the errors and the warnings separately.
-    ...(["warning", "error"] as const).map((severity) => ({
-      id: `${P}issues-${severity}`,
-      type: "circle" as const,
+    {
+      id: `${P}issues`,
+      type: "circle",
       source: `${P}issues`,
-      filter: ["==", ["get", "severity"], severity] as FilterSpecification,
       paint: {
         "circle-radius": 7,
         "circle-color": "rgba(0,0,0,0)",
-        "circle-stroke-color": severity === "error" ? COLORS.error : COLORS.warn,
+        "circle-stroke-color": ["match", ["get", "severity"], "error", COLORS.error, COLORS.warn],
         "circle-stroke-width": 2.5,
       },
-    })),
+    },
     {
       id: CONNECTION_LAYER,
       type: "circle",

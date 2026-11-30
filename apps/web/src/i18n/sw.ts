@@ -498,8 +498,6 @@ export const sw: Messages = {
   "map.group.journey": "Kipanga safari",
   "map.group.agents": "Hali ya wakala wa AI",
   "map.group.projectArea": "Eneo la mradi",
-  "map.group.issuesError": "Alama za hitilafu",
-  "map.group.issuesWarning": "Alama za maonyo",
   "help.menu": "Msaada",
   "help.tour": "Anza ziara",
   "help.tourHint": "Matembezi mafupi kupitia vichupo na zana za mradi",

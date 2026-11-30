@@ -495,8 +495,6 @@ export const fa: Messages = {
   "map.group.journey": "برنامه‌ریز سفر",
   "map.group.agents": "سناریوی عامل هوش مصنوعی",
   "map.group.projectArea": "محدودهٔ پروژه",
-  "map.group.issuesError": "نشانگرهای خطا",
-  "map.group.issuesWarning": "نشانگرهای هشدار",
   "help.menu": "راهنما",
   "help.tour": "شروع گشت",
   "help.tourHint": "گشتی کوتاه در زبانه‌ها و ابزارهای پروژه",

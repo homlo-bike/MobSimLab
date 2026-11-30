@@ -503,8 +503,6 @@ export const ta: Messages = {
   "map.group.journey": "பயணத் திட்டமிடுபவர்",
   "map.group.agents": "AI முகவர் சூழ்நிலை",
   "map.group.projectArea": "திட்டப் பகுதி",
-  "map.group.issuesError": "பிழைக் குறிகள்",
-  "map.group.issuesWarning": "எச்சரிக்கைக் குறிகள்",
   "help.menu": "உதவி",
   "help.tour": "சுற்றுலாவைத் தொடங்கு",
   "help.tourHint": "திட்டத்தின் தாவல்கள் மற்றும் கருவிகளின் சிறு சுற்றுலா",

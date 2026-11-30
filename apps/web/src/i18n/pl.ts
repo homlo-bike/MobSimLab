@@ -500,8 +500,6 @@ export const pl: Messages = {
   "map.group.journey": "Planer podróży",
   "map.group.agents": "Scenariusz agenta AI",
   "map.group.projectArea": "Obszar projektu",
-  "map.group.issuesError": "Znaczniki błędów",
-  "map.group.issuesWarning": "Znaczniki ostrzeżeń",
   "help.menu": "Pomoc",
   "help.tour": "Rozpocznij przewodnik",
   "help.tourHint": "Krótki przegląd kart i narzędzi projektu",

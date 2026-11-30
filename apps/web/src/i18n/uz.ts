@@ -502,8 +502,6 @@ export const uz: Messages = {
   "map.group.journey": "Sayohat rejalashtiruvchi",
   "map.group.agents": "SI agenti stsenariysi",
   "map.group.projectArea": "Loyiha hududi",
-  "map.group.issuesError": "Xato belgilari",
-  "map.group.issuesWarning": "Ogohlantirish belgilari",
   "help.menu": "Yordam",
   "help.tour": "Tanishuv sayohati",
   "help.tourHint": "Loyiha yorliqlari va vositalari bo‘ylab qisqa sayohat",

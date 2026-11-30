@@ -505,8 +505,6 @@ export const zu: Messages = {
   "map.group.journey": "Umhleli wohambo",
   "map.group.agents": "Isimo se-ejenti ye-AI",
   "map.group.projectArea": "Indawo yephrojekthi",
-  "map.group.issuesError": "Izimpawu zamaphutha",
-  "map.group.issuesWarning": "Izimpawu zezexwayiso",
   "help.menu": "Usizo",
   "help.tour": "Qala uhambo",
   "help.tourHint": "Uhambo olufushane emathebhuni namathuluzi ephrojekthi",
