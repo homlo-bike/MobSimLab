@@ -1,6 +1,8 @@
+import { trackStep } from "../../projects/calcProgress";
 import { useEffect, useState } from "react";
 import { canBuildAway, loadRailEngine, nextTask } from "../railways/engine";
 import { withBuiltAway } from "../railways/railAway";
+import { buildRailway } from "../tables/railBuild";
 import { tNow } from "../../i18n/i18n";
 import { buildWithTerrain, fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import { engineLines } from "../railways/serviceLines";
@@ -69,6 +71,62 @@ export function publishOptionsFrom(
   };
 }
 
+/**
+ * Purpose: build the railway in a worker (once for the whole page) and plan every day type that has lines, side
+ * by side in workers of their own.
+ * Inputs: the railway; its lines per day type (`dayEngineLines`); the publish settings; the height source;
+ * `onDay` is told the publications so far after each day type but the last.
+ * Output: the publication per day type and the built design. Throws when the heights did not load or a day
+ * cannot be planned. Side effects: fetches heights; starts and ends workers; counts the steps for the page's
+ * progress bar.
+ */
+export function planDaysAway(
+  railway: Network,
+  lines: readonly (readonly [DayTypeId, EngineServiceLine[]])[],
+  options: PublishOptions,
+  fetchHeights: HeightsFetcher = fetchTerrainHeights,
+  onDay?: (publications: DayPublications, view: RailView) => void,
+): Promise<{ publications: DayPublications; view: RailView }> {
+  return withBuiltAway(railway, fetchHeights, async ({ engine, view, failed, stop }) => {
+    if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
+    const days = lines.filter(([, l]) => l.length);
+    let publications: DayPublications = {};
+    let left = days.length;
+    await Promise.all(
+      days.map(async ([day, l]) => {
+        const pub = await trackStep(
+          "results.step.timetable",
+          engine.publishLines(l, day, options),
+          { day },
+          stop,
+        );
+        publications = { ...publications, [day]: pub };
+        if (--left > 0) onDay?.(publications, view);
+      }),
+    );
+    return { publications, view };
+  });
+}
+
+/**
+ * Purpose: work out in the background what the tabs calculate from a railway (its build, the weekday service
+ * of the network tables and the costs, and every day type's timetable), whichever tab is open; the tabs then
+ * read the answers kept with the project. Nothing is done where workers are not available.
+ * Inputs: the railway, the project calendar and the project's preference values.
+ * Side effects: as `planDaysAway`; failures show in the tabs, which ask for the same answers.
+ */
+export function calculateInBackground(
+  railway: Network,
+  cal: ServiceCalendar,
+  values?: Readonly<Record<string, number>> | null,
+): void {
+  if (!canBuildAway() || !railway.tracks.length) return;
+  const lines = DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const);
+  void buildRailway(railway).catch(() => undefined);
+  if (lines.some(([, l]) => l.length))
+    void planDaysAway(railway, lines, publishOptionsFrom(values)).catch(() => undefined);
+}
+
 /** No publications (one object, so memos that depend on it keep). */
 const NONE: DayPublications = {};
 
@@ -95,6 +153,8 @@ export function useRailPublications(
     publications: DayPublications;
     view: RailView | null;
     error: string | null;
+    /** Some day types are still being planned. */
+    partial?: boolean;
   } | null>(null);
   const lines = railway ? DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const) : [];
   const key = JSON.stringify([railway, lines, options]);
@@ -111,17 +171,13 @@ export function useRailPublications(
           error: engineErrorText(err),
         });
     };
-    (async () => {
+    const work = async () => {
       if (loadRail === loadRailEngine && canBuildAway()) {
         // In workers: the railway is built once for the whole page, and the day types are planned side by
         // side (planning them on the page held it for about 9 s each on the Damascus network).
-        const done = await withBuiltAway(railway!, fetchHeights, async ({ engine, view, failed }) => {
-          if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
-          const days = lines.filter(([, l]) => l.length);
-          const pubs = await Promise.all(days.map(([day, l]) => engine.publishLines(l, day, options)));
-          const publications: DayPublications = {};
-          days.forEach(([day], i) => (publications[day] = pubs[i]));
-          return { publications, view };
+        // Each day type shows as soon as it is planned.
+        const done = await planDaysAway(railway!, lines, options, fetchHeights, (publications, view) => {
+          if (live) setState({ key, publications, view, error: null, partial: true });
         });
         if (live) setState({ key, ...done, error: null });
         return;
@@ -147,7 +203,12 @@ export function useRailPublications(
       } finally {
         engine.dispose();
       }
-    })().catch(fail);
+    };
+    // On the page (no workers): one step for all day types.
+    (loadRail === loadRailEngine && canBuildAway()
+      ? work()
+      : trackStep("results.step.timetables", work())
+    ).catch(fail);
     return () => {
       live = false;
     };
@@ -158,7 +219,7 @@ export function useRailPublications(
   return {
     publications: current?.publications ?? NONE,
     view: current?.view ?? null,
-    busy: !current,
+    busy: !current || !!current.partial,
     error: current?.error ?? null,
   };
 }

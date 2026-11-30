@@ -3,6 +3,7 @@
  * railway at the same time (the network tables, the timetables, the costs, the scenarios, the map exports):
  * each used to start an engine of its own and build the Damascus network again, 14 s each.
  */
+import { trackStep } from "../../projects/calcProgress";
 import { loadRailEngineAway, type RailEngineAway } from "./engine";
 import { buildWithTerrainAway, type HeightsFetcher } from "./terrainTiles";
 import type { Network, RailView } from "./types";
@@ -18,6 +19,7 @@ interface Shared {
   fetchHeights: HeightsFetcher;
   uses: number;
   ready: Promise<BuiltAway>;
+  stop: () => void;
 }
 const shared = new Map<string, Shared>();
 
@@ -31,26 +33,41 @@ const shared = new Map<string, Shared>();
 export async function withBuiltAway<T>(
   railway: Network,
   fetchHeights: HeightsFetcher,
-  use: (built: BuiltAway) => Promise<T>,
+  use: (built: BuiltAway & { stop: () => void }) => Promise<T>,
 ): Promise<T> {
   const key = JSON.stringify(railway);
   let s = shared.get(key);
   if (!s || s.fetchHeights !== fetchHeights) {
-    const ready = loadRailEngineAway().then(async (engine) => {
-      try {
-        return { engine, ...(await buildWithTerrainAway(engine, railway, fetchHeights)) };
-      } catch (e) {
-        engine.dispose();
-        throw e;
-      }
-    });
-    s = { fetchHeights, uses: 0, ready };
+    let started: RailEngineAway | null = null;
+    let stopped = false;
+    const made: Shared = {
+      fetchHeights,
+      uses: 0,
+      ready: loadRailEngineAway().then(async (engine) => {
+        started = engine;
+        try {
+          if (stopped) throw new Error("the calculation was cancelled");
+          return { engine, ...(await buildWithTerrainAway(engine, railway, fetchHeights)) };
+        } catch (e) {
+          engine.dispose();
+          throw e;
+        }
+      }),
+      // A cancelled calculation: the engine and its planners end, and the next one builds anew.
+      stop: () => {
+        stopped = true;
+        if (shared.get(key) === made) shared.delete(key);
+        started?.dispose();
+      },
+    };
+    void trackStep("results.step.railway", made.ready, undefined, made.stop).catch(() => undefined);
+    s = made;
     shared.set(key, s);
   }
   const mine = s;
   mine.uses++;
   try {
-    return await use(await mine.ready);
+    return await use({ ...(await mine.ready), stop: mine.stop });
   } finally {
     if (--mine.uses === 0) {
       if (shared.get(key) === mine) shared.delete(key);

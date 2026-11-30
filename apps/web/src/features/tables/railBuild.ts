@@ -1,3 +1,4 @@
+import { trackStep } from "../../projects/calcProgress";
 import { useEffect, useState } from "react";
 import {
   buildWithTerrain,
@@ -48,16 +49,21 @@ export async function buildRailway(
       throw new Error(tNow("rail.terrainRequired", { reason: r.terrainError ?? "" }));
     return { view: r.view, reports: r.reports, timetable: r.timetable };
   }
-  const engine = await loadRail();
-  try {
-    // Building and publishing are a second or more each on a large railway: the page answers in between.
-    await nextTask();
-    const view = await buildWithTerrain(engine, railway, fetchHeights);
-    await nextTask();
-    return { view, ...publish(engine, railway) };
-  } finally {
-    engine.dispose();
-  }
+  return trackStep(
+    "results.step.railway",
+    (async () => {
+      const engine = await loadRail();
+      try {
+        // Building and publishing are a second or more each on a large railway: the page answers in between.
+        await nextTask();
+        const view = await buildWithTerrain(engine, railway, fetchHeights);
+        await nextTask();
+        return { view, ...publish(engine, railway) };
+      } finally {
+        engine.dispose();
+      }
+    })(),
+  );
 }
 
 /**
@@ -67,13 +73,18 @@ export async function buildRailway(
  * and end a worker.
  */
 function buildAway(railway: Network, fetchHeights: HeightsFetcher): Promise<RailBuild> {
-  return withBuiltAway(railway, fetchHeights, async ({ engine, view, failed }): Promise<RailBuild> => {
+  return withBuiltAway(railway, fetchHeights, async ({ engine, view, failed, stop }): Promise<RailBuild> => {
     if (failed) return { view, reports: {}, terrain: "failed", terrainError: failed };
     const reports: Record<string, LineReport> = {};
     const lines = engineLines(railway);
     if (lines.length)
       try {
-        const pub = await engine.publishLines(lines, "weekday");
+        const pub = await trackStep(
+          "results.step.service",
+          engine.publishLines(lines, "weekday"),
+          undefined,
+          stop,
+        );
         for (const r of pub.lines) reports[r.id] = r;
         return { view, reports, timetable: pub.timetable, terrain: "ready" };
       } catch {

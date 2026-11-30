@@ -1,0 +1,155 @@
+import { useEffect, useState } from "react";
+import { useMapDataWaiting } from "../geodata/mapRequests";
+import { useI18n } from "../i18n/i18n";
+import { JobProgress } from "../shell/JobProgress";
+import { usePublishJob } from "../shell/jobs";
+import { type CalcProgress, useCalcProgress } from "./calcProgress";
+import { recallAnswer, rememberAnswer } from "./keptAnswers";
+
+/** Calculations shorter than this show no bar (results read back from the project take a moment only), ms. */
+const SHOW_AFTER_MS = 400;
+/** A run at least this long is remembered as how long the project's calculations take, ms. */
+const REMEMBER_FROM_MS = 3_000;
+/** How long the bar at the bottom says the calculations are done, ms. */
+const DONE_FOR_MS = 6_000;
+/** The job's name for the bar at the bottom of the project. */
+const JOB_KEY = "calculations";
+
+/** Purpose: what a project's last calculation time is kept by, among its kept answers. */
+export function calcTimeKey(projectId: string): string {
+  return `calculation-time\u0000${projectId}`;
+}
+
+/**
+ * Purpose: whether the progress bar of the tabs' calculations shows now: some step has been under way for
+ * longer than `SHOW_AFTER_MS`.
+ */
+export function useCalcBusy(): boolean {
+  const busy = useCalcProgress().running.length > 0;
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (!busy) {
+      setShown(false);
+      return;
+    }
+    const timer = setTimeout(() => setShown(true), SHOW_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [busy]);
+  return busy && shown;
+}
+
+/**
+ * Purpose: about how long the run under way still takes, from how long the project's last calculation took;
+ * null when that is not known or the run already takes longer.
+ * Output: seconds left, rounded up to 5 s (to whole minutes from two minutes on).
+ */
+export function secondsLeft(lastMs: number | null, startedAt: number, nowMs: number): number | null {
+  if (!lastMs || !startedAt) return null;
+  const left = (lastMs - (nowMs - startedAt)) / 1000;
+  if (left <= 0) return null;
+  return left >= 120 ? Math.ceil(left / 60) * 60 : Math.ceil(left / 5) * 5;
+}
+
+/** Purpose: what the progress bar says: the steps under way, the time left, and a wait for map data. */
+function useCalcText(projectId: string, p: CalcProgress): { label: string; step: string } {
+  const { t } = useI18n();
+  const waiting = useMapDataWaiting();
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const busy = p.running.length > 0;
+  useEffect(() => {
+    if (!busy) return;
+    setNowMs(Date.now());
+    const timer = setInterval(() => setNowMs(Date.now()), 1_000);
+    return () => clearInterval(timer);
+  }, [busy]);
+  const last = busy ? Number(recallAnswer(calcTimeKey(projectId)) ?? 0) || null : null;
+  const left = secondsLeft(last, p.startedAt, nowMs);
+  const parts = p.running.map((s) =>
+    t(
+      s.key as "results.step.railway",
+      s.vars?.day ? { day: t(`cal.day.${s.vars.day}` as "cal.day.weekday") } : {},
+    ),
+  );
+  if (waiting) parts.push(t("results.waitingMapData"));
+  if (left !== null)
+    parts.push(
+      t("results.timeLeft", {
+        time: left >= 120 ? t("results.min", { n: left / 60 }) : t("results.sec", { n: left }),
+      }),
+    );
+  return { label: t("results.calculating"), step: parts.join(" · ") };
+}
+
+/**
+ * Purpose: report the tabs' calculations to the bar at the bottom of the project, whichever tab is open, say
+ * for a moment that they are done, and remember how long they took for the next time's estimate.
+ * Side effects: keeps the time with the project's kept answers.
+ */
+export function useCalcJob(projectId: string): void {
+  const { t } = useI18n();
+  const p = useCalcProgress();
+  const shown = useCalcBusy();
+  const text = useCalcText(projectId, p);
+  const busy = p.running.length > 0;
+  const [doneAt, setDoneAt] = useState(0);
+  useEffect(() => {
+    if (busy || !p.startedAt || p.cancelled) return;
+    const took = Date.now() - p.startedAt;
+    if (took < REMEMBER_FROM_MS) return;
+    rememberAnswer(calcTimeKey(projectId), String(Math.round(took)));
+    setDoneAt(Date.now());
+    const timer = setTimeout(() => setDoneAt(0), DONE_FOR_MS);
+    return () => clearTimeout(timer);
+    // Once per run that ends.
+  }, [busy, p.startedAt]);
+  usePublishJob(
+    shown
+      ? { ...text, overall: p.total ? p.done / p.total : null }
+      : doneAt && !busy
+        ? { label: text.label, step: t("results.done"), overall: 1 }
+        : null,
+    JOB_KEY,
+  );
+}
+
+/**
+ * Purpose: one progress bar for the calculations the tabs make from the railway: the step number, what is
+ * being worked out now, about how long is left, and Cancel. It counts steps; the time is the last
+ * calculation's.
+ */
+export function CalcProgressBar({ projectId, onCancel }: { projectId: string; onCancel?: () => void }) {
+  const p = useCalcProgress();
+  const text = useCalcText(projectId, p);
+  if (!p.running.length) return null;
+  return (
+    <div data-calc-progress="">
+      <JobProgress
+        label={text.label}
+        step={text.step}
+        index={Math.min(p.done + 1, p.total)}
+        steps={p.total}
+        fraction={null}
+        onCancel={onCancel}
+        jobKey={JOB_KEY}
+      />
+    </div>
+  );
+}
+
+/**
+ * Purpose: the notice of a railway nothing was worked out from yet, with the button that starts the
+ * calculations.
+ */
+export function NotCalculatedNotice({ onCalculate }: { onCalculate: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex flex-col gap-1 text-xs" data-result-state="none">
+      <p role="status" className="rounded bg-amber-50 px-2 py-1 text-amber-900">
+        {t("results.notCalculated")}
+      </p>
+      <button type="button" className="btn min-h-9 self-start text-sm" onClick={onCalculate}>
+        {t("results.calculate")}
+      </button>
+    </div>
+  );
+}
