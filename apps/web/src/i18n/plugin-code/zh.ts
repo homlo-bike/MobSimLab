@@ -38,7 +38,7 @@ export const pluginCodeZh = {
   "map.overlays": "叠加层",
   "maplayers.title": "WMS、WMTS 和 XYZ 地图图层",
   "maplayers.intro":
-    "从 WMS、WMTS 或 XYZ 瓦片服务添加地图图层，例如地形图或土地覆盖。使用此插件的项目中，成员可在地图的图层控件里看到它们。瓦片经由此 MobSimLab 传送，浏览器永远看不到登录信息，瓦片也不会被保存。图层必须以 Web Mercator (EPSG:3857) 提供。",
+    "从 WMS、WMTS 或 XYZ 瓦片服务添加地图图层，例如地形图或土地覆盖。使用此插件的项目中，成员可在地图的图层控件里看到它们。瓦片经由此 MobSimLab 传送，浏览器永远看不到登录信息。瓦片最多在内存中保留一小时，绝不会写入磁盘。图层必须以 Web Mercator (EPSG:3857) 提供。",
   "maplayers.none": "尚未添加服务。",
   "maplayers.layers": "图层：{list}",
   "maplayers.asBasemap": "底图",

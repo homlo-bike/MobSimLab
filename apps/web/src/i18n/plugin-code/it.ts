@@ -42,7 +42,7 @@ export const pluginCodeIt = {
   "map.overlays": "Sovrapposizioni",
   "maplayers.title": "Livelli di mappa WMS, WMTS e XYZ",
   "maplayers.intro":
-    "Aggiungi livelli di mappa da servizi WMS, WMTS o di tile XYZ, come carte topografiche o copertura del suolo. I membri li vedono nel selettore dei livelli della mappa nei progetti che usano questo plugin. Le tile passano per questo MobSimLab, quindi i browser non vedono mai le credenziali, e non vengono salvate. I livelli devono essere offerti in Web Mercator (EPSG:3857).",
+    "Aggiungi livelli di mappa da servizi WMS, WMTS o di tile XYZ, come carte topografiche o copertura del suolo. I membri li vedono nel selettore dei livelli della mappa nei progetti che usano questo plugin. Le tile passano per questo MobSimLab, quindi i browser non vedono mai le credenziali. Le tile restano in memoria per un'ora al massimo e non vengono mai scritte su disco. I livelli devono essere offerti in Web Mercator (EPSG:3857).",
   "maplayers.none": "Nessun servizio aggiunto.",
   "maplayers.layers": "Livelli: {list}",
   "maplayers.asBasemap": "Mappa di base",

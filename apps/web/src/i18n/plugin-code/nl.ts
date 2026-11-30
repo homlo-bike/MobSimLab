@@ -42,7 +42,7 @@ export const pluginCodeNl = {
   "map.overlays": "Overlays",
   "maplayers.title": "WMS-, WMTS- en XYZ-kaartlagen",
   "maplayers.intro":
-    "Voeg kaartlagen toe uit WMS-, WMTS- of XYZ-tegeldiensten, zoals topografische kaarten of landgebruik. Leden zien ze in de lagenkeuze van de kaart in projecten die deze plug-in gebruiken. De tegels lopen via deze MobSimLab, dus browsers zien de inloggegevens nooit, en ze worden niet opgeslagen. Lagen moeten in Web Mercator (EPSG:3857) worden aangeboden.",
+    "Voeg kaartlagen toe uit WMS-, WMTS- of XYZ-tegeldiensten, zoals topografische kaarten of landgebruik. Leden zien ze in de lagenkeuze van de kaart in projecten die deze plug-in gebruiken. De tegels lopen via deze MobSimLab, dus browsers zien de inloggegevens nooit. De tegels blijven hooguit een uur in het geheugen en worden nooit naar schijf geschreven. Lagen moeten in Web Mercator (EPSG:3857) worden aangeboden.",
   "maplayers.none": "Nog geen diensten toegevoegd.",
   "maplayers.layers": "Lagen: {list}",
   "maplayers.asBasemap": "Basiskaart",

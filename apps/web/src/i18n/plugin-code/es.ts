@@ -42,7 +42,7 @@ export const pluginCodeEs = {
   "map.overlays": "Superposiciones",
   "maplayers.title": "Capas de mapa WMS, WMTS y XYZ",
   "maplayers.intro":
-    "Añade capas de mapa de servicios WMS, WMTS o de teselas XYZ, como mapas topográficos o cobertura del suelo. Los miembros las ven en el selector de capas del mapa en los proyectos que usan este plugin. Las teselas pasan por este MobSimLab, así que los navegadores nunca ven los datos de acceso, y no se guardan. Las capas deben ofrecerse en Web Mercator (EPSG:3857).",
+    "Añade capas de mapa de servicios WMS, WMTS o de teselas XYZ, como mapas topográficos o cobertura del suelo. Los miembros las ven en el selector de capas del mapa en los proyectos que usan este plugin. Las teselas pasan por este MobSimLab, así que los navegadores nunca ven los datos de acceso. Las teselas se mantienen en memoria como máximo una hora y nunca se escriben en disco. Las capas deben ofrecerse en Web Mercator (EPSG:3857).",
   "maplayers.none": "Aún no se ha añadido ningún servicio.",
   "maplayers.layers": "Capas: {list}",
   "maplayers.asBasemap": "Mapa base",

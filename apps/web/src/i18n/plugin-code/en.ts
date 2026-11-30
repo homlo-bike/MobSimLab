@@ -44,7 +44,7 @@ export const pluginCodeEn = {
   "map.overlays": "Overlays",
   "maplayers.title": "WMS, WMTS and XYZ map layers",
   "maplayers.intro":
-    "Add map layers from WMS, WMTS or XYZ tile services, such as topographic maps or land cover. Members see them in the map's layer control in projects that use this plugin. The tiles come through this MobSimLab, so browsers never see the sign-in details, and they are not stored. Layers must be offered in Web Mercator (EPSG:3857).",
+    "Add map layers from WMS, WMTS or XYZ tile services, such as topographic maps or land cover. Members see them in the map's layer control in projects that use this plugin. The tiles come through this MobSimLab, so browsers never see the sign-in details. The tiles are kept in memory for up to an hour and never written to disk. Layers must be offered in Web Mercator (EPSG:3857).",
   "maplayers.none": "No services added yet.",
   "maplayers.layers": "Layers: {list}",
   "maplayers.asBasemap": "Basemap",

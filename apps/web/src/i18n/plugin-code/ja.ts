@@ -42,7 +42,7 @@ export const pluginCodeJa = {
   "map.overlays": "オーバーレイ",
   "maplayers.title": "WMS・WMTS・XYZ 地図レイヤー",
   "maplayers.intro":
-    "地形図や土地被覆など、WMS、WMTS、XYZ タイルのサービスから地図レイヤーを追加します。このプラグインを使うプロジェクトでは、メンバーは地図のレイヤー選択で見られます。タイルはこの MobSimLab を経由するため、ブラウザーがログイン情報を見ることはなく、タイルは保存されません。レイヤーは Web Mercator (EPSG:3857) で提供されている必要があります。",
+    "地形図や土地被覆など、WMS、WMTS、XYZ タイルのサービスから地図レイヤーを追加します。このプラグインを使うプロジェクトでは、メンバーは地図のレイヤー選択で見られます。タイルはこの MobSimLab を経由するため、ブラウザーがログイン情報を見ることはありません。タイルは最長 1 時間メモリに保持され、ディスクには書き込まれません。レイヤーは Web Mercator (EPSG:3857) で提供されている必要があります。",
   "maplayers.none": "まだサービスがありません。",
   "maplayers.layers": "レイヤー: {list}",
   "maplayers.asBasemap": "ベースマップ",

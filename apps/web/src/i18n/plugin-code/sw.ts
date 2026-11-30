@@ -42,7 +42,7 @@ export const pluginCodeSw = {
   "map.overlays": "Tabaka za juu",
   "maplayers.title": "Tabaka za ramani za WMS, WMTS na XYZ",
   "maplayers.intro":
-    "Ongeza tabaka za ramani kutoka huduma za WMS, WMTS au vigae vya XYZ, kama ramani za topografia au kifuniko cha ardhi. Wanachama huziona kwenye kichagua tabaka cha ramani katika miradi inayotumia programu-jalizi hii. Vigae hupita kupitia MobSimLab hii, hivyo vivinjari havioni kamwe maelezo ya kuingia, na vigae havihifadhiwi. Tabaka lazima zitolewe kwa Web Mercator (EPSG:3857).",
+    "Ongeza tabaka za ramani kutoka huduma za WMS, WMTS au vigae vya XYZ, kama ramani za topografia au kifuniko cha ardhi. Wanachama huziona kwenye kichagua tabaka cha ramani katika miradi inayotumia programu-jalizi hii. Vigae hupita kupitia MobSimLab hii, hivyo vivinjari havioni kamwe maelezo ya kuingia. Vigae hubaki kwenye kumbukumbu kwa saa moja kabisa na haviandikwi kamwe kwenye diski. Tabaka lazima zitolewe kwa Web Mercator (EPSG:3857).",
   "maplayers.none": "Bado hakuna huduma iliyoongezwa.",
   "maplayers.layers": "Tabaka: {list}",
   "maplayers.asBasemap": "Ramani ya msingi",

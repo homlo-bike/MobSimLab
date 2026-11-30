@@ -42,7 +42,7 @@ export const pluginCodePl = {
   "map.overlays": "Nakładki",
   "maplayers.title": "Warstwy mapy WMS, WMTS i XYZ",
   "maplayers.intro":
-    "Dodaj warstwy mapy z usług WMS, WMTS lub kafelków XYZ, np. mapy topograficzne lub pokrycie terenu. Członkowie widzą je w wyborze warstw mapy w projektach, które używają tej wtyczki. Kafelki przechodzą przez ten MobSimLab, więc przeglądarki nigdy nie widzą danych logowania, i nie są zapisywane. Warstwy muszą być dostępne w Web Mercator (EPSG:3857).",
+    "Dodaj warstwy mapy z usług WMS, WMTS lub kafelków XYZ, np. mapy topograficzne lub pokrycie terenu. Członkowie widzą je w wyborze warstw mapy w projektach, które używają tej wtyczki. Kafelki przechodzą przez ten MobSimLab, więc przeglądarki nigdy nie widzą danych logowania. Kafelki pozostają w pamięci najwyżej godzinę i nigdy nie są zapisywane na dysku. Warstwy muszą być dostępne w Web Mercator (EPSG:3857).",
   "maplayers.none": "Nie dodano jeszcze żadnych usług.",
   "maplayers.layers": "Warstwy: {list}",
   "maplayers.asBasemap": "Mapa bazowa",
