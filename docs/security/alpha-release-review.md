@@ -96,10 +96,17 @@ Further hardening that answers checklist items directly:
 - **L6. Secret files are mode 644** inside a 700 folder. They must stay readable by the container users (uid
   10001 and 999) through Docker's bind mounts, so 600 would break start-up. The folder mode protects them; keep
   `deploy/secrets` out of backups that do not keep modes.
-- **Map-data routes have no per-user rate limit** (low): street, walk, rail and building tiles, water, places and
-  population are GET requests and skip the write limit. Limiting them needs a number that does not slow down map
-  panning; left for a decision. Agent analyses still run on the API's main thread; a long one makes other requests
-  wait.
+- **Map-data routes** (low; closed in the code review of 30 November 2026): street, walk, rail and building
+  tiles, water and places are GET requests and skip the write limit. Overpass is asked one request at a time, so
+  the instance cannot flood it, but one person could fill the line. A person may now have at most 12 requests
+  waiting for an outside map service (`apps/api/src/gateway/waiting.ts`), and the Overpass client serves people
+  in turn. Agent analyses run in a thread of their own with a 5 minute limit per call.
+- **Rust crates marked unmaintained or unsound** (low): `cargo audit` reports no vulnerabilities, but warns
+  about `bincode`, `instant`, `humantime`, `atomic-polyfill`, `heapless`, `memmap2` and `chrono`. All of them
+  come in through osm2streets and its own libraries (abstutil, osm-reader, muv-osm), pinned for the lane and
+  junction drawing (ADR-0047); none is a direct dependency, and `cargo update` does not remove them (checked
+  30 November 2026). That code runs only as WebAssembly in the browser, on OpenStreetMap data the person
+  already sees. They go away when osm2streets drops them or is replaced; look again when its pin is moved.
 - **Plugin code isolation** relies on Node's permission model, an empty environment and resource limits (the
   network namespace is unavailable under Docker's default seccomp profile). Node does not call its permission
   model a sandbox for hostile code, so plugin signing (unsigned plugins only in development mode) remains the main
