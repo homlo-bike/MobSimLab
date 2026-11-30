@@ -19,7 +19,7 @@ import {
   NotCalculatedNotice,
   OutOfDateBar,
   useCalcBusy,
-  useCalcJob,
+  CalcJob,
 } from "../projects/CalcProgress";
 import { cancelCalculations } from "../projects/calcProgress";
 import { calculateInBackground } from "../features/timetables/railPublish";
@@ -745,8 +745,6 @@ export function Workspace({
   // While they calculate, one progress bar counts their steps; a railway nothing was worked out from yet waits
   // for the planner's Calculate.
   const calcBusy = useCalcBusy();
-  // The bar at the bottom shows them whichever tab is open.
-  useCalcJob(projectId);
   // Calculate and Recalculate start the railway's build and timetables in the background at once, so they go
   // on when the planner leaves the tab; the tabs read the answers kept with the project.
   const startCalculation = () => {
@@ -2266,6 +2264,8 @@ export function Workspace({
             <ChecksProvider key={projectId} onReopen={editable ? reopenCheck : undefined}>
               <JobsProvider key={projectId}>
                 {body}
+                {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
+                <CalcJob projectId={projectId} />
                 {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
                 {project && !STATIC_VIEWER && (
                   <ClimateKeeper

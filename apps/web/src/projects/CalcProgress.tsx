@@ -113,6 +113,15 @@ export function useCalcJob(projectId: string): void {
 }
 
 /**
+ * Purpose: `useCalcJob` as a part of the page, to stand inside the project's `JobsProvider` (a hook of the
+ * component that renders the provider would not reach its bar). Renders nothing.
+ */
+export function CalcJob({ projectId }: { projectId: string }) {
+  useCalcJob(projectId);
+  return null;
+}
+
+/**
  * Purpose: one progress bar for the calculations the tabs make from the railway: the step number, what is
  * being worked out now, about how long is left, and Cancel. It counts steps; the time is the last
  * calculation's.

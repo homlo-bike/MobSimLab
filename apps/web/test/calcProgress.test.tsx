@@ -2,12 +2,12 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { limitMapData } from "../src/geodata/mapRequests";
 import {
+  CalcJob,
   CalcProgressBar,
   calcTimeKey,
   NotCalculatedNotice,
   OutOfDateBar,
   secondsLeft,
-  useCalcJob,
 } from "../src/projects/CalcProgress";
 import { cancelCalculations, forgetCalcProgress, trackStep } from "../src/projects/calcProgress";
 import { forgetAnswers, recallAnswer, rememberAnswer } from "../src/projects/keptAnswers";
@@ -21,9 +21,9 @@ function work() {
 }
 /** The progress bar as in a tab, and the project's bottom bar as on any tab. */
 function Page({ onCancel, tab = true }: { onCancel?: () => void; tab?: boolean }) {
-  useCalcJob("p1");
   return (
     <>
+      <CalcJob projectId="p1" />
       {tab && <CalcProgressBar projectId="p1" onCancel={onCancel} />}
       <JobsBar />
     </>
