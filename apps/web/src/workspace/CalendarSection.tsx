@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import {
   type CalendarApi,
@@ -556,31 +556,34 @@ function ServiceDayFields({
       />
     </div>
   );
-  const peak = (a: Key, b: Key, name: string) => (
-    <div className="flex items-center gap-1.5">
-      <span className="text-sm text-slate-600">{name}</span>
-      {field(a, `${name} ${t("cal.peakFrom")}`)}
-      <span aria-hidden="true">–</span>
-      {field(b, `${name} ${t("cal.peakTo")}`)}
+  // Each part has its name above its fields, so the fields of every day type line up in columns.
+  const part = (name: string, fields: ReactNode, wide = false) => (
+    <div className={`flex flex-col gap-1 ${wide ? "col-span-2 sm:col-span-1" : ""}`}>
+      <span className="text-xs text-slate-600">{name}</span>
+      <div className="flex items-center gap-1.5">{fields}</div>
     </div>
   );
+  const peak = (a: Key, b: Key, name: string) =>
+    part(
+      name,
+      <>
+        {field(a, `${name} ${t("cal.peakFrom")}`)}
+        <span aria-hidden="true">–</span>
+        {field(b, `${name} ${t("cal.peakTo")}`)}
+      </>,
+      true,
+    );
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 py-3 first:border-t-0">
-      <span className="w-full font-semibold sm:w-32">{label}</span>
-      <div className="flex items-center gap-1.5">
-        <span className="text-sm text-slate-600">{t("cal.firstDep")}</span>
-        {field("first", t("cal.firstDep"))}
-      </div>
-      <div className="flex items-center gap-1.5">
-        <span className="text-sm text-slate-600">{t("cal.lastDep")}</span>
-        {field("last", t("cal.lastDep"))}
-      </div>
+    <div className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-slate-100 py-3 first:border-t-0 sm:grid-cols-[8rem_max-content_max-content]">
+      <span className="col-span-2 font-semibold sm:col-span-1 sm:row-span-2 sm:pt-5">{label}</span>
+      {part(t("cal.firstDep"), field("first", t("cal.firstDep")))}
+      {part(t("cal.lastDep"), field("last", t("cal.lastDep")))}
       {peak("p0a", "p0b", t("cal.morningPeak"))}
       {peak("p1a", "p1b", t("cal.eveningPeak"))}
       {editable && own && (
         <button
           type="button"
-          className="min-h-10 text-sm text-blue-700 underline"
+          className="col-span-2 min-h-10 justify-self-start text-sm text-blue-700 underline sm:col-start-2"
           aria-label={`${label}: ${t("cal.reset")}`}
           onClick={() => {
             setText(null);
@@ -591,7 +594,7 @@ function ServiceDayFields({
         </button>
       )}
       {bad && (
-        <p role="alert" className="w-full text-sm text-amber-800">
+        <p role="alert" className="col-span-2 text-sm text-amber-800 sm:col-start-2">
           {t("cal.serviceInvalid")}
         </p>
       )}

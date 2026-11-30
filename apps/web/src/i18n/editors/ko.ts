@@ -481,9 +481,6 @@ export const editorsKo = {
   "setup.lay.mode": "거리 배치",
   "setup.lay.osm": "OSM 기본",
   "setup.lay.custom": "사용자 배치",
-  "setup.lay.osmNote":
-    "이 차로는 OpenStreetMap에서 왔습니다. 바꾸려면 거리를 사용자 설정하세요: 이 차로에서 시작합니다.",
-  "setup.lay.customise": "이 거리 사용자 설정",
   "setup.lay.sections": "구간, 왼쪽에서 오른쪽",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "합계 {total} m",

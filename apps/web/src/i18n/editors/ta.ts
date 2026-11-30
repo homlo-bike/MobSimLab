@@ -529,9 +529,6 @@ export const editorsTa = {
   "setup.lay.mode": "தெரு அமைப்பு",
   "setup.lay.osm": "OSM இயல்பு",
   "setup.lay.custom": "சொந்த அமைப்பு",
-  "setup.lay.osmNote":
-    "இந்தப் பாதைகள் OpenStreetMap-இலிருந்து வந்தவை. மாற்ற தெருவைத் தனிப்பயனாக்குங்கள்: இந்தப் பாதைகளிலிருந்து தொடங்குவீர்கள்.",
-  "setup.lay.customise": "இந்தத் தெருவைத் தனிப்பயனாக்கு",
   "setup.lay.sections": "பகுதிகள், இடமிருந்து வலம்",
   "setup.lay.optionLabel": "{name}, {width} மீ",
   "setup.lay.total": "மொத்தம் {total} மீ",

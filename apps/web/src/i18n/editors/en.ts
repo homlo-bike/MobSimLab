@@ -524,9 +524,6 @@ export const editorsEn = {
   "setup.lay.mode": "Street layout",
   "setup.lay.osm": "OSM default",
   "setup.lay.custom": "Custom layout",
-  "setup.lay.osmNote":
-    "These lanes come from OpenStreetMap. Customise the street to change them: you start from these lanes.",
-  "setup.lay.customise": "Customise this street",
   "setup.lay.sections": "Sections, left to right",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Total {total} m",

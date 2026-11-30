@@ -390,6 +390,9 @@ export const tablesVi = {
     "Các tệp tải về chứa mọi tuyến ở mọi loại ngày: CSV mọi giờ dừng cùng ca xe, PDF mỗi tuyến và loại ngày một trang, và nguồn GTFS bốn loại ngày cùng các ngày lễ của dự án.",
   "tt.tbl.railError": "Không thể lập kế hoạch các tuyến đường sắt: {error}",
   "tt.tbl.gtfsError": "Không thể tạo nguồn GTFS: {error}",
+  "tt.tbl.drawingErrors":
+    "Bản vẽ đường sắt có lỗi, nên các tuyến đường sắt chưa có lịch chạy hay khối phương tiện. Hãy sửa chúng trong thẻ «Tạo»: «Kiểm tra» ở trên cùng liệt kê từng lỗi và chỉ ra vị trí của nó.",
+  "tt.tbl.drawingErrorsShow": "Hiện các lỗi ({count})",
   "tt.tbl.empty":
     "Chưa có tuyến nào. Hãy vẽ một tuyến đường phố hoặc đường sắt có tuyến khai thác trong thẻ Tạo.",
   "tt.tbl.departures": "Giờ xuất phát, {day}",

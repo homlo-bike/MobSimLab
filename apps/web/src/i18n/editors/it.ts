@@ -520,9 +520,6 @@ export const editorsIt = {
   "setup.lay.mode": "Schema della strada",
   "setup.lay.osm": "Predefinito OSM",
   "setup.lay.custom": "Schema personalizzato",
-  "setup.lay.osmNote":
-    "Queste corsie vengono da OpenStreetMap. Personalizza la strada per cambiarle: parti da queste corsie.",
-  "setup.lay.customise": "Personalizza questa strada",
   "setup.lay.sections": "Sezioni, da sinistra a destra",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Totale {total} m",

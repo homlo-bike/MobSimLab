@@ -466,15 +466,18 @@ function InstallWindow({
     <Dialog title={t("plugins.installTitle")} onClose={onClose}>
       <div className="flex flex-col gap-3 text-sm">
         <p className="m-0 text-slate-600">{t("pcode.installIntro")}</p>
-        <label className="flex flex-col gap-1 font-medium">
-          {t("plugins.choose")}
-          <input
-            type="file"
-            accept=".msplugin,application/zip"
-            className="font-normal"
-            onChange={(e) => choose(e.target.files?.[0] ?? null)}
-          />
-        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="btn min-h-10 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-500">
+            {t("plugins.choose")}
+            <input
+              type="file"
+              accept=".msplugin,application/zip"
+              className="sr-only"
+              onChange={(e) => choose(e.target.files?.[0] ?? null)}
+            />
+          </label>
+          {file && <span className="min-w-0 break-all text-slate-600">{file.name}</span>}
+        </div>
         {inspection && (
           <div className="flex flex-col gap-1 rounded-lg border border-slate-200 p-3">
             {p && (

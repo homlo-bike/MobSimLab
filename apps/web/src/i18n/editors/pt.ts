@@ -516,9 +516,6 @@ export const editorsPt = {
   "setup.lay.mode": "Desenho da rua",
   "setup.lay.osm": "Padrão OSM",
   "setup.lay.custom": "Desenho próprio",
-  "setup.lay.osmNote":
-    "Estas faixas vêm do OpenStreetMap. Personalize a rua para as mudar: começa com estas faixas.",
-  "setup.lay.customise": "Personalizar esta rua",
   "setup.lay.sections": "Secções, da esquerda para a direita",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Total {total} m",

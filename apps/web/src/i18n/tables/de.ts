@@ -398,6 +398,9 @@ export const tablesDe = {
     "Die Downloads enthalten jede Linie an jeder Tagesart: die CSV jede Haltezeit mit ihrem Fahrzeugumlauf, das PDF eine Seite je Linie und Tagesart und der GTFS-Feed die vier Tagesarten mit den Feiertagen des Projekts.",
   "tt.tbl.railError": "Die Bahnlinien konnten nicht geplant werden: {error}",
   "tt.tbl.gtfsError": "Der GTFS-Feed konnte nicht erstellt werden: {error}",
+  "tt.tbl.drawingErrors":
+    "Der Bahnentwurf hat Fehler, daher haben die Bahnlinien noch keine Fahrpläne und keine Umläufe. Behebe sie im Tab „Erstellen“: „Prüfungen“ oben listet jeden Fehler und zeigt, wo er liegt.",
+  "tt.tbl.drawingErrorsShow": "Fehler anzeigen ({count})",
   "tt.tbl.empty":
     "Noch keine Linien. Zeichnen Sie im Tab Erstellen eine Straßenlinie oder eine Bahn mit Linien.",
   "tt.tbl.departures": "Abfahrten, {day}",

@@ -392,6 +392,9 @@ export const tablesTr = {
   "tt.tbl.railError": "Demiryolu hatları planlanamadı: {error}",
   "tt.tbl.gtfsError": "GTFS akışı oluşturulamadı: {error}",
   "tt.tbl.empty": "Henüz hat yok. Oluştur sekmesinde bir sokak hattı veya hatları olan bir demiryolu çizin.",
+  "tt.tbl.drawingErrors":
+    "Demiryolu çiziminde hatalar var, bu yüzden demiryolu hatlarının henüz tarifesi ya da araç blokları yok. Bunları «Oluştur» sekmesinde düzeltin: üstteki «Denetimler» her hatayı listeler ve nerede olduğunu gösterir.",
+  "tt.tbl.drawingErrorsShow": "Hataları göster ({count})",
   "tt.tbl.departures": "Kalkışlar, {day}",
   "tt.tbl.line": "Hat",
   "tt.tbl.noTrips": "Bu gün türünde sefer yok.",

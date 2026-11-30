@@ -395,6 +395,9 @@ export const tablesNl = {
   "tt.tbl.railError": "De spoorlijnen konden niet worden gepland: {error}",
   "tt.tbl.gtfsError": "De GTFS-feed kon niet worden gemaakt: {error}",
   "tt.tbl.empty": "Nog geen lijnen. Teken een straatlijn of een spoorweg met lijnen in het tabblad Maken.",
+  "tt.tbl.drawingErrors":
+    "De spoortekening bevat fouten, dus de spoorlijnen hebben nog geen dienstregeling en geen omlopen. Los ze op in het tabblad ‘Maken’: ‘Controles’ bovenaan noemt elke fout en laat zien waar die zit.",
+  "tt.tbl.drawingErrorsShow": "Fouten tonen ({count})",
   "tt.tbl.departures": "Vertrektijden, {day}",
   "tt.tbl.line": "Lijn",
   "tt.tbl.noTrips": "Geen ritten op dit dagtype.",

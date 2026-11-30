@@ -492,9 +492,6 @@ export const editorsFa = {
   "setup.lay.mode": "چیدمان خیابان",
   "setup.lay.osm": "پیش‌فرض OSM",
   "setup.lay.custom": "چیدمان دلخواه",
-  "setup.lay.osmNote":
-    "این خط‌ها از OpenStreetMap هستند. برای تغییرشان خیابان را سفارشی کنید: از همین خط‌ها شروع می‌کنید.",
-  "setup.lay.customise": "سفارشی کردن این خیابان",
   "setup.lay.sections": "بخش‌ها، از چپ به راست",
   "setup.lay.optionLabel": "{name}، {width} م",
   "setup.lay.total": "جمع {total} م",

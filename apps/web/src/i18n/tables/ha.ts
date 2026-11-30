@@ -397,6 +397,9 @@ export const tablesHa = {
   "tt.tbl.railError": "Ba a iya tsara layukan dogo ba: {error}",
   "tt.tbl.gtfsError": "Ba a iya yin ciyarwar GTFS ba: {error}",
   "tt.tbl.empty": "Babu layuka tukuna. Zana layin titi ko layin dogo mai layukan hidima a shafin Ƙirƙira.",
+  "tt.tbl.drawingErrors":
+    "Zanen layin dogo yana da kurakurai, don haka layukan dogo ba su da jadawalin lokaci ko tubalan motoci tukuna. Gyara su a shafin «Ƙirƙira»: «Bincike» a sama yana jera kowane kuskure kuma yana nuna inda yake.",
+  "tt.tbl.drawingErrorsShow": "Nuna kurakuran ({count})",
   "tt.tbl.departures": "Tashi, {day}",
   "tt.tbl.line": "Layi",
   "tt.tbl.noTrips": "Babu tafiye-tafiye a wannan nau'in rana.",

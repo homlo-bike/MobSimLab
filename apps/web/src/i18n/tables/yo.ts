@@ -392,6 +392,9 @@ export const tablesYo = {
   "tt.tbl.railError": "A kò lè ṣètò àwọn ìlà ojú irin: {error}",
   "tt.tbl.gtfsError": "A kò lè ṣe ìfúnni GTFS: {error}",
   "tt.tbl.empty": "Kò sí ìlà kankan síbẹ̀. Ya ìlà òpópónà tàbí ojú irin pẹ̀lú àwọn ìlà iṣẹ́ nínú táàbù Ṣẹ̀dá.",
+  "tt.tbl.drawingErrors":
+    "Àwòrán ọ̀nà ojú irin ní àṣìṣe, nítorí náà àwọn ìlà ojú irin kò tíì ní àkókò ìrìnàjò tàbí búlọ́ọ̀kù ọkọ̀. Ṣàtúnṣe wọn nínú táàbù «Ṣẹ̀dá»: «Àyẹ̀wò» lókè máa ń ṣe àkójọ àṣìṣe kọ̀ọ̀kan, ó sì ń fi ibi tí ó wà hàn.",
+  "tt.tbl.drawingErrorsShow": "Fi àwọn àṣìṣe hàn ({count})",
   "tt.tbl.departures": "Ìlọ, {day}",
   "tt.tbl.line": "Ìlà",
   "tt.tbl.noTrips": "Kò sí ìrìn-àjò ní irú ọjọ́ yìí.",

@@ -400,6 +400,9 @@ export const tablesIt = {
     "I download contengono ogni linea in ogni tipo di giorno: il CSV ogni orario di fermata con il suo turno macchina, il PDF una pagina per linea e tipo di giorno, e il feed GTFS i quattro tipi di giorno con i festivi del progetto.",
   "tt.tbl.railError": "Non è stato possibile pianificare le linee ferroviarie: {error}",
   "tt.tbl.gtfsError": "Non è stato possibile creare il feed GTFS: {error}",
+  "tt.tbl.drawingErrors":
+    "Il disegno ferroviario contiene errori, quindi le linee ferroviarie non hanno ancora orari né turni dei veicoli. Correggili nella scheda «Crea»: «Controlli», in alto, elenca ogni errore e mostra dove si trova.",
+  "tt.tbl.drawingErrorsShow": "Mostra gli errori ({count})",
   "tt.tbl.empty":
     "Ancora nessuna linea. Disegna una linea stradale o una ferrovia con linee nella scheda Crea.",
   "tt.tbl.departures": "Partenze, {day}",

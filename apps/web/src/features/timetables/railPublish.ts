@@ -17,7 +17,7 @@ import type {
 } from "../railways/types";
 import { DAY_TYPES, type DayTypeId, serviceDayFor, type ServiceCalendar } from "../../workspace/calendar";
 import { railLineFor, withPeaks } from "./dayTypes";
-import { engineErrorText } from "../../i18n/engine";
+import { engineError, engineErrorText } from "../../i18n/engine";
 import { paramValue } from "../costs/params";
 
 /**
@@ -147,12 +147,20 @@ export function useRailPublications(
   values?: Readonly<Record<string, number>> | null,
   loadRail: RailEngineLoader = loadRailEngine,
   fetchHeights: HeightsFetcher = fetchTerrainHeights,
-): { publications: DayPublications; view: RailView | null; busy: boolean; error: string | null } {
+): {
+  publications: DayPublications;
+  view: RailView | null;
+  busy: boolean;
+  error: string | null;
+  /** When the lines could not be planned because the railway drawing has errors: those errors, one each. */
+  designErrors: string[] | null;
+} {
   const [state, setState] = useState<{
     key: string;
     publications: DayPublications;
     view: RailView | null;
     error: string | null;
+    designErrors?: string[] | null;
     /** Some day types are still being planned. */
     partial?: boolean;
   } | null>(null);
@@ -169,6 +177,7 @@ export function useRailPublications(
           publications: {},
           view: null,
           error: engineErrorText(err),
+          designErrors: drawingErrors(err),
         });
     };
     const work = async () => {
@@ -215,12 +224,28 @@ export function useRailPublications(
     // The key holds every input.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the key holds every input
   }, [key, none, loadRail, fetchHeights]);
-  if (none) return { publications: NONE, view: null, busy: false, error: null };
+  if (none) return { publications: NONE, view: null, busy: false, error: null, designErrors: null };
   const current = state?.key === key ? state : null;
   return {
     publications: current?.publications ?? NONE,
     view: current?.view ?? null,
     busy: !current || !!current.partial,
     error: current?.error ?? null,
+    designErrors: current?.designErrors ?? null,
   };
+}
+
+/**
+ * Purpose: the errors of the railway drawing when planning stopped because of them (the engine's
+ * `rail.model.design_has_errors`, which joins them all in one sentence). Output: null for any other error.
+ */
+export function drawingErrors(err: unknown): string[] | null {
+  const msg = engineError(err).msg;
+  const errors = msg?.key === "rail.model.design_has_errors" ? msg.args?.errors : undefined;
+  if (typeof errors !== "string") return null;
+  const list = errors
+    .split("; ")
+    .map((e) => e.trim())
+    .filter(Boolean);
+  return list.length ? list : null;
 }

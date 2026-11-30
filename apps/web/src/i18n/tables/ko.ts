@@ -386,6 +386,9 @@ export const tablesKo = {
   "tt.tbl.railError": "철도 노선을 계획할 수 없습니다: {error}",
   "tt.tbl.gtfsError": "GTFS 피드를 만들 수 없습니다: {error}",
   "tt.tbl.empty": "아직 노선이 없습니다. 만들기 탭에서 도로 노선이나 운행 노선이 있는 철도를 그리세요.",
+  "tt.tbl.drawingErrors":
+    "철도 도면에 오류가 있어 철도 노선에 아직 시간표나 차량 운용이 없습니다. «만들기» 탭에서 고치세요. 위쪽의 «검사»에 각 오류와 그 위치가 나옵니다.",
+  "tt.tbl.drawingErrorsShow": "오류 보기 ({count})",
   "tt.tbl.departures": "출발 시각, {day}",
   "tt.tbl.line": "노선",
   "tt.tbl.noTrips": "이 요일 유형에는 운행이 없습니다.",

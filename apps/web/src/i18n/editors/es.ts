@@ -516,9 +516,6 @@ export const editorsEs = {
   "setup.lay.mode": "Diseño de la calle",
   "setup.lay.osm": "Por defecto (OSM)",
   "setup.lay.custom": "Diseño propio",
-  "setup.lay.osmNote":
-    "Estos carriles vienen de OpenStreetMap. Personalice la calle para cambiarlos: parte de estos carriles.",
-  "setup.lay.customise": "Personalizar esta calle",
   "setup.lay.sections": "Secciones, de izquierda a derecha",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Total {total} m",

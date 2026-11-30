@@ -510,9 +510,6 @@ export const editorsKk = {
   "setup.lay.mode": "Көше жоспары",
   "setup.lay.osm": "OSM бойынша",
   "setup.lay.custom": "Өз жоспарым",
-  "setup.lay.osmNote":
-    "Бұл жолақтар OpenStreetMap-тан алынған. Өзгерту үшін көшені баптаңыз: осы жолақтардан бастайсыз.",
-  "setup.lay.customise": "Бұл көшені баптау",
   "setup.lay.sections": "Бөліктер, солдан оңға",
   "setup.lay.optionLabel": "{name}, {width} м",
   "setup.lay.total": "Барлығы {total} м",
