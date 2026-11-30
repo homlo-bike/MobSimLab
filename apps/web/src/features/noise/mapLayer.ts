@@ -1,6 +1,7 @@
 import type { ImageSource, Map as MapLibreMap } from "maplibre-gl";
 import { pluginMapLayers } from "../../plugins/registry";
 import type { LonLat } from "./types";
+import { pixelsToDataUrl } from "../../geodata/pixels";
 
 export const NOISE_SOURCE = "noise-band";
 export const NOISE_LAYER = "noise-band";
@@ -15,18 +16,6 @@ const style = (pluginMapLayers("noise_estimate")[0]?.style ?? {
   layers: [{ paint: { "raster-opacity": 0.6 } }],
   legend: [],
 }) as unknown as NoiseStyle;
-
-/** Purpose: RGBA pixels (north row first) as a PNG data URL, or null where there is no canvas. */
-function toDataUrl(pixels: Uint8Array, width: number, height: number): string | null {
-  if (typeof document === "undefined" || width <= 0 || height <= 0) return null;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext?.("2d");
-  if (!ctx) return null;
-  ctx.putImageData(new ImageData(new Uint8ClampedArray(pixels), width, height), 0, 0);
-  return canvas.toDataURL("image/png");
-}
 
 /**
  * Purpose: show the noise band picture on the map below `beforeId` (the editor's own layers), or
@@ -43,7 +32,7 @@ export function drawNoise(
   } | null,
   beforeId?: string,
 ): void {
-  const url = picture && toDataUrl(picture.pixels, picture.width, picture.height);
+  const url = picture && pixelsToDataUrl(picture.pixels, picture.width, picture.height);
   if (!picture || !url) {
     removeNoise(map);
     return;

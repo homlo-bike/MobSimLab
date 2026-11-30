@@ -12,7 +12,7 @@ import type { EnergyEngine, EnergyEngineLoader } from "../energy/types";
 import { lineFacts } from "../tables/lineFacts";
 import { activePlugins } from "../../plugins/registry";
 import { verdictText } from "../capacity/CapacityRun";
-import { isOpen, type RunStatus, type ServerNetwork } from "../capacity/server";
+import { isOpen, type ServerNetwork } from "../capacity/server";
 import type { Verdict } from "../capacity/types";
 import type { Network, PublishOptions, RailEngineLoader } from "../railways/types";
 import { libraryValue as benefitLibrary } from "../benefits/params";
@@ -46,14 +46,7 @@ import {
   weatherSettings,
 } from "./weather";
 import { engineErrorText, noteFinding, useEngineText } from "../../i18n/engine";
-
-const STATUS_TONE: Record<RunStatus, string> = {
-  queued: "bg-slate-100 text-slate-700 border-slate-300",
-  running: "bg-blue-50 text-blue-800 border-blue-200",
-  done: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  failed: "bg-red-50 text-red-800 border-red-200",
-  cancelled: "bg-amber-50 text-amber-900 border-amber-200",
-};
+import { RUN_STATUS_TONE as STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
 
 const FIGURE_LABEL = {
   vehicle_km: "calrun.fig.vehicle_km",
@@ -485,41 +478,23 @@ export function CalendarRun({
           {saved.length === 0 ? (
             <p className="text-xs text-slate-600">{t("calrun.none")}</p>
           ) : (
-            <ul className="space-y-1.5">
-              {saved.map((r) => (
-                <li key={r.id}>
-                  <button
-                    type="button"
-                    aria-current={viewing?.id === r.id ? "true" : undefined}
-                    className={`w-full rounded-[10px] border px-3 py-2 text-left text-sm hover:bg-slate-50 ${
-                      viewing?.id === r.id ? "border-blue-400 bg-blue-50" : "border-slate-200 bg-white"
-                    }`}
-                    onClick={() =>
-                      void act(
-                        () => api.get(r.id),
-                        (x) => {
-                          setConfirmDelete(false);
-                          setViewing(x);
-                        },
-                      )
-                    }
-                  >
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="font-medium">{label(r)}</span>
-                      <span className={`tag border ${STATUS_TONE[r.status]}`}>
-                        {t(`road.status.${r.status}`)}
-                      </span>
-                    </span>
-                    <span className="block text-xs text-slate-500">
-                      {t("capacity.savedBy", {
-                        who: r.createdBy?.displayName ?? t("capacity.someone"),
-                        when: when(r.createdAt),
-                      })}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <SavedRunItems
+              runs={saved}
+              viewingId={viewing?.id}
+              tone={STATUS_TONE}
+              when={when}
+              title={label}
+              statusText={(r) => t(`road.status.${r.status}`)}
+              open={(r) =>
+                void act(
+                  () => api.get(r.id),
+                  (x) => {
+                    setConfirmDelete(false);
+                    setViewing(x);
+                  },
+                )
+              }
+            />
           )}
         </section>
       )}
