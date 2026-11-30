@@ -31,12 +31,9 @@ import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
 import { economyApi } from "../features/costs/economy";
 import { useProjectCurrency } from "../features/costs/currency";
-import type { CostsDoc } from "../features/costs/CostTables";
 import { journeySettingsFrom } from "../features/journey-planner/projectSettings";
 import { feedHolidays, projectFeed } from "../features/timetables/feed";
 import { publishOptionsFrom } from "../features/timetables/railPublish";
-import type { AppraisalDoc } from "../features/appraisal/model";
-import type { FaresDoc } from "../features/fares/model";
 import type { ScenariosDoc } from "../features/tables/scenarioModel";
 import { noiseCalculationIn } from "../features/noise/plugin";
 import {
@@ -140,9 +137,7 @@ import type { DelayShares } from "../features/street-lines/types";
 import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { type Drawings, useDrawings } from "./useDrawings";
-import { PluginCalculations } from "../plugins/code/PluginCalculations";
-import { TablePart, TablesSection } from "../features/tables/sections";
-import { shownPart, TablesNav } from "../features/tables/TablesNav";
+import { TablesTab } from "./TablesTab";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
 import { CommentsProvider } from "../features/comments/Comments";
@@ -156,36 +151,24 @@ import {
 } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
-import { UnroutedNotice } from "../features/tables/UnroutedNotice";
 import { engineErrorText } from "../i18n/engine";
 import { climatePlace } from "./climate";
 import { ClimateKeeper } from "./ClimateKeeper";
 import { networkPolylines } from "./climateZones";
 
 // Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
-const BenefitTables = lazyNamed(() => import("../features/benefits/BenefitTables"), "BenefitTables");
-const DemandSection = lazyNamed(() => import("../features/demand/DemandSection"), "DemandSection");
 const DemandZoneEditor = lazyNamed(() => import("../features/demand/ZoneEditor"), "DemandZoneEditor");
 const RegionEditor = lazyNamed(() => import("../features/benefits/RegionEditor"), "RegionEditor");
 const PopulationPanel = lazyNamed(() => import("../features/population/PopulationPanel"), "PopulationPanel");
 const CargoBikeTab = lazyNamed(() => import("../features/cargo-bike/CargoBikeTab"), "CargoBikeTab");
 const CapacityRun = lazyNamed(() => import("../features/capacity/CapacityRun"), "CapacityRun");
 const RoadSimulation = lazyNamed(() => import("../features/road-sim/RoadSimulation"), "RoadSimulation");
-const CostTables = lazyNamed(() => import("../features/costs/CostTables"), "CostTables");
 const WalkAnalysis = lazyNamed(() => import("../features/walk/WalkAnalysis"), "WalkAnalysis");
 const JourneyPlanner = lazyNamed(
   () => import("../features/journey-planner/JourneyPlanner"),
   "JourneyPlanner",
 );
 const NoiseMap = lazyNamed(() => import("../features/noise/NoiseMap"), "NoiseMap");
-const NetworkTables = lazyNamed(() => import("../features/tables/NetworkTables"), "NetworkTables");
-const TimetableTables = lazyNamed(() => import("../features/timetables/TimetableTables"), "TimetableTables");
-const FareTables = lazyNamed(() => import("../features/fares/FareTables"), "FareTables");
-const AppraisalSection = lazyNamed(
-  () => import("../features/appraisal/AppraisalSection"),
-  "AppraisalSection",
-);
-const Scenarios = lazyNamed(() => import("../features/tables/Scenarios"), "Scenarios");
 const RailwayEditor = lazyNamed(() => import("../features/railways/RailwayEditor"), "RailwayEditor");
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
@@ -312,7 +295,6 @@ export function Workspace({
   const [tablesView, setTablesView] = useState("network");
   // The section chosen in each group of the Tables tab; a group opens on its first section.
   const [tablesParts, setTablesParts] = useState<Record<string, string>>({});
-  const tablesScroll = useRef<HTMLDivElement>(null);
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
@@ -1587,212 +1569,43 @@ export function Workspace({
           </div>
         )}
         {!onMap && tab === "tables" && (
-          <div ref={tablesScroll} className="min-h-0 flex-1 overflow-y-auto bg-slate-50">
-            <section aria-label={t("tables.title")} className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-10">
-              <p className="text-slate-600">{t("tables.intro")}</p>
-              {project && drawings.loaded && calculated.ready ? (
-                <div className="mt-6 md:flex md:items-start md:gap-8">
-                  {/* One group of tables at a time, chosen here: a list beside them on wide screens, a row on top on
-                      narrow ones. Every group stays mounted (only hidden), because the appraisal reads the costs,
-                      benefits and fares the other groups work out. */}
-                  <TablesNav
-                    t={t}
-                    view={tablesView}
-                    parts={tablesParts}
-                    onGroup={(g) => {
-                      setTablesView(g);
-                      tablesScroll.current?.scrollTo?.({ top: 0 });
-                    }}
-                    onPart={(g, part) => {
-                      setTablesView(g);
-                      setTablesParts((p) => ({ ...p, [g]: part }));
-                      tablesScroll.current?.scrollTo?.({ top: 0 });
-                    }}
-                  />
-                  <TablesSection.Provider value={shownPart(tablesView, tablesParts)}>
-                    <div className="min-w-0 flex-1">
-                      {/* Every group reads the street lines' saved routes: a route with parts not found is named
-                          above them all. */}
-                      <UnroutedNotice streetLines={streetLines} />
-                      {railwayNotice && <div className="mb-4">{railwayNotice}</div>}
-                      <div
-                        id="tables-network"
-                        role="region"
-                        aria-labelledby="tables-tab-network"
-                        hidden={tablesView !== "network"}
-                      >
-                        <LoadingScreen>
-                          <NetworkTables
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginSaved}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            riders={riders}
-                            onEnergy={setEnergyEst}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-timetables"
-                        role="region"
-                        aria-labelledby="tables-tab-timetables"
-                        hidden={tablesView !== "timetables"}
-                      >
-                        <LoadingScreen>
-                          <TimetableTables
-                            projectName={project.name}
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginSaved}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-costs"
-                        role="region"
-                        aria-labelledby="tables-tab-costs"
-                        hidden={tablesView !== "costs"}
-                      >
-                        <LoadingScreen>
-                          <CostTables
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginSaved}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            costs={drawings.doc<CostsDoc>("costs")}
-                            onCosts={editable ? (d) => drawings.set("costs", d) : undefined}
-                            currency={currency}
-                            onEstimate={onCostEstimate}
-                            results={results}
-                            canSave={editable}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-benefits"
-                        role="region"
-                        aria-labelledby="tables-tab-benefits"
-                        hidden={tablesView !== "benefits"}
-                      >
-                        <LoadingScreen>
-                          <BenefitTables
-                            api={benefitsApiOfProject}
-                            timetable={networkTimetable}
-                            regions={regions}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            doc={benefitsDoc}
-                            onDoc={editable ? (d) => drawings.set("benefits", d) : undefined}
-                            costs={costInfo}
-                            onEstimate={onBenefitEstimate}
-                            ridership={usedRidership}
-                            results={results}
-                            canSave={editable}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-demand"
-                        role="region"
-                        aria-labelledby="tables-tab-demand"
-                        hidden={tablesView !== "demand"}
-                      >
-                        <LoadingScreen>
-                          <DemandSection
-                            timetable={networkTimetable}
-                            regions={regions}
-                            preferences={calcPreferences}
-                            doc={drawings.doc<DemandDoc>("demand")}
-                            onDoc={editable ? (d) => drawings.set("demand", d) : undefined}
-                            costs={costInfo}
-                            runs={demandRuns}
-                            canRun={editable}
-                            streetSetups={setups}
-                            stopAccess={stopAccess}
-                            onPreferences={setPreferencesInTab}
-                            api={benefitsApiOfProject}
-                          />
-                        </LoadingScreen>
-                        <TablePart id="demand.results">
-                          <PluginCalculations
-                            data={{ timetable: networkTimetable, streetLines: streetLines?.lines ?? [] }}
-                          />
-                        </TablePart>
-                      </div>
-                      <div
-                        id="tables-fares"
-                        role="region"
-                        aria-labelledby="tables-tab-fares"
-                        hidden={tablesView !== "fares"}
-                      >
-                        <LoadingScreen>
-                          <FareTables
-                            benefits={benefitEst}
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            pluginLines={calcPluginLineList}
-                            prefs={calcPreferences?.values}
-                            schematic={drawings.doc<SchematicDoc>("schematic")}
-                            boardings={benefitsDoc?.boardings}
-                            prices={farePrices}
-                            doc={drawings.doc<FaresDoc>("fares")}
-                            onDoc={editable ? (d) => drawings.set("fares", d) : undefined}
-                            onInput={setFareInput}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-appraisal"
-                        role="region"
-                        aria-labelledby="tables-tab-appraisal"
-                        hidden={tablesView !== "appraisal"}
-                      >
-                        <LoadingScreen>
-                          <AppraisalSection
-                            costs={appraisalCosts}
-                            benefits={benefitEst}
-                            fares={fareInput}
-                            demand={usedRidership}
-                            preferences={calcPreferences}
-                            onPreferences={setPreferencesInTab}
-                            doc={drawings.doc<AppraisalDoc>("appraisal")}
-                            onDoc={editable ? (d) => drawings.set("appraisal", d) : undefined}
-                          />
-                        </LoadingScreen>
-                      </div>
-                      <div
-                        id="tables-scenarios"
-                        role="region"
-                        aria-labelledby="tables-tab-scenarios"
-                        hidden={tablesView !== "scenarios"}
-                      >
-                        <LoadingScreen>
-                          <Scenarios
-                            railway={calculated.doc}
-                            streetLines={calcStreetLines}
-                            preferences={calcPreferences}
-                            doc={drawings.doc<ScenariosDoc>("scenarios")}
-                            currency={currency}
-                            onChange={editable ? (d) => drawings.set("scenarios", d) : undefined}
-                            results={results}
-                            canSave={editable}
-                          />
-                        </LoadingScreen>
-                      </div>
-                    </div>
-                  </TablesSection.Provider>
-                </div>
-              ) : (
-                <p role="status" className="mt-6 text-slate-500">
-                  {t("common.loading")}
-                </p>
-              )}
-            </section>
-          </div>
+          <TablesTab
+            project={project}
+            drawings={drawings}
+            editable={editable}
+            calculated={calculated}
+            tablesView={tablesView}
+            tablesParts={tablesParts}
+            setTablesView={setTablesView}
+            setTablesParts={setTablesParts}
+            streetLines={streetLines}
+            railwayNotice={railwayNotice}
+            calcStreetLines={calcStreetLines}
+            calcPluginSaved={calcPluginSaved}
+            calcPreferences={calcPreferences}
+            setPreferencesInTab={setPreferencesInTab}
+            riders={riders}
+            setEnergyEst={setEnergyEst}
+            currency={currency}
+            onCostEstimate={onCostEstimate}
+            results={results}
+            benefitsApiOfProject={benefitsApiOfProject}
+            networkTimetable={networkTimetable}
+            regions={regions}
+            benefitsDoc={benefitsDoc}
+            costInfo={costInfo}
+            onBenefitEstimate={onBenefitEstimate}
+            usedRidership={usedRidership}
+            demandRuns={demandRuns}
+            setups={setups}
+            stopAccess={stopAccess}
+            benefitEst={benefitEst}
+            calcPluginLineList={calcPluginLineList}
+            farePrices={farePrices}
+            setFareInput={setFareInput}
+            appraisalCosts={appraisalCosts}
+            fareInput={fareInput}
+          />
         )}
         {!project && !missing && (
           <p role="status" className="absolute inset-x-0 top-4 text-center text-slate-500">
