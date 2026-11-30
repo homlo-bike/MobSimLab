@@ -85,7 +85,7 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
   map.addSource(STORAGE_LABEL_LAYER, { type: "geojson", data: EMPTY });
   const layers: LayerSpecification[] = [];
   // Existing railways from OpenStreetMap, under the design: solid in use, dashed under
-  // construction, faint when disused or preserved.
+  // construction, faint when disused or preserved, faint and dotted when abandoned (track lifted).
   layers.push({
     id: `${P}existing`,
     type: "line",
@@ -105,6 +105,8 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
         "case",
         ["==", ["get", "status"], "construction"],
         ["literal", [2, 2]],
+        ["==", ["get", "status"], "abandoned"],
+        ["literal", [0.5, 2]],
         ["literal", [1, 0]],
       ],
     },

@@ -956,7 +956,7 @@ export class GeodataService implements OnApplicationBootstrap {
 const MAIN_FILTERS = [
   "w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link",
   "r/type=restriction",
-  "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,preserved",
+  "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
   "w/natural=coastline",
 ] as const;
 
