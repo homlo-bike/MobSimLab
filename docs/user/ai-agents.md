@@ -22,7 +22,7 @@ The instance must be reachable from the AI app over HTTPS. For an instance on a 
 
 ## Personal access tokens (scripts, CI)
 
-Under **Personal access token** in the AI agents panel, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; copy it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
+Under **Personal access token** in the AI agents panel, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
 
 ## What agents can do
 
@@ -96,7 +96,7 @@ A line is measured again when the drawing changes.
 
 ## Seeing what agents did
 
-- **Connected agents and tokens** lists each app and token with its scopes, last use and its recent actions. **Disconnect** stops it at once, after you confirm.
+- **Connected agents and tokens** lists each app and token with its scopes, last use and its recent actions. **Disconnect** stops it at once. The question whether you are sure appears in the row itself, with **Cancel** in front.
 - A connection MobSimLab ends by itself (a sign-in code or refresh token used twice, which may mean it was stolen) is in the audit trail as *agent revoked automatically*, with the reason.
 - **Scenarios** lists agent scenarios with an *Agent* badge. **Show** draws its stops and lines on the map with the 15-minute walk catchment (green within 5 minutes, yellow 10, orange 15) and prints the coverage headline.
 - Every change an agent makes is in the audit trail with the app, the tool and a fingerprint of the arguments. Runs an agent starts, stops or reruns are in the project's audit trail with the app and the tool.
