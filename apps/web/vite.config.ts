@@ -1,17 +1,20 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
+const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
+  version: string;
+};
+
 /**
  * The version the About dialog shows: the release's version when a release is built (`MOBSIMLAB_VERSION`, or a
- * version tag such as v2026.11.2-alpha in `MOBSIMLAB_BUILD`). A build that is given neither is not a release and
- * says so (#356): the package's own version, 0.1.0, read like a release that never was.
+ * version tag such as v2026.11.2-alpha in `MOBSIMLAB_BUILD`), else the package's version for development builds.
  */
-const NOT_A_RELEASE = "0.0.0-dev";
 const build = process.env.MOBSIMLAB_BUILD ?? "dev";
 const tagged = /^v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(build) ? build.slice(1) : null;
-const version = process.env.MOBSIMLAB_VERSION?.replace(/^v/, "") || tagged || NOT_A_RELEASE;
+const version = process.env.MOBSIMLAB_VERSION?.replace(/^v/, "") || tagged || pkg.version;
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

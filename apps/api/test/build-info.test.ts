@@ -25,17 +25,16 @@ describe("the API's version and build (#342)", () => {
     expect(serverVersion(info)).toBe("2026.11.3-alpha+1dc3df1");
   });
 
-  it("says it is not a release without the file, or with an empty or odd one (#356)", () => {
-    // The package's own 0.1.0 would read like a release that never was.
+  it("falls back to the package's version and dev without the file, or with an empty or odd one", () => {
     expect(readBuildInfo(dir({ "package.json": '{"version":"0.1.0"}' }))).toEqual({
-      version: "0.0.0-dev",
+      version: "0.1.0",
       build: "dev",
     });
     const odd = dir({
       "package.json": '{"version":"0.1.0"}',
       "build-info.json": '{"version":"","build":"<script>"}',
     });
-    expect(readBuildInfo(odd)).toEqual({ version: "0.0.0-dev", build: "dev" });
+    expect(readBuildInfo(odd)).toEqual({ version: "0.1.0", build: "dev" });
     // A release tag as the build is the version.
     const tag = dir({ "package.json": "{}", "build-info.json": '{"version":"","build":"v2026.11.2-alpha"}' });
     expect(readBuildInfo(tag).version).toBe("2026.11.2-alpha");

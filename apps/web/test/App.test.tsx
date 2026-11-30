@@ -220,8 +220,7 @@ describe("sign-in page", () => {
     fireEvent.click(await screen.findByRole("button", { name: "About" }));
     const dlg = screen.getByRole("dialog", { name: "About MobSimLab" });
     expect(within(dlg).getByText(/GNU AGPL-3.0/)).toBeTruthy();
-    // A build that is not a release says so instead of showing the package's 0.1.0 (#356).
-    expect(within(dlg).getByText("0.0.0-dev", { exact: false })).toBeTruthy();
+    expect(within(dlg).getByText("0.1.0", { exact: false })).toBeTruthy();
     expect(within(dlg).getByRole("link", { name: "Source on GitHub" }).getAttribute("href")).toBe(
       "https://github.com/homlo-bike/MobSimLab",
     );
