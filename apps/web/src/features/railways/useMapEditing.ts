@@ -3,7 +3,7 @@ import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect } 
 import { useShiftClickSelect } from "../../map/shiftClick";
 import { activeLanguage, tNow } from "../../i18n/i18n";
 import { basemapLabels, featuresFromLabels, preferTransitKind } from "../naming/labels";
-import { describeChoice, nameForNewPlace } from "../naming/names";
+import { describeChoice, nameForNewPlace, STATION_PLACE_RADIUS_M } from "../naming/names";
 import { placesOtherThan } from "../naming/registry";
 import {
   addSignal,
@@ -160,7 +160,12 @@ export function useMapEditing({
         const places = [...placesOtherThan("rail"), ...stationPlaces(s.doc, s.view)];
         const choice = nameForNewPlace(ll, {
           places,
-          features: preferTransitKind(featuresFromLabels(basemapLabels(map, ll), ll), "rail"),
+          // A station is named after the place it serves, which can be a few kilometres off in open country.
+          features: preferTransitKind(
+            featuresFromLabels(basemapLabels(map, ll, STATION_PLACE_RADIUS_M), ll, "station"),
+            "rail",
+          ),
+          kind: "station",
           fallback: fallbackStationName(
             s.doc,
             places.map((p) => p.name),

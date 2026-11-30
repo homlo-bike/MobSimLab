@@ -17,12 +17,12 @@ Choose the source, the year and your **confidence** in it, then **Import**. The 
 
 ## Upload your own data
 
-| File | What it holds |
-|------|---------------|
-| GeoTIFF (`.tif`) | A grid of people per cell, or people per km². You can keep only the cells in the project area. |
-| GeoJSON (`.geojson`, `.json`) | Zones (polygons) or points with a field holding the people, and optionally a zone id field. |
-| CSV with points | A longitude (or x) column, a latitude (or y) column and a people column. |
-| CSV with values per zone | A zone id column and a people column, joined to GeoJSON zones you uploaded before (for example census tables and their boundaries). |
+| File                          | What it holds                                                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| GeoTIFF (`.tif`)              | A grid of people per cell, or people per km². You can keep only the cells in the project area.                                      |
+| GeoJSON (`.geojson`, `.json`) | Zones (polygons) or points with a field holding the people, and optionally a zone id field.                                         |
+| CSV with points               | A longitude (or x) column, a latitude (or y) column and a people column.                                                            |
+| CSV with values per zone      | A zone id column and a people column, joined to GeoJSON zones you uploaded before (for example census tables and their boundaries). |
 
 Give the layer a name, its licence, source address, citation, reference year and confidence. The coordinate system is read from the file; if it has none, or the wrong one, enter it as `EPSG:nnnn`, a PROJ string or the text of the `.prj` file. Files can be up to 200 MB.
 
