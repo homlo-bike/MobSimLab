@@ -319,7 +319,11 @@
     "e3203b2f": "iqembu lezimoto",
     "8d7f32b8": "ikhithi yendawo yenkonzo (service-zone-kit)",
     "29cc5095": "amandla",
-    "5ec8a1c7": "ukukhishwa kwamagesi"
+    "5ec8a1c7": "ukukhishwa kwamagesi",
+    "db45158c": "ukuhlola: isigaba senani lemali",
+    "1c48d9ca": "ukuhlola: izivivinyo ezijwayelekile",
+    "3ed585fb": "ukuhlola: isengezo sokuchema kwethemba",
+    "2965ec65": "ukuhlola: BCR"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -812,7 +816,6 @@
     "b48b6016": "Ukuhlaziywa kwe-meta kukaWardman: ukuhamba ngezinyawo kuya nokusuka ezokuthutha zomphakathi kubalwa cishe ku-1.5 kuya ku-2.5 ukuphindwa kwesikhathi semotweni.",
     "b5548e0c": "Ukubonisa kwezinga lokuqala kuyafunwa ebusweni bezakhiwo ngaphakathi kwaleli banga kusuka kumamukeli ngamunye wemephu. U-50 m umboza uhlangothi olubhekene nalo lwemigwaqo nezigcawu eziningi zasedolobheni; ubuso obukude kakhulu bengeza okuncane uma kuqhathaniswa nomsindo oqondile, futhi ukusesha okubanzi kwehlisa ijubane lemephu.",
     "b5836e2a": "Amabhulokhi ezimoto: imoto ebizoma isikhathi eside kunalesi phakathi kohambo (isibonelo phakathi kokuminyana) ibuyela edepho bese imoto iphuma futhi kamuva, ngakho ayivimbi indawo yokumisa noma ipulatifomu yesiteshi sokugcina. Umhleli wohlelo lwesikhathi lukajantshi wasebenzisa u-20 min; abaqhubi bakhetha ngokwebanga ledepho nesikhala esiteshini sokugcina.",
-    "b5bce94d": "Kusetshenziswa lapho iBhange Lomhlaba lihlukanisa izwe lephrojekthi njengelineholo eliphezulu. I-UK Green Book isebenzisa u-3.5 %; inothi leBhange Lomhlaba lika-2016 lihlobanisa izinga nokukhula ngomuntu ngamunye, okuhamba kancane emazweni aneholo eliphezulu. Ukukhetha kwakho — kugcinwa kungaguquki ekusebenzeni kwe-Monte Carlo.",
     "b6465b58": "IBhange Lomhlaba: imihubhe ye-HSR yaseShayina cishe u-US$ 10–15 wezigidi nge-km; imihubhe emide yasemakhaya ibiza kancane nge-km kunemihubhe ye-metro yasedolobheni.",
     "b6b64ac8": "Okuzenzakalelayo okubanzi; izinhlobo zezokuthutha ezingezansi zinokufakwa kwazo.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → cishe 1040 m; v = 200 km/h → cishe 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Umgwaqo wamabhasi ohlukanisiwe.",
     "e123e989": "Amaphrojekthi kajantshi wasedolobheni nawamathremu avamise ukuthatha iminyaka emithathu kuya kweyisithupha yemisebenzi; amaphrojekthi amabhasi unyaka owodwa kuya kwemibili. Izindleko zokwakha zisatshalaliswa ngokulinganayo kule minyaka. Ukukhetha kwakho — ukusebenza kwe-Monte Carlo kukugcina kungaguquki.",
     "e18af5a6": "Imikhawulo yesivinini ephuthumayo ejwayelekile esimweni sezulu esishisayo ivamise ukuba ngu-30–100 km/h; olayini abahamba kancane kunomkhawulo abathinteki.",
-    "e38ea081": "UFlyvbjerg et al. bathola ukuthi amaphrojekthi kajantshi eqa izilinganiso zawo cishe ngo-45 % ngokwesilinganiso; u-25 % uyisibonelelo sokuhlela esijwayelekile.",
     "e3a635aa": "Umkhawulo wokunethezeka ka-0.65 m/s² kubagibeli abemile unika cishe u-100 mm.",
     "e3ec3e03": "Uhambo lokufinyelela olude, ibhayisikili nokupaka uqhubeke ngezokuthutha zomphakathi (park-and-ride).",
     "e42d5059": "Izigaba zolayini besivinini esiphezulu ze-TSI INF zakhelwe okungenani u-250 km/h; u-300–320 km/h yisivinini sokuklama esijwayelekile.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/EC Annex I 1.5: imoto yomgwaqo kumele ijike ngaphakathi kwendilinga ene-radius yangaphandle engu-12.5 m (engaphakathi engu-5.3 m). Kusetshenziswa njenge-radius yangaphandle yendlela ethathwa yimoto ejikayo ngesivinini sokuhamba ngezinyawo, hhayi njenge-radius yokuhamba.",
     "f0d1086a": "Imigwaqo yokuhlala, engahlukanisiwe, yokuhlala yabahamba ngezinyawo neyesevisi: umthamo wayo awuvamile ukuba yiwona okhawulela uhambo.",
     "f0da04ec": "Isivinini esiphezulu esijwayelekile se-metro.",
-    "f1f1fd45": "Imihlahlandlela yezindleko nezinzuzo ivamise ukusebenzisa cishe iminyaka engu-30 kojantshi neminyaka engu-25–30 kwezokuthutha zasedolobheni (isibonelo i-CBA Guide yeKhomishini YaseYurophu, 2014, ebalwa kufaka phakathi ukwakha); i-MobSimLab ibala iminyaka engu-30 ngemva kokuvulwa. Ukukhetha kwakho — kugcinwa kungaguquki ekusebenzeni kwe-Monte Carlo.",
     "f206d93c": "I-Transit Costs Project ibeka izindleko ngamadola e-PPP ka-2023. Amathebula aziguqulela onyakeni wakamuva nge-World Bank US GDP deflator (NY.GDP.DEFL.ZS) nasezweni ngesici salo sokuguqula se-PPP (PA.NUS.PPP) noma, ezimotweni, ngesilinganiso salo sokushintshaniswa kwemali (PA.NUS.FCRF).",
     "f23a793a": "Inani lokuqala elingalungiswanga: lokho isikhathi nezindleko ezingakubambi (ukunethezeka, ukuthembeka, umkhuba). Ukulungisa ngokwezabelo zezinhlobo zezokuthutha ezibonwe kulithatha indawo.",
     "f381714c": "Izikhala ze-catenary zolayini abakhulu zivamise ukuba ngu-60–65 m kujantshi oqondile futhi zifushane emajikeni; i-EN 50119 ibeka imithetho yokuklama, hhayi isikhala esingaguquki.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Isilinganiso se-EU cishe u-0.20 ngo-2023 (20 % ngaphansi kuka-2022); kusukela cishe ku-0.02 (amagridi amanzi nenuzi) kuya ku-0.8 (amagridi amalahle). Setha izwe lephrojekthi uqobo noma inkontileka kagesi ohlanzekile.",
     "3f8dc3b8": "2.66 kudizili wamaminerali; cishe u-2.51 enhlanganisweni emaphakathi kaphethiloli wezinto eziphilayo empompini.",
     "4ff1f4f5": "Ukumbiwa, ukuhluzwa nokulethwa kukadizili, ukuze kuqhathaniseke nogesi obalwa lapho ukhiqizwa khona.",
-    "c3d87ad4": "Inani lokushisa elinetha (net calorific value) elicishe libe ngu-36 MJ ngelitha."
+    "c3d87ad4": "Inani lokushisa elinetha (net calorific value) elicishe libe ngu-36 MJ ngelitha.",
+    "49febf94": "Umhlahlandlela we-CBA we-European Union (2014, ithebula 2.1) unikeza iminyaka engu-30 yojantshi nengu-25–30 yezokuthutha zasemadolobheni, ibalwa kanye nokwakha; i-MobSimLab ibala iminyaka engu-30 ngemva kokuvulwa. I-UK TAG (iyunithi A1.1, Meyi 2025) ihlola amaphrojekthi amaningi kuze kube yiminyaka engu-60 ngemva kokuvulwa, okuyinani eliphezulu. Ukukhetha kwakho — kugcinwa kungashintshi ekubaleni kwe-Monte Carlo.",
+    "0eb51067": "Kusetshenziswa lapho iBhange Lomhlaba lihlukanisa izwe lephrojekthi njengelinemali engenayo ephezulu. I-Green Book yase-UK isebenzisa u-3.0 % eminyakeni 1 kuya ku-30 kusukela ekubuyekezweni kwezinga lesaphulelo lika-2026 (u-3.5 % ngaphambili); umhlahlandlela we-EU usebenzisa u-3 % ngaphandle kwamazwe obumbano. Ukukhetha kwakho — kugcinwa kungashintshi ekubaleni kwe-Monte Carlo.",
+    "d029c72a": "I-Green Book yase-UK yehlisa izinga layo lisuka ku-3.00 % liye ku-2.50 % eminyakeni 31 kuya ku-75 (ukubuyekezwa kuka-2026). Lokhu kwehlisa kusebenza ezingeni lamazwe anemali engenayo ephezulu kuphela, kusukela onyakeni wama-31 ngemva kokuqala komsebenzi. Faka u-0 ukuze kube nezinga elilodwa sonke isikhathi.",
+    "4789f698": "I-Green Book yase-UK yehlisa izinga layo lisuka ku-2.50 % liye ku-2.25 % eminyakeni 76 kuya ku-125 (ukubuyekezwa kuka-2026). Lokhu kwehlisa kusebenza ezingeni lamazwe anemali engenayo ephezulu kuphela.",
+    "e8883c4a": "Ngo-0, izinzuzo zihlukaniswa ngazo zonke izindleko zomnotho, njengasemhlahlandleleni we-EU nowe-US DOT. Ngo-1, zihlukaniswa ngezindleko zikahulumeni ezisele, njengaku-UK TAG (iyunithi A1.1, isigaba 2.8), ngakho imali yamathikithi iyasuswa ezindlekweni nasezinzuzweni. I-ENPV iyafana ngazo zombili izindlela.",
+    "70fca4b1": "Inzuzo ebanzi ukukhula kwe-GDP okuvela ekuqoqaneni kwemisebenzi endaweni eyodwa, inzuzo engaqinisekile kakhulu. Ngo-0, imizila ilinganiswa nge-ENPV eyifakayo, ngo-1 nge-ENPV engenayo.",
+    "56553e73": "Izigaba zenani lemali zoMnyango Wezokuthutha wase-UK (Value for Money Framework, Meyi 2025, ithebula 5.1) yilezi: kubi kakhulu ngaphansi kuka-0, kubi ngaphansi kuka-1.0, kuphansi kusukela ku-1.0, kuphakathi kusukela ku-1.5, kuphezulu kusukela ku-2.0, kuphezulu kakhulu kusukela ku-4.0.",
+    "c0afb448": "Ikhithi yamathuluzi yokungaqiniseki ye-UK TAG (Meyi 2026, isithasiselo B) yakha izimo zomnotho ophezulu nophansi ngokukhula kwe-GDP ngomuntu ngamunye okungaphezulu noma okungaphansi ngamaphuzu amaphesenti angu-0.5 ngonyaka, futhi amanani esikhathi ayakulandela.",
+    "3fb5928b": "Ukukhula kwabagibeli kushintsha kanye nokukhula kwenani lesikhathi, ngoba kokubili kulandela umnotho. Ikhithi ayinikezi inombolo yesidingo sezokuthutha zomphakathi; amaphuzu amaphesenti angu-0.5 ukulinganisela.",
+    "b8149619": "I-UK TAG (iyunithi A1.1, Meyi 2025, isigaba 2.3) ihlola amaphrojekthi amaningi esikhathini esiphela eminyakeni engu-60 ngemva kokuvulwa.",
+    "ef4d373d": "Umhlahlandlela we-CBA we-European Union (2014, isigaba 2.8.1) uncoma izinga lesaphulelo somphakathi lika-5 % lamaphrojekthi amakhulu emazweni obumbano no-3 % lamanye amazwe angamalungu.",
+    "707ae44a": "Umhlahlandlela Wokuhlaziya Izinzuzo Nezindleko we-US DOT (isibuyekezo sikaMeyi 2025) ucela izinga lesaphulelo langempela lika-7 %. Umhlahlandlela awukwazanga ukuvulwa; izinga lithathwe esethulweni se-US DOT ngalesi sibuyekezo.",
+    "a0fab809": "Imihlahlandlela Yokuhlaziya Umnotho Wamaphrojekthi ye-Asian Development Bank (2017) ibeka izinga eliphansi lembuyiselo yomnotho lika-9 %, noma u-6 % lamaphrojekthi omkhakha wezenhlalo, aqondiswe ebuphofini nawezemvelo.",
+    "98c779a8": "Izilinganiso zokuqala zezindleko zamaphrojekthi ezokuthutha bezilokhu ziphansi kakhulu ngokwesilinganiso, futhi umehluko uyancipha njengoba umklamo uvuthwa. Lesi sigaba sikhetha isengezo sokuchema kwethemba. Umklamo wohlaka uyizenzakalelo, okhethwe ngumnikazi womkhiqizo (2026-11-30).",
+    "60cf729b": "I-UK TAG iyunithi A1.2 (Meyi 2025, ithebula 7) incoma u-56 % esigabeni 1 no-33 % esigabeni 2 kumaphrojekthi kajantshi afana ne-metro, ujantshi olula nojantshi wesivinini esikhulu. Izindlela zezintambo nezikebhe zokuwela azinaso isigaba sazo futhi zisebenzisa inani likajantshi. Isengezo sibalwa emiphumeleni yomnotho kuphela; imali yokulondoloza yamathebula ezindleko ihlanganisa izingozi ezaziwayo zesilinganiso.",
+    "d6ea9e9b": "I-UK TAG iyunithi A1.2 (Meyi 2025, ithebula 7) incoma u-46 % esigabeni 1 no-23 % esigabeni 2 kumaphrojekthi omgwaqo, lapha amele imizila yamabhasi, imigwaqo yamabhasi, izitobhi namadepho.",
+    "ed5f1361": "Okuzenzakalelayo ngu-0, ngoba kulesi sigaba ukuhlolwa kwezingozi ngezinombolo komhleli uqobo kuthatha indawo yesengezo. I-UK TAG iyunithi A1.2 (ithebula 7) isancoma u-30 % kumaphrojekthi kajantshi no-20 % kumaphrojekthi omgwaqo esigabeni 3, okuyinani eliphezulu.",
+    "d5c22be8": "Imali yokulondoloza yezingozi ezaziwayo zesilinganiso uqobo (amanani omsebenzi, umhlabathi, amanani entengo); u-25 % uyimali yokulondoloza yokuhlela ejwayelekile. Ukuhlola kwengeza isengezo sakho sokuchema kwethemba ngokwesigaba somklamo ngenxa yokuchema kwezilinganiso zokuqala (uFlyvbjerg nozakwabo bathola ukuthi amaphrojekthi kajantshi adlula izilinganiso zawo cishe ngo-45 % ngokwesilinganiso)."
   }
 }

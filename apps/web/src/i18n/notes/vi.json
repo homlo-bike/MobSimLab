@@ -319,7 +319,11 @@
     "e3203b2f": "đội phương tiện",
     "8d7f32b8": "bộ công cụ vùng dịch vụ",
     "29cc5095": "năng lượng",
-    "5ec8a1c7": "phát thải"
+    "5ec8a1c7": "phát thải",
+    "db45158c": "thẩm định: hạng giá trị đồng tiền",
+    "1c48d9ca": "thẩm định: các phép thử chuẩn",
+    "3ed585fb": "thẩm định: mức cộng thêm cho thiên lệch lạc quan",
+    "2965ec65": "thẩm định: BCR"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -812,7 +816,6 @@
     "b48b6016": "Phân tích tổng hợp của Wardman: đi bộ đến và từ vận tải công cộng được định giá khoảng 1.5 đến 2.5 lần thời gian trên xe.",
     "b5548e0c": "Phản xạ bậc một được tìm trên các mặt tiền trong khoảng cách này tính từ mỗi điểm thu trên bản đồ. 50 m bao phủ phía đối diện của hầu hết đường phố và quảng trường đô thị; mặt tiền xa hơn đóng góp ít so với âm trực tiếp, và phạm vi tìm rộng hơn làm bản đồ chậm lại.",
     "b5836e2a": "Lịch phương tiện: phương tiện phải đứng chờ lâu hơn giá trị này giữa các chuyến (ví dụ giữa hai cao điểm) sẽ chạy về depot và một phương tiện ra lại sau đó, để không chiếm vị trí đỗ hay sân ga tại đầu cuối. Công cụ lập biểu đồ đường sắt dùng 20 min; nhà khai thác chọn theo khoảng cách đến depot và không gian tại đầu cuối.",
-    "b5bce94d": "Dùng khi World Bank xếp quốc gia của dự án vào nhóm thu nhập cao. UK Green Book dùng 3.5 %; ghi chú năm 2016 của World Bank gắn tỷ lệ với tăng trưởng bình quân đầu người, vốn chậm hơn ở các nước thu nhập cao. Do bạn lựa chọn — giữ cố định trong lần chạy Monte Carlo.",
     "b6465b58": "World Bank: hầm HSR Trung Quốc khoảng US$ 10–15 triệu mỗi km; hầm dài ở nông thôn rẻ hơn mỗi km so với hầm tàu điện ngầm đô thị.",
     "b6b64ac8": "Giá trị dự phòng rộng; các phương thức bên dưới có mục riêng.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → khoảng 1040 m; v = 200 km/h → khoảng 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Đường dành riêng cho xe buýt tách biệt.",
     "e123e989": "Dự án đường sắt đô thị và tàu điện thường mất ba đến sáu năm thi công; dự án xe buýt một đến hai năm. Chi phí xây dựng được phân bổ đều trong các năm này. Do bạn lựa chọn — lần chạy Monte Carlo giữ cố định giá trị này.",
     "e18af5a6": "Hạn chế tốc độ khẩn cấp diện rộng khi trời nóng thường ở 30–100 km/h; tuyến chạy chậm hơn giới hạn không bị ảnh hưởng.",
-    "e38ea081": "Flyvbjerg và cộng sự thấy dự án đường sắt vượt dự toán trung bình khoảng 45 %; 25 % là mức dự phòng quy hoạch thông thường.",
     "e3a635aa": "Giới hạn êm thuận 0.65 m/s² cho hành khách đứng cho khoảng 100 mm.",
     "e3ec3e03": "Chuyến tiếp cận dài hơn, đi xe đạp và gửi xe rồi đi tiếp (park-and-ride).",
     "e42d5059": "Các loại tuyến tốc độ cao theo TSI INF được xây cho ít nhất 250 km/h; 300–320 km/h là tốc độ thiết kế thông dụng.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/EC Annex I 1.5: phương tiện đường bộ phải quay được trong vòng tròn bán kính ngoài 12.5 m (trong 5.3 m). Dùng làm bán kính vệt quét ngoài ở tốc độ đi bộ, không phải bán kính khi chạy.",
     "f0d1086a": "Đường khu dân cư, đường chưa phân cấp, đường ưu tiên người đi bộ và đường công vụ: năng lực của chúng hiếm khi là yếu tố giới hạn một chuyến đi.",
     "f0da04ec": "Tốc độ tối đa tàu điện ngầm điển hình.",
-    "f1f1fd45": "Các hướng dẫn phân tích chi phí–lợi ích thường dùng khoảng 30 năm cho đường sắt và 25–30 năm cho giao thông đô thị (ví dụ CBA Guide của European Commission, 2014, tính cả thời gian xây dựng); MobSimLab tính 30 năm sau khi khai trương. Do bạn lựa chọn — giữ cố định trong lần chạy Monte Carlo.",
     "f206d93c": "Transit Costs Project công bố chi phí theo đô la PPP năm 2023. Các bảng quy đổi chúng sang năm gần nhất bằng chỉ số giảm phát GDP Hoa Kỳ của World Bank (NY.GDP.DEFL.ZS) và sang quốc gia bằng hệ số chuyển đổi PPP của nước đó (PA.NUS.PPP) hoặc, với phương tiện, bằng tỷ giá hối đoái (PA.NUS.FCRF).",
     "f23a793a": "Giá trị khởi đầu chưa hiệu chỉnh: những gì thời gian và chi phí không phản ánh (tiện nghi, độ tin cậy, thói quen). Hiệu chỉnh theo tỷ lệ phương thức quan sát được sẽ thay thế nó.",
     "f381714c": "Khoảng cột dây điện trên cao chính tuyến thường 60–65 m trên đường thẳng và ngắn hơn trên đường cong; EN 50119 đặt quy tắc thiết kế, không quy định khoảng cột cố định.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Trung bình EU khoảng 0.20 năm 2023 (thấp hơn 20 % so với 2022); từ khoảng 0.02 (lưới thủy điện và hạt nhân) đến 0.8 (lưới than). Đặt giá trị của quốc gia dự án hoặc hợp đồng điện xanh.",
     "3f8dc3b8": "2.66 cho diesel khoáng; khoảng 2.51 cho hỗn hợp nhiên liệu sinh học trung bình tại cây xăng.",
     "4ff1f4f5": "Khai thác, lọc và phân phối diesel, để so sánh được với điện tính tại khâu phát điện.",
-    "c3d87ad4": "Nhiệt trị thấp khoảng 36 MJ mỗi lít."
+    "c3d87ad4": "Nhiệt trị thấp khoảng 36 MJ mỗi lít.",
+    "49febf94": "Hướng dẫn CBA của EU (2014, bảng 2.1) nêu 30 năm cho đường sắt và 25–30 năm cho giao thông đô thị, tính cả thời gian xây dựng; MobSimLab tính 30 năm sau khi khai trương. UK TAG (mục A1.1, tháng 5 năm 2025) thẩm định phần lớn dự án đến 60 năm sau khi khai trương, là giá trị cao. Lựa chọn của bạn — được giữ cố định trong lần chạy Monte Carlo.",
+    "0eb51067": "Dùng khi Ngân hàng Thế giới xếp nước của dự án vào nhóm thu nhập cao. Green Book của Anh dùng 3,0 % cho năm 1 đến 30 kể từ đợt rà soát suất chiết khấu năm 2026 (trước đó là 3,5 %); hướng dẫn của EU dùng 3 % ngoài các nước gắn kết. Lựa chọn của bạn — được giữ cố định trong lần chạy Monte Carlo.",
+    "d029c72a": "Green Book của Anh hạ suất từ 3,00 % xuống 2,50 % cho năm 31 đến 75 (rà soát 2026). Mức hạ này chỉ áp dụng cho suất của nước thu nhập cao, từ năm thứ 31 sau khi khởi công. Đặt 0 để dùng một suất suốt thời kỳ.",
+    "4789f698": "Green Book của Anh hạ suất từ 2,50 % xuống 2,25 % cho năm 76 đến 125 (rà soát 2026). Mức hạ này chỉ áp dụng cho suất của nước thu nhập cao.",
+    "e8883c4a": "Với 0, lợi ích được chia cho toàn bộ chi phí kinh tế, như trong hướng dẫn của EU và của US DOT. Với 1, lợi ích được chia cho chi phí ròng của nhà nước, như trong UK TAG (mục A1.1, phần 2.8), nên doanh thu vé được trừ khỏi chi phí và khỏi lợi ích. ENPV như nhau ở cả hai cách.",
+    "70fca4b1": "Lợi ích rộng hơn là tăng trưởng GDP nhờ tích tụ, là lợi ích bất định nhất. Với 0, các tuyến được chấm theo ENPV có lợi ích này, với 1 theo ENPV không có nó.",
+    "56553e73": "Các hạng giá trị đồng tiền của Bộ Giao thông Anh (Value for Money Framework, tháng 5 năm 2025, bảng 5.1) là rất kém khi dưới 0, kém khi dưới 1,0, thấp từ 1,0, trung bình từ 1,5, cao từ 2,0 và rất cao từ 4,0.",
+    "c0afb448": "Bộ công cụ về bất định của UK TAG (tháng 5 năm 2026, phụ lục B) dựng kịch bản kinh tế cao và thấp từ mức tăng GDP bình quân đầu người cao hơn hoặc thấp hơn 0,5 điểm phần trăm mỗi năm, và giá trị thời gian đi theo đó.",
+    "3fb5928b": "Tăng trưởng lượng khách thay đổi cùng với tăng trưởng giá trị thời gian, vì cả hai đi theo nền kinh tế. Bộ công cụ không nêu con số cho nhu cầu giao thông công cộng; 0,5 điểm phần trăm là ước tính.",
+    "b8149619": "UK TAG (mục A1.1, tháng 5 năm 2025, phần 2.3) thẩm định phần lớn dự án trong thời kỳ kết thúc 60 năm sau khi khai trương.",
+    "ef4d373d": "Hướng dẫn CBA của EU (2014, phần 2.8.1) khuyến nghị suất chiết khấu xã hội 5 % cho dự án lớn ở các nước gắn kết và 3 % cho các nước thành viên khác.",
+    "707ae44a": "Hướng dẫn Phân tích Lợi ích-Chi phí của US DOT (bản cập nhật tháng 5 năm 2025) yêu cầu suất chiết khấu thực 7 %. Không mở được bản hướng dẫn; con số lấy từ một bài trình bày của US DOT về bản cập nhật.",
+    "a0fab809": "Hướng dẫn Phân tích Kinh tế Dự án của Ngân hàng Phát triển Châu Á (2017) đặt suất sinh lợi kinh tế tối thiểu 9 %, hoặc 6 % cho dự án thuộc lĩnh vực xã hội, dự án hướng đến giảm nghèo và dự án môi trường.",
+    "98c779a8": "Ước tính chi phí ban đầu của dự án giao thông trung bình là quá thấp, và ít sai lệch hơn khi thiết kế chín hơn. Giai đoạn này quyết định mức cộng thêm cho thiên lệch lạc quan. Thiết kế sơ bộ là mặc định, do chủ sản phẩm chọn (2026-11-30).",
+    "60cf729b": "UK TAG mục A1.2 (tháng 5 năm 2025, bảng 7) khuyến nghị 56 % ở giai đoạn 1 và 33 % ở giai đoạn 2 cho dự án đường sắt như metro, đường sắt nhẹ và đường sắt cao tốc. Cáp treo và phà không có nhóm riêng và dùng giá trị của đường sắt. Mức cộng thêm chỉ tính trong kết quả kinh tế; khoản dự phòng trong các bảng chi phí bao các rủi ro đã biết của ước tính.",
+    "d6ea9e9b": "UK TAG mục A1.2 (tháng 5 năm 2025, bảng 7) khuyến nghị 46 % ở giai đoạn 1 và 23 % ở giai đoạn 2 cho dự án đường bộ, ở đây đại diện cho làn xe buýt, đường dành riêng cho xe buýt, điểm dừng và depot.",
+    "ed5f1361": "Mặc định là 0, vì ở giai đoạn này bản đánh giá rủi ro định lượng của chính người lập quy hoạch thay cho mức cộng thêm. UK TAG mục A1.2 (bảng 7) vẫn khuyến nghị 30 % cho dự án đường sắt và 20 % cho dự án đường bộ ở giai đoạn 3, là giá trị cao.",
+    "d5c22be8": "Khoản dự phòng cho các rủi ro đã biết của chính ước tính (khối lượng, nền đất, giá); 25 % là mức dự phòng quy hoạch thường dùng. Phần thẩm định cộng thêm mức thiên lệch lạc quan riêng theo giai đoạn thiết kế cho sai lệch của ước tính ban đầu (Flyvbjerg và cộng sự thấy dự án đường sắt trung bình vượt ước tính khoảng 45 %)."
   }
 }

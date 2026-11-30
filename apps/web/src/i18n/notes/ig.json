@@ -319,7 +319,11 @@
     "e3203b2f": "otu ụgbọ",
     "8d7f32b8": "ngwa mpaghara ọrụ (service-zone-kit)",
     "29cc5095": "ike",
-    "5ec8a1c7": "anwụrụ ọkụ"
+    "5ec8a1c7": "anwụrụ ọkụ",
+    "db45158c": "nyocha: ụdị uru ego",
+    "1c48d9ca": "nyocha: nnwale ọkọlọtọ",
+    "3ed585fb": "nyocha: mgbakwunye nhụsianya nchekwube",
+    "2965ec65": "nyocha: BCR"
   },
   "rationale": {
     "009596c6": "Ibu ntụaka EN 15663 maka ọrụ obodo/mpụga obodo; 6/m² dị ka mkpagide zuru oke.",
@@ -812,7 +816,6 @@
     "b48b6016": "Meta-nyocha Wardman: a na-atụ ije gaa na site na njem ọha n'ihe dị ka ugboro 1.5 ruo 2.5 nke oge n'ime ụgbọ.",
     "b5548e0c": "A na-achọ ntụgharị ọkwa mbụ n'ihu ụlọ dị n'ime anya a nke onye nnata maapụ ọ bụla. M 50 na-ekpuchi akụkụ nke ọzọ nke ọtụtụ okporo ụzọ na ama obodo; ihu ụlọ dị anya karịa na-agbakwunye obere n'akụkụ ụda kpọmkwem, na ịchọ sara mbara karịa na-eme ka maapụ ahụ dị nwayọọ.",
     "b5836e2a": "Blọk ụgbọ: ụgbọ nke ga-eguzo ogologo karịa nke a n'etiti njem (dịka n'etiti ọgbaghara) na-alaghachi n'ụlọ ụgbọ ma ụgbọ ọzọ apụta mgbe e mesịrị, ya mere ọ naghị egbochi ebe nkwụsị ikpeazụ ma ọ bụ ikpo okwu. Onye atụmatụ usoro oge ụzọ ígwè jiri 20 min; ndị ọrụ na-ahọrọ dabere n'anya ụlọ ụgbọ na ohere ebe nkwụsị ikpeazụ.",
-    "b5bce94d": "A na-eji ya ebe World Bank kewara mba ọrụ ahụ dị ka mba nwere ego dị elu. UK Green Book na-eji 3.5 %; ndetu World Bank nke 2016 na-ejikọ ọnụego na uto kwa mmadụ, nke na-adị nwayọọ na mba ndị nwere ego dị elu. Nhọrọ gị — a na-edobe ya otu ebe n'ọrụ Monte Carlo.",
     "b6465b58": "World Bank: ọwara HSR China ihe dị ka nde US$ 10–15 kwa km; ọwara ogologo n'ime obodo na-efu obere kwa km karịa ọwara metro obodo.",
     "b6b64ac8": "Ndabara sara mbara; ụdị njem dị n'okpuru nwere ntinye nke ha.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → ihe dị ka m 1040; v = 200 km/h → ihe dị ka m 1630.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Ụzọ bọs e kewapụrụ.",
     "e123e989": "Ọrụ ụzọ ígwè obodo na tram na-ewekarị afọ atọ ruo isii nke ọrụ; ọrụ bọs otu ruo abụọ. A na-ekesa ụgwọ iwu nha nha n'afọ ndị a. Nhọrọ gị — ọrụ Monte Carlo na-edobe ya otu ebe.",
     "e18af5a6": "Mmachi ọsọ mberede zuru oke n'ihu igwe dị ọkụ na-adịkarị 30–100 km/h; ahịrị dị nwayọọ karịa oke ahụ anaghị emetụta.",
-    "e38ea081": "Flyvbjerg et al. chọtara na ọrụ ụzọ ígwè na-agafe atụmatụ ha site n'ihe dị ka 45 % na nkezi; 25 % bụ ego atụmatụ nkịtị a na-ewepụta.",
     "e3a635aa": "Oke nkasi obi 0.65 m/s² maka ndị njem guzoro na-enye ihe dị ka 100 mm.",
     "e3ec3e03": "Njem mbata ogologo karịa, ịnyịnya ígwè na park-and-ride.",
     "e42d5059": "E wuru otu ahịrị ọsọ dị elu TSI INF maka ọ dịkarịa ala 250 km/h; 300–320 km/h bụ ọsọ nhazi nkịtị.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/EC Annex I 1.5: ụgbọ okporo ụzọ ga-atụgharị n'ime gburugburu nke radius n'èzí m 12.5 (n'ime m 5.3). A na-eji ya dị ka radius ekpuchi n'èzí n'ọsọ ije, ọ bụghị dị ka radius ịgba ọsọ.",
     "f0d1086a": "Okporo ụzọ obibi, nke a na-ekewaghị, nke obibi ndụ na nke ọrụ: ike ha anaghị abụkarị ihe na-akpachi njem.",
     "f0da04ec": "Ọsọ kacha elu metro nkịtị.",
-    "f1f1fd45": "Nduzi uru na ụgwọ na-ejikarị ihe dị ka afọ 30 maka ụzọ ígwè na afọ 25–30 maka njem obodo (dịka European Commission's CBA Guide, 2014, a gụrụ gụnyere iwu); MobSimLab na-agụ afọ 30 mgbe mmeghe gasịrị. Nhọrọ gị — a na-edobe ya otu ebe n'ọrụ Monte Carlo.",
     "f206d93c": "Transit Costs Project na-ekwu ụgwọ na dollar PPP 2023. Tebụl ndị ahụ na-agbanwe ha ruo afọ kacha ọhụrụ site na US GDP deflator nke World Bank (NY.GDP.DEFL.ZS) na gaa na mba ahụ site n'ihe nha ntụgharị PPP ya (PA.NUS.PPP) ma ọ bụ, maka ụgbọ, ọnụego mgbanwe ego ya (PA.NUS.FCRF).",
     "f23a793a": "Uru mmalite a na-ahazibeghị: ihe oge na ụgwọ anaghị ejide (nkasi obi, ntụkwasị obi, omume). Nhazi ka o kwekọọ na òkè ụdị njem a hụrụ na-anọchi ya.",
     "f381714c": "Oghere catenary ahịrị isi na-adịkarị m 60–65 n'ụzọ ígwè kwụ ọtọ ma dị mkpụmkpụ karịa na ngbanwe; EN 50119 na-etinye iwu nhazi, ọ bụghị oghere kwụ otu ebe.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Nkezi EU ihe dị ka 0.20 na 2023 (20 % n'okpuru 2022); site n'ihe dị ka 0.02 (grid mmiri na nuklia) ruo 0.8 (grid coal). Debe mba nke ọrụ ahụ ma ọ bụ nkwekọrịta ọkụ akwụkwọ ndụ.",
     "3f8dc3b8": "2.66 maka diesel mineral; ihe dị ka 2.51 maka nkezi ngwakọta biofuel na pampụ.",
     "4ff1f4f5": "Mwepụta, nhicha na nnyefe diesel, ka o wee dị ka ọkụ eletrik a gụrụ n'ebe a na-emepụta ya.",
-    "c3d87ad4": "Uru calorific net nke ihe dị ka 36 MJ kwa lita."
+    "c3d87ad4": "Uru calorific net nke ihe dị ka 36 MJ kwa lita.",
+    "49febf94": "Ntuziaka CBA nke European Union (2014, tebụl 2.1) na-enye afọ 30 maka okporo ụgbọ oloko na afọ 25–30 maka njem obodo ukwu, a gụkọtara ya na oge owuwu; MobSimLab na-agụ afọ 30 mgbe emepere ya. UK TAG (ngalaba A1.1, Mee 2025) na-enyocha ọtụtụ ọrụ ruo afọ 60 mgbe emepere ha, nke bụ ọnụ ahịa dị elu. Nhọrọ gị — a na-edebe ya otu ebe na ngụkọ Monte Carlo.",
+    "0eb51067": "A na-eji ya ebe World Bank kewara obodo ọrụ ahụ dị ka nke nwere nnukwu ego mbata. Green Book nke UK na-eji 3.0 % maka afọ 1 ruo 30 kemgbe nyochagharị ọnụego mbelata nke 2026 (3.5 % na mbụ); ntuziaka EU na-eji 3 % na mpụga obodo njikọ. Nhọrọ gị — a na-edebe ya otu ebe na ngụkọ Monte Carlo.",
+    "d029c72a": "Green Book nke UK na-ebelata ọnụego ya site na 3.00 % gaa 2.50 % maka afọ 31 ruo 75 (nyochagharị 2026). Mbelata a metụtara naanị ọnụego obodo nwere nnukwu ego mbata, malite n'afọ nke 31 mgbe ọrụ bidoro. Tinye 0 maka otu ọnụego n'oge niile.",
+    "4789f698": "Green Book nke UK na-ebelata ọnụego ya site na 2.50 % gaa 2.25 % maka afọ 76 ruo 125 (nyochagharị 2026). Mbelata a metụtara naanị ọnụego obodo nwere nnukwu ego mbata.",
+    "e8883c4a": "Na 0, a na-eji mmefu akụ na ụba niile kewaa uru, dị ka ọ dị na ntuziaka EU na nke US DOT. Na 1, a na-eji mmefu gọọmentị fọdụrụ kewaa ya, dị ka ọ dị na UK TAG (ngalaba A1.1, nkebi 2.8), ya mere a na-ewepụ ego tiketi na mmefu na kwa na uru. ENPV bụ otu n'ụzọ abụọ ahụ.",
+    "70fca4b1": "Uru sara mbara bụ uto GDP si na nchịkọta ọrụ n'otu ebe, uru kachasị enweghị nchekwube. Na 0, a na-eji ENPV gụnyere ya tụọ ahịrị, na 1 a na-eji ENPV na-enweghị ya.",
+    "56553e73": "Ụdị uru ego nke Ngalaba Njem nke UK (Value for Money Framework, Mee 2025, tebụl 5.1) bụ: dị njọ nke ukwuu n'okpuru 0, dị njọ n'okpuru 1.0, dị ala site na 1.0, etiti site na 1.5, dị elu site na 2.0, dị elu nke ukwuu site na 4.0.",
+    "c0afb448": "Ngwá ọrụ enweghị nchekwube nke UK TAG (Mee 2026, mgbakwunye B) na-ewu ọnọdụ akụ na ụba dị elu na nke dị ala site na uto GDP kwa mmadụ nke ji isi pasentị 0.5 karịa ma ọ bụ dị ala kwa afọ, uru oge na-esokwa ya.",
+    "3fb5928b": "Uto ndị njem na-agbanwe yana uto uru oge, n'ihi na ha abụọ na-eso akụ na ụba. Ngwá ọrụ ahụ enyeghị ọnụ ọgụgụ maka mkpa njem ọha; isi pasentị 0.5 bụ atụmatụ.",
+    "b8149619": "UK TAG (ngalaba A1.1, Mee 2025, nkebi 2.3) na-enyocha ọtụtụ ọrụ n'oge na-agwụ afọ 60 mgbe emepere ha.",
+    "ef4d373d": "Ntuziaka CBA nke European Union (2014, nkebi 2.8.1) na-atụ aro ọnụego mbelata ọha nke 5 % maka nnukwu ọrụ n'obodo njikọ na 3 % maka obodo ndị ọzọ so na ya.",
+    "707ae44a": "Ntuziaka Nnyocha Uru na Mmefu nke US DOT (mmelite Mee 2025) na-achọ ọnụego mbelata n'ezie nke 7 %. E nweghị ike imepe ntuziaka ahụ; ọnụego ahụ si n'ihe ngosi US DOT banyere mmelite ahụ.",
+    "a0fab809": "Ntuziaka maka Nnyocha Akụ na Ụba nke Ọrụ nke Asian Development Bank (2017) na-esetịpụ ọnụego nloghachi akụ na ụba kacha nta nke 9 %, ma ọ bụ 6 % maka ọrụ ngalaba ọha, nke na-elekwasị ịda ogbenye na nke gburugburu ebe obibi.",
+    "98c779a8": "Atụmatụ mmefu mbụ nke ọrụ njem dị ala nke ukwuu na nkezi, ọdịiche ahụ na-ebelata ka nhazi na-eto. Ọkwa a na-ahọrọ mgbakwunye maka nhụsianya nchekwube. Nhazi ndepụta bụ ndabara, nke onye nwe ngwaahịa họọrọ (2026-11-30).",
+    "60cf729b": "UK TAG ngalaba A1.2 (Mee 2025, tebụl 7) na-atụ aro 56 % n'ọkwa 1 na 33 % n'ọkwa 2 maka ọrụ okporo ígwè dị ka metro, ụgbọ oloko dị mfe na ụgbọ oloko ọsọ ọsọ. Ụzọ eriri na ụgbọ mmiri njem enweghị ụdị nke ha ma na-eji ọnụ ahịa okporo ígwè. A na-agụ mgbakwunye ahụ naanị na nsonaazụ akụ na ụba; ego nchekwa nke tebụl mmefu na-ekpuchi ihe ize ndụ a maara nke atụmatụ ahụ.",
+    "d6ea9e9b": "UK TAG ngalaba A1.2 (Mee 2025, tebụl 7) na-atụ aro 46 % n'ọkwa 1 na 23 % n'ọkwa 2 maka ọrụ okporo ụzọ, nke na-anọchi anya ahịrị bọs, ụzọ bọs, nkwụsị na ebe nchekwa ụgbọ ebe a.",
+    "ed5f1361": "Ndabara bụ 0, n'ihi na n'ọkwa a nnyocha ihe ize ndụ nke onye na-eme atụmatụ n'onwe ya ji ọnụ ọgụgụ mee na-anọchi mgbakwunye ahụ. UK TAG ngalaba A1.2 (tebụl 7) ka na-atụ aro 30 % maka ọrụ okporo ígwè na 20 % maka ọrụ okporo ụzọ n'ọkwa 3, nke bụ ọnụ ahịa dị elu.",
+    "d5c22be8": "Ego nchekwa maka ihe ize ndụ a maara nke atụmatụ ahụ n'onwe ya (ọnụ ọgụgụ, ala, ọnụ ahịa); 25 % bụ ego nchekwa atụmatụ a na-ahụkarị. Nnyocha na-agbakwunye mgbakwunye nhụsianya nchekwube nke ya dabere n'ọkwa nhazi maka nhụsianya nke atụmatụ mbụ (Flyvbjerg na ndị ọrụ ibe ya chọpụtara na ọrụ okporo ígwè karịrị atụmatụ ha ihe dị ka 45 % na nkezi)."
   }
 }

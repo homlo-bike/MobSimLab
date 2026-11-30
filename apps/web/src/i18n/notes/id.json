@@ -319,7 +319,11 @@
     "e3203b2f": "armada",
     "8d7f32b8": "perangkat zona layanan",
     "29cc5095": "energi",
-    "5ec8a1c7": "emisi"
+    "5ec8a1c7": "emisi",
+    "db45158c": "penilaian: kategori nilai manfaat uang",
+    "1c48d9ca": "penilaian: uji standar",
+    "3ed585fb": "penilaian: tambahan bias optimisme",
+    "2965ec65": "penilaian: BCR"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -812,7 +816,6 @@
     "b48b6016": "Meta-analisis Wardman: berjalan kaki ke dan dari angkutan umum dinilai sekitar 1.5 hingga 2.5 kali waktu di dalam kendaraan.",
     "b5548e0c": "Pantulan orde pertama dicari pada fasad dalam jarak ini dari setiap penerima peta. 50 m mencakup sisi seberang sebagian besar jalan dan alun-alun perkotaan; fasad yang lebih jauh hanya menambah sedikit dibanding suara langsung, dan pencarian yang lebih luas memperlambat peta.",
     "b5836e2a": "Blok kendaraan: kendaraan yang akan berdiri lebih lama dari ini di antara perjalanan (misalnya di antara dua puncak) kembali ke depo dan kendaraan keluar lagi nanti, sehingga tidak menghalangi tempat berdiri di terminal atau peron. Perencana jadwal rel memakai 20 min; operator memilih menurut jarak depo dan ruang terminal.",
-    "b5bce94d": "Dipakai bila Bank Dunia menggolongkan negara proyek sebagai berpendapatan tinggi. UK Green Book memakai 3.5 %; catatan Bank Dunia tahun 2016 mengaitkan tingkat diskonto dengan pertumbuhan per orang, yang lebih lambat di negara berpendapatan tinggi. Pilihan Anda — tetap dalam simulasi Monte Carlo.",
     "b6465b58": "Bank Dunia: terowongan HSR Tiongkok sekitar US$ 10–15 juta per km; terowongan panjang di perdesaan lebih murah per km daripada terowongan metro perkotaan.",
     "b6b64ac8": "Nilai cadangan yang lebar; moda di bawah memiliki entri sendiri.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → sekitar 1040 m; v = 200 km/h → sekitar 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Jalur bus khusus terpisah.",
     "e123e989": "Proyek angkutan rel perkotaan dan trem biasanya memerlukan tiga hingga enam tahun pekerjaan; proyek bus satu hingga dua tahun. Biaya pembangunan disebar merata selama tahun-tahun tersebut. Pilihan Anda — simulasi Monte Carlo mempertahankannya tetap.",
     "e18af5a6": "Pembatasan kecepatan darurat menyeluruh dalam cuaca panas biasanya 30–100 km/h; jalur yang lebih lambat dari batas tersebut tidak terpengaruh.",
-    "e38ea081": "Flyvbjerg dkk. menemukan proyek rel melampaui perkiraannya rata-rata sekitar 45 %; 25 % adalah cadangan perencanaan yang lazim.",
     "e3a635aa": "Batas kenyamanan 0.65 m/s² untuk penumpang berdiri menghasilkan sekitar 100 mm.",
     "e3ec3e03": "Perjalanan akses yang lebih panjang, sepeda dan park-and-ride.",
     "e42d5059": "Kategori jalur kecepatan tinggi TSI INF dibangun untuk setidaknya 250 km/h; 300–320 km/h adalah kecepatan desain yang umum.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/EC Annex I 1.5: kendaraan jalan harus dapat berbelok dalam lingkaran berjari-jari luar 12.5 m (dalam 5.3 m). Dipakai sebagai jari-jari sapuan luar pada kecepatan jalan kaki, bukan sebagai jari-jari operasi.",
     "f0d1086a": "Jalan permukiman, jalan tak berklasifikasi, jalan lingkungan, dan jalan layanan: kapasitasnya jarang menjadi pembatas perjalanan.",
     "f0da04ec": "Kecepatan tertinggi metro yang lazim.",
-    "f1f1fd45": "Panduan analisis biaya-manfaat umumnya memakai sekitar 30 tahun untuk perkeretaapian dan 25–30 tahun untuk transportasi perkotaan (misalnya European Commission's CBA Guide, 2014, dihitung termasuk masa pembangunan); MobSimLab menghitung 30 tahun setelah pembukaan. Pilihan Anda — tetap dalam simulasi Monte Carlo.",
     "f206d93c": "Transit Costs Project menyatakan biaya dalam dolar PPP 2023. Tabel menskalakannya ke tahun terakhir dengan deflator PDB AS dari Bank Dunia (NY.GDP.DEFL.ZS) dan ke negara dengan faktor konversi PPP-nya (PA.NUS.PPP) atau, untuk kendaraan, nilai tukarnya (PA.NUS.FCRF).",
     "f23a793a": "Nilai awal yang belum dikalibrasi: hal yang tidak tertangkap oleh waktu dan biaya (kenyamanan, keandalan, kebiasaan). Kalibrasi terhadap pangsa moda teramati menggantikannya.",
     "f381714c": "Bentang katenari jalur utama biasanya 60–65 m pada rel lurus dan lebih pendek di lengkung; EN 50119 menetapkan aturan desain, bukan bentang tetap.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Rata-rata UE sekitar 0.20 pada 2023 (20 % di bawah 2022); dari sekitar 0.02 (jaringan hidro dan nuklir) hingga 0.8 (jaringan batu bara). Atur nilai negara proyek sendiri atau kontrak listrik hijau.",
     "3f8dc3b8": "2.66 untuk solar mineral; sekitar 2.51 untuk campuran biofuel rata-rata di SPBU.",
     "4ff1f4f5": "Ekstraksi, pengilangan, dan distribusi solar, agar sebanding dengan listrik yang dihitung pada pembangkitan.",
-    "c3d87ad4": "Nilai kalor bersih sekitar 36 MJ per liter."
+    "c3d87ad4": "Nilai kalor bersih sekitar 36 MJ per liter.",
+    "49febf94": "Panduan CBA Uni Eropa (2014, tabel 2.1) menyebut 30 tahun untuk kereta api dan 25–30 tahun untuk angkutan perkotaan, dihitung bersama masa konstruksi; MobSimLab menghitung 30 tahun setelah pembukaan. UK TAG (unit A1.1, Mei 2025) menilai sebagian besar proyek sampai 60 tahun setelah pembukaan, yaitu nilai tinggi. Pilihan Anda — dijaga tetap dalam simulasi Monte Carlo.",
+    "0eb51067": "Dipakai bila Bank Dunia menggolongkan negara proyek sebagai negara berpendapatan tinggi. Green Book Inggris memakai 3,0 % untuk tahun 1 sampai 30 sejak tinjauan tingkat diskonto 2026 (sebelumnya 3,5 %); panduan Uni Eropa memakai 3 % di luar negara kohesi. Pilihan Anda — dijaga tetap dalam simulasi Monte Carlo.",
+    "d029c72a": "Green Book Inggris menurunkan tingkatnya dari 3,00 % menjadi 2,50 % untuk tahun 31 sampai 75 (tinjauan 2026). Penurunan ini hanya berlaku untuk tingkat negara berpendapatan tinggi, mulai tahun ke-31 setelah awal pekerjaan. Isi 0 untuk satu tingkat sepanjang masa.",
+    "4789f698": "Green Book Inggris menurunkan tingkatnya dari 2,50 % menjadi 2,25 % untuk tahun 76 sampai 125 (tinjauan 2026). Penurunan ini hanya berlaku untuk tingkat negara berpendapatan tinggi.",
+    "e8883c4a": "Dengan 0, manfaat dibagi dengan semua biaya ekonomi, seperti dalam panduan Uni Eropa dan pedoman US DOT. Dengan 1, manfaat dibagi dengan biaya bersih bagi pemerintah, seperti dalam UK TAG (unit A1.1, bagian 2.8), sehingga pendapatan tarif dikurangkan dari biaya dan dari manfaat. ENPV sama pada kedua cara.",
+    "70fca4b1": "Manfaat yang lebih luas adalah pertumbuhan PDB dari aglomerasi, manfaat yang paling tidak pasti. Dengan 0, lintas dinilai menurut ENPV yang memuatnya, dengan 1 menurut ENPV tanpa manfaat itu.",
+    "56553e73": "Kategori nilai manfaat uang dari Departemen Transportasi Inggris (Value for Money Framework, Mei 2025, tabel 5.1) adalah sangat buruk di bawah 0, buruk di bawah 1,0, rendah mulai 1,0, sedang mulai 1,5, tinggi mulai 2,0, dan sangat tinggi mulai 4,0.",
+    "c0afb448": "Perangkat ketidakpastian UK TAG (Mei 2026, lampiran B) menyusun skenario ekonomi tinggi dan rendahnya dari pertumbuhan PDB per orang yang 0,5 poin persentase lebih tinggi atau lebih rendah per tahun, dan nilai waktu mengikutinya.",
+    "3fb5928b": "Pertumbuhan penumpang berubah bersama pertumbuhan nilai waktu, karena keduanya mengikuti ekonomi. Perangkat itu tidak memberi angka untuk permintaan angkutan umum; 0,5 poin persentase adalah perkiraan.",
+    "b8149619": "UK TAG (unit A1.1, Mei 2025, bagian 2.3) menilai sebagian besar proyek selama periode yang berakhir 60 tahun setelah pembukaan.",
+    "ef4d373d": "Panduan CBA Uni Eropa (2014, bagian 2.8.1) menganjurkan tingkat diskonto sosial 5 % untuk proyek besar di negara kohesi dan 3 % untuk negara anggota lainnya.",
+    "707ae44a": "Pedoman Analisis Manfaat-Biaya US DOT (pembaruan Mei 2025) meminta tingkat diskonto riil 7 %. Pedoman itu tidak dapat dibuka; angkanya berasal dari presentasi US DOT tentang pembaruan tersebut.",
+    "a0fab809": "Pedoman Analisis Ekonomi Proyek dari Bank Pembangunan Asia (2017) menetapkan tingkat pengembalian ekonomi minimum 9 %, atau 6 % untuk proyek sektor sosial, proyek yang menyasar kemiskinan, dan proyek lingkungan.",
+    "98c779a8": "Perkiraan biaya awal proyek transportasi rata-rata terlalu rendah, dan makin kecil selisihnya ketika desain makin matang. Tahap ini menentukan tambahan untuk bias optimisme. Desain garis besar adalah bawaan, dipilih oleh pemilik produk (2026-11-30).",
+    "60cf729b": "UK TAG unit A1.2 (Mei 2025, tabel 7) menganjurkan 56 % pada tahap 1 dan 33 % pada tahap 2 untuk proyek rel seperti metro, kereta ringan, dan kereta cepat. Kereta gantung dan feri tidak punya kelas sendiri dan memakai nilai rel. Tambahan ini hanya dihitung dalam hasil ekonomi; cadangan dalam tabel biaya menutup risiko yang sudah diketahui dari perkiraan.",
+    "d6ea9e9b": "UK TAG unit A1.2 (Mei 2025, tabel 7) menganjurkan 46 % pada tahap 1 dan 23 % pada tahap 2 untuk proyek jalan, yang di sini mewakili lajur bus, jalur khusus bus, halte, dan depo.",
+    "ed5f1361": "Bawaan 0, karena pada tahap ini penilaian risiko terukur dari perencana sendiri menggantikan tambahan itu. UK TAG unit A1.2 (tabel 7) tetap menganjurkan 30 % untuk proyek rel dan 20 % untuk proyek jalan pada tahap 3, yaitu nilai tinggi.",
+    "d5c22be8": "Cadangan untuk risiko yang sudah diketahui dari perkiraan itu sendiri (volume, tanah, harga); 25 % adalah cadangan perencanaan yang lazim. Penilaian menambahkan tambahan bias optimismenya sendiri menurut tahap desain untuk bias perkiraan awal (Flyvbjerg dkk. menemukan proyek rel rata-rata sekitar 45 % di atas perkiraannya)."
   }
 }

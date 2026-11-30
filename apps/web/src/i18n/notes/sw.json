@@ -319,7 +319,11 @@
     "e3203b2f": "kundi la vyombo",
     "8d7f32b8": "kifurushi cha kanda ya huduma (service-zone-kit)",
     "29cc5095": "nishati",
-    "5ec8a1c7": "uzalishaji wa hewa chafu"
+    "5ec8a1c7": "uzalishaji wa hewa chafu",
+    "db45158c": "tathmini: kundi la thamani ya fedha",
+    "1c48d9ca": "tathmini: majaribio ya kawaida",
+    "3ed585fb": "tathmini: nyongeza ya upendeleo wa matumaini",
+    "2965ec65": "tathmini: BCR"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -812,7 +816,6 @@
     "b48b6016": "Uchambuzi-meta wa Wardman: kutembea kwenda na kutoka usafiri wa umma kunathaminiwa kwa takriban mara 1.5 hadi 2.5 ya muda ndani ya chombo.",
     "b5548e0c": "Uakisi wa mpangilio wa kwanza hutafutwa kwenye nyuso za mbele ndani ya umbali huu kutoka kila kipokezi cha ramani. 50 m hufunika upande wa pili wa mitaa na viwanja vingi vya mijini; uso wa mbele ulio mbali zaidi huongeza kidogo kando ya sauti ya moja kwa moja, na utafutaji mpana zaidi hupunguza kasi ya ramani.",
     "b5836e2a": "Mizunguko ya vyombo: chombo ambacho kingesimama muda mrefu kuliko huu kati ya safari (kwa mfano kati ya misongamano) hurudi karakana na chombo hutoka tena baadaye, ili kisizibe nafasi ya kituo cha mwisho au jukwaa. Kipanga ratiba cha reli kilitumia dakika 20; waendeshaji huchagua kulingana na umbali wa karakana na nafasi ya kituo cha mwisho.",
-    "b5bce94d": "Inatumika pale Benki ya Dunia inapoainisha nchi ya mradi kama yenye kipato cha juu. UK Green Book hutumia 3.5 %; dokezo la Benki ya Dunia la 2016 linaunganisha kiwango na ukuaji kwa kila mtu, ambao ni wa polepole zaidi katika nchi zenye kipato cha juu. Ni chaguo lako — linabaki thabiti katika uendeshaji wa Monte Carlo.",
     "b6465b58": "Benki ya Dunia: mahandaki ya HSR ya China takriban US$ 10–15 milioni kwa km; mahandaki marefu ya vijijini hugharimu kidogo kwa km kuliko mahandaki ya metro ya mijini.",
     "b6b64ac8": "Thamani mbadala pana; njia za usafiri hapa chini zina vipengele vyao.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → takriban 1040 m; v = 200 km/h → takriban 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Njia ya basi iliyotenganishwa.",
     "e123e989": "Miradi ya reli ya mijini na tramu kwa kawaida huchukua miaka mitatu hadi sita ya kazi; miradi ya basi mwaka mmoja hadi miwili. Gharama za ujenzi hutawanywa sawasawa katika miaka hii. Ni chaguo lako — uendeshaji wa Monte Carlo unaibakiza thabiti.",
     "e18af5a6": "Vizuizi vya jumla vya kasi ya dharura katika hali ya hewa ya joto kwa kawaida ni 30–100 km/h; njia zenye kasi ndogo kuliko kikomo haziathiriwi.",
-    "e38ea081": "Flyvbjerg et al. waligundua miradi ya reli huzidi makadirio yake kwa takriban 45 % kwa wastani; 25 % ni posho la kawaida la upangaji.",
     "e3a635aa": "Kikomo cha starehe cha 0.65 m/s² kwa abiria waliosimama kinatoa takriban 100 mm.",
     "e3ec3e03": "Safari ndefu zaidi za kufikia, baiskeli + usafiri wa umma na egesha-na-panda.",
     "e42d5059": "Madaraja ya njia za mwendo kasi ya TSI INF hujengwa kwa angalau 250 km/h; 300–320 km/h ndiyo kasi ya kawaida ya usanifu.",
@@ -971,7 +973,6 @@
     "f0c47218": "Maagizo 96/53/EC Annex I 1.5: chombo cha barabarani lazima kigeuke ndani ya duara la nusu kipenyo cha nje cha 12.5 m (cha ndani 5.3 m). Hutumika kama nusu kipenyo cha nje kinachofagiwa kwa kasi ya kutembea, si kama nusu kipenyo cha kuendesha.",
     "f0d1086a": "Mitaa ya makazi, isiyoainishwa, ya kuishi na ya huduma: uwezo wake mara chache ndio unaozuia safari.",
     "f0da04ec": "Kasi ya juu ya kawaida ya metro.",
-    "f1f1fd45": "Miongozo ya gharama na manufaa kwa kawaida hutumia takriban miaka 30 kwa reli na miaka 25–30 kwa usafiri wa mijini (kwa mfano Mwongozo wa CBA wa Tume ya Ulaya, 2014, ukihesabu pamoja na ujenzi); MobSimLab huhesabu miaka 30 baada ya ufunguzi. Ni chaguo lako — linabaki thabiti katika uendeshaji wa Monte Carlo.",
     "f206d93c": "Transit Costs Project hutaja gharama kwa dola za PPP za 2023. Majedwali huzipeleka mwaka wa karibuni zaidi kwa kipunguzi cha Pato la Taifa la Marekani cha Benki ya Dunia (NY.GDP.DEFL.ZS) na kwa nchi kwa kigezo chake cha ubadilishaji wa PPP (PA.NUS.PPP) au, kwa vyombo, kiwango chake cha ubadilishaji fedha (PA.NUS.FCRF).",
     "f23a793a": "Thamani ya kuanzia isiyorekebishwa: kile ambacho muda na gharama havinasi (starehe, uaminifu, mazoea). Urekebishaji kwa mgawanyo wa njia za usafiri uliochunguzwa huibadilisha.",
     "f381714c": "Nafasi za catenary ya reli kuu kwa kawaida ni 60–65 m kwenye reli iliyonyooka na fupi zaidi kwenye kona; EN 50119 inaweka kanuni za usanifu, si nafasi thabiti.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Wastani wa EU takriban 0.20 mwaka 2023 (20 % chini ya 2022); kutoka takriban 0.02 (gridi za nguvu za maji na nyuklia) hadi 0.8 (gridi za makaa ya mawe). Weka nchi ya mradi wenyewe au mkataba wa umeme safi.",
     "3f8dc3b8": "2.66 kwa dizeli ya madini; takriban 2.51 kwa mchanganyiko wa wastani wa nishati ya mimea kwenye pampu.",
     "4ff1f4f5": "Uchimbaji, usafishaji na usambazaji wa dizeli, ili ilinganishwe na umeme unaohesabiwa wakati wa uzalishaji.",
-    "c3d87ad4": "Thamani halisi ya kalori (net calorific value) ya takriban 36 MJ kwa lita."
+    "c3d87ad4": "Thamani halisi ya kalori (net calorific value) ya takriban 36 MJ kwa lita.",
+    "49febf94": "Mwongozo wa CBA wa Umoja wa Ulaya (2014, jedwali 2.1) unatoa miaka 30 kwa reli na 25–30 kwa usafiri wa mijini, ukihesabu pamoja na ujenzi; MobSimLab huhesabu miaka 30 baada ya kufunguliwa. UK TAG (kitengo A1.1, Mei 2025) hutathmini miradi mingi hadi miaka 60 baada ya kufunguliwa, ambayo ndiyo thamani ya juu. Chaguo lako — hubaki bila kubadilika katika hesabu ya Monte Carlo.",
+    "0eb51067": "Hutumika pale Benki ya Dunia inapoiweka nchi ya mradi katika kundi la kipato cha juu. Green Book ya Uingereza hutumia 3.0 % kwa mwaka wa 1 hadi 30 tangu mapitio ya kiwango cha punguzo ya 2026 (awali 3.5 %); mwongozo wa Umoja wa Ulaya hutumia 3 % nje ya nchi za mshikamano. Chaguo lako — hubaki bila kubadilika katika hesabu ya Monte Carlo.",
+    "d029c72a": "Green Book ya Uingereza hushusha kiwango chake kutoka 3.00 % hadi 2.50 % kwa mwaka wa 31 hadi 75 (mapitio ya 2026). Punguzo hili hutumika kwa kiwango cha nchi za kipato cha juu tu, kuanzia mwaka wa 31 baada ya kuanza kwa kazi. Weka 0 ili kutumia kiwango kimoja kipindi chote.",
+    "4789f698": "Green Book ya Uingereza hushusha kiwango chake kutoka 2.50 % hadi 2.25 % kwa mwaka wa 76 hadi 125 (mapitio ya 2026). Punguzo hili hutumika kwa kiwango cha nchi za kipato cha juu tu.",
+    "e8883c4a": "Kwa 0, manufaa hugawanywa kwa gharama zote za kiuchumi, kama katika mwongozo wa Umoja wa Ulaya na wa US DOT. Kwa 1, hugawanywa kwa gharama halisi kwa serikali, kama katika UK TAG (kitengo A1.1, sehemu 2.8), hivyo mapato ya nauli hutolewa kwenye gharama na kwenye manufaa. ENPV ni ileile kwa njia zote mbili.",
+    "70fca4b1": "Manufaa mapana ni ukuaji wa Pato la Taifa kutokana na mkusanyiko wa shughuli, manufaa yasiyo na uhakika zaidi. Kwa 0, njia hupimwa kwa ENPV inayoyajumuisha, kwa 1 kwa ENPV isiyoyajumuisha.",
+    "56553e73": "Makundi ya thamani ya fedha ya Idara ya Usafiri ya Uingereza (Value for Money Framework, Mei 2025, jedwali 5.1) ni: duni sana chini ya 0, duni chini ya 1.0, ya chini kuanzia 1.0, ya kati kuanzia 1.5, ya juu kuanzia 2.0 na ya juu sana kuanzia 4.0.",
+    "c0afb448": "Zana za kutokuwa na uhakika za UK TAG (Mei 2026, kiambatisho B) hujenga hali za uchumi wa juu na wa chini kwa ukuaji wa Pato la Taifa kwa kila mtu ulio juu au chini kwa asilimia pointi 0.5 kwa mwaka, na thamani za muda huufuata.",
+    "3fb5928b": "Ukuaji wa abiria hubadilika pamoja na ukuaji wa thamani ya muda, kwa sababu vyote hufuata uchumi. Zana hizo hazitoi takwimu ya mahitaji ya usafiri wa umma; asilimia pointi 0.5 ni makadirio.",
+    "b8149619": "UK TAG (kitengo A1.1, Mei 2025, sehemu 2.3) hutathmini miradi mingi kwa kipindi kinachoisha miaka 60 baada ya kufunguliwa.",
+    "ef4d373d": "Mwongozo wa CBA wa Umoja wa Ulaya (2014, sehemu 2.8.1) unapendekeza kiwango cha punguzo la kijamii cha 5 % kwa miradi mikubwa katika nchi za mshikamano na 3 % kwa nchi wanachama nyingine.",
+    "707ae44a": "Mwongozo wa Uchambuzi wa Manufaa na Gharama wa US DOT (sasisho la Mei 2025) unataka kiwango halisi cha punguzo cha 7 %. Mwongozo wenyewe haukuweza kufunguliwa; kiwango kimetoka kwenye wasilisho la US DOT kuhusu sasisho hilo.",
+    "a0fab809": "Miongozo ya Uchambuzi wa Kiuchumi wa Miradi ya Benki ya Maendeleo ya Asia (2017) huweka kiwango cha chini cha faida ya kiuchumi cha 9 %, au 6 % kwa miradi ya sekta ya jamii, ya kulenga umaskini na ya mazingira.",
+    "98c779a8": "Makadirio ya awali ya gharama za miradi ya usafiri yamekuwa chini mno kwa wastani, na tofauti hupungua kadiri usanifu unavyokomaa. Hatua hii huamua nyongeza ya upendeleo wa matumaini. Usanifu wa muhtasari ndio chaguo-msingi, uliochaguliwa na mmiliki wa bidhaa (2026-11-30).",
+    "60cf729b": "UK TAG kitengo A1.2 (Mei 2025, jedwali 7) kinapendekeza 56 % katika hatua ya 1 na 33 % katika hatua ya 2 kwa miradi ya reli kama metro, reli nyepesi na reli ya kasi. Njia za kamba na feri hazina kundi lao na hutumia thamani ya reli. Nyongeza huhesabiwa katika matokeo ya kiuchumi tu; akiba ya majedwali ya gharama hushughulikia hatari zinazojulikana za makadirio.",
+    "d6ea9e9b": "UK TAG kitengo A1.2 (Mei 2025, jedwali 7) kinapendekeza 46 % katika hatua ya 1 na 23 % katika hatua ya 2 kwa miradi ya barabara, ambayo hapa inawakilisha njia za mabasi, barabara za mabasi, vituo na depo.",
+    "ed5f1361": "Chaguo-msingi ni 0, kwa sababu katika hatua hii tathmini ya hatari ya kiasi ya mpangaji mwenyewe huchukua nafasi ya nyongeza. UK TAG kitengo A1.2 (jedwali 7) bado kinapendekeza 30 % kwa miradi ya reli na 20 % kwa miradi ya barabara katika hatua ya 3, ambayo ndiyo thamani ya juu.",
+    "d5c22be8": "Akiba kwa hatari zinazojulikana za makadirio yenyewe (kiasi, ardhi, bei); 25 % ni akiba ya kawaida ya mipango. Tathmini huongeza nyongeza yake ya upendeleo wa matumaini kulingana na hatua ya usanifu kwa ajili ya upendeleo wa makadirio ya awali (Flyvbjerg na wenzake waligundua miradi ya reli ilizidi makadirio yake kwa takriban 45 % kwa wastani)."
   }
 }

@@ -832,9 +832,11 @@
         - flyvbjerg-2003
         - mobsimlab-derivation
       check: unverified
-      rationale:
-        Flyvbjerg et al. found rail projects overrun their estimates by about 45 % on average; 25 % is a
-        usual planning allowance.
+      rationale: >-
+        An allowance for the known risks of the estimate itself (quantities, ground, prices); 25 % is a
+        usual planning allowance. The appraisal adds its own optimism bias uplift by design stage for
+        the bias of early estimates (Flyvbjerg et al. found rail projects about 45 % over their
+        estimates on average).
 
 - key: cost.opex.vehicle_hour
   label: Road vehicle operating cost per vehicle-hour

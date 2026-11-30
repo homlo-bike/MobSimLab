@@ -319,7 +319,11 @@
     "e3203b2f": "park",
     "8d7f32b8": "xizmat zonasi toʻplami",
     "29cc5095": "energiya",
-    "5ec8a1c7": "chiqindilar"
+    "5ec8a1c7": "chiqindilar",
+    "db45158c": "baholash: pul qiymatiga muvofiqlik toifasi",
+    "1c48d9ca": "baholash: standart sinovlar",
+    "3ed585fb": "baholash: optimizm og‘ishi ustamasi",
+    "2965ec65": "baholash: BCR"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -812,7 +816,6 @@
     "b48b6016": "Wardman meta-tahlili: jamoat transportiga borish va undan qaytishdagi piyoda yurish transportdagi vaqtdan taxminan 1.5 dan 2.5 baravargacha qimmat baholanadi.",
     "b5548e0c": "Birinchi tartibli aks etishlar har bir xarita qabul qiluvchisidan shu masofa ichidagi fasadlarda qidiriladi. 50 m koʻpchilik shahar koʻchalari va maydonlarining qarama-qarshi tomonini qamraydi; uzoqroq fasad toʻgʻridan-toʻgʻri tovush yonida kam qoʻshadi, kengroq qidiruv esa xaritani sekinlashtiradi.",
     "b5836e2a": "Transport ish bloklari: qatnovlar orasida (masalan, tigʻiz vaqtlar orasida) bundan uzoqroq turib qoladigan transport depoga qaytadi va keyinroq boshqa transport chiqadi, shunda u oxirgi bekatdagi joy yoki platformani band qilmaydi. Temir yoʻl jadval rejalashtiruvchisi 20 daqiqadan foydalangan; operatorlar depo masofasi va oxirgi bekatdagi joyga qarab tanlaydi.",
-    "b5bce94d": "Jahon banki loyiha mamlakatini yuqori daromadli deb tasniflagan joyda qoʻllanadi. UK Green Book 3.5 % dan foydalanadi; Jahon bankining 2016 yilgi izohi stavkani aholi jon boshiga oʻsish bilan bogʻlaydi, u yuqori daromadli mamlakatlarda sekinroq. Sizning tanlovingiz — Monte Karlo hisobida oʻzgarmas saqlanadi.",
     "b6465b58": "Jahon banki: Xitoy tezyurar temir yoʻl tunnellari km ga taxminan US$ 10–15 million; uzun qishloq tunnellari km ga shahar metro tunnellaridan arzonroq.",
     "b6b64ac8": "Keng zaxira qiymat; quyidagi transport turlarining oʻz yozuvlari bor.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/soat → taxminan 1040 m; v = 200 km/soat → taxminan 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Ajratilgan avtobus yoʻli.",
     "e123e989": "Shahar temir yoʻli va tramvay loyihalari ishlari odatda uch yildan olti yilgacha, avtobus loyihalari bir-ikki yil davom etadi. Qurilish xarajatlari shu yillarga teng taqsimlanadi. Sizning tanlovingiz — Monte Karlo hisobi uni oʻzgarmas saqlaydi.",
     "e18af5a6": "Issiq havoda umumiy favqulodda tezlik cheklovlari odatda 30–100 km/soat; chegaradan sekinroq yoʻnalishlarga taʼsir qilmaydi.",
-    "e38ea081": "Flyvbjerg va boshq. temir yoʻl loyihalari oʻz smetalaridan oʻrtacha taxminan 45 % oshib ketishini topgan; 25 % odatiy rejalashtirish zaxirasi.",
     "e3a635aa": "Tik turgan yoʻlovchilar uchun 0.65 m/s² qulaylik chegarasi taxminan 100 mm ni beradi.",
     "e3ec3e03": "Uzunroq kirish qatnovlari, velosiped va avtomobil + jamoat transporti.",
     "e42d5059": "TSI INF tezyurar yoʻl toifalari kamida 250 km/soatga quriladi; keng tarqalgan loyihaviy tezlik 300–320 km/soat.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/EC Annex I 1.5: yoʻl transport vositasi tashqi radiusi 12.5 m (ichki 5.3 m) boʻlgan aylana ichida burilishi kerak. Harakat radiusi sifatida emas, piyoda tezligidagi tashqi gabarit radiusi sifatida qoʻllanadi.",
     "f0d1086a": "Turar-joy, toifasiz, piyodalar va xizmat koʻchalari: ularning oʻtkazuvchanligi kamdan-kam qatnovni cheklaydi.",
     "f0da04ec": "Odatiy metro eng yuqori tezligi.",
-    "f1f1fd45": "Xarajat-foyda yoʻriqnomalari odatda temir yoʻllar uchun taxminan 30 yil va shahar transporti uchun 25–30 yildan foydalanadi (masalan, Yevropa Komissiyasining CBA Guide, 2014, qurilishni ham qoʻshib hisoblaydi); MobSimLab ochilishdan keyingi 30 yilni hisoblaydi. Sizning tanlovingiz — Monte Karlo hisobida oʻzgarmas saqlanadi.",
     "f206d93c": "Transit Costs Project xarajatlarni 2023 yil PPP dollarlarida keltiradi. Jadvallar ularni Jahon bankining AQSh YaIM deflyatori (NY.GDP.DEFL.ZS) bilan oxirgi yilga, mamlakatga esa uning PPP oʻtkazish koeffitsienti (PA.NUS.PPP) yoki transport vositalari uchun valyuta kursi (PA.NUS.FCRF) bilan masshtablaydi.",
     "f23a793a": "Kalibrlanmagan boshlangʻich qiymat: vaqt va xarajat qamrab olmaydigan narsa (qulaylik, ishonchlilik, odat). Kuzatilgan transport turlari ulushlariga kalibrlash uni almashtiradi.",
     "f381714c": "Magistral zanjirli kontakt osmasi oraliqlari toʻgʻri yoʻlda odatda 60–65 m, egriliklarda qisqaroq; EN 50119 qatʼiy oraliqni emas, loyihalash qoidalarini belgilaydi.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "2023 yilda YeI oʻrtachasi taxminan 0.20 (2022 yildan 20 % past); taxminan 0.02 dan (gidro va atom energiyasi tarmoqlari) 0.8 gacha (koʻmir tarmoqlari). Loyihaning oʻz mamlakati yoki yashil energiya shartnomasi qiymatini qoʻying.",
     "3f8dc3b8": "Mineral dizel uchun 2.66; yoqilgʻi quyish shoxobchasidagi oʻrtacha bioyoqilgʻi aralashmasi uchun taxminan 2.51.",
     "4ff1f4f5": "Dizelni qazib olish, qayta ishlash va yetkazib berish, uni ishlab chiqarishda hisoblangan elektr energiyasi bilan solishtirish mumkin boʻlishi uchun.",
-    "c3d87ad4": "Quyi yonish issiqligi bir litrga taxminan 36 MJ."
+    "c3d87ad4": "Quyi yonish issiqligi bir litrga taxminan 36 MJ.",
+    "49febf94": "YI ning xarajat va foyda tahlili qo‘llanmasi (2014, 2.1-jadval) temir yo‘llar uchun 30 yil, shahar transporti uchun 25–30 yilni qurilish bilan birga beradi; MobSimLab ochilgandan keyingi 30 yilni hisoblaydi. UK TAG (A1.1 bo‘limi, 2025-yil may) ko‘pchilik loyihalarni ochilgandan keyin 60 yilgacha baholaydi, bu yuqori qiymat. Sizning tanlovingiz — Monte-Karlo hisobida o‘zgarmas saqlanadi.",
+    "0eb51067": "Jahon banki loyiha mamlakatini yuqori daromadli deb tasniflaganda qo‘llanadi. Buyuk Britaniyaning Green Book hujjati 2026-yilgi diskont stavkasi qayta ko‘rib chiqilganidan beri 1–30-yillar uchun 3,0 % qo‘llaydi (avval 3,5 %); YI qo‘llanmasi jipslashuv mamlakatlaridan tashqarida 3 % qo‘llaydi. Sizning tanlovingiz — Monte-Karlo hisobida o‘zgarmas saqlanadi.",
+    "d029c72a": "Buyuk Britaniyaning Green Book hujjati 31–75-yillar uchun stavkani 3,00 % dan 2,50 % ga tushiradi (2026-yilgi qayta ko‘rib chiqish). Bu pasayish faqat yuqori daromadli mamlakatlar stavkasiga, ishlar boshlanganidan keyingi 31-yildan boshlab qo‘llanadi. Butun davr uchun bitta stavka kerak bo‘lsa, 0 qo‘ying.",
+    "4789f698": "Buyuk Britaniyaning Green Book hujjati 76–125-yillar uchun stavkani 2,50 % dan 2,25 % ga tushiradi (2026-yilgi qayta ko‘rib chiqish). Bu pasayish faqat yuqori daromadli mamlakatlar stavkasiga qo‘llanadi.",
+    "e8883c4a": "0 bo‘lsa, foyda YI qo‘llanmasi va US DOT yo‘riqnomasidagidek barcha iqtisodiy xarajatlarga bo‘linadi. 1 bo‘lsa, UK TAG dagidek (A1.1 bo‘limi, 2.8-band) davlatning sof xarajatiga bo‘linadi, shuning uchun yo‘l haqi tushumi xarajatlardan ham, foydadan ham ayiriladi. ENPV ikkala holda bir xil.",
+    "70fca4b1": "Kengroq foyda — aglomeratsiyadan keladigan YaIM o‘sishi, eng noaniq foyda. 0 bo‘lsa, yo‘nalishlar uni o‘z ichiga olgan ENPV bo‘yicha, 1 bo‘lsa, usiz ENPV bo‘yicha baholanadi.",
+    "56553e73": "Buyuk Britaniya Transport vazirligining pul qiymatiga muvofiqlik toifalari (Value for Money Framework, 2025-yil may, 5.1-jadval): 0 dan past — juda yomon, 1,0 dan past — yomon, 1,0 dan — past, 1,5 dan — o‘rta, 2,0 dan — yuqori, 4,0 dan — juda yuqori.",
+    "c0afb448": "UK TAG ning noaniqlik vositalar to‘plami (2026-yil may, B ilova) yuqori va past iqtisodiyot ssenariylarini aholi jon boshiga YaIM o‘sishini yiliga 0,5 foiz punktga oshirish yoki kamaytirish orqali tuzadi, vaqt qiymati shunga ergashadi.",
+    "3fb5928b": "Yo‘lovchilar soni o‘sishi vaqt qiymati o‘sishi bilan birga o‘zgaradi, chunki ikkalasi ham iqtisodiyotga ergashadi. Vositalar to‘plami jamoat transportiga talab uchun raqam bermaydi; 0,5 foiz punkt — taxminiy baho.",
+    "b8149619": "UK TAG (A1.1 bo‘limi, 2025-yil may, 2.3-band) ko‘pchilik loyihalarni ochilgandan keyin 60 yilda tugaydigan davr bo‘yicha baholaydi.",
+    "ef4d373d": "YI ning xarajat va foyda tahlili qo‘llanmasi (2014, 2.8.1-band) ijtimoiy diskont stavkasini jipslashuv mamlakatlaridagi yirik loyihalar uchun 5 %, boshqa a’zo davlatlar uchun 3 % deb tavsiya qiladi.",
+    "707ae44a": "US DOT ning foyda va xarajat tahlili yo‘riqnomasi (2025-yil maydagi yangilanish) 7 % real diskont stavkasini talab qiladi. Yo‘riqnomani ochib bo‘lmadi; stavka US DOT ning shu yangilanish haqidagi taqdimotidan olingan.",
+    "a0fab809": "Osiyo taraqqiyot bankining «Loyihalarni iqtisodiy tahlil qilish bo‘yicha yo‘riqnomalari» (2017) eng kam iqtisodiy daromadlilik stavkasini 9 %, ijtimoiy soha, qashshoqlikka qaratilgan va ekologik loyihalar uchun 6 % qilib belgilaydi.",
+    "98c779a8": "Transport loyihalarining dastlabki xarajat baholari o‘rtacha juda past bo‘lgan, loyiha pishib borgani sari farq kamayadi. Bu bosqich optimizm og‘ishi uchun ustamani belgilaydi. Dastlabki loyiha standart qiymat bo‘lib, uni mahsulot egasi tanlagan (2026-11-30).",
+    "60cf729b": "UK TAG A1.2 bo‘limi (2025-yil may, 7-jadval) metro, yengil relsli transport va tezyurar temir yo‘l kabi relsli loyihalar uchun 1-bosqichda 56 %, 2-bosqichda 33 % tavsiya qiladi. Osma yo‘llar va paromlarning o‘z toifasi yo‘q, ular relsli qiymatdan foydalanadi. Ustama faqat iqtisodiy natijalarda hisobga olinadi; xarajat jadvallaridagi zaxira bahoning ma’lum xatarlarini qoplaydi.",
+    "d6ea9e9b": "UK TAG A1.2 bo‘limi (2025-yil may, 7-jadval) yo‘l loyihalari uchun 1-bosqichda 46 %, 2-bosqichda 23 % tavsiya qiladi; bu yerda shu qiymat avtobus yo‘laklari, avtobus yo‘llari, bekatlar va depolar uchun qo‘llanadi.",
+    "ed5f1361": "Standart qiymat 0, chunki bu bosqichda ustama o‘rnini rejalashtiruvchining o‘z miqdoriy xatar bahosi egallaydi. UK TAG A1.2 bo‘limi (7-jadval) 3-bosqichda ham relsli loyihalar uchun 30 %, yo‘l loyihalari uchun 20 % tavsiya qiladi, bu yuqori qiymat.",
+    "d5c22be8": "Bahoning o‘zidagi ma’lum xatarlar (hajmlar, grunt, narxlar) uchun zaxira; 25 % — odatdagi rejalashtirish zaxirasi. Baholash dastlabki hisoblarning og‘ishi uchun loyihalash bosqichiga qarab o‘zining optimizm og‘ishi ustamasini qo‘shadi (Flyvbjerg va hammualliflar relsli loyihalar o‘rtacha bahodan taxminan 45 % oshganini aniqlagan)."
   }
 }

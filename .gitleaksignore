@@ -5,3 +5,6 @@
 # Assumption library parameter names ("key: appraisal.discount…") in a commit that was taken out again; not secrets.
 0c0c47242ab3d711cd58ace01a86ceb972fc67a2:assumptions/parameters/appraisal.yaml:generic-api-key:115
 0c0c47242ab3d711cd58ace01a86ceb972fc67a2:assumptions/parameters/appraisal.yaml:generic-api-key:137
+# The same two parameter names in the commit that brought them back (appraisal phase 1); not secrets.
+37e2b1c30b49c71f8ee38e49b1a9744ae13415ae:assumptions/parameters/appraisal.yaml:generic-api-key:115
+37e2b1c30b49c71f8ee38e49b1a9744ae13415ae:assumptions/parameters/appraisal.yaml:generic-api-key:137

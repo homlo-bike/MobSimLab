@@ -319,7 +319,11 @@
     "e3203b2f": "àkójọ ọkọ̀",
     "8d7f32b8": "ohun èlò agbègbè iṣẹ́ (service-zone-kit)",
     "29cc5095": "agbára",
-    "5ec8a1c7": "èéfín"
+    "5ec8a1c7": "èéfín",
+    "db45158c": "ìgbéyẹ̀wò: ẹ̀ka iye-fún-owó",
+    "1c48d9ca": "ìgbéyẹ̀wò: àwọn ìdánwò àjùmọ̀lò",
+    "3ed585fb": "ìgbéyẹ̀wò: àfikún ojúsàájú ìrètí",
+    "2965ec65": "ìgbéyẹ̀wò: BCR"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -812,7 +816,6 @@
     "b48b6016": "Ìtúpalẹ̀ meta ti Wardman: a ka ìrìn ẹsẹ̀ sí àti láti ọkọ̀ ìrìnnà gbogbogbò sí nǹkan bí ìlọ́po 1.5 sí 2.5 ti àkókò nínú ọkọ̀.",
     "b5548e0c": "A ń wá ìtànpadà ìpele kìíní lórí ojú ilé láàrin ìjìnnà yìí sí olùgbọ́ màápù kọ̀ọ̀kan. 50 m bo ẹ̀gbẹ́ kejì ọ̀pọ̀ títì àti gbàgede ìlú; ojú ilé tó jìnnà jù ń fi díẹ̀ kún un lẹ́gbẹ̀ẹ́ ohùn tààrà, wíwá tó gbòòrò jù sì ń mú màápù lọ́ra.",
     "b5836e2a": "Ìṣètò iṣẹ́ ọkọ̀: ọkọ̀ tí yóò dúró pẹ́ ju èyí lọ láàrin ìrìn (fún àpẹẹrẹ láàrin àwọn ìkúnlẹ̀ ọkọ̀) ń padà sí ilé ọkọ̀, ọkọ̀ kan sì ń jáde lẹ́ẹ̀kan sí i lẹ́yìn náà, kí ó má bàa dí ibùdúró ìparí tàbí pẹpẹ. Olùṣètò àtẹ àkókò ọkọ̀ ojú irin lo 20 min; àwọn olùṣiṣẹ́ ń yàn gẹ́gẹ́ bí ìjìnnà ilé ọkọ̀ àti ààyè ibùdókọ̀ ìparí.",
-    "b5bce94d": "A ń lò ó níbi tí World Bank ti ka orílẹ̀-èdè iṣẹ́ náà sí olówó ọ̀yà gíga. UK Green Book ń lo 3.5 %; ìwé àkíyèsí World Bank ti 2016 so ìwọ̀n náà mọ́ ìdàgbàsókè fún ènìyàn kọ̀ọ̀kan, èyí tó lọ́ra ní àwọn orílẹ̀-èdè olówó ọ̀yà gíga. Ìpinnu yín ni — a kò yí i padà nínú ìṣiṣẹ́ Monte Carlo.",
     "b6465b58": "World Bank: ihò HSR ti China nǹkan bí US$ 10–15 mílíọ̀nù fún km kọ̀ọ̀kan; ihò gígùn ìgbèríko ń ná díẹ̀ fún km kọ̀ọ̀kan ju ihò mẹ́tírò ìlú lọ.",
     "b6b64ac8": "Àfidípò gbígbòòrò; àwọn ọ̀nà ìrìnnà nísàlẹ̀ ní àkọsílẹ̀ tiwọn.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → nǹkan bí 1040 m; v = 200 km/h → nǹkan bí 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Ọ̀nà bọ́ọ̀sì tí a yà sọ́tọ̀.",
     "e123e989": "Àwọn iṣẹ́ ọkọ̀ ojú irin ìlú àti tírámù sábà máa ń gba ọdún mẹ́ta sí mẹ́fà ti iṣẹ́ ìkọ́lé; àwọn iṣẹ́ bọ́ọ̀sì ọdún kan sí méjì. A ń pín iye owó ìkọ́lé dọ́gba sí àwọn ọdún wọ̀nyí. Ìpinnu yín ni — ìṣiṣẹ́ Monte Carlo kò yí i padà.",
     "e18af5a6": "Ìdínà ìyára pàjáwìrì gbogbogbò ní ojú ọjọ́ gbígbóná sábà máa ń jẹ́ 30–100 km/h; kò kan àwọn ìlà tí ìyára wọn kéré sí ààlà náà.",
-    "e38ea081": "Flyvbjerg et al. rí i pé àwọn iṣẹ́ ọkọ̀ ojú irin ń kọjá ìfojúdíwọ̀n wọn ní nǹkan bí 45 % ní àròpín; 25 % jẹ́ àfikún ètò tó wọ́pọ̀.",
     "e3a635aa": "Ààlà ìtùnú 0.65 m/s² fún èrò tó dúró fún ní nǹkan bí 100 mm.",
     "e3ec3e03": "Ìrìn ìwọlé gígùn jù, kẹ̀kẹ́ àti park-and-ride.",
     "e42d5059": "A kọ́ àwọn ẹ̀ka ìlà ìyára gíga TSI INF fún ó kéré tán 250 km/h; 300–320 km/h ni ìyára àpẹrẹ tó wọ́pọ̀.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/EC Annex I 1.5: ọkọ̀ títì gbọ́dọ̀ yí padà láàrin òbìrìkìtì ti rédíọ̀sì òde 12.5 m (inú 5.3 m). A ń lò ó gẹ́gẹ́ bí rédíọ̀sì ààyè òde ní ìyára ìrìn ẹsẹ̀, kì í ṣe gẹ́gẹ́ bí rédíọ̀sì ìrìn.",
     "f0d1086a": "Títì ibùgbé, títì tí a kò pín sí ẹ̀ka, títì ìgbé ayé àti títì iṣẹ́: agbára wọn kì í sábà jẹ́ ohun tó ń fi ààlà sí ìrìn.",
     "f0da04ec": "Ìyára tó ga jù mẹ́tírò tó wọ́pọ̀.",
-    "f1f1fd45": "Àwọn ìtọ́sọ́nà cost-benefit sábà máa ń lo nǹkan bí ọdún 30 fún ojú irin àti ọdún 25–30 fún ọkọ̀ ìrìnnà ìlú (fún àpẹẹrẹ European Commission's CBA Guide, 2014, tí a kà pẹ̀lú ìkọ́lé); MobSimLab ń ka ọdún 30 lẹ́yìn ṣíṣí. Ìpinnu yín ni — a kò yí i padà nínú ìṣiṣẹ́ Monte Carlo.",
     "f206d93c": "Transit Costs Project sọ iye owó ní dọ́là PPP 2023. Àwọn tábìlì ń ṣe ìwọ̀n wọn sí ọdún tuntun jù pẹ̀lú World Bank US GDP deflator (NY.GDP.DEFL.ZS) àti sí orílẹ̀-èdè náà pẹ̀lú ìwọ̀n ìyípadà PPP rẹ̀ (PA.NUS.PPP) tàbí, fún ọkọ̀, ìwọ̀n pàṣípààrọ̀ owó rẹ̀ (PA.NUS.FCRF).",
     "f23a793a": "Iye ìbẹ̀rẹ̀ tí a kò tíì ṣàtúnṣe: ohun tí àkókò àti iye owó kò mú (ìtùnú, ìgbẹ́kẹ̀lé, àṣà). Ìṣàtúnṣe sí ìpín ọ̀nà ìrìnnà tí a kíyèsí ń rọ́pò rẹ̀.",
     "f381714c": "Àlàfo catenary ìlà pàtàkì sábà máa ń jẹ́ 60–65 m lórí ojú irin títọ́, ó sì kúrú jù ní ìtẹ̀; EN 50119 ló ń ṣètò òfin àpẹrẹ, kì í ṣe àlàfo kan pàtó.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Àròpín EU nǹkan bí 0.20 ní 2023 (20 % nísàlẹ̀ 2022); láti nǹkan bí 0.02 (grid omi àti nukilia) sí 0.8 (grid èédú). Ṣètò orílẹ̀-èdè iṣẹ́ àkànṣe náà tàbí àdéhùn iná mànàmáná aláwọ̀ ewé.",
     "3f8dc3b8": "2.66 fún díẹ́sẹ́lì ohun alumọ́nì; nǹkan bí 2.51 fún àdàlù biofuel àròpín ní ẹ̀rọ ìpọn-epo.",
     "4ff1f4f5": "Wíwà, ìfọ̀mọ́ àti ìfijiṣẹ́ díẹ́sẹ́lì, kí ó lè fi ara wé iná mànàmáná tí a kà ní ibi ìpèsè.",
-    "c3d87ad4": "Iye ooru àpapọ̀ (net calorific value) ti nǹkan bí 36 MJ fún lítà kọ̀ọ̀kan."
+    "c3d87ad4": "Iye ooru àpapọ̀ (net calorific value) ti nǹkan bí 36 MJ fún lítà kọ̀ọ̀kan.",
+    "49febf94": "Ìtọ́sọ́nà CBA ti European Union (2014, tábìlì 2.1) fún ojú irin ní ọdún 30 àti ìrìnnà ìlú ní ọdún 25–30, tí a kà pẹ̀lú àkókò ìkọ́lé; MobSimLab ń ka ọdún 30 lẹ́yìn ṣíṣí. UK TAG (ẹ̀ka A1.1, Oṣù Karùn-ún 2025) ń ṣe àyẹ̀wò ọ̀pọ̀ iṣẹ́ títí di ọdún 60 lẹ́yìn ṣíṣí, èyí tí ó jẹ́ iye gíga. Yíyàn rẹ — a ń pa á mọ́ láìyípadà nínú ìṣirò Monte Carlo.",
+    "0eb51067": "A ń lò ó níbi tí Báńkì Àgbáyé ti pín orílẹ̀-èdè iṣẹ́ náà sí àwọn tí owó-wọlé wọn ga. Green Book ti UK ń lo 3.0 % fún ọdún 1 sí 30 láti ìgbà àtúnyẹ̀wò òṣùwọ̀n ìdínkù ti 2026 (3.5 % tẹ́lẹ̀); ìtọ́sọ́nà EU ń lo 3 % níta àwọn orílẹ̀-èdè ìṣọ̀kan. Yíyàn rẹ — a ń pa á mọ́ láìyípadà nínú ìṣirò Monte Carlo.",
+    "d029c72a": "Green Book ti UK ń dín òṣùwọ̀n rẹ̀ kù láti 3.00 % sí 2.50 % fún ọdún 31 sí 75 (àtúnyẹ̀wò 2026). Ìdínkù yìí kan òṣùwọ̀n àwọn orílẹ̀-èdè tí owó-wọlé wọn ga nìkan, láti ọdún kọkànlélọ́gbọ̀n lẹ́yìn ìbẹ̀rẹ̀ iṣẹ́. Fi 0 sí i fún òṣùwọ̀n kan jálẹ̀ gbogbo àkókò.",
+    "4789f698": "Green Book ti UK ń dín òṣùwọ̀n rẹ̀ kù láti 2.50 % sí 2.25 % fún ọdún 76 sí 125 (àtúnyẹ̀wò 2026). Ìdínkù yìí kan òṣùwọ̀n àwọn orílẹ̀-èdè tí owó-wọlé wọn ga nìkan.",
+    "e8883c4a": "Pẹ̀lú 0, a ń pín àwọn àǹfààní pẹ̀lú gbogbo ìnáwó ọrọ̀-ajé, gẹ́gẹ́ bí ó ti wà nínú ìtọ́sọ́nà EU àti ti US DOT. Pẹ̀lú 1, a ń pín wọn pẹ̀lú ìnáwó ìjọba tó kù lẹ́yìn owó-wọlé, gẹ́gẹ́ bí ó ti wà nínú UK TAG (ẹ̀ka A1.1, apá 2.8), nítorí náà a ń yọ owó tíkẹ́ẹ̀tì kúrò nínú ìnáwó àti nínú àǹfààní. ENPV jẹ́ ọ̀kan náà ní ọ̀nà méjèèjì.",
+    "70fca4b1": "Àǹfààní gbígbòòrò ni ìdàgbàsókè GDP láti inú ìkójọpọ̀ iṣẹ́ sí ojú kan, àǹfààní tí kò dájú jù lọ. Pẹ̀lú 0, a ń fi ENPV tó ní i wọn àwọn ìlà, pẹ̀lú 1 a ń fi ENPV tí kò ní i.",
+    "56553e73": "Àwọn ẹ̀ka iye-fún-owó ti Ẹ̀ka Ìrìnnà UK (Value for Money Framework, Oṣù Karùn-ún 2025, tábìlì 5.1) ni: burú púpọ̀ lábẹ́ 0, burú lábẹ́ 1.0, kéré láti 1.0, àárín láti 1.5, ga láti 2.0, ga púpọ̀ láti 4.0.",
+    "c0afb448": "Àpò irinṣẹ́ àìdánilójú ti UK TAG (Oṣù Karùn-ún 2026, àfikún B) ń kọ́ àwọn ìṣẹ̀lẹ̀ ọrọ̀-ajé gíga àti kékeré láti inú ìdàgbàsókè GDP ẹnì kọ̀ọ̀kan tó fi ojú-àmì ìdá ọgọ́rùn-ún 0.5 pọ̀ sí i tàbí dín kù lọ́dún, iye àkókò sì ń tẹ̀lé e.",
+    "3fb5928b": "Ìdàgbàsókè iye èrò ń yí padà pẹ̀lú ìdàgbàsókè iye àkókò, nítorí àwọn méjèèjì ń tẹ̀lé ọrọ̀-ajé. Àpò irinṣẹ́ náà kò fún wa ní iye kankan fún ìbéèrè ìrìnnà gbogbogbò; ojú-àmì ìdá ọgọ́rùn-ún 0.5 jẹ́ ìfojúdíwọ̀n.",
+    "b8149619": "UK TAG (ẹ̀ka A1.1, Oṣù Karùn-ún 2025, apá 2.3) ń ṣe àyẹ̀wò ọ̀pọ̀ iṣẹ́ lórí àkókò tó parí ní ọdún 60 lẹ́yìn ṣíṣí.",
+    "ef4d373d": "Ìtọ́sọ́nà CBA ti European Union (2014, apá 2.8.1) dámọ̀ràn òṣùwọ̀n ìdínkù àwùjọ ti 5 % fún àwọn iṣẹ́ ńlá ní àwọn orílẹ̀-èdè ìṣọ̀kan àti 3 % fún àwọn orílẹ̀-èdè ọmọ ẹgbẹ́ yòókù.",
+    "707ae44a": "Ìtọ́sọ́nà Ìtúpalẹ̀ Àǹfààní àti Ìnáwó ti US DOT (ìmúdójúìwọ̀n Oṣù Karùn-ún 2025) béèrè òṣùwọ̀n ìdínkù gidi ti 7 %. A kò lè ṣí ìtọ́sọ́nà náà; òṣùwọ̀n náà wá láti inú ìgbékalẹ̀ US DOT nípa ìmúdójúìwọ̀n náà.",
+    "a0fab809": "Àwọn Ìtọ́sọ́nà fún Ìtúpalẹ̀ Ọrọ̀-ajé ti Àwọn Iṣẹ́ ti Asian Development Bank (2017) fi òṣùwọ̀n èrè ọrọ̀-ajé tó kéré jù lọ sí 9 %, tàbí 6 % fún àwọn iṣẹ́ ẹ̀ka àwùjọ, àwọn tó dojú kọ òṣì àti ti àyíká.",
+    "98c779a8": "Àwọn ìfojúdíwọ̀n ìnáwó àkọ́kọ́ ti àwọn iṣẹ́ ìrìnnà ti kéré jù ní ìpíndọ́gba, ìyàtọ̀ náà sì ń dín kù bí àpẹẹrẹ ṣe ń dàgbà. Ìpele yìí ni ó ń yan àfikún fún ojúsàájú ìrètí. Àpẹẹrẹ àkọ́pọ̀ ni àìyípadà, tí olùni ọjà yàn (2026-11-30).",
+    "60cf729b": "UK TAG ẹ̀ka A1.2 (Oṣù Karùn-ún 2025, tábìlì 7) dámọ̀ràn 56 % ní ìpele 1 àti 33 % ní ìpele 2 fún àwọn iṣẹ́ ojú irin bíi metro, ọkọ̀ ojú irin fúyẹ́ àti ọkọ̀ ojú irin aláyára. Àwọn ọ̀nà okùn àti ọkọ̀ ojú omi akérò kò ní ẹ̀ka tiwọn, wọ́n sì ń lo iye ti ojú irin. Àfikún náà ń ka nínú àwọn èsì ọrọ̀-ajé nìkan; owó ìpamọ́ inú àwọn tábìlì ìnáwó ń bo àwọn ewu tí a mọ̀ nínú ìfojúdíwọ̀n.",
+    "d6ea9e9b": "UK TAG ẹ̀ka A1.2 (Oṣù Karùn-ún 2025, tábìlì 7) dámọ̀ràn 46 % ní ìpele 1 àti 23 % ní ìpele 2 fún àwọn iṣẹ́ ọ̀nà, tí ó dúró fún àwọn ọ̀nà bọ́ọ̀sì, àwọn ojú-ọ̀nà bọ́ọ̀sì, àwọn ibùdókọ̀ àti àwọn dẹ́pò níhìn-ín.",
+    "ed5f1361": "Àìyípadà ni 0, nítorí ní ìpele yìí àyẹ̀wò ewu oníṣirò ti olùṣètò fúnra rẹ̀ ni ó rọ́pò àfikún náà. UK TAG ẹ̀ka A1.2 (tábìlì 7) ṣì dámọ̀ràn 30 % fún àwọn iṣẹ́ ojú irin àti 20 % fún àwọn iṣẹ́ ọ̀nà ní ìpele 3, èyí tí ó jẹ́ iye gíga.",
+    "d5c22be8": "Owó ìpamọ́ fún àwọn ewu tí a mọ̀ nínú ìfojúdíwọ̀n fúnra rẹ̀ (iye iṣẹ́, ilẹ̀, iye owó); 25 % ni owó ìpamọ́ ìṣètò tó wọ́pọ̀. Àyẹ̀wò náà ń fi àfikún ojúsàájú ìrètí tirẹ̀ kún un gẹ́gẹ́ bí ìpele àpẹẹrẹ fún ojúsàájú àwọn ìfojúdíwọ̀n àkọ́kọ́ (Flyvbjerg àti àwọn ẹlẹgbẹ́ rẹ̀ rí i pé àwọn iṣẹ́ ojú irin kọjá ìfojúdíwọ̀n wọn ní nǹkan bí 45 % ní ìpíndọ́gba)."
   }
 }
