@@ -1,7 +1,7 @@
 // The browser build, named directly so the tests (which run under Node) use it too.
 import pino from "pino/browser.js";
 import type { LogEvent } from "pino";
-import { redact } from "./redact";
+import { redact } from "@shared/redact";
 
 /**
  * Browser logs (ADR-0022, FR-LOG-02, 03 §6): Pino's browser build. Entries of INFO and above are kept in a buffer

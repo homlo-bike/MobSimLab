@@ -19,7 +19,7 @@ import {
   serviceBase,
 } from "./ogc";
 import { maxAgeOf, type Tile, TileError } from "./esri.client";
-import { isSecretKey } from "../logging/redact";
+import { isSecretKey } from "../shared/redact";
 
 /**
  * Reads WMS and WMTS services for the map layers an Admin adds (bundled plugin `org.mobsimlab.ogc-layers`): their

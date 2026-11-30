@@ -6,7 +6,9 @@
     "jsx": "react-jsx",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["vite/client"],
-    "noEmit": true
+    "noEmit": true,
+    // Code shared with the API (apps/api/src/shared/README.md); the same alias is in vite.config.ts.
+    "paths": { "@shared/*": ["../api/src/shared/*"] }
   },
   "include": ["src", "test", "vite.config.ts"]
 }

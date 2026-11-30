@@ -6,7 +6,7 @@ import { loadConfig } from "../src/config/env";
 import { toLogRow } from "../src/logging/db.transport";
 import { createLogger, LOG_LINE, type LogLevel, type LogLine, toLogLine } from "../src/logging/logger";
 import { NestWinstonLogger } from "../src/logging/nest-logger";
-import { isSecretKey, REDACT_KEYS, REDACTED, redact, redactText } from "../src/logging/redact";
+import { isSecretKey, REDACT_KEYS, REDACTED, redact, redactText } from "../src/shared/redact";
 
 const REPO = join(__dirname, "..", "..", "..");
 
@@ -35,12 +35,7 @@ describe("log redaction", () => {
     };
     expect([...REDACT_KEYS]).toEqual(contract.keys);
     expect(REDACTED).toBe(contract.replacement);
-    const web = readFileSync(join(REPO, "apps", "web", "src", "logging", "redact.ts"), "utf8");
-    const webKeys = /REDACT_KEYS = \[([^\]]*)\]/
-      .exec(web)?.[1]
-      ?.match(/"([a-z]+)"/g)
-      ?.map((k) => k.slice(1, -1));
-    expect(webKeys).toEqual(contract.keys);
+    // The web app uses the API's list itself (apps/api/src/shared/redact.ts).
     const worker = readFileSync(join(REPO, "worker", "src", "mobsim_worker", "logsink.py"), "utf8");
     const workerKeys = /REDACT_KEYS = \(([^)]*)\)/
       .exec(worker)?.[1]

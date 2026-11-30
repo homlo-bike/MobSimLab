@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { values } from "./values";
+import type { CoverageResult } from "../shared/walk-types";
 import { NetworkError, NetworkService } from "./network.service";
 import {
   clockS,
@@ -57,20 +58,7 @@ interface Group {
   limit: number;
 }
 
-/** Raw result of the Rust coverage (crates/street-routing `walk::CoverageResult`). */
-export interface CoverageResult {
-  demand_kind: "points" | "street_length_m" | "street_cells";
-  total: number;
-  covered: number;
-  share: number;
-  buffer_share: number;
-  groups: { label: string; covered: number; share: number }[];
-  minutes_bands: { from_min: number; to_min: number | null; demand: number }[];
-  study_area: [number, number, number, number];
-  stops_off_network: string[];
-  demand_off_network: number;
-  uncovered: { lon: number; lat: number; weight: number; nearest: number | null }[];
-}
+export type { CoverageResult };
 
 /** Purpose: whether a line runs in a period, and its headway there (minutes). */
 export function headwayIn(l: Line, period: Period): number | null {
