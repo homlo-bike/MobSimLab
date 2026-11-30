@@ -5,7 +5,8 @@ import { handleElement } from "./editorDom";
 import { type DraggingRef, draftLevel, type LatestRef, type Selection } from "./editorState";
 import { showConnections } from "./mapLayers";
 import { joinAtFreeEnds, type TrackEnd } from "./trackEnds";
-import type { Anchor, ConnectionView, Network, RailEngine, RailView, Track } from "./types";
+import type { RailEditorEngine } from "./editorEngine";
+import type { Anchor, ConnectionView, Network, RailView, Track } from "./types";
 
 /**
  * Purpose: edit handles for the selected track (points, leads, free ends) and station (rotation),
@@ -27,7 +28,7 @@ export function useEditHandles({
   minLead,
 }: {
   map: MapLibreMap | null;
-  engine: MutableRefObject<RailEngine | null>;
+  engine: MutableRefObject<RailEditorEngine | null>;
   view: RailView | null;
   sel: Selection | null;
   latest: LatestRef;

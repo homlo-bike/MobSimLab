@@ -4,7 +4,8 @@ import { tNow } from "../../i18n/i18n";
 import { MIN_LOAD_ZOOM, tilesFor } from "../street-lines/tiles";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
-import type { RailEngine, SwitchChoice } from "./types";
+import type { RailEditorEngine } from "./editorEngine";
+import type { SwitchChoice } from "./types";
 
 /**
  * Purpose: feed the railway engine what it builds on besides the drawing: streets for level crossings,
@@ -28,7 +29,7 @@ export function useRailTiles({
 }: {
   map: MapLibreMap | null;
   ready: boolean;
-  engine: MutableRefObject<RailEngine | null>;
+  engine: MutableRefObject<RailEditorEngine | null>;
   fetchTile: TileFetcher;
   fetchRails: TileFetcher;
   existingRailways: boolean;
@@ -61,7 +62,7 @@ export function useRailTiles({
   useEffect(() => {
     const e = engine.current;
     // Nothing to set, and nothing set before to clear.
-    if (!ready || !e?.setValues || (!delaysJson && !rulesJson && !valuesSet.current)) return;
+    if (!ready || !e || (!delaysJson && !rulesJson && !valuesSet.current)) return;
     valuesSet.current = true;
     const d = delaysJson ? (JSON.parse(delaysJson) as DelayShares) : null;
     e.setValues({
@@ -77,7 +78,7 @@ export function useRailTiles({
   const switchSet = useRef(false);
   useEffect(() => {
     const e = engine.current;
-    if (!ready || !e?.setSwitchChoice || (!switchJson && !switchSet.current)) return;
+    if (!ready || !e || (!switchJson && !switchSet.current)) return;
     switchSet.current = true;
     e.setSwitchChoice(
       switchJson ? (JSON.parse(switchJson) as SwitchChoice) : { off: [], default_turnout: {} },
@@ -129,6 +130,20 @@ export function useRailTiles({
         fetchAll(fetchTile),
         existingRailways ? fetchAll(fetchRails) : Promise.resolve([]),
       ]);
+      if (stopped || engine.current !== e) {
+        busy = false;
+        want.forEach((k) => tiles.current.delete(k));
+        return;
+      }
+      // The engine reads each tile and says which it could not read.
+      const add = (rs: PromiseSettledResult<string>[], into: (xml: string) => Promise<void>) =>
+        Promise.allSettled(
+          rs.map((r) => (r.status === "rejected" ? Promise.reject(r.reason) : into(r.value))),
+        );
+      const [streetsIn, railsIn] = await Promise.all([
+        add(got, (xml) => e.addStreetTile(xml)),
+        add(rails, (xml) => e.addRailTile(xml)),
+      ]);
       busy = false;
       if (stopped || engine.current !== e) {
         want.forEach((k) => tiles.current.delete(k));
@@ -137,25 +152,15 @@ export function useRailTiles({
       let added = 0;
       let reason: string | null = null;
       let railReason: string | null = null;
-      got.forEach((r, i) => {
-        try {
-          if (r.status === "rejected") throw r.reason;
-          e.addStreetTile(r.value);
-          added++;
-        } catch (err) {
-          tiles.current.delete(want[i]!);
-          reason ??= err instanceof Error ? err.message : tNow("rail.streetsFailed");
-        }
+      streetsIn.forEach((r, i) => {
+        if (r.status === "fulfilled") return added++;
+        tiles.current.delete(want[i]!);
+        reason ??= r.reason instanceof Error ? r.reason.message : tNow("rail.streetsFailed");
       });
-      rails.forEach((r, i) => {
-        try {
-          if (r.status === "rejected") throw r.reason;
-          e.addRailTile(r.value);
-          added++;
-        } catch (err) {
-          tiles.current.delete(want[i]!);
-          railReason ??= err instanceof Error ? err.message : tNow("rail.railsFailed");
-        }
+      railsIn.forEach((r, i) => {
+        if (r.status === "fulfilled") return added++;
+        tiles.current.delete(want[i]!);
+        railReason ??= r.reason instanceof Error ? r.reason.message : tNow("rail.railsFailed");
       });
       if (added) setStreets((n) => n + 1);
       const notes = [
