@@ -13,60 +13,159 @@ use crate::issue::Severity;
 use crate::model::{Anchor, Level, Network, SwitchKind, TrackUse};
 use crate::params::{defaults, Element};
 use serde_json::{json, Map, Value};
+use std::collections::{BTreeMap, HashMap};
+use std::fmt::Write;
 
 /// Lateral position of a third rail from the track centre: outside the running rail, m.
 const THIRD_RAIL_OFFSET_M: f64 = 0.72;
 /// Overhead line mast distance from the track centre, m (drawing).
 const MAST_OFFSET_M: f64 = 2.8;
 
-struct Layers {
-    proj: crate::proj::LocalTm,
-    out: Map<String, Value>,
+/// Drawn coordinates kept between builds, found by the points they were worked out from: a line or
+/// outline that did not change since the last build is not simplified, projected and written
+/// again. Most of a rebuild after one edit of a national network went into drawing the tracks that
+/// had not changed (Syria test: 13 MB of map features per build).
+#[derive(Default)]
+pub struct ViewCache {
+    /// The projection the coordinates were worked out with; another one starts again.
+    proj: Option<crate::proj::LocalTm>,
+    /// GeoJSON coordinates text by the fingerprint of the points, and the build that last used it.
+    coords: HashMap<(u64, u64), (Box<str>, u32)>,
+    /// Number of the build under way.
+    build: u32,
 }
 
-impl Layers {
+impl ViewCache {
+    /// Purpose: start a build: coordinates no feature of the build before used are forgotten.
+    fn begin(&mut self, proj: crate::proj::LocalTm) {
+        if self.proj != Some(proj) {
+            self.coords.clear();
+            self.proj = Some(proj);
+        }
+        let last = self.build;
+        self.coords.retain(|_, v| v.1 == last);
+        self.build = last.wrapping_add(1);
+    }
+}
+
+/// Purpose: fingerprint of points and how they are drawn (128 bits, so that two different lines
+/// sharing one is not a practical concern).
+fn fingerprint(pts: &[P2], kind: u64) -> (u64, u64) {
+    let (mut a, mut b) = (
+        0x9e37_79b9_7f4a_7c15_u64 ^ kind,
+        0xc2b2_ae3d_27d4_eb4f_u64 ^ kind,
+    );
+    let mut add = |x: u64| {
+        a = (a.rotate_left(5) ^ x).wrapping_mul(0x517c_c1b7_2722_0a95);
+        let mut y = x ^ (x >> 33);
+        y = y.wrapping_mul(0xff51_afd7_ed55_8ccd);
+        y ^= y >> 29;
+        b = (b ^ y).wrapping_mul(0x9e37_79b9_7f4a_7c15).rotate_left(27);
+    };
+    add(pts.len() as u64);
+    for p in pts {
+        add(p.x.to_bits());
+        add(p.y.to_bits());
+    }
+    (a, b)
+}
+
+/// Purpose: write a number as JSON (null when it is not finite), as `serde_json` does.
+fn write_number(out: &mut String, v: f64) {
+    match serde_json::Number::from_f64(v) {
+        Some(n) => {
+            let _ = write!(out, "{n}");
+        }
+        None => out.push_str("null"),
+    }
+}
+
+struct Layers<'a> {
+    proj: crate::proj::LocalTm,
+    /// The features of each layer as JSON text, one per line (JSON text has no line breaks).
+    out: BTreeMap<String, String>,
+    cache: &'a mut ViewCache,
+}
+
+impl Layers<'_> {
     fn ll(&self, p: P2) -> Value {
         let [lon, lat] = self.proj.to_lonlat(p);
         json!([(lon * 1e8).round() / 1e8, (lat * 1e8).round() / 1e8])
     }
-    fn push(&mut self, layer: &str, geometry: Value, props: Value) {
-        let fc = self
-            .out
-            .entry(layer.to_string())
-            .or_insert_with(|| json!([]));
-        fc.as_array_mut()
-            .expect("array")
-            .push(json!({"type": "Feature", "geometry": geometry, "properties": props}));
+    /// Purpose: write a position as GeoJSON `[lon, lat]`, rounded as [`Layers::ll`] rounds it.
+    fn write_ll(&self, out: &mut String, p: P2) {
+        let [lon, lat] = self.proj.to_lonlat(p);
+        out.push('[');
+        write_number(out, (lon * 1e8).round() / 1e8);
+        out.push(',');
+        write_number(out, (lat * 1e8).round() / 1e8);
+        out.push(']');
+    }
+    /// Purpose: add a feature to a layer. `coordinates` is its GeoJSON coordinates as JSON text.
+    fn push(&mut self, layer: &str, kind: &str, coordinates: &str, props: &Value) {
+        let fc = match self.out.get_mut(layer) {
+            Some(fc) => fc,
+            None => self.out.entry(layer.to_string()).or_default(),
+        };
+        if !fc.is_empty() {
+            fc.push('\n');
+        }
+        // Keys in alphabetical order, as `serde_json` writes an object.
+        fc.push_str("{\"geometry\":{\"coordinates\":");
+        fc.push_str(coordinates);
+        fc.push_str(",\"type\":\"");
+        fc.push_str(kind);
+        fc.push_str("\"},\"properties\":");
+        fc.push_str(&props.to_string());
+        fc.push_str(",\"type\":\"Feature\"}");
+    }
+    /// Purpose: the coordinates text of a line or a polygon's ring, from the cache when these
+    /// points were drawn in the last build.
+    fn coordinates(&mut self, pts: &[P2], tol: f64, ring: bool) -> Box<str> {
+        let key = fingerprint(pts, u64::from(ring));
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let kept = simplify(pts, tol);
+        let mut c = String::with_capacity(kept.len() * 24 + 8);
+        c.push_str(if ring { "[[" } else { "[" });
+        for (i, p) in kept.iter().enumerate() {
+            if i > 0 {
+                c.push(',');
+            }
+            self.write_ll(&mut c, *p);
+        }
+        if ring {
+            // A ring ends where it starts.
+            c.push(',');
+            self.write_ll(&mut c, kept[0]);
+            c.push(']');
+        }
+        c.push(']');
+        let c: Box<str> = c.into();
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
     }
     fn line(&mut self, layer: &str, pts: &[P2], props: Value) {
         if pts.len() < 2 {
             return;
         }
-        let c: Vec<Value> = simplify(pts, 0.002).iter().map(|p| self.ll(*p)).collect();
-        self.push(
-            layer,
-            json!({"type": "LineString", "coordinates": c}),
-            props,
-        );
+        let c = self.coordinates(pts, 0.002, false);
+        self.push(layer, "LineString", &c, &props);
     }
     fn polygon(&mut self, layer: &str, ring: &[P2], props: Value) {
         if ring.len() < 3 {
             return;
         }
-        let mut c: Vec<Value> = simplify(ring, 0.005).iter().map(|p| self.ll(*p)).collect();
-        c.push(c[0].clone());
-        self.push(layer, json!({"type": "Polygon", "coordinates": [c]}), props);
+        let c = self.coordinates(ring, 0.005, true);
+        self.push(layer, "Polygon", &c, &props);
     }
     fn point(&mut self, layer: &str, p: P2, props: Value) {
-        let c = self.ll(p);
-        self.push(layer, json!({"type": "Point", "coordinates": c}), props);
-    }
-    fn finish(self) -> Value {
-        let mut m = Map::new();
-        for (k, v) in self.out {
-            m.insert(k, json!({"type": "FeatureCollection", "features": v}));
-        }
-        Value::Object(m)
+        let mut c = String::with_capacity(32);
+        self.write_ll(&mut c, p);
+        self.push(layer, "Point", &c, &props);
     }
 }
 
@@ -85,12 +184,66 @@ fn level_name(l: Option<Level>) -> Value {
     l.map_or(json!("ramp"), |l| json!(l))
 }
 
+/// A view in parts: the map layers apart from the rest, so that an editor can compare each layer
+/// with the one before and redraw only the features that changed.
+pub struct ViewParts {
+    /// The view's JSON text up to the value of its `layers` member.
+    pub head: String,
+    /// The view's JSON text after the value of its `layers` member.
+    pub tail: String,
+    /// The layers by name, in alphabetical order: each one's GeoJSON features as JSON text, one
+    /// feature per line.
+    pub layers: Vec<(String, String)>,
+}
+
+impl ViewParts {
+    /// Purpose: the whole view as JSON text (see [`view`]).
+    pub fn json(&self) -> String {
+        let n: usize = self.layers.iter().map(|l| l.1.len() + l.0.len() + 48).sum();
+        let mut out = String::with_capacity(self.head.len() + self.tail.len() + n + 2);
+        out.push_str(&self.head);
+        out.push('{');
+        for (i, (k, v)) in self.layers.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            out.push_str(&Value::String(k.clone()).to_string());
+            out.push_str(":{\"features\":[");
+            // One feature per line becomes the members of a JSON array.
+            for (j, f) in v.split('\n').enumerate() {
+                if j > 0 {
+                    out.push(',');
+                }
+                out.push_str(f);
+            }
+            out.push_str("],\"type\":\"FeatureCollection\"}");
+        }
+        out.push('}');
+        out.push_str(&self.tail);
+        out
+    }
+}
+
 /// Purpose: everything the editor needs after a rebuild, as one JSON value.
 pub fn view(dz: &Design) -> Value {
+    serde_json::from_str(&view_json(dz, &mut ViewCache::default())).unwrap_or(Value::Null)
+}
+
+/// Purpose: [`view`] as JSON text, written without building the whole value first.
+/// Inputs: the design, and the coordinates kept from the build before (an empty one works too).
+/// Side effects: `cache` afterwards holds the coordinates this view drew.
+pub fn view_json(dz: &Design, cache: &mut ViewCache) -> String {
+    view_parts(dz, cache).json()
+}
+
+/// Purpose: [`view_json`] with the map layers apart from the rest (see [`ViewParts`]).
+pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
     let net = &dz.network;
+    cache.begin(dz.proj);
     let mut ly = Layers {
         proj: dz.proj,
-        out: Map::new(),
+        out: BTreeMap::new(),
+        cache,
     };
     for k in [
         "structures",
@@ -108,7 +261,7 @@ pub fn view(dz: &Design) -> Value {
         "corridors",
         "connections",
     ] {
-        ly.out.insert(k.into(), json!([]));
+        ly.out.insert(k.into(), String::new());
     }
     let mut pieces: Vec<(Vec<Sample>, Value)> = Vec::new();
 
@@ -992,8 +1145,7 @@ pub fn view(dz: &Design) -> Value {
         })
         .collect();
 
-    json!({
-        "layers": ly.finish(),
+    let rest = json!({
         "connections": conn_out,
         "handles": handles,
         "stations": stations,
@@ -1016,7 +1168,39 @@ pub fn view(dz: &Design) -> Value {
         "signals_removed": net.signals_removed.len(),
         "counts": counts,
         "bbox": bbox,
-    })
+    });
+    // The layers are text already: their place is between the other members, in alphabetical
+    // order as `serde_json` writes an object.
+    let (mut head, mut tail) = (String::from("{"), String::new());
+    if let Value::Object(m) = &rest {
+        for (k, v) in m {
+            let out = if k.as_str() < "layers" {
+                &mut head
+            } else {
+                &mut tail
+            };
+            if k.as_str() < "layers" {
+                if out.len() > 1 {
+                    out.push(',');
+                }
+            } else {
+                out.push(',');
+            }
+            out.push_str(&Value::String(k.clone()).to_string());
+            out.push(':');
+            out.push_str(&v.to_string());
+        }
+    }
+    if head.len() > 1 {
+        head.push(',');
+    }
+    head.push_str("\"layers\":");
+    tail.push('}');
+    ViewParts {
+        head,
+        tail,
+        layers: ly.out.into_iter().collect(),
+    }
 }
 
 /// Purpose: a mode's catalogue turnouts the project uses, for the panel.
@@ -1102,4 +1286,56 @@ fn level_profile(g: &crate::alignment::TrackGeo, p: &crate::params::ModeParams) 
         out.push([r2(z.s1), r2(h1)]);
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::design::build;
+    use crate::params::RailMode;
+    use crate::sample::sample;
+
+    #[test]
+    fn a_view_drawn_from_kept_coordinates_is_the_same_text() {
+        for m in RailMode::ALL {
+            let mut net = sample(m, 7.0, 50.9);
+            let mut kept = ViewCache::default();
+            let first = view_json(&build(&net, None), &mut kept);
+            // The same drawing again: every line comes from the cache.
+            assert_eq!(view_json(&build(&net, None), &mut kept), first);
+            // One station moved: what changed is drawn anew, the rest comes from the cache.
+            net.stations[0].x += 3.0;
+            let moved = build(&net, None);
+            let again = view_json(&moved, &mut kept);
+            assert_ne!(again, first);
+            assert_eq!(again, view_json(&moved, &mut ViewCache::default()));
+            // Another origin projects every point elsewhere.
+            net.origin[0] += 0.01;
+            let shifted = build(&net, None);
+            assert_eq!(
+                view_json(&shifted, &mut kept),
+                view_json(&shifted, &mut ViewCache::default())
+            );
+        }
+    }
+
+    #[test]
+    fn the_parts_of_a_view_join_to_the_whole_view() {
+        let dz = build(&sample(RailMode::Tram, 7.0, 50.9), None);
+        let parts = view_parts(&dz, &mut ViewCache::default());
+        let whole: Value = serde_json::from_str(&parts.json()).expect("JSON");
+        assert_eq!(whole, view(&dz));
+        let names: Vec<&str> = parts.layers.iter().map(|l| l.0.as_str()).collect();
+        assert!(names.is_sorted() && names.contains(&"tracks") && names.contains(&"edges"));
+        for (name, features) in &parts.layers {
+            let listed = whole["layers"][name]["features"]
+                .as_array()
+                .expect("features");
+            let lines: Vec<&str> = features.split('\n').filter(|f| !f.is_empty()).collect();
+            assert_eq!(lines.len(), listed.len(), "{name}");
+            for (line, f) in lines.iter().zip(listed) {
+                assert_eq!(&serde_json::from_str::<Value>(line).expect("a feature"), f);
+            }
+        }
+    }
 }
