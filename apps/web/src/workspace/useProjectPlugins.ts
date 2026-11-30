@@ -4,6 +4,7 @@ import { clearPluginCode } from "../plugins/code/runtime";
 import {
   localizePlugins,
   PLUGINS,
+  PLUGINS_CHANGED,
   pluginTabs,
   type ProjectPlugin,
   pluginsOfProject,
@@ -39,12 +40,21 @@ export function useProjectPlugins(
   useEffect(() => {
     setPlugins(null);
     let live = true;
-    api.plugins(projectId).then(
-      (list) => live && setPlugins(list),
-      () => live && setPlugins([]),
-    );
+    // Asked again when an Admin changes the plugins of this MobSimLab, so the tools and tabs follow at once.
+    let asked = 0;
+    const load = (first: boolean) => {
+      const n = ++asked;
+      api.plugins(projectId).then(
+        (list) => live && n === asked && setPlugins(list),
+        () => live && n === asked && first && setPlugins([]),
+      );
+    };
+    load(true);
+    const again = () => load(false);
+    window.addEventListener(PLUGINS_CHANGED, again);
     return () => {
       live = false;
+      window.removeEventListener(PLUGINS_CHANGED, again);
     };
   }, [api, projectId]);
   // The project's plugins, with their texts in the language shown.

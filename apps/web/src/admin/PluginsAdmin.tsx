@@ -2,7 +2,7 @@ import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from
 import { formatDateTime, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { refreshServerBasemaps } from "../map/basemaps";
-import type { ProjectPlugin } from "../plugins/registry";
+import { notifyPluginsChanged, type ProjectPlugin } from "../plugins/registry";
 import { localizeSummary } from "../plugins/texts";
 import { get, send } from "../session/api";
 import { Dialog } from "../shell/Dialog";
@@ -190,6 +190,11 @@ export function PluginsAdmin({
   useEffect(() => {
     void load();
   }, [load]);
+  // After a change, the open project's Create tab, tabs and tools follow at once, without a reload.
+  const changed = useCallback(async () => {
+    await load();
+    notifyPluginsChanged();
+  }, [load]);
   if (!data) return null;
 
   const off = new Set(data.off ?? []);
@@ -218,6 +223,7 @@ export function PluginsAdmin({
           { enabled: on },
         );
         setData((d) => (d ? { ...d, off: r.off } : d));
+        notifyPluginsChanged();
         // Open maps stop or start offering its basemaps and layers at once.
         void refreshServerBasemaps();
       } finally {
@@ -309,9 +315,11 @@ export function PluginsAdmin({
         <MapLayersConfig csrfToken={csrfToken} meta={meta(shown.versions[0]!)} onClose={close} />
       )}
       {shown && shown.id !== ESRI && shown.id !== OGC && (
-        <PluginConfig item={shown} csrfToken={csrfToken} meta={meta} onChanged={load} onClose={close} />
+        <PluginConfig item={shown} csrfToken={csrfToken} meta={meta} onChanged={changed} onClose={close} />
       )}
-      {open?.kind === "install" && <InstallWindow csrfToken={csrfToken} onInstalled={load} onClose={close} />}
+      {open?.kind === "install" && (
+        <InstallWindow csrfToken={csrfToken} onInstalled={changed} onClose={close} />
+      )}
       {open?.kind === "publishers" && (
         <PublishersWindow
           data={data}

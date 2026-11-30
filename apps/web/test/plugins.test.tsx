@@ -1,10 +1,11 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AdminPanel } from "../src/admin/AdminPanel";
 import {
   activePlugins,
   findMode,
   PLUGINS,
+  PLUGINS_CHANGED,
   type Plugin,
   type ProjectPlugin,
   pluginsOfProject,
@@ -13,6 +14,8 @@ import {
 } from "../src/plugins/registry";
 import { ProjectPlugins } from "../src/workspace/ProjectPlugins";
 import { energyInTables } from "../src/features/energy/params";
+import type { ProjectsApi } from "../src/projects/api";
+import { useProjectPlugins } from "../src/workspace/useProjectPlugins";
 
 const contributes = {
   modes: ["Water taxi"],
@@ -234,8 +237,13 @@ describe("Plugin list of Administration", () => {
     expect(items[0]).toMatch(/^Esri World Imagery.*Needs an API key/);
     expect(items[1]).toMatch(/^Panoramax street photos/);
 
+    const told = vi.fn();
+    window.addEventListener(PLUGINS_CHANGED, told);
     fireEvent.click(sw);
     await waitFor(() => expect(sw.getAttribute("aria-checked")).toBe("false"));
+    // An open project hears of it and reloads its plugins.
+    expect(told).toHaveBeenCalledTimes(1);
+    window.removeEventListener(PLUGINS_CHANGED, told);
     const put = calls.find((c) => c.url.endsWith("/enabled"))!;
     expect(put.url).toBe("/api/admin/plugins/org.mobsimlab.panoramax/enabled");
     expect(JSON.parse(String(put.init?.body))).toEqual({ enabled: false });
@@ -258,5 +266,42 @@ describe("a plugin that is off", () => {
     setActivePlugins(PLUGINS.filter((p) => p.id !== "org.mobsimlab.energy"));
     expect(energyInTables()).toBe(false);
     setActivePlugins(PLUGINS);
+  });
+});
+
+describe("turning a plugin off", () => {
+  it("takes its tool out of Create at once, from Project preferences or from Administration", async () => {
+    const ferry = PLUGINS.find((p) => p.id === "org.mobsimlab.ferry")!;
+    const cable = PLUGINS.find((p) => p.id === "org.mobsimlab.aerial-lift")!;
+    const list = (offIds: string[]): ProjectPlugin[] =>
+      [ferry, cable].map((p) =>
+        row({
+          id: p.id,
+          name: p.name,
+          bundled: true,
+          enabled: !offIds.includes(p.id),
+          ...(offIds.includes(p.id) ? { instanceOff: false } : {}),
+        }),
+      );
+    let server: string[] = [];
+    const api = {
+      plugins: vi.fn(async () => list(server)),
+      setPlugin: vi.fn(async (_id: string, pluginId: string, enabled: boolean) => {
+        server = enabled ? server.filter((x) => x !== pluginId) : [...server, pluginId];
+        return list(server);
+      }),
+    } as unknown as ProjectsApi;
+    const { result } = renderHook(() => useProjectPlugins(api, "p1", "en", "create", () => {}));
+    await waitFor(() => expect(result.current.plugins).not.toBeNull());
+    const tools = () => result.current.PLUGIN_TOOLS.map((x) => x.id);
+    expect(tools()).toEqual(expect.arrayContaining(["ferry", "cable-car"]));
+    // Project preferences.
+    await act(() => result.current.setPlugin(ferry.id, false));
+    expect(tools()).not.toContain("ferry");
+    expect(tools()).toContain("cable-car");
+    // Administration turns the cable car off for the whole MobSimLab.
+    server = [...server, cable.id];
+    await act(async () => window.dispatchEvent(new Event(PLUGINS_CHANGED)));
+    await waitFor(() => expect(tools()).not.toContain("cable-car"));
   });
 });
