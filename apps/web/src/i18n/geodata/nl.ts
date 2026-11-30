@@ -63,5 +63,8 @@ export const geodataNl = {
   "data.liveNotice":
     "{tiles} kaarttegels en {heights} hoogtes kwamen live van buiten de geïmporteerde projectgegevens. Ze blijven nu bij het project; breid de import uit zodat die de hele tekening dekt.",
   "data.extendImport": "Import uitbreiden in Kaartgegevens",
+  "data.liveNoImport":
+    "Voor dit project zijn nog geen kaartgegevens geïmporteerd: {tiles} kaarttegels en {heights} hoogten zijn live gelezen en worden nu bij het project bewaard. Importeer de kaartgegevens, zodat de gereedschappen niet van de live diensten afhangen.",
+  "data.startImport": "Kaartgegevens importeren",
   "data.hideLive": "Verbergen",
 } satisfies GeodataMessages;

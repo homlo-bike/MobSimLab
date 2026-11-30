@@ -133,6 +133,9 @@ function RuleField({
   const [text, setText] = useState<string | null>(null);
   if (!lib) return null;
   const [low, central, high] = lib;
+  const used = value ?? inherited ?? central;
+  // Flagged, not refused: a project may have its own standard, but 1 km/h for 120 is a slip to catch.
+  const outside = low !== high && (used < low - 1e-9 || used > high + 1e-9);
   const commit = (raw: string) => {
     const n = Number(raw.replace(",", "."));
     if (raw.trim() === "" || !Number.isFinite(n) || n <= 0) return;
@@ -152,7 +155,8 @@ function RuleField({
             min={0}
             step="any"
             disabled={!editable}
-            value={text ?? num(value ?? inherited ?? central)}
+            aria-invalid={outside || undefined}
+            value={text ?? num(used)}
             onChange={(e) => {
               setText(e.target.value);
               commit(e.target.value);
@@ -163,7 +167,7 @@ function RuleField({
         </div>
         <span className="w-12 text-sm text-slate-600">{rule.unit}</span>
       </div>
-      <div className="flex w-full flex-wrap items-center gap-2 text-sm text-slate-500">
+      <div className="flex min-h-10 w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
         <span>
           {low !== high
             ? t("prefs.rulesLibraryRange", {
@@ -187,8 +191,13 @@ function RuleField({
             {t("prefs.delayReset")}
           </button>
         )}
+        {reason}
+        {outside && (
+          <span role="status" className="w-full font-semibold text-amber-800">
+            {t("prefs.outsideRange")}
+          </span>
+        )}
       </div>
-      {reason}
     </div>
   );
 }

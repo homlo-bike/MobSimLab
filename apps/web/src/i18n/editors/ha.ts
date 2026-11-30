@@ -43,6 +43,15 @@ export const editorsHa = {
   "rail.islandPlatforms": "Dandamalin tsibiri",
   "rail.drawingTrack": "Ana zana dogo",
   "rail.newTrack": "Sabon dogo",
+  "rail.import.button": "Shigo da siffar layin dogo…",
+  "rail.import.hint":
+    "GeoJSON, KML ko KMZ. Kowane layi na fayil ɗin zai zama layin dogo da saitunan da ke sama. Ba a ƙirƙirar tashoshi ko mahaɗa.",
+  "rail.import.done":
+    "An shigo. Layukan dogo: {tracks}. Wuraren kusurwa: {points} daga cikin {read} na fayil ɗin.",
+  "rail.import.unreadable": "Ba a iya karanta fayil ɗin a matsayin GeoJSON, KML ko KMZ ba.",
+  "rail.import.noLines": "Fayil ɗin ba shi da layi.",
+  "rail.import.tooLarge":
+    "Fayil ɗin ya yi girma sosai: a mafi yawa MB 50, layi 2,000 da wuraren kusurwa 20,000.",
   "rail.tracks": "Dogo",
   "rail.single": "Ɗaya",
   "rail.double": "Biyu",
@@ -1379,6 +1388,9 @@ export const editorsHa = {
   "admin.group": "Ƙungiya",
   "admin.add": "Ƙara",
   "admin.chainOk": "An tabbatar da sarkar bincike: babu rikodin da aka canza ko aka cire.",
+  "admin.logLevel": "Matakin rajistar sabar",
+  "admin.logLevelHint":
+    "Yana aiki nan take har sai an sake kunna sabar; bayan haka sabar za ta sake farawa da {start}. A matakin DEBUG, ana rubuta kowace buƙata tare da tsawon lokacinta.",
   "admin.chainBroken": "Sarkar bincike ta karye a rikodi {n}. Wataƙila an yi wa rikodi wasa.",
   "admin.older": "Loda tsofaffi",
   "capacity.period.am": "Cunkoson safe",

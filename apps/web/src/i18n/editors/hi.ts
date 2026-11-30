@@ -43,6 +43,13 @@ export const editorsHi = {
   "rail.islandPlatforms": "द्वीप प्लेटफ़ॉर्म",
   "rail.drawingTrack": "पटरी बनाई जा रही है",
   "rail.newTrack": "नई पटरी",
+  "rail.import.button": "ट्रैक ज्यामिति आयात करें…",
+  "rail.import.hint":
+    "GeoJSON, KML या KMZ। फ़ाइल की हर रेखा ऊपर की सेटिंग के साथ एक ट्रैक बनती है। स्टेशन और काँटे नहीं बनाए जाते।",
+  "rail.import.done": "आयात हुआ। ट्रैक: {tracks}। कोने के बिंदु: फ़ाइल के {read} में से {points}।",
+  "rail.import.unreadable": "फ़ाइल को GeoJSON, KML या KMZ के रूप में पढ़ा नहीं जा सका।",
+  "rail.import.noLines": "फ़ाइल में कोई रेखा नहीं है।",
+  "rail.import.tooLarge": "फ़ाइल बहुत बड़ी है: अधिकतम 50 MB, 2000 रेखाएँ और 20000 कोने के बिंदु।",
   "rail.tracks": "पटरियाँ",
   "rail.single": "एकल",
   "rail.double": "दोहरी",
@@ -1373,6 +1380,9 @@ export const editorsHi = {
   "admin.group": "समूह",
   "admin.add": "जोड़ें",
   "admin.chainOk": "ऑडिट श्रृंखला सत्यापित: कोई प्रविष्टि बदली या हटाई नहीं गई।",
+  "admin.logLevel": "सर्वर का लॉग स्तर",
+  "admin.logLevelHint":
+    "तुरंत लागू होता है और सर्वर के दोबारा शुरू होने तक रहता है; उसके बाद सर्वर फिर {start} से शुरू होता है। DEBUG पर हर अनुरोध उसकी अवधि के साथ दर्ज होता है।",
   "admin.chainBroken": "ऑडिट श्रृंखला प्रविष्टि {n} पर टूटी है। प्रविष्टियों से छेड़छाड़ हुई हो सकती है।",
   "admin.older": "पुराने लोड करें",
   "capacity.period.am": "सुबह का पीक",

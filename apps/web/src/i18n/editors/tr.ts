@@ -43,6 +43,13 @@ export const editorsTr = {
   "rail.islandPlatforms": "Ada peron",
   "rail.drawingTrack": "Ray çiziliyor",
   "rail.newTrack": "Yeni ray",
+  "rail.import.button": "Hat geometrisini içe aktar…",
+  "rail.import.hint":
+    "GeoJSON, KML veya KMZ. Dosyadaki her çizgi, yukarıdaki ayarlarla bir hat olur. İstasyon ve makas oluşturulmaz.",
+  "rail.import.done": "İçe aktarıldı. Hatlar: {tracks}. Köşe noktaları: dosyadaki {read} noktadan {points}.",
+  "rail.import.unreadable": "Dosya GeoJSON, KML veya KMZ olarak okunamadı.",
+  "rail.import.noLines": "Dosyada çizgi yok.",
+  "rail.import.tooLarge": "Dosya çok büyük: en fazla 50 MB, 2.000 çizgi ve 20.000 köşe noktası.",
   "rail.tracks": "Hat sayısı",
   "rail.single": "Tek",
   "rail.double": "Çift",
@@ -1359,6 +1366,9 @@ export const editorsTr = {
   "admin.group": "Grup",
   "admin.add": "Ekle",
   "admin.chainOk": "Denetim zinciri doğrulandı: hiçbir kayıt değiştirilmedi veya silinmedi.",
+  "admin.logLevel": "Sunucu günlük düzeyi",
+  "admin.logLevelHint":
+    "Hemen ve sunucu yeniden başlayana kadar geçerlidir; sonra yine {start} ile başlar. DEBUG düzeyinde her istek süresiyle birlikte günlüğe yazılır.",
   "admin.chainBroken": "Denetim zinciri {n}. kayıtta kopuk: bir kayıt kurcalanmış olabilir.",
   "admin.older": "Daha fazla yükle",
   "capacity.period.am": "Sabah zirvesi",

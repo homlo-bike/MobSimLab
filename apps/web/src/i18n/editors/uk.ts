@@ -46,6 +46,13 @@ export const editorsUk = {
   "rail.islandPlatforms": "Острівна платформа",
   "rail.drawingTrack": "Малювання колії",
   "rail.newTrack": "Нова колія",
+  "rail.import.button": "Імпортувати геометрію колій…",
+  "rail.import.hint":
+    "GeoJSON, KML або KMZ. Кожна лінія файлу стає колією з налаштуваннями вище. Станції та стрілки не створюються.",
+  "rail.import.done": "Імпортовано. Колії: {tracks}. Вершини: {points} із {read} у файлі.",
+  "rail.import.unreadable": "Файл не вдалося прочитати як GeoJSON, KML або KMZ.",
+  "rail.import.noLines": "У файлі немає ліній.",
+  "rail.import.tooLarge": "Файл завеликий: щонайбільше 50 МБ, 2000 ліній і 20 000 вершин.",
   "rail.tracks": "Колії",
   "rail.single": "Одна",
   "rail.double": "Дві",
@@ -1446,6 +1453,9 @@ export const editorsUk = {
   "admin.group": "Група",
   "admin.add": "Додати",
   "admin.chainOk": "Ланцюжок аудиту перевірено: жоден запис не змінено й не видалено.",
+  "admin.logLevel": "Рівень журналу сервера",
+  "admin.logLevelHint":
+    "Діє одразу й до перезапуску сервера; після нього сервер знову запускається з рівнем {start}. На рівні DEBUG кожен запит записується з його тривалістю.",
   "admin.chainBroken": "Ланцюжок аудиту розірвано на записі {n}: запис міг бути підроблений.",
   "admin.older": "Завантажити ще",
   "capacity.period.am": "Ранковий пік",

@@ -7,6 +7,8 @@
  * - A new stop or station with nothing nearby gets a name from the map around it, in this order
  *   (lower wins, then distance): 1 existing transport station · 2 landmark · 3 district ·
  *   4 facility · 5 street intersection · 6 major street · 7 street · 8 local place name.
+ * - A railway station is named after the place it serves first (#326): an existing station, then the nearest
+ *   district, village, town or city within 3 km, and only then landmarks, facilities and streets within 500 m.
  * - Names are unique otherwise: a name already used farther away gets its district or street as a
  *   qualifier, "Market (Old Town)", or else a number, "Market 2".
  */
@@ -31,6 +33,24 @@ export const CATEGORY_PRIORITY: Record<FeatureCategory | "intersection", number>
   street: 7,
   place: 8,
 };
+
+/**
+ * The order for a railway station: the place it serves comes before anything in the street. Districts and
+ * settlements rank the same, so the nearest of them wins.
+ */
+export const STATION_PRIORITY: Record<FeatureCategory | "intersection", number> = {
+  transit_station: 1,
+  district: 2,
+  place: 2,
+  landmark: 4,
+  facility: 5,
+  intersection: 6,
+  major_street: 7,
+  street: 8,
+};
+
+/** A district or settlement this close gives a railway station its name; in open country the village a station serves is seldom nearer than a kilometre or two. */
+export const STATION_PLACE_RADIUS_M = 3000;
 
 /** A named stop or station anywhere in the project. */
 export interface NamedPlace {
@@ -125,13 +145,21 @@ export function localName(f: NameFeature, language?: string): string | null {
   return n.trim() || null;
 }
 
-/** Purpose: name suggestions for `at` from map features, best first, without duplicates. */
+/**
+ * Purpose: name suggestions for `at` from map features, best first, without duplicates.
+ * Inputs: the point, the features, and options: `kind` "station" ranks by STATION_PRIORITY and takes districts
+ * and settlements up to STATION_PLACE_RADIUS_M away; everything else within `maxDistanceM` (500 m).
+ */
 export function suggestNames(
   at: LonLat,
   features: readonly NameFeature[],
-  options: { language?: string; maxDistanceM?: number } = {},
+  options: { language?: string; maxDistanceM?: number; kind?: "stop" | "station" } = {},
 ): NameSuggestion[] {
   const max = options.maxDistanceM ?? SUGGESTION_RADIUS_M;
+  const station = options.kind === "station";
+  const priority = station ? STATION_PRIORITY : CATEGORY_PRIORITY;
+  const maxFor = (c: FeatureCategory) =>
+    station && (c === "district" || c === "place") ? Math.max(max, STATION_PLACE_RADIUS_M) : max;
   const named = features
     .map((f) => ({ f, name: localName(f, options.language), d: distanceM(f.lonlat, at) }))
     .filter((x): x is { f: NameFeature; name: string; d: number } => !!x.name && Number.isFinite(x.d))
@@ -140,13 +168,13 @@ export function suggestNames(
   const streets = named.filter((x) => x.f.category === "street" || x.f.category === "major_street");
   const candidates: NameSuggestion[] = [];
   for (const { f, name, d } of named) {
-    if (d > max) continue;
+    if (d > maxFor(f.category)) continue;
     const q = f.category === "district" ? streets[0] : (district ?? streets.find((s) => s.name !== name));
     candidates.push({
       name,
       source: tNow("naming.source", { category: tNow(`naming.cat.${f.category}`), name }),
       distanceM: Math.round(d),
-      priority: CATEGORY_PRIORITY[f.category],
+      priority: priority[f.category],
       ...(q && q.name !== name ? { qualifier: q.name } : {}),
     });
   }
@@ -157,7 +185,7 @@ export function suggestNames(
       name: `${a.name} / ${b.name}`,
       source: tNow("naming.intersection", { a: a.name, b: b.name }),
       distanceM: Math.round(Math.max(a.d, b.d)),
-      priority: CATEGORY_PRIORITY.intersection,
+      priority: priority.intersection,
       ...(district ? { qualifier: district.name } : {}),
     });
   candidates.sort((x, y) => x.priority - y.priority || x.distanceM - y.distanceM);
@@ -203,13 +231,15 @@ export function nameForNewPlace(
     fallback: string;
     radiusM?: number;
     language?: string;
+    /** "station": a railway station, named after the place it serves first. */
+    kind?: "stop" | "station";
   },
 ): NameChoice {
   const radius = options.radiusM ?? STATION_GROUPING_M;
   const near = placesNear(at, options.places, radius)[0];
   if (near) return { name: near.name, reason: "joined", joined: near };
   const none = new Set<string>();
-  const suggestions = suggestNames(at, options.features, { language: options.language });
+  const suggestions = suggestNames(at, options.features, { language: options.language, kind: options.kind });
   const free = suggestions.find((s) => uniqueName(s.name, options.places, none) === s.name);
   const best = free ?? suggestions[0];
   if (best)

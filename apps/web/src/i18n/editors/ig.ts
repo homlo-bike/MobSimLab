@@ -42,6 +42,13 @@ export const editorsIg = {
   "rail.islandPlatforms": "Ikpo okwu agwaetiti",
   "rail.drawingTrack": "Na-ese ụzọ ígwè",
   "rail.newTrack": "Ụzọ ígwè ọhụrụ",
+  "rail.import.button": "Bubata ọdịdị okporo ụgbọ oloko…",
+  "rail.import.hint":
+    "GeoJSON, KML ma ọ bụ KMZ. Ahịrị ọ bụla nke faịlụ ahụ na-aghọ okporo ụgbọ oloko nwere ntọala dị n'elu. A naghị emepụta ọdụ na ebe nkewa.",
+  "rail.import.done": "E bubatara. Okporo: {tracks}. Isi akụkụ: {points} n'ime {read} dị na faịlụ.",
+  "rail.import.unreadable": "E nweghị ike ịgụ faịlụ ahụ dị ka GeoJSON, KML ma ọ bụ KMZ.",
+  "rail.import.noLines": "Faịlụ ahụ enweghị ahịrị.",
+  "rail.import.tooLarge": "Faịlụ ahụ buru oke ibu: kacha 50 MB, ahịrị 2,000 na isi akụkụ 20,000.",
   "rail.tracks": "Ụzọ ígwè",
   "rail.single": "Otu",
   "rail.double": "Abụọ",
@@ -1341,6 +1348,9 @@ export const editorsIg = {
   "admin.group": "Otu",
   "admin.add": "Tinye",
   "admin.chainOk": "Akwadola agbụ nyocha: ọ dịghị ndekọ agbanwere ma ọ bụ wepụ.",
+  "admin.logLevel": "Ọkwa ndekọ nke sava",
+  "admin.logLevelHint":
+    "Ọ na-amalite ozugbo ma na-adịgide ruo mgbe a ga-amalitegharị sava; mgbe ahụ sava ga-eji {start} malite ọzọ. Na DEBUG, a na-edekọ arịrịọ ọ bụla na oge o were.",
   "admin.chainBroken": "Agbụ nyocha gbajiri na ndekọ {n}. Ọ nwere ike ịbụ na e metụrụ ndekọ aka.",
   "admin.older": "Bugo ndị ochie",
   "capacity.period.am": "Oge njupụta ụtụtụ",

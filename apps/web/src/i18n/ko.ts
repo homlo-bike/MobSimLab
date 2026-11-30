@@ -308,6 +308,7 @@ export const ko: Messages = {
   "prefs.delayDefault": "가정값 라이브러리: {value} %",
   "prefs.delayReset": "라이브러리 값 사용",
   "prefs.reason": "이 값의 이유(선택 사항)",
+  "prefs.outsideRange": "가정 라이브러리의 범위를 벗어났습니다. 값을 확인하세요.",
   "prefs.stationsTitle": "역",
   "prefs.stationsIntro":
     "이 거리 안의 같은 이름 정류장은 노선도, 경로 탐색, 편익 및 승객 표에서 하나의 역으로 계산됩니다.",

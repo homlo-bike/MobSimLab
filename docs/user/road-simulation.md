@@ -31,17 +31,17 @@ Vehicles never jump ahead: a vehicle stuck in a jam stays stuck (no SUMO telepor
 
 Each line shows, for the period:
 
-| Measure | Meaning |
-|---|---|
-| Trips in the period | Trips run round the whole circuit / trips planned. |
-| Circuit, planned → simulated | Planned time round the circuit (legs, dwells and layovers) and the average simulated time. |
-| Average speed | Circuit length over the simulated circuit time. |
-| Departures on time | Share of departures from stops at most 2 minutes after the plan. |
-| Delay, average / 95 % | Departure delay at stops. |
-| Bunched | Share of following departures from the same stop less than half the planned gap apart. |
-| Lost in traffic, per trip | Time standing (under 0.5 m/s) away from stops and red lights. |
-| Lost at traffic lights, per trip | Time standing at a light that is not green. |
-| Energy | Battery and trolleybus lines: kWh per km and in all, the lowest battery charge, and vehicles that ran out. |
+| Measure                          | Meaning                                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Trips in the period              | Trips run round the whole circuit / trips planned.                                                         |
+| Circuit, planned → simulated     | Planned time round the circuit (legs, dwells and layovers) and the average simulated time.                 |
+| Average speed                    | Circuit length over the simulated circuit time.                                                            |
+| Departures on time               | Share of departures from stops at most 2 minutes after the plan.                                           |
+| Delay, average / 95 %            | Departure delay at stops.                                                                                  |
+| Bunched                          | Share of following departures from the same stop less than half the planned gap apart.                     |
+| Lost in traffic, per trip        | Time standing (under 0.5 m/s) away from stops and red lights.                                              |
+| Lost at traffic lights, per trip | Time standing at a light that is not green.                                                                |
+| Energy                           | Battery and trolleybus lines: kWh per km and in all, the lowest battery charge, and vehicles that ran out. |
 
 **Events** lists gridlocks, vehicles that ran out of charge and vehicles not back in the depot by the end, with the time.
 
@@ -51,13 +51,13 @@ A finished run shows **Replay**. **Play** moves the line vehicles on the map at 
 
 Each vehicle is coloured by what it is doing, with a legend under the slider:
 
-| Colour (default) | Vehicle |
-|---|---|
-| Green | In service and on time: at most 1 minute late, or early. |
-| Yellow | In service and late: up to 3 minutes late. |
-| Red | In service and later than that. |
-| Dark grey | Out of service on the street: pulling out of the depot to its first stop, or back from its last stop to the depot. |
-| Light grey | Parked in the depot. |
+| Colour (default) | Vehicle                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Green            | In service and on time: at most 1 minute late, or early.                                                           |
+| Yellow           | In service and late: up to 3 minutes late.                                                                         |
+| Red              | In service and later than that.                                                                                    |
+| Dark grey        | Out of service on the street: pulling out of the depot to its first stop, or back from its last stop to the depot. |
+| Light grey       | Parked in the depot.                                                                                               |
 
 A vehicle is in service from reaching the first stop of its first trip until it leaves the first stop after its last trip. Its delay is that of its last departure from a stop, or, once the planned departure of the stop it is heading to or standing at has passed, the time since then if that is more. Change the minutes and the colours in **Project preferences → Visuals**. Runs saved before the stop times were recorded keep each vehicle in its line's colour; run them again to see punctuality.
 

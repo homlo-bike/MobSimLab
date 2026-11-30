@@ -44,6 +44,14 @@ export const editorsUz = {
   "rail.islandPlatforms": "Orol platforma",
   "rail.drawingTrack": "Rels yoʻli chizilmoqda",
   "rail.newTrack": "Yangi rels yoʻli",
+  "rail.import.button": "Yo‘l geometriyasini import qilish…",
+  "rail.import.hint":
+    "GeoJSON, KML yoki KMZ. Fayldagi har bir chiziq yuqoridagi sozlamalar bilan yo‘lga aylanadi. Stansiyalar va strelkalar yaratilmaydi.",
+  "rail.import.done":
+    "Import qilindi. Yo‘llar: {tracks}. Burchak nuqtalari: fayldagi {read} tadan {points} ta.",
+  "rail.import.unreadable": "Faylni GeoJSON, KML yoki KMZ sifatida o‘qib bo‘lmadi.",
+  "rail.import.noLines": "Faylda chiziq yo‘q.",
+  "rail.import.tooLarge": "Fayl juda katta: ko‘pi bilan 50 MB, 2000 chiziq va 20 000 burchak nuqtasi.",
   "rail.tracks": "Rels yoʻllari",
   "rail.single": "Bir",
   "rail.double": "Ikki",
@@ -1398,6 +1406,9 @@ export const editorsUz = {
   "admin.group": "Guruh",
   "admin.add": "Qoʻshish",
   "admin.chainOk": "Audit zanjiri tekshirildi: hech bir yozuv oʻzgartirilmagan yoki olib tashlanmagan.",
+  "admin.logLevel": "Server jurnali darajasi",
+  "admin.logLevelHint":
+    "Darhol kuchga kiradi va server qayta ishga tushguncha amal qiladi; shundan so‘ng server yana {start} bilan boshlanadi. DEBUG darajasida har bir so‘rov davomiyligi bilan yoziladi.",
   "admin.chainBroken": "Audit zanjiri {n} yozuvda uzilgan. Yozuvlar soxtalashtirilgan boʻlishi mumkin.",
   "admin.older": "Eskilarini yuklash",
   "capacity.period.am": "Ertalabki tig‘izlik",

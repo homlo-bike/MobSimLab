@@ -69,6 +69,9 @@ export function AgentsPanel({
   const [registration, setRegistration] = useState<boolean | null>(null);
   const [clients, setClients] = useState<AgentClient[]>([]);
   const [newToken, setNewToken] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  // The connection or client whose removal waits for a second click, asked in its own row.
+  const [asking, setAsking] = useState<string | null>(null);
   const [shown, setShown] = useState<{ id: string; coverage: Coverage | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const admin = role === "owner" || role === "admin";
@@ -112,6 +115,7 @@ export function AgentsPanel({
         expiresInDays: Number(f.get("days") ?? 30),
       });
       setNewToken(r.token);
+      setCopied(false);
       await reload();
     });
   };
@@ -174,18 +178,27 @@ export function AgentsPanel({
                     <button
                       type="button"
                       className="ms-auto rounded border border-slate-300 px-2 py-0.5"
-                      onClick={() => {
-                        // Disconnecting takes effect at once and cannot be undone (a new connection is needed).
-                        if (!window.confirm(t("agents.disconnectConfirm", { name: c.name }))) return;
+                      aria-expanded={asking === c.id}
+                      onClick={() => setAsking(asking === c.id ? null : c.id)}
+                    >
+                      {t("agents.disconnect")}
+                    </button>
+                  </div>
+                  {asking === c.id && (
+                    <Ask
+                      text={t("agents.disconnectConfirm", { name: c.name })}
+                      yes={t("agents.disconnect")}
+                      onNo={() => setAsking(null)}
+                      // Disconnecting takes effect at once and cannot be undone (a new connection is needed).
+                      onYes={() => {
+                        setAsking(null);
                         void run(async () => {
                           await send("DELETE", `/api/agents/connections/${c.id}`, csrfToken);
                           await reload();
                         });
                       }}
-                    >
-                      {t("agents.disconnect")}
-                    </button>
-                  </div>
+                    />
+                  )}
                   <div className="text-slate-600">
                     {t("agents.lastUsed", { scopes: c.scopes.join(", "), when: when(c.lastUsedAt) })}
                     {c.expiresAt && t("agents.expires", { when: when(c.expiresAt) })}
@@ -207,7 +220,21 @@ export function AgentsPanel({
             <h3 className="mb-1 font-medium">{t("agents.patTitle")}</h3>
             {newToken && (
               <p className="mb-2 rounded border border-amber-300 bg-amber-50 px-2 py-1">
-                {t("agents.copyNow")} <code className="select-all break-all">{newToken}</code>
+                {t("agents.copyNow")} <code className="select-all break-all">{newToken}</code>{" "}
+                <button
+                  type="button"
+                  className="rounded border border-slate-400 bg-white px-2 py-0.5"
+                  onClick={() => {
+                    // Without clipboard access (plain http, or permission refused) the token stays selectable.
+                    navigator.clipboard?.writeText(newToken).then(
+                      () => setCopied(true),
+                      () => setCopied(false),
+                    );
+                  }}
+                >
+                  {t("depot.copy")}
+                </button>{" "}
+                <span role="status">{copied && t("share.copied")}</span>
               </p>
             )}
             <form onSubmit={createToken} className="flex flex-wrap items-center gap-2">
@@ -318,7 +345,7 @@ export function AgentsPanel({
             {clients.length === 0 && <p className="text-slate-600">{t("agents.noClients")}</p>}
             <ul className="space-y-1">
               {clients.map((c) => (
-                <li key={c.id} className="flex items-center gap-2">
+                <li key={c.id} className="flex flex-wrap items-center gap-2">
                   {/* The name is what the app registered: shown as text, never as markup. */}
                   <span className="min-w-0 flex-1 truncate" title={c.name}>
                     {c.name}
@@ -331,16 +358,25 @@ export function AgentsPanel({
                     className="rounded border border-slate-300 px-2 py-0.5 disabled:opacity-50"
                     disabled={c.connections > 0}
                     title={c.connections > 0 ? t("agents.clientInUse") : undefined}
-                    onClick={() => {
-                      if (!window.confirm(t("agents.clientDeleteConfirm", { name: c.name }))) return;
-                      void run(async () => {
-                        await send("DELETE", `/api/agents/clients/${encodeURIComponent(c.id)}`, csrfToken);
-                        await reload();
-                      });
-                    }}
+                    aria-expanded={asking === c.id}
+                    onClick={() => setAsking(asking === c.id ? null : c.id)}
                   >
                     {t("agents.clientDelete")}
                   </button>
+                  {asking === c.id && (
+                    <Ask
+                      text={t("agents.clientDeleteConfirm", { name: c.name })}
+                      yes={t("agents.clientDelete")}
+                      onNo={() => setAsking(null)}
+                      onYes={() => {
+                        setAsking(null);
+                        void run(async () => {
+                          await send("DELETE", `/api/agents/clients/${encodeURIComponent(c.id)}`, csrfToken);
+                          await reload();
+                        });
+                      }}
+                    />
+                  )}
                 </li>
               ))}
             </ul>
@@ -348,5 +384,38 @@ export function AgentsPanel({
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * The question before a removal that cannot be undone, asked in the row it belongs to instead of in the
+ * browser's own dialog. Focus starts on "Cancel", so Enter does not remove anything by accident.
+ */
+function Ask({ text, yes, onYes, onNo }: { text: string; yes: string; onYes: () => void; onNo: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div
+      role="alertdialog"
+      aria-label={text}
+      className="mt-1 flex w-full basis-full flex-wrap items-center gap-2 rounded border border-amber-300 bg-amber-50 px-2 py-1"
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        e.stopPropagation();
+        onNo();
+      }}
+    >
+      <span className="min-w-0 flex-1">{text}</span>
+      <button
+        type="button"
+        autoFocus
+        className="rounded border border-slate-400 bg-white px-2 py-0.5"
+        onClick={onNo}
+      >
+        {t("common.cancel")}
+      </button>
+      <button type="button" className="rounded bg-red-700 px-2 py-0.5 text-white" onClick={onYes}>
+        {yes}
+      </button>
+    </div>
   );
 }

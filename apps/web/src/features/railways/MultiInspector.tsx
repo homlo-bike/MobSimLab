@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import { POWER, RAIL_MODES } from "./modes";
@@ -109,6 +110,19 @@ function Amount({
   onChange: (v: number) => void;
 }) {
   const { t } = useI18n();
+  // What the planner types stays as typed: taken at once when it needs no correction, else when the field is left.
+  const [typed, setTyped] = useState<{ text: string; taken: boolean } | null>(null);
+  const parse = (raw: string) => {
+    const v = Number(raw.replace(",", "."));
+    return raw.trim() === "" || !Number.isFinite(v) ? null : v;
+  };
+  const clamp = (v: number) => Math.min(max ?? Infinity, Math.max(min, v));
+  const commit = () => {
+    setTyped(null);
+    const v = typed && !typed.taken ? parse(typed.text) : null;
+    if (v !== null) onChange(clamp(v));
+  };
+  const text = typed && (!typed.taken || parse(typed.text) === value) ? typed.text : null;
   return (
     <Row label={label}>
       <span className="flex items-center gap-1">
@@ -117,13 +131,17 @@ function Amount({
           aria-label={label}
           min={min}
           max={max}
-          value={value === undefined ? "" : Math.round(value * 10) / 10}
+          value={text ?? (value === undefined ? "" : Math.round(value * 10) / 10)}
           placeholder={t("rail.multi.mixedShort")}
           onChange={(e) => {
-            if (e.target.value.trim() === "") return;
-            const v = Number(e.target.value);
-            if (!Number.isFinite(v)) return;
-            onChange(Math.min(max ?? Infinity, Math.max(min, v)));
+            const v = parse(e.target.value);
+            const taken = v !== null && clamp(v) === v;
+            setTyped({ text: e.target.value, taken });
+            if (taken && v !== value) onChange(v);
+          }}
+          onBlur={commit}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") commit();
           }}
           className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
         />
