@@ -51,6 +51,8 @@ pub struct RailDesigner {
     /// The topology of the last build as JSON, worked out on first use: publishing every day type
     /// and checking station pairs would otherwise export it again each time (bug 21).
     topology_json: OnceCell<String>,
+    /// What the last build drew, so the next one draws only what changed.
+    view_cache: rail_design::view::ViewCache,
 }
 
 impl Default for RailDesigner {
@@ -75,6 +77,7 @@ impl RailDesigner {
             switch_choice: SwitchChoice::default(),
             terrain: Terrain::new(),
             topology_json: OnceCell::new(),
+            view_cache: rail_design::view::ViewCache::default(),
         }
     }
 
@@ -110,6 +113,30 @@ impl RailDesigner {
     /// Purpose: build the design from the document (JSON) and return the view (JSON).
     /// `draft` is the id of a track still being drawn (0 for none).
     pub fn build(&mut self, doc: &str, draft: u32) -> Result<String, JsError> {
+        Ok(self.build_view(doc, draft)?.json())
+    }
+
+    /// Purpose: [`RailDesigner::build`] with the view in parts, for an editor that redraws only
+    /// what changed: the view's JSON text before and after the value of its `layers` member, then
+    /// for each layer its name and its GeoJSON features as JSON text, one feature per line.
+    pub fn build_parts(&mut self, doc: &str, draft: u32) -> Result<Vec<String>, JsError> {
+        let v = self.build_view(doc, draft)?;
+        let mut out = vec![v.head, v.tail];
+        for (name, features) in v.layers {
+            out.push(name);
+            out.push(features);
+        }
+        Ok(out)
+    }
+}
+
+impl RailDesigner {
+    /// Purpose: build the design from the document and keep it for the queries.
+    fn build_view(
+        &mut self,
+        doc: &str,
+        draft: u32,
+    ) -> Result<rail_design::view::ViewParts, JsError> {
         let net: Network = serde_json::from_str(doc).map_err(js)?;
         let d = build_with_choice(
             &net,
@@ -120,12 +147,15 @@ impl RailDesigner {
             &self.switch_choice,
             &self.terrain,
         );
-        let v = rail_design::view::view(&d);
+        let v = rail_design::view::view_parts(&d, &mut self.view_cache);
         self.design = Some(d);
         self.topology_json = OnceCell::new();
-        Ok(v.to_string())
+        Ok(v)
     }
+}
 
+#[wasm_bindgen]
+impl RailDesigner {
     /// Purpose: the terrain tiles the last build needs and that are not loaded yet, as JSON
     /// `[[x, y], ...]` (see `rail_design::terrain`); empty before the first build.
     pub fn missing_terrain_tiles(&self) -> String {

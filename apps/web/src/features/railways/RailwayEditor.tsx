@@ -28,7 +28,8 @@ import {
   type Selection,
   sigs,
 } from "./editorState";
-import { fetchRailTile, loadRailEngine } from "./engine";
+import { fetchRailTile } from "./engine";
+import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
 import { describeClash, renamePlace, STATION_GROUPING_M } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import {
@@ -66,7 +67,6 @@ import type {
   LonLat,
   Network,
   PublishOptions,
-  RailEngine,
   RailEngineLoader,
   RailMode,
   RailView,
@@ -114,7 +114,10 @@ interface Props {
   map: MapLibreMap | null;
   /** Where the side panel renders; inline when `null`. */
   panel?: HTMLElement | null;
-  /** Engine loader; tests inject a fake. */
+  /**
+   * Loader of an engine that runs in the page, for tests. Without one the engine runs in a Web Worker, so the
+   * page never waits for a build.
+   */
   loadEngine?: RailEngineLoader;
   /** Street tile loader (OSM XML) for level crossings; tests inject a fake. */
   fetchTile?: TileFetcher;
@@ -168,7 +171,7 @@ const NO_CALENDAR: ServiceCalendar = {};
 export function RailwayEditor({
   map,
   panel = null,
-  loadEngine = loadRailEngine,
+  loadEngine,
   fetchTile = fetchStreetTile,
   onTopologyChange,
   fetchRails = fetchRailTile,
@@ -188,7 +191,7 @@ export function RailwayEditor({
 }: Props) {
   const { t } = useI18n();
   const dayLabel = useDayTypeLabel();
-  const engine = useRef<RailEngine | null>(null);
+  const engine = useRef<RailEditorEngine | null>(null);
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
@@ -222,7 +225,7 @@ export function RailwayEditor({
 
   useEffect(() => {
     let alive = true;
-    loadEngine()
+    (loadEngine ? loadEngine().then(editorEngineInPage) : loadEditorEngine())
       .then((e) => {
         if (!alive) return e.dispose();
         engine.current = e;
@@ -333,18 +336,26 @@ export function RailwayEditor({
     return { doc: { ...withTrains, tracks: [...doc.tracks, { ...draft, end }] }, draftId: draft.id };
   }, [doc, draft, cursor]);
 
-  const view: RailView | null = useMemo(() => {
-    if (!ready || !shown || !engine.current) return null;
-    try {
-      const v = engine.current.build(shown.doc, shown.draftId);
-      setError(null);
-      return v;
-    } catch (err) {
-      setError(engineErrorText(err));
-      return null;
-    }
+  // The engine builds away from the page and answers later: the view is of the last build that came back,
+  // which is the drawing as it was a moment ago while a newer build is under way.
+  const [view, setView] = useState<RailView | null>(null);
+  useEffect(() => {
+    const e = engine.current;
+    if (!ready || !shown || !e) return;
+    e.build(shown.doc, shown.draftId).then(
+      (v) => {
+        // Null: a newer build was asked for before this one started.
+        if (engine.current !== e || !v) return;
+        setError(null);
+        setView(v);
+      },
+      (err: unknown) => {
+        if (engine.current !== e) return;
+        setError(engineErrorText(err));
+        setView(null);
+      },
+    );
     // `streets` changes when new streets arrive; the engine holds them.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `streets` changes when new streets arrive; the engine holds them
   }, [ready, shown, streets]);
   const lastView = useRef<RailView | null>(null);
   if (view) lastView.current = view;
@@ -377,8 +388,18 @@ export function RailwayEditor({
   topologyChanged.current = onTopologyChange;
   const crossingsKey = view && shown?.draftId === null ? JSON.stringify(view.level_crossings) : null;
   useEffect(() => {
-    if (crossingsKey === null || !engine.current) return;
-    topologyChanged.current?.(engine.current.topology());
+    const e = engine.current;
+    if (crossingsKey === null || !e) return;
+    let latest = true;
+    void e.topology().then(
+      (topology) => {
+        if (latest && engine.current === e) topologyChanged.current?.(topology);
+      },
+      () => undefined,
+    );
+    return () => {
+      latest = false;
+    };
   }, [crossingsKey]);
 
   const connLocal = useCallback(
@@ -407,7 +428,8 @@ export function RailwayEditor({
     return { type: "FeatureCollection", features };
   }, [view, sel]);
   useEffect(() => {
-    if (map && view && map.getSource("rd-tracks")) drawRail(map, view, selection);
+    if (map && view && engine.current && map.getSource("rd-tracks"))
+      drawRail(map, engine.current.layers, view, selection);
   }, [map, view, selection]);
   useEffect(() => {
     if (!map || !view || !doc || !map.getSource("rd-tracks")) return;
@@ -757,27 +779,22 @@ export function RailwayEditor({
       setPublishing({ step: tNow("capacity.building"), index: 1, steps });
       await paint();
       // The engine plans on its last build: build the drawing without a draft first.
-      e.build(doc, null);
+      await e.build(doc, null, true);
       // Gradients slow trains or stall them: every ground height the drawing needs loads before planning, and
       // a publish whose heights did not load stops with the reason instead of planning as if on flat ground.
-      const terrainFailed = await loadAllTerrain(e, () => e.build(doc, null));
+      const terrainFailed = await loadAllTerrain(e, () => e.build(doc, null, true));
       if (terrainFailed) throw new Error(tNow("rail.publishTerrainFailed", { reason: terrainFailed }));
       // Every day type with its own times and the calendar's peaks; the journey planner takes the weekday. The
       // planner runs in a worker per day type where there are workers, all at once, so the page stays responsive
       // while it plans and the day types are planned side by side (four in a third of the time on four cores).
       const plan = (lines: EngineServiceLine[], day: string, options: PublishOptions) =>
-        e.publishLinesInWorker
-          ? e.publishLinesInWorker(lines, day, options)
-          : e.publishLines(lines, day, options);
+        e.publishLines(lines, day, options);
       const toPlan = days.length ? days : (["weekday"] as const);
-      const inWorker = e.publishLinesInWorker;
-      const inWorkers = inWorker
-        ? toPlan.map((day) =>
-            inWorker(dayEngineLines(doc, day, calendar, prefValues), day, publishOptionsFrom(prefValues)),
-          )
-        : null;
+      const inWorkers = toPlan.map((day) =>
+        plan(dayEngineLines(doc, day, calendar, prefValues), day, publishOptionsFrom(prefValues)),
+      );
       // A failed day type is reported once it is reached, in order; the others are not left unhandled meanwhile.
-      inWorkers?.forEach((p) => p.catch(() => {}));
+      inWorkers.forEach((p) => p.catch(() => {}));
       const byDay: DayPublications = {};
       for (const [i, day] of toPlan.entries()) {
         setPublishing({
@@ -786,8 +803,7 @@ export function RailwayEditor({
           steps,
         });
         await paint();
-        byDay[day] = await (inWorkers?.[i] ??
-          plan(dayEngineLines(doc, day, calendar, prefValues), day, publishOptionsFrom(prefValues)));
+        byDay[day] = await inWorkers[i]!;
       }
       const result =
         byDay.weekday ??
@@ -797,7 +813,7 @@ export function RailwayEditor({
           publishOptionsFrom(prefValues),
         ));
       byDay.weekday = result;
-      next = { result, byDay, error: null, key: publishKey(doc), topology: e.topology() };
+      next = { result, byDay, error: null, key: publishKey(doc), topology: await e.topology() };
       onPublish?.(result.timetable);
     } catch (err) {
       next = { result: null, error: engineErrorText(err), key: publishKey(doc) };

@@ -17,7 +17,7 @@
 //! - depot groups: `d{lowest storage track id}`.
 
 use crate::design::{CrossingKind, Design};
-use crate::geom::{nearest, simplify, slice, with_headings, Sample, P2};
+use crate::geom::{nearest, simplify, slice, with_headings, BBox, Sample, P2};
 use crate::issue::Severity;
 use crate::model::{Level, StorageRole, TrackUse};
 use crate::params::RailMode;
@@ -516,6 +516,8 @@ struct Seg {
     id: String,
     source: Source,
     pts: Vec<Sample>,
+    /// Length along `pts`, m (asked for with every signal placed; measured once).
+    len: f64,
     ends: [String; 2],
     mode: RailMode,
     /// Track whose properties apply (switch legs: the parent track).
@@ -596,26 +598,52 @@ fn ranges<T: Clone + PartialEq>(span: [f64; 2], items: &[(f64, f64, T)]) -> Vec<
 /// How far a fouling point is searched along a route from a switch point, m.
 const FOULING_SEARCH_M: f64 = 400.0;
 
-/// Purpose: shortest distance from a point to a polyline.
+/// Purpose: squared distance from a point to the segment `a`–`b`.
 /// The fouling search asks this every half metre along every route near a switch, so it compares
 /// squared distances and takes one square root: `hypot` per segment is slow in WebAssembly, where
 /// the Tables tab runs it (bug 21).
-fn dist_to_polyline(q: P2, pts: &[P2]) -> f64 {
-    pts.windows(2)
-        .map(|w| {
-            let (a, b) = (w[0], w[1]);
-            let ab = b.sub(a);
-            let l2 = ab.dot(ab);
-            let t = if l2 < 1e-12 {
-                0.0
-            } else {
-                (q.sub(a).dot(ab) / l2).clamp(0.0, 1.0)
-            };
-            let d = q.sub(a.add(ab.mul(t)));
-            d.dot(d)
-        })
-        .fold(f64::INFINITY, f64::min)
-        .sqrt()
+fn dist2_to_segment(q: P2, a: P2, b: P2) -> f64 {
+    let ab = b.sub(a);
+    let l2 = ab.dot(ab);
+    let t = if l2 < 1e-12 {
+        0.0
+    } else {
+        (q.sub(a).dot(ab) / l2).clamp(0.0, 1.0)
+    };
+    let d = q.sub(a.add(ab.mul(t)));
+    d.dot(d)
+}
+
+/// Length of route the fouling search collects the other routes' nearby segments for at a time, m.
+const FOULING_STRETCH_M: f64 = 200.0;
+/// Segments of a route per bounding box in [`block_boxes`].
+const BLOCK_SEGMENTS: usize = 64;
+
+/// Purpose: bounding boxes of a polyline's segments, [`BLOCK_SEGMENTS`] at a time, so the
+/// segments near a place are found without looking at every one.
+fn block_boxes(pts: &[P2]) -> Vec<BBox> {
+    let segments = pts.len().saturating_sub(1);
+    (0..segments)
+        .step_by(BLOCK_SEGMENTS)
+        .map(|i| BBox::of(pts[i..=(i + BLOCK_SEGMENTS).min(segments)].iter().copied()))
+        .collect()
+}
+
+/// Purpose: add to `out` every segment of a polyline that can be within `within` metres of a
+/// point in `reach` (those whose own box is that near; no nearer segment is left out).
+/// Inputs: the polyline, its [`block_boxes`], the box of the points asked about.
+fn segments_near(pts: &[P2], blocks: &[BBox], reach: &BBox, within: f64, out: &mut Vec<[P2; 2]>) {
+    for (k, b) in blocks.iter().enumerate() {
+        if !b.overlaps(reach, within) {
+            continue;
+        }
+        let i0 = k * BLOCK_SEGMENTS;
+        for w in pts[i0..=(i0 + BLOCK_SEGMENTS).min(pts.len() - 1)].windows(2) {
+            if BBox::of([w[0], w[1]]).overlaps(reach, within) {
+                out.push([w[0], w[1]]);
+            }
+        }
+    }
 }
 
 /// A section on a walked route: (segment, distance where the route enters it, walked from the
@@ -645,7 +673,7 @@ fn walk(
         if rev {
             p.reverse();
         }
-        let l = length(&s.pts);
+        let l = s.len;
         pieces.push((cur.0, acc, rev, l));
         if pts.is_empty() {
             pts = p;
@@ -680,6 +708,7 @@ pub fn topology(dz: &Design) -> Topology {
                     index: i,
                     chainage_m: None,
                 },
+                len: length(&pts),
                 pts,
                 ends: [format!("s{}.{i}.a", st.id), format!("s{}.{i}.b", st.id)],
                 mode,
@@ -718,6 +747,7 @@ pub fn topology(dz: &Design) -> Topology {
                         index: li,
                         chainage_m: Some([rd(w[0].0), rd(w[1].0)]),
                     },
+                    len: length(&pts),
                     pts,
                     ends: [w[0].1.clone(), w[1].1.clone()],
                     mode,
@@ -739,6 +769,7 @@ pub fn topology(dz: &Design) -> Topology {
                     index: k,
                     chainage_m: None,
                 },
+                len: length(path),
                 pts: path.clone(),
                 ends: [format!("w{}.p{k}.a", sw.id), format!("w{}.p{k}.b", sw.id)],
                 mode,
@@ -858,7 +889,7 @@ pub fn topology(dz: &Design) -> Topology {
         let p = dz.params_for(s.mode);
         let doc = s.track.and_then(|t| dz.doc_track(t));
         let g = s.track.and_then(|t| dz.track(t));
-        let len = length(&s.pts);
+        let len = s.len;
         let station = match s.source.kind {
             "station" => dz.stations.iter().find(|st| st.id == s.source.id),
             _ => None,
@@ -1055,18 +1086,38 @@ pub fn topology(dz: &Design) -> Topology {
                 .iter()
                 .map(|a| dirs.iter().map(|b| a.dot(*b) < -0.5).collect())
                 .collect();
+            let blocks: Vec<Vec<BBox>> = walks.iter().map(|o| block_boxes(&o.pts)).collect();
             for (i, w) in walks.iter().enumerate() {
                 let (mut d, mut last, step) = (0.0, 0.0, 0.5);
                 let line = with_headings(&w.pts);
                 let total = length(&line);
+                // The other routes' segments that can be within the clearance marker distance of
+                // the next stretch of this route: a route is checked every half metre along its
+                // whole length, and one through a long section against every point of the others
+                // took seconds on a national network (Syria test).
+                let mut close: Vec<[P2; 2]> = Vec::new();
+                let mut close_to = f64::NEG_INFINITY;
                 while d <= total {
+                    if d > close_to {
+                        close_to = d + FOULING_STRETCH_M;
+                        let reach = BBox::of(
+                            crate::geom::slice(&line, d, close_to + step)
+                                .iter()
+                                .map(|q| q.p),
+                        );
+                        close.clear();
+                        for (j, o) in walks.iter().enumerate() {
+                            if j != i && !through[i][j] {
+                                segments_near(&o.pts, &blocks[j], &reach, cm, &mut close);
+                            }
+                        }
+                    }
                     let q = crate::geom::at_s(&line, d).p;
-                    let near = walks
+                    let near = close
                         .iter()
-                        .enumerate()
-                        .filter(|(j, _)| *j != i && !through[i][*j])
-                        .map(|(_, o)| dist_to_polyline(q, &o.pts))
-                        .fold(f64::INFINITY, f64::min);
+                        .map(|w| dist2_to_segment(q, w[0], w[1]))
+                        .fold(f64::INFINITY, f64::min)
+                        .sqrt();
                     if near < cm - 1e-6 {
                         last = d;
                     }
@@ -1770,7 +1821,7 @@ struct Generated {
 /// Purpose: scale from centre-line chainage to distance along a track section.
 fn section_scale(s: &Seg) -> Option<(f64, f64)> {
     let span = s.span?;
-    Some((span[0], length(&s.pts) / (span[1] - span[0]).max(1e-9)))
+    Some((span[0], s.len / (span[1] - span[0]).max(1e-9)))
 }
 
 /// Purpose: a document signal's section and offset from the section's `from` end.
@@ -2371,6 +2422,58 @@ mod tests {
     use crate::design::build;
     use crate::sample::sample;
     use crate::signal::SignalKind;
+
+    #[test]
+    fn the_segments_near_a_stretch_leave_out_none_within_reach() {
+        // A long winding route, as a section of a national line has, and a stretch beside part of it.
+        let route: Vec<P2> = (0..5000)
+            .map(|i| {
+                let x = f64::from(i) * 7.0;
+                P2::new(x, 300.0 * (x / 900.0).sin())
+            })
+            .collect();
+        let blocks = block_boxes(&route);
+        let within = 3.5;
+        let whole = |q: P2| {
+            route
+                .windows(2)
+                .map(|w| dist2_to_segment(q, w[0], w[1]))
+                .fold(f64::INFINITY, f64::min)
+        };
+        for (from, side) in [
+            (0.0, 2.0),
+            (4_321.0, -3.0),
+            (20_000.0, 3.4),
+            (34_990.0, 60.0),
+        ] {
+            let stretch: Vec<P2> = (0..=400)
+                .map(|i| {
+                    let x = from + f64::from(i) * 0.5;
+                    P2::new(x, 300.0 * (x / 900.0).sin() + side)
+                })
+                .collect();
+            let mut close = Vec::new();
+            segments_near(
+                &route,
+                &blocks,
+                &BBox::of(stretch.iter().copied()),
+                within,
+                &mut close,
+            );
+            assert!(close.len() < 200, "{} segments kept", close.len());
+            for q in stretch {
+                let near = close
+                    .iter()
+                    .map(|w| dist2_to_segment(q, w[0], w[1]))
+                    .fold(f64::INFINITY, f64::min);
+                // Whether the route is within reach is the same, and so is how near it is there.
+                assert_eq!(near.sqrt() < within, whole(q).sqrt() < within);
+                if whole(q).sqrt() < within {
+                    assert_eq!(near, whole(q));
+                }
+            }
+        }
+    }
 
     #[test]
     fn every_example_is_one_connected_graph_with_switch_movements() {
