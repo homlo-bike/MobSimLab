@@ -134,9 +134,6 @@ export interface SchematicNetwork {
   lines: SchematicLine[];
 }
 
-/** Stops closer than this are one station, whatever their names: the library's `analysis.same_place_m`. */
-export const SAME_PLACE_M = paramNumber("analysis.same_place_m", undefined);
-
 export { distanceM };
 
 const norm = (s: string) => s.trim().toLocaleLowerCase();

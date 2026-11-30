@@ -3,9 +3,6 @@ import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
 import { geodataSettings } from "./settings";
 
-/** What the shared store holds: OpenStreetMap tiles, terrain heights, byte ranges of GLO-30 cell files. */
-export type SharedKind = "osm" | "height" | "glo30";
-
 /** The kinds a project points at (`project.data_use`). */
 export type ProjectSharedKind = "osm" | "height";
 

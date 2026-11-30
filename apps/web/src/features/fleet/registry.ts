@@ -25,11 +25,6 @@ export function setOwnVehicles(list: readonly OwnVehicle[]): void {
   trains = r.length ? [...TRAINS, ...r] : TRAINS;
 }
 
-/** Purpose: the open project's own vehicles. */
-export function ownVehicles(): readonly OwnVehicle[] {
-  return own;
-}
-
 /** Purpose: the street vehicles to pick from: the catalogue's, then the project's own. */
 export function streetVehicles(): readonly CatalogueVehicle[] {
   return street;

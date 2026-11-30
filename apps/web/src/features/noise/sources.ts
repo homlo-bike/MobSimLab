@@ -1,9 +1,8 @@
-import { engineTextNow } from "../../i18n/engine";
 import { tNow } from "../../i18n/i18n";
 import type { LineView, VehicleProfile } from "../street-lines/types";
 import type { Network, RailView, TrackView } from "../railways/types";
 import type { SavedPluginLine, SpanNoiseShape, WaterNoiseShape } from "../../kits/saved";
-import type { Flows, LonLat, NoiseCheck, NoiseLine, NoisePointSource, NoiseRange } from "./types";
+import type { Flows, LonLat, NoiseLine, NoisePointSource, NoiseRange } from "./types";
 
 /**
  * Purpose: a street line as noise sources, one per routed leg (both directions of the circuit, so a
@@ -226,9 +225,4 @@ export function pluginSources(tools: Record<string, SavedPluginLine>): NoisePoin
       out.push(...ferrySources(`plugin-${id}`, name, x));
   }
   return out;
-}
-
-/** Purpose: noise checks with "Noise: " in front, for an editor's Checks list. */
-export function noiseCheckText(c: NoiseCheck): string {
-  return tNow("noise.check", { text: engineTextNow({ text: c.text, msg: c.msg }) });
 }
