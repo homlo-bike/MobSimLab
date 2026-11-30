@@ -3,7 +3,7 @@ import { sql } from "kysely";
 import { z } from "zod";
 import { DATABASE, type Database } from "../db/database";
 import { GeodataService } from "../geodata/geodata.service";
-import { PopulationLayersService } from "../population/layers.service";
+import { isAreaWorldPop, type PopulationLayer, PopulationLayersService } from "../population/layers.service";
 import { type AreaCountries, AreaFactsService } from "./area-facts";
 import {
   type AreaEstimate,
@@ -11,6 +11,7 @@ import {
   areaLimitMb,
   areaPolygons,
   estimateArea,
+  polygonsCover,
 } from "./area-polygons";
 import { type Bbox, projectArea } from "./project-area";
 import { AreaDetailService } from "../geodata/area-detail";
@@ -56,6 +57,23 @@ export interface AreaView {
 
 const covers = (outer: readonly number[] | null | undefined, inner: Bbox) =>
   !!outer && outer[0]! <= inner[0] && outer[1]! <= inner[1] && outer[2]! >= inner[2] && outer[3]! >= inner[3];
+
+type Ring = Pick<AreaPolygon, "ring">;
+/** The polygons an import recorded that it holds (imports before 2026-11-30 recorded a box only). */
+const layerPolygons = (l: Pick<PopulationLayer, "options">): Ring[] | null =>
+  Array.isArray(l.options.polygons) && l.options.polygons.length ? (l.options.polygons as Ring[]) : null;
+/** Whether a layer holds the whole area. */
+function layerHolds(l: PopulationLayer, polygons: readonly AreaPolygon[], bbox: Bbox): boolean {
+  const had = layerPolygons(l);
+  return had ? polygonsCover(had, polygons) : covers(l.coverage, bbox);
+}
+/** Whether a layer holds the area and nothing more. */
+function layerFits(l: PopulationLayer, polygons: readonly AreaPolygon[], bbox: Bbox): boolean {
+  const had = layerPolygons(l);
+  if (had) return polygonsCover(had, polygons) && polygonsCover(polygons, had);
+  const box = (Array.isArray(l.options.bbox) ? (l.options.bbox as number[]) : l.coverage) ?? null;
+  return !!box && covers(box, bbox) && covers(bbox, box as Bbox);
+}
 
 /**
  * The project area as polygons the planner draws (large-area projects): Owners and Editors draw them in the area
@@ -211,18 +229,35 @@ export class ProjectAreaService {
       out.push({ kind: "dem", status: "current" });
     else out.push(await attempt("dem", () => this.geodata.startDem(actor, projectId)));
     const layers = (await this.population.overview(actor, projectId)).layers;
-    if (
-      layers.some(
-        (l) =>
-          l.status === "importing" ||
-          (!again && l.status === "ready" && l.kind === "grid" && covers(l.coverage, area.bbox)),
-      )
-    )
+    const holds = (l: PopulationLayer) => layerHolds(l, area.polygons, area.bbox);
+    const ready = layers.filter((l) => l.status === "ready" && l.kind === "grid");
+    // The WorldPop layer downloaded for an earlier, larger area: it holds the area and more.
+    const larger = ready.find(
+      (l) => isAreaWorldPop(l) && holds(l) && !layerFits(l, area.polygons, area.bbox),
+    );
+    if (layers.some((l) => l.status === "importing") || (!again && !larger && ready.some(holds)))
       out.push({ kind: "population", status: "current" });
+    else if (!again && larger)
+      // A smaller area: a layer for it takes the place of the larger one, for the same year (layers the
+      // planner uploaded or imported stay as they are).
+      out.push(
+        await attempt("population", () =>
+          this.population.startImport(
+            actor,
+            projectId,
+            {
+              source: "worldpop",
+              confidence: larger.confidence,
+              ...(larger.referenceYear === null ? {} : { year: larger.referenceYear }),
+            },
+            { replaces: larger.id },
+          ),
+        ),
+      );
     else
       out.push(
         await attempt("population", () =>
-          this.population.startImport(actor, projectId, { source: "worldpop", confidence: "medium" }),
+          this.population.startImport(actor, projectId, { source: "worldpop", confidence: "medium" }, {}),
         ),
       );
     return out;
