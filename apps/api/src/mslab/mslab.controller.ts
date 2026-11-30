@@ -17,10 +17,10 @@ import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
-import { MSLAB_MEDIA_TYPE } from "./format.mts";
+import { MSLAB_MEDIA_TYPE, MSLAB_ZIP_LIMITS } from "./format.mts";
 import { MslabContentsService } from "./contents";
 import { MslabService } from "./mslab.service";
-import { MslabUpload } from "./upload";
+import { MslabUpload, mslabMaxBytes } from "./upload";
 
 const uuid = z.uuid();
 const exportQuery = z.strictObject({
@@ -126,6 +126,16 @@ export class MslabController {
     const pid = uuid.safeParse(id);
     if (!pid.success) throw new BadRequestException("not a valid request");
     return { rows: await this.contents.contents(this.actor(req), pid.data) };
+  }
+
+  /**
+   * Purpose: how large a `.mslab` file this MobSimLab opens, so the browser can leave out the largest data of a
+   * file over it (the data is offered for download afterwards). Output: `{ maxBytes, maxUnpackedBytes }`.
+   */
+  @Get("import/limits")
+  @Requires("projects.create")
+  limits() {
+    return { maxBytes: mslabMaxBytes(), maxUnpackedBytes: MSLAB_ZIP_LIMITS.totalBytes };
   }
 
   /**

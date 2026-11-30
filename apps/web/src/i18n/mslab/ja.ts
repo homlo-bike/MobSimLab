@@ -59,4 +59,6 @@ export const mslabJa = {
   "missingData.download": "ダウンロード",
   "missingData.downloadOf": "{name}をダウンロード",
   "missingData.later": "今はしない",
+  "missingData.tooLarge":
+    "このファイルは、この MobSimLab が開ける {max} より大きいため、次を除いて開きました: {list}。",
 } satisfies MslabMessages;

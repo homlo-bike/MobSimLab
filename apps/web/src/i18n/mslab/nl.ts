@@ -60,4 +60,6 @@ export const mslabNl = {
   "missingData.download": "Downloaden",
   "missingData.downloadOf": "{name} downloaden",
   "missingData.later": "Niet nu",
+  "missingData.tooLarge":
+    "Het bestand is groter dan de {max} die deze MobSimLab opent, dus het is geopend zonder: {list}.",
 } satisfies MslabMessages;

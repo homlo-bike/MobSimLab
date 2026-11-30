@@ -60,4 +60,6 @@ export const mslabTa = {
   "missingData.download": "பதிவிறக்கு",
   "missingData.downloadOf": "{name} பதிவிறக்கு",
   "missingData.later": "இப்போது வேண்டாம்",
+  "missingData.tooLarge":
+    "இந்த MobSimLab திறக்கும் {max} அளவை விட கோப்பு பெரியது, எனவே இவை இல்லாமல் திறக்கப்பட்டது: {list}.",
 } satisfies MslabMessages;

@@ -6,6 +6,9 @@
 import { fetchElevations } from "../../terrain/terrain";
 import { tNow } from "../../i18n/i18n";
 import type { RailEngineAway } from "./engine";
+import { terrainDataKey } from "../../geodata/projectData";
+import { hashText } from "../../projects/inputKey";
+import { answersReady, recallAnswer, rememberAnswer } from "../../projects/keptAnswers";
 import type { LonLat, Network, RailEngine, RailView } from "./types";
 
 /** Terrain tiles fetched in one request (1,089 points each; the API takes up to 20,000). */
@@ -16,9 +19,31 @@ const MAX_PASSES = 8;
 /** Ground heights at points, m (null without data). */
 export type HeightsFetcher = (points: LonLat[]) => Promise<(number | null)[]>;
 
-/** Purpose: ground heights at points from the shared terrain source (Copernicus GLO-30). */
-export const fetchTerrainHeights: HeightsFetcher = (points) =>
-  fetchElevations(points).then((r) => r.elevationsM);
+/** Format of heights kept with the project; another one is read again. */
+const KEPT_HEIGHTS = "heights-1";
+
+/**
+ * Purpose: ground heights at points from the shared terrain source (Copernicus GLO-30, or the project's
+ * imported elevation). With a project open they are kept with it (projects/keptAnswers.ts), found by the
+ * points and the project's elevation imports: the Tables and the Schematic waited for every tile of a large
+ * railway to be read again on each visit before they could show its saved results.
+ * Side effects: reads the heights from the API when they are not kept; keeps them.
+ */
+export const fetchTerrainHeights: HeightsFetcher = async (points) => {
+  const [data] = await Promise.all([terrainDataKey(), answersReady()]);
+  const key = data === null ? null : hashText(`${KEPT_HEIGHTS}\u0000${data}\u0000${JSON.stringify(points)}`);
+  const kept = key === null ? undefined : recallAnswer(key);
+  if (kept !== undefined)
+    try {
+      const h = JSON.parse(kept) as (number | null)[];
+      if (Array.isArray(h) && h.length === points.length) return h;
+    } catch {
+      // Not readable: read from the API again.
+    }
+  const r = await fetchElevations(points);
+  if (key !== null) rememberAnswer(key, JSON.stringify(r.elevationsM));
+  return r.elevationsM;
+};
 
 /**
  * Purpose: fetch the heights of terrain tiles from the terrain source and add them to the engine.

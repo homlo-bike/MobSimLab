@@ -59,4 +59,6 @@ export const mslabBn = {
   "missingData.download": "ডাউনলোড",
   "missingData.downloadOf": "{name} ডাউনলোড করুন",
   "missingData.later": "এখন নয়",
+  "missingData.tooLarge":
+    "ফাইলটি এই MobSimLab যত বড় খোলে ({max}) তার চেয়ে বড়, তাই এটি এগুলো ছাড়া খোলা হয়েছে: {list}।",
 } satisfies MslabMessages;
