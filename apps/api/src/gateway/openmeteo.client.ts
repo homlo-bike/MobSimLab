@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { TryAgain, withRetries } from "./retry";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -205,18 +206,16 @@ export class OpenMeteoClient {
     return value;
   }
 
-  private async attempts(url: string): Promise<unknown> {
-    let lastError = new OpenMeteoError("Open-Meteo request failed", 502);
-    for (const backoff of [0, ...this.o.backoffMs]) {
-      if (backoff) await this.o.sleep(backoff + Math.random() * (backoff / 2));
+  private attempts(url: string): Promise<unknown> {
+    return withRetries(this.o, async () => {
       try {
         return await this.once(url);
       } catch (e) {
-        lastError = e instanceof OpenMeteoError ? e : new OpenMeteoError(String(e), 502);
-        if (!(lastError.status === 504 || lastError.message.startsWith("retry"))) throw lastError;
+        const err = e instanceof OpenMeteoError ? e : new OpenMeteoError(String(e), 502);
+        // A timeout and what `once` marks with "retry" may be tried again.
+        throw err.status === 504 || err.message.startsWith("retry") ? new TryAgain(err) : err;
       }
-    }
-    throw lastError;
+    });
   }
 
   private async once(url: string): Promise<unknown> {

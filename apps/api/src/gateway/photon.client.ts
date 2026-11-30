@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TryAgain, withRetries } from "./retry";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -148,18 +149,20 @@ export class PhotonClient {
     return value;
   }
 
-  private async attempts(url: string): Promise<unknown> {
-    let lastError = new GeocoderError("The geocoder request failed", 502);
-    for (const backoff of [0, ...this.o.backoffMs]) {
-      if (backoff) await this.o.sleep(backoff);
-      try {
-        return await this.once(url);
-      } catch (e) {
-        lastError = e instanceof GeocoderError ? e : new GeocoderError(String(e), 502);
-        if (!(lastError.status === 504 || lastError.message.startsWith("retry"))) throw lastError;
-      }
-    }
-    throw lastError;
+  private attempts(url: string): Promise<unknown> {
+    return withRetries(
+      this.o,
+      async () => {
+        try {
+          return await this.once(url);
+        } catch (e) {
+          const err = e instanceof GeocoderError ? e : new GeocoderError(String(e), 502);
+          // A timeout and what `once` marks with "retry" may be tried again.
+          throw err.status === 504 || err.message.startsWith("retry") ? new TryAgain(err) : err;
+        }
+      },
+      { jitter: false },
+    );
   }
 
   private async once(url: string): Promise<unknown> {
