@@ -318,6 +318,7 @@ export function StreetLineEditor({
       return v.points.every((p, i) => p.id === i + 1);
     },
     // The saved line is the one the editor opened with.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved line is the one the editor opened with
     [],
   );
 
@@ -454,6 +455,7 @@ export function StreetLineEditor({
     } catch (err) {
       setError(engineErrorText(err));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved line is the one the editor opened with
   }, [ready, savedStale, hydrate]);
 
   // A shared depot: the depot runs start at its exit gates and end at its entrance gates, again whenever
@@ -473,6 +475,7 @@ export function StreetLineEditor({
     if (!profile) return;
     applied.current.setups = setupsJson;
     run((e) => e.setStreetSetups(JSON.parse(setupsJson) as StreetSetup[]), false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
   }, [setupsJson, profile !== null, run]);
 
   // The project's delays in traffic: running times on main roads and in painted bus lanes.
@@ -483,6 +486,7 @@ export function StreetLineEditor({
       (e) => (e.setDelayShares ? e.setDelayShares(JSON.parse(delaysJson) as DelayShares) : e.view()),
       false,
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
   }, [delaysJson, profile !== null, run]);
 
   // Streets: load the tiles on screen whenever the map stops moving, then rebuild once per batch.
@@ -585,6 +589,7 @@ export function StreetLineEditor({
       stopped = true;
       map.off("moveend", onMove);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the tiles load per map and once the profile exists; `initial` is the line the editor opened with
   }, [map, profile !== null, fetchTile, fetchMain, run]);
 
   // Level crossings: from the railway tool's drawing, with the service its topology assumes.
@@ -592,6 +597,7 @@ export function StreetLineEditor({
     if (!profile) return;
     applied.current.crossings = crossingsKey;
     run((e) => e.setLevelCrossings(topologyText, ""), false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
   }, [profile !== null, topologyText, crossingsKey, run]);
 
   // The project's street rules, again whenever they change in the project preferences.
@@ -601,6 +607,7 @@ export function StreetLineEditor({
     if (JSON.stringify(r) === JSON.stringify(rules)) return;
     setRules(r);
     run((e) => e.setSettings(profile, r), false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the project's rules change; the effect itself sets `rules`
   }, [projectRulesKey, profile !== null, rules !== null, run]);
 
   const color = lineColor ?? (profile ? MODES[profile.mode].color : MODES.bus.color);
@@ -639,6 +646,7 @@ export function StreetLineEditor({
     if (!map || !rules) return;
     ensureLayers(map, MODES.bus.color, rules.traffic_side);
     return () => removeLayers(map);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the driving side of the rules is read
   }, [map, rules?.traffic_side]);
 
   useEffect(() => {
@@ -647,6 +655,7 @@ export function StreetLineEditor({
 
   useEffect(() => {
     if (map && map.getSource("sl-legs")) drawLine(map, view, showDepot ? shownDepot : null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `shownDepot` is compared by its two stops
   }, [map, view, showDepot, shownDepot.out, shownDepot.in, rules?.traffic_side]);
 
   useEffect(() => {
@@ -894,6 +903,7 @@ export function StreetLineEditor({
       savedRoute.current = latestView.current;
       saveTo.current?.({ ...line, view: latestView.current });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- saved when the line's content changes; `initial` is the line the editor opened with
   }, [savedKey]);
 
   // Tables, costs and the appraisal read the saved route, so a route that more streets complete is saved

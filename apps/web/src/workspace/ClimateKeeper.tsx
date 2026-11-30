@@ -89,6 +89,7 @@ export function ClimateKeeper({
       stop = true;
       setLoading(false);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- asked once per place, compared by its coordinates
   }, [want, place?.[0], place?.[1]]);
 
   // A large area: one climate per zone. The zones follow the area's polygons; their climates are fetched in turn.
@@ -149,6 +150,7 @@ export function ClimateKeeper({
       stop = true;
       setZonesDone(null);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `zonesKey` stands for the zones still without a climate
   }, [zonesKey]);
   return null;
 }

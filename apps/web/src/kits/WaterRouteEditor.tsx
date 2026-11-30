@@ -188,6 +188,7 @@ export function WaterRouteEditor({
       alive = false;
     };
     // Fetched once per box key, not on every small move.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetched once per box key, not on every small move
   }, [areaKey, loadSurroundings]);
   // GEBCO depths fetched so far, by point; null where there is none or the request failed.
   const [depths, setDepths] = useState<ReadonlyMap<string, { lonlat: LonLat; depth_m: number | null }>>(
@@ -314,6 +315,7 @@ export function WaterRouteEditor({
     if (!map) return;
     ensureKitLayers(map, PREFIX, color);
     return () => removeKitLayers(map, PREFIX);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the layers are made once per map; setKitColor follows the colour
   }, [map]);
   useEffect(() => {
     if (map) setKitColor(map, PREFIX, color);

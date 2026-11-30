@@ -101,6 +101,7 @@ export function useCalcJob(projectId: string): void {
     const timer = setTimeout(() => setDoneAt(0), DONE_FOR_MS);
     return () => clearTimeout(timer);
     // Once per run that ends.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per run that ends
   }, [busy, p.startedAt]);
   usePublishJob(
     shown

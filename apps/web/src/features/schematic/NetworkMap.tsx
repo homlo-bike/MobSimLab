@@ -161,6 +161,7 @@ export function NetworkMap({
       fill: [...water.sea, ...water.areas].map(ring).join(""),
       rivers,
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `screen` reads only fMinX, fMaxY and s, which are listed
   }, [showWater, straightRivers, curves, unit, water, ox, oy, net, pos, fMinX, fMaxY, s]);
 
   const used = new Set<StationStatus | StationFeature>();

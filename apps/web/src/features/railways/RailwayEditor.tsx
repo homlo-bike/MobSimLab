@@ -344,6 +344,7 @@ export function RailwayEditor({
       return null;
     }
     // `streets` changes when new streets arrive; the engine holds them.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `streets` changes when new streets arrive; the engine holds them
   }, [ready, shown, streets]);
   const lastView = useRef<RailView | null>(null);
   if (view) lastView.current = view;
@@ -457,10 +458,10 @@ export function RailwayEditor({
     if (doc && view) publishPlaces("rail", stationPlaces(doc, view));
   }, [doc, view]);
 
-  const say = (m: string) => {
+  const say = useCallback((m: string) => {
     setFlash(m);
     window.setTimeout(() => setFlash((f) => (f === m ? null : f)), 4000);
-  };
+  }, []);
 
   const pxToM = useCallback(
     (px: number) => {
@@ -670,6 +671,7 @@ export function RailwayEditor({
         ms.delete(key);
       }
     // `view` is read for the stations behind `stationKey`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `stationKey` stands for the stations of `view`
   }, [map, stationKey]);
   useEffect(() => {
     const ms = nameMarkers.current;

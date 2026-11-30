@@ -166,6 +166,7 @@ export function CostTables({
   const railInputs = useMemo(
     () => (railway && railway.tracks.length ? hashText(railJson) : null),
     // The railway's JSON stands for the railway.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the railway's JSON stands for the railway
     [railJson],
   );
   const built = useLiveResult<{ view: RailView; reports: Record<string, LineReport> }>(
@@ -199,6 +200,7 @@ export function CostTables({
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `placeKey` stands for the place, rounded so small moves do not ask again
   }, [placeKey, costs?.country, api]);
   const code = costs?.country ?? placeCode;
   useEffect(() => {

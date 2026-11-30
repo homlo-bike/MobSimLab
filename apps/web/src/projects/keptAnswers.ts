@@ -170,7 +170,7 @@ export function useAnswersReady(): boolean {
     return () => {
       live = false;
     };
-  }, []);
+  }, [ready]);
   return ready;
 }
 
