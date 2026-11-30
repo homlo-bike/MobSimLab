@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { CachedDesigner, type Designer, forgetDesignerAnswers } from "../src/features/railways/designerCache";
+import {
+  type AwayCall,
+  CachedDesigner,
+  CachedDesignerAway,
+  type Designer,
+  forgetDesignerAnswers,
+  terrainToken,
+} from "../src/features/railways/designerCache";
 
 /** An engine that records its calls: a build answers with the tiles and document it was given. */
 function engine() {
@@ -108,5 +115,77 @@ describe("rail publications planned elsewhere", () => {
     // Other settings are planned again.
     await a.publishLinesAway("[1]", "weekday", '{"max_idle_s":60}', away);
     expect(seen).toHaveLength(2);
+  });
+});
+
+describe("an engine in a worker", () => {
+  beforeEach(forgetDesignerAnswers);
+
+  /** A worker's engine: the recording engine, answering each call after a turn of the event loop. */
+  function away() {
+    const { d, calls } = engine();
+    const run = async (c: AwayCall) => {
+      await Promise.resolve();
+      if (c.method === "build") return d.build(...c.args);
+      if (c.method === "publish_lines") return d.publish_lines(...c.args);
+      if (c.method === "missing_terrain_tiles") return d.missing_terrain_tiles();
+      d.addTile(`${c.args[0]}/${c.args[1]}`);
+      return "";
+    };
+    return { run, calls };
+  }
+  /** A railway built with one terrain tile and planned, as the tables do. */
+  async function buildAway(c: CachedDesignerAway) {
+    const first = await c.build("doc", 0);
+    const missing = await c.missingTerrainTiles();
+    c.addTerrainTile(1, 2, "[5]");
+    const view = await c.build("doc", 0);
+    return { first, missing, view, pub: await c.publishLines("[1]", "weekday") };
+  }
+
+  it("runs the calls in order and never starts for a railway whose answers are kept", async () => {
+    const one = away();
+    const a = await buildAway(new CachedDesignerAway(one.run));
+    expect(one.calls).toEqual(["build doc", "missing", "tile 1/2", "build doc", "publish weekday"]);
+    expect(a.view).toBe(JSON.stringify({ built: "1/2|doc|0" }));
+
+    const two = away();
+    expect(await buildAway(new CachedDesignerAway(two.run))).toEqual(a);
+    expect(two.calls).toEqual([]);
+  });
+
+  it("shares its answers with the page's own engine, both ways", async () => {
+    const worker = away();
+    const a = await buildAway(new CachedDesignerAway(worker.run));
+
+    // The page's engine reads what the worker worked out.
+    const page = engine();
+    const tile = (c: CachedDesigner<ReturnType<typeof engine>["d"]>) =>
+      c.change(terrainToken(1, 2, "[5]"), (e) => e.addTile("1/2"));
+    const p = new CachedDesigner(page.d);
+    expect(p.build("doc", 0)).toBe(a.first);
+    expect(p.missingTerrainTiles()).toBe(a.missing);
+    tile(p);
+    expect(p.build("doc", 0)).toBe(a.view);
+    expect(p.publishLines("[1]", "weekday")).toBe(a.pub);
+    expect(page.calls).toEqual([]);
+
+    // And the worker reads what the page's engine worked out for another railway.
+    const q = new CachedDesigner(engine().d);
+    const other = q.build("other", 0);
+    const next = away();
+    expect(await new CachedDesignerAway(next.run).build("other", 0)).toBe(other);
+    expect(next.calls).toEqual([]);
+  });
+
+  it("catches up before a call it has no answer for", async () => {
+    const one = away();
+    await buildAway(new CachedDesignerAway(one.run));
+    const two = away();
+    const c = new CachedDesignerAway(two.run);
+    await buildAway(c);
+    // Another day type was never planned: the engine first does what was skipped.
+    await c.publishLines("[1]", "saturday");
+    expect(two.calls).toEqual(["build doc", "tile 1/2", "build doc", "publish saturday"]);
   });
 });

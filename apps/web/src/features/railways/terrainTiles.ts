@@ -5,6 +5,7 @@
  */
 import { fetchElevations } from "../../terrain/terrain";
 import { tNow } from "../../i18n/i18n";
+import type { RailEngineAway } from "./engine";
 import { terrainDataKey } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
 import { answersReady, recallAnswer, rememberAnswer } from "../../projects/keptAnswers";
@@ -49,7 +50,7 @@ export const fetchTerrainHeights: HeightsFetcher = async (points) => {
  * Output: how many tiles were added, and why some did not load (null when all did).
  */
 export async function loadTerrainTiles(
-  e: RailEngine,
+  e: Pick<RailEngine, "terrainTilePoints" | "addTerrainTile">,
   tiles: [number, number][],
   fetchHeights: HeightsFetcher,
 ): Promise<{ added: number; failed: string | null }> {
@@ -125,4 +126,26 @@ export async function buildWithTerrain(
   const { failed } = await loadAllTerrain(engine, () => (view = engine.build(railway, null)), fetchHeights);
   if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
   return view;
+}
+
+/**
+ * Purpose: {@link loadAllTerrain} for an engine in a Web Worker: build a railway there with every terrain
+ * height it needs.
+ * Output: the view of the last build, and why the heights did not load (null when they all did; no trains
+ * may then be planned on it). Side effects: builds in the worker; fetches heights.
+ */
+export async function buildWithTerrainAway(
+  e: RailEngineAway,
+  railway: Network,
+  fetchHeights: HeightsFetcher = fetchTerrainHeights,
+): Promise<{ view: RailView; failed: string | null }> {
+  let view = await e.build(railway);
+  for (let pass = 0; pass < MAX_PASSES; pass++) {
+    const want = await e.missingTerrainTiles();
+    if (!want.length) break;
+    const r = await loadTerrainTiles(e, want, fetchHeights);
+    if (r.added) view = await e.build(railway);
+    if (r.failed || !r.added) return { view, failed: r.failed ?? "Terrain heights did not load." };
+  }
+  return { view, failed: null };
 }
