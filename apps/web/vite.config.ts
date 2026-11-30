@@ -23,5 +23,5 @@ export default defineConfig({
   },
   server: { proxy: { "/api": "http://localhost:8080" } },
   // The railway editor tests run the WebAssembly engine many times: 2 to 4 s locally, over 5 s on CI runners.
-  test: { environment: "jsdom", include: ["test/**/*.test.tsx"], testTimeout: 20_000 },
+  test: { environment: "jsdom", pool: "vmThreads", setupFiles: ["test/setup-streams.ts"], include: ["test/**/*.test.{ts,tsx}"], testTimeout: 20_000 },
 });
