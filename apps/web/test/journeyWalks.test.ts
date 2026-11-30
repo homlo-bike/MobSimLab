@@ -174,10 +174,11 @@ describe("walks along the streets", () => {
   ];
 
   it("asks the walk network for the stops in reach of A and of B and lists what it found", async () => {
-    const walkPaths = vi.fn((point: LonLat, others: LonLat[], _away: boolean): (WalkPath | null)[] =>
-      others.map((o) =>
-        o[1] > 50.001 ? null : { distance_m: 200, duration_s: 160.4, path: [point, [10.001, 50.0005], o] },
-      ),
+    const walkPaths = vi.fn<(point: LonLat, others: LonLat[], away: boolean) => (WalkPath | null)[]>(
+      (point, others) =>
+        others.map((o) =>
+          o[1] > 50.001 ? null : { distance_m: 200, duration_s: 160.4, path: [point, [10.001, 50.0005], o] },
+        ),
     );
     const got = (await routeWalks(...inputs(walkPaths)))!;
     // From A to its two stops (A to B is too far to walk all the way), to B from its one stop.

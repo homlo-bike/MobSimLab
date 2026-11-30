@@ -72,7 +72,8 @@ export function geoJson(layer: Layer): string {
 
 const xml = (s: string | number) =>
   `${s}`
-    // Characters XML 1.0 does not allow.
+    // Characters XML 1.0 does not allow (tab, line feed and carriage return are allowed, so they are named).
+    // eslint-disable-next-line no-control-regex
     .replace(/[^\u0009\u000a\u000d -퟿-�]/g, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

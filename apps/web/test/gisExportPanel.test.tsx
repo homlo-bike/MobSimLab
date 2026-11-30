@@ -41,7 +41,13 @@ describe("GIS export", () => {
   it("downloads the network in the format of the button pressed", async () => {
     const save = vi.fn();
     render(
-      <GisExport projectName="Test City" streetLines={streetLines} railway={null} depots={null} save={save} />,
+      <GisExport
+        projectName="Test City"
+        streetLines={streetLines}
+        railway={null}
+        depots={null}
+        save={save}
+      />,
     );
     expect(screen.getByRole("heading", { name: "Export the network for GIS" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "GeoPackage" }));

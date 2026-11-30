@@ -511,7 +511,7 @@ describe("JourneyPlanner panel", () => {
 
   it("takes the walks from A and to B from the streets and draws them along their paths", async () => {
     const { loader, plan } = fakeLoader();
-    const planWithWalks = vi.fn((q: { time_s: number }, _walks: RoutedWalks) => ({
+    const planWithWalks = vi.fn<(q: { time_s: number }, walks: RoutedWalks) => unknown>((q) => ({
       query: q,
       journeys: [journey(q.time_s)],
     }));
