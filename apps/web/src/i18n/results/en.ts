@@ -11,6 +11,20 @@ export const resultsEn = {
   "results.recalculate": "Recalculate",
   "results.recalculating": "Recalculating…",
   "results.saveFailed": "Could not be saved with the project: {error}",
+  "results.notCalculated": "Not calculated yet: nothing has been worked out from this railway.",
+  "results.calculate": "Calculate",
+  "results.calculating": "Calculating",
+  "results.step.railway": "Building the railway",
+  "results.step.service": "Planning the weekday service",
+  "results.step.timetable": "Planning the timetable: {day}",
+  "results.step.timetables": "Planning the timetables",
+  "results.step.costs": "Working out the quantities for the costs",
+  "results.step.benefits": "Working out the travel times for the benefits",
+  "results.timeLeft": "about {time} left",
+  "results.sec": "{n} s",
+  "results.min": "{n} min",
+  "results.waitingMapData": "Waiting for map data from OpenStreetMap",
+  "results.done": "Done",
 };
 
 export type ResultsMessages = Record<keyof typeof resultsEn, string>;

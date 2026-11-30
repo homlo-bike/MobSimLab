@@ -14,6 +14,9 @@ import { type LiveData, setDataProject, setTerrainImports, watchLiveData } from 
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
+import { CalcProgressBar, NotCalculatedNotice, useCalcBusy, useCalcJob } from "../projects/CalcProgress";
+import { cancelCalculations } from "../projects/calcProgress";
+import { calculateInBackground } from "../features/timetables/railPublish";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
@@ -592,9 +595,34 @@ export function Workspace({
     noTrack,
     tab === "schematic" || tab === "tables" || tab === "preferences",
   );
-  const railwayNotice = calculated.stale ? (
-    <SavedResultNotice state="stale" onRecalculate={calculated.recalculate} />
-  ) : null;
+  // While they calculate, one progress bar counts their steps; a railway nothing was worked out from yet waits
+  // for the planner's Calculate.
+  const calcBusy = useCalcBusy();
+  // The bar at the bottom shows them whichever tab is open.
+  useCalcJob(projectId);
+  // Calculate and Recalculate start the railway's build and timetables in the background at once, so they go
+  // on when the planner leaves the tab; the tabs read the answers kept with the project.
+  const startCalculation = () => {
+    calculated.recalculate();
+    const prefs = drawings.doc<PreferencesDoc>("preferences");
+    if (railway) calculateInBackground(railway, calendarFrom(prefs), prefs?.values);
+  };
+  const cancelCalculation = () => {
+    cancelCalculations();
+    calculated.cancel();
+  };
+  const railwayNotice =
+    calculated.pending || calculated.stale || calcBusy ? (
+      <div className="flex flex-col gap-2">
+        {calcBusy ? (
+          <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} />
+        ) : calculated.pending ? (
+          <NotCalculatedNotice onCalculate={startCalculation} />
+        ) : (
+          <SavedResultNotice state="stale" onRecalculate={startCalculation} />
+        )}
+      </div>
+    ) : null;
   // Cable car and ferry lines of the plugin tools, per tool: the drawing, the line the journey
   // planner rides and the shape the noise map needs.
   // Lines drawn with the tools of a plugin that is now off stay in the project but are not shown or counted
@@ -1573,7 +1601,7 @@ export function Workspace({
                 place={climateAt}
                 climateLines={climateLines}
                 onTab={onTab}
-                onRecalculate={calculated.stale ? calculated.recalculate : null}
+                onRecalculate={calculated.stale ? startCalculation : null}
                 mapExports={
                   drawings.loaded && calculated.ready ? (
                     // Its own wait, so the rest of the preferences show while the export code loads.

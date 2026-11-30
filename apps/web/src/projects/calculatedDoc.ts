@@ -2,11 +2,12 @@
  * The drawing the tabs' long calculations were last worked out from. The tabs that show results of a drawing
  * (Tables, Costs, Timetables and Schematic for the railway) calculate from this copy, not from the drawing as it
  * is now: after a change they open at once with the last results, marked out of date, and work them out again
- * only when the planner asks (Recalculate). The copy is kept with the project's kept answers
+ * only when the planner asks (Recalculate). A drawing nothing was worked out from yet is not calculated either
+ * until the planner asks (Calculate): the first calculation of a large railway takes a minute. The copy is kept with the project's kept answers
  * (projects/keptAnswers.ts), so it is saved with the project and travels in its `.mslab` file next to the answers
  * worked out from it.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { answersReady, recallAnswer, rememberAnswer } from "./keptAnswers";
 
 /** What the tabs calculate from, and whether the drawing has changed since. */
@@ -15,11 +16,21 @@ export interface CalculatedDoc<T> {
   doc: T | null;
   /** The drawing has changed since the results were worked out. */
   stale: boolean;
+  /** Nothing was worked out from the drawing yet: `doc` is null until `recalculate` (the planner's Calculate). */
+  pending: boolean;
   /** False until the project's saved answers were read: nothing should be calculated before. */
   ready: boolean;
   /** Works the results out from the drawing as it is now. */
   recalculate: () => void;
+  /**
+   * Goes back to the drawing the results were worked out from before the last `recalculate` (a calculation
+   * that was cancelled).
+   */
+  cancel: () => void;
 }
+
+/** The kept drawing of a project nothing was calculated from. */
+const NOTHING = "null";
 
 /** Purpose: what a project's last calculated drawing is kept by, among its kept answers. */
 export function calculatedKey(projectId: string, name: string): string {
@@ -28,7 +39,7 @@ export function calculatedKey(projectId: string, name: string): string {
 
 /**
  * Purpose: the drawing the tabs calculate from. The first time (nothing kept, or nothing drawn when it was kept)
- * it is the drawing as it is; from then on it stays as it was at the last calculation until `recalculate`.
+ * there is none until `recalculate`; from then on it stays as it was at the last calculation until `recalculate`.
  * Inputs: the project id; a name for the drawing; the drawing as it is now (null: none); whether the drawings were
  * loaded; whether a drawing holds nothing to calculate from; and whether a tab that calculates from it shows (the
  * project's saved answers are read only then).
@@ -59,9 +70,7 @@ export function useCalculatedDoc<T>(
   const [kept, setKept] = useState<{ key: string; json: string } | undefined>(undefined);
   useEffect(() => {
     if (!ready || kept?.key === key) return;
-    const saved = recallAnswer(key);
-    setKept({ key, json: saved ?? liveJson });
-    if (saved === undefined && !isEmpty(live)) rememberAnswer(key, liveJson);
+    setKept({ key, json: recallAnswer(key) ?? NOTHING });
     // Read once per project, when its drawings and answers are there.
   }, [ready, key]);
   const current = kept?.key === key ? kept.json : undefined;
@@ -75,18 +84,37 @@ export function useCalculatedDoc<T>(
       return null;
     }
   }, [current]);
-  // Nothing was calculated from an empty drawing: the first thing drawn is worked out without asking.
-  const follow = current !== undefined && current !== liveJson && isEmpty(keptDoc);
-  useEffect(() => {
-    if (!follow) return;
-    setKept({ key, json: liveJson });
-    if (!isEmpty(live)) rememberAnswer(key, liveJson);
-  }, [follow, key, liveJson]);
+  // The drawing calculated from before the last `recalculate`, for `cancel`.
+  const before = useRef<{ key: string; json: string } | null>(null);
   const recalculate = useCallback(() => {
+    before.current = { key, json: current ?? NOTHING };
     setKept({ key, json: liveJson });
     rememberAnswer(key, liveJson);
-  }, [key, liveJson]);
-  if (current === undefined || current === liveJson || follow)
-    return { doc: live, stale: false, ready: ready && current !== undefined, recalculate };
-  return { doc: keptDoc, stale: true, ready: true, recalculate };
+  }, [key, liveJson, current]);
+  const cancel = useCallback(() => {
+    const b = before.current;
+    before.current = null;
+    if (!b || b.key !== key) {
+      // Not started by `recalculate` (results that were no longer kept): back to not calculated, for now.
+      setKept({ key, json: NOTHING });
+      return;
+    }
+    setKept(b);
+    rememberAnswer(key, b.json);
+  }, [key]);
+  if (current === undefined || current === liveJson)
+    return {
+      doc: live,
+      stale: false,
+      pending: false,
+      ready: ready && current !== undefined,
+      recalculate,
+      cancel,
+    };
+  // Nothing was calculated yet (or only from an empty drawing): the planner starts the first calculation.
+  if (isEmpty(keptDoc))
+    return isEmpty(live)
+      ? { doc: live, stale: false, pending: false, ready: true, recalculate, cancel }
+      : { doc: null, stale: false, pending: true, ready: true, recalculate, cancel };
+  return { doc: keptDoc, stale: true, pending: false, ready: true, recalculate, cancel };
 }
