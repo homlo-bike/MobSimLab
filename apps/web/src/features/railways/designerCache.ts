@@ -18,7 +18,7 @@ export interface Designer {
 }
 
 /** Purpose: what a publication's kept answer is found by, besides the build it was planned on. */
-function publishToken(lines: string, serviceId: string, options?: string) {
+export function publishToken(lines: string, serviceId: string, options?: string) {
   return `publish\u0000${serviceId}\u0000${options ?? ""}\u0000${lines}`;
 }
 
