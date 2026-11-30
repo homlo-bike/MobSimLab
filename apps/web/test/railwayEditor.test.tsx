@@ -905,6 +905,44 @@ describe("Railway editor", () => {
     expect(track.points.some((p) => p.level === "elevated")).toBe(true);
   });
 
+  it("keeps every click of a track when they come faster than the page renders", async () => {
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Track/ })).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const at = (dx: number) => ({
+      lngLat: { lng: ORIGIN[0] + dx, lat: ORIGIN[1] },
+      point: { x: dx * 1e5, y: 0 },
+    });
+    // Four clicks and Enter with no render in between, as on a network the page is busy drawing.
+    act(() => {
+      for (const dx of [0, 0.003, 0.006, 0.009]) handlers.get("click")!(at(dx));
+    });
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() =>
+      expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ tracks: [expect.anything()] })),
+    );
+    const first = (onDocChange.mock.lastCall![0] as Network).tracks[0]!;
+    // The track starts at the first click, not at a later one, and holds the points between.
+    expect(first.start).toMatchObject({ type: "free" });
+    expect(Math.abs((first.start as { x: number }).x)).toBeLessThan(1);
+    expect(first.points.length + 1).toBe(3);
+    // A second track right after it: the first is still there.
+    act(() => {
+      for (const dx of [0.02, 0.023, 0.026]) handlers.get("click")!(at(dx));
+    });
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() => expect((onDocChange.mock.lastCall![0] as Network).tracks.length).toBe(2));
+  });
+
   it("places a station where the planner clicks", async () => {
     const { handlers } = await opened();
     expect(screen.getByRole("button", { name: /Station/ }).getAttribute("aria-pressed")).toBe("true");

@@ -1,7 +1,7 @@
 import { outsideDrawings } from "../area/outside";
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -211,13 +211,27 @@ export function RailwayEditor({
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
-  const [doc, setDoc] = useState<Network | null>(initial);
+  const [doc, setDocState] = useState<Network | null>(initial);
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
   const planned = usePlannedModes();
   const plannedRail = offeredModes(RAIL_MODES, (m) => m.id, planned);
   const newMode: RailMode =
     planned.length && plannedRail.length < RAIL_MODES.length ? plannedRail[0]!.id : "metro";
-  const [draft, setDraft] = useState<Track | null>(null);
+  const [draft, setDraftState] = useState<Track | null>(null);
+  const latestRef = useRef<EditorState | null>(null);
+  // Clicks can come faster than the page renders, above all on a large network: each change is written to
+  // `latest` at once, so the next click builds on it instead of on the drawing as it was last rendered (which
+  // lost the first point of a track, or the track before).
+  const setDoc = useCallback<Dispatch<SetStateAction<Network | null>>>((next) => {
+    const value = typeof next === "function" ? next(latestRef.current?.doc ?? null) : next;
+    if (latestRef.current) latestRef.current.doc = value;
+    setDocState(value);
+  }, []);
+  const setDraft = useCallback<Dispatch<SetStateAction<Track | null>>>((next) => {
+    const value = typeof next === "function" ? next(latestRef.current?.draft ?? null) : next;
+    if (latestRef.current) latestRef.current.draft = value;
+    setDraftState(value);
+  }, []);
   const [cursor, setCursor] = useState<Cursor | null>(null);
   const [tool, setTool] = useState<RailTool>("station");
   const [sel, setSel] = useState<Selection | null>(null);
@@ -269,7 +283,7 @@ export function RailwayEditor({
     if (!map || doc) return;
     const c = map.getCenter();
     setDoc(emptyNetwork(newMode, [c.lng, c.lat]));
-  }, [map, doc, newMode]);
+  }, [map, doc, newMode, setDoc]);
   // Positions are local metres around the drawing's origin, which is only exact near it: an origin left where the
   // map first opened (say over Europe) rotates and stretches a station drawn 2,500 km away. While nothing is drawn,
   // the origin follows the map.
@@ -290,7 +304,7 @@ export function RailwayEditor({
     return () => {
       map.off("moveend", follow);
     };
-  }, [map]);
+  }, [map, setDoc]);
   // Save every change; an empty drawing only once something was drawn or saved before.
   const docChanged = useRef(onDocChange);
   docChanged.current = onDocChange;
@@ -604,6 +618,7 @@ export function RailwayEditor({
     picking,
     stationGroupingM,
   };
+  latestRef.current = latest.current;
   const dragging = useRef<Dragging>(null);
 
   const startDraft = useCallback((start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
@@ -611,7 +626,7 @@ export function RailwayEditor({
     setDraft(newTrack(d, start, { ...o, level, tracks }));
     setCursor(null);
     setSel(null);
-  }, []);
+  }, [setDraft]);
 
   const finishDraft = useCallback(
     (end: Anchor | null) => {
@@ -640,7 +655,7 @@ export function RailwayEditor({
       // Stay in the track tool, ready for the next track.
       setSel(null);
     },
-    [connLocal, minLead],
+    [connLocal, minLead, setDoc, setDraft],
   );
 
   useMapEditing({
