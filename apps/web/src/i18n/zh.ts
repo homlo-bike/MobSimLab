@@ -476,6 +476,8 @@ export const zh: Messages = {
   "map.group.noise": "噪声地图",
   "map.group.journey": "出行规划",
   "map.group.agents": "AI 智能体场景",
+  "map.group.errors": "错误",
+  "map.group.warnings": "警告",
   "map.group.projectArea": "项目范围",
   "help.menu": "帮助",
   "help.tour": "开始导览",

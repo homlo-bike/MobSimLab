@@ -496,6 +496,8 @@ export const sw: Messages = {
   "map.group.noise": "Ramani ya kelele",
   "map.group.journey": "Kipanga safari",
   "map.group.agents": "Hali ya wakala wa AI",
+  "map.group.errors": "Hitilafu",
+  "map.group.warnings": "Tahadhari",
   "map.group.projectArea": "Eneo la mradi",
   "help.menu": "Msaada",
   "help.tour": "Anza ziara",

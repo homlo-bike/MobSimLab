@@ -494,6 +494,8 @@ export const bn: Messages = {
   "map.group.noise": "শব্দ মানচিত্র",
   "map.group.journey": "যাত্রা পরিকল্পক",
   "map.group.agents": "এআই এজেন্টের দৃশ্যকল্প",
+  "map.group.errors": "ত্রুটি",
+  "map.group.warnings": "সতর্কতা",
   "map.group.projectArea": "প্রকল্প এলাকা",
   "help.menu": "সহায়তা",
   "help.tour": "পরিচিতি ভ্রমণ করুন",

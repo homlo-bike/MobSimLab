@@ -495,6 +495,8 @@ export const hi: Messages = {
   "map.group.noise": "शोर मानचित्र",
   "map.group.journey": "यात्रा योजनाकार",
   "map.group.agents": "AI एजेंट परिदृश्य",
+  "map.group.errors": "त्रुटियाँ",
+  "map.group.warnings": "चेतावनियाँ",
   "map.group.projectArea": "परियोजना क्षेत्र",
   "help.menu": "सहायता",
   "help.tour": "परिचय यात्रा करें",

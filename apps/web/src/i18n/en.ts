@@ -491,6 +491,8 @@ export const en = {
   "map.group.noise": "Noise map",
   "map.group.journey": "Journey planner",
   "map.group.agents": "AI agent scenario",
+  "map.group.errors": "Errors",
+  "map.group.warnings": "Warnings",
   "map.group.projectArea": "Project area",
   "help.menu": "Help",
   "help.tour": "Take the tour",

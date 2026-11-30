@@ -497,6 +497,8 @@ export const ha: Messages = {
   "map.group.noise": "Taswirar hayaniya",
   "map.group.journey": "Mai tsara tafiya",
   "map.group.agents": "Yanayin wakilin AI",
+  "map.group.errors": "Kurakurai",
+  "map.group.warnings": "Gargaɗi",
   "map.group.projectArea": "Yankin aikin",
   "help.menu": "Taimako",
   "help.tour": "Fara rangadi",
