@@ -20,7 +20,8 @@ vi.mock("maplibre-gl", () => ({
       this.m.draggable = !!opts?.draggable;
       markers.push(this.m);
     }
-    setLngLat() {
+    setLngLat(ll?: [number, number]) {
+      if (ll) this.m.at = { lng: ll[0], lat: ll[1] };
       return this;
     }
     addTo() {
@@ -58,8 +59,10 @@ import {
   kindOf,
   newTrack,
   nextId,
+  rememberIds,
   updateSignal,
 } from "../src/features/railways/doc";
+import { sameAnchor } from "../src/features/railways/editorState";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
@@ -233,6 +236,95 @@ describe("railway document edits", () => {
     expect(out.switches).toEqual([]);
     // A sound drawing is handed back as it is.
     expect(repairAnchors(out)).toBe(out);
+  });
+
+  it("frees the branch of a deleted switch, so no track is left that cannot be seen", () => {
+    const base = emptyNetwork("regional_rail", ORIGIN);
+    const opts = {
+      tracks: 2 as const,
+      level: "street" as const,
+      power: "auto" as const,
+      use: "running" as const,
+    };
+    const main = { ...newTrack(base, { type: "free", x: 0, y: 0 }, opts), id: 10 };
+    const branch = {
+      ...newTrack(base, { type: "switch", switch: 11, leg: 0 }, opts),
+      id: 12,
+      end: { type: "free" as const, x: 900, y: 1500 },
+    };
+    let d: Network = { ...base, tracks: [{ ...main, end: { type: "free", x: 0, y: 2000 } }, branch] };
+    [d] = addSwitch(
+      { ...d, tracks: [d.tracks[0]!] },
+      { kind: "double_junction", track: 10, s: 700, element: "x", side: 1 },
+    );
+    d = { ...d, tracks: [...d.tracks, branch] };
+    expect(d.switches[0]!.id).toBe(11);
+    // The view knows where the leg is: the branch starts free there.
+    const placed = deleteElement(d, 11, () => [8, 760]);
+    expect(placed.switches).toEqual([]);
+    expect(placed.tracks[1]!.start).toEqual({ type: "free", x: 8, y: 760, level: "street" });
+    // The view does not know it and the branch has no corner point to start at: it goes with the switch.
+    expect(deleteElement(d, 11, () => null).tracks.map((t) => t.id)).toEqual([10]);
+    const cornered = { ...d, tracks: [d.tracks[0]!, { ...branch, points: [{ x: 300, y: 900 }] }] };
+    expect(deleteElement(cornered, 11, () => null).tracks[1]!.start).toEqual({
+      type: "free",
+      x: 300,
+      y: 900,
+      level: "street",
+    });
+  });
+
+  it("never gives the id of a deleted object to the next new one", () => {
+    let d = emptyNetwork("metro", ORIGIN);
+    const opts = { level: "street" as const, sides: 0, islands: 1, platformLength: 120 };
+    [d] = addStation(d, [0, 0], opts);
+    [d] = addStation(d, [500, 0], opts);
+    const fewer = rememberIds(
+      d,
+      deleteElement(d, 2, () => null),
+    );
+    expect(fewer.stations.map((s) => s.id)).toEqual([1]);
+    expect(nextId(fewer)).toBe(3);
+    const [again, id] = addStation(fewer, [900, 0], opts);
+    expect(id).toBe(3);
+    // Once a newer object holds the highest id, nothing has to be remembered any more.
+    const clean = rememberIds(fewer, again);
+    expect(clean.last_id).toBeUndefined();
+    // Deleting an older object needs no note either: the drawing is handed back as it is.
+    const older = deleteElement(clean, 1, () => null);
+    expect(rememberIds(clean, older)).toBe(older);
+    // The note survives further changes while it is needed.
+    const moved = { ...fewer, stations: fewer.stations.map((s) => ({ ...s, x: 5 })) };
+    expect(rememberIds(fewer, moved).last_id).toBe(2);
+  });
+
+  it("knows two anchors as the same connection whatever order their fields are saved in", () => {
+    // As made here, as the engine writes them, and as the database hands a saved drawing back.
+    expect(
+      sameAnchor(
+        { type: "switch", switch: 11, leg: 0 },
+        JSON.parse('{"leg":0,"switch":11,"type":"switch"}') as Network["tracks"][number]["start"],
+      ),
+    ).toBe(true);
+    expect(
+      sameAnchor(
+        { type: "station", station: 2, end: 0, tracks: [1, 2] },
+        JSON.parse(
+          '{"end":0,"type":"station","tracks":[1,2],"station":2}',
+        ) as Network["tracks"][number]["start"],
+      ),
+    ).toBe(true);
+    expect(
+      sameAnchor(
+        { type: "station", station: 2, end: 0, tracks: [1, 2] },
+        { type: "station", station: 2, end: 0, tracks: [2, 3] },
+      ),
+    ).toBe(false);
+    expect(sameAnchor({ type: "switch", switch: 11, leg: 0 }, { type: "switch", switch: 11, leg: 1 })).toBe(
+      false,
+    );
+    expect(sameAnchor({ type: "free", x: 1, y: 2 }, { type: "free", x: 1, y: 2, level: null })).toBe(true);
+    expect(sameAnchor({ type: "free", x: 1, y: 2 }, { type: "switch", switch: 1, leg: 0 })).toBe(false);
   });
 
   it("deletes the switches on a deleted track", () => {
@@ -1489,6 +1581,179 @@ describe("Railway editor", () => {
     expect(await screen.findByText("Service lines · 1")).toBeTruthy();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(await screen.findByText("Service lines · 0")).toBeTruthy();
+  });
+  /** Two four-track stations 2 km apart, as in the reproduction notes of the Syria test run. */
+  function twoStations(): Network {
+    const st = (id: number, name: string, y: number) => ({
+      id,
+      name,
+      x: 0,
+      y,
+      level: "street" as const,
+      rotation_deg: 90,
+      side_platforms: 2,
+      island_platforms: 1,
+      platform_length_m: 170,
+    });
+    return { ...emptyNetwork("regional_rail", ORIGIN), stations: [st(1, "A", 0), st(2, "B", 2000)] };
+  }
+
+  it("connects a loose end dragged onto a connection point", async () => {
+    const base = twoStations();
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(
+            base,
+            { type: "station", station: 1, end: 1, tracks: [0] },
+            { tracks: 1, level: "street", power: "none", use: "running" },
+          ),
+          id: 10,
+          end: { type: "free", x: 0, y: 1600, level: "street" },
+          points: [{ x: 0, y: 800, level: "street" }],
+        },
+      ],
+    };
+    const e = await loadRailEngine();
+    const built = e.build(saved, null);
+    e.dispose();
+    const target = built.connections.find(
+      (c) => c.anchor.type === "station" && c.anchor.station === 2 && c.anchor.end === 0 && c.tracks === 1,
+    )!;
+    const loose = built.handles.find((h) => "track" in h && h.kind === "end")!;
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    (map as unknown as { queryRenderedFeatures: () => unknown[] }).queryRenderedFeatures = () => [
+      { properties: { ref: 10 } },
+    ];
+    markers.length = 0;
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
+    const near = (m: (typeof markers)[number]) =>
+      Math.hypot(m.at.lng - loose.lonlat[0], m.at.lat - loose.lonlat[1]) < 1e-7;
+    await waitFor(() => expect(markers.some((m) => m.draggable && !m.removed && near(m))).toBe(true));
+    const handle = markers.find((m) => m.draggable && !m.removed && near(m))!;
+    act(() => handle.on.get("dragstart")!());
+    handle.at = { lng: target.lonlat[0], lat: target.lonlat[1] };
+    act(() => handle.on.get("dragend")!());
+    // It joins that end of the station (among dots that are one target on screen, the track that runs through).
+    await waitFor(() =>
+      expect((onDocChange.mock.lastCall![0] as Network).tracks[0]!.end).toMatchObject({
+        type: "station",
+        station: 2,
+        end: 0,
+      }),
+    );
+  });
+
+  it("does not end the branch of a new turnout on the leg it starts from", async () => {
+    const base = twoStations();
+    const opts = {
+      tracks: 2 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(base, { type: "station", station: 1, end: 1, tracks: [1, 2] }, opts),
+          id: 10,
+          end: { type: "station", station: 2, end: 0, tracks: [1, 2] },
+        },
+      ],
+    };
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    // On the track 700 m north of station A.
+    const on: [number, number] = [ORIGIN[0], ORIGIN[1] + 700 / 111_000];
+    const click = (ll: [number, number], detail = 1) =>
+      act(() =>
+        handlers.get("click")!({
+          lngLat: { lng: ll[0], lat: ll[1] },
+          point: project(ll),
+          originalEvent: { detail },
+        }),
+      );
+    click(on);
+    const doc = () => onDocChange.mock.lastCall![0] as Network;
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    await screen.findByText(/Drawing track/);
+    // The first click of the branch lands where the turnout is: the leg it started from is under it.
+    const leg = async () => {
+      const e = await loadRailEngine();
+      const c = e
+        .build(doc(), null)
+        .connections.find((x) => x.anchor.type === "switch" && x.anchor.leg === 0)!;
+      e.dispose();
+      return c.lonlat;
+    };
+    const at = await leg();
+    click(at);
+    click([at[0] + 0.004, at[1] + 0.002]);
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() => expect(doc().tracks).toHaveLength(2));
+    // One branch from the switch, with length; no track from the leg back to itself.
+    const branch = doc().tracks[1]!;
+    expect(branch.start).toMatchObject({ type: "switch", leg: 0 });
+    expect(branch.end).toMatchObject({ type: "free" });
+    // A double-click that ended a track does not start the next one with its second click.
+    click([at[0] + 0.004, at[1] + 0.002], 2);
+    expect(screen.queryByText(/Drawing track/)).toBeNull();
+  });
+
+  it("keeps the tool and the map view when undo opens the editor again", async () => {
+    const saved = lineAcross("tram");
+    const { map } = fakeMap();
+    const editor = (key: number, initial: Network) => (
+      <RailwayEditor
+        key={key}
+        map={map}
+        optsKey="test.undo"
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={initial}
+      />
+    );
+    const { rerender, unmount } = render(editor(1, saved));
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    // Undo: the workspace opens the editor again from the drawing as it was.
+    rerender(editor(2, { ...saved, tracks: [] }));
+    await screen.findByText(/\d+ errors?/);
+    expect(screen.getByRole("button", { name: /^Track/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(map.fitBounds).toHaveBeenCalledTimes(1);
+    // Opened afresh later, the tool starts as always, with the map on the drawing.
+    unmount();
+    await new Promise((r) => setTimeout(r, 5));
+    render(editor(3, saved));
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(2));
+    expect(screen.getByRole("button", { name: /Station/ }).getAttribute("aria-pressed")).toBe("true");
   });
 });
 

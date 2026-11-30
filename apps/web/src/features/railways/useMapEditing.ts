@@ -84,6 +84,8 @@ export function useMapEditing({
     pt: { x: number; y: number },
     wantTracks: number | null,
     from?: [number, number] | null,
+    /** An anchor that is no hit: the start of the track being drawn. */
+    not?: Anchor | null,
   ) => ConnectionView | null;
   /** Whether a station end with connections for `wantTracks` tracks is within `px` of a point. */
   stationEndNear: (pt: { x: number; y: number }, px: number, wantTracks: number) => boolean;
@@ -217,6 +219,8 @@ export function useMapEditing({
         const snap = snapAt(ev.point);
         const p = snap ? e.toLocal(s.doc.origin, snap.lonlat) : at;
         if (!s.draft) {
+          // The second click of a double-click that ended a track does not start the next one.
+          if ((ev.originalEvent?.detail ?? 1) > 1) return;
           const c = connectionAt(ev.point, s.trackOpts.tracks);
           const te = c ? null : trackEndAt(ev.point, null);
           if (c) startDraft(c.anchor, s.doc, c.level, c.tracks === 2 ? 2 : 1);
@@ -230,7 +234,7 @@ export function useMapEditing({
         }
         const dr = faced(s.draft, p);
         latest.current.draft = dr;
-        const c = connectionAt(ev.point, dr.tracks, comesFrom(dr));
+        const c = connectionAt(ev.point, dr.tracks, comesFrom(dr), dr.start);
         if (c) return finishDraft(c.anchor);
         const te = trackEndAt(ev.point, dr.tracks);
         if (te) return finishDraft({ type: "free", x: te.x, y: te.y, level: te.level });
@@ -399,7 +403,8 @@ export function useMapEditing({
       if (s.tool === "track" && s.draft) {
         const origin = s.doc.origin;
         const here = e.toLocal(origin, ll);
-        const conn = connectionAt(ev.point, s.draft.tracks, comesFrom(faced(s.draft, here)));
+        const drawn = faced(s.draft, here);
+        const conn = connectionAt(ev.point, s.draft.tracks, comesFrom(drawn), drawn.start);
         const te = conn ? null : trackEndAt(ev.point, s.draft.tracks);
         const follow = (at: [number, number]) => {
           cancelAnimationFrame(frame);
