@@ -52,6 +52,7 @@ import {
   addSwitch,
   autoLeads,
   deleteElement,
+  repairAnchors,
   resetSignals,
   emptyNetwork,
   kindOf,
@@ -168,6 +169,70 @@ describe("railway document edits", () => {
     expect(out.stations).toHaveLength(0);
     expect(out.tracks[0]!.end).toEqual({ type: "free", x: -65, y: 1.8, level: "underground" });
     expect(out.tracks[0]!.start).toEqual({ type: "free", x: -300, y: 0, level: "underground" });
+  });
+
+  it("never leaves a track pointing at a deleted station, also when the view cannot place its end", () => {
+    let d = emptyNetwork("metro", ORIGIN);
+    [d] = addStation(d, [40, 10], { level: "street", sides: 0, islands: 1, platformLength: 120 });
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "auto" as const,
+      use: "running" as const,
+    };
+    const t = newTrack(d, { type: "free", x: -300, y: 0 }, opts);
+    d = { ...d, tracks: [{ ...t, end: { type: "station", station: 1, end: 0, tracks: [0] } }] };
+    // The view knows no place for the end: it becomes a free end at the middle of the deleted station.
+    const out = deleteElement(d, 1, () => null);
+    expect(out.tracks[0]!.end).toEqual({ type: "free", x: 40, y: 10, level: "street" });
+  });
+
+  it("repairs a saved drawing whose tracks point at a station or switch that is gone", () => {
+    const base = emptyNetwork("metro", ORIGIN);
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "auto" as const,
+      use: "running" as const,
+    };
+    const ghost = { type: "station" as const, station: 77, end: 0, tracks: [0] };
+    const a = { ...newTrack(base, { type: "free", x: 0, y: 0 }, opts), id: 1 };
+    const withCorner = {
+      ...a,
+      end: ghost,
+      points: [
+        { x: 200, y: 0 },
+        { x: 400, y: 50 },
+      ],
+    };
+    const bare = { ...a, id: 2, start: ghost, end: { type: "free" as const, x: 900, y: 0 } };
+    const fromSwitch = {
+      ...a,
+      id: 3,
+      start: { type: "switch" as const, switch: 5, leg: 2 },
+      points: [{ x: 10, y: 80 }],
+    };
+    const sound = { ...a, id: 4, end: { type: "free" as const, x: 0, y: 500 } };
+    const doc: Network = {
+      ...base,
+      tracks: [withCorner, bare, fromSwitch, sound],
+      // A switch on the track that has to go, and one on a track that never existed.
+      switches: [
+        { id: 5, kind: "turnout", track: 2, s: 50, element: "x", side: 1 },
+        { id: 6, kind: "turnout", track: 99, s: 50, element: "x", side: 1 },
+      ] as Network["switches"],
+    };
+    const out = repairAnchors(doc);
+    // The track with corner points ends at its last one; the one without any is removed with its switch,
+    // and the track that left from that switch starts at its first corner point.
+    expect(out.tracks.map((t) => t.id)).toEqual([1, 3, 4]);
+    expect(out.tracks[1]!.start).toEqual({ type: "free", x: 10, y: 80, level: "street" });
+    expect(out.tracks[1]!.points).toEqual([]);
+    expect(out.tracks[0]!.end).toEqual({ type: "free", x: 400, y: 50, level: "street" });
+    expect(out.tracks[0]!.points).toEqual([{ x: 200, y: 0 }]);
+    expect(out.switches).toEqual([]);
+    // A sound drawing is handed back as it is.
+    expect(repairAnchors(out)).toBe(out);
   });
 
   it("deletes the switches on a deleted track", () => {

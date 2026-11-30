@@ -11,6 +11,7 @@ import type { StreetSetup } from "../street-setup/types";
 import {
   autoLeads,
   deleteElement,
+  repairAnchors,
   emptyNetwork,
   isEmptyDrawing,
   newTrack,
@@ -210,7 +211,8 @@ export function RailwayEditor({
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
-  const [doc, setDocState] = useState<Network | null>(initial);
+  // A drawing saved with tracks that point at a deleted station is repaired as it opens.
+  const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
   const planned = usePlannedModes();
   const plannedRail = offeredModes(RAIL_MODES, (m) => m.id, planned);

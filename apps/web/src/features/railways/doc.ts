@@ -312,8 +312,11 @@ export function deleteElement(
     goneSwitches = switches.filter((s) => s.track === id).map((s) => s.id);
   }
   switches = switches.filter((s) => !goneSwitches.includes(s.id));
+  const gone = kind === "station" ? doc.stations.find((s) => s.id === id) : undefined;
   const free = (a: Anchor, level: Level): Anchor => {
-    const p = anchorAt(a);
+    // Where the connection was; when the view does not know it (the drawing was still being worked out, or the
+    // track joined station tracks that no longer exist), the middle of the deleted station.
+    const p = anchorAt(a) ?? (gone && a.type === "station" ? [gone.x, gone.y] : null);
     return p ? { type: "free", x: p[0], y: p[1], level } : a;
   };
   const fix = (a: Anchor, t: Track): Anchor => {
@@ -322,7 +325,56 @@ export function deleteElement(
     return a;
   };
   tracks = tracks.map((t) => ({ ...t, start: fix(t.start, t), end: t.end ? fix(t.end, t) : null }));
-  return { ...doc, stations, tracks, switches };
+  // Whatever still points at something deleted is cut loose, never left behind as a track nobody can see.
+  return repairAnchors({ ...doc, stations, tracks, switches });
+}
+
+/**
+ * Purpose: a drawing in which no track starts or ends at a station or switch that is gone, and no switch sits on
+ * a track that is gone. Such a track cannot be worked out, so it was neither drawn nor selectable (a ghost).
+ * Its loose end becomes a free end at its nearest corner point; a track with no corner point left to end at is
+ * removed, with the switches on it.
+ * Output: the same object when nothing was wrong.
+ */
+export function repairAnchors(doc: Network): Network {
+  let { tracks, switches } = doc;
+  let changed = false;
+  // Removing a track can orphan a switch, and that the tracks leaving from it: repeat until nothing changes.
+  for (let again = true; again;) {
+    again = false;
+    const stationIds = new Set(doc.stations.map((s) => s.id));
+    const trackIds = new Set(tracks.map((t) => t.id));
+    const kept = switches.filter((w) => trackIds.has(w.track));
+    if (kept.length !== switches.length) {
+      switches = kept;
+      again = true;
+    }
+    const switchIds = new Set(switches.map((w) => w.id));
+    const lost = (a: Anchor | null | undefined) =>
+      !!a &&
+      ((a.type === "station" && !stationIds.has(a.station)) ||
+        (a.type === "switch" && !switchIds.has(a.switch)));
+    const next: Track[] = [];
+    for (const t of tracks) {
+      let fixed: Track | null = t;
+      if (lost(fixed.start)) fixed = looseEnd(fixed, "start");
+      if (fixed && lost(fixed.end)) fixed = looseEnd(fixed, "end");
+      if (fixed !== t) again = true;
+      if (fixed) next.push(fixed);
+    }
+    tracks = next;
+    changed ||= again;
+  }
+  return changed ? { ...doc, tracks, switches } : doc;
+}
+
+/** Purpose: a track whose start or end lost its station or switch, ending at its nearest corner point; null without one. */
+function looseEnd(t: Track, which: "start" | "end"): Track | null {
+  const p = which === "start" ? t.points[0] : t.points[t.points.length - 1];
+  if (!p) return null;
+  const points = which === "start" ? t.points.slice(1) : t.points.slice(0, -1);
+  const free: Anchor = { type: "free", x: p.x, y: p.y, level: p.level ?? t.level };
+  return { ...t, points, [which]: free };
 }
 
 /** Purpose: replace one element by id with an updated copy. */

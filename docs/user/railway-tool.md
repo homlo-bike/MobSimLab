@@ -47,6 +47,8 @@ The commuter and regional rail examples show a tram line crossing the railway on
 - The level is street, underground (−1, −2) or elevated (+1, +2). Underground stations show thick box walls; elevated stations show the deck edge.
 - Each end of a station has connection points: one per station track and one for each pair of tracks. Tracks start and end there and leave the station in a straight line.
 
+Deleting a station keeps the tracks that ran to it: each ends in a free end where it met the station. A drawing saved by an earlier version with tracks still pointing at a deleted station is repaired when it opens, so those tracks can be seen and selected again.
+
 ## Draw tracks
 
 1. Choose **Track** (T) and set single or double track, level, electrification and use (running or storage) in the panel.
