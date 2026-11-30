@@ -2,6 +2,7 @@
  * Country price levels and exchange rates for the cost tables (ADR-0039): the API reads the country of a
  * point from the OpenStreetMap boundaries and the World Bank's indicators for it (apps/api/src/economy).
  */
+import { limitMapData } from "../../geodata/mapRequests";
 import { withProjectFacts } from "../../geodata/projectData";
 import { currencyOf } from "./currencies";
 import { withApiMsg } from "../../i18n/engine";
@@ -139,8 +140,11 @@ export function economyApi(fetchImpl: typeof fetch = (...a) => fetch(...a)): Eco
   };
   return {
     countryAt: ([lon, lat]) =>
-      once<PlaceCountry>(
-        withProjectFacts(`/api/economy/country-at?lon=${lon.toFixed(4)}&lat=${lat.toFixed(4)}`),
+      // Found live from OpenStreetMap the first time: it takes its turn with the other map data.
+      limitMapData(() =>
+        once<PlaceCountry>(
+          withProjectFacts(`/api/economy/country-at?lon=${lon.toFixed(4)}&lat=${lat.toFixed(4)}`),
+        ),
       ),
     countries: () =>
       once<{ countries: WbCountry[] }>(withProjectFacts("/api/economy/countries")).then((r) => r.countries),

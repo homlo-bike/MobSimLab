@@ -3,6 +3,7 @@
  * WorldPop population of station catchments, OpenStreetMap buildings and places (schools, universities,
  * hospitals, clinics) by zoom-14 tile, and the OpenStreetMap areas a region can be imported from.
  */
+import { limitMapData } from "../../geodata/mapRequests";
 import { BUILDING_TILE_ZOOM, buildingTiles } from "../noise/buildings";
 import type { BuildingIn, CountryFigures, PlaceIn } from "./model";
 import type { LonLat } from "./regions";
@@ -101,6 +102,11 @@ export function benefitsApi(
   };
   const get = <T>(path: string) =>
     once(path, () => fetchImpl(path, { credentials: "same-origin" }).then((r) => json<T>(r)));
+  // Map data that may come live from OpenStreetMap leaves connections free for the rest of the page.
+  const getMap = <T>(path: string) =>
+    once(path, () =>
+      limitMapData(() => fetchImpl(path, { credentials: "same-origin" }).then((r) => json<T>(r))),
+    );
   return {
     indicators: (code) =>
       get<BenefitIndicators>(withProjectFacts(`/api/benefits/indicators?code=${encodeURIComponent(code)}`)),
@@ -118,15 +124,15 @@ export function benefitsApi(
         ),
       ),
     buildingTile: (x, y) =>
-      get<{ buildings?: BuildingIn[] }>(
+      getMap<{ buildings?: BuildingIn[] }>(
         withProject(`/api/street-network/building-tiles/${BUILDING_TILE_ZOOM}/${x}/${y}`),
       ).then((r) => r.buildings ?? []),
     placeTile: (x, y) =>
-      get<{ places?: PlaceIn[] }>(
+      getMap<{ places?: PlaceIn[] }>(
         withProject(`/api/street-network/place-tiles/${BUILDING_TILE_ZOOM}/${x}/${y}`),
       ).then((r) => r.places ?? []),
     osmAreas: ([lon, lat]) =>
-      get<{ areas: OsmArea[] }>(
+      getMap<{ areas: OsmArea[] }>(
         withProjectFacts(`/api/benefits/osm-areas?lon=${lon.toFixed(6)}&lat=${lat.toFixed(6)}`),
       ).then((r) => r.areas),
   };
