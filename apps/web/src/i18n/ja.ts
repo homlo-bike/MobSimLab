@@ -284,6 +284,11 @@ export const ja: Messages = {
   "gis.areas": "地域を描くか OpenStreetMap から取り込む",
   "gis.streets": "道路構成：バス・自転車・路面電車レーン、速度、架線",
   "gis.walk": "徒歩15分圏と空白地帯",
+  "gisx.title": "GIS 用にネットワークを書き出す",
+  "gisx.intro":
+    "道路上の路線と停留所、鉄道路線、駅と線路、車庫を属性付きで WGS 84 で書き出します。QGIS、ArcGIS、CAD で開けます。",
+  "gisx.empty": "書き出すものがまだありません。先に路線を描いてください。",
+  "gisx.failed": "書き出しに失敗しました: {error}",
   "gis.spacing": "停留所の間隔",
 
   "tables.title": "表",
@@ -485,6 +490,14 @@ export const ja: Messages = {
     "1 ピクセル約 10 m の衛星画像：土地利用の把握には適していますが、線路や縁石を描くには粗すぎます。",
   "map.imageryDate": "画像の日付",
   "map.projectLayers": "プロジェクトのレイヤー",
+  "map.cvd": "色覚プレビュー",
+  "map.cvd.none": "通常の色覚",
+  "map.cvd.protanopia": "1型2色覚（赤錐体なし）",
+  "map.cvd.deuteranopia": "2型2色覚（緑錐体なし）",
+  "map.cvd.tritanopia": "3型2色覚（青錐体なし）",
+  "map.cvd.achromatopsia": "1色覚（色なし）",
+  "map.cvd.hint":
+    "この色覚の人に見える地図を表示し、路線の色や帯が見分けられるかを確認できます。このブラウザータブだけのプレビューで、書き出しの色は変わりません。",
   "map.noLayers": "描いた路線や結果がここに表示されます。",
   "map.group.streetLines": "道路路線",
   "map.group.railways": "鉄道",

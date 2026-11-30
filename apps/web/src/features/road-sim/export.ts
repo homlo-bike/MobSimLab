@@ -1,0 +1,124 @@
+/**
+ * A road run's results as Parquet tables for Python, R, DuckDB and GIS tools: the lines' measures, the
+ * vehicles' trajectories and stop times, the events (gridlock, empty battery, not back in the depot) and the
+ * places where time was lost. Tables with a place are GeoParquet (points in WGS 84).
+ */
+import type { Column } from "./parquet";
+import type { Replay, RoadResult } from "./types";
+
+export interface RoadTable {
+  /** File name without extension. */
+  name: string;
+  columns: Column[];
+}
+
+const STOP_KINDS = ["along", "first", "back_at_first"] as const;
+
+/** Columns from rows: every key of `spec` becomes a column of its type. */
+function table<R>(
+  name: string,
+  rows: readonly R[],
+  spec: Record<string, [Column["type"], (r: R) => number | string | [number, number] | null | undefined]>,
+): RoadTable {
+  return {
+    name,
+    columns: Object.entries(spec).map(([column, [type, of]]) => {
+      const values = rows.map((r) => {
+        const x = of(r);
+        if (x === undefined || x === null) return null;
+        return typeof x === "number" && !Number.isFinite(x) ? null : x;
+      });
+      return { name: column, type, values } as Column;
+    }),
+  };
+}
+
+/**
+ * Purpose: the tables of a road run.
+ * Inputs: the run's result; its replay (the vehicles' tracks and stop times), or null when it has none.
+ * Output: `lines`, `events`, `hotspots`, and with a replay `trajectories` and `stop_times`. Times are seconds
+ * after midnight. Tables with no rows are left out.
+ */
+export function roadTables(result: RoadResult, replay: Replay | null): RoadTable[] {
+  const lineName = new Map(result.lines.map((l) => [l.index, l.name]));
+  const tables: RoadTable[] = [
+    table("lines", result.lines, {
+      line_index: ["int", (l) => l.index],
+      line: ["text", (l) => l.name],
+      mode: ["text", (l) => l.mode],
+      energy: ["text", (l) => l.energy],
+      problem: ["text", (l) => l.problem],
+      vehicles: ["int", (l) => l.vehicles],
+      trips: ["int", (l) => l.trips],
+      trips_run: ["int", (l) => l.trips_run],
+      circuit_m: ["double", (l) => l.circuit_m],
+      cycle_s: ["double", (l) => l.cycle_s],
+      planned_run_s: ["double", (l) => l.planned_run_s],
+      run_cycle_s: ["double", (l) => l.run_cycle_s],
+      speed_kmh: ["double", (l) => l.speed_kmh],
+      punctuality: ["double", (l) => l.punctuality],
+      mean_delay_s: ["double", (l) => l.mean_delay_s],
+      p95_delay_s: ["double", (l) => l.p95_delay_s],
+      bunched_share: ["double", (l) => l.bunched_share],
+      lost_traffic_s: ["double", (l) => l.lost_traffic_s],
+      lost_signals_s: ["double", (l) => l.lost_signals_s],
+      back_in_depot: ["int", (l) => l.back_in_depot],
+      energy_kwh: ["double", (l) => l.energy_use?.kwh],
+      energy_km: ["double", (l) => l.energy_use?.km],
+      kwh_per_km: ["double", (l) => l.energy_use?.kwh_per_km],
+      battery_kwh: ["double", (l) => l.energy_use?.battery_kwh],
+      min_charge_share: ["double", (l) => l.energy_use?.min_charge_share],
+      ran_out: ["int", (l) => l.energy_use?.ran_out],
+    }),
+    table("events", result.events, {
+      kind: ["text", (e) => e.kind],
+      t_s: ["double", (e) => e.t],
+      vehicle: ["text", (e) => e.vehicle],
+      line_index: ["int", (e) => e.line],
+      line: ["text", (e) => lineName.get(e.line)],
+      geometry: ["point", (e) => e.lonlat],
+    }),
+    table("hotspots", result.hotspots ?? [], {
+      kind: ["text", (h) => h.kind],
+      street: ["text", (h) => h.name || null],
+      lost_s: ["double", (h) => h.lost_s],
+      lines: ["text", (h) => h.lines.map((i) => lineName.get(i) ?? `${i}`).join(", ")],
+      geometry: ["point", (h) => h.lonlat],
+    }),
+  ];
+  if (replay) {
+    const names = new Map(replay.lines.map((l) => [l.index, l.name]));
+    const samples: { v: Replay["vehicles"][number]; i: number }[] = [];
+    const stops: { v: Replay["vehicles"][number]; i: number }[] = [];
+    for (const v of replay.vehicles) {
+      if (v.f0 >= 0) for (let i = 0; i + 4 < v.s.length; i += 5) samples.push({ v, i });
+      for (let i = 0; i + 3 < (v.st?.length ?? 0); i += 4) stops.push({ v, i });
+    }
+    const reached = (x: number) => (x >= 0 ? x : null);
+    tables.push(
+      table("trajectories", samples, {
+        vehicle: ["text", ({ v }) => v.id],
+        line_index: ["int", ({ v }) => v.line],
+        line: ["text", ({ v }) => names.get(v.line)],
+        t_s: ["double", ({ v, i }) => replay.begin + (v.f0 + i / 5) * replay.frame_s],
+        speed_kmh: ["double", ({ v, i }) => v.s[i + 3]],
+        heading_deg: ["double", ({ v, i }) => v.s[i + 2]],
+        charge_pct: ["double", ({ v, i }) => reached(v.s[i + 4]!)],
+        geometry: ["point", ({ v, i }) => [v.s[i]! / 1e5, v.s[i + 1]! / 1e5]],
+      }),
+      table("stop_times", stops, {
+        vehicle: ["text", ({ v }) => v.id],
+        line_index: ["int", ({ v }) => v.line],
+        line: ["text", ({ v }) => names.get(v.line)],
+        stop_seq: ["int", ({ i }) => i / 4 + 1],
+        kind: ["text", ({ v, i }) => STOP_KINDS[v.st![i + 3]!] ?? null],
+        planned_departure_s: ["double", ({ v, i }) => v.st![i]],
+        arrival_s: ["double", ({ v, i }) => reached(v.st![i + 1]!)],
+        departure_s: ["double", ({ v, i }) => reached(v.st![i + 2]!)],
+        // Late (positive) or early leaving the stop; unknown when the vehicle did not get there.
+        delay_s: ["double", ({ v, i }) => (v.st![i + 2]! >= 0 ? v.st![i + 2]! - v.st![i]! : null)],
+      }),
+    );
+  }
+  return tables.filter((t) => (t.columns[0]?.values.length ?? 0) > 0);
+}

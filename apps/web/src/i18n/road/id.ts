@@ -66,6 +66,10 @@ export const roadId = {
   "road.replay": "Putar ulang",
   "road.replay.loading": "Memuat putar ulang…",
   "road.replay.failed": "Putar ulang tidak dapat dimuat: {error}",
+  "road.parquet": "Unduh hasil sebagai Parquet",
+  "road.parquet.note":
+    "Sebuah zip berisi tabel Parquet untuk Python, R, DuckDB, dan GIS: jalur, lintasan kendaraan, waktu di halte, kejadian, dan tempat waktu terbuang. Tabel yang memuat tempat berformat GeoParquet.",
+  "road.parquet.failed": "Hasil tidak dapat diunduh: {error}",
   "road.play": "Putar",
   "road.pause": "Jeda",
   "road.reset": "Atur ulang",

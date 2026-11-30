@@ -1114,7 +1114,10 @@ export const editorsZu = {
   "jp.set.minChange": "Ukushintsha esiteshini esifanayo (s)",
   "jp.set.maxRides": "Inani eliphezulu lezimoto",
   "jp.walkNote":
-    "Ukuhamba ngezinyawo kuyibanga lomugqa oqondile × 1.3 kuze kube khona inethiwekhi yokuhamba ngezinyawo. Amanani azenzakalelayo avela emtapweni wolwazi wemicabango.",
+    "Imigwaqo ezungeze u-A no-B ayikwazanga ukulayishwa, ngakho ukuhamba ngezinyawo kuyibanga lomugqa oqondile × 1.3. Amanani azenzakalelayo avela kumtapo wokucabangela.",
+  "jp.walkStreets":
+    "Ukuhamba ngezinyawo ukusuka ku-A nokuya ku-B kulandela imigwaqo, kanye nemithambeka yayo nokulinda ezindaweni zokuwela ezinamarobhothi. Ukuhamba ngezinyawo lapho kushintshwa kuyibanga lomugqa oqondile × 1.3. Amanani azenzakalelayo avela kumtapo wokucabangela.",
+  "jp.walkStreetsLoading": "Kulayishwa imigwaqo yokuhamba ngezinyawo…",
   "jp.slopeNote":
     "Isikhathi sokuhamba sibalwa emthambekeni ophakathi kweziphetho zakho ezimbili (umsebenzi wokuhamba kaTobler nobude bomhlaba): ukwenyuka nokwehla okuqinile kuthatha isikhathi eside.",
   "jp.slopeNoHeights": "Ubude bomhlaba abulayishekanga, ngakho ukuhamba kubalwa njengasendaweni eyisicaba.",

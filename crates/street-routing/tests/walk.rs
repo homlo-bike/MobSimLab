@@ -495,3 +495,35 @@ fn height_count_must_match_the_cells() {
     let mut g = hill();
     assert!(g.set_cell_heights(10.0, &[Some(1.0)]).is_err());
 }
+
+#[test]
+fn walk_paths_follow_the_streets_in_walking_order() {
+    let g = grid().graph();
+    let s = WalkSettings::default();
+    let at = |x: f64, y: f64| {
+        let (lon, lat) = ll(x, y);
+        [lon, lat]
+    };
+    // 20 m off the street at both ends, three blocks east and two north.
+    let (a, b) = (at(0.0, 20.0 - 100.0), at(300.0, 120.0));
+    let out = g.walk_paths(a, &[b, at(50_000.0, 0.0)], true, 3600.0, &s);
+    let w = out[0].as_ref().expect("a walk");
+    assert!(out[1].is_none(), "a point off the network has no walk");
+    // 20 m to the street, then at least 300 m east and 200 m north, then 20 m off it.
+    assert!((w.distance_m - 540.0).abs() < 45.0, "{}", w.distance_m);
+    assert!((w.duration_s - w.distance_m / (4.5 / 3.6)).abs() < 1.0);
+    assert_eq!(w.path.first(), Some(&a));
+    assert_eq!(w.path.last(), Some(&b));
+    // Every step of the path runs along a street: east-west or north-south.
+    for p in w.path[1..w.path.len() - 1].windows(2) {
+        let (dx, dy) = ((p[1][0] - p[0][0]) / DLON, (p[1][1] - p[0][1]) / DLAT);
+        assert!(dx.abs() < 0.5 || dy.abs() < 0.5, "{dx} {dy}");
+    }
+    // Walking to the point is the same walk the other way round.
+    let back = g.walk_paths(a, &[b], false, 3600.0, &s)[0].clone().unwrap();
+    assert!((back.distance_m - w.distance_m).abs() < 1e-6);
+    assert_eq!(back.path.first(), Some(&b));
+    assert_eq!(back.path.last(), Some(&a));
+    // Too long for the limit.
+    assert!(g.walk_paths(a, &[b], true, 60.0, &s)[0].is_none());
+}

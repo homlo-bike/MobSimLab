@@ -66,6 +66,10 @@ export const roadBn = {
   "road.replay": "রিপ্লে",
   "road.replay.loading": "রিপ্লে লোড হচ্ছে…",
   "road.replay.failed": "রিপ্লে লোড করা যায়নি: {error}",
+  "road.parquet": "ফলাফল Parquet হিসেবে ডাউনলোড করুন",
+  "road.parquet.note":
+    "Python, R, DuckDB ও GIS-এর জন্য Parquet টেবিলের একটি zip: লাইন, গাড়ির গতিপথ, স্টপের সময়, ঘটনা এবং যেখানে সময় নষ্ট হয়েছে সেই জায়গাগুলো। জায়গাসহ টেবিলগুলো GeoParquet।",
+  "road.parquet.failed": "ফলাফল ডাউনলোড করা যায়নি: {error}",
   "road.play": "চালান",
   "road.pause": "বিরতি",
   "road.reset": "রিসেট",

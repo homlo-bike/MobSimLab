@@ -286,6 +286,11 @@ export const tr: Messages = {
   "gis.areas": "Alan çizin veya OpenStreetMap'ten içe aktarın",
   "gis.streets": "Sokak düzeni: otobüs, bisiklet ve tramvay şeritleri, hızlar, havai hat",
   "gis.walk": "15 dakikalık yürüme kapsamı ve boşluklar",
+  "gisx.title": "Ağı CBS için dışa aktar",
+  "gisx.intro":
+    "Sokak hatları ve duraklar, demiryolu hatları, istasyonlar ve raylar ile depolar, öznitelikleriyle birlikte, WGS 84'te. QGIS, ArcGIS ve CAD'de açılır.",
+  "gisx.empty": "Henüz dışa aktarılacak bir şey yok: önce bir hat çizin.",
+  "gisx.failed": "Dışa aktarma başarısız oldu: {error}",
   "gis.spacing": "Durak aralıkları",
 
   "tables.title": "Tablolar",
@@ -487,6 +492,14 @@ export const tr: Messages = {
     "Piksel başına yaklaşık 10 m uydu görüntüsü: arazi kullanımını görmek için iyi, ray veya bordür çizmek için fazla kaba.",
   "map.imageryDate": "Görüntü tarihi",
   "map.projectLayers": "Proje katmanları",
+  "map.cvd": "Renk görme önizlemesi",
+  "map.cvd.none": "Normal renk görme",
+  "map.cvd.protanopia": "Protanopi (kırmızı koni yok)",
+  "map.cvd.deuteranopia": "Döteranopi (yeşil koni yok)",
+  "map.cvd.tritanopia": "Tritanopi (mavi koni yok)",
+  "map.cvd.achromatopsia": "Akromatopsi (renk yok)",
+  "map.cvd.hint":
+    "Haritayı bu renk görmeye sahip kişilerin gördüğü gibi gösterir; hat renklerinin ve bantların ayırt edilebildiğini denetlemek içindir. Yalnızca bu tarayıcı sekmesinde bir önizlemedir; dışa aktarımlar renklerini korur.",
   "map.noLayers": "Çizdiğiniz hatlar ve sonuçlar burada görünür.",
   "map.group.streetLines": "Cadde hatları",
   "map.group.railways": "Demiryolları",

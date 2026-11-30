@@ -1096,7 +1096,10 @@ export const editorsNl = {
   "jp.set.minChange": "Overstap bij dezelfde halte (s)",
   "jp.set.maxRides": "Meeste voertuigen",
   "jp.walkNote":
-    "Looproutes zijn de afstand hemelsbreed × 1,3 tot het loopnetwerk er is. De standaardwaarden komen uit de aannamebibliotheek.",
+    "De straten rond A en B konden niet worden geladen, dus looproutes zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
+  "jp.walkStreets":
+    "Looproutes vanaf A en naar B volgen de straten, met hun hellingen en de wachttijden bij oversteekplaatsen met verkeerslichten. Looproutes bij een overstap zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
+  "jp.walkStreetsLoading": "Straten voor de looproutes laden…",
   "jp.slopeNote":
     "Looptijden worden berekend op de helling tussen beide uiteinden (Toblers wandelfunctie met de terreinhoogten): bergop en steil bergaf duurt langer.",
   "jp.slopeNoHeights":

@@ -66,6 +66,10 @@ export const roadAr = {
   "road.replay": "الإعادة",
   "road.replay.loading": "جارٍ تحميل الإعادة…",
   "road.replay.failed": "تعذّر تحميل الإعادة: {error}",
+  "road.parquet": "تنزيل النتائج بصيغة Parquet",
+  "road.parquet.note":
+    "ملف zip يضم جداول Parquet لـ Python و R و DuckDB ونظم المعلومات الجغرافية: الخطوط والمسارات وأوقات المواقف والأحداث وأماكن ضياع الوقت. الجداول التي تحتوي أماكن هي GeoParquet.",
+  "road.parquet.failed": "تعذّر تنزيل النتائج: {error}",
   "road.play": "تشغيل",
   "road.pause": "إيقاف مؤقت",
   "road.reset": "إعادة الضبط",

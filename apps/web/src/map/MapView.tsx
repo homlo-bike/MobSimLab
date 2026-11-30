@@ -1,3 +1,4 @@
+import { colourVisionStyle, useColourVision } from "./colourVision";
 import {
   AttributionControl,
   type IControl,
@@ -63,6 +64,7 @@ export function MapView({ onReady }: Props) {
   const [host, setHost] = useState<HTMLElement | null>(null);
   const [basemap, setBasemap] = useState<Basemap>(rememberedBasemap);
   const [hidden, setHidden] = useState<ReadonlySet<OverlayGroup>>(() => new Set());
+  const cvd = useColourVision();
   /** The WMS and WMTS overlays shown (ids of layers an Admin added). */
   const [overlays, setOverlays] = useState<ReadonlySet<string>>(rememberedOverlays);
   const attribution = useRef<AttributionControl | null>(null);
@@ -233,7 +235,7 @@ export function MapView({ onReady }: Props) {
   // Tailwind's `absolute`; so the map fills an absolutely positioned wrapper instead.
   return (
     <div className={`absolute inset-0${darkMap ? " map-dark" : ""}`}>
-      <div ref={container} className="h-full w-full" data-testid="map" />
+      <div ref={container} className="h-full w-full" data-testid="map" style={colourVisionStyle(cvd)} />
       {noMap && <NoMapNotice />}
       {host &&
         createPortal(

@@ -66,6 +66,10 @@ export const roadUr = {
   "road.replay": "ری پلے",
   "road.replay.loading": "ری پلے لوڈ ہو رہا ہے…",
   "road.replay.failed": "ری پلے لوڈ نہیں ہو سکا: {error}",
+  "road.parquet": "نتائج Parquet کی صورت میں ڈاؤن لوڈ کریں",
+  "road.parquet.note":
+    "Python، R، DuckDB اور GIS کے لیے Parquet جدولوں کی ایک zip: لائنیں، گاڑیوں کے راستے، اسٹاپ کے اوقات، واقعات اور وہ جگہیں جہاں وقت ضائع ہوا۔ جگہوں والی جدولیں GeoParquet ہیں۔",
+  "road.parquet.failed": "نتائج ڈاؤن لوڈ نہیں ہو سکے: {error}",
   "road.play": "چلائیں",
   "road.pause": "وقفہ",
   "road.reset": "ری سیٹ",

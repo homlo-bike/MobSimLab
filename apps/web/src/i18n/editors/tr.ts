@@ -1063,7 +1063,10 @@ export const editorsTr = {
   "jp.set.minChange": "Aynı durakta aktarma süresi (sn)",
   "jp.set.maxRides": "En fazla biniş sayısı",
   "jp.walkNote":
-    "Yaya ağı eklenene kadar yürüme mesafeleri kuş uçuşu × 1,3'tür. Varsayılanlar varsayımlar kitaplığından.",
+    "A ve B çevresindeki sokaklar yüklenemedi; bu yüzden yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
+  "jp.walkStreets":
+    "A'dan ve B'ye yürüyüşler, eğimleri ve ışıklı geçitlerdeki beklemeleriyle sokakları izler. Aktarmadaki yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
+  "jp.walkStreetsLoading": "Yürüyüşler için sokaklar yükleniyor…",
   "jp.slopeNote":
     "Yürüme süresi iki ucu arasındaki eğime göre hesaplanır (arazi yükseklikleriyle Tobler yürüyüş fonksiyonu): yokuş yukarı ve dik yokuş aşağı daha uzun sürer.",
   "jp.slopeNoHeights":

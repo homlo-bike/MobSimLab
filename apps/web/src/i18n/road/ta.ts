@@ -68,6 +68,10 @@ export const roadTa = {
   "road.replay": "மறுஒளிபரப்பு",
   "road.replay.loading": "மறுஒளிபரப்பு ஏற்றப்படுகிறது…",
   "road.replay.failed": "மறுஒளிபரப்பை ஏற்ற முடியவில்லை: {error}",
+  "road.parquet": "முடிவுகளை Parquet ஆகப் பதிவிறக்கு",
+  "road.parquet.note":
+    "Python, R, DuckDB மற்றும் GIS-க்கான Parquet அட்டவணைகளின் zip: வழித்தடங்கள், வாகனப் பாதைகள், நிறுத்த நேரங்கள், நிகழ்வுகள் மற்றும் நேரம் இழந்த இடங்கள். இடங்கள் உள்ள அட்டவணைகள் GeoParquet ஆகும்.",
+  "road.parquet.failed": "முடிவுகளைப் பதிவிறக்க முடியவில்லை: {error}",
   "road.play": "இயக்கு",
   "road.pause": "இடைநிறுத்து",
   "road.reset": "மீட்டமை",

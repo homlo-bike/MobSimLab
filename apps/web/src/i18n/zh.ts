@@ -276,6 +276,11 @@ export const zh: Messages = {
   "gis.areas": "绘制区域或从 OpenStreetMap 导入",
   "gis.streets": "街道布局：公交、自行车和有轨电车车道，车速，架空线",
   "gis.walk": "15 分钟步行覆盖范围和空白区",
+  "gisx.title": "导出网络供 GIS 使用",
+  "gisx.intro":
+    "街道线路和站点、铁路线路、车站和轨道，以及车场及其属性，采用 WGS 84。可在 QGIS、ArcGIS 和 CAD 中打开。",
+  "gisx.empty": "还没有可导出的内容：请先绘制一条线路。",
+  "gisx.failed": "导出失败：{error}",
   "gis.spacing": "站间距",
 
   "tables.title": "表格",
@@ -468,6 +473,14 @@ export const zh: Messages = {
   "map.aerialNote": "卫星影像约每像素 10 米：适合查看土地利用，但太粗糙，无法绘制轨道或路缘。",
   "map.imageryDate": "影像日期",
   "map.projectLayers": "项目图层",
+  "map.cvd": "色觉预览",
+  "map.cvd.none": "正常色觉",
+  "map.cvd.protanopia": "红色盲（无红视锥）",
+  "map.cvd.deuteranopia": "绿色盲（无绿视锥）",
+  "map.cvd.tritanopia": "蓝色盲（无蓝视锥）",
+  "map.cvd.achromatopsia": "全色盲（无颜色）",
+  "map.cvd.hint":
+    "按此类色觉者所见显示地图，用于检查线路颜色和色带是否可以区分。仅在此浏览器标签页中预览；导出内容保持原有颜色。",
   "map.noLayers": "你绘制的线路和结果显示在这里。",
   "map.group.streetLines": "道路线路",
   "map.group.railways": "铁路",

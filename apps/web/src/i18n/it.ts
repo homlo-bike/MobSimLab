@@ -287,6 +287,11 @@ export const it: Messages = {
   "gis.areas": "Disegna aree o importale da OpenStreetMap",
   "gis.streets": "Configurazione stradale: corsie bus, ciclabili e tram, velocità, linea aerea",
   "gis.walk": "Copertura a 15 minuti a piedi e zone scoperte",
+  "gisx.title": "Esporta la rete per il GIS",
+  "gisx.intro":
+    "Linee su strada e fermate, linee ferroviarie, stazioni e binari, e depositi con i loro attributi, in WGS 84. Si apre in QGIS, ArcGIS e CAD.",
+  "gisx.empty": "Non c'è ancora nulla da esportare: disegna prima una linea.",
+  "gisx.failed": "Esportazione non riuscita: {error}",
   "gis.spacing": "Distanza tra le fermate",
 
   "tables.title": "Tabelle",
@@ -490,6 +495,14 @@ export const it: Messages = {
     "Immagini satellitari di circa 10 m per pixel: utili per vedere l’uso del suolo, troppo grossolane per disegnare binari o cordoli.",
   "map.imageryDate": "Data dell'immagine",
   "map.projectLayers": "Livelli del progetto",
+  "map.cvd": "Anteprima della visione dei colori",
+  "map.cvd.none": "Visione normale dei colori",
+  "map.cvd.protanopia": "Protanopia (senza coni rossi)",
+  "map.cvd.deuteranopia": "Deuteranopia (senza coni verdi)",
+  "map.cvd.tritanopia": "Tritanopia (senza coni blu)",
+  "map.cvd.achromatopsia": "Acromatopsia (nessun colore)",
+  "map.cvd.hint":
+    "Mostra la mappa come la vedono le persone con questa visione dei colori, per verificare che i colori delle linee e delle fasce si distinguano. Solo un’anteprima in questa scheda; le esportazioni mantengono i loro colori.",
   "map.noLayers": "Le linee e i risultati che disegni compaiono qui.",
   "map.group.streetLines": "Linee stradali",
   "map.group.railways": "Ferrovie",

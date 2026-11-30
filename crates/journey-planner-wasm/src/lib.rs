@@ -4,7 +4,7 @@
 //! JSON: one depart-at or arrive-by journey ([`JourneyPlanner::plan`]) or the same question through the day
 //! ([`JourneyPlanner::profile`]). It is the same code the simulation worker will use for batch benchmarks.
 
-use journey_planner::{Planner, ProfileQuery, Query, Settings, Timetable};
+use journey_planner::{Planner, ProfileQuery, Query, RoutedWalks, Settings, Timetable};
 use wasm_bindgen::prelude::*;
 
 fn parse<T: serde::de::DeserializeOwned>(what: &str, json: &str) -> Result<T, JsError> {
@@ -49,6 +49,25 @@ impl JourneyPlanner {
     pub fn profile(&self, query_json: &str) -> Result<String, JsError> {
         let q: ProfileQuery = parse("profile query", query_json)?;
         Ok(json(&self.planner.profile(&q)))
+    }
+
+    /// Purpose: answer one question with the walks from A and to B routed along the streets (JSON
+    /// `RoutedWalks`: the walk graph's distances and times). Output: JSON `Plan`.
+    pub fn plan_with_walks(&self, query_json: &str, walks_json: &str) -> Result<String, JsError> {
+        let q: Query = parse("query", query_json)?;
+        let w: RoutedWalks = parse("routed walks", walks_json)?;
+        Ok(json(&self.planner.plan_with_walks(&q, &w)))
+    }
+
+    /// Purpose: the same question through the day with routed walks. Output: JSON list of points.
+    pub fn profile_with_walks(
+        &self,
+        query_json: &str,
+        walks_json: &str,
+    ) -> Result<String, JsError> {
+        let q: ProfileQuery = parse("profile query", query_json)?;
+        let w: RoutedWalks = parse("routed walks", walks_json)?;
+        Ok(json(&self.planner.profile_with_walks(&q, &w)))
     }
 
     /// Purpose: earliest arrival at every stop when leaving `[lon, lat]` at `t0` (seconds after midnight).

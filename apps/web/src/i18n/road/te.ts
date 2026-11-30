@@ -66,6 +66,10 @@ export const roadTe = {
   "road.replay": "రీప్లే",
   "road.replay.loading": "రీప్లే లోడ్ అవుతోంది…",
   "road.replay.failed": "రీప్లే లోడ్ కాలేదు: {error}",
+  "road.parquet": "ఫలితాలను Parquetగా డౌన్‌లోడ్ చేయండి",
+  "road.parquet.note":
+    "Python, R, DuckDB మరియు GIS కోసం Parquet పట్టికల zip: లైన్లు, వాహన మార్గాలు, స్టాప్ సమయాలు, సంఘటనలు మరియు సమయం కోల్పోయిన ప్రదేశాలు. ప్రదేశాలు ఉన్న పట్టికలు GeoParquet.",
+  "road.parquet.failed": "ఫలితాలను డౌన్‌లోడ్ చేయలేకపోయాం: {error}",
   "road.play": "ప్లే",
   "road.pause": "పాజ్",
   "road.reset": "రీసెట్",

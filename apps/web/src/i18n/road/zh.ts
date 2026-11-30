@@ -65,6 +65,10 @@ export const roadZh = {
   "road.replay": "回放",
   "road.replay.loading": "正在加载回放…",
   "road.replay.failed": "无法加载回放：{error}",
+  "road.parquet": "以 Parquet 格式下载结果",
+  "road.parquet.note":
+    "一个包含 Parquet 表的 zip，供 Python、R、DuckDB 和 GIS 使用：线路、车辆轨迹、到站离站时间、事件和损失时间的地点。带地点的表为 GeoParquet。",
+  "road.parquet.failed": "无法下载结果：{error}",
   "road.play": "播放",
   "road.pause": "暂停",
   "road.reset": "重置",

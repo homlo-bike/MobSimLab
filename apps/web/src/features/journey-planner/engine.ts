@@ -44,6 +44,9 @@ export const loadWasmPlanner: PlannerLoader = async (timetable, settings) => {
       summary: () => json<NetworkSummary>("summary"),
       plan: (q) => json<Plan>("plan", JSON.stringify(q)),
       profile: (q) => json<ProfilePoint[]>("profile", JSON.stringify(q)),
+      planWithWalks: (q, w) => json<Plan>("planWithWalks", JSON.stringify(q), JSON.stringify(w)),
+      profileWithWalks: (q, w) =>
+        json<ProfilePoint[]>("profileWithWalks", JSON.stringify(q), JSON.stringify(w)),
       dispose: () => away.end(),
     } satisfies PlannerEngine;
   }
@@ -53,6 +56,9 @@ export const loadWasmPlanner: PlannerLoader = async (timetable, settings) => {
     summary: () => JSON.parse(p.summary()) as NetworkSummary,
     plan: (q) => JSON.parse(p.plan(JSON.stringify(q))) as Plan,
     profile: (q) => JSON.parse(p.profile(JSON.stringify(q))) as ProfilePoint[],
+    planWithWalks: (q, w) => JSON.parse(p.plan_with_walks(JSON.stringify(q), JSON.stringify(w))) as Plan,
+    profileWithWalks: (q, w) =>
+      JSON.parse(p.profile_with_walks(JSON.stringify(q), JSON.stringify(w))) as ProfilePoint[],
     dispose: () => p.free(),
   };
   return engine;

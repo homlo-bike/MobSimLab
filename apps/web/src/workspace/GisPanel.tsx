@@ -2,6 +2,7 @@
 import type { ComponentProps, Dispatch, ElementType, SetStateAction } from "react";
 import { useI18n } from "../i18n/i18n";
 import { noiseCalculationIn } from "../features/noise/plugin";
+import type { DepotsDoc } from "../features/depots/types";
 import type { ScenariosDoc } from "../features/tables/scenarioModel";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import type { GisView } from "./GisTools";
@@ -10,6 +11,7 @@ import type { Drawings } from "./useDrawings";
 
 const WalkAnalysis = lazyNamed(() => import("../features/walk/WalkAnalysis"), "WalkAnalysis");
 const NoiseMap = lazyNamed(() => import("../features/noise/NoiseMap"), "NoiseMap");
+const GisExport = lazyNamed(() => import("../features/gis-export/GisExport"), "GisExport");
 
 type P<C extends ElementType> = ComponentProps<C>;
 
@@ -106,6 +108,19 @@ export function GisPanel({
               roadRuns={roadRuns}
               results={results}
               canSave={editable}
+            />
+          </LoadingScreen>
+        </div>
+      )}
+      {/* The network as GIS files is map data too. */}
+      {gis === "data" && project && drawings.loaded && (
+        <div className="border-t border-slate-200 px-4 py-5 md:px-5">
+          <LoadingScreen>
+            <GisExport
+              projectName={(project as { name?: string }).name ?? ""}
+              streetLines={streetLines}
+              railway={railway}
+              depots={drawings.doc<DepotsDoc>("depots")}
             />
           </LoadingScreen>
         </div>

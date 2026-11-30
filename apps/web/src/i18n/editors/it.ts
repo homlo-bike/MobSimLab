@@ -1098,7 +1098,10 @@ export const editorsIt = {
   "jp.set.minChange": "Tempo di cambio alla stessa fermata (s)",
   "jp.set.maxRides": "Numero massimo di mezzi",
   "jp.walkNote":
-    "Le distanze a piedi sono in linea d'aria × 1,3 finché non viene aggiunta una rete pedonale. Valori predefiniti dalla libreria delle ipotesi.",
+    "Non è stato possibile caricare le strade intorno ad A e B, quindi i tratti a piedi sono la distanza in linea d'aria × 1,3. I valori predefiniti provengono dalla libreria delle ipotesi.",
+  "jp.walkStreets":
+    "I tratti a piedi da A e verso B seguono le strade, con le loro pendenze e le attese agli attraversamenti semaforizzati. I tratti a piedi a un cambio sono la distanza in linea d'aria × 1,3. I valori predefiniti provengono dalla libreria delle ipotesi.",
+  "jp.walkStreetsLoading": "Caricamento delle strade per i tratti a piedi…",
   "jp.slopeNote":
     "I tratti a piedi sono calcolati sulla pendenza tra i due estremi (funzione escursionistica di Tobler con le quote del terreno): in salita e in forte discesa richiedono più tempo.",
   "jp.slopeNoHeights":

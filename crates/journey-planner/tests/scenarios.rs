@@ -7,7 +7,8 @@ use journey_planner::timetable::{
     FrequencyPattern, PatternStop, Period, PeriodKind, Route, Stop, StopTime, Transfer, Trip,
 };
 use journey_planner::{
-    Journey, Leg, Planner, ProfileQuery, Query, Settings, TimeMode, Timetable, WaitKind, WalkKind,
+    Journey, Leg, Planner, ProfileQuery, Query, RoutedWalk, RoutedWalks, Settings, TimeMode,
+    Timetable, WaitKind, WalkKind,
 };
 
 const H: u32 = 3600;
@@ -652,4 +653,56 @@ fn walks_to_and_between_stops_use_their_heights() {
         walk_s(unknown, WalkKind::Access),
         walk_s(level, WalkKind::Access)
     );
+}
+
+#[test]
+fn walks_routed_along_the_streets_replace_the_straight_line_estimate() {
+    let p = Planner::new(&network(), Settings::default());
+    let q = Query {
+        from: ll(0.0, 300.0),
+        to: ll(4000.0, 300.0),
+        time_s: 10 * H,
+        mode: TimeMode::DepartAt,
+        from_elevation_m: None,
+        to_elevation_m: None,
+    };
+    let plain = p.plan(&q).journeys.remove(0);
+    // The streets make the walk to West 700 m and 600 s; the walk from East is not listed.
+    let walks = RoutedWalks {
+        access: vec![RoutedWalk {
+            stop_id: "s1".into(),
+            distance_m: 700.0,
+            duration_s: 600,
+        }],
+        ..RoutedWalks::default()
+    };
+    let routed = p.plan_with_walks(&q, &walks).journeys.remove(0);
+    let walk = |j: &Journey, i: usize| match &j.legs[i] {
+        Leg::Walk {
+            start_s,
+            end_s,
+            distance_m,
+            ..
+        } => (*end_s - *start_s, *distance_m),
+        _ => panic!("leg {i} is not a walk"),
+    };
+    assert_eq!(walk(&routed, 0), (600, 700.0));
+    assert!((walk(&plain, 0).1 - 390.0).abs() < 1.0);
+    // The last walk keeps the estimate of the plain plan.
+    let last = routed.legs.len() - 1;
+    assert_eq!(walk(&routed, last), walk(&plain, plain.legs.len() - 1));
+    assert!(routed.arrive_s >= plain.arrive_s);
+    // A walk all the way takes the routed walk too.
+    let far = Query {
+        to: ll(0.0, 900.0),
+        ..q.clone()
+    };
+    let direct = RoutedWalks {
+        direct_m: Some(1500.0),
+        direct_s: Some(1200),
+        ..RoutedWalks::default()
+    };
+    let j = p.plan_with_walks(&far, &direct).journeys.remove(0);
+    assert_eq!(kinds(&j), ["walk"]);
+    assert_eq!(walk(&j, 0), (1200, 1500.0));
 }

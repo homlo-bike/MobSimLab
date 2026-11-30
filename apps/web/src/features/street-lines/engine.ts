@@ -5,6 +5,7 @@ import type {
   CoverageResult,
   SpacingResult,
   WalkEngine,
+  WalkPath,
   WalkEngineLoader,
   WalkTileFetcher,
 } from "../walk/types";
@@ -144,6 +145,16 @@ export const loadWalkEngine: WalkEngineLoader = async () => {
       catchment: (stops, maxMinutes, settings) =>
         json<CatchmentGeoJson>("catchment", JSON.stringify(stops), maxMinutes, JSON.stringify(settings)),
       spacing: (req) => json<SpacingResult>("spacing", JSON.stringify(req)),
+      walkPaths: (point, others, awayFrom, limitS, settings) =>
+        json<(WalkPath | null)[]>(
+          "walk_paths",
+          point[0],
+          point[1],
+          JSON.stringify(others),
+          awayFrom,
+          limitS,
+          JSON.stringify(settings),
+        ),
       dispose: () => away.end(),
     } satisfies WalkEngine;
   }
@@ -162,6 +173,10 @@ export const loadWalkEngine: WalkEngineLoader = async () => {
         w.catchment(JSON.stringify(stops), maxMinutes, JSON.stringify(settings)),
       ) as CatchmentGeoJson,
     spacing: (req) => JSON.parse(w.spacing(JSON.stringify(req))) as SpacingResult,
+    walkPaths: (point, others, awayFrom, limitS, settings) =>
+      JSON.parse(
+        w.walk_paths(point[0], point[1], JSON.stringify(others), awayFrom, limitS, JSON.stringify(settings)),
+      ) as (WalkPath | null)[],
     dispose: () => w.free(),
   } satisfies WalkEngine;
 };

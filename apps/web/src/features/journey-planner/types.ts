@@ -126,6 +126,24 @@ export interface ProfileQuery {
   step_s: number;
 }
 
+/** One walk routed along the streets between A or B and a stop. */
+export interface RoutedWalk {
+  stop_id: string;
+  distance_m: number;
+  duration_s: number;
+}
+
+/**
+ * The walks of one question routed along the streets (the walk graph). They replace the planner's straight
+ * line times the detour factor; a stop that is not listed keeps that estimate.
+ */
+export interface RoutedWalks {
+  access: RoutedWalk[];
+  egress: RoutedWalk[];
+  direct_m?: number;
+  direct_s?: number;
+}
+
 export interface Place {
   name: string;
   stop_id?: string;
@@ -220,6 +238,10 @@ export interface PlannerEngine {
   summary(): NetworkSummary | Promise<NetworkSummary>;
   plan(q: Query): Plan | Promise<Plan>;
   profile(q: ProfileQuery): ProfilePoint[] | Promise<ProfilePoint[]>;
+  /** `plan` with the walks from A and to B taken from the streets. Absent: `plan` is asked. */
+  planWithWalks?(q: Query, walks: RoutedWalks): Plan | Promise<Plan>;
+  /** `profile` with the walks from A and to B taken from the streets. Absent: `profile` is asked. */
+  profileWithWalks?(q: ProfileQuery, walks: RoutedWalks): ProfilePoint[] | Promise<ProfilePoint[]>;
   dispose(): void;
 }
 

@@ -67,6 +67,10 @@ export const roadIt = {
   "road.replay": "Riproduzione",
   "road.replay.loading": "Caricamento della riproduzione…",
   "road.replay.failed": "Impossibile caricare la riproduzione: {error}",
+  "road.parquet": "Scarica i risultati in Parquet",
+  "road.parquet.note":
+    "Uno zip di tabelle Parquet per Python, R, DuckDB e GIS: linee, traiettorie, orari alle fermate, eventi e luoghi in cui si è perso tempo. Le tabelle con luoghi sono GeoParquet.",
+  "road.parquet.failed": "Impossibile scaricare i risultati: {error}",
   "road.play": "Riproduci",
   "road.pause": "Pausa",
   "road.reset": "Ripristina",

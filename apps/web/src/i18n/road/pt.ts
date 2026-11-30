@@ -66,6 +66,10 @@ export const roadPt = {
   "road.replay": "Repetição",
   "road.replay.loading": "A carregar a repetição…",
   "road.replay.failed": "Não foi possível carregar a repetição: {error}",
+  "road.parquet": "Transferir os resultados em Parquet",
+  "road.parquet.note":
+    "Um zip de tabelas Parquet para Python, R, DuckDB e SIG: linhas, trajetórias, horas nas paragens, eventos e locais onde se perdeu tempo. As tabelas com locais são GeoParquet.",
+  "road.parquet.failed": "Não foi possível transferir os resultados: {error}",
   "road.play": "Reproduzir",
   "road.pause": "Pausa",
   "road.reset": "Repor",

@@ -66,6 +66,10 @@ export const roadKk = {
   "road.replay": "Қайта ойнату",
   "road.replay.loading": "Қайта ойнату жүктелуде…",
   "road.replay.failed": "Қайта ойнатуды жүктеу мүмкін болмады: {error}",
+  "road.parquet": "Нәтижелерді Parquet түрінде жүктеп алу",
+  "road.parquet.note":
+    "Python, R, DuckDB және ГАЖ үшін Parquet кестелерінің zip мұрағаты: желілер, көлік траекториялары, аялдама уақыттары, оқиғалар және уақыт жоғалған орындар. Орындары бар кестелер GeoParquet пішімінде.",
+  "road.parquet.failed": "Нәтижелерді жүктеп алу мүмкін болмады: {error}",
   "road.play": "Ойнату",
   "road.pause": "Кідірту",
   "road.reset": "Басынан",

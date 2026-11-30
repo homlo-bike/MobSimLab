@@ -287,6 +287,11 @@ export const ha: Messages = {
   "gis.areas": "Zana yanki ko shigo da ɗaya daga OpenStreetMap",
   "gis.streets": "Tsarin titi: hanyoyin bas, keke da tram, gudu, wayoyin sama",
   "gis.walk": "Isa cikin tafiyar ƙafa na minti 15 da giɓi",
+  "gisx.title": "Fitar da hanyar sadarwa don GIS",
+  "gisx.intro":
+    "Layukan titi da tashoshi, layukan dogo, tashoshin jirgin ƙasa da hanyoyin dogo, da kuma depo tare da siffofinsu, a cikin WGS 84. Ana buɗe shi a QGIS, ArcGIS da CAD.",
+  "gisx.empty": "Babu abin da za a fitar tukuna: fara zana layi.",
+  "gisx.failed": "Fitarwa ta kasa: {error}",
   "gis.spacing": "Tazarar tashoshi",
 
   "tables.title": "Teburori",
@@ -489,6 +494,14 @@ export const ha: Messages = {
     "Hotunan tauraron dan adam kusan mita 10 a kowane pikisel: suna da kyau don ganin amfani da ƙasa, sun yi kauri sosai don zana layin dogo ko gefen titi.",
   "map.imageryDate": "Ranar hoton",
   "map.projectLayers": "Matakan aikin",
+  "map.cvd": "Samfotin ganin launi",
+  "map.cvd.none": "Ganin launi na al’ada",
+  "map.cvd.protanopia": "Protanopia (babu mazugan ja)",
+  "map.cvd.deuteranopia": "Deuteranopia (babu mazugan kore)",
+  "map.cvd.tritanopia": "Tritanopia (babu mazugan shuɗi)",
+  "map.cvd.achromatopsia": "Achromatopsia (babu launi)",
+  "map.cvd.hint":
+    "Yana nuna taswira yadda masu irin wannan ganin launi suke ganinta, don duba ko ana iya bambance launukan layuka da ɗamara. Samfoti ne a wannan shafin burauza kawai; fayilolin da aka fitar suna riƙe launukansu.",
   "map.noLayers": "Layukan da sakamakon da kuka zana suna bayyana a nan.",
   "map.group.streetLines": "Layukan titi",
   "map.group.railways": "Layin dogo",

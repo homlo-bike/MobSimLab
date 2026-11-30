@@ -66,6 +66,10 @@ export const roadVi = {
   "road.replay": "Phát lại",
   "road.replay.loading": "Đang tải phát lại…",
   "road.replay.failed": "Không tải được phát lại: {error}",
+  "road.parquet": "Tải kết quả dưới dạng Parquet",
+  "road.parquet.note":
+    "Một tệp zip gồm các bảng Parquet cho Python, R, DuckDB và GIS: tuyến, quỹ đạo xe, giờ tại điểm dừng, sự kiện và những nơi mất thời gian. Các bảng có vị trí là GeoParquet.",
+  "road.parquet.failed": "Không tải được kết quả: {error}",
   "road.play": "Phát",
   "road.pause": "Tạm dừng",
   "road.reset": "Đặt lại",

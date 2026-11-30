@@ -288,6 +288,11 @@ export const pt: Messages = {
   "gis.areas": "Desenhe uma área ou importe uma do OpenStreetMap",
   "gis.streets": "Configuração das ruas: faixas de ônibus, bicicleta e bonde, velocidades, rede aérea",
   "gis.walk": "Cobertura a 15 minutos a pé e lacunas",
+  "gisx.title": "Exportar a rede para SIG",
+  "gisx.intro":
+    "Linhas de rua e paragens, linhas ferroviárias, estações e vias, e depósitos com os seus atributos, em WGS 84. Abre no QGIS, no ArcGIS e em CAD.",
+  "gisx.empty": "Ainda não há nada para exportar: desenhe primeiro uma linha.",
+  "gisx.failed": "A exportação falhou: {error}",
   "gis.spacing": "Espaçamento entre paradas",
 
   "tables.title": "Tabelas",
@@ -490,6 +495,14 @@ export const pt: Messages = {
     "Imagens de satélite com cerca de 10 m por píxel: boas para ver o uso do solo, grosseiras demais para desenhar vias ou lancis.",
   "map.imageryDate": "Data da imagem",
   "map.projectLayers": "Camadas do projeto",
+  "map.cvd": "Pré-visualização da visão das cores",
+  "map.cvd.none": "Visão normal das cores",
+  "map.cvd.protanopia": "Protanopia (sem cones vermelhos)",
+  "map.cvd.deuteranopia": "Deuteranopia (sem cones verdes)",
+  "map.cvd.tritanopia": "Tritanopia (sem cones azuis)",
+  "map.cvd.achromatopsia": "Acromatopsia (sem cores)",
+  "map.cvd.hint":
+    "Mostra o mapa como o veem as pessoas com esta visão das cores, para verificar se as cores das linhas e das faixas se distinguem. Apenas uma pré-visualização neste separador; as exportações mantêm as suas cores.",
   "map.noLayers": "As linhas e os resultados que desenhar aparecem aqui.",
   "map.group.streetLines": "Linhas rodoviárias",
   "map.group.railways": "Ferrovias",

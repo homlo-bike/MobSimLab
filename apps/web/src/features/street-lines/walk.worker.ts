@@ -29,6 +29,15 @@ answerCalls(self, async (method, args) => {
       return w.coverage(args[0] as string);
     case "catchment":
       return w.catchment(args[0] as string, args[1] as number, args[2] as string);
+    case "walk_paths":
+      return w.walk_paths(
+        args[0] as number,
+        args[1] as number,
+        args[2] as string,
+        args[3] as boolean,
+        args[4] as number,
+        args[5] as string,
+      );
     case "spacing":
       return w.spacing(args[0] as string);
     default:

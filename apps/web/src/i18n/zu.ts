@@ -291,6 +291,11 @@ export const zu: Messages = {
   "gis.streets":
     "Isakhiwo somgwaqo: imizila yamabhasi, yamabhayisikili neyamathremu, izivinini, izintambo ezingenhla",
   "gis.walk": "Ukufinyelela ngokuhamba ngezinyawo imizuzu engu-15 nezikhala",
+  "gisx.title": "Thekelisa inethiwekhi ye-GIS",
+  "gisx.intro":
+    "Imigqa yemigwaqo nezitobhi, imigqa yesitimela, iziteshi namathrekhi, namadepho kanye nezici zawo, ku-WGS 84. Kuvuleka ku-QGIS, ku-ArcGIS naku-CAD.",
+  "gisx.empty": "Akukho okungathekeliswa okwamanje: qala ngokudweba umugqa.",
+  "gisx.failed": "Ukuthekelisa kuhlulekile: {error}",
   "gis.spacing": "Ibanga phakathi kweziteshi",
 
   "tables.title": "Amatafula",
@@ -495,6 +500,14 @@ export const zu: Messages = {
     "Izithombe zesathelayithi ezingaba ngamamitha ayi-10 ngephikseli ngayinye: zinhle ukubona ukusetshenziswa komhlaba, zimahhadla kakhulu ukudweba ujantshi noma imiphetho yomgwaqo.",
   "map.imageryDate": "Usuku lwesithombe",
   "map.projectLayers": "Izendlalelo zephrojekthi",
+  "map.cvd": "Ukubuka kuqala kokubona imibala",
+  "map.cvd.none": "Ukubona imibala okujwayelekile",
+  "map.cvd.protanopia": "I-Protanopia (awekho amakhoni abomvu)",
+  "map.cvd.deuteranopia": "I-Deuteranopia (awekho amakhoni aluhlaza)",
+  "map.cvd.tritanopia": "I-Tritanopia (awekho amakhoni aluhlaza okwesibhakabhaka)",
+  "map.cvd.achromatopsia": "I-Achromatopsia (ayikho imibala)",
+  "map.cvd.hint":
+    "Kubonisa imephu njengoba abantu abanalokhu kubona imibala beyibona, ukuhlola ukuthi imibala yemizila namabhande kuyahlukaniseka yini. Ukubuka kuqala kule thebhu yesiphequluli kuphela; okuthunyelwa ngaphandle kugcina imibala yakho.",
   "map.noLayers": "Imizila nemiphumela oyidwebayo ivela lapha.",
   "map.group.streetLines": "Imizila yasemgwaqweni",
   "map.group.railways": "Ujantshi",

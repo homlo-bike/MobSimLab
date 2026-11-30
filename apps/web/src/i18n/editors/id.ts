@@ -1086,7 +1086,10 @@ export const editorsId = {
   "jp.set.minChange": "Waktu pindah di halte yang sama (d)",
   "jp.set.maxRides": "Jumlah naik maksimum",
   "jp.walkNote":
-    "Jarak jalan kaki adalah garis lurus × 1,3 sampai jaringan pejalan kaki ditambahkan. Bawaan dari pustaka asumsi.",
+    "Jalan di sekitar A dan B tidak dapat dimuat, sehingga jalan kaki dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
+  "jp.walkStreets":
+    "Jalan kaki dari A dan ke B mengikuti jalan, dengan kemiringannya dan waktu tunggu di penyeberangan berlampu. Jalan kaki saat berganti kendaraan dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
+  "jp.walkStreetsLoading": "Memuat jalan untuk jalan kaki…",
   "jp.slopeNote":
     "Waktu jalan kaki dihitung pada kemiringan antara kedua ujungnya (fungsi pendakian Tobler dengan ketinggian medan): jalan menanjak dan menurun curam lebih lama.",
   "jp.slopeNoHeights": "Ketinggian medan tidak termuat, jadi jalan kaki dihitung seperti di tanah datar.",

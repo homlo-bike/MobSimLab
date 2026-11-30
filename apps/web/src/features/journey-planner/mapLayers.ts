@@ -1,5 +1,5 @@
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
-import type { Journey, Timetable } from "./types";
+import type { Journey, Leg, LonLat, Timetable } from "./types";
 
 type Feature = { type: "Feature"; properties: Record<string, unknown>; geometry: object };
 interface FeatureCollection {
@@ -60,12 +60,22 @@ export function stopsToGeoJson(tt: Timetable): FeatureCollection {
   };
 }
 
-/** Purpose: the legs of a journey: rides in their line colour, walks dashed grey. */
-export function journeyToGeoJson(j: Journey | null): FeatureCollection {
+/** Where the legs of a journey run; a leg without a path is a straight line between its ends. */
+export interface LegPaths {
+  walk?(leg: Extract<Leg, { type: "walk" }>): LonLat[] | null | undefined;
+  ride?(leg: Extract<Leg, { type: "ride" }>): LonLat[] | null | undefined;
+}
+
+/**
+ * Purpose: the legs of a journey: rides in their line colour, walks dashed grey. Walks follow the streets
+ * and rides their street line or track where `paths` knows them.
+ */
+export function journeyToGeoJson(j: Journey | null, paths: LegPaths = {}): FeatureCollection {
   if (!j) return EMPTY;
   const features: Feature[] = [];
   for (const l of j.legs) {
     if (l.type === "wait") continue;
+    const path = l.type === "walk" ? paths.walk?.(l) : paths.ride?.(l);
     features.push({
       type: "Feature",
       properties: {
@@ -74,10 +84,13 @@ export function journeyToGeoJson(j: Journey | null): FeatureCollection {
       },
       geometry: {
         type: "LineString",
-        coordinates: [
-          [l.from.lon, l.from.lat],
-          [l.to.lon, l.to.lat],
-        ],
+        coordinates:
+          path && path.length >= 2
+            ? path
+            : [
+                [l.from.lon, l.from.lat],
+                [l.to.lon, l.to.lat],
+              ],
       },
     });
   }
@@ -149,8 +162,8 @@ export function drawNetwork(map: MapLibreMap, tt: Timetable): void {
   (map.getSource("jp-stops") as GeoJSONSource | undefined)?.setData(stopsToGeoJson(tt) as never);
 }
 
-export function drawJourney(map: MapLibreMap, j: Journey | null): void {
-  (map.getSource("jp-journey") as GeoJSONSource | undefined)?.setData(journeyToGeoJson(j) as never);
+export function drawJourney(map: MapLibreMap, j: Journey | null, paths: LegPaths = {}): void {
+  (map.getSource("jp-journey") as GeoJSONSource | undefined)?.setData(journeyToGeoJson(j, paths) as never);
 }
 
 /** Purpose: on-demand zones (service zone kit) as polygons with their colour. */

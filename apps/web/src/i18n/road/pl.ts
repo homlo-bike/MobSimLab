@@ -66,6 +66,10 @@ export const roadPl = {
   "road.replay": "Odtwarzanie",
   "road.replay.loading": "Wczytywanie odtwarzania…",
   "road.replay.failed": "Nie udało się wczytać odtwarzania: {error}",
+  "road.parquet": "Pobierz wyniki jako Parquet",
+  "road.parquet.note":
+    "Plik zip z tabelami Parquet dla Pythona, R, DuckDB i GIS: linie, trajektorie, czasy na przystankach, zdarzenia i miejsca, w których tracono czas. Tabele z miejscami są w formacie GeoParquet.",
+  "road.parquet.failed": "Nie udało się pobrać wyników: {error}",
   "road.play": "Odtwórz",
   "road.pause": "Pauza",
   "road.reset": "Od początku",

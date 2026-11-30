@@ -66,6 +66,10 @@ export const roadHi = {
   "road.replay": "रीप्ले",
   "road.replay.loading": "रीप्ले लोड हो रहा है…",
   "road.replay.failed": "रीप्ले लोड नहीं हो सका: {error}",
+  "road.parquet": "परिणाम Parquet के रूप में डाउनलोड करें",
+  "road.parquet.note":
+    "Python, R, DuckDB और GIS के लिए Parquet तालिकाओं की एक zip: लाइनें, वाहनों के पथ, स्टॉप के समय, घटनाएँ और वे स्थान जहाँ समय नष्ट हुआ। स्थान वाली तालिकाएँ GeoParquet हैं।",
+  "road.parquet.failed": "परिणाम डाउनलोड नहीं हो सके: {error}",
   "road.play": "चलाएँ",
   "road.pause": "रोकें",
   "road.reset": "रीसेट",

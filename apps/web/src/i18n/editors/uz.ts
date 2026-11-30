@@ -1100,7 +1100,10 @@ export const editorsUz = {
   "jp.set.minChange": "Bitta bekatda almashish (soniya)",
   "jp.set.maxRides": "Maksimal qatnovlar",
   "jp.walkNote":
-    "Piyoda tarmogʻi qoʻshilguncha piyoda masofa toʻgʻri chiziq × 1.3. Standart qiymatlar farazlar kutubxonasidan.",
+    "A va B atrofidagi ko'chalarni yuklab bo'lmadi, shuning uchun piyoda yurish to'g'ri chiziq masofasi × 1,3 deb olinadi. Standart qiymatlar farazlar kutubxonasidan olingan.",
+  "jp.walkStreets":
+    "A dan va B gacha piyoda yurish ko'chalar bo'ylab o'tadi, ularning qiyaligi va svetoforli o'tish joylaridagi kutish hisobga olinadi. O'tish paytidagi piyoda yurish to'g'ri chiziq masofasi × 1,3 deb olinadi. Standart qiymatlar farazlar kutubxonasidan olingan.",
+  "jp.walkStreetsLoading": "Piyoda yurish uchun ko'chalar yuklanmoqda…",
   "jp.slopeNote":
     "Piyoda yurish vaqti ikki uchi orasidagi qiyalik bo‘yicha hisoblanadi (yer balandliklari bilan Tobler funksiyasi): tepaga va tik pastga yurish ko‘proq vaqt oladi.",
   "jp.slopeNoHeights":

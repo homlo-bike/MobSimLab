@@ -65,6 +65,10 @@ export const roadAm = {
   "road.replay": "ድጋሚ ማጫወት",
   "road.replay.loading": "ድጋሚ ማጫወቱ እየተጫነ ነው…",
   "road.replay.failed": "ድጋሚ ማጫወቱን መጫን አልተቻለም፦ {error}",
+  "road.parquet": "ውጤቶችን በParquet አውርድ",
+  "road.parquet.note":
+    "ለPython፣ ለR፣ ለDuckDB እና ለGIS የሚሆኑ የParquet ሰንጠረዦች zip፦ መስመሮች፣ የተሽከርካሪ ጉዞ ዱካዎች፣ የማቆሚያ ሰዓቶች፣ ክስተቶች እና ጊዜ የጠፋባቸው ቦታዎች። ቦታ ያላቸው ሰንጠረዦች GeoParquet ናቸው።",
+  "road.parquet.failed": "ውጤቶቹን ማውረድ አልተቻለም፦ {error}",
   "road.play": "አጫውት",
   "road.pause": "ለአፍታ አቁም",
   "road.reset": "ዳግም አስጀምር",

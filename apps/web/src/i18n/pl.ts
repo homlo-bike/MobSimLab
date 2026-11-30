@@ -287,6 +287,11 @@ export const pl: Messages = {
   "gis.areas": "Rysuj obszary lub importuj je z OpenStreetMap",
   "gis.streets": "Układ ulic: buspasy, drogi rowerowe i torowiska, prędkości, sieć trakcyjna",
   "gis.walk": "Zasięg 15 minut pieszo i luki",
+  "gisx.title": "Eksportuj sieć do GIS",
+  "gisx.intro":
+    "Linie uliczne i przystanki, linie kolejowe, stacje i tory oraz zajezdnie z atrybutami, w układzie WGS 84. Otwiera się w QGIS, ArcGIS i CAD.",
+  "gisx.empty": "Nie ma jeszcze nic do eksportu: najpierw narysuj linię.",
+  "gisx.failed": "Eksport nie powiódł się: {error}",
   "gis.spacing": "Odległości między przystankami",
 
   "tables.title": "Tabele",
@@ -490,6 +495,14 @@ export const pl: Messages = {
     "Zdjęcia satelitarne o rozdzielczości około 10 m na piksel: dobre do oceny zagospodarowania terenu, zbyt zgrubne do rysowania torów lub krawężników.",
   "map.imageryDate": "Data zdjęcia",
   "map.projectLayers": "Warstwy projektu",
+  "map.cvd": "Podgląd widzenia barw",
+  "map.cvd.none": "Prawidłowe widzenie barw",
+  "map.cvd.protanopia": "Protanopia (brak czopków czerwonych)",
+  "map.cvd.deuteranopia": "Deuteranopia (brak czopków zielonych)",
+  "map.cvd.tritanopia": "Tritanopia (brak czopków niebieskich)",
+  "map.cvd.achromatopsia": "Achromatopsja (brak barw)",
+  "map.cvd.hint":
+    "Pokazuje mapę tak, jak widzą ją osoby z takim widzeniem barw, aby sprawdzić, czy kolory linii i pasm da się odróżnić. Tylko podgląd w tej karcie przeglądarki; eksporty zachowują swoje kolory.",
   "map.noLayers": "Tutaj pojawiają się narysowane linie i wyniki.",
   "map.group.streetLines": "Linie uliczne",
   "map.group.railways": "Linie kolejowe",

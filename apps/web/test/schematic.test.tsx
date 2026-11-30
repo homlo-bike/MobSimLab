@@ -463,7 +463,7 @@ describe("Schematic tab", () => {
       />,
     );
     fireEvent.click(screen.getByRole("tab", { name: "Strip map" }));
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "street:0" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Line" }), { target: { value: "street:0" } });
     const strip = screen.getByRole("img", { name: "Strip map of line Bus 22" });
     const texts = () => [...strip.querySelectorAll("text")].map((t) => t.textContent);
     // Bus 22: one bus at a 10 minute headway (5 in the peak), driving 2, 2.5 and 1.5 minutes between stops.
@@ -503,7 +503,7 @@ describe("Schematic tab", () => {
     );
 
     // The metro runs underground between its stations.
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "rail:M1" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Line" }), { target: { value: "rail:M1" } });
     const m1 = screen.getByRole("img", { name: "Strip map of line M1" });
     expect(within(m1).getByText("Underground", { selector: "text" })).toBeTruthy();
     expect(within(m1).getByText("05:00–00:00")).toBeTruthy();
@@ -608,7 +608,7 @@ describe("Schematic tab", () => {
   it("shows a line's strip map with the lines to change to", () => {
     render(<Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} projectName="Amstelstad" />);
     fireEvent.click(screen.getByRole("tab", { name: "Strip map" }));
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "rail:M2" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Line" }), { target: { value: "rail:M2" } });
     const strip = screen.getByRole("img", { name: "Strip map of line M2" });
     const names = [...strip.querySelectorAll("text")].map((t) => t.textContent);
     expect(names).toEqual(expect.arrayContaining(["Noorderhaven", "Centraal", "Zuidas"]));

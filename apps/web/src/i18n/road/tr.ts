@@ -66,6 +66,10 @@ export const roadTr = {
   "road.replay": "Tekrar oynatma",
   "road.replay.loading": "Tekrar oynatma yükleniyor…",
   "road.replay.failed": "Tekrar oynatma yüklenemedi: {error}",
+  "road.parquet": "Sonuçları Parquet olarak indir",
+  "road.parquet.note":
+    "Python, R, DuckDB ve CBS için Parquet tablolarından oluşan bir zip: hatlar, yörüngeler, durak saatleri, olaylar ve zaman kaybedilen yerler. Yer içeren tablolar GeoParquet'tir.",
+  "road.parquet.failed": "Sonuçlar indirilemedi: {error}",
   "road.play": "Oynat",
   "road.pause": "Duraklat",
   "road.reset": "Sıfırla",
