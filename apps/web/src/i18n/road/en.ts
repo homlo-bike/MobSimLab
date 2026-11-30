@@ -67,6 +67,10 @@ export const roadEn = {
   "road.replay": "Replay",
   "road.replay.loading": "Loading the replay…",
   "road.replay.failed": "The replay could not be loaded: {error}",
+  "road.parquet": "Download results as Parquet",
+  "road.parquet.note":
+    "A zip of Parquet tables for Python, R, DuckDB and GIS: lines, trajectories, stop times, events and places where time was lost. Tables with places are GeoParquet.",
+  "road.parquet.failed": "The results could not be downloaded: {error}",
   "road.play": "Play",
   "road.pause": "Pause",
   "road.reset": "Reset",

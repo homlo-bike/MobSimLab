@@ -1293,6 +1293,141 @@ impl WalkGraph {
         let v = self.value(&f, b, &[(0, a)], Metric::Distance, s);
         (v <= limit_m).then_some(v)
     }
+
+    /// Purpose: the quickest walks between one point and several others along the network, with
+    /// their paths, for drawing a journey's walks and timing them (journey planner).
+    /// Inputs: the point `[lon, lat]`; the other points; `away` is true when people walk from the
+    /// point to the others and false when they walk to it; the longest walk in seconds.
+    /// Output: per other point the walk, or `None` when either end is off the network or the walk
+    /// takes longer than `limit_s`. Paths run in walking order and start and end at the points
+    /// themselves.
+    pub fn walk_paths(
+        &self,
+        point: [f64; 2],
+        others: &[[f64; 2]],
+        away: bool,
+        limit_s: f64,
+        s: &WalkSettings,
+    ) -> Vec<Option<WalkPath>> {
+        let Some(o) = self.snap(point[0], point[1], s) else {
+            return vec![None; others.len()];
+        };
+        let n = self.nodes.len();
+        let mut time = vec![f64::INFINITY; n];
+        let mut dist = vec![0.0f64; n];
+        let mut pred = vec![u32::MAX; n];
+        let mut heap = BinaryHeap::new();
+        let oe = &self.edges[o.edge as usize];
+        let off_s = o.off_m / s.speed_ms();
+        // Walking away from the point towards `a` is against the edge's direction; walking to the
+        // point from `a` is along it.
+        for (node, m, toward_b) in [
+            (oe.a, o.t * oe.length_m, !away),
+            (oe.b, (1.0 - o.t) * oe.length_m, away),
+        ] {
+            let mut c = off_s + self.along_edge(o.edge, toward_b, m, Metric::Time, s);
+            if m > 0.0 && self.signals[node as usize] {
+                c += s.crossing_delay_s;
+            }
+            if c < time[node as usize] {
+                time[node as usize] = c;
+                dist[node as usize] = o.off_m + m;
+                heap.push((Cost(c), node));
+            }
+        }
+        while let Some((Cost(c), u)) = heap.pop() {
+            if c > time[u as usize] || c > limit_s {
+                continue;
+            }
+            for &e in &self.adj[u as usize] {
+                if !self.usable(e, s) {
+                    continue;
+                }
+                let ed = &self.edges[e as usize];
+                let v = if ed.a == u { ed.b } else { ed.a };
+                // Away from the point people walk from `u` to `v`, otherwise from `v` to `u`.
+                let toward_b = if away { ed.b == v } else { ed.a == v };
+                let mut nc = c + self.along_edge(e, toward_b, ed.length_m, Metric::Time, s);
+                if self.signals[v as usize] {
+                    nc += s.crossing_delay_s;
+                }
+                if nc < time[v as usize] {
+                    time[v as usize] = nc;
+                    dist[v as usize] = dist[u as usize] + ed.length_m;
+                    pred[v as usize] = u;
+                    heap.push((Cost(nc), v));
+                }
+            }
+        }
+        let on_edge = |sn: Snap| {
+            let e = &self.edges[sn.edge as usize];
+            let (a, b) = (self.nodes[e.a as usize], self.nodes[e.b as usize]);
+            (a.0 + (b.0 - a.0) * sn.t, a.1 + (b.1 - a.1) * sn.t)
+        };
+        let lonlat = |p: (f64, f64)| {
+            let (lon, lat) = self.proj.to_lonlat(p.0, p.1);
+            [lon, lat]
+        };
+        others
+            .iter()
+            .map(|q| {
+                let t = self.snap(q[0], q[1], s)?;
+                let e = &self.edges[t.edge as usize];
+                let t_off = t.off_m / s.speed_ms();
+                // (seconds, metres, node the walk passes last before the other point)
+                let mut best: Option<(f64, f64, Option<u32>)> = None;
+                for (node, m, toward_b) in [
+                    (e.a, t.t * e.length_m, away),
+                    (e.b, (1.0 - t.t) * e.length_m, !away),
+                ] {
+                    let c = time[node as usize]
+                        + self.along_edge(t.edge, toward_b, m, Metric::Time, s)
+                        + t_off;
+                    if c.is_finite() && best.is_none_or(|b| c < b.0) {
+                        best = Some((c, dist[node as usize] + m + t.off_m, Some(node)));
+                    }
+                }
+                if t.edge == o.edge {
+                    let m = (t.t - o.t).abs() * e.length_m;
+                    let toward_b = if away { t.t > o.t } else { o.t > t.t };
+                    let c = off_s + self.along_edge(t.edge, toward_b, m, Metric::Time, s) + t_off;
+                    if best.is_none_or(|b| c < b.0) {
+                        best = Some((c, o.off_m + m + t.off_m, None));
+                    }
+                }
+                let (secs, metres, last) = best.filter(|b| b.0 <= limit_s)?;
+                // From the other point back to the point, then turned when people walk away.
+                let mut path = vec![*q, lonlat(on_edge(t))];
+                let mut node = last;
+                while let Some(u) = node {
+                    path.push(lonlat(self.nodes[u as usize]));
+                    node = Some(pred[u as usize]).filter(|&p| p != u32::MAX);
+                }
+                path.push(lonlat(on_edge(o)));
+                path.push(point);
+                if away {
+                    path.reverse();
+                }
+                path.dedup();
+                Some(WalkPath {
+                    distance_m: metres,
+                    duration_s: secs,
+                    path,
+                })
+            })
+            .collect()
+    }
+}
+
+/// One walk along the network ([`WalkGraph::walk_paths`]).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WalkPath {
+    /// Metres, with the way to and from the network at both ends.
+    pub distance_m: f64,
+    /// Seconds, with slopes and waits at signalised crossings.
+    pub duration_s: f64,
+    /// `[lon, lat]` in walking order.
+    pub path: Vec<[f64; 2]>,
 }
 
 /// Most candidate locations one suggestion run evaluates (each needs its own Dijkstra).

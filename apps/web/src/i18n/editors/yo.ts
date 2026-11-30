@@ -1058,7 +1058,10 @@ export const editorsYo = {
   "jp.set.minChange": "Ìyípadà ní ibùdókọ̀ kan náà (s)",
   "jp.set.maxRides": "Iye ọkọ̀ tó pọ̀ jù",
   "jp.walkNote":
-    "Ìrìn ẹsẹ̀ jẹ́ ìjìnnà ìlà títọ́ × 1.3 títí nẹ́tíwọ̀ọ̀kì ìrìn ẹsẹ̀ yóò fi wà. Àwọn iye àìyípadà wá láti ilé ìkàwé àròsọ.",
+    "A kò lè gbé àwọn òpópónà tó yí A àti B ká wọlé, nítorí náà ìrìn ẹsẹ̀ jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
+  "jp.walkStreets":
+    "Ìrìn ẹsẹ̀ láti A àti dé B ń tẹ̀lé àwọn òpópónà, pẹ̀lú gẹ̀rẹ́gẹ̀rẹ́ wọn àti ìdúró ní àwọn ibi ìrékọjá tó ní iná. Ìrìn ẹsẹ̀ nígbà ìyípadà jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
+  "jp.walkStreetsLoading": "Ń gbé àwọn òpópónà wọlé fún ìrìn ẹsẹ̀…",
   "jp.slopeNote":
     "A ń ka àkókò ìrìn lórí ìtẹ̀ láàárín òpin méjèèjì rẹ̀ (ìlànà ìrìn Tobler pẹ̀lú gíga ilẹ̀): gígun òkè àti sísọ̀kalẹ̀ gíga máa ń pẹ́ jù.",
   "jp.slopeNoHeights": "Gíga ilẹ̀ kò gbé wọlé, nítorí náà a ń ka ìrìn bí ilẹ̀ pẹ̀tẹ́lẹ̀.",

@@ -284,6 +284,11 @@ export const yo: Messages = {
   "gis.areas": "Ya agbègbè kan tàbí gbé ọ̀kan wọlé láti OpenStreetMap",
   "gis.streets": "Ìṣètò òpópónà: ọ̀nà bọ́ọ̀sì, kẹ̀kẹ́ àti tírámù, ìyára, wáyà òkè",
   "gis.walk": "Ìbòrí ìrìn ẹsẹ̀ ìṣẹ́jú 15 àti àwọn àlàfo",
+  "gisx.title": "Gbé nẹ́tíwọ̀ọ̀kì jáde fún GIS",
+  "gisx.intro":
+    "Àwọn ìlà òpópónà àti ibùdókọ̀, àwọn ìlà ọkọ̀ ojú irin, àwọn ibùdó àti ojú irin, àti àwọn dípò pẹ̀lú àwọn àbùdá wọn, ní WGS 84. Ó ṣí nínú QGIS, ArcGIS àti CAD.",
+  "gisx.empty": "Kò tíì sí ohun tí a lè gbé jáde: kọ́kọ́ ya ìlà kan.",
+  "gisx.failed": "Ìgbéjáde kùnà: {error}",
   "gis.spacing": "Àlàfo láàárín ibùdókọ̀",
 
   "tables.title": "Àwọn tábìlì",
@@ -486,6 +491,14 @@ export const yo: Messages = {
     "Àwòrán sátẹ́láìtì tó tó nǹkan bí mítà 10 fún píkísẹ́lì kan: ó dára láti rí bí a ṣe ń lo ilẹ̀, ó nípọn jù láti ya ọ̀nà ojú irin tàbí ẹ̀gbẹ́ òpópónà.",
   "map.imageryDate": "Ọjọ́ àwòrán",
   "map.projectLayers": "Àwọn ìpele iṣẹ́ àkànṣe",
+  "map.cvd": "Àyẹ̀wò ìríran àwọ̀",
+  "map.cvd.none": "Ìríran àwọ̀ déédéé",
+  "map.cvd.protanopia": "Protanopia (kò sí kóònù pupa)",
+  "map.cvd.deuteranopia": "Deuteranopia (kò sí kóònù aláwọ̀ ewé)",
+  "map.cvd.tritanopia": "Tritanopia (kò sí kóònù búlúù)",
+  "map.cvd.achromatopsia": "Achromatopsia (kò sí àwọ̀)",
+  "map.cvd.hint":
+    "Ó ń fi àwòrán ilẹ̀ hàn bí àwọn tó ní ìríran àwọ̀ yìí ṣe ń rí i, láti ṣàyẹ̀wò bóyá a lè dá àwọ̀ ìlà àti àwọn ẹ̀gbẹ́ mọ̀ yàtọ̀. Àyẹ̀wò nínú táàbù aṣàwákiri yìí nìkan ni; àwọn fáìlì tí a kó jáde máa pa àwọ̀ wọn mọ́.",
   "map.noLayers": "Àwọn ìlà àti àbájáde tí o yà yóò hàn níbí.",
   "map.group.streetLines": "Àwọn ìlà òpópónà",
   "map.group.railways": "Ọ̀nà ojú irin",

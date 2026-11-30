@@ -286,6 +286,11 @@ export const sw: Messages = {
   "gis.areas": "Chora eneo au lilete kutoka OpenStreetMap",
   "gis.streets": "Mpangilio wa barabara: njia za basi, baiskeli na tramu, kasi, nyaya za juu",
   "gis.walk": "Ufikiaji wa kutembea dakika 15 na mapengo",
+  "gisx.title": "Hamisha mtandao kwa ajili ya GIS",
+  "gisx.intro":
+    "Njia za barabarani na vituo, njia za reli, stesheni na reli, pamoja na depo na sifa zake, katika WGS 84. Hufunguka katika QGIS, ArcGIS na CAD.",
+  "gisx.empty": "Bado hakuna cha kuhamisha: chora njia kwanza.",
+  "gisx.failed": "Uhamishaji umeshindwa: {error}",
   "gis.spacing": "Umbali kati ya vituo",
 
   "tables.title": "Majedwali",
@@ -488,6 +493,14 @@ export const sw: Messages = {
     "Picha za setilaiti za takriban mita 10 kwa pikseli: nzuri kuona matumizi ya ardhi, hafifu mno kuchora reli au kingo za barabara.",
   "map.imageryDate": "Tarehe ya picha",
   "map.projectLayers": "Tabaka za mradi",
+  "map.cvd": "Hakikisho la uonaji wa rangi",
+  "map.cvd.none": "Uonaji wa rangi wa kawaida",
+  "map.cvd.protanopia": "Protanopia (hakuna koni nyekundu)",
+  "map.cvd.deuteranopia": "Deuteranopia (hakuna koni za kijani)",
+  "map.cvd.tritanopia": "Tritanopia (hakuna koni za buluu)",
+  "map.cvd.achromatopsia": "Akromatopsia (hakuna rangi)",
+  "map.cvd.hint":
+    "Huonyesha ramani jinsi watu wenye uonaji huu wa rangi wanavyoiona, ili kukagua kama rangi za njia na bendi zinatofautishika. Ni hakikisho katika kichupo hiki cha kivinjari tu; faili zinazohamishwa hubaki na rangi zake.",
   "map.noLayers": "Njia na matokeo unayochora huonekana hapa.",
   "map.group.streetLines": "Njia za barabarani",
   "map.group.railways": "Reli",

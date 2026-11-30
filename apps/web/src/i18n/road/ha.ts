@@ -66,6 +66,10 @@ export const roadHa = {
   "road.replay": "Sake kunnawa",
   "road.replay.loading": "Ana loda sake kunnawa…",
   "road.replay.failed": "Ba a iya loda sake kunnawa ba: {error}",
+  "road.parquet": "Sauke sakamako a matsayin Parquet",
+  "road.parquet.note":
+    "Fayil ɗin zip na teburan Parquet don Python, R, DuckDB da GIS: layuka, hanyoyin motoci, lokutan tasha, abubuwan da suka faru da wuraren da aka rasa lokaci. Teburan da ke da wurare GeoParquet ne.",
+  "road.parquet.failed": "Ba a iya sauke sakamakon ba: {error}",
   "road.play": "Kunna",
   "road.pause": "Dakata",
   "road.reset": "Sake saiti",

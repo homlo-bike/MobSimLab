@@ -26,6 +26,10 @@ answerCalls(self, async (method, args) => {
       return planner.plan(args[0] as string);
     case "profile":
       return planner.profile(args[0] as string);
+    case "planWithWalks":
+      return planner.plan_with_walks(args[0] as string, args[1] as string);
+    case "profileWithWalks":
+      return planner.profile_with_walks(args[0] as string, args[1] as string);
     case "stopIds":
       return planner.stop_ids();
     case "reachMany": {

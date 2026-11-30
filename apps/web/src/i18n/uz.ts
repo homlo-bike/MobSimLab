@@ -289,6 +289,11 @@ export const uz: Messages = {
   "gis.areas": "Hudud chizing yoki OpenStreetMap dan import qiling",
   "gis.streets": "Koʻcha tuzilishi: avtobus, velosiped va tramvay yoʻlaklari, tezliklar, havo simlari",
   "gis.walk": "15 daqiqalik piyoda qamrov va boʻshliqlar",
+  "gisx.title": "Tarmoqni GIS uchun eksport qilish",
+  "gisx.intro":
+    "Ko'cha liniyalari va bekatlar, temir yo'l liniyalari, stansiyalar va yo'llar hamda depolar atributlari bilan, WGS 84 da. QGIS, ArcGIS va CAD da ochiladi.",
+  "gisx.empty": "Hozircha eksport qiladigan narsa yo'q: avval liniya chizing.",
+  "gisx.failed": "Eksport amalga oshmadi: {error}",
   "gis.spacing": "Bekatlar orasidagi masofa",
 
   "tables.title": "Jadvallar",
@@ -492,6 +497,14 @@ export const uz: Messages = {
     "Har piksel taxminan 10 m bo‘lgan sun’iy yo‘ldosh suratlari: yerdan foydalanishni ko‘rish uchun yaxshi, rels yoki bordyur chizish uchun juda qo‘pol.",
   "map.imageryDate": "Tasvir sanasi",
   "map.projectLayers": "Loyiha qatlamlari",
+  "map.cvd": "Rang ko‘rish ko‘rinishi",
+  "map.cvd.none": "Oddiy rang ko‘rish",
+  "map.cvd.protanopia": "Protanopiya (qizil kolbachalar yo‘q)",
+  "map.cvd.deuteranopia": "Deyteranopiya (yashil kolbachalar yo‘q)",
+  "map.cvd.tritanopia": "Tritanopiya (ko‘k kolbachalar yo‘q)",
+  "map.cvd.achromatopsia": "Axromatopsiya (ranglar yo‘q)",
+  "map.cvd.hint":
+    "Xaritani shunday rang ko‘radigan odamlar ko‘rganidek ko‘rsatadi, liniya ranglari va tasmalarni ajratish mumkinligini tekshirish uchun. Faqat shu brauzer varag‘idagi ko‘rinish; eksportlar o‘z ranglarini saqlaydi.",
   "map.noLayers": "Siz chizgan liniyalar va natijalar shu yerda ko‘rinadi.",
   "map.group.streetLines": "Ko‘cha liniyalari",
   "map.group.railways": "Temir yo‘llar",

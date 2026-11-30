@@ -66,6 +66,10 @@ export const roadYo = {
   "road.replay": "Àtúnwò",
   "road.replay.loading": "À ń gbé àtúnwò wọlé…",
   "road.replay.failed": "A kò lè gbé àtúnwò wọlé: {error}",
+  "road.parquet": "Gba àwọn èsì sílẹ̀ gẹ́gẹ́ bí Parquet",
+  "road.parquet.note":
+    "Fáìlì zip ti àwọn tábìlì Parquet fún Python, R, DuckDB àti GIS: àwọn ìlà, ipa ọ̀nà ọkọ̀, àkókò ibùdókọ̀, àwọn ìṣẹ̀lẹ̀ àti àwọn ibi tí àkókò ti ṣòfò. Àwọn tábìlì tó ní ibi jẹ́ GeoParquet.",
+  "road.parquet.failed": "A kò lè gba àwọn èsì sílẹ̀: {error}",
   "road.play": "Ṣe é",
   "road.pause": "Dá dúró díẹ̀",
   "road.reset": "Tún bẹ̀rẹ̀",

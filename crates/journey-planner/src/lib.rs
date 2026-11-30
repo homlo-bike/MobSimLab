@@ -13,6 +13,9 @@ pub mod settings;
 pub mod timetable;
 
 pub use journey::{Breakdown, Journey, Leg, Place, WaitKind, WalkKind};
-pub use planner::{NetworkSummary, Plan, Planner, ProfilePoint, ProfileQuery, Query, TimeMode};
+pub use planner::{
+    NetworkSummary, Plan, Planner, ProfilePoint, ProfileQuery, Query, RoutedWalk, RoutedWalks,
+    TimeMode,
+};
 pub use settings::Settings;
 pub use timetable::{FrequencyPattern, Period, PeriodKind, Timetable};

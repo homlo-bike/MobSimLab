@@ -66,6 +66,10 @@ export const roadIg = {
   "road.replay": "Ngosi ọzọ",
   "road.replay.loading": "A na-ebuli ngosi ọzọ…",
   "road.replay.failed": "Enweghị ike ibuli ngosi ọzọ: {error}",
+  "road.parquet": "Budata nsonaazụ dị ka Parquet",
+  "road.parquet.note":
+    "Faịlụ zip nke tebụl Parquet maka Python, R, DuckDB na GIS: ahịrị, ụzọ ụgbọ ala gara, oge ebe nkwụsị, ihe mere na ebe oge funahụrụ. Tebụl nwere ebe bụ GeoParquet.",
+  "road.parquet.failed": "Enweghị ike ibudata nsonaazụ: {error}",
   "road.play": "Kpọọ",
   "road.pause": "Kwụsịtụ",
   "road.reset": "Malitegharịa",

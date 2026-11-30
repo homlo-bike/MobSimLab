@@ -1094,7 +1094,10 @@ export const editorsEn = {
   "jp.set.minChange": "Change at one stop (s)",
   "jp.set.maxRides": "Most vehicles",
   "jp.walkNote":
-    "Walks are straight-line distance × 1.3 until the walking network exists. Defaults come from the assumption library.",
+    "The streets round A and B could not be loaded, so walks are straight-line distance × 1.3. Defaults come from the assumption library.",
+  "jp.walkStreets":
+    "Walks from A and to B follow the streets, with their slopes and the waits at signalised crossings. Walks at a change are straight-line distance × 1.3. Defaults come from the assumption library.",
+  "jp.walkStreetsLoading": "Loading the streets for the walks…",
   "jp.slopeNote":
     "Walks are timed on the slope between their two ends (Tobler's hiking function, with the terrain heights): uphill and steep downhill walks take longer.",
   "jp.slopeNoHeights": "Terrain heights did not load, so walks are timed as if on flat ground.",

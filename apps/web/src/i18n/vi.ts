@@ -285,6 +285,11 @@ export const vi: Messages = {
   "gis.areas": "Vẽ khu vực hoặc nhập từ OpenStreetMap",
   "gis.streets": "Cấu trúc đường phố: làn xe buýt, xe đạp và tàu điện, tốc độ, dây điện trên cao",
   "gis.walk": "Vùng phủ đi bộ 15 phút và khoảng trống",
+  "gisx.title": "Xuất mạng lưới cho GIS",
+  "gisx.intro":
+    "Tuyến đường phố và điểm dừng, tuyến đường sắt, ga và đường ray, cùng depot với các thuộc tính, theo WGS 84. Mở được trong QGIS, ArcGIS và CAD.",
+  "gisx.empty": "Chưa có gì để xuất: hãy vẽ một tuyến trước.",
+  "gisx.failed": "Xuất không thành công: {error}",
   "gis.spacing": "Khoảng cách giữa các điểm dừng",
 
   "tables.title": "Bảng",
@@ -486,6 +491,14 @@ export const vi: Messages = {
     "Ảnh vệ tinh khoảng 10 m mỗi điểm ảnh: tốt để xem sử dụng đất, quá thô để vẽ đường ray hay bó vỉa.",
   "map.imageryDate": "Ngày ảnh",
   "map.projectLayers": "Lớp của dự án",
+  "map.cvd": "Xem trước thị giác màu",
+  "map.cvd.none": "Thị giác màu bình thường",
+  "map.cvd.protanopia": "Mù màu đỏ (không có tế bào nón đỏ)",
+  "map.cvd.deuteranopia": "Mù màu lục (không có tế bào nón lục)",
+  "map.cvd.tritanopia": "Mù màu lam (không có tế bào nón lam)",
+  "map.cvd.achromatopsia": "Mù màu hoàn toàn (không có màu)",
+  "map.cvd.hint":
+    "Hiển thị bản đồ như người có thị giác màu này nhìn thấy, để kiểm tra màu tuyến và các dải có phân biệt được không. Chỉ là bản xem trước trong thẻ trình duyệt này; tệp xuất giữ nguyên màu.",
   "map.noLayers": "Các tuyến và kết quả bạn vẽ hiện ở đây.",
   "map.group.streetLines": "Tuyến đường bộ",
   "map.group.railways": "Đường sắt",

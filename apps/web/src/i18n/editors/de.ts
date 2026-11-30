@@ -1114,7 +1114,10 @@ export const editorsDe = {
   "jp.set.minChange": "Umstieg an derselben Haltestelle (s)",
   "jp.set.maxRides": "Höchstens Fahrzeuge",
   "jp.walkNote":
-    "Fußwege sind Luftlinie × 1,3, bis das Fußwegenetz existiert. Die Vorgaben stammen aus der Annahmenbibliothek.",
+    "Die Straßen um A und B konnten nicht geladen werden, daher sind Fußwege Luftlinie × 1,3. Die Standardwerte stammen aus der Annahmenbibliothek.",
+  "jp.walkStreets":
+    "Fußwege ab A und nach B folgen den Straßen, mit ihren Steigungen und den Wartezeiten an Ampelübergängen. Fußwege beim Umsteigen sind Luftlinie × 1,3. Die Standardwerte stammen aus der Annahmenbibliothek.",
+  "jp.walkStreetsLoading": "Straßen für die Fußwege werden geladen…",
   "jp.slopeNote":
     "Fußwege werden auf der Steigung zwischen ihren beiden Enden berechnet (Wanderfunktion nach Tobler mit den Geländehöhen): bergauf und steil bergab dauern sie länger.",
   "jp.slopeNoHeights":

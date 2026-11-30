@@ -283,6 +283,11 @@ export const ko: Messages = {
   "gis.areas": "지역을 그리거나 OpenStreetMap에서 가져오기",
   "gis.streets": "도로 구성: 버스·자전거·트램 차로, 속도, 가선",
   "gis.walk": "도보 15분 권역과 공백 지역",
+  "gisx.title": "GIS용으로 네트워크 내보내기",
+  "gisx.intro":
+    "도로 노선과 정류장, 철도 노선, 역과 선로, 차고지를 속성과 함께 WGS 84로 내보냅니다. QGIS, ArcGIS, CAD에서 열립니다.",
+  "gisx.empty": "아직 내보낼 것이 없습니다. 먼저 노선을 그리세요.",
+  "gisx.failed": "내보내기에 실패했습니다: {error}",
   "gis.spacing": "정류장 간격",
 
   "tables.title": "표",
@@ -483,6 +488,14 @@ export const ko: Messages = {
     "픽셀당 약 10 m의 위성 영상: 토지 이용을 보기에는 좋지만 선로나 연석을 그리기에는 너무 거칩니다.",
   "map.imageryDate": "영상 날짜",
   "map.projectLayers": "프로젝트 레이어",
+  "map.cvd": "색각 미리 보기",
+  "map.cvd.none": "정상 색각",
+  "map.cvd.protanopia": "적색맹(적추체 없음)",
+  "map.cvd.deuteranopia": "녹색맹(녹추체 없음)",
+  "map.cvd.tritanopia": "청색맹(청추체 없음)",
+  "map.cvd.achromatopsia": "전색맹(색 없음)",
+  "map.cvd.hint":
+    "이 색각을 가진 사람이 보는 대로 지도를 표시하여 노선 색과 띠를 구별할 수 있는지 확인합니다. 이 브라우저 탭에서만 보이는 미리 보기이며, 내보내기는 원래 색을 유지합니다.",
   "map.noLayers": "그린 노선과 결과가 여기에 표시됩니다.",
   "map.group.streetLines": "도로 노선",
   "map.group.railways": "철도",

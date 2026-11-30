@@ -1143,7 +1143,10 @@ export const editorsPl = {
   "jp.set.minChange": "Czas przesiadki na tym samym przystanku (s)",
   "jp.set.maxRides": "Maksymalna liczba przejazdów",
   "jp.walkNote":
-    "Odległości piesze to linia prosta × 1,3, dopóki nie zostanie dodana sieć piesza. Wartości domyślne z biblioteki założeń.",
+    "Nie udało się wczytać ulic wokół A i B, więc dojścia piesze to odległość w linii prostej × 1,3. Wartości domyślne pochodzą z biblioteki założeń.",
+  "jp.walkStreets":
+    "Dojścia piesze z A i do B prowadzą ulicami, z ich nachyleniem i czekaniem na przejściach z sygnalizacją. Przejścia przy przesiadce to odległość w linii prostej × 1,3. Wartości domyślne pochodzą z biblioteki założeń.",
+  "jp.walkStreetsLoading": "Wczytywanie ulic dla dojść pieszych…",
   "jp.slopeNote":
     "Czas marszu liczony jest na nachyleniu między jego końcami (funkcja wędrówki Toblera z wysokościami terenu): pod górę i stromo w dół trwa dłużej.",
   "jp.slopeNoHeights": "Nie wczytano wysokości terenu, więc marsz liczony jest jak po płaskim.",

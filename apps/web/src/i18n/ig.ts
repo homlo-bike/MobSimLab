@@ -287,6 +287,11 @@ export const ig: Messages = {
   "gis.areas": "See mpaghara ma ọ bụ bubata otu site na OpenStreetMap",
   "gis.streets": "Nhazi okporo ụzọ: ụzọ bọs, igwe kwụ otu ebe na tram, ọsọ, waya elu",
   "gis.walk": "Mkpuchi ije ụkwụ nkeji 15 na oghere",
+  "gisx.title": "Bupụ netwọk maka GIS",
+  "gisx.intro":
+    "Ahịrị okporo ụzọ na ebe nkwụsị, ahịrị ụgbọ okporo ígwè, ọdụ na okporo ígwè, na depo ya na njirimara ha, na WGS 84. Ọ na-emepe na QGIS, ArcGIS na CAD.",
+  "gisx.empty": "Ọ nweghị ihe a ga-ebupụ ugbu a: buru ụzọ see ahịrị.",
+  "gisx.failed": "Mbupụ dara ada: {error}",
   "gis.spacing": "Oghere n'etiti ebe nkwụsị",
 
   "tables.title": "Tebụl",
@@ -489,6 +494,14 @@ export const ig: Messages = {
     "Foto satịlaịtị dị ihe dịka mita 10 kwa piksel: ọ dị mma ịhụ ka e si eji ala, ọ siri ike nke ukwuu iji see ụzọ ụgbọ oloko ma ọ bụ ọnụ okporo ụzọ.",
   "map.imageryDate": "Ụbọchị onyonyo",
   "map.projectLayers": "Ọkwa ọrụ",
+  "map.cvd": "Nlele ọhụụ agba",
+  "map.cvd.none": "Ọhụụ agba nkịtị",
+  "map.cvd.protanopia": "Protanopia (enweghị cone uhie)",
+  "map.cvd.deuteranopia": "Deuteranopia (enweghị cone akwụkwọ ndụ)",
+  "map.cvd.tritanopia": "Tritanopia (enweghị cone anụnụ anụnụ)",
+  "map.cvd.achromatopsia": "Achromatopsia (enweghị agba)",
+  "map.cvd.hint":
+    "Ọ na-egosi maapụ ka ndị nwere ọhụụ agba a si ahụ ya, iji lelee ma enwere ike ịmata agba ahịrị na eriri dị iche. Ọ bụ nlele naanị na taabụ ihe nchọgharị a; faịlụ ebupụrụ na-edobe agba ha.",
   "map.noLayers": "Ahịrị na nsonaazụ ị na-ese na-apụta ebe a.",
   "map.group.streetLines": "Ahịrị okporo ụzọ",
   "map.group.railways": "Ụzọ ụgbọ oloko",

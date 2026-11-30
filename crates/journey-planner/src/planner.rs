@@ -4,8 +4,10 @@
 //! Round k finds the earliest arrival at every stop with at most k vehicles. Trips with the same stop
 //! sequence form a route; a route whose trips overtake each other is split so that every route is FIFO and
 //! the earliest catchable trip can be found by binary search. Walking from the origin, between stops and to
-//! the destination uses straight-line distance times a detour factor until the walking graph exists, timed
+//! the destination uses straight-line distance times a detour factor, timed
 //! on the slope between the two ends when their ground heights are known (Tobler's hiking function).
+//! A question may bring the walks from the origin and to the destination routed along the streets
+//! ([`RoutedWalks`], [`Planner::plan_with_walks`]): their times and distances then replace the estimate.
 //! Arrive-by queries search for the latest departure whose earliest arrival is not after the asked time:
 //! the earliest arrival never decreases with a later departure, so a binary search is exact.
 
@@ -43,6 +45,40 @@ pub struct Query {
     /// Ground height of B in metres.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub to_elevation_m: Option<f64>,
+}
+
+/// One walk routed along the streets between A or B and a stop.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RoutedWalk {
+    pub stop_id: String,
+    /// Metres along the streets.
+    pub distance_m: f64,
+    /// Seconds, with slopes and waits at crossings.
+    pub duration_s: u32,
+}
+
+/// The walks of one question routed along the streets (the walk graph), which replace the planner's
+/// straight line times the detour factor. A stop that is not listed keeps the straight-line estimate
+/// (the streets around it are not loaded).
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RoutedWalks {
+    /// From A to stops.
+    pub access: Vec<RoutedWalk>,
+    /// From stops to B.
+    pub egress: Vec<RoutedWalk>,
+    /// From A to B all the way: metres.
+    pub direct_m: Option<f64>,
+    /// From A to B all the way: seconds.
+    pub direct_s: Option<u32>,
+}
+
+/// [`RoutedWalks`] by stop index: `(seconds, metres)`.
+#[derive(Debug, Clone)]
+struct Routed {
+    access: Vec<Option<(u32, f64)>>,
+    egress: Vec<Option<(u32, f64)>>,
+    direct: Option<(u32, f64)>,
 }
 
 /// The same question asked every `step_s` from `start_s` to `end_s` (inclusive).
@@ -151,7 +187,7 @@ enum VLabel {
 #[derive(Debug, Clone, Copy)]
 enum FLabel {
     None,
-    Access { dur: u32, straight_m: f64 },
+    Access { dur: u32, walk_m: f64 },
     Walk { from: usize, foot: usize },
 }
 
@@ -674,17 +710,55 @@ impl Planner {
     /// Purpose: answer one question.
     /// Output: journeys (fastest first); empty when B cannot be reached.
     pub fn plan(&self, q: &Query) -> Plan {
+        self.plan_routed(q, None)
+    }
+
+    /// Purpose: answer one question with the walks from A and to B taken from the streets
+    /// ([`RoutedWalks`]) instead of the straight line times the detour factor.
+    pub fn plan_with_walks(&self, q: &Query, walks: &RoutedWalks) -> Plan {
+        self.plan_routed(q, Some(&self.routed(walks)))
+    }
+
+    fn routed(&self, w: &RoutedWalks) -> Routed {
+        let index: HashMap<&str, usize> = self
+            .stops
+            .iter()
+            .enumerate()
+            .filter_map(|(i, s)| s.place.stop_id.as_deref().map(|id| (id, i)))
+            .collect();
+        let by_stop = |list: &[RoutedWalk]| {
+            let mut out = vec![None; self.stops.len()];
+            for r in list {
+                if let Some(&i) = index.get(r.stop_id.as_str()) {
+                    if r.distance_m.is_finite() && r.distance_m >= 0.0 {
+                        out[i] = Some((r.duration_s, r.distance_m));
+                    }
+                }
+            }
+            out
+        };
+        Routed {
+            access: by_stop(&w.access),
+            egress: by_stop(&w.egress),
+            direct: w
+                .direct_s
+                .zip(w.direct_m)
+                .filter(|(_, m)| m.is_finite() && *m >= 0.0),
+        }
+    }
+
+    fn plan_routed(&self, q: &Query, routed: Option<&Routed>) -> Plan {
         let (from, to) = (
             Point::new(q.from, q.from_elevation_m),
             Point::new(q.to, q.to_elevation_m),
         );
         let journeys = match q.mode {
             TimeMode::DepartAt => {
-                let mut js = self.depart_at_points(from, to, q.time_s);
+                let mut js = self.depart_at_points(from, to, q.time_s, routed);
                 js.reverse();
                 js
             }
-            TimeMode::ArriveBy => self.arrive_by(from, to, q.time_s),
+            TimeMode::ArriveBy => self.arrive_by(from, to, q.time_s, routed),
         };
         if !journeys.is_empty() {
             return Plan {
@@ -696,7 +770,10 @@ impl Planner {
         // Nothing by transit: walking all the way is still an answer.
         let (oxy, dxy) = (self.xy(q.from), self.xy(q.to));
         let direct_m = self.dist(oxy, dxy);
-        let dur = self.settings.walk_s_rise(direct_m, rise(from.z, to.z));
+        let (dur, walk_m) = routed.and_then(|r| r.direct).unwrap_or((
+            self.settings.walk_s_rise(direct_m, rise(from.z, to.z)),
+            self.settings.walk_m(direct_m),
+        ));
         let depart = match q.mode {
             TimeMode::DepartAt => q.time_s,
             TimeMode::ArriveBy => q.time_s.saturating_sub(dur),
@@ -717,7 +794,7 @@ impl Planner {
                 to: place("B", q.to),
                 start_s: depart,
                 end_s: depart + dur,
-                distance_m: self.settings.walk_m(direct_m),
+                distance_m: walk_m,
             }],
         );
         j.query_s = q.time_s;
@@ -730,6 +807,15 @@ impl Planner {
 
     /// Purpose: the fastest journey for each time of a profile query.
     pub fn profile(&self, q: &ProfileQuery) -> Vec<ProfilePoint> {
+        self.profile_routed(q, None)
+    }
+
+    /// Purpose: the profile with the walks from A and to B taken from the streets ([`RoutedWalks`]).
+    pub fn profile_with_walks(&self, q: &ProfileQuery, walks: &RoutedWalks) -> Vec<ProfilePoint> {
+        self.profile_routed(q, Some(&self.routed(walks)))
+    }
+
+    fn profile_routed(&self, q: &ProfileQuery, routed: Option<&Routed>) -> Vec<ProfilePoint> {
         let step = q.step_s.max(60);
         let mut out = Vec::new();
         let mut t = q.start_s;
@@ -744,7 +830,7 @@ impl Planner {
             };
             out.push(ProfilePoint {
                 time_s: t,
-                journey: self.plan(&query).journeys.into_iter().next(),
+                journey: self.plan_routed(&query, routed).journeys.into_iter().next(),
             });
             t += step;
         }
@@ -760,9 +846,15 @@ impl Planner {
     }
 
     /// Purpose: latest departure that still arrives by `target`, then the journeys from it.
-    fn arrive_by(&self, from: Point, to: Point, target: u32) -> Vec<Journey> {
+    fn arrive_by(
+        &self,
+        from: Point,
+        to: Point,
+        target: u32,
+        routed: Option<&Routed>,
+    ) -> Vec<Journey> {
         let arrival = |t: u32| {
-            self.depart_at_points(from, to, t)
+            self.depart_at_points(from, to, t, routed)
                 .last()
                 .map(|j| j.arrive_s)
         };
@@ -781,7 +873,7 @@ impl Planner {
             }
         }
         let mut js: Vec<Journey> = self
-            .depart_at_points(from, to, lo)
+            .depart_at_points(from, to, lo, routed)
             .into_iter()
             .filter(|j| j.arrive_s <= target)
             .map(|mut j| {
@@ -799,10 +891,16 @@ impl Planner {
     /// Output: Pareto-optimal journeys by number of vehicles, fewest vehicles first (each strictly faster).
     /// Heights are unknown, so every walk is timed as flat; see [`Planner::plan`] for walks on slopes.
     pub fn depart_at(&self, from: [f64; 2], to: [f64; 2], t0: u32) -> Vec<Journey> {
-        self.depart_at_points(Point::new(from, None), Point::new(to, None), t0)
+        self.depart_at_points(Point::new(from, None), Point::new(to, None), t0, None)
     }
 
-    fn depart_at_points(&self, a: Point, b: Point, t0: u32) -> Vec<Journey> {
+    fn depart_at_points(
+        &self,
+        a: Point,
+        b: Point,
+        t0: u32,
+        routed: Option<&Routed>,
+    ) -> Vec<Journey> {
         let (from, to) = (a.lonlat, b.lonlat);
         let n = self.stops.len();
         let (oxy, dxy) = (self.xy(from), self.xy(to));
@@ -824,7 +922,10 @@ impl Planner {
         let direct_m = self.dist(oxy, dxy);
         let mut best_dest = INF;
         if direct_m <= self.settings.max_walk_only_m {
-            let dur = self.settings.walk_s_rise(direct_m, rise(a.z, b.z));
+            let (dur, walk_m) = routed.and_then(|r| r.direct).unwrap_or((
+                self.settings.walk_s_rise(direct_m, rise(a.z, b.z)),
+                self.settings.walk_m(direct_m),
+            ));
             best_dest = t0 + dur;
             result.push(Journey::from_legs(
                 t0,
@@ -835,7 +936,7 @@ impl Planner {
                     to: dest.clone(),
                     start_s: t0,
                     end_s: t0 + dur,
-                    distance_m: self.settings.walk_m(direct_m),
+                    distance_m: walk_m,
                 }],
             ));
         }
@@ -845,10 +946,15 @@ impl Planner {
         let egress: Vec<Option<(u32, f64)>> = self
             .stops
             .iter()
-            .map(|s| {
+            .enumerate()
+            .map(|(i, s)| {
                 let d = self.dist((s.x, s.y), dxy);
-                (d <= self.settings.max_access_m)
-                    .then(|| (self.settings.walk_s_rise(d, rise(s.z, b.z)), d))
+                (d <= self.settings.max_access_m).then(|| {
+                    routed.and_then(|r| r.egress[i]).unwrap_or((
+                        self.settings.walk_s_rise(d, rise(s.z, b.z)),
+                        self.settings.walk_m(d),
+                    ))
+                })
             })
             .collect();
         let k_max = self.settings.max_rides.max(1);
@@ -862,10 +968,13 @@ impl Planner {
         for (i, s) in self.stops.iter().enumerate() {
             let d = self.dist((s.x, s.y), oxy);
             if d <= self.settings.max_access_m {
-                let dur = self.settings.walk_s_rise(d, rise(a.z, s.z));
+                let (dur, walk_m) = routed.and_then(|r| r.access[i]).unwrap_or((
+                    self.settings.walk_s_rise(d, rise(a.z, s.z)),
+                    self.settings.walk_m(d),
+                ));
                 tau_f[0][i] = t0 + dur;
                 best_f[i] = t0 + dur;
-                lab_f[0][i] = FLabel::Access { dur, straight_m: d };
+                lab_f[0][i] = FLabel::Access { dur, walk_m };
                 marked[i] = true;
             }
         }
@@ -954,7 +1063,7 @@ impl Planner {
                     to: dest.clone(),
                     start_s: arr,
                     end_s: arr + w,
-                    distance_m: self.settings.walk_m(d),
+                    distance_m: d,
                 });
                 result.push(self.timed(t0, legs));
             }
@@ -1107,14 +1216,14 @@ impl Planner {
         loop {
             if on_foot {
                 match lab_f[k][p] {
-                    FLabel::Access { dur, straight_m } => {
+                    FLabel::Access { dur, walk_m } => {
                         legs.push(Leg::Walk {
                             kind: WalkKind::Access,
                             from: origin.clone(),
                             to: self.stops[p].place.clone(),
                             start_s: 0,
                             end_s: dur,
-                            distance_m: self.settings.walk_m(straight_m),
+                            distance_m: walk_m,
                         });
                         break;
                     }

@@ -108,9 +108,31 @@ export interface WalkEngine {
     maxMinutes: number,
     settings: WalkSettings,
   ): CatchmentGeoJson | Promise<CatchmentGeoJson>;
+  /**
+   * The quickest walks between `point` and `others` along the built network, with their paths (journey
+   * planner): `away` when people walk from the point, else to it; `limitS` the longest walk in seconds.
+   * `null` where an end is off the network or the walk is longer.
+   */
+  walkPaths?(
+    point: LonLat,
+    others: LonLat[],
+    away: boolean,
+    limitS: number,
+    settings: Partial<WalkSettings>,
+  ): (WalkPath | null)[] | Promise<(WalkPath | null)[]>;
   /** Works without a walk network; then the on-foot distances stay empty. */
   spacing(req: SpacingRequest): SpacingResult | Promise<SpacingResult>;
   dispose(): void;
+}
+
+/** One walk along the walk network. */
+export interface WalkPath {
+  /** Metres, with the way to and from the network at both ends. */
+  distance_m: number;
+  /** Seconds, with slopes and waits at signalised crossings. */
+  duration_s: number;
+  /** In walking order, from one point to the other. */
+  path: LonLat[];
 }
 
 export type WalkEngineLoader = () => Promise<WalkEngine>;

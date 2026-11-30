@@ -1085,7 +1085,10 @@ export const editorsHa = {
   "jp.set.minChange": "Canji a tasha ɗaya (s)",
   "jp.set.maxRides": "Mafi yawan ababen hawa",
   "jp.walkNote":
-    "Tafiya a ƙafa nisan miƙaƙƙen layi ne × 1.3 har sai an samu hanyar sadarwar tafiya a ƙafa. Tsoffin ƙimomi daga ɗakin zato suke.",
+    "Ba a iya loda titunan da ke kewaye da A da B ba, don haka tafiyar ƙafa ita ce nisan layi madaidaici × 1.3. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
+  "jp.walkStreets":
+    "Tafiyar ƙafa daga A da zuwa B tana bin tituna, tare da gangarensu da jira a mashigan da ke da fitilun zirga-zirga. Tafiyar ƙafa wajen sauya abin hawa ita ce nisan layi madaidaici × 1.3. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
+  "jp.walkStreetsLoading": "Ana loda tituna don tafiyar ƙafa…",
   "jp.slopeNote":
     "Ana lissafa lokacin tafiya a kan gangaren da ke tsakanin ƙarshensa biyu (tsarin tafiyar Tobler tare da tsawon ƙasa): hawa da sauka mai tsauri suna ɗaukar lokaci fiye.",
   "jp.slopeNoHeights": "Ba a ɗora tsawon ƙasa ba, don haka ana lissafa tafiya kamar a fili.",
