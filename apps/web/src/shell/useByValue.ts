@@ -8,6 +8,7 @@ import { useMemo } from "react";
  */
 export function useByValue<S, T>(make: (source: S) => T, source: S): T {
   // `make` is left out on purpose: callers pass a new function each render, and it only reads `source`.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const json = useMemo(() => JSON.stringify(make(source)), [source]);
   return useMemo(() => JSON.parse(json) as T, [json]);
 }

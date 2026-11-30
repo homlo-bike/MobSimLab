@@ -27,13 +27,13 @@ const shared = new Map<string, Shared>();
  * Purpose: do something with a railway built in the worker, building it once for everyone who asks for the
  * same railway meanwhile. The engine is closed when the last one is done.
  * Inputs: the railway, the height source, and what to do with the build (plan services on `engine`; do not
- * build on it or close it). Output: what `use` gives. Throws when the build fails.
+ * build on it or close it). Output: what `work` gives. Throws when the build fails.
  * Side effects: loads the engine; fetches heights; may start and end a worker.
  */
 export async function withBuiltAway<T>(
   railway: Network,
   fetchHeights: HeightsFetcher,
-  use: (built: BuiltAway & { stop: () => void }) => Promise<T>,
+  work: (built: BuiltAway & { stop: () => void }) => Promise<T>,
 ): Promise<T> {
   const key = JSON.stringify(railway);
   let s = shared.get(key);
@@ -67,7 +67,7 @@ export async function withBuiltAway<T>(
   const mine = s;
   mine.uses++;
   try {
-    return await use({ ...(await mine.ready), stop: mine.stop });
+    return await work({ ...(await mine.ready), stop: mine.stop });
   } finally {
     if (--mine.uses === 0) {
       if (shared.get(key) === mine) shared.delete(key);
