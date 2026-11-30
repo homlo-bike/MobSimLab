@@ -61,7 +61,7 @@ const schema = z.object({
   MOBSIMLAB_OSM_OVERPASS_TIMEOUT_S: num(10, 3_600, 180),
   MOBSIMLAB_OSM_OVERPASS_MAX_MB: num(1, 4_096, 256),
   MOBSIMLAB_OSM_CACHE_DAYS: num(0, 365, 7),
-  MOBSIMLAB_OSM_MAX_AREA_KM2: num(1, 1_000_000, 20_000),
+  MOBSIMLAB_OSM_MAX_AREA_KM2: num(1, 1_000_000, 50_000),
   MOBSIMLAB_OSM_PBF_MAX_MB: num(1, 200_000, 4_000),
   MOBSIMLAB_GEOFABRIK_URL: z.preprocess(
     (v) => (v === "" ? undefined : v),
