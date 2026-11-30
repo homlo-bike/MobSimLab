@@ -1,5 +1,6 @@
 /**
- * The version and build the About dialog shows, worked out when the app is built (vite.config.ts).
+ * The version and build the About dialog shows, worked out when the app is built (apps/web/vite.config.ts), and
+ * that the API reports from build-info.json (config/build-info.ts).
  *
  * A release passes its tag (`MOBSIMLAB_VERSION`, or a version tag such as v2026.11.3-alpha in
  * `MOBSIMLAB_BUILD`) and its commit. A build from a checkout passes `git describe --tags` in `MOBSIMLAB_BUILD`

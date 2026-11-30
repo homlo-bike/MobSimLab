@@ -62,5 +62,8 @@ export const geodataIg = {
   "data.liveNotice":
     "Taịl map {tiles} na ịdị elu {heights} si n'èzí data ebubatara nke ọrụ ahụ bịa ozugbo. Ugbu a, edobere ha n'ọrụ ahụ; gbasaa mbubata ka o kpuchie eserese niile.",
   "data.extendImport": "Gbasaa mbubata na Data map",
+  "data.liveNoImport":
+    "Ebubatabeghị data map maka ọrụ a: a gụrụ taịl map {tiles} na ịdị elu {heights} ozugbo, a na-edebekwa ha n'ọrụ a ugbu a. Bubata data map ka ngwá ọrụ ghara ịdabere na ọrụ ozugbo.",
+  "data.startImport": "Bubata data map",
   "data.hideLive": "Zoo",
 } satisfies GeodataMessages;

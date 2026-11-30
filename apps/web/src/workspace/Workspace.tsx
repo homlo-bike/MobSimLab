@@ -188,6 +188,8 @@ interface CalculatedOthers {
   preferences: PreferencesDoc | null;
 }
 const noOthers = (d: CalculatedOthers | null) => d === null;
+/** Purpose: whether no street line and no plugin line is drawn, so nothing was worked out from them. */
+const noLines = (d: CalculatedOthers) => !d.streetLines?.lines.length && !Object.keys(d.pluginLines).length;
 /** The preferences without how the map looks, which no result depends on. */
 function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
   if (!p || p.visuals === undefined) return p;
@@ -556,6 +558,19 @@ export function Workspace({
     if (others.ready && others.pending) others.adopt(liveOthers);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- adopted once, when the kept answers are ready and none are kept yet
   }, [others.ready, others.pending]);
+  // While nothing is drawn, nothing was worked out: a preference changed then makes no result out of date, so a
+  // new, empty project does not open with "out of date". Results that were already out of date stay so.
+  const nothingDrawn =
+    noTrack(railway) &&
+    noLines(liveOthers) &&
+    (others.doc === null || noLines(others.doc)) &&
+    !calculated.stale;
+  const othersFresh = useRef(false);
+  useEffect(() => {
+    if (others.ready && others.stale && nothingDrawn && othersFresh.current) others.adopt(liveOthers);
+    else othersFresh.current = others.ready && !others.stale && !others.pending;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `adopt` is stable per project
+  }, [others.ready, others.stale, others.pending, nothingDrawn, liveOthers]);
   const keptOthers = others.stale ? others.doc : null;
   const calcStreetLines = keptOthers ? keptOthers.streetLines : streetLines;
   const calcPluginSaved = keptOthers ? keptOthers.pluginLines : pluginSaved;
@@ -1138,11 +1153,14 @@ export function Workspace({
           className="flex flex-wrap items-center gap-3 border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950"
         >
           <p className="min-w-48 flex-1">
-            {t("data.liveNotice", { tiles: liveData.tiles, heights: liveData.heights })}
+            {t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
+              tiles: liveData.tiles,
+              heights: liveData.heights,
+            })}
           </p>
           {tab !== "gis" && (
             <button type="button" className="btn min-h-10" onClick={() => onTab("gis")}>
-              {t("data.extendImport")}
+              {t(liveData.noImport ? "data.startImport" : "data.extendImport")}
             </button>
           )}
           <button type="button" className="btn btn-ghost min-h-10" onClick={hideLiveNote}>

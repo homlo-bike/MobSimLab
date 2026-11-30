@@ -10,7 +10,8 @@ export const populationHa = {
   "pop.failed": "Ba a iya loda layukan yawan jama'a ba: {error}",
   "pop.retry": "Sake gwadawa",
   "pop.area.title": "Yankin aiki",
-  "pop.area.tooLarge": "Shigo da bayanai yana rufe km² {max} a mafi yawa; rage gefe ko ka zana ƙasa.",
+  "pop.area.tooLarge":
+    "Shigo da bayanai yana rufe km² {max} a mafi yawa; rage gefe ko ka zana ƙasa. Mai gudanarwa zai iya ɗaga wannan iyaka.",
   "pop.primary.title": "Yawan jama'ar da aikin ke amfani da shi",
   "pop.primary.hint":
     "Taswirar hayaniya, nazarin tafiya da ƙafa da teburorin fa'ida suna karanta wannan layi.",

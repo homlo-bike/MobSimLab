@@ -10,7 +10,8 @@ export const populationIg = {
   "pop.failed": "Enweghị ike ibunye oyi akwa ọnụ ọgụgụ mmadụ: {error}",
   "pop.retry": "Nwaa ọzọ",
   "pop.area.title": "Mpaghara ọrụ",
-  "pop.area.tooLarge": "Mbubata na-ekpuchi km² {max} kacha; belata oke ma ọ bụ see obere.",
+  "pop.area.tooLarge":
+    "Mbubata na-ekpuchi km² {max} kacha; belata oke ma ọ bụ see obere. Onye nchịkwa nwere ike ibuli oke a.",
   "pop.primary.title": "Ọnụ ọgụgụ mmadụ ọrụ ahụ na-eji",
   "pop.primary.hint": "Maapụ mkpọtụ, nyocha ije ụkwụ na tebụl uru na-agụ oyi akwa a.",
   "pop.primary.live": "WorldPop, a na-agụ ozugbo maka mpaghara ọ bụla (ndabara)",

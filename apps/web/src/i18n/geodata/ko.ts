@@ -61,5 +61,8 @@ export const geodataKo = {
   "data.liveNotice":
     "지도 타일 {tiles}개와 고도 {heights}개를 프로젝트 가져오기 데이터 밖에서 실시간으로 받았습니다. 이제 프로젝트에 보관됩니다. 전체 도면을 덮도록 가져오기를 넓히세요.",
   "data.extendImport": "지도 데이터에서 가져오기 넓히기",
+  "data.liveNoImport":
+    "이 프로젝트에는 아직 가져온 지도 데이터가 없습니다. 지도 타일 {tiles}개와 고도 {heights}개를 실시간으로 읽어 이제 프로젝트에 보관합니다. 도구가 실시간 서비스에 의존하지 않도록 지도 데이터를 가져오세요.",
+  "data.startImport": "지도 데이터 가져오기",
   "data.hideLive": "숨기기",
 } satisfies GeodataMessages;

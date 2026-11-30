@@ -61,5 +61,8 @@ export const geodataPt = {
   "data.liveNotice":
     "{tiles} mosaicos de mapa e {heights} altitudes vieram em direto de fora dos dados importados do projeto. Ficam agora guardados no projeto; alargue a importação para cobrir todo o desenho.",
   "data.extendImport": "Alargar a importação em Dados do mapa",
+  "data.liveNoImport":
+    "Ainda não foram importados dados de mapa para este projeto: {tiles} mosaicos de mapa e {heights} altitudes foram lidos em direto e ficam agora guardados no projeto. Importe os dados de mapa para que as ferramentas não dependam dos serviços em direto.",
+  "data.startImport": "Importar dados de mapa",
   "data.hideLive": "Ocultar",
 } satisfies GeodataMessages;

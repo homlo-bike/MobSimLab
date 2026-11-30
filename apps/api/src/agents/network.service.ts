@@ -15,6 +15,8 @@ import {
   stopsBbox,
 } from "./scenario";
 import type { DestinationPoint } from "./destinations";
+import { type ProjectTrack, routeAlongTrack } from "./project-track";
+import { linkedTrack } from "./values";
 import {
   newStreetLineEditor,
   newWalkAnalysis,
@@ -35,6 +37,23 @@ export const TILE_SOURCE = Symbol("TILE_SOURCE");
 
 /** Most zoom-14 tiles one analysis or one line may load (about 12 km × 12 km at 50° N). */
 export const MAX_TILES = 64;
+/** Beyond the longest walk, streets this far out are still loaded, so stops and demand snap as they would. */
+const SNAP_MARGIN_M = 300;
+
+/**
+ * Purpose: the sentence a result carries when only the streets near the stops were loaded.
+ * Inputs: what `walkGraphNear` reports, the longest walk in metres. Output: the sentence, or null.
+ */
+export function nearStopsNote(n: { loaded: number; of: number } | null, reachM: number): string | null {
+  return n
+    ? `The area spans ${n.of} street tiles, more than the ${MAX_TILES} loaded at once, so streets were loaded ` +
+        `within ${Math.round(reachM + SNAP_MARGIN_M)} m of the stops only (${n.loaded} tiles). Walks from the stops ` +
+        "are measured as with the whole area. Demand further from a stop is counted only if you give demand " +
+        "points; the street-length stand-in covers the loaded streets, so shares are of the surroundings of the " +
+        "stops, not of the whole area."
+    : null;
+}
+
 /** Walk graphs kept built in memory. */
 const WALK_CACHE = 3;
 
@@ -92,7 +111,45 @@ export class NetworkService {
     bbox: [number, number, number, number],
     profile: "walk" | "cycle" = "walk",
   ): Promise<Remote<WalkAnalysisWasm>> {
-    const t = this.tileList(bbox);
+    return this.graphOf(this.tileList(bbox), profile);
+  }
+
+  /**
+   * Purpose: the walk graph for an analysis that measures walks from stops (#345). An area that fits the tile
+   * limit is loaded whole, as `walkGraph` does. A larger one, such as the box round a national rail line, is
+   * loaded only where a walk from a stop can reach: the tiles within `reachM` (plus the snap distance) of a
+   * point. A walk of at most `reachM` never uses a street further away, so what is measured near the stops is
+   * the same as with the whole area loaded.
+   * Inputs: the area, the points walks start from, the longest walk in metres.
+   * Output: the graph, and `nearStops`: null when the whole area is loaded, else how many of the area's tiles
+   * are loaded and how many it has.
+   * Side effects: fetches walk tiles. Throws NetworkError when even the tiles near the points are too many.
+   */
+  async walkGraphNear(
+    bbox: [number, number, number, number],
+    points: { lon: number; lat: number }[],
+    reachM: number,
+    profile: "walk" | "cycle" = "walk",
+  ): Promise<{ graph: Remote<WalkAnalysisWasm>; nearStops: { loaded: number; of: number } | null }> {
+    const all = tilesFor(bbox);
+    if (all.length <= MAX_TILES) return { graph: await this.graphOf(all, profile), nearStops: null };
+    const inArea = new Set(all.map(([x, y]) => `${x}/${y}`));
+    const near = new Map<string, [number, number]>();
+    for (const p of points)
+      for (const [x, y] of tilesFor(stopsBbox([p], reachM + SNAP_MARGIN_M)))
+        if (inArea.has(`${x}/${y}`)) near.set(`${x}/${y}`, [x, y]);
+    if (near.size > MAX_TILES)
+      throw new NetworkError(
+        `The area needs ${all.length} street tiles, and ${near.size} of them lie within walking reach of a stop; ` +
+          `at most ${MAX_TILES} (about 12 km × 12 km) are loaded at once. ` +
+          "Use a smaller study area (set_study_area) or split the scenario.",
+      );
+    if (near.size === 0) throw new NetworkError("No stop lies in the study area.");
+    const tiles = [...near.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return { graph: await this.graphOf(tiles, profile), nearStops: { loaded: tiles.length, of: all.length } };
+  }
+
+  private async graphOf(t: [number, number][], profile: "walk" | "cycle"): Promise<Remote<WalkAnalysisWasm>> {
     // Graphs of a thread that was started again are gone with it.
     if (this.walkGeneration !== wasmGeneration()) {
       this.walk.clear();
@@ -205,6 +262,8 @@ export function lineInput(doc: ScenarioDoc, l: Line): string {
         pts,
         route: STREET_MODES.includes(l.mode) ? null : (l.route ?? null),
         ...(STREET_MODES.includes(l.mode) ? {} : { run: kinematics(l.mode) }),
+        // The linked project's drawn track, which a rail line without a geometry of its own follows.
+        ...(STREET_MODES.includes(l.mode) || l.route || !linkedTrack() ? {} : { track: linkedTrack()!.key }),
       }),
     )
     .digest("base64url")
@@ -257,11 +316,15 @@ function pointStop(stopIds: string[], i: number): string {
   return i < m ? (stopIds[i] ?? "?") : (stopIds[2 * m - 2 - i] ?? "?");
 }
 
-/** Purpose: a rail or tram line along its given geometry, else straight between stations. */
+/**
+ * Purpose: a rail or tram line along its given geometry, else along the drawn track of the project the scenario
+ * is linked to (`track`), else straight between stations.
+ */
 export function railLine(
   l: Line,
   stops: { id: string; lon: number; lat: number }[],
   input: string,
+  track: ProjectTrack | null = linkedTrack(),
 ): RoutedLine {
   const issues: string[] = [];
   const pts: LonLat[] = stops.map((s) => [s.lon, s.lat]);
@@ -276,7 +339,19 @@ export function railLine(
     seg = ch.at.slice(1).map((c, i) => Math.max(0, c - ch.at[i]!));
     source = "given-route";
   } else {
-    issues.push("no track geometry given; distances are straight lines between stations");
+    // A scenario linked to a project: along that project's drawn track, where its stations are on it.
+    const along = track ? routeAlongTrack(track, stops) : null;
+    if (along && "coords" in along) {
+      coords = along.coords;
+      seg = along.legs_m;
+      source = "project-railway";
+    } else {
+      issues.push(
+        along
+          ? `${along.reason}; distances are straight lines between stations`
+          : "no track geometry given; distances are straight lines between stations",
+      );
+    }
   }
   const run = [0, ...seg.map((d) => Math.round(kinematicRunS(d, l.mode)))];
   const len = Math.round(seg.reduce((a, b) => a + b, 0));

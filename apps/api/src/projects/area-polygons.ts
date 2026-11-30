@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { pointInRing, ringAreaKm2 } from "../shared/rings";
+import { pointInRing, ringAreaKm2, ringsAreaKm2 } from "../shared/rings";
 
 // The ring geometry the web app uses too.
 export { pointInRing, ringAreaKm2 };
@@ -188,7 +188,7 @@ export interface AreaEstimate {
   tiles: { full: number; main: number };
   /** Estimated map data, bytes. */
   bytes: number;
-  /** Per polygon: its own area and estimated data (overlaps with other polygons counted again). */
+  /** Per polygon: its own area and estimated data (the totals count ground under several polygons once). */
   polygons: { id: string; areaKm2: number; bytes: number }[];
   /** The limit, bytes, and whether the area is over it. */
   limitBytes: number;
@@ -222,7 +222,7 @@ export function estimateArea(
     added = { tiles: fresh.length, bytes: fresh.reduce((s, t) => s + BYTES_PER_TILE[t.detail], 0) };
   }
   return {
-    areaKm2: round(polygons.reduce((s, p) => s + ringAreaKm2(p.ring), 0)),
+    areaKm2: round(polygonsKm2(polygons)),
     tiles: { full, main },
     bytes,
     polygons: polygons.map((p) => ({
@@ -255,9 +255,9 @@ export function areaLimitMb(env: NodeJS.ProcessEnv = process.env): number {
     : DEFAULT_AREA_MAX_MB;
 }
 
-/** Purpose: the area of some polygons, km² (overlapping polygons counted again). */
+/** Purpose: the area some polygons cover together, km²: ground under several polygons counts once. */
 export function polygonsKm2(polygons: readonly { ring: readonly LonLat[] }[]): number {
-  return polygons.reduce((s, p) => s + ringAreaKm2(p.ring), 0);
+  return ringsAreaKm2(polygons.map((p) => p.ring));
 }
 
 /** Purpose: whether a box `[west, south, east, north]` overlaps any of the polygons. */

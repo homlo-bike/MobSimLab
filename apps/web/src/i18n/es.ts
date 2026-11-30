@@ -313,6 +313,7 @@ export const es: Messages = {
   "prefs.delayDefault": "Biblioteca de supuestos: {value} %",
   "prefs.delayReset": "Usar el valor de la biblioteca",
   "prefs.reason": "Motivo de este valor (opcional)",
+  "prefs.outsideRange": "Fuera del rango de la biblioteca de supuestos. Compruebe el valor.",
   "prefs.stationsTitle": "Estaciones",
   "prefs.stationsIntro":
     "Las paradas con el mismo nombre dentro de esta distancia cuentan como una sola estación en el mapa esquemático, el planificador de viajes y las tablas de beneficios y de viajeros.",

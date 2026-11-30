@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import DEFAULTS from "./defaults.json";
+import type { ProjectTrack } from "./project-track";
 
 /**
  * The values the agent analyses use: the assumption library's (defaults.json), or those of the project a
@@ -18,7 +19,7 @@ export interface ProjectPrefs {
   choices?: Record<string, unknown>;
 }
 
-const store = new AsyncLocalStorage<{ values: AgentValues }>();
+const store = new AsyncLocalStorage<{ values: AgentValues; track: ProjectTrack | null }>();
 
 /** Purpose: the values of the current tool call: a linked project's, else the library's. */
 export function values(): AgentValues {
@@ -27,7 +28,7 @@ export function values(): AgentValues {
 
 /** Purpose: run `fn` with its own values slot (the library's until `useValues` sets a project's). */
 export function withValues<T>(fn: () => T): T {
-  return store.run({ values: DEFAULTS }, fn);
+  return store.run({ values: DEFAULTS, track: null }, fn);
 }
 
 /** Purpose: use these values for the rest of the current `withValues` call. No effect outside one. */
@@ -36,9 +37,24 @@ export function useValues(v: AgentValues): void {
   if (s) s.values = v;
 }
 
-/** Purpose: use the library's values again for the rest of the current `withValues` call. */
+/** Purpose: use the library's values again, and no project's track, for the rest of the current `withValues` call. */
 export function useLibraryValues(): void {
   useValues(DEFAULTS);
+  useTrack(null);
+}
+
+/**
+ * Purpose: the drawn railway of the project the current tool call's scenario is linked to, which its rail and
+ * tram lines without a geometry of their own are laid along; null without a link or a drawing.
+ */
+export function linkedTrack(): ProjectTrack | null {
+  return store.getStore()?.track ?? null;
+}
+
+/** Purpose: use this project's drawn railway for the rest of the current `withValues` call. No effect outside one. */
+export function useTrack(t: ProjectTrack | null): void {
+  const s = store.getStore();
+  if (s) s.track = t;
 }
 
 /**

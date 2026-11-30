@@ -5,7 +5,8 @@ import { DATABASE, type Database, type InstanceRole } from "../db/database";
 import { ProjectsService } from "../projects/projects.service";
 import { NetworkService } from "./network.service";
 import { applyChanges, type Change, EMPTY_DOC, type ScenarioDoc } from "./scenario";
-import { type ProjectPrefs, projectValues, useLibraryValues, useValues } from "./values";
+import { projectTrack } from "./project-track";
+import { type ProjectPrefs, projectValues, useLibraryValues, useTrack, useValues } from "./values";
 
 /** Who changes a scenario: a user in the web app, or a user through an agent connection. */
 export interface Actor {
@@ -60,8 +61,8 @@ export class ScenariosService {
   ) {}
 
   /**
-   * Purpose: use the values of the project a scenario is linked to (Project preferences → All parameters) for the
-   * rest of this call (values.ts). Nothing when the scenario is not linked.
+   * Purpose: use the values of the project a scenario is linked to (Project preferences → All parameters) and its
+   * drawn railway for the rest of this call (values.ts). Nothing when the scenario is not linked.
    * Throws: the projects service's refusal when the user may not read the project (or it is gone).
    */
   async useProject(a: Actor, doc: ScenarioDoc): Promise<void> {
@@ -76,6 +77,8 @@ export class ScenariosService {
       doc.project_id,
     );
     useValues(projectValues(drawings.preferences?.doc as ProjectPrefs | undefined));
+    // Rail and tram lines without a geometry of their own follow the project's drawn track.
+    useTrack(projectTrack(drawings.railway?.doc));
   }
 
   /**

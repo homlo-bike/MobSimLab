@@ -312,6 +312,7 @@ export const it: Messages = {
   "prefs.delayDefault": "Libreria delle ipotesi: {value} %",
   "prefs.delayReset": "Usa il valore della libreria",
   "prefs.reason": "Motivo di questo valore (facoltativo)",
+  "prefs.outsideRange": "Fuori dall'intervallo della libreria delle ipotesi. Controllare il valore.",
   "prefs.stationsTitle": "Stazioni",
   "prefs.stationsIntro":
     "Le fermate con lo stesso nome entro questa distanza contano come una sola stazione nella mappa schematica, nel pianificatore di viaggio e nelle tabelle dei benefici e dei passeggeri.",

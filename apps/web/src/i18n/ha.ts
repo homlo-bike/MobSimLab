@@ -312,6 +312,7 @@ export const ha: Messages = {
   "prefs.delayDefault": "Ɗakin zato: {value} %",
   "prefs.delayReset": "Yi amfani da ƙimar ɗakin",
   "prefs.reason": "Dalilin wannan ƙimar (ba dole ba)",
+  "prefs.outsideRange": "A wajen iyakar ɗakin zato. Duba ƙimar.",
   "prefs.stationsTitle": "Tashoshi",
   "prefs.stationsIntro":
     "Tashoshi masu suna ɗaya cikin wannan nisa ana ƙidaya su a matsayin tasha ɗaya a taswirar zane, mai tsara tafiya da teburan fa'idodi da fasinjoji.",

@@ -43,13 +43,15 @@ RUN pnpm install --frozen-lockfile
 COPY apps apps
 COPY --from=wasm-build /src/apps/web/src/wasm apps/web/src/wasm
 COPY --from=wasm-build /src/apps/api/wasm apps/api/wasm
-# The version and build the About dialog shows (apps/web/src/shell/buildVersion.ts): the release workflow passes
+# The version and build the About dialog shows (apps/api/src/shared/buildVersion.ts): the release workflow passes
 # the tag and commit; a build from a checkout passes `git describe --tags --always` as MOBSIMLAB_BUILD, as the
-# checkout's history is not sent to the build.
+# checkout's history is not sent to the build. The API reads them from build-info.json
+# (apps/api/src/config/build-info.ts) for clients that only talk to it (MCP).
 ARG MOBSIMLAB_VERSION=""
 ARG MOBSIMLAB_BUILD="dev"
 RUN MOBSIMLAB_VERSION="${MOBSIMLAB_VERSION}" MOBSIMLAB_BUILD="${MOBSIMLAB_BUILD}" pnpm -r build \
  && pnpm --filter @mobsimlab/api deploy --prod --legacy /out/api \
+ && printf '{"version":"%s","build":"%s"}\n' "${MOBSIMLAB_VERSION}" "${MOBSIMLAB_BUILD}" > /out/api/build-info.json \
  && cp -r apps/api/dist /out/api/dist \
  && rm -rf /out/api/wasm && cp -r apps/api/wasm /out/api/wasm \
  && cp -r apps/web/dist /out/web

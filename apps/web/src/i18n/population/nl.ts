@@ -10,7 +10,8 @@ export const populationNl = {
   "pop.failed": "De bevolkingslagen konden niet worden geladen: {error}",
   "pop.retry": "Opnieuw proberen",
   "pop.area.title": "Projectgebied",
-  "pop.area.tooLarge": "Imports beslaan hoogstens {max} km²; verklein de buffer of teken minder.",
+  "pop.area.tooLarge":
+    "Imports beslaan hoogstens {max} km²; verklein de buffer of teken minder. Een beheerder kan deze grens verhogen.",
   "pop.primary.title": "Bevolking die het project gebruikt",
   "pop.primary.hint": "De geluidskaart, de loopanalyse en de batentabellen lezen deze laag.",
   "pop.primary.live": "WorldPop, live gelezen voor elk gebied (standaard)",

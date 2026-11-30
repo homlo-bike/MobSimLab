@@ -45,6 +45,13 @@ export const editorsFr = {
   "rail.islandPlatforms": "Quais centraux",
   "rail.drawingTrack": "Tracé de voie en cours",
   "rail.newTrack": "Nouvelle voie",
+  "rail.import.button": "Importer la géométrie des voies…",
+  "rail.import.hint":
+    "GeoJSON, KML ou KMZ. Chaque ligne du fichier devient une voie avec les réglages ci-dessus. Les gares et les aiguillages ne sont pas créés.",
+  "rail.import.done": "Importé. Voies : {tracks}. Sommets : {points} sur {read} dans le fichier.",
+  "rail.import.unreadable": "Le fichier n'a pas pu être lu comme GeoJSON, KML ou KMZ.",
+  "rail.import.noLines": "Le fichier ne contient aucune ligne.",
+  "rail.import.tooLarge": "Le fichier est trop grand : au plus 50 Mo, 2 000 lignes et 20 000 sommets.",
   "rail.tracks": "Voies",
   "rail.single": "Simple",
   "rail.double": "Double",
@@ -1421,6 +1428,9 @@ export const editorsFr = {
   "admin.group": "Groupe",
   "admin.add": "Ajouter",
   "admin.chainOk": "Chaîne d’audit vérifiée : aucun enregistrement n’a été modifié ou supprimé.",
+  "admin.logLevel": "Niveau de journalisation du serveur",
+  "admin.logLevelHint":
+    "S'applique tout de suite et jusqu'au redémarrage du serveur ; il redémarre ensuite avec {start}. Au niveau DEBUG, chaque requête est journalisée avec sa durée.",
   "admin.chainBroken":
     "Chaîne d’audit rompue à l’enregistrement {n}. Des enregistrements ont pu être falsifiés.",
   "admin.older": "Charger les plus anciens",

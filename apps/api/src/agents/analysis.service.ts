@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { values } from "./values";
 import type { CoverageResult } from "../shared/walk-types";
-import { NetworkError, NetworkService } from "./network.service";
+import { nearStopsNote, NetworkError, NetworkService } from "./network.service";
 import {
   clockS,
   HIGH_CAPACITY,
@@ -184,7 +184,7 @@ export class AnalysisService {
       ),
     );
     const area = this.studyArea(doc, reach);
-    const w = await this.network.walkGraph(area);
+    const { graph: w, nearStops } = await this.network.walkGraphNear(area, doc.stops, reach);
     const raw = JSON.parse(
       await w.coverage(
         JSON.stringify({
@@ -202,6 +202,7 @@ export class AnalysisService {
       raw.demand_kind === "points"
         ? "the demand points given (weights summed)"
         : "walkable street length in the study area, a stand-in until the population layer exists";
+    const streets = nearStopsNote(nearStops, reach);
     return {
       preset: o.preset,
       headline: `${pct(raw.share)} % covered: ${basis}`,
@@ -218,6 +219,7 @@ export class AnalysisService {
       })),
       study_area: raw.study_area.map((v) => round(v, 5)),
       study_area_source: doc.study_area ? "scenario study area" : `stops plus ${Math.round(reach)} m`,
+      ...(streets ? { streets_loaded: streets } : {}),
       stops_off_network: raw.stops_off_network,
       demand_off_network: raw.demand_off_network,
       assumption_keys: keys,
@@ -257,8 +259,8 @@ export class AnalysisService {
     const stops = doc.stops.filter((s) => !o.stopIds || o.stopIds.includes(s.id));
     if (stops.length === 0) throw new NetworkError("No stops to measure from.");
     const settings = this.settings(o);
-    const area = this.studyArea(doc, (minutes / 60) * settings.walk_speed_kmh * 1000);
-    const w = await this.network.walkGraph(area);
+    const reach = (minutes / 60) * settings.walk_speed_kmh * 1000;
+    const { graph: w } = await this.network.walkGraphNear(this.studyArea(doc, reach), stops, reach);
     const gj = JSON.parse(
       await w.catchment(
         JSON.stringify(stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat }))),
@@ -306,7 +308,8 @@ export class AnalysisService {
           const s = byId.get(id)!;
           return { id: s.id, lon: s.lon, lat: s.lat };
         }),
-        route: dir?.coords ?? null,
+        // A line laid straight between its stations has no path of its own to measure along.
+        route: r?.source === "straight" ? null : (dir?.coords ?? null),
         guidance_m: [d.stop_spacing_m[0], d.stop_spacing_m[2]],
         settings: this.settings({}),
       });
@@ -355,9 +358,10 @@ export class AnalysisService {
     }
     const minSpacing = Math.min(...lines.map((l) => modeDefaults(l.mode).stop_spacing_m[0] ?? 0));
     const settings = this.settings({});
-    const area = this.studyArea(doc, (minutes / 60) * settings.walk_speed_kmh * 1000);
-    const w = await this.network.walkGraph(area);
+    const reach = (minutes / 60) * settings.walk_speed_kmh * 1000;
+    const area = this.studyArea(doc, reach);
     const cands = thin(candidates, 400);
+    const { graph: w, nearStops } = await this.network.walkGraphNear(area, [...doc.stops, ...cands], reach);
     const r = JSON.parse(
       await w.suggest_stops(
         JSON.stringify({
@@ -374,7 +378,11 @@ export class AnalysisService {
         }),
       ),
     ) as SuggestRaw;
-    return this.suggestionReport(r, minutes, minSpacing, cands);
+    const streets = nearStopsNote(nearStops, reach);
+    return {
+      ...this.suggestionReport(r, minutes, minSpacing, cands),
+      ...(streets ? { streets_loaded: streets } : {}),
+    };
   }
 
   private suggestionReport(

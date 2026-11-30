@@ -237,6 +237,7 @@ function ParamField({
     );
   let input;
   let library: string;
+  let outside = false;
   if (isNumber) {
     const [low, central, high] = lib;
     // Negative values only where the library has them (temperatures, for example).
@@ -251,6 +252,8 @@ function ParamField({
       set(Math.abs(n - central) < 1e-9 && fromAll === undefined ? null : n);
     };
     const shown = (own ?? fromAll ?? central) as number;
+    // Flagged, not refused: a project may have its own value, but a slip of the keyboard should show.
+    outside = low !== high && (shown < low - 1e-9 || shown > high + 1e-9);
     input = (
       <div className="flex items-center gap-1.5">
         <div className="field w-28">
@@ -261,6 +264,7 @@ function ParamField({
             min={min < 0 ? undefined : 0}
             step="any"
             disabled={!editable}
+            aria-invalid={outside || undefined}
             value={text ?? num(shown)}
             onChange={(e) => {
               setText(e.target.value);
@@ -331,7 +335,7 @@ function ParamField({
         {label}
       </label>
       {input}
-      <div className="flex w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
+      <div className="flex min-h-10 w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
         <span>{library}</span>
         {fromAll !== undefined && <span>· {t("prefs.paramsFromAll")}</span>}
         {editable && own !== undefined && (
@@ -346,15 +350,20 @@ function ParamField({
             {t("prefs.delayReset")}
           </button>
         )}
+        {isNumber && (
+          <ReasonField
+            valueId={prefId}
+            preferences={preferences}
+            editable={editable}
+            onPreferences={onPreferences}
+          />
+        )}
+        {outside && (
+          <span role="status" className="w-full font-semibold text-amber-800">
+            {t("prefs.outsideRange")}
+          </span>
+        )}
       </div>
-      {isNumber && (
-        <ReasonField
-          valueId={prefId}
-          preferences={preferences}
-          editable={editable}
-          onPreferences={onPreferences}
-        />
-      )}
     </div>
   );
 }

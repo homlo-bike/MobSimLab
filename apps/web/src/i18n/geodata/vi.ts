@@ -61,5 +61,8 @@ export const geodataVi = {
   "data.liveNotice":
     "{tiles} ô bản đồ và {heights} độ cao được lấy trực tiếp ngoài dữ liệu đã nhập của dự án. Giờ chúng được lưu trong dự án; hãy mở rộng dữ liệu nhập để phủ toàn bộ bản vẽ.",
   "data.extendImport": "Mở rộng dữ liệu nhập trong Dữ liệu bản đồ",
+  "data.liveNoImport":
+    "Dự án này chưa nhập dữ liệu bản đồ: {tiles} ô bản đồ và {heights} độ cao đã được đọc trực tiếp và nay được lưu trong dự án. Hãy nhập dữ liệu bản đồ để các công cụ không phụ thuộc vào dịch vụ trực tiếp.",
+  "data.startImport": "Nhập dữ liệu bản đồ",
   "data.hideLive": "Ẩn",
 } satisfies GeodataMessages;

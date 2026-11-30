@@ -313,6 +313,7 @@ export const nl: Messages = {
   "prefs.delayDefault": "Aannamebibliotheek: {value} %",
   "prefs.delayReset": "Waarde van de bibliotheek gebruiken",
   "prefs.reason": "Reden voor deze waarde (optioneel)",
+  "prefs.outsideRange": "Buiten het bereik van de aannamebibliotheek. Controleer de waarde.",
   "prefs.stationsTitle": "Stations",
   "prefs.stationsIntro":
     "Haltes met dezelfde naam binnen deze afstand tellen als één station in de netkaart, de reisplanner en de baten- en reizigerstabellen.",
