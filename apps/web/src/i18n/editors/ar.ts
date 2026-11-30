@@ -1428,6 +1428,9 @@ export const editorsAr = {
   "admin.group": "المجموعة",
   "admin.add": "إضافة",
   "admin.chainOk": "تم التحقق من سلسلة التدقيق: لم يُغيَّر أي سجل أو يُحذف.",
+  "admin.logLevel": "مستوى سجل الخادم",
+  "admin.logLevelHint":
+    "يسري فورًا وحتى إعادة تشغيل الخادم؛ بعدها يبدأ من جديد بالمستوى {start}. عند المستوى DEBUG يُسجَّل كل طلب مع مدته.",
   "admin.chainBroken": "سلسلة التدقيق مقطوعة عند السجل {n}. ربما جرى العبث بالسجلات.",
   "admin.older": "تحميل الأقدم",
   "capacity.period.am": "ذروة الصباح",

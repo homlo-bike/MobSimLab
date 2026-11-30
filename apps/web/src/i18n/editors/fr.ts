@@ -1421,6 +1421,9 @@ export const editorsFr = {
   "admin.group": "Groupe",
   "admin.add": "Ajouter",
   "admin.chainOk": "Chaîne d’audit vérifiée : aucun enregistrement n’a été modifié ou supprimé.",
+  "admin.logLevel": "Niveau de journalisation du serveur",
+  "admin.logLevelHint":
+    "S'applique tout de suite et jusqu'au redémarrage du serveur ; il redémarre ensuite avec {start}. Au niveau DEBUG, chaque requête est journalisée avec sa durée.",
   "admin.chainBroken":
     "Chaîne d’audit rompue à l’enregistrement {n}. Des enregistrements ont pu être falsifiés.",
   "admin.older": "Charger les plus anciens",

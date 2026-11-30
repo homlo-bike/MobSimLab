@@ -1349,6 +1349,9 @@ export const editorsYo = {
   "admin.group": "Ẹgbẹ́",
   "admin.add": "Fi kún un",
   "admin.chainOk": "A jẹ́rìí ẹ̀wọ̀n àyẹ̀wò: kò sí àkọsílẹ̀ tí a yí padà tàbí tí a yọ kúrò.",
+  "admin.logLevel": "Ìpele àkọsílẹ̀ olupin",
+  "admin.logLevelHint":
+    "Ó ń ṣiṣẹ́ lẹ́sẹ̀kẹsẹ̀ títí olupin yóò fi tún bẹ̀rẹ̀; lẹ́yìn náà olupin yóò tún bẹ̀rẹ̀ pẹ̀lú {start}. Ní ìpele DEBUG, a ń kọ ìbéèrè kọ̀ọ̀kan sílẹ̀ pẹ̀lú àkókò tí ó gbà.",
   "admin.chainBroken": "Ẹ̀wọ̀n àyẹ̀wò já ní àkọsílẹ̀ {n}. Ó lè jẹ́ pé a ti fọwọ́ kan àwọn àkọsílẹ̀.",
   "admin.older": "Gbé àwọn àtijọ́ wọlé",
   "capacity.period.am": "Ìgbà ìkún-òwúrọ̀",

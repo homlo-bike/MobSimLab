@@ -1336,6 +1336,9 @@ export const editorsAm = {
   "admin.group": "ቡድን",
   "admin.add": "አክል",
   "admin.chainOk": "የኦዲት ሰንሰለቱ ተረጋግጧል፦ ምንም መዝገብ አልተቀየረም ወይም አልተወገደም።",
+  "admin.logLevel": "የአገልጋይ ምዝግብ ደረጃ",
+  "admin.logLevelHint":
+    "ወዲያውኑ ይተገበራል፤ አገልጋዩ እንደገና እስኪጀምር ድረስም ይቆያል፤ ከዚያ በኋላ አገልጋዩ እንደገና በ{start} ይጀምራል። በDEBUG ደረጃ እያንዳንዱ ጥያቄ ከወሰደው ጊዜ ጋር ይመዘገባል።",
   "admin.chainBroken": "የኦዲት ሰንሰለቱ በመዝገብ {n} ላይ ተሰብሯል። መዝገቦች ተነክተው ሊሆን ይችላል።",
   "admin.older": "የቆዩትን ጫን",
   "capacity.period.am": "የጠዋት መጨናነቅ",

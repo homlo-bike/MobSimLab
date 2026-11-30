@@ -1362,6 +1362,9 @@ export const editorsTr = {
   "admin.group": "Grup",
   "admin.add": "Ekle",
   "admin.chainOk": "Denetim zinciri doğrulandı: hiçbir kayıt değiştirilmedi veya silinmedi.",
+  "admin.logLevel": "Sunucu günlük düzeyi",
+  "admin.logLevelHint":
+    "Hemen ve sunucu yeniden başlayana kadar geçerlidir; sonra yine {start} ile başlar. DEBUG düzeyinde her istek süresiyle birlikte günlüğe yazılır.",
   "admin.chainBroken": "Denetim zinciri {n}. kayıtta kopuk: bir kayıt kurcalanmış olabilir.",
   "admin.older": "Daha fazla yükle",
   "capacity.period.am": "Sabah zirvesi",

@@ -1454,6 +1454,9 @@ export const editorsPl = {
   "admin.group": "Grupa",
   "admin.add": "Dodaj",
   "admin.chainOk": "Łańcuch audytu zweryfikowany: żaden wpis nie został zmieniony ani usunięty.",
+  "admin.logLevel": "Poziom logowania serwera",
+  "admin.logLevelHint":
+    "Działa od razu i do ponownego uruchomienia serwera; potem serwer znów startuje z poziomem {start}. Na poziomie DEBUG każde żądanie jest zapisywane z czasem trwania.",
   "admin.chainBroken": "Łańcuch audytu przerwany na wpisie {n}: wpis mógł zostać zmanipulowany.",
   "admin.older": "Wczytaj więcej",
   "capacity.period.am": "Szczyt poranny",

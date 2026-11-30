@@ -1420,6 +1420,9 @@ export const editorsDe = {
   "admin.group": "Gruppe",
   "admin.add": "Hinzufügen",
   "admin.chainOk": "Prüfkette bestätigt: Kein Eintrag wurde geändert oder entfernt.",
+  "admin.logLevel": "Protokollstufe des Servers",
+  "admin.logLevelHint":
+    "Gilt sofort und bis zum Neustart des Servers; danach startet er wieder mit {start}. Bei DEBUG wird jede Anfrage mit ihrer Dauer protokolliert.",
   "admin.chainBroken": "Prüfkette bei Eintrag {n} unterbrochen. Einträge wurden möglicherweise manipuliert.",
   "admin.older": "Ältere laden",
   "capacity.period.am": "Morgenspitze",

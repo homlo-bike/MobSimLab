@@ -1331,6 +1331,9 @@ export const editorsJa = {
   "admin.group": "グループ",
   "admin.add": "追加",
   "admin.chainOk": "監査チェーンを検証しました：変更・削除された記録はありません。",
+  "admin.logLevel": "サーバーのログレベル",
+  "admin.logLevelHint":
+    "すぐに適用され、サーバーの再起動まで有効です。再起動後は再び {start} で始まります。DEBUG では、すべてのリクエストが所要時間とともに記録されます。",
   "admin.chainBroken": "監査チェーンが記録 {n} で途切れています。記録が改ざんされた可能性があります。",
   "admin.older": "さらに読み込む",
   "capacity.period.am": "朝ラッシュ",

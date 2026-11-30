@@ -1401,6 +1401,9 @@ export const editorsEs = {
   "admin.group": "Grupo",
   "admin.add": "Añadir",
   "admin.chainOk": "Cadena de auditoría verificada: ningún registro se ha cambiado ni eliminado.",
+  "admin.logLevel": "Nivel de registro del servidor",
+  "admin.logLevelHint":
+    "Se aplica de inmediato y hasta que el servidor se reinicie; después vuelve a arrancar con {start}. Con DEBUG, cada petición se registra con su duración.",
   "admin.chainBroken":
     "Cadena de auditoría rota en el registro {n}. Puede que se hayan manipulado registros.",
   "admin.older": "Cargar anteriores",

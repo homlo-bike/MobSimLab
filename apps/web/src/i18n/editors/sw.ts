@@ -1392,6 +1392,9 @@ export const editorsSw = {
   "admin.group": "Kikundi",
   "admin.add": "Ongeza",
   "admin.chainOk": "Mnyororo wa ukaguzi umethibitishwa: hakuna rekodi iliyobadilishwa au kuondolewa.",
+  "admin.logLevel": "Kiwango cha kumbukumbu za seva",
+  "admin.logLevelHint":
+    "Kinaanza kutumika mara moja hadi seva ianzishwe upya; kisha seva huanza tena na {start}. Kwenye DEBUG, kila ombi huandikwa pamoja na muda wake.",
   "admin.chainBroken": "Mnyororo wa ukaguzi umekatika kwenye rekodi {n}. Huenda rekodi zimechezewa.",
   "admin.older": "Pakia za zamani",
   "capacity.period.am": "Msongamano wa asubuhi",

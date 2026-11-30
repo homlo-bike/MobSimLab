@@ -1295,6 +1295,9 @@ export const editorsZh = {
   "admin.group": "组",
   "admin.add": "添加",
   "admin.chainOk": "审计链已验证：没有记录被更改或删除。",
+  "admin.logLevel": "服务器日志级别",
+  "admin.logLevelHint":
+    "立即生效，直到服务器重新启动；之后又以 {start} 启动。在 DEBUG 级别，每个请求都会连同耗时一起记录。",
   "admin.chainBroken": "审计链在第 {n} 条记录处断开。记录可能已被篡改。",
   "admin.older": "加载更早的记录",
   "capacity.period.am": "早高峰",

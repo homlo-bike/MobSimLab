@@ -1345,6 +1345,9 @@ export const editorsVi = {
   "admin.group": "Nhóm",
   "admin.add": "Thêm",
   "admin.chainOk": "Chuỗi kiểm tra đã được xác minh: không có bản ghi nào bị sửa hoặc xóa.",
+  "admin.logLevel": "Mức ghi nhật ký của máy chủ",
+  "admin.logLevelHint":
+    "Có hiệu lực ngay và cho đến khi máy chủ khởi động lại; sau đó máy chủ lại bắt đầu với {start}. Ở mức DEBUG, mỗi yêu cầu được ghi lại kèm thời lượng.",
   "admin.chainBroken": "Chuỗi kiểm tra bị đứt tại bản ghi {n}: một bản ghi có thể đã bị can thiệp.",
   "admin.older": "Tải thêm",
   "capacity.period.am": "Cao điểm sáng",

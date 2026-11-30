@@ -1387,6 +1387,9 @@ export const editorsId = {
   "admin.group": "Grup",
   "admin.add": "Tambah",
   "admin.chainOk": "Rantai audit terverifikasi: tidak ada catatan yang diubah atau dihapus.",
+  "admin.logLevel": "Tingkat log server",
+  "admin.logLevelHint":
+    "Berlaku seketika dan sampai server dimulai ulang; setelah itu server kembali mulai dengan {start}. Pada DEBUG, setiap permintaan dicatat beserta durasinya.",
   "admin.chainBroken": "Rantai audit putus di catatan {n}: sebuah catatan mungkin telah diubah.",
   "admin.older": "Muat lebih banyak",
   "capacity.period.am": "Puncak pagi",

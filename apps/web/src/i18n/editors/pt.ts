@@ -1397,6 +1397,9 @@ export const editorsPt = {
   "admin.group": "Grupo",
   "admin.add": "Adicionar",
   "admin.chainOk": "Cadeia de auditoria verificada: nenhum registro foi alterado ou removido.",
+  "admin.logLevel": "Nível de registo do servidor",
+  "admin.logLevelHint":
+    "Aplica-se de imediato e até o servidor reiniciar; depois volta a arrancar com {start}. Em DEBUG, cada pedido é registado com a sua duração.",
   "admin.chainBroken": "Cadeia de auditoria rompida no registro {n}. Registros podem ter sido adulterados.",
   "admin.older": "Carregar anteriores",
   "capacity.period.am": "Pico da manhã",

@@ -1327,6 +1327,9 @@ export const editorsKo = {
   "admin.group": "그룹",
   "admin.add": "추가",
   "admin.chainOk": "감사 체인 검증됨: 변경되거나 삭제된 기록이 없습니다.",
+  "admin.logLevel": "서버 로그 수준",
+  "admin.logLevelHint":
+    "바로 적용되며 서버가 다시 시작될 때까지 유지됩니다. 다시 시작하면 {start}(으)로 돌아갑니다. DEBUG에서는 모든 요청이 소요 시간과 함께 기록됩니다.",
   "admin.chainBroken": "감사 체인이 기록 {n}에서 끊어졌습니다. 기록이 조작되었을 수 있습니다.",
   "admin.older": "더 불러오기",
   "capacity.period.am": "오전 첨두",

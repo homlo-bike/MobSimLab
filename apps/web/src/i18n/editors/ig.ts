@@ -1344,6 +1344,9 @@ export const editorsIg = {
   "admin.group": "Otu",
   "admin.add": "Tinye",
   "admin.chainOk": "Akwadola agbụ nyocha: ọ dịghị ndekọ agbanwere ma ọ bụ wepụ.",
+  "admin.logLevel": "Ọkwa ndekọ nke sava",
+  "admin.logLevelHint":
+    "Ọ na-amalite ozugbo ma na-adịgide ruo mgbe a ga-amalitegharị sava; mgbe ahụ sava ga-eji {start} malite ọzọ. Na DEBUG, a na-edekọ arịrịọ ọ bụla na oge o were.",
   "admin.chainBroken": "Agbụ nyocha gbajiri na ndekọ {n}. Ọ nwere ike ịbụ na e metụrụ ndekọ aka.",
   "admin.older": "Bugo ndị ochie",
   "capacity.period.am": "Oge njupụta ụtụtụ",

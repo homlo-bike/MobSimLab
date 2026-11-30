@@ -1387,6 +1387,9 @@ export const editorsEn = {
   "admin.group": "Group",
   "admin.add": "Add",
   "admin.chainOk": "Audit chain verified: no record has been changed or removed.",
+  "admin.logLevel": "Server log level",
+  "admin.logLevelHint":
+    "Applies at once and until the server restarts; it then starts with {start} again. At DEBUG, every request is logged with its duration.",
   "admin.chainBroken": "Audit chain broken at record {n}. Records may have been tampered with.",
   "admin.older": "Load older",
   "capacity.period.am": "Morning peak",

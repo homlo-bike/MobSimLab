@@ -1400,6 +1400,9 @@ export const editorsIt = {
   "admin.group": "Gruppo",
   "admin.add": "Aggiungi",
   "admin.chainOk": "Catena di audit verificata: nessun record modificato o eliminato.",
+  "admin.logLevel": "Livello di log del server",
+  "admin.logLevelHint":
+    "Vale subito e fino al riavvio del server; poi riparte con {start}. Con DEBUG ogni richiesta viene registrata con la sua durata.",
   "admin.chainBroken": "Catena di audit interrotta al record {n}: un record potrebbe essere stato manomesso.",
   "admin.older": "Carica altro",
   "capacity.period.am": "Punta del mattino",

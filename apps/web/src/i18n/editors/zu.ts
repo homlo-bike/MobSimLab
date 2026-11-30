@@ -1415,6 +1415,9 @@ export const editorsZu = {
   "admin.group": "Iqembu",
   "admin.add": "Engeza",
   "admin.chainOk": "Uchungechunge lokuhlola luqinisekisiwe: alikho irekhodi elishintshiwe noma elisusiwe.",
+  "admin.logLevel": "Izinga lelogi leseva",
+  "admin.logLevelHint":
+    "Kusebenza ngokushesha kuze kube iseva iqalwa kabusha; ngemva kwalokho iseva iphinde iqale nge-{start}. Ku-DEBUG, isicelo ngasinye siloggwa kanye nesikhathi esisithathile.",
   "admin.chainBroken":
     "Uchungechunge lokuhlola luphukile kurekhodi {n}. Kungenzeka amarekhodi aphazanyisiwe.",
   "admin.older": "Layisha amadala",

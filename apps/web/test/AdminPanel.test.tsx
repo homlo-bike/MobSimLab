@@ -34,6 +34,12 @@ function stubApi() {
       calls.push({ url, init });
       let body: unknown = { ok: true };
       if (url.startsWith("/api/admin/users")) body = { users };
+      if (url === "/api/admin/log-level")
+        body = {
+          level: init?.method === "PUT" ? (JSON.parse(String(init.body)) as { level: string }).level : "info",
+          startLevel: "info",
+          levels: ["trace", "debug", "info", "warn", "error", "critical"],
+        };
       if (url === "/api/admin/audit?limit=50")
         body = {
           brokenAt: null,
@@ -99,5 +105,19 @@ describe("Administration panel", () => {
     // The status reads "verified" before the records load, so wait for a record first.
     expect(await screen.findByText("system")).toBeTruthy();
     expect(screen.getByRole("status").textContent).toMatch(/verified/);
+  });
+
+  it("changes the server's log level without a restart and says how long it holds (#340)", async () => {
+    const calls = stubApi();
+    render(<AdminPanel role="owner" userId="u1" csrfToken="c" onClose={() => {}} />);
+    fireEvent.click(screen.getByRole("tab", { name: "Audit log" }));
+    const select = (await screen.findByLabelText("Server log level")) as HTMLSelectElement;
+    expect(select.value).toBe("info");
+    expect(screen.getByText(/until the server restarts; it then starts with INFO again/)).toBeTruthy();
+    fireEvent.change(select, { target: { value: "debug" } });
+    await waitFor(() => expect(select.value).toBe("debug"));
+    const put = calls.find((c) => c.init?.method === "PUT");
+    expect(put?.url).toBe("/api/admin/log-level");
+    expect(put?.init?.body).toBe(JSON.stringify({ level: "debug" }));
   });
 });

@@ -1382,6 +1382,9 @@ export const editorsHa = {
   "admin.group": "Ƙungiya",
   "admin.add": "Ƙara",
   "admin.chainOk": "An tabbatar da sarkar bincike: babu rikodin da aka canza ko aka cire.",
+  "admin.logLevel": "Matakin rajistar sabar",
+  "admin.logLevelHint":
+    "Yana aiki nan take har sai an sake kunna sabar; bayan haka sabar za ta sake farawa da {start}. A matakin DEBUG, ana rubuta kowace buƙata tare da tsawon lokacinta.",
   "admin.chainBroken": "Sarkar bincike ta karye a rikodi {n}. Wataƙila an yi wa rikodi wasa.",
   "admin.older": "Loda tsofaffi",
   "capacity.period.am": "Cunkoson safe",

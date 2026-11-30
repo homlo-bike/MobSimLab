@@ -1401,6 +1401,9 @@ export const editorsUz = {
   "admin.group": "Guruh",
   "admin.add": "Qoʻshish",
   "admin.chainOk": "Audit zanjiri tekshirildi: hech bir yozuv oʻzgartirilmagan yoki olib tashlanmagan.",
+  "admin.logLevel": "Server jurnali darajasi",
+  "admin.logLevelHint":
+    "Darhol kuchga kiradi va server qayta ishga tushguncha amal qiladi; shundan so‘ng server yana {start} bilan boshlanadi. DEBUG darajasida har bir so‘rov davomiyligi bilan yoziladi.",
   "admin.chainBroken": "Audit zanjiri {n} yozuvda uzilgan. Yozuvlar soxtalashtirilgan boʻlishi mumkin.",
   "admin.older": "Eskilarini yuklash",
   "capacity.period.am": "Ertalabki tig‘izlik",
