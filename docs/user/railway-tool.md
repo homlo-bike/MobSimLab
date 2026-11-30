@@ -22,7 +22,7 @@ The drawing is saved with the project a moment after each change (see [Saving](s
 | Signal          | G   | Click a track, station track or switch leg to place a signal. **F** turns the selected signal round.                                                                            |
 | Pan             | H   | Move the map without editing.                                                                                                                                                   |
 
-**Delete** removes the selected element or point. **Escape** clears the selection or cancels the track being drawn.
+**Delete** removes the selected element or point. **Escape** clears the selection or cancels the track being drawn. Picking another tool while a track is being drawn keeps the track: it ends at its last point. Picking a tool that places something puts the selected element down, so the panel shows the settings for the new one. The settings for new tracks, stations and switches are remembered per project in your browser.
 
 ## Several railway systems
 

@@ -687,10 +687,11 @@ export function RailwayEditor({
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
   const changeTool = (t: RailTool) => {
-    if (t !== "track") {
-      setDraft(null);
-      setCursor(null);
-    }
+    // Leaving the track tool keeps what was drawn: the track ends at its last point (a click on the tool
+    // palette while drawing used to drop it without a word). Escape is the way to discard it.
+    if (t !== "track") finishDraft(null);
+    // A tool that places something shows its own settings, not the element selected before.
+    if (t !== "select" && t !== "pan" && t !== tool) setSel(null);
     if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();
     if (t !== "line") dropEmptyLine();
     setTool(t);
