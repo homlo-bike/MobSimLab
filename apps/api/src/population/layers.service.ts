@@ -120,6 +120,25 @@ export interface PopulationOverview {
   };
 }
 
+/** What an import started for the project area (not by the planner in the GIS tab) says of itself. */
+export interface AreaImportOrigin {
+  /** The layer this import takes the place of once it is ready (it then becomes primary if that one was). */
+  replaces?: string;
+}
+
+/**
+ * Purpose: whether a layer is the WorldPop grid downloaded for the project area when the area was saved, and
+ * not one the planner imported or uploaded. Layers from before imports recorded it count when they still have
+ * the name and confidence such a download gives.
+ */
+export function isAreaWorldPop(
+  l: Pick<PopulationLayer, "source" | "name" | "confidence" | "options">,
+): boolean {
+  if (l.source !== "worldpop") return false;
+  if (typeof l.options.auto === "boolean") return l.options.auto;
+  return l.confidence === "medium" && l.name === `WorldPop ${String(l.options.year)}`;
+}
+
 /** Common details the planner gives an upload. */
 export const layerDetails = z.strictObject({
   name: z.string().trim().min(1).max(200),
@@ -305,9 +324,16 @@ export class PopulationLayersService implements OnModuleInit {
 
   /**
    * Purpose: import WorldPop or GHSL for the project area into a new layer. Output: the layer, `importing`;
-   * the import goes on in the background and the layer turns `ready` or `failed`.
+   * the import goes on in the background and the layer turns `ready` or `failed`. `origin` is given when the
+   * import follows the project area (saving the area): the layer is marked as such, and may take the place of
+   * an earlier one once it is ready (a failed import leaves the earlier layer as it is).
    */
-  async startImport(actor: ProjectActor, projectId: string, req: ImportRequest): Promise<PopulationLayer> {
+  async startImport(
+    actor: ProjectActor,
+    projectId: string,
+    req: ImportRequest,
+    origin?: AreaImportOrigin,
+  ): Promise<PopulationLayer> {
     await this.projects.access(actor, projectId, "edit");
     const area = await projectArea(this.db, projectId);
     if (!area)
@@ -325,9 +351,9 @@ export class PopulationLayersService implements OnModuleInit {
     const res = isWp ? null : req.resolution;
     const name =
       req.name ?? (isWp ? `WorldPop ${refYear}` : `GHSL ${refYear}, ${res === "3ss" ? "100 m" : "1 km"}`);
-    const options = isWp
-      ? { year: refYear, bbox: area.bbox }
-      : { epoch: refYear, resolution: res, bbox: area.bbox };
+    // The polygons the import holds, for whether it still fits the area later; and whether it followed the area.
+    const held = { bbox: area.bbox, polygons: area.polygons.map((p) => ({ ring: p.ring })), auto: !!origin };
+    const options = isWp ? { year: refYear, ...held } : { epoch: refYear, resolution: res, ...held };
     const id = await this.db.transaction().execute(async (tx) => {
       const row = await tx
         .insertInto("geo.population_layer")
@@ -370,6 +396,13 @@ export class PopulationLayersService implements OnModuleInit {
         ? this.importWorldPop(id, area.bbox, area.polygons, refYear)
         : this.importGhsl(id, area.bbox, area.polygons, refYear, res!)
     )
+      .then(async () => {
+        if (!origin?.replaces) return;
+        // The new layer is ready whether or not the earlier one could be taken away.
+        await this.replace(actor, projectId, origin.replaces, id).catch((e: unknown) =>
+          this.log.warn(`population layer ${origin.replaces} was not replaced by ${id}: ${String(e)}`),
+        );
+      })
       .catch(async (e: unknown) => {
         const msg = e instanceof Error ? e.message : String(e);
         this.log.warn(`population import ${id} failed: ${msg}`);
@@ -572,6 +605,46 @@ export class PopulationLayersService implements OnModuleInit {
         "project.population_layer_deleted",
         { layer: layerId, name: l.name, source: l.source },
         null,
+        tx,
+      );
+    });
+  }
+
+  /**
+   * Purpose: a ready layer takes the place of an earlier one of the project: it becomes the primary layer if
+   * the earlier one was, and the earlier one is deleted with its features. Nothing happens when either is gone
+   * or the new one is not ready.
+   */
+  private async replace(
+    actor: ProjectActor,
+    projectId: string,
+    earlierId: string,
+    byId: string,
+  ): Promise<void> {
+    await this.db.transaction().execute(async (tx) => {
+      const rows = await tx
+        .selectFrom("geo.population_layer")
+        .select(["id", "name", "source", "status", "is_primary"])
+        .where("project_id", "=", projectId)
+        .where("id", "in", [earlierId, byId])
+        .forUpdate()
+        .execute();
+      const earlier = rows.find((r) => r.id === earlierId);
+      const by = rows.find((r) => r.id === byId);
+      if (!earlier || by?.status !== "ready") return;
+      await tx.deleteFrom("geo.population_layer").where("id", "=", earlierId).execute();
+      if (earlier.is_primary)
+        await tx
+          .updateTable("geo.population_layer")
+          .set({ is_primary: true, updated_at: new Date() })
+          .where("id", "=", byId)
+          .execute();
+      await this.projects.logProject(
+        actor,
+        projectId,
+        "project.population_layer_deleted",
+        { layer: earlierId, name: earlier.name, source: earlier.source },
+        { replacedBy: byId },
         tx,
       );
     });
