@@ -60,9 +60,31 @@ export const loadWasmPlanner: PlannerLoader = async (timetable, settings) => {
 
 /**
  * Purpose: compile a published timetable for reach questions (earliest arrival at every stop), used by the
- * benefit tables' accessibility.
+ * benefit tables' accessibility. In a Web Worker where the browser has them (as `loadWasmPlanner`), so the
+ * scenarios of a city-wide network do not hold the page.
  */
 export const loadWasmReach: ReachLoader = async (timetable, settings) => {
+  if (canRunAway()) {
+    const away = awayCalls(
+      new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
+      "the journey planner stopped",
+    );
+    try {
+      await away.call("compile", JSON.stringify(timetable), JSON.stringify(settings));
+    } catch (err) {
+      away.end();
+      throw err;
+    }
+    return {
+      // Not asked of a worker: every question goes through `reachMany`.
+      reach: () => {
+        throw new Error("ask reachMany");
+      },
+      stopIds: () => away.call<string[]>("stopIds"),
+      reachMany: ([lon, lat], t0s) => away.call<Float64Array[]>("reachMany", lon, lat, [...t0s]),
+      dispose: () => away.end(),
+    };
+  }
   const wasm = await initWasm();
   const p = new wasm.JourneyPlanner(JSON.stringify(timetable), JSON.stringify(settings));
   return {

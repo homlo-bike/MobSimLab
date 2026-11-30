@@ -9,6 +9,8 @@ import { type DependencyList, useEffect, useMemo, useState } from "react";
  * and the values the question depends on.
  */
 export function useAnswer<T>(ask: () => T | Promise<T>, pending: T, deps: DependencyList): T {
+  // The caller names what the question depends on, as with `useMemo` itself.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const now = useMemo(ask, deps);
   const [late, setLate] = useState<{ value: T } | null>(null);
   useEffect(() => {

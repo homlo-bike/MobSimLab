@@ -1,5 +1,6 @@
 import type { GeoJSONSource, ImageSource, Map as MapLibreMap } from "maplibre-gl";
 import type { Bbox, LatticeView } from "./api";
+import { pixelsToDataUrl } from "../../geodata/pixels";
 
 /**
  * The population view's map layers: the project area's outline, and a layer or the difference between two
@@ -81,18 +82,6 @@ export function latticePixels(view: LatticeView, diff: boolean): { pixels: Uint8
   return { pixels, top };
 }
 
-/** Purpose: RGBA pixels as a PNG data URL, or null where there is no canvas (tests). */
-function toDataUrl(pixels: Uint8Array, width: number, height: number): string | null {
-  if (typeof document === "undefined" || width <= 0 || height <= 0) return null;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext?.("2d");
-  if (!ctx) return null;
-  ctx.putImageData(new ImageData(new Uint8ClampedArray(pixels), width, height), 0, 0);
-  return canvas.toDataURL("image/png");
-}
-
 /** Purpose: show a lattice view on the map, or remove it when `view` is null. Output: the scale's top. */
 export function drawLattice(map: MapLibreMap, view: LatticeView | null, diff: boolean): number | null {
   if (!view) {
@@ -101,7 +90,7 @@ export function drawLattice(map: MapLibreMap, view: LatticeView | null, diff: bo
   }
   const { pixels, top } = latticePixels(view, diff);
   const { x0, y0, dx, dy, nx, ny } = view.grid;
-  const url = toDataUrl(pixels, nx, ny);
+  const url = pixelsToDataUrl(pixels, nx, ny);
   if (!url) return top;
   const [w, s, e, n] = [x0, y0, x0 + nx * dx, y0 + ny * dy];
   const coordinates: [[number, number], [number, number], [number, number], [number, number]] = [

@@ -197,7 +197,7 @@ export class MapLayersController {
     return { services: await this.layers.setHidden(this.actor(req), parse(uuid, id), b.hidden) };
   }
 
-  /** Purpose: one tile of an added layer, fetched with the service's sign-in details and not stored. */
+  /** Purpose: one tile of an added layer, fetched with the service's sign-in details and never saved. */
   @Get("map-layers/:service/:index/tiles/:z/:x/:y")
   @Requires("instance.read")
   async tile(

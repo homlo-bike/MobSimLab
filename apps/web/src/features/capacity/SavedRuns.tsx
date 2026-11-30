@@ -1,5 +1,6 @@
 import { clock } from "../journey-planner/format";
 import { useI18n } from "../../i18n/i18n";
+import { SavedRunItems } from "../../shell/SavedRunItems";
 import { isVerdict, STATUS_TONE, verdictText } from "./capacityText";
 import { isOpen, type SavedRun, type SavedRunDetail } from "./server";
 
@@ -22,38 +23,24 @@ export function SavedRunsList({
       {saved.length === 0 ? (
         <p className="text-xs text-slate-600">{t("capacity.savedNone")}</p>
       ) : (
-        <ul className="space-y-1.5">
-          {saved.map((r) => (
-            <li key={r.id}>
-              <button
-                type="button"
-                aria-current={viewing?.id === r.id ? "true" : undefined}
-                className={`w-full rounded-[10px] border px-3 py-2 text-left text-sm hover:bg-slate-50 ${
-                  viewing?.id === r.id ? "border-blue-400 bg-blue-50" : "border-slate-200 bg-white"
-                }`}
-                onClick={() => void open(r.id)}
-              >
-                <span className="flex items-center justify-between gap-2">
-                  <span className="font-medium">
-                    {clock(r.params.from_s)}–{clock(r.params.to_s)} ·{" "}
-                    {r.network.kind === "example" ? t("capacity.example") : r.network.topologyName}
-                  </span>
-                  <span className={`tag border ${STATUS_TONE[r.status]}`}>
-                    {r.status === "done" && isVerdict(r.verdict)
-                      ? verdictText(r.verdict, t).title
-                      : t(`capacity.status.${r.status}`)}
-                  </span>
-                </span>
-                <span className="block text-xs text-slate-500">
-                  {t("capacity.savedBy", {
-                    who: r.createdBy?.displayName ?? t("capacity.someone"),
-                    when: when(r.createdAt),
-                  })}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <SavedRunItems
+          runs={saved}
+          viewingId={viewing?.id}
+          tone={STATUS_TONE}
+          when={when}
+          open={(r) => void open(r.id)}
+          title={(r) => (
+            <>
+              {clock(r.params.from_s)}–{clock(r.params.to_s)} ·{" "}
+              {r.network.kind === "example" ? t("capacity.example") : r.network.topologyName}
+            </>
+          )}
+          statusText={(r) =>
+            r.status === "done" && isVerdict(r.verdict)
+              ? verdictText(r.verdict, t).title
+              : t(`capacity.status.${r.status}`)
+          }
+        />
       )}
     </section>
   );

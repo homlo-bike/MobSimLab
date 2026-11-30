@@ -1,6 +1,7 @@
 /**
- * The shared log redaction deny-list (ADR-0022, 03 §6). Same words as `contracts/log-redaction.json`, the web
- * app's `src/logging/redact.ts` and the worker's `logsink.py`; `test/logging.test.ts` checks that they match.
+ * The shared log redaction deny-list (ADR-0022, 03 §6). Same words as `contracts/log-redaction.json` and the
+ * worker's `logsink.py`; `apps/api/test/logging.test.ts` checks that they match. The API and the web app both
+ * use this file (see README.md here).
  */
 export const REDACT_KEYS = [
   "password",

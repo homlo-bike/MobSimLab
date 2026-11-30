@@ -1,7 +1,7 @@
 import winston from "winston";
 import DailyRotateFile from "winston-daily-rotate-file";
 import { currentLogContext } from "./context";
-import { isSecretKey, REDACTED, redact, redactText } from "./redact";
+import { isSecretKey, REDACTED, redact, redactText } from "../shared/redact";
 
 /** Log levels, least severe first (03 §6). AUDIT is not one of them: audit records go to the audit module. */
 export const LOG_LEVELS = ["trace", "debug", "info", "warn", "error", "critical"] as const;

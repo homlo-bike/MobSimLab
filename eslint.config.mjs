@@ -1,5 +1,6 @@
 // @ts-check
 import js from "@eslint/js";
+import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -24,6 +25,17 @@ export default tseslint.config(
     rules: {
       "no-console": "error",
       "@typescript-eslint/no-explicit-any": "error",
+    },
+  },
+  {
+    // The rules of React hooks in the web app: hooks called in the same order on every render, and every value
+    // an effect, memo or callback reads named in its dependencies (a missing one shows stale data).
+    files: ["apps/web/src/**/*.{ts,tsx}"],
+    plugins: { "react-hooks": reactHooks },
+    rules: {
+      "react-hooks/rules-of-hooks": "error",
+      // Shown, not refused: the places found when the rule was added are being worked through one by one.
+      "react-hooks/exhaustive-deps": "warn",
     },
   },
   {

@@ -18,6 +18,7 @@ import {
   zoneCentre,
   zoneKm2,
 } from "./zones";
+import { draftGeoJson, ensureDraftLayers, removeLayersAndSources } from "../../geodata/draftRing";
 
 const SRC = "demand-zones";
 const FILL = "demand-zones-fill";
@@ -64,28 +65,6 @@ function zonesGeoJson(
   };
 }
 
-function draftGeoJson(points: LonLat[]): FeatureCollection {
-  return {
-    type: "FeatureCollection",
-    features: [
-      ...(points.length >= 2
-        ? [
-            {
-              type: "Feature" as const,
-              properties: {},
-              geometry: { type: "LineString", coordinates: points },
-            },
-          ]
-        : []),
-      ...points.map((p) => ({
-        type: "Feature" as const,
-        properties: {},
-        geometry: { type: "Point", coordinates: p },
-      })),
-    ],
-  };
-}
-
 function ensureLayers(map: MapLibreMap) {
   if (!map.getSource(SRC)) map.addSource(SRC, { type: "geojson", data: zonesGeoJson([], null) });
   if (!map.getLayer(FILL))
@@ -109,33 +88,11 @@ function ensureLayers(map: MapLibreMap) {
         "line-width": ["case", ["get", "selected"], 3, 0.8],
       },
     });
-  if (!map.getSource(DRAFT_SRC)) map.addSource(DRAFT_SRC, { type: "geojson", data: draftGeoJson([]) });
-  if (!map.getLayer(DRAFT_LINE))
-    map.addLayer({
-      id: DRAFT_LINE,
-      type: "line",
-      source: DRAFT_SRC,
-      filter: ["==", ["geometry-type"], "LineString"],
-      paint: { "line-color": "#b45309", "line-width": 2, "line-dasharray": [2, 1] },
-    });
-  if (!map.getLayer(DRAFT_PTS))
-    map.addLayer({
-      id: DRAFT_PTS,
-      type: "circle",
-      source: DRAFT_SRC,
-      filter: ["==", ["geometry-type"], "Point"],
-      paint: {
-        "circle-radius": 5,
-        "circle-color": "#fff",
-        "circle-stroke-color": "#b45309",
-        "circle-stroke-width": 2,
-      },
-    });
+  ensureDraftLayers(map, { source: DRAFT_SRC, line: DRAFT_LINE, points: DRAFT_PTS });
 }
 
 function removeLayers(map: MapLibreMap) {
-  for (const l of [DRAFT_PTS, DRAFT_LINE, LINE, FILL]) if (map.getLayer(l)) map.removeLayer(l);
-  for (const s of [DRAFT_SRC, SRC]) if (map.getSource(s)) map.removeSource(s);
+  removeLayersAndSources(map, [DRAFT_PTS, DRAFT_LINE, LINE, FILL], [DRAFT_SRC, SRC]);
 }
 
 function newId(): string {

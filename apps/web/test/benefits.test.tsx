@@ -290,6 +290,39 @@ describe("parameters and sampling", () => {
   });
 });
 
+describe("reach answers of an engine in a worker (code review)", () => {
+  it("gives the same access as the engine in the page", async () => {
+    const tt = network();
+    const P = prepare({
+      timetable: tt,
+      buildings: buildings(),
+      places: PLACES,
+      worldpop: worldpop(tt),
+      country: COUNTRY,
+      regions: [],
+      prefs: undefined,
+    });
+    // As the worker answers: the stop ids once, then seconds per stop for every departure, both later.
+    const away: ReachLoader = async (part, settings) => {
+      const inPage = await fakeReach(part, settings);
+      const ids = part.stops.map((s) => s.stop_id);
+      return {
+        reach: () => {
+          throw new Error("not asked of a worker");
+        },
+        stopIds: async () => ids,
+        reachMany: async (from, t0s) =>
+          t0s.map((t0) => Float64Array.from(inPage.reach(from, t0).arrive_s.map((a) => a ?? -1))),
+        dispose: () => {},
+      };
+    };
+    const here = await accessByScenario(P, tt, fakeReach, undefined);
+    const there = await accessByScenario(P, tt, away, undefined);
+    expect([...there]).toEqual([...here]);
+    expect(there.size).toBeGreaterThan(1);
+  });
+});
+
 describe("stations and lines", () => {
   it("joins stops of one name close together and lists each line's stations", () => {
     const n = networkOf(network());

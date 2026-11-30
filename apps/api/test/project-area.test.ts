@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { areasQuery } from "../src/benefits/benefits.service";
 import { areaBody, ProjectAreaService } from "../src/projects/area.service";
-import { areaRoundDrawing, bufferedBox, joinBoxes } from "../src/projects/project-area";
+import { areaRoundDrawing, bufferedBox, drawnPoints, joinBoxes } from "../src/projects/project-area";
 
 const square = (x: number, y: number, d: number): [number, number][] => [
   [x, y],
@@ -15,6 +15,18 @@ describe("project area body", () => {
     expect(joinBoxes(null, null)).toBeNull();
     expect(joinBoxes([0, 0, 1, 1], null)).toEqual([0, 0, 1, 1]);
     expect(joinBoxes([0, 0, 1, 1], [0.5, -1, 2, 0.5])).toEqual([0, -1, 2, 1]);
+  });
+
+  it("counts the stops of plugin lines (ferries and other modes) as drawn, as the web app does", () => {
+    const docs = {
+      "plugin-lines": {
+        tools: { ferry: { line: { stops: [{ lonlat: [10, 54] }, { lonlat: [10.4, 54.3] }] } } },
+      },
+    };
+    expect(drawnPoints(docs)).toEqual([
+      [10, 54],
+      [10.4, 54.3],
+    ]);
   });
 
   it("gives a project saved without an area the box round its drawing, widened by 2 km", () => {

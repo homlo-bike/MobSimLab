@@ -1,4 +1,8 @@
+import { pointInRing, ringAreaKm2 } from "@shared/rings";
 import { get, send } from "../../session/api";
+
+// The ring geometry as the API works it out.
+export { pointInRing, ringAreaKm2 };
 
 export type LonLat = [number, number];
 
@@ -89,31 +93,6 @@ export function projectAreaApi(projectId: string, csrf: string): ProjectAreaApi 
 export function newPolygonId(taken: readonly { id: string }[]): string {
   const ids = new Set(taken.map((p) => p.id));
   for (let n = taken.length + 1; ; n++) if (!ids.has(`a${n}`)) return `a${n}`;
-}
-
-const R_KM = 6371.0088;
-const RAD = Math.PI / 180;
-
-/** Purpose: the area a ring encloses, km² (as the API works it out, area-polygons.ts `ringAreaKm2`). */
-export function ringAreaKm2(ring: readonly LonLat[]): number {
-  let sum = 0;
-  for (let i = 0; i + 1 < ring.length; i++) {
-    const [x1, y1] = ring[i]!;
-    const [x2, y2] = ring[i + 1]!;
-    sum += (x2 - x1) * RAD * (2 + Math.sin(y1 * RAD) + Math.sin(y2 * RAD));
-  }
-  return Math.abs((sum * R_KM * R_KM) / 2);
-}
-
-/** Purpose: whether a point lies inside a ring (even-odd rule). */
-export function pointInRing([x, y]: LonLat, ring: readonly LonLat[]): boolean {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i]!;
-    const [xj, yj] = ring[j]!;
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
 }
 
 /** Purpose: whether a point lies inside any of the polygons. */
