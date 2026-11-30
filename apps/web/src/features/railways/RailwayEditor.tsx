@@ -1,3 +1,4 @@
+import { outsideDrawings } from "../area/outside";
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -150,6 +151,10 @@ interface Props {
   switchChoice?: SwitchChoice | null;
   /** Stations closer than this share a name, m (`analysis.station_grouping_m`); the library's when absent. */
   stationGroupingM?: number;
+  /** The polygons of the project area: a station or track placed outside them is said on the map. */
+  area?: readonly { ring: readonly LonLat[] }[];
+  /** Opens the project area's settings, from the notice about a drawing outside it. */
+  onOpenArea?: () => void;
   /** The drawing saved with the project, or null to start a new one at the map centre. */
   initial?: Network | null;
   /** Browser storage key under which the settings for new tracks, stations and switches are remembered. */
@@ -193,6 +198,8 @@ export function RailwayEditor({
   calendar = NO_CALENDAR,
   switchChoice = null,
   stationGroupingM = STATION_GROUPING_M,
+  area,
+  onOpenArea,
   initial = null,
   optsKey,
   onDocChange,
@@ -319,6 +326,11 @@ export function RailwayEditor({
 
   // Read through a ref so the callbacks built on it keep their identity while the drawing changes:
   // the edit handles are rebuilt when they change, which would end a drag after its first step.
+  // Imports and analyses cover the project area only, so drawing past its edge is said as it happens.
+  const outsideArea = useMemo(
+    () => !!doc && !!area?.length && outsideDrawings({ railway: doc }, area).length > 0,
+    [doc, area],
+  );
   const docRef = useRef(doc);
   docRef.current = doc;
   const local = useCallback((ll: LonLat): [number, number] => {
@@ -1006,6 +1018,21 @@ export function RailwayEditor({
         {note && (
           <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
             {note}
+          </p>
+        )}
+        {outsideArea && (
+          <p
+            className="pointer-events-auto rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow"
+            role="status"
+          >
+            {t("aw.outside.railway")}{" "}
+            {onOpenArea ? (
+              <button type="button" className="min-h-10 font-medium underline" onClick={onOpenArea}>
+                {t("map.group.projectArea")}
+              </button>
+            ) : (
+              t("aw.outside.fix")
+            )}
           </p>
         )}
         <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">

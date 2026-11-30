@@ -681,6 +681,35 @@ describe("Railway editor", () => {
     expect(mode.value).toBe("tram");
   });
 
+  it("says on the map when the railway reaches outside the project area, with the way to the area", async () => {
+    const { map } = fakeMap();
+    const initial = sample("tram");
+    const [lon, lat] = initial.origin;
+    const box = (d: number): [number, number][] => [
+      [lon - d, lat - d],
+      [lon + d, lat - d],
+      [lon + d, lat + d],
+      [lon - d, lat + d],
+      [lon - d, lat - d],
+    ];
+    const onOpenArea = vi.fn();
+    const props = {
+      map,
+      fetchTile: () => Promise.reject(new Error("offline")),
+      loadEngine: loadRailEngine,
+      initial,
+      onOpenArea,
+    };
+    // An area of about a metre round the origin: the sample's tracks leave it.
+    const { rerender } = render(<RailwayEditor {...props} area={[{ ring: box(0.00001) }]} />);
+    expect(await screen.findByText(/The railway reaches outside the project area/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Project area" }));
+    expect(onOpenArea).toHaveBeenCalled();
+    // A degree each way holds it all.
+    rerender(<RailwayEditor {...props} area={[{ ring: box(1) }]} />);
+    expect(screen.queryByText(/The railway reaches outside the project area/)).toBeNull();
+  });
+
   it("checks the drawing against the project's design rules for its mode", async () => {
     const { map } = fakeMap();
     const props = {

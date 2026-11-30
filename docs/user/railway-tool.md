@@ -113,6 +113,7 @@ Heights are accurate to about ±4 m. Without heights, because they have not load
 - Zoomed in (from zoom 17.5), every rail is drawn at the real gauge on its sleepers. Overhead line masts and wire, or the third rail, show on electrified tracks. The third rail has gaps at switches and crossings.
 - Further out, each track is one line, and below zoom 12.5 each alignment is one line.
 - Tracks on the same level merge into one piece of trackwork. Lower levels are drawn under higher ones and paler.
+- When a station or track lies outside the project area, a notice at the bottom of the map says so while you draw, with a link to **Project area** in Project preferences. Map data, heights and the analyses cover the area only, so widen the area or draw inside it.
 
 ## Level crossings with streets and paths
 
