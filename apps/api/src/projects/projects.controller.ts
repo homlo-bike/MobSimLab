@@ -19,6 +19,7 @@ import { PROJECT_VISIBILITIES } from "../db/database";
 import { Requires } from "../iam/requires";
 import { DRAWING_KINDS, isDrawingKind, MAX_DRAWING_BYTES } from "./drawings";
 import { type ProjectActor, ProjectsService } from "./projects.service";
+import { parse } from "../http/parse";
 
 /** Modes a project can plan for (assumptions/parameters/modes.yaml plus the street modes). */
 export const PROJECT_MODES = [
@@ -84,13 +85,6 @@ const drawingBody = z.strictObject({
   doc: z.unknown(),
   baseVersion: z.number().int().min(1).nullable(),
 });
-
-/** Purpose: parse input with a zod schema; 400 with the issue messages on failure. */
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /**
  * Projects API for the projects home and the project header: list, create, rename, duplicate, archive, delete,

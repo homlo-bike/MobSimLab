@@ -1,4 +1,4 @@
-import { crc32, deflateRawSync, inflateRawSync } from "node:zlib";
+import { inflateRawSync } from "node:zlib";
 
 /** Limits for a plugin package (ADR-0036 §11, PL3): an upload can never unpack to more than this. */
 export const ZIP_LIMITS = {
@@ -86,52 +86,4 @@ export function unzip(buf: Buffer): Map<string, Buffer> {
     files.set(name, data);
   }
   return files;
-}
-
-/**
- * Purpose: write files into a ZIP (deflated). Used by the tests to build packages.
- * Inputs: path → bytes. Output: the ZIP file's bytes.
- */
-export function zip(files: ReadonlyMap<string, Buffer> | Record<string, Buffer | string>): Buffer {
-  const entries = files instanceof Map ? [...files] : Object.entries(files);
-  const locals: Buffer[] = [];
-  const central: Buffer[] = [];
-  let offset = 0;
-  for (const [name, value] of entries) {
-    const data = typeof value === "string" ? Buffer.from(value) : value;
-    const body = deflateRawSync(data);
-    const nameBuf = Buffer.from(name, "utf8");
-    const crc = crc32(data);
-    const head = Buffer.alloc(30);
-    head.writeUInt32LE(0x04034b50, 0);
-    head.writeUInt16LE(20, 4);
-    head.writeUInt16LE(0x800, 6);
-    head.writeUInt16LE(8, 8);
-    head.writeUInt32LE(crc, 14);
-    head.writeUInt32LE(body.length, 18);
-    head.writeUInt32LE(data.length, 22);
-    head.writeUInt16LE(nameBuf.length, 26);
-    locals.push(head, nameBuf, body);
-    const dir = Buffer.alloc(46);
-    dir.writeUInt32LE(0x02014b50, 0);
-    dir.writeUInt16LE(20, 4);
-    dir.writeUInt16LE(20, 6);
-    dir.writeUInt16LE(0x800, 8);
-    dir.writeUInt16LE(8, 10);
-    dir.writeUInt32LE(crc, 16);
-    dir.writeUInt32LE(body.length, 20);
-    dir.writeUInt32LE(data.length, 24);
-    dir.writeUInt16LE(nameBuf.length, 28);
-    dir.writeUInt32LE(offset, 42);
-    central.push(dir, nameBuf);
-    offset += head.length + nameBuf.length + body.length;
-  }
-  const cd = Buffer.concat(central);
-  const end = Buffer.alloc(22);
-  end.writeUInt32LE(0x06054b50, 0);
-  end.writeUInt16LE(entries.length, 8);
-  end.writeUInt16LE(entries.length, 10);
-  end.writeUInt32LE(cd.length, 12);
-  end.writeUInt32LE(offset, 16);
-  return Buffer.concat([...locals, cd, end]);
 }

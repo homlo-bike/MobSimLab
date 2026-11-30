@@ -3,12 +3,11 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
-import { zip } from "../src/plugins/zip";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
 import { PluginCodeService } from "../src/plugins/code/code.service";
-import { examplePlugin, samplePlugin, signed } from "./support/plugins";
+import { examplePlugin, samplePlugin, signed, zip } from "./support/plugins";
 
 /** Integration: installing plugins (Admins), trusted keys, and plugins per project (project Owners), ADR-0036 §9. */
 describe("plugins", () => {

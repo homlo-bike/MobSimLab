@@ -3,6 +3,7 @@ import { mkdir, readdir, rename, rm, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Large files of the outbound gateway (ADR-0017) kept on the data volume: population grids from WorldPop and
@@ -12,7 +13,6 @@ import { pipeline } from "node:stream/promises";
  * timeouts, no redirects.
  */
 
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 
 /** Settings of one provider's download folder. */

@@ -4,9 +4,9 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
 import { checkChecksums, checkSignature, parsePublicKey } from "../src/plugins/signature";
-import { examplePlugin, samplePlugin, signed } from "./support/plugins";
+import { examplePlugin, samplePlugin, signed, zip } from "./support/plugins";
 import { BUNDLED, checkPlugin, claims, MOBSIMLAB_VERSION, satisfies } from "../src/plugins/validate";
-import { PackageError, unzip, zip } from "../src/plugins/zip";
+import { PackageError, unzip } from "../src/plugins/zip";
 
 const REPO = join(__dirname, "..", "..", "..");
 

@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { InstanceRole } from "../db/database";
+import { hashToken } from "../auth/session.service";
 
 /**
  * OAuth 2.1 pieces for agent connections (ADR-0035 §2): scopes, which users may connect agents, redirect URI
@@ -84,10 +85,8 @@ export function pkceOk(verifier: string, challenge: string): boolean {
   return createHash("sha256").update(verifier).digest("base64url") === challenge;
 }
 
-/** Purpose: SHA-256 of a token; only hashes are stored. */
-export function tokenHash(t: string): Buffer {
-  return createHash("sha256").update(t).digest();
-}
+/** Purpose: SHA-256 of a token; only hashes are stored (the same hash as session tokens). */
+export const tokenHash = hashToken;
 
 /** Token prefixes, so leaked tokens are recognisable by secret scanners. */
 export const PREFIX = {

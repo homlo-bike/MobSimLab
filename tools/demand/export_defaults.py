@@ -18,10 +18,12 @@ sources and the model step it belongs to:
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "assumptions"))
+from export_common import assumption_check
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB_OUT = (
@@ -64,17 +66,6 @@ STEPS = [
     ),
     ("calibration", ("demand.calibration.",)),
 ]
-
-
-def assumption_check():
-    """tools/assumptions/check.py as a module (its parameter loader and resolve rule)."""
-    spec = importlib.util.spec_from_file_location(
-        "assumption_check", ROOT / "tools" / "assumptions" / "check.py"
-    )
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def step_of(key: str) -> str:

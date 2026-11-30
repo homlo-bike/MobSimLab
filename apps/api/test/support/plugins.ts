@@ -2,6 +2,7 @@ import { sign } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { CHECKSUMS, sha256, SIGNATURE } from "../../src/plugins/signature";
+import { writeZip } from "../../src/tool-runner/zip.mts";
 
 /** A small third-party data plugin: one ferry-like mode on the water route kit. */
 export function samplePlugin(
@@ -125,4 +126,9 @@ export function examplePlugin(over: Record<string, unknown> = {}): Map<string, B
   delete manifest.$schema;
   out.set("mobsimlab-plugin.json", Buffer.from(JSON.stringify({ ...manifest, ...over })));
   return out;
+}
+
+/** Purpose: a plugin package's files as the ZIP an Admin uploads. Inputs: path → bytes or text. */
+export function zip(files: ReadonlyMap<string, Buffer> | Record<string, Buffer | string>): Buffer {
+  return writeZip(files instanceof Map ? [...files] : Object.entries(files));
 }

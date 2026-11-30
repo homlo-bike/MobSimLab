@@ -18,6 +18,7 @@ import { ProjectGate } from "../geodata/project-gate";
 import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { Requires } from "../iam/requires";
 import { BUILDING_SOURCE, MAX_SAMPLES, TerrainService, type LonLat, mainSource } from "./terrain.service";
+import { parseNamed as parse } from "../http/parse";
 
 const lonLat = z.tuple([z.number().min(-180).max(180), z.number().min(-89.999).max(89.999)]);
 const pointsBody = z.object({
@@ -135,12 +136,6 @@ export class TerrainController {
       ...(crossings ? { buildingSource: BUILDING_SOURCE } : {}),
     };
   }
-}
-
-function parse<T extends z.ZodType>(schema: T, body: unknown): z.infer<T> {
-  const r = schema.safeParse(body);
-  if (!r.success) throw new BadRequestException(z.prettifyError(r.error));
-  return r.data;
 }
 
 async function upstream<T>(fn: () => Promise<T>): Promise<T> {

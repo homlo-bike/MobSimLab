@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Photon geocoder client (OpenStreetMap place names, by komoot): a provider of the outbound gateway
@@ -9,7 +10,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_GEOCODER_URL = "https://photon.komoot.io";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 const HOUR_MS = 3600 * 1000;
 /** Languages the public Photon names places in; others get the local name. */

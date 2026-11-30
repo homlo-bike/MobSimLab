@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -21,6 +20,7 @@ import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
 import { RunsService } from "./runs.service";
+import { parse } from "../http/parse";
 
 const uuid = z.uuid();
 const inputName = z.string().trim().min(1).max(200);
@@ -114,13 +114,6 @@ const demandBody = z.strictObject({
 
 const startBody = z.discriminatedUnion("kind", [capacityBody, roadBody, demandBody, calendarBody]);
 const fileName = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/);
-
-/** Purpose: parse input with a zod schema; 400 with the issue messages on failure. */
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /**
  * Simulation runs of a project, run by the background worker and saved with the project. Project roles are

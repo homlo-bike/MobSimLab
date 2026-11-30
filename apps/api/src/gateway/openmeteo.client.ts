@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Open-Meteo historical weather client: a provider of the outbound gateway (ADR-0017). The project climate
@@ -17,7 +18,6 @@ import { z } from "zod";
 export const DEFAULT_OPENMETEO_URL = "https://archive-api.open-meteo.com/v1/archive";
 /** The climate normal period the monthly figures cover (WMO standard normal). */
 export const CLIMATE_YEARS = { from: 1991, to: 2020 } as const;
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 const DAY_MS = 24 * 3600 * 1000;
 
