@@ -14,13 +14,13 @@ describe("PMTiles archive writer", () => {
     expect(tileId(12, 3423, 1763)).toBe(19078479);
   });
 
-  it("writes tiles a reader finds again, keeping identical tiles once", () => {
+  it("writes tiles a reader finds again, keeping identical tiles once", async () => {
     const tiles = [
       { z: 14, x: 9000, y: 6000, body: Buffer.from("<osm>a</osm>") },
       { z: 14, x: 9001, y: 6000, body: Buffer.from("<osm>b</osm>") },
       { z: 14, x: 9000, y: 6001, body: Buffer.from("<osm>a</osm>") },
     ];
-    const b = writeArchive(tiles, { kind: "streets" }, [36, 33, 37, 34]);
+    const b = await writeArchive(tiles, { kind: "streets" }, [36, 33, 37, 34]);
     const read = readArchive(b);
     expect(Object.fromEntries(read)).toEqual({
       "14/9000/6000": "<osm>a</osm>",
@@ -32,7 +32,7 @@ describe("PMTiles archive writer", () => {
     expect(Number(b.readBigUInt64LE(88))).toBe(2);
   });
 
-  it("keeps the root directory in the first 16 KiB with leaf directories for many tiles", () => {
+  it("keeps the root directory in the first 16 KiB with leaf directories for many tiles", async () => {
     // 20,000 tiles scattered over a 600 × 600 block, with bodies of different lengths: a directory too large
     // to be the root.
     let r = 12345;
@@ -46,14 +46,14 @@ describe("PMTiles archive writer", () => {
       const [z, x, y] = key.split("/").map(Number) as [number, number, number];
       return { z, x, y, body: Buffer.from(body) };
     });
-    const b = writeArchive(tiles, {}, [36, 33, 37, 34]);
+    const b = await writeArchive(tiles, {}, [36, 33, 37, 34]);
     expect(Number(b.readBigUInt64LE(8)) + Number(b.readBigUInt64LE(16))).toBeLessThanOrEqual(16_384);
     expect(Number(b.readBigUInt64LE(48))).toBeGreaterThan(0);
     const read = readArchive(b);
     expect(read).toEqual(at);
   });
 
-  it("writes an empty archive", () => {
-    expect(readArchive(writeArchive([], {}, [0, 0, 1, 1])).size).toBe(0);
+  it("writes an empty archive", async () => {
+    expect(readArchive(await writeArchive([], {}, [0, 0, 1, 1])).size).toBe(0);
   });
 });
