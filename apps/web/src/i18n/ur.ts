@@ -496,6 +496,8 @@ export const ur: Messages = {
   "map.group.noise": "شور کا نقشہ",
   "map.group.journey": "سفر منصوبہ ساز",
   "map.group.agents": "اے آئی ایجنٹ کا منظرنامہ",
+  "map.group.errors": "غلطیاں",
+  "map.group.warnings": "انتباہات",
   "map.group.projectArea": "منصوبے کا علاقہ",
   "help.menu": "مدد",
   "help.tour": "تعارفی دورہ کریں",

@@ -494,6 +494,8 @@ export const vi: Messages = {
   "map.group.noise": "Bản đồ tiếng ồn",
   "map.group.journey": "Lập kế hoạch hành trình",
   "map.group.agents": "Kịch bản của tác tử AI",
+  "map.group.errors": "Lỗi",
+  "map.group.warnings": "Cảnh báo",
   "map.group.projectArea": "Khu vực dự án",
   "help.menu": "Trợ giúp",
   "help.tour": "Xem hướng dẫn",

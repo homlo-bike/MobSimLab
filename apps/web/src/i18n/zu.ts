@@ -503,6 +503,8 @@ export const zu: Messages = {
   "map.group.noise": "Imephu yomsindo",
   "map.group.journey": "Umhleli wohambo",
   "map.group.agents": "Isimo se-ejenti ye-AI",
+  "map.group.errors": "Amaphutha",
+  "map.group.warnings": "Izexwayiso",
   "map.group.projectArea": "Indawo yephrojekthi",
   "help.menu": "Usizo",
   "help.tour": "Qala uhambo",

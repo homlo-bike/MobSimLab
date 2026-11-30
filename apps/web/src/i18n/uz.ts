@@ -500,6 +500,8 @@ export const uz: Messages = {
   "map.group.noise": "Shovqin xaritasi",
   "map.group.journey": "Sayohat rejalashtiruvchi",
   "map.group.agents": "SI agenti stsenariysi",
+  "map.group.errors": "Xatolar",
+  "map.group.warnings": "Ogohlantirishlar",
   "map.group.projectArea": "Loyiha hududi",
   "help.menu": "Yordam",
   "help.tour": "Tanishuv sayohati",

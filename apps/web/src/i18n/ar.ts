@@ -486,6 +486,8 @@ export const ar: Messages = {
   "map.group.noise": "خريطة الضوضاء",
   "map.group.journey": "مخطط الرحلات",
   "map.group.agents": "سيناريو وكيل الذكاء الاصطناعي",
+  "map.group.errors": "الأخطاء",
+  "map.group.warnings": "التحذيرات",
   "map.group.projectArea": "منطقة المشروع",
   "help.menu": "مساعدة",
   "help.tour": "ابدأ الجولة",

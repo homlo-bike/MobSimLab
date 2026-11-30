@@ -2,8 +2,9 @@ import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import { type Basemap, basemapStyle } from "./basemaps";
 
 /**
- * The project's layers in the layer control, by the id prefix their tools give them. Ids that match no
- * group (the basemap's own) are never hidden by the control.
+ * The project's layers in the layer control, by the id prefix their tools give them, or by their exact ids
+ * (the error and warning marks of the tools, which the control hides on their own). Ids that match no group
+ * (the basemap's own) are never hidden by the control.
  */
 export const OVERLAY_GROUPS = [
   { id: "projectArea", prefixes: ["pa-"] },
@@ -14,17 +15,36 @@ export const OVERLAY_GROUPS = [
   { id: "noise", prefixes: ["noise-"] },
   { id: "journey", prefixes: ["jp-"] },
   { id: "agents", prefixes: ["ag-"] },
-] as const;
+  // The railway's error rings, a street line's legs it could not route and its stretches along closed streets.
+  { id: "errors", prefixes: [], ids: ["rd-issues-error", "sl-legs-error", "sl-closed"] },
+  // The railway's warning rings and the amber band under a street line's legs with a warning.
+  { id: "warnings", prefixes: [], ids: ["rd-issues-warn", "sl-legs-warn"] },
+] as const satisfies readonly { id: string; prefixes: readonly string[]; ids?: readonly string[] }[];
 export type OverlayGroup = (typeof OVERLAY_GROUPS)[number]["id"];
 
-/** Purpose: the overlay group a layer id belongs to, or null for basemap layers. */
+/**
+ * Purpose: the overlay groups a layer id belongs to: its tool's (by prefix), then errors or warnings for the
+ * marks listed by id. Empty for basemap layers.
+ */
+export function groupsOf(layerId: string): OverlayGroup[] {
+  const tool = OVERLAY_GROUPS.find((g) =>
+    (g.prefixes as readonly string[]).some((p) => layerId.startsWith(p)),
+  )?.id;
+  const marks = OVERLAY_GROUPS.filter(
+    (g) => "ids" in g && (g.ids as readonly string[]).includes(layerId),
+  ).map((g) => g.id);
+  return tool ? [tool, ...marks] : marks;
+}
+
+/** Purpose: the overlay group a layer id belongs to (its marks group for errors and warnings), or null. */
 export function groupOf(layerId: string): OverlayGroup | null {
-  return OVERLAY_GROUPS.find((g) => g.prefixes.some((p) => layerId.startsWith(p)))?.id ?? null;
+  const all = groupsOf(layerId);
+  return all[all.length - 1] ?? null;
 }
 
 /** Purpose: the overlay groups that have at least one layer on the map now, in control order. */
 export function groupsOnMap(map: MapLibreMap): OverlayGroup[] {
-  const present = new Set((map.getStyle()?.layers ?? []).map((l) => groupOf(l.id)));
+  const present = new Set((map.getStyle()?.layers ?? []).flatMap((l) => groupsOf(l.id)));
   return OVERLAY_GROUPS.map((g) => g.id).filter((g) => present.has(g));
 }
 
@@ -32,7 +52,7 @@ export function groupsOnMap(map: MapLibreMap): OverlayGroup[] {
 const hiddenBy = new WeakMap<MapLibreMap, Map<string, "visible" | "none">>();
 
 /**
- * Purpose: hide the layers of the `hidden` groups and give the others back the visibility they had.
+ * Purpose: hide the layers of the `hidden` groups (a layer in two groups when either is hidden) and give the others back the visibility they had.
  * Call it again whenever layers are added (tools add theirs as they open), which hides the new ones too.
  * Side effects: changes layout visibility of the project's layers only.
  */
@@ -42,10 +62,10 @@ export function applyHidden(map: MapLibreMap, hidden: ReadonlySet<OverlayGroup>)
   const ids = new Set<string>();
   for (const l of map.getStyle()?.layers ?? []) {
     ids.add(l.id);
-    const g = groupOf(l.id);
-    if (!g) continue;
+    const gs = groupsOf(l.id);
+    if (gs.length === 0) continue;
     const now = (map.getLayoutProperty(l.id, "visibility") as "visible" | "none" | undefined) ?? "visible";
-    if (hidden.has(g)) {
+    if (gs.some((g) => hidden.has(g))) {
       if (!saved.has(l.id)) saved.set(l.id, now);
       if (now !== "none") map.setLayoutProperty(l.id, "visibility", "none");
     } else if (saved.has(l.id)) {
