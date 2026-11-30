@@ -19,6 +19,7 @@ describe("geodata settings", () => {
     expect(s.geofabrikUrl).toBe("https://download.geofabrik.de");
     // A national rail project of corridors across a country (Syria: about 26,000 km²) fits.
     expect(s.maxAreaKm2).toBe(50_000);
+    expect(s.dem.maxAreaKm2).toBe(50_000);
     expect(geodataSettings({ MOBSIMLAB_OSM_OVERPASS_MAX_KM2: "50" }).overpass.maxAreaKm2).toBe(50);
     expect(() => geodataSettings({ MOBSIMLAB_OSM_OVERPASS_TILE_KM: "0" })).toThrow();
     expect(() => geodataSettings({ MOBSIMLAB_GEOFABRIK_URL: "http://example.org" })).toThrow();
