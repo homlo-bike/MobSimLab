@@ -1,3 +1,4 @@
+import { trackStep } from "../../projects/calcProgress";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { hashText, inputKey } from "../../projects/inputKey";
 import { resultFromJson, resultToJson, type ResultsApi, useSavedResult } from "../../projects/results";
@@ -378,7 +379,7 @@ export function BenefitTables({
     }
     setAcc(null);
     const keyNow = accInputs!;
-    accessByScenario(prepared, timetable, loadReach, prepPrefs)
+    trackStep("results.step.benefits", accessByScenario(prepared, timetable, loadReach, prepPrefs))
       .then((a) => {
         if (!live) return;
         setAcc(a);
