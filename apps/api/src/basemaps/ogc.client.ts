@@ -23,7 +23,8 @@ import { isSecretKey } from "../logging/redact";
 
 /**
  * Reads WMS and WMTS services for the map layers an Admin adds (bundled plugin `org.mobsimlab.ogc-layers`): their
- * capabilities, and each map tile, which the API passes on without storing it. A provider of the outbound
+ * capabilities, and each map tile, which the API passes on without saving it (the map
+ * layers service keeps it in memory for as long as the provider allows). A provider of the outbound
  * gateway (ADR-0017) with its rules: https addresses of public servers only (checked again after every name
  * lookup, so a service cannot point the API inside its own network), no redirects, a timeout and a size limit.
  * Credentials go only to the host the Admin typed, and never into an error message.
