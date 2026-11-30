@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import { LEVELS, RAIL_MODES } from "./modes";
@@ -182,5 +182,55 @@ export function ModeRow({ value, onChange }: { value: RailMode; onChange: (m: Ra
         ))}
       </select>
     </Row>
+  );
+}
+
+/** Longest note kept on a station, track or switch. */
+export const NOTE_MAX = 4000;
+
+/**
+ * The planner's own notes on a station, track or switch (#325): why it is there, where a figure comes from.
+ * Inputs: the note as stored and a setter (undefined clears it). The text is kept here while it is typed and
+ * handed over when the field is left, because every change to the drawing is worked out again.
+ */
+export function Notes({
+  value,
+  onChange,
+}: {
+  value: string | undefined;
+  onChange: (v: string | undefined) => void;
+}) {
+  const { t } = useI18n();
+  const id = useId();
+  const [typed, setTyped] = useState<{ text: string; of: string } | null>(null);
+  const stored = value ?? "";
+  // A note typed for another value of the drawing (undo, another element in the same place) is dropped.
+  const text = typed && typed.of === stored ? typed.text : stored;
+  const keep = () => {
+    const next = text.trim();
+    if (next !== stored) onChange(next || undefined);
+  };
+  // Also when the panel closes under the cursor (Escape, another element picked with the keyboard).
+  const last = useRef(keep);
+  last.current = keep;
+  useEffect(() => () => last.current(), []);
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-slate-700">
+        {t("fleet.field.notes")}
+      </label>
+      <textarea
+        id={id}
+        rows={text.length > 80 || text.includes("\n") ? 4 : 2}
+        maxLength={NOTE_MAX}
+        className={`${field} w-full`}
+        value={text}
+        onChange={(e) => setTyped({ text: e.target.value, of: stored })}
+        onBlur={() => {
+          keep();
+          setTyped(null);
+        }}
+      />
+    </div>
   );
 }

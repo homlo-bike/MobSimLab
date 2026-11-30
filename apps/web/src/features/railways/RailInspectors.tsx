@@ -5,7 +5,18 @@ import type { MessageKey } from "../../i18n/messages";
 import { ruleRange } from "../../workspace/preferences";
 import { update, updateSignal } from "./doc";
 import { fmtM } from "./modes";
-import { field, input, levelOpts, ModeRow, Num, Remove, Row, Section, Segmented } from "./panelControls";
+import {
+  field,
+  input,
+  levelOpts,
+  ModeRow,
+  Notes,
+  Num,
+  Remove,
+  Row,
+  Section,
+  Segmented,
+} from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
 import type { Signal, SignalKind, Station, Switch } from "./types";
 
@@ -206,6 +217,7 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
         onChange={(f) => set((s) => ({ ...s, features: f.length ? f : undefined }))}
         t={t}
       />
+      <Notes key={st.id} value={st.note} onChange={(note) => set((s) => ({ ...s, note }))} />
       <Remove what={t("rail.deleteStation")} onClick={() => a.remove(st.id)} />
     </Section>
   );
@@ -284,6 +296,7 @@ export function SwitchInspector({ sw, doc, view, actions: a }: Props & { sw: Swi
           </button>
         )}
       </div>
+      <Notes key={sw.id} value={sw.note} onChange={(note) => set((x) => ({ ...x, note }))} />
       <Remove what={t("rail.deleteSwitch")} onClick={() => a.remove(sw.id)} />
     </Section>
   );
