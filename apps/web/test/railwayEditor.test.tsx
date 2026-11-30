@@ -835,6 +835,8 @@ describe("Railway editor", () => {
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     const field = (await screen.findByRole("spinbutton", { name: "Rotation" })) as HTMLInputElement;
     fireEvent.change(field, { target: { value: "-139" } });
+    // A number that needs wrapping is taken when the field is left, not under the cursor.
+    fireEvent.blur(field);
     await waitFor(() => expect(field.value).toBe("221"));
   });
 

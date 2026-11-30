@@ -102,7 +102,7 @@ describe("project preferences", () => {
     const rule = DESIGN_RULES.find(
       (r) => r.modes.regional_rail && r.modes.regional_rail.values[0] !== r.modes.regional_rail.values[2],
     )!;
-    const [low, , high] = rule.modes.regional_rail.values;
+    const [low, , high] = rule.modes.regional_rail!.values;
     const id = rulePrefId(rule, "regional_rail")!;
     const show = (doc: PreferencesDoc | null) => (
       <DesignRulesSection

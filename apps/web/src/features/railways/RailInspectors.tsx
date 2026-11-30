@@ -2,6 +2,7 @@ import { cleanFeatures, STATION_FEATURES, SymbolPicker } from "../stations/featu
 import { useEngineText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
+import { ruleRange } from "../../workspace/preferences";
 import { update, updateSignal } from "./doc";
 import { fmtM } from "./modes";
 import { field, input, levelOpts, ModeRow, Num, Remove, Row, Section, Segmented } from "./panelControls";
@@ -182,6 +183,8 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
           label={t("rail.platformLength")}
           unit="m"
           min={20}
+          // Longer than the library holds likely for the system is flagged; a short halt is the train check's matter.
+          plausible={[20, ruleRange("platform_length_m", sv?.mode ?? st.mode ?? doc.mode)?.[1] ?? Infinity]}
           value={st.platform_length_m}
           onChange={(v) => set((s) => ({ ...s, platform_length_m: v }))}
         />
