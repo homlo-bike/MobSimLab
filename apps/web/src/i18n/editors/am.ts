@@ -43,6 +43,13 @@ export const editorsAm = {
   "rail.islandPlatforms": "የደሴት መድረኮች",
   "rail.drawingTrack": "ሐዲድ በመሳል ላይ",
   "rail.newTrack": "አዲስ ሐዲድ",
+  "rail.import.button": "የሐዲድ ጂኦሜትሪ አስገባ…",
+  "rail.import.hint":
+    "GeoJSON፣ KML ወይም KMZ። የፋይሉ እያንዳንዱ መስመር ከላይ ባሉት ቅንብሮች አንድ ሐዲድ ይሆናል። ጣቢያዎችና መቀየሪያዎች አይፈጠሩም።",
+  "rail.import.done": "ገብቷል። ሐዲዶች፦ {tracks}። የማዕዘን ነጥቦች፦ በፋይሉ ካሉት {read} ውስጥ {points}።",
+  "rail.import.unreadable": "ፋይሉን እንደ GeoJSON፣ KML ወይም KMZ ማንበብ አልተቻለም።",
+  "rail.import.noLines": "ፋይሉ ምንም መስመር የለውም።",
+  "rail.import.tooLarge": "ፋይሉ በጣም ትልቅ ነው፦ ቢበዛ 50 ሜባ፣ 2,000 መስመሮች እና 20,000 የማዕዘን ነጥቦች።",
   "rail.tracks": "ሐዲዶች",
   "rail.single": "አንድ",
   "rail.double": "ሁለት",
@@ -1336,6 +1343,9 @@ export const editorsAm = {
   "admin.group": "ቡድን",
   "admin.add": "አክል",
   "admin.chainOk": "የኦዲት ሰንሰለቱ ተረጋግጧል፦ ምንም መዝገብ አልተቀየረም ወይም አልተወገደም።",
+  "admin.logLevel": "የአገልጋይ ምዝግብ ደረጃ",
+  "admin.logLevelHint":
+    "ወዲያውኑ ይተገበራል፤ አገልጋዩ እንደገና እስኪጀምር ድረስም ይቆያል፤ ከዚያ በኋላ አገልጋዩ እንደገና በ{start} ይጀምራል። በDEBUG ደረጃ እያንዳንዱ ጥያቄ ከወሰደው ጊዜ ጋር ይመዘገባል።",
   "admin.chainBroken": "የኦዲት ሰንሰለቱ በመዝገብ {n} ላይ ተሰብሯል። መዝገቦች ተነክተው ሊሆን ይችላል።",
   "admin.older": "የቆዩትን ጫን",
   "capacity.period.am": "የጠዋት መጨናነቅ",

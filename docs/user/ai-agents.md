@@ -8,54 +8,54 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
 
 ## Connect Claude
 
-1. In MobSimLab, open the account menu and click **AI agents**. Copy the address shown under *Connect Claude or another MCP app*. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
+1. In MobSimLab, open the account menu and click **AI agents**. Copy the address shown under _Connect Claude or another MCP app_. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
 2. In Claude, add a **custom connector** with that address (Settings → Connectors → Add custom connector). Claude finds MobSimLab's sign-in by itself.
 3. Your browser opens MobSimLab. Sign in if asked, then the consent page shows the app's name, where it will send you back, and what it may do:
    - **project:read**: read your agent scenarios (stops, lines, service levels, validation).
    - **analysis:run**: run analyses (stop spacing, walk coverage, catchments, journeys, benchmarks).
    - **scenario:write**: create agent scenarios and change them. Never the base network, sharing, users or settings.
    - **simulation:run**: read your projects' saved simulation runs, and start, stop and rerun rail capacity runs and settings sweeps in projects where you are an Owner or Editor.
-   Untick what you do not want and click **Allow**.
-4. Ask Claude, for example: *"Create a scenario with a bus line from the station to the hospital every 10 minutes, then tell me what share of the area is within a 15-minute walk of a stop and where the gaps are."*
+     Untick what you do not want and click **Allow**.
+4. Ask Claude, for example: _"Create a scenario with a bus line from the station to the hospital every 10 minutes, then tell me what share of the area is within a 15-minute walk of a stop and where the gaps are."_
 
 The instance must be reachable from the AI app over HTTPS. For an instance on a private network, use a client that runs inside that network (for example Claude Code on your computer) or a personal access token from a script.
 
 ## Personal access tokens (scripts, CI)
 
-Under **Personal access token** in the AI agents panel, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; copy it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
+Under **Personal access token** in the AI agents panel, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
 
 ## What agents can do
 
-An agent sees only the tools its connection's scopes allow; the others are not listed.
+An agent sees only the tools its connection's scopes allow; the others are not listed. When it connects, the server gives MobSimLab's version and build as its version (for example `2026.11.3-alpha+1dc3df1`, the same as in **About**), so a report can say which build the numbers come from.
 
-| Tool | What it does | Scope |
-|------|--------------|-------|
-| `list_scenarios`, `get_scenario` | Your agent scenarios and their stops, lines and validation | project:read |
-| `get_assumptions` | Default stop spacing, speeds, headways, walk speed and the 15-minute rule, with sources; with a scenario, the values its analyses use | project:read |
-| `create_scenario` | A new empty scenario or a copy of one, optionally linked to a project so its analyses use the project's values from Project preferences → All parameters | scenario:write |
-| `apply_changes` | Add, move, rename or remove stops; add, change or remove lines; set the study area. Bus, trolleybus and BRT lines are routed along real streets | scenario:write |
-| `validate_scenario`, `diff_scenarios` | Problems in a scenario; what differs between two | project:read |
-| `delete_agent_scenario` | Delete a scenario this connection made (never yours) | scenario:write |
-| `measure_stop_spacing` | Spacing along each line and on foot, against the guidance for the mode | analysis:run |
-| `coverage_report` | Share of the area within an N-minute walk of a stop along streets, next to the crow-flies figure, in 5-minute bands. With the `ptal` preset: the TfL PTAL band (0 to 6b) | analysis:run |
-| `find_coverage_gaps`, `walk_catchment` | Where people are farther than the limit; the walk catchment as a map layer | analysis:run |
-| `suggest_stop_locations` | Up to k new stops that cover the most uncovered demand, at least a set distance apart, solved exactly | analysis:run |
-| `accessibility_to_destinations` | The 15-minute city: food shops, primary schools, GPs or clinics, pharmacies, parks and workplaces within N minutes on foot, by bicycle, or on foot and public transport | analysis:run |
-| `plan_journey` | Door-to-door journeys on the scenario's lines at a time of day | analysis:run |
-| `export_gtfs` | The scenario as a GTFS Schedule feed (zip), from the same timetable `plan_journey` rides | project:read |
-| `benchmark_scenarios` | Coverage, journey times, line length, run times, cycle time and fleet for several scenarios side by side | analysis:run |
-| `list_projects`, `list_runs` | Your projects and your role in each; a project's saved simulation runs | simulation:run |
-| `start_run` | The simulator tab's rail capacity run on the background worker, saved with the project | simulation:run |
-| `run_sweep` | The capacity run once per variant of its settings, in one job, with the Pareto front | simulation:run |
-| `get_run_status`, `cancel_run`, `rerun` | Follow a run and read its result; stop it; run it again in place | simulation:run |
-| `list_plugin_calculations` | The calculations that installed plugins add and the project has turned on, with their inputs and outputs | analysis:run |
-| `run_plugin_calculation` | Run one of those calculations on a scenario in MobSimLab's sandbox (no network, memory and time limits); its output is the plugin publisher's data | analysis:run |
+| Tool                                    | What it does                                                                                                                                                                                                        | Scope          |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| `list_scenarios`, `get_scenario`        | Your agent scenarios and their stops, lines and validation                                                                                                                                                          | project:read   |
+| `get_assumptions`                       | Default stop spacing, speeds, headways, walk speed and the 15-minute rule, with sources; with a scenario, the values its analyses use                                                                               | project:read   |
+| `create_scenario`                       | A new empty scenario or a copy of one, optionally linked to a project so its analyses use the project's values from Project preferences → All parameters                                                            | scenario:write |
+| `apply_changes`                         | Add, move, rename or remove stops; add, change or remove lines; set the study area. Bus, trolleybus and BRT lines are routed along real streets; rail lines follow the linked project's drawn track (see below)     | scenario:write |
+| `validate_scenario`, `diff_scenarios`   | Problems in a scenario; what differs between two                                                                                                                                                                    | project:read   |
+| `delete_agent_scenario`                 | Delete a scenario this connection made (never yours)                                                                                                                                                                | scenario:write |
+| `measure_stop_spacing`                  | Spacing along each line and on foot, against the guidance for the mode                                                                                                                                              | analysis:run   |
+| `coverage_report`                       | Share of the area within an N-minute walk of a stop along streets, next to the crow-flies figure, in 5-minute bands. With the `ptal` preset: the TfL PTAL band (0 to 6b)                                            | analysis:run   |
+| `find_coverage_gaps`, `walk_catchment`  | Where people are farther than the limit; the walk catchment as a map layer                                                                                                                                          | analysis:run   |
+| `suggest_stop_locations`                | Up to k new stops that cover the most uncovered demand, at least a set distance apart, solved exactly                                                                                                               | analysis:run   |
+| `accessibility_to_destinations`         | The 15-minute city: food shops, primary schools, GPs or clinics, pharmacies, parks and workplaces within N minutes on foot, by bicycle, or on foot and public transport                                             | analysis:run   |
+| `plan_journey`                          | Door-to-door journeys on the scenario's lines at a time of day                                                                                                                                                      | analysis:run   |
+| `export_gtfs`                           | The scenario as a GTFS Schedule feed (zip), from the same timetable `plan_journey` rides                                                                                                                            | project:read   |
+| `benchmark_scenarios`                   | Coverage, journey times, line length, run times, cycle time and fleet for several scenarios side by side                                                                                                            | analysis:run   |
+| `list_projects`, `list_runs`            | Your projects and your role in each; a project's saved simulation runs                                                                                                                                              | simulation:run |
+| `start_run`                             | The simulator tab's rail capacity run on the background worker, saved with the project                                                                                                                              | simulation:run |
+| `run_sweep`                             | The capacity run once per variant of its settings, in one job, with the Pareto front                                                                                                                                | simulation:run |
+| `get_run_status`, `cancel_run`, `rerun` | Follow a run and read its result; stop it; run it again in place                                                                                                                                                    | simulation:run |
+| `list_plugin_calculations`              | The calculations that installed plugins add and a project has turned on, with their inputs and outputs. Needs the project's id (`project_id`, from `list_projects`), since each project turns plugins on for itself | analysis:run   |
+| `run_plugin_calculation`                | Run one of those calculations on a scenario in MobSimLab's sandbox (no network, memory and time limits); its output is the plugin publisher's data                                                                  | analysis:run   |
 
 The headline is the 15-minute walk to the nearest stop or station (`walk_minutes` preset). The SDG 11.2.1 rule (500 m to any stop, 1000 m to rail and BRT), the per-mode catchment rule, the frequent-service rule and PTAL are available as secondary presets. Every result names the rule, the parameters and where the defaults come from.
 
 ### PTAL
 
-`coverage_report` with `preset: "ptal"` grades each point by Transport for London's Public Transport Accessibility Level (TfL, *Assessing transport connectivity in London*, 2015). For every line, the walk to its nearest stop is measured along the street network at TfL's 80 m/min, up to 640 m for bus and tram and 960 m for rail, metro and light rail. Half the headway and a reliability allowance (2 min for bus, 0.75 min for rail and tram) are added, which gives the access time. 30 divided by the access time is the line's equivalent doorstep frequency; per mode the best line counts in full and the others at half weight, and the modes are added up to the access index. The index is banded 0, 1a, 1b, 2, 3, 4, 5, 6a and 6b. The walk speed and limits are TfL's, not the project's, so the bands compare with published PTAL maps. The report gives the share in each band, the share at PTAL 4 or better and the mean index; `list_points` also returns the graded points as GeoJSON.
+`coverage_report` with `preset: "ptal"` grades each point by Transport for London's Public Transport Accessibility Level (TfL, _Assessing transport connectivity in London_, 2015). For every line, the walk to its nearest stop is measured along the street network at TfL's 80 m/min, up to 640 m for bus and tram and 960 m for rail, metro and light rail. Half the headway and a reliability allowance (2 min for bus, 0.75 min for rail and tram) are added, which gives the access time. 30 divided by the access time is the line's equivalent doorstep frequency; per mode the best line counts in full and the others at half weight, and the modes are added up to the access index. The index is banded 0, 1a, 1b, 2, 3, 4, 5, 6a and 6b. The walk speed and limits are TfL's, not the project's, so the bands compare with published PTAL maps. The report gives the share in each band, the share at PTAL 4 or better and the mean index; `list_points` also returns the graded points as GeoJSON.
 
 ### The 15-minute city
 
@@ -84,18 +84,28 @@ Agents run the simulator tab's **rail capacity run** on the background worker ([
 
 Each variant is measured (verdict, trains needed, trains out at peak, unplaced trips, highest capacity consumption, lowest punctuality with and without delays, largest knock-on and residual delay), and the result keeps the **Pareto front** over the objectives the agent picks: the variants no other variant beats on every objective. A sweep runs at most 200 variants and keeps the period fixed. Sweeps are in the project's runs list for agents and the API; the simulator tab lists capacity runs only.
 
+## Rail lines and the project's drawn track
+
+A rail, metro or tram line has no street to follow. Its path comes from one of three places, and every answer that describes the line names which one in `source`:
+
+- `given-route`: the geometry the agent sent with the line.
+- `project-railway`: the track drawn in the railway tool of the project the scenario is linked to. This is used when the line has no geometry of its own and each of its stations lies within 500 m of a station of the drawing. The line then follows the drawn track from station to station, through switches, and its length, stop spacing and run times are measured along it.
+- `straight`: straight lines between the stations. This is the fallback when the scenario is not linked to a project, the project has no railway drawing, a station is not at a station of the drawing, or no drawn track joins two stations. The line's `issues` say which of these it was, so a length that is too short is not taken for the real one.
+
+A line is measured again when the drawing changes.
+
 ## Seeing what agents did
 
-- **Connected agents and tokens** lists each app and token with its scopes, last use and its recent actions. **Disconnect** stops it at once, after you confirm.
-- A connection MobSimLab ends by itself (a sign-in code or refresh token used twice, which may mean it was stolen) is in the audit trail as *agent revoked automatically*, with the reason.
-- **Scenarios** lists agent scenarios with an *Agent* badge. **Show** draws its stops and lines on the map with the 15-minute walk catchment (green within 5 minutes, yellow 10, orange 15) and prints the coverage headline.
+- **Connected agents and tokens** lists each app and token with its scopes, last use and its recent actions. **Disconnect** stops it at once. The question whether you are sure appears in the row itself, with **Cancel** in front.
+- A connection MobSimLab ends by itself (a sign-in code or refresh token used twice, which may mean it was stolen) is in the audit trail as _agent revoked automatically_, with the reason.
+- **Scenarios** lists agent scenarios with an _Agent_ badge. **Show** draws its stops and lines on the map with the 15-minute walk catchment (green within 5 minutes, yellow 10, orange 15) and prints the coverage headline.
 - Every change an agent makes is in the audit trail with the app, the tool and a fingerprint of the arguments. Runs an agent starts, stops or reruns are in the project's audit trail with the app and the tool.
 - Admins can switch off **Let AI apps register themselves**; then no new app can register, and apps already registered or connected keep working until disconnected.
 - Admins see the **Registered AI apps** with how many agents each has connected, and can **Remove** an app none is connected through; it must register again to connect.
 
 ## How the walk is measured
 
-Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways and paths marked `foot=no`, add 20 s at each signalled crossing, and can be limited to step-free paths. Until population data is loaded, coverage counts the length of walkable street within the limit (labelled *street length proxy*); an agent can also send its own demand points (homes, jobs, schools), and the report then counts those. All defaults are in the assumption library (`walk.*`, `analysis.*`, `mode.stop_spacing_m`).
+Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways and paths marked `foot=no`, add 20 s at each signalled crossing, and can be limited to step-free paths. Until population data is loaded, coverage counts the length of walkable street within the limit (labelled _street length proxy_); an agent can also send its own demand points (homes, jobs, schools), and the report then counts those. All defaults are in the assumption library (`walk.*`, `analysis.*`, `mode.stop_spacing_m`).
 
 ## Limits
 
@@ -103,6 +113,7 @@ Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways 
 - Rail lines without a timetable from the railway operations planner use run times from the vehicle's speed and acceleration, and the frequency the agent gives.
 - In `plan_journey`, walks to and between stops are still straight-line distance × 1.3 (as in the [journey planner](journey-planner.md)).
 - `export_gtfs` writes a weekday feed in which each line runs at its headways (one template trip per direction and period, repeated by `frequencies.txt`). It uses the GTFS plugin's exporter. The agent gives the time zone; the agency is the scenario name and this instance unless set. The feed is not run through the MobilityData GTFS Validator.
+- A street analysis loads at most 64 street tiles (about 12 km × 12 km). When the study area, or the box round the stops, is larger, as for a national rail line, `coverage_report`, `find_coverage_gaps`, `walk_catchment` and `suggest_stop_locations` load only the streets within walking reach of the stops. Walks from the stops are measured as with the whole area, and the result says so in `streets_loaded`. Demand further from a stop is then counted only if the agent gives demand points; with the street-length stand-in, shares are of the surroundings of the stops. `accessibility_to_destinations` still needs an area within the limit.
 - Each agent connection may have 2 runs queued or running at once; a third is refused until one finishes or is stopped. People starting runs in the simulator tab are not counted.
 - Agents run only the rail capacity run and sweeps of its settings. Headways are swept per line with `start_run`'s `sweep_headways`, as in the simulator tab. A KPI catalogue for runs, experiments over several scenarios and `compare_results` wait until scenarios can be simulated on the worker.
 - MobSimLab answers agents with one response per call, so progress is read with `get_run_status`, not pushed as MCP progress notifications.

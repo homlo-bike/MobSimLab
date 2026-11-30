@@ -59,5 +59,8 @@ export const geodataZh = {
   "data.liveNotice":
     "有 {tiles} 个地图瓦片和 {heights} 个高程是在项目导入数据之外实时获取的。现已保存在项目中；请扩大导入范围以覆盖整个绘图。",
   "data.extendImport": "在地图数据中扩大导入",
+  "data.liveNoImport":
+    "此项目尚未导入地图数据：已实时读取 {tiles} 个地图瓦片和 {heights} 个高程，现已保存在项目中。请导入地图数据，使工具不依赖实时服务。",
+  "data.startImport": "导入地图数据",
   "data.hideLive": "隐藏",
 } satisfies GeodataMessages;

@@ -292,6 +292,15 @@ export function designTextsFrom(doc: PreferencesDoc | null | undefined): Record<
 }
 
 /**
+ * Purpose: the assumption library's [low, high] of a design rule for a mode, to flag a drawn value far
+ * outside it (a platform 2,020 m long). `undefined` when the rule or mode is unknown or has one value only.
+ */
+export function ruleRange(field: string, mode: string): readonly [number, number] | undefined {
+  const lib = DESIGN_RULES.find((r) => r.field === field)?.modes[mode]?.values;
+  return lib && lib[0] !== lib[2] ? [lib[0], lib[2]] : undefined;
+}
+
+/**
  * Purpose: a design rule's value for a mode, from the values `designValuesFrom` gives (`<mode>.<field>`): the
  * project's where it set one, else the library's central value. `undefined` when the rule or mode is unknown.
  */

@@ -317,6 +317,7 @@ export const zu: Messages = {
   "prefs.delayDefault": "Umtapo wolwazi wemicabango: {value} %",
   "prefs.delayReset": "Sebenzisa inani lomtapo wolwazi",
   "prefs.reason": "Isizathu sale nani (akuphoqelekile)",
+  "prefs.outsideRange": "Ngaphandle kobubanzi bomtapo wolwazi wemicabango. Hlola inani.",
   "prefs.stationsTitle": "Iziteshi",
   "prefs.stationsIntro":
     "Iziteshi ezinegama elifanayo ngaphakathi kwaleli banga zibalwa njengesiteshi esisodwa kumephu yomdwebo, kumhleli wohambo nasematafuleni ezinzuzo nabagibeli.",

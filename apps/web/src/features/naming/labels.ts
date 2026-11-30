@@ -36,10 +36,16 @@ const BUS_SUBCLASS = new Set(["bus_stop", "bus_station"]);
 const LANDMARK = new Set(["attraction", "monument", "castle", "stadium", "museum", "place_of_worship"]);
 const DISTRICT = new Set(["suburb", "quarter", "neighbourhood", "borough"]);
 const PLACE = new Set(["village", "hamlet", "locality", "isolated_dwelling"]);
+/** Towns and cities: a railway station is named after them (#326); a street stop is not. */
+const TOWN = new Set(["city", "town"]);
 const MAJOR_STREET = new Set(["motorway", "trunk", "primary", "secondary", "tertiary"]);
 
-/** Purpose: the category of a label, or null when it is no use as a stop or station name. */
-export function labelCategory(l: RenderedLabel): FeatureCategory | null {
+/**
+ * Purpose: the category of a label, or null when it is no use as a stop or station name.
+ * Inputs: the label; `kind` "station" also takes towns and cities as places (a railway station carries the name
+ * of its town), which a street stop does not.
+ */
+export function labelCategory(l: RenderedLabel, kind: "stop" | "station" = "stop"): FeatureCategory | null {
   const cls = String(l.properties.class ?? "");
   const sub = String(l.properties.subclass ?? "");
   switch (l.sourceLayer) {
@@ -56,7 +62,7 @@ export function labelCategory(l: RenderedLabel): FeatureCategory | null {
       return "facility";
     case "place":
       if (DISTRICT.has(cls)) return "district";
-      if (PLACE.has(cls)) return "place";
+      if (PLACE.has(cls) || (kind === "station" && TOWN.has(cls))) return "place";
       return null;
     case "transportation_name":
       if (cls === "path" || cls === "track") return null;
@@ -87,11 +93,15 @@ function nearestVertex(coords: readonly LonLat[], p: LonLat): LonLat {
 }
 
 /** Purpose: turn basemap labels into name candidates around `at`, one per category and name. */
-export function featuresFromLabels(labels: readonly RenderedLabel[], at: LonLat): NameFeature[] {
+export function featuresFromLabels(
+  labels: readonly RenderedLabel[],
+  at: LonLat,
+  kind: "stop" | "station" = "stop",
+): NameFeature[] {
   const out: NameFeature[] = [];
   const seen = new Set<string>();
   labels.forEach((l, i) => {
-    const category = labelCategory(l);
+    const category = labelCategory(l, kind);
     const name = typeof l.properties.name === "string" ? l.properties.name.trim() : "";
     if (!category || !name || !l.coordinates.length) return;
     const key = `${category}:${name}`;

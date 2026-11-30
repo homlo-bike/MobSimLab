@@ -62,5 +62,8 @@ export const geodataEs = {
   "data.liveNotice":
     "{tiles} teselas de mapa y {heights} alturas se obtuvieron en directo fuera de los datos importados del proyecto. Ahora se guardan en el proyecto; amplía la importación para cubrir todo el dibujo.",
   "data.extendImport": "Ampliar la importación en Datos del mapa",
+  "data.liveNoImport":
+    "Todavía no se han importado datos de mapa para este proyecto: {tiles} teselas de mapa y {heights} altitudes se leyeron en directo y ahora se guardan en el proyecto. Importe los datos de mapa para que las herramientas no dependan de los servicios en directo.",
+  "data.startImport": "Importar datos de mapa",
   "data.hideLive": "Ocultar",
 } satisfies GeodataMessages;

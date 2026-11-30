@@ -11,6 +11,8 @@ import helmet from "helmet";
 import type { AppConfig } from "./config/env";
 import { compressResponses } from "./compress";
 import { requestLogContext } from "./logging/context";
+import { LOGGER } from "./logging/logger";
+import { requestLog } from "./logging/request-log";
 import { ApiMessageFilter } from "./i18n/api-message.filter";
 
 /**
@@ -36,6 +38,8 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   // Known error messages carry their key, so the app can show them in its language.
   app.useGlobalFilters(new ApiMessageFilter(app.getHttpAdapter()));
   app.set("trust proxy", config.trustedProxies ?? false);
+  // First, so the time it logs covers everything the request passes through. Writes only at DEBUG and below.
+  app.use(requestLog(app.get(LOGGER, { strict: false })));
   // HTTPS only (security review): when the public address is https and a trusted proxy reports that the browser
   // came over plain http, send it to the https address. Without MOBSIMLAB_TRUSTED_PROXIES nothing is redirected
   // (an untrusted X-Forwarded-Proto means nothing), nor are requests that came without a proxy (the health check).

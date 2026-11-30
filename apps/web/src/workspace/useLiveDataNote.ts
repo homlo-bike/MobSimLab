@@ -7,10 +7,10 @@ import { type LiveData, watchLiveData } from "../geodata/projectData";
  * planner hid it. Output: what was read live, whether to show the note, and what hides it.
  */
 export function useLiveDataNote(projectId: string) {
-  const [liveData, setLiveData] = useState<LiveData>({ tiles: 0, heights: 0 });
-  const [liveSeen, setLiveSeen] = useState<LiveData>({ tiles: 0, heights: 0 });
+  const [liveData, setLiveData] = useState<LiveData>({ tiles: 0, heights: 0, noImport: false });
+  const [liveSeen, setLiveSeen] = useState<LiveData>({ tiles: 0, heights: 0, noImport: false });
   useEffect(() => watchLiveData(setLiveData), []);
-  useEffect(() => setLiveSeen({ tiles: 0, heights: 0 }), [projectId]);
+  useEffect(() => setLiveSeen({ tiles: 0, heights: 0, noImport: false }), [projectId]);
   const liveNote =
     (liveData.tiles > liveSeen.tiles || liveData.heights > liveSeen.heights) &&
     (liveData.tiles > 0 || liveData.heights > 0);

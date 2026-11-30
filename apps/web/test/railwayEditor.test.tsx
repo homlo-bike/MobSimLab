@@ -638,7 +638,9 @@ describe("Railway editor", () => {
     fetchRails = () => Promise.reject(new Error("offline")),
     existingRailways = false,
     onPublish,
+    onDocChange,
   }: {
+    onDocChange?: (doc: Network) => void;
     mode?: RailMode;
     fetchTile?: (x: number, y: number) => Promise<string>;
     fetchRails?: (x: number, y: number) => Promise<string>;
@@ -655,6 +657,7 @@ describe("Railway editor", () => {
         existingRailways={existingRailways}
         initial={mode ? sample(mode) : null}
         onPublish={onPublish}
+        onDocChange={onDocChange}
         loadEngine={async () => (engine = await loadRailEngine())}
       />,
     );
@@ -835,6 +838,8 @@ describe("Railway editor", () => {
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     const field = (await screen.findByRole("spinbutton", { name: "Rotation" })) as HTMLInputElement;
     fireEvent.change(field, { target: { value: "-139" } });
+    // A number that needs wrapping is taken when the field is left, not under the cursor.
+    fireEvent.blur(field);
     await waitFor(() => expect(field.value).toBe("221"));
   });
 
@@ -1002,17 +1007,27 @@ describe("Railway editor", () => {
     expect(engine()).not.toBeNull();
   });
 
-  it("shows a selected switch's own settings, not the new crossover's, while the Crossover tool is picked", async () => {
+  it("shows the new crossover's settings when the Crossover tool is picked, and a switch's own once it is selected", async () => {
     await opened({ mode: "regional_rail" });
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     const list = await screen.findByRole("list", { name: "Switches" });
     fireEvent.click(within(list).getAllByRole("button")[0]!);
+    expect(screen.getByRole("button", { name: "Back to the network" })).toBeTruthy();
+    // Picking a tool that places something puts the selected element down and shows the tool's settings (#328).
     fireEvent.keyDown(window, { key: "x" });
     expect(screen.getByRole("button", { name: /Crossover/ }).getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByRole("button", { name: "Back to the network" })).toBeTruthy();
-    expect(screen.queryByText("New crossover")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Back to the network" }));
+    expect(screen.queryByRole("button", { name: "Back to the network" })).toBeNull();
     expect(screen.getByText("New crossover")).toBeTruthy();
+  });
+
+  it("puts the selected station down when the Track tool is picked, so the new track's settings show", async () => {
+    const { handlers } = await opened();
+    act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
+    await screen.findByDisplayValue("Riverside");
+    expect(screen.getByRole("button", { name: "Back to the network" })).toBeTruthy();
+    fireEvent.keyDown(window, { key: "t" });
+    expect(screen.queryByRole("button", { name: "Back to the network" })).toBeNull();
+    expect(screen.getByText("New track")).toBeTruthy();
   });
 
   it("shows generated signals, places one of the planner's, turns it with F and resets", async () => {
@@ -1078,6 +1093,68 @@ describe("Railway editor", () => {
     expect(await screen.findByText("Drawing track")).toBeTruthy();
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => expect(screen.queryByText("Drawing track")).toBeNull());
+  });
+
+  it("keeps the track being drawn when another tool is picked, ending it at its last point (#339)", async () => {
+    let saved: Network | null = null;
+    const { handlers } = await opened({ onDocChange: (d) => (saved = d) });
+    const click = (dx: number) =>
+      act(() =>
+        handlers.get("click")!({ lngLat: { lng: ORIGIN[0] + dx, lat: ORIGIN[1] }, point: { x: 0, y: 0 } }),
+      );
+    fireEvent.keyDown(window, { key: "t" });
+    click(0);
+    expect(await screen.findByText("Drawing track")).toBeTruthy();
+    click(0.004);
+    click(0.008);
+    // A click that lands on the tool palette while drawing: the track stays, up to its last point.
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    await waitFor(() => expect(screen.queryByText("Drawing track")).toBeNull());
+    await waitFor(() => expect(saved?.tracks).toHaveLength(1));
+    const track = saved!.tracks[0]!;
+    expect(track.end?.type).toBe("free");
+    expect(track.points.length).toBeGreaterThan(0);
+  });
+
+  it("imports the lines of a GeoJSON file as tracks with the settings for new tracks (#324)", async () => {
+    let saved: Network | null = null;
+    const { map } = await opened({ onDocChange: (d) => (saved = d) });
+    fireEvent.keyDown(window, { key: "t" });
+    const line = (name: string, dy: number) => ({
+      type: "Feature",
+      properties: { name },
+      geometry: {
+        type: "LineString",
+        coordinates: [0, 0.01, 0.02, 0.03].map((dx) => [ORIGIN[0] + 0.2 + dx, ORIGIN[1] + dy + dx * dx]),
+      },
+    });
+    const file = new File(
+      [JSON.stringify({ type: "FeatureCollection", features: [line("Main line", 0), line("Branch", 0.02)] })],
+      "network.geojson",
+    );
+    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    await waitFor(() => expect(saved?.tracks).toHaveLength(2));
+    const [a, b] = saved!.tracks;
+    expect([a!.name, b!.name]).toEqual(["Main line", "Branch"]);
+    expect(a!.start.type).toBe("free");
+    expect(a!.end?.type).toBe("free");
+    expect(a!.points).toHaveLength(2);
+    // The drawing was empty, so it now sits where the file is.
+    expect(saved!.origin[0]).toBeCloseTo(ORIGIN[0] + 0.215, 6);
+    expect(await screen.findByText("Imported. Tracks: 2. Corner points: 8 of 8 in the file.")).toBeTruthy();
+    expect(map.fitBounds).toHaveBeenCalled();
+    // The tracks build: lengths of about 3 km each, and the Select tool is on to work on them.
+    expect(await screen.findByText(/0 errors/)).toBeTruthy();
+  });
+
+  it("says why a file without lines is not imported", async () => {
+    let saved: Network | null = null;
+    await opened({ onDocChange: (d) => (saved = d) });
+    fireEvent.keyDown(window, { key: "t" });
+    const file = new File([JSON.stringify({ type: "Point", coordinates: [1, 2] })], "stations.geojson");
+    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    expect((await screen.findByRole("alert")).textContent).toBe("The file holds no lines.");
+    expect((saved as Network | null)?.tracks ?? []).toHaveLength(0);
   });
 
   it("creates a service line by clicking its stations in order, publishes it for the journey planner", async () => {

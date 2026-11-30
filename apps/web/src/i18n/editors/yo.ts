@@ -42,6 +42,14 @@ export const editorsYo = {
   "rail.islandPlatforms": "Pẹpẹ erékùṣù",
   "rail.drawingTrack": "Ó ń ya ojú irin",
   "rail.newTrack": "Ojú irin tuntun",
+  "rail.import.button": "Mú ìrísí ojú irin wọlé…",
+  "rail.import.hint":
+    "GeoJSON, KML tàbí KMZ. Ìlà kọ̀ọ̀kan nínú fáìlì di ojú irin pẹ̀lú àwọn ètò òkè yìí. A kì í ṣẹ̀dá ibùdó àti ìyapa.",
+  "rail.import.done":
+    "A ti mú un wọlé. Ojú irin: {tracks}. Àwọn ojú igun: {points} nínú {read} tó wà nínú fáìlì.",
+  "rail.import.unreadable": "A kò lè ka fáìlì náà gẹ́gẹ́ bí GeoJSON, KML tàbí KMZ.",
+  "rail.import.noLines": "Fáìlì náà kò ní ìlà kankan.",
+  "rail.import.tooLarge": "Fáìlì náà tóbi jù: kò ju 50 MB, ìlà 2,000 àti ojú igun 20,000 lọ.",
   "rail.tracks": "Ojú irin",
   "rail.single": "Ẹyọ kan",
   "rail.double": "Méjì",
@@ -1349,6 +1357,9 @@ export const editorsYo = {
   "admin.group": "Ẹgbẹ́",
   "admin.add": "Fi kún un",
   "admin.chainOk": "A jẹ́rìí ẹ̀wọ̀n àyẹ̀wò: kò sí àkọsílẹ̀ tí a yí padà tàbí tí a yọ kúrò.",
+  "admin.logLevel": "Ìpele àkọsílẹ̀ olupin",
+  "admin.logLevelHint":
+    "Ó ń ṣiṣẹ́ lẹ́sẹ̀kẹsẹ̀ títí olupin yóò fi tún bẹ̀rẹ̀; lẹ́yìn náà olupin yóò tún bẹ̀rẹ̀ pẹ̀lú {start}. Ní ìpele DEBUG, a ń kọ ìbéèrè kọ̀ọ̀kan sílẹ̀ pẹ̀lú àkókò tí ó gbà.",
   "admin.chainBroken": "Ẹ̀wọ̀n àyẹ̀wò já ní àkọsílẹ̀ {n}. Ó lè jẹ́ pé a ti fọwọ́ kan àwọn àkọsílẹ̀.",
   "admin.older": "Gbé àwọn àtijọ́ wọlé",
   "capacity.period.am": "Ìgbà ìkún-òwúrọ̀",

@@ -11,11 +11,13 @@ let osmImport: string | null = null;
 /** Purpose: set (or clear, with null) the open project and its current OpenStreetMap import. */
 export function setDataProject(id: string | null, importId: string | null = null): void {
   if (id !== project) {
-    live = { tiles: 0, heights: 0 };
+    live = { tiles: 0, heights: 0, noImport: false };
     terrain = id ? waiting() : Promise.resolve(null);
+    terrainNow = null;
   }
   project = id;
   osmImport = id ? importId : null;
+  live = { ...live, noImport: nothingImported() };
   emit();
 }
 
@@ -30,6 +32,11 @@ function waiting(): Promise<string | null> {
   });
 }
 let terrain: Promise<string | null> = Promise.resolve(null);
+/** The open project's elevation imports as last told ("|" or "" without any); null while not known. */
+let terrainNow: string | null = null;
+/** Purpose: whether the open project is known to have no OpenStreetMap and no elevation import at all. */
+const nothingImported = () =>
+  project !== null && osmImport === null && terrainNow !== null && terrainNow.replace("|", "") === "";
 
 /**
  * Purpose: say which elevation imports the open project reads heights from (their IDs; "" without any), or null
@@ -41,6 +48,11 @@ export function setTerrainImports(version: string | null): void {
     tellTerrain = null;
   }
   terrain = Promise.resolve(version);
+  terrainNow = version;
+  if (live.noImport !== nothingImported()) {
+    live = { ...live, noImport: nothingImported() };
+    emit();
+  }
 }
 
 /**
@@ -80,9 +92,11 @@ export interface LiveData {
   tiles: number;
   /** Terrain heights read live. */
   heights: number;
+  /** The project is known to have no map data import at all yet, so everything is read live. */
+  noImport: boolean;
 }
 
-let live: LiveData = { tiles: 0, heights: 0 };
+let live: LiveData = { tiles: 0, heights: 0, noImport: false };
 const listeners = new Set<(l: LiveData) => void>();
 const emit = () => listeners.forEach((f) => f(live));
 
