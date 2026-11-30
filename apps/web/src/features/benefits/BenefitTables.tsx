@@ -61,6 +61,25 @@ import { engineErrorText } from "../../i18n/engine";
 /** The benefit model's version in the fingerprint of kept zones. */
 const PREPARED_VERSION = codeVersion(import.meta.url);
 
+/** How many buildings and places the zones were worked out from, and how many tiles failed or were left out. */
+interface TileCounts {
+  buildings: number;
+  places: number;
+  failed: number;
+  capped: number;
+}
+const countsOf = (t: {
+  buildings: unknown[];
+  places: unknown[];
+  failed: number;
+  capped: number;
+}): TileCounts => ({
+  buildings: t.buildings.length,
+  places: t.places.length,
+  failed: t.failed,
+  capped: t.capped,
+});
+
 interface Props {
   /** The published network: street lines (`street:<i>`), rail lines (`rail:<id>`) and plugin lines. */
   timetable: Timetable | null;
@@ -180,6 +199,7 @@ export function BenefitTables({
   const [ind, setInd] = useState<BenefitIndicators | null>(null);
   const [indError, setIndError] = useState<string | null>(null);
   const [tiles, setTiles] = useState<{
+    key: string;
     buildings: BuildingIn[];
     places: PlaceIn[];
     failed: number;
@@ -220,15 +240,9 @@ export function BenefitTables({
 
   useEffect(() => {
     let live = true;
-    setTiles(null);
     setPop(null);
     setPopError(null);
     if (!net || !net.stations.length) return;
-    const st = net.stations.map((s) => ({ at: s.at, radius: catchment(s.modes, prefs) }));
-    const all = catchmentTiles(st);
-    loadTiles(api, all.slice(0, MAX_TILES))
-      .then((r) => live && setTiles({ ...r, capped: Math.max(0, all.length - MAX_TILES) }))
-      .catch(() => live && setTiles({ buildings: [], places: [], failed: all.length, capped: 0 }));
     api
       .population(areas)
       .then((r) => live && setPop(r))
@@ -260,6 +274,43 @@ export function BenefitTables({
     );
     // `prefs` only gives the catchment sizes, which `prepPrefs` holds.
   }, [timetable, net, pop, popError, country, regions, prepPrefs]);
+  // The buildings and places are read only when the zones have to be worked out: with kept zones, opening the
+  // tables asks OpenStreetMap for nothing (up to 120 tile requests held the browser's connections before).
+  // `tilesKey` finds the note of what the kept zones were worked out from.
+  const tilesKey = useMemo(() => {
+    if (!net?.stations.length) return null;
+    const st = net.stations.map((s) => ({ at: s.at, radius: catchment(s.modes, prefs) }));
+    return hashText(
+      JSON.stringify([PREPARED_VERSION, "tiles", withProject(""), catchmentTiles(st).slice(0, MAX_TILES)]),
+    );
+  }, [areasKey, net]);
+  const keptTiles = useMemo(() => {
+    const v = tilesKey ? recallAnswer(tilesKey) : undefined;
+    try {
+      return v ? (JSON.parse(v) as TileCounts) : null;
+    } catch {
+      return null;
+    }
+  }, [tilesKey]);
+  // Kept zones may exist: wait for their fingerprint (it needs the population) before reading any tile.
+  const wantTiles =
+    !!tilesKey && (!keptTiles || (preparedKey !== null && recallAnswer(preparedKey) === undefined));
+  useEffect(() => {
+    let live = true;
+    if (!wantTiles || !tilesKey || !net) return;
+    const st = net.stations.map((s) => ({ at: s.at, radius: catchment(s.modes, prefs) }));
+    const all = catchmentTiles(st);
+    const capped = Math.max(0, all.length - MAX_TILES);
+    loadTiles(api, all.slice(0, MAX_TILES))
+      .then((r) => live && setTiles({ key: tilesKey, ...r, capped }))
+      .catch(
+        () => live && setTiles({ key: tilesKey, buildings: [], places: [], failed: all.length, capped }),
+      );
+    return () => {
+      live = false;
+    };
+  }, [wantTiles, tilesKey, api]);
+  const loaded = tiles && tiles.key === tilesKey ? tiles : null;
   const lastPrepared = useRef<{ key: string; value: Prepared } | null>(null);
   const prepared = useMemo(() => {
     if (!preparedKey || !timetable) return null;
@@ -267,22 +318,26 @@ export function BenefitTables({
     const saved = recallAnswer(preparedKey);
     let value = saved ? resultFromJson<Prepared>(saved) : undefined;
     if (!value) {
-      if (!tiles) return null;
+      if (!loaded) return null;
       value = prepare({
         timetable,
-        buildings: tiles.buildings,
-        places: tiles.places,
+        buildings: loaded.buildings,
+        places: loaded.places,
         worldpop: pop?.populations ?? {},
         country,
         regions,
         prefs: prepPrefs,
       });
       // Zones from tiles that failed to load are worked out again next time.
-      if (!tiles.failed) rememberAnswer(preparedKey, resultToJson(value));
+      if (!loaded.failed) {
+        rememberAnswer(preparedKey, resultToJson(value));
+        if (tilesKey) rememberAnswer(tilesKey, JSON.stringify(countsOf(loaded)));
+      }
     }
     lastPrepared.current = { key: preparedKey, value };
     return value;
-  }, [preparedKey, timetable, tiles, pop, country, regions, prepPrefs]);
+  }, [preparedKey, timetable, loaded, pop, country, regions, prepPrefs]);
+  const tileCounts = loaded ? countsOf(loaded) : prepared ? keptTiles : null;
 
   // The travel times with and without each line (the journey planner step) are saved with the project: they
   // show again on opening while the zones and the timetable are the same. Out of date, they still show until
@@ -358,7 +413,7 @@ export function BenefitTables({
 
   const status = !net?.stations.length
     ? null
-    : !tiles || (!pop && !popError)
+    : !prepared
       ? t("ben.loadingPlaces")
       : !acc && !accError
         ? t("ben.workingTimes")
@@ -397,7 +452,14 @@ export function BenefitTables({
             </p>
           )}
           <TablePart id="benefits.summary">
-            <Sources ind={ind} indError={indError} pop={pop} popError={popError} tiles={tiles} est={est} />
+            <Sources
+              ind={ind}
+              indError={indError}
+              pop={pop}
+              popError={popError}
+              tiles={tileCounts}
+              est={est}
+            />
           </TablePart>
           {est && row && (
             <>
@@ -486,7 +548,7 @@ function Sources({
   indError: string | null;
   pop: PopulationAnswer | null;
   popError: string | null;
-  tiles: { buildings: BuildingIn[]; places: PlaceIn[]; failed: number; capped: number } | null;
+  tiles: TileCounts | null;
   est: Estimate | null;
 }) {
   const { t } = useI18n();
@@ -528,8 +590,8 @@ function Sources({
   if (tiles)
     items.push(
       t("ben.src.osm", {
-        buildings: tiles.buildings.length.toLocaleString("en"),
-        places: tiles.places.length.toLocaleString("en"),
+        buildings: tiles.buildings.toLocaleString("en"),
+        places: tiles.places.toLocaleString("en"),
         failed: tiles.failed ? t("ben.src.tilesFailed", { count: tiles.failed }) : "",
         capped: tiles.capped ? t("ben.src.tilesCapped", { count: tiles.capped }) : "",
       }),

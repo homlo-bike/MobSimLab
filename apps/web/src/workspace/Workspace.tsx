@@ -52,7 +52,7 @@ import {
 } from "../features/street-lines/saved";
 import { loadWasmEngine as loadStreetEngine } from "../features/street-lines/engine";
 import type { Mode as StreetMode } from "../features/street-lines/types";
-import { loadRailEngine } from "../features/railways/engine";
+import { loadRailEngine, preloadRailEngine } from "../features/railways/engine";
 import type { RailMode } from "../features/railways/types";
 import {
   addStreetLine,
@@ -533,6 +533,8 @@ export function Workspace({
   keepAnswersFor(answersApi ? projectId : null, answersApi, editable);
   useEffect(() => {
     keepAnswersFor(answersApi ? projectId : null, answersApi, editable);
+    // The engine and the saved answers load ahead of the map data the tabs ask for.
+    preloadRailEngine();
     return () => closeAnswers(projectId);
     // The right to save follows `editable` from the call above while rendering.
   }, [answersApi, projectId]);
