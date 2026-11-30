@@ -10,10 +10,47 @@ let osmImport: string | null = null;
 
 /** Purpose: set (or clear, with null) the open project and its current OpenStreetMap import. */
 export function setDataProject(id: string | null, importId: string | null = null): void {
-  if (id !== project) live = { tiles: 0, heights: 0 };
+  if (id !== project) {
+    live = { tiles: 0, heights: 0 };
+    terrain = id ? waiting() : Promise.resolve(null);
+  }
   project = id;
   osmImport = id ? importId : null;
   emit();
+}
+
+/** How long a calculation waits to learn the open project's elevation imports before reading heights anyway, ms. */
+const TERRAIN_WAIT_MS = 3_000;
+let tellTerrain: ((v: string | null) => void) | null = null;
+/** Purpose: a promise of the open project's elevation imports, answered by `setTerrainImports` or after a wait. */
+function waiting(): Promise<string | null> {
+  return new Promise<string | null>((resolve) => {
+    tellTerrain = resolve;
+    setTimeout(() => resolve(null), TERRAIN_WAIT_MS);
+  });
+}
+let terrain: Promise<string | null> = Promise.resolve(null);
+
+/**
+ * Purpose: say which elevation imports the open project reads heights from (their IDs; "" without any), or null
+ * when that is not known. Heights kept with the project are found by it, so a new import reads them again.
+ */
+export function setTerrainImports(version: string | null): void {
+  if (tellTerrain) {
+    tellTerrain(version);
+    tellTerrain = null;
+  }
+  terrain = Promise.resolve(version);
+}
+
+/**
+ * Purpose: the open project with its elevation imports, as a key for heights kept with the project; null when
+ * no project is open or its imports are not known (the heights are then not kept).
+ */
+export async function terrainDataKey(): Promise<string | null> {
+  const id = project;
+  const version = await terrain;
+  return id && id === project && version !== null ? `${id}\u0000${version}` : null;
 }
 
 /** Purpose: the open project, for requests that send it in the body (terrain). */
