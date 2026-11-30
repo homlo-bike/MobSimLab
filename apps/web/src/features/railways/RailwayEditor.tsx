@@ -36,7 +36,6 @@ import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./e
 import { describeClash, renamePlace, STATION_GROUPING_M } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import {
-  CONNECTION_LAYER,
   drawRail,
   drawStorageLabels,
   drawTrackEnds,
@@ -530,17 +529,18 @@ export function RailwayEditor({
       wantTracks: number | null,
       from: [number, number] | null = null,
     ): ConnectionView | null => {
-      if (!map || !map.getLayer(CONNECTION_LAYER)) return null;
-      const box: [[number, number], [number, number]] = [
-        [pt.x - 9, pt.y - 9],
-        [pt.x + 9, pt.y + 9],
-      ];
-      const hits = map.queryRenderedFeatures(box, { layers: [CONNECTION_LAYER] });
+      if (!map) return null;
+      // Found by where the points are, not by what the map has drawn: a click right after a station was
+      // placed or the tool was chosen comes before the map has drawn its points, and landed on the bare map.
+      // The reach is the drawn point (radius 5 px, 7 for a double track, 2 of outline) plus 9 px.
       const conns = lastView.current?.connections ?? [];
-      const found = hits
-        .map((h) => conns[Number(h.properties?.index)])
-        .filter((c): c is ConnectionView => !!c && (wantTracks === null || c.tracks === wantTracks));
-      const unique = [...new Set(found)];
+      const found = conns.filter((c) => {
+        if (wantTracks !== null && c.tracks !== wantTracks) return false;
+        const p = map.project(c.lonlat);
+        const reach = 9 + (c.tracks === 2 ? 7 : 5) + 2;
+        return Math.abs(p.x - pt.x) <= reach && Math.abs(p.y - pt.y) <= reach;
+      });
+      const unique = found;
       return pickConnection(
         unique.map((c) => {
           const p = map.project(c.lonlat);
@@ -621,12 +621,15 @@ export function RailwayEditor({
   latestRef.current = latest.current;
   const dragging = useRef<Dragging>(null);
 
-  const startDraft = useCallback((start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
-    const o = latest.current.trackOpts;
-    setDraft(newTrack(d, start, { ...o, level, tracks }));
-    setCursor(null);
-    setSel(null);
-  }, [setDraft]);
+  const startDraft = useCallback(
+    (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
+      const o = latest.current.trackOpts;
+      setDraft(newTrack(d, start, { ...o, level, tracks }));
+      setCursor(null);
+      setSel(null);
+    },
+    [setDraft],
+  );
 
   const finishDraft = useCallback(
     (end: Anchor | null) => {

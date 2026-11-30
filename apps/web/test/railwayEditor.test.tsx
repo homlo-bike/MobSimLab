@@ -806,6 +806,51 @@ describe("Railway editor", () => {
     expect(x()).toBeGreaterThan(15);
   });
 
+  it("starts a track at a station's end from a click the map has not drawn a point for", async () => {
+    const [saved] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    const id = saved.stations[0]!.id;
+    const e = await loadRailEngine();
+    const end = e
+      .build(saved, null)
+      .connections.find((c) => c.anchor.type === "station" && c.anchor.station === id && c.tracks === 1)!;
+    e.dispose();
+    const onDocChange = vi.fn();
+    // The map reports no drawn feature anywhere, as right after the tool was chosen.
+    const { map, handlers } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const px = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } }).project(
+      end.lonlat,
+    );
+    const before = saved.tracks.length;
+    act(() => handlers.get("click")!({ lngLat: { lng: end.lonlat[0], lat: end.lonlat[1] }, point: px }));
+    act(() =>
+      handlers.get("click")!({
+        lngLat: { lng: ORIGIN[0] + 0.01, lat: ORIGIN[1] + 0.004 },
+        point: { x: 5000, y: 5000 },
+      }),
+    );
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() => expect((onDocChange.mock.lastCall![0] as Network).tracks.length).toBe(before + 1));
+    const track = (onDocChange.mock.lastCall![0] as Network).tracks.at(-1)!;
+    expect(track.start).toMatchObject({ type: "station", station: id });
+  });
+
   it("saves a new drawing only once something is drawn", async () => {
     const onDocChange = vi.fn();
     const { map, handlers } = fakeMap();
