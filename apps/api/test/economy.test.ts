@@ -1,8 +1,9 @@
 import { Test } from "@nestjs/testing";
 import request from "supertest";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { EconomyModule } from "../src/economy/economy.module";
-import { countryQuery, parseCountry } from "../src/economy/economy.service";
+import { countryQuery, namesCountry, parseCountry } from "../src/economy/economy.service";
+import { ProjectDataCache } from "../src/projects/data-cache";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { WorldBankClient, WorldBankError, worldBankEndpoint } from "../src/gateway/worldbank.client";
 
@@ -129,6 +130,35 @@ describe("country of a point", () => {
       name: "Kenya",
     });
     expect(parseCountry(JSON.stringify({ elements: [] }))).toEqual({ iso3: null, iso2: null, name: null });
+  });
+
+  it("takes an Overpass error for a failure, not for open sea, and keeps only answers that name a country", () => {
+    expect(() =>
+      parseCountry(JSON.stringify({ elements: [], remark: 'runtime error: Query timed out in "is_in"' })),
+    ).toThrow(/Overpass: runtime error/);
+    expect(namesCountry(JSON.stringify({ iso3: "SYR", iso2: "SY", name: "Syria" }))).toBe(true);
+    expect(namesCountry(JSON.stringify({ iso3: null, iso2: null, name: null }))).toBe(false);
+    expect(namesCountry("not json")).toBe(false);
+  });
+
+  it("asks again for a point kept with no country", async () => {
+    const kept = new Map<string, string>([
+      ["p1|country-at/36.1331,32.7769", '{"iso3":null,"iso2":null,"name":null}'],
+    ]);
+    const cache = new ProjectDataCache();
+    vi.spyOn(cache, "get").mockImplementation(async (p, _k, key) => kept.get(`${p}|${key}`) ?? null);
+    vi.spyOn(cache, "put").mockImplementation(async (p, _k, key, body) => void kept.set(`${p}|${key}`, body));
+    const key = "country-at/36.1331,32.7769";
+    let answer = { iso3: null as string | null, iso2: null as string | null, name: null as string | null };
+    const fetch = vi.fn(async () => JSON.stringify(answer));
+    // The kept empty answer is not used, and another empty one is not kept.
+    expect((await cache.through("p1", "facts", key, fetch, namesCountry)).source).toBe("live");
+    expect(fetch).toHaveBeenCalledTimes(1);
+    answer = { iso3: "SYR", iso2: "SY", name: "Syria" };
+    await cache.through("p1", "facts", key, fetch, namesCountry);
+    expect(JSON.parse(kept.get(`p1|${key}`)!)).toMatchObject({ iso3: "SYR" });
+    expect((await cache.through("p1", "facts", key, fetch, namesCountry)).source).toBe("cache");
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
 

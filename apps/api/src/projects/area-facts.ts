@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, Optional } from "@nestjs/common";
 import { DATABASE, type Database } from "../db/database";
 import { BenefitsService } from "../benefits/benefits.service";
-import { EconomyService, type PlaceCountry } from "../economy/economy.service";
+import { EconomyService, namesCountry, type PlaceCountry } from "../economy/economy.service";
 import { NagerClient } from "../gateway/nager.client";
 import { OpenMeteoClient } from "../gateway/openmeteo.client";
 import { factKey, ProjectDataCache } from "./data-cache";
@@ -122,6 +122,8 @@ export class AreaFactsService {
     const body = await this.kept.get(projectId, "facts", factKey.areaCountries);
     if (!body) return null;
     const c = JSON.parse(body) as AreaCountries;
+    // An area kept with no country (a lookup that failed before builds that skip those) is looked up again.
+    if (!c.countries?.length) return null;
     return c.bbox.every((v, i) => Math.abs(v - bbox[i]!) < 1e-9) ? c : null;
   }
 
@@ -149,8 +151,12 @@ export class AreaFactsService {
     if (this.economy)
       for (const [lon, lat] of samplePoints(area.bbox, area.polygons)) {
         try {
-          const r = await this.kept.through(projectId, "facts", factKey.countryAt(lon, lat), async () =>
-            JSON.stringify(await this.economy!.countryAt(lon, lat)),
+          const r = await this.kept.through(
+            projectId,
+            "facts",
+            factKey.countryAt(lon, lat),
+            async () => JSON.stringify(await this.economy!.countryAt(lon, lat)),
+            namesCountry,
           );
           places.push(JSON.parse(r.body) as PlaceCountry);
         } catch {
@@ -159,7 +165,8 @@ export class AreaFactsService {
       }
     const countries = countryShares(places);
     const out: AreaCountries = { bbox: area.bbox, main: countries[0] ?? null, countries };
-    if (places.length) await this.kept.put(projectId, "facts", factKey.areaCountries, JSON.stringify(out));
+    // Kept once a country is known: an area where no point found one is looked up again later.
+    if (countries.length) await this.kept.put(projectId, "facts", factKey.areaCountries, JSON.stringify(out));
     const year = new Date().getUTCFullYear();
     const main = out.main;
     const tries: Promise<unknown>[] = [];

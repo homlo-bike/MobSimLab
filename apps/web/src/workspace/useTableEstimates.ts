@@ -23,6 +23,8 @@ export function useTableEstimates() {
     /** World Bank income group of the country (HIC, UMC, LMC, LIC), or null; the appraisal's social rate. */
     income: string | null;
     rate: number;
+    /** Units of the country's currency per US$ (the World Bank's exchange rate, or the project's own). */
+    fx: number;
     /** Local currency units per international $ (the demand model's fares and car costs). */
     ppp: number;
     /** Units of the currency per 2023 international dollar (PPP factor × price escalation), for fares. */
@@ -36,6 +38,7 @@ export function useTableEstimates() {
         country,
         income,
         rate,
+        fx: prices.fx,
         ppp: prices.ppp,
         perIntl: prices.ppp * prices.escalation,
       }),

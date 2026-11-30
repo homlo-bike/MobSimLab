@@ -8,6 +8,7 @@ import {
   useRef,
 } from "react";
 import type { DemandDoc } from "../features/demand/zones";
+import { countryCurrency } from "../features/costs/currency";
 import type { CostsDoc } from "../features/costs/CostTables";
 import type { AppraisalDoc } from "../features/appraisal/model";
 import type { FaresDoc } from "../features/fares/model";
@@ -63,7 +64,8 @@ export type TablesTabProps = {
   networkTimetable: P<typeof BenefitTables>["timetable"];
   regions: P<typeof BenefitTables>["regions"];
   benefitsDoc: P<typeof BenefitTables>["doc"];
-  costInfo: P<typeof BenefitTables>["costs"];
+  /** With the country's units per US$ (`fx`), for the scenarios when the project chose no currency. */
+  costInfo: (NonNullable<P<typeof BenefitTables>["costs"]> & { fx?: number }) | null;
   onBenefitEstimate: P<typeof BenefitTables>["onEstimate"];
   usedRidership: P<typeof AppraisalSection>["demand"];
   demandRuns: P<typeof DemandSection>["runs"];
@@ -314,7 +316,7 @@ export function TablesTab({
                       streetLines={calcStreetLines}
                       preferences={calcPreferences}
                       doc={drawings.doc<ScenariosDoc>("scenarios")}
-                      currency={currency}
+                      currency={currency ?? countryCurrency(costInfo?.currency, costInfo?.fx)}
                       onChange={editable ? (d) => drawings.set("scenarios", d) : undefined}
                       results={results}
                       canSave={editable}

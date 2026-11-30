@@ -63,6 +63,10 @@ export function parseCountry(body: string): PlaceCountry {
   } catch {
     throw new OverpassError("Overpass answered something other than JSON", 502);
   }
+  // Overpass answers 200 with a remark when a query ran out of time or memory: no country does not mean sea.
+  const remark = (doc as { remark?: unknown }).remark;
+  if (typeof remark === "string" && /error/i.test(remark))
+    throw new OverpassError(`Overpass: ${remark}`, 502);
   for (const e of doc.elements ?? []) {
     const t = e.tags ?? {};
     const iso3 = t["ISO3166-1:alpha3"] ?? null;
@@ -70,6 +74,19 @@ export function parseCountry(body: string): PlaceCountry {
     if (iso3 || iso2) return { iso3, iso2, name: t["name:en"] ?? t.name ?? null };
   }
   return { iso3: null, iso2: null, name: null };
+}
+
+/**
+ * Purpose: whether a kept country answer names a country. An answer without one (open sea, or an Overpass
+ * server whose boundaries were not ready) is not kept, so a point is never stuck in no country.
+ */
+export function namesCountry(body: string): boolean {
+  try {
+    const p = JSON.parse(body) as Partial<PlaceCountry>;
+    return !!(p.iso2 || p.iso3);
+  } catch {
+    return false;
+  }
 }
 
 @Injectable()

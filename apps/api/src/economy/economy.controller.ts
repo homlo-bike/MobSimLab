@@ -6,7 +6,7 @@ import { z } from "zod";
 import { OverpassError } from "../gateway/overpass.client";
 import { WorldBankError } from "../gateway/worldbank.client";
 import { Requires } from "../iam/requires";
-import { COUNTRY_SOURCE, EconomyService } from "./economy.service";
+import { COUNTRY_SOURCE, EconomyService, namesCountry } from "./economy.service";
 import { parseNamed as parse } from "../http/parse";
 
 const atQuery = z.object({
@@ -49,8 +49,12 @@ export class EconomyController {
       projectId && this.kept
         ? (JSON.parse(
             (
-              await this.kept.through(projectId, "facts", factKey.countryAt(lon, lat), async () =>
-                JSON.stringify(await live()),
+              await this.kept.through(
+                projectId,
+                "facts",
+                factKey.countryAt(lon, lat),
+                async () => JSON.stringify(await live()),
+                namesCountry,
               )
             ).body,
           ) as Awaited<ReturnType<typeof live>>)
