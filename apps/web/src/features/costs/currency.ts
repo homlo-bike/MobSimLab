@@ -54,6 +54,16 @@ export interface CurrencyState {
 export const NO_CURRENCY: CurrencyState = { currency: null, chosen: null, worldBank: null, status: "ok" };
 
 /**
+ * Purpose: the currency to show US dollar amounts in when the project chose none: the country's own, at its
+ * exchange rate, as the cost tables show it. Null while the country or its rate is not known (US dollars stay).
+ * Inputs: the cost tables' currency (null: unknown) and its units per US$.
+ */
+export function countryCurrency(code: string | null | undefined, perUsd: number | null | undefined) {
+  if (!code || code === "USD" || !perUsd || !Number.isFinite(perUsd) || perUsd <= 0) return null;
+  return { code, perUsd, year: null, own: false } satisfies ProjectCurrency;
+}
+
+/**
  * Purpose: an amount's currency and the factor to the project's currency.
  * Inputs: the project's currency (null: none chosen), the amount's currency (null: unknown local currency)
  * and its units per US$ (null: unknown).

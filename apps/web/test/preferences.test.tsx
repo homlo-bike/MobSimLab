@@ -36,7 +36,13 @@ import { addLine, trainsFor } from "../src/features/railways/serviceLines";
 import type { Network } from "../src/features/railways/types";
 import { effectiveDefault } from "../src/workspace/SwitchChoice";
 import { StationsSection } from "../src/workspace/StationsSection";
-import { chosenCurrency, convertTo, RATE_PREF, withCurrency } from "../src/features/costs/currency";
+import {
+  chosenCurrency,
+  convertTo,
+  countryCurrency,
+  RATE_PREF,
+  withCurrency,
+} from "../src/features/costs/currency";
 import { countryOfCurrency, CURRENCY_CODES } from "../src/features/costs/currencies";
 
 afterEach(cleanup);
@@ -268,6 +274,12 @@ describe("project preferences", () => {
     // No currency chosen, or no rate for the amount's: nothing changes.
     expect(convertTo(null, "EUR", 0.92)).toEqual({ currency: "EUR", rate: 1 });
     expect(convertTo(chf, "EUR", null)).toEqual({ currency: "EUR", rate: 1 });
+    // No currency chosen: US dollar figures (the scenarios) take the country's own, as the cost tables do.
+    const syp = countryCurrency("SYP", 2506);
+    expect(convertTo(syp, "USD", 1)).toEqual({ currency: "SYP", rate: 2506 });
+    expect(countryCurrency("USD", 1)).toBeNull();
+    expect(countryCurrency(null, 2506)).toBeNull();
+    expect(countryCurrency("SYP", 0)).toBeNull();
     // Shared currencies take their main country's rate; the list has each code once.
     expect(countryOfCurrency("EUR")).toBe("DEU");
     expect(countryOfCurrency("JPY")).toBe("JPN");

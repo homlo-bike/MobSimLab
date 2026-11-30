@@ -101,6 +101,7 @@ export class ProjectDataCache {
 
   /**
    * Purpose: a cached answer, else `fetch` it live and keep it for the project. Without a project, fetches.
+   * Answers `keep` turns down are neither kept nor used from the cache.
    * Output: the answer and where it came from.
    */
   async through(
@@ -108,13 +109,15 @@ export class ProjectDataCache {
     kind: CacheKind,
     key: string,
     fetch: () => Promise<string>,
+    /** Whether an answer is worth keeping: one that is not is asked for again, kept or not. */
+    keep: (body: string) => boolean = () => true,
   ): Promise<{ body: string; source: DataSource }> {
     if (projectId) {
       const hit = await this.get(projectId, kind, key);
-      if (hit !== null) return { body: hit, source: "cache" };
+      if (hit !== null && keep(hit)) return { body: hit, source: "cache" };
     }
     const body = await fetch();
-    if (projectId) await this.put(projectId, kind, key, body);
+    if (projectId && keep(body)) await this.put(projectId, kind, key, body);
     return { body, source: "live" };
   }
 }
