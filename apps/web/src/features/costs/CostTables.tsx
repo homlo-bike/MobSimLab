@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { loadRailEngine, nextTask } from "../railways/engine";
-import { buildWithTerrain, fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
+import { loadRailEngine } from "../railways/engine";
+import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
+import { buildRailway } from "../tables/railBuild";
 import { TablePart } from "../tables/sections";
 import { hashText } from "../../projects/inputKey";
 import { type ResultsApi, useLiveResult } from "../../projects/results";
@@ -8,7 +9,6 @@ import { hasMessage, tNow, type Translate, type TranslatePlural, useI18n, withNo
 import { tablesEn } from "../../i18n/tables/en";
 import { useModeLabel } from "../schematic/common";
 import { RAIL_MODES } from "../railways/modes";
-import { engineLines } from "../railways/serviceLines";
 import type { LineReport, Network, RailEngineLoader, RailView } from "../railways/types";
 import { MODES as STREET_MODES } from "../street-lines/modes";
 import type { StreetLinesDoc } from "../street-lines/saved";
@@ -173,25 +173,10 @@ export function CostTables({
     railInputs,
     canSave,
     async () => {
-      const engine = await loadRail();
-      try {
-        // Building and publishing are a second or more each on a large railway: the page answers in between.
-        await nextTask();
-        // The trains run on the terrain heights; without them the build fails and says why.
-        const view = await buildWithTerrain(engine, railway!, fetchHeights);
-        const reports: Record<string, LineReport> = {};
-        const lines = engineLines(railway!);
-        if (lines.length)
-          try {
-            await nextTask();
-            for (const r of engine.publishLines(lines, "weekday").lines) reports[r.id] = r;
-          } catch {
-            // Lines that cannot be published are listed in the notes.
-          }
-        return { view, reports };
-      } finally {
-        engine.dispose();
-      }
+      // Built and planned as for the network tables (in a worker, once for the whole page); the trains run on
+      // the terrain heights, and without them the build fails and says why.
+      const { view, reports } = await buildRailway(railway!, loadRail, fetchHeights);
+      return { view, reports };
     },
   );
   const rail = built.value;

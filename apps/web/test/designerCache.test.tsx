@@ -128,7 +128,9 @@ describe("an engine in a worker", () => {
       await Promise.resolve();
       if (c.method === "build") return d.build(...c.args);
       if (c.method === "publish_lines") return d.publish_lines(...c.args);
+      if (c.method === "publish_lines_with") return d.publish_lines_with(...c.args);
       if (c.method === "missing_terrain_tiles") return d.missing_terrain_tiles();
+      if (c.method === "topology") return d.topology();
       d.addTile(`${c.args[0]}/${c.args[1]}`);
       return "";
     };
@@ -187,5 +189,44 @@ describe("an engine in a worker", () => {
     // Another day type was never planned: the engine first does what was skipped.
     await c.publishLines("[1]", "saturday");
     expect(two.calls).toEqual(["build doc", "tile 1/2", "build doc", "publish saturday"]);
+  });
+
+  it("plans several day types at once on the build's topology, asked for once, after catching up", async () => {
+    const kept = away();
+    await buildAway(new CachedDesignerAway(kept.run));
+    // The build is kept, the two day types are not.
+    const two = away();
+    const c = new CachedDesignerAway(two.run);
+    await buildAway(c);
+    const plans: string[] = [];
+    const plan = (day: string) => async (topology: string) => {
+      plans.push(`${day} on ${topology}`);
+      return `planned ${day}`;
+    };
+    const [sat, sun] = await Promise.all([
+      c.publishLines("[1]", "saturday", "{}", plan("saturday")),
+      c.publishLines("[1]", "sunday", "{}", plan("sunday")),
+    ]);
+    expect([sat, sun]).toEqual(["planned saturday", "planned sunday"]);
+    expect(two.calls).toEqual(["build doc", "tile 1/2", "build doc", "topology"]);
+    const on = JSON.stringify({ on: "1/2|doc|0" });
+    expect(plans).toEqual([`saturday on ${on}`, `sunday on ${on}`]);
+
+    // Kept as the page's own engine keeps a publication with these settings.
+    const page = engine();
+    const p = new CachedDesigner(page.d);
+    p.build("doc", 0);
+    p.change(terrainToken(1, 2, "[5]"), (e) => e.addTile("1/2"));
+    p.build("doc", 0);
+    expect(p.publishLines("[1]", "saturday", "{}")).toBe("planned saturday");
+    expect(page.calls).toEqual([]);
+  });
+
+  it("plans with the project's settings on the engine when no planner is given", async () => {
+    const one = away();
+    const c = new CachedDesignerAway(one.run);
+    await c.build("doc", 0);
+    expect(JSON.parse(await c.publishLines("[1]", "weekday", "{}"))).toMatchObject({ o: "{}" });
+    expect(one.calls).toEqual(["build doc", "publish weekday {}"]);
   });
 });

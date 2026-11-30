@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import {
   buildWithTerrain,
-  buildWithTerrainAway,
   fetchTerrainHeights,
   type HeightsFetcher,
   loadAllTerrain,
 } from "../railways/terrainTiles";
-import { canBuildAway, loadRailEngine, loadRailEngineAway, nextTask } from "../railways/engine";
+import { canBuildAway, loadRailEngine, nextTask } from "../railways/engine";
+import { withBuiltAway } from "../railways/railAway";
 import { tNow } from "../../i18n/i18n";
 import { engineLines } from "../railways/serviceLines";
 import type { Timetable } from "../journey-planner/types";
@@ -66,10 +66,8 @@ export async function buildRailway(
  * Output: the build; with terrain "failed" no service was planned. Side effects: fetches heights; may start
  * and end a worker.
  */
-async function buildAway(railway: Network, fetchHeights: HeightsFetcher): Promise<RailBuild> {
-  const engine = await loadRailEngineAway();
-  try {
-    const { view, failed } = await buildWithTerrainAway(engine, railway, fetchHeights);
+function buildAway(railway: Network, fetchHeights: HeightsFetcher): Promise<RailBuild> {
+  return withBuiltAway(railway, fetchHeights, async ({ engine, view, failed }): Promise<RailBuild> => {
     if (failed) return { view, reports: {}, terrain: "failed", terrainError: failed };
     const reports: Record<string, LineReport> = {};
     const lines = engineLines(railway);
@@ -82,9 +80,7 @@ async function buildAway(railway: Network, fetchHeights: HeightsFetcher): Promis
         // Lines that cannot be published show without service.
       }
     return { view, reports, terrain: "ready" };
-  } finally {
-    engine.dispose();
-  }
+  });
 }
 
 /** Purpose: the reports of the lines the engine could publish and their timetable; none when publishing fails. */
