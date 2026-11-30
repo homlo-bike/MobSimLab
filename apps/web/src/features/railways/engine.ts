@@ -1,7 +1,15 @@
 import { tNow } from "../../i18n/i18n";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { TileFetcher } from "../street-lines/types";
-import type { LonLat, RailEngine, RailEngineLoader, RailView } from "./types";
+import type {
+  EngineServiceLine,
+  LonLat,
+  PublishOptions,
+  RailEngine,
+  RailEngineLoader,
+  RailView,
+  ServicePublication,
+} from "./types";
 import { noteSource, withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
 import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainToken } from "./designerCache";
@@ -166,7 +174,12 @@ export interface RailEngineAway {
   missingTerrainTiles(): Promise<[number, number][]>;
   terrainTilePoints(x: number, y: number): LonLat[];
   addTerrainTile(x: number, y: number, heights: (number | null)[]): void;
-  publishLines(lines: unknown, serviceId: string): Promise<ReturnType<RailEngine["publishLines"]>>;
+  /** Plans a day's service in a worker of its own, so several day types are planned at once. */
+  publishLines(
+    lines: EngineServiceLine[],
+    serviceId: string,
+    options?: PublishOptions,
+  ): Promise<ServicePublication>;
   /** Ends the worker, if one was started. */
   dispose(): void;
 }
@@ -214,10 +227,13 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
     terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)) as LonLat[],
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
-    publishLines: async (lines, serviceId) =>
-      JSON.parse(await c.publishLines(JSON.stringify(lines), serviceId)) as ReturnType<
-        RailEngine["publishLines"]
-      >,
+    publishLines: async (lines, serviceId, options) => {
+      const l = JSON.stringify(lines);
+      const o = options ? JSON.stringify(options) : undefined;
+      return JSON.parse(
+        await c.publishLines(l, serviceId, o, (topology) => publishInWorker(topology, l, serviceId, o ?? "")),
+      ) as ServicePublication;
+    },
     dispose: () => {
       worker?.terminate();
       worker = null;

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { loadRailEngine, nextTask } from "../railways/engine";
+import { canBuildAway, loadRailEngine, nextTask } from "../railways/engine";
+import { withBuiltAway } from "../railways/railAway";
+import { tNow } from "../../i18n/i18n";
 import { buildWithTerrain, fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import { engineLines } from "../railways/serviceLines";
 import type {
@@ -110,6 +112,20 @@ export function useRailPublications(
         });
     };
     (async () => {
+      if (loadRail === loadRailEngine && canBuildAway()) {
+        // In workers: the railway is built once for the whole page, and the day types are planned side by
+        // side (planning them on the page held it for about 9 s each on the Damascus network).
+        const done = await withBuiltAway(railway!, fetchHeights, async ({ engine, view, failed }) => {
+          if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
+          const days = lines.filter(([, l]) => l.length);
+          const pubs = await Promise.all(days.map(([day, l]) => engine.publishLines(l, day, options)));
+          const publications: DayPublications = {};
+          days.forEach(([day], i) => (publications[day] = pubs[i]));
+          return { publications, view };
+        });
+        if (live) setState({ key, ...done, error: null });
+        return;
+      }
       const engine = await loadRail();
       try {
         await nextTask();

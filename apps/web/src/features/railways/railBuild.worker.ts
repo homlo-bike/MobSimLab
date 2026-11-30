@@ -23,6 +23,10 @@ function run(d: RailDesigner, call: AwayCall): string {
       return d.missing_terrain_tiles();
     case "publish_lines":
       return d.publish_lines(...call.args);
+    case "publish_lines_with":
+      return d.publish_lines_with(...call.args);
+    case "topology":
+      return d.topology();
   }
 }
 
