@@ -65,6 +65,8 @@ export type CreateToolsProps = {
   designTexts: P<typeof RailwayEditor>["designTexts"];
   switchChoice: P<typeof RailwayEditor>["switchChoice"];
   existingRailways: P<typeof RailwayEditor>["existingRailways"];
+  area: P<typeof RailwayEditor>["area"];
+  onOpenArea: P<typeof RailwayEditor>["onOpenArea"];
   railway: P<typeof RailwayEditor>["initial"];
   /** The plugin line being edited. */
   lineKey: string | null;
@@ -116,6 +118,8 @@ export function CreateTools({
   designTexts,
   switchChoice,
   existingRailways,
+  area,
+  onOpenArea,
   railway,
   lineKey,
   toolKeys,
@@ -220,6 +224,8 @@ export function CreateTools({
             switchChoice={switchChoice}
             stationGroupingM={paramNumber("analysis.station_grouping_m", preferences?.values)}
             existingRailways={existingRailways}
+            area={area}
+            onOpenArea={onOpenArea}
             initial={railway}
             onDocChange={(d) => drawings.set("railway", d)}
             onTopologyChange={setRailTopology}

@@ -53,6 +53,13 @@ export const editorsDe = {
   "rail.import.unreadable": "Die Datei ließ sich nicht als GeoJSON, KML oder KMZ lesen.",
   "rail.import.noLines": "Die Datei enthält keine Linien.",
   "rail.import.tooLarge": "Die Datei ist zu groß: höchstens 50 MB, 2.000 Linien und 20.000 Eckpunkte.",
+  "rail.accept.title": "Befunde, die Sie akzeptieren können",
+  "rail.accept.button": "Mit Begründung akzeptieren",
+  "rail.accept.reason": "Begründung",
+  "rail.accept.accepted": "Akzeptiert: {reason}",
+  "rail.accept.withdraw": "Zurücknehmen",
+  "rail.accept.hint":
+    "Ein akzeptierter Befund bleibt als Hinweis in der Liste und verhindert das Veröffentlichen nicht mehr. Züge befahren einen akzeptierten Bogen mit der Geschwindigkeit, die sein Radius zulässt.",
   "rail.tracks": "Gleise",
   "rail.single": "Eingleisig",
   "rail.double": "Zweigleisig",

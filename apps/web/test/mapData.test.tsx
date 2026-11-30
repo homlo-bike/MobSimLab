@@ -155,6 +155,30 @@ describe("Map data panel", () => {
     expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
   });
 
+  it("keeps the reason a refused import gave, also while another import is followed", async () => {
+    // The elevation import runs, so the status is read again every two seconds.
+    const busy = status({
+      area: { ...status().area!, areaKm2: 26000 },
+      suggestedMethod: "geofabrik",
+      dem: { current: null, latest: run({ id: "run-2", kind: "dem", status: "running" }) },
+    });
+    const api = fakeApi(busy);
+    vi.mocked(api.startOsm).mockRejectedValue(
+      new Error("The project area is 26000 km², more than the 20000 km² an import accepts"),
+    );
+    render(<MapDataPanel api={api} />);
+    // Said before the planner presses, with what to do.
+    expect((await screen.findAllByText(/Imports cover at most 20,000 km²/)).length).toBe(2);
+    fireEvent.click(await screen.findByRole("button", { name: "Import" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toMatch(/more than the 20000 km² an import accepts/);
+    const reads = vi.mocked(api.status).mock.calls.length;
+    await waitFor(() => expect(vi.mocked(api.status).mock.calls.length).toBeGreaterThan(reads), {
+      timeout: 4000,
+    });
+    expect(screen.getByRole("alert").textContent).toMatch(/more than the 20000 km²/);
+  });
+
   it("shows how far an import is with a progress bar", async () => {
     const api = fakeApi(
       status({

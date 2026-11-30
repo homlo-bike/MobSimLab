@@ -50,6 +50,13 @@ export const editorsYo = {
   "rail.import.unreadable": "A kò lè ka fáìlì náà gẹ́gẹ́ bí GeoJSON, KML tàbí KMZ.",
   "rail.import.noLines": "Fáìlì náà kò ní ìlà kankan.",
   "rail.import.tooLarge": "Fáìlì náà tóbi jù: kò ju 50 MB, ìlà 2,000 àti ojú igun 20,000 lọ.",
+  "rail.accept.title": "Àwọn àwárí tí o lè gbà",
+  "rail.accept.button": "Gbà pẹ̀lú ìdí",
+  "rail.accept.reason": "Ìdí",
+  "rail.accept.accepted": "A ti gbà á: {reason}",
+  "rail.accept.withdraw": "Yọ ọ́ kúrò",
+  "rail.accept.hint":
+    "Àwárí tí a gbà máa wà nínú àtòjọ gẹ́gẹ́ bí ìsọfúnni, kò sì ní dí ìtẹ̀jáde lọ́wọ́ mọ́. Àwọn ọkọ̀ ojú irin máa gba ìtẹ̀ tí a gbà kọjá ní ìyára tí rédíọ̀sì rẹ̀ gbà láàyè.",
   "rail.tracks": "Ojú irin",
   "rail.single": "Ẹyọ kan",
   "rail.double": "Méjì",

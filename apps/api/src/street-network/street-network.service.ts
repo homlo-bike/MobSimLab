@@ -74,7 +74,7 @@ export function walkQuery(z: number, x: number, y: number): string {
 
 /** Railway kinds the railway design tool shows as existing infrastructure (crates/rail-design `existing`). */
 const RAIL_KINDS =
-  "rail|light_rail|tram|subway|narrow_gauge|monorail|funicular|construction|disused|preserved";
+  "rail|light_rail|tram|subway|narrow_gauge|monorail|funicular|construction|disused|abandoned|preserved";
 
 /**
  * Purpose: Overpass QL for the railway tracks of one tile with all their nodes (switches, buffer stops,

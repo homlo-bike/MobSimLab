@@ -50,6 +50,13 @@ export const editorsAm = {
   "rail.import.unreadable": "ፋይሉን እንደ GeoJSON፣ KML ወይም KMZ ማንበብ አልተቻለም።",
   "rail.import.noLines": "ፋይሉ ምንም መስመር የለውም።",
   "rail.import.tooLarge": "ፋይሉ በጣም ትልቅ ነው፦ ቢበዛ 50 ሜባ፣ 2,000 መስመሮች እና 20,000 የማዕዘን ነጥቦች።",
+  "rail.accept.title": "መቀበል የሚችሏቸው ግኝቶች",
+  "rail.accept.button": "ከምክንያት ጋር ተቀበል",
+  "rail.accept.reason": "ምክንያት",
+  "rail.accept.accepted": "ተቀባይነት አግኝቷል፦ {reason}",
+  "rail.accept.withdraw": "መልስ",
+  "rail.accept.hint":
+    "ተቀባይነት ያገኘ ግኝት በዝርዝሩ ውስጥ እንደ መረጃ ይቆያል፤ ማተምንም ከእንግዲህ አያግድም። ባቡሮች ተቀባይነት ያገኘውን ጥምዝ ራዲየሱ በሚፈቅደው ፍጥነት ያልፋሉ።",
   "rail.tracks": "ሐዲዶች",
   "rail.single": "አንድ",
   "rail.double": "ሁለት",

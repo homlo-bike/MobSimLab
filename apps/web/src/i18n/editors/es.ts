@@ -51,6 +51,13 @@ export const editorsEs = {
   "rail.import.noLines": "El archivo no contiene líneas.",
   "rail.import.tooLarge":
     "El archivo es demasiado grande: como máximo 50 MB, 2.000 líneas y 20.000 vértices.",
+  "rail.accept.title": "Hallazgos que puede aceptar",
+  "rail.accept.button": "Aceptar con un motivo",
+  "rail.accept.reason": "Motivo",
+  "rail.accept.accepted": "Aceptado: {reason}",
+  "rail.accept.withdraw": "Retirar",
+  "rail.accept.hint":
+    "Un hallazgo aceptado permanece en la lista como información y ya no bloquea la publicación. Los trenes toman una curva aceptada a la velocidad que permite su radio.",
   "rail.tracks": "Vías",
   "rail.single": "Sencilla",
   "rail.double": "Doble",

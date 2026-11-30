@@ -49,6 +49,13 @@ export const editorsIg = {
   "rail.import.unreadable": "E nweghị ike ịgụ faịlụ ahụ dị ka GeoJSON, KML ma ọ bụ KMZ.",
   "rail.import.noLines": "Faịlụ ahụ enweghị ahịrị.",
   "rail.import.tooLarge": "Faịlụ ahụ buru oke ibu: kacha 50 MB, ahịrị 2,000 na isi akụkụ 20,000.",
+  "rail.accept.title": "Ihe achọpụtara ị nwere ike ịnabata",
+  "rail.accept.button": "Nabata ya na ihe kpatara ya",
+  "rail.accept.reason": "Ihe kpatara ya",
+  "rail.accept.accepted": "Anabatara: {reason}",
+  "rail.accept.withdraw": "Wepụ nnabata",
+  "rail.accept.hint":
+    "Ihe achọpụtara a nabatara na-anọgide na ndepụta dị ka ozi, ọ naghịkwa egbochi mbipụta. Ụgbọ okporo ígwè na-agafe mgbagọ a nabatara n’ọsọ nke radius ya kwere.",
   "rail.tracks": "Ụzọ ígwè",
   "rail.single": "Otu",
   "rail.double": "Abụọ",

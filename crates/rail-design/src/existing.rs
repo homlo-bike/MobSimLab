@@ -43,7 +43,8 @@ pub struct ExistingRail {
     /// OSM `railway` value: `rail`, `light_rail`, `tram`, `subway`, `narrow_gauge`, `monorail` or
     /// `funicular` (for a line under construction, disused or preserved, the kind it has or had).
     pub kind: String,
-    /// `active`, `construction`, `disused` or `preserved`.
+    /// `active`, `construction`, `disused`, `abandoned` (track lifted, formation left) or
+    /// `preserved`.
     pub status: String,
     /// Line name (`name`, else `ref`), empty when unnamed.
     #[serde(default)]
@@ -92,7 +93,8 @@ fn numbers(v: Option<&String>) -> Vec<f64> {
 }
 
 /// Purpose: an existing railway from an OSM way's tags and shape, or None when the way is not a
-/// railway track (platforms, abandoned or razed lines, too short).
+/// railway track (platforms, razed lines, too short). An abandoned line is kept: its formation is
+/// still there to follow, although the track is gone.
 pub fn rail_from_osm(
     way: i64,
     tags: &BTreeMap<String, String>,
@@ -104,7 +106,10 @@ pub fn rail_from_osm(
     }
     let (kind, status) = if KINDS.contains(&r.as_str()) {
         (r.clone(), "active")
-    } else if matches!(r.as_str(), "construction" | "disused" | "preserved") {
+    } else if matches!(
+        r.as_str(),
+        "construction" | "disused" | "abandoned" | "preserved"
+    ) {
         let k = tags
             .get(r.as_str())
             .filter(|k| KINDS.contains(&k.as_str()))
@@ -662,6 +667,12 @@ mod tests {
         assert_eq!(r.gauge_mm, vec![1435.0, 1000.0]);
         assert_eq!((r.layer, r.level()), (1, Level::Elevated));
         assert_eq!(r.mode(), RailMode::LightRail);
+        // A former line whose track is gone is kept, as the kind it had (a railway when not said).
+        let former = osm(8, &[("railway", "abandoned")], &[(0.0, 0.0), (10.0, 0.0)]);
+        assert_eq!(
+            (former.kind.as_str(), former.status.as_str()),
+            ("rail", "abandoned")
+        );
         let tags: BTreeMap<String, String> =
             [("railway".to_string(), "platform".to_string())].into();
         assert!(rail_from_osm(1, &tags, vec![[0.0, 0.0], [1.0, 1.0]]).is_none());

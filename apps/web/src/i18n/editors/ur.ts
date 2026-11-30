@@ -50,6 +50,13 @@ export const editorsUr = {
   "rail.import.unreadable": "فائل کو GeoJSON، KML یا KMZ کے طور پر نہیں پڑھا جا سکا۔",
   "rail.import.noLines": "فائل میں کوئی لکیر نہیں۔",
   "rail.import.tooLarge": "فائل بہت بڑی ہے: زیادہ سے زیادہ 50 MB، 2000 لکیریں اور 20000 کونے کے نقطے۔",
+  "rail.accept.title": "وہ نتائج جنہیں آپ قبول کر سکتے ہیں",
+  "rail.accept.button": "وجہ کے ساتھ قبول کریں",
+  "rail.accept.reason": "وجہ",
+  "rail.accept.accepted": "قبول شدہ: {reason}",
+  "rail.accept.withdraw": "واپس لیں",
+  "rail.accept.hint":
+    "قبول شدہ نتیجہ فہرست میں معلومات کے طور پر رہتا ہے اور اب اشاعت کو نہیں روکتا۔ ٹرینیں قبول شدہ موڑ کو اسی رفتار سے طے کرتی ہیں جس کی اس کا نصف قطر اجازت دیتا ہے۔",
   "rail.tracks": "پٹریاں",
   "rail.single": "اکہری",
   "rail.double": "دوہری",

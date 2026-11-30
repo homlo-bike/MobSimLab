@@ -1062,7 +1062,17 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
     let issues: Vec<Value> = dz
         .issues
         .iter()
-        .map(|i| json!({"severity": i.severity, "text": i.text, "msg": i.msg, "at": i.at.map(|a| ly.ll(a)), "ref_id": i.ref_id}))
+        .map(|i| {
+            let mut v = json!({"severity": i.severity, "text": i.text, "msg": i.msg, "at": i.at.map(|a| ly.ll(a)), "ref_id": i.ref_id});
+            // What the editor stores when the planner accepts the finding, and their reason once they did.
+            if let (Some(kind), Some(at), Some(track)) = (i.accept, i.at, i.ref_id) {
+                v["accept"] = json!({"kind": kind, "track": track, "x": at.x, "y": at.y});
+            }
+            if let Some(reason) = &i.accepted {
+                v["accepted"] = json!(reason);
+            }
+            v
+        })
         .collect();
 
     let all: Vec<P2> = dz

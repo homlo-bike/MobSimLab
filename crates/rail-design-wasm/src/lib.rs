@@ -260,8 +260,8 @@ impl RailDesigner {
         self.rail_list.clear();
     }
 
-    /// Purpose: the nearest point on an existing railway (in use or under construction) within
-    /// `max_m` metres, to snap a track end onto, as JSON `{lonlat, heading_deg (anticlockwise from east), way, name,
+    /// Purpose: the nearest point on an existing railway within `max_m` metres, to snap a track
+    /// point onto (also a disused or abandoned line, whose formation a reopened line follows), as JSON `{lonlat, heading_deg (anticlockwise from east), way, name,
     /// railway}`, or `null`. Needs a build first (for the local frame).
     pub fn existing_snap(&self, lon: f64, lat: f64, max_m: f64) -> String {
         let Some(d) = &self.design else {
@@ -269,11 +269,7 @@ impl RailDesigner {
         };
         let q = d.proj.to_xy(lon, lat);
         let mut best: Option<(f64, serde_json::Value)> = None;
-        for e in d
-            .existing
-            .iter()
-            .filter(|e| matches!(e.rail.status.as_str(), "active" | "construction"))
-        {
+        for e in &d.existing {
             let Some((dist, p, dir, _)) = nearest_on(&e.pts, q) else {
                 continue;
             };

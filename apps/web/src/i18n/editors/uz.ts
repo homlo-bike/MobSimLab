@@ -52,6 +52,13 @@ export const editorsUz = {
   "rail.import.unreadable": "Faylni GeoJSON, KML yoki KMZ sifatida o‘qib bo‘lmadi.",
   "rail.import.noLines": "Faylda chiziq yo‘q.",
   "rail.import.tooLarge": "Fayl juda katta: ko‘pi bilan 50 MB, 2000 chiziq va 20 000 burchak nuqtasi.",
+  "rail.accept.title": "Qabul qilishingiz mumkin bo‘lgan topilmalar",
+  "rail.accept.button": "Sabab bilan qabul qilish",
+  "rail.accept.reason": "Sabab",
+  "rail.accept.accepted": "Qabul qilindi: {reason}",
+  "rail.accept.withdraw": "Qaytarib olish",
+  "rail.accept.hint":
+    "Qabul qilingan topilma ro‘yxatda ma’lumot sifatida qoladi va endi nashr etishga to‘sqinlik qilmaydi. Poyezdlar qabul qilingan egrilikdan uning radiusi ruxsat bergan tezlikda o‘tadi.",
   "rail.tracks": "Rels yoʻllari",
   "rail.single": "Bir",
   "rail.double": "Ikki",

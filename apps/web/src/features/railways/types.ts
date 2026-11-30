@@ -180,6 +180,24 @@ export interface Network {
   yards?: Yard[];
   /** Service lines run on the design; absent until the planner adds one. */
   lines?: ServiceLine[] | null;
+  /** Findings the planner accepted, each with a reason; they then count as information. */
+  accepted?: AcceptedFinding[];
+}
+
+/** A finding that can be accepted: a tight curve, or a stretch steeper than the maximum gradient. */
+export type AcceptKind = "curve" | "gradient";
+
+/** Where a finding is, as the engine finds it again: its track and place in local metres. */
+export interface AcceptAt {
+  kind: AcceptKind;
+  track: number;
+  x: number;
+  y: number;
+}
+
+/** A finding the planner accepted, with why. */
+export interface AcceptedFinding extends AcceptAt {
+  reason: string;
 }
 
 /** A generated signal the planner removed or replaced. */
@@ -372,6 +390,10 @@ export interface IssueView {
   msg?: EngineMsg | null;
   at: LonLat | null;
   ref_id: number | null;
+  /** Present when the planner may accept the finding: what to store with their reason. */
+  accept?: AcceptAt;
+  /** The planner's reason once they accepted it; the finding is then information. */
+  accepted?: string;
 }
 
 export interface ConnectionView {

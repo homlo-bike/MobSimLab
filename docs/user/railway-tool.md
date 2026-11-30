@@ -47,6 +47,8 @@ The commuter and regional rail examples show a tram line crossing the railway on
 - The level is street, underground (−1, −2) or elevated (+1, +2). Underground stations show thick box walls; elevated stations show the deck edge.
 - Each end of a station has connection points: one per station track and one for each pair of tracks. Tracks start and end there and leave the station in a straight line.
 
+Deleting a station keeps the tracks that ran to it: each ends in a free end where it met the station. A drawing saved by an earlier version with tracks still pointing at a deleted station is repaired when it opens, so those tracks can be seen and selected again.
+
 ## Draw tracks
 
 1. Choose **Track** (T) and set single or double track, level, electrification and use (running or storage) in the panel.
@@ -113,6 +115,7 @@ Heights are accurate to about ±4 m. Without heights, because they have not load
 - Zoomed in (from zoom 17.5), every rail is drawn at the real gauge on its sleepers. Overhead line masts and wire, or the third rail, show on electrified tracks. The third rail has gaps at switches and crossings.
 - Further out, each track is one line, and below zoom 12.5 each alignment is one line.
 - Tracks on the same level merge into one piece of trackwork. Lower levels are drawn under higher ones and paler.
+- When a station or track lies outside the project area, a notice at the bottom of the map says so while you draw, with a link to **Project area** in Project preferences. Map data, heights and the analyses cover the area only, so widen the area or draw inside it.
 
 ## Level crossings with streets and paths
 
@@ -144,7 +147,9 @@ On the street the tram keeps to the street's speed limit (from OpenStreetMap, ot
 
 ## Existing railways
 
-Existing railways are off by default. To use them, open **Account and settings → App settings** and turn on **Show existing railways from OpenStreetMap**. The setting is saved to your account. The editor then loads the railways already built around your design from OpenStreetMap and draws them in purple under it: solid where in use, dashed where under construction, faint where disused, preserved, in a tunnel or on a bridge.
+Existing railways are off by default. To use them, open **Account and settings → App settings** and turn on **Show existing railways from OpenStreetMap**. The setting is saved to your account. The editor then loads the railways already built around your design from OpenStreetMap and draws them in purple under it: solid where in use, dashed where under construction, faint where disused, preserved, in a tunnel or on a bridge, and faint and dotted where abandoned (the track is gone and the formation is left). Abandoned lines are in map data imported from this version on; import the map data again to see them in an older project. Track points snap to disused and abandoned lines too, so a reopened line can follow the old formation; only a line in use or under construction counts as a join.
+
+In a project with imported map data, the railways inside the project area come from the import. Outside the area's polygons (between two city polygons, or across a border) they are read live from OpenStreetMap as you look there and kept with the project, so a line can be followed past the edge of the area. That needs the OpenStreetMap server to be reachable.
 
 - **Join an existing line**: start or end a track on an existing railway. Clicks within a few pixels of it snap onto it. The end then joins the line instead of being an open track end, and the panel lists it under **Existing railways**. A purple dot marks the join.
 - **Checks at a join**: a different gauge is an error, since trains cannot run from one to the other. A different railway system (for example a tram track joining a main line) or a different power supply (overhead line or conductor rail, and the voltage) is a warning: through running needs vehicles built for both. Where the new track meets the line at a sharp angle, rather than running alongside it, there is a warning too. The panel says whether the track continues the existing line at its end or needs a new turnout in it.
@@ -222,3 +227,11 @@ The panel lists errors and warnings as you draw. Click one to go to it. Among th
 - storage tracks shorter than one train
 - open track ends and lost connections
 - gradients steeper than the mode's maximum, street-level track off the ground, and street-level stations on a slope (with terrain heights)
+
+### Accept a finding with a reason
+
+Two kinds of finding can be accepted one by one, because on a line that already exists they cannot be designed away: a **curve below the minimum or recommended radius**, and a **stretch steeper than the maximum gradient** (the terrain heights are a 30 m surface model, so beside a cutting, an embankment or a bridge they are not the heights of the line). Select the track; under **Findings you can accept** press **Accept with a reason**, type why, and confirm.
+
+- An accepted finding stays in the list as information with your reason. It no longer counts as an error or warning and no longer blocks publishing.
+- An accepted curve is a speed restriction: trains take it at the speed its radius allows, and the run times use that speed.
+- **Withdraw** makes it count again. An acceptance belongs to its place on the track: move the curve's point and the finding counts again.

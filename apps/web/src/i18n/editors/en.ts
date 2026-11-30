@@ -53,6 +53,13 @@ export const editorsEn = {
   "rail.import.unreadable": "The file could not be read as GeoJSON, KML or KMZ.",
   "rail.import.noLines": "The file holds no lines.",
   "rail.import.tooLarge": "The file is too large: at most 50 MB, 2,000 lines and 20,000 corner points.",
+  "rail.accept.title": "Findings you can accept",
+  "rail.accept.button": "Accept with a reason",
+  "rail.accept.reason": "Reason",
+  "rail.accept.accepted": "Accepted: {reason}",
+  "rail.accept.withdraw": "Withdraw",
+  "rail.accept.hint":
+    "An accepted finding stays in the list as information and no longer blocks publishing. Trains take an accepted curve at the speed its radius allows.",
   "rail.tracks": "Tracks",
   "rail.single": "Single",
   "rail.double": "Double",

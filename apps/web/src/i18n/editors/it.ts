@@ -52,6 +52,13 @@ export const editorsIt = {
   "rail.import.unreadable": "Non è stato possibile leggere il file come GeoJSON, KML o KMZ.",
   "rail.import.noLines": "Il file non contiene linee.",
   "rail.import.tooLarge": "Il file è troppo grande: al massimo 50 MB, 2.000 linee e 20.000 vertici.",
+  "rail.accept.title": "Rilievi che puoi accettare",
+  "rail.accept.button": "Accetta con una motivazione",
+  "rail.accept.reason": "Motivazione",
+  "rail.accept.accepted": "Accettato: {reason}",
+  "rail.accept.withdraw": "Ritira",
+  "rail.accept.hint":
+    "Un rilievo accettato resta nell’elenco come informazione e non blocca più la pubblicazione. I treni percorrono una curva accettata alla velocità consentita dal suo raggio.",
   "rail.tracks": "Binari",
   "rail.single": "Semplice",
   "rail.double": "Doppio",

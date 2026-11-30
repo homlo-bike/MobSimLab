@@ -50,6 +50,13 @@ export const editorsKk = {
   "rail.import.unreadable": "Файлды GeoJSON, KML немесе KMZ ретінде оқу мүмкін болмады.",
   "rail.import.noLines": "Файлда сызық жоқ.",
   "rail.import.tooLarge": "Файл тым үлкен: ең көбі 50 МБ, 2000 сызық және 20 000 бұрыш нүктесі.",
+  "rail.accept.title": "Қабылдауға болатын ескертпелер",
+  "rail.accept.button": "Себебін көрсетіп қабылдау",
+  "rail.accept.reason": "Себебі",
+  "rail.accept.accepted": "Қабылданды: {reason}",
+  "rail.accept.withdraw": "Кері қайтару",
+  "rail.accept.hint":
+    "Қабылданған ескертпе тізімде ақпарат ретінде қалады және жариялауға енді кедергі болмайды. Пойыздар қабылданған қисықтан оның радиусы рұқсат ететін жылдамдықпен өтеді.",
   "rail.tracks": "Жолдар",
   "rail.single": "Бір",
   "rail.double": "Екі",

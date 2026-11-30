@@ -50,6 +50,13 @@ export const editorsVi = {
   "rail.import.unreadable": "Không đọc được tệp dưới dạng GeoJSON, KML hoặc KMZ.",
   "rail.import.noLines": "Tệp không có đường nào.",
   "rail.import.tooLarge": "Tệp quá lớn: tối đa 50 MB, 2.000 đường và 20.000 điểm góc.",
+  "rail.accept.title": "Các phát hiện bạn có thể chấp nhận",
+  "rail.accept.button": "Chấp nhận kèm lý do",
+  "rail.accept.reason": "Lý do",
+  "rail.accept.accepted": "Đã chấp nhận: {reason}",
+  "rail.accept.withdraw": "Rút lại",
+  "rail.accept.hint":
+    "Phát hiện đã chấp nhận vẫn nằm trong danh sách dưới dạng thông tin và không còn chặn việc công bố. Tàu đi qua đường cong đã chấp nhận với tốc độ mà bán kính của nó cho phép.",
   "rail.tracks": "Số đường ray",
   "rail.single": "Đơn",
   "rail.double": "Đôi",

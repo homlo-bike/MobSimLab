@@ -656,10 +656,14 @@ mod tests {
     /// Builds the sample network on ground rising east at `per_mille`, loading the tiles the
     /// build asks for.
     fn on_slope(mode: crate::params::RailMode, per_mille: f64) -> Design {
-        let net = crate::sample::sample(mode, 13.4, 52.5);
+        on_ground(&crate::sample::sample(mode, 13.4, 52.5), per_mille)
+    }
+
+    /// A design on ground rising east at `per_mille`.
+    fn on_ground(net: &crate::model::Network, per_mille: f64) -> Design {
         let none = BTreeMap::new();
         let mut t = Terrain::new();
-        let mut dz = crate::design::build_with_terrain(&net, None, &[], &[], &none, &t);
+        let mut dz = crate::design::build_with_terrain(net, None, &[], &[], &none, &t);
         for _ in 0..3 {
             let want = missing_tiles(&dz, &t);
             if want.is_empty() {
@@ -674,7 +678,7 @@ mod tests {
                     .collect();
                 t.add_tile(x, y, &h).unwrap();
             }
-            dz = crate::design::build_with_terrain(&net, None, &[], &[], &none, &t);
+            dz = crate::design::build_with_terrain(net, None, &[], &[], &none, &t);
         }
         assert!(missing_tiles(&dz, &t).is_empty());
         dz
@@ -749,6 +753,43 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.text.contains("has to be regraded")));
+    }
+
+    #[test]
+    fn an_accepted_steep_stretch_is_information_with_its_reason() {
+        use crate::issue::Severity;
+        use crate::model::{AcceptKind, Accepted};
+        let mut net = crate::sample::sample(crate::params::RailMode::RegionalRail, 13.4, 52.5);
+        let steep = |dz: &Design| -> Vec<Issue> {
+            dz.issues
+                .iter()
+                .filter(|i| i.accept == Some(AcceptKind::Gradient))
+                .cloned()
+                .collect()
+        };
+        let before = steep(&on_ground(&net, 40.0));
+        assert!(!before.is_empty());
+        assert!(before.iter().all(|i| i.severity == Severity::Warning));
+        let (at, track) = (before[0].at.unwrap(), before[0].ref_id.unwrap());
+        net.accepted.push(Accepted {
+            kind: AcceptKind::Gradient,
+            track,
+            // Accepted a little beside the steepest spot, which shifts with the heights loaded.
+            x: at.x + 30.0,
+            y: at.y,
+            reason: "Heights beside the cutting, not of the line".into(),
+        });
+        let after = steep(&on_ground(&net, 40.0));
+        let kept: Vec<_> = after.iter().filter(|i| i.accepted.is_some()).collect();
+        assert!(!kept.is_empty());
+        assert!(kept
+            .iter()
+            .all(|i| i.severity == Severity::Info && i.ref_id == Some(track)));
+        // Steep stretches of other tracks still count.
+        assert_eq!(
+            after.iter().filter(|i| i.ref_id != Some(track)).count(),
+            before.iter().filter(|i| i.ref_id != Some(track)).count()
+        );
     }
 
     #[test]

@@ -50,6 +50,13 @@ export const editorsTr = {
   "rail.import.unreadable": "Dosya GeoJSON, KML veya KMZ olarak okunamadı.",
   "rail.import.noLines": "Dosyada çizgi yok.",
   "rail.import.tooLarge": "Dosya çok büyük: en fazla 50 MB, 2.000 çizgi ve 20.000 köşe noktası.",
+  "rail.accept.title": "Kabul edebileceğiniz bulgular",
+  "rail.accept.button": "Gerekçeyle kabul et",
+  "rail.accept.reason": "Gerekçe",
+  "rail.accept.accepted": "Kabul edildi: {reason}",
+  "rail.accept.withdraw": "Geri al",
+  "rail.accept.hint":
+    "Kabul edilen bulgu listede bilgi olarak kalır ve yayımlamayı artık engellemez. Trenler kabul edilen kurbu yarıçapının izin verdiği hızla geçer.",
   "rail.tracks": "Hat sayısı",
   "rail.single": "Tek",
   "rail.double": "Çift",

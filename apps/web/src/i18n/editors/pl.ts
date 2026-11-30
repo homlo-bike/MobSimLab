@@ -52,6 +52,13 @@ export const editorsPl = {
   "rail.import.unreadable": "Pliku nie udało się odczytać jako GeoJSON, KML ani KMZ.",
   "rail.import.noLines": "Plik nie zawiera linii.",
   "rail.import.tooLarge": "Plik jest za duży: najwyżej 50 MB, 2000 linii i 20 000 wierzchołków.",
+  "rail.accept.title": "Uwagi, które można zaakceptować",
+  "rail.accept.button": "Zaakceptuj z uzasadnieniem",
+  "rail.accept.reason": "Uzasadnienie",
+  "rail.accept.accepted": "Zaakceptowano: {reason}",
+  "rail.accept.withdraw": "Wycofaj",
+  "rail.accept.hint":
+    "Zaakceptowana uwaga pozostaje na liście jako informacja i nie blokuje już publikacji. Pociągi pokonują zaakceptowany łuk z prędkością, na jaką pozwala jego promień.",
   "rail.tracks": "Tory",
   "rail.single": "Jeden",
   "rail.double": "Dwa",

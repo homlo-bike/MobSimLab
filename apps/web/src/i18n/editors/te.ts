@@ -52,6 +52,13 @@ export const editorsTe = {
   "rail.import.unreadable": "ఫైల్‌ను GeoJSON, KML లేదా KMZ గా చదవలేకపోయాం.",
   "rail.import.noLines": "ఫైల్‌లో గీతలు లేవు.",
   "rail.import.tooLarge": "ఫైల్ చాలా పెద్దది: గరిష్ఠంగా 50 MB, 2000 గీతలు, 20000 మూల బిందువులు.",
+  "rail.accept.title": "మీరు అంగీకరించగల గుర్తింపులు",
+  "rail.accept.button": "కారణంతో అంగీకరించు",
+  "rail.accept.reason": "కారణం",
+  "rail.accept.accepted": "అంగీకరించబడింది: {reason}",
+  "rail.accept.withdraw": "ఉపసంహరించు",
+  "rail.accept.hint":
+    "అంగీకరించిన గుర్తింపు జాబితాలో సమాచారంగా ఉంటుంది, ఇక ప్రచురణను అడ్డుకోదు. అంగీకరించిన వంపును రైళ్లు దాని వ్యాసార్థం అనుమతించే వేగంతో దాటుతాయి.",
   "rail.tracks": "పట్టాలు",
   "rail.single": "ఒకే",
   "rail.double": "రెండు",

@@ -956,7 +956,7 @@ export class GeodataService implements OnApplicationBootstrap {
 const MAIN_FILTERS = [
   "w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link",
   "r/type=restriction",
-  "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,preserved",
+  "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
   "w/natural=coastline",
 ] as const;
 
@@ -968,8 +968,8 @@ async function writePolygons(work: string, polygons: readonly AreaPolygon[]): Pr
 }
 
 /** Purpose: the polygons an import covers (`options.area`); none for imports from before polygons. */
-function importPolygons(r: ImportRun): AreaPolygon[] {
-  return storedPolygons(r.options.area);
+export function importPolygons(r: ImportRun): AreaPolygon[] {
+  return storedPolygons(r.options?.area);
 }
 
 /** Purpose: the elevation tiles touching the polygons; all of them without polygons. */
