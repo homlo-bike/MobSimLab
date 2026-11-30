@@ -639,6 +639,7 @@ export const economicsPl = {
   "apr.test.demand-20": "Popyt −20 %",
   "apr.test.delay2": "Otwarcie 2 lata później",
   "apr.test.opex10": "Koszt eksploatacji +10 %",
+  "apr.test.period-long": "Okres oceny: {years} lat",
   "apr.test.rate-eu": "Stopa dyskontowa {rate}: przewodnik UE, kraje objęte polityką spójności",
   "apr.test.rate-us": "Stopa dyskontowa {rate}: US DOT",
   "apr.test.rate-adb": "Stopa dyskontowa {rate}: Azjatycki Bank Rozwoju",

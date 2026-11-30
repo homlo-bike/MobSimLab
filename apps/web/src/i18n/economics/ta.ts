@@ -627,6 +627,7 @@ export const economicsTa = {
   "apr.test.demand-20": "தேவை −20%",
   "apr.test.delay2": "தொடக்கம் 2 ஆண்டுகள் தாமதம்",
   "apr.test.opex10": "இயக்கச் செலவு +10%",
+  "apr.test.period-long": "மதிப்பீட்டுக் காலம்: {years} ஆண்டுகள்",
   "apr.test.rate-eu": "தள்ளுபடி விகிதம் {rate}: ஐரோப்பிய ஒன்றிய வழிகாட்டி, ஒருங்கிணைப்பு நாடுகள்",
   "apr.test.rate-us": "தள்ளுபடி விகிதம் {rate}: US DOT",
   "apr.test.rate-adb": "தள்ளுபடி விகிதம் {rate}: ஆசிய வளர்ச்சி வங்கி",

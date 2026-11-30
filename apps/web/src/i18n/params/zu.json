@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Izindleko zokuqoqa: ingxenye yemali engenayo yokugibela (imishini, ukuthengisa, izimali zekhadi, ukuhlola)",
     "appraisal.build_years": "Isikhathi sokwakha: iminyaka kusukela ekuqaleni kokwakha kuya ekuvulweni",
     "appraisal.period_years": "Isikhathi sokuhlola: iminyaka yokusebenza ngemva kokuvulwa",
+    "appraisal.test.period_long": "Ukuhlolwa okujwayelekile – Isikhathi sokuhlola: iminyaka yokusebenza ngemva kokuvulwa",
     "appraisal.discount.financial": "Izinga lesaphulelo lezezimali (langempela)",
     "appraisal.discount.social_high": "Izinga lesaphulelo lomphakathi (langempela), amazwe aneholo eliphezulu",
     "appraisal.discount.after_30": "Izinga lesaphulelo lomphakathi, amazwe aneholo eliphezulu: liphansi ngalokhu ngemva konyaka wama-30",

@@ -610,6 +610,7 @@ export const economicsYo = {
   "apr.test.demand-20": "Ìbéèrè −20%",
   "apr.test.delay2": "Ṣíṣí pẹ́ ní ọdún 2",
   "apr.test.opex10": "Iye owó ìṣiṣẹ́ +10%",
+  "apr.test.period-long": "Àkókò ìgbéyẹ̀wò: {years} ọdún",
   "apr.test.rate-eu": "Ìwọ̀n ẹ̀dínwó {rate}: ìtọ́sọ́nà EU, àwọn orílẹ̀-èdè ìṣọ̀kan",
   "apr.test.rate-us": "Ìwọ̀n ẹ̀dínwó {rate}: US DOT",
   "apr.test.rate-adb": "Ìwọ̀n ẹ̀dínwó {rate}: Báǹkì Ìdàgbàsókè Éṣíà",

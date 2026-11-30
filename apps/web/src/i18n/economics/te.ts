@@ -614,6 +614,7 @@ export const economicsTe = {
   "apr.test.demand-20": "డిమాండ్ −20%",
   "apr.test.delay2": "ప్రారంభం 2 సంవత్సరాలు ఆలస్యం",
   "apr.test.opex10": "నిర్వహణ ఖర్చు +10%",
+  "apr.test.period-long": "మూల్యాంకన కాలం: {years} సంవత్సరాలు",
   "apr.test.rate-eu": "డిస్కౌంట్ రేటు {rate}: EU మార్గదర్శిని, సమైక్యత దేశాలు",
   "apr.test.rate-us": "డిస్కౌంట్ రేటు {rate}: US DOT",
   "apr.test.rate-adb": "డిస్కౌంట్ రేటు {rate}: ఆసియా అభివృద్ధి బ్యాంకు",

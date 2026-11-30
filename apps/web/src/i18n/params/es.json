@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Coste de recaudación: parte de los ingresos por tarifas (máquinas, venta, comisiones de tarjeta, inspección)",
     "appraisal.build_years": "Periodo de construcción: años desde el inicio de las obras hasta la apertura",
     "appraisal.period_years": "Periodo de evaluación: años de explotación contados tras la apertura",
+    "appraisal.test.period_long": "Prueba estándar – Periodo de evaluación: años de explotación contados tras la apertura",
     "appraisal.discount.financial": "Tasa de descuento financiera (real)",
     "appraisal.discount.social_high": "Tasa social de descuento (real), países de ingreso alto",
     "appraisal.discount.after_30": "Tasa social de descuento, países de ingreso alto: reducida en esta cantidad después del año 30",

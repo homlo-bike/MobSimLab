@@ -621,6 +621,7 @@ export const economicsHa = {
   "apr.test.demand-20": "Buƙata −20%",
   "apr.test.delay2": "Buɗewa ta jinkirta shekaru 2",
   "apr.test.opex10": "Kuɗin gudanarwa +10%",
+  "apr.test.period-long": "Lokacin tantancewa: {years} shekaru",
   "apr.test.rate-eu": "Ƙimar rangwame {rate}: jagorar Tarayyar Turai, ƙasashen haɗin kai",
   "apr.test.rate-us": "Ƙimar rangwame {rate}: US DOT",
   "apr.test.rate-adb": "Ƙimar rangwame {rate}: Bankin Raya Asiya",

@@ -611,6 +611,7 @@ export const economicsIg = {
   "apr.test.demand-20": "Ọchịchọ −20%",
   "apr.test.delay2": "Mmeghe gbara afọ 2 egbu oge",
   "apr.test.opex10": "Ọnụ ahịa ịrụ ọrụ +10%",
+  "apr.test.period-long": "Oge nyocha: {years} afọ",
   "apr.test.rate-eu": "Ọnụego mbelata {rate}: ntuziaka EU, mba njikọ",
   "apr.test.rate-us": "Ọnụego mbelata {rate}: US DOT",
   "apr.test.rate-adb": "Ọnụego mbelata {rate}: Ụlọ Akụ Mmepe Eshia",

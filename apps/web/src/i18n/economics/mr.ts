@@ -611,6 +611,7 @@ export const economicsMr = {
   "apr.test.demand-20": "मागणी −20%",
   "apr.test.delay2": "सुरुवात 2 वर्षे उशिरा",
   "apr.test.opex10": "संचालन खर्च +10%",
+  "apr.test.period-long": "मूल्यमापन कालावधी: {years} वर्षे",
   "apr.test.rate-eu": "सवलत दर {rate}: युरोपीय संघाची मार्गदर्शिका, सुसंगती देश",
   "apr.test.rate-us": "सवलत दर {rate}: US DOT",
   "apr.test.rate-adb": "सवलत दर {rate}: आशियाई विकास बँक",

@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Vertriebskosten: Anteil der Fahrgeldeinnahmen (Automaten, Verkauf, Kartengebühren, Kontrolle)",
     "appraisal.build_years": "Bauzeit: Jahre vom Baubeginn bis zur Eröffnung",
     "appraisal.period_years": "Betrachtungszeitraum: nach der Eröffnung gezählte Betriebsjahre",
+    "appraisal.test.period_long": "Standardtest – Betrachtungszeitraum: nach der Eröffnung gezählte Betriebsjahre",
     "appraisal.discount.financial": "Finanzieller Diskontsatz (real)",
     "appraisal.discount.social_high": "Sozialer Diskontsatz (real), Länder mit hohem Einkommen",
     "appraisal.discount.after_30": "Sozialer Diskontsatz, Länder mit hohem Einkommen: nach Jahr 30 um so viel niedriger",

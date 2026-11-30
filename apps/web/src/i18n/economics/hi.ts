@@ -607,6 +607,7 @@ export const economicsHi = {
   "apr.test.demand-20": "माँग −20%",
   "apr.test.delay2": "उद्घाटन 2 वर्ष देर से",
   "apr.test.opex10": "संचालन लागत +10%",
+  "apr.test.period-long": "मूल्यांकन अवधि: {years} वर्ष",
   "apr.test.rate-eu": "छूट दर {rate}: यूरोपीय संघ की मार्गदर्शिका, सामंजस्य वाले देश",
   "apr.test.rate-us": "छूट दर {rate}: US DOT",
   "apr.test.rate-adb": "छूट दर {rate}: एशियाई विकास बैंक",

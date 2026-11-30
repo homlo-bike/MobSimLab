@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "요금 징수 비용: 요금 수입 대비 비율(발매기, 판매, 카드 수수료, 검표)",
     "appraisal.build_years": "건설 기간: 착공부터 개통까지 연수",
     "appraisal.period_years": "평가 기간: 개통 후 계산하는 운영 연수",
+    "appraisal.test.period_long": "표준 테스트 – 평가 기간: 개통 후 계산하는 운영 연수",
     "appraisal.discount.financial": "재무적 할인율(실질)",
     "appraisal.discount.social_high": "사회적 할인율(실질), 고소득 국가",
     "appraisal.discount.after_30": "사회적 할인율, 고소득 국가: 30년 이후 이만큼 낮춤",

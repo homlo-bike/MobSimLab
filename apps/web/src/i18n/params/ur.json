@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "وصولی کی لاگت: کرایے کی آمدنی کا حصہ (مشینیں، فروخت، کارڈ فیس، چیکنگ)",
     "appraisal.build_years": "تعمیر کی مدت: تعمیر کے آغاز سے افتتاح تک سال",
     "appraisal.period_years": "جائزے کی مدت: افتتاح کے بعد آپریشن کے سال",
+    "appraisal.test.period_long": "معیاری ٹیسٹ – جائزے کی مدت: افتتاح کے بعد آپریشن کے سال",
     "appraisal.discount.financial": "مالیاتی رعایتی شرح (حقیقی)",
     "appraisal.discount.social_high": "سماجی رعایتی شرح (حقیقی)، زیادہ آمدنی والے ممالک",
     "appraisal.discount.after_30": "سماجی رعایتی شرح، زیادہ آمدنی والے ممالک: سال 30 کے بعد اتنی کم",

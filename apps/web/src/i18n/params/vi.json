@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Chi phí thu vé: tỷ lệ doanh thu vé (máy bán vé, bán hàng, phí thẻ, kiểm soát)",
     "appraisal.build_years": "Thời gian xây dựng: số năm từ khởi công đến khai trương",
     "appraisal.period_years": "Kỳ đánh giá: số năm vận hành tính sau khai trương",
+    "appraisal.test.period_long": "Kiểm tra tiêu chuẩn – Kỳ đánh giá: số năm vận hành tính sau khai trương",
     "appraisal.discount.financial": "Suất chiết khấu tài chính (thực)",
     "appraisal.discount.social_high": "Suất chiết khấu xã hội (thực), nước thu nhập cao",
     "appraisal.discount.after_30": "Suất chiết khấu xã hội, nước thu nhập cao: thấp hơn chừng này sau năm thứ 30",

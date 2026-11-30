@@ -603,6 +603,7 @@ export const economicsBn = {
   "apr.test.demand-20": "চাহিদা −২০%",
   "apr.test.delay2": "চালু ২ বছর দেরিতে",
   "apr.test.opex10": "পরিচালন খরচ +১০%",
+  "apr.test.period-long": "মূল্যায়নকাল: {years} বছর",
   "apr.test.rate-eu": "ছাড়ের হার {rate}: ইইউ নির্দেশিকা, সংহতি দেশ",
   "apr.test.rate-us": "ছাড়ের হার {rate}: US DOT",
   "apr.test.rate-adb": "ছাড়ের হার {rate}: এশীয় উন্নয়ন ব্যাংক",

@@ -582,6 +582,7 @@ export const economicsZh = {
   "apr.test.demand-20": "需求 −20%",
   "apr.test.delay2": "推迟 2 年开通",
   "apr.test.opex10": "运营成本 +10%",
+  "apr.test.period-long": "评价期: {years} 年",
   "apr.test.rate-eu": "折现率 {rate}: 欧盟指南, 凝聚政策国家",
   "apr.test.rate-us": "折现率 {rate}: US DOT",
   "apr.test.rate-adb": "折现率 {rate}: 亚洲开发银行",

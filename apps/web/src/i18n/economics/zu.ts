@@ -629,6 +629,7 @@ export const economicsZu = {
   "apr.test.demand-20": "Isidingo −20%",
   "apr.test.delay2": "Ukuvulwa kubambezeleke iminyaka engu-2",
   "apr.test.opex10": "Izindleko zokusebenza +10%",
+  "apr.test.period-long": "Isikhathi sokuhlola: {years} iminyaka",
   "apr.test.rate-eu": "Izinga lesaphulelo {rate}: umhlahlandlela we-EU, amazwe obumbano",
   "apr.test.rate-us": "Izinga lesaphulelo {rate}: US DOT",
   "apr.test.rate-adb": "Izinga lesaphulelo {rate}: Ibhange Lentuthuko Lase-Asia",

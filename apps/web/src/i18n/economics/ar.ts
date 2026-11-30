@@ -633,6 +633,7 @@ export const economicsAr = {
   "apr.test.demand-20": "الطلب −20%",
   "apr.test.delay2": "تأخير الافتتاح سنتين",
   "apr.test.opex10": "تكلفة التشغيل +10%",
+  "apr.test.period-long": "فترة التقييم: {years} سنة",
   "apr.test.rate-eu": "معدل الخصم {rate}: دليل الاتحاد الأوروبي, بلدان التماسك",
   "apr.test.rate-us": "معدل الخصم {rate}: US DOT",
   "apr.test.rate-adb": "معدل الخصم {rate}: بنك التنمية الآسيوي",

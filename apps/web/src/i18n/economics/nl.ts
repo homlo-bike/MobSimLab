@@ -626,6 +626,7 @@ export const economicsNl = {
   "apr.test.demand-20": "Vraag −20 %",
   "apr.test.delay2": "Opening 2 jaar later",
   "apr.test.opex10": "Exploitatiekosten +10 %",
+  "apr.test.period-long": "Beoordelingsperiode: {years} jaar",
   "apr.test.rate-eu": "Discontovoet {rate}: EU-gids, cohesielanden",
   "apr.test.rate-us": "Discontovoet {rate}: US DOT",
   "apr.test.rate-adb": "Discontovoet {rate}: Aziatische Ontwikkelingsbank",

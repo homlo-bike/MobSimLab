@@ -3577,7 +3577,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
-| all | 25 | 30 | 40 | cited | unverified | [eu-cba-guide-2014](#src-eu-cba-guide-2014) | Cost-benefit guides commonly use about 30 years for railways and 25–30 years for urban transport (for example the European Commission's CBA Guide, 2014, counted including construction); MobSimLab counts the 30 years after opening. Your choice — kept fixed in the Monte Carlo run. |
+| all | 25 | 30 | 60 | cited | read | [eu-cba-guide-2014](#src-eu-cba-guide-2014), [uk-tag-a1-1-2025](#src-uk-tag-a1-1-2025) | The European Commission's CBA Guide (2014, table 2.1) gives 30 years for railways and 25–30 years for urban transport, counted including construction, and most development banks follow it; MobSimLab counts the 30 years after opening. UK TAG (unit A1.1, May 2025) appraises most schemes until 60 years after opening, which is the high value. The standard tests show the result over the long period. Your choice — kept fixed in the Monte Carlo run. |
 | bus, brt, trolleybus, intercity_bus | 15 | 20 | 25 | documented | unverified | [eu-cba-guide-2014](#src-eu-cba-guide-2014), [mobsimlab-derivation](#src-mobsimlab-derivation) | Bus-based projects have shorter-lived assets (vehicles 12–15 years); 20 years covers a vehicle renewal. Mixed networks use the longest period of their modes. |
 
 ### Financial discount rate (real)
@@ -3611,6 +3611,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 0 | 0.0025 | 0.0025 | cited | read | [uk-green-book-discount-review-2026](#src-uk-green-book-discount-review-2026), [uk-tag-discount-change-2026](#src-uk-tag-discount-change-2026) | The UK Green Book lowers its rate from 2.50 % to 2.25 % for years 76 to 125 (2026 discount rate review), a further step of 0.25 percentage points. It applies to the high-income rate only and matters only for timelines longer than 75 years. Your choice — kept fixed in the Monte Carlo run. |
+
+### Standard test: long appraisal period, years of operation after opening
+
+`appraisal.test.period_long` · unit: years · used by: appraisal: standard tests
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 60 | 60 | 60 | cited | read | [uk-tag-a1-1-2025](#src-uk-tag-a1-1-2025) | UK TAG (unit A1.1, May 2025, section 2.3) appraises most schemes over a period ending 60 years after opening. The standard tests show the result over this period for every line, with renewals and the value left counted as in the medium case, so the planner sees how much the result depends on the period. |
 
 ### Standard test: social discount rate of the EU guide for cohesion countries
 
@@ -3984,6 +3992,7 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-worldbank-sdr-2016"></a>`worldbank-sdr-2016` | [Discounting Costs and Benefits in Economic Analysis of World Bank Projects (OPSPQ technical note, 9 May 2016): a social discount rate of 6 % for client countries from 3 % growth per person, range 2–10 %](https://documents1.worldbank.org/curated/en/099610503022315638/pdf/IDU02e978a2a023f704c140bb1b082595e67e593.pdf) | free | © World Bank; not World Bank policy | 2026-11-16 | search-snippet |
 | <a id="src-adb-economic-analysis-2017"></a>`adb-economic-analysis-2017` | [Guidelines for the Economic Analysis of Projects (2017): a minimum economic internal rate of return of 9 %, 6 % for social sector projects](https://www.adb.org/documents/guidelines-economic-analysis-projects) | free | © Asian Development Bank, CC BY 3.0 IGO | 2026-11-30 | direct |
 | <a id="src-uk-green-book-discount-review-2026"></a>`uk-green-book-discount-review-2026` | [Green Book Discount Rate Review: HM Treasury response (updated 28 October 2026): 3.00 % for years 1 to 30, 2.50 % for years 31 to 75, 2.25 % for years 76 to 125](https://www.gov.uk/government/publications/green-book-discount-rate-review-2026/green-book-discount-rate-review-hm-treasury-response) | free | Open Government Licence v3.0 | 2026-11-30 | direct |
+| <a id="src-uk-tag-a1-1-2025"></a>`uk-tag-a1-1-2025` | [TAG unit A1.1 Cost-Benefit Analysis (May 2025): section 2.3, appraisal period ending 60 years after scheme opening](https://www.gov.uk/government/publications/webtag-tag-unit-a1-1-cost-benefit-analysis-may-2018) | free | Open Government Licence v3.0 | 2026-11-30 | direct |
 | <a id="src-uk-tag-discount-change-2026"></a>`uk-tag-discount-change-2026` | [Forthcoming change: discount rate changes in TAG (updated 5 November 2026; TAG units A1.1, A3, A4.1 and the data book, expected December 2026)](https://www.gov.uk/government/publications/forthcoming-changes-and-previous-versions-of-tag/forthcoming-change-discount-rate-changes-in-tag) | free | Open Government Licence v3.0 | 2026-11-30 | direct |
 | <a id="src-usdot-bca-guidance-2025"></a>`usdot-bca-guidance-2025` | [Benefit-Cost Analysis Guidance for Discretionary Grant Programs (May 2025 update): real discount rate of 7 % (OMB Circular A-94)](https://www.transportation.gov/office-policy/transportation-policy/benefit-cost-analysis-guidance) | free | US Government work, public domain | 2026-11-30 | search-snippet |
 | <a id="src-worldbank-income-groups"></a>`worldbank-income-groups` | [World Bank country classifications by income level (high, upper-middle, lower-middle, low), read from the country list of the Indicators API](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) | free | CC BY 4.0 | 2026-11-16 | none |

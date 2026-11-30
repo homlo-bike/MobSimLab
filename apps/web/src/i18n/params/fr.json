@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Coût de perception : part des recettes (distributeurs, vente, frais de carte, contrôle)",
     "appraisal.build_years": "Durée des travaux : années du début des travaux à la mise en service",
     "appraisal.period_years": "Période d'évaluation : années d'exploitation comptées après la mise en service",
+    "appraisal.test.period_long": "Test standard – Période d'évaluation : années d'exploitation comptées après la mise en service",
     "appraisal.discount.financial": "Taux d'actualisation financier (réel)",
     "appraisal.discount.social_high": "Taux d'actualisation social (réel), pays à revenu élevé",
     "appraisal.discount.after_30": "Taux d'actualisation social, pays à revenu élevé: abaissé d'autant après l'année 30",

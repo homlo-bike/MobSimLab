@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "আদায় খরচ: ভাড়া আয়ের অংশ (যন্ত্র, বিক্রয়, কার্ড ফি, পরিদর্শন)",
     "appraisal.build_years": "নির্মাণকাল: নির্মাণ শুরু থেকে উদ্বোধন পর্যন্ত বছর",
     "appraisal.period_years": "মূল্যায়নকাল: উদ্বোধনের পরে পরিচালনার বছর",
+    "appraisal.test.period_long": "মানক পরীক্ষা – মূল্যায়নকাল: উদ্বোধনের পরে পরিচালনার বছর",
     "appraisal.discount.financial": "আর্থিক ছাড়ের হার (প্রকৃত)",
     "appraisal.discount.social_high": "সামাজিক ছাড়ের হার (প্রকৃত), উচ্চ আয়ের দেশ",
     "appraisal.discount.after_30": "সামাজিক ছাড়ের হার, উচ্চ আয়ের দেশ: বছর 30-এর পরে এতটা কম",

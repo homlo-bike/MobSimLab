@@ -632,6 +632,7 @@ export const economicsPt = {
   "apr.test.demand-20": "Demanda −20 %",
   "apr.test.delay2": "Inauguração 2 anos depois",
   "apr.test.opex10": "Custo de operação +10 %",
+  "apr.test.period-long": "Período de avaliação: {years} anos",
   "apr.test.rate-eu": "Taxa de desconto {rate}: guia da UE, países da coesão",
   "apr.test.rate-us": "Taxa de desconto {rate}: US DOT",
   "apr.test.rate-adb": "Taxa de desconto {rate}: Banco Asiático de Desenvolvimento",

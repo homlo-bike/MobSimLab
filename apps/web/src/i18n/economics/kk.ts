@@ -618,6 +618,7 @@ export const economicsKk = {
   "apr.test.demand-20": "Сұраныс −20%",
   "apr.test.delay2": "Ашылу 2 жылға кешігеді",
   "apr.test.opex10": "Пайдалану құны +10%",
+  "apr.test.period-long": "Бағалау кезеңі: {years} жыл",
   "apr.test.rate-eu": "Дисконт мөлшерлемесі {rate}: ЕО нұсқаулығы, ынтымақтастық саясаты елдері",
   "apr.test.rate-us": "Дисконт мөлшерлемесі {rate}: US DOT",
   "apr.test.rate-adb": "Дисконт мөлшерлемесі {rate}: Азия даму банкі",

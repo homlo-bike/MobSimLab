@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Inningskosten: aandeel van de tariefopbrengsten (automaten, verkoop, kaartkosten, controle)",
     "appraisal.build_years": "Bouwperiode: jaren van start bouw tot opening",
     "appraisal.period_years": "Beoordelingsperiode: jaren exploitatie geteld na opening",
+    "appraisal.test.period_long": "Standaardtest – Beoordelingsperiode: jaren exploitatie geteld na opening",
     "appraisal.discount.financial": "Financiële discontovoet (reëel)",
     "appraisal.discount.social_high": "Maatschappelijke discontovoet (reëel), hogeinkomenslanden",
     "appraisal.discount.after_30": "Maatschappelijke discontovoet, hogeinkomenslanden: na jaar 30 met dit bedrag lager",

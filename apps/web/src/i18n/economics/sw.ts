@@ -624,6 +624,7 @@ export const economicsSw = {
   "apr.test.demand-20": "Mahitaji −20%",
   "apr.test.delay2": "Ufunguzi umechelewa miaka 2",
   "apr.test.opex10": "Gharama ya uendeshaji +10%",
+  "apr.test.period-long": "Kipindi cha tathmini: {years} miaka",
   "apr.test.rate-eu": "Kiwango cha punguzo {rate}: mwongozo wa Umoja wa Ulaya, nchi za mshikamano",
   "apr.test.rate-us": "Kiwango cha punguzo {rate}: US DOT",
   "apr.test.rate-adb": "Kiwango cha punguzo {rate}: Benki ya Maendeleo ya Asia",

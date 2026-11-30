@@ -46,15 +46,18 @@
         mode: "*"
       low: 25
       central: 30
-      high: 40
+      high: 60
       basis: cited
       sources:
         - eu-cba-guide-2014
-      check: unverified
+        - uk-tag-a1-1-2025
+      check: read
       rationale:
-        Cost-benefit guides commonly use about 30 years for railways and 25–30 years for urban transport (for
-        example the European Commission's CBA Guide, 2014, counted including construction); MobSimLab counts the
-        30 years after opening. Your choice — kept fixed in the Monte Carlo run.
+        The European Commission's CBA Guide (2014, table 2.1) gives 30 years for railways and 25–30 years for
+        urban transport, counted including construction, and most development banks follow it; MobSimLab counts
+        the 30 years after opening. UK TAG (unit A1.1, May 2025) appraises most schemes until 60 years after
+        opening, which is the high value. The standard tests show the result over the long period. Your choice
+        — kept fixed in the Monte Carlo run.
     - context:
         mode: [bus, brt, trolleybus, intercity_bus]
       low: 15
@@ -155,6 +158,27 @@
         The UK Green Book lowers its rate from 2.50 % to 2.25 % for years 76 to 125 (2026 discount rate
         review), a further step of 0.25 percentage points. It applies to the high-income rate only and matters
         only for timelines longer than 75 years. Your choice — kept fixed in the Monte Carlo run.
+- key: appraisal.test.period_long
+  label: "Standard test: long appraisal period, years of operation after opening"
+  group: Appraisal
+  unit: years
+  used_by:
+    - "appraisal: standard tests"
+  values:
+    - context:
+        mode: "*"
+      low: 60
+      central: 60
+      high: 60
+      basis: cited
+      sources:
+        - uk-tag-a1-1-2025
+      check: read
+      rationale:
+        UK TAG (unit A1.1, May 2025, section 2.3) appraises most schemes over a period ending 60 years after
+        opening. The standard tests show the result over this period for every line, with renewals and the
+        value left counted as in the medium case, so the planner sees how much the result depends on the
+        period.
 - key: appraisal.test.rate_eu_cohesion
   label: "Standard test: social discount rate of the EU guide for cohesion countries"
   group: Appraisal

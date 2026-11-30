@@ -38,6 +38,7 @@ export const POLICY = new Set([
   "appraisal.test.rate_eu_cohesion",
   "appraisal.test.rate_us_dot",
   "appraisal.test.rate_adb",
+  "appraisal.test.period_long",
 ]);
 
 /** External costs of a car-km the project saves, in the order the tables show them. */
@@ -83,6 +84,9 @@ export const SOCIAL_RATES = [
 
 /** The steps down of the high-income social discount rate after year 30 and after year 75. */
 export const RATE_STEPS = ["appraisal.discount.after_30", "appraisal.discount.after_75"] as const;
+
+/** The long appraisal period the standard tests show the result over. */
+export const TEST_PERIOD = "appraisal.test.period_long";
 
 /** The other guides' discount rates the standard tests show the result at, with the test's id. */
 export const TEST_RATES = [
@@ -152,6 +156,8 @@ export interface Shift {
   delay?: number;
   /** One social discount rate for every year instead of the project's (the other guides' rates). */
   rate?: number;
+  /** Years of operation counted instead of the appraisal period of the lines' modes. */
+  period?: number;
 }
 
 /** How far the discount rate falls after year 30 and, further, after year 75 (shares a year). */
@@ -447,6 +453,8 @@ export interface Scenario {
   result: Present;
   /** The discount rate of an "other guides' rate" test, for its label. */
   rate?: number;
+  /** The years of operation of the long period test, for its label. */
+  years?: number;
 }
 
 export interface Appraisal {
@@ -583,6 +591,7 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
   };
   const run = (lines: AppraisalLine[], pick: Pick, fares: Record<string, number[]> | null, shift?: Shift) => {
     const tl = timeline(lines, pick, input.prefs);
+    if (shift?.period) tl.period = Math.max(1, Math.round(shift.period));
     const years = cashFlow(input, lines, pick, fares, tl, shift);
     return { tl, years, result: present(years, pick, input, lines, shift?.rate) };
   };
@@ -669,6 +678,12 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     { id: "demand-20", label: "Ridership −20 %", result: run(all, central, cf, { demand: 0.8 }).result },
     { id: "delay2", label: "Opening 2 years later", result: run(all, central, cf, { delay: 2 }).result },
     { id: "opex10", label: "Operating cost +10 %", result: run(all, central, cf, { opex: 1.1 }).result },
+    ((period) => ({
+      id: "period-long",
+      label: `Appraisal period of ${period} years`,
+      result: run(all, central, cf, { period }).result,
+      years: period,
+    }))(paramValue(TEST_PERIOD, "*", input.prefs)[1]),
     // The result at the discount rates other guides ask for, one rate for every year.
     ...TEST_RATES.map(({ id, key }) => {
       const rate = paramValue(key, "*", input.prefs)[1];
@@ -842,7 +857,7 @@ export function appraisalSettingGroups(income: string | null): { title: MessageK
     },
     {
       title: "apr.group.testRates",
-      keys: TEST_RATES.map((r) => r.key),
+      keys: [TEST_PERIOD, ...TEST_RATES.map((r) => r.key)],
     },
     {
       title: "apr.group.lives",

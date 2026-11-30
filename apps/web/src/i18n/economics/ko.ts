@@ -597,6 +597,7 @@ export const economicsKo = {
   "apr.test.demand-20": "수요 −20%",
   "apr.test.delay2": "개통 2년 지연",
   "apr.test.opex10": "운영비 +10%",
+  "apr.test.period-long": "평가 기간: {years} 년",
   "apr.test.rate-eu": "할인율 {rate}: EU 지침, 결속 국가",
   "apr.test.rate-us": "할인율 {rate}: US DOT",
   "apr.test.rate-adb": "할인율 {rate}: 아시아개발은행",

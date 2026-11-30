@@ -53,7 +53,8 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
 6. **Sensitivity.** A tornado chart of the ENPV with each value at its low and high, the others at the medium; the
    switching values of construction cost, operating cost, ridership, the users' benefit and GDP growth (the ENPV is
    linear in each); and the standard tests of 09 §3.4 (construction +20 % and +40 %, ridership −20 %, opening two
-   years later, operating cost +10 %), and the ENPV at the discount rates other guides ask for, each as one rate
+   years later, operating cost +10 %), a 60-year appraisal period (`appraisal.test.period_long`, UK TAG unit A1.1;
+   the high value of the period is 60 as well), and the ENPV at the discount rates other guides ask for, each as one rate
    for every year: 5 % (EU guide, cohesion countries), 7 % (US DOT) and 9 % (Asian Development Bank), kept in
    `appraisal.test.rate_*`.
 7. **Multi-criteria analysis.** Weighted sum over the lines: ENPV, boardings a year, jobs, education and healthcare

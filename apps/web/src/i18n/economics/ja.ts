@@ -601,6 +601,7 @@ export const economicsJa = {
   "apr.test.demand-20": "需要 −20%",
   "apr.test.delay2": "開業 2 年遅れ",
   "apr.test.opex10": "運行費 +10%",
+  "apr.test.period-long": "評価期間: {years} 年",
   "apr.test.rate-eu": "割引率 {rate}: EUガイド, 結束国",
   "apr.test.rate-us": "割引率 {rate}: US DOT",
   "apr.test.rate-adb": "割引率 {rate}: アジア開発銀行",

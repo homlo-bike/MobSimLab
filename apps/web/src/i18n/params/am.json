@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "የመሰብሰቢያ ወጪ፡ የታሪፍ ገቢ ድርሻ (ማሽኖች፣ ሽያጭ፣ የካርድ ክፍያዎች፣ ምርመራ)",
     "appraisal.build_years": "የግንባታ ጊዜ፡ ከግንባታ መጀመሪያ እስከ መከፈት ዓመታት",
     "appraisal.period_years": "የግምገማ ጊዜ፡ ከመከፈት በኋላ የሥራ ዓመታት",
+    "appraisal.test.period_long": "መደበኛ ሙከራ – የግምገማ ጊዜ፡ ከመከፈት በኋላ የሥራ ዓመታት",
     "appraisal.discount.financial": "የፋይናንስ ቅናሽ መጠን (እውነተኛ)",
     "appraisal.discount.social_high": "ማህበራዊ ቅናሽ መጠን (እውነተኛ)፣ ከፍተኛ ገቢ ያላቸው አገሮች",
     "appraisal.discount.after_30": "ማህበራዊ ቅናሽ መጠን፣ ከፍተኛ ገቢ ያላቸው አገሮች: ከ30ኛው ዓመት በኋላ በዚህ መጠን ዝቅ ይላል",

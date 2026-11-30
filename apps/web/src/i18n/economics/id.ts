@@ -617,6 +617,7 @@ export const economicsId = {
   "apr.test.demand-20": "Permintaan −20 %",
   "apr.test.delay2": "Pembukaan 2 tahun kemudian",
   "apr.test.opex10": "Biaya operasi +10 %",
+  "apr.test.period-long": "Masa penilaian: {years} tahun",
   "apr.test.rate-eu": "Tingkat diskonto {rate}: panduan UE, negara kohesi",
   "apr.test.rate-us": "Tingkat diskonto {rate}: US DOT",
   "apr.test.rate-adb": "Tingkat diskonto {rate}: Bank Pembangunan Asia",

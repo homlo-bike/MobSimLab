@@ -357,6 +357,7 @@
     "fare.collection_cost_share": "Custo de cobrança: parte da receita tarifária (máquinas, vendas, comissões de cartão, fiscalização)",
     "appraisal.build_years": "Período de construção: anos do início das obras até à abertura",
     "appraisal.period_years": "Período de avaliação: anos de operação contados após a abertura",
+    "appraisal.test.period_long": "Teste padrão – Período de avaliação: anos de operação contados após a abertura",
     "appraisal.discount.financial": "Taxa de desconto financeira (real)",
     "appraisal.discount.social_high": "Taxa social de desconto (real), países de renda elevado",
     "appraisal.discount.after_30": "Taxa social de desconto, países de renda elevado: reduzida neste valor após o ano 30",
