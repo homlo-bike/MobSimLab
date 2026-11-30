@@ -145,7 +145,7 @@ export class AuthController {
       .select(["picture", "picture_type"])
       .where("id", "=", s.actor.userId)
       .executeTakeFirst();
-    if (!row?.picture || !row.picture_type) throw new NotFoundException("no profile picture");
+    if (!row?.picture || !row.picture_type) throw new NotFoundException();
     res.setHeader("Content-Type", row.picture_type);
     res.setHeader("Cache-Control", "private, max-age=604800, immutable");
     res.setHeader("X-Content-Type-Options", "nosniff");
