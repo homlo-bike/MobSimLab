@@ -10,7 +10,12 @@ import { offset } from "../journey-planner/network";
 import type { Timetable } from "../journey-planner/types";
 import { loadRailEngine } from "../railways/engine";
 import type { LonLat, Network, RailEngineLoader, TrackView } from "../railways/types";
-import { type HeightsFetcher, type RailBuild, useRailBuild } from "../tables/railBuild";
+import {
+  defaultHeights as railHeights,
+  type HeightsFetcher,
+  type RailBuild,
+  useRailBuild,
+} from "../tables/railBuild";
 import { project, type Pt } from "./layout";
 import { distanceM, type SchematicLine, type SchematicNetwork, type SectionLevel } from "./lines";
 
@@ -321,7 +326,9 @@ export function useSchematicDetails(
   net: SchematicNetwork,
   railway: Network | null | undefined,
   loadRail: RailEngineLoader = loadRailEngine,
-  fetchHeights: HeightsFetcher = defaultHeights,
+  // The height source of the tables' build, so the page builds the railway once for both (another source
+  // started a second build of the same railway).
+  fetchHeights: HeightsFetcher = railHeights,
 ): SchematicNetwork {
   const { build } = useRailBuild(railway ?? null, loadRail, fetchHeights);
   return useMemo(() => withRailDetails(net, railway, build), [net, railway, build]);
