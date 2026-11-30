@@ -59,4 +59,6 @@ export const mslabPl = {
   "missingData.download": "Pobierz",
   "missingData.downloadOf": "Pobierz: {name}",
   "missingData.later": "Nie teraz",
+  "missingData.tooLarge":
+    "Plik jest większy niż {max}, które otwiera ten MobSimLab, więc otwarto go bez: {list}.",
 } satisfies MslabMessages;

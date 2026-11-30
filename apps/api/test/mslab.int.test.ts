@@ -694,6 +694,12 @@ describe("mslab project files", () => {
     expect(empty.status).toBe(400);
   });
 
+  it("says how large a file it opens", async () => {
+    const r = await as("bob").get("/api/projects/import/limits");
+    expect(r.status).toBe(200);
+    expect(r.body).toEqual({ maxBytes: 1024 * 1024 * 1024, maxUnpackedBytes: 2 * 1024 * 1024 * 1024 });
+  });
+
   it("lists the size, date and source of each kind of data the project holds", async () => {
     const su = await db.superuser();
     try {

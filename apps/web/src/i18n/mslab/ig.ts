@@ -59,4 +59,6 @@ export const mslabIg = {
   "missingData.download": "Budata",
   "missingData.downloadOf": "Budata {name}",
   "missingData.later": "Ọ bụghị ugbu a",
+  "missingData.tooLarge":
+    "Faịlụ ahụ karịrị {max} MobSimLab a na-emeghe, ya mere e meghere ya na-enweghị: {list}.",
 } satisfies MslabMessages;

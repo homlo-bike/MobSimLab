@@ -15,7 +15,8 @@ import { projectGeodata } from "../features/geodata/api";
 import { projectCalendarRuns } from "../features/calendar-run/api";
 import { type DrawingKind, loadDrawings, saveDrawing } from "./drawings";
 import { withApiMsg } from "../i18n/engine";
-import { FETCHED_IDS, type FetchedId, type SavedDataRow } from "../workspace/savedFiles";
+import { FETCHED_IDS, type FetchedId, type SavedDataId, type SavedDataRow } from "../workspace/savedFiles";
+import { fitMslab, type MslabLimits, MslabTooLarge } from "./fitMslab";
 
 export type ProjectRole = "owner" | "editor" | "commenter" | "viewer";
 
@@ -251,13 +252,36 @@ export function projectsApi(csrf: string) {
 export type ProjectsApi = ReturnType<typeof projectsApi>;
 
 /**
- * Purpose: upload a `.mslab` file as the raw request body. Output: the new project, what was left out, and the
- * kinds of data a job is still bringing in from the file ("osm").
+ * Purpose: upload a `.mslab` file as the raw request body. A file larger than this MobSimLab opens is sent
+ * without its largest downloadable data (fitMslab.ts). Output: the new project, what the server left out, the
+ * kinds of data a job is still bringing in from the file ("osm"), and the kinds left out because the file was
+ * too large.
  */
 async function importMslab(
   csrf: string,
-  file: Blob,
-): Promise<{ project: Project; skipped: string[]; queued: string[] }> {
+  original: Blob,
+): Promise<{
+  project: Project;
+  skipped: string[];
+  queued: string[];
+  tooLarge: SavedDataId[];
+  maxBytes: number | null;
+}> {
+  // An older server has no limits to tell: the file goes as it is.
+  const limits = await fetch(`${base}/import/limits`, { credentials: "same-origin" })
+    .then((r) => (r.ok ? (r.json() as Promise<MslabLimits>) : null))
+    .catch(() => null);
+  let file = original;
+  let tooLarge: SavedDataId[] = [];
+  if (limits && typeof limits.maxBytes === "number") {
+    try {
+      ({ file, leftOut: tooLarge } = await fitMslab(original, limits));
+    } catch (e) {
+      if (e instanceof MslabTooLarge)
+        throw new Error(`This file cannot be opened: ${e.message}`, { cause: e });
+      throw e;
+    }
+  }
   const res = await fetch(`${base}/import`, {
     method: "POST",
     credentials: "same-origin",
@@ -274,5 +298,11 @@ async function importMslab(
     const m = Array.isArray(body.message) ? body.message.join("; ") : body.message;
     throw withApiMsg(new Error(m ?? `POST ${base}/import failed: ${res.status}`), body);
   }
-  return { project: body.project, skipped: body.skipped ?? [], queued: body.queued ?? [] };
+  return {
+    project: body.project,
+    skipped: body.skipped ?? [],
+    queued: body.queued ?? [],
+    tooLarge,
+    maxBytes: limits?.maxBytes ?? null,
+  };
 }

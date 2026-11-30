@@ -55,4 +55,5 @@ export const mslabZh = {
   "missingData.download": "下载",
   "missingData.downloadOf": "下载{name}",
   "missingData.later": "暂不",
+  "missingData.tooLarge": "文件大于此 MobSimLab 可打开的 {max}，因此打开时未包含：{list}。",
 } satisfies MslabMessages;

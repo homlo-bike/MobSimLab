@@ -31,6 +31,11 @@ you own; no existing project is changed. If the file holds something this MobSim
 plugin that is not installed here or a tool from a newer version, the rest is opened and a message lists what
 was left out.
 
+A file larger than this MobSimLab opens (1 GB, or less if the administrator set `MOBSIMLAB_MSLAB_MAX_MB`)
+still opens: your browser leaves out the largest data that can be downloaded again (the OpenStreetMap extract,
+elevation, population, tiles fetched live, the static viewer's map data), largest first, until the file fits. A
+message names what was left out, and the project then offers to download it.
+
 A file saved by a newer MobSimLab with a newer file format is refused; update MobSimLab first. Files of older
 formats are upgraded as they are opened.
 

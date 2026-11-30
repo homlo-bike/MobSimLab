@@ -75,6 +75,11 @@ export interface GeodataStatus {
   };
 }
 
+/** Purpose: the elevation imports a project's heights are read from, as one text ("|" without any). */
+export function terrainVersion(s: GeodataStatus | null | undefined): string {
+  return `${s?.dem?.current?.id ?? ""}|${s?.demUpload?.current?.id ?? ""}`;
+}
+
 export interface GeofabrikRegion {
   id: string;
   name: string;

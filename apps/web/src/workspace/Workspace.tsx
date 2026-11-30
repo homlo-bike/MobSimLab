@@ -9,7 +9,8 @@ import type { BenefitsDoc } from "../features/benefits/formulas";
 import { benefitsApi } from "../features/benefits/data";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { MapDataPanel } from "../features/geodata/MapDataPanel";
-import { type LiveData, setDataProject, watchLiveData } from "../geodata/projectData";
+import { terrainVersion } from "../features/geodata/api";
+import { type LiveData, setDataProject, setTerrainImports, watchLiveData } from "../geodata/projectData";
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
@@ -429,9 +430,12 @@ export function Workspace({
     // An answer that arrives after the project closed, or without import state, changes nothing.
     geodata.status().then(
       (s) => {
-        if (open) setDataProject(projectId, s?.osm?.current?.id ?? null);
+        if (!open) return;
+        setDataProject(projectId, s?.osm?.current?.id ?? null);
+        // Without import state (an older API) the heights are not kept.
+        setTerrainImports(s ? terrainVersion(s) : null);
       },
-      () => undefined,
+      () => open && setTerrainImports(null),
     );
     return () => {
       open = false;
@@ -1447,6 +1451,7 @@ export function Workspace({
               api={geodata}
               panel={panel}
               onOsmImport={(id) => setDataProject(projectId, id)}
+              onTerrainImports={setTerrainImports}
             />
           )}
           {project && drawings.loaded && tab === "gis" && gis === "zones" && (

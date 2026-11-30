@@ -132,3 +132,8 @@ project works without downloading it again.
   holds the whole file in memory. The reader may run for up to 10 CPU minutes.
 - The format version stays 1.6.0: the files inside are the same, only the limits changed. A MobSimLab from before
   this change refuses a file over 200 MB as too large.
+- A file larger than the instance opens (`GET /api/projects/import/limits`) is trimmed in the browser before
+  upload (`apps/web/src/projects/fitMslab.ts`): the kinds that can be downloaded again (`map/`, the OpenStreetMap
+  extract, elevation, population, live tiles) are left out, largest first, until the file fits packed and
+  unpacked. The entries kept are copied packed as they are and the manifest is written again without the files
+  left out, so every checksum still holds. The project then offers the missing kinds for download.
