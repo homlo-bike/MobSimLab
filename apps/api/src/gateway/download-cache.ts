@@ -3,6 +3,7 @@ import { mkdir, readdir, rename, rm, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { TryAgain, withRetries } from "./retry";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -64,9 +65,7 @@ export class DownloadCache {
     missing: number[] = [],
   ): Promise<{ res: Response; finish: () => void }> {
     const label = this.o.label;
-    let lastError = this.o.error(`${label} request failed`, 502);
-    for (const backoff of [0, ...this.o.backoffMs]) {
-      if (backoff) await this.o.sleep(backoff + Math.random() * (backoff / 2));
+    return withRetries(this.o, async () => {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
       const finish = () => clearTimeout(timer);
@@ -76,11 +75,8 @@ export class DownloadCache {
           signal: ctrl.signal,
           redirect: "error",
         });
-        if (RETRY_STATUS.has(res.status)) {
-          finish();
-          lastError = this.o.error(`${label} answered ${res.status}`, 502);
-          continue;
-        }
+        if (RETRY_STATUS.has(res.status))
+          throw new TryAgain(this.o.error(`${label} answered ${res.status}`, 502));
         if (missing.includes(res.status)) {
           finish();
           await res.body?.cancel();
@@ -90,14 +86,15 @@ export class DownloadCache {
         return { res, finish };
       } catch (e) {
         finish();
-        if (e instanceof UpstreamStatus) throw e;
+        if (e instanceof UpstreamStatus || e instanceof TryAgain) throw e;
         if (e instanceof Error && "status" in e && !ctrl.signal.aborted) throw e;
-        lastError = ctrl.signal.aborted
-          ? this.o.error(`${label} request timed out`, 504)
-          : this.o.error(e instanceof Error ? e.message : String(e), 502);
+        throw new TryAgain(
+          ctrl.signal.aborted
+            ? this.o.error(`${label} request timed out`, 504)
+            : this.o.error(e instanceof Error ? e.message : String(e), 502),
+        );
       }
-    }
-    throw lastError;
+    });
   }
 
   /** Purpose: the path a URL's file has in the folder, and whether it is there already. */

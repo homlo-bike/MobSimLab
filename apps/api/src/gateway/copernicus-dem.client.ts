@@ -1,5 +1,6 @@
 import { inflateSync } from "node:zlib";
 import { z } from "zod";
+import { TryAgain, withRetries } from "./retry";
 import { USER_AGENT } from "./user-agent";
 import { Lru } from "./lru";
 
@@ -403,9 +404,7 @@ export class CopernicusDemClient {
   /** Purpose: GET bytes [from, from + len) of a cell's file; null when the cell does not exist. */
   private async fetchRange(name: string, from: number, len: number): Promise<Uint8Array | null> {
     const url = `${this.o.endpoint}/${name}/${name}.tif`;
-    let lastError = new DemError("DEM request failed", 502);
-    for (const backoff of [0, ...this.o.backoffMs]) {
-      if (backoff) await this.o.sleep(backoff + Math.random() * (backoff / 2));
+    return withRetries(this.o, async () => {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs);
       try {
@@ -415,10 +414,8 @@ export class CopernicusDemClient {
           redirect: "error",
         });
         if (res.status === 404 || res.status === 403) return null;
-        if (RETRY_STATUS.has(res.status)) {
-          lastError = new DemError(`DEM server answered ${res.status}`, 502);
-          continue;
-        }
+        if (RETRY_STATUS.has(res.status))
+          throw new TryAgain(new DemError(`DEM server answered ${res.status}`, 502));
         if (res.status !== 206 && res.status !== 200)
           throw new DemError(`DEM server answered ${res.status}`, 502);
         const declared = Number(res.headers.get("content-length") ?? 0);
@@ -428,14 +425,15 @@ export class CopernicusDemClient {
         if (body.byteLength > len + HEADER_BYTES) throw new DemError("DEM response too large", 502);
         return body;
       } catch (e) {
-        if (e instanceof DemError) throw e;
-        lastError = ctrl.signal.aborted
-          ? new DemError("DEM request timed out", 504)
-          : new DemError(e instanceof Error ? e.message : String(e), 502);
+        if (e instanceof DemError || e instanceof TryAgain) throw e;
+        throw new TryAgain(
+          ctrl.signal.aborted
+            ? new DemError("DEM request timed out", 504)
+            : new DemError(e instanceof Error ? e.message : String(e), 502),
+        );
       } finally {
         clearTimeout(timer);
       }
-    }
-    throw lastError;
+    });
   }
 }
