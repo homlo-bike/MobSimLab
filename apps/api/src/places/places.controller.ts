@@ -1,6 +1,7 @@
 import { BadRequestException, Controller, Get, HttpException, Query } from "@nestjs/common";
 import { z } from "zod";
 import { GeocoderError, PhotonClient } from "../gateway/photon.client";
+import { Waiting } from "../gateway/waiting";
 import { Requires } from "../iam/requires";
 
 /** Where the place names come from, shown under the results (C-09). */
@@ -27,6 +28,9 @@ const searchQuery = z.object({
  */
 @Controller("api/places")
 export class PlacesController {
+  /** Each person's share of the requests to the geocoder. */
+  private readonly waiting = new Waiting();
+
   constructor(private readonly photon: PhotonClient) {}
 
   /**
@@ -42,7 +46,8 @@ export class PlacesController {
     const near: [number, number] | undefined =
       lon !== undefined && lat !== undefined ? [lon, lat] : undefined;
     try {
-      return { places: await this.photon.search(q, { lang, near, limit }), source: PLACES_SOURCE };
+      const places = await this.waiting.run(() => this.photon.search(q, { lang, near, limit }));
+      return { places, source: PLACES_SOURCE };
     } catch (e) {
       if (e instanceof GeocoderError)
         throw new HttpException("Place search is unavailable right now", e.status);
