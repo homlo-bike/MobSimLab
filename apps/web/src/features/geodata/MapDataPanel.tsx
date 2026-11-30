@@ -2,7 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../../i18n/i18n";
 import { JobProgress } from "../../shell/JobProgress";
-import type { GeodataApi, GeodataStatus, GeofabrikRegion, ImportRun } from "./api";
+import {
+  type GeodataApi,
+  type GeodataStatus,
+  type GeofabrikRegion,
+  type ImportRun,
+  terrainVersion,
+} from "./api";
 import { engineErrorText } from "../../i18n/engine";
 
 const POLL_MS = 2_000;
@@ -82,12 +88,15 @@ export function MapDataPanel({
   api,
   panel = null,
   onOsmImport,
+  onTerrainImports,
 }: {
   api: GeodataApi;
   /** Where the side panel renders; inline when `null`. */
   panel?: HTMLElement | null;
   /** Called with the current OpenStreetMap import when it changes, so the map tools read the new data. */
   onOsmImport?: (importId: string | null) => void;
+  /** Told the elevation imports heights are read from (`terrainVersion`), first and whenever they change. */
+  onTerrainImports?: (version: string) => void;
 }) {
   const { t, language: locale } = useI18n();
   const [status, setStatus] = useState<GeodataStatus | null>(null);
@@ -106,6 +115,9 @@ export function MapDataPanel({
   const lastOsm = useRef<string | null | undefined>(undefined);
   const onOsm = useRef(onOsmImport);
   onOsm.current = onOsmImport;
+  const lastTerrain = useRef<string | undefined>(undefined);
+  const onTerrain = useRef(onTerrainImports);
+  onTerrain.current = onTerrainImports;
 
   const load = useCallback(async () => {
     try {
@@ -116,6 +128,11 @@ export function MapDataPanel({
       if (lastOsm.current !== id) {
         lastOsm.current = id;
         onOsm.current?.(id);
+      }
+      const terrain = terrainVersion(s);
+      if (lastTerrain.current !== terrain) {
+        lastTerrain.current = terrain;
+        onTerrain.current?.(terrain);
       }
     } catch (e) {
       setError(engineErrorText(e));
