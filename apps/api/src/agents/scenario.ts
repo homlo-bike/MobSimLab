@@ -7,9 +7,10 @@ import { values } from "./values";
  *
  * A scenario is a small, self-contained network sketch: stops, and lines that call at them with a headway per
  * service period. Street lines (bus, BRT, trolleybus, intercity bus) are routed on real streets by the same
- * router as the street line tool (ADR-0029); rail and tram lines run along a geometry the agent gives, or the
- * straight line between stations until the railway editor's alignments can be referenced. Until the projects
- * module and the scenario overlays of ADR-0013 exist, scenarios live in the user's own workspace.
+ * router as the street line tool (ADR-0029); rail and tram lines run along a geometry the agent gives, else along
+ * the drawn track of the project the scenario is linked to (project-track.ts), else the straight line between
+ * stations. Until the projects module and the scenario overlays of ADR-0013 exist, scenarios live in the user's
+ * own workspace.
  */
 
 export const MODES = [
@@ -121,7 +122,8 @@ export interface RoutedDirection {
 export interface RoutedLine {
   /** Hash of the inputs, so unchanged lines are not routed again. */
   input: string;
-  source: "street-router" | "given-route" | "straight";
+  /** `project-railway`: along the drawn track of the project the scenario is linked to. */
+  source: "street-router" | "given-route" | "project-railway" | "straight";
   directions: RoutedDirection[];
   issues: string[];
 }

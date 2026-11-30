@@ -33,7 +33,7 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `list_scenarios`, `get_scenario` | Your agent scenarios and their stops, lines and validation | project:read |
 | `get_assumptions` | Default stop spacing, speeds, headways, walk speed and the 15-minute rule, with sources; with a scenario, the values its analyses use | project:read |
 | `create_scenario` | A new empty scenario or a copy of one, optionally linked to a project so its analyses use the project's values from Project preferences → All parameters | scenario:write |
-| `apply_changes` | Add, move, rename or remove stops; add, change or remove lines; set the study area. Bus, trolleybus and BRT lines are routed along real streets | scenario:write |
+| `apply_changes` | Add, move, rename or remove stops; add, change or remove lines; set the study area. Bus, trolleybus and BRT lines are routed along real streets; rail lines follow the linked project's drawn track (see below) | scenario:write |
 | `validate_scenario`, `diff_scenarios` | Problems in a scenario; what differs between two | project:read |
 | `delete_agent_scenario` | Delete a scenario this connection made (never yours) | scenario:write |
 | `measure_stop_spacing` | Spacing along each line and on foot, against the guidance for the mode | analysis:run |
@@ -83,6 +83,16 @@ Agents run the simulator tab's **rail capacity run** on the background worker ([
 - **Latin hypercube** (McKay, Beckman & Conover, 1979): a set number of variants spread evenly over ranges, drawn with a seed so the same sweep gives the same variants.
 
 Each variant is measured (verdict, trains needed, trains out at peak, unplaced trips, highest capacity consumption, lowest punctuality with and without delays, largest knock-on and residual delay), and the result keeps the **Pareto front** over the objectives the agent picks: the variants no other variant beats on every objective. A sweep runs at most 200 variants and keeps the period fixed. Sweeps are in the project's runs list for agents and the API; the simulator tab lists capacity runs only.
+
+## Rail lines and the project's drawn track
+
+A rail, metro or tram line has no street to follow. Its path comes from one of three places, and every answer that describes the line names which one in `source`:
+
+- `given-route`: the geometry the agent sent with the line.
+- `project-railway`: the track drawn in the railway tool of the project the scenario is linked to. This is used when the line has no geometry of its own and each of its stations lies within 500 m of a station of the drawing. The line then follows the drawn track from station to station, through switches, and its length, stop spacing and run times are measured along it.
+- `straight`: straight lines between the stations. This is the fallback when the scenario is not linked to a project, the project has no railway drawing, a station is not at a station of the drawing, or no drawn track joins two stations. The line's `issues` say which of these it was, so a length that is too short is not taken for the real one.
+
+A line is measured again when the drawing changes.
 
 ## Seeing what agents did
 

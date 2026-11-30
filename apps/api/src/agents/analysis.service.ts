@@ -306,7 +306,8 @@ export class AnalysisService {
           const s = byId.get(id)!;
           return { id: s.id, lon: s.lon, lat: s.lat };
         }),
-        route: dir?.coords ?? null,
+        // A line laid straight between its stations has no path of its own to measure along.
+        route: r?.source === "straight" ? null : (dir?.coords ?? null),
         guidance_m: [d.stop_spacing_m[0], d.stop_spacing_m[2]],
         settings: this.settings({}),
       });

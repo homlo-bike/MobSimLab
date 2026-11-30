@@ -15,6 +15,8 @@ import {
   stopsBbox,
 } from "./scenario";
 import type { DestinationPoint } from "./destinations";
+import { type ProjectTrack, routeAlongTrack } from "./project-track";
+import { linkedTrack } from "./values";
 import {
   newStreetLineEditor,
   newWalkAnalysis,
@@ -205,6 +207,8 @@ export function lineInput(doc: ScenarioDoc, l: Line): string {
         pts,
         route: STREET_MODES.includes(l.mode) ? null : (l.route ?? null),
         ...(STREET_MODES.includes(l.mode) ? {} : { run: kinematics(l.mode) }),
+        // The linked project's drawn track, which a rail line without a geometry of its own follows.
+        ...(STREET_MODES.includes(l.mode) || l.route || !linkedTrack() ? {} : { track: linkedTrack()!.key }),
       }),
     )
     .digest("base64url")
@@ -257,11 +261,15 @@ function pointStop(stopIds: string[], i: number): string {
   return i < m ? (stopIds[i] ?? "?") : (stopIds[2 * m - 2 - i] ?? "?");
 }
 
-/** Purpose: a rail or tram line along its given geometry, else straight between stations. */
+/**
+ * Purpose: a rail or tram line along its given geometry, else along the drawn track of the project the scenario
+ * is linked to (`track`), else straight between stations.
+ */
 export function railLine(
   l: Line,
   stops: { id: string; lon: number; lat: number }[],
   input: string,
+  track: ProjectTrack | null = linkedTrack(),
 ): RoutedLine {
   const issues: string[] = [];
   const pts: LonLat[] = stops.map((s) => [s.lon, s.lat]);
@@ -276,7 +284,19 @@ export function railLine(
     seg = ch.at.slice(1).map((c, i) => Math.max(0, c - ch.at[i]!));
     source = "given-route";
   } else {
-    issues.push("no track geometry given; distances are straight lines between stations");
+    // A scenario linked to a project: along that project's drawn track, where its stations are on it.
+    const along = track ? routeAlongTrack(track, stops) : null;
+    if (along && "coords" in along) {
+      coords = along.coords;
+      seg = along.legs_m;
+      source = "project-railway";
+    } else {
+      issues.push(
+        along
+          ? `${along.reason}; distances are straight lines between stations`
+          : "no track geometry given; distances are straight lines between stations",
+      );
+    }
   }
   const run = [0, ...seg.map((d) => Math.round(kinematicRunS(d, l.mode)))];
   const len = Math.round(seg.reduce((a, b) => a + b, 0));

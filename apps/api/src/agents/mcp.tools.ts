@@ -29,7 +29,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.5.0";
+export const TOOLS_VERSION = "0.6.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -101,7 +101,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       instructions:
         "MobSimLab is a public transport planning simulator. Work in agent scenarios: create_scenario, then " +
         "apply_changes to add stops and lines with headways. Street lines (bus, brt, trolleybus, intercity_bus) are " +
-        "routed on real streets; rail and tram lines use the route you give or straight lines. Measure with " +
+        "routed on real streets; rail and tram lines use the route you give, or the drawn track of the project the " +
+        "scenario is linked to when their stations are at its stations, or straight lines (the line's source and " +
+        "issues say which). Measure with " +
         "coverage_report (headline: 15-minute walk to the nearest stop on the street network), measure_stop_spacing, " +
         "find_coverage_gaps, suggest_stop_locations (exact optimiser), accessibility_to_destinations (the 15-minute " +
         "city: daily needs within 15 minutes on foot, by bicycle or by public transport), coverage_report with the " +
