@@ -52,6 +52,7 @@ import {
   addSwitch,
   autoLeads,
   deleteElement,
+  repairAnchors,
   resetSignals,
   emptyNetwork,
   kindOf,
@@ -168,6 +169,70 @@ describe("railway document edits", () => {
     expect(out.stations).toHaveLength(0);
     expect(out.tracks[0]!.end).toEqual({ type: "free", x: -65, y: 1.8, level: "underground" });
     expect(out.tracks[0]!.start).toEqual({ type: "free", x: -300, y: 0, level: "underground" });
+  });
+
+  it("never leaves a track pointing at a deleted station, also when the view cannot place its end", () => {
+    let d = emptyNetwork("metro", ORIGIN);
+    [d] = addStation(d, [40, 10], { level: "street", sides: 0, islands: 1, platformLength: 120 });
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "auto" as const,
+      use: "running" as const,
+    };
+    const t = newTrack(d, { type: "free", x: -300, y: 0 }, opts);
+    d = { ...d, tracks: [{ ...t, end: { type: "station", station: 1, end: 0, tracks: [0] } }] };
+    // The view knows no place for the end: it becomes a free end at the middle of the deleted station.
+    const out = deleteElement(d, 1, () => null);
+    expect(out.tracks[0]!.end).toEqual({ type: "free", x: 40, y: 10, level: "street" });
+  });
+
+  it("repairs a saved drawing whose tracks point at a station or switch that is gone", () => {
+    const base = emptyNetwork("metro", ORIGIN);
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "auto" as const,
+      use: "running" as const,
+    };
+    const ghost = { type: "station" as const, station: 77, end: 0, tracks: [0] };
+    const a = { ...newTrack(base, { type: "free", x: 0, y: 0 }, opts), id: 1 };
+    const withCorner = {
+      ...a,
+      end: ghost,
+      points: [
+        { x: 200, y: 0 },
+        { x: 400, y: 50 },
+      ],
+    };
+    const bare = { ...a, id: 2, start: ghost, end: { type: "free" as const, x: 900, y: 0 } };
+    const fromSwitch = {
+      ...a,
+      id: 3,
+      start: { type: "switch" as const, switch: 5, leg: 2 },
+      points: [{ x: 10, y: 80 }],
+    };
+    const sound = { ...a, id: 4, end: { type: "free" as const, x: 0, y: 500 } };
+    const doc: Network = {
+      ...base,
+      tracks: [withCorner, bare, fromSwitch, sound],
+      // A switch on the track that has to go, and one on a track that never existed.
+      switches: [
+        { id: 5, kind: "turnout", track: 2, s: 50, element: "x", side: 1 },
+        { id: 6, kind: "turnout", track: 99, s: 50, element: "x", side: 1 },
+      ] as Network["switches"],
+    };
+    const out = repairAnchors(doc);
+    // The track with corner points ends at its last one; the one without any is removed with its switch,
+    // and the track that left from that switch starts at its first corner point.
+    expect(out.tracks.map((t) => t.id)).toEqual([1, 3, 4]);
+    expect(out.tracks[1]!.start).toEqual({ type: "free", x: 10, y: 80, level: "street" });
+    expect(out.tracks[1]!.points).toEqual([]);
+    expect(out.tracks[0]!.end).toEqual({ type: "free", x: 400, y: 50, level: "street" });
+    expect(out.tracks[0]!.points).toEqual([{ x: 200, y: 0 }]);
+    expect(out.switches).toEqual([]);
+    // A sound drawing is handed back as it is.
+    expect(repairAnchors(out)).toBe(out);
   });
 
   it("deletes the switches on a deleted track", () => {
@@ -681,6 +746,35 @@ describe("Railway editor", () => {
     expect(mode.value).toBe("tram");
   });
 
+  it("says on the map when the railway reaches outside the project area, with the way to the area", async () => {
+    const { map } = fakeMap();
+    const initial = sample("tram");
+    const [lon, lat] = initial.origin;
+    const box = (d: number): [number, number][] => [
+      [lon - d, lat - d],
+      [lon + d, lat - d],
+      [lon + d, lat + d],
+      [lon - d, lat + d],
+      [lon - d, lat - d],
+    ];
+    const onOpenArea = vi.fn();
+    const props = {
+      map,
+      fetchTile: () => Promise.reject(new Error("offline")),
+      loadEngine: loadRailEngine,
+      initial,
+      onOpenArea,
+    };
+    // An area of about a metre round the origin: the sample's tracks leave it.
+    const { rerender } = render(<RailwayEditor {...props} area={[{ ring: box(0.00001) }]} />);
+    expect(await screen.findByText(/The railway reaches outside the project area/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Project area" }));
+    expect(onOpenArea).toHaveBeenCalled();
+    // A degree each way holds it all.
+    rerender(<RailwayEditor {...props} area={[{ ring: box(1) }]} />);
+    expect(screen.queryByText(/The railway reaches outside the project area/)).toBeNull();
+  });
+
   it("checks the drawing against the project's design rules for its mode", async () => {
     const { map } = fakeMap();
     const props = {
@@ -775,6 +869,51 @@ describe("Railway editor", () => {
     act(() => handlers.get("mouseup")!({}));
     await waitFor(() => expect(onDocChange.mock.calls.length).toBe(calls + 1));
     expect(x()).toBeGreaterThan(15);
+  });
+
+  it("starts a track at a station's end from a click the map has not drawn a point for", async () => {
+    const [saved] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    const id = saved.stations[0]!.id;
+    const e = await loadRailEngine();
+    const end = e
+      .build(saved, null)
+      .connections.find((c) => c.anchor.type === "station" && c.anchor.station === id && c.tracks === 1)!;
+    e.dispose();
+    const onDocChange = vi.fn();
+    // The map reports no drawn feature anywhere, as right after the tool was chosen.
+    const { map, handlers } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const px = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } }).project(
+      end.lonlat,
+    );
+    const before = saved.tracks.length;
+    act(() => handlers.get("click")!({ lngLat: { lng: end.lonlat[0], lat: end.lonlat[1] }, point: px }));
+    act(() =>
+      handlers.get("click")!({
+        lngLat: { lng: ORIGIN[0] + 0.01, lat: ORIGIN[1] + 0.004 },
+        point: { x: 5000, y: 5000 },
+      }),
+    );
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() => expect((onDocChange.mock.lastCall![0] as Network).tracks.length).toBe(before + 1));
+    const track = (onDocChange.mock.lastCall![0] as Network).tracks.at(-1)!;
+    expect(track.start).toMatchObject({ type: "station", station: id });
   });
 
   it("saves a new drawing only once something is drawn", async () => {
@@ -874,6 +1013,44 @@ describe("Railway editor", () => {
       ["street", "elevated", "elevated"].slice(0, track.points.length),
     );
     expect(track.points.some((p) => p.level === "elevated")).toBe(true);
+  });
+
+  it("keeps every click of a track when they come faster than the page renders", async () => {
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Track/ })).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const at = (dx: number) => ({
+      lngLat: { lng: ORIGIN[0] + dx, lat: ORIGIN[1] },
+      point: { x: dx * 1e5, y: 0 },
+    });
+    // Four clicks and Enter with no render in between, as on a network the page is busy drawing.
+    act(() => {
+      for (const dx of [0, 0.003, 0.006, 0.009]) handlers.get("click")!(at(dx));
+    });
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() =>
+      expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ tracks: [expect.anything()] })),
+    );
+    const first = (onDocChange.mock.lastCall![0] as Network).tracks[0]!;
+    // The track starts at the first click, not at a later one, and holds the points between.
+    expect(first.start).toMatchObject({ type: "free" });
+    expect(Math.abs((first.start as { x: number }).x)).toBeLessThan(1);
+    expect(first.points.length + 1).toBe(3);
+    // A second track right after it: the first is still there.
+    act(() => {
+      for (const dx of [0.02, 0.023, 0.026]) handlers.get("click")!(at(dx));
+    });
+    fireEvent.keyDown(window, { key: "Enter" });
+    await waitFor(() => expect((onDocChange.mock.lastCall![0] as Network).tracks.length).toBe(2));
   });
 
   it("places a station where the planner clicks", async () => {

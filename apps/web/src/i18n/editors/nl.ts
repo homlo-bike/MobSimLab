@@ -52,6 +52,13 @@ export const editorsNl = {
   "rail.import.unreadable": "Het bestand kon niet als GeoJSON, KML of KMZ worden gelezen.",
   "rail.import.noLines": "Het bestand bevat geen lijnen.",
   "rail.import.tooLarge": "Het bestand is te groot: hoogstens 50 MB, 2.000 lijnen en 20.000 hoekpunten.",
+  "rail.accept.title": "Bevindingen die u kunt accepteren",
+  "rail.accept.button": "Accepteren met een reden",
+  "rail.accept.reason": "Reden",
+  "rail.accept.accepted": "Geaccepteerd: {reason}",
+  "rail.accept.withdraw": "Intrekken",
+  "rail.accept.hint":
+    "Een geaccepteerde bevinding blijft als informatie in de lijst staan en blokkeert het publiceren niet meer. Treinen nemen een geaccepteerde boog met de snelheid die de straal toelaat.",
   "rail.tracks": "Sporen",
   "rail.single": "Enkel",
   "rail.double": "Dubbel",

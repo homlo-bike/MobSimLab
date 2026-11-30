@@ -14,6 +14,8 @@ import { engineErrorText } from "../../i18n/engine";
 const POLL_MS = 2_000;
 
 type Method = "overpass" | "geofabrik" | "upload";
+/** The part of the panel an action belongs to; a refused action is explained there. */
+type Section = "osm" | "dem";
 
 type ImportStep = NonNullable<ImportRun["progress"]["step"]>;
 const ALL_STEPS: ImportStep[] = ["download", "merge", "extract", "database"];
@@ -101,6 +103,9 @@ export function MapDataPanel({
   const { t, language: locale } = useI18n();
   const [status, setStatus] = useState<GeodataStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // What the last action answered when it failed, and the section it belongs to. It stays until the next
+  // action: the status is read again every few seconds while an import runs, and must not wipe it.
+  const [failed, setFailed] = useState<{ at: Section; text: string } | null>(null);
   // Imports the planner asked to cancel, shown as stopping until the server reports them finished.
   const [stopping, setStopping] = useState<ReadonlySet<string>>(new Set());
   const [method, setMethod] = useState<Method | null>(null);
@@ -156,6 +161,15 @@ export function MapDataPanel({
   const ownValid = accuracyValue === null || (Number.isFinite(accuracyValue) && accuracyValue >= 0);
 
   const tooLarge = !!status?.area && status.area.areaKm2 > status.limits.overpassMaxKm2;
+  // Larger than any import accepts: said before the planner presses, with what to do about it.
+  const overLimit = (max: number | undefined) =>
+    !!status?.area &&
+    max !== undefined &&
+    status.area.areaKm2 > max && (
+      <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        {t("pop.area.tooLarge", { max: num(max) })}
+      </p>
+    );
   const suggested: Method = status?.suggestedMethod ?? "overpass";
   // Until the planner picks one: the suggested method, but not Geofabrik once it cannot be reached.
   const chosen: Method =
@@ -173,18 +187,25 @@ export function MapDataPanel({
     );
   }, [api, chosen, regions, status?.area]);
 
-  const run = async (fn: () => Promise<unknown>) => {
+  const run = async (at: Section, fn: () => Promise<unknown>) => {
     setSending(true);
-    setError(null);
+    setFailed(null);
     try {
       await fn();
       await load();
     } catch (e) {
-      setError(engineErrorText(e));
+      setFailed({ at, text: engineErrorText(e) });
     } finally {
       setSending(false);
     }
   };
+
+  const failure = (at: Section) =>
+    failed?.at === at && (
+      <p role="alert" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
+        {failed.text}
+      </p>
+    );
 
   const date = (iso: string | null | undefined) =>
     iso ? new Date(iso).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" }) : "";
@@ -222,7 +243,7 @@ export function MapDataPanel({
               ? () => {
                   const id = r!.id;
                   setStopping((x) => new Set(x).add(id));
-                  void run(async () => {
+                  void run(r!.kind === "osm" ? "osm" : "dem", async () => {
                     try {
                       await api.cancel(id);
                     } catch (e) {
@@ -367,7 +388,7 @@ export function MapDataPanel({
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       e.target.value = "";
-                      if (f) void run(() => api.uploadPbf(f, planned));
+                      if (f) void run("osm", () => api.uploadPbf(f, planned));
                     }}
                   />
                   <button
@@ -389,7 +410,7 @@ export function MapDataPanel({
                     (chosen === "geofabrik" && !regions?.length)
                   }
                   onClick={() =>
-                    run(() =>
+                    run("osm", () =>
                       api.startOsm(
                         chosen === "geofabrik"
                           ? { method: "geofabrik", planned }
@@ -403,6 +424,8 @@ export function MapDataPanel({
               )}
             </div>
           )}
+          {status.canImport && overLimit(status.limits.osmMaxAreaKm2)}
+          {failure("osm")}
           <p className="mt-2 text-xs text-slate-500">{t("data.licence")}</p>
         </section>
       )}
@@ -443,7 +466,7 @@ export function MapDataPanel({
               type="button"
               className="btn mt-3 w-full"
               disabled={sending}
-              onClick={() => run(() => api.startDem())}
+              onClick={() => run("dem", () => api.startDem())}
             >
               {dem?.current ? t("data.refresh") : t("data.import")}
             </button>
@@ -483,7 +506,7 @@ export function MapDataPanel({
                   type="button"
                   className="btn-ghost btn mt-1 min-h-9"
                   disabled={sending || importBusy(demUpload?.latest)}
-                  onClick={() => run(() => api.remove(ownGrid.id))}
+                  onClick={() => run("dem", () => api.remove(ownGrid.id))}
                 >
                   {t("data.remove")}
                 </button>
@@ -524,7 +547,7 @@ export function MapDataPanel({
                   const f = e.target.files?.[0];
                   e.target.value = "";
                   if (f)
-                    void run(() =>
+                    void run("dem", () =>
                       api.uploadDem(f, {
                         crs: own.crs,
                         source: own.source,
@@ -546,6 +569,8 @@ export function MapDataPanel({
               </button>
             </div>
           )}
+          {status.canImport && overLimit(status.limits.demMaxAreaKm2)}
+          {failure("dem")}
         </section>
       )}
     </div>

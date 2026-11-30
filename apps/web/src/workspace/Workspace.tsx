@@ -1241,6 +1241,8 @@ export function Workspace({
               designTexts={designTexts}
               switchChoice={switchChoice}
               existingRailways={existingRailways}
+              area={areaView?.polygons}
+              onOpenArea={() => onTab("preferences")}
               railway={railway}
               lineKey={lineKey}
               toolKeys={toolKeys}

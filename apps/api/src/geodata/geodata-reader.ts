@@ -3,7 +3,8 @@ import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
 import { ProjectDataCache } from "../projects/data-cache";
 import { type DemTile, covers, decodeValues, sample } from "./dem-tiles";
-import { GeodataService, type ImportRun } from "./geodata.service";
+import { boxMeetsPolygons } from "../projects/area-polygons";
+import { GeodataService, importPolygons, type ImportRun } from "./geodata.service";
 import type { Box } from "./osm-tools";
 
 /**
@@ -113,7 +114,7 @@ export const TILE_FILTERS = {
     "w/highway=footway,path,pedestrian,steps,living_street,residential,service,unclassified,tertiary,tertiary_link,secondary,secondary_link,primary,primary_link,trunk,trunk_link,track,road,cycleway,bridleway,corridor,platform",
   ],
   rail: [
-    "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,preserved",
+    "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
   ],
 } as const;
 
@@ -190,12 +191,16 @@ export class GeodataReader {
 
   /**
    * Purpose: OSM XML of one kind of way inside a box, cut from the project's extract, or null when the project's
-   * import does not hold the box.
+   * import does not hold the box. For railways that is also a box inside the import's bounds but wholly outside
+   * its polygons: the caller then reads the railways there live, so an existing line can be followed past the
+   * edge of the project area (between two city polygons, or across a border). Streets stay as imported.
    */
   async tileXml(projectId: string, kind: keyof typeof TILE_FILTERS, wanted: Box): Promise<string | null> {
     const hit = await this.osmFor(projectId, wanted);
     if (!hit) return null;
     const { run, box } = hit;
+    const polygons = importPolygons(run);
+    if (kind === "rail" && polygons.length && !boxMeetsPolygons(wanted, polygons)) return null;
     // Cutting a tile runs osmium twice over the whole extract (seconds on a city): a tile cut once is kept with
     // the project, by its import, so opening a tool again reads it instead of cutting it again (bug 14).
     const key = `import:${run.id}:${kind}:${box.join(",")}`;

@@ -49,6 +49,13 @@ export const editorsId = {
   "rail.import.unreadable": "Berkas tidak dapat dibaca sebagai GeoJSON, KML, atau KMZ.",
   "rail.import.noLines": "Berkas tidak berisi garis.",
   "rail.import.tooLarge": "Berkas terlalu besar: paling banyak 50 MB, 2.000 garis, dan 20.000 titik sudut.",
+  "rail.accept.title": "Temuan yang dapat Anda terima",
+  "rail.accept.button": "Terima dengan alasan",
+  "rail.accept.reason": "Alasan",
+  "rail.accept.accepted": "Diterima: {reason}",
+  "rail.accept.withdraw": "Tarik kembali",
+  "rail.accept.hint":
+    "Temuan yang diterima tetap ada di daftar sebagai informasi dan tidak lagi menghalangi penerbitan. Kereta melewati lengkung yang diterima dengan kecepatan yang diizinkan jari-jarinya.",
   "rail.tracks": "Jumlah rel",
   "rail.single": "Tunggal",
   "rail.double": "Ganda",

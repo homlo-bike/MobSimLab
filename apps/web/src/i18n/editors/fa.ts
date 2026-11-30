@@ -51,6 +51,13 @@ export const editorsFa = {
   "rail.import.unreadable": "فایل به‌صورت GeoJSON، KML یا KMZ خوانده نشد.",
   "rail.import.noLines": "فایل هیچ خطی ندارد.",
   "rail.import.tooLarge": "فایل بیش از حد بزرگ است: حداکثر ۵۰ مگابایت، ۲۰۰۰ خط و ۲۰۰۰۰ نقطهٔ گوشه.",
+  "rail.accept.title": "یافته‌هایی که می‌توانید بپذیرید",
+  "rail.accept.button": "پذیرش با ذکر دلیل",
+  "rail.accept.reason": "دلیل",
+  "rail.accept.accepted": "پذیرفته شد: {reason}",
+  "rail.accept.withdraw": "پس گرفتن",
+  "rail.accept.hint":
+    "یافتهٔ پذیرفته‌شده به‌عنوان اطلاع در فهرست می‌ماند و دیگر مانع انتشار نمی‌شود. قطارها قوس پذیرفته‌شده را با سرعتی که شعاع آن اجازه می‌دهد طی می‌کنند.",
   "rail.tracks": "تعداد خطوط",
   "rail.single": "یک‌خطه",
   "rail.double": "دوخطه",

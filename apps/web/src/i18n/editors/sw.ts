@@ -50,6 +50,13 @@ export const editorsSw = {
   "rail.import.unreadable": "Faili halikuweza kusomwa kama GeoJSON, KML au KMZ.",
   "rail.import.noLines": "Faili halina mistari.",
   "rail.import.tooLarge": "Faili ni kubwa mno: isizidi MB 50, mistari 2,000 na nukta za kona 20,000.",
+  "rail.accept.title": "Matokeo unayoweza kuyakubali",
+  "rail.accept.button": "Kubali kwa sababu",
+  "rail.accept.reason": "Sababu",
+  "rail.accept.accepted": "Imekubaliwa: {reason}",
+  "rail.accept.withdraw": "Ondoa kukubali",
+  "rail.accept.hint":
+    "Tokeo lililokubaliwa hubaki kwenye orodha kama taarifa na halizuii tena uchapishaji. Treni hupita mkunjo uliokubaliwa kwa kasi ambayo nusu kipenyo chake kinaruhusu.",
   "rail.tracks": "Reli",
   "rail.single": "Moja",
   "rail.double": "Mbili",

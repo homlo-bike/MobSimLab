@@ -49,6 +49,13 @@ export const editorsKo = {
   "rail.import.unreadable": "파일을 GeoJSON, KML 또는 KMZ로 읽을 수 없습니다.",
   "rail.import.noLines": "파일에 선이 없습니다.",
   "rail.import.tooLarge": "파일이 너무 큽니다. 최대 50 MB, 선 2,000개, 꺾임점 20,000개까지입니다.",
+  "rail.accept.title": "수용할 수 있는 지적 사항",
+  "rail.accept.button": "사유와 함께 수용",
+  "rail.accept.reason": "사유",
+  "rail.accept.accepted": "수용됨: {reason}",
+  "rail.accept.withdraw": "철회",
+  "rail.accept.hint":
+    "수용한 지적 사항은 정보로 목록에 남으며 더 이상 게시를 막지 않습니다. 열차는 수용한 곡선을 그 반경이 허용하는 속도로 통과합니다.",
   "rail.tracks": "선로 수",
   "rail.single": "단선",
   "rail.double": "복선",

@@ -1,3 +1,4 @@
+import { AcceptFindings } from "./AcceptFindings";
 import { useI18n, withNodes } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { update } from "./doc";
@@ -254,6 +255,12 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
           ))}
         </ul>
       )}
+      <AcceptFindings
+        key={`accept-${t.id}`}
+        doc={doc}
+        issues={view.issues.filter((i) => i.ref_id === t.id)}
+        setDoc={a.setDoc}
+      />
       <p className="text-xs text-slate-500">{tr("rail.trackHint")}</p>
       <Notes key={t.id} value={t.note} onChange={(note) => set((x) => ({ ...x, note }))} />
       <Remove what={tr("rail.deleteTrack")} onClick={() => a.remove(t.id)} />

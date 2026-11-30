@@ -50,6 +50,13 @@ export const editorsMr = {
   "rail.import.unreadable": "फाइल GeoJSON, KML किंवा KMZ म्हणून वाचता आली नाही.",
   "rail.import.noLines": "फाइलमध्ये एकही रेषा नाही.",
   "rail.import.tooLarge": "फाइल खूप मोठी आहे: जास्तीत जास्त 50 MB, 2000 रेषा आणि 20000 कोपऱ्याचे बिंदू.",
+  "rail.accept.title": "तुम्ही स्वीकारू शकता असे निष्कर्ष",
+  "rail.accept.button": "कारणासह स्वीकारा",
+  "rail.accept.reason": "कारण",
+  "rail.accept.accepted": "स्वीकारले: {reason}",
+  "rail.accept.withdraw": "मागे घ्या",
+  "rail.accept.hint":
+    "स्वीकारलेला निष्कर्ष यादीत माहिती म्हणून राहतो आणि प्रकाशन यापुढे अडवत नाही. गाड्या स्वीकारलेले वळण त्याच्या त्रिज्येने परवानगी दिलेल्या वेगाने पार करतात.",
   "rail.tracks": "रूळ",
   "rail.single": "एकेरी",
   "rail.double": "दुहेरी",

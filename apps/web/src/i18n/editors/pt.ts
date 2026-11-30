@@ -51,6 +51,13 @@ export const editorsPt = {
   "rail.import.unreadable": "Não foi possível ler o ficheiro como GeoJSON, KML ou KMZ.",
   "rail.import.noLines": "O ficheiro não contém linhas.",
   "rail.import.tooLarge": "O ficheiro é demasiado grande: no máximo 50 MB, 2000 linhas e 20 000 vértices.",
+  "rail.accept.title": "Constatações que pode aceitar",
+  "rail.accept.button": "Aceitar com um motivo",
+  "rail.accept.reason": "Motivo",
+  "rail.accept.accepted": "Aceite: {reason}",
+  "rail.accept.withdraw": "Retirar",
+  "rail.accept.hint":
+    "Uma constatação aceite permanece na lista como informação e deixa de bloquear a publicação. Os comboios percorrem uma curva aceite à velocidade que o seu raio permite.",
   "rail.tracks": "Vias",
   "rail.single": "Singela",
   "rail.double": "Dupla",

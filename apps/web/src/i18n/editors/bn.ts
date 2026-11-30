@@ -51,6 +51,13 @@ export const editorsBn = {
   "rail.import.unreadable": "ফাইলটি GeoJSON, KML বা KMZ হিসেবে পড়া যায়নি।",
   "rail.import.noLines": "ফাইলে কোনো রেখা নেই।",
   "rail.import.tooLarge": "ফাইলটি খুব বড়: সর্বোচ্চ 50 MB, 2000 রেখা ও 20000 কোণার বিন্দু।",
+  "rail.accept.title": "যে পর্যবেক্ষণগুলো আপনি গ্রহণ করতে পারেন",
+  "rail.accept.button": "কারণসহ গ্রহণ করুন",
+  "rail.accept.reason": "কারণ",
+  "rail.accept.accepted": "গৃহীত: {reason}",
+  "rail.accept.withdraw": "প্রত্যাহার করুন",
+  "rail.accept.hint":
+    "গৃহীত পর্যবেক্ষণ তালিকায় তথ্য হিসেবে থাকে এবং আর প্রকাশে বাধা দেয় না। ট্রেন গৃহীত বাঁকটি তার ব্যাসার্ধ যে গতি অনুমোদন করে সেই গতিতে পার হয়।",
   "rail.tracks": "রেললাইন",
   "rail.single": "একক",
   "rail.double": "দ্বৈত",

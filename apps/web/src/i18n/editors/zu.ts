@@ -53,6 +53,13 @@ export const editorsZu = {
   "rail.import.noLines": "Ifayela alinayo imigqa.",
   "rail.import.tooLarge":
     "Ifayela likhulu kakhulu: okungenani kube ngu-50 MB, imigqa engu-2,000 namaphoyinti ekhona angu-20,000.",
+  "rail.accept.title": "Okutholakele ongakwamukela",
+  "rail.accept.button": "Yamukela ngesizathu",
+  "rail.accept.reason": "Isizathu",
+  "rail.accept.accepted": "Kwamukelwe: {reason}",
+  "rail.accept.withdraw": "Hoxisa",
+  "rail.accept.hint":
+    "Okutholakele okwamukelwe kuhlala ohlwini njengolwazi futhi akusavimbi ukushicilela. Izitimela zidlula ijika elamukelwe ngesivinini esivunyelwa irediyasi yalo.",
   "rail.tracks": "Ojantshi",
   "rail.single": "Owodwa",
   "rail.double": "Ababili",

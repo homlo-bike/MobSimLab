@@ -18,7 +18,7 @@ Pick where the data comes from:
 - **Geofabrik**: for larger areas. The view names the Geofabrik regions used: for each polygon the smallest region that holds it, so polygons in two countries download both countries. Each file is cut to the polygons and the parts are joined. A file is downloaded once and kept for a week for other projects.
 - **An .osm.pbf file**: your own extract, for example for an offline install.
 
-Tick **Keep planned roads** to also import roads that are proposed or under construction. Press **Import**. The view shows each step and you can **Cancel**. The earlier import stays in use until the new one has finished, also when the new one fails.
+Tick **Keep planned roads** to also import roads that are proposed or under construction. Press **Import**. The view shows each step and you can **Cancel**. The earlier import stays in use until the new one has finished, also when the new one fails. When the server refuses an import, the reason stays under the buttons until you try again. An area larger than an import accepts (20,000 km² unless the administrator changed `MOBSIMLAB_OSM_MAX_AREA_KM2`, and `MOBSIMLAB_DEM_MAX_AREA_KM2` for elevation) is said before you press: draw less, or ask the administrator to raise the limit.
 
 When it is done, the view shows the date of the import, the date of the OpenStreetMap data, and how many roads, railways, buildings and stops it holds. The data is © OpenStreetMap contributors under the ODbL 1.0.
 

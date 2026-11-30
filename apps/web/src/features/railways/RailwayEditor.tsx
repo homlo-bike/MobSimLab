@@ -1,6 +1,7 @@
+import { outsideDrawings } from "../area/outside";
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -10,6 +11,7 @@ import type { StreetSetup } from "../street-setup/types";
 import {
   autoLeads,
   deleteElement,
+  repairAnchors,
   emptyNetwork,
   isEmptyDrawing,
   newTrack,
@@ -35,7 +37,6 @@ import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./e
 import { describeClash, renamePlace, STATION_GROUPING_M } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import {
-  CONNECTION_LAYER,
   drawRail,
   drawStorageLabels,
   drawTrackEnds,
@@ -150,6 +151,10 @@ interface Props {
   switchChoice?: SwitchChoice | null;
   /** Stations closer than this share a name, m (`analysis.station_grouping_m`); the library's when absent. */
   stationGroupingM?: number;
+  /** The polygons of the project area: a station or track placed outside them is said on the map. */
+  area?: readonly { ring: readonly LonLat[] }[];
+  /** Opens the project area's settings, from the notice about a drawing outside it. */
+  onOpenArea?: () => void;
   /** The drawing saved with the project, or null to start a new one at the map centre. */
   initial?: Network | null;
   /** Browser storage key under which the settings for new tracks, stations and switches are remembered. */
@@ -193,6 +198,8 @@ export function RailwayEditor({
   calendar = NO_CALENDAR,
   switchChoice = null,
   stationGroupingM = STATION_GROUPING_M,
+  area,
+  onOpenArea,
   initial = null,
   optsKey,
   onDocChange,
@@ -204,13 +211,28 @@ export function RailwayEditor({
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
-  const [doc, setDoc] = useState<Network | null>(initial);
+  // A drawing saved with tracks that point at a deleted station is repaired as it opens.
+  const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
   const planned = usePlannedModes();
   const plannedRail = offeredModes(RAIL_MODES, (m) => m.id, planned);
   const newMode: RailMode =
     planned.length && plannedRail.length < RAIL_MODES.length ? plannedRail[0]!.id : "metro";
-  const [draft, setDraft] = useState<Track | null>(null);
+  const [draft, setDraftState] = useState<Track | null>(null);
+  const latestRef = useRef<EditorState | null>(null);
+  // Clicks can come faster than the page renders, above all on a large network: each change is written to
+  // `latest` at once, so the next click builds on it instead of on the drawing as it was last rendered (which
+  // lost the first point of a track, or the track before).
+  const setDoc = useCallback<Dispatch<SetStateAction<Network | null>>>((next) => {
+    const value = typeof next === "function" ? next(latestRef.current?.doc ?? null) : next;
+    if (latestRef.current) latestRef.current.doc = value;
+    setDocState(value);
+  }, []);
+  const setDraft = useCallback<Dispatch<SetStateAction<Track | null>>>((next) => {
+    const value = typeof next === "function" ? next(latestRef.current?.draft ?? null) : next;
+    if (latestRef.current) latestRef.current.draft = value;
+    setDraftState(value);
+  }, []);
   const [cursor, setCursor] = useState<Cursor | null>(null);
   const [tool, setTool] = useState<RailTool>("station");
   const [sel, setSel] = useState<Selection | null>(null);
@@ -262,7 +284,7 @@ export function RailwayEditor({
     if (!map || doc) return;
     const c = map.getCenter();
     setDoc(emptyNetwork(newMode, [c.lng, c.lat]));
-  }, [map, doc, newMode]);
+  }, [map, doc, newMode, setDoc]);
   // Positions are local metres around the drawing's origin, which is only exact near it: an origin left where the
   // map first opened (say over Europe) rotates and stretches a station drawn 2,500 km away. While nothing is drawn,
   // the origin follows the map.
@@ -283,7 +305,7 @@ export function RailwayEditor({
     return () => {
       map.off("moveend", follow);
     };
-  }, [map]);
+  }, [map, setDoc]);
   // Save every change; an empty drawing only once something was drawn or saved before.
   const docChanged = useRef(onDocChange);
   docChanged.current = onDocChange;
@@ -319,6 +341,11 @@ export function RailwayEditor({
 
   // Read through a ref so the callbacks built on it keep their identity while the drawing changes:
   // the edit handles are rebuilt when they change, which would end a drag after its first step.
+  // Imports and analyses cover the project area only, so drawing past its edge is said as it happens.
+  const outsideArea = useMemo(
+    () => !!doc && !!area?.length && outsideDrawings({ railway: doc }, area).length > 0,
+    [doc, area],
+  );
   const docRef = useRef(doc);
   docRef.current = doc;
   const local = useCallback((ll: LonLat): [number, number] => {
@@ -504,17 +531,18 @@ export function RailwayEditor({
       wantTracks: number | null,
       from: [number, number] | null = null,
     ): ConnectionView | null => {
-      if (!map || !map.getLayer(CONNECTION_LAYER)) return null;
-      const box: [[number, number], [number, number]] = [
-        [pt.x - 9, pt.y - 9],
-        [pt.x + 9, pt.y + 9],
-      ];
-      const hits = map.queryRenderedFeatures(box, { layers: [CONNECTION_LAYER] });
+      if (!map) return null;
+      // Found by where the points are, not by what the map has drawn: a click right after a station was
+      // placed or the tool was chosen comes before the map has drawn its points, and landed on the bare map.
+      // The reach is the drawn point (radius 5 px, 7 for a double track, 2 of outline) plus 9 px.
       const conns = lastView.current?.connections ?? [];
-      const found = hits
-        .map((h) => conns[Number(h.properties?.index)])
-        .filter((c): c is ConnectionView => !!c && (wantTracks === null || c.tracks === wantTracks));
-      const unique = [...new Set(found)];
+      const found = conns.filter((c) => {
+        if (wantTracks !== null && c.tracks !== wantTracks) return false;
+        const p = map.project(c.lonlat);
+        const reach = 9 + (c.tracks === 2 ? 7 : 5) + 2;
+        return Math.abs(p.x - pt.x) <= reach && Math.abs(p.y - pt.y) <= reach;
+      });
+      const unique = found;
       return pickConnection(
         unique.map((c) => {
           const p = map.project(c.lonlat);
@@ -592,14 +620,18 @@ export function RailwayEditor({
     picking,
     stationGroupingM,
   };
+  latestRef.current = latest.current;
   const dragging = useRef<Dragging>(null);
 
-  const startDraft = useCallback((start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
-    const o = latest.current.trackOpts;
-    setDraft(newTrack(d, start, { ...o, level, tracks }));
-    setCursor(null);
-    setSel(null);
-  }, []);
+  const startDraft = useCallback(
+    (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
+      const o = latest.current.trackOpts;
+      setDraft(newTrack(d, start, { ...o, level, tracks }));
+      setCursor(null);
+      setSel(null);
+    },
+    [setDraft],
+  );
 
   const finishDraft = useCallback(
     (end: Anchor | null) => {
@@ -628,7 +660,7 @@ export function RailwayEditor({
       // Stay in the track tool, ready for the next track.
       setSel(null);
     },
-    [connLocal, minLead],
+    [connLocal, minLead, setDoc, setDraft],
   );
 
   useMapEditing({
@@ -1006,6 +1038,21 @@ export function RailwayEditor({
         {note && (
           <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
             {note}
+          </p>
+        )}
+        {outsideArea && (
+          <p
+            className="pointer-events-auto rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow"
+            role="status"
+          >
+            {t("aw.outside.railway")}{" "}
+            {onOpenArea ? (
+              <button type="button" className="min-h-10 font-medium underline" onClick={onOpenArea}>
+                {t("map.group.projectArea")}
+              </button>
+            ) : (
+              t("aw.outside.fix")
+            )}
           </p>
         )}
         <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">

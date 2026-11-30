@@ -52,6 +52,13 @@ export const editorsHa = {
   "rail.import.noLines": "Fayil ɗin ba shi da layi.",
   "rail.import.tooLarge":
     "Fayil ɗin ya yi girma sosai: a mafi yawa MB 50, layi 2,000 da wuraren kusurwa 20,000.",
+  "rail.accept.title": "Abubuwan da aka gano da za ku iya karɓa",
+  "rail.accept.button": "Karɓa tare da dalili",
+  "rail.accept.reason": "Dalili",
+  "rail.accept.accepted": "An karɓa: {reason}",
+  "rail.accept.withdraw": "Janye",
+  "rail.accept.hint":
+    "Abin da aka karɓa yana zama a jerin a matsayin bayani kuma ba ya hana wallafawa. Jiragen ƙasa suna bi ta lanƙwasar da aka karɓa da saurin da radiyonta ya yarda.",
   "rail.tracks": "Dogo",
   "rail.single": "Ɗaya",
   "rail.double": "Biyu",

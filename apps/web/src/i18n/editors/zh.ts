@@ -48,6 +48,13 @@ export const editorsZh = {
   "rail.import.unreadable": "无法将文件读取为 GeoJSON、KML 或 KMZ。",
   "rail.import.noLines": "文件中没有线。",
   "rail.import.tooLarge": "文件过大：最多 50 MB、2000 条线和 20000 个折点。",
+  "rail.accept.title": "可以接受的检查结果",
+  "rail.accept.button": "说明理由并接受",
+  "rail.accept.reason": "理由",
+  "rail.accept.accepted": "已接受：{reason}",
+  "rail.accept.withdraw": "撤回",
+  "rail.accept.hint":
+    "已接受的检查结果作为信息保留在列表中，不再阻止发布。列车以曲线半径允许的速度通过已接受的曲线。",
   "rail.tracks": "线数",
   "rail.single": "单线",
   "rail.double": "双线",
