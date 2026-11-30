@@ -1,3 +1,4 @@
+import { ColourVisionPicker } from "./colourVision";
 import { type Map as MapLibreMap, Marker } from "maplibre-gl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/i18n";
@@ -374,6 +375,7 @@ function LayerPanel({
           </label>
         ))}
       </fieldset>
+      <ColourVisionPicker className="border-t border-slate-100 px-3 pt-2 pb-3" />
       {pins && pins.available.length > 0 && (
         <fieldset className="border-t border-slate-100 px-3 pt-2 pb-3">
           <legend className="caps float-left w-full pb-1">{t("map.alwaysShow")}</legend>

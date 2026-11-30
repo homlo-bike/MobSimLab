@@ -1,3 +1,4 @@
+import { ColourVisionPicker, colourVisionStyle, useColourVision } from "../../map/colourVision";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import type { PluginLineInput } from "../journey-planner/network";
@@ -88,6 +89,7 @@ export function Schematic({
 }) {
   const { t, tn } = useI18n();
   const modeLabel = useModeLabel();
+  const cvd = useColourVision();
   const d = doc ?? EMPTY_SCHEMATIC;
   // The plugin lines arrive as a new list on every render of the workspace: compare their content.
   const pluginJson = JSON.stringify(pluginLines);
@@ -298,7 +300,7 @@ export function Schematic({
             </span>
           )}
         </div>
-        <div className="px-3 pb-6 md:px-6">
+        <div className="px-3 pb-6 md:px-6" style={colourVisionStyle(cvd)}>
           {view === "network" && !answers ? (
             <p className="text-sm text-slate-600">{t("common.loading")}</p>
           ) : view === "network" ? (
@@ -401,6 +403,7 @@ export function Schematic({
             </div>
           </fieldset>
         )}
+        <ColourVisionPicker />
         <fieldset className="flex flex-col gap-1">
           <legend className="caps mb-2">{t("schematic.drawing")}</legend>
           {(
