@@ -483,6 +483,8 @@ export const am: Messages = {
   "map.group.noise": "የጫጫታ ካርታ",
   "map.group.journey": "የጉዞ ዕቅድ አውጪ",
   "map.group.agents": "የAI ወኪል ሁኔታ",
+  "map.group.errors": "ስህተቶች",
+  "map.group.warnings": "ማስጠንቀቂያዎች",
   "map.group.projectArea": "የፕሮጀክት ክልል",
   "help.menu": "እገዛ",
   "help.tour": "ጉብኝቱን ጀምር",

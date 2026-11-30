@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fileName, pngScale, printPaper } from "../src/features/schematic/export";
 import { labelSizeOf } from "../src/features/schematic/common";
@@ -555,6 +555,44 @@ describe("Schematic tab", () => {
     expect(box[3]).toBeGreaterThan(52.39);
     fireEvent.click(screen.getByRole("checkbox", { name: "Sea, lakes and rivers" }));
     expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ water: false }));
+  });
+
+  it("names water in the legend only when some reaches the map", async () => {
+    // Water that loaded but lies far outside the drawing, and none at all.
+    for (const shapes of [
+      {
+        areas: [
+          [
+            [6.5, 53.4],
+            [6.51, 53.4],
+            [6.51, 53.41],
+            [6.5, 53.4],
+          ] as [number, number][],
+        ],
+        rivers: [],
+        sea: [],
+      },
+      { areas: [], rivers: [], sea: [] },
+    ]) {
+      const waterLoader = vi.fn(async () => shapes);
+      const { unmount } = render(
+        <Schematic
+          railway={RAILWAY}
+          streetLines={STREET_LINES}
+          doc={null}
+          onDoc={() => {}}
+          projectName="A"
+          waterLoader={waterLoader}
+          fetchHeights={async (p) => p.map(() => null)}
+        />,
+      );
+      await waitFor(() => expect(waterLoader).toHaveBeenCalled());
+      await act(async () => {});
+      const map = screen.getByRole("img", { name: "Schematic network map" });
+      expect(within(map).queryByLabelText("Water")).toBeNull();
+      expect(within(map).queryByText("Water")).toBeNull();
+      unmount();
+    }
   });
 
   it("leaves hidden layers out of the drawing", () => {

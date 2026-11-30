@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { buildVersion } from "../shared/buildVersion";
 
 /** The release this API was built as: what the About dialog shows, for clients that only talk to the API. */
 export interface BuildInfo {
@@ -25,13 +26,14 @@ export function readBuildInfo(root = join(__dirname, "..", "..")): BuildInfo {
   };
   const info = json("build-info.json");
   const text = (v: unknown) => (typeof v === "string" && /^[0-9A-Za-z.+_-]{1,60}$/.test(v) ? v : "");
-  const build = text(info.build) || "dev";
-  // A release tag as the build (the static viewer's builds) is the version; a commit is shown short.
-  const tagged = /^v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(build) ? build.slice(1) : "";
-  return {
-    version: text(info.version).replace(/^v/, "") || tagged || text(json("package.json").version) || "0.0.0",
-    build: /^[0-9a-f]{40}$/.test(build) ? build.slice(0, 7) : build,
-  };
+  // As the About dialog: a release tag, or `git describe` after one, names the version (shared/buildVersion.ts).
+  const { version, build } = buildVersion(
+    { version: text(info.version), build: text(info.build) },
+    text(json("package.json").version) || "0.0.0",
+    () => null,
+  );
+  // A commit is shown short.
+  return { version, build: /^[0-9a-f]{40}$/.test(build) ? build.slice(0, 7) : build };
 }
 
 /** The running API's version and build, read once. */

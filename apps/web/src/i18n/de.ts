@@ -505,6 +505,8 @@ export const de: Messages = {
   "map.group.noise": "Lärmkarte",
   "map.group.journey": "Reiseplaner",
   "map.group.agents": "Szenario des KI-Agenten",
+  "map.group.errors": "Fehler",
+  "map.group.warnings": "Warnungen",
   "map.group.projectArea": "Projektgebiet",
   "help.menu": "Hilfe",
   "help.tour": "Rundgang starten",

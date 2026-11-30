@@ -76,7 +76,7 @@ docker compose up -d                 # two containers: mobsimlab and postgres
 open http://localhost:8080
 ```
 
-Jede Version veröffentlicht ein fertiges Image für Intel/AMD- und ARM-Server unter `ghcr.io/homlo-bike/mobsimlab`, nur mit ihrer Versionsnummer getaggt (zum Beispiel `2026.11.1-alpha`; es gibt kein `latest`-Tag). Tragen Sie diese Version vor dem Pull als `MOBSIMLAB_VERSION` in `.env` ein; zum Aktualisieren ändern Sie sie auf die neuere Version und führen `docker compose pull && docker compose up -d` aus. Um das Image selbst aus diesem Checkout zu bauen, führen Sie `docker compose up -d --build` aus.
+Jede Version veröffentlicht ein fertiges Image für Intel/AMD- und ARM-Server unter `ghcr.io/homlo-bike/mobsimlab`, nur mit ihrer Versionsnummer getaggt (zum Beispiel `2026.11.1-alpha`; es gibt kein `latest`-Tag). Tragen Sie diese Version vor dem Pull als `MOBSIMLAB_VERSION` in `.env` ein; zum Aktualisieren ändern Sie sie auf die neuere Version und führen `docker compose pull && docker compose up -d` aus. Um das Image selbst aus diesem Checkout zu bauen, führen Sie `MOBSIMLAB_BUILD=$(git describe --tags --always) docker compose up -d --build` aus.
 
 Versionen entstehen durch das Pushen eines Versions-Tags (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`); der Workflow **Release image** baut das Image, testet es kurz und veröffentlicht es.
 

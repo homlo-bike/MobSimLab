@@ -495,6 +495,8 @@ export const tr: Messages = {
   "map.group.noise": "Gürültü haritası",
   "map.group.journey": "Yolculuk planlayıcı",
   "map.group.agents": "Yapay zekâ ajanı senaryosu",
+  "map.group.errors": "Hatalar",
+  "map.group.warnings": "Uyarılar",
   "map.group.projectArea": "Proje alanı",
   "help.menu": "Yardım",
   "help.tour": "Turu başlat",

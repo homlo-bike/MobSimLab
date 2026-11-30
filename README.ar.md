@@ -82,7 +82,7 @@ open http://localhost:8080
 
 <div dir="rtl">
 
-ينشر كل إصدار صورة جاهزة لخوادم Intel/AMD وARM على `ghcr.io/homlo-bike/mobsimlab`، موسومة برقم الإصدار فقط (مثل `2026.11.1-alpha`؛ لا يوجد وسم `latest`). اضبط هذا الإصدار في `MOBSIMLAB_VERSION` داخل `.env` قبل السحب؛ وللتحديث غيّره إلى الإصدار الأحدث وشغّل `docker compose pull && docker compose up -d`. لبناء الصورة بنفسك من هذا المستودع شغّل `docker compose up -d --build`.
+ينشر كل إصدار صورة جاهزة لخوادم Intel/AMD وARM على `ghcr.io/homlo-bike/mobsimlab`، موسومة برقم الإصدار فقط (مثل `2026.11.1-alpha`؛ لا يوجد وسم `latest`). اضبط هذا الإصدار في `MOBSIMLAB_VERSION` داخل `.env` قبل السحب؛ وللتحديث غيّره إلى الإصدار الأحدث وشغّل `docker compose pull && docker compose up -d`. لبناء الصورة بنفسك من هذا المستودع شغّل `MOBSIMLAB_BUILD=$(git describe --tags --always) docker compose up -d --build`.
 
 تُنشأ الإصدارات بدفع وسم إصدار (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`)؛ ويقوم سير العمل **Release image** ببناء الصورة واختبارها سريعًا ونشرها.
 

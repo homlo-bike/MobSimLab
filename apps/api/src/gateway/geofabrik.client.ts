@@ -151,6 +151,17 @@ export function regionsCovering(
   return [...out.values()];
 }
 
+/**
+ * Purpose: why a request failed, with the network's own code: Node says only "fetch failed" and keeps the
+ * cause (ECONNREFUSED, ENETUNREACH…) apart.
+ */
+function reason(e: unknown): string {
+  const msg = (e as Error).message;
+  const cause = (e as { cause?: { code?: unknown; message?: unknown } }).cause;
+  const code = typeof cause?.code === "string" ? cause.code : null;
+  return code && !msg.includes(code) ? `${msg} (${code})` : msg;
+}
+
 export interface GeofabrikOptions {
   baseUrl: string;
   dir: string;
@@ -292,9 +303,7 @@ export class GeofabrikClient {
       if (e instanceof GeofabrikError) throw e;
       if (signal?.aborted) throw new GeofabrikError("Download cancelled", 499);
       throw new GeofabrikError(
-        ctrl.signal.aborted
-          ? "Geofabrik did not answer in time"
-          : `Geofabrik is unreachable: ${(e as Error).message}`,
+        ctrl.signal.aborted ? "Geofabrik did not answer in time" : `Geofabrik is unreachable: ${reason(e)}`,
         ctrl.signal.aborted ? 504 : 502,
       );
     } finally {

@@ -150,6 +150,26 @@ export function NetworkMap({
         })
         .join("");
     const bent = water.rivers.map((r) => ({ line: r.line.map(f), kind: r.kind }));
+    // Whether any water reaches the drawing: the legend names water only when the map shows some. A shape
+    // counts when its box on the screen overlaps the drawing (below the title, inside the width).
+    const overlaps = (pts: readonly Pt[]) => {
+      if (pts.length === 0) return false;
+      let x0 = Infinity;
+      let y0 = Infinity;
+      let x1 = -Infinity;
+      let y1 = -Infinity;
+      for (const p of pts) {
+        const [x, y] = screen(p);
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+      return x1 >= 0 && x0 <= width && y1 >= 52 && y0 <= drawH;
+    };
+    const seen =
+      [...water.sea, ...water.areas].some((r) => overlaps(r.map(f))) || bent.some((r) => overlaps(r.line));
+    if (!seen) return null;
     // Schematic rivers run at 45° steps like the lines, corners rounded when the lines' are.
     const rivers = straightRivers
       ? schematicRivers(bent, unit, pos).map((r) => ({
@@ -162,7 +182,7 @@ export function NetworkMap({
       rivers,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `screen` reads only fMinX, fMaxY and s, which are listed
-  }, [showWater, straightRivers, curves, unit, water, ox, oy, net, pos, fMinX, fMaxY, s]);
+  }, [showWater, straightRivers, curves, unit, water, ox, oy, net, pos, fMinX, fMaxY, s, width, drawH]);
 
   const used = new Set<StationStatus | StationFeature>();
   for (const i of shown) for (const id of symbolsAt(net, i, doc)) used.add(id);
