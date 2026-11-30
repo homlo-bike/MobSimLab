@@ -2,6 +2,8 @@
  * Types of the JSON exchanged with the street-routing WebAssembly walk analysis (Rust crate `street-routing`,
  * module `walk`, ADR-0035 §5–§6), as the GIS tab uses it.
  */
+import type { CoverageResult } from "@shared/walk-types";
+
 export type LonLat = [number, number];
 
 /** How people walk (`walk::WalkSettings`). */
@@ -39,21 +41,7 @@ export interface CoverageRequest {
   street_cells_m: number | null;
 }
 
-/** `walk::CoverageResult`. */
-export interface CoverageResult {
-  demand_kind: "points" | "street_length_m" | "street_cells";
-  total: number;
-  covered: number;
-  share: number;
-  buffer_share: number;
-  groups: { label: string; covered: number; share: number }[];
-  minutes_bands: { from_min: number; to_min: number | null; demand: number }[];
-  study_area: [number, number, number, number];
-  stops_off_network: string[];
-  demand_off_network: number;
-  /** Uncovered demand, largest first; `nearest` is the walk time to the nearest stop, s (null: unreachable). */
-  uncovered: { lon: number; lat: number; weight: number; nearest: number | null }[];
-}
+export type { CoverageResult };
 
 /** `walk::SpacingRequest`. */
 export interface SpacingRequest {

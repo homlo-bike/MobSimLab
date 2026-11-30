@@ -168,7 +168,7 @@ export class MslabMapService {
     };
     await Promise.all(Array.from({ length: PARALLEL }, worker));
     for (const kind of kinds) {
-      const archive = writeArchive(
+      const archive = await writeArchive(
         byKind.get(kind)!,
         { name: `MobSimLab ${kind}`, kind, attribution: "© OpenStreetMap contributors, ODbL 1.0" },
         area.bbox,

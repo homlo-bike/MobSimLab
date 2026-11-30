@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { currentLogContext } from "../logging/context";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -76,7 +77,9 @@ function connectionCode(e: unknown): string | null {
 
 export class OverpassClient {
   private readonly o: OverpassOptions;
-  private queue: Promise<unknown> = Promise.resolve();
+  /** The requests waiting for their turn, per person ("" for work outside a person's request). */
+  private readonly lines = new Map<string, (() => Promise<void>)[]>();
+  private serving = false;
   private last = 0;
   /** Until when the server is taken as unreachable (it refused the connection), and why. */
   private down: { until: number; code: string } | null = null;
@@ -123,16 +126,42 @@ export class OverpassClient {
     }
   }
 
-  /** Purpose: run `f` when no other request is under way, at least `minIntervalMs` after the last one. */
+  /**
+   * Purpose: run `f` when no other request is under way, at least `minIntervalMs` after the last one. People
+   * are served in turn: each time, the next request is taken from the person (or the background work) who has
+   * waited longest since their last one, so one person's many map tiles do not hold up everyone else's.
+   */
   private inTurn<T>(f: () => Promise<T>): Promise<T> {
-    const next = this.queue.then(async () => {
-      const wait = this.last + this.o.minIntervalMs - Date.now();
-      if (wait > 0) await this.o.sleep(wait);
-      this.last = Date.now();
-      return f();
+    const who = currentLogContext()?.userId ?? "";
+    return new Promise<T>((resolve, reject) => {
+      const line = this.lines.get(who) ?? [];
+      line.push(() => Promise.resolve().then(f).then(resolve, reject));
+      this.lines.set(who, line);
+      void this.serve();
     });
-    this.queue = next.catch(() => undefined);
-    return next;
+  }
+
+  /** Purpose: work through the waiting requests one at a time, a request per person in turn. */
+  private async serve(): Promise<void> {
+    if (this.serving) return;
+    this.serving = true;
+    try {
+      for (;;) {
+        const first = this.lines.entries().next().value;
+        if (!first) return;
+        const [who, line] = first;
+        const request = line.shift()!;
+        // The person goes to the back of the round.
+        this.lines.delete(who);
+        if (line.length) this.lines.set(who, line);
+        const wait = this.last + this.o.minIntervalMs - Date.now();
+        if (wait > 0) await this.o.sleep(wait);
+        this.last = Date.now();
+        await request();
+      }
+    } finally {
+      this.serving = false;
+    }
   }
 
   private async attempts(query: string, signal?: AbortSignal): Promise<string> {

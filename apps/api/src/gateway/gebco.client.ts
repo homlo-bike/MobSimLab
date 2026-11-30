@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TryAgain, withRetries } from "./retry";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -112,10 +113,8 @@ export class GebcoClient {
 
   /** Purpose: the grid's elevations (metres, negative below sea level) at a batch of points. */
   private async lookup(batch: [number, number][]): Promise<Array<number | null>> {
-    let lastError = new GebcoError("GEBCO request failed", 502);
     const locations = batch.map(([lon, lat]) => `${lat.toFixed(5)},${lon.toFixed(5)}`).join("|");
-    for (const backoff of [0, ...this.o.backoffMs]) {
-      if (backoff) await this.o.sleep(backoff + Math.random() * (backoff / 2));
+    return withRetries(this.o, async () => {
       const wait = this.last + this.o.minIntervalMs - Date.now();
       if (wait > 0) await this.o.sleep(wait);
       this.last = Date.now();
@@ -133,10 +132,8 @@ export class GebcoClient {
           signal: ctrl.signal,
           redirect: "error",
         });
-        if (RETRY_STATUS.has(res.status)) {
-          lastError = new GebcoError(`GEBCO server answered ${res.status}`, 502);
-          continue;
-        }
+        if (RETRY_STATUS.has(res.status))
+          throw new TryAgain(new GebcoError(`GEBCO server answered ${res.status}`, 502));
         if (!res.ok) throw new GebcoError(`GEBCO server answered ${res.status}`, 502);
         const body = (await res.json()) as { results?: { elevation?: unknown }[] };
         const results = body.results ?? [];
@@ -146,14 +143,15 @@ export class GebcoClient {
           typeof r.elevation === "number" && Number.isFinite(r.elevation) ? r.elevation : null,
         );
       } catch (e) {
-        if (e instanceof GebcoError) throw e;
-        lastError = ctrl.signal.aborted
-          ? new GebcoError("GEBCO server did not answer in time", 504)
-          : new GebcoError(e instanceof Error ? e.message : String(e), 502);
+        if (e instanceof GebcoError || e instanceof TryAgain) throw e;
+        throw new TryAgain(
+          ctrl.signal.aborted
+            ? new GebcoError("GEBCO server did not answer in time", 504)
+            : new GebcoError(e instanceof Error ? e.message : String(e), 502),
+        );
       } finally {
         clearTimeout(timer);
       }
-    }
-    throw lastError;
+    });
   }
 }

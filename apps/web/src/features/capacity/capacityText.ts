@@ -1,5 +1,5 @@
 import { type Translate, type TranslatePlural, translate, translatePlural } from "../../i18n/i18n";
-import type { RunStatus, SavedRunDetail } from "./server";
+import type { SavedRunDetail } from "./server";
 import type { EngineText } from "../../i18n/engine";
 import type { Point, Verdict } from "./types";
 
@@ -81,13 +81,7 @@ export function ranText(p: Point, t: Translate = EN, tn: TranslatePlural = EN_N)
 }
 
 /** Tag colours of a saved run's status. */
-export const STATUS_TONE: Record<RunStatus, string> = {
-  queued: "bg-slate-100 text-slate-700 border-slate-300",
-  running: "bg-blue-50 text-blue-800 border-blue-200",
-  done: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  failed: "bg-red-50 text-red-800 border-red-200",
-  cancelled: "bg-amber-50 text-amber-900 border-amber-200",
-};
+export { RUN_STATUS_TONE as STATUS_TONE } from "../../shell/SavedRunItems";
 
 export const isVerdict = (v: string | null): v is Verdict => v !== null && Object.hasOwn(VERDICTS, v);
 

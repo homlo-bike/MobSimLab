@@ -17,6 +17,7 @@ import { OGC_PLUGIN, pluginsOff } from "../plugins/instance-off";
 import type { Tile } from "./esri.client";
 import { type OgcKind, type ResolvedLayer, tileUrl } from "./ogc";
 import { type OgcAuth, OgcClient, OgcError } from "./ogc.client";
+import { TileCache } from "./tile-cache";
 import { BUILTIN_SERVICES, type BuiltinService } from "./builtin-layers";
 
 /** How a service's layers are drawn: as a basemap under the place names, or over any basemap. */
@@ -111,12 +112,15 @@ export function addressOf(url: string): string {
 /**
  * WMS and WMTS map layers (bundled plugin `org.mobsimlab.ogc-layers`, docs/architecture/06-gis.md §8): Admins add
  * a service with its sign-in details and pick its layers; members' maps get the tiles through the API, which keeps
- * the details on the server and does not store the tiles.
+ * the details on the server and does not save the tiles (it keeps them in memory for as long as the service allows,
+ * at most an hour).
  */
 @Injectable()
 export class MapLayersService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly log = new Logger("MapLayers");
   private cached: { rows: Row[]; at: number } | null = null;
+  /** Tiles kept in memory for as long as their service allows, at most an hour. */
+  private readonly tiles = new TileCache();
   private retry: NodeJS.Timeout | null = null;
   private adding: Promise<void> | null = null;
 
@@ -183,6 +187,7 @@ export class MapLayersService implements OnApplicationBootstrap, OnModuleDestroy
           .onConflict((oc) => oc.column("builtin").doNothing())
           .execute();
         this.cached = null;
+        this.tiles.clear();
       } catch (e) {
         missing++;
         this.log.warn(
@@ -316,6 +321,7 @@ export class MapLayersService implements OnApplicationBootstrap, OnModuleDestroy
       );
     });
     this.cached = null;
+    this.tiles.clear();
     return this.list();
   }
 
@@ -351,6 +357,7 @@ export class MapLayersService implements OnApplicationBootstrap, OnModuleDestroy
       );
     });
     this.cached = null;
+    this.tiles.clear();
     return this.list();
   }
 
@@ -382,6 +389,7 @@ export class MapLayersService implements OnApplicationBootstrap, OnModuleDestroy
       );
     });
     this.cached = null;
+    this.tiles.clear();
     return this.list();
   }
 
@@ -405,7 +413,10 @@ export class MapLayersService implements OnApplicationBootstrap, OnModuleDestroy
     );
   }
 
-  /** Purpose: one tile of a layer, fetched with the service's sign-in details. Throws TileError 404 if unknown. */
+  /**
+   * Purpose: one tile of a layer, fetched with the service's sign-in details, or the one fetched a moment ago
+   * while the service allows keeping it (`TileCache`). Throws TileError 404 if unknown.
+   */
   async tile(serviceId: string, index: number, z: number, x: number, y: number): Promise<Tile> {
     if ((await pluginsOff(this.db)).has(OGC_PLUGIN))
       throw new OgcError("map layers are turned off on this MobSimLab", 404);
@@ -414,7 +425,13 @@ export class MapLayersService implements OnApplicationBootstrap, OnModuleDestroy
     if (!row || !layer) throw new OgcError("no such map layer on this MobSimLab", 404);
     const url = tileUrl(layer, z, x, y);
     if (!url) throw new OgcError("the layer has no tile here", 404);
-    return this.ogc.tile(row.url, url, row.auth);
+    // Kept under the service and the tile's own address, so a changed service never answers with old tiles.
+    const key = `${row.id} ${url}`;
+    const kept = this.tiles.get(key);
+    if (kept) return kept;
+    const tile = await this.ogc.tile(row.url, url, row.auth);
+    this.tiles.set(key, tile);
+    return tile;
   }
 
   private read(kind: OgcKind, url: string, auth: OgcAuth, maxzoom: number) {

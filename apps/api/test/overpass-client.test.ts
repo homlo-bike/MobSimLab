@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import type { Request, Response } from "express";
 import { OverpassClient } from "../src/gateway/overpass.client";
+import { addToLogContext, requestLogContext } from "../src/logging/context";
 
 describe("Overpass client queue", () => {
   it("lets the next query go while a failed one backs off before its retry", async () => {
@@ -40,6 +42,32 @@ describe("Overpass client queue", () => {
     const c = new OverpassClient({ fetchImpl, minIntervalMs: 0 });
     await Promise.all([c.run("1"), c.run("2"), c.run("3")]);
     expect(most).toBe(1);
+  });
+
+  it("serves people in turn, so one person's many tiles do not hold up another's", async () => {
+    const order: string[] = [];
+    const fetchImpl = (async (_url: string, init: { body: string }) => {
+      const q = new URLSearchParams(init.body).get("data") ?? "";
+      order.push(q);
+      return new Response(q, { status: 200 });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0 });
+    const as = (userId: string, f: () => Promise<string>) =>
+      new Promise<string>((ok, fail) =>
+        requestLogContext({} as Request, {} as Response, () => {
+          addToLogContext({ userId });
+          f().then(ok, fail);
+        }),
+      );
+    const all = [
+      ...["a1", "a2", "a3", "a4"].map((q) => as("ann", () => c.run(q))),
+      as("ben", () => c.run("b1")),
+      as("ben", () => c.run("b2")),
+      c.run("job"),
+    ];
+    await Promise.all(all);
+    // Ann's first goes at once; from then on each person and the background work get one request per round.
+    expect(order).toEqual(["a1", "a2", "b1", "job", "a3", "b2", "a4"]);
   });
 
   it("fails at once, without retries, when the server refuses the connection, and for a minute after", async () => {
