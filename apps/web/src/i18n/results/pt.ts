@@ -23,4 +23,6 @@ export const resultsPt = {
   "results.min": "{n} min",
   "results.waitingMapData": "A aguardar dados do mapa do OpenStreetMap",
   "results.done": "Concluído",
+  "results.staleBar":
+    "As tabelas, os custos, os horários e o esquema estão desatualizados: o projeto mudou desde o cálculo.",
 } satisfies ResultsMessages;

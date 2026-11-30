@@ -2,11 +2,12 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { limitMapData } from "../src/geodata/mapRequests";
 import {
+  CalcJob,
   CalcProgressBar,
   calcTimeKey,
   NotCalculatedNotice,
+  OutOfDateBar,
   secondsLeft,
-  useCalcJob,
 } from "../src/projects/CalcProgress";
 import { cancelCalculations, forgetCalcProgress, trackStep } from "../src/projects/calcProgress";
 import { forgetAnswers, recallAnswer, rememberAnswer } from "../src/projects/keptAnswers";
@@ -20,9 +21,9 @@ function work() {
 }
 /** The progress bar as in a tab, and the project's bottom bar as on any tab. */
 function Page({ onCancel, tab = true }: { onCancel?: () => void; tab?: boolean }) {
-  useCalcJob("p1");
   return (
     <>
+      <CalcJob projectId="p1" />
       {tab && <CalcProgressBar projectId="p1" onCancel={onCancel} />}
       <JobsBar />
     </>
@@ -137,5 +138,13 @@ describe("the progress of the tabs' calculations", () => {
     expect(screen.getByRole("status").textContent).toMatch(/^Not calculated yet/);
     screen.getByRole("button", { name: "Calculate" }).click();
     expect(onCalculate).toHaveBeenCalled();
+  });
+
+  it("says on the other tabs that the results are out of date, with Recalculate", () => {
+    const onRecalculate = vi.fn();
+    render(<OutOfDateBar onRecalculate={onRecalculate} />);
+    expect(screen.getByRole("status").textContent).toMatch(/out of date: the project has changed/);
+    screen.getByRole("button", { name: "Recalculate" }).click();
+    expect(onRecalculate).toHaveBeenCalled();
   });
 });

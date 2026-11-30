@@ -23,4 +23,5 @@ export const resultsHi = {
   "results.min": "{n} मि",
   "results.waitingMapData": "OpenStreetMap से मानचित्र डेटा की प्रतीक्षा है",
   "results.done": "पूरा हुआ",
+  "results.staleBar": "तालिकाएँ, लागतें, समय-सारणियाँ और आरेख पुराने हैं: गणना के बाद परियोजना बदल गई है।",
 } satisfies ResultsMessages;

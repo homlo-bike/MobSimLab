@@ -23,4 +23,5 @@ export const resultsAr = {
   "results.min": "{n} د",
   "results.waitingMapData": "بانتظار بيانات الخريطة من OpenStreetMap",
   "results.done": "تم",
+  "results.staleBar": "الجداول والتكاليف وجداول المواعيد والمخطط قديمة: تغيّر المشروع منذ حسابها.",
 } satisfies ResultsMessages;

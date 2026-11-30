@@ -24,4 +24,6 @@ export const resultsTa = {
   "results.min": "{n} நிமி",
   "results.waitingMapData": "OpenStreetMap வரைபடத் தரவுக்காகக் காத்திருக்கிறது",
   "results.done": "முடிந்தது",
+  "results.staleBar":
+    "அட்டவணைகள், செலவுகள், கால அட்டவணைகள் மற்றும் வரைபடம் காலாவதியானவை: கணக்கிட்ட பிறகு திட்டம் மாறியுள்ளது.",
 } satisfies ResultsMessages;
