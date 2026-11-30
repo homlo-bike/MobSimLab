@@ -88,10 +88,27 @@ describe("discounting", () => {
     expect(socialRateKey("LMC")).toBe("appraisal.discount.social_lower");
     expect(socialRateKey("LIC")).toBe("appraisal.discount.social_lower");
     expect(socialRateKey(null)).toBe("appraisal.discount.social_upper_middle");
-    expect(libraryValue("appraisal.discount.social_high")[1]).toBe(0.035);
+    expect(libraryValue("appraisal.discount.social_high")[1]).toBe(0.03);
     expect(libraryValue("appraisal.discount.social_upper_middle")[1]).toBe(0.06);
     expect(libraryValue("appraisal.discount.social_lower")[1]).toBe(0.08);
     expect(libraryValue("appraisal.discount.financial")[1]).toBe(0.04);
+  });
+
+  it("lowers the rate after year 30 and after year 75, as the UK Green Book's discount factors", () => {
+    const steps = { after30: 0.005, after75: 0.0025 };
+    expect(libraryValue("appraisal.discount.after_30")[1]).toBe(steps.after30);
+    expect(libraryValue("appraisal.discount.after_75")[1]).toBe(steps.after75);
+    const at = (year: number) => npv([...Array<number>(year).fill(0), 100], 0.03, steps);
+    // Years 1 to 30 at 3.00 %, 31 to 75 at 2.50 %, 76 on at 2.25 %.
+    expect(at(30)).toBeCloseTo(100 / 1.03 ** 30, 9);
+    expect(at(31)).toBeCloseTo(100 / (1.03 ** 30 * 1.025), 9);
+    expect(at(31)).toBeCloseTo(40.1938, 4);
+    expect(at(76)).toBeCloseTo(100 / (1.03 ** 30 * 1.025 ** 45 * 1.0225), 9);
+    expect(at(76)).toBeCloseTo(13.2631, 4);
+    // No steps: one rate throughout.
+    expect(npv([0, 0, 100], 0.03, { after30: 0, after75: 0 })).toBe(npv([0, 0, 100], 0.03));
+    // A rate does not fall below 0.
+    expect(npv([...Array<number>(31).fill(0), 100], 0.002, steps)).toBeCloseTo(100 / 1.002 ** 30, 9);
   });
 
   it("takes the project's value as the medium and moves low and high with it", () => {
@@ -186,6 +203,80 @@ describe("cash flow", () => {
     expect(b.costs).toBeCloseTo(a.costs / 2, 9);
     expect(b.benefits).toBeCloseTo(a.benefits, 9);
     expect(b.fnpv).toBeCloseTo(a.fnpv, 9);
+  });
+});
+
+/**
+ * The worked example, checked by hand: a tram line that costs 1,000 to build in one year (civil works that
+ * last the 40 years of the appraisal period, so no renewal and no value left), 10 a year to run, and gives its
+ * users a benefit of 0.2 a day on 300 days, 60 a year, with no growth. Net benefit 50 a year for 40 years.
+ * Later changes to the appraisal extend this example.
+ */
+describe("worked example", () => {
+  const example = [
+    line({
+      spending: { civil: flat(1000), systems: Z, vehicles: Z, operating: flat(10) },
+      userDay: 0.2,
+    }),
+  ];
+  const prefs: Record<string, number> = {
+    "appraisal.build_years": 1,
+    "appraisal.period_years": 40,
+    "appraisal.life.civil": 40,
+    "appraisal.conversion_factor": 1,
+    "appraisal.vot_growth": 0,
+  };
+  const at = (income: string, own: Record<string, number> = {}) => {
+    const inp = { ...input(example, { ...prefs, ...own }), income };
+    return appraise(inp, 20);
+  };
+  // Present value of 1 a year: 30 years at 3 %, then 10 years at 2.5 % (discounted 30 years at 3 %).
+  const a30 = (1 - 1.03 ** -30) / 0.03;
+  const a10 = (1 - 1.025 ** -10) / 0.025;
+  const years = a30 + a10 / 1.03 ** 30;
+
+  it("discounts a high-income project at 3 %, and at 2.5 % after year 30", () => {
+    expect(a30).toBeCloseTo(19.6004, 4);
+    expect(a10).toBeCloseTo(8.7521, 4);
+    expect(years).toBeCloseTo(23.2062, 4);
+    const r = at("HIC").rows.find((x) => x.scope === "total")!.central;
+    expect(r.rate).toBe(0.03);
+    expect(r.user).toBeCloseTo(60 * years, 6);
+    expect(r.user).toBeCloseTo(1392.37, 2);
+    expect(r.operating).toBeCloseTo(10 * years, 6);
+    expect(r.capital).toBeCloseTo(1000, 9);
+    expect(r.enpv).toBeCloseTo(160.31, 2);
+    expect(r.bcr!).toBeCloseTo(1392.37 / 1232.06, 4);
+  });
+
+  it("keeps one rate when the steps are set to 0, and for the other income groups", () => {
+    const flat3 = at("HIC", { "appraisal.discount.after_30": 0 }).rows.find((x) => x.scope === "total")!;
+    // 40 years at 3 %: 23.1148 a year of 50, less the 1,000.
+    expect(flat3.central.enpv).toBeCloseTo(155.74, 2);
+    const umc = at("UMC").rows.find((x) => x.scope === "total")!.central;
+    expect(umc.rate).toBe(0.06);
+    expect(umc.enpv).toBeCloseTo(-1000 + (50 * (1 - 1.06 ** -40)) / 0.06, 6);
+  });
+
+  it("shows the result at the other guides' rates, one rate for every year", () => {
+    const by = Object.fromEntries(at("HIC").tests.map((t) => [t.id, t]));
+    expect(by["rate-eu"]!.rate).toBe(0.05);
+    expect(by["rate-us"]!.rate).toBe(0.07);
+    expect(by["rate-adb"]!.rate).toBe(0.09);
+    // 50 a year for 40 years at 5 %, 7 % and 9 %: 857.95, 666.59 and 537.87, less the 1,000.
+    expect(by["rate-eu"]!.result.enpv).toBeCloseTo(-142.05, 2);
+    expect(by["rate-us"]!.result.enpv).toBeCloseTo(-333.41, 2);
+    expect(by["rate-adb"]!.result.enpv).toBeCloseTo(-462.13, 2);
+    expect(by["rate-us"]!.result.rate).toBe(0.07);
+    // The rate of return does not depend on the discount rate.
+    expect(by["rate-us"]!.result.err).toBeCloseTo(by["base"]!.result.err!, 9);
+  });
+
+  it("varies the steps in the tornado chart only where the high-income rate applies", () => {
+    expect(at("HIC").tornado.map((b) => b.name)).toContain("appraisal.discount.after_30");
+    const names = at("UMC").tornado.map((b) => b.name);
+    expect(names).not.toContain("appraisal.discount.after_30");
+    expect(names.some((n) => n.startsWith("appraisal.test."))).toBe(false);
   });
 });
 

@@ -32,7 +32,12 @@ export const POLICY = new Set([
   "appraisal.discount.social_high",
   "appraisal.discount.social_upper_middle",
   "appraisal.discount.social_lower",
+  "appraisal.discount.after_30",
+  "appraisal.discount.after_75",
   "appraisal.conversion_factor",
+  "appraisal.test.rate_eu_cohesion",
+  "appraisal.test.rate_us_dot",
+  "appraisal.test.rate_adb",
 ]);
 
 /** External costs of a car-km the project saves, in the order the tables show them. */
@@ -74,6 +79,16 @@ export const SOCIAL_RATES = [
   "appraisal.discount.social_high",
   "appraisal.discount.social_upper_middle",
   "appraisal.discount.social_lower",
+] as const;
+
+/** The steps down of the high-income social discount rate after year 30 and after year 75. */
+export const RATE_STEPS = ["appraisal.discount.after_30", "appraisal.discount.after_75"] as const;
+
+/** The other guides' discount rates the standard tests show the result at, with the test's id. */
+export const TEST_RATES = [
+  { id: "rate-eu", key: "appraisal.test.rate_eu_cohesion" },
+  { id: "rate-us", key: "appraisal.test.rate_us_dot" },
+  { id: "rate-adb", key: "appraisal.test.rate_adb" },
 ] as const;
 
 /**
@@ -135,6 +150,14 @@ export interface Shift {
   opex?: number;
   demand?: number;
   delay?: number;
+  /** One social discount rate for every year instead of the project's (the other guides' rates). */
+  rate?: number;
+}
+
+/** How far the discount rate falls after year 30 and, further, after year 75 (shares a year). */
+export interface Decline {
+  after30: number;
+  after75: number;
 }
 
 /** Present values of one calculation (economic ones after the conversion factor). */
@@ -187,10 +210,27 @@ export function timeline(lines: AppraisalLine[], pick: Pick, prefs: AppraisalInp
   return { build: of("appraisal.build_years"), period: of("appraisal.period_years") };
 }
 
-/** Purpose: the net present value of a cash flow at a rate (year 1 undiscounted). */
-export function npv(flow: number[], r: number): number {
+/**
+ * Purpose: the net present value of a cash flow at a rate (year 1 undiscounted).
+ * Inputs: the flow, one value a year; the rate; optionally how far the rate falls after year 30 and after
+ * year 75. The flow's first value is year 0 of the discounting, so its 32nd value is the first one discounted
+ * at the lower rate for its last year (the UK Green Book's schedule of discount factors). A rate does not fall
+ * below 0. Output: the present value. No side effects.
+ */
+export function npv(flow: number[], r: number, decline?: Decline): number {
   let s = 0;
-  for (let t = 0; t < flow.length; t++) s += flow[t]! / (1 + r) ** t;
+  if (!decline || (decline.after30 === 0 && decline.after75 === 0)) {
+    for (let t = 0; t < flow.length; t++) s += flow[t]! / (1 + r) ** t;
+    return s;
+  }
+  let factor = 1;
+  for (let t = 0; t < flow.length; t++) {
+    if (t > 0) {
+      const less = t > 75 ? decline.after30 + decline.after75 : t > 30 ? decline.after30 : 0;
+      factor /= 1 + (less > 0 ? Math.max(0, r - less) : r);
+    }
+    s += flow[t]! * factor;
+  }
   return s;
 }
 
@@ -296,20 +336,31 @@ export function cashFlow(
   return years;
 }
 
-/** Purpose: the present values and returns of a cash flow. */
+/**
+ * Purpose: the present values and returns of a cash flow.
+ * Inputs: the years, how to pick each value, the project and its lines; optionally one social discount rate
+ * for every year (a standard test). Without it the rate of the country's income group applies, and the
+ * high-income rate falls after year 30 and after year 75 by the project's steps. Output: the present values.
+ */
 export function present(
   years: CashYear[],
   pick: Pick,
   input: AppraisalInput,
   lines: AppraisalLine[],
+  flatRate?: number,
 ): Present {
   const { prefs } = input;
   const modes = [...new Set(lines.map((l) => l.mode))];
   const one = (key: string) => pick(key, paramValue(key, modes.length === 1 ? modes[0]! : "*", prefs));
-  const rs = one(socialRateKey(input.income));
+  const rateKey = socialRateKey(input.income);
+  const rs = flatRate ?? one(rateKey);
+  const decline: Decline | undefined =
+    flatRate === undefined && rateKey === SOCIAL_RATES[0]
+      ? { after30: Math.max(0, one(RATE_STEPS[0])), after75: Math.max(0, one(RATE_STEPS[1])) }
+      : undefined;
   const rf = one("appraisal.discount.financial");
   const cf = one("appraisal.conversion_factor");
-  const pv = (f: (y: CashYear) => number, r: number) => npv(years.map(f), r);
+  const pv = (f: (y: CashYear) => number, r: number) => npv(years.map(f), r, decline);
   const user = pv((y) => y.user, rs);
   const fares = pv((y) => y.fares, rs);
   const external = pv((y) => y.external, rs);
@@ -394,6 +445,8 @@ export interface Scenario {
   id: string;
   label: string;
   result: Present;
+  /** The discount rate of an "other guides' rate" test, for its label. */
+  rate?: number;
 }
 
 export interface Appraisal {
@@ -406,6 +459,13 @@ export interface Appraisal {
   draws: number;
   notes: Note[];
 }
+
+/** The guide behind each "other guides' rate" test, for the label when no translation exists. */
+const TEST_RATE_GUIDE: Record<(typeof TEST_RATES)[number]["id"], string> = {
+  "rate-eu": "EU guide, cohesion countries",
+  "rate-us": "US DOT guidance",
+  "rate-adb": "Asian Development Bank",
+};
 
 /** Labels of the inputs that are not parameters. */
 export const INPUT_LABEL: Record<string, string> = {
@@ -475,8 +535,10 @@ function medianFares(runs: Record<string, number[]>[]): Record<string, number[]>
 function tornadoNames(lines: AppraisalLine[], income: string | null, withDemand: boolean): string[] {
   const names = ["input.capex", "input.opex", "ridership", "input.gdp"];
   for (const key of Object.keys(PARAMS)) {
-    if (key.startsWith("appraisal.mca.")) continue;
+    if (key.startsWith("appraisal.mca.") || key.startsWith("appraisal.test.")) continue;
     if (key.startsWith("appraisal.discount.social") && key !== socialRateKey(income)) continue;
+    if ((RATE_STEPS as readonly string[]).includes(key) && socialRateKey(income) !== SOCIAL_RATES[0])
+      continue;
     if ((key.startsWith("appraisal.external.") || key === "appraisal.vot_growth") && !withDemand) continue;
     names.push(key);
   }
@@ -522,7 +584,7 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
   const run = (lines: AppraisalLine[], pick: Pick, fares: Record<string, number[]> | null, shift?: Shift) => {
     const tl = timeline(lines, pick, input.prefs);
     const years = cashFlow(input, lines, pick, fares, tl, shift);
-    return { tl, years, result: present(years, pick, input, lines) };
+    return { tl, years, result: present(years, pick, input, lines, shift?.rate) };
   };
   const mcPick =
     (u: (name: string) => number): Pick =>
@@ -607,6 +669,16 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     { id: "demand-20", label: "Ridership −20 %", result: run(all, central, cf, { demand: 0.8 }).result },
     { id: "delay2", label: "Opening 2 years later", result: run(all, central, cf, { delay: 2 }).result },
     { id: "opex10", label: "Operating cost +10 %", result: run(all, central, cf, { opex: 1.1 }).result },
+    // The result at the discount rates other guides ask for, one rate for every year.
+    ...TEST_RATES.map(({ id, key }) => {
+      const rate = paramValue(key, "*", input.prefs)[1];
+      return {
+        id,
+        label: `${TEST_RATE_GUIDE[id]}: discount rate ${Number((rate * 100).toFixed(2))} %`,
+        result: run(all, central, cf, { rate }).result,
+        rate,
+      };
+    }),
   ];
   return { rows, years: base.years, tornado, switching, tests, draws: n, notes };
 }
@@ -763,9 +835,14 @@ export function appraisalSettingGroups(income: string | null): { title: MessageK
       keys: [
         socialRateKey(income),
         ...SOCIAL_RATES.filter((k) => k !== socialRateKey(income)),
+        ...(socialRateKey(income) === SOCIAL_RATES[0] ? RATE_STEPS : []),
         "appraisal.discount.financial",
         "appraisal.conversion_factor",
       ],
+    },
+    {
+      title: "apr.group.testRates",
+      keys: TEST_RATES.map((r) => r.key),
     },
     {
       title: "apr.group.lives",

@@ -1170,8 +1170,8 @@
   url: https://ec.europa.eu/regional_policy/sources/studies/cba_guide.pdf
   licence: "© European Union, reuse authorised with acknowledgement (Commission Decision 2011/833/EU)"
   access: free
-  retrieved: 2026-11-16
-  checked_via: none
+  retrieved: 2026-11-30
+  checked_via: direct
 
 - id: eu-external-costs-2019
   title: "Handbook on the external costs of transport, version 2019 – 1.1 (CE Delft for DG MOVE): average and marginal external costs per vehicle-km by mode"
@@ -1197,17 +1197,35 @@
   url: https://www.adb.org/documents/guidelines-economic-analysis-projects
   licence: "© Asian Development Bank, CC BY 3.0 IGO"
   access: free
-  retrieved: 2026-11-16
-  checked_via: search-snippet
+  retrieved: 2026-11-30
+  checked_via: direct
 
-- id: uk-green-book-2022
-  title: "The Green Book: Central Government Guidance on Appraisal and Evaluation (2022): social time preference rate of 3.5 %"
+- id: uk-green-book-discount-review-2026
+  title: "Green Book Discount Rate Review: HM Treasury response (updated 28 October 2026): 3.00 % for years 1 to 30, 2.50 % for years 31 to 75, 2.25 % for years 76 to 125"
   publisher: HM Treasury
-  url: https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government
+  url: https://www.gov.uk/government/publications/green-book-discount-rate-review-2026/green-book-discount-rate-review-hm-treasury-response
   licence: Open Government Licence v3.0
   access: free
-  retrieved: 2026-11-16
-  checked_via: none
+  retrieved: 2026-11-30
+  checked_via: direct
+
+- id: uk-tag-discount-change-2026
+  title: "Forthcoming change: discount rate changes in TAG (updated 5 November 2026; TAG units A1.1, A3, A4.1 and the data book, expected December 2026)"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/forthcoming-changes-and-previous-versions-of-tag/forthcoming-change-discount-rate-changes-in-tag
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-11-30
+  checked_via: direct
+
+- id: usdot-bca-guidance-2025
+  title: "Benefit-Cost Analysis Guidance for Discretionary Grant Programs (May 2025 update): real discount rate of 7 % (OMB Circular A-94)"
+  publisher: US Department of Transportation
+  url: https://www.transportation.gov/office-policy/transportation-policy/benefit-cost-analysis-guidance
+  licence: US Government work, public domain
+  access: free
+  retrieved: 2026-11-30
+  checked_via: search-snippet
 
 - id: worldbank-income-groups
   title: "World Bank country classifications by income level (high, upper-middle, lower-middle, low), read from the country list of the Indicators API"
