@@ -1298,6 +1298,7 @@ export function Workspace({
                 panel={panel}
                 streetLines={ridden}
                 railLines={railLines}
+                railway={railway}
                 pluginLines={pluginLineList}
                 demandZones={demandZoneList}
                 sameNameM={sameNameStationM(preferences?.values)}

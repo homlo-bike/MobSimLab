@@ -40,13 +40,17 @@ import {
   servicePeriods,
   streetLineTimetable,
 } from "../src/features/journey-planner/network";
+import { drawJourney } from "../src/features/journey-planner/mapLayers";
 import type {
   Journey,
+  Leg,
   PlannerEngine,
   PlannerLoader,
+  RoutedWalks,
   Settings,
   Timetable,
 } from "../src/features/journey-planner/types";
+import type { WalkEngine } from "../src/features/walk/types";
 import type { LineView } from "../src/features/street-lines/types";
 import { exampleCity } from "./fixtures/exampleCity";
 
@@ -503,5 +507,94 @@ describe("JourneyPlanner panel", () => {
     );
     await waitFor(() => expect(screen.getByText(/Terrain heights did not load/)).toBeTruthy());
     expect(calls.at(-1)!.timetable.stops.some((s) => s.elevation_m !== undefined)).toBe(false);
+  });
+
+  it("takes the walks from A and to B from the streets and draws them along their paths", async () => {
+    const { loader, plan } = fakeLoader();
+    const planWithWalks = vi.fn((q: { time_s: number }, _walks: RoutedWalks) => ({
+      query: q,
+      journeys: [journey(q.time_s)],
+    }));
+    const withWalks: PlannerLoader = async (tt, settings) => ({
+      ...(await loader(tt, settings)),
+      planWithWalks: planWithWalks as unknown as NonNullable<PlannerEngine["planWithWalks"]>,
+    });
+    const tiles = vi.fn(async () => "<osm/>");
+    const added: string[] = [];
+    const walk: WalkEngine = {
+      addOsm: (xml) => added.push(xml),
+      setJunctions: () => {},
+      build: () => {},
+      ready: () => true,
+      heightCells: () => [],
+      setHeights: () => 0,
+      coverage: () => {
+        throw new Error("not asked");
+      },
+      catchment: () => ({ type: "FeatureCollection", features: [] }),
+      spacing: () => {
+        throw new Error("not asked");
+      },
+      walkPaths: (point, others) =>
+        others.map((o) => ({ distance_m: 640, duration_s: 512, path: [point, [point[0], o[1]], o] })),
+      dispose: () => {},
+    };
+    const map = fakeMap();
+    render(
+      <JourneyPlanner
+        map={map.map}
+        loadPlanner={withWalks}
+        railLines={exampleCity([10, 50])}
+        loadWalk={async () => walk}
+        fetchWalkTiles={tiles}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^A: / }));
+    act(() => map.click(offset([10, 50], -2600, -300)));
+    act(() => map.click(offset([10, 50], 300, 1650)));
+    await waitFor(() => expect(planWithWalks).toHaveBeenCalled());
+    // The first answer is the planner's own estimate; the streets replace it once they are loaded.
+    expect(plan).toHaveBeenCalled();
+    const walks = planWithWalks.mock.calls.at(-1)![1];
+    expect(walks.access.length).toBeGreaterThan(0);
+    expect(walks.egress.length).toBeGreaterThan(0);
+    expect(walks.access[0]).toMatchObject({ distance_m: 640, duration_s: 512 });
+    expect(tiles).toHaveBeenCalled();
+    expect(added.length).toBe(tiles.mock.calls.length);
+    expect(screen.getByText(/Walks from A and to B follow the streets/)).toBeTruthy();
+    // The map draws the walk to the first stop along its path.
+    const [, drawn, paths] = vi.mocked(drawJourney).mock.calls.at(-1)!;
+    const first = drawn!.legs[0] as Extract<Leg, { type: "walk" }>;
+    const stopId = walks.access[0]!.stop_id;
+    expect(paths!.walk!({ ...first, to: { ...first.to, stop_id: stopId } })).toHaveLength(3);
+  });
+
+  it("says so when the streets do not load and keeps the straight-line walks", async () => {
+    const { loader, plan } = fakeLoader();
+    const planWithWalks = vi.fn();
+    const withWalks: PlannerLoader = async (tt, settings) => ({
+      ...(await loader(tt, settings)),
+      planWithWalks,
+    });
+    const map = fakeMap();
+    render(
+      <JourneyPlanner
+        map={map.map}
+        loadPlanner={withWalks}
+        railLines={exampleCity([10, 50])}
+        loadWalk={async () => {
+          throw new Error("offline");
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^A: / }));
+    act(() => map.click(offset([10, 50], -2600, -300)));
+    act(() => map.click(offset([10, 50], 300, 1650)));
+    await waitFor(() =>
+      expect(screen.getByText(/could not be loaded, so walks are straight-line/)).toBeTruthy(),
+    );
+    expect(plan).toHaveBeenCalled();
+    expect(planWithWalks).not.toHaveBeenCalled();
+    expect(screen.getByTestId("total").textContent).toBe("21 min");
   });
 });

@@ -1012,7 +1012,10 @@ export const editorsZh = {
   "jp.set.sameName": "同名站点视为同一车站的范围（米）",
   "jp.set.minChange": "同站换乘时间（秒）",
   "jp.set.maxRides": "最多乘坐车辆数",
-  "jp.walkNote": "在步行网络建成之前，步行距离按直线距离 × 1.3 计算。默认值来自假设库。",
+  "jp.walkNote": "无法加载 A 和 B 周围的街道，因此步行按直线距离 × 1.3 计算。默认值来自假设库。",
+  "jp.walkStreets":
+    "从 A 出发和到达 B 的步行沿街道行走，并计入坡度和信号灯过街处的等待。换乘时的步行按直线距离 × 1.3 计算。默认值来自假设库。",
+  "jp.walkStreetsLoading": "正在加载步行所需的街道…",
   "jp.slopeNote": "步行时间按两端之间的坡度计算（Tobler 徒步函数与地形高程）：上坡和陡下坡耗时更长。",
   "jp.slopeNoHeights": "地形高程未能加载，因此步行按平地计算。",
 

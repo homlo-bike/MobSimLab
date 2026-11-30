@@ -459,6 +459,28 @@ impl WalkAnalysis {
         Ok(g.catchment_geojson(&stops, max_minutes, &settings))
     }
 
+    /// Purpose: the quickest walks between one point and several others, with their paths (journey
+    /// planner). Inputs: the point, the others as JSON `[[lon, lat], ...]`, whether people walk away
+    /// from the point, the longest walk in seconds, settings (JSON).
+    /// Output: JSON list of `walk::WalkPath` or `null` per other point.
+    pub fn walk_paths(
+        &self,
+        lon: f64,
+        lat: f64,
+        others_json: &str,
+        away: bool,
+        limit_s: f64,
+        settings_json: &str,
+    ) -> Result<String, JsValue> {
+        let g = self.graph.as_ref().ok_or_else(no_walk_graph)?;
+        let others: Vec<[f64; 2]> = parse_json("points", others_json)?;
+        let settings: WalkSettings = parse_json("settings", settings_json)?;
+        Ok(
+            serde_json::to_string(&g.walk_paths([lon, lat], &others, away, limit_s, &settings))
+                .unwrap_or_default(),
+        )
+    }
+
     /// Purpose: suggest new stop locations (JSON `walk::SuggestRequest`). Output: JSON `SuggestResult`.
     pub fn suggest_stops(&self, request_json: &str) -> Result<String, JsValue> {
         let g = self.graph.as_ref().ok_or_else(no_walk_graph)?;

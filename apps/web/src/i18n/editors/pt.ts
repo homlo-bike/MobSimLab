@@ -1095,7 +1095,10 @@ export const editorsPt = {
   "jp.set.minChange": "Baldeação na mesma parada (s)",
   "jp.set.maxRides": "Máximo de veículos",
   "jp.walkNote":
-    "As caminhadas são a distância em linha reta × 1,3 até que a rede de pedestres exista. Os valores padrão vêm da biblioteca de premissas.",
+    "Não foi possível carregar as ruas em redor de A e B, por isso os percursos a pé são a distância em linha reta × 1,3. Os valores predefinidos vêm da biblioteca de pressupostos.",
+  "jp.walkStreets":
+    "Os percursos a pé a partir de A e até B seguem as ruas, com os seus declives e as esperas nas travessias com semáforo. Os percursos a pé num transbordo são a distância em linha reta × 1,3. Os valores predefinidos vêm da biblioteca de pressupostos.",
+  "jp.walkStreetsLoading": "A carregar as ruas para os percursos a pé…",
   "jp.slopeNote":
     "As caminhadas são calculadas no declive entre as suas duas pontas (função de caminhada de Tobler com as alturas do terreno): a subir e em descidas íngremes demoram mais.",
   "jp.slopeNoHeights":

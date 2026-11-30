@@ -29,6 +29,13 @@ import {
   type StreetLineInput,
 } from "./network";
 import { ProfileChart } from "./ProfileChart";
+import { NO_RIDE_SOURCES, ridePath, type RideSources } from "./rides";
+import { useStreetWalks, walkLegPath } from "./walks";
+import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
+import type { WalkEngineLoader, WalkTileFetcher } from "../walk/types";
+import { loadRailEngine } from "../railways/engine";
+import type { Network, RailEngineLoader } from "../railways/types";
+import type { LineView } from "../street-lines/types";
 import type {
   Journey,
   Leg,
@@ -77,6 +84,14 @@ interface Props {
   loadGtfs?: GtfsEngineLoader;
   /** Ground heights at points, so walks are timed on their slope; tests inject a fake. */
   fetchHeights?: HeightFetcher;
+  /** The railway as drawn: rides on its lines are drawn along its tracks. */
+  railway?: Network | null;
+  /** Rail engine loader (the tracks' centre lines); tests inject one. */
+  loadRail?: RailEngineLoader;
+  /** Walk network loader, so walks follow the streets; `null` keeps the straight-line estimate. Tests inject one. */
+  loadWalk?: WalkEngineLoader | null;
+  /** Fetches the walkable ways of one street tile; tests inject one. */
+  fetchWalkTiles?: WalkTileFetcher;
   /** The project's own lines on every day type, for the GTFS download (weekday only when absent). */
   allDayFeed?: AllDayFeed;
 }
@@ -109,6 +124,7 @@ interface Planned {
 }
 const NOT_PLANNED: Planned = { plan: null, error: null };
 const NO_PROFILE: ProfilePoint[] = [];
+const NO_STOPS: Timetable["stops"] = [];
 const EMPTY_TT: Timetable = { stops: [], routes: [], trips: [], transfers: [], frequency_patterns: [] };
 
 /** One line of the itinerary: a walk, a ride, or a change (walk and wait between two rides). */
@@ -221,6 +237,10 @@ export function JourneyPlanner({
   loadGtfs,
   allDayFeed,
   fetchHeights = fetchGroundHeights,
+  railway = null,
+  loadRail = loadRailEngine,
+  loadWalk = loadWalkEngine,
+  fetchWalkTiles = fetchWalkTile,
 }: Props) {
   const { t, tn } = useI18n();
   const engineText = useEngineText();
@@ -337,13 +357,29 @@ export function JourneyPlanner({
     };
   }, [routed, settings, sameNameM, projectSettings, loadPlanner]);
 
+  // The walks from A and to B along the streets; until they are loaded the planner's own estimate applies.
+  const effective = { ...projectSettings, ...settings };
+  const streetWalks = useStreetWalks({
+    a,
+    b,
+    stops: routed?.stops ?? NO_STOPS,
+    maxAccessM: effective.max_access_m ?? 1000,
+    maxWalkOnlyM: effective.max_walk_only_m ?? 3000,
+    walkSpeedKmh: effective.walk_speed_kmh ?? 4.5,
+    walkSlopeK: effective.walk_slope_k ?? 3.5,
+    loadWalk: engine?.planWithWalks ? loadWalk : null,
+    fetchTile: fetchWalkTiles,
+    fetchHeights,
+  });
+  const walks = streetWalks.walks?.walks ?? null;
   const time = parseClock(timeText);
   const planned = useAnswer(
     (): Planned | Promise<Planned> => {
       if (!engine || !a || !b || time === null) return NOT_PLANNED;
       const failed = (err: unknown): Planned => ({ plan: null, error: engineErrorText(err) });
       try {
-        const plan = engine.plan({ from: a, to: b, time_s: time, mode, ...pointHeights(aZ, bZ) });
+        const q = { from: a, to: b, time_s: time, mode, ...pointHeights(aZ, bZ) };
+        const plan = walks && engine.planWithWalks ? engine.planWithWalks(q, walks) : engine.plan(q);
         return plan instanceof Promise
           ? plan.then((p) => ({ plan: p, error: null }), failed)
           : { plan, error: null };
@@ -352,7 +388,7 @@ export function JourneyPlanner({
       }
     },
     NOT_PLANNED,
-    [engine, a, b, time, mode, aZ, bZ],
+    [engine, a, b, time, mode, aZ, bZ, walks],
   );
   const plan = planned.plan;
   useEffect(() => setChosen(0), [plan]);
@@ -360,7 +396,7 @@ export function JourneyPlanner({
     (): ProfilePoint[] | Promise<ProfilePoint[]> => {
       if (!engine || !a || !b) return NO_PROFILE;
       try {
-        const points = engine.profile({
+        const q = {
           from: a,
           to: b,
           mode,
@@ -368,14 +404,16 @@ export function JourneyPlanner({
           end_s: PROFILE_END,
           step_s: stepMin * 60,
           ...pointHeights(aZ, bZ),
-        });
+        };
+        const points =
+          walks && engine.profileWithWalks ? engine.profileWithWalks(q, walks) : engine.profile(q);
         return points instanceof Promise ? points.catch(() => NO_PROFILE) : points;
       } catch {
         return NO_PROFILE;
       }
     },
     NO_PROFILE,
-    [engine, a, b, mode, stepMin, aZ, bZ],
+    [engine, a, b, mode, stepMin, aZ, bZ, walks],
   );
   const journey = plan?.journeys[chosen] ?? null;
 
@@ -388,9 +426,42 @@ export function JourneyPlanner({
   useEffect(() => {
     if (map) drawNetwork(map, timetable ?? EMPTY_TT);
   }, [map, timetable]);
+  // Rides are drawn along their street line or the railway's tracks, walks along the streets.
+  const [tracks, setTracks] = useState<LonLat[][]>([]);
+  const railKey = drawnRail && railway?.tracks?.length ? JSON.stringify(railway) : "";
   useEffect(() => {
-    if (map) drawJourney(map, journey);
-  }, [map, journey]);
+    if (!railKey) {
+      setTracks([]);
+      return;
+    }
+    let live = true;
+    void loadRail()
+      .then((e) => {
+        try {
+          const view = e.build(JSON.parse(railKey) as Network, null);
+          if (live) setTracks(view.tracks.map((t) => t.centre).filter((c) => c.length >= 2));
+        } finally {
+          e.dispose();
+        }
+      })
+      .catch(() => live && setTracks([]));
+    return () => {
+      live = false;
+    };
+  }, [railKey, loadRail]);
+  const rideSources: RideSources = useMemo(() => {
+    const lines = new Map<string, LineView>();
+    streetLines.forEach((l, i) => lines.set(`s${i}:street-${l.name}`, l.view));
+    return lines.size || tracks.length ? { street: lines, tracks } : NO_RIDE_SOURCES;
+  }, [streetLines, tracks]);
+  const walkPaths = streetWalks.walks?.paths;
+  useEffect(() => {
+    if (map)
+      drawJourney(map, journey, {
+        walk: (l) => walkLegPath(l, walkPaths),
+        ride: (l) => ridePath(l, rideSources),
+      });
+  }, [map, journey, walkPaths, rideSources]);
   const shownZones = useMemo(
     () => demandZones.filter((z) => !skipped.has(`zone:${z.id}`)),
     [demandZones, skipped],
@@ -922,7 +993,15 @@ export function JourneyPlanner({
                 </label>
               ))}
             </div>
-            <p className="mt-2 text-slate-600">{t("jp.walkNote")}</p>
+            <p className="mt-2 text-slate-600" role="status">
+              {t(
+                streetWalks.state === "failed"
+                  ? "jp.walkNote"
+                  : streetWalks.state === "loading"
+                    ? "jp.walkStreetsLoading"
+                    : "jp.walkStreets",
+              )}
+            </p>
             <p className="mt-1 text-slate-600">{t(heightsFailed ? "jp.slopeNoHeights" : "jp.slopeNote")}</p>
           </details>
         </div>

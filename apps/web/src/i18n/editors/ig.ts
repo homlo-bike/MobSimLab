@@ -1051,7 +1051,10 @@ export const editorsIg = {
   "jp.set.minChange": "Mgbanwe n'otu ebe nkwụsị (s)",
   "jp.set.maxRides": "Ọnụ ọgụgụ ụgbọ kacha",
   "jp.walkNote":
-    "Ije ụkwụ bụ ogologo ahịrị kwụ ọtọ × 1.3 ruo mgbe netwọk ije ụkwụ dị. Uru ndabara si n'ọbá akwụkwọ echiche.",
+    "Enweghị ike ibudata okporo ụzọ ndị gbara A na B gburugburu, ya mere ije ụkwụ bụ ogologo ahịrị kwụ ọtọ × 1.3. Ụkpụrụ ndabara si n'ọbá akwụkwọ echiche.",
+  "jp.walkStreets":
+    "Ije ụkwụ site na A na ruo B na-eso okporo ụzọ, tinyere mkpọda ha na nchere n'ebe ngafe nwere ọkụ. Ije ụkwụ mgbe a na-agbanwe ụgbọ bụ ogologo ahịrị kwụ ọtọ × 1.3. Ụkpụrụ ndabara si n'ọbá akwụkwọ echiche.",
+  "jp.walkStreetsLoading": "Na-ebudata okporo ụzọ maka ije ụkwụ…",
   "jp.slopeNote":
     "A na-agụ oge ije n'ugwu dị n'etiti nsọtụ ya abụọ (ọrụ ije Tobler na ịdị elu ala): ịrị elu na ịrịda nke siri ike na-ewe ogologo oge.",
   "jp.slopeNoHeights": "Ịdị elu ala ebughị, ya mere a na-agụ ije dị ka ala dị larịị.",
