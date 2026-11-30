@@ -11,6 +11,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
+import type { Request } from "express";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { addToLogContext, currentLogContext } from "../logging/context";
 import { APP_CONFIG } from "../config/config.module";
@@ -68,7 +69,7 @@ export class AccessGuard implements CanActivate {
     addToLogContext({ userId: req.session?.actor.userId });
 
     const unsafe = !SAFE_METHODS.has(req.method);
-    if (unsafe && !this.sameOrigin(req)) {
+    if (unsafe && !sameOrigin(req, this.config.publicUrl.origin)) {
       this.refused(req, "cross-origin request");
       throw new ForbiddenException("cross-origin request refused");
     }
@@ -111,18 +112,20 @@ export class AccessGuard implements CanActivate {
       `request refused: ${why} (${req.method} ${req.path}, client ${this.sessions.ipHash(req.ip) ?? "unknown"})`,
     );
   }
+}
 
-  /** Purpose: Origin check for state-changing requests; falls back to Referer, refuses when both are absent. */
-  private sameOrigin(req: MslRequest): boolean {
-    const expected = this.config.publicUrl.origin;
-    const origin = req.header("origin");
-    if (origin) return origin === expected;
-    const referer = req.header("referer");
-    if (!referer) return false;
-    try {
-      return new URL(referer).origin === expected;
-    } catch {
-      return false;
-    }
+/**
+ * Purpose: Origin check for state-changing requests; falls back to Referer, refuses when both are absent.
+ * Inputs: the request and the instance's public origin.
+ */
+export function sameOrigin(req: Request, expected: string): boolean {
+  const origin = req.header("origin");
+  if (origin) return origin === expected;
+  const referer = req.header("referer");
+  if (!referer) return false;
+  try {
+    return new URL(referer).origin === expected;
+  } catch {
+    return false;
   }
 }

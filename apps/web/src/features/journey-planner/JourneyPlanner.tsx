@@ -6,6 +6,7 @@ import { tNow, useI18n } from "../../i18n/i18n";
 import { type AllDayFeed, GtfsSection } from "../gtfs/GtfsSection";
 import { feedTimetable } from "../gtfs/toLines";
 import type { GtfsEngineLoader, GtfsFeed, GtfsNetworkDoc } from "../gtfs/types";
+import { useAnswer } from "../../shell/useAnswer";
 import { loadWasmPlanner } from "./engine";
 import {
   fetchGroundHeights,
@@ -101,6 +102,13 @@ function inRing(p: LonLat, ring: readonly LonLat[]): boolean {
 const formatHeadway = (s: number) =>
   s < 120 ? tNow("jp.s", { n: Math.round(s) }) : tNow("jp.min", { n: Math.round(s / 60) });
 
+/** What the planner answered for A, B and the time: journeys, or why there are none. */
+interface Planned {
+  plan: Plan | null;
+  error: string | null;
+}
+const NOT_PLANNED: Planned = { plan: null, error: null };
+const NO_PROFILE: ProfilePoint[] = [];
 const EMPTY_TT: Timetable = { stops: [], routes: [], trips: [], transfers: [], frequency_patterns: [] };
 
 /** One line of the itinerary: a walk, a ride, or a change (walk and wait between two rides). */
@@ -313,11 +321,13 @@ export function JourneyPlanner({
     let alive = true;
     let made: PlannerEngine | null = null;
     loadPlanner(routed, { same_name_station_m: sameNameM, ...projectSettings, ...settings })
-      .then((e) => {
+      .then(async (e) => {
         made = e;
         if (!alive) return e.dispose();
+        const s = await e.summary();
+        if (!alive) return;
         setEngine(e);
-        setSummary(e.summary());
+        setSummary(s);
         setError(null);
       })
       .catch((err) => setError(tNow("jp.engineFailed", { error: engineErrorText(err) })));
@@ -328,35 +338,45 @@ export function JourneyPlanner({
   }, [routed, settings, sameNameM, projectSettings, loadPlanner]);
 
   const time = parseClock(timeText);
-  const planned = useMemo((): { plan: Plan | null; error: string | null } => {
-    if (!engine || !a || !b || time === null) return { plan: null, error: null };
-    try {
-      return {
-        plan: engine.plan({ from: a, to: b, time_s: time, mode, ...pointHeights(aZ, bZ) }),
-        error: null,
-      };
-    } catch (err) {
-      return { plan: null, error: engineErrorText(err) };
-    }
-  }, [engine, a, b, time, mode, aZ, bZ]);
+  const planned = useAnswer(
+    (): Planned | Promise<Planned> => {
+      if (!engine || !a || !b || time === null) return NOT_PLANNED;
+      const failed = (err: unknown): Planned => ({ plan: null, error: engineErrorText(err) });
+      try {
+        const plan = engine.plan({ from: a, to: b, time_s: time, mode, ...pointHeights(aZ, bZ) });
+        return plan instanceof Promise
+          ? plan.then((p) => ({ plan: p, error: null }), failed)
+          : { plan, error: null };
+      } catch (err) {
+        return failed(err);
+      }
+    },
+    NOT_PLANNED,
+    [engine, a, b, time, mode, aZ, bZ],
+  );
   const plan = planned.plan;
   useEffect(() => setChosen(0), [plan]);
-  const profile: ProfilePoint[] = useMemo(() => {
-    if (!engine || !a || !b) return [];
-    try {
-      return engine.profile({
-        from: a,
-        to: b,
-        mode,
-        start_s: PROFILE_START,
-        end_s: PROFILE_END,
-        step_s: stepMin * 60,
-        ...pointHeights(aZ, bZ),
-      });
-    } catch {
-      return [];
-    }
-  }, [engine, a, b, mode, stepMin, aZ, bZ]);
+  const profile = useAnswer(
+    (): ProfilePoint[] | Promise<ProfilePoint[]> => {
+      if (!engine || !a || !b) return NO_PROFILE;
+      try {
+        const points = engine.profile({
+          from: a,
+          to: b,
+          mode,
+          start_s: PROFILE_START,
+          end_s: PROFILE_END,
+          step_s: stepMin * 60,
+          ...pointHeights(aZ, bZ),
+        });
+        return points instanceof Promise ? points.catch(() => NO_PROFILE) : points;
+      } catch {
+        return NO_PROFILE;
+      }
+    },
+    NO_PROFILE,
+    [engine, a, b, mode, stepMin, aZ, bZ],
+  );
   const journey = plan?.journeys[chosen] ?? null;
 
   // Map layers, network and journey drawing.

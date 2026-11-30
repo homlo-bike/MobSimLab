@@ -18,6 +18,7 @@ import type {
   TileFetcher,
   VehicleProfile,
 } from "./types";
+import { awayCalls, canRunAway } from "../../shell/awayCalls";
 import { withProject } from "../../geodata/projectData";
 import { fetchTileWithRetry } from "../../geodata/tileFetch";
 
@@ -120,9 +121,32 @@ export async function fetchMainTiles(): Promise<CorridorTiles> {
 /**
  * Purpose: the walk analysis of the GIS tab (walk coverage, gaps and stop spacing, ADR-0035 §5–§6), on the
  * same street-routing WebAssembly module as the street line tool.
- * Output: an engine with no walk network; walk tiles are added with `addOsm` and `build`.
+ * Output: an engine with no walk network; walk tiles are added with `addOsm` and `build`. It runs in a Web
+ * Worker (walk.worker.ts) where the browser has them, so building the network and working out the coverage do not
+ * hold the page; `dispose` ends the worker.
  */
 export const loadWalkEngine: WalkEngineLoader = async () => {
+  if (canRunAway()) {
+    const away = awayCalls(
+      new Worker(new URL("./walk.worker.ts", import.meta.url), { type: "module" }),
+      "the walk analysis stopped",
+    );
+    const json = async <T>(method: string, ...args: unknown[]) =>
+      JSON.parse(await away.call<string>(method, ...args)) as T;
+    return {
+      addOsm: (xml) => away.call<void>("add_osm", xml),
+      setJunctions: (j) => away.call<void>("set_junctions", JSON.stringify(j)),
+      build: () => away.call<void>("build"),
+      ready: () => away.call<boolean>("ready"),
+      heightCells: (cellM) => json<[number, number][]>("height_cells", cellM),
+      setHeights: (cellM, heights) => away.call<number>("set_heights", cellM, JSON.stringify(heights)),
+      coverage: (req) => json<CoverageResult>("coverage", JSON.stringify(req)),
+      catchment: (stops, maxMinutes, settings) =>
+        json<CatchmentGeoJson>("catchment", JSON.stringify(stops), maxMinutes, JSON.stringify(settings)),
+      spacing: (req) => json<SpacingResult>("spacing", JSON.stringify(req)),
+      dispose: () => away.end(),
+    } satisfies WalkEngine;
+  }
   const wasm = await initWasm();
   const w = new wasm.WalkAnalysis();
   return {

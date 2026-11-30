@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   ConflictException,
   Controller,
@@ -23,6 +22,7 @@ import { DATABASE, type Database, INSTANCE_ROLES, MAPPABLE_ROLES } from "../db/d
 import { Requires } from "../iam/requires";
 import { mayManage } from "../iam/roles";
 import { type AdminActor, UsersService } from "./users.service";
+import { parse } from "../http/parse";
 
 const uuid = z.uuid();
 const listQuery = z.strictObject({
@@ -57,13 +57,6 @@ const auditQuery = z.strictObject({
   before: z.coerce.number().int().min(1).optional(),
   limit: z.coerce.number().int().min(1).max(200).default(50),
 });
-
-/** Purpose: parse input with a zod schema; 400 with the issue messages on failure. */
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /**
  * Administration API (05 §3.2, §4): users, sign-up rules, group mappings and the audit log.

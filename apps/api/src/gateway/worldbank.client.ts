@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * World Bank Indicators API client (World Development Indicators): a provider of the outbound gateway
@@ -8,7 +9,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_WORLDBANK_URL = "https://api.worldbank.org/v2";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 const DAY_MS = 24 * 3600 * 1000;
 

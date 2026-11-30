@@ -1,0 +1,88 @@
+import { type EngineMsg, errorWithMsg } from "../i18n/engine";
+
+/**
+ * Calls to an engine that lives in a Web Worker, so the page keeps painting and answering input while it works.
+ * Each call is one message `{id, method, args}`; the worker answers `{id, out}` or `{id, error, msg}` in the
+ * order the calls arrived (see `answerCalls`). Ending the calls ends the worker and fails those still waiting.
+ */
+
+/** A call as the worker receives it. */
+export interface AwayMessage {
+  id: number;
+  method: string;
+  args: unknown[];
+}
+
+type Answer = { id: number } & ({ out: unknown } | { error: string; msg?: EngineMsg });
+
+/** Sends calls to a worker and ends it. */
+export interface AwayCalls {
+  /** Purpose: run one method in the worker. Output: its answer. Rejects with the engine's error. */
+  call<T>(method: string, ...args: unknown[]): Promise<T>;
+  /** Purpose: end the worker; calls still waiting fail. */
+  end(): void;
+}
+
+/** Purpose: whether engines can run away from the page here (not in tests or very old browsers). */
+export const canRunAway = () => typeof Worker !== "undefined";
+
+/**
+ * Purpose: the calls of a worker. Inputs: the worker (already started) and what stopped means in words, for the
+ * error of calls that were waiting. Side effects: takes over the worker's `onmessage` and `onerror`.
+ */
+export function awayCalls(worker: Worker, stoppedText: string): AwayCalls {
+  let next = 0;
+  let ended = false;
+  const waiting = new Map<number, { resolve: (out: unknown) => void; reject: (e: Error) => void }>();
+  const fail = (e: Error) => {
+    const all = [...waiting.values()];
+    waiting.clear();
+    for (const w of all) w.reject(e);
+  };
+  worker.onmessage = (e: MessageEvent<Answer>) => {
+    const w = waiting.get(e.data.id);
+    if (!w) return;
+    waiting.delete(e.data.id);
+    if ("error" in e.data) w.reject(errorWithMsg(e.data.error, e.data.msg));
+    else w.resolve(e.data.out);
+  };
+  worker.onerror = (e) => fail(new Error(e.message || stoppedText));
+  return {
+    call: <T>(method: string, ...args: unknown[]) =>
+      new Promise<T>((resolve, reject) => {
+        if (ended) return reject(new Error(stoppedText));
+        const id = next++;
+        waiting.set(id, { resolve: resolve as (out: unknown) => void, reject });
+        worker.postMessage({ id, method, args } satisfies AwayMessage);
+      }),
+    end: () => {
+      if (ended) return;
+      ended = true;
+      worker.terminate();
+      fail(new Error(stoppedText));
+    },
+  };
+}
+
+/**
+ * Purpose: the worker's side: answer each call with `run`'s result, one after the other in the order they
+ * arrived. An engine error carries its message (engine_msg::js_error), so the page can show it in its language.
+ * Inputs: the worker's global scope and what runs a call.
+ */
+export function answerCalls(
+  scope: { onmessage: ((e: MessageEvent<AwayMessage>) => void) | null; postMessage(m: unknown): void },
+  run: (method: string, args: unknown[]) => unknown,
+): void {
+  let queue: Promise<unknown> = Promise.resolve();
+  scope.onmessage = (e) => {
+    const { id, method, args } = e.data;
+    queue = queue.then(async () => {
+      try {
+        scope.postMessage({ id, out: await run(method, args) });
+      } catch (err) {
+        const msg = err instanceof Error ? (err as Error & { msg?: unknown }).msg : undefined;
+        scope.postMessage({ id, error: err instanceof Error ? err.message : String(err), msg });
+      }
+    });
+  };
+}

@@ -11,7 +11,7 @@ import {
   serviceSchema,
   stopsBbox,
 } from "./scenario";
-import { journeyPlanner, streetRouting, type WalkAnalysisWasm } from "./wasm";
+import { newJourneyPlanner, newWalkAnalysis, type Remote, type WalkAnalysisWasm } from "./wasm";
 
 /**
  * Deterministic analyses on agent scenarios (ADR-0035 §5–§7): stop spacing, walk coverage with the
@@ -198,7 +198,7 @@ export class AnalysisService {
     const area = this.studyArea(doc, reach);
     const w = await this.network.walkGraph(area);
     const raw = JSON.parse(
-      w.coverage(
+      await w.coverage(
         JSON.stringify({
           stops: doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat })),
           groups,
@@ -272,7 +272,7 @@ export class AnalysisService {
     const area = this.studyArea(doc, (minutes / 60) * settings.walk_speed_kmh * 1000);
     const w = await this.network.walkGraph(area);
     const gj = JSON.parse(
-      w.catchment(
+      await w.catchment(
         JSON.stringify(stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat }))),
         minutes,
         JSON.stringify(settings),
@@ -286,7 +286,7 @@ export class AnalysisService {
     const lines = doc.lines.filter((l) => !lineId || l.id === lineId);
     if (lineId && lines.length === 0) throw new NetworkError(`no line ${lineId}`);
     const byId = new Map(doc.stops.map((s) => [s.id, s]));
-    let w: WalkAnalysisWasm | null = null;
+    let w: Remote<WalkAnalysisWasm> | null = null;
     let walkNote: string | null = null;
     if (onFoot && lines.length) {
       try {
@@ -297,22 +297,23 @@ export class AnalysisService {
         walkNote = `on-foot distances left out: ${e.message}`;
       }
     }
-    const spacingOf = (req: object) => {
-      if (w) return JSON.parse(w.spacing(JSON.stringify(req))) as SpacingResult;
+    const spacingOf = async (req: object) => {
+      if (w) return JSON.parse(await w.spacing(JSON.stringify(req))) as SpacingResult;
       // Spacing does not need a walk graph; use a throw-away analysis object.
-      const tmp = new (streetRouting().WalkAnalysis)();
+      const tmp = await newWalkAnalysis();
       try {
-        return JSON.parse(tmp.spacing(JSON.stringify(req))) as SpacingResult;
+        return JSON.parse(await tmp.spacing(JSON.stringify(req))) as SpacingResult;
       } finally {
         tmp.free();
       }
     };
     const all: number[] = [];
-    const out = lines.map((l) => {
+    const out = [];
+    for (const l of lines) {
       const r = doc.routed[l.id];
       const d = modeDefaults(l.mode);
       const dir = r?.directions[0];
-      const res = spacingOf({
+      const res = await spacingOf({
         stops: l.stop_ids.map((id) => {
           const s = byId.get(id)!;
           return { id: s.id, lon: s.lon, lat: s.lat };
@@ -322,7 +323,7 @@ export class AnalysisService {
         settings: this.settings({}),
       });
       all.push(...res.segments.map((s) => s.along_m));
-      return {
+      out.push({
         line: l.id,
         mode: l.mode,
         measured_along: res.geometry === "route" ? "routed path" : "straight line between stops",
@@ -333,8 +334,8 @@ export class AnalysisService {
         too_long: res.long,
         histogram: res.histogram,
         segments: res.segments,
-      };
-    });
+      });
+    }
     return {
       lines: out,
       note: walkNote,
@@ -370,7 +371,7 @@ export class AnalysisService {
     const w = await this.network.walkGraph(area);
     const cands = thin(candidates, 400);
     const r = JSON.parse(
-      w.suggest_stops(
+      await w.suggest_stops(
         JSON.stringify({
           existing: doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat })),
           candidates: cands,
@@ -502,11 +503,16 @@ export class AnalysisService {
    * Purpose: plan journeys A → B on the scenario with the journey planner (ADR-0034).
    * Output: the fastest journey and alternatives with fewer changes, summarised.
    */
-  planJourney(doc: ScenarioDoc, from: LonLat, to: LonLat, timeS: number, mode: "depart_at" | "arrive_by") {
-    const mod = journeyPlanner();
-    const p = new mod.JourneyPlanner(JSON.stringify(this.timetable(doc)), "{}");
+  async planJourney(
+    doc: ScenarioDoc,
+    from: LonLat,
+    to: LonLat,
+    timeS: number,
+    mode: "depart_at" | "arrive_by",
+  ) {
+    const p = await newJourneyPlanner(JSON.stringify(this.timetable(doc)), "{}");
     try {
-      const plan = JSON.parse(p.plan(JSON.stringify({ from, to, time_s: timeS, mode }))) as {
+      const plan = JSON.parse(await p.plan(JSON.stringify({ from, to, time_s: timeS, mode }))) as {
         journeys: Journey[];
       };
       return plan.journeys.map(summariseJourney);
@@ -590,9 +596,9 @@ export class AnalysisService {
       notes.push(`coverage left out: ${e.message}`);
     }
     if (o.odPairs?.length) {
-      const times = o.odPairs.map(
-        ([a, b]) => this.planJourney(doc, a, b, o.departS ?? 8 * 3600, "depart_at")[0],
-      );
+      const times = [];
+      for (const [a, b] of o.odPairs)
+        times.push((await this.planJourney(doc, a, b, o.departS ?? 8 * 3600, "depart_at"))[0]);
       const ok = times.filter((j): j is JourneySummary => Boolean(j));
       kpi.median_journey_min = ok.length ? median(ok.map((j) => j.total_min)) : null;
       kpi.journeys_found = `${ok.length} of ${times.length}`;

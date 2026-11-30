@@ -22,6 +22,7 @@ import { TileError, validTile } from "./esri.client";
 import { MapLayersService } from "./map-layers.service";
 import { isXyzTemplate, MAX_ZOOM } from "./ogc";
 import { keyInQuery, serviceUrlAllowed } from "./ogc.client";
+import { parse } from "../http/parse";
 
 /** A secret is one line: no line breaks or other control characters. */
 const secret = z
@@ -121,12 +122,6 @@ const addBody = z
   .refine(xyzNeedsTemplate, templateMessage);
 const uuid = z.uuid({ error: "no such service" });
 const tileNumber = z.coerce.number().int();
-
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 function rethrow(e: unknown): never {
   if (e instanceof TileError) throw new HttpException(e.message, e.status);

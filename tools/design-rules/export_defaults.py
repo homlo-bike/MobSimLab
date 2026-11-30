@@ -20,11 +20,12 @@ per rail mode, so a project can choose which it uses.
 
 from __future__ import annotations
 
-import argparse
-import importlib.util
 import json
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "assumptions"))
+from export_common import assumption_check, run
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "apps" / "web" / "src" / "workspace" / "design-rules.generated.json"
@@ -86,17 +87,6 @@ SWITCH_FIELDS = (
     "radius_m",
     "diverging_speed_kmh",
 )
-
-
-def assumption_check():
-    """tools/assumptions/check.py as a module (its parameter loader, mode list and resolve rule)."""
-    spec = importlib.util.spec_from_file_location(
-        "assumption_check", ROOT / "tools" / "assumptions" / "check.py"
-    )
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def render() -> str:
@@ -168,22 +158,7 @@ def render() -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true")
-    a = ap.parse_args()
-    text = render()
-    if a.check:
-        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
-            print(
-                f"{OUT.relative_to(ROOT)} is stale; run tools/design-rules/export_defaults.py",
-                file=sys.stderr,
-            )
-            return 1
-        print("OK: design rule defaults up to date")
-        return 0
-    OUT.write_text(text, encoding="utf-8")
-    print(f"Wrote {OUT.relative_to(ROOT)}")
-    return 0
+    return run(OUT, render, "design-rules", "design rule defaults")
 
 
 if __name__ == "__main__":

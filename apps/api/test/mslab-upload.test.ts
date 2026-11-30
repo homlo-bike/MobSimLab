@@ -10,7 +10,7 @@ function app(maxBytes: number, signedIn = true) {
   const a = express();
   a.use(
     "/import",
-    mslabUpload(maxBytes, async () => signedIn),
+    mslabUpload(maxBytes, async () => (signedIn ? "user-1" : null)),
   );
   a.post("/import", (req, res) => {
     const body = req.body as unknown;
@@ -51,6 +51,30 @@ describe(".mslab uploads", () => {
     const r = await request(a).post("/import").set("Content-Type", "application/octet-stream").send("x");
     expect(r.status).toBe(401);
     expect(seen.file).toBeUndefined();
+  });
+
+  it("lets one person upload one file at a time (code review S3)", async () => {
+    let release = () => {};
+    const held = new Promise<void>((ok) => (release = ok));
+    const a = express();
+    a.use(
+      "/import",
+      mslabUpload(1024, async () => "user-1"),
+    );
+    a.post("/import", async (_req, res) => {
+      await held;
+      res.json({ ok: true });
+    });
+    const send = () =>
+      request(a).post("/import").set("Content-Type", "application/octet-stream").send("file");
+    const first = send().then((r) => r);
+    await new Promise((ok) => setTimeout(ok, 100));
+    const second = await send();
+    expect(second.status).toBe(429);
+    release();
+    expect((await first).status).toBe(200);
+    await new Promise((ok) => setTimeout(ok, 50));
+    expect((await send()).status).toBe(200);
   });
 
   it("opens files up to 1 GB, or less where the instance says so", () => {

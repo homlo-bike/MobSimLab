@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Nager.Date public holidays API client: a provider of the outbound gateway (ADR-0017). The project calendar
@@ -9,7 +10,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_NAGER_URL = "https://date.nager.at/api/v3";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 const DAY_MS = 24 * 3600 * 1000;
 

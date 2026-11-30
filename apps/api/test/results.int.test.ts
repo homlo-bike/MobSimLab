@@ -117,5 +117,8 @@ describe("saved results", () => {
     expect((await as("alice").putRaw(url("noise", "dddd"), Buffer.from("{}"))).status).toBe(400);
     expect((await as("alice").putRaw(url("noise", "no spaces"), gzipSync("{}"))).status).toBe(400);
     expect((await as("alice").putRaw(url("timetable-x", "dddd"), gzipSync("{}"))).status).toBe(404);
+    // Starts like gzip but cannot be unpacked (code review S1).
+    const cut = gzipSync(JSON.stringify({ version: 1, cells: "x".repeat(5000) })).subarray(0, 40);
+    expect((await as("alice").putRaw(url("noise", "dddd"), cut)).status).toBe(400);
   });
 });

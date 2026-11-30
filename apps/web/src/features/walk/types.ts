@@ -99,21 +99,29 @@ export interface JunctionSignals {
   signals: boolean;
 }
 
+/**
+ * The walk analysis as the GIS tab sees it. In the browser it runs in a Web Worker, so every call but `dispose`
+ * may answer with a promise (also those without an answer): callers `await` each.
+ */
 export interface WalkEngine {
-  addOsm(xml: string): void;
+  addOsm(xml: string): unknown;
   /** The planner's junction setup (GIS tab): junctions given traffic lights or without them. Before `build`. */
-  setJunctions(junctions: JunctionSignals[]): void;
-  build(): void;
-  ready(): boolean;
+  setJunctions(junctions: JunctionSignals[]): unknown;
+  build(): unknown;
+  ready(): boolean | Promise<boolean>;
   /** Points to take ground heights at: the middle of every `cellM` square holding a node of the built network. */
-  heightCells(cellM: number): LonLat[];
+  heightCells(cellM: number): LonLat[] | Promise<LonLat[]>;
   /** Ground heights at `heightCells(cellM)`, in order (null: unknown); until the next `build`. Output: nodes given one. */
-  setHeights(cellM: number, heights: (number | null)[]): number;
-  coverage(req: CoverageRequest): CoverageResult;
+  setHeights(cellM: number, heights: (number | null)[]): number | Promise<number>;
+  coverage(req: CoverageRequest): CoverageResult | Promise<CoverageResult>;
   /** The walk network within `maxMinutes` of the stops, each edge with `minutes` to the nearest one. */
-  catchment(stops: StopPoint[], maxMinutes: number, settings: WalkSettings): CatchmentGeoJson;
+  catchment(
+    stops: StopPoint[],
+    maxMinutes: number,
+    settings: WalkSettings,
+  ): CatchmentGeoJson | Promise<CatchmentGeoJson>;
   /** Works without a walk network; then the on-foot distances stay empty. */
-  spacing(req: SpacingRequest): SpacingResult;
+  spacing(req: SpacingRequest): SpacingResult | Promise<SpacingResult>;
   dispose(): void;
 }
 

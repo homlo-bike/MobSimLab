@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Geofabrik extracts (06-gis §2.1, PBF path): the region index and the `.osm.pbf` downloads, through the outbound
@@ -11,7 +12,6 @@ import type { ReadableStream as WebReadableStream } from "node:stream/web";
  * Files are kept on the data volume and reused for `cacheDays`. Data © OpenStreetMap contributors, ODbL.
  */
 
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const INDEX_MAX_BYTES = 64 * 1024 * 1024;
 const INDEX_MAX_AGE_MS = 24 * 3600 * 1000;
 
