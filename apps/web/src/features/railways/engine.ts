@@ -27,6 +27,21 @@ function initWasm() {
 }
 
 /**
+ * Purpose: start loading what every railway calculation waits for first (the engine's WebAssembly module and
+ * the project's saved answers) as soon as a project opens, ahead of the map data its tabs ask for: a browser
+ * makes six requests to a server at a time, and the engine waited behind map tiles on the Damascus network.
+ * A load that fails is tried again by the calculation that needs it. Side effects: two requests.
+ */
+export function preloadRailEngine(): void {
+  // Tests load the module from disk themselves.
+  if (import.meta.env.MODE === "test") return;
+  void answersReady();
+  initWasm().catch(() => {
+    wasmModule = null;
+  });
+}
+
+/**
  * Purpose: wait for the browser's next task, so it can paint and answer input between long engine steps
  * (building and publishing a large railway takes a second or more each; the Tables tab froze on the
  * Damascus network, bug 21).
