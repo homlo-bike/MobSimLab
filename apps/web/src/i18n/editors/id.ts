@@ -42,6 +42,13 @@ export const editorsId = {
   "rail.islandPlatforms": "Peron pulau",
   "rail.drawingTrack": "Menggambar rel",
   "rail.newTrack": "Rel baru",
+  "rail.import.button": "Impor geometri jalur…",
+  "rail.import.hint":
+    "GeoJSON, KML, atau KMZ. Setiap garis dalam berkas menjadi satu jalur dengan pengaturan di atas. Stasiun dan wesel tidak dibuat.",
+  "rail.import.done": "Diimpor. Jalur: {tracks}. Titik sudut: {points} dari {read} dalam berkas.",
+  "rail.import.unreadable": "Berkas tidak dapat dibaca sebagai GeoJSON, KML, atau KMZ.",
+  "rail.import.noLines": "Berkas tidak berisi garis.",
+  "rail.import.tooLarge": "Berkas terlalu besar: paling banyak 50 MB, 2.000 garis, dan 20.000 titik sudut.",
   "rail.tracks": "Jumlah rel",
   "rail.single": "Tunggal",
   "rail.double": "Ganda",
@@ -1384,6 +1391,9 @@ export const editorsId = {
   "admin.group": "Grup",
   "admin.add": "Tambah",
   "admin.chainOk": "Rantai audit terverifikasi: tidak ada catatan yang diubah atau dihapus.",
+  "admin.logLevel": "Tingkat log server",
+  "admin.logLevelHint":
+    "Berlaku seketika dan sampai server dimulai ulang; setelah itu server kembali mulai dengan {start}. Pada DEBUG, setiap permintaan dicatat beserta durasinya.",
   "admin.chainBroken": "Rantai audit putus di catatan {n}: sebuah catatan mungkin telah diubah.",
   "admin.older": "Muat lebih banyak",
   "capacity.period.am": "Puncak pagi",

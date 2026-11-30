@@ -26,11 +26,11 @@ Switch between the country's currency and US dollars at the top.
 
 The unit costs are in 2023 international dollars (purchasing power parity), the basis the Transit Costs Project uses to compare countries; vehicles are in 2023 US dollars. The tables find the country at the project's location (OpenStreetMap boundaries) and read three values from the World Bank (World Development Indicators, CC BY 4.0):
 
-| Value | Indicator | Used for |
-|-------|-----------|----------|
-| Local currency per international $ | PA.NUS.PPP | Construction and operation |
-| Local currency per US$ | PA.NUS.FCRF | Vehicles, and the US$ view |
-| Price rise since 2023 | NY.GDP.DEFL.ZS (United States), latest ÷ 2023 | Everything |
+| Value                              | Indicator                                     | Used for                   |
+| ---------------------------------- | --------------------------------------------- | -------------------------- |
+| Local currency per international $ | PA.NUS.PPP                                    | Construction and operation |
+| Local currency per US$             | PA.NUS.FCRF                                   | Vehicles, and the US$ view |
+| Price rise since 2023              | NY.GDP.DEFL.ZS (United States), latest ÷ 2023 | Everything                 |
 
 Under **Country and prices** you can choose another country and enter your own value for each of the three. Leave a field empty to use the World Bank's value again. Without a location or World Bank data the tables stay in 2023 international dollars.
 

@@ -10,7 +10,7 @@ export const populationAm = {
   "pop.failed": "የሕዝብ ንብርብሮችን መጫን አልተቻለም፦ {error}",
   "pop.retry": "እንደገና ይሞክሩ",
   "pop.area.title": "የፕሮጀክት ክልል",
-  "pop.area.tooLarge": "ማስገባት ቢበዛ {max} ኪ.ሜ² ይሸፍናል፤ መጠባበቂያውን ይቀንሱ ወይም ያነሰ ይሳሉ።",
+  "pop.area.tooLarge": "ማስገባት ቢበዛ {max} ኪ.ሜ² ይሸፍናል፤ መጠባበቂያውን ይቀንሱ ወይም ያነሰ ይሳሉ። አስተዳዳሪ ይህን ገደብ ከፍ ማድረግ ይችላል።",
   "pop.primary.title": "ፕሮጀክቱ የሚጠቀመው ሕዝብ",
   "pop.primary.hint": "የጫጫታ ካርታው፣ የእግር ጉዞ ትንተናው እና የጥቅም ሰንጠረዦቹ ይህን ንብርብር ያነባሉ።",
   "pop.primary.live": "WorldPop፣ ለእያንዳንዱ ክልል በቀጥታ የሚነበብ (ነባሪ)",

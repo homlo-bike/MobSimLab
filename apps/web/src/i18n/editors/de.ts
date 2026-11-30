@@ -46,6 +46,13 @@ export const editorsDe = {
   "rail.islandPlatforms": "Mittelbahnsteige",
   "rail.drawingTrack": "Gleis zeichnen",
   "rail.newTrack": "Neues Gleis",
+  "rail.import.button": "Gleisgeometrie importieren…",
+  "rail.import.hint":
+    "GeoJSON, KML oder KMZ. Jede Linie der Datei wird ein Gleis mit den Einstellungen oben. Stationen und Weichen werden nicht angelegt.",
+  "rail.import.done": "Importiert. Gleise: {tracks}. Eckpunkte: {points} von {read} in der Datei.",
+  "rail.import.unreadable": "Die Datei ließ sich nicht als GeoJSON, KML oder KMZ lesen.",
+  "rail.import.noLines": "Die Datei enthält keine Linien.",
+  "rail.import.tooLarge": "Die Datei ist zu groß: höchstens 50 MB, 2.000 Linien und 20.000 Eckpunkte.",
   "rail.tracks": "Gleise",
   "rail.single": "Eingleisig",
   "rail.double": "Zweigleisig",
@@ -1417,6 +1424,9 @@ export const editorsDe = {
   "admin.group": "Gruppe",
   "admin.add": "Hinzufügen",
   "admin.chainOk": "Prüfkette bestätigt: Kein Eintrag wurde geändert oder entfernt.",
+  "admin.logLevel": "Protokollstufe des Servers",
+  "admin.logLevelHint":
+    "Gilt sofort und bis zum Neustart des Servers; danach startet er wieder mit {start}. Bei DEBUG wird jede Anfrage mit ihrer Dauer protokolliert.",
   "admin.chainBroken": "Prüfkette bei Eintrag {n} unterbrochen. Einträge wurden möglicherweise manipuliert.",
   "admin.older": "Ältere laden",
   "capacity.period.am": "Morgenspitze",

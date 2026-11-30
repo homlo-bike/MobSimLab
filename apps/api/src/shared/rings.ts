@@ -26,3 +26,59 @@ export function pointInRing([x, y]: LonLat, ring: readonly LonLat[]): boolean {
   }
   return inside;
 }
+
+/**
+ * Purpose: the area some rings cover together, km²: where rings overlap, the ground is counted once (the sum
+ * of the rings' areas counts it again for each).
+ * Method: the rings' areas minus their overlap. The overlap is measured on horizontal lines across the rings,
+ * in longitude and the sine of latitude (where `ringAreaKm2` takes a ring's sides as straight, and equal areas
+ * are equal): on each line, the length the rings cover one by one minus the length they cover together.
+ * Rings that do not overlap give exactly the sum of their areas.
+ */
+export function ringsAreaKm2(rings: readonly (readonly LonLat[])[]): number {
+  const sum = rings.reduce((s, r) => s + ringAreaKm2(r), 0);
+  if (rings.length < 2) return sum;
+  const pts = rings.map((r) => r.map(([x, y]) => [x * RAD, Math.sin(y * RAD)] as const));
+  const sides = pts.reduce((n, r) => n + r.length, 0);
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const r of pts)
+    for (const [, v] of r) {
+      lo = Math.min(lo, v);
+      hi = Math.max(hi, v);
+    }
+  if (!(hi > lo)) return sum;
+  // More lines for few sides, fewer for many, so the work stays bounded.
+  const lines = Math.max(200, Math.min(4000, Math.round(4e6 / Math.max(1, sides))));
+  const step = (hi - lo) / lines;
+  let twice = 0;
+  for (let i = 0; i < lines; i++) {
+    const v = lo + (i + 0.5) * step;
+    // Where each ring is crossed on this line: inside between the 1st and 2nd crossing, the 3rd and 4th…
+    const spans: [number, number][] = [];
+    for (const r of pts) {
+      const xs: number[] = [];
+      for (let k = 0; k + 1 < r.length; k++) {
+        const [x1, v1] = r[k]!;
+        const [x2, v2] = r[k + 1]!;
+        if (v1 > v !== v2 > v) xs.push(x1 + ((x2 - x1) * (v - v1)) / (v2 - v1));
+      }
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) spans.push([xs[k]!, xs[k + 1]!]);
+    }
+    if (spans.length < 2) continue;
+    spans.sort((a, b) => a[0] - b[0]);
+    let each = 0;
+    let together = 0;
+    let end = -Infinity;
+    for (const [a, b] of spans) {
+      each += b - a;
+      if (b > end) {
+        together += b - Math.max(a, end);
+        end = b;
+      }
+    }
+    twice += each - together;
+  }
+  return Math.max(0, sum - twice * step * R_KM * R_KM);
+}

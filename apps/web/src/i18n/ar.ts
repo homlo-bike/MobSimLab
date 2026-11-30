@@ -304,6 +304,7 @@ export const ar: Messages = {
   "prefs.delayDefault": "مكتبة الافتراضات: {value} %",
   "prefs.delayReset": "استخدام قيمة المكتبة",
   "prefs.reason": "سبب هذه القيمة (اختياري)",
+  "prefs.outsideRange": "خارج نطاق مكتبة الافتراضات. تحقق من القيمة.",
   "prefs.stationsTitle": "المحطات",
   "prefs.stationsIntro":
     "تُعدّ المواقف التي تحمل الاسم نفسه ضمن هذه المسافة محطة واحدة في المخطط التخطيطي ومخطط الرحلات وجداول المنافع والركاب.",

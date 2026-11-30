@@ -1,8 +1,8 @@
-import { pointInRing, ringAreaKm2 } from "@shared/rings";
+import { pointInRing, ringAreaKm2, ringsAreaKm2 } from "@shared/rings";
 import { get, send } from "../../session/api";
 
 // The ring geometry as the API works it out.
-export { pointInRing, ringAreaKm2 };
+export { pointInRing, ringAreaKm2, ringsAreaKm2 };
 
 export type LonLat = [number, number];
 

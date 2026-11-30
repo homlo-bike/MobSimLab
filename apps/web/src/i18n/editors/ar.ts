@@ -48,6 +48,13 @@ export const editorsAr = {
   "rail.islandPlatforms": "أرصفة وسطية",
   "rail.drawingTrack": "جارٍ رسم السكة",
   "rail.newTrack": "سكة جديدة",
+  "rail.import.button": "استيراد هندسة السكة…",
+  "rail.import.hint":
+    "GeoJSON أو KML أو KMZ. يصبح كل خط في الملف سكة بالإعدادات أعلاه. لا تُنشأ محطات ولا تحويلات.",
+  "rail.import.done": "تم الاستيراد. السكك: {tracks}. نقاط الزوايا: {points} من {read} في الملف.",
+  "rail.import.unreadable": "تعذّرت قراءة الملف بصيغة GeoJSON أو KML أو KMZ.",
+  "rail.import.noLines": "لا يحتوي الملف على خطوط.",
+  "rail.import.tooLarge": "الملف كبير جدًا: 50 ميغابايت و2000 خط و20000 نقطة زاوية على الأكثر.",
   "rail.tracks": "السكك",
   "rail.single": "مفردة",
   "rail.double": "مزدوجة",
@@ -1426,6 +1433,9 @@ export const editorsAr = {
   "admin.group": "المجموعة",
   "admin.add": "إضافة",
   "admin.chainOk": "تم التحقق من سلسلة التدقيق: لم يُغيَّر أي سجل أو يُحذف.",
+  "admin.logLevel": "مستوى سجل الخادم",
+  "admin.logLevelHint":
+    "يسري فورًا وحتى إعادة تشغيل الخادم؛ بعدها يبدأ من جديد بالمستوى {start}. عند المستوى DEBUG يُسجَّل كل طلب مع مدته.",
   "admin.chainBroken": "سلسلة التدقيق مقطوعة عند السجل {n}. ربما جرى العبث بالسجلات.",
   "admin.older": "تحميل الأقدم",
   "capacity.period.am": "ذروة الصباح",

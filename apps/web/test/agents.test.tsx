@@ -112,3 +112,83 @@ describe("scenario layer", () => {
     expect(g.stops.features[0]?.geometry.coordinates).toEqual([7, 50]);
   });
 });
+
+describe("AI agents panel (#341)", () => {
+  const connection = {
+    id: "c1",
+    kind: "pat",
+    name: "CI script",
+    scopes: ["scenario:read"],
+    createdAt: "2026-11-30T10:00:00Z",
+    lastUsedAt: null,
+    expiresAt: null,
+    recentActions: [],
+  };
+  const serve = () => {
+    const calls: { url: string; method: string }[] = [];
+    let connections = [connection];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const method = init?.method ?? "GET";
+        calls.push({ url, method });
+        const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (method === "DELETE") {
+          connections = [];
+          return json({});
+        }
+        if (method === "POST") return json({ token: "msl_pat_secret" });
+        if (url.endsWith("/info"))
+          return json({ mcpUrl: "https://x/mcp", scopes: [{ id: "scenario:read", label: "Read" }] });
+        if (url.endsWith("/connections")) return json({ connections });
+        return json({ scenarios: [] });
+      }),
+    );
+    return calls;
+  };
+  const panel = async () => {
+    const { AgentsPanel } = await import("../src/agents/AgentsPanel");
+    render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={() => {}} />);
+    await screen.findByText("CI script");
+  };
+
+  it("asks before disconnecting in the row itself, not in the browser's dialog, and Cancel keeps the connection", async () => {
+    const calls = serve();
+    const native = vi.fn(() => true);
+    vi.stubGlobal("confirm", native);
+    await panel();
+    fireEvent.click(screen.getByRole("button", { name: "Disconnect" }));
+    const ask = screen.getByRole("alertdialog");
+    expect(ask.textContent).toContain("Disconnect CI script?");
+    expect(native).not.toHaveBeenCalled();
+    expect(calls.some((c) => c.method === "DELETE")).toBe(false);
+    // Focus is on Cancel, so Enter does not disconnect.
+    expect(document.activeElement?.textContent).toBe("Cancel");
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(calls.some((c) => c.method === "DELETE")).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "Disconnect" }));
+    const yes = screen
+      .getAllByRole("button", { name: "Disconnect" })
+      .find((b) => b.closest("[role=alertdialog]"));
+    fireEvent.click(yes!);
+    await waitFor(() => expect(screen.queryByText("CI script")).toBeNull());
+    expect(calls.filter((c) => c.method === "DELETE").map((c) => c.url)).toEqual([
+      "/api/agents/connections/c1",
+    ]);
+  });
+
+  it("copies a new token with a button and says so", async () => {
+    serve();
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    await panel();
+    fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: "CI" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create" }));
+    await screen.findByText("msl_pat_secret");
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+    expect(writeText).toHaveBeenCalledWith("msl_pat_secret");
+    await screen.findByText("Copied");
+  });
+});

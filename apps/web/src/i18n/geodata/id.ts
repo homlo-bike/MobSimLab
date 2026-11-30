@@ -61,5 +61,8 @@ export const geodataId = {
   "data.liveNotice":
     "{tiles} ubin peta dan {heights} ketinggian diambil langsung dari luar data impor proyek. Kini disimpan di proyek; perluas impor agar mencakup seluruh gambar.",
   "data.extendImport": "Perluas impor di Data peta",
+  "data.liveNoImport":
+    "Belum ada data peta yang diimpor untuk proyek ini: {tiles} ubin peta dan {heights} ketinggian dibaca langsung dan kini disimpan dalam proyek. Impor data peta agar alat tidak bergantung pada layanan langsung.",
+  "data.startImport": "Impor data peta",
   "data.hideLive": "Sembunyikan",
 } satisfies GeodataMessages;

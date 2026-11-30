@@ -63,5 +63,8 @@ export const geodataUz = {
   "data.liveNotice":
     "{tiles} ta xarita plitkasi va {heights} ta balandlik loyihaning import qilingan ma'lumotlaridan tashqaridan to'g'ridan-to'g'ri olindi. Endi ular loyihada saqlanadi; butun chizmani qamrab olish uchun importni kengaytiring.",
   "data.extendImport": "Xarita ma'lumotlarida importni kengaytirish",
+  "data.liveNoImport":
+    "Bu loyiha uchun xarita maʼlumotlari hali import qilinmagan: {tiles} ta xarita plitkasi va {heights} ta balandlik jonli oʻqildi va endi loyihada saqlanadi. Asboblar jonli xizmatlarga bogʻliq boʻlmasligi uchun xarita maʼlumotlarini import qiling.",
+  "data.startImport": "Xarita maʼlumotlarini import qilish",
   "data.hideLive": "Yashirish",
 } satisfies GeodataMessages;

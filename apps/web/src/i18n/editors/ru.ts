@@ -46,6 +46,13 @@ export const editorsRu = {
   "rail.islandPlatforms": "Островные платформы",
   "rail.drawingTrack": "Рисование пути",
   "rail.newTrack": "Новый путь",
+  "rail.import.button": "Импортировать геометрию путей…",
+  "rail.import.hint":
+    "GeoJSON, KML или KMZ. Каждая линия файла становится путём с настройками выше. Станции и стрелки не создаются.",
+  "rail.import.done": "Импортировано. Пути: {tracks}. Вершины: {points} из {read} в файле.",
+  "rail.import.unreadable": "Файл не удалось прочитать как GeoJSON, KML или KMZ.",
+  "rail.import.noLines": "В файле нет линий.",
+  "rail.import.tooLarge": "Файл слишком велик: не более 50 МБ, 2000 линий и 20 000 вершин.",
   "rail.tracks": "Пути",
   "rail.single": "Однопутный",
   "rail.double": "Двухпутный",
@@ -1449,6 +1456,9 @@ export const editorsRu = {
   "admin.group": "Группа",
   "admin.add": "Добавить",
   "admin.chainOk": "Цепочка аудита проверена: ни одна запись не изменена и не удалена.",
+  "admin.logLevel": "Уровень журнала сервера",
+  "admin.logLevelHint":
+    "Действует сразу и до перезапуска сервера; после него сервер снова запускается с уровнем {start}. На уровне DEBUG каждый запрос записывается с его длительностью.",
   "admin.chainBroken": "Цепочка аудита нарушена на записи {n}. Записи могли быть подделаны.",
   "admin.older": "Загрузить более ранние",
   "capacity.period.am": "Утренний пик",

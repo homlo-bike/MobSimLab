@@ -243,7 +243,10 @@ export function LevelCrossingsSection({
   return (
     <Section title={`${t("rail.levelCrossings")} · ${view.level_crossings.length}`}>
       <p className="text-xs text-slate-600">{t("rail.levelCrossingsNote")}</p>
-      {streetNote && <p className="text-xs text-amber-800">{streetNote}</p>}
+      {/* The check is incomplete without the streets: said as a warning, not as small print. */}
+      {streetNote && (
+        <p className="rounded bg-amber-50 px-2 py-1 text-sm font-semibold text-amber-900">▲ {streetNote}</p>
+      )}
       <ul className="flex flex-col gap-1">
         {view.level_crossings.map((x) => (
           <li key={x.id}>

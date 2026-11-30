@@ -47,6 +47,8 @@ export interface RailPanelActions {
   fit: () => void;
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals: () => void;
+  /** Add the lines of a GeoJSON, KML or KMZ file as tracks with the settings for new tracks (#324). */
+  importGeometry: (file: File) => void;
 }
 
 /** What the railway side panel and its inspectors are given. */

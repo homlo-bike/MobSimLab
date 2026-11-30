@@ -61,5 +61,8 @@ export const geodataSw = {
   "data.liveNotice":
     "Vigae {tiles} vya ramani na miinuko {heights} vilikuja moja kwa moja kutoka nje ya data iliyoingizwa ya mradi. Sasa vimehifadhiwa kwenye mradi; panua uingizaji ili ufunike mchoro wote.",
   "data.extendImport": "Panua uingizaji kwenye Data ya ramani",
+  "data.liveNoImport":
+    "Bado hakuna data ya ramani iliyoingizwa kwa mradi huu: vigae {tiles} vya ramani na miinuko {heights} vilisomwa moja kwa moja na sasa vimehifadhiwa kwenye mradi. Ingiza data ya ramani ili zana zisitegemee huduma za moja kwa moja.",
+  "data.startImport": "Ingiza data ya ramani",
   "data.hideLive": "Ficha",
 } satisfies GeodataMessages;

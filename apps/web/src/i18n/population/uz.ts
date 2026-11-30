@@ -10,7 +10,8 @@ export const populationUz = {
   "pop.failed": "Aholi qatlamlarini yuklab bo‘lmadi: {error}",
   "pop.retry": "Qayta urinish",
   "pop.area.title": "Loyiha hududi",
-  "pop.area.tooLarge": "Import ko‘pi bilan {max} km² ni qamraydi; buferni kamaytiring yoki kamroq chizing.",
+  "pop.area.tooLarge":
+    "Import ko‘pi bilan {max} km² ni qamraydi; buferni kamaytiring yoki kamroq chizing. Administrator bu chegarani oshirishi mumkin.",
   "pop.primary.title": "Loyiha foydalanadigan aholi",
   "pop.primary.hint": "Shovqin xaritasi, piyoda tahlil va foyda jadvallari shu qatlamni o‘qiydi.",
   "pop.primary.live": "WorldPop, har bir hudud uchun jonli o‘qiladi (standart)",

@@ -311,6 +311,7 @@ export const tr: Messages = {
   "prefs.delayDefault": "Varsayımlar kitaplığı: %{value}",
   "prefs.delayReset": "Kitaplık değerini kullan",
   "prefs.reason": "Bu değerin nedeni (isteğe bağlı)",
+  "prefs.outsideRange": "Varsayım kitaplığının aralığı dışında. Değeri kontrol edin.",
   "prefs.stationsTitle": "İstasyonlar",
   "prefs.stationsIntro":
     "Bu mesafedeki aynı adlı duraklar şematik haritada, yolculuk planlayıcıda ve fayda ile yolcu tablolarında tek istasyon sayılır.",

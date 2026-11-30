@@ -49,7 +49,6 @@ A point sits where you click, on the nearest street the vehicle may use. Each ti
 
 The rules are the project's, for every street line: **Project preferences → Parameters** sets the driving side (`street.driving_side`), the station grouping distance (`analysis.station_grouping_m`) and when a detour from turning round is warned about (`street.detour_warn_m`, 500 m).
 
-
 - Buses never make a U-turn on the street or reverse. They may turn round only at mapped turning circles, turning loops and mini roundabouts. Otherwise the route goes round the block.
 - A stop sits on the sidewalk you click next to. In right-hand traffic it is served by vehicles that have it on their right (left in left-hand traffic). A two-way line puts its outbound stops on one sidewalk and its return stops on the other. Stops within the station distance form one station.
 - One-way streets (with bus contra-flow lanes), turn bans, `maxheight`/`maxweight`/`maxlength`, barriers and access tags (`bus`, `psv`, `motor_vehicle`, `access`) are respected. City buses do not use motorways; intercity buses may. Guided busways are for BRT only, and BRT prefers bus lanes. Trolleybuses need overhead wire, or a battery range for the stretches without it.
@@ -59,6 +58,7 @@ The rules are the project's, for every street line: **Project preferences → Pa
 
 - A new stop (a point you make a stop or end stop) or a new station that is within **150 m** of an existing stop or station takes its name: they are one stop or station for passengers. The street line tool uses the project's station grouping distance (150 m by default); railway stations are measured to the platform, not the centre. This works across the tools, so a bus stop beside a railway station takes the station's name.
 - With nothing that close, the name comes from the map around it (within 500 m): a station or stop already on the map, a landmark, the district, a facility, a street corner ("A / B"), a main street, a street, then a local place name. The note at the bottom of the map says what the name came from.
+- A new railway station is named after the place it serves first: a railway station already on the map within 500 m, else the nearest district, village, town or city within 3 km, and only then a landmark, a facility or a street within 500 m. In open country a station therefore takes the name of its village, not of the road beside it.
 - Names are unique otherwise. If the best name is already used farther away, the next suggestion is used, or the name gets its district or street, "Market (Old Town)", or a number, "Market 2".
 - Renaming a stop or station renames the ones next to it too. A name already used farther away gets a number, and the note says so.
 - The 150 m default is the station grouping distance of [06-gis §9.3](../architecture/06-gis.md#93-stations-and-stops).

@@ -119,7 +119,7 @@ export function AdminPanel({
         {tab === "users" && <Users {...props} />}
         {tab === "signup" && <SignUpRules {...props} />}
         {tab === "plugins" && <PluginsAdmin csrfToken={csrfToken} run={run} actorRole={role} />}
-        {tab === "audit" && <Audit run={run} />}
+        {tab === "audit" && <Audit run={run} csrfToken={csrfToken} />}
       </div>
     </section>
   );
@@ -436,7 +436,46 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
   );
 }
 
-function Audit({ run }: { run: TabProps["run"] }) {
+/**
+ * The server's log level (#340): shown and changed while the server runs. The change holds until the next
+ * restart, when the level of MOBSIMLAB_LOG_LEVEL applies again; the hint names that level.
+ */
+function LogLevel({ run, csrfToken }: { run: TabProps["run"]; csrfToken: string }) {
+  const { t } = useI18n();
+  const [state, setState] = useState<{ level: string; startLevel: string; levels: string[] } | null>(null);
+  useEffect(() => {
+    void run(async () => setState(await get("/api/admin/log-level")));
+  }, [run]);
+  if (!state) return null;
+  return (
+    <div className="flex flex-col gap-1">
+      <label className="flex min-h-10 flex-wrap items-center gap-2">
+        <span className="font-medium">{t("admin.logLevel")}</span>
+        <select
+          className="min-h-9 rounded border border-slate-300 px-2"
+          value={state.level}
+          aria-describedby="log-level-hint"
+          onChange={(e) =>
+            void run(async () =>
+              setState(await send("PUT", "/api/admin/log-level", csrfToken, { level: e.target.value })),
+            )
+          }
+        >
+          {state.levels.map((l) => (
+            <option key={l} value={l}>
+              {l.toUpperCase()}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p id="log-level-hint" className="text-slate-600">
+        {t("admin.logLevelHint", { start: state.startLevel.toUpperCase() })}
+      </p>
+    </div>
+  );
+}
+
+function Audit({ run, csrfToken }: { run: TabProps["run"]; csrfToken: string }) {
   const { t } = useI18n();
   const [records, setRecords] = useState<AuditRecord[]>([]);
   const [brokenAt, setBrokenAt] = useState<number | null>(null);
@@ -460,6 +499,7 @@ function Audit({ run }: { run: TabProps["run"] }) {
 
   return (
     <div className="flex flex-col gap-3">
+      <LogLevel run={run} csrfToken={csrfToken} />
       <p role="status" className={brokenAt === null ? "text-green-800" : "font-semibold text-red-800"}>
         {brokenAt === null ? t("admin.chainOk") : t("admin.chainBroken", { n: brokenAt })}
       </p>
