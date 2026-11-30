@@ -61,5 +61,8 @@ export const geodataHa = {
   "data.liveNotice":
     "Tayal ɗin taswira {tiles} da tsayi {heights} sun zo kai tsaye daga wajen bayanan da aka shigo da su na aikin. Yanzu an ajiye su a aikin; faɗaɗa shigo da bayanai don ya rufe zane gaba ɗaya.",
   "data.extendImport": "Faɗaɗa shigo da bayanai a Bayanan taswira",
+  "data.liveNoImport":
+    "Har yanzu ba a shigo da bayanan taswira ga wannan aikin ba: an karanta tayal ɗin taswira {tiles} da tsayi {heights} kai tsaye kuma yanzu an adana su a aikin. Shigo da bayanan taswira don kada kayan aiki su dogara da sabis na kai tsaye.",
+  "data.startImport": "Shigo da bayanan taswira",
   "data.hideLive": "Ɓoye",
 } satisfies GeodataMessages;

@@ -61,5 +61,8 @@ export const geodataYo = {
   "data.liveNotice":
     "Àwọn tile máàpù {tiles} àti gíga {heights} wá ní tààrà láti ìta dátà tí a gbé wọlé fún iṣẹ́ náà. A ti fi wọ́n pamọ́ sínú iṣẹ́ náà báyìí; fẹ ìgbéwọlé gbòòrò kí ó bo gbogbo àwòrán.",
   "data.extendImport": "Fẹ ìgbéwọlé gbòòrò nínú Dátà máàpù",
+  "data.liveNoImport":
+    "A kò tíì kó dátà àwòrán-ilẹ̀ wọlé fún iṣẹ́ yìí: a ka àwọn táìlì àwòrán-ilẹ̀ {tiles} àti gíga {heights} tààrà, a sì ti pa wọ́n mọ́ nínú iṣẹ́ náà báyìí. Kó dátà àwòrán-ilẹ̀ wọlé kí àwọn irinṣẹ́ má baà gbára lé àwọn iṣẹ́ tààrà.",
+  "data.startImport": "Kó dátà àwòrán-ilẹ̀ wọlé",
   "data.hideLive": "Fi pamọ́",
 } satisfies GeodataMessages;

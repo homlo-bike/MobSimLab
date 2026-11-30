@@ -61,5 +61,8 @@ export const geodataZu = {
   "data.liveNotice":
     "Amathayela emephu angu-{tiles} nokuphakama okungu-{heights} kufike ngqo kusukela ngaphandle kwedatha yephrojekthi engenisiwe. Manje kugcinwe ephrojekthini; nweba ukungenisa ukuze kumboze wonke umdwebo.",
   "data.extendImport": "Nweba ukungenisa ku-Data yemephu",
+  "data.liveNoImport":
+    "Ayikho idatha yemephu esingenisiwe kule phrojekthi okwamanje: amathayela emephu angu-{tiles} nobude obungu-{heights} kufundwe bukhoma futhi manje kugcinwe kuphrojekthi. Ngenisa idatha yemephu ukuze amathuluzi angancikeli ezinsizakalweni ezibukhoma.",
+  "data.startImport": "Ngenisa idatha yemephu",
   "data.hideLive": "Fihla",
 } satisfies GeodataMessages;

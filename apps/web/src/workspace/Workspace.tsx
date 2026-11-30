@@ -1153,11 +1153,14 @@ export function Workspace({
           className="flex flex-wrap items-center gap-3 border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950"
         >
           <p className="min-w-48 flex-1">
-            {t("data.liveNotice", { tiles: liveData.tiles, heights: liveData.heights })}
+            {t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
+              tiles: liveData.tiles,
+              heights: liveData.heights,
+            })}
           </p>
           {tab !== "gis" && (
             <button type="button" className="btn min-h-10" onClick={() => onTab("gis")}>
-              {t("data.extendImport")}
+              {t(liveData.noImport ? "data.startImport" : "data.extendImport")}
             </button>
           )}
           <button type="button" className="btn btn-ghost min-h-10" onClick={hideLiveNote}>
