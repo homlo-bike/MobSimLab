@@ -17,6 +17,7 @@ import {
   resetSignals,
   type LocalConnection,
 } from "./doc";
+import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
 import { drawServiceLines, removeServiceLines, serviceLinePaths, serviceLineStops } from "./linePaths";
 import {
@@ -147,6 +148,8 @@ interface Props {
   stationGroupingM?: number;
   /** The drawing saved with the project, or null to start a new one at the map centre. */
   initial?: Network | null;
+  /** Browser storage key under which the settings for new tracks, stations and switches are remembered. */
+  optsKey?: string;
   /** Told about the drawing after every change, so the project can save it. */
   onDocChange?: (doc: Network) => void;
   /** Called with the published service lines' timetable (`null` when withdrawn), for the journey planner. */
@@ -157,6 +160,10 @@ export type { Selection } from "./editorState";
 
 /** The default calendar (its day types' usual peaks). */
 const NO_CALENDAR: ServiceCalendar = {};
+
+const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
+const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
+const NEW_SWITCH: NewSwitchOpts = { junction: true, scissors: false, element: null };
 
 /**
  * Purpose: railway design tool (ADR-0030, ADR-0033), laid out like the railways tab of the line
@@ -183,6 +190,7 @@ export function RailwayEditor({
   switchChoice = null,
   stationGroupingM = STATION_GROUPING_M,
   initial = null,
+  optsKey,
   onDocChange,
   onPublish,
 }: Props) {
@@ -202,18 +210,13 @@ export function RailwayEditor({
   const [cursor, setCursor] = useState<Cursor | null>(null);
   const [tool, setTool] = useState<RailTool>("station");
   const [sel, setSel] = useState<Selection | null>(null);
-  const [trackOpts, setTrackOpts] = useState<NewTrackOpts>({
-    tracks: 2,
-    level: "street",
-    power: "auto",
-    use: "running",
-  });
-  const [stationOpts, setStationOpts] = useState<NewStationOpts>({ level: "street", sides: 0, islands: 1 });
-  const [switchOpts, setSwitchOpts] = useState<NewSwitchOpts>({
-    junction: true,
-    scissors: false,
-    element: null,
-  });
+  // Remembered per project in this browser, so tracks drawn after a reload are like those before it.
+  const [trackOpts, setTrackOpts] = useKeptOpts<NewTrackOpts>(optsKey && `${optsKey}.track`, NEW_TRACK);
+  const [stationOpts, setStationOpts] = useKeptOpts<NewStationOpts>(
+    optsKey && `${optsKey}.station`,
+    NEW_STATION,
+  );
+  const [switchOpts, setSwitchOpts] = useKeptOpts<NewSwitchOpts>(optsKey && `${optsKey}.switch`, NEW_SWITCH);
   const [flash, setFlash] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);

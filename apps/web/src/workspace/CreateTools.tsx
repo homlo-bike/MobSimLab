@@ -210,6 +210,7 @@ export function CreateTools({
             key={`${projectId}-${drawings.generation("railway")}`}
             map={map}
             panel={panel}
+            optsKey={`msl.rail.new.${projectId}`}
             streetSetups={setups}
             delays={delays}
             designValues={designValues}
