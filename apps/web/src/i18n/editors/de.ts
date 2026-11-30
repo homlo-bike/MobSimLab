@@ -46,6 +46,13 @@ export const editorsDe = {
   "rail.islandPlatforms": "Mittelbahnsteige",
   "rail.drawingTrack": "Gleis zeichnen",
   "rail.newTrack": "Neues Gleis",
+  "rail.import.button": "Gleisgeometrie importieren…",
+  "rail.import.hint":
+    "GeoJSON, KML oder KMZ. Jede Linie der Datei wird ein Gleis mit den Einstellungen oben. Stationen und Weichen werden nicht angelegt.",
+  "rail.import.done": "Importiert. Gleise: {tracks}. Eckpunkte: {points} von {read} in der Datei.",
+  "rail.import.unreadable": "Die Datei ließ sich nicht als GeoJSON, KML oder KMZ lesen.",
+  "rail.import.noLines": "Die Datei enthält keine Linien.",
+  "rail.import.tooLarge": "Die Datei ist zu groß: höchstens 50 MB, 2.000 Linien und 20.000 Eckpunkte.",
   "rail.tracks": "Gleise",
   "rail.single": "Eingleisig",
   "rail.double": "Zweigleisig",

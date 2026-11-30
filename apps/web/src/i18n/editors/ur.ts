@@ -43,6 +43,13 @@ export const editorsUr = {
   "rail.islandPlatforms": "جزیرہ پلیٹ فارم",
   "rail.drawingTrack": "پٹری بنائی جا رہی ہے",
   "rail.newTrack": "نئی پٹری",
+  "rail.import.button": "پٹری کی جیومیٹری درآمد کریں…",
+  "rail.import.hint":
+    "GeoJSON، KML یا KMZ۔ فائل کی ہر لکیر اوپر کی ترتیبات کے ساتھ ایک پٹری بنتی ہے۔ اسٹیشن اور کانٹے نہیں بنائے جاتے۔",
+  "rail.import.done": "درآمد ہو گیا۔ پٹریاں: {tracks}۔ کونے کے نقطے: فائل کے {read} میں سے {points}۔",
+  "rail.import.unreadable": "فائل کو GeoJSON، KML یا KMZ کے طور پر نہیں پڑھا جا سکا۔",
+  "rail.import.noLines": "فائل میں کوئی لکیر نہیں۔",
+  "rail.import.tooLarge": "فائل بہت بڑی ہے: زیادہ سے زیادہ 50 MB، 2000 لکیریں اور 20000 کونے کے نقطے۔",
   "rail.tracks": "پٹریاں",
   "rail.single": "اکہری",
   "rail.double": "دوہری",

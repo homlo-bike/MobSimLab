@@ -46,6 +46,13 @@ export const editorsEn = {
   "rail.islandPlatforms": "Island platforms",
   "rail.drawingTrack": "Drawing track",
   "rail.newTrack": "New track",
+  "rail.import.button": "Import track geometry…",
+  "rail.import.hint":
+    "GeoJSON, KML or KMZ. Each line of the file becomes a track with the settings above. Stations and switches are not created.",
+  "rail.import.done": "Imported. Tracks: {tracks}. Corner points: {points} of {read} in the file.",
+  "rail.import.unreadable": "The file could not be read as GeoJSON, KML or KMZ.",
+  "rail.import.noLines": "The file holds no lines.",
+  "rail.import.tooLarge": "The file is too large: at most 50 MB, 2,000 lines and 20,000 corner points.",
   "rail.tracks": "Tracks",
   "rail.single": "Single",
   "rail.double": "Double",

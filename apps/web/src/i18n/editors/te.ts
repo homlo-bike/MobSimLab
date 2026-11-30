@@ -45,6 +45,13 @@ export const editorsTe = {
   "rail.islandPlatforms": "ద్వీప ప్లాట్‌ఫాం",
   "rail.drawingTrack": "పట్టా గీస్తోంది",
   "rail.newTrack": "కొత్త పట్టా",
+  "rail.import.button": "ట్రాక్ జ్యామితిని దిగుమతి చేయి…",
+  "rail.import.hint":
+    "GeoJSON, KML లేదా KMZ. ఫైల్‌లోని ప్రతి గీత పై సెట్టింగ్‌లతో ఒక ట్రాక్ అవుతుంది. స్టేషన్లు, పాయింట్లు సృష్టించబడవు.",
+  "rail.import.done": "దిగుమతి అయింది. ట్రాక్‌లు: {tracks}. మూల బిందువులు: ఫైల్‌లోని {read} లో {points}.",
+  "rail.import.unreadable": "ఫైల్‌ను GeoJSON, KML లేదా KMZ గా చదవలేకపోయాం.",
+  "rail.import.noLines": "ఫైల్‌లో గీతలు లేవు.",
+  "rail.import.tooLarge": "ఫైల్ చాలా పెద్దది: గరిష్ఠంగా 50 MB, 2000 గీతలు, 20000 మూల బిందువులు.",
   "rail.tracks": "పట్టాలు",
   "rail.single": "ఒకే",
   "rail.double": "రెండు",

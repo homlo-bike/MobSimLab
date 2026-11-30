@@ -43,6 +43,13 @@ export const editorsVi = {
   "rail.islandPlatforms": "Ke ga đảo",
   "rail.drawingTrack": "Đang vẽ đường ray",
   "rail.newTrack": "Đường ray mới",
+  "rail.import.button": "Nhập hình học đường ray…",
+  "rail.import.hint":
+    "GeoJSON, KML hoặc KMZ. Mỗi đường trong tệp trở thành một đường ray với các thiết lập ở trên. Ga và ghi không được tạo.",
+  "rail.import.done": "Đã nhập. Đường ray: {tracks}. Điểm góc: {points} trên {read} trong tệp.",
+  "rail.import.unreadable": "Không đọc được tệp dưới dạng GeoJSON, KML hoặc KMZ.",
+  "rail.import.noLines": "Tệp không có đường nào.",
+  "rail.import.tooLarge": "Tệp quá lớn: tối đa 50 MB, 2.000 đường và 20.000 điểm góc.",
   "rail.tracks": "Số đường ray",
   "rail.single": "Đơn",
   "rail.double": "Đôi",

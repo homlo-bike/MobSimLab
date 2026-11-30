@@ -43,6 +43,14 @@ export const editorsEs = {
   "rail.islandPlatforms": "Andenes centrales",
   "rail.drawingTrack": "Dibujando vía",
   "rail.newTrack": "Nueva vía",
+  "rail.import.button": "Importar geometría de vías…",
+  "rail.import.hint":
+    "GeoJSON, KML o KMZ. Cada línea del archivo se convierte en una vía con los ajustes de arriba. No se crean estaciones ni desvíos.",
+  "rail.import.done": "Importado. Vías: {tracks}. Vértices: {points} de {read} en el archivo.",
+  "rail.import.unreadable": "El archivo no se pudo leer como GeoJSON, KML o KMZ.",
+  "rail.import.noLines": "El archivo no contiene líneas.",
+  "rail.import.tooLarge":
+    "El archivo es demasiado grande: como máximo 50 MB, 2.000 líneas y 20.000 vértices.",
   "rail.tracks": "Vías",
   "rail.single": "Sencilla",
   "rail.double": "Doble",

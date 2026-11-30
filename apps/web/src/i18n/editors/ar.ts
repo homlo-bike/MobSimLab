@@ -48,6 +48,13 @@ export const editorsAr = {
   "rail.islandPlatforms": "أرصفة وسطية",
   "rail.drawingTrack": "جارٍ رسم السكة",
   "rail.newTrack": "سكة جديدة",
+  "rail.import.button": "استيراد هندسة السكة…",
+  "rail.import.hint":
+    "GeoJSON أو KML أو KMZ. يصبح كل خط في الملف سكة بالإعدادات أعلاه. لا تُنشأ محطات ولا تحويلات.",
+  "rail.import.done": "تم الاستيراد. السكك: {tracks}. نقاط الزوايا: {points} من {read} في الملف.",
+  "rail.import.unreadable": "تعذّرت قراءة الملف بصيغة GeoJSON أو KML أو KMZ.",
+  "rail.import.noLines": "لا يحتوي الملف على خطوط.",
+  "rail.import.tooLarge": "الملف كبير جدًا: 50 ميغابايت و2000 خط و20000 نقطة زاوية على الأكثر.",
   "rail.tracks": "السكك",
   "rail.single": "مفردة",
   "rail.double": "مزدوجة",

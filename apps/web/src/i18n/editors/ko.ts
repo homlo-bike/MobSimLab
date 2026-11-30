@@ -42,6 +42,13 @@ export const editorsKo = {
   "rail.islandPlatforms": "섬식 승강장",
   "rail.drawingTrack": "선로 그리는 중",
   "rail.newTrack": "새 선로",
+  "rail.import.button": "선로 형상 가져오기…",
+  "rail.import.hint":
+    "GeoJSON, KML 또는 KMZ. 파일의 각 선이 위 설정의 선로가 됩니다. 역과 분기기는 만들어지지 않습니다.",
+  "rail.import.done": "가져왔습니다. 선로: {tracks}. 꺾임점: 파일의 {read}개 중 {points}개.",
+  "rail.import.unreadable": "파일을 GeoJSON, KML 또는 KMZ로 읽을 수 없습니다.",
+  "rail.import.noLines": "파일에 선이 없습니다.",
+  "rail.import.tooLarge": "파일이 너무 큽니다. 최대 50 MB, 선 2,000개, 꺾임점 20,000개까지입니다.",
   "rail.tracks": "선로 수",
   "rail.single": "단선",
   "rail.double": "복선",

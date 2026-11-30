@@ -43,6 +43,15 @@ export const editorsHa = {
   "rail.islandPlatforms": "Dandamalin tsibiri",
   "rail.drawingTrack": "Ana zana dogo",
   "rail.newTrack": "Sabon dogo",
+  "rail.import.button": "Shigo da siffar layin dogo…",
+  "rail.import.hint":
+    "GeoJSON, KML ko KMZ. Kowane layi na fayil ɗin zai zama layin dogo da saitunan da ke sama. Ba a ƙirƙirar tashoshi ko mahaɗa.",
+  "rail.import.done":
+    "An shigo. Layukan dogo: {tracks}. Wuraren kusurwa: {points} daga cikin {read} na fayil ɗin.",
+  "rail.import.unreadable": "Ba a iya karanta fayil ɗin a matsayin GeoJSON, KML ko KMZ ba.",
+  "rail.import.noLines": "Fayil ɗin ba shi da layi.",
+  "rail.import.tooLarge":
+    "Fayil ɗin ya yi girma sosai: a mafi yawa MB 50, layi 2,000 da wuraren kusurwa 20,000.",
   "rail.tracks": "Dogo",
   "rail.single": "Ɗaya",
   "rail.double": "Biyu",

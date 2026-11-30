@@ -45,6 +45,13 @@ export const editorsFr = {
   "rail.islandPlatforms": "Quais centraux",
   "rail.drawingTrack": "Tracé de voie en cours",
   "rail.newTrack": "Nouvelle voie",
+  "rail.import.button": "Importer la géométrie des voies…",
+  "rail.import.hint":
+    "GeoJSON, KML ou KMZ. Chaque ligne du fichier devient une voie avec les réglages ci-dessus. Les gares et les aiguillages ne sont pas créés.",
+  "rail.import.done": "Importé. Voies : {tracks}. Sommets : {points} sur {read} dans le fichier.",
+  "rail.import.unreadable": "Le fichier n'a pas pu être lu comme GeoJSON, KML ou KMZ.",
+  "rail.import.noLines": "Le fichier ne contient aucune ligne.",
+  "rail.import.tooLarge": "Le fichier est trop grand : au plus 50 Mo, 2 000 lignes et 20 000 sommets.",
   "rail.tracks": "Voies",
   "rail.single": "Simple",
   "rail.double": "Double",

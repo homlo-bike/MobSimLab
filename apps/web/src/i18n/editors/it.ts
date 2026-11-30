@@ -45,6 +45,13 @@ export const editorsIt = {
   "rail.islandPlatforms": "Banchina a isola",
   "rail.drawingTrack": "Disegno del binario",
   "rail.newTrack": "Nuovo binario",
+  "rail.import.button": "Importa geometria dei binari…",
+  "rail.import.hint":
+    "GeoJSON, KML o KMZ. Ogni linea del file diventa un binario con le impostazioni qui sopra. Stazioni e scambi non vengono creati.",
+  "rail.import.done": "Importato. Binari: {tracks}. Vertici: {points} su {read} nel file.",
+  "rail.import.unreadable": "Non è stato possibile leggere il file come GeoJSON, KML o KMZ.",
+  "rail.import.noLines": "Il file non contiene linee.",
+  "rail.import.tooLarge": "Il file è troppo grande: al massimo 50 MB, 2.000 linee e 20.000 vertici.",
   "rail.tracks": "Binari",
   "rail.single": "Semplice",
   "rail.double": "Doppio",

@@ -45,6 +45,14 @@ export const editorsTa = {
   "rail.islandPlatforms": "தீவு நடைமேடை",
   "rail.drawingTrack": "தண்டவாளம் வரையப்படுகிறது",
   "rail.newTrack": "புதிய தண்டவாளம்",
+  "rail.import.button": "தண்டவாள வடிவியலை இறக்குமதி செய்…",
+  "rail.import.hint":
+    "GeoJSON, KML அல்லது KMZ. கோப்பின் ஒவ்வொரு கோடும் மேலே உள்ள அமைப்புகளுடன் ஒரு தண்டவாளமாகும். நிலையங்களும் பிரிவுகளும் உருவாக்கப்படாது.",
+  "rail.import.done":
+    "இறக்குமதி ஆனது. தண்டவாளங்கள்: {tracks}. மூலைப் புள்ளிகள்: கோப்பில் உள்ள {read} இல் {points}.",
+  "rail.import.unreadable": "கோப்பை GeoJSON, KML அல்லது KMZ ஆகப் படிக்க முடியவில்லை.",
+  "rail.import.noLines": "கோப்பில் கோடுகள் இல்லை.",
+  "rail.import.tooLarge": "கோப்பு மிகப் பெரியது: அதிகபட்சம் 50 MB, 2000 கோடுகள், 20000 மூலைப் புள்ளிகள்.",
   "rail.tracks": "தண்டவாளங்கள்",
   "rail.single": "ஒற்றை",
   "rail.double": "இரட்டை",

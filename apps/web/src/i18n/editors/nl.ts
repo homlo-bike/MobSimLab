@@ -45,6 +45,13 @@ export const editorsNl = {
   "rail.islandPlatforms": "Eilandperrons",
   "rail.drawingTrack": "Spoor tekenen",
   "rail.newTrack": "Nieuw spoor",
+  "rail.import.button": "Spoorgeometrie importeren…",
+  "rail.import.hint":
+    "GeoJSON, KML of KMZ. Elke lijn in het bestand wordt een spoor met de instellingen hierboven. Stations en wissels worden niet aangemaakt.",
+  "rail.import.done": "Geïmporteerd. Sporen: {tracks}. Hoekpunten: {points} van {read} in het bestand.",
+  "rail.import.unreadable": "Het bestand kon niet als GeoJSON, KML of KMZ worden gelezen.",
+  "rail.import.noLines": "Het bestand bevat geen lijnen.",
+  "rail.import.tooLarge": "Het bestand is te groot: hoogstens 50 MB, 2.000 lijnen en 20.000 hoekpunten.",
   "rail.tracks": "Sporen",
   "rail.single": "Enkel",
   "rail.double": "Dubbel",

@@ -71,6 +71,17 @@ Double track spreads smoothly to the station's track spacing where it meets a st
 
 For the cost estimate in the Tables tab ([Cost tables](cost-tables.md)), a track with underground stretches has **Tunnel built by** (Auto, Cut and cover, Bored tunnel (TBM)) and a track with elevated stretches has **Raised on** (Auto, Elevated guideway, Viaduct, Bridge). Auto builds the first underground level by cut and cover and the second with a TBM, and raises tram, light rail and metro track on an elevated guideway and main-line track on a viaduct. To cost one part of a line differently, draw it as its own track. When a track runs through a structure that is already there, such as an old railway tunnel, tick **Re-uses an existing structure**: its tunnels, ramps, bridges and viaducts are then costed at the refurbishment rate (_Refurbishing an existing tunnel, bridge or viaduct_) instead of as new. A station has **In an existing structure** for an old station box or hall, costed at _Refurbishing an existing station structure_.
 
+### Import track geometry
+
+A network drawn in a GIS tool does not have to be clicked in again. Choose **Track** (T), set single or double track, level, electrification and use, and click **Import track geometry…** in the panel. Pick a GeoJSON (`.geojson`, `.json`), KML (`.kml`) or KMZ (`.kmz`) file with coordinates in degrees (WGS 84).
+
+- Every line of the file becomes one track with free ends and the settings you chose. GeoJSON LineString and MultiLineString and KML LineString (also in a MultiGeometry) and `gx:Track` are read. A track takes the name of its feature or placemark.
+- Points and polygons are passed over: stations and switches are not created. Place stations on the imported tracks and join track ends yourself.
+- The line's vertices become the track's corner points. Vertices that change the course by less than 5 m are left out, and the note after the import says how many were kept.
+- The tool fits a curve at each corner point. A curve that the file draws with many short segments comes out as many short curves, which can be tighter than the drawn line and show up in the checks as radii below the minimum. Remove corner points there or set a radius.
+- If nothing is drawn yet, the drawing moves to where the file is, and the map shows the imported tracks.
+- Limits: 50 MB, 2,000 lines, 20,000 corner points after thinning. Heights in the file are not used; the track takes its level from the setting and its heights from the terrain.
+
 ## Heights and gradients
 
 Once a drawing has tracks or stations, the tool loads the ground heights under them. They come from Copernicus GLO-30, the same source the cable car tool uses. Every track then gets a vertical profile:

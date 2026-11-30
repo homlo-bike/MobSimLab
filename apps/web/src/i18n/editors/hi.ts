@@ -43,6 +43,13 @@ export const editorsHi = {
   "rail.islandPlatforms": "द्वीप प्लेटफ़ॉर्म",
   "rail.drawingTrack": "पटरी बनाई जा रही है",
   "rail.newTrack": "नई पटरी",
+  "rail.import.button": "ट्रैक ज्यामिति आयात करें…",
+  "rail.import.hint":
+    "GeoJSON, KML या KMZ। फ़ाइल की हर रेखा ऊपर की सेटिंग के साथ एक ट्रैक बनती है। स्टेशन और काँटे नहीं बनाए जाते।",
+  "rail.import.done": "आयात हुआ। ट्रैक: {tracks}। कोने के बिंदु: फ़ाइल के {read} में से {points}।",
+  "rail.import.unreadable": "फ़ाइल को GeoJSON, KML या KMZ के रूप में पढ़ा नहीं जा सका।",
+  "rail.import.noLines": "फ़ाइल में कोई रेखा नहीं है।",
+  "rail.import.tooLarge": "फ़ाइल बहुत बड़ी है: अधिकतम 50 MB, 2000 रेखाएँ और 20000 कोने के बिंदु।",
   "rail.tracks": "पटरियाँ",
   "rail.single": "एकल",
   "rail.double": "दोहरी",

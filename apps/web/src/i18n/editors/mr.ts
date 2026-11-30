@@ -43,6 +43,13 @@ export const editorsMr = {
   "rail.islandPlatforms": "बेट फलाट",
   "rail.drawingTrack": "रूळ काढला जात आहे",
   "rail.newTrack": "नवीन रूळ",
+  "rail.import.button": "ट्रॅक भूमिती आयात करा…",
+  "rail.import.hint":
+    "GeoJSON, KML किंवा KMZ. फाइलमधील प्रत्येक रेषा वरील सेटिंगसह एक ट्रॅक बनते. स्थानके आणि सांधे तयार केले जात नाहीत.",
+  "rail.import.done": "आयात झाले. ट्रॅक: {tracks}. कोपऱ्याचे बिंदू: फाइलमधील {read} पैकी {points}.",
+  "rail.import.unreadable": "फाइल GeoJSON, KML किंवा KMZ म्हणून वाचता आली नाही.",
+  "rail.import.noLines": "फाइलमध्ये एकही रेषा नाही.",
+  "rail.import.tooLarge": "फाइल खूप मोठी आहे: जास्तीत जास्त 50 MB, 2000 रेषा आणि 20000 कोपऱ्याचे बिंदू.",
   "rail.tracks": "रूळ",
   "rail.single": "एकेरी",
   "rail.double": "दुहेरी",

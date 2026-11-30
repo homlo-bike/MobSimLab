@@ -42,6 +42,13 @@ export const editorsJa = {
   "rail.islandPlatforms": "島式ホーム",
   "rail.drawingTrack": "線路を描画中",
   "rail.newTrack": "新しい線路",
+  "rail.import.button": "線路の形状を取り込む…",
+  "rail.import.hint":
+    "GeoJSON、KML、KMZ。ファイルの各ラインが、上の設定の線路になります。駅と分岐器は作成されません。",
+  "rail.import.done": "取り込みました。線路: {tracks}。折れ点: ファイルの {read} 点のうち {points} 点。",
+  "rail.import.unreadable": "ファイルを GeoJSON、KML、KMZ として読み込めませんでした。",
+  "rail.import.noLines": "ファイルにラインがありません。",
+  "rail.import.tooLarge": "ファイルが大きすぎます。最大 50 MB、2,000 ライン、折れ点 20,000 点までです。",
   "rail.tracks": "線路数",
   "rail.single": "単線",
   "rail.double": "複線",

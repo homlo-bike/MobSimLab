@@ -1115,6 +1115,47 @@ describe("Railway editor", () => {
     expect(track.points.length).toBeGreaterThan(0);
   });
 
+  it("imports the lines of a GeoJSON file as tracks with the settings for new tracks (#324)", async () => {
+    let saved: Network | null = null;
+    const { map } = await opened({ onDocChange: (d) => (saved = d) });
+    fireEvent.keyDown(window, { key: "t" });
+    const line = (name: string, dy: number) => ({
+      type: "Feature",
+      properties: { name },
+      geometry: {
+        type: "LineString",
+        coordinates: [0, 0.01, 0.02, 0.03].map((dx) => [ORIGIN[0] + 0.2 + dx, ORIGIN[1] + dy + dx * dx]),
+      },
+    });
+    const file = new File(
+      [JSON.stringify({ type: "FeatureCollection", features: [line("Main line", 0), line("Branch", 0.02)] })],
+      "network.geojson",
+    );
+    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    await waitFor(() => expect(saved?.tracks).toHaveLength(2));
+    const [a, b] = saved!.tracks;
+    expect([a!.name, b!.name]).toEqual(["Main line", "Branch"]);
+    expect(a!.start.type).toBe("free");
+    expect(a!.end?.type).toBe("free");
+    expect(a!.points).toHaveLength(2);
+    // The drawing was empty, so it now sits where the file is.
+    expect(saved!.origin[0]).toBeCloseTo(ORIGIN[0] + 0.215, 6);
+    expect(await screen.findByText("Imported. Tracks: 2. Corner points: 8 of 8 in the file.")).toBeTruthy();
+    expect(map.fitBounds).toHaveBeenCalled();
+    // The tracks build: lengths of about 3 km each, and the Select tool is on to work on them.
+    expect(await screen.findByText(/0 errors/)).toBeTruthy();
+  });
+
+  it("says why a file without lines is not imported", async () => {
+    let saved: Network | null = null;
+    await opened({ onDocChange: (d) => (saved = d) });
+    fireEvent.keyDown(window, { key: "t" });
+    const file = new File([JSON.stringify({ type: "Point", coordinates: [1, 2] })], "stations.geojson");
+    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    expect((await screen.findByRole("alert")).textContent).toBe("The file holds no lines.");
+    expect((saved as Network | null)?.tracks ?? []).toHaveLength(0);
+  });
+
   it("creates a service line by clicking its stations in order, publishes it for the journey planner", async () => {
     const onPublish = vi.fn();
     // The metro sample, and a station of its own that no track joins to the others.

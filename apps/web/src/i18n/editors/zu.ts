@@ -45,6 +45,14 @@ export const editorsZu = {
   "rail.islandPlatforms": "Amapulatifomu esiqhingi",
   "rail.drawingTrack": "Kudwetshwa ujantshi",
   "rail.newTrack": "Ujantshi omusha",
+  "rail.import.button": "Ngenisa ijiyomethri yomzila…",
+  "rail.import.hint":
+    "I-GeoJSON, i-KML noma i-KMZ. Umugqa ngamunye wefayela uba umzila onezilungiselelo ezingenhla. Iziteshi namaswishi akwenziwa.",
+  "rail.import.done": "Kungenisiwe. Imizila: {tracks}. Amaphoyinti ekhona: {points} kwangu-{read} efayeleni.",
+  "rail.import.unreadable": "Ifayela alikwazanga ukufundwa njenge-GeoJSON, i-KML noma i-KMZ.",
+  "rail.import.noLines": "Ifayela alinayo imigqa.",
+  "rail.import.tooLarge":
+    "Ifayela likhulu kakhulu: okungenani kube ngu-50 MB, imigqa engu-2,000 namaphoyinti ekhona angu-20,000.",
   "rail.tracks": "Ojantshi",
   "rail.single": "Owodwa",
   "rail.double": "Ababili",

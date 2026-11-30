@@ -42,6 +42,14 @@ export const editorsYo = {
   "rail.islandPlatforms": "Pẹpẹ erékùṣù",
   "rail.drawingTrack": "Ó ń ya ojú irin",
   "rail.newTrack": "Ojú irin tuntun",
+  "rail.import.button": "Mú ìrísí ojú irin wọlé…",
+  "rail.import.hint":
+    "GeoJSON, KML tàbí KMZ. Ìlà kọ̀ọ̀kan nínú fáìlì di ojú irin pẹ̀lú àwọn ètò òkè yìí. A kì í ṣẹ̀dá ibùdó àti ìyapa.",
+  "rail.import.done":
+    "A ti mú un wọlé. Ojú irin: {tracks}. Àwọn ojú igun: {points} nínú {read} tó wà nínú fáìlì.",
+  "rail.import.unreadable": "A kò lè ka fáìlì náà gẹ́gẹ́ bí GeoJSON, KML tàbí KMZ.",
+  "rail.import.noLines": "Fáìlì náà kò ní ìlà kankan.",
+  "rail.import.tooLarge": "Fáìlì náà tóbi jù: kò ju 50 MB, ìlà 2,000 àti ojú igun 20,000 lọ.",
   "rail.tracks": "Ojú irin",
   "rail.single": "Ẹyọ kan",
   "rail.double": "Méjì",

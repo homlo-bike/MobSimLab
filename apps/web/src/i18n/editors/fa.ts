@@ -44,6 +44,13 @@ export const editorsFa = {
   "rail.islandPlatforms": "سکوی جزیره‌ای",
   "rail.drawingTrack": "در حال ترسیم ریل",
   "rail.newTrack": "ریل جدید",
+  "rail.import.button": "وارد کردن هندسهٔ خط…",
+  "rail.import.hint":
+    "GeoJSON، KML یا KMZ. هر خطِ فایل با تنظیمات بالا یک خط ریلی می‌شود. ایستگاه و سوزن ساخته نمی‌شود.",
+  "rail.import.done": "وارد شد. خط‌ها: {tracks}. نقاط گوشه: {points} از {read} در فایل.",
+  "rail.import.unreadable": "فایل به‌صورت GeoJSON، KML یا KMZ خوانده نشد.",
+  "rail.import.noLines": "فایل هیچ خطی ندارد.",
+  "rail.import.tooLarge": "فایل بیش از حد بزرگ است: حداکثر ۵۰ مگابایت، ۲۰۰۰ خط و ۲۰۰۰۰ نقطهٔ گوشه.",
   "rail.tracks": "تعداد خطوط",
   "rail.single": "یک‌خطه",
   "rail.double": "دوخطه",

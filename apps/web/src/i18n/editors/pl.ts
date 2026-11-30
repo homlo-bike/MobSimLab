@@ -45,6 +45,13 @@ export const editorsPl = {
   "rail.islandPlatforms": "Peron wyspowy",
   "rail.drawingTrack": "Rysowanie toru",
   "rail.newTrack": "Nowy tor",
+  "rail.import.button": "Importuj geometrię torów…",
+  "rail.import.hint":
+    "GeoJSON, KML lub KMZ. Każda linia z pliku staje się torem z ustawieniami powyżej. Stacje i rozjazdy nie są tworzone.",
+  "rail.import.done": "Zaimportowano. Tory: {tracks}. Wierzchołki: {points} z {read} w pliku.",
+  "rail.import.unreadable": "Pliku nie udało się odczytać jako GeoJSON, KML ani KMZ.",
+  "rail.import.noLines": "Plik nie zawiera linii.",
+  "rail.import.tooLarge": "Plik jest za duży: najwyżej 50 MB, 2000 linii i 20 000 wierzchołków.",
   "rail.tracks": "Tory",
   "rail.single": "Jeden",
   "rail.double": "Dwa",

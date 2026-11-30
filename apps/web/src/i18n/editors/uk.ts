@@ -46,6 +46,13 @@ export const editorsUk = {
   "rail.islandPlatforms": "Острівна платформа",
   "rail.drawingTrack": "Малювання колії",
   "rail.newTrack": "Нова колія",
+  "rail.import.button": "Імпортувати геометрію колій…",
+  "rail.import.hint":
+    "GeoJSON, KML або KMZ. Кожна лінія файлу стає колією з налаштуваннями вище. Станції та стрілки не створюються.",
+  "rail.import.done": "Імпортовано. Колії: {tracks}. Вершини: {points} із {read} у файлі.",
+  "rail.import.unreadable": "Файл не вдалося прочитати як GeoJSON, KML або KMZ.",
+  "rail.import.noLines": "У файлі немає ліній.",
+  "rail.import.tooLarge": "Файл завеликий: щонайбільше 50 МБ, 2000 ліній і 20 000 вершин.",
   "rail.tracks": "Колії",
   "rail.single": "Одна",
   "rail.double": "Дві",

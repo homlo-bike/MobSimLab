@@ -46,6 +46,13 @@ export const editorsRu = {
   "rail.islandPlatforms": "Островные платформы",
   "rail.drawingTrack": "Рисование пути",
   "rail.newTrack": "Новый путь",
+  "rail.import.button": "Импортировать геометрию путей…",
+  "rail.import.hint":
+    "GeoJSON, KML или KMZ. Каждая линия файла становится путём с настройками выше. Станции и стрелки не создаются.",
+  "rail.import.done": "Импортировано. Пути: {tracks}. Вершины: {points} из {read} в файле.",
+  "rail.import.unreadable": "Файл не удалось прочитать как GeoJSON, KML или KMZ.",
+  "rail.import.noLines": "В файле нет линий.",
+  "rail.import.tooLarge": "Файл слишком велик: не более 50 МБ, 2000 линий и 20 000 вершин.",
   "rail.tracks": "Пути",
   "rail.single": "Однопутный",
   "rail.double": "Двухпутный",

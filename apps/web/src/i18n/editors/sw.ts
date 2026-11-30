@@ -43,6 +43,13 @@ export const editorsSw = {
   "rail.islandPlatforms": "Majukwaa ya kisiwa",
   "rail.drawingTrack": "Unachora reli",
   "rail.newTrack": "Reli mpya",
+  "rail.import.button": "Ingiza jiometri ya reli…",
+  "rail.import.hint":
+    "GeoJSON, KML au KMZ. Kila mstari wa faili huwa reli yenye mipangilio iliyo hapo juu. Stesheni na swichi haziundwi.",
+  "rail.import.done": "Imeingizwa. Reli: {tracks}. Nukta za kona: {points} kati ya {read} za faili.",
+  "rail.import.unreadable": "Faili halikuweza kusomwa kama GeoJSON, KML au KMZ.",
+  "rail.import.noLines": "Faili halina mistari.",
+  "rail.import.tooLarge": "Faili ni kubwa mno: isizidi MB 50, mistari 2,000 na nukta za kona 20,000.",
   "rail.tracks": "Reli",
   "rail.single": "Moja",
   "rail.double": "Mbili",

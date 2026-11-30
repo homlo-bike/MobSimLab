@@ -17,6 +17,7 @@ import {
   resetSignals,
   type LocalConnection,
 } from "./doc";
+import { addImportedLines, boundsOf, centreOf, ImportError, readGeometryFile } from "./importGeometry";
 import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
 import { drawServiceLines, removeServiceLines, serviceLinePaths, serviceLineStops } from "./linePaths";
@@ -902,6 +903,29 @@ export function RailwayEditor({
             null)
           : null);
       if (place && map) map.easeTo({ center: place, zoom: Math.max(map.getZoom(), 16) });
+    },
+    importGeometry: (file: File) => {
+      void (async () => {
+        try {
+          const lines = await readGeometryFile(file.name, new Uint8Array(await file.arrayBuffer()));
+          const { doc: d, trackOpts: o } = latest.current;
+          const e = engine.current;
+          if (!d || !e) return;
+          // Nothing drawn yet: the drawing's origin moves to the file, wherever the map happens to be.
+          const base = isEmptyDrawing(d) ? { ...d, origin: centreOf(lines) } : d;
+          const r = addImportedLines(base, lines, (ll) => e.toLocal(base.origin, ll), o);
+          setDraft(null);
+          setDoc(r.doc);
+          setSel(null);
+          setTool("select");
+          setNote(
+            tNow("rail.import.done", { tracks: r.ids.length, points: r.pointsKept, read: r.pointsRead }),
+          );
+          map?.fitBounds(boundsOf(lines), { padding: 60, maxZoom: 16 });
+        } catch (err) {
+          say(err instanceof ImportError ? tNow(err.key) : engineErrorText(err));
+        }
+      })();
     },
     resetSignals: () => {
       if (!doc) return;
