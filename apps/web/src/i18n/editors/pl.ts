@@ -562,9 +562,6 @@ export const editorsPl = {
   "setup.lay.mode": "Układ ulicy",
   "setup.lay.osm": "Domyślny OSM",
   "setup.lay.custom": "Własny układ",
-  "setup.lay.osmNote":
-    "Te pasy pochodzą z OpenStreetMap. Dostosuj ulicę, aby je zmienić: zaczynasz od tych pasów.",
-  "setup.lay.customise": "Dostosuj tę ulicę",
   "setup.lay.sections": "Odcinki przekroju, od lewej do prawej",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Razem {total} m",

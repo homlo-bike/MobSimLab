@@ -401,6 +401,9 @@ export const tablesUz = {
     "Yuklab olinadigan fayllar har bir kun turidagi har bir yoʻnalishni oʻz ichiga oladi: CSV har bir toʻxtash vaqtini transport vositasi navbati bilan, PDF har bir yoʻnalish va kun turi uchun bir sahifa, GTFS esa toʻrt kun turini loyiha bayramlari bilan.",
   "tt.tbl.railError": "Temir yoʻl yoʻnalishlarini rejalashtirib boʻlmadi: {error}",
   "tt.tbl.gtfsError": "GTFS faylini yaratib boʻlmadi: {error}",
+  "tt.tbl.drawingErrors":
+    "Temir yo‘l chizmasida xatolar bor, shuning uchun temir yo‘l liniyalarida hali jadval ham, transport bloklari ham yo‘q. Ularni «Yaratish» yorlig‘ida tuzating: yuqoridagi «Tekshiruvlar» har bir xatoni sanab, qayerdaligini ko‘rsatadi.",
+  "tt.tbl.drawingErrorsShow": "Xatolarni ko‘rsatish ({count})",
   "tt.tbl.empty":
     "Hali yoʻnalishlar yoʻq. Yaratish yorligʻida koʻcha yoʻnalishi yoki xizmat yoʻnalishlari bor temir yoʻl chizing.",
   "tt.tbl.departures": "Joʻnashlar, {day}",

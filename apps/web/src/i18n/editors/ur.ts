@@ -514,9 +514,6 @@ export const editorsUr = {
   "setup.lay.mode": "سڑک کی ترتیب",
   "setup.lay.osm": "OSM ڈیفالٹ",
   "setup.lay.custom": "اپنی ترتیب",
-  "setup.lay.osmNote":
-    "یہ لینیں OpenStreetMap سے ہیں۔ انہیں بدلنے کے لیے سڑک کو اپنی مرضی کا بنائیں: آپ انہی لینوں سے شروع کریں گے۔",
-  "setup.lay.customise": "یہ سڑک اپنی مرضی کی بنائیں",
   "setup.lay.sections": "حصے، بائیں سے دائیں",
   "setup.lay.optionLabel": "{name}، {width} میٹر",
   "setup.lay.total": "کل {total} میٹر",

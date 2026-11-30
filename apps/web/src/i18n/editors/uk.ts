@@ -563,9 +563,6 @@ export const editorsUk = {
   "setup.lay.mode": "Розмітка вулиці",
   "setup.lay.osm": "За OSM",
   "setup.lay.custom": "Власна розмітка",
-  "setup.lay.osmNote":
-    "Ці смуги взято з OpenStreetMap. Налаштуйте вулицю, щоб їх змінити: ви почнете з цих смуг.",
-  "setup.lay.customise": "Налаштувати цю вулицю",
   "setup.lay.sections": "Ділянки, зліва направо",
   "setup.lay.optionLabel": "{name}, {width} м",
   "setup.lay.total": "Разом {total} м",

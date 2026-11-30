@@ -403,6 +403,9 @@ export const tablesFr = {
     "Les téléchargements contiennent chaque ligne pour chaque type de jour : le CSV chaque horaire d'arrêt avec son service de véhicule, le PDF une page par ligne et type de jour, et le flux GTFS les quatre types de jour avec les jours fériés du projet.",
   "tt.tbl.railError": "Les lignes ferroviaires n'ont pas pu être planifiées : {error}",
   "tt.tbl.gtfsError": "Le flux GTFS n'a pas pu être créé : {error}",
+  "tt.tbl.drawingErrors":
+    "Le tracé ferroviaire contient des erreurs : les lignes ferroviaires n’ont donc pas encore d’horaires ni de roulements. Corrigez-les dans l’onglet « Créer » : « Vérifications », en haut, liste chaque erreur et montre où elle se trouve.",
+  "tt.tbl.drawingErrorsShow": "Afficher les erreurs ({count})",
   "tt.tbl.empty":
     "Aucune ligne pour l'instant. Dessinez une ligne de surface ou une voie ferrée avec des lignes dans l'onglet Créer.",
   "tt.tbl.departures": "Départs, {day}",

@@ -520,9 +520,6 @@ export const editorsTe = {
   "setup.lay.mode": "వీధి అమరిక",
   "setup.lay.osm": "OSM డిఫాల్ట్",
   "setup.lay.custom": "సొంత అమరిక",
-  "setup.lay.osmNote":
-    "ఈ లేన్లు OpenStreetMap నుండి వచ్చాయి. మార్చడానికి వీధిని అనుకూలీకరించండి: ఈ లేన్ల నుండే మొదలుపెడతారు.",
-  "setup.lay.customise": "ఈ వీధిని అనుకూలీకరించు",
   "setup.lay.sections": "భాగాలు, ఎడమ నుండి కుడికి",
   "setup.lay.optionLabel": "{name}, {width} మీ",
   "setup.lay.total": "మొత్తం {total} మీ",

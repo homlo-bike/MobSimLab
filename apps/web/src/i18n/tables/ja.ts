@@ -388,6 +388,9 @@ export const tablesJa = {
   "tt.tbl.railError": "鉄道路線を計画できませんでした：{error}",
   "tt.tbl.gtfsError": "GTFS フィードを作成できませんでした：{error}",
   "tt.tbl.empty": "まだ路線がありません。［作成］タブで街路路線か運行系統のある鉄道を描いてください。",
+  "tt.tbl.drawingErrors":
+    "鉄道の図面にエラーがあるため、鉄道路線にはまだ時刻表も車両運用もありません。「作成」タブで修正してください。上部の「チェック」に各エラーとその場所が表示されます。",
+  "tt.tbl.drawingErrorsShow": "エラーを表示 ({count})",
   "tt.tbl.departures": "発車時刻、{day}",
   "tt.tbl.line": "路線",
   "tt.tbl.noTrips": "このダイヤ種別には便がありません。",

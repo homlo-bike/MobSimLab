@@ -405,6 +405,9 @@ export const tablesZu = {
     "Okulandwayo kuqukethe wonke umzila kulo lonke uhlobo losuku: i-CSV yonke isikhathi sokuma nomsebenzi wemoto yaso, i-PDF ikhasi elilodwa ngomzila nohlobo losuku, kanye nokuphakelwa kwe-GTFS izinhlobo ezine zezinsuku namaholide omphakathi ephrojekthi.",
   "tt.tbl.railError": "Imizila yesitimela ayikwazanga ukuhlelwa: {error}",
   "tt.tbl.gtfsError": "Ukuphakelwa kwe-GTFS akukwazanga ukwenziwa: {error}",
+  "tt.tbl.drawingErrors":
+    "Umdwebo kaloliwe unamaphutha, ngakho imizila kaloliwe ayikabi namashejuli noma amabhulokhi ezimoto. Walungise kuthebhu ethi «Dala»: «Ukuhlola» phezulu kubala iphutha ngalinye futhi kubonise ukuthi likuphi.",
+  "tt.tbl.drawingErrorsShow": "Bonisa amaphutha ({count})",
   "tt.tbl.empty":
     "Azikabikho imizila. Dweba umzila womgwaqo noma isitimela esinemizila yesevisi kuthebhu ethi Dala.",
   "tt.tbl.departures": "Ukusuka, {day}",

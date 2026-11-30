@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AdminPanel } from "../src/admin/AdminPanel";
 
@@ -34,6 +34,9 @@ function stubApi() {
       calls.push({ url, init });
       let body: unknown = { ok: true };
       if (url.startsWith("/api/admin/users")) body = { users };
+      if (url === "/api/admin/registration")
+        body = { autoRegistration: false, defaultRole: "user", allowedEmailDomains: [], allowedGroups: [] };
+      if (url === "/api/admin/group-mappings") body = { mappings: [] };
       if (url === "/api/admin/log-level")
         body = {
           level: init?.method === "PUT" ? (JSON.parse(String(init.body)) as { level: string }).level : "info",
@@ -105,6 +108,21 @@ describe("Administration panel", () => {
     // The status reads "verified" before the records load, so wait for a record first.
     expect(await screen.findByText("system")).toBeTruthy();
     expect(screen.getByRole("status").textContent).toMatch(/verified/);
+  });
+
+  it("says when the sign-up rules are saved, until they change again", async () => {
+    const calls = stubApi();
+    render(<AdminPanel role="owner" userId="u1" csrfToken="c" onClose={() => {}} />);
+    fireEvent.click(screen.getByRole("tab", { name: "Sign-up rules" }));
+    const form = await screen.findByRole("form", { name: "Sign-up rules" });
+    const status = within(form).getByRole("status");
+    expect(status.textContent).toBe("");
+    fireEvent.click(within(form).getByLabelText("Let new people in without approval"));
+    fireEvent.click(within(form).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(status.textContent).toMatch(/Saved/));
+    expect(calls.some((c) => c.url === "/api/admin/registration" && c.init?.method === "PUT")).toBe(true);
+    fireEvent.click(within(form).getByLabelText("Let new people in without approval"));
+    expect(status.textContent).toBe("");
   });
 
   it("changes the server's log level without a restart and says how long it holds (#340)", async () => {

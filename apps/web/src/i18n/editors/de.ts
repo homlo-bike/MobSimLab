@@ -534,9 +534,6 @@ export const editorsDe = {
   "setup.lay.mode": "Straßenaufteilung",
   "setup.lay.osm": "OSM-Standard",
   "setup.lay.custom": "Eigene Aufteilung",
-  "setup.lay.osmNote":
-    "Diese Fahrstreifen stammen aus OpenStreetMap. Passen Sie die Straße an, um sie zu ändern: Sie beginnen mit diesen Fahrstreifen.",
-  "setup.lay.customise": "Diese Straße anpassen",
   "setup.lay.sections": "Abschnitte, von links nach rechts",
   "setup.lay.optionLabel": "{name}, {width} m",
   "setup.lay.total": "Gesamt {total} m",

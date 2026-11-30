@@ -278,6 +278,8 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
   const [groups, setGroups] = useState("");
   const [mappings, setMappings] = useState<Mapping[]>([]);
   const [group, setGroup] = useState("");
+  /** The rules were saved and not changed since: the form says so next to Save. */
+  const [saved, setSaved] = useState(false);
   const [mapRole, setMapRole] = useState<Role>("user");
   const mappable = offered.filter((r) => r !== "owner");
 
@@ -299,6 +301,7 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
 
   const save = (e: FormEvent) => {
     e.preventDefault();
+    setSaved(false);
     void run(async () => {
       await send("PUT", "/api/admin/registration", csrfToken, {
         ...reg,
@@ -306,6 +309,7 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
         allowedGroups: lines(groups),
       });
       await load();
+      setSaved(true);
     });
   };
   const addMapping = (e: FormEvent) => {
@@ -319,7 +323,12 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <form onSubmit={save} className="flex flex-col gap-2" aria-label={t("admin.signup")}>
+      <form
+        onSubmit={save}
+        onChange={() => setSaved(false)}
+        className="flex flex-col gap-2"
+        aria-label={t("admin.signup")}
+      >
         <h3 className="font-semibold">{t("admin.whoMay")}</h3>
         <label className="flex items-center gap-2">
           <input
@@ -359,9 +368,14 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
             onChange={(e) => setGroups(e.target.value)}
           />
         </label>
-        <button type="submit" className="w-24 rounded bg-slate-800 px-2 py-1 text-white">
-          {t("admin.save")}
-        </button>
+        <div className="flex items-center gap-3">
+          <button type="submit" className="w-24 rounded bg-slate-800 px-2 py-1 text-white">
+            {t("admin.save")}
+          </button>
+          <span role="status" className="text-green-800">
+            {saved ? `✓ ${t("prefs.saved")}` : ""}
+          </span>
+        </div>
       </form>
       <div className="flex flex-col gap-2">
         <h3 className="font-semibold">{t("admin.mappings")}</h3>

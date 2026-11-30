@@ -515,9 +515,6 @@ export const editorsHi = {
   "setup.lay.mode": "सड़क लेआउट",
   "setup.lay.osm": "OSM डिफ़ॉल्ट",
   "setup.lay.custom": "अपना लेआउट",
-  "setup.lay.osmNote":
-    "ये लेनें OpenStreetMap से हैं। इन्हें बदलने के लिए सड़क को अनुकूलित करें: आप इन्हीं लेनों से शुरू करेंगे।",
-  "setup.lay.customise": "यह सड़क अनुकूलित करें",
   "setup.lay.sections": "हिस्से, बाएँ से दाएँ",
   "setup.lay.optionLabel": "{name}, {width} मी",
   "setup.lay.total": "कुल {total} मी",
