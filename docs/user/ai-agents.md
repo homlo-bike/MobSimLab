@@ -26,7 +26,7 @@ Under **Personal access token** in the AI agents panel, give the token a name, p
 
 ## What agents can do
 
-An agent sees only the tools its connection's scopes allow; the others are not listed.
+An agent sees only the tools its connection's scopes allow; the others are not listed. When it connects, the server gives MobSimLab's version and build as its version (for example `2026.11.3-alpha+1dc3df1`, the same as in **About**), so a report can say which build the numbers come from.
 
 | Tool | What it does | Scope |
 |------|--------------|-------|
@@ -48,7 +48,7 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `start_run` | The simulator tab's rail capacity run on the background worker, saved with the project | simulation:run |
 | `run_sweep` | The capacity run once per variant of its settings, in one job, with the Pareto front | simulation:run |
 | `get_run_status`, `cancel_run`, `rerun` | Follow a run and read its result; stop it; run it again in place | simulation:run |
-| `list_plugin_calculations` | The calculations that installed plugins add and the project has turned on, with their inputs and outputs | analysis:run |
+| `list_plugin_calculations` | The calculations that installed plugins add and a project has turned on, with their inputs and outputs. Needs the project's id (`project_id`, from `list_projects`), since each project turns plugins on for itself | analysis:run |
 | `run_plugin_calculation` | Run one of those calculations on a scenario in MobSimLab's sandbox (no network, memory and time limits); its output is the plugin publisher's data | analysis:run |
 
 The headline is the 15-minute walk to the nearest stop or station (`walk_minutes` preset). The SDG 11.2.1 rule (500 m to any stop, 1000 m to rail and BRT), the per-mode catchment rule, the frequent-service rule and PTAL are available as secondary presets. Every result names the rule, the parameters and where the defaults come from.

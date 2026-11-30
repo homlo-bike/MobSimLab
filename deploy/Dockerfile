@@ -43,11 +43,13 @@ RUN pnpm install --frozen-lockfile
 COPY apps apps
 COPY --from=wasm-build /src/apps/web/src/wasm apps/web/src/wasm
 COPY --from=wasm-build /src/apps/api/wasm apps/api/wasm
-# The version and build the About dialog shows (the release workflow passes the tag and commit).
+# The version and build the About dialog shows (the release workflow passes the tag and commit). The API reads
+# them from build-info.json (apps/api/src/config/build-info.ts) for clients that only talk to it (MCP).
 ARG MOBSIMLAB_VERSION=""
 ARG MOBSIMLAB_BUILD="dev"
 RUN MOBSIMLAB_VERSION="${MOBSIMLAB_VERSION}" MOBSIMLAB_BUILD="${MOBSIMLAB_BUILD}" pnpm -r build \
  && pnpm --filter @mobsimlab/api deploy --prod --legacy /out/api \
+ && printf '{"version":"%s","build":"%s"}\n' "${MOBSIMLAB_VERSION}" "${MOBSIMLAB_BUILD}" > /out/api/build-info.json \
  && cp -r apps/api/dist /out/api/dist \
  && rm -rf /out/api/wasm && cp -r apps/api/wasm /out/api/wasm \
  && cp -r apps/web/dist /out/web
