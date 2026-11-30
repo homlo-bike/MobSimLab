@@ -80,8 +80,63 @@
    "values": {
     "*": [
      0.025,
-     0.035,
+     0.03,
      0.05
+    ]
+   }
+  },
+  "appraisal.discount.after_30": {
+   "label": "Social discount rate, high-income countries: lower by this much after year 30",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0,
+     0.005,
+     0.005
+    ]
+   }
+  },
+  "appraisal.discount.after_75": {
+   "label": "Social discount rate, high-income countries: lower by this much more after year 75",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0,
+     0.0025,
+     0.0025
+    ]
+   }
+  },
+  "appraisal.test.rate_eu_cohesion": {
+   "label": "Standard test: social discount rate of the EU guide for cohesion countries",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0.05,
+     0.05,
+     0.05
+    ]
+   }
+  },
+  "appraisal.test.rate_us_dot": {
+   "label": "Standard test: discount rate of the US DOT guidance",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0.07,
+     0.07,
+     0.07
+    ]
+   }
+  },
+  "appraisal.test.rate_adb": {
+   "label": "Standard test: minimum economic rate of return of the Asian Development Bank",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0.09,
+     0.09,
+     0.09
     ]
    }
   },

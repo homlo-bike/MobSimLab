@@ -620,7 +620,12 @@ function SwitchingAndTests({ a, money }: { a: Appraisal; money: (v: number) => s
                 className={`border-b border-slate-100 ${x.id === "base" ? "bg-slate-50 font-medium" : ""}`}
               >
                 <td className={td}>
-                  {hasMessage(`apr.test.${x.id}`) ? t(`apr.test.${x.id}` as MessageKey) : x.label}
+                  {hasMessage(`apr.test.${x.id}`)
+                    ? t(
+                        `apr.test.${x.id}` as MessageKey,
+                        x.rate === undefined ? undefined : { rate: pct(x.rate) },
+                      )
+                    : x.label}
                 </td>
                 <td className={num}>{money(x.result.enpv)}</td>
                 <td className={num}>{ratio(x.result.bcr)}</td>
@@ -898,7 +903,14 @@ function Settings({
       {appraisalSettingGroups(income).map((g) => (
         <div key={g.title} className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-sm">
-            <caption className="caps pb-1 text-left text-slate-700">{t(g.title)}</caption>
+            <caption className="caps pb-1 text-left text-slate-700">
+              {t(g.title)}
+              {g.title === "apr.group.discounting" ? (
+                <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-slate-500">
+                  {t("apr.ratesByGuide")}
+                </span>
+              ) : null}
+            </caption>
             <thead>
               <tr className="border-b border-slate-200">
                 <th className={th}>{t("apr.col.value")}</th>
@@ -975,7 +987,8 @@ function SettingRow({
           maximumSignificantDigits: 3,
         }).format(v)
       : share
-        ? pct(v)
+        ? // Two decimals where needed: a step of 0.25 % must not show as 0.3 %.
+          `${Number((v * 100).toFixed(2))} %`
         : sig(v);
   const unit = money
     ? t("apr.perCarKmUnit", { currency: currency ?? t("fare.localCurrency") })

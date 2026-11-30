@@ -12,7 +12,7 @@ At the bottom of the **Tables** tab, the appraisal weighs what the lines cost ag
 
 ## Results
 
-- **ENPV, ERR and benefit-cost ratio**: every benefit to society against the costs, at the social discount rate (by the World Bank income group of the project's country: 3.5 % high income, 6 % upper-middle income or unknown, 8 % lower-middle and low income; set your country's rate if it has one).
+- **ENPV, ERR and benefit-cost ratio**: every benefit to society against the costs, at the social discount rate (by the World Bank income group of the project's country: 3.0 % high income, 6 % upper-middle income or unknown, 8 % lower-middle and low income; set your country's rate if it has one). The high-income rate falls to 2.5 % after year 30 and to 2.25 % after year 75, counted from the start of works, as in the UK Green Book since 2026; set the two steps to 0 for one rate throughout. The settings name the rates of the main guides.
 - **FNPV and FIRR**: the operator's view, fares against costs, at the financial discount rate.
 - Per line, per mode and for all lines, with low, medium and high from 200 random draws over the ranges of the values. The timeline, the discount rates and the conversion factor stay as you set them.
 - A **year-by-year** cash flow and the **present values** of each item.
@@ -21,7 +21,7 @@ At the bottom of the **Tables** tab, the appraisal weighs what the lines cost ag
 
 - The **tornado chart** shows how far the ENPV moves when one value goes to its low or its high. Hover a bar for the numbers, or open the table under it.
 - **Switching values** tell how much an item can change before the ENPV reaches 0.
-- **Standard tests**: construction cost +20 % and +40 %, ridership −20 %, opening two years later, operating cost +10 %.
+- **Standard tests**: construction cost +20 % and +40 %, ridership −20 %, opening two years later, operating cost +10 %, and the result at the discount rates other guides ask for (5 % EU guide for cohesion countries, 7 % US DOT, 9 % Asian Development Bank), each as one rate for every year, so you can see whether the result depends on the rate.
 
 ## Multi-criteria analysis
 
