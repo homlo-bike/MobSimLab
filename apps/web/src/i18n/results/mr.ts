@@ -23,4 +23,5 @@ export const resultsMr = {
   "results.min": "{n} मि",
   "results.waitingMapData": "OpenStreetMap कडून नकाशा डेटाची प्रतीक्षा",
   "results.done": "पूर्ण",
+  "results.staleBar": "तक्ते, खर्च, वेळापत्रके आणि आराखडा जुने आहेत: रेल्वे बदलली आहे.",
 } satisfies ResultsMessages;

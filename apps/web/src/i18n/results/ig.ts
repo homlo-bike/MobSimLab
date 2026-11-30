@@ -23,4 +23,5 @@ export const resultsIg = {
   "results.min": "nkeji {n}",
   "results.waitingMapData": "Na-eche data maapụ si na OpenStreetMap",
   "results.done": "Emechaala",
+  "results.staleBar": "Tebụl, ọnụ ahịa, usoro oge na eserese emechaala ochie: okporo ụgbọ oloko agbanweela.",
 } satisfies ResultsMessages;

@@ -23,4 +23,6 @@ export const resultsNl = {
   "results.min": "{n} min",
   "results.waitingMapData": "Wachten op kaartgegevens van OpenStreetMap",
   "results.done": "Klaar",
+  "results.staleBar":
+    "Tabellen, kosten, dienstregelingen en schema zijn verouderd: de spoorweg is gewijzigd.",
 } satisfies ResultsMessages;

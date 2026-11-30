@@ -23,4 +23,5 @@ export const resultsUz = {
   "results.min": "{n} daq",
   "results.waitingMapData": "OpenStreetMap xarita ma’lumotlari kutilmoqda",
   "results.done": "Tayyor",
+  "results.staleBar": "Jadvallar, xarajatlar, qatnov jadvallari va sxema eskirgan: temir yoʻl oʻzgardi.",
 } satisfies ResultsMessages;

@@ -23,4 +23,5 @@ export const resultsBn = {
   "results.min": "{n} মি",
   "results.waitingMapData": "OpenStreetMap থেকে মানচিত্রের ডেটার অপেক্ষায়",
   "results.done": "সম্পন্ন",
+  "results.staleBar": "সারণি, খরচ, সময়সূচি ও নকশা পুরোনো: রেলপথ বদলেছে।",
 } satisfies ResultsMessages;

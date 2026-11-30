@@ -23,4 +23,5 @@ export const resultsDe = {
   "results.min": "{n} min",
   "results.waitingMapData": "Warten auf Kartendaten von OpenStreetMap",
   "results.done": "Fertig",
+  "results.staleBar": "Tabellen, Kosten, Fahrpläne und Schema sind veraltet: Die Eisenbahn wurde geändert.",
 } satisfies ResultsMessages;

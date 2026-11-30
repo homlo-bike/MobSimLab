@@ -23,4 +23,5 @@ export const resultsYo = {
   "results.min": "ìṣ. {n}",
   "results.waitingMapData": "Ó ń dúró de dátà àwòrán ilẹ̀ láti OpenStreetMap",
   "results.done": "Ó ti parí",
+  "results.staleBar": "Àwọn tábìlì, iye owó, àwọn ìṣètò àkókò àti àwòrán ti pẹ́: ojú irin ti yí padà.",
 } satisfies ResultsMessages;

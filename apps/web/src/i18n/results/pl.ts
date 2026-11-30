@@ -23,4 +23,5 @@ export const resultsPl = {
   "results.min": "{n} min",
   "results.waitingMapData": "Oczekiwanie na dane mapy z OpenStreetMap",
   "results.done": "Gotowe",
+  "results.staleBar": "Tabele, koszty, rozkłady jazdy i schemat są nieaktualne: kolej została zmieniona.",
 } satisfies ResultsMessages;
