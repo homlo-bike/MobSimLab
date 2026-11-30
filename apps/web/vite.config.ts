@@ -1,20 +1,32 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+import { buildVersion } from "./src/shell/buildVersion.ts";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
   version: string;
 };
 
-/**
- * The version the About dialog shows: the release's version when a release is built (`MOBSIMLAB_VERSION`, or a
- * version tag such as v2026.11.2-alpha in `MOBSIMLAB_BUILD`), else the package's version for development builds.
- */
-const build = process.env.MOBSIMLAB_BUILD ?? "dev";
-const tagged = /^v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(build) ? build.slice(1) : null;
-const version = process.env.MOBSIMLAB_VERSION?.replace(/^v/, "") || tagged || pkg.version;
+/** The version and build the About dialog shows (src/shell/buildVersion.ts). */
+const { version, build } = buildVersion(
+  { version: process.env.MOBSIMLAB_VERSION, build: process.env.MOBSIMLAB_BUILD },
+  pkg.version,
+  () => {
+    try {
+      return execFileSync("git", ["describe", "--tags", "--always", "--dirty", "--match", "v*"], {
+        cwd: fileURLToPath(new URL(".", import.meta.url)),
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      });
+    } catch {
+      // Not a git checkout (the image build): the package's version.
+      return null;
+    }
+  },
+);
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
