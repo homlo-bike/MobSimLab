@@ -318,6 +318,7 @@ export const de: Messages = {
   "prefs.delayDefault": "Annahmenbibliothek: {value} %",
   "prefs.delayReset": "Wert der Bibliothek verwenden",
   "prefs.reason": "Grund für diesen Wert (optional)",
+  "prefs.outsideRange": "Außerhalb des Bereichs der Annahmenbibliothek. Wert prüfen.",
   "prefs.stationsTitle": "Stationen",
   "prefs.stationsIntro":
     "Gleichnamige Haltestellen innerhalb dieser Entfernung gelten im Liniennetzplan, in der Reiseplanung und in den Nutzen- und Fahrgasttabellen als eine Station.",

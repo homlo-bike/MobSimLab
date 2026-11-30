@@ -43,6 +43,13 @@ export const editorsVi = {
   "rail.islandPlatforms": "Ke ga đảo",
   "rail.drawingTrack": "Đang vẽ đường ray",
   "rail.newTrack": "Đường ray mới",
+  "rail.import.button": "Nhập hình học đường ray…",
+  "rail.import.hint":
+    "GeoJSON, KML hoặc KMZ. Mỗi đường trong tệp trở thành một đường ray với các thiết lập ở trên. Ga và ghi không được tạo.",
+  "rail.import.done": "Đã nhập. Đường ray: {tracks}. Điểm góc: {points} trên {read} trong tệp.",
+  "rail.import.unreadable": "Không đọc được tệp dưới dạng GeoJSON, KML hoặc KMZ.",
+  "rail.import.noLines": "Tệp không có đường nào.",
+  "rail.import.tooLarge": "Tệp quá lớn: tối đa 50 MB, 2.000 đường và 20.000 điểm góc.",
   "rail.tracks": "Số đường ray",
   "rail.single": "Đơn",
   "rail.double": "Đôi",
@@ -1345,6 +1352,9 @@ export const editorsVi = {
   "admin.group": "Nhóm",
   "admin.add": "Thêm",
   "admin.chainOk": "Chuỗi kiểm tra đã được xác minh: không có bản ghi nào bị sửa hoặc xóa.",
+  "admin.logLevel": "Mức ghi nhật ký của máy chủ",
+  "admin.logLevelHint":
+    "Có hiệu lực ngay và cho đến khi máy chủ khởi động lại; sau đó máy chủ lại bắt đầu với {start}. Ở mức DEBUG, mỗi yêu cầu được ghi lại kèm thời lượng.",
   "admin.chainBroken": "Chuỗi kiểm tra bị đứt tại bản ghi {n}: một bản ghi có thể đã bị can thiệp.",
   "admin.older": "Tải thêm",
   "capacity.period.am": "Cao điểm sáng",

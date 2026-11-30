@@ -62,5 +62,8 @@ export const geodataJa = {
   "data.liveNotice":
     "{tiles} 枚の地図タイルと {heights} 件の標高を、プロジェクトの取り込みデータの外からライブで取得しました。今後はプロジェクトに保存されます。図面全体を覆うよう取り込みを広げてください。",
   "data.extendImport": "地図データで取り込みを広げる",
+  "data.liveNoImport":
+    "このプロジェクトにはまだ地図データがインポートされていません。地図タイル {tiles} 枚と標高 {heights} 点をライブで読み込み、プロジェクトに保存しました。ツールがライブのサービスに依存しないよう、地図データをインポートしてください。",
+  "data.startImport": "地図データをインポート",
   "data.hideLive": "閉じる",
 } satisfies GeodataMessages;

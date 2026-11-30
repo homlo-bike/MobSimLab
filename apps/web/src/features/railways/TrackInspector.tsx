@@ -3,7 +3,7 @@ import type { MessageKey } from "../../i18n/messages";
 import { update } from "./doc";
 import { YardControl } from "./YardControl";
 import { COLORS, fmtM, fmtTime, LEVEL_LABEL, POWER } from "./modes";
-import { field, input, levelOpts, ModeRow, Remove, Row, Section, Segmented } from "./panelControls";
+import { field, input, levelOpts, ModeRow, Notes, Remove, Row, Section, Segmented } from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
 import type { Power, StorageRole, Structure, Track, TrackElevation, TrackUse, TunnelMethod } from "./types";
 
@@ -255,6 +255,7 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         </ul>
       )}
       <p className="text-xs text-slate-500">{tr("rail.trackHint")}</p>
+      <Notes key={t.id} value={t.note} onChange={(note) => set((x) => ({ ...x, note }))} />
       <Remove what={tr("rail.deleteTrack")} onClick={() => a.remove(t.id)} />
     </Section>
   );

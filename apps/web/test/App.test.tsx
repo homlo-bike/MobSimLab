@@ -720,6 +720,10 @@ describe("project workspace", () => {
       doc: { values: { "street.mixed_traffic_delay_share": 0.4 } },
       baseVersion: null,
     });
+    // Nothing is drawn, so nothing was worked out: the changed preference makes no result out of date (#322).
+    await waitFor(() => expect(screen.getByRole("button", { name: "Use the library value" })).toBeTruthy());
+    expect(screen.queryByText(/out of date: the project has changed/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Use the library value" }));
     expect((mixed as HTMLInputElement).value).toBe("25");
     expect(screen.queryByRole("button", { name: "Use the library value" })).toBeNull();

@@ -10,7 +10,8 @@ export const populationZu = {
   "pop.failed": "Izingqimba zenani labantu azikwazanga ukulayishwa: {error}",
   "pop.retry": "Zama futhi",
   "pop.area.title": "Indawo yephrojekthi",
-  "pop.area.tooLarge": "Ukungenisa kumboza ubuningi be-{max} km²; nciphisa umngcele noma udwebe okuncane.",
+  "pop.area.tooLarge":
+    "Ukungenisa kumboza ubuningi be-{max} km²; nciphisa umngcele noma udwebe okuncane. Umlawuli angakhuphula lo mkhawulo.",
   "pop.primary.title": "Inani labantu elisetshenziswa yiphrojekthi",
   "pop.primary.hint":
     "Imephu yomsindo, ukuhlaziywa kokuhamba ngezinyawo namathebula ezinzuzo kufunda lolu ngqimba.",

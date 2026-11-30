@@ -10,7 +10,8 @@ export const populationIt = {
   "pop.failed": "Impossibile caricare i livelli di popolazione: {error}",
   "pop.retry": "Riprova",
   "pop.area.title": "Area del progetto",
-  "pop.area.tooLarge": "Le importazioni coprono al massimo {max} km²; riduci il margine o disegna meno.",
+  "pop.area.tooLarge":
+    "Le importazioni coprono al massimo {max} km²; riduci il margine o disegna meno. Un amministratore può alzare questo limite.",
   "pop.primary.title": "Popolazione usata dal progetto",
   "pop.primary.hint":
     "La mappa del rumore, l’analisi pedonale e le tabelle dei benefici leggono questo livello.",

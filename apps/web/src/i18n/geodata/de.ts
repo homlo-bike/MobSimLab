@@ -63,5 +63,8 @@ export const geodataDe = {
   "data.liveNotice":
     "{tiles} Kartenkacheln und {heights} Höhen kamen live von außerhalb der importierten Projektdaten. Sie bleiben jetzt im Projekt; erweitere den Import, damit er die ganze Zeichnung abdeckt.",
   "data.extendImport": "Import in Kartendaten erweitern",
+  "data.liveNoImport":
+    "Für dieses Projekt sind noch keine Kartendaten importiert: {tiles} Kartenkacheln und {heights} Höhen wurden live gelesen und sind jetzt im Projekt gespeichert. Importieren Sie die Kartendaten, damit die Werkzeuge nicht von den Live-Diensten abhängen.",
+  "data.startImport": "Kartendaten importieren",
   "data.hideLive": "Ausblenden",
 } satisfies GeodataMessages;

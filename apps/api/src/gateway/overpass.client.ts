@@ -27,6 +27,8 @@ export interface OverpassOptions {
    * for a map tile is answered within it, before a reverse proxy gives up on the request.
    */
   deadlineMs?: number;
+  /** How long a server that ran a request into the deadline is not asked again, ms (default one minute). */
+  slowForMs?: number;
   fetchImpl: typeof fetch;
   sleep: (ms: number) => Promise<void>;
 }
@@ -83,6 +85,10 @@ export class OverpassClient {
   private last = 0;
   /** Until when the server is taken as unreachable (it refused the connection), and why. */
   private down: { until: number; code: string } | null = null;
+  /** Until when the server is taken as too slow: a request ran into the deadline without any answer meanwhile. */
+  private slowUntil = 0;
+  /** When the server last answered a request. */
+  private lastAnswer = 0;
 
   constructor(options: Partial<OverpassOptions> = {}) {
     this.o = {
@@ -107,19 +113,33 @@ export class OverpassClient {
    */
   async run(query: string, signal?: AbortSignal): Promise<string> {
     if (!this.o.deadlineMs) return this.attempts(query, signal);
+    const seconds = Math.round(this.o.deadlineMs / 1000);
+    // A server that just let a request wait through the whole deadline is not asked again for every tile: each
+    // would hold its connection for the deadline again (a railway's street tiles each answered 503 after 40 s).
+    if (Date.now() < this.slowUntil)
+      throw new OverpassError(
+        `OpenStreetMap's Overpass service did not answer within ${seconds} s a moment ago, so it is not ` +
+          `asked again for ${Math.max(1, Math.ceil((this.slowUntil - Date.now()) / 1000))} s. Try again ` +
+          "later, or import the area's OpenStreetMap data into the project (Map data) so it is read from there.",
+        503,
+      );
+    const started = Date.now();
     const late = new AbortController();
     const timer = setTimeout(() => late.abort(), this.o.deadlineMs);
     try {
       return await this.attempts(query, signal ? AbortSignal.any([signal, late.signal]) : late.signal);
     } catch (e) {
       // Past the deadline: OpenStreetMap is too slow now; the caller is told at once, not asked to retry.
-      if (late.signal.aborted && !signal?.aborted)
+      if (late.signal.aborted && !signal?.aborted) {
+        // No answer to anything since this request began: the server is slow, not just this request's turn late.
+        if (this.lastAnswer < started) this.slowUntil = Date.now() + (this.o.slowForMs ?? UNREACHABLE_FOR_MS);
         throw new OverpassError(
-          `OpenStreetMap's Overpass service did not answer within ${Math.round(this.o.deadlineMs / 1000)} s. ` +
+          `OpenStreetMap's Overpass service did not answer within ${seconds} s. ` +
             "It is busy or slow right now: try again later, or import the area's OpenStreetMap data into the " +
             "project (Map data) so it is read from there.",
           503,
         );
+      }
       throw e;
     } finally {
       clearTimeout(timer);
@@ -215,6 +235,7 @@ export class OverpassClient {
       if (declared > this.o.maxBytes) throw new OverpassError("Overpass response too large", 502);
       const body = await res.text();
       if (body.length > this.o.maxBytes) throw new OverpassError("Overpass response too large", 502);
+      this.lastAnswer = Date.now();
       return body;
     } catch (e) {
       if (e instanceof OverpassError) throw e;

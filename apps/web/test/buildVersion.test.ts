@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildVersion } from "../src/shell/buildVersion";
+import { buildVersion } from "@shared/buildVersion";
 
 const none = () => null;
 

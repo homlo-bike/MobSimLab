@@ -62,5 +62,8 @@ export const geodataIt = {
   "data.liveNotice":
     "{tiles} tasselli di mappa e {heights} quote sono stati letti in diretta fuori dai dati importati del progetto. Ora restano nel progetto; estendi l'importazione per coprire tutto il disegno.",
   "data.extendImport": "Estendi l'importazione in Dati mappa",
+  "data.liveNoImport":
+    "Per questo progetto non sono ancora stati importati dati cartografici: {tiles} tessere di mappa e {heights} quote sono state lette dal vivo e ora sono conservate nel progetto. Importare i dati cartografici perché gli strumenti non dipendano dai servizi dal vivo.",
+  "data.startImport": "Importa dati cartografici",
   "data.hideLive": "Nascondi",
 } satisfies GeodataMessages;

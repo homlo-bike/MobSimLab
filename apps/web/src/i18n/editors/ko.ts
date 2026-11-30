@@ -42,6 +42,13 @@ export const editorsKo = {
   "rail.islandPlatforms": "섬식 승강장",
   "rail.drawingTrack": "선로 그리는 중",
   "rail.newTrack": "새 선로",
+  "rail.import.button": "선로 형상 가져오기…",
+  "rail.import.hint":
+    "GeoJSON, KML 또는 KMZ. 파일의 각 선이 위 설정의 선로가 됩니다. 역과 분기기는 만들어지지 않습니다.",
+  "rail.import.done": "가져왔습니다. 선로: {tracks}. 꺾임점: 파일의 {read}개 중 {points}개.",
+  "rail.import.unreadable": "파일을 GeoJSON, KML 또는 KMZ로 읽을 수 없습니다.",
+  "rail.import.noLines": "파일에 선이 없습니다.",
+  "rail.import.tooLarge": "파일이 너무 큽니다. 최대 50 MB, 선 2,000개, 꺾임점 20,000개까지입니다.",
   "rail.tracks": "선로 수",
   "rail.single": "단선",
   "rail.double": "복선",
@@ -1327,6 +1334,9 @@ export const editorsKo = {
   "admin.group": "그룹",
   "admin.add": "추가",
   "admin.chainOk": "감사 체인 검증됨: 변경되거나 삭제된 기록이 없습니다.",
+  "admin.logLevel": "서버 로그 수준",
+  "admin.logLevelHint":
+    "바로 적용되며 서버가 다시 시작될 때까지 유지됩니다. 다시 시작하면 {start}(으)로 돌아갑니다. DEBUG에서는 모든 요청이 소요 시간과 함께 기록됩니다.",
   "admin.chainBroken": "감사 체인이 기록 {n}에서 끊어졌습니다. 기록이 조작되었을 수 있습니다.",
   "admin.older": "더 불러오기",
   "capacity.period.am": "오전 첨두",

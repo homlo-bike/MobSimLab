@@ -43,6 +43,13 @@ export const editorsMr = {
   "rail.islandPlatforms": "बेट फलाट",
   "rail.drawingTrack": "रूळ काढला जात आहे",
   "rail.newTrack": "नवीन रूळ",
+  "rail.import.button": "ट्रॅक भूमिती आयात करा…",
+  "rail.import.hint":
+    "GeoJSON, KML किंवा KMZ. फाइलमधील प्रत्येक रेषा वरील सेटिंगसह एक ट्रॅक बनते. स्थानके आणि सांधे तयार केले जात नाहीत.",
+  "rail.import.done": "आयात झाले. ट्रॅक: {tracks}. कोपऱ्याचे बिंदू: फाइलमधील {read} पैकी {points}.",
+  "rail.import.unreadable": "फाइल GeoJSON, KML किंवा KMZ म्हणून वाचता आली नाही.",
+  "rail.import.noLines": "फाइलमध्ये एकही रेषा नाही.",
+  "rail.import.tooLarge": "फाइल खूप मोठी आहे: जास्तीत जास्त 50 MB, 2000 रेषा आणि 20000 कोपऱ्याचे बिंदू.",
   "rail.tracks": "रूळ",
   "rail.single": "एकेरी",
   "rail.double": "दुहेरी",
@@ -1372,6 +1379,9 @@ export const editorsMr = {
   "admin.group": "गट",
   "admin.add": "जोडा",
   "admin.chainOk": "ऑडिट साखळी पडताळली: कोणतीही नोंद बदलली किंवा काढली नाही.",
+  "admin.logLevel": "सर्व्हरचा लॉग स्तर",
+  "admin.logLevelHint":
+    "लगेच लागू होतो आणि सर्व्हर पुन्हा सुरू होईपर्यंत राहतो; त्यानंतर सर्व्हर पुन्हा {start} ने सुरू होतो. DEBUG वर प्रत्येक विनंती तिच्या कालावधीसह नोंदवली जाते.",
   "admin.chainBroken": "ऑडिट साखळी नोंद {n} वर तुटली आहे. नोंदींमध्ये फेरफार झाला असू शकतो.",
   "admin.older": "जुने लोड करा",
   "capacity.period.am": "सकाळची गर्दी",

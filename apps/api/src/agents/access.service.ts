@@ -3,7 +3,7 @@ import { AnalysisService, type DemandPoint, headwayIn, median, type Period } fro
 import { values } from "./values";
 import { DESTINATION_CATEGORIES, DESTINATION_LIST_VERSION, type DestinationPoint } from "./destinations";
 import { solveMaxCover } from "./mclp";
-import { NetworkError, NetworkService } from "./network.service";
+import { nearStopsNote, NetworkError, NetworkService } from "./network.service";
 import { type Mode, type ScenarioDoc } from "./scenario";
 import { newJourneyPlanner } from "./wasm";
 
@@ -103,7 +103,8 @@ export class AccessService {
     if (routes.length === 0)
       throw new NetworkError(`No line has a ${period.replace("_", "-")} headway; PTAL needs service.`);
     const area = this.analysis.studyArea(doc, 960);
-    const w = await this.network.walkGraph(area);
+    const { graph: w, nearStops } = await this.network.walkGraphNear(area, doc.stops, 960);
+    const streets = nearStopsNote(nearStops, 960);
     const raw = JSON.parse(
       await w.ptal(
         JSON.stringify({
@@ -130,6 +131,7 @@ export class AccessService {
       `the best line of each mode in full and the others at half weight; ${when}`;
     return {
       preset: "ptal",
+      ...(streets ? { streets_loaded: streets } : {}),
       headline: `Mean access index ${round(raw.mean_ai, 1)} (PTAL ${bandOf(raw.mean_ai)}); ${atLeast("4")} % at PTAL 4 or better: ${basis}`,
       mean_access_index: round(raw.mean_ai, 2),
       mean_band: bandOf(raw.mean_ai),

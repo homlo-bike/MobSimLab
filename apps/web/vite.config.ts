@@ -4,13 +4,13 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
-import { buildVersion } from "./src/shell/buildVersion.ts";
+import { buildVersion } from "../api/src/shared/buildVersion.ts";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as {
   version: string;
 };
 
-/** The version and build the About dialog shows (src/shell/buildVersion.ts). */
+/** The version and build the About dialog shows (apps/api/src/shared/buildVersion.ts). */
 const { version, build } = buildVersion(
   { version: process.env.MOBSIMLAB_VERSION, build: process.env.MOBSIMLAB_BUILD },
   pkg.version,

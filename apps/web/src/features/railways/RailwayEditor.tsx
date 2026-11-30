@@ -17,6 +17,8 @@ import {
   resetSignals,
   type LocalConnection,
 } from "./doc";
+import { addImportedLines, boundsOf, centreOf, ImportError, readGeometryFile } from "./importGeometry";
+import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
 import { drawServiceLines, removeServiceLines, serviceLinePaths, serviceLineStops } from "./linePaths";
 import {
@@ -150,6 +152,8 @@ interface Props {
   stationGroupingM?: number;
   /** The drawing saved with the project, or null to start a new one at the map centre. */
   initial?: Network | null;
+  /** Browser storage key under which the settings for new tracks, stations and switches are remembered. */
+  optsKey?: string;
   /** Told about the drawing after every change, so the project can save it. */
   onDocChange?: (doc: Network) => void;
   /** Called with the published service lines' timetable (`null` when withdrawn), for the journey planner. */
@@ -160,6 +164,10 @@ export type { Selection } from "./editorState";
 
 /** The default calendar (its day types' usual peaks). */
 const NO_CALENDAR: ServiceCalendar = {};
+
+const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
+const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
+const NEW_SWITCH: NewSwitchOpts = { junction: true, scissors: false, element: null };
 
 /**
  * Purpose: railway design tool (ADR-0030, ADR-0033), laid out like the railways tab of the line
@@ -186,6 +194,7 @@ export function RailwayEditor({
   switchChoice = null,
   stationGroupingM = STATION_GROUPING_M,
   initial = null,
+  optsKey,
   onDocChange,
   onPublish,
 }: Props) {
@@ -205,18 +214,13 @@ export function RailwayEditor({
   const [cursor, setCursor] = useState<Cursor | null>(null);
   const [tool, setTool] = useState<RailTool>("station");
   const [sel, setSel] = useState<Selection | null>(null);
-  const [trackOpts, setTrackOpts] = useState<NewTrackOpts>({
-    tracks: 2,
-    level: "street",
-    power: "auto",
-    use: "running",
-  });
-  const [stationOpts, setStationOpts] = useState<NewStationOpts>({ level: "street", sides: 0, islands: 1 });
-  const [switchOpts, setSwitchOpts] = useState<NewSwitchOpts>({
-    junction: true,
-    scissors: false,
-    element: null,
-  });
+  // Remembered per project in this browser, so tracks drawn after a reload are like those before it.
+  const [trackOpts, setTrackOpts] = useKeptOpts<NewTrackOpts>(optsKey && `${optsKey}.track`, NEW_TRACK);
+  const [stationOpts, setStationOpts] = useKeptOpts<NewStationOpts>(
+    optsKey && `${optsKey}.station`,
+    NEW_STATION,
+  );
+  const [switchOpts, setSwitchOpts] = useKeptOpts<NewSwitchOpts>(optsKey && `${optsKey}.switch`, NEW_SWITCH);
   const [flash, setFlash] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -706,10 +710,11 @@ export function RailwayEditor({
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
   const changeTool = (t: RailTool) => {
-    if (t !== "track") {
-      setDraft(null);
-      setCursor(null);
-    }
+    // Leaving the track tool keeps what was drawn: the track ends at its last point (a click on the tool
+    // palette while drawing used to drop it without a word). Escape is the way to discard it.
+    if (t !== "track") finishDraft(null);
+    // A tool that places something shows its own settings, not the element selected before.
+    if (t !== "select" && t !== "pan" && t !== tool) setSel(null);
     if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();
     if (t !== "line") dropEmptyLine();
     setTool(t);
@@ -914,6 +919,29 @@ export function RailwayEditor({
             null)
           : null);
       if (place && map) map.easeTo({ center: place, zoom: Math.max(map.getZoom(), 16) });
+    },
+    importGeometry: (file: File) => {
+      void (async () => {
+        try {
+          const lines = await readGeometryFile(file.name, new Uint8Array(await file.arrayBuffer()));
+          const { doc: d, trackOpts: o } = latest.current;
+          const e = engine.current;
+          if (!d || !e) return;
+          // Nothing drawn yet: the drawing's origin moves to the file, wherever the map happens to be.
+          const base = isEmptyDrawing(d) ? { ...d, origin: centreOf(lines) } : d;
+          const r = addImportedLines(base, lines, (ll) => e.toLocal(base.origin, ll), o);
+          setDraft(null);
+          setDoc(r.doc);
+          setSel(null);
+          setTool("select");
+          setNote(
+            tNow("rail.import.done", { tracks: r.ids.length, points: r.pointsKept, read: r.pointsRead }),
+          );
+          map?.fitBounds(boundsOf(lines), { padding: 60, maxZoom: 16 });
+        } catch (err) {
+          say(err instanceof ImportError ? tNow(err.key) : engineErrorText(err));
+        }
+      })();
     },
     resetSignals: () => {
       if (!doc) return;

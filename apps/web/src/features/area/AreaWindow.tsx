@@ -23,6 +23,7 @@ import {
   megabytes,
   newPolygonId,
   ringAreaKm2,
+  ringsAreaKm2,
 } from "./api";
 import { engineErrorText } from "../../i18n/engine";
 
@@ -156,10 +157,10 @@ const sameShape = (a: AreaPolygon, b: AreaPolygon) =>
   a.detail === b.detail && JSON.stringify(a.ring) === JSON.stringify(b.ring);
 
 /** Purpose: one figure box of the totals. */
-function Stat({ value, label }: { value: ReactNode; label: string }) {
+function Stat({ value, label, busy }: { value: ReactNode; label: string; busy?: boolean }) {
   return (
-    <div className="flex-1 rounded-xl bg-slate-100 px-3 py-2">
-      <div className="font-mono text-lg">{value}</div>
+    <div className="flex-1 rounded-xl bg-slate-100 px-3 py-2" aria-busy={busy || undefined}>
+      <div className={`font-mono text-lg ${busy ? "opacity-40" : ""}`}>{value}</div>
       <div className="text-xs text-slate-600">{label}</div>
     </div>
   );
@@ -203,6 +204,8 @@ export function AreaWindow({
   const [tool, setTool] = useState<Tool>(initial.length ? "pan" : "draw");
   const [draft, setDraft] = useState<LonLat[]>([]);
   const [est, setEst] = useState<AreaEstimate | null>(null);
+  // The shapes the estimate was worked out for: until it is for the shapes on the map, it shows as pending.
+  const [estFor, setEstFor] = useState<string | null>(null);
   const [estError, setEstError] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -279,9 +282,20 @@ export function AreaWindow({
 
   // The totals, a moment after the last change.
   const shapes = useMemo(() => JSON.stringify(polygons.map((p) => [p.detail, p.ring])), [polygons]);
+  // The area is worked out here, at once; the download needs the server.
+  const areaNow = useMemo(
+    () => ringsAreaKm2(polygons.map((p) => p.ring)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `shapes` stands for the polygons
+    [shapes],
+  );
+  const count = useRef(polygons.length);
   useEffect(() => {
+    // A polygon closed or removed is asked for at once; a corner being dragged, a moment after it rests.
+    const wait = count.current === polygons.length ? 250 : 0;
+    count.current = polygons.length;
     if (!polygons.length) {
       setEst(null);
+      setEstFor(null);
       setEstError(null);
       return;
     }
@@ -291,10 +305,11 @@ export function AreaWindow({
         .then((e) => {
           if (!live) return;
           setEst(e);
+          setEstFor(shapes);
           setEstError(null);
         })
         .catch((e: unknown) => live && setEstError(engineErrorText(e)));
-    }, 250);
+    }, wait);
     return () => {
       live = false;
       clearTimeout(timer);
@@ -640,8 +655,10 @@ export function AreaWindow({
           <aside className="flex flex-col border-slate-200 md:w-80 md:min-h-0 md:border-s">
             <div className="border-b border-slate-200 p-4">
               <div className="flex gap-2">
-                <Stat value={`${est ? formatInt(est.areaKm2) : "0"} km²`} label={t("aw.statArea")} />
+                <Stat value={`${formatInt(areaNow)} km²`} label={t("aw.statArea")} />
                 <Stat
+                  // Still the estimate of the shapes before: dimmed until the one for these arrives.
+                  busy={polygons.length > 0 && estFor !== shapes && !estError}
                   value={t("aw.mb", { mb: formatInt(megabytes(est?.bytes ?? 0)) })}
                   label={t("aw.statDownload")}
                 />

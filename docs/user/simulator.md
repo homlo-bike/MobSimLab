@@ -65,13 +65,13 @@ With **Passenger loads** on, each drawn line (rail and street) gets a **Passenge
 
 ## Verdicts
 
-| Verdict | Meaning |
-|---|---|
-| Works as intended | Fits with margin, runs on time, delays die out. |
-| Works, close to the limit | As above, but the busiest part is within 10 % of the recommended limit. |
-| Runs, above the recommended limit | Fits and recovers in the test, but busier than UIC 406 recommends. |
-| Delays pile up | Fits, but small delays spread and do not die out. |
-| Not enough capacity | Trips cannot be given a conflict-free path, or the plan does not run. |
+| Verdict                           | Meaning                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| Works as intended                 | Fits with margin, runs on time, delays die out.                         |
+| Works, close to the limit         | As above, but the busiest part is within 10 % of the recommended limit. |
+| Runs, above the recommended limit | Fits and recovers in the test, but busier than UIC 406 recommends.      |
+| Delays pile up                    | Fits, but small delays spread and do not die out.                       |
+| Not enough capacity               | Trips cannot be given a conflict-free path, or the plan does not run.   |
 
 Each line card shows the capacity used (line and terminal), the most trains per hour at 100 % and at the limit, punctuality without and with delays, and, after the search, **Works up to N trains an hour each way**: the highest frequency tried that works or works close to the limit.
 

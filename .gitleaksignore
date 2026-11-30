@@ -2,3 +2,6 @@
 4c1c1f08772fb0b94d7273fd8b1ab69a48a117c3:apps/api/test/esri-imagery.test.ts:generic-api-key:4
 4c1c1f08772fb0b94d7273fd8b1ab69a48a117c3:apps/api/test/basemaps.int.test.ts:generic-api-key:10
 4c1c1f08772fb0b94d7273fd8b1ab69a48a117c3:apps/web/test/esriImageryAdmin.test.tsx:generic-api-key:5
+# Assumption library parameter names ("key: appraisal.discount…") in a commit that was taken out again; not secrets.
+0c0c47242ab3d711cd58ace01a86ceb972fc67a2:assumptions/parameters/appraisal.yaml:generic-api-key:115
+0c0c47242ab3d711cd58ace01a86ceb972fc67a2:assumptions/parameters/appraisal.yaml:generic-api-key:137

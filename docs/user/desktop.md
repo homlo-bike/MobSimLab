@@ -18,14 +18,14 @@ side; there is no automatic sync.
 Each release on GitHub (for example `v2026.11.1-alpha`) has these files. Each comes with a `.sha256` file to check the
 download.
 
-| System | File | Notes |
-|--------|------|-------|
-| Windows 10 and 11 (64-bit) | `MobSimLab-<version>-windows-x64-setup.exe` | Installs for your user only; no administrator rights needed. |
-| Windows, no installation | `MobSimLab-<version>-windows-x64-portable.exe` | Starts more slowly, because it unpacks itself each time. |
-| macOS 14 or later, Apple Silicon | `MobSimLab-<version>-macos-arm64.dmg` | Drag MobSimLab to Applications. |
-| Linux (x86-64) | `MobSimLab-<version>-linux-x86_64.AppImage` | Make it executable (`chmod +x`) and run it. |
-| Debian, Ubuntu | `MobSimLab-<version>-linux-amd64.deb` | `sudo apt install ./MobSimLab-<version>-linux-amd64.deb` |
-| Fedora, RHEL, openSUSE | `MobSimLab-<version>-linux-x86_64.rpm` | `sudo dnf install ./MobSimLab-<version>-linux-x86_64.rpm` |
+| System                           | File                                           | Notes                                                        |
+| -------------------------------- | ---------------------------------------------- | ------------------------------------------------------------ |
+| Windows 10 and 11 (64-bit)       | `MobSimLab-<version>-windows-x64-setup.exe`    | Installs for your user only; no administrator rights needed. |
+| Windows, no installation         | `MobSimLab-<version>-windows-x64-portable.exe` | Starts more slowly, because it unpacks itself each time.     |
+| macOS 14 or later, Apple Silicon | `MobSimLab-<version>-macos-arm64.dmg`          | Drag MobSimLab to Applications.                              |
+| Linux (x86-64)                   | `MobSimLab-<version>-linux-x86_64.AppImage`    | Make it executable (`chmod +x`) and run it.                  |
+| Debian, Ubuntu                   | `MobSimLab-<version>-linux-amd64.deb`          | `sudo apt install ./MobSimLab-<version>-linux-amd64.deb`     |
+| Fedora, RHEL, openSUSE           | `MobSimLab-<version>-linux-x86_64.rpm`         | `sudo dnf install ./MobSimLab-<version>-linux-x86_64.rpm`    |
 
 The installers are large (several hundred MB) because they contain the whole server, PostgreSQL, Python and SUMO.
 Intel Macs are not supported yet, because SUMO publishes no build for them.
@@ -44,11 +44,11 @@ Until the project has code-signing certificates, your system warns the first tim
 
 On this computer, everything is in the app's data folder, in `local/`:
 
-| System | Folder |
-|--------|--------|
-| Windows | `%APPDATA%\MobSimLab\local` |
-| macOS | `~/Library/Application Support/MobSimLab/local` |
-| Linux | `~/.config/MobSimLab/local` |
+| System  | Folder                                          |
+| ------- | ----------------------------------------------- |
+| Windows | `%APPDATA%\MobSimLab\local`                     |
+| macOS   | `~/Library/Application Support/MobSimLab/local` |
+| Linux   | `~/.config/MobSimLab/local`                     |
 
 It holds the database (`postgres/`), downloaded and generated files (`data/`), log files (`logs/`, also under
 **Help → Open log folder**) and the random passwords and keys of this installation (`secrets/`). Back up the folder

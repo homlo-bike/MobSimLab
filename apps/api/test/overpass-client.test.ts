@@ -110,4 +110,47 @@ describe("Overpass client queue", () => {
     await expect(c.run("A")).rejects.toMatchObject({ status: 503 });
     expect(Date.now() - t0).toBeLessThan(2000);
   });
+
+  it("does not ask a server again that just ran a request into the deadline, and says so (#331)", async () => {
+    let calls = 0;
+    let hang = true;
+    const fetchImpl = ((_u: string, init: { signal: AbortSignal }) => {
+      calls++;
+      if (!hang) return Promise.resolve(new Response("<osm/>", { status: 200 }));
+      return new Promise((_r, reject) =>
+        init.signal.addEventListener("abort", () => reject(new Error("aborted"))),
+      );
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, deadlineMs: 50, slowForMs: 300 });
+    await expect(c.run("A")).rejects.toThrow(/did not answer within 0 s\. /);
+    // The next tiles are answered at once, without holding a connection for the deadline again.
+    const t0 = Date.now();
+    await expect(c.run("B")).rejects.toThrow(/a moment ago, so it is not asked again for 1 s/);
+    await expect(c.run("C")).rejects.toMatchObject({ status: 503 });
+    expect(Date.now() - t0).toBeLessThan(40);
+    expect(calls).toBe(1);
+    // After the pause it is asked again.
+    hang = false;
+    await new Promise((r) => setTimeout(r, 320));
+    await expect(c.run("D")).resolves.toBe("<osm/>");
+    expect(calls).toBe(2);
+  });
+
+  it("keeps asking a server that answers other requests while one is late for its turn", async () => {
+    let n = 0;
+    const fetchImpl = ((_u: string, init: { signal: AbortSignal }) => {
+      n++;
+      // The first request hangs; the others are answered.
+      if (n === 1)
+        return new Promise((_r, reject) =>
+          init.signal.addEventListener("abort", () => reject(new Error("aborted"))),
+        );
+      return Promise.resolve(new Response("<osm/>", { status: 200 }));
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, deadlineMs: 60, timeoutMs: 20 });
+    const first = c.run("A").catch((e: unknown) => e);
+    await expect(c.run("B")).resolves.toBe("<osm/>");
+    await first;
+    await expect(c.run("C")).resolves.toBe("<osm/>");
+  });
 });

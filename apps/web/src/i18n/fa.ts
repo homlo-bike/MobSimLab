@@ -309,6 +309,7 @@ export const fa: Messages = {
   "prefs.delayDefault": "کتابخانهٔ فرض‌ها: {value} %",
   "prefs.delayReset": "استفاده از مقدار کتابخانه",
   "prefs.reason": "دلیل این مقدار (اختیاری)",
+  "prefs.outsideRange": "بیرون از بازهٔ کتابخانهٔ فرض‌ها. مقدار را بررسی کنید.",
   "prefs.stationsTitle": "ایستگاه‌ها",
   "prefs.stationsIntro":
     "ایستگاه‌های هم‌نام درون این فاصله در نقشهٔ شماتیک، برنامه‌ریز سفر و جدول‌های منافع و مسافران یک ایستگاه به شمار می‌آیند.",

@@ -10,7 +10,8 @@ export const populationFr = {
   "pop.failed": "Les couches de population n’ont pas pu être chargées : {error}",
   "pop.retry": "Réessayer",
   "pop.area.title": "Zone du projet",
-  "pop.area.tooLarge": "Les imports couvrent au plus {max} km² ; réduisez la marge ou dessinez moins.",
+  "pop.area.tooLarge":
+    "Les imports couvrent au plus {max} km² ; réduisez la marge ou dessinez moins. Un administrateur peut relever cette limite.",
   "pop.primary.title": "Population utilisée par le projet",
   "pop.primary.hint":
     "La carte du bruit, l’analyse piétonne et les tableaux des bénéfices lisent cette couche.",

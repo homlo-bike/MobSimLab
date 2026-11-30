@@ -13,7 +13,8 @@ export const populationEn = {
   "pop.failed": "The population layers could not be loaded: {error}",
   "pop.retry": "Try again",
   "pop.area.title": "Project area",
-  "pop.area.tooLarge": "Imports cover at most {max} km²; lower the buffer or draw less.",
+  "pop.area.tooLarge":
+    "Imports cover at most {max} km²; lower the buffer or draw less. An administrator can raise this limit.",
   "pop.primary.title": "Population used by the project",
   "pop.primary.hint": "The noise map, the walk analysis and the benefit tables read this layer.",
   "pop.primary.live": "WorldPop, read live for each area (default)",

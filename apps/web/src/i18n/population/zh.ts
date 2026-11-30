@@ -10,7 +10,7 @@ export const populationZh = {
   "pop.failed": "无法加载人口图层：{error}",
   "pop.retry": "重试",
   "pop.area.title": "项目区域",
-  "pop.area.tooLarge": "导入最多覆盖 {max} km²；请减小缓冲或少绘制一些。",
+  "pop.area.tooLarge": "导入最多覆盖 {max} km²；请减小缓冲或少绘制一些。 管理员可以提高此上限。",
   "pop.primary.title": "项目使用的人口",
   "pop.primary.hint": "噪声地图、步行分析和效益表读取此图层。",
   "pop.primary.live": "WorldPop，按区域实时读取（默认）",

@@ -311,6 +311,7 @@ export const sw: Messages = {
   "prefs.delayDefault": "Maktaba ya dhana: {value} %",
   "prefs.delayReset": "Tumia thamani ya maktaba",
   "prefs.reason": "Sababu ya thamani hii (si lazima)",
+  "prefs.outsideRange": "Nje ya kiwango cha maktaba ya dhana. Kagua thamani.",
   "prefs.stationsTitle": "Stesheni",
   "prefs.stationsIntro":
     "Vituo vyenye jina moja ndani ya umbali huu vinahesabiwa kama stesheni moja kwenye ramani ya mchoro, kipanga safari na majedwali ya manufaa na abiria.",

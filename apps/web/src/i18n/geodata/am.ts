@@ -59,5 +59,8 @@ export const geodataAm = {
   "data.liveNotice":
     "{tiles} የካርታ ሰቆችና {heights} ከፍታዎች ከፕሮጀክቱ የገቡ መረጃዎች ውጭ በቀጥታ መጡ። አሁን በፕሮጀክቱ ተቀምጠዋል፤ ሙሉውን ስዕል እንዲሸፍን ማስገባቱን ያስፉ።",
   "data.extendImport": "በካርታ መረጃ ማስገባቱን አስፋ",
+  "data.liveNoImport":
+    "ለዚህ ፕሮጀክት እስካሁን የካርታ ውሂብ አልገባም፦ {tiles} የካርታ ንጣፎች እና {heights} ከፍታዎች በቀጥታ ተነበዋል፣ አሁን በፕሮጀክቱ ውስጥ ተቀምጠዋል። መሣሪያዎቹ በቀጥታ አገልግሎቶች ላይ እንዳይመኩ የካርታ ውሂቡን ያስገቡ።",
+  "data.startImport": "የካርታ ውሂብ አስገባ",
   "data.hideLive": "ደብቅ",
 } satisfies GeodataMessages;

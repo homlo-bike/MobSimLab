@@ -10,7 +10,8 @@ export const populationYo = {
   "pop.failed": "A kò lè gbé àwọn ìpele iye ènìyàn: {error}",
   "pop.retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
   "pop.area.title": "Agbègbè iṣẹ́",
-  "pop.area.tooLarge": "Ìmúwọlé bo km² {max} jù lọ; dín ààlà kù tàbí ya díẹ̀.",
+  "pop.area.tooLarge":
+    "Ìmúwọlé bo km² {max} jù lọ; dín ààlà kù tàbí ya díẹ̀. Alábòójútó lè gbé ààlà yìí sókè.",
   "pop.primary.title": "Iye ènìyàn tí iṣẹ́ náà ń lò",
   "pop.primary.hint": "Máàpù ariwo, ìtúpalẹ̀ ìrìn ẹsẹ̀ àti àwọn tábìlì àǹfààní ń ka ìpele yìí.",
   "pop.primary.live": "WorldPop, tí a ń kà tààrà fún agbègbè kọ̀ọ̀kan (àìyípadà)",

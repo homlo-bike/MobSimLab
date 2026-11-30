@@ -10,7 +10,8 @@ export const populationTr = {
   "pop.failed": "Nüfus katmanları yüklenemedi: {error}",
   "pop.retry": "Yeniden dene",
   "pop.area.title": "Proje alanı",
-  "pop.area.tooLarge": "İçe aktarmalar en fazla {max} km² kapsar; tamponu küçültün veya daha az çizin.",
+  "pop.area.tooLarge":
+    "İçe aktarmalar en fazla {max} km² kapsar; tamponu küçültün veya daha az çizin. Bir yönetici bu sınırı yükseltebilir.",
   "pop.primary.title": "Projenin kullandığı nüfus",
   "pop.primary.hint": "Gürültü haritası, yürüme analizi ve fayda tabloları bu katmanı okur.",
   "pop.primary.live": "WorldPop, her alan için canlı okunur (varsayılan)",
