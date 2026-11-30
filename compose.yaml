@@ -86,6 +86,13 @@ secrets:
   # Empty for a public OIDC client; otherwise the client secret from your identity provider.
   oidc_client_secret: { file: "${MOBSIMLAB_SECRETS_PATH:-./deploy/secrets}/oidc_client_secret" }
 
+networks:
+  default:
+    # IPv6 as well as IPv4 out of the stack, as the computer has: some networks reach Geofabrik and Overpass
+    # (OpenStreetMap imports, a project's country) over IPv6 only. Docker Engine 27 or newer gives the network
+    # its own IPv6 addresses; on a computer without IPv6 the containers keep using IPv4.
+    enable_ipv6: true
+
 volumes:
   pgdata: {}
   mobsimlab-data: {}
