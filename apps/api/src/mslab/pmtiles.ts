@@ -1,4 +1,8 @@
-import { gzipSync } from "node:zlib";
+import { promisify } from "node:util";
+import { gzip as gzipCb, gzipSync } from "node:zlib";
+
+/** Compression in the thread pool: packing thousands of tiles does not stop the server from answering. */
+const gzip = promisify(gzipCb);
 
 /**
  * A writer of PMTiles version 3 archives (https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md): one file
@@ -107,13 +111,14 @@ function u64(b: Buffer, at: number, v: number): void {
 
 /**
  * Purpose: one PMTiles archive of the given tiles. Identical tiles are kept once. Inputs: the tiles (any order)
- * and metadata stored as the archive's JSON metadata. Output: the archive's bytes.
+ * and metadata stored as the archive's JSON metadata. Output: the archive's bytes. The tiles are compressed off the
+ * main thread (code review P3).
  */
-export function writeArchive(
+export async function writeArchive(
   tiles: readonly ArchiveTile[],
   metadata: Record<string, unknown>,
   bounds: [number, number, number, number],
-): Buffer {
+): Promise<Buffer> {
   const sorted = tiles
     .map((t) => ({ id: tileId(t.z, t.x, t.y), t }))
     .sort((a, b) => a.id - b.id)
@@ -128,7 +133,7 @@ export function writeArchive(
     let at = seen.get(key);
     if (at) clustered = false;
     else {
-      const gz = gzipSync(t.body);
+      const gz = await gzip(t.body);
       at = { offset: size, length: gz.length };
       seen.set(key, at);
       bodies.push(gz);
