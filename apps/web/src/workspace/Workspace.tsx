@@ -43,14 +43,10 @@ import type { GtfsFeed, GtfsNetworkDoc } from "../features/gtfs/types";
 import type { Timetable } from "../features/journey-planner/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
 import type { Network } from "../features/railways/types";
-import { LineList } from "../features/street-lines/LineList";
-import { StreetLinePicker } from "../features/street-lines/StreetLinePicker";
 import { PlannedModesProvider, plansRail, plansStreet } from "../projects/plannedModes";
-import { ToolPalette } from "../features/street-lines/ToolPalette";
 import {
   lineInput,
   newLineId,
-  nextLineColor,
   withLineColors,
   type SavedStreetLine,
   type StreetLinesDoc,
@@ -78,10 +74,8 @@ import {
   type SavedPluginLine,
   toolLineKeys,
 } from "../kits/saved";
-import type { SpanDoc } from "../kits/SpanLineEditor";
 import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { LonLat, Pier } from "../kits/types";
-import type { WaterDoc } from "../kits/WaterRouteEditor";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
 import { pluginTabs, type PluginTool } from "../plugins/registry";
@@ -117,7 +111,6 @@ import {
   designTextsFrom,
   designValuesFrom,
   type PreferencesDoc,
-  paramNumber,
   sameNameStationM,
   streetRulesFrom,
   choiceValue,
@@ -135,6 +128,7 @@ import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { type Drawings, useDrawings } from "./useDrawings";
 import { TablesTab } from "./TablesTab";
+import { CreateTools } from "./CreateTools";
 import { GisPanel } from "./GisPanel";
 import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import { type GisView, GisTools } from "./GisTools";
@@ -162,19 +156,9 @@ const JourneyPlanner = lazyNamed(
   () => import("../features/journey-planner/JourneyPlanner"),
   "JourneyPlanner",
 );
-const RailwayEditor = lazyNamed(() => import("../features/railways/RailwayEditor"), "RailwayEditor");
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
-const StreetLineEditor = lazyNamed(
-  () => import("../features/street-lines/StreetLineEditor"),
-  "StreetLineEditor",
-);
-const LanesBackdrop = lazyNamed(() => import("../features/street-setup/LanesBackdrop"), "LanesBackdrop");
-const SpanLineEditor = lazyNamed(() => import("../kits/SpanLineEditor"), "SpanLineEditor");
-const WaterRouteEditor = lazyNamed(() => import("../kits/WaterRouteEditor"), "WaterRouteEditor");
-const ZoneEditor = lazyNamed(() => import("../kits/ZoneEditor"), "ZoneEditor");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
-const DepotEditor = lazyNamed(() => import("../features/depots/DepotEditor"), "DepotEditor");
 
 type IconFn = (p: { size?: number }) => ReactNode;
 const TAB_ICONS: Record<CoreTab, IconFn> = {
@@ -1190,176 +1174,46 @@ export function Workspace({
               pluginLines={pluginSaved}
             />
           )}
-          {/* The streets lane by lane, with the GIS tab's setups, faded under the tools from zoom 16. */}
-          {project && drawings.loaded && tab === "create" && (
-            <Suspense fallback={null}>
-              <LanesBackdrop map={map} setups={setups} trafficSide={streetRules.traffic_side} />
-            </Suspense>
-          )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosen === "street" &&
-            editedStreet === null && (
-              <StreetLinePicker
-                map={map}
-                panel={panel}
-                lines={savedStreet}
-                onPick={switchStreet}
-                onNew={() => switchStreet(savedStreet.length)}
-              />
-            )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosen === "street" &&
-            editedStreet !== null && (
-              <Suspense fallback={null}>
-                <StreetLineEditor
-                  key={`${projectId}-${drawings.generation("street-lines")}-${streetSwitch}`}
-                  map={map}
-                  panel={panel}
-                  onLineChange={setLine}
-                  streetSetups={setups}
-                  delays={delays}
-                  initial={savedStreet[editedStreet] ?? null}
-                  onSave={saveStreet}
-                  defaultName={t("street.lineN", { n: editedStreet + 1 })}
-                  defaultColor={
-                    withLineColors(savedStreet)[editedStreet]?.color ??
-                    nextLineColor(savedStreet.map((l) => l.color))
-                  }
-                  otherLines={otherStreet}
-                  onPickLine={(id) => {
-                    const i = savedStreet.findIndex((l) => l.id === id);
-                    if (i >= 0) switchStreet(i);
-                  }}
-                  lineList={
-                    <LineList
-                      names={savedStreet.map((l) => l.name)}
-                      ids={savedStreet.map((l) => l.id)}
-                      current={editedStreet}
-                      onSelect={switchStreet}
-                      onNew={() => switchStreet(savedStreet.length)}
-                      onDelete={deleteStreet}
-                      onClose={savedStreet.length > 0 ? () => switchStreet(null) : undefined}
-                    />
-                  }
-                  railTopology={railTopology}
-                  projectRules={streetRules}
-                  depots={depotsDoc?.depots ?? NO_DEPOTS}
-                  onOpenDepots={() => setBuild("depots")}
-                />
-              </Suspense>
-            )}
-          {project && drawings.loaded && tab === "create" && editable && chosen === "depots" && (
-            // Depots are a street-route tool: the street palette stays on the map with Bus depot pressed, and
-            // any other tool goes back to the street lines.
-            <ToolPalette
-              tool="depot"
-              onTool={(x) => {
-                if (x !== "depot") setBuild("street");
-              }}
+          {tab === "create" && (
+            <CreateTools
+              project={project}
+              drawings={drawings}
+              projectId={projectId}
+              editable={editable}
+              chosen={chosen}
+              chosenPlugin={chosenPlugin}
+              setBuild={setBuild}
+              map={map}
+              panel={panel}
+              preferences={preferences}
+              setups={setups}
+              delays={delays}
+              streetRules={streetRules}
+              savedStreet={savedStreet}
+              editedStreet={editedStreet}
+              streetSwitch={streetSwitch}
+              switchStreet={switchStreet}
+              setLine={setLine}
+              saveStreet={saveStreet}
+              deleteStreet={deleteStreet}
+              otherStreet={otherStreet}
+              railTopology={railTopology}
+              setRailTopology={setRailTopology}
+              depotsDoc={depotsDoc}
+              depots={depotsDoc?.depots ?? NO_DEPOTS}
+              designValues={designValues}
+              designTexts={designTexts}
+              switchChoice={switchChoice}
+              existingRailways={existingRailways}
+              railway={railway}
+              lineKey={lineKey}
+              toolKeys={toolKeys}
+              pluginSaved={pluginSaved}
+              savePluginLine={savePluginLine}
+              lineList={lineList}
+              setDemandZones={setDemandZones}
             />
           )}
-          {project && drawings.loaded && tab === "create" && editable && chosen === "depots" && (
-            <Suspense fallback={null}>
-              <DepotEditor
-                key={`${projectId}-${drawings.generation("depots")}`}
-                map={map}
-                panel={panel}
-                doc={depotsDoc ?? null}
-                onDoc={(d) => drawings.set("depots", d)}
-                lines={savedStreet}
-                prefs={preferences?.values}
-              />
-            </Suspense>
-          )}
-          {project && drawings.loaded && tab === "create" && editable && chosen === "rail" && (
-            <Suspense fallback={null}>
-              <RailwayEditor
-                key={`${projectId}-${drawings.generation("railway")}`}
-                map={map}
-                panel={panel}
-                streetSetups={setups}
-                delays={delays}
-                designValues={designValues}
-                designTexts={designTexts}
-                prefValues={preferences?.values}
-                calendar={calendarFrom(preferences)}
-                switchChoice={switchChoice}
-                stationGroupingM={paramNumber("analysis.station_grouping_m", preferences?.values)}
-                existingRailways={existingRailways}
-                initial={railway}
-                onDocChange={(d) => drawings.set("railway", d)}
-                onTopologyChange={setRailTopology}
-                onPublish={(tt) => tt && drawings.set("rail-timetable", tt)}
-              />
-            </Suspense>
-          )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosenPlugin?.kit === "straight-spans" && (
-              <Suspense fallback={null}>
-                <SpanLineEditor
-                  key={`${projectId}-${lineKey}-${drawings.generation("plugin-lines")}`}
-                  map={map}
-                  panel={panel}
-                  tool={chosenPlugin}
-                  storageKey={`mobsimlab:${lineKey}:${projectId}`}
-                  initial={
-                    (pluginSaved[lineKey!]?.doc as Partial<SpanDoc> | undefined) ??
-                    (lineKey !== chosenPlugin.id
-                      ? { name: t("ferry.lineN", { n: toolKeys.length + 1 }) }
-                      : undefined)
-                  }
-                  onSave={(x) => savePluginLine(lineKey!, x)}
-                  preferences={preferences?.values}
-                  {...lineList(chosenPlugin, lineKey!)}
-                />
-              </Suspense>
-            )}
-          {project && tab === "create" && editable && chosenPlugin?.kit === "service-zone" && (
-            <Suspense fallback={null}>
-              <ZoneEditor
-                key={`${projectId}-${chosenPlugin.id}`}
-                map={map}
-                panel={panel}
-                tool={chosenPlugin}
-                storageKey={`mobsimlab:${chosenPlugin.id}:${projectId}`}
-                onZoneChange={(z) => setDemandZones((p) => ({ ...p, [chosenPlugin.id]: z }))}
-                preferences={preferences?.values}
-              />
-            </Suspense>
-          )}
-          {project &&
-            drawings.loaded &&
-            tab === "create" &&
-            editable &&
-            chosenPlugin?.kit === "water-route" && (
-              <Suspense fallback={null}>
-                <WaterRouteEditor
-                  key={`${projectId}-${lineKey}-${drawings.generation("plugin-lines")}`}
-                  map={map}
-                  panel={panel}
-                  tool={chosenPlugin}
-                  storageKey={`mobsimlab:${lineKey}:${projectId}`}
-                  initial={
-                    (pluginSaved[lineKey!]?.doc as Partial<WaterDoc> | undefined) ??
-                    (lineKey !== chosenPlugin.id
-                      ? { name: t("ferry.lineN", { n: toolKeys.length + 1 }) }
-                      : undefined)
-                  }
-                  onSave={(x) => savePluginLine(lineKey!, x)}
-                  preferences={preferences?.values}
-                  {...lineList(chosenPlugin, lineKey!)}
-                />
-              </Suspense>
-            )}
           {tab === "gis" && (
             <GisTools
               project={project}
