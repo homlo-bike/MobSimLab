@@ -413,5 +413,16 @@ export function useMapEditing({
     minLead,
     pxToM,
     startDraft,
+    say,
+    // Refs and state setters: always the same.
+    dragging,
+    engine,
+    latest,
+    setCursor,
+    setDoc,
+    setDraft,
+    setNote,
+    setSel,
+    setTool,
   ]);
 }

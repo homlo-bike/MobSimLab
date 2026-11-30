@@ -92,6 +92,7 @@ export function ClimateSection({
     return () => {
       stop = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- asked once per place, compared by its coordinates, and on Try again
   }, [need, attempt, place?.[0], place?.[1]]);
 
   const w = weatherSettings(preferences);

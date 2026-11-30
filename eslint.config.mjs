@@ -34,8 +34,8 @@ export default tseslint.config(
     plugins: { "react-hooks": reactHooks },
     rules: {
       "react-hooks/rules-of-hooks": "error",
-      // Shown, not refused: the places found when the rule was added are being worked through one by one.
-      "react-hooks/exhaustive-deps": "warn",
+      // An effect or memo that leaves a value out on purpose says why in an eslint-disable comment on that line.
+      "react-hooks/exhaustive-deps": "error",
     },
   },
   {

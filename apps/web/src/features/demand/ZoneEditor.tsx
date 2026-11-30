@@ -149,7 +149,8 @@ export function DemandZoneEditor({
     (map.getSource(SRC) as GeoJSONSource | undefined)?.setData(zonesGeoJson(zones, selected, nearest));
   }, [map, zones, selected, nearest]);
 
-  const draft = mode.kind === "draw" ? mode.points : [];
+  // One list while nothing is drawn, so the draft is not drawn again on every render.
+  const draft = useMemo(() => (mode.kind === "draw" ? mode.points : []), [mode]);
   useEffect(() => {
     if (!map) return;
     (map.getSource(DRAFT_SRC) as GeoJSONSource | undefined)?.setData(draftGeoJson(draft));

@@ -76,6 +76,7 @@ export function useTableEstimates() {
   );
   const farePrices = useMemo(
     () => (costInfo ? { currency: costInfo.currency, perIntl: costInfo.perIntl } : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the currency and the rate of `costInfo` are read
     [costInfo?.currency, costInfo?.perIntl],
   );
   return {

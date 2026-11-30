@@ -111,7 +111,8 @@ export function DepotEditor({
 }: Props) {
   const { t } = useI18n();
   const engineText = useEngineText();
-  const depots = doc?.depots ?? [];
+  // One list while there is no document, so the map layers are not set again on every render.
+  const depots = useMemo(() => doc?.depots ?? [], [doc?.depots]);
   // No depot is open until one is picked, so a depot's settings only show for it.
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = depots.find((d) => d.id === selectedId) ?? null;
@@ -173,6 +174,7 @@ export function DepotEditor({
     } catch {
       return [];
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `inputKey` stands for the input, and the lane is read by its id
   }, [engine, inputKey, lane?.id]);
 
   // Map layers.

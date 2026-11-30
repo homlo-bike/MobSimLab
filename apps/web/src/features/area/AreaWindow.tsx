@@ -300,6 +300,7 @@ export function AreaWindow({
       clearTimeout(timer);
     };
     // Names do not change the totals.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `shapes` stands for the polygons: names do not change the totals
   }, [shapes, estimate, saved]);
 
   const closeDraft = () => {

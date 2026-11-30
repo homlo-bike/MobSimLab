@@ -222,6 +222,7 @@ export function NoiseMap({
         prefs: noisePrefs,
       }),
     // The designs are the saved documents, the same objects until they change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the designs are the saved documents, and only whether plugin lines have points matters
     [
       choicesKey,
       main.design.streetLines,

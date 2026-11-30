@@ -137,6 +137,7 @@ export function MapView({ onReady }: Props) {
       map.remove();
     };
     // The map is made once; later basemap picks switch its style.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is made once; later basemap picks switch its style
   }, []);
 
   useEffect(() => {
@@ -204,6 +205,7 @@ export function MapView({ onReady }: Props) {
     drawn.current = shown.styleUrl;
     switchBasemap(map, shown, () => applyHidden(map, hiddenNow.current));
     // Only the theme: picking a basemap switches it below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the theme: picking a basemap switches it below
   }, [map, dark]);
 
   const pickBasemap = (b: Basemap, on: MapLibreMap | null = map) => {

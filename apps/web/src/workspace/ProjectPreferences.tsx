@@ -515,6 +515,7 @@ function PreferencesLayout({
 
   // Which sections hold the searched text, read from the drawn sections so it works in every language. Runs after
   // every render, as a section's text changes with the project's values; the set is only replaced when it differs.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs after every render on purpose; the set is only replaced when it differs
   useLayoutEffect(() => {
     if (!searching) return;
     const found = new Set<string>();

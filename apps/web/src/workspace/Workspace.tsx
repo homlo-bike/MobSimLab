@@ -464,6 +464,7 @@ export function Workspace({
     preloadRailEngine();
     return () => closeAnswers(projectId);
     // The right to save follows `editable` from the call above while rendering.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the right to save follows `editable` from the call above while rendering
   }, [answersApi, projectId]);
   const calendarRuns = useMemo(
     () => (projectKey && typeof api.calendarRuns === "function" ? api.calendarRuns(projectKey) : null),
@@ -482,10 +483,12 @@ export function Workspace({
   const [populationVersion, setPopulationVersion] = useState(0);
   const fetchPeople = useMemo(
     () => (population ? (bbox: [number, number, number, number]) => population.grid(bbox) : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new function when the population data changes
     [population, populationVersion],
   );
   const benefitsApiOfProject = useMemo(
     () => (population ? benefitsApi(undefined, population.catchments) : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new API when the population data changes
     [population, populationVersion],
   );
 
@@ -499,6 +502,7 @@ export function Workspace({
     if (api !== firstApi.current && drawings.status === "failed") drawings.retry();
     firstApi.current = api;
     // Only a new API client (a new CSRF token) is a reason to try again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new API client (a new CSRF token) is a reason to try again
   }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
@@ -598,6 +602,7 @@ export function Workspace({
   const others = useCalculatedDoc(projectId, "others", liveOthers, drawings.loaded, noOthers, wantsResults);
   useEffect(() => {
     if (others.ready && others.pending) others.adopt(liveOthers);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- adopted once, when the kept answers are ready and none are kept yet
   }, [others.ready, others.pending]);
   const keptOthers = others.stale ? others.doc : null;
   const calcStreetLines = keptOthers ? keptOthers.streetLines : streetLines;
@@ -672,6 +677,7 @@ export function Workspace({
     if (calcBusy) return;
     calculated.settle();
     others.settle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the calculation ends
   }, [calcBusy]);
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
   const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
@@ -733,6 +739,7 @@ export function Workspace({
       : null;
   useEffect(() => {
     if (sideToSet) drawings.set("preferences", withCountryDrivingSide(preferences, placeCountry)!);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- set once per project, when the country's side becomes known
   }, [sideToSet, projectId]);
   // Where the project's climate is asked for (Project preferences → Climate; kept by ClimateKeeper).
   const climateAt = climatePlace(areaView?.bbox, place);
@@ -770,6 +777,7 @@ export function Workspace({
     const local = loadSetups(projectId);
     if (local.length && !drawings.doc("street-setups")) drawings.set("street-setups", local);
     forgetSetups(projectId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- moved once, when the drawings have loaded
   }, [drawings.loaded, editable, projectId]);
   const savedStreet = streetLines?.lines ?? NO_STREET_LINES;
   // The project layers kept shown on every map tab (Map layers → Always show), from the person's account.
@@ -810,6 +818,7 @@ export function Workspace({
       ...streetLines,
       lines: withLineColors(streetLines.lines.map((l) => (l.id ? l : { ...l, id: newLineId() }))),
     } satisfies StreetLinesDoc);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `drawings.set` is read when the lines need ids or colours
   }, [drawings.loaded, editable, streetLines]);
   // No line is open until one is picked, so its settings only show for it; a project without lines starts a new one.
   const editedStreet: number | null =
@@ -1035,6 +1044,7 @@ export function Workspace({
         railLines ?? null,
         Object.values(pluginLines).filter((l): l is PluginLineInput => l !== null),
       ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `pluginKey` stands for the plugin lines
     [streetLines, railLines, pluginKey],
   );
 
@@ -2137,6 +2147,7 @@ function usePlaceCountry(place: readonly [number, number] | null): string | null
     return () => {
       stop = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` stands for the place; `code` is what this effect sets
   }, [key]);
   return code && code.key === key ? code.iso2 : null;
 }

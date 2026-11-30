@@ -1,4 +1,4 @@
-import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect } from "react";
+import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect, useRef } from "react";
 import { deleteElement, kindOf, update, updateSignal } from "./doc";
 import { type Cursor, draftLevel, type LatestRef, type Selection, sigs } from "./editorState";
 import { shiftLevel } from "./modes";
@@ -32,6 +32,9 @@ export function useEditorKeys({
   anchorAt: (a: Anchor) => [number, number] | null;
   toolChange: MutableRefObject<(t: RailTool) => void>;
 }) {
+  // Remade on every render: the key handler reads the latest ones, so it never deletes with an older view.
+  const fns = useRef({ finishLine, anchorAt });
+  fns.current = { finishLine, anchorAt };
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       const target = ev.target as HTMLElement | null;
@@ -60,7 +63,7 @@ export function useEditorKeys({
           return;
         }
       }
-      if (s.tool === "line" && (ev.key === "Enter" || ev.key === "Escape")) return finishLine();
+      if (s.tool === "line" && (ev.key === "Enter" || ev.key === "Escape")) return fns.current.finishLine();
       if (ev.key === "Escape") return setSel(null);
       if (k === "f" && s.sel && s.doc && kindOf(s.doc, s.sel.id, sigs(s.view)) === "signal") {
         setDoc(
@@ -88,7 +91,7 @@ export function useEditorKeys({
         } else {
           // Every selected track or station, when several are.
           const ids = [s.sel.id, ...(s.sel.more ?? [])];
-          setDoc(ids.reduce((d, id) => deleteElement(d, id, anchorAt, sigs(s.view)), s.doc));
+          setDoc(ids.reduce((d, id) => deleteElement(d, id, fns.current.anchorAt, sigs(s.view)), s.doc));
           setSel(null);
         }
         return;
@@ -107,5 +110,6 @@ export function useEditorKeys({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [finishDraft]);
+    // The refs and state setters are always the same.
+  }, [finishDraft, latest, setCursor, setDoc, setDraft, setSel, setTrackOpts, toolChange]);
 }

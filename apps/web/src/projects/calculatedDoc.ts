@@ -80,6 +80,7 @@ export function useCalculatedDoc<T>(
     if (!ready || kept?.key === key) return;
     setKept({ key, json: recallAnswer(key) ?? NOTHING });
     // Read once per project, when its drawings and answers are there.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read once per project; `kept` is what this effect sets
   }, [ready, key]);
   const current = kept?.key === key ? kept.json : undefined;
   // One object per kept drawing: the tabs work out again whenever the railway object changes, so a new parse
