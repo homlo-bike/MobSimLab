@@ -1,7 +1,10 @@
 import { renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const useRailBuild = vi.fn((..._args: unknown[]) => ({ build: null, error: null }));
+const useRailBuild = vi.fn<(...args: unknown[]) => { build: null; error: null }>(() => ({
+  build: null,
+  error: null,
+}));
 vi.mock("../src/features/tables/railBuild", async (original) => ({
   ...(await original<typeof import("../src/features/tables/railBuild")>()),
   useRailBuild: (...args: unknown[]) => useRailBuild(...args),
