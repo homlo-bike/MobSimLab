@@ -118,4 +118,23 @@ describe("the drawing the tabs calculate from", () => {
     h.rerender({ doc: { tracks: [1] }, on: true });
     await waitFor(() => expect(h.result.current.ready).toBe(true));
   });
+
+  it("takes a change made in the tab that shows the results at once, with no way back", async () => {
+    keepAnswersFor("p1", store(), true);
+    const h = await calculated({ tracks: [1] });
+    act(() => h.result.current.adopt({ tracks: [1, 5] }));
+    h.rerender({ doc: { tracks: [1, 5] }, on: true });
+    expect(h.result.current).toMatchObject({ doc: { tracks: [1, 5] }, stale: false });
+    expect(recallAnswer(calculatedKey("p1", "railway"))).toBe('{"tracks":[1,5]}');
+  });
+
+  it("does not go back before a calculation that ended", async () => {
+    keepAnswersFor("p1", store(), true);
+    const h = await calculated({ tracks: [1] });
+    h.rerender({ doc: { tracks: [1, 2] }, on: true });
+    act(() => h.result.current.recalculate());
+    act(() => h.result.current.settle());
+    act(() => h.result.current.cancel());
+    expect(h.result.current).toMatchObject({ doc: null, pending: true });
+  });
 });

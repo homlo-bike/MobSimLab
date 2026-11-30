@@ -23,5 +23,5 @@ export const resultsUk = {
   "results.min": "{n} хв",
   "results.waitingMapData": "Очікування картографічних даних OpenStreetMap",
   "results.done": "Готово",
-  "results.staleBar": "Таблиці, витрати, розклади та схема застаріли: залізницю змінено.",
+  "results.staleBar": "Таблиці, витрати, розклади та схема застаріли: проєкт змінено після розрахунку.",
 } satisfies ResultsMessages;

@@ -23,5 +23,5 @@ export const resultsJa = {
   "results.min": "{n} 分",
   "results.waitingMapData": "OpenStreetMap の地図データを待っています",
   "results.done": "完了",
-  "results.staleBar": "表、費用、時刻表、配線略図は古くなっています：鉄道が変更されました。",
+  "results.staleBar": "表、費用、時刻表、配線略図は古くなっています：計算後にプロジェクトが変更されました。",
 } satisfies ResultsMessages;

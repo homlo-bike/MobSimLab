@@ -23,5 +23,6 @@ export const resultsFa = {
   "results.min": "{n} دقیقه",
   "results.waitingMapData": "در انتظار داده‌های نقشه از OpenStreetMap",
   "results.done": "انجام شد",
-  "results.staleBar": "جدول‌ها، هزینه‌ها، برنامه‌های حرکت و شِما قدیمی هستند: راه‌آهن تغییر کرده است.",
+  "results.staleBar":
+    "جدول‌ها، هزینه‌ها، برنامه‌های حرکت و شِما قدیمی هستند: پروژه پس از محاسبه تغییر کرده است.",
 } satisfies ResultsMessages;

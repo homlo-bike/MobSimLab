@@ -25,5 +25,5 @@ export const resultsZu = {
   "results.waitingMapData": "Kulindwe idatha yemephu evela ku-OpenStreetMap",
   "results.done": "Kuqediwe",
   "results.staleBar":
-    "Amathebula, izindleko, izinhlelo zezikhathi nomdwebo sekuphelelwe yisikhathi: ujantshi ushintshile.",
+    "Amathebula, izindleko, izinhlelo zezikhathi nomdwebo sekuphelelwe yisikhathi: iphrojekthi ishintshile selokhu kwabalwa.",
 } satisfies ResultsMessages;

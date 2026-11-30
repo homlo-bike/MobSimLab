@@ -22,6 +22,8 @@ import { loadMessages, MESSAGE_LANGUAGES, MESSAGES_EN } from "../src/i18n/messag
 import { LANGUAGES, resolveLanguage, translatePlural } from "../src/i18n/i18n";
 import { DEFAULT_BASEMAP } from "../src/map/basemaps";
 import type { Project } from "../src/projects/api";
+import { calculatedKey } from "../src/projects/calculatedDoc";
+import { forgetAnswers, rememberAnswer } from "../src/projects/keptAnswers";
 import type { Me } from "../src/session/api";
 import { parseRoute, routePath } from "../src/shell/route";
 import { resetStaleToken, watchStaleToken } from "../src/session/staleToken";
@@ -661,6 +663,30 @@ describe("project workspace", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.method === "PATCH")).toBe(true));
     expect(calls.find((c) => c.method === "PATCH")?.body).toMatchObject({ name: "Lakeside 2030" });
+  });
+
+  it("says the results are out of date after a preference changed elsewhere, until recalculated", async () => {
+    const prefs = {
+      kind: "preferences",
+      schemaVersion: 1,
+      doc: { values: { "street.mixed_traffic_delay_share": 0.4 } },
+      version: 1,
+      updatedAt: "2026-11-08T10:00:00Z",
+      updatedBy: { id: "u1", displayName: "Alice Smith" },
+    };
+    stubApi(owner, { [`GET /api/projects/${P1}/drawings`]: { drawings: { preferences: prefs } } });
+    // The results were last worked out before the preference was changed.
+    rememberAnswer(calculatedKey(P1, "others"), JSON.stringify({ pluginLines: {}, preferences: null }));
+    try {
+      window.history.replaceState(null, "", `/projects/${P1}/schematic`);
+      render(<App />);
+      const recalculate = await screen.findByRole("button", { name: "Recalculate" });
+      expect(screen.getByText(/^Out of date:/)).toBeTruthy();
+      fireEvent.click(recalculate);
+      await waitFor(() => expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull());
+    } finally {
+      forgetAnswers();
+    }
   });
 
   it("changes the delay in traffic for the project and goes back to the library value", async () => {

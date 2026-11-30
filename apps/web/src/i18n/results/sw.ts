@@ -23,5 +23,6 @@ export const resultsSw = {
   "results.min": "dak {n}",
   "results.waitingMapData": "Inasubiri data ya ramani kutoka OpenStreetMap",
   "results.done": "Imekamilika",
-  "results.staleBar": "Majedwali, gharama, ratiba na mchoro vimepitwa na wakati: reli imebadilika.",
+  "results.staleBar":
+    "Majedwali, gharama, ratiba na mchoro vimepitwa na wakati: mradi umebadilika tangu vilipokokotolewa.",
 } satisfies ResultsMessages;

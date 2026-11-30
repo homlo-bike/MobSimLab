@@ -23,5 +23,5 @@ export const resultsVi = {
   "results.min": "{n} phút",
   "results.waitingMapData": "Đang chờ dữ liệu bản đồ từ OpenStreetMap",
   "results.done": "Xong",
-  "results.staleBar": "Bảng, chi phí, lịch chạy tàu và sơ đồ đã cũ: đường sắt đã thay đổi.",
+  "results.staleBar": "Bảng, chi phí, lịch chạy tàu và sơ đồ đã cũ: dự án đã thay đổi kể từ khi tính.",
 } satisfies ResultsMessages;

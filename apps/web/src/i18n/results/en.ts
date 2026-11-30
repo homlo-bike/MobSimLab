@@ -25,7 +25,8 @@ export const resultsEn = {
   "results.min": "{n} min",
   "results.waitingMapData": "Waiting for map data from OpenStreetMap",
   "results.done": "Done",
-  "results.staleBar": "Tables, costs, timetables and schematic are out of date: the railway has changed.",
+  "results.staleBar":
+    "Tables, costs, timetables and schematic are out of date: the project has changed since they were worked out.",
 };
 
 export type ResultsMessages = Record<keyof typeof resultsEn, string>;

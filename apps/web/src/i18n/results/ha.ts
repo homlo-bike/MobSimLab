@@ -23,5 +23,6 @@ export const resultsHa = {
   "results.min": "minti {n}",
   "results.waitingMapData": "Ana jiran bayanan taswira daga OpenStreetMap",
   "results.done": "An gama",
-  "results.staleBar": "Jadawali, kuɗaɗe, jadawalin lokaci da zane sun tsufa: an canza layin dogo.",
+  "results.staleBar":
+    "Jadawali, kuɗaɗe, jadawalin lokaci da zane sun tsufa: aikin ya canza tun bayan lissafi.",
 } satisfies ResultsMessages;
