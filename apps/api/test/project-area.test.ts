@@ -127,17 +127,19 @@ describe("queueing the imports when the area is saved", () => {
       { kind: "population", status: "queued" },
     ]);
     expect(geodata.startOsm).toHaveBeenCalledWith(actor, "p", { method: "overpass", planned: false });
-    expect(population.startImport).toHaveBeenCalledWith(actor, "p", {
-      source: "worldpop",
-      confidence: "medium",
-    });
+    expect(population.startImport).toHaveBeenCalledWith(
+      actor,
+      "p",
+      { source: "worldpop", confidence: "medium" },
+      {},
+    );
   });
 
   it("uses the smallest Geofabrik region for large areas and skips what is already there", async () => {
     const { svc, geodata, population } = make({
       suggested: "geofabrik",
       demLatest: "running",
-      layers: [{ status: "ready", kind: "grid", coverage: [36, 35, 38, 37] }],
+      layers: [{ status: "ready", kind: "grid", source: "upload", coverage: [36, 35, 38, 37], options: {} }],
     });
     const out = await svc.queueImports(actor, "p");
     expect(geodata.startOsm).toHaveBeenCalledWith(actor, "p", {
@@ -155,6 +157,63 @@ describe("queueing the imports when the area is saved", () => {
     const out = await svc.queueImports(actor, "p");
     expect(out[0]).toEqual({ kind: "osm", status: "queued" });
     expect(geodata.startOsm).toHaveBeenCalled();
+  });
+
+  const worldpop = (o: Record<string, unknown> = {}) => ({
+    id: "l1",
+    status: "ready",
+    kind: "grid",
+    source: "worldpop",
+    name: "WorldPop 2024",
+    confidence: "medium",
+    referenceYear: 2024,
+    coverage: [36, 35, 38, 37],
+    options: { year: 2024, bbox: [36, 35, 38, 37] },
+    ...o,
+  });
+
+  it("replaces the WorldPop layer of a larger area by one for the smaller area, for the same year", async () => {
+    const { svc, population } = make({ osmCovers: true, layers: [worldpop()] });
+    expect((await svc.queueImports(actor, "p"))[2]).toEqual({ kind: "population", status: "queued" });
+    expect(population.startImport).toHaveBeenCalledWith(
+      actor,
+      "p",
+      { source: "worldpop", confidence: "medium", year: 2024 },
+      { replaces: "l1" },
+    );
+  });
+
+  it("keeps the WorldPop layer that holds exactly the area", async () => {
+    const box = [37, 36, 37.3, 36.3];
+    const { svc, population } = make({
+      osmCovers: true,
+      layers: [worldpop({ coverage: box, options: { year: 2024, bbox: box, auto: true } })],
+    });
+    expect((await svc.queueImports(actor, "p"))[2]).toEqual({ kind: "population", status: "current" });
+    expect(population.startImport).not.toHaveBeenCalled();
+  });
+
+  it("keeps layers the planner imported or uploaded when the area gets smaller", async () => {
+    const { svc, population } = make({
+      osmCovers: true,
+      layers: [
+        // Imported in the GIS tab, renamed, or uploaded: not the area's own download.
+        worldpop({ options: { year: 2024, bbox: [36, 35, 38, 37], auto: false } }),
+        worldpop({ id: "l2", name: "Census 2024" }),
+        worldpop({ id: "l3", source: "upload", options: {} }),
+      ],
+    });
+    expect((await svc.queueImports(actor, "p"))[2]).toEqual({ kind: "population", status: "current" });
+    expect(population.startImport).not.toHaveBeenCalled();
+  });
+
+  it("waits for a population import under way before replacing anything", async () => {
+    const { svc, population } = make({
+      osmCovers: true,
+      layers: [worldpop(), worldpop({ id: "l4", status: "importing" })],
+    });
+    expect((await svc.queueImports(actor, "p"))[2]).toEqual({ kind: "population", status: "current" });
+    expect(population.startImport).not.toHaveBeenCalled();
   });
 
   it("says why an import could not start and still starts the others", async () => {
