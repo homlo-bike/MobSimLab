@@ -38,5 +38,11 @@ describe("the API's version and build (#342)", () => {
     // A release tag as the build is the version.
     const tag = dir({ "package.json": "{}", "build-info.json": '{"version":"","build":"v2026.11.2-alpha"}' });
     expect(readBuildInfo(tag).version).toBe("2026.11.2-alpha");
+    // A build from a checkout some commits after a release, as the About dialog shows it.
+    const after = dir({
+      "package.json": "{}",
+      "build-info.json": '{"version":"","build":"v2026.11.3-alpha-5-g9dc600e"}',
+    });
+    expect(readBuildInfo(after)).toEqual({ version: "2026.11.3-alpha+5", build: "9dc600e" });
   });
 });

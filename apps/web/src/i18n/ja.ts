@@ -493,6 +493,8 @@ export const ja: Messages = {
   "map.group.noise": "騒音マップ",
   "map.group.journey": "経路検索",
   "map.group.agents": "AI エージェントのシナリオ",
+  "map.group.errors": "エラー",
+  "map.group.warnings": "警告",
   "map.group.projectArea": "プロジェクト範囲",
   "help.menu": "ヘルプ",
   "help.tour": "ツアーを始める",

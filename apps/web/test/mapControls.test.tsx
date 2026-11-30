@@ -192,6 +192,32 @@ describe("basemaps and project layers", () => {
     // Each layer gets back what its tool gave it.
     expect(vis).toMatchObject({ "rd-tracks": "visible", "rd-connections": "none" });
   });
+
+  it("hides the errors and the warnings on their own, apart from their tool's layers", () => {
+    expect(groupOf("rd-issues-error")).toBe("errors");
+    expect(groupOf("sl-legs-error")).toBe("errors");
+    expect(groupOf("sl-closed")).toBe("errors");
+    expect(groupOf("rd-issues-warn")).toBe("warnings");
+    expect(groupOf("sl-legs-warn")).toBe("warnings");
+    const { map, vis } = fakeMap([
+      "sl-legs",
+      "sl-legs-warn",
+      "sl-legs-error",
+      "rd-tracks",
+      "rd-issues-error",
+    ]);
+    expect(groupsOnMap(map)).toEqual(["streetLines", "railways", "errors", "warnings"]);
+    applyHidden(map, new Set(["errors"]));
+    expect(vis).toMatchObject({ "sl-legs-error": "none", "rd-issues-error": "none" });
+    expect(vis["sl-legs-warn"]).toBeUndefined();
+    expect(vis["rd-tracks"]).toBeUndefined();
+    applyHidden(map, new Set(["warnings"]));
+    expect(vis).toMatchObject({ "sl-legs-error": "visible", "sl-legs-warn": "none" });
+    // Hiding a tool's layers hides its errors and warnings too.
+    applyHidden(map, new Set(["streetLines"]));
+    expect(vis).toMatchObject({ "sl-legs": "none", "sl-legs-error": "none", "sl-legs-warn": "none" });
+    expect(vis["rd-issues-error"]).toBe("visible");
+  });
 });
 
 describe("map controls", () => {

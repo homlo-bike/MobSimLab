@@ -7,6 +7,8 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["vite/client"],
     "noEmit": true,
+    // vite.config.ts imports ../api/src/shared/buildVersion.ts with its extension, as Vite loads the config natively.
+    "allowImportingTsExtensions": true,
     // Code shared with the API (apps/api/src/shared/README.md); the same alias is in vite.config.ts.
     "paths": { "@shared/*": ["../api/src/shared/*"] }
   },

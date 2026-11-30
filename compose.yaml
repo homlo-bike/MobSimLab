@@ -12,7 +12,9 @@ name: mobsimlab
 services:
   mobsimlab:
     image: ${MOBSIMLAB_IMAGE:-ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION:-latest}}
-    build: { context: ., dockerfile: deploy/Dockerfile }
+    # Building from this checkout? Pass its release and commit so About names them:
+    #   MOBSIMLAB_BUILD=$(git describe --tags --always) docker compose up -d --build
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { MOBSIMLAB_BUILD: "${MOBSIMLAB_BUILD:-dev}" } }
     container_name: mobsimlab
     ports: ["${MOBSIMLAB_BIND:-127.0.0.1}:8080:8080"]
     environment:
@@ -31,12 +33,12 @@ services:
       MOBSIMLAB_DEVELOPMENT_MODE: ${MOBSIMLAB_DEVELOPMENT_MODE:-false}
       MOBSIMLAB_MAP_LAYER_DEFAULTS: ${MOBSIMLAB_MAP_LAYER_DEFAULTS:-true}
       MOBSIMLAB_OSM_OVERPASS_MAX_KM2: ${MOBSIMLAB_OSM_OVERPASS_MAX_KM2:-400}
-      MOBSIMLAB_OSM_MAX_AREA_KM2: ${MOBSIMLAB_OSM_MAX_AREA_KM2:-20000}
+      MOBSIMLAB_OSM_MAX_AREA_KM2: ${MOBSIMLAB_OSM_MAX_AREA_KM2:-50000}
       MOBSIMLAB_OSM_PBF_MAX_MB: ${MOBSIMLAB_OSM_PBF_MAX_MB:-4000}
       MOBSIMLAB_OSM_CACHE_DAYS: ${MOBSIMLAB_OSM_CACHE_DAYS:-7}
       MOBSIMLAB_GEOFABRIK_URL: ${MOBSIMLAB_GEOFABRIK_URL:-https://download.geofabrik.de}
       MOBSIMLAB_GEOFABRIK_CACHE_DAYS: ${MOBSIMLAB_GEOFABRIK_CACHE_DAYS:-7}
-      MOBSIMLAB_DEM_MAX_AREA_KM2: ${MOBSIMLAB_DEM_MAX_AREA_KM2:-20000}
+      MOBSIMLAB_DEM_MAX_AREA_KM2: ${MOBSIMLAB_DEM_MAX_AREA_KM2:-50000}
       MOBSIMLAB_DEM_UPLOAD_MAX_MB: ${MOBSIMLAB_DEM_UPLOAD_MAX_MB:-500}
       MOBSIMLAB_DEM_UPLOAD_MAX_CELLS: ${MOBSIMLAB_DEM_UPLOAD_MAX_CELLS:-25000000}
       MOBSIMLAB_OSM_TOOL_TIMEOUT_MIN: ${MOBSIMLAB_OSM_TOOL_TIMEOUT_MIN:-120}
@@ -83,6 +85,13 @@ secrets:
   db_admin_password: { file: "${MOBSIMLAB_SECRETS_PATH:-./deploy/secrets}/db_admin_password" }
   # Empty for a public OIDC client; otherwise the client secret from your identity provider.
   oidc_client_secret: { file: "${MOBSIMLAB_SECRETS_PATH:-./deploy/secrets}/oidc_client_secret" }
+
+networks:
+  default:
+    # IPv6 as well as IPv4 out of the stack, as the computer has: some networks reach Geofabrik and Overpass
+    # (OpenStreetMap imports, a project's country) over IPv6 only. Docker Engine 27 or newer gives the network
+    # its own IPv6 addresses; on a computer without IPv6 the containers keep using IPv4.
+    enable_ipv6: true
 
 volumes:
   pgdata: {}

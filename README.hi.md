@@ -76,7 +76,7 @@ docker compose up -d                 # two containers: mobsimlab and postgres
 open http://localhost:8080
 ```
 
-हर रिलीज़ Intel/AMD और ARM सर्वरों के लिए तैयार इमेज `ghcr.io/homlo-bike/mobsimlab` पर प्रकाशित करती है, केवल उसके संस्करण के टैग के साथ (जैसे `2026.11.1-alpha`; कोई `latest` टैग नहीं है)। पुल करने से पहले `.env` में यह संस्करण `MOBSIMLAB_VERSION` के रूप में सेट करें; अपडेट करने के लिए इसे नए संस्करण में बदलें और `docker compose pull && docker compose up -d` चलाएँ। इस रिपॉज़िटरी से इमेज ख़ुद बनाने के लिए `docker compose up -d --build` चलाएँ।
+हर रिलीज़ Intel/AMD और ARM सर्वरों के लिए तैयार इमेज `ghcr.io/homlo-bike/mobsimlab` पर प्रकाशित करती है, केवल उसके संस्करण के टैग के साथ (जैसे `2026.11.1-alpha`; कोई `latest` टैग नहीं है)। पुल करने से पहले `.env` में यह संस्करण `MOBSIMLAB_VERSION` के रूप में सेट करें; अपडेट करने के लिए इसे नए संस्करण में बदलें और `docker compose pull && docker compose up -d` चलाएँ। इस रिपॉज़िटरी से इमेज ख़ुद बनाने के लिए `MOBSIMLAB_BUILD=$(git describe --tags --always) docker compose up -d --build` चलाएँ।
 
 रिलीज़ एक संस्करण टैग पुश करके बनती है (`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`); **Release image** वर्कफ़्लो इमेज बनाता है, उसका स्मोक टेस्ट करता है और उसे प्रकाशित करता है।
 

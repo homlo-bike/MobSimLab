@@ -500,6 +500,8 @@ export const nl: Messages = {
   "map.group.noise": "Geluidskaart",
   "map.group.journey": "Reisplanner",
   "map.group.agents": "Scenario van de AI-agent",
+  "map.group.errors": "Fouten",
+  "map.group.warnings": "Waarschuwingen",
   "map.group.projectArea": "Projectgebied",
   "help.menu": "Help",
   "help.tour": "Rondleiding volgen",

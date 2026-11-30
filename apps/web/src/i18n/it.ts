@@ -498,6 +498,8 @@ export const it: Messages = {
   "map.group.noise": "Mappa del rumore",
   "map.group.journey": "Pianificatore di viaggio",
   "map.group.agents": "Scenario dell’agente IA",
+  "map.group.errors": "Errori",
+  "map.group.warnings": "Avvisi",
   "map.group.projectArea": "Area del progetto",
   "help.menu": "Aiuto",
   "help.tour": "Fai il tour",

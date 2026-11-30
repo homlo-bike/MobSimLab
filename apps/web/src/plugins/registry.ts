@@ -256,6 +256,14 @@ export function localizePlugins(plugins: readonly Plugin[], tag: string): Plugin
   return plugins.map((p) => localizePlugin(p, tag));
 }
 
+/** Fired on `window` when an Admin turns a plugin on or off, installs or removes one, so open projects reload theirs. */
+export const PLUGINS_CHANGED = "mobsimlab:plugins-changed";
+
+/** Purpose: tell an open project that the plugins of this MobSimLab changed (Administration → Plugins). */
+export function notifyPluginsChanged(): void {
+  window.dispatchEvent(new Event(PLUGINS_CHANGED));
+}
+
 let active: readonly Plugin[] = PLUGINS;
 
 /** Purpose: the plugins turned on in the open project (all bundled plugins when no project is open). */

@@ -491,6 +491,8 @@ export const ko: Messages = {
   "map.group.noise": "소음 지도",
   "map.group.journey": "경로 계획",
   "map.group.agents": "AI 에이전트 시나리오",
+  "map.group.errors": "오류",
+  "map.group.warnings": "경고",
   "map.group.projectArea": "프로젝트 구역",
   "help.menu": "도움말",
   "help.tour": "둘러보기",
