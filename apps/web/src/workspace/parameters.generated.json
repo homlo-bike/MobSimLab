@@ -7634,7 +7634,7 @@
     "*": [
      25,
      30,
-     40
+     60
     ],
     "bus": [
      15,
@@ -7681,8 +7681,204 @@
    "values": {
     "*": [
      0.025,
-     0.035,
+     0.03,
      0.05
+    ]
+   }
+  },
+  {
+   "id": "appraisal.discount.after_30",
+   "label": "Social discount rate, high-income countries: lower by this much after year 30",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0.005,
+     0.005
+    ]
+   }
+  },
+  {
+   "id": "appraisal.discount.after_75",
+   "label": "Social discount rate, high-income countries: lower by this much more after year 75",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0.0025,
+     0.0025
+    ]
+   }
+  },
+  {
+   "id": "appraisal.bcr.net_cost_to_government",
+   "label": "Benefit-cost ratio: 0 against all economic costs, 1 against the net cost to government",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.mca_core_enpv",
+   "label": "Multi-criteria analysis: 0 scores the ENPV with wider benefits, 1 the ENPV without them",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.vfm.low",
+   "label": "Value for money category \"low\": from this benefit-cost ratio",
+   "group": "Appraisal",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.vfm.medium",
+   "label": "Value for money category \"medium\": from this benefit-cost ratio",
+   "group": "Appraisal",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     1.5,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "appraisal.vfm.high",
+   "label": "Value for money category \"high\": from this benefit-cost ratio",
+   "group": "Appraisal",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     2.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.vfm.very_high",
+   "label": "Value for money category \"very high\": from this benefit-cost ratio",
+   "group": "Appraisal",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     4.0,
+     4.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.test.growth_vot",
+   "label": "Standard tests, high and low growth: change of the yearly growth of the value of time",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.005,
+     0.005,
+     0.005
+    ]
+   }
+  },
+  {
+   "id": "appraisal.test.growth_ridership",
+   "label": "Standard tests, high and low growth: change of the yearly ridership growth",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.005,
+     0.005,
+     0.005
+    ]
+   }
+  },
+  {
+   "id": "appraisal.test.period_long",
+   "label": "Standard test: long appraisal period, years of operation after opening",
+   "group": "Appraisal",
+   "unit": "years",
+   "kind": "number",
+   "values": {
+    "*": [
+     60,
+     60,
+     60
+    ]
+   }
+  },
+  {
+   "id": "appraisal.test.rate_eu_cohesion",
+   "label": "Standard test: social discount rate of the EU guide for cohesion countries",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.05,
+     0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "appraisal.test.rate_us_dot",
+   "label": "Standard test: discount rate of the US DOT guidance",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.07,
+     0.07,
+     0.07
+    ]
+   }
+  },
+  {
+   "id": "appraisal.test.rate_adb",
+   "label": "Standard test: minimum economic rate of return of the Asian Development Bank",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.09,
+     0.09,
+     0.09
     ]
    }
   },
@@ -7725,6 +7921,122 @@
      0.8,
      1.0,
      1.0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.design_stage",
+   "label": "Design stage of the project: 1 concept, 2 outline design, 3 detailed design with a quantified risk assessment",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "appraisal.optimism_bias.concept",
+   "label": "Optimism bias uplift on construction and renewals: concept stage",
+   "group": "Appraisal",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.33,
+     0.56,
+     0.56
+    ],
+    "bus": [
+     0.23,
+     0.46,
+     0.46
+    ],
+    "brt": [
+     0.23,
+     0.46,
+     0.46
+    ],
+    "trolleybus": [
+     0.23,
+     0.46,
+     0.46
+    ],
+    "intercity_bus": [
+     0.23,
+     0.46,
+     0.46
+    ]
+   }
+  },
+  {
+   "id": "appraisal.optimism_bias.outline",
+   "label": "Optimism bias uplift on construction and renewals: outline design",
+   "group": "Appraisal",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.3,
+     0.33,
+     0.56
+    ],
+    "bus": [
+     0.2,
+     0.23,
+     0.46
+    ],
+    "brt": [
+     0.2,
+     0.23,
+     0.46
+    ],
+    "trolleybus": [
+     0.2,
+     0.23,
+     0.46
+    ],
+    "intercity_bus": [
+     0.2,
+     0.23,
+     0.46
+    ]
+   }
+  },
+  {
+   "id": "appraisal.optimism_bias.detailed",
+   "label": "Optimism bias uplift on construction and renewals: detailed design with a quantified risk assessment",
+   "group": "Appraisal",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     0.3
+    ],
+    "bus": [
+     0,
+     0,
+     0.2
+    ],
+    "brt": [
+     0,
+     0,
+     0.2
+    ],
+    "trolleybus": [
+     0,
+     0,
+     0.2
+    ],
+    "intercity_bus": [
+     0,
+     0,
+     0.2
     ]
    }
   },

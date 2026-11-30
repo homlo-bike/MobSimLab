@@ -24,7 +24,16 @@ import {
   mca,
   newId,
   type OwnCriterion,
+  BCR_NET,
+  biasKeyOf,
+  DESIGN_STAGE,
+  designStage,
+  MCA_CORE,
+  OPTIMISM_BIAS,
   PARAMS,
+  RATE_STEPS,
+  SOCIAL_RATES,
+  vfmCategory,
   paramValue,
   POLICY,
   type Present,
@@ -106,7 +115,13 @@ export function AppraisalSection({
   );
   const mcaResult = useMemo(() => {
     if (!result) return null;
-    const enpv = new Map(result.rows.filter((r) => r.scope === "line").map((r) => [r.id, r.central.enpv]));
+    // The ENPV the lines are scored on: with the wider benefit, or the core one, as the project sets.
+    const core = paramValue(MCA_CORE, "*", prefs)[1] >= 0.5;
+    const enpv = new Map(
+      result.rows
+        .filter((r) => r.scope === "line")
+        .map((r) => [r.id, core ? r.central.enpvCore : r.central.enpv]),
+    );
     return mca(mcaLines(lines, enpv, benefits), doc, prefs);
   }, [result, lines, benefits, doc, prefs]);
 
@@ -167,7 +182,13 @@ export function AppraisalSection({
               <Tile
                 title={t("apr.tile.bcr")}
                 value={ratio(total.bcr[1])}
-                sub={`${ratio(total.bcr[0])} – ${ratio(total.bcr[2])}`}
+                sub={[
+                  `${ratio(total.bcr[0])} – ${ratio(total.bcr[2])}`,
+                  vfmLabel(t, total.bcr[1], prefs),
+                  t("apr.tile.bcrCore", { bcr: ratio(total.bcrCore[1]) }),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               />
               <Tile
                 title={t("apr.tile.err")}
@@ -192,8 +213,8 @@ export function AppraisalSection({
                 fnpv: money(total.central.fnpv),
               })}
             </p>
-            <Breakdown p={total.central} row={total} money={money} />
-            <Rows rows={result.rows} money={money} />
+            <Breakdown p={total.central} row={total} money={money} prefs={prefs} />
+            <Rows rows={result.rows} money={money} prefs={prefs} />
             <CashFlow a={result} base={total.central} money={money} />
           </TablePart>
           <TablePart id="appraisal.uncertainty">
@@ -257,7 +278,21 @@ function rowName(t: Translate, modeLabel: (m: string) => string, r: AppraisalRow
       : r.name;
 }
 
-function Rows({ rows, money }: { rows: AppraisalRow[]; money: (v: number) => string }) {
+/** Purpose: the value for money category of a ratio as text, with whose categories they are; "" without one. */
+function vfmLabel(t: Translate, bcr: number | null, prefs: Record<string, number> | undefined): string {
+  const c = vfmCategory(bcr, prefs);
+  return c ? t("apr.vfm.label", { category: t(`apr.vfm.${c}`) }) : "";
+}
+
+function Rows({
+  rows,
+  money,
+  prefs,
+}: {
+  rows: AppraisalRow[];
+  money: (v: number) => string;
+  prefs: Record<string, number> | undefined;
+}) {
   const { t } = useI18n();
   const modeLabel = useModeLabel();
   const rate = (v: Triple, share: number) => (share >= 0.5 ? <Range v={v} f={pct} /> : "–");
@@ -268,13 +303,15 @@ function Rows({ rows, money }: { rows: AppraisalRow[]; money: (v: number) => str
       </h3>
       <p className="mt-1 text-xs text-slate-500">{t("apr.perLineNote")}</p>
       <div className="mt-2 overflow-x-auto">
-        <table className="w-full min-w-[56rem] text-sm">
+        <table className="w-full min-w-[68rem] text-sm">
           <thead>
             <tr className="border-b border-slate-200">
               <th className={th}>{t("apr.col.line")}</th>
               <th className={`${th} text-right`}>{t("apr.col.years")}</th>
               <th className={`${th} text-right`}>{t("apr.col.enpv")}</th>
+              <th className={`${th} text-right`}>{t("apr.col.enpvCore")}</th>
               <th className={`${th} text-right`}>{t("apr.col.bcr")}</th>
+              <th className={`${th} text-right`}>{t("apr.col.bcrCore")}</th>
               <th className={`${th} text-right`}>{t("apr.col.err")}</th>
               <th className={`${th} text-right`}>{t("apr.col.fnpv")}</th>
               <th className={`${th} text-right`}>{t("apr.col.firr")}</th>
@@ -306,7 +343,15 @@ function Rows({ rows, money }: { rows: AppraisalRow[]; money: (v: number) => str
                   <Range v={r.enpv} f={money} />
                 </td>
                 <td className={num}>
+                  <Range v={r.enpvCore} f={money} />
+                </td>
+                <td className={num}>
                   <Range v={r.bcr} f={ratio} />
+                  <span className="block text-xs text-slate-500">{vfmLabel(t, r.bcr[1], prefs)}</span>
+                </td>
+                <td className={num}>
+                  <Range v={r.bcrCore} f={ratio} />
+                  <span className="block text-xs text-slate-500">{vfmLabel(t, r.bcrCore[1], prefs)}</span>
                 </td>
                 <td className={num}>{rate(r.err, r.errShare)}</td>
                 <td className={num}>
@@ -322,7 +367,17 @@ function Rows({ rows, money }: { rows: AppraisalRow[]; money: (v: number) => str
   );
 }
 
-function Breakdown({ p, row, money }: { p: Present; row: AppraisalRow; money: (v: number) => string }) {
+function Breakdown({
+  p,
+  row,
+  money,
+  prefs,
+}: {
+  p: Present;
+  row: AppraisalRow;
+  money: (v: number) => string;
+  prefs: Record<string, number> | undefined;
+}) {
   const { t } = useI18n();
   const items: [string, number][] = [
     [t("apr.bd.user"), p.user],
@@ -330,8 +385,10 @@ function Breakdown({ p, row, money }: { p: Present; row: AppraisalRow; money: (v
     [t("apr.bd.external"), p.external],
     [t("apr.sw.gdp"), p.gdp],
   ];
+  // The base estimate and the optimism bias uplift as two rows, so the uplift is visible.
   const costs: [string, number][] = [
-    [t("apr.bd.capital"), p.capital],
+    [t("apr.bd.capital"), p.capital - p.uplift],
+    [t("apr.bd.uplift"), p.uplift],
     [t("apr.item.operating"), p.operating],
   ];
   const line = ([label, v]: [string, number], bold = false) => (
@@ -349,6 +406,14 @@ function Breakdown({ p, row, money }: { p: Present; row: AppraisalRow; money: (v
         {t("apr.bd.note", { build: row.timeline.build, period: row.timeline.period })}
       </p>
       <BenefitCostChart p={p} money={money} />
+      <p className="mt-3 text-xs text-slate-600">
+        {t("apr.capexRange", {
+          p10: money(row.capex[0]),
+          p50: money(row.capex[1]),
+          p80: money(row.capex[2]),
+          p90: money(row.capex[3]),
+        })}
+      </p>
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer text-slate-700">{t("apr.asTable")}</summary>
         <div className="mt-2 overflow-x-auto">
@@ -359,6 +424,30 @@ function Breakdown({ p, row, money }: { p: Present; row: AppraisalRow; money: (v
               {costs.map((x) => line(x))}
               {line([t("apr.costs"), p.costs], true)}
               {line([t("apr.tile.enpv"), p.enpv], true)}
+              {line([t("apr.bd.enpvCore"), p.enpvCore], true)}
+              {(
+                [
+                  [t("apr.col.bcr"), p.bcr],
+                  [t("apr.col.bcrCore"), p.bcrCore],
+                ] as [string, number | null][]
+              ).map(([label, v]) => (
+                <tr key={label} className="border-b border-slate-100 bg-slate-50 font-medium">
+                  <td className={td}>
+                    {label}
+                    <span className="block text-xs font-normal text-slate-500">
+                      {t(
+                        paramValue(BCR_NET, "*", prefs)[1] >= 0.5
+                          ? "apr.choice.bcrNet.1"
+                          : "apr.choice.bcrNet.0",
+                      )}
+                    </span>
+                  </td>
+                  <td className={num}>
+                    {ratio(v)}
+                    <span className="block text-xs font-normal text-slate-500">{vfmLabel(t, v, prefs)}</span>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -620,7 +709,12 @@ function SwitchingAndTests({ a, money }: { a: Appraisal; money: (v: number) => s
                 className={`border-b border-slate-100 ${x.id === "base" ? "bg-slate-50 font-medium" : ""}`}
               >
                 <td className={td}>
-                  {hasMessage(`apr.test.${x.id}`) ? t(`apr.test.${x.id}` as MessageKey) : x.label}
+                  {hasMessage(`apr.test.${x.id}`)
+                    ? t(`apr.test.${x.id}` as MessageKey, {
+                        rate: x.rate === undefined ? "" : pct(x.rate),
+                        years: x.years ?? "",
+                      })
+                    : x.label}
                 </td>
                 <td className={num}>{money(x.result.enpv)}</td>
                 <td className={num}>{ratio(x.result.bcr)}</td>
@@ -898,7 +992,14 @@ function Settings({
       {appraisalSettingGroups(income).map((g) => (
         <div key={g.title} className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-sm">
-            <caption className="caps pb-1 text-left text-slate-700">{t(g.title)}</caption>
+            <caption className="caps pb-1 text-left text-slate-700">
+              {t(g.title)}
+              {g.title === "apr.group.discounting" ? (
+                <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-slate-500">
+                  {t("apr.ratesByGuide")}
+                </span>
+              ) : null}
+            </caption>
             <thead>
               <tr className="border-b border-slate-200">
                 <th className={th}>{t("apr.col.value")}</th>
@@ -918,7 +1019,13 @@ function Settings({
                         ? k === used
                           ? t("apr.rateApplies")
                           : t("apr.rateNotUsed")
-                        : null
+                        : (RATE_STEPS as readonly string[]).includes(k) && used !== SOCIAL_RATES[0]
+                          ? t("apr.rateNotUsed")
+                          : (OPTIMISM_BIAS as readonly string[]).includes(k)
+                            ? k === biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1])
+                              ? t("apr.stageApplies")
+                              : t("apr.stageNotUsed")
+                            : null
                     }
                     prefs={prefs}
                     perIntl={perIntl}
@@ -935,6 +1042,13 @@ function Settings({
     </section>
   );
 }
+
+/** Settings that are a choice, not a number: their values, how a number maps to one, and the texts' key. */
+const CHOICES: Record<string, { values: number[]; of: (v: number) => number; text: string } | undefined> = {
+  [DESIGN_STAGE]: { values: [1, 2, 3], of: designStage, text: "apr.stage" },
+  [BCR_NET]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.bcrNet" },
+  [MCA_CORE]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.mcaCore" },
+};
 
 function SettingRow({
   k,
@@ -975,12 +1089,14 @@ function SettingRow({
           maximumSignificantDigits: 3,
         }).format(v)
       : share
-        ? pct(v)
+        ? // Two decimals where needed: a step of 0.25 % must not show as 0.3 %.
+          `${Number((v * 100).toFixed(2))} %`
         : sig(v);
   const unit = money
     ? t("apr.perCarKmUnit", { currency: currency ?? t("fare.localCurrency") })
     : paramUnit(language, p.unit);
   const modeName = mode === "*" ? "" : ` (${modeLabel(mode)})`;
+  const choices = CHOICES[k];
   return (
     <tr className="border-b border-slate-100">
       <td className={td}>
@@ -993,10 +1109,29 @@ function SettingRow({
         </span>
       </td>
       <td className={num}>
-        {f(lib[0])} – {f(lib[1])} – {f(lib[2])}
+        {choices
+          ? t(`${choices.text}.${choices.of(lib[1])}` as MessageKey)
+          : `${f(lib[0])} – ${f(lib[1])} – ${f(lib[2])}`}
       </td>
       <td className={num}>
-        {editable ? (
+        {choices ? (
+          <select
+            className="input w-56"
+            aria-label={label}
+            disabled={!editable}
+            value={choices.of(usedV)}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setValue(id, v === libraryValue(k, mode)[1] ? null : v);
+            }}
+          >
+            {choices.values.map((n) => (
+              <option key={n} value={n}>
+                {t(`${choices.text}.${n}` as MessageKey)}
+              </option>
+            ))}
+          </select>
+        ) : editable ? (
           <input
             key={`${id}:${shown ?? ""}:${k1}`}
             type="number"

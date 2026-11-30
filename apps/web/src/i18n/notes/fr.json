@@ -319,7 +319,11 @@
     "e3203b2f": "flotte",
     "8d7f32b8": "kit de zone de desserte",
     "29cc5095": "énergie",
-    "5ec8a1c7": "émissions"
+    "5ec8a1c7": "émissions",
+    "db45158c": "évaluation : catégorie de rentabilité",
+    "1c48d9ca": "évaluation : tests standard",
+    "3ed585fb": "évaluation : majoration pour biais d'optimisme",
+    "2965ec65": "évaluation : RBC"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -812,7 +816,6 @@
     "b48b6016": "Méta-analyse de Wardman : la marche vers et depuis les transports publics est valorisée à environ 1.5 à 2.5 fois le temps passé dans le véhicule.",
     "b5548e0c": "Les réflexions de premier ordre sont recherchées sur les façades situées à cette distance de chaque récepteur de la carte. 50 m couvrent le côté opposé de la plupart des rues et places urbaines ; une façade plus éloignée ajoute peu à côté du son direct, et une recherche plus large ralentit la carte.",
     "b5836e2a": "Roulements des véhicules : un véhicule qui stationnerait plus longtemps que cette durée entre deux courses (par exemple entre les pointes) rentre au dépôt et un véhicule ressort plus tard, afin de ne pas bloquer un poste de terminus ou un quai. Le planificateur d'horaires ferroviaires utilisait 20 min ; les exploitants choisissent selon la distance au dépôt et la place au terminus.",
-    "b5bce94d": "Utilisé lorsque la Banque mondiale classe le pays du projet dans les revenus élevés. Le Green Book britannique utilise 3.5 % ; la note de 2016 de la Banque mondiale lie le taux à la croissance par personne, plus lente dans les pays à revenu élevé. Votre choix — maintenu fixe dans le calcul de Monte Carlo.",
     "b6465b58": "Banque mondiale : tunnels de LGV chinoises d'environ 10–15 millions US$ par km ; les longs tunnels ruraux coûtent moins cher par km que les tunnels de métro urbains.",
     "b6b64ac8": "Valeur de repli large ; les modes ci-dessous ont leurs propres entrées.",
     "b6d2a77b": "R = 11.8 v² / (D + I) : v = 160 km/h → environ 1040 m ; v = 200 km/h → environ 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Site propre pour bus séparé.",
     "e123e989": "Les projets de ferroviaire urbain et de tramway demandent en général trois à six ans de travaux ; les projets de bus un à deux. Les coûts de construction sont répartis uniformément sur ces années. Votre choix — le calcul de Monte Carlo le maintient fixe.",
     "e18af5a6": "Les limitations de vitesse d'urgence générales par temps chaud sont en général de 30–100 km/h ; les lignes plus lentes que la limite ne sont pas concernées.",
-    "e38ea081": "Flyvbjerg et al. ont constaté que les projets ferroviaires dépassent leurs estimations d'environ 45 % en moyenne ; 25 % est une provision de planification habituelle.",
     "e3a635aa": "La limite de confort de 0.65 m/s² pour les voyageurs debout donne environ 100 mm.",
     "e3ec3e03": "Trajets d'accès plus longs, vélo et parc-relais.",
     "e42d5059": "Les catégories de lignes à grande vitesse de la STI INF sont construites pour au moins 250 km/h ; 300–320 km/h est la vitesse de conception courante.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/CE, annexe I 1.5 : un véhicule routier doit tourner dans un cercle de 12.5 m de rayon extérieur (5.3 m intérieur). Utilisé comme rayon extérieur balayé au pas, et non comme rayon de circulation.",
     "f0d1086a": "Rues résidentielles, non classées, zones de rencontre et voies de service : leur capacité limite rarement un déplacement.",
     "f0da04ec": "Vitesse maximale typique d'un métro.",
-    "f1f1fd45": "Les guides d'analyse coûts-avantages utilisent couramment environ 30 ans pour le ferroviaire et 25–30 ans pour les transports urbains (par exemple le Guide ACB de la Commission européenne, 2014, construction comprise) ; MobSimLab compte les 30 années suivant la mise en service. Votre choix — maintenu fixe dans le calcul de Monte Carlo.",
     "f206d93c": "Le Transit Costs Project exprime les coûts en dollars PPA de 2023. Les tableaux les ramènent à la dernière année avec le déflateur du PIB américain de la Banque mondiale (NY.GDP.DEFL.ZS) et au pays avec son facteur de conversion PPA (PA.NUS.PPP) ou, pour les véhicules, son taux de change (PA.NUS.FCRF).",
     "f23a793a": "Valeur de départ non calée : ce que le temps et le coût ne captent pas (confort, fiabilité, habitude). Le calage sur les parts modales observées la remplace.",
     "f381714c": "Les portées de caténaire des grandes lignes sont en général de 60–65 m en alignement et plus courtes en courbe ; l'EN 50119 fixe les règles de conception, et non une portée fixe.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Moyenne de l'UE d'environ 0.20 en 2023 (20 % de moins qu'en 2022) ; d'environ 0.02 (réseaux hydrauliques et nucléaires) à 0.8 (réseaux au charbon). Indiquez le pays du projet ou son contrat d'électricité verte.",
     "3f8dc3b8": "2.66 pour le gazole minéral ; environ 2.51 pour le mélange moyen avec biocarburant à la pompe.",
     "4ff1f4f5": "Extraction, raffinage et livraison du gazole, pour qu'il soit comparable à l'électricité comptée à la production.",
-    "c3d87ad4": "Pouvoir calorifique inférieur d'environ 36 MJ par litre."
+    "c3d87ad4": "Pouvoir calorifique inférieur d'environ 36 MJ par litre.",
+    "49febf94": "Le guide ACB de l'UE (2014, tableau 2.1) donne 30 ans pour les chemins de fer et 25 à 30 pour les transports urbains, construction comprise ; MobSimLab compte 30 ans après la mise en service. UK TAG (unité A1.1, mai 2025) évalue la plupart des projets jusqu'à 60 ans après la mise en service, la valeur haute. Votre choix — maintenu fixe dans la simulation Monte-Carlo.",
+    "0eb51067": "Utilisé lorsque la Banque mondiale classe le pays du projet parmi les pays à revenu élevé. Le Green Book britannique utilise 3,0 % pour les années 1 à 30 depuis sa révision du taux d'actualisation de 2026 (3,5 % auparavant) ; le guide de l'UE utilise 3 % hors pays de la cohésion. Votre choix — maintenu fixe dans la simulation Monte-Carlo.",
+    "d029c72a": "Le Green Book britannique abaisse son taux de 3,00 % à 2,50 % pour les années 31 à 75 (révision de 2026). Ce palier ne s'applique qu'au taux des pays à revenu élevé, à partir de la 31e année après le début des travaux. Mettre 0 pour un taux unique.",
+    "4789f698": "Le Green Book britannique abaisse son taux de 2,50 % à 2,25 % pour les années 76 à 125 (révision de 2026). Ce palier ne s'applique qu'au taux des pays à revenu élevé.",
+    "e8883c4a": "Avec 0, les bénéfices sont divisés par l'ensemble des coûts économiques, comme dans le guide de l'UE et les directives de l'US DOT. Avec 1, ils sont divisés par le coût net pour l'État, comme dans UK TAG (unité A1.1, section 2.8) ; les recettes tarifaires sont alors retirées des coûts et des bénéfices. La VANE est la même dans les deux cas.",
+    "70fca4b1": "Le bénéfice élargi est la croissance du PIB due à l'agglomération, le bénéfice le plus incertain. Avec 0, les lignes sont notées sur la VANE qui l'inclut, avec 1 sur la VANE sans lui.",
+    "56553e73": "Les catégories de rentabilité du ministère britannique des Transports (Value for Money Framework, mai 2025, tableau 5.1) sont : très faible en dessous de 0, médiocre en dessous de 1,0, faible à partir de 1,0, moyenne à partir de 1,5, élevée à partir de 2,0 et très élevée à partir de 4,0.",
+    "c0afb448": "La boîte à outils d'incertitude de UK TAG (mai 2026, annexe B) construit ses scénarios d'économie forte et faible avec 0,5 point de pourcentage de croissance du PIB par habitant en plus ou en moins par an, et les valeurs du temps suivent.",
+    "3fb5928b": "La croissance de la fréquentation change avec celle de la valeur du temps, car toutes deux suivent l'économie. La boîte à outils ne donne pas de chiffre pour la demande de transport public ; 0,5 point de pourcentage est une estimation.",
+    "b8149619": "UK TAG (unité A1.1, mai 2025, section 2.3) évalue la plupart des projets sur une période qui se termine 60 ans après la mise en service.",
+    "ef4d373d": "Le guide ACB de l'UE (2014, section 2.8.1) recommande un taux d'actualisation social de 5 % pour les grands projets dans les pays de la cohésion et de 3 % pour les autres États membres.",
+    "707ae44a": "Les directives d'analyse coûts-bénéfices de l'US DOT (mise à jour de mai 2025) demandent un taux d'actualisation réel de 7 %. Le document n'a pas pu être ouvert ; le taux vient d'une présentation de l'US DOT sur cette mise à jour.",
+    "a0fab809": "Les lignes directrices de la Banque asiatique de développement pour l'analyse économique des projets (2017) fixent un taux de rentabilité économique minimal de 9 %, ou de 6 % pour les projets sociaux, de lutte contre la pauvreté et environnementaux.",
+    "98c779a8": "Les premières estimations de coût des projets de transport ont été en moyenne trop basses, de moins en moins à mesure que la conception avance. Le stade détermine la majoration pour biais d'optimisme. L'avant-projet est la valeur par défaut, choisie par le responsable du produit (30/11/2026).",
+    "60cf729b": "UK TAG unité A1.2 (mai 2025, tableau 7) recommande 56 % au stade 1 et 33 % au stade 2 pour les projets ferroviaires comme le métro, le métro léger et la grande vitesse. Les téléphériques et les ferries n'ont pas de classe propre et utilisent la valeur ferroviaire. La majoration ne compte que dans les résultats économiques ; la provision des tableaux de coûts couvre les risques connus de l'estimation.",
+    "d6ea9e9b": "UK TAG unité A1.2 (mai 2025, tableau 7) recommande 46 % au stade 1 et 23 % au stade 2 pour les projets routiers, qui représentent ici les voies de bus, les sites propres, les arrêts et les dépôts.",
+    "ed5f1361": "0 par défaut, car à ce stade l'analyse quantifiée des risques du planificateur remplace la majoration. UK TAG unité A1.2 (tableau 7) recommande encore 30 % pour les projets ferroviaires et 20 % pour les projets routiers au stade 3, la valeur haute.",
+    "d5c22be8": "Une provision pour les risques connus de l'estimation elle-même (quantités, sol, prix) ; 25 % est une provision de planification courante. L'évaluation ajoute sa propre majoration pour biais d'optimisme selon le stade de conception, pour le biais des premières estimations (Flyvbjerg et al. ont trouvé des projets ferroviaires dépassant leurs estimations d'environ 45 % en moyenne)."
   }
 }

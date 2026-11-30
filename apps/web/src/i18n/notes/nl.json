@@ -319,7 +319,11 @@
     "e3203b2f": "vloot",
     "8d7f32b8": "bedieningsgebied-kit",
     "29cc5095": "energie",
-    "5ec8a1c7": "emissies"
+    "5ec8a1c7": "emissies",
+    "db45158c": "beoordeling: categorie kosteneffectiviteit",
+    "1c48d9ca": "beoordeling: standaardtests",
+    "3ed585fb": "beoordeling: opslag voor optimismebias",
+    "2965ec65": "beoordeling: BCR"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -812,7 +816,6 @@
     "b48b6016": "Meta-analyse van Wardman: lopen van en naar het openbaar vervoer wordt gewaardeerd op ongeveer 1.5 tot 2.5 keer de tijd in het voertuig.",
     "b5548e0c": "Reflecties van de eerste orde worden gezocht op de gevels binnen deze afstand van elke ontvanger op de kaart. 50 m dekt de overkant van de meeste stadsstraten en pleinen; een gevel verder weg voegt weinig toe naast het directe geluid, en een ruimere zoektocht maakt de kaart trager.",
     "b5836e2a": "Voertuigomlopen: een voertuig dat tussen ritten langer dan dit zou stilstaan (bijvoorbeeld tussen de spitsen), rijdt terug naar het depot en later rukt weer een voertuig uit, zodat het geen opstelplaats of perron bij het eindpunt blokkeert. De dienstregelingsplanner voor spoor gebruikte 20 min; vervoerders kiezen op basis van de afstand tot het depot en de ruimte bij het eindpunt.",
-    "b5bce94d": "Gebruikt waar de Wereldbank het land van het project indeelt als hoge-inkomensland. Het Britse Green Book gebruikt 3.5 %; de notitie van de Wereldbank uit 2016 koppelt de voet aan de groei per persoon, die in hoge-inkomenslanden lager is. Jouw keuze — blijft vast in de Monte-Carlorun.",
     "b6465b58": "Wereldbank: Chinese tunnels voor hogesnelheidslijnen ongeveer US$ 10–15 miljoen per km; lange landelijke tunnels kosten per km minder dan stedelijke metrotunnels.",
     "b6b64ac8": "Ruime terugvalwaarde; de modi hieronder hebben een eigen waarde.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → ongeveer 1040 m; v = 200 km/h → ongeveer 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Vrijliggende busbaan.",
     "e123e989": "Projecten voor stedelijk spoor en tram vergen doorgaans drie tot zes jaar werkzaamheden; busprojecten één tot twee. De bouwkosten worden gelijk over deze jaren verdeeld. Jouw keuze — de Monte-Carlorun houdt het vast.",
     "e18af5a6": "Algemene tijdelijke snelheidsbeperkingen bij warm weer zijn doorgaans 30–100 km/h; lijnen die langzamer zijn dan de limiet worden niet geraakt.",
-    "e38ea081": "Flyvbjerg et al. vonden dat spoorprojecten hun ramingen gemiddeld met ongeveer 45 % overschrijden; 25 % is een gebruikelijke post voor onvoorzien in de planning.",
     "e3a635aa": "De comfortgrens van 0.65 m/s² voor staande reizigers geeft ongeveer 100 mm.",
     "e3ec3e03": "Langere voortransportritten, fiets en P+R.",
     "e42d5059": "De categorieën hogesnelheidslijnen in TSI INF worden gebouwd voor minstens 250 km/h; 300–320 km/h is de gangbare ontwerpsnelheid.",
@@ -971,7 +973,6 @@
     "f0c47218": "Richtlijn 96/53/EG bijlage I 1.5: een wegvoertuig moet kunnen draaien binnen een cirkel met een buitenstraal van 12.5 m (binnenstraal 5.3 m). Gebruikt als buitenste veegstraal bij stapvoets rijden, niet als rijstraal.",
     "f0d1086a": "Woonstraten, ongeclassificeerde straten, woonerven en dienstwegen: hun capaciteit is zelden wat een rit begrenst.",
     "f0da04ec": "Typische maximumsnelheid van een metro.",
-    "f1f1fd45": "Richtlijnen voor kosten-batenanalyse gebruiken gewoonlijk ongeveer 30 jaar voor spoorwegen en 25–30 jaar voor stedelijk vervoer (bijvoorbeeld de CBA Guide van de Europese Commissie, 2014, met de bouw meegeteld); MobSimLab telt de 30 jaar na de opening. Jouw keuze — blijft vast in de Monte-Carlorun.",
     "f206d93c": "Het Transit Costs Project geeft kosten in KKP-dollars van 2023. De tabellen schalen ze naar het laatste jaar met de bbp-deflator van de VS van de Wereldbank (NY.GDP.DEFL.ZS) en naar het land met zijn KKP-conversiefactor (PA.NUS.KKP) of, voor voertuigen, zijn wisselkoers (PA.NUS.FCRF).",
     "f23a793a": "Niet-gekalibreerde startwaarde: wat tijd en kosten niet vangen (comfort, betrouwbaarheid, gewoonte). Kalibratie op de waargenomen vervoerwijzeverdeling vervangt haar.",
     "f381714c": "Overspanningen van de bovenleiding op het hoofdspoor zijn doorgaans 60–65 m op recht spoor en korter in bogen; EN 50119 geeft de ontwerpregels, geen vaste overspanning.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "EU-gemiddelde ongeveer 0.20 in 2023 (20 % lager dan in 2022); van ongeveer 0.02 (netten met waterkracht en kernenergie) tot 0.8 (kolennetten). Stel het eigen land van het project of het groenestroomcontract in.",
     "3f8dc3b8": "2.66 voor minerale diesel; ongeveer 2.51 voor de gemiddelde biobrandstofmenging aan de pomp.",
     "4ff1f4f5": "Winning, raffinage en levering van diesel, zodat het vergelijkbaar is met elektriciteit die bij de opwekking wordt geteld.",
-    "c3d87ad4": "Onderste verbrandingswaarde van ongeveer 36 MJ per liter."
+    "c3d87ad4": "Onderste verbrandingswaarde van ongeveer 36 MJ per liter.",
+    "49febf94": "De EU-gids voor kosten-batenanalyse (2014, tabel 2.1) geeft 30 jaar voor spoorwegen en 25–30 voor stadsvervoer, inclusief bouw; MobSimLab telt 30 jaar na de opening. UK TAG (unit A1.1, mei 2025) beoordeelt de meeste projecten tot 60 jaar na de opening, de hoge waarde. Uw keuze — blijft vast in de Monte Carlo-run.",
+    "0eb51067": "Gebruikt wanneer de Wereldbank het land van het project als hogeinkomensland indeelt. Het Britse Green Book gebruikt 3,0 % voor de jaren 1 tot 30 sinds de herziening van de discontovoet in 2026 (daarvoor 3,5 %); de EU-gids gebruikt 3 % buiten de cohesielanden. Uw keuze — blijft vast in de Monte Carlo-run.",
+    "d029c72a": "Het Britse Green Book verlaagt zijn voet van 3,00 % naar 2,50 % voor de jaren 31 tot 75 (herziening 2026). De stap geldt alleen voor de voet van hogeinkomenslanden, vanaf het 31e jaar na de start van de bouw. Stel 0 in voor één voet.",
+    "4789f698": "Het Britse Green Book verlaagt zijn voet van 2,50 % naar 2,25 % voor de jaren 76 tot 125 (herziening 2026). De stap geldt alleen voor de voet van hogeinkomenslanden.",
+    "e8883c4a": "Bij 0 worden de baten gedeeld door alle economische kosten, zoals in de EU-gids en de richtlijn van het US DOT. Bij 1 worden ze gedeeld door de nettokosten voor de overheid, zoals in UK TAG (unit A1.1, paragraaf 2.8); de reizigersopbrengsten gaan dan van de kosten en van de baten af. De ENCW is in beide gevallen gelijk.",
+    "70fca4b1": "De bredere baat is de bbp-groei door agglomeratie, de meest onzekere baat. Bij 0 worden de lijnen gescoord op de ENCW met die baat, bij 1 op de ENCW zonder.",
+    "56553e73": "De categorieën voor kosteneffectiviteit van het Britse ministerie van Transport (Value for Money Framework, mei 2025, tabel 5.1) zijn: zeer slecht onder 0, slecht onder 1,0, laag vanaf 1,0, gemiddeld vanaf 1,5, hoog vanaf 2,0 en zeer hoog vanaf 4,0.",
+    "c0afb448": "De onzekerheidstoolkit van UK TAG (mei 2026, bijlage B) bouwt zijn scenario's met hoge en lage economie op uit 0,5 procentpunt meer of minder groei van het bbp per persoon per jaar, en de tijdwaarden volgen dat.",
+    "3fb5928b": "De reizigersgroei verandert samen met de groei van de tijdwaarde, omdat beide de economie volgen. De toolkit geeft geen cijfer voor de vraag naar openbaar vervoer; 0,5 procentpunt is een schatting.",
+    "b8149619": "UK TAG (unit A1.1, mei 2025, paragraaf 2.3) beoordeelt de meeste projecten over een periode die 60 jaar na de opening eindigt.",
+    "ef4d373d": "De EU-gids voor kosten-batenanalyse (2014, paragraaf 2.8.1) beveelt een maatschappelijke discontovoet van 5 % aan voor grote projecten in cohesielanden en 3 % voor de andere lidstaten.",
+    "707ae44a": "De richtlijn voor kosten-batenanalyse van het US DOT (update mei 2025) vraagt een reële discontovoet van 7 %. De richtlijn kon niet worden geopend; de voet komt uit een presentatie van het US DOT over de update.",
+    "a0fab809": "De richtlijnen van de Aziatische Ontwikkelingsbank voor de economische analyse van projecten (2017) stellen een minimaal economisch rendement van 9 % vast, of 6 % voor sociale projecten, armoedebestrijding en milieuprojecten.",
+    "98c779a8": "Vroege kostenramingen van vervoersprojecten waren gemiddeld te laag, minder naarmate het ontwerp rijper wordt. De fase bepaalt de opslag voor optimismebias. Het voorontwerp is de standaard, gekozen door de producteigenaar (30-11-2026).",
+    "60cf729b": "UK TAG unit A1.2 (mei 2025, tabel 7) beveelt 56 % aan in fase 1 en 33 % in fase 2 voor railprojecten zoals metro, lightrail en hogesnelheidslijnen. Kabelbanen en veerboten hebben geen eigen klasse en gebruiken de railwaarde. De opslag telt alleen in de economische resultaten; de post onvoorzien in de kostentabellen dekt de bekende risico's van de raming.",
+    "d6ea9e9b": "UK TAG unit A1.2 (mei 2025, tabel 7) beveelt 46 % aan in fase 1 en 23 % in fase 2 voor wegprojecten, die hier staan voor busstroken, busbanen, haltes en remises.",
+    "ed5f1361": "Standaard 0, omdat in deze fase de eigen gekwantificeerde risicoanalyse van de planner de opslag vervangt. UK TAG unit A1.2 (tabel 7) beveelt in fase 3 nog 30 % aan voor railprojecten en 20 % voor wegprojecten, de hoge waarde.",
+    "d5c22be8": "Een reserve voor de bekende risico's van de raming zelf (hoeveelheden, ondergrond, prijzen); 25 % is een gebruikelijke planningsreserve. De beoordeling voegt een eigen opslag voor optimismebias per ontwerpfase toe, voor de vertekening van vroege ramingen (Flyvbjerg et al. vonden railprojecten gemiddeld ongeveer 45 % boven hun raming)."
   }
 }

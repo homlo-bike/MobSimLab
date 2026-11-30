@@ -751,10 +751,40 @@
    "url": "https://www.uitp.org/wp-content/uploads/sites/7/2026/06/20260611_Trolleybus-Total-Cost-Ownership_Summary.pdf",
    "access": "free"
   },
-  "uk-green-book-2022": {
-   "title": "The Green Book: Central Government Guidance on Appraisal and Evaluation (2022): social time preference rate of 3.5 %",
+  "uk-dft-vfm-framework-2025": {
+   "title": "Value for Money Framework (May 2025): table 5.1, value for money categories by benefit-cost ratio",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/dft-value-for-money-framework",
+   "access": "free"
+  },
+  "uk-green-book-discount-review-2026": {
+   "title": "Green Book Discount Rate Review: HM Treasury response (updated 28 October 2026): 3.00 % for years 1 to 30, 2.50 % for years 31 to 75, 2.25 % for years 76 to 125",
    "publisher": "HM Treasury",
-   "url": "https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government",
+   "url": "https://www.gov.uk/government/publications/green-book-discount-rate-review-2026/green-book-discount-rate-review-hm-treasury-response",
+   "access": "free"
+  },
+  "uk-tag-a1-1-2025": {
+   "title": "TAG unit A1.1 Cost-Benefit Analysis (May 2025): section 2.3, appraisal period ending 60 years after scheme opening",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/webtag-tag-unit-a1-1-cost-benefit-analysis-may-2018",
+   "access": "free"
+  },
+  "uk-tag-a1-2-2025": {
+   "title": "TAG unit A1.2 Scheme Costs (May 2025): table 6, stages of scheme development; table 7, recommended optimism bias uplifts (rail 56 %, 33 %, 30 %; roads 46 %, 23 %, 20 %); section 3.2, uplifts for the economic case only",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/webtag-tag-unit-a1-2-scheme-costs",
+   "access": "free"
+  },
+  "uk-tag-discount-change-2026": {
+   "title": "Forthcoming change: discount rate changes in TAG (updated 5 November 2026; TAG units A1.1, A3, A4.1 and the data book, expected December 2026)",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/forthcoming-changes-and-previous-versions-of-tag/forthcoming-change-discount-rate-changes-in-tag",
+   "access": "free"
+  },
+  "uk-tag-uncertainty-toolkit-2026": {
+   "title": "TAG uncertainty toolkit (May 2026): annex B, common analytical scenarios; high and low economy from 0.5 percentage points of growth of GDP per person",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-uncertainty-toolkit",
    "access": "free"
   },
   "umn-transit-circuity": {
@@ -773,6 +803,12 @@
    "title": "US Code of Federal Regulations, 49 CFR Part 234 (Grade crossing safety), § 234.225: active warning devices give at least 20 seconds of warning before a train arrives",
    "publisher": "US Federal Railroad Administration / eCFR",
    "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-II/part-234",
+   "access": "free"
+  },
+  "usdot-bca-guidance-2025": {
+   "title": "Benefit-Cost Analysis Guidance for Discretionary Grant Programs (May 2025 update): real discount rate of 7 % (OMB Circular A-94)",
+   "publisher": "US Department of Transportation",
+   "url": "https://www.transportation.gov/office-policy/transportation-policy/benefit-cost-analysis-guidance",
    "access": "free"
   },
   "usdot-vot-2016": {
@@ -1229,11 +1265,12 @@
    "entries": [
     {
      "basis": "cited",
-     "check": "unverified",
+     "check": "read",
      "sources": [
-      "eu-cba-guide-2014"
+      "eu-cba-guide-2014",
+      "uk-tag-a1-1-2025"
      ],
-     "rationale": "Cost-benefit guides commonly use about 30 years for railways and 25–30 years for urban transport (for example the European Commission's CBA Guide, 2014, counted including construction); MobSimLab counts the 30 years after opening. Your choice — kept fixed in the Monte Carlo run."
+     "rationale": "The EU CBA Guide (2014, table 2.1) gives 30 years for railways and 25–30 for urban transport, counted with construction; MobSimLab counts 30 years after opening. UK TAG (unit A1.1, May 2025) appraises most schemes until 60 years after opening, the high value. Your choice — kept fixed in the Monte Carlo run."
     },
     {
      "basis": "documented",
@@ -1278,13 +1315,270 @@
    "entries": [
     {
      "basis": "cited",
-     "check": "unverified",
+     "check": "read",
      "sources": [
-      "uk-green-book-2022",
+      "uk-green-book-discount-review-2026",
+      "uk-tag-discount-change-2026",
       "worldbank-sdr-2016",
       "worldbank-income-groups"
      ],
-     "rationale": "Used where the World Bank classes the project's country as high income. The UK Green Book uses 3.5 %; the World Bank's 2016 note ties the rate to growth per person, which is slower in high-income countries. Your choice — kept fixed in the Monte Carlo run."
+     "rationale": "Used where the World Bank classes the project's country as high income. The UK Green Book uses 3.0 % for years 1 to 30 since its 2026 discount rate review (3.5 % before); the EU guide uses 3 % outside the cohesion countries. Your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.discount.after_30": {
+   "used_by": [
+    "appraisal: ENPV, BCR"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-green-book-discount-review-2026",
+      "uk-tag-discount-change-2026"
+     ],
+     "rationale": "The UK Green Book lowers its rate from 3.00 % to 2.50 % for years 31 to 75 (2026 review). The step applies to the high-income rate only, from the 31st year after the start of works. Set 0 for one rate throughout."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.discount.after_75": {
+   "used_by": [
+    "appraisal: ENPV, BCR"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-green-book-discount-review-2026",
+      "uk-tag-discount-change-2026"
+     ],
+     "rationale": "The UK Green Book lowers its rate from 2.50 % to 2.25 % for years 76 to 125 (2026 review). The step applies to the high-income rate only."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.bcr.net_cost_to_government": {
+   "used_by": [
+    "appraisal: BCR"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "secondary",
+     "sources": [
+      "uk-tag-a1-1-2025",
+      "eu-cba-guide-2014"
+     ],
+     "rationale": "With 0 the benefits are divided by all economic costs, as in the EU guide and the US DOT guidance. With 1 they are divided by the net cost to government, as in UK TAG (unit A1.1, section 2.8), so fare revenue is taken off the costs and off the benefits. The ENPV is the same either way."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.mca_core_enpv": {
+   "used_by": [
+    "appraisal: multi-criteria analysis"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "The wider benefit is the GDP growth from agglomeration, the most uncertain benefit. With 0 the lines are scored on the ENPV that includes it, with 1 on the ENPV without it."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.vfm.low": {
+   "used_by": [
+    "appraisal: value for money category"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-dft-vfm-framework-2025"
+     ],
+     "rationale": "The value for money categories of the UK Department for Transport (Value for Money Framework, May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high from 2.0 and very high from 4.0."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.vfm.medium": {
+   "used_by": [
+    "appraisal: value for money category"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-dft-vfm-framework-2025"
+     ],
+     "rationale": "The value for money categories of the UK Department for Transport (Value for Money Framework, May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high from 2.0 and very high from 4.0."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.vfm.high": {
+   "used_by": [
+    "appraisal: value for money category"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-dft-vfm-framework-2025"
+     ],
+     "rationale": "The value for money categories of the UK Department for Transport (Value for Money Framework, May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high from 2.0 and very high from 4.0."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.vfm.very_high": {
+   "used_by": [
+    "appraisal: value for money category"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-dft-vfm-framework-2025"
+     ],
+     "rationale": "The value for money categories of the UK Department for Transport (Value for Money Framework, May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high from 2.0 and very high from 4.0."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.test.growth_vot": {
+   "used_by": [
+    "appraisal: standard tests"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-uncertainty-toolkit-2026"
+     ],
+     "rationale": "UK TAG's uncertainty toolkit (May 2026, annex B) builds its high and low economy scenarios from 0.5 percentage points more or less growth of GDP per person a year, and the values of time follow it."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.test.growth_ridership": {
+   "used_by": [
+    "appraisal: standard tests"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "uk-tag-uncertainty-toolkit-2026",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Ridership growth changes together with the growth of the value of time, because both follow the economy. The toolkit gives no figure for public transport demand; 0.5 percentage points is an estimate."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.test.period_long": {
+   "used_by": [
+    "appraisal: standard tests"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-1-2025"
+     ],
+     "rationale": "UK TAG (unit A1.1, May 2025, section 2.3) appraises most schemes over a period ending 60 years after opening."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.test.rate_eu_cohesion": {
+   "used_by": [
+    "appraisal: standard tests"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "eu-cba-guide-2014"
+     ],
+     "rationale": "The EU CBA Guide (2014, section 2.8.1) recommends a social discount rate of 5 % for major projects in cohesion countries and 3 % for the other member states."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.test.rate_us_dot": {
+   "used_by": [
+    "appraisal: standard tests"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "usdot-bca-guidance-2025"
+     ],
+     "rationale": "The US DOT Benefit-Cost Analysis Guidance (May 2025 update) asks for a real discount rate of 7 %. The guidance could not be opened; the rate is from a US DOT presentation of the update."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.test.rate_adb": {
+   "used_by": [
+    "appraisal: standard tests"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "adb-economic-analysis-2017"
+     ],
+     "rationale": "The Asian Development Bank's Guidelines for the Economic Analysis of Projects (2017) set a minimum economic rate of return of 9 %, or 6 % for social sector, poverty-targeting and environmental projects."
     }
    ],
    "modes": {
@@ -1342,6 +1636,102 @@
       "eu-cba-guide-2014"
      ],
      "rationale": "Economic costs are financial costs times this factor. Cost-benefit guides allow a standard conversion factor below 1 where taxes and labour market distortions are known; without country data 1.0 (market prices) is used. Your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.design_stage": {
+   "used_by": [
+    "appraisal: optimism bias uplift"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-2-2025"
+     ],
+     "rationale": "Early cost estimates of transport projects have been too low on average, less so as the design matures. The stage picks the optimism bias uplift. Outline design is the default, chosen by the product owner (2026-11-30)."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.optimism_bias.concept": {
+   "used_by": [
+    "appraisal: ENPV, BCR"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-2-2025"
+     ],
+     "rationale": "UK TAG unit A1.2 (May 2025, table 7) recommends 56 % at stage 1 and 33 % at stage 2 for rail projects such as metro, light rail and high-speed rail. Ropeways and ferries have no class of their own and use the rail value. The uplift counts in the economic results only; the contingency of the cost tables covers the known risks of the estimate."
+    },
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-2-2025"
+     ],
+     "rationale": "UK TAG unit A1.2 (May 2025, table 7) recommends 46 % at stage 1 and 23 % at stage 2 for road projects, which stand in for bus lanes, busways, stops and depots."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "bus": 1,
+    "brt": 1,
+    "trolleybus": 1,
+    "intercity_bus": 1
+   }
+  },
+  "appraisal.optimism_bias.outline": {
+   "used_by": [
+    "appraisal: ENPV, BCR"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-2-2025"
+     ],
+     "rationale": "UK TAG unit A1.2 (May 2025, table 7) recommends 56 % at stage 1 and 33 % at stage 2 for rail projects such as metro, light rail and high-speed rail. Ropeways and ferries have no class of their own and use the rail value. The uplift counts in the economic results only; the contingency of the cost tables covers the known risks of the estimate."
+    },
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-2-2025"
+     ],
+     "rationale": "UK TAG unit A1.2 (May 2025, table 7) recommends 46 % at stage 1 and 23 % at stage 2 for road projects, which stand in for bus lanes, busways, stops and depots."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "bus": 1,
+    "brt": 1,
+    "trolleybus": 1,
+    "intercity_bus": 1
+   }
+  },
+  "appraisal.optimism_bias.detailed": {
+   "used_by": [
+    "appraisal: ENPV, BCR"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-2-2025"
+     ],
+     "rationale": "0 by default, because at this stage the planner's own quantified risk assessment replaces the uplift. UK TAG unit A1.2 (table 7) still recommends 30 % for rail and 20 % for road projects at stage 3, the high value."
     }
    ],
    "modes": {
@@ -3167,7 +3557,7 @@
       "flyvbjerg-2003",
       "mobsimlab-derivation"
      ],
-     "rationale": "Flyvbjerg et al. found rail projects overrun their estimates by about 45 % on average; 25 % is a usual planning allowance."
+     "rationale": "An allowance for the known risks of the estimate itself (quantities, ground, prices); 25 % is a usual planning allowance. The appraisal adds its own optimism bias uplift by design stage for the bias of early estimates (Flyvbjerg et al. found rail projects about 45 % over their estimates on average)."
     }
    ],
    "modes": {

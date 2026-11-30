@@ -319,7 +319,11 @@
     "e3203b2f": "flota",
     "8d7f32b8": "kit de zona de servicio",
     "29cc5095": "energía",
-    "5ec8a1c7": "emisiones"
+    "5ec8a1c7": "emisiones",
+    "db45158c": "evaluación: categoría de relación calidad-precio",
+    "1c48d9ca": "evaluación: pruebas estándar",
+    "3ed585fb": "evaluación: recargo por sesgo de optimismo",
+    "2965ec65": "evaluación: relación beneficio-coste"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -812,7 +816,6 @@
     "b48b6016": "Metaanálisis de Wardman: caminar hacia y desde el transporte público se valora en aproximadamente 1.5 a 2.5 veces el tiempo en vehículo.",
     "b5548e0c": "Las reflexiones de primer orden se buscan en las fachadas a esta distancia de cada receptor del mapa. 50 m cubren el lado opuesto de la mayoría de las calles y plazas urbanas; una fachada más lejana añade poco frente al sonido directo, y una búsqueda más amplia ralentiza el mapa.",
     "b5836e2a": "Servicios de vehículos: un vehículo que estaría parado más que esto entre viajes (por ejemplo, entre las puntas) vuelve a la cochera y más tarde sale de nuevo un vehículo, para no bloquear una dársena o un andén terminal. El planificador de horarios ferroviarios usaba 20 min; los operadores eligen según la distancia a la cochera y el espacio en la terminal.",
-    "b5bce94d": "Se usa donde el Banco Mundial clasifica el país del proyecto como de ingreso alto. El Green Book del Reino Unido usa un 3.5 %; la nota de 2016 del Banco Mundial vincula la tasa al crecimiento por persona, que es más lento en los países de ingreso alto. Decisión suya: se mantiene fija en la ejecución de Monte Carlo.",
     "b6465b58": "Banco Mundial: los túneles chinos de alta velocidad cuestan unos US$ 10–15 millones por km; los túneles rurales largos cuestan menos por km que los túneles urbanos de metro.",
     "b6b64ac8": "Valor de respaldo amplio; los modos siguientes tienen sus propias entradas.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → unos 1040 m; v = 200 km/h → unos 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Plataforma de autobús segregada.",
     "e123e989": "Los proyectos de ferrocarril urbano y tranvía suelen requerir de tres a seis años de obras; los de autobús, de uno a dos. Los costes de construcción se reparten por igual entre estos años. Decisión suya: la ejecución de Monte Carlo la mantiene fija.",
     "e18af5a6": "Las limitaciones de velocidad generales de emergencia con tiempo caluroso suelen ser de 30–100 km/h; las líneas más lentas que el límite no se ven afectadas.",
-    "e38ea081": "Flyvbjerg et al. encontraron que los proyectos ferroviarios superan sus estimaciones en aproximadamente un 45 % de media; un 25 % es un margen de planificación habitual.",
     "e3a635aa": "El límite de confort de 0.65 m/s² para viajeros de pie da unos 100 mm.",
     "e3ec3e03": "Trayectos de acceso más largos, bici y transporte y aparcamientos disuasorios.",
     "e42d5059": "Las categorías de líneas de alta velocidad de la TSI INF se construyen para al menos 250 km/h; 300–320 km/h es la velocidad de diseño habitual.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directiva 96/53/EC anexo I 1.5: un vehículo viario debe girar dentro de un círculo de 12.5 m de radio exterior (5.3 m interior). Se usa como radio exterior de barrido a paso de peatón, no como radio de circulación.",
     "f0d1086a": "Calles residenciales, sin clasificar, de convivencia y de servicio: su capacidad rara vez es lo que limita un viaje.",
     "f0da04ec": "Velocidad máxima típica del metro.",
-    "f1f1fd45": "Las guías de análisis coste-beneficio suelen usar unos 30 años para el ferrocarril y 25–30 años para el transporte urbano (por ejemplo, la Guía ACB de la Comisión Europea, 2014, contando la construcción); MobSimLab cuenta los 30 años posteriores a la apertura. Decisión suya: se mantiene fija en la ejecución de Monte Carlo.",
     "f206d93c": "El Transit Costs Project expresa los costes en dólares PPA de 2023. Las tablas los escalan al último año con el deflactor del PIB de EE. UU. del Banco Mundial (NY.GDP.DEFL.ZS) y al país con su factor de conversión PPA (PA.NUS.PPP) o, para los vehículos, con su tipo de cambio (PA.NUS.FCRF).",
     "f23a793a": "Valor inicial sin calibrar: lo que el tiempo y el coste no recogen (confort, fiabilidad, costumbre). La calibración a los repartos modales observados lo sustituye.",
     "f381714c": "Los vanos de catenaria del ferrocarril convencional suelen ser de 60–65 m en recta y más cortos en curva; EN 50119 fija las reglas de diseño, no un vano fijo.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Media de la UE de unos 0.20 en 2023 (un 20 % menos que en 2022); de unos 0.02 (redes hidráulicas y nucleares) a 0.8 (redes de carbón). Indique el país del proyecto o su contrato de energía verde.",
     "3f8dc3b8": "2.66 para el gasóleo mineral; unos 2.51 para la mezcla media con biocombustible en el surtidor.",
     "4ff1f4f5": "Extracción, refino y distribución del gasóleo, para que sea comparable con la electricidad contada en la generación.",
-    "c3d87ad4": "Poder calorífico inferior de unos 36 MJ por litro."
+    "c3d87ad4": "Poder calorífico inferior de unos 36 MJ por litro.",
+    "49febf94": "La guía de ACB de la UE (2014, tabla 2.1) da 30 años para ferrocarriles y 25–30 para transporte urbano, contando la construcción; MobSimLab cuenta 30 años después de la apertura. UK TAG (unidad A1.1, mayo de 2025) evalúa la mayoría de los proyectos hasta 60 años después de la apertura, el valor alto. Su elección: se mantiene fija en la simulación Monte Carlo.",
+    "0eb51067": "Se usa cuando el Banco Mundial clasifica el país del proyecto como de ingreso alto. El Green Book británico usa 3,0 % para los años 1 a 30 desde su revisión de la tasa de descuento de 2026 (antes 3,5 %); la guía de la UE usa 3 % fuera de los países de cohesión. Su elección: se mantiene fija en la simulación Monte Carlo.",
+    "d029c72a": "El Green Book británico baja su tasa de 3,00 % a 2,50 % para los años 31 a 75 (revisión de 2026). El escalón se aplica solo a la tasa de los países de ingreso alto, desde el año 31 tras el inicio de las obras. Ponga 0 para una sola tasa.",
+    "4789f698": "El Green Book británico baja su tasa de 2,50 % a 2,25 % para los años 76 a 125 (revisión de 2026). El escalón se aplica solo a la tasa de los países de ingreso alto.",
+    "e8883c4a": "Con 0, los beneficios se dividen entre todos los costes económicos, como en la guía de la UE y la guía del US DOT. Con 1, se dividen entre el coste neto para el Estado, como en UK TAG (unidad A1.1, sección 2.8); los ingresos por tarifas se restan entonces de los costes y de los beneficios. El VANE es el mismo en ambos casos.",
+    "70fca4b1": "El beneficio ampliado es el crecimiento del PIB por aglomeración, el beneficio más incierto. Con 0, las líneas se puntúan con el VANE que lo incluye; con 1, con el VANE sin él.",
+    "56553e73": "Las categorías de relación calidad-precio del Departamento de Transporte británico (Value for Money Framework, mayo de 2025, tabla 5.1) son: muy pobre por debajo de 0, pobre por debajo de 1,0, baja desde 1,0, media desde 1,5, alta desde 2,0 y muy alta desde 4,0.",
+    "c0afb448": "El conjunto de herramientas de incertidumbre de UK TAG (mayo de 2026, anexo B) construye sus escenarios de economía alta y baja con 0,5 puntos porcentuales más o menos de crecimiento anual del PIB por persona, y los valores del tiempo lo siguen.",
+    "3fb5928b": "El crecimiento de viajeros cambia junto con el del valor del tiempo, porque ambos siguen a la economía. El conjunto de herramientas no da una cifra para la demanda de transporte público; 0,5 puntos porcentuales es una estimación.",
+    "b8149619": "UK TAG (unidad A1.1, mayo de 2025, sección 2.3) evalúa la mayoría de los proyectos en un periodo que termina 60 años después de la apertura.",
+    "ef4d373d": "La guía de ACB de la UE (2014, sección 2.8.1) recomienda una tasa social de descuento del 5 % para grandes proyectos en países de cohesión y del 3 % para los demás Estados miembros.",
+    "707ae44a": "La guía de análisis coste-beneficio del US DOT (actualización de mayo de 2025) pide una tasa de descuento real del 7 %. La guía no se pudo abrir; la tasa procede de una presentación del US DOT sobre la actualización.",
+    "a0fab809": "Las directrices del Banco Asiático de Desarrollo para el análisis económico de proyectos (2017) fijan una tasa mínima de rentabilidad económica del 9 %, o del 6 % para proyectos sociales, contra la pobreza y ambientales.",
+    "98c779a8": "Las primeras estimaciones de coste de los proyectos de transporte han sido de media demasiado bajas, menos cuanto más madura el diseño. La fase determina el recargo por sesgo de optimismo. El anteproyecto es el valor por defecto, elegido por el responsable del producto (30-11-2026).",
+    "60cf729b": "UK TAG unidad A1.2 (mayo de 2025, tabla 7) recomienda 56 % en la fase 1 y 33 % en la fase 2 para proyectos ferroviarios como metro, metro ligero y alta velocidad. Los teleféricos y los ferris no tienen clase propia y usan el valor ferroviario. El recargo cuenta solo en los resultados económicos; la contingencia de las tablas de costes cubre los riesgos conocidos de la estimación.",
+    "d6ea9e9b": "UK TAG unidad A1.2 (mayo de 2025, tabla 7) recomienda 46 % en la fase 1 y 23 % en la fase 2 para proyectos de carreteras, que aquí representan carriles bus, plataformas reservadas, paradas y cocheras.",
+    "ed5f1361": "0 por defecto, porque en esta fase la evaluación cuantificada de riesgos del planificador sustituye al recargo. UK TAG unidad A1.2 (tabla 7) sigue recomendando 30 % para proyectos ferroviarios y 20 % para proyectos de carreteras en la fase 3, el valor alto.",
+    "d5c22be8": "Una reserva para los riesgos conocidos de la propia estimación (cantidades, terreno, precios); 25 % es una reserva de planificación habitual. La evaluación añade su propio recargo por sesgo de optimismo según la fase de diseño, por el sesgo de las primeras estimaciones (Flyvbjerg et al. hallaron proyectos ferroviarios un 45 % por encima de sus estimaciones de media)."
   }
 }

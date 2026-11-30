@@ -319,7 +319,11 @@
     "e3203b2f": "rundunar ababen hawa",
     "8d7f32b8": "kayan yankin hidima (service-zone-kit)",
     "29cc5095": "makamashi",
-    "5ec8a1c7": "hayaƙi"
+    "5ec8a1c7": "hayaƙi",
+    "db45158c": "tantancewa: rukunin darajar kuɗi",
+    "1c48d9ca": "tantancewa: gwaje-gwajen daidaitattu",
+    "3ed585fb": "tantancewa: ƙarin son zuciya na kyakkyawan fata",
+    "2965ec65": "tantancewa: BCR"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -812,7 +816,6 @@
     "b48b6016": "Bincike-bincike na Wardman (meta-analysis): tafiya da ƙafa zuwa da daga sufurin jama'a ana ƙimanta shi a kimanin ninki 1.5 zuwa 2.5 na lokaci a cikin abin hawa.",
     "b5548e0c": "Ana neman haskakawa ta mataki na farko a gaban gine-gine a cikin wannan nisa daga kowane mai karɓar taswira. 50 m yana rufe ɗayan gefen yawancin titunan birni da dandali; gaban gini mafi nisa yana ƙara kaɗan kusa da sautin kai tsaye, kuma bincike mafi faɗi yana rage saurin taswira.",
     "b5836e2a": "Tsarin ayyukan ababen hawa (blocks): abin hawan da zai tsaya fiye da wannan tsakanin tafiye-tafiye (misali tsakanin cunkoso biyu) yana komawa gareji kuma wani abin hawa yana fitowa daga baya, don kada ya toshe wurin tsayawa ko dandamali a tashar ƙarshe. Mai tsara jadawalin layin dogo ya yi amfani da 20 min; masu gudanarwa suna zaɓa bisa nisan gareji da sarari a tashar ƙarshe.",
-    "b5bce94d": "Ana amfani da shi inda Bankin Duniya (World Bank) ya sanya ƙasar aikin a matsayin mai babban kuɗin shiga. UK Green Book yana amfani da 3.5 %; takardar Bankin Duniya ta 2016 tana danganta ƙimar da ƙaruwa ga kowane mutum, wadda ta fi jinkiri a ƙasashe masu babban kuɗin shiga. Zaɓinka ne — ana riƙe shi tsayayye a gudanarwar Monte Carlo.",
     "b6465b58": "Bankin Duniya (World Bank): ramukan HSR na China kimanin US$ 10–15 miliyan a kowace km; dogayen ramukan karkara sun fi arha a kowace km fiye da ramukan metro na birni.",
     "b6b64ac8": "Faffaɗan ƙima ta madadin; hanyoyin sufuri da ke ƙasa suna da nasu shigarwa.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → kimanin 1040 m; v = 200 km/h → kimanin 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Hanyar bas da aka ware.",
     "e123e989": "Ayyukan layin dogon birni da tram galibi suna ɗaukar shekaru uku zuwa shida na aiki; ayyukan bas shekara ɗaya zuwa biyu. Ana yaɗa kuɗaɗen gini daidai a cikin waɗannan shekaru. Zaɓinka ne — gudanarwar Monte Carlo tana riƙe shi tsayayye.",
     "e18af5a6": "Takunkumin gudu na gaggawa na gaba ɗaya a yanayi mai zafi galibi 30–100 km/h ne; layukan da suka fi iyakar jinkiri ba a shafe su ba.",
-    "e38ea081": "Flyvbjerg da sauransu sun gano ayyukan layin dogo suna wuce ƙiyasinsu da kimanin 45 % a matsakaici; 25 % ajiyar tsari ce da aka saba.",
     "e3a635aa": "Iyakar jin daɗi ta 0.65 m/s² ga fasinjoji a tsaye tana ba da kimanin 100 mm.",
     "e3ec3e03": "Tafiye-tafiyen shiga masu tsawo, keke da ajiye mota a tasha (park-and-ride).",
     "e42d5059": "Rukunan layukan jirgin ƙasa mai sauri na TSI INF ana gina su don aƙalla 250 km/h; 300–320 km/h shine gudun ƙira da aka saba.",
@@ -971,7 +973,6 @@
     "f0c47218": "Directive 96/53/EC Annex I 1.5: abin hawan titi dole ya juya a cikin da'ira mai rabin diamita na waje 12.5 m (na ciki 5.3 m). Ana amfani da shi a matsayin rabin diamitar mamaye na waje a gudun tafiya da ƙafa, ba a matsayin rabin diamitar tafiya ba.",
     "f0d1086a": "Titunan unguwa, marasa rukuni, na zama da na hidima: iya ɗaukarsu ba safai ba ce ke iyakance tafiya.",
     "f0da04ec": "Mafi girman gudun metro na yau da kullum.",
-    "f1f1fd45": "Jagororin kuɗi da fa'ida galibi suna amfani da kimanin shekaru 30 ga layukan dogo da shekaru 25–30 ga sufurin birni (misali Jagorar CBA ta Hukumar Turai (European Commission), 2014, da aka ƙirga har da gini); MobSimLab yana ƙirga shekaru 30 bayan buɗewa. Zaɓinka ne — ana riƙe shi tsayayye a gudanarwar Monte Carlo.",
     "f206d93c": "Transit Costs Project yana bayyana kuɗaɗe a dalar PPP ta 2023. Teburan suna sikelin su zuwa shekarar baya-bayan nan da ma'aunin GDP deflator na US na Bankin Duniya (NY.GDP.DEFL.ZS) kuma zuwa ƙasar da ma'aunin canzawar PPP ɗinta (PA.NUS.PPP) ko, ga ababen hawa, farashin musayar kuɗinta (PA.NUS.FCRF).",
     "f23a793a": "Ƙimar farko da ba a daidaita ba: abin da lokaci da kuɗi ba sa kamawa (jin daɗi, amintuwa, ɗabi'a). Daidaitawa zuwa kason hanyoyin sufuri da aka lura yana maye gurbinta.",
     "f381714c": "Tazarar catenary na babban layi galibi 60–65 m ce a layi madaidaici kuma gajera a lanƙwasa; EN 50119 yana saita ƙa'idodin ƙira, ba tazara tsayayyiya ba.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Matsakaicin EU kimanin 0.20 a 2023 (20 % ƙasa da 2022); daga kimanin 0.02 (grid na ruwa da nukiliya) zuwa 0.8 (grid na kwal). Saita ƙasar aikin ko kwangilar wutar lantarki mai tsafta.",
     "3f8dc3b8": "2.66 ga dizal na ma'adinai; kimanin 2.51 ga matsakaicin cakuɗen man halittu a famfo.",
     "4ff1f4f5": "Haƙowa, tacewa da isar da dizal, don ya yi daidai da wutar lantarki da ake ƙidaya a wurin samarwa.",
-    "c3d87ad4": "Ƙimar zafi ta asali (net calorific value) ta kimanin 36 MJ a kowace lita."
+    "c3d87ad4": "Ƙimar zafi ta asali (net calorific value) ta kimanin 36 MJ a kowace lita.",
+    "49febf94": "Jagorar CBA ta Tarayyar Turai (2014, jadawali 2.1) ta ba da shekaru 30 ga layin dogo da 25–30 ga sufurin birane, an ƙidaya tare da lokacin gini; MobSimLab yana ƙidaya shekaru 30 bayan buɗewa. UK TAG (sashe A1.1, Mayu 2025) yana kimanta yawancin ayyuka har zuwa shekaru 60 bayan buɗewa, wanda shi ne babban ƙima. Zaɓinka — ana riƙe shi ba ya canzawa a lissafin Monte Carlo.",
+    "0eb51067": "Ana amfani da shi inda Bankin Duniya ya sanya ƙasar aikin a cikin masu babban kuɗin shiga. Green Book na Birtaniya yana amfani da 3.0 % ga shekara ta 1 zuwa ta 30 tun bayan bitar ƙimar rangwame ta 2026 (a da 3.5 %); jagorar Tarayyar Turai tana amfani da 3 % a wajen ƙasashen haɗin kai. Zaɓinka — ana riƙe shi ba ya canzawa a lissafin Monte Carlo.",
+    "d029c72a": "Green Book na Birtaniya yana rage ƙimarsa daga 3.00 % zuwa 2.50 % ga shekara ta 31 zuwa ta 75 (bitar 2026). Wannan ragi ya shafi ƙimar ƙasashe masu babban kuɗin shiga kawai, daga shekara ta 31 bayan fara aiki. Sanya 0 don ƙima ɗaya a duk tsawon lokaci.",
+    "4789f698": "Green Book na Birtaniya yana rage ƙimarsa daga 2.50 % zuwa 2.25 % ga shekara ta 76 zuwa ta 125 (bitar 2026). Wannan ragi ya shafi ƙimar ƙasashe masu babban kuɗin shiga kawai.",
+    "e8883c4a": "Da 0, ana raba fa'idodi da dukkan kuɗaɗen tattalin arziki, kamar yadda yake a jagorar Tarayyar Turai da ta US DOT. Da 1, ana raba su da kuɗin da gwamnati ke kashewa bayan cire kuɗin shiga, kamar yadda yake a UK TAG (sashe A1.1, ɓangare 2.8), don haka ana cire kuɗin tikiti daga kuɗaɗe da kuma daga fa'idodi. ENPV ɗaya ne ta kowace hanya.",
+    "70fca4b1": "Fa'ida mai faɗi ita ce haɓakar GDP daga tarin ayyuka wuri ɗaya, fa'idar da ta fi rashin tabbas. Da 0, ana auna layuka da ENPV da ya haɗa da ita, da 1 kuma da ENPV ba tare da ita ba.",
+    "56553e73": "Rukunan darajar kuɗi na Ma'aikatar Sufuri ta Birtaniya (Value for Money Framework, Mayu 2025, jadawali 5.1) su ne: maras kyau sosai ƙasa da 0, maras kyau ƙasa da 1.0, ƙarami daga 1.0, matsakaici daga 1.5, babba daga 2.0, babba sosai daga 4.0.",
+    "c0afb448": "Kayan aikin rashin tabbas na UK TAG (Mayu 2026, ƙari B) yana gina yanayin tattalin arziki mai ƙarfi da mai rauni daga haɓakar GDP na kowane mutum da ta fi ko ta gaza da maki 0.5 na kashi a shekara, kuma darajar lokaci tana bin sa.",
+    "3fb5928b": "Haɓakar fasinjoji tana canzawa tare da haɓakar darajar lokaci, saboda duka biyun suna bin tattalin arziki. Kayan aikin bai ba da adadi ga buƙatar sufurin jama'a ba; maki 0.5 na kashi kiyasi ne.",
+    "b8149619": "UK TAG (sashe A1.1, Mayu 2025, ɓangare 2.3) yana kimanta yawancin ayyuka a tsawon lokacin da ke ƙarewa shekaru 60 bayan buɗewa.",
+    "ef4d373d": "Jagorar CBA ta Tarayyar Turai (2014, ɓangare 2.8.1) ta ba da shawarar ƙimar rangwame ta zamantakewa ta 5 % ga manyan ayyuka a ƙasashen haɗin kai da 3 % ga sauran ƙasashe mambobi.",
+    "707ae44a": "Jagorar Nazarin Fa'ida da Kuɗi ta US DOT (sabuntawar Mayu 2025) tana neman ƙimar rangwame ta haƙiƙa ta 7 %. Ba a iya buɗe jagorar ba; ƙimar ta fito ne daga gabatarwar US DOT game da sabuntawar.",
+    "a0fab809": "Jagororin Nazarin Tattalin Arzikin Ayyuka na Bankin Raya Asiya (2017) sun kafa mafi ƙarancin ƙimar ribar tattalin arziki ta 9 %, ko 6 % ga ayyukan ɓangaren zamantakewa, na yaƙi da talauci da na muhalli.",
+    "98c779a8": "Kiyasin farko na kuɗin ayyukan sufuri ya kasance ƙasa da yadda ya kamata a matsakaici, kuma bambancin yana raguwa yayin da zane ke girma. Wannan mataki yana zaɓar ƙarin son zuciya na kyakkyawan fata. Zanen farko shi ne tsoho, wanda mai samfurin ya zaɓa (2026-11-30).",
+    "60cf729b": "UK TAG sashe A1.2 (Mayu 2025, jadawali 7) yana ba da shawarar 56 % a mataki na 1 da 33 % a mataki na 2 ga ayyukan layin dogo kamar metro, jirgin ƙasa mai sauƙi da jirgin ƙasa mai sauri. Hanyoyin igiya da jiragen ruwa na ƙetare ba su da rukuninsu kuma suna amfani da ƙimar layin dogo. Ƙarin yana ƙidaya ne a sakamakon tattalin arziki kawai; ajiyar jadawalan kuɗi tana rufe haɗarurrukan kiyasin da aka sani.",
+    "d6ea9e9b": "UK TAG sashe A1.2 (Mayu 2025, jadawali 7) yana ba da shawarar 46 % a mataki na 1 da 23 % a mataki na 2 ga ayyukan hanya, waɗanda a nan suke wakiltar layukan bas, hanyoyin bas, tashoshi da depo.",
+    "ed5f1361": "Tsoho 0 ne, saboda a wannan mataki kimanta haɗari ta ƙididdiga ta mai tsarawa kansa tana maye gurbin ƙarin. UK TAG sashe A1.2 (jadawali 7) har yanzu yana ba da shawarar 30 % ga ayyukan layin dogo da 20 % ga ayyukan hanya a mataki na 3, wanda shi ne babban ƙima.",
+    "d5c22be8": "Ajiya don haɗarurrukan da aka sani na kiyasin kansa (yawa, ƙasa, farashi); 25 % ajiyar tsarawa ce ta yau da kullum. Kimantawa tana ƙara nata ƙarin son zuciya na kyakkyawan fata bisa matakin zane saboda karkatar kiyasin farko (Flyvbjerg da abokan aikinsa sun gano ayyukan layin dogo sun wuce kiyasinsu da kusan 45 % a matsakaici)."
   }
 }

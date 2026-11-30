@@ -319,7 +319,11 @@
     "e3203b2f": "filo",
     "8d7f32b8": "hizmet bölgesi kiti",
     "29cc5095": "enerji",
-    "5ec8a1c7": "emisyonlar"
+    "5ec8a1c7": "emisyonlar",
+    "db45158c": "değerlendirme: paranın karşılığı kategorisi",
+    "1c48d9ca": "değerlendirme: standart testler",
+    "3ed585fb": "değerlendirme: iyimserlik yanlılığı payı",
+    "2965ec65": "değerlendirme: FMO"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -812,7 +816,6 @@
     "b48b6016": "Wardman'ın meta-analizi: toplu taşımaya gidiş ve dönüş yürüyüşü, araç içi sürenin yaklaşık 1.5 ila 2.5 katı değerlendirilir.",
     "b5548e0c": "Birinci dereceden yansımalar, her harita alıcısının bu mesafesi içindeki cephelerde aranır. 50 m çoğu kentsel sokak ve meydanın karşı tarafını kapsar; daha uzak bir cephe doğrudan sesin yanında az şey ekler ve daha geniş bir arama haritayı yavaşlatır.",
     "b5836e2a": "Araç blokları: seferler arasında bundan uzun bekleyecek bir araç (örneğin zirveler arasında) garaja döner ve daha sonra bir araç yeniden çıkar, böylece bir son durak yerini veya peronu işgal etmez. Demiryolu tarife planlayıcısı 20 dk kullanıyordu; işletmeciler garaj mesafesine ve son durak alanına göre seçer.",
-    "b5bce94d": "Dünya Bankası'nın proje ülkesini yüksek gelirli olarak sınıflandırdığı yerde kullanılır. Birleşik Krallık Green Book %3.5 kullanır; Dünya Bankası'nın 2016 notu oranı kişi başına büyümeye bağlar, bu da yüksek gelirli ülkelerde daha yavaştır. Sizin seçiminiz — Monte Carlo koşusunda sabit tutulur.",
     "b6465b58": "Dünya Bankası: Çin YHT tünelleri km başına yaklaşık US$ 10–15 milyon; uzun kırsal tüneller km başına kentsel metro tünellerinden daha ucuzdur.",
     "b6b64ac8": "Geniş yedek değer; aşağıdaki türlerin kendi girdileri vardır.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → yaklaşık 1040 m; v = 200 km/h → yaklaşık 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Ayrılmış otobüs yolu.",
     "e123e989": "Kentsel raylı sistem ve tramvay projelerinin işleri genellikle üç ila altı yıl, otobüs projeleri bir ila iki yıl sürer. İnşaat maliyetleri bu yıllara eşit olarak dağıtılır. Sizin seçiminiz — Monte Carlo koşusu bunu sabit tutar.",
     "e18af5a6": "Sıcak havada genel acil hız kısıtlamaları genellikle 30–100 km/h'tir; sınırdan yavaş hatlar etkilenmez.",
-    "e38ea081": "Flyvbjerg vd., demiryolu projelerinin tahminlerini ortalama yaklaşık %45 aştığını bulmuştur; %25 olağan bir planlama payıdır.",
     "e3a635aa": "Ayakta yolcular için 0.65 m/s² konfor sınırı yaklaşık 100 mm verir.",
     "e3ec3e03": "Daha uzun erişim yolculukları, bisiklet ve park et-devam et.",
     "e42d5059": "TSI INF yüksek hızlı hat kategorileri en az 250 km/h için yapılır; 300–320 km/h yaygın tasarım hızıdır.",
@@ -971,7 +973,6 @@
     "f0c47218": "96/53/EC sayılı Direktif Ek I 1.5: bir karayolu aracı 12.5 m dış yarıçaplı (5.3 m iç) bir daire içinde dönebilmelidir. Seyir yarıçapı olarak değil, yürüme hızında dış süpürme yarıçapı olarak kullanılır.",
     "f0d1086a": "Konut, sınıflandırılmamış, yaşam ve servis sokakları: bir yolculuğu sınırlayan nadiren bunların kapasitesidir.",
     "f0da04ec": "Tipik metro azami hızı.",
-    "f1f1fd45": "Maliyet-fayda kılavuzları genellikle demiryolları için yaklaşık 30 yıl, kentsel ulaşım için 25–30 yıl kullanır (örneğin Avrupa Komisyonu'nun CBA Kılavuzu, 2014, inşaat dahil sayar); MobSimLab açılıştan sonraki 30 yılı sayar. Sizin seçiminiz — Monte Carlo koşusunda sabit tutulur.",
     "f206d93c": "Transit Costs Project maliyetleri 2023 SAGP doları olarak verir. Tablolar bunları Dünya Bankası ABD GSYH deflatörüyle (NY.GDP.DEFL.ZS) en son yıla, ülkenin SAGP dönüşüm katsayısıyla (PA.NUS.PPP) veya araçlar için döviz kuruyla (PA.NUS.FCRF) ülkeye ölçekler.",
     "f23a793a": "Kalibre edilmemiş başlangıç değeri: süre ve maliyetin yakalamadığı şeyler (konfor, güvenilirlik, alışkanlık). Gözlenen tür paylarına kalibrasyon bunun yerini alır.",
     "f381714c": "Ana hat katener açıklıkları düz hatta genellikle 60–65 m, kurplarda daha kısadır; EN 50119 sabit bir açıklık değil, tasarım kurallarını belirler.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "AB ortalaması 2023'te yaklaşık 0.20 (2022'ye göre %20 daha düşük); yaklaşık 0.02'den (hidro ve nükleer şebekeler) 0.8'e (kömür şebekeleri) kadar. Projenin kendi ülkesini veya yeşil enerji sözleşmesini ayarlayın.",
     "3f8dc3b8": "Mineral dizel için 2.66; pompadaki ortalama biyoyakıt karışımı için yaklaşık 2.51.",
     "4ff1f4f5": "Dizelin çıkarılması, rafine edilmesi ve dağıtımı; böylece üretimde sayılan elektrikle karşılaştırılabilir.",
-    "c3d87ad4": "Litre başına yaklaşık 36 MJ alt ısıl değer."
+    "c3d87ad4": "Litre başına yaklaşık 36 MJ alt ısıl değer.",
+    "49febf94": "AB fayda-maliyet analizi kılavuzu (2014, tablo 2.1) demiryolları için 30 yıl, kentsel ulaşım için 25–30 yıl verir, inşaat dahil; MobSimLab açılıştan sonraki 30 yılı sayar. UK TAG (birim A1.1, Mayıs 2025) çoğu projeyi açılıştan 60 yıl sonrasına kadar değerlendirir; bu yüksek değerdir. Sizin seçiminiz — Monte Carlo çalıştırmasında sabit tutulur.",
+    "0eb51067": "Dünya Bankası projenin ülkesini yüksek gelirli olarak sınıflandırdığında kullanılır. Birleşik Krallık Green Book'u, 2026 iskonto oranı incelemesinden beri 1–30. yıllar için %3,0 kullanır (önce %3,5); AB kılavuzu uyum ülkeleri dışında %3 kullanır. Sizin seçiminiz — Monte Carlo çalıştırmasında sabit tutulur.",
+    "d029c72a": "Birleşik Krallık Green Book'u oranını 31–75. yıllar için %3,00'ten %2,50'ye indirir (2026 incelemesi). Basamak yalnızca yüksek gelirli ülkelerin oranına, işlerin başlamasından sonraki 31. yıldan itibaren uygulanır. Tek oran için 0 girin.",
+    "4789f698": "Birleşik Krallık Green Book'u oranını 76–125. yıllar için %2,50'den %2,25'e indirir (2026 incelemesi). Basamak yalnızca yüksek gelirli ülkelerin oranına uygulanır.",
+    "e8883c4a": "0 ile faydalar tüm ekonomik maliyetlere bölünür; AB kılavuzu ve US DOT kılavuzu böyle yapar. 1 ile devlete net maliyete bölünür; UK TAG (birim A1.1, bölüm 2.8) böyle yapar ve bilet geliri hem maliyetlerden hem faydalardan düşülür. ENBD her iki durumda aynıdır.",
+    "70fca4b1": "Geniş fayda, yığılmadan gelen GSYH büyümesidir; en belirsiz faydadır. 0 ile hatlar bu faydayı içeren ENBD'ye göre, 1 ile onu içermeyen ENBD'ye göre puanlanır.",
+    "56553e73": "Birleşik Krallık Ulaştırma Bakanlığı'nın paranın karşılığı kategorileri (Value for Money Framework, Mayıs 2025, tablo 5.1) şöyledir: 0'ın altı çok zayıf, 1,0'ın altı zayıf, 1,0'dan itibaren düşük, 1,5'ten itibaren orta, 2,0'dan itibaren yüksek ve 4,0'dan itibaren çok yüksek.",
+    "c0afb448": "UK TAG belirsizlik araç seti (Mayıs 2026, ek B) yüksek ve düşük ekonomi senaryolarını kişi başına GSYH büyümesine yılda 0,5 yüzde puanı ekleyerek veya çıkararak kurar; zaman değerleri de bunu izler.",
+    "3fb5928b": "Yolcu büyümesi zaman değerinin büyümesiyle birlikte değişir, çünkü ikisi de ekonomiyi izler. Araç seti toplu taşıma talebi için bir değer vermez; 0,5 yüzde puanı bir tahmindir.",
+    "b8149619": "UK TAG (birim A1.1, Mayıs 2025, bölüm 2.3) çoğu projeyi açılıştan 60 yıl sonra biten bir dönem üzerinden değerlendirir.",
+    "ef4d373d": "AB fayda-maliyet analizi kılavuzu (2014, bölüm 2.8.1) uyum ülkelerindeki büyük projeler için %5, diğer üye devletler için %3 sosyal iskonto oranı önerir.",
+    "707ae44a": "US DOT fayda-maliyet analizi kılavuzu (Mayıs 2025 güncellemesi) %7 reel iskonto oranı ister. Kılavuzun kendisi açılamadı; oran, güncellemeyi anlatan bir US DOT sunumundan alınmıştır.",
+    "a0fab809": "Asya Kalkınma Bankası'nın projelerin ekonomik analizi yönergeleri (2017) asgari ekonomik getiri oranını %9, sosyal sektör, yoksullukla mücadele ve çevre projeleri için %6 olarak belirler.",
+    "98c779a8": "Ulaşım projelerinin erken maliyet tahminleri ortalamada fazla düşük kalmıştır; tasarım olgunlaştıkça bu azalır. Aşama, iyimserlik yanlılığı payını belirler. Ön tasarım varsayılandır; ürün sahibi tarafından seçilmiştir (30.11.2026).",
+    "60cf729b": "UK TAG birim A1.2 (Mayıs 2025, tablo 7) metro, hafif raylı sistem ve yüksek hızlı demiryolu gibi raylı projeler için 1. aşamada %56, 2. aşamada %33 önerir. Teleferik ve feribotların kendi sınıfı yoktur ve raylı sistem değerini kullanır. Pay yalnızca ekonomik sonuçlarda sayılır; maliyet tablolarındaki beklenmeyen giderler payı tahminin bilinen risklerini karşılar.",
+    "d6ea9e9b": "UK TAG birim A1.2 (Mayıs 2025, tablo 7) karayolu projeleri için 1. aşamada %46, 2. aşamada %23 önerir; bunlar burada otobüs şeritleri, otobüs yolları, duraklar ve garajlar için kullanılır.",
+    "ed5f1361": "Varsayılan 0'dır, çünkü bu aşamada planlamacının kendi sayısal risk değerlendirmesi payın yerini alır. UK TAG birim A1.2 (tablo 7) 3. aşamada raylı projeler için hâlâ %30, karayolu projeleri için %20 önerir; bu yüksek değerdir.",
+    "d5c22be8": "Tahminin kendisinin bilinen riskleri (miktarlar, zemin, fiyatlar) için bir paydır; %25 olağan bir planlama payıdır. Değerlendirme, erken tahminlerin yanlılığı için tasarım aşamasına göre kendi iyimserlik yanlılığı payını ekler (Flyvbjerg ve diğerleri raylı projelerin tahminlerini ortalama yaklaşık %45 aştığını bulmuştur)."
   }
 }
