@@ -2,7 +2,8 @@ import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } fr
 import type { SchematicThumb } from "../features/schematic/thumb";
 import { type Translate, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
-import { EyeIcon, MoreIcon, PlusIcon, SearchIcon } from "../shell/icons";
+import { EyeIcon, MoreIcon, PlusIcon } from "../shell/icons";
+import { HomeHeader } from "./HomeHeader";
 import { anchorOf, Popover } from "../shell/Popover";
 import { initials } from "../shell/UserMenu";
 import { can, type Project, type ProjectsApi, type Shelf, shelfOf } from "./api";
@@ -377,18 +378,7 @@ export function ProjectsHome({
   return (
     <div className="relative h-full overflow-y-auto bg-slate-50">
       <main className="mx-auto max-w-[1280px] pb-28 md:px-10 md:py-6">
-        <div className="flex flex-wrap items-center gap-3 px-4 pt-4 md:px-0 md:pt-0">
-          <h1 className="m-0 flex-1 text-[26px] font-semibold tracking-tight">{t("home.title")}</h1>
-          <label className="field order-last w-full md:order-none md:w-80">
-            <SearchIcon size={18} />
-            <input
-              type="search"
-              aria-label={t("home.search")}
-              placeholder={t("home.search")}
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
-          </label>
+        <HomeHeader q={q} setQ={setQ}>
           {canCreate && (
             <>
               <input
@@ -424,7 +414,7 @@ export function ProjectsHome({
               {t("home.new")}
             </button>
           )}
-        </div>
+        </HomeHeader>
         <div
           role="tablist"
           aria-label={t("home.filter")}

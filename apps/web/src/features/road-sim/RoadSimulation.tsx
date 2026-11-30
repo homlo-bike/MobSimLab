@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
-import { isOpen, type RunStatus } from "../capacity/server";
+import { isOpen } from "../capacity/server";
 import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import { clock, parseClock } from "../journey-planner/format";
@@ -23,6 +23,7 @@ import type { LonLat } from "../street-lines/types";
 import type { RoadEvent, RoadLineResult, RoadResult, RoadStep } from "./types";
 import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
+import { RUN_STATUS_TONE as STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
 
 const H = 3600;
 const PERIODS = [
@@ -35,14 +36,6 @@ const NO_LINES: readonly SavedStreetLine[] = [];
 const NO_DEPOTS: readonly SavedDepot[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
-
-const STATUS_TONE: Record<RunStatus, string> = {
-  queued: "bg-slate-100 text-slate-700 border-slate-300",
-  running: "bg-blue-50 text-blue-800 border-blue-200",
-  done: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  failed: "bg-red-50 text-red-800 border-red-200",
-  cancelled: "bg-amber-50 text-amber-900 border-amber-200",
-};
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 const mins = (s: number) => (s < 90 ? withUnit(Math.round(s), "s") : withUnit((s / 60).toFixed(1), "min"));
@@ -393,44 +386,28 @@ export function RoadSimulation({
           {saved.length === 0 ? (
             <p className="text-xs text-slate-600">{t("road.none")}</p>
           ) : (
-            <ul className="space-y-1.5">
-              {saved.map((r) => (
-                <li key={r.id}>
-                  <button
-                    type="button"
-                    aria-current={viewing?.id === r.id ? "true" : undefined}
-                    className={`w-full rounded-[10px] border px-3 py-2 text-left text-sm hover:bg-slate-50 ${
-                      viewing?.id === r.id ? "border-blue-400 bg-blue-50" : "border-slate-200 bg-white"
-                    }`}
-                    onClick={() =>
-                      void act(
-                        () => api.get(r.id),
-                        (x) => {
-                          setConfirmDelete(false);
-                          if (x) setViewing(x);
-                        },
-                      )
-                    }
-                  >
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="font-medium">
-                        {clock(r.params.from_s)}–{clock(r.params.to_s)} ·{" "}
-                        {r.network.lines.map((l) => l.name).join(", ")}
-                      </span>
-                      <span className={`tag border ${STATUS_TONE[r.status]}`}>
-                        {t(`road.status.${r.status}`)}
-                      </span>
-                    </span>
-                    <span className="block text-xs text-slate-500">
-                      {t("capacity.savedBy", {
-                        who: r.createdBy?.displayName ?? t("capacity.someone"),
-                        when: when(r.createdAt),
-                      })}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <SavedRunItems
+              runs={saved}
+              viewingId={viewing?.id}
+              tone={STATUS_TONE}
+              when={when}
+              title={(r) => (
+                <>
+                  {clock(r.params.from_s)}–{clock(r.params.to_s)} ·{" "}
+                  {r.network.lines.map((l) => l.name).join(", ")}
+                </>
+              )}
+              statusText={(r) => t(`road.status.${r.status}`)}
+              open={(r) =>
+                void act(
+                  () => api.get(r.id),
+                  (x) => {
+                    setConfirmDelete(false);
+                    if (x) setViewing(x);
+                  },
+                )
+              }
+            />
           )}
         </section>
       )}
