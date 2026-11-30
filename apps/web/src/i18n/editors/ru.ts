@@ -53,6 +53,13 @@ export const editorsRu = {
   "rail.import.unreadable": "Файл не удалось прочитать как GeoJSON, KML или KMZ.",
   "rail.import.noLines": "В файле нет линий.",
   "rail.import.tooLarge": "Файл слишком велик: не более 50 МБ, 2000 линий и 20 000 вершин.",
+  "rail.accept.title": "Замечания, которые можно принять",
+  "rail.accept.button": "Принять с обоснованием",
+  "rail.accept.reason": "Обоснование",
+  "rail.accept.accepted": "Принято: {reason}",
+  "rail.accept.withdraw": "Отозвать",
+  "rail.accept.hint":
+    "Принятое замечание остаётся в списке как информация и больше не мешает публикации. Поезда проходят принятую кривую со скоростью, которую допускает её радиус.",
   "rail.tracks": "Пути",
   "rail.single": "Однопутный",
   "rail.double": "Двухпутный",

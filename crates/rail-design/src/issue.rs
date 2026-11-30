@@ -32,6 +32,12 @@ pub struct Issue {
     pub at: Option<P2>,
     /// The element it is about.
     pub ref_id: Option<u32>,
+    /// The kind of finding when the planner may accept it with a reason.
+    #[serde(skip)]
+    pub accept: Option<crate::model::AcceptKind>,
+    /// The planner's reason when they accepted it; it then counts as information.
+    #[serde(skip)]
+    pub accepted: Option<String>,
 }
 
 impl Issue {
@@ -43,6 +49,8 @@ impl Issue {
             msg,
             at,
             ref_id: Some(ref_id),
+            accept: None,
+            accepted: None,
         }
     }
     /// Purpose: a warning at a place on an element.
@@ -53,6 +61,8 @@ impl Issue {
             msg,
             at,
             ref_id: Some(ref_id),
+            accept: None,
+            accepted: None,
         }
     }
     /// Purpose: information at a place on an element.
@@ -63,6 +73,8 @@ impl Issue {
             msg,
             at,
             ref_id,
+            accept: None,
+            accepted: None,
         }
     }
 }

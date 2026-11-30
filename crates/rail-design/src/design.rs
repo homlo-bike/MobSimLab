@@ -635,6 +635,7 @@ pub fn build_with_choice(
 
 /// Purpose: sort the findings, errors first, and say so when nothing needs attention.
 fn finish_issues(dz: &mut Design) {
+    apply_accepted(dz);
     let iss = &mut dz.issues;
     iss.sort_by_key(|i| i.severity);
     if !iss
@@ -650,8 +651,48 @@ fn finish_issues(dz: &mut Design) {
                 text: msg!("rail.design.all_ok").english(),
                 at: None,
                 ref_id: None,
+                accept: None,
+                accepted: None,
             },
         );
+    }
+}
+
+/// How far from where it was accepted a curve finding is still the same one, m (the curve's point
+/// was not moved).
+const ACCEPTED_CURVE_M: f64 = 5.0;
+/// The same for a steep stretch, whose steepest spot shifts a little with the terrain loaded, m.
+const ACCEPTED_GRADIENT_M: f64 = 100.0;
+
+/// Purpose: mark the findings a planner may accept (tight curves and steep stretches), and turn
+/// those they accepted into information carrying their reason.
+/// Side effects: changes `dz.issues`.
+fn apply_accepted(dz: &mut Design) {
+    use crate::model::AcceptKind;
+    let accepted = dz.network.accepted.clone();
+    for i in &mut dz.issues {
+        let kind = match i.msg.key.as_str() {
+            "rail.alignment.radius_below_minimum"
+            | "rail.alignment.radius_below_minimum_squeezed"
+            | "rail.alignment.radius_below_recommended" => AcceptKind::Curve,
+            "rail.terrain.track_climbs" | "rail.terrain.track_falls" => AcceptKind::Gradient,
+            _ => continue,
+        };
+        let (Some(at), Some(id)) = (i.at, i.ref_id) else {
+            continue;
+        };
+        i.accept = Some(kind);
+        let within = match kind {
+            AcceptKind::Curve => ACCEPTED_CURVE_M,
+            AcceptKind::Gradient => ACCEPTED_GRADIENT_M,
+        };
+        if let Some(a) = accepted
+            .iter()
+            .find(|a| a.kind == kind && a.track == id && at.dist(P2::new(a.x, a.y)) <= within)
+        {
+            i.severity = Severity::Info;
+            i.accepted = Some(a.reason.clone());
+        }
     }
 }
 
@@ -1294,6 +1335,70 @@ mod tests {
             mode,
             storage_role: None,
         }
+    }
+
+    #[test]
+    fn an_accepted_tight_curve_is_information_with_its_reason() {
+        use crate::model::{AcceptKind, Accepted, Pi};
+        let mut net = Network::new(RailMode::Metro, [7.0, 50.9]);
+        let mut t = straight(1, (0.0, 0.0), (0.0, 120.0), None);
+        t.points = vec![
+            Pi {
+                x: 100.0,
+                y: 0.0,
+                radius_m: None,
+                level: None,
+            },
+            Pi {
+                x: 120.0,
+                y: 100.0,
+                radius_m: None,
+                level: None,
+            },
+        ];
+        net.tracks.push(t);
+        let tight = |dz: &Design| -> Vec<Issue> {
+            dz.issues
+                .iter()
+                .filter(|i| i.msg.key.starts_with("rail.alignment.radius_below"))
+                .cloned()
+                .collect()
+        };
+        let before = tight(&build(&net, None));
+        assert!(before.iter().any(|i| i.severity == Severity::Error));
+        // Every tight curve can be accepted, and none is yet.
+        assert!(before
+            .iter()
+            .all(|i| i.accept == Some(AcceptKind::Curve) && i.accepted.is_none()));
+        let first = before
+            .iter()
+            .find(|i| i.severity == Severity::Error)
+            .unwrap();
+        let at = first.at.unwrap();
+        net.accepted.push(Accepted {
+            kind: AcceptKind::Curve,
+            track: 1,
+            x: at.x,
+            y: at.y,
+            reason: "Existing curve at the river bridge".into(),
+        });
+        let after = tight(&build(&net, None));
+        let kept = after.iter().find(|i| i.at == Some(at)).unwrap();
+        assert_eq!(kept.severity, Severity::Info);
+        assert_eq!(
+            kept.accepted.as_deref(),
+            Some("Existing curve at the river bridge")
+        );
+        // The other curve is judged as before, and an acceptance of another kind changes nothing.
+        assert_eq!(
+            after.iter().filter(|i| i.accepted.is_some()).count(),
+            1,
+            "{after:?}"
+        );
+        net.accepted[0].kind = AcceptKind::Gradient;
+        assert!(tight(&build(&net, None))
+            .iter()
+            .all(|i| i.accepted.is_none()));
     }
 
     #[test]

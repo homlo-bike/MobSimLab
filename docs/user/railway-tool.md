@@ -223,3 +223,11 @@ The panel lists errors and warnings as you draw. Click one to go to it. The map 
 - storage tracks shorter than one train
 - open track ends and lost connections
 - gradients steeper than the mode's maximum, street-level track off the ground, and street-level stations on a slope (with terrain heights)
+
+### Accept a finding with a reason
+
+Two kinds of finding can be accepted one by one, because on a line that already exists they cannot be designed away: a **curve below the minimum or recommended radius**, and a **stretch steeper than the maximum gradient** (the terrain heights are a 30 m surface model, so beside a cutting, an embankment or a bridge they are not the heights of the line). Select the track; under **Findings you can accept** press **Accept with a reason**, type why, and confirm.
+
+- An accepted finding stays in the list as information with your reason. It no longer counts as an error or warning and no longer blocks publishing.
+- An accepted curve is a speed restriction: trains take it at the speed its radius allows, and the run times use that speed.
+- **Withdraw** makes it count again. An acceptance belongs to its place on the track: move the curve's point and the finding counts again.

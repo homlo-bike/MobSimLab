@@ -4,6 +4,8 @@
  */
 import type { NamedPlace } from "../naming/names";
 import type {
+  AcceptAt,
+  AcceptKind,
   Anchor,
   Level,
   Network,
@@ -332,4 +334,28 @@ export function update<K extends "stations" | "tracks" | "switches">(
 ): Network {
   const list = doc[key] as Network[K][number][];
   return { ...doc, [key]: list.map((o) => (o.id === id ? f(o) : o)) };
+}
+
+/** How far apart two places of the same kind on a track are still one finding, m (as the engine's limits). */
+const SAME_FINDING_M: Record<AcceptKind, number> = { curve: 5, gradient: 100 };
+
+const sameFinding = (a: AcceptAt, b: AcceptAt) =>
+  a.kind === b.kind && a.track === b.track && Math.hypot(a.x - b.x, a.y - b.y) <= SAME_FINDING_M[a.kind];
+
+/**
+ * Purpose: accept a finding with the planner's reason, in place of an earlier acceptance of the same one.
+ * Acceptances of tracks that are gone are dropped on the way.
+ */
+export function acceptFinding(doc: Network, at: AcceptAt, reason: string): Network {
+  const tracks = new Set(doc.tracks.map((t) => t.id));
+  const kept = (doc.accepted ?? []).filter((a) => tracks.has(a.track) && !sameFinding(a, at));
+  return { ...doc, accepted: [...kept, { kind: at.kind, track: at.track, x: at.x, y: at.y, reason }] };
+}
+
+/** Purpose: take an acceptance back, so the finding counts as an error or warning again. */
+export function withdrawFinding(doc: Network, at: AcceptAt): Network {
+  const kept = (doc.accepted ?? []).filter((a) => !sameFinding(a, at));
+  const next: Network = { ...doc, accepted: kept };
+  if (!kept.length) delete next.accepted;
+  return next;
 }

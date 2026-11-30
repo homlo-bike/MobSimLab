@@ -49,6 +49,13 @@ export const editorsJa = {
   "rail.import.unreadable": "ファイルを GeoJSON、KML、KMZ として読み込めませんでした。",
   "rail.import.noLines": "ファイルにラインがありません。",
   "rail.import.tooLarge": "ファイルが大きすぎます。最大 50 MB、2,000 ライン、折れ点 20,000 点までです。",
+  "rail.accept.title": "受け入れ可能な指摘",
+  "rail.accept.button": "理由を付けて受け入れる",
+  "rail.accept.reason": "理由",
+  "rail.accept.accepted": "受け入れ済み: {reason}",
+  "rail.accept.withdraw": "取り消す",
+  "rail.accept.hint":
+    "受け入れた指摘は情報として一覧に残り、公開を妨げなくなります。列車は受け入れた曲線を、その半径で許される速度で通過します。",
   "rail.tracks": "線路数",
   "rail.single": "単線",
   "rail.double": "複線",

@@ -55,6 +55,13 @@ export const editorsAr = {
   "rail.import.unreadable": "تعذّرت قراءة الملف بصيغة GeoJSON أو KML أو KMZ.",
   "rail.import.noLines": "لا يحتوي الملف على خطوط.",
   "rail.import.tooLarge": "الملف كبير جدًا: 50 ميغابايت و2000 خط و20000 نقطة زاوية على الأكثر.",
+  "rail.accept.title": "ملاحظات يمكنك قبولها",
+  "rail.accept.button": "قبول مع ذكر السبب",
+  "rail.accept.reason": "السبب",
+  "rail.accept.accepted": "مقبولة: {reason}",
+  "rail.accept.withdraw": "سحب القبول",
+  "rail.accept.hint":
+    "تبقى الملاحظة المقبولة في القائمة كمعلومة ولا تمنع النشر بعد ذلك. تسير القطارات في المنحنى المقبول بالسرعة التي يسمح بها نصف قطره.",
   "rail.tracks": "السكك",
   "rail.single": "مفردة",
   "rail.double": "مزدوجة",

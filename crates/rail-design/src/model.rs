@@ -122,6 +122,36 @@ pub struct Network {
     /// Stabling yards.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub yards: Vec<Yard>,
+    /// Findings the planner accepted, each with a reason: they stay in the list but no longer
+    /// count as errors or warnings.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub accepted: Vec<Accepted>,
+}
+
+/// What kind of finding can be accepted.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AcceptKind {
+    /// A curve below the minimum or recommended radius: trains take it at the speed it allows.
+    Curve,
+    /// A stretch steeper than the maximum gradient, for example where the terrain heights beside
+    /// an existing line are not those of the line.
+    Gradient,
+}
+
+/// A finding the planner accepted, found again by its track and place.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Accepted {
+    /// Kind of finding.
+    pub kind: AcceptKind,
+    /// The track it is about.
+    pub track: u32,
+    /// Where the finding was, local metres east.
+    pub x: f64,
+    /// Where the finding was, local metres north.
+    pub y: f64,
+    /// Why the planner accepts it.
+    pub reason: String,
 }
 
 impl Network {
@@ -139,6 +169,7 @@ impl Network {
             signals_removed: vec![],
             slips: vec![],
             yards: vec![],
+            accepted: vec![],
         }
     }
     /// Purpose: the next free id.

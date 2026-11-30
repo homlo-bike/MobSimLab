@@ -53,6 +53,13 @@ export const editorsTa = {
   "rail.import.unreadable": "கோப்பை GeoJSON, KML அல்லது KMZ ஆகப் படிக்க முடியவில்லை.",
   "rail.import.noLines": "கோப்பில் கோடுகள் இல்லை.",
   "rail.import.tooLarge": "கோப்பு மிகப் பெரியது: அதிகபட்சம் 50 MB, 2000 கோடுகள், 20000 மூலைப் புள்ளிகள்.",
+  "rail.accept.title": "நீங்கள் ஏற்கக்கூடிய கண்டறிதல்கள்",
+  "rail.accept.button": "காரணத்துடன் ஏற்கவும்",
+  "rail.accept.reason": "காரணம்",
+  "rail.accept.accepted": "ஏற்கப்பட்டது: {reason}",
+  "rail.accept.withdraw": "திரும்பப் பெறு",
+  "rail.accept.hint":
+    "ஏற்கப்பட்ட கண்டறிதல் பட்டியலில் தகவலாக இருக்கும்; இனி வெளியீட்டைத் தடுக்காது. ஏற்கப்பட்ட வளைவை ரயில்கள் அதன் ஆரம் அனுமதிக்கும் வேகத்தில் கடக்கும்.",
   "rail.tracks": "தண்டவாளங்கள்",
   "rail.single": "ஒற்றை",
   "rail.double": "இரட்டை",
