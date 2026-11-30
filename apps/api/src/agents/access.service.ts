@@ -5,7 +5,7 @@ import { DESTINATION_CATEGORIES, DESTINATION_LIST_VERSION, type DestinationPoint
 import { solveMaxCover } from "./mclp";
 import { NetworkError, NetworkService } from "./network.service";
 import { type Mode, type ScenarioDoc } from "./scenario";
-import { journeyPlanner } from "./wasm";
+import { newJourneyPlanner } from "./wasm";
 
 /**
  * Accessibility analyses for agents (ADR-0035 §6): TfL PTAL, the 15-minute city (destinations by category within
@@ -105,7 +105,7 @@ export class AccessService {
     const area = this.analysis.studyArea(doc, 960);
     const w = await this.network.walkGraph(area);
     const raw = JSON.parse(
-      w.ptal(
+      await w.ptal(
         JSON.stringify({
           stops: doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat })),
           routes,
@@ -238,7 +238,7 @@ export class AccessService {
     const g = await this.network.walkGraph(area, o.mode === "cycle" ? "cycle" : "walk");
     const demandIn = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
     const raw = JSON.parse(
-      g.reach_counts(
+      await g.reach_counts(
         JSON.stringify({
           destinations: flat,
           categories: catIds.length,
@@ -253,7 +253,7 @@ export class AccessService {
     let origins = raw.origins.map((r) => ({ ...r, counts: r.counts as number[] }));
     let transitNote: string | null = null;
     if (o.mode === "walk_transit") {
-      const r = this.withTransit(
+      const r = await this.withTransit(
         doc,
         g,
         flat,
@@ -337,9 +337,9 @@ export class AccessService {
    * within the limit on foot from the origin, or within the time left on foot from a stop the journey planner
    * reaches (RAPTOR one-to-many). The count per category is the median over the departures.
    */
-  private withTransit(
+  private async withTransit(
     doc: ScenarioDoc,
-    g: { matrix(json: string): string },
+    g: { matrix(json: string): Promise<string> },
     dests: { category: number; lon: number; lat: number }[],
     walkOrigins: ReachRaw["origins"],
     minutes: number,
@@ -350,9 +350,9 @@ export class AccessService {
     const limit = minutes * 60;
     const origins = thin(walkOrigins, MAX_TRANSIT_ORIGINS);
     const k = Math.max(0, ...dests.map((d) => d.category)) + 1;
-    const pairs = (sources: { lon: number; lat: number }[]) => {
+    const pairs = async (sources: { lon: number; lat: number }[]) => {
       const m = JSON.parse(
-        g.matrix(
+        await g.matrix(
           JSON.stringify({
             sources: sources.map((s) => ({ lon: s.lon, lat: s.lat })),
             targets: dests.map((d) => ({ lon: d.lon, lat: d.lat })),
@@ -366,18 +366,19 @@ export class AccessService {
       m.from.forEach((s, i) => out[s]!.push([m.to[i]!, m.cost[i]!]));
       return out;
     };
-    const fromOrigin = pairs(origins);
-    const fromStop = pairs(doc.stops);
-    const mod = journeyPlanner();
-    const p = new mod.JourneyPlanner(JSON.stringify(this.analysis.timetable(doc)), "{}");
+    const fromOrigin = await pairs(origins);
+    const fromStop = await pairs(doc.stops);
+    const p = await newJourneyPlanner(JSON.stringify(this.analysis.timetable(doc)), "{}");
     const stopIndex = new Map(doc.stops.map((s, i) => [s.id, i]));
     const departures: number[] = [];
     for (let t = window[0]; t <= window[1]; t += stepMin * 60) departures.push(t);
     try {
-      const out = origins.map((o, oi) => {
-        const perDep: number[][] = departures.map((t0) => {
+      const out = [];
+      for (const [oi, o] of origins.entries()) {
+        const perDep: number[][] = [];
+        for (const t0 of departures) {
           const reached = new Set<number>(fromOrigin[oi]!.map(([d]) => d));
-          const r = JSON.parse(p.reach(o.lon, o.lat, t0)) as {
+          const r = JSON.parse(await p.reach(o.lon, o.lat, t0)) as {
             stop_ids: string[];
             arrive_s: (number | null)[];
           };
@@ -391,13 +392,13 @@ export class AccessService {
           });
           const counts = new Array<number>(k).fill(0);
           for (const d of reached) counts[dests[d]!.category]!++;
-          return counts;
-        });
-        return {
+          perDep.push(counts);
+        }
+        out.push({
           ...o,
           counts: Array.from({ length: k }, (_, c) => median(perDep.map((x) => x[c]!))),
-        };
-      });
+        });
+      }
       return {
         origins: out,
         note:
