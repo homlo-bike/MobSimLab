@@ -46,18 +46,15 @@
         mode: "*"
       low: 25
       central: 30
-      high: 60
+      high: 40
       basis: cited
       sources:
         - eu-cba-guide-2014
-        - uk-tag-a1-1-2025
-      check: read
+      check: unverified
       rationale:
-        The European Commission's CBA Guide (2014, table 2.1) gives 30 years for railways and 25–30 years for
-        urban transport, counted including construction, and most development banks follow it; MobSimLab counts
-        the 30 years after opening. UK TAG (unit A1.1, May 2025) appraises most schemes until 60 years after
-        opening, which is the high value. The standard tests show the result over the long period. Your choice
-        — kept fixed in the Monte Carlo run.
+        Cost-benefit guides commonly use about 30 years for railways and 25–30 years for urban transport (for
+        example the European Commission's CBA Guide, 2014, counted including construction); MobSimLab counts the
+        30 years after opening. Your choice — kept fixed in the Monte Carlo run.
     - context:
         mode: [bus, brt, trolleybus, intercity_bus]
       low: 15
@@ -101,146 +98,18 @@
     - context:
         mode: "*"
       low: 0.025
-      central: 0.03
+      central: 0.035
       high: 0.05
       basis: cited
       sources:
-        - uk-green-book-discount-review-2026
-        - uk-tag-discount-change-2026
+        - uk-green-book-2022
         - worldbank-sdr-2016
         - worldbank-income-groups
-      check: read
+      check: unverified
       rationale:
-        Used where the World Bank classes the project's country as high income. The UK Green Book uses 3.0 %
-        for years 1 to 30 since the 2026 discount rate review (3.5 % before), and TAG follows it; the EU guide
-        uses 3 % outside the cohesion countries. The World Bank's 2016 note ties the rate to growth per person,
-        which is slower in high-income countries. Your choice — kept fixed in the Monte Carlo run.
-- key: appraisal.discount.after_30
-  label: "Social discount rate, high-income countries: lower by this much after year 30"
-  group: Appraisal
-  unit: share a year
-  used_by:
-    - "appraisal: ENPV, BCR"
-  values:
-    - context:
-        mode: "*"
-      low: 0
-      central: 0.005
-      high: 0.005
-      basis: cited
-      sources:
-        - uk-green-book-discount-review-2026
-        - uk-tag-discount-change-2026
-      check: read
-      rationale:
-        The UK Green Book lowers its rate from 3.00 % to 2.50 % for years 31 to 75 (2026 discount rate review),
-        a step of 0.5 percentage points. It applies to the high-income rate only, from the 31st year after the
-        start of works, so it matters only when construction and appraisal period together run past 30 years.
-        Set 0 for one rate throughout. Your choice — kept fixed in the Monte Carlo run.
-- key: appraisal.discount.after_75
-  label: "Social discount rate, high-income countries: lower by this much more after year 75"
-  group: Appraisal
-  unit: share a year
-  used_by:
-    - "appraisal: ENPV, BCR"
-  values:
-    - context:
-        mode: "*"
-      low: 0
-      central: 0.0025
-      high: 0.0025
-      basis: cited
-      sources:
-        - uk-green-book-discount-review-2026
-        - uk-tag-discount-change-2026
-      check: read
-      rationale:
-        The UK Green Book lowers its rate from 2.50 % to 2.25 % for years 76 to 125 (2026 discount rate
-        review), a further step of 0.25 percentage points. It applies to the high-income rate only and matters
-        only for timelines longer than 75 years. Your choice — kept fixed in the Monte Carlo run.
-- key: appraisal.test.period_long
-  label: "Standard test: long appraisal period, years of operation after opening"
-  group: Appraisal
-  unit: years
-  used_by:
-    - "appraisal: standard tests"
-  values:
-    - context:
-        mode: "*"
-      low: 60
-      central: 60
-      high: 60
-      basis: cited
-      sources:
-        - uk-tag-a1-1-2025
-      check: read
-      rationale:
-        UK TAG (unit A1.1, May 2025, section 2.3) appraises most schemes over a period ending 60 years after
-        opening. The standard tests show the result over this period for every line, with renewals and the
-        value left counted as in the medium case, so the planner sees how much the result depends on the
-        period.
-- key: appraisal.test.rate_eu_cohesion
-  label: "Standard test: social discount rate of the EU guide for cohesion countries"
-  group: Appraisal
-  unit: share a year
-  used_by:
-    - "appraisal: standard tests"
-  values:
-    - context:
-        mode: "*"
-      low: 0.05
-      central: 0.05
-      high: 0.05
-      basis: cited
-      sources:
-        - eu-cba-guide-2014
-      check: read
-      rationale:
-        The European Commission's CBA Guide (2014, section 2.8.1) recommends a social discount rate of 5 % for
-        major projects in cohesion countries and 3 % for the other member states. The standard tests show the
-        result at this rate, without the lower rates after year 30.
-- key: appraisal.test.rate_us_dot
-  label: "Standard test: discount rate of the US DOT guidance"
-  group: Appraisal
-  unit: share a year
-  used_by:
-    - "appraisal: standard tests"
-  values:
-    - context:
-        mode: "*"
-      low: 0.07
-      central: 0.07
-      high: 0.07
-      basis: cited
-      sources:
-        - usdot-bca-guidance-2025
-      check: secondary
-      rationale:
-        The US DOT Benefit-Cost Analysis Guidance (May 2025 update) asks for a real discount rate of 7 % for all
-        benefits and costs, following OMB Circular A-94. The guidance itself could not be opened; the rate is
-        from a US DOT grant programme presentation that describes the update. The standard tests show the
-        result at this rate, without the lower rates after year 30.
-- key: appraisal.test.rate_adb
-  label: "Standard test: minimum economic rate of return of the Asian Development Bank"
-  group: Appraisal
-  unit: share a year
-  used_by:
-    - "appraisal: standard tests"
-  values:
-    - context:
-        mode: "*"
-      low: 0.09
-      central: 0.09
-      high: 0.09
-      basis: cited
-      sources:
-        - adb-economic-analysis-2017
-      check: read
-      rationale:
-        The Asian Development Bank's Guidelines for the Economic Analysis of Projects (2017) set a minimum
-        required economic internal rate of return of 9 %, which is also its discount rate for the ENPV; it can
-        be lowered to 6 % for social sector, poverty-targeting and environmental projects. The standard tests
-        show the result at 9 %, without the lower rates after year 30.
+        Used where the World Bank classes the project's country as high income. The UK Green Book uses 3.5 %;
+        the World Bank's 2016 note ties the rate to growth per person, which is slower in high-income countries.
+        Your choice — kept fixed in the Monte Carlo run.
 - key: appraisal.discount.social_upper_middle
   label: "Social discount rate (real), upper-middle-income countries"
   group: Appraisal

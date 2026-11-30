@@ -37,14 +37,9 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on
    the longest construction and appraisal period of its modes.
 4. **Social discount rate.** By the World Bank income group of the project's country, which the Indicators API's
-   country list carries: 3.0 % for high income (UK Green Book since the 2026 discount rate review; 3.5 % until
-   2026-11-30), 6 % for upper-middle income (World Bank 2016 note)
+   country list carries: 3.5 % for high income (UK Green Book), 6 % for upper-middle income (World Bank 2016 note)
    and when the group is unknown, 8 % for lower-middle and low income (between the World Bank's 6 % and the Asian
    Development Bank's 9 %). The planner sets the national rate as the project's value where one exists.
-   The high-income rate falls by 0.5 percentage points after year 30 and by a further 0.25 after year 75, counted
-   from the start of works (`appraisal.discount.after_30`, `after_75`; the Green Book's schedule of 3.00 %,
-   2.50 % and 2.25 %); the other groups keep one rate, since their sources give none. Both steps can be set
-   to 0 (issue #295).
 5. **Uncertainty.** Low, medium and high are the 10th, 50th and 90th percentile of 200 seeded draws: construction
    and operating cost from the cost tables' range, ridership from the benefit tables' range (the same draw as the
    fare revenue model, so fares and benefits move together), GDP growth, asset lives, value-of-time growth and
@@ -53,10 +48,7 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
 6. **Sensitivity.** A tornado chart of the ENPV with each value at its low and high, the others at the medium; the
    switching values of construction cost, operating cost, ridership, the users' benefit and GDP growth (the ENPV is
    linear in each); and the standard tests of 09 §3.4 (construction +20 % and +40 %, ridership −20 %, opening two
-   years later, operating cost +10 %), a 60-year appraisal period (`appraisal.test.period_long`, UK TAG unit A1.1;
-   the high value of the period is 60 as well), and the ENPV at the discount rates other guides ask for, each as one rate
-   for every year: 5 % (EU guide, cohesion countries), 7 % (US DOT) and 9 % (Asian Development Bank), kept in
-   `appraisal.test.rate_*`.
+   years later, operating cost +10 %).
 7. **Multi-criteria analysis.** Weighted sum over the lines: ENPV, boardings a year, jobs, education and healthcare
    reachable per resident (gain, from the benefit tables) and construction cost, each scored 0–100 between the worst
    and the best line; weights are assumption-library values (equal by default). The planner adds criteria and

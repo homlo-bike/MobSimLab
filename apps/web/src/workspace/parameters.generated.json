@@ -7634,7 +7634,7 @@
     "*": [
      25,
      30,
-     60
+     40
     ],
     "bus": [
      15,
@@ -7681,92 +7681,8 @@
    "values": {
     "*": [
      0.025,
-     0.03,
+     0.035,
      0.05
-    ]
-   }
-  },
-  {
-   "id": "appraisal.discount.after_30",
-   "label": "Social discount rate, high-income countries: lower by this much after year 30",
-   "group": "Appraisal",
-   "unit": "share a year",
-   "kind": "number",
-   "values": {
-    "*": [
-     0,
-     0.005,
-     0.005
-    ]
-   }
-  },
-  {
-   "id": "appraisal.discount.after_75",
-   "label": "Social discount rate, high-income countries: lower by this much more after year 75",
-   "group": "Appraisal",
-   "unit": "share a year",
-   "kind": "number",
-   "values": {
-    "*": [
-     0,
-     0.0025,
-     0.0025
-    ]
-   }
-  },
-  {
-   "id": "appraisal.test.period_long",
-   "label": "Standard test: long appraisal period, years of operation after opening",
-   "group": "Appraisal",
-   "unit": "years",
-   "kind": "number",
-   "values": {
-    "*": [
-     60,
-     60,
-     60
-    ]
-   }
-  },
-  {
-   "id": "appraisal.test.rate_eu_cohesion",
-   "label": "Standard test: social discount rate of the EU guide for cohesion countries",
-   "group": "Appraisal",
-   "unit": "share a year",
-   "kind": "number",
-   "values": {
-    "*": [
-     0.05,
-     0.05,
-     0.05
-    ]
-   }
-  },
-  {
-   "id": "appraisal.test.rate_us_dot",
-   "label": "Standard test: discount rate of the US DOT guidance",
-   "group": "Appraisal",
-   "unit": "share a year",
-   "kind": "number",
-   "values": {
-    "*": [
-     0.07,
-     0.07,
-     0.07
-    ]
-   }
-  },
-  {
-   "id": "appraisal.test.rate_adb",
-   "label": "Standard test: minimum economic rate of return of the Asian Development Bank",
-   "group": "Appraisal",
-   "unit": "share a year",
-   "kind": "number",
-   "values": {
-    "*": [
-     0.09,
-     0.09,
-     0.09
     ]
    }
   },
