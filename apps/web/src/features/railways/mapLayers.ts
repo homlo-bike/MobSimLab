@@ -7,6 +7,7 @@ import type {
 } from "maplibre-gl";
 import { COLORS } from "./modes";
 import type { TrackEnd } from "./trackEnds";
+import type { RailLayers } from "./editorLayers";
 import { LAYER_NAMES, type FeatureCollection, type IssueView, type RailView } from "./types";
 
 const P = "rd-";
@@ -475,10 +476,35 @@ export function removeRailLayers(map: MapLibreMap): void {
   for (const id of Object.keys(map.getStyle()?.sources ?? {})) if (id.startsWith(P)) map.removeSource(id);
 }
 
-/** Purpose: draw a built design. Side effects: replaces the data of every railway source. */
-export function drawRail(map: MapLibreMap, view: RailView, selection: FeatureCollection): void {
-  for (const n of LAYER_NAMES)
-    (map.getSource(`${P}${n}`) as GeoJSONSource | undefined)?.setData(view.layers[n]);
+/** The version of its layer each map source shows (a map whose style was loaded anew has new sources). */
+const shown = new WeakMap<GeoJSONSource, number>();
+
+/**
+ * Purpose: draw a built design.
+ * Inputs: the map, the layers of the build, its view (for the issues) and the selection.
+ * Side effects: gives every railway source the features that came and went since it was last drawn (the
+ * whole layer when it is new or far behind), so the map redraws only the tiles they touch.
+ */
+export function drawRail(
+  map: MapLibreMap,
+  layers: RailLayers,
+  view: RailView,
+  selection: FeatureCollection,
+): void {
+  for (const n of LAYER_NAMES) {
+    const source = map.getSource(`${P}${n}`) as GeoJSONSource | undefined;
+    if (!source) continue;
+    const behind = layers.since(n, shown.get(source));
+    if (behind === null) continue;
+    if (behind === "all")
+      void source.setData(layers.collection(n) as Parameters<GeoJSONSource["setData"]>[0]);
+    else
+      for (const step of behind)
+        void source.updateData({ remove: step.remove, add: step.add } as Parameters<
+          GeoJSONSource["updateData"]
+        >[0]);
+    shown.set(source, layers.version(n));
+  }
   (map.getSource(`${P}issues`) as GeoJSONSource | undefined)?.setData(issuesToGeoJson(view.issues));
   (map.getSource(`${P}selection`) as GeoJSONSource | undefined)?.setData(selection);
 }

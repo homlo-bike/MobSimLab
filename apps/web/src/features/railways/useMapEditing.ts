@@ -33,7 +33,8 @@ import type { RailTool } from "./railPanelTypes";
 import { updateLine } from "./serviceLines";
 import { facingStart } from "./connectionPick";
 import type { TrackEnd } from "./trackEnds";
-import type { Anchor, ConnectionView, LonLat, Network, RailEngine, Track } from "./types";
+import type { RailEditorEngine } from "./editorEngine";
+import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } from "./types";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
@@ -67,7 +68,7 @@ export function useMapEditing({
   pxToM,
 }: {
   map: MapLibreMap | null;
-  engine: MutableRefObject<RailEngine | null>;
+  engine: MutableRefObject<RailEditorEngine | null>;
   latest: LatestRef;
   dragging: DraggingRef;
   /** Holds the drawing back while a drag is under way, so the drag is one change to undo. */
@@ -116,6 +117,23 @@ export function useMapEditing({
       );
       return start === dr.start ? dr : { ...dr, start };
     };
+    // Where the pointer last rested and the existing railway there, asked of the engine as the pointer moves
+    // (it answers later): a click takes the answer for its own position, so placing a point never waits.
+    let snapped: { x: number; y: number; snap: ExistingSnap | null } | null = null;
+    let snapAsked = 0;
+    const askSnap = (e: RailEditorEngine, ev: MapMouseEvent) => {
+      const n = ++snapAsked;
+      const { x, y } = ev.point;
+      return e.existingSnap([ev.lngLat.lng, ev.lngLat.lat], pxToM(10)).then(
+        (snap) => {
+          if (n === snapAsked) snapped = { x, y, snap };
+          return snap;
+        },
+        () => null,
+      );
+    };
+    const snapAt = (pt: { x: number; y: number }) =>
+      snapped && Math.hypot(snapped.x - pt.x, snapped.y - pt.y) <= 2 ? snapped.snap : null;
     const onClick = (ev: MapMouseEvent) => {
       const s = latest.current;
       const e = engine.current;
@@ -133,25 +151,37 @@ export function useMapEditing({
         const last = pickLine.stations[pickLine.stations.length - 1];
         if (last === station) return say(tNow("rail.pick.lastAlready", { name }));
         if (pickLine.stations.includes(station)) return say(tNow("rail.pick.already", { name }));
-        if (last !== undefined) {
-          let reach: ReturnType<typeof e.reachable>;
-          try {
-            reach = e.reachable(last, station);
-          } catch (err) {
-            return say(engineErrorText(err));
-          }
-          if (!reach.ok)
-            return say(
-              reach.reason
-                ? engineTextNow({ text: reach.reason, msg: reach.reason_msg })
-                : tNow("rail.pick.unreachable", { name }),
-            );
-        }
-        setDoc(updateLine(s.doc, pickLine.id, (l) => ({ ...l, stations: [...l.stations, station] })));
-        setNote(
-          pickLine.stations.length === 0
-            ? tNow("rail.pick.first", { name })
-            : tNow("rail.pick.added", { name }),
+        const add = () => {
+          setDoc(
+            (d) =>
+              d &&
+              updateLine(d, pickLine.id, (l) =>
+                // A second click while the engine was still checking the first.
+                l.stations[l.stations.length - 1] === station
+                  ? l
+                  : { ...l, stations: [...l.stations, station] },
+              ),
+          );
+          setNote(
+            pickLine.stations.length === 0
+              ? tNow("rail.pick.first", { name })
+              : tNow("rail.pick.added", { name }),
+          );
+        };
+        if (last === undefined) return add();
+        // The engine says whether trains can get there from the last stop.
+        void e.reachable(last, station).then(
+          (reach) => {
+            if (engine.current !== e) return;
+            if (!reach.ok)
+              return say(
+                reach.reason
+                  ? engineTextNow({ text: reach.reason, msg: reach.reason_msg })
+                  : tNow("rail.pick.unreachable", { name }),
+              );
+            add();
+          },
+          (err: unknown) => say(engineErrorText(err)),
         );
         return;
       }
@@ -179,7 +209,7 @@ export function useMapEditing({
         setTool("select");
       } else if (s.tool === "track") {
         // A free point close to an existing railway snaps onto it, so the track joins it.
-        const snap = e.existingSnap(ll, pxToM(10));
+        const snap = snapAt(ev.point);
         const p = snap ? e.toLocal(s.doc.origin, snap.lonlat) : at;
         if (!s.draft) {
           const c = connectionAt(ev.point, s.trackOpts.tracks);
@@ -203,55 +233,70 @@ export function useMapEditing({
         const next = autoLeads({ ...dr, points: pts }, connLocal(dr.start), null, null, minLead);
         setDraft(next);
       } else if (s.tool === "turnout" || s.tool === "crossover") {
-        const hit = e.nearestTrack(ll, pxToM(10));
-        if (!hit) return say(tNow("rail.say.clickTrackSwitch"));
-        if (!hit.straight) return say(tNow("rail.say.straightOnly"));
-        // The panel's element is from the catalogue of the mode for new elements; a track of
-        // another railway system gets its own mode's default turnout.
-        const trackMode = s.view?.tracks.find((t) => t.id === hit.track)?.mode ?? s.doc.mode;
-        const catalogue = s.view?.modes[trackMode];
-        const element =
-          (trackMode === s.doc.mode ? s.switchOpts.element : null) ??
-          catalogue?.params.default_turnout ??
-          params?.default_turnout ??
-          "";
-        if (s.tool === "crossover") {
-          if (hit.tracks !== 2) return say(tNow("rail.say.doubleOnly"));
-          const t = (catalogue?.turnouts ?? s.view?.turnouts)?.find((x) => x.id === element);
-          const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
-          // Keep it on the parallel stretch: not past the track's ends, nor where the tracks spread
-          // towards a platform (both are errors the planner then has to fix by dragging).
-          const g = s.view?.tracks.find((x) => x.id === hit.track);
-          const [lo, hi] = g ? [g.spread_m[0], g.length_m - g.spread_m[1] - len] : [-Infinity, Infinity];
-          const at = hit.s - len / 2;
-          const [d, id] = addSwitch(s.doc, {
-            kind: s.switchOpts.scissors ? "scissors" : "crossover",
-            track: hit.track,
-            s: hi >= lo ? Math.min(Math.max(at, lo), hi) : at,
-            element,
-            side: 1,
-          });
-          setDoc(d);
-          setSel({ id });
-          return;
-        }
-        const junction = hit.tracks === 2 && s.switchOpts.junction;
-        const [d, id] = addSwitch(s.doc, {
-          kind: junction ? "double_junction" : "turnout",
-          track: hit.track,
-          s: hit.s,
-          element,
-          side: hit.side >= 0 ? 1 : -1,
-        });
-        setDoc(d);
-        setTool("track");
-        startDraft({ type: "switch", switch: id, leg: 0 }, d, s.trackOpts.level, junction ? 2 : 1);
+        const crossover = s.tool === "crossover";
+        // The engine says which track is under the click.
+        void e.nearestTrack(ll, pxToM(10)).then(
+          (hit) => {
+            const now = latest.current;
+            if (engine.current !== e || !now.doc) return;
+            if (!hit) return say(tNow("rail.say.clickTrackSwitch"));
+            if (!hit.straight) return say(tNow("rail.say.straightOnly"));
+            // The panel's element is from the catalogue of the mode for new elements; a track of
+            // another railway system gets its own mode's default turnout.
+            const trackMode = now.view?.tracks.find((t) => t.id === hit.track)?.mode ?? now.doc.mode;
+            const catalogue = now.view?.modes[trackMode];
+            const element =
+              (trackMode === now.doc.mode ? now.switchOpts.element : null) ??
+              catalogue?.params.default_turnout ??
+              params?.default_turnout ??
+              "";
+            if (crossover) {
+              if (hit.tracks !== 2) return say(tNow("rail.say.doubleOnly"));
+              const t = (catalogue?.turnouts ?? now.view?.turnouts)?.find((x) => x.id === element);
+              const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
+              // Keep it on the parallel stretch: not past the track's ends, nor where the tracks spread
+              // towards a platform (both are errors the planner then has to fix by dragging).
+              const g = now.view?.tracks.find((x) => x.id === hit.track);
+              const [lo, hi] = g ? [g.spread_m[0], g.length_m - g.spread_m[1] - len] : [-Infinity, Infinity];
+              const at = hit.s - len / 2;
+              const [d, id] = addSwitch(now.doc, {
+                kind: now.switchOpts.scissors ? "scissors" : "crossover",
+                track: hit.track,
+                s: hi >= lo ? Math.min(Math.max(at, lo), hi) : at,
+                element,
+                side: 1,
+              });
+              setDoc(d);
+              setSel({ id });
+              return;
+            }
+            const junction = hit.tracks === 2 && now.switchOpts.junction;
+            const [d, id] = addSwitch(now.doc, {
+              kind: junction ? "double_junction" : "turnout",
+              track: hit.track,
+              s: hit.s,
+              element,
+              side: hit.side >= 0 ? 1 : -1,
+            });
+            setDoc(d);
+            setTool("track");
+            startDraft({ type: "switch", switch: id, leg: 0 }, d, now.trackOpts.level, junction ? 2 : 1);
+          },
+          () => undefined,
+        );
       } else if (s.tool === "signal") {
-        const anchor = e.signalAnchor(ll, pxToM(15));
-        if (!anchor) return say(tNow("rail.say.clickTrackSignal"));
-        const [d, id] = addSignal(s.doc, anchor, 1, "main");
-        setDoc(d);
-        setSel({ id });
+        // The engine says where on the track a signal clicked there stands.
+        void e.signalAnchor(ll, pxToM(15)).then(
+          (anchor) => {
+            const doc = latest.current.doc;
+            if (engine.current !== e || !doc) return;
+            if (!anchor) return say(tNow("rail.say.clickTrackSignal"));
+            const [d, id] = addSignal(doc, anchor, 1, "main");
+            setDoc(d);
+            setSel({ id });
+          },
+          () => undefined,
+        );
       } else if (s.tool === "select") {
         const box: [[number, number], [number, number]] = [
           [ev.point.x - 5, ev.point.y - 5],
@@ -292,6 +337,8 @@ export function useMapEditing({
       );
     };
     let frame = 0;
+    /** Counts what a drag asked the engine, so that an answer overtaken by a newer question is dropped. */
+    let asked = 0;
     const onMove = (ev: MapMouseEvent) => {
       const s = latest.current;
       const e = engine.current;
@@ -309,42 +356,64 @@ export function useMapEditing({
         return;
       }
       if (dr?.kind === "switch") {
-        const ch = e.chainage(dr.track, ll);
-        if (!Number.isFinite(ch)) return;
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() =>
-          setDoc(
-            (d) => d && update(d, "switches", dr.id, (sw) => ({ ...sw, s: Math.max(0, ch - dr.offset) })),
-          ),
+        // The engine answers later: only the answer for the pointer's latest position moves the switch.
+        const n = ++asked;
+        void e.chainage(dr.track, ll).then(
+          (ch) => {
+            const offset = dr.offset;
+            if (n !== asked || dragging.current !== dr || offset === null || !Number.isFinite(ch)) return;
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() =>
+              setDoc(
+                (d) => d && update(d, "switches", dr.id, (sw) => ({ ...sw, s: Math.max(0, ch - offset) })),
+              ),
+            );
+          },
+          () => undefined,
         );
         return;
       }
       if (dr?.kind === "signal") {
-        const anchor = e.signalAnchor(ll, pxToM(30));
-        if (!anchor) return;
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() =>
-          setDoc(
-            (d) => d && updateSignal(d, dr.id, (x) => ({ ...x, at: anchor }), sigs(latest.current.view)),
-          ),
+        const n = ++asked;
+        void e.signalAnchor(ll, pxToM(30)).then(
+          (anchor) => {
+            if (n !== asked || dragging.current !== dr || !anchor) return;
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() =>
+              setDoc(
+                (d) => d && updateSignal(d, dr.id, (x) => ({ ...x, at: anchor }), sigs(latest.current.view)),
+              ),
+            );
+          },
+          () => undefined,
         );
         return;
       }
+      // The existing railway under the pointer, for the click that may follow.
+      if (s.tool === "track" && !s.draft) void askSnap(e, ev);
       if (s.tool === "track" && s.draft) {
-        const here = e.toLocal(s.doc.origin, ll);
+        const origin = s.doc.origin;
+        const here = e.toLocal(origin, ll);
         const conn = connectionAt(ev.point, s.draft.tracks, comesFrom(faced(s.draft, here)));
         const te = conn ? null : trackEndAt(ev.point, s.draft.tracks);
-        const snap = te ? null : e.existingSnap(ll, pxToM(10));
-        const at: [number, number] = te ? [te.x, te.y] : e.toLocal(s.doc.origin, snap ? snap.lonlat : ll);
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-          const d0 = latest.current.draft;
-          if (!d0) return;
-          const d = faced(d0, at);
-          const endC = conn ? connLocal(conn.anchor) : null;
-          setDraft(autoLeads(d, connLocal(d.start), endC, at, minLead));
-          setCursor({ at, conn });
-        });
+        const follow = (at: [number, number]) => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            const d0 = latest.current.draft;
+            if (!d0) return;
+            const d = faced(d0, at);
+            const endC = conn ? connLocal(conn.anchor) : null;
+            setDraft(autoLeads(d, connLocal(d.start), endC, at, minLead));
+            setCursor({ at, conn });
+          });
+        };
+        follow(te ? [te.x, te.y] : here);
+        // An existing railway close by takes the end onto it once the engine has found it.
+        const n = ++asked;
+        if (!te)
+          void askSnap(e, ev).then((snap) => {
+            if (snap && n === asked && engine.current === e) follow(e.toLocal(origin, snap.lonlat));
+          });
       }
     };
     const onDown = (ev: MapMouseEvent) => {
@@ -372,9 +441,16 @@ export function useMapEditing({
         dragging.current = { kind: "station", id: ref, dx: at[0] - st.x, dy: at[1] - st.y };
       } else if (kind === "switch") {
         const sw = s.doc.switches.find((x) => x.id === ref)!;
-        const ch = engine.current.chainage(sw.track, ll);
-        if (!Number.isFinite(ch)) return;
-        dragging.current = { kind: "switch", id: ref, track: sw.track, offset: ch - sw.s };
+        // Where on its track the switch was taken hold of: the engine answers later, and the switch moves
+        // once it has.
+        const drag = { kind: "switch" as const, id: ref, track: sw.track, offset: null as number | null };
+        dragging.current = drag;
+        void engine.current.chainage(sw.track, ll).then(
+          (ch) => {
+            if (Number.isFinite(ch)) drag.offset = ch - sw.s;
+          },
+          () => undefined,
+        );
       } else if (kind === "signal") {
         dragging.current = { kind: "signal", id: ref };
       } else return;

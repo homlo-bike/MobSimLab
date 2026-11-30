@@ -19,14 +19,14 @@ import { answersReady, codeVersion } from "../../projects/keptAnswers";
  * The engine's version in the fingerprint of its kept answers: its WebAssembly file and this wrapper, which a
  * production build names by their content.
  */
-const ENGINE_VERSION = codeVersion(
+export const ENGINE_VERSION = codeVersion(
   `${new URL("../../wasm/rail-design/rail_design_wasm_bg.wasm", import.meta.url).href} ${import.meta.url}`,
 );
 
 let wasmModule: Promise<typeof import("../../wasm/rail-design/rail_design_wasm.js")> | null = null;
 
 /** Purpose: load and instantiate the WebAssembly module once (React mounts effects twice in development). */
-function initWasm() {
+export function initWasm() {
   wasmModule ??= import("../../wasm/rail-design/rail_design_wasm.js").then(async (wasm) => {
     await wasm.default();
     return wasm;
@@ -147,7 +147,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
  * Output: the publication as JSON text; rejects with the engine's error.
  * Side effects: starts a worker and ends it when it has answered.
  */
-function publishInWorker(
+export function publishInWorker(
   topology: string,
   lines: string,
   serviceId: string,
