@@ -287,6 +287,11 @@ export const ha: Messages = {
   "gis.areas": "Zana yanki ko shigo da ɗaya daga OpenStreetMap",
   "gis.streets": "Tsarin titi: hanyoyin bas, keke da tram, gudu, wayoyin sama",
   "gis.walk": "Isa cikin tafiyar ƙafa na minti 15 da giɓi",
+  "gisx.title": "Fitar da hanyar sadarwa don GIS",
+  "gisx.intro":
+    "Layukan titi da tashoshi, layukan dogo, tashoshin jirgin ƙasa da hanyoyin dogo, da kuma depo tare da siffofinsu, a cikin WGS 84. Ana buɗe shi a QGIS, ArcGIS da CAD.",
+  "gisx.empty": "Babu abin da za a fitar tukuna: fara zana layi.",
+  "gisx.failed": "Fitarwa ta kasa: {error}",
   "gis.spacing": "Tazarar tashoshi",
 
   "tables.title": "Teburori",

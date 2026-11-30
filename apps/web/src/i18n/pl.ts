@@ -287,6 +287,11 @@ export const pl: Messages = {
   "gis.areas": "Rysuj obszary lub importuj je z OpenStreetMap",
   "gis.streets": "Układ ulic: buspasy, drogi rowerowe i torowiska, prędkości, sieć trakcyjna",
   "gis.walk": "Zasięg 15 minut pieszo i luki",
+  "gisx.title": "Eksportuj sieć do GIS",
+  "gisx.intro":
+    "Linie uliczne i przystanki, linie kolejowe, stacje i tory oraz zajezdnie z atrybutami, w układzie WGS 84. Otwiera się w QGIS, ArcGIS i CAD.",
+  "gisx.empty": "Nie ma jeszcze nic do eksportu: najpierw narysuj linię.",
+  "gisx.failed": "Eksport nie powiódł się: {error}",
   "gis.spacing": "Odległości między przystankami",
 
   "tables.title": "Tabele",

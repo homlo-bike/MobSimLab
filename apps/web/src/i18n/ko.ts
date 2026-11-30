@@ -283,6 +283,11 @@ export const ko: Messages = {
   "gis.areas": "지역을 그리거나 OpenStreetMap에서 가져오기",
   "gis.streets": "도로 구성: 버스·자전거·트램 차로, 속도, 가선",
   "gis.walk": "도보 15분 권역과 공백 지역",
+  "gisx.title": "GIS용으로 네트워크 내보내기",
+  "gisx.intro":
+    "도로 노선과 정류장, 철도 노선, 역과 선로, 차고지를 속성과 함께 WGS 84로 내보냅니다. QGIS, ArcGIS, CAD에서 열립니다.",
+  "gisx.empty": "아직 내보낼 것이 없습니다. 먼저 노선을 그리세요.",
+  "gisx.failed": "내보내기에 실패했습니다: {error}",
   "gis.spacing": "정류장 간격",
 
   "tables.title": "표",

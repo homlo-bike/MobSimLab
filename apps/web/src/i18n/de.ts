@@ -290,6 +290,11 @@ export const de: Messages = {
   "gis.areas": "Gebiet zeichnen oder aus OpenStreetMap importieren",
   "gis.streets": "Straßenaufteilung: Bus-, Rad- und Straßenbahnspuren, Geschwindigkeiten, Oberleitungen",
   "gis.walk": "Abdeckung in 15 Gehminuten und Lücken",
+  "gisx.title": "Netz für GIS exportieren",
+  "gisx.intro":
+    "Straßenlinien und Haltestellen, Bahnlinien, Bahnhöfe und Gleise sowie Depots mit ihren Attributen, in WGS 84. Lässt sich in QGIS, ArcGIS und CAD öffnen.",
+  "gisx.empty": "Es gibt noch nichts zu exportieren: Zeichnen Sie zuerst eine Linie.",
+  "gisx.failed": "Der Export ist fehlgeschlagen: {error}",
   "gis.spacing": "Haltestellenabstände",
   "gis.streetsView": "Straßen",
   "gis.regionsView": "Gebiete",

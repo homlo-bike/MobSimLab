@@ -291,6 +291,11 @@ export const zu: Messages = {
   "gis.streets":
     "Isakhiwo somgwaqo: imizila yamabhasi, yamabhayisikili neyamathremu, izivinini, izintambo ezingenhla",
   "gis.walk": "Ukufinyelela ngokuhamba ngezinyawo imizuzu engu-15 nezikhala",
+  "gisx.title": "Thekelisa inethiwekhi ye-GIS",
+  "gisx.intro":
+    "Imigqa yemigwaqo nezitobhi, imigqa yesitimela, iziteshi namathrekhi, namadepho kanye nezici zawo, ku-WGS 84. Kuvuleka ku-QGIS, ku-ArcGIS naku-CAD.",
+  "gisx.empty": "Akukho okungathekeliswa okwamanje: qala ngokudweba umugqa.",
+  "gisx.failed": "Ukuthekelisa kuhlulekile: {error}",
   "gis.spacing": "Ibanga phakathi kweziteshi",
 
   "tables.title": "Amatafula",

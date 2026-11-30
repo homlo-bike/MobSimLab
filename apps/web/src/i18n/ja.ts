@@ -284,6 +284,11 @@ export const ja: Messages = {
   "gis.areas": "地域を描くか OpenStreetMap から取り込む",
   "gis.streets": "道路構成：バス・自転車・路面電車レーン、速度、架線",
   "gis.walk": "徒歩15分圏と空白地帯",
+  "gisx.title": "GIS 用にネットワークを書き出す",
+  "gisx.intro":
+    "道路上の路線と停留所、鉄道路線、駅と線路、車庫を属性付きで WGS 84 で書き出します。QGIS、ArcGIS、CAD で開けます。",
+  "gisx.empty": "書き出すものがまだありません。先に路線を描いてください。",
+  "gisx.failed": "書き出しに失敗しました: {error}",
   "gis.spacing": "停留所の間隔",
 
   "tables.title": "表",

@@ -289,6 +289,11 @@ export const uz: Messages = {
   "gis.areas": "Hudud chizing yoki OpenStreetMap dan import qiling",
   "gis.streets": "Koʻcha tuzilishi: avtobus, velosiped va tramvay yoʻlaklari, tezliklar, havo simlari",
   "gis.walk": "15 daqiqalik piyoda qamrov va boʻshliqlar",
+  "gisx.title": "Tarmoqni GIS uchun eksport qilish",
+  "gisx.intro":
+    "Ko'cha liniyalari va bekatlar, temir yo'l liniyalari, stansiyalar va yo'llar hamda depolar atributlari bilan, WGS 84 da. QGIS, ArcGIS va CAD da ochiladi.",
+  "gisx.empty": "Hozircha eksport qiladigan narsa yo'q: avval liniya chizing.",
+  "gisx.failed": "Eksport amalga oshmadi: {error}",
   "gis.spacing": "Bekatlar orasidagi masofa",
 
   "tables.title": "Jadvallar",

@@ -278,6 +278,11 @@ export const am: Messages = {
   "gis.areas": "አካባቢ ይሳሉ ወይም ከ OpenStreetMap ያስገቡ",
   "gis.streets": "የመንገድ አቀማመጥ፦ የአውቶቡስ፣ የብስክሌት እና የትራም መስመሮች፣ ፍጥነቶች፣ የላይ ሽቦዎች",
   "gis.walk": "የ15 ደቂቃ የእግር ጉዞ ሽፋን እና ክፍተቶች",
+  "gisx.title": "አውታረ መረቡን ለGIS ላክ",
+  "gisx.intro":
+    "የመንገድ መስመሮች እና ማቆሚያዎች፣ የባቡር መስመሮች፣ ጣቢያዎች እና ሐዲዶች፣ እንዲሁም ዴፖዎች ከባህሪያቸው ጋር፣ በWGS 84። በQGIS፣ በArcGIS እና በCAD ይከፈታል።",
+  "gisx.empty": "እስካሁን የሚላክ ነገር የለም፦ መጀመሪያ መስመር ይሳሉ።",
+  "gisx.failed": "መላኩ አልተሳካም፦ {error}",
   "gis.spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
 
   "tables.title": "ሰንጠረዦች",

@@ -288,6 +288,11 @@ export const id: Messages = {
   "gis.areas": "Gambar wilayah atau impor dari OpenStreetMap",
   "gis.streets": "Susunan jalan: lajur bus, sepeda, dan trem, kecepatan, kabel atas",
   "gis.walk": "Cakupan jalan kaki 15 menit dan celah",
+  "gisx.title": "Ekspor jaringan untuk GIS",
+  "gisx.intro":
+    "Jalur jalan dan halte, jalur kereta, stasiun dan rel, serta depo beserta atributnya, dalam WGS 84. Dapat dibuka di QGIS, ArcGIS, dan CAD.",
+  "gisx.empty": "Belum ada yang dapat diekspor: gambar sebuah jalur terlebih dahulu.",
+  "gisx.failed": "Ekspor gagal: {error}",
   "gis.spacing": "Jarak antarhalte",
 
   "tables.title": "Tabel",

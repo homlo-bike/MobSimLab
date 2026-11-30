@@ -287,6 +287,11 @@ export const fr: Messages = {
   "gis.areas": "Dessiner une zone ou l’importer d’OpenStreetMap",
   "gis.streets": "Profil des rues : voies bus, vélo et tramway, vitesses, lignes aériennes",
   "gis.walk": "Couverture à 15 minutes à pied et zones non desservies",
+  "gisx.title": "Exporter le réseau pour un SIG",
+  "gisx.intro":
+    "Lignes de rue et arrêts, lignes ferroviaires, gares et voies, et dépôts avec leurs attributs, en WGS 84. S'ouvre dans QGIS, ArcGIS et les logiciels de CAO.",
+  "gisx.empty": "Il n'y a encore rien à exporter : tracez d'abord une ligne.",
+  "gisx.failed": "L'export a échoué : {error}",
   "gis.spacing": "Interstation",
   "gis.streetsView": "Rues",
   "gis.regionsView": "Régions",

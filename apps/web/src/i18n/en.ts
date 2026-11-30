@@ -278,6 +278,11 @@ export const en = {
   "gis.areas": "Draw an area or import one from OpenStreetMap",
   "gis.streets": "Street layout: bus, bike and tram lanes, speeds, overhead wires",
   "gis.walk": "15-minute walk coverage and gaps",
+  "gisx.title": "Export the network for GIS",
+  "gisx.intro":
+    "Street lines and stops, railway lines, stations and tracks, and depots with their attributes, in WGS 84. Opens in QGIS, ArcGIS and CAD.",
+  "gisx.empty": "There is nothing to export yet: draw a line first.",
+  "gisx.failed": "The export failed: {error}",
   "gis.spacing": "Stop spacing",
   "gis.streetsView": "Streets",
   "gis.regionsView": "Regions",

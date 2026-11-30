@@ -286,6 +286,11 @@ export const sw: Messages = {
   "gis.areas": "Chora eneo au lilete kutoka OpenStreetMap",
   "gis.streets": "Mpangilio wa barabara: njia za basi, baiskeli na tramu, kasi, nyaya za juu",
   "gis.walk": "Ufikiaji wa kutembea dakika 15 na mapengo",
+  "gisx.title": "Hamisha mtandao kwa ajili ya GIS",
+  "gisx.intro":
+    "Njia za barabarani na vituo, njia za reli, stesheni na reli, pamoja na depo na sifa zake, katika WGS 84. Hufunguka katika QGIS, ArcGIS na CAD.",
+  "gisx.empty": "Bado hakuna cha kuhamisha: chora njia kwanza.",
+  "gisx.failed": "Uhamishaji umeshindwa: {error}",
   "gis.spacing": "Umbali kati ya vituo",
 
   "tables.title": "Majedwali",

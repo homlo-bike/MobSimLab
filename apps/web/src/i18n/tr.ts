@@ -286,6 +286,11 @@ export const tr: Messages = {
   "gis.areas": "Alan çizin veya OpenStreetMap'ten içe aktarın",
   "gis.streets": "Sokak düzeni: otobüs, bisiklet ve tramvay şeritleri, hızlar, havai hat",
   "gis.walk": "15 dakikalık yürüme kapsamı ve boşluklar",
+  "gisx.title": "Ağı CBS için dışa aktar",
+  "gisx.intro":
+    "Sokak hatları ve duraklar, demiryolu hatları, istasyonlar ve raylar ile depolar, öznitelikleriyle birlikte, WGS 84'te. QGIS, ArcGIS ve CAD'de açılır.",
+  "gisx.empty": "Henüz dışa aktarılacak bir şey yok: önce bir hat çizin.",
+  "gisx.failed": "Dışa aktarma başarısız oldu: {error}",
   "gis.spacing": "Durak aralıkları",
 
   "tables.title": "Tablolar",

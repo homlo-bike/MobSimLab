@@ -285,6 +285,11 @@ export const nl: Messages = {
   "gis.areas": "Een gebied tekenen of uit OpenStreetMap importeren",
   "gis.streets": "Straatprofiel: bus-, fiets- en trambanen, snelheden, bovenleiding",
   "gis.walk": "Bereik binnen 15 minuten lopen en gaten",
+  "gisx.title": "Netwerk exporteren voor GIS",
+  "gisx.intro":
+    "Straatlijnen en haltes, spoorlijnen, stations en sporen, en remises met hun attributen, in WGS 84. Te openen in QGIS, ArcGIS en CAD.",
+  "gisx.empty": "Er is nog niets om te exporteren: teken eerst een lijn.",
+  "gisx.failed": "De export is mislukt: {error}",
   "gis.spacing": "Halteafstand",
   "gis.streetsView": "Straten",
   "gis.regionsView": "Gebieden",

@@ -284,6 +284,11 @@ export const yo: Messages = {
   "gis.areas": "Ya agbègbè kan tàbí gbé ọ̀kan wọlé láti OpenStreetMap",
   "gis.streets": "Ìṣètò òpópónà: ọ̀nà bọ́ọ̀sì, kẹ̀kẹ́ àti tírámù, ìyára, wáyà òkè",
   "gis.walk": "Ìbòrí ìrìn ẹsẹ̀ ìṣẹ́jú 15 àti àwọn àlàfo",
+  "gisx.title": "Gbé nẹ́tíwọ̀ọ̀kì jáde fún GIS",
+  "gisx.intro":
+    "Àwọn ìlà òpópónà àti ibùdókọ̀, àwọn ìlà ọkọ̀ ojú irin, àwọn ibùdó àti ojú irin, àti àwọn dípò pẹ̀lú àwọn àbùdá wọn, ní WGS 84. Ó ṣí nínú QGIS, ArcGIS àti CAD.",
+  "gisx.empty": "Kò tíì sí ohun tí a lè gbé jáde: kọ́kọ́ ya ìlà kan.",
+  "gisx.failed": "Ìgbéjáde kùnà: {error}",
   "gis.spacing": "Àlàfo láàárín ibùdókọ̀",
 
   "tables.title": "Àwọn tábìlì",

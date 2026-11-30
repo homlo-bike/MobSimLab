@@ -285,6 +285,11 @@ export const es: Messages = {
   "gis.areas": "Dibuja una zona o impórtala de OpenStreetMap",
   "gis.streets": "Sección de las calles: carriles bus, bici y tranvía, velocidades, catenaria",
   "gis.walk": "Cobertura a 15 minutos a pie y huecos",
+  "gisx.title": "Exportar la red para SIG",
+  "gisx.intro":
+    "Líneas de calle y paradas, líneas ferroviarias, estaciones y vías, y cocheras con sus atributos, en WGS 84. Se abre en QGIS, ArcGIS y CAD.",
+  "gisx.empty": "Todavía no hay nada que exportar: dibuje primero una línea.",
+  "gisx.failed": "La exportación falló: {error}",
   "gis.spacing": "Distancia entre paradas",
   "gis.streetsView": "Calles",
   "gis.regionsView": "Regiones",

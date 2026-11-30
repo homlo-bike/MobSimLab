@@ -276,6 +276,11 @@ export const zh: Messages = {
   "gis.areas": "绘制区域或从 OpenStreetMap 导入",
   "gis.streets": "街道布局：公交、自行车和有轨电车车道，车速，架空线",
   "gis.walk": "15 分钟步行覆盖范围和空白区",
+  "gisx.title": "导出网络供 GIS 使用",
+  "gisx.intro":
+    "街道线路和站点、铁路线路、车站和轨道，以及车场及其属性，采用 WGS 84。可在 QGIS、ArcGIS 和 CAD 中打开。",
+  "gisx.empty": "还没有可导出的内容：请先绘制一条线路。",
+  "gisx.failed": "导出失败：{error}",
   "gis.spacing": "站间距",
 
   "tables.title": "表格",

@@ -285,6 +285,11 @@ export const vi: Messages = {
   "gis.areas": "Vẽ khu vực hoặc nhập từ OpenStreetMap",
   "gis.streets": "Cấu trúc đường phố: làn xe buýt, xe đạp và tàu điện, tốc độ, dây điện trên cao",
   "gis.walk": "Vùng phủ đi bộ 15 phút và khoảng trống",
+  "gisx.title": "Xuất mạng lưới cho GIS",
+  "gisx.intro":
+    "Tuyến đường phố và điểm dừng, tuyến đường sắt, ga và đường ray, cùng depot với các thuộc tính, theo WGS 84. Mở được trong QGIS, ArcGIS và CAD.",
+  "gisx.empty": "Chưa có gì để xuất: hãy vẽ một tuyến trước.",
+  "gisx.failed": "Xuất không thành công: {error}",
   "gis.spacing": "Khoảng cách giữa các điểm dừng",
 
   "tables.title": "Bảng",

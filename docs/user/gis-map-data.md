@@ -47,3 +47,25 @@ Each project keeps the date of the data it used, so its map stays the same until
 ## Who can import
 
 Owners and Editors can import and refresh. Viewers see what was imported and when.
+
+## Export the network for GIS
+
+Under **Export the network for GIS** in the Map data view you download the project's network for QGIS, ArcGIS, Google Earth or CAD. Choose a format:
+
+- **GeoPackage** (`.gpkg`): one file with a table per layer. The best choice for QGIS.
+- **Shapefile (zip)**: the `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg` files of every layer in one zip.
+- **GeoJSON (zip)**: one `.geojson` file per layer.
+- **KML**: one file with a folder per layer, for Google Earth.
+
+All coordinates are WGS 84 longitude and latitude (EPSG:4326). The layers, each left out when the project has nothing for it:
+
+| Layer           | Geometry | Attributes                                                                                                                    |
+| --------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `street_lines`  | lines    | one feature per direction: `name`, `mode`, `direction`, peak and off-peak headway in minutes (`headw_min`, `offpk_min`), `vehicle`, `length_m`, running time `run_s`, `colour` |
+| `street_stops`  | points   | `name`, `line`, `mode`, `kind`, order on the line `seq`                                                                       |
+| `rail_lines`    | lines    | service lines along the tracks: `name`, `mode`, `headw_min`, `offpk_min`, `vehicle`, `units`, number of `stations`, `length_m`, `colour` |
+| `rail_stations` | points   | `name`, `mode`, `tracks`, platform edges `platforms`, `length_m`                                                              |
+| `rail_tracks`   | lines    | centre lines: `id`, `mode`, `tracks` (1 or 2), `length_m`, `max_kmh`, and the `yard` a storage track belongs to               |
+| `depots`        | polygons | outlines of the road depots: `name`, `modes`, number of `gates` and of parking `slots`                                        |
+
+Attribute names have at most ten characters, so Shapefile keeps them unchanged. A service line follows the tracks from station to station; between two stations the tracks do not join, it is a straight line. The files are written in your browser: nothing is sent to a server. The GeoPackage has no spatial index; QGIS builds one when you ask it to. Cable car and ferry lines, imported GTFS lines and the layout inside a depot are not exported yet.

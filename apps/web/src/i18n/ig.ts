@@ -287,6 +287,11 @@ export const ig: Messages = {
   "gis.areas": "See mpaghara ma ọ bụ bubata otu site na OpenStreetMap",
   "gis.streets": "Nhazi okporo ụzọ: ụzọ bọs, igwe kwụ otu ebe na tram, ọsọ, waya elu",
   "gis.walk": "Mkpuchi ije ụkwụ nkeji 15 na oghere",
+  "gisx.title": "Bupụ netwọk maka GIS",
+  "gisx.intro":
+    "Ahịrị okporo ụzọ na ebe nkwụsị, ahịrị ụgbọ okporo ígwè, ọdụ na okporo ígwè, na depo ya na njirimara ha, na WGS 84. Ọ na-emepe na QGIS, ArcGIS na CAD.",
+  "gisx.empty": "Ọ nweghị ihe a ga-ebupụ ugbu a: buru ụzọ see ahịrị.",
+  "gisx.failed": "Mbupụ dara ada: {error}",
   "gis.spacing": "Oghere n'etiti ebe nkwụsị",
 
   "tables.title": "Tebụl",
