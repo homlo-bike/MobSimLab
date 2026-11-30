@@ -68,7 +68,7 @@ const schema = z.object({
     z.url({ protocol: /^https$/ }).default("https://download.geofabrik.de"),
   ),
   MOBSIMLAB_GEOFABRIK_CACHE_DAYS: num(0, 365, 7),
-  MOBSIMLAB_DEM_MAX_AREA_KM2: num(1, 1_000_000, 20_000),
+  MOBSIMLAB_DEM_MAX_AREA_KM2: num(1, 1_000_000, 50_000),
   MOBSIMLAB_DEM_UPLOAD_MAX_MB: num(1, 50_000, 500),
   MOBSIMLAB_DEM_UPLOAD_MAX_CELLS: num(10_000, 500_000_000, 25_000_000),
   MOBSIMLAB_OSM_TOOL_TIMEOUT_MIN: num(1, 24 * 60, 120),
