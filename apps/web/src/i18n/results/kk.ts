@@ -23,4 +23,5 @@ export const resultsKk = {
   "results.min": "{n} мин",
   "results.waitingMapData": "OpenStreetMap карта деректері күтілуде",
   "results.done": "Дайын",
+  "results.staleBar": "Кестелер, шығындар, қозғалыс кестелері және сызба ескірген: теміржол өзгерді.",
 } satisfies ResultsMessages;

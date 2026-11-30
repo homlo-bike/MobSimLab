@@ -14,7 +14,13 @@ import { type LiveData, setDataProject, setTerrainImports, watchLiveData } from 
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import { CalcProgressBar, NotCalculatedNotice, useCalcBusy, useCalcJob } from "../projects/CalcProgress";
+import {
+  CalcProgressBar,
+  NotCalculatedNotice,
+  OutOfDateBar,
+  useCalcBusy,
+  useCalcJob,
+} from "../projects/CalcProgress";
 import { cancelCalculations } from "../projects/calcProgress";
 import { calculateInBackground } from "../features/timetables/railPublish";
 import { projectTimetable } from "../features/benefits/timetable";
@@ -585,6 +591,16 @@ export function Workspace({
   }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
+  // The railway was changed since the project opened: its results may be out of date now, which the bar at the
+  // bottom says on every tab (the project's saved answers are read for that, as when a tab that calculates shows).
+  const railwayAtOpen = useRef<{ project: string; doc: Network | null } | null>(null);
+  const [railwayChanged, setRailwayChanged] = useState<string | null>(null);
+  useEffect(() => {
+    if (!drawings.loaded) return;
+    if (railwayAtOpen.current?.project !== projectId)
+      railwayAtOpen.current = { project: projectId, doc: railway };
+    else if (railwayAtOpen.current.doc !== railway) setRailwayChanged(projectId);
+  }, [drawings.loaded, projectId, railway]);
   // Tables, Costs, Timetables and Schematic calculate from the railway as last calculated: after a change they
   // show the last results, marked out of date, until the planner recalculates.
   const calculated = useCalculatedDoc(
@@ -593,7 +609,7 @@ export function Workspace({
     railway,
     drawings.loaded,
     noTrack,
-    tab === "schematic" || tab === "tables" || tab === "preferences",
+    tab === "schematic" || tab === "tables" || tab === "preferences" || railwayChanged === projectId,
   );
   // While they calculate, one progress bar counts their steps; a railway nothing was worked out from yet waits
   // for the planner's Calculate.
@@ -2154,6 +2170,9 @@ export function Workspace({
           </aside>
         )}
       </main>
+      {calculated.stale && !calcBusy && tab !== "schematic" && tab !== "tables" && (
+        <OutOfDateBar onRecalculate={startCalculation} />
+      )}
       <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}

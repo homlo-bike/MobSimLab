@@ -24,4 +24,6 @@ export const resultsZu = {
   "results.min": "{n} min",
   "results.waitingMapData": "Kulindwe idatha yemephu evela ku-OpenStreetMap",
   "results.done": "Kuqediwe",
+  "results.staleBar":
+    "Amathebula, izindleko, izinhlelo zezikhathi nomdwebo sekuphelelwe yisikhathi: ujantshi ushintshile.",
 } satisfies ResultsMessages;
