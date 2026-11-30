@@ -6,6 +6,8 @@ In the **GIS** tab, switch to **Population** to bring population data into the p
 
 The project area is the polygons you draw when you create the project, changed in **Project preferences**, **Project area**. Their edges are dashed lines on the map. Imports keep only the cells whose centre lies in a polygon, and the polygons together may cover at most 10,000 km². For WorldPop and GHSL, cells in polygons set to **Main roads and railways only** are summed into 1 km (30″) cells; cells in Full polygons keep their size.
 
+When you save a new project area, WorldPop is downloaded for it unless a ready grid layer already holds the whole area. When you make the area smaller, the WorldPop layer that was downloaded for the larger area is replaced: a layer for the smaller area is downloaded for the same year, and once it is ready it takes the place of the old one, also as the layer the project uses if the old one was. Until then, and if the download fails, the old layer stays. Layers you imported yourself in this view, renamed or uploaded are never replaced.
+
 ## Import WorldPop or GHSL
 
 - **WorldPop**: the constrained 100 m grid, for a year from 2015 to 2030.

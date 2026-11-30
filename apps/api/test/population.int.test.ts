@@ -9,6 +9,7 @@ import { GhslClient } from "../src/gateway/ghsl.client";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { WorldPopClient } from "../src/gateway/worldpop.client";
 import { converterFor } from "../src/population/crs";
+import { PopulationLayersService } from "../src/population/layers.service";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -399,5 +400,32 @@ describe("population layers", () => {
         "project.population_layer_deleted",
       ]),
     );
+  });
+
+  it("lets the layer downloaded for a smaller area take the place of the earlier one", async () => {
+    await as("alice").put(`${base()}/primary`, { layerId: worldpop });
+    const me = (await as("alice").get("/api/auth/me")).body.user;
+    const actor = { userId: me.id as string, role: me.role as never, ipHash: null, requestId: null };
+    // What saving a smaller area does (projects/area.service.ts): an import that follows the area.
+    const started = await app
+      .get(PopulationLayersService)
+      .startImport(
+        actor,
+        project,
+        { source: "worldpop", confidence: "medium", year: 2020 },
+        { replaces: worldpop },
+      );
+    expect(started.options).toMatchObject({ auto: true, year: 2020 });
+    expect((started.options.polygons as unknown[]).length).toBe(1);
+    await waitReady(started.id);
+    let layers: { id: string; status: string; isPrimary: boolean }[] = [];
+    for (let i = 0; i < 100; i++) {
+      layers = (await as("alice").get(base())).body.layers;
+      if (!layers.some((l) => l.id === worldpop)) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    // The earlier layer is gone, and the new one is used by the project as that one was.
+    expect(layers.some((l) => l.id === worldpop)).toBe(false);
+    expect(layers.find((l) => l.id === started.id)).toMatchObject({ status: "ready", isPrimary: true });
   });
 });
