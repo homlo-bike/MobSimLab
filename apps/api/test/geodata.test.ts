@@ -319,4 +319,40 @@ describe("street tiles cut from a project's import", () => {
     await two.tileXml("p1", "walk", box);
     expect(filteredXml).toHaveBeenCalledTimes(2);
   });
+
+  it("leaves railways outside the import's polygons to the live source, and streets as imported", async () => {
+    const filteredXml = vi.fn(async () => "<osm/>");
+    // Two city polygons far apart: the import's bounds span the country between them.
+    const square = (w: number, s: number) => ({
+      id: `a${w}`,
+      name: "City",
+      detail: "full",
+      ring: [
+        [w, s],
+        [w + 0.2, s],
+        [w + 0.2, s + 0.2],
+        [w, s + 0.2],
+        [w, s],
+      ],
+    });
+    const imports = {
+      onChange: () => undefined,
+      current: async () => ({
+        id: "run-1",
+        bbox: [36, 33, 38.2, 36.2],
+        options: { area: [square(36, 33), square(38, 36)] },
+      }),
+      osmTools: { filteredXml },
+      extractPath: () => "/data/extract.osm.pbf",
+    } as unknown as GeodataService;
+    const reader = new GeodataReader({} as Database, imports);
+    const between: [number, number, number, number] = [37, 34.5, 37.02, 34.52];
+    const inside: [number, number, number, number] = [36.05, 33.05, 36.07, 33.07];
+    const onTheEdge: [number, number, number, number] = [36.19, 33.05, 36.21, 33.07];
+    expect(await reader.tileXml("p1", "rail", between)).toBeNull();
+    expect(await reader.tileXml("p1", "rail", inside)).toBe("<osm/>");
+    // A tile the edge runs through is still the import's: ways there were kept whole.
+    expect(await reader.tileXml("p1", "rail", onTheEdge)).toBe("<osm/>");
+    expect(await reader.tileXml("p1", "road", between)).toBe("<osm/>");
+  });
 });

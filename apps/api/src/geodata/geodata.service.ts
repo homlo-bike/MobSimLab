@@ -968,8 +968,8 @@ async function writePolygons(work: string, polygons: readonly AreaPolygon[]): Pr
 }
 
 /** Purpose: the polygons an import covers (`options.area`); none for imports from before polygons. */
-function importPolygons(r: ImportRun): AreaPolygon[] {
-  return storedPolygons(r.options.area);
+export function importPolygons(r: ImportRun): AreaPolygon[] {
+  return storedPolygons(r.options?.area);
 }
 
 /** Purpose: the elevation tiles touching the polygons; all of them without polygons. */
