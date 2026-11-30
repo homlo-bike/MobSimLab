@@ -42,6 +42,13 @@ export const editorsJa = {
   "rail.islandPlatforms": "島式ホーム",
   "rail.drawingTrack": "線路を描画中",
   "rail.newTrack": "新しい線路",
+  "rail.import.button": "線路の形状を取り込む…",
+  "rail.import.hint":
+    "GeoJSON、KML、KMZ。ファイルの各ラインが、上の設定の線路になります。駅と分岐器は作成されません。",
+  "rail.import.done": "取り込みました。線路: {tracks}。折れ点: ファイルの {read} 点のうち {points} 点。",
+  "rail.import.unreadable": "ファイルを GeoJSON、KML、KMZ として読み込めませんでした。",
+  "rail.import.noLines": "ファイルにラインがありません。",
+  "rail.import.tooLarge": "ファイルが大きすぎます。最大 50 MB、2,000 ライン、折れ点 20,000 点までです。",
   "rail.tracks": "線路数",
   "rail.single": "単線",
   "rail.double": "複線",
@@ -1331,6 +1338,9 @@ export const editorsJa = {
   "admin.group": "グループ",
   "admin.add": "追加",
   "admin.chainOk": "監査チェーンを検証しました：変更・削除された記録はありません。",
+  "admin.logLevel": "サーバーのログレベル",
+  "admin.logLevelHint":
+    "すぐに適用され、サーバーの再起動まで有効です。再起動後は再び {start} で始まります。DEBUG では、すべてのリクエストが所要時間とともに記録されます。",
   "admin.chainBroken": "監査チェーンが記録 {n} で途切れています。記録が改ざんされた可能性があります。",
   "admin.older": "さらに読み込む",
   "capacity.period.am": "朝ラッシュ",

@@ -4,7 +4,7 @@ In the **GIS** tab, switch to **Population** to bring population data into the p
 
 ## Project area
 
-The project area is the polygons you draw when you create the project, changed in **Project preferences**, **Project area**. Their edges are dashed lines on the map. Imports keep only the cells whose centre lies in a polygon, and the polygons together may cover at most 10,000 km². For WorldPop and GHSL, cells in polygons set to **Main roads and railways only** are summed into 1 km (30″) cells; cells in Full polygons keep their size.
+The project area is the polygons you draw when you create the project, changed in **Project preferences**, **Project area**. Their edges are dashed lines on the map. Imports keep only the cells whose centre lies in a polygon, and the polygons together may cover at most 10,000 km² (ground under several polygons counts once). For larger projects, such as a national rail corridor, the administrator can raise this limit with `MOBSIMLAB_POPULATION_MAX_AREA_KM2` (up to 1,000,000 km²); the notice in the panel says so. For WorldPop and GHSL, cells in polygons set to **Main roads and railways only** are summed into 1 km (30″) cells; cells in Full polygons keep their size.
 
 When you save a new project area, WorldPop is downloaded for it unless a ready grid layer already holds the whole area. When you make the area smaller, the WorldPop layer that was downloaded for the larger area is replaced: a layer for the smaller area is downloaded for the same year, and once it is ready it takes the place of the old one, also as the layer the project uses if the old one was. Until then, and if the download fails, the old layer stays. Layers you imported yourself in this view, renamed or uploaded are never replaced.
 
@@ -17,12 +17,12 @@ Choose the source, the year and your **confidence** in it, then **Import**. The 
 
 ## Upload your own data
 
-| File | What it holds |
-|------|---------------|
-| GeoTIFF (`.tif`) | A grid of people per cell, or people per km². You can keep only the cells in the project area. |
-| GeoJSON (`.geojson`, `.json`) | Zones (polygons) or points with a field holding the people, and optionally a zone id field. |
-| CSV with points | A longitude (or x) column, a latitude (or y) column and a people column. |
-| CSV with values per zone | A zone id column and a people column, joined to GeoJSON zones you uploaded before (for example census tables and their boundaries). |
+| File                          | What it holds                                                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| GeoTIFF (`.tif`)              | A grid of people per cell, or people per km². You can keep only the cells in the project area.                                      |
+| GeoJSON (`.geojson`, `.json`) | Zones (polygons) or points with a field holding the people, and optionally a zone id field.                                         |
+| CSV with points               | A longitude (or x) column, a latitude (or y) column and a people column.                                                            |
+| CSV with values per zone      | A zone id column and a people column, joined to GeoJSON zones you uploaded before (for example census tables and their boundaries). |
 
 Give the layer a name, its licence, source address, citation, reference year and confidence. The coordinate system is read from the file; if it has none, or the wrong one, enter it as `EPSG:nnnn`, a PROJ string or the text of the `.prj` file. Files can be up to 200 MB.
 

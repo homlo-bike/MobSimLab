@@ -10,6 +10,7 @@ import {
   estimateArea,
   pointInRing,
   polygonsCover,
+  polygonsKm2,
   polygonsGeoJson,
   ringAreaKm2,
   ringMeetsBox,
@@ -182,5 +183,25 @@ describe("what follows the polygons", () => {
     expect(g.features[0].geometry.type).toBe("MultiPolygon");
     expect(g.features[0].geometry.coordinates).toHaveLength(2);
     expect(g.features[0].geometry.coordinates[1][0][0]).toEqual([3, 3]);
+  });
+
+  it("counts ground under several polygons once in the total area (#321)", () => {
+    const corridor = square(36, 33, 1);
+    const whole = ringAreaKm2(corridor);
+    // A city box wholly inside the corridor adds nothing; the estimate's total follows.
+    const inside = square(36.4, 33.4, 0.2);
+    expect(polygonsKm2([{ ring: corridor }, { ring: inside }])).toBeCloseTo(whole, 1);
+    expect(estimateArea([poly("a1", corridor), poly("a2", inside)]).areaKm2).toBeCloseTo(whole, 1);
+    // Half inside, half outside: the outside half is added.
+    const half = square(36.9, 33.4, 0.2);
+    const added = polygonsKm2([{ ring: corridor }, { ring: half }]) - whole;
+    expect(added / ringAreaKm2(half)).toBeCloseTo(0.5, 2);
+    // Apart: exactly the sum. Each polygon still reports its own area.
+    const apart = square(38, 33, 0.5);
+    expect(polygonsKm2([{ ring: corridor }, { ring: apart }])).toBe(whole + ringAreaKm2(apart));
+    const est = estimateArea([poly("a1", corridor), poly("a2", inside)]);
+    expect(est.polygons[1]!.areaKm2).toBeCloseTo(ringAreaKm2(inside), 1);
+    // Three on top of one another count once.
+    expect(polygonsKm2([{ ring: corridor }, { ring: corridor }, { ring: corridor }])).toBeCloseTo(whole, 1);
   });
 });

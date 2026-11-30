@@ -10,7 +10,8 @@ export const populationSw = {
   "pop.failed": "Matabaka ya idadi ya watu hayakuweza kupakiwa: {error}",
   "pop.retry": "Jaribu tena",
   "pop.area.title": "Eneo la mradi",
-  "pop.area.tooLarge": "Uletaji hufunika km² {max} kwa zaidi; punguza ukingo au chora kidogo.",
+  "pop.area.tooLarge":
+    "Uletaji hufunika km² {max} kwa zaidi; punguza ukingo au chora kidogo. Msimamizi anaweza kuongeza kikomo hiki.",
   "pop.primary.title": "Idadi ya watu inayotumiwa na mradi",
   "pop.primary.hint": "Ramani ya kelele, uchambuzi wa kutembea na majedwali ya manufaa husoma tabaka hili.",
   "pop.primary.live": "WorldPop, inayosomwa moja kwa moja kwa kila eneo (chaguo-msingi)",

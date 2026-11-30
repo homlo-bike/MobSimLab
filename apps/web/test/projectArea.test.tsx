@@ -151,6 +151,29 @@ describe("area window", () => {
     ]);
   });
 
+  it("totals the area at once when a polygon is closed, and marks the download as pending until it is known (#320)", async () => {
+    // A server that takes its time: the answer comes only when the test lets it.
+    let answer: (() => void) | null = null;
+    const estimate = vi.fn(
+      (ps: AreaPolygon[]) => new Promise<AreaEstimate>((done) => (answer = () => done(estimateOf(ps)))),
+    );
+    render(<AreaWindow initial={[]} estimate={estimate} onSave={() => {}} onClose={() => {}} />);
+    await waitFor(() => expect(maps[0]?.handlers.has("click")).toBe(true));
+    const stat = (label: string) => screen.getByText(label, { selector: "div" }).parentElement!;
+    expect(stat("Area").textContent).toContain("0 km²");
+    for (const [x, y] of square(36.2, 33.45, 0.15).slice(0, 4)) await clickMap(x!, y!);
+    fireEvent.keyDown(document.body, { key: "Enter" });
+    await screen.findByRole("button", { name: /Area 1/ });
+    // The area does not wait for the server (ground under several polygons counted once, as the server does).
+    const km2 = Math.round(ringAreaKm2(square(36.2, 33.45, 0.15)));
+    expect(stat("Area").textContent).toContain(`${km2} km²`);
+    expect(stat("Estimated download").getAttribute("aria-busy")).toBe("true");
+    await waitFor(() => expect(estimate).toHaveBeenCalled());
+    await act(async () => answer!());
+    await waitFor(() => expect(stat("Estimated download").getAttribute("aria-busy")).toBeNull());
+    expect(stat("Estimated download").textContent).toContain("60 MB");
+  });
+
   it("closes a polygon by clicking its first corner, and searching only moves the map", async () => {
     const search = vi.fn(async () => [
       {

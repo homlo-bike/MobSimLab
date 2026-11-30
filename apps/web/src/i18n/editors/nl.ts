@@ -45,6 +45,13 @@ export const editorsNl = {
   "rail.islandPlatforms": "Eilandperrons",
   "rail.drawingTrack": "Spoor tekenen",
   "rail.newTrack": "Nieuw spoor",
+  "rail.import.button": "Spoorgeometrie importeren…",
+  "rail.import.hint":
+    "GeoJSON, KML of KMZ. Elke lijn in het bestand wordt een spoor met de instellingen hierboven. Stations en wissels worden niet aangemaakt.",
+  "rail.import.done": "Geïmporteerd. Sporen: {tracks}. Hoekpunten: {points} van {read} in het bestand.",
+  "rail.import.unreadable": "Het bestand kon niet als GeoJSON, KML of KMZ worden gelezen.",
+  "rail.import.noLines": "Het bestand bevat geen lijnen.",
+  "rail.import.tooLarge": "Het bestand is te groot: hoogstens 50 MB, 2.000 lijnen en 20.000 hoekpunten.",
   "rail.tracks": "Sporen",
   "rail.single": "Enkel",
   "rail.double": "Dubbel",
@@ -1398,6 +1405,9 @@ export const editorsNl = {
   "admin.group": "Groep",
   "admin.add": "Toevoegen",
   "admin.chainOk": "Auditketen gecontroleerd: geen enkel record is gewijzigd of verwijderd.",
+  "admin.logLevel": "Logniveau van de server",
+  "admin.logLevelHint":
+    "Geldt direct en tot de server opnieuw start; daarna begint hij weer met {start}. Bij DEBUG wordt elk verzoek met zijn duur gelogd.",
   "admin.chainBroken": "Auditketen verbroken bij record {n}. Er is mogelijk met records geknoeid.",
   "admin.older": "Oudere laden",
   "capacity.period.am": "Ochtendspits",

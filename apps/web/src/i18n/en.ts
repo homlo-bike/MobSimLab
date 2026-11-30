@@ -306,6 +306,7 @@ export const en = {
   "prefs.delayDefault": "Assumption library: {value} %",
   "prefs.delayReset": "Use the library value",
   "prefs.reason": "Reason for this value (optional)",
+  "prefs.outsideRange": "Outside the assumption library's range. Check the value.",
   "prefs.stationsTitle": "Stations",
   "prefs.stationsIntro":
     "Stops with the same name within this distance count as one station in the schematic map, the journey planner and the benefits and ridership tables.",

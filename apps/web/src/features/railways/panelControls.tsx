@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef, useState } from "react";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import { LEVELS, RAIL_MODES } from "./modes";
@@ -25,6 +26,12 @@ export function Row({ label, children }: { label: string; children: React.ReactN
   );
 }
 
+/**
+ * Purpose: one number of the panel. What the planner types stays in the field as typed: a number that needs no
+ * correction is taken at once, one that would be held at `min` or wrapped (half typed, usually) only when the
+ * field is left or Enter is pressed. Typing 220 over a selection used to give 2020, because the first "2" was
+ * raised to 20 under the cursor. A value outside `plausible` is taken and flagged.
+ */
 export function Num({
   value,
   onChange,
@@ -33,6 +40,7 @@ export function Num({
   step = 1,
   label,
   wrap,
+  plausible,
 }: {
   value: number;
   onChange: (v: number) => void;
@@ -42,25 +50,55 @@ export function Num({
   label: string;
   /** An angle: any number is taken and wrapped into 0 … wrap (−139° becomes 221°) instead of clamped to `min`. */
   wrap?: number;
+  /** The assumption library's range for this value: outside it the field is flagged, not refused. */
+  plausible?: readonly [number, number];
 }) {
+  const { t } = useI18n();
+  const hintId = useId();
+  const [typed, setTyped] = useState<{ text: string; taken: boolean } | null>(null);
+  const parse = (text: string) => {
+    // A field left empty or half typed (a lone "-") keeps its value.
+    const v = Number(text.replace(",", "."));
+    return text.trim() === "" || !Number.isFinite(v) ? null : v;
+  };
+  const commit = () => {
+    setTyped(null);
+    const v = typed && !typed.taken ? parse(typed.text) : null;
+    if (v !== null) onChange(wrapOrClamp(v, min, wrap));
+  };
+  // Text that was taken shows only while it still is the value: another control may have changed it since.
+  const text = typed && (!typed.taken || parse(typed.text) === value) ? typed.text : null;
+  const outside = plausible !== undefined && (value < plausible[0] - 1e-9 || value > plausible[1] + 1e-9);
   return (
-    <span className="flex items-center gap-1">
-      <input
-        type="number"
-        aria-label={label}
-        min={wrap ? undefined : min}
-        step={step}
-        value={Math.round(value * 10) / 10}
-        onChange={(e) => {
-          // While a number is half typed (a lone "-"), the field reads "": keep the value until it is a number.
-          if (e.target.value.trim() === "") return;
-          const v = Number(e.target.value);
-          if (!Number.isFinite(v)) return;
-          onChange(wrapOrClamp(v, min, wrap));
-        }}
-        className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
-      />
-      <span className="w-7 text-slate-500">{unit}</span>
+    <span className="flex flex-col items-end gap-0.5">
+      <span className="flex items-center gap-1">
+        <input
+          type="number"
+          aria-label={label}
+          aria-invalid={outside || undefined}
+          aria-describedby={outside ? hintId : undefined}
+          min={wrap ? undefined : min}
+          step={step}
+          value={text ?? Math.round(value * 10) / 10}
+          onChange={(e) => {
+            const v = parse(e.target.value);
+            const taken = v !== null && wrapOrClamp(v, min, wrap) === v;
+            setTyped({ text: e.target.value, taken });
+            if (taken && v !== value) onChange(v);
+          }}
+          onBlur={commit}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") commit();
+          }}
+          className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
+        />
+        <span className="w-7 text-slate-500">{unit}</span>
+      </span>
+      {outside && (
+        <span id={hintId} role="status" className="max-w-44 text-end text-xs font-semibold text-amber-800">
+          {t("prefs.outsideRange")}
+        </span>
+      )}
     </span>
   );
 }
@@ -144,5 +182,55 @@ export function ModeRow({ value, onChange }: { value: RailMode; onChange: (m: Ra
         ))}
       </select>
     </Row>
+  );
+}
+
+/** Longest note kept on a station, track or switch. */
+export const NOTE_MAX = 4000;
+
+/**
+ * The planner's own notes on a station, track or switch (#325): why it is there, where a figure comes from.
+ * Inputs: the note as stored and a setter (undefined clears it). The text is kept here while it is typed and
+ * handed over when the field is left, because every change to the drawing is worked out again.
+ */
+export function Notes({
+  value,
+  onChange,
+}: {
+  value: string | undefined;
+  onChange: (v: string | undefined) => void;
+}) {
+  const { t } = useI18n();
+  const id = useId();
+  const [typed, setTyped] = useState<{ text: string; of: string } | null>(null);
+  const stored = value ?? "";
+  // A note typed for another value of the drawing (undo, another element in the same place) is dropped.
+  const text = typed && typed.of === stored ? typed.text : stored;
+  const keep = () => {
+    const next = text.trim();
+    if (next !== stored) onChange(next || undefined);
+  };
+  // Also when the panel closes under the cursor (Escape, another element picked with the keyboard).
+  const last = useRef(keep);
+  last.current = keep;
+  useEffect(() => () => last.current(), []);
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-slate-700">
+        {t("fleet.field.notes")}
+      </label>
+      <textarea
+        id={id}
+        rows={text.length > 80 || text.includes("\n") ? 4 : 2}
+        maxLength={NOTE_MAX}
+        className={`${field} w-full`}
+        value={text}
+        onChange={(e) => setTyped({ text: e.target.value, of: stored })}
+        onBlur={() => {
+          keep();
+          setTyped(null);
+        }}
+      />
+    </div>
   );
 }

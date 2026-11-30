@@ -12,6 +12,8 @@ import type { AppConfig } from "../config/env";
 import { DATABASE, type Database } from "../db/database";
 import { DatabaseTransport } from "./db.transport";
 import { type AppLogger, createLogger, LOGGER } from "./logger";
+import { AuditService } from "../audit/audit.service";
+import { LogLevelController } from "./log-level.controller";
 import { LogsController } from "./logs.controller";
 import { NestWinstonLogger } from "./nest-logger";
 
@@ -78,7 +80,7 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
  */
 @Global()
 @Module({
-  controllers: [LogsController],
+  controllers: [LogsController, LogLevelController],
   providers: [
     {
       provide: LOGGER,
@@ -91,6 +93,7 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
       useFactory: (logger: AppLogger) => new NestWinstonLogger(logger),
     },
     LogMaintenance,
+    AuditService,
   ],
   exports: [LOGGER, NestWinstonLogger],
 })

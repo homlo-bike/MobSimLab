@@ -63,6 +63,9 @@ export const geodataEn = {
   "data.liveNotice":
     "{tiles} map tiles and {heights} heights came live from outside the project's imported data. They are kept for the project now; extend the import to cover the whole drawing.",
   "data.extendImport": "Extend the import in Map data",
+  "data.liveNoImport":
+    "No map data is imported for this project yet: {tiles} map tiles and {heights} heights were read live and are kept for the project now. Import the map data so the tools do not depend on the live services.",
+  "data.startImport": "Import map data",
   "data.hideLive": "Hide",
 };
 

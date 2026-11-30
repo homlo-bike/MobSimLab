@@ -11,7 +11,7 @@ export const populationId = {
   "pop.retry": "Coba lagi",
   "pop.area.title": "Area proyek",
   "pop.area.tooLarge":
-    "Impor mencakup paling banyak {max} km²; perkecil penyangga atau gambar lebih sedikit.",
+    "Impor mencakup paling banyak {max} km²; perkecil penyangga atau gambar lebih sedikit. Administrator dapat menaikkan batas ini.",
   "pop.primary.title": "Penduduk yang dipakai proyek",
   "pop.primary.hint": "Peta kebisingan, analisis jalan kaki, dan tabel manfaat membaca lapisan ini.",
   "pop.primary.live": "WorldPop, dibaca langsung untuk setiap area (bawaan)",

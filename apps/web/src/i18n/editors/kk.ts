@@ -43,6 +43,13 @@ export const editorsKk = {
   "rail.islandPlatforms": "Арал перрон",
   "rail.drawingTrack": "Жол сызылуда",
   "rail.newTrack": "Жаңа жол",
+  "rail.import.button": "Жол геометриясын импорттау…",
+  "rail.import.hint":
+    "GeoJSON, KML немесе KMZ. Файлдағы әр сызық жоғарыдағы баптаулармен жолға айналады. Станциялар мен бағыттамалар жасалмайды.",
+  "rail.import.done": "Импортталды. Жолдар: {tracks}. Бұрыш нүктелері: файлдағы {read} нүктенің {points}.",
+  "rail.import.unreadable": "Файлды GeoJSON, KML немесе KMZ ретінде оқу мүмкін болмады.",
+  "rail.import.noLines": "Файлда сызық жоқ.",
+  "rail.import.tooLarge": "Файл тым үлкен: ең көбі 50 МБ, 2000 сызық және 20 000 бұрыш нүктесі.",
   "rail.tracks": "Жолдар",
   "rail.single": "Бір",
   "rail.double": "Екі",
@@ -1387,6 +1394,9 @@ export const editorsKk = {
   "admin.group": "Топ",
   "admin.add": "Қосу",
   "admin.chainOk": "Аудит тізбегі тексерілді: ешбір жазба өзгертілмеген немесе алынбаған.",
+  "admin.logLevel": "Сервер журналының деңгейі",
+  "admin.logLevelHint":
+    "Бірден күшіне енеді және сервер қайта іске қосылғанша сақталады; содан кейін сервер қайтадан {start} деңгейімен басталады. DEBUG деңгейінде әр сұрау ұзақтығымен бірге жазылады.",
   "admin.chainBroken": "Аудит тізбегі {n} жазбада үзілген. Жазбалар бұрмаланған болуы мүмкін.",
   "admin.older": "Ескілерін жүктеу",
   "capacity.period.am": "Таңғы қарбалас",

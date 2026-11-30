@@ -153,6 +153,48 @@ describe("name suggestions", () => {
     ]);
   });
 
+  it("names a railway station after the place it serves before anything in the street (#326)", () => {
+    const features = [
+      feature("street", "Khaled Falah Street", 20),
+      feature("major_street", "Airport Road", 40),
+      feature("landmark", "Citadel", 300),
+      feature("place", "Amman", 2400),
+      feature("district", "Marka", 900),
+      feature("place", "Zarqa", 3600),
+    ];
+    // A street stop keeps its order: places come last and only within 500 m.
+    expect(suggestNames(at, features)[0]!.name).toBe("Citadel");
+    const list = suggestNames(at, features, { kind: "station" }).map((s) => s.name);
+    // The nearest district or settlement within 3 km first, then the rest; nothing from 3.6 km away.
+    expect(list).toEqual([
+      "Marka",
+      "Amman",
+      "Citadel",
+      "Khaled Falah Street / Airport Road",
+      "Airport Road",
+      "Khaled Falah Street",
+    ]);
+    // An existing railway station on the map still comes first.
+    expect(
+      suggestNames(at, [...features, feature("transit_station", "Mahatta", 450)], { kind: "station" })[0]!
+        .name,
+    ).toBe("Mahatta");
+    // In open country, with no place within 3 km, a street within 500 m is still better than "Station 3".
+    expect(suggestNames(at, [features[0]!, features[5]!], { kind: "station" }).map((s) => s.name)).toEqual([
+      "Khaled Falah Street",
+    ]);
+    expect(
+      nameForNewPlace(at, { places: [], features, fallback: "Station 1", kind: "station" }),
+    ).toMatchObject({ name: "Marka", reason: "suggested" });
+  });
+
+  it("takes towns and cities as places for a station only", () => {
+    expect(labelCategory(label("place", { class: "town" }), "station")).toBe("place");
+    expect(labelCategory(label("place", { class: "city" }), "station")).toBe("place");
+    expect(labelCategory(label("place", { class: "town" }))).toBeNull();
+    expect(labelCategory(label("place", { class: "country" }), "station")).toBeNull();
+  });
+
   it("offers nothing farther than 500 m", () => {
     expect(suggestNames(at, [feature("landmark", "Far Tower", 900)])).toEqual([]);
   });

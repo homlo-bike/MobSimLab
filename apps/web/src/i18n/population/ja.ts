@@ -11,7 +11,7 @@ export const populationJa = {
   "pop.retry": "再試行",
   "pop.area.title": "プロジェクト区域",
   "pop.area.tooLarge":
-    "取り込みは最大 {max} km² までです。バッファを小さくするか、描く範囲を減らしてください。",
+    "取り込みは最大 {max} km² までです。バッファを小さくするか、描く範囲を減らしてください。 管理者はこの上限を引き上げられます。",
   "pop.primary.title": "プロジェクトが使う人口",
   "pop.primary.hint": "騒音マップ、徒歩分析、便益表はこのレイヤーを読みます。",
   "pop.primary.live": "WorldPop を区域ごとにその場で読む (既定)",

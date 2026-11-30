@@ -18,6 +18,7 @@ Say how a street is shared, where OpenStreetMap is missing or wrong, or to test 
    - **←** and **→** move the section, so a bus lane can go in the middle. **Duplicate** copies it, **Remove** takes it out.
 
    **+ Add section** adds an empty section after the selected one. **Start from a template** replaces the layout with a ready-made one: centre bus lanes behind kerbs, trams and people only, protected bike lanes, or trams with buses and cars beside them. **OSM default** goes back to OpenStreetMap's lanes.
+
 4. **Reliability and safety** says what the layout means for cars, buses, trams and cyclists. **Reset to OpenStreetMap** removes the setup.
 5. Setups are saved with the project, for everyone who opens it (see [Saving](street-line-tool.md#saving)). Setups an earlier release kept only in your browser move into the project the first time you open it.
 

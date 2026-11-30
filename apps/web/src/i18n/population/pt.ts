@@ -10,7 +10,8 @@ export const populationPt = {
   "pop.failed": "Não foi possível carregar as camadas de população: {error}",
   "pop.retry": "Tentar de novo",
   "pop.area.title": "Área do projeto",
-  "pop.area.tooLarge": "As importações cobrem no máximo {max} km²; reduza a margem ou desenhe menos.",
+  "pop.area.tooLarge":
+    "As importações cobrem no máximo {max} km²; reduza a margem ou desenhe menos. Um administrador pode aumentar este limite.",
   "pop.primary.title": "População usada pelo projeto",
   "pop.primary.hint": "O mapa de ruído, a análise a pé e as tabelas de benefícios leem esta camada.",
   "pop.primary.live": "WorldPop, lido em direto para cada área (predefinido)",

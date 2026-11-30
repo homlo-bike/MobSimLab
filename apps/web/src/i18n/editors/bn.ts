@@ -44,6 +44,13 @@ export const editorsBn = {
   "rail.islandPlatforms": "দ্বীপ প্ল্যাটফর্ম",
   "rail.drawingTrack": "রেললাইন আঁকা হচ্ছে",
   "rail.newTrack": "নতুন রেললাইন",
+  "rail.import.button": "ট্র্যাকের জ্যামিতি আমদানি করুন…",
+  "rail.import.hint":
+    "GeoJSON, KML বা KMZ। ফাইলের প্রতিটি রেখা উপরের সেটিংসহ একটি ট্র্যাক হয়। স্টেশন ও পয়েন্ট তৈরি হয় না।",
+  "rail.import.done": "আমদানি হয়েছে। ট্র্যাক: {tracks}। কোণার বিন্দু: ফাইলের {read}-এর মধ্যে {points}।",
+  "rail.import.unreadable": "ফাইলটি GeoJSON, KML বা KMZ হিসেবে পড়া যায়নি।",
+  "rail.import.noLines": "ফাইলে কোনো রেখা নেই।",
+  "rail.import.tooLarge": "ফাইলটি খুব বড়: সর্বোচ্চ 50 MB, 2000 রেখা ও 20000 কোণার বিন্দু।",
   "rail.tracks": "রেললাইন",
   "rail.single": "একক",
   "rail.double": "দ্বৈত",
@@ -1364,6 +1371,9 @@ export const editorsBn = {
   "admin.group": "গ্রুপ",
   "admin.add": "যোগ করুন",
   "admin.chainOk": "অডিট শৃঙ্খল যাচাই হয়েছে: কোনো এন্ট্রি বদলানো বা সরানো হয়নি।",
+  "admin.logLevel": "সার্ভারের লগ স্তর",
+  "admin.logLevelHint":
+    "সঙ্গে সঙ্গে কার্যকর হয় এবং সার্ভার আবার চালু না হওয়া পর্যন্ত থাকে; এরপর সার্ভার আবার {start} দিয়ে শুরু হয়। DEBUG স্তরে প্রতিটি অনুরোধ তার সময়কালসহ লগ হয়।",
   "admin.chainBroken": "অডিট শৃঙ্খল এন্ট্রি {n}-এ ভেঙেছে। এন্ট্রিতে কারসাজি হয়ে থাকতে পারে।",
   "admin.older": "পুরোনো লোড করুন",
   "capacity.period.am": "সকালের পিক",

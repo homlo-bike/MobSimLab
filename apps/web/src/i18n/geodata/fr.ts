@@ -62,5 +62,8 @@ export const geodataFr = {
   "data.liveNotice":
     "{tiles} tuiles de carte et {heights} altitudes ont été lues en direct hors des données importées du projet. Elles sont désormais gardées pour le projet ; étendez l'import pour couvrir tout le dessin.",
   "data.extendImport": "Étendre l'import dans Données cartographiques",
+  "data.liveNoImport":
+    "Aucune donnée cartographique n'est encore importée pour ce projet : {tiles} tuiles de carte et {heights} altitudes ont été lues en direct et sont maintenant conservées dans le projet. Importez les données cartographiques pour que les outils ne dépendent pas des services en direct.",
+  "data.startImport": "Importer les données cartographiques",
   "data.hideLive": "Masquer",
 } satisfies GeodataMessages;

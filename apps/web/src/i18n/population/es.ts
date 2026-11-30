@@ -10,7 +10,8 @@ export const populationEs = {
   "pop.failed": "No se pudieron cargar las capas de población: {error}",
   "pop.retry": "Reintentar",
   "pop.area.title": "Área del proyecto",
-  "pop.area.tooLarge": "Las importaciones cubren como máximo {max} km²; reduzca el margen o dibuje menos.",
+  "pop.area.tooLarge":
+    "Las importaciones cubren como máximo {max} km²; reduzca el margen o dibuje menos. Un administrador puede subir este límite.",
   "pop.primary.title": "Población que usa el proyecto",
   "pop.primary.hint": "El mapa de ruido, el análisis a pie y las tablas de beneficios leen esta capa.",
   "pop.primary.live": "WorldPop, leído en directo para cada área (predeterminado)",

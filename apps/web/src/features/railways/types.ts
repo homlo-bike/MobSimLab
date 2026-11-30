@@ -68,6 +68,8 @@ export interface Station {
   features?: string[];
   /** The station re-uses an existing structure (an old station box or hall): costed as refurbished, not new. */
   existing?: boolean;
+  /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
+  note?: string;
 }
 
 export type Anchor =
@@ -111,6 +113,8 @@ export interface Track {
   mode?: RailMode | null;
   /** Storage tracks: what trains stand there for; absent = not set (inferred). */
   storage_role?: StorageRole | null;
+  /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
+  note?: string;
 }
 
 /** A stabling yard: storage tracks grouped as a rail depot (railway tool, track inspector). */
@@ -132,6 +136,8 @@ export interface Switch {
   side: 1 | -1;
   direction: 1 | -1;
   flip: boolean;
+  /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
+  note?: string;
 }
 
 export type SignalKind = "main" | "block" | "shunting" | "distant" | "speed" | "speed_warning";

@@ -724,7 +724,7 @@ function ShareField({
         </div>
         <span aria-hidden="true">%</span>
       </div>
-      <div className="flex w-full items-center gap-2 text-sm text-slate-500">
+      <div className="flex min-h-10 w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
         <span>{t("prefs.delayDefault", { value: pct(library) })}</span>
         {editable && value !== undefined && (
           <button
@@ -738,8 +738,8 @@ function ShareField({
             {t("prefs.delayReset")}
           </button>
         )}
+        {reason}
       </div>
-      {reason}
     </div>
   );
 }
@@ -835,7 +835,7 @@ function CurrencySection({
               className="text-end"
             />
           </div>
-          <div className="flex w-full flex-wrap items-center gap-2 text-sm text-slate-500">
+          <div className="flex min-h-10 w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
             <span>
               {state.worldBank
                 ? t("prefs.currencyWorldBank", {
@@ -860,13 +860,13 @@ function CurrencySection({
                 {t("prefs.currencyReset")}
               </button>
             )}
+            <ReasonField
+              valueId={RATE_PREF}
+              preferences={preferences}
+              editable={editable}
+              onPreferences={onPreferences}
+            />
           </div>
-          <ReasonField
-            valueId={RATE_PREF}
-            preferences={preferences}
-            editable={editable}
-            onPreferences={onPreferences}
-          />
         </div>
       )}
       {chosen && <p className="mt-3 text-sm text-slate-500">{t("prefs.currencyHow")}</p>}

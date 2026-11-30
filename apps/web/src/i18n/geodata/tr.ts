@@ -61,5 +61,8 @@ export const geodataTr = {
   "data.liveNotice":
     "{tiles} harita karosu ve {heights} yükseklik, projenin içe aktarılan verilerinin dışından canlı olarak geldi. Artık projede saklanıyorlar; içe aktarmayı tüm çizimi kapsayacak şekilde genişletin.",
   "data.extendImport": "Harita verilerinde içe aktarmayı genişlet",
+  "data.liveNoImport":
+    "Bu proje için henüz harita verisi içe aktarılmadı: {tiles} harita döşemesi ve {heights} yükseklik canlı okundu ve artık projede saklanıyor. Araçların canlı hizmetlere bağlı kalmaması için harita verisini içe aktarın.",
+  "data.startImport": "Harita verisini içe aktar",
   "data.hideLive": "Gizle",
 } satisfies GeodataMessages;

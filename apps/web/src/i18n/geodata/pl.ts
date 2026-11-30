@@ -61,5 +61,8 @@ export const geodataPl = {
   "data.liveNotice":
     "{tiles} kafelków mapy i {heights} wysokości pobrano na żywo spoza zaimportowanych danych projektu. Są teraz zapisane w projekcie; rozszerz import, aby objął cały rysunek.",
   "data.extendImport": "Rozszerz import w Danych mapy",
+  "data.liveNoImport":
+    "Dla tego projektu nie zaimportowano jeszcze danych mapy: {tiles} kafli mapy i {heights} wysokości odczytano na żywo i są teraz zachowane w projekcie. Zaimportuj dane mapy, aby narzędzia nie zależały od usług na żywo.",
+  "data.startImport": "Importuj dane mapy",
   "data.hideLive": "Ukryj",
 } satisfies GeodataMessages;

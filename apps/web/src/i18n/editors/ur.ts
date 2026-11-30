@@ -43,6 +43,13 @@ export const editorsUr = {
   "rail.islandPlatforms": "جزیرہ پلیٹ فارم",
   "rail.drawingTrack": "پٹری بنائی جا رہی ہے",
   "rail.newTrack": "نئی پٹری",
+  "rail.import.button": "پٹری کی جیومیٹری درآمد کریں…",
+  "rail.import.hint":
+    "GeoJSON، KML یا KMZ۔ فائل کی ہر لکیر اوپر کی ترتیبات کے ساتھ ایک پٹری بنتی ہے۔ اسٹیشن اور کانٹے نہیں بنائے جاتے۔",
+  "rail.import.done": "درآمد ہو گیا۔ پٹریاں: {tracks}۔ کونے کے نقطے: فائل کے {read} میں سے {points}۔",
+  "rail.import.unreadable": "فائل کو GeoJSON، KML یا KMZ کے طور پر نہیں پڑھا جا سکا۔",
+  "rail.import.noLines": "فائل میں کوئی لکیر نہیں۔",
+  "rail.import.tooLarge": "فائل بہت بڑی ہے: زیادہ سے زیادہ 50 MB، 2000 لکیریں اور 20000 کونے کے نقطے۔",
   "rail.tracks": "پٹریاں",
   "rail.single": "اکہری",
   "rail.double": "دوہری",
@@ -1372,6 +1379,9 @@ export const editorsUr = {
   "admin.group": "گروپ",
   "admin.add": "شامل کریں",
   "admin.chainOk": "آڈٹ زنجیر کی تصدیق ہو گئی: کوئی اندراج بدلا یا ہٹایا نہیں گیا۔",
+  "admin.logLevel": "سرور کی لاگ سطح",
+  "admin.logLevelHint":
+    "فوراً اور سرور کے دوبارہ شروع ہونے تک لاگو رہتی ہے؛ اس کے بعد سرور پھر {start} سے شروع ہوتا ہے۔ DEBUG پر ہر درخواست اپنے دورانیے کے ساتھ لاگ ہوتی ہے۔",
   "admin.chainBroken": "آڈٹ زنجیر اندراج {n} پر ٹوٹی ہے۔ ہو سکتا ہے اندراجات سے چھیڑ چھاڑ ہوئی ہو۔",
   "admin.older": "پرانے لوڈ کریں",
   "capacity.period.am": "صبح کا رش",
