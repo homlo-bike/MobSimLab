@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { DesignRulesSection } from "../src/workspace/DesignRules";
 import { ReasonField } from "../src/workspace/ReasonField";
 import {
   DESIGN_RULES,
@@ -18,6 +19,7 @@ import {
   withPref,
   withReason,
   reasonOf,
+  rulePrefId,
   withSwitches,
   withVehicles,
   LIBRARY_DEFAULT_TURNOUT,
@@ -75,6 +77,9 @@ describe("project preferences", () => {
     expect(screen.queryByRole("textbox")).toBeNull();
     const doc = withPref(null, id, 0.4);
     rerender(<ReasonField valueId={id} preferences={doc} editable onPreferences={onPreferences} />);
+    // One link at first, so that a changed value does not move the fields below it (#323).
+    expect(screen.queryByRole("textbox")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Reason for this value (optional)" }));
     const box = screen.getByRole("textbox", { name: "Reason for this value (optional)" });
     fireEvent.change(box, { target: { value: "Survey of 2026" } });
     expect(onPreferences).not.toHaveBeenCalled();
@@ -91,6 +96,32 @@ describe("project preferences", () => {
     );
     expect(screen.getByText(/Survey of 2026/)).toBeTruthy();
     expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("flags a design rule outside the library's range and keeps the row's height (#323)", () => {
+    const rule = DESIGN_RULES.find(
+      (r) => r.modes.regional_rail && r.modes.regional_rail.values[0] !== r.modes.regional_rail.values[2],
+    )!;
+    const [low, , high] = rule.modes.regional_rail.values;
+    const id = rulePrefId(rule, "regional_rail")!;
+    const show = (doc: PreferencesDoc | null) => (
+      <DesignRulesSection
+        projectModes={["regional_rail"]}
+        preferences={doc}
+        editable
+        onPreferences={() => {}}
+      />
+    );
+    const { rerender } = render(show(null));
+    expect(screen.queryByText(/Outside the assumption library's range/)).toBeNull();
+    rerender(show(withPref(null, id, (low + high) / 2)));
+    expect(screen.queryByText(/Outside the assumption library's range/)).toBeNull();
+    // The reason is one link in the hints row, not a new row of its own.
+    expect(screen.getAllByRole("button", { name: "Reason for this value (optional)" })).toHaveLength(1);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    rerender(show(withPref(null, id, low / 100)));
+    expect(screen.getByText(/Outside the assumption library's range/)).toBeTruthy();
+    expect(screen.getByLabelText(rule.label).getAttribute("aria-invalid")).toBe("true");
   });
 
   it("uses one same-name station distance: the project's, else the library's", () => {

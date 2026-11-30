@@ -314,6 +314,7 @@ export const uz: Messages = {
   "prefs.delayDefault": "Farazlar kutubxonasi: {value} %",
   "prefs.delayReset": "Kutubxona qiymatidan foydalanish",
   "prefs.reason": "Ushbu qiymat sababi (ixtiyoriy)",
+  "prefs.outsideRange": "Farazlar kutubxonasi oraligʻidan tashqarida. Qiymatni tekshiring.",
   "prefs.stationsTitle": "Stansiyalar",
   "prefs.stationsIntro":
     "Shu masofadagi bir xil nomli bekatlar sxematik xaritada, sayohat rejalashtiruvchida hamda foyda va yo'lovchilar jadvallarida bitta stansiya hisoblanadi.",
