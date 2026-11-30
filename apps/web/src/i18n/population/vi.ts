@@ -10,7 +10,8 @@ export const populationVi = {
   "pop.failed": "Không tải được các lớp dân số: {error}",
   "pop.retry": "Thử lại",
   "pop.area.title": "Khu vực dự án",
-  "pop.area.tooLarge": "Mỗi lần nhập phủ tối đa {max} km²; hãy giảm vùng đệm hoặc vẽ ít hơn.",
+  "pop.area.tooLarge":
+    "Mỗi lần nhập phủ tối đa {max} km²; hãy giảm vùng đệm hoặc vẽ ít hơn. Quản trị viên có thể nâng giới hạn này.",
   "pop.primary.title": "Dân số dự án sử dụng",
   "pop.primary.hint": "Bản đồ tiếng ồn, phân tích đi bộ và bảng lợi ích đọc lớp này.",
   "pop.primary.live": "WorldPop, đọc trực tiếp cho từng khu vực (mặc định)",

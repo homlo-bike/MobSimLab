@@ -10,7 +10,8 @@ export const populationKo = {
   "pop.failed": "인구 레이어를 불러오지 못했습니다: {error}",
   "pop.retry": "다시 시도",
   "pop.area.title": "프로젝트 구역",
-  "pop.area.tooLarge": "가져오기는 최대 {max} km²까지입니다. 버퍼를 줄이거나 덜 그리세요.",
+  "pop.area.tooLarge":
+    "가져오기는 최대 {max} km²까지입니다. 버퍼를 줄이거나 덜 그리세요. 관리자가 이 한도를 높일 수 있습니다.",
   "pop.primary.title": "프로젝트가 사용하는 인구",
   "pop.primary.hint": "소음 지도, 도보 분석, 편익 표가 이 레이어를 읽습니다.",
   "pop.primary.live": "구역마다 실시간으로 읽는 WorldPop (기본값)",

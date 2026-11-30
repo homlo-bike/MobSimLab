@@ -10,7 +10,8 @@ export const populationPl = {
   "pop.failed": "Nie udało się wczytać warstw ludności: {error}",
   "pop.retry": "Spróbuj ponownie",
   "pop.area.title": "Obszar projektu",
-  "pop.area.tooLarge": "Import obejmuje najwyżej {max} km²; zmniejsz bufor lub narysuj mniej.",
+  "pop.area.tooLarge":
+    "Import obejmuje najwyżej {max} km²; zmniejsz bufor lub narysuj mniej. Administrator może podnieść ten limit.",
   "pop.primary.title": "Ludność używana przez projekt",
   "pop.primary.hint": "Mapa hałasu, analiza dojścia pieszo i tabele korzyści czytają tę warstwę.",
   "pop.primary.live": "WorldPop, czytany na bieżąco dla każdego obszaru (domyślnie)",

@@ -11,7 +11,7 @@ export const populationDe = {
   "pop.retry": "Erneut versuchen",
   "pop.area.title": "Projektgebiet",
   "pop.area.tooLarge":
-    "Importe umfassen höchstens {max} km²; verkleinern Sie den Puffer oder zeichnen Sie weniger.",
+    "Importe umfassen höchstens {max} km²; verkleinern Sie den Puffer oder zeichnen Sie weniger. Die Administration kann diese Grenze anheben.",
   "pop.primary.title": "Vom Projekt verwendete Bevölkerung",
   "pop.primary.hint": "Die Lärmkarte, die Fußwegeanalyse und die Nutzentabellen lesen diese Ebene.",
   "pop.primary.live": "WorldPop, für jedes Gebiet live gelesen (Standard)",
