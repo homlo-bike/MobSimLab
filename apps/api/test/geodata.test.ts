@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { regionsCovering, regionsHolding } from "../src/gateway/geofabrik.client";
+import { GeofabrikClient, regionsCovering, regionsHolding } from "../src/gateway/geofabrik.client";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
@@ -120,6 +120,25 @@ describe("Geofabrik regions", () => {
       [7, 50.5],
     ];
     expect(regionsCovering(index, wide).map((r) => r.id)).toEqual(["koeln"]);
+  });
+
+  it("says why Geofabrik could not be reached, with the network's own code", async () => {
+    const refused = Object.assign(new TypeError("fetch failed"), {
+      cause: Object.assign(new Error("connect ECONNREFUSED 95.217.63.98:443"), { code: "ECONNREFUSED" }),
+    });
+    const client = new GeofabrikClient({
+      baseUrl: "https://download.geofabrik.de",
+      dir: "/nonexistent/geofabrik",
+      cacheDays: 7,
+      maxBytes: 1e6,
+      timeoutMs: 1000,
+      fetchImpl: vi.fn(async () => {
+        throw refused;
+      }) as unknown as typeof fetch,
+    });
+    await expect(client.regions([6.9, 50.8, 7.1, 50.9])).rejects.toThrow(
+      "Geofabrik is unreachable: fetch failed (ECONNREFUSED)",
+    );
   });
 });
 
