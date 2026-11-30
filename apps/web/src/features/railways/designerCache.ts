@@ -138,7 +138,9 @@ export type AwayCall =
   | { method: "build"; args: [doc: string, draft: number] }
   | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
   | { method: "missing_terrain_tiles"; args: [] }
-  | { method: "publish_lines"; args: [lines: string, serviceId: string] };
+  | { method: "publish_lines"; args: [lines: string, serviceId: string] }
+  | { method: "publish_lines_with"; args: [lines: string, serviceId: string, options: string] }
+  | { method: "topology"; args: [] };
 
 /**
  * Purpose: {@link CachedDesigner} for an engine that runs elsewhere (a Web Worker), so building and planning a
@@ -153,6 +155,10 @@ export class CachedDesignerAway {
   private inputs: string;
   private built = "";
   private behind: AwayCall[] = [];
+  /** The skipped calls sent so far have all been answered when this resolves. */
+  private caught: Promise<void> = Promise.resolve();
+  /** The topology of a build, asked for once. */
+  private topo: { built: string; value: Promise<string> } | null = null;
 
   constructor(
     private readonly run: (call: AwayCall) => Promise<string>,
@@ -161,11 +167,15 @@ export class CachedDesignerAway {
     this.inputs = hashText(`engine\u0000${version}`);
   }
 
-  /** Purpose: run the calls skipped so far, in order. */
-  private async catchUp() {
+  /** Purpose: run the calls skipped so far, in order (also when several answers are asked for at once). */
+  private catchUp(): Promise<void> {
     const calls = this.behind;
     this.behind = [];
-    for (const c of calls) await this.run(c);
+    if (calls.length)
+      this.caught = this.caught.then(async () => {
+        for (const c of calls) await this.run(c);
+      });
+    return this.caught;
   }
 
   /** Purpose: add a terrain tile (heights as JSON text); the next build has its gradients. */
@@ -201,11 +211,41 @@ export class CachedDesignerAway {
     return out;
   }
 
-  publishLines(lines: string, serviceId: string): Promise<string> {
-    return this.fromBuild(publishToken(lines, serviceId), {
-      method: "publish_lines",
-      args: [lines, serviceId],
-    });
+  /** Purpose: the topology of the last build (asked of the engine once per build; not kept). */
+  private topology(): Promise<string> {
+    if (this.topo?.built !== this.built) {
+      const value = this.catchUp().then(() => this.run({ method: "topology", args: [] }));
+      this.topo = { built: this.built, value };
+    }
+    return this.topo.value;
+  }
+
+  /**
+   * Purpose: plan and publish a day's service lines on the last build.
+   * Inputs: the lines, day type and options as for `CachedDesigner.publishLines`; `plan`, when given, plans on
+   * the build's topology elsewhere (a worker of its own, so several day types are planned at once).
+   */
+  async publishLines(
+    lines: string,
+    serviceId: string,
+    options?: string,
+    plan?: (topology: string) => Promise<string>,
+  ): Promise<string> {
+    const token = publishToken(lines, serviceId, options);
+    if (!plan)
+      return this.fromBuild(
+        token,
+        options === undefined
+          ? { method: "publish_lines", args: [lines, serviceId] }
+          : { method: "publish_lines_with", args: [lines, serviceId, options] },
+      );
+    const built = this.built;
+    const key = hashText(`${built}\u0000${token}`);
+    const v = built ? recall(key) : undefined;
+    if (v !== undefined) return v;
+    const out = await plan(await this.topology());
+    if (built) remember(key, out);
+    return out;
   }
 
   missingTerrainTiles(): Promise<string> {
