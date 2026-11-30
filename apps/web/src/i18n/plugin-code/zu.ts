@@ -42,7 +42,7 @@ export const pluginCodeZu = {
   "map.overlays": "Okumbozayo",
   "maplayers.title": "Izendlalelo zebalazwe ze-WMS, WMTS ne-XYZ",
   "maplayers.intro":
-    "Engeza izendlalelo zebalazwe ezivela kumasevisi e-WMS, WMTS noma amathayela e-XYZ, njengamabalazwe e-topography noma ukumbozwa komhlaba. Amalungu azibona esikhethini sezendlalelo sebalazwe kumaphrojekthi asebenzisa le plugin. Amathayela adlula kule MobSimLab, ngakho iziphequluli azilokothi zibone imininingwane yokungena, futhi amathayela awagcinwa. Izendlalelo kufanele zinikezwe nge-Web Mercator (EPSG:3857).",
+    "Engeza izendlalelo zebalazwe ezivela kumasevisi e-WMS, WMTS noma amathayela e-XYZ, njengamabalazwe e-topography noma ukumbozwa komhlaba. Amalungu azibona esikhethini sezendlalelo sebalazwe kumaphrojekthi asebenzisa le plugin. Amathayela adlula kule MobSimLab, ngakho iziphequluli azilokothi zibone imininingwane yokungena. Amathayela ahlala kumemori ihora elilodwa kuphela futhi awalokothi abhalwe kudiski. Izendlalelo kufanele zinikezwe nge-Web Mercator (EPSG:3857).",
   "maplayers.none": "Awekho amasevisi asengeziwe.",
   "maplayers.layers": "Izendlalelo: {list}",
   "maplayers.asBasemap": "Ibalazwe eliyisisekelo",

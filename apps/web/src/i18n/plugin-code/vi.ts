@@ -42,7 +42,7 @@ export const pluginCodeVi = {
   "map.overlays": "Lớp phủ",
   "maplayers.title": "Lớp bản đồ WMS, WMTS và XYZ",
   "maplayers.intro":
-    "Thêm lớp bản đồ từ dịch vụ WMS, WMTS hoặc ô bản đồ XYZ, như bản đồ địa hình hay lớp phủ mặt đất. Thành viên thấy chúng trong mục chọn lớp của bản đồ ở các dự án dùng plugin này. Ô bản đồ đi qua MobSimLab này nên trình duyệt không bao giờ thấy thông tin đăng nhập, và ô không được lưu. Lớp phải được cung cấp theo Web Mercator (EPSG:3857).",
+    "Thêm lớp bản đồ từ dịch vụ WMS, WMTS hoặc ô bản đồ XYZ, như bản đồ địa hình hay lớp phủ mặt đất. Thành viên thấy chúng trong mục chọn lớp của bản đồ ở các dự án dùng plugin này. Ô bản đồ đi qua MobSimLab này nên trình duyệt không bao giờ thấy thông tin đăng nhập. Ô được giữ trong bộ nhớ tối đa một giờ và không bao giờ được ghi vào đĩa. Lớp phải được cung cấp theo Web Mercator (EPSG:3857).",
   "maplayers.none": "Chưa thêm dịch vụ nào.",
   "maplayers.layers": "Lớp: {list}",
   "maplayers.asBasemap": "Bản đồ nền",

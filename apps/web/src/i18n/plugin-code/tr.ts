@@ -42,7 +42,7 @@ export const pluginCodeTr = {
   "map.overlays": "Bindirmeler",
   "maplayers.title": "WMS, WMTS ve XYZ harita katmanları",
   "maplayers.intro":
-    "Topografik haritalar veya arazi örtüsü gibi WMS, WMTS ya da XYZ karo servislerinden harita katmanları ekleyin. Üyeler bunları bu eklentiyi kullanan projelerde haritanın katman seçicisinde görür. Karolar bu MobSimLab üzerinden gelir; tarayıcılar oturum bilgilerini asla görmez ve karolar saklanmaz. Katmanlar Web Mercator (EPSG:3857) olarak sunulmalıdır.",
+    "Topografik haritalar veya arazi örtüsü gibi WMS, WMTS ya da XYZ karo servislerinden harita katmanları ekleyin. Üyeler bunları bu eklentiyi kullanan projelerde haritanın katman seçicisinde görür. Karolar bu MobSimLab üzerinden gelir; tarayıcılar oturum bilgilerini asla görmez. Karolar en fazla bir saat bellekte tutulur ve asla diske yazılmaz. Katmanlar Web Mercator (EPSG:3857) olarak sunulmalıdır.",
   "maplayers.none": "Henüz servis eklenmedi.",
   "maplayers.layers": "Katmanlar: {list}",
   "maplayers.asBasemap": "Altlık harita",

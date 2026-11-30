@@ -41,7 +41,7 @@ export const pluginCodeYo = {
   "map.overlays": "Ìbòlé",
   "maplayers.title": "Àwọn ìpele máàpù WMS, WMTS àti XYZ",
   "maplayers.intro":
-    "Ṣàfikún àwọn ìpele máàpù láti iṣẹ́ WMS, WMTS tàbí àwọn táílì XYZ, bíi máàpù ìrísí ilẹ̀ tàbí ìbòrí ilẹ̀. Àwọn ọmọ ẹgbẹ́ ń rí wọn nínú yíyan ìpele máàpù nínú àwọn iṣẹ́ àkànṣe tó ń lo plugin yìí. Àwọn táílì ń gba MobSimLab yìí kọjá, nítorí náà àwọn aṣàwákiri kò rí àlàyé ìwọlé rí, a kò sì tọ́jú àwọn táílì. Àwọn ìpele gbọ́dọ̀ wà ní Web Mercator (EPSG:3857).",
+    "Ṣàfikún àwọn ìpele máàpù láti iṣẹ́ WMS, WMTS tàbí àwọn táílì XYZ, bíi máàpù ìrísí ilẹ̀ tàbí ìbòrí ilẹ̀. Àwọn ọmọ ẹgbẹ́ ń rí wọn nínú yíyan ìpele máàpù nínú àwọn iṣẹ́ àkànṣe tó ń lo plugin yìí. Àwọn táílì ń gba MobSimLab yìí kọjá, nítorí náà àwọn aṣàwákiri kò rí àlàyé ìwọlé rí. A ń pa àwọn táílì mọ́ nínú ìrántí fún wákàtí kan péré, a kò sì kọ wọ́n sí díìsìkì rí. Àwọn ìpele gbọ́dọ̀ wà ní Web Mercator (EPSG:3857).",
   "maplayers.none": "Kò sí iṣẹ́ tí a ṣàfikún síbẹ̀.",
   "maplayers.layers": "Àwọn ìpele: {list}",
   "maplayers.asBasemap": "Máàpù ìpìlẹ̀",
