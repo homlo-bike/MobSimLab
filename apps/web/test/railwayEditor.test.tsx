@@ -1027,7 +1027,8 @@ describe("Railway editor", () => {
     const [lng, lat] = v.signals[0]!.lonlat;
     act(() => handlers.get("click")!({ lngLat: { lng, lat }, point: { x: 0, y: 0 } }));
     expect(await screen.findByRole("button", { name: /Turn round/ })).toBeTruthy();
-    expect(screen.getByText(/ · yours/)).toBeTruthy();
+    // The view follows a moment later: the engine builds in the background.
+    expect(await screen.findByText(/ · yours/)).toBeTruthy();
     fireEvent.keyDown(window, { key: "f" });
     // The network's signal list, with its reset, shows once the signal is put down again and "Select and move"
     // is the tool.
@@ -1036,7 +1037,7 @@ describe("Railway editor", () => {
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     fireEvent.click(screen.getByRole("button", { name: /Reset to generated/ }));
     expect(screen.getByRole("status").textContent).toMatch(/reset/);
-    expect(screen.queryByRole("button", { name: /Reset to generated/ })).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Reset to generated/ })).toBeNull());
   });
 
   it("keeps what is drawn in its own railway system when the mode for new elements changes", async () => {

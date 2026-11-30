@@ -53,7 +53,8 @@ export interface EditorState {
 /** What is being dragged on the map. */
 export type Dragging =
   | { kind: "station"; id: number; dx: number; dy: number }
-  | { kind: "switch"; id: number; track: number; offset: number }
+  /** `offset` is null until the engine has said where on its track the switch was taken hold of. */
+  | { kind: "switch"; id: number; track: number; offset: number | null }
   | { kind: "signal"; id: number }
   | { kind: "end" }
   | null;
