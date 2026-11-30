@@ -2,6 +2,7 @@ import { open, utimes } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { DownloadCache, fileNameOf } from "./download-cache";
+import { Lru } from "./lru";
 
 /**
  * WorldPop population grid reader (ADR-0038 step N2, population exposure): a provider of the
@@ -365,28 +366,6 @@ export function emptyGrid(
     c0,
     r0,
   };
-}
-
-/** A map with least-recently-used eviction. */
-class Lru<K, V> {
-  private readonly m = new Map<K, V>();
-  constructor(private readonly size: number) {}
-  get(k: K): V | undefined {
-    const v = this.m.get(k);
-    if (v !== undefined) {
-      this.m.delete(k);
-      this.m.set(k, v);
-    }
-    return v;
-  }
-  delete(k: K) {
-    this.m.delete(k);
-  }
-  set(k: K, v: V) {
-    this.m.delete(k);
-    this.m.set(k, v);
-    while (this.m.size > this.size) this.m.delete(this.m.keys().next().value as K);
-  }
 }
 
 /** A downloaded country file, opened for reading. */

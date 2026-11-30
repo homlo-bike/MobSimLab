@@ -1,5 +1,7 @@
 import { inflateSync } from "node:zlib";
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
+import { Lru } from "./lru";
 
 /**
  * Copernicus GLO-30 DEM reader (06-gis §4): a provider of the outbound gateway (ADR-0017).
@@ -12,7 +14,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_COPERNICUS_URL = "https://copernicus-dem-30m.s3.amazonaws.com";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 const HEADER_BYTES = 16 * 1024;
 
@@ -208,28 +209,6 @@ export function decodeTile(raw: Uint8Array, h: CellHeader): Float32Array {
     throw new DemError(`TIFF predictor ${h.predictor} is not supported`, 502);
   }
   return out;
-}
-
-/** A map with least-recently-used eviction. */
-class Lru<K, V> {
-  private readonly m = new Map<K, V>();
-  constructor(private readonly size: number) {}
-  get(k: K): V | undefined {
-    const v = this.m.get(k);
-    if (v !== undefined) {
-      this.m.delete(k);
-      this.m.set(k, v);
-    }
-    return v;
-  }
-  delete(k: K) {
-    this.m.delete(k);
-  }
-  set(k: K, v: V) {
-    this.m.delete(k);
-    this.m.set(k, v);
-    while (this.m.size > this.size) this.m.delete(this.m.keys().next().value as K);
-  }
 }
 
 /** A block of DEM pixels: row by row from the north-west; NaN is no data. */

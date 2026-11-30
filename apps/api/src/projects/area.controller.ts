@@ -1,28 +1,14 @@
-import {
-  BadRequestException,
-  Body,
-  Controller,
-  ForbiddenException,
-  Get,
-  HttpCode,
-  Param,
-  Post,
-  Put,
-  Req,
-} from "@nestjs/common";
+import { Body, Controller, ForbiddenException, Get, HttpCode, Param, Post, Put, Req } from "@nestjs/common";
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
 import { areaBody, estimateBody, ProjectAreaService } from "./area.service";
 import type { ProjectActor } from "./projects.service";
+import { parseNamed } from "../http/parse";
+
+const parse = <T>(schema: z.ZodType<T>, value: unknown): T => parseNamed(schema, value, true);
 
 const uuid = z.uuid();
-
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(z.prettifyError(r.error));
-  return r.data;
-}
 
 /**
  * The project area from OpenStreetMap regions (#140). Every member reads it; Owners and Editors set it, which

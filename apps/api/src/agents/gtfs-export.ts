@@ -2,7 +2,7 @@ import type { AnalysisService } from "./analysis.service";
 import { NetworkError } from "./network.service";
 import type { ScenarioDoc } from "./scenario";
 import { gtfs } from "./wasm";
-import { writeZip } from "./zip";
+import { writeZip } from "../tool-runner/zip.mts";
 
 /** Largest feed the tool returns, bytes of zip (agent scenarios stay far below it). */
 export const MAX_FEED_BYTES = 5 * 1024 * 1024;
@@ -40,7 +40,7 @@ export function exportGtfs(doc: ScenarioDoc, analysis: AnalysisService, o: GtfsE
       }),
     ),
   ) as Record<string, string>;
-  const zip = writeZip(files);
+  const zip = writeZip(Object.entries(files));
   if (zip.length > MAX_FEED_BYTES)
     throw new NetworkError(
       `The feed is ${Math.round(zip.length / 1024)} KB; at most ${MAX_FEED_BYTES / 1024} KB are returned.`,

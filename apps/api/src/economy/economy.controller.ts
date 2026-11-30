@@ -1,4 +1,4 @@
-import { BadRequestException, Controller, Get, HttpException, Optional, Query, Req } from "@nestjs/common";
+import { Controller, Get, HttpException, Optional, Query, Req } from "@nestjs/common";
 import type { MslRequest } from "../auth/session.service";
 import { ProjectGate } from "../geodata/project-gate";
 import { factKey, keptFact, ProjectDataCache } from "../projects/data-cache";
@@ -7,6 +7,7 @@ import { OverpassError } from "../gateway/overpass.client";
 import { WorldBankError } from "../gateway/worldbank.client";
 import { Requires } from "../iam/requires";
 import { COUNTRY_SOURCE, EconomyService } from "./economy.service";
+import { parseNamed as parse } from "../http/parse";
 
 const atQuery = z.object({
   lon: z.coerce.number().min(-180).max(180),
@@ -82,12 +83,6 @@ export class EconomyController {
       upstream(() => this.economy.economy(code, base)),
     );
   }
-}
-
-function parse<T extends z.ZodType>(schema: T, body: unknown): z.infer<T> {
-  const r = schema.safeParse(body);
-  if (!r.success) throw new BadRequestException(z.prettifyError(r.error));
-  return r.data;
 }
 
 async function upstream<T>(fn: () => Promise<T>): Promise<T> {

@@ -4,6 +4,7 @@ import { request, type RequestOptions } from "node:https";
 import { BlockList, isIP, type LookupFunction } from "node:net";
 import { Readable } from "node:stream";
 import { createBrotliDecompress, createGunzip, createInflate } from "node:zlib";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Requests to addresses that people type or that other servers name (GBFS feeds, map layer services, street
@@ -12,8 +13,6 @@ import { createBrotliDecompress, createGunzip, createInflate } from "node:zlib";
  * the connection is made, with the very addresses it then connects to, so a name that answers with a public
  * address first and an internal one a moment later (DNS rebinding) is refused too.
  */
-
-export const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 
 /**
  * Addresses a host may not resolve to (security review, SSRF): loopback, private, link-local (cloud
@@ -242,3 +241,5 @@ export async function readLimited(res: Response, max: number): Promise<Buffer | 
   }
   return Buffer.concat(chunks);
 }
+
+export { USER_AGENT };

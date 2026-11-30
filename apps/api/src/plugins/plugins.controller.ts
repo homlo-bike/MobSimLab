@@ -18,6 +18,7 @@ import { type MslRequest, SessionService } from "../auth/session.service";
 import { Public, Requires } from "../iam/requires";
 import { PluginCodeService, safePath } from "./code/code.service";
 import { type PluginActor, PluginsService } from "./plugins.service";
+import { parse } from "../http/parse";
 
 const uuid = z.uuid();
 const pluginId = z
@@ -60,13 +61,6 @@ const UI_HEADERS: Record<string, string> = {
   "X-Frame-Options": "SAMEORIGIN",
 };
 const projectBody = z.strictObject({ enabled: z.boolean(), version: version.optional() });
-
-/** Purpose: parse input with a zod schema; 400 with the issue messages on failure. */
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /** Purpose: the uploaded package, sent as `application/octet-stream` (parsed in app.setup.ts). */
 function packageBody(body: unknown): Buffer {

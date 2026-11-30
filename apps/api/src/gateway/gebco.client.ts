@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * GEBCO water depths (ADR-0036 §6): the ferry route checks ask for the depth at points on open sea. GEBCO is a
@@ -10,7 +11,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_GEBCO_URL = "https://api.opentopodata.org/v1/gebco2020";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 
 /** Where the depths come from, shown next to the depth check. */

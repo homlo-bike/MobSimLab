@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { timingSafeEqual } from "node:crypto";
 import {
   BadRequestException,
   Body,
@@ -26,7 +26,7 @@ import { AuthRateLimit } from "../iam/rate-limit.service";
 import { Public, Requires } from "../iam/requires";
 import { AuthService } from "./auth.service";
 import { describeOidcError, OidcNotConfiguredError, OidcService } from "./oidc.service";
-import { ABSOLUTE_MS, type MslRequest, SessionService } from "./session.service";
+import { ABSOLUTE_MS, hashToken, type MslRequest, SessionService } from "./session.service";
 
 /** The project layers a person can keep shown on every map tab (web `PINNED_LAYERS`). */
 export const PINNED_LAYERS = [
@@ -66,7 +66,7 @@ export const preferencesBody = z.strictObject({
  */
 const FLOW_COOKIE = "msl_auth_flow";
 export function flowCookieName(state: string): string {
-  return `${FLOW_COOKIE}_${sha256(state).toString("base64url").slice(0, 16)}`;
+  return `${FLOW_COOKIE}_${hashToken(state).toString("base64url").slice(0, 16)}`;
 }
 const FLOW_MS = 10 * 60 * 1000;
 
@@ -166,7 +166,7 @@ export class AuthController {
     await this.db
       .insertInto("iam.auth_flow")
       .values({
-        state_hash: sha256(r.state),
+        state_hash: hashToken(r.state),
         code_verifier: r.codeVerifier,
         nonce: r.nonce,
         return_to: safeReturnTo(returnTo),
@@ -201,7 +201,7 @@ export class AuthController {
     if (state !== cookieState) return fail("invalid_request");
     const flow = await this.db
       .deleteFrom("iam.auth_flow")
-      .where("state_hash", "=", sha256(state))
+      .where("state_hash", "=", hashToken(state))
       .returningAll()
       .executeTakeFirst();
     if (!flow || flow.expires_at < new Date()) return fail("expired");
@@ -285,13 +285,9 @@ export const LOCAL_KEY_HEADER = "x-mobsimlab-local-key";
 /** Purpose: constant-time comparison of the launch key. */
 function sameSecret(expected: string, given: string | undefined): boolean {
   if (!given) return false;
-  const a = Buffer.from(sha256(expected));
-  const b = Buffer.from(sha256(given));
+  const a = Buffer.from(hashToken(expected));
+  const b = Buffer.from(hashToken(given));
   return timingSafeEqual(a, b);
-}
-
-function sha256(s: string): Buffer {
-  return createHash("sha256").update(s).digest();
 }
 
 /** Purpose: a same-origin path to return to after sign-in; anything else becomes "/" (no open redirect). */

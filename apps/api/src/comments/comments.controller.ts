@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -16,6 +15,7 @@ import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
 import { COMMENT_OBJECT_TYPES, CommentsService } from "./comments.service";
+import { parse } from "../http/parse";
 
 const uuid = z.uuid();
 /** Plain text with line breaks; the web app shows it as text, never as HTML. */
@@ -28,13 +28,6 @@ const addBody = z.strictObject({
 });
 const editBody = z.strictObject({ body });
 const resolveBody = z.strictObject({ resolved: z.boolean() });
-
-/** Purpose: parse input with a zod schema; 400 with the issue messages on failure. */
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /**
  * Comments on project objects (10 §1.2): list, add, edit, resolve and delete. Project roles are checked in

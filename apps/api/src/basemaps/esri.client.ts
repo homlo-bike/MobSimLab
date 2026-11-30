@@ -1,3 +1,4 @@
+import { USER_AGENT } from "../gateway/user-agent";
 /**
  * Esri World Imagery tiles (ArcGIS Location Platform basemap service): a provider of the outbound gateway
  * (ADR-0017) behind the bundled `org.mobsimlab.esri-imagery` plugin. The API fetches each tile with the ArcGIS key
@@ -8,7 +9,6 @@
 
 export const ESRI_IMAGERY_ENDPOINT =
   "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 /** Deepest zoom the API asks Esri for; the map enlarges tiles beyond it. */
 export const ESRI_MAX_ZOOM = 23;
 

@@ -24,6 +24,7 @@ import type { ProjectActor } from "../projects/projects.service";
 import { importRequest, layerDetails, PopulationLayersService, viewRequest } from "./layers.service";
 import { type Bbox, PopulationService } from "./population.service";
 import { uploadMeta } from "./uploads";
+import { parse } from "../http/parse";
 
 const uuid = z.uuid();
 const primaryBody = z.strictObject({ layerId: z.uuid().nullable() });
@@ -45,13 +46,6 @@ const catchmentsBody = z.strictObject({
 });
 /** The `info` query parameter of an upload: the layer's details and how to read the file (JSON). */
 const uploadInfo = z.strictObject({ details: layerDetails, file: uploadMeta });
-
-/** Purpose: parse input with a zod schema; 400 with the issue messages on failure. */
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /**
  * Population layers of a project (06-gis §3, FR-GIS-04): WorldPop and GHSL imports for the project area, the
