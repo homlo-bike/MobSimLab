@@ -1,17 +1,19 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useByValue } from "../shell/useByValue";
+import { useLiveDataNote } from "./useLiveDataNote";
+import { useProjectPlugins } from "./useProjectPlugins";
+import { useTableEstimates } from "./useTableEstimates";
+import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { partStepFree, schematicNetwork } from "../features/schematic/lines";
 import { type DemandRidership, demandRidership } from "../features/demand/ridership";
 import type { DemandDoc } from "../features/demand/zones";
-import type { Estimate as BenefitEstimate } from "../features/benefits/model";
-import type { Triple } from "../features/benefits/params";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import { benefitsApi } from "../features/benefits/data";
 import type { Region, RegionsDoc } from "../features/benefits/regions";
 import { MapDataPanel } from "../features/geodata/MapDataPanel";
 import { terrainVersion } from "../features/geodata/api";
-import { type LiveData, setDataProject, setTerrainImports, watchLiveData } from "../geodata/projectData";
+import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
@@ -21,15 +23,14 @@ import { calculateInBackground } from "../features/timetables/railPublish";
 import { projectTimetable } from "../features/benefits/timetable";
 import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
-import { economyApi, type Prices } from "../features/costs/economy";
+import { economyApi } from "../features/costs/economy";
 import { useProjectCurrency } from "../features/costs/currency";
-import type { Estimate as CostEstimate } from "../features/costs/model";
 import type { CostsDoc } from "../features/costs/CostTables";
 import { journeySettingsFrom } from "../features/journey-planner/projectSettings";
 import { feedHolidays, projectFeed } from "../features/timetables/feed";
 import { publishOptionsFrom } from "../features/timetables/railPublish";
 import type { AppraisalDoc } from "../features/appraisal/model";
-import type { FareInput, FaresDoc } from "../features/fares/model";
+import type { FaresDoc } from "../features/fares/model";
 import type { ScenariosDoc } from "../features/tables/scenarioModel";
 import { noiseCalculationIn } from "../features/noise/plugin";
 import {
@@ -83,16 +84,7 @@ import type { LonLat, Pier } from "../kits/types";
 import type { WaterDoc } from "../kits/WaterRouteEditor";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
-import {
-  localizePlugins,
-  PLUGINS,
-  pluginTabs,
-  type ProjectPlugin,
-  pluginsOfProject,
-  type PluginTool,
-  pluginTools,
-  setActivePlugins,
-} from "../plugins/registry";
+import { pluginTabs, type PluginTool } from "../plugins/registry";
 import { can, type Project, type ProjectsApi } from "../projects/api";
 import {
   BackIcon,
@@ -113,7 +105,7 @@ import { PinnedLayers, pinnableLayers, type ProjectContent } from "./PinnedLayer
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
 import { COMMENT_KIND, ChecksMenu } from "../shell/ChecksMenu";
 import { OtherModesLayer } from "./OtherModesLayer";
-import { type CoreTab, type Tab, TABS } from "../shell/route";
+import type { CoreTab, Tab } from "../shell/route";
 import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { TopBar } from "../shell/TopBar";
@@ -142,14 +134,11 @@ import type { DelayShares } from "../features/street-lines/types";
 import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { type Drawings, useDrawings } from "./useDrawings";
-import type { EnergyEstimate } from "../features/energy/types";
-import { setPluginRuntime } from "../plugins/code/context";
 import { PluginCalculations } from "../plugins/code/PluginCalculations";
 import { TablePart, TablesSection } from "../features/tables/sections";
 import { shownPart, TablesNav } from "../features/tables/TablesNav";
 import { PluginFrame } from "../plugins/code/PluginFrame";
-import { clearPluginCode } from "../plugins/code/runtime";
-import { STATIC_TABS, STATIC_VIEWER } from "../static/mode";
+import { STATIC_VIEWER } from "../static/mode";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { commentableObjects, CommentsPanel } from "../features/comments/CommentsPanel";
@@ -307,69 +296,20 @@ export function Workspace({
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
-  // The cost tables' estimate, currency and country, for the benefit tables.
-  const [costInfo, setCostInfo] = useState<{
-    estimate: CostEstimate;
-    currency: string | null;
-    country: string | null;
-    /** World Bank income group of the country (HIC, UMC, LMC, LIC), or null; the appraisal's social rate. */
-    income: string | null;
-    rate: number;
-    /** Local currency units per international $ (the demand model's fares and car costs). */
-    ppp: number;
-    /** Units of the currency per 2023 international dollar (PPP factor × price escalation), for fares. */
-    perIntl: number;
-  } | null>(null);
-  const onCostEstimate = useCallback(
-    (estimate: CostEstimate, prices: Prices, country: string | null, rate: number, income: string | null) =>
-      setCostInfo({
-        estimate,
-        currency: prices.currency,
-        country,
-        income,
-        rate,
-        ppp: prices.ppp,
-        perIntl: prices.ppp * prices.escalation,
-      }),
-    [],
-  );
-  // The benefit estimate: riders a weekday per line (low, medium, high) for the service table, and
-  // boardings a year for the fare revenue table.
-  const [benefitEst, setBenefitEst] = useState<BenefitEstimate | null>(null);
-  const riders = useMemo(
-    () =>
-      benefitEst
-        ? (Object.fromEntries(
-            benefitEst.rows.filter((r) => r.scope === "line").map((r) => [r.id, r.values.ridership_daily]),
-          ) as Record<string, Triple>)
-        : null,
-    [benefitEst],
-  );
-  const onBenefitEstimate = useCallback((e: BenefitEstimate | null) => setBenefitEst(e), []);
-  // The fare revenue table's input, for the appraisal's fare revenue draws.
-  const [fareInput, setFareInput] = useState<FareInput | null>(null);
-  const appraisalCosts = useMemo(
-    () =>
-      costInfo
-        ? {
-            estimate: costInfo.estimate,
-            currency: costInfo.currency,
-            income: costInfo.income,
-            perIntl: costInfo.perIntl,
-          }
-        : null,
-    [costInfo],
-  );
-  // The energy section's estimate (energy a year), for the calendar runs.
-  const [energyEst, setEnergyEst] = useState<EnergyEstimate | null>(null);
-  const tableFigures = useMemo(
-    () => ({ estimate: costInfo?.estimate ?? null, riders, energy: energyEst }),
-    [costInfo?.estimate, riders, energyEst],
-  );
-  const farePrices = useMemo(
-    () => (costInfo ? { currency: costInfo.currency, perIntl: costInfo.perIntl } : null),
-    [costInfo?.currency, costInfo?.perIntl],
-  );
+  // What the Tables tab's sections work out and hand to each other (costs, benefits, fares, energy).
+  const {
+    costInfo,
+    onCostEstimate,
+    benefitEst,
+    riders,
+    onBenefitEstimate,
+    fareInput,
+    setFareInput,
+    appraisalCosts,
+    setEnergyEst,
+    tableFigures,
+    farePrices,
+  } = useTableEstimates();
   // The Create tool last used in this project, remembered in this browser so a reload reopens it.
   const [build, setBuildState] = useState<Build | null>(() => {
     try {
@@ -447,51 +387,14 @@ export function Workspace({
     };
   }, [geodata, projectId]);
 
-  // The plugins this project uses (ADR-0036 §9): bundled ones it has not turned off and installed ones it has
-  // turned on. Until they load, the bundled plugins are used.
-  const [plugins, setPlugins] = useState<ProjectPlugin[] | null>(null);
-  useEffect(() => {
-    setPlugins(null);
-    let live = true;
-    api.plugins(projectId).then(
-      (list) => live && setPlugins(list),
-      () => live && setPlugins([]),
-    );
-    return () => {
-      live = false;
-    };
-  }, [api, projectId]);
-  // The project's plugins, with their texts in the language shown.
-  const activePlugins = useMemo(
-    () => localizePlugins(plugins ? pluginsOfProject(plugins) : PLUGINS, language),
-    [plugins, language],
-  );
-  // The registry's helpers (modes, tools, calculations) read the open project's plugins.
-  setActivePlugins(activePlugins);
-  useEffect(() => () => setActivePlugins(PLUGINS), []);
-  // Installed plugins' own code and tab pages (ADR-0036 Phase 2) run for this project, by package.
-  setPluginRuntime({
+  // The plugins this project uses, their tools and the tabs the project has (useProjectPlugins.ts).
+  const { plugins, activePlugins, PLUGIN_TOOLS, activeTabs, projectTabs, setPlugin } = useProjectPlugins(
+    api,
     projectId,
-    packages: Object.fromEntries((plugins ?? []).flatMap((p) => (p.sha256 ? [[p.id, p.sha256]] : []))),
-  });
-  useEffect(() => clearPluginCode, [plugins]);
-  const PLUGIN_TOOLS = useMemo(() => pluginTools(activePlugins), [activePlugins]);
-  // Plugin tabs show only while their plugin is on for the project.
-  const activeTabs = useMemo(() => pluginTabs(activePlugins), [activePlugins]);
-  const projectTabs = useMemo(() => {
-    const on = new Set(activeTabs.map((x) => x.id));
-    const bundled = TABS.filter((x) => !PLUGIN_TABS.some((p) => p.id === x) || on.has(x));
-    // The static viewer shows the simulator, the schematic, the tables and the preferences only.
-    if (STATIC_VIEWER) return bundled.filter((x) => STATIC_TABS.includes(x));
-    // Then the tabs of installed plugins, which bring their own pages.
-    return [...bundled, ...activeTabs.filter((x) => x.ui && !bundled.includes(x.id)).map((x) => x.id)];
-  }, [activeTabs]);
-  // A tab the project does not have (a plugin turned off, or a mistyped address) falls back to the simulator.
-  useEffect(() => {
-    if (plugins && !projectTabs.includes(tab)) onTab("simulator");
-  }, [plugins, projectTabs, tab, onTab]);
-  const setPlugin = async (pluginId: string, enabled: boolean, version?: string) =>
-    setPlugins(await api.setPlugin(projectId, pluginId, enabled, version));
+    language,
+    tab,
+    onTab,
+  );
 
   useEffect(() => {
     if (project) document.title = `${project.name} · ${brand}`;
@@ -568,15 +471,8 @@ export function Workspace({
 
   // What is drawn in the project, saved with it a moment after each change.
   const drawings = useDrawings(api, projectId, editable);
-  // Map data the tools read live, outside the project's imports (#140 step 5): said once, with a way to the
-  // import in Map data; it shows again when more is read live after the planner hid it.
-  const [liveData, setLiveData] = useState<LiveData>({ tiles: 0, heights: 0 });
-  const [liveSeen, setLiveSeen] = useState<LiveData>({ tiles: 0, heights: 0 });
-  useEffect(() => watchLiveData(setLiveData), []);
-  useEffect(() => setLiveSeen({ tiles: 0, heights: 0 }), [projectId]);
-  const liveNote =
-    (liveData.tiles > liveSeen.tiles || liveData.heights > liveSeen.heights) &&
-    (liveData.tiles > 0 || liveData.heights > 0);
+  // Map data the tools read live, outside the project's imports, said once (useLiveDataNote.ts).
+  const { liveData, liveNote, hideLiveNote } = useLiveDataNote(projectId);
   // A new session (Try again after a refused save loads it) sends what was refused once more.
   const firstApi = useRef(api);
   useEffect(() => {
@@ -966,35 +862,19 @@ export function Workspace({
     return label === key ? p.label : label;
   };
 
+  const tabIconAt = (x: Tab, size: number) => {
+    const Icon = tabIcon(x);
+    return <Icon size={size} />;
+  };
   const tabs = (
-    <nav
-      aria-label={t("tab.label")}
-      data-tour="tabs"
-      className="hidden h-full items-stretch gap-0.5 self-stretch md:ms-2 md:flex"
-    >
-      {projectTabs.map((x) => {
-        const Icon = tabIcon(x);
-        return (
-          <a
-            key={x}
-            href={`/projects/${projectId}/${x}`}
-            aria-current={tab === x ? "page" : undefined}
-            data-tour={`tab-${x}`}
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-              e.preventDefault();
-              onTab(x);
-            }}
-            className={`flex items-center gap-1.5 border-y-[3px] border-transparent px-2.5 font-medium whitespace-nowrap text-slate-700 no-underline hover:text-slate-900 lg:px-3.5 ${tab === x ? "border-b-blue-700 text-blue-700" : ""}`}
-          >
-            <span className="hidden xl:inline">
-              <Icon size={18} />
-            </span>
-            {tabLabel(x)}
-          </a>
-        );
-      })}
-    </nav>
+    <TopTabs
+      projectId={projectId}
+      tabs={projectTabs}
+      tab={tab}
+      onTab={onTab}
+      label={tabLabel}
+      icon={tabIconAt}
+    />
   );
 
   const top = (
@@ -1067,28 +947,7 @@ export function Workspace({
   );
 
   const bottomTabs = (
-    <nav
-      aria-label={t("tab.label")}
-      data-tour="tabs"
-      className="flex h-16 shrink-0 border-t border-slate-200 bg-white md:hidden"
-    >
-      {projectTabs.map((x) => {
-        const Icon = tabIcon(x);
-        return (
-          <button
-            key={x}
-            type="button"
-            aria-current={tab === x ? "page" : undefined}
-            data-tour={`tab-${x}`}
-            onClick={() => onTab(x)}
-            className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${tab === x ? "text-blue-700" : "text-slate-500"}`}
-          >
-            <Icon size={22} />
-            <span className="max-w-full truncate px-0.5">{tabLabel(x)}</span>
-          </button>
-        );
-      })}
-    </nav>
+    <BottomTabs tabs={projectTabs} tab={tab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
   );
 
   // The whole published network for the benefit tables, with the cost tables' line ids.
@@ -1248,7 +1107,7 @@ export function Workspace({
               {t("data.extendImport")}
             </button>
           )}
-          <button type="button" className="btn btn-ghost min-h-10" onClick={() => setLiveSeen(liveData)}>
+          <button type="button" className="btn btn-ghost min-h-10" onClick={hideLiveNote}>
             {t("data.hideLive")}
           </button>
         </div>
@@ -1866,125 +1725,48 @@ export function Workspace({
               aria-hidden="true"
             />
             {tab === "simulator" && (
-              <div className="shrink-0 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 md:px-5 md:pt-5">
-                <div className="seg w-max min-w-full" role="tablist" aria-label={tabLabel("simulator")}>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={sim === "test"}
-                    onClick={() => setSim("test")}
-                  >
-                    {t("sim.test")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={sim === "journey"}
-                    onClick={() => setSim("journey")}
-                  >
-                    {t("sim.journey")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={sim === "road"}
-                    onClick={() => setSim("road")}
-                  >
-                    {t("sim.road")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={sim === "calendar"}
-                    onClick={() => setSim("calendar")}
-                  >
-                    {t("calrun.tab")}
-                  </button>
-                </div>
-              </div>
+              <ViewSwitch<SimView>
+                label={tabLabel("simulator")}
+                onChoose={setSim}
+                views={[
+                  { id: "test", label: t("sim.test"), chosen: sim === "test" },
+                  { id: "journey", label: t("sim.journey"), chosen: sim === "journey" },
+                  { id: "road", label: t("sim.road"), chosen: sim === "road" },
+                  { id: "calendar", label: t("calrun.tab"), chosen: sim === "calendar" },
+                ]}
+              />
             )}
             {tab === "gis" && (
-              <div className="shrink-0 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 md:px-5 md:pt-5">
-                <div className="seg w-max min-w-full" role="tablist" aria-label={tabLabel("gis")}>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={gis === "streets"}
-                    onClick={() => setGis("streets")}
-                  >
-                    {t("gis.streetsView")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={gis === "regions"}
-                    onClick={() => setGis("regions")}
-                  >
-                    {t("gis.regionsView")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={gis === "zones"}
-                    onClick={() => setGis("zones")}
-                  >
-                    {t("gis.zonesView")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={gis === "population"}
-                    onClick={() => setGis("population")}
-                  >
-                    {t("gis.populationView")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={gis === "data"}
-                    onClick={() => setGis("data")}
-                  >
-                    {t("gis.dataView")}
-                  </button>
-                </div>
-              </div>
+              <ViewSwitch<GisView>
+                label={tabLabel("gis")}
+                onChoose={setGis}
+                views={[
+                  { id: "streets", label: t("gis.streetsView"), chosen: gis === "streets" },
+                  { id: "regions", label: t("gis.regionsView"), chosen: gis === "regions" },
+                  { id: "zones", label: t("gis.zonesView"), chosen: gis === "zones" },
+                  { id: "population", label: t("gis.populationView"), chosen: gis === "population" },
+                  { id: "data", label: t("gis.dataView"), chosen: gis === "data" },
+                ]}
+              />
             )}
             {tab === "create" && editable && (
-              <div className="shrink-0 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 md:px-5 md:pt-5">
-                <div className="seg w-max min-w-full" role="tablist" aria-label={tabLabel("create")}>
-                  {showStreet && (
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={chosen === "street" || chosen === "depots"}
-                      onClick={() => setBuild("street")}
-                    >
-                      {t("create.street")}
-                    </button>
-                  )}
-                  {showRail && (
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={chosen === "rail"}
-                      onClick={() => setBuild("rail")}
-                    >
-                      {t("create.rail")}
-                    </button>
-                  )}
-                  {PLUGIN_TOOLS.map((x) => (
-                    <button
-                      key={x.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={chosen === x.id}
-                      onClick={() => setBuild(x.id)}
-                    >
-                      {x.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <ViewSwitch<Build>
+                label={tabLabel("create")}
+                onChoose={setBuild}
+                views={[
+                  ...(showStreet
+                    ? [
+                        {
+                          id: "street",
+                          label: t("create.street"),
+                          chosen: chosen === "street" || chosen === "depots",
+                        },
+                      ]
+                    : []),
+                  ...(showRail ? [{ id: "rail", label: t("create.rail"), chosen: chosen === "rail" }] : []),
+                  ...PLUGIN_TOOLS.map((x) => ({ id: x.id, label: x.label, chosen: chosen === x.id })),
+                ]}
+              />
             )}
             {/* Scrolls on its own, both ways for text wider than the panel, and never scrolls the page or the map. */}
             <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
