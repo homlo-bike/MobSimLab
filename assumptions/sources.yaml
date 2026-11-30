@@ -1218,6 +1218,33 @@
   retrieved: 2026-11-30
   checked_via: direct
 
+- id: uk-tag-a1-2-2025
+  title: "TAG unit A1.2 Scheme Costs (May 2025): table 6, stages of scheme development; table 7, recommended optimism bias uplifts (rail 56 %, 33 %, 30 %; roads 46 %, 23 %, 20 %); section 3.2, uplifts for the economic case only"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/webtag-tag-unit-a1-2-scheme-costs
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-11-30
+  checked_via: direct
+
+- id: uk-dft-vfm-framework-2025
+  title: "Value for Money Framework (May 2025): table 5.1, value for money categories by benefit-cost ratio"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/dft-value-for-money-framework
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-11-30
+  checked_via: direct
+
+- id: uk-tag-uncertainty-toolkit-2026
+  title: "TAG uncertainty toolkit (May 2026): annex B, common analytical scenarios; high and low economy from 0.5 percentage points of growth of GDP per person"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/tag-uncertainty-toolkit
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-11-30
+  checked_via: direct
+
 - id: uk-tag-discount-change-2026
   title: "Forthcoming change: discount rate changes in TAG (updated 5 November 2026; TAG units A1.1, A3, A4.1 and the data book, expected December 2026)"
   publisher: Department for Transport

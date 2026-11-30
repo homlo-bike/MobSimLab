@@ -319,7 +319,11 @@
     "e3203b2f": "Flotte",
     "8d7f32b8": "Bediengebiet-Baukasten (service-zone-kit)",
     "29cc5095": "Energie",
-    "5ec8a1c7": "Emissionen"
+    "5ec8a1c7": "Emissionen",
+    "db45158c": "Bewertung: Kategorie des Kosten-Nutzen-Verhältnisses",
+    "1c48d9ca": "Bewertung: Standardtests",
+    "3ed585fb": "Bewertung: Zuschlag für Optimismus-Verzerrung",
+    "2965ec65": "Bewertung: BCR"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -812,7 +816,6 @@
     "b48b6016": "Metaanalyse von Wardman: Der Fußweg zum und vom öffentlichen Verkehr wird mit etwa dem 1.5- bis 2.5-Fachen der Fahrzeit im Fahrzeug bewertet.",
     "b5548e0c": "Reflexionen erster Ordnung werden an den Fassaden innerhalb dieser Entfernung von jedem Immissionsort der Karte gesucht. 50 m decken die gegenüberliegende Seite der meisten städtischen Straßen und Plätze ab; eine weiter entfernte Fassade trägt neben dem Direktschall wenig bei, und eine breitere Suche verlangsamt die Karte.",
     "b5836e2a": "Umläufe: Ein Fahrzeug, das zwischen zwei Fahrten länger als diesen Wert stehen würde (zum Beispiel zwischen den Spitzen), fährt zurück in den Betriebshof, und später rückt wieder ein Fahrzeug aus, damit es keinen Abstellplatz oder Bahnsteig an der Endstelle blockiert. Der Bahnfahrplaner verwendete 20 min; Betreiber entscheiden nach Entfernung zum Betriebshof und Platz an der Endstelle.",
-    "b5bce94d": "Verwendet, wenn die Weltbank das Land des Projekts als Land mit hohem Einkommen einstuft. Das britische Green Book verwendet 3.5 %; die Notiz der Weltbank von 2016 knüpft den Satz an das Wachstum pro Kopf, das in Ländern mit hohem Einkommen langsamer ist. Ihre Wahl — im Monte-Carlo-Lauf fest gehalten.",
     "b6465b58": "Weltbank: Chinesische HGV-Tunnel kosten etwa US$ 10–15 Millionen je km; lange Tunnel auf dem Land kosten je km weniger als städtische U-Bahn-Tunnel.",
     "b6b64ac8": "Breiter Rückfallwert; die folgenden Betriebsarten haben eigene Einträge.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → etwa 1040 m; v = 200 km/h → etwa 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Eigener Busfahrweg.",
     "e123e989": "Projekte des städtischen Schienenverkehrs und der Straßenbahn brauchen typischerweise drei bis sechs Jahre Bauzeit, Busprojekte ein bis zwei. Die Baukosten werden gleichmäßig auf diese Jahre verteilt. Ihre Wahl — der Monte-Carlo-Lauf hält sie fest.",
     "e18af5a6": "Pauschale Langsamfahrstellen bei heißem Wetter liegen typischerweise bei 30–100 km/h; Strecken, die langsamer als die Grenze sind, sind nicht betroffen.",
-    "e38ea081": "Flyvbjerg et al. fanden, dass Bahnprojekte ihre Schätzungen im Durchschnitt um etwa 45 % überschreiten; 25 % sind ein üblicher Planungszuschlag.",
     "e3a635aa": "Die Komfortgrenze von 0.65 m/s² für stehende Fahrgäste ergibt etwa 100 mm.",
     "e3ec3e03": "Längere Zubringerwege, Bike-and-Ride und Park-and-Ride.",
     "e42d5059": "Die Kategorien der Hochgeschwindigkeitsstrecken nach TSI INF sind für mindestens 250 km/h gebaut; 300–320 km/h sind die übliche Entwurfsgeschwindigkeit.",
@@ -971,7 +973,6 @@
     "f0c47218": "Richtlinie 96/53/EG Anhang I 1.5: Ein Straßenfahrzeug muss innerhalb eines Kreises mit 12.5 m Außenradius (5.3 m innen) wenden können. Als äußerer Schleppkurvenradius bei Schrittgeschwindigkeit verwendet, nicht als Fahrradius.",
     "f0d1086a": "Wohnstraßen, nicht klassifizierte Straßen, verkehrsberuhigte Bereiche und Erschließungswege: Ihre Kapazität begrenzt eine Fahrt selten.",
     "f0da04ec": "Typische Höchstgeschwindigkeit von U-Bahnen.",
-    "f1f1fd45": "KNA-Leitfäden verwenden üblicherweise etwa 30 Jahre für Bahnen und 25–30 Jahre für den städtischen Verkehr (zum Beispiel der KNA-Leitfaden der Europäischen Kommission, 2014, einschließlich der Bauzeit gezählt); MobSimLab zählt die 30 Jahre nach der Eröffnung. Ihre Wahl — im Monte-Carlo-Lauf fest gehalten.",
     "f206d93c": "Das Transit Costs Project gibt Kosten in KKP-Dollar von 2023 an. Die Tabellen skalieren sie mit dem BIP-Deflator der USA der Weltbank (NY.GDP.DEFL.ZS) auf das letzte Jahr und mit dem KKP-Umrechnungsfaktor des Landes (PA.NUS.PPP) oder, bei Fahrzeugen, seinem Wechselkurs (PA.NUS.FCRF) auf das Land.",
     "f23a793a": "Unkalibrierter Startwert: was Zeit und Kosten nicht erfassen (Komfort, Zuverlässigkeit, Gewohnheit). Die Kalibrierung an beobachtete Modal-Split-Anteile ersetzt ihn.",
     "f381714c": "Spannweiten der Oberleitung bei der Vollbahn betragen typischerweise 60–65 m im geraden Gleis und weniger in Bögen; EN 50119 legt die Entwurfsregeln fest, keine feste Spannweite.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "EU-Durchschnitt etwa 0.20 im Jahr 2023 (20 % unter 2022); von etwa 0.02 (Netze mit Wasser- und Kernkraft) bis 0.8 (Kohlenetze). Das eigene Land des Projekts oder einen Ökostromvertrag einstellen.",
     "3f8dc3b8": "2.66 für fossilen Diesel; etwa 2.51 für die durchschnittliche Biokraftstoffbeimischung an der Zapfsäule.",
     "4ff1f4f5": "Förderung, Raffination und Lieferung von Diesel, damit er mit Strom vergleichbar ist, der bei der Erzeugung bilanziert wird.",
-    "c3d87ad4": "Heizwert von etwa 36 MJ je Liter."
+    "c3d87ad4": "Heizwert von etwa 36 MJ je Liter.",
+    "49febf94": "Der EU-Leitfaden zur Kosten-Nutzen-Analyse (2014, Tabelle 2.1) nennt 30 Jahre für Eisenbahnen und 25–30 für den Stadtverkehr, einschließlich Bauzeit; MobSimLab zählt 30 Jahre nach der Eröffnung. UK TAG (Unit A1.1, Mai 2025) bewertet die meisten Vorhaben bis 60 Jahre nach der Eröffnung, das ist der hohe Wert. Ihre Wahl — im Monte-Carlo-Lauf fest gehalten.",
+    "0eb51067": "Gilt, wenn die Weltbank das Land des Projekts als Land mit hohem Einkommen einstuft. Das britische Green Book verwendet seit der Überprüfung des Diskontsatzes 2026 für die Jahre 1 bis 30 einen Satz von 3,0 % (vorher 3,5 %); der EU-Leitfaden verwendet 3 % außerhalb der Kohäsionsländer. Ihre Wahl — im Monte-Carlo-Lauf fest gehalten.",
+    "d029c72a": "Das britische Green Book senkt seinen Satz für die Jahre 31 bis 75 von 3,00 % auf 2,50 % (Überprüfung 2026). Der Schritt gilt nur für den Satz der Länder mit hohem Einkommen, ab dem 31. Jahr nach Baubeginn. Mit 0 gilt durchgehend ein Satz.",
+    "4789f698": "Das britische Green Book senkt seinen Satz für die Jahre 76 bis 125 von 2,50 % auf 2,25 % (Überprüfung 2026). Der Schritt gilt nur für den Satz der Länder mit hohem Einkommen.",
+    "e8883c4a": "Bei 0 wird der Nutzen durch alle volkswirtschaftlichen Kosten geteilt, wie im EU-Leitfaden und in der Anleitung des US DOT. Bei 1 wird er durch die Nettokosten des Staates geteilt, wie in UK TAG (Unit A1.1, Abschnitt 2.8); die Fahrgelderlöse werden dann von den Kosten und vom Nutzen abgezogen. Der ENPV ist in beiden Fällen gleich.",
+    "70fca4b1": "Der weitergehende Nutzen ist das BIP-Wachstum durch Agglomeration, der unsicherste Nutzen. Bei 0 werden die Linien nach dem ENPV mit diesem Nutzen bewertet, bei 1 nach dem ENPV ohne ihn.",
+    "56553e73": "Die Kategorien für das Kosten-Nutzen-Verhältnis des britischen Verkehrsministeriums (Value for Money Framework, Mai 2025, Tabelle 5.1) sind: sehr schlecht unter 0, schlecht unter 1,0, niedrig ab 1,0, mittel ab 1,5, hoch ab 2,0 und sehr hoch ab 4,0.",
+    "c0afb448": "Das Unsicherheits-Toolkit von UK TAG (Mai 2026, Anhang B) bildet seine Szenarien mit starker und schwacher Wirtschaft aus 0,5 Prozentpunkten mehr oder weniger Wachstum des BIP pro Kopf im Jahr; die Zeitwerte folgen dem.",
+    "3fb5928b": "Das Fahrgastwachstum ändert sich zusammen mit dem Wachstum des Zeitwerts, weil beide der Wirtschaft folgen. Das Toolkit nennt keinen Wert für die Nachfrage im öffentlichen Verkehr; 0,5 Prozentpunkte sind eine Schätzung.",
+    "b8149619": "UK TAG (Unit A1.1, Mai 2025, Abschnitt 2.3) bewertet die meisten Vorhaben über einen Zeitraum, der 60 Jahre nach der Eröffnung endet.",
+    "ef4d373d": "Der EU-Leitfaden zur Kosten-Nutzen-Analyse (2014, Abschnitt 2.8.1) empfiehlt einen sozialen Diskontsatz von 5 % für Großprojekte in Kohäsionsländern und 3 % für die übrigen Mitgliedstaaten.",
+    "707ae44a": "Die Anleitung des US DOT zur Nutzen-Kosten-Analyse (Aktualisierung Mai 2025) verlangt einen realen Diskontsatz von 7 %. Die Anleitung selbst ließ sich nicht öffnen; der Satz stammt aus einer Präsentation des US DOT zu dieser Aktualisierung.",
+    "a0fab809": "Die Leitlinien der Asiatischen Entwicklungsbank zur wirtschaftlichen Analyse von Projekten (2017) setzen eine wirtschaftliche Mindestrendite von 9 % fest, oder 6 % für Projekte im Sozialbereich, zur Armutsbekämpfung und für die Umwelt.",
+    "98c779a8": "Frühe Kostenschätzungen von Verkehrsprojekten waren im Durchschnitt zu niedrig, mit reiferer Planung weniger. Der Planungsstand bestimmt den Zuschlag für Optimismus-Verzerrung. Die Vorplanung ist die Voreinstellung, vom Product Owner gewählt (30.11.2026).",
+    "60cf729b": "UK TAG Unit A1.2 (Mai 2025, Tabelle 7) empfiehlt 56 % in Stufe 1 und 33 % in Stufe 2 für Schienenprojekte wie U-Bahn, Stadtbahn und Hochgeschwindigkeitsverkehr. Seilbahnen und Fähren haben keine eigene Klasse und verwenden den Schienenwert. Der Zuschlag zählt nur in den volkswirtschaftlichen Ergebnissen; die Reserve der Kostentabellen deckt die bekannten Risiken der Schätzung.",
+    "d6ea9e9b": "UK TAG Unit A1.2 (Mai 2025, Tabelle 7) empfiehlt 46 % in Stufe 1 und 23 % in Stufe 2 für Straßenprojekte, die hier für Busspuren, Bustrassen, Haltestellen und Betriebshöfe stehen.",
+    "ed5f1361": "Standardmäßig 0, weil in dieser Stufe die eigene quantifizierte Risikobewertung des Planers den Zuschlag ersetzt. UK TAG Unit A1.2 (Tabelle 7) empfiehlt in Stufe 3 weiterhin 30 % für Schienen- und 20 % für Straßenprojekte, das ist der hohe Wert.",
+    "d5c22be8": "Eine Reserve für die bekannten Risiken der Schätzung selbst (Mengen, Baugrund, Preise); 25 % sind eine übliche Planungsreserve. Die Bewertung fügt für die Verzerrung früher Schätzungen einen eigenen Zuschlag je Planungsstand hinzu (Flyvbjerg et al. fanden Schienenprojekte im Durchschnitt etwa 45 % über ihren Schätzungen)."
   }
 }

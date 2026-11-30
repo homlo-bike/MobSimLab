@@ -35,6 +35,18 @@ export const POLICY = new Set([
   "appraisal.discount.after_30",
   "appraisal.discount.after_75",
   "appraisal.conversion_factor",
+  "appraisal.design_stage",
+  "appraisal.optimism_bias.concept",
+  "appraisal.optimism_bias.outline",
+  "appraisal.optimism_bias.detailed",
+  "appraisal.bcr.net_cost_to_government",
+  "appraisal.mca_core_enpv",
+  "appraisal.vfm.low",
+  "appraisal.vfm.medium",
+  "appraisal.vfm.high",
+  "appraisal.vfm.very_high",
+  "appraisal.test.growth_ridership",
+  "appraisal.test.growth_vot",
   "appraisal.test.rate_eu_cohesion",
   "appraisal.test.rate_us_dot",
   "appraisal.test.rate_adb",
@@ -84,6 +96,60 @@ export const SOCIAL_RATES = [
 
 /** The steps down of the high-income social discount rate after year 30 and after year 75. */
 export const RATE_STEPS = ["appraisal.discount.after_30", "appraisal.discount.after_75"] as const;
+
+/** The project setting for the design stage: 1 concept, 2 outline design, 3 detailed design with a risk assessment. */
+export const DESIGN_STAGE = "appraisal.design_stage";
+
+/** The optimism bias uplift on construction and renewals of each design stage, in the order of the stages. */
+export const OPTIMISM_BIAS = [
+  "appraisal.optimism_bias.concept",
+  "appraisal.optimism_bias.outline",
+  "appraisal.optimism_bias.detailed",
+] as const;
+
+/** Purpose: the project's design stage, 1 to 3, from a picked value of the setting. */
+export function designStage(v: number): 1 | 2 | 3 {
+  return v < 1.5 ? 1 : v < 2.5 ? 2 : 3;
+}
+
+/** Purpose: the uplift parameter of a design stage, from a picked value of the setting. */
+export function biasKeyOf(stage: number): (typeof OPTIMISM_BIAS)[number] {
+  return OPTIMISM_BIAS[designStage(stage) - 1]!;
+}
+
+/** The project setting for the benefit-cost ratio's costs: 0 all economic costs, 1 the net cost to government. */
+export const BCR_NET = "appraisal.bcr.net_cost_to_government";
+
+/** The project setting for the ENPV the multi-criteria analysis scores: 0 with wider benefits, 1 without. */
+export const MCA_CORE = "appraisal.mca_core_enpv";
+
+/** The benefit-cost ratios from which each value for money category starts, lowest first. */
+export const VFM_FROM = [
+  "appraisal.vfm.low",
+  "appraisal.vfm.medium",
+  "appraisal.vfm.high",
+  "appraisal.vfm.very_high",
+] as const;
+
+export type VfmCategory = "veryPoor" | "poor" | "low" | "medium" | "high" | "veryHigh";
+
+/**
+ * Purpose: the value for money category of a benefit-cost ratio, as the UK Department for Transport names
+ * them: very poor below 0, poor below the first threshold, then low, medium, high and very high.
+ * Inputs: the ratio (null or not a number: no category) and the project's values. Output: the category.
+ */
+export function vfmCategory(bcr: number | null, prefs: AppraisalInput["prefs"]): VfmCategory | null {
+  if (bcr === null || !Number.isFinite(bcr)) return null;
+  if (bcr < 0) return "veryPoor";
+  const from = VFM_FROM.map((k) => paramValue(k, "*", prefs)[1]);
+  const names: VfmCategory[] = ["poor", "low", "medium", "high", "veryHigh"];
+  let i = 0;
+  while (i < from.length && bcr >= from[i]!) i++;
+  return names[i]!;
+}
+
+/** The changes of yearly growth the high and low growth tests make: to ridership and to the value of time. */
+export const TEST_GROWTH = ["appraisal.test.growth_ridership", "appraisal.test.growth_vot"] as const;
 
 /** The long appraisal period the standard tests show the result over. */
 export const TEST_PERIOD = "appraisal.test.period_long";
@@ -158,6 +224,8 @@ export interface Shift {
   rate?: number;
   /** Years of operation counted instead of the appraisal period of the lines' modes. */
   period?: number;
+  /** Added to the yearly growth of ridership and of the value of time (the growth scenarios). */
+  growth?: { ridership: number; vot: number };
 }
 
 /** How far the discount rate falls after year 30 and, further, after year 75 (shares a year). */
@@ -172,13 +240,19 @@ export interface Present {
   fares: number;
   external: number;
   gdp: number;
-  /** Construction, renewals less residual value. */
+  /** Construction, renewals less residual value, with the optimism bias uplift. */
   capital: number;
+  /** The part of `capital` that is the optimism bias uplift (the base estimate is the rest). */
+  uplift: number;
   operating: number;
   benefits: number;
   costs: number;
+  /** With every benefit, GDP growth from agglomeration (the wider benefit) included. */
   enpv: number;
   bcr: number | null;
+  /** Without the wider benefit: users' benefit, fares and external costs only. */
+  enpvCore: number;
+  bcrCore: number | null;
   err: number | null;
   fnpv: number;
   firr: number | null;
@@ -193,9 +267,12 @@ export interface CashYear {
   year: number;
   /** Year of operation, 0 while building. */
   op: number;
+  /** Construction, renewals and the value left, each with the optimism bias uplift. */
   construction: number;
   renewals: number;
   residual: number;
+  /** The part of construction and renewals less the value left that is the optimism bias uplift. */
+  uplift: number;
   operating: number;
   user: number;
   fares: number;
@@ -291,6 +368,7 @@ export function cashFlow(
       construction: 0,
       renewals: 0,
       residual: 0,
+      uplift: 0,
       operating: 0,
       user: 0,
       fares: 0,
@@ -301,42 +379,58 @@ export function cashFlow(
   const capexK = shift.capex ?? 1;
   const opexK = shift.opex ?? 1;
   const demandK = shift.demand ?? 1;
-  const vot = pick("appraisal.vot_growth", paramValue("appraisal.vot_growth", "*", prefs));
+  const vot =
+    pick("appraisal.vot_growth", paramValue("appraisal.vot_growth", "*", prefs)) + (shift.growth?.vot ?? 0);
+  const more = shift.growth?.ridership ?? 0;
   const extPer = EXTERNAL.reduce((s, k) => {
     const key = `appraisal.external.${k}`;
     return s + pick(key, paramValue(key, "*", prefs));
   }, 0);
+  const biasKey = biasKeyOf(pick(DESIGN_STAGE, paramValue(DESIGN_STAGE, "*", prefs)));
   for (const l of lines) {
     const life = (c: (typeof CLASSES)[number]) =>
       Math.max(1, pick(`appraisal.life.${c}`, paramValue(`appraisal.life.${c}`, l.mode, prefs)));
+    // Early estimates run low: the uplift of the design stage raises construction and renewals.
+    const bias = Math.max(0, pick(biasKey, paramValue(biasKey, l.mode, prefs)));
     for (const c of CLASSES) {
-      const cost = pick("input.capex", l.spending[c]) * capexK;
-      if (!(cost > 0)) continue;
-      for (let t = 0; t < build; t++) years[t]!.construction += cost / build;
+      const base = pick("input.capex", l.spending[c]) * capexK;
+      if (!(base > 0)) continue;
+      const cost = base * (1 + bias);
+      const extra = base * bias;
+      for (let t = 0; t < build; t++) {
+        years[t]!.construction += cost / build;
+        years[t]!.uplift += extra / build;
+      }
       const L = life(c);
       // Bought at the start of operation year 1, then again every L years.
       let bought = 1;
       for (let s = 1 + L; s <= tl.period; s += L) {
         const at = Math.floor(s);
         years[build + at - 1]!.renewals += cost;
+        years[build + at - 1]!.uplift += extra;
         bought = at;
       }
       const left = L - (tl.period - bought + 1);
-      if (left > 0) years[years.length - 1]!.residual += (cost * left) / L;
+      if (left > 0) {
+        years[years.length - 1]!.residual += (cost * left) / L;
+        years[years.length - 1]!.uplift -= (extra * left) / L;
+      }
     }
     const opex = pick("input.opex", l.spending.operating) * opexK;
     const ridersK = l.annual[1] > 0 ? pick("ridership", l.annual) / l.annual[1] : 1;
     const gdp = pick("input.gdp", l.gdp);
     for (let k = 1; k <= tl.period; k++) {
       const y = years[build + k - 1]!;
-      const grow = (1 + l.growth) ** (k - 1);
+      const grow = (1 + l.growth + more) ** (k - 1);
       y.operating += opex;
       y.gdp += gdp;
       if (l.userDay !== null) y.user += l.userDay * l.days * demandK * ridersK * grow * (1 + vot) ** (k - 1);
       if (l.carKmDay !== null)
         y.external += l.carKmDay * l.days * demandK * ridersK * grow * extPer * input.perIntl;
       const f = fares?.[l.id];
-      if (f) y.fares += (f[k - 1] ?? f[f.length - 1] ?? 0) * demandK;
+      // The fare revenue table grew with the line's own ridership growth: move it to the scenario's.
+      const fareK = more === 0 ? 1 : ((1 + l.growth + more) / (1 + l.growth)) ** (k - 1);
+      if (f) y.fares += (f[k - 1] ?? f[f.length - 1] ?? 0) * demandK * fareK;
     }
   }
   return years;
@@ -372,6 +466,7 @@ export function present(
   const external = pv((y) => y.external, rs);
   const gdp = pv((y) => y.gdp, rs);
   const capital = cf * pv((y) => y.construction + y.renewals - y.residual, rs);
+  const uplift = cf * pv((y) => y.uplift, rs);
   const operating = cf * pv((y) => y.operating, rs);
   const benefits = user + fares + external + gdp;
   const costs = capital + operating;
@@ -379,18 +474,28 @@ export function present(
     (y) =>
       y.user + y.fares + y.external + y.gdp - cf * (y.construction + y.renewals - y.residual + y.operating),
   );
-  const fin = years.map((y) => y.fares - (y.construction + y.renewals - y.residual + y.operating));
+  // The operator's view counts the estimate as it stands: the uplift belongs to the economic case only.
+  // The ratio's costs: all economic costs, or the net cost to government (fares taken off both sides).
+  const net = one(BCR_NET) >= 0.5;
+  const ratio = (b: number) => {
+    const [top, bottom] = net ? [b - fares, costs - fares] : [b, costs];
+    return bottom > 0 ? top / bottom : null;
+  };
+  const fin = years.map((y) => y.fares - (y.construction + y.renewals - y.residual - y.uplift + y.operating));
   return {
     user,
     fares,
     external,
     gdp,
     capital,
+    uplift,
     operating,
     benefits,
     costs,
     enpv: benefits - costs,
-    bcr: costs > 0 ? benefits / costs : null,
+    bcr: ratio(benefits),
+    enpvCore: benefits - gdp - costs,
+    bcrCore: ratio(benefits - gdp),
     err: irr(econ),
     fnpv: npv(fin, rf),
     firr: irr(fin),
@@ -413,6 +518,9 @@ export interface AppraisalRow {
   enpv: Triple;
   /** NaN when no draw has costs to divide by. */
   bcr: Triple;
+  /** Without the wider benefit (GDP growth): the core results. */
+  enpvCore: Triple;
+  bcrCore: Triple;
   err: Triple;
   fnpv: Triple;
   firr: Triple;
@@ -423,6 +531,11 @@ export interface AppraisalRow {
   firrShare: number;
   /** ENPV of every draw. */
   enpvDraws: number[];
+  /**
+   * Construction cost over the years of works with the optimism bias uplift, not discounted: the 10th, 50th,
+   * 80th and 90th percentile of the draws.
+   */
+  capex: [number, number, number, number];
 }
 
 export interface TornadoBar {
@@ -540,13 +653,21 @@ function medianFares(runs: Record<string, number[]>[]): Record<string, number[]>
 }
 
 /** Purpose: the parameters the tornado chart varies, with the inputs, for the given lines. */
-function tornadoNames(lines: AppraisalLine[], income: string | null, withDemand: boolean): string[] {
+function tornadoNames(
+  lines: AppraisalLine[],
+  income: string | null,
+  withDemand: boolean,
+  prefs: AppraisalInput["prefs"],
+): string[] {
   const names = ["input.capex", "input.opex", "ridership", "input.gdp"];
+  const biasKey = biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1]);
   for (const key of Object.keys(PARAMS)) {
     if (key.startsWith("appraisal.mca.") || key.startsWith("appraisal.test.")) continue;
     if (key.startsWith("appraisal.discount.social") && key !== socialRateKey(income)) continue;
     if ((RATE_STEPS as readonly string[]).includes(key) && socialRateKey(income) !== SOCIAL_RATES[0])
       continue;
+    // The uplifts of the other design stages do not enter the result.
+    if ((OPTIMISM_BIAS as readonly string[]).includes(key) && key !== biasKey) continue;
     if ((key.startsWith("appraisal.external.") || key === "appraisal.vot_growth") && !withDemand) continue;
     names.push(key);
   }
@@ -601,11 +722,19 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
       POLICY.has(name) ? t[1] : triangular(t, u(name));
   const rows: AppraisalRow[] = rowsOf.map((s) => {
     const c = run(s.lines, central, centralFares(central));
-    const res = us.map((u, d) => run(s.lines, mcPick(u), fareRuns[d] ?? null).result);
+    const runs = us.map((u, d) => run(s.lines, mcPick(u), fareRuns[d] ?? null));
+    const res = runs.map((r) => r.result);
+    const built = runs.map((r) => r.years.reduce((sum, y) => sum + y.construction, 0)).sort((x, y) => x - y);
+    const at = (q: number) => {
+      const i = q * (built.length - 1);
+      const lo = Math.floor(i);
+      return built[lo]! + (built[Math.ceil(i)]! - built[lo]!) * (i - lo);
+    };
     const rates = (xs: (number | null)[]) => xs.filter((x): x is number => x !== null);
     const err = rates(res.map((r) => r.err));
     const firr = rates(res.map((r) => r.firr));
     const bcrs = rates(res.map((r) => r.bcr));
+    const bcrsCore = rates(res.map((r) => r.bcrCore));
     return {
       id: s.id,
       scope: s.scope,
@@ -617,6 +746,8 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
       enpv: p10p50p90(res.map((r) => r.enpv)),
       // A line without costs has no ratio in any draw: NaN shows as "–", not as 0.
       bcr: bcrs.length ? p10p50p90(bcrs) : [NaN, NaN, NaN],
+      enpvCore: p10p50p90(res.map((r) => r.enpvCore)),
+      bcrCore: bcrsCore.length ? p10p50p90(bcrsCore) : [NaN, NaN, NaN],
       err: p10p50p90(err),
       fnpv: p10p50p90(res.map((r) => r.fnpv)),
       firr: p10p50p90(firr),
@@ -624,6 +755,7 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
       errShare: err.length / res.length,
       firrShare: firr.length / res.length,
       enpvDraws: res.map((r) => r.enpv),
+      capex: [at(0.1), at(0.5), at(0.8), at(0.9)],
     };
   });
 
@@ -634,7 +766,7 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
   if (!input.fares) notes.push({ key: "apr.note.noFares" });
   // Tornado: each value at its low and its high, the others at their central.
   const tornado: TornadoBar[] = [];
-  for (const name of tornadoNames(all, input.income, withDemand)) {
+  for (const name of tornadoNames(all, input.income, withDemand, input.prefs)) {
     const at =
       (i: 0 | 2): Pick =>
       (nm, t) =>
@@ -678,6 +810,19 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     { id: "demand-20", label: "Ridership −20 %", result: run(all, central, cf, { demand: 0.8 }).result },
     { id: "delay2", label: "Opening 2 years later", result: run(all, central, cf, { delay: 2 }).result },
     { id: "opex10", label: "Operating cost +10 %", result: run(all, central, cf, { opex: 1.1 }).result },
+    // Things that move together: ridership growth and the growth of the value of time, both up or both down.
+    ...(["high", "low"] as const).map((dir) => {
+      const k = dir === "high" ? 1 : -1;
+      const growth = {
+        ridership: k * paramValue(TEST_GROWTH[0], "*", input.prefs)[1],
+        vot: k * paramValue(TEST_GROWTH[1], "*", input.prefs)[1],
+      };
+      return {
+        id: `growth-${dir}`,
+        label: dir === "high" ? "High economic growth" : "Low economic growth",
+        result: run(all, central, cf, { growth }).result,
+      };
+    }),
     ((period) => ({
       id: "period-long",
       label: `Appraisal period of ${period} years`,
@@ -850,14 +995,22 @@ export function appraisalSettingGroups(income: string | null): { title: MessageK
       keys: [
         socialRateKey(income),
         ...SOCIAL_RATES.filter((k) => k !== socialRateKey(income)),
-        ...(socialRateKey(income) === SOCIAL_RATES[0] ? RATE_STEPS : []),
+        ...RATE_STEPS,
         "appraisal.discount.financial",
         "appraisal.conversion_factor",
       ],
     },
     {
       title: "apr.group.testRates",
-      keys: [TEST_PERIOD, ...TEST_RATES.map((r) => r.key)],
+      keys: [...TEST_GROWTH, TEST_PERIOD, ...TEST_RATES.map((r) => r.key)],
+    },
+    {
+      title: "apr.group.bcr",
+      keys: [BCR_NET, MCA_CORE, ...VFM_FROM],
+    },
+    {
+      title: "apr.group.optimismBias",
+      keys: [DESIGN_STAGE, ...OPTIMISM_BIAS],
     },
     {
       title: "apr.group.lives",

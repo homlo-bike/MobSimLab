@@ -319,7 +319,11 @@
     "e3203b2f": "frota",
     "8d7f32b8": "kit de zona de serviço",
     "29cc5095": "energia",
-    "5ec8a1c7": "emissões"
+    "5ec8a1c7": "emissões",
+    "db45158c": "avaliação: categoria de custo-benefício",
+    "1c48d9ca": "avaliação: testes padrão",
+    "3ed585fb": "avaliação: acréscimo por viés de otimismo",
+    "2965ec65": "avaliação: BCR"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -812,7 +816,6 @@
     "b48b6016": "Meta-análise de Wardman: andar a pé de e para o transporte público é valorizado em cerca de 1.5 a 2.5 vezes o tempo no veículo.",
     "b5548e0c": "As reflexões de primeira ordem são procuradas nas fachadas a esta distância de cada receptor do mapa. 50 m cobrem o lado oposto da maioria das ruas e praças urbanas; uma fachada mais distante acrescenta pouco ao som direto, e uma demanda mais larga torna o mapa mais lento.",
     "b5836e2a": "Escalas de veículos: um veículo que ficaria parado mais tempo do que isto entre viagens (por exemplo entre os picos) regressa à garagem e outro veículo sai mais tarde, para não bloquear um lugar de terminal ou uma plataforma. O planejador de horários ferroviários usava 20 min; os operadores escolhem consoante a distância à garagem e o espaço no terminal.",
-    "b5bce94d": "Usada quando o Banco Mundial classifica o país do projeto como de renda alta. O Green Book do Reino Unido usa 3.5 %; a nota de 2016 do Banco Mundial liga a taxa ao crescimento por pessoa, que é mais lento nos países de renda elevado. Escolha sua — mantida fixa na simulação de Monte Carlo.",
     "b6465b58": "Banco Mundial: túneis chineses de alta velocidade cerca de US$ 10–15 milhões por km; os túneis rurais longos custam menos por km do que os túneis de metrô urbanos.",
     "b6b64ac8": "Valor de recurso amplo; os modos abaixo têm as suas próprias entradas.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → cerca de 1040 m; v = 200 km/h → cerca de 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Corredor de ônibus segregado.",
     "e123e989": "Os projetos de ferrovia urbana e bonde demoram tipicamente três a seis anos de obras; os de ônibus um a dois. Os custos de construção são repartidos uniformemente por esses anos. Escolha sua — a simulação de Monte Carlo mantém-na fixa.",
     "e18af5a6": "As restrições gerais de velocidade de emergência com tempo quente são tipicamente de 30–100 km/h; as linhas mais lentas do que o limite não são afetadas.",
-    "e38ea081": "Flyvbjerg et al. constataram que os projetos ferroviários excedem as estimativas em cerca de 45 % em média; 25 % é uma margem de planejamento habitual.",
     "e3a635aa": "O limite de conforto de 0.65 m/s² para passageiros em pé dá cerca de 100 mm.",
     "e3ec3e03": "Deslocações de acesso mais longas, bicicleta e park-and-ride.",
     "e42d5059": "As categorias de linhas de alta velocidade da TSI INF são construídas para pelo menos 250 km/h; 300–320 km/h é a velocidade de projeto habitual.",
@@ -971,7 +973,6 @@
     "f0c47218": "Diretiva 96/53/EC Anexo I 1.5: um veículo rodoviário tem de virar dentro de um círculo de raio exterior de 12.5 m (5.3 m interior). Usado como raio exterior da envolvente a passo de pedestre, não como raio de circulação.",
     "f0d1086a": "Ruas residenciais, não classificadas, de coexistência e de serviço: a sua capacidade raramente é o que limita uma viagem.",
     "f0da04ec": "Velocidade máxima típica do metrô.",
-    "f1f1fd45": "Os guias de análise custo-benefício usam habitualmente cerca de 30 anos para ferrovias e 25–30 anos para transportes urbanos (por exemplo o Guia ACB da Comissão Europeia, 2014, contando a construção); o MobSimLab conta os 30 anos após a abertura. Escolha sua — mantida fixa na simulação de Monte Carlo.",
     "f206d93c": "O Transit Costs Project indica os custos em dólares PPC de 2023. As tabelas escalam-nos para o ano mais recente com o deflator do PIB dos EUA do Banco Mundial (NY.GDP.DEFL.ZS) e para o país com o seu fator de conversão PPC (PA.NUS.PPP) ou, para os veículos, com a sua taxa de câmbio (PA.NUS.FCRF).",
     "f23a793a": "Valor inicial não calibrado: o que o tempo e o custo não captam (conforto, confiabilidade, hábito). A calibração com as participações modais observadas substitui-o.",
     "f381714c": "Os vãos da catenária da ferrovia pesada são tipicamente de 60–65 m em reta e mais curtos em curva; a EN 50119 define as regras de projeto, não um vão fixo.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Média da UE de cerca de 0.20 em 2023 (20 % abaixo de 2022); de cerca de 0.02 (redes hidrelétricas e nucleares) a 0.8 (redes a carvão). Defina o país do próprio projeto ou o seu contrato de energia verde.",
     "3f8dc3b8": "2.66 para diesel mineral; cerca de 2.51 para a mistura média com biocombustível vendida na bomba.",
     "4ff1f4f5": "Extração, refino e distribuição do diesel, para que seja comparável à eletricidade contada na geração.",
-    "c3d87ad4": "Poder calorífico inferior de cerca de 36 MJ por litro."
+    "c3d87ad4": "Poder calorífico inferior de cerca de 36 MJ por litro.",
+    "49febf94": "O guia de ACB da UE (2014, tabela 2.1) indica 30 anos para ferrovias e 25–30 para transporte urbano, contando a construção; o MobSimLab conta 30 anos após a abertura. O UK TAG (unidade A1.1, maio de 2025) avalia a maioria dos projetos até 60 anos após a abertura, o valor alto. Escolha sua — mantida fixa na simulação de Monte Carlo.",
+    "0eb51067": "Usado quando o Banco Mundial classifica o país do projeto como de renda alta. O Green Book britânico usa 3,0 % para os anos 1 a 30 desde a revisão da taxa de desconto de 2026 (antes 3,5 %); o guia da UE usa 3 % fora dos países da coesão. Escolha sua — mantida fixa na simulação de Monte Carlo.",
+    "d029c72a": "O Green Book britânico reduz a sua taxa de 3,00 % para 2,50 % nos anos 31 a 75 (revisão de 2026). O degrau aplica-se apenas à taxa dos países de renda alta, a partir do 31.º ano após o início das obras. Defina 0 para uma taxa única.",
+    "4789f698": "O Green Book britânico reduz a sua taxa de 2,50 % para 2,25 % nos anos 76 a 125 (revisão de 2026). O degrau aplica-se apenas à taxa dos países de renda alta.",
+    "e8883c4a": "Com 0, os benefícios são divididos por todos os custos económicos, como no guia da UE e nas orientações do US DOT. Com 1, são divididos pelo custo líquido para o Estado, como no UK TAG (unidade A1.1, secção 2.8); a receita tarifária é então retirada dos custos e dos benefícios. O VPLE é o mesmo nos dois casos.",
+    "70fca4b1": "O benefício alargado é o crescimento do PIB por aglomeração, o benefício mais incerto. Com 0, as linhas são pontuadas pelo VPLE que o inclui; com 1, pelo VPLE sem ele.",
+    "56553e73": "As categorias de custo-benefício do Departamento de Transportes britânico (Value for Money Framework, maio de 2025, tabela 5.1) são: muito fraca abaixo de 0, fraca abaixo de 1,0, baixa a partir de 1,0, média a partir de 1,5, alta a partir de 2,0 e muito alta a partir de 4,0.",
+    "c0afb448": "O conjunto de ferramentas de incerteza do UK TAG (maio de 2026, anexo B) constrói os seus cenários de economia alta e baixa com 0,5 ponto percentual a mais ou a menos de crescimento anual do PIB por pessoa, e os valores do tempo acompanham.",
+    "3fb5928b": "O crescimento de passageiros muda junto com o do valor do tempo, porque ambos seguem a economia. O conjunto de ferramentas não dá um número para a procura de transporte público; 0,5 ponto percentual é uma estimativa.",
+    "b8149619": "O UK TAG (unidade A1.1, maio de 2025, secção 2.3) avalia a maioria dos projetos num período que termina 60 anos após a abertura.",
+    "ef4d373d": "O guia de ACB da UE (2014, secção 2.8.1) recomenda uma taxa social de desconto de 5 % para grandes projetos em países da coesão e de 3 % para os outros Estados-Membros.",
+    "707ae44a": "As orientações de análise custo-benefício do US DOT (atualização de maio de 2025) pedem uma taxa de desconto real de 7 %. O documento não pôde ser aberto; a taxa vem de uma apresentação do US DOT sobre a atualização.",
+    "a0fab809": "As diretrizes do Banco Asiático de Desenvolvimento para a análise económica de projetos (2017) fixam uma taxa mínima de rentabilidade económica de 9 %, ou 6 % para projetos sociais, de combate à pobreza e ambientais.",
+    "98c779a8": "As primeiras estimativas de custo de projetos de transporte foram, em média, demasiado baixas, menos à medida que o projeto amadurece. A fase determina o acréscimo por viés de otimismo. O anteprojeto é o valor predefinido, escolhido pelo responsável do produto (30/11/2026).",
+    "60cf729b": "O UK TAG unidade A1.2 (maio de 2025, tabela 7) recomenda 56 % na fase 1 e 33 % na fase 2 para projetos ferroviários como metro, metro ligeiro e alta velocidade. Teleféricos e ferries não têm classe própria e usam o valor ferroviário. O acréscimo conta apenas nos resultados económicos; a contingência das tabelas de custos cobre os riscos conhecidos da estimativa.",
+    "d6ea9e9b": "O UK TAG unidade A1.2 (maio de 2025, tabela 7) recomenda 46 % na fase 1 e 23 % na fase 2 para projetos rodoviários, que aqui representam faixas de autocarro, corredores, paragens e garagens.",
+    "ed5f1361": "0 por predefinição, porque nesta fase a avaliação quantificada de riscos do planeador substitui o acréscimo. O UK TAG unidade A1.2 (tabela 7) ainda recomenda 30 % para projetos ferroviários e 20 % para projetos rodoviários na fase 3, o valor alto.",
+    "d5c22be8": "Uma reserva para os riscos conhecidos da própria estimativa (quantidades, terreno, preços); 25 % é uma reserva de planeamento habitual. A avaliação acrescenta o seu próprio acréscimo por viés de otimismo por fase de conceção, para o viés das primeiras estimativas (Flyvbjerg et al. encontraram projetos ferroviários cerca de 45 % acima das estimativas, em média)."
   }
 }

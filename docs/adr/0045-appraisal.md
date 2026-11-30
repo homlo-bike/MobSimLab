@@ -45,6 +45,24 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    from the start of works (`appraisal.discount.after_30`, `after_75`; the Green Book's schedule of 3.00 %,
    2.50 % and 2.25 %); the other groups keep one rate, since their sources give none. Both steps can be set
    to 0 (issue #295).
+   **Optimism bias (issue #296).** A project setting, the design stage (`appraisal.design_stage`: concept,
+   outline design, detailed design with a quantified risk assessment), picks an uplift on construction and
+   renewals (`appraisal.optimism_bias.*`, per stage and mode group, from UK TAG unit A1.2 table 7: rail 56 %,
+   33 %; roads, used for bus projects, 46 %, 23 %; 0 at the last stage, where the planner's own risk
+   assessment replaces it). The product owner chose outline design as the default (2026-11-30), which raises
+   the economic costs of existing projects. The uplift counts in the economic results only, as TAG asks; it
+   is shown as its own row, and the 80th percentile of the construction cost is reported with the others.
+   **Core and adjusted results (issue #298).** GDP growth from agglomeration is the wider benefit. The results
+   carry the ENPV and the benefit-cost ratio twice: core, without it, and with it (TAG's initial and adjusted
+   BCR, ATAP likewise; the EU guide and US DOT leave it out). A project setting
+   (`appraisal.bcr.net_cost_to_government`) divides by the net cost to government instead of all economic
+   costs, taking fare revenue off both sides, as TAG does. The ratio with wider benefits gets the DfT's value
+   for money category from thresholds in the library (`appraisal.vfm.*`: 1, 1.5, 2 and 4). The multi-criteria
+   analysis scores the ENPV with wider benefits unless `appraisal.mca_core_enpv` is set.
+   **Growth scenarios (issue #299).** Two standard tests change ridership growth and the growth of the value
+   of time together, up or down (`appraisal.test.growth_ridership`, `appraisal.test.growth_vot`, 0.5 percentage
+   points a year each). The value of time figure follows the TAG uncertainty toolkit; the ridership figure is
+   an estimate and is marked so in the library.
 5. **Uncertainty.** Low, medium and high are the 10th, 50th and 90th percentile of 200 seeded draws: construction
    and operating cost from the cost tables' range, ridership from the benefit tables' range (the same draw as the
    fare revenue model, so fares and benefits move together), GDP growth, asset lives, value-of-time growth and

@@ -319,7 +319,11 @@
     "e3203b2f": "flota",
     "8d7f32b8": "zestaw strefy obsługi",
     "29cc5095": "energia",
-    "5ec8a1c7": "emisje"
+    "5ec8a1c7": "emisje",
+    "db45158c": "ocena: kategoria opłacalności",
+    "1c48d9ca": "ocena: testy standardowe",
+    "3ed585fb": "ocena: narzut na błąd optymizmu",
+    "2965ec65": "ocena: BCR"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -812,7 +816,6 @@
     "b48b6016": "Metaanaliza Wardmana: dojście do transportu publicznego i z niego wyceniane jest na około 1.5 do 2.5 razy czas w pojeździe.",
     "b5548e0c": "Odbicia pierwszego rzędu są wyszukiwane na elewacjach w tej odległości od każdego punktu odbioru mapy. 50 m obejmuje przeciwną stronę większości ulic i placów miejskich; dalsza elewacja dodaje niewiele w porównaniu z dźwiękiem bezpośrednim, a szersze wyszukiwanie spowalnia mapę.",
     "b5836e2a": "Obiegi pojazdów: pojazd, który stałby między kursami dłużej niż ta wartość (np. między szczytami), zjeżdża do zajezdni, a później wyjeżdża ponownie, aby nie blokować stanowiska na pętli ani peronu. Planista rozkładu kolejowego stosował 20 min; przewoźnicy wybierają w zależności od odległości do zajezdni i miejsca na pętli.",
-    "b5bce94d": "Stosowana, gdy Bank Światowy klasyfikuje kraj projektu jako kraj o wysokich dochodach. Brytyjska Green Book stosuje 3.5 %; nota Banku Światowego z 2016 r. wiąże stopę ze wzrostem na osobę, który jest wolniejszy w krajach o wysokich dochodach. Twój wybór — stała w przebiegu Monte Carlo.",
     "b6465b58": "Bank Światowy: chińskie tunele KDP około US$ 10–15 mln za km; długie tunele pozamiejskie kosztują mniej za km niż miejskie tunele metra.",
     "b6b64ac8": "Szeroka wartość zastępcza; środki transportu poniżej mają własne pozycje.",
     "b6d2a77b": "R = 11.8 v² / (D + I): v = 160 km/h → około 1040 m; v = 200 km/h → około 1630 m.",
@@ -929,7 +932,6 @@
     "e0ea4fd9": "Wydzielony busway.",
     "e123e989": "Projekty kolei miejskiej i tramwajowe trwają zwykle od trzech do sześciu lat robót; projekty autobusowe od roku do dwóch. Koszty budowy są rozłożone równomiernie na te lata. Twój wybór — przebieg Monte Carlo utrzymuje go jako stały.",
     "e18af5a6": "Ogólne doraźne ograniczenia prędkości podczas upałów wynoszą zwykle 30–100 km/h; nie dotyczą linii wolniejszych niż ten limit.",
-    "e38ea081": "Flyvbjerg i in. stwierdzili, że projekty kolejowe przekraczają szacunki średnio o około 45 %; 25 % to typowa rezerwa planistyczna.",
     "e3a635aa": "Granica komfortu 0.65 m/s² dla pasażerów stojących daje około 100 mm.",
     "e3ec3e03": "Dłuższe dojazdy, bike and ride i park and ride.",
     "e42d5059": "Kategorie linii dużych prędkości wg TSI INF są budowane na co najmniej 250 km/h; 300–320 km/h to typowa prędkość projektowa.",
@@ -971,7 +973,6 @@
     "f0c47218": "Dyrektywa 96/53/EC Annex I 1.5: pojazd drogowy musi zawracać w okręgu o promieniu zewnętrznym 12.5 m (wewnętrznym 5.3 m). Stosowane jako zewnętrzny promień obwiedni przy prędkości pieszego, nie jako promień jazdy.",
     "f0d1086a": "Ulice osiedlowe, nieklasyfikowane, strefy zamieszkania i drogi dojazdowe: ich przepustowość rzadko ogranicza podróż.",
     "f0da04ec": "Typowa prędkość maksymalna metra.",
-    "f1f1fd45": "Przewodniki analizy kosztów i korzyści stosują zwykle około 30 lat dla kolei i 25–30 lat dla transportu miejskiego (np. przewodnik CBA Komisji Europejskiej z 2014 r., licząc wraz z budową); MobSimLab liczy 30 lat po otwarciu. Twój wybór — stała w przebiegu Monte Carlo.",
     "f206d93c": "Transit Costs Project podaje koszty w dolarach PPP z 2023 r. Tabele przeliczają je na ostatni rok deflatorem PKB USA Banku Światowego (NY.GDP.DEFL.ZS) i na kraj jego współczynnikiem konwersji PPP (PA.NUS.PPP) lub, dla pojazdów, kursem walutowym (PA.NUS.FCRF).",
     "f23a793a": "Nieskalibrowana wartość początkowa: to, czego nie ujmują czas i koszt (komfort, niezawodność, przyzwyczajenie). Zastępuje ją kalibracja do obserwowanego podziału zadań przewozowych.",
     "f381714c": "Przęsła sieci trakcyjnej kolei głównych mają zwykle 60–65 m na torze prostym i są krótsze w łukach; EN 50119 określa zasady projektowania, a nie stałe przęsło.",
@@ -1087,6 +1088,24 @@
     "11ba7ca8": "Średnia UE około 0.20 w 2023 r. (o 20 % mniej niż w 2022); od około 0.02 (sieci z przewagą energii wodnej i jądrowej) do 0.8 (sieci węglowe). Ustaw wartość dla kraju projektu lub umowy na zieloną energię.",
     "3f8dc3b8": "2.66 dla mineralnego oleju napędowego; około 2.51 dla przeciętnej mieszanki z biopaliwem na stacji paliw.",
     "4ff1f4f5": "Wydobycie, rafinacja i dostawa oleju napędowego, aby był porównywalny z energią elektryczną liczoną u wytwórcy.",
-    "c3d87ad4": "Wartość opałowa około 36 MJ na litr."
+    "c3d87ad4": "Wartość opałowa około 36 MJ na litr.",
+    "49febf94": "Przewodnik UE po analizie kosztów i korzyści (2014, tabela 2.1) podaje 30 lat dla kolei i 25–30 dla transportu miejskiego, łącznie z budową; MobSimLab liczy 30 lat po otwarciu. UK TAG (jednostka A1.1, maj 2025) ocenia większość projektów do 60 lat po otwarciu, to wartość wysoka. Twój wybór — stały w symulacji Monte Carlo.",
+    "0eb51067": "Stosowana, gdy Bank Światowy zalicza kraj projektu do krajów o wysokim dochodzie. Brytyjska Green Book stosuje 3,0 % dla lat 1–30 od przeglądu stopy dyskontowej w 2026 r. (wcześniej 3,5 %); przewodnik UE stosuje 3 % poza krajami spójności. Twój wybór — stały w symulacji Monte Carlo.",
+    "d029c72a": "Brytyjska Green Book obniża stopę z 3,00 % do 2,50 % dla lat 31–75 (przegląd 2026). Stopień dotyczy tylko stopy dla krajów o wysokim dochodzie, od 31. roku po rozpoczęciu robót. Ustaw 0, aby stosować jedną stopę.",
+    "4789f698": "Brytyjska Green Book obniża stopę z 2,50 % do 2,25 % dla lat 76–125 (przegląd 2026). Stopień dotyczy tylko stopy dla krajów o wysokim dochodzie.",
+    "e8883c4a": "Przy 0 korzyści dzieli się przez wszystkie koszty ekonomiczne, jak w przewodniku UE i wytycznych US DOT. Przy 1 dzieli się je przez koszt netto dla państwa, jak w UK TAG (jednostka A1.1, sekcja 2.8); wpływy z biletów odejmuje się wtedy od kosztów i od korzyści. ENPV jest w obu przypadkach takie samo.",
+    "70fca4b1": "Szersza korzyść to wzrost PKB z aglomeracji, najbardziej niepewna korzyść. Przy 0 linie ocenia się według ENPV z tą korzyścią, przy 1 według ENPV bez niej.",
+    "56553e73": "Kategorie opłacalności brytyjskiego Ministerstwa Transportu (Value for Money Framework, maj 2025, tabela 5.1) to: bardzo słaba poniżej 0, słaba poniżej 1,0, niska od 1,0, średnia od 1,5, wysoka od 2,0 i bardzo wysoka od 4,0.",
+    "c0afb448": "Zestaw narzędzi niepewności UK TAG (maj 2026, załącznik B) buduje scenariusze silnej i słabej gospodarki z 0,5 punktu procentowego więcej lub mniej wzrostu PKB na osobę rocznie, a wartości czasu podążają za tym.",
+    "3fb5928b": "Wzrost liczby pasażerów zmienia się razem ze wzrostem wartości czasu, bo oba podążają za gospodarką. Zestaw narzędzi nie podaje wartości dla popytu na transport publiczny; 0,5 punktu procentowego to szacunek.",
+    "b8149619": "UK TAG (jednostka A1.1, maj 2025, sekcja 2.3) ocenia większość projektów w okresie kończącym się 60 lat po otwarciu.",
+    "ef4d373d": "Przewodnik UE po analizie kosztów i korzyści (2014, sekcja 2.8.1) zaleca społeczną stopę dyskontową 5 % dla dużych projektów w krajach spójności i 3 % dla pozostałych państw członkowskich.",
+    "707ae44a": "Wytyczne US DOT do analizy kosztów i korzyści (aktualizacja z maja 2025) wymagają realnej stopy dyskontowej 7 %. Dokumentu nie udało się otworzyć; stopa pochodzi z prezentacji US DOT o tej aktualizacji.",
+    "a0fab809": "Wytyczne Azjatyckiego Banku Rozwoju do analizy ekonomicznej projektów (2017) ustalają minimalną ekonomiczną stopę zwrotu 9 %, lub 6 % dla projektów społecznych, walki z ubóstwem i środowiskowych.",
+    "98c779a8": "Wczesne szacunki kosztów projektów transportowych były średnio zbyt niskie, tym mniej, im dojrzalszy projekt. Etap wyznacza narzut na błąd optymizmu. Projekt wstępny jest ustawieniem domyślnym, wybranym przez właściciela produktu (30.11.2026).",
+    "60cf729b": "UK TAG jednostka A1.2 (maj 2025, tabela 7) zaleca 56 % na etapie 1 i 33 % na etapie 2 dla projektów szynowych, takich jak metro, lekka kolej i kolej dużych prędkości. Koleje linowe i promy nie mają własnej klasy i używają wartości dla kolei. Narzut liczy się tylko w wynikach ekonomicznych; rezerwa w tabelach kosztów pokrywa znane ryzyka szacunku.",
+    "d6ea9e9b": "UK TAG jednostka A1.2 (maj 2025, tabela 7) zaleca 46 % na etapie 1 i 23 % na etapie 2 dla projektów drogowych, które tutaj oznaczają buspasy, trasy autobusowe, przystanki i zajezdnie.",
+    "ed5f1361": "Domyślnie 0, bo na tym etapie własna ilościowa ocena ryzyka planisty zastępuje narzut. UK TAG jednostka A1.2 (tabela 7) nadal zaleca 30 % dla projektów szynowych i 20 % dla drogowych na etapie 3, to wartość wysoka.",
+    "d5c22be8": "Rezerwa na znane ryzyka samego szacunku (ilości, grunt, ceny); 25 % to zwykła rezerwa planistyczna. Ocena dodaje własny narzut na błąd optymizmu według etapu projektowania, na błąd wczesnych szacunków (Flyvbjerg i in. stwierdzili, że projekty kolejowe przekraczały szacunki średnio o około 45 %)."
   }
 }

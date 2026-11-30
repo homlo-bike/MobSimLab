@@ -52,12 +52,11 @@
         - eu-cba-guide-2014
         - uk-tag-a1-1-2025
       check: read
-      rationale:
-        The European Commission's CBA Guide (2014, table 2.1) gives 30 years for railways and 25–30 years for
-        urban transport, counted including construction, and most development banks follow it; MobSimLab counts
-        the 30 years after opening. UK TAG (unit A1.1, May 2025) appraises most schemes until 60 years after
-        opening, which is the high value. The standard tests show the result over the long period. Your choice
-        — kept fixed in the Monte Carlo run.
+      rationale: >-
+        The EU CBA Guide (2014, table 2.1) gives 30 years for railways and 25–30 for urban transport,
+        counted with construction; MobSimLab counts 30 years after opening. UK TAG (unit A1.1, May 2025)
+        appraises most schemes until 60 years after opening, the high value. Your choice — kept fixed in
+        the Monte Carlo run.
     - context:
         mode: [bus, brt, trolleybus, intercity_bus]
       low: 15
@@ -110,11 +109,10 @@
         - worldbank-sdr-2016
         - worldbank-income-groups
       check: read
-      rationale:
-        Used where the World Bank classes the project's country as high income. The UK Green Book uses 3.0 %
-        for years 1 to 30 since the 2026 discount rate review (3.5 % before), and TAG follows it; the EU guide
-        uses 3 % outside the cohesion countries. The World Bank's 2016 note ties the rate to growth per person,
-        which is slower in high-income countries. Your choice — kept fixed in the Monte Carlo run.
+      rationale: >-
+        Used where the World Bank classes the project's country as high income. The UK Green Book uses
+        3.0 % for years 1 to 30 since its 2026 discount rate review (3.5 % before); the EU guide uses 3
+        % outside the cohesion countries. Your choice — kept fixed in the Monte Carlo run.
 - key: appraisal.discount.after_30
   label: "Social discount rate, high-income countries: lower by this much after year 30"
   group: Appraisal
@@ -132,11 +130,10 @@
         - uk-green-book-discount-review-2026
         - uk-tag-discount-change-2026
       check: read
-      rationale:
-        The UK Green Book lowers its rate from 3.00 % to 2.50 % for years 31 to 75 (2026 discount rate review),
-        a step of 0.5 percentage points. It applies to the high-income rate only, from the 31st year after the
-        start of works, so it matters only when construction and appraisal period together run past 30 years.
-        Set 0 for one rate throughout. Your choice — kept fixed in the Monte Carlo run.
+      rationale: >-
+        The UK Green Book lowers its rate from 3.00 % to 2.50 % for years 31 to 75 (2026 review). The
+        step applies to the high-income rate only, from the 31st year after the start of works. Set 0
+        for one rate throughout.
 - key: appraisal.discount.after_75
   label: "Social discount rate, high-income countries: lower by this much more after year 75"
   group: Appraisal
@@ -154,10 +151,171 @@
         - uk-green-book-discount-review-2026
         - uk-tag-discount-change-2026
       check: read
-      rationale:
-        The UK Green Book lowers its rate from 2.50 % to 2.25 % for years 76 to 125 (2026 discount rate
-        review), a further step of 0.25 percentage points. It applies to the high-income rate only and matters
-        only for timelines longer than 75 years. Your choice — kept fixed in the Monte Carlo run.
+      rationale: >-
+        The UK Green Book lowers its rate from 2.50 % to 2.25 % for years 76 to 125 (2026 review). The
+        step applies to the high-income rate only.
+- key: appraisal.bcr.net_cost_to_government
+  label: "Benefit-cost ratio: 0 against all economic costs, 1 against the net cost to government"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: BCR"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 1
+      basis: documented
+      sources:
+        - uk-tag-a1-1-2025
+        - eu-cba-guide-2014
+      check: secondary
+      rationale: >-
+        With 0 the benefits are divided by all economic costs, as in the EU guide and the US DOT
+        guidance. With 1 they are divided by the net cost to government, as in UK TAG (unit A1.1,
+        section 2.8), so fare revenue is taken off the costs and off the benefits. The ENPV is the same
+        either way.
+- key: appraisal.mca_core_enpv
+  label: "Multi-criteria analysis: 0 scores the ENPV with wider benefits, 1 the ENPV without them"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: multi-criteria analysis"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 1
+      basis: documented
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        The wider benefit is the GDP growth from agglomeration, the most uncertain benefit. With 0 the
+        lines are scored on the ENPV that includes it, with 1 on the ENPV without it.
+- key: appraisal.vfm.low
+  label: 'Value for money category "low": from this benefit-cost ratio'
+  group: Appraisal
+  unit: factor
+  used_by:
+    - "appraisal: value for money category"
+  values:
+    - context:
+        mode: "*"
+      low: 1.0
+      central: 1.0
+      high: 1.0
+      basis: cited
+      sources:
+        - uk-dft-vfm-framework-2025
+      check: read
+      rationale: >-
+        The value for money categories of the UK Department for Transport (Value for Money Framework,
+        May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high
+        from 2.0 and very high from 4.0.
+- key: appraisal.vfm.medium
+  label: 'Value for money category "medium": from this benefit-cost ratio'
+  group: Appraisal
+  unit: factor
+  used_by:
+    - "appraisal: value for money category"
+  values:
+    - context:
+        mode: "*"
+      low: 1.5
+      central: 1.5
+      high: 1.5
+      basis: cited
+      sources:
+        - uk-dft-vfm-framework-2025
+      check: read
+      rationale: >-
+        The value for money categories of the UK Department for Transport (Value for Money Framework,
+        May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high
+        from 2.0 and very high from 4.0.
+- key: appraisal.vfm.high
+  label: 'Value for money category "high": from this benefit-cost ratio'
+  group: Appraisal
+  unit: factor
+  used_by:
+    - "appraisal: value for money category"
+  values:
+    - context:
+        mode: "*"
+      low: 2.0
+      central: 2.0
+      high: 2.0
+      basis: cited
+      sources:
+        - uk-dft-vfm-framework-2025
+      check: read
+      rationale: >-
+        The value for money categories of the UK Department for Transport (Value for Money Framework,
+        May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high
+        from 2.0 and very high from 4.0.
+- key: appraisal.vfm.very_high
+  label: 'Value for money category "very high": from this benefit-cost ratio'
+  group: Appraisal
+  unit: factor
+  used_by:
+    - "appraisal: value for money category"
+  values:
+    - context:
+        mode: "*"
+      low: 4.0
+      central: 4.0
+      high: 4.0
+      basis: cited
+      sources:
+        - uk-dft-vfm-framework-2025
+      check: read
+      rationale: >-
+        The value for money categories of the UK Department for Transport (Value for Money Framework,
+        May 2025, table 5.1) are very poor below 0, poor below 1.0, low from 1.0, medium from 1.5, high
+        from 2.0 and very high from 4.0.
+- key: appraisal.test.growth_vot
+  label: "Standard tests, high and low growth: change of the yearly growth of the value of time"
+  group: Appraisal
+  unit: share a year
+  used_by:
+    - "appraisal: standard tests"
+  values:
+    - context:
+        mode: "*"
+      low: 0.005
+      central: 0.005
+      high: 0.005
+      basis: cited
+      sources:
+        - uk-tag-uncertainty-toolkit-2026
+      check: read
+      rationale: >-
+        UK TAG's uncertainty toolkit (May 2026, annex B) builds its high and low economy scenarios from
+        0.5 percentage points more or less growth of GDP per person a year, and the values of time
+        follow it.
+- key: appraisal.test.growth_ridership
+  label: "Standard tests, high and low growth: change of the yearly ridership growth"
+  group: Appraisal
+  unit: share a year
+  used_by:
+    - "appraisal: standard tests"
+  values:
+    - context:
+        mode: "*"
+      low: 0.005
+      central: 0.005
+      high: 0.005
+      basis: educated-guess
+      sources:
+        - uk-tag-uncertainty-toolkit-2026
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Ridership growth changes together with the growth of the value of time, because both follow the
+        economy. The toolkit gives no figure for public transport demand; 0.5 percentage points is an
+        estimate.
 - key: appraisal.test.period_long
   label: "Standard test: long appraisal period, years of operation after opening"
   group: Appraisal
@@ -174,11 +332,9 @@
       sources:
         - uk-tag-a1-1-2025
       check: read
-      rationale:
-        UK TAG (unit A1.1, May 2025, section 2.3) appraises most schemes over a period ending 60 years after
-        opening. The standard tests show the result over this period for every line, with renewals and the
-        value left counted as in the medium case, so the planner sees how much the result depends on the
-        period.
+      rationale: >-
+        UK TAG (unit A1.1, May 2025, section 2.3) appraises most schemes over a period ending 60 years
+        after opening.
 - key: appraisal.test.rate_eu_cohesion
   label: "Standard test: social discount rate of the EU guide for cohesion countries"
   group: Appraisal
@@ -195,10 +351,9 @@
       sources:
         - eu-cba-guide-2014
       check: read
-      rationale:
-        The European Commission's CBA Guide (2014, section 2.8.1) recommends a social discount rate of 5 % for
-        major projects in cohesion countries and 3 % for the other member states. The standard tests show the
-        result at this rate, without the lower rates after year 30.
+      rationale: >-
+        The EU CBA Guide (2014, section 2.8.1) recommends a social discount rate of 5 % for major
+        projects in cohesion countries and 3 % for the other member states.
 - key: appraisal.test.rate_us_dot
   label: "Standard test: discount rate of the US DOT guidance"
   group: Appraisal
@@ -215,11 +370,9 @@
       sources:
         - usdot-bca-guidance-2025
       check: secondary
-      rationale:
-        The US DOT Benefit-Cost Analysis Guidance (May 2025 update) asks for a real discount rate of 7 % for all
-        benefits and costs, following OMB Circular A-94. The guidance itself could not be opened; the rate is
-        from a US DOT grant programme presentation that describes the update. The standard tests show the
-        result at this rate, without the lower rates after year 30.
+      rationale: >-
+        The US DOT Benefit-Cost Analysis Guidance (May 2025 update) asks for a real discount rate of 7
+        %. The guidance could not be opened; the rate is from a US DOT presentation of the update.
 - key: appraisal.test.rate_adb
   label: "Standard test: minimum economic rate of return of the Asian Development Bank"
   group: Appraisal
@@ -236,11 +389,10 @@
       sources:
         - adb-economic-analysis-2017
       check: read
-      rationale:
-        The Asian Development Bank's Guidelines for the Economic Analysis of Projects (2017) set a minimum
-        required economic internal rate of return of 9 %, which is also its discount rate for the ENPV; it can
-        be lowered to 6 % for social sector, poverty-targeting and environmental projects. The standard tests
-        show the result at 9 %, without the lower rates after year 30.
+      rationale: >-
+        The Asian Development Bank's Guidelines for the Economic Analysis of Projects (2017) set a
+        minimum economic rate of return of 9 %, or 6 % for social sector, poverty-targeting and
+        environmental projects.
 - key: appraisal.discount.social_upper_middle
   label: "Social discount rate (real), upper-middle-income countries"
   group: Appraisal
@@ -305,6 +457,125 @@
         Economic costs are financial costs times this factor. Cost-benefit guides allow a standard conversion
         factor below 1 where taxes and labour market distortions are known; without country data 1.0 (market
         prices) is used. Your choice — kept fixed in the Monte Carlo run.
+- key: appraisal.design_stage
+  label: "Design stage of the project: 1 concept, 2 outline design, 3 detailed design with a quantified risk assessment"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: optimism bias uplift"
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 2
+      high: 3
+      basis: documented
+      sources:
+        - uk-tag-a1-2-2025
+      check: read
+      rationale: >-
+        Early cost estimates of transport projects have been too low on average, less so as the design
+        matures. The stage picks the optimism bias uplift. Outline design is the default, chosen by the
+        product owner (2026-11-30).
+- key: appraisal.optimism_bias.concept
+  label: "Optimism bias uplift on construction and renewals: concept stage"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: ENPV, BCR"
+  values:
+    - context:
+        mode: "*"
+      low: 0.33
+      central: 0.56
+      high: 0.56
+      basis: cited
+      sources:
+        - uk-tag-a1-2-2025
+      check: read
+      rationale: >-
+        UK TAG unit A1.2 (May 2025, table 7) recommends 56 % at stage 1 and 33 % at stage 2 for rail
+        projects such as metro, light rail and high-speed rail. Ropeways and ferries have no class of
+        their own and use the rail value. The uplift counts in the economic results only; the
+        contingency of the cost tables covers the known risks of the estimate.
+    - context:
+        mode: [bus, brt, trolleybus, intercity_bus]
+      low: 0.23
+      central: 0.46
+      high: 0.46
+      basis: cited
+      sources:
+        - uk-tag-a1-2-2025
+      check: read
+      rationale: >-
+        UK TAG unit A1.2 (May 2025, table 7) recommends 46 % at stage 1 and 23 % at stage 2 for road
+        projects, which stand in for bus lanes, busways, stops and depots.
+- key: appraisal.optimism_bias.outline
+  label: "Optimism bias uplift on construction and renewals: outline design"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: ENPV, BCR"
+  values:
+    - context:
+        mode: "*"
+      low: 0.3
+      central: 0.33
+      high: 0.56
+      basis: cited
+      sources:
+        - uk-tag-a1-2-2025
+      check: read
+      rationale: >-
+        UK TAG unit A1.2 (May 2025, table 7) recommends 56 % at stage 1 and 33 % at stage 2 for rail
+        projects such as metro, light rail and high-speed rail. Ropeways and ferries have no class of
+        their own and use the rail value. The uplift counts in the economic results only; the
+        contingency of the cost tables covers the known risks of the estimate.
+    - context:
+        mode: [bus, brt, trolleybus, intercity_bus]
+      low: 0.2
+      central: 0.23
+      high: 0.46
+      basis: cited
+      sources:
+        - uk-tag-a1-2-2025
+      check: read
+      rationale: >-
+        UK TAG unit A1.2 (May 2025, table 7) recommends 46 % at stage 1 and 23 % at stage 2 for road
+        projects, which stand in for bus lanes, busways, stops and depots.
+- key: appraisal.optimism_bias.detailed
+  label: "Optimism bias uplift on construction and renewals: detailed design with a quantified risk assessment"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: ENPV, BCR"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 0.3
+      basis: documented
+      sources:
+        - uk-tag-a1-2-2025
+      check: read
+      rationale: >-
+        0 by default, because at this stage the planner's own quantified risk assessment replaces the
+        uplift. UK TAG unit A1.2 (table 7) still recommends 30 % for rail and 20 % for road projects at
+        stage 3, the high value.
+    - context:
+        mode: [bus, brt, trolleybus, intercity_bus]
+      low: 0
+      central: 0
+      high: 0.2
+      basis: documented
+      sources:
+        - uk-tag-a1-2-2025
+      check: read
+      rationale: >-
+        0 by default, because at this stage the planner's own quantified risk assessment replaces the
+        uplift. UK TAG unit A1.2 (table 7) still recommends 30 % for rail and 20 % for road projects at
+        stage 3, the high value.
 - key: appraisal.life.civil
   label: "Asset life: civil works (track bed, tunnels, viaducts, stations, depots)"
   group: Appraisal

@@ -10,6 +10,7 @@ import {
   type AppraisalInput,
   type AppraisalLine,
   appraise,
+  BCR_NET,
   cashFlow,
   central,
   irr,
@@ -19,6 +20,8 @@ import {
   paramValue,
   present,
   socialRateKey,
+  TEST_GROWTH,
+  vfmCategory,
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
 
@@ -61,6 +64,8 @@ const PREFS: Record<string, number> = {
   "appraisal.life.systems": 1000,
   "appraisal.life.vehicles": 1000,
   "appraisal.vot_growth": 0,
+  // Detailed design: no optimism bias uplift, so the costs are the cost tables' own.
+  "appraisal.design_stage": 3,
 };
 
 const input = (lines: AppraisalLine[], prefs = PREFS): AppraisalInput => ({
@@ -225,6 +230,7 @@ describe("worked example", () => {
     "appraisal.life.civil": 40,
     "appraisal.conversion_factor": 1,
     "appraisal.vot_growth": 0,
+    "appraisal.design_stage": 3,
   };
   const at = (income: string, own: Record<string, number> = {}) => {
     const inp = { ...input(example, { ...prefs, ...own }), income };
@@ -247,6 +253,82 @@ describe("worked example", () => {
     expect(r.capital).toBeCloseTo(1000, 9);
     expect(r.enpv).toBeCloseTo(160.31, 2);
     expect(r.bcr!).toBeCloseTo(1392.37 / 1232.06, 4);
+  });
+
+  it("shows the ratio without the wider benefit next to the one with it, and its value for money category", () => {
+    // The example with 5 a year of GDP growth from agglomeration, at 6 % over 40 years.
+    const withGdp = [{ ...example[0]!, gdp: [5, 5, 5] as Triple }];
+    const a40 = (1 - 1.06 ** -40) / 0.06;
+    const r = appraise({ ...input(withGdp, prefs), income: "UMC" }, 20).rows.find(
+      (x) => x.scope === "total",
+    )!;
+    const costs = 1000 + 10 * a40;
+    expect(r.central.gdp).toBeCloseTo(5 * a40, 6);
+    expect(r.central.bcr!).toBeCloseTo((65 * a40) / costs, 6);
+    expect(r.central.bcrCore!).toBeCloseTo((60 * a40) / costs, 6);
+    expect(r.central.enpvCore).toBeCloseTo(r.central.enpv - 5 * a40, 6);
+    // 0.85 with the wider benefit and 0.78 without: both poor in the DfT's categories.
+    expect(r.central.bcr!).toBeCloseTo(0.85, 2);
+    expect(vfmCategory(r.central.bcr, prefs)).toBe("poor");
+    // The categories start at 1, 1.5, 2 and 4, and a project may set its own thresholds.
+    expect([-0.1, 0.99, 1, 1.49, 1.5, 2, 3.99, 4].map((b) => vfmCategory(b, prefs))).toEqual([
+      "veryPoor",
+      "poor",
+      "low",
+      "low",
+      "medium",
+      "high",
+      "high",
+      "veryHigh",
+    ]);
+    expect(vfmCategory(1.2, { ...prefs, "appraisal.vfm.medium": 1.1 })).toBe("medium");
+    expect(vfmCategory(null, prefs)).toBeNull();
+    expect(vfmCategory(Number.NaN, prefs)).toBeNull();
+  });
+
+  it("divides by the net cost to government when the project asks for it, fares off both sides", () => {
+    const l = example[0]!;
+    const inp = input([l], { ...prefs, "appraisal.period_years": 10 });
+    const tl = { build: 1, period: 10 };
+    // 20 a year of fares in the ten years of operation.
+    const fares = { [l.id]: Array<number>(10).fill(20) };
+    const ys = cashFlow(inp, [l], central, fares, tl);
+    const all = present(ys, central, inp, [l]);
+    expect(all.fares).toBeGreaterThan(0);
+    expect(all.bcr!).toBeCloseTo(all.benefits / all.costs, 9);
+    const netInput = input([l], { ...prefs, "appraisal.period_years": 10, [BCR_NET]: 1 });
+    const net = present(ys, central, netInput, [l]);
+    expect(net.bcr!).toBeCloseTo((all.benefits - all.fares) / (all.costs - all.fares), 9);
+    // The net present value does not depend on which costs the ratio divides by.
+    expect(net.enpv).toBeCloseTo(all.enpv, 9);
+    expect(libraryValue(BCR_NET)[1]).toBe(0);
+  });
+
+  it("runs high and low growth as tests that move ridership and the value of time together", () => {
+    expect(libraryValue(TEST_GROWTH[0])[1]).toBe(0.005);
+    expect(libraryValue(TEST_GROWTH[1])[1]).toBe(0.005);
+    const a = at("UMC");
+    const test = (id: string) => a.tests.find((x) => x.id === id)!.result;
+    const base = test("base");
+    // Users' benefit of 60 a year growing by 0.5 % ridership and 0.5 % value of time a year from the second
+    // year of operation, at 6 %.
+    const grown = (g: number) => {
+      let pv = 0;
+      for (let k = 1; k <= 40; k++) pv += (60 * ((1 + g) * (1 + g)) ** (k - 1)) / 1.06 ** k;
+      return pv;
+    };
+    expect(base.user).toBeCloseTo(grown(0), 6);
+    expect(test("growth-high").user).toBeCloseTo(grown(0.005), 6);
+    expect(test("growth-low").user).toBeCloseTo(grown(-0.005), 6);
+    expect(test("growth-high").enpv).toBeGreaterThan(base.enpv);
+    expect(test("growth-low").enpv).toBeLessThan(base.enpv);
+    // Costs are the same in all three.
+    expect(test("growth-high").costs).toBeCloseTo(base.costs, 9);
+    // The project's own scenario values.
+    const own = at("UMC", { [TEST_GROWTH[0]]: 0.01, [TEST_GROWTH[1]]: 0 });
+    let pv = 0;
+    for (let k = 1; k <= 40; k++) pv += (60 * 1.01 ** (k - 1)) / 1.06 ** k;
+    expect(own.tests.find((x) => x.id === "growth-high")!.result.user).toBeCloseTo(pv, 6);
   });
 
   it("keeps one rate when the steps are set to 0, and for the other income groups", () => {
@@ -287,6 +369,34 @@ describe("worked example", () => {
     expect(t.result.enpv).toBeCloseTo(195.38, 2);
     // The medium case keeps the 40 years.
     expect(at("HIC").rows.find((x) => x.scope === "total")!.timeline.period).toBe(40);
+  });
+
+  it("adds the optimism bias uplift of the design stage to the economic costs only", () => {
+    const total = (a: ReturnType<typeof at>) => a.rows.find((x) => x.scope === "total")!;
+    const none = total(at("HIC"));
+    expect(none.central.uplift).toBe(0);
+    // Outline design, the default: 33 % on the 1,000 of a tram line, all spent in year 1.
+    const outline = total(at("HIC", { "appraisal.design_stage": 2 }));
+    expect(libraryValue("appraisal.design_stage")[1]).toBe(2);
+    expect(outline.central.uplift).toBeCloseTo(330, 9);
+    expect(outline.central.capital).toBeCloseTo(1330, 9);
+    expect(outline.central.enpv).toBeCloseTo(160.31 - 330, 2);
+    // The operator's view keeps the estimate as it stands.
+    expect(outline.central.fnpv).toBeCloseTo(none.central.fnpv, 9);
+    // Concept: 56 %. A bus line: 46 %, 23 % and 0 %.
+    expect(total(at("HIC", { "appraisal.design_stage": 1 })).central.capital).toBeCloseTo(1560, 9);
+    expect(libraryValue("appraisal.optimism_bias.concept", "bus")[1]).toBe(0.46);
+    expect(libraryValue("appraisal.optimism_bias.outline", "bus")[1]).toBe(0.23);
+    expect(libraryValue("appraisal.optimism_bias.detailed", "bus")[1]).toBe(0);
+    // The project's own uplift for the stage.
+    const own = total(at("HIC", { "appraisal.design_stage": 2, "appraisal.optimism_bias.outline": 0.1 }));
+    expect(own.central.capital).toBeCloseTo(1100, 9);
+    // The construction cost of the draws: no range in the example, so every percentile is the same.
+    expect(outline.capex).toEqual([1330, 1330, 1330, 1330]);
+    // The tornado chart varies the uplift of the stage in use, not the others.
+    const names = at("HIC", { "appraisal.design_stage": 2 }).tornado.map((b) => b.name);
+    expect(names).toContain("appraisal.optimism_bias.outline");
+    expect(names).not.toContain("appraisal.optimism_bias.concept");
   });
 
   it("varies the steps in the tornado chart only where the high-income rate applies", () => {
@@ -609,6 +719,14 @@ describe("appraisal section", () => {
     expect(screen.getByRole("heading", { name: "Per line" })).toBeTruthy();
     expect(screen.getByLabelText("Tornado chart of the economic net present value")).toBeTruthy();
     expect(screen.getByText("Construction cost +40 %")).toBeTruthy();
+    // The growth scenarios, the core ratio next to the full one and the value for money category.
+    expect(screen.getByText("High economic growth: ridership and value of time grow faster")).toBeTruthy();
+    expect(
+      screen.getByText("Low economic growth: ridership and value of time grow more slowly"),
+    ).toBeTruthy();
+    expect(screen.getAllByText("Benefit-cost ratio, core").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/core, without wider benefits: /).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/^Value for money: .+ \(UK DfT categories\)$/).length).toBeGreaterThan(0);
     expect(
       screen.getByText("Fare revenue is not counted until the fare revenue table has priced the lines."),
     ).toBeTruthy();
