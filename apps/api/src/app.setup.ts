@@ -3,6 +3,8 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import { populationSettings } from "./population/layers.service";
 import { mslabMaxBytes, mslabUpload } from "./mslab/upload";
 import { SessionService } from "./auth/session.service";
+import { sameOrigin } from "./iam/access.guard";
+import { can } from "./iam/policy";
 import cookieParser from "cookie-parser";
 import { json, type NextFunction, raw, type Request, type Response } from "express";
 import helmet from "helmet";
@@ -108,9 +110,14 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   const sessions = app.get(SessionService);
   app.use(
     "/api/projects/import",
+    // The route's own checks (AccessGuard), made before a byte is written (code review S3).
     mslabUpload(mslabMaxBytes(), async (req) => {
       const token = (req.cookies as Record<string, string> | undefined)?.[sessions.cookieName];
-      return !!token && !!(await sessions.resolve(token));
+      const session = token ? await sessions.resolve(token) : null;
+      if (!session || !can(session.actor, "projects.create")) return null;
+      if (!sameOrigin(req, config.publicUrl.origin)) return null;
+      if (!sessions.checkCsrf(session.tokenHash, req.header("x-csrf-token"))) return null;
+      return session.actor.userId;
     }),
   );
   // Planners' own population files (GeoTIFF, GeoJSON, CSV) are uploaded raw, up to MOBSIMLAB_POPULATION_UPLOAD_MB.

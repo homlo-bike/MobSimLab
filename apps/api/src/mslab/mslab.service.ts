@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { gunzipSync, gzipSync } from "node:zlib";
+import { promisify } from "node:util";
+import { gunzip as gunzipCb, gzip as gzipCb } from "node:zlib";
 import { readFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -18,7 +19,12 @@ import { GeodataService } from "../geodata/geodata.service";
 import { BUNDLED } from "../plugins/validate";
 import { PROJECT_MODES } from "../projects/projects.controller";
 import { DRAWING_KINDS, isDrawingKind, MAX_DRAWING_BYTES } from "../projects/drawings";
-import { INPUTS_PATTERN, isResultKind, MAX_RESULT_BYTES } from "../projects/results";
+import {
+  INPUTS_PATTERN,
+  isResultKind,
+  MAX_RESULT_BYTES,
+  MAX_RESULT_UNPACKED_BYTES,
+} from "../projects/results";
 import {
   MAX_FILE_HISTORY,
   type ProjectActor,
@@ -65,6 +71,10 @@ import {
   MslabFetchedService,
   parseFetched,
 } from "./fetched";
+
+// Off the main thread, so a large project file does not hold up other requests while it is packed.
+const gunzip = promisify(gunzipCb);
+const gzip = promisify(gzipCb);
 
 /** The API's version, written into each file's manifest. */
 const APP_VERSION = (() => {
@@ -436,7 +446,9 @@ export class MslabService {
       for (const r of results) {
         let doc: unknown;
         try {
-          doc = JSON.parse(gunzipSync(r.body).toString("utf8"));
+          doc = JSON.parse(
+            (await gunzip(r.body, { maxOutputLength: MAX_RESULT_UNPACKED_BYTES })).toString("utf8"),
+          );
         } catch {
           continue;
         }
@@ -805,7 +817,7 @@ export class MslabService {
               continue;
             }
             const file = JSON.parse((await scratch.read(f.file)).toString("utf8")) as ResultFile;
-            const body = gzipSync(JSON.stringify(file.doc));
+            const body = await gzip(JSON.stringify(file.doc));
             if (
               file.kind !== f.kind ||
               !INPUTS_PATTERN.test(file.inputs) ||

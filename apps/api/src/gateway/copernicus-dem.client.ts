@@ -163,6 +163,9 @@ export function parseHeader(buf: Uint8Array): CellHeader {
   };
 }
 
+/** Most bytes one internal tile may unpack to (2048 × 2048 float32 values; GLO-30 uses 1024 × 1024). */
+const MAX_TILE_BYTES = 2048 * 2048 * 4;
+
 /**
  * Purpose: decode one internal tile into float32 values, row by row.
  * Inputs: the compressed bytes, the header. Output: tileWidth × tileHeight values.
@@ -170,8 +173,15 @@ export function parseHeader(buf: Uint8Array): CellHeader {
 export function decodeTile(raw: Uint8Array, h: CellHeader): Float32Array {
   let bytes: Uint8Array;
   if (h.compression === 1) bytes = raw;
-  else if (h.compression === 8 || h.compression === 32946) bytes = inflateSync(raw);
-  else throw new DemError(`TIFF compression ${h.compression} is not supported`, 502);
+  else if (h.compression === 8 || h.compression === 32946) {
+    // A tile unpacks to its width × height float32 values and no more, whatever the file claims.
+    const most = Math.min(h.tileWidth * h.tileHeight * 4, MAX_TILE_BYTES);
+    try {
+      bytes = inflateSync(raw, { maxOutputLength: most });
+    } catch {
+      throw new DemError("DEM tile is damaged or too large", 502);
+    }
+  } else throw new DemError(`TIFF compression ${h.compression} is not supported`, 502);
   const w = h.tileWidth;
   const rows = h.tileHeight;
   const rowBytes = w * 4;
