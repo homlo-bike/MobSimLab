@@ -212,11 +212,14 @@ export interface NetworkSummary {
   warning_msgs?: EngineMsg[];
 }
 
-/** The planner as the panel sees it. */
+/**
+ * The planner as the panel sees it. In the browser it runs in a Web Worker, so its answers may be promises:
+ * callers `await` them (or use `useAnswer`).
+ */
 export interface PlannerEngine {
-  summary(): NetworkSummary;
-  plan(q: Query): Plan;
-  profile(q: ProfileQuery): ProfilePoint[];
+  summary(): NetworkSummary | Promise<NetworkSummary>;
+  plan(q: Query): Plan | Promise<Plan>;
+  profile(q: ProfileQuery): ProfilePoint[] | Promise<ProfilePoint[]>;
   dispose(): void;
 }
 
