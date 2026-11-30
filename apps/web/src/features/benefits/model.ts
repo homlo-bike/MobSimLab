@@ -11,7 +11,7 @@
 import type { Note } from "../../i18n/i18n";
 import type { LonLat, Timetable } from "../journey-planner/types";
 import { compile, type Compiled, type Vars } from "./formula";
-import { type BenefitsDoc, FORMULA_BY_ID, type FormulaId, FORMULAS, formulaText } from "./formulas";
+import { type BenefitsDoc, type FormulaId, FORMULAS, formulaText } from "./formulas";
 import { type Net, type NetLine, networkOf, withoutRoutes } from "./network";
 import { p10p50p90, paramValue, seeded, triangular, type Triple } from "./params";
 import { type Region, regionAt, ringAreaM2, ringCentre, usable } from "./regions";
@@ -1078,6 +1078,3 @@ export function estimate(input: EstimateInput): Estimate {
   }
   return { rows, notes, draws, stations };
 }
-
-/** Purpose: the formula definition of a metric (for labels and units). */
-export const metricDef = (m: Metric) => FORMULA_BY_ID[m];

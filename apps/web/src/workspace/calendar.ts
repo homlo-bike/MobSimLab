@@ -506,13 +506,6 @@ export function calendarApi(fetchImpl: typeof fetch = (...a) => fetch(...a)): Ca
   };
 }
 
-const SHARED = calendarApi();
-
-/** Purpose: a country's public holidays in a year, fetched once per session. */
-export function fetchPublicHolidays(country: string, year: number): Promise<Holiday[]> {
-  return SHARED.holidays(country, year);
-}
-
 /**
  * Countries (ISO alpha-2) where Eid al-Fitr and Eid al-Adha are public holidays. Where the fetched holidays
  * (Nager.Date) lack them, the calendar adds them (`withEid`).

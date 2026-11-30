@@ -59,7 +59,6 @@ export const preferencesBody = z.strictObject({
     .refine((r) => Object.keys(r).length <= 2000, "too many projects")
     .optional(),
 });
-export type Preferences = z.infer<typeof preferencesBody>;
 
 /**
  * Each sign-in flow has its own cookie, named after its state, so a sign-in started in a second tab (while the

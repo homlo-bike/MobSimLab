@@ -16,7 +16,6 @@ export interface CostParam {
 }
 
 export const PARAMS = (data as unknown as { params: Record<string, CostParam> }).params;
-export type ParamKey = keyof typeof PARAMS & string;
 
 /**
  * Purpose: whether a project's own unit cost lies outside the library's range, so the cost tables and the

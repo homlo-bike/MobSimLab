@@ -22,27 +22,6 @@ export type DrawingKind =
   | "demand"
   | "fares"
   | "appraisal";
-export const DRAWING_KINDS: readonly DrawingKind[] = [
-  "street-lines",
-  "railway",
-  "street-setups",
-  "junction-setups",
-  "preferences",
-  "rail-timetable",
-  "gtfs-network",
-  "costs",
-  "schematic",
-  "scenarios",
-  "benefits",
-  "regions",
-  "cargo-bike",
-  "plugin-lines",
-  "depots",
-  "fleet",
-  "demand",
-  "fares",
-  "appraisal",
-];
 
 /** One saved drawing as the API returns it. */
 export interface Drawing<T = unknown> {

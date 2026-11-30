@@ -165,12 +165,6 @@ export const BusIcon = (p: P) => (
     <path d="M4 11h16M8 21v-3M16 21v-3" />
   </Icon>
 );
-export const TrainIcon = (p: P) => (
-  <Icon {...p}>
-    <rect x="5" y="3" width="14" height="14" rx="4" />
-    <path d="M5 11h14M8 21l2-4M16 21l-2-4" />
-  </Icon>
-);
 export const CableIcon = (p: P) => (
   <Icon {...p}>
     <path d="M2 4l20 5" />
@@ -190,12 +184,6 @@ export const HelpIcon = (p: P) => (
   <Icon {...p}>
     <circle cx="12" cy="12" r="9" />
     <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.3M12 17v.5" />
-  </Icon>
-);
-export const CompassIcon = (p: P) => (
-  <Icon {...p}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="m15.5 8.5-2 5-5 2 2-5z" />
   </Icon>
 );
 /** A cargo tricycle: box in front on two wheels, rider's wheel behind. */

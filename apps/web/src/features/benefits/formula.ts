@@ -36,9 +36,6 @@ const FUNCS: Record<string, { n: [number, number]; f: (...a: number[]) => number
   max: { n: [1, 20], f: Math.max },
 };
 
-/** The functions a formula may call. */
-export const FUNCTION_NAMES = Object.keys(FUNCS);
-
 function tokens(src: string): Tok[] {
   const out: Tok[] = [];
   let i = 0;
