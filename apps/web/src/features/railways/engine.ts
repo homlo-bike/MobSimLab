@@ -152,15 +152,24 @@ function publishInWorker(
   lines: string,
   serviceId: string,
   options: string,
+  stops?: Set<() => void>,
 ): Promise<string> {
   return new Promise<string>((resolve, reject) => {
     const worker = new Worker(new URL("./railPublish.worker.ts", import.meta.url), { type: "module" });
+    // The engine that asked may be closed meanwhile (a cancelled calculation): the planner ends with it.
+    const stop = () => {
+      worker.terminate();
+      reject(new Error("the rail planner was stopped"));
+    };
+    stops?.add(stop);
     worker.onmessage = (e: MessageEvent<{ out: string } | { error: string; msg?: EngineMsg }>) => {
+      stops?.delete(stop);
       worker.terminate();
       if ("error" in e.data) reject(errorWithMsg(e.data.error, e.data.msg));
       else resolve(e.data.out);
     };
     worker.onerror = (e) => {
+      stops?.delete(stop);
       worker.terminate();
       reject(new Error(e.message || "the rail planner stopped"));
     };
@@ -222,19 +231,35 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
       worker.postMessage({ id, ...call });
     });
   const c = new CachedDesignerAway(run, ENGINE_VERSION);
+  /** Ends the planner workers under way. */
+  const planners = new Set<() => void>();
+  /** Plans under way: the same day asked for again meanwhile is the same plan. */
+  const planning = new Map<string, Promise<ServicePublication>>();
   return {
     build: async (doc) => JSON.parse(await c.build(JSON.stringify(doc), 0)) as RailView,
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
     terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)) as LonLat[],
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
-    publishLines: async (lines, serviceId, options) => {
+    publishLines: (lines, serviceId, options) => {
       const l = JSON.stringify(lines);
       const o = options ? JSON.stringify(options) : undefined;
-      return JSON.parse(
-        await c.publishLines(l, serviceId, o, (topology) => publishInWorker(topology, l, serviceId, o ?? "")),
-      ) as ServicePublication;
+      const key = `${serviceId}\u0000${o ?? ""}\u0000${l}`;
+      let p = planning.get(key);
+      if (!p) {
+        p = c
+          .publishLines(l, serviceId, o, (topology) =>
+            publishInWorker(topology, l, serviceId, o ?? "", planners),
+          )
+          .then((out) => JSON.parse(out) as ServicePublication);
+        planning.set(key, p);
+        const forget = () => planning.delete(key);
+        p.then(forget, forget);
+      }
+      return p;
     },
     dispose: () => {
+      for (const stop of [...planners]) stop();
+      planners.clear();
       worker?.terminate();
       worker = null;
       fail(new Error("the rail engine was closed"));

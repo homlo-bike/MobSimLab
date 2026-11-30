@@ -51,7 +51,7 @@ For rail lines the vehicles, round trip, driving times and levels come from the 
 
 - **SVG**: the map as a vector file, for print shops and drawing programs.
 - **PNG**: an image at twice the screen size, for slides and messages. A very large network is drawn smaller, at most about 40 megapixels and 8,192 pixels a side, so that image viewers can open it.
-- **Print or PDF**: opens the print dialog with only the map; choose *Save as PDF* there for a PDF.
+- **Print or PDF**: opens the print dialog with only the map; choose _Save as PDF_ there for a PDF.
 
 Each export carries the project name, a legend of the lines, water, areas and symbols, and the date. It exports what is on screen: the network map with the layers that are on, or the strip map of the chosen line.
 
@@ -61,4 +61,4 @@ Each export carries the project name, a legend of the lines, water, areas and sy
 
 ## After a change to the railway
 
-The schematic is laid out from the railway as it was when it was last laid out, and it is saved with the project and in its `.mslab` file. After you change the railway, the tab keeps showing the last one, with a notice that it is **out of date** and a **Recalculate** button; nothing is worked out again until you press it. The same notice shows in the Tables tab, and Recalculate there works them all out again. Project preferences → **Saved project files** shows it next to the worked-out results too.
+The schematic is laid out from the railway as it was when it was last laid out, and it is saved with the project and in its `.mslab` file. After you change the railway, the tab keeps showing the last one, with a notice that it is **out of date** and a **Recalculate** button; nothing is worked out again until you press it. The same notice shows in the Tables tab, and Recalculate there works them all out again. The first time, the tab says **Not calculated yet** with a **Calculate** button; the progress bar, **Cancel** and the notice at the bottom of the window work as in the [Tables tab](network-tables.md). Project preferences → **Saved project files** shows it next to the worked-out results too.

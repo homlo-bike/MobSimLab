@@ -29,20 +29,30 @@ const use = (live: Doc | null, wanted = true) =>
 describe("the drawing the tabs calculate from", () => {
   afterEach(() => forgetAnswers());
 
-  it("is the drawing as it is the first time, and is kept with the project's answers", async () => {
+  /** A project opened and calculated for the first time. */
+  const calculated = async (live: Doc) => {
+    const h = use(live);
+    await waitFor(() => expect(h.result.current.ready).toBe(true));
+    act(() => h.result.current.recalculate());
+    return h;
+  };
+
+  it("waits for the planner the first time, then is the drawing as it is, kept with the project", async () => {
     keepAnswersFor("p1", store(), true);
     const h = use({ tracks: [1] });
     expect(h.result.current.ready).toBe(false);
     await waitFor(() => expect(h.result.current.ready).toBe(true));
-    expect(h.result.current.doc).toEqual({ tracks: [1] });
-    expect(h.result.current.stale).toBe(false);
+    // Nothing was worked out from it yet: no drawing to calculate from, and nothing kept.
+    expect(h.result.current).toMatchObject({ doc: null, pending: true, stale: false });
+    expect(recallAnswer(calculatedKey("p1", "railway"))).toBeUndefined();
+    act(() => h.result.current.recalculate());
+    expect(h.result.current).toMatchObject({ doc: { tracks: [1] }, pending: false, stale: false });
     expect(recallAnswer(calculatedKey("p1", "railway"))).toBe('{"tracks":[1]}');
   });
 
   it("stays as last calculated after a change, marked out of date, until recalculated", async () => {
     keepAnswersFor("p1", store(), true);
-    const h = use({ tracks: [1] });
-    await waitFor(() => expect(h.result.current.ready).toBe(true));
+    const h = await calculated({ tracks: [1] });
     h.rerender({ doc: { tracks: [1, 2] }, on: true });
     expect(h.result.current.doc).toEqual({ tracks: [1] });
     expect(h.result.current.stale).toBe(true);
@@ -60,12 +70,28 @@ describe("the drawing the tabs calculate from", () => {
     expect(recallAnswer(calculatedKey("p1", "railway"))).toBe('{"tracks":[1,2]}');
   });
 
+  it("goes back to the last results when a recalculation is cancelled", async () => {
+    keepAnswersFor("p1", store(), true);
+    const h = await calculated({ tracks: [1] });
+    h.rerender({ doc: { tracks: [1, 2] }, on: true });
+    act(() => h.result.current.recalculate());
+    act(() => h.result.current.cancel());
+    expect(h.result.current).toMatchObject({ doc: { tracks: [1] }, stale: true, pending: false });
+    expect(recallAnswer(calculatedKey("p1", "railway"))).toBe('{"tracks":[1]}');
+  });
+
+  it("is not calculated again when the first calculation is cancelled", async () => {
+    keepAnswersFor("p1", store(), true);
+    const h = await calculated({ tracks: [1] });
+    act(() => h.result.current.cancel());
+    expect(h.result.current).toMatchObject({ doc: null, pending: true });
+  });
+
   it("opens a project changed since its last calculation with the kept drawing, out of date", async () => {
     const api = store();
     keepAnswersFor("p1", api, true);
     await answersReady();
-    const first = use({ tracks: [1] });
-    await waitFor(() => expect(first.result.current.ready).toBe(true));
+    const first = await calculated({ tracks: [1] });
     first.unmount();
     const h = use({ tracks: [1, 2, 3] });
     await waitFor(() => expect(h.result.current.ready).toBe(true));
@@ -73,15 +99,13 @@ describe("the drawing the tabs calculate from", () => {
     expect(h.result.current.stale).toBe(true);
   });
 
-  it("follows the drawing while nothing was calculated from it", async () => {
+  it("has nothing to ask while nothing is drawn, and asks once something is", async () => {
     keepAnswersFor("p1", store(), true);
     const h = use({ tracks: [] });
     await waitFor(() => expect(h.result.current.ready).toBe(true));
+    expect(h.result.current).toMatchObject({ doc: { tracks: [] }, pending: false, stale: false });
     h.rerender({ doc: { tracks: [7] }, on: true });
-    await waitFor(() => expect(h.result.current.doc).toEqual({ tracks: [7] }));
-    expect(h.result.current.stale).toBe(false);
-    h.rerender({ doc: { tracks: [7, 8] }, on: true });
-    expect(h.result.current.stale).toBe(true);
+    expect(h.result.current).toMatchObject({ doc: null, pending: true });
   });
 
   it("does not read the project's answers before a tab that calculates shows", async () => {

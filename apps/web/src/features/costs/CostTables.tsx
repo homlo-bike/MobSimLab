@@ -1,3 +1,4 @@
+import { trackStep } from "../../projects/calcProgress";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { loadRailEngine } from "../railways/engine";
 import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
@@ -175,7 +176,10 @@ export function CostTables({
     async () => {
       // Built and planned as for the network tables (in a worker, once for the whole page); the trains run on
       // the terrain heights, and without them the build fails and says why.
-      const { view, reports } = await buildRailway(railway!, loadRail, fetchHeights);
+      const { view, reports } = await trackStep(
+        "results.step.costs",
+        buildRailway(railway!, loadRail, fetchHeights),
+      );
       return { view, reports };
     },
   );
