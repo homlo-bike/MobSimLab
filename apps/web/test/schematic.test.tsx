@@ -632,9 +632,13 @@ describe("Schematic tab", () => {
     const strip = screen.getByRole("group", { name: "Strip map: Bus 22 · Bus" });
     fireEvent.click(within(strip).getByRole("button", { name: "SVG" }));
     await waitFor(() => expect(saved.map((f) => f.name)).toEqual(["amstelstad-bus-22.svg"]));
-    fireEvent.click(
-      within(screen.getByRole("group", { name: "Network map" })).getByRole("button", { name: "SVG" }),
-    );
+    // The buttons are off while a map is exported: the file is saved a moment before they come back on, and
+    // a click in between does nothing.
+    const network = within(screen.getByRole("group", { name: "Network map" })).getByRole("button", {
+      name: "SVG",
+    }) as HTMLButtonElement;
+    await waitFor(() => expect(network.disabled).toBe(false));
+    fireEvent.click(network);
     // The network map lays out every line and loads water first: slower than one strip map on a busy runner.
     await waitFor(() => expect(saved.map((f) => f.name)).toContain("amstelstad.svg"), { timeout: 10_000 });
     click.mockRestore();
