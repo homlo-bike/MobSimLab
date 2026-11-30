@@ -38,8 +38,6 @@ export const DESTINATION_CATEGORIES: DestinationCategory[] = [
   },
 ];
 
-export type DestinationCategoryId = (typeof DESTINATION_CATEGORIES)[number]["id"];
-
 const FOOD = new Set([
   "supermarket",
   "convenience",

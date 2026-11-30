@@ -18,6 +18,7 @@ import { GeofabrikError } from "../gateway/geofabrik.client";
 import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
 import { GeodataService } from "./geodata.service";
+import { parse } from "../http/parse";
 
 const uuid = z.uuid();
 const osmBody = z.strictObject({
@@ -34,12 +35,6 @@ const demUploadQuery = z.object({
   licence: text(500),
   accuracy: z.coerce.number().min(0).max(1000).optional(),
 });
-
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /**
  * OpenStreetMap and elevation imported per project area (06-gis §2 and §4, ADR-0046). Every member reads the

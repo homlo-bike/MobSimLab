@@ -536,8 +536,3 @@ def way_of_edge(edge_id: str) -> int | None:
     """Return the OSM way id a netconvert edge id comes from (``123#2``, ``-123#0``, ``123``), or None."""
     s = edge_id.lstrip("-").split("#", 1)[0]
     return int(s) if s.isdigit() else None
-
-
-def reversed_edge(edge_id: str) -> bool:
-    """Whether a netconvert edge runs against its OSM way's direction."""
-    return edge_id.startswith("-")

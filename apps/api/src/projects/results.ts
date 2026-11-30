@@ -1,3 +1,4 @@
+import { createGunzip } from "node:zlib";
 import {
   BadRequestException,
   Controller,
@@ -23,6 +24,33 @@ import { type ProjectActor, ProjectsService } from "./projects.service";
 
 /** Largest saved result accepted, compressed. Matches the body limit of the route (app.setup.ts). */
 export const MAX_RESULT_BYTES = 64 * 1024 * 1024;
+
+/**
+ * Largest saved result once unpacked. A few compressed megabytes can unpack to many gigabytes (a "zip bomb"),
+ * which would use up the memory of whatever opens the result: the export of the project file, or a browser.
+ */
+export const MAX_RESULT_UNPACKED_BYTES = 512 * 1024 * 1024;
+
+/**
+ * Purpose: whether a gzip body unpacks to at most `max` bytes ("ok"), to more ("too-large") or not at all. The body is unpacked piece by piece
+ * off the main thread and nothing of it is kept, so a huge one costs no memory; unpacking stops at the limit.
+ */
+export function unpackedSize(body: Buffer, max: number): Promise<"ok" | "too-large" | "damaged"> {
+  return new Promise((resolve) => {
+    const gunzip = createGunzip();
+    let size = 0;
+    gunzip.on("data", (chunk: Buffer) => {
+      size += chunk.length;
+      if (size > max) {
+        gunzip.destroy();
+        resolve("too-large");
+      }
+    });
+    gunzip.on("end", () => resolve("ok"));
+    gunzip.on("error", () => resolve("damaged"));
+    gunzip.end(body);
+  });
+}
 
 /**
  * Kinds of result a project keeps, one of each (apps/web/src/projects/results.ts writes them):
@@ -127,6 +155,9 @@ export class ProjectResultsService {
       throw new BadRequestException("The result must be gzip-compressed JSON");
     if (body.length > MAX_RESULT_BYTES) throw new BadRequestException("The result is too large");
     if (!INPUTS_PATTERN.test(inputs)) throw new BadRequestException("Bad input fingerprint");
+    const unpacked = await unpackedSize(body, MAX_RESULT_UNPACKED_BYTES);
+    if (unpacked === "damaged") throw new BadRequestException("The result must be gzip-compressed JSON");
+    if (unpacked === "too-large") throw new BadRequestException("The result is too large");
     return this.db.transaction().execute(async (tx) => {
       await this.projects.access(actor, projectId, "edit", tx, true);
       const row = await tx

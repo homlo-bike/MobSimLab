@@ -19,6 +19,7 @@ import type { ProjectActor } from "../projects/projects.service";
 import { BasemapsService } from "./basemaps.service";
 import { TileError, validTile } from "./esri.client";
 import { MapLayersService } from "./map-layers.service";
+import { parse } from "../http/parse";
 
 const esriBody = z.strictObject({
   // ArcGIS API keys are long tokens of letters, digits and a few signs.
@@ -31,12 +32,6 @@ const esriBody = z.strictObject({
   acceptTerms: z.literal(true, { error: "accept Esri's terms of use to save the key" }),
 });
 const tileNumber = z.coerce.number().int();
-
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 /**
  * Keyed basemaps (docs/architecture/06-gis.md §8): Admins save the ArcGIS key for Esri World Imagery after

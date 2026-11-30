@@ -30,9 +30,6 @@ export const SWEEP_PARAMS = {
 export type SweepParam = keyof typeof SWEEP_PARAMS;
 export const SWEEP_PARAM_IDS = Object.keys(SWEEP_PARAMS) as [SweepParam, ...SweepParam[]];
 
-/** Settings that only take whole numbers; a Latin hypercube rounds them. */
-export const INTEGER_PARAMS: readonly SweepParam[] = ["stability_runs", "seed"];
-
 /** The project's signalling and driving values (`Signalling` of crates/rail-sim/src/capacity.rs). */
 const positive = z.number().finite().min(0).max(100_000);
 export const signallingParams = z.strictObject(

@@ -11,7 +11,6 @@ import { fullTiming, type Timing } from "../street-lines/modes";
 
 /** Day types a line can set its own service for (weekday is the line's own times). */
 export type OtherDayType = Exclude<DayTypeId, "weekday">;
-export const OTHER_DAY_TYPES: readonly OtherDayType[] = ["saturday", "sunday", "holiday"];
 
 /** A line's service on one day type, minutes (the last departure may pass 24:00). */
 export interface DayService {

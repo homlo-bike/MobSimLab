@@ -15,7 +15,14 @@ import {
   stopsBbox,
 } from "./scenario";
 import type { DestinationPoint } from "./destinations";
-import { streetRouting, type WalkAnalysisWasm } from "./wasm";
+import {
+  newStreetLineEditor,
+  newWalkAnalysis,
+  type Remote,
+  streetLineDefaults,
+  type WalkAnalysisWasm,
+  wasmGeneration,
+} from "./wasm";
 
 /** OSM tiles by kind. The street network service fetches them through the outbound gateway (ADR-0017). */
 export interface TileSource {
@@ -60,7 +67,9 @@ interface LineView {
  */
 @Injectable()
 export class NetworkService {
-  private readonly walk = new Map<string, WalkAnalysisWasm>();
+  private readonly walk = new Map<string, Remote<WalkAnalysisWasm>>();
+  /** The analysis thread the kept walk graphs live in (`wasmGeneration`). */
+  private walkGeneration = wasmGeneration();
 
   constructor(@Inject(TILE_SOURCE) private readonly tiles: TileSource) {}
 
@@ -82,8 +91,13 @@ export class NetworkService {
   async walkGraph(
     bbox: [number, number, number, number],
     profile: "walk" | "cycle" = "walk",
-  ): Promise<WalkAnalysisWasm> {
+  ): Promise<Remote<WalkAnalysisWasm>> {
     const t = this.tileList(bbox);
+    // Graphs of a thread that was started again are gone with it.
+    if (this.walkGeneration !== wasmGeneration()) {
+      this.walk.clear();
+      this.walkGeneration = wasmGeneration();
+    }
     const key = `${profile}:${t.map(([x, y]) => `${x}/${y}`).join(",")}`;
     const hit = this.walk.get(key);
     if (hit) {
@@ -92,11 +106,11 @@ export class NetworkService {
       return hit;
     }
     const xmls = await Promise.all(t.map(([x, y]) => this.tiles.walkTile(x, y)));
-    const w = new (streetRouting().WalkAnalysis)();
+    const w = await newWalkAnalysis();
     try {
-      w.set_profile(profile);
-      for (const xml of xmls) w.add_osm(xml);
-      w.build();
+      await w.set_profile(profile);
+      for (const xml of xmls) await w.add_osm(xml);
+      await w.build();
     } catch (e) {
       w.free();
       throw new NetworkError(errorText(e));
@@ -148,21 +162,22 @@ export class NetworkService {
     if (!STREET_MODES.includes(l.mode)) return railLine(l, stops, input);
     const t = this.tileList(stopsBbox(stops, 600));
     const xmls = await Promise.all(t.map(([x, y]) => this.tiles.tile(x, y)));
-    const mod = streetRouting();
-    const ed = new mod.StreetLineEditor();
+    const ed = await newStreetLineEditor();
     try {
-      for (const xml of xmls) ed.add_osm(xml);
+      for (const xml of xmls) await ed.add_osm(xml);
       try {
-        ed.rebuild();
+        await ed.rebuild();
       } catch (e) {
         return { input, source: "street-router", directions: [], issues: [errorText(e)] };
       }
-      ed.set_settings(mod.StreetLineEditor.default_profile(l.mode), mod.StreetLineEditor.default_rules());
+      const defaults = await streetLineDefaults(l.mode);
+      await ed.set_settings(defaults.profile, defaults.rules);
       // Outbound A … Z, then back through the inner stops; the circuit closes at A (ADR-0029).
       const seq = [...stops, ...stops.slice(1, -1).reverse()];
       const last = stops.length - 1;
-      seq.forEach((s, i) => ed.insert_point(i, s.lon, s.lat, i === 0 || i === last ? "end_stop" : "stop"));
-      const view = JSON.parse(ed.view()) as LineView;
+      for (const [i, s] of seq.entries())
+        await ed.insert_point(i, s.lon, s.lat, i === 0 || i === last ? "end_stop" : "stop");
+      const view = JSON.parse(await ed.view()) as LineView;
       return streetDirections(
         view,
         stops.map((s) => s.id),

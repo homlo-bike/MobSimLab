@@ -11,8 +11,6 @@ export const TERRAIN_SPACING_M = 30;
 export const MAX_TERRAIN_POINTS = 400_000;
 /** Most samples of the grid the engine gets, loaded or not (those away from the lines it fills itself). */
 export const MAX_TERRAIN_CELLS = 2_000_000;
-/** Coarsest spacing still worth using, m: beyond it the map is computed on flat ground. */
-export const MAX_TERRAIN_SPACING_M = 90;
 /** Spacings tried, finest first, m. */
 const SPACINGS_M = [30, 40, 50, 60, 75, 90];
 /** Heights per request to the terrain API (its limit). */

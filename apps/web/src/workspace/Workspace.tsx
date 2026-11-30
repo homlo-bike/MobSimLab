@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
+import { useByValue } from "../shell/useByValue";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { partStepFree, schematicNetwork } from "../features/schematic/lines";
 import { type DemandRidership, demandRidership } from "../features/demand/ridership";
@@ -701,17 +702,9 @@ export function Workspace({
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
-  const journeyJson = JSON.stringify(journeySettingsFrom(preferences?.values));
-  const journeySettings = useMemo(
-    () => JSON.parse(journeyJson) as ReturnType<typeof journeySettingsFrom>,
-    [journeyJson],
-  );
+  const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
   // The street rules every street line follows (Project preferences).
-  const streetRulesJson = JSON.stringify(streetRulesFrom(preferences));
-  const streetRules = useMemo(
-    () => JSON.parse(streetRulesJson) as ReturnType<typeof streetRulesFrom>,
-    [streetRulesJson],
-  );
+  const streetRules = useByValue(streetRulesFrom, preferences);
   // Road depots shared by the street lines (depot tool).
   const depotsDoc = drawings.doc<DepotsDoc>("depots");
   // The names of the objects that can carry comments, for the bell's notices and the comments dialog.
@@ -773,39 +766,31 @@ export function Workspace({
   const climateAt = climatePlace(areaView?.bbox, place);
   const climateLines = useMemo(() => networkPolylines(railway, streetLines?.lines), [railway, streetLines]);
   const currency = currencyState.currency;
-  const delaysJson = JSON.stringify(delaysFrom(preferences));
-  const delays = useMemo(() => JSON.parse(delaysJson) as DelayShares, [delaysJson]);
-  const rulesJson = JSON.stringify(designValuesFrom(preferences));
-  const designValues = useMemo(() => JSON.parse(rulesJson) as Record<string, number>, [rulesJson]);
+  const delays: DelayShares = useByValue(delaysFrom, preferences);
+  const designValues: Record<string, number> = useByValue(designValuesFrom, preferences);
   // The project's weekday service day (Calendar and years): the tools' peak windows, and the first and last
   // departure of lines without their own. Set before the tools render; back to the default when the project closes.
-  const weekdayJson = JSON.stringify(serviceDayFor(calendarFrom(preferences), "weekday"));
+  const weekday: ServiceDay = useByValue((p) => serviceDayFor(calendarFrom(p), "weekday"), preferences);
   // The project's weekend names the Saturday and Sunday day types in every tool (Friday and Saturday in Syria).
-  const weekendJson = JSON.stringify(weekendOf(calendarFrom(preferences)));
-  const weekend = useMemo(() => JSON.parse(weekendJson) as ReturnType<typeof weekendOf>, [weekendJson]);
-  useMemo(() => setProjectServiceDay(JSON.parse(weekdayJson) as ServiceDay), [weekdayJson]);
+  const weekend = useByValue((p) => weekendOf(calendarFrom(p)), preferences);
+  useMemo(() => setProjectServiceDay(weekday), [weekday]);
   useEffect(() => () => setProjectServiceDay(null), []);
-  const textsJson = JSON.stringify(designTextsFrom(preferences));
-  const designTexts = useMemo(() => JSON.parse(textsJson) as Record<string, string>, [textsJson]);
-  const switchJson = JSON.stringify(switchChoiceFrom(preferences));
-  const switchChoice = useMemo(
-    () => JSON.parse(switchJson) as ReturnType<typeof switchChoiceFrom>,
-    [switchJson],
-  );
+  const designTexts: Record<string, string> = useByValue(designTextsFrom, preferences);
+  const switchChoice = useByValue(switchChoiceFrom, preferences);
   // The project's own vehicles and its fleet (Project preferences). Own vehicles join the catalogue's for
   // every tool: set them before the tools render, and leave the catalogue alone when the project closes.
   const fleetRaw = drawings.doc<FleetDoc>("fleet");
   const fleet = useMemo(() => (fleetRaw ? fleetFrom(fleetRaw) : EMPTY_FLEET), [fleetRaw]);
   setOwnVehicles(fleet.vehicles);
   useEffect(() => () => setOwnVehicles([]), []);
-  const offJson = JSON.stringify([...vehiclesOffFrom(preferences)]);
+  const offList = useByValue((p) => [...vehiclesOffFrom(p)], preferences);
   const vehiclesOff = useMemo(
     // A new set when the own vehicles change too, so the line tools' vehicle lists render again.
     () => {
       void fleet.vehicles;
-      return new Set(JSON.parse(offJson) as string[]) as ReadonlySet<string>;
+      return new Set(offList) as ReadonlySet<string>;
     },
-    [offJson, fleet.vehicles],
+    [offList, fleet.vehicles],
   );
   // Street setups made before projects saved drawings were kept in this browser: move them to the project once.
   useEffect(() => {

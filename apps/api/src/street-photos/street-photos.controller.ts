@@ -5,6 +5,7 @@ import { Requires } from "../iam/requires";
 import { PhotoError } from "./outbound";
 import { isPhotoProvider, type PhotoProvider, StreetPhotosService } from "./street-photos.service";
 import { PHOTO_SIZES, type PhotoSize } from "./types";
+import { parse } from "../http/parse";
 
 const nearQuery = z.strictObject({
   lon: z.coerce.number().min(-180).max(180),
@@ -12,12 +13,6 @@ const nearQuery = z.strictObject({
   /** Metres around the point; 30 m unless asked. */
   radius: z.coerce.number().int().min(5).max(200).default(30),
 });
-
-function parse<T>(schema: z.ZodType<T>, value: unknown): T {
-  const r = schema.safeParse(value ?? {});
-  if (!r.success) throw new BadRequestException(r.error.issues.map((i) => i.message));
-  return r.data;
-}
 
 function rethrow(e: unknown): never {
   if (e instanceof PhotoError) throw new HttpException(e.message, e.status);

@@ -240,20 +240,20 @@ export function WalkAnalysis({
         const out: LineSpacing[] = [];
         for (const line of network.lines) {
           const g = spacingGuidance(line.mode);
-          line.directions.forEach((d, i) => {
+          for (const [i, d] of line.directions.entries()) {
             const stops = d.stops.flatMap((id) => {
               const s = names.get(id);
               return s ? [{ id, lon: s.lonlat[0], lat: s.lonlat[1] }] : [];
             });
-            if (stops.length < 2) return;
-            const result = e.spacing({
+            if (stops.length < 2) continue;
+            const result = await e.spacing({
               stops,
               route: d.route,
               guidance_m: g ? [g[0], g[2]] : null,
               settings,
             });
             out.push({ line, direction: i, result });
-          });
+          }
         }
         if (live) {
           setSpacing(out);
@@ -357,9 +357,10 @@ export function WalkAnalysis({
         };
         await Promise.all(Array.from({ length: Math.min(TILE_FETCHES, tiles.length) }, worker));
         if (!alive()) return e.dispose();
-        for (const xml of osm) e.addOsm(xml);
-        e.setJunctions(junctions.map((j) => ({ nodes: [...j.nodes], signals: j.signals })));
-        e.build();
+        for (const xml of osm) await e.addOsm(xml);
+        await e.setJunctions(junctions.map((j) => ({ nodes: [...j.nodes], signals: j.signals })));
+        await e.build();
+        if (!alive()) return e.dispose();
       } catch (err) {
         e.dispose();
         throw err;
@@ -371,7 +372,7 @@ export function WalkAnalysis({
       const notes: string[] = [];
       // Ground heights, so walks up to a stop take longer than walks down (journey.walk_slope_k; 0: flat).
       if (settings.walk_slope_k > 0) {
-        const cells = e.heightCells(HEIGHT_CELL_M);
+        const cells = await e.heightCells(HEIGHT_CELL_M);
         try {
           const heights: (number | null)[] = [];
           for (let i = 0; i < cells.length; i += HEIGHTS_PER_REQUEST) {
@@ -381,7 +382,7 @@ export function WalkAnalysis({
             for (const h of z) heights.push(typeof h === "number" && Number.isFinite(h) ? h : null);
           }
           if (!alive()) return;
-          e.setHeights(HEIGHT_CELL_M, heights);
+          await e.setHeights(HEIGHT_CELL_M, heights);
           if (cells.length && heights.every((h) => h === null))
             notes.push(tNow("walk.heightsUnavailable", { reason: tNow("walk.heightsNoData") }));
         } catch (err) {
@@ -410,7 +411,7 @@ export function WalkAnalysis({
       busy(5, tNow("walk.computing"));
       await new Promise((r) => setTimeout(r, 30));
       const points = stopPoints(stops);
-      const result = e.coverage({
+      const result = await e.coverage({
         stops: points,
         groups: [
           {
@@ -426,7 +427,7 @@ export function WalkAnalysis({
         list_uncovered: GAPS,
         street_cells_m: demand ? null : gapCellM(preferences),
       });
-      const catchment = e.catchment(points, limit, settings);
+      const catchment = await e.catchment(points, limit, settings);
       if (result.stops_off_network.length)
         notes.push(
           tNow("walk.offNetwork", {

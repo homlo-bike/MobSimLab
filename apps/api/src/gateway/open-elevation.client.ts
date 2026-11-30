@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Open-Elevation (06-gis §4 and §5): the fallback for heights when the Copernicus GLO-30 bucket cannot be read
@@ -9,7 +10,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_OPEN_ELEVATION_URL = "https://api.open-elevation.com";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 
 /** Where the fallback heights come from, shown next to results that use them (C-09). */

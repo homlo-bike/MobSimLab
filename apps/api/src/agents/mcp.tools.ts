@@ -669,7 +669,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         time: string;
         arrive_by: boolean;
       }) => ({
-        journeys: d.analysis.planJourney(
+        journeys: await d.analysis.planJourney(
           await doc(a.scenario_id),
           a.from,
           a.to,

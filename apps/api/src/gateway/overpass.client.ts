@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
 
 /**
  * Overpass API client: the first provider of the outbound gateway (ADR-0017).
@@ -9,7 +10,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_OVERPASS_URL = "https://overpass-api.de/api/interpreter";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 502, 503, 504]);
 
 /** Settings, with defaults for production. */

@@ -1,5 +1,7 @@
 import { inflateSync } from "node:zlib";
 import { z } from "zod";
+import { USER_AGENT } from "./user-agent";
+import { Lru } from "./lru";
 
 /**
  * Copernicus GLO-30 DEM reader (06-gis §4): a provider of the outbound gateway (ADR-0017).
@@ -12,7 +14,6 @@ import { z } from "zod";
  */
 
 export const DEFAULT_COPERNICUS_URL = "https://copernicus-dem-30m.s3.amazonaws.com";
-const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
 const HEADER_BYTES = 16 * 1024;
 
@@ -163,6 +164,9 @@ export function parseHeader(buf: Uint8Array): CellHeader {
   };
 }
 
+/** Most bytes one internal tile may unpack to (2048 × 2048 float32 values; GLO-30 uses 1024 × 1024). */
+const MAX_TILE_BYTES = 2048 * 2048 * 4;
+
 /**
  * Purpose: decode one internal tile into float32 values, row by row.
  * Inputs: the compressed bytes, the header. Output: tileWidth × tileHeight values.
@@ -170,8 +174,15 @@ export function parseHeader(buf: Uint8Array): CellHeader {
 export function decodeTile(raw: Uint8Array, h: CellHeader): Float32Array {
   let bytes: Uint8Array;
   if (h.compression === 1) bytes = raw;
-  else if (h.compression === 8 || h.compression === 32946) bytes = inflateSync(raw);
-  else throw new DemError(`TIFF compression ${h.compression} is not supported`, 502);
+  else if (h.compression === 8 || h.compression === 32946) {
+    // A tile unpacks to its width × height float32 values and no more, whatever the file claims.
+    const most = Math.min(h.tileWidth * h.tileHeight * 4, MAX_TILE_BYTES);
+    try {
+      bytes = inflateSync(raw, { maxOutputLength: most });
+    } catch {
+      throw new DemError("DEM tile is damaged or too large", 502);
+    }
+  } else throw new DemError(`TIFF compression ${h.compression} is not supported`, 502);
   const w = h.tileWidth;
   const rows = h.tileHeight;
   const rowBytes = w * 4;
@@ -198,28 +209,6 @@ export function decodeTile(raw: Uint8Array, h: CellHeader): Float32Array {
     throw new DemError(`TIFF predictor ${h.predictor} is not supported`, 502);
   }
   return out;
-}
-
-/** A map with least-recently-used eviction. */
-class Lru<K, V> {
-  private readonly m = new Map<K, V>();
-  constructor(private readonly size: number) {}
-  get(k: K): V | undefined {
-    const v = this.m.get(k);
-    if (v !== undefined) {
-      this.m.delete(k);
-      this.m.set(k, v);
-    }
-    return v;
-  }
-  delete(k: K) {
-    this.m.delete(k);
-  }
-  set(k: K, v: V) {
-    this.m.delete(k);
-    this.m.set(k, v);
-    while (this.m.size > this.size) this.m.delete(this.m.keys().next().value as K);
-  }
 }
 
 /** A block of DEM pixels: row by row from the north-west; NaN is no data. */

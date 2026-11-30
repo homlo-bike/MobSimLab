@@ -7,6 +7,7 @@ import type {
   Reach,
   ReachLoader,
 } from "./types";
+import { awayCalls, canRunAway } from "../../shell/awayCalls";
 
 let wasmModule: Promise<typeof import("../../wasm/journey-planner/journey_planner_wasm.js")> | null = null;
 
@@ -20,10 +21,32 @@ function initWasm() {
 }
 
 /**
- * Purpose: compile a published timetable with the journey-planner WebAssembly module.
+ * Purpose: compile a published timetable with the journey-planner WebAssembly module. It is compiled and asked
+ * in a Web Worker (journeyPlanner.worker.ts) where the browser has them, so a city-wide network does not hold
+ * the page; `dispose` ends the worker.
  * Dependencies: apps/web/src/wasm/journey-planner, built by tools/wasm/build-journey-planner.sh.
  */
 export const loadWasmPlanner: PlannerLoader = async (timetable, settings) => {
+  if (canRunAway()) {
+    const away = awayCalls(
+      new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
+      "the journey planner stopped",
+    );
+    const json = async <T>(method: string, ...args: unknown[]) =>
+      JSON.parse(await away.call<string>(method, ...args)) as T;
+    try {
+      await away.call("compile", JSON.stringify(timetable), JSON.stringify(settings));
+    } catch (err) {
+      away.end();
+      throw err;
+    }
+    return {
+      summary: () => json<NetworkSummary>("summary"),
+      plan: (q) => json<Plan>("plan", JSON.stringify(q)),
+      profile: (q) => json<ProfilePoint[]>("profile", JSON.stringify(q)),
+      dispose: () => away.end(),
+    } satisfies PlannerEngine;
+  }
   const wasm = await initWasm();
   const p = new wasm.JourneyPlanner(JSON.stringify(timetable), JSON.stringify(settings));
   const engine: PlannerEngine = {

@@ -2,6 +2,7 @@ import { type DataSource, ProjectDataCache } from "../projects/data-cache";
 import { Injectable, Optional } from "@nestjs/common";
 import { DESTINATION_FILTERS, type DestinationPoint, destinationCategories } from "../agents/destinations";
 import { OverpassClient, OverpassError } from "../gateway/overpass.client";
+import { Waiting } from "../gateway/waiting";
 import { GeodataReader } from "../geodata/geodata-reader";
 import { type Bbox, waterQuery, waterShapes } from "./water";
 import { crossingsQuery, waterCrossings } from "./water-crossings";
@@ -493,6 +494,8 @@ function tileBox(x: number, y: number): [number, number, number, number] {
 export class StreetNetworkService {
   private readonly cache = new Map<string, string>();
   private readonly pending = new Map<string, Promise<string>>();
+  /** Each person's share of the line for Overpass. */
+  private readonly waiting = new Waiting();
   /** Project keys in `cache` that came from the project's data cache (fetched live before), not its import. */
   private readonly fromCache = new Set<string>();
 
@@ -712,8 +715,8 @@ export class StreetNetworkService {
     }
     let p = this.pending.get(key);
     if (!p) {
-      p = this.overpass
-        .run(query())
+      p = this.waiting
+        .run(() => this.overpass.run(query()))
         .then(convert)
         .finally(() => this.pending.delete(key));
       this.pending.set(key, p);

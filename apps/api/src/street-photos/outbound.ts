@@ -1,5 +1,12 @@
-import { lookup } from "node:dns/promises";
-import { gbfsUrlAllowed, publicAddress } from "../gateway/gbfs.client";
+import {
+  NotPublicError,
+  PublicHosts,
+  publicFetch,
+  publicUrlAllowed,
+  readLimited,
+  resolveHost,
+  USER_AGENT,
+} from "../gateway/public-fetch";
 
 /**
  * Outbound requests of the street photo sources (bundled plugins `org.mobsimlab.panoramax` and, later,
@@ -9,7 +16,7 @@ import { gbfsUrlAllowed, publicAddress } from "../gateway/gbfs.client";
  * Error messages never hold a URL, because a keyed source's URL holds its key.
  */
 
-export const USER_AGENT = "MobSimLab/0.1 (+https://github.com/homlo-bike/MobSimLab)";
+export { USER_AGENT };
 
 /** Error with an HTTP status the API passes on (404 nothing there, 502 upstream failure, 504 timeout). */
 export class PhotoError extends Error {
@@ -30,14 +37,12 @@ export interface OutboundOptions {
 
 export const defaultOutbound = (): OutboundOptions => ({
   timeoutMs: 10_000,
-  fetchImpl: fetch,
-  resolveImpl: async (host) => (await lookup(host, { all: true })).map((a) => a.address),
+  fetchImpl: publicFetch,
+  resolveImpl: resolveHost,
 });
 
 /** How many redirects a photo address may take (picture servers send the browser on to their storage). */
 const MAX_REDIRECTS = 3;
-/** How long a host's checked addresses are trusted before they are looked up again. */
-const RESOLVE_CACHE_MS = 5 * 60_000;
 
 /** An answer that has been read in full, within its size limit. */
 export interface Fetched {
@@ -48,13 +53,15 @@ export interface Fetched {
 }
 
 export class Outbound {
-  private readonly checked = new Map<string, number>();
+  private readonly hosts: PublicHosts;
 
   constructor(
     private readonly o: OutboundOptions,
     /** Who answers, for error messages ("Panoramax"). */
     private readonly name: string,
-  ) {}
+  ) {
+    this.hosts = new PublicHosts((host) => this.o.resolveImpl(host));
+  }
 
   /**
    * Purpose: GET an https address of a public host, following up to three redirects that are checked the same
@@ -65,7 +72,7 @@ export class Outbound {
   async get(raw: string, accept: string, maxBytes: number): Promise<Fetched> {
     let url = raw;
     for (let hop = 0; ; hop++) {
-      if (!gbfsUrlAllowed(url))
+      if (!publicUrlAllowed(url))
         throw new PhotoError(`${this.name} named an address MobSimLab may not read`, 502);
       await this.checkHost(new URL(url).hostname);
       let res: Response;
@@ -76,6 +83,8 @@ export class Outbound {
           signal: AbortSignal.timeout(this.o.timeoutMs),
         });
       } catch (e) {
+        if (e instanceof NotPublicError)
+          throw new PhotoError(`${this.name} named an address MobSimLab may not read`, 502);
         const timeout = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
         throw new PhotoError(
           timeout ? `${this.name} did not answer in time` : `${this.name} could not be reached`,
@@ -110,43 +119,17 @@ export class Outbound {
     }
   }
 
-  /** Purpose: refuse hosts that resolve inside a private network (SSRF), remembering good hosts for a while. */
+  /** Purpose: refuse hosts that resolve inside a private network (SSRF). */
   private async checkHost(host: string): Promise<void> {
-    const at = this.checked.get(host);
-    if (at !== undefined && Date.now() - at < RESOLVE_CACHE_MS) return;
-    let addresses: string[];
-    try {
-      addresses = await this.o.resolveImpl(host);
-    } catch {
-      throw new PhotoError(`${this.name} could not be reached`, 502);
-    }
-    if (addresses.length === 0 || !addresses.every(publicAddress))
-      throw new PhotoError(`${this.name} named an address MobSimLab may not read`, 502);
-    if (this.checked.size > 1000) this.checked.clear();
-    this.checked.set(host, Date.now());
+    const r = await this.hosts.check(host);
+    if (r === "unreachable") throw new PhotoError(`${this.name} could not be reached`, 502);
+    if (r === "not-public") throw new PhotoError(`${this.name} named an address MobSimLab may not read`, 502);
   }
 
   /** Purpose: the body, stopping as soon as it passes `max` bytes (a huge answer is never held in full). */
   private async limited(res: Response, max: number): Promise<Buffer> {
-    const length = Number(res.headers.get("content-length") ?? "0");
-    if (length > max) {
-      await res.body?.cancel().catch(() => undefined);
-      throw new PhotoError(`${this.name}'s answer is too large`, 502);
-    }
-    if (!res.body) return Buffer.alloc(0);
-    const chunks: Uint8Array[] = [];
-    let size = 0;
-    const reader = res.body.getReader();
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > max) {
-        await reader.cancel().catch(() => undefined);
-        throw new PhotoError(`${this.name}'s answer is too large`, 502);
-      }
-      chunks.push(value);
-    }
-    return Buffer.concat(chunks);
+    const body = await readLimited(res, max);
+    if (!body) throw new PhotoError(`${this.name}'s answer is too large`, 502);
+    return body;
   }
 }
