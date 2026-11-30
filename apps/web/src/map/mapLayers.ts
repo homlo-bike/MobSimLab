@@ -14,17 +14,30 @@ export const OVERLAY_GROUPS = [
   { id: "noise", prefixes: ["noise-"] },
   { id: "journey", prefixes: ["jp-"] },
   { id: "agents", prefixes: ["ag-"] },
+  // The markers of the checks, of whichever tool drew them: a layer whose id ends this way is in its tool's
+  // group and in one of these, and either switch hides it.
+  { id: "issuesError", prefixes: [], suffixes: ["-issues-error"] },
+  { id: "issuesWarning", prefixes: [], suffixes: ["-issues-warning"] },
 ] as const;
 export type OverlayGroup = (typeof OVERLAY_GROUPS)[number]["id"];
 
-/** Purpose: the overlay group a layer id belongs to, or null for basemap layers. */
+/** Purpose: every overlay group a layer id belongs to, in control order (none for basemap layers). */
+export function groupsOf(layerId: string): OverlayGroup[] {
+  return OVERLAY_GROUPS.filter(
+    (g) =>
+      g.prefixes.some((p) => layerId.startsWith(p)) ||
+      ("suffixes" in g && g.suffixes.some((x) => layerId.endsWith(x))),
+  ).map((g) => g.id);
+}
+
+/** Purpose: the overlay group of the tool a layer id belongs to, or null for basemap layers. */
 export function groupOf(layerId: string): OverlayGroup | null {
-  return OVERLAY_GROUPS.find((g) => g.prefixes.some((p) => layerId.startsWith(p)))?.id ?? null;
+  return groupsOf(layerId)[0] ?? null;
 }
 
 /** Purpose: the overlay groups that have at least one layer on the map now, in control order. */
 export function groupsOnMap(map: MapLibreMap): OverlayGroup[] {
-  const present = new Set((map.getStyle()?.layers ?? []).map((l) => groupOf(l.id)));
+  const present = new Set((map.getStyle()?.layers ?? []).flatMap((l) => groupsOf(l.id)));
   return OVERLAY_GROUPS.map((g) => g.id).filter((g) => present.has(g));
 }
 
@@ -42,10 +55,10 @@ export function applyHidden(map: MapLibreMap, hidden: ReadonlySet<OverlayGroup>)
   const ids = new Set<string>();
   for (const l of map.getStyle()?.layers ?? []) {
     ids.add(l.id);
-    const g = groupOf(l.id);
-    if (!g) continue;
+    const groups = groupsOf(l.id);
+    if (!groups.length) continue;
     const now = (map.getLayoutProperty(l.id, "visibility") as "visible" | "none" | undefined) ?? "visible";
-    if (hidden.has(g)) {
+    if (groups.some((g) => hidden.has(g))) {
       if (!saved.has(l.id)) saved.set(l.id, now);
       if (now !== "none") map.setLayoutProperty(l.id, "visibility", "none");
     } else if (saved.has(l.id)) {

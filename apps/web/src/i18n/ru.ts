@@ -501,6 +501,8 @@ export const ru: Messages = {
   "map.group.journey": "Планировщик поездок",
   "map.group.agents": "Сценарий ИИ-агента",
   "map.group.projectArea": "Территория проекта",
+  "map.group.issuesError": "Отметки ошибок",
+  "map.group.issuesWarning": "Отметки предупреждений",
   "help.menu": "Справка",
   "help.tour": "Пройти обзор",
   "help.tourHint": "Короткая прогулка по вкладкам и инструментам проекта",

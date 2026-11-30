@@ -501,6 +501,8 @@ export const uk: Messages = {
   "map.group.journey": "Планувальник поїздок",
   "map.group.agents": "Сценарій ШІ-агента",
   "map.group.projectArea": "Територія проєкту",
+  "map.group.issuesError": "Позначки помилок",
+  "map.group.issuesWarning": "Позначки попереджень",
   "help.menu": "Довідка",
   "help.tour": "Пройти огляд",
   "help.tourHint": "Коротка прогулянка вкладками та інструментами проєкту",

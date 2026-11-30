@@ -496,6 +496,8 @@ export const yo: Messages = {
   "map.group.journey": "Olùṣètò ìrìn-àjò",
   "map.group.agents": "Ìṣẹ̀lẹ̀ aṣojú AI",
   "map.group.projectArea": "Agbègbè iṣẹ́ akanṣe",
+  "map.group.issuesError": "Àwọn àmì àṣìṣe",
+  "map.group.issuesWarning": "Àwọn àmì ìkìlọ̀",
   "help.menu": "Ìrànlọ́wọ́",
   "help.tour": "Bẹ̀rẹ̀ ìrìn-ìfihàn",
   "help.tourHint": "Ìrìn kúkúrú nínú àwọn táàbù àti irinṣẹ́ iṣẹ́ àkànṣe",

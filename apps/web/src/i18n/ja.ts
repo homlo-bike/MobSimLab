@@ -495,6 +495,8 @@ export const ja: Messages = {
   "map.group.journey": "経路検索",
   "map.group.agents": "AI エージェントのシナリオ",
   "map.group.projectArea": "プロジェクト範囲",
+  "map.group.issuesError": "エラーのマーカー",
+  "map.group.issuesWarning": "警告のマーカー",
   "help.menu": "ヘルプ",
   "help.tour": "ツアーを始める",
   "help.tourHint": "プロジェクトのタブとツールを簡単に案内します",

@@ -507,6 +507,8 @@ export const de: Messages = {
   "map.group.journey": "Reiseplaner",
   "map.group.agents": "Szenario des KI-Agenten",
   "map.group.projectArea": "Projektgebiet",
+  "map.group.issuesError": "Fehlermarkierungen",
+  "map.group.issuesWarning": "Warnmarkierungen",
   "help.menu": "Hilfe",
   "help.tour": "Rundgang starten",
   "help.tourHint": "Ein kurzer Gang durch die Tabs und Werkzeuge des Projekts",

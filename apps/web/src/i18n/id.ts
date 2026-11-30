@@ -501,6 +501,8 @@ export const id: Messages = {
   "map.group.journey": "Perencana perjalanan",
   "map.group.agents": "Skenario agen AI",
   "map.group.projectArea": "Area proyek",
+  "map.group.issuesError": "Penanda galat",
+  "map.group.issuesWarning": "Penanda peringatan",
   "help.menu": "Bantuan",
   "help.tour": "Ikuti tur",
   "help.tourHint": "Jalan singkat melalui tab dan alat proyek",

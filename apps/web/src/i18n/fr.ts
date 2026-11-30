@@ -503,6 +503,8 @@ export const fr: Messages = {
   "map.group.journey": "Calculateur d’itinéraire",
   "map.group.agents": "Scénario de l’agent IA",
   "map.group.projectArea": "Zone du projet",
+  "map.group.issuesError": "Marqueurs d’erreur",
+  "map.group.issuesWarning": "Marqueurs d’avertissement",
   "help.menu": "Aide",
   "help.tour": "Faire la visite",
   "help.tourHint": "Un court parcours des onglets et outils du projet",

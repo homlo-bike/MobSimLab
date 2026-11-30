@@ -502,6 +502,8 @@ export const nl: Messages = {
   "map.group.journey": "Reisplanner",
   "map.group.agents": "Scenario van de AI-agent",
   "map.group.projectArea": "Projectgebied",
+  "map.group.issuesError": "Foutmarkeringen",
+  "map.group.issuesWarning": "Waarschuwingsmarkeringen",
   "help.menu": "Help",
   "help.tour": "Rondleiding volgen",
   "help.tourHint": "Een korte rondgang langs de tabbladen en tools van het project",

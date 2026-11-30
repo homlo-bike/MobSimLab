@@ -499,6 +499,8 @@ export const ig: Messages = {
   "map.group.journey": "Onye na-eme atụmatụ njem",
   "map.group.agents": "Ọnọdụ onye nnọchite AI",
   "map.group.projectArea": "Mpaghara ọrụ",
+  "map.group.issuesError": "Akara njehie",
+  "map.group.issuesWarning": "Akara ịdọ aka na ntị",
   "help.menu": "Enyemaka",
   "help.tour": "Malite njem nlegharị",
   "help.tourHint": "Njem dị mkpụmkpụ n'ime taabụ na ngwaọrụ ọrụ",

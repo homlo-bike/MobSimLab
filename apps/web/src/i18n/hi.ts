@@ -497,6 +497,8 @@ export const hi: Messages = {
   "map.group.journey": "यात्रा योजनाकार",
   "map.group.agents": "AI एजेंट परिदृश्य",
   "map.group.projectArea": "परियोजना क्षेत्र",
+  "map.group.issuesError": "त्रुटि चिह्न",
+  "map.group.issuesWarning": "चेतावनी चिह्न",
   "help.menu": "सहायता",
   "help.tour": "परिचय यात्रा करें",
   "help.tourHint": "परियोजना के टैब और टूल की छोटी सैर",
