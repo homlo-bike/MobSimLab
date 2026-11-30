@@ -66,6 +66,10 @@ export const roadMr = {
   "road.replay": "रिप्ले",
   "road.replay.loading": "रिप्ले लोड होत आहे…",
   "road.replay.failed": "रिप्ले लोड होऊ शकला नाही: {error}",
+  "road.parquet": "निकाल Parquet म्हणून डाउनलोड करा",
+  "road.parquet.note":
+    "Python, R, DuckDB आणि GIS साठी Parquet सारण्यांची zip: मार्ग, वाहनांचे पथ, थांब्यांच्या वेळा, घटना आणि वेळ वाया गेलेली ठिकाणे. ठिकाणे असलेल्या सारण्या GeoParquet आहेत.",
+  "road.parquet.failed": "निकाल डाउनलोड करता आले नाहीत: {error}",
   "road.play": "चालवा",
   "road.pause": "विराम",
   "road.reset": "रीसेट",

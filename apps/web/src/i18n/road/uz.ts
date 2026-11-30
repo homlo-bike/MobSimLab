@@ -68,6 +68,10 @@ export const roadUz = {
   "road.replay": "Qayta ijro",
   "road.replay.loading": "Qayta ijro yuklanmoqda…",
   "road.replay.failed": "Qayta ijroni yuklab bo‘lmadi: {error}",
+  "road.parquet": "Natijalarni Parquet sifatida yuklab olish",
+  "road.parquet.note":
+    "Python, R, DuckDB va GIS uchun Parquet jadvallaridan iborat zip: liniyalar, transport trayektoriyalari, bekat vaqtlari, hodisalar va vaqt yo'qotilgan joylar. Joylari bor jadvallar GeoParquet formatida.",
+  "road.parquet.failed": "Natijalarni yuklab bo'lmadi: {error}",
   "road.play": "Ijro",
   "road.pause": "Pauza",
   "road.reset": "Boshiga",

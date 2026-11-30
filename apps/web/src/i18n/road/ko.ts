@@ -66,6 +66,10 @@ export const roadKo = {
   "road.replay": "재생",
   "road.replay.loading": "재생을 불러오는 중…",
   "road.replay.failed": "재생을 불러올 수 없습니다: {error}",
+  "road.parquet": "결과를 Parquet로 내려받기",
+  "road.parquet.note":
+    "Python, R, DuckDB, GIS용 Parquet 테이블 zip입니다. 노선, 차량 궤적, 정류장 시각, 이벤트, 시간 손실 지점이 들어 있습니다. 위치가 있는 테이블은 GeoParquet입니다.",
+  "road.parquet.failed": "결과를 내려받지 못했습니다: {error}",
   "road.play": "재생",
   "road.pause": "일시 정지",
   "road.reset": "처음으로",

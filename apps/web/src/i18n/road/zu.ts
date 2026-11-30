@@ -66,6 +66,10 @@ export const roadZu = {
   "road.replay": "Ukudlala futhi",
   "road.replay.loading": "Kulayishwa ukudlala futhi…",
   "road.replay.failed": "Ukudlala futhi akukwazanga ukulayishwa: {error}",
+  "road.parquet": "Landa imiphumela njenge-Parquet",
+  "road.parquet.note":
+    "Ifayela le-zip lamathebula e-Parquet e-Python, i-R, i-DuckDB ne-GIS: imigqa, imizila yezimoto, izikhathi zezitobhi, izehlakalo nezindawo lapho isikhathi salahleka khona. Amathebula anezindawo ayi-GeoParquet.",
+  "road.parquet.failed": "Imiphumela ayikwazanga ukulandwa: {error}",
   "road.play": "Dlala",
   "road.pause": "Misa okwesikhashana",
   "road.reset": "Setha kabusha",

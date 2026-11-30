@@ -20,7 +20,11 @@ import { roadFindings } from "./advice";
 import { roadNoteText, roadProblemText } from "./notes";
 import { FindingsList } from "../advice/Findings";
 import type { LonLat } from "../street-lines/types";
-import type { RoadEvent, RoadLineResult, RoadResult, RoadStep } from "./types";
+import type { Replay, RoadEvent, RoadLineResult, RoadResult, RoadStep } from "./types";
+import { roadTables } from "./export";
+import { parquetFile } from "./parquet";
+import { zipFiles } from "../gis-export/formats";
+import { download, fileName } from "../schematic/export";
 import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
 import { RUN_STATUS_TONE as STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
@@ -510,6 +514,14 @@ export function RoadSimulation({
         <p className="text-xs text-slate-600">{t("road.stoppedEarly")}</p>
       )}
       {result && <Results result={result} prefs={prefs} map={map} />}
+      {api && result && viewing?.status === "done" && (
+        <ParquetDownload
+          key={`parquet-${viewing.id}`}
+          result={result}
+          loadReplay={() => api.replay(viewing.id)}
+          name={`road-run-${clock(viewing.params.from_s)}-${clock(viewing.params.to_s)}`}
+        />
+      )}
       {api && viewing?.status === "done" && (
         <ReplayPlayer
           key={viewing.id}
@@ -517,6 +529,64 @@ export function RoadSimulation({
           map={map}
           visuals={vehicleVisuals}
         />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Purpose: download a finished run's results as a zip of Parquet tables (`roadTables`). A run whose replay
+ * cannot be loaded still gives its lines, events and hotspots.
+ * Side effects: loads the replay and starts a download.
+ */
+export function ParquetDownload({
+  result,
+  loadReplay,
+  name,
+  save = download,
+}: {
+  result: RoadResult;
+  loadReplay: () => Promise<Replay>;
+  name: string;
+  save?: (blob: Blob, name: string) => void;
+}) {
+  const { t } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const replay = await loadReplay().catch(() => null);
+      const files: Record<string, Uint8Array> = {};
+      for (const table of roadTables(result, replay))
+        files[`${table.name}.parquet`] = parquetFile(table.columns);
+      save(
+        new Blob([zipFiles(files) as BlobPart], { type: "application/zip" }),
+        fileName(`${name}-parquet`, "zip"),
+      );
+    } catch (err) {
+      setError(t("road.parquet.failed", { error: engineErrorText(err) }));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div>
+      <button
+        type="button"
+        disabled={busy}
+        aria-busy={busy}
+        onClick={() => void run()}
+        className="min-h-11 rounded border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-60"
+      >
+        {t("road.parquet")}
+      </button>
+      <p className="mt-1 text-xs text-slate-600">{t("road.parquet.note")}</p>
+      {error && (
+        <p role="alert" className="mt-1 text-sm text-red-700">
+          {error}
+        </p>
       )}
     </div>
   );

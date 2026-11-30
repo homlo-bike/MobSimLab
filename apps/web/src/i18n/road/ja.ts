@@ -67,6 +67,10 @@ export const roadJa = {
   "road.replay": "リプレイ",
   "road.replay.loading": "リプレイを読み込んでいます…",
   "road.replay.failed": "リプレイを読み込めませんでした: {error}",
+  "road.parquet": "結果を Parquet でダウンロード",
+  "road.parquet.note":
+    "Python、R、DuckDB、GIS 用の Parquet テーブルの zip です。路線、車両の軌跡、停留所での時刻、イベント、時間を失った場所が入ります。場所を含むテーブルは GeoParquet です。",
+  "road.parquet.failed": "結果をダウンロードできませんでした: {error}",
   "road.play": "再生",
   "road.pause": "一時停止",
   "road.reset": "リセット",

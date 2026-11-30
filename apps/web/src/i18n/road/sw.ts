@@ -66,6 +66,10 @@ export const roadSw = {
   "road.replay": "Marudio",
   "road.replay.loading": "Inapakia marudio…",
   "road.replay.failed": "Marudio hayakuweza kupakiwa: {error}",
+  "road.parquet": "Pakua matokeo kama Parquet",
+  "road.parquet.note":
+    "Faili la zip lenye majedwali ya Parquet kwa Python, R, DuckDB na GIS: njia, mienendo ya magari, nyakati za vituo, matukio na mahali ambapo muda ulipotea. Majedwali yenye mahali ni GeoParquet.",
+  "road.parquet.failed": "Matokeo hayakuweza kupakuliwa: {error}",
   "road.play": "Cheza",
   "road.pause": "Sitisha",
   "road.reset": "Anza upya",

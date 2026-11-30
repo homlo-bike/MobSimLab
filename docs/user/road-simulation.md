@@ -61,10 +61,23 @@ Each vehicle is coloured by what it is doing, with a legend under the slider:
 
 A vehicle is in service from reaching the first stop of its first trip until it leaves the first stop after its last trip. Its delay is that of its last departure from a stop, or, once the planned departure of the stop it is heading to or standing at has passed, the time since then if that is more. Change the minutes and the colours in **Project preferences → Visuals**. Runs saved before the stop times were recorded keep each vehicle in its line's colour; run them again to see punctuality.
 
+## Download the results as Parquet
+
+A finished run has **Download results as Parquet**: a zip of Apache Parquet tables for Python (pandas, polars), R, DuckDB and GIS tools. Tables with a place are GeoParquet 1.1: their `geometry` column holds points in WGS 84, which QGIS and GeoPandas open as a layer. Times are seconds after midnight.
+
+| Table          | One row per                         | Columns                                                                                                                                                       |
+| -------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lines`        | line                                | the measures of the results: vehicles, trips planned and run, circuit, cycle, speed, punctuality, mean and 95 % delay, bunching, time lost in traffic and at signals, energy |
+| `trajectories` | vehicle and replay frame (GeoParquet) | `vehicle`, `line`, `t_s`, `speed_kmh`, `heading_deg`, `charge_pct` (empty without a battery), `geometry`                                                      |
+| `stop_times`   | vehicle and planned stop            | `stop_seq`, `kind` (first stop of a trip, along it, back at the first stop), `planned_departure_s`, `arrival_s`, `departure_s`, `delay_s`                     |
+| `events`       | event (GeoParquet)                  | `kind` (`gridlock`, `energy_out`, `not_back`), `t_s`, `vehicle`, `line`, `geometry`                                                                           |
+| `hotspots`     | place where time was lost (GeoParquet) | `kind` (`signal`, `street`, `junction`), `street`, `lost_s`, `lines`, `geometry`                                                                              |
+
+A table with no rows is left out. Trajectories have one row per vehicle and replay frame: a few seconds apart, further apart for long runs with many vehicles. The files are not compressed: a day of a large network can reach tens of megabytes. They are written in your browser from the saved run. Background cars are not in the tables. Stops are numbered in the order the vehicle serves them, without their names.
+
 ## Not yet
 
 - Dwell is fixed per line; it does not depend on how many people board and alight.
 - Background traffic follows the peak values per street, not origin–destination demand or traffic counts.
 - There is no live view while a run goes; the replay comes when it is done.
-- Results are saved with the run in the project, not exported as Parquet files.
 - The run time target of NFR-PERF-04 has not been measured on a city-sized network yet.

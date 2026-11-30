@@ -66,6 +66,10 @@ export const roadNl = {
   "road.replay": "Afspelen",
   "road.replay.loading": "Afspeelgegevens laden…",
   "road.replay.failed": "De afspeelgegevens konden niet worden geladen: {error}",
+  "road.parquet": "Resultaten downloaden als Parquet",
+  "road.parquet.note":
+    "Een zip met Parquet-tabellen voor Python, R, DuckDB en GIS: lijnen, trajecten, haltetijden, gebeurtenissen en plaatsen waar tijd verloren ging. Tabellen met plaatsen zijn GeoParquet.",
+  "road.parquet.failed": "De resultaten konden niet worden gedownload: {error}",
   "road.play": "Afspelen",
   "road.pause": "Pauze",
   "road.reset": "Terugzetten",

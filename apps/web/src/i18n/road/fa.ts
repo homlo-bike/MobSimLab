@@ -66,6 +66,10 @@ export const roadFa = {
   "road.replay": "بازپخش",
   "road.replay.loading": "در حال بارگیری بازپخش…",
   "road.replay.failed": "بازپخش بارگیری نشد: {error}",
+  "road.parquet": "بارگیری نتایج به‌صورت Parquet",
+  "road.parquet.note":
+    "یک فایل zip از جدول‌های Parquet برای Python، R، DuckDB و GIS: خط‌ها، مسیرهای حرکت، زمان‌های ایستگاه، رویدادها و مکان‌های اتلاف زمان. جدول‌های دارای مکان GeoParquet هستند.",
+  "road.parquet.failed": "بارگیری نتایج ممکن نشد: {error}",
   "road.play": "پخش",
   "road.pause": "مکث",
   "road.reset": "بازنشانی",

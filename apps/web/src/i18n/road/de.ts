@@ -68,6 +68,10 @@ export const roadDe = {
   "road.replay": "Wiedergabe",
   "road.replay.loading": "Wiedergabe wird geladen…",
   "road.replay.failed": "Die Wiedergabe konnte nicht geladen werden: {error}",
+  "road.parquet": "Ergebnisse als Parquet herunterladen",
+  "road.parquet.note":
+    "Ein Zip mit Parquet-Tabellen für Python, R, DuckDB und GIS: Linien, Fahrverläufe, Haltezeiten, Ereignisse und Orte mit Zeitverlust. Tabellen mit Orten sind GeoParquet.",
+  "road.parquet.failed": "Die Ergebnisse konnten nicht heruntergeladen werden: {error}",
   "road.play": "Abspielen",
   "road.pause": "Pause",
   "road.reset": "Zurücksetzen",

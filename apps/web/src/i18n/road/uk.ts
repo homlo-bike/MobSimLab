@@ -66,6 +66,10 @@ export const roadUk = {
   "road.replay": "Відтворення",
   "road.replay.loading": "Завантаження відтворення…",
   "road.replay.failed": "Не вдалося завантажити відтворення: {error}",
+  "road.parquet": "Завантажити результати у Parquet",
+  "road.parquet.note":
+    "Zip-архів таблиць Parquet для Python, R, DuckDB і ГІС: лінії, траєкторії, час на зупинках, події та місця втрат часу. Таблиці з місцями — у форматі GeoParquet.",
+  "road.parquet.failed": "Не вдалося завантажити результати: {error}",
   "road.play": "Відтворити",
   "road.pause": "Пауза",
   "road.reset": "Спочатку",

@@ -67,6 +67,10 @@ export const roadFr = {
   "road.replay": "Rejeu",
   "road.replay.loading": "Chargement du rejeu…",
   "road.replay.failed": "Le rejeu n’a pas pu être chargé : {error}",
+  "road.parquet": "Télécharger les résultats en Parquet",
+  "road.parquet.note":
+    "Un zip de tables Parquet pour Python, R, DuckDB et les SIG : lignes, trajectoires, horaires aux arrêts, événements et lieux où du temps a été perdu. Les tables avec des lieux sont en GeoParquet.",
+  "road.parquet.failed": "Les résultats n'ont pas pu être téléchargés : {error}",
   "road.play": "Lecture",
   "road.pause": "Pause",
   "road.reset": "Réinitialiser",
