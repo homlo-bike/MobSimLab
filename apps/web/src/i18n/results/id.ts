@@ -23,5 +23,5 @@ export const resultsId = {
   "results.min": "{n} mnt",
   "results.waitingMapData": "Menunggu data peta dari OpenStreetMap",
   "results.done": "Selesai",
-  "results.staleBar": "Tabel, biaya, jadwal, dan skema sudah usang: jalur kereta telah berubah.",
+  "results.staleBar": "Tabel, biaya, jadwal, dan skema sudah usang: proyek telah berubah sejak dihitung.",
 } satisfies ResultsMessages;

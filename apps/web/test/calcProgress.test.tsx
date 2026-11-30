@@ -143,7 +143,7 @@ describe("the progress of the tabs' calculations", () => {
   it("says on the other tabs that the results are out of date, with Recalculate", () => {
     const onRecalculate = vi.fn();
     render(<OutOfDateBar onRecalculate={onRecalculate} />);
-    expect(screen.getByRole("status").textContent).toMatch(/out of date: the railway has changed/);
+    expect(screen.getByRole("status").textContent).toMatch(/out of date: the project has changed/);
     screen.getByRole("button", { name: "Recalculate" }).click();
     expect(onRecalculate).toHaveBeenCalled();
   });

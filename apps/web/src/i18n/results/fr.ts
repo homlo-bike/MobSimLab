@@ -24,5 +24,5 @@ export const resultsFr = {
   "results.waitingMapData": "En attente des données cartographiques d’OpenStreetMap",
   "results.done": "Terminé",
   "results.staleBar":
-    "Les tableaux, les coûts, les horaires et le schéma ne sont plus à jour : le réseau ferré a changé.",
+    "Les tableaux, les coûts, les horaires et le schéma ne sont plus à jour : le projet a changé depuis leur calcul.",
 } satisfies ResultsMessages;

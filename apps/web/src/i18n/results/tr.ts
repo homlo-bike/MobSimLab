@@ -23,5 +23,6 @@ export const resultsTr = {
   "results.min": "{n} dk",
   "results.waitingMapData": "OpenStreetMap harita verileri bekleniyor",
   "results.done": "Tamamlandı",
-  "results.staleBar": "Tablolar, maliyetler, tarifeler ve şema güncel değil: demiryolu değişti.",
+  "results.staleBar":
+    "Tablolar, maliyetler, tarifeler ve şema güncel değil: proje hesaplamadan sonra değişti.",
 } satisfies ResultsMessages;

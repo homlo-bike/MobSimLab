@@ -23,5 +23,6 @@ export const resultsTe = {
   "results.min": "{n} ని",
   "results.waitingMapData": "OpenStreetMap నుండి మ్యాప్ డేటా కోసం వేచి ఉంది",
   "results.done": "పూర్తయింది",
-  "results.staleBar": "పట్టికలు, ఖర్చులు, టైమ్‌టేబుళ్లు మరియు స్కీమాటిక్ పాతవి: రైల్వే మారింది.",
+  "results.staleBar":
+    "పట్టికలు, ఖర్చులు, టైమ్‌టేబుళ్లు మరియు స్కీమాటిక్ పాతవి: లెక్కించిన తర్వాత ప్రాజెక్ట్ మారింది.",
 } satisfies ResultsMessages;

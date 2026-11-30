@@ -23,5 +23,5 @@ export const resultsUr = {
   "results.min": "{n} منٹ",
   "results.waitingMapData": "OpenStreetMap سے نقشے کے ڈیٹا کا انتظار ہے",
   "results.done": "مکمل",
-  "results.staleBar": "جدولیں، لاگتیں، ٹائم ٹیبل اور خاکہ پرانے ہیں: ریلوے بدل گئی ہے۔",
+  "results.staleBar": "جدولیں، لاگتیں، ٹائم ٹیبل اور خاکہ پرانے ہیں: حساب کے بعد منصوبہ بدل گیا ہے۔",
 } satisfies ResultsMessages;

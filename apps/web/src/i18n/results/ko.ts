@@ -23,5 +23,5 @@ export const resultsKo = {
   "results.min": "{n}분",
   "results.waitingMapData": "OpenStreetMap 지도 데이터를 기다리는 중",
   "results.done": "완료",
-  "results.staleBar": "표, 비용, 시간표, 노선 약도가 최신이 아닙니다: 철도가 변경되었습니다.",
+  "results.staleBar": "표, 비용, 시간표, 노선 약도가 최신이 아닙니다: 계산 이후 프로젝트가 변경되었습니다.",
 } satisfies ResultsMessages;

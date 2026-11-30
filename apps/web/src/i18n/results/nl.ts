@@ -24,5 +24,5 @@ export const resultsNl = {
   "results.waitingMapData": "Wachten op kaartgegevens van OpenStreetMap",
   "results.done": "Klaar",
   "results.staleBar":
-    "Tabellen, kosten, dienstregelingen en schema zijn verouderd: de spoorweg is gewijzigd.",
+    "Tabellen, kosten, dienstregelingen en schema zijn verouderd: het project is gewijzigd sinds de berekening.",
 } satisfies ResultsMessages;

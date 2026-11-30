@@ -23,5 +23,5 @@ export const resultsAm = {
   "results.min": "{n} ደቂቃ",
   "results.waitingMapData": "ከOpenStreetMap የካርታ ውሂብ በመጠበቅ ላይ",
   "results.done": "ተጠናቋል",
-  "results.staleBar": "ሰንጠረዦቹ፣ ወጪዎቹ፣ የጊዜ ሰሌዳዎቹ እና ንድፉ ጊዜ ያለፈባቸው ናቸው፦ የባቡር መስመሩ ተቀይሯል።",
+  "results.staleBar": "ሰንጠረዦቹ፣ ወጪዎቹ፣ የጊዜ ሰሌዳዎቹ እና ንድፉ ጊዜ ያለፈባቸው ናቸው፦ ከተሰሉ በኋላ ፕሮጀክቱ ተቀይሯል።",
 } satisfies ResultsMessages;
