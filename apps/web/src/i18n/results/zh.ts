@@ -23,4 +23,5 @@ export const resultsZh = {
   "results.min": "{n} 分钟",
   "results.waitingMapData": "正在等待 OpenStreetMap 的地图数据",
   "results.done": "已完成",
+  "results.staleBar": "表格、成本、时刻表和示意图已过期：计算之后项目已更改。",
 } satisfies ResultsMessages;

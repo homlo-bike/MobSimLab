@@ -23,4 +23,5 @@ export const resultsRu = {
   "results.min": "{n} мин",
   "results.waitingMapData": "Ожидание картографических данных OpenStreetMap",
   "results.done": "Готово",
+  "results.staleBar": "Таблицы, затраты, расписания и схема устарели: проект изменился после расчёта.",
 } satisfies ResultsMessages;

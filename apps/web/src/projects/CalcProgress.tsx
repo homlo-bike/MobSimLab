@@ -113,6 +113,15 @@ export function useCalcJob(projectId: string): void {
 }
 
 /**
+ * Purpose: `useCalcJob` as a part of the page, to stand inside the project's `JobsProvider` (a hook of the
+ * component that renders the provider would not reach its bar). Renders nothing.
+ */
+export function CalcJob({ projectId }: { projectId: string }) {
+  useCalcJob(projectId);
+  return null;
+}
+
+/**
  * Purpose: one progress bar for the calculations the tabs make from the railway: the step number, what is
  * being worked out now, about how long is left, and Cancel. It counts steps; the time is the last
  * calculation's.
@@ -149,6 +158,28 @@ export function NotCalculatedNotice({ onCalculate }: { onCalculate: () => void }
       </p>
       <button type="button" className="btn min-h-9 self-start text-sm" onClick={onCalculate}>
         {t("results.calculate")}
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Purpose: one line above the bar at the bottom of a project, on the tabs that do not show the results: the
+ * results worked out from the railway are out of date, with Recalculate.
+ * Inputs: what Recalculate does. Output: the line.
+ */
+export function OutOfDateBar({ onRecalculate }: { onRecalculate: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div
+      data-out-of-date
+      className="flex shrink-0 items-center gap-3 border-t border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-900"
+    >
+      <span role="status" className="min-w-0 flex-1">
+        {t("results.staleBar")}
+      </span>
+      <button type="button" className="btn min-h-9 shrink-0 text-sm" onClick={onRecalculate}>
+        {t("results.recalculate")}
       </button>
     </div>
   );

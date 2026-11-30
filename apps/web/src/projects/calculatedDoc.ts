@@ -23,10 +23,17 @@ export interface CalculatedDoc<T> {
   /** Works the results out from the drawing as it is now. */
   recalculate: () => void;
   /**
+   * Takes a drawing as the one the results are worked out from, without a way back for `cancel`: a change made
+   * in the tab that shows the results applies at once.
+   */
+  adopt: (doc: T) => void;
+  /**
    * Goes back to the drawing the results were worked out from before the last `recalculate` (a calculation
    * that was cancelled).
    */
   cancel: () => void;
+  /** The calculation started by `recalculate` ended: `cancel` no longer goes back before it. */
+  settle: () => void;
 }
 
 /** The kept drawing of a project nothing was calculated from. */
@@ -65,7 +72,8 @@ export function useCalculatedDoc<T>(
     };
   }, [wanted, projectId, read]);
   const ready = read === projectId && loaded;
-  const liveJson = JSON.stringify(live ?? null);
+  // Once per drawing object: a large drawing is not written out on every render.
+  const liveJson = useMemo(() => JSON.stringify(live ?? null), [live]);
   // The JSON of the calculated drawing; undefined until read from the kept answers.
   const [kept, setKept] = useState<{ key: string; json: string } | undefined>(undefined);
   useEffect(() => {
@@ -91,6 +99,17 @@ export function useCalculatedDoc<T>(
     setKept({ key, json: liveJson });
     rememberAnswer(key, liveJson);
   }, [key, liveJson, current]);
+  const settle = useCallback(() => {
+    before.current = null;
+  }, []);
+  const adopt = useCallback(
+    (doc: T) => {
+      const json = JSON.stringify(doc ?? null);
+      setKept({ key, json });
+      rememberAnswer(key, json);
+    },
+    [key],
+  );
   const cancel = useCallback(() => {
     const b = before.current;
     before.current = null;
@@ -109,12 +128,14 @@ export function useCalculatedDoc<T>(
       pending: false,
       ready: ready && current !== undefined,
       recalculate,
+      adopt,
       cancel,
+      settle,
     };
   // Nothing was calculated yet (or only from an empty drawing): the planner starts the first calculation.
   if (isEmpty(keptDoc))
     return isEmpty(live)
-      ? { doc: live, stale: false, pending: false, ready: true, recalculate, cancel }
-      : { doc: null, stale: false, pending: true, ready: true, recalculate, cancel };
-  return { doc: keptDoc, stale: true, pending: false, ready: true, recalculate, cancel };
+      ? { doc: live, stale: false, pending: false, ready: true, recalculate, adopt, cancel, settle }
+      : { doc: null, stale: false, pending: true, ready: true, recalculate, adopt, cancel, settle };
+  return { doc: keptDoc, stale: true, pending: false, ready: true, recalculate, adopt, cancel, settle };
 }

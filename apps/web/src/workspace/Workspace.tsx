@@ -17,7 +17,13 @@ import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import { CalcProgressBar, NotCalculatedNotice, useCalcBusy, useCalcJob } from "../projects/CalcProgress";
+import {
+  CalcProgressBar,
+  NotCalculatedNotice,
+  OutOfDateBar,
+  useCalcBusy,
+  CalcJob,
+} from "../projects/CalcProgress";
 import { cancelCalculations } from "../projects/calcProgress";
 import { calculateInBackground } from "../features/timetables/railPublish";
 import { projectTimetable } from "../features/benefits/timetable";
@@ -221,6 +227,20 @@ const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
 
 type SimView = "test" | "journey" | "road" | "calendar";
+/** What the tabs that calculate read besides the railway, as they were at the last calculation. */
+interface CalculatedOthers {
+  streetLines: StreetLinesDoc | null;
+  pluginLines: Record<string, SavedPluginLine>;
+  preferences: PreferencesDoc | null;
+}
+const noOthers = (d: CalculatedOthers | null) => d === null;
+/** The preferences without how the map looks, which no result depends on. */
+function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
+  if (!p || p.visuals === undefined) return p;
+  const rest = { ...p };
+  delete rest.visuals;
+  return rest;
+}
 type GisView = "streets" | "regions" | "zones" | "population" | "data";
 const NO_REGIONS: Region[] = [];
 const NO_FEEDS: GtfsFeed[] = [];
@@ -482,44 +502,15 @@ export function Workspace({
   }, [api]);
   const streetLines = drawings.doc<StreetLinesDoc>("street-lines");
   const railway = drawings.doc<Network>("railway");
+  // Something the results are worked out from was changed since the project opened (set further down): they may
+  // be out of date now, which the bar at the bottom says on every tab (the project's saved answers are read for
+  // that, as when a tab that calculates shows).
+  const [inputsChanged, setInputsChanged] = useState<string | null>(null);
   // Tables, Costs, Timetables and Schematic calculate from the railway as last calculated: after a change they
   // show the last results, marked out of date, until the planner recalculates.
-  const calculated = useCalculatedDoc(
-    projectId,
-    "railway",
-    railway,
-    drawings.loaded,
-    noTrack,
-    tab === "schematic" || tab === "tables" || tab === "preferences",
-  );
-  // While they calculate, one progress bar counts their steps; a railway nothing was worked out from yet waits
-  // for the planner's Calculate.
-  const calcBusy = useCalcBusy();
-  // The bar at the bottom shows them whichever tab is open.
-  useCalcJob(projectId);
-  // Calculate and Recalculate start the railway's build and timetables in the background at once, so they go
-  // on when the planner leaves the tab; the tabs read the answers kept with the project.
-  const startCalculation = () => {
-    calculated.recalculate();
-    const prefs = drawings.doc<PreferencesDoc>("preferences");
-    if (railway) calculateInBackground(railway, calendarFrom(prefs), prefs?.values);
-  };
-  const cancelCalculation = () => {
-    cancelCalculations();
-    calculated.cancel();
-  };
-  const railwayNotice =
-    calculated.pending || calculated.stale || calcBusy ? (
-      <div className="flex flex-col gap-2">
-        {calcBusy ? (
-          <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} />
-        ) : calculated.pending ? (
-          <NotCalculatedNotice onCalculate={startCalculation} />
-        ) : (
-          <SavedResultNotice state="stale" onRecalculate={startCalculation} />
-        )}
-      </div>
-    ) : null;
+  const wantsResults =
+    tab === "schematic" || tab === "tables" || tab === "preferences" || inputsChanged === projectId;
+  const calculated = useCalculatedDoc(projectId, "railway", railway, drawings.loaded, noTrack, wantsResults);
   // Cable car and ferry lines of the plugin tools, per tool: the drawing, the line the journey
   // planner rides and the shape the noise map needs.
   // Lines drawn with the tools of a plugin that is now off stay in the project but are not shown or counted
@@ -597,6 +588,91 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // What the same tabs read besides the railway: the street lines, the cable car and ferry lines and the
+  // preferences (not how the map looks). They too stay as last calculated after a change made elsewhere, until
+  // the planner recalculates; a project that kept none yet takes them as they are.
+  const liveOthers = useMemo<CalculatedOthers>(
+    () => ({ streetLines, pluginLines: pluginSaved, preferences: withoutVisuals(preferences) }),
+    [streetLines, pluginSaved, preferences],
+  );
+  const others = useCalculatedDoc(projectId, "others", liveOthers, drawings.loaded, noOthers, wantsResults);
+  useEffect(() => {
+    if (others.ready && others.pending) others.adopt(liveOthers);
+  }, [others.ready, others.pending]);
+  const keptOthers = others.stale ? others.doc : null;
+  const calcStreetLines = keptOthers ? keptOthers.streetLines : streetLines;
+  const calcPluginSaved = keptOthers ? keptOthers.pluginLines : pluginSaved;
+  const calcPreferences = useMemo(
+    () =>
+      keptOthers
+        ? keptOthers.preferences
+          ? ({ ...keptOthers.preferences, visuals: preferences?.visuals } as PreferencesDoc)
+          : null
+        : preferences,
+    [keptOthers, preferences],
+  );
+  const calcPluginLineList = useMemo(
+    () =>
+      Object.values(calcPluginSaved)
+        .map((x) => x.line)
+        .filter((l): l is PluginLineInput => l !== null),
+    [calcPluginSaved],
+  );
+  // A preference changed in a tab that shows the results applies at once, there and in the project. While the
+  // preferences changed elsewhere wait for Recalculate, the tabs do not change them.
+  const prefsAsCalculated =
+    !keptOthers || JSON.stringify(keptOthers.preferences) === JSON.stringify(liveOthers.preferences);
+  const setPreferencesInTab =
+    editable && prefsAsCalculated
+      ? (d: PreferencesDoc) => {
+          drawings.set("preferences", d);
+          others.adopt({ ...(keptOthers ?? liveOthers), preferences: withoutVisuals(d) });
+        }
+      : undefined;
+  const resultsStale = calculated.stale || others.stale;
+  const inputsAtOpen = useRef<{ project: string; railway: Network | null; others: CalculatedOthers } | null>(
+    null,
+  );
+  useEffect(() => {
+    if (!drawings.loaded) return;
+    const at = inputsAtOpen.current;
+    if (at?.project !== projectId) inputsAtOpen.current = { project: projectId, railway, others: liveOthers };
+    else if (at.railway !== railway || at.others !== liveOthers) setInputsChanged(projectId);
+  }, [drawings.loaded, projectId, railway, liveOthers]);
+  // While they calculate, one progress bar counts their steps; a railway nothing was worked out from yet waits
+  // for the planner's Calculate.
+  const calcBusy = useCalcBusy();
+  // Calculate and Recalculate start the railway's build and timetables in the background at once, so they go
+  // on when the planner leaves the tab; the tabs read the answers kept with the project.
+  const startCalculation = () => {
+    calculated.recalculate();
+    others.recalculate();
+    const prefs = drawings.doc<PreferencesDoc>("preferences");
+    if (railway) calculateInBackground(railway, calendarFrom(prefs), prefs?.values);
+  };
+  const cancelCalculation = () => {
+    cancelCalculations();
+    calculated.cancel();
+    others.cancel();
+  };
+  const railwayNotice =
+    calculated.pending || resultsStale || calcBusy ? (
+      <div className="flex flex-col gap-2">
+        {calcBusy ? (
+          <CalcProgressBar projectId={projectId} onCancel={cancelCalculation} />
+        ) : calculated.pending ? (
+          <NotCalculatedNotice onCalculate={startCalculation} />
+        ) : (
+          <SavedResultNotice state="stale" onRecalculate={startCalculation} />
+        )}
+      </div>
+    ) : null;
+  // A calculation that ended leaves nothing for Cancel to go back to.
+  useEffect(() => {
+    if (calcBusy) return;
+    calculated.settle();
+    others.settle();
+  }, [calcBusy]);
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
   const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
   // The street rules every street line follows (Project preferences).
@@ -1445,7 +1521,7 @@ export function Workspace({
                 place={climateAt}
                 climateLines={climateLines}
                 onTab={onTab}
-                onRecalculate={calculated.stale ? startCalculation : null}
+                onRecalculate={resultsStale ? startCalculation : null}
                 mapExports={
                   drawings.loaded && calculated.ready ? (
                     // Its own wait, so the rest of the preferences show while the export code loads.
@@ -1482,9 +1558,9 @@ export function Workspace({
                   <LoadingScreen>
                     <Schematic
                       railway={calculated.doc}
-                      streetLines={streetLines}
-                      pluginLines={pluginLineList}
-                      prefs={preferences?.values}
+                      streetLines={calcStreetLines}
+                      pluginLines={calcPluginLineList}
+                      prefs={calcPreferences?.values}
                       doc={drawings.doc<SchematicDoc>("schematic")}
                       onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
                       projectName={project.name}
@@ -1538,10 +1614,10 @@ export function Workspace({
                         <LoadingScreen>
                           <NetworkTables
                             railway={calculated.doc}
-                            streetLines={streetLines}
-                            pluginLines={pluginSaved}
-                            preferences={preferences}
-                            onPreferences={editable ? (d) => drawings.set("preferences", d) : undefined}
+                            streetLines={calcStreetLines}
+                            pluginLines={calcPluginSaved}
+                            preferences={calcPreferences}
+                            onPreferences={setPreferencesInTab}
                             riders={riders}
                             onEnergy={setEnergyEst}
                           />
@@ -1557,10 +1633,10 @@ export function Workspace({
                           <TimetableTables
                             projectName={project.name}
                             railway={calculated.doc}
-                            streetLines={streetLines}
-                            pluginLines={pluginSaved}
-                            preferences={preferences}
-                            onPreferences={editable ? (d) => drawings.set("preferences", d) : undefined}
+                            streetLines={calcStreetLines}
+                            pluginLines={calcPluginSaved}
+                            preferences={calcPreferences}
+                            onPreferences={setPreferencesInTab}
                           />
                         </LoadingScreen>
                       </div>
@@ -1573,10 +1649,10 @@ export function Workspace({
                         <LoadingScreen>
                           <CostTables
                             railway={calculated.doc}
-                            streetLines={streetLines}
-                            pluginLines={pluginSaved}
-                            preferences={preferences}
-                            onPreferences={editable ? (d) => drawings.set("preferences", d) : undefined}
+                            streetLines={calcStreetLines}
+                            pluginLines={calcPluginSaved}
+                            preferences={calcPreferences}
+                            onPreferences={setPreferencesInTab}
                             costs={drawings.doc<CostsDoc>("costs")}
                             onCosts={editable ? (d) => drawings.set("costs", d) : undefined}
                             currency={currency}
@@ -1597,8 +1673,8 @@ export function Workspace({
                             api={benefitsApiOfProject}
                             timetable={networkTimetable}
                             regions={regions}
-                            preferences={preferences}
-                            onPreferences={editable ? (d) => drawings.set("preferences", d) : undefined}
+                            preferences={calcPreferences}
+                            onPreferences={setPreferencesInTab}
                             doc={benefitsDoc}
                             onDoc={editable ? (d) => drawings.set("benefits", d) : undefined}
                             costs={costInfo}
@@ -1619,7 +1695,7 @@ export function Workspace({
                           <DemandSection
                             timetable={networkTimetable}
                             regions={regions}
-                            preferences={preferences}
+                            preferences={calcPreferences}
                             doc={drawings.doc<DemandDoc>("demand")}
                             onDoc={editable ? (d) => drawings.set("demand", d) : undefined}
                             costs={costInfo}
@@ -1627,7 +1703,7 @@ export function Workspace({
                             canRun={editable}
                             streetSetups={setups}
                             stopAccess={stopAccess}
-                            onPreferences={editable ? (d) => drawings.set("preferences", d) : undefined}
+                            onPreferences={setPreferencesInTab}
                             api={benefitsApiOfProject}
                           />
                         </LoadingScreen>
@@ -1647,9 +1723,9 @@ export function Workspace({
                           <FareTables
                             benefits={benefitEst}
                             railway={calculated.doc}
-                            streetLines={streetLines}
-                            pluginLines={pluginLineList}
-                            prefs={preferences?.values}
+                            streetLines={calcStreetLines}
+                            pluginLines={calcPluginLineList}
+                            prefs={calcPreferences?.values}
                             schematic={drawings.doc<SchematicDoc>("schematic")}
                             boardings={benefitsDoc?.boardings}
                             prices={farePrices}
@@ -1671,8 +1747,8 @@ export function Workspace({
                             benefits={benefitEst}
                             fares={fareInput}
                             demand={usedRidership}
-                            preferences={preferences}
-                            onPreferences={editable ? (d) => drawings.set("preferences", d) : undefined}
+                            preferences={calcPreferences}
+                            onPreferences={setPreferencesInTab}
                             doc={drawings.doc<AppraisalDoc>("appraisal")}
                             onDoc={editable ? (d) => drawings.set("appraisal", d) : undefined}
                           />
@@ -1687,8 +1763,8 @@ export function Workspace({
                         <LoadingScreen>
                           <Scenarios
                             railway={calculated.doc}
-                            streetLines={streetLines}
-                            preferences={preferences}
+                            streetLines={calcStreetLines}
+                            preferences={calcPreferences}
                             doc={drawings.doc<ScenariosDoc>("scenarios")}
                             currency={currency}
                             onChange={editable ? (d) => drawings.set("scenarios", d) : undefined}
@@ -1921,6 +1997,9 @@ export function Workspace({
           </aside>
         )}
       </main>
+      {resultsStale && !calcBusy && tab !== "schematic" && tab !== "tables" && (
+        <OutOfDateBar onRecalculate={startCalculation} />
+      )}
       <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}
@@ -1952,6 +2031,8 @@ export function Workspace({
             <ChecksProvider key={projectId} onReopen={editable ? reopenCheck : undefined}>
               <JobsProvider key={projectId}>
                 {body}
+                {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
+                <CalcJob projectId={projectId} />
                 {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
                 {project && !STATIC_VIEWER && (
                   <ClimateKeeper
