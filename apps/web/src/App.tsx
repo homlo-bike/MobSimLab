@@ -16,6 +16,7 @@ import { fetchMe, type Me, type Preferences, savePreferences } from "./session/a
 import { STATIC_VIEWER } from "./static/mode";
 import { StaticHome } from "./static/StaticHome";
 import { AboutDialog } from "./shell/AboutDialog";
+import { GuideDialog } from "./shell/GuideDialog";
 import { lazyNamed, LoadingScreen } from "./shell/lazy";
 import { useRoute } from "./shell/route";
 import { SettingsDialog } from "./shell/SettingsDialog";
@@ -127,7 +128,11 @@ function StaleTokenBar() {
 const NO_PINS: never[] = [];
 
 type Overlay =
-  { kind: "about" } | { kind: "settings"; section: SettingsSection } | { kind: "admin" } | { kind: "agents" };
+  | { kind: "about" }
+  | { kind: "guide" }
+  | { kind: "settings"; section: SettingsSection }
+  | { kind: "admin" }
+  | { kind: "agents" };
 
 /** The pages: sign-in, the projects home, and an open project; plus the dialogs the top bar opens. */
 function Shell({
@@ -146,6 +151,9 @@ function Shell({
   const { t } = useI18n();
   const [route, go] = useRoute();
   const [overlay, setOverlay] = useState<Overlay | null>(null);
+  // The open project's tour, which the account menu and the guide start (null outside a project).
+  const [tour, setTour] = useState<(() => void) | null>(null);
+  const onTourReady = useCallback((start: (() => void) | null) => setTour(() => start), []);
   const user = me?.user;
   const csrf = me?.csrfToken ?? "";
   const api = useMemo(() => projectsApi(csrf), [csrf]);
@@ -159,6 +167,18 @@ function Shell({
   const overlays: ReactNode = (
     <>
       {overlay?.kind === "about" && <AboutDialog instanceName={brand} onClose={close} />}
+      {overlay?.kind === "guide" && (
+        <GuideDialog
+          onTour={
+            tour &&
+            (() => {
+              close();
+              tour();
+            })
+          }
+          onClose={close}
+        />
+      )}
       {overlay?.kind === "settings" && me && (
         <SettingsDialog
           me={me}
@@ -214,6 +234,9 @@ function Shell({
       onSettings={(section) => setOverlay({ kind: "settings", section })}
       onAgents={() => setOverlay({ kind: "agents" })}
       onAdmin={() => setOverlay({ kind: "admin" })}
+      onGuide={() => setOverlay({ kind: "guide" })}
+      onTour={tour}
+      onAbout={() => setOverlay({ kind: "about" })}
       onSignedOut={() => {
         go({ page: "home" }, true);
         reload();
@@ -264,6 +287,7 @@ function Shell({
             onOpenProject={(id) => go({ page: "project", id, tab: route.tab, fresh: false })}
             onHome={home}
             onAbout={about}
+            onTourReady={onTourReady}
             existingRailways={Boolean(prefs.existingRailways)}
             userId={user?.id ?? null}
             onRefreshSession={reload}

@@ -73,7 +73,7 @@ export function Popover({
       ref={box}
       role="menu"
       aria-label={label}
-      className="menu fixed"
+      className="menu fixed max-h-[calc(100dvh-1rem)] overflow-y-auto"
       style={{ visibility: "hidden", left: 0, top: 0 }}
     >
       {children}

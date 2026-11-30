@@ -57,12 +57,22 @@ describe("sign-in, setup mode and audit", () => {
   };
 
   /** Runs the whole browser flow for one user. Returns the callback response. */
-  async function signIn(sub: string, email = `${sub}@example.org`): Promise<request.Response> {
+  async function signIn(
+    sub: string,
+    email = `${sub}@example.org`,
+    extra: Record<string, unknown> = {},
+  ): Promise<request.Response> {
     const start = await request(server()).get("/api/auth/login");
     expect(start.status).toBe(302);
     const authorize = new URL(start.headers.location as string);
     expect(authorize.searchParams.get("code_challenge_method")).toBe("S256");
-    users.set(authorize.searchParams.get("nonce") ?? "", { sub, email, email_verified: true, name: sub });
+    users.set(authorize.searchParams.get("nonce") ?? "", {
+      sub,
+      email,
+      email_verified: true,
+      name: sub,
+      ...extra,
+    });
     const flow = flowCookie(start);
     const idpRes = await fetch(authorize, { redirect: "manual" });
     const back = new URL(idpRes.headers.get("location") ?? "");
@@ -288,5 +298,23 @@ describe("sign-in, setup mode and audit", () => {
     const res = await signIn("alice");
     expect(res.headers.location).toBe("/");
     expect((await me(session(res))).user.role).toBe("owner");
+  });
+
+  it("keeps the provider's profile picture and drops it when the provider no longer names one", async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg"><text>AL</text></svg>';
+    const picture = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+    const res = await signIn("alice", "alice@example.org", { picture });
+    const cookie = session(res);
+    const v = (await me(cookie)).user.picture as string;
+    expect(v).toMatch(/^[\w-]{16}$/);
+    const pic = await request(server()).get(`/api/auth/picture?v=${v}`).set("Cookie", cookie);
+    expect(pic.status).toBe(200);
+    expect(pic.headers["content-type"]).toBe("image/svg+xml");
+    expect(pic.headers["content-security-policy"]).toContain("sandbox");
+    expect(pic.text || Buffer.from(pic.body as Buffer).toString()).toBe(svg);
+    expect((await request(server()).get("/api/auth/picture")).status).toBe(401);
+    const again = session(await signIn("alice"));
+    expect((await me(again)).user.picture).toBeNull();
+    expect((await request(server()).get("/api/auth/picture").set("Cookie", again)).status).toBe(404);
   });
 });
