@@ -556,6 +556,8 @@
   "rail.track.joins_other_gauge": "{joins} Khổ đường khác nhau ({gauge} và {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Đường ray {mode} này nối vào một ga {other}. Đây là các hệ thống đường sắt riêng biệt; hãy nối các đường ray cùng hệ thống, hoặc cho chúng giao cắt nhau.",
   "rail.track.joins_other_system_switch": "Đường ray {mode} này nối vào một ghi {other}. Đây là các hệ thống đường sắt riêng biệt; hãy nối các đường ray cùng hệ thống, hoặc cho chúng giao cắt nhau.",
+  "rail.track.double_joins_one": "Đường đôi này chỉ nối với một đường của {station}, nên không đường nào của nó được nối ở đó. Chọn hai đường ga trong “Đầu nối vào” hoặc “Cuối nối vào” ở bảng đường ray.",
+  "rail.track.single_joins_two": "Đường đơn này nối với hai đường của {station}, nên nó không được nối ở đó. Chọn một đường ga trong “Đầu nối vào” hoặc “Cuối nối vào” ở bảng đường ray.",
   "rail.track.lost_end": "Đường ray này mất kết nối ở điểm cuối (ga hoặc các đường ray của ga đã thay đổi). Hãy kéo điểm cuối vào một điểm kết nối.",
   "rail.track.lost_start": "Đường ray này mất kết nối ở điểm đầu (ga, các đường ray của ga hoặc ghi đã thay đổi). Hãy xóa nó hoặc vẽ lại.",
   "rail.track.open_end": "Điểm cuối đường ray còn hở. Hãy nối nó vào một ga hoặc một ghi, hoặc đặt đường ray thành đường ray đỗ tàu để kết thúc ở trụ chắn.",

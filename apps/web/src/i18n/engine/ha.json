@@ -556,6 +556,8 @@
   "rail.track.joins_other_gauge": "{joins} Faɗin dogayen ya bambanta ({gauge} da {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Wannan dogon {mode} yana haɗuwa da tashar {other}. Tsare-tsaren layin dogo ne daban; haɗa dogayen tsari ɗaya, ko bar su su ketare juna.",
   "rail.track.joins_other_system_switch": "Wannan dogon {mode} yana haɗuwa da makunnin {other}. Tsare-tsaren layin dogo ne daban; haɗa dogayen tsari ɗaya, ko bar su su ketare juna.",
+  "rail.track.double_joins_one": "Wannan layin dogo biyu yana haɗuwa da layi ɗaya kawai na {station}, don haka babu ɗaya daga cikin layukansa da ke haɗe a can. Zaɓi layukan tasha biyu a ƙarƙashin “Farko yana haɗuwa da” ko “Ƙarshe yana haɗuwa da” a cikin allon layin dogo.",
+  "rail.track.single_joins_two": "Wannan layin dogo ɗaya yana haɗuwa da layuka biyu na {station}, don haka ba a haɗa shi a can ba. Zaɓi layin tasha ɗaya a ƙarƙashin “Farko yana haɗuwa da” ko “Ƙarshe yana haɗuwa da” a cikin allon layin dogo.",
   "rail.track.lost_end": "Wannan dogo ya rasa haɗin ƙarshensa (tashar ko dogayenta sun canza). Ja ƙarshen zuwa wurin haɗi.",
   "rail.track.lost_start": "Wannan dogo ya rasa haɗin farkonsa (tashar, dogayenta ko makunnin sun canza). Share shi ko sake zana shi.",
   "rail.track.open_end": "Ƙarshen dogo a buɗe. Haɗa shi da tasha ko makunni, ko saita dogon a matsayin dogon ajiya don ya ƙare a shingen ƙarshen dogo.",

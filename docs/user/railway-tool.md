@@ -67,7 +67,7 @@ After drawing, select the track to change it:
 - Drag a point to move it. Drag the line of a selected track to add a point there and move it; a click on the line adds none. Click a point to set its radius or level, or to remove it.
 - Drag the square handles to make the straight out of a station or switch longer or shorter.
 - Drag a free end onto a connection point, or onto the free end of another track, to connect it.
-- Where an end joins a station, **Start joins** and **End joins** in the panel change which station tracks it joins at that station end, for example from tracks 1–2 to tracks 2–3, without drawing the track again. Only station tracks no other track joins there are offered.
+- Where an end joins a station, **Start joins** and **End joins** in the panel change which station tracks it joins at that station end, for example from tracks 1–2 to tracks 2–3, without drawing the track again. Only station tracks no other track joins there are offered. Changing a track from single to double (or back) moves each station end to as many station tracks: the ones it joined and the free one beside them. A double track that still joins only one station track is joined to neither there, and the design check says so.
 - The panel lists each curve with its radius, transition length, cant and speed, the ramps between levels, and the time from end to end.
 
 Where a track changes level, the tool adds a ramp next to the deeper or higher end. Its length follows from the mode's maximum gradient and vertical curve radius. A track that changes level shows its tunnel, deck and ramp zones.

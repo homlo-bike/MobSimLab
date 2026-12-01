@@ -556,6 +556,8 @@
   "rail.track.joins_other_gauge": "{joins} Lebar sepurnya berbeda ({gauge} dan {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Rel {mode} ini tersambung ke stasiun {other}. Keduanya adalah sistem perkeretaapian yang terpisah; sambungkan rel dari satu sistem, atau biarkan keduanya bersilangan.",
   "rail.track.joins_other_system_switch": "Rel {mode} ini tersambung ke wesel {other}. Keduanya adalah sistem perkeretaapian yang terpisah; sambungkan rel dari satu sistem, atau biarkan keduanya bersilangan.",
+  "rail.track.double_joins_one": "Jalur ganda ini hanya terhubung ke satu jalur {station}, sehingga tidak ada jalurnya yang tersambung di sana. Pilih dua jalur stasiun di bawah “Awal terhubung ke” atau “Akhir terhubung ke” pada panel jalur.",
+  "rail.track.single_joins_two": "Jalur tunggal ini terhubung ke dua jalur {station}, sehingga tidak tersambung di sana. Pilih satu jalur stasiun di bawah “Awal terhubung ke” atau “Akhir terhubung ke” pada panel jalur.",
   "rail.track.lost_end": "Rel ini kehilangan sambungan ujung akhirnya (stasiun atau relnya berubah). Seret ujungnya ke titik sambung.",
   "rail.track.lost_start": "Rel ini kehilangan sambungan ujung awalnya (stasiun, relnya, atau weselnya berubah). Hapus atau gambar ulang rel ini.",
   "rail.track.open_end": "Ujung akhir rel terbuka. Sambungkan ke stasiun atau wesel, atau jadikan rel sebagai jalur simpan agar berakhir di sepur badug.",

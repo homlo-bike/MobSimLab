@@ -556,6 +556,8 @@
   "rail.track.joins_other_gauge": "{joins} Gli scartamenti sono diversi ({gauge} e {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Questo binario di tipo {mode} si collega a una stazione di tipo {other}. Sono sistemi ferroviari separati; collega binari dello stesso sistema o lasciali incrociare.",
   "rail.track.joins_other_system_switch": "Questo binario di tipo {mode} si collega a un deviatoio di tipo {other}. Sono sistemi ferroviari separati; collega binari dello stesso sistema o lasciali incrociare.",
+  "rail.track.double_joins_one": "Questo binario doppio si collega a un solo binario di {station}, quindi nessuno dei suoi binari è collegato lì. Scegli due binari della stazione in «Inizio collegato a» o «Fine collegata a» nel pannello del binario.",
+  "rail.track.single_joins_two": "Questo binario semplice si collega a due binari di {station}, quindi lì non è collegato. Scegli un binario della stazione in «Inizio collegato a» o «Fine collegata a» nel pannello del binario.",
   "rail.track.lost_end": "Questo binario ha perso il collegamento finale (la stazione o i suoi binari sono cambiati). Trascina l'estremità su un punto di collegamento.",
   "rail.track.lost_start": "Questo binario ha perso il collegamento iniziale (la stazione, i suoi binari o il deviatoio sono cambiati). Eliminalo o ridisegnalo.",
   "rail.track.open_end": "Fine del binario aperta. Collegala a una stazione o a un deviatoio, oppure imposta il binario come ricovero per terminarlo con un paraurti.",

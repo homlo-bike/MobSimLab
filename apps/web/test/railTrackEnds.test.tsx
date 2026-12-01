@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { emptyNetwork, newTrack, pickElement } from "../src/features/railways/doc";
-import { freeTrackEnds, joinAtFreeEnds, reverseTrack } from "../src/features/railways/trackEnds";
-import type { Network, RailView, Track } from "../src/features/railways/types";
+import {
+  freeTrackEnds,
+  joinAtFreeEnds,
+  reverseTrack,
+  withTrackCount,
+} from "../src/features/railways/trackEnds";
+import type { ConnectionView, Network, RailView, Track } from "../src/features/railways/types";
 
 const OPTS = {
   tracks: 2 as const,
@@ -172,5 +177,50 @@ describe("picking an element", () => {
     expect(pickElement(d, [1, 2])).toBe(2);
     expect(pickElement(d, [1])).toBe(1);
     expect(pickElement(d, [5])).toBeNull();
+  });
+});
+
+describe("number of tracks", () => {
+  // Station 6's end 0: tracks 1, 2 and 3 alone, and the pairs 1+2 and 2+3; another track joins track 3.
+  const conn = (tracks: number[], used = false): ConnectionView =>
+    ({
+      index: 0,
+      anchor: { type: "station", station: 6, end: 0, tracks },
+      lonlat: [0, 0],
+      tracks: tracks.length,
+      used,
+      level: "street",
+      bearing_deg: 0,
+      mode: "regional_rail",
+    }) as ConnectionView;
+  const conns = [conn([0]), conn([1]), conn([2], true), conn([0, 1]), conn([1, 2], true)];
+  const siding = (tracks: number[]): Track =>
+    ({
+      id: 113,
+      tracks: tracks.length,
+      start: { type: "station", station: 6, end: 0, tracks },
+      end: { type: "free", x: 0, y: 0 },
+    }) as unknown as Track;
+
+  it("moves a station end to as many station tracks when a siding is made double or single (B073)", () => {
+    // Made double, the siding joins its station track and the free one beside it, not one another track joins.
+    expect(withTrackCount(siding([1]), 2, conns).start).toEqual({
+      type: "station",
+      station: 6,
+      end: 0,
+      tracks: [0, 1],
+    });
+    expect(withTrackCount(siding([1]), 2, conns).tracks).toBe(2);
+    // Made single, the first of its station tracks.
+    expect(withTrackCount(siding([0, 1]), 1, conns).start).toEqual({
+      type: "station",
+      station: 6,
+      end: 0,
+      tracks: [0],
+    });
+    // No station tracks to fit: the end stays, and the design check says so.
+    expect(withTrackCount(siding([1]), 2, []).start).toEqual(siding([1]).start);
+    // A free end does not change.
+    expect(withTrackCount(siding([1]), 2, conns).end).toEqual({ type: "free", x: 0, y: 0 });
   });
 });

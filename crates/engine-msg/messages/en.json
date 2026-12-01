@@ -428,6 +428,8 @@
   "rail.track.joins_other_gauge": "{joins} The gauges differ ({gauge} and {other_gauge} mm).",
   "rail.track.joins_other_system_station": "This {mode} track joins a {other} station. They are separate railway systems; join tracks of one system, or let them cross.",
   "rail.track.joins_other_system_switch": "This {mode} track joins a {other} switch. They are separate railway systems; join tracks of one system, or let them cross.",
+  "rail.track.double_joins_one": "This double track joins only one track of {station}, so neither of its tracks is connected there. Choose two station tracks under \"Start joins\" or \"End joins\" in the track panel.",
+  "rail.track.single_joins_two": "This single track joins two tracks of {station}, so it is not connected there. Choose one station track under \"Start joins\" or \"End joins\" in the track panel.",
   "rail.track.lost_end": "This track lost its end connection (the station or its tracks changed). Drag the end onto a connection point.",
   "rail.track.lost_start": "This track lost its start connection (the station, its tracks or the switch changed). Delete it or draw it again.",
   "rail.track.open_end": "Open track end. Connect it to a station or a switch, or set the track to storage to end it at a buffer stop.",

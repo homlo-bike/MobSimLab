@@ -876,6 +876,37 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             }
             _ => {}
         }
+        // A double track joined to one station track (or a single one to two) is laid out on
+        // neither, so it is not connected there: a siding doubled in the track panel kept its one
+        // station track, and no train could come out of it (Syria test, B073).
+        for (a, at) in [
+            (Some(&t.start), g.centre.first().map(|q| q.p)),
+            (t.end.as_ref(), end_at),
+        ] {
+            let Some(Anchor::Station {
+                station, tracks, ..
+            }) = a
+            else {
+                continue;
+            };
+            if tracks.len() == usize::from(t.tracks) {
+                continue;
+            }
+            let name = net
+                .stations
+                .iter()
+                .find(|s| s.id == *station)
+                .map_or_else(|| station.to_string(), |s| s.name.clone());
+            iss.push(Issue::warning(
+                if t.tracks == 2 {
+                    msg!("rail.track.double_joins_one", station = name)
+                } else {
+                    msg!("rail.track.single_joins_two", station = name)
+                },
+                at,
+                t.id,
+            ));
+        }
         let train = dz.train_length_for(dz.track_mode(t.id));
         if t.usage == TrackUse::Storage && g.length - 10.0 < train {
             iss.push(Issue::warning(
