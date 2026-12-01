@@ -1196,8 +1196,19 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
     }
     // Platforms and termini.
     for (st, doc) in dz.stations.iter().zip(&net.stations) {
-        let train = dz.train_length_for(dz.station_mode(doc));
-        let tolerance = dz.params_for(dz.station_mode(doc)).stopping_tolerance_m;
+        // The longest train that stops here; a train that only passes does not need the platform
+        // (Syria test, bug 48: every loop was checked against the intercity train).
+        let mode = dz.station_mode(doc);
+        let p = dz.params_for(mode);
+        let train = if net.station_train_m.is_empty() {
+            dz.train_length_for(mode)
+        } else {
+            net.station_train_m
+                .get(&doc.id)
+                .copied()
+                .unwrap_or((p.platform_length_m - p.stopping_tolerance_m).max(1.0))
+        };
+        let tolerance = p.stopping_tolerance_m;
         if doc.platform_length_m < train + tolerance {
             iss.push(Issue::error(
                 msg!(
@@ -1879,6 +1890,39 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.text.contains("separate railway systems")));
+    }
+
+    #[test]
+    fn a_platform_is_checked_against_the_trains_that_stop_there() {
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        for (id, x) in [(1, 0.0), (2, 3000.0)] {
+            net.stations.push(Station {
+                id,
+                name: format!("S{id}"),
+                x,
+                y: 0.0,
+                rotation_deg: 0.0,
+                level: Level::Street,
+                side_platforms: 0,
+                island_platforms: 1,
+                platform_length_m: 170.0,
+                mode: None,
+            });
+        }
+        let short = |net: &Network| -> Vec<u32> {
+            build(net, None)
+                .issues
+                .iter()
+                .filter(|i| i.msg.key == "rail.station.platform_short")
+                .filter_map(|i| i.ref_id)
+                .collect()
+        };
+        // The longest train of the project, 179 m, everywhere: both platforms are too short.
+        net.train_length_m = Some(179.0);
+        assert_eq!(short(&net), vec![1, 2]);
+        // It stops only at station 1; station 2 is passed, and checked against the mode's usual train.
+        net.station_train_m = [(1, 179.0)].into_iter().collect();
+        assert_eq!(short(&net), vec![1]);
     }
 
     #[test]

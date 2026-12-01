@@ -57,7 +57,7 @@ import {
   type RailTool,
 } from "./RailPanel";
 import { RailToolPalette } from "./RailToolPalette";
-import { addLine, linesTrainLength, removeLine } from "./serviceLines";
+import { addLine, removeLine, withLineTrains } from "./serviceLines";
 import { dayEngineLines, type DayPublications, publishOptionsFrom } from "../timetables/railPublish";
 import { DAY_TYPES } from "../../workspace/calendar";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
@@ -473,7 +473,7 @@ export function RailwayEditor({
   const shown = useMemo(() => {
     if (!doc) return null;
     // Platforms are checked against the longest train of the service lines (the mode's default without lines).
-    const withTrains = { ...doc, train_length_m: linesTrainLength(doc) };
+    const withTrains = withLineTrains(doc);
     if (!draft) return { doc: withTrains, draftId: null };
     const end: Anchor | null = cursor?.conn
       ? cursor.conn.anchor

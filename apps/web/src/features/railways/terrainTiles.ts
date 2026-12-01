@@ -3,6 +3,7 @@
  * shared terrain source. Every place that plans trains on the drawn railway loads them all first, because
  * gradients slow trains or stall them; planning on flat ground instead would show trips that cannot run.
  */
+import { withLineTrains } from "./serviceLines";
 import { fetchElevations } from "../../terrain/terrain";
 import { tNow } from "../../i18n/i18n";
 import type { RailEngineAway } from "./engine";
@@ -122,6 +123,8 @@ export async function buildWithTerrain(
   railway: Network,
   fetchHeights: HeightsFetcher = fetchTerrainHeights,
 ): Promise<RailView> {
+  // Platforms checked against the trains of the service lines, as in the editor.
+  railway = withLineTrains(railway);
   let view = engine.build(railway, null);
   const { failed } = await loadAllTerrain(engine, () => (view = engine.build(railway, null)), fetchHeights);
   if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
@@ -139,6 +142,8 @@ export async function buildWithTerrainAway(
   railway: Network,
   fetchHeights: HeightsFetcher = fetchTerrainHeights,
 ): Promise<{ view: RailView; failed: string | null }> {
+  // Platforms checked against the trains of the service lines, as in the editor.
+  railway = withLineTrains(railway);
   let view = await e.build(railway);
   for (let pass = 0; pass < MAX_PASSES; pass++) {
     const want = await e.missingTerrainTiles();

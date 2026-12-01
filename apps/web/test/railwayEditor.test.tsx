@@ -84,6 +84,8 @@ import {
   insertStop,
   lineProblem,
   linesTrainLength,
+  stationTrainLengths,
+  withLineTrains,
   moveStop,
   parseHhmm,
   removeLine,
@@ -1986,6 +1988,13 @@ describe("service lines", () => {
     expect(linesTrainLength(d)).toBeCloseTo(len, 1);
     const coupled = updateLine(d, id, (l) => ({ ...l, units: 3 }));
     expect(linesTrainLength(coupled)).toBeCloseTo(len * 3, 1);
+    // Each station takes the longest train that stops there; a station no line stops at is not listed.
+    const stopping = updateLine(coupled, id, (l) => ({ ...l, stations: [1, 4] }));
+    expect(stationTrainLengths(stopping)).toEqual({
+      1: expect.closeTo(len * 3, 1),
+      4: expect.closeTo(len * 3, 1),
+    });
+    expect(withLineTrains(stopping).station_train_m).toEqual(stationTrainLengths(stopping));
   });
 
   it("starts a line at the two stations farthest apart, west to east, with a train that fits", () => {

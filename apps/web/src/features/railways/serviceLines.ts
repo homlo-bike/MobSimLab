@@ -293,3 +293,24 @@ export function linesTrainLength(doc: Network): number | null {
   });
   return lengths.length ? Math.round(Math.max(...lengths) * 10) / 10 : null;
 }
+
+/**
+ * Purpose: the longest train (catalogue length × units coupled) that stops at each station, by station id, from the
+ * service lines; empty when no line has a train. A platform only has to take the trains that stop at it (Syria test,
+ * bug 48: every loop was checked against the intercity train that only passes).
+ */
+export function stationTrainLengths(doc: Network): Record<number, number> {
+  const out: Record<number, number> = {};
+  for (const l of doc.lines ?? []) {
+    const t = trainById(l.vehicle);
+    if (!t) continue;
+    const len = Math.round(t.length_m * Math.max(1, Math.round(l.units)) * 10) / 10;
+    for (const id of l.stations) out[id] = Math.max(out[id] ?? 0, len);
+  }
+  return out;
+}
+
+/** Purpose: the drawing with the train lengths its platforms are checked against, from its service lines. */
+export function withLineTrains(doc: Network): Network {
+  return { ...doc, train_length_m: linesTrainLength(doc), station_train_m: stationTrainLengths(doc) };
+}

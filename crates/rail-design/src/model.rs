@@ -6,6 +6,7 @@
 
 use crate::params::{ModeParams, RailMode};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 /// Vertical level of a station or a stretch of track (ADR-0030 point 3).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -100,6 +101,11 @@ pub struct Network {
     /// Longest train planned on the line, m; defaults to the platform length minus 5 m.
     #[serde(default)]
     pub train_length_m: Option<f64>,
+    /// Longest train that stops at each station (by station id), m, from the service lines. A
+    /// station's platforms are checked against it; a station no line stops at against the mode's
+    /// usual train. Empty: every platform against `train_length_m`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub station_train_m: BTreeMap<u32, f64>,
     /// Stations.
     #[serde(default)]
     pub stations: Vec<Station>,
@@ -165,6 +171,7 @@ impl Network {
             mode,
             params: None,
             train_length_m: None,
+            station_train_m: BTreeMap::new(),
             stations: vec![],
             tracks: vec![],
             switches: vec![],

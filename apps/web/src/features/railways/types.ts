@@ -164,6 +164,8 @@ export interface Network {
   mode: RailMode;
   params?: ModeParams | null;
   train_length_m?: number | null;
+  /** Longest train that stops at each station (by id), m, from the service lines (`stationTrainLengths`). */
+  station_train_m?: Record<number, number>;
   stations: Station[];
   tracks: Track[];
   switches: Switch[];
