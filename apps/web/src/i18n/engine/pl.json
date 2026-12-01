@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "pociągi z {from} docierają do {at}, ale na tory stacyjne, które nie prowadzą dalej do {next}. Sprawdź, czy tory wchodzące do {at} i wychodzące z niej łączą się na obu końcach z tymi samymi torami stacyjnymi, albo dodaj tam rozjazdy",
   "rail.plan.gap_no_track": "żaden tor nie prowadzi z {from} do {to}",
   "rail.plan.no_track_outbound_at": "Żaden tor nie łączy przystanków w kierunku linii: {gap}.",
-  "rail.plan.no_track_return_at": "Żaden tor nie łączy przystanków w kierunku powrotnym: {gap}."
+  "rail.plan.no_track_return_at": "Żaden tor nie łączy przystanków w kierunku powrotnym: {gap}.",
+  "rail.track.storage_unreached": "Żaden pociąg nie dojedzie do tego toru postojowego: łączy się w {station} z torem stacyjnym {tracks}, do którego nie prowadzi żaden tor szlakowy. Połącz go z torem stacyjnym używanym przez linię albo rozjazdem z linią."
 }

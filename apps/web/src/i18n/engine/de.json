@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "Züge aus {from} erreichen {at}, aber auf Bahnhofsgleisen, die nicht nach {next} weiterführen. Prüfen Sie, ob die Gleise in und aus {at} an beiden Enden dieselben Bahnhofsgleise treffen, oder setzen Sie dort Weichen",
   "rail.plan.gap_no_track": "kein Gleis führt von {from} nach {to}",
   "rail.plan.no_track_outbound_at": "Kein Gleis verbindet die Halte in Fahrtrichtung der Linie: {gap}.",
-  "rail.plan.no_track_return_at": "Kein Gleis verbindet die Halte in Gegenrichtung: {gap}."
+  "rail.plan.no_track_return_at": "Kein Gleis verbindet die Halte in Gegenrichtung: {gap}.",
+  "rail.track.storage_unreached": "Kein Zug erreicht dieses Abstellgleis: Es schließt in {station} an Bahnhofsgleis {tracks} an, zu dem kein Streckengleis führt. Schließen Sie es an ein Bahnhofsgleis der Linie oder mit einer Weiche an die Strecke an."
 }
