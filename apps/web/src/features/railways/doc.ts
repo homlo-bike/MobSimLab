@@ -35,16 +35,36 @@ const STATION_NAMES = [
   "Westfield",
 ];
 
-/** Purpose: the next free id (ids are unique across stations, tracks, switches and signals). */
+/** Purpose: the highest id in use in the drawing (0 when nothing is drawn). */
+function highestId(doc: Network): number {
+  let top = 0;
+  for (const list of [doc.stations, doc.tracks, doc.switches, doc.signals ?? [], doc.yards ?? []])
+    for (const o of list) if (o.id > top) top = o.id;
+  return top;
+}
+
+/**
+ * Purpose: the next free id (ids are unique across stations, tracks, switches and signals). An id is never given
+ * twice: after the newest object is deleted, the next one does not take its id (`last_id` remembers it).
+ */
 export function nextId(doc: Network): number {
-  const ids = [
-    ...doc.stations,
-    ...doc.tracks,
-    ...doc.switches,
-    ...(doc.signals ?? []),
-    ...(doc.yards ?? []),
-  ].map((o) => o.id);
-  return ids.length ? Math.max(...ids) + 1 : 1;
+  return Math.max(highestId(doc), doc.last_id ?? 0) + 1;
+}
+
+/**
+ * Purpose: the changed drawing, remembering the highest id the drawing ever gave, so the id of a deleted object
+ * is not given to the next new one: comments, accepted findings and results named by id would land on a
+ * different object (Syria test run, B038). `last_id` is only written while it is above every id in use.
+ * Output: `after` itself when nothing has to be remembered.
+ */
+export function rememberIds(before: Network | null, after: Network): Network {
+  const top = highestId(after);
+  const seen = Math.max(after.last_id ?? 0, before ? Math.max(highestId(before), before.last_id ?? 0) : 0);
+  if (seen > top) return after.last_id === seen ? after : { ...after, last_id: seen };
+  if (after.last_id === undefined) return after;
+  const rest = { ...after };
+  delete rest.last_id;
+  return rest;
 }
 
 /**

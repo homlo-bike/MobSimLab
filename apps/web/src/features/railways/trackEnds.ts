@@ -1,4 +1,4 @@
-import type { Level, LonLat, Network, Pi, RailView, Track } from "./types";
+import type { Anchor, Level, LonLat, Network, Pi, RailView, Track } from "./types";
 
 /** A free end of a drawn track: a snap point a new track can start or end at, like a station's connections. */
 export interface TrackEnd {
@@ -95,12 +95,83 @@ function chain(first: Track, second: Track): Track {
 }
 
 /**
+ * Purpose: one track out of `first` then `kept`, where `first` ends at the free point `kept` starts at. `kept`
+ * keeps its id, settings and direction; the meeting point becomes a point of the track.
+ */
+function prepend(first: Track, kept: Track): Track {
+  const meet = freeAt(kept, "start")!;
+  const joint: Pi = { x: meet.x, y: meet.y, level: meet.level ?? kept.level };
+  return {
+    ...kept,
+    start: first.start,
+    points: [...first.points.map((p) => ({ ...p, level: p.level ?? first.level })), joint, ...kept.points],
+    lead_start_m: first.lead_start_m,
+    radius_start_m: first.radius_start_m ?? null,
+  };
+}
+
+/** What the join needs to know of the drawing as it is built: where an end at a station or switch is. */
+export interface JoinGeometry {
+  /** Local position of an anchor; null when unknown. */
+  anchorAt: (a: Anchor) => [number, number] | null;
+  /** Radius of a corner point without one of its own, m. */
+  radiusM: number;
+}
+
+/**
+ * Purpose: how long the track `first` is up to where `kept` starts, once the two are one track: the distance
+ * the chainages on `kept` move by. Straights between the points, less what each curve cuts off its corner
+ * (the engine fits the same curves; transitions change this by centimetres).
+ * Output: metres, or null when the start of `first` cannot be placed.
+ */
+function lengthBefore(first: Track, kept: Track, g: JoinGeometry): number | null {
+  const from =
+    first.start.type === "free" ? ([first.start.x, first.start.y] as const) : g.anchorAt(first.start);
+  const meet = freeAt(kept, "start")!;
+  if (!from) return null;
+  const next = kept.points[0] ?? (kept.end ? (kept.end.type === "free" ? kept.end : null) : null);
+  const after = next ? ([next.x, next.y] as const) : kept.end ? g.anchorAt(kept.end) : null;
+  const pts: { p: readonly [number, number]; r: number }[] = [
+    { p: from, r: 0 },
+    ...first.points.map((q) => ({ p: [q.x, q.y] as const, r: q.radius_m ?? g.radiusM })),
+    { p: [meet.x, meet.y] as const, r: g.radiusM },
+  ];
+  const dist = (a: readonly [number, number], b: readonly [number, number]) =>
+    Math.hypot(b[0] - a[0], b[1] - a[1]);
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) total += dist(pts[i - 1]!.p, pts[i]!.p);
+  // What the curve at a corner saves against going through the corner: 2·T − arc, T = R·tan(θ/2).
+  const cut = (
+    a: readonly [number, number],
+    b: readonly [number, number],
+    c: readonly [number, number],
+    r: number,
+  ) => {
+    const [l1, l2] = [dist(a, b), dist(b, c)];
+    if (l1 < 1e-6 || l2 < 1e-6) return 0;
+    const cos = ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / (l1 * l2);
+    const theta = Math.acos(Math.min(1, Math.max(-1, cos)));
+    // A curve never takes more than half of the shorter side.
+    const tangent = Math.min(r * Math.tan(theta / 2), Math.min(l1, l2) / 2);
+    const radius = theta > 1e-9 ? tangent / Math.tan(theta / 2) : 0;
+    return 2 * tangent - radius * theta;
+  };
+  for (let i = 1; i < pts.length - 1; i++) total -= cut(pts[i - 1]!.p, pts[i]!.p, pts[i + 1]!.p, pts[i]!.r);
+  // The curve at the meeting point lies half before it.
+  if (after) total -= cut(pts[pts.length - 2]!.p, pts[pts.length - 1]!.p, after, g.radiusM) / 2;
+  return Math.max(0, total);
+}
+
+/**
  * Purpose: join a track to the drawn tracks whose free ends it was snapped to, so they become one
- * connected track. A track that switches or signals refer to keeps its start and direction; two such
- * tracks only meet (they are left as they are).
+ * connected track. A track that switches or signals refer to keeps its id, start and direction. When the other
+ * track meets it at its start, the other goes before it and the switches and signals on it move along by the
+ * added length (given `geometry`; a track with a switch could not be extended at its start, and the app drew a
+ * second track without a word: Syria test run, B035). Two tracks that both carry switches or signals only meet,
+ * unless the one runs on into the other.
  * Output: the drawing, and the id the track has afterwards.
  */
-export function joinAtFreeEnds(doc: Network, id: number): [Network, number] {
+export function joinAtFreeEnds(doc: Network, id: number, geometry?: JoinGeometry): [Network, number] {
   let d = doc;
   let cur = id;
   const own = d.tracks.find((x) => x.id === id);
@@ -150,7 +221,36 @@ export function joinAtFreeEnds(doc: Network, id: number): [Network, number] {
             : mineFirst
               ? "mine"
               : null;
-    if (!pick) continue;
+    if (!pick) {
+      // A pinned track met at its start by a track nothing refers to: that one goes before it.
+      const [kept, add, addEnd] =
+        tPinned && !oPinned && mine === "start"
+          ? [t, other, otherEnd]
+          : oPinned && !tPinned && otherEnd === "start"
+            ? [other, t, mine]
+            : [null, null, null];
+      if (!kept || !geometry) continue;
+      const first = addEnd === "end" ? add : reverseTrack(add);
+      const moved = lengthBefore(first, kept, geometry);
+      if (moved === null) continue;
+      const joined = prepend(first, kept);
+      const next: Network = {
+        ...d,
+        tracks: d.tracks.filter((x) => x.id !== add.id).map((x) => (x.id === kept.id ? joined : x)),
+        switches: d.switches.map((w) => (w.track === kept.id ? { ...w, s: w.s + moved } : w)),
+      };
+      if (d.signals)
+        next.signals = d.signals.map((g) =>
+          g.at.type === "track" && g.at.track === kept.id ? { ...g, at: { ...g.at, s: g.at.s + moved } } : g,
+        );
+      if (d.signals_removed)
+        next.signals_removed = d.signals_removed.map((g) =>
+          g.at.type === "track" && g.at.track === kept.id ? { ...g, at: { ...g.at, s: g.at.s + moved } } : g,
+        );
+      d = next;
+      cur = kept.id;
+      continue;
+    }
     const ending = (x: Track, e: "start" | "end") => (e === "end" ? x : reverseTrack(x));
     const starting = (x: Track, e: "start" | "end") => (e === "start" ? x : reverseTrack(x));
     const [first, second] =

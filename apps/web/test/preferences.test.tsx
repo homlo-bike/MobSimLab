@@ -60,13 +60,14 @@ describe("project preferences", () => {
     expect(delaysFrom({ values: { "street.bus_lane_delay_share": -1 } }).bus_lane).toBe(0);
   });
 
-  it("keeps a reason with a changed value until the value changes again", () => {
+  it("keeps a reason while the project has its own value, and drops it with the value", () => {
     const id = "street.mixed_traffic_delay_share";
     const doc = withReason(withPref(null, id, 0.4), id, "  Survey of 2026 ");
     expect(reasonOf(doc, id)).toBe("Survey of 2026");
-    // The same number again keeps the reason; another number or a reset drops it.
+    // Another number keeps the reason (the field saves at each keystroke); a reset drops it.
     expect(reasonOf(withPref(doc, id, 0.4), id)).toBe("Survey of 2026");
-    expect(withPref(doc, id, 0.5).reasons).toBeUndefined();
+    expect(reasonOf(withPref(doc, id, 0.5), id)).toBe("Survey of 2026");
+    expect(withPref(doc, id, null).reasons).toBeUndefined();
     expect(withPref(doc, id, null)).toEqual({ values: {} });
     // A value changed elsewhere (for example in the cost tables) leaves other reasons alone.
     expect(reasonOf(withPref(doc, "street.bus_lane_delay_share", 0.1), id)).toBe("Survey of 2026");

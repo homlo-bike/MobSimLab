@@ -175,8 +175,9 @@ export function sameNameStationM(values: PreferencesDoc["values"] | undefined): 
 }
 
 /**
- * Purpose: the document with one value set, or removed (`null`) so the library's applies again. A changed value
- * drops the reason given for the old one, so the change is recorded without it until a new one is given.
+ * Purpose: the document with one value set, or removed (`null`) so the library's applies again. The reason given
+ * for the project's value stays while the project has a value of its own: the field saves at each keystroke, so a
+ * corrected digit would otherwise wipe it (Syria test run, B040). It goes with the value when that is removed.
  */
 export function withPref(
   doc: PreferencesDoc | null | undefined,
@@ -187,7 +188,7 @@ export function withPref(
   if (value === null) delete values[id];
   else values[id] = value;
   const next: PreferencesDoc = { ...(doc ?? {}), values };
-  if ((prefValue(doc, id) ?? null) !== value && doc?.reasons?.[id] !== undefined) {
+  if (value === null && doc?.reasons?.[id] !== undefined) {
     const reasons = { ...doc.reasons };
     delete reasons[id];
     if (Object.keys(reasons).length) next.reasons = reasons;

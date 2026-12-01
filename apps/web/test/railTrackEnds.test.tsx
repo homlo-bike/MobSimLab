@@ -95,10 +95,57 @@ describe("snap points on drawn tracks", () => {
     expect(id1).toBe(1);
     expect(d1.tracks).toHaveLength(1);
     expect(d1.tracks[0]!.start).toEqual(a.start);
-    // At a's start: joining would move the switch's chainage, so the two tracks only meet.
+    // At a's start, without the drawing's geometry: joining would move the switch's chainage by an unknown
+    // length, so the two tracks only meet.
     const before = track(base, 3, [100, 0], [200, 0]);
     const [d2] = joinAtFreeEnds({ ...withSwitch, tracks: [a, before] }, 3);
     expect(d2.tracks.map((t) => t.id)).toEqual([1, 3]);
+  });
+
+  it("extends a track with switches at its start: the new part goes before it and the switches move along", () => {
+    const geometry = { anchorAt: () => null, radiusM: 300 };
+    const a = track(base, 1, [100, 0], [0, 0]);
+    const pinned = {
+      ...base,
+      switches: [
+        { id: 9, kind: "turnout", track: 1, s: 20, element: "x", side: 1, direction: 1, flip: false },
+        { id: 8, kind: "turnout", track: 7, s: 5, element: "x", side: 1, direction: 1, flip: false },
+      ],
+      signals: [
+        { id: 20, at: { type: "track", track: 1, line: 0, s: 60 }, facing: 1, kind: "main", name: "" },
+        { id: 21, at: { type: "station", station: 4, track: 0, x: 3 }, facing: 1, kind: "main", name: "" },
+      ],
+    } as Network;
+    // Drawn from a's start onwards (so it has to be turned round), straight on: 100 m more.
+    const more = { ...track(base, 3, [100, 0], [200, 0]), name: "new part", power: "none" as const };
+    const [d, id] = joinAtFreeEnds({ ...pinned, tracks: [a, more] }, 3, geometry);
+    expect(id).toBe(1);
+    expect(d.tracks).toHaveLength(1);
+    const t = d.tracks[0]!;
+    // One track from the far end of the new part to a's end, with a's id and settings.
+    expect(t.start).toMatchObject({ x: 200, y: 0 });
+    expect(t.end).toEqual(a.end);
+    expect(t.points.map((p) => [p.x, p.y])).toEqual([[100, 0]]);
+    expect([t.id, t.name, t.power]).toEqual([1, "", "auto"]);
+    // What stood on a is where it was: 100 m further along the longer track; the rest is untouched.
+    expect(d.switches.map((w) => [w.id, w.s])).toEqual([
+      [9, 120],
+      [8, 5],
+    ]);
+    expect(d.signals!.map((g) => g.at)).toEqual([
+      { type: "track", track: 1, line: 0, s: 160 },
+      { type: "station", station: 4, track: 0, x: 3 },
+    ]);
+    // Round a corner, the curve at each corner point is shorter than the two straights it replaces.
+    const bent = track(base, 4, [100, 300], [100, 0], [[400, 300]]);
+    const [d3] = joinAtFreeEnds({ ...pinned, tracks: [a, bent] }, 4, geometry);
+    const moved = d3.switches[0]!.s - 20;
+    expect(moved).toBeLessThan(300 + Math.hypot(300, 300));
+    expect(moved).toBeGreaterThan(300 + Math.hypot(300, 300) - 250);
+    // Two tracks that both carry switches still only meet when one would have to be turned round.
+    const other = track(base, 7, [100, 0], [300, 0]);
+    const [d4] = joinAtFreeEnds({ ...pinned, tracks: [a, other] }, 7, geometry);
+    expect(d4.tracks.map((x) => x.id)).toEqual([1, 7]);
   });
 
   it("turns a track round with its leads and curve radii", () => {

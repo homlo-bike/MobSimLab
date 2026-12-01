@@ -182,6 +182,8 @@ export interface Network {
   lines?: ServiceLine[] | null;
   /** Findings the planner accepted, each with a reason; they then count as information. */
   accepted?: AcceptedFinding[];
+  /** The highest id the drawing ever gave, kept while it is above every id in use, so no id is given twice. */
+  last_id?: number;
 }
 
 /** A finding that can be accepted: a tight curve, or a stretch steeper than the maximum gradient. */

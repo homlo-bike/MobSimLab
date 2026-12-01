@@ -11,6 +11,7 @@ import type { StreetSetup } from "../street-setup/types";
 import {
   autoLeads,
   deleteElement,
+  rememberIds,
   repairAnchors,
   emptyNetwork,
   isEmptyDrawing,
@@ -170,6 +171,14 @@ export type { Selection } from "./editorState";
 /** The default calendar (its day types' usual peaks). */
 const NO_CALENDAR: ServiceCalendar = {};
 
+/**
+ * The tool in hand of each open drawing (by `optsKey`). Undo and redo open the editor again from the drawing as
+ * it was; the new editor takes the tool up from here and leaves the map where it is, instead of starting with
+ * the Station tool and the map on the whole drawing (Syria test run, B039). An entry lasts while an editor of
+ * that drawing is open, so opening the tool afresh starts as before.
+ */
+const inHand = new Map<string, { tool: RailTool; open: number }>();
+
 const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
 const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
 const NEW_SWITCH: NewSwitchOpts = { junction: true, scissors: false, element: null };
@@ -224,7 +233,10 @@ export function RailwayEditor({
   // `latest` at once, so the next click builds on it instead of on the drawing as it was last rendered (which
   // lost the first point of a track, or the track before).
   const setDoc = useCallback<Dispatch<SetStateAction<Network | null>>>((next) => {
-    const value = typeof next === "function" ? next(latestRef.current?.doc ?? null) : next;
+    const before = latestRef.current?.doc ?? null;
+    const made = typeof next === "function" ? next(before) : next;
+    // The id of a deleted object is not given again.
+    const value = made && made !== before ? rememberIds(before, made) : made;
     if (latestRef.current) latestRef.current.doc = value;
     setDocState(value);
   }, []);
@@ -234,7 +246,27 @@ export function RailwayEditor({
     setDraftState(value);
   }, []);
   const [cursor, setCursor] = useState<Cursor | null>(null);
-  const [tool, setTool] = useState<RailTool>("station");
+  const [tool, setTool] = useState<RailTool>(() => (optsKey && inHand.get(optsKey)?.tool) || "station");
+  // Whether this editor takes over from one just closed by undo or redo (see `inHand`).
+  const resumed = useRef(!!optsKey && inHand.has(optsKey));
+  useEffect(() => {
+    if (!optsKey) return;
+    const kept = inHand.get(optsKey) ?? { tool: "station" as RailTool, open: 0 };
+    kept.open++;
+    inHand.set(optsKey, kept);
+    return () => {
+      kept.open--;
+      // Undo closes this editor and opens the next in one go; only a drawing nobody shows any more is forgotten.
+      setTimeout(() => {
+        if (kept.open === 0 && inHand.get(optsKey) === kept) inHand.delete(optsKey);
+      }, 0);
+    };
+  }, [optsKey]);
+  useEffect(() => {
+    const kept = optsKey ? inHand.get(optsKey) : undefined;
+    // The line tool works on the line being picked, which the next editor does not know.
+    if (kept) kept.tool = tool === "line" ? "select" : tool;
+  }, [optsKey, tool]);
   const [sel, setSel] = useState<Selection | null>(null);
   // Remembered per project in this browser, so tracks drawn after a reload are like those before it.
   const [trackOpts, setTrackOpts] = useKeptOpts<NewTrackOpts>(optsKey && `${optsKey}.track`, NEW_TRACK);
@@ -400,7 +432,7 @@ export function RailwayEditor({
   });
 
   // A saved drawing opens with the map on it.
-  const framed = useRef(initial === null);
+  const framed = useRef(initial === null || resumed.current);
   useEffect(() => {
     if (framed.current || !map || !view) return;
     framed.current = true;
@@ -530,6 +562,7 @@ export function RailwayEditor({
       pt: { x: number; y: number },
       wantTracks: number | null,
       from: [number, number] | null = null,
+      not: Anchor | null = null,
     ): ConnectionView | null => {
       if (!map) return null;
       // Found by where the points are, not by what the map has drawn: a click right after a station was
@@ -538,6 +571,8 @@ export function RailwayEditor({
       const conns = lastView.current?.connections ?? [];
       const found = conns.filter((c) => {
         if (wantTracks !== null && c.tracks !== wantTracks) return false;
+        // The point a track being drawn starts from is no place for it to end.
+        if (not && sameAnchor(c.anchor, not)) return false;
         const p = map.project(c.lonlat);
         const reach = 9 + (c.tracks === 2 ? 7 : 5) + 2;
         return Math.abs(p.x - pt.x) <= reach && Math.abs(p.y - pt.y) <= reach;
@@ -637,6 +672,9 @@ export function RailwayEditor({
     (end: Anchor | null) => {
       const { draft: dr, doc: d } = latest.current;
       if (!dr || !d) return;
+      // A track from a connection straight back to itself has no length: keep drawing instead (a click near a
+      // new turnout ended its branch on the leg it had just started from; Syria test run, B037).
+      if (end && end.type !== "free" && dr.points.length === 0 && sameAnchor(end, dr.start)) return;
       let t: Track = { ...dr, end };
       if (!end) {
         const last = t.points[t.points.length - 1];
@@ -654,7 +692,12 @@ export function RailwayEditor({
       const endC = t.end && t.end.type !== "free" ? connLocal(t.end) : null;
       t = autoLeads(t, startC, endC, null, minLead);
       // Snapped to the free end of a drawn track: the two become one connected track.
-      setDoc(joinAtFreeEnds({ ...d, tracks: [...d.tracks, t] }, t.id)[0]);
+      setDoc(
+        joinAtFreeEnds({ ...d, tracks: [...d.tracks, t] }, t.id, {
+          anchorAt: (a) => connLocal(a)?.p ?? null,
+          radiusM: lastView.current?.params.recommended_radius_m ?? 0,
+        })[0],
+      );
       setDraft(null);
       setCursor(null);
       // Stay in the track tool, ready for the next track.
