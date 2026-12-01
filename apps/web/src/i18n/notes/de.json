@@ -323,7 +323,8 @@
     "db45158c": "Bewertung: Kategorie des Kosten-Nutzen-Verhältnisses",
     "1c48d9ca": "Bewertung: Standardtests",
     "3ed585fb": "Bewertung: Zuschlag für Optimismus-Verzerrung",
-    "2965ec65": "Bewertung: BCR"
+    "2965ec65": "Bewertung: BCR",
+    "9f136eb4": "Ergebnisse der Straßensimulation"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1106,6 +1107,8 @@
     "60cf729b": "UK TAG Unit A1.2 (Mai 2025, Tabelle 7) empfiehlt 56 % in Stufe 1 und 33 % in Stufe 2 für Schienenprojekte wie U-Bahn, Stadtbahn und Hochgeschwindigkeitsverkehr. Seilbahnen und Fähren haben keine eigene Klasse und verwenden den Schienenwert. Der Zuschlag zählt nur in den volkswirtschaftlichen Ergebnissen; die Reserve der Kostentabellen deckt die bekannten Risiken der Schätzung.",
     "d6ea9e9b": "UK TAG Unit A1.2 (Mai 2025, Tabelle 7) empfiehlt 46 % in Stufe 1 und 23 % in Stufe 2 für Straßenprojekte, die hier für Busspuren, Bustrassen, Haltestellen und Betriebshöfe stehen.",
     "ed5f1361": "Standardmäßig 0, weil in dieser Stufe die eigene quantifizierte Risikobewertung des Planers den Zuschlag ersetzt. UK TAG Unit A1.2 (Tabelle 7) empfiehlt in Stufe 3 weiterhin 30 % für Schienen- und 20 % für Straßenprojekte, das ist der hohe Wert.",
-    "d5c22be8": "Eine Reserve für die bekannten Risiken der Schätzung selbst (Mengen, Baugrund, Preise); 25 % sind eine übliche Planungsreserve. Die Bewertung fügt für die Verzerrung früher Schätzungen einen eigenen Zuschlag je Planungsstand hinzu (Flyvbjerg et al. fanden Schienenprojekte im Durchschnitt etwa 45 % über ihren Schätzungen)."
+    "d5c22be8": "Eine Reserve für die bekannten Risiken der Schätzung selbst (Mengen, Baugrund, Preise); 25 % sind eine übliche Planungsreserve. Die Bewertung fügt für die Verzerrung früher Schätzungen einen eigenen Zuschlag je Planungsstand hinzu (Flyvbjerg et al. fanden Schienenprojekte im Durchschnitt etwa 45 % über ihren Schätzungen).",
+    "76cfd7d2": "Grenzwerte des Konfliktgeräts von SUMO und von SSAM der FHWA: Zeit bis zur Kollision 1,5 s (SUMO protokolliert ab 3,0 s), Bremsung zur Vermeidung eines Unfalls 3,0 bis 3,4 m/s², Zeit zwischen zwei Fahrzeugen am selben Punkt 2,0 s (SSAM behält bis 5 s). Simulierte Fahrer fahren dicht auf: Die Zahlen vergleichen Entwürfe, sie sagen keine Unfälle voraus.",
+    "3b04335c": "Jedes Hintergrundauto erhält eine HBEFA-4.2-Klasse; das Ergebnis gilt also für eine Flotte dieser Klasse, nicht für den echten Mix. Benzin Euro 4 ist die größte Klasse der durchschnittlichen HBEFA-Flotte 2022. Für eine ältere Flotte eine ältere Klasse wählen, bei vielen Dieselautos eine Dieselklasse."
   }
 }

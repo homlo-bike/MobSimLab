@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "የግሪድ ኤሌክትሪክ የልቀት መጠን",
     "energy.diesel_ttw_kg_co2e_per_l": "የተቃጠለ ናፍጣ ልቀት፣ ከታንክ-እስከ-ጎማ",
     "energy.diesel_wtt_kg_co2e_per_l": "ከአጠቃቀም በፊት ያለ የናፍጣ ልቀት፣ ከጉድጓድ-እስከ-ታንክ",
-    "energy.diesel_kwh_per_l": "የናፍጣ የኃይል ይዘት"
+    "energy.diesel_kwh_per_l": "የናፍጣ የኃይል ይዘት",
+    "road.conflict_ttc_s": "የመንገድ ማስመሰል፣ ግጭት አደጋዎች፡ ከግጭት ከዚህ ጊዜ ያነሰ የቀራቸው ሁለት ተሽከርካሪዎች በግጭት አደጋ ውስጥ ናቸው",
+    "road.conflict_drac_mps2": "የመንገድ ማስመሰል፣ ግጭት አደጋዎች፡ ግጭትን ለማስወገድ ከዚህ በላይ ፍሬን መያዝ ያለበት ተሽከርካሪ በግጭት አደጋ ውስጥ ነው",
+    "road.conflict_pet_s": "የመንገድ ማስመሰል፣ ግጭት አደጋዎች፡ በዚህ ጊዜ ውስጥ አንድ ቦታ የሚያልፉ ሁለት ተሽከርካሪዎች በግጭት አደጋ ውስጥ ናቸው",
+    "street.car_emission_class": "የመንገድ ማስመሰል፡ የጀርባ ትራፊክ መኪኖች የልቀት ምድብ (HBEFA 4.2 የመንገደኛ መኪና)"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

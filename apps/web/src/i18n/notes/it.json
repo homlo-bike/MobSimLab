@@ -323,7 +323,8 @@
     "db45158c": "valutazione: categoria di convenienza",
     "1c48d9ca": "valutazione: prove standard",
     "3ed585fb": "valutazione: maggiorazione per distorsione da ottimismo",
-    "2965ec65": "valutazione: B/C"
+    "2965ec65": "valutazione: B/C",
+    "9f136eb4": "risultati della simulazione stradale"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1106,6 +1107,8 @@
     "60cf729b": "UK TAG unità A1.2 (maggio 2025, tabella 7) raccomanda il 56 % nella fase 1 e il 33 % nella fase 2 per progetti ferroviari come metropolitana, metropolitana leggera e alta velocità. Funivie e traghetti non hanno una classe propria e usano il valore ferroviario. La maggiorazione conta solo nei risultati economici; gli imprevisti delle tabelle dei costi coprono i rischi noti della stima.",
     "d6ea9e9b": "UK TAG unità A1.2 (maggio 2025, tabella 7) raccomanda il 46 % nella fase 1 e il 23 % nella fase 2 per progetti stradali, che qui rappresentano corsie bus, sedi riservate, fermate e depositi.",
     "ed5f1361": "0 per impostazione predefinita, perché in questa fase la valutazione quantificata dei rischi del pianificatore sostituisce la maggiorazione. UK TAG unità A1.2 (tabella 7) raccomanda ancora il 30 % per progetti ferroviari e il 20 % per progetti stradali nella fase 3, il valore alto.",
-    "d5c22be8": "Una riserva per i rischi noti della stima stessa (quantità, terreno, prezzi); il 25 % è una riserva di pianificazione usuale. La valutazione aggiunge la propria maggiorazione per distorsione da ottimismo secondo la fase di progettazione, per la distorsione delle prime stime (Flyvbjerg et al. hanno trovato progetti ferroviari in media circa il 45 % sopra le stime)."
+    "d5c22be8": "Una riserva per i rischi noti della stima stessa (quantità, terreno, prezzi); il 25 % è una riserva di pianificazione usuale. La valutazione aggiunge la propria maggiorazione per distorsione da ottimismo secondo la fase di progettazione, per la distorsione delle prime stime (Flyvbjerg et al. hanno trovato progetti ferroviari in media circa il 45 % sopra le stime).",
+    "76cfd7d2": "Soglie del dispositivo dei conflitti di SUMO e del SSAM della FHWA: tempo alla collisione 1,5 s (SUMO registra da 3,0 s), frenata per evitare un incidente da 3,0 a 3,4 m/s², tempo tra due veicoli nello stesso punto 2,0 s (SSAM tiene fino a 5 s). I conducenti simulati si seguono da vicino: i numeri confrontano i progetti, non prevedono gli incidenti.",
+    "3b04335c": "Ogni auto di fondo riceve una classe HBEFA 4.2, quindi il risultato è quello di un parco di quella classe, non del parco reale. Benzina Euro 4 è la classe più grande del parco medio HBEFA del 2022. Scegliete una classe più vecchia per un parco più vecchio, o una diesel dove prevale il diesel."
   }
 }

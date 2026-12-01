@@ -45,6 +45,24 @@ Each line shows, for the period:
 
 **Events** lists gridlocks, vehicles that ran out of charge and vehicles not back in the depot by the end, with the time.
 
+### Cars: fuel and exhaust
+
+Every run adds up what the background cars burn and emit: car-kilometres, fuel, CO₂, NOx and particles (PM10, from the exhaust and from tyres, brakes and the road surface), for the whole network and for the 20 streets with the most CO₂. Every car counts as one car of a single emission class of HBEFA 4.2, the model built into SUMO. The class is **Road simulation: emission class of the cars in background traffic** in **Project preferences → Parameters**; the default is a petrol car of Euro 4. Pick the class closest to the fleet of your city: an old fleet emits much more NOx and particles than a new one. Buses, trams and trolleybuses of the lines are not in these numbers; their energy is in each line's measures.
+
+To compare two designs, run both with the same period, seed and emission class and compare the **Whole network** rows. A line that takes cars off the street only shows here if you also lower the cars per hour of its streets.
+
+### Conflicts between vehicles
+
+Tick **Also count conflicts between vehicles** before a run to count near misses. The run takes longer (about three quarters more in our tests), so it is off by default. A conflict is counted when:
+
+- two vehicles come closer than 1.5 s to a collision (time to collision), or
+- one would have to brake harder than 3.4 m/s² to avoid it, or
+- two vehicles pass the same point within 2 s of each other (post-encroachment time).
+
+The limits are three parameters in **Project preferences → Parameters** (search for "conflicts"). The result gives the number in all, the number a line vehicle was in, the split by kind (one behind the other, merging or changing lane, crossing) and the 20 junctions and streets with the most, each with **Show on map**.
+
+Simulated drivers follow each other closely and never make mistakes, so the counts are not a forecast of accidents. Use them to compare designs and scenarios run with the same settings: a junction layout or signal plan with fewer crossing conflicts is the safer one of the two. Pedestrians and cyclists are not simulated, so conflicts with them are not counted.
+
 ## Replay
 
 A finished run shows **Replay**. **Play** moves the line vehicles on the map at the chosen **speed** (1× to 300× real time); **Pause** stops, **Reset** goes back to the start, and the **time** slider jumps to any moment. At closer zoom each vehicle shows its line and number.
@@ -72,8 +90,10 @@ A finished run has **Download results as Parquet**: a zip of Apache Parquet tabl
 | `stop_times`   | vehicle and planned stop            | `stop_seq`, `kind` (first stop of a trip, along it, back at the first stop), `planned_departure_s`, `arrival_s`, `departure_s`, `delay_s`                     |
 | `events`       | event (GeoParquet)                  | `kind` (`gridlock`, `energy_out`, `not_back`), `t_s`, `vehicle`, `line`, `geometry`                                                                           |
 | `hotspots`     | place where time was lost (GeoParquet) | `kind` (`signal`, `street`, `junction`), `street`, `lost_s`, `lines`, `geometry`                                                                              |
+| `car_emissions` | the whole network (no street name), then each listed street | `street`, `emission_class`, `car_km`, `fuel_kg`, `co2_kg`, `nox_g`, `pm10_g` |
+| `conflicts` | place with conflicts (GeoParquet), only when they were counted | `kind` (`junction`, `street`), `street`, `conflicts`, `rear_end`, `merging`, `crossing`, `other`, `lines`, `geometry` |
 
-A table with no rows is left out. Trajectories have one row per vehicle and replay frame: a few seconds apart, further apart for long runs with many vehicles. The files are not compressed: a day of a large network can reach tens of megabytes. They are written in your browser from the saved run. Background cars are not in the tables. Stops are numbered in the order the vehicle serves them, without their names.
+A table with no rows is left out. Trajectories have one row per vehicle and replay frame: a few seconds apart, further apart for long runs with many vehicles. The files are not compressed: a day of a large network can reach tens of megabytes. They are written in your browser from the saved run. Single background cars are not in the tables, only their emissions. Stops are numbered in the order the vehicle serves them, without their names.
 
 ## Not yet
 

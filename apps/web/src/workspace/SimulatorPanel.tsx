@@ -117,6 +117,7 @@ export function SimulatorPanel({
             setups={setups}
             junctions={junctionSetups}
             prefs={preferences?.values}
+            prefChoices={preferences?.choices}
             visuals={preferences?.visuals}
           />
         </LoadingScreen>

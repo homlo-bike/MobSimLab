@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "系統電力の排出原単位",
     "energy.diesel_ttw_kg_co2e_per_l": "軽油の燃焼による排出、tank-to-wheel",
     "energy.diesel_wtt_kg_co2e_per_l": "軽油の上流排出、well-to-tank",
-    "energy.diesel_kwh_per_l": "軽油の発熱量"
+    "energy.diesel_kwh_per_l": "軽油の発熱量",
+    "road.conflict_ttc_s": "道路シミュレーションのコンフリクト：衝突までの時間がこれ未満の 2 台をコンフリクトとする",
+    "road.conflict_drac_mps2": "道路シミュレーションのコンフリクト：衝突回避にこれを超える制動を要する車両をコンフリクトとする",
+    "road.conflict_pet_s": "道路シミュレーションのコンフリクト：この時間内に同じ地点を通過する 2 台をコンフリクトとする",
+    "street.car_emission_class": "道路シミュレーション：背景交通の自動車の排出クラス（HBEFA 4.2 乗用車）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

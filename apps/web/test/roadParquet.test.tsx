@@ -89,6 +89,52 @@ const replay: Replay = {
 const column = (t: { columns: { name: string; values: unknown[] }[] }, name: string) =>
   t.columns.find((c) => c.name === name)!.values;
 
+describe("road tables: cars and conflicts", () => {
+  it("adds the conflict places and the cars' emissions when the run has them", () => {
+    const tables = roadTables(
+      {
+        ...result,
+        emissions: {
+          model: "HBEFA4/PC_petrol_Euro-4",
+          total: { car_km: 100, fuel_kg: 6, co2_kg: 19, nox_g: 25, pm_g: 4 },
+          streets: [{ name: "Baghdad Street", car_km: 10, fuel_kg: 0.6, co2_kg: 1.9, nox_g: 2.5, pm_g: 0.4 }],
+        },
+        conflicts: {
+          limits: { ttc_s: 1.5, drac_mps2: 3.4, pet_s: 2 },
+          total: 6,
+          by_kind: { rear_end: 1, merging: 0, crossing: 5, other: 0 },
+          with_lines: 2,
+          places: [
+            {
+              kind: "junction",
+              name: "",
+              lonlat: [36.3, 33.5],
+              n: 6,
+              rear_end: 1,
+              merging: 0,
+              crossing: 5,
+              other: 0,
+              lines: [0],
+            },
+          ],
+        },
+      },
+      null,
+    );
+    const cars = tables.find((t) => t.name === "car_emissions")!;
+    expect(column(cars, "street")).toEqual([null, "Baghdad Street"]);
+    expect(column(cars, "co2_kg")).toEqual([19, 1.9]);
+    expect(column(cars, "emission_class")).toEqual(["HBEFA4/PC_petrol_Euro-4", "HBEFA4/PC_petrol_Euro-4"]);
+    const conflicts = tables.find((t) => t.name === "conflicts")!;
+    expect(column(conflicts, "conflicts")).toEqual([6]);
+    expect(column(conflicts, "lines")).toEqual(["7"]);
+    expect(column(conflicts, "geometry")).toEqual([[36.3, 33.5]]);
+    expect(roadTables(result, null).some((t) => t.name === "conflicts" || t.name === "car_emissions")).toBe(
+      false,
+    );
+  });
+});
+
 describe("Parquet writer", () => {
   it("writes the bytes Apache Arrow reads as the same table", () => {
     const file = parquetFile([

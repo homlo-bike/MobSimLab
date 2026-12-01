@@ -323,7 +323,8 @@
     "db45158c": "baholash: pul qiymatiga muvofiqlik toifasi",
     "1c48d9ca": "baholash: standart sinovlar",
     "3ed585fb": "baholash: optimizm og‘ishi ustamasi",
-    "2965ec65": "baholash: BCR"
+    "2965ec65": "baholash: BCR",
+    "9f136eb4": "yo‘l simulyatsiyasi natijalari"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1106,6 +1107,8 @@
     "60cf729b": "UK TAG A1.2 bo‘limi (2025-yil may, 7-jadval) metro, yengil relsli transport va tezyurar temir yo‘l kabi relsli loyihalar uchun 1-bosqichda 56 %, 2-bosqichda 33 % tavsiya qiladi. Osma yo‘llar va paromlarning o‘z toifasi yo‘q, ular relsli qiymatdan foydalanadi. Ustama faqat iqtisodiy natijalarda hisobga olinadi; xarajat jadvallaridagi zaxira bahoning ma’lum xatarlarini qoplaydi.",
     "d6ea9e9b": "UK TAG A1.2 bo‘limi (2025-yil may, 7-jadval) yo‘l loyihalari uchun 1-bosqichda 46 %, 2-bosqichda 23 % tavsiya qiladi; bu yerda shu qiymat avtobus yo‘laklari, avtobus yo‘llari, bekatlar va depolar uchun qo‘llanadi.",
     "ed5f1361": "Standart qiymat 0, chunki bu bosqichda ustama o‘rnini rejalashtiruvchining o‘z miqdoriy xatar bahosi egallaydi. UK TAG A1.2 bo‘limi (7-jadval) 3-bosqichda ham relsli loyihalar uchun 30 %, yo‘l loyihalari uchun 20 % tavsiya qiladi, bu yuqori qiymat.",
-    "d5c22be8": "Bahoning o‘zidagi ma’lum xatarlar (hajmlar, grunt, narxlar) uchun zaxira; 25 % — odatdagi rejalashtirish zaxirasi. Baholash dastlabki hisoblarning og‘ishi uchun loyihalash bosqichiga qarab o‘zining optimizm og‘ishi ustamasini qo‘shadi (Flyvbjerg va hammualliflar relsli loyihalar o‘rtacha bahodan taxminan 45 % oshganini aniqlagan)."
+    "d5c22be8": "Bahoning o‘zidagi ma’lum xatarlar (hajmlar, grunt, narxlar) uchun zaxira; 25 % — odatdagi rejalashtirish zaxirasi. Baholash dastlabki hisoblarning og‘ishi uchun loyihalash bosqichiga qarab o‘zining optimizm og‘ishi ustamasini qo‘shadi (Flyvbjerg va hammualliflar relsli loyihalar o‘rtacha bahodan taxminan 45 % oshganini aniqlagan).",
+    "76cfd7d2": "SUMO ziddiyat qurilmasi va FHWA SSAM modelining chegaralari: to‘qnashuvgacha vaqt 1,5 s (SUMO 3,0 s dan yozadi), to‘qnashuvdan qochish uchun tormoz 3,0–3,4 m/s², bir nuqtadagi ikki transport orasidagi vaqt 2,0 s (SSAM 5 s gacha saqlaydi). Simulyatsiyadagi haydovchilar yaqin yuradi: sonlar loyihalarni taqqoslash uchun, avariyalarni bashorat qilmaydi.",
+    "3b04335c": "Har bir fon avtomobiliga bitta HBEFA 4.2 sinfi beriladi, shuning uchun natija haqiqiy tarkibniki emas, shu sinfdagi parkniki. Benzin Euro 4 — HBEFA ning 2022-yilgi o‘rtacha parkidagi eng katta sinf. Eski park uchun eskiroq sinfni, dizel ko‘p joyda dizel sinfini tanlang."
   }
 }

@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "계통 전력의 배출 집약도",
     "energy.diesel_ttw_kg_co2e_per_l": "경유 연소 배출, tank-to-wheel",
     "energy.diesel_wtt_kg_co2e_per_l": "경유 상류 배출, well-to-tank",
-    "energy.diesel_kwh_per_l": "경유의 에너지 함량"
+    "energy.diesel_kwh_per_l": "경유의 에너지 함량",
+    "road.conflict_ttc_s": "도로 시뮬레이션 상충: 충돌까지 이 시간보다 가까운 두 차량은 상충 상태",
+    "road.conflict_drac_mps2": "도로 시뮬레이션 상충: 충돌을 피하려면 이보다 세게 제동해야 하는 차량은 상충 상태",
+    "road.conflict_pet_s": "도로 시뮬레이션 상충: 이 시간 안에 같은 지점을 통과하는 두 차량은 상충 상태",
+    "street.car_emission_class": "도로 시뮬레이션: 배경 교통 승용차의 배출 등급(HBEFA 4.2 승용차)"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

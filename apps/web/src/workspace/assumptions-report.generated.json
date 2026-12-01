@@ -253,6 +253,12 @@
    "url": "https://eur-lex.europa.eu/eli/reco/2001/290/oj",
    "access": "free"
   },
+  "fhwa-ssam": {
+   "title": "Surrogate Safety Assessment Model and Validation: Final Report, FHWA-HRT-08-051 (SSAM; conflicts from simulated trajectories with time to collision of at most 1.5 s and post-encroachment time of at most 5 s)",
+   "publisher": "US Federal Highway Administration",
+   "url": "https://www.fhwa.dot.gov/publications/research/safety/08051/",
+   "access": "free"
+  },
   "fishman-2016": {
    "title": "Fishman, E.: Bikeshare: A Review of Recent Literature, Transport Reviews 36(1), 92–113 (2016)",
    "publisher": "Taylor & Francis",
@@ -617,6 +623,18 @@
    "title": "Straßenverkehrs-Ordnung (StVO), Germany",
    "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
    "url": "https://www.gesetze-im-internet.de/stvo_2013/",
+   "access": "free"
+  },
+  "sumo-emissions-hbefa4": {
+   "title": "Eclipse SUMO documentation, Emission models: HBEFA4-based (HBEFA 4.2 classes, average 2022 fleet shares; CO2, CO, HC, NOx, PMx as PM10 from exhaust and non-exhaust, fuel in mg)",
+   "publisher": "Eclipse Foundation / DLR",
+   "url": "https://sumo.dlr.de/docs/Models/Emissions/HBEFA4-based.html",
+   "access": "free"
+  },
+  "sumo-ssm-device": {
+   "title": "Eclipse SUMO documentation, SSM Device (surrogate safety measures: defaults TTC < 3.0 s, DRAC > 3.0 m/s², PET < 2.0 s, MDRAC > 3.4 m/s²; encounter types)",
+   "publisher": "Eclipse Foundation / DLR",
+   "url": "https://sumo.dlr.de/docs/Simulation/Output/SSM_Device.html",
    "access": "free"
   },
   "sumo-vtype": {
@@ -11810,6 +11828,81 @@
       "mobsimlab-derivation"
      ],
      "rationale": "TCQSM treats headway adherence with a coefficient of variation above about 0.4 as irregular, which corresponds to roughly one gap in ten under half the planned headway; from there passengers see vehicles arriving in pairs."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.conflict_ttc_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "fhwa-ssam",
+      "sumo-ssm-device"
+     ],
+     "rationale": "Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.conflict_drac_mps2": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "sumo-ssm-device",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.conflict_pet_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "sumo-ssm-device",
+      "fhwa-ssam"
+     ],
+     "rationale": "Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.car_emission_class": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "sumo-emissions-hbefa4"
+     ],
+     "rationale": "Every background car gets one HBEFA 4.2 class, so the result is that of a fleet of that class, not of the real mix. Petrol Euro 4 is the largest class of HBEFA's average 2022 fleet. Choose an older class for an older fleet, or a diesel class where diesel cars dominate."
     }
    ],
    "modes": {
