@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
 import { tilesFor } from "../street-network/street-network.service";
 import {
+  chainages,
   distanceM,
   kinematicRunS,
   type Line,
@@ -371,42 +372,6 @@ export function railLine(
   };
 }
 
-/** Purpose: chainage of each point along a polyline (never going backwards) and its offset from it. */
-export function chainages(route: LonLat[], pts: LonLat[]): { at: number[]; offset: number[] } {
-  const cum = [0];
-  for (let i = 1; i < route.length; i++) cum.push(cum[i - 1]! + distanceM(route[i - 1]!, route[i]!));
-  const at: number[] = [];
-  const offset: number[] = [];
-  let from = 0;
-  let last = 0;
-  for (const p of pts) {
-    let best = { d: Infinity, c: last, i: from };
-    for (let i = from; i < route.length - 1; i++) {
-      const a = route[i]!;
-      const b = route[i + 1]!;
-      const segLen = cum[i + 1]! - cum[i]!;
-      // Project in a local frame around a.
-      const kx = Math.cos((a[1] * Math.PI) / 180) * 111_195;
-      const ky = 111_195;
-      const bx = (b[0] - a[0]) * kx;
-      const by = (b[1] - a[1]) * ky;
-      const px = (p[0] - a[0]) * kx;
-      const py = (p[1] - a[1]) * ky;
-      const l2 = bx * bx + by * by;
-      const t = l2 > 0 ? Math.min(1, Math.max(0, (px * bx + py * by) / l2)) : 0;
-      const d = Math.hypot(px - t * bx, py - t * by);
-      const c = cum[i]! + t * segLen;
-      if (c + 1e-6 < last) continue;
-      if (d < best.d - 1e-9) best = { d, c, i };
-    }
-    at.push(best.c);
-    offset.push(best.d);
-    last = best.c;
-    from = best.i;
-  }
-  return { at, offset };
-}
-
 function round6(p: LonLat): LonLat {
   return [Math.round(p[0] * 1e6) / 1e6, Math.round(p[1] * 1e6) / 1e6];
 }
@@ -415,3 +380,5 @@ function round6(p: LonLat): LonLat {
 export function errorText(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
+
+export { chainages };

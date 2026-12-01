@@ -6,6 +6,7 @@ import { parseScopes, pkceOk, redirectMatches, validRedirectUri } from "../src/a
 import {
   applyChanges,
   ChangeError,
+  chainageM,
   EMPTY_DOC,
   kinematicRunS,
   type Line,
@@ -72,6 +73,50 @@ describe("agent scenario changes", () => {
     const f = validate(d).map((x) => x.message);
     expect(f).toContain("no service: both headways are null");
     expect(f).toContain("no line calls here");
+  });
+
+  it("measures stop spacing along the routed path, as measure_stop_spacing does", () => {
+    // A (7.0, 50) and C (7.004, 50) are about 290 m apart in a straight line, inside the bus guidance
+    // (250–600 m), but the route between them runs 556 m north and back, 1.4 km in all.
+    const stops = [stop("A", 7, 50), stop("C", 7.004, 50)];
+    const straight: ScenarioDoc = { stops, lines: [line({ stop_ids: ["A", "C"] })], routed: {} };
+    expect(validate(straight).filter((x) => x.message.includes("spacing"))).toEqual([]);
+    const coords: [number, number][] = [
+      [7, 50],
+      [7, 50.005],
+      [7.004, 50.005],
+      [7.004, 50],
+    ];
+    const routed: ScenarioDoc = {
+      ...straight,
+      routed: {
+        L1: {
+          input: "",
+          source: "given-route",
+          directions: [{ stop_ids: ["A", "C"], coords, length_m: 0, run_s: [0, 0] }],
+          issues: [],
+        },
+      },
+    };
+    const [m] = validate(routed)
+      .filter((x) => x.message.includes("spacing"))
+      .map((x) => x.message);
+    expect(m).toMatch(/^A → C is 1398 m along the route, beyond the bus stop spacing guidance/);
+    // Stops are never measured backwards along a route that comes back on itself.
+    expect(
+      chainageM(
+        [
+          [7, 50],
+          [7, 50.005],
+          [7, 50],
+        ],
+        [
+          [7, 50],
+          [7, 50.01],
+          [7, 50],
+        ],
+      ).map(Math.round),
+    ).toEqual([0, 556, 2224]);
   });
 });
 

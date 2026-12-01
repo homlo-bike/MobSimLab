@@ -4,13 +4,39 @@ use rail_model::{examples, Model};
 use rail_plan::examples::metro_m1;
 use rail_plan::{plan, Band, PlanParams};
 use rail_sim::capacity::{
-    bottleneck_section, capacity_run, practical_maximum, replay, sweep_headways, sweep_point,
-    CapacityParams, SectionKind, Verdict,
+    bottleneck_section, capacity_run, capacity_run_until, practical_maximum, replay,
+    sweep_headways, sweep_point, CapacityParams, SectionKind, Verdict,
 };
 use rail_sim::network::{NetParams, NetworkSim};
 
 fn model() -> Model {
     Model::compile(&examples::metro_line()).unwrap()
+}
+
+#[test]
+fn a_stopped_run_ends_between_its_kernel_runs() {
+    let m = model();
+    let p = CapacityParams::default();
+    // Told to stop at the third question: the clean run and one stability run, then nothing more.
+    let asked = std::cell::Cell::new(0);
+    let stop = || {
+        asked.set(asked.get() + 1);
+        asked.get() >= 3
+    };
+    assert!(capacity_run_until(&m, &[metro_m1()], &p, &stop)
+        .unwrap()
+        .is_none());
+    assert_eq!(asked.get(), 3);
+    // Never told to stop, it asks before the clean run and each stability run.
+    let asked = std::cell::Cell::new(0);
+    let go_on = || {
+        asked.set(asked.get() + 1);
+        false
+    };
+    assert!(capacity_run_until(&m, &[metro_m1()], &p, &go_on)
+        .unwrap()
+        .is_some());
+    assert_eq!(asked.get(), 1 + p.stability_runs);
 }
 
 #[test]

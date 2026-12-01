@@ -141,10 +141,14 @@ def run_sweep(
             return "stopped", result
         params = {**base, **{k: (int(v) if k in INTEGER_PARAMS else v) for k, v in varied.items()}}
         try:
-            run = json.loads(kernel.run(json.dumps(params)))
+            raw = kernel.run(json.dumps(params), reporter.should_stop)
         except Exception as e:  # noqa: BLE001 (one refused variant does not stop the sweep)
             rows.append({"i": i, "params": varied, "verdict": None, "metrics": {}, "error": str(e)[:500]})
             continue
+        if raw is None:
+            result["pareto"] = pareto(rows, objectives)
+            return "stopped", result
+        run = json.loads(raw)
         rows.append({"i": i, "params": varied, "verdict": run.get("verdict"), "metrics": measure(run)})
     result["pareto"] = pareto(rows, objectives)
     return "done", result

@@ -669,11 +669,15 @@ fn run_kernel(
 /// Purpose: plan, measure, run and test one set of lines.
 /// Output: the plan, a point per line, the fleet and the issues; Err when the
 /// lines cannot be planned at all (an unknown station or storage track).
+/// `stop` is asked before each run of the kernel; when it says yes, the
+/// evaluation ends with `Ok(None)`.
+#[allow(clippy::type_complexity)]
 fn evaluate(
     m: &Model,
     lines: &[LineSpec],
     p: &CapacityParams,
-) -> Result<(Vec<Point>, Fleet, Vec<Msg>), Msg> {
+    stop: &dyn Fn() -> bool,
+) -> Result<Option<(Vec<Point>, Fleet, Vec<Msg>)>, Msg> {
     let pp = p.signalling.plan(PlanParams {
         min_buffer_s: p.min_buffer_s,
         ..PlanParams::default()
@@ -707,10 +711,16 @@ fn evaluate(
         }
         issues.push(rail_plan::service::issue_message(i, m));
     }
+    if stop() {
+        return Ok(None);
+    }
     let (clean, clean_problems, routes_locked) = run_kernel(m, &pl, lines.len(), p, None);
     let mut disturbed: Vec<Vec<RunStats>> = Vec::new();
     let mut disturbed_problems: Vec<Vec<Msg>> = vec![Vec::new(); lines.len()];
     for k in 0..p.stability_runs {
+        if stop() {
+            return Ok(None);
+        }
         let seed = p.seed.wrapping_mul(1_000_003).wrapping_add(k as u64);
         let (s, pr, _) = run_kernel(m, &pl, lines.len(), p, Some(seed));
         for (li, x) in pr.into_iter().enumerate() {
@@ -843,7 +853,7 @@ fn evaluate(
         reserve: rep.reserve,
         routes_locked,
     };
-    Ok((points, fleet, issues))
+    Ok(Some((points, fleet, issues)))
 }
 
 /// Purpose: the capacity run of the planned lines over one period.
@@ -853,6 +863,19 @@ fn evaluate(
 /// refers to a station or storage track that is not on the network.
 /// Side effects: none (deterministic for a given seed).
 pub fn capacity_run(m: &Model, lines: &[LineSpec], p: &CapacityParams) -> Result<CapacityRun, Msg> {
+    Ok(capacity_run_until(m, lines, p, &|| false)?.expect("never stopped"))
+}
+
+/// Purpose: `capacity_run` that can be stopped: `stop` is asked between the
+/// runs of the kernel (the clean run and each stability run), so a cancelled
+/// run ends within one of them instead of after all.
+/// Output: `Ok(None)` when `stop` said yes.
+pub fn capacity_run_until(
+    m: &Model,
+    lines: &[LineSpec],
+    p: &CapacityParams,
+    stop: &dyn Fn() -> bool,
+) -> Result<Option<CapacityRun>, Msg> {
     if p.to_s <= p.from_s {
         return Err(msg!("rail.sim.period_reversed"));
     }
@@ -866,7 +889,9 @@ pub fn capacity_run(m: &Model, lines: &[LineSpec], p: &CapacityParams) -> Result
         return Err(msg!("rail.sim.no_service"));
     }
     let cut_lines: Vec<LineSpec> = active.iter().map(|l| cut(l, p, None)).collect();
-    let (points, fleet, issues) = evaluate(m, &cut_lines, p)?;
+    let Some((points, fleet, issues)) = evaluate(m, &cut_lines, p, stop)? else {
+        return Ok(None);
+    };
     let results: Vec<LineResult> = active
         .iter()
         .zip(points)
@@ -881,14 +906,14 @@ pub fn capacity_run(m: &Model, lines: &[LineSpec], p: &CapacityParams) -> Result
         .map(|r| r.planned.verdict)
         .max()
         .unwrap_or(Verdict::Works);
-    Ok(CapacityRun {
+    Ok(Some(CapacityRun {
         params: p.clone(),
         verdict,
         lines: results,
         fleet,
         issues: issues.iter().map(Msg::english).collect(),
         issue_msgs: issues,
-    })
+    }))
 }
 
 /// Purpose: one point of the frequency sweep: the period replanned with
@@ -920,7 +945,7 @@ pub fn sweep_point(
         }
         cut_lines.push(cut(l, p, (i == line).then_some(headway_s)));
     }
-    let (mut points, _, _) = evaluate(m, &cut_lines, p)?;
+    let (mut points, _, _) = evaluate(m, &cut_lines, p, &|| false)?.expect("never stopped");
     Ok(points.swap_remove(at))
 }
 

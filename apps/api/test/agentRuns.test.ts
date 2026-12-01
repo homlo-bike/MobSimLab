@@ -57,7 +57,11 @@ const SWEEP_RESULT = {
   pareto: [0, 1],
 };
 
-async function connect(scopes: AgentPrincipal["scopes"], runs: Record<string, unknown>) {
+async function connect(
+  scopes: AgentPrincipal["scopes"],
+  runs: Record<string, unknown>,
+  drawn: Record<string, unknown> = {},
+) {
   const principal: AgentPrincipal = {
     userId: "u1",
     role: "user",
@@ -83,7 +87,7 @@ async function connect(scopes: AgentPrincipal["scopes"], runs: Record<string, un
     scenarios: {},
     analysis: {},
     access: {},
-    simulation: { runs, projects },
+    simulation: { runs, projects, drawn },
     instanceName: "Test",
   } as unknown as ToolDeps;
   const server = buildMcpServer(principal, deps);
@@ -270,6 +274,51 @@ describe("run tools", () => {
       },
       { connectionId: "c1", clientName: "Claude", tool: "start_run", maxOpen: AGENT_MAX_OPEN_RUNS },
     );
+  });
+
+  it("start a run on the project's own drawing, built as the simulator tab builds it", async () => {
+    const start = vi.fn<(...a: unknown[]) => Promise<RunDetail>>(async () => detail());
+    const build = vi.fn(async () => ({
+      topology: '{"schema":"mobsimlab.rail-topology/1"}',
+      lines: '{"service_lines":[]}',
+      cannotRun: ["T9 has no trains: a platform is too short"],
+      settings: { stability_runs: 20, spare_share: 0.2 },
+    }));
+    const { call } = await connect(["simulation:run"], { start }, { build });
+    const r = await call("start_run", {
+      project_id: PROJECT,
+      network: { kind: "project" },
+      params: { from_s: 25200, to_s: 32400, spare_share: 0.1 },
+    });
+    expect(r.isError).toBe(false);
+    expect(build).toHaveBeenCalledWith(expect.objectContaining({ userId: "u1" }), PROJECT);
+    expect(start.mock.calls[0]![2]).toEqual({
+      kind: "capacity",
+      network: {
+        kind: "files",
+        topology: '{"schema":"mobsimlab.rail-topology/1"}',
+        topologyName: "Project railway drawing",
+        lines: '{"service_lines":[]}',
+        linesName: "Project railway drawing",
+      },
+      // The project's settings, under the ones the agent gave.
+      params: { from_s: 25200, to_s: 32400, stability_runs: 20, spare_share: 0.1 },
+      sweep: false,
+    });
+    expect(r.json!.lines_that_cannot_run).toEqual(["T9 has no trains: a platform is too short"]);
+    // A drawing that cannot be tested: the reason, and no run.
+    const refused = vi.fn(async () => {
+      throw new HttpException("the project has no railway drawing", HttpStatus.BAD_REQUEST);
+    });
+    const second = await connect(["simulation:run"], { start }, { build: refused });
+    const no = await second.call("start_run", {
+      project_id: PROJECT,
+      network: { kind: "project" },
+      params: { from_s: 0, to_s: 3600 },
+    });
+    expect(no.isError).toBe(true);
+    expect(no.text).toContain("no railway drawing");
+    expect(start).toHaveBeenCalledTimes(1);
   });
 
   it("start a sweep with the objectives' directions", async () => {

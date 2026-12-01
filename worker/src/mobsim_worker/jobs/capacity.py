@@ -26,7 +26,7 @@ class CapacityKernel(Protocol):
 
     def notes(self) -> str: ...  # noqa: D102
 
-    def run(self, params_json: str) -> str: ...  # noqa: D102
+    def run(self, params_json: str, should_stop: Callable[[], bool] | None = None) -> str | None: ...  # noqa: D102
 
     def sweep_headways(self, params_json: str, line: int, works: bool) -> str: ...  # noqa: D102
 
@@ -92,7 +92,12 @@ def run_capacity(
     infos: list[dict[str, Any]] = json.loads(kernel.lines())
     result: dict[str, Any] = {"notes": notes, "run": None, "lines": []}
     reporter.report({"step": "planning"}, result)
-    run = json.loads(kernel.run(p))
+    # The kernel asks between its runs (the clean run and each stability run), so a cancel takes effect
+    # within one of them, not after the whole period has been run 1 + stability_runs times.
+    text = kernel.run(p, reporter.should_stop)
+    if text is None:
+        return "stopped", result
+    run = json.loads(text)
     result["run"] = run
     index = {str(i["id"]): k for k, i in enumerate(infos)}
     lines: list[dict[str, Any]] = []
