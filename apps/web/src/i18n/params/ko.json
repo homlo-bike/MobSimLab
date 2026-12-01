@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "설계 단계별 예비비, 개념 단계: 기반 시설의 P50 비율",
     "appraisal.contingency.p90.concept": "설계 단계별 예비비, 개념 단계: 기반 시설의 P90 비율",
     "appraisal.contingency.p50.pre_tender": "설계 단계별 예비비, 입찰 전 단계: 기반 시설의 P50 비율",
-    "appraisal.contingency.p90.pre_tender": "설계 단계별 예비비, 입찰 전 단계: 기반 시설의 P90 비율"
+    "appraisal.contingency.p90.pre_tender": "설계 단계별 예비비, 입찰 전 단계: 기반 시설의 P90 비율",
+    "appraisal.backcheck.boardings_per_route_km": "이용객 수 대조: 건설 완료 시스템의 평일 노선 km당 승차 수 (0: 참조 집합 없음)",
+    "appraisal.backcheck.boardings_per_vehicle": "이용객 수 대조: 건설 완료 시스템의 평일 운행 차량당 승차 수 (0: 참조 집합 없음)",
+    "benefit.ridership.frequency_elasticity": "이용객 수: 빈도 탄력성 (노선의 운행 횟수 변화에 따른 이용객 변화)"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

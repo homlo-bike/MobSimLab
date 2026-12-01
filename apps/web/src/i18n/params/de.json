@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Reserve nach Planungsstand, Stufe Konzept: P50-Anteil der Infrastruktur",
     "appraisal.contingency.p90.concept": "Reserve nach Planungsstand, Stufe Konzept: P90-Anteil der Infrastruktur",
     "appraisal.contingency.p50.pre_tender": "Reserve nach Planungsstand, Stufe Vor der Ausschreibung: P50-Anteil der Infrastruktur",
-    "appraisal.contingency.p90.pre_tender": "Reserve nach Planungsstand, Stufe Vor der Ausschreibung: P90-Anteil der Infrastruktur"
+    "appraisal.contingency.p90.pre_tender": "Reserve nach Planungsstand, Stufe Vor der Ausschreibung: P90-Anteil der Infrastruktur",
+    "appraisal.backcheck.boardings_per_route_km": "Plausibilitätsprüfung der Fahrgastzahl: Einstiege je Streckenkilometer an einem Werktag in gebauten Systemen (0: keine Vergleichsmenge)",
+    "appraisal.backcheck.boardings_per_vehicle": "Plausibilitätsprüfung der Fahrgastzahl: Einstiege je Fahrzeug im Einsatz an einem Werktag in gebauten Systemen (0: keine Vergleichsmenge)",
+    "benefit.ridership.frequency_elasticity": "Fahrgastzahl: Frequenzelastizität (Änderung der Fahrgäste einer Linie bei Änderung ihrer Abfahrten)"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

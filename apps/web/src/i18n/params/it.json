@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Imprevisti per fase di progettazione, fase concetto: quota P50 dell’infrastruttura",
     "appraisal.contingency.p90.concept": "Imprevisti per fase di progettazione, fase concetto: quota P90 dell’infrastruttura",
     "appraisal.contingency.p50.pre_tender": "Imprevisti per fase di progettazione, fase pre-gara: quota P50 dell’infrastruttura",
-    "appraisal.contingency.p90.pre_tender": "Imprevisti per fase di progettazione, fase pre-gara: quota P90 dell’infrastruttura"
+    "appraisal.contingency.p90.pre_tender": "Imprevisti per fase di progettazione, fase pre-gara: quota P90 dell’infrastruttura",
+    "appraisal.backcheck.boardings_per_route_km": "Verifica dei passeggeri: salite per km di linea in un giorno feriale nei sistemi realizzati (0: nessun insieme di riferimento)",
+    "appraisal.backcheck.boardings_per_vehicle": "Verifica dei passeggeri: salite per veicolo in servizio in un giorno feriale nei sistemi realizzati (0: nessun insieme di riferimento)",
+    "benefit.ridership.frequency_elasticity": "Passeggeri: elasticità alla frequenza (variazione dei passeggeri di una linea per una variazione delle sue corse)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",

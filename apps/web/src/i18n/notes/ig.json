@@ -339,7 +339,9 @@
     "d2d708ab": "nyocha: ENPV, BCR, ụgwọ ụgbọ",
     "e93a0ad1": "nyocha: uru ndị ọrụ, ụgwọ ụgbọ, ụgbọ-km echekwara",
     "9c60fcce": "nyocha: ụgwọ ọrụ onyinyo",
-    "804dea0a": "ọnụ ahịa owuwu: ego mberede"
+    "804dea0a": "ọnụ ahịa owuwu: ego mberede",
+    "7b28c03a": "nyocha: nyocha ọnụ ọgụgụ ndị njem",
+    "f09e4e51": "ọnụ ọgụgụ ndị njem nke ọgụ ọchịchọ: ụzọ ndị oge ha gbanwere kemgbe ọgụ ahụ"
   },
   "rationale": {
     "009596c6": "Ibu ntụaka EN 15663 maka ọrụ obodo/mpụga obodo; 6/m² dị ka mkpagide zuru oke.",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Ntuziaka Evans & Peck dị ka Tan na Makwasha (2010, tebụl 2, p. 8) nyere: 10–15 % na P50 maka ọkwa echiche; a na-eji etiti oke. Ọ na-adị maka ọkwa nhazi mbụ nke ngwa (2) mgbe ego mberede site n'ọkwa nhazi mepere.",
     "5e4c9d41": "Ntuziaka Evans & Peck dị ka Tan na Makwasha (2010, tebụl 2, p. 8) nyere: 25–40 % na P90 maka ọkwa echiche; a na-eji etiti oke. Ọ na-adị maka ọkwa nhazi mbụ nke ngwa (2) mgbe ego mberede site n'ọkwa nhazi mepere.",
     "3e25188b": "Ntuziaka Evans & Peck dị ka Tan na Makwasha (2010, tebụl 2, p. 8) nyere: 3–7 % na P50 maka ọkwa tupu mkpọsa nkwekọrịta; a na-eji etiti oke. Ọ na-adị maka ọkwa nhazi zuru ezu nke ngwa (3) mgbe ego mberede site n'ọkwa nhazi mepere.",
-    "4ca7189e": "Ntuziaka Evans & Peck dị ka Tan na Makwasha (2010, tebụl 2, p. 8) nyere: 5–15 % na P90 maka ọkwa tupu mkpọsa nkwekọrịta; a na-eji etiti oke. Ọ na-adị maka ọkwa nhazi zuru ezu nke ngwa (3) mgbe ego mberede site n'ọkwa nhazi mepere."
+    "4ca7189e": "Ntuziaka Evans & Peck dị ka Tan na Makwasha (2010, tebụl 2, p. 8) nyere: 5–15 % na P90 maka ọkwa tupu mkpọsa nkwekọrịta; a na-eji etiti oke. Ọ na-adị maka ọkwa nhazi zuru ezu nke ngwa (3) mgbe ego mberede site n'ọkwa nhazi mepere.",
+    "e89e4136": "A gụbeghị ọtụtụ ntụnye aka site na sistemụ e wuru maka ụzọ njem a, ya mere ụzọ ya anaghị egosi nyocha. Tinye oke ala na oke elu site na sistemụ e wuru dị ka ọrụ a iji lelee ụzọ ya.",
+    "56506abe": "Kogdenko (2011, p. 44, 53, 61–62): ihe dị ka ịrịgo 1,800 n'otu km ụzọ n'ụbọchị na Jakarta, 2,900 na Beijing na 8,300 na Delhi. Oke ala na oke elu bụ nke kacha nta na nke kachasị n'ime sistemụ atọ ahụ, ọ bụghị oke mgbakọ na mwepụ; nsonaazụ n'èzí ha adịghị ka sistemụ ọ bụla dị n'ọtụtụ ntụnye aka, ọ bụghị njehie.",
+    "b377f525": "Sida Evaluation 06/38 (2006, p. 21): ihe dị ka ịrịgo 950 n'otu bọs n'ụbọchị na bọs BRTC na Dhaka. Ọ bụ otu sistemụ, ya mere oke ala na oke elu bụ uru ahụ: gbasaa ha site na sistemụ dị ka ọrụ a.",
+    "00f8dc73": "Levinson na ndị otu ya, Fundamentals of Transportation, 4.1 Transit demand, p. 106, na-enye +0.5 maka ugboro ọrụ, n'akụkụ −0.3 maka ụgwọ ụgbọ. Oke ala na oke elu bụ atụmatụ nke mgbasa na a gụghị ha site na isi iyi (TCRP Report 95 bụ isi iyi izizi a ga-agụ). Ụzọ nke nrụọ ụbọchị ọrụ ya gbanwere kemgbe ọgụ ọchịchọ na-enweta ọnụ ọgụgụ ndị njem ya × (nrụọ ugbu a / nrụọ n'ọgụ ahụ) ^ mgbanwe, ruo mgbe a gbara ụdị ọchịchọ ọzọ."
   }
 }

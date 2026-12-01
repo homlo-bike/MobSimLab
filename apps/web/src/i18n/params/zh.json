@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "按设计阶段的不可预见费，概念阶段：基础设施的 P50 份额",
     "appraisal.contingency.p90.concept": "按设计阶段的不可预见费，概念阶段：基础设施的 P90 份额",
     "appraisal.contingency.p50.pre_tender": "按设计阶段的不可预见费，招标前阶段：基础设施的 P50 份额",
-    "appraisal.contingency.p90.pre_tender": "按设计阶段的不可预见费，招标前阶段：基础设施的 P90 份额"
+    "appraisal.contingency.p90.pre_tender": "按设计阶段的不可预见费，招标前阶段：基础设施的 P90 份额",
+    "appraisal.backcheck.boardings_per_route_km": "客流核对：已建系统工作日每线路公里上车人次（0：无参照集）",
+    "appraisal.backcheck.boardings_per_vehicle": "客流核对：已建系统工作日每辆在用车辆上车人次（0：无参照集）",
+    "benefit.ridership.frequency_elasticity": "客流：频率弹性（线路发车次数变化引起的乘客变化）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

@@ -894,4 +894,18 @@ export const economicsHa = {
   "apr.bd.economic": "Na tattalin arziki",
   "apr.bd.wageNote":
     "Kuɗaɗen tattalin arziki suna ƙidaya kason ƙwadago a albashin inuwa: {wage} idan aka kwatanta da albashin da aka biya.",
+  "dem.note.frequency":
+    "An daidaita da yawan zirga-zirga, ba cikakken gwajin buƙata ba: layuka {n} suna gudanar da adadin tashi daban da na gwajin, kuma fasinjojinsu suna bi da sassaucin yawan zirga-zirga na {e}. Sake gudanar da samfurin buƙata don sakamakonsa.",
+  "apr.group.backcheck": "Binciken yawan fasinjoji",
+  "apr.bc.title": "Binciken yawan fasinjoji",
+  "apr.bc.note":
+    "Hawan kowane layi a ranar aiki idan aka kwatanta da tsare-tsaren da aka gina na hanyarsa, daga ɗakin karatun zato. Hawa yana ƙidaya duk lokacin da fasinja ya hau, har da canjin abin hawa; tafiye-tafiyen da aka haɗa suna ƙidaya kowace tafiya sau ɗaya (daga gwajin buƙata). Sakamakon da ya fita daga kewaye bai yi kama da kowane tsari a cikin rukunin tunani ba, ba kuskure ba ne.",
+  "apr.bc.boardings": "Hawa a ranar aiki",
+  "apr.bc.linked": "Tafiye-tafiyen da aka haɗa a ranar aiki",
+  "apr.bc.perKm": "Hawa a kowane km na hanya a rana",
+  "apr.bc.perVehicle": "Hawa a kowane abin hawa mai aiki a rana",
+  "apr.bc.range": "da aka gina: {low}–{high}",
+  "apr.bc.noRange": "babu rukunin tunani",
+  "apr.bc.above": "Sama da duk {mode} da aka gina a cikin rukunin tunani",
+  "apr.bc.below": "Ƙasa da duk {mode} da aka gina a cikin rukunin tunani",
 } satisfies EconomicsMessages;

@@ -339,7 +339,9 @@
     "d2d708ab": "penilaian: ENPV, BCR, tarif",
     "e93a0ad1": "penilaian: manfaat pengguna, tarif, kendaraan-km yang dihemat",
     "9c60fcce": "penilaian: upah bayangan",
-    "804dea0a": "biaya konstruksi: kontingensi"
+    "804dea0a": "biaya konstruksi: kontingensi",
+    "7b28c03a": "penilaian: pemeriksaan jumlah penumpang",
+    "f09e4e51": "jumlah penumpang proses permintaan: jalur yang jadwalnya berubah sejak proses itu"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Panduan Evans & Peck seperti dikutip Tan dan Makwasha (2010, tabel 2, hlm. 8): 10–15 % pada P50 untuk tahap konsep; nilai tengah rentang dipakai. Berlaku untuk tahap desain awal aplikasi (2) saat kontingensi menurut tahap desain menyala.",
     "5e4c9d41": "Panduan Evans & Peck seperti dikutip Tan dan Makwasha (2010, tabel 2, hlm. 8): 25–40 % pada P90 untuk tahap konsep; nilai tengah rentang dipakai. Berlaku untuk tahap desain awal aplikasi (2) saat kontingensi menurut tahap desain menyala.",
     "3e25188b": "Panduan Evans & Peck seperti dikutip Tan dan Makwasha (2010, tabel 2, hlm. 8): 3–7 % pada P50 untuk tahap pra-tender; nilai tengah rentang dipakai. Berlaku untuk tahap desain rinci aplikasi (3) saat kontingensi menurut tahap desain menyala.",
-    "4ca7189e": "Panduan Evans & Peck seperti dikutip Tan dan Makwasha (2010, tabel 2, hlm. 8): 5–15 % pada P90 untuk tahap pra-tender; nilai tengah rentang dipakai. Berlaku untuk tahap desain rinci aplikasi (3) saat kontingensi menurut tahap desain menyala."
+    "4ca7189e": "Panduan Evans & Peck seperti dikutip Tan dan Makwasha (2010, tabel 2, hlm. 8): 5–15 % pada P90 untuk tahap pra-tender; nilai tengah rentang dipakai. Berlaku untuk tahap desain rinci aplikasi (3) saat kontingensi menurut tahap desain menyala.",
+    "e89e4136": "Belum ada himpunan acuan dari sistem terbangun yang dibaca untuk moda ini, sehingga jalurnya tidak menampilkan pemeriksaan. Masukkan nilai rendah dan tinggi dari sistem terbangun yang serupa proyek untuk memeriksa jalurnya.",
+    "56506abe": "Kogdenko (2011, hlm. 44, 53, 61–62): sekitar 1.800 naik penumpang per km rute per hari di Jakarta, 2.900 di Beijing, dan 8.300 di Delhi. Nilai rendah dan tinggi adalah yang terendah dan tertinggi dari tiga sistem itu, bukan rentang statistik; hasil di luarnya tidak menyerupai sistem mana pun dalam himpunan acuan, bukan salah.",
+    "b377f525": "Sida Evaluation 06/38 (2006, hlm. 21): sekitar 950 naik penumpang per bus per hari pada bus BRTC di Dhaka. Ini satu sistem, jadi nilai rendah dan tinggi adalah nilai itu: lebarkan dengan sistem yang serupa proyek.",
+    "00f8dc73": "Levinson dan rekan, Fundamentals of Transportation, 4.1 Transit demand, hlm. 106, memberi +0,5 untuk frekuensi layanan, di samping −0,3 untuk tarif. Nilai rendah dan tinggi adalah perkiraan sebaran dan tidak dibaca dari sumber (TCRP Report 95 adalah sumber primer yang perlu dibaca). Jalur yang keberangkatan hari kerjanya berubah sejak proses permintaan mendapat jumlah penumpangnya × (keberangkatan sekarang / keberangkatan dalam proses) ^ elastisitas, sampai model permintaan dijalankan lagi."
   }
 }

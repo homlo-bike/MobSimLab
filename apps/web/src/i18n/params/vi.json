@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Dự phòng theo giai đoạn thiết kế, giai đoạn ý tưởng: tỷ lệ P50 của hạ tầng",
     "appraisal.contingency.p90.concept": "Dự phòng theo giai đoạn thiết kế, giai đoạn ý tưởng: tỷ lệ P90 của hạ tầng",
     "appraisal.contingency.p50.pre_tender": "Dự phòng theo giai đoạn thiết kế, giai đoạn trước đấu thầu: tỷ lệ P50 của hạ tầng",
-    "appraisal.contingency.p90.pre_tender": "Dự phòng theo giai đoạn thiết kế, giai đoạn trước đấu thầu: tỷ lệ P90 của hạ tầng"
+    "appraisal.contingency.p90.pre_tender": "Dự phòng theo giai đoạn thiết kế, giai đoạn trước đấu thầu: tỷ lệ P90 của hạ tầng",
+    "appraisal.backcheck.boardings_per_route_km": "Kiểm tra lượng hành khách: lượt lên xe trên mỗi km tuyến một ngày làm việc ở các hệ thống đã xây dựng (0: không có tập tham chiếu)",
+    "appraisal.backcheck.boardings_per_vehicle": "Kiểm tra lượng hành khách: lượt lên xe trên mỗi phương tiện đang chạy một ngày làm việc ở các hệ thống đã xây dựng (0: không có tập tham chiếu)",
+    "benefit.ridership.frequency_elasticity": "Lượng hành khách: độ co giãn tần suất (thay đổi hành khách của một tuyến khi số chuyến của nó thay đổi)"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

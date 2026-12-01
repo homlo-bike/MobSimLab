@@ -901,4 +901,18 @@ export const economicsZu = {
   "apr.bd.economic": "Komnotho",
   "apr.bd.wageNote":
     "Izindleko zomnotho zibala ingxenye yomsebenzi ngeholo elisithunzi: {wage} uma kuqhathaniswa namaholo akhokhiwe.",
+  "dem.note.frequency":
+    "Kulungisiwe ngenani lamabhizinisi, hhayi ukuhamba kwesidingo okuphelele: imizila engu-{n} iqhuba inani elihlukile lokuhamba kunalokho okwenzeka ekuhambeni, abagibeli bayo balandela ngokuguquguquka kwenani lokuhamba okungu-{e}. Phinda uqhube imodeli yesidingo ukuze uthole umphumela wayo.",
+  "apr.group.backcheck": "Ukuhlolwa kwenani labagibeli",
+  "apr.bc.title": "Ukuhlolwa kwenani labagibeli",
+  "apr.bc.note":
+    "Ukugibela komzila ngamunye ngosuku lomsebenzi uma kuqhathaniswa nezinhlelo ezakhiwe zendlela yawo yokuthutha, kusuka ethala lezinkolelo. Ukugibela kubala isikhathi ngasinye umgibeli ekugibela kuso, kufaka ukudlulisa; uhambo oluhlanganisiwe lubala uhambo ngalunye kanye (kusuka ekuhambeni kwesidingo). Umphumela ongaphandle kohla awufani nanoma yiluphi uhlelo esethini lokubhekisela, akuyona iphutha.",
+  "apr.bc.boardings": "Ukugibela ngosuku lomsebenzi",
+  "apr.bc.linked": "Uhambo oluhlanganisiwe ngosuku lomsebenzi",
+  "apr.bc.perKm": "Ukugibela ngekhilomitha lomzila ngosuku",
+  "apr.bc.perVehicle": "Ukugibela ngemoto ekusebenzeni ngosuku",
+  "apr.bc.range": "okwakhiwe: {low}–{high}",
+  "apr.bc.noRange": "alikho iseti yokubhekisela",
+  "apr.bc.above": "Ngaphezu kwanoma yiluphi {mode} olwakhiwe esethini lokubhekisela",
+  "apr.bc.below": "Ngaphansi kwanoma yiluphi {mode} olwakhiwe esethini lokubhekisela",
 } satisfies EconomicsMessages;

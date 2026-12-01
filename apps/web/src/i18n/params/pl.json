@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Rezerwa według etapu projektowania, etap koncepcyjny: udział P50 infrastruktury",
     "appraisal.contingency.p90.concept": "Rezerwa według etapu projektowania, etap koncepcyjny: udział P90 infrastruktury",
     "appraisal.contingency.p50.pre_tender": "Rezerwa według etapu projektowania, etap przedprzetargowy: udział P50 infrastruktury",
-    "appraisal.contingency.p90.pre_tender": "Rezerwa według etapu projektowania, etap przedprzetargowy: udział P90 infrastruktury"
+    "appraisal.contingency.p90.pre_tender": "Rezerwa według etapu projektowania, etap przedprzetargowy: udział P90 infrastruktury",
+    "appraisal.backcheck.boardings_per_route_km": "Kontrola liczby pasażerów: wsiadania na km trasy w dzień roboczy w zbudowanych systemach (0: brak zbioru odniesienia)",
+    "appraisal.backcheck.boardings_per_vehicle": "Kontrola liczby pasażerów: wsiadania na pojazd w służbie w dzień roboczy w zbudowanych systemach (0: brak zbioru odniesienia)",
+    "benefit.ridership.frequency_elasticity": "Liczba pasażerów: elastyczność względem częstotliwości (zmiana liczby pasażerów linii przy zmianie jej odjazdów)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

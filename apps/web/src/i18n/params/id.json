@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Kontingensi menurut tahap desain, tahap konsep: porsi P50 dari infrastruktur",
     "appraisal.contingency.p90.concept": "Kontingensi menurut tahap desain, tahap konsep: porsi P90 dari infrastruktur",
     "appraisal.contingency.p50.pre_tender": "Kontingensi menurut tahap desain, tahap pra-tender: porsi P50 dari infrastruktur",
-    "appraisal.contingency.p90.pre_tender": "Kontingensi menurut tahap desain, tahap pra-tender: porsi P90 dari infrastruktur"
+    "appraisal.contingency.p90.pre_tender": "Kontingensi menurut tahap desain, tahap pra-tender: porsi P90 dari infrastruktur",
+    "appraisal.backcheck.boardings_per_route_km": "Pemeriksaan jumlah penumpang: naik penumpang per km rute pada hari kerja di sistem terbangun (0: tidak ada himpunan acuan)",
+    "appraisal.backcheck.boardings_per_vehicle": "Pemeriksaan jumlah penumpang: naik penumpang per kendaraan yang beroperasi pada hari kerja di sistem terbangun (0: tidak ada himpunan acuan)",
+    "benefit.ridership.frequency_elasticity": "Jumlah penumpang: elastisitas frekuensi (perubahan penumpang suatu jalur untuk perubahan keberangkatannya)"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

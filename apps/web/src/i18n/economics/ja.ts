@@ -865,4 +865,18 @@ export const economicsJa = {
   "apr.bd.financial": "支払価格",
   "apr.bd.economic": "経済",
   "apr.bd.wageNote": "経済費用は労働の割合を影の賃金で数えます：支払った賃金に対して{wage}。",
+  "dem.note.frequency":
+    "頻度で調整したもので、需要計算の全面的な再実行ではありません：{n}路線は計算時と異なる便数で運行しており、その利用者数は頻度弾力性{e}で追従します。結果を得るには需要モデルを再実行してください。",
+  "apr.group.backcheck": "利用者数の照合",
+  "apr.bc.title": "利用者数の照合",
+  "apr.bc.note":
+    "各路線の平日の乗車数を、前提ライブラリにある同じ交通手段の整備済みシステムと比べます。乗車数は乗換を含め、利用者が乗るたびに数えます。連結トリップは各移動を一度だけ数えます（需要計算から）。範囲外の結果は参照集合のどのシステムとも似ていないという意味で、誤りではありません。",
+  "apr.bc.boardings": "平日の乗車数",
+  "apr.bc.linked": "平日の連結トリップ数",
+  "apr.bc.perKm": "1日の路線km当たり乗車数",
+  "apr.bc.perVehicle": "1日の運行車両当たり乗車数",
+  "apr.bc.range": "整備済み：{low}–{high}",
+  "apr.bc.noRange": "参照集合なし",
+  "apr.bc.above": "参照集合の整備済みの{mode}すべてを上回る",
+  "apr.bc.below": "参照集合の整備済みの{mode}すべてを下回る",
 } satisfies EconomicsMessages;

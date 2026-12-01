@@ -904,4 +904,18 @@ export const economicsIt = {
   "apr.bd.economic": "Economico",
   "apr.bd.wageNote":
     "I costi economici contano la quota di lavoro al salario ombra: {wage} contro i salari pagati.",
+  "dem.note.frequency":
+    "Adattato per la frequenza, non una simulazione completa della domanda: {n} linee hanno un numero di corse diverso da quello della simulazione, e i loro passeggeri seguono con un’elasticità alla frequenza di {e}. Esegua di nuovo il modello della domanda per ottenerne il risultato.",
+  "apr.group.backcheck": "Verifica dei passeggeri",
+  "apr.bc.title": "Verifica dei passeggeri",
+  "apr.bc.note":
+    "Le salite di ogni linea in un giorno feriale confrontate con sistemi realizzati del suo modo, dalla libreria delle ipotesi. Le salite contano ogni volta che un passeggero sale, compresi i trasbordi; gli spostamenti collegati contano ogni viaggio una volta (dalla simulazione della domanda). Un risultato fuori dall’intervallo non somiglia a nessun sistema dell’insieme di riferimento, non è un errore.",
+  "apr.bc.boardings": "Salite in un giorno feriale",
+  "apr.bc.linked": "Spostamenti collegati in un giorno feriale",
+  "apr.bc.perKm": "Salite per km di linea al giorno",
+  "apr.bc.perVehicle": "Salite per veicolo in servizio al giorno",
+  "apr.bc.range": "realizzato: {low}–{high}",
+  "apr.bc.noRange": "nessun insieme di riferimento",
+  "apr.bc.above": "Sopra ogni {mode} realizzato dell’insieme di riferimento",
+  "apr.bc.below": "Sotto ogni {mode} realizzato dell’insieme di riferimento",
 } satisfies EconomicsMessages;

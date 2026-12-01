@@ -339,7 +339,9 @@
     "d2d708ab": "đánh giá: ENPV, BCR, giá vé",
     "e93a0ad1": "đánh giá: lợi ích người dùng, giá vé, phương tiện-km tiết kiệm",
     "9c60fcce": "đánh giá: tiền lương bóng",
-    "804dea0a": "chi phí xây dựng: dự phòng"
+    "804dea0a": "chi phí xây dựng: dự phòng",
+    "7b28c03a": "đánh giá: kiểm tra lượng hành khách",
+    "f09e4e51": "lượng hành khách của lần chạy nhu cầu: các tuyến có lịch chạy thay đổi kể từ lần chạy"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Hướng dẫn của Evans & Peck theo Tan và Makwasha (2010, bảng 2, tr. 8): 10–15 % ở P50 cho giai đoạn ý tưởng; dùng giá trị giữa của khoảng. Áp dụng cho giai đoạn thiết kế sơ bộ của ứng dụng (2) khi dự phòng theo giai đoạn thiết kế được bật.",
     "5e4c9d41": "Hướng dẫn của Evans & Peck theo Tan và Makwasha (2010, bảng 2, tr. 8): 25–40 % ở P90 cho giai đoạn ý tưởng; dùng giá trị giữa của khoảng. Áp dụng cho giai đoạn thiết kế sơ bộ của ứng dụng (2) khi dự phòng theo giai đoạn thiết kế được bật.",
     "3e25188b": "Hướng dẫn của Evans & Peck theo Tan và Makwasha (2010, bảng 2, tr. 8): 3–7 % ở P50 cho giai đoạn trước đấu thầu; dùng giá trị giữa của khoảng. Áp dụng cho giai đoạn thiết kế chi tiết của ứng dụng (3) khi dự phòng theo giai đoạn thiết kế được bật.",
-    "4ca7189e": "Hướng dẫn của Evans & Peck theo Tan và Makwasha (2010, bảng 2, tr. 8): 5–15 % ở P90 cho giai đoạn trước đấu thầu; dùng giá trị giữa của khoảng. Áp dụng cho giai đoạn thiết kế chi tiết của ứng dụng (3) khi dự phòng theo giai đoạn thiết kế được bật."
+    "4ca7189e": "Hướng dẫn của Evans & Peck theo Tan và Makwasha (2010, bảng 2, tr. 8): 5–15 % ở P90 cho giai đoạn trước đấu thầu; dùng giá trị giữa của khoảng. Áp dụng cho giai đoạn thiết kế chi tiết của ứng dụng (3) khi dự phòng theo giai đoạn thiết kế được bật.",
+    "e89e4136": "Chưa đọc tập tham chiếu từ các hệ thống đã xây dựng cho loại hình này, nên các tuyến của nó không hiển thị kiểm tra. Hãy nhập giá trị thấp và cao từ các hệ thống đã xây dựng giống dự án để kiểm tra các tuyến.",
+    "56506abe": "Kogdenko (2011, tr. 44, 53, 61–62): khoảng 1.800 lượt lên xe trên mỗi km tuyến mỗi ngày ở Jakarta, 2.900 ở Beijing và 8.300 ở Delhi. Giá trị thấp và cao là thấp nhất và cao nhất trong ba hệ thống, không phải khoảng thống kê; kết quả nằm ngoài chúng không giống hệ thống nào trong tập tham chiếu, không sai.",
+    "b377f525": "Sida Evaluation 06/38 (2006, tr. 21): khoảng 950 lượt lên xe trên mỗi xe buýt mỗi ngày ở các xe buýt BRTC tại Dhaka. Đó là một hệ thống, nên giá trị thấp và cao đều là giá trị đó: hãy mở rộng bằng các hệ thống giống dự án.",
+    "00f8dc73": "Levinson và cộng sự, Fundamentals of Transportation, 4.1 Transit demand, tr. 106, đưa ra +0,5 cho tần suất dịch vụ, bên cạnh −0,3 cho giá vé. Giá trị thấp và cao là ước tính độ phân tán và không đọc từ nguồn nào (TCRP Report 95 là nguồn chính cần đọc). Tuyến có số chuyến ngày làm việc thay đổi kể từ lần chạy nhu cầu nhận lượng hành khách × (số chuyến hiện nay / số chuyến trong lần chạy) ^ độ co giãn, cho đến khi mô hình nhu cầu được chạy lại."
   }
 }

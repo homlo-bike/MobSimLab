@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Tasarım aşamasına göre beklenmeyen giderler, konsept aşama: altyapının P50 payı",
     "appraisal.contingency.p90.concept": "Tasarım aşamasına göre beklenmeyen giderler, konsept aşama: altyapının P90 payı",
     "appraisal.contingency.p50.pre_tender": "Tasarım aşamasına göre beklenmeyen giderler, i̇hale öncesi aşama: altyapının P50 payı",
-    "appraisal.contingency.p90.pre_tender": "Tasarım aşamasına göre beklenmeyen giderler, i̇hale öncesi aşama: altyapının P90 payı"
+    "appraisal.contingency.p90.pre_tender": "Tasarım aşamasına göre beklenmeyen giderler, i̇hale öncesi aşama: altyapının P90 payı",
+    "appraisal.backcheck.boardings_per_route_km": "Yolcu sayısı kontrolü: yapılmış sistemlerde hafta içi güzergâh km başına biniş (0: referans kümesi yok)",
+    "appraisal.backcheck.boardings_per_vehicle": "Yolcu sayısı kontrolü: yapılmış sistemlerde hafta içi hizmetteki araç başına biniş (0: referans kümesi yok)",
+    "benefit.ridership.frequency_elasticity": "Yolcu sayısı: sıklık esnekliği (bir hattın seferlerindeki değişime karşı yolcularındaki değişim)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

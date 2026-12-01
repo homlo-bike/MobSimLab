@@ -906,4 +906,18 @@ export const economicsEs = {
   "apr.bd.economic": "Económico",
   "apr.bd.wageNote":
     "Los costes económicos cuentan la parte de mano de obra al salario sombra: {wage} frente a los salarios pagados.",
+  "dem.note.frequency":
+    "Ajustado por frecuencia, no una simulación de demanda completa: {n} líneas funcionan con un número de salidas distinto al de la simulación, y sus viajeros siguen con una elasticidad de frecuencia de {e}. Vuelva a ejecutar el modelo de demanda para obtener su resultado.",
+  "apr.group.backcheck": "Comprobación de los viajeros",
+  "apr.bc.title": "Comprobación de los viajeros",
+  "apr.bc.note":
+    "Los embarques de cada línea en un día laborable frente a sistemas construidos de su modo, de la biblioteca de supuestos. Los embarques cuentan cada vez que un viajero sube, incluidos los transbordos; los viajes encadenados cuentan cada trayecto una vez (de la simulación de demanda). Un resultado fuera del rango no se parece a ningún sistema del conjunto de referencia, no es un error.",
+  "apr.bc.boardings": "Embarques en un día laborable",
+  "apr.bc.linked": "Viajes encadenados en un día laborable",
+  "apr.bc.perKm": "Embarques por km de ruta al día",
+  "apr.bc.perVehicle": "Embarques por vehículo en servicio al día",
+  "apr.bc.range": "construido: {low}–{high}",
+  "apr.bc.noRange": "sin conjunto de referencia",
+  "apr.bc.above": "Por encima de todos los {mode} construidos del conjunto de referencia",
+  "apr.bc.below": "Por debajo de todos los {mode} construidos del conjunto de referencia",
 } satisfies EconomicsMessages;

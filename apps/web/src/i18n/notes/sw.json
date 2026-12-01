@@ -339,7 +339,9 @@
     "d2d708ab": "tathmini: ENPV, BCR, nauli",
     "e93a0ad1": "tathmini: manufaa kwa watumiaji, nauli, gari-km zilizookolewa",
     "9c60fcce": "tathmini: mshahara kivuli",
-    "804dea0a": "gharama ya ujenzi: fedha za dharura"
+    "804dea0a": "gharama ya ujenzi: fedha za dharura",
+    "7b28c03a": "tathmini: ukaguzi wa idadi ya abiria",
+    "f09e4e51": "idadi ya abiria ya uendeshaji wa mahitaji: njia ambazo ratiba yake imebadilika tangu uendeshaji"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Mwongozo wa Evans & Peck kama ulivyotolewa na Tan na Makwasha (2010, jedwali 2, uk. 8): 10–15 % kwa P50 kwa hatua ya dhana; katikati ya masafa hutumika. Hutumika kwa hatua ya usanifu wa awali ya programu (2) fedha za dharura kwa hatua ya usanifu zikiwa zimewashwa.",
     "5e4c9d41": "Mwongozo wa Evans & Peck kama ulivyotolewa na Tan na Makwasha (2010, jedwali 2, uk. 8): 25–40 % kwa P90 kwa hatua ya dhana; katikati ya masafa hutumika. Hutumika kwa hatua ya usanifu wa awali ya programu (2) fedha za dharura kwa hatua ya usanifu zikiwa zimewashwa.",
     "3e25188b": "Mwongozo wa Evans & Peck kama ulivyotolewa na Tan na Makwasha (2010, jedwali 2, uk. 8): 3–7 % kwa P50 kwa hatua ya kabla ya zabuni; katikati ya masafa hutumika. Hutumika kwa hatua ya usanifu wa kina ya programu (3) fedha za dharura kwa hatua ya usanifu zikiwa zimewashwa.",
-    "4ca7189e": "Mwongozo wa Evans & Peck kama ulivyotolewa na Tan na Makwasha (2010, jedwali 2, uk. 8): 5–15 % kwa P90 kwa hatua ya kabla ya zabuni; katikati ya masafa hutumika. Hutumika kwa hatua ya usanifu wa kina ya programu (3) fedha za dharura kwa hatua ya usanifu zikiwa zimewashwa."
+    "4ca7189e": "Mwongozo wa Evans & Peck kama ulivyotolewa na Tan na Makwasha (2010, jedwali 2, uk. 8): 5–15 % kwa P90 kwa hatua ya kabla ya zabuni; katikati ya masafa hutumika. Hutumika kwa hatua ya usanifu wa kina ya programu (3) fedha za dharura kwa hatua ya usanifu zikiwa zimewashwa.",
+    "e89e4136": "Bado seti ya marejeo kutoka mifumo iliyojengwa haijasomwa kwa njia hii ya usafiri, kwa hiyo njia zake hazionyeshi ukaguzi. Weka kiwango cha chini na cha juu kutoka mifumo iliyojengwa inayofanana na mradi ili kukagua njia zake.",
+    "56506abe": "Kogdenko (2011, uk. 44, 53, 61–62): takriban upandaji 1,800 kwa km ya njia kwa siku Jakarta, 2,900 Beijing na 8,300 Delhi. Kiwango cha chini na cha juu ni cha chini kabisa na cha juu kabisa kati ya mifumo mitatu, si masafa ya kitakwimu; matokeo nje yake hayafanani na mfumo wowote katika seti ya marejeo, si makosa.",
+    "b377f525": "Sida Evaluation 06/38 (2006, uk. 21): takriban upandaji 950 kwa basi kwa siku kwenye mabasi ya BRTC huko Dhaka. Ni mfumo mmoja, kwa hiyo kiwango cha chini na cha juu ni thamani hiyo: vipanue kwa mifumo inayofanana na mradi.",
+    "00f8dc73": "Levinson na wenzake, Fundamentals of Transportation, 4.1 Transit demand, uk. 106, wanatoa +0.5 kwa masafa ya huduma, pamoja na −0.3 kwa nauli. Kiwango cha chini na cha juu ni makadirio ya mtawanyiko na havikusomwa kutoka chanzo (TCRP Report 95 ni chanzo cha msingi cha kusoma). Njia ambayo safari zake za siku ya kazi zimebadilika tangu uendeshaji wa mahitaji hupata idadi ya abiria × (safari sasa / safari katika uendeshaji) ^ unyumbufu, hadi modeli ya mahitaji iendeshwe tena."
   }
 }

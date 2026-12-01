@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Contingência por fase de projeto, fase conceito: parcela P50 da infraestrutura",
     "appraisal.contingency.p90.concept": "Contingência por fase de projeto, fase conceito: parcela P90 da infraestrutura",
     "appraisal.contingency.p50.pre_tender": "Contingência por fase de projeto, fase pré-concurso: parcela P50 da infraestrutura",
-    "appraisal.contingency.p90.pre_tender": "Contingência por fase de projeto, fase pré-concurso: parcela P90 da infraestrutura"
+    "appraisal.contingency.p90.pre_tender": "Contingência por fase de projeto, fase pré-concurso: parcela P90 da infraestrutura",
+    "appraisal.backcheck.boardings_per_route_km": "Verificação dos passageiros: embarques por km de linha num dia útil em sistemas construídos (0: sem conjunto de referência)",
+    "appraisal.backcheck.boardings_per_vehicle": "Verificação dos passageiros: embarques por veículo em serviço num dia útil em sistemas construídos (0: sem conjunto de referência)",
+    "benefit.ridership.frequency_elasticity": "Passageiros: elasticidade da frequência (variação dos passageiros de uma linha para uma variação das suas partidas)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

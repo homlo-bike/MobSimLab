@@ -339,7 +339,9 @@
     "d2d708ab": "beoordeling: ENPV, BCR, tarieven",
     "e93a0ad1": "beoordeling: voordeel voor gebruikers, tarieven, bespaarde voertuigkilometers",
     "9c60fcce": "beoordeling: schaduwloon",
-    "804dea0a": "bouwkosten: onvoorzien"
+    "804dea0a": "bouwkosten: onvoorzien",
+    "7b28c03a": "beoordeling: controle van de reizigersaantallen",
+    "f09e4e51": "reizigers uit de vraagberekening: lijnen waarvan de dienstregeling sinds de berekening is veranderd"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Richtlijnen van Evans & Peck volgens Tan en Makwasha (2010, tabel 2, p. 8): 10–15 % bij P50 voor de fase concept; het midden van de bandbreedte wordt gebruikt. Geldt voor de ontwerpfase voorontwerp van de app (2) wanneer onvoorzien per ontwerpfase aan staat.",
     "5e4c9d41": "Richtlijnen van Evans & Peck volgens Tan en Makwasha (2010, tabel 2, p. 8): 25–40 % bij P90 voor de fase concept; het midden van de bandbreedte wordt gebruikt. Geldt voor de ontwerpfase voorontwerp van de app (2) wanneer onvoorzien per ontwerpfase aan staat.",
     "3e25188b": "Richtlijnen van Evans & Peck volgens Tan en Makwasha (2010, tabel 2, p. 8): 3–7 % bij P50 voor de fase vóór aanbesteding; het midden van de bandbreedte wordt gebruikt. Geldt voor de ontwerpfase detailontwerp van de app (3) wanneer onvoorzien per ontwerpfase aan staat.",
-    "4ca7189e": "Richtlijnen van Evans & Peck volgens Tan en Makwasha (2010, tabel 2, p. 8): 5–15 % bij P90 voor de fase vóór aanbesteding; het midden van de bandbreedte wordt gebruikt. Geldt voor de ontwerpfase detailontwerp van de app (3) wanneer onvoorzien per ontwerpfase aan staat."
+    "4ca7189e": "Richtlijnen van Evans & Peck volgens Tan en Makwasha (2010, tabel 2, p. 8): 5–15 % bij P90 voor de fase vóór aanbesteding; het midden van de bandbreedte wordt gebruikt. Geldt voor de ontwerpfase detailontwerp van de app (3) wanneer onvoorzien per ontwerpfase aan staat.",
+    "e89e4136": "Voor deze vervoerwijze is nog geen referentieset uit gebouwde systemen ingelezen, dus haar lijnen tonen geen controle. Voer een laag en hoog in uit gebouwde systemen zoals het project om de lijnen daaraan te toetsen.",
+    "56506abe": "Kogdenko (2011, p. 44, 53, 61–62): ongeveer 1.800 instappen per routekilometer per dag in Jakarta, 2.900 in Beijing en 8.300 in Delhi. Laag en hoog zijn de laagste en hoogste van de drie systemen, geen statistische bandbreedte; een uitkomst daarbuiten lijkt op geen enkel systeem in de referentieset, ze is niet fout.",
+    "b377f525": "Sida Evaluation 06/38 (2006, p. 21): ongeveer 950 instappen per bus per dag bij de BRTC-bussen in Dhaka. Het is één systeem, dus laag en hoog zijn die waarde: verbreed ze met systemen zoals het project.",
+    "00f8dc73": "Levinson en collega’s, Fundamentals of Transportation, 4.1 Transit demand, p. 106, geven +0,5 voor de dienstfrequentie, naast −0,3 voor het tarief. Laag en hoog zijn een schatting van de spreiding en niet uit een bron gelezen (TCRP Report 95 is de primaire bron om te lezen). Een lijn waarvan de werkdagvertrekken sinds de vraagberekening zijn veranderd, krijgt haar reizigers × (vertrekken nu / vertrekken in de berekening) ^ elasticiteit, tot het vraagmodel opnieuw wordt uitgevoerd."
   }
 }

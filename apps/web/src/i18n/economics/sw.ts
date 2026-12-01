@@ -894,4 +894,18 @@ export const economicsSw = {
   "apr.bd.economic": "Kiuchumi",
   "apr.bd.wageNote":
     "Gharama za kiuchumi huhesabu sehemu ya kazi kwa mshahara kivuli: {wage} dhidi ya mishahara iliyolipwa.",
+  "dem.note.frequency":
+    "Imerekebishwa kwa masafa ya safari, si uendeshaji kamili wa mahitaji: njia {n} zinaendesha idadi tofauti ya safari kuliko katika uendeshaji huo, na abiria wake hufuata kwa unyumbufu wa masafa wa {e}. Endesha tena modeli ya mahitaji ili kupata matokeo yake.",
+  "apr.group.backcheck": "Ukaguzi wa idadi ya abiria",
+  "apr.bc.title": "Ukaguzi wa idadi ya abiria",
+  "apr.bc.note":
+    "Upandaji wa kila njia siku ya kazi ukilinganishwa na mifumo iliyojengwa ya njia yake ya usafiri, kutoka maktaba ya dhana. Upandaji huhesabu kila mara abiria anapopanda, uhamisho ukijumuishwa; safari zilizounganishwa huhesabu kila safari mara moja (kutoka uendeshaji wa mahitaji). Matokeo nje ya masafa hayafanani na mfumo wowote katika seti ya marejeo, si kosa.",
+  "apr.bc.boardings": "Upandaji siku ya kazi",
+  "apr.bc.linked": "Safari zilizounganishwa siku ya kazi",
+  "apr.bc.perKm": "Upandaji kwa km ya njia kwa siku",
+  "apr.bc.perVehicle": "Upandaji kwa gari linalotoa huduma kwa siku",
+  "apr.bc.range": "iliyojengwa: {low}–{high}",
+  "apr.bc.noRange": "hakuna seti ya marejeo",
+  "apr.bc.above": "Juu ya kila {mode} iliyojengwa katika seti ya marejeo",
+  "apr.bc.below": "Chini ya kila {mode} iliyojengwa katika seti ya marejeo",
 } satisfies EconomicsMessages;

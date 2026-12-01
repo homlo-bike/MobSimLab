@@ -885,4 +885,18 @@ export const economicsVi = {
   "apr.bd.economic": "Kinh tế",
   "apr.bd.wageNote":
     "Chi phí kinh tế tính phần lao động theo tiền lương bóng: {wage} so với tiền lương đã trả.",
+  "dem.note.frequency":
+    "Điều chỉnh theo tần suất, không phải một lần chạy nhu cầu đầy đủ: {n} tuyến chạy số chuyến khác với lần chạy, và lượng hành khách của chúng thay đổi theo với độ co giãn tần suất {e}. Hãy chạy lại mô hình nhu cầu để có kết quả.",
+  "apr.group.backcheck": "Kiểm tra lượng hành khách",
+  "apr.bc.title": "Kiểm tra lượng hành khách",
+  "apr.bc.note":
+    "Lượt lên xe của từng tuyến trong một ngày làm việc so với các hệ thống đã xây dựng cùng loại hình, lấy từ thư viện giả định. Lượt lên xe tính mỗi lần hành khách lên xe, kể cả chuyển tuyến; chuyến đi liên kết tính mỗi hành trình một lần (từ lần chạy nhu cầu). Kết quả nằm ngoài khoảng không giống hệ thống nào trong tập tham chiếu, đó không phải lỗi.",
+  "apr.bc.boardings": "Lượt lên xe một ngày làm việc",
+  "apr.bc.linked": "Chuyến đi liên kết một ngày làm việc",
+  "apr.bc.perKm": "Lượt lên xe trên mỗi km tuyến mỗi ngày",
+  "apr.bc.perVehicle": "Lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày",
+  "apr.bc.range": "đã xây dựng: {low}–{high}",
+  "apr.bc.noRange": "không có tập tham chiếu",
+  "apr.bc.above": "Cao hơn mọi {mode} đã xây dựng trong tập tham chiếu",
+  "apr.bc.below": "Thấp hơn mọi {mode} đã xây dựng trong tập tham chiếu",
 } satisfies EconomicsMessages;

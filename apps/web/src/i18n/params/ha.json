@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Kuɗin ko-ta-kwana bisa matakin zane, matakin ra'ayi: kason P50 na ababen more rayuwa",
     "appraisal.contingency.p90.concept": "Kuɗin ko-ta-kwana bisa matakin zane, matakin ra'ayi: kason P90 na ababen more rayuwa",
     "appraisal.contingency.p50.pre_tender": "Kuɗin ko-ta-kwana bisa matakin zane, matakin kafin gayyatar neman aiki: kason P50 na ababen more rayuwa",
-    "appraisal.contingency.p90.pre_tender": "Kuɗin ko-ta-kwana bisa matakin zane, matakin kafin gayyatar neman aiki: kason P90 na ababen more rayuwa"
+    "appraisal.contingency.p90.pre_tender": "Kuɗin ko-ta-kwana bisa matakin zane, matakin kafin gayyatar neman aiki: kason P90 na ababen more rayuwa",
+    "appraisal.backcheck.boardings_per_route_km": "Binciken yawan fasinjoji: hawa a kowane km na hanya a ranar aiki a tsare-tsaren da aka gina (0: babu rukunin tunani)",
+    "appraisal.backcheck.boardings_per_vehicle": "Binciken yawan fasinjoji: hawa a kowane abin hawa mai aiki a ranar aiki a tsare-tsaren da aka gina (0: babu rukunin tunani)",
+    "benefit.ridership.frequency_elasticity": "Yawan fasinjoji: sassaucin yawan zirga-zirga (canjin fasinjojin layi saboda canjin tashinsa)"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

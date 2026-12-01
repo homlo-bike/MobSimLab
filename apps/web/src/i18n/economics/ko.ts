@@ -860,4 +860,18 @@ export const economicsKo = {
   "apr.bd.financial": "지불 가격 기준",
   "apr.bd.economic": "경제",
   "apr.bd.wageNote": "경제 비용은 노동 비중을 그림자 임금으로 셉니다: 지불한 임금 대비 {wage}.",
+  "dem.note.frequency":
+    "빈도에 맞춰 조정한 것이며 전체 수요 실행이 아닙니다. {n}개 노선이 실행 때와 다른 운행 횟수로 운영되며, 이용객은 빈도 탄력성 {e}로 이를 따릅니다. 결과를 얻으려면 수요 모형을 다시 실행하세요.",
+  "apr.group.backcheck": "이용객 수 대조",
+  "apr.bc.title": "이용객 수 대조",
+  "apr.bc.note":
+    "각 노선의 평일 승차 수를 가정 라이브러리의 같은 교통수단 건설 완료 시스템과 비교합니다. 승차는 환승을 포함해 이용객이 탈 때마다 세고, 연결 통행은 각 이동을 한 번만 셉니다(수요 실행에서). 범위를 벗어난 결과는 참조 집합의 어떤 시스템과도 다르다는 뜻이며 오류가 아닙니다.",
+  "apr.bc.boardings": "평일 승차 수",
+  "apr.bc.linked": "평일 연결 통행 수",
+  "apr.bc.perKm": "하루 노선 km당 승차 수",
+  "apr.bc.perVehicle": "하루 운행 차량당 승차 수",
+  "apr.bc.range": "건설 완료: {low}–{high}",
+  "apr.bc.noRange": "참조 집합 없음",
+  "apr.bc.above": "참조 집합의 건설 완료된 모든 {mode}보다 높음",
+  "apr.bc.below": "참조 집합의 건설 완료된 모든 {mode}보다 낮음",
 } satisfies EconomicsMessages;

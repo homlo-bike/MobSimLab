@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, konsepsiya bosqichi: infratuzilmaning P50 ulushi",
     "appraisal.contingency.p90.concept": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, konsepsiya bosqichi: infratuzilmaning P90 ulushi",
     "appraisal.contingency.p50.pre_tender": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, tenderdan oldin bosqichi: infratuzilmaning P50 ulushi",
-    "appraisal.contingency.p90.pre_tender": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, tenderdan oldin bosqichi: infratuzilmaning P90 ulushi"
+    "appraisal.contingency.p90.pre_tender": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, tenderdan oldin bosqichi: infratuzilmaning P90 ulushi",
+    "appraisal.backcheck.boardings_per_route_km": "Yo‘lovchilar sonini tekshirish: qurilgan tizimlarda ish kuni marshrut kilometriga chiqishlar (0: havola to‘plami yo‘q)",
+    "appraisal.backcheck.boardings_per_vehicle": "Yo‘lovchilar sonini tekshirish: qurilgan tizimlarda ish kuni xizmatdagi transport vositasiga chiqishlar (0: havola to‘plami yo‘q)",
+    "benefit.ridership.frequency_elasticity": "Yo‘lovchilar soni: chastota elastikligi (liniya reyslari o‘zgarganda uning yo‘lovchilarining o‘zgarishi)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

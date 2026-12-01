@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Fedha za dharura kwa hatua ya usanifu, hatua ya dhana: sehemu ya P50 ya miundombinu",
     "appraisal.contingency.p90.concept": "Fedha za dharura kwa hatua ya usanifu, hatua ya dhana: sehemu ya P90 ya miundombinu",
     "appraisal.contingency.p50.pre_tender": "Fedha za dharura kwa hatua ya usanifu, hatua ya kabla ya zabuni: sehemu ya P50 ya miundombinu",
-    "appraisal.contingency.p90.pre_tender": "Fedha za dharura kwa hatua ya usanifu, hatua ya kabla ya zabuni: sehemu ya P90 ya miundombinu"
+    "appraisal.contingency.p90.pre_tender": "Fedha za dharura kwa hatua ya usanifu, hatua ya kabla ya zabuni: sehemu ya P90 ya miundombinu",
+    "appraisal.backcheck.boardings_per_route_km": "Ukaguzi wa idadi ya abiria: upandaji kwa km ya njia siku ya kazi katika mifumo iliyojengwa (0: hakuna seti ya marejeo)",
+    "appraisal.backcheck.boardings_per_vehicle": "Ukaguzi wa idadi ya abiria: upandaji kwa gari linalotoa huduma siku ya kazi katika mifumo iliyojengwa (0: hakuna seti ya marejeo)",
+    "benefit.ridership.frequency_elasticity": "Idadi ya abiria: unyumbufu wa masafa (badiliko la abiria wa njia kwa badiliko la safari zake)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

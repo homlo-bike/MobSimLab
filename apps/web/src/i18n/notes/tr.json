@@ -339,7 +339,9 @@
     "d2d708ab": "değerlendirme: ENPV, BCR, ücretler",
     "e93a0ad1": "değerlendirme: kullanıcı faydası, ücretler, tasarruf edilen araç-km",
     "9c60fcce": "değerlendirme: gölge ücret",
-    "804dea0a": "inşaat maliyeti: beklenmeyen giderler"
+    "804dea0a": "inşaat maliyeti: beklenmeyen giderler",
+    "7b28c03a": "değerlendirme: yolcu sayısı kontrolü",
+    "f09e4e51": "talep çalıştırması yolcu sayısı: çalıştırmadan beri tarifesi değişen hatlar"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Tan ve Makwasha'nın (2010, tablo 2, s. 8) aktardığı Evans & Peck yönergesi: konsept aşama için P50'de %10–15; aralığın ortası kullanılır. Tasarım aşamasına göre beklenmeyen giderler açıkken uygulamanın ön tasarım aşamasına (2) uygulanır.",
     "5e4c9d41": "Tan ve Makwasha'nın (2010, tablo 2, s. 8) aktardığı Evans & Peck yönergesi: konsept aşama için P90'de %25–40; aralığın ortası kullanılır. Tasarım aşamasına göre beklenmeyen giderler açıkken uygulamanın ön tasarım aşamasına (2) uygulanır.",
     "3e25188b": "Tan ve Makwasha'nın (2010, tablo 2, s. 8) aktardığı Evans & Peck yönergesi: i̇hale öncesi aşama için P50'de %3–7; aralığın ortası kullanılır. Tasarım aşamasına göre beklenmeyen giderler açıkken uygulamanın ayrıntılı tasarım aşamasına (3) uygulanır.",
-    "4ca7189e": "Tan ve Makwasha'nın (2010, tablo 2, s. 8) aktardığı Evans & Peck yönergesi: i̇hale öncesi aşama için P90'de %5–15; aralığın ortası kullanılır. Tasarım aşamasına göre beklenmeyen giderler açıkken uygulamanın ayrıntılı tasarım aşamasına (3) uygulanır."
+    "4ca7189e": "Tan ve Makwasha'nın (2010, tablo 2, s. 8) aktardığı Evans & Peck yönergesi: i̇hale öncesi aşama için P90'de %5–15; aralığın ortası kullanılır. Tasarım aşamasına göre beklenmeyen giderler açıkken uygulamanın ayrıntılı tasarım aşamasına (3) uygulanır.",
+    "e89e4136": "Bu tür için yapılmış sistemlerden henüz bir referans kümesi okunmadı, bu yüzden hatları kontrol göstermiyor. Hatlarını kontrol etmek için projeye benzer yapılmış sistemlerden bir alt ve üst değer girin.",
+    "56506abe": "Kogdenko (2011, s. 44, 53, 61–62): günde güzergâh km başına yaklaşık 1.800 biniş Jakarta'da, 2.900 Beijing'de ve 8.300 Delhi'de. Alt ve üst değer, üç sistemin en düşüğü ve en yükseğidir, istatistiksel bir aralık değildir; bunların dışındaki bir sonuç referans kümesindeki hiçbir sisteme benzemez, yanlış değildir.",
+    "b377f525": "Sida Evaluation 06/38 (2006, s. 21): Dhaka'daki BRTC otobüslerinde günde otobüs başına yaklaşık 950 biniş. Tek bir sistemdir, bu yüzden alt ve üst değer bu değerdir: projeye benzer sistemlerle genişletin.",
+    "00f8dc73": "Levinson ve arkadaşları, Fundamentals of Transportation, 4.1 Transit demand, s. 106, hizmet sıklığı için +0,5, ücret için −0,3 verir. Alt ve üst değer yayılımın bir tahminidir ve bir kaynaktan okunmamıştır (TCRP Report 95 okunacak birincil kaynaktır). Hafta içi seferleri talep çalıştırmasından beri değişen bir hat, talep modeli yeniden çalıştırılana dek yolcu sayısını × (şimdiki seferler / çalıştırmadaki seferler) ^ esneklik olarak alır."
   }
 }

@@ -339,7 +339,9 @@
     "d2d708ab": "évaluation : ENPV, BCR, recettes tarifaires",
     "e93a0ad1": "évaluation : avantage des usagers, recettes tarifaires, véhicules-km économisés",
     "9c60fcce": "évaluation : salaire fictif",
-    "804dea0a": "coût de construction : aléas"
+    "804dea0a": "coût de construction : aléas",
+    "7b28c03a": "évaluation : contrôle de la fréquentation",
+    "f09e4e51": "fréquentation de la simulation de la demande : lignes dont l’horaire a changé depuis la simulation"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Recommandations d’Evans & Peck selon Tan et Makwasha (2010, tableau 2, p. 8) : 10–15 % à P50 pour la phase concept ; le milieu de la fourchette est utilisé. S’applique à la phase avant-projet de l’application (2) quand les aléas par phase d’études sont activés.",
     "5e4c9d41": "Recommandations d’Evans & Peck selon Tan et Makwasha (2010, tableau 2, p. 8) : 25–40 % à P90 pour la phase concept ; le milieu de la fourchette est utilisé. S’applique à la phase avant-projet de l’application (2) quand les aléas par phase d’études sont activés.",
     "3e25188b": "Recommandations d’Evans & Peck selon Tan et Makwasha (2010, tableau 2, p. 8) : 3–7 % à P50 pour la phase avant appel d’offres ; le milieu de la fourchette est utilisé. S’applique à la phase projet détaillé de l’application (3) quand les aléas par phase d’études sont activés.",
-    "4ca7189e": "Recommandations d’Evans & Peck selon Tan et Makwasha (2010, tableau 2, p. 8) : 5–15 % à P90 pour la phase avant appel d’offres ; le milieu de la fourchette est utilisé. S’applique à la phase projet détaillé de l’application (3) quand les aléas par phase d’études sont activés."
+    "4ca7189e": "Recommandations d’Evans & Peck selon Tan et Makwasha (2010, tableau 2, p. 8) : 5–15 % à P90 pour la phase avant appel d’offres ; le milieu de la fourchette est utilisé. S’applique à la phase projet détaillé de l’application (3) quand les aléas par phase d’études sont activés.",
+    "e89e4136": "Aucun ensemble de référence issu de systèmes construits n’a encore été lu pour ce mode, ses lignes n’affichent donc aucun contrôle. Saisissez un minimum et un maximum issus de systèmes construits comparables au projet pour y confronter ses lignes.",
+    "56506abe": "Kogdenko (2011, p. 44, 53, 61–62) : environ 1 800 montées par km de ligne et par jour à Jakarta, 2 900 à Beijing et 8 300 à Delhi. Le minimum et le maximum sont les plus bas et les plus hauts des trois systèmes, pas une fourchette statistique ; un résultat hors de ces bornes ne ressemble à aucun système de l’ensemble de référence, il n’est pas faux.",
+    "b377f525": "Sida Evaluation 06/38 (2006, p. 21) : environ 950 montées par bus et par jour sur les bus de la BRTC à Dhaka. C’est un seul système, le minimum et le maximum valent donc cette valeur : élargissez-les avec des systèmes comparables au projet.",
+    "00f8dc73": "Levinson et collègues, Fundamentals of Transportation, 4.1 Transit demand, p. 106, donnent +0,5 pour la fréquence du service, à côté de −0,3 pour le tarif. Le minimum et le maximum sont une estimation de la dispersion et ne proviennent pas d’une source (TCRP Report 95 est la source primaire à lire). Une ligne dont les départs d’un jour ouvrable ont changé depuis la simulation de la demande reçoit sa fréquentation × (départs actuels / départs de la simulation) ^ élasticité, jusqu’à ce que le modèle de demande soit relancé."
   }
 }

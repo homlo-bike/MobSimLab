@@ -339,7 +339,9 @@
     "d2d708ab": "valutazione: ENPV, BCR, tariffe",
     "e93a0ad1": "valutazione: beneficio degli utenti, tariffe, veicoli-km risparmiati",
     "9c60fcce": "valutazione: salario ombra",
-    "804dea0a": "costo di costruzione: imprevisti"
+    "804dea0a": "costo di costruzione: imprevisti",
+    "7b28c03a": "valutazione: verifica dei passeggeri",
+    "f09e4e51": "passeggeri della simulazione della domanda: linee il cui orario è cambiato dalla simulazione"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Linee guida di Evans & Peck secondo Tan e Makwasha (2010, tabella 2, p. 8): 10–15 % al P50 per la fase concetto; si usa il punto medio dell’intervallo. Si applica alla fase di progetto preliminare dell’app (2) quando gli imprevisti per fase di progettazione sono attivati.",
     "5e4c9d41": "Linee guida di Evans & Peck secondo Tan e Makwasha (2010, tabella 2, p. 8): 25–40 % al P90 per la fase concetto; si usa il punto medio dell’intervallo. Si applica alla fase di progetto preliminare dell’app (2) quando gli imprevisti per fase di progettazione sono attivati.",
     "3e25188b": "Linee guida di Evans & Peck secondo Tan e Makwasha (2010, tabella 2, p. 8): 3–7 % al P50 per la fase pre-gara; si usa il punto medio dell’intervallo. Si applica alla fase di progetto di dettaglio dell’app (3) quando gli imprevisti per fase di progettazione sono attivati.",
-    "4ca7189e": "Linee guida di Evans & Peck secondo Tan e Makwasha (2010, tabella 2, p. 8): 5–15 % al P90 per la fase pre-gara; si usa il punto medio dell’intervallo. Si applica alla fase di progetto di dettaglio dell’app (3) quando gli imprevisti per fase di progettazione sono attivati."
+    "4ca7189e": "Linee guida di Evans & Peck secondo Tan e Makwasha (2010, tabella 2, p. 8): 5–15 % al P90 per la fase pre-gara; si usa il punto medio dell’intervallo. Si applica alla fase di progetto di dettaglio dell’app (3) quando gli imprevisti per fase di progettazione sono attivati.",
+    "e89e4136": "Per questo modo non è stato ancora letto un insieme di riferimento da sistemi realizzati, quindi le sue linee non mostrano alcuna verifica. Inserisca un minimo e un massimo da sistemi realizzati simili al progetto per verificarne le linee.",
+    "56506abe": "Kogdenko (2011, pp. 44, 53, 61–62): circa 1.800 salite per km di linea al giorno a Jakarta, 2.900 a Beijing e 8.300 a Delhi. Il minimo e il massimo sono il più basso e il più alto dei tre sistemi, non un intervallo statistico; un risultato fuori da essi non somiglia a nessun sistema dell’insieme di riferimento, non è sbagliato.",
+    "b377f525": "Sida Evaluation 06/38 (2006, p. 21): circa 950 salite per autobus al giorno sugli autobus della BRTC a Dhaka. È un solo sistema, quindi il minimo e il massimo sono quel valore: li allarghi con sistemi simili al progetto.",
+    "00f8dc73": "Levinson e colleghi, Fundamentals of Transportation, 4.1 Transit demand, p. 106, indicano +0,5 per la frequenza del servizio, accanto a −0,3 per la tariffa. Il minimo e il massimo sono una stima della dispersione e non sono letti da una fonte (il TCRP Report 95 è la fonte primaria da leggere). Una linea le cui corse feriali sono cambiate dalla simulazione della domanda ottiene i suoi passeggeri × (corse ora / corse nella simulazione) ^ elasticità, finché il modello della domanda non viene eseguito di nuovo."
   }
 }

@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Onvoorzien per ontwerpfase, fase concept: P50-aandeel van de infrastructuur",
     "appraisal.contingency.p90.concept": "Onvoorzien per ontwerpfase, fase concept: P90-aandeel van de infrastructuur",
     "appraisal.contingency.p50.pre_tender": "Onvoorzien per ontwerpfase, fase vóór aanbesteding: P50-aandeel van de infrastructuur",
-    "appraisal.contingency.p90.pre_tender": "Onvoorzien per ontwerpfase, fase vóór aanbesteding: P90-aandeel van de infrastructuur"
+    "appraisal.contingency.p90.pre_tender": "Onvoorzien per ontwerpfase, fase vóór aanbesteding: P90-aandeel van de infrastructuur",
+    "appraisal.backcheck.boardings_per_route_km": "Controle van de reizigersaantallen: instappen per routekilometer op een werkdag in gebouwde systemen (0: geen referentieset)",
+    "appraisal.backcheck.boardings_per_vehicle": "Controle van de reizigersaantallen: instappen per voertuig in dienst op een werkdag in gebouwde systemen (0: geen referentieset)",
+    "benefit.ridership.frequency_elasticity": "Reizigers: frequentie-elasticiteit (verandering in de reizigers van een lijn bij een verandering in haar vertrekken)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

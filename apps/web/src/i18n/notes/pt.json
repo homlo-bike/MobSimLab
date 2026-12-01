@@ -339,7 +339,9 @@
     "d2d708ab": "avaliação: ENPV, BCR, tarifas",
     "e93a0ad1": "avaliação: benefício dos utilizadores, tarifas, veículos-km poupados",
     "9c60fcce": "avaliação: salário sombra",
-    "804dea0a": "custo de construção: contingência"
+    "804dea0a": "custo de construção: contingência",
+    "7b28c03a": "avaliação: verificação dos passageiros",
+    "f09e4e51": "passageiros da simulação da procura: linhas cujo horário mudou desde a simulação"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1205,6 +1207,10 @@
     "003eddb3": "Orientação da Evans & Peck segundo Tan e Makwasha (2010, tabela 2, p. 8): 10–15 % em P50 para a fase conceito; usa-se o meio do intervalo. Aplica-se à fase de anteprojeto da aplicação (2) quando a contingência por fase de projeto está ligada.",
     "5e4c9d41": "Orientação da Evans & Peck segundo Tan e Makwasha (2010, tabela 2, p. 8): 25–40 % em P90 para a fase conceito; usa-se o meio do intervalo. Aplica-se à fase de anteprojeto da aplicação (2) quando a contingência por fase de projeto está ligada.",
     "3e25188b": "Orientação da Evans & Peck segundo Tan e Makwasha (2010, tabela 2, p. 8): 3–7 % em P50 para a fase pré-concurso; usa-se o meio do intervalo. Aplica-se à fase de projeto detalhado da aplicação (3) quando a contingência por fase de projeto está ligada.",
-    "4ca7189e": "Orientação da Evans & Peck segundo Tan e Makwasha (2010, tabela 2, p. 8): 5–15 % em P90 para a fase pré-concurso; usa-se o meio do intervalo. Aplica-se à fase de projeto detalhado da aplicação (3) quando a contingência por fase de projeto está ligada."
+    "4ca7189e": "Orientação da Evans & Peck segundo Tan e Makwasha (2010, tabela 2, p. 8): 5–15 % em P90 para a fase pré-concurso; usa-se o meio do intervalo. Aplica-se à fase de projeto detalhado da aplicação (3) quando a contingência por fase de projeto está ligada.",
+    "e89e4136": "Ainda não foi lido um conjunto de referência de sistemas construídos para este modo, pelo que as suas linhas não mostram verificação. Introduza um mínimo e um máximo de sistemas construídos como o projeto para verificar as suas linhas.",
+    "56506abe": "Kogdenko (2011, pp. 44, 53, 61–62): cerca de 1800 embarques por km de linha por dia em Jakarta, 2900 em Beijing e 8300 em Delhi. O mínimo e o máximo são o mais baixo e o mais alto dos três sistemas, não um intervalo estatístico; um resultado fora deles não se assemelha a nenhum sistema do conjunto de referência, não está errado.",
+    "b377f525": "Sida Evaluation 06/38 (2006, p. 21): cerca de 950 embarques por autocarro por dia nos autocarros da BRTC em Dhaka. É um só sistema, pelo que o mínimo e o máximo são esse valor: alargue-os com sistemas como o projeto.",
+    "00f8dc73": "Levinson e colegas, Fundamentals of Transportation, 4.1 Transit demand, p. 106, dão +0,5 para a frequência do serviço, ao lado de −0,3 para a tarifa. O mínimo e o máximo são uma estimativa da dispersão e não são lidos de uma fonte (o TCRP Report 95 é a fonte primária a ler). Uma linha cujas partidas num dia útil mudaram desde a simulação da procura obtém os seus passageiros × (partidas agora / partidas na simulação) ^ elasticidade, até o modelo de procura ser executado de novo."
   }
 }

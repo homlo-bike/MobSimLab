@@ -896,4 +896,18 @@ export const economicsUz = {
   "apr.bd.economic": "Iqtisodiy",
   "apr.bd.wageNote":
     "Iqtisodiy xarajatlar mehnat ulushini soya ish haqida hisoblaydi: to‘langan ish haqiga nisbatan {wage}.",
+  "dem.note.frequency":
+    "Chastotaga moslangan, to‘liq talab hisobi emas: {n} ta liniya hisobdagidan boshqa sondagi reyslarni qatnaydi, ularning yo‘lovchilari {e} chastota elastikligi bilan unga ergashadi. Natijasi uchun talab modelini qayta ishga tushiring.",
+  "apr.group.backcheck": "Yo‘lovchilar sonini tekshirish",
+  "apr.bc.title": "Yo‘lovchilar sonini tekshirish",
+  "apr.bc.note":
+    "Har bir liniyaning ish kunidagi chiqishlari taxminlar kutubxonasidagi shu transport turining qurilgan tizimlari bilan solishtiriladi. Chiqishlar yo‘lovchi chiqqan har safar hisoblanadi, almashishlar ham kiradi; bog‘langan safarlar har bir sayohatni bir marta hisoblaydi (talab hisobidan). Oraliqdan tashqaridagi natija havola to‘plamidagi hech bir tizimga o‘xshamaydi, bu xato emas.",
+  "apr.bc.boardings": "Ish kunidagi chiqishlar",
+  "apr.bc.linked": "Ish kunidagi bog‘langan safarlar",
+  "apr.bc.perKm": "Kuniga marshrut kilometriga chiqishlar",
+  "apr.bc.perVehicle": "Kuniga xizmatdagi transport vositasiga chiqishlar",
+  "apr.bc.range": "qurilgan: {low}–{high}",
+  "apr.bc.noRange": "havola to‘plami yo‘q",
+  "apr.bc.above": "Havola to‘plamidagi barcha qurilgan {mode} tizimlaridan yuqori",
+  "apr.bc.below": "Havola to‘plamidagi barcha qurilgan {mode} tizimlaridan past",
 } satisfies EconomicsMessages;

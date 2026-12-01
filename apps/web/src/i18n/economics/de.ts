@@ -908,4 +908,18 @@ export const economicsDe = {
   "apr.bd.economic": "Volkswirtschaftlich",
   "apr.bd.wageNote":
     "Die volkswirtschaftlichen Kosten setzen den Lohnanteil zum Schattenlohn an: {wage} gegenüber den gezahlten Löhnen.",
+  "dem.note.frequency":
+    "Für die Frequenz angepasst, kein vollständiger Nachfragelauf: {n} Linien verkehren mit einer anderen Zahl von Abfahrten als im Lauf, und ihre Fahrgastzahl folgt mit einer Frequenzelastizität von {e}. Führen Sie das Nachfragemodell erneut aus, um das Ergebnis zu erhalten.",
+  "apr.group.backcheck": "Plausibilitätsprüfung der Fahrgastzahl",
+  "apr.bc.title": "Plausibilitätsprüfung der Fahrgastzahl",
+  "apr.bc.note":
+    "Die Einstiege jeder Linie an einem Werktag im Vergleich zu gebauten Systemen ihrer Verkehrsart aus der Annahmenbibliothek. Einstiege zählen jedes Mal, wenn ein Fahrgast einsteigt, Umstiege eingeschlossen; verknüpfte Fahrten zählen jede Reise einmal (aus dem Nachfragelauf). Ein Ergebnis außerhalb der Spanne gleicht keinem System der Vergleichsmenge, es ist kein Fehler.",
+  "apr.bc.boardings": "Einstiege an einem Werktag",
+  "apr.bc.linked": "Verknüpfte Fahrten an einem Werktag",
+  "apr.bc.perKm": "Einstiege je Streckenkilometer und Tag",
+  "apr.bc.perVehicle": "Einstiege je Fahrzeug im Einsatz und Tag",
+  "apr.bc.range": "gebaut: {low}–{high}",
+  "apr.bc.noRange": "keine Vergleichsmenge",
+  "apr.bc.above": "Über jedem gebauten {mode} der Vergleichsmenge",
+  "apr.bc.below": "Unter jedem gebauten {mode} der Vergleichsmenge",
 } satisfies EconomicsMessages;

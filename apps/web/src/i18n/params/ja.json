@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "設計段階別の予備費、概念段階：インフラのP50の割合",
     "appraisal.contingency.p90.concept": "設計段階別の予備費、概念段階：インフラのP90の割合",
     "appraisal.contingency.p50.pre_tender": "設計段階別の予備費、入札前段階：インフラのP50の割合",
-    "appraisal.contingency.p90.pre_tender": "設計段階別の予備費、入札前段階：インフラのP90の割合"
+    "appraisal.contingency.p90.pre_tender": "設計段階別の予備費、入札前段階：インフラのP90の割合",
+    "appraisal.backcheck.boardings_per_route_km": "利用者数の照合：整備済みシステムの平日の路線km当たり乗車数（0：参照集合なし）",
+    "appraisal.backcheck.boardings_per_vehicle": "利用者数の照合：整備済みシステムの平日の運行車両当たり乗車数（0：参照集合なし）",
+    "benefit.ridership.frequency_elasticity": "利用者数：頻度弾力性（路線の便数の変化に対する利用者数の変化）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

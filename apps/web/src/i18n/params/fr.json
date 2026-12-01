@@ -671,7 +671,10 @@
     "appraisal.contingency.p50.concept": "Aléas par phase d’études, phase concept : part P50 de l’infrastructure",
     "appraisal.contingency.p90.concept": "Aléas par phase d’études, phase concept : part P90 de l’infrastructure",
     "appraisal.contingency.p50.pre_tender": "Aléas par phase d’études, phase avant appel d’offres : part P50 de l’infrastructure",
-    "appraisal.contingency.p90.pre_tender": "Aléas par phase d’études, phase avant appel d’offres : part P90 de l’infrastructure"
+    "appraisal.contingency.p90.pre_tender": "Aléas par phase d’études, phase avant appel d’offres : part P90 de l’infrastructure",
+    "appraisal.backcheck.boardings_per_route_km": "Contrôle de la fréquentation : montées par km de ligne un jour ouvrable dans les systèmes construits (0 : aucun ensemble de référence)",
+    "appraisal.backcheck.boardings_per_vehicle": "Contrôle de la fréquentation : montées par véhicule en service un jour ouvrable dans les systèmes construits (0 : aucun ensemble de référence)",
+    "benefit.ridership.frequency_elasticity": "Fréquentation : élasticité à la fréquence (variation des voyageurs d’une ligne pour une variation de ses départs)"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",
