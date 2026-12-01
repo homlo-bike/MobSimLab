@@ -141,7 +141,7 @@ import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
-import { LiveSelectionContext, type Peer, type Selected, useLive } from "../collab/live";
+import { LiveSelectionContext, type Peer, peerColor, type Selected, useLive } from "../collab/live";
 import { PeerOutlines } from "../collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
@@ -468,20 +468,26 @@ export function Workspace({
   // What is drawn in the project, saved with it a moment after each change.
   const drawings = useDrawings(api, projectId, editable);
   // Who else has the project open and where, and the drawings they save, over one WebSocket (10 §1.2).
+  // Who saved each kind last, for the colour of the check mark's pulse.
+  const savedBy = useRef(new Map<string, string | null>());
   const live = useLive(projectId, !STATIC_VIEWER && !!project, (x) => {
-    if (DRAWING_KINDS.has(x.kind as DrawingKind))
-      drawings.remoteSaved(x.kind as DrawingKind, x.version, x.by?.displayName ?? null);
+    if (!DRAWING_KINDS.has(x.kind as DrawingKind)) return;
+    savedBy.current.set(x.kind, x.by?.id ?? null);
+    drawings.remoteSaved(x.kind as DrawingKind, x.version, x.by?.displayName ?? null);
   });
   // The object selected in the tool in use, which the others see outlined on the map.
   const [selected, setSelected] = useState<Selected | null>(null);
   const people = useMemo(() => peopleOf(live.peers, userId), [live.peers, userId]);
-  // Someone else's drawing loaded here is said for a few seconds, so a tool opening again is no surprise.
-  const [changedNote, setChangedNote] = useState<string | null>(null);
+  // Someone else's drawing loaded here: the save check mark pulses for a few seconds in that person's colour, so a
+  // tool opening again is no surprise. Its tooltip and the screen reader say who saved what.
+  const [changedNote, setChangedNote] = useState<{ text: string; colour: string } | null>(null);
   useEffect(() => {
     const c = drawings.changed;
     if (!c) return;
-    setChangedNote(
-      t("live.changed", {
+    const by = savedBy.current.get(c.kind);
+    setChangedNote({
+      colour: by ? peerColor(by) : "#0284c7",
+      text: t("live.changed", {
         who: c.by ?? t("save.someone"),
         // Not every kind has a name of its own.
         drawing:
@@ -489,7 +495,7 @@ export function Workspace({
             ? t("live.otherData")
             : t(`drawing.${c.kind}` as MessageKey),
       }),
-    );
+    });
     const timer = window.setTimeout(() => setChangedNote(null), 5000);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per change loaded
@@ -1081,6 +1087,7 @@ export function Workspace({
       {project && editable && drawings.loaded && (
         <SaveStatus
           drawings={drawings}
+          pulse={changedNote}
           onRetry={() => {
             onRefreshSession?.();
             drawings.retry();
@@ -1227,15 +1234,6 @@ export function Workspace({
           <button type="button" className="btn btn-pri min-h-10" onClick={drawings.takeTheirs}>
             {t("save.takeTheirs")}
           </button>
-        </div>
-      )}
-      {changedNote && (
-        <div
-          role="status"
-          className="border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950"
-          data-testid="live-changed"
-        >
-          {changedNote}
         </div>
       )}
       {drawings.loadError && (
@@ -1769,7 +1767,16 @@ export function Workspace({
 }
 
 /** Purpose: how the project's drawings stand against the server, beside the project name. */
-function SaveStatus({ drawings, onRetry }: { drawings: Drawings; onRetry: () => void }) {
+function SaveStatus({
+  drawings,
+  onRetry,
+  pulse,
+}: {
+  drawings: Drawings;
+  onRetry: () => void;
+  /** Someone else's save just loaded here: the check mark pulses in their colour, with what they saved. */
+  pulse: { text: string; colour: string } | null;
+}) {
   const { t } = useI18n();
   const s = drawings.status;
   // Changes kept on this device came back on opening: say so for a while.
@@ -1826,16 +1833,26 @@ function SaveStatus({ drawings, onRetry }: { drawings: Drawings; onRetry: () => 
         </span>
       </button>
     );
+  const pulsing = pulse && s === "saved" && !restoredNote;
   return (
     <span
-      title={text}
+      title={pulsing ? pulse.text : text}
       data-tour="save"
       data-save-status={s}
-      className={`inline-flex h-8 w-7 shrink-0 items-center justify-center ${colour}`}
+      data-testid={pulsing ? "live-changed" : undefined}
+      className={`relative inline-flex h-8 w-7 shrink-0 items-center justify-center ${pulsing ? "" : colour}`}
+      style={pulsing ? { color: pulse.colour } : undefined}
     >
-      {icon}
+      {pulsing && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-1 rounded-full opacity-40 motion-safe:animate-ping"
+          style={{ backgroundColor: pulse.colour }}
+        />
+      )}
+      <span className="relative inline-flex">{icon}</span>
       <span role="status" className="sr-only">
-        {text}
+        {pulsing ? pulse.text : text}
       </span>
     </span>
   );
