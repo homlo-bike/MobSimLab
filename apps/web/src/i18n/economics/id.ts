@@ -711,7 +711,8 @@ export const economicsId = {
   "apr.col.project": "Proyek ini",
   "apr.buildRun": "pembangunan + operasi",
   "apr.bd.user": "Manfaat pengguna: waktu, kenyamanan, dan uang yang dihemat (proses permintaan)",
-  "apr.bd.external": "Km mobil yang dihindari: iklim, udara, kebisingan, kecelakaan, dan kemacetan",
+  "apr.bd.external":
+    "Mobil-km yang dihemat: udara, kebisingan, kecelakaan dan kemacetan, disesuaikan dengan negara; dikurangi polusi udara bus diesel baru",
   "apr.bd.capital": "Pembangunan dan penggantian, dikurangi nilai sisa",
   "apr.bd.title": "Manfaat terhadap biaya, semua jalur",
   "apr.bd.note":
@@ -777,4 +778,44 @@ export const economicsId = {
   "tnav.appraisal.uncertainty": "Ketidakpastian dan uji",
   "tnav.appraisal.mca": "Analisis multikriteria",
   "tnav.appraisal.settings": "Pengaturan penilaian",
+  "apr.perBusKm": "{v} per bus-km",
+  "apr.perBusKmUnit": "{currency} per bus diesel-km",
+  "apr.perTonne": "{v} per ton CO2e",
+  "apr.perTonneUnit": "{currency} per ton CO2e pada 2030 (kurs)",
+  "apr.item.carbon": "Iklim, bersih",
+  "apr.bd.carbonCar": "Iklim: gas rumah kaca dari mobil-km yang dihemat",
+  "apr.bd.carbonService": "Iklim: emisi listrik dan bahan bakar layanan baru",
+  "apr.bd.carbonBuild": "Iklim: emisi dari pembangunan jalur",
+  "apr.col.carbon": "Iklim, bersih",
+  "apr.carbon.tonnes":
+    "Gas rumah kaca selama periode: {net} t CO2e dihemat, bersih ({car} t oleh mobil-km yang dihemat, dikurangi {service} t yang dikeluarkan layanan baru dan {build} t oleh konstruksi); {year} t bersih pada tahun pertama operasi.",
+  "apr.carbon.payback": "Karbon konstruksi kembali setelah {years} tahun operasi.",
+  "apr.carbon.noPayback": "Karbon konstruksi tidak kembali dalam periode penilaian.",
+  "apr.note.noEnergy":
+    "Emisi layanan baru sendiri tidak dihitung: aktifkan tabel Energi dan emisi di tabel jaringan.",
+  "apr.sw.carbon": "Nilai karbon: ton bersih yang dihemat",
+  "apr.sw.carbonAt": "{at} per ton pada 2030, bukan {now}",
+  "apr.group.transfer": "Menyesuaikan nilai Eropa dengan negara proyek",
+  "apr.group.carbon": "Gas rumah kaca: nilai karbon dan emisi layanan baru",
+  "apr.group.buildCarbon": "Gas rumah kaca: konstruksi",
+  "apr.carbonSet.1": "Bank Dunia, rendah hingga tinggi",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Bank Investasi Eropa",
+  "apr.carbonSet.4": "Tidak ada (praktik US DOT)",
+  "apr.choice.buildCarbon.0": "Tidak dihitung",
+  "apr.choice.buildCarbon.1": "Dihitung",
+  "apr.carbonApplies": "nilai karbon yang dipakai proyek ini",
+  "apr.carbonNotUsed": "tidak dipakai dengan nilai karbon ini",
+  "apr.buildCarbonOff": "tidak dipakai: karbon konstruksi tidak dihitung",
+  "apr.transferNote": "× {factor} untuk pendapatan negara = {value}",
+  "apr.transferOwn": "nilai Anda sendiri: tidak disesuaikan",
+  "apr.countryIncome":
+    "PDB per kapita negara proyek adalah {country} $ internasional dibandingkan {eu} di UE (rasio {ratio}, Bank Dunia); biaya eksternal Eropa disesuaikan dengannya.",
+  "apr.countryIncomeNone":
+    "PDB per kapita negara tidak diketahui, sehingga biaya eksternal tetap pada nilai Eropa.",
+  "apr.gridFrom.project": "Listrik layanan baru dihitung dengan nilai Anda sendiri, {value} kg CO2e per kWh.",
+  "apr.gridFrom.country":
+    "Listrik layanan baru dihitung dengan jaringan listrik negara, {value} kg CO2e per kWh (Our World in Data, dari Ember).",
+  "apr.gridFrom.library":
+    "Jaringan listrik negara tidak diketahui, sehingga listrik layanan baru dihitung dengan nilai pustaka, {value} kg CO2e per kWh.",
 } satisfies EconomicsMessages;

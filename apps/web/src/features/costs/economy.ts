@@ -20,6 +20,8 @@ export interface WbCountry {
   name: string;
   /** World Bank income group (HIC, UMC, LMC, LIC), or null when unclassified; absent from older answers. */
   income?: string | null;
+  /** World Bank region (EAS, ECS, LCN, MEA, NAC, SAS, SSF), or null; absent from older answers. */
+  region?: string | null;
 }
 
 /** Purpose: a country's name in the app language (from its ISO 3166 code), or the World Bank's English name. */

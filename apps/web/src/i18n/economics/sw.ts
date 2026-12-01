@@ -718,7 +718,8 @@ export const economicsSw = {
   "apr.col.project": "Mradi huu",
   "apr.buildRun": "Ujenzi + uendeshaji",
   "apr.bd.user": "Manufaa kwa watumiaji: muda, starehe na pesa zilizookolewa (uendeshaji wa mahitaji)",
-  "apr.bd.external": "Uendeshaji mdogo wa magari: hali ya hewa, hewa, kelele, ajali, msongamano",
+  "apr.bd.external":
+    "Gari-km zilizookolewa: hewa, kelele, ajali na msongamano, zimerekebishwa kwa nchi; ukiondoa uchafuzi wa hewa wa mabasi mapya ya dizeli",
   "apr.bd.capital": "Ujenzi na ukarabati, toa thamani iliyobaki",
   "apr.bd.title": "Manufaa dhidi ya gharama, njia zote",
   "apr.bd.note":
@@ -784,4 +785,44 @@ export const economicsSw = {
   "tnav.appraisal.uncertainty": "Kutokuwa na uhakika na majaribio",
   "tnav.appraisal.mca": "Uchambuzi wa vigezo vingi",
   "tnav.appraisal.settings": "Mipangilio ya tathmini",
+  "apr.perBusKm": "{v} kwa kila basi-km",
+  "apr.perBusKmUnit": "{currency} kwa kila basi la dizeli-km",
+  "apr.perTonne": "{v} kwa kila tani ya CO2e",
+  "apr.perTonneUnit": "{currency} kwa kila tani ya CO2e mwaka 2030 (kiwango cha ubadilishaji)",
+  "apr.item.carbon": "Tabianchi, halisi",
+  "apr.bd.carbonCar": "Tabianchi: gesi joto za gari-km zilizookolewa",
+  "apr.bd.carbonService": "Tabianchi: uzalishaji wa umeme na mafuta wa huduma mpya",
+  "apr.bd.carbonBuild": "Tabianchi: uzalishaji wa ujenzi wa njia",
+  "apr.col.carbon": "Tabianchi, halisi",
+  "apr.carbon.tonnes":
+    "Gesi joto katika kipindi: tani {net} CO2e zimeokolewa, halisi (tani {car} kwa gari-km zilizookolewa, ukiondoa tani {service} zinazotolewa na huduma mpya na tani {build} za ujenzi); tani {year} halisi katika mwaka wa kwanza wa uendeshaji.",
+  "apr.carbon.payback": "Kaboni ya ujenzi inarudishwa baada ya miaka {years} ya uendeshaji.",
+  "apr.carbon.noPayback": "Kaboni ya ujenzi hairudishwi ndani ya kipindi cha tathmini.",
+  "apr.note.noEnergy":
+    "Uzalishaji wa huduma mpya yenyewe haujahesabiwa: washa jedwali la Nishati na uzalishaji katika majedwali ya mtandao.",
+  "apr.sw.carbon": "Thamani ya kaboni: tani halisi zilizookolewa",
+  "apr.sw.carbonAt": "{at} kwa tani mwaka 2030 badala ya {now}",
+  "apr.group.transfer": "Kurekebisha thamani za Ulaya kwa nchi ya mradi",
+  "apr.group.carbon": "Gesi joto: thamani ya kaboni na uzalishaji wa huduma mpya",
+  "apr.group.buildCarbon": "Gesi joto: ujenzi",
+  "apr.carbonSet.1": "Benki ya Dunia, chini hadi juu",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Benki ya Uwekezaji ya Ulaya",
+  "apr.carbonSet.4": "Hakuna (desturi ya US DOT)",
+  "apr.choice.buildCarbon.0": "Imeachwa",
+  "apr.choice.buildCarbon.1": "Imehesabiwa",
+  "apr.carbonApplies": "thamani ya kaboni inayotumiwa na mradi huu",
+  "apr.carbonNotUsed": "haitumiki kwa thamani hii ya kaboni",
+  "apr.buildCarbonOff": "haitumiki: kaboni ya ujenzi imeachwa",
+  "apr.transferNote": "× {factor} kwa kipato cha nchi = {value}",
+  "apr.transferOwn": "thamani yako mwenyewe: haijarekebishwa",
+  "apr.countryIncome":
+    "Pato la taifa kwa kila mtu la nchi ya mradi ni $ {country} za kimataifa dhidi ya {eu} katika EU (uwiano {ratio}, Benki ya Dunia); gharama za nje za Ulaya zinarekebishwa kwa hilo.",
+  "apr.countryIncomeNone":
+    "Pato la taifa kwa kila mtu la nchi halijulikani, kwa hiyo gharama za nje zinabaki katika thamani za Ulaya.",
+  "apr.gridFrom.project": "Umeme wa huduma mpya unahesabiwa kwa thamani yako ya kg {value} CO2e kwa kWh.",
+  "apr.gridFrom.country":
+    "Umeme wa huduma mpya unahesabiwa kwa gridi ya nchi, kg {value} CO2e kwa kWh (Our World in Data, kutoka Ember).",
+  "apr.gridFrom.library":
+    "Gridi ya nchi haijulikani, kwa hiyo umeme wa huduma mpya unahesabiwa kwa thamani ya maktaba ya kg {value} CO2e kwa kWh.",
 } satisfies EconomicsMessages;

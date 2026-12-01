@@ -30,8 +30,39 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    the construction years; each asset class is bought again at the end of its life and its remaining value comes
    back in the last year (straight line). From opening: operating cost, fare revenue (net of collection cost, from
    the fare revenue model's draws), the users' benefit (growing with ridership and the value of time), the
-   car-km saved times the external costs a car-km (climate, air pollution, noise, accidents, congestion), and GDP
+   car-km saved times the external costs a car-km (air pollution, noise, accidents, congestion), the climate value
+   of the tonnes CO2e saved less those the new service and its construction emit (below), and GDP
    growth from agglomeration (benefit tables, the only wider benefit added, as in ADR-0040).
+   **Fitting European values to the country (issue #300).** The external costs a car-km are European averages.
+   Each is multiplied by (GDP per head at PPP of the country ÷ the EU's) ^ ε, the benefit transfer of the OECD's
+   mortality risk valuation, with an income elasticity ε per cost type (`appraisal.transfer.*`: 1.0 for air
+   pollution, noise and accidents, 0.8 for congestion, which is valued by time; drawn in the Monte Carlo run
+   with a tornado bar each). GDP per head is the World Bank's NY.GDP.PCAP.PP.KD for the country and for the EU
+   (EUU), read by the API (`GET /api/economy/appraisal`, kept for the project). Climate is not scaled: a tonne
+   does the same harm anywhere. A value the project sets is not scaled, and ε = 0 keeps the European value.
+   The settings show the factor and the result beside each European value.
+   **Greenhouse gases (issue #301).** Climate is tonnes × the value of a tonne in the calendar year
+   (`appraisal.start_year` places year 1). A project setting picks the value set (`appraisal.carbon.set`): the
+   World Bank's low and high shadow prices (2024 guidance note: US$ 50 and 100 in 2030 in 2017 dollars, +2.25 %
+   a year; the default, as the most used for projects outside Europe; the Monte Carlo run draws between them),
+   UK DESNZ (£280 central in 2030, £2020, +1.51 % a year), the EIB (€250 in 2030, €2016, +5.99 % a year after
+   2030) or none (US DOT since 2025). Each set's value in 2030 is held in 2023 US$ and converted at the
+   exchange rate, not at PPP, since a tonne is valued the same anywhere. The car side is car-km × kg CO2e a
+   car-km (`appraisal.car_co2e_kg_per_km`, 0.21 well to wheel, DESNZ 2024); the service side is the energy
+   table's electricity × the grid's intensity (the project's own value, else the country's latest from Our World
+   in Data's energy dataset, Ember, else the library's), optionally falling a year after opening
+   (`appraisal.grid_decline`, 0 by default), plus its diesel well to wheel. The energy table must be on; without
+   it the appraisal says the service's own emissions are not counted. The air pollution of diesel bus-km
+   (`appraisal.external.bus_air_pollution`, scaled like a car's) is taken off the benefit. The results show the
+   tonnes saved by the car-km, emitted by the service and by construction, net over the period and in the first
+   year of operation. The switching value of the carbon price moves every year's value by one share (the World
+   Bank's switching value at a constant growth) and is shown as the value a tonne in 2030 at which the ENPV is 0.
+   **Construction carbon (issue #334).** The cost tables' new structures and stations (re-used ones left out) are
+   multiplied by tonnes CO2e per km at grade, elevated, on viaduct or bridge and in tunnel, and per station at
+   grade, elevated or underground (`appraisal.build_carbon.*`, educated guesses from life-cycle studies of
+   3,300–7,300 t a km of line, to be read from the sources). They are emitted evenly over the years of works,
+   valued with the same carbon value, shown as their own row and switched off by `appraisal.build_carbon.count`.
+   The carbon payback is the years of operation until the tonnes saved less the service's add up to them.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on
@@ -69,8 +100,8 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    external costs from their ranges. The timeline, discount rates and conversion factor are the planner's choice
    and stay fixed.
 6. **Sensitivity.** A tornado chart of the ENPV with each value at its low and high, the others at the medium; the
-   switching values of construction cost, operating cost, ridership, the users' benefit and GDP growth (the ENPV is
-   linear in each); and the standard tests of 09 §3.4 (construction +20 % and +40 %, ridership −20 %, opening two
+   switching values of construction cost, operating cost, ridership, the users' benefit, GDP growth and the carbon
+   value (the ENPV is linear in each); and the standard tests of 09 §3.4 (construction +20 % and +40 %, ridership −20 %, opening two
    years later, operating cost +10 %), a 60-year appraisal period (`appraisal.test.period_long`, UK TAG unit A1.1;
    the high value of the period is 60 as well), and the ENPV at the discount rates other guides ask for, each as one rate
    for every year: 5 % (EU guide, cohesion countries), 7 % (US DOT) and 9 % (Asian Development Bank), kept in
@@ -99,8 +130,13 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
   the road users' time saved.
 - The demand model's fare (`demand.mode.fare_usd`) and the fare revenue table's fares are set separately; keep them
   close.
-- Emissions of the buses and trains themselves are not yet counted against the car-km saved.
+- Emissions of the buses and trains themselves count against the car-km saved only when the energy table is on.
 - The external cost values are European averages from the Handbook on the external costs of transport (2019),
-  marked `unverified`; they differ a lot between countries, so replace them with local values where known.
+  marked `unverified`, scaled to the country by income only: physical rates that differ (more crashes or older
+  cars per km) are not yet fitted (issue #313).
+- The income transfer and the construction carbon change the results of projects outside the EU, and the
+  service's own emissions lower the climate benefit of every project: both correct known errors (#294, rule 3).
+  The old single climate value a car-km (`appraisal.external.climate`) is gone; a project value of it is no
+  longer read.
 - Demand runs made before this change have no `appraisal` block; run the demand model again to count the users'
   benefit.

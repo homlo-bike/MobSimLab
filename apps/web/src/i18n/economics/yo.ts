@@ -703,7 +703,8 @@ export const economicsYo = {
   "apr.col.project": "Iṣẹ́ àkànṣe yìí",
   "apr.buildRun": "Ìkọ́lé + ìṣiṣẹ́",
   "apr.bd.user": "Àǹfààní fún àwọn olùlò: àkókò, ìtùnú àti owó tí a fipamọ́ (ìṣiṣẹ́ ìbéèrè)",
-  "apr.bd.external": "Wíwakọ̀ ayọ́kẹ́lẹ́ tí ó dínkù: ojú ọjọ́, afẹ́fẹ́, ariwo, ìjàm̀bá, ọ̀pọ̀ ọkọ̀",
+  "apr.bd.external":
+    "Mọ́tò-km tí a fi pamọ́: afẹ́fẹ́, ariwo, ìjàm̀bá àti súnkẹrẹ-fàkẹrẹ, tí a ṣe déédé fún orílẹ̀-èdè náà; yọ ìbàjẹ́ afẹ́fẹ́ àwọn bọ́ọ̀sì díésẹ́lì tuntun kúrò",
   "apr.bd.capital": "Ìkọ́lé àti ìsọdọ̀tun, yọ iye tí ó kù kúrò",
   "apr.bd.title": "Àǹfààní sí iye owó, gbogbo ìlà",
   "apr.bd.note":
@@ -769,4 +770,44 @@ export const economicsYo = {
   "tnav.appraisal.uncertainty": "Àìdánilójú àti ìdánwò",
   "tnav.appraisal.mca": "Ìtúpalẹ̀ ọ̀pọ̀ àmì-ìdíwọ̀n",
   "tnav.appraisal.settings": "Ètò ìgbéléwọ̀n",
+  "apr.perBusKm": "{v} fún bọ́ọ̀sì-km kọ̀ọ̀kan",
+  "apr.perBusKmUnit": "{currency} fún bọ́ọ̀sì díésẹ́lì-km kọ̀ọ̀kan",
+  "apr.perTonne": "{v} fún tọ́ọ̀nù CO2e kọ̀ọ̀kan",
+  "apr.perTonneUnit": "{currency} fún tọ́ọ̀nù CO2e kọ̀ọ̀kan ní 2030 (òṣùwọ̀n pàṣípààrọ̀)",
+  "apr.item.carbon": "Ojú ọjọ́, àpapọ̀",
+  "apr.bd.carbonCar": "Ojú ọjọ́: gáàsì ilé-ewéko ti mọ́tò-km tí a fi pamọ́",
+  "apr.bd.carbonService": "Ojú ọjọ́: èéfín iná mànàmáná àti epo iṣẹ́ tuntun",
+  "apr.bd.carbonBuild": "Ojú ọjọ́: èéfín kíkọ́ ọ̀nà náà",
+  "apr.col.carbon": "Ojú ọjọ́, àpapọ̀",
+  "apr.carbon.tonnes":
+    "Gáàsì ilé-ewéko ní àsìkò náà: t {net} CO2e tí a fi pamọ́, àpapọ̀ ({car} t láti mọ́tò-km tí a fi pamọ́, yọ {service} t tí iṣẹ́ tuntun ń tú jáde àti {build} t láti ìkọ́lé kúrò); {year} t àpapọ̀ ní ọdún àkọ́kọ́ iṣẹ́.",
+  "apr.carbon.payback": "Kábọ́ọ̀nù ìkọ́lé máa ń sanpadà lẹ́yìn ọdún {years} iṣẹ́.",
+  "apr.carbon.noPayback": "Kábọ́ọ̀nù ìkọ́lé kò sanpadà láàárín àsìkò àyẹ̀wò.",
+  "apr.note.noEnergy":
+    "A kò ka èéfín iṣẹ́ tuntun fúnra rẹ̀: tan tábìlì Agbára àti èéfín nínú àwọn tábìlì nẹ́tíwọ̀ọ̀kì.",
+  "apr.sw.carbon": "Iye kábọ́ọ̀nù: tọ́ọ̀nù àpapọ̀ tí a fi pamọ́",
+  "apr.sw.carbonAt": "{at} fún tọ́ọ̀nù kan ní 2030 dípò {now}",
+  "apr.group.transfer": "Ṣíṣe àwọn iye Yúróòpù déédé fún orílẹ̀-èdè iṣẹ́ náà",
+  "apr.group.carbon": "Gáàsì ilé-ewéko: iye kábọ́ọ̀nù àti èéfín iṣẹ́ tuntun",
+  "apr.group.buildCarbon": "Gáàsì ilé-ewéko: ìkọ́lé",
+  "apr.carbonSet.1": "Báǹkì Àgbáyé, láti kékeré sí gíga",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Báǹkì Ìdókòwò Yúróòpù",
+  "apr.carbonSet.4": "Kò sí (àṣà US DOT)",
+  "apr.choice.buildCarbon.0": "A fi sílẹ̀",
+  "apr.choice.buildCarbon.1": "A kà á",
+  "apr.carbonApplies": "iye kábọ́ọ̀nù tí iṣẹ́ yìí ń lò",
+  "apr.carbonNotUsed": "a kò lò ó pẹ̀lú iye kábọ́ọ̀nù yìí",
+  "apr.buildCarbonOff": "a kò lò ó: a fi kábọ́ọ̀nù ìkọ́lé sílẹ̀",
+  "apr.transferNote": "× {factor} fún owó-wíwọlé orílẹ̀-èdè = {value}",
+  "apr.transferOwn": "iye tìrẹ: a kò ṣe é déédé",
+  "apr.countryIncome":
+    "GDP fún ẹnìkọ̀ọ̀kan ti orílẹ̀-èdè iṣẹ́ náà jẹ́ $ {country} àgbáyé ní ìfiwéra pẹ̀lú {eu} ní EU (ìpín {ratio}, Báǹkì Àgbáyé); a fi í ṣe àwọn iye owó ìta Yúróòpù déédé.",
+  "apr.countryIncomeNone":
+    "A kò mọ GDP fún ẹnìkọ̀ọ̀kan ti orílẹ̀-èdè náà, nítorí náà àwọn iye owó ìta wà ní iye Yúróòpù wọn.",
+  "apr.gridFrom.project": "A ka iná mànàmáná iṣẹ́ tuntun ní iye tìrẹ, kg {value} CO2e fún kWh kọ̀ọ̀kan.",
+  "apr.gridFrom.country":
+    "A ka iná mànàmáná iṣẹ́ tuntun ní grid orílẹ̀-èdè náà, kg {value} CO2e fún kWh kọ̀ọ̀kan (Our World in Data, láti Ember).",
+  "apr.gridFrom.library":
+    "A kò mọ grid orílẹ̀-èdè náà, nítorí náà a ka iná mànàmáná iṣẹ́ tuntun ní iye ibi-ìkàwé, kg {value} CO2e fún kWh kọ̀ọ̀kan.",
 } satisfies EconomicsMessages;

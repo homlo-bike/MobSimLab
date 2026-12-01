@@ -694,7 +694,8 @@ export const economicsJa = {
   "apr.col.project": "このプロジェクト",
   "apr.buildRun": "建設 + 運行",
   "apr.bd.user": "利用者便益：節約した時間、快適さ、お金（需要の実行）",
-  "apr.bd.external": "削減された自動車走行キロ：気候、大気、騒音、事故、渋滞",
+  "apr.bd.external":
+    "削減された自動車走行 km：大気、騒音、事故、渋滞（国に合わせて調整）、新しいディーゼルバスの大気汚染を差し引き",
   "apr.bd.capital": "建設と更新（残存価値を控除）",
   "apr.bd.title": "便益と費用、全路線",
   "apr.bd.note":
@@ -760,4 +761,43 @@ export const economicsJa = {
   "tnav.appraisal.uncertainty": "不確実性とテスト",
   "tnav.appraisal.mca": "多基準分析",
   "tnav.appraisal.settings": "評価の設定",
+  "apr.perBusKm": "バス走行 km あたり {v}",
+  "apr.perBusKmUnit": "ディーゼルバス走行 km あたり {currency}",
+  "apr.perTonne": "CO2e 1 トンあたり {v}",
+  "apr.perTonneUnit": "2030 年の CO2e 1 トンあたり {currency}（為替レート）",
+  "apr.item.carbon": "気候、純額",
+  "apr.bd.carbonCar": "気候：削減された自動車走行 km の温室効果ガス",
+  "apr.bd.carbonService": "気候：新サービスの電力と燃料による排出",
+  "apr.bd.carbonBuild": "気候：路線建設による排出",
+  "apr.col.carbon": "気候、純額",
+  "apr.carbon.tonnes":
+    "評価期間中の温室効果ガス：純削減 {net} t CO2e（削減された自動車走行 km による {car} t から、新サービスの排出 {service} t と建設の排出 {build} t を差し引き）。運行初年度は純 {year} t。",
+  "apr.carbon.payback": "建設による排出は運行 {years} 年で回収されます。",
+  "apr.carbon.noPayback": "建設による排出は評価期間内に回収されません。",
+  "apr.note.noEnergy":
+    "新サービス自身の排出は計上されていません：ネットワーク表で「エネルギーと排出」表をオンにしてください。",
+  "apr.sw.carbon": "炭素価値：純削減トン数",
+  "apr.sw.carbonAt": "2030 年に 1 トンあたり {now} ではなく {at}",
+  "apr.group.transfer": "欧州の値をプロジェクト国に合わせる",
+  "apr.group.carbon": "温室効果ガス：炭素価値と新サービスの排出",
+  "apr.group.buildCarbon": "温室効果ガス：建設",
+  "apr.carbonSet.1": "世界銀行、低から高",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "欧州投資銀行",
+  "apr.carbonSet.4": "なし（US DOT の慣行）",
+  "apr.choice.buildCarbon.0": "除外",
+  "apr.choice.buildCarbon.1": "計上",
+  "apr.carbonApplies": "このプロジェクトが使う炭素価値",
+  "apr.carbonNotUsed": "この炭素価値では使われません",
+  "apr.buildCarbonOff": "使われません：建設による排出は除外されています",
+  "apr.transferNote": "国の所得に応じて × {factor} = {value}",
+  "apr.transferOwn": "独自の値：調整しません",
+  "apr.countryIncome":
+    "プロジェクト国の 1 人あたり GDP は {country} 国際ドル、EU は {eu}（比 {ratio}、世界銀行）。欧州の外部費用はこれで調整されます。",
+  "apr.countryIncomeNone": "国の 1 人あたり GDP が不明なため、外部費用は欧州の値のままです。",
+  "apr.gridFrom.project": "新サービスの電力は独自の値 kWh あたり {value} kg CO2e で計上されます。",
+  "apr.gridFrom.country":
+    "新サービスの電力は国の電力網の値 kWh あたり {value} kg CO2e で計上されます（Our World in Data、Ember による）。",
+  "apr.gridFrom.library":
+    "国の電力網が不明なため、新サービスの電力はライブラリの値 kWh あたり {value} kg CO2e で計上されます。",
 } satisfies EconomicsMessages;

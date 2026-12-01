@@ -726,7 +726,8 @@ export const economicsAr = {
   "apr.col.project": "هذا المشروع",
   "apr.buildRun": "البناء + التشغيل",
   "apr.bd.user": "منافع المستخدمين: الوقت والراحة والمال الموفَّر (تشغيل الطلب)",
-  "apr.bd.external": "تقليل قيادة السيارات: المناخ والهواء والضوضاء والحوادث والازدحام",
+  "apr.bd.external":
+    "كم السيارات الموفّرة: الهواء والضوضاء والحوادث والازدحام، معدّلة حسب البلد؛ مطروحًا منها تلوث الهواء من حافلات الديزل الجديدة",
   "apr.bd.capital": "البناء والتجديد، ناقص القيمة المتبقية",
   "apr.bd.title": "المنافع مقابل التكاليف، كل الخطوط",
   "apr.bd.note":
@@ -792,4 +793,44 @@ export const economicsAr = {
   "tnav.appraisal.uncertainty": "عدم اليقين والاختبارات",
   "tnav.appraisal.mca": "التحليل متعدد المعايير",
   "tnav.appraisal.settings": "إعدادات التقييم",
+  "apr.perBusKm": "{v} لكل كم حافلة",
+  "apr.perBusKmUnit": "{currency} لكل كم حافلة ديزل",
+  "apr.perTonne": "{v} لكل طن CO2e",
+  "apr.perTonneUnit": "{currency} لكل طن CO2e في 2030 (بسعر الصرف)",
+  "apr.item.carbon": "المناخ، صافٍ",
+  "apr.bd.carbonCar": "المناخ: غازات الدفيئة من كم السيارات الموفّرة",
+  "apr.bd.carbonService": "المناخ: انبعاثات كهرباء ووقود الخدمة الجديدة",
+  "apr.bd.carbonBuild": "المناخ: انبعاثات بناء الخط",
+  "apr.col.carbon": "المناخ، صافٍ",
+  "apr.carbon.tonnes":
+    "غازات الدفيئة خلال الفترة: {net} طن CO2e موفّرة صافية ({car} طن من كم السيارات الموفّرة، مطروحًا منها {service} طن تبعثها الخدمة الجديدة و{build} طن من البناء)؛ {year} طن صافية في السنة الأولى من التشغيل.",
+  "apr.carbon.payback": "يُستردّ كربون البناء بعد {years} سنة من التشغيل.",
+  "apr.carbon.noPayback": "لا يُستردّ كربون البناء خلال فترة التقييم.",
+  "apr.note.noEnergy":
+    "لا تُحسب انبعاثات الخدمة الجديدة نفسها: شغّل جدول الطاقة والانبعاثات في جداول الشبكة.",
+  "apr.sw.carbon": "قيمة الكربون: الأطنان الصافية الموفّرة",
+  "apr.sw.carbonAt": "{at} لكل طن في 2030 بدلًا من {now}",
+  "apr.group.transfer": "ملاءمة القيم الأوروبية لبلد المشروع",
+  "apr.group.carbon": "غازات الدفيئة: قيمة الكربون وانبعاثات الخدمة الجديدة",
+  "apr.group.buildCarbon": "غازات الدفيئة: البناء",
+  "apr.carbonSet.1": "البنك الدولي، من المنخفض إلى المرتفع",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "بنك الاستثمار الأوروبي",
+  "apr.carbonSet.4": "لا شيء (ممارسة US DOT)",
+  "apr.choice.buildCarbon.0": "مستبعد",
+  "apr.choice.buildCarbon.1": "محسوب",
+  "apr.carbonApplies": "قيمة الكربون التي يستخدمها هذا المشروع",
+  "apr.carbonNotUsed": "غير مستخدمة مع قيمة الكربون هذه",
+  "apr.buildCarbonOff": "غير مستخدمة: كربون البناء مستبعد",
+  "apr.transferNote": "× {factor} لدخل البلد = {value}",
+  "apr.transferOwn": "قيمتك الخاصة: بلا تعديل",
+  "apr.countryIncome":
+    "نصيب الفرد من الناتج المحلي الإجمالي في بلد المشروع {country} دولار دولي مقابل {eu} في الاتحاد الأوروبي (النسبة {ratio}، البنك الدولي)؛ وتُعدّل به التكاليف الخارجية الأوروبية.",
+  "apr.countryIncomeNone":
+    "نصيب الفرد من الناتج المحلي الإجمالي في البلد غير معروف، لذا تبقى التكاليف الخارجية على قيمها الأوروبية.",
+  "apr.gridFrom.project": "تُحسب كهرباء الخدمة الجديدة بقيمتك الخاصة {value} كغ CO2e لكل كيلوواط ساعة.",
+  "apr.gridFrom.country":
+    "تُحسب كهرباء الخدمة الجديدة بشبكة البلد، {value} كغ CO2e لكل كيلوواط ساعة (Our World in Data، عن Ember).",
+  "apr.gridFrom.library":
+    "شبكة البلد غير معروفة، لذا تُحسب كهرباء الخدمة الجديدة بقيمة المكتبة {value} كغ CO2e لكل كيلوواط ساعة.",
 } satisfies EconomicsMessages;

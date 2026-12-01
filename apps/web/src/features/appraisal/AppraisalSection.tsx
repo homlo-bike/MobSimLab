@@ -12,7 +12,16 @@ import type { Estimate as CostEstimate } from "../costs/model";
 import type { DemandRidership } from "../demand/ridership";
 import type { FareInput } from "../fares/model";
 import { type PreferencesDoc, withPref } from "../../workspace/preferences";
-import { appraisalLines, mcaLines, uncostedLines } from "./inputs";
+import {
+  type AppraisalFacts,
+  appraisalLines,
+  countryFacts,
+  mcaLines,
+  uncostedLines,
+  withEnergyAndBuild,
+} from "./inputs";
+import type { EnergyEstimate } from "../energy/types";
+import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
 import { TablePart } from "../tables/sections";
 import {
   type Appraisal,
@@ -39,6 +48,15 @@ import {
   type Present,
   type TornadoBar,
   socialRateKey,
+  BUILD_CARBON,
+  BUS_AIR,
+  CARBON_SET,
+  CARBON_SETS,
+  carbonSetOf,
+  central,
+  type CountryFacts,
+  EXTERNAL,
+  transferFactor,
 } from "./model";
 
 interface Props {
@@ -46,7 +64,18 @@ interface Props {
    * From the cost tables: the estimate, its currency, the World Bank income group of the country (HIC, UMC,
    * LMC, LIC, or null) and units per int. $.
    */
-  costs: { estimate: CostEstimate; currency: string | null; income: string | null; perIntl: number } | null;
+  costs: {
+    estimate: CostEstimate;
+    currency: string | null;
+    income: string | null;
+    perIntl: number;
+    /** Units per 2023 US$ at the exchange rate (carbon values); perIntl when absent. */
+    perUsd?: number;
+  } | null;
+  /** The energy table's estimate (null: off or not ready), for the service's own emissions. */
+  energy?: EnergyEstimate | null;
+  /** What the API knows of the project's country (income, grid), null while unknown. */
+  facts?: AppraisalFacts | null;
   /** The benefit tables' estimate (ridership, GDP growth, access). */
   benefits: BenefitEstimate | null;
   /** The fare revenue table's input (null until it has priced the lines). */
@@ -93,6 +122,8 @@ export function AppraisalSection({
   costs,
   benefits,
   fares,
+  energy = null,
+  facts = null,
   demand,
   preferences,
   onPreferences,
@@ -104,14 +135,28 @@ export function AppraisalSection({
   const prefs = preferences?.values;
   const faresOwn = fares?.own;
   const lines = useMemo(
-    () => appraisalLines(costs?.estimate ?? null, benefits, demand, prefs, faresOwn),
-    [costs?.estimate, benefits, demand, prefs, faresOwn],
+    () =>
+      withEnergyAndBuild(
+        appraisalLines(costs?.estimate ?? null, benefits, demand, prefs, faresOwn),
+        energy,
+        costs?.estimate ?? null,
+      ),
+    [costs?.estimate, benefits, demand, prefs, faresOwn, energy],
   );
   const perIntl = costs?.perIntl ?? 1;
+  const perUsd = costs?.perUsd ?? perIntl;
   const income = costs?.income ?? null;
+  const ownGrid = energyOwn(GRID, "*", prefs);
+  const country = useMemo(
+    () => countryFacts(facts, ownGrid, libraryRange(GRID, "bus")?.central ?? 0),
+    [facts, ownGrid],
+  );
   const result = useMemo(
-    () => (costs && lines.length ? appraise({ lines, fares, prefs, perIntl, income }, draws) : null),
-    [costs, lines, fares, prefs, perIntl, income, draws],
+    () =>
+      costs && lines.length
+        ? appraise({ lines, fares, prefs, perIntl, perUsd, income, country }, draws)
+        : null,
+    [costs, lines, fares, prefs, perIntl, perUsd, income, country, draws],
   );
   const mcaResult = useMemo(() => {
     if (!result) return null;
@@ -227,8 +272,8 @@ export function AppraisalSection({
               </p>
               <DrawsChart draws={total.enpvDraws} p={total.enpv} money={money} />
             </section>
-            <Tornado a={result} base={total.central.enpv} money={money} perIntl={perIntl} />
-            <SwitchingAndTests a={result} money={money} />
+            <Tornado a={result} base={total.central.enpv} money={money} perIntl={perIntl} perUsd={perUsd} />
+            <SwitchingAndTests a={result} money={money} perUsd={perUsd} />
           </TablePart>
           {mcaResult && (
             <TablePart id="appraisal.mca">
@@ -249,6 +294,8 @@ export function AppraisalSection({
         <Settings
           prefs={prefs}
           perIntl={perIntl}
+          perUsd={perUsd}
+          country={country}
           currency={currency}
           income={income}
           editable={editable}
@@ -383,6 +430,9 @@ function Breakdown({
     [t("apr.bd.user"), p.user],
     [t("apr.item.fares"), p.fares],
     [t("apr.bd.external"), p.external],
+    [t("apr.bd.carbonCar"), p.carbonCar],
+    [t("apr.bd.carbonService"), -p.carbonService],
+    ...(p.carbonBuild ? ([[t("apr.bd.carbonBuild"), -p.carbonBuild]] as [string, number][]) : []),
     [t("apr.sw.gdp"), p.gdp],
   ];
   // The base estimate and the optimism bias uplift as two rows, so the uplift is visible.
@@ -406,6 +456,7 @@ function Breakdown({
         {t("apr.bd.note", { build: row.timeline.build, period: row.timeline.period })}
       </p>
       <BenefitCostChart p={p} money={money} />
+      <Carbon p={p} />
       <p className="mt-3 text-xs text-slate-600">
         {t("apr.capexRange", {
           p10: money(row.capex[0]),
@@ -469,7 +520,7 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer text-slate-700">{t("apr.asTable")}</summary>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[60rem] text-sm">
+          <table className="w-full min-w-[66rem] text-sm">
             <thead>
               <tr className="border-b border-slate-200">
                 <th className={th}>{t("apr.col.year")}</th>
@@ -480,6 +531,7 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                 <th className={`${th} text-right`}>{t("apr.col.user")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.fares")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.external")}</th>
+                <th className={`${th} text-right`}>{t("apr.col.carbon")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.gdp")}</th>
               </tr>
             </thead>
@@ -502,6 +554,7 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                       y.user,
                       y.fares,
                       y.external,
+                      y.carbonCar - y.carbonService - y.carbonBuild,
                       y.gdp,
                     ].map((v, i) => (
                       <td key={i} className={num}>
@@ -523,11 +576,13 @@ function Tornado({
   base,
   money,
   perIntl,
+  perUsd,
 }: {
   a: Appraisal;
   base: number;
   money: (v: number) => string;
   perIntl: number;
+  perUsd: number;
 }) {
   const { t, language } = useI18n();
   const { show, hide, bubble } = useTip();
@@ -546,7 +601,7 @@ function Tornado({
         ? ""
         : sig(v)
       : unit.startsWith("US$")
-        ? t("apr.perCarKm", { v: sig(v * perIntl) })
+        ? moneyUnit(t, unit, v, perIntl, perUsd)
         : unit.startsWith("share")
           ? pct(v)
           : `${sig(v)} ${paramUnit(language, unit)}`;
@@ -656,7 +711,15 @@ function Tornado({
   );
 }
 
-function SwitchingAndTests({ a, money }: { a: Appraisal; money: (v: number) => string }) {
+function SwitchingAndTests({
+  a,
+  money,
+  perUsd,
+}: {
+  a: Appraisal;
+  money: (v: number) => string;
+  perUsd: number;
+}) {
   const { t } = useI18n();
   return (
     <section className={card} aria-labelledby="appraisal-switching">
@@ -684,6 +747,14 @@ function SwitchingAndTests({ a, money }: { a: Appraisal; money: (v: number) => s
                     : s.change === null
                       ? "–"
                       : `${s.change >= 0 ? "+" : "−"}${Math.abs(s.change * 100).toFixed(1)} %`}
+                  {s.perTonne && s.perTonne.at !== null && (
+                    <span className="block text-xs text-slate-500">
+                      {t("apr.sw.carbonAt", {
+                        at: money(s.perTonne.at * perUsd),
+                        now: money(s.perTonne.now * perUsd),
+                      })}
+                    </span>
+                  )}
                 </td>
               </tr>
             ))}
@@ -969,6 +1040,8 @@ function modesOf(key: string): string[] {
 function Settings({
   prefs,
   perIntl,
+  perUsd,
+  country,
   currency,
   income,
   editable,
@@ -976,6 +1049,8 @@ function Settings({
 }: {
   prefs: Record<string, number> | undefined;
   perIntl: number;
+  perUsd: number;
+  country: CountryFacts;
   currency: string | null;
   income: string | null;
   editable: boolean;
@@ -983,12 +1058,28 @@ function Settings({
 }) {
   const { t } = useI18n();
   const used = socialRateKey(income);
+  const money1 = (v: number) =>
+    new Intl.NumberFormat("en", {
+      style: currency ? "currency" : undefined,
+      currency: currency ?? undefined,
+      maximumSignificantDigits: 3,
+    }).format(v * perIntl);
   return (
     <section className={card} aria-labelledby="appraisal-settings">
       <h3 id="appraisal-settings" className="caps m-0">
         {t("apr.settings")}
       </h3>
       <p className="mt-1 text-xs text-slate-500">{t("apr.settingsNote", { group: t(GROUP_NAME[used]!) })}</p>
+      <p className="mt-1 text-xs text-slate-500">
+        {country.gdpPpp && country.gdpPppEu
+          ? t("apr.countryIncome", {
+              country: sig(country.gdpPpp),
+              eu: sig(country.gdpPppEu),
+              ratio: (country.gdpPpp / country.gdpPppEu).toFixed(2),
+            })
+          : t("apr.countryIncomeNone")}{" "}
+        {t(`apr.gridFrom.${country.gridFrom}`, { value: sig(country.grid) })}
+      </p>
       {appraisalSettingGroups(income).map((g) => (
         <div key={g.title} className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-sm">
@@ -1015,7 +1106,8 @@ function Settings({
                     k={k}
                     mode={m}
                     note={
-                      k.startsWith("appraisal.discount.social")
+                      settingNote(t, k, prefs, country, money1) ??
+                      (k.startsWith("appraisal.discount.social")
                         ? k === used
                           ? t("apr.rateApplies")
                           : t("apr.rateNotUsed")
@@ -1025,10 +1117,11 @@ function Settings({
                             ? k === biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1])
                               ? t("apr.stageApplies")
                               : t("apr.stageNotUsed")
-                            : null
+                            : null)
                     }
                     prefs={prefs}
                     perIntl={perIntl}
+                    perUsd={perUsd}
                     currency={currency}
                     editable={editable}
                     setValue={setValue}
@@ -1048,6 +1141,12 @@ const CHOICES: Record<string, { values: number[]; of: (v: number) => number; tex
   [DESIGN_STAGE]: { values: [1, 2, 3], of: designStage, text: "apr.stage" },
   [BCR_NET]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.bcrNet" },
   [MCA_CORE]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.mcaCore" },
+  [CARBON_SET]: {
+    values: [1, 2, 3, 4],
+    of: (v) => CARBON_SETS.indexOf(carbonSetOf(v)) + 1,
+    text: "apr.carbonSet",
+  },
+  [BUILD_CARBON]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.buildCarbon" },
 };
 
 function SettingRow({
@@ -1056,6 +1155,7 @@ function SettingRow({
   note,
   prefs,
   perIntl,
+  perUsd,
   currency,
   editable,
   setValue,
@@ -1065,6 +1165,7 @@ function SettingRow({
   note: string | null;
   prefs: Record<string, number> | undefined;
   perIntl: number;
+  perUsd: number;
   currency: string | null;
   editable: boolean;
   setValue: (id: string, v: number | null) => void;
@@ -1075,7 +1176,8 @@ function SettingRow({
   const label = paramLabel(language, k, p.label);
   const money = p.unit.startsWith("US$");
   const share = p.unit.startsWith("share");
-  const k1 = money ? perIntl : 1;
+  // European money is at purchasing power parity; carbon values are in US$ at the exchange rate.
+  const k1 = money ? (p.unit.includes("PPP") ? perIntl : perUsd) : 1;
   const lib = libraryValue(k, mode).map((v) => v * k1) as Triple;
   const usedV = paramValue(k, mode, prefs)[1] * k1;
   const id = mode === "*" ? k : `${k}.${mode}`;
@@ -1092,8 +1194,13 @@ function SettingRow({
         ? // Two decimals where needed: a step of 0.25 % must not show as 0.3 %.
           `${Number((v * 100).toFixed(2))} %`
         : sig(v);
+  const cur = currency ?? t("fare.localCurrency");
   const unit = money
-    ? t("apr.perCarKmUnit", { currency: currency ?? t("fare.localCurrency") })
+    ? p.unit.includes("tonne")
+      ? t("apr.perTonneUnit", { currency: cur })
+      : p.unit.includes("bus-km")
+        ? t("apr.perBusKmUnit", { currency: cur })
+        : t("apr.perCarKmUnit", { currency: cur })
     : paramUnit(language, p.unit);
   const modeName = mode === "*" ? "" : ` (${modeLabel(mode)})`;
   const choices = CHOICES[k];
@@ -1153,5 +1260,72 @@ function SettingRow({
         )}
       </td>
     </tr>
+  );
+}
+
+/** Purpose: a money value of the library with its unit: per car-km or bus-km at PPP, per tonne at the exchange rate. */
+function moneyUnit(t: Translate, unit: string, v: number, perIntl: number, perUsd: number): string {
+  if (unit.includes("tonne")) return t("apr.perTonne", { v: sig(v * perUsd) });
+  if (unit.includes("bus-km")) return t("apr.perBusKm", { v: sig(v * perIntl) });
+  return t("apr.perCarKm", { v: sig(v * perIntl) });
+}
+
+/**
+ * Purpose: the note beside a setting that the country or another setting decides: the income transfer of a
+ * European external cost (factor and result), whether a carbon value set or the construction carbon is used.
+ * Null when the setting has no such note.
+ */
+function settingNote(
+  t: Translate,
+  k: string,
+  prefs: Record<string, number> | undefined,
+  country: CountryFacts,
+  money: (v: number) => string,
+): string | null {
+  const ext = EXTERNAL.find((e) => k === `appraisal.external.${e}`);
+  if (ext || k === BUS_AIR) {
+    const own = typeof prefs?.[k] === "number";
+    if (own) return t("apr.transferOwn");
+    const f = transferFactor(ext ?? "air_pollution", central, { country, prefs });
+    if (!country.gdpPpp || !country.gdpPppEu) return null;
+    return t("apr.transferNote", { factor: f.toFixed(2), value: money(paramValue(k, "*", prefs)[1] * f) });
+  }
+  const set = carbonSetOf(paramValue(CARBON_SET, "*", prefs)[1]);
+  const inSet = CARBON_SETS.find((c) => c.value === k || c.growth === k);
+  if (inSet) return inSet.id === set.id ? t("apr.carbonApplies") : t("apr.carbonNotUsed");
+  if (
+    k.startsWith("appraisal.build_carbon.") &&
+    k !== BUILD_CARBON &&
+    paramValue(BUILD_CARBON, "*", prefs)[1] < 0.5
+  )
+    return t("apr.buildCarbonOff");
+  return null;
+}
+
+const tonnes = (v: number) =>
+  new Intl.NumberFormat("en", { maximumSignificantDigits: 3 }).format(Math.round(v));
+
+/**
+ * Purpose: the greenhouse gases behind the climate rows: tonnes CO2e saved by the car-km, emitted by the new
+ * service and by construction over the period, the net a year at opening, and the carbon payback.
+ */
+function Carbon({ p }: { p: Present }) {
+  const { t } = useI18n();
+  const x = p.tonnes;
+  if (!x.car && !x.service && !x.build) return null;
+  return (
+    <p className="mt-3 text-xs text-slate-600">
+      {t("apr.carbon.tonnes", {
+        net: tonnes(x.net),
+        car: tonnes(x.car),
+        service: tonnes(x.service),
+        build: tonnes(x.build),
+        year: tonnes(x.netYear),
+      })}{" "}
+      {x.build > 0 &&
+        (x.payback === null
+          ? t("apr.carbon.noPayback")
+          : t("apr.carbon.payback", { years: x.payback.toFixed(1) }))}
+    </p>
   );
 }

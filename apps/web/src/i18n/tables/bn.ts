@@ -450,4 +450,6 @@ export const tablesBn = {
   "tbl.unrouted.legs": "পাওয়া যায়নি এমন অংশ",
   "tbl.unrouted.runs": "পাওয়া যায়নি এমন ডিপো যাত্রা",
   "tbl.unrouted.leftOut": "বাদ পড়েছে, অন্তত",
+  "nrg.note.countryGrid":
+    "আপনি নিজের মান না দিলে গ্রিডের তীব্রতা প্রকল্পের দেশের: {year} সালে প্রতি kWh {value} kg CO2e (Our World in Data, Ember থেকে, CC BY 4.0)।",
 } satisfies TablesMessages;

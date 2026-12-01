@@ -718,7 +718,8 @@ export const economicsTr = {
   "apr.col.project": "Bu proje",
   "apr.buildRun": "inşaat + işletme",
   "apr.bd.user": "Yolcu faydaları: kazanılan zaman, konfor ve para (talep çalıştırması)",
-  "apr.bd.external": "Önlenen otomobil-km: iklim, hava, gürültü, kazalar ve trafik sıkışıklığı",
+  "apr.bd.external":
+    "Tasarruf edilen otomobil-km: hava, gürültü, kazalar ve trafik sıkışıklığı, ülkeye uyarlanmış; yeni dizel otobüslerin hava kirliliği düşülerek",
   "apr.bd.capital": "İnşaat ve yenilemeler, hurda değer düşülerek",
   "apr.bd.title": "Faydalar ve maliyetler, tüm hatlar",
   "apr.bd.note":
@@ -784,4 +785,44 @@ export const economicsTr = {
   "tnav.appraisal.uncertainty": "Belirsizlik ve testler",
   "tnav.appraisal.mca": "Çok kriterli analiz",
   "tnav.appraisal.settings": "Değerlendirme ayarları",
+  "apr.perBusKm": "Otobüs-km başına {v}",
+  "apr.perBusKmUnit": "Dizel otobüs-km başına {currency}",
+  "apr.perTonne": "Ton CO2e başına {v}",
+  "apr.perTonneUnit": "2030'da ton CO2e başına {currency} (döviz kuru)",
+  "apr.item.carbon": "İklim, net",
+  "apr.bd.carbonCar": "İklim: tasarruf edilen otomobil-km'nin sera gazları",
+  "apr.bd.carbonService": "İklim: yeni hizmetin elektrik ve yakıt emisyonları",
+  "apr.bd.carbonBuild": "İklim: hattın inşaatından kaynaklanan emisyonlar",
+  "apr.col.carbon": "İklim, net",
+  "apr.carbon.tonnes":
+    "Dönem boyunca sera gazları: net {net} t CO2e tasarruf ({car} t tasarruf edilen otomobil-km'den, eksi yeni hizmetin saldığı {service} t ve inşaatın saldığı {build} t); işletmenin ilk yılında net {year} t.",
+  "apr.carbon.payback": "İnşaat karbonu {years} yıllık işletmeden sonra geri kazanılır.",
+  "apr.carbon.noPayback": "İnşaat karbonu değerlendirme dönemi içinde geri kazanılmaz.",
+  "apr.note.noEnergy":
+    "Yeni hizmetin kendi emisyonları sayılmıyor: Ağ tablolarında Enerji ve emisyonlar tablosunu açın.",
+  "apr.sw.carbon": "Karbon değeri: tasarruf edilen net ton",
+  "apr.sw.carbonAt": "{now} yerine 2030'da ton başına {at}",
+  "apr.group.transfer": "Avrupa değerlerinin proje ülkesine uyarlanması",
+  "apr.group.carbon": "Sera gazları: karbon değeri ve yeni hizmetin emisyonları",
+  "apr.group.buildCarbon": "Sera gazları: inşaat",
+  "apr.carbonSet.1": "Dünya Bankası, düşükten yükseğe",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Avrupa Yatırım Bankası",
+  "apr.carbonSet.4": "Yok (US DOT uygulaması)",
+  "apr.choice.buildCarbon.0": "Dışarıda bırakıldı",
+  "apr.choice.buildCarbon.1": "Sayıldı",
+  "apr.carbonApplies": "bu projenin kullandığı karbon değeri",
+  "apr.carbonNotUsed": "bu karbon değeriyle kullanılmaz",
+  "apr.buildCarbonOff": "kullanılmaz: inşaat karbonu dışarıda bırakıldı",
+  "apr.transferNote": "Ülkenin geliri için × {factor} = {value}",
+  "apr.transferOwn": "kendi değeriniz: uyarlanmadı",
+  "apr.countryIncome":
+    "Proje ülkesinin kişi başına GSYH'si {country} uluslararası $, AB'de {eu} (oran {ratio}, Dünya Bankası); Avrupa dış maliyetleri buna göre ölçeklenir.",
+  "apr.countryIncomeNone":
+    "Ülkenin kişi başına GSYH'si bilinmediğinden dış maliyetler Avrupa değerlerinde kalır.",
+  "apr.gridFrom.project": "Yeni hizmetin elektriği sizin kWh başına {value} kg CO2e değerinizle sayılır.",
+  "apr.gridFrom.country":
+    "Yeni hizmetin elektriği ülkenin şebekesiyle sayılır, kWh başına {value} kg CO2e (Our World in Data, Ember'den).",
+  "apr.gridFrom.library":
+    "Ülkenin şebekesi bilinmediğinden yeni hizmetin elektriği kütüphanenin kWh başına {value} kg CO2e değeriyle sayılır.",
 } satisfies EconomicsMessages;

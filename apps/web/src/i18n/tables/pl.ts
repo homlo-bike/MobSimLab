@@ -460,4 +460,6 @@ export const tablesPl = {
   "tbl.unrouted.legs": "Nieznalezione odcinki",
   "tbl.unrouted.runs": "Nieznalezione zjazdy do zajezdni",
   "tbl.unrouted.leftOut": "Pominięto, co najmniej",
+  "nrg.note.countryGrid":
+    "Jeśli nie ustawisz własnej wartości, intensywność sieci jest taka jak w kraju projektu: {value} kg CO2e na kWh w {year} r. (Our World in Data, na podstawie Ember, CC BY 4.0).",
 } satisfies TablesMessages;

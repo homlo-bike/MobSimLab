@@ -447,4 +447,6 @@ export const tablesAm = {
   "tbl.unrouted.legs": "ያልተገኙ ክፍሎች",
   "tbl.unrouted.runs": "ያልተገኙ የዴፖ ጉዞዎች",
   "tbl.unrouted.leftOut": "የተተወ፣ ቢያንስ",
+  "nrg.note.countryGrid":
+    "የራስዎን ካላዘጋጁ፣ የኃይል መረቡ ጥንካሬ የፕሮጀክቱ ሀገር ነው፡ በ{year} {value} kg CO2e በkWh (Our World in Data፣ ከEmber፣ CC BY 4.0)።",
 } satisfies TablesMessages;

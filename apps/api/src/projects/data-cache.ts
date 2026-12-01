@@ -133,6 +133,8 @@ export const factKey = {
   economyCountries: "economy-countries",
   /** A country's price level, exchange rate and currency and the US GDP deflator (cost tables). */
   economy: (code: string, base: number) => `economy/${code.toUpperCase()}/${base}`,
+  /** What the appraisal fits to a country: income, road deaths, consumption, income shares, grid (appraisal). */
+  appraisalFacts: (code: string) => `appraisal-facts/${code.toUpperCase()}`,
   /** A country's GDP per capita, employment, age shares and population (benefit tables). */
   benefitIndicators: (code: string) => `benefit-indicators/${code.toUpperCase()}`,
   /** The OpenStreetMap areas around a point (regions, project area picker). */

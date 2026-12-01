@@ -47,6 +47,8 @@ interface Props {
   riders?: Record<string, Triple> | null;
   /** Told the energy section's estimate (the multi-year run takes the energy a year from it). */
   onEnergy?: (e: EnergyEstimate | null) => void;
+  /** The emission intensity of the project country's electricity, when known (energy section). */
+  countryGrid?: { kgPerKwh: number; year: number } | null;
   /** Tests inject these. */
   loadRail?: RailEngineLoader;
   loadEnergy?: EnergyEngineLoader;
@@ -75,6 +77,7 @@ export function NetworkTables({
   onPreferences,
   riders = null,
   onEnergy,
+  countryGrid = null,
   loadRail,
   loadEnergy,
   fetchHeights,
@@ -161,6 +164,7 @@ export function NetworkTables({
                 onPreferences={onPreferences}
                 loadEngine={loadEnergy}
                 onEstimate={onEnergy}
+                countryGrid={countryGrid}
               />
             </TablePart>
           )}

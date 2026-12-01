@@ -458,4 +458,6 @@ export const tablesAr = {
   "tbl.unrouted.legs": "مقاطع لم يُعثر عليها",
   "tbl.unrouted.runs": "رحلات مستودع لم يُعثر عليها",
   "tbl.unrouted.leftOut": "المُستبعد، على الأقل",
+  "nrg.note.countryGrid":
+    "ما لم تحدد قيمتك، كثافة انبعاثات الشبكة هي قيمة بلد المشروع: {value} كغ CO2e لكل كيلوواط ساعة في {year} (Our World in Data، عن Ember، CC BY 4.0).",
 } satisfies TablesMessages;

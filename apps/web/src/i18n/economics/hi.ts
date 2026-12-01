@@ -700,7 +700,8 @@ export const economicsHi = {
   "apr.col.project": "यह परियोजना",
   "apr.buildRun": "निर्माण + संचालन",
   "apr.bd.user": "उपयोगकर्ता लाभ: बचा समय, आराम और पैसा (माँग रन)",
-  "apr.bd.external": "कम कार चलाना: जलवायु, वायु, शोर, दुर्घटनाएँ, जाम",
+  "apr.bd.external":
+    "बची हुई कार-किमी: हवा, शोर, दुर्घटनाएँ और जाम, देश के अनुसार समायोजित; नई डीज़ल बसों का वायु प्रदूषण घटाकर",
   "apr.bd.capital": "निर्माण और नवीकरण, घटा अवशिष्ट मूल्य",
   "apr.bd.title": "लाभ बनाम लागत, सभी लाइनें",
   "apr.bd.note":
@@ -766,4 +767,44 @@ export const economicsHi = {
   "tnav.appraisal.uncertainty": "अनिश्चितता और परीक्षण",
   "tnav.appraisal.mca": "बहु-मानदंड विश्लेषण",
   "tnav.appraisal.settings": "मूल्यांकन सेटिंग्स",
+  "apr.perBusKm": "{v} प्रति बस-किमी",
+  "apr.perBusKmUnit": "{currency} प्रति डीज़ल बस-किमी",
+  "apr.perTonne": "{v} प्रति टन CO2e",
+  "apr.perTonneUnit": "{currency} प्रति टन CO2e, 2030 में (विनिमय दर)",
+  "apr.item.carbon": "जलवायु, शुद्ध",
+  "apr.bd.carbonCar": "जलवायु: बची हुई कार-किमी की ग्रीनहाउस गैसें",
+  "apr.bd.carbonService": "जलवायु: नई सेवा की बिजली और ईंधन का उत्सर्जन",
+  "apr.bd.carbonBuild": "जलवायु: लाइन के निर्माण का उत्सर्जन",
+  "apr.col.carbon": "जलवायु, शुद्ध",
+  "apr.carbon.tonnes":
+    "अवधि में ग्रीनहाउस गैसें: शुद्ध {net} t CO2e की बचत ({car} t बची हुई कार-किमी से, घटाकर {service} t नई सेवा का उत्सर्जन और {build} t निर्माण का); संचालन के पहले वर्ष में शुद्ध {year} t।",
+  "apr.carbon.payback": "निर्माण का कार्बन {years} वर्ष के संचालन के बाद वसूल हो जाता है।",
+  "apr.carbon.noPayback": "निर्माण का कार्बन मूल्यांकन अवधि में वसूल नहीं होता।",
+  "apr.note.noEnergy":
+    "नई सेवा का अपना उत्सर्जन नहीं गिना गया: नेटवर्क तालिकाओं में ऊर्जा और उत्सर्जन तालिका चालू करें।",
+  "apr.sw.carbon": "कार्बन मूल्य: बचाए गए शुद्ध टन",
+  "apr.sw.carbonAt": "2030 में प्रति टन {now} के बजाय {at}",
+  "apr.group.transfer": "यूरोपीय मानों को परियोजना के देश के अनुसार ढालना",
+  "apr.group.carbon": "ग्रीनहाउस गैसें: कार्बन मूल्य और नई सेवा का उत्सर्जन",
+  "apr.group.buildCarbon": "ग्रीनहाउस गैसें: निर्माण",
+  "apr.carbonSet.1": "विश्व बैंक, निम्न से उच्च",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "यूरोपीय निवेश बैंक",
+  "apr.carbonSet.4": "कोई नहीं (US DOT की प्रथा)",
+  "apr.choice.buildCarbon.0": "छोड़ा गया",
+  "apr.choice.buildCarbon.1": "गिना गया",
+  "apr.carbonApplies": "यह परियोजना जो कार्बन मूल्य उपयोग करती है",
+  "apr.carbonNotUsed": "इस कार्बन मूल्य के साथ उपयोग नहीं होता",
+  "apr.buildCarbonOff": "उपयोग नहीं होता: निर्माण का कार्बन छोड़ा गया है",
+  "apr.transferNote": "देश की आय के लिए × {factor} = {value}",
+  "apr.transferOwn": "आपका अपना मान: समायोजित नहीं",
+  "apr.countryIncome":
+    "परियोजना के देश का प्रति व्यक्ति GDP {country} अंतरराष्ट्रीय $ है, जबकि EU में {eu} (अनुपात {ratio}, विश्व बैंक); यूरोपीय बाहरी लागतें इसी से समायोजित होती हैं।",
+  "apr.countryIncomeNone":
+    "देश का प्रति व्यक्ति GDP ज्ञात नहीं है, इसलिए बाहरी लागतें यूरोपीय मानों पर रहती हैं।",
+  "apr.gridFrom.project": "नई सेवा की बिजली आपके अपने मान {value} kg CO2e प्रति kWh पर गिनी जाती है।",
+  "apr.gridFrom.country":
+    "नई सेवा की बिजली देश के ग्रिड पर गिनी जाती है, {value} kg CO2e प्रति kWh (Our World in Data, Ember से)।",
+  "apr.gridFrom.library":
+    "देश का ग्रिड ज्ञात नहीं है, इसलिए नई सेवा की बिजली लाइब्रेरी के मान {value} kg CO2e प्रति kWh पर गिनी जाती है।",
 } satisfies EconomicsMessages;

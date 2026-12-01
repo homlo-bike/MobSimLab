@@ -5,6 +5,7 @@ import type { Prices } from "../features/costs/economy";
 import type { Estimate as CostEstimate } from "../features/costs/model";
 import type { EnergyEstimate } from "../features/energy/types";
 import type { FareInput } from "../features/fares/model";
+import { useAppraisalFacts } from "../features/appraisal/country";
 
 /**
  * Purpose: what the sections of the Tables tab work out and hand to each other in an open project: the cost
@@ -29,6 +30,8 @@ export function useTableEstimates() {
     ppp: number;
     /** Units of the currency per 2023 international dollar (PPP factor × price escalation), for fares. */
     perIntl: number;
+    /** Units of the currency per 2023 US$ (exchange rate × price escalation), for carbon values. */
+    perUsd: number;
   } | null>(null);
   const onCostEstimate = useCallback(
     (estimate: CostEstimate, prices: Prices, country: string | null, rate: number, income: string | null) =>
@@ -41,6 +44,7 @@ export function useTableEstimates() {
         fx: prices.fx,
         ppp: prices.ppp,
         perIntl: prices.ppp * prices.escalation,
+        perUsd: prices.fx * prices.escalation,
       }),
     [],
   );
@@ -67,11 +71,14 @@ export function useTableEstimates() {
             currency: costInfo.currency,
             income: costInfo.income,
             perIntl: costInfo.perIntl,
+            perUsd: costInfo.perUsd,
           }
         : null,
     [costInfo],
   );
-  // The energy section's estimate (energy a year), for the calendar runs.
+  // What the appraisal and the energy section fit to the project's country (income, grid).
+  const appraisalFacts = useAppraisalFacts(costInfo?.country ?? null);
+  // The energy section's estimate (energy a year), for the calendar runs and the appraisal.
   const [energyEst, setEnergyEst] = useState<EnergyEstimate | null>(null);
   const tableFigures = useMemo(
     () => ({ estimate: costInfo?.estimate ?? null, riders, energy: energyEst }),
@@ -93,6 +100,7 @@ export function useTableEstimates() {
     appraisalCosts,
     energyEst,
     setEnergyEst,
+    appraisalFacts,
     tableFigures,
     farePrices,
   };

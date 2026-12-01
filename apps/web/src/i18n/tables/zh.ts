@@ -444,4 +444,6 @@ export const tablesZh = {
   "tbl.unrouted.legs": "未找到的路段",
   "tbl.unrouted.runs": "未找到的进出场行程",
   "tbl.unrouted.leftOut": "至少遗漏",
+  "nrg.note.countryGrid":
+    "除非您自行设定，电网强度采用项目所在国的数值：{year} 年每 kWh {value} kg CO2e（Our World in Data，来自 Ember，CC BY 4.0）。",
 } satisfies TablesMessages;

@@ -698,7 +698,8 @@ export const economicsUr = {
   "apr.col.project": "یہ منصوبہ",
   "apr.buildRun": "تعمیر + آپریشن",
   "apr.bd.user": "صارفین کے فوائد: بچایا گیا وقت، آرام اور پیسہ (طلب رن)",
-  "apr.bd.external": "کم کار ڈرائیونگ: آب و ہوا، فضا، شور، حادثات، ٹریفک جام",
+  "apr.bd.external":
+    "بچائے گئے کار-کلومیٹر: ہوا، شور، حادثات اور ٹریفک جام، ملک کے مطابق؛ نئی ڈیزل بسوں کی فضائی آلودگی منہا",
   "apr.bd.capital": "تعمیر اور تجدید، منفی باقی قدر",
   "apr.bd.title": "فوائد بمقابلہ لاگت، تمام لائنیں",
   "apr.bd.note":
@@ -764,4 +765,44 @@ export const economicsUr = {
   "tnav.appraisal.uncertainty": "غیر یقینی اور ٹیسٹ",
   "tnav.appraisal.mca": "کثیر معیاری تجزیہ",
   "tnav.appraisal.settings": "جائزے کی ترتیبات",
+  "apr.perBusKm": "{v} فی بس-کلومیٹر",
+  "apr.perBusKmUnit": "{currency} فی ڈیزل بس-کلومیٹر",
+  "apr.perTonne": "{v} فی ٹن CO2e",
+  "apr.perTonneUnit": "{currency} فی ٹن CO2e سال 2030 میں (شرح مبادلہ)",
+  "apr.item.carbon": "آب و ہوا، خالص",
+  "apr.bd.carbonCar": "آب و ہوا: بچائے گئے کار-کلومیٹر کی گرین ہاؤس گیسیں",
+  "apr.bd.carbonService": "آب و ہوا: نئی سروس کی بجلی اور ایندھن کا اخراج",
+  "apr.bd.carbonBuild": "آب و ہوا: لائن کی تعمیر کا اخراج",
+  "apr.col.carbon": "آب و ہوا، خالص",
+  "apr.carbon.tonnes":
+    "مدت میں گرین ہاؤس گیسیں: خالص {net} ٹن CO2e کی بچت ({car} ٹن بچائے گئے کار-کلومیٹر سے، منہا {service} ٹن نئی سروس کا اخراج اور {build} ٹن تعمیر کا)؛ آپریشن کے پہلے سال خالص {year} ٹن۔",
+  "apr.carbon.payback": "تعمیر کا کاربن {years} سال کے آپریشن کے بعد پورا ہو جاتا ہے۔",
+  "apr.carbon.noPayback": "تعمیر کا کاربن جائزے کی مدت میں پورا نہیں ہوتا۔",
+  "apr.note.noEnergy":
+    "نئی سروس کا اپنا اخراج شمار نہیں ہوا: نیٹ ورک جدولوں میں توانائی اور اخراج کا جدول آن کریں۔",
+  "apr.sw.carbon": "کاربن کی قدر: بچائے گئے خالص ٹن",
+  "apr.sw.carbonAt": "سال 2030 میں فی ٹن {now} کے بجائے {at}",
+  "apr.group.transfer": "یورپی قدروں کو منصوبے کے ملک کے مطابق ڈھالنا",
+  "apr.group.carbon": "گرین ہاؤس گیسیں: کاربن کی قدر اور نئی سروس کا اخراج",
+  "apr.group.buildCarbon": "گرین ہاؤس گیسیں: تعمیر",
+  "apr.carbonSet.1": "عالمی بینک، کم سے زیادہ",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "یورپی انویسٹمنٹ بینک",
+  "apr.carbonSet.4": "کوئی نہیں (US DOT کا طریقہ)",
+  "apr.choice.buildCarbon.0": "شامل نہیں",
+  "apr.choice.buildCarbon.1": "شامل",
+  "apr.carbonApplies": "وہ کاربن قدر جو یہ منصوبہ استعمال کرتا ہے",
+  "apr.carbonNotUsed": "اس کاربن قدر کے ساتھ استعمال نہیں ہوتی",
+  "apr.buildCarbonOff": "استعمال نہیں ہوتی: تعمیر کا کاربن شامل نہیں",
+  "apr.transferNote": "ملک کی آمدنی کے لیے × {factor} = {value}",
+  "apr.transferOwn": "آپ کی اپنی قدر: ڈھالی نہیں گئی",
+  "apr.countryIncome":
+    "منصوبے کے ملک کی فی کس جی ڈی پی {country} بین الاقوامی ڈالر ہے جبکہ یورپی یونین میں {eu} (تناسب {ratio}، عالمی بینک)؛ یورپی بیرونی لاگتیں اسی سے ڈھالی جاتی ہیں۔",
+  "apr.countryIncomeNone": "ملک کی فی کس جی ڈی پی معلوم نہیں، اس لیے بیرونی لاگتیں یورپی قدروں پر رہتی ہیں۔",
+  "apr.gridFrom.project":
+    "نئی سروس کی بجلی آپ کی اپنی قدر {value} کلوگرام CO2e فی کلوواٹ گھنٹہ پر شمار ہوتی ہے۔",
+  "apr.gridFrom.country":
+    "نئی سروس کی بجلی ملک کے گرڈ پر شمار ہوتی ہے، {value} کلوگرام CO2e فی کلوواٹ گھنٹہ (Our World in Data، Ember سے)۔",
+  "apr.gridFrom.library":
+    "ملک کا گرڈ معلوم نہیں، اس لیے نئی سروس کی بجلی لائبریری کی قدر {value} کلوگرام CO2e فی کلوواٹ گھنٹہ پر شمار ہوتی ہے۔",
 } satisfies EconomicsMessages;

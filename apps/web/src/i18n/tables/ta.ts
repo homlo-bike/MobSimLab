@@ -460,4 +460,6 @@ export const tablesTa = {
   "tbl.unrouted.legs": "கண்டறியப்படாத பகுதிகள்",
   "tbl.unrouted.runs": "கண்டறியப்படாத பணிமனை பயணங்கள்",
   "tbl.unrouted.leftOut": "விடுபட்டது, குறைந்தது",
+  "nrg.note.countryGrid":
+    "நீங்கள் சொந்த மதிப்பை அமைக்காவிட்டால், மின்கட்டமைப்பின் தீவிரம் திட்ட நாட்டினுடையது: {year}-இல் kWh-க்கு {value} kg CO2e (Our World in Data, Ember-இலிருந்து, CC BY 4.0).",
 } satisfies TablesMessages;

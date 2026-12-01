@@ -1298,3 +1298,77 @@
   access: free
   retrieved: 2026-11-16
   checked_via: none
+
+- id: worldbank-spc-2024
+  title: "2024 Guidance Note on Shadow Price of Carbon in Economic Analysis: low and high shadow prices of US$ 40 and 80 per tonne CO2e in 2020 and 50 and 100 in 2030 (2017 US$), extrapolated to 2050 at 2.25 % a year (section 3, figure 1); switching value at a constant 2.25 % growth (section 4.1)"
+  publisher: World Bank
+  url: https://documents1.worldbank.org/curated/en/099553203142424068/pdf/IDU1c94753bb1819e14c781831215580060675b1.pdf
+  licence: "© World Bank; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: uk-desnz-carbon-values-2021
+  title: "Valuation of greenhouse gas emissions: for policy appraisal and evaluation (DESNZ, 2021), annex 1: carbon values in £2020 per tonne CO2e, low, central and high series 2020–2050"
+  publisher: UK Department for Energy Security and Net Zero
+  url: https://www.gov.uk/government/publications/valuing-greenhouse-gas-emissions-in-policy-appraisal/valuation-of-greenhouse-gas-emissions-for-policy-appraisal-and-evaluation
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: eib-climate-bank-roadmap-2020
+  title: "EIB Group Climate Bank Roadmap 2021-2025 (2020), annex 5, table A6: recommended shadow cost of carbon in €2016 per tonne CO2e, 80 in 2020, 250 in 2030, 800 in 2050"
+  publisher: European Investment Bank
+  url: https://www.eib.org/files/publications/thematic/eib_group_climate_bank_roadmap_en.pdf
+  licence: "© European Investment Bank; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: desnz-ghg-conversion-factors-2024-cars
+  title: "Greenhouse gas reporting: conversion factors 2024 (flat file v1.1): average car of unknown fuel 0.16691 kg CO2e per km (scope 1) and 0.04399 well-to-tank"
+  publisher: UK Department for Energy Security and Net Zero
+  url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: owid-energy-data
+  title: "Our World in Data energy dataset: carbon intensity of electricity generation per country and year (carbon_intensity_elec, gCO2e per kWh, from Ember and the Energy Institute), read through the API's outbound gateway"
+  publisher: Our World in Data
+  url: https://github.com/owid/energy-data
+  licence: CC BY 4.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: worldbank-gdp-ppp
+  title: "World Bank World Development Indicators API: NY.GDP.PCAP.PP.KD (GDP per capita, PPP, constant 2021 international $) for the country and the European Union (EUU)"
+  publisher: World Bank
+  url: https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD
+  licence: CC BY 4.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: oecd-vsl-2012
+  title: "Mortality Risk Valuation in Environment, Health and Transport Policies (OECD, 2012), and Mortality Risk Valuation in Policy Assessment (OECD, 2025): income elasticity of the value of a statistical life for transfers between countries"
+  publisher: OECD
+  url: https://www.oecd.org/en/publications/mortality-risk-valuation-in-policy-assessment_76ca89a2-en.html
+  licence: "© OECD; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "The OECD site refused the build environment's requests; the elasticities are from search snippets and the review, unverified."
+
+- id: jones-2016-lca-cba
+  title: "Jones, H. (2016): Transportation infrastructure project evaluation: transforming CBA to include a life cycle perspective (PhD thesis, KTH), table 15 p. 104: about 3,300 (US, construction only) to 7,300 (Norway, infrastructure life cycle) t CO2e per km of rail line"
+  publisher: KTH Royal Institute of Technology
+  url: https://kth.diva-portal.org/
+  licence: "© the author; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Figures as quoted in issue #334 from the studies review; the thesis could not be opened from the build environment."

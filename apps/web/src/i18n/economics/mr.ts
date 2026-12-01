@@ -704,7 +704,8 @@ export const economicsMr = {
   "apr.col.project": "हा प्रकल्प",
   "apr.buildRun": "बांधकाम + संचालन",
   "apr.bd.user": "वापरकर्ता लाभ: वाचलेला वेळ, आराम आणि पैसा (मागणी रन)",
-  "apr.bd.external": "कमी कार चालवणे: हवामान, हवा, आवाज, अपघात, वाहतूक कोंडी",
+  "apr.bd.external":
+    "वाचलेले कार-किमी: हवा, आवाज, अपघात आणि कोंडी, देशानुसार जुळवलेले; नवीन डिझेल बसांचे वायुप्रदूषण वजा",
   "apr.bd.capital": "बांधकाम आणि नूतनीकरण, वजा उर्वरित मूल्य",
   "apr.bd.title": "लाभ विरुद्ध खर्च, सर्व मार्गिका",
   "apr.bd.note":
@@ -770,4 +771,43 @@ export const economicsMr = {
   "tnav.appraisal.uncertainty": "अनिश्चितता आणि चाचण्या",
   "tnav.appraisal.mca": "बहु-निकष विश्लेषण",
   "tnav.appraisal.settings": "मूल्यांकन सेटिंग्ज",
+  "apr.perBusKm": "प्रति बस-किमी {v}",
+  "apr.perBusKmUnit": "प्रति डिझेल बस-किमी {currency}",
+  "apr.perTonne": "प्रति टन CO2e {v}",
+  "apr.perTonneUnit": "2030 मध्ये प्रति टन CO2e {currency} (विनिमय दर)",
+  "apr.item.carbon": "हवामान, निव्वळ",
+  "apr.bd.carbonCar": "हवामान: वाचलेल्या कार-किमीचे हरितगृह वायू",
+  "apr.bd.carbonService": "हवामान: नवीन सेवेच्या वीज आणि इंधनाचे उत्सर्जन",
+  "apr.bd.carbonBuild": "हवामान: मार्गाच्या बांधकामाचे उत्सर्जन",
+  "apr.col.carbon": "हवामान, निव्वळ",
+  "apr.carbon.tonnes":
+    "कालावधीतील हरितगृह वायू: निव्वळ {net} t CO2e बचत (वाचलेल्या कार-किमीमुळे {car} t, वजा नवीन सेवेचे {service} t आणि बांधकामाचे {build} t); कार्याच्या पहिल्या वर्षी निव्वळ {year} t.",
+  "apr.carbon.payback": "बांधकामाचा कार्बन {years} वर्षांच्या कार्यानंतर भरून निघतो.",
+  "apr.carbon.noPayback": "बांधकामाचा कार्बन मूल्यमापन कालावधीत भरून निघत नाही.",
+  "apr.note.noEnergy":
+    "नवीन सेवेचे स्वतःचे उत्सर्जन मोजलेले नाही: नेटवर्क तक्त्यांमध्ये ऊर्जा आणि उत्सर्जन तक्ता सुरू करा.",
+  "apr.sw.carbon": "कार्बन मूल्य: वाचलेले निव्वळ टन",
+  "apr.sw.carbonAt": "2030 मध्ये प्रति टन {now} ऐवजी {at}",
+  "apr.group.transfer": "युरोपीय मूल्ये प्रकल्पाच्या देशानुसार जुळवणे",
+  "apr.group.carbon": "हरितगृह वायू: कार्बन मूल्य आणि नवीन सेवेचे उत्सर्जन",
+  "apr.group.buildCarbon": "हरितगृह वायू: बांधकाम",
+  "apr.carbonSet.1": "जागतिक बँक, कमी ते जास्त",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "युरोपीय गुंतवणूक बँक",
+  "apr.carbonSet.4": "काहीही नाही (US DOT ची पद्धत)",
+  "apr.choice.buildCarbon.0": "वगळले",
+  "apr.choice.buildCarbon.1": "मोजले",
+  "apr.carbonApplies": "हा प्रकल्प वापरत असलेले कार्बन मूल्य",
+  "apr.carbonNotUsed": "या कार्बन मूल्यासह वापरले जात नाही",
+  "apr.buildCarbonOff": "वापरले जात नाही: बांधकामाचा कार्बन वगळला आहे",
+  "apr.transferNote": "देशाच्या उत्पन्नासाठी × {factor} = {value}",
+  "apr.transferOwn": "तुमचे स्वतःचे मूल्य: जुळवले जात नाही",
+  "apr.countryIncome":
+    "प्रकल्पाच्या देशाचा दरडोई GDP {country} आंतरराष्ट्रीय $ आहे, तर EU मध्ये {eu} (गुणोत्तर {ratio}, जागतिक बँक); युरोपीय बाह्य खर्च त्यानुसार जुळवले जातात.",
+  "apr.countryIncomeNone": "देशाचा दरडोई GDP माहीत नाही, म्हणून बाह्य खर्च युरोपीय मूल्यांवरच राहतात.",
+  "apr.gridFrom.project": "नवीन सेवेची वीज तुमच्या स्वतःच्या {value} kg CO2e प्रति kWh मूल्याने मोजली जाते.",
+  "apr.gridFrom.country":
+    "नवीन सेवेची वीज देशाच्या ग्रिडने मोजली जाते, {value} kg CO2e प्रति kWh (Our World in Data, Ember कडून).",
+  "apr.gridFrom.library":
+    "देशाचा ग्रिड माहीत नाही, म्हणून नवीन सेवेची वीज लायब्ररीच्या {value} kg CO2e प्रति kWh मूल्याने मोजली जाते.",
 } satisfies EconomicsMessages;

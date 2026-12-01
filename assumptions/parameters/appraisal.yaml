@@ -1,6 +1,7 @@
 # Appraisal parameters (ADR-0045): construction period, appraisal period, discount rates, the conversion
 # factor to economic costs, asset lives for renewals and residual values, growth of the value of time, external
-# costs of the car-km the project saves, and the default multi-criteria weights. Schema: assumptions/README.md.
+# costs of the car-km the project saves and their transfer to the project's country, the carbon values, the
+# emissions of the new service and of its construction, and the default multi-criteria weights. Schema: assumptions/README.md.
 #
 # Money is 2023 international dollars at purchasing power parity, like the operating costs; the appraisal
 # converts it with the World Bank PPP factor and the US GDP deflator into the project's currency.
@@ -665,31 +666,8 @@
       rationale:
         The value of time grows with real GDP per person, with an elasticity of about 0.7–1; 1 % a year matches
         long-run growth of 1–1.5 % a year in most countries.
-- key: appraisal.external.climate
-  label: "External cost of a car-km: climate change and well-to-tank emissions"
-  group: Appraisal
-  unit: US$ per car-km (2023, PPP)
-  used_by:
-    - "appraisal: car-km saved"
-  values:
-    - context:
-        mode: "*"
-      low: 0.01
-      central: 0.025
-      high: 0.06
-      basis: educated-guess
-      sources:
-        - eu-external-costs-2019
-        - worldbank-wdi
-      check: unverified
-      rationale:
-        About 1.5–2.5 € cents per car-km in the Handbook's European averages for climate and well-to-tank costs,
-        about 2–4 US$ cents at 2023 PPP prices; the high value allows for higher carbon prices. These are
-        European values, converted from 2016 euros with the euro area PPP factor and US inflation; replace them
-        with local values where you have them, since pollution, accident and congestion costs differ a lot
-        between countries.
 - key: appraisal.external.air_pollution
-  label: "External cost of a car-km: air pollution"
+  label: "External cost of a car-km in the EU: air pollution"
   group: Appraisal
   unit: US$ per car-km (2023, PPP)
   used_by:
@@ -708,10 +686,10 @@
       rationale:
         About 0.5–1.5 € cents per car-km for an average European car, higher in dense cities and for diesel
         cars. These are European values, converted from 2016 euros with the euro area PPP factor and US
-        inflation; replace them with local values where you have them, since pollution, accident and congestion
-        costs differ a lot between countries.
+        inflation. The appraisal scales them to the project's country by its GDP per head (see the transfer
+        elasticities); a value of your own replaces both.
 - key: appraisal.external.noise
-  label: "External cost of a car-km: noise"
+  label: "External cost of a car-km in the EU: noise"
   group: Appraisal
   unit: US$ per car-km (2023, PPP)
   used_by:
@@ -730,10 +708,10 @@
       rationale:
         Average noise cost of a car is about 0.5–1 € cents per km; marginal urban values at night are several
         times higher. These are European values, converted from 2016 euros with the euro area PPP factor and US
-        inflation; replace them with local values where you have them, since pollution, accident and congestion
-        costs differ a lot between countries.
+        inflation. The appraisal scales them to the project's country by its GDP per head (see the transfer
+        elasticities); a value of your own replaces both.
 - key: appraisal.external.accidents
-  label: "External cost of a car-km: accidents not paid by the driver"
+  label: "External cost of a car-km in the EU: accidents not paid by the driver"
   group: Appraisal
   unit: US$ per car-km (2023, PPP)
   used_by:
@@ -751,11 +729,11 @@
       check: unverified
       rationale:
         External accident costs of cars are the largest average item in the Handbook, about 4–7 € cents per car-
-        km. These are European values, converted from 2016 euros with the euro area PPP factor and US inflation;
-        replace them with local values where you have them, since pollution, accident and congestion costs
-        differ a lot between countries.
+        km. These are European values, converted from 2016 euros with the euro area PPP factor and US inflation.
+        The appraisal scales them to the project's country by its GDP per head (see the transfer
+        elasticities); a value of your own replaces both.
 - key: appraisal.external.congestion
-  label: "External cost of a car-km: congestion caused to other road users"
+  label: "External cost of a car-km in the EU: congestion caused to other road users"
   group: Appraisal
   unit: US$ per car-km (2023, PPP)
   used_by:
@@ -777,6 +755,472 @@
         European values, converted from 2016 euros with the euro area PPP factor and US inflation; replace them
         with local values where you have them, since pollution, accident and congestion costs differ a lot
         between countries.
+- key: appraisal.transfer.air_pollution
+  label: "Transfer to the project's country: income elasticity of the air pollution cost"
+  group: Appraisal
+  unit: elasticity
+  used_by:
+    - "appraisal: car-km saved"
+  values:
+    - context:
+        mode: "*"
+      low: 0.8
+      central: 1.0
+      high: 1.2
+      basis: documented
+      sources:
+        - oecd-vsl-2012
+        - eu-external-costs-2019
+        - worldbank-gdp-ppp
+      check: unverified
+      rationale: >-
+        The European value is multiplied by (GDP per head at PPP of the country ÷ the EU's) to this power,
+        the benefit transfer the OECD recommends for the value of a statistical life, which most of the
+        health cost of air pollution is. The OECD's reviews give about 0.8 between rich countries and 1 or
+        more towards poorer ones. Set 0 to keep the European value.
+- key: appraisal.transfer.noise
+  label: "Transfer to the project's country: income elasticity of the noise cost"
+  group: Appraisal
+  unit: elasticity
+  used_by:
+    - "appraisal: car-km saved"
+  values:
+    - context:
+        mode: "*"
+      low: 0.8
+      central: 1.0
+      high: 1.2
+      basis: documented
+      sources:
+        - oecd-vsl-2012
+        - eu-external-costs-2019
+        - worldbank-gdp-ppp
+      check: unverified
+      rationale: >-
+        Noise is valued by what people pay for quiet and by its harm to health, both of which rise with
+        income; the same transfer as air pollution. Set 0 to keep the European value.
+- key: appraisal.transfer.accidents
+  label: "Transfer to the project's country: income elasticity of the accident cost"
+  group: Appraisal
+  unit: elasticity
+  used_by:
+    - "appraisal: car-km saved"
+  values:
+    - context:
+        mode: "*"
+      low: 0.8
+      central: 1.0
+      high: 1.2
+      basis: documented
+      sources:
+        - oecd-vsl-2012
+        - eu-external-costs-2019
+        - worldbank-gdp-ppp
+      check: unverified
+      rationale: >-
+        Most of the accident cost is the value of a statistical life and of injuries, transferred with the
+        OECD's income elasticity of about 0.8 between rich countries and 1 or more towards poorer ones. Set 0
+        to keep the European value.
+- key: appraisal.transfer.congestion
+  label: "Transfer to the project's country: income elasticity of the congestion cost"
+  group: Appraisal
+  unit: elasticity
+  used_by:
+    - "appraisal: car-km saved"
+  values:
+    - context:
+        mode: "*"
+      low: 0.5
+      central: 0.8
+      high: 1.0
+      basis: educated-guess
+      sources:
+        - eu-external-costs-2019
+        - worldbank-gdp-ppp
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Congestion is valued by the time lost, and the value of time rises with income by an elasticity of
+        about 0.5 to 1 across countries. Set 0 to keep the European value.
+- key: appraisal.start_year
+  label: "Calendar year the works start (for the carbon value of each year)"
+  group: Appraisal
+  unit: year
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 2026
+      central: 2027
+      high: 2032
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        The carbon values rise year by year, so the appraisal needs to know when its first year is. Your
+        choice — kept fixed in the Monte Carlo run.
+- key: appraisal.carbon.set
+  label: "Carbon value: 1 World Bank (low to high), 2 UK DESNZ, 3 European Investment Bank, 4 none (US DOT practice)"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 1
+      high: 4
+      basis: cited
+      sources:
+        - worldbank-spc-2024
+        - uk-desnz-carbon-values-2021
+        - eib-climate-bank-roadmap-2020
+        - usdot-bca-guidance-2025
+      check: read
+      rationale: >-
+        The guides value a tonne of CO2e very differently: the World Bank asks for its low and high
+        shadow prices, the UK and the European Investment Bank use rising values several times higher, and
+        US DOT guidance has counted none since 2025. The World Bank's range is the default, as the most
+        widely used for projects outside Europe. Your choice — kept fixed in the Monte Carlo run.
+- key: appraisal.carbon.worldbank
+  label: "Carbon value, World Bank: value of a tonne of CO2e in 2030"
+  group: Appraisal
+  unit: US$ per tonne CO2e (2023)
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 61
+      central: 92
+      high: 122
+      basis: cited
+      sources:
+        - worldbank-spc-2024
+      check: read
+      rationale: >-
+        The World Bank's 2024 guidance note (section 3) gives a low and a high shadow price of US$ 50 and
+        100 per tonne in 2030, in 2017 dollars; converted to 2023 dollars with the US GDP deflator (×
+        1.224). Low and high are the two prices, the central their middle; the Monte Carlo run draws
+        between them.
+- key: appraisal.carbon.worldbank_growth
+  label: "Carbon value, World Bank: yearly real growth"
+  group: Appraisal
+  unit: share a year
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 0.0225
+      central: 0.0225
+      high: 0.0225
+      basis: cited
+      sources:
+        - worldbank-spc-2024
+      check: read
+      rationale: >-
+        The guidance note extrapolates both prices at 2.25 % a year, the growth between 2020 and 2030, to
+        US$ 78 and 156 in 2050 (2017 dollars).
+- key: appraisal.carbon.uk
+  label: "Carbon value, UK DESNZ: value of a tonne of CO2e in 2030"
+  group: Appraisal
+  unit: US$ per tonne CO2e (2023)
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 208
+      central: 417
+      high: 625
+      basis: cited
+      sources:
+        - uk-desnz-carbon-values-2021
+        - worldbank-wdi
+      check: read
+      rationale: >-
+        The low, central and high series give £140, £280 and £420 per tonne in 2030 in 2020 prices (annex
+        1); converted at the 2020 exchange rate of 0.78 £ per US$ and the US GDP deflator to 2023 (× 1.161).
+- key: appraisal.carbon.uk_growth
+  label: "Carbon value, UK DESNZ: yearly real growth"
+  group: Appraisal
+  unit: share a year
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 0.0151
+      central: 0.0151
+      high: 0.0151
+      basis: cited
+      sources:
+        - uk-desnz-carbon-values-2021
+      check: read
+      rationale: >-
+        The central series rises from £280 in 2030 to £378 in 2050 (annex 1), 1.51 % a year; the low and
+        high series rise at the same rate.
+- key: appraisal.carbon.eib
+  label: "Carbon value, European Investment Bank: value of a tonne of CO2e in 2030"
+  group: Appraisal
+  unit: US$ per tonne CO2e (2023)
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 345
+      central: 345
+      high: 345
+      basis: cited
+      sources:
+        - eib-climate-bank-roadmap-2020
+        - worldbank-wdi
+      check: read
+      rationale: >-
+        The EIB's shadow cost of carbon is €250 per tonne in 2030 in 2016 euros (Climate Bank Roadmap,
+        table A6); converted at the 2016 exchange rate of 0.903 € per US$ and the US GDP deflator to 2023
+        (× 1.246). The EIB gives one path, not a range.
+- key: appraisal.carbon.eib_growth
+  label: "Carbon value, European Investment Bank: yearly real growth"
+  group: Appraisal
+  unit: share a year
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 0.0599
+      central: 0.0599
+      high: 0.0599
+      basis: cited
+      sources:
+        - eib-climate-bank-roadmap-2020
+      check: read
+      rationale: >-
+        From €250 in 2030 to €800 in 2050 (table A6) is 5.99 % a year. The EIB's path rises faster before
+        2030 (€165 in 2025), so years before 2030 are valued a little above the EIB's.
+- key: appraisal.car_co2e_kg_per_km # gitleaks:allow (a parameter name, not a secret)
+  label: "Greenhouse gas emissions of a car-km, well to wheel"
+  group: Appraisal
+  unit: kg CO2e per car-km
+  used_by:
+    - "appraisal: carbon value"
+  values:
+    - context:
+        mode: "*"
+      low: 0.15
+      central: 0.21
+      high: 0.3
+      basis: documented
+      sources:
+        - desnz-ghg-conversion-factors-2024-cars
+      check: read
+      rationale: >-
+        An average car of unknown fuel emits 0.167 kg CO2e per km at the exhaust and 0.044 upstream (DESNZ
+        conversion factors 2024), 0.21 together. Older fleets, poorer fuel and stop-and-go traffic emit
+        more; small new cars less.
+- key: appraisal.grid_decline
+  label: "Yearly fall of the grid's emission intensity after opening"
+  group: Appraisal
+  unit: share a year
+  used_by:
+    - "appraisal: service emissions"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 0.05
+      basis: educated-guess
+      sources:
+        - owid-energy-data
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        The country's grid intensity is that of the latest year; with 0 it stays so over the appraisal
+        period. Grids that are adding renewables fall by a few percent a year.
+- key: appraisal.external.bus_air_pollution
+  label: "External cost of a diesel bus-km in the EU: air pollution of the new service"
+  group: Appraisal
+  unit: US$ per bus-km (2023, PPP)
+  used_by:
+    - "appraisal: service emissions"
+  values:
+    - context:
+        mode: "*"
+      low: 0.03
+      central: 0.08
+      high: 0.2
+      basis: educated-guess
+      sources:
+        - eu-external-costs-2019
+        - worldbank-wdi
+      check: unverified
+      rationale: >-
+        A diesel bus emits several times the particles and nitrogen oxides of a car per km; the Handbook's
+        European averages for buses are some 5–15 € cents per vehicle-km, more in dense cities and for older
+        buses. Taken off the benefit for each diesel bus-km of the new service, scaled to the country like
+        the air pollution of cars.
+- key: appraisal.build_carbon.count
+  label: "Construction carbon: 1 counted, 0 left out"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 1
+      high: 1
+      basis: documented
+      sources:
+        - jones-2016-lca-cba
+      check: unverified
+      rationale: >-
+        The carbon emitted to build the line (concrete, steel, tunnelling) is emitted before any saving and
+        can take years of operation to pay back, so leaving it out overstates the climate benefit. Your
+        choice — kept fixed in the Monte Carlo run.
+- key: appraisal.build_carbon.at_grade
+  label: "Construction carbon per km of line at grade"
+  group: Appraisal
+  unit: t CO2e per km
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 1000
+      central: 2500
+      high: 4000
+      basis: educated-guess
+      sources:
+        - jones-2016-lca-cba
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Life-cycle studies of whole lines give about 3,300 to 7,300 t CO2e per km of line, most of it in
+        bridges, tunnels and stations; track at grade is the lower part. To be read from the source.
+- key: appraisal.build_carbon.elevated
+  label: "Construction carbon per km of elevated guideway"
+  group: Appraisal
+  unit: t CO2e per km
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 4000
+      central: 7000
+      high: 12000
+      basis: educated-guess
+      sources:
+        - jones-2016-lca-cba
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Concrete and steel of the columns and deck come on top of the track; to be read from the source.
+- key: appraisal.build_carbon.viaduct
+  label: "Construction carbon per km of viaduct or bridge"
+  group: Appraisal
+  unit: t CO2e per km
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 5000
+      central: 9000
+      high: 15000
+      basis: educated-guess
+      sources:
+        - jones-2016-lca-cba
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Heavier structures than an elevated guideway for main lines and river crossings; to be read from
+        the source.
+- key: appraisal.build_carbon.tunnel
+  label: "Construction carbon per km of tunnel"
+  group: Appraisal
+  unit: t CO2e per km
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 10000
+      central: 20000
+      high: 35000
+      basis: educated-guess
+      sources:
+        - jones-2016-lca-cba
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Tunnel linings, spoil removal and the energy of boring make tunnels several times the carbon of track
+        at grade; to be read from the source.
+- key: appraisal.build_carbon.station_at_grade
+  label: "Construction carbon per station or stop platform at grade"
+  group: Appraisal
+  unit: t CO2e per station
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 200
+      central: 800
+      high: 2000
+      basis: educated-guess
+      sources:
+        - jones-2016-lca-cba
+        - mobsimlab-derivation
+      check: unverified
+      rationale: Platforms, canopies and access at street level; to be read from the source.
+- key: appraisal.build_carbon.station_elevated
+  label: "Construction carbon per elevated station"
+  group: Appraisal
+  unit: t CO2e per station
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 1500
+      central: 3000
+      high: 6000
+      basis: educated-guess
+      sources:
+        - jones-2016-lca-cba
+        - mobsimlab-derivation
+      check: unverified
+      rationale: Structure, stairs and lifts of a station above the street; to be read from the source.
+- key: appraisal.build_carbon.station_underground
+  label: "Construction carbon per underground station"
+  group: Appraisal
+  unit: t CO2e per station
+  used_by:
+    - "appraisal: construction carbon"
+  values:
+    - context:
+        mode: "*"
+      low: 5000
+      central: 10000
+      high: 20000
+      basis: educated-guess
+      sources:
+        - jones-2016-lca-cba
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Excavation, walls, slabs and fit-out of a station box below ground; often the largest single source
+        of a metro's construction carbon. To be read from the source.
 - key: appraisal.mca.weight.enpv
   label: "Multi-criteria weight: economic net present value"
   group: Appraisal

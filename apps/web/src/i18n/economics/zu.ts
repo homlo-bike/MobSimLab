@@ -724,7 +724,8 @@ export const economicsZu = {
   "apr.buildRun": "Ukwakha + ukusebenza",
   "apr.bd.user":
     "Izinzuzo kubasebenzisi: isikhathi, ukunethezeka nemali elondoloziwe (ukusebenza kwesidingo)",
-  "apr.bd.external": "Ukushayela izimoto okuncishisiwe: isimo sezulu, umoya, umsindo, izingozi, ukuminyana",
+  "apr.bd.external":
+    "Imoto-km ezongiwe: umoya, umsindo, izingozi nokuminyana, kulungiselelwe izwe; kususwa ukungcoliswa komoya ngamabhasi amasha kadizili",
   "apr.bd.capital": "Ukwakha nokuvuselela, kususwe inani elisele",
   "apr.bd.title": "Izinzuzo uma kuqhathaniswa nezindleko, yonke imigqa",
   "apr.bd.note":
@@ -791,4 +792,44 @@ export const economicsZu = {
   "tnav.appraisal.uncertainty": "Ukungaqiniseki nokuhlolwa",
   "tnav.appraisal.mca": "Ukuhlaziywa kwezindlela eziningi",
   "tnav.appraisal.settings": "Izilungiselelo zokuhlola",
+  "apr.perBusKm": "{v} nge-bhasi-km",
+  "apr.perBusKmUnit": "{currency} nge-bhasi likadizili-km",
+  "apr.perTonne": "{v} ngethani ye-CO2e",
+  "apr.perTonneUnit": "{currency} ngethani ye-CO2e ngo-2030 (izinga lokushintshana)",
+  "apr.item.carbon": "Isimo sezulu, inetha",
+  "apr.bd.carbonCar": "Isimo sezulu: amagesi abamba ukushisa emoto-km ezongiwe",
+  "apr.bd.carbonService": "Isimo sezulu: ukukhishwa kukagesi nophethiloli wesevisi entsha",
+  "apr.bd.carbonBuild": "Isimo sezulu: ukukhishwa kokwakha umzila",
+  "apr.col.carbon": "Isimo sezulu, inetha",
+  "apr.carbon.tonnes":
+    "Amagesi abamba ukushisa esikhathini: t {net} CO2e ezongiwe, inetha ({car} t ngemoto-km ezongiwe, kususwa {service} t ezikhishwa yisevisi entsha kanye no-{build} t wokwakha); {year} t inetha onyakeni wokuqala wokusebenza.",
+  "apr.carbon.payback": "Ikhabhoni yokwakha iyabuyiselwa ngemuva kweminyaka engu-{years} yokusebenza.",
+  "apr.carbon.noPayback": "Ikhabhoni yokwakha ayibuyiselwa ngaphakathi kwesikhathi sokuhlola.",
+  "apr.note.noEnergy":
+    "Ukukhishwa kwesevisi entsha uqobo akubaliwe: vula ithebula Amandla nokukhishwa kumathebula enethiwekhi.",
+  "apr.sw.carbon": "Inani lekhabhoni: amathani enetha ezongiwe",
+  "apr.sw.carbonAt": "{at} ngethani ngo-2030 esikhundleni sika-{now}",
+  "apr.group.transfer": "Ukulungisa amanani aseYurophu ezweni lephrojekthi",
+  "apr.group.carbon": "Amagesi abamba ukushisa: inani lekhabhoni nokukhishwa kwesevisi entsha",
+  "apr.group.buildCarbon": "Amagesi abamba ukushisa: ukwakha",
+  "apr.carbonSet.1": "IBhange Lomhlaba, kusuka phansi kuya phezulu",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "IBhange Lokutshala Imali LaseYurophu",
+  "apr.carbonSet.4": "Akukho (umkhuba we-US DOT)",
+  "apr.choice.buildCarbon.0": "Kushiyiwe",
+  "apr.choice.buildCarbon.1": "Kubaliwe",
+  "apr.carbonApplies": "inani lekhabhoni elisetshenziswa yile phrojekthi",
+  "apr.carbonNotUsed": "alisetshenziswa ngaleli nani lekhabhoni",
+  "apr.buildCarbonOff": "alisetshenziswa: ikhabhoni yokwakha ishiyiwe",
+  "apr.transferNote": "× {factor} ngeholo lezwe = {value}",
+  "apr.transferOwn": "inani lakho: alilungiswanga",
+  "apr.countryIncome":
+    "I-GDP ngomuntu ngamunye yezwe lephrojekthi ingu-$ {country} wamazwe ngamazwe uma kuqhathaniswa no-{eu} e-EU (isilinganiso {ratio}, IBhange Lomhlaba); izindleko zangaphandle zaseYurophu ziyalungiswa ngayo.",
+  "apr.countryIncomeNone":
+    "I-GDP ngomuntu ngamunye yezwe ayaziwa, ngakho izindleko zangaphandle zihlala emananini aseYurophu.",
+  "apr.gridFrom.project": "Ugesi wesevisi entsha ubalwa ngenani lakho elingu-{value} kg CO2e nge-kWh.",
+  "apr.gridFrom.country":
+    "Ugesi wesevisi entsha ubalwa ngegridi yezwe, {value} kg CO2e nge-kWh (Our World in Data, kusuka ku-Ember).",
+  "apr.gridFrom.library":
+    "Igridi yezwe ayaziwa, ngakho ugesi wesevisi entsha ubalwa ngenani lomtapo elingu-{value} kg CO2e nge-kWh.",
 } satisfies EconomicsMessages;

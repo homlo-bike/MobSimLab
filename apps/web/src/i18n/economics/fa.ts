@@ -699,7 +699,8 @@ export const economicsFa = {
   "apr.col.project": "این پروژه",
   "apr.buildRun": "ساخت + بهره‌برداری",
   "apr.bd.user": "منافع کاربران: زمان، راحتی و پول صرفه‌جویی‌شده (اجرای تقاضا)",
-  "apr.bd.external": "رانندگی کمتر با خودرو: اقلیم، هوا، صدا، تصادف، ترافیک",
+  "apr.bd.external":
+    "خودرو-کیلومترهای صرفه‌جویی‌شده: هوا، صدا، تصادف و ترافیک، متناسب با کشور؛ منهای آلودگی هوای اتوبوس‌های دیزلی جدید",
   "apr.bd.capital": "ساخت و نوسازی، منهای ارزش باقی‌مانده",
   "apr.bd.title": "منافع در برابر هزینه‌ها، همه خطوط",
   "apr.bd.note":
@@ -765,4 +766,45 @@ export const economicsFa = {
   "tnav.appraisal.uncertainty": "عدم قطعیت و آزمون‌ها",
   "tnav.appraisal.mca": "تحلیل چندمعیاره",
   "tnav.appraisal.settings": "تنظیمات ارزیابی",
+  "apr.perBusKm": "{v} برای هر اتوبوس-کیلومتر",
+  "apr.perBusKmUnit": "{currency} برای هر اتوبوس دیزلی-کیلومتر",
+  "apr.perTonne": "{v} برای هر تن CO2e",
+  "apr.perTonneUnit": "{currency} برای هر تن CO2e در 2030 (نرخ ارز)",
+  "apr.item.carbon": "اقلیم، خالص",
+  "apr.bd.carbonCar": "اقلیم: گازهای گلخانه‌ای خودرو-کیلومترهای صرفه‌جویی‌شده",
+  "apr.bd.carbonService": "اقلیم: انتشار برق و سوخت خدمت جدید",
+  "apr.bd.carbonBuild": "اقلیم: انتشار ساخت خط",
+  "apr.col.carbon": "اقلیم، خالص",
+  "apr.carbon.tonnes":
+    "گازهای گلخانه‌ای در دوره: {net} تن CO2e صرفه‌جویی خالص ({car} تن از خودرو-کیلومترهای صرفه‌جویی‌شده، منهای {service} تن انتشار خدمت جدید و {build} تن ساخت)؛ {year} تن خالص در نخستین سال بهره‌برداری.",
+  "apr.carbon.payback": "کربن ساخت پس از {years} سال بهره‌برداری جبران می‌شود.",
+  "apr.carbon.noPayback": "کربن ساخت در دوره ارزیابی جبران نمی‌شود.",
+  "apr.note.noEnergy":
+    "انتشار خود خدمت جدید شمرده نشده است: جدول انرژی و انتشار را در جدول‌های شبکه روشن کنید.",
+  "apr.sw.carbon": "ارزش کربن: تن‌های خالص صرفه‌جویی‌شده",
+  "apr.sw.carbonAt": "{at} برای هر تن در 2030 به‌جای {now}",
+  "apr.group.transfer": "تطبیق ارزش‌های اروپایی با کشور پروژه",
+  "apr.group.carbon": "گازهای گلخانه‌ای: ارزش کربن و انتشار خدمت جدید",
+  "apr.group.buildCarbon": "گازهای گلخانه‌ای: ساخت",
+  "apr.carbonSet.1": "بانک جهانی، از پایین تا بالا",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "بانک سرمایه‌گذاری اروپا",
+  "apr.carbonSet.4": "هیچ (رویه US DOT)",
+  "apr.choice.buildCarbon.0": "کنار گذاشته",
+  "apr.choice.buildCarbon.1": "شمرده",
+  "apr.carbonApplies": "ارزش کربنی که این پروژه به کار می‌برد",
+  "apr.carbonNotUsed": "با این ارزش کربن به کار نمی‌رود",
+  "apr.buildCarbonOff": "به کار نمی‌رود: کربن ساخت کنار گذاشته شده است",
+  "apr.transferNote": "× {factor} برای درآمد کشور = {value}",
+  "apr.transferOwn": "مقدار خودتان: بدون تطبیق",
+  "apr.countryIncome":
+    "تولید ناخالص داخلی سرانه کشور پروژه {country} دلار بین‌المللی در برابر {eu} در اتحادیه اروپا است (نسبت {ratio}، بانک جهانی)؛ هزینه‌های خارجی اروپایی با آن تطبیق داده می‌شوند.",
+  "apr.countryIncomeNone":
+    "تولید ناخالص داخلی سرانه کشور معلوم نیست، پس هزینه‌های خارجی در مقدار اروپایی می‌مانند.",
+  "apr.gridFrom.project":
+    "برق خدمت جدید با مقدار خودتان، {value} کیلوگرم CO2e برای هر کیلووات‌ساعت، شمرده می‌شود.",
+  "apr.gridFrom.country":
+    "برق خدمت جدید با شبکه برق کشور، {value} کیلوگرم CO2e برای هر کیلووات‌ساعت، شمرده می‌شود (Our World in Data، از Ember).",
+  "apr.gridFrom.library":
+    "شبکه برق کشور معلوم نیست، پس برق خدمت جدید با مقدار کتابخانه، {value} کیلوگرم CO2e برای هر کیلووات‌ساعت، شمرده می‌شود.",
 } satisfies EconomicsMessages;

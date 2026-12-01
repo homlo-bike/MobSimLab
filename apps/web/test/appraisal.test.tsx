@@ -5,7 +5,12 @@ import type { Triple } from "../src/features/benefits/params";
 import type { Estimate as CostEstimate } from "../src/features/costs/model";
 import type { DemandRidership } from "../src/features/demand/ridership";
 import { AppraisalSection } from "../src/features/appraisal/AppraisalSection";
-import { appraisalLines } from "../src/features/appraisal/inputs";
+import {
+  appraisalLines,
+  buildQuantities,
+  countryFacts,
+  withEnergyAndBuild,
+} from "../src/features/appraisal/inputs";
 import {
   type AppraisalInput,
   type AppraisalLine,
@@ -21,6 +26,8 @@ import {
   present,
   socialRateKey,
   TEST_GROWTH,
+  tonnesOf,
+  transferFactor,
   vfmCategory,
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
@@ -159,8 +166,7 @@ describe("cash flow", () => {
     const prefs = {
       ...PREFS,
       "appraisal.vot_growth": 0.5,
-      "appraisal.external.climate": 1,
-      "appraisal.external.air_pollution": 0,
+      "appraisal.external.air_pollution": 1,
       "appraisal.external.noise": 0,
       "appraisal.external.accidents": 0,
       "appraisal.external.congestion": 0,
@@ -404,6 +410,297 @@ describe("worked example", () => {
     const names = at("UMC").tornado.map((b) => b.name);
     expect(names).not.toContain("appraisal.discount.after_30");
     expect(names.some((n) => n.startsWith("appraisal.test."))).toBe(false);
+  });
+});
+
+/**
+ * The worked example, extended for the country (#300, #301, #334), checked by hand: the same tram line in a
+ * country with a quarter of the EU's GDP per head, saving 1,000 car-km a day on 300 days (300,000 a year) and
+ * running on 100,000 kWh a year from a grid of 0.5 kg CO2e per kWh. One year of works starting in 2029, so
+ * the first year of operation is 2030, when the World Bank's central carbon value is US$ 92 per tonne.
+ */
+describe("worked example: the project's country and greenhouse gases", () => {
+  const country = { gdpPpp: 10_000, gdpPppEu: 40_000, grid: 0.5, gridFrom: "country" as const };
+  const tram = line({
+    spending: { civil: flat(1000), systems: Z, vehicles: Z, operating: flat(10) },
+    userDay: 0.2,
+    carKmDay: 1000,
+    service: { electricityKwh: 100_000, dieselCo2eKg: 0, dieselBusKm: 0 },
+  });
+  const prefs: Record<string, number> = {
+    "appraisal.build_years": 1,
+    "appraisal.period_years": 40,
+    "appraisal.life.civil": 40,
+    "appraisal.conversion_factor": 1,
+    "appraisal.vot_growth": 0,
+    "appraisal.design_stage": 3,
+    "appraisal.start_year": 2029,
+    // Only air pollution, so the transfer is easy to follow.
+    "appraisal.external.air_pollution": 0.01,
+    "appraisal.external.noise": 0,
+    "appraisal.external.accidents": 0,
+    "appraisal.external.congestion": 0,
+  };
+  const inp = (lines: AppraisalLine[], own: Record<string, number> = {}): AppraisalInput => ({
+    ...input(lines, { ...prefs, ...own }),
+    perUsd: 1,
+    country,
+  });
+  const tl = { build: 1, period: 40 };
+
+  it("scales a European external cost by the country's income, unless the project set its own", () => {
+    // (10,000 ÷ 40,000) ^ 1.0 = 0.25 for air pollution; congestion's elasticity is 0.8.
+    const own = { ...prefs };
+    for (const k of ["air_pollution", "noise", "accidents", "congestion"])
+      delete own[`appraisal.external.${k}`];
+    const i = { ...inp([tram]), prefs: own };
+    expect(transferFactor("air_pollution", central, i)).toBeCloseTo(0.25, 12);
+    expect(transferFactor("congestion", central, i)).toBeCloseTo(0.25 ** 0.8, 12);
+    expect(transferFactor("air_pollution", central, { ...i, country: null })).toBe(1);
+    expect(
+      transferFactor("air_pollution", central, { ...i, prefs: { "appraisal.transfer.air_pollution": 0 } }),
+    ).toBe(1);
+    // A value of the project's own is the country's already.
+    expect(transferFactor("air_pollution", central, inp([tram]))).toBe(1);
+    const ys = cashFlow(i, [tram], central, null, tl);
+    // 300,000 car-km × the library's 0.015 × 0.25, the other European costs at 0.
+    const lib = (k: string) => paramValue(k, "*", undefined)[1];
+    const expected =
+      300_000 *
+      (lib("appraisal.external.air_pollution") * 0.25 +
+        lib("appraisal.external.noise") * 0.25 +
+        lib("appraisal.external.accidents") * 0.25 +
+        lib("appraisal.external.congestion") * 0.25 ** 0.8);
+    expect(ys[1]!.external).toBeCloseTo(expected, 6);
+  });
+
+  it("values the car-km saved and the service's emissions in tonnes times the carbon value of each year", () => {
+    const ys = cashFlow(inp([tram]), [tram], central, null, tl);
+    // 300,000 car-km × 0.21 kg = 63 t; 100,000 kWh × 0.5 kg = 50 t.
+    expect(ys[1]!.tCar).toBeCloseTo(63, 9);
+    expect(ys[1]!.tService).toBeCloseTo(50, 9);
+    expect(ys[1]!.carbonCar).toBeCloseTo(63 * 92, 6);
+    expect(ys[1]!.carbonService).toBeCloseTo(50 * 92, 6);
+    // 2031: the value has grown by 2.25 %.
+    expect(ys[2]!.carbonCar).toBeCloseTo(63 * 92 * 1.0225, 6);
+    const p = present(ys, central, inp([tram]), [tram]);
+    expect(p.carbon).toBeCloseTo(p.carbonCar - p.carbonService, 9);
+    expect(p.benefits).toBeCloseTo(p.user + p.fares + p.external + p.carbon + p.gdp, 9);
+    expect(p.tonnes).toMatchObject({ car: 63 * 40, service: 50 * 40, build: 0, payback: 0 });
+    expect(p.tonnes.netYear).toBeCloseTo(13, 9);
+  });
+
+  it("uses the chosen carbon value set, or none", () => {
+    const at = (set: number) =>
+      cashFlow(inp([tram], { "appraisal.carbon.set": set }), [tram], central, null, tl);
+    expect(at(2)[1]!.carbonCar).toBeCloseTo(63 * 417, 6);
+    expect(at(3)[1]!.carbonCar).toBeCloseTo(63 * 345, 6);
+    expect(at(4)[1]!.carbonCar).toBe(0);
+    // The tonnes are counted whatever the value.
+    expect(at(4)[1]!.tCar).toBeCloseTo(63, 9);
+  });
+
+  it("lets the grid's intensity fall a year and takes the diesel buses' air pollution off", () => {
+    const bus = line({
+      ...tram,
+      mode: "bus",
+      service: { electricityKwh: 100_000, dieselCo2eKg: 20_000, dieselBusKm: 1000 },
+      carKmDay: 0,
+    });
+    const ys = cashFlow(
+      inp([bus], { "appraisal.grid_decline": 0.1, "appraisal.external.bus_air_pollution": 0.1 }),
+      [bus],
+      central,
+      null,
+      tl,
+    );
+    expect(ys[1]!.tService).toBeCloseTo(50 + 20, 9);
+    expect(ys[2]!.tService).toBeCloseTo(45 + 20, 9);
+    // 1,000 bus-km × 0.1, the project's own value: not scaled.
+    expect(ys[1]!.external).toBeCloseTo(-100, 9);
+  });
+
+  it("counts construction carbon in the years of works, with its payback", () => {
+    const built = { ...tram, build: { at_grade: 0.01 } };
+    const ys = cashFlow(inp([built]), [built], central, null, tl);
+    // 0.01 km × 2,500 t = 25 t in 2029, valued at 92 ÷ 1.0225.
+    expect(ys[0]!.tBuild).toBeCloseTo(25, 9);
+    expect(ys[0]!.carbonBuild).toBeCloseTo((25 * 92) / 1.0225, 6);
+    // 13 t a year net: paid back after 25 ÷ 13 years of operation.
+    expect(tonnesOf(ys).payback).toBeCloseTo(25 / 13, 9);
+    // Left out by the setting.
+    const off = cashFlow(inp([built], { "appraisal.build_carbon.count": 0 }), [built], central, null, tl);
+    expect(off[0]!.tBuild).toBe(0);
+    // Too much to pay back in 40 years.
+    const big = { ...tram, build: { tunnel: 10 } };
+    expect(tonnesOf(cashFlow(inp([big]), [big], central, null, tl)).payback).toBeNull();
+  });
+
+  it("finds the carbon value that brings the ENPV to 0", () => {
+    const a = appraise(inp([tram], { "appraisal.external.air_pollution": 0 }), 20);
+    const s = a.switching.find((x) => x.id === "carbon")!;
+    expect(s).toBeTruthy();
+    const total = a.rows.find((r) => r.id === "total")!.central;
+    const k = 1 + s.change!;
+    expect(s.perTonne!.at).toBeCloseTo(92 * k, 6);
+    // Every year's value moved by k: the ENPV is then 0.
+    const ys = cashFlow(inp([tram], { "appraisal.external.air_pollution": 0 }), [tram], central, null, tl, {
+      carbon: k,
+    });
+    expect(present(ys, central, inp([tram]), [tram]).enpv).toBeCloseTo(0, 3);
+    expect(total.carbon).toBeGreaterThan(0);
+  });
+
+  it("varies only the carbon value set the project uses in the tornado chart", () => {
+    const names = appraise(inp([tram]), 20).tornado.map((b) => b.name);
+    expect(names).toContain("appraisal.carbon.worldbank");
+    expect(names).not.toContain("appraisal.carbon.uk");
+    expect(names).not.toContain("appraisal.carbon.set");
+    expect(names).toContain("appraisal.car_co2e_kg_per_km");
+  });
+
+  it("says when the service's own emissions are not counted", () => {
+    const notes = appraise(inp([{ ...tram, service: null }]), 20).notes;
+    expect(inEnglish(notes).join(" ")).toMatch(/own emissions are not counted/);
+    expect(inEnglish(appraise(inp([tram]), 20).notes).join(" ")).not.toMatch(/own emissions/);
+  });
+});
+
+describe("appraisal inputs for the country and greenhouse gases", () => {
+  it("takes what each line builds from the cost tables, new works only, shared items by vehicle-km", () => {
+    const est = {
+      items: [
+        {
+          category: "tbm",
+          mode: "metro",
+          line: "rail:a",
+          label: "",
+          quantity: 2,
+          unit: "km",
+          rate: Z,
+          amount: Z,
+          param: "cost.civil.tbm_per_km",
+        },
+        {
+          category: "elevated",
+          mode: "metro",
+          line: null,
+          label: "",
+          quantity: 3,
+          unit: "km",
+          rate: Z,
+          amount: Z,
+          param: "cost.civil.elevated_per_km",
+        },
+        {
+          category: "viaduct",
+          mode: "metro",
+          line: null,
+          label: "",
+          quantity: 9,
+          unit: "km",
+          rate: Z,
+          amount: Z,
+          param: "cost.civil.refurbish_structure_per_km",
+        },
+        {
+          category: "stations",
+          mode: "metro",
+          line: null,
+          label: "",
+          quantity: 4,
+          unit: "",
+          rate: Z,
+          amount: Z,
+          param: "cost.station.underground_deep",
+        },
+      ],
+      lines: [
+        {
+          id: "rail:a",
+          name: "A",
+          mode: "metro",
+          color: "",
+          lengthKm: 1,
+          inService: 1,
+          fleet: 1,
+          hoursPerYear: 1,
+          kmPerYear: 300,
+        },
+        {
+          id: "rail:b",
+          name: "B",
+          mode: "metro",
+          color: "",
+          lengthKm: 1,
+          inService: 1,
+          fleet: 1,
+          hoursPerYear: 1,
+          kmPerYear: 100,
+        },
+      ],
+      modes: ["metro"],
+      notes: [],
+    } as CostEstimate;
+    const q = buildQuantities(est);
+    expect(q.get("rail:a")).toEqual({ tunnel: 2, elevated: 2.25, station_underground: 3 });
+    expect(q.get("rail:b")).toEqual({ elevated: 0.75, station_underground: 1 });
+  });
+
+  it("gives each line its service's energy, null without the energy table", () => {
+    const energy = {
+      lines: [
+        {
+          id: "street:0",
+          name: "Bus",
+          mode: "bus",
+          vehicle_km: 1000,
+          electricity_kwh: 500,
+          diesel_l: 300,
+          energy_kwh: 0,
+          co2e_kg: 0,
+          co2e_electric_kg: 0,
+          co2e_diesel_kg: 900,
+          place_km: 0,
+          electric_share: 0.25,
+          kwh_per_vkm: 0,
+          g_per_vkm: 0,
+          g_per_place_km: null,
+          per_place: false,
+          missing: [],
+        },
+      ],
+      by_mode: {},
+      total: {} as never,
+    };
+    const l = line({ id: "street:0", mode: "bus" });
+    expect(withEnergyAndBuild([l], energy, null)[0]!.service).toEqual({
+      electricityKwh: 500,
+      dieselCo2eKg: 900,
+      dieselBusKm: 750,
+    });
+    expect(withEnergyAndBuild([l], null, null)[0]!.service).toBeNull();
+  });
+
+  it("counts the service's electricity at the project's own grid, else the country's, else the library's", () => {
+    const facts = {
+      gdpPpp: { year: 2024, value: 5 },
+      gdpPppEu: { year: 2025, value: 50 },
+      grid: { year: 2024, kgPerKwh: 0.7 },
+    };
+    expect(countryFacts(facts, 0.1, 0.2)).toEqual({
+      gdpPpp: 5,
+      gdpPppEu: 50,
+      grid: 0.1,
+      gridFrom: "project",
+    });
+    expect(countryFacts(facts, undefined, 0.2)).toMatchObject({ grid: 0.7, gridFrom: "country" });
+    expect(countryFacts(null, undefined, 0.2)).toEqual({
+      gdpPpp: null,
+      gdpPppEu: null,
+      grid: 0.2,
+      gridFrom: "library",
+    });
   });
 });
 
@@ -683,7 +980,7 @@ describe("appraisal inputs", () => {
 });
 
 describe("appraisal section", () => {
-  const costs = { estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8 };
+  const costs = { estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8, perUsd: 0.9 };
 
   it("waits for the cost tables", () => {
     render(
@@ -742,12 +1039,17 @@ describe("appraisal section", () => {
     fireEvent.blur(rate);
     expect(onPreferences).toHaveBeenCalledWith({ values: { "appraisal.discount.social_high": 0.02 } });
     // External costs show in the project's currency and save in international dollars.
-    const climate = within(settings).getByLabelText(
-      "External cost of a car-km: climate change and well-to-tank emissions",
+    const noise = within(settings).getByLabelText("External cost of a car-km in the EU: noise");
+    fireEvent.change(noise, { target: { value: "0.08" } });
+    fireEvent.blur(noise);
+    expect(onPreferences.mock.calls[1]![0].values["appraisal.external.noise"]).toBeCloseTo(0.1, 9);
+    // Carbon values show at the exchange rate and save in 2023 US$.
+    const carbon = within(settings).getByLabelText(
+      "Carbon value, World Bank: value of a tonne of CO2e in 2030",
     );
-    fireEvent.change(climate, { target: { value: "0.08" } });
-    fireEvent.blur(climate);
-    expect(onPreferences.mock.calls[1]![0].values["appraisal.external.climate"]).toBeCloseTo(0.1, 9);
+    fireEvent.change(carbon, { target: { value: "90" } });
+    fireEvent.blur(carbon);
+    expect(onPreferences.mock.calls[2]![0].values["appraisal.carbon.worldbank"]).toBeCloseTo(100, 9);
     fireEvent.click(screen.getByRole("button", { name: "Add a criterion" }));
     expect(onDoc.mock.calls[0]![0].criteria[0]).toMatchObject({
       name: "Criterion 1",

@@ -455,4 +455,6 @@ export const tablesKk = {
   "tbl.unrouted.legs": "Табылмаған бөліктер",
   "tbl.unrouted.runs": "Табылмаған депо рейстері",
   "tbl.unrouted.leftOut": "Есепке алынбағаны, кемінде",
+  "nrg.note.countryGrid":
+    "Өз мәніңізді қоймасаңыз, желінің қарқындылығы жоба елінікі: {year} жылы кВт·сағ үшін {value} кг CO2e (Our World in Data, Ember деректері, CC BY 4.0).",
 } satisfies TablesMessages;

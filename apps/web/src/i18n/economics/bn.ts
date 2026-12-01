@@ -696,7 +696,8 @@ export const economicsBn = {
   "apr.col.project": "এই প্রকল্প",
   "apr.buildRun": "নির্মাণ + পরিচালনা",
   "apr.bd.user": "ব্যবহারকারীর সুবিধা: বাঁচানো সময়, আরাম ও টাকা (চাহিদা রান)",
-  "apr.bd.external": "কম গাড়ি চালানো: জলবায়ু, বায়ু, শব্দ, দুর্ঘটনা, যানজট",
+  "apr.bd.external":
+    "বাঁচানো গাড়ি-কিমি: বায়ু, শব্দ, দুর্ঘটনা ও যানজট, দেশ অনুযায়ী সমন্বিত; নতুন ডিজেল বাসের বায়ুদূষণ বাদে",
   "apr.bd.capital": "নির্মাণ ও নবায়ন, বাদ অবশিষ্ট মূল্য",
   "apr.bd.title": "সুবিধা বনাম খরচ, সব লাইন",
   "apr.bd.note":
@@ -762,4 +763,43 @@ export const economicsBn = {
   "tnav.appraisal.uncertainty": "অনিশ্চয়তা ও পরীক্ষা",
   "tnav.appraisal.mca": "বহু-মানদণ্ড বিশ্লেষণ",
   "tnav.appraisal.settings": "মূল্যায়ন সেটিংস",
+  "apr.perBusKm": "প্রতি বাস-কিমি {v}",
+  "apr.perBusKmUnit": "প্রতি ডিজেল বাস-কিমি {currency}",
+  "apr.perTonne": "প্রতি টন CO2e {v}",
+  "apr.perTonneUnit": "2030 সালে প্রতি টন CO2e {currency} (বিনিময় হার)",
+  "apr.item.carbon": "জলবায়ু, নিট",
+  "apr.bd.carbonCar": "জলবায়ু: বাঁচানো গাড়ি-কিমির গ্রিনহাউস গ্যাস",
+  "apr.bd.carbonService": "জলবায়ু: নতুন সেবার বিদ্যুৎ ও জ্বালানির নির্গমন",
+  "apr.bd.carbonBuild": "জলবায়ু: লাইন নির্মাণের নির্গমন",
+  "apr.col.carbon": "জলবায়ু, নিট",
+  "apr.carbon.tonnes":
+    "সময়কালে গ্রিনহাউস গ্যাস: নিট {net} t CO2e সাশ্রয় ({car} t বাঁচানো গাড়ি-কিমি থেকে, বাদ {service} t নতুন সেবার নির্গমন ও {build} t নির্মাণের); পরিচালনার প্রথম বছরে নিট {year} t।",
+  "apr.carbon.payback": "নির্মাণের কার্বন {years} বছর পরিচালনার পরে পূরণ হয়।",
+  "apr.carbon.noPayback": "নির্মাণের কার্বন মূল্যায়নকালের মধ্যে পূরণ হয় না।",
+  "apr.note.noEnergy":
+    "নতুন সেবার নিজস্ব নির্গমন গোনা হয়নি: নেটওয়ার্ক টেবিলে শক্তি ও নির্গমন টেবিল চালু করুন।",
+  "apr.sw.carbon": "কার্বন মূল্য: নিট সাশ্রয়ী টন",
+  "apr.sw.carbonAt": "2030 সালে প্রতি টন {now}-এর বদলে {at}",
+  "apr.group.transfer": "ইউরোপীয় মান প্রকল্পের দেশ অনুযায়ী সমন্বয়",
+  "apr.group.carbon": "গ্রিনহাউস গ্যাস: কার্বন মূল্য ও নতুন সেবার নির্গমন",
+  "apr.group.buildCarbon": "গ্রিনহাউস গ্যাস: নির্মাণ",
+  "apr.carbonSet.1": "বিশ্বব্যাংক, নিম্ন থেকে উচ্চ",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "ইউরোপীয় বিনিয়োগ ব্যাংক",
+  "apr.carbonSet.4": "কোনোটি নয় (US DOT-এর রীতি)",
+  "apr.choice.buildCarbon.0": "বাদ",
+  "apr.choice.buildCarbon.1": "গোনা হয়",
+  "apr.carbonApplies": "এই প্রকল্প যে কার্বন মূল্য ব্যবহার করে",
+  "apr.carbonNotUsed": "এই কার্বন মূল্যে ব্যবহৃত হয় না",
+  "apr.buildCarbonOff": "ব্যবহৃত হয় না: নির্মাণের কার্বন বাদ",
+  "apr.transferNote": "দেশের আয়ের জন্য × {factor} = {value}",
+  "apr.transferOwn": "আপনার নিজের মান: সমন্বয় হয় না",
+  "apr.countryIncome":
+    "প্রকল্পের দেশের মাথাপিছু GDP {country} আন্তর্জাতিক $, EU-তে {eu} (অনুপাত {ratio}, বিশ্বব্যাংক); ইউরোপীয় বাহ্যিক খরচ এ দিয়ে সমন্বয় করা হয়।",
+  "apr.countryIncomeNone": "দেশের মাথাপিছু GDP জানা নেই, তাই বাহ্যিক খরচ ইউরোপীয় মানেই থাকে।",
+  "apr.gridFrom.project": "নতুন সেবার বিদ্যুৎ আপনার নিজের মান প্রতি kWh {value} kg CO2e-তে গোনা হয়।",
+  "apr.gridFrom.country":
+    "নতুন সেবার বিদ্যুৎ দেশের গ্রিডে গোনা হয়, প্রতি kWh {value} kg CO2e (Our World in Data, Ember থেকে)।",
+  "apr.gridFrom.library":
+    "দেশের গ্রিড জানা নেই, তাই নতুন সেবার বিদ্যুৎ লাইব্রেরির মান প্রতি kWh {value} kg CO2e-তে গোনা হয়।",
 } satisfies EconomicsMessages;

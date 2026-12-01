@@ -456,4 +456,6 @@ export const tablesHa = {
   "tbl.unrouted.legs": "Sassan da ba a samu ba",
   "tbl.unrouted.runs": "Tafiye-tafiyen depo da ba a samu ba",
   "tbl.unrouted.leftOut": "An bari, aƙalla",
+  "nrg.note.countryGrid":
+    "Sai dai idan ka saita naka, ƙarfin hayaƙin layin wuta na ƙasar aikin ne: kg {value} CO2e a kowace kWh a {year} (Our World in Data, daga Ember, CC BY 4.0).",
 } satisfies TablesMessages;

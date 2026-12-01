@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { type GridIntensity, OwidClient } from "../gateway/owid.client";
 import { OverpassClient, OverpassError } from "../gateway/overpass.client";
 import {
   type IndicatorValue,
@@ -23,6 +24,52 @@ export const ECONOMY_SOURCE = {
   licence: "CC BY 4.0",
   url: "https://data.worldbank.org/",
 } as const;
+
+/** World Bank indicators the appraisal fits to the project's country (ADR-0045). */
+export const APPRAISAL_INDICATORS = {
+  /** GDP per capita, PPP (constant 2021 international $): the income transfer of external costs (#300). */
+  gdpPpp: "NY.GDP.PCAP.PP.KD",
+  /** Mortality caused by road traffic injury per 100,000 people (WHO estimates): accidents (#313). */
+  roadDeaths: "SH.STA.TRAF.P5",
+  /** Households' final consumption, PPP (constant 2021 international $), and population: affordability (#313). */
+  consumption: "NE.CON.PRVT.PP.KD",
+  population: "SP.POP.TOTL",
+  /** Income shares of the five fifths of the population, lowest first (affordability). */
+  quintiles: ["SI.DST.FRST.20", "SI.DST.02ND.20", "SI.DST.03RD.20", "SI.DST.04TH.20", "SI.DST.05TH.20"],
+} as const;
+
+export const APPRAISAL_SOURCES = [
+  {
+    name: "World Bank World Development Indicators",
+    note: "GDP per capita, PPP (NY.GDP.PCAP.PP.KD), road traffic deaths per 100,000 people from WHO estimates (SH.STA.TRAF.P5), households' final consumption, PPP (NE.CON.PRVT.PP.KD), population (SP.POP.TOTL) and income shares by fifth (SI.DST.*.20), latest year available; the European Union as the aggregate EUU.",
+    licence: "CC BY 4.0",
+    url: "https://data.worldbank.org/",
+  },
+  {
+    name: "Our World in Data, energy dataset (Ember; Energy Institute)",
+    note: "Carbon intensity of electricity generation (carbon_intensity_elec), latest year available.",
+    licence: "CC BY 4.0",
+    url: "https://github.com/owid/energy-data",
+  },
+] as const;
+
+/** What the appraisal fits to the project's country; null where the source has no value. */
+export interface AppraisalFacts {
+  country: WbCountry;
+  /** GDP per capita at PPP of the country and of the European Union. */
+  gdpPpp: IndicatorValue | null;
+  gdpPppEu: IndicatorValue | null;
+  /** Road traffic deaths per 100,000 people, of the country and of the European Union. */
+  roadDeaths: IndicatorValue | null;
+  roadDeathsEu: IndicatorValue | null;
+  /** Households' final consumption per person at PPP (constant 2021 international $). */
+  consumptionPpp: IndicatorValue | null;
+  /** Income shares of the five fifths of the population (percent), lowest first; null when not surveyed. */
+  quintiles: { year: number; shares: number[] } | null;
+  /** Emission intensity of the country's electricity. */
+  grid: GridIntensity | null;
+  sources: typeof APPRAISAL_SOURCES;
+}
 
 export const COUNTRY_SOURCE = {
   name: "OpenStreetMap country boundaries",
@@ -94,6 +141,7 @@ export class EconomyService {
   constructor(
     private readonly worldBank: WorldBankClient,
     private readonly overpass: OverpassClient,
+    private readonly owid: OwidClient,
   ) {}
 
   /** Purpose: the country a point lies in, from the OpenStreetMap boundaries. */
@@ -132,6 +180,56 @@ export class EconomyService {
         latest: deflator[deflator.length - 1] ?? null,
       },
       source: ECONOMY_SOURCE,
+    };
+  }
+
+  /**
+   * Purpose: what the appraisal fits to a country (ADR-0045): GDP per capita at PPP and road deaths per
+   * 100,000 people, each with the European Union's for the transfer of European values; households'
+   * consumption per person and the income shares by fifth for affordability; and the emission intensity of
+   * the country's electricity. A source that has no value, or does not answer, leaves its field null, so the
+   * appraisal falls back to the library's values.
+   * Inputs: ISO 3166-1 alpha-2 or alpha-3 code.
+   */
+  async appraisalFacts(code: string): Promise<AppraisalFacts> {
+    const all = await this.worldBank.countries();
+    const c = code.toUpperCase();
+    const country = all.find((x) => x.iso3 === c || x.iso2 === c);
+    if (!country) throw new WorldBankError("The World Bank has no data for this country", 404);
+    const I = APPRAISAL_INDICATORS;
+    // One missing series does not stop the others: the appraisal then uses the library's value.
+    const soft = <T>(p: Promise<T>): Promise<T | null> => p.catch(() => null);
+    const iso = country.iso3;
+    const [gdpPpp, gdpPppEu, roadDeaths, roadDeathsEu, consumption, grid, ...fifths] = await Promise.all([
+      soft(this.worldBank.latest(iso, I.gdpPpp)),
+      soft(this.worldBank.latest("EUU", I.gdpPpp)),
+      soft(this.worldBank.latest(iso, I.roadDeaths)),
+      soft(this.worldBank.latest("EUU", I.roadDeaths)),
+      soft(this.worldBank.latest(iso, I.consumption)),
+      soft(this.owid.grid(iso)),
+      ...I.quintiles.map((q) => soft(this.worldBank.latest(iso, q))),
+    ]);
+    // Per person: the population of the same year as the consumption.
+    const people = consumption
+      ? await soft(this.worldBank.range(iso, I.population, consumption.year, consumption.year))
+      : null;
+    const pop = people?.[0]?.value ?? 0;
+    const surveyed = fifths.every((f) => f !== null) ? (fifths as IndicatorValue[]) : null;
+    return {
+      country,
+      gdpPpp,
+      gdpPppEu,
+      roadDeaths,
+      roadDeathsEu,
+      consumptionPpp:
+        consumption && pop > 0 ? { year: consumption.year, value: consumption.value / pop } : null,
+      // The five shares must come from one survey year.
+      quintiles:
+        surveyed && surveyed.every((f) => f.year === surveyed[0]!.year)
+          ? { year: surveyed[0]!.year, shares: surveyed.map((f) => f.value) }
+          : null,
+      grid,
+      sources: APPRAISAL_SOURCES,
     };
   }
 }

@@ -52,6 +52,11 @@ export interface WbCountry {
    * World Bank has not classified the country. The appraisal picks its default social discount rate by it.
    */
   income: string | null;
+  /**
+   * World Bank region code (EAS, ECS, LCN, MEA, NAC, SAS, SSF), or null when missing. The appraisal picks its
+   * default shares of the modes riders switch from by it.
+   */
+  region?: string | null;
 }
 
 const INCOME_GROUPS = new Set(["HIC", "UMC", "LMC", "LIC"]);
@@ -151,7 +156,13 @@ export class WorldBankClient {
       if (!parsed.success) throw new WorldBankError("World Bank answered an unexpected country list", 502);
       return (parsed.data[1] ?? [])
         .filter((r) => r.region.id !== "NA" && r.region.value !== "Aggregates")
-        .map((r) => ({ iso3: r.id, iso2: r.iso2Code, name: r.name, income: incomeGroup(r.incomeLevel?.id) }))
+        .map((r) => ({
+          iso3: r.id,
+          iso2: r.iso2Code,
+          name: r.name,
+          income: incomeGroup(r.incomeLevel?.id),
+          region: r.region.id || null,
+        }))
         .sort((x, y) => x.name.localeCompare(y.name));
     });
   }

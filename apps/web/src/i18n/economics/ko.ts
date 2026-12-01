@@ -690,7 +690,8 @@ export const economicsKo = {
   "apr.col.project": "이 프로젝트",
   "apr.buildRun": "건설 + 운영",
   "apr.bd.user": "이용자 편익: 절약한 시간, 편안함, 돈(수요 실행)",
-  "apr.bd.external": "줄어든 승용차 주행거리: 기후, 대기, 소음, 사고, 혼잡",
+  "apr.bd.external":
+    "절감된 승용차 km: 대기, 소음, 사고 및 혼잡, 국가에 맞게 조정; 새 디젤 버스의 대기 오염 차감",
   "apr.bd.capital": "건설과 교체, 잔존가치 차감",
   "apr.bd.title": "편익 대비 비용, 전체 노선",
   "apr.bd.note":
@@ -756,4 +757,43 @@ export const economicsKo = {
   "tnav.appraisal.uncertainty": "불확실성과 테스트",
   "tnav.appraisal.mca": "다기준 분석",
   "tnav.appraisal.settings": "평가 설정",
+  "apr.perBusKm": "버스 km당 {v}",
+  "apr.perBusKmUnit": "디젤 버스 km당 {currency}",
+  "apr.perTonne": "CO2e 톤당 {v}",
+  "apr.perTonneUnit": "2030년 CO2e 톤당 {currency}(환율)",
+  "apr.item.carbon": "기후, 순",
+  "apr.bd.carbonCar": "기후: 절감된 승용차 km의 온실가스",
+  "apr.bd.carbonService": "기후: 새 서비스의 전력 및 연료 배출",
+  "apr.bd.carbonBuild": "기후: 노선 건설 배출",
+  "apr.col.carbon": "기후, 순",
+  "apr.carbon.tonnes":
+    "평가 기간 온실가스: 순 {net} t CO2e 절감(절감된 승용차 km로 {car} t, 새 서비스 배출 {service} t와 건설 배출 {build} t 차감); 운영 첫해 순 {year} t.",
+  "apr.carbon.payback": "건설 탄소는 운영 {years}년 후 회수됩니다.",
+  "apr.carbon.noPayback": "건설 탄소는 평가 기간 내에 회수되지 않습니다.",
+  "apr.note.noEnergy":
+    "새 서비스 자체의 배출은 계산되지 않았습니다: 네트워크 표에서 에너지 및 배출 표를 켜세요.",
+  "apr.sw.carbon": "탄소 가치: 순 절감 톤",
+  "apr.sw.carbonAt": "2030년 톤당 {now} 대신 {at}",
+  "apr.group.transfer": "유럽 값을 프로젝트 국가에 맞추기",
+  "apr.group.carbon": "온실가스: 탄소 가치와 새 서비스의 배출",
+  "apr.group.buildCarbon": "온실가스: 건설",
+  "apr.carbonSet.1": "세계은행, 낮음에서 높음",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "유럽투자은행",
+  "apr.carbonSet.4": "없음(US DOT 관행)",
+  "apr.choice.buildCarbon.0": "제외",
+  "apr.choice.buildCarbon.1": "포함",
+  "apr.carbonApplies": "이 프로젝트가 사용하는 탄소 가치",
+  "apr.carbonNotUsed": "이 탄소 가치에서는 사용하지 않음",
+  "apr.buildCarbonOff": "사용하지 않음: 건설 탄소가 제외됨",
+  "apr.transferNote": "국가 소득에 따라 × {factor} = {value}",
+  "apr.transferOwn": "직접 정한 값: 조정하지 않음",
+  "apr.countryIncome":
+    "프로젝트 국가의 1인당 GDP는 {country} 국제 달러, EU는 {eu}입니다(비율 {ratio}, 세계은행). 유럽 외부 비용은 이에 따라 조정됩니다.",
+  "apr.countryIncomeNone": "국가의 1인당 GDP를 알 수 없어 외부 비용은 유럽 값을 유지합니다.",
+  "apr.gridFrom.project": "새 서비스의 전력은 직접 정한 kWh당 {value} kg CO2e로 계산됩니다.",
+  "apr.gridFrom.country":
+    "새 서비스의 전력은 국가 전력망 값인 kWh당 {value} kg CO2e로 계산됩니다(Our World in Data, Ember 자료).",
+  "apr.gridFrom.library":
+    "국가 전력망을 알 수 없어 새 서비스의 전력은 라이브러리 값인 kWh당 {value} kg CO2e로 계산됩니다.",
 } satisfies EconomicsMessages;

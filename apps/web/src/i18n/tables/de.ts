@@ -460,4 +460,6 @@ export const tablesDe = {
   "tbl.unrouted.legs": "Abschnitte nicht gefunden",
   "tbl.unrouted.runs": "Depotfahrten nicht gefunden",
   "tbl.unrouted.leftOut": "Mindestens ausgelassen",
+  "nrg.note.countryGrid":
+    "Sofern Sie keinen eigenen Wert festlegen, ist die Intensität des Stromnetzes die des Projektlands: {value} kg CO2e je kWh im Jahr {year} (Our World in Data, nach Ember, CC BY 4.0).",
 } satisfies TablesMessages;

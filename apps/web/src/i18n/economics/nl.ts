@@ -719,7 +719,8 @@ export const economicsNl = {
   "apr.col.project": "Dit project",
   "apr.buildRun": "bouw + exploitatie",
   "apr.bd.user": "Baten voor reizigers: bespaarde tijd, comfort en geld (vraagrun)",
-  "apr.bd.external": "Vermeden autokilometers: klimaat, lucht, geluid, ongevallen en congestie",
+  "apr.bd.external":
+    "Bespaarde autokilometers: lucht, geluid, ongevallen en congestie, aangepast aan het land; min de luchtvervuiling van de nieuwe dieselbussen",
   "apr.bd.capital": "Bouw en vervangingen, min de restwaarde",
   "apr.bd.title": "Baten tegenover kosten, alle lijnen",
   "apr.bd.note":
@@ -786,4 +787,45 @@ export const economicsNl = {
   "tnav.appraisal.uncertainty": "Onzekerheid en tests",
   "tnav.appraisal.mca": "Multicriteria-analyse",
   "tnav.appraisal.settings": "Beoordelingsinstellingen",
+  "apr.perBusKm": "{v} per buskilometer",
+  "apr.perBusKmUnit": "{currency} per dieselbuskilometer",
+  "apr.perTonne": "{v} per ton CO2e",
+  "apr.perTonneUnit": "{currency} per ton CO2e in 2030 (wisselkoers)",
+  "apr.item.carbon": "Klimaat, netto",
+  "apr.bd.carbonCar": "Klimaat: broeikasgassen van de bespaarde autokilometers",
+  "apr.bd.carbonService": "Klimaat: uitstoot van de elektriciteit en brandstof van de nieuwe dienst",
+  "apr.bd.carbonBuild": "Klimaat: uitstoot van de aanleg van de lijn",
+  "apr.col.carbon": "Klimaat, netto",
+  "apr.carbon.tonnes":
+    "Broeikasgassen over de periode: {net} t CO2e netto bespaard ({car} t door de bespaarde autokilometers, min {service} t uitgestoten door de nieuwe dienst en {build} t door de aanleg); {year} t netto in het eerste exploitatiejaar.",
+  "apr.carbon.payback": "De uitstoot van de aanleg is na {years} exploitatiejaren terugverdiend.",
+  "apr.carbon.noPayback": "De uitstoot van de aanleg wordt binnen de beoordelingsperiode niet terugverdiend.",
+  "apr.note.noEnergy":
+    "De eigen uitstoot van de nieuwe dienst is niet meegeteld: zet de tabel Energie en emissies aan in de netwerktabellen.",
+  "apr.sw.carbon": "Koolstofwaarde: netto bespaarde ton",
+  "apr.sw.carbonAt": "{at} per ton in 2030 in plaats van {now}",
+  "apr.group.transfer": "Europese waarden aanpassen aan het projectland",
+  "apr.group.carbon": "Broeikasgassen: koolstofwaarde en uitstoot van de nieuwe dienst",
+  "apr.group.buildCarbon": "Broeikasgassen: aanleg",
+  "apr.carbonSet.1": "Wereldbank, laag tot hoog",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Europese Investeringsbank",
+  "apr.carbonSet.4": "Geen (praktijk van het US DOT)",
+  "apr.choice.buildCarbon.0": "Weggelaten",
+  "apr.choice.buildCarbon.1": "Meegeteld",
+  "apr.carbonApplies": "de koolstofwaarde die dit project gebruikt",
+  "apr.carbonNotUsed": "niet gebruikt bij deze koolstofwaarde",
+  "apr.buildCarbonOff": "niet gebruikt: de uitstoot van de aanleg is weggelaten",
+  "apr.transferNote": "× {factor} voor het inkomen van het land = {value}",
+  "apr.transferOwn": "uw eigen waarde: niet aangepast",
+  "apr.countryIncome":
+    "Het bbp per hoofd van het projectland is {country} internationale $ tegenover {eu} in de EU (verhouding {ratio}, Wereldbank); de Europese externe kosten worden daarmee aangepast.",
+  "apr.countryIncomeNone":
+    "Het bbp per hoofd van het land is niet bekend, dus de externe kosten blijven op hun Europese waarden.",
+  "apr.gridFrom.project":
+    "De elektriciteit van de nieuwe dienst telt mee tegen uw eigen {value} kg CO2e per kWh.",
+  "apr.gridFrom.country":
+    "De elektriciteit van de nieuwe dienst telt mee tegen het stroomnet van het land, {value} kg CO2e per kWh (Our World in Data, op basis van Ember).",
+  "apr.gridFrom.library":
+    "Het stroomnet van het land is niet bekend, dus de elektriciteit van de nieuwe dienst telt mee tegen de waarde van de bibliotheek, {value} kg CO2e per kWh.",
 } satisfies EconomicsMessages;

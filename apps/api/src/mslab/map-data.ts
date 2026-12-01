@@ -291,6 +291,7 @@ export class MslabMapService {
           this.economy.economy(code, base),
         );
       await tryAdd(`/api/benefits/indicators?code=${code}`, () => this.benefits.indicators(code));
+      await tryAdd(`/api/economy/appraisal?code=${code}`, () => this.economy.appraisalFacts(code));
     }
     return out;
   }

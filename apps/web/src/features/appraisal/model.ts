@@ -51,11 +51,92 @@ export const POLICY = new Set([
   "appraisal.test.rate_us_dot",
   "appraisal.test.rate_adb",
   "appraisal.test.period_long",
+  "appraisal.start_year",
+  "appraisal.carbon.set",
+  "appraisal.build_carbon.count",
 ]);
 
-/** External costs of a car-km the project saves, in the order the tables show them. */
-export const EXTERNAL = ["climate", "air_pollution", "noise", "accidents", "congestion"] as const;
+/**
+ * External costs of a car-km the project saves other than climate, in the order the tables show them. Their
+ * values are European; each is scaled to the project's country by its income (TRANSFER).
+ */
+export const EXTERNAL = ["air_pollution", "noise", "accidents", "congestion"] as const;
 export type External = (typeof EXTERNAL)[number];
+
+/** The income elasticity that transfers each external cost from the EU to the project's country. */
+export const TRANSFER: Record<External, string> = {
+  air_pollution: "appraisal.transfer.air_pollution",
+  noise: "appraisal.transfer.noise",
+  accidents: "appraisal.transfer.accidents",
+  congestion: "appraisal.transfer.congestion",
+};
+
+/** The air pollution of a diesel bus-km of the new service, taken off the benefit. */
+export const BUS_AIR = "appraisal.external.bus_air_pollution";
+
+/** The calendar year the works start, for the carbon value of each year. */
+export const START_YEAR = "appraisal.start_year";
+
+/** The project setting for the carbon value: 1 World Bank, 2 UK DESNZ, 3 EIB, 4 none. */
+export const CARBON_SET = "appraisal.carbon.set";
+
+/** The carbon value sets: the value of a tonne in 2030 and its yearly growth; "none" values nothing. */
+export const CARBON_SETS = [
+  { id: "worldbank", value: "appraisal.carbon.worldbank", growth: "appraisal.carbon.worldbank_growth" },
+  { id: "uk", value: "appraisal.carbon.uk", growth: "appraisal.carbon.uk_growth" },
+  { id: "eib", value: "appraisal.carbon.eib", growth: "appraisal.carbon.eib_growth" },
+  { id: "none", value: null, growth: null },
+] as const;
+
+/** The year the carbon values are given for. */
+export const CARBON_BASE_YEAR = 2030;
+
+/** Purpose: the carbon value set of a picked value of the setting (1 to 4). */
+export function carbonSetOf(v: number): (typeof CARBON_SETS)[number] {
+  return CARBON_SETS[Math.min(4, Math.max(1, Math.round(v))) - 1]!;
+}
+
+/** Greenhouse gas emissions of a car-km, well to wheel (kg CO2e). */
+export const CAR_CO2E = "appraisal.car_co2e_kg_per_km";
+
+/** Yearly fall of the grid's emission intensity after opening. */
+export const GRID_DECLINE = "appraisal.grid_decline";
+
+/** The project setting for construction carbon: 1 counted, 0 left out. */
+export const BUILD_CARBON = "appraisal.build_carbon.count";
+
+/** Kinds of construction the carbon of building a line is counted for, per km or per station. */
+export const BUILD_KINDS = [
+  "at_grade",
+  "elevated",
+  "viaduct",
+  "tunnel",
+  "station_at_grade",
+  "station_elevated",
+  "station_underground",
+] as const;
+export type BuildKind = (typeof BUILD_KINDS)[number];
+
+/** What the appraisal knows of the project's country; null where no source has a value. */
+export interface CountryFacts {
+  /** GDP per head at PPP of the country and of the European Union, on the same base. */
+  gdpPpp: number | null;
+  gdpPppEu: number | null;
+  /** The grid's emission intensity the new service's electricity is counted with (kg CO2e per kWh). */
+  grid: number;
+  /** Where the grid's intensity comes from: the project's own value, the country's data, or the library. */
+  gridFrom: "project" | "country" | "library";
+}
+
+/** The energy the new service of a line uses a year (energy table). */
+export interface ServiceUse {
+  /** Electricity at the substation or charger. */
+  electricityKwh: number;
+  /** CO2e of the diesel burnt, well to wheel. */
+  dieselCo2eKg: number;
+  /** Bus-km a year run on diesel (street modes). */
+  dieselBusKm: number;
+}
 
 /** Purpose: the library's low, central and high value of an appraisal parameter for a mode (else "*"). */
 export function libraryValue(key: string, mode = "*"): Triple {
@@ -194,6 +275,10 @@ export interface AppraisalLine {
   days: number;
   /** Yearly change in ridership (fare revenue table). */
   growth: number;
+  /** The energy its service uses a year (null or absent: the energy table is not on). */
+  service?: ServiceUse | null;
+  /** Km of line by structure and stations by level to build, for construction carbon (absent: none). */
+  build?: Partial<Record<BuildKind, number>> | null;
 }
 
 export interface AppraisalInput {
@@ -205,6 +290,45 @@ export interface AppraisalInput {
   perIntl: number;
   /** World Bank income group of the project's country (HIC, UMC, LMC, LIC), or null when unknown. */
   income: string | null;
+  /** Units of the project's currency per 2023 US$ at the exchange rate (carbon values); perIntl when absent. */
+  perUsd?: number;
+  /** The country's income and grid (absent: European values unscaled, the library's grid). */
+  country?: CountryFacts | null;
+}
+
+/**
+ * Purpose: the factor that transfers a European external cost to the project's country: (GDP per head at PPP
+ * of the country ÷ the EU's) to the power of the cost's income elasticity. 1 when either GDP is unknown or the
+ * project set its own value of the cost (an own value is the country's already).
+ * Inputs: the cost, how to pick the elasticity, the project. Output: the factor. No side effects.
+ */
+export function transferFactor(k: External, pick: Pick, input: CountryInput): number {
+  const c = input.country;
+  if (!c || !(c.gdpPpp && c.gdpPpp > 0) || !(c.gdpPppEu && c.gdpPppEu > 0)) return 1;
+  if (ownValue(input.prefs, `appraisal.external.${k}`)) return 1;
+  const e = pick(TRANSFER[k], paramValue(TRANSFER[k], "*", input.prefs));
+  return (c.gdpPpp / c.gdpPppEu) ** e;
+}
+
+type CountryInput = { country?: CountryFacts | null; prefs: AppraisalInput["prefs"] };
+
+/** Purpose: whether the project set its own value of a parameter (for every mode). */
+function ownValue(prefs: AppraisalInput["prefs"], id: string): boolean {
+  const v = prefs?.[id];
+  return typeof v === "number" && Number.isFinite(v);
+}
+
+/**
+ * Purpose: the value of a tonne of CO2e in each calendar year from the project's carbon value set, in 2023
+ * US$: the set's value in 2030 grown (or shrunk before 2030) by its yearly growth. 0 for the set "none".
+ * Inputs: how to pick the values, the project. Output: year → value. No side effects.
+ */
+export function carbonValue(pick: Pick, prefs: AppraisalInput["prefs"]): (year: number) => number {
+  const set = carbonSetOf(pick(CARBON_SET, paramValue(CARBON_SET, "*", prefs)));
+  if (!set.value) return () => 0;
+  const v = pick(set.value, paramValue(set.value, "*", prefs));
+  const g = pick(set.growth, paramValue(set.growth, "*", prefs));
+  return (year) => v * (1 + g) ** (year - CARBON_BASE_YEAR);
 }
 
 /**
@@ -226,6 +350,8 @@ export interface Shift {
   period?: number;
   /** Added to the yearly growth of ridership and of the value of time (the growth scenarios). */
   growth?: { ridership: number; vot: number };
+  /** Multiplies the carbon value of every year (the carbon price switching value). */
+  carbon?: number;
 }
 
 /** How far the discount rate falls after year 30 and, further, after year 75 (shares a year). */
@@ -238,7 +364,18 @@ export interface Decline {
 export interface Present {
   user: number;
   fares: number;
+  /** Air pollution, noise, accidents and congestion of the car-km saved, less the new diesel buses' air pollution. */
   external: number;
+  /** The climate value of the car-km saved. */
+  carbonCar: number;
+  /** The climate cost of the new service's electricity and fuel (a positive number, taken off). */
+  carbonService: number;
+  /** The climate cost of building the line (positive, taken off; 0 when it is left out). */
+  carbonBuild: number;
+  /** The net climate value: car-km saved less the service and the construction. */
+  carbon: number;
+  /** Tonnes CO2e: saved by the car-km, emitted by the service and by construction, over the period. */
+  tonnes: Tonnes;
   gdp: number;
   /** Construction, renewals less residual value, with the optimism bias uplift. */
   capital: number;
@@ -261,6 +398,22 @@ export interface Present {
   cf: number;
 }
 
+/** Tonnes CO2e of one calculation, over the appraisal period. */
+export interface Tonnes {
+  car: number;
+  service: number;
+  build: number;
+  /** Saved by the car-km less emitted by the service and the construction. */
+  net: number;
+  /** Saved less emitted by the service in the first full year of operation. */
+  netYear: number;
+  /**
+   * Years of operation until the tonnes saved less the service's pay back the construction's: 0 without
+   * construction carbon, null when they do not within the appraisal period.
+   */
+  payback: number | null;
+}
+
 /** One year of the cash flow (economic money, before discounting; fares also in the financial flow). */
 export interface CashYear {
   /** 1 at the start of works. */
@@ -277,6 +430,14 @@ export interface CashYear {
   user: number;
   fares: number;
   external: number;
+  /** Climate value of the car-km saved, cost of the service's and of construction's emissions (positive). */
+  carbonCar: number;
+  carbonService: number;
+  carbonBuild: number;
+  /** Tonnes CO2e of the year: saved by the car-km, emitted by the service and by construction. */
+  tCar: number;
+  tService: number;
+  tBuild: number;
   gdp: number;
 }
 
@@ -373,6 +534,12 @@ export function cashFlow(
       user: 0,
       fares: 0,
       external: 0,
+      carbonCar: 0,
+      carbonService: 0,
+      carbonBuild: 0,
+      tCar: 0,
+      tService: 0,
+      tBuild: 0,
       gdp: 0,
     });
   const { prefs } = input;
@@ -382,10 +549,24 @@ export function cashFlow(
   const vot =
     pick("appraisal.vot_growth", paramValue("appraisal.vot_growth", "*", prefs)) + (shift.growth?.vot ?? 0);
   const more = shift.growth?.ridership ?? 0;
+  // The European values, each scaled to the country by its income.
   const extPer = EXTERNAL.reduce((s, k) => {
     const key = `appraisal.external.${k}`;
-    return s + pick(key, paramValue(key, "*", prefs));
+    return s + pick(key, paramValue(key, "*", prefs)) * transferFactor(k, pick, input);
   }, 0);
+  const busAir =
+    pick(BUS_AIR, paramValue(BUS_AIR, "*", prefs)) *
+    (ownValue(prefs, BUS_AIR) ? 1 : transferFactor("air_pollution", pick, input));
+  // Climate: tonnes times the value of a tonne in the year, in the project's currency.
+  const perUsd = input.perUsd ?? input.perIntl;
+  const value = carbonValue(pick, prefs);
+  const carbonK = shift.carbon ?? 1;
+  const start = Math.round(pick(START_YEAR, paramValue(START_YEAR, "*", prefs)));
+  const perTonne = (t: number) => value(start + t) * perUsd * carbonK;
+  const carKg = pick(CAR_CO2E, paramValue(CAR_CO2E, "*", prefs));
+  const grid = input.country?.grid ?? 0;
+  const decline = Math.min(1, Math.max(0, pick(GRID_DECLINE, paramValue(GRID_DECLINE, "*", prefs))));
+  const countBuild = pick(BUILD_CARBON, paramValue(BUILD_CARBON, "*", prefs)) >= 0.5;
   const biasKey = biasKeyOf(pick(DESIGN_STAGE, paramValue(DESIGN_STAGE, "*", prefs)));
   for (const l of lines) {
     const life = (c: (typeof CLASSES)[number]) =>
@@ -416,6 +597,20 @@ export function cashFlow(
         years[years.length - 1]!.uplift -= (extra * left) / L;
       }
     }
+    // The carbon of building the line, emitted evenly over the years of works.
+    const built = countBuild
+      ? BUILD_KINDS.reduce((s, k) => {
+          const q = l.build?.[k] ?? 0;
+          if (!(q > 0)) return s;
+          const key = `appraisal.build_carbon.${k}`;
+          return s + q * Math.max(0, pick(key, paramValue(key, l.mode, prefs)));
+        }, 0)
+      : 0;
+    if (built > 0)
+      for (let t = 0; t < build; t++) {
+        years[t]!.tBuild += built / build;
+        years[t]!.carbonBuild += (built / build) * perTonne(t);
+      }
     const opex = pick("input.opex", l.spending.operating) * opexK;
     const ridersK = l.annual[1] > 0 ? pick("ridership", l.annual) / l.annual[1] : 1;
     const gdp = pick("input.gdp", l.gdp);
@@ -425,8 +620,21 @@ export function cashFlow(
       y.operating += opex;
       y.gdp += gdp;
       if (l.userDay !== null) y.user += l.userDay * l.days * demandK * ridersK * grow * (1 + vot) ** (k - 1);
-      if (l.carKmDay !== null)
-        y.external += l.carKmDay * l.days * demandK * ridersK * grow * extPer * input.perIntl;
+      if (l.carKmDay !== null) {
+        const carKm = l.carKmDay * l.days * demandK * ridersK * grow;
+        y.external += carKm * extPer * input.perIntl;
+        const tCar = (carKm * carKg) / 1000;
+        y.tCar += tCar;
+        y.carbonCar += tCar * perTonne(build + k - 1);
+      }
+      // The new service's own emissions and diesel buses' air pollution, whatever the ridership.
+      if (l.service) {
+        const tService =
+          (l.service.electricityKwh * grid * (1 - decline) ** (k - 1) + l.service.dieselCo2eKg) / 1000;
+        y.tService += tService;
+        y.carbonService += tService * perTonne(build + k - 1);
+        y.external -= l.service.dieselBusKm * busAir * input.perIntl;
+      }
       const f = fares?.[l.id];
       // The fare revenue table grew with the line's own ridership growth: move it to the scenario's.
       const fareK = more === 0 ? 1 : ((1 + l.growth + more) / (1 + l.growth)) ** (k - 1);
@@ -464,15 +672,26 @@ export function present(
   const user = pv((y) => y.user, rs);
   const fares = pv((y) => y.fares, rs);
   const external = pv((y) => y.external, rs);
+  const carbonCar = pv((y) => y.carbonCar, rs);
+  const carbonService = pv((y) => y.carbonService, rs);
+  const carbonBuild = pv((y) => y.carbonBuild, rs);
+  const carbon = carbonCar - carbonService - carbonBuild;
   const gdp = pv((y) => y.gdp, rs);
   const capital = cf * pv((y) => y.construction + y.renewals - y.residual, rs);
   const uplift = cf * pv((y) => y.uplift, rs);
   const operating = cf * pv((y) => y.operating, rs);
-  const benefits = user + fares + external + gdp;
+  const benefits = user + fares + external + carbon + gdp;
   const costs = capital + operating;
   const econ = years.map(
     (y) =>
-      y.user + y.fares + y.external + y.gdp - cf * (y.construction + y.renewals - y.residual + y.operating),
+      y.user +
+      y.fares +
+      y.external +
+      y.carbonCar -
+      y.carbonService -
+      y.carbonBuild +
+      y.gdp -
+      cf * (y.construction + y.renewals - y.residual + y.operating),
   );
   // The operator's view counts the estimate as it stands: the uplift belongs to the economic case only.
   // The ratio's costs: all economic costs, or the net cost to government (fares taken off both sides).
@@ -486,6 +705,11 @@ export function present(
     user,
     fares,
     external,
+    carbonCar,
+    carbonService,
+    carbonBuild,
+    carbon,
+    tonnes: tonnesOf(years),
     gdp,
     capital,
     uplift,
@@ -501,6 +725,41 @@ export function present(
     firr: irr(fin),
     rate: rs,
     cf,
+  };
+}
+
+/**
+ * Purpose: the tonnes CO2e of a cash flow over its period: saved by the car-km, emitted by the service and by
+ * construction; the net saving in the first full year of operation; and the carbon payback, the years of
+ * operation until the tonnes saved less the service's add up to the construction's. No side effects.
+ */
+export function tonnesOf(years: CashYear[]): Tonnes {
+  const sum = (f: (y: CashYear) => number) => years.reduce((s, y) => s + f(y), 0);
+  const car = sum((y) => y.tCar);
+  const service = sum((y) => y.tService);
+  const build = sum((y) => y.tBuild);
+  const ops = years.filter((y) => y.op > 0);
+  const first = ops[0];
+  let payback: number | null = build > 0 ? null : 0;
+  if (build > 0) {
+    let saved = 0;
+    for (const y of ops) {
+      const net = y.tCar - y.tService;
+      if (saved + net >= build) {
+        // Within the year, as the saving comes in evenly over it.
+        payback = y.op - 1 + (net > 0 ? (build - saved) / net : 1);
+        break;
+      }
+      saved += net;
+    }
+  }
+  return {
+    car,
+    service,
+    build,
+    net: car - service - build,
+    netYear: first ? first.tCar - first.tService : 0,
+    payback,
   };
 }
 
@@ -550,7 +809,7 @@ export interface TornadoBar {
 }
 
 export interface Switching {
-  id: "capex" | "opex" | "demand" | "user" | "gdp";
+  id: "capex" | "opex" | "demand" | "user" | "gdp" | "carbon";
   label: string;
   /** Present value of the item in the medium case. */
   value: number;
@@ -558,6 +817,11 @@ export interface Switching {
   change: number | null;
   /** The change that would be needed takes the item below zero (a cost more than 100 % lower): there is none. */
   impossible?: boolean;
+  /**
+   * The carbon price only: the value of a tonne in 2030 (2023 US$) of the project's set, and the value at which
+   * the ENPV is 0 (null: none), every year's value moved by the same share.
+   */
+  perTonne?: { now: number; at: number | null };
 }
 
 export interface Scenario {
@@ -661,6 +925,8 @@ function tornadoNames(
 ): string[] {
   const names = ["input.capex", "input.opex", "ridership", "input.gdp"];
   const biasKey = biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1]);
+  const set = carbonSetOf(paramValue(CARBON_SET, "*", prefs)[1]);
+  const carbonKeys = new Set<string>(set.value ? [set.value, set.growth] : []);
   for (const key of Object.keys(PARAMS)) {
     if (key.startsWith("appraisal.mca.") || key.startsWith("appraisal.test.")) continue;
     if (key.startsWith("appraisal.discount.social") && key !== socialRateKey(income)) continue;
@@ -669,6 +935,9 @@ function tornadoNames(
     // The uplifts of the other design stages do not enter the result.
     if ((OPTIMISM_BIAS as readonly string[]).includes(key) && key !== biasKey) continue;
     if ((key.startsWith("appraisal.external.") || key === "appraisal.vot_growth") && !withDemand) continue;
+    // Only the carbon value set the project uses enters the result; the settings are not estimates.
+    if (key.startsWith("appraisal.carbon.") && !carbonKeys.has(key)) continue;
+    if (key === BUILD_CARBON || key === CARBON_SET) continue;
     names.push(key);
   }
   return lines.length ? names : [];
@@ -764,6 +1033,8 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
   const withDemand = all.some((l) => l.userDay !== null);
   if (!withDemand) notes.push({ key: "apr.note.noDemand" });
   if (!input.fares) notes.push({ key: "apr.note.noFares" });
+  // The service's own emissions need the energy table.
+  if (all.some((l) => l.shown && l.service == null)) notes.push({ key: "apr.note.noEnergy" });
   // Tornado: each value at its low and its high, the others at their central.
   const tornado: TornadoBar[] = [];
   for (const name of tornadoNames(all, input.income, withDemand, input.prefs)) {
@@ -795,12 +1066,36 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
       ? { id, label, value, change: null, impossible: true }
       : { id, label, value, change };
   };
+  // The carbon price: every year's value moved by one share k, the ENPV being linear in it (World Bank
+  // guidance note 2024, section 4.1). ENPV(k) = ENPV + (k − 1) × net climate value.
+  const carbonSwitch = (): Switching[] => {
+    const set = carbonSetOf(paramValue(CARBON_SET, "*", input.prefs)[1]);
+    if (!set.value || Math.abs(r.carbon) < 1e-9) return [];
+    const now = paramValue(set.value, "*", input.prefs)[1];
+    const k = 1 - r.enpv / r.carbon;
+    return [
+      {
+        id: "carbon",
+        label: "Carbon value (net tonnes saved)",
+        value: r.carbon,
+        change: k >= 0 ? k - 1 : null,
+        ...(k < 0 ? { impossible: true } : {}),
+        perTonne: { now, at: k >= 0 ? now * k : null },
+      },
+    ];
+  };
   const switching = [
     sw("capex", "Construction cost, renewals and residual value", r.capital, true),
     sw("opex", "Operating cost", r.operating, true),
-    sw("demand", "Ridership: users' benefit, fares and car-km saved", r.user + r.fares + r.external, false),
+    sw(
+      "demand",
+      "Ridership: users' benefit, fares and car-km saved",
+      r.user + r.fares + r.external + r.carbonCar,
+      false,
+    ),
     ...(withDemand ? [sw("user", "Users' benefit (value of time)", r.user, false)] : []),
     sw("gdp", "GDP growth from agglomeration", r.gdp, false),
+    ...carbonSwitch(),
   ];
   const cf = centralFares(central);
   const tests: Scenario[] = [
@@ -1019,6 +1314,25 @@ export function appraisalSettingGroups(income: string | null): { title: MessageK
     {
       title: "apr.group.benefits",
       keys: ["appraisal.vot_growth", ...EXTERNAL.map((k) => `appraisal.external.${k}`)],
+    },
+    {
+      title: "apr.group.transfer",
+      keys: EXTERNAL.map((k) => TRANSFER[k]),
+    },
+    {
+      title: "apr.group.carbon",
+      keys: [
+        CARBON_SET,
+        START_YEAR,
+        ...CARBON_SETS.flatMap((c) => (c.value ? [c.value, c.growth] : [])),
+        CAR_CO2E,
+        GRID_DECLINE,
+        BUS_AIR,
+      ],
+    },
+    {
+      title: "apr.group.buildCarbon",
+      keys: [BUILD_CARBON, ...BUILD_KINDS.map((k) => `appraisal.build_carbon.${k}`)],
     },
   ];
 }

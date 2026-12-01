@@ -8,3 +8,5 @@
 # The same two parameter names in the commit that brought them back (appraisal phase 1); not secrets.
 37e2b1c30b49c71f8ee38e49b1a9744ae13415ae:assumptions/parameters/appraisal.yaml:generic-api-key:115
 37e2b1c30b49c71f8ee38e49b1a9744ae13415ae:assumptions/parameters/appraisal.yaml:generic-api-key:137
+# The car CO2e parameter name in the appraisal country-fit commit (#300, #301, #334); not a secret.
+33653cc9012d0f723e7fcfd8ce4ef694228270d9:assumptions/parameters/appraisal.yaml:generic-api-key:1007

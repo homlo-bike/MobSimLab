@@ -455,4 +455,6 @@ export const tablesNl = {
   "tbl.unrouted.legs": "Delen niet gevonden",
   "tbl.unrouted.runs": "Depotritten niet gevonden",
   "tbl.unrouted.leftOut": "Weggelaten, minstens",
+  "nrg.note.countryGrid":
+    "Tenzij u een eigen waarde instelt, is de intensiteit van het stroomnet die van het projectland: {value} kg CO2e per kWh in {year} (Our World in Data, op basis van Ember, CC BY 4.0).",
 } satisfies TablesMessages;

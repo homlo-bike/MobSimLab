@@ -709,7 +709,8 @@ export const economicsVi = {
   "apr.col.project": "Dự án này",
   "apr.buildRun": "xây dựng + vận hành",
   "apr.bd.user": "Lợi ích người dùng: thời gian, sự thoải mái và tiền tiết kiệm (lần chạy nhu cầu)",
-  "apr.bd.external": "Km ô tô tránh được: khí hậu, không khí, tiếng ồn, tai nạn và ùn tắc",
+  "apr.bd.external":
+    "Xe-km ô tô tiết kiệm được: không khí, tiếng ồn, tai nạn và ùn tắc, điều chỉnh theo quốc gia; trừ ô nhiễm không khí của xe buýt diesel mới",
   "apr.bd.capital": "Xây dựng và thay thế, trừ giá trị còn lại",
   "apr.bd.title": "Lợi ích so với chi phí, tất cả các tuyến",
   "apr.bd.note":
@@ -775,4 +776,44 @@ export const economicsVi = {
   "tnav.appraisal.uncertainty": "Bất định và kiểm tra",
   "tnav.appraisal.mca": "Phân tích đa tiêu chí",
   "tnav.appraisal.settings": "Cài đặt thẩm định",
+  "apr.perBusKm": "{v} mỗi xe buýt-km",
+  "apr.perBusKmUnit": "{currency} mỗi xe buýt diesel-km",
+  "apr.perTonne": "{v} mỗi tấn CO2e",
+  "apr.perTonneUnit": "{currency} mỗi tấn CO2e năm 2030 (tỷ giá hối đoái)",
+  "apr.item.carbon": "Khí hậu, ròng",
+  "apr.bd.carbonCar": "Khí hậu: khí nhà kính của xe-km ô tô tiết kiệm được",
+  "apr.bd.carbonService": "Khí hậu: phát thải từ điện và nhiên liệu của dịch vụ mới",
+  "apr.bd.carbonBuild": "Khí hậu: phát thải từ việc xây dựng tuyến",
+  "apr.col.carbon": "Khí hậu, ròng",
+  "apr.carbon.tonnes":
+    "Khí nhà kính trong thời kỳ: tiết kiệm ròng {net} t CO2e ({car} t nhờ xe-km ô tô tiết kiệm được, trừ {service} t do dịch vụ mới phát thải và {build} t do xây dựng); ròng {year} t trong năm vận hành đầu tiên.",
+  "apr.carbon.payback": "Carbon xây dựng được bù lại sau {years} năm vận hành.",
+  "apr.carbon.noPayback": "Carbon xây dựng không được bù lại trong thời kỳ thẩm định.",
+  "apr.note.noEnergy":
+    "Phát thải của chính dịch vụ mới chưa được tính: hãy bật bảng Năng lượng và phát thải trong các bảng mạng lưới.",
+  "apr.sw.carbon": "Giá trị carbon: số tấn ròng tiết kiệm được",
+  "apr.sw.carbonAt": "{at} mỗi tấn năm 2030 thay vì {now}",
+  "apr.group.transfer": "Điều chỉnh giá trị châu Âu theo quốc gia của dự án",
+  "apr.group.carbon": "Khí nhà kính: giá trị carbon và phát thải của dịch vụ mới",
+  "apr.group.buildCarbon": "Khí nhà kính: xây dựng",
+  "apr.carbonSet.1": "Ngân hàng Thế giới, từ thấp đến cao",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Ngân hàng Đầu tư châu Âu",
+  "apr.carbonSet.4": "Không (thực hành của US DOT)",
+  "apr.choice.buildCarbon.0": "Bỏ qua",
+  "apr.choice.buildCarbon.1": "Được tính",
+  "apr.carbonApplies": "giá trị carbon dự án này dùng",
+  "apr.carbonNotUsed": "không dùng với giá trị carbon này",
+  "apr.buildCarbonOff": "không dùng: carbon xây dựng bị bỏ qua",
+  "apr.transferNote": "× {factor} theo thu nhập của quốc gia = {value}",
+  "apr.transferOwn": "giá trị của bạn: không điều chỉnh",
+  "apr.countryIncome":
+    "GDP bình quân đầu người của quốc gia dự án là {country} $ quốc tế so với {eu} ở EU (tỷ lệ {ratio}, Ngân hàng Thế giới); chi phí ngoại ứng châu Âu được điều chỉnh theo đó.",
+  "apr.countryIncomeNone":
+    "Chưa biết GDP bình quân đầu người của quốc gia, nên chi phí ngoại ứng giữ giá trị châu Âu.",
+  "apr.gridFrom.project": "Điện của dịch vụ mới được tính theo giá trị của bạn, {value} kg CO2e mỗi kWh.",
+  "apr.gridFrom.country":
+    "Điện của dịch vụ mới được tính theo lưới điện quốc gia, {value} kg CO2e mỗi kWh (Our World in Data, từ Ember).",
+  "apr.gridFrom.library":
+    "Chưa biết lưới điện quốc gia, nên điện của dịch vụ mới được tính theo giá trị của thư viện, {value} kg CO2e mỗi kWh.",
 } satisfies EconomicsMessages;

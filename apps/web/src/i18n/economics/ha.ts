@@ -715,7 +715,8 @@ export const economicsHa = {
   "apr.col.project": "Wannan aikin",
   "apr.buildRun": "Gini + gudanarwa",
   "apr.bd.user": "Fa'idodi ga masu amfani: lokaci, jin daɗi da kuɗin da aka tanada (gudanar da buƙata)",
-  "apr.bd.external": "Ƙarancin tukin mota: yanayi, iska, hayaniya, haɗari, cunkoso",
+  "apr.bd.external":
+    "Mota-km da aka adana: iska, hayaniya, haɗura da cunkoso, an daidaita su da ƙasar; an cire gurɓatar iska ta sababbin bas ɗin dizal",
   "apr.bd.capital": "Gini da sabuntawa, a cire ragowar ƙima",
   "apr.bd.title": "Fa'idodi da kuɗi, dukkan layuka",
   "apr.bd.note":
@@ -782,4 +783,45 @@ export const economicsHa = {
   "tnav.appraisal.uncertainty": "Rashin tabbas da gwaje-gwaje",
   "tnav.appraisal.mca": "Nazarin ma'auni da yawa",
   "tnav.appraisal.settings": "Saitunan kimantawa",
+  "apr.perBusKm": "{v} a kowace bas-km",
+  "apr.perBusKmUnit": "{currency} a kowace bas ɗin dizal-km",
+  "apr.perTonne": "{v} a kowace tan na CO2e",
+  "apr.perTonneUnit": "{currency} a kowace tan na CO2e a 2030 (farashin musayar kuɗi)",
+  "apr.item.carbon": "Yanayi, tsantsa",
+  "apr.bd.carbonCar": "Yanayi: iskar gas mai ɗumama duniya ta mota-km da aka adana",
+  "apr.bd.carbonService": "Yanayi: hayaƙin wutar lantarki da man sabon sabis",
+  "apr.bd.carbonBuild": "Yanayi: hayaƙin gina layin",
+  "apr.col.carbon": "Yanayi, tsantsa",
+  "apr.carbon.tonnes":
+    "Iskar gas mai ɗumama duniya a lokacin: t {net} CO2e da aka adana, tsantsa (t {car} ta mota-km da aka adana, an cire t {service} da sabon sabis ke fitarwa da t {build} ta gini); t {year} tsantsa a shekarar farko ta aiki.",
+  "apr.carbon.payback": "Carbon na gini yana dawowa bayan shekaru {years} na aiki.",
+  "apr.carbon.noPayback": "Carbon na gini ba ya dawowa cikin lokacin kimantawa.",
+  "apr.note.noEnergy":
+    "Ba a ƙidaya hayaƙin sabon sabis ɗin kansa ba: kunna teburin Makamashi da hayaƙi a cikin teburan hanyar sadarwa.",
+  "apr.sw.carbon": "Darajar carbon: tan tsantsa da aka adana",
+  "apr.sw.carbonAt": "{at} a kowace tan a 2030 maimakon {now}",
+  "apr.group.transfer": "Daidaita ƙimomin Turai da ƙasar aikin",
+  "apr.group.carbon": "Iskar gas mai ɗumama duniya: darajar carbon da hayaƙin sabon sabis",
+  "apr.group.buildCarbon": "Iskar gas mai ɗumama duniya: gini",
+  "apr.carbonSet.1": "Bankin Duniya, daga ƙasa zuwa sama",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Bankin Zuba Jari na Turai",
+  "apr.carbonSet.4": "Babu (al'adar US DOT)",
+  "apr.choice.buildCarbon.0": "An bar shi",
+  "apr.choice.buildCarbon.1": "An ƙidaya",
+  "apr.carbonApplies": "darajar carbon da wannan aikin ke amfani da ita",
+  "apr.carbonNotUsed": "ba a amfani da shi da wannan darajar carbon",
+  "apr.buildCarbonOff": "ba a amfani da shi: an bar carbon na gini",
+  "apr.transferNote": "× {factor} don kuɗin shigar ƙasar = {value}",
+  "apr.transferOwn": "ƙimarka ta kanka: ba a daidaita ta ba",
+  "apr.countryIncome":
+    "GDP ga kowane mutum na ƙasar aikin shi ne $ {country} na duniya idan aka kwatanta da {eu} a EU (rabo {ratio}, Bankin Duniya); ana daidaita kuɗaɗen waje na Turai da shi.",
+  "apr.countryIncomeNone":
+    "Ba a san GDP ga kowane mutum na ƙasar ba, don haka kuɗaɗen waje suna nan a ƙimomin Turai.",
+  "apr.gridFrom.project":
+    "Ana ƙidaya wutar lantarkin sabon sabis da ƙimarka ta kanka ta kg {value} CO2e a kowace kWh.",
+  "apr.gridFrom.country":
+    "Ana ƙidaya wutar lantarkin sabon sabis da layin wutar ƙasar, kg {value} CO2e a kowace kWh (Our World in Data, daga Ember).",
+  "apr.gridFrom.library":
+    "Ba a san layin wutar ƙasar ba, don haka ana ƙidaya wutar lantarkin sabon sabis da ƙimar ɗakin karatu ta kg {value} CO2e a kowace kWh.",
 } satisfies EconomicsMessages;

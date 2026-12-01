@@ -450,4 +450,6 @@ export const tablesHi = {
   "tbl.unrouted.legs": "न मिले खंड",
   "tbl.unrouted.runs": "न मिली डिपो यात्राएँ",
   "tbl.unrouted.leftOut": "छूटा हुआ, कम से कम",
+  "nrg.note.countryGrid":
+    "जब तक आप अपना मान तय न करें, ग्रिड की तीव्रता परियोजना के देश की है: {year} में {value} kg CO2e प्रति kWh (Our World in Data, Ember से, CC BY 4.0)।",
 } satisfies TablesMessages;

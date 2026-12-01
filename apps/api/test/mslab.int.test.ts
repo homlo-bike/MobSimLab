@@ -499,6 +499,7 @@ describe("mslab project files", () => {
       expect(JSON.parse(files.get("map/population.json")!.toString()).grids[0].people).toEqual([42]);
       expect(Object.keys(JSON.parse(files.get("map/reference.json")!.toString())).sort()).toEqual([
         "/api/benefits/indicators?code=DEU",
+        "/api/economy/appraisal?code=DEU",
         "/api/economy/countries",
         "/api/economy/country-at",
         "/api/economy/indicators?code=DEU&base=2023",
