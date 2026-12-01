@@ -11,7 +11,7 @@ import { DELAY_PREFS, SAME_NAME_PREF } from "./preferences";
 
 /** Road traffic outside the peak (Project preferences → Road traffic). */
 export const OFF_PEAK_PREF = "road.off_peak_traffic_share";
-/** The longest wait at an end stop (Tables → Timetables). */
+/** The longest wait at an end stop: set in All parameters, shown read-only in Tables → Timetables (Syria test). */
 export const TERMINAL_WAIT_PREF = "timetable.max_terminal_wait_min";
 /** The spare vehicles kept on top of those in service, per mode (Tables → Timetables). */
 export const SPARE_PREF = "mode.spare_share";
@@ -32,6 +32,7 @@ const COST_WITHOUT_ROW = new Set([
   "cost.service_hours_per_day",
   "cost.price_base_year",
   "mode.vehicle_capacity",
+  TERMINAL_WAIT_PREF,
 ]);
 
 const OWN_SECTION: ReadonlySet<string> = new Set([
@@ -57,7 +58,6 @@ const OWN_SECTION: ReadonlySet<string> = new Set([
   "ferry.cost.vessel_hour",
   GRID,
   ELECTRIC_SHARE,
-  TERMINAL_WAIT_PREF,
   SPARE_PREF,
   // Simulator → Calendar run.
   ...RIDER_SHARE_PREFS,

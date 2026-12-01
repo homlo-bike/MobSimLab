@@ -411,7 +411,7 @@ export const tablesNl = {
   "tt.tbl.blocksIntro":
     "Elke omloop is de dag van één voertuig (één trein bij spoor): de uitrit uit de remise, de ritten die het na elkaar rijdt met de keertijd aan elk eind, en de inrit. Een voertuig dat langer dan de grens hieronder op zijn volgende rit zou wachten, keert terug naar de remise en komt later weer uit. Het wagenpark is één voertuig per omloop plus het reserveaandeel.",
   "tt.tbl.wait": "Langste wachttijd bij een eindpunt, min",
-  "tt.tbl.waitAria": "Langste wachttijd bij een eindpunt voor terugkeer naar de remise, min",
+  "tt.tbl.waitInPrefs": "Wijzigen in Projectvoorkeuren → Alle parameters",
   "tt.tbl.spare": "Reservevoertuigen, {mode}, %",
   "tt.tbl.spareAria": "Reservevoertuigen voor {mode}, procent van de voertuigen in dienst",
   "tt.tbl.planning": "De spoorlijnen worden gepland…",

@@ -36,7 +36,7 @@ import {
   type Selection,
   sigs,
 } from "./editorState";
-import { fetchRailTile } from "./engine";
+import { fetchRailOverview, fetchRailTile } from "./engine";
 import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
 import { describeClash, renamePlace, STATION_GROUPING_M } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
@@ -148,6 +148,8 @@ interface Props {
   onTopologyChange?: (topology: unknown) => void;
   /** Railway tile loader (OSM XML) for existing railways; tests inject a fake. */
   fetchRails?: TileFetcher;
+  /** The overview of existing railways in a box, drawn while zoomed out past the railway tiles. */
+  fetchOverview?: (b: [number, number, number, number]) => Promise<FeatureCollection>;
   /** Ground heights at points (m, null without data) for the tracks' vertical profiles; tests inject a fake. */
   fetchHeights?: (points: LonLat[]) => Promise<(number | null)[]>;
   /** Load and draw existing railways from OpenStreetMap (app setting, off by default). */
@@ -254,6 +256,7 @@ export function RailwayEditor({
   fetchTile = fetchStreetTile,
   onTopologyChange,
   fetchRails = fetchRailTile,
+  fetchOverview = fetchRailOverview,
   fetchHeights = fetchTerrainHeights,
   existingRailways = false,
   streetSetups = NO_SETUPS,
@@ -395,6 +398,7 @@ export function RailwayEditor({
     engine,
     fetchTile,
     fetchRails,
+    fetchOverview,
     existingRailways,
     streetSetups,
     delays,

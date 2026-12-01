@@ -295,12 +295,14 @@ describe("timetables in the Tables tab", () => {
 
   it("lists the fleet and the blocks of each line, and saves the project's limits", () => {
     const onPreferences = vi.fn();
+    const onOpenPreferences = vi.fn();
     render(
       <TimetableTables
         railway={null}
         streetLines={doc}
         preferences={{ values: {} }}
         onPreferences={onPreferences}
+        onOpenPreferences={onOpenPreferences}
       />,
     );
     const section = screen.getByRole("region", { name: "Vehicle blocks, weekday" });
@@ -318,11 +320,14 @@ describe("timetables in the Tables tab", () => {
     fireEvent.click(within(section).getByRole("button", { name: "7/1" }));
     const runs = within(section).getByRole("table", { name: "Runs of block 7/1" });
     expect(within(runs).getAllByRole("row")[1]!.textContent).toContain("Pull-out");
-    // The project's own limits are saved as preference values.
-    const wait = within(section).getByRole("textbox", { name: /Longest wait at a terminal/ });
-    fireEvent.change(wait, { target: { value: "30" } });
-    fireEvent.blur(wait);
-    expect(onPreferences).toHaveBeenLastCalledWith({ values: { "timetable.max_terminal_wait_min": 30 } });
+    // The longest wait at a terminal is shown, and set in Project preferences (Syria test).
+    expect(within(section).queryByRole("textbox", { name: /Longest wait at a terminal/ })).toBeNull();
+    expect(within(section).getByText(/Longest wait at a terminal/).parentElement!.textContent).toContain(
+      "20",
+    );
+    fireEvent.click(within(section).getByRole("button", { name: /Change in Project preferences/ }));
+    expect(onOpenPreferences).toHaveBeenCalled();
+    // The spare vehicles are saved as preference values.
     const spare = within(section).getByRole("textbox", { name: /Spare vehicles for Bus/ });
     fireEvent.change(spare, { target: { value: "20" } });
     fireEvent.blur(spare);
