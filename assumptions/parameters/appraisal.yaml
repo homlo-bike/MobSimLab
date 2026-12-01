@@ -1004,7 +1004,7 @@
       rationale: >-
         From €250 in 2030 to €800 in 2050 (table A6) is 5.99 % a year. The EIB's path rises faster before
         2030 (€165 in 2025), so years before 2030 are valued a little above the EIB's.
-- key: appraisal.car_co2e_kg_per_km
+- key: appraisal.car_co2e_kg_per_km # gitleaks:allow (a parameter name, not a secret)
   label: "Greenhouse gas emissions of a car-km, well to wheel"
   group: Appraisal
   unit: kg CO2e per car-km
