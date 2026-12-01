@@ -63,6 +63,36 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    3,300–7,300 t a km of line, to be read from the sources). They are emitted evenly over the years of works,
    valued with the same carbon value, shown as their own row and switched off by `appraisal.build_carbon.count`.
    The carbon payback is the years of operation until the tonnes saved less the service's add up to them.
+   **What riders used before (issues #313, #335).** The demand run also gives its public transport trips, their
+   person-km by road, their perceived door-to-door hours and the value of time they were valued at
+   (`transit_trips`, `transit_person_km`, `transit_hours`, `value_of_time_per_hour`), split between the lines by
+   boardings like the rest. The riders are shared between seven previous modes: private car, minibus or shared
+   taxi, motorcycle or scooter, three-wheeler, existing bus or train, walking or cycling, and new trips
+   (`appraisal.prev.share.<region>.<mode>`, a default per World Bank region, from the API's country list; the
+   project can set its own; scaled to add up to 1; drawn in the Monte Carlo run with a tornado bar each). The
+   shares replace the run's car split: each mode's person-km ÷ its occupancy (`appraisal.prev.occupancy.*`) is the
+   vehicle-km saved; existing buses and trains keep running and save none. Each vehicle-km has its own kg CO2e
+   (`appraisal.prev.co2e.*`, DESNZ 2024 for vans and motorbikes) and external costs as a ratio to the car's of the
+   same type (`appraisal.prev.external.<mode>.<cost>`), which are already fitted to the country. Without a region
+   or with a run from before this change the appraisal counts the run's car-km saved and says so. A table shows
+   the trips, vehicle-km, kg CO2e and fares no longer paid by previous mode; fares saved are a transfer and are
+   not added. The users' time benefit is the run's logsum change by default; a project setting
+   (`appraisal.time_benefit.method`) counts it instead as each rider's previous door-to-door time (road km ÷
+   `appraisal.prev.speed.*`) less the new line's, at the run's value of time, so many riders from fast modes lower
+   it and new trips count none.
+   **Local harm, one value of time, imports and affordability (issue #313).** The cost of accidents is also
+   multiplied by (road deaths per 100,000 people of the country ÷ the EU's, WHO via the World Bank's
+   SH.STA.TRAF.P5) ^ w (`appraisal.road_deaths.elasticity`, 0.5: part of a higher rate is more walking and
+   motorcycling, not riskier km), so a lower money value and a higher physical rate both count. The demand model
+   already values everyone's time at one national value from GDP per head (World Bank and ADB practice); the
+   settings show it. A shadow exchange rate factor (`appraisal.shadow_exchange_rate_factor`, 1 by default, ADB
+   2017 paragraphs 102–105) raises the imported share of construction, renewals and operation (1 − the stimulated
+   economy's `benefit.domestic_share.*`) in the economic case only; all money stays in 2023 prices. Affordability
+   is the monthly cost of a daily commute (`appraisal.affordability.trips_month` × the lines' average single fare
+   from the fare revenue table) as a share of consumption per person in each fifth of the population (households'
+   consumption per person at PPP × each fifth's income share × 5), shown next to the benefit-cost ratio. The
+   settings label each country value by its source: entered by the planner, open data for the country, a default
+   scaled to the country, or the library's default.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on
@@ -132,8 +162,14 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
   close.
 - Emissions of the buses and trains themselves count against the car-km saved only when the energy table is on.
 - The external cost values are European averages from the Handbook on the external costs of transport (2019),
-  marked `unverified`, scaled to the country by income only: physical rates that differ (more crashes or older
-  cars per km) are not yet fitted (issue #313).
+  marked `unverified`, scaled to the country by income and, for accidents, by road deaths per person. Pollution
+  from older fleets and poorer fuel is not fitted: no open source gives it per country.
+- The previous-mode shares, occupancies, harm ratios, speeds and fares are educated guesses with wide ranges
+  (`unverified`): few studies report what riders of a new line used before. A survey of the corridor should
+  replace them. Shares change the results of every project outside the EU's car split (#294, rule 3: they
+  correct counting every rider's previous trip as a car's).
+- Demand runs made before #313 give no riders; they keep the run's car-km saved until the demand model is run
+  again.
 - The income transfer and the construction carbon change the results of projects outside the EU, and the
   service's own emissions lower the climate benefit of every project: both correct known errors (#294, rule 3).
   The old single climate value a car-km (`appraisal.external.climate`) is gone; a project value of it is no

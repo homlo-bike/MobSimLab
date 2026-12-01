@@ -642,7 +642,7 @@ export const economicsTr = {
   "apr.in.input.gdp": "Yığılmadan GSYH büyümesi (fayda tabloları)",
   "apr.sw.capex": "İnşaat maliyeti, yenilemeler ve hurda değer",
   "apr.sw.opex": "İşletme maliyeti",
-  "apr.sw.demand": "Talep: yolcu faydaları, bilet geliri ve önlenen otomobil-km",
+  "apr.sw.demand": "Yolcu sayısı: kullanıcı faydası, bilet geliri ve tasarruf edilen taşıt-km",
   "apr.sw.user": "Yolcu faydaları (zaman değeri)",
   "apr.sw.gdp": "Yığılmadan GSYH büyümesi",
   "apr.test.base": "Orta durum",
@@ -719,7 +719,7 @@ export const economicsTr = {
   "apr.buildRun": "inşaat + işletme",
   "apr.bd.user": "Yolcu faydaları: kazanılan zaman, konfor ve para (talep çalıştırması)",
   "apr.bd.external":
-    "Tasarruf edilen otomobil-km: hava, gürültü, kazalar ve trafik sıkışıklığı, ülkeye uyarlanmış; yeni dizel otobüslerin hava kirliliği düşülerek",
+    "Tasarruf edilen taşıt-km: hava, gürültü, kazalar ve tıkanıklık, ülkeye uyarlanmış; eksi yeni dizel otobüslerin hava kirliliği",
   "apr.bd.capital": "İnşaat ve yenilemeler, hurda değer düşülerek",
   "apr.bd.title": "Faydalar ve maliyetler, tüm hatlar",
   "apr.bd.note":
@@ -790,12 +790,12 @@ export const economicsTr = {
   "apr.perTonne": "Ton CO2e başına {v}",
   "apr.perTonneUnit": "2030'da ton CO2e başına {currency} (döviz kuru)",
   "apr.item.carbon": "İklim, net",
-  "apr.bd.carbonCar": "İklim: tasarruf edilen otomobil-km'nin sera gazları",
+  "apr.bd.carbonCar": "İklim: tasarruf edilen taşıt-km'nin sera gazları",
   "apr.bd.carbonService": "İklim: yeni hizmetin elektrik ve yakıt emisyonları",
   "apr.bd.carbonBuild": "İklim: hattın inşaatından kaynaklanan emisyonlar",
   "apr.col.carbon": "İklim, net",
   "apr.carbon.tonnes":
-    "Dönem boyunca sera gazları: net {net} t CO2e tasarruf ({car} t tasarruf edilen otomobil-km'den, eksi yeni hizmetin saldığı {service} t ve inşaatın saldığı {build} t); işletmenin ilk yılında net {year} t.",
+    "Dönem boyunca sera gazları: net {net} t CO2e tasarruf ({car} t tasarruf edilen taşıt-km'den, eksi yeni hizmetin saldığı {service} t ve inşaatın {build} t); işletmenin ilk yılında yılda net {year} t.",
   "apr.carbon.payback": "İnşaat karbonu {years} yıllık işletmeden sonra geri kazanılır.",
   "apr.carbon.noPayback": "İnşaat karbonu değerlendirme dönemi içinde geri kazanılmaz.",
   "apr.note.noEnergy":
@@ -825,4 +825,61 @@ export const economicsTr = {
     "Yeni hizmetin elektriği ülkenin şebekesiyle sayılır, kWh başına {value} kg CO2e (Our World in Data, Ember'den).",
   "apr.gridFrom.library":
     "Ülkenin şebekesi bilinmediğinden yeni hizmetin elektriği kütüphanenin kWh başına {value} kg CO2e değeriyle sayılır.",
+  "apr.bd.userPrev":
+    "Kullanıcı faydası: yolcuların önceki ulaşım türlerine göre kazanılan kapıdan kapıya süre",
+  "apr.item.shadow": "Gölge döviz kurunda ithalat",
+  "apr.note.noRegion":
+    "Proje ülkesinin Dünya Bankası bölgesi yok, bu yüzden yolcuların önceden ne kullandığı bilinmiyor: değerlendirme talep çalışmasında tasarruf edilen otomobil-km'yi sayar.",
+  "apr.note.oldRun":
+    "Bu talep çalışması, değerlendirme yolcuları önceki ulaşım türlerine göre ayırmadan önce yapıldı, bu yüzden çalışmanın tasarruf edilen otomobil-km'sini sayar. Minibüsleri, motosikletleri ve diğer önceki ulaşım türlerini saymak için talep modelini yeniden çalıştırın.",
+  "apr.group.previous": "Yolcuların önceden kullandığı: paylar, taşıtlar ve süre",
+  "apr.timeMethod.1": "Talep çalışmasından",
+  "apr.timeMethod.2": "Önceki ulaşım türlerinden",
+  "apr.source.planner": "sizin girdiğiniz",
+  "apr.source.country": "ülkenin açık verileri",
+  "apr.source.scaled": "ülkeye uyarlanmış varsayılan",
+  "apr.source.default": "kütüphane varsayılanı",
+  "apr.perTripUnit": "yolculuk başına {currency}",
+  "apr.vot":
+    "Talep çalışması herkesin zamanını kişi başına GSYH'den tek bir ulusal değerle, saat başına {value}, değerlendirir; böylece daha varlıklı yolcuların kazandığı zaman daha fazla sayılmaz.",
+  "apr.roadDeaths":
+    "Yollarda 100.000 kişide {country} kişi ölüyor, AB'de {eu} (DSÖ, Dünya Bankası aracılığıyla); kaza maliyetleri × {factor}.",
+  "apr.roadDeathsNone":
+    "Ülkenin trafik ölümleri bilinmiyor, bu yüzden kaza maliyetleri Avrupa oranında kalır.",
+  "apr.roadDeathsFactor": "ülkenin trafik ölümleri için kazalar × {factor}",
+  "apr.regionNote": "Önceki ulaşım türleri {region} varsayılanından başlar.",
+  "apr.noRegionNote":
+    "Ülkenin Dünya Bankası bölgesi bilinmiyor, bu yüzden önceki ulaşım türleri yerine talep çalışmasında tasarruf edilen otomobil-km sayılır.",
+  "apr.afford.title": "Karşılanabilirlik",
+  "apr.afford.note":
+    "ayda {trips} tek biniş bileti, her biri {fare}, ile günlük işe gidiş {monthly} tutar; kişi başına aylık tüketimin payı olarak (Dünya Bankası):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "en yoksul beşte bir",
+  "apr.afford.q2": "ikinci beşte bir",
+  "apr.afford.q3": "orta beşte bir",
+  "apr.afford.q4": "dördüncü beşte bir",
+  "apr.afford.q5": "en zengin beşte bir",
+  "apr.prev.title": "Yolcuların önceden kullandığı",
+  "apr.prev.note":
+    "Orta durum, hafta içi bir gün, tüm hatlar, ayarlarda kendi paylarınızı girmediğiniz sürece {region} varsayılanına göre. Mevcut otobüs ve trenler çalışmaya devam eder, bu yüzden yolcuları taşıt-km tasarrufu sağlamaz. Tasarruf edilen ücretler parayı işletmecilerden yolculara aktarır ve faydaya eklenmez.",
+  "apr.prev.col.mode": "Önceki ulaşım türü",
+  "apr.prev.col.share": "Pay",
+  "apr.prev.col.trips": "Yolculuklar",
+  "apr.prev.col.vkm": "Tasarruf edilen taşıt-km",
+  "apr.prev.col.co2e": "Tasarruf edilen kg CO2e",
+  "apr.prev.col.fares": "Tasarruf edilen ücretler",
+  "apr.region.EAS": "Doğu Asya ve Pasifik",
+  "apr.region.ECS": "Avrupa ve Orta Asya",
+  "apr.region.LCN": "Latin Amerika ve Karayipler",
+  "apr.region.MEA": "Orta Doğu ve Kuzey Afrika",
+  "apr.region.NAC": "Kuzey Amerika",
+  "apr.region.SAS": "Güney Asya",
+  "apr.region.SSF": "Sahra Altı Afrika",
+  "apr.prev.mode.car": "Özel otomobil",
+  "apr.prev.mode.minibus": "Minibüs veya paylaşımlı taksi",
+  "apr.prev.mode.motorcycle": "Motosiklet veya skuter",
+  "apr.prev.mode.three_wheeler": "Üç tekerlekli (oto-rikşa, tuk-tuk)",
+  "apr.prev.mode.bus": "Mevcut otobüs veya tren",
+  "apr.prev.mode.walk": "Yürüyüş veya bisiklet",
+  "apr.prev.mode.new": "Yeni yolculuklar",
 } satisfies EconomicsMessages;

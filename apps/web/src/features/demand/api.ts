@@ -96,6 +96,14 @@ export interface DemandAppraisal {
   no_alternative_trips: number;
   car_trips_saved: number;
   car_vehicle_km_saved: number;
+  /**
+   * Public transport trips with the project, their person-km by road and door-to-door hours, and the value of
+   * time an hour they were valued at; absent for runs made before the appraisal split them by previous mode.
+   */
+  transit_trips?: number;
+  transit_person_km?: number;
+  transit_hours?: number;
+  value_of_time_per_hour?: number;
 }
 
 /** How a run fits the observed data, the rounds it took and the values it fitted. */

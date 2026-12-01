@@ -802,6 +802,897 @@
      3
     ]
    }
+  },
+  "appraisal.prev.share.eas.car": {
+   "label": "Riders' previous mode, East Asia and Pacific: private car",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.1,
+     0.2,
+     0.32
+    ]
+   }
+  },
+  "appraisal.prev.share.eas.minibus": {
+   "label": "Riders' previous mode, East Asia and Pacific: minibus or shared taxi",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.025,
+     0.05,
+     0.095
+    ]
+   }
+  },
+  "appraisal.prev.share.eas.motorcycle": {
+   "label": "Riders' previous mode, East Asia and Pacific: motorcycle or scooter",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.1,
+     0.2,
+     0.32
+    ]
+   }
+  },
+  "appraisal.prev.share.eas.three_wheeler": {
+   "label": "Riders' previous mode, East Asia and Pacific: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.01,
+     0.02,
+     0.05
+    ]
+   }
+  },
+  "appraisal.prev.share.eas.bus": {
+   "label": "Riders' previous mode, East Asia and Pacific: existing bus or train",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.175,
+     0.35,
+     0.545
+    ]
+   }
+  },
+  "appraisal.prev.share.eas.walk": {
+   "label": "Riders' previous mode, East Asia and Pacific: walking or cycling",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.04,
+     0.08,
+     0.14
+    ]
+   }
+  },
+  "appraisal.prev.share.eas.new": {
+   "label": "Riders' previous mode, East Asia and Pacific: new trips",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.ecs.car": {
+   "label": "Riders' previous mode, Europe and Central Asia: private car",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.15,
+     0.3,
+     0.47
+    ]
+   }
+  },
+  "appraisal.prev.share.ecs.minibus": {
+   "label": "Riders' previous mode, Europe and Central Asia: minibus or shared taxi",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.025,
+     0.05,
+     0.095
+    ]
+   }
+  },
+  "appraisal.prev.share.ecs.motorcycle": {
+   "label": "Riders' previous mode, Europe and Central Asia: motorcycle or scooter",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.005,
+     0.01,
+     0.035
+    ]
+   }
+  },
+  "appraisal.prev.share.ecs.three_wheeler": {
+   "label": "Riders' previous mode, Europe and Central Asia: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0,
+     0,
+     0.02
+    ]
+   }
+  },
+  "appraisal.prev.share.ecs.bus": {
+   "label": "Riders' previous mode, Europe and Central Asia: existing bus or train",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.2,
+     0.4,
+     0.62
+    ]
+   }
+  },
+  "appraisal.prev.share.ecs.walk": {
+   "label": "Riders' previous mode, Europe and Central Asia: walking or cycling",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.07,
+     0.14,
+     0.23
+    ]
+   }
+  },
+  "appraisal.prev.share.ecs.new": {
+   "label": "Riders' previous mode, Europe and Central Asia: new trips",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.lcn.car": {
+   "label": "Riders' previous mode, Latin America and the Caribbean: private car",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.1,
+     0.2,
+     0.32
+    ]
+   }
+  },
+  "appraisal.prev.share.lcn.minibus": {
+   "label": "Riders' previous mode, Latin America and the Caribbean: minibus or shared taxi",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.1,
+     0.2,
+     0.32
+    ]
+   }
+  },
+  "appraisal.prev.share.lcn.motorcycle": {
+   "label": "Riders' previous mode, Latin America and the Caribbean: motorcycle or scooter",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.035,
+     0.07,
+     0.125
+    ]
+   }
+  },
+  "appraisal.prev.share.lcn.three_wheeler": {
+   "label": "Riders' previous mode, Latin America and the Caribbean: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.005,
+     0.01,
+     0.035
+    ]
+   }
+  },
+  "appraisal.prev.share.lcn.bus": {
+   "label": "Riders' previous mode, Latin America and the Caribbean: existing bus or train",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.175,
+     0.35,
+     0.545
+    ]
+   }
+  },
+  "appraisal.prev.share.lcn.walk": {
+   "label": "Riders' previous mode, Latin America and the Caribbean: walking or cycling",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.035,
+     0.07,
+     0.125
+    ]
+   }
+  },
+  "appraisal.prev.share.lcn.new": {
+   "label": "Riders' previous mode, Latin America and the Caribbean: new trips",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.mea.car": {
+   "label": "Riders' previous mode, Middle East and North Africa: private car",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.15,
+     0.3,
+     0.47
+    ]
+   }
+  },
+  "appraisal.prev.share.mea.minibus": {
+   "label": "Riders' previous mode, Middle East and North Africa: minibus or shared taxi",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.15,
+     0.3,
+     0.47
+    ]
+   }
+  },
+  "appraisal.prev.share.mea.motorcycle": {
+   "label": "Riders' previous mode, Middle East and North Africa: motorcycle or scooter",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.01,
+     0.02,
+     0.05
+    ]
+   }
+  },
+  "appraisal.prev.share.mea.three_wheeler": {
+   "label": "Riders' previous mode, Middle East and North Africa: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.005,
+     0.01,
+     0.035
+    ]
+   }
+  },
+  "appraisal.prev.share.mea.bus": {
+   "label": "Riders' previous mode, Middle East and North Africa: existing bus or train",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.075,
+     0.15,
+     0.245
+    ]
+   }
+  },
+  "appraisal.prev.share.mea.walk": {
+   "label": "Riders' previous mode, Middle East and North Africa: walking or cycling",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.06,
+     0.12,
+     0.2
+    ]
+   }
+  },
+  "appraisal.prev.share.mea.new": {
+   "label": "Riders' previous mode, Middle East and North Africa: new trips",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.nac.car": {
+   "label": "Riders' previous mode, North America: private car",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.25,
+     0.5,
+     0.77
+    ]
+   }
+  },
+  "appraisal.prev.share.nac.minibus": {
+   "label": "Riders' previous mode, North America: minibus or shared taxi",
+   "unit": "share",
+   "values": {
+    "*": [
+     0,
+     0,
+     0.02
+    ]
+   }
+  },
+  "appraisal.prev.share.nac.motorcycle": {
+   "label": "Riders' previous mode, North America: motorcycle or scooter",
+   "unit": "share",
+   "values": {
+    "*": [
+     0,
+     0,
+     0.02
+    ]
+   }
+  },
+  "appraisal.prev.share.nac.three_wheeler": {
+   "label": "Riders' previous mode, North America: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0,
+     0,
+     0.02
+    ]
+   }
+  },
+  "appraisal.prev.share.nac.bus": {
+   "label": "Riders' previous mode, North America: existing bus or train",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.15,
+     0.3,
+     0.47
+    ]
+   }
+  },
+  "appraisal.prev.share.nac.walk": {
+   "label": "Riders' previous mode, North America: walking or cycling",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.nac.new": {
+   "label": "Riders' previous mode, North America: new trips",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.sas.car": {
+   "label": "Riders' previous mode, South Asia: private car",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.075,
+     0.15,
+     0.245
+    ]
+   }
+  },
+  "appraisal.prev.share.sas.minibus": {
+   "label": "Riders' previous mode, South Asia: minibus or shared taxi",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.025,
+     0.05,
+     0.095
+    ]
+   }
+  },
+  "appraisal.prev.share.sas.motorcycle": {
+   "label": "Riders' previous mode, South Asia: motorcycle or scooter",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.15,
+     0.3,
+     0.47
+    ]
+   }
+  },
+  "appraisal.prev.share.sas.three_wheeler": {
+   "label": "Riders' previous mode, South Asia: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.sas.bus": {
+   "label": "Riders' previous mode, South Asia: existing bus or train",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.125,
+     0.25,
+     0.395
+    ]
+   }
+  },
+  "appraisal.prev.share.sas.walk": {
+   "label": "Riders' previous mode, South Asia: walking or cycling",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.025,
+     0.05,
+     0.095
+    ]
+   }
+  },
+  "appraisal.prev.share.sas.new": {
+   "label": "Riders' previous mode, South Asia: new trips",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.ssf.car": {
+   "label": "Riders' previous mode, Sub-Saharan Africa: private car",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.ssf.minibus": {
+   "label": "Riders' previous mode, Sub-Saharan Africa: minibus or shared taxi",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.2,
+     0.4,
+     0.62
+    ]
+   }
+  },
+  "appraisal.prev.share.ssf.motorcycle": {
+   "label": "Riders' previous mode, Sub-Saharan Africa: motorcycle or scooter",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.ssf.three_wheeler": {
+   "label": "Riders' previous mode, Sub-Saharan Africa: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.015,
+     0.03,
+     0.065
+    ]
+   }
+  },
+  "appraisal.prev.share.ssf.bus": {
+   "label": "Riders' previous mode, Sub-Saharan Africa: existing bus or train",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.share.ssf.walk": {
+   "label": "Riders' previous mode, Sub-Saharan Africa: walking or cycling",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.085,
+     0.17,
+     0.275
+    ]
+   }
+  },
+  "appraisal.prev.share.ssf.new": {
+   "label": "Riders' previous mode, Sub-Saharan Africa: new trips",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.17
+    ]
+   }
+  },
+  "appraisal.prev.occupancy.car": {
+   "label": "People per vehicle: private car",
+   "unit": "persons",
+   "values": {
+    "*": [
+     1.1,
+     1.3,
+     1.6
+    ]
+   }
+  },
+  "appraisal.prev.occupancy.minibus": {
+   "label": "People per vehicle: minibus or shared taxi",
+   "unit": "persons",
+   "values": {
+    "*": [
+     6,
+     10,
+     14
+    ]
+   }
+  },
+  "appraisal.prev.occupancy.motorcycle": {
+   "label": "People per vehicle: motorcycle or scooter",
+   "unit": "persons",
+   "values": {
+    "*": [
+     1,
+     1.2,
+     1.5
+    ]
+   }
+  },
+  "appraisal.prev.occupancy.three_wheeler": {
+   "label": "People per vehicle: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "persons",
+   "values": {
+    "*": [
+     1.2,
+     1.8,
+     2.5
+    ]
+   }
+  },
+  "appraisal.prev.co2e.minibus": {
+   "label": "Greenhouse gas emissions of a minibus-km or shared-taxi-km, well to wheel",
+   "unit": "kg CO2e per vehicle-km",
+   "values": {
+    "*": [
+     0.25,
+     0.31,
+     0.45
+    ]
+   }
+  },
+  "appraisal.prev.co2e.motorcycle": {
+   "label": "Greenhouse gas emissions of a motorcycle-km, well to wheel",
+   "unit": "kg CO2e per vehicle-km",
+   "values": {
+    "*": [
+     0.066,
+     0.1,
+     0.143
+    ]
+   }
+  },
+  "appraisal.prev.co2e.three_wheeler": {
+   "label": "Greenhouse gas emissions of a three-wheeler-km, well to wheel",
+   "unit": "kg CO2e per vehicle-km",
+   "values": {
+    "*": [
+     0.07,
+     0.1,
+     0.15
+    ]
+   }
+  },
+  "appraisal.prev.external.minibus.air_pollution": {
+   "label": "External costs of a vehicle-km relative to a car-km: minibus or shared taxi, air pollution",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     1,
+     2.5,
+     5
+    ]
+   }
+  },
+  "appraisal.prev.external.minibus.noise": {
+   "label": "External costs of a vehicle-km relative to a car-km: minibus or shared taxi, noise",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "appraisal.prev.external.minibus.accidents": {
+   "label": "External costs of a vehicle-km relative to a car-km: minibus or shared taxi, accidents",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     0.5,
+     1.5,
+     3
+    ]
+   }
+  },
+  "appraisal.prev.external.minibus.congestion": {
+   "label": "External costs of a vehicle-km relative to a car-km: minibus or shared taxi, congestion",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     1,
+     1.5,
+     2.5
+    ]
+   }
+  },
+  "appraisal.prev.external.motorcycle.air_pollution": {
+   "label": "External costs of a vehicle-km relative to a car-km: motorcycle or scooter, air pollution",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     0.5,
+     1,
+     2
+    ]
+   }
+  },
+  "appraisal.prev.external.motorcycle.noise": {
+   "label": "External costs of a vehicle-km relative to a car-km: motorcycle or scooter, noise",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     1,
+     2,
+     4
+    ]
+   }
+  },
+  "appraisal.prev.external.motorcycle.accidents": {
+   "label": "External costs of a vehicle-km relative to a car-km: motorcycle or scooter, accidents",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     1,
+     2.5,
+     5
+    ]
+   }
+  },
+  "appraisal.prev.external.motorcycle.congestion": {
+   "label": "External costs of a vehicle-km relative to a car-km: motorcycle or scooter, congestion",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     0.2,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  "appraisal.prev.external.three_wheeler.air_pollution": {
+   "label": "External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), air pollution",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     0.5,
+     1.5,
+     3
+    ]
+   }
+  },
+  "appraisal.prev.external.three_wheeler.noise": {
+   "label": "External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), noise",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     0.5,
+     1,
+     2
+    ]
+   }
+  },
+  "appraisal.prev.external.three_wheeler.accidents": {
+   "label": "External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), accidents",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     0.5,
+     1.5,
+     3
+    ]
+   }
+  },
+  "appraisal.prev.external.three_wheeler.congestion": {
+   "label": "External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), congestion",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     0.5,
+     0.8,
+     1
+    ]
+   }
+  },
+  "appraisal.prev.speed.car": {
+   "label": "Door-to-door speed: private car",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     15,
+     22,
+     30
+    ]
+   }
+  },
+  "appraisal.prev.speed.minibus": {
+   "label": "Door-to-door speed: minibus or shared taxi",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     8,
+     12,
+     18
+    ]
+   }
+  },
+  "appraisal.prev.speed.motorcycle": {
+   "label": "Door-to-door speed: motorcycle or scooter",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     15,
+     20,
+     28
+    ]
+   }
+  },
+  "appraisal.prev.speed.three_wheeler": {
+   "label": "Door-to-door speed: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  "appraisal.prev.speed.bus": {
+   "label": "Door-to-door speed: existing bus or train",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     7,
+     11,
+     15
+    ]
+   }
+  },
+  "appraisal.prev.speed.walk": {
+   "label": "Door-to-door speed: walking or cycling",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     3.5,
+     5,
+     8
+    ]
+   }
+  },
+  "appraisal.prev.fare.minibus": {
+   "label": "Fare of a ride riders no longer take: minibus or shared taxi",
+   "unit": "US$ per trip (2023, PPP)",
+   "values": {
+    "*": [
+     0.3,
+     0.8,
+     1.5
+    ]
+   }
+  },
+  "appraisal.prev.fare.three_wheeler": {
+   "label": "Fare of a ride riders no longer take: three-wheeler (auto-rickshaw, tuk-tuk)",
+   "unit": "US$ per trip (2023, PPP)",
+   "values": {
+    "*": [
+     1,
+     2.5,
+     5
+    ]
+   }
+  },
+  "appraisal.prev.fare.bus": {
+   "label": "Fare of a ride riders no longer take: existing bus or train",
+   "unit": "US$ per trip (2023, PPP)",
+   "values": {
+    "*": [
+     0.3,
+     0.7,
+     1.5
+    ]
+   }
+  },
+  "appraisal.time_benefit.method": {
+   "label": "Users' time benefit: 1 from the demand run, 2 from the previous modes",
+   "unit": "category",
+   "values": {
+    "*": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.road_deaths.elasticity": {
+   "label": "Road deaths: how far the country's death rate raises the cost of accidents",
+   "unit": "elasticity",
+   "values": {
+    "*": [
+     0,
+     0.5,
+     1
+    ]
+   }
+  },
+  "appraisal.shadow_exchange_rate_factor": {
+   "label": "Shadow exchange rate factor on imported costs",
+   "unit": "factor",
+   "values": {
+    "*": [
+     1,
+     1,
+     1.2
+    ]
+   }
+  },
+  "appraisal.affordability.trips_month": {
+   "label": "Affordability: trips a month of a daily commute",
+   "unit": "trips / month",
+   "values": {
+    "*": [
+     40,
+     44,
+     52
+    ]
+   }
   }
  }
 }

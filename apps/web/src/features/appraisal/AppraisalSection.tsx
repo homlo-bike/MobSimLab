@@ -57,6 +57,16 @@ import {
   type CountryFacts,
   EXTERNAL,
   transferFactor,
+  affordability,
+  type Affordability,
+  deathsFactor,
+  previousModes,
+  prevShares,
+  type PrevMode,
+  regionOf,
+  ROAD_DEATHS,
+  TIME_METHOD,
+  valueSource,
 } from "./model";
 
 interface Props {
@@ -158,6 +168,13 @@ export function AppraisalSection({
         : null,
     [costs, lines, fares, prefs, perIntl, perUsd, income, country, draws],
   );
+  const input = useMemo(
+    () => ({ lines, fares, prefs, perIntl, perUsd, income, country }),
+    [lines, fares, prefs, perIntl, perUsd, income, country],
+  );
+  const prev = useMemo(() => (result ? previousModes(input, lines) : null), [result, input, lines]);
+  const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
+  const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
   const mcaResult = useMemo(() => {
     if (!result) return null;
     // The ENPV the lines are scored on: with the wider benefit, or the core one, as the project sets.
@@ -258,7 +275,22 @@ export function AppraisalSection({
                 fnpv: money(total.central.fnpv),
               })}
             </p>
-            <Breakdown p={total.central} row={total} money={money} prefs={prefs} />
+            {afford && <AffordabilityLine a={afford} money={money} />}
+            <Breakdown
+              p={total.central}
+              row={total}
+              money={money}
+              prefs={prefs}
+              timeFromShares={timeFromShares}
+            />
+            {prev && (
+              <PreviousModes
+                rows={prev}
+                shares={prevShares(central, { country, prefs })!}
+                region={regionOf(country)!}
+                money={money}
+              />
+            )}
             <Rows rows={result.rows} money={money} prefs={prefs} />
             <CashFlow a={result} base={total.central} money={money} />
           </TablePart>
@@ -300,6 +332,7 @@ export function AppraisalSection({
           income={income}
           editable={editable}
           setValue={setValue}
+          votHour={demand?.appraisal?.value_of_time_per_hour ?? null}
         />
       </TablePart>
     </section>
@@ -419,15 +452,17 @@ function Breakdown({
   row,
   money,
   prefs,
+  timeFromShares = false,
 }: {
   p: Present;
   row: AppraisalRow;
   money: (v: number) => string;
   prefs: Record<string, number> | undefined;
+  timeFromShares?: boolean;
 }) {
   const { t } = useI18n();
   const items: [string, number][] = [
-    [t("apr.bd.user"), p.user],
+    [t(timeFromShares ? "apr.bd.userPrev" : "apr.bd.user"), p.user],
     [t("apr.item.fares"), p.fares],
     [t("apr.bd.external"), p.external],
     [t("apr.bd.carbonCar"), p.carbonCar],
@@ -440,6 +475,7 @@ function Breakdown({
     [t("apr.bd.capital"), p.capital - p.uplift],
     [t("apr.bd.uplift"), p.uplift],
     [t("apr.item.operating"), p.operating],
+    ...(p.shadow ? ([[t("apr.item.shadow"), p.shadow]] as [string, number][]) : []),
   ];
   const line = ([label, v]: [string, number], bold = false) => (
     <tr key={label} className={`border-b border-slate-100 ${bold ? "bg-slate-50 font-medium" : ""}`}>
@@ -1046,6 +1082,7 @@ function Settings({
   income,
   editable,
   setValue,
+  votHour = null,
 }: {
   prefs: Record<string, number> | undefined;
   perIntl: number;
@@ -1055,9 +1092,12 @@ function Settings({
   income: string | null;
   editable: boolean;
   setValue: (id: string, v: number | null) => void;
+  /** The demand run's one national value of time an hour (null without a run). */
+  votHour?: number | null;
 }) {
   const { t } = useI18n();
   const used = socialRateKey(income);
+  const region = regionOf(country);
   const money1 = (v: number) =>
     new Intl.NumberFormat("en", {
       style: currency ? "currency" : undefined,
@@ -1078,9 +1118,20 @@ function Settings({
               ratio: (country.gdpPpp / country.gdpPppEu).toFixed(2),
             })
           : t("apr.countryIncomeNone")}{" "}
-        {t(`apr.gridFrom.${country.gridFrom}`, { value: sig(country.grid) })}
+        {t(`apr.gridFrom.${country.gridFrom}`, { value: sig(country.grid) })}{" "}
+        {country.roadDeaths && country.roadDeathsEu
+          ? t("apr.roadDeaths", {
+              country: sig(country.roadDeaths),
+              eu: sig(country.roadDeathsEu),
+              factor: deathsFactor(central, { country, prefs }).toFixed(2),
+            })
+          : t("apr.roadDeathsNone")}{" "}
+        {region
+          ? t("apr.regionNote", { region: t(`apr.region.${region}` as MessageKey) })
+          : t("apr.noRegionNote")}{" "}
+        {votHour ? t("apr.vot", { value: money1(votHour / perIntl) }) : null}
       </p>
-      {appraisalSettingGroups(income).map((g) => (
+      {appraisalSettingGroups(income, region).map((g) => (
         <div key={g.title} className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-sm">
             <caption className="caps pb-1 text-left text-slate-700">
@@ -1106,18 +1157,24 @@ function Settings({
                     k={k}
                     mode={m}
                     note={
-                      settingNote(t, k, prefs, country, money1) ??
-                      (k.startsWith("appraisal.discount.social")
-                        ? k === used
-                          ? t("apr.rateApplies")
-                          : t("apr.rateNotUsed")
-                        : (RATE_STEPS as readonly string[]).includes(k) && used !== SOCIAL_RATES[0]
-                          ? t("apr.rateNotUsed")
-                          : (OPTIMISM_BIAS as readonly string[]).includes(k)
-                            ? k === biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1])
-                              ? t("apr.stageApplies")
-                              : t("apr.stageNotUsed")
-                            : null)
+                      [
+                        valueSource(k, prefs, country) &&
+                          t(`apr.source.${valueSource(k, prefs, country)!}` as MessageKey),
+                        settingNote(t, k, prefs, country, money1) ??
+                          (k.startsWith("appraisal.discount.social")
+                            ? k === used
+                              ? t("apr.rateApplies")
+                              : t("apr.rateNotUsed")
+                            : (RATE_STEPS as readonly string[]).includes(k) && used !== SOCIAL_RATES[0]
+                              ? t("apr.rateNotUsed")
+                              : (OPTIMISM_BIAS as readonly string[]).includes(k)
+                                ? k === biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1])
+                                  ? t("apr.stageApplies")
+                                  : t("apr.stageNotUsed")
+                                : null),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ") || null
                     }
                     prefs={prefs}
                     perIntl={perIntl}
@@ -1147,6 +1204,7 @@ const CHOICES: Record<string, { values: number[]; of: (v: number) => number; tex
     text: "apr.carbonSet",
   },
   [BUILD_CARBON]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.buildCarbon" },
+  [TIME_METHOD]: { values: [1, 2], of: (v) => (v >= 1.5 ? 2 : 1), text: "apr.timeMethod" },
 };
 
 function SettingRow({
@@ -1200,7 +1258,9 @@ function SettingRow({
       ? t("apr.perTonneUnit", { currency: cur })
       : p.unit.includes("bus-km")
         ? t("apr.perBusKmUnit", { currency: cur })
-        : t("apr.perCarKmUnit", { currency: cur })
+        : p.unit.includes("per trip")
+          ? t("apr.perTripUnit", { currency: cur })
+          : t("apr.perCarKmUnit", { currency: cur })
     : paramUnit(language, p.unit);
   const modeName = mode === "*" ? "" : ` (${modeLabel(mode)})`;
   const choices = CHOICES[k];
@@ -1290,6 +1350,8 @@ function settingNote(
     if (!country.gdpPpp || !country.gdpPppEu) return null;
     return t("apr.transferNote", { factor: f.toFixed(2), value: money(paramValue(k, "*", prefs)[1] * f) });
   }
+  if (k === ROAD_DEATHS && country.roadDeaths && country.roadDeathsEu)
+    return t("apr.roadDeathsFactor", { factor: deathsFactor(central, { country, prefs }).toFixed(2) });
   const set = carbonSetOf(paramValue(CARBON_SET, "*", prefs)[1]);
   const inSet = CARBON_SETS.find((c) => c.value === k || c.growth === k);
   if (inSet) return inSet.id === set.id ? t("apr.carbonApplies") : t("apr.carbonNotUsed");
@@ -1327,5 +1389,96 @@ function Carbon({ p }: { p: Present }) {
           ? t("apr.carbon.noPayback")
           : t("apr.carbon.payback", { years: x.payback.toFixed(1) }))}
     </p>
+  );
+}
+
+/**
+ * Purpose: affordability next to the benefit-cost ratio (#313): the monthly cost of a daily commute on the
+ * lines' average single fare as a share of consumption per person in each fifth of the population.
+ */
+function AffordabilityLine({ a, money }: { a: Affordability; money: (v: number) => string }) {
+  const { t } = useI18n();
+  return (
+    <p className="mt-2 text-xs text-slate-600">
+      <span className="font-medium text-slate-800">{t("apr.afford.title")}:</span>{" "}
+      {t("apr.afford.note", { trips: sig(a.trips), fare: money(a.fare), monthly: money(a.monthly) })}{" "}
+      {a.share
+        .map((v, i) =>
+          t("apr.afford.fifth", {
+            fifth: t(`apr.afford.q${i + 1}` as MessageKey),
+            share: Number.isFinite(v) ? `${(v * 100).toFixed(1)} %` : "–",
+          }),
+        )
+        .join(" · ")}
+    </p>
+  );
+}
+
+const PREV_ORDER: readonly PrevMode[] = [
+  "car",
+  "minibus",
+  "motorcycle",
+  "three_wheeler",
+  "bus",
+  "walk",
+  "new",
+];
+
+/**
+ * Purpose: what riders used before (#313, #335): per previous mode its share, trips, the vehicle-km and
+ * greenhouse gases saved and the fares no longer paid, a weekday, medium case.
+ */
+function PreviousModes({
+  rows,
+  shares,
+  region,
+  money,
+}: {
+  rows: NonNullable<ReturnType<typeof previousModes>>;
+  shares: Record<PrevMode, number>;
+  region: string;
+  money: (v: number) => string;
+}) {
+  const { t } = useI18n();
+  const n = (v: number | null) => (v === null ? "–" : sig(Math.round(v)));
+  const byMode = new Map(rows.map((r) => [r.mode, r]));
+  return (
+    <section className={card} aria-labelledby="appraisal-previous">
+      <h3 id="appraisal-previous" className="caps m-0">
+        {t("apr.prev.title")}
+      </h3>
+      <p className="mt-1 mb-3 text-xs text-slate-500">
+        {t("apr.prev.note", { region: t(`apr.region.${region}` as MessageKey) })}
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-sm">
+          <thead>
+            <tr className="border-b border-slate-200">
+              <th className={th}>{t("apr.prev.col.mode")}</th>
+              <th className={`${th} text-right`}>{t("apr.prev.col.share")}</th>
+              <th className={`${th} text-right`}>{t("apr.prev.col.trips")}</th>
+              <th className={`${th} text-right`}>{t("apr.prev.col.vkm")}</th>
+              <th className={`${th} text-right`}>{t("apr.prev.col.co2e")}</th>
+              <th className={`${th} text-right`}>{t("apr.prev.col.fares")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PREV_ORDER.map((m) => {
+              const r = byMode.get(m)!;
+              return (
+                <tr key={m} className="border-b border-slate-100">
+                  <td className={td}>{t(`apr.prev.mode.${m}` as MessageKey)}</td>
+                  <td className={num}>{`${(shares[m] * 100).toFixed(0)} %`}</td>
+                  <td className={num}>{n(r.trips)}</td>
+                  <td className={num}>{n(r.vehicleKm)}</td>
+                  <td className={num}>{n(r.co2eKg)}</td>
+                  <td className={num}>{r.fares === null ? "–" : money(r.fares)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

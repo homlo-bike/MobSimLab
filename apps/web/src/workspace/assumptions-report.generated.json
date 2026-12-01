@@ -145,6 +145,12 @@
    "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
    "access": "free"
   },
+  "desnz-ghg-conversion-factors-2024-vehicles": {
+   "title": "Greenhouse gas reporting: conversion factors 2024 (flat file v1.1): average diesel van up to 3.5 t 0.25023 kg CO2e per km and 0.06128 well-to-tank; average motorbike 0.11367 and 0.02956; petrol (100 % mineral) 2.35372 kg CO2e per litre and 0.60664 well-to-tank",
+   "publisher": "UK Department for Energy Security and Net Zero",
+   "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+   "access": "free"
+  },
   "dewiki-weiche": {
    "title": "Wikipedia (de), \"Weiche (Schienenverkehr)\": DB standard turnouts EW 190-1:9 (40 km/h), 300-1:9 (50), 500-1:12 (60), 760-1:14 (80), 1200-1:18,5 (100), 2500-1:26,5 (130), 6000/3700-1:32,5 fb (160/280), 7000/6000-1:42 fb (200/280)",
    "publisher": "Wikipedia contributors",
@@ -649,6 +655,12 @@
    "url": "https://company.sbb.ch/en/the-company/profile/facts-and-figures.html",
    "access": "free"
   },
+  "shaikh-deulkar-2015-pune": {
+   "title": "Shaikh, A. and Deulkar, V. (2015): Pune metro rail project: a review, pp. 5-7: a reasonable previous-mode split of 35 % bus, 40 % two-wheeler, 25 % car; two-wheelers 45 km per litre against 10 for cars",
+   "publisher": "International Journal of Engineering Research and Applications",
+   "url": "https://github.com/homlo-bike/MobSimLab/issues/335",
+   "access": "free"
+  },
   "stvo": {
    "title": "Straßenverkehrs-Ordnung (StVO), Germany",
    "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
@@ -947,6 +959,12 @@
    "title": "World Bank country classifications by income level (high, upper-middle, lower-middle, low), read from the country list of the Indicators API",
    "publisher": "World Bank",
    "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+   "access": "free"
+  },
+  "worldbank-road-deaths": {
+   "title": "World Bank World Development Indicators API: SH.STA.TRAF.P5 (mortality caused by road traffic injury per 100,000 population, WHO estimates) for the country and the European Union (EUU)",
+   "publisher": "World Bank; World Health Organization",
+   "url": "https://data.worldbank.org/indicator/SH.STA.TRAF.P5",
    "access": "free"
   },
   "worldbank-sdr-2016": {
@@ -2506,6 +2524,1487 @@
       "mobsimlab-derivation"
      ],
      "rationale": "Equal weights to start; weights are the planner's or the decision makers' choice and are normalised to add up to 1."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.eas.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.eas.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.eas.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.eas.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.eas.bus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.eas.walk": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.eas.new": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ecs.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ecs.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ecs.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ecs.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ecs.bus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ecs.walk": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ecs.new": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.lcn.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.lcn.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.lcn.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.lcn.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.lcn.bus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.lcn.walk": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.lcn.new": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.mea.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.mea.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.mea.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.mea.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.mea.bus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.mea.walk": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.mea.new": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.nac.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.nac.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.nac.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.nac.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.nac.bus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.nac.walk": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.nac.new": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.sas.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "shaikh-deulkar-2015-pune",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.sas.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "shaikh-deulkar-2015-pune",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.sas.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "shaikh-deulkar-2015-pune",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.sas.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "shaikh-deulkar-2015-pune",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.sas.bus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "shaikh-deulkar-2015-pune",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.sas.walk": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "shaikh-deulkar-2015-pune",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.sas.new": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "shaikh-deulkar-2015-pune",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ssf.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ssf.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ssf.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ssf.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ssf.bus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ssf.walk": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.share.ssf.new": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.occupancy.car": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nhts-2017",
+      "mid-2017"
+     ],
+     "rationale": "Average car occupancy in national travel surveys is about 1.3 to 1.5, lower on commuting trips; the same value as the demand model's people per car."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.occupancy.minibus": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Passengers on board over a minibus's or shared taxi's km: 12 to 25 seats, full near the centre, part empty at the ends of the route and between trips."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.occupancy.motorcycle": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Most motorcycles and scooters carry the rider alone; a passenger on some trips, more often on motorcycle taxis."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.occupancy.three_wheeler": {
+   "used_by": [
+    "appraisal: vehicle-km saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Passengers in an auto-rickshaw or tuk-tuk over its km, counting the empty km between fares; shared three-wheelers carry more."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.co2e.minibus": {
+   "used_by": [
+    "appraisal: carbon value"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "desnz-ghg-conversion-factors-2024-vehicles"
+     ],
+     "rationale": "An average diesel van up to 3.5 tonnes emits 0.250 kg CO2e per km at the exhaust and 0.061 upstream (DESNZ conversion factors 2024), 0.31 together; that is about 9 litres per 100 km. Larger and older minibuses use more."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.co2e.motorcycle": {
+   "used_by": [
+    "appraisal: carbon value"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "desnz-ghg-conversion-factors-2024-vehicles",
+      "shaikh-deulkar-2015-pune"
+     ],
+     "rationale": "The average British motorbike emits 0.114 kg CO2e per km at the exhaust and 0.030 upstream (DESNZ 2024), 0.143, the high value. Small scooters run about 45 km on a litre of petrol (Shaikh and Deulkar 2015, against 10 for cars); at 2.96 kg CO2e per litre of petrol well to wheel (DESNZ 2024) that is 0.066, the low value."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.co2e.three_wheeler": {
+   "used_by": [
+    "appraisal: carbon value"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "desnz-ghg-conversion-factors-2024-vehicles",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Petrol, LPG and CNG auto-rickshaws run about 20 to 40 km on a litre or its equivalent; at 2.96 kg CO2e per litre of petrol well to wheel (DESNZ 2024) that is about 0.07 to 0.15. Electric three-wheelers emit less."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.minibus.air_pollution": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A diesel minibus emits several times the particles and nitrogen oxides of a petrol car per km, more when old. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.minibus.noise": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A minibus is a light goods vehicle in the noise tables: louder than a car, quieter than a bus. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.minibus.accidents": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Minibuses drive many km in dense traffic and stop anywhere for passengers; their crash rates per km are often higher than cars'. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.minibus.congestion": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A minibus takes the road space of 1.5 to 2.5 cars (passenger car units) and stops in the lane. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.motorcycle.air_pollution": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Small four-stroke motorcycles emit less than a car per km, two-strokes and old ones far more particles and hydrocarbons. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.motorcycle.noise": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Motorcycles are several times as loud as a car at the same speed, more with modified exhausts. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.motorcycle.accidents": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Motorcyclists die far more often per km than car occupants; the cost to others is lower than their own but still above a car's. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.motorcycle.congestion": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A motorcycle takes the road space of a quarter to three quarters of a car (passenger car units). Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.three_wheeler.air_pollution": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Old two-stroke three-wheelers emit many times a car's particles per km; CNG and electric ones much less. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.three_wheeler.noise": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "About as loud as a car, louder with a two-stroke engine. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.three_wheeler.accidents": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Three-wheelers are slow but unprotected and mix with fast traffic. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.external.three_wheeler.congestion": {
+   "used_by": [
+    "appraisal: external costs by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-external-costs-2019",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A three-wheeler takes the road space of half to one car (passenger car units) and stops for fares. Multiplies the car's value of the same cost, which is already fitted to the country."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.speed.car": {
+   "used_by": [
+    "appraisal: time saving by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Door to door in town, with parking and the walk at each end; less in congested cities. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.speed.minibus": {
+   "used_by": [
+    "appraisal: time saving by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Door to door with the walk to the route, the wait and the stops along it. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.speed.motorcycle": {
+   "used_by": [
+    "appraisal: time saving by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Door to door; motorcycles filter through slow traffic and park at the door. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.speed.three_wheeler": {
+   "used_by": [
+    "appraisal: time saving by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Door to door, with the wait for a free vehicle. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.speed.bus": {
+   "used_by": [
+    "appraisal: time saving by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Door to door with the walk to the stop, the wait and transfers, on existing buses and trains. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.speed.walk": {
+   "used_by": [
+    "appraisal: time saving by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Walking at about 4.5 km/h and cycling at about 12; most of these trips are walked. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.fare.minibus": {
+   "used_by": [
+    "appraisal: fares saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A minibus or shared-taxi ride costs about the same as a bus fare or somewhat more. Shown as what riders save; a fare moves money between riders and operators, so it is not added to the economic benefit."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.fare.three_wheeler": {
+   "used_by": [
+    "appraisal: fares saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "An auto-rickshaw or tuk-tuk ride costs several bus fares; shared ones less. Shown as what riders save; a fare moves money between riders and operators, so it is not added to the economic benefit."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.prev.fare.bus": {
+   "used_by": [
+    "appraisal: fares saved by previous mode"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A ride on an existing bus or train, at purchasing power parity. Shown as what riders save; a fare moves money between riders and operators, so it is not added to the economic benefit."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.time_benefit.method": {
+   "used_by": [
+    "appraisal: users' benefit"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "The demand run's benefit (the change in the logsum) counts time, comfort and fares against the model's own modes. Counting it from the previous modes instead takes each rider's previous door-to-door time less the new line's at the value of time, and so falls when many come from fast modes such as motorcycles; new trips then count no time saving. Your choice — the Monte Carlo run keeps it fixed."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.road_deaths.elasticity": {
+   "used_by": [
+    "appraisal: external costs"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "worldbank-road-deaths",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "The accident costs of every vehicle-km are multiplied by (the country's road deaths per 100,000 people ÷ the EU's) to this power, on top of the income transfer: a lower money value of a life but more deaths per km. At 1 the whole difference in deaths per person counts as risk per km; part of it is more walking and motorcycling rather than riskier km, hence 0.5. Set 0 to leave the accident rate at the European one."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.shadow_exchange_rate_factor": {
+   "used_by": [
+    "appraisal: economic costs"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "adb-economic-analysis-2017"
+     ],
+     "rationale": "The ADB guidelines (2017, paragraphs 102 to 105) multiply costs at world prices by the ratio of the shadow to the official exchange rate, usually above 1 where trade is protected or foreign currency scarce (1.1 in their worked example), and set it to 1 where protection is low and the rate is not misaligned. Applied to the imported share of construction and operation (1 less the stimulated economy's share spent in the country). Where several exchange rates exist, use the rate the imports are paid at."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.affordability.trips_month": {
+   "used_by": [
+    "appraisal: affordability"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Two trips a working day for 20 to 26 days a month; 22 days is a five-day week."
     }
    ],
    "modes": {
