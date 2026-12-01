@@ -192,6 +192,8 @@ describe("projects", () => {
     // Only the owner gets suggestions; two letters at least.
     expect((await suggest("bob", "example")).status).toBe(403);
     expect((await suggest("alice", "b")).status).toBe(400);
+    // Leave Bob's project list as the later tests expect it.
+    expect((await as("alice").del(`/api/projects/${id}/members/${browsers.bob?.id}`)).status).toBe(200);
   });
 
   it("lets a member leave and the owner remove members", async () => {
