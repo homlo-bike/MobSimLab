@@ -113,6 +113,8 @@ export function featuresFromLabels(
         if (k.startsWith("name:")) names[k] = v;
         // OpenMapTiles also gives the English name as `name_en`.
         else if (k === "name_en") names["name:en"] ??= v;
+        // and the name in Latin letters as `name_int` (the local name where that is Latin, else a transliteration).
+        else if (k === "name_int") names["int_name"] ??= v;
       }
     out.push({
       id: `${l.sourceLayer}/${i}`,

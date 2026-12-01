@@ -95,6 +95,36 @@ describe("basemap labels", () => {
     expect(suggestNames(at, features, { language: "en" })[0]!.name).toBe("Baghdad Street");
   });
 
+  it("names a station in Latin letters for a reader of them where the map has such a name", () => {
+    const district = (props: Record<string, string>) =>
+      featuresFromLabels(
+        [label("place", { class: "suburb", name: "منطقة زهران", ...props }, [m(70, 70)])],
+        at,
+      );
+    // The local name where it is all the map has, and for a reader of Arabic.
+    expect(suggestNames(at, district({}), { language: "en", kind: "station" })[0]!.name).toBe("منطقة زهران");
+    const latin = district({ "name:latin": "Zahran", name_int: "Zahran District" });
+    expect(suggestNames(at, latin, { language: "ar", kind: "station" })[0]!.name).toBe("منطقة زهران");
+    expect(suggestNames(at, latin, { language: "en", kind: "station" })[0]!.name).toBe("Zahran");
+    expect(suggestNames(at, district({ name_int: "Zahran District" }), { language: "de" })[0]!.name).toBe(
+      "Zahran District",
+    );
+    // A name the reader can read comes before one in the local script only.
+    const mixed = [
+      ...district({}),
+      ...featuresFromLabels(
+        [
+          label("transportation_name", { class: "primary", name: "شارع مكة", name_en: "Mecca Street" }, [
+            m(20),
+          ]),
+        ],
+        at,
+      ),
+    ];
+    expect(suggestNames(at, mixed, { language: "en", kind: "station" })[0]!.name).toBe("Mecca Street");
+    expect(suggestNames(at, mixed, { language: "ar", kind: "station" })[0]!.name).toBe("منطقة زهران");
+  });
+
   it("takes a rail station's label for a station and a bus stop's for a stop", () => {
     const features = featuresFromLabels(
       [
