@@ -284,6 +284,12 @@ export interface ServiceLine {
   offpeak_headway_min: number;
   /** Dwell at intermediate stops, s; the mode's when absent. */
   dwell_s?: number | null;
+  /** Dwell at particular stops (a border control, a hub), s by station id; the line's dwell elsewhere. */
+  stop_dwell_s?: Record<string, number>;
+  /** Shortest turnaround at the terminals, min; the project's layover (Project preferences) when absent. */
+  turnback_min?: number | null;
+  /** Recovery margin on the running time, as a share (0.07 = 7 %); the project's when absent. */
+  recovery_share?: number | null;
   /** Its own first and last departure and headways on Saturdays, Sundays and holidays; absent: as on a weekday. */
   days?: DayServices;
 }
@@ -380,6 +386,8 @@ export interface EngineServiceLine {
   peak_headway_s: number;
   offpeak_headway_s: number;
   dwell_s: number | null;
+  /** Dwell at each station of `stations`, s, in the same order; null keeps the line's dwell. */
+  stop_dwells_s?: (number | null)[];
   /** Peak windows `[from, to)`, s after midnight; the planner's 07–09 and 16–19 when absent. */
   peaks?: [number, number][];
   /** The project's running values (Project preferences); absent ones take the mode's. */

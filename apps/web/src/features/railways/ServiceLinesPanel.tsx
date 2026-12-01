@@ -14,9 +14,11 @@ import {
   moveStop,
   parseHhmm,
   removeLine,
+  stopDwell,
   trainById,
   trainsFor,
   updateLine,
+  withStopDwell,
 } from "./serviceLines";
 import { shiftText, TimeDistanceGraph } from "./TimeDistanceGraph";
 import {
@@ -28,7 +30,7 @@ import {
   gradeStep,
   lineAccess,
 } from "./platformAccess";
-import { usedVehicles } from "../../workspace/preferences";
+import { paramNumber, usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import type { CatalogueTrain, LonLat, Network, RailView, ServiceLine, ServicePublication } from "./types";
 import { JobProgress } from "../../shell/JobProgress";
@@ -57,6 +59,8 @@ interface Props {
   show: (at: LonLat | null, ref: number | null) => void;
   /** The project's design rules (Project preferences) as `<mode>.<field>`; the library's when absent. */
   designValues?: Readonly<Record<string, number>> | null;
+  /** The project's preference values (timetable values a line takes unless it sets its own). */
+  prefValues?: Readonly<Record<string, number>> | null;
   /** The project calendar (peak windows of each day type); the default calendar when absent. */
   calendar?: ServiceCalendar;
   /** The drawing's checks are under the Checks (bell) button of the project's top bar, not in this panel. */
@@ -96,6 +100,7 @@ export function ServiceLinesPanel({
   setPicking,
   show,
   designValues = null,
+  prefValues = null,
   calendar = NO_CALENDAR,
   checksInMenu = false,
 }: Props) {
@@ -169,6 +174,7 @@ export function ServiceLinesPanel({
                   setPicking={(on) => setPicking(on ? l.id : null)}
                   show={show}
                   designValues={designValues}
+                  prefValues={prefValues}
                   publication={publication?.stale ? null : publication}
                   calendar={calendar}
                 />
@@ -336,6 +342,7 @@ function LineEditor({
   setPicking,
   show,
   designValues,
+  prefValues,
   publication,
   calendar,
 }: {
@@ -348,6 +355,7 @@ function LineEditor({
   setPicking: (on: boolean) => void;
   show: (at: LonLat | null, ref: number | null) => void;
   designValues: Readonly<Record<string, number>> | null;
+  prefValues: Readonly<Record<string, number>> | null;
   /** The last publication (null while stale): the report and graph show the chosen day type's. */
   publication: Publication | null;
   calendar: ServiceCalendar;
@@ -362,6 +370,12 @@ function LineEditor({
   const name = (id: number) => doc.stations.find((s) => s.id === id)?.name ?? t("rail.stationN", { id });
   const lonlat = (id: number) => view.stations.find((s) => s.id === id)?.lonlat ?? null;
   const length = train ? train.length_m * l.units : 0;
+  // The timetable values the line runs with: its own, else the project's (Project preferences), else the
+  // library's (Syria test, B047).
+  const project = (key: string) => paramNumber(key, prefValues ?? undefined, mode);
+  const lineDwell = l.dwell_s ?? project("mode.dwell_s");
+  const turnback = l.turnback_min ?? project("timetable.layover_min");
+  const recovery = l.recovery_share ?? project("timetable.recovery_share");
   // The day type whose times and headways the fields show and change.
   const [day, setDay] = useState<DayTypeId>("weekday");
   const shown = shownDay(railWeekday(l), l.days, day);
@@ -424,6 +438,14 @@ function LineEditor({
             >
               {name(id)}
             </button>
+            {i > 0 && i < l.stations.length - 1 && (
+              <StopDwell
+                label={t("rail.line.stopDwell", { name: name(id) })}
+                value={stopDwell(l, id)}
+                lineDwell={lineDwell}
+                onChange={(v) => set((x) => withStopDwell(x, id, v, lineDwell))}
+              />
+            )}
             <button
               type="button"
               aria-label={t("rail.line.earlier", { name: name(id) })}
@@ -540,6 +562,32 @@ function LineEditor({
         />
       </Row>
       <p className="text-xs text-slate-500">{peaks && t("rail.line.peaks", { peaks })}</p>
+      <Row label={t("rail.line.dwell")}>
+        <Num
+          label={t("rail.line.dwell")}
+          unit="s"
+          value={lineDwell}
+          onChange={(v) => set((x) => ({ ...x, dwell_s: v }))}
+        />
+      </Row>
+      <Row label={t("rail.line.turnback")}>
+        <Num
+          label={t("rail.line.turnback")}
+          unit="min"
+          step={0.5}
+          value={turnback}
+          onChange={(v) => set((x) => ({ ...x, turnback_min: v }))}
+        />
+      </Row>
+      <Row label={t("rail.line.recovery")}>
+        <Num
+          label={t("rail.line.recovery")}
+          unit="%"
+          step={0.5}
+          value={Math.round(recovery * 1000) / 10}
+          onChange={(v) => set((x) => ({ ...x, recovery_share: Math.min(100, v) / 100 }))}
+        />
+      </Row>
 
       {report && (
         <div className="rounded bg-slate-100 p-2 text-xs" data-testid="line-report">
@@ -866,6 +914,43 @@ export function TimeInput({
       }}
       onBlur={() => setText(null)}
       className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
+    />
+  );
+}
+
+/**
+ * Purpose: a stop's own dwell, s, in the list of a line's stops: empty shows the line's dwell; clearing it
+ * takes the stop's own dwell away.
+ */
+function StopDwell({
+  label,
+  value,
+  lineDwell,
+  onChange,
+}: {
+  label: string;
+  value: number | null;
+  lineDwell: number;
+  onChange: (v: number | null) => void;
+}) {
+  const [text, setText] = useState<string | null>(null);
+  const commit = () => {
+    if (text === null) return;
+    const v = Number(text.replace(",", "."));
+    onChange(text.trim() === "" || !Number.isFinite(v) || v < 0 ? null : v);
+    setText(null);
+  };
+  return (
+    <input
+      aria-label={label}
+      title={label}
+      inputMode="numeric"
+      placeholder={String(Math.round(lineDwell))}
+      value={text ?? (value === null ? "" : String(value))}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={commit}
+      onKeyDown={(e) => e.key === "Enter" && commit()}
+      className={`w-12 rounded border px-1 text-end text-xs ${value === null ? "border-slate-200 text-slate-500" : "border-slate-400 font-medium"}`}
     />
   );
 }

@@ -1196,6 +1196,7 @@ export function RailwayEditor({
         picking,
         setPicking: pickFor,
         designValues,
+        prefValues,
         calendar,
       }}
     />
