@@ -1372,3 +1372,31 @@
   retrieved: 2026-12-01
   checked_via: none
   note: "Figures as quoted in issue #334 from the studies review; the thesis could not be opened from the build environment."
+
+- id: desnz-ghg-conversion-factors-2024-vehicles
+  title: "Greenhouse gas reporting: conversion factors 2024 (flat file v1.1): average diesel van up to 3.5 t 0.25023 kg CO2e per km and 0.06128 well-to-tank; average motorbike 0.11367 and 0.02956; petrol (100 % mineral) 2.35372 kg CO2e per litre and 0.60664 well-to-tank"
+  publisher: UK Department for Energy Security and Net Zero
+  url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: shaikh-deulkar-2015-pune
+  title: "Shaikh, A. and Deulkar, V. (2015): Pune metro rail project: a review, pp. 5-7: a reasonable previous-mode split of 35 % bus, 40 % two-wheeler, 25 % car; two-wheelers 45 km per litre against 10 for cars"
+  publisher: International Journal of Engineering Research and Applications
+  url: https://github.com/homlo-bike/MobSimLab/issues/335
+  licence: "© the authors; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Figures as quoted in issue #335 from the studies review; the paper itself was not available to the build environment."
+
+- id: worldbank-road-deaths
+  title: "World Bank World Development Indicators API: SH.STA.TRAF.P5 (mortality caused by road traffic injury per 100,000 population, WHO estimates) for the country and the European Union (EUU)"
+  publisher: World Bank; World Health Organization
+  url: https://data.worldbank.org/indicator/SH.STA.TRAF.P5
+  licence: CC BY 4.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct

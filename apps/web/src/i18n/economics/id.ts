@@ -635,7 +635,7 @@ export const economicsId = {
   "apr.in.input.gdp": "Pertumbuhan PDB dari aglomerasi (tabel manfaat)",
   "apr.sw.capex": "Biaya pembangunan, penggantian, dan nilai sisa",
   "apr.sw.opex": "Biaya operasi",
-  "apr.sw.demand": "Permintaan: manfaat pengguna, tarif, dan km mobil yang dihindari",
+  "apr.sw.demand": "Penumpang: manfaat pengguna, pendapatan tarif, dan kendaraan-km yang dihemat",
   "apr.sw.user": "Manfaat pengguna (nilai waktu)",
   "apr.sw.gdp": "Pertumbuhan PDB dari aglomerasi",
   "apr.test.base": "Kasus tengah",
@@ -712,7 +712,7 @@ export const economicsId = {
   "apr.buildRun": "pembangunan + operasi",
   "apr.bd.user": "Manfaat pengguna: waktu, kenyamanan, dan uang yang dihemat (proses permintaan)",
   "apr.bd.external":
-    "Mobil-km yang dihemat: udara, kebisingan, kecelakaan dan kemacetan, disesuaikan dengan negara; dikurangi polusi udara bus diesel baru",
+    "Kendaraan-km yang dihemat: udara, kebisingan, kecelakaan, dan kemacetan, disesuaikan dengan negara; dikurangi polusi udara bus diesel baru",
   "apr.bd.capital": "Pembangunan dan penggantian, dikurangi nilai sisa",
   "apr.bd.title": "Manfaat terhadap biaya, semua jalur",
   "apr.bd.note":
@@ -783,12 +783,12 @@ export const economicsId = {
   "apr.perTonne": "{v} per ton CO2e",
   "apr.perTonneUnit": "{currency} per ton CO2e pada 2030 (kurs)",
   "apr.item.carbon": "Iklim, bersih",
-  "apr.bd.carbonCar": "Iklim: gas rumah kaca dari mobil-km yang dihemat",
+  "apr.bd.carbonCar": "Iklim: gas rumah kaca dari kendaraan-km yang dihemat",
   "apr.bd.carbonService": "Iklim: emisi listrik dan bahan bakar layanan baru",
   "apr.bd.carbonBuild": "Iklim: emisi dari pembangunan jalur",
   "apr.col.carbon": "Iklim, bersih",
   "apr.carbon.tonnes":
-    "Gas rumah kaca selama periode: {net} t CO2e dihemat, bersih ({car} t oleh mobil-km yang dihemat, dikurangi {service} t yang dikeluarkan layanan baru dan {build} t oleh konstruksi); {year} t bersih pada tahun pertama operasi.",
+    "Gas rumah kaca selama periode: neto {net} t CO2e dihemat ({car} t dari kendaraan-km yang dihemat, dikurangi {service} t yang dikeluarkan layanan baru dan {build} t oleh pembangunan); neto {year} t per tahun pada tahun operasi pertama.",
   "apr.carbon.payback": "Karbon konstruksi kembali setelah {years} tahun operasi.",
   "apr.carbon.noPayback": "Karbon konstruksi tidak kembali dalam periode penilaian.",
   "apr.note.noEnergy":
@@ -818,4 +818,61 @@ export const economicsId = {
     "Listrik layanan baru dihitung dengan jaringan listrik negara, {value} kg CO2e per kWh (Our World in Data, dari Ember).",
   "apr.gridFrom.library":
     "Jaringan listrik negara tidak diketahui, sehingga listrik layanan baru dihitung dengan nilai pustaka, {value} kg CO2e per kWh.",
+  "apr.bd.userPrev":
+    "Manfaat pengguna: waktu dari pintu ke pintu yang dihemat dibandingkan moda penumpang sebelumnya",
+  "apr.item.shadow": "Impor dengan kurs bayangan",
+  "apr.note.noRegion":
+    "Negara proyek tidak memiliki wilayah Bank Dunia, sehingga tidak diketahui apa yang dipakai penumpang sebelumnya: penilaian menghitung mobil-km yang dihemat dari perhitungan permintaan.",
+  "apr.note.oldRun":
+    "Perhitungan permintaan ini dibuat sebelum penilaian membagi penumpang menurut moda sebelumnya, sehingga menghitung mobil-km yang dihemat dari perhitungan itu. Jalankan ulang model permintaan untuk menghitung minibus, sepeda motor, dan moda sebelumnya lainnya.",
+  "apr.group.previous": "Apa yang dipakai penumpang sebelumnya: pangsa, kendaraan, dan waktu",
+  "apr.timeMethod.1": "Dari perhitungan permintaan",
+  "apr.timeMethod.2": "Dari moda sebelumnya",
+  "apr.source.planner": "diisi oleh Anda",
+  "apr.source.country": "data terbuka negara",
+  "apr.source.scaled": "bawaan yang disesuaikan dengan negara",
+  "apr.source.default": "bawaan pustaka",
+  "apr.perTripUnit": "{currency} per perjalanan",
+  "apr.vot":
+    "Perhitungan permintaan menilai waktu semua orang dengan satu nilai nasional, {value} per jam, dari PDB per kapita, sehingga waktu yang dihemat penumpang yang lebih kaya tidak dihitung lebih besar.",
+  "apr.roadDeaths":
+    "Di jalan meninggal {country} orang per 100.000 penduduk dibanding {eu} di UE (WHO, melalui Bank Dunia); biaya kecelakaan × {factor}.",
+  "apr.roadDeathsNone":
+    "Kematian di jalan negara ini tidak diketahui, sehingga biaya kecelakaan tetap pada tingkat Eropa.",
+  "apr.roadDeathsFactor": "kecelakaan × {factor} untuk kematian di jalan negara ini",
+  "apr.regionNote": "Moda sebelumnya dimulai dari bawaan untuk {region}.",
+  "apr.noRegionNote":
+    "Wilayah Bank Dunia negara ini tidak diketahui, sehingga mobil-km yang dihemat dari perhitungan permintaan dihitung sebagai ganti moda sebelumnya.",
+  "apr.afford.title": "Keterjangkauan",
+  "apr.afford.note":
+    "perjalanan kerja harian dengan {trips} tiket sekali jalan per bulan seharga {fare} memerlukan {monthly}, sebagai pangsa konsumsi per orang per bulan (Bank Dunia):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "seperlima termiskin",
+  "apr.afford.q2": "seperlima kedua",
+  "apr.afford.q3": "seperlima tengah",
+  "apr.afford.q4": "seperlima keempat",
+  "apr.afford.q5": "seperlima terkaya",
+  "apr.prev.title": "Apa yang dipakai penumpang sebelumnya",
+  "apr.prev.note":
+    "Kasus tengah, hari kerja, semua jalur, menurut bawaan untuk {region} kecuali Anda mengisi pangsa sendiri di pengaturan. Bus dan kereta yang ada tetap beroperasi, sehingga penumpangnya tidak menghemat kendaraan-km. Tarif yang dihemat memindahkan uang dari operator ke penumpang dan tidak ditambahkan ke manfaat.",
+  "apr.prev.col.mode": "Moda sebelumnya",
+  "apr.prev.col.share": "Pangsa",
+  "apr.prev.col.trips": "Perjalanan",
+  "apr.prev.col.vkm": "Kendaraan-km yang dihemat",
+  "apr.prev.col.co2e": "kg CO2e yang dihemat",
+  "apr.prev.col.fares": "Tarif yang dihemat",
+  "apr.region.EAS": "Asia Timur dan Pasifik",
+  "apr.region.ECS": "Eropa dan Asia Tengah",
+  "apr.region.LCN": "Amerika Latin dan Karibia",
+  "apr.region.MEA": "Timur Tengah dan Afrika Utara",
+  "apr.region.NAC": "Amerika Utara",
+  "apr.region.SAS": "Asia Selatan",
+  "apr.region.SSF": "Afrika Sub-Sahara",
+  "apr.prev.mode.car": "Mobil pribadi",
+  "apr.prev.mode.minibus": "Minibus atau taksi bersama",
+  "apr.prev.mode.motorcycle": "Sepeda motor atau skuter",
+  "apr.prev.mode.three_wheeler": "Roda tiga (bajaj, tuk-tuk)",
+  "apr.prev.mode.bus": "Bus atau kereta yang ada",
+  "apr.prev.mode.walk": "Jalan kaki atau bersepeda",
+  "apr.prev.mode.new": "Perjalanan baru",
 } satisfies EconomicsMessages;

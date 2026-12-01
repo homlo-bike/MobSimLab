@@ -659,7 +659,7 @@ export const economicsFr = {
   "apr.in.input.gdp": "Croissance du PIB par agglomération (tableaux des bénéfices)",
   "apr.sw.capex": "Coût de construction, renouvellements et valeur résiduelle",
   "apr.sw.opex": "Coût d'exploitation",
-  "apr.sw.demand": "Demande : bénéfices des usagers, recettes et voitures-km évités",
+  "apr.sw.demand": "Fréquentation : avantage des usagers, recettes et véhicules-km évités",
   "apr.sw.user": "Bénéfices des usagers (valeur du temps)",
   "apr.sw.gdp": "Croissance du PIB par agglomération",
   "apr.test.base": "Cas moyen",
@@ -736,7 +736,7 @@ export const economicsFr = {
   "apr.buildRun": "construction + exploitation",
   "apr.bd.user": "Bénéfices des usagers : temps, confort et argent économisés (exécution de la demande)",
   "apr.bd.external":
-    "Voitures-km évités : air, bruit, accidents et congestion, ajustés au pays ; moins la pollution de l'air des nouveaux bus diesel",
+    "Véhicules-km évités : air, bruit, accidents et congestion, adaptés au pays ; moins la pollution de l'air des nouveaux bus diesel",
   "apr.bd.capital": "Construction et renouvellements, moins la valeur résiduelle",
   "apr.bd.title": "Bénéfices face aux coûts, toutes lignes",
   "apr.bd.note":
@@ -807,12 +807,12 @@ export const economicsFr = {
   "apr.perTonne": "{v} par tonne de CO2e",
   "apr.perTonneUnit": "{currency} par tonne de CO2e en 2030 (taux de change)",
   "apr.item.carbon": "Climat, net",
-  "apr.bd.carbonCar": "Climat : gaz à effet de serre des voitures-km évités",
+  "apr.bd.carbonCar": "Climat : gaz à effet de serre des véhicules-km évités",
   "apr.bd.carbonService": "Climat : émissions de l'électricité et du carburant du nouveau service",
   "apr.bd.carbonBuild": "Climat : émissions de la construction de la ligne",
   "apr.col.carbon": "Climat, net",
   "apr.carbon.tonnes":
-    "Gaz à effet de serre sur la période : {net} t CO2e évitées, nettes ({car} t par les voitures-km évités, moins {service} t émises par le nouveau service et {build} t par la construction) ; {year} t nettes la première année d'exploitation.",
+    "Gaz à effet de serre sur la période : {net} t CO2e évitées, net ({car} t par les véhicules-km évités, moins {service} t émises par le nouveau service et {build} t par la construction) ; {year} t par an net la première année d'exploitation.",
   "apr.carbon.payback": "Le carbone de la construction est compensé après {years} années d'exploitation.",
   "apr.carbon.noPayback": "Le carbone de la construction n'est pas compensé dans la période d'évaluation.",
   "apr.note.noEnergy":
@@ -843,4 +843,61 @@ export const economicsFr = {
     "L'électricité du nouveau service est comptée au réseau du pays, {value} kg CO2e par kWh (Our World in Data, d'après Ember).",
   "apr.gridFrom.library":
     "Le réseau du pays n'est pas connu : l'électricité du nouveau service est comptée à la valeur de la bibliothèque, {value} kg CO2e par kWh.",
+  "apr.bd.userPrev":
+    "Avantage des usagers : temps porte à porte gagné par rapport aux modes antérieurs des voyageurs",
+  "apr.item.shadow": "Importations au taux de change fictif",
+  "apr.note.noRegion":
+    "Le pays du projet n'a pas de région Banque mondiale, on ignore donc ce que les voyageurs utilisaient avant : l'évaluation compte les voitures-km évitées de la simulation de demande.",
+  "apr.note.oldRun":
+    "Cette simulation de demande date d'avant la répartition des voyageurs par mode antérieur ; elle compte donc ses voitures-km évitées. Relancez le modèle de demande pour compter les minibus, les motos et les autres modes antérieurs.",
+  "apr.group.previous": "Ce que les voyageurs utilisaient avant : parts, véhicules et temps",
+  "apr.timeMethod.1": "Selon la simulation de demande",
+  "apr.timeMethod.2": "Selon les modes antérieurs",
+  "apr.source.planner": "saisi par vous",
+  "apr.source.country": "données ouvertes du pays",
+  "apr.source.scaled": "valeur par défaut adaptée au pays",
+  "apr.source.default": "valeur par défaut de la bibliothèque",
+  "apr.perTripUnit": "{currency} par trajet",
+  "apr.vot":
+    "La simulation de demande valorise le temps de tous à une seule valeur nationale, {value} de l'heure, tirée du PIB par habitant : le temps gagné par les voyageurs plus riches ne compte pas davantage.",
+  "apr.roadDeaths":
+    "La route tue {country} personnes pour 100 000 habitants contre {eu} dans l'UE (OMS, via la Banque mondiale) ; coûts des accidents × {factor}.",
+  "apr.roadDeathsNone":
+    "Les décès sur la route du pays ne sont pas connus : les coûts des accidents gardent le taux européen.",
+  "apr.roadDeathsFactor": "accidents × {factor} pour les décès sur la route du pays",
+  "apr.regionNote": "Les modes antérieurs partent de la valeur par défaut pour {region}.",
+  "apr.noRegionNote":
+    "La région Banque mondiale du pays n'est pas connue : les voitures-km évitées de la simulation de demande comptent à la place des modes antérieurs.",
+  "apr.afford.title": "Accessibilité financière",
+  "apr.afford.note":
+    "un trajet domicile-travail quotidien de {trips} billets simples par mois à {fare} coûte {monthly}, en part de la consommation par personne et par mois (Banque mondiale) :",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "cinquième le plus pauvre",
+  "apr.afford.q2": "deuxième cinquième",
+  "apr.afford.q3": "cinquième médian",
+  "apr.afford.q4": "quatrième cinquième",
+  "apr.afford.q5": "cinquième le plus riche",
+  "apr.prev.title": "Ce que les voyageurs utilisaient avant",
+  "apr.prev.note":
+    "Cas moyen, un jour ouvrable, toutes les lignes, selon la valeur par défaut pour {region}, sauf si vous fixez vos propres parts dans les paramètres. Les bus et trains existants continuent de circuler : leurs voyageurs n'évitent aucun véhicule-km. Les tarifs économisés déplacent de l'argent des exploitants vers les voyageurs et ne sont pas ajoutés à l'avantage.",
+  "apr.prev.col.mode": "Mode antérieur",
+  "apr.prev.col.share": "Part",
+  "apr.prev.col.trips": "Déplacements",
+  "apr.prev.col.vkm": "Véhicules-km évités",
+  "apr.prev.col.co2e": "kg CO2e évités",
+  "apr.prev.col.fares": "Tarifs économisés",
+  "apr.region.EAS": "Asie de l'Est et Pacifique",
+  "apr.region.ECS": "Europe et Asie centrale",
+  "apr.region.LCN": "Amérique latine et Caraïbes",
+  "apr.region.MEA": "Moyen-Orient et Afrique du Nord",
+  "apr.region.NAC": "Amérique du Nord",
+  "apr.region.SAS": "Asie du Sud",
+  "apr.region.SSF": "Afrique subsaharienne",
+  "apr.prev.mode.car": "Voiture particulière",
+  "apr.prev.mode.minibus": "Minibus ou taxi collectif",
+  "apr.prev.mode.motorcycle": "Moto ou scooter",
+  "apr.prev.mode.three_wheeler": "Tricycle (auto-rickshaw, tuk-tuk)",
+  "apr.prev.mode.bus": "Bus ou train existant",
+  "apr.prev.mode.walk": "Marche ou vélo",
+  "apr.prev.mode.new": "Nouveaux déplacements",
 } satisfies EconomicsMessages;

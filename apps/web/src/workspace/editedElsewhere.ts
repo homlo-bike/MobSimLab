@@ -2,7 +2,13 @@
  * The values of the assumption library that have a section of their own, where the project sets them. All
  * parameters (Project preferences) leaves them out, so each value is set in one place only.
  */
-import { appraisalSettingGroups, BUILT_IN } from "../features/appraisal/model";
+import {
+  appraisalSettingGroups,
+  BUILT_IN,
+  PREV_MODES,
+  prevShareKey,
+  REGIONS,
+} from "../features/appraisal/model";
 import { PARAMS as BENEFIT_PARAMS } from "../features/benefits/params";
 import { PARAMS as COST_PARAMS } from "../features/costs/params";
 import { DEMAND_PARAMS } from "../features/demand/params";
@@ -47,6 +53,8 @@ const OWN_SECTION: ReadonlySet<string> = new Set([
   ...Object.keys(COST_PARAMS).filter((k) => !COST_WITHOUT_ROW.has(k)),
   ...Object.keys(BENEFIT_PARAMS),
   ...appraisalSettingGroups(null).flatMap((g) => g.keys),
+  // The previous modes' shares of every region; the appraisal shows the country's region's.
+  ...REGIONS.flatMap((r) => PREV_MODES.map((m) => prevShareKey(r, m))),
   ...BUILT_IN.map((c) => `appraisal.mca.weight.${c.id}`),
   // Cable car and ferry prices (Tables → Costs, units used, as the plugins' lines price them).
   "ropeway.cost.station_each",

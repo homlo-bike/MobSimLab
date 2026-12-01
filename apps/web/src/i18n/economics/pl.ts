@@ -656,7 +656,8 @@ export const economicsPl = {
   "apr.in.input.gdp": "Wzrost PKB z aglomeracji (tabele korzyści)",
   "apr.sw.capex": "Koszt budowy, odtworzenia i wartość rezydualna",
   "apr.sw.opex": "Koszt eksploatacji",
-  "apr.sw.demand": "Popyt: korzyści pasażerów, przychody z biletów i uniknięte samochodokilometry",
+  "apr.sw.demand":
+    "Liczba pasażerów: korzyść użytkowników, przychody z biletów i zaoszczędzone pojazdokilometry",
   "apr.sw.user": "Korzyści pasażerów (wartość czasu)",
   "apr.sw.gdp": "Wzrost PKB z aglomeracji",
   "apr.test.base": "Wariant średni",
@@ -733,7 +734,7 @@ export const economicsPl = {
   "apr.buildRun": "budowa + eksploatacja",
   "apr.bd.user": "Korzyści pasażerów: zaoszczędzony czas, komfort i pieniądze (obliczenie popytu)",
   "apr.bd.external":
-    "Zaoszczędzone samochodokilometry: powietrze, hałas, wypadki i zatory, dopasowane do kraju; minus zanieczyszczenie powietrza przez nowe autobusy z silnikiem Diesla",
+    "Zaoszczędzone pojazdokilometry: powietrze, hałas, wypadki i zatłoczenie, dostosowane do kraju; minus zanieczyszczenie powietrza przez nowe autobusy z silnikiem Diesla",
   "apr.bd.capital": "Budowa i odtworzenia minus wartość rezydualna",
   "apr.bd.title": "Korzyści wobec kosztów, wszystkie linie",
   "apr.bd.note":
@@ -804,12 +805,12 @@ export const economicsPl = {
   "apr.perTonne": "{v} za tonę CO2e",
   "apr.perTonneUnit": "{currency} za tonę CO2e w 2030 r. (kurs walutowy)",
   "apr.item.carbon": "Klimat, netto",
-  "apr.bd.carbonCar": "Klimat: gazy cieplarniane zaoszczędzonych samochodokilometrów",
+  "apr.bd.carbonCar": "Klimat: gazy cieplarniane zaoszczędzonych pojazdokilometrów",
   "apr.bd.carbonService": "Klimat: emisje z energii elektrycznej i paliwa nowej usługi",
   "apr.bd.carbonBuild": "Klimat: emisje z budowy linii",
   "apr.col.carbon": "Klimat, netto",
   "apr.carbon.tonnes":
-    "Gazy cieplarniane w okresie: {net} t CO2e zaoszczędzone netto ({car} t dzięki zaoszczędzonym samochodokilometrom, minus {service} t emitowane przez nową usługę i {build} t przez budowę); {year} t netto w pierwszym roku eksploatacji.",
+    "Gazy cieplarniane w okresie: {net} t CO2e zaoszczędzone netto ({car} t dzięki zaoszczędzonym pojazdokilometrom, minus {service} t emitowane przez nową usługę i {build} t przez budowę); {year} t rocznie netto w pierwszym roku eksploatacji.",
   "apr.carbon.payback": "Emisje z budowy zwracają się po {years} latach eksploatacji.",
   "apr.carbon.noPayback": "Emisje z budowy nie zwracają się w okresie oceny.",
   "apr.note.noEnergy":
@@ -840,4 +841,61 @@ export const economicsPl = {
     "Energia elektryczna nowej usługi jest liczona według sieci kraju, {value} kg CO2e na kWh (Our World in Data, na podstawie Ember).",
   "apr.gridFrom.library":
     "Sieć kraju nie jest znana, więc energia elektryczna nowej usługi jest liczona według wartości z biblioteki, {value} kg CO2e na kWh.",
+  "apr.bd.userPrev":
+    "Korzyść użytkowników: czas od drzwi do drzwi zaoszczędzony względem poprzednich środków transportu pasażerów",
+  "apr.item.shadow": "Import po kursie cienia",
+  "apr.note.noRegion":
+    "Kraj projektu nie ma regionu Banku Światowego, więc nie wiadomo, czym pasażerowie podróżowali wcześniej: ocena liczy zaoszczędzone samochodokilometry z przebiegu modelu popytu.",
+  "apr.note.oldRun":
+    "Ten przebieg modelu popytu powstał, zanim ocena podzieliła pasażerów według poprzedniego środka transportu, więc liczy zaoszczędzone samochodokilometry przebiegu. Uruchom model popytu ponownie, aby policzyć minibusy, motocykle i inne poprzednie środki transportu.",
+  "apr.group.previous": "Czym pasażerowie podróżowali wcześniej: udziały, pojazdy i czas",
+  "apr.timeMethod.1": "Z przebiegu modelu popytu",
+  "apr.timeMethod.2": "Z poprzednich środków transportu",
+  "apr.source.planner": "wpisane przez Ciebie",
+  "apr.source.country": "otwarte dane kraju",
+  "apr.source.scaled": "wartość domyślna dostosowana do kraju",
+  "apr.source.default": "wartość domyślna biblioteki",
+  "apr.perTripUnit": "{currency} za przejazd",
+  "apr.vot":
+    "Przebieg modelu popytu wycenia czas wszystkich jedną krajową wartością, {value} za godzinę, z PKB na mieszkańca, więc czas zaoszczędzony przez zamożniejszych pasażerów nie liczy się bardziej.",
+  "apr.roadDeaths":
+    "Na drogach ginie {country} osób na 100 000 mieszkańców wobec {eu} w UE (WHO, za Bankiem Światowym); koszty wypadków × {factor}.",
+  "apr.roadDeathsNone":
+    "Liczba ofiar śmiertelnych na drogach kraju nie jest znana, więc koszty wypadków zachowują stawkę europejską.",
+  "apr.roadDeathsFactor": "wypadki × {factor} dla ofiar śmiertelnych na drogach kraju",
+  "apr.regionNote": "Poprzednie środki transportu wychodzą od wartości domyślnej dla regionu {region}.",
+  "apr.noRegionNote":
+    "Region Banku Światowego kraju nie jest znany, więc zamiast poprzednich środków transportu liczą się zaoszczędzone samochodokilometry z przebiegu modelu popytu.",
+  "apr.afford.title": "Przystępność cenowa",
+  "apr.afford.note":
+    "codzienny dojazd do pracy z {trips} biletami jednorazowymi miesięcznie po {fare} kosztuje {monthly}, jako udział w konsumpcji na osobę miesięcznie (Bank Światowy):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "najuboższa piąta część",
+  "apr.afford.q2": "druga piąta część",
+  "apr.afford.q3": "środkowa piąta część",
+  "apr.afford.q4": "czwarta piąta część",
+  "apr.afford.q5": "najbogatsza piąta część",
+  "apr.prev.title": "Czym pasażerowie podróżowali wcześniej",
+  "apr.prev.note":
+    "Przypadek średni, dzień roboczy, wszystkie linie, według wartości domyślnej dla regionu {region}, chyba że ustawisz własne udziały w ustawieniach. Istniejące autobusy i pociągi nadal kursują, więc ich pasażerowie nie oszczędzają pojazdokilometrów. Zaoszczędzone opłaty przesuwają pieniądze od przewoźników do pasażerów i nie są dodawane do korzyści.",
+  "apr.prev.col.mode": "Poprzedni środek transportu",
+  "apr.prev.col.share": "Udział",
+  "apr.prev.col.trips": "Podróże",
+  "apr.prev.col.vkm": "Zaoszczędzone pojazdokilometry",
+  "apr.prev.col.co2e": "Zaoszczędzone kg CO2e",
+  "apr.prev.col.fares": "Zaoszczędzone opłaty",
+  "apr.region.EAS": "Azja Wschodnia i Pacyfik",
+  "apr.region.ECS": "Europa i Azja Środkowa",
+  "apr.region.LCN": "Ameryka Łacińska i Karaiby",
+  "apr.region.MEA": "Bliski Wschód i Afryka Północna",
+  "apr.region.NAC": "Ameryka Północna",
+  "apr.region.SAS": "Azja Południowa",
+  "apr.region.SSF": "Afryka Subsaharyjska",
+  "apr.prev.mode.car": "Samochód prywatny",
+  "apr.prev.mode.minibus": "Minibus lub taksówka zbiorowa",
+  "apr.prev.mode.motorcycle": "Motocykl lub skuter",
+  "apr.prev.mode.three_wheeler": "Trójkołowiec (autoriksza, tuk-tuk)",
+  "apr.prev.mode.bus": "Istniejący autobus lub pociąg",
+  "apr.prev.mode.walk": "Pieszo lub rowerem",
+  "apr.prev.mode.new": "Nowe podróże",
 } satisfies EconomicsMessages;

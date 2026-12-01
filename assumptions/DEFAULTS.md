@@ -4105,6 +4105,654 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0 | 1 | 3 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Equal weights to start; weights are the planner's or the decision makers' choice and are normalised to add up to 1. |
 
+### Riders' previous mode, East Asia and Pacific: private car
+
+`appraisal.prev.share.eas.car` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.1 | 0.2 | 0.32 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, East Asia and Pacific: minibus or shared taxi
+
+`appraisal.prev.share.eas.minibus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.025 | 0.05 | 0.095 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, East Asia and Pacific: motorcycle or scooter
+
+`appraisal.prev.share.eas.motorcycle` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.1 | 0.2 | 0.32 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, East Asia and Pacific: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.share.eas.three_wheeler` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.01 | 0.02 | 0.05 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, East Asia and Pacific: existing bus or train
+
+`appraisal.prev.share.eas.bus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.175 | 0.35 | 0.545 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, East Asia and Pacific: walking or cycling
+
+`appraisal.prev.share.eas.walk` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.04 | 0.08 | 0.14 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, East Asia and Pacific: new trips
+
+`appraisal.prev.share.eas.new` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in East Asia mix cars, scooters and large bus systems; scooters dominate in Viet Nam, Indonesia and Thailand, buses and metros in China. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Europe and Central Asia: private car
+
+`appraisal.prev.share.ecs.car` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.3 | 0.47 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Europe and Central Asia: minibus or shared taxi
+
+`appraisal.prev.share.ecs.minibus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.025 | 0.05 | 0.095 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Europe and Central Asia: motorcycle or scooter
+
+`appraisal.prev.share.ecs.motorcycle` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.005 | 0.01 | 0.035 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Europe and Central Asia: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.share.ecs.three_wheeler` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0.02 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Europe and Central Asia: existing bus or train
+
+`appraisal.prev.share.ecs.bus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.2 | 0.4 | 0.62 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Europe and Central Asia: walking or cycling
+
+`appraisal.prev.share.ecs.walk` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.07 | 0.14 | 0.23 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Europe and Central Asia: new trips
+
+`appraisal.prev.share.ecs.new` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Europe and Central Asia most riders of a new line come from buses, trams and trains already running, then from cars; marshrutka minibuses matter east of the EU. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Latin America and the Caribbean: private car
+
+`appraisal.prev.share.lcn.car` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.1 | 0.2 | 0.32 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Latin America and the Caribbean: minibus or shared taxi
+
+`appraisal.prev.share.lcn.minibus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.1 | 0.2 | 0.32 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Latin America and the Caribbean: motorcycle or scooter
+
+`appraisal.prev.share.lcn.motorcycle` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.035 | 0.07 | 0.125 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Latin America and the Caribbean: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.share.lcn.three_wheeler` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.005 | 0.01 | 0.035 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Latin America and the Caribbean: existing bus or train
+
+`appraisal.prev.share.lcn.bus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.175 | 0.35 | 0.545 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Latin America and the Caribbean: walking or cycling
+
+`appraisal.prev.share.lcn.walk` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.035 | 0.07 | 0.125 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Latin America and the Caribbean: new trips
+
+`appraisal.prev.share.lcn.new` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Latin American cities have large bus systems and informal minibuses (colectivos, combis), with motorcycles growing. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Middle East and North Africa: private car
+
+`appraisal.prev.share.mea.car` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.3 | 0.47 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Middle East and North Africa: minibus or shared taxi
+
+`appraisal.prev.share.mea.minibus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.3 | 0.47 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Middle East and North Africa: motorcycle or scooter
+
+`appraisal.prev.share.mea.motorcycle` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.01 | 0.02 | 0.05 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Middle East and North Africa: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.share.mea.three_wheeler` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.005 | 0.01 | 0.035 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Middle East and North Africa: existing bus or train
+
+`appraisal.prev.share.mea.bus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.075 | 0.15 | 0.245 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Middle East and North Africa: walking or cycling
+
+`appraisal.prev.share.mea.walk` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.06 | 0.12 | 0.2 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Middle East and North Africa: new trips
+
+`appraisal.prev.share.mea.new` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Cities in the Middle East and North Africa rely on minibuses and shared taxis (servees, louages) next to private cars; scheduled buses carry fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, North America: private car
+
+`appraisal.prev.share.nac.car` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.25 | 0.5 | 0.77 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, North America: minibus or shared taxi
+
+`appraisal.prev.share.nac.minibus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0.02 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, North America: motorcycle or scooter
+
+`appraisal.prev.share.nac.motorcycle` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0.02 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, North America: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.share.nac.three_wheeler` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0.02 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, North America: existing bus or train
+
+`appraisal.prev.share.nac.bus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.3 | 0.47 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, North America: walking or cycling
+
+`appraisal.prev.share.nac.walk` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, North America: new trips
+
+`appraisal.prev.share.nac.new` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In North America most riders of a new line come from cars or from existing buses and trains; minibuses, motorcycles and three-wheelers are rare. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, South Asia: private car
+
+`appraisal.prev.share.sas.car` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.075 | 0.15 | 0.245 | educated-guess | unverified | [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune), [mobsimlab-derivation](#src-mobsimlab-derivation) | Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, South Asia: minibus or shared taxi
+
+`appraisal.prev.share.sas.minibus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.025 | 0.05 | 0.095 | educated-guess | unverified | [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune), [mobsimlab-derivation](#src-mobsimlab-derivation) | Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, South Asia: motorcycle or scooter
+
+`appraisal.prev.share.sas.motorcycle` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.3 | 0.47 | educated-guess | unverified | [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune), [mobsimlab-derivation](#src-mobsimlab-derivation) | Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, South Asia: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.share.sas.three_wheeler` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune), [mobsimlab-derivation](#src-mobsimlab-derivation) | Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, South Asia: existing bus or train
+
+`appraisal.prev.share.sas.bus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.125 | 0.25 | 0.395 | educated-guess | unverified | [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune), [mobsimlab-derivation](#src-mobsimlab-derivation) | Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, South Asia: walking or cycling
+
+`appraisal.prev.share.sas.walk` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.025 | 0.05 | 0.095 | educated-guess | unverified | [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune), [mobsimlab-derivation](#src-mobsimlab-derivation) | Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, South Asia: new trips
+
+`appraisal.prev.share.sas.new` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune), [mobsimlab-derivation](#src-mobsimlab-derivation) | Shaikh and Deulkar (2015) found a reasonable split for the Pune metro of 35 % bus, 40 % two-wheeler and 25 % car; the default adds three-wheelers (auto-rickshaws), walking and new trips and takes some from each. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Sub-Saharan Africa: private car
+
+`appraisal.prev.share.ssf.car` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Sub-Saharan Africa: minibus or shared taxi
+
+`appraisal.prev.share.ssf.minibus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.2 | 0.4 | 0.62 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Sub-Saharan Africa: motorcycle or scooter
+
+`appraisal.prev.share.ssf.motorcycle` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Sub-Saharan Africa: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.share.ssf.three_wheeler` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.015 | 0.03 | 0.065 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Sub-Saharan Africa: existing bus or train
+
+`appraisal.prev.share.ssf.bus` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Sub-Saharan Africa: walking or cycling
+
+`appraisal.prev.share.ssf.walk` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.085 | 0.17 | 0.275 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### Riders' previous mode, Sub-Saharan Africa: new trips
+
+`appraisal.prev.share.ssf.new` · unit: share · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.17 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | In Sub-Saharan Africa minibus taxis (matatus, danfos, trotros) carry most public transport trips; motorcycle taxis are common, private cars fewer. A wide range for every share: few studies report what riders of a new line used before. The shares of a region are scaled to sum to 1. Replace them with a survey of the corridor. |
+
+### People per vehicle: private car
+
+`appraisal.prev.occupancy.car` · unit: persons · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.1 | 1.3 | 1.6 | documented | unverified | [nhts-2017](#src-nhts-2017), [mid-2017](#src-mid-2017) | Average car occupancy in national travel surveys is about 1.3 to 1.5, lower on commuting trips; the same value as the demand model's people per car. |
+
+### People per vehicle: minibus or shared taxi
+
+`appraisal.prev.occupancy.minibus` · unit: persons · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 6 | 10 | 14 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Passengers on board over a minibus's or shared taxi's km: 12 to 25 seats, full near the centre, part empty at the ends of the route and between trips. |
+
+### People per vehicle: motorcycle or scooter
+
+`appraisal.prev.occupancy.motorcycle` · unit: persons · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1.2 | 1.5 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Most motorcycles and scooters carry the rider alone; a passenger on some trips, more often on motorcycle taxis. |
+
+### People per vehicle: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.occupancy.three_wheeler` · unit: persons · used by: appraisal: vehicle-km saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.2 | 1.8 | 2.5 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Passengers in an auto-rickshaw or tuk-tuk over its km, counting the empty km between fares; shared three-wheelers carry more. |
+
+### Greenhouse gas emissions of a minibus-km or shared-taxi-km, well to wheel
+
+`appraisal.prev.co2e.minibus` · unit: kg CO2e per vehicle-km · used by: appraisal: carbon value
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.25 | 0.31 | 0.45 | documented | read | [desnz-ghg-conversion-factors-2024-vehicles](#src-desnz-ghg-conversion-factors-2024-vehicles) | An average diesel van up to 3.5 tonnes emits 0.250 kg CO2e per km at the exhaust and 0.061 upstream (DESNZ conversion factors 2024), 0.31 together; that is about 9 litres per 100 km. Larger and older minibuses use more. |
+
+### Greenhouse gas emissions of a motorcycle-km, well to wheel
+
+`appraisal.prev.co2e.motorcycle` · unit: kg CO2e per vehicle-km · used by: appraisal: carbon value
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.066 | 0.1 | 0.143 | documented | read | [desnz-ghg-conversion-factors-2024-vehicles](#src-desnz-ghg-conversion-factors-2024-vehicles), [shaikh-deulkar-2015-pune](#src-shaikh-deulkar-2015-pune) | The average British motorbike emits 0.114 kg CO2e per km at the exhaust and 0.030 upstream (DESNZ 2024), 0.143, the high value. Small scooters run about 45 km on a litre of petrol (Shaikh and Deulkar 2015, against 10 for cars); at 2.96 kg CO2e per litre of petrol well to wheel (DESNZ 2024) that is 0.066, the low value. |
+
+### Greenhouse gas emissions of a three-wheeler-km, well to wheel
+
+`appraisal.prev.co2e.three_wheeler` · unit: kg CO2e per vehicle-km · used by: appraisal: carbon value
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.07 | 0.1 | 0.15 | educated-guess | unverified | [desnz-ghg-conversion-factors-2024-vehicles](#src-desnz-ghg-conversion-factors-2024-vehicles), [mobsimlab-derivation](#src-mobsimlab-derivation) | Petrol, LPG and CNG auto-rickshaws run about 20 to 40 km on a litre or its equivalent; at 2.96 kg CO2e per litre of petrol well to wheel (DESNZ 2024) that is about 0.07 to 0.15. Electric three-wheelers emit less. |
+
+### External costs of a vehicle-km relative to a car-km: minibus or shared taxi, air pollution
+
+`appraisal.prev.external.minibus.air_pollution` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 2.5 | 5 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | A diesel minibus emits several times the particles and nitrogen oxides of a petrol car per km, more when old. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: minibus or shared taxi, noise
+
+`appraisal.prev.external.minibus.noise` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 2 | 3 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | A minibus is a light goods vehicle in the noise tables: louder than a car, quieter than a bus. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: minibus or shared taxi, accidents
+
+`appraisal.prev.external.minibus.accidents` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.5 | 1.5 | 3 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | Minibuses drive many km in dense traffic and stop anywhere for passengers; their crash rates per km are often higher than cars'. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: minibus or shared taxi, congestion
+
+`appraisal.prev.external.minibus.congestion` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1.5 | 2.5 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | A minibus takes the road space of 1.5 to 2.5 cars (passenger car units) and stops in the lane. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: motorcycle or scooter, air pollution
+
+`appraisal.prev.external.motorcycle.air_pollution` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.5 | 1 | 2 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | Small four-stroke motorcycles emit less than a car per km, two-strokes and old ones far more particles and hydrocarbons. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: motorcycle or scooter, noise
+
+`appraisal.prev.external.motorcycle.noise` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 2 | 4 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | Motorcycles are several times as loud as a car at the same speed, more with modified exhausts. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: motorcycle or scooter, accidents
+
+`appraisal.prev.external.motorcycle.accidents` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 2.5 | 5 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | Motorcyclists die far more often per km than car occupants; the cost to others is lower than their own but still above a car's. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: motorcycle or scooter, congestion
+
+`appraisal.prev.external.motorcycle.congestion` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.2 | 0.5 | 0.75 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | A motorcycle takes the road space of a quarter to three quarters of a car (passenger car units). Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), air pollution
+
+`appraisal.prev.external.three_wheeler.air_pollution` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.5 | 1.5 | 3 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | Old two-stroke three-wheelers emit many times a car's particles per km; CNG and electric ones much less. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), noise
+
+`appraisal.prev.external.three_wheeler.noise` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.5 | 1 | 2 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | About as loud as a car, louder with a two-stroke engine. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), accidents
+
+`appraisal.prev.external.three_wheeler.accidents` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.5 | 1.5 | 3 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | Three-wheelers are slow but unprotected and mix with fast traffic. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### External costs of a vehicle-km relative to a car-km: three-wheeler (auto-rickshaw, tuk-tuk), congestion
+
+`appraisal.prev.external.three_wheeler.congestion` · unit: ratio · used by: appraisal: external costs by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.5 | 0.8 | 1 | educated-guess | unverified | [eu-external-costs-2019](#src-eu-external-costs-2019), [mobsimlab-derivation](#src-mobsimlab-derivation) | A three-wheeler takes the road space of half to one car (passenger car units) and stops for fares. Multiplies the car's value of the same cost, which is already fitted to the country. |
+
+### Door-to-door speed: private car
+
+`appraisal.prev.speed.car` · unit: km/h · used by: appraisal: time saving by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 15 | 22 | 30 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door in town, with parking and the walk at each end; less in congested cities. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run. |
+
+### Door-to-door speed: minibus or shared taxi
+
+`appraisal.prev.speed.minibus` · unit: km/h · used by: appraisal: time saving by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 8 | 12 | 18 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door with the walk to the route, the wait and the stops along it. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run. |
+
+### Door-to-door speed: motorcycle or scooter
+
+`appraisal.prev.speed.motorcycle` · unit: km/h · used by: appraisal: time saving by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 15 | 20 | 28 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door; motorcycles filter through slow traffic and park at the door. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run. |
+
+### Door-to-door speed: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.speed.three_wheeler` · unit: km/h · used by: appraisal: time saving by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 10 | 15 | 20 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door, with the wait for a free vehicle. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run. |
+
+### Door-to-door speed: existing bus or train
+
+`appraisal.prev.speed.bus` · unit: km/h · used by: appraisal: time saving by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 7 | 11 | 15 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door with the walk to the stop, the wait and transfers, on existing buses and trains. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run. |
+
+### Door-to-door speed: walking or cycling
+
+`appraisal.prev.speed.walk` · unit: km/h · used by: appraisal: time saving by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3.5 | 5 | 8 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Walking at about 4.5 km/h and cycling at about 12; most of these trips are walked. Only used when the time saving is counted from the previous modes: the trip's road distance at this speed, against the new line's door-to-door time from the demand run. |
+
+### Fare of a ride riders no longer take: minibus or shared taxi
+
+`appraisal.prev.fare.minibus` · unit: US$ per trip (2023, PPP) · used by: appraisal: fares saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.3 | 0.8 | 1.5 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A minibus or shared-taxi ride costs about the same as a bus fare or somewhat more. Shown as what riders save; a fare moves money between riders and operators, so it is not added to the economic benefit. |
+
+### Fare of a ride riders no longer take: three-wheeler (auto-rickshaw, tuk-tuk)
+
+`appraisal.prev.fare.three_wheeler` · unit: US$ per trip (2023, PPP) · used by: appraisal: fares saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 2.5 | 5 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | An auto-rickshaw or tuk-tuk ride costs several bus fares; shared ones less. Shown as what riders save; a fare moves money between riders and operators, so it is not added to the economic benefit. |
+
+### Fare of a ride riders no longer take: existing bus or train
+
+`appraisal.prev.fare.bus` · unit: US$ per trip (2023, PPP) · used by: appraisal: fares saved by previous mode
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.3 | 0.7 | 1.5 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A ride on an existing bus or train, at purchasing power parity. Shown as what riders save; a fare moves money between riders and operators, so it is not added to the economic benefit. |
+
+### Users' time benefit: 1 from the demand run, 2 from the previous modes
+
+`appraisal.time_benefit.method` · unit: category · used by: appraisal: users' benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1 | 1 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | The demand run's benefit (the change in the logsum) counts time, comfort and fares against the model's own modes. Counting it from the previous modes instead takes each rider's previous door-to-door time less the new line's at the value of time, and so falls when many come from fast modes such as motorcycles; new trips then count no time saving. Your choice — the Monte Carlo run keeps it fixed. |
+
+### Road deaths: how far the country's death rate raises the cost of accidents
+
+`appraisal.road_deaths.elasticity` · unit: elasticity · used by: appraisal: external costs
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0.5 | 1 | educated-guess | unverified | [worldbank-road-deaths](#src-worldbank-road-deaths), [mobsimlab-derivation](#src-mobsimlab-derivation) | The accident costs of every vehicle-km are multiplied by (the country's road deaths per 100,000 people ÷ the EU's) to this power, on top of the income transfer: a lower money value of a life but more deaths per km. At 1 the whole difference in deaths per person counts as risk per km; part of it is more walking and motorcycling rather than riskier km, hence 0.5. Set 0 to leave the accident rate at the European one. |
+
+### Shadow exchange rate factor on imported costs
+
+`appraisal.shadow_exchange_rate_factor` · unit: factor · used by: appraisal: economic costs
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1 | 1.2 | cited | read | [adb-economic-analysis-2017](#src-adb-economic-analysis-2017) | The ADB guidelines (2017, paragraphs 102 to 105) multiply costs at world prices by the ratio of the shadow to the official exchange rate, usually above 1 where trade is protected or foreign currency scarce (1.1 in their worked example), and set it to 1 where protection is low and the rate is not misaligned. Applied to the imported share of construction and operation (1 less the stimulated economy's share spent in the country). Where several exchange rates exist, use the rate the imports are paid at. |
+
+### Affordability: trips a month of a daily commute
+
+`appraisal.affordability.trips_month` · unit: trips / month · used by: appraisal: affordability
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 40 | 44 | 52 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Two trips a working day for 20 to 26 days a month; 22 days is a five-day week. |
+
 ## Energy supply systems
 
 Vehicles list the supply systems they support (`supplySystems`); a section can only be run by a vehicle
@@ -4326,3 +4974,6 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-worldbank-gdp-ppp"></a>`worldbank-gdp-ppp` | [World Bank World Development Indicators API: NY.GDP.PCAP.PP.KD (GDP per capita, PPP, constant 2021 international $) for the country and the European Union (EUU)](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD) | free | CC BY 4.0 | 2026-12-01 | direct |
 | <a id="src-oecd-vsl-2012"></a>`oecd-vsl-2012` | [Mortality Risk Valuation in Environment, Health and Transport Policies (OECD, 2012), and Mortality Risk Valuation in Policy Assessment (OECD, 2025): income elasticity of the value of a statistical life for transfers between countries](https://www.oecd.org/en/publications/mortality-risk-valuation-in-policy-assessment_76ca89a2-en.html) | free | © OECD; free to read | 2026-12-01 | none |
 | <a id="src-jones-2016-lca-cba"></a>`jones-2016-lca-cba` | [Jones, H. (2016): Transportation infrastructure project evaluation: transforming CBA to include a life cycle perspective (PhD thesis, KTH), table 15 p. 104: about 3,300 (US, construction only) to 7,300 (Norway, infrastructure life cycle) t CO2e per km of rail line](https://kth.diva-portal.org/) | free | © the author; free to read | 2026-12-01 | none |
+| <a id="src-desnz-ghg-conversion-factors-2024-vehicles"></a>`desnz-ghg-conversion-factors-2024-vehicles` | [Greenhouse gas reporting: conversion factors 2024 (flat file v1.1): average diesel van up to 3.5 t 0.25023 kg CO2e per km and 0.06128 well-to-tank; average motorbike 0.11367 and 0.02956; petrol (100 % mineral) 2.35372 kg CO2e per litre and 0.60664 well-to-tank](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024) | free | Open Government Licence v3.0 | 2026-12-01 | direct |
+| <a id="src-shaikh-deulkar-2015-pune"></a>`shaikh-deulkar-2015-pune` | [Shaikh, A. and Deulkar, V. (2015): Pune metro rail project: a review, pp. 5-7: a reasonable previous-mode split of 35 % bus, 40 % two-wheeler, 25 % car; two-wheelers 45 km per litre against 10 for cars](https://github.com/homlo-bike/MobSimLab/issues/335) | free | © the authors; free to read | 2026-12-01 | none |
+| <a id="src-worldbank-road-deaths"></a>`worldbank-road-deaths` | [World Bank World Development Indicators API: SH.STA.TRAF.P5 (mortality caused by road traffic injury per 100,000 population, WHO estimates) for the country and the European Union (EUU)](https://data.worldbank.org/indicator/SH.STA.TRAF.P5) | free | CC BY 4.0 | 2026-12-01 | direct |

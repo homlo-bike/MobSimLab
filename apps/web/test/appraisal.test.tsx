@@ -29,6 +29,12 @@ import {
   tonnesOf,
   transferFactor,
   vfmCategory,
+  affordability,
+  appraisalSettingGroups,
+  deathsFactor,
+  previousModes,
+  prevShares,
+  valueSource,
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
 
@@ -566,6 +572,225 @@ describe("worked example: the project's country and greenhouse gases", () => {
   });
 });
 
+describe("worked example: what riders used before (#313, #335)", () => {
+  // A Middle Eastern country with four times the EU's road deaths per person.
+  const country = {
+    gdpPpp: 10_000,
+    gdpPppEu: 40_000,
+    grid: 0,
+    gridFrom: "country" as const,
+    region: "MEA",
+    roadDeaths: 20,
+    roadDeathsEu: 5,
+  };
+  // 1,000 trips a weekday of 6 km by road, 300 hours door to door, time at 2 an hour.
+  const riders = { trips: 1000, personKm: 6000, hours: 300, votHour: 2 };
+  const tram = line({
+    spending: { civil: flat(1000), systems: Z, vehicles: Z, operating: flat(10) },
+    userDay: 0.2,
+    carKmDay: 999,
+    riders,
+  });
+  // Half came by car, a quarter by minibus, a quarter on existing buses; only air pollution is priced.
+  const prefs: Record<string, number> = {
+    "appraisal.build_years": 1,
+    "appraisal.period_years": 40,
+    "appraisal.life.civil": 40,
+    "appraisal.conversion_factor": 1,
+    "appraisal.vot_growth": 0,
+    "appraisal.design_stage": 3,
+    "appraisal.start_year": 2029,
+    "appraisal.carbon.set": 4,
+    "appraisal.external.air_pollution": 0.01,
+    "appraisal.external.noise": 0,
+    "appraisal.external.accidents": 0,
+    "appraisal.external.congestion": 0,
+    "appraisal.prev.share.mea.car": 0.5,
+    "appraisal.prev.share.mea.minibus": 0.25,
+    "appraisal.prev.share.mea.motorcycle": 0,
+    "appraisal.prev.share.mea.three_wheeler": 0,
+    "appraisal.prev.share.mea.bus": 0.25,
+    "appraisal.prev.share.mea.walk": 0,
+    "appraisal.prev.share.mea.new": 0,
+    "appraisal.prev.occupancy.car": 1.5,
+    "appraisal.prev.occupancy.minibus": 10,
+    "appraisal.prev.external.minibus.air_pollution": 2,
+    "appraisal.prev.speed.car": 20,
+    "appraisal.prev.speed.minibus": 10,
+    "appraisal.prev.speed.bus": 10,
+  };
+  const inp = (lines: AppraisalLine[], own: Record<string, number> = {}): AppraisalInput => ({
+    ...input(lines, { ...prefs, ...own }),
+    perUsd: 1,
+    country,
+  });
+  const tl = { build: 1, period: 40 };
+
+  it("takes the shares of the country's region, scaled to add up to 1", () => {
+    expect(prevShares(central, inp([tram]))).toEqual({
+      car: 0.5,
+      minibus: 0.25,
+      motorcycle: 0,
+      three_wheeler: 0,
+      bus: 0.25,
+      walk: 0,
+      new: 0,
+    });
+    // The library's shares of every region add up to 1.
+    for (const r of ["eas", "ecs", "lcn", "mea", "nac", "sas", "ssf"]) {
+      const sum = ["car", "minibus", "motorcycle", "three_wheeler", "bus", "walk", "new"].reduce(
+        (a, m) => a + libraryValue(`appraisal.prev.share.${r}.${m}`)[1],
+        0,
+      );
+      expect(sum).toBeCloseTo(1, 9);
+    }
+    // Without a region there are none, and the demand run's car-km count as before.
+    expect(prevShares(central, { ...inp([tram]), country: { ...country, region: null } })).toBeNull();
+  });
+
+  it("saves the vehicle-km of each previous mode, and their emissions and external costs", () => {
+    const ys = cashFlow(inp([tram]), [tram], central, null, tl);
+    // A day: 6,000 × 0.5 ÷ 1.5 = 2,000 car-km and 6,000 × 0.25 ÷ 10 = 150 minibus-km; buses keep running.
+    // A year of 300 days: 600,000 car-km and 45,000 minibus-km; the run's 999 car-km are not used.
+    const kg = paramValue("appraisal.car_co2e_kg_per_km", "*", undefined)[1];
+    const minibusKg = paramValue("appraisal.prev.co2e.minibus", "*", undefined)[1];
+    expect(ys[1]!.tCar).toBeCloseTo((600_000 * kg + 45_000 * minibusKg) / 1000, 9);
+    // Air pollution at 0.01 a car-km, twice that for a minibus-km (own values: not scaled).
+    expect(ys[1]!.external).toBeCloseTo(0.01 * (600_000 + 45_000 * 2), 6);
+    const rows = previousModes(inp([tram]), [tram])!;
+    const car = rows.find((r) => r.mode === "car")!;
+    expect(car).toMatchObject({ trips: 500, vehicleKm: 2000, fares: null });
+    expect(rows.find((r) => r.mode === "bus")).toMatchObject({ trips: 250, vehicleKm: null, co2eKg: null });
+    expect(rows.find((r) => r.mode === "bus")!.fares).toBeCloseTo(
+      250 * paramValue("appraisal.prev.fare.bus", "*", undefined)[1],
+      9,
+    );
+    // A run from before #313 has no riders: its car-km saved count.
+    const old = { ...tram, riders: null };
+    expect(cashFlow(inp([old]), [old], central, null, tl)[1]!.external).toBeCloseTo(0.01 * 999 * 300, 6);
+  });
+
+  it("counts the time saved against the previous modes when the setting asks for it", () => {
+    const run = cashFlow(inp([tram]), [tram], central, null, tl);
+    expect(run[1]!.user).toBeCloseTo(0.2 * 300, 9);
+    const own = inp([tram], { "appraisal.time_benefit.method": 2 });
+    const ys = cashFlow(own, [tram], central, null, tl);
+    // Before: 3,000 km by car at 20 km/h, 1,500 by minibus and 1,500 by bus at 10: 450 hours; now 300.
+    // 150 hours × 2 an hour × 300 days.
+    expect(ys[1]!.user).toBeCloseTo(150 * 2 * 300, 6);
+    // Riders from fast motorcycles save less: half of them instead of the car.
+    const moto = inp([tram], {
+      "appraisal.time_benefit.method": 2,
+      "appraisal.prev.share.mea.car": 0,
+      "appraisal.prev.share.mea.motorcycle": 0.5,
+      "appraisal.prev.speed.motorcycle": 30,
+    });
+    expect(cashFlow(moto, [tram], central, null, tl)[1]!.user).toBeCloseTo((400 - 300) * 2 * 300, 6);
+    // New trips save no time: 3,000 km by car and 1,500 by minibus take 300 hours, against the new line's
+    // 300 hours for the three quarters who travelled before.
+    const fresh = inp([tram], {
+      "appraisal.time_benefit.method": 2,
+      "appraisal.prev.share.mea.bus": 0,
+      "appraisal.prev.share.mea.new": 0.25,
+    });
+    expect(cashFlow(fresh, [tram], central, null, tl)[1]!.user).toBeCloseTo((300 - 225) * 2 * 300, 6);
+  });
+
+  it("raises the cost of accidents by the country's road deaths", () => {
+    const own = { ...prefs };
+    delete own["appraisal.external.accidents"];
+    const i = { ...inp([tram]), prefs: own };
+    // (20 ÷ 5) ^ 0.5 = 2.
+    expect(deathsFactor(central, i)).toBeCloseTo(2, 12);
+    expect(deathsFactor(central, { ...i, prefs: { ...own, "appraisal.road_deaths.elasticity": 0 } })).toBe(1);
+    expect(deathsFactor(central, inp([tram]))).toBe(1);
+    expect(deathsFactor(central, { ...i, country: { ...country, roadDeaths: null } })).toBe(1);
+    const with2 = cashFlow(i, [tram], central, null, tl)[1]!.external;
+    const with1 = cashFlow(
+      { ...i, prefs: { ...own, "appraisal.road_deaths.elasticity": 0 } },
+      [tram],
+      central,
+      null,
+      tl,
+    )[1]!.external;
+    // The accident part doubles; the car's and the minibus's accidents add up per person-km.
+    const acc =
+      paramValue("appraisal.external.accidents", "*", undefined)[1] *
+      transferFactor("accidents", central, i) *
+      (2000 / 6000 + (150 / 6000) * paramValue("appraisal.prev.external.minibus.accidents", "*", undefined)[1]);
+    expect(with2 - with1).toBeCloseTo(acc * 6000 * 300, 4);
+  });
+
+  it("charges the imported share of costs at the shadow exchange rate, in the economic case only", () => {
+    const own = inp([tram], {
+      "appraisal.shadow_exchange_rate_factor": 1.2,
+      "benefit.domestic_share.civil": 0.5,
+      "benefit.domestic_share.operating": 0.9,
+    });
+    const ys = cashFlow(own, [tram], central, null, tl);
+    // 1,000 of works, half imported, 20 % more: 100; 10 a year of operation, 10 % imported: 0.2.
+    expect(ys[0]!.shadow).toBeCloseTo(100, 9);
+    expect(ys[1]!.shadow).toBeCloseTo(0.2, 9);
+    const p = present(ys, central, own, [tram]);
+    const base = present(cashFlow(inp([tram]), [tram], central, null, tl), central, inp([tram]), [tram]);
+    expect(p.costs - base.costs).toBeCloseTo(p.shadow, 6);
+    expect(p.fnpv).toBeCloseTo(base.fnpv, 9);
+    expect(cashFlow(inp([tram]), [tram], central, null, tl).every((y) => y.shadow === 0)).toBe(true);
+  });
+
+  it("shows the commute's cost against each fifth's consumption", () => {
+    const fares = {
+      structure: "flat" as const,
+      own: { "fare.flat": 1 },
+      perIntl: 1,
+      lines: [{ id: tram.id, name: "A", mode: "tram", color: "#c00", annual: flat(1000) }],
+      trips: new Map(),
+    };
+    const a = affordability({
+      ...inp([tram]),
+      fares,
+      country: { ...country, consumptionPpp: 12_000, quintiles: [8, 12, 16, 22, 42] },
+    })!;
+    // 44 single fares of 1; the poorest fifth consumes 12,000 × 1.111 × 0.08 × 5 ÷ 12 a month.
+    expect(a.monthly).toBeCloseTo(44, 9);
+    expect(a.income[0]).toBeCloseTo((12_000 * 1.111 * 0.4) / 12, 6);
+    expect(a.share[0]).toBeCloseTo(44 / ((12_000 * 1.111 * 0.4) / 12), 9);
+    expect(a.share[4]).toBeLessThan(a.share[0]!);
+    expect(affordability({ ...inp([tram]), fares })).toBeNull();
+  });
+
+  it("says where each country value comes from", () => {
+    const i = inp([tram]);
+    expect(valueSource("appraisal.external.air_pollution", i.prefs, country)).toBe("planner");
+    expect(valueSource("appraisal.external.noise", undefined, country)).toBe("scaled");
+    expect(valueSource("appraisal.external.noise", undefined, null)).toBe("default");
+    expect(valueSource("appraisal.road_deaths.elasticity", undefined, country)).toBe("country");
+    expect(valueSource("appraisal.prev.share.mea.car", undefined, country)).toBe("default");
+    expect(valueSource("appraisal.life.civil", undefined, country)).toBeNull();
+    // The settings show the shares of the country's region only.
+    const keys = appraisalSettingGroups("UMC", "MEA").flatMap((g) => g.keys);
+    expect(keys).toContain("appraisal.prev.share.mea.minibus");
+    expect(keys).not.toContain("appraisal.prev.share.sas.minibus");
+  });
+
+  it("varies the region's shares in the tornado chart, and the speeds only for the time from them", () => {
+    const names = appraise(inp([tram]), 20).tornado.map((b) => b.name);
+    expect(names.some((n) => n.startsWith("appraisal.prev.share.mea."))).toBe(true);
+    expect(names.some((n) => n.startsWith("appraisal.prev.share.sas."))).toBe(false);
+    expect(names.some((n) => n.startsWith("appraisal.prev.speed."))).toBe(false);
+    const timed = appraise(inp([tram], { "appraisal.time_benefit.method": 2 }), 20).tornado.map((b) => b.name);
+    expect(timed.some((n) => n.startsWith("appraisal.prev.speed."))).toBe(true);
+  });
+
+  it("says when the previous modes are not known", () => {
+    const noRegion = appraise({ ...inp([tram]), country: { ...country, region: null } }, 20).notes;
+    expect(inEnglish(noRegion).join(" ")).toMatch(/no World Bank region/);
+    const old = appraise(inp([{ ...tram, riders: null }]), 20).notes;
+    expect(inEnglish(old).join(" ")).toMatch(/Run the demand model again/);
+    expect(inEnglish(appraise(inp([tram]), 20).notes).join(" ")).not.toMatch(/region|again/);
+  });
+});
+
 describe("appraisal inputs for the country and greenhouse gases", () => {
   it("takes what each line builds from the cost tables, new works only, shared items by vehicle-km", () => {
     const est = {
@@ -693,13 +918,40 @@ describe("appraisal inputs for the country and greenhouse gases", () => {
       gdpPppEu: 50,
       grid: 0.1,
       gridFrom: "project",
+      region: null,
+      roadDeaths: null,
+      roadDeathsEu: null,
+      consumptionPpp: null,
+      quintiles: null,
+    });
+    // The region, road deaths, consumption and its fifths, for the previous modes and affordability.
+    expect(
+      countryFacts(
+        {
+          ...facts,
+          country: { region: "SAS" },
+          roadDeaths: { year: 2021, value: 15 },
+          roadDeathsEu: { year: 2021, value: 4.5 },
+          consumptionPpp: { year: 2024, value: 4000 },
+          quintiles: { year: 2022, shares: [8, 12, 16, 22, 42] },
+        },
+        undefined,
+        0.2,
+      ),
+    ).toMatchObject({
+      region: "SAS",
+      roadDeaths: 15,
+      roadDeathsEu: 4.5,
+      consumptionPpp: 4000,
+      quintiles: [8, 12, 16, 22, 42],
     });
     expect(countryFacts(facts, undefined, 0.2)).toMatchObject({ grid: 0.7, gridFrom: "country" });
-    expect(countryFacts(null, undefined, 0.2)).toEqual({
+    expect(countryFacts(null, undefined, 0.2)).toMatchObject({
       gdpPpp: null,
       gdpPppEu: null,
       grid: 0.2,
       gridFrom: "library",
+      region: null,
     });
   });
 });
@@ -973,9 +1225,28 @@ describe("appraisal inputs", () => {
     expect(l.userDay).toBe(120_000);
     expect(l.carKmDay).toBe(30_000);
     expect(l.days).toBeGreaterThan(250);
+    // A run from before #313 gives no riders by previous mode.
+    expect(l.riders).toBeNull();
     // Without a demand run there is nothing to share.
     const no = appraisalLines(COSTS, BENEFITS, null, undefined, undefined)[0]!;
     expect(no.userDay).toBeNull();
+    // A newer run gives the line its share of the riders, their km and time, and the value of time.
+    const newer = {
+      ...DEMAND,
+      appraisal: {
+        ...DEMAND.appraisal!,
+        transit_trips: 50_000,
+        transit_person_km: 300_000,
+        transit_hours: 20_000,
+        value_of_time_per_hour: 6,
+      },
+    };
+    expect(appraisalLines(COSTS, BENEFITS, newer, undefined, undefined)[0]!.riders).toEqual({
+      trips: 50_000,
+      personKm: 300_000,
+      hours: 20_000,
+      votHour: 6,
+    });
   });
 });
 
