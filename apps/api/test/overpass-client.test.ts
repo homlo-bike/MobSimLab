@@ -136,6 +136,38 @@ describe("Overpass client queue", () => {
     expect(calls).toBe(2);
   });
 
+  it("tries a slow server again with one request only, and waits longer each time (#383)", async () => {
+    let calls = 0;
+    let hang = true;
+    const fetchImpl = ((_u: string, init: { signal: AbortSignal }) => {
+      calls++;
+      if (!hang) return Promise.resolve(new Response("<osm/>", { status: 200 }));
+      return new Promise((_r, reject) =>
+        init.signal.addEventListener("abort", () => reject(new Error("aborted"))),
+      );
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, deadlineMs: 50, slowForMs: 100 });
+    await expect(c.run("A")).rejects.toMatchObject({ status: 503 });
+    await new Promise((r) => setTimeout(r, 120));
+    // The pause is over: a screen of tiles asks at once. One tries the server, the others are answered at once.
+    const t0 = Date.now();
+    const probe = c.run("B");
+    await expect(c.run("C")).rejects.toThrow(/is being tried again now/);
+    await expect(c.run("D")).rejects.toMatchObject({ status: 503 });
+    expect(Date.now() - t0).toBeLessThan(40);
+    await expect(probe).rejects.toMatchObject({ status: 503 });
+    expect(calls).toBe(2);
+    // Still slow: the next pause is twice as long.
+    await new Promise((r) => setTimeout(r, 120));
+    await expect(c.run("E")).rejects.toThrow(/not asked again/);
+    expect(calls).toBe(2);
+    // Back again: everything is asked as before.
+    hang = false;
+    await new Promise((r) => setTimeout(r, 100));
+    await expect(c.run("F")).resolves.toBe("<osm/>");
+    await expect(Promise.all([c.run("G"), c.run("H")])).resolves.toEqual(["<osm/>", "<osm/>"]);
+  });
+
   it("keeps asking a server that answers other requests while one is late for its turn", async () => {
     let n = 0;
     const fetchImpl = ((_u: string, init: { signal: AbortSignal }) => {
