@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "treni kutoka {from} hufika {at}, lakini kwenye reli za stesheni zisizoendelea hadi {next}. Kagua kwamba reli zinazoingia na kutoka {at} zinaungana na reli zilezile za stesheni pande zote mbili, au weka swichi huko",
   "rail.plan.gap_no_track": "hakuna reli kutoka {from} hadi {to}",
   "rail.plan.no_track_outbound_at": "Hakuna reli inayounganisha vituo katika mwelekeo wa njia: {gap}.",
-  "rail.plan.no_track_return_at": "Hakuna reli inayounganisha vituo katika mwelekeo wa kurudi: {gap}."
+  "rail.plan.no_track_return_at": "Hakuna reli inayounganisha vituo katika mwelekeo wa kurudi: {gap}.",
+  "rail.track.storage_unreached": "Hakuna treni inayoweza kufika njia hii ya kuegesha: inaungana {station} kwenye njia ya kituo {tracks}, ambayo hakuna njia kuu inayoelekea. Iunganishe na njia ya kituo inayotumiwa na laini, au na laini kwa swichi."
 }

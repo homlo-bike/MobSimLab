@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "treinen uit {from} bereiken {at}, maar op stationssporen die niet verder leiden naar {next}. Controleer of de sporen naar en uit {at} aan beide einden op dezelfde stationssporen aansluiten, of leg daar wissels",
   "rail.plan.gap_no_track": "geen spoor leidt van {from} naar {to}",
   "rail.plan.no_track_outbound_at": "Geen spoor verbindt de haltes in de richting van de lijn: {gap}.",
-  "rail.plan.no_track_return_at": "Geen spoor verbindt de haltes in de terugrichting: {gap}."
+  "rail.plan.no_track_return_at": "Geen spoor verbindt de haltes in de terugrichting: {gap}.",
+  "rail.track.storage_unreached": "Geen trein kan dit opstelspoor bereiken: het sluit in {station} aan op stationsspoor {tracks}, waar geen doorgaand spoor naartoe leidt. Sluit het aan op een stationsspoor dat de lijn gebruikt, of met een wissel op de lijn."
 }

@@ -745,6 +745,22 @@ const PRE_BASE: usize = usize::MAX / 2;
 /// Tries to send a train to stabling after its last trip, one `max_depot_shift_s` apart.
 const PULL_IN_TRIES: u32 = 8;
 
+/// The longest empty run to or from stabling while a place nearer the line's terminal will do, m
+/// (path length with its penalties). Without it, a train reused from a siding or put away on one
+/// counted as much as 100 km of track, a train left in a platform as 1,000 km, so every line of the
+/// Syria test ran empty to and from the one siding at Daraa (B070).
+const MAX_EMPTY_RUN_M: f64 = 30_000.0;
+
+/// Purpose: try the stabling options within `MAX_EMPTY_RUN_M` of the train first, the farther ones
+/// only when none of those can be used. `cost` is the option's cost, which is raised.
+fn near_options<T>(opts: &mut [T], path: impl Fn(&T) -> f64, cost: impl Fn(&mut T) -> &mut f64) {
+    for o in opts.iter_mut() {
+        if path(o) > MAX_EMPTY_RUN_M {
+            *cost(o) += 1.0e9;
+        }
+    }
+}
+
 /// A train that never gets to stabling holds its place until this time, s (two days).
 const END_OF_DAY_S: f64 = 2.0 * 86_400.0;
 
@@ -2452,8 +2468,12 @@ impl<'a> Planner<'a> {
                                 // that ran back through the whole day and cancelled most of its trips.
                                 if taken >= MAX_TAKEN_BACK
                                     || self.left_standing.get(&v).is_some_and(|&(run, since)| {
+                                        // The holder of a reservation is not a placed run (B066).
                                         run == self.vehicles[v].last_run
-                                            && self.runs[r].run.depart_s < since
+                                            && self
+                                                .runs
+                                                .get(r)
+                                                .is_none_or(|x| x.run.depart_s < since)
                                     })
                                 {
                                     break;
@@ -3492,6 +3512,7 @@ impl<'a> Planner<'a> {
                 }
             }
         }
+        near_options(&mut opts, |o| o.2.cost, |o| &mut o.0);
         opts.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap().then(a.1.cmp(&b.1)));
         if opts.is_empty() {
             // Name the terminal, so the planner knows where trains cannot turn.
@@ -4411,6 +4432,7 @@ impl<'a> Planner<'a> {
                 }
             }
         }
+        near_options(&mut opts, |o| o.2.cost, |o| &mut o.0);
         opts.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap().then(a.1.cmp(&b.1)));
         let ideal = ve.ready_s + l.turnback_s;
         let mut why = msg!("rail.plan.no_stabling_room");

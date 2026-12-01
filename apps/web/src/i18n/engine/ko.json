@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "{from}에서 출발한 열차는 {at}에 도착하지만 {next}(으)로 이어지지 않는 역 선로에 들어갑니다. {at}에 드나드는 선로가 양쪽 끝에서 같은 역 선로에 이어지는지 확인하거나, 그곳에 분기기를 두세요",
   "rail.plan.gap_no_track": "{from}에서 {to}(으)로 가는 선로가 없습니다",
   "rail.plan.no_track_outbound_at": "노선 방향으로 정류장을 잇는 선로가 없습니다: {gap}.",
-  "rail.plan.no_track_return_at": "반대 방향으로 정류장을 잇는 선로가 없습니다: {gap}."
+  "rail.plan.no_track_return_at": "반대 방향으로 정류장을 잇는 선로가 없습니다: {gap}.",
+  "rail.track.storage_unreached": "어떤 열차도 이 유치선에 들어갈 수 없습니다: {station}의 {tracks}번 선에 연결되어 있지만 그 선으로 이어지는 본선이 없습니다. 노선이 쓰는 역 선로에 연결하거나 분기기로 본선에 연결하세요."
 }

@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "les trains partant de {from} atteignent {at}, mais sur des voies de gare qui ne mènent pas vers {next}. Vérifiez que les voies qui entrent dans {at} et en sortent rejoignent les mêmes voies de gare aux deux extrémités, ou ajoutez-y des aiguillages",
   "rail.plan.gap_no_track": "aucune voie ne mène de {from} à {to}",
   "rail.plan.no_track_outbound_at": "Aucune voie ne relie les arrêts dans le sens de la ligne : {gap}.",
-  "rail.plan.no_track_return_at": "Aucune voie ne relie les arrêts dans le sens retour : {gap}."
+  "rail.plan.no_track_return_at": "Aucune voie ne relie les arrêts dans le sens retour : {gap}.",
+  "rail.track.storage_unreached": "Aucun train ne peut atteindre cette voie de garage : elle se raccorde à {station} sur la voie {tracks}, à laquelle aucune voie de ligne ne mène. Raccordez-la à une voie de gare utilisée par la ligne, ou à la ligne par un aiguillage."
 }

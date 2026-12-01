@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "ụgbọ oloko si {from} na-eru {at}, mana n'ụzọ ígwè ọdụ na-adịghị aga n'ihu ruo {next}. Lelee na ụzọ ígwè na-abanye na nke na-apụ na {at} jikọrọ otu ụzọ ígwè ọdụ ahụ n'akụkụ abụọ, ma ọ bụ tinye ihe ntụgharị ebe ahụ",
   "rail.plan.gap_no_track": "enweghị ụzọ ígwè si {from} gaa {to}",
   "rail.plan.no_track_outbound_at": "Enweghị ụzọ ígwè na-ejikọ ebe nkwụsị n'ụzọ ahịrị ahụ na-aga: {gap}.",
-  "rail.plan.no_track_return_at": "Enweghị ụzọ ígwè na-ejikọ ebe nkwụsị n'ụzọ nlaghachi: {gap}."
+  "rail.plan.no_track_return_at": "Enweghị ụzọ ígwè na-ejikọ ebe nkwụsị n'ụzọ nlaghachi: {gap}.",
+  "rail.track.storage_unreached": "Ọ dịghị ụgbọ oloko nwere ike iru ụzọ nchekwa a: ọ jikọrọ na {station} n'ụzọ ọdụ {tracks}, nke ọ dịghị ụzọ ọgba na-eduba na ya. Jikọọ ya n'ụzọ ọdụ nke ụzọ ahụ na-eji, ma ọ bụ n'ụzọ ahụ site na ngbanwe."
 }
