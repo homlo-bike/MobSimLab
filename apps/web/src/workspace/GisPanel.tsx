@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import type { LinePaths } from "../features/railways/linePaths";
 import type { ComponentProps, Dispatch, ElementType, SetStateAction } from "react";
 import { useI18n } from "../i18n/i18n";
 import { noiseCalculationIn } from "../features/noise/plugin";
@@ -120,6 +121,7 @@ export function GisPanel({
               projectName={(project as { name?: string }).name ?? ""}
               streetLines={streetLines}
               railway={railway}
+              railPaths={drawings.doc<{ line_paths?: LinePaths }>("rail-timetable")?.line_paths ?? null}
               depots={drawings.doc<DepotsDoc>("depots")}
             />
           </LoadingScreen>

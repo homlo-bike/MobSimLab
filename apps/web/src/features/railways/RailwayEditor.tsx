@@ -26,7 +26,14 @@ import { fitShape, type Shape, useShareSelection } from "../../collab/live";
 import { addImportedLines, boundsOf, centreOf, ImportError, readGeometryFile } from "./importGeometry";
 import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
-import { drawServiceLines, removeServiceLines, serviceLinePaths, serviceLineStops } from "./linePaths";
+import {
+  drawServiceLines,
+  type LinePaths,
+  publishedLinePaths,
+  removeServiceLines,
+  serviceLinePaths,
+  serviceLineStops,
+} from "./linePaths";
 import {
   type Cursor,
   type Dragging,
@@ -185,8 +192,11 @@ interface Props {
   optsKey?: string;
   /** Told about the drawing after every change, so the project can save it. */
   onDocChange?: (doc: Network) => void;
-  /** Called with the published service lines' timetable (`null` when withdrawn), for the journey planner. */
-  onPublish?: (timetable: Timetable | null) => void;
+  /**
+   * Called with the published service lines' timetable (`null` when withdrawn), for the journey planner, and the
+   * tracks each line's trains take on any day type, for maps that show the lines.
+   */
+  onPublish?: (timetable: Timetable | null, paths?: LinePaths) => void;
   /**
    * Told while a change is under way (a track half drawn, a drag), so someone else's saved railway waits until it
    * is done instead of opening the editor again under the planner's hands.
@@ -1163,7 +1173,8 @@ export function RailwayEditor({
       byDay.weekday = result;
       postFindings(result.checks ?? []);
       next = { result, byDay, error: null, key: publishKey(doc), topology: await e.topology() };
-      onPublish?.(result.timetable);
+      const allDays = Object.values(byDay).flatMap((p) => p?.section_trains ?? []);
+      onPublish?.(result.timetable, publishedLinePaths(doc, allDays, next.topology ?? null));
     } catch (err) {
       next = { result: null, error: engineErrorText(err), key: publishKey(doc) };
       onPublish?.(null);

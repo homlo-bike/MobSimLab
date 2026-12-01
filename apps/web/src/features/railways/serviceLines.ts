@@ -5,7 +5,7 @@ import type { MessageKey } from "../../i18n/messages";
  * for the journey planner.
  */
 import { railVehicles } from "../fleet/registry";
-import { usedVehicles } from "../../workspace/preferences";
+import { paramNumber, usedVehicles } from "../../workspace/preferences";
 import type { CatalogueTrain, EngineServiceLine, Network, RailMode, ServiceLine } from "./types";
 
 /** Line colours in the order new lines take them. */
@@ -224,22 +224,27 @@ const SERVICE_KEYS: [keyof ServiceValues, string, number][] = [
 ];
 
 /**
- * Purpose: a rail mode's running values from the project's preference values: the value for the mode,
- * else the one for every mode. Values the project leaves alone are absent, so the planner's apply.
+ * Purpose: a rail mode's running values from the project's preference values: the value for the mode, else
+ * the one for every mode, else the assumption library's, the same values Service lines shows (Syria test,
+ * B083). A value the library lacks is absent, so the planner's apply.
  */
 export function serviceValuesFor(values: Readonly<Record<string, number>> | null | undefined, mode: string) {
   const out: ServiceValues = {};
-  if (!values) return out;
   for (const [field, key, scale] of SERVICE_KEYS) {
-    const v = values[`${key}.${mode}`] ?? values[key];
-    if (typeof v === "number" && Number.isFinite(v) && v >= 0) out[field] = v * scale;
+    let v: number;
+    try {
+      v = paramNumber(key, values ?? undefined, mode);
+    } catch {
+      continue;
+    }
+    if (Number.isFinite(v) && v >= 0) out[field] = v * scale;
   }
   return out;
 }
 
 /**
  * Purpose: the lines in the engine's form (stations as topology ids, the train's catalogue values), with the
- * project's running values (`values`: Project preferences values by id) where it sets them.
+ * project's running values (`values`: Project preferences values by id), else the assumption library's.
  */
 export function engineLines(
   doc: Network,

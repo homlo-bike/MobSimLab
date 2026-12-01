@@ -7,6 +7,7 @@ vi.mock("maplibre-gl", () => ({ Marker: undefined }));
 import { DEFAULT_BASEMAP } from "../src/map/basemaps";
 import { MapControls } from "../src/map/MapControls";
 import { type PinnedLayer, PinnedLayersContext } from "../src/map/pinnedLayers";
+import { trackLayoutKey } from "../src/features/railways/linePaths";
 import type { Network } from "../src/features/railways/types";
 import { pinnableLayers, pinnedFeatures, type ProjectContent } from "../src/workspace/PinnedLayers";
 
@@ -112,10 +113,12 @@ describe("project layers kept shown on every map tab", () => {
     } as never;
     const f = pinnedFeatures(content, view);
     expect(f.serviceLines[0]!.geometry).toEqual({
-      type: "LineString",
+      type: "MultiLineString",
       coordinates: [
-        [8.1, 47.1],
-        [8.2, 47.2],
+        [
+          [8.1, 47.1],
+          [8.2, 47.2],
+        ],
       ],
     });
     expect(f.stations).toHaveLength(2);
@@ -166,7 +169,8 @@ describe("project layers kept shown on every map tab", () => {
       layers: { tracks: { features: [] }, platforms: { features: [] } },
     } as never;
     const f = pinnedFeatures({ ...empty, railway }, view);
-    const coords = (i: number) => (f.serviceLines[i]!.geometry as { coordinates: number[][] }).coordinates;
+    const coords = (i: number) =>
+      (f.serviceLines[i]!.geometry as { coordinates: number[][][] }).coordinates[0]!;
     // A to C: east along track 1 to the switch at its corner, then track 2.
     expect(coords(0)[0]).toEqual([8, 47]);
     expect(coords(0)).toContainEqual([8.01, 47]);
@@ -175,5 +179,27 @@ describe("project layers kept shown on every map tab", () => {
     // A to B: the whole of track 1, round its corner.
     expect(coords(1)).toContainEqual([8.01, 47]);
     expect(coords(1)[coords(1).length - 1]).toEqual([8.01, 47.01]);
+
+    // Published: the line takes the stretches of track its trains use in the timetable, as long as the tracks are
+    // the ones it was published on.
+    const railPaths = {
+      key: trackLayoutKey(railway),
+      lines: {
+        l2: [
+          [1, 0, 500],
+          [2, 0, 800],
+        ] as [number, number, number][],
+      },
+    };
+    const parts = (c: ProjectContent) =>
+      (pinnedFeatures(c, view).serviceLines[1]!.geometry as { coordinates: number[][][] }).coordinates;
+    const published = parts({ ...empty, railway, railPaths });
+    expect(published).toHaveLength(2);
+    expect(published[0]![0]).toEqual([8, 47]);
+    expect(published[0]).not.toContainEqual([8.01, 47.01]);
+    expect(published[1]![published[1]!.length - 1]).toEqual([8.02, 47.005]);
+    // A track moved since: the shortest way again.
+    const moved = { ...railway, switches: [{ id: 10, track: 1, s: 400 }] } as unknown as Network;
+    expect(parts({ ...empty, railway: moved, railPaths })).toHaveLength(1);
   });
 });

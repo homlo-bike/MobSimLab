@@ -5,6 +5,7 @@
  */
 import type { DepotsDoc } from "../depots/types";
 import { lineRoutes } from "../railways/lineRoutes";
+import type { LinePaths } from "../railways/linePaths";
 import type { Network, RailView } from "../railways/types";
 import { streetLineColor, type StreetLinesDoc } from "../street-lines/saved";
 
@@ -40,6 +41,8 @@ export interface ProjectDrawings {
   railway: Network | null;
   /** The railway as the rail engine builds it (tracks and stations where they are); null without a railway. */
   railView: RailView | null;
+  /** Where the railway's lines run as last published (saved with the rail timetable); absent = not published. */
+  railPaths?: LinePaths | null;
   depots: DepotsDoc | null;
 }
 
@@ -132,39 +135,44 @@ function streetLayers(doc: StreetLinesDoc | null): Layer[] {
   ];
 }
 
-function railLayers(net: Network | null, view: RailView | null): Layer[] {
+function railLayers(net: Network | null, view: RailView | null, paths?: LinePaths | null): Layer[] {
   const tracks = (view?.tracks ?? []).filter((t) => t.centre.filter(ok).length >= 2);
   const centres = tracks.map((t) => t.centre.filter(ok));
   const yardOf = new Map<number, string>();
   for (const y of net?.yards ?? []) for (const id of y.tracks) yardOf.set(id, y.name || `${y.id}`);
   const stations = new Map((view?.stations ?? []).filter((s) => ok(s.lonlat)).map((s) => [s.id, s]));
   const lines: Feature[] = [];
-  const routes = lineRoutes(net, view);
+  const routes = lineRoutes(net, view, paths);
   for (const l of net?.lines ?? []) {
     const at = l.stations.map((s) => stations.get(s)?.lonlat).filter(ok);
     if (at.length < 2) continue;
-    // Along the tracks from station to station, through the switches; a straight line where the tracks do not
-    // join them.
-    const path = (routes.get(l.id) ?? at).filter(ok);
-    lines.push({
-      geometry: path,
-      values: [
-        l.name || l.id,
-        net!.mode,
-        l.peak_headway_min,
-        l.offpeak_headway_min,
-        l.vehicle || null,
-        l.units,
-        at.length,
-        round1(lineLengthM(path)),
-        l.color,
-      ],
-    });
+    // The route the published timetable picked, one feature per stretch of track (each side of a double track
+    // its own); else along the tracks from station to station, through the switches, a straight line where the
+    // tracks do not join them.
+    for (const part of routes.get(l.id) ?? [at]) {
+      const path = part.filter(ok);
+      if (path.length < 2) continue;
+      lines.push({
+        geometry: path,
+        values: [
+          l.name || l.id,
+          net!.mode,
+          l.peak_headway_min,
+          l.offpeak_headway_min,
+          l.vehicle || null,
+          l.units,
+          at.length,
+          round1(lineLengthM(path)),
+          l.color,
+        ],
+      });
+    }
   }
   return [
     {
       name: "rail_lines",
-      title: "Railway service lines along the tracks",
+      title:
+        "Railway service lines along the tracks (a published line: each stretch of track its trains use)",
       geometry: "LineString",
       fields: [
         text("name"),
@@ -240,9 +248,11 @@ function depotLayer(doc: DepotsDoc | null): Layer {
  * left out, so an export of a bus-only project holds no empty railway layers.
  */
 export function projectLayers(p: ProjectDrawings): Layer[] {
-  return [...streetLayers(p.streetLines), ...railLayers(p.railway, p.railView), depotLayer(p.depots)].filter(
-    (l) => l.features.length,
-  );
+  return [
+    ...streetLayers(p.streetLines),
+    ...railLayers(p.railway, p.railView, p.railPaths),
+    depotLayer(p.depots),
+  ].filter((l) => l.features.length);
 }
 
 /** Purpose: the box round a layer's features: `[west, south, east, north]`, or null for an empty layer. */
