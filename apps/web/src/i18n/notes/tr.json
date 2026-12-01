@@ -323,7 +323,8 @@
     "db45158c": "değerlendirme: paranın karşılığı kategorisi",
     "1c48d9ca": "değerlendirme: standart testler",
     "3ed585fb": "değerlendirme: iyimserlik yanlılığı payı",
-    "2965ec65": "değerlendirme: FMO"
+    "2965ec65": "değerlendirme: FMO",
+    "9f136eb4": "yol simülasyonu sonuçları"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1106,6 +1107,8 @@
     "60cf729b": "UK TAG birim A1.2 (Mayıs 2025, tablo 7) metro, hafif raylı sistem ve yüksek hızlı demiryolu gibi raylı projeler için 1. aşamada %56, 2. aşamada %33 önerir. Teleferik ve feribotların kendi sınıfı yoktur ve raylı sistem değerini kullanır. Pay yalnızca ekonomik sonuçlarda sayılır; maliyet tablolarındaki beklenmeyen giderler payı tahminin bilinen risklerini karşılar.",
     "d6ea9e9b": "UK TAG birim A1.2 (Mayıs 2025, tablo 7) karayolu projeleri için 1. aşamada %46, 2. aşamada %23 önerir; bunlar burada otobüs şeritleri, otobüs yolları, duraklar ve garajlar için kullanılır.",
     "ed5f1361": "Varsayılan 0'dır, çünkü bu aşamada planlamacının kendi sayısal risk değerlendirmesi payın yerini alır. UK TAG birim A1.2 (tablo 7) 3. aşamada raylı projeler için hâlâ %30, karayolu projeleri için %20 önerir; bu yüksek değerdir.",
-    "d5c22be8": "Tahminin kendisinin bilinen riskleri (miktarlar, zemin, fiyatlar) için bir paydır; %25 olağan bir planlama payıdır. Değerlendirme, erken tahminlerin yanlılığı için tasarım aşamasına göre kendi iyimserlik yanlılığı payını ekler (Flyvbjerg ve diğerleri raylı projelerin tahminlerini ortalama yaklaşık %45 aştığını bulmuştur)."
+    "d5c22be8": "Tahminin kendisinin bilinen riskleri (miktarlar, zemin, fiyatlar) için bir paydır; %25 olağan bir planlama payıdır. Değerlendirme, erken tahminlerin yanlılığı için tasarım aşamasına göre kendi iyimserlik yanlılığı payını ekler (Flyvbjerg ve diğerleri raylı projelerin tahminlerini ortalama yaklaşık %45 aştığını bulmuştur).",
+    "76cfd7d2": "SUMO'nun çatışma aygıtının ve FHWA'nın SSAM modelinin sınırları: çarpışmaya kalan süre 1,5 sn (SUMO 3,0 sn'den itibaren kaydeder), çarpışmayı önlemek için frenleme 3,0 ila 3,4 m/s², aynı noktadan geçen iki araç arasındaki süre 2,0 sn (SSAM 5 sn'ye kadar tutar). Simülasyondaki sürücüler yakın takip eder: sayılar tasarımları karşılaştırır, kazaları öngörmez.",
+    "3b04335c": "Her arka plan arabasına tek bir HBEFA 4.2 sınıfı verilir; sonuç gerçek karışımın değil, o sınıftan bir filonun sonucudur. Benzinli Euro 4, HBEFA'nın 2022 ortalama filosunun en büyük sınıfıdır. Daha eski bir filo için daha eski bir sınıf, dizelin baskın olduğu yerde dizel bir sınıf seçin."
   }
 }

@@ -20,7 +20,16 @@ import { roadFindings } from "./advice";
 import { roadNoteText, roadProblemText } from "./notes";
 import { FindingsList } from "../advice/Findings";
 import type { LonLat } from "../street-lines/types";
-import type { Replay, RoadEvent, RoadLineResult, RoadResult, RoadStep } from "./types";
+import type {
+  CarEmissions,
+  Replay,
+  RoadConflicts,
+  RoadEmissions,
+  RoadEvent,
+  RoadLineResult,
+  RoadResult,
+  RoadStep,
+} from "./types";
 import { roadTables } from "./export";
 import { parquetFile } from "./parquet";
 import { zipFiles } from "../gis-export/formats";
@@ -55,6 +64,8 @@ interface Props {
   /** The GIS tab's junction setups (traffic lights per junction). */
   junctions?: readonly JunctionSetup[];
   prefs?: PreferencesDoc["values"];
+  /** The project's choices among the library's options (the cars' emission class). */
+  prefChoices?: PreferencesDoc["choices"];
   /** The project's vehicle colours and delays (Project preferences → Visuals); absent: the defaults. */
   visuals?: PreferencesDoc["visuals"];
   /** Depot layout engine; tests inject a fake. */
@@ -72,6 +83,7 @@ export function RoadSimulation({
   setups = NO_SETUPS,
   junctions = NO_JUNCTIONS,
   prefs,
+  prefChoices,
   visuals,
   loadEngine = loadDepotEngine,
   pollMs = 2000,
@@ -83,6 +95,8 @@ export function RoadSimulation({
   const [to, setTo] = useState("09:00");
   const [warmupMin, setWarmupMin] = useState("30");
   const [seed, setSeed] = useState("1");
+  // Counting the conflicts between vehicles makes the run slower, so the planner asks for it.
+  const [conflicts, setConflicts] = useState(false);
   const [saved, setSaved] = useState<RoadRun[]>([]);
   const [viewing, setViewing] = useState<RoadRunDetail | null>(null);
   const [sending, setSending] = useState(false);
@@ -112,13 +126,14 @@ export function RoadSimulation({
             depots,
             setups,
             prefs,
+            choices: prefChoices,
             from: window.from,
             to: window.to,
             warmup,
             engine: null,
           })
         : null,
-    [window, streetLines, depots, setups, prefs, warmup],
+    [window, streetLines, depots, setups, prefs, prefChoices, warmup],
   );
   const preview = useMemo(
     () =>
@@ -128,6 +143,7 @@ export function RoadSimulation({
             depots,
             setups,
             prefs,
+            choices: prefChoices,
             from: window.from,
             to: window.to,
             warmup,
@@ -135,7 +151,7 @@ export function RoadSimulation({
             engine: null,
           })
         : null,
-    [window, streetLines, depots, setups, prefs, warmup, unticked],
+    [window, streetLines, depots, setups, prefs, prefChoices, warmup, unticked],
   );
   const choices = runnableAll?.scenario.lines ?? [];
   const tick = (index: number, on: boolean) =>
@@ -193,6 +209,8 @@ export function RoadSimulation({
         setups,
         junctions,
         prefs,
+        choices: prefChoices,
+        conflicts,
         from: window.from,
         to: window.to,
         warmup,
@@ -285,6 +303,10 @@ export function RoadSimulation({
             </span>
           </label>
         </div>
+        <label className="flex min-h-10 items-center gap-2 text-sm">
+          <input type="checkbox" checked={conflicts} onChange={(e) => setConflicts(e.target.checked)} />
+          {t("road.conflicts.count")}
+        </label>
       </fieldset>
 
       {choices.length > 0 && (
@@ -658,6 +680,10 @@ function Results({
       {result.lines.map((l) => (
         <LineCard key={l.index} line={l} />
       ))}
+      {result.conflicts && <ConflictsTable conflicts={result.conflicts} names={names} onShow={show} />}
+      {result.emissions && result.emissions.total.car_km > 0 && (
+        <CarEmissionsTable emissions={result.emissions} />
+      )}
       {result.events.length > 0 && (
         <section className="text-sm">
           <h3 className="caps mb-1">{t("road.events")}</h3>
@@ -675,6 +701,142 @@ function Results({
         </section>
       )}
     </div>
+  );
+}
+
+/**
+ * Purpose: an amount in kilograms as text: grams below one kilogram, tonnes from a thousand (SI symbols, which
+ * the app's unit texts do not translate).
+ */
+function mass(kg: number): string {
+  if (kg >= 1000) return `${(kg / 1000).toFixed(kg >= 10_000 ? 0 : 1)} t`;
+  if (kg >= 1) return `${kg.toFixed(kg >= 100 ? 0 : 1)} kg`;
+  return `${(kg * 1000).toFixed(kg >= 0.1 ? 0 : 1)} g`;
+}
+
+/**
+ * Purpose: what the background cars of a run drove, burnt and gave off: for the whole network, and for the
+ * streets with the most CO2 (FR: car emissions and fuel use from the road simulation).
+ */
+export function CarEmissionsTable({ emissions }: { emissions: RoadEmissions }) {
+  const { t } = useI18n();
+  const cells = (e: CarEmissions) => [
+    withUnit(e.car_km.toFixed(e.car_km >= 100 ? 0 : 1), "km"),
+    mass(e.fuel_kg),
+    mass(e.co2_kg),
+    mass(e.nox_g / 1000),
+    mass(e.pm_g / 1000),
+  ];
+  const heads = ["carKm", "fuel", "co2", "nox", "pm"] as const;
+  return (
+    <section className="rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm">
+      <h3 className="caps mb-1">{t("road.emissions")}</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
+          <thead>
+            <tr className="text-start text-slate-500">
+              <th scope="col" className="py-0.5 pe-2 text-start font-normal">
+                {t("road.emissions.street")}
+              </th>
+              {heads.map((h) => (
+                <th key={h} scope="col" className="py-0.5 ps-2 text-end font-normal">
+                  {t(`road.emissions.${h}`)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="font-semibold">
+              <th scope="row" className="py-0.5 pe-2 text-start">
+                {t("road.emissions.network")}
+              </th>
+              {cells(emissions.total).map((c, i) => (
+                <td key={i} className="py-0.5 ps-2 text-end tabular-nums">
+                  {c}
+                </td>
+              ))}
+            </tr>
+            {emissions.streets.map((s) => (
+              <tr key={s.name} className="border-t border-slate-100">
+                <th scope="row" className="py-0.5 pe-2 text-start font-normal">
+                  <bdi>{s.name}</bdi>
+                </th>
+                {cells(s).map((c, i) => (
+                  <td key={i} className="py-0.5 ps-2 text-end tabular-nums">
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-1 text-xs text-slate-500">
+        {t("road.emissions.note", { model: emissions.model.replace(/^[^/]*\//, "").replaceAll("_", " ") })}
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Purpose: the conflicts between vehicles in a run: how many, of which kind, and the junctions and streets
+ * with the most, each with a button that shows the place on the map.
+ */
+export function ConflictsTable({
+  conflicts,
+  names,
+  onShow,
+}: {
+  conflicts: RoadConflicts;
+  /** Line names by index. */
+  names: ReadonlyMap<number, string>;
+  onShow?: (at: LonLat) => void;
+}) {
+  const { t } = useI18n();
+  const kinds = ["rear_end", "merging", "crossing", "other"] as const;
+  const l = conflicts.limits;
+  return (
+    <section className="rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm">
+      <h3 className="caps mb-1">{t("road.conflicts")}</h3>
+      <p>
+        {t("road.conflicts.total", { n: conflicts.total, lines: conflicts.with_lines })}{" "}
+        {kinds
+          .filter((k) => conflicts.by_kind[k] > 0)
+          .map((k) => t(`road.conflicts.kind.${k}`, { n: conflicts.by_kind[k] }))
+          .join(" · ")}
+      </p>
+      {conflicts.places.length > 0 && (
+        <ul className="mt-1 space-y-0.5 text-xs">
+          {conflicts.places.map((p, i) => (
+            <li key={i} className="flex flex-wrap items-baseline gap-x-2 border-t border-slate-100 py-0.5">
+              <span className="min-w-0 flex-1">
+                <bdi>{p.name || t(`road.conflicts.place.${p.kind}`)}</bdi>
+                {p.name && p.kind === "junction" ? ` (${t("road.conflicts.place.junction")})` : ""}
+                {p.lines.length > 0 && (
+                  <span className="text-slate-500">
+                    {" · "}
+                    <bdi>{p.lines.map((x) => names.get(x) ?? `${x + 1}`).join(", ")}</bdi>
+                  </span>
+                )}
+              </span>
+              <span className="tabular-nums">{p.n}</span>
+              {onShow && (
+                <button
+                  type="button"
+                  className="min-h-6 text-blue-700 underline"
+                  onClick={() => onShow(p.lonlat)}
+                >
+                  {t("road.conflicts.show")}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-1 text-xs text-slate-500">
+        {t("road.conflicts.note", { ttc: l.ttc_s, drac: l.drac_mps2, pet: l.pet_s })}
+      </p>
+    </section>
   );
 }
 

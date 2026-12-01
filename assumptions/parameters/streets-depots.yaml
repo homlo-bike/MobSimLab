@@ -467,3 +467,78 @@
       sources: [tcqsm3, mobsimlab-derivation]
       check: unverified
       rationale: "TCQSM treats headway adherence with a coefficient of variation above about 0.4 as irregular, which corresponds to roughly one gap in ten under half the planned headway; from there passengers see vehicles arriving in pairs."
+
+- key: road.conflict_ttc_s
+  label: "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 1.0
+      central: 1.5
+      high: 3.0
+      basis: documented
+      sources: [fhwa-ssam, sumo-ssm-device]
+      check: unverified
+      rationale: "Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes."
+
+- key: road.conflict_drac_mps2
+  label: "Road simulation conflicts: a vehicle that would have to brake harder than this to avoid a crash is in conflict"
+  group: Depots and streets
+  unit: m/s²
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 3.0
+      central: 3.4
+      high: 4.5
+      basis: documented
+      sources: [sumo-ssm-device, mobsimlab-derivation]
+      check: unverified
+      rationale: "Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes."
+
+- key: road.conflict_pet_s
+  label: "Road simulation conflicts: two vehicles passing the same point within this time are in conflict"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 1.0
+      central: 2.0
+      high: 5.0
+      basis: documented
+      sources: [sumo-ssm-device, fhwa-ssam]
+      check: unverified
+      rationale: "Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes."
+
+- key: street.car_emission_class
+  label: "Road simulation: emission class of the cars in the background traffic (HBEFA 4.2 passenger car)"
+  group: Depots and streets
+  unit: category
+  kind: enum
+  options:
+    - PC_petrol_Euro-2
+    - PC_petrol_Euro-3
+    - PC_petrol_Euro-4
+    - PC_petrol_Euro-5
+    - PC_petrol_Euro-6ab
+    - PC_petrol_Euro-6d
+    - PC_diesel_Euro-3
+    - PC_diesel_Euro-4
+    - PC_diesel_Euro-5
+    - PC_diesel_Euro-6ab
+    - PC_diesel_Euro-6d
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      central: PC_petrol_Euro-4
+      basis: documented
+      sources: [sumo-emissions-hbefa4]
+      check: unverified
+      rationale: "Every background car gets one HBEFA 4.2 class, so the result is that of a fleet of that class, not of the real mix. Petrol Euro 4 is the largest class of HBEFA's average 2022 fleet. Choose an older class for an older fleet, or a diesel class where diesel cars dominate."

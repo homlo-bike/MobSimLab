@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Intensidad de emisiones de la electricidad de la red",
     "energy.diesel_ttw_kg_co2e_per_l": "Emisiones del gasóleo quemado, del depósito a la rueda",
     "energy.diesel_wtt_kg_co2e_per_l": "Emisiones previas del gasóleo, del pozo al depósito",
-    "energy.diesel_kwh_per_l": "Contenido energético del gasóleo"
+    "energy.diesel_kwh_per_l": "Contenido energético del gasóleo",
+    "road.conflict_ttc_s": "Simulación vial, conflictos: dos vehículos a menos de este tiempo de una colisión están en conflicto",
+    "road.conflict_drac_mps2": "Simulación vial, conflictos: un vehículo que tendría que frenar más que esto para evitar una colisión está en conflicto",
+    "road.conflict_pet_s": "Simulación vial, conflictos: dos vehículos que pasan por el mismo punto dentro de este tiempo están en conflicto",
+    "street.car_emission_class": "Simulación vial: clase de emisiones de los coches del tráfico de fondo (turismo HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

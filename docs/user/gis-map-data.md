@@ -44,6 +44,18 @@ Map data is downloaded once for the whole MobSimLab instance and shared between 
 
 Each project keeps the date of the data it used, so its map stays the same until it fetches the data again. A new project takes OpenStreetMap data downloaded by another project only while it is younger than a week (your administrator can change this with `MOBSIMLAB_OSM_CACHE_DAYS`); older data is downloaded again. Heights do not change and are always shared. Deleting a project leaves the data other projects use.
 
+## More map layers: the catalogue of public services
+
+An Admin can add aerial photos, topographic maps, cadastre, zoning plans, terrain and other layers from public map services under **Administration → Plugins → WMS, WMTS and XYZ map layers → Configure**. The **Catalogue of public services** there lists 417 services in 42 countries and regions that need no key and are offered in Web Mercator.
+
+1. Choose a **country or region** and a **theme**, or type a place, a provider or part of a name. The search ignores accents.
+2. Read the **licence** and open the **terms of use** of the service. Some services do not allow commercial use, and some ask for a named credit.
+3. Press **Add**. MobSimLab reads the service, and adds its layer under the service's name with its credit. Aerial photos and base maps become basemaps; the other themes become overlays that can be switched on over any basemap.
+
+The layer is then in the map's layer control for every project that uses the plugin. Remove it again in the list above the catalogue. A service that has moved or is down gives a message instead of being added: add it by hand with its new address under **Add a service**.
+
+Each service was checked on the day shown in its row. The list comes from the service catalogue of [Open Infra Studio](https://github.com/OpenAEC-Foundation/Open-Infra-Studio) (GPL-3.0). Services with a key, services that are not offered in Web Mercator and feature services (WFS) are left out.
+
 ## Who can import
 
 Owners and Editors can import and refresh. Viewers see what was imported and when.

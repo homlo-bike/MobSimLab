@@ -446,8 +446,11 @@ def write_background(
     seed: int,
     path: str,
     should_stop: Callable[[], bool] | None = None,
+    emission_class: str | None = None,
 ) -> Traffic:
     """Write the background cars of the run window ``[begin, end)`` to ``path`` (a SUMO routes file).
+
+    ``emission_class`` is SUMO's emission class of the cars (its own default when None).
 
     Raises:
         Stopped: ``should_stop`` said yes while the candidate routes were made or the cars sampled.
@@ -463,15 +466,16 @@ def write_background(
     target_km = sum(c * lengths.get(e, 0.0) for t in targets for e, c in t.items()) / 1000.0
     rng = random.Random(seed)  # noqa: S311 (simulation sampling, not security)
     root = ET.Element("routes")
-    ET.SubElement(
-        root,
-        "vType",
-        id="car",
-        vClass="passenger",
-        color="0.6,0.6,0.6",
-        speedDev="0.1",
-        jmIgnoreFoeProb="0",
-    )
+    car = {
+        "id": "car",
+        "vClass": "passenger",
+        "color": "0.6,0.6,0.6",
+        "speedDev": "0.1",
+        "jmIgnoreFoeProb": "0",
+    }
+    if emission_class:
+        car["emissionClass"] = emission_class
+    ET.SubElement(root, "vType", car)
     cars: list[tuple[float, list[str]]] = []
     sampled_km = 0.0
     wanted = [int(sum(t.values()) / 8) + 1 if t else 0 for t in targets]

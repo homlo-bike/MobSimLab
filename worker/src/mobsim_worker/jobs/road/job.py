@@ -350,6 +350,7 @@ def run_road(
     if step("traffic"):
         return "stopped", result, None
     bg_file = os.path.join(workdir, "background.rou.xml")
+    car_class = str(scenario.get("car_emission_class") or sim.CAR_EMISSION_CLASS)
     try:
         tr = traffic.write_background(
             net,
@@ -363,6 +364,7 @@ def run_road(
             seed,
             bg_file,
             reporter.should_stop,
+            car_class,
         )
     except Stopped:
         return "stopped", result, None
@@ -382,13 +384,27 @@ def run_road(
     def progress(t: float, until: float) -> None:
         reporter.report({"step": "simulating", "t": t, "begin": begin, "end": until}, result)
 
+    # The cars' exhaust per street, added up by SUMO over the run.
+    measures = os.path.join(workdir, "measures.add.xml")
+    emissions_file = os.path.join(workdir, "emissions.xml")
+    sim.write_measures(measures, emissions_file)
     files = {
         "net": net_file,
         "routes": f"{bg_file},{transit_file}",
-        "additional": additional,
+        "additional": f"{additional},{measures}" if additional else measures,
         "stops": os.path.join(workdir, "stops.xml"),
         "tripinfo": os.path.join(workdir, "tripinfo.xml"),
     }
+    # Conflicts between vehicles are looked for only when the scenario asks: it slows the run.
+    limits: sim.ConflictLimits | None = None
+    asked = scenario.get("conflicts")
+    if isinstance(asked, Mapping):
+        limits = sim.ConflictLimits(
+            ttc_s=float(asked.get("ttc_s", sim.ConflictLimits.ttc_s)),
+            drac_mps2=float(asked.get("drac_mps2", sim.ConflictLimits.drac_mps2)),
+            pet_s=float(asked.get("pet_s", sim.ConflictLimits.pet_s)),
+        )
+        files["ssm"] = os.path.join(workdir, "ssm.xml")
     log.info(
         "road run step",
         step="simulating",
@@ -405,12 +421,33 @@ def run_road(
         seed=seed,
         report=progress,
         should_stop=reporter.should_stop,
+        conflicts=limits,
     )
     stops = sim.read_stops(files["stops"])
     by_index = {int(ln["index"]): ln for ln in lines}
     result["lines"] = [line_results(pl, by_index[pl.index], stops, out, from_s, to_s) for pl in plans]
     result["events"] = out.events[:500]
     result["hotspots"] = sim.hotspot_list(out.hotspots)
+    emissions = sim.read_emissions(
+        emissions_file,
+        {e.getID(): (str(e.getName() or ""), float(e.getLength())) for e in net.net.getEdges()},
+    )
+    if emissions is not None:
+        result["emissions"] = {"model": car_class, **emissions}
+    if limits is not None:
+
+        def locate(lon: float, lat: float) -> sim.ConflictPlace | None:
+            junction = net.junction_near((lon, lat))
+            if junction is not None:
+                return sim.ConflictPlace("junction", junction[0], junction[1], junction[2])
+            street = net.street_near((lon, lat))
+            return sim.ConflictPlace("street", street[0], street[1], (lon, lat)) if street else None
+
+        conflicts = sim.read_conflicts(
+            files["ssm"], limits, locate, {v.id: pl.index for pl in runnable for v in pl.vehicles}
+        )
+        if conflicts is not None:
+            result["conflicts"] = conflicts
     result["run"] = {
         "begin": begin,
         "end": out.sim_end,

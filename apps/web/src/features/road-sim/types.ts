@@ -77,6 +77,14 @@ export interface RoadScenario {
     peaks: [number, number][];
   };
   trolley_charge_kw: number;
+  /** SUMO's emission class of the background cars, for example `HBEFA4/PC_petrol_Euro-4`. */
+  car_emission_class?: string;
+  /**
+   * Present when the run also counts the conflicts between vehicles: an encounter is one when the time to
+   * collision falls below `ttc_s`, the deceleration to avoid a crash rises above `drac_mps2`, or the
+   * post-encroachment time falls below `pet_s`.
+   */
+  conflicts?: ConflictLimits;
 }
 
 export interface RoadParams {
@@ -132,6 +140,61 @@ export interface RoadEvent {
 }
 
 /** A place where street line vehicles stood outside their stops (worker `hotspot_list`), most lost first. */
+/** What the cars drove and gave off: on one street, or in the whole network of the run. */
+export interface CarEmissions {
+  car_km: number;
+  fuel_kg: number;
+  co2_kg: number;
+  nox_g: number;
+  /** PM10 from the exhaust and from tyres, brakes and the road. */
+  pm_g: number;
+}
+
+/** The background cars' fuel use and exhaust in a road run (SUMO's HBEFA 4.2 model). */
+export interface RoadEmissions {
+  /** SUMO's emission class every car was given. */
+  model: string;
+  total: CarEmissions;
+  /** The named streets with the most CO2, most first. */
+  streets: (CarEmissions & { name: string })[];
+}
+
+/** When an encounter of two vehicles counts as a conflict. */
+export interface ConflictLimits {
+  ttc_s: number;
+  drac_mps2: number;
+  pet_s: number;
+}
+
+/** Conflicts counted by the kind of encounter. */
+export interface ConflictKinds {
+  /** One vehicle behind the other. */
+  rear_end: number;
+  /** Changing lane or merging. */
+  merging: number;
+  crossing: number;
+  /** Oncoming, a collision, or unknown. */
+  other: number;
+}
+
+/** The conflicts between vehicles in a road run (SUMO's SSM device). */
+export interface RoadConflicts {
+  limits: ConflictLimits;
+  total: number;
+  by_kind: ConflictKinds;
+  /** Conflicts a street line vehicle was in. */
+  with_lines: number;
+  /** Junctions and streets with the most conflicts, most first. */
+  places: (ConflictKinds & {
+    kind: "junction" | "street";
+    name: string;
+    lonlat: [number, number];
+    n: number;
+    /** Indexes of the lines whose vehicles were in a conflict there. */
+    lines: number[];
+  })[];
+}
+
 export interface RoadHotspot {
   /** `signal`: waiting at a red light; `street`: standing in traffic; `junction`: standing inside a junction. */
   kind: "signal" | "street" | "junction";
@@ -159,6 +222,10 @@ export interface RoadResult {
     warnings: number;
   } | null;
   traffic: { cars: number; target_car_km: number; sampled_car_km: number } | null;
+  /** Fuel use and exhaust of the background cars (runs from before it was measured: absent). */
+  emissions?: RoadEmissions;
+  /** Conflicts between vehicles (only runs that were asked to count them). */
+  conflicts?: RoadConflicts;
   run: {
     begin: number;
     end: number;

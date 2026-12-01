@@ -375,6 +375,33 @@
   retrieved: 2026-10-27
   checked_via: search-snippet
 
+- id: sumo-emissions-hbefa4
+  title: "Eclipse SUMO documentation, Emission models: HBEFA4-based (HBEFA 4.2 classes, average 2022 fleet shares; CO2, CO, HC, NOx, PMx as PM10 from exhaust and non-exhaust, fuel in mg)"
+  publisher: Eclipse Foundation / DLR
+  url: https://sumo.dlr.de/docs/Models/Emissions/HBEFA4-based.html
+  licence: EPL-2.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: sumo-ssm-device
+  title: "Eclipse SUMO documentation, SSM Device (surrogate safety measures: defaults TTC < 3.0 s, DRAC > 3.0 m/s², PET < 2.0 s, MDRAC > 3.4 m/s²; encounter types)"
+  publisher: Eclipse Foundation / DLR
+  url: https://sumo.dlr.de/docs/Simulation/Output/SSM_Device.html
+  licence: EPL-2.0
+  access: free
+  retrieved: 2026-12-01
+  checked_via: direct
+
+- id: fhwa-ssam
+  title: "Surrogate Safety Assessment Model and Validation: Final Report, FHWA-HRT-08-051 (SSAM; conflicts from simulated trajectories with time to collision of at most 1.5 s and post-encroachment time of at most 5 s)"
+  publisher: US Federal Highway Administration
+  url: https://www.fhwa.dot.gov/publications/research/safety/08051/
+  licence: public domain (US government work)
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+
 - id: mutcd-2009
   title: Manual on Uniform Traffic Control Devices, 2009 edition, § 4E.06 (pedestrian clearance walking speed 3.5 ft/s ≈ 1.07 m/s)
   publisher: US Federal Highway Administration

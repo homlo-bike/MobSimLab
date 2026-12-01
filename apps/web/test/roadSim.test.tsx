@@ -10,8 +10,8 @@ import {
   vehicleState,
 } from "../src/features/road-sim/replay";
 import { DEFAULT_VEHICLE_VISUALS, vehicleVisualsFrom } from "../src/workspace/preferences";
-import { RoadSimulation } from "../src/features/road-sim/RoadSimulation";
-import { buildScenario, lineDepartures } from "../src/features/road-sim/scenario";
+import { CarEmissionsTable, ConflictsTable, RoadSimulation } from "../src/features/road-sim/RoadSimulation";
+import { buildScenario, carEmissionClass, lineDepartures } from "../src/features/road-sim/scenario";
 import type { Replay, RoadResult } from "../src/features/road-sim/types";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
@@ -235,6 +235,98 @@ const REPLAY: Replay = {
   events: [],
 };
 
+describe("road run options", () => {
+  const base = {
+    lines: [bus()],
+    depots: [],
+    setups: [],
+    prefs: undefined,
+    from: 7 * H,
+    to: 9 * H,
+    warmup: 1800,
+    engine: null,
+  };
+
+  it("gives the cars the library's emission class, or the project's own choice of the listed ones", () => {
+    expect(carEmissionClass(undefined)).toBe("HBEFA4/PC_petrol_Euro-4");
+    expect(carEmissionClass({ "street.car_emission_class": "PC_diesel_Euro-5" })).toBe(
+      "HBEFA4/PC_diesel_Euro-5",
+    );
+    expect(carEmissionClass({ "street.car_emission_class": "rocket" })).toBe("HBEFA4/PC_petrol_Euro-4");
+    expect(buildScenario(base).scenario.car_emission_class).toBe("HBEFA4/PC_petrol_Euro-4");
+  });
+
+  it("counts conflicts only when asked, with the library's limits", () => {
+    expect(buildScenario(base).scenario.conflicts).toBeUndefined();
+    expect(buildScenario({ ...base, conflicts: true }).scenario.conflicts).toEqual({
+      ttc_s: 1.5,
+      drac_mps2: 3.4,
+      pet_s: 2,
+    });
+  });
+});
+
+describe("road results: cars and conflicts", () => {
+  const total = { car_km: 1520, fuel_kg: 98.4, co2_kg: 311.2, nox_g: 420, pm_g: 61 };
+
+  it("lists the cars' fuel and emissions for the network and its streets, and names the class", () => {
+    render(
+      <CarEmissionsTable
+        emissions={{
+          model: "HBEFA4/PC_petrol_Euro-4",
+          total,
+          streets: [
+            { name: "Baghdad Street", car_km: 12.5, fuel_kg: 0.9, co2_kg: 2.8, nox_g: 3.5, pm_g: 0.6 },
+          ],
+        }}
+      />,
+    );
+    const rows = screen.getAllByRole("row");
+    expect(rows).toHaveLength(3);
+    expect(within(rows[1]!).getByRole("rowheader").textContent).toBe("Whole network");
+    expect(rows[1]!.textContent).toContain("1520");
+    expect(rows[1]!.textContent).toContain("311");
+    expect(within(rows[2]!).getByRole("rowheader").textContent).toBe("Baghdad Street");
+    expect(screen.getByText(/PC petrol Euro-4 car/)).toBeTruthy();
+  });
+
+  it("lists the conflicts by kind and place, and shows a place on the map", () => {
+    const onShow = vi.fn();
+    render(
+      <ConflictsTable
+        names={new Map([[0, "Bus 1"]])}
+        onShow={onShow}
+        conflicts={{
+          limits: { ttc_s: 1.5, drac_mps2: 3.4, pet_s: 2 },
+          total: 14,
+          by_kind: { rear_end: 9, merging: 0, crossing: 5, other: 0 },
+          with_lines: 3,
+          places: [
+            {
+              kind: "junction",
+              name: "",
+              lonlat: [36.3, 33.5],
+              n: 6,
+              rear_end: 1,
+              merging: 0,
+              crossing: 5,
+              other: 0,
+              lines: [0],
+            },
+          ],
+        }}
+      />,
+    );
+    expect(screen.getByText(/Conflicts: 14\. With a street line vehicle: 3\./)).toBeTruthy();
+    expect(screen.getByText(/Crossing: 5/)).toBeTruthy();
+    expect(screen.queryByText(/Merging/)).toBeNull();
+    expect(screen.getByText("Bus 1")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show on map" }));
+    expect(onShow).toHaveBeenCalledWith([36.3, 33.5]);
+    expect(screen.getByText(/1\.5 s/)).toBeTruthy();
+  });
+});
+
 describe("road replay", () => {
   it("covers its frames", () => {
     expect(replaySpan(REPLAY)).toEqual([7 * H, 7 * H + 30]);
@@ -453,6 +545,25 @@ describe("RoadSimulation", () => {
     expect(params).toMatchObject({ from_s: 11 * H, to_s: 13 * H, warmup_s: 1800, seed: 1 });
     expect(scenario.lines).toHaveLength(1);
     expect(await screen.findByRole("status")).toBeTruthy();
+  });
+
+  it("asks for the conflict count when the planner ticks it", async () => {
+    const api = fakeApi();
+    render(
+      <RoadSimulation
+        api={api}
+        canRun
+        streetLines={[bus()]}
+        prefChoices={{ "street.car_emission_class": "PC_diesel_Euro-6d" }}
+        loadEngine={async () => fakeEngine() as never}
+      />,
+    );
+    fireEvent.click(screen.getByRole("checkbox", { name: /Also count conflicts/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Run on the server and save" }));
+    await waitFor(() => expect(api.start).toHaveBeenCalledTimes(1));
+    const scenario = vi.mocked(api.start).mock.calls[0]![1];
+    expect(scenario.conflicts).toEqual({ ttc_s: 1.5, drac_mps2: 3.4, pet_s: 2 });
+    expect(scenario.car_emission_class).toBe("HBEFA4/PC_diesel_Euro-6d");
   });
 
   it("runs only the ticked lines", async () => {

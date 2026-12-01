@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Emissie-intensiteit van netstroom",
     "energy.diesel_ttw_kg_co2e_per_l": "Emissies van verbrande diesel, tank-to-wheel",
     "energy.diesel_wtt_kg_co2e_per_l": "Emissies van diesel in de keten, well-to-tank",
-    "energy.diesel_kwh_per_l": "Energie-inhoud van diesel"
+    "energy.diesel_kwh_per_l": "Energie-inhoud van diesel",
+    "road.conflict_ttc_s": "Wegsimulatie, conflicten: twee voertuigen die dichter dan deze tijd bij een botsing komen, zijn in conflict",
+    "road.conflict_drac_mps2": "Wegsimulatie, conflicten: een voertuig dat harder dan dit zou moeten remmen om een botsing te vermijden, is in conflict",
+    "road.conflict_pet_s": "Wegsimulatie, conflicten: twee voertuigen die hetzelfde punt binnen deze tijd passeren, zijn in conflict",
+    "street.car_emission_class": "Wegsimulatie: emissieklasse van de auto's in het achtergrondverkeer (personenauto HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

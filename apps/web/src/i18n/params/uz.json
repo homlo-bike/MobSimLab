@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Tarmoq elektr energiyasining chiqindi intensivligi",
     "energy.diesel_ttw_kg_co2e_per_l": "Yoqilgan dizel chiqindilari, bakdan gʻildirakkacha",
     "energy.diesel_wtt_kg_co2e_per_l": "Dizelning oldingi bosqich chiqindilari, quduqdan bakkacha",
-    "energy.diesel_kwh_per_l": "Dizelning energiya miqdori"
+    "energy.diesel_kwh_per_l": "Dizelning energiya miqdori",
+    "road.conflict_ttc_s": "Yo‘l simulyatsiyasi, ziddiyatlar: to‘qnashuvga shu vaqtdan yaqin ikki transport ziddiyatda",
+    "road.conflict_drac_mps2": "Yo‘l simulyatsiyasi, ziddiyatlar: to‘qnashuvdan qochish uchun bundan qattiqroq tormoz berishi kerak bo‘lgan transport ziddiyatda",
+    "road.conflict_pet_s": "Yo‘l simulyatsiyasi, ziddiyatlar: bir nuqtadan shu vaqt ichida o‘tadigan ikki transport ziddiyatda",
+    "street.car_emission_class": "Yo‘l simulyatsiyasi: fon harakatidagi avtomobillarning chiqindi sinfi (HBEFA 4.2 yengil avtomobili)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

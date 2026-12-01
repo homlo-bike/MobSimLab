@@ -117,6 +117,18 @@ class SimOutcome:
     hotspots: dict[str, Hotspot] = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class ConflictLimits:
+    """When an encounter of two vehicles counts as a conflict (surrogate safety measures)."""
+
+    ttc_s: float = 1.5
+    """Time to collision below this, s."""
+    drac_mps2: float = 3.4
+    """Deceleration needed to avoid a crash above this, m/s²."""
+    pet_s: float = 2.0
+    """Post-encroachment time below this, s."""
+
+
 def frame_interval(vehicles: int, span_s: float, base_s: float = 2.0) -> float:
     """Seconds between replay frames, at least ``base_s``, so that samples stay below ``MAX_SAMPLES``."""
     if vehicles <= 0 or span_s <= 0:
@@ -135,6 +147,7 @@ def run_sumo(
     seed: int,
     report: Callable[[float, float], None],
     should_stop: Callable[[], bool],
+    conflicts: ConflictLimits | None = None,
 ) -> SimOutcome:
     """Run SUMO from ``begin`` until every street line vehicle has arrived, or ``end``.
 
@@ -147,6 +160,8 @@ def run_sumo(
         seed: SUMO's random seed.
         report: Gets the simulated time and ``end`` now and then.
         should_stop: True when the run must stop (cancelled, or the worker is stopping).
+        conflicts: The limits below which an encounter of two vehicles is a conflict; with ``files["ssm"]``
+            SUMO's SSM device writes them there. None: conflicts are not looked for.
 
     Returns:
         What happened.
@@ -184,6 +199,25 @@ def run_sumo(
     ]
     if files.get("additional"):
         args += ["-a", files["additional"]]
+    if files.get("ssm") and conflicts is not None:
+        # Every vehicle watches the vehicles round it; an encounter that passes a threshold is written once
+        # (from the vehicle that is behind, or second at the conflict point), with its place on the map.
+        args += [
+            "--device.ssm.probability",
+            "1",
+            "--device.ssm.measures",
+            "TTC DRAC PET",
+            "--device.ssm.thresholds",
+            f"{conflicts.ttc_s} {conflicts.drac_mps2} {conflicts.pet_s}",
+            "--device.ssm.file",
+            files["ssm"],
+            "--device.ssm.geo",
+            "true",
+            "--device.ssm.write-na",
+            "false",
+            "--device.ssm.exclude-conflict-types",
+            "foe",
+        ]
     watches = {v.id: Watch(v) for p in plans for v in p.vehicles}
     energy_ids = {v.id for p in plans if p.energy in ("battery", "trolleybus") for v in p.vehicles}
     span = end - begin
@@ -400,6 +434,215 @@ def _energy(libsumo: Any, vid: str, w: Watch, t: float, events: list[dict[str, A
                 "lonlat": [round(lon, 6), round(lat, 6)],
             }
         )
+
+
+#: SUMO's emission class of the background cars when the scenario names none (HBEFA 4.2 petrol car, Euro 6).
+CAR_EMISSION_CLASS = "HBEFA4/PC_petrol_Euro-4"
+
+#: Most streets kept in a run's list of where the cars emit most.
+EMISSION_STREETS_KEPT = 20
+
+
+def write_measures(path: str, emissions_file: str, vtype: str = "car") -> None:
+    """Write the additional file that makes SUMO add up the cars' exhaust per street over the run.
+
+    One ``edgeData`` of type ``emissions`` for vehicles of type ``vtype`` (the background cars; the street
+    lines' own energy is measured per vehicle), written once at the end of the run to ``emissions_file``.
+    """
+    root = ET.Element("additional")
+    ET.SubElement(
+        root,
+        "edgeData",
+        id="cars",
+        type="emissions",
+        file=emissions_file,
+        vTypes=vtype,
+        excludeEmpty="true",
+    )
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def read_emissions(path: str, streets: Mapping[str, tuple[str, float]]) -> dict[str, Any] | None:
+    """Add up SUMO's emission output of the cars: for the network, and per street by name.
+
+    Args:
+        path: SUMO's ``edgeData`` emission output (absolute values per edge in mg; fuel in mg).
+        streets: Per edge id its street name (empty when OSM gives none) and its length in metres.
+
+    Returns:
+        ``total`` and ``streets`` (most CO2 first, ``EMISSION_STREETS_KEPT`` at most), each with
+        ``car_km``, ``fuel_kg``, ``co2_kg``, ``nox_g`` and ``pm_g``; None when the file cannot be read.
+        Car-km are the time cars spent on the edge times their mean speed there.
+    """
+    try:
+        root = ET.parse(path).getroot()  # noqa: S314
+    except (OSError, ET.ParseError):
+        return None
+
+    def num(el: ET.Element, key: str) -> float:
+        try:
+            v = float(el.get(key, "0"))
+        except ValueError:
+            return 0.0
+        return v if math.isfinite(v) else 0.0
+
+    keys = ("car_km", "fuel_kg", "co2_kg", "nox_g", "pm_g")
+    total = dict.fromkeys(keys, 0.0)
+    by_name: dict[str, dict[str, float]] = {}
+    for el in root.iter("edge"):
+        edge = el.get("id", "")
+        name, length_m = streets.get(edge, ("", 0.0))
+        # ``traveltime`` is the time to cross the edge at the mean speed of the cars sampled there.
+        tt = num(el, "traveltime")
+        km = num(el, "sampledSeconds") * (length_m / tt) / 1000.0 if tt > 0 else 0.0
+        row = {
+            "car_km": km,
+            "fuel_kg": num(el, "fuel_abs") / 1e6,
+            "co2_kg": num(el, "CO2_abs") / 1e6,
+            "nox_g": num(el, "NOx_abs") / 1e3,
+            "pm_g": num(el, "PMx_abs") / 1e3,
+        }
+        for k in keys:
+            total[k] += row[k]
+        if name:
+            mine = by_name.setdefault(name, dict.fromkeys(keys, 0.0))
+            for k in keys:
+                mine[k] += row[k]
+
+    def rounded(d: Mapping[str, float]) -> dict[str, float]:
+        return {k: round(v, 3) for k, v in d.items()}
+
+    top = sorted(by_name.items(), key=lambda kv: (-kv[1]["co2_kg"], kv[0]))[:EMISSION_STREETS_KEPT]
+    return {
+        "total": rounded(total),
+        "streets": [{"name": n, **rounded(v)} for n, v in top if v["co2_kg"] > 0],
+    }
+
+
+#: Most places kept in a run's list of where vehicles came into conflict.
+CONFLICT_PLACES_KEPT = 20
+
+#: SUMO's encounter types by the kind of conflict they are (SSM device documentation, "Encounter types").
+_CONFLICT_KINDS: dict[int, str] = {
+    **dict.fromkeys((1, 2, 3, 18), "rear_end"),
+    **dict.fromkeys((4, 5, 6, 7, 8, 19), "merging"),
+    **dict.fromkeys((9, 10, 11, 12, 13, 14, 15, 16, 17), "crossing"),
+    20: "oncoming",
+    111: "collision",
+}
+
+#: The kinds a conflict can have, as they are counted.
+CONFLICT_KINDS = ("rear_end", "merging", "crossing", "other")
+
+
+@dataclass(frozen=True)
+class ConflictPlace:
+    """Where on the network a conflict was: a junction, or a street between junctions."""
+
+    kind: str
+    """``junction`` or ``street``."""
+    key: str
+    """What makes the place one place (the junction's id, or the street's name or edge)."""
+    name: str
+    """The street's name, or the names of the streets that meet at the junction (may be empty)."""
+    lonlat: tuple[float, float]
+    """Where it is shown: the junction, or the first conflict on the street."""
+
+
+def read_conflicts(
+    path: str,
+    limits: ConflictLimits,
+    locate: Callable[[float, float], ConflictPlace | None],
+    line_of: Mapping[str, int],
+) -> dict[str, Any] | None:
+    """Count the conflicts SUMO's SSM device wrote: for the run, by kind and by place.
+
+    A conflict is an encounter of two vehicles in which the time to collision fell below, the deceleration
+    needed to avoid a crash rose above, or the post-encroachment time fell below its limit. It is counted
+    once, at the place of the first measure that passed its limit, as rear-end (one vehicle behind the
+    other), merging (lane change or merge), crossing, or other (oncoming, collision, unknown).
+
+    Args:
+        path: The SSM output file.
+        limits: The limits the run was made with.
+        locate: The place of a longitude and latitude, or None when it is off the network.
+        line_of: Street line vehicles by id, with their line's index.
+
+    Returns:
+        ``limits``, ``total``, ``by_kind``, ``with_lines`` (conflicts a street line vehicle was in) and
+        ``places`` (most conflicts first, ``CONFLICT_PLACES_KEPT`` at most); None when the file cannot be
+        read.
+    """
+    try:
+        root = ET.parse(path).getroot()  # noqa: S314
+    except (OSError, ET.ParseError):
+        return None
+
+    def passed(el: ET.Element | None, low: bool, limit: float) -> tuple[float, float, int] | None:
+        """The measure's place and encounter type when its value passed the limit."""
+        if el is None:
+            return None
+        try:
+            value = float(el.get("value", "nan"))
+            lon, lat = (float(c) for c in el.get("position", "").split(",")[:2])
+            kind = int(el.get("type", "0"))
+        except ValueError:
+            return None
+        if not math.isfinite(value) or (value >= limit if low else value <= limit):
+            return None
+        return lon, lat, kind
+
+    by_kind = dict.fromkeys(CONFLICT_KINDS, 0)
+    places: dict[str, dict[str, Any]] = {}
+    seen: set[tuple[str, str, str]] = set()
+    total = 0
+    with_lines = 0
+    for c in root.iter("conflict"):
+        ego, foe = c.get("ego", ""), c.get("foe", "")
+        pair = (min(ego, foe), max(ego, foe), c.get("begin", ""))
+        if pair in seen:
+            continue
+        hit = (
+            passed(c.find("minTTC"), True, limits.ttc_s)
+            or passed(c.find("maxDRAC"), False, limits.drac_mps2)
+            or passed(c.find("PET"), True, limits.pet_s)
+        )
+        if hit is None:
+            continue
+        seen.add(pair)
+        lon, lat, code = hit
+        kind = _CONFLICT_KINDS.get(code, "other")
+        kind = kind if kind in CONFLICT_KINDS else "other"
+        total += 1
+        by_kind[kind] += 1
+        lines = {line_of[v] for v in (ego, foe) if v in line_of}
+        if lines:
+            with_lines += 1
+        place = locate(lon, lat)
+        if place is None:
+            continue
+        key = f"{place.kind}:{place.key}"
+        at = places.get(key)
+        if at is None:
+            at = places[key] = {
+                "kind": place.kind,
+                "name": place.name,
+                "lonlat": [round(place.lonlat[0], 6), round(place.lonlat[1], 6)],
+                "n": 0,
+                **dict.fromkeys(CONFLICT_KINDS, 0),
+                "lines": set(),
+            }
+        at["n"] += 1
+        at[kind] += 1
+        at["lines"] |= lines
+    top = sorted(places.items(), key=lambda kv: (-kv[1]["n"], kv[0]))[:CONFLICT_PLACES_KEPT]
+    return {
+        "limits": {"ttc_s": limits.ttc_s, "drac_mps2": limits.drac_mps2, "pet_s": limits.pet_s},
+        "total": total,
+        "by_kind": by_kind,
+        "with_lines": with_lines,
+        "places": [{**p, "lines": sorted(p["lines"])} for _, p in top],
+    }
 
 
 def read_stops(path: str) -> list[dict[str, str]]:

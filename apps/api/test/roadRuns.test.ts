@@ -80,6 +80,20 @@ describe("road scenario", () => {
     expect(roadScenario.safeParse(scenario()).success).toBe(true);
   });
 
+  it("takes the cars' emission class and the conflict limits, and refuses others", () => {
+    const ok = { ...scenario(), car_emission_class: "HBEFA4/PC_diesel_Euro-6d" };
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    expect(
+      roadScenario.safeParse({ ...ok, conflicts: { ttc_s: 1.5, drac_mps2: 3.4, pet_s: 2 } }).success,
+    ).toBe(true);
+    expect(roadScenario.safeParse({ ...ok, car_emission_class: "PHEMlight/PKW_G_EU4" }).success).toBe(false);
+    expect(roadScenario.safeParse({ ...ok, car_emission_class: 'HBEFA4/PC_"><x' }).success).toBe(false);
+    expect(roadScenario.safeParse({ ...ok, conflicts: { ttc_s: 1.5 } }).success).toBe(false);
+    expect(roadScenario.safeParse({ ...ok, conflicts: { ttc_s: 0, drac_mps2: 3.4, pet_s: 2 } }).success).toBe(
+      false,
+    );
+  });
+
   it("needs a leg for every point and at least one line", () => {
     const bad = scenario();
     bad.lines[0]!.legs = [LEG];

@@ -11,7 +11,7 @@ import { fullTiming } from "../street-lines/modes";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
 import { lineServiceDay } from "../street-lines/service";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
-import type { PreferencesDoc } from "../../workspace/preferences";
+import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
 import { central } from "./params";
 import type { Energy, RoadDepot, RoadLine, RoadScenario } from "./types";
 
@@ -132,6 +132,21 @@ export function roadDepot(
   };
 }
 
+/** The emission model of SUMO whose passenger car classes `street.car_emission_class` names. */
+const EMISSION_MODEL = "HBEFA4";
+
+/**
+ * Purpose: SUMO's emission class of the background cars: the project's choice, else the assumption library's
+ * (`street.car_emission_class`), with the model's prefix.
+ */
+export function carEmissionClass(choices: PreferencesDoc["choices"] | undefined): string {
+  const p = LIBRARY_PARAMS.find((x) => x.id === "street.car_emission_class");
+  const lib = p ? paramLibrary(p, "*") : "";
+  const own = choices?.["street.car_emission_class"];
+  const pick = own && (p?.options ?? []).includes(own) ? own : typeof lib === "string" ? lib : "";
+  return `${EMISSION_MODEL}/${pick}`;
+}
+
 /**
  * Purpose: the whole scenario of a road run for the period `[from, to)` with `warmup` seconds of service
  * before it. Lines the planner did not tick are left out without a message, and so are the depots only they
@@ -144,6 +159,10 @@ export function buildScenario(input: {
   /** The GIS tab's junction setups: traffic lights given to or taken from junctions. */
   junctions?: readonly JunctionSetup[];
   prefs: PreferencesDoc["values"] | undefined;
+  /** The project's choices among the library's options (the cars' emission class); absent: the library's. */
+  choices?: PreferencesDoc["choices"];
+  /** Also count the conflicts between vehicles (slower run). */
+  conflicts?: boolean;
   from: number;
   to: number;
   warmup: number;
@@ -201,6 +220,16 @@ export function buildScenario(input: {
         peaks: projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]),
       },
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
+      car_emission_class: carEmissionClass(input.choices),
+      ...(input.conflicts
+        ? {
+            conflicts: {
+              ttc_s: central("road.conflict_ttc_s", "*", prefs),
+              drac_mps2: central("road.conflict_drac_mps2", "*", prefs),
+              pet_s: central("road.conflict_pet_s", "*", prefs),
+            },
+          }
+        : {}),
     },
     skipped,
     noDepot,

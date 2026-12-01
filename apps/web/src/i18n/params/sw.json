@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Kiwango cha uzalishaji wa hewa chafu wa umeme wa gridi",
     "energy.diesel_ttw_kg_co2e_per_l": "Uzalishaji wa hewa chafu wa dizeli inayochomwa, tanki-hadi-gurudumu",
     "energy.diesel_wtt_kg_co2e_per_l": "Uzalishaji wa hewa chafu wa dizeli kabla ya matumizi, kisima-hadi-tanki",
-    "energy.diesel_kwh_per_l": "Kiasi cha nishati katika dizeli"
+    "energy.diesel_kwh_per_l": "Kiasi cha nishati katika dizeli",
+    "road.conflict_ttc_s": "Uigaji wa barabara, migongano ya karibu: magari mawili yaliyo karibu na kugongana kuliko muda huu yako katika mgongano wa karibu",
+    "road.conflict_drac_mps2": "Uigaji wa barabara, migongano ya karibu: gari linalolazimika kufunga breki kwa nguvu zaidi ya hii ili kuepuka kugongana liko katika mgongano wa karibu",
+    "road.conflict_pet_s": "Uigaji wa barabara, migongano ya karibu: magari mawili yanayopita sehemu moja ndani ya muda huu yako katika mgongano wa karibu",
+    "street.car_emission_class": "Uigaji wa barabara: daraja la moshi la magari ya trafiki ya nyuma (gari la abiria la HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

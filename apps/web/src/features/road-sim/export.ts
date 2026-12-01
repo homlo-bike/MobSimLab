@@ -86,6 +86,36 @@ export function roadTables(result: RoadResult, replay: Replay | null): RoadTable
       geometry: ["point", (h) => h.lonlat],
     }),
   ];
+  if (result.conflicts) {
+    tables.push(
+      table("conflicts", result.conflicts.places, {
+        kind: ["text", (c) => c.kind],
+        street: ["text", (c) => c.name || null],
+        conflicts: ["int", (c) => c.n],
+        rear_end: ["int", (c) => c.rear_end],
+        merging: ["int", (c) => c.merging],
+        crossing: ["int", (c) => c.crossing],
+        other: ["int", (c) => c.other],
+        lines: ["text", (c) => c.lines.map((i) => lineName.get(i) ?? `${i}`).join(", ")],
+        geometry: ["point", (c) => c.lonlat],
+      }),
+    );
+  }
+  if (result.emissions) {
+    const e = result.emissions;
+    // The whole network first (no street name), then the streets with the most CO2.
+    tables.push(
+      table("car_emissions", [{ name: null as string | null, ...e.total }, ...e.streets], {
+        street: ["text", (x) => x.name],
+        emission_class: ["text", () => e.model],
+        car_km: ["double", (x) => x.car_km],
+        fuel_kg: ["double", (x) => x.fuel_kg],
+        co2_kg: ["double", (x) => x.co2_kg],
+        nox_g: ["double", (x) => x.nox_g],
+        pm10_g: ["double", (x) => x.pm_g],
+      }),
+    );
+  }
   if (replay) {
     const names = new Map(replay.lines.map((l) => [l.index, l.name]));
     const samples: { v: Replay["vehicles"][number]; i: number }[] = [];

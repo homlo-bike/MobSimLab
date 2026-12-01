@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Izinga lokukhishwa kwamagesi kagesi wegridi",
     "energy.diesel_ttw_kg_co2e_per_l": "Ukukhishwa kwamagesi kadizili oshisiwe, ithangi-kuya-esondweni",
     "energy.diesel_wtt_kg_co2e_per_l": "Ukukhishwa kwamagesi kadizili ngaphambi kokusetshenziswa, umthombo-kuya-ethangini",
-    "energy.diesel_kwh_per_l": "Okuqukethwe kwamandla kudizili"
+    "energy.diesel_kwh_per_l": "Okuqukethwe kwamandla kudizili",
+    "road.conflict_ttc_s": "Ukulingisa umgwaqo, ukushayisana okuseduze: izimoto ezimbili eziseduze nokushayisana kunalesi sikhathi zisekushayisaneni okuseduze",
+    "road.conflict_drac_mps2": "Ukulingisa umgwaqo, ukushayisana okuseduze: imoto okuzodingeka ibhuleke kakhulu kunalokhu ukuze igweme ukushayisana isekushayisaneni okuseduze",
+    "road.conflict_pet_s": "Ukulingisa umgwaqo, ukushayisana okuseduze: izimoto ezimbili ezidlula endaweni eyodwa phakathi kwalesi sikhathi zisekushayisaneni okuseduze",
+    "street.car_emission_class": "Ukulingisa umgwaqo: isigaba sentuthu sezimoto zethrafikhi yangemuva (imoto yabagibeli ye-HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

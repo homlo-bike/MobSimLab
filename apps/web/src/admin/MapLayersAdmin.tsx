@@ -3,6 +3,7 @@ import { formatDateTime, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { refreshServerBasemaps } from "../map/basemaps";
 import { get, send } from "../session/api";
+import { type Catalogue, type CatalogueService, MapServiceCatalogue } from "./MapServiceCatalogue";
 import { PluginWindow, type ServiceLink, useWindowRun } from "./PluginWindow";
 
 type Kind = "wms" | "wmts" | "xyz";
@@ -59,6 +60,30 @@ function serviceLinks(services: readonly MapLayerService[]): ServiceLink[] {
   return [...out.values()];
 }
 
+/** The address of a service as the list shows it: host and path, without the query. */
+function shownAddress(url: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.host}${decodeURI(u.pathname)}`;
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Purpose: whether a service of the catalogue is already among the map layers: the same address and, for a WMS,
+ * its layer.
+ */
+export function alreadyAdded(services: readonly MapLayerService[], c: CatalogueService): boolean {
+  const address = shownAddress(c.url);
+  return services.some(
+    (s) =>
+      s.kind === c.kind &&
+      s.address === address &&
+      (c.kind === "xyz" || s.layers.some((l) => l.id === c.layer)),
+  );
+}
+
 /** A change to a service that waits for Accept changes. */
 type Pending = { hidden?: boolean; remove?: boolean };
 
@@ -73,10 +98,13 @@ export function MapLayersConfig({
   csrfToken,
   meta,
   onClose,
+  loadCatalogue,
 }: {
   csrfToken: string;
   meta: string;
   onClose: () => void;
+  /** The catalogue of public services; tests pass their own. */
+  loadCatalogue?: () => Promise<Catalogue>;
 }) {
   const { t } = useI18n();
   const [runOk, error] = useWindowRun();
@@ -164,6 +192,28 @@ export function MapLayersConfig({
         setFound(null);
         setPicked([]);
         // Open maps offer the new layers at once, without a reload.
+        void refreshServerBasemaps();
+      } finally {
+        setBusy(false);
+      }
+    });
+  };
+
+  /** Add a service of the catalogue with its layer, name and attribution; MobSimLab reads the service first. */
+  const addPreset = (c: CatalogueService) => {
+    setBusy(true);
+    void run(async () => {
+      try {
+        const r = await send<{ services: MapLayerService[] }>("POST", "/api/admin/map-layers", csrfToken, {
+          kind: c.kind,
+          url: c.url,
+          auth: { type: "none" },
+          name: c.name.slice(0, 100).trim(),
+          attribution: c.attribution,
+          showAs: c.showAs,
+          layers: [c.kind === "xyz" ? "tiles" : c.layer],
+        });
+        setServices(r.services);
         void refreshServerBasemaps();
       } finally {
         setBusy(false);
@@ -317,6 +367,12 @@ export function MapLayersConfig({
           })}
         </ul>
       )}
+      <MapServiceCatalogue
+        added={(c) => alreadyAdded(services, c)}
+        busy={busy}
+        onAdd={addPreset}
+        {...(loadCatalogue ? { load: loadCatalogue } : {})}
+      />
       <form onSubmit={read} className="flex flex-col gap-2" aria-label={t("maplayers.add")}>
         <h3 className="m-0 mt-2 font-semibold">{t("maplayers.add")}</h3>
         <div className="flex flex-wrap gap-2">

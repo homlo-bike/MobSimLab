@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Emissionsintensität des Netzstroms",
     "energy.diesel_ttw_kg_co2e_per_l": "Dieselemissionen bei der Verbrennung, Tank-to-Wheel",
     "energy.diesel_wtt_kg_co2e_per_l": "Vorgelagerte Dieselemissionen, Well-to-Tank",
-    "energy.diesel_kwh_per_l": "Energiegehalt von Diesel"
+    "energy.diesel_kwh_per_l": "Energiegehalt von Diesel",
+    "road.conflict_ttc_s": "Straßensimulation, Konflikte: Zwei Fahrzeuge, die einem Zusammenstoß näher als diese Zeit kommen, sind im Konflikt",
+    "road.conflict_drac_mps2": "Straßensimulation, Konflikte: Ein Fahrzeug, das stärker als so bremsen müsste, um einen Zusammenstoß zu vermeiden, ist im Konflikt",
+    "road.conflict_pet_s": "Straßensimulation, Konflikte: Zwei Fahrzeuge, die denselben Punkt innerhalb dieser Zeit passieren, sind im Konflikt",
+    "street.car_emission_class": "Straßensimulation: Emissionsklasse der Autos im Hintergrundverkehr (Pkw nach HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

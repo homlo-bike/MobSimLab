@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Yawan hayaƙin iskar gas na wutar lantarkin grid",
     "energy.diesel_ttw_kg_co2e_per_l": "Hayaƙin dizal da aka ƙone, tanki-zuwa-taya",
     "energy.diesel_wtt_kg_co2e_per_l": "Hayaƙin dizal na kafin amfani, rijiya-zuwa-tanki",
-    "energy.diesel_kwh_per_l": "Yawan makamashi a cikin dizal"
+    "energy.diesel_kwh_per_l": "Yawan makamashi a cikin dizal",
+    "road.conflict_ttc_s": "Kwaikwayon hanya, rikice-rikice: motoci biyu da suka fi wannan lokaci kusa da karo suna cikin rikici",
+    "road.conflict_drac_mps2": "Kwaikwayon hanya, rikice-rikice: motar da za ta buƙaci taka birki fiye da wannan don guje wa karo tana cikin rikici",
+    "road.conflict_pet_s": "Kwaikwayon hanya, rikice-rikice: motoci biyu da ke wuce wuri ɗaya cikin wannan lokaci suna cikin rikici",
+    "street.car_emission_class": "Kwaikwayon hanya: ajin hayaƙin motocin zirga-zirgar baya (motar fasinja ta HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

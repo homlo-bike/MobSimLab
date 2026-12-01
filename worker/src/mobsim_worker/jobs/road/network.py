@@ -285,6 +285,7 @@ class RoadNet:
         self.net: Any = sumolib.net.readNet(net_file, withInternal=False, withPrograms=True)
         self._sumolib = sumolib
         self._paths: dict[tuple[str, str], tuple[str, ...] | None] = {}
+        self._junctions: dict[tuple[int, int], list[Any]] | None = None
         _keep_allowed_outgoing(self.net)
 
     def xy(self, p: LonLat) -> tuple[float, float]:
@@ -357,6 +358,52 @@ class RoadNet:
                 )
             out.extend(gap[1:])
         return out
+
+    def junction_near(self, p: LonLat, within_m: float = 25.0) -> tuple[str, str, LonLat] | None:
+        """Return the junction nearest a point: its id, the streets that meet there, and where it is.
+
+        Only nodes where three or more streets' edges meet count (not a bend or a lane change point), within
+        ``within_m`` of the point. None when there is none.
+        """
+        cell = 50.0
+        if self._junctions is None:
+            grid: dict[tuple[int, int], list[Any]] = {}
+            for n in self.net.getNodes():
+                ends = {e.getFromNode().getID() for e in n.getIncoming()}
+                ends |= {e.getToNode().getID() for e in n.getOutgoing()}
+                if len(ends - {n.getID()}) < 3:
+                    continue
+                x, y = n.getCoord()[:2]
+                grid.setdefault((int(x // cell), int(y // cell)), []).append(n)
+            self._junctions = grid
+        x, y = self.xy(p)
+        best: tuple[float, Any] | None = None
+        cx, cy = int(x // cell), int(y // cell)
+        for i in (cx - 1, cx, cx + 1):
+            for j in (cy - 1, cy, cy + 1):
+                for n in self._junctions.get((i, j), ()):
+                    nx, ny = n.getCoord()[:2]
+                    d = math.hypot(nx - x, ny - y)
+                    if d <= within_m and (best is None or d < best[0]):
+                        best = (d, n)
+        if best is None:
+            return None
+        node = best[1]
+        names = sorted(
+            {str(e.getName() or "").strip() for e in (*node.getIncoming(), *node.getOutgoing())} - {""}
+        )
+        nx, ny = node.getCoord()[:2]
+        return str(node.getID()), " / ".join(names), self.lonlat(nx, ny)
+
+    def street_near(self, p: LonLat, within_m: float = 30.0) -> tuple[str, str] | None:
+        """Return the street nearest a point: what tells it apart (its name, else its edge) and its name."""
+        x, y = self.xy(p)
+        near = self.net.getNeighboringEdges(x, y, within_m)
+        if not near:
+            return None
+        edge = min(near, key=lambda ed: (ed[1], ed[0].getID()))[0]
+        name = str(edge.getName() or "").strip()
+        return name or str(edge.getID()).lstrip("-").split("#")[0], name
 
     def street(self, edge: Any) -> str:
         """Name an edge for a planner: its street name, or the OSM way it comes from."""
