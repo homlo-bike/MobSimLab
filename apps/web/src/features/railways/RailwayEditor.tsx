@@ -318,7 +318,11 @@ export function RailwayEditor({
     setDraftState(value);
   }, []);
   const [cursor, setCursor] = useState<Cursor | null>(null);
-  const [tool, setTool] = useState<RailTool>(() => (optsKey && inHand.get(optsKey)?.tool) || "station");
+  // A drawing with stations in it opens with Select in hand, so a stray click on the map does not place a
+  // station (Syria test, B075); an empty one opens with the station tool, the first thing to draw.
+  const [tool, setTool] = useState<RailTool>(
+    () => (optsKey && inHand.get(optsKey)?.tool) || (initial?.stations?.length ? "select" : "station"),
+  );
   // Whether this editor takes over from one just closed by undo or redo (see `inHand`).
   const resumed = useRef(!!optsKey && inHand.has(optsKey));
   useEffect(() => {

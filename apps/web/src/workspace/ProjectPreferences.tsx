@@ -28,7 +28,7 @@ import { EMPTY_FLEET, type FleetDoc } from "../features/fleet/model";
 import type { SavedDepot } from "../features/depots/types";
 import { CalendarSection } from "./CalendarSection";
 import { ClimateSection } from "./ClimateSection";
-import { ParametersSection } from "./Parameters";
+import { ParametersSection, ParamSearch } from "./Parameters";
 import { AssumptionsReportSection } from "./AssumptionsReport";
 import { roadValue } from "../features/road-sim/params";
 import { DemandParamsSection } from "./DemandParams";
@@ -554,108 +554,114 @@ function PreferencesLayout({
   const count = (g: GroupId) => sections.filter((s) => s.group === g && matches.has(s.id)).length;
   const groupTitle = (g: GroupId) => t(GROUPS.find((x) => x.id === g)!.title);
 
+  const paramSearch = useMemo(
+    () => ({ search: needle, searchText: (text: string) => searchText(text, language) }),
+    [needle, language],
+  );
   return (
-    <div ref={scroller} className="h-full overflow-y-auto bg-slate-50">
-      <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:px-8 md:pt-10">
-        <p className="text-slate-600">{t("prefs.intro")}</p>
-        <div ref={top} className="md:mt-2 md:flex md:items-start md:gap-8">
-          <nav
-            aria-label={t("prefs.navLabel")}
-            className="sticky top-0 z-10 -mx-4 border-b border-slate-200 bg-slate-50 px-4 pb-2 pt-3 md:top-0 md:mx-0 md:w-60 md:shrink-0 md:border-0 md:px-0 md:pt-6 md:pb-0"
-          >
-            <label htmlFor={searchId} className="sr-only">
-              {t("prefs.search")}
-            </label>
-            <div className="field">
-              <input
-                id={searchId}
-                type="search"
-                value={query}
-                placeholder={t("prefs.search")}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  toTop();
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setQuery("");
-                }}
-              />
-            </div>
-            <ul className="m-0 mt-2 flex list-none gap-1.5 overflow-x-auto p-0 pb-1 md:mt-3 md:flex-col md:gap-0.5 md:overflow-visible md:pb-0">
-              {GROUPS.map((g) => {
-                const current = !searching && g.id === group;
-                const n = searching ? count(g.id) : 0;
-                return (
-                  <li key={g.id} className="shrink-0">
-                    <button
-                      type="button"
-                      aria-current={current ? "true" : undefined}
-                      onClick={() => setGroup(g.id)}
-                      className={`flex min-h-10 w-full items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-start text-sm md:rounded-lg md:border-0 md:px-3 md:whitespace-normal ${
-                        current
-                          ? "border-slate-800 bg-slate-800 font-semibold text-white"
-                          : searching && n === 0
-                            ? "border-slate-200 bg-white text-slate-400 md:bg-transparent"
-                            : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:bg-transparent"
-                      }`}
-                    >
-                      <span className="flex-1">{t(g.title)}</span>
-                      {searching && n > 0 && (
-                        <span className="rounded-full bg-blue-100 px-2 text-xs font-semibold text-blue-800">
-                          {n}
-                        </span>
-                      )}
-                    </button>
-                    {current && (
-                      <ul className="m-0 hidden list-none border-s border-slate-200 py-1 ps-0 ms-3 md:block">
-                        {sections
-                          .filter((s) => s.group === g.id)
-                          .map((s) => (
-                            <li key={s.id}>
-                              <button
-                                type="button"
-                                onClick={() => jump(s.id)}
-                                className="block min-h-9 w-full rounded-e-lg px-3 py-1.5 text-start text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                              >
-                                {t(s.title)}
-                              </button>
-                            </li>
-                          ))}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-          <div className="min-w-0 max-w-3xl flex-1">
-            {searching && matches.size === 0 && (
-              <p
-                role="status"
-                className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 text-slate-600 md:p-6"
-              >
-                {t("prefs.searchNone", { query: query.trim() })}
-              </p>
-            )}
-            {sections.map((s) => (
-              <div key={s.id} hidden={!shown(s)} className="scroll-mt-32 md:scroll-mt-0">
-                {searching && (
-                  <p className="mt-6 -mb-4 text-xs font-semibold text-slate-500">{groupTitle(s.group)}</p>
-                )}
-                <div
-                  ref={(el) => {
-                    if (el) bodies.current.set(s.id, el);
-                    else bodies.current.delete(s.id);
+    <ParamSearch.Provider value={paramSearch}>
+      <div ref={scroller} className="h-full overflow-y-auto bg-slate-50">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:px-8 md:pt-10">
+          <p className="text-slate-600">{t("prefs.intro")}</p>
+          <div ref={top} className="md:mt-2 md:flex md:items-start md:gap-8">
+            <nav
+              aria-label={t("prefs.navLabel")}
+              className="sticky top-0 z-10 -mx-4 border-b border-slate-200 bg-slate-50 px-4 pb-2 pt-3 md:top-0 md:mx-0 md:w-60 md:shrink-0 md:border-0 md:px-0 md:pt-6 md:pb-0"
+            >
+              <label htmlFor={searchId} className="sr-only">
+                {t("prefs.search")}
+              </label>
+              <div className="field">
+                <input
+                  id={searchId}
+                  type="search"
+                  value={query}
+                  placeholder={t("prefs.search")}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    toTop();
                   }}
-                >
-                  {s.node}
-                </div>
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setQuery("");
+                  }}
+                />
               </div>
-            ))}
+              <ul className="m-0 mt-2 flex list-none gap-1.5 overflow-x-auto p-0 pb-1 md:mt-3 md:flex-col md:gap-0.5 md:overflow-visible md:pb-0">
+                {GROUPS.map((g) => {
+                  const current = !searching && g.id === group;
+                  const n = searching ? count(g.id) : 0;
+                  return (
+                    <li key={g.id} className="shrink-0">
+                      <button
+                        type="button"
+                        aria-current={current ? "true" : undefined}
+                        onClick={() => setGroup(g.id)}
+                        className={`flex min-h-10 w-full items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-start text-sm md:rounded-lg md:border-0 md:px-3 md:whitespace-normal ${
+                          current
+                            ? "border-slate-800 bg-slate-800 font-semibold text-white"
+                            : searching && n === 0
+                              ? "border-slate-200 bg-white text-slate-400 md:bg-transparent"
+                              : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:bg-transparent"
+                        }`}
+                      >
+                        <span className="flex-1">{t(g.title)}</span>
+                        {searching && n > 0 && (
+                          <span className="rounded-full bg-blue-100 px-2 text-xs font-semibold text-blue-800">
+                            {n}
+                          </span>
+                        )}
+                      </button>
+                      {current && (
+                        <ul className="m-0 hidden list-none border-s border-slate-200 py-1 ps-0 ms-3 md:block">
+                          {sections
+                            .filter((s) => s.group === g.id)
+                            .map((s) => (
+                              <li key={s.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => jump(s.id)}
+                                  className="block min-h-9 w-full rounded-e-lg px-3 py-1.5 text-start text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                >
+                                  {t(s.title)}
+                                </button>
+                              </li>
+                            ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div className="min-w-0 max-w-3xl flex-1">
+              {searching && matches.size === 0 && (
+                <p
+                  role="status"
+                  className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 text-slate-600 md:p-6"
+                >
+                  {t("prefs.searchNone", { query: query.trim() })}
+                </p>
+              )}
+              {sections.map((s) => (
+                <div key={s.id} hidden={!shown(s)} className="scroll-mt-32 md:scroll-mt-0">
+                  {searching && (
+                    <p className="mt-6 -mb-4 text-xs font-semibold text-slate-500">{groupTitle(s.group)}</p>
+                  )}
+                  <div
+                    ref={(el) => {
+                      if (el) bodies.current.set(s.id, el);
+                      else bodies.current.delete(s.id);
+                    }}
+                  >
+                    {s.node}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </ParamSearch.Provider>
   );
 }
 

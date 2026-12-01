@@ -372,6 +372,8 @@ export const editorsFr = {
   "rail.crossingsWhereLoaded": "Les passages à niveau ne sont trouvés que là où les rues sont chargées.",
   "rail.joinsWhereLoaded":
     "Une nouvelle voie ne se raccorde aux voies existantes que là où elles sont chargées.",
+  "rail.existingWhereLoaded":
+    "Les vérifications par rapport aux voies ferrées existantes ne couvrent que les parties de la carte chargées jusqu’ici : leur nombre change quand vous déplacez la carte.",
   "rail.moveMap": "Déplacez la carte pour réessayer.",
   "rail.pick.clickStation": "Cliquez sur une station pour l’ajouter à la ligne.",
   "rail.pick.thisStation": "Cette station",

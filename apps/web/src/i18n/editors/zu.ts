@@ -372,6 +372,8 @@ export const editorsZu = {
   "rail.railsFailed": "Abanye ojantshi abakhona abalayishanga.",
   "rail.crossingsWhereLoaded": "Iziwela zitholakala kuphela lapho imigwaqo ilayishiwe khona.",
   "rail.joinsWhereLoaded": "Ujantshi omusha uxhumana nojantshi abakhona kuphela lapho belayishiwe khona.",
+  "rail.existingWhereLoaded":
+    "Ukuhlolwa okuqhathaniswa nojantshi abakhona kumboza kuphela izingxenye zebalazwe ezilayishiwe kuze kube manje: inani lakho liyashintsha uma uhambisa ibalazwe.",
   "rail.moveMap": "Hambisa imephu ukuze uzame futhi.",
   "rail.pick.clickStation": "Chofoza isiteshi ukuze usengeze emugqeni.",
   "rail.pick.thisStation": "Lesi siteshi",
