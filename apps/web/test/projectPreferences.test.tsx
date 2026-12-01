@@ -62,6 +62,17 @@ describe("Project preferences navigation", () => {
     expect(headings()).toContain("Road simulation");
     expect(headings()).not.toContain("Project");
 
+    // A parameter of a group not shown in All parameters is found, and its group shown (B086).
+    fireEvent.change(screen.getByLabelText("Search preferences"), {
+      target: { value: "timetable.max_terminal_wait_min" },
+    });
+    expect(headings()).toContain("All parameters");
+    expect(
+      screen.getByLabelText(/^Longest a vehicle waits at a terminal for its next trip/, {
+        selector: "input",
+      }),
+    ).toBeTruthy();
+
     fireEvent.change(screen.getByLabelText("Search preferences"), { target: { value: "zzzz nothing" } });
     expect(screen.getByRole("status").textContent).toBe("Nothing matches “zzzz nothing”.");
   });
