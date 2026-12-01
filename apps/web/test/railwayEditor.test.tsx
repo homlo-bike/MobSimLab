@@ -805,6 +805,7 @@ function fakeMap(center: { lng: number; lat: number } = { lng: ORIGIN[0], lat: O
     if (fs.length === 0) handlers.delete(t);
     else handlers.set(t, (ev) => fs.forEach((f) => f(ev)));
   };
+  const canvas = { style: {} as CSSStyleDeclaration };
   const map = {
     on: (t: string, f: (ev: unknown) => void) => {
       listeners.set(t, [...(listeners.get(t) ?? []), f]);
@@ -825,7 +826,8 @@ function fakeMap(center: { lng: number; lat: number } = { lng: ORIGIN[0], lat: O
     getSource: () => undefined,
     getLayer: () => undefined,
     queryRenderedFeatures: () => [],
-    getCanvas: () => ({ style: {} as CSSStyleDeclaration }),
+    getCanvas: () => canvas,
+    isMoving: () => false,
     doubleClickZoom: { disable: vi.fn(), enable: vi.fn() },
     dragPan: { disable: vi.fn(), enable: vi.fn() },
     boxZoom: { disable: vi.fn(), enable: vi.fn() },
@@ -1098,6 +1100,65 @@ describe("Railway editor", () => {
     act(() => handlers.get("mouseup")!({}));
     await waitFor(() => expect(onDocChange.mock.calls.length).toBe(calls + 1));
     expect(x()).toBeGreaterThan(15);
+  });
+
+  it("says what a clicked error or warning marker is about, closes on a click elsewhere, and points at what a click picks", async () => {
+    const [saved] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    const { map, handlers } = fakeMap();
+    const m = map as unknown as {
+      getLayer: () => unknown;
+      queryRenderedFeatures: (b: unknown, o: { layers: string[] }) => unknown[];
+    };
+    let under: "marker" | "nothing" = "marker";
+    m.getLayer = () => ({});
+    m.queryRenderedFeatures = (_b, o) =>
+      under === "marker" && o.layers.includes("rd-issues-error") ? [{ properties: { n: 0, ref: null } }] : [];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    const at = { lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 50, y: 50 } };
+    const frame = () => act(async () => await new Promise((r) => requestAnimationFrame(() => r())));
+
+    // The hand points over a marker (or a track, station, switch or signal), and is the map's own elsewhere.
+    act(() => handlers.get("mousemove")!(at));
+    await frame();
+    expect(map.getCanvas().style.cursor).toBe("pointer");
+    under = "nothing";
+    act(() => handlers.get("mousemove")!({ ...at, point: { x: 60, y: 60 } }));
+    await frame();
+    expect(map.getCanvas().style.cursor).toBe("");
+
+    under = "marker";
+    act(() => handlers.get("click")!(at));
+    const pop = await screen.findByRole("dialog", { name: "Checks" });
+    // The same text as the first finding in the Checks list.
+    expect(pop.textContent!.length).toBeGreaterThan(5);
+    // Clicks inside keep it; a click anywhere else dismisses it.
+    fireEvent.pointerDown(pop);
+    expect(screen.getByRole("dialog", { name: "Checks" })).toBe(pop);
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("dialog", { name: "Checks" })).toBeNull();
+    // Escape and × close it too.
+    act(() => handlers.get("click")!(at));
+    await screen.findByRole("dialog", { name: "Checks" });
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Checks" })).toBeNull();
+    act(() => handlers.get("click")!(at));
+    fireEvent.click(await screen.findByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog", { name: "Checks" })).toBeNull();
   });
 
   it("names the station tracks the next click joins where connection points overlap, unless switched off", async () => {
