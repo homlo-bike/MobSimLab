@@ -48,15 +48,15 @@ pub use demand::{
     FrequencySuggestion, Period, PeriodKind, CLOCK_FACE_HEADWAYS_S,
 };
 pub use journeys::{journey_timetable, JourneyTimetable, RouteInfo};
-pub use line::{resolve, Call, LineSpec, Pick};
+pub use line::{resolve, Call, Chain, LineSpec, Pick};
 pub use network::{check_lines, plan_findings, Finding};
 pub use path::{find_path, reached_stations, FoundPath, Place};
 pub use plan::{plan, CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind};
 pub use published::{gtfs_time, publish, Published, StopRow, StopTimeRow, TripRow};
 pub use report::{report, HourCapacity, MaxCapacity, Report};
 pub use service::{
-    line_spec, line_spec_with_roles, publish_service, publish_service_with, service_bands,
-    station_reachable, train_params, train_params_with, BlockRun, LineReport, PublishOptions,
-    Reach, SectionTrains, ServiceLine, ServicePublication, ServiceVehicle, ShiftedTrip, StationKm,
-    UnplacedTrip, VehicleBlock,
+    line_parts, line_spec, line_spec_with_roles, publish_service, publish_service_with,
+    service_bands, station_reachable, train_params, train_params_with, BlockRun, LineReport,
+    PublishOptions, Reach, SectionTrains, ServiceLine, ServicePublication, ServiceVehicle,
+    ShiftedTrip, StationKm, UnplacedTrip, VehicleBlock,
 };

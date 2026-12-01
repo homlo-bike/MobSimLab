@@ -74,6 +74,8 @@ fn all_stops() -> ServiceLine {
         accel_ms2: None,
         decel_ms2: None,
         supplement_share: None,
+        reverse_at: Vec::new(),
+        reverse_s: None,
     }
 }
 

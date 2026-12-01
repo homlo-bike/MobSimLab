@@ -173,6 +173,9 @@ export const editorsYo = {
   "rail.box": "àpótí {length} × {width}",
   "rail.platformLength": "Gígùn pẹpẹ",
   "rail.rotation": "Yíyí",
+  "rail.checking": "ń ṣàyẹ̀wò…",
+  "rail.rotationHint":
+    "Ní òdìkejì aago láti ìlà oòrùn (0° ìlà oòrùn, 90° àríwá): ìtọ́sọ́nà kọ́ńpáàsì {bearing}°.",
   "rail.trackN": "Ojú irin {id}",
   "rail.trackName": "Orúkọ ojú irin",
   "rail.singleTrack": "ojú irin ẹyọ kan",
@@ -294,6 +297,8 @@ export const editorsYo = {
   "rail.line.turnback": "Ìpadà tó kúrú jù ní àwọn òpin",
   "rail.line.recovery": "Àlàfo ìmúpadàbọ̀sípò",
   "rail.line.stopDwell": "Ìdúró ní {name}, ìṣ (òfo: ti ọ̀nà)",
+  "rail.line.reverseHere": "Àwọn ọkọ̀ ojú irin ń yí ọ̀nà padà ní {name}",
+  "rail.line.reverseTime": "Àkókò láti yí ọ̀nà padà",
   "rail.line.trainFacts": "Gígùn ọkọ̀ {length} · {speed} km/h · ààyè {places}",
   "rail.line.first": "Ìlọ àkọ́kọ́",
   "rail.line.last": "Ìlọ ìkẹyìn",

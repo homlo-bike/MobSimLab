@@ -189,6 +189,9 @@ export const editorsEs = {
   "rail.box": "cajón {length} × {width}",
   "rail.platformLength": "Longitud del andén",
   "rail.rotation": "Rotación",
+  "rail.checking": "comprobando…",
+  "rail.rotationHint":
+    "En sentido antihorario desde el este (0° este, 90° norte): rumbo de brújula {bearing}°.",
   "rail.trackN": "Vía {id}",
   "rail.trackName": "Nombre de la vía",
   "rail.singleTrack": "vía sencilla",
@@ -316,6 +319,8 @@ export const editorsEs = {
   "rail.line.turnback": "Retorno mínimo en los extremos",
   "rail.line.recovery": "Margen de recuperación",
   "rail.line.stopDwell": "Parada en {name}, s (vacío: la de la línea)",
+  "rail.line.reverseHere": "Los trenes cambian de sentido en {name}",
+  "rail.line.reverseTime": "Tiempo para cambiar de sentido",
   "rail.line.trainFacts": "Longitud del tren {length} · {speed} km/h · {places} plazas",
   "rail.line.first": "Primera salida",
   "rail.line.last": "Última salida",

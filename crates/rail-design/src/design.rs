@@ -244,6 +244,9 @@ fn mode_of(net: &Network, t: &Track, depth: u8) -> RailMode {
     }
 }
 
+/// Control points of a track closer than this (m) are on top of each other.
+const STACKED_POINTS_M: f64 = 0.5;
+
 fn refers_to_missing(a: &Anchor, net: &Network) -> bool {
     match a {
         Anchor::Free { .. } => false,
@@ -646,6 +649,7 @@ pub fn build_with_choice(
 /// Purpose: sort the findings, errors first, and say so when nothing needs attention.
 fn finish_issues(dz: &mut Design) {
     apply_accepted(dz);
+    group_gentle_curves(&mut dz.issues);
     let iss = &mut dz.issues;
     iss.sort_by_key(|i| i.severity);
     if !iss
@@ -744,6 +748,71 @@ fn apply_accepted(dz: &mut Design) {
             i.accepted = Some(a.reason.clone());
         }
     }
+}
+
+/// More curves than this below the recommended radius on one track are one warning.
+const MANY_GENTLE_CURVES: usize = 3;
+
+/// Purpose: one warning per track for its curves below the recommended radius (but not the
+/// minimum), where it has many: a network drawn along existing lines had about 450 of them, one
+/// per curve, and the real problems were lost among them (Syria test). The warning stands at the
+/// tightest of them and names it. Curves accepted with a reason stay information of their own.
+/// Side effects: changes `issues`.
+fn group_gentle_curves(issues: &mut Vec<Issue>) {
+    const KEY: &str = "rail.alignment.radius_below_recommended";
+    let arg = |i: &Issue, k: &str| match i.msg.args.get(k) {
+        Some(engine_msg::Arg::Text(t)) => t.clone(),
+        _ => String::new(),
+    };
+    // "350 m" or "1.25 km" back to metres.
+    let metres = |t: &str| -> f64 {
+        let (n, unit) = t.split_once(' ').unwrap_or((t, "m"));
+        n.parse::<f64>()
+            .map_or(f64::INFINITY, |v| if unit == "km" { v * 1000.0 } else { v })
+    };
+    let mut by_track: BTreeMap<u32, Vec<usize>> = BTreeMap::new();
+    for (k, i) in issues.iter().enumerate() {
+        if i.msg.key == KEY && i.severity == Severity::Warning {
+            if let Some(t) = i.ref_id {
+                by_track.entry(t).or_default().push(k);
+            }
+        }
+    }
+    let mut gone = vec![false; issues.len()];
+    let mut grouped = Vec::new();
+    for (track, ks) in by_track {
+        if ks.len() <= MANY_GENTLE_CURVES {
+            continue;
+        }
+        let tightest = ks
+            .iter()
+            .copied()
+            .min_by(|&a, &b| {
+                metres(&arg(&issues[a], "radius")).total_cmp(&metres(&arg(&issues[b], "radius")))
+            })
+            .unwrap_or(ks[0]);
+        let t = &issues[tightest];
+        grouped.push(Issue::warning(
+            msg!(
+                "rail.alignment.radius_below_recommended_many",
+                count = ks.len().to_string(),
+                recommended = arg(t, "recommended"),
+                radius = arg(t, "radius"),
+                speed = arg(t, "speed")
+            ),
+            t.at,
+            track,
+        ));
+        for k in ks {
+            gone[k] = true;
+        }
+    }
+    let mut k = 0;
+    issues.retain(|_| {
+        k += 1;
+        !gone[k - 1]
+    });
+    issues.extend(grouped);
 }
 
 /// Purpose: whole-network layout checks of each station (railML / RailTopoModel-style consistency
@@ -875,6 +944,55 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 iss.push(Issue::warning(msg!("rail.track.open_end"), end_at, t.id))
             }
             _ => {}
+        }
+        // Control points on top of each other: clicks while the map moved left 70 of them on a few
+        // spots of one track, and it bent sharply there (Syria test, Homs–Hama).
+        let stacked: Vec<P2> = t
+            .points
+            .windows(2)
+            .filter(|w| (w[0].x - w[1].x).hypot(w[0].y - w[1].y) < STACKED_POINTS_M)
+            .map(|w| P2::new(w[1].x, w[1].y))
+            .collect();
+        if let Some(&at) = stacked.first() {
+            iss.push(Issue::warning(
+                msg!(
+                    "rail.track.stacked_points",
+                    count = stacked.len().to_string()
+                ),
+                Some(at),
+                t.id,
+            ));
+        }
+        // A double track joined to one station track (or a single one to two) is laid out on
+        // neither, so it is not connected there: a siding doubled in the track panel kept its one
+        // station track, and no train could come out of it (Syria test, B073).
+        for (a, at) in [
+            (Some(&t.start), g.centre.first().map(|q| q.p)),
+            (t.end.as_ref(), end_at),
+        ] {
+            let Some(Anchor::Station {
+                station, tracks, ..
+            }) = a
+            else {
+                continue;
+            };
+            if tracks.len() == usize::from(t.tracks) {
+                continue;
+            }
+            let name = net
+                .stations
+                .iter()
+                .find(|s| s.id == *station)
+                .map_or_else(|| station.to_string(), |s| s.name.clone());
+            iss.push(Issue::warning(
+                if t.tracks == 2 {
+                    msg!("rail.track.double_joins_one", station = name)
+                } else {
+                    msg!("rail.track.single_joins_two", station = name)
+                },
+                at,
+                t.id,
+            ));
         }
         let train = dz.train_length_for(dz.track_mode(t.id));
         if t.usage == TrackUse::Storage && g.length - 10.0 < train {
@@ -1705,6 +1823,80 @@ mod tests {
         assert!(tight(&build(&net, None))
             .iter()
             .all(|i| i.accepted.is_none()));
+    }
+
+    #[test]
+    fn many_gentle_curves_of_a_track_are_one_warning_at_the_tightest() {
+        // Syria test: about 450 such warnings along existing lines hid the real problems.
+        let curve = |track: u32, r: f64, x: f64| {
+            Issue::warning(
+                msg!(
+                    "rail.alignment.radius_below_recommended",
+                    radius = fmt_m(r),
+                    recommended = fmt_m(2000.0),
+                    speed = "120 km/h"
+                ),
+                Some(P2::new(x, 0.0)),
+                track,
+            )
+        };
+        let mut issues = vec![
+            curve(1, 1800.0, 0.0),
+            curve(1, 1200.0, 1.0),
+            curve(1, 900.0, 2.0),
+            curve(1, 1500.0, 3.0),
+            curve(2, 900.0, 4.0),
+            Issue::error(msg!("rail.track.open_end"), None, 1),
+        ];
+        group_gentle_curves(&mut issues);
+        let keys: Vec<(&str, Option<u32>)> = issues
+            .iter()
+            .map(|i| (i.msg.key.as_str(), i.ref_id))
+            .collect();
+        assert_eq!(
+            keys,
+            [
+                ("rail.alignment.radius_below_recommended", Some(2)),
+                ("rail.track.open_end", Some(1)),
+                ("rail.alignment.radius_below_recommended_many", Some(1)),
+            ]
+        );
+        let many = &issues[2];
+        assert_eq!(many.at, Some(P2::new(2.0, 0.0)));
+        assert!(many.text.starts_with("4 curves"), "{}", many.text);
+        assert!(many.text.contains("900 m"), "{}", many.text);
+    }
+
+    #[test]
+    fn control_points_on_top_of_each_other_are_a_warning() {
+        // Syria test, Homs–Hama: clicks while the map moved left points piled on one spot.
+        use crate::model::Pi;
+        let pi = |x: f64, y: f64| Pi {
+            x,
+            y,
+            radius_m: None,
+            level: None,
+        };
+        let stacked = |points: Vec<Pi>| {
+            let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+            let mut t = straight(1, (0.0, 0.0), (4000.0, 0.0), None);
+            t.points = points;
+            net.tracks.push(t);
+            build(&net, None)
+                .issues
+                .into_iter()
+                .find(|i| i.msg.key == "rail.track.stacked_points")
+        };
+        let i = stacked(vec![
+            pi(1000.0, 300.0),
+            pi(1000.1, 300.0),
+            pi(1000.0, 300.2),
+            pi(2500.0, 300.0),
+        ])
+        .expect("a warning");
+        assert_eq!(i.ref_id, Some(1));
+        assert!(i.text.starts_with("2 control points"), "{}", i.text);
+        assert!(stacked(vec![pi(1000.0, 300.0), pi(2500.0, 300.0)]).is_none());
     }
 
     #[test]

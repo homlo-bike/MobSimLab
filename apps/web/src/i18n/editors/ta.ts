@@ -191,6 +191,9 @@ export const editorsTa = {
   "rail.box": "பெட்டி {length} × {width}",
   "rail.platformLength": "நடைமேடை நீளம்",
   "rail.rotation": "சுழற்சி",
+  "rail.checking": "சரிபார்க்கிறது…",
+  "rail.rotationHint":
+    "கிழக்கிலிருந்து எதிர்க்கடிகாரத் திசையில் (0° கிழக்கு, 90° வடக்கு): திசைகாட்டித் திசை {bearing}°.",
   "rail.trackN": "தண்டவாளம் {id}",
   "rail.trackName": "தண்டவாளத்தின் பெயர்",
   "rail.singleTrack": "ஒற்றைத் தண்டவாளம்",
@@ -318,6 +321,8 @@ export const editorsTa = {
   "rail.line.turnback": "முனைகளில் குறைந்தபட்ச திரும்புதல்",
   "rail.line.recovery": "மீட்பு இடைவெளி",
   "rail.line.stopDwell": "{name} இல் நிற்கும் நேரம், வி (காலி: வழித்தடத்தினது)",
+  "rail.line.reverseHere": "{name} இல் ரயில்கள் திசை மாறுகின்றன",
+  "rail.line.reverseTime": "திசை மாற்றும் நேரம்",
   "rail.line.trainFacts": "ரயில் நீளம் {length} · {speed} கி.மீ/ம · {places} இடங்கள்",
   "rail.line.first": "முதல் புறப்பாடு",
   "rail.line.last": "கடைசிப் புறப்பாடு",

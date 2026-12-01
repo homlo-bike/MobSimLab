@@ -188,6 +188,9 @@ export const editorsSw = {
   "rail.box": "sanduku {length} × {width}",
   "rail.platformLength": "Urefu wa jukwaa",
   "rail.rotation": "Mzunguko",
+  "rail.checking": "inakagua…",
+  "rail.rotationHint":
+    "Kinyume na saa kutoka mashariki (0° mashariki, 90° kaskazini): mwelekeo wa dira {bearing}°.",
   "rail.trackN": "Reli {id}",
   "rail.trackName": "Jina la reli",
   "rail.singleTrack": "reli moja",
@@ -313,6 +316,8 @@ export const editorsSw = {
   "rail.line.turnback": "Kugeuka kwa muda mfupi zaidi mwishoni",
   "rail.line.recovery": "Akiba ya muda",
   "rail.line.stopDwell": "Kusimama {name}, s (tupu: ya laini)",
+  "rail.line.reverseHere": "Treni hugeuza mwelekeo {name}",
+  "rail.line.reverseTime": "Muda wa kugeuza mwelekeo",
   "rail.line.trainFacts": "Urefu wa treni {length} · {speed} km/h · nafasi {places}",
   "rail.line.first": "Kuondoka kwa kwanza",
   "rail.line.last": "Kuondoka kwa mwisho",

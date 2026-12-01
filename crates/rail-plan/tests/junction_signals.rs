@@ -212,6 +212,8 @@ fn trains_from_a_siding_beyond_a_terminal_run_straight_on_into_service() {
         accel_ms2: None,
         decel_ms2: None,
         supplement_share: None,
+        reverse_at: Vec::new(),
+        reverse_s: None,
     };
     let out = rail_plan::publish_service(&serde_json::to_string(&t).unwrap(), &[line], "weekday")
         .unwrap();
@@ -278,6 +280,8 @@ fn a_train_ending_at_a_terminal_puts_away_straight_on_into_the_siding_beyond_it(
         accel_ms2: None,
         decel_ms2: None,
         supplement_share: None,
+        reverse_at: Vec::new(),
+        reverse_s: None,
     };
     let spec = rail_plan::line_spec_with_roles(&line, &m, &imp.storage_roles);
     let p = rail_plan::plan(&m, &[spec], &rail_plan::PlanParams::default()).unwrap();
@@ -344,6 +348,8 @@ fn sample_line(net: &rail_design::Network, headway_s: f64) -> (Model, rail_plan:
         accel_ms2: None,
         decel_ms2: None,
         supplement_share: None,
+        reverse_at: Vec::new(),
+        reverse_s: None,
     };
     let spec = rail_plan::line_spec_with_roles(&line, &m, &imp.storage_roles);
     (m, spec)
@@ -406,5 +412,70 @@ fn a_tram_leaving_a_terminal_takes_the_crossover_in_front_of_it() {
             "{} leaves st2 by {x:?}",
             r.name
         );
+    }
+}
+
+#[test]
+fn a_double_siding_beyond_a_terminal_joins_two_station_tracks_and_both_can_be_left() {
+    // Syria test, B073: a storage siding made double in the track panel kept its one station
+    // track. Laid out on neither, it was joined to nothing, so no train could come out of it, and
+    // nothing said why. Now the drawing says so; joined to two station tracks, trains leave both.
+    for mode in [RailMode::Tram, RailMode::RegionalRail] {
+        let siding = |tracks: serde_json::Value| -> rail_design::Network {
+            let mut net = sample(mode, 7.0, 50.9);
+            let st = net.stations.iter().find(|s| s.id == 1).unwrap().clone();
+            net.tracks.push(
+                serde_json::from_value(serde_json::json!({
+                    "id": 99,
+                    "use": "storage",
+                    "level": "street",
+                    "tracks": 2,
+                    "start": { "type": "station", "station": 1, "end": 0, "tracks": tracks },
+                    "end": { "type": "free", "x": st.x - 700.0, "y": st.y, "level": "street" },
+                    "points": [],
+                }))
+                .unwrap(),
+            );
+            net
+        };
+        let one = build(&siding(serde_json::json!([0])), None);
+        assert!(
+            one.issues
+                .iter()
+                .any(|i| i.msg.key == "rail.track.double_joins_one" && i.ref_id == Some(99)),
+            "{mode:?}: {:?}",
+            one.issues.iter().map(|i| &i.text).collect::<Vec<_>>()
+        );
+        let two = build(&siding(serde_json::json!([0, 1])), None);
+        assert!(
+            !two.issues
+                .iter()
+                .any(|i| i.msg.key.starts_with("rail.track.double_joins")),
+            "{mode:?}"
+        );
+        let t = topology(&two);
+        assert!(t.valid, "{mode:?}: {:?}", t.errors);
+        let imp = import_json(
+            &serde_json::to_string(&t).unwrap(),
+            &ImportOptions::default(),
+        )
+        .unwrap();
+        let m = Model::compile(&imp.spec).unwrap();
+        let storage: Vec<usize> = (0..m.tracks.len())
+            .filter(|&i| {
+                m.tracks[i].usage == TrackUse::Storage && m.tracks[i].id.starts_with("t99.")
+            })
+            .collect();
+        assert_eq!(storage.len(), 2, "{mode:?}");
+        for i in storage {
+            let out = [Dir::Up, Dir::Down]
+                .into_iter()
+                .any(|d| !departure_routes(&m, Place::Storage(i), d).is_empty());
+            assert!(
+                out,
+                "{mode:?}: storage track {} has no signal to leave by",
+                m.tracks[i].id
+            );
+        }
     }
 }

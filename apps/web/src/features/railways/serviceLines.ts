@@ -261,6 +261,9 @@ export function engineLines(
     const own = serviceValuesFor(values, lineMode(doc, l));
     const stations = l.stations.filter((id) => doc.stations.some((s) => s.id === id));
     const stopDwells = stations.map((id) => stopDwell(l, id));
+    const reverseAt = stations.flatMap((id, i) =>
+      i > 0 && i < stations.length - 1 && reversesAt(l, id) ? [i] : [],
+    );
     return [
       {
         id: l.id,
@@ -280,9 +283,28 @@ export function engineLines(
         ...(stopDwells.some((d) => d !== null) ? { stop_dwells_s: stopDwells } : {}),
         ...(l.turnback_min != null && l.turnback_min >= 0 ? { turnback_s: l.turnback_min * 60 } : {}),
         ...(l.recovery_share != null && l.recovery_share >= 0 ? { supplement_share: l.recovery_share } : {}),
+        // Trains that reverse on the way (Syria test, B065): one train runs the whole line.
+        ...(reverseAt.length ? { reverse_at: reverseAt } : {}),
+        ...(reverseAt.length && l.reverse_min != null && l.reverse_min >= 0
+          ? { reverse_s: l.reverse_min * 60 }
+          : {}),
       },
     ];
   });
+}
+
+/** Purpose: whether the line's trains reverse at a stop (not at a terminal: they always turn there). */
+export function reversesAt(l: ServiceLine, station: number): boolean {
+  return l.reverse_at?.includes(station) ?? false;
+}
+
+/** Purpose: mark or unmark a stop where the line's trains reverse; the field goes when no stop is left. */
+export function withReversal(l: ServiceLine, station: number, on: boolean): ServiceLine {
+  const rest = (l.reverse_at ?? []).filter((s) => s !== station && l.stations.includes(s));
+  if (on) rest.push(station);
+  const line = { ...l };
+  delete line.reverse_at;
+  return rest.length ? { ...line, reverse_at: rest } : line;
 }
 
 /** Purpose: a line's own dwell at a stop, s, or null when the stop takes the line's dwell. */

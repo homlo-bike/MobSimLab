@@ -189,6 +189,9 @@ export const editorsPt = {
   "rail.box": "caixa {length} × {width}",
   "rail.platformLength": "Comprimento da plataforma",
   "rail.rotation": "Rotação",
+  "rail.checking": "a verificar…",
+  "rail.rotationHint":
+    "No sentido anti-horário a partir do leste (0° leste, 90° norte): rumo de bússola {bearing}°.",
   "rail.trackN": "Via {id}",
   "rail.trackName": "Nome da via",
   "rail.singleTrack": "via singela",
@@ -315,6 +318,8 @@ export const editorsPt = {
   "rail.line.turnback": "Inversão mínima nos terminais",
   "rail.line.recovery": "Margem de recuperação",
   "rail.line.stopDwell": "Paragem em {name}, s (vazio: a da linha)",
+  "rail.line.reverseHere": "Os trens invertem a marcha em {name}",
+  "rail.line.reverseTime": "Tempo para inverter a marcha",
   "rail.line.trainFacts": "Comprimento do trem {length} · {speed} km/h · {places} lugares",
   "rail.line.first": "Primeira partida",
   "rail.line.last": "Última partida",

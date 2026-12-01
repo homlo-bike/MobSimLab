@@ -288,6 +288,11 @@ export interface ServiceLine {
   stop_dwell_s?: Record<string, number>;
   /** Shortest turnaround at the terminals, min; the project's layover (Project preferences) when absent. */
   turnback_min?: number | null;
+  /** Stops between the terminals where the trains reverse and go back the way they came (station ids); passengers
+   * stay on board. */
+  reverse_at?: number[];
+  /** Time standing at a reversal, min; the shortest turnaround at the ends when absent. */
+  reverse_min?: number | null;
   /** Recovery margin on the running time, as a share (0.07 = 7 %); the project's when absent. */
   recovery_share?: number | null;
   /** Its own first and last departure and headways on Saturdays, Sundays and holidays; absent: as on a weekday. */
@@ -401,6 +406,10 @@ export interface EngineServiceLine {
   dwell_s: number | null;
   /** Dwell at each station of `stations`, s, in the same order; null keeps the line's dwell. */
   stop_dwells_s?: (number | null)[];
+  /** Indices into `stations` of the stops between the terminals where the trains reverse. */
+  reverse_at?: number[];
+  /** Time standing at a reversal, s; the turnaround at the ends when absent. */
+  reverse_s?: number;
   /** Peak windows `[from, to)`, s after midnight; the planner's 07–09 and 16–19 when absent. */
   peaks?: [number, number][];
   /** The project's running values (Project preferences); absent ones take the mode's. */

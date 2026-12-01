@@ -173,6 +173,9 @@ export const editorsVi = {
   "rail.box": "kết cấu {length} × {width}",
   "rail.platformLength": "Chiều dài ke ga",
   "rail.rotation": "Xoay",
+  "rail.checking": "đang kiểm tra…",
+  "rail.rotationHint":
+    "Ngược chiều kim đồng hồ từ hướng đông (0° đông, 90° bắc): phương vị la bàn {bearing}°.",
   "rail.trackN": "Đường ray {id}",
   "rail.trackName": "Tên đường ray",
   "rail.singleTrack": "Đường đơn",
@@ -294,6 +297,8 @@ export const editorsVi = {
   "rail.line.turnback": "Thời gian quay đầu ngắn nhất ở hai đầu",
   "rail.line.recovery": "Biên dự phòng",
   "rail.line.stopDwell": "Dừng tại {name}, giây (trống: theo tuyến)",
+  "rail.line.reverseHere": "Tàu đổi hướng tại {name}",
+  "rail.line.reverseTime": "Thời gian đổi hướng",
   "rail.line.trainFacts": "Đoàn tàu {length} · {speed} km/h · {places} chỗ",
   "rail.line.first": "Chuyến đầu",
   "rail.line.last": "Chuyến cuối",
