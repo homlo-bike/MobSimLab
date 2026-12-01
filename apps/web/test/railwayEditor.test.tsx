@@ -1,3 +1,4 @@
+import { paramNumber } from "../src/workspace/preferences";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -2446,11 +2447,12 @@ describe("service lines", () => {
     expect(e!.turnback_s).toBe(240);
     expect(e!.supplement_share).toBe(0.07);
     expect(e!.accel_ms2).toBe(1.0);
-    expect(e).not.toHaveProperty("decel_ms2");
-    // The line's own dwell still wins; without values nothing is added.
+    // Values the project leaves alone are the assumption library's, as Service lines shows them (B083).
+    expect(e!.decel_ms2).toBe(paramNumber("mode.service_braking_ms2", undefined, "metro"));
+    // The line's own dwell still wins.
     const own = updateLine(d, "line1", (l) => ({ ...l, dwell_s: 20 }));
     expect(engineLines(own, own.lines!, values)[0]!.dwell_s).toBe(20);
-    expect(engineLines(d)[0]).not.toHaveProperty("turnback_s");
+    expect(engineLines(d)[0]!.turnback_s).toBe(paramNumber("timetable.layover_min", undefined, "metro") * 60);
   });
 
   it("gives the engine a line's own turnaround, recovery margin and dwell at particular stops (B047)", () => {
