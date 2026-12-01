@@ -661,6 +661,10 @@ fn finish_issues(dz: &mut Design) {
 /// How far from where it was accepted a curve finding is still the same one, m (the curve's point
 /// was not moved).
 const ACCEPTED_CURVE_M: f64 = 5.0;
+/// How far an edit elsewhere on the track can move an accepted curve's bend and it is still the same
+/// curve, as long as it is the track's bend nearest to where it was accepted, m: removing a point or
+/// lengthening a platform moves the bends next to it (Syria test, B053).
+const ACCEPTED_CURVE_MOVED_M: f64 = 300.0;
 /// The same for a steep stretch, whose steepest spot shifts a little with the terrain loaded, m.
 const ACCEPTED_GRADIENT_M: f64 = 100.0;
 
@@ -675,6 +679,27 @@ const ACCEPTED_STATION_TRACKS_M: f64 = 1.0;
 fn apply_accepted(dz: &mut Design) {
     use crate::model::AcceptKind;
     let accepted = dz.network.accepted.clone();
+    // The bend of a track nearest to a point, and how far it is: its inner vertices.
+    let bends: BTreeMap<u32, Vec<P2>> = dz
+        .tracks
+        .iter()
+        .map(|g| {
+            let n = g.verts.len();
+            let inner = if n > 2 {
+                g.verts[1..n - 1].to_vec()
+            } else {
+                vec![]
+            };
+            (g.id, inner)
+        })
+        .collect();
+    let nearest_bend = |track: u32, q: P2| -> Option<(P2, f64)> {
+        bends
+            .get(&track)?
+            .iter()
+            .map(|v| (*v, v.dist(q)))
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+    };
     for i in &mut dz.issues {
         let kind = match i.msg.key.as_str() {
             "rail.alignment.radius_below_minimum"
@@ -693,9 +718,17 @@ fn apply_accepted(dz: &mut Design) {
             AcceptKind::Gradient => ACCEPTED_GRADIENT_M,
             AcceptKind::StationTracks => ACCEPTED_STATION_TRACKS_M,
         };
+        let same = |a: &&crate::model::Accepted| {
+            let q = P2::new(a.x, a.y);
+            at.dist(q) <= within
+                || (kind == AcceptKind::Curve
+                    && nearest_bend(id, q)
+                        .is_some_and(|(v, d)| d <= ACCEPTED_CURVE_MOVED_M && v.dist(at) < 1e-6))
+        };
         if let Some(a) = accepted
             .iter()
-            .find(|a| a.kind == kind && a.track == id && at.dist(P2::new(a.x, a.y)) <= within)
+            .filter(|a| a.kind == kind && a.track == id)
+            .find(same)
         {
             i.severity = Severity::Info;
             i.accepted = Some(a.reason.clone());
@@ -1472,6 +1505,23 @@ mod tests {
             "{after:?}"
         );
         net.accepted[0].kind = AcceptKind::Gradient;
+        assert!(tight(&build(&net, None))
+            .iter()
+            .all(|i| i.accepted.is_none()));
+        net.accepted[0].kind = AcceptKind::Curve;
+
+        // An edit elsewhere on the track (a point removed, a platform lengthened) moved the accepted
+        // curve's bend 40 m: it is still the track's bend nearest to where it was accepted (B053).
+        net.accepted[0].x += 40.0;
+        let after = tight(&build(&net, None));
+        let kept = after.iter().find(|i| i.at == Some(at)).unwrap();
+        assert_eq!(
+            kept.accepted.as_deref(),
+            Some("Existing curve at the river bridge")
+        );
+        assert_eq!(after.iter().filter(|i| i.accepted.is_some()).count(), 1);
+        // Accepted where no bend is near any more: nothing is accepted.
+        net.accepted[0].x += 1000.0;
         assert!(tight(&build(&net, None))
             .iter()
             .all(|i| i.accepted.is_none()));
