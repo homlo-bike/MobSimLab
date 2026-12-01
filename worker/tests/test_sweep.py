@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -25,7 +26,7 @@ class FakeKernel:
     def __init__(self) -> None:
         self.params: list[dict[str, Any]] = []
 
-    def run(self, params_json: str) -> str:
+    def run(self, params_json: str, should_stop: Callable[[], bool] | None = None) -> str | None:
         p = json.loads(params_json)
         self.params.append(p)
         if p.get("delayed_share") == 0.9:

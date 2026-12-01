@@ -500,8 +500,12 @@ export function estimate(input: EstimateInput): Estimate {
       const train = trainById(l.vehicle);
       const mode = lineMode(railway, l);
       const stops = l.stations.map((id) => pos.get(id)).filter((p): p is [number, number] => !!p);
-      let lengthKm = 0;
-      for (let i = 1; i < stops.length; i++) lengthKm += distanceKm(stops[i - 1]!, stops[i]!);
+      // Along the track, as the timetable planner measured the line's first trip; in straight lines between
+      // the stations only for a line it has not run.
+      const km = r?.stations.map((x) => x.km) ?? [];
+      let lengthKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : 0;
+      if (!(lengthKm > 0))
+        for (let i = 1; i < stops.length; i++) lengthKm += distanceKm(stops[i - 1]!, stops[i]!);
       const id = `rail:${l.id}`;
       const name = l.name || l.id;
       if (!r || !train || r.trains === 0) {

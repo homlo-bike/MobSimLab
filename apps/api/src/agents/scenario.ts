@@ -320,8 +320,56 @@ export function distanceM(a: LonLat, b: LonLat): number {
 }
 
 /**
+ * Purpose: the distance of each stop from the first, along `route` when given (see `chainages`), else in
+ * straight lines between the stops. The same measure as measure_stop_spacing, so validate_scenario agrees.
+ */
+export function chainageM(stops: LonLat[], route: LonLat[] | null): number[] {
+  if (route && route.length >= 2) return chainages(route, stops).at;
+  const out: number[] = [];
+  for (let i = 0; i < stops.length; i++)
+    out.push(i === 0 ? 0 : out[i - 1]! + distanceM(stops[i - 1]!, stops[i]!));
+  return out;
+}
+
+/** Purpose: chainage of each point along a polyline (never going backwards) and its offset from it. */
+export function chainages(route: LonLat[], pts: LonLat[]): { at: number[]; offset: number[] } {
+  const cum = [0];
+  for (let i = 1; i < route.length; i++) cum.push(cum[i - 1]! + distanceM(route[i - 1]!, route[i]!));
+  const at: number[] = [];
+  const offset: number[] = [];
+  let from = 0;
+  let last = 0;
+  for (const p of pts) {
+    let best = { d: Infinity, c: last, i: from };
+    for (let i = from; i < route.length - 1; i++) {
+      const a = route[i]!;
+      const b = route[i + 1]!;
+      const segLen = cum[i + 1]! - cum[i]!;
+      // Project in a local frame around a.
+      const kx = Math.cos((a[1] * Math.PI) / 180) * 111_195;
+      const ky = 111_195;
+      const bx = (b[0] - a[0]) * kx;
+      const by = (b[1] - a[1]) * ky;
+      const px = (p[0] - a[0]) * kx;
+      const py = (p[1] - a[1]) * ky;
+      const l2 = bx * bx + by * by;
+      const t = l2 > 0 ? Math.min(1, Math.max(0, (px * bx + py * by) / l2)) : 0;
+      const d = Math.hypot(px - t * bx, py - t * by);
+      const c = cum[i]! + t * segLen;
+      if (c + 1e-6 < last) continue;
+      if (d < best.d - 1e-9) best = { d, c, i };
+    }
+    at.push(best.c);
+    offset.push(best.d);
+    last = best.c;
+    from = best.i;
+  }
+  return { at, offset };
+}
+
+/**
  * Purpose: the checks a planner would see, without routing: unused stops, missing service, headways below
- * the mode's minimum following distance, stops far apart, plus the routing issues of each line.
+ * the mode's minimum following distance, stop spacing outside the mode's guidance, plus the routing issues of each line.
  */
 export function validate(doc: ScenarioDoc): Finding[] {
   const out: Finding[] = [];
@@ -336,25 +384,33 @@ export function validate(doc: ScenarioDoc): Finding[] {
     const sv = l.service ?? serviceSchema.parse({});
     if (clockS(sv.last) <= clockS(sv.first))
       out.push({ severity: "error", where, message: "service ends before it starts" });
-    const d = modeDefaults(l.mode);
-    const spacing = d.stop_spacing_m;
-    for (let i = 1; i < l.stop_ids.length; i++) {
-      const a = byId.get(l.stop_ids[i - 1] ?? "");
-      const b = byId.get(l.stop_ids[i] ?? "");
-      if (!a || !b) continue;
-      const m = distanceM([a.lon, a.lat], [b.lon, b.lat]);
-      if (m < 50)
-        out.push({
-          severity: "warning",
-          where,
-          message: `${a.id} and ${b.id} are only ${Math.round(m)} m apart`,
-        });
-      else if (m > (spacing[2] ?? Infinity) * 5)
-        out.push({
-          severity: "warning",
-          where,
-          message: `${a.id} → ${b.id} is ${Math.round(m)} m, far beyond the ${l.mode} spacing guidance`,
-        });
+    // The same distances and guidance as measure_stop_spacing: along the routed path when the line has one,
+    // flagged below the mode's low and above its high stop spacing.
+    const [low, , high] = modeDefaults(l.mode).stop_spacing_m;
+    const r = doc.routed[l.id];
+    const stops = l.stop_ids.map((id) => byId.get(id));
+    if (stops.every((s) => s !== undefined)) {
+      const pts = stops.map((s): LonLat => [s.lon, s.lat]);
+      const route = r?.source === "straight" ? null : (r?.directions[0]?.coords ?? null);
+      const chain = chainageM(pts, route);
+      const basis = route && route.length >= 2 ? "along the route" : "in a straight line";
+      for (let i = 1; i < stops.length; i++) {
+        const m = (chain[i] ?? 0) - (chain[i - 1] ?? 0);
+        const a = stops[i - 1]!.id;
+        const b = stops[i]!.id;
+        if (low !== undefined && m < low)
+          out.push({
+            severity: "warning",
+            where,
+            message: `${a} → ${b} is ${Math.round(m)} m ${basis}, below the ${l.mode} stop spacing guidance (${low}–${high} m)`,
+          });
+        else if (high !== undefined && m > high)
+          out.push({
+            severity: "warning",
+            where,
+            message: `${a} → ${b} is ${Math.round(m)} m ${basis}, beyond the ${l.mode} stop spacing guidance (${low}–${high} m)`,
+          });
+      }
     }
     if (l.route && STREET_MODES.includes(l.mode))
       out.push({
@@ -362,7 +418,6 @@ export function validate(doc: ScenarioDoc): Finding[] {
         where,
         message: "route is ignored for street modes; the street router routes it",
       });
-    const r = doc.routed[l.id];
     for (const issue of r?.issues ?? []) out.push({ severity: "warning", where, message: issue });
   }
   return out;

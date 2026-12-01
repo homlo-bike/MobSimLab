@@ -11,6 +11,7 @@ import { PluginCodeService } from "../plugins/code/code.service";
 import { PluginsService } from "../plugins/plugins.service";
 import { ProjectsService } from "../projects/projects.service";
 import { RunsService } from "../simulation/runs.service";
+import { DrawnNetworkService } from "../simulation/drawn-network";
 import { AccessService } from "./access.service";
 import { AnalysisService } from "./analysis.service";
 import { buildMcpServer } from "./mcp.tools";
@@ -38,6 +39,7 @@ export class McpController {
     private readonly analysis: AnalysisService,
     private readonly access: AccessService,
     private readonly runs: RunsService,
+    private readonly drawn: DrawnNetworkService,
     private readonly projects: ProjectsService,
     private readonly plugins: PluginsService,
     private readonly pluginCode: PluginCodeService,
@@ -88,7 +90,7 @@ export class McpController {
       scenarios: this.scenarios,
       analysis: this.analysis,
       access: this.access,
-      simulation: { runs: this.runs, projects: this.projects },
+      simulation: { runs: this.runs, projects: this.projects, drawn: this.drawn },
       plugins: { plugins: this.plugins, code: this.pluginCode },
       instanceName: inst.name,
       listing: ([req.body] as unknown[])

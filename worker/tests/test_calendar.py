@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 from typing import Any
 
 from mobsim_worker.jobs.calendar import capped_network, expand, run_calendar
@@ -13,7 +14,7 @@ class FakeKernel:
     def notes(self) -> str:
         return json.dumps(["a note"])
 
-    def run(self, params_json: str) -> str:
+    def run(self, params_json: str, should_stop: Callable[[], bool] | None = None) -> str | None:
         p = json.loads(params_json)
         self.periods.append((p["from_s"], p["to_s"]))
         verdict = "near_limit" if p["from_s"] == 7 * 3600 else "works"
@@ -187,9 +188,9 @@ class Factory:
         outer = self
         original = k.run
 
-        def run(params_json: str) -> str:
+        def run(params_json: str, should_stop: Callable[[], bool] | None = None) -> str | None:
             outer.params.append(json.loads(params_json))
-            return original(params_json)
+            return original(params_json, should_stop)
 
         k.run = run  # type: ignore[method-assign]
         self.kernels.append(k)

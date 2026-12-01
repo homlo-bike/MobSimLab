@@ -286,7 +286,11 @@ def run_calendar(
                 run_params = {**params, **{k: w[k] for k in frost if k in w}}
                 key = ("cold", window, own)
             if key not in done:
-                raw = run_kernel.run(json.dumps({**run_params, "from_s": window[0], "to_s": window[1]}))
+                raw = run_kernel.run(
+                    json.dumps({**run_params, "from_s": window[0], "to_s": window[1]}), reporter.should_stop
+                )
+                if raw is None:
+                    return "stopped", result
                 done[key] = {**_day_summary(json.loads(raw)), "from_s": window[0], "to_s": window[1]}
             summary = done[key]
             verdicts.append(summary["verdict"])
