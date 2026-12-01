@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Dit spoor is zijn beginverbinding kwijt (het station, de sporen ervan of de wissel zijn gewijzigd). Verwijder het of teken het opnieuw.",
   "rail.track.open_end": "Open spooreinde. Verbind het met een station of een wissel, of maak er een opstelspoor van om het bij een stootjuk te laten eindigen.",
   "rail.track.open_start": "Open spoorbegin. Verbind het met een station of een wissel, of maak er een opstelspoor van om het bij een stootjuk te laten eindigen.",
+  "rail.track.station_tracks_end": "Dit spoor komt in {station} aan op stationsspoor {tracks}, waar aan het andere einde van het station geen spoor vertrekt; treinen vanaf hier kunnen niet doorrijden. Sluit het aan op de stationssporen waarop de lijn verdergaat, of laat het zo als het een kop- of inhaalspoor is.",
   "rail.track.storage_short": "{name} biedt {length}, korter dan één trein van het type {train}.",
   "rail.track.storage_short_unnamed": "Opstelspoor biedt {length}, korter dan één trein van het type {train}.",
   "rail.track.through_station": "Dit spoor loopt gelijkvloers door station {station}. Verbind het met de sporen van het station, of wijzig het niveau.",

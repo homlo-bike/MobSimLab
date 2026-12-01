@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Reli hii ilipoteza muunganisho wake wa mwanzo (stesheni, reli zake au swichi ilibadilika). Ifute au ichore tena.",
   "rail.track.open_end": "Mwisho wa reli ulio wazi. Uunganishe na stesheni au swichi, au weka reli kuwa ya maegesho ili iishe kwenye kizuizi cha mwisho.",
   "rail.track.open_start": "Mwanzo wa reli ulio wazi. Uunganishe na stesheni au swichi, au weka reli kuwa ya maegesho ili iishe kwenye kizuizi cha mwisho.",
+  "rail.track.station_tracks_end": "Njia hii inafika {station} kwenye njia ya stesheni {tracks}, ambayo hakuna njia inayotoka kwayo upande wa pili wa stesheni, kwa hiyo treni kutoka hapa haziwezi kupita moja kwa moja. Iunganishe na njia za stesheni ambazo laini inaendelea nazo, au iache ikiwa ni njia isiyo na mwendelezo au njia ya kupishana.",
   "rail.track.storage_short": "{name} inabeba {length}, fupi kuliko treni moja ya {train}.",
   "rail.track.storage_short_unnamed": "Reli ya maegesho inabeba {length}, fupi kuliko treni moja ya {train}.",
   "rail.track.through_station": "Reli hii inapita katikati ya stesheni {station} kwenye kiwango kile kile. Iunganishe na reli za stesheni, au badilisha kiwango chake.",

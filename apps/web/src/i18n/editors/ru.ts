@@ -394,6 +394,9 @@ export const editorsRu = {
   "rail.say.clickTrackSwitch": "Нажмите на путь, чтобы поставить стрелку.",
   "rail.say.straightOnly": "Стрелки из каталога ставятся на прямой путь. Нажмите на прямой участок.",
   "rail.say.doubleOnly": "Съезд соединяет два параллельных пути. Выберите двухпутный участок.",
+  "rail.under.track": "{station} · путь {a}",
+  "rail.under.tracks": "{station} · пути {a}–{b}",
+  "rail.under.station": "Станция",
   "rail.say.missedStationEnd":
     "Нажмите точно на конец станции, чтобы присоединить к нему путь. Приблизьте карту, если в концы трудно попасть.",
   "rail.say.clickTrackSignal":

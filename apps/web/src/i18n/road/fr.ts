@@ -117,6 +117,10 @@ export const roadFr = {
   "visuals.veryLate": "En service, très en retard",
   "visuals.outOfService": "Hors service, sur la voirie",
   "visuals.parked": "Garé au dépôt",
+  "visuals.railTitle": "Éditeur ferroviaire",
+  "visuals.trackHint": "Nommer les voies de gare sous le pointeur",
+  "visuals.trackHintNote":
+    "Pendant le tracé d'une voie, les voies de gare que le prochain clic rejoint sont nommées à côté du pointeur là où plusieurs points de raccordement se superposent.",
   "visuals.defaultMin": "Par défaut : {value} min",
   "visuals.reset": "Utiliser la valeur par défaut",
   "visuals.legend.onTime": "À l'heure (jusqu'à {min} min de retard)",

@@ -81,6 +81,7 @@ import type {
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
+import { hintKey, trackHint, type TrackHint } from "./connectionHint";
 import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { useRailTiles } from "./useRailTiles";
@@ -150,6 +151,11 @@ interface Props {
   calendar?: ServiceCalendar;
   /** The project's choice from the switches and crossings catalogue (Project preferences); all when absent. */
   switchChoice?: SwitchChoice | null;
+  /**
+   * Name the station tracks under the pointer where connection points overlap (Project preferences → Visuals);
+   * on when absent.
+   */
+  trackHint?: boolean;
   /** Stations closer than this share a name, m (`analysis.station_grouping_m`); the library's when absent. */
   stationGroupingM?: number;
   /** The polygons of the project area: a station or track placed outside them is said on the map. */
@@ -206,6 +212,7 @@ export function RailwayEditor({
   prefValues = null,
   calendar = NO_CALENDAR,
   switchChoice = null,
+  trackHint: trackHintOn = true,
   stationGroupingM = STATION_GROUPING_M,
   area,
   onOpenArea,
@@ -557,6 +564,8 @@ export function RailwayEditor({
     [map, lat],
   );
 
+  // How many connection points the last `connectionAt` found under the pointer.
+  const underPointer = useRef(0);
   const connectionAt = useCallback(
     (
       pt: { x: number; y: number },
@@ -578,6 +587,7 @@ export function RailwayEditor({
         return Math.abs(p.x - pt.x) <= reach && Math.abs(p.y - pt.y) <= reach;
       });
       const unique = found;
+      underPointer.current = found.length;
       return pickConnection(
         unique.map((c) => {
           const p = map.project(c.lonlat);
@@ -589,6 +599,56 @@ export function RailwayEditor({
     },
     [map, local],
   );
+
+  // The station tracks the next click joins, named beside the pointer where connection points overlap.
+  const [hint, setHint] = useState<TrackHint | null>(null);
+  const showHint = useCallback(
+    (taken: ConnectionView | null) => {
+      const next = trackHintOn
+        ? trackHint(
+            taken,
+            underPointer.current,
+            (id) => lastView.current?.stations.find((s) => s.id === id)?.name ?? "",
+          )
+        : null;
+      setHint((cur) => (hintKey(cur) === hintKey(next) ? cur : next));
+    },
+    [trackHintOn],
+  );
+  const hintMarker = useRef<Marker | null>(null);
+  const hintText = hint
+    ? t(hint.tracks.length > 1 ? "rail.under.tracks" : "rail.under.track", {
+        station: hint.station || t("rail.under.station"),
+        a: hint.tracks[0] ?? 0,
+        b: hint.tracks[hint.tracks.length - 1] ?? 0,
+      })
+    : null;
+  useEffect(() => {
+    hintMarker.current?.remove();
+    hintMarker.current = null;
+    if (!map || !hint || !hintText) return;
+    const el = labelElement(hintText);
+    el.dataset.trackHint = "";
+    hintMarker.current = new Marker({ element: el, anchor: "top-left", offset: [14, 10] })
+      .setLngLat(hint.lonlat)
+      .addTo(map);
+    return () => {
+      hintMarker.current?.remove();
+      hintMarker.current = null;
+    };
+  }, [map, hint, hintText]);
+  // The hint belongs to the track tool and to the pointer over the map.
+  useEffect(() => {
+    setHint(null);
+  }, [tool, draft?.id]);
+  useEffect(() => {
+    if (!map) return;
+    const off = () => setHint(null);
+    map.on("mouseout", off);
+    return () => {
+      map.off("mouseout", off);
+    };
+  }, [map]);
 
   // Whether a station end with connections for `wantTracks` tracks is within `px` of a click that hit
   // none, to warn instead of starting or ending a track that joins nothing there.
@@ -720,6 +780,7 @@ export function RailwayEditor({
     setDraft,
     setCursor,
     connectionAt,
+    showHint,
     stationEndNear,
     trackEndAt,
     connLocal,

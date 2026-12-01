@@ -11,7 +11,7 @@ import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { WaterDoc } from "../kits/WaterRouteEditor";
 import { lazyNamed } from "../shell/lazy";
 import { calendarFrom } from "./calendar";
-import { paramNumber, type PreferencesDoc } from "./preferences";
+import { paramNumber, type PreferencesDoc, trackHintFrom } from "./preferences";
 import type { Drawings } from "./useDrawings";
 
 const RailwayEditor = lazyNamed(() => import("../features/railways/RailwayEditor"), "RailwayEditor");
@@ -222,6 +222,7 @@ export function CreateTools({
             prefValues={preferences?.values}
             calendar={calendarFrom(preferences)}
             switchChoice={switchChoice}
+            trackHint={trackHintFrom(preferences)}
             stationGroupingM={paramNumber("analysis.station_grouping_m", preferences?.values)}
             existingRailways={existingRailways}
             area={area}

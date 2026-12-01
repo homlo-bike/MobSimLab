@@ -115,6 +115,10 @@ export const roadFa = {
   "visuals.veryLate": "در سرویس، تأخیر زیاد",
   "visuals.outOfService": "خارج از سرویس، در خیابان",
   "visuals.parked": "پارک‌شده در پارکینگ",
+  "visuals.railTitle": "ویرایشگر راه‌آهن",
+  "visuals.trackHint": "نام‌بردن خط‌های ایستگاه زیر نشانگر",
+  "visuals.trackHintNote":
+    "هنگام کشیدن خط، هر جا چند نقطهٔ اتصال روی هم افتاده باشند، خط‌های ایستگاهی که کلیک بعدی به آن‌ها وصل می‌شود کنار نشانگر نام برده می‌شوند.",
   "visuals.defaultMin": "پیش‌فرض: {value} دقیقه",
   "visuals.reset": "استفاده از پیش‌فرض",
   "visuals.legend.onTime": "به‌موقع (تا {min} دقیقه تأخیر)",

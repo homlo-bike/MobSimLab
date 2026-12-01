@@ -356,6 +356,9 @@ export const editorsPt = {
   "rail.say.clickTrackSwitch": "Clique em uma via para colocar um AMV.",
   "rail.say.straightOnly": "Os AMVs do catálogo ficam em via reta. Clique em um trecho reto.",
   "rail.say.doubleOnly": "Travessões ligam duas vias paralelas. Escolha uma via dupla.",
+  "rail.under.track": "{station} · via {a}",
+  "rail.under.tracks": "{station} · vias {a}–{b}",
+  "rail.under.station": "Estação",
   "rail.say.missedStationEnd":
     "Clique exatamente numa extremidade da estação para ligar a via a ela. Aproxime o mapa se for difícil acertar nas extremidades.",
   "rail.say.clickTrackSignal":

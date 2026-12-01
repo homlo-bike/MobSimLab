@@ -116,6 +116,10 @@ export const roadNl = {
   "visuals.veryLate": "In dienst, zeer te laat",
   "visuals.outOfService": "Buiten dienst, op straat",
   "visuals.parked": "Geparkeerd in de stalling",
+  "visuals.railTitle": "Spoorwegeditor",
+  "visuals.trackHint": "Stationssporen onder de aanwijzer benoemen",
+  "visuals.trackHintNote":
+    "Tijdens het tekenen van een spoor worden de stationssporen waarop de volgende klik aansluit naast de aanwijzer benoemd waar meerdere aansluitpunten over elkaar liggen.",
   "visuals.defaultMin": "Standaard: {value} min",
   "visuals.reset": "Standaard gebruiken",
   "visuals.legend.onTime": "Op tijd (tot {min} min te laat)",

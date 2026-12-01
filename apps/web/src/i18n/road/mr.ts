@@ -116,6 +116,10 @@ export const roadMr = {
   "visuals.veryLate": "सेवेत, खूप उशिरा",
   "visuals.outOfService": "सेवेबाहेर, रस्त्यावर",
   "visuals.parked": "डेपोत उभे",
+  "visuals.railTitle": "रेल्वे संपादक",
+  "visuals.trackHint": "पॉइंटरखालील स्थानकाच्या रुळांची नावे दाखवा",
+  "visuals.trackHintNote":
+    "रूळ काढताना, जिथे अनेक जोड बिंदू एकमेकांवर असतात तिथे पुढचा क्लिक ज्या स्थानक रुळांना जोडेल त्यांची नावे पॉइंटरजवळ दिसतात.",
   "visuals.defaultMin": "डीफॉल्ट: {value} मिनिटे",
   "visuals.reset": "डीफॉल्ट वापरा",
   "visuals.legend.onTime": "वेळेवर ({min} मिनिटे उशिरापर्यंत)",

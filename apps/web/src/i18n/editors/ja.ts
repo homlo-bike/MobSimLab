@@ -330,6 +330,9 @@ export const editorsJa = {
   "rail.say.clickTrackSwitch": "線路をクリックして分岐器を配置します。",
   "rail.say.straightOnly": "カタログの分岐器は直線区間に配置します。直線部分をクリックしてください。",
   "rail.say.doubleOnly": "渡り線は平行する2本の線路をつなぎます。複線を選んでください。",
+  "rail.under.track": "{station} · {a} 番線",
+  "rail.under.tracks": "{station} · {a}–{b} 番線",
+  "rail.under.station": "駅",
   "rail.say.missedStationEnd":
     "線路をつなぐには駅の端を正確にクリックしてください。端をクリックしにくい場合は拡大してください。",
   "rail.say.clickTrackSignal": "線路、駅の線路、または分岐器の分岐側をクリックして信号機を配置します。",

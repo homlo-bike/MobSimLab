@@ -115,6 +115,10 @@ export const roadTe = {
   "visuals.veryLate": "సేవలో, చాలా ఆలస్యం",
   "visuals.outOfService": "సేవలో లేదు, రోడ్డుపై",
   "visuals.parked": "డిపోలో నిలిపి ఉంది",
+  "visuals.railTitle": "రైల్వే ఎడిటర్",
+  "visuals.trackHint": "పాయింటర్ కింద ఉన్న స్టేషన్ ట్రాక్‌ల పేర్లు చూపు",
+  "visuals.trackHintNote":
+    "ట్రాక్ గీస్తున్నప్పుడు, అనేక అనుసంధాన బిందువులు ఒకదానిపై ఒకటి ఉన్న చోట తదుపరి క్లిక్ కలిసే స్టేషన్ ట్రాక్‌ల పేర్లు పాయింటర్ పక్కన చూపబడతాయి.",
   "visuals.defaultMin": "డిఫాల్ట్: {value} నిమి",
   "visuals.reset": "డిఫాల్ట్ వాడండి",
   "visuals.legend.onTime": "సమయానికి ({min} నిమి ఆలస్యం వరకు)",

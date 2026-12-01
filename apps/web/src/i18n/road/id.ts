@@ -115,6 +115,10 @@ export const roadId = {
   "visuals.veryLate": "Beroperasi, sangat terlambat",
   "visuals.outOfService": "Tidak beroperasi, di jalan",
   "visuals.parked": "Diparkir di depo",
+  "visuals.railTitle": "Editor rel",
+  "visuals.trackHint": "Sebutkan jalur stasiun di bawah penunjuk",
+  "visuals.trackHintNote":
+    "Saat menggambar jalur, jalur stasiun yang akan disambung oleh klik berikutnya disebutkan di samping penunjuk bila beberapa titik sambung saling bertumpuk.",
   "visuals.defaultMin": "Bawaan: {value} mnt",
   "visuals.reset": "Gunakan bawaan",
   "visuals.legend.onTime": "Tepat waktu (terlambat hingga {min} mnt)",
