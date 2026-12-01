@@ -66,6 +66,17 @@ export class AgentsController {
     return { connections: await this.oauth.connections(req.session!.actor.userId) };
   }
 
+  /**
+   * Purpose: what the user's agents did since `?after=` (an activity id), for the message console. Without
+   * `after` it lists nothing and gives the latest id, so the console shows only what happens from then on.
+   */
+  @Get("activity")
+  @Requires("agents.connect")
+  async activity(@Query("after") after: string | undefined, @Req() req: MslRequest) {
+    const from = after && /^\d{1,18}$/.test(after) ? after : null;
+    return this.oauth.activity(req.session!.actor.userId, from);
+  }
+
   /** Purpose: disconnect an agent or revoke a token; takes effect on its next call. */
   @Delete("connections/:id")
   @Requires("agents.connect")

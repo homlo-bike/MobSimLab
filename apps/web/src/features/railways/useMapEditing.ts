@@ -36,6 +36,7 @@ import type { TrackEnd } from "./trackEnds";
 import type { RailEditorEngine } from "./editorEngine";
 import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } from "./types";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
+import type { ConsoleKind } from "../../shell/messageConsole";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
 const MISSED_END_PX = 30;
@@ -77,11 +78,11 @@ export function useMapEditing({
   dragging: DraggingRef;
   /** Holds the drawing back while a drag is under way, so the drag is one change to undo. */
   hold: (on: boolean) => void;
-  say: (m: string) => void;
+  say: (m: string, kind?: "warning" | "error") => void;
   setDoc: Dispatch<SetStateAction<Network | null>>;
   setSel: Dispatch<SetStateAction<Selection | null>>;
   setTool: Dispatch<SetStateAction<RailTool>>;
-  setNote: (text: string | null) => void;
+  setNote: (text: string | null, stays?: boolean, kind?: ConsoleKind) => void;
   setDraft: Dispatch<SetStateAction<Track | null>>;
   setCursor: Dispatch<SetStateAction<Cursor | null>>;
   connectionAt: (
@@ -176,6 +177,8 @@ export function useMapEditing({
             pickLine.stations.length === 0
               ? tNow("rail.pick.first", { name })
               : tNow("rail.pick.added", { name }),
+            false,
+            "tool",
           );
         };
         if (last === undefined) return add();
@@ -191,7 +194,7 @@ export function useMapEditing({
               );
             add();
           },
-          (err: unknown) => say(engineErrorText(err)),
+          (err: unknown) => say(engineErrorText(err), "error"),
         );
         return;
       }
@@ -213,7 +216,7 @@ export function useMapEditing({
           radiusM: s.stationGroupingM,
           language: activeLanguage(),
         });
-        setNote(describeChoice(choice, "station"));
+        setNote(describeChoice(choice, "station"), false, "suggestion");
         const [d, id] = addStation(s.doc, at, {
           ...s.stationOpts,
           platformLength: params?.platform_length_m ?? 120,
@@ -309,7 +312,7 @@ export function useMapEditing({
             startDraft({ type: "switch", switch: id, leg: 0 }, d, now.trackOpts.level, junction ? 2 : 1);
           },
           // Never a click that does nothing and says nothing.
-          (err: unknown) => say(engineErrorText(err)),
+          (err: unknown) => say(engineErrorText(err), "error"),
         );
       } else if (s.tool === "signal") {
         // The engine says where on the track a signal clicked there stands.

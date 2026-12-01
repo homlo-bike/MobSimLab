@@ -732,6 +732,53 @@ export class OAuthService {
     }));
   }
 
+  /**
+   * Purpose: the agent actions on the user's account after an activity id (the audit record's id), oldest first:
+   * agents connected, and scenarios agents created, changed or deleted. Actions the person took on the web are
+   * left out. Without `after`: no actions, only the latest id to ask after next time.
+   * Output: `{ latest, items }`; `latest` is the id to pass as `after` next.
+   */
+  async activity(userId: string, after: string | null) {
+    if (after === null) {
+      const { rows } = await sql<{ latest: string | null }>`
+        SELECT max(id)::text AS latest FROM audit.record`.execute(this.db);
+      return { latest: rows[0]?.latest ?? "0", items: [] };
+    }
+    const { rows } = await sql<{
+      id: string;
+      at: Date;
+      action: string;
+      object_id: string | null;
+      before: unknown;
+      after: unknown;
+      scenario: string | null;
+    }>`
+      SELECT r.id::text AS id, r.at, r.action, r.object_id, r.before, r.after, s.name AS scenario
+      FROM audit.record r
+      LEFT JOIN agent.scenario s ON s.id::text = r.object_id
+      WHERE r.id > ${after}::bigint AND r.actor_id = ${userId}::uuid
+        AND r.action IN ('agent.connected', 'agent.scenario_created', 'agent.scenario_changed', 'agent.scenario_deleted')
+      ORDER BY r.id LIMIT 50`.execute(this.db);
+    type Rec = { via?: string; connection?: string; client?: string; tool?: string; name?: string };
+    const items = rows
+      .map((r) => {
+        const a = (r.after ?? {}) as Rec;
+        const b = (r.before ?? {}) as Rec;
+        // Scenario records made on the web carry no connection.
+        if (r.action !== "agent.connected" && !a.connection) return null;
+        return {
+          id: r.id,
+          at: r.at,
+          action: r.action.slice("agent.".length),
+          client: (r.action === "agent.connected" ? a.client : a.via) ?? null,
+          tool: a.tool ?? null,
+          name: r.scenario ?? a.name ?? b.name ?? null,
+        };
+      })
+      .filter((x) => x !== null);
+    return { latest: rows.length ? rows[rows.length - 1]!.id : after, items };
+  }
+
   /** Purpose: revoke one of the user's own connections. Output: false when not found. */
   async revokeOwn(
     userId: string,

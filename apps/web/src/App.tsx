@@ -17,6 +17,7 @@ import { STATIC_VIEWER } from "./static/mode";
 import { StaticHome } from "./static/StaticHome";
 import { AboutDialog } from "./shell/AboutDialog";
 import { GuideDialog } from "./shell/GuideDialog";
+import { MessageConsoleProvider } from "./shell/messageConsole";
 import { lazyNamed, LoadingScreen } from "./shell/lazy";
 import { useRoute } from "./shell/route";
 import { SettingsDialog } from "./shell/SettingsDialog";
@@ -280,24 +281,33 @@ function Shell({
     return (
       <>
         <LoadingScreen>
-          <Workspace
-            api={api}
-            projectId={route.id}
-            tab={route.tab}
-            fresh={route.fresh}
-            brand={brand}
-            account={account}
-            onTab={(tab) => go({ ...route, tab, fresh: route.fresh && tab === "create" }, route.fresh)}
-            onOpenProject={(id) => go({ page: "project", id, tab: route.tab, fresh: false })}
-            onHome={home}
-            onAbout={about}
-            onTourReady={onTourReady}
-            existingRailways={Boolean(prefs.existingRailways)}
-            userId={user?.id ?? null}
-            onRefreshSession={reload}
-            pinnedLayers={prefs.mapLayers?.[route.id] ?? NO_PINS}
-            onPinnedLayers={(layers) => onPrefs({ mapLayers: { ...prefs.mapLayers, [route.id]: layers } })}
-          />
+          <MessageConsoleProvider
+            on={Boolean(prefs.messageConsole)}
+            kinds={prefs.consoleKinds}
+            agents={
+              me.instance.agents !== false &&
+              (user.role === "owner" || user.role === "admin" || user.role === "user")
+            }
+          >
+            <Workspace
+              api={api}
+              projectId={route.id}
+              tab={route.tab}
+              fresh={route.fresh}
+              brand={brand}
+              account={account}
+              onTab={(tab) => go({ ...route, tab, fresh: route.fresh && tab === "create" }, route.fresh)}
+              onOpenProject={(id) => go({ page: "project", id, tab: route.tab, fresh: false })}
+              onHome={home}
+              onAbout={about}
+              onTourReady={onTourReady}
+              existingRailways={Boolean(prefs.existingRailways)}
+              userId={user?.id ?? null}
+              onRefreshSession={reload}
+              pinnedLayers={prefs.mapLayers?.[route.id] ?? NO_PINS}
+              onPinnedLayers={(layers) => onPrefs({ mapLayers: { ...prefs.mapLayers, [route.id]: layers } })}
+            />
+          </MessageConsoleProvider>
         </LoadingScreen>
         {setup}
         {overlays}

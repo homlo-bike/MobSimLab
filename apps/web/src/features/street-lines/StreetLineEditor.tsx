@@ -65,6 +65,7 @@ import type {
 } from "./types";
 import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
+import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
 
 const EMPTY_VIEW: LineView = {
   points: [],
@@ -251,7 +252,19 @@ export function StreetLineEditor({
   const [showRoads, setShowRoads] = useState(false);
   const [status, setStatus] = useState<string | null>(tNow("street.starting"));
   const [error, setError] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNoteState] = useState<string | null>(null);
+  // With the message console on (App settings), notes go there and keep, not over the map.
+  const { on: consoleOn, post } = useMessageConsole();
+  const source = tNow("create.street");
+  const setNote = useCallback(
+    (text: string | null, kind: ConsoleKind = "suggestion") => {
+      setNoteState(text);
+      if (text) post(kind, source, text);
+    },
+    [post, source],
+  );
+  // Whether the streets around failed to load: the status then is an error, not news.
+  const [statusFailed, setStatusFailed] = useState(false);
 
   // What the route depends on besides the line: as the props give it now, and as the engine last applied it.
   const sharedDepot = depotId ? (depots.find((d) => d.id === depotId) ?? null) : null;
@@ -332,7 +345,7 @@ export function StreetLineEditor({
       const e = engine.current;
       if (!e) return;
       try {
-        setNote(null);
+        setNoteState(null);
         if (!hydrated.current) {
           if (!edit) {
             f(e);
@@ -549,6 +562,7 @@ export function StreetLineEditor({
       const done = (t: { key: string; light: boolean }) => (t.light ? lightDone : tiles.current);
       want.forEach((t) => done(t).add(t.key));
       setStatus(tNow("street.loading"));
+      setStatusFailed(false);
       const got = await Promise.allSettled(
         want.map((t) => {
           const [x, y] = t.key.split("/").map(Number);
@@ -577,6 +591,7 @@ export function StreetLineEditor({
       if (added) run((eng) => keepRoutedLegs(eng.rebuild(), initial?.view), false);
       setReady(e.ready());
       setStatus(failed ? `${reason ?? tNow("rail.streetsFailed")} ${tNow("rail.moveMap")}` : null);
+      setStatusFailed(failed > 0);
       if (again) {
         again = false;
         void load();
@@ -949,7 +964,7 @@ export function StreetLineEditor({
       );
       let v = v0;
       for (const m of r.members) if (m.startsWith("street:")) v = nameIt(e, Number(m.slice(7)), r.name);
-      setNote(describeClash(r, groupingM));
+      setNote(describeClash(r, groupingM), "warning");
       return v;
     });
 
@@ -1006,7 +1021,8 @@ export function StreetLineEditor({
     setShowRoads,
   };
 
-  const notice = zoomedOut && !ready ? t("street.zoomStreet") : zoomedOut ? t("street.zoomArea") : status;
+  const zoomNotice = zoomedOut && !ready ? t("street.zoomStreet") : zoomedOut ? t("street.zoomArea") : null;
+  const notice = zoomNotice ?? status;
 
   const sidePanel = profile && rules && (
     <LinePanel
@@ -1039,24 +1055,62 @@ export function StreetLineEditor({
   return (
     <>
       <ToolPalette tool={tool} onTool={pickTool} />
+      <StreetConsoleMessages
+        source={source}
+        hint={t(HINTS[tool])}
+        zoom={zoomNotice}
+        status={zoomNotice ? null : status}
+        statusFailed={statusFailed}
+        error={error}
+      />
       {/* On phones the hints sit beside the tool palette, not over its lower tools; centred from md up. */}
-      <div className="pointer-events-none absolute right-3 bottom-8 left-[12.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
-        {notice && <p className="rounded-full bg-slate-900/85 px-3 py-1 text-white">{notice}</p>}
-        {note && (
-          <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
-            {note}
+      {!consoleOn && (
+        <div className="pointer-events-none absolute right-3 bottom-8 left-[12.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
+          {notice && <p className="rounded-full bg-slate-900/85 px-3 py-1 text-white">{notice}</p>}
+          {note && (
+            <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
+              {note}
+            </p>
+          )}
+          <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
+            {t(HINTS[tool])}
           </p>
-        )}
-        <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
-          {t(HINTS[tool])}
-        </p>
-      </div>
+        </div>
+      )}
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
-      {!profile && error && (
+      {!consoleOn && !profile && error && (
         <p className="absolute top-3 right-14 z-10 rounded bg-red-50 px-2 py-1 text-sm text-red-700">
           {error}
         </p>
       )}
     </>
   );
+}
+
+/**
+ * Purpose: send what the street line tool shows while it holds (the hint for the tool, zoom in to load streets,
+ * the engine starting or streets loading, streets that failed to load, an error) to the message console when it
+ * changes.
+ */
+function StreetConsoleMessages({
+  source,
+  hint,
+  zoom,
+  status,
+  statusFailed,
+  error,
+}: {
+  source: string;
+  hint: string;
+  zoom: string | null;
+  status: string | null;
+  statusFailed: boolean;
+  error: string | null;
+}) {
+  useConsoleMessage("tool", source, hint);
+  useConsoleMessage("suggestion", source, zoom);
+  useConsoleMessage("system", source, statusFailed ? null : status);
+  useConsoleMessage("error", source, statusFailed ? status : null);
+  useConsoleMessage("error", source, error);
+  return null;
 }

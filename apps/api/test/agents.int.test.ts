@@ -363,6 +363,25 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     expect(rows[1].after.args_sha256).toMatch(/^[0-9a-f]{64}$/);
   });
 
+  it("lists what agents did since a point, for the message console", async () => {
+    const start = await as("alice").get("/api/agents/activity");
+    expect(start.status).toBe(200);
+    // The console starts from now: nothing done before is listed.
+    expect(start.body.items).toEqual([]);
+    const made = await tool(tokens.access_token, "create_scenario", { name: "Console test" });
+    const next = await as("alice").get(`/api/agents/activity?after=${start.body.latest}`);
+    expect(next.body.items).toEqual([
+      expect.objectContaining({
+        action: "scenario_created",
+        client: "Claude",
+        tool: "create_scenario",
+        name: "Console test",
+      }),
+    ]);
+    expect((await as("alice").get(`/api/agents/activity?after=${next.body.latest}`)).body.items).toEqual([]);
+    await tool(tokens.access_token, "delete_agent_scenario", { scenario_id: made.json.id });
+  });
+
   it("links a scenario to a project, whose values its analyses then use", async () => {
     const proj = await as("alice").post("/api/projects", { name: "Agent values", modes: ["bus", "metro"] });
     expect(proj.status).toBe(201);

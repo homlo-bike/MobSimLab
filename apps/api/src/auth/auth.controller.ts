@@ -54,6 +54,12 @@ export const preferencesBody = z.strictObject({
   largerTargets: z.boolean().optional(),
   reduceMotion: z.boolean().optional(),
   existingRailways: z.boolean().optional(),
+  /** The message console under the map, and the kinds of message it shows (all when absent). */
+  messageConsole: z.boolean().optional(),
+  consoleKinds: z
+    .array(z.enum(["tool", "suggestion", "warning", "system", "error", "agent"]))
+    .max(6)
+    .optional(),
   /** Per project (by id), the project layers the person keeps shown on every map tab. Sent whole when changed. */
   mapLayers: z
     .record(z.uuid(), z.array(z.enum(PINNED_LAYERS)).max(PINNED_LAYERS.length))
