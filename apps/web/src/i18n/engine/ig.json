@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Ụzọ ígwè a funahụrụ njikọ mmalite ya (ọdụ, ụzọ ígwè ya ma ọ bụ ihe ntụgharị gbanwere). Hichapụ ya ma ọ bụ see ya ọzọ.",
   "rail.track.open_end": "Njedebe ụzọ ígwè mepere emepe. Jikọọ ya na ọdụ ma ọ bụ ihe ntụgharị, ma ọ bụ tọọ ụzọ ígwè ahụ ka ọ bụrụ nchekwa iji kwụsị ya n'ihe nkwụsị njedebe.",
   "rail.track.open_start": "Mmalite ụzọ ígwè mepere emepe. Jikọọ ya na ọdụ ma ọ bụ ihe ntụgharị, ma ọ bụ tọọ ụzọ ígwè ahụ ka ọ bụrụ nchekwa iji kwụsị ya n'ihe nkwụsị njedebe.",
+  "rail.track.station_tracks_end": "Ụzọ a na-erute {station} n'ụzọ ọdụ {tracks}, nke ọ dịghị ụzọ ọ bụla si na ya apụ n'isi nke ọzọ nke ọdụ ahụ, ya mere ụgbọ okporo ígwè si ebe a enweghị ike ịgafe. Jikọọ ya na ụzọ ọdụ ndị ahịrị ahụ na-aga n'ihu na ha, ma ọ bụ hapụ ya ma ọ bụrụ ụzọ kwụsịrị akwụsị ma ọ bụ ụzọ ngafe.",
   "rail.track.storage_short": "{name} na-ejide {length}, dị mkpụmkpụ karịa otu ụgbọ oloko {train}.",
   "rail.track.storage_short_unnamed": "Ụzọ ígwè nchekwa na-ejide {length}, dị mkpụmkpụ karịa otu ụgbọ oloko {train}.",
   "rail.track.through_station": "Ụzọ ígwè a na-agafe ọdụ {station} n'otu ọkwa. Jikọọ ya na ụzọ ígwè ọdụ ahụ, ma ọ bụ gbanwee ọkwa ya.",

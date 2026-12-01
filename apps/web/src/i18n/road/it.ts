@@ -118,6 +118,10 @@ export const roadIt = {
   "visuals.veryLate": "In servizio, in forte ritardo",
   "visuals.outOfService": "Fuori servizio, su strada",
   "visuals.parked": "Parcheggiato in deposito",
+  "visuals.railTitle": "Editor ferroviario",
+  "visuals.trackHint": "Indica i binari di stazione sotto il puntatore",
+  "visuals.trackHintNote":
+    "Mentre si disegna un binario, i binari di stazione a cui si collega il clic successivo sono indicati accanto al puntatore dove più punti di collegamento si sovrappongono.",
   "visuals.defaultMin": "Predefinito: {value} min",
   "visuals.reset": "Usa il predefinito",
   "visuals.legend.onTime": "Puntuale (fino a {min} min di ritardo)",

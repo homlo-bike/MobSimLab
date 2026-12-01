@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Esta via perdeu a ligação do seu início (a estação, as suas vias ou o AMV mudaram). Apague-a ou desenhe-a de novo.",
   "rail.track.open_end": "Fim de via aberto. Ligue-o a uma estação ou a um AMV, ou defina a via como via de estacionamento para terminar em um para-choques.",
   "rail.track.open_start": "Início de via aberto. Ligue-o a uma estação ou a um AMV, ou defina a via como via de estacionamento para terminar em um para-choques.",
+  "rail.track.station_tracks_end": "Esta via chega a {station} pela via de estação {tracks}, da qual não sai nenhuma via no outro extremo da estação; os comboios vindos daqui não podem seguir em frente. Ligue-a às vias da estação por onde a linha continua, ou deixe-a assim se for uma via de topo ou de resguardo.",
   "rail.track.storage_short": "{name} comporta {length}, menos do que um trem {train}.",
   "rail.track.storage_short_unnamed": "A via de estacionamento comporta {length}, menos do que um trem {train}.",
   "rail.track.through_station": "Esta via atravessa a estação {station} ao mesmo nível. Ligue-a às vias da estação, ou mude o seu nível.",

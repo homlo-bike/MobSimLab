@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Questo binario ha perso il collegamento iniziale (la stazione, i suoi binari o il deviatoio sono cambiati). Eliminalo o ridisegnalo.",
   "rail.track.open_end": "Fine del binario aperta. Collegala a una stazione o a un deviatoio, oppure imposta il binario come ricovero per terminarlo con un paraurti.",
   "rail.track.open_start": "Inizio del binario aperto. Collegalo a una stazione o a un deviatoio, oppure imposta il binario come ricovero per terminarlo con un paraurti.",
+  "rail.track.station_tracks_end": "Questo binario arriva a {station} sul binario di stazione {tracks}, da cui all'altro capo della stazione non parte alcun binario; i treni da qui non possono proseguire. Collegatelo ai binari di stazione su cui la linea continua, oppure lasciatelo così se è un binario tronco o di precedenza.",
   "rail.track.storage_short": "{name} contiene {length}, meno di un treno {train}.",
   "rail.track.storage_short_unnamed": "Il binario di ricovero contiene {length}, meno di un treno {train}.",
   "rail.track.through_station": "Questo binario attraversa la stazione {station} sullo stesso livello. Collegalo ai binari della stazione o cambiane il livello.",

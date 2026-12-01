@@ -118,6 +118,10 @@ export const roadZu = {
   "visuals.veryLate": "Isemsebenzini, ibambezeleke kakhulu",
   "visuals.outOfService": "Ayikho emsebenzini, emgwaqweni",
   "visuals.parked": "Ipakwe edepho",
+  "visuals.railTitle": "Isihleli sikaloliwe",
+  "visuals.trackHint": "Qamba imizila yesiteshi engaphansi kwesikhombi",
+  "visuals.trackHintNote":
+    "Lapho udweba umzila, imizila yesiteshi okuzoxhuma kuyo ukuchofoza okulandelayo iqanjwa eceleni kwesikhombi lapho amaphuzu amaningi okuxhuma elele phezu kwamanye.",
   "visuals.defaultMin": "Okuzenzakalelayo: imiz. {value}",
   "visuals.reset": "Sebenzisa okuzenzakalelayo",
   "visuals.legend.onTime": "Ngesikhathi (kuze kube imiz. {min})",

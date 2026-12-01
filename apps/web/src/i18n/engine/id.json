@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Rel ini kehilangan sambungan ujung awalnya (stasiun, relnya, atau weselnya berubah). Hapus atau gambar ulang rel ini.",
   "rail.track.open_end": "Ujung akhir rel terbuka. Sambungkan ke stasiun atau wesel, atau jadikan rel sebagai jalur simpan agar berakhir di sepur badug.",
   "rail.track.open_start": "Ujung awal rel terbuka. Sambungkan ke stasiun atau wesel, atau jadikan rel sebagai jalur simpan agar berakhir di sepur badug.",
+  "rail.track.station_tracks_end": "Jalur ini tiba di {station} pada jalur stasiun {tracks}, yang tidak dilanjutkan jalur mana pun di ujung lain stasiun, sehingga kereta dari sini tidak dapat melintas terus. Sambungkan ke jalur stasiun tempat lintas berlanjut, atau biarkan jika ini jalur buntu atau jalur simpang.",
   "rail.track.storage_short": "{name} menampung {length}, lebih pendek dari satu kereta {train}.",
   "rail.track.storage_short_unnamed": "Jalur simpan menampung {length}, lebih pendek dari satu kereta {train}.",
   "rail.track.through_station": "Rel ini melewati stasiun {station} pada level yang sama. Sambungkan ke rel stasiun, atau ubah levelnya.",

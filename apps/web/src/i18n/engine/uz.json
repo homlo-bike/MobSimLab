@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Bu yoʻl boshlangʻich ulanishini yoʻqotdi (stansiya, uning yoʻllari yoki strelka oʻzgardi). Uni oʻchiring yoki qayta chizing.",
   "rail.track.open_end": "Ochiq yoʻl oxiri. Uni stansiya yoki strelkaga ulang yoki tupik tirgagida tugashi uchun yoʻlni turish yoʻli qiling.",
   "rail.track.open_start": "Ochiq yoʻl boshi. Uni stansiya yoki strelkaga ulang yoki tupik tirgagida tugashi uchun yoʻlni turish yoʻli qiling.",
+  "rail.track.station_tracks_end": "Bu yo‘l {station} stansiyasiga {tracks}-stansiya yo‘li orqali keladi, stansiyaning narigi uchida esa undan hech qanday yo‘l chiqmaydi, shuning uchun bu yoqdan kelgan poyezdlar o‘tib keta olmaydi. Uni liniya davom etadigan stansiya yo‘llariga ulang yoki bu boshi berk yoki aylanma yo‘l bo‘lsa, shunday qoldiring.",
   "rail.track.storage_short": "{name} sigʻimi {length}, bu bitta poyezddan ({train}) qisqa.",
   "rail.track.storage_short_unnamed": "Turish yoʻli sigʻimi {length}, bu bitta poyezddan ({train}) qisqa.",
   "rail.track.through_station": "Bu yoʻl {station} stansiyasidan bir sathda oʻtadi. Uni stansiya yoʻllariga ulang yoki sathini oʻzgartiring.",

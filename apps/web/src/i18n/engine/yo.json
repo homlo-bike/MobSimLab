@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Ojú irin yìí pàdánù ìsopọ̀ ìbẹ̀rẹ̀ rẹ̀ (ibùdó náà, àwọn ojú irin rẹ̀ tàbí ìyípadà ojú irin ti yí padà). Pa á rẹ́ tàbí tún un yà.",
   "rail.track.open_end": "Òpin ojú irin ṣíṣí. So ó mọ́ ibùdó tàbí ìyípadà ojú irin, tàbí ṣètò ojú irin náà sí ìpaǹkọ̀ láti parí rẹ̀ ní ìdènà òpin.",
   "rail.track.open_start": "Ìbẹ̀rẹ̀ ojú irin ṣíṣí. So ó mọ́ ibùdó tàbí ìyípadà ojú irin, tàbí ṣètò ojú irin náà sí ìpaǹkọ̀ láti parí rẹ̀ ní ìdènà òpin.",
+  "rail.track.station_tracks_end": "Ojú irin yìí dé {station} lórí ojú irin ibùdókọ̀ {tracks}, èyí tí kò sí ojú irin kankan tó jáde láti inú rẹ̀ ní òpin kejì ibùdókọ̀, nítorí náà àwọn ọkọ̀ ojú irin láti ibí kò lè kọjá. So ó mọ́ àwọn ojú irin ibùdókọ̀ tí ìlà náà ń tẹ̀ síwájú lórí wọn, tàbí fi í sílẹ̀ bí ó bá jẹ́ ojú irin tí kò ní ọ̀nà àbájáde tàbí ti ìyàsẹ́gbẹ̀ẹ́.",
   "rail.track.storage_short": "{name} gba {length}, ó kúrú ju ọkọ̀ ojú irin {train} kan lọ.",
   "rail.track.storage_short_unnamed": "Ojú irin ìpaǹkọ̀ gba {length}, ó kúrú ju ọkọ̀ ojú irin {train} kan lọ.",
   "rail.track.through_station": "Ojú irin yìí gba inú ibùdó {station} kọjá ní ìpele kan náà. So ó mọ́ àwọn ojú irin ibùdó náà, tàbí yí ìpele rẹ̀ padà.",

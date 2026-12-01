@@ -66,6 +66,15 @@ describe("accepting findings one by one", () => {
     expect(next.accepted?.map((a) => a.reason)).toEqual(["terrain beside a cutting", "new"]);
   });
 
+  it("keeps a bay track's acceptance apart from the next connection point's", () => {
+    const bay = { kind: "station_tracks", track: 1, x: 0, y: 0 } as const;
+    const doc = acceptFinding(tight(), bay, "bay platform");
+    // The same end found again is the same finding; an end moved to the next station track is another one.
+    expect(acceptFinding(doc, { ...bay, x: 0.4 }, "again").accepted).toHaveLength(1);
+    expect(acceptFinding(doc, { ...bay, y: 4.5 }, "other track").accepted).toHaveLength(2);
+    expect(withdrawFinding(doc, bay).accepted).toBeUndefined();
+  });
+
   it("asks for a reason before accepting, and offers to withdraw", () => {
     const doc = tight();
     const issue: IssueView = {

@@ -409,7 +409,7 @@ export function update<K extends "stations" | "tracks" | "switches">(
 }
 
 /** How far apart two places of the same kind on a track are still one finding, m (as the engine's limits). */
-const SAME_FINDING_M: Record<AcceptKind, number> = { curve: 5, gradient: 100 };
+const SAME_FINDING_M: Record<AcceptKind, number> = { curve: 5, gradient: 100, station_tracks: 1 };
 
 const sameFinding = (a: AcceptAt, b: AcceptAt) =>
   a.kind === b.kind && a.track === b.track && Math.hypot(a.x - b.x, a.y - b.y) <= SAME_FINDING_M[a.kind];

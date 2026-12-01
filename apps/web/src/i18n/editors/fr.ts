@@ -363,6 +363,9 @@ export const editorsFr = {
   "rail.say.straightOnly":
     "Les aiguillages du catalogue se posent en alignement droit. Cliquez sur une partie droite.",
   "rail.say.doubleOnly": "Une communication relie deux voies parallèles. Choisissez une voie double.",
+  "rail.under.track": "{station} · voie {a}",
+  "rail.under.tracks": "{station} · voies {a}–{b}",
+  "rail.under.station": "Gare",
   "rail.say.missedStationEnd":
     "Cliquez exactement sur une extrémité de gare pour y raccorder la voie. Zoomez si les extrémités sont difficiles à atteindre.",
   "rail.say.clickTrackSignal":

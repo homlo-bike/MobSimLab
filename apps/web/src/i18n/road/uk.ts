@@ -115,6 +115,10 @@ export const roadUk = {
   "visuals.veryLate": "На лінії, велике запізнення",
   "visuals.outOfService": "Не на лінії, на вулиці",
   "visuals.parked": "У депо",
+  "visuals.railTitle": "Редактор залізниць",
+  "visuals.trackHint": "Називати станційні колії під вказівником",
+  "visuals.trackHintNote":
+    "Під час малювання колії станційні колії, до яких приєднає наступне клацання, називаються поруч із вказівником там, де кілька точок примикання накладаються одна на одну.",
   "visuals.defaultMin": "Типово: {value} хв",
   "visuals.reset": "Повернути типове значення",
   "visuals.legend.onTime": "За графіком (запізнення до {min} хв)",

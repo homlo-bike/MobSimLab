@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Esta vía ha perdido su conexión inicial (la estación, sus vías o el desvío han cambiado). Elimínala o dibújala de nuevo.",
   "rail.track.open_end": "Final de vía abierto. Conéctalo a una estación o a un desvío, o convierte la vía en vía de estacionamiento para terminarla en una topera.",
   "rail.track.open_start": "Inicio de vía abierto. Conéctalo a una estación o a un desvío, o convierte la vía en vía de estacionamiento para terminarla en una topera.",
+  "rail.track.station_tracks_end": "Esta vía llega a {station} por la vía de estación {tracks}, de la que no sale ninguna vía en el otro extremo de la estación; los trenes que vienen de aquí no pueden pasar de largo. Únala a las vías de estación por las que continúa la línea, o déjela así si es una vía muerta o de apartado.",
   "rail.track.storage_short": "{name} admite {length}, menos que un tren {train}.",
   "rail.track.storage_short_unnamed": "La vía de estacionamiento admite {length}, menos que un tren {train}.",
   "rail.track.through_station": "Esta vía atraviesa la estación {station} al mismo nivel. Conéctala a las vías de la estación o cambia su nivel.",

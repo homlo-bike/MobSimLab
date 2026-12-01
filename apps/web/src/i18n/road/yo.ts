@@ -114,6 +114,10 @@ export const roadYo = {
   "visuals.veryLate": "Lẹ́nu iṣẹ́, ó pẹ́ púpọ̀",
   "visuals.outOfService": "Kò sí lẹ́nu iṣẹ́, lójú ọ̀nà",
   "visuals.parked": "Ó dúró ní ibùdó ọkọ̀",
+  "visuals.railTitle": "Olóòtú ojú irin",
+  "visuals.trackHint": "Dárúkọ àwọn ojú irin ibùdókọ̀ lábẹ́ atọ́ka",
+  "visuals.trackHintNote":
+    "Nígbà tí o bá ń ya ojú irin, a máa dárúkọ àwọn ojú irin ibùdókọ̀ tí títẹ̀ tó kàn yóò so mọ́ lẹ́gbẹ̀ẹ́ atọ́ka níbi tí ọ̀pọ̀ ojú ìsopọ̀ bá wà lórí ara wọn.",
   "visuals.defaultMin": "Àìyípadà: ìṣẹ́jú {value}",
   "visuals.reset": "Lo àìyípadà",
   "visuals.legend.onTime": "Ní àkókò (títí dé ìṣẹ́jú {min})",

@@ -115,6 +115,10 @@ export const roadPl = {
   "visuals.veryLate": "W służbie, mocno opóźniony",
   "visuals.outOfService": "Poza służbą, na ulicy",
   "visuals.parked": "Zaparkowany w zajezdni",
+  "visuals.railTitle": "Edytor kolejowy",
+  "visuals.trackHint": "Nazywaj tory stacyjne pod wskaźnikiem",
+  "visuals.trackHintNote":
+    "Podczas rysowania toru tory stacyjne, do których dołączy następne kliknięcie, są nazywane obok wskaźnika tam, gdzie kilka punktów połączenia nakłada się na siebie.",
   "visuals.defaultMin": "Domyślnie: {value} min",
   "visuals.reset": "Użyj domyślnej",
   "visuals.legend.onTime": "Punktualny (do {min} min opóźnienia)",

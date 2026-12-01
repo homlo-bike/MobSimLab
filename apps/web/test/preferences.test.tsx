@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DesignRulesSection } from "../src/workspace/DesignRules";
 import { ReasonField } from "../src/workspace/ReasonField";
+import { VisualsSection } from "../src/workspace/VisualsSection";
 import {
   DESIGN_RULES,
   delaysFrom,
@@ -33,6 +34,9 @@ import {
   countryDrivingSide,
   streetRulesFrom,
   withCountryDrivingSide,
+  trackHintFrom,
+  withTrackHint,
+  withVehicleVisuals,
 } from "../src/workspace/preferences";
 import { addLine, trainsFor } from "../src/features/railways/serviceLines";
 import type { Network } from "../src/features/railways/types";
@@ -355,5 +359,41 @@ describe("vehicle visuals", () => {
     const own = withChoice(null, "street.driving_side", "right");
     expect(withCountryDrivingSide(own, "AU")).toBe(own);
     expect(withCountryDrivingSide(null, null)).toBeNull();
+  });
+});
+
+describe("track hint of the railway editor", () => {
+  it("is on unless the project switched it off, and only off is stored", () => {
+    expect(trackHintFrom(null)).toBe(true);
+    const off = withTrackHint(null, false);
+    expect(off.visuals).toEqual({ track_hint: false });
+    expect(trackHintFrom(off)).toBe(false);
+    expect(withTrackHint(off, true).visuals).toBeUndefined();
+  });
+
+  it("stays off when a vehicle colour changes, and keeps the colours when it changes", () => {
+    const off = withVehicleVisuals(withTrackHint(null, false), { late_min: 5 });
+    expect(off.visuals).toEqual({ late_min: 5, track_hint: false });
+    expect(withTrackHint(off, true).visuals).toEqual({ late_min: 5 });
+  });
+
+  it("is a checkbox under Visuals", () => {
+    const onPreferences = vi.fn();
+    render(<VisualsSection preferences={null} editable onPreferences={onPreferences} />);
+    const box = screen.getByRole("checkbox", { name: /Name the station tracks under the pointer/ });
+    expect((box as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(box);
+    expect(onPreferences).toHaveBeenCalledWith({ values: {}, visuals: { track_hint: false } });
+    cleanup();
+    render(
+      <VisualsSection
+        preferences={{ values: {}, visuals: { track_hint: false } }}
+        editable={false}
+        onPreferences={onPreferences}
+      />,
+    );
+    const shown = screen.getByRole("checkbox", { name: /Name the station tracks/ }) as HTMLInputElement;
+    expect(shown.checked).toBe(false);
+    expect(shown.disabled).toBe(true);
   });
 });

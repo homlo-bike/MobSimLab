@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Bu hat başlangıç bağlantısını kaybetti (istasyon, hatları veya makas değişti). Silin veya yeniden çizin.",
   "rail.track.open_end": "Açık hat sonu. Bir istasyona veya makasa bağlayın ya da hattı bir tamponda bitirmek için park hattı yapın.",
   "rail.track.open_start": "Açık hat başı. Bir istasyona veya makasa bağlayın ya da hattı bir tamponda bitirmek için park hattı yapın.",
+  "rail.track.station_tracks_end": "Bu hat {station} istasyonuna {tracks} numaralı istasyon hattından giriyor; istasyonun öbür ucunda bu hattan çıkan bir hat yok, bu yüzden buradan gelen trenler devam edemez. Onu hattın devam ettiği istasyon hatlarına bağlayın ya da bu bir kör hat veya bekleme hattıysa böyle bırakın.",
   "rail.track.storage_short": "{name} {length} alıyor; bir {train} treninden kısa.",
   "rail.track.storage_short_unnamed": "Park hattı {length} alıyor; bir {train} treninden kısa.",
   "rail.track.through_station": "Bu hat {station} istasyonunun içinden aynı seviyede geçiyor. Onu istasyonun hatlarına bağlayın veya seviyesini değiştirin.",

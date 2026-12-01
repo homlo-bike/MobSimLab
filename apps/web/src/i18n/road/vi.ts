@@ -115,6 +115,10 @@ export const roadVi = {
   "visuals.veryLate": "Đang phục vụ, trễ nhiều",
   "visuals.outOfService": "Không phục vụ, trên đường",
   "visuals.parked": "Đỗ trong depot",
+  "visuals.railTitle": "Trình biên tập đường sắt",
+  "visuals.trackHint": "Nêu tên đường ga dưới con trỏ",
+  "visuals.trackHintNote":
+    "Khi vẽ một đường ray, các đường ga mà lần nhấp tiếp theo nối vào được nêu tên cạnh con trỏ ở nơi nhiều điểm nối chồng lên nhau.",
   "visuals.defaultMin": "Mặc định: {value} phút",
   "visuals.reset": "Dùng mặc định",
   "visuals.legend.onTime": "Đúng giờ (trễ tối đa {min} phút)",

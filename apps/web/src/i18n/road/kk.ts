@@ -115,6 +115,10 @@ export const roadKk = {
   "visuals.veryLate": "Желіде, қатты кешігумен",
   "visuals.outOfService": "Желіде емес, көшеде",
   "visuals.parked": "Депода тұр",
+  "visuals.railTitle": "Теміржол редакторы",
+  "visuals.trackHint": "Меңзер астындағы станция жолдарын атау",
+  "visuals.trackHintNote":
+    "Жол салғанда, бірнеше қосылу нүктесі бірінің үстіне бірі түскен жерде келесі шерту қосылатын станция жолдары меңзердің жанында аталады.",
   "visuals.defaultMin": "Әдепкі: {value} мин",
   "visuals.reset": "Әдепкіні қолдану",
   "visuals.legend.onTime": "Кестемен ({min} мин кешігуге дейін)",

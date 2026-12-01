@@ -332,6 +332,9 @@ export const editorsVi = {
   "rail.say.clickTrackSwitch": "Nhấp vào đường ray để đặt ghi.",
   "rail.say.straightOnly": "Ghi trong danh mục được đặt trên đoạn thẳng. Hãy nhấp vào phần thẳng.",
   "rail.say.doubleOnly": "Đường chuyển tuyến nối hai đường ray song song. Hãy chọn đường đôi.",
+  "rail.under.track": "{station} · đường {a}",
+  "rail.under.tracks": "{station} · đường {a}–{b}",
+  "rail.under.station": "Ga",
   "rail.say.missedStationEnd":
     "Nhấp đúng vào một đầu ga để nối đường ray vào đó. Phóng to nếu khó nhấp trúng các đầu ga.",
   "rail.say.clickTrackSignal":

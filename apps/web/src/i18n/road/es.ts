@@ -116,6 +116,10 @@ export const roadEs = {
   "visuals.veryLate": "En servicio, con retraso grave",
   "visuals.outOfService": "Fuera de servicio, en la calle",
   "visuals.parked": "Estacionado en el depósito",
+  "visuals.railTitle": "Editor ferroviario",
+  "visuals.trackHint": "Nombrar las vías de estación bajo el puntero",
+  "visuals.trackHintNote":
+    "Al dibujar una vía, las vías de estación a las que se une el siguiente clic se nombran junto al puntero donde varios puntos de conexión quedan superpuestos.",
   "visuals.defaultMin": "Predeterminado: {value} min",
   "visuals.reset": "Usar el valor predeterminado",
   "visuals.legend.onTime": "Puntual (hasta {min} min de retraso)",

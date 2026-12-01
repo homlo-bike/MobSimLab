@@ -350,6 +350,9 @@ export const editorsBn = {
   "rail.say.clickTrackSwitch": "সুইচ বসাতে লাইনে ক্লিক করুন।",
   "rail.say.straightOnly": "তালিকার সুইচ সোজা লাইনে বসানো হয়। একটি সোজা অংশে ক্লিক করুন।",
   "rail.say.doubleOnly": "ক্রসওভার দুটি সমান্তরাল লাইন যুক্ত করে। দ্বৈত লাইন বেছে নিন।",
+  "rail.under.track": "{station} · লাইন {a}",
+  "rail.under.tracks": "{station} · লাইন {a}–{b}",
+  "rail.under.station": "স্টেশন",
   "rail.say.missedStationEnd":
     "লাইন জুড়তে ঠিক স্টেশনের প্রান্তে ক্লিক করুন। প্রান্তে ক্লিক করা কঠিন হলে জুম ইন করুন।",
   "rail.say.clickTrackSignal": "সিগন্যাল বসাতে লাইন, স্টেশনের লাইন বা সুইচের শাখায় ক্লিক করুন।",

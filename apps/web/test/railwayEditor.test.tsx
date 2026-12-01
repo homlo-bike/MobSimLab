@@ -12,12 +12,20 @@ const markers: {
   at: { lng: number; lat: number };
   on: Map<string, () => void>;
   removed: boolean;
+  el?: HTMLElement | undefined;
 }[] = [];
 vi.mock("maplibre-gl", () => ({
   Marker: class {
-    m = { draggable: false, at: { lng: 0, lat: 0 }, on: new Map<string, () => void>(), removed: false };
-    constructor(opts?: { draggable?: boolean }) {
+    m = {
+      draggable: false,
+      at: { lng: 0, lat: 0 },
+      on: new Map<string, () => void>(),
+      removed: false,
+      el: undefined as HTMLElement | undefined,
+    };
+    constructor(opts?: { draggable?: boolean; element?: HTMLElement }) {
       this.m.draggable = !!opts?.draggable;
+      this.m.el = opts?.element;
       markers.push(this.m);
     }
     setLngLat(ll?: [number, number]) {
@@ -961,6 +969,60 @@ describe("Railway editor", () => {
     act(() => handlers.get("mouseup")!({}));
     await waitFor(() => expect(onDocChange.mock.calls.length).toBe(calls + 1));
     expect(x()).toBeGreaterThan(15);
+  });
+
+  it("names the station tracks the next click joins where connection points overlap, unless switched off", async () => {
+    const [saved] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Damir",
+    });
+    const hints = () =>
+      markers
+        .filter((m) => !m.removed && m.el?.dataset.trackHint !== undefined)
+        .map((m) => m.el!.textContent);
+    const open = (trackHint?: boolean) => {
+      const { map, handlers } = fakeMap();
+      // Zoomed out so far that every connection point of the station is one target on screen.
+      (map as unknown as { project: () => { x: number; y: number } }).project = () => ({ x: 100, y: 100 });
+      const view = render(
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={saved}
+          {...(trackHint === undefined ? {} : { trackHint })}
+        />,
+      );
+      return { handlers, view };
+    };
+    const over = { lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 100, y: 100 } };
+    const away = { lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 900, y: 900 } };
+
+    const { handlers, view } = open();
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    expect(hints()).toEqual([]);
+    act(() => handlers.get("mousemove")!(over));
+    await waitFor(() => expect(hints()).toHaveLength(1));
+    expect(hints()[0]).toMatch(/^Damir · tracks? \d/);
+    // Away from the station, and with another tool, nothing is named.
+    act(() => handlers.get("mousemove")!(away));
+    await waitFor(() => expect(hints()).toEqual([]));
+    act(() => handlers.get("mousemove")!(over));
+    await waitFor(() => expect(hints()).toHaveLength(1));
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    await waitFor(() => expect(hints()).toEqual([]));
+    view.unmount();
+
+    const off = open(false);
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    act(() => off.handlers.get("mousemove")!(over));
+    await new Promise((r) => setTimeout(r, 30));
+    expect(hints()).toEqual([]);
   });
 
   it("starts a track at a station's end from a click the map has not drawn a point for", async () => {

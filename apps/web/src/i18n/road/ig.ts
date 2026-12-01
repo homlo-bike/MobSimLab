@@ -114,6 +114,10 @@ export const roadIg = {
   "visuals.veryLate": "N'ọrụ, egbu oge nke ukwuu",
   "visuals.outOfService": "Ọ nọghị n'ọrụ, n'okporo ụzọ",
   "visuals.parked": "Edobere n'ebe nchekwa",
+  "visuals.railTitle": "Ihe ndezi ụzọ ụgbọ okporo ígwè",
+  "visuals.trackHint": "Kpọọ aha ụzọ ọdụ n'okpuru ihe nrụtụ aka",
+  "visuals.trackHintNote":
+    "Mgbe ị na-ese ụzọ, a na-akpọ aha ụzọ ọdụ ndị pịa na-esote ga-ejikọ n'akụkụ ihe nrụtụ aka ebe ọtụtụ ebe njikọ dakwasịrị ibe ha.",
   "visuals.defaultMin": "Ndabara: nkeji {value}",
   "visuals.reset": "Jiri ndabara",
   "visuals.legend.onTime": "N'oge (ruo nkeji {min} egbu oge)",

@@ -114,6 +114,10 @@ export const roadPt = {
   "visuals.veryLate": "Em serviço, muito atrasado",
   "visuals.outOfService": "Fora de serviço, na rua",
   "visuals.parked": "Estacionado na garagem",
+  "visuals.railTitle": "Editor ferroviário",
+  "visuals.trackHint": "Indicar as vias da estação sob o ponteiro",
+  "visuals.trackHintNote":
+    "Ao desenhar uma via, as vias da estação a que o próximo clique se liga são indicadas junto ao ponteiro onde vários pontos de ligação se sobrepõem.",
   "visuals.defaultMin": "Padrão: {value} min",
   "visuals.reset": "Usar o padrão",
   "visuals.legend.onTime": "Pontual (até {min} min de atraso)",

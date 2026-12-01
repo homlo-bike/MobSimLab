@@ -352,6 +352,9 @@ export const editorsSw = {
   "rail.say.clickTrackSwitch": "Bofya kwenye reli kuweka swichi.",
   "rail.say.straightOnly": "Swichi za katalogi huwekwa kwenye reli iliyonyooka. Bofya sehemu iliyonyooka.",
   "rail.say.doubleOnly": "Vivuko vya reli huunganisha reli mbili sambamba. Chagua reli mbili.",
+  "rail.under.track": "{station} · njia {a}",
+  "rail.under.tracks": "{station} · njia {a}–{b}",
+  "rail.under.station": "Stesheni",
   "rail.say.missedStationEnd":
     "Bofya hasa kwenye mwisho wa stesheni ili kuunganisha reli hapo. Kuza ramani ikiwa ni vigumu kugusa ncha.",
   "rail.say.clickTrackSignal": "Bofya kwenye reli, reli ya stesheni au tawi la swichi kuweka ishara.",

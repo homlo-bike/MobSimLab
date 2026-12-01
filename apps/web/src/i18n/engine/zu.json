@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Lo jantshi ulahlekelwe ukuxhumana kwawo kokuqala (isiteshi, ujantshi waso noma isishintshi kushintshile). Wususe noma uwudwebe futhi.",
   "rail.track.open_end": "Ukuphela kukajantshi okuvulekile. Kuxhume esiteshini noma esishintshini, noma usethe ujantshi ube ngowokugcina izitimela ukuze uphele esimisini (buffer stop).",
   "rail.track.open_start": "Ukuqala kukajantshi okuvulekile. Kuxhume esiteshini noma esishintshini, noma usethe ujantshi ube ngowokugcina izitimela ukuze uphele esimisini (buffer stop).",
+  "rail.track.station_tracks_end": "Lo mzila ufika e-{station} ngomzila wesiteshi {tracks}, okungekho mzila ophuma kuwo ngakolunye uhlangothi lwesiteshi, ngakho izitimela ezivela lapha azikwazi ukudlula. Wuxhume emizileni yesiteshi umzila oqhubeka kuyo, noma uwuyeke uma kungumzila ongaphumeli ndawo noma wokudlulana.",
   "rail.track.storage_short": "{name} ithwala u-{length}, okufushane kunesitimela esisodwa esingu-{train}.",
   "rail.track.storage_short_unnamed": "Ujantshi wokugcina izitimela uthwala u-{length}, okufushane kunesitimela esisodwa esingu-{train}.",
   "rail.track.through_station": "Lo jantshi udlula esiteshini {station} ezingeni elifanayo. Wuxhume nojantshi besiteshi, noma ushintshe izinga lawo.",

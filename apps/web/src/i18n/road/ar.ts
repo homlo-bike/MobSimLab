@@ -114,6 +114,10 @@ export const roadAr = {
   "visuals.veryLate": "في الخدمة، متأخرة جدًا",
   "visuals.outOfService": "خارج الخدمة، في الشارع",
   "visuals.parked": "متوقفة في المستودع",
+  "visuals.railTitle": "محرر السكك الحديدية",
+  "visuals.trackHint": "تسمية سكك المحطة تحت المؤشر",
+  "visuals.trackHintNote":
+    "أثناء رسم سكة، تُسمّى بجانب المؤشر سكك المحطة التي ستتصل بها النقرة التالية حيث تتراكب عدة نقاط اتصال.",
   "visuals.defaultMin": "الافتراضي: {value} دقيقة",
   "visuals.reset": "استخدام الافتراضي",
   "visuals.legend.onTime": "في الموعد (تأخير حتى {min} دقيقة)",

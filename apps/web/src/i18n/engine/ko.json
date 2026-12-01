@@ -541,6 +541,7 @@
   "rail.track.lost_start": "이 선로의 시작 연결이 끊겼습니다(역, 그 선로 또는 분기기가 바뀌었습니다). 삭제하거나 다시 그리세요.",
   "rail.track.open_end": "선로 끝이 열려 있습니다. 역이나 분기기에 연결하거나, 선로를 유치선으로 설정해 차막이에서 끝나게 하세요.",
   "rail.track.open_start": "선로 시작이 열려 있습니다. 역이나 분기기에 연결하거나, 선로를 유치선으로 설정해 차막이에서 끝나게 하세요.",
+  "rail.track.station_tracks_end": "이 선로는 {station}의 역 선로 {tracks}로 들어오지만 역의 반대쪽 끝에서 그 선로로부터 나가는 선로가 없어, 여기서 오는 열차는 통과할 수 없습니다. 노선이 이어지는 역 선로에 연결하거나, 두단식 선로나 대피선이라면 그대로 두십시오.",
   "rail.track.storage_short": "{name}의 유효 길이는 {length}로, {train} 열차 1편성보다 짧습니다.",
   "rail.track.storage_short_unnamed": "유치선의 유효 길이는 {length}로, {train} 열차 1편성보다 짧습니다.",
   "rail.track.through_station": "이 선로가 같은 층에서 {station} 역을 관통합니다. 역의 선로에 연결하거나 층을 바꾸세요.",

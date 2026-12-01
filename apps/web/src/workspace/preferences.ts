@@ -50,6 +50,11 @@ export interface VisualsDoc {
   late_min?: number;
   /** Colour of each vehicle state (`#rrggbb`). */
   colors?: Partial<Record<VehicleState, string>>;
+  /**
+   * Railway editor: name the station tracks under the pointer where connection points overlap. Only `false` is
+   * stored; absent: on.
+   */
+  track_hint?: boolean;
 }
 
 /** The vehicle colours and delays the simulation uses, every value set. */
@@ -123,8 +128,25 @@ export function withVehicleVisuals(
       colors[k] = c.toLowerCase();
   }
   if (Object.keys(colors).length) out.colors = colors;
+  if (cur.track_hint === false) out.track_hint = false;
   const next: PreferencesDoc = { ...(doc ?? {}), values: { ...(doc?.values ?? {}) } };
   if (Object.keys(out).length) next.visuals = out;
+  else delete next.visuals;
+  return next;
+}
+
+/** Purpose: whether the railway editor names the station tracks under the pointer: on unless the project switched it off. */
+export function trackHintFrom(doc: PreferencesDoc | null | undefined): boolean {
+  return doc?.visuals?.track_hint !== false;
+}
+
+/** Purpose: the document with the railway editor's track hint switched on or off; on is the default and not stored. */
+export function withTrackHint(doc: PreferencesDoc | null | undefined, on: boolean): PreferencesDoc {
+  const visuals: VisualsDoc = { ...(doc?.visuals ?? {}) };
+  if (on) delete visuals.track_hint;
+  else visuals.track_hint = false;
+  const next: PreferencesDoc = { ...(doc ?? {}), values: { ...(doc?.values ?? {}) } };
+  if (Object.keys(visuals).length) next.visuals = visuals;
   else delete next.visuals;
   return next;
 }

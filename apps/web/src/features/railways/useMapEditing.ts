@@ -59,6 +59,7 @@ export function useMapEditing({
   setDraft,
   setCursor,
   connectionAt,
+  showHint,
   stationEndNear,
   trackEndAt,
   connLocal,
@@ -87,6 +88,8 @@ export function useMapEditing({
     /** An anchor that is no hit: the start of the track being drawn. */
     not?: Anchor | null,
   ) => ConnectionView | null;
+  /** Names the station tracks of the connection point the next click takes, where points overlap. */
+  showHint: (taken: ConnectionView | null) => void;
   /** Whether a station end with connections for `wantTracks` tracks is within `px` of a point. */
   stationEndNear: (pt: { x: number; y: number }, px: number, wantTracks: number) => boolean;
   trackEndAt: (pt: { x: number; y: number }, wantTracks: number | null) => TrackEnd | null;
@@ -399,12 +402,17 @@ export function useMapEditing({
         return;
       }
       // The existing railway under the pointer, for the click that may follow.
-      if (s.tool === "track" && !s.draft) void askSnap(e, ev);
+      if (s.tool === "track" && !s.draft) {
+        // The connection point a click here would start from.
+        showHint(connectionAt(ev.point, s.trackOpts.tracks));
+        void askSnap(e, ev);
+      }
       if (s.tool === "track" && s.draft) {
         const origin = s.doc.origin;
         const here = e.toLocal(origin, ll);
         const drawn = faced(s.draft, here);
         const conn = connectionAt(ev.point, s.draft.tracks, comesFrom(drawn), drawn.start);
+        showHint(conn);
         const te = conn ? null : trackEndAt(ev.point, s.draft.tracks);
         const follow = (at: [number, number]) => {
           cancelAnimationFrame(frame);
@@ -492,6 +500,7 @@ export function useMapEditing({
     map,
     hold,
     connectionAt,
+    showHint,
     stationEndNear,
     trackEndAt,
     connLocal,

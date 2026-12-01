@@ -353,6 +353,9 @@ export const editorsId = {
   "rail.say.clickTrackSwitch": "Klik rel untuk menempatkan wesel.",
   "rail.say.straightOnly": "Wesel katalog dipasang di bagian lurus. Klik bagian yang lurus.",
   "rail.say.doubleOnly": "Penyeberangan rel menghubungkan dua rel sejajar. Pilih jalur ganda.",
+  "rail.under.track": "{station} · jalur {a}",
+  "rail.under.tracks": "{station} · jalur {a}–{b}",
+  "rail.under.station": "Stasiun",
   "rail.say.missedStationEnd":
     "Klik tepat di ujung stasiun untuk menyambungkan rel ke sana. Perbesar peta jika ujungnya sulit dikenai.",
   "rail.say.clickTrackSignal": "Klik rel, rel stasiun, atau sisi belok wesel untuk menempatkan sinyal.",

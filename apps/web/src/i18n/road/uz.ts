@@ -119,6 +119,10 @@ export const roadUz = {
   "visuals.veryLate": "Xizmatda, juda kechikkan",
   "visuals.outOfService": "Xizmatda emas, ko‘chada",
   "visuals.parked": "Deposida turibdi",
+  "visuals.railTitle": "Temir yo‘l muharriri",
+  "visuals.trackHint": "Ko‘rsatkich ostidagi stansiya yo‘llarini nomlash",
+  "visuals.trackHintNote":
+    "Yo‘l chizayotganda, bir nechta ulanish nuqtasi ustma-ust tushgan joyda keyingi bosish ulanadigan stansiya yo‘llari ko‘rsatkich yonida nomlanadi.",
   "visuals.defaultMin": "Standart: {value} daq",
   "visuals.reset": "Standartni ishlatish",
   "visuals.legend.onTime": "O‘z vaqtida ({min} daq kechikishgacha)",

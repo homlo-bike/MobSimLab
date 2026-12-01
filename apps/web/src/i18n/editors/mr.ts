@@ -350,6 +350,9 @@ export const editorsMr = {
   "rail.say.clickTrackSwitch": "स्विच ठेवण्यासाठी रुळावर क्लिक करा.",
   "rail.say.straightOnly": "सूचीतील स्विच सरळ रुळावर ठेवले जातात. सरळ भागावर क्लिक करा.",
   "rail.say.doubleOnly": "क्रॉसओव्हर दोन समांतर रूळ जोडतो. दुहेरी रूळ निवडा.",
+  "rail.under.track": "{station} · रूळ {a}",
+  "rail.under.tracks": "{station} · रूळ {a}–{b}",
+  "rail.under.station": "स्थानक",
   "rail.say.missedStationEnd":
     "रूळ जोडण्यासाठी नेमके स्थानकाच्या टोकावर क्लिक करा. टोकांवर क्लिक करणे कठीण असल्यास झूम इन करा.",
   "rail.say.clickTrackSignal": "सिग्नल ठेवण्यासाठी रूळ, स्थानकाचा रूळ किंवा स्विचच्या फाट्यावर क्लिक करा.",

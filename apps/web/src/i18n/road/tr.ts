@@ -115,6 +115,10 @@ export const roadTr = {
   "visuals.veryLate": "Seferde, çok gecikmeli",
   "visuals.outOfService": "Sefer dışı, yolda",
   "visuals.parked": "Garajda park halinde",
+  "visuals.railTitle": "Demiryolu düzenleyicisi",
+  "visuals.trackHint": "İşaretçinin altındaki istasyon hatlarını adlandır",
+  "visuals.trackHintNote":
+    "Bir hat çizerken, birkaç bağlantı noktasının üst üste geldiği yerde sonraki tıklamanın bağlanacağı istasyon hatları işaretçinin yanında adlandırılır.",
   "visuals.defaultMin": "Varsayılan: {value} dk",
   "visuals.reset": "Varsayılanı kullan",
   "visuals.legend.onTime": "Zamanında ({min} dk gecikmeye kadar)",

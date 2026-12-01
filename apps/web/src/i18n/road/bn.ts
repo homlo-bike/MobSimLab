@@ -114,6 +114,10 @@ export const roadBn = {
   "visuals.veryLate": "সেবায়, অনেক দেরিতে",
   "visuals.outOfService": "সেবার বাইরে, রাস্তায়",
   "visuals.parked": "ডিপোতে রাখা",
+  "visuals.railTitle": "রেলপথ সম্পাদক",
+  "visuals.trackHint": "পয়েন্টারের নিচের স্টেশন লাইনের নাম দেখান",
+  "visuals.trackHintNote":
+    "লাইন আঁকার সময়, যেখানে কয়েকটি সংযোগ বিন্দু একটির ওপর আরেকটি থাকে সেখানে পরের ক্লিক যে স্টেশন লাইনে যুক্ত হবে তার নাম পয়েন্টারের পাশে দেখানো হয়।",
   "visuals.defaultMin": "ডিফল্ট: {value} মিনিট",
   "visuals.reset": "ডিফল্ট ব্যবহার করুন",
   "visuals.legend.onTime": "সময়মতো ({min} মিনিট দেরি পর্যন্ত)",

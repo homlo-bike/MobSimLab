@@ -117,6 +117,10 @@ export const roadSw = {
   "visuals.veryLate": "Kazini, limechelewa sana",
   "visuals.outOfService": "Halipo kazini, barabarani",
   "visuals.parked": "Limeegeshwa depo",
+  "visuals.railTitle": "Kihariri cha reli",
+  "visuals.trackHint": "Taja njia za stesheni chini ya kielekezi",
+  "visuals.trackHintNote":
+    "Unapochora njia ya reli, njia za stesheni ambazo mbofyo unaofuata utaungana nazo hutajwa kando ya kielekezi pale ambapo sehemu kadhaa za kuungana zinalaliana.",
   "visuals.defaultMin": "Chaguo-msingi: {value} dk",
   "visuals.reset": "Tumia chaguo-msingi",
   "visuals.legend.onTime": "Kwa wakati (hadi dk {min} za kuchelewa)",

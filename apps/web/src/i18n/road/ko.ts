@@ -114,6 +114,10 @@ export const roadKo = {
   "visuals.veryLate": "운행 중, 심한 지연",
   "visuals.outOfService": "비운행, 도로 위",
   "visuals.parked": "차고지에 주차",
+  "visuals.railTitle": "철도 편집기",
+  "visuals.trackHint": "포인터 아래 역 선로 이름 표시",
+  "visuals.trackHintNote":
+    "선로를 그릴 때 여러 연결점이 겹쳐 있는 곳에서는 다음 클릭이 이어질 역 선로가 포인터 옆에 표시됩니다.",
   "visuals.defaultMin": "기본값: {value}분",
   "visuals.reset": "기본값 사용",
   "visuals.legend.onTime": "정시({min}분 지연까지)",
