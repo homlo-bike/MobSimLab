@@ -270,6 +270,15 @@ export const editorsDe = {
     "Beheben Sie vor dem Veröffentlichen die Fehler. Sie stehen unter Prüfungen, der Glocken-Schaltfläche oben.",
   "rail.line.stale":
     "Die Zeichnung hat sich seit dem Veröffentlichen geändert. Veröffentlichen Sie erneut, um den Reiseplaner zu aktualisieren.",
+  "rail.netcheck.run": "Netz prüfen",
+  "rail.netcheck.running": "Netz wird geprüft …",
+  "rail.netcheck.hint":
+    "Prüft jede Linie auf den gezeichneten Gleisen: beide Richtungen auf dem Gleis ihrer Richtung, Wenden an den Endstationen und Stellen, an denen eine schnellere Linie eine langsamere überholen kann. Beim Veröffentlichen kommen Abstellplätze, Wartezeiten an Endstationen und die Kapazität jedes Streckenabschnitts (UIC 406) hinzu.",
+  "rail.netcheck.clear": "Netzprüfung: Für die Linien auf den Gleisen nichts gefunden.",
+  "rail.netcheck.found": "Netzprüfung: siehe Prüfungen ({count}).",
+  "rail.netcheck.failed": "Die Netzprüfung ist fehlgeschlagen: {error}",
+  "rail.netcheck.layer2": "Linienbetrieb",
+  "rail.netcheck.layer3": "Kapazität",
   "rail.line.published":
     "{lines} · {trips} veröffentlicht. Fahren Sie mit ihnen unter Simulator → Reiseplaner.",
   "rail.line.notes": "Hinweise",

@@ -269,6 +269,15 @@ export const editorsFr = {
     "Corrigez les erreurs avant de publier. Elles sont listées sous Vérifications, le bouton cloche en haut.",
   "rail.line.stale":
     "Le dessin a changé depuis la publication. Publiez à nouveau pour mettre à jour le calculateur d’itinéraires.",
+  "rail.netcheck.run": "Vérifier le réseau",
+  "rail.netcheck.running": "Vérification du réseau…",
+  "rail.netcheck.hint":
+    "Vérifie chaque ligne sur les voies dessinées : les deux sens sur la voie de leur sens, le demi-tour aux terminus et les endroits où une ligne plus rapide peut dépasser une plus lente. La publication ajoute le garage de nuit, les attentes aux terminus et la capacité de chaque tronçon (UIC 406).",
+  "rail.netcheck.clear": "Vérification du réseau : rien trouvé pour les lignes sur les voies.",
+  "rail.netcheck.found": "Vérification du réseau : voir Contrôles ({count}).",
+  "rail.netcheck.failed": "La vérification du réseau a échoué : {error}",
+  "rail.netcheck.layer2": "Exploitation des lignes",
+  "rail.netcheck.layer3": "Capacité",
   "rail.line.published":
     "{lines} · {trips} publiées. Voyagez à bord dans Simulateur → Calculateur d’itinéraires.",
   "rail.line.notes": "Remarques",

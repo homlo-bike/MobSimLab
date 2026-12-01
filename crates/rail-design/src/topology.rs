@@ -224,6 +224,10 @@ pub struct Section {
     /// What trains stand on a storage section for, as the planner set it; absent: infer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub storage_role: Option<StorageRole>,
+    /// Which way trains run on it in normal working: `up` from `from` to `to`, `down` the other
+    /// way, `both` (single track, station tracks, switch legs, storage). On double track each line
+    /// takes the direction the drawing sets (`Track::directions`), right-hand running when unset.
+    pub running: &'static str,
     /// Electrification.
     pub power: Power,
     /// Train control (`signalling.system`): `line_of_sight`, `fixed_block`, or the moving-block
@@ -510,6 +514,30 @@ pub struct DepotGroup {
     pub sections: Vec<String>,
     /// Total length, m.
     pub length_m: f64,
+}
+
+/// Purpose: which way trains run on a section in normal working ([`Section::running`]).
+/// Inputs: the section and the document track it is a line of (none for station tracks and
+/// switch legs). Output: `up`, `down` or `both`.
+fn running_of(s: &Seg, doc: Option<&crate::model::Track>) -> &'static str {
+    use crate::model::Direction;
+    let Some(t) = doc.filter(|t| s.source.kind == "track" && t.usage == TrackUse::Running) else {
+        return "both";
+    };
+    let li = s.source.index;
+    let d = match t.directions.get(li) {
+        Some(d) => *d,
+        // Right-hand running: the right line (1) runs along the drawing, the left (0) against it.
+        None if t.tracks == 2 && li == 1 => Direction::Forward,
+        None if t.tracks == 2 => Direction::Back,
+        None => Direction::Both,
+    };
+    // Track sections run from the lower chainage to the higher.
+    match d {
+        Direction::Forward => "up",
+        Direction::Back => "down",
+        Direction::Both => "both",
+    }
 }
 
 struct Seg {
@@ -1034,6 +1062,7 @@ pub fn topology(dz: &Design) -> Topology {
             storage_role: doc
                 .filter(|t| t.usage == TrackUse::Storage)
                 .and_then(|t| t.storage_role),
+            running: running_of(s, doc),
             power,
             train_protection: p.signalling_system.clone(),
             levels,

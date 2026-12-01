@@ -267,6 +267,15 @@ export const editorsHa = {
   "rail.line.fixFirstMenu":
     "Gyara kurakurai kafin wallafawa. Suna ƙarƙashin Bincike, maɓallin ƙararrawa a sama.",
   "rail.line.stale": "Zanen ya canza tun wallafawa. Sake wallafawa don sabunta mai tsara tafiya.",
+  "rail.netcheck.run": "Duba hanyar sadarwa",
+  "rail.netcheck.running": "Ana duba hanyar sadarwa…",
+  "rail.netcheck.hint":
+    "Yana duba kowane layi a kan hanyar da aka zana: alkiblun biyu a hanyar alkiblarsu, juyawa a tashoshin ƙarshe, da wuraren da layi mai sauri zai iya wuce mai jinkiri. Wallafawa yana ƙara ajiyar dare, jira a tashoshin ƙarshe da ƙarfin kowane sashen layi (UIC 406).",
+  "rail.netcheck.clear": "Duba hanyar sadarwa: ba a sami komai ga layukan da ke kan hanya ba.",
+  "rail.netcheck.found": "Duba hanyar sadarwa: duba binciken ({count}).",
+  "rail.netcheck.failed": "Duba hanyar sadarwa ya kasa: {error}",
+  "rail.netcheck.layer2": "Gudanar da layi",
+  "rail.netcheck.layer3": "Ƙarfi",
   "rail.line.published": "An wallafa {lines} · {trips}. Hau su a Mai kwaikwayo → Mai tsara tafiya.",
   "rail.line.notes": "Bayanai",
   "rail.tdg.open": "Jadawalin lokaci da nisa",

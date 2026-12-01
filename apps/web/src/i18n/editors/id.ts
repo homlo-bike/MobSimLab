@@ -265,6 +265,15 @@ export const editorsId = {
   "rail.line.fixFirstMenu":
     "Perbaiki galat sebelum menerbitkan. Galat tercantum di Pemeriksaan, tombol lonceng di bagian atas.",
   "rail.line.stale": "Gambar berubah sejak diterbitkan. Terbitkan lagi untuk memperbarui pencari perjalanan.",
+  "rail.netcheck.run": "Periksa jaringan",
+  "rail.netcheck.running": "Memeriksa jaringan…",
+  "rail.netcheck.hint":
+    "Memeriksa setiap jalur pada rel yang digambar: kedua arah di rel arahnya, berbalik di stasiun ujung, dan tempat jalur yang lebih cepat bisa menyusul yang lebih lambat. Penerbitan menambahkan penyimpanan malam, waktu tunggu di stasiun ujung, dan kapasitas tiap petak jalur (UIC 406).",
+  "rail.netcheck.clear": "Pemeriksaan jaringan: tidak ada temuan untuk jalur di rel.",
+  "rail.netcheck.found": "Pemeriksaan jaringan: lihat Pemeriksaan ({count}).",
+  "rail.netcheck.failed": "Pemeriksaan jaringan gagal: {error}",
+  "rail.netcheck.layer2": "Operasi jalur",
+  "rail.netcheck.layer3": "Kapasitas",
   "rail.line.published": "Diterbitkan {lines} · {trips}. Naiki di Simulator → Perjalanan.",
   "rail.line.notes": "Catatan",
   "rail.tdg.open": "Grafik waktu-jarak",

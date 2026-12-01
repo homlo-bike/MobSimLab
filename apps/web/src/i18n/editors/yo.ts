@@ -247,6 +247,15 @@ export const editorsYo = {
   "rail.line.fixFirstMenu": "Ṣàtúnṣe àwọn àṣìṣe ṣáájú títẹ̀ jáde. Wọ́n wà lábẹ́ Àyẹ̀wò, bọ́tìnnì agogo lókè.",
   "rail.line.stale":
     "Àwòrán náà ti yí padà láti ìgbà tí a tẹ̀ ẹ́ jáde. Tún tẹ̀ ẹ́ jáde láti ṣe àtúnṣe olùṣètò ìrìn-àjò.",
+  "rail.netcheck.run": "Ṣàyẹ̀wò nẹ́tíwọ̀kì",
+  "rail.netcheck.running": "Ó ń ṣàyẹ̀wò nẹ́tíwọ̀kì…",
+  "rail.netcheck.hint":
+    "Ó ń ṣàyẹ̀wò ìlà kọ̀ọ̀kan lórí ọ̀nà tí a yà: ìtọ́sọ́nà méjèèjì lórí ọ̀nà ìtọ́sọ́nà wọn, yíyípadà ní ibùdó ìparí, àti ibi tí ìlà tó yára ti lè kọjá èyí tó lọ́ra. Títẹ̀jáde ń fi ìpamọ́ alẹ́, ìdúró ní ibùdó ìparí àti agbára apá ìlà kọ̀ọ̀kan (UIC 406) kún un.",
+  "rail.netcheck.clear": "Àyẹ̀wò nẹ́tíwọ̀kì: kò sí nǹkan tí a rí fún àwọn ìlà lórí ọ̀nà.",
+  "rail.netcheck.found": "Àyẹ̀wò nẹ́tíwọ̀kì: wo àwọn àyẹ̀wò ({count}).",
+  "rail.netcheck.failed": "Àyẹ̀wò nẹ́tíwọ̀kì kùnà: {error}",
+  "rail.netcheck.layer2": "Iṣẹ́ ìlà",
+  "rail.netcheck.layer3": "Agbára",
   "rail.line.published": "A ti tẹ̀ ẹ́ jáde {lines} · {trips}. Wọ̀ wọ́n nínú Afarawé → Olùṣètò ìrìn-àjò.",
   "rail.line.notes": "Àwọn àkíyèsí",
   "rail.tdg.open": "Àwòrán àkókò àti ìjìnnà",

@@ -268,6 +268,15 @@ export const editorsPt = {
     "Corrija os erros antes de publicar. Estão em Verificações, o botão do sino no topo.",
   "rail.line.stale":
     "O desenho mudou desde a publicação. Publique novamente para atualizar o planejador de viagens.",
+  "rail.netcheck.run": "Verificar a rede",
+  "rail.netcheck.running": "A verificar a rede…",
+  "rail.netcheck.hint":
+    "Verifica cada linha na via desenhada: os dois sentidos na via do seu sentido, a inversão nos terminais e os sítios onde uma linha mais rápida pode ultrapassar uma mais lenta. A publicação acrescenta o resguardo noturno, as esperas nos terminais e a capacidade de cada troço (UIC 406).",
+  "rail.netcheck.clear": "Verificação da rede: nada encontrado para as linhas na via.",
+  "rail.netcheck.found": "Verificação da rede: ver Verificações ({count}).",
+  "rail.netcheck.failed": "A verificação da rede falhou: {error}",
+  "rail.netcheck.layer2": "Exploração das linhas",
+  "rail.netcheck.layer3": "Capacidade",
   "rail.line.published": "Publicado: {lines} · {trips}. Viaje neles em Simulador → Planejador de viagens.",
   "rail.line.notes": "Notas",
   "rail.tdg.open": "Gráfico espaço-tempo",

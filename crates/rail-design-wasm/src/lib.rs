@@ -423,6 +423,24 @@ impl RailDesigner {
             .map_err(JsValue::from)
     }
 
+    /// Purpose: the network check of the service lines on the last built design, before planning
+    /// (`rail_plan::check_lines`): both directions on the track of their direction, turning at the
+    /// terminals, places for a faster line to pass a slower one.
+    /// Inputs: JSON list of `rail_plan::ServiceLine`. Output: JSON list of `rail_plan::Finding`; Err
+    /// before a build.
+    pub fn network_check(&self, lines: &str) -> Result<String, JsValue> {
+        let d = self
+            .design
+            .as_ref()
+            .ok_or_else(|| js_error(&engine_msg::msg!("rail.error.nothing_drawn")))?;
+        let lines: Vec<rail_plan::ServiceLine> = serde_json::from_str(lines).map_err(js)?;
+        let topo = self.topology_of(d)?;
+        let out = rail_plan::check_lines(topo, &lines).map_err(|e| js_error(&e))?;
+        serde_json::to_string(&out)
+            .map_err(js)
+            .map_err(JsValue::from)
+    }
+
     /// Purpose: whether a train can run from station `from` to station `to` (document ids) on the
     /// last built design, for picking a service line's stations in order.
     /// Output: JSON `rail_plan::Reach`; Err before a build or for a design with errors.

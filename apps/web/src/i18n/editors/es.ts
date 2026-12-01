@@ -268,6 +268,15 @@ export const editorsEs = {
     "Corrige los errores antes de publicar. Están en Comprobaciones, el botón de la campana de arriba.",
   "rail.line.stale":
     "El dibujo ha cambiado desde la publicación. Publica de nuevo para actualizar el planificador de viajes.",
+  "rail.netcheck.run": "Comprobar la red",
+  "rail.netcheck.running": "Comprobando la red…",
+  "rail.netcheck.hint":
+    "Comprueba cada línea en las vías dibujadas: ambos sentidos en la vía de su sentido, la vuelta en las terminales y los lugares donde una línea más rápida puede adelantar a una más lenta. Al publicar se añaden el estacionamiento nocturno, las esperas en terminales y la capacidad de cada tramo (UIC 406).",
+  "rail.netcheck.clear": "Comprobación de la red: nada encontrado para las líneas en las vías.",
+  "rail.netcheck.found": "Comprobación de la red: vea Comprobaciones ({count}).",
+  "rail.netcheck.failed": "La comprobación de la red falló: {error}",
+  "rail.netcheck.layer2": "Explotación de las líneas",
+  "rail.netcheck.layer3": "Capacidad",
   "rail.line.published":
     "Publicado: {lines} · {trips}. Viaja en ellos en Simulador → Planificador de viajes.",
   "rail.line.notes": "Notas",
