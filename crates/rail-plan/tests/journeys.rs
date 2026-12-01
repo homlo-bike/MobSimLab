@@ -51,6 +51,7 @@ fn shuttle(m: &Model) -> LineSpec {
         }],
         return_offset_s: None,
         priority: 0,
+        chain: None,
     }
 }
 

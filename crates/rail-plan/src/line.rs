@@ -75,6 +75,23 @@ pub struct LineSpec {
     /// platform track, to let it pass. 0 for lines that never overtake (tram, metro).
     #[serde(default)]
     pub priority: u8,
+    /// Set on the parts of a line whose trains reverse at stations between its terminals: each
+    /// part is a line of its own from one reversal to the next, and its trains run straight on
+    /// into the next part after reversing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chain: Option<Chain>,
+}
+
+/// Where a line part sits in a line whose trains reverse on the way: the parts are consecutive
+/// lines of the plan, the first one first.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Chain {
+    /// This part's place, 0 for the part from the first terminal.
+    pub part: usize,
+    /// How many parts the line has (≥ 2).
+    pub parts: usize,
+    /// Time standing at a reversal, s: the driver changes ends.
+    pub reverse_s: f64,
 }
 
 /// Purpose: candidate platforms of a pick, in preference order.

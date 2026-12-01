@@ -209,6 +209,10 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
           onChange={(v) => set((s) => ({ ...s, rotation_deg: v }))}
         />
       </Row>
+      {/* A math angle, not a compass bearing: typed as a bearing the station turned 90° the wrong way (Syria test). */}
+      <p className="text-xs text-slate-600">
+        {t("rail.rotationHint", { bearing: Math.round((((90 - st.rotation_deg) % 360) + 360) % 360) })}
+      </p>
       <span className="text-slate-700">{t("station.features")}</span>
       <SymbolPicker
         options={STATION_FEATURES}

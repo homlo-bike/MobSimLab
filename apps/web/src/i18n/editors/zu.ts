@@ -191,6 +191,9 @@ export const editorsZu = {
   "rail.box": "ibhokisi {length} × {width}",
   "rail.platformLength": "Ubude bepulatifomu",
   "rail.rotation": "Ukuzungeza",
+  "rail.checking": "kuyahlolwa…",
+  "rail.rotationHint":
+    "Ngokuphambene newashi kusukela empumalanga (0° empumalanga, 90° enyakatho): inkomba yekhampasi {bearing}°.",
   "rail.trackN": "Ujantshi {id}",
   "rail.trackName": "Igama likajantshi",
   "rail.singleTrack": "ujantshi owodwa",
@@ -319,6 +322,8 @@ export const editorsZu = {
   "rail.line.turnback": "Ukujika okufushane emaphethelweni",
   "rail.line.recovery": "Isikhala sokubuyisela",
   "rail.line.stopDwell": "Ukuma e-{name}, s (akunalutho: okomugqa)",
+  "rail.line.reverseHere": "Izitimela ziphendula indlela e-{name}",
+  "rail.line.reverseTime": "Isikhathi sokuphendula indlela",
   "rail.line.trainFacts": "Ubude besitimela {length} · {speed} km/h · izindawo ezingu-{places}",
   "rail.line.first": "Ukusuka kokuqala",
   "rail.line.last": "Ukusuka kokugcina",

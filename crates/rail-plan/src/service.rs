@@ -17,7 +17,8 @@ use std::collections::BTreeMap;
 
 use crate::path::{departure_routes, find_path, reached_stations, Place};
 use crate::{
-    journey_timetable, plan, Band, Call, Issue, LineSpec, Pick, PlanParams, RouteInfo, RunKind,
+    journey_timetable, plan, Band, Call, Chain, Issue, LineSpec, Pick, PlanParams, RouteInfo,
+    RunKind,
 };
 
 /// A train type from the vehicle catalogue, as the editor sends it.
@@ -92,6 +93,15 @@ pub struct ServiceLine {
     /// Running-time supplement share (`timetable.recovery_share`); 5 % when absent.
     #[serde(default)]
     pub supplement_share: Option<f64>,
+    /// Stops between the terminals where the trains reverse and go back the way they came, as
+    /// indices into `stations` (Syria test, B065: a line from the coast reversing at a junction
+    /// station to go inland). Passengers stay on board; one train runs the whole line.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reverse_at: Vec<usize>,
+    /// Time standing at a reversal, s: the driver changes ends. The line's turn-back time when
+    /// absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reverse_s: Option<f64>,
 }
 
 fn one() -> u32 {
@@ -437,6 +447,48 @@ pub fn service_bands(l: &ServiceLine) -> Vec<Band> {
 /// How long a gradual start, finish or change to and from a peak takes, s.
 const RAMP_S: f64 = 3600.0;
 
+/// Purpose: the planner's lines for an editor line: the line itself, or, where its trains reverse
+/// on the way, one line per part between the terminals and the reversals (see
+/// [`crate::line::Chain`]), each with the whole line's service and storage tracks.
+/// Inputs: the editor line and its planner line ([`line_spec_with_roles`]).
+/// Output: the lines, in running order; a reversal at a terminal, out of range or repeated is left
+/// out.
+pub fn line_parts(l: &ServiceLine, spec: LineSpec) -> Vec<LineSpec> {
+    let n = spec.calls.len();
+    let mut at: Vec<usize> = l
+        .reverse_at
+        .iter()
+        .copied()
+        .filter(|&i| i > 0 && i + 1 < n)
+        .collect();
+    at.sort_unstable();
+    at.dedup();
+    if at.is_empty() {
+        return vec![spec];
+    }
+    let reverse_s = l
+        .reverse_s
+        .filter(|x| x.is_finite() && *x >= 0.0)
+        .unwrap_or(spec.turnback_s);
+    let mut bounds = vec![0];
+    bounds.extend(&at);
+    bounds.push(n - 1);
+    let parts = bounds.len() - 1;
+    bounds
+        .windows(2)
+        .enumerate()
+        .map(|(part, w)| LineSpec {
+            calls: spec.calls[w[0]..=w[1]].to_vec(),
+            chain: Some(Chain {
+                part,
+                parts,
+                reverse_s,
+            }),
+            ..spec.clone()
+        })
+        .collect()
+}
+
 /// Purpose: the planner's line from an editor line.
 /// Inputs: the line and the compiled model (for the storage tracks and terminal platforms).
 /// Trains stable on the design's storage tracks; without any, in the terminal platforms overnight.
@@ -509,6 +561,7 @@ pub fn line_spec_with_roles(
         bands: service_bands(l),
         return_offset_s: None,
         priority: mode_priority(&l.mode),
+        chain: None,
     }
 }
 
@@ -765,7 +818,19 @@ pub fn publish_service_with(
     {
         params.max_overtake_wait_s = v;
     }
-    let p = plan(&m, &specs, &params)?;
+    // A line whose trains reverse on the way is planned as its parts, and published as one line.
+    let mut part_of: Vec<usize> = Vec::new();
+    let mut plan_specs: Vec<LineSpec> = Vec::new();
+    for (i, (l, spec)) in lines.iter().zip(&specs).enumerate() {
+        for part in line_parts(l, spec.clone()) {
+            part_of.push(i);
+            plan_specs.push(part);
+        }
+    }
+    let mut p = plan(&m, &plan_specs, &params)?;
+    for r in &mut p.runs {
+        r.line = part_of[r.line];
+    }
     let routes: Vec<RouteInfo> = lines
         .iter()
         .map(|l| RouteInfo {
@@ -779,7 +844,10 @@ pub fn publish_service_with(
         })
         .collect();
     let origin = imp.origin.unwrap_or([0.0, 0.0]);
-    let jt = journey_timetable(&m, &p, &routes, &imp.platform_places, origin, service_id);
+    let mut jt = journey_timetable(&m, &p, &routes, &imp.platform_places, origin, service_id);
+    if plan_specs.len() > specs.len() {
+        jt.timetable.trips = through_trips(std::mem::take(&mut jt.timetable.trips));
+    }
 
     let ids: Vec<&str> = lines.iter().map(|l| l.id.as_str()).collect();
     let names = PlatformNames { m: &m };
@@ -792,27 +860,36 @@ pub fn publish_service_with(
                     .iter()
                     .filter(move |r| r.line == i && r.kind == RunKind::Service)
             };
+            // The parts of a trip that reverses on the way, by the trip, in running order.
+            let mut whole: BTreeMap<&str, Vec<&crate::PlannedRun>> = BTreeMap::new();
+            for r in service() {
+                whole.entry(trip_of_part(&r.name)).or_default().push(r);
+            }
+            for parts in whole.values_mut() {
+                parts.sort_by(|a, b| a.depart_s().total_cmp(&b.depart_s()));
+            }
+            let earliest = |dir: u8| {
+                whole
+                    .values()
+                    .filter(|parts| parts[0].direction == dir)
+                    .min_by(|a, b| a[0].depart_s().total_cmp(&b[0].depart_s()))
+            };
             let first = |dir: u8| {
-                service()
-                    .filter(|r| r.direction == dir)
-                    .min_by(|a, b| a.depart_s().total_cmp(&b.depart_s()))
-                    .map(|r| r.arrive_s() - r.depart_s())
+                earliest(dir).map(|parts| parts[parts.len() - 1].arrive_s() - parts[0].depart_s())
             };
             let mut trains: Vec<usize> = service().map(|r| r.vehicle).collect();
             trains.sort_unstable();
             trains.dedup();
             LineReport {
                 id: l.id.clone(),
-                trips: service().count(),
+                trips: whole.len(),
                 outbound_s: first(0),
                 return_s: first(1),
                 trains: trains.len(),
                 issues: Vec::new(),
                 issue_msgs: Vec::new(),
-                stations: service()
-                    .filter(|r| r.direction == 0)
-                    .min_by(|a, b| a.depart_s().total_cmp(&b.depart_s()))
-                    .map(|r| station_km(&m, r))
+                stations: earliest(0)
+                    .map(|parts| through_station_km(&m, parts))
                     .unwrap_or_default(),
                 shifted: Vec::new(),
                 unplaced: Vec::new(),
@@ -831,6 +908,11 @@ pub fn publish_service_with(
     for issue in &p.issues {
         let line = issue_line(issue, &ids);
         match (issue, line) {
+            (Issue::Shifted { run, .. }, Some(i))
+                if reports[i]
+                    .shifted
+                    .iter()
+                    .any(|x| trip_of_part(&x.trip) == trip_of_part(run)) => {}
             (Issue::Shifted { run, by_s }, Some(i)) => {
                 shifted[i] += 1;
                 reports[i].shifted.push(ShiftedTrip {
@@ -838,6 +920,12 @@ pub fn publish_service_with(
                     by_s: *by_s,
                 });
             }
+            // A trip that reverses on the way is reported once, as the part that did not run.
+            (Issue::Unplaced { trip, .. }, Some(i))
+                if reports[i]
+                    .unplaced
+                    .iter()
+                    .any(|x| trip_of_part(&x.trip) == trip_of_part(trip)) => {}
             (
                 Issue::Unplaced {
                     trip,
@@ -1072,6 +1160,109 @@ fn section_trains(m: &Model, p: &crate::Plan, ids: &[&str]) -> Vec<SectionTrains
 /// Purpose: the stopping stations of a run with their distance from its origin along the path.
 /// The origin is at 0, intermediate stops at the run's stop positions and the destination at the end
 /// of the path; the rows match the stop times the journey timetable publishes for the run.
+/// Purpose: the trip a run belongs to: a part of a trip that reverses on the way is named
+/// `<trip>~<n>` by the planner. Output: the name without the part.
+fn trip_of_part(name: &str) -> &str {
+    match name.rsplit_once('~') {
+        Some((trip, n)) if !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()) => trip,
+        _ => name,
+    }
+}
+
+/// Purpose: the published trips of the parts of each trip that reverses on the way joined into
+/// one trip: passengers stay on board. At a reversal the stop keeps the arrival of the part
+/// before and the departure of the part after. A trip some of whose parts did not run keeps the
+/// parts that did as trips of their own.
+/// Inputs: the published trips. Output: the trips, joined ones in place of their first part.
+fn through_trips(
+    trips: Vec<journey_planner::timetable::Trip>,
+) -> Vec<journey_planner::timetable::Trip> {
+    let mut parts: BTreeMap<String, Vec<usize>> = BTreeMap::new();
+    for (i, t) in trips.iter().enumerate() {
+        if trip_of_part(&t.trip_id) != t.trip_id {
+            parts
+                .entry(trip_of_part(&t.trip_id).to_string())
+                .or_default()
+                .push(i);
+        }
+    }
+    let mut joined: BTreeMap<usize, journey_planner::timetable::Trip> = BTreeMap::new();
+    let mut gone = vec![false; trips.len()];
+    for (name, mut idx) in parts {
+        let n = |i: &usize| {
+            trips[*i]
+                .trip_id
+                .rsplit_once('~')
+                .and_then(|(_, k)| k.parse::<usize>().ok())
+                .unwrap_or(0)
+        };
+        idx.sort_by_key(n);
+        // All parts, 1, 2… in turn, run by one train.
+        let whole = idx.iter().enumerate().all(|(k, i)| n(i) == k + 1)
+            && idx.len() > 1
+            && idx
+                .iter()
+                .all(|&i| trips[i].block_id == trips[idx[0]].block_id);
+        if !whole {
+            continue;
+        }
+        let mut t = trips[idx[0]].clone();
+        t.trip_id = name;
+        for &i in &idx[1..] {
+            let next = &trips[i].stop_times;
+            let mut rest = next.iter();
+            if let (Some(last), Some(first)) = (t.stop_times.last_mut(), next.first()) {
+                if last.stop_id == first.stop_id {
+                    last.departure_time = first.departure_time.max(last.arrival_time);
+                    last.pickup_type = first.pickup_type;
+                    rest.next();
+                }
+            }
+            t.stop_times.extend(rest.cloned());
+        }
+        let k = t.stop_times.len();
+        for (j, st) in t.stop_times.iter_mut().enumerate() {
+            st.stop_sequence = j as u32 + 1;
+            st.pickup_type = u8::from(j + 1 == k);
+            st.drop_off_type = u8::from(j == 0);
+        }
+        for &i in &idx {
+            gone[i] = true;
+        }
+        joined.insert(idx[0], t);
+    }
+    trips
+        .into_iter()
+        .enumerate()
+        .filter_map(|(i, t)| joined.remove(&i).or((!gone[i]).then_some(t)))
+        .collect()
+}
+
+/// Purpose: [`station_km`] over the parts of a trip that reverses on the way, the distance
+/// counted on from part to part and each reversal station listed once.
+fn through_station_km(m: &Model, parts: &[&crate::PlannedRun]) -> Vec<StationKm> {
+    let mut out: Vec<StationKm> = Vec::new();
+    let mut base = 0.0;
+    for r in parts {
+        let mut part = station_km(m, r);
+        if out
+            .last()
+            .zip(part.first())
+            .is_some_and(|(a, b)| a.station_id == b.station_id)
+        {
+            part.remove(0);
+        }
+        let mut end = base;
+        for mut s in part {
+            s.km += base;
+            end = s.km;
+            out.push(s);
+        }
+        base = end;
+    }
+    out
+}
+
 fn station_km(m: &Model, r: &crate::PlannedRun) -> Vec<StationKm> {
     let n = r.calls.len();
     let origin = r.run.start_m;

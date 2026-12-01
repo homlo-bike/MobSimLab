@@ -1,4 +1,4 @@
-import type { Anchor, Level, LonLat, Network, Pi, RailView, Track } from "./types";
+import type { Anchor, ConnectionView, Level, LonLat, Network, Pi, RailView, Track } from "./types";
 
 /** A free end of a drawn track: a snap point a new track can start or end at, like a station's connections. */
 export interface TrackEnd {
@@ -266,4 +266,28 @@ export function joinAtFreeEnds(doc: Network, id: number, geometry?: JoinGeometry
     cur = joined.id;
   }
   return [d, cur];
+}
+
+/**
+ * Purpose: a track with its number of tracks changed and each station end moved to as many station tracks: the
+ * ones it joined, with the one beside them that no other track joins there (Syria test, B073: a siding made double
+ * kept its one station track, so neither of its tracks was joined to the station and no train could come out).
+ * Inputs: the track, the new number of tracks and the view's connection points. Output: the changed track; an end
+ * with no such station tracks stays as it is, and the design check says so.
+ */
+export function withTrackCount(t: Track, n: 1 | 2, connections: readonly ConnectionView[]): Track {
+  const refit = (a: Anchor): Anchor => {
+    if (a.type !== "station" || a.tracks.length === n) return a;
+    const fits: { tracks: number[]; anchor: Anchor; used: boolean }[] = [];
+    for (const c of connections) {
+      const o = c.anchor;
+      if (o.type !== "station" || o.station !== a.station || o.end !== a.end || o.tracks.length !== n)
+        continue;
+      const near = n === 1 ? a.tracks.includes(o.tracks[0]!) : a.tracks.every((k) => o.tracks.includes(k));
+      if (near) fits.push({ tracks: o.tracks, anchor: o, used: c.used });
+    }
+    fits.sort((p, q) => Number(p.used) - Number(q.used) || Math.min(...p.tracks) - Math.min(...q.tracks));
+    return fits[0]?.anchor ?? a;
+  };
+  return { ...t, tracks: n, start: refit(t.start), end: t.end && refit(t.end) };
 }

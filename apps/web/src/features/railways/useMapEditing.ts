@@ -131,6 +131,9 @@ export function useMapEditing({
     };
     // Where the pointer last rested and the existing railway there, asked of the engine as the pointer moves
     // (it answers later): a click takes the answer for its own position, so placing a point never waits.
+    // The answer is for a place on the map, not the screen: once the map moves under a resting pointer (a
+    // scroll, a key, a drag) the same screen spot is somewhere else, and every click there took the old
+    // answer, so the points of a track piled up on one spot (Syria test, Homs–Hama: 70 points, 1.2 km off).
     let snapped: { x: number; y: number; snap: ExistingSnap | null } | null = null;
     let snapAsked = 0;
     const askSnap = (e: RailEditorEngine, ev: MapMouseEvent) => {
@@ -146,6 +149,10 @@ export function useMapEditing({
     };
     const snapAt = (pt: { x: number; y: number }) =>
       snapped && Math.hypot(snapped.x - pt.x, snapped.y - pt.y) <= 2 ? snapped.snap : null;
+    const onMapMove = () => {
+      snapped = null;
+      snapAsked++;
+    };
     const onClick = (ev: MapMouseEvent) => {
       const s = latest.current;
       const e = engine.current;
@@ -250,6 +257,10 @@ export function useMapEditing({
         if (c) return finishDraft(c.anchor);
         const te = trackEndAt(ev.point, dr.tracks);
         if (te) return finishDraft({ type: "free", x: te.x, y: te.y, level: te.level });
+        // A click on the point just placed (a double click's first half, or a click while the map moved) adds
+        // no second point there.
+        const last = dr.points[dr.points.length - 1];
+        if (last && Math.hypot(last.x - p[0], last.y - p[1]) < Math.max(0.5, pxToM(3))) return;
         const pts = [...dr.points, { x: p[0], y: p[1], level: draftLevel(dr) }];
         const next = autoLeads({ ...dr, points: pts }, connLocal(dr.start), null, null, minLead);
         setDraft(next);
@@ -569,7 +580,9 @@ export function useMapEditing({
     map.on("mousemove", onMove);
     map.on("mousedown", onDown);
     map.on("mouseup", onUp);
+    map.on("move", onMapMove);
     return () => {
+      map.off("move", onMapMove);
       map.off("click", onClick);
       map.off("dblclick", onDbl);
       map.off("mousemove", onMove);

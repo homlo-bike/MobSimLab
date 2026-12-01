@@ -2,6 +2,7 @@ import { AcceptFindings } from "./AcceptFindings";
 import { useI18n, withNodes } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { update } from "./doc";
+import { withTrackCount } from "./trackEnds";
 import { YardControl } from "./YardControl";
 import { COLORS, fmtM, fmtTime, LEVEL_LABEL, POWER } from "./modes";
 import { field, input, levelOpts, ModeRow, Notes, Remove, Row, Section, Segmented } from "./panelControls";
@@ -54,7 +55,7 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
           { id: 1, label: tr("rail.single") },
           { id: 2, label: tr("rail.double") },
         ]}
-        onChange={(tracks) => set((x) => ({ ...x, tracks }))}
+        onChange={(tracks) => set((x) => withTrackCount(x, tracks, view.connections))}
       />
       <Segmented
         label={tr("rail.level")}
@@ -68,15 +69,20 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         const at = which === "start" ? t.start : t.end;
         if (at?.type !== "station") return null;
         const mine = [...at.tracks].sort((p, q) => p - q).join();
+        // An end that joins fewer or more station tracks than the track has is joined to none of them (B073):
+        // offered the right ones even when only one fits.
+        const wrong = at.tracks.length !== t.tracks;
         const opts = view.connections.filter(
           (c) =>
             c.anchor.type === "station" &&
             c.anchor.station === at.station &&
             c.anchor.end === at.end &&
-            c.anchor.tracks.length === at.tracks.length &&
-            (!c.used || [...c.anchor.tracks].sort((p, q) => p - q).join() === mine),
+            c.anchor.tracks.length === t.tracks &&
+            (!c.used ||
+              [...c.anchor.tracks].sort((p, q) => p - q).join() === mine ||
+              (wrong && c.anchor.tracks.some((k) => at.tracks.includes(k)))),
         );
-        if (opts.length < 2) return null;
+        if (opts.length < (wrong ? 1 : 2)) return null;
         const name = doc.stations.find((x) => x.id === at.station)?.name || tr("rail.under.station");
         const label = (ks: number[]) => {
           const n = [...ks].sort((p, q) => p - q).map((k) => k + 1);
@@ -100,6 +106,11 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
               }}
               className={input}
             >
+              {wrong && (
+                <option value={mine} disabled>
+                  {label(at.tracks)}
+                </option>
+              )}
               {opts.map((o) =>
                 o.anchor.type === "station" ? (
                   <option key={o.index} value={[...o.anchor.tracks].sort((p, q) => p - q).join()}>

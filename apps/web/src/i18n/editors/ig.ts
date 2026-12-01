@@ -171,6 +171,9 @@ export const editorsIg = {
   "rail.box": "igbe {length} × {width}",
   "rail.platformLength": "Ogologo ikpo okwu",
   "rail.rotation": "Ntụgharị",
+  "rail.checking": "na-enyocha…",
+  "rail.rotationHint":
+    "N'akụkụ megidere elekere site n'ọwụwa anyanwụ (0° ọwụwa anyanwụ, 90° ugwu): ntụzịaka kompas {bearing}°.",
   "rail.trackN": "Ụzọ ígwè {id}",
   "rail.trackName": "Aha ụzọ ígwè",
   "rail.singleTrack": "otu ụzọ ígwè",
@@ -291,6 +294,8 @@ export const editorsIg = {
   "rail.line.turnback": "Ntụgharị kacha nso n'isi abụọ",
   "rail.line.recovery": "Oghere mgbake",
   "rail.line.stopDwell": "Nkwụsị na {name}, s (efu: nke ụzọ)",
+  "rail.line.reverseHere": "Ụgbọ oloko na-atụgharị ụzọ na {name}",
+  "rail.line.reverseTime": "Oge ịtụgharị ụzọ",
   "rail.line.trainFacts": "Ogologo ụgbọ {length} · {speed} km/h · ebe {places}",
   "rail.line.first": "Ọpụpụ mbụ",
   "rail.line.last": "Ọpụpụ ikpeazụ",

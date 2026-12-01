@@ -19,6 +19,8 @@ import {
   trainsFor,
   updateLine,
   withStopDwell,
+  reversesAt,
+  withReversal,
 } from "./serviceLines";
 import { shiftText, TimeDistanceGraph } from "./TimeDistanceGraph";
 import {
@@ -487,6 +489,18 @@ function LineEditor({
                 onChange={(v) => set((x) => withStopDwell(x, id, v, lineDwell))}
               />
             )}
+            {i > 0 && i < l.stations.length - 1 && (
+              <button
+                type="button"
+                aria-pressed={reversesAt(l, id)}
+                aria-label={t("rail.line.reverseHere", { name: name(id) })}
+                title={t("rail.line.reverseHere", { name: name(id) })}
+                onClick={() => set((x) => withReversal(x, id, !reversesAt(x, id)))}
+                className={`rounded border px-1 text-xs ${reversesAt(l, id) ? "border-emerald-800 bg-emerald-800 text-white" : "border-slate-300 text-slate-600 hover:bg-slate-100"}`}
+              >
+                ⇄
+              </button>
+            )}
             <button
               type="button"
               aria-label={t("rail.line.earlier", { name: name(id) })}
@@ -508,7 +522,9 @@ function LineEditor({
             <button
               type="button"
               aria-label={t("rail.line.remove", { name: name(id) })}
-              onClick={() => set((x) => ({ ...x, stations: x.stations.filter((s) => s !== id) }))}
+              onClick={() =>
+                set((x) => withReversal({ ...x, stations: x.stations.filter((s) => s !== id) }, id, false))
+              }
               className="rounded px-1 text-red-700 hover:bg-red-50"
             >
               ×
@@ -620,6 +636,17 @@ function LineEditor({
           onChange={(v) => set((x) => ({ ...x, turnback_min: v }))}
         />
       </Row>
+      {l.stations.some((id, i) => i > 0 && i < l.stations.length - 1 && reversesAt(l, id)) && (
+        <Row label={t("rail.line.reverseTime")}>
+          <Num
+            label={t("rail.line.reverseTime")}
+            unit="min"
+            step={0.5}
+            value={l.reverse_min ?? turnback}
+            onChange={(v) => set((x) => ({ ...x, reverse_min: v }))}
+          />
+        </Row>
+      )}
       <Row label={t("rail.line.recovery")}>
         <Num
           label={t("rail.line.recovery")}

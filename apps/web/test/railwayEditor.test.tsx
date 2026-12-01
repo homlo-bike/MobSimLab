@@ -78,12 +78,15 @@ import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
+import { ChecksSection } from "../src/features/railways/RailNetworkSections";
 import { PlannedModesProvider } from "../src/projects/plannedModes";
 import {
   addLine,
   electrified,
   stopDwell,
   withStopDwell,
+  withReversal,
+  reversesAt,
   LINE_COLORS,
   engineLines,
   hhmm,
@@ -99,7 +102,7 @@ import {
   trainById,
   updateLine,
 } from "../src/features/railways/serviceLines";
-import type { Network, RailEngine, RailMode, Track } from "../src/features/railways/types";
+import type { Network, RailEngine, RailMode, RailView, Track } from "../src/features/railways/types";
 
 beforeAll(async () => {
   // The engine module is built by tools/wasm/build-rail-design.sh; load its bytes from disk.
@@ -252,6 +255,15 @@ describe("railway document edits", () => {
     expect(out.switches).toEqual([]);
     // A sound drawing is handed back as it is.
     expect(repairAnchors(out)).toBe(out);
+    // A stabling yard keeps only tracks that are still there, and one left without any goes (Syria test, track 114).
+    const yards: Network["yards"] = [
+      { id: 7, name: "Yard A", tracks: [2, 4], charging: false, cleaning: false },
+      { id: 8, name: "Yard B", tracks: [114], charging: false, cleaning: false },
+    ];
+    expect(repairAnchors({ ...doc, yards }).yards).toEqual([{ ...yards[0]!, tracks: [4] }]);
+    // A yard whose tracks are all there is kept as it is.
+    const kept = { ...out, yards: [{ ...yards[0]!, tracks: [4] }] };
+    expect(repairAnchors(kept)).toBe(kept);
   });
 
   it("frees the branch of a deleted switch, so no track is left that cannot be seen", () => {
@@ -1473,6 +1485,8 @@ describe("Railway editor", () => {
     // A number that needs wrapping is taken when the field is left, not under the cursor.
     fireEvent.blur(field);
     await waitFor(() => expect(field.value).toBe("221"));
+    // It says it is not a compass bearing, and gives the bearing (221° counter-clockwise from east is 229°).
+    expect(screen.getByText(/Counter-clockwise from east.*compass bearing of 229°/)).toBeTruthy();
   });
 
   it("changes the level of the next points with + and − after the first point too", async () => {
@@ -1819,6 +1833,17 @@ describe("Railway editor", () => {
     expect(screen.getByText(/0 errors/)).toBeTruthy();
   });
 
+  it("says the checks are of the drawing before the last edit while its build is under way", () => {
+    const view = { counts: { errors: 12, warnings: 3 } } as unknown as RailView;
+    const actions = {} as unknown as Parameters<typeof ChecksSection>[0]["actions"];
+    const { rerender } = render(
+      <ChecksSection view={view} issues={[]} error={null} checking actions={actions} />,
+    );
+    expect(screen.getByText(/12 errors · 3 warnings · checking…/)).toBeTruthy();
+    rerender(<ChecksSection view={view} issues={[]} error={null} actions={actions} />);
+    expect(screen.getByText(/12 errors · 3 warnings$/)).toBeTruthy();
+  });
+
   it("switches tools from the keyboard and cancels a draft with Escape", async () => {
     const { handlers } = await opened();
     fireEvent.keyDown(window, { key: "t" });
@@ -1852,6 +1877,30 @@ describe("Railway editor", () => {
     expect(screen.getByText(/The track drawn so far was saved/)).toBeTruthy();
   });
 
+  it("does not pile points of a track being drawn on one spot (Syria test, Homs–Hama)", async () => {
+    let saved: Network | null = null;
+    const { handlers } = await opened({ onDocChange: (d) => (saved = d) });
+    const click = (dx: number) =>
+      act(() =>
+        handlers.get("click")!({ lngLat: { lng: ORIGIN[0] + dx, lat: ORIGIN[1] }, point: { x: 0, y: 0 } }),
+      );
+    fireEvent.keyDown(window, { key: "t" });
+    click(0);
+    expect(await screen.findByText("Drawing track")).toBeTruthy();
+    // Clicks again where the last point is (while the map moved under the pointer) add no point there.
+    click(0.004);
+    click(0.004);
+    click(0.004);
+    act(() => handlers.get("move")!({}));
+    click(0.008);
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    await waitFor(() => expect(saved?.tracks).toHaveLength(1));
+    const pts = saved!.tracks[0]!.points;
+    for (let i = 1; i < pts.length; i++)
+      expect(Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.y - pts[i - 1]!.y)).toBeGreaterThan(1);
+    expect(pts.filter((p) => Math.abs(p.x - pts[0]!.x) < 1 && Math.abs(p.y - pts[0]!.y) < 1)).toHaveLength(1);
+  });
+
   it("imports the lines of a GeoJSON file as tracks with the settings for new tracks (#324)", async () => {
     let saved: Network | null = null;
     const { map } = await opened({ onDocChange: (d) => (saved = d) });
@@ -1868,7 +1917,8 @@ describe("Railway editor", () => {
       [JSON.stringify({ type: "FeatureCollection", features: [line("Main line", 0), line("Branch", 0.02)] })],
       "network.geojson",
     );
-    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    // The panel shows once the first build is back, which can take a while on a busy machine.
+    fireEvent.change(await screen.findByLabelText("Import track geometry…"), { target: { files: [file] } });
     await waitFor(() => expect(saved?.tracks).toHaveLength(2));
     const [a, b] = saved!.tracks;
     expect([a!.name, b!.name]).toEqual(["Main line", "Branch"]);
@@ -1888,7 +1938,8 @@ describe("Railway editor", () => {
     await opened({ onDocChange: (d) => (saved = d) });
     fireEvent.keyDown(window, { key: "t" });
     const file = new File([JSON.stringify({ type: "Point", coordinates: [1, 2] })], "stations.geojson");
-    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    // The panel shows once the first build is back, which can take a while on a busy machine.
+    fireEvent.change(await screen.findByLabelText("Import track geometry…"), { target: { files: [file] } });
     expect((await screen.findByRole("alert")).textContent).toBe("The file holds no lines.");
     expect((saved as Network | null)?.tracks ?? []).toHaveLength(0);
   });
@@ -1972,6 +2023,9 @@ describe("Railway editor", () => {
     fireEvent.change(screen.getByLabelText("Off-peak headway"), { target: { value: "20" } });
     // The calendar's peaks of the day type.
     expect(screen.getByText("Peaks 07:00–09:00, 16:00–19:00.")).toBeTruthy();
+    // Only stops between the terminals can be marked as reversals (B065).
+    expect(screen.queryByRole("button", { name: /Trains reverse at/ })).toBeNull();
+    expect(screen.queryByLabelText("Time to reverse")).toBeNull();
     // The line's own turnaround and recovery margin; the project's until it sets them (B047).
     const turn = screen.getByLabelText("Shortest turnaround at the ends") as HTMLInputElement;
     const recovery = screen.getByLabelText("Recovery margin") as HTMLInputElement;
@@ -2417,5 +2471,23 @@ describe("service lines", () => {
     expect(withStopDwell(l, 2, 30, 30)).not.toHaveProperty("stop_dwell_s");
     expect(withStopDwell(l, 2, null, 30)).not.toHaveProperty("stop_dwell_s");
     expect(engineLines(d, [withStopDwell(l, 2, null, 30)])[0]).not.toHaveProperty("stop_dwells_s");
+  });
+
+  it("gives the engine the stops where a line's trains reverse, by their place in the line (B065)", () => {
+    const [d0] = addLine(doc(), 115);
+    const d = updateLine(d0, "line1", (l) => ({ ...l, stations: [1, 2, 4] }));
+    let l = withReversal(d.lines![0]!, 2, true);
+    expect(reversesAt(l, 2)).toBe(true);
+    expect(reversesAt(l, 4)).toBe(false);
+    // A terminal is never a reversal on the way: trains always turn there.
+    l = withReversal(l, 4, true);
+    const [e] = engineLines(d, [{ ...l, reverse_min: 3 }]);
+    expect(e!.reverse_at).toEqual([1]);
+    expect(e!.reverse_s).toBe(180);
+    // Without a time of its own, the planner takes the turnaround at the ends.
+    expect(engineLines(d, [l])[0]).not.toHaveProperty("reverse_s");
+    const none = withReversal(withReversal(l, 2, false), 4, false);
+    expect(none).not.toHaveProperty("reverse_at");
+    expect(engineLines(d, [none])[0]).not.toHaveProperty("reverse_at");
   });
 });

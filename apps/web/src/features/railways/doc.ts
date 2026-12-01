@@ -383,8 +383,8 @@ export function deleteElement(
 }
 
 /**
- * Purpose: a drawing in which no track starts or ends at a station or switch that is gone, and no switch sits on
- * a track that is gone. Such a track cannot be worked out, so it was neither drawn nor selectable (a ghost).
+ * Purpose: a drawing in which no track starts or ends at a station or switch that is gone, and no switch or
+ * stabling yard holds a track that is gone. Such a track cannot be worked out, so it was neither drawn nor selectable (a ghost).
  * Its loose end becomes a free end at its nearest corner point; a track with no corner point left to end at is
  * removed, with the switches on it.
  * Output: the same object when nothing was wrong.
@@ -418,7 +418,20 @@ export function repairAnchors(doc: Network): Network {
     tracks = next;
     changed ||= again;
   }
-  return changed ? { ...doc, tracks, switches } : doc;
+  // A stabling yard keeps only tracks that are still there, and goes with its last one (Syria test: a yard
+  // listed a deleted track 114).
+  const trackIds = new Set(tracks.map((t) => t.id));
+  const yards = doc.yards
+    ?.map((y) =>
+      y.tracks.every((id) => trackIds.has(id))
+        ? y
+        : { ...y, tracks: y.tracks.filter((id) => trackIds.has(id)) },
+    )
+    .filter((y) => y.tracks.length > 0);
+  const yardsChanged =
+    !!doc.yards && (yards!.length !== doc.yards.length || yards!.some((y, i) => y !== doc.yards![i]));
+  if (!changed && !yardsChanged) return doc;
+  return { ...doc, tracks, switches, ...(yardsChanged ? { yards } : {}) };
 }
 
 /** Purpose: a track whose start or end lost its station or switch, ending at its nearest corner point; null without one. */

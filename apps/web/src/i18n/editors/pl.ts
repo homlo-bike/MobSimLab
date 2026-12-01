@@ -220,6 +220,9 @@ export const editorsPl = {
   "rail.box": "konstrukcja {length} × {width}",
   "rail.platformLength": "Długość peronu",
   "rail.rotation": "Obrót",
+  "rail.checking": "sprawdzanie…",
+  "rail.rotationHint":
+    "Przeciwnie do ruchu wskazówek zegara od wschodu (0° wschód, 90° północ): kurs kompasowy {bearing}°.",
   "rail.trackN": "Tor {id}",
   "rail.trackName": "Nazwa toru",
   "rail.singleTrack": "Jednotorowa",
@@ -351,6 +354,8 @@ export const editorsPl = {
   "rail.line.turnback": "Najkrótszy nawrót na krańcach",
   "rail.line.recovery": "Rezerwa czasowa",
   "rail.line.stopDwell": "Postój w {name}, s (puste: jak na linii)",
+  "rail.line.reverseHere": "Pociągi zmieniają kierunek jazdy w {name}",
+  "rail.line.reverseTime": "Czas na zmianę kierunku jazdy",
   "rail.line.trainFacts": "Pociąg {length} · {speed} km/h · miejsca: {places}",
   "rail.line.first": "Pierwszy odjazd",
   "rail.line.last": "Ostatni odjazd",
