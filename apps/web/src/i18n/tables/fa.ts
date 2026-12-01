@@ -446,4 +446,6 @@ export const tablesFa = {
   "tbl.unrouted.legs": "بخش‌های پیدانشده",
   "tbl.unrouted.runs": "سفرهای پارکینگ پیدانشده",
   "tbl.unrouted.leftOut": "کنارگذاشته، دست‌کم",
+  "nrg.note.countryGrid":
+    "اگر مقدار خودتان را تعیین نکنید، شدت انتشار شبکه برق از آنِ کشور پروژه است: {value} کیلوگرم CO2e برای هر کیلووات‌ساعت در {year} (Our World in Data، از Ember، CC BY 4.0).",
 } satisfies TablesMessages;

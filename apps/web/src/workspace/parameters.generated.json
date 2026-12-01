@@ -8206,22 +8206,8 @@
    }
   },
   {
-   "id": "appraisal.external.climate",
-   "label": "External cost of a car-km: climate change and well-to-tank emissions",
-   "group": "Appraisal",
-   "unit": "US$ per car-km (2023, PPP)",
-   "kind": "number",
-   "values": {
-    "*": [
-     0.01,
-     0.025,
-     0.06
-    ]
-   }
-  },
-  {
    "id": "appraisal.external.air_pollution",
-   "label": "External cost of a car-km: air pollution",
+   "label": "External cost of a car-km in the EU: air pollution",
    "group": "Appraisal",
    "unit": "US$ per car-km (2023, PPP)",
    "kind": "number",
@@ -8235,7 +8221,7 @@
   },
   {
    "id": "appraisal.external.noise",
-   "label": "External cost of a car-km: noise",
+   "label": "External cost of a car-km in the EU: noise",
    "group": "Appraisal",
    "unit": "US$ per car-km (2023, PPP)",
    "kind": "number",
@@ -8249,7 +8235,7 @@
   },
   {
    "id": "appraisal.external.accidents",
-   "label": "External cost of a car-km: accidents not paid by the driver",
+   "label": "External cost of a car-km in the EU: accidents not paid by the driver",
    "group": "Appraisal",
    "unit": "US$ per car-km (2023, PPP)",
    "kind": "number",
@@ -8263,7 +8249,7 @@
   },
   {
    "id": "appraisal.external.congestion",
-   "label": "External cost of a car-km: congestion caused to other road users",
+   "label": "External cost of a car-km in the EU: congestion caused to other road users",
    "group": "Appraisal",
    "unit": "US$ per car-km (2023, PPP)",
    "kind": "number",
@@ -8272,6 +8258,328 @@
      0.0,
      0.1,
      0.4
+    ]
+   }
+  },
+  {
+   "id": "appraisal.transfer.air_pollution",
+   "label": "Transfer to the project's country: income elasticity of the air pollution cost",
+   "group": "Appraisal",
+   "unit": "elasticity",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "appraisal.transfer.noise",
+   "label": "Transfer to the project's country: income elasticity of the noise cost",
+   "group": "Appraisal",
+   "unit": "elasticity",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "appraisal.transfer.accidents",
+   "label": "Transfer to the project's country: income elasticity of the accident cost",
+   "group": "Appraisal",
+   "unit": "elasticity",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "appraisal.transfer.congestion",
+   "label": "Transfer to the project's country: income elasticity of the congestion cost",
+   "group": "Appraisal",
+   "unit": "elasticity",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.5,
+     0.8,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.start_year",
+   "label": "Calendar year the works start (for the carbon value of each year)",
+   "group": "Appraisal",
+   "unit": "year",
+   "kind": "number",
+   "values": {
+    "*": [
+     2026,
+     2027,
+     2032
+    ]
+   }
+  },
+  {
+   "id": "appraisal.carbon.set",
+   "label": "Carbon value: 1 World Bank (low to high), 2 UK DESNZ, 3 European Investment Bank, 4 none (US DOT practice)",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "id": "appraisal.carbon.worldbank",
+   "label": "Carbon value, World Bank: value of a tonne of CO2e in 2030",
+   "group": "Appraisal",
+   "unit": "US$ per tonne CO2e (2023)",
+   "kind": "number",
+   "values": {
+    "*": [
+     61,
+     92,
+     122
+    ]
+   }
+  },
+  {
+   "id": "appraisal.carbon.worldbank_growth",
+   "label": "Carbon value, World Bank: yearly real growth",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.0225,
+     0.0225,
+     0.0225
+    ]
+   }
+  },
+  {
+   "id": "appraisal.carbon.uk",
+   "label": "Carbon value, UK DESNZ: value of a tonne of CO2e in 2030",
+   "group": "Appraisal",
+   "unit": "US$ per tonne CO2e (2023)",
+   "kind": "number",
+   "values": {
+    "*": [
+     208,
+     417,
+     625
+    ]
+   }
+  },
+  {
+   "id": "appraisal.carbon.uk_growth",
+   "label": "Carbon value, UK DESNZ: yearly real growth",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.0151,
+     0.0151,
+     0.0151
+    ]
+   }
+  },
+  {
+   "id": "appraisal.carbon.eib",
+   "label": "Carbon value, European Investment Bank: value of a tonne of CO2e in 2030",
+   "group": "Appraisal",
+   "unit": "US$ per tonne CO2e (2023)",
+   "kind": "number",
+   "values": {
+    "*": [
+     345,
+     345,
+     345
+    ]
+   }
+  },
+  {
+   "id": "appraisal.carbon.eib_growth",
+   "label": "Carbon value, European Investment Bank: yearly real growth",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.0599,
+     0.0599,
+     0.0599
+    ]
+   }
+  },
+  {
+   "id": "appraisal.car_co2e_kg_per_km",
+   "label": "Greenhouse gas emissions of a car-km, well to wheel",
+   "group": "Appraisal",
+   "unit": "kg CO2e per car-km",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.15,
+     0.21,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "appraisal.grid_decline",
+   "label": "Yearly fall of the grid's emission intensity after opening",
+   "group": "Appraisal",
+   "unit": "share a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "appraisal.external.bus_air_pollution",
+   "label": "External cost of a diesel bus-km in the EU: air pollution of the new service",
+   "group": "Appraisal",
+   "unit": "US$ per bus-km (2023, PPP)",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.03,
+     0.08,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.count",
+   "label": "Construction carbon: 1 counted, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.at_grade",
+   "label": "Construction carbon per km of line at grade",
+   "group": "Appraisal",
+   "unit": "t CO2e per km",
+   "kind": "number",
+   "values": {
+    "*": [
+     1000,
+     2500,
+     4000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.elevated",
+   "label": "Construction carbon per km of elevated guideway",
+   "group": "Appraisal",
+   "unit": "t CO2e per km",
+   "kind": "number",
+   "values": {
+    "*": [
+     4000,
+     7000,
+     12000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.viaduct",
+   "label": "Construction carbon per km of viaduct or bridge",
+   "group": "Appraisal",
+   "unit": "t CO2e per km",
+   "kind": "number",
+   "values": {
+    "*": [
+     5000,
+     9000,
+     15000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.tunnel",
+   "label": "Construction carbon per km of tunnel",
+   "group": "Appraisal",
+   "unit": "t CO2e per km",
+   "kind": "number",
+   "values": {
+    "*": [
+     10000,
+     20000,
+     35000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.station_at_grade",
+   "label": "Construction carbon per station or stop platform at grade",
+   "group": "Appraisal",
+   "unit": "t CO2e per station",
+   "kind": "number",
+   "values": {
+    "*": [
+     200,
+     800,
+     2000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.station_elevated",
+   "label": "Construction carbon per elevated station",
+   "group": "Appraisal",
+   "unit": "t CO2e per station",
+   "kind": "number",
+   "values": {
+    "*": [
+     1500,
+     3000,
+     6000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.build_carbon.station_underground",
+   "label": "Construction carbon per underground station",
+   "group": "Appraisal",
+   "unit": "t CO2e per station",
+   "kind": "number",
+   "values": {
+    "*": [
+     5000,
+     10000,
+     20000
     ]
    }
   },

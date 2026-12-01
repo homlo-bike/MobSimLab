@@ -20,6 +20,7 @@ const economyQuery = z.object({
   project: z.string().optional(),
 });
 const projectQuery = z.object({ project: z.string().optional() });
+const codeQuery = z.object({ code: z.string().regex(/^[A-Za-z]{2,3}$/), project: z.string().optional() });
 
 /**
  * Country price levels and exchange rates for the cost tables (ADR-0039): the country of the project's
@@ -85,6 +86,20 @@ export class EconomyController {
     // Kept for the project (`?project=`), so the cost tables read the same figures every time.
     return keptFact(this.gate, this.kept, req, project, factKey.economy(code, base), () =>
       upstream(() => this.economy.economy(code, base)),
+    );
+  }
+
+  /**
+   * Purpose: what the appraisal fits to a country (ADR-0045): GDP per capita at PPP and road deaths with the
+   * EU's, households' consumption per person, income shares by fifth and the grid's emission intensity.
+   * Inputs: ?code=SYR (ISO alpha-2 or alpha-3). Output: AppraisalFacts (economy.service.ts).
+   */
+  @Get("appraisal")
+  @Requires("instance.read")
+  async appraisal(@Query() q: unknown, @Req() req: MslRequest) {
+    const { code, project } = parse(codeQuery, q);
+    return keptFact(this.gate, this.kept, req, project, factKey.appraisalFacts(code), () =>
+      upstream(() => this.economy.appraisalFacts(code)),
     );
   }
 }

@@ -454,4 +454,6 @@ export const tablesId = {
   "tbl.unrouted.legs": "Ruas tidak ditemukan",
   "tbl.unrouted.runs": "Perjalanan depo tidak ditemukan",
   "tbl.unrouted.leftOut": "Terlewat, setidaknya",
+  "nrg.note.countryGrid":
+    "Kecuali Anda menetapkan sendiri, intensitas jaringan listrik adalah milik negara proyek: {value} kg CO2e per kWh pada {year} (Our World in Data, dari Ember, CC BY 4.0).",
 } satisfies TablesMessages;

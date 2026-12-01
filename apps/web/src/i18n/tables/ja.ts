@@ -447,4 +447,6 @@ export const tablesJa = {
   "tbl.unrouted.legs": "見つからない区間",
   "tbl.unrouted.runs": "見つからない入出庫便",
   "tbl.unrouted.leftOut": "少なくとも除外",
+  "nrg.note.countryGrid":
+    "独自の値を設定しない限り、電力網の排出強度はプロジェクト国の値です：{year} 年に kWh あたり {value} kg CO2e（Our World in Data、Ember による、CC BY 4.0）。",
 } satisfies TablesMessages;

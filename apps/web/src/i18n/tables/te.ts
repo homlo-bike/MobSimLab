@@ -453,4 +453,6 @@ export const tablesTe = {
   "tbl.unrouted.legs": "దొరకని భాగాలు",
   "tbl.unrouted.runs": "దొరకని డిపో ప్రయాణాలు",
   "tbl.unrouted.leftOut": "వదిలివేసింది, కనీసం",
+  "nrg.note.countryGrid":
+    "మీరు సొంత విలువ పెట్టకపోతే, గ్రిడ్ తీవ్రత ప్రాజెక్ట్ దేశానిదే: {year}లో kWhకి {value} kg CO2e (Our World in Data, Ember నుంచి, CC BY 4.0).",
 } satisfies TablesMessages;

@@ -296,7 +296,9 @@ export function Workspace({
     fareInput,
     setFareInput,
     appraisalCosts,
+    energyEst,
     setEnergyEst,
+    appraisalFacts,
     tableFigures,
     farePrices,
   } = useTableEstimates();
@@ -1561,6 +1563,8 @@ export function Workspace({
             setFareInput={setFareInput}
             appraisalCosts={appraisalCosts}
             fareInput={fareInput}
+            energyEst={energyEst}
+            appraisalFacts={appraisalFacts}
           />
         )}
         {!project && !missing && (

@@ -451,4 +451,6 @@ export const tablesYo = {
   "tbl.unrouted.legs": "Àwọn apá tí a kò rí",
   "tbl.unrouted.runs": "Àwọn ìrìn ibùdó tí a kò rí",
   "tbl.unrouted.leftOut": "Tí a fi sílẹ̀, ó kéré tán",
+  "nrg.note.countryGrid":
+    "Àyàfi tí o bá ṣètò tìrẹ, agbára èéfín grid jẹ́ ti orílẹ̀-èdè iṣẹ́ náà: kg {value} CO2e fún kWh kọ̀ọ̀kan ní {year} (Our World in Data, láti Ember, CC BY 4.0).",
 } satisfies TablesMessages;

@@ -365,7 +365,12 @@ export function staticFetch(base: typeof fetch): typeof fetch {
             source: { name: "Nager.Date", url: "https://date.nager.at/" },
           });
         if (path === "/api/calendar/climate") return json({ ...(v as Json), source: CLIMATE_SOURCE });
-        if (path === "/api/economy/indicators" || path === "/api/benefits/indicators") return json(v);
+        if (
+          path === "/api/economy/indicators" ||
+          path === "/api/economy/appraisal" ||
+          path === "/api/benefits/indicators"
+        )
+          return json(v);
       }
       // The file keys answers by path and query without the open project, which the app adds to keep facts.
       const rq = new URLSearchParams(url.search);
@@ -421,6 +426,8 @@ export function factKeyOf(path: string, q: URLSearchParams): string | null {
       return "economy-countries";
     case "/api/economy/indicators":
       return code ? `economy/${code.toUpperCase()}/${num("base") ?? 2023}` : null;
+    case "/api/economy/appraisal":
+      return code ? `appraisal-facts/${code.toUpperCase()}` : null;
     case "/api/benefits/indicators":
       return code ? `benefit-indicators/${code.toUpperCase()}` : null;
     case "/api/benefits/osm-areas":

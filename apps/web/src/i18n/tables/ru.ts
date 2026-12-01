@@ -463,4 +463,6 @@ export const tablesRu = {
   "tbl.unrouted.legs": "Не найдено участков",
   "tbl.unrouted.runs": "Не найдено рейсов в депо",
   "tbl.unrouted.leftOut": "Не учтено, не менее",
+  "nrg.note.countryGrid":
+    "Если вы не зададите своё значение, интенсивность энергосистемы берётся по стране проекта: {value} кг CO2e на кВт·ч в {year} году (Our World in Data, по данным Ember, CC BY 4.0).",
 } satisfies TablesMessages;

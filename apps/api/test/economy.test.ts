@@ -6,6 +6,7 @@ import { countryQuery, namesCountry, parseCountry } from "../src/economy/economy
 import { ProjectDataCache } from "../src/projects/data-cache";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { WorldBankClient, WorldBankError, worldBankEndpoint } from "../src/gateway/worldbank.client";
+import { OwidClient, owidEnergyUrl, parseGridIntensity } from "../src/gateway/owid.client";
 
 const COUNTRIES = [
   { page: 1, pages: 1, per_page: 400, total: 4 },
@@ -56,6 +57,13 @@ function fakeWorldBank(fail: Set<number> = new Set()) {
         "USA",
       );
     else if (u.includes("country/USA/indicator/PA.NUS")) body = series([["2024", 1]], "USA");
+    else if (u.includes("country/KEN/indicator/NY.GDP.PCAP.PP.KD")) body = series([["2024", 6000]], "KEN");
+    else if (u.includes("country/EUU/indicator/NY.GDP.PCAP.PP.KD")) body = series([["2025", 55000]], "EUU");
+    else if (u.includes("country/KEN/indicator/SH.STA.TRAF.P5")) body = series([["2021", 28]], "KEN");
+    else if (u.includes("country/EUU/indicator/SH.STA.TRAF.P5")) body = series([["2021", 5]], "EUU");
+    else if (u.includes("country/KEN/indicator/NE.CON.PRVT.PP.KD")) body = series([["2023", 2e11]], "KEN");
+    else if (u.includes("country/KEN/indicator/SP.POP.TOTL")) body = series([["2023", 5e7]], "KEN");
+    else if (u.includes("country/KEN/indicator/SI.DST.")) body = series([["2021", 20]], "KEN");
     else
       body = [
         {
@@ -119,6 +127,35 @@ describe("World Bank client", () => {
   });
 });
 
+const OWID_CSV = [
+  "country,year,iso_code,population,carbon_intensity_elec,other",
+  "Kenya,2023,KEN,1,80.5,x",
+  "Kenya,2024,KEN,1,75.25,x",
+  "Kenya,2025,KEN,1,,x",
+  '"Europe, the continent",2024,,1,300,x',
+  "European Union (27),2024,,1,210,x",
+].join("\n");
+
+const owidFake = () =>
+  new OwidClient({
+    url: "https://owid.test/energy.csv",
+    sleep: async () => {},
+    fetchImpl: (async () => new Response(OWID_CSV, { status: 200 })) as unknown as typeof fetch,
+  });
+
+describe("Our World in Data client", () => {
+  it("keeps each country's latest grid intensity in kg per kWh, and the EU's", async () => {
+    const t = parseGridIntensity(OWID_CSV);
+    expect(t.get("KEN")).toEqual({ year: 2024, kgPerKwh: 0.07525 });
+    expect(t.get("EUU")).toEqual({ year: 2024, kgPerKwh: 0.21 });
+    expect(t.size).toBe(2);
+    expect(await owidFake().grid("ken")).toEqual({ year: 2024, kgPerKwh: 0.07525 });
+    expect(await owidFake().grid("XXX")).toBeNull();
+    expect(() => owidEnergyUrl({ MOBSIMLAB_OWID_ENERGY_URL: "http://mirror.example" })).toThrow();
+    expect(() => parseGridIntensity("a,b\n1,2")).toThrow();
+  });
+});
+
 describe("country of a point", () => {
   it("builds the query and reads the codes", () => {
     expect(countryQuery(13.4, 52.52)).toContain("is_in(52.520000,13.400000)");
@@ -170,6 +207,8 @@ describe("economy routes", () => {
       .useValue(client)
       .overrideProvider(OverpassClient)
       .useValue(overpass)
+      .overrideProvider(OwidClient)
+      .useValue(owidFake())
       .compile();
     const app = mod.createNestApplication();
     await app.init();
@@ -192,6 +231,22 @@ describe("economy routes", () => {
       usDeflator: { base: { year: 2023, value: 122.3 }, latest: { year: 2025, value: 129.4 } },
     });
     expect(de.body.source.licence).toBe("CC BY 4.0");
+
+    // What the appraisal fits to the country; a series the World Bank lacks stays null.
+    const ke = await http().get("/api/economy/appraisal?code=KE").expect(200);
+    expect(ke.body).toMatchObject({
+      country: { iso3: "KEN", region: "SSF" },
+      gdpPpp: { year: 2024, value: 6000 },
+      gdpPppEu: { year: 2025, value: 55000 },
+      roadDeaths: { year: 2021, value: 28 },
+      roadDeathsEu: { year: 2021, value: 5 },
+      consumptionPpp: { year: 2023, value: 4000 },
+      quintiles: { year: 2021, shares: [20, 20, 20, 20, 20] },
+      grid: { year: 2024, kgPerKwh: 0.07525 },
+    });
+    const de2 = await http().get("/api/economy/appraisal?code=DEU").expect(200);
+    expect(de2.body).toMatchObject({ gdpPpp: null, roadDeaths: null, quintiles: null, grid: null });
+    await http().get("/api/economy/appraisal?code=ZZZ").expect(404);
 
     await http().get("/api/economy/indicators?code=ZZZ").expect(404);
     await http().get("/api/economy/indicators?code=1").expect(400);

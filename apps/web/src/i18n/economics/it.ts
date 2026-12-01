@@ -727,7 +727,8 @@ export const economicsIt = {
   "apr.col.project": "Questo progetto",
   "apr.buildRun": "costruzione + esercizio",
   "apr.bd.user": "Benefici per gli utenti: tempo, comfort e denaro risparmiati (esecuzione della domanda)",
-  "apr.bd.external": "Auto-km evitati: clima, aria, rumore, incidenti e congestione",
+  "apr.bd.external":
+    "Auto-km risparmiati: aria, rumore, incidenti e congestione, adattati al paese; meno l'inquinamento dell'aria dei nuovi autobus diesel",
   "apr.bd.capital": "Costruzione e rinnovi, meno il valore residuo",
   "apr.bd.title": "Benefici rispetto ai costi, tutte le linee",
   "apr.bd.note":
@@ -793,4 +794,45 @@ export const economicsIt = {
   "tnav.appraisal.uncertainty": "Incertezza e prove",
   "tnav.appraisal.mca": "Analisi multicriteri",
   "tnav.appraisal.settings": "Impostazioni della valutazione",
+  "apr.perBusKm": "{v} per autobus-km",
+  "apr.perBusKmUnit": "{currency} per autobus diesel-km",
+  "apr.perTonne": "{v} per tonnellata di CO2e",
+  "apr.perTonneUnit": "{currency} per tonnellata di CO2e nel 2030 (tasso di cambio)",
+  "apr.item.carbon": "Clima, netto",
+  "apr.bd.carbonCar": "Clima: gas serra degli auto-km risparmiati",
+  "apr.bd.carbonService": "Clima: emissioni dell'elettricità e del carburante del nuovo servizio",
+  "apr.bd.carbonBuild": "Clima: emissioni della costruzione della linea",
+  "apr.col.carbon": "Clima, netto",
+  "apr.carbon.tonnes":
+    "Gas serra nel periodo: {net} t CO2e risparmiate, nette ({car} t dagli auto-km risparmiati, meno {service} t emesse dal nuovo servizio e {build} t dalla costruzione); {year} t nette nel primo anno di esercizio.",
+  "apr.carbon.payback": "Il carbonio della costruzione si ripaga dopo {years} anni di esercizio.",
+  "apr.carbon.noPayback": "Il carbonio della costruzione non si ripaga entro il periodo di valutazione.",
+  "apr.note.noEnergy":
+    "Le emissioni proprie del nuovo servizio non sono contate: attivi la tabella Energia ed emissioni nelle tabelle della rete.",
+  "apr.sw.carbon": "Valore del carbonio: tonnellate nette risparmiate",
+  "apr.sw.carbonAt": "{at} per tonnellata nel 2030 invece di {now}",
+  "apr.group.transfer": "Adattamento dei valori europei al paese del progetto",
+  "apr.group.carbon": "Gas serra: valore del carbonio ed emissioni del nuovo servizio",
+  "apr.group.buildCarbon": "Gas serra: costruzione",
+  "apr.carbonSet.1": "Banca mondiale, da basso ad alto",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Banca europea per gli investimenti",
+  "apr.carbonSet.4": "Nessuno (prassi dello US DOT)",
+  "apr.choice.buildCarbon.0": "Escluso",
+  "apr.choice.buildCarbon.1": "Contato",
+  "apr.carbonApplies": "il valore del carbonio usato da questo progetto",
+  "apr.carbonNotUsed": "non usato con questo valore del carbonio",
+  "apr.buildCarbonOff": "non usato: il carbonio della costruzione è escluso",
+  "apr.transferNote": "× {factor} per il reddito del paese = {value}",
+  "apr.transferOwn": "il suo valore: non adattato",
+  "apr.countryIncome":
+    "Il PIL pro capite del paese del progetto è {country} $ internazionali contro {eu} nell'UE (rapporto {ratio}, Banca mondiale); i costi esterni europei sono adattati di conseguenza.",
+  "apr.countryIncomeNone":
+    "Il PIL pro capite del paese non è noto, quindi i costi esterni restano ai valori europei.",
+  "apr.gridFrom.project":
+    "L'elettricità del nuovo servizio è contata al suo valore di {value} kg CO2e per kWh.",
+  "apr.gridFrom.country":
+    "L'elettricità del nuovo servizio è contata alla rete del paese, {value} kg CO2e per kWh (Our World in Data, da Ember).",
+  "apr.gridFrom.library":
+    "La rete del paese non è nota, quindi l'elettricità del nuovo servizio è contata al valore della libreria, {value} kg CO2e per kWh.",
 } satisfies EconomicsMessages;

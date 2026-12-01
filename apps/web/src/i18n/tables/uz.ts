@@ -463,4 +463,6 @@ export const tablesUz = {
   "tbl.unrouted.legs": "Topilmagan qismlar",
   "tbl.unrouted.runs": "Topilmagan depo qatnovlari",
   "tbl.unrouted.leftOut": "Hisobga olinmagan, kamida",
+  "nrg.note.countryGrid":
+    "O‘z qiymatingizni belgilamasangiz, tarmoq intensivligi loyiha mamlakatiniki: {year}-yilda kVt·soat uchun {value} kg CO2e (Our World in Data, Ember ma’lumotlari, CC BY 4.0).",
 } satisfies TablesMessages;

@@ -81,6 +81,10 @@ export type TablesTabProps = {
   setFareInput: P<typeof FareTables>["onInput"];
   appraisalCosts: P<typeof AppraisalSection>["costs"];
   fareInput: P<typeof AppraisalSection>["fares"];
+  /** The energy section's estimate, for the service's own emissions in the appraisal. */
+  energyEst: P<typeof AppraisalSection>["energy"];
+  /** What the appraisal and the energy section fit to the project's country (income, grid). */
+  appraisalFacts: P<typeof AppraisalSection>["facts"];
 };
 
 /**
@@ -128,6 +132,8 @@ export function TablesTab({
   setFareInput,
   appraisalCosts,
   fareInput,
+  energyEst,
+  appraisalFacts,
   onOpenPreferences,
 }: TablesTabProps) {
   const { t } = useI18n();
@@ -176,6 +182,7 @@ export function TablesTab({
                       onPreferences={setPreferencesInTab}
                       riders={riders}
                       onEnergy={setEnergyEst}
+                      countryGrid={appraisalFacts?.grid ?? null}
                     />
                   </LoadingScreen>
                 </div>
@@ -304,6 +311,8 @@ export function TablesTab({
                       costs={appraisalCosts}
                       benefits={benefitEst}
                       fares={fareInput}
+                      energy={energyEst}
+                      facts={appraisalFacts}
                       demand={usedRidership}
                       preferences={calcPreferences}
                       onPreferences={setPreferencesInTab}
