@@ -173,6 +173,8 @@ export const editorsYo = {
   "rail.box": "àpótí {length} × {width}",
   "rail.platformLength": "Gígùn pẹpẹ",
   "rail.rotation": "Yíyí",
+  "rail.rotationHint":
+    "Ní òdìkejì aago láti ìlà oòrùn (0° ìlà oòrùn, 90° àríwá): ìtọ́sọ́nà kọ́ńpáàsì {bearing}°.",
   "rail.trackN": "Ojú irin {id}",
   "rail.trackName": "Orúkọ ojú irin",
   "rail.singleTrack": "ojú irin ẹyọ kan",

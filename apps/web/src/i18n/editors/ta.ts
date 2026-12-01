@@ -191,6 +191,8 @@ export const editorsTa = {
   "rail.box": "பெட்டி {length} × {width}",
   "rail.platformLength": "நடைமேடை நீளம்",
   "rail.rotation": "சுழற்சி",
+  "rail.rotationHint":
+    "கிழக்கிலிருந்து எதிர்க்கடிகாரத் திசையில் (0° கிழக்கு, 90° வடக்கு): திசைகாட்டித் திசை {bearing}°.",
   "rail.trackN": "தண்டவாளம் {id}",
   "rail.trackName": "தண்டவாளத்தின் பெயர்",
   "rail.singleTrack": "ஒற்றைத் தண்டவாளம்",

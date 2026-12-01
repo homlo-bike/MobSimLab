@@ -1484,6 +1484,8 @@ describe("Railway editor", () => {
     // A number that needs wrapping is taken when the field is left, not under the cursor.
     fireEvent.blur(field);
     await waitFor(() => expect(field.value).toBe("221"));
+    // It says it is not a compass bearing, and gives the bearing (221° counter-clockwise from east is 229°).
+    expect(screen.getByText(/Counter-clockwise from east.*compass bearing of 229°/)).toBeTruthy();
   });
 
   it("changes the level of the next points with + and − after the first point too", async () => {

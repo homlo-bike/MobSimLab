@@ -188,6 +188,7 @@ export const editorsUr = {
   "rail.box": "ڈبہ {length} × {width}",
   "rail.platformLength": "پلیٹ فارم کی لمبائی",
   "rail.rotation": "گردش",
+  "rail.rotationHint": "مشرق سے گھڑی کی الٹی سمت (0° مشرق، 90° شمال): قطب نما سمت {bearing}°۔",
   "rail.trackN": "پٹری {id}",
   "rail.trackName": "پٹری کا نام",
   "rail.singleTrack": "اکہری پٹری",

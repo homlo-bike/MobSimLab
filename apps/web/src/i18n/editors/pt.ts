@@ -189,6 +189,8 @@ export const editorsPt = {
   "rail.box": "caixa {length} × {width}",
   "rail.platformLength": "Comprimento da plataforma",
   "rail.rotation": "Rotação",
+  "rail.rotationHint":
+    "No sentido anti-horário a partir do leste (0° leste, 90° norte): rumo de bússola {bearing}°.",
   "rail.trackN": "Via {id}",
   "rail.trackName": "Nome da via",
   "rail.singleTrack": "via singela",

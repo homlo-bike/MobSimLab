@@ -173,6 +173,7 @@ export const editorsTr = {
   "rail.box": "yapı {length} × {width}",
   "rail.platformLength": "Peron uzunluğu",
   "rail.rotation": "Döndürme",
+  "rail.rotationHint": "Doğudan saat yönünün tersine (0° doğu, 90° kuzey): pusula yönü {bearing}°.",
   "rail.trackN": "Ray {id}",
   "rail.trackName": "Ray adı",
   "rail.singleTrack": "Tek hat",

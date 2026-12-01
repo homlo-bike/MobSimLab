@@ -188,6 +188,7 @@ export const editorsHi = {
   "rail.box": "बॉक्स {length} × {width}",
   "rail.platformLength": "प्लेटफ़ॉर्म की लंबाई",
   "rail.rotation": "घुमाव",
+  "rail.rotationHint": "पूर्व से वामावर्त (0° पूर्व, 90° उत्तर): कम्पास दिशा {bearing}°।",
   "rail.trackN": "पटरी {id}",
   "rail.trackName": "पटरी का नाम",
   "rail.singleTrack": "एकल पटरी",

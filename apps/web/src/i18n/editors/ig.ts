@@ -171,6 +171,8 @@ export const editorsIg = {
   "rail.box": "igbe {length} × {width}",
   "rail.platformLength": "Ogologo ikpo okwu",
   "rail.rotation": "Ntụgharị",
+  "rail.rotationHint":
+    "N'akụkụ megidere elekere site n'ọwụwa anyanwụ (0° ọwụwa anyanwụ, 90° ugwu): ntụzịaka kompas {bearing}°.",
   "rail.trackN": "Ụzọ ígwè {id}",
   "rail.trackName": "Aha ụzọ ígwè",
   "rail.singleTrack": "otu ụzọ ígwè",

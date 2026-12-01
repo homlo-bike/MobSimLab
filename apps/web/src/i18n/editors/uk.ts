@@ -221,6 +221,7 @@ export const editorsUk = {
   "rail.box": "споруда {length} × {width}",
   "rail.platformLength": "Довжина платформи",
   "rail.rotation": "Поворот",
+  "rail.rotationHint": "Проти годинникової стрілки від сходу (0° схід, 90° північ): азимут {bearing}°.",
   "rail.trackN": "Колія {id}",
   "rail.trackName": "Назва колії",
   "rail.singleTrack": "Одноколійна",

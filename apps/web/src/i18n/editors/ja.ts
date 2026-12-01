@@ -172,6 +172,7 @@ export const editorsJa = {
   "rail.box": "躯体 {length} × {width}",
   "rail.platformLength": "ホーム長",
   "rail.rotation": "回転",
+  "rail.rotationHint": "東から反時計回り（0° 東、90° 北）：方位角 {bearing}°。",
   "rail.trackN": "線路 {id}",
   "rail.trackName": "線路名",
   "rail.singleTrack": "単線",

@@ -190,6 +190,7 @@ export const editorsNl = {
   "rail.box": "bouwput {length} × {width}",
   "rail.platformLength": "Perronlengte",
   "rail.rotation": "Draaiing",
+  "rail.rotationHint": "Tegen de klok in vanaf het oosten (0° oost, 90° noord): kompaskoers {bearing}°.",
   "rail.trackN": "Spoor {id}",
   "rail.trackName": "Naam van het spoor",
   "rail.singleTrack": "enkelspoor",

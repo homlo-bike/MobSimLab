@@ -190,6 +190,7 @@ export const editorsHa = {
   "rail.box": "akwati {length} × {width}",
   "rail.platformLength": "Tsawon dandamali",
   "rail.rotation": "Juyawa",
+  "rail.rotationHint": "Akasin agogo daga gabas (0° gabas, 90° arewa): alƙiblar kamfas {bearing}°.",
   "rail.trackN": "Dogo {id}",
   "rail.trackName": "Sunan dogo",
   "rail.singleTrack": "dogo ɗaya",

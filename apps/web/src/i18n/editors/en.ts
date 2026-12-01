@@ -199,6 +199,7 @@ export const editorsEn = {
   "rail.box": "box {length} × {width}",
   "rail.platformLength": "Platform length",
   "rail.rotation": "Rotation",
+  "rail.rotationHint": "Counter-clockwise from east (0° east, 90° north): a compass bearing of {bearing}°.",
   "rail.trackN": "Track {id}",
   "rail.trackName": "Track name",
   "rail.singleTrack": "single track",

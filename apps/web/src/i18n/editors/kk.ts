@@ -188,6 +188,7 @@ export const editorsKk = {
   "rail.box": "Қорап {length} × {width}",
   "rail.platformLength": "Перрон ұзындығы",
   "rail.rotation": "Бұрылу",
+  "rail.rotationHint": "Шығыстан сағат тіліне қарсы (0° шығыс, 90° солтүстік): компас бағыты {bearing}°.",
   "rail.trackN": "Жол {id}",
   "rail.trackName": "Жол атауы",
   "rail.singleTrack": "Бір жолды",

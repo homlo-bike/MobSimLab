@@ -188,6 +188,8 @@ export const editorsSw = {
   "rail.box": "sanduku {length} × {width}",
   "rail.platformLength": "Urefu wa jukwaa",
   "rail.rotation": "Mzunguko",
+  "rail.rotationHint":
+    "Kinyume na saa kutoka mashariki (0° mashariki, 90° kaskazini): mwelekeo wa dira {bearing}°.",
   "rail.trackN": "Reli {id}",
   "rail.trackName": "Jina la reli",
   "rail.singleTrack": "reli moja",

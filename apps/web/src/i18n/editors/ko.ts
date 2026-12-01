@@ -171,6 +171,7 @@ export const editorsKo = {
   "rail.box": "구조물 {length} × {width}",
   "rail.platformLength": "승강장 길이",
   "rail.rotation": "회전",
+  "rail.rotationHint": "동쪽에서 반시계 방향(0° 동쪽, 90° 북쪽): 나침반 방위 {bearing}°.",
   "rail.trackN": "선로 {id}",
   "rail.trackName": "선로 이름",
   "rail.singleTrack": "단선",

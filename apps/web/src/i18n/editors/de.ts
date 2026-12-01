@@ -191,6 +191,7 @@ export const editorsDe = {
   "rail.box": "Bauwerk {length} × {width}",
   "rail.platformLength": "Bahnsteiglänge",
   "rail.rotation": "Drehung",
+  "rail.rotationHint": "Gegen den Uhrzeigersinn ab Osten (0° Osten, 90° Norden): Kompasskurs {bearing}°.",
   "rail.trackN": "Gleis {id}",
   "rail.trackName": "Name des Gleises",
   "rail.singleTrack": "eingleisig",

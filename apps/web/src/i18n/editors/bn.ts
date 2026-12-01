@@ -188,6 +188,7 @@ export const editorsBn = {
   "rail.box": "বাক্স {length} × {width}",
   "rail.platformLength": "প্ল্যাটফর্মের দৈর্ঘ্য",
   "rail.rotation": "ঘূর্ণন",
+  "rail.rotationHint": "পূর্ব থেকে ঘড়ির কাঁটার বিপরীতে (0° পূর্ব, 90° উত্তর): কম্পাস দিক {bearing}°।",
   "rail.trackN": "লাইন {id}",
   "rail.trackName": "লাইনের নাম",
   "rail.singleTrack": "একক লাইন",

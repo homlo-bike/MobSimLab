@@ -189,6 +189,8 @@ export const editorsEs = {
   "rail.box": "cajón {length} × {width}",
   "rail.platformLength": "Longitud del andén",
   "rail.rotation": "Rotación",
+  "rail.rotationHint":
+    "En sentido antihorario desde el este (0° este, 90° norte): rumbo de brújula {bearing}°.",
   "rail.trackN": "Vía {id}",
   "rail.trackName": "Nombre de la vía",
   "rail.singleTrack": "vía sencilla",
