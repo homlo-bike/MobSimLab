@@ -51,6 +51,7 @@ import type {
 } from "./types";
 import { distanceKm } from "../../map/geo";
 import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
+import { shortTrips } from "./shortTrips";
 
 const NO_STREET_LINES: readonly StreetLineInput[] = [];
 
@@ -282,6 +283,8 @@ export function JourneyPlanner({
     const parts = [street, drawnRail, ...plugin, ...existing].filter((p): p is Timetable => p !== null);
     return parts.length ? mergeTimetables(parts) : null;
   }, [street, drawnRail, pluginLines, gtfsFeeds, skipped]);
+  // Trips that end short of their line's usual end, with where they end (B084).
+  const short = useMemo(() => shortTrips(timetable), [timetable]);
   // The project's own lines, all of them, for the GTFS download.
   const ownLines: Timetable | null = useMemo(() => {
     const parts = [
@@ -860,6 +863,11 @@ export function JourneyPlanner({
                       {s.leg.intermediate_stops > 0 &&
                         t("setup.x.sep") + tn("jp.stops", s.leg.intermediate_stops)}
                       {s.leg.guaranteed && <span className="ms-1 text-emerald-700">{t("jp.timed")}</span>}
+                      {short.has(s.leg.trip_id) && (
+                        <span className="ms-1 text-amber-800">
+                          {t("jp.shortTrip", { end: short.get(s.leg.trip_id)! })}
+                        </span>
+                      )}
                     </span>
                   ) : (
                     <span>{s.text}</span>

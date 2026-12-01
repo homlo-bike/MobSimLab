@@ -1158,6 +1158,7 @@ export const editorsPl = {
   "jp.stops.many": "{count} przystanków",
   "jp.stops.other": "{count} przystanku",
   "jp.timed": " (gwarantowana)",
+  "jp.shortTrip": "(kurs skrócony: kończy się w {end})",
   "jp.throughDay": "W ciągu dnia",
   "jp.stats": "Najszybciej {fast} · mediana {median} · najwolniej {slow} min",
   "jp.chartNote": "Gruba linia: średnia godzinowa. Szare: każdy odjazd, zmienny w zależności od czekania.",

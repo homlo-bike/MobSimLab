@@ -1057,6 +1057,7 @@ export const editorsJa = {
   "jp.itinerary": "行程",
   "jp.stops.other": "{count}駅",
   "jp.timed": "（接続保証）",
+  "jp.shortTrip": "(区間運転：{end}止まり)",
   "jp.throughDay": "1日の推移",
   "jp.stats": "最速 {fast} · 中央値 {median} · 最遅 {slow} 分",
   "jp.chartNote": "濃い線：1時間平均。灰色：各出発時刻（待ち時間で変動）。",

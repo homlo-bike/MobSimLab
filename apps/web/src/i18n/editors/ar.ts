@@ -1142,6 +1142,7 @@ export const editorsAr = {
   "jp.stops.few": "{count} محطات",
   "jp.stops.other": "{count} محطة",
   "jp.timed": "(تبديل مضمون)",
+  "jp.shortTrip": "(رحلة مختصرة: تنتهي في {end})",
   "jp.throughDay": "على مدار اليوم",
   "jp.stats": "الأسرع {fast} · الوسيط {median} · الأبطأ {slow} د",
   "jp.chartNote": "الخط العريض: متوسط الساعة. الرمادي: كل مغادرة، وتتفاوت مع الانتظار.",

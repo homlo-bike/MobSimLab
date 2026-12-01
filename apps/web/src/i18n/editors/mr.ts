@@ -1092,6 +1092,7 @@ export const editorsMr = {
   "jp.stops.one": "{count} थांबा",
   "jp.stops.other": "{count} थांबे",
   "jp.timed": "(वेळ जुळवलेली जोडणी)",
+  "jp.shortTrip": "(लहान फेरी: {end} येथे संपते)",
   "jp.throughDay": "दिवसभर",
   "jp.stats": "सर्वात जलद {fast} · मध्यम {median} · सर्वात संथ {slow} मिनिटे",
   "jp.chartNote": "गडद: एका तासाची सरासरी. राखाडी: प्रत्येक प्रस्थान, प्रतीक्षेनुसार बदलते.",

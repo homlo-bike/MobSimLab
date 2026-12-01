@@ -1069,6 +1069,7 @@ export const editorsVi = {
   "jp.itinerary": "Lộ trình",
   "jp.stops.other": "{count} điểm dừng",
   "jp.timed": " (đảm bảo nối chuyến)",
+  "jp.shortTrip": "(chuyến rút ngắn: kết thúc tại {end})",
   "jp.throughDay": "Trong ngày",
   "jp.stats": "Nhanh nhất {fast} · trung vị {median} · chậm nhất {slow} phút",
   "jp.chartNote": "Đường đậm: trung bình theo giờ. Xám: từng chuyến khởi hành, thay đổi theo thời gian chờ.",

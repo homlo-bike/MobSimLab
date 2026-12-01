@@ -1093,6 +1093,7 @@ export const editorsHi = {
   "jp.stops.one": "{count} स्टॉप",
   "jp.stops.other": "{count} स्टॉप",
   "jp.timed": "(समयबद्ध कनेक्शन)",
+  "jp.shortTrip": "(छोटी यात्रा: {end} पर समाप्त)",
   "jp.throughDay": "पूरे दिन",
   "jp.stats": "सबसे तेज़ {fast} · माध्यिका {median} · सबसे धीमा {slow} मिनट",
   "jp.chartNote": "गाढ़ा: एक घंटे का औसत। धूसर: हर प्रस्थान, प्रतीक्षा के साथ बदलता है।",

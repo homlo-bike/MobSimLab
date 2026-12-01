@@ -1099,6 +1099,7 @@ export const editorsId = {
   "jp.stops.one": "{count} halte",
   "jp.stops.other": "{count} halte",
   "jp.timed": " (terjamin)",
+  "jp.shortTrip": "(perjalanan dipersingkat: berakhir di {end})",
   "jp.throughDay": "Sepanjang hari",
   "jp.stats": "Tercepat {fast} · median {median} · terlama {slow} mnt",
   "jp.chartNote":

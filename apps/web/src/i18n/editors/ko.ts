@@ -1053,6 +1053,7 @@ export const editorsKo = {
   "jp.itinerary": "여정",
   "jp.stops.other": "정류장 {count}개",
   "jp.timed": "(연계 보장)",
+  "jp.shortTrip": "(단축 운행: {end}에서 종료)",
   "jp.throughDay": "하루 동안",
   "jp.stats": "최단 {fast} · 중앙값 {median} · 최장 {slow}분",
   "jp.chartNote": "진한 선: 시간 평균. 회색: 각 출발 시각(대기 시간에 따라 변동).",

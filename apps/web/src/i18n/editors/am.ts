@@ -1063,6 +1063,7 @@ export const editorsAm = {
   "jp.stops.one": "{count} ማቆሚያ",
   "jp.stops.other": "{count} ማቆሚያዎች",
   "jp.timed": "(በጊዜ የተቀናጀ ግንኙነት)",
+  "jp.shortTrip": "(አጭር ጉዞ፡ በ{end} ያበቃል)",
   "jp.throughDay": "በቀኑ ሙሉ",
   "jp.stats": "ፈጣኑ {fast} · መካከለኛ {median} · ዘገምተኛው {slow} ደቂቃ",
   "jp.chartNote": "ወፍራም፦ የአንድ ሰዓት አማካይ። ግራጫ፦ እያንዳንዱ መነሻ፣ ከመጠበቅ ጋር የሚለያይ።",

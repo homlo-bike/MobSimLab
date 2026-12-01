@@ -1128,6 +1128,7 @@ export const editorsZu = {
   "jp.stops.one": "isiteshi esingu-{count}",
   "jp.stops.other": "iziteshi ezingu-{count}",
   "jp.timed": "(ukuxhumana okuhlelwe ngesikhathi)",
+  "jp.shortTrip": "(uhambo olufushanisiwe: luphela e-{end})",
   "jp.throughDay": "Usuku lonke",
   "jp.stats": "okusheshayo {fast} · okumaphakathi {median} · okuhamba kancane {slow} imiz",
   "jp.chartNote":

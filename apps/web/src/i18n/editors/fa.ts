@@ -1073,6 +1073,7 @@ export const editorsFa = {
   "jp.itinerary": "برنامهٔ سفر",
   "jp.stops.other": "{count} ایستگاه",
   "jp.timed": " (تضمین‌شده)",
+  "jp.shortTrip": "(سفر کوتاه‌شده: در {end} پایان می‌یابد)",
   "jp.throughDay": "در طول روز",
   "jp.stats": "سریع‌ترین {fast} · میانه {median} · کندترین {slow} دقیقه",
   "jp.chartNote": "خط پررنگ: میانگین ساعتی. خاکستری: هر حرکت، متغیر با زمان انتظار.",

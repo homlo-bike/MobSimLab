@@ -1099,6 +1099,7 @@ export const editorsKk = {
   "jp.stops.one": "{count} аялдама",
   "jp.stops.other": "{count} аялдама",
   "jp.timed": "(уақытқа келістірілген ауысу)",
+  "jp.shortTrip": "(қысқартылған рейс: {end} аяқталады)",
   "jp.throughDay": "Күн бойы",
   "jp.stats": "ең жылдам {fast} · медиана {median} · ең баяу {slow} мин",
   "jp.chartNote": "Қою: бір сағаттық орташа. Сұр: әр жөнелу, күтуге қарай өзгереді.",

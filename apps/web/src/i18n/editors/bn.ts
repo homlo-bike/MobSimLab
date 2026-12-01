@@ -1085,6 +1085,7 @@ export const editorsBn = {
   "jp.stops.one": "{count}টি স্টপ",
   "jp.stops.other": "{count}টি স্টপ",
   "jp.timed": "(সময়-সমন্বিত সংযোগ)",
+  "jp.shortTrip": "(সংক্ষিপ্ত যাত্রা: {end}-এ শেষ)",
   "jp.throughDay": "সারাদিন",
   "jp.stats": "দ্রুততম {fast} · মধ্যমা {median} · ধীরতম {slow} মিনিট",
   "jp.chartNote": "গাঢ়: এক ঘণ্টার গড়। ধূসর: প্রতিটি ছাড়ার সময়, অপেক্ষার সাথে বদলায়।",

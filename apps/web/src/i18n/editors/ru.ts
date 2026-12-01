@@ -1159,6 +1159,7 @@ export const editorsRu = {
   "jp.stops.many": "{count} остановок",
   "jp.stops.other": "{count} остановки",
   "jp.timed": "(гарантированная пересадка)",
+  "jp.shortTrip": "(укороченный рейс: до {end})",
   "jp.throughDay": "В течение дня",
   "jp.stats": "быстрее всего {fast} · медиана {median} · дольше всего {slow} мин",
   "jp.chartNote": "Жирная линия: среднее за час. Серая: каждое отправление, оно зависит от ожидания.",

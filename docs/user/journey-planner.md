@@ -16,7 +16,7 @@ Benchmark your network: how long does it take to get from A to B, and how does t
 - **Total time**, the arrival (or departure) time and the number of changes.
 - **The split** as a bar and a list: walking, waiting for the first vehicle, in vehicle, walking and waiting at changes, and (arrive-by) how early you arrive. The parts add up to the total.
 - **Leave at …**: when leaving at the asked time means waiting at the stop, the latest time to leave and still make the same vehicles, with the door-to-door time.
-- **Itinerary**: every walk, wait and ride, with line, stops and platform. _Timed connection_ marks a guaranteed connection at a node.
+- **Itinerary**: every walk, wait and ride, with line, stops and platform. _Timed connection_ marks a guaranteed connection at a node. _Short trip_ marks a trip that ends at another station than most trips of its line in that direction, such as a train whose part after a reversal could not run, and names where it ends.
 - **Alternatives**: slower journeys with fewer changes, if there are any.
 - **Through the day**: the same question every 5–60 minutes from 04:00 to 01:00, as stacked bars. Hover a bar for its split; click it to plan that time. **Show as table** lists the numbers. Fastest, median and slowest times are shown above the chart.
 

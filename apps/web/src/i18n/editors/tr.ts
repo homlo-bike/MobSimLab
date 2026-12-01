@@ -1077,6 +1077,7 @@ export const editorsTr = {
   "jp.itinerary": "Güzergâh",
   "jp.stops.other": "{count} durak",
   "jp.timed": " (garantili)",
+  "jp.shortTrip": "(kısaltılmış sefer: {end} durağında biter)",
   "jp.throughDay": "Gün boyunca",
   "jp.stats": "En hızlı {fast} · medyan {median} · en yavaş {slow} dk",
   "jp.chartNote": "Kalın çizgi: saatlik ortalama. Gri: her kalkış, bekleme süresine göre değişir.",

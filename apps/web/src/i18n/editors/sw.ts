@@ -1109,6 +1109,7 @@ export const editorsSw = {
   "jp.stops.one": "kituo {count}",
   "jp.stops.other": "vituo {count}",
   "jp.timed": "(muunganiko uliopangwa)",
+  "jp.shortTrip": "(safari fupi: inaishia {end})",
   "jp.throughDay": "Kwa siku nzima",
   "jp.stats": "haraka zaidi {fast} · wastani wa kati {median} · polepole zaidi {slow} dak",
   "jp.chartNote": "Nzito: wastani wa saa moja. Kijivu: kila kuondoka, kunakotofautiana na kusubiri.",

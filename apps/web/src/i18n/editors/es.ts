@@ -1113,6 +1113,7 @@ export const editorsEs = {
   "jp.stops.one": "{count} parada",
   "jp.stops.other": "{count} paradas",
   "jp.timed": "(conexión garantizada)",
+  "jp.shortTrip": "(viaje acortado: termina en {end})",
   "jp.throughDay": "A lo largo del día",
   "jp.stats": "más rápido {fast} · mediana {median} · más lento {slow} min",
   "jp.chartNote": "En negrita: media de una hora. En gris: cada salida, que varía con la espera.",

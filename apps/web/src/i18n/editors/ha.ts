@@ -1099,6 +1099,7 @@ export const editorsHa = {
   "jp.stops.one": "tasha {count}",
   "jp.stops.other": "tashoshi {count}",
   "jp.timed": "(haɗi da aka tsara lokacinsa)",
+  "jp.shortTrip": "(gajeriyar tafiya: tana ƙarewa a {end})",
   "jp.throughDay": "A dukan rana",
   "jp.stats": "mafi sauri {fast} · matsakaici {median} · mafi jinkiri {slow} min",
   "jp.chartNote": "Mai kauri: matsakaicin sa'a ɗaya. Toka: kowane tashi, wanda ya bambanta da jira.",

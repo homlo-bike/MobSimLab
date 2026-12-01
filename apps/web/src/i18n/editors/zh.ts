@@ -1024,6 +1024,7 @@ export const editorsZh = {
   "jp.itinerary": "行程",
   "jp.stops.other": "{count} 站",
   "jp.timed": "（保证衔接）",
+  "jp.shortTrip": "（区间车：终点 {end}）",
   "jp.throughDay": "全天",
   "jp.stats": "最快 {fast} · 中位数 {median} · 最慢 {slow} 分钟",
   "jp.chartNote": "粗线：一小时平均值。灰线：每个班次，随等候时间变化。",

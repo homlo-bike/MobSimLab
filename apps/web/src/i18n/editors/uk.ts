@@ -1157,6 +1157,7 @@ export const editorsUk = {
   "jp.stops.many": "{count} зупинок",
   "jp.stops.other": "{count} зупинки",
   "jp.timed": " (гарантована)",
+  "jp.shortTrip": "(скорочений рейс: до {end})",
   "jp.throughDay": "Протягом дня",
   "jp.stats": "Найшвидше {fast} · медіана {median} · найповільніше {slow} хв",
   "jp.chartNote": "Товста лінія: середнє за годину. Сіре: кожне відправлення, залежить від очікування.",

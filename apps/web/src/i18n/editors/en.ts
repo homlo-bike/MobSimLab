@@ -1108,6 +1108,7 @@ export const editorsEn = {
   "jp.stops.one": "{count} stop",
   "jp.stops.other": "{count} stops",
   "jp.timed": "(timed connection)",
+  "jp.shortTrip": "(short trip: ends at {end})",
   "jp.throughDay": "Through the day",
   "jp.stats": "fastest {fast} · median {median} · slowest {slow} min",
   "jp.chartNote": "Bold: one-hour average. Grey: each departure, which varies with the wait.",

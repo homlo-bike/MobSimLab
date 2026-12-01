@@ -1114,6 +1114,7 @@ export const editorsUz = {
   "jp.stops.one": "{count} ta bekat",
   "jp.stops.other": "{count} ta bekat",
   "jp.timed": "(vaqtga moslangan ulanish)",
+  "jp.shortTrip": "(qisqartirilgan qatnov: {end}da tugaydi)",
   "jp.throughDay": "Kun davomida",
   "jp.stats": "eng tez {fast} · median {median} · eng sekin {slow} daq",
   "jp.chartNote": "Toʻq: bir soatlik oʻrtacha. Kulrang: har bir joʻnash, kutish bilan oʻzgaradi.",

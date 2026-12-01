@@ -1066,6 +1066,7 @@ export const editorsIg = {
   "jp.itinerary": "Usoro njem",
   "jp.stops.other": "ebe nkwụsị {count}",
   "jp.timed": "(njikọ ahaziri oge ya)",
+  "jp.shortTrip": "(njem dị mkpụmkpụ: na-akwụsị na {end})",
   "jp.throughDay": "N'ụbọchị niile",
   "jp.stats": "kacha ọsọ {fast} · etiti {median} · kacha nwayọ {slow} nkeji",
   "jp.chartNote": "Siri ike: nkezi otu elekere. Ntụ: ọpụpụ ọ bụla, nke na-adịgasị iche na nchere.",

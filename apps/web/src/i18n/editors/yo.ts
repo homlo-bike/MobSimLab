@@ -1073,6 +1073,7 @@ export const editorsYo = {
   "jp.itinerary": "Ètò ìrìn-àjò",
   "jp.stops.other": "ibùdókọ̀ {count}",
   "jp.timed": "(ìsopọ̀ tí a ṣètò àkókò rẹ̀)",
+  "jp.shortTrip": "(ìrìn àjò kúkúrú: ó parí ní {end})",
   "jp.throughDay": "Ní gbogbo ọjọ́",
   "jp.stats": "ayára jù {fast} · àárín {median} · lọ́ra jù {slow} ìṣẹ́jú",
   "jp.chartNote": "Nípọn: àròpín wákàtí kan. Eérú: ìgbéra kọ̀ọ̀kan, tó yàtọ̀ pẹ̀lú ìdúró.",

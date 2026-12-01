@@ -1098,6 +1098,7 @@ export const editorsTe = {
   "jp.stops.one": "{count} స్టాప్",
   "jp.stops.other": "{count} స్టాప్‌లు",
   "jp.timed": "(సమయం సరిపోల్చిన అనుసంధానం)",
+  "jp.shortTrip": "(తగ్గించిన ప్రయాణం: {end} వద్ద ముగుస్తుంది)",
   "jp.throughDay": "రోజంతా",
   "jp.stats": "వేగవంతమైనది {fast} · మధ్యస్థం {median} · నెమ్మదైనది {slow} నిమి",
   "jp.chartNote": "ముదురు: ఒక గంట సగటు. బూడిద: ప్రతి బయలుదేరు, నిరీక్షణతో మారుతుంది.",

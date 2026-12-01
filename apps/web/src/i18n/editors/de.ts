@@ -1129,6 +1129,7 @@ export const editorsDe = {
   "jp.stops.one": "{count} Halt",
   "jp.stops.other": "{count} Halte",
   "jp.timed": "(gesicherter Anschluss)",
+  "jp.shortTrip": "(verkürzte Fahrt: endet in {end})",
   "jp.throughDay": "Über den Tag",
   "jp.stats": "schnellste {fast} · Median {median} · langsamste {slow} min",
   "jp.chartNote": "Fett: Einstundenmittel. Grau: jede Abfahrt, die mit der Wartezeit schwankt.",

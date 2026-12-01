@@ -1127,6 +1127,7 @@ export const editorsFr = {
   "jp.stops.one": "{count} arrêt",
   "jp.stops.other": "{count} arrêts",
   "jp.timed": "(correspondance garantie)",
+  "jp.shortTrip": "(trajet raccourci : se termine à {end})",
   "jp.throughDay": "Au fil de la journée",
   "jp.stats": "plus rapide {fast} · médiane {median} · plus lent {slow} min",
   "jp.chartNote": "En gras : moyenne sur une heure. En gris : chaque départ, qui varie avec l’attente.",

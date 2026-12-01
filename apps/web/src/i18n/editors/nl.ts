@@ -1111,6 +1111,7 @@ export const editorsNl = {
   "jp.stops.one": "{count} halte",
   "jp.stops.other": "{count} haltes",
   "jp.timed": "(gegarandeerde aansluiting)",
+  "jp.shortTrip": "(ingekorte rit: eindigt in {end})",
   "jp.throughDay": "Door de dag",
   "jp.stats": "snelste {fast} · mediaan {median} · traagste {slow} min",
   "jp.chartNote": "Vet: uurgemiddelde. Grijs: elk vertrek, dat varieert met de wachttijd.",

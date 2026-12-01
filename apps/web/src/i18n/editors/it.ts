@@ -1113,6 +1113,7 @@ export const editorsIt = {
   "jp.stops.one": "{count} fermata",
   "jp.stops.other": "{count} fermate",
   "jp.timed": " (garantita)",
+  "jp.shortTrip": "(corsa limitata: termina a {end})",
   "jp.throughDay": "Nell'arco della giornata",
   "jp.stats": "Più veloce {fast} · mediana {median} · più lento {slow} min",
   "jp.chartNote": "Linea spessa: media oraria. Grigio: ogni partenza, varia con l'attesa.",

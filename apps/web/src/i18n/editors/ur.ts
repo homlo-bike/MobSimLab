@@ -1091,6 +1091,7 @@ export const editorsUr = {
   "jp.stops.one": "{count} اسٹاپ",
   "jp.stops.other": "{count} اسٹاپ",
   "jp.timed": "(وقت کے مطابق رابطہ)",
+  "jp.shortTrip": "(مختصر سفر: {end} پر ختم)",
   "jp.throughDay": "دن بھر",
   "jp.stats": "تیز ترین {fast} · درمیانی {median} · سست ترین {slow} منٹ",
   "jp.chartNote": "گہرا: ایک گھنٹے کی اوسط۔ سرمئی: ہر روانگی، انتظار کے ساتھ بدلتی ہے۔",
