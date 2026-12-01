@@ -402,6 +402,8 @@ export const editorsAr = {
   "rail.under.track": "{station} · السكة {a}",
   "rail.under.tracks": "{station} · السكتان {a}–{b}",
   "rail.under.station": "محطة",
+  "rail.startJoins": "البداية تتصل بـ",
+  "rail.endJoins": "النهاية تتصل بـ",
   "rail.say.missedStationEnd":
     "انقر على طرف المحطة تمامًا لوصل السكة به. كبّر الخريطة إذا صعب إصابة الأطراف.",
   "rail.say.trackFinished": "حُفظت السكة المرسومة حتى الآن لأن أداة أخرى اختيرت.",

@@ -347,6 +347,8 @@ export const editorsVi = {
   "rail.under.track": "{station} · đường {a}",
   "rail.under.tracks": "{station} · đường {a}–{b}",
   "rail.under.station": "Ga",
+  "rail.startJoins": "Đầu nối vào",
+  "rail.endJoins": "Cuối nối vào",
   "rail.say.missedStationEnd":
     "Nhấp đúng vào một đầu ga để nối đường ray vào đó. Phóng to nếu khó nhấp trúng các đầu ga.",
   "rail.say.trackFinished": "Đoạn đường ray đã vẽ được lưu lại vì bạn đã chọn công cụ khác.",

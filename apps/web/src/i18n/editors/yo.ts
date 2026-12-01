@@ -347,6 +347,8 @@ export const editorsYo = {
   "rail.under.track": "{station} · ojú irin {a}",
   "rail.under.tracks": "{station} · àwọn ojú irin {a}–{b}",
   "rail.under.station": "Ibùdókọ̀",
+  "rail.startJoins": "Ìbẹ̀rẹ̀ so mọ́",
+  "rail.endJoins": "Ìparí so mọ́",
   "rail.say.missedStationEnd":
     "Tẹ gangan sí òpin ibùdókọ̀ láti so ojú irin mọ́ ọn. Sún mọ́ tí ó bá ṣòro láti tẹ àwọn òpin.",
   "rail.say.trackFinished": "A ti fi ojú irin tí a yà títí di ìsinsìnyí pamọ́, nítorí a yan irinṣẹ́ mìíràn.",

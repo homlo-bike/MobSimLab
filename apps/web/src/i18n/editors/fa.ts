@@ -348,6 +348,8 @@ export const editorsFa = {
   "rail.under.track": "{station} · خط {a}",
   "rail.under.tracks": "{station} · خط‌های {a}–{b}",
   "rail.under.station": "ایستگاه",
+  "rail.startJoins": "ابتدا وصل به",
+  "rail.endJoins": "انتها وصل به",
   "rail.say.missedStationEnd":
     "برای وصل کردن ریل، دقیقاً روی یک سر ایستگاه کلیک کنید. اگر زدن روی سرها سخت است، بزرگ‌نمایی کنید.",
   "rail.say.trackFinished": "خطی که تا اینجا کشیده شده بود ذخیره شد، چون ابزار دیگری انتخاب شد.",

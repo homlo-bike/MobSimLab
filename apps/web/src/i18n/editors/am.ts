@@ -358,6 +358,8 @@ export const editorsAm = {
   "rail.under.track": "{station} · ሐዲድ {a}",
   "rail.under.tracks": "{station} · ሐዲዶች {a}–{b}",
   "rail.under.station": "ጣቢያ",
+  "rail.startJoins": "መጀመሪያ የሚገናኘው",
+  "rail.endJoins": "መጨረሻ የሚገናኘው",
   "rail.say.missedStationEnd": "ሐዲዱን ለማገናኘት በትክክል የጣቢያውን ጫፍ ጠቅ ያድርጉ። ጫፎቹን መምታት ከከበደ ያጉሉ።",
   "rail.say.trackFinished": "ሌላ መሣሪያ ስለተመረጠ እስካሁን የተሳለው ሐዲድ ተቀምጧል።",
   "rail.say.clickTrackSignal": "ምልክት ለማስቀመጥ ሐዲድ፣ የጣቢያ ሐዲድ ወይም የመቀየሪያ ቅርንጫፍ ጠቅ ያድርጉ።",

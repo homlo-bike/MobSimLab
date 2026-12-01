@@ -372,6 +372,8 @@ export const editorsUz = {
   "rail.under.track": "{station} · {a}-yo‘l",
   "rail.under.tracks": "{station} · {a}–{b}-yo‘llar",
   "rail.under.station": "Stansiya",
+  "rail.startJoins": "Boshi ulanadi",
+  "rail.endJoins": "Oxiri ulanadi",
   "rail.say.missedStationEnd":
     "Yoʻlni ulash uchun aynan stansiya uchini bosing. Uchlarni bosish qiyin boʻlsa, yaqinlashtiring.",
   "rail.say.trackFinished": "Boshqa asbob tanlangani uchun shu paytgacha chizilgan yo‘l saqlandi.",

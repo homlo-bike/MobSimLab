@@ -376,6 +376,8 @@ export const editorsZu = {
   "rail.under.track": "{station} · umzila {a}",
   "rail.under.tracks": "{station} · imizila {a}–{b}",
   "rail.under.station": "Isiteshi",
+  "rail.startJoins": "Ukuqala kuxhuma ku",
+  "rail.endJoins": "Ukuphela kuxhuma ku",
   "rail.say.missedStationEnd":
     "Chofoza kahle esiphethweni sesiteshi ukuze uxhume ujantshi kuso. Sondeza uma kunzima ukushaya iziphetho.",
   "rail.say.trackFinished": "Umzila odwetshwe kuze kube manje ulondoloziwe, ngoba kukhethwe elinye ithuluzi.",

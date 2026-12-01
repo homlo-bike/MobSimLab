@@ -365,6 +365,8 @@ export const editorsBn = {
   "rail.under.track": "{station} · লাইন {a}",
   "rail.under.tracks": "{station} · লাইন {a}–{b}",
   "rail.under.station": "স্টেশন",
+  "rail.startJoins": "শুরু যুক্ত",
+  "rail.endJoins": "শেষ যুক্ত",
   "rail.say.missedStationEnd":
     "লাইন জুড়তে ঠিক স্টেশনের প্রান্তে ক্লিক করুন। প্রান্তে ক্লিক করা কঠিন হলে জুম ইন করুন।",
   "rail.say.trackFinished": "এ পর্যন্ত আঁকা লাইনটি সংরক্ষিত হয়েছে, কারণ অন্য একটি টুল বেছে নেওয়া হয়েছে।",

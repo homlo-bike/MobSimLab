@@ -380,6 +380,8 @@ export const editorsTa = {
   "rail.under.track": "{station} · பாதை {a}",
   "rail.under.tracks": "{station} · பாதைகள் {a}–{b}",
   "rail.under.station": "நிலையம்",
+  "rail.startJoins": "தொடக்கம் இணைவது",
+  "rail.endJoins": "முடிவு இணைவது",
   "rail.say.missedStationEnd":
     "தண்டவாளத்தை இணைக்க நிலையத்தின் முனையிலேயே கிளிக் செய்யவும். முனைகளைத் தொடுவது கடினமாக இருந்தால் பெரிதாக்கவும்.",
   "rail.say.trackFinished": "வேறு கருவி தேர்ந்தெடுக்கப்பட்டதால், இதுவரை வரைந்த பாதை சேமிக்கப்பட்டது.",

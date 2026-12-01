@@ -62,6 +62,55 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         options={levelOpts(tr)}
         onChange={(level) => set((x) => ({ ...x, level }))}
       />
+      {(["start", "end"] as const).map((which) => {
+        // Which station tracks an end joins: chosen here, so a track that joins the wrong ones need not be
+        // drawn again (Syria test, Hama).
+        const at = which === "start" ? t.start : t.end;
+        if (at?.type !== "station") return null;
+        const mine = [...at.tracks].sort((p, q) => p - q).join();
+        const opts = view.connections.filter(
+          (c) =>
+            c.anchor.type === "station" &&
+            c.anchor.station === at.station &&
+            c.anchor.end === at.end &&
+            c.anchor.tracks.length === at.tracks.length &&
+            (!c.used || [...c.anchor.tracks].sort((p, q) => p - q).join() === mine),
+        );
+        if (opts.length < 2) return null;
+        const name = doc.stations.find((x) => x.id === at.station)?.name || tr("rail.under.station");
+        const label = (ks: number[]) => {
+          const n = [...ks].sort((p, q) => p - q).map((k) => k + 1);
+          return tr(n.length > 1 ? "rail.under.tracks" : "rail.under.track", {
+            station: name,
+            a: n[0]!,
+            b: n[n.length - 1]!,
+          });
+        };
+        return (
+          <Row key={which} label={tr(which === "start" ? "rail.startJoins" : "rail.endJoins")}>
+            <select
+              value={mine}
+              onChange={(e) => {
+                const c = opts.find(
+                  (o) =>
+                    o.anchor.type === "station" &&
+                    [...o.anchor.tracks].sort((p, q) => p - q).join() === e.target.value,
+                );
+                if (c) set((x) => (which === "start" ? { ...x, start: c.anchor } : { ...x, end: c.anchor }));
+              }}
+              className={input}
+            >
+              {opts.map((o) =>
+                o.anchor.type === "station" ? (
+                  <option key={o.index} value={[...o.anchor.tracks].sort((p, q) => p - q).join()}>
+                    {label(o.anchor.tracks)}
+                  </option>
+                ) : null,
+              )}
+            </select>
+          </Row>
+        );
+      })}
       <Row label={tr("rail.electrification")}>
         <select
           value={t.power}
