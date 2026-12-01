@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Intensitas emisi listrik jaringan",
     "energy.diesel_ttw_kg_co2e_per_l": "Emisi pembakaran solar, tank-to-wheel",
     "energy.diesel_wtt_kg_co2e_per_l": "Emisi hulu solar, well-to-tank",
-    "energy.diesel_kwh_per_l": "Kandungan energi solar"
+    "energy.diesel_kwh_per_l": "Kandungan energi solar",
+    "road.conflict_ttc_s": "Simulasi jalan, konflik: dua kendaraan yang lebih dekat dari waktu ini ke tabrakan berada dalam konflik",
+    "road.conflict_drac_mps2": "Simulasi jalan, konflik: kendaraan yang harus mengerem lebih keras dari ini untuk menghindari tabrakan berada dalam konflik",
+    "road.conflict_pet_s": "Simulasi jalan, konflik: dua kendaraan yang melewati titik yang sama dalam waktu ini berada dalam konflik",
+    "street.car_emission_class": "Simulasi jalan: kelas emisi mobil pada lalu lintas latar (mobil penumpang HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

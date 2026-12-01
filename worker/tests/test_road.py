@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 from road_fixture import depot, line, tiles
 
+from mobsim_worker.jobs.road import sim
 from mobsim_worker.jobs.road.osm import (
     OsmData,
     Way,
@@ -558,3 +559,120 @@ def test_the_car_sampler_stops_when_the_run_is_stopped() -> None:
 
     with pytest.raises(Stopped):
         sample([["a"]], {"a": 5.0}, random.Random(1), 100, should_stop=lambda: True)  # noqa: S311
+
+
+def test_the_cars_exhaust_is_added_up_for_the_network_and_by_street(tmp_path: Path) -> None:
+    # Two edges of one street and an unnamed one; values in mg as SUMO writes them.
+    out = tmp_path / "emissions.xml"
+    out.write_text(
+        '<meandata><interval begin="0" end="3600" id="cars">'
+        '<edge id="a" sampledSeconds="1000" traveltime="10" CO2_abs="2000000" NOx_abs="3000" '
+        'PMx_abs="500" fuel_abs="640000"/>'
+        '<edge id="-a" sampledSeconds="500" traveltime="20" CO2_abs="1000000" NOx_abs="1000" '
+        'PMx_abs="250" fuel_abs="320000"/>'
+        '<edge id="b" sampledSeconds="100" traveltime="5" CO2_abs="500000" NOx_abs="nan" '
+        'PMx_abs="100" fuel_abs="160000"/>'
+        "</interval></meandata>"
+    )
+    streets = {"a": ("High Street", 100.0), "-a": ("High Street", 100.0), "b": ("", 50.0)}
+    got = sim.read_emissions(str(out), streets)
+    assert got is not None
+    # Car-km: the seconds cars spent on the edge at their mean speed there (length over travel time).
+    assert got["total"] == {"car_km": 13.5, "fuel_kg": 1.12, "co2_kg": 3.5, "nox_g": 4.0, "pm_g": 0.85}
+    # Streets by name, both directions together; the unnamed edge counts for the network only.
+    assert got["streets"] == [
+        {"name": "High Street", "car_km": 12.5, "fuel_kg": 0.96, "co2_kg": 3.0, "nox_g": 4.0, "pm_g": 0.75}
+    ]
+    assert sim.read_emissions(str(tmp_path / "missing.xml"), streets) is None
+
+
+def test_conflicts_are_counted_once_by_kind_and_place(tmp_path: Path) -> None:
+    out = tmp_path / "ssm.xml"
+    out.write_text(
+        "<SSMLog>"
+        # Rear-end, by time to collision, with a street line vehicle.
+        '<conflict begin="10.00" end="20.00" ego="car1" foe="0v0">'
+        '<minTTC time="12" position="8.5,47.1" type="2" value="1.2" speed="5"/>'
+        '<maxDRAC time="12" position="8.5,47.1" type="2" value="1.0" speed="5"/>'
+        '<PET time="NA" position="NA" type="NA" value="NA" speed="NA"/></conflict>'
+        # The same encounter seen from the other vehicle: not counted again.
+        '<conflict begin="10.00" end="20.00" ego="0v0" foe="car1">'
+        '<minTTC time="12" position="8.5,47.1" type="3" value="1.2" speed="5"/></conflict>'
+        # Crossing, by post-encroachment time only, at the same junction.
+        '<conflict begin="30.00" end="35.00" ego="car2" foe="car3">'
+        '<minTTC time="NA" position="NA" type="NA" value="NA" speed="NA"/>'
+        '<PET time="31" position="8.5,47.1" type="10" value="0.8" speed="7"/></conflict>'
+        # Merging, by braking, on a street.
+        '<conflict begin="40.00" end="45.00" ego="car4" foe="car5">'
+        '<minTTC time="41" position="8.6,47.2" type="6" value="2.9" speed="9"/>'
+        '<maxDRAC time="41" position="8.6,47.2" type="6" value="4.0" speed="9"/></conflict>'
+        # Nothing passed its limit, and one off the network.
+        '<conflict begin="50.00" end="55.00" ego="car6" foe="car7">'
+        '<minTTC time="51" position="8.5,47.1" type="2" value="2.5" speed="9"/></conflict>'
+        '<conflict begin="60.00" end="65.00" ego="car8" foe="car9">'
+        '<minTTC time="61" position="9.9,49.9" type="20" value="0.5" speed="9"/></conflict>'
+        "</SSMLog>"
+    )
+
+    def locate(lon: float, lat: float) -> sim.ConflictPlace | None:
+        if lon == 8.5:
+            return sim.ConflictPlace("junction", "n1", "High Street / Mill Lane", (8.5001, 47.1001))
+        if lon == 8.6:
+            return sim.ConflictPlace("street", "High Street", "High Street", (lon, lat))
+        return None
+
+    got = sim.read_conflicts(str(out), sim.ConflictLimits(1.5, 3.4, 2.0), locate, {"0v0": 0})
+    assert got is not None
+    assert got["limits"] == {"ttc_s": 1.5, "drac_mps2": 3.4, "pet_s": 2.0}
+    assert got["total"] == 4 and got["with_lines"] == 1
+    assert got["by_kind"] == {"rear_end": 1, "merging": 1, "crossing": 1, "other": 1}
+    junction, street = got["places"]
+    assert junction == {
+        "kind": "junction",
+        "name": "High Street / Mill Lane",
+        "lonlat": [8.5001, 47.1001],
+        "n": 2,
+        "rear_end": 1,
+        "merging": 0,
+        "crossing": 1,
+        "other": 0,
+        "lines": [0],
+    }
+    assert street["kind"] == "street" and street["n"] == 1 and street["merging"] == 1
+    assert street["lines"] == []
+    assert sim.read_conflicts(str(tmp_path / "missing.xml"), sim.ConflictLimits(), locate, {}) is None
+
+
+def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    base = {**SCENARIO, "lines": [line(0, "battery")], "depots": [depot()]}
+    (tmp_path / "a").mkdir()
+    _, plain, _ = run_road(settings, base, tiles(), Recorder(), str(tmp_path / "a"))
+    em = plain["emissions"]
+    assert em["model"] == sim.CAR_EMISSION_CLASS
+    total = em["total"]
+    assert total["car_km"] > 0 and total["fuel_kg"] > 0 and total["nox_g"] > 0 and total["pm_g"] > 0
+    # A petrol car gives off about 3.1 kg of CO2 per kg of fuel, and 100 to 400 g of CO2 per km in a town.
+    assert 2.9 < total["co2_kg"] / total["fuel_kg"] < 3.3
+    assert 100 < 1000 * total["co2_kg"] / total["car_km"] < 400
+    assert em["streets"] and em["streets"][0]["co2_kg"] >= em["streets"][-1]["co2_kg"]
+    assert sum(s["co2_kg"] for s in em["streets"]) <= total["co2_kg"] + 0.01
+    assert "conflicts" not in plain
+    # An older diesel fleet, and conflicts counted.
+    asked = {
+        **base,
+        "car_emission_class": "HBEFA4/PC_diesel_Euro-3",
+        "conflicts": {"ttc_s": 1.5, "drac_mps2": 3.4, "pet_s": 2.0},
+    }
+    (tmp_path / "b").mkdir()
+    _, counted, _ = run_road(settings, asked, tiles(), Recorder(), str(tmp_path / "b"))
+    assert counted["emissions"]["model"] == "HBEFA4/PC_diesel_Euro-3"
+    assert counted["emissions"]["total"]["nox_g"] > total["nox_g"]
+    c = counted["conflicts"]
+    assert c["total"] == sum(c["by_kind"].values()) > 0
+    assert c["places"] and c["places"][0]["n"] >= c["places"][-1]["n"]
+    assert all(p["kind"] in ("junction", "street") and len(p["lonlat"]) == 2 for p in c["places"])
+    assert sum(p["n"] for p in c["places"]) <= c["total"]

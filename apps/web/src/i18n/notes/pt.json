@@ -323,7 +323,8 @@
     "db45158c": "avaliação: categoria de custo-benefício",
     "1c48d9ca": "avaliação: testes padrão",
     "3ed585fb": "avaliação: acréscimo por viés de otimismo",
-    "2965ec65": "avaliação: BCR"
+    "2965ec65": "avaliação: BCR",
+    "9f136eb4": "resultados da simulação rodoviária"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1106,6 +1107,8 @@
     "60cf729b": "O UK TAG unidade A1.2 (maio de 2025, tabela 7) recomenda 56 % na fase 1 e 33 % na fase 2 para projetos ferroviários como metro, metro ligeiro e alta velocidade. Teleféricos e ferries não têm classe própria e usam o valor ferroviário. O acréscimo conta apenas nos resultados económicos; a contingência das tabelas de custos cobre os riscos conhecidos da estimativa.",
     "d6ea9e9b": "O UK TAG unidade A1.2 (maio de 2025, tabela 7) recomenda 46 % na fase 1 e 23 % na fase 2 para projetos rodoviários, que aqui representam faixas de autocarro, corredores, paragens e garagens.",
     "ed5f1361": "0 por predefinição, porque nesta fase a avaliação quantificada de riscos do planeador substitui o acréscimo. O UK TAG unidade A1.2 (tabela 7) ainda recomenda 30 % para projetos ferroviários e 20 % para projetos rodoviários na fase 3, o valor alto.",
-    "d5c22be8": "Uma reserva para os riscos conhecidos da própria estimativa (quantidades, terreno, preços); 25 % é uma reserva de planeamento habitual. A avaliação acrescenta o seu próprio acréscimo por viés de otimismo por fase de conceção, para o viés das primeiras estimativas (Flyvbjerg et al. encontraram projetos ferroviários cerca de 45 % acima das estimativas, em média)."
+    "d5c22be8": "Uma reserva para os riscos conhecidos da própria estimativa (quantidades, terreno, preços); 25 % é uma reserva de planeamento habitual. A avaliação acrescenta o seu próprio acréscimo por viés de otimismo por fase de conceção, para o viés das primeiras estimativas (Flyvbjerg et al. encontraram projetos ferroviários cerca de 45 % acima das estimativas, em média).",
+    "76cfd7d2": "Limites do dispositivo de conflitos do SUMO e do SSAM da FHWA: tempo até à colisão 1,5 s (o SUMO regista a partir de 3,0 s), travagem para evitar um acidente de 3,0 a 3,4 m/s², tempo entre dois veículos no mesmo ponto 2,0 s (o SSAM guarda até 5 s). Os condutores simulados seguem-se de perto: os números comparam projetos, não preveem acidentes.",
+    "3b04335c": "Cada carro de fundo recebe uma classe HBEFA 4.2, pelo que o resultado é o de uma frota dessa classe, não o da frota real. Gasolina Euro 4 é a maior classe da frota média HBEFA de 2022. Escolha uma classe mais antiga para uma frota mais antiga, ou uma classe diesel onde o diesel domina."
   }
 }

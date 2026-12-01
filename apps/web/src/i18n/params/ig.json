@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Ọnụ ọgụgụ anwụrụ ọkụ nke ọkụ eletrik grid",
     "energy.diesel_ttw_kg_co2e_per_l": "Anwụrụ ọkụ diesel a gbara ọkụ, tank-ruo-wiil",
     "energy.diesel_wtt_kg_co2e_per_l": "Anwụrụ ọkụ diesel tupu ojiji, olulu-ruo-tank",
-    "energy.diesel_kwh_per_l": "Ike dị na diesel"
+    "energy.diesel_kwh_per_l": "Ike dị na diesel",
+    "road.conflict_ttc_s": "Ịme ka ụzọ, esemokwu: ụgbọ abụọ dị nso nkukota karịa oge a nọ n'esemokwu",
+    "road.conflict_drac_mps2": "Ịme ka ụzọ, esemokwu: ụgbọ ga-achọ ịpị breeki karịa nke a iji zere nkukota nọ n'esemokwu",
+    "road.conflict_pet_s": "Ịme ka ụzọ, esemokwu: ụgbọ abụọ na-agafe otu ebe n'ime oge a nọ n'esemokwu",
+    "street.car_emission_class": "Ịme ka ụzọ: klas anwụrụ nke ụgbọala okporo ụzọ azụ (ụgbọala ndị njem HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

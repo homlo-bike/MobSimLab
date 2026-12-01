@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Şebeke elektriğinin emisyon yoğunluğu",
     "energy.diesel_ttw_kg_co2e_per_l": "Yakılan dizelin emisyonları, depodan tekerleğe (tank-to-wheel)",
     "energy.diesel_wtt_kg_co2e_per_l": "Dizelin yukarı akış emisyonları, kuyudan depoya (well-to-tank)",
-    "energy.diesel_kwh_per_l": "Dizelin enerji içeriği"
+    "energy.diesel_kwh_per_l": "Dizelin enerji içeriği",
+    "road.conflict_ttc_s": "Yol simülasyonu, çatışmalar: çarpışmaya bu süreden yakın iki araç çatışma halindedir",
+    "road.conflict_drac_mps2": "Yol simülasyonu, çatışmalar: çarpışmayı önlemek için bundan sert fren yapması gereken araç çatışma halindedir",
+    "road.conflict_pet_s": "Yol simülasyonu, çatışmalar: aynı noktadan bu süre içinde geçen iki araç çatışma halindedir",
+    "street.car_emission_class": "Yol simülasyonu: arka plan trafiğindeki otomobillerin emisyon sınıfı (HBEFA 4.2 binek otomobil)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

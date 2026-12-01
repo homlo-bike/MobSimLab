@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "电网电力的排放强度",
     "energy.diesel_ttw_kg_co2e_per_l": "柴油燃烧排放，油箱到车轮",
     "energy.diesel_wtt_kg_co2e_per_l": "柴油上游排放，油井到油箱",
-    "energy.diesel_kwh_per_l": "柴油能量含量"
+    "energy.diesel_kwh_per_l": "柴油能量含量",
+    "road.conflict_ttc_s": "道路仿真冲突：距碰撞时间小于此值的两辆车处于冲突",
+    "road.conflict_drac_mps2": "道路仿真冲突：为避免碰撞需以大于此值制动的车辆处于冲突",
+    "road.conflict_pet_s": "道路仿真冲突：在此时间内通过同一点的两辆车处于冲突",
+    "street.car_emission_class": "道路仿真：背景交通小汽车的排放类别（HBEFA 4.2 乘用车）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

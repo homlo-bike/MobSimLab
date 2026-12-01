@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Cường độ phát thải của điện lưới",
     "energy.diesel_ttw_kg_co2e_per_l": "Phát thải khi đốt diesel, từ bình đến bánh xe (tank-to-wheel)",
     "energy.diesel_wtt_kg_co2e_per_l": "Phát thải thượng nguồn của diesel, từ giếng đến bình (well-to-tank)",
-    "energy.diesel_kwh_per_l": "Hàm lượng năng lượng của diesel"
+    "energy.diesel_kwh_per_l": "Hàm lượng năng lượng của diesel",
+    "road.conflict_ttc_s": "Mô phỏng đường, xung đột: hai xe cách va chạm ít hơn thời gian này là đang xung đột",
+    "road.conflict_drac_mps2": "Mô phỏng đường, xung đột: xe phải phanh mạnh hơn mức này để tránh va chạm là đang xung đột",
+    "road.conflict_pet_s": "Mô phỏng đường, xung đột: hai xe đi qua cùng một điểm trong thời gian này là đang xung đột",
+    "street.car_emission_class": "Mô phỏng đường: hạng phát thải của ô tô trong giao thông nền (xe con HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

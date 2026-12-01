@@ -323,7 +323,8 @@
     "db45158c": "ìgbéyẹ̀wò: ẹ̀ka iye-fún-owó",
     "1c48d9ca": "ìgbéyẹ̀wò: àwọn ìdánwò àjùmọ̀lò",
     "3ed585fb": "ìgbéyẹ̀wò: àfikún ojúsàájú ìrètí",
-    "2965ec65": "ìgbéyẹ̀wò: BCR"
+    "2965ec65": "ìgbéyẹ̀wò: BCR",
+    "9f136eb4": "àwọn àbájáde àfarawé ọ̀nà"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1106,6 +1107,8 @@
     "60cf729b": "UK TAG ẹ̀ka A1.2 (Oṣù Karùn-ún 2025, tábìlì 7) dámọ̀ràn 56 % ní ìpele 1 àti 33 % ní ìpele 2 fún àwọn iṣẹ́ ojú irin bíi metro, ọkọ̀ ojú irin fúyẹ́ àti ọkọ̀ ojú irin aláyára. Àwọn ọ̀nà okùn àti ọkọ̀ ojú omi akérò kò ní ẹ̀ka tiwọn, wọ́n sì ń lo iye ti ojú irin. Àfikún náà ń ka nínú àwọn èsì ọrọ̀-ajé nìkan; owó ìpamọ́ inú àwọn tábìlì ìnáwó ń bo àwọn ewu tí a mọ̀ nínú ìfojúdíwọ̀n.",
     "d6ea9e9b": "UK TAG ẹ̀ka A1.2 (Oṣù Karùn-ún 2025, tábìlì 7) dámọ̀ràn 46 % ní ìpele 1 àti 23 % ní ìpele 2 fún àwọn iṣẹ́ ọ̀nà, tí ó dúró fún àwọn ọ̀nà bọ́ọ̀sì, àwọn ojú-ọ̀nà bọ́ọ̀sì, àwọn ibùdókọ̀ àti àwọn dẹ́pò níhìn-ín.",
     "ed5f1361": "Àìyípadà ni 0, nítorí ní ìpele yìí àyẹ̀wò ewu oníṣirò ti olùṣètò fúnra rẹ̀ ni ó rọ́pò àfikún náà. UK TAG ẹ̀ka A1.2 (tábìlì 7) ṣì dámọ̀ràn 30 % fún àwọn iṣẹ́ ojú irin àti 20 % fún àwọn iṣẹ́ ọ̀nà ní ìpele 3, èyí tí ó jẹ́ iye gíga.",
-    "d5c22be8": "Owó ìpamọ́ fún àwọn ewu tí a mọ̀ nínú ìfojúdíwọ̀n fúnra rẹ̀ (iye iṣẹ́, ilẹ̀, iye owó); 25 % ni owó ìpamọ́ ìṣètò tó wọ́pọ̀. Àyẹ̀wò náà ń fi àfikún ojúsàájú ìrètí tirẹ̀ kún un gẹ́gẹ́ bí ìpele àpẹẹrẹ fún ojúsàájú àwọn ìfojúdíwọ̀n àkọ́kọ́ (Flyvbjerg àti àwọn ẹlẹgbẹ́ rẹ̀ rí i pé àwọn iṣẹ́ ojú irin kọjá ìfojúdíwọ̀n wọn ní nǹkan bí 45 % ní ìpíndọ́gba)."
+    "d5c22be8": "Owó ìpamọ́ fún àwọn ewu tí a mọ̀ nínú ìfojúdíwọ̀n fúnra rẹ̀ (iye iṣẹ́, ilẹ̀, iye owó); 25 % ni owó ìpamọ́ ìṣètò tó wọ́pọ̀. Àyẹ̀wò náà ń fi àfikún ojúsàájú ìrètí tirẹ̀ kún un gẹ́gẹ́ bí ìpele àpẹẹrẹ fún ojúsàájú àwọn ìfojúdíwọ̀n àkọ́kọ́ (Flyvbjerg àti àwọn ẹlẹgbẹ́ rẹ̀ rí i pé àwọn iṣẹ́ ojú irin kọjá ìfojúdíwọ̀n wọn ní nǹkan bí 45 % ní ìpíndọ́gba).",
+    "76cfd7d2": "Àwọn ààlà ẹ̀rọ ìkọlura SUMO àti SSAM ti FHWA: àkókò sí ìkọlù ìṣẹ́jú-àáyá 1.5 (SUMO ń kọ sílẹ̀ láti ìṣẹ́jú-àáyá 3.0), bíréèkì láti yẹra fún ìkọlù 3.0 sí 3.4 m/s², àkókò láàárín ọkọ̀ méjì ní ibi kan náà ìṣẹ́jú-àáyá 2.0 (SSAM ń pa mọ́ títí dé ìṣẹ́jú-àáyá 5). Àwọn awakọ̀ àfarawé ń tẹ̀lé ara wọn pẹ́kípẹ́kí: àwọn iye náà wà fún ìfiwéra àwọn àpẹẹrẹ, wọn kì í sọ tẹ́lẹ̀ nípa ìjàǹbá.",
+    "3b04335c": "A ń fún ọkọ̀ ẹ̀yìn kọ̀ọ̀kan ní ìpele HBEFA 4.2 kan, nítorí náà àbájáde jẹ́ ti àwọn ọkọ̀ ìpele yẹn, kì í ṣe ti àdàpọ̀ gidi. Pẹtiróòlù Euro 4 ni ìpele tó tóbi jù nínú àwọn ọkọ̀ àpapọ̀ HBEFA ti 2022. Yan ìpele àtijọ́ fún àwọn ọkọ̀ àtijọ́, tàbí ìpele dísẹ́ẹ̀lì níbi tí ọkọ̀ dísẹ́ẹ̀lì bá pọ̀ jù."
   }
 }

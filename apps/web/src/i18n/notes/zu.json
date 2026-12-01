@@ -323,7 +323,8 @@
     "db45158c": "ukuhlola: isigaba senani lemali",
     "1c48d9ca": "ukuhlola: izivivinyo ezijwayelekile",
     "3ed585fb": "ukuhlola: isengezo sokuchema kwethemba",
-    "2965ec65": "ukuhlola: BCR"
+    "2965ec65": "ukuhlola: BCR",
+    "9f136eb4": "imiphumela yokulingisa umgwaqo"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1106,6 +1107,8 @@
     "60cf729b": "I-UK TAG iyunithi A1.2 (Meyi 2025, ithebula 7) incoma u-56 % esigabeni 1 no-33 % esigabeni 2 kumaphrojekthi kajantshi afana ne-metro, ujantshi olula nojantshi wesivinini esikhulu. Izindlela zezintambo nezikebhe zokuwela azinaso isigaba sazo futhi zisebenzisa inani likajantshi. Isengezo sibalwa emiphumeleni yomnotho kuphela; imali yokulondoloza yamathebula ezindleko ihlanganisa izingozi ezaziwayo zesilinganiso.",
     "d6ea9e9b": "I-UK TAG iyunithi A1.2 (Meyi 2025, ithebula 7) incoma u-46 % esigabeni 1 no-23 % esigabeni 2 kumaphrojekthi omgwaqo, lapha amele imizila yamabhasi, imigwaqo yamabhasi, izitobhi namadepho.",
     "ed5f1361": "Okuzenzakalelayo ngu-0, ngoba kulesi sigaba ukuhlolwa kwezingozi ngezinombolo komhleli uqobo kuthatha indawo yesengezo. I-UK TAG iyunithi A1.2 (ithebula 7) isancoma u-30 % kumaphrojekthi kajantshi no-20 % kumaphrojekthi omgwaqo esigabeni 3, okuyinani eliphezulu.",
-    "d5c22be8": "Imali yokulondoloza yezingozi ezaziwayo zesilinganiso uqobo (amanani omsebenzi, umhlabathi, amanani entengo); u-25 % uyimali yokulondoloza yokuhlela ejwayelekile. Ukuhlola kwengeza isengezo sakho sokuchema kwethemba ngokwesigaba somklamo ngenxa yokuchema kwezilinganiso zokuqala (uFlyvbjerg nozakwabo bathola ukuthi amaphrojekthi kajantshi adlula izilinganiso zawo cishe ngo-45 % ngokwesilinganiso)."
+    "d5c22be8": "Imali yokulondoloza yezingozi ezaziwayo zesilinganiso uqobo (amanani omsebenzi, umhlabathi, amanani entengo); u-25 % uyimali yokulondoloza yokuhlela ejwayelekile. Ukuhlola kwengeza isengezo sakho sokuchema kwethemba ngokwesigaba somklamo ngenxa yokuchema kwezilinganiso zokuqala (uFlyvbjerg nozakwabo bathola ukuthi amaphrojekthi kajantshi adlula izilinganiso zawo cishe ngo-45 % ngokwesilinganiso).",
+    "76cfd7d2": "Imikhawulo yedivayisi yokushayisana okuseduze ye-SUMO ne-SSAM ye-FHWA: isikhathi sokushayisana amasekhondi angu-1.5 (i-SUMO irekhoda kusukela kumasekhondi angu-3.0), ukubhuleka ukuze kugwenywe ukushayisana 3.0 kuya ku-3.4 m/s², isikhathi phakathi kwezimoto ezimbili endaweni eyodwa amasekhondi angu-2.0 (i-SSAM igcina kuze kube amasekhondi angu-5). Abashayeli bokulingisa balandelana eduze: izinombolo ziqhathanisa imiklamo, azibikezeli izingozi.",
+    "3b04335c": "Imoto ngayinye yangemuva inikwa isigaba esisodwa se-HBEFA 4.2, ngakho umphumela ngowezimoto zaleso sigaba, hhayi owenhlanganisela yangempela. Uphethiloli we-Euro 4 uyisigaba esikhulu kunazo zonke ezimotweni ezimaphakathi ze-HBEFA zika-2022. Khetha isigaba esidala ezimotweni ezindala, noma isigaba sikadizili lapho izimoto zikadizili zidlangile khona."
   }
 }

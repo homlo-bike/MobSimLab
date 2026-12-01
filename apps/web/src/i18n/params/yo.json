@@ -546,7 +546,11 @@
     "energy.grid_kg_co2e_per_kwh": "Ìwọ̀n èéfín iná mànàmáná grid",
     "energy.diesel_ttw_kg_co2e_per_l": "Èéfín díẹ́sẹ́lì tí a sun, táǹkì-sí-kẹ̀kẹ́",
     "energy.diesel_wtt_kg_co2e_per_l": "Èéfín díẹ́sẹ́lì ṣáájú lílò, kànga-sí-táǹkì",
-    "energy.diesel_kwh_per_l": "Agbára tó wà nínú díẹ́sẹ́lì"
+    "energy.diesel_kwh_per_l": "Agbára tó wà nínú díẹ́sẹ́lì",
+    "road.conflict_ttc_s": "Àfarawé ọ̀nà, ìkọlura: ọkọ̀ méjì tí wọ́n sún mọ́ ìkọlù ju àkókò yìí lọ wà nínú ìkọlura",
+    "road.conflict_drac_mps2": "Àfarawé ọ̀nà, ìkọlura: ọkọ̀ tí yóò ní láti tẹ bíréèkì ju èyí lọ láti yẹra fún ìkọlù wà nínú ìkọlura",
+    "road.conflict_pet_s": "Àfarawé ọ̀nà, ìkọlura: ọkọ̀ méjì tí wọ́n kọjá ibi kan náà láàárín àkókò yìí wà nínú ìkọlura",
+    "street.car_emission_class": "Àfarawé ọ̀nà: ìpele èéfín àwọn ọkọ̀ ìrìnnà ẹ̀yìn (ọkọ̀ èrò HBEFA 4.2)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

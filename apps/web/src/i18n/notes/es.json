@@ -323,7 +323,8 @@
     "db45158c": "evaluación: categoría de relación calidad-precio",
     "1c48d9ca": "evaluación: pruebas estándar",
     "3ed585fb": "evaluación: recargo por sesgo de optimismo",
-    "2965ec65": "evaluación: relación beneficio-coste"
+    "2965ec65": "evaluación: relación beneficio-coste",
+    "9f136eb4": "resultados de la simulación vial"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1106,6 +1107,8 @@
     "60cf729b": "UK TAG unidad A1.2 (mayo de 2025, tabla 7) recomienda 56 % en la fase 1 y 33 % en la fase 2 para proyectos ferroviarios como metro, metro ligero y alta velocidad. Los teleféricos y los ferris no tienen clase propia y usan el valor ferroviario. El recargo cuenta solo en los resultados económicos; la contingencia de las tablas de costes cubre los riesgos conocidos de la estimación.",
     "d6ea9e9b": "UK TAG unidad A1.2 (mayo de 2025, tabla 7) recomienda 46 % en la fase 1 y 23 % en la fase 2 para proyectos de carreteras, que aquí representan carriles bus, plataformas reservadas, paradas y cocheras.",
     "ed5f1361": "0 por defecto, porque en esta fase la evaluación cuantificada de riesgos del planificador sustituye al recargo. UK TAG unidad A1.2 (tabla 7) sigue recomendando 30 % para proyectos ferroviarios y 20 % para proyectos de carreteras en la fase 3, el valor alto.",
-    "d5c22be8": "Una reserva para los riesgos conocidos de la propia estimación (cantidades, terreno, precios); 25 % es una reserva de planificación habitual. La evaluación añade su propio recargo por sesgo de optimismo según la fase de diseño, por el sesgo de las primeras estimaciones (Flyvbjerg et al. hallaron proyectos ferroviarios un 45 % por encima de sus estimaciones de media)."
+    "d5c22be8": "Una reserva para los riesgos conocidos de la propia estimación (cantidades, terreno, precios); 25 % es una reserva de planificación habitual. La evaluación añade su propio recargo por sesgo de optimismo según la fase de diseño, por el sesgo de las primeras estimaciones (Flyvbjerg et al. hallaron proyectos ferroviarios un 45 % por encima de sus estimaciones de media).",
+    "76cfd7d2": "Límites del dispositivo de conflictos de SUMO y del SSAM de la FHWA: tiempo hasta la colisión 1,5 s (SUMO registra desde 3,0 s), frenada para evitar un choque de 3,0 a 3,4 m/s², tiempo entre dos vehículos en el mismo punto 2,0 s (SSAM conserva hasta 5 s). Los conductores simulados se siguen de cerca: las cifras comparan diseños, no predicen accidentes.",
+    "3b04335c": "Cada coche de fondo recibe una clase de HBEFA 4.2, así que el resultado es el de una flota de esa clase, no el de la mezcla real. Gasolina Euro 4 es la clase mayor de la flota media de HBEFA de 2022. Elija una clase más antigua para una flota más antigua, o una diésel donde dominen los diésel."
   }
 }

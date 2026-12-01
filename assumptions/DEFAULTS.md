@@ -2541,6 +2541,38 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.05 | 0.1 | 0.2 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | TCQSM treats headway adherence with a coefficient of variation above about 0.4 as irregular, which corresponds to roughly one gap in ten under half the planned headway; from there passengers see vehicles arriving in pairs. |
 
+### Road simulation conflicts: two vehicles closer than this time to a collision are in conflict
+
+`road.conflict_ttc_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.0 | 1.5 | 3.0 | documented | unverified | [fhwa-ssam](#src-fhwa-ssam), [sumo-ssm-device](#src-sumo-ssm-device) | Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes. |
+
+### Road simulation conflicts: a vehicle that would have to brake harder than this to avoid a crash is in conflict
+
+`road.conflict_drac_mps2` · unit: m/s² · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3.0 | 3.4 | 4.5 | documented | unverified | [sumo-ssm-device](#src-sumo-ssm-device), [mobsimlab-derivation](#src-mobsimlab-derivation) | Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes. |
+
+### Road simulation conflicts: two vehicles passing the same point within this time are in conflict
+
+`road.conflict_pet_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.0 | 2.0 | 5.0 | documented | unverified | [sumo-ssm-device](#src-sumo-ssm-device), [fhwa-ssam](#src-fhwa-ssam) | Limits of SUMO's conflict device and of FHWA's SSAM: time to collision 1.5 s (SUMO logs from 3.0 s), braking to avoid a crash 3.0 to 3.4 m/s², time between two vehicles at one point 2.0 s (SSAM keeps up to 5 s). Simulated drivers follow closely: the counts compare designs, they do not forecast crashes. |
+
+### Road simulation: emission class of the cars in the background traffic (HBEFA 4.2 passenger car)
+
+`street.car_emission_class` · unit: category · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | – | PC_petrol_Euro-4 | – | documented | unverified | [sumo-emissions-hbefa4](#src-sumo-emissions-hbefa4) | Every background car gets one HBEFA 4.2 class, so the result is that of a fleet of that class, not of the real mix. Petrol Euro 4 is the largest class of HBEFA's average 2022 fleet. Choose an older class for an older fleet, or a diesel class where diesel cars dominate. |
+
 ## Energy and climate
 
 ### Rail temperature above air temperature in sunlight (climate note)
@@ -4001,6 +4033,9 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-vde-ebus-fleet"></a>`vde-ebus-fleet` | [Analysis and Characterization of the Energy Consumption in an Electric Bus Fleet (VDE proceedings): electric-only heating +70 to 94 % at 0 °C, hybrid heating +6 to 29 %](https://www.vde-verlag.de/proceedings-de/566134035.html) | paywalled | © VDE; numbers cited as facts | 2026-10-27 | search-snippet |
 | <a id="src-curtius-kniffler"></a>`curtius-kniffler` | [Curtius, E. W.; Kniffler, A. (1950): Neue Erkenntnisse über die Haftung zwischen Treibrad und Schiene. Elektrische Bahnen 20, 201–210 (μ = 0.161 + 7.5/(v + 44), v in km/h)](https://de.wikipedia.org/wiki/Haftreibungsbeiwert) | free | Formula is a fact; Wikipedia text CC BY-SA 4.0 (not copied) | 2026-10-27 | none |
 | <a id="src-sumo-vtype"></a>`sumo-vtype` | [Eclipse SUMO documentation, Definition of Vehicles, Vehicle Types, and Routes (default minGap 2.5 m, tau 1.0 s)](https://sumo.dlr.de/docs/Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.html) | free | EPL-2.0 | 2026-10-27 | search-snippet |
+| <a id="src-sumo-emissions-hbefa4"></a>`sumo-emissions-hbefa4` | [Eclipse SUMO documentation, Emission models: HBEFA4-based (HBEFA 4.2 classes, average 2022 fleet shares; CO2, CO, HC, NOx, PMx as PM10 from exhaust and non-exhaust, fuel in mg)](https://sumo.dlr.de/docs/Models/Emissions/HBEFA4-based.html) | free | EPL-2.0 | 2026-12-01 | direct |
+| <a id="src-sumo-ssm-device"></a>`sumo-ssm-device` | [Eclipse SUMO documentation, SSM Device (surrogate safety measures: defaults TTC < 3.0 s, DRAC > 3.0 m/s², PET < 2.0 s, MDRAC > 3.4 m/s²; encounter types)](https://sumo.dlr.de/docs/Simulation/Output/SSM_Device.html) | free | EPL-2.0 | 2026-12-01 | direct |
+| <a id="src-fhwa-ssam"></a>`fhwa-ssam` | [Surrogate Safety Assessment Model and Validation: Final Report, FHWA-HRT-08-051 (SSAM; conflicts from simulated trajectories with time to collision of at most 1.5 s and post-encroachment time of at most 5 s)](https://www.fhwa.dot.gov/publications/research/safety/08051/) | free | public domain (US government work) | 2026-12-01 | none |
 | <a id="src-mutcd-2009"></a>`mutcd-2009` | [Manual on Uniform Traffic Control Devices, 2009 edition, § 4E.06 (pedestrian clearance walking speed 3.5 ft/s ≈ 1.07 m/s)](https://mutcd.fhwa.dot.gov/) | free | US Government work, public domain | 2026-10-27 | none |
 | <a id="src-mutcd-2009-part8"></a>`mutcd-2009-part8` | [Manual on Uniform Traffic Control Devices, 2009 edition, Part 8 (Traffic Control for Railroad and Light Rail Transit Grade Crossings), § 8C.04 gate arms ascend to upright in not more than 12 s](https://mutcd.fhwa.dot.gov/htm/2009/part8/part8c.htm) | free | US Government work, public domain | 2026-11-02 | search-snippet |
 | <a id="src-tobler-1993"></a>`tobler-1993` | [W. Tobler, Three presentations on geographical analysis and modeling: non-isotropic geographic modeling; speculations on the geometry of geography; global spatial analysis, NCGIA Technical Report 93-1 (1993), the hiking function W = 6 exp(-3.5 \|dh/dx + 0.05\|) km/h](https://escholarship.org/uc/item/05r820mz) | free | © the author; numbers cited as facts | 2026-11-22 | none |

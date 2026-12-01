@@ -323,7 +323,8 @@
     "db45158c": "tathmini: kundi la thamani ya fedha",
     "1c48d9ca": "tathmini: majaribio ya kawaida",
     "3ed585fb": "tathmini: nyongeza ya upendeleo wa matumaini",
-    "2965ec65": "tathmini: BCR"
+    "2965ec65": "tathmini: BCR",
+    "9f136eb4": "matokeo ya uigaji wa barabara"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1106,6 +1107,8 @@
     "60cf729b": "UK TAG kitengo A1.2 (Mei 2025, jedwali 7) kinapendekeza 56 % katika hatua ya 1 na 33 % katika hatua ya 2 kwa miradi ya reli kama metro, reli nyepesi na reli ya kasi. Njia za kamba na feri hazina kundi lao na hutumia thamani ya reli. Nyongeza huhesabiwa katika matokeo ya kiuchumi tu; akiba ya majedwali ya gharama hushughulikia hatari zinazojulikana za makadirio.",
     "d6ea9e9b": "UK TAG kitengo A1.2 (Mei 2025, jedwali 7) kinapendekeza 46 % katika hatua ya 1 na 23 % katika hatua ya 2 kwa miradi ya barabara, ambayo hapa inawakilisha njia za mabasi, barabara za mabasi, vituo na depo.",
     "ed5f1361": "Chaguo-msingi ni 0, kwa sababu katika hatua hii tathmini ya hatari ya kiasi ya mpangaji mwenyewe huchukua nafasi ya nyongeza. UK TAG kitengo A1.2 (jedwali 7) bado kinapendekeza 30 % kwa miradi ya reli na 20 % kwa miradi ya barabara katika hatua ya 3, ambayo ndiyo thamani ya juu.",
-    "d5c22be8": "Akiba kwa hatari zinazojulikana za makadirio yenyewe (kiasi, ardhi, bei); 25 % ni akiba ya kawaida ya mipango. Tathmini huongeza nyongeza yake ya upendeleo wa matumaini kulingana na hatua ya usanifu kwa ajili ya upendeleo wa makadirio ya awali (Flyvbjerg na wenzake waligundua miradi ya reli ilizidi makadirio yake kwa takriban 45 % kwa wastani)."
+    "d5c22be8": "Akiba kwa hatari zinazojulikana za makadirio yenyewe (kiasi, ardhi, bei); 25 % ni akiba ya kawaida ya mipango. Tathmini huongeza nyongeza yake ya upendeleo wa matumaini kulingana na hatua ya usanifu kwa ajili ya upendeleo wa makadirio ya awali (Flyvbjerg na wenzake waligundua miradi ya reli ilizidi makadirio yake kwa takriban 45 % kwa wastani).",
+    "76cfd7d2": "Vikomo vya kifaa cha migongano ya karibu cha SUMO na SSAM ya FHWA: muda hadi kugongana sekunde 1.5 (SUMO hurekodi kuanzia sekunde 3.0), breki ya kuepuka kugongana 3.0 hadi 3.4 m/s², muda kati ya magari mawili sehemu moja sekunde 2.0 (SSAM huhifadhi hadi sekunde 5). Madereva wa uigaji hufuatana kwa karibu: idadi hizi hulinganisha miundo, hazitabiri ajali.",
+    "3b04335c": "Kila gari la nyuma hupewa daraja moja la HBEFA 4.2, kwa hiyo matokeo ni ya magari ya daraja hilo, si ya mchanganyiko halisi. Petroli Euro 4 ndilo daraja kubwa zaidi katika magari ya wastani ya HBEFA ya 2022. Chagua daraja la zamani zaidi kwa magari ya zamani zaidi, au daraja la dizeli pale magari ya dizeli yanapotawala."
   }
 }

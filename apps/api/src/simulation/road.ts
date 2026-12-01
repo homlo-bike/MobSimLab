@@ -172,6 +172,25 @@ export const roadScenario = z.object({
   }),
   /** Charging power of a trolleybus under its wires, kW (`street.trolley_wire_charge_kw`). */
   trolley_charge_kw: z.number().min(0).max(1000),
+  /**
+   * SUMO's emission class of the background cars (`street.car_emission_class`, with the model's prefix), for
+   * the cars' fuel use and exhaust per street. Absent: the worker's default.
+   */
+  car_emission_class: z
+    .string()
+    .regex(/^HBEFA4\/PC_[A-Za-z0-9_-]{1,40}$/)
+    .optional(),
+  /**
+   * Present when the run also counts conflicts between vehicles (`road.conflict_*`): the limits of time to
+   * collision (s), deceleration to avoid a crash (m/s²) and post-encroachment time (s).
+   */
+  conflicts: z
+    .strictObject({
+      ttc_s: z.number().min(0.1).max(10),
+      drac_mps2: z.number().min(0.5).max(10),
+      pet_s: z.number().min(0.1).max(10),
+    })
+    .optional(),
 });
 export type RoadScenario = z.infer<typeof roadScenario>;
 
