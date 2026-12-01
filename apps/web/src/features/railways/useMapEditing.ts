@@ -39,6 +39,8 @@ import { engineErrorText, engineTextNow } from "../../i18n/engine";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
 const MISSED_END_PX = 30;
+/** How far apart the clicks of a double-click may land, px (a hand moves a little between them). */
+const DOUBLE_CLICK_PX = 6;
 
 /**
  * Purpose: the editor's map clicks, double-clicks and drags: placing stations, drawing tracks,
@@ -330,15 +332,20 @@ export function useMapEditing({
       const s = latest.current;
       if (s.tool !== "track" || !s.draft || !s.doc || !engine.current) return;
       ev.preventDefault();
-      // The double-click's two clicks each added a point: drop the second; the first is the end.
+      // The double-click's clicks each added a point where the track ends: drop them all, the end takes their
+      // place. A point left under the end was grabbed instead of it, so the end could not be dragged (Syria
+      // test, bug 41).
       const dr = s.draft;
-      const pts = dr.points.slice(0, -1);
       const at = engine.current.toLocal(s.doc.origin, [ev.lngLat.lng, ev.lngLat.lat]);
+      const near = pxToM(DOUBLE_CLICK_PX);
+      const pts = [...dr.points];
+      while (pts.length && Math.hypot(pts[pts.length - 1]!.x - at[0], pts[pts.length - 1]!.y - at[1]) <= near)
+        pts.pop();
       latest.current.draft = { ...dr, points: pts };
       const te = trackEndAt(ev.point, dr.tracks);
       if (!te && stationEndNear(ev.point, MISSED_END_PX, dr.tracks)) {
         // Both clicks added a point beside the station: take them back and keep drawing.
-        latest.current.draft = { ...dr, points: dr.points.slice(0, -2) };
+        latest.current.draft = { ...dr, points: pts };
         setDraft(latest.current.draft);
         return say(tNow("rail.say.missedStationEnd"));
       }

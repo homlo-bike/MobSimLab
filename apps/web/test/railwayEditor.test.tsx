@@ -1277,6 +1277,27 @@ describe("Railway editor", () => {
     expect(screen.queryByRole("button", { name: /Delete track/ })).toBeNull();
   });
 
+  it("leaves no point under the end of a track finished with a double-click", async () => {
+    const onDocChange = vi.fn();
+    const { handlers } = await opened({ onDocChange });
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const at = (dx: number) => ({
+      lngLat: { lng: ORIGIN[0] + dx, lat: ORIGIN[1] },
+      point: { x: dx * 1e5, y: 0 },
+    });
+    act(() => handlers.get("click")!(at(0)));
+    act(() => handlers.get("click")!(at(0.003)));
+    // A double-click is two clicks and then the double-click itself.
+    act(() => handlers.get("click")!(at(0.006)));
+    act(() => handlers.get("click")!(at(0.006)));
+    act(() => handlers.get("dblclick")!({ ...at(0.006), preventDefault() {} }));
+    await waitFor(() => expect(onDocChange).toHaveBeenCalled());
+    const track = (onDocChange.mock.lastCall![0] as Network).tracks[0]!;
+    expect(track.points).toHaveLength(1);
+    const end = track.end as { x: number; y: number };
+    expect(Math.hypot(track.points[0]!.x - end.x, track.points[0]!.y - end.y)).toBeGreaterThan(100);
+  });
+
   it("names a station placed beside a bus stop after it, and a far one uniquely", async () => {
     publishPlaces("street", [
       { id: "street:1", name: "Harbour", lonlat: [ORIGIN[0] + 0.001, ORIGIN[1]] },
