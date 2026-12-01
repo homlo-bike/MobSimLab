@@ -889,4 +889,30 @@ export const economicsZu = {
   "apr.prev.mode.bus": "Ibhasi noma isitimela esikhona",
   "apr.prev.mode.walk": "Ukuhamba ngezinyawo noma ukugibela ibhayisikili",
   "apr.prev.mode.new": "Izohambo ezintsha",
+  "apr.group.contingency": "Imali yezidingo ngesigaba sokuklama (amatafula ezindleko)",
+  "apr.group.ridershipRisk": "Isibikezelo sabagibeli: ukulungisa nokukhula kancane kancane",
+  "apr.group.shadowWage": "Iholo elisithunzi: umsebenzi ngezindleko zawo kumnotho",
+  "apr.test.ridership-past-rail":
+    "Abagibeli njengakumaphrojekthi ezitimela adlule: imizila yezitimela {share} ngaphansi kwesibikezelo",
+  "apr.sw.demandBelow":
+    "I-ENPV ifinyelela ku-0 uma abagibeli bengu-{pct} ngaphansi kwesibikezelo. Amaphrojekthi ezitimela adlule ahambise cishe u-40 % ngaphansi kwalokho okubikezelwe.",
+  "apr.bd.costsHead": "Izindleko, inani langempela",
+  "apr.bd.financial": "Ngamanani akhokhiwe",
+  "apr.bd.economic": "Komnotho",
+  "apr.bd.wageNote":
+    "Izindleko zomnotho zibala ingxenye yomsebenzi ngeholo elisithunzi: {wage} uma kuqhathaniswa namaholo akhokhiwe.",
+  "dem.note.frequency":
+    "Kulungisiwe ngenani lamabhizinisi, hhayi ukuhamba kwesidingo okuphelele: imizila engu-{n} iqhuba inani elihlukile lokuhamba kunalokho okwenzeka ekuhambeni, abagibeli bayo balandela ngokuguquguquka kwenani lokuhamba okungu-{e}. Phinda uqhube imodeli yesidingo ukuze uthole umphumela wayo.",
+  "apr.group.backcheck": "Ukuhlolwa kwenani labagibeli",
+  "apr.bc.title": "Ukuhlolwa kwenani labagibeli",
+  "apr.bc.note":
+    "Ukugibela komzila ngamunye ngosuku lomsebenzi uma kuqhathaniswa nezinhlelo ezakhiwe zendlela yawo yokuthutha, kusuka ethala lezinkolelo. Ukugibela kubala isikhathi ngasinye umgibeli ekugibela kuso, kufaka ukudlulisa; uhambo oluhlanganisiwe lubala uhambo ngalunye kanye (kusuka ekuhambeni kwesidingo). Umphumela ongaphandle kohla awufani nanoma yiluphi uhlelo esethini lokubhekisela, akuyona iphutha.",
+  "apr.bc.boardings": "Ukugibela ngosuku lomsebenzi",
+  "apr.bc.linked": "Uhambo oluhlanganisiwe ngosuku lomsebenzi",
+  "apr.bc.perKm": "Ukugibela ngekhilomitha lomzila ngosuku",
+  "apr.bc.perVehicle": "Ukugibela ngemoto ekusebenzeni ngosuku",
+  "apr.bc.range": "okwakhiwe: {low}–{high}",
+  "apr.bc.noRange": "alikho iseti yokubhekisela",
+  "apr.bc.above": "Ngaphezu kwanoma yiluphi {mode} olwakhiwe esethini lokubhekisela",
+  "apr.bc.below": "Ngaphansi kwanoma yiluphi {mode} olwakhiwe esethini lokubhekisela",
 } satisfies EconomicsMessages;

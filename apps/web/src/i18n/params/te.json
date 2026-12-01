@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "వినియోగదారుల సమయ ప్రయోజనం: 1 డిమాండ్ రన్ నుండి, 2 మునుపటి విధానాల నుండి",
     "appraisal.road_deaths.elasticity": "రోడ్డు మరణాలు: దేశ మరణ రేటు ప్రమాద ఖర్చును ఎంత పెంచుతుంది",
     "appraisal.shadow_exchange_rate_factor": "దిగుమతి ఖర్చులపై నీడ మారకపు రేటు కారకం",
-    "appraisal.affordability.trips_month": "భరించగలిగే స్థోమత: రోజువారీ ఉద్యోగ ప్రయాణం నెలకు చేసే ప్రయాణాలు"
+    "appraisal.affordability.trips_month": "భరించగలిగే స్థోమత: రోజువారీ ఉద్యోగ ప్రయాణం నెలకు చేసే ప్రయాణాలు",
+    "appraisal.test.ridership_past_rail": "ప్రామాణిక పరీక్ష, గత రైలు ప్రాజెక్టుల్లో లాగా ప్రయాణికుల సంఖ్య: అంచనా కంటే తక్కువ వాటా",
+    "appraisal.forecast_correction": "అంచనా దిద్దుబాటు: ప్రయాణికుల అంచనాపై కారకం",
+    "appraisal.ramp_up.year1": "క్రమంగా పెరుగుదల: నిర్వహణ మొదటి సంవత్సరంలో ప్రయాణికులు, పూర్తి ప్రయాణికుల వాటా",
+    "appraisal.ramp_up.year2": "క్రమంగా పెరుగుదల: నిర్వహణ రెండో సంవత్సరంలో ప్రయాణికులు, పూర్తి ప్రయాణికుల వాటా",
+    "appraisal.ramp_up.year3": "క్రమంగా పెరుగుదల: నిర్వహణ మూడో సంవత్సరంలో ప్రయాణికులు, పూర్తి ప్రయాణికుల వాటా",
+    "appraisal.shadow_wage_factor": "ఖర్చుల శ్రమ వాటాపై నీడ వేతన కారకం",
+    "appraisal.labour_share.civil": "నిర్మాణ ఖర్చులో శ్రమ వాటా: సివిల్ పనులు, స్టేషన్లు, డిపోలు",
+    "appraisal.labour_share.systems": "నిర్మాణ ఖర్చులో శ్రమ వాటా: వ్యవస్థలు (ట్రాక్, విద్యుత్, సిగ్నలింగ్)",
+    "appraisal.labour_share.vehicles": "నిర్మాణ ఖర్చులో శ్రమ వాటా: వాహనాలు",
+    "appraisal.labour_share.operating": "నిర్వహణ ఖర్చులో శ్రమ వాటా",
+    "appraisal.contingency.by_stage": "డిజైన్ దశ వారీగా ఆకస్మికం: 0 ప్రతి దశకు ఒకే పరిధి (ఖర్చు పట్టికలు), 1 డిజైన్ దశ వారీగా",
+    "appraisal.contingency.p50.strategic": "డిజైన్ దశ వారీగా ఆకస్మికం, వ్యూహాత్మక దశ: మౌలిక సదుపాయాల P50 వాటా",
+    "appraisal.contingency.p90.strategic": "డిజైన్ దశ వారీగా ఆకస్మికం, వ్యూహాత్మక దశ: మౌలిక సదుపాయాల P90 వాటా",
+    "appraisal.contingency.p50.concept": "డిజైన్ దశ వారీగా ఆకస్మికం, భావన దశ: మౌలిక సదుపాయాల P50 వాటా",
+    "appraisal.contingency.p90.concept": "డిజైన్ దశ వారీగా ఆకస్మికం, భావన దశ: మౌలిక సదుపాయాల P90 వాటా",
+    "appraisal.contingency.p50.pre_tender": "డిజైన్ దశ వారీగా ఆకస్మికం, టెండర్‌కు ముందు దశ: మౌలిక సదుపాయాల P50 వాటా",
+    "appraisal.contingency.p90.pre_tender": "డిజైన్ దశ వారీగా ఆకస్మికం, టెండర్‌కు ముందు దశ: మౌలిక సదుపాయాల P90 వాటా",
+    "appraisal.backcheck.boardings_per_route_km": "ప్రయాణికుల సంఖ్య తనిఖీ: నిర్మిత వ్యవస్థల్లో వారపు రోజు మార్గ కి.మీ.కు ఎక్కడాలు (0: రిఫరెన్స్ సెట్ లేదు)",
+    "appraisal.backcheck.boardings_per_vehicle": "ప్రయాణికుల సంఖ్య తనిఖీ: నిర్మిత వ్యవస్థల్లో వారపు రోజు సేవలో ఉన్న వాహనానికి ఎక్కడాలు (0: రిఫరెన్స్ సెట్ లేదు)",
+    "benefit.ridership.frequency_elasticity": "ప్రయాణికుల సంఖ్య: ఫ్రీక్వెన్సీ స్థితిస్థాపకత (మార్గం బయలుదేరుల మార్పుకు దాని ప్రయాణికుల మార్పు)"
   },
   "units": {
     "US$ million each (2023, PPP)": "మిలియన్ US$ ఒక్కొక్కటి (2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ బస్సు-కి.మీ.కు (2023, PPP)",
     "t CO2e per km": "t CO2e కి.మీ.కు",
     "t CO2e per station": "t CO2e స్టేషన్‌కు",
-    "kg CO2e per vehicle-km": "kg CO2e ఒక వాహన-కి.మీ.కు"
+    "kg CO2e per vehicle-km": "kg CO2e ఒక వాహన-కి.మీ.కు",
+    "boardings per route-km a day": "రోజుకు మార్గ-కి.మీ.కు ఎక్కడాలు",
+    "boardings per vehicle a day": "రోజుకు సేవలో ఉన్న వాహనానికి ఎక్కడాలు"
   }
 }

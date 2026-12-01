@@ -113,6 +113,43 @@ describe("ferry lines in the tables", () => {
     expect(facts[0]!.kmPerYear).toBeGreaterThan(0);
   });
 
+  it("follows the design stage with its contingency when the project asks for it (#332)", () => {
+    const ferries = ferryLines(ferry(), DAY);
+    const at = (prefs: Record<string, number>) =>
+      estimate({
+        railway: null,
+        view: null,
+        reports: {},
+        streetLines: [],
+        prefs,
+        prices: BASE_PRICES,
+        ferries,
+      });
+    const piers = (e: ReturnType<typeof at>) =>
+      e.items
+        .filter((x) => x.mode === "ferry" && x.category === "stations")
+        .reduce((s, x) => s + x.amount[1], 0);
+    const cont = (e: ReturnType<typeof at>) => e.items.find((x) => x.category === "contingency")!;
+    // Off by default: one range of 10, 25 and 45 % whatever the stage.
+    const off = at({});
+    expect(cont(off)).toMatchObject({ param: "cost.contingency_share" });
+    expect(cont(off).lognormal).toBeUndefined();
+    expect(cont(off).amount[1]).toBeCloseTo(piers(off) * 0.25, 6);
+    // On, at the concept stage (Evans & Peck strategic): P50 15 %, P90 50 %, P10 15² ÷ 50 = 4.5 %.
+    const on = at({ "appraisal.contingency.by_stage": 1, "appraisal.design_stage": 1 });
+    const base = piers(on);
+    expect(cont(on).lognormal).toBe(true);
+    expect(cont(on).param).toBeNull();
+    expect(cont(on).amount[0]).toBeCloseTo(base * 0.045, 6);
+    expect(cont(on).amount[1]).toBeCloseTo(base * 0.15, 6);
+    expect(cont(on).amount[2]).toBeCloseTo(base * 0.5, 6);
+    expect(cont(on).label).toBe("Strategic stage: P50 15 %, P90 50 % of the infrastructure");
+    // Detailed design (pre-tender): P50 5 %, P90 10 %.
+    const late = at({ "appraisal.contingency.by_stage": 1, "appraisal.design_stage": 3 });
+    expect(cont(late).amount[1]).toBeCloseTo(piers(late) * 0.05, 6);
+    expect(cont(late).amount[2]).toBeCloseTo(piers(late) * 0.1, 6);
+  });
+
   it("prices piers, vessels and vessel-hours from the ferry plugin's values", () => {
     const ferries = ferryLines(ferry(), DAY);
     const e = estimate({

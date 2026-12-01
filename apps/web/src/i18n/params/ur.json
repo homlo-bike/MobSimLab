@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "صارفین کا وقت کا فائدہ: 1 طلب کے رن سے، 2 پچھلے ذرائع سفر سے",
     "appraisal.road_deaths.elasticity": "سڑک پر اموات: ملک کی شرحِ اموات حادثات کی لاگت کو کتنا بڑھاتی ہے",
     "appraisal.shadow_exchange_rate_factor": "درآمدی لاگت کے لیے سایہ شرحِ مبادلہ کا عامل",
-    "appraisal.affordability.trips_month": "استطاعت: روزانہ کام پر آمد و رفت کے لیے ماہانہ سفر"
+    "appraisal.affordability.trips_month": "استطاعت: روزانہ کام پر آمد و رفت کے لیے ماہانہ سفر",
+    "appraisal.test.ridership_past_rail": "معیاری آزمائش، مسافر جیسے ماضی کے ریل منصوبوں میں: پیش گوئی سے کم حصہ",
+    "appraisal.forecast_correction": "پیش گوئی کی تصحیح: مسافروں کی پیش گوئی پر عامل",
+    "appraisal.ramp_up.year1": "بتدریج اضافہ: آپریشن کے پہلے سال میں مسافر، مکمل مسافروں کا حصہ",
+    "appraisal.ramp_up.year2": "بتدریج اضافہ: آپریشن کے دوسرے سال میں مسافر، مکمل مسافروں کا حصہ",
+    "appraisal.ramp_up.year3": "بتدریج اضافہ: آپریشن کے تیسرے سال میں مسافر، مکمل مسافروں کا حصہ",
+    "appraisal.shadow_wage_factor": "لاگتوں میں محنت کے حصے پر سایہ اجرت کا عامل",
+    "appraisal.labour_share.civil": "تعمیراتی لاگت میں محنت کا حصہ: سول کام، اسٹیشن اور ڈپو",
+    "appraisal.labour_share.systems": "تعمیراتی لاگت میں محنت کا حصہ: نظام (پٹری، بجلی، سگنلنگ)",
+    "appraisal.labour_share.vehicles": "تعمیراتی لاگت میں محنت کا حصہ: گاڑیاں",
+    "appraisal.labour_share.operating": "آپریشن کی لاگت میں محنت کا حصہ",
+    "appraisal.contingency.by_stage": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم: 0 ہر مرحلے کے لیے ایک دائرہ (لاگت کے جدول)، 1 ڈیزائن مرحلے کے لحاظ سے",
+    "appraisal.contingency.p50.strategic": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم، حکمتِ عملی مرحلہ: بنیادی ڈھانچے کا P50 حصہ",
+    "appraisal.contingency.p90.strategic": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم، حکمتِ عملی مرحلہ: بنیادی ڈھانچے کا P90 حصہ",
+    "appraisal.contingency.p50.concept": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم، تصور مرحلہ: بنیادی ڈھانچے کا P50 حصہ",
+    "appraisal.contingency.p90.concept": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم، تصور مرحلہ: بنیادی ڈھانچے کا P90 حصہ",
+    "appraisal.contingency.p50.pre_tender": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم، ٹینڈر سے پہلے مرحلہ: بنیادی ڈھانچے کا P50 حصہ",
+    "appraisal.contingency.p90.pre_tender": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم، ٹینڈر سے پہلے مرحلہ: بنیادی ڈھانچے کا P90 حصہ",
+    "appraisal.backcheck.boardings_per_route_km": "مسافروں کی جانچ: بنے ہوئے نظاموں میں کام کے دن فی روٹ کلومیٹر سوار ہونے کی تعداد (0: کوئی حوالہ جاتی مجموعہ نہیں)",
+    "appraisal.backcheck.boardings_per_vehicle": "مسافروں کی جانچ: بنے ہوئے نظاموں میں کام کے دن سروس میں فی گاڑی سوار ہونے کی تعداد (0: کوئی حوالہ جاتی مجموعہ نہیں)",
+    "benefit.ridership.frequency_elasticity": "مسافر: تعدد لچک (کسی لائن کی روانگیوں میں تبدیلی پر اس کے مسافروں میں تبدیلی)"
   },
   "units": {
     "US$ million each (2023, PPP)": "ملین US$ فی عدد (2023، PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ فی بس-کلومیٹر (2023، PPP)",
     "t CO2e per km": "ٹن CO2e فی کلومیٹر",
     "t CO2e per station": "ٹن CO2e فی اسٹیشن",
-    "kg CO2e per vehicle-km": "کلوگرام CO2e فی گاڑی-کلومیٹر"
+    "kg CO2e per vehicle-km": "کلوگرام CO2e فی گاڑی-کلومیٹر",
+    "boardings per route-km a day": "روزانہ فی روٹ کلومیٹر سوار ہونے کی تعداد",
+    "boardings per vehicle a day": "روزانہ سروس میں فی گاڑی سوار ہونے کی تعداد"
   }
 }

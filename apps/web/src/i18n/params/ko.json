@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "이용자 시간 편익: 1 수요 계산에서, 2 이전 교통수단에서",
     "appraisal.road_deaths.elasticity": "도로 사망: 국가 사망률이 사고 비용을 얼마나 높이는가",
     "appraisal.shadow_exchange_rate_factor": "수입 비용의 잠재환율 계수",
-    "appraisal.affordability.trips_month": "부담 가능성: 매일 통근 시 월 승차 횟수"
+    "appraisal.affordability.trips_month": "부담 가능성: 매일 통근 시 월 승차 횟수",
+    "appraisal.test.ridership_past_rail": "표준 시험, 과거 철도 사업처럼 이용객 수: 예측보다 낮은 비율",
+    "appraisal.forecast_correction": "예측 보정: 이용객 예측에 곱하는 계수",
+    "appraisal.ramp_up.year1": "단계적 증가: 운영 첫해의 이용객, 전체 이용객 대비 비율",
+    "appraisal.ramp_up.year2": "단계적 증가: 운영 둘째 해의 이용객, 전체 이용객 대비 비율",
+    "appraisal.ramp_up.year3": "단계적 증가: 운영 셋째 해의 이용객, 전체 이용객 대비 비율",
+    "appraisal.shadow_wage_factor": "비용 중 노동 비중에 대한 그림자 임금 계수",
+    "appraisal.labour_share.civil": "건설비의 노동 비중: 토목 공사, 역, 차량 기지",
+    "appraisal.labour_share.systems": "건설비의 노동 비중: 시스템(궤도, 전력, 신호)",
+    "appraisal.labour_share.vehicles": "건설비의 노동 비중: 차량",
+    "appraisal.labour_share.operating": "운영비의 노동 비중",
+    "appraisal.contingency.by_stage": "설계 단계별 예비비: 0은 모든 단계에 하나의 범위(비용 표), 1은 설계 단계별",
+    "appraisal.contingency.p50.strategic": "설계 단계별 예비비, 전략 단계: 기반 시설의 P50 비율",
+    "appraisal.contingency.p90.strategic": "설계 단계별 예비비, 전략 단계: 기반 시설의 P90 비율",
+    "appraisal.contingency.p50.concept": "설계 단계별 예비비, 개념 단계: 기반 시설의 P50 비율",
+    "appraisal.contingency.p90.concept": "설계 단계별 예비비, 개념 단계: 기반 시설의 P90 비율",
+    "appraisal.contingency.p50.pre_tender": "설계 단계별 예비비, 입찰 전 단계: 기반 시설의 P50 비율",
+    "appraisal.contingency.p90.pre_tender": "설계 단계별 예비비, 입찰 전 단계: 기반 시설의 P90 비율",
+    "appraisal.backcheck.boardings_per_route_km": "이용객 수 대조: 건설 완료 시스템의 평일 노선 km당 승차 수 (0: 참조 집합 없음)",
+    "appraisal.backcheck.boardings_per_vehicle": "이용객 수 대조: 건설 완료 시스템의 평일 운행 차량당 승차 수 (0: 참조 집합 없음)",
+    "benefit.ridership.frequency_elasticity": "이용객 수: 빈도 탄력성 (노선의 운행 횟수 변화에 따른 이용객 변화)"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "버스 km당 달러(2023, PPP)",
     "t CO2e per km": "km당 t CO2e",
     "t CO2e per station": "역당 t CO2e",
-    "kg CO2e per vehicle-km": "차량·km당 kg CO2e"
+    "kg CO2e per vehicle-km": "차량·km당 kg CO2e",
+    "boardings per route-km a day": "하루 노선 km당 승차 수",
+    "boardings per vehicle a day": "하루 운행 차량당 승차 수"
   }
 }

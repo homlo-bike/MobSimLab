@@ -447,4 +447,8 @@ export const tablesKo = {
   "tbl.unrouted.leftOut": "최소 누락",
   "nrg.note.countryGrid":
     "직접 정하지 않으면 전력망 배출 강도는 프로젝트 국가의 값입니다: {year}년 kWh당 {value} kg CO2e(Our World in Data, Ember 자료, CC BY 4.0).",
+  "cost.x.contingencyStage": "{stage} 단계: 기반 시설의 P50 {p50} %, P90 {p90} %",
+  "cost.stage.strategic": "전략",
+  "cost.stage.concept": "개념",
+  "cost.stage.pre_tender": "입찰 전",
 } satisfies TablesMessages;

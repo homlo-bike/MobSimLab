@@ -462,4 +462,8 @@ export const tablesDe = {
   "tbl.unrouted.leftOut": "Mindestens ausgelassen",
   "nrg.note.countryGrid":
     "Sofern Sie keinen eigenen Wert festlegen, ist die Intensität des Stromnetzes die des Projektlands: {value} kg CO2e je kWh im Jahr {year} (Our World in Data, nach Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Stufe {stage}: P50 {p50} %, P90 {p90} % der Infrastruktur",
+  "cost.stage.strategic": "Strategisch",
+  "cost.stage.concept": "Konzept",
+  "cost.stage.pre_tender": "Vor der Ausschreibung",
 } satisfies TablesMessages;

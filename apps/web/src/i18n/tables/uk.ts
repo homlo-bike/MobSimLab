@@ -466,4 +466,8 @@ export const tablesUk = {
   "tbl.unrouted.leftOut": "Не враховано, щонайменше",
   "nrg.note.countryGrid":
     "Якщо ви не задасте власне значення, інтенсивність енергосистеми береться за країною проєкту: {value} кг CO2e на кВт·год у {year} році (Our World in Data, за даними Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Стадія {stage}: P50 {p50} %, P90 {p90} % інфраструктури",
+  "cost.stage.strategic": "Стратегічна",
+  "cost.stage.concept": "Концепція",
+  "cost.stage.pre_tender": "Перед тендером",
 } satisfies TablesMessages;

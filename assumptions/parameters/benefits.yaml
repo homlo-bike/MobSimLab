@@ -433,6 +433,28 @@
       rationale:
         Annual ridership is usually 280–330 times average weekday ridership, as weekends and holidays carry
         less.
+- key: benefit.ridership.frequency_elasticity
+  label: "Ridership: frequency elasticity (change in a line's riders for a change in its departures)"
+  group: Benefits
+  unit: elasticity
+  used_by:
+    - "demand run ridership: lines whose timetable changed since the run"
+  values:
+    - context:
+        mode: "*"
+      low: 0.3
+      central: 0.5
+      high: 0.7
+      basis: documented
+      sources:
+        - levinson-fundamentals
+      check: secondary
+      rationale: >-
+        Levinson and colleagues, Fundamentals of Transportation, 4.1 Transit demand, p. 106, give +0.5 for
+        service frequency, next to −0.3 for the fare. The low and high are an estimate of the spread and are not
+        read from a source (TCRP Report 95 is the primary source to read). A line whose weekday departures
+        changed since the demand run gets its ridership × (departures now / departures in the run) ^ elasticity,
+        until the demand model is run again.
 - key: benefit.ridership.saturday_share
   label: "Ridership: a Saturday's riders as a share of a weekday's"
   group: Benefits

@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Manfaat waktu pengguna: 1 dari perhitungan permintaan, 2 dari moda sebelumnya",
     "appraisal.road_deaths.elasticity": "Kematian di jalan: seberapa besar tingkat kematian negara menaikkan biaya kecelakaan",
     "appraisal.shadow_exchange_rate_factor": "Faktor kurs bayangan untuk biaya impor",
-    "appraisal.affordability.trips_month": "Keterjangkauan: perjalanan per bulan untuk perjalanan kerja harian"
+    "appraisal.affordability.trips_month": "Keterjangkauan: perjalanan per bulan untuk perjalanan kerja harian",
+    "appraisal.test.ridership_past_rail": "Uji standar, penumpang seperti pada proyek kereta api masa lalu: porsi di bawah prakiraan",
+    "appraisal.forecast_correction": "Koreksi prakiraan: faktor pada prakiraan penumpang",
+    "appraisal.ramp_up.year1": "Peningkatan bertahap: penumpang pada tahun pertama operasi, porsi dari penumpang penuh",
+    "appraisal.ramp_up.year2": "Peningkatan bertahap: penumpang pada tahun kedua operasi, porsi dari penumpang penuh",
+    "appraisal.ramp_up.year3": "Peningkatan bertahap: penumpang pada tahun ketiga operasi, porsi dari penumpang penuh",
+    "appraisal.shadow_wage_factor": "Faktor upah bayangan pada porsi tenaga kerja dalam biaya",
+    "appraisal.labour_share.civil": "Porsi tenaga kerja dalam biaya konstruksi: pekerjaan sipil, stasiun, dan depo",
+    "appraisal.labour_share.systems": "Porsi tenaga kerja dalam biaya konstruksi: sistem (rel, tenaga, persinyalan)",
+    "appraisal.labour_share.vehicles": "Porsi tenaga kerja dalam biaya konstruksi: kendaraan",
+    "appraisal.labour_share.operating": "Porsi tenaga kerja dalam biaya operasi",
+    "appraisal.contingency.by_stage": "Kontingensi menurut tahap desain: 0 satu rentang untuk setiap tahap (tabel biaya), 1 menurut tahap desain",
+    "appraisal.contingency.p50.strategic": "Kontingensi menurut tahap desain, tahap strategis: porsi P50 dari infrastruktur",
+    "appraisal.contingency.p90.strategic": "Kontingensi menurut tahap desain, tahap strategis: porsi P90 dari infrastruktur",
+    "appraisal.contingency.p50.concept": "Kontingensi menurut tahap desain, tahap konsep: porsi P50 dari infrastruktur",
+    "appraisal.contingency.p90.concept": "Kontingensi menurut tahap desain, tahap konsep: porsi P90 dari infrastruktur",
+    "appraisal.contingency.p50.pre_tender": "Kontingensi menurut tahap desain, tahap pra-tender: porsi P50 dari infrastruktur",
+    "appraisal.contingency.p90.pre_tender": "Kontingensi menurut tahap desain, tahap pra-tender: porsi P90 dari infrastruktur",
+    "appraisal.backcheck.boardings_per_route_km": "Pemeriksaan jumlah penumpang: naik penumpang per km rute pada hari kerja di sistem terbangun (0: tidak ada himpunan acuan)",
+    "appraisal.backcheck.boardings_per_vehicle": "Pemeriksaan jumlah penumpang: naik penumpang per kendaraan yang beroperasi pada hari kerja di sistem terbangun (0: tidak ada himpunan acuan)",
+    "benefit.ridership.frequency_elasticity": "Jumlah penumpang: elastisitas frekuensi (perubahan penumpang suatu jalur untuk perubahan keberangkatannya)"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ per bus-km (2023, PPP)",
     "t CO2e per km": "t CO2e per km",
     "t CO2e per station": "t CO2e per stasiun",
-    "kg CO2e per vehicle-km": "kg CO2e per kendaraan-km"
+    "kg CO2e per vehicle-km": "kg CO2e per kendaraan-km",
+    "boardings per route-km a day": "naik penumpang per km jalur per hari",
+    "boardings per vehicle a day": "naik penumpang per kendaraan yang beroperasi per hari"
   }
 }

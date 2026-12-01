@@ -50,6 +50,8 @@ Under a finished run, **Use this run for ridership** makes its boardings the pro
 - the fare revenue table, which spreads each line's trips over its stations with the model's boardings;
 - the system test's passenger loads, by stop.
 
+If you change the timetable after the run, a line that now runs more or fewer departures a weekday keeps the run's ridership moved by the **frequency elasticity** (+0.5 by default, from Levinson and colleagues' Fundamentals of Transportation; Project preferences → All parameters → Benefits): twice the departures gives about 1.41 times the boardings (2 ^ 0.5). The benefit tables then say the ridership is adjusted for frequency, not a full demand run, and the appraisal moves the line's users' benefit and vehicle-km saved with it. Run the demand model again for its full result. Runs made before this was added are not adjusted.
+
 Boardings you typed for a stop in the system test still come first. **Go back to the formula estimate** undoes the choice.
 
 ## Calibrating to observed data

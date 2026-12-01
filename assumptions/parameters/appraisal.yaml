@@ -3007,3 +3007,430 @@
       check: unverified
       rationale: >-
         Two trips a working day for 20 to 26 days a month; 22 days is a five-day week.
+- key: appraisal.test.ridership_past_rail
+  label: "Standard test, ridership as in past rail projects: share below the forecast"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: standard tests"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 0
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        The evidence on forecasts that turned out too high is for rail. Buses, ropeways and ferries keep their
+        forecast in this test; set a share here to include them.
+    - context:
+        mode: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+      low: 0.4
+      central: 0.4
+      high: 0.4
+      basis: cited
+      sources:
+        - flyvbjerg-2005-demand
+        - poole-samuel-2011
+      check: secondary
+      rationale: >-
+        Flyvbjerg, Skamris Holm and Buhl (2005) found rail ridership about half of the forecast on average;
+        Poole and Samuel (2011, p. 9), citing Flyvbjerg's projects, give 39 % below the forecast. The test runs the result with every rail line's ridership 40 % below the forecast, next to the −20 % test of
+        all lines. The switching value of ridership shows how far below the forecast the ENPV reaches 0.
+- key: appraisal.forecast_correction
+  label: "Forecast correction: factor on the ridership forecast"
+  group: Appraisal
+  unit: factor
+  used_by:
+    - "appraisal: ENPV, BCR, fares"
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 1
+      high: 1
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Your choice, for a reference class forecast: 1 keeps the forecast of the benefit tables or the demand
+        run. A value below 1 scales the ridership, users' benefit, fares and vehicle-km saved in every case,
+        for example 0.6 for a rail line if you expect it to carry what past rail projects carried (Poole and
+        Samuel 2011, p. 9: 39 % below the forecast). The Monte Carlo run keeps it fixed.
+- key: appraisal.ramp_up.year1
+  label: "Ramp-up: ridership in the first year of operation, share of the full ridership"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: users' benefit, fares, vehicle-km saved"
+  values:
+    - context:
+        mode: "*"
+      low: 0.6
+      central: 0.75
+      high: 1
+      basis: educated-guess
+      sources:
+        - arndt-2009-texas-rail
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        New lines take a few years to reach their full ridership while people change where and how they
+        travel. Houston's light rail carried about 30 % more in its second year than in its first (Arndt et
+        al. 2009, p. 90), so the first year is about three quarters of the second. Applied to the users'
+        benefit, fare revenue and the vehicle-km saved; 1 counts the full ridership from opening, as before.
+- key: appraisal.ramp_up.year2
+  label: "Ramp-up: ridership in the second year of operation, share of the full ridership"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: users' benefit, fares, vehicle-km saved"
+  values:
+    - context:
+        mode: "*"
+      low: 0.8
+      central: 0.9
+      high: 1
+      basis: educated-guess
+      sources:
+        - arndt-2009-texas-rail
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Ridership still grows in the second year: San Diego's Coaster commuter rail went from 0.7 to 1.5
+        million a year over its first ten years (Arndt et al. 2009, p. 33), most of it early. An estimate
+        between the first year and the full ridership.
+- key: appraisal.ramp_up.year3
+  label: "Ramp-up: ridership in the third year of operation, share of the full ridership"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: users' benefit, fares, vehicle-km saved"
+  values:
+    - context:
+        mode: "*"
+      low: 0.9
+      central: 1
+      high: 1
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        From the third year the line is taken to carry its full ridership. From the fourth year on, ridership
+        grows only with the yearly growth of the fare revenue table.
+- key: appraisal.shadow_wage_factor
+  label: "Shadow wage factor on the labour share of costs"
+  group: Appraisal
+  unit: factor
+  used_by:
+    - "appraisal: economic costs"
+  values:
+    - context:
+        mode: "*"
+      low: 0.55
+      central: 1
+      high: 1
+      basis: cited
+      sources:
+        - eu-cba-guide-2014
+        - adb-economic-analysis-2017
+      check: read
+      rationale: >-
+        Your choice: the economic cost of labour over the wage paid, where unemployment or underemployment is
+        high. It replaces the conversion factor on the labour share of costs once you set it; until then labour
+        takes the conversion factor like every other cost, so nothing changes. 1 counts labour at the wage paid,
+        as the ADB guidelines (2017, paragraph 94) advise for skilled labour. The EU guide (2014, section 2.8.5, p. 58) gives the shortcut W × (1 − t) × (1 − u),
+        with t the income tax rate and u the regional unemployment rate, for unskilled construction labour, and
+        factors of 0.99, 0.80, 0.62 and 0.54 for EU regions by labour market (Annex IV, table IV.1, p. 317);
+        the ADB's illustrations give 0.80 and 0.66 (appendix 8). The Monte Carlo run keeps it fixed.
+- key: appraisal.labour_share.civil
+  label: "Labour share of construction cost: civil works, stations and depots"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: shadow wage"
+  values:
+    - context:
+        mode: "*"
+      low: 0.3
+      central: 0.4
+      high: 0.5
+      basis: educated-guess
+      sources:
+        - eu-cba-guide-2014
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        The share of the cost paid as wages on site. Civil works are the most labour-intensive part of a
+        transport project, more so where machinery is dear and labour cheap. The EU guide's tram case study
+        derives its conversion factors from the labour share of costs (2014, p. 138, note 144) without giving
+        the shares. Only counts when the shadow wage factor is not 1.
+- key: appraisal.labour_share.systems
+  label: "Labour share of construction cost: systems (track, power, signalling)"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: shadow wage"
+  values:
+    - context:
+        mode: "*"
+      low: 0.15
+      central: 0.25
+      high: 0.35
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Systems are mostly bought equipment, installed by specialists who are usually skilled. Only counts when
+        the shadow wage factor is not 1.
+- key: appraisal.labour_share.vehicles
+  label: "Labour share of construction cost: vehicles"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: shadow wage"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0.05
+      high: 0.15
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Vehicles are usually built abroad and bought ready; the local labour is delivery and commissioning.
+        Only counts when the shadow wage factor is not 1.
+- key: appraisal.labour_share.operating
+  label: "Labour share of operating cost"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: shadow wage"
+  values:
+    - context:
+        mode: "*"
+      low: 0.4
+      central: 0.55
+      high: 0.7
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Drivers, maintenance staff and overheads are the largest part of operating a bus or rail service; energy,
+        parts and insurance are the rest. Only counts when the shadow wage factor is not 1.
+- key: appraisal.contingency.by_stage
+  label: "Contingency by design stage: 0 one range for every stage (cost tables), 1 by the design stage"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "construction cost: contingency"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 1
+      basis: documented
+      sources:
+        - tan-makwasha-2010
+      check: secondary
+      rationale: >-
+        Your choice. Off (0), the cost tables' contingency is one range whatever the design stage (10, 25 and 45 %
+        of the infrastructure). On (1), the contingency follows the design stage: the P50 and P90 shares of the
+        Evans & Peck guidance (Tan and Makwasha 2010, table 2, p. 8), with the app's concept, outline and
+        detailed design stages taken as Evans & Peck's strategic, concept and pre-tender stages. The Monte Carlo
+        run then draws the contingency so that its median is the P50 share and its 90th percentile the P90
+        share. Contingency covers the known risks of the estimate itself; the optimism bias uplift corrects the
+        bias of early estimates as a whole, in the economic results only, so the two are not the same allowance.
+- key: appraisal.contingency.p50.strategic
+  label: "Contingency by design stage, strategic stage: P50 share of the infrastructure"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "construction cost: contingency"
+  values:
+    - context:
+        mode: "*"
+      low: 0.1
+      central: 0.15
+      high: 0.2
+      basis: cited
+      sources:
+        - tan-makwasha-2010
+      check: secondary
+      rationale: >-
+        Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 10–20 % at
+        P50 for the strategic stage; the middle of the range is used. Applies to the concept stage of the app (1) when contingency
+        by design stage is on.
+- key: appraisal.contingency.p90.strategic
+  label: "Contingency by design stage, strategic stage: P90 share of the infrastructure"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "construction cost: contingency"
+  values:
+    - context:
+        mode: "*"
+      low: 0.4
+      central: 0.5
+      high: 0.6
+      basis: cited
+      sources:
+        - tan-makwasha-2010
+      check: secondary
+      rationale: >-
+        Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 40–60 % at
+        P90 for the strategic stage; the middle of the range is used. Applies to the concept stage of the app (1) when contingency
+        by design stage is on.
+- key: appraisal.contingency.p50.concept
+  label: "Contingency by design stage, concept stage: P50 share of the infrastructure"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "construction cost: contingency"
+  values:
+    - context:
+        mode: "*"
+      low: 0.1
+      central: 0.125
+      high: 0.15
+      basis: cited
+      sources:
+        - tan-makwasha-2010
+      check: secondary
+      rationale: >-
+        Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 10–15 % at
+        P50 for the concept stage; the middle of the range is used. Applies to the outline design stage of the app (2) when contingency
+        by design stage is on.
+- key: appraisal.contingency.p90.concept
+  label: "Contingency by design stage, concept stage: P90 share of the infrastructure"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "construction cost: contingency"
+  values:
+    - context:
+        mode: "*"
+      low: 0.25
+      central: 0.325
+      high: 0.4
+      basis: cited
+      sources:
+        - tan-makwasha-2010
+      check: secondary
+      rationale: >-
+        Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 25–40 % at
+        P90 for the concept stage; the middle of the range is used. Applies to the outline design stage of the app (2) when contingency
+        by design stage is on.
+- key: appraisal.contingency.p50.pre_tender
+  label: "Contingency by design stage, pre-tender stage: P50 share of the infrastructure"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "construction cost: contingency"
+  values:
+    - context:
+        mode: "*"
+      low: 0.03
+      central: 0.05
+      high: 0.07
+      basis: cited
+      sources:
+        - tan-makwasha-2010
+      check: secondary
+      rationale: >-
+        Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 3–7 % at
+        P50 for the pre-tender stage; the middle of the range is used. Applies to the detailed design stage of the app (3) when contingency
+        by design stage is on.
+- key: appraisal.contingency.p90.pre_tender
+  label: "Contingency by design stage, pre-tender stage: P90 share of the infrastructure"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "construction cost: contingency"
+  values:
+    - context:
+        mode: "*"
+      low: 0.05
+      central: 0.1
+      high: 0.15
+      basis: cited
+      sources:
+        - tan-makwasha-2010
+      check: secondary
+      rationale: >-
+        Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 5–15 % at
+        P90 for the pre-tender stage; the middle of the range is used. Applies to the detailed design stage of the app (3) when contingency
+        by design stage is on.
+- key: appraisal.backcheck.boardings_per_route_km
+  label: "Ridership back-check: boardings per route-km a weekday in built systems (0: no reference set)"
+  group: Appraisal
+  unit: boardings per route-km a day
+  used_by:
+    - "appraisal: ridership back-check"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 0
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a
+        low and high from built systems like the project to check its lines against them.
+    - context:
+        mode: brt
+      low: 1800
+      central: 2900
+      high: 8300
+      basis: cited
+      sources:
+        - kogdenko-2011
+      check: secondary
+      rationale: >-
+        Kogdenko (2011, pp. 44, 53, 61–62): about 1,800 boardings per route-km a day in Jakarta, 2,900 in Beijing
+        and 8,300 in Delhi. The low and high are the lowest and highest of the three systems, not a statistical
+        range; a result outside them is unlike every system in the reference set, not wrong.
+- key: appraisal.backcheck.boardings_per_vehicle
+  label: "Ridership back-check: boardings per vehicle in service a weekday in built systems (0: no reference set)"
+  group: Appraisal
+  unit: boardings per vehicle a day
+  used_by:
+    - "appraisal: ridership back-check"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 0
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a
+        low and high from built systems like the project to check its lines against them.
+    - context:
+        mode: bus
+      low: 950
+      central: 950
+      high: 950
+      basis: cited
+      sources:
+        - sida-2006-dhaka-brtc
+      check: secondary
+      rationale: >-
+        Sida Evaluation 06/38 (2006, p. 21): about 950 boardings per bus a day on the BRTC buses in Dhaka. It is
+        one system, so the low and high are that value: widen them with systems like the project.

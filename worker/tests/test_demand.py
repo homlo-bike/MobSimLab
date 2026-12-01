@@ -146,6 +146,9 @@ def test_loads_the_tram_and_the_roads(run: tuple[str, dict[str, Any], list[Any]]
     assert east["alightings"]["day"][0] == 0
     assert sum(east["boardings"]["day"]) == pytest.approx(sum(east["alightings"]["day"]), rel=1e-6)
     assert max(east["load"]["day"]) > 0
+    # The headways the run used come back with the loads, for the frequency adjustment of the ridership.
+    assert set(east["headway_s"]) == {"am", "md", "pm", "ev"}
+    assert east["headway_s"]["am"] and east["headway_s"]["am"] > 0
     stops = result["transit"]["stops"]
     assert sum(s["boardings"] for s in stops.values()) == pytest.approx(
         sum(sum(p["boardings"]["day"]) for p in line["patterns"]), rel=1e-6

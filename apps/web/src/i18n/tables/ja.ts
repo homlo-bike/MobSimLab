@@ -449,4 +449,8 @@ export const tablesJa = {
   "tbl.unrouted.leftOut": "少なくとも除外",
   "nrg.note.countryGrid":
     "独自の値を設定しない限り、電力網の排出強度はプロジェクト国の値です：{year} 年に kWh あたり {value} kg CO2e（Our World in Data、Ember による、CC BY 4.0）。",
+  "cost.x.contingencyStage": "{stage}段階：インフラのP50 {p50}%、P90 {p90}%",
+  "cost.stage.strategic": "戦略",
+  "cost.stage.concept": "概念",
+  "cost.stage.pre_tender": "入札前",
 } satisfies TablesMessages;

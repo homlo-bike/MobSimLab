@@ -25,6 +25,8 @@ export interface PatternLoads {
   alightings: Record<string, number[]>;
   /** Riders on board between consecutive stops. */
   load: Record<string, number[]>;
+  /** The headway in each period the run used, s (null without service); absent in runs made before it. */
+  headway_s?: Record<string, number | null>;
 }
 
 /** The result of a demand run (worker `DemandModel._result`). */

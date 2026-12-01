@@ -891,4 +891,30 @@ export const economicsPt = {
   "apr.prev.mode.bus": "Autocarro ou comboio existente",
   "apr.prev.mode.walk": "A pé ou de bicicleta",
   "apr.prev.mode.new": "Viagens novas",
+  "apr.group.contingency": "Contingência por fase de projeto (tabelas de custos)",
+  "apr.group.ridershipRisk": "Previsão de passageiros: correção e arranque gradual",
+  "apr.group.shadowWage": "Salário sombra: a mão de obra ao seu custo para a economia",
+  "apr.test.ridership-past-rail":
+    "Passageiros como em projetos ferroviários passados: linhas ferroviárias {share} abaixo da previsão",
+  "apr.sw.demandBelow":
+    "O ENPV chega a 0 com {pct} menos passageiros do que o previsto. Os projetos ferroviários passados transportaram cerca de 40 % menos do que o previsto.",
+  "apr.bd.costsHead": "Custos, valor atual",
+  "apr.bd.financial": "A preços pagos",
+  "apr.bd.economic": "Económico",
+  "apr.bd.wageNote":
+    "Os custos económicos contam a parcela de mão de obra ao salário sombra: {wage} contra os salários pagos.",
+  "dem.note.frequency":
+    "Ajustado pela frequência, não uma simulação completa da procura: {n} linhas têm um número de partidas diferente do da simulação, e os seus passageiros acompanham com uma elasticidade de frequência de {e}. Execute de novo o modelo de procura para obter o seu resultado.",
+  "apr.group.backcheck": "Verificação dos passageiros",
+  "apr.bc.title": "Verificação dos passageiros",
+  "apr.bc.note":
+    "Os embarques de cada linha num dia útil face a sistemas construídos do seu modo, da biblioteca de pressupostos. Os embarques contam cada vez que um passageiro entra, incluindo transbordos; as viagens encadeadas contam cada deslocação uma vez (da simulação da procura). Um resultado fora do intervalo não se assemelha a nenhum sistema do conjunto de referência, não é um erro.",
+  "apr.bc.boardings": "Embarques num dia útil",
+  "apr.bc.linked": "Viagens encadeadas num dia útil",
+  "apr.bc.perKm": "Embarques por km de linha por dia",
+  "apr.bc.perVehicle": "Embarques por veículo em serviço por dia",
+  "apr.bc.range": "construído: {low}–{high}",
+  "apr.bc.noRange": "sem conjunto de referência",
+  "apr.bc.above": "Acima de todos os {mode} construídos do conjunto de referência",
+  "apr.bc.below": "Abaixo de todos os {mode} construídos do conjunto de referência",
 } satisfies EconomicsMessages;

@@ -882,4 +882,29 @@ export const economicsTr = {
   "apr.prev.mode.bus": "Mevcut otobüs veya tren",
   "apr.prev.mode.walk": "Yürüyüş veya bisiklet",
   "apr.prev.mode.new": "Yeni yolculuklar",
+  "apr.group.contingency": "Tasarım aşamasına göre beklenmeyen giderler (maliyet tabloları)",
+  "apr.group.ridershipRisk": "Yolcu tahmini: düzeltme ve kademeli artış",
+  "apr.group.shadowWage": "Gölge ücret: emek, ekonomiye maliyetiyle",
+  "apr.test.ridership-past-rail":
+    "Geçmiş raylı sistem projelerindeki gibi yolcu sayısı: raylı hatlarda tahminin {share} altında",
+  "apr.sw.demandBelow":
+    "ENPV, yolcu sayısı tahminin {pct} altında olduğunda 0'a ulaşır. Geçmiş raylı sistem projeleri tahminden yaklaşık %40 daha az yolcu taşıdı.",
+  "apr.bd.costsHead": "Maliyetler, bugünkü değer",
+  "apr.bd.financial": "Ödenen fiyatlarla",
+  "apr.bd.economic": "Ekonomik",
+  "apr.bd.wageNote": "Ekonomik maliyetler emek payını gölge ücretle sayar: ödenen ücretlere karşı {wage}.",
+  "dem.note.frequency":
+    "Sıklığa göre ayarlandı, tam bir talep çalıştırması değil: {n} hat, çalıştırmadakinden farklı sayıda sefer yapıyor ve yolcuları {e} sıklık esnekliğiyle buna uyuyor. Sonucu için talep modelini yeniden çalıştırın.",
+  "apr.group.backcheck": "Yolcu sayısı kontrolü",
+  "apr.bc.title": "Yolcu sayısı kontrolü",
+  "apr.bc.note":
+    "Her hattın hafta içi bir günkü biniş sayısı, varsayım kütüphanesinden kendi türündeki yapılmış sistemlerle karşılaştırılır. Biniş sayısı, aktarmalar dahil, bir yolcunun her bindiği anı sayar; bağlantılı yolculuklar her yolculuğu bir kez sayar (talep çalıştırmasından). Aralığın dışındaki bir sonuç, referans kümesindeki hiçbir sisteme benzemez; hata değildir.",
+  "apr.bc.boardings": "Hafta içi bir günde biniş",
+  "apr.bc.linked": "Hafta içi bir günde bağlantılı yolculuk",
+  "apr.bc.perKm": "Günde güzergâh km başına biniş",
+  "apr.bc.perVehicle": "Günde hizmetteki araç başına biniş",
+  "apr.bc.range": "yapılmış: {low}–{high}",
+  "apr.bc.noRange": "referans kümesi yok",
+  "apr.bc.above": "Referans kümesindeki yapılmış tüm {mode} sistemlerinin üstünde",
+  "apr.bc.below": "Referans kümesindeki yapılmış tüm {mode} sistemlerinin altında",
 } satisfies EconomicsMessages;

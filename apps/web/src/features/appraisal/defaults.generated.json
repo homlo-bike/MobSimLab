@@ -1693,6 +1693,260 @@
      52
     ]
    }
+  },
+  "appraisal.test.ridership_past_rail": {
+   "label": "Standard test, ridership as in past rail projects: share below the forecast",
+   "unit": "share",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ],
+    "tram": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "light_rail": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "metro": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "commuter_rail": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "regional_rail": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "long_distance_rail": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "high_speed_rail": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   }
+  },
+  "appraisal.forecast_correction": {
+   "label": "Forecast correction: factor on the ridership forecast",
+   "unit": "factor",
+   "values": {
+    "*": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.ramp_up.year1": {
+   "label": "Ramp-up: ridership in the first year of operation, share of the full ridership",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.6,
+     0.75,
+     1
+    ]
+   }
+  },
+  "appraisal.ramp_up.year2": {
+   "label": "Ramp-up: ridership in the second year of operation, share of the full ridership",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.8,
+     0.9,
+     1
+    ]
+   }
+  },
+  "appraisal.ramp_up.year3": {
+   "label": "Ramp-up: ridership in the third year of operation, share of the full ridership",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.9,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.shadow_wage_factor": {
+   "label": "Shadow wage factor on the labour share of costs",
+   "unit": "factor",
+   "values": {
+    "*": [
+     0.55,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.labour_share.civil": {
+   "label": "Labour share of construction cost: civil works, stations and depots",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.3,
+     0.4,
+     0.5
+    ]
+   }
+  },
+  "appraisal.labour_share.systems": {
+   "label": "Labour share of construction cost: systems (track, power, signalling)",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.15,
+     0.25,
+     0.35
+    ]
+   }
+  },
+  "appraisal.labour_share.vehicles": {
+   "label": "Labour share of construction cost: vehicles",
+   "unit": "share",
+   "values": {
+    "*": [
+     0,
+     0.05,
+     0.15
+    ]
+   }
+  },
+  "appraisal.labour_share.operating": {
+   "label": "Labour share of operating cost",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.4,
+     0.55,
+     0.7
+    ]
+   }
+  },
+  "appraisal.contingency.by_stage": {
+   "label": "Contingency by design stage: 0 one range for every stage (cost tables), 1 by the design stage",
+   "unit": "category",
+   "values": {
+    "*": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "appraisal.contingency.p50.strategic": {
+   "label": "Contingency by design stage, strategic stage: P50 share of the infrastructure",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.1,
+     0.15,
+     0.2
+    ]
+   }
+  },
+  "appraisal.contingency.p90.strategic": {
+   "label": "Contingency by design stage, strategic stage: P90 share of the infrastructure",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.4,
+     0.5,
+     0.6
+    ]
+   }
+  },
+  "appraisal.contingency.p50.concept": {
+   "label": "Contingency by design stage, concept stage: P50 share of the infrastructure",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.1,
+     0.125,
+     0.15
+    ]
+   }
+  },
+  "appraisal.contingency.p90.concept": {
+   "label": "Contingency by design stage, concept stage: P90 share of the infrastructure",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.25,
+     0.325,
+     0.4
+    ]
+   }
+  },
+  "appraisal.contingency.p50.pre_tender": {
+   "label": "Contingency by design stage, pre-tender stage: P50 share of the infrastructure",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.03,
+     0.05,
+     0.07
+    ]
+   }
+  },
+  "appraisal.contingency.p90.pre_tender": {
+   "label": "Contingency by design stage, pre-tender stage: P90 share of the infrastructure",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.15
+    ]
+   }
+  },
+  "appraisal.backcheck.boardings_per_route_km": {
+   "label": "Ridership back-check: boardings per route-km a weekday in built systems (0: no reference set)",
+   "unit": "boardings per route-km a day",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ],
+    "brt": [
+     1800,
+     2900,
+     8300
+    ]
+   }
+  },
+  "appraisal.backcheck.boardings_per_vehicle": {
+   "label": "Ridership back-check: boardings per vehicle in service a weekday in built systems (0: no reference set)",
+   "unit": "boardings per vehicle a day",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ],
+    "bus": [
+     950,
+     950,
+     950
+    ]
+   }
   }
  }
 }

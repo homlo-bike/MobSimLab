@@ -873,4 +873,30 @@ export const economicsVi = {
   "apr.prev.mode.bus": "Xe buýt hoặc tàu hiện có",
   "apr.prev.mode.walk": "Đi bộ hoặc xe đạp",
   "apr.prev.mode.new": "Chuyến đi mới",
+  "apr.group.contingency": "Dự phòng theo giai đoạn thiết kế (bảng chi phí)",
+  "apr.group.ridershipRisk": "Dự báo lượng hành khách: hiệu chỉnh và tăng dần",
+  "apr.group.shadowWage": "Tiền lương bóng: lao động theo chi phí đối với nền kinh tế",
+  "apr.test.ridership-past-rail":
+    "Lượng hành khách như các dự án đường sắt trước đây: tuyến đường sắt thấp hơn dự báo {share}",
+  "apr.sw.demandBelow":
+    "ENPV đạt 0 khi lượng hành khách thấp hơn dự báo {pct}. Các dự án đường sắt trước đây chở ít hơn dự báo khoảng 40 %.",
+  "apr.bd.costsHead": "Chi phí, giá trị hiện tại",
+  "apr.bd.financial": "Theo giá đã trả",
+  "apr.bd.economic": "Kinh tế",
+  "apr.bd.wageNote":
+    "Chi phí kinh tế tính phần lao động theo tiền lương bóng: {wage} so với tiền lương đã trả.",
+  "dem.note.frequency":
+    "Điều chỉnh theo tần suất, không phải một lần chạy nhu cầu đầy đủ: {n} tuyến chạy số chuyến khác với lần chạy, và lượng hành khách của chúng thay đổi theo với độ co giãn tần suất {e}. Hãy chạy lại mô hình nhu cầu để có kết quả.",
+  "apr.group.backcheck": "Kiểm tra lượng hành khách",
+  "apr.bc.title": "Kiểm tra lượng hành khách",
+  "apr.bc.note":
+    "Lượt lên xe của từng tuyến trong một ngày làm việc so với các hệ thống đã xây dựng cùng loại hình, lấy từ thư viện giả định. Lượt lên xe tính mỗi lần hành khách lên xe, kể cả chuyển tuyến; chuyến đi liên kết tính mỗi hành trình một lần (từ lần chạy nhu cầu). Kết quả nằm ngoài khoảng không giống hệ thống nào trong tập tham chiếu, đó không phải lỗi.",
+  "apr.bc.boardings": "Lượt lên xe một ngày làm việc",
+  "apr.bc.linked": "Chuyến đi liên kết một ngày làm việc",
+  "apr.bc.perKm": "Lượt lên xe trên mỗi km tuyến mỗi ngày",
+  "apr.bc.perVehicle": "Lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày",
+  "apr.bc.range": "đã xây dựng: {low}–{high}",
+  "apr.bc.noRange": "không có tập tham chiếu",
+  "apr.bc.above": "Cao hơn mọi {mode} đã xây dựng trong tập tham chiếu",
+  "apr.bc.below": "Thấp hơn mọi {mode} đã xây dựng trong tập tham chiếu",
 } satisfies EconomicsMessages;

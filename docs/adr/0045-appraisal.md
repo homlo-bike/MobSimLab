@@ -45,8 +45,7 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    (`appraisal.start_year` places year 1). A project setting picks the value set (`appraisal.carbon.set`): the
    World Bank's low and high shadow prices (2024 guidance note: US$ 50 and 100 in 2030 in 2017 dollars, +2.25 %
    a year; the default, as the most used for projects outside Europe; the Monte Carlo run draws between them),
-   UK DESNZ (£280 central in 2030, £2020, +1.51 % a year), the EIB (€250 in 2030, €2016, +5.99 % a year after
-   2030) or none (US DOT since 2025). Each set's value in 2030 is held in 2023 US$ and converted at the
+   UK DESNZ (£280 central in 2030, £2020, +1.51 % a year), the EIB (€250 in 2030, €2016, +5.99 % a year after 2030) or none (US DOT since 2025). Each set's value in 2030 is held in 2023 US$ and converted at the
    exchange rate, not at PPP, since a tonne is valued the same anywhere. The car side is car-km × kg CO2e a
    car-km (`appraisal.car_co2e_kg_per_km`, 0.21 well to wheel, DESNZ 2024); the service side is the energy
    table's electricity × the grid's intensity (the project's own value, else the country's latest from Our World
@@ -93,6 +92,52 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    consumption per person at PPP × each fifth's income share × 5), shown next to the benefit-cost ratio. The
    settings label each country value by its source: entered by the planner, open data for the country, a default
    scaled to the country, or the library's default.
+   **Ridership risk (issue #302).** Ex-post studies find rail ridership well below the forecast (Flyvbjerg et
+   al. 2005; Poole and Samuel 2011, p. 9: 39 % below), so the risk is mostly on the downside. Rather than skew
+   the Monte Carlo range, which would lower every result silently, a standard test **ridership as in past rail
+   projects** runs every line at (1 − `appraisal.test.ridership_past_rail`) of its forecast, 0.4 for the rail
+   modes and 0 for the others, and the switching value of ridership is worded as the share below the forecast at
+   which the ENPV reaches 0. An optional `appraisal.forecast_correction` (1; a project setting the Monte Carlo
+   run keeps) scales ridership in every case for a reference class forecast. **Ramp-up**: the users' benefit,
+   fares and vehicle-km saved of operation years 1 to 3 are multiplied by `appraisal.ramp_up.year1`–`year3` (0.75,
+   0.9, 1; Houston light rail carried about 30 % more in its second year, Arndt et al. 2009, p. 90), drawn in the
+   Monte Carlo run with a tornado bar each. This is the one default that changes existing results: counting the
+   full ridership from the day of opening was an omission.
+   **Shadow wage (issue #303).** The labour share of each cost class (`appraisal.labour_share.civil`, `systems`,
+   `vehicles`, `operating`; contingency by stage takes the civil works' share) is valued at the shadow wage
+   factor instead of the conversion factor: economic cost = cost × [(1 − L) × cf + L × swf] (EU guide 2014,
+   section 2.8.5 and annex IV; ADB 2017, paragraphs 87–94). `appraisal.shadow_wage_factor` is a project setting;
+   until the project sets it, labour takes the conversion factor, so no result changes. The change is reported as
+   `wage` and kept inside the capital, uplift and operating present values, and the present values table shows
+   each cost at the prices paid (discounted at the social rate) next to its economic cost. The operator's view is
+   unchanged.
+   **Contingency by design stage (issue #332).** The cost tables' contingency is one range (`cost.contingency_share`,
+   10 / 25 / 45 % of the infrastructure). With `appraisal.contingency.by_stage` on (off by default, so existing
+   projects keep their results) it follows `appraisal.design_stage`, the app's concept, outline and detailed
+   design stages taken as Evans & Peck's strategic, concept and pre-tender stages, with the P50 and P90 shares
+   `appraisal.contingency.p50|p90.<stage>` (Tan and Makwasha 2010, table 2, p. 8). A triangular range from 0
+   cannot reach a P90 more than 2.33 times its median, and the strategic stage asks for 3.3, so the contingency
+   item is lognormal: its low, central and high in the cost tables are the P10 (P50² ÷ P90), P50 and P90 on the
+   central estimate of the infrastructure, the spending keeps it apart from the civil works, and the appraisal
+   draws it as `input.contingency` with its median at the P50 and its 90th percentile at the P90, the life,
+   labour share and domestic share of the civil works, and one tornado bar. The optimism bias uplift stays
+   separate: it corrects the bias of early estimates as a whole, in the economic case only.
+   **Frequency elasticity (issue #336).** A demand run now returns each pattern's headways with its loads, so
+   the web app knows each line's weekday departures in the run (the period hours over the headway, night left
+   out). When the picked run's line now runs a different number of departures, its boardings, its stops'
+   boardings and its share of the run's users' benefit, car-km and riders by previous mode are multiplied by
+   (departures now ÷ departures in the run) ^ `benefit.ridership.frequency_elasticity` (+0.5, Levinson et al.,
+   Fundamentals of Transportation, p. 106; low 0.3 and high 0.7 are an estimate, TCRP Report 95 is the primary
+   source to read). The run's totals are shared by the run's own boardings, so a line whose frequency did not
+   change keeps its value. The benefit tables say the ridership is adjusted for frequency, not a full demand
+   run. Runs made before this change carry no headways and are not adjusted; a new run replaces the estimate.
+   **Ridership back-check (issue #337).** Each shown line's weekday boardings (the forecast, before ramp-up and
+   the forecast correction) are divided by its route-km and by its vehicles in service at the peak from the cost
+   tables, and set against `appraisal.backcheck.boardings_per_route_km` and `boardings_per_vehicle` for its mode.
+   Only sourced reference sets are in the library: BRT per route-km (Kogdenko 2011: Jakarta, Beijing, Delhi) and
+   buses per vehicle (Sida 2006: Dhaka); every other mode is 0, which shows "no reference set" rather than an
+   invented range. A result outside the range is a note, not an error. Linked trips come from the demand run's
+   public transport trips, shared by boardings, and are labelled apart from boardings.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on
@@ -140,18 +185,18 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    reachable per resident (gain, from the benefit tables) and construction cost, each scored 0–100 between the worst
    and the best line; weights are assumption-library values (equal by default). The planner adds criteria and
    scores lines by hand; they are saved as the drawing kind `appraisal`.
-8. **Parameters** in `assumptions/parameters/appraisal.yaml` (group *Appraisal*), exported by
+8. **Parameters** in `assumptions/parameters/appraisal.yaml` (group _Appraisal_), exported by
    `tools/appraisal/export_defaults.py`, saved as project preferences so they also show in All parameters.
 
 ## Alternatives considered
 
-| Option | Why not |
-|--------|---------|
+| Option                                                             | Why not                                                                                                               |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Two demand runs, with and without the lines, picked by the planner | The product owner was asked; one run gives the comparison automatically and the same skims keep the difference clean. |
-| Rule-of-half on generalised cost skims | The model is a nested logit; the logsum change is the consistent measure and covers mode switching. |
-| Adding land value, earnings and spending impacts | Double counting (EU CBA Guide, UK TAG); they stay as wider context in the benefit tables. |
-| Outranking (PROMETHEE, ELECTRE) for the multi-criteria analysis | Not asked for; the weighted sum is transparent and editable. |
-| Export to XLSX, CSV or PDF | Left out at the product owner's request. |
+| Rule-of-half on generalised cost skims                             | The model is a nested logit; the logsum change is the consistent measure and covers mode switching.                   |
+| Adding land value, earnings and spending impacts                   | Double counting (EU CBA Guide, UK TAG); they stay as wider context in the benefit tables.                             |
+| Outranking (PROMETHEE, ELECTRE) for the multi-criteria analysis    | Not asked for; the weighted sum is transparent and editable.                                                          |
+| Export to XLSX, CSV or PDF                                         | Left out at the product owner's request.                                                                              |
 
 ## Consequences
 

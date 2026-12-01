@@ -875,4 +875,30 @@ export const economicsId = {
   "apr.prev.mode.bus": "Bus atau kereta yang ada",
   "apr.prev.mode.walk": "Jalan kaki atau bersepeda",
   "apr.prev.mode.new": "Perjalanan baru",
+  "apr.group.contingency": "Kontingensi menurut tahap desain (tabel biaya)",
+  "apr.group.ridershipRisk": "Prakiraan penumpang: koreksi dan peningkatan bertahap",
+  "apr.group.shadowWage": "Upah bayangan: tenaga kerja pada biayanya bagi perekonomian",
+  "apr.test.ridership-past-rail":
+    "Penumpang seperti pada proyek kereta api masa lalu: jalur kereta api {share} di bawah prakiraan",
+  "apr.sw.demandBelow":
+    "ENPV mencapai 0 dengan penumpang {pct} di bawah prakiraan. Proyek kereta api masa lalu mengangkut sekitar 40 % lebih sedikit dari prakiraan.",
+  "apr.bd.costsHead": "Biaya, nilai kini",
+  "apr.bd.financial": "Pada harga yang dibayar",
+  "apr.bd.economic": "Ekonomi",
+  "apr.bd.wageNote":
+    "Biaya ekonomi menghitung porsi tenaga kerja dengan upah bayangan: {wage} dibandingkan upah yang dibayar.",
+  "dem.note.frequency":
+    "Disesuaikan untuk frekuensi, bukan proses permintaan penuh: {n} jalur menjalankan jumlah keberangkatan berbeda dari proses itu, dan penumpangnya mengikuti dengan elastisitas frekuensi {e}. Jalankan lagi model permintaan untuk hasilnya.",
+  "apr.group.backcheck": "Pemeriksaan jumlah penumpang",
+  "apr.bc.title": "Pemeriksaan jumlah penumpang",
+  "apr.bc.note":
+    "Naik penumpang setiap jalur pada hari kerja dibandingkan sistem terbangun dari moda yang sama, dari pustaka asumsi. Naik penumpang menghitung setiap kali penumpang naik, termasuk transfer; perjalanan tertaut menghitung setiap perjalanan sekali (dari proses permintaan). Hasil di luar rentang tidak menyerupai sistem mana pun dalam himpunan acuan, bukan kesalahan.",
+  "apr.bc.boardings": "Naik penumpang pada hari kerja",
+  "apr.bc.linked": "Perjalanan tertaut pada hari kerja",
+  "apr.bc.perKm": "Naik penumpang per km rute per hari",
+  "apr.bc.perVehicle": "Naik penumpang per kendaraan yang beroperasi per hari",
+  "apr.bc.range": "terbangun: {low}–{high}",
+  "apr.bc.noRange": "tidak ada himpunan acuan",
+  "apr.bc.above": "Di atas setiap {mode} terbangun dalam himpunan acuan",
+  "apr.bc.below": "Di bawah setiap {mode} terbangun dalam himpunan acuan",
 } satisfies EconomicsMessages;

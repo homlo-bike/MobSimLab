@@ -898,4 +898,30 @@ export const economicsPl = {
   "apr.prev.mode.bus": "Istniejący autobus lub pociąg",
   "apr.prev.mode.walk": "Pieszo lub rowerem",
   "apr.prev.mode.new": "Nowe podróże",
+  "apr.group.contingency": "Rezerwa według etapu projektowania (tabele kosztów)",
+  "apr.group.ridershipRisk": "Prognoza liczby pasażerów: korekta i narastanie",
+  "apr.group.shadowWage": "Cień płacy: praca według jej kosztu dla gospodarki",
+  "apr.test.ridership-past-rail":
+    "Liczba pasażerów jak w dawnych projektach kolejowych: linie kolejowe {share} poniżej prognozy",
+  "apr.sw.demandBelow":
+    "ENPV osiąga 0 przy liczbie pasażerów niższej o {pct} od prognozy. Dawne projekty kolejowe przewiozły około 40 % mniej, niż prognozowano.",
+  "apr.bd.costsHead": "Koszty, wartość bieżąca",
+  "apr.bd.financial": "Po cenach zapłaconych",
+  "apr.bd.economic": "Ekonomiczne",
+  "apr.bd.wageNote":
+    "Koszty ekonomiczne liczą udział pracy według płacy cienia: {wage} wobec płac zapłaconych.",
+  "dem.note.frequency":
+    "Dostosowano do częstotliwości, nie jest to pełny przebieg modelu popytu: {n} linii kursuje z inną liczbą odjazdów niż w przebiegu, a ich liczba pasażerów zmienia się z elastycznością względem częstotliwości {e}. Uruchom model popytu ponownie, aby uzyskać jego wynik.",
+  "apr.group.backcheck": "Kontrola liczby pasażerów",
+  "apr.bc.title": "Kontrola liczby pasażerów",
+  "apr.bc.note":
+    "Wsiadania na każdej linii w dzień roboczy na tle zbudowanych systemów jej rodzaju z biblioteki założeń. Wsiadania liczą każde wejście pasażera, w tym przesiadki; podróże łączone liczą każdą podróż raz (z przebiegu modelu popytu). Wynik poza zakresem nie przypomina żadnego systemu ze zbioru odniesienia, to nie jest błąd.",
+  "apr.bc.boardings": "Wsiadania w dzień roboczy",
+  "apr.bc.linked": "Podróże łączone w dzień roboczy",
+  "apr.bc.perKm": "Wsiadania na km trasy na dobę",
+  "apr.bc.perVehicle": "Wsiadania na pojazd w służbie na dobę",
+  "apr.bc.range": "zbudowane: {low}–{high}",
+  "apr.bc.noRange": "brak zbioru odniesienia",
+  "apr.bc.above": "Powyżej każdego zbudowanego systemu {mode} w zbiorze odniesienia",
+  "apr.bc.below": "Poniżej każdego zbudowanego systemu {mode} w zbiorze odniesienia",
 } satisfies EconomicsMessages;

@@ -468,4 +468,8 @@ export const tablesZu = {
   "tbl.unrouted.leftOut": "Okushiyiwe, okungenani",
   "nrg.note.countryGrid":
     "Ngaphandle uma usetha elakho, amandla okukhishwa kwegridi angawezwe lephrojekthi: {value} kg CO2e nge-kWh ngo-{year} (Our World in Data, kusuka ku-Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Isigaba {stage}: P50 {p50} %, P90 {p90} % yengqalasizinda",
+  "cost.stage.strategic": "Sesu",
+  "cost.stage.concept": "Somqondo",
+  "cost.stage.pre_tender": "Sangaphambi kwethenda",
 } satisfies TablesMessages;

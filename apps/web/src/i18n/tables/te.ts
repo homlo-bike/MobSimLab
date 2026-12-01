@@ -455,4 +455,8 @@ export const tablesTe = {
   "tbl.unrouted.leftOut": "వదిలివేసింది, కనీసం",
   "nrg.note.countryGrid":
     "మీరు సొంత విలువ పెట్టకపోతే, గ్రిడ్ తీవ్రత ప్రాజెక్ట్ దేశానిదే: {year}లో kWhకి {value} kg CO2e (Our World in Data, Ember నుంచి, CC BY 4.0).",
+  "cost.x.contingencyStage": "{stage} దశ: మౌలిక సదుపాయాల P50 {p50} %, P90 {p90} %",
+  "cost.stage.strategic": "వ్యూహాత్మక",
+  "cost.stage.concept": "భావన",
+  "cost.stage.pre_tender": "టెండర్‌కు ముందు",
 } satisfies TablesMessages;

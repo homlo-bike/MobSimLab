@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Beneficio de tiempo de los usuarios: 1 según la corrida de demanda, 2 según los modos anteriores",
     "appraisal.road_deaths.elasticity": "Muertes viales: cuánto eleva la tasa de mortalidad del país el coste de los accidentes",
     "appraisal.shadow_exchange_rate_factor": "Factor del tipo de cambio sombra sobre los costes importados",
-    "appraisal.affordability.trips_month": "Asequibilidad: viajes al mes de un trayecto diario al trabajo"
+    "appraisal.affordability.trips_month": "Asequibilidad: viajes al mes de un trayecto diario al trabajo",
+    "appraisal.test.ridership_past_rail": "Prueba estándar, viajeros como en proyectos ferroviarios pasados: porcentaje por debajo de la previsión",
+    "appraisal.forecast_correction": "Corrección de la previsión: factor sobre la previsión de viajeros",
+    "appraisal.ramp_up.year1": "Puesta en marcha progresiva: viajeros en el primer año de explotación, porcentaje de los viajeros totales",
+    "appraisal.ramp_up.year2": "Puesta en marcha progresiva: viajeros en el segundo año de explotación, porcentaje de los viajeros totales",
+    "appraisal.ramp_up.year3": "Puesta en marcha progresiva: viajeros en el tercer año de explotación, porcentaje de los viajeros totales",
+    "appraisal.shadow_wage_factor": "Factor de salario sombra sobre la parte de mano de obra de los costes",
+    "appraisal.labour_share.civil": "Parte de mano de obra del coste de construcción: obra civil, estaciones y cocheras",
+    "appraisal.labour_share.systems": "Parte de mano de obra del coste de construcción: sistemas (vía, energía, señalización)",
+    "appraisal.labour_share.vehicles": "Parte de mano de obra del coste de construcción: vehículos",
+    "appraisal.labour_share.operating": "Parte de mano de obra del coste de explotación",
+    "appraisal.contingency.by_stage": "Imprevistos por fase de diseño: 0 un solo rango para todas las fases (tablas de costes), 1 según la fase de diseño",
+    "appraisal.contingency.p50.strategic": "Imprevistos por fase de diseño, fase estratégica: porcentaje P50 de la infraestructura",
+    "appraisal.contingency.p90.strategic": "Imprevistos por fase de diseño, fase estratégica: porcentaje P90 de la infraestructura",
+    "appraisal.contingency.p50.concept": "Imprevistos por fase de diseño, fase concepto: porcentaje P50 de la infraestructura",
+    "appraisal.contingency.p90.concept": "Imprevistos por fase de diseño, fase concepto: porcentaje P90 de la infraestructura",
+    "appraisal.contingency.p50.pre_tender": "Imprevistos por fase de diseño, fase previa a la licitación: porcentaje P50 de la infraestructura",
+    "appraisal.contingency.p90.pre_tender": "Imprevistos por fase de diseño, fase previa a la licitación: porcentaje P90 de la infraestructura",
+    "appraisal.backcheck.boardings_per_route_km": "Comprobación de los viajeros: embarques por km de ruta en un día laborable en sistemas construidos (0: sin conjunto de referencia)",
+    "appraisal.backcheck.boardings_per_vehicle": "Comprobación de los viajeros: embarques por vehículo en servicio en un día laborable en sistemas construidos (0: sin conjunto de referencia)",
+    "benefit.ridership.frequency_elasticity": "Viajeros: elasticidad de frecuencia (cambio en los viajeros de una línea ante un cambio en sus salidas)"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ por autobús-km (2023, PPA)",
     "t CO2e per km": "t CO2e por km",
     "t CO2e per station": "t CO2e por estación",
-    "kg CO2e per vehicle-km": "kg CO2e por vehículo-km"
+    "kg CO2e per vehicle-km": "kg CO2e por vehículo-km",
+    "boardings per route-km a day": "embarques por km de línea al día",
+    "boardings per vehicle a day": "embarques por vehículo en servicio al día"
   }
 }

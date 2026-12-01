@@ -452,4 +452,8 @@ export const tablesUr = {
   "tbl.unrouted.leftOut": "چھوڑا گیا، کم از کم",
   "nrg.note.countryGrid":
     "جب تک آپ اپنی قدر مقرر نہ کریں، گرڈ کی شدت منصوبے کے ملک کی ہے: {year} میں {value} کلوگرام CO2e فی کلوواٹ گھنٹہ (Our World in Data، Ember سے، CC BY 4.0)۔",
+  "cost.x.contingencyStage": "{stage} مرحلہ: بنیادی ڈھانچے کا P50 {p50} %، P90 {p90} %",
+  "cost.stage.strategic": "حکمتِ عملی",
+  "cost.stage.concept": "تصور",
+  "cost.stage.pre_tender": "ٹینڈر سے پہلے",
 } satisfies TablesMessages;

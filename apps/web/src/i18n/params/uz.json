@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Foydalanuvchilarning vaqt foydasi: 1 talab hisobidan, 2 avvalgi usullardan",
     "appraisal.road_deaths.elasticity": "Yo‘l-transport o‘limi: mamlakatdagi o‘lim darajasi baxtsiz hodisa xarajatlarini qanchaga oshiradi",
     "appraisal.shadow_exchange_rate_factor": "Import qilinadigan xarajatlar uchun soya almashuv kursi koeffitsiyenti",
-    "appraisal.affordability.trips_month": "Hamyonbop narx: har kuni ishga qatnashning oyiga safarlar soni"
+    "appraisal.affordability.trips_month": "Hamyonbop narx: har kuni ishga qatnashning oyiga safarlar soni",
+    "appraisal.test.ridership_past_rail": "Standart sinov, oldingi temir yo‘l loyihalaridagidek yo‘lovchilar soni: prognozdan past ulush",
+    "appraisal.forecast_correction": "Prognozni tuzatish: yo‘lovchilar prognoziga koeffitsiyent",
+    "appraisal.ramp_up.year1": "Bosqichma-bosqich o‘sish: ekspluatatsiyaning birinchi yilidagi yo‘lovchilar, to‘liq yo‘lovchilar ulushi",
+    "appraisal.ramp_up.year2": "Bosqichma-bosqich o‘sish: ekspluatatsiyaning ikkinchi yilidagi yo‘lovchilar, to‘liq yo‘lovchilar ulushi",
+    "appraisal.ramp_up.year3": "Bosqichma-bosqich o‘sish: ekspluatatsiyaning uchinchi yilidagi yo‘lovchilar, to‘liq yo‘lovchilar ulushi",
+    "appraisal.shadow_wage_factor": "Xarajatlardagi mehnat ulushiga soya ish haqi koeffitsiyenti",
+    "appraisal.labour_share.civil": "Qurilish xarajatidagi mehnat ulushi: fuqarolik ishlari, bekatlar va depolar",
+    "appraisal.labour_share.systems": "Qurilish xarajatidagi mehnat ulushi: tizimlar (yo‘l, elektr ta’minoti, signalizatsiya)",
+    "appraisal.labour_share.vehicles": "Qurilish xarajatidagi mehnat ulushi: transport vositalari",
+    "appraisal.labour_share.operating": "Ekspluatatsiya xarajatidagi mehnat ulushi",
+    "appraisal.contingency.by_stage": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar: 0 barcha bosqichlar uchun bitta oraliq (xarajat jadvallari), 1 loyihalash bosqichi bo‘yicha",
+    "appraisal.contingency.p50.strategic": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, strategik bosqichi: infratuzilmaning P50 ulushi",
+    "appraisal.contingency.p90.strategic": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, strategik bosqichi: infratuzilmaning P90 ulushi",
+    "appraisal.contingency.p50.concept": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, konsepsiya bosqichi: infratuzilmaning P50 ulushi",
+    "appraisal.contingency.p90.concept": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, konsepsiya bosqichi: infratuzilmaning P90 ulushi",
+    "appraisal.contingency.p50.pre_tender": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, tenderdan oldin bosqichi: infratuzilmaning P50 ulushi",
+    "appraisal.contingency.p90.pre_tender": "Loyihalash bosqichi bo‘yicha kutilmagan xarajatlar, tenderdan oldin bosqichi: infratuzilmaning P90 ulushi",
+    "appraisal.backcheck.boardings_per_route_km": "Yo‘lovchilar sonini tekshirish: qurilgan tizimlarda ish kuni marshrut kilometriga chiqishlar (0: havola to‘plami yo‘q)",
+    "appraisal.backcheck.boardings_per_vehicle": "Yo‘lovchilar sonini tekshirish: qurilgan tizimlarda ish kuni xizmatdagi transport vositasiga chiqishlar (0: havola to‘plami yo‘q)",
+    "benefit.ridership.frequency_elasticity": "Yo‘lovchilar soni: chastota elastikligi (liniya reyslari o‘zgarganda uning yo‘lovchilarining o‘zgarishi)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ bir avtobus-km ga (2023, PPP)",
     "t CO2e per km": "t CO2e bir km ga",
     "t CO2e per station": "t CO2e bir bekatga",
-    "kg CO2e per vehicle-km": "kg CO2e bir transport-kmga"
+    "kg CO2e per vehicle-km": "kg CO2e bir transport-kmga",
+    "boardings per route-km a day": "kuniga yoʻnalishning bir km iga chiqishlar",
+    "boardings per vehicle a day": "kuniga xizmatdagi transport vositasiga chiqishlar"
   }
 }

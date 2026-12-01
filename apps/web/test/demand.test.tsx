@@ -20,7 +20,14 @@ import type { Estimate } from "../src/features/benefits/model";
 import { DemandSection } from "../src/features/demand/DemandSection";
 import { CalibrationResult, observedForRun, parseCountsCsv } from "../src/features/demand/Calibration";
 import type { Calibration } from "../src/features/demand/api";
-import { demandRidership, demandStopBoardings, withDemandRidership } from "../src/features/demand/ridership";
+import {
+  demandRidership,
+  demandStopBoardings,
+  withDemandRidership,
+  withFrequency,
+} from "../src/features/demand/ridership";
+import { appraisalLines } from "../src/features/appraisal/inputs";
+import { paramValue } from "../src/features/benefits/params";
 import { loadZoneData, zoneTiles } from "../src/features/demand/load";
 import {
   activeZones,
@@ -778,6 +785,62 @@ describe("demand model ridership in the project", () => {
     expect(inEnglish(out.notes).at(-1)).toMatch(/demand model run .* \(uncalibrated\)/);
     // A run without any of the estimate's lines leaves it as it is.
     expect(withDemandRidership(est, { ...r, lines: { other: 5 } }, undefined)).toBe(est);
+  });
+
+  it("moves a line's ridership with the frequency elasticity when its timetable changed since the run (#336)", () => {
+    const res = result();
+    // 2 h at 10 min, 7 h at 15 min, 3 h at 10 min and 4 h at 20 min: 12 + 28 + 18 + 12 = 70 departures.
+    res.transit.lines[0]!.patterns[0]!.headway_s = { am: 600, md: 900, pm: 600, ev: 1200 };
+    const r = demandRidership("r1", "2026-11-16T08:01:00Z", res);
+    expect(r.departures).toEqual({ "rail:T1": 70 });
+    // Twice the departures at an elasticity of 0.5: 120 × 2^0.5.
+    const out = withFrequency(r, { "rail:T1": 140 }, 0.5);
+    expect(out.lines["rail:T1"]).toBeCloseTo(120 * Math.SQRT2, 6);
+    expect(out.stations["rail:T1"]!.West).toBeCloseTo(120 * Math.SQRT2, 6);
+    expect(out.stops.West).toBeCloseTo(120 * Math.SQRT2, 6);
+    expect(out.frequency).toEqual({ "rail:T1": Math.SQRT2 });
+    // The same departures, a line no longer run, or a run without headways leave the run as it is.
+    expect(withFrequency(r, { "rail:T1": 70 }, 0.5)).toBe(r);
+    expect(withFrequency(r, {}, 0.5)).toBe(r);
+    const old = demandRidership("r0", null, result());
+    expect(old.departures).toBeNull();
+    expect(withFrequency(old, { "rail:T1": 140 }, 0.5)).toBe(old);
+    // The benefit estimate says it is adjusted, not a full run.
+    const est: Estimate = {
+      rows: [row("rail:T1", "line", "tram", [50, 100, 200])],
+      notes: [],
+      draws: 200,
+      stations: {},
+    };
+    const notes = inEnglish(withDemandRidership(est, out, undefined).notes);
+    expect(notes.at(-1)).toMatch(
+      /^Adjusted for frequency, not a full demand run: 1 lines .* elasticity of 0.5/,
+    );
+    // The library's central value is Levinson's +0.5.
+    expect(paramValue("benefit.ridership.frequency_elasticity", "*", undefined)).toEqual([0.3, 0.5, 0.7]);
+  });
+
+  it("shares the run's users' benefit by the run's boardings and moves it with a line's frequency (#336)", () => {
+    const base = demandRidership("r1", null, result());
+    const r = {
+      ...base,
+      lines: { a: 100, b: 100 },
+      appraisal: { ...base.appraisal!, user_benefit: 1000, car_vehicle_km_saved: 400 },
+      departures: { a: 50, b: 50 },
+    };
+    const out = withFrequency(r, { a: 200, b: 50 }, 0.5);
+    const est = {
+      rows: [row("a", "line", "tram", [100, 100, 100]), row("b", "line", "tram", [100, 100, 100])],
+      notes: [],
+      draws: 200,
+      stations: {},
+    } as Estimate;
+    const lines = appraisalLines(null, est, out, undefined, undefined);
+    const get = (id: string) => lines.find((l) => l.id === id)!;
+    // Each line had half the run's boardings; a now runs four times the departures, so at 0.5 its share doubles.
+    expect(get("a").userDay).toBeCloseTo(1000, 6);
+    expect(get("b").userDay).toBeCloseTo(500, 6);
+    expect(get("a").carKmDay).toBeCloseTo(400, 6);
   });
 
   it("lets the planner use a run for the project's ridership and go back", async () => {

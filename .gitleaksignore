@@ -10,3 +10,8 @@
 37e2b1c30b49c71f8ee38e49b1a9744ae13415ae:assumptions/parameters/appraisal.yaml:generic-api-key:137
 # The car CO2e parameter name in the appraisal country-fit commit (#300, #301, #334); not a secret.
 33653cc9012d0f723e7fcfd8ce4ef694228270d9:assumptions/parameters/appraisal.yaml:generic-api-key:1007
+# The contingency-by-stage parameter names in the ridership and cost risk commit (#302, #303, #332); not secrets.
+cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:generic-api-key:3254
+cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:generic-api-key:3274
+cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:generic-api-key:3334
+cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:generic-api-key:3354

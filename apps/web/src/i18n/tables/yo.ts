@@ -453,4 +453,8 @@ export const tablesYo = {
   "tbl.unrouted.leftOut": "Tí a fi sílẹ̀, ó kéré tán",
   "nrg.note.countryGrid":
     "Àyàfi tí o bá ṣètò tìrẹ, agbára èéfín grid jẹ́ ti orílẹ̀-èdè iṣẹ́ náà: kg {value} CO2e fún kWh kọ̀ọ̀kan ní {year} (Our World in Data, láti Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Ìpele {stage}: P50 {p50} %, P90 {p90} % ti àwọn ohun amáyédẹrùn",
+  "cost.stage.strategic": "Ọgbọ́n",
+  "cost.stage.concept": "Èrò",
+  "cost.stage.pre_tender": "Ṣáájú ìgbóguntà",
 } satisfies TablesMessages;

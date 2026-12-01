@@ -448,4 +448,8 @@ export const tablesFa = {
   "tbl.unrouted.leftOut": "کنارگذاشته، دست‌کم",
   "nrg.note.countryGrid":
     "اگر مقدار خودتان را تعیین نکنید، شدت انتشار شبکه برق از آنِ کشور پروژه است: {value} کیلوگرم CO2e برای هر کیلووات‌ساعت در {year} (Our World in Data، از Ember، CC BY 4.0).",
+  "cost.x.contingencyStage": "مرحله {stage}: P50 {p50} %، P90 {p90} % از زیرساخت",
+  "cost.stage.strategic": "راهبردی",
+  "cost.stage.concept": "طرح مفهومی",
+  "cost.stage.pre_tender": "پیش از مناقصه",
 } satisfies TablesMessages;

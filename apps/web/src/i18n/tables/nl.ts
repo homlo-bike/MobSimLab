@@ -457,4 +457,8 @@ export const tablesNl = {
   "tbl.unrouted.leftOut": "Weggelaten, minstens",
   "nrg.note.countryGrid":
     "Tenzij u een eigen waarde instelt, is de intensiteit van het stroomnet die van het projectland: {value} kg CO2e per kWh in {year} (Our World in Data, op basis van Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Fase {stage}: P50 {p50} %, P90 {p90} % van de infrastructuur",
+  "cost.stage.strategic": "Strategisch",
+  "cost.stage.concept": "Concept",
+  "cost.stage.pre_tender": "Vóór aanbesteding",
 } satisfies TablesMessages;

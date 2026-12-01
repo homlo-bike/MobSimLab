@@ -882,4 +882,30 @@ export const economicsHa = {
   "apr.prev.mode.bus": "Bas ko jirgin ƙasa da ake da shi",
   "apr.prev.mode.walk": "Tafiya da ƙafa ko keke",
   "apr.prev.mode.new": "Sababbin tafiye-tafiye",
+  "apr.group.contingency": "Kuɗin ko-ta-kwana bisa matakin zane (teburan kuɗi)",
+  "apr.group.ridershipRisk": "Hasashen fasinjoji: gyara da ƙaruwa a hankali",
+  "apr.group.shadowWage": "Albashin inuwa: ƙwadago a kuɗinsa ga tattalin arziki",
+  "apr.test.ridership-past-rail":
+    "Fasinjoji kamar na ayyukan jirgin ƙasa na baya: layukan jirgin ƙasa {share} ƙasa da hasashe",
+  "apr.sw.demandBelow":
+    "ENPV yana kai 0 idan fasinjoji sun yi {pct} ƙasa da hasashe. Ayyukan jirgin ƙasa na baya sun ɗauki kusan kashi 40 % ƙasa da hasashe.",
+  "apr.bd.costsHead": "Kuɗaɗe, ƙimar yanzu",
+  "apr.bd.financial": "A farashin da aka biya",
+  "apr.bd.economic": "Na tattalin arziki",
+  "apr.bd.wageNote":
+    "Kuɗaɗen tattalin arziki suna ƙidaya kason ƙwadago a albashin inuwa: {wage} idan aka kwatanta da albashin da aka biya.",
+  "dem.note.frequency":
+    "An daidaita da yawan zirga-zirga, ba cikakken gwajin buƙata ba: layuka {n} suna gudanar da adadin tashi daban da na gwajin, kuma fasinjojinsu suna bi da sassaucin yawan zirga-zirga na {e}. Sake gudanar da samfurin buƙata don sakamakonsa.",
+  "apr.group.backcheck": "Binciken yawan fasinjoji",
+  "apr.bc.title": "Binciken yawan fasinjoji",
+  "apr.bc.note":
+    "Hawan kowane layi a ranar aiki idan aka kwatanta da tsare-tsaren da aka gina na hanyarsa, daga ɗakin karatun zato. Hawa yana ƙidaya duk lokacin da fasinja ya hau, har da canjin abin hawa; tafiye-tafiyen da aka haɗa suna ƙidaya kowace tafiya sau ɗaya (daga gwajin buƙata). Sakamakon da ya fita daga kewaye bai yi kama da kowane tsari a cikin rukunin tunani ba, ba kuskure ba ne.",
+  "apr.bc.boardings": "Hawa a ranar aiki",
+  "apr.bc.linked": "Tafiye-tafiyen da aka haɗa a ranar aiki",
+  "apr.bc.perKm": "Hawa a kowane km na hanya a rana",
+  "apr.bc.perVehicle": "Hawa a kowane abin hawa mai aiki a rana",
+  "apr.bc.range": "da aka gina: {low}–{high}",
+  "apr.bc.noRange": "babu rukunin tunani",
+  "apr.bc.above": "Sama da duk {mode} da aka gina a cikin rukunin tunani",
+  "apr.bc.below": "Ƙasa da duk {mode} da aka gina a cikin rukunin tunani",
 } satisfies EconomicsMessages;

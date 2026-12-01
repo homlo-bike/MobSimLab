@@ -485,6 +485,8 @@ class DemandModel:
             for pi, pat in enumerate(line.patterns):
                 n = len(pat.stops)
                 out: dict[str, Any] = {"stops": [t.stop_ids[s] for s in pat.stops]}
+                # The headways the run used, so that a later timetable can be compared with them.
+                out["headway_s"] = {p: pat.headway_s.get(p) for p in ("am", "md", "pm", "ev")}
                 for key in ("boardings", "alightings", "load"):
                     out[key] = {}
                 day_on, day_off, day_load = np.zeros(n), np.zeros(n), np.zeros(max(n - 1, 0))

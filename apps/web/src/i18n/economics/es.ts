@@ -894,4 +894,30 @@ export const economicsEs = {
   "apr.prev.mode.bus": "Autobús o tren existente",
   "apr.prev.mode.walk": "A pie o en bicicleta",
   "apr.prev.mode.new": "Viajes nuevos",
+  "apr.group.contingency": "Imprevistos por fase de diseño (tablas de costes)",
+  "apr.group.ridershipRisk": "Previsión de viajeros: corrección y puesta en marcha progresiva",
+  "apr.group.shadowWage": "Salario sombra: la mano de obra a su coste para la economía",
+  "apr.test.ridership-past-rail":
+    "Viajeros como en proyectos ferroviarios pasados: líneas ferroviarias {share} por debajo de la previsión",
+  "apr.sw.demandBelow":
+    "El VAN económico (ENPV) llega a 0 con {pct} menos de viajeros que en la previsión. Los proyectos ferroviarios pasados transportaron alrededor de un 40 % menos de lo previsto.",
+  "apr.bd.costsHead": "Costes, valor actual",
+  "apr.bd.financial": "A precios pagados",
+  "apr.bd.economic": "Económico",
+  "apr.bd.wageNote":
+    "Los costes económicos cuentan la parte de mano de obra al salario sombra: {wage} frente a los salarios pagados.",
+  "dem.note.frequency":
+    "Ajustado por frecuencia, no una simulación de demanda completa: {n} líneas funcionan con un número de salidas distinto al de la simulación, y sus viajeros siguen con una elasticidad de frecuencia de {e}. Vuelva a ejecutar el modelo de demanda para obtener su resultado.",
+  "apr.group.backcheck": "Comprobación de los viajeros",
+  "apr.bc.title": "Comprobación de los viajeros",
+  "apr.bc.note":
+    "Los embarques de cada línea en un día laborable frente a sistemas construidos de su modo, de la biblioteca de supuestos. Los embarques cuentan cada vez que un viajero sube, incluidos los transbordos; los viajes encadenados cuentan cada trayecto una vez (de la simulación de demanda). Un resultado fuera del rango no se parece a ningún sistema del conjunto de referencia, no es un error.",
+  "apr.bc.boardings": "Embarques en un día laborable",
+  "apr.bc.linked": "Viajes encadenados en un día laborable",
+  "apr.bc.perKm": "Embarques por km de ruta al día",
+  "apr.bc.perVehicle": "Embarques por vehículo en servicio al día",
+  "apr.bc.range": "construido: {low}–{high}",
+  "apr.bc.noRange": "sin conjunto de referencia",
+  "apr.bc.above": "Por encima de todos los {mode} construidos del conjunto de referencia",
+  "apr.bc.below": "Por debajo de todos los {mode} construidos del conjunto de referencia",
 } satisfies EconomicsMessages;

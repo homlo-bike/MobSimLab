@@ -18,6 +18,7 @@ import { distanceKm } from "../../map/geo";
 import { activePlugins } from "../../plugins/registry";
 import type { FerryLine } from "../tables/ferries";
 import { ropewayParam, type RopewayLine } from "../tables/ropeways";
+import { stageContingency } from "../appraisal/model";
 
 /** Kinds of construction cost; the first seven are the alignment by construction type. */
 export type Category =
@@ -115,6 +116,11 @@ export interface CostItem {
    * shared by all of its mode's lines.
    */
   parts?: { quantity: number; lines: string[] }[];
+  /**
+   * Contingency by design stage only (#332): the amount is low, central and high as the 10th, 50th and 90th
+   * percentile of a lognormal spread, which the appraisal draws on its own.
+   */
+  lognormal?: boolean;
 }
 
 /** A line of the project with what it runs. */
@@ -858,6 +864,8 @@ export function estimate(input: EstimateInput): Estimate {
   const modes = [...new Set([...items.map((x) => x.mode), ...lines.map((l) => l.mode)])];
   const eng = v("cost.engineering_share", "*");
   const cont = v("cost.contingency_share", "*");
+  // Contingency by design stage: the stage's P10, P50 and P90 on the central estimate of the infrastructure.
+  const byStage = stageContingency(input.prefs);
   const upkeep = v("cost.opex.infrastructure_share", "*");
   const overhead = v("cost.opex.overhead_share", "*");
   const INFRA = new Set<Category>([
@@ -909,18 +917,38 @@ export function estimate(input: EstimateInput): Estimate {
         param: "cost.engineering_share",
         ...shared,
       });
-      items.push({
-        category: "contingency",
-        mode,
-        line,
-        label: t("cost.x.ofInfra", { pct: pct(cont) }),
-        quantity: 1,
-        unit: "",
-        rate: prod(base, cont),
-        amount: prod(base, cont),
-        param: "cost.contingency_share",
-        ...shared,
-      });
+      if (byStage) {
+        const amount = mul(byStage.shares, base[1]);
+        items.push({
+          category: "contingency",
+          mode,
+          line,
+          label: t("cost.x.contingencyStage", {
+            stage: t(`cost.stage.${byStage.stage}` as MessageKey),
+            p50: Math.round(byStage.shares[1] * 1000) / 10,
+            p90: Math.round(byStage.shares[2] * 1000) / 10,
+          }),
+          quantity: 1,
+          unit: "",
+          rate: amount,
+          amount,
+          param: null,
+          lognormal: true,
+          ...shared,
+        });
+      } else
+        items.push({
+          category: "contingency",
+          mode,
+          line,
+          label: t("cost.x.ofInfra", { pct: pct(cont) }),
+          quantity: 1,
+          unit: "",
+          rate: prod(base, cont),
+          amount: prod(base, cont),
+          param: "cost.contingency_share",
+          ...shared,
+        });
       items.push({
         category: "maintenance",
         mode,

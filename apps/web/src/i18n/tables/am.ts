@@ -449,4 +449,8 @@ export const tablesAm = {
   "tbl.unrouted.leftOut": "የተተወ፣ ቢያንስ",
   "nrg.note.countryGrid":
     "የራስዎን ካላዘጋጁ፣ የኃይል መረቡ ጥንካሬ የፕሮጀክቱ ሀገር ነው፡ በ{year} {value} kg CO2e በkWh (Our World in Data፣ ከEmber፣ CC BY 4.0)።",
+  "cost.x.contingencyStage": "የ{stage} ደረጃ፦ የመሠረተ ልማቱ P50 {p50} %፣ P90 {p90} %",
+  "cost.stage.strategic": "ስልታዊ",
+  "cost.stage.concept": "ጽንሰ-ሐሳብ",
+  "cost.stage.pre_tender": "ከጨረታ በፊት",
 } satisfies TablesMessages;

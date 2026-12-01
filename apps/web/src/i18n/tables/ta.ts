@@ -462,4 +462,8 @@ export const tablesTa = {
   "tbl.unrouted.leftOut": "விடுபட்டது, குறைந்தது",
   "nrg.note.countryGrid":
     "நீங்கள் சொந்த மதிப்பை அமைக்காவிட்டால், மின்கட்டமைப்பின் தீவிரம் திட்ட நாட்டினுடையது: {year}-இல் kWh-க்கு {value} kg CO2e (Our World in Data, Ember-இலிருந்து, CC BY 4.0).",
+  "cost.x.contingencyStage": "{stage} கட்டம்: உள்கட்டமைப்பின் P50 {p50} %, P90 {p90} %",
+  "cost.stage.strategic": "உத்திசார்",
+  "cost.stage.concept": "கருத்துரு",
+  "cost.stage.pre_tender": "ஒப்பந்தப்புள்ளிக்கு முந்தைய",
 } satisfies TablesMessages;

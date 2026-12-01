@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Korzyść czasowa użytkowników: 1 z przebiegu modelu popytu, 2 z poprzednich środków transportu",
     "appraisal.road_deaths.elasticity": "Ofiary śmiertelne na drogach: jak bardzo wskaźnik zgonów w kraju podnosi koszt wypadków",
     "appraisal.shadow_exchange_rate_factor": "Współczynnik kursu cienia dla kosztów importowanych",
-    "appraisal.affordability.trips_month": "Przystępność cenowa: przejazdy miesięcznie przy codziennym dojeździe do pracy"
+    "appraisal.affordability.trips_month": "Przystępność cenowa: przejazdy miesięcznie przy codziennym dojeździe do pracy",
+    "appraisal.test.ridership_past_rail": "Test standardowy, liczba pasażerów jak w dawnych projektach kolejowych: udział poniżej prognozy",
+    "appraisal.forecast_correction": "Korekta prognozy: współczynnik prognozy liczby pasażerów",
+    "appraisal.ramp_up.year1": "Narastanie: liczba pasażerów w pierwszym roku eksploatacji, udział pełnej liczby pasażerów",
+    "appraisal.ramp_up.year2": "Narastanie: liczba pasażerów w drugim roku eksploatacji, udział pełnej liczby pasażerów",
+    "appraisal.ramp_up.year3": "Narastanie: liczba pasażerów w trzecim roku eksploatacji, udział pełnej liczby pasażerów",
+    "appraisal.shadow_wage_factor": "Współczynnik płacy cienia dla udziału pracy w kosztach",
+    "appraisal.labour_share.civil": "Udział pracy w koszcie budowy: roboty ziemne i inżynieryjne, stacje i zajezdnie",
+    "appraisal.labour_share.systems": "Udział pracy w koszcie budowy: systemy (tor, zasilanie, sterowanie ruchem)",
+    "appraisal.labour_share.vehicles": "Udział pracy w koszcie budowy: pojazdy",
+    "appraisal.labour_share.operating": "Udział pracy w koszcie eksploatacji",
+    "appraisal.contingency.by_stage": "Rezerwa według etapu projektowania: 0 jeden przedział dla każdego etapu (tabele kosztów), 1 według etapu projektowania",
+    "appraisal.contingency.p50.strategic": "Rezerwa według etapu projektowania, etap strategiczny: udział P50 infrastruktury",
+    "appraisal.contingency.p90.strategic": "Rezerwa według etapu projektowania, etap strategiczny: udział P90 infrastruktury",
+    "appraisal.contingency.p50.concept": "Rezerwa według etapu projektowania, etap koncepcyjny: udział P50 infrastruktury",
+    "appraisal.contingency.p90.concept": "Rezerwa według etapu projektowania, etap koncepcyjny: udział P90 infrastruktury",
+    "appraisal.contingency.p50.pre_tender": "Rezerwa według etapu projektowania, etap przedprzetargowy: udział P50 infrastruktury",
+    "appraisal.contingency.p90.pre_tender": "Rezerwa według etapu projektowania, etap przedprzetargowy: udział P90 infrastruktury",
+    "appraisal.backcheck.boardings_per_route_km": "Kontrola liczby pasażerów: wsiadania na km trasy w dzień roboczy w zbudowanych systemach (0: brak zbioru odniesienia)",
+    "appraisal.backcheck.boardings_per_vehicle": "Kontrola liczby pasażerów: wsiadania na pojazd w służbie w dzień roboczy w zbudowanych systemach (0: brak zbioru odniesienia)",
+    "benefit.ridership.frequency_elasticity": "Liczba pasażerów: elastyczność względem częstotliwości (zmiana liczby pasażerów linii przy zmianie jej odjazdów)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ za autobusokilometr (2023, PPP)",
     "t CO2e per km": "t CO2e na km",
     "t CO2e per station": "t CO2e na stację",
-    "kg CO2e per vehicle-km": "kg CO2e na pojazdokilometr"
+    "kg CO2e per vehicle-km": "kg CO2e na pojazdokilometr",
+    "boardings per route-km a day": "wsiadania na km linii na dobę",
+    "boardings per vehicle a day": "wsiadania na pojazd w służbie na dobę"
   }
 }

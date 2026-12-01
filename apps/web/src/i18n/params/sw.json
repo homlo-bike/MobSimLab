@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Manufaa ya muda kwa watumiaji: 1 kutoka uendeshaji wa mahitaji, 2 kutoka njia za awali",
     "appraisal.road_deaths.elasticity": "Vifo vya barabarani: kiwango cha vifo cha nchi kinavyopandisha gharama za ajali",
     "appraisal.shadow_exchange_rate_factor": "Kigezo cha kiwango cha ubadilishaji cha kivuli kwa gharama za kuagiza kutoka nje",
-    "appraisal.affordability.trips_month": "Uwezo wa kumudu gharama: safari kwa mwezi za safari ya kila siku ya kwenda kazini"
+    "appraisal.affordability.trips_month": "Uwezo wa kumudu gharama: safari kwa mwezi za safari ya kila siku ya kwenda kazini",
+    "appraisal.test.ridership_past_rail": "Jaribio la kawaida, abiria kama katika miradi ya reli iliyopita: sehemu iliyo chini ya makadirio",
+    "appraisal.forecast_correction": "Marekebisho ya makadirio: kigezo juu ya makadirio ya abiria",
+    "appraisal.ramp_up.year1": "Ongezeko la taratibu: abiria katika mwaka wa kwanza wa uendeshaji, sehemu ya abiria kamili",
+    "appraisal.ramp_up.year2": "Ongezeko la taratibu: abiria katika mwaka wa pili wa uendeshaji, sehemu ya abiria kamili",
+    "appraisal.ramp_up.year3": "Ongezeko la taratibu: abiria katika mwaka wa tatu wa uendeshaji, sehemu ya abiria kamili",
+    "appraisal.shadow_wage_factor": "Kigezo cha mshahara kivuli kwenye sehemu ya kazi ya gharama",
+    "appraisal.labour_share.civil": "Sehemu ya kazi ya gharama ya ujenzi: kazi za kiraia, vituo na maghala",
+    "appraisal.labour_share.systems": "Sehemu ya kazi ya gharama ya ujenzi: mifumo (reli, nishati, ishara)",
+    "appraisal.labour_share.vehicles": "Sehemu ya kazi ya gharama ya ujenzi: magari",
+    "appraisal.labour_share.operating": "Sehemu ya kazi ya gharama ya uendeshaji",
+    "appraisal.contingency.by_stage": "Fedha za dharura kwa hatua ya usanifu: 0 masafa moja kwa kila hatua (majedwali ya gharama), 1 kwa hatua ya usanifu",
+    "appraisal.contingency.p50.strategic": "Fedha za dharura kwa hatua ya usanifu, hatua ya kimkakati: sehemu ya P50 ya miundombinu",
+    "appraisal.contingency.p90.strategic": "Fedha za dharura kwa hatua ya usanifu, hatua ya kimkakati: sehemu ya P90 ya miundombinu",
+    "appraisal.contingency.p50.concept": "Fedha za dharura kwa hatua ya usanifu, hatua ya dhana: sehemu ya P50 ya miundombinu",
+    "appraisal.contingency.p90.concept": "Fedha za dharura kwa hatua ya usanifu, hatua ya dhana: sehemu ya P90 ya miundombinu",
+    "appraisal.contingency.p50.pre_tender": "Fedha za dharura kwa hatua ya usanifu, hatua ya kabla ya zabuni: sehemu ya P50 ya miundombinu",
+    "appraisal.contingency.p90.pre_tender": "Fedha za dharura kwa hatua ya usanifu, hatua ya kabla ya zabuni: sehemu ya P90 ya miundombinu",
+    "appraisal.backcheck.boardings_per_route_km": "Ukaguzi wa idadi ya abiria: upandaji kwa km ya njia siku ya kazi katika mifumo iliyojengwa (0: hakuna seti ya marejeo)",
+    "appraisal.backcheck.boardings_per_vehicle": "Ukaguzi wa idadi ya abiria: upandaji kwa gari linalotoa huduma siku ya kazi katika mifumo iliyojengwa (0: hakuna seti ya marejeo)",
+    "benefit.ridership.frequency_elasticity": "Idadi ya abiria: unyumbufu wa masafa (badiliko la abiria wa njia kwa badiliko la safari zake)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ kwa kila basi-km (2023, PPP)",
     "t CO2e per km": "t CO2e kwa kila km",
     "t CO2e per station": "t CO2e kwa kila kituo",
-    "kg CO2e per vehicle-km": "kg CO2e kwa gari-km"
+    "kg CO2e per vehicle-km": "kg CO2e kwa gari-km",
+    "boardings per route-km a day": "upandaji kwa km ya njia kwa siku",
+    "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku"
   }
 }
