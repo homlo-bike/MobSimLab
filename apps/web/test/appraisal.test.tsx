@@ -717,7 +717,8 @@ describe("worked example: what riders used before (#313, #335)", () => {
     const acc =
       paramValue("appraisal.external.accidents", "*", undefined)[1] *
       transferFactor("accidents", central, i) *
-      (2000 / 6000 + (150 / 6000) * paramValue("appraisal.prev.external.minibus.accidents", "*", undefined)[1]);
+      (2000 / 6000 +
+        (150 / 6000) * paramValue("appraisal.prev.external.minibus.accidents", "*", undefined)[1]);
     expect(with2 - with1).toBeCloseTo(acc * 6000 * 300, 4);
   });
 
@@ -778,7 +779,9 @@ describe("worked example: what riders used before (#313, #335)", () => {
     expect(names.some((n) => n.startsWith("appraisal.prev.share.mea."))).toBe(true);
     expect(names.some((n) => n.startsWith("appraisal.prev.share.sas."))).toBe(false);
     expect(names.some((n) => n.startsWith("appraisal.prev.speed."))).toBe(false);
-    const timed = appraise(inp([tram], { "appraisal.time_benefit.method": 2 }), 20).tornado.map((b) => b.name);
+    const timed = appraise(inp([tram], { "appraisal.time_benefit.method": 2 }), 20).tornado.map(
+      (b) => b.name,
+    );
     expect(timed.some((n) => n.startsWith("appraisal.prev.speed."))).toBe(true);
   });
 

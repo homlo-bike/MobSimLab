@@ -174,8 +174,7 @@ export function AppraisalSection({
   );
   const prev = useMemo(() => (result ? previousModes(input, lines) : null), [result, input, lines]);
   const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
-  const timeFromShares =
-    !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
+  const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
   const mcaResult = useMemo(() => {
     if (!result) return null;
     // The ENPV the lines are scored on: with the wider benefit, or the core one, as the project sets.
@@ -1127,7 +1126,9 @@ function Settings({
               factor: deathsFactor(central, { country, prefs }).toFixed(2),
             })
           : t("apr.roadDeathsNone")}{" "}
-        {region ? t("apr.regionNote", { region: t(`apr.region.${region}` as MessageKey) }) : t("apr.noRegionNote")}{" "}
+        {region
+          ? t("apr.regionNote", { region: t(`apr.region.${region}` as MessageKey) })
+          : t("apr.noRegionNote")}{" "}
         {votHour ? t("apr.vot", { value: money1(votHour / perIntl) }) : null}
       </p>
       {appraisalSettingGroups(income, region).map((g) => (
@@ -1413,7 +1414,15 @@ function AffordabilityLine({ a, money }: { a: Affordability; money: (v: number) 
   );
 }
 
-const PREV_ORDER: readonly PrevMode[] = ["car", "minibus", "motorcycle", "three_wheeler", "bus", "walk", "new"];
+const PREV_ORDER: readonly PrevMode[] = [
+  "car",
+  "minibus",
+  "motorcycle",
+  "three_wheeler",
+  "bus",
+  "walk",
+  "new",
+];
 
 /**
  * Purpose: what riders used before (#313, #335): per previous mode its share, trips, the vehicle-km and

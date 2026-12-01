@@ -808,8 +808,10 @@ export const economicsEn = {
     "The country's grid is not known, so the new service's electricity is counted at the library's {value} kg CO2e per kWh.",
   "apr.bd.userPrev": "Users' benefit: door-to-door time saved against the riders' previous modes",
   "apr.item.shadow": "Imports at the shadow exchange rate",
-  "apr.note.noRegion": "The project's country has no World Bank region, so what riders used before is not known: the appraisal counts the demand run's car-km saved.",
-  "apr.note.oldRun": "This demand run was made before the appraisal split riders by their previous mode, so it counts the run's car-km saved. Run the demand model again to count minibuses, motorcycles and the other previous modes.",
+  "apr.note.noRegion":
+    "The project's country has no World Bank region, so what riders used before is not known: the appraisal counts the demand run's car-km saved.",
+  "apr.note.oldRun":
+    "This demand run was made before the appraisal split riders by their previous mode, so it counts the run's car-km saved. Run the demand model again to count minibuses, motorcycles and the other previous modes.",
   "apr.group.previous": "What riders used before: shares, vehicles and time",
   "apr.timeMethod.1": "From the demand run",
   "apr.timeMethod.2": "From the previous modes",
@@ -818,12 +820,15 @@ export const economicsEn = {
   "apr.source.scaled": "default scaled to the country",
   "apr.source.default": "library default",
   "apr.perTripUnit": "{currency} per trip",
-  "apr.vot": "The demand run values everyone's time at one national value, {value} an hour, from GDP per head, so time saved by richer riders does not count for more.",
-  "apr.roadDeaths": "Road deaths are {country} per 100,000 people against {eu} in the EU (WHO, through the World Bank); accident costs × {factor}.",
+  "apr.vot":
+    "The demand run values everyone's time at one national value, {value} an hour, from GDP per head, so time saved by richer riders does not count for more.",
+  "apr.roadDeaths":
+    "Road deaths are {country} per 100,000 people against {eu} in the EU (WHO, through the World Bank); accident costs × {factor}.",
   "apr.roadDeathsNone": "The country's road deaths are not known, so accident costs keep the European rate.",
   "apr.roadDeathsFactor": "accidents × {factor} for the country's road deaths",
   "apr.regionNote": "What riders used before starts from the default for {region}.",
-  "apr.noRegionNote": "The country's World Bank region is not known, so the demand run's car-km saved count instead of the previous modes.",
+  "apr.noRegionNote":
+    "The country's World Bank region is not known, so the demand run's car-km saved count instead of the previous modes.",
   "apr.region.EAS": "East Asia and Pacific",
   "apr.region.ECS": "Europe and Central Asia",
   "apr.region.LCN": "Latin America and the Caribbean",
@@ -832,7 +837,8 @@ export const economicsEn = {
   "apr.region.SAS": "South Asia",
   "apr.region.SSF": "Sub-Saharan Africa",
   "apr.afford.title": "Affordability",
-  "apr.afford.note": "a daily commute of {trips} single fares a month at {fare} costs {monthly}, as a share of consumption per person a month (World Bank):",
+  "apr.afford.note":
+    "a daily commute of {trips} single fares a month at {fare} costs {monthly}, as a share of consumption per person a month (World Bank):",
   "apr.afford.fifth": "{fifth} {share}",
   "apr.afford.q1": "poorest fifth",
   "apr.afford.q2": "second fifth",
@@ -840,7 +846,8 @@ export const economicsEn = {
   "apr.afford.q4": "fourth fifth",
   "apr.afford.q5": "richest fifth",
   "apr.prev.title": "What riders used before",
-  "apr.prev.note": "Medium case, a weekday, all lines, from the default for {region} unless you set your own shares in the settings. Existing buses and trains keep running, so their riders save no vehicle-km. Fares saved move money from operators to riders and are not added to the benefit.",
+  "apr.prev.note":
+    "Medium case, a weekday, all lines, from the default for {region} unless you set your own shares in the settings. Existing buses and trains keep running, so their riders save no vehicle-km. Fares saved move money from operators to riders and are not added to the benefit.",
   "apr.prev.col.mode": "Previous mode",
   "apr.prev.col.share": "Share",
   "apr.prev.col.trips": "Trips",

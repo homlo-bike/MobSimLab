@@ -152,7 +152,8 @@ export const PREV_OCCUPANCY = (m: PrevVehicle) => `appraisal.prev.occupancy.${m}
 export const PREV_CO2E = (m: PrevVehicle) => (m === "car" ? CAR_CO2E : `appraisal.prev.co2e.${m}`);
 
 /** An external cost of a vehicle-km of a previous mode relative to a car-km (1 for the car). */
-export const PREV_EXTERNAL = (m: Exclude<PrevVehicle, "car">, k: External) => `appraisal.prev.external.${m}.${k}`;
+export const PREV_EXTERNAL = (m: Exclude<PrevVehicle, "car">, k: External) =>
+  `appraisal.prev.external.${m}.${k}`;
 
 /** Door-to-door speed of each previous mode except new trips, for the time saving by previous mode. */
 export const PREV_SPEED = (m: Exclude<PrevMode, "new">) => `appraisal.prev.speed.${m}`;
@@ -450,7 +451,9 @@ export function deathsFactor(pick: Pick, input: CountryInput): number {
 export function previousModes(
   input: AppraisalInput,
   lines: AppraisalLine[],
-): { mode: PrevMode; trips: number; vehicleKm: number | null; co2eKg: number | null; fares: number | null }[] | null {
+):
+  | { mode: PrevMode; trips: number; vehicleKm: number | null; co2eKg: number | null; fares: number | null }[]
+  | null {
   const shares = prevShares(central, input);
   const withRiders = lines.filter((l) => l.riders);
   if (!shares || !withRiders.length) return null;
