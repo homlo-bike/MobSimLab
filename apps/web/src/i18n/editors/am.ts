@@ -349,6 +349,8 @@ export const editorsAm = {
   "rail.say.clickTrackSwitch": "መቀየሪያ ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ።",
   "rail.say.straightOnly": "የካታሎግ መቀየሪያዎች ቀጥ ባለ ሐዲድ ላይ ይቀመጣሉ። ቀጥ ያለ ክፍል ጠቅ ያድርጉ።",
   "rail.say.doubleOnly": "መሻገሪያዎች ሁለት ትይዩ ሐዲዶችን ያገናኛሉ። ድርብ ሐዲድ ይምረጡ።",
+  "rail.say.crossoverNoRoom":
+    "ይህ መሻገሪያ {need} ሜ ቀጥ ያለ ድርብ መስመር ያስፈልገዋል፤ እዚህ ያለው ቀጥ ክፍል {have} ሜ ነው። ረዘም ያለ ቀጥ ክፍል ላይ ጠቅ ያድርጉ።",
   "rail.under.track": "{station} · ሐዲድ {a}",
   "rail.under.tracks": "{station} · ሐዲዶች {a}–{b}",
   "rail.under.station": "ጣቢያ",

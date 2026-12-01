@@ -10,6 +10,7 @@ import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import {
   autoLeads,
+  turnoutFacingBranch,
   deleteElement,
   rememberIds,
   repairAnchors,
@@ -57,7 +58,7 @@ import {
   type RailTool,
 } from "./RailPanel";
 import { RailToolPalette } from "./RailToolPalette";
-import { addLine, linesTrainLength, removeLine } from "./serviceLines";
+import { addLine, removeLine, withLineTrains } from "./serviceLines";
 import { dayEngineLines, type DayPublications, publishOptionsFrom } from "../timetables/railPublish";
 import { DAY_TYPES } from "../../workspace/calendar";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
@@ -473,7 +474,7 @@ export function RailwayEditor({
   const shown = useMemo(() => {
     if (!doc) return null;
     // Platforms are checked against the longest train of the service lines (the mode's default without lines).
-    const withTrains = { ...doc, train_length_m: linesTrainLength(doc) };
+    const withTrains = withLineTrains(doc);
     if (!draft) return { doc: withTrains, draftId: null };
     const end: Anchor | null = cursor?.conn
       ? cursor.conn.anchor
@@ -825,12 +826,13 @@ export function RailwayEditor({
           end: { type: "free", x: last.x, y: last.y, level: last.level ?? t.level },
         };
       }
-      const startC = connLocal(t.start);
       const endC = t.end && t.end.type !== "free" ? connLocal(t.end) : null;
+      // A new turnout faces the way its branch goes.
+      const [d1, startC] = turnoutFacingBranch(d, t, connLocal(t.start), endC?.p ?? null);
       t = autoLeads(t, startC, endC, null, minLead);
       // Snapped to the free end of a drawn track: the two become one connected track.
       setDoc(
-        joinAtFreeEnds({ ...d, tracks: [...d.tracks, t] }, t.id, {
+        joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
           anchorAt: (a) => connLocal(a)?.p ?? null,
           radiusM: lastView.current?.params.recommended_radius_m ?? 0,
         })[0],
@@ -940,7 +942,11 @@ export function RailwayEditor({
   const newLine = () => {
     const d0 = latest.current.doc;
     if (!d0) return;
-    const [d, id] = addLine(d0, (view?.params.platform_length_m ?? 120) - 5, { empty: true, vehiclesOff });
+    const [d, id] = addLine(d0, (view?.params.platform_length_m ?? 120) - 5, {
+      empty: true,
+      vehiclesOff,
+      electrification: view?.params.electrification,
+    });
     setDoc(d);
     setDraft(null);
     setCursor(null);

@@ -548,6 +548,23 @@ describe("cost tables", () => {
     expect(onCosts).toHaveBeenCalledWith({ country: "DEU" });
   });
 
+  it("prices in the project's country, not where the drawing began (B052)", async () => {
+    const api = fakeApi();
+    render(
+      <CostTables
+        railway={railway()}
+        streetLines={STREET}
+        preferences={{ values: {} }}
+        costs={null}
+        country="DE"
+        loadRail={loadRail}
+        api={api}
+      />,
+    );
+    await waitFor(() => expect(api.calls).toContain("ind DE"));
+    expect(api.calls.some((c) => c.startsWith("at "))).toBe(false);
+  });
+
   it("warns when a project's unit cost is outside the library range", async () => {
     render(
       <CostTables

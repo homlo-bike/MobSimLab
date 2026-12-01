@@ -370,6 +370,8 @@ export const editorsEn = {
   "rail.say.clickTrackSwitch": "Click on a track to place a switch.",
   "rail.say.straightOnly": "Catalogue switches go on straight track. Click on a straight part.",
   "rail.say.doubleOnly": "Crossovers join two parallel tracks. Pick a double track.",
+  "rail.say.crossoverNoRoom":
+    "This crossover needs {need} m of straight double track; the straight here has {have} m. Click on a longer straight part.",
   "rail.under.track": "{station} · track {a}",
   "rail.under.tracks": "{station} · tracks {a}–{b}",
   "rail.under.station": "Station",

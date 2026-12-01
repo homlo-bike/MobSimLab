@@ -59,6 +59,8 @@ export type TablesTabProps = {
   setEnergyEst: P<typeof NetworkTables>["onEnergy"];
   currency: P<typeof CostTables>["currency"];
   onCostEstimate: P<typeof CostTables>["onEstimate"];
+  /** The project's country (ISO alpha-2), for the price level of the costs. */
+  projectCountry: P<typeof CostTables>["country"];
   results: P<typeof CostTables>["results"];
   benefitsApiOfProject: P<typeof BenefitTables>["api"];
   networkTimetable: P<typeof BenefitTables>["timetable"];
@@ -106,6 +108,7 @@ export function TablesTab({
   setEnergyEst,
   currency,
   onCostEstimate,
+  projectCountry,
   results,
   benefitsApiOfProject,
   networkTimetable,
@@ -207,6 +210,7 @@ export function TablesTab({
                       onCosts={editable ? (d) => drawings.set("costs", d) : undefined}
                       currency={currency}
                       onEstimate={onCostEstimate}
+                      country={projectCountry}
                       results={results}
                       canSave={editable}
                     />

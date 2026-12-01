@@ -371,6 +371,8 @@ export const editorsDe = {
     "Katalogweichen liegen auf geradem Gleis. Klicken Sie auf einen geraden Abschnitt.",
   "rail.say.doubleOnly":
     "Gleiswechsel verbinden zwei parallele Gleise. Wählen Sie eine zweigleisige Strecke.",
+  "rail.say.crossoverNoRoom":
+    "Dieser Gleiswechsel braucht {need} m gerades Doppelgleis; die Gerade hier hat {have} m. Klicken Sie auf ein längeres gerades Stück.",
   "rail.under.track": "{station} · Gleis {a}",
   "rail.under.tracks": "{station} · Gleise {a}–{b}",
   "rail.under.station": "Bahnhof",

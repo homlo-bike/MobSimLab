@@ -164,6 +164,8 @@ export interface Network {
   mode: RailMode;
   params?: ModeParams | null;
   train_length_m?: number | null;
+  /** Longest train that stops at each station (by id), m, from the service lines (`stationTrainLengths`). */
+  station_train_m?: Record<number, number>;
   stations: Station[];
   tracks: Track[];
   switches: Switch[];
@@ -258,6 +260,8 @@ export interface CatalogueTrain {
   width_m: number | null;
   /** Floor height above rail at the doors, mm; null when the catalogue has none (the mode's default applies). */
   floor_height_mm: number | null;
+  /** Runs only under a wire or on a conductor rail (not diesel, dual-mode or battery); absent for own vehicles. */
+  electric_only?: boolean;
 }
 
 /** A service line of the design: the stations it stops at, its train and its headways. */
@@ -663,6 +667,8 @@ export interface TrackHit {
   tracks: number;
   straight: boolean;
   spacing: number;
+  /** The straight stretch around the point, [from, to] m along the track; null on a curve. */
+  straight_m?: [number, number] | null;
 }
 
 /** A point on an existing railway from OpenStreetMap that a track end can snap to. */

@@ -12,6 +12,8 @@ import {
 import { cancelCalculations, forgetCalcProgress, trackStep } from "../src/projects/calcProgress";
 import { forgetAnswers, recallAnswer, rememberAnswer } from "../src/projects/keptAnswers";
 import { JobsBar, JobsProvider } from "../src/shell/jobs";
+import { FRIDAY_SATURDAY } from "../src/workspace/calendar";
+import { WeekendContext } from "../src/workspace/dayTypeLabel";
 
 /** Work that ends when told. */
 function work() {
@@ -65,6 +67,22 @@ describe("the progress of the tabs' calculations", () => {
     sat.end();
     await flush();
     expect(document.querySelector("[data-calc-progress]")).toBeNull();
+  });
+
+  it("names the day types by the project's weekend (B068)", () => {
+    render(
+      <WeekendContext.Provider value={FRIDAY_SATURDAY}>
+        <JobsProvider>
+          <Page />
+        </JobsProvider>
+      </WeekendContext.Provider>,
+    );
+    act(() => {
+      void trackStep("results.step.timetable", work().p, { day: "sunday" });
+    });
+    expect(document.querySelector("[data-calc-progress]")!.textContent).toContain(
+      "Planning the timetable: Friday",
+    );
   });
 
   it("shows in the bar at the bottom on any tab, says Done, and remembers how long it took", async () => {
