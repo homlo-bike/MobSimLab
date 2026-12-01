@@ -169,7 +169,10 @@ describe("Map data panel", () => {
     render(<MapDataPanel api={api} />);
     // Said before the planner presses, with what to do.
     expect((await screen.findAllByText(/Imports cover at most 20,000 km²/)).length).toBe(2);
-    fireEvent.click(await screen.findByRole("button", { name: "Import" }));
+    // Import stays disabled until Geofabrik's region list has arrived, so wait for it before pressing.
+    const importButton = await screen.findByRole("button", { name: "Import" });
+    await waitFor(() => expect((importButton as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(importButton);
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toMatch(/more than the 20000 km² an import accepts/);
     const reads = vi.mocked(api.status).mock.calls.length;
