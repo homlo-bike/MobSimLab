@@ -446,4 +446,8 @@ export const tablesZh = {
   "tbl.unrouted.leftOut": "至少遗漏",
   "nrg.note.countryGrid":
     "除非您自行设定，电网强度采用项目所在国的数值：{year} 年每 kWh {value} kg CO2e（Our World in Data，来自 Ember，CC BY 4.0）。",
+  "cost.x.contingencyStage": "{stage}阶段：基础设施的 P50 {p50}%，P90 {p90}%",
+  "cost.stage.strategic": "战略",
+  "cost.stage.concept": "概念",
+  "cost.stage.pre_tender": "招标前",
 } satisfies TablesMessages;

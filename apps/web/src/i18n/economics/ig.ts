@@ -867,4 +867,29 @@ export const economicsIg = {
   "apr.prev.mode.bus": "Bọs ma ọ bụ ụgbọ okporo ígwè dị adị",
   "apr.prev.mode.walk": "Ije ma ọ bụ ịgba igwe kẹkẹ",
   "apr.prev.mode.new": "Njem ọhụrụ",
+  "apr.group.contingency": "Ego mberede site n'ọkwa nhazi (tebụl ọnụ ahịa)",
+  "apr.group.ridershipRisk": "Amụma ndị njem: mgbazi na mmụba nwayọọ nwayọọ",
+  "apr.group.shadowWage": "Ụgwọ ọrụ onyinyo: ọrụ n'ọnụ ya nye akụ na ụba",
+  "apr.test.ridership-past-rail":
+    "Ndị njem dị ka n'ọrụ ụgbọ okporo ígwè gara aga: ụzọ ụgbọ okporo ígwè {share} n'okpuru amụma",
+  "apr.sw.demandBelow":
+    "ENPV na-eru 0 mgbe ndị njem dị {pct} n'okpuru amụma. Ọrụ ụgbọ okporo ígwè gara aga buuru ihe dị ka 40 % pere mpe karịa amụma.",
+  "apr.bd.costsHead": "Ọnụ ahịa, uru ugbu a",
+  "apr.bd.financial": "N'ọnụ ahịa akwụrụ",
+  "apr.bd.economic": "Akụ na ụba",
+  "apr.bd.wageNote": "Ọnụ ahịa akụ na ụba na-agụ òkè ọrụ n'ụgwọ ọrụ onyinyo: {wage} megide ụgwọ ọrụ akwụrụ.",
+  "dem.note.frequency":
+    "Edozigharị maka ugboro ọgbaghara, ọ bụghị ọgụ ọchịchọ zuru ezu: ụzọ {n} na-agba ọnụ ọgụgụ nrụọ dị iche karịa nke ọgụ ahụ, ndị njem ha na-eso ya na mgbanwe ugboro ọgbaghara nke {e}. Gbaa ụdị ọchịchọ ọzọ maka nsonaazụ ya.",
+  "apr.group.backcheck": "Nyocha ọnụ ọgụgụ ndị njem",
+  "apr.bc.title": "Nyocha ọnụ ọgụgụ ndị njem",
+  "apr.bc.note":
+    "Ịrịgo nke ụzọ ọ bụla n'ụbọchị ọrụ tụnyere sistemụ e wuru nke ụzọ njem ya, site n'ọbá akwụkwọ echiche. Ịrịgo na-agụ oge ọ bụla onye njem na-arịgo, gụnyere mgbanwe ụgbọ; njem ejikọtara na-agụ njem ọ bụla otu ugboro (site n'ọgụ ọchịchọ). Nsonaazụ n'èzí oke adịghị ka sistemụ ọ bụla dị n'ọtụtụ ntụnye aka, ọ bụghị njehie.",
+  "apr.bc.boardings": "Ịrịgo n'ụbọchị ọrụ",
+  "apr.bc.linked": "Njem ejikọtara n'ụbọchị ọrụ",
+  "apr.bc.perKm": "Ịrịgo n'otu km ụzọ n'ụbọchị",
+  "apr.bc.perVehicle": "Ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị",
+  "apr.bc.range": "e wuru: {low}–{high}",
+  "apr.bc.noRange": "enweghị ọtụtụ ntụnye aka",
+  "apr.bc.above": "Karịa {mode} ọ bụla e wuru n'ọtụtụ ntụnye aka",
+  "apr.bc.below": "N'okpuru {mode} ọ bụla e wuru n'ọtụtụ ntụnye aka",
 } satisfies EconomicsMessages;

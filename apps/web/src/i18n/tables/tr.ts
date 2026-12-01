@@ -453,4 +453,8 @@ export const tablesTr = {
   "tbl.unrouted.leftOut": "Dışarıda kalan, en az",
   "nrg.note.countryGrid":
     "Kendi değerinizi belirlemezseniz şebeke yoğunluğu proje ülkesininkidir: {year} yılında kWh başına {value} kg CO2e (Our World in Data, Ember'den, CC BY 4.0).",
+  "cost.x.contingencyStage": "{stage} aşaması: altyapının P50 %{p50}, P90 %{p90} kadarı",
+  "cost.stage.strategic": "Stratejik",
+  "cost.stage.concept": "Konsept",
+  "cost.stage.pre_tender": "İhale öncesi",
 } satisfies TablesMessages;

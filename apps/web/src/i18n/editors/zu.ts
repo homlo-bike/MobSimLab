@@ -208,6 +208,9 @@ export const editorsZu = {
   "rail.tunnel.tbm": "Umhubhe obhobozwe ngomshini (TBM)",
   "rail.structure": "Kuphakanyiswe phezu kwe-",
   "rail.existingStructure": "Isebenzisa kabusha isakhiwo esikhona",
+  "rail.renewsExisting": "Ivuselela ujantshi okhona",
+  "rail.renewsExistingHint":
+    "Lo mzila uthatha indawo kajantshi okhona emzileni ofanayo: ukuba phezu kwawo akulona iphutha, ngakho asikho isexwayiso.",
   "rail.existingStructureHint":
     "Imihubhe yawo, amabhuloho nama-viaduct sekukhona (njengomhubhe wesitimela omdala) futhi kubalwa njengokulungiswa.",
   "rail.existingStation": "Esakhiweni esikhona",
@@ -1128,6 +1131,7 @@ export const editorsZu = {
   "jp.stops.one": "isiteshi esingu-{count}",
   "jp.stops.other": "iziteshi ezingu-{count}",
   "jp.timed": "(ukuxhumana okuhlelwe ngesikhathi)",
+  "jp.shortTrip": "(uhambo olufushanisiwe: luphela e-{end})",
   "jp.throughDay": "Usuku lonke",
   "jp.stats": "okusheshayo {fast} · okumaphakathi {median} · okuhamba kancane {slow} imiz",
   "jp.chartNote":

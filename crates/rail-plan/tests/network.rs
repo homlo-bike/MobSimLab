@@ -51,6 +51,7 @@ fn double(id: u32, a: (u32, Vec<usize>), b: (u32, Vec<usize>)) -> Track {
         directions: vec![],
         mode: None,
         storage_role: None,
+        renews_existing: false,
     }
 }
 

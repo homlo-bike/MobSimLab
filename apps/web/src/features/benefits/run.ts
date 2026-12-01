@@ -119,11 +119,12 @@ export function spendingFrom(e: CostEstimate | null): Map<string, Spending> {
   const z = (): Triple => [0, 0, 0];
   const add = (id: string, g: Group, t: Triple, k: number) => {
     const row = out.get(id) ?? { civil: z(), systems: z(), vehicles: z(), operating: z() };
-    row[g] = [row[g][0] + t[0] * k, row[g][1] + t[1] * k, row[g][2] + t[2] * k];
+    const was = row[g] ?? z();
+    row[g] = [was[0] + t[0] * k, was[1] + t[1] * k, was[2] + t[2] * k];
     out.set(id, row);
   };
   for (const x of e.items) {
-    const g = groupOf(x.category);
+    const g: Group = x.lognormal ? "contingency" : groupOf(x.category);
     if (x.line) {
       add(x.line, g, x.amount, 1);
       continue;

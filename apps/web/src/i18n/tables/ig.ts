@@ -454,4 +454,8 @@ export const tablesIg = {
   "tbl.unrouted.leftOut": "Ahapụrụ, opekata mpe",
   "nrg.note.countryGrid":
     "Ọ gwụla ma ị tọọ nke gị, ike anwụrụ grid bụ nke mba ọrụ ahụ: kg {value} CO2e kwa kWh na {year} (Our World in Data, site na Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Ọkwa {stage}: P50 {p50} %, P90 {p90} % nke akụrụngwa",
+  "cost.stage.strategic": "Atụmatụ",
+  "cost.stage.concept": "Echiche",
+  "cost.stage.pre_tender": "Tupu mkpọsa nkwekọrịta",
 } satisfies TablesMessages;

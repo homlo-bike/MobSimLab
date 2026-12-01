@@ -204,6 +204,9 @@ export const editorsHi = {
   "rail.tunnel.tbm": "बोर की गई सुरंग (TBM)",
   "rail.structure": "ऊँचाई पर किस पर",
   "rail.existingStructure": "मौजूदा संरचना का पुन: उपयोग",
+  "rail.renewsExisting": "मौजूदा रेलमार्ग का नवीनीकरण",
+  "rail.renewsExistingHint":
+    "यह ट्रैक उसी मार्ग पर मौजूदा रेलमार्ग की जगह लेता है: उसके ऊपर होना गलती नहीं, इसलिए कोई चेतावनी नहीं दी जाती।",
   "rail.existingStructureHint":
     "इसकी सुरंगें, पुल और वायडक्ट पहले से हैं (जैसे पुरानी रेल सुरंग) और नवीनीकरण की लागत गिनी जाती है।",
   "rail.existingStation": "मौजूदा संरचना में",
@@ -1093,6 +1096,7 @@ export const editorsHi = {
   "jp.stops.one": "{count} स्टॉप",
   "jp.stops.other": "{count} स्टॉप",
   "jp.timed": "(समयबद्ध कनेक्शन)",
+  "jp.shortTrip": "(छोटी यात्रा: {end} पर समाप्त)",
   "jp.throughDay": "पूरे दिन",
   "jp.stats": "सबसे तेज़ {fast} · माध्यिका {median} · सबसे धीमा {slow} मिनट",
   "jp.chartNote": "गाढ़ा: एक घंटे का औसत। धूसर: हर प्रस्थान, प्रतीक्षा के साथ बदलता है।",

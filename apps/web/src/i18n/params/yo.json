@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Àǹfààní àkókò àwọn olùlò: 1 láti ìṣiṣẹ́ ìbéèrè, 2 láti àwọn ọ̀nà ìṣáájú",
     "appraisal.road_deaths.elasticity": "Ikú ojú ọ̀nà: bí iye ikú orílẹ̀-èdè náà ṣe ń gbé owó ìjàm̀bá ga",
     "appraisal.shadow_exchange_rate_factor": "Ìpín iye pàṣípààrọ̀ owó òjìji lórí owó ohun tí a mú wọlé",
-    "appraisal.affordability.trips_month": "Agbára láti san owó: ìrìn-àjò ní oṣù kan ti ìrìn-àjò ojoojúmọ́ lọ síbi iṣẹ́"
+    "appraisal.affordability.trips_month": "Agbára láti san owó: ìrìn-àjò ní oṣù kan ti ìrìn-àjò ojoojúmọ́ lọ síbi iṣẹ́",
+    "appraisal.test.ridership_past_rail": "Ìdánwò àfiwé, àwọn arìnrìn-àjò gẹ́gẹ́ bí ti àwọn iṣẹ́ ojú irin tí ó ti kọjá: ìpín ní ìsàlẹ̀ àsọtẹ́lẹ̀",
+    "appraisal.forecast_correction": "Àtúnṣe àsọtẹ́lẹ̀: ìpín lórí àsọtẹ́lẹ̀ àwọn arìnrìn-àjò",
+    "appraisal.ramp_up.year1": "Ìdàgbàsókè díẹ̀díẹ̀: àwọn arìnrìn-àjò ní ọdún àkọ́kọ́ iṣẹ́, ìpín àwọn arìnrìn-àjò pípé",
+    "appraisal.ramp_up.year2": "Ìdàgbàsókè díẹ̀díẹ̀: àwọn arìnrìn-àjò ní ọdún kejì iṣẹ́, ìpín àwọn arìnrìn-àjò pípé",
+    "appraisal.ramp_up.year3": "Ìdàgbàsókè díẹ̀díẹ̀: àwọn arìnrìn-àjò ní ọdún kẹta iṣẹ́, ìpín àwọn arìnrìn-àjò pípé",
+    "appraisal.shadow_wage_factor": "Ìpín owó oṣù òjìji lórí ìpín iṣẹ́ nínú iye owó",
+    "appraisal.labour_share.civil": "Ìpín iṣẹ́ nínú iye owó ìkọ́lé: iṣẹ́ ìkọ́lé ara ìlú, àwọn ibùdó àti àwọn ilé ìpamọ́",
+    "appraisal.labour_share.systems": "Ìpín iṣẹ́ nínú iye owó ìkọ́lé: àwọn ètò (ojú irin, agbára, àmì)",
+    "appraisal.labour_share.vehicles": "Ìpín iṣẹ́ nínú iye owó ìkọ́lé: àwọn ọkọ̀",
+    "appraisal.labour_share.operating": "Ìpín iṣẹ́ nínú iye owó iṣẹ́ ṣíṣe",
+    "appraisal.contingency.by_stage": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán: 0 ààlà kan fún gbogbo ìpele (àwọn tábìlì iye owó), 1 ní ìbámu pẹ̀lú ìpele àwòrán",
+    "appraisal.contingency.p50.strategic": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán, ìpele ọgbọ́n: ìpín P50 ti àwọn ohun amáyédẹrùn",
+    "appraisal.contingency.p90.strategic": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán, ìpele ọgbọ́n: ìpín P90 ti àwọn ohun amáyédẹrùn",
+    "appraisal.contingency.p50.concept": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán, ìpele èrò: ìpín P50 ti àwọn ohun amáyédẹrùn",
+    "appraisal.contingency.p90.concept": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán, ìpele èrò: ìpín P90 ti àwọn ohun amáyédẹrùn",
+    "appraisal.contingency.p50.pre_tender": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán, ìpele ṣáájú ìgbóguntà: ìpín P50 ti àwọn ohun amáyédẹrùn",
+    "appraisal.contingency.p90.pre_tender": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán, ìpele ṣáájú ìgbóguntà: ìpín P90 ti àwọn ohun amáyédẹrùn",
+    "appraisal.backcheck.boardings_per_route_km": "Àyẹ̀wò iye àwọn arìnrìn-àjò: ìgòkè fún km ọ̀nà kan ní ọjọ́ iṣẹ́ nínú àwọn ètò tí a ti kọ́ (0: kò sí àkójọ ìtọ́kasí)",
+    "appraisal.backcheck.boardings_per_vehicle": "Àyẹ̀wò iye àwọn arìnrìn-àjò: ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ ní ọjọ́ iṣẹ́ nínú àwọn ètò tí a ti kọ́ (0: kò sí àkójọ ìtọ́kasí)",
+    "benefit.ridership.frequency_elasticity": "Iye àwọn arìnrìn-àjò: ìrọ̀rùn ìgbà tí ọkọ̀ ń ṣiṣẹ́ (ìyípadà àwọn arìnrìn-àjò ọ̀nà kan fún ìyípadà ìgbéra rẹ̀)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ fún bọ́ọ̀sì-km kọ̀ọ̀kan (2023, PPP)",
     "t CO2e per km": "t CO2e fún km kọ̀ọ̀kan",
     "t CO2e per station": "t CO2e fún ibùdó kọ̀ọ̀kan",
-    "kg CO2e per vehicle-km": "kg CO2e fún ọkọ̀-km kan"
+    "kg CO2e per vehicle-km": "kg CO2e fún ọkọ̀-km kan",
+    "boardings per route-km a day": "ìgòkè fún km ìlà kọ̀ọ̀kan lójúmọ́",
+    "boardings per vehicle a day": "ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ lójúmọ́"
   }
 }

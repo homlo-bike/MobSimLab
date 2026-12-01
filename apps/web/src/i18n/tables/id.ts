@@ -456,4 +456,8 @@ export const tablesId = {
   "tbl.unrouted.leftOut": "Terlewat, setidaknya",
   "nrg.note.countryGrid":
     "Kecuali Anda menetapkan sendiri, intensitas jaringan listrik adalah milik negara proyek: {value} kg CO2e per kWh pada {year} (Our World in Data, dari Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Tahap {stage}: P50 {p50} %, P90 {p90} % dari infrastruktur",
+  "cost.stage.strategic": "Strategis",
+  "cost.stage.concept": "Konsep",
+  "cost.stage.pre_tender": "Pra-tender",
 } satisfies TablesMessages;

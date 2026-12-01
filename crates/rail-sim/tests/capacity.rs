@@ -246,3 +246,30 @@ fn the_replay_moves_every_train_along_the_track_through_the_period() {
     assert_eq!(busy.st[busy.st.len() - 1], 2.0);
     assert!(busy.st.chunks(4).filter(|c| c[1] >= 0.0).count() > 1);
 }
+
+#[test]
+fn a_train_turning_back_does_not_jump_a_train_length_in_the_replay() {
+    let m = model();
+    let p = CapacityParams::default();
+    let r = replay(&m, &[metro_m1()], &p, 10.0).unwrap();
+    // The replay gives the middle of the train, which stays where it is when the train turns
+    // back at a terminus; its head would jump to the other end, a train length away.
+    for tr in &r.trains {
+        for k in 1..r.frames {
+            let (a, b) = (&tr.s[(k - 1) * 3..k * 3], &tr.s[k * 3..k * 3 + 3]);
+            if a[0] < 0.0 || a[0] != b[0] {
+                continue;
+            }
+            let carries = a[2].max(b[2]) / 3.6 * r.frame_s * 1.2 + 5.0;
+            assert!(
+                (a[1] - b[1]).abs() <= carries,
+                "train {} moved {:.1} m on one track in {} s at {} → {} km/h (frame {k})",
+                tr.vehicle,
+                b[1] - a[1],
+                r.frame_s,
+                a[2],
+                b[2]
+            );
+        }
+    }
+}

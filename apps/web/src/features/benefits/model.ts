@@ -52,6 +52,8 @@ export interface Spending {
   vehicles: Triple;
   /** A year. */
   operating: Triple;
+  /** Contingency by design stage (#332), drawn on its own; absent when it is part of the civil works. */
+  contingency?: Triple;
 }
 
 /** Travel times between stations in minutes, door to door from the zone's average walk. */
@@ -995,7 +997,7 @@ export function estimate(input: EstimateInput): Estimate {
         const sp = input.spending.get(key);
         if (!sp) continue;
         cg += fns.construction_gdp({
-          civil: cost(sp.civil),
+          civil: cost(sp.civil) + (sp.contingency ? cost(sp.contingency) : 0),
           systems: cost(sp.systems),
           vehicles: cost(sp.vehicles),
           domestic_civil: p("benefit.domestic_share.civil"),

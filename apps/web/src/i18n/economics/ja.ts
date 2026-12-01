@@ -855,4 +855,28 @@ export const economicsJa = {
   "apr.prev.mode.bus": "既存のバスまたは鉄道",
   "apr.prev.mode.walk": "徒歩または自転車",
   "apr.prev.mode.new": "新規トリップ",
+  "apr.group.contingency": "設計段階別の予備費（費用表）",
+  "apr.group.ridershipRisk": "利用者数の予測：補正と段階的な増加",
+  "apr.group.shadowWage": "影の賃金：経済にとっての費用で見た労働",
+  "apr.test.ridership-past-rail": "過去の鉄道事業と同じ利用者数：鉄道路線は予測を{share}下回る",
+  "apr.sw.demandBelow":
+    "利用者数が予測を{pct}下回るとき、ENPVは0になります。過去の鉄道事業は、予測より約40%少ない利用者を運びました。",
+  "apr.bd.costsHead": "費用、現在価値",
+  "apr.bd.financial": "支払価格",
+  "apr.bd.economic": "経済",
+  "apr.bd.wageNote": "経済費用は労働の割合を影の賃金で数えます：支払った賃金に対して{wage}。",
+  "dem.note.frequency":
+    "頻度で調整したもので、需要計算の全面的な再実行ではありません：{n}路線は計算時と異なる便数で運行しており、その利用者数は頻度弾力性{e}で追従します。結果を得るには需要モデルを再実行してください。",
+  "apr.group.backcheck": "利用者数の照合",
+  "apr.bc.title": "利用者数の照合",
+  "apr.bc.note":
+    "各路線の平日の乗車数を、前提ライブラリにある同じ交通手段の整備済みシステムと比べます。乗車数は乗換を含め、利用者が乗るたびに数えます。連結トリップは各移動を一度だけ数えます（需要計算から）。範囲外の結果は参照集合のどのシステムとも似ていないという意味で、誤りではありません。",
+  "apr.bc.boardings": "平日の乗車数",
+  "apr.bc.linked": "平日の連結トリップ数",
+  "apr.bc.perKm": "1日の路線km当たり乗車数",
+  "apr.bc.perVehicle": "1日の運行車両当たり乗車数",
+  "apr.bc.range": "整備済み：{low}–{high}",
+  "apr.bc.noRange": "参照集合なし",
+  "apr.bc.above": "参照集合の整備済みの{mode}すべてを上回る",
+  "apr.bc.below": "参照集合の整備済みの{mode}すべてを下回る",
 } satisfies EconomicsMessages;

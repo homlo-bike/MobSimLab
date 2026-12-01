@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Uru oge nye ndị ọrụ: 1 site na ọgụ ọchịchọ, 2 site n'ụzọ ndị e jiri na mbụ",
     "appraisal.road_deaths.elasticity": "Ọnwụ n'okporo ụzọ: etu ọnụego ọnwụ mba ahụ si eme ka ọnụ ahịa ihe mberede ruo elu",
     "appraisal.shadow_exchange_rate_factor": "Ihe mgbanwe ego onyinyo n'ọnụ ahịa a na-ebubata",
-    "appraisal.affordability.trips_month": "Ikike ịkwụ ụgwọ: njem n'ọnwa nke njem kwa ụbọchị gaa ọrụ"
+    "appraisal.affordability.trips_month": "Ikike ịkwụ ụgwọ: njem n'ọnwa nke njem kwa ụbọchị gaa ọrụ",
+    "appraisal.test.ridership_past_rail": "Nnwale ọkọlọtọ, ndị njem dị ka n'ọrụ ụgbọ okporo ígwè gara aga: òkè n'okpuru amụma",
+    "appraisal.forecast_correction": "Mgbazi amụma: ihe mgbakọ na amụma ndị njem",
+    "appraisal.ramp_up.year1": "Mmụba nwayọọ nwayọọ: ndị njem n'afọ mbụ nke ọrụ, òkè nke ndị njem zuru ezu",
+    "appraisal.ramp_up.year2": "Mmụba nwayọọ nwayọọ: ndị njem n'afọ nke abụọ nke ọrụ, òkè nke ndị njem zuru ezu",
+    "appraisal.ramp_up.year3": "Mmụba nwayọọ nwayọọ: ndị njem n'afọ nke atọ nke ọrụ, òkè nke ndị njem zuru ezu",
+    "appraisal.shadow_wage_factor": "Ihe ọrụ onyinyo n'òkè ọrụ nke ọnụ ahịa",
+    "appraisal.labour_share.civil": "Òkè ọrụ nke ọnụ ahịa owuwu: ọrụ obodo, ụlọ ọrụ ụgbọ na ebe a na-edebe ụgbọ",
+    "appraisal.labour_share.systems": "Òkè ọrụ nke ọnụ ahịa owuwu: sistemụ (ụzọ, ike, ihe ngosi)",
+    "appraisal.labour_share.vehicles": "Òkè ọrụ nke ọnụ ahịa owuwu: ụgbọ",
+    "appraisal.labour_share.operating": "Òkè ọrụ nke ọnụ ahịa ịrụ ọrụ",
+    "appraisal.contingency.by_stage": "Ego mberede site n'ọkwa nhazi: 0 otu oke maka ọkwa ọ bụla (tebụl ọnụ ahịa), 1 site n'ọkwa nhazi",
+    "appraisal.contingency.p50.strategic": "Ego mberede site n'ọkwa nhazi, ọkwa atụmatụ: òkè P50 nke akụrụngwa",
+    "appraisal.contingency.p90.strategic": "Ego mberede site n'ọkwa nhazi, ọkwa atụmatụ: òkè P90 nke akụrụngwa",
+    "appraisal.contingency.p50.concept": "Ego mberede site n'ọkwa nhazi, ọkwa echiche: òkè P50 nke akụrụngwa",
+    "appraisal.contingency.p90.concept": "Ego mberede site n'ọkwa nhazi, ọkwa echiche: òkè P90 nke akụrụngwa",
+    "appraisal.contingency.p50.pre_tender": "Ego mberede site n'ọkwa nhazi, ọkwa tupu mkpọsa nkwekọrịta: òkè P50 nke akụrụngwa",
+    "appraisal.contingency.p90.pre_tender": "Ego mberede site n'ọkwa nhazi, ọkwa tupu mkpọsa nkwekọrịta: òkè P90 nke akụrụngwa",
+    "appraisal.backcheck.boardings_per_route_km": "Nyocha ọnụ ọgụgụ ndị njem: ịrịgo n'otu km ụzọ n'ụbọchị ọrụ n'ime sistemụ e wuru (0: enweghị ọtụtụ ntụnye aka)",
+    "appraisal.backcheck.boardings_per_vehicle": "Nyocha ọnụ ọgụgụ ndị njem: ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị ọrụ n'ime sistemụ e wuru (0: enweghị ọtụtụ ntụnye aka)",
+    "benefit.ridership.frequency_elasticity": "Ọnụ ọgụgụ ndị njem: mgbanwe ugboro ọgbaghara (mgbanwe ndị njem nke ụzọ maka mgbanwe nrụọ ya)"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ kwa bọs-km (2023, PPP)",
     "t CO2e per km": "t CO2e kwa km",
     "t CO2e per station": "t CO2e kwa ọdụ",
-    "kg CO2e per vehicle-km": "kg CO2e n'ụgbọ-km ọ bụla"
+    "kg CO2e per vehicle-km": "kg CO2e n'ụgbọ-km ọ bụla",
+    "boardings per route-km a day": "ịrịgo n'otu km ahịrị n'ụbọchị",
+    "boardings per vehicle a day": "ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị"
   }
 }

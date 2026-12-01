@@ -206,6 +206,9 @@ export const editorsUz = {
   "rail.tunnel.tbm": "Burg‘ulangan tunnel (TBM)",
   "rail.structure": "Ko‘tarilgan asos",
   "rail.existingStructure": "Mavjud inshootdan qayta foydalanadi",
+  "rail.renewsExisting": "Mavjud temir yo‘lni yangilaydi",
+  "rail.renewsExistingHint":
+    "Yo‘l o‘sha trassadagi mavjud temir yo‘l o‘rnini egallaydi: uning ustida yotishi xato emas, shuning uchun ogohlantirish berilmaydi.",
   "rail.existingStructureHint":
     "Uning tunnellari, ko‘priklari va viaduklari allaqachon bor (masalan, eski temir yo‘l tunneli) va ta’mir sifatida hisoblanadi.",
   "rail.existingStation": "Mavjud inshootda",
@@ -1114,6 +1117,7 @@ export const editorsUz = {
   "jp.stops.one": "{count} ta bekat",
   "jp.stops.other": "{count} ta bekat",
   "jp.timed": "(vaqtga moslangan ulanish)",
+  "jp.shortTrip": "(qisqartirilgan qatnov: {end}da tugaydi)",
   "jp.throughDay": "Kun davomida",
   "jp.stats": "eng tez {fast} · median {median} · eng sekin {slow} daq",
   "jp.chartNote": "Toʻq: bir soatlik oʻrtacha. Kulrang: har bir joʻnash, kutish bilan oʻzgaradi.",
