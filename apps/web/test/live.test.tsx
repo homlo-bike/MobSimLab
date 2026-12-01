@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { fitShape, type Peer, type Shape } from "../src/collab/live";
 import { PeerOutlines, peerFeatures } from "../src/collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../src/collab/PeopleBar";
-import { I18nProvider } from "../src/i18n/i18n";
 import { type Drawing, DrawingConflict, type DrawingKind } from "../src/projects/drawings";
 import { memoryDrafts } from "../src/workspace/localDraft";
 import { useDrawings } from "../src/workspace/useDrawings";
@@ -40,16 +39,14 @@ describe("people in a project", () => {
       null,
     );
     render(
-      <I18nProvider>
-        <PeopleBar
-          people={people}
-          projectId="p1"
-          place={(p) => ({
-            where: `Create · Railway (${p.id})`,
-            selected: p.id === "s4" ? "Station Marjeh" : null,
-          })}
-        />
-      </I18nProvider>,
+      <PeopleBar
+        people={people}
+        projectId="p1"
+        place={(p) => ({
+          where: `Create · Railway (${p.id})`,
+          selected: p.id === "s4" ? "Station Marjeh" : null,
+        })}
+      />,
     );
     const bar = screen.getByTestId("people-bar");
     expect(bar.querySelectorAll(".avatar")).toHaveLength(3);
@@ -66,20 +63,14 @@ describe("people in a project", () => {
 
   it("shows nothing while nobody else is there", () => {
     const { container } = render(
-      <I18nProvider>
-        <PeopleBar people={[]} projectId="p1" place={() => ({ where: "", selected: null })} />
-      </I18nProvider>,
+      <PeopleBar people={[]} projectId="p1" place={() => ({ where: "", selected: null })} />,
     );
     expect(container.textContent).toBe("");
   });
 
   it("loads pictures of others from the project", () => {
     const people = peopleOf([{ ...peer("a", "u1", "Ana"), picture: "abc" }], null);
-    render(
-      <I18nProvider>
-        <PeopleBar people={people} projectId="p1" place={() => ({ where: "", selected: null })} />
-      </I18nProvider>,
-    );
+    render(<PeopleBar people={people} projectId="p1" place={() => ({ where: "", selected: null })} />);
     expect(screen.getByTestId("people-bar").querySelector("img")?.getAttribute("src")).toBe(
       "/api/projects/p1/people/u1/picture?v=abc",
     );
