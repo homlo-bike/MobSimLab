@@ -1,11 +1,16 @@
 import { createServer, type Server as HttpServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { NotFoundException } from "@nestjs/common";
+import { Test } from "@nestjs/testing";
 import { Server } from "socket.io";
 import { io as connect, type Socket as ClientSocket } from "socket.io-client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cookieValue, LIVE_PATH, LiveGateway } from "../src/collab/live.gateway";
 import { LiveHub } from "../src/collab/live.hub";
+import { SessionService } from "../src/auth/session.service";
+import { APP_CONFIG } from "../src/config/config.module";
+import { DATABASE } from "../src/db/database";
+import { ProjectsService } from "../src/projects/projects.service";
 import { whereBody } from "../src/collab/live.types";
 
 const ORIGIN = "https://plans.example.org";
@@ -242,5 +247,39 @@ describe("where a person is", () => {
   it("reads the session cookie among others", () => {
     expect(cookieValue("a=1; msl_session=tok; b=2", "msl_session")).toBe("tok");
     expect(cookieValue(undefined, "msl_session")).toBeNull();
+  });
+});
+
+describe("the gateway in a Nest app", () => {
+  it("serves the live connection at /api/live and tells ProjectsService's hub", async () => {
+    const mod = await Test.createTestingModule({
+      providers: [
+        LiveHub,
+        LiveGateway,
+        { provide: SessionService, useValue: sessions },
+        { provide: ProjectsService, useValue: projects },
+        { provide: APP_CONFIG, useValue: { publicUrl: new URL(ORIGIN) } },
+        { provide: DATABASE, useValue: db },
+      ],
+    }).compile();
+    const app = mod.createNestApplication();
+    await app.listen(0, "127.0.0.1");
+    const port = (app.getHttpServer().address() as AddressInfo).port;
+    try {
+      const c = connect(`http://127.0.0.1:${port}`, {
+        path: LIVE_PATH,
+        transports: ["websocket"],
+        extraHeaders: { origin: ORIGIN, cookie: "msl_session=ana" },
+        reconnection: false,
+      });
+      clients.push(c);
+      await connected(c);
+      expect((await join(c, P1)).ok).toBe(true);
+      const heard = next<{ version: number }>(c, "saved");
+      app.get(LiveHub).saved(P1, { kind: "railway", version: 3, by: null, at: "x" });
+      expect((await heard).version).toBe(3);
+    } finally {
+      await app.close();
+    }
   });
 });
