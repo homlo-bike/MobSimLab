@@ -372,6 +372,8 @@ export const editorsNl = {
   "rail.under.track": "{station} · spoor {a}",
   "rail.under.tracks": "{station} · sporen {a}–{b}",
   "rail.under.station": "Station",
+  "rail.startJoins": "Begin sluit aan op",
+  "rail.endJoins": "Einde sluit aan op",
   "rail.say.missedStationEnd":
     "Klik precies op een stationseinde om het spoor daar aan te sluiten. Zoom in als de einden moeilijk te raken zijn.",
   "rail.say.trackFinished":

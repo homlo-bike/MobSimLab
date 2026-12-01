@@ -352,6 +352,8 @@ export const editorsTr = {
   "rail.under.track": "{station} · hat {a}",
   "rail.under.tracks": "{station} · hatlar {a}–{b}",
   "rail.under.station": "İstasyon",
+  "rail.startJoins": "Başlangıç bağlantısı",
+  "rail.endJoins": "Bitiş bağlantısı",
   "rail.say.missedStationEnd":
     "Yolu bağlamak için tam olarak bir istasyon ucuna tıklayın. Uçlara denk getirmek zorsa yakınlaştırın.",
   "rail.say.trackFinished": "Başka bir araç seçildiği için buraya kadar çizilen hat kaydedildi.",

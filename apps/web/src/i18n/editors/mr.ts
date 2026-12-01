@@ -365,6 +365,8 @@ export const editorsMr = {
   "rail.under.track": "{station} · रूळ {a}",
   "rail.under.tracks": "{station} · रूळ {a}–{b}",
   "rail.under.station": "स्थानक",
+  "rail.startJoins": "सुरुवात जोडते",
+  "rail.endJoins": "शेवट जोडतो",
   "rail.say.missedStationEnd":
     "रूळ जोडण्यासाठी नेमके स्थानकाच्या टोकावर क्लिक करा. टोकांवर क्लिक करणे कठीण असल्यास झूम इन करा.",
   "rail.say.trackFinished": "आतापर्यंत काढलेला रूळ जतन केला, कारण दुसरे साधन निवडले गेले.",

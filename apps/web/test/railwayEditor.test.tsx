@@ -1186,6 +1186,50 @@ describe("Railway editor", () => {
     expect(screen.queryByRole("dialog", { name: "Checks" })).toBeNull();
   });
 
+  it("changes the station tracks a track end joins in the track panel, without drawing it again (Hama)", async () => {
+    let d = emptyNetwork("regional_rail", ORIGIN);
+    [d] = addStation(d, [0, 0], { level: "street", sides: 0, islands: 2, platformLength: 120, name: "Hama" });
+    const t = newTrack(
+      d,
+      { type: "station", station: 1, end: 1, tracks: [0, 1] },
+      { tracks: 2, level: "street", power: "auto", use: "running" },
+    );
+    const saved: Network = { ...d, tracks: [{ ...t, end: { type: "free", x: 2000, y: 0 } }] };
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    (map as unknown as { queryRenderedFeatures: () => unknown[] }).queryRenderedFeatures = () => [
+      { properties: { ref: t.id } },
+    ];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(onDocChange).toHaveBeenLastCalledWith(saved));
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
+    const joins = (await screen.findByLabelText("Start joins")) as HTMLSelectElement;
+    const options = [...joins.options].map((o) => o.textContent);
+    expect(options).toContain("Hama · tracks 1–2");
+    expect(options).toContain("Hama · tracks 2–3");
+    expect(joins.value).toBe("0,1");
+    fireEvent.change(joins, { target: { value: "1,2" } });
+    await waitFor(() =>
+      expect((onDocChange.mock.lastCall![0] as Network).tracks[0]!.start).toMatchObject({
+        type: "station",
+        station: 1,
+        end: 1,
+        tracks: [1, 2],
+      }),
+    );
+    // A free end has no such choice.
+    expect(screen.queryByLabelText("End joins")).toBeNull();
+  });
+
   it("adds a corner point where a selected track's line is dragged, and a click alone adds none (B071)", async () => {
     const base = lineAcross("tram");
     const saved: Network = { ...base, tracks: [{ ...base.tracks[0]!, points: [{ x: 0, y: 100 }] }] };

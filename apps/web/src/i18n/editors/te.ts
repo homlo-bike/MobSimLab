@@ -370,6 +370,8 @@ export const editorsTe = {
   "rail.under.track": "{station} · ట్రాక్ {a}",
   "rail.under.tracks": "{station} · ట్రాక్‌లు {a}–{b}",
   "rail.under.station": "స్టేషన్",
+  "rail.startJoins": "ప్రారంభం కలిసేది",
+  "rail.endJoins": "ముగింపు కలిసేది",
   "rail.say.missedStationEnd":
     "పట్టాను కలపడానికి సరిగ్గా స్టేషన్ చివరపై క్లిక్ చేయండి. చివరలను తాకడం కష్టమైతే జూమ్ ఇన్ చేయండి.",
   "rail.say.trackFinished": "వేరే సాధనం ఎంచుకున్నందున, ఇప్పటివరకు గీసిన ట్రాక్ భద్రపరచబడింది.",

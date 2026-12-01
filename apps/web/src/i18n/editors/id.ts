@@ -368,6 +368,8 @@ export const editorsId = {
   "rail.under.track": "{station} · jalur {a}",
   "rail.under.tracks": "{station} · jalur {a}–{b}",
   "rail.under.station": "Stasiun",
+  "rail.startJoins": "Awal terhubung ke",
+  "rail.endJoins": "Akhir terhubung ke",
   "rail.say.missedStationEnd":
     "Klik tepat di ujung stasiun untuk menyambungkan rel ke sana. Perbesar peta jika ujungnya sulit dikenai.",
   "rail.say.trackFinished": "Jalur yang sudah digambar disimpan, karena alat lain dipilih.",
