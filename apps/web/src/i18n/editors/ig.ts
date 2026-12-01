@@ -352,6 +352,8 @@ export const editorsIg = {
   "rail.under.track": "{station} · ụzọ {a}",
   "rail.under.tracks": "{station} · ụzọ {a}–{b}",
   "rail.under.station": "Ọdụ",
+  "rail.startJoins": "Mmalite jikọtara na",
+  "rail.endJoins": "Njedebe jikọtara na",
   "rail.say.missedStationEnd":
     "Pịa kpọmkwem n'otu nsọtụ ọdụ ụgbọ oloko iji jikọọ ụzọ ígwè ahụ ebe ahụ. Bulie maapụ ma ọ bụrụ na ọ na-esiri ike ịpịa nsọtụ ndị ahụ.",
   "rail.say.trackFinished": "E chekwara ụzọ e sere ruo ugbu a, n'ihi na a họọrọ ngwá ọrụ ọzọ.",

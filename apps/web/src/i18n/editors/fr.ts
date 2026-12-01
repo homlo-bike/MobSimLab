@@ -387,6 +387,8 @@ export const editorsFr = {
   "rail.under.track": "{station} · voie {a}",
   "rail.under.tracks": "{station} · voies {a}–{b}",
   "rail.under.station": "Gare",
+  "rail.startJoins": "Début relié à",
+  "rail.endJoins": "Fin reliée à",
   "rail.say.missedStationEnd":
     "Cliquez exactement sur une extrémité de gare pour y raccorder la voie. Zoomez si les extrémités sont difficiles à atteindre.",
   "rail.say.trackFinished": "La voie tracée jusqu'ici a été enregistrée, car un autre outil a été choisi.",

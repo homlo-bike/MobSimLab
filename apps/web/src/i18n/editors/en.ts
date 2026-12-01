@@ -388,6 +388,8 @@ export const editorsEn = {
   "rail.under.track": "{station} · track {a}",
   "rail.under.tracks": "{station} · tracks {a}–{b}",
   "rail.under.station": "Station",
+  "rail.startJoins": "Start joins",
+  "rail.endJoins": "End joins",
   "rail.say.missedStationEnd":
     "Click right on a station end to join the track to it. Zoom in if the ends are hard to hit.",
   "rail.say.trackFinished": "The track drawn so far was saved, because another tool was chosen.",

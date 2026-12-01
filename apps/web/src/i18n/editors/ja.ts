@@ -354,6 +354,8 @@ export const editorsJa = {
   "rail.under.track": "{station} · {a} 番線",
   "rail.under.tracks": "{station} · {a}–{b} 番線",
   "rail.under.station": "駅",
+  "rail.startJoins": "始点の接続先",
+  "rail.endJoins": "終点の接続先",
   "rail.say.missedStationEnd":
     "線路をつなぐには駅の端を正確にクリックしてください。端をクリックしにくい場合は拡大してください。",
   "rail.say.trackFinished": "別のツールが選ばれたため、ここまで描いた線路を保存しました。",

@@ -384,6 +384,8 @@ export const editorsIt = {
   "rail.under.track": "{station} · binario {a}",
   "rail.under.tracks": "{station} · binari {a}–{b}",
   "rail.under.station": "Stazione",
+  "rail.startJoins": "Inizio collegato a",
+  "rail.endJoins": "Fine collegata a",
   "rail.say.missedStationEnd":
     "Fai clic proprio su un'estremità della stazione per collegarvi il binario. Ingrandisci se le estremità sono difficili da colpire.",
   "rail.say.trackFinished":

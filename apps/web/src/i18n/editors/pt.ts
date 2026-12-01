@@ -380,6 +380,8 @@ export const editorsPt = {
   "rail.under.track": "{station} · via {a}",
   "rail.under.tracks": "{station} · vias {a}–{b}",
   "rail.under.station": "Estação",
+  "rail.startJoins": "Início liga a",
+  "rail.endJoins": "Fim liga a",
   "rail.say.missedStationEnd":
     "Clique exatamente numa extremidade da estação para ligar a via a ela. Aproxime o mapa se for difícil acertar nas extremidades.",
   "rail.say.trackFinished": "A via desenhada até aqui foi guardada, porque foi escolhida outra ferramenta.",

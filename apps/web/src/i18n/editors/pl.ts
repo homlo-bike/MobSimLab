@@ -416,6 +416,8 @@ export const editorsPl = {
   "rail.under.track": "{station} · tor {a}",
   "rail.under.tracks": "{station} · tory {a}–{b}",
   "rail.under.station": "Stacja",
+  "rail.startJoins": "Początek łączy z",
+  "rail.endJoins": "Koniec łączy z",
   "rail.say.missedStationEnd":
     "Kliknij dokładnie koniec stacji, aby połączyć z nim tor. Przybliż mapę, jeśli trudno trafić w końce.",
   "rail.say.trackFinished": "Narysowany dotąd tor został zapisany, ponieważ wybrano inne narzędzie.",

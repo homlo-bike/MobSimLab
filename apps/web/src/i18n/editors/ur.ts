@@ -374,6 +374,8 @@ export const editorsUr = {
   "rail.under.track": "{station} · پٹری {a}",
   "rail.under.tracks": "{station} · پٹریاں {a}–{b}",
   "rail.under.station": "اسٹیشن",
+  "rail.startJoins": "آغاز جڑتا ہے",
+  "rail.endJoins": "اختتام جڑتا ہے",
   "rail.say.missedStationEnd":
     "پٹری جوڑنے کے لیے عین اسٹیشن کے سرے پر کلک کریں۔ اگر سروں پر کلک کرنا مشکل ہو تو زوم اِن کریں۔",
   "rail.say.trackFinished": "اب تک کھینچی گئی پٹری محفوظ کر لی گئی، کیونکہ دوسرا ٹول چنا گیا۔",

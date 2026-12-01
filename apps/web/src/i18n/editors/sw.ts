@@ -376,6 +376,8 @@ export const editorsSw = {
   "rail.under.track": "{station} · njia {a}",
   "rail.under.tracks": "{station} · njia {a}–{b}",
   "rail.under.station": "Stesheni",
+  "rail.startJoins": "Mwanzo unaunganika na",
+  "rail.endJoins": "Mwisho unaunganika na",
   "rail.say.missedStationEnd":
     "Bofya hasa kwenye mwisho wa stesheni ili kuunganisha reli hapo. Kuza ramani ikiwa ni vigumu kugusa ncha.",
   "rail.say.trackFinished": "Njia iliyochorwa hadi sasa imehifadhiwa, kwa sababu zana nyingine imechaguliwa.",

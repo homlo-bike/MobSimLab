@@ -389,6 +389,8 @@ export const editorsDe = {
   "rail.under.track": "{station} · Gleis {a}",
   "rail.under.tracks": "{station} · Gleise {a}–{b}",
   "rail.under.station": "Bahnhof",
+  "rail.startJoins": "Anfang an",
+  "rail.endJoins": "Ende an",
   "rail.say.missedStationEnd":
     "Klicken Sie genau auf ein Bahnhofsende, um das Gleis dort anzuschließen. Zoomen Sie hinein, wenn die Enden schwer zu treffen sind.",
   "rail.say.trackFinished":

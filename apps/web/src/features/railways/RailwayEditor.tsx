@@ -93,6 +93,7 @@ import { IssuePopover, useSelectCursor } from "./IssuePopover";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText } from "../../i18n/engine";
+import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
 
 const HINTS: Record<RailTool, MessageKey> = {
   select: "rail.hint.select",
@@ -351,11 +352,18 @@ export function RailwayEditor({
   // (pick a line's stops) stays while it applies. Notes left over the map for minutes covered what was drawn
   // under them (Syria test, bug 44).
   const noteTimer = useRef(0);
-  const setNote = useCallback((text: string | null, stays = false) => {
-    window.clearTimeout(noteTimer.current);
-    setNoteState(text);
-    if (text && !stays) noteTimer.current = window.setTimeout(() => setNoteState(null), NOTE_MS);
-  }, []);
+  // With the message console on (App settings), notes and flashes go there and keep, not over the map.
+  const { on: consoleOn, post } = useMessageConsole();
+  const source = t("create.rail");
+  const setNote = useCallback(
+    (text: string | null, stays = false, kind: ConsoleKind = "system") => {
+      window.clearTimeout(noteTimer.current);
+      setNoteState(text);
+      if (text) post(kind, source, text);
+      if (text && !stays) noteTimer.current = window.setTimeout(() => setNoteState(null), NOTE_MS);
+    },
+    [post, source],
+  );
   useEffect(() => () => window.clearTimeout(noteTimer.current), []);
   // The notice that the railway leaves the project area can be put away; it comes back when the railway leaves
   // the area anew.
@@ -674,10 +682,15 @@ export function RailwayEditor({
     if (doc && view) publishPlaces("rail", stationPlaces(doc, view));
   }, [doc, view]);
 
-  const say = useCallback((m: string) => {
-    setFlash(m);
-    window.setTimeout(() => setFlash((f) => (f === m ? null : f)), 4000);
-  }, []);
+  /** Purpose: say what a click could not do ("warning"), or that something failed ("error"). */
+  const say = useCallback(
+    (m: string, kind: "warning" | "error" = "warning") => {
+      post(kind, source, m);
+      setFlash(m);
+      window.setTimeout(() => setFlash((f) => (f === m ? null : f)), 4000);
+    },
+    [post, source],
+  );
 
   const pxToM = useCallback(
     (px: number) => {
@@ -1011,7 +1024,7 @@ export function RailwayEditor({
     setCursor(null);
     setPicking(id);
     setSel(null);
-    setNote(tNow("rail.pick.start"), true);
+    setNote(tNow("rail.pick.start"), true, "tool");
     setTool("line");
   };
   /** Purpose: stop picking; a line left without stops is removed again. */
@@ -1211,7 +1224,7 @@ export function RailwayEditor({
       const members = new Set(r.members.filter((m) => m.startsWith("rail:")).map((m) => Number(m.slice(5))));
       members.add(id);
       setDoc({ ...doc, stations: doc.stations.map((s) => (members.has(s.id) ? { ...s, name: r.name } : s)) });
-      setNote(describeClash(r, stationGroupingM));
+      setNote(describeClash(r, stationGroupingM), false, "warning");
     },
     showIssue: (at: LonLat | null, ref: number | null) => {
       if (ref) setSel({ id: ref });
@@ -1245,7 +1258,7 @@ export function RailwayEditor({
           );
           map?.fitBounds(boundsOf(lines), { padding: 60, maxZoom: 16 });
         } catch (err) {
-          say(err instanceof ImportError ? tNow(err.key) : engineErrorText(err));
+          say(err instanceof ImportError ? tNow(err.key) : engineErrorText(err), "error");
         }
       })();
     },
@@ -1306,9 +1319,16 @@ export function RailwayEditor({
   return (
     <>
       <RailToolPalette tool={tool} onTool={changeTool} />
+      <RailConsoleMessages
+        source={source}
+        hint={t(HINTS[tool])}
+        starting={!ready && !error ? t("rail.starting") : null}
+        error={error}
+        outside={outsideArea ? t("aw.outside.railway") : null}
+      />
       {/* On phones the hints sit beside the tool palette, not over its lower tools; centred from md up. */}
       <div className="pointer-events-none absolute right-3 bottom-8 left-[14.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
-        {(flash || (!ready && !error)) && (
+        {!consoleOn && (flash || (!ready && !error)) && (
           <p
             className="rounded-full px-3 py-1 text-white"
             style={{ background: flash ? COLORS.error : "#0f172ad9" }}
@@ -1317,7 +1337,7 @@ export function RailwayEditor({
             {flash ?? t("rail.starting")}
           </p>
         )}
-        {note && (
+        {!consoleOn && note && (
           <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
             {note}
           </p>
@@ -1348,17 +1368,44 @@ export function RailwayEditor({
             </button>
           </p>
         )}
-        <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
-          {t(HINTS[tool])}
-        </p>
+        {!consoleOn && (
+          <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
+            {t(HINTS[tool])}
+          </p>
+        )}
       </div>
       {issuesAt && <IssuePopover issues={issuesAt.issues} at={issuesAt.at} onClose={closeIssues} />}
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
-      {error && !view && (
+      {!consoleOn && error && !view && (
         <p className="absolute top-3 right-14 z-10 rounded bg-red-50 px-2 py-1 text-sm text-red-700">
           {error}
         </p>
       )}
     </>
   );
+}
+
+/**
+ * Purpose: send what the railway tool shows while it holds (the hint for the tool, the engine starting, an error,
+ * the railway leaving the project area) to the message console when it changes. The notice about the project
+ * area stays on the map too, for its buttons.
+ */
+function RailConsoleMessages({
+  source,
+  hint,
+  starting,
+  error,
+  outside,
+}: {
+  source: string;
+  hint: string;
+  starting: string | null;
+  error: string | null;
+  outside: string | null;
+}) {
+  useConsoleMessage("tool", source, hint);
+  useConsoleMessage("system", source, starting);
+  useConsoleMessage("error", source, error);
+  useConsoleMessage("warning", source, outside);
+  return null;
 }

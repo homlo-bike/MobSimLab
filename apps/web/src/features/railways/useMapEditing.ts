@@ -11,6 +11,7 @@ import {
   addSwitch,
   autoLeads,
   fallbackStationName,
+  insertPoint,
   kindOf,
   pickElement,
   type LocalConnection,
@@ -36,6 +37,7 @@ import type { TrackEnd } from "./trackEnds";
 import type { RailEditorEngine } from "./editorEngine";
 import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } from "./types";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
+import type { ConsoleKind } from "../../shell/messageConsole";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
 const MISSED_END_PX = 30;
@@ -77,11 +79,11 @@ export function useMapEditing({
   dragging: DraggingRef;
   /** Holds the drawing back while a drag is under way, so the drag is one change to undo. */
   hold: (on: boolean) => void;
-  say: (m: string) => void;
+  say: (m: string, kind?: "warning" | "error") => void;
   setDoc: Dispatch<SetStateAction<Network | null>>;
   setSel: Dispatch<SetStateAction<Selection | null>>;
   setTool: Dispatch<SetStateAction<RailTool>>;
-  setNote: (text: string | null) => void;
+  setNote: (text: string | null, stays?: boolean, kind?: ConsoleKind) => void;
   setDraft: Dispatch<SetStateAction<Track | null>>;
   setCursor: Dispatch<SetStateAction<Cursor | null>>;
   connectionAt: (
@@ -176,6 +178,8 @@ export function useMapEditing({
             pickLine.stations.length === 0
               ? tNow("rail.pick.first", { name })
               : tNow("rail.pick.added", { name }),
+            false,
+            "tool",
           );
         };
         if (last === undefined) return add();
@@ -191,7 +195,7 @@ export function useMapEditing({
               );
             add();
           },
-          (err: unknown) => say(engineErrorText(err)),
+          (err: unknown) => say(engineErrorText(err), "error"),
         );
         return;
       }
@@ -213,7 +217,7 @@ export function useMapEditing({
           radiusM: s.stationGroupingM,
           language: activeLanguage(),
         });
-        setNote(describeChoice(choice, "station"));
+        setNote(describeChoice(choice, "station"), false, "suggestion");
         const [d, id] = addStation(s.doc, at, {
           ...s.stationOpts,
           platformLength: params?.platform_length_m ?? 120,
@@ -309,7 +313,7 @@ export function useMapEditing({
             startDraft({ type: "switch", switch: id, leg: 0 }, d, now.trackOpts.level, junction ? 2 : 1);
           },
           // Never a click that does nothing and says nothing.
-          (err: unknown) => say(engineErrorText(err)),
+          (err: unknown) => say(engineErrorText(err), "error"),
         );
       } else if (s.tool === "signal") {
         // The engine says where on the track a signal clicked there stands.
@@ -391,6 +395,8 @@ export function useMapEditing({
       );
     };
     let frame = 0;
+    // The track with the point a drag of its line adds, until the pointer has moved far enough to mean it.
+    let pending: { track: Track; at: { x: number; y: number }; moved: boolean } | null = null;
     /** Counts what a drag asked the engine, so that an answer overtaken by a newer question is dropped. */
     let asked = 0;
     const onMove = (ev: MapMouseEvent) => {
@@ -424,6 +430,28 @@ export function useMapEditing({
             );
           },
           () => undefined,
+        );
+        return;
+      }
+      if (dr?.kind === "point") {
+        if (pending && !pending.moved) {
+          if (Math.hypot(ev.point.x - pending.at.x, ev.point.y - pending.at.y) < 3) return;
+          const added = pending.track;
+          pending.moved = true;
+          setDoc((d) => d && update(d, "tracks", dr.id, () => added));
+          setSel({ id: dr.id, pi: dr.index });
+        }
+        const at = e.toLocal(s.doc.origin, ll);
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() =>
+          setDoc(
+            (d) =>
+              d &&
+              update(d, "tracks", dr.id, (t) => ({
+                ...t,
+                points: t.points.map((p, i) => (i === dr.index ? { ...p, x: at[0], y: at[1] } : p)),
+              })),
+          ),
         );
         return;
       }
@@ -513,12 +541,21 @@ export function useMapEditing({
         );
       } else if (kind === "signal") {
         dragging.current = { kind: "signal", id: ref };
+      } else if (kind === "track") {
+        // Dragging the selected track's line adds a corner point there and moves it, instead of panning
+        // the map (Syria test, B071). A click without a move adds nothing (see onUp).
+        const t = s.doc.tracks.find((x) => x.id === ref)!;
+        const at = engine.current.toLocal(s.doc.origin, ll);
+        const [next, index] = insertPoint(t, at, (a) => connLocal(a)?.p ?? null);
+        dragging.current = { kind: "point", id: ref, index };
+        pending = { track: next, at: ev.point, moved: false };
       } else return;
       ev.preventDefault();
       map.dragPan.disable();
       hold(true);
     };
     const onUp = () => {
+      pending = null;
       if (dragging.current && dragging.current.kind !== "end") {
         dragging.current = null;
         map.dragPan.enable();

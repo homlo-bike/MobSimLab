@@ -73,6 +73,7 @@ import {
 } from "../src/features/railways/doc";
 import { sameAnchor } from "../src/features/railways/editorState";
 import { loadRailEngine } from "../src/features/railways/engine";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
@@ -878,6 +879,30 @@ describe("Railway editor", () => {
     return { map, handlers, engine: () => engine! };
   }
 
+  it("sends its hint and the engine starting to the message console instead of over the map", async () => {
+    let engine: RailEngine | null = null;
+    const { map } = fakeMap();
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          fetchRails={() => Promise.reject(new Error("offline"))}
+          loadEngine={async () => (engine = await loadRailEngine())}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await waitFor(() => expect(engine).not.toBeNull());
+    const log = screen.getByRole("log");
+    await waitFor(() => expect(within(log).getByText("Starting the railway engine…")).toBeTruthy());
+    const hint = "Click on the map to place a station. Then drag it into place and rotate it.";
+    expect(within(log).getByText(hint)).toBeTruthy();
+    // Nothing floats over the map.
+    expect(screen.queryByRole("note")).toBeNull();
+    expect(screen.getAllByText(hint)).toHaveLength(1);
+  });
+
   it("starts a new drawing in the first rail mode the project plans to use", async () => {
     const { map } = fakeMap();
     render(
@@ -1159,6 +1184,101 @@ describe("Railway editor", () => {
     act(() => handlers.get("click")!(at));
     fireEvent.click(await screen.findByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog", { name: "Checks" })).toBeNull();
+  });
+
+  it("changes the station tracks a track end joins in the track panel, without drawing it again (Hama)", async () => {
+    let d = emptyNetwork("regional_rail", ORIGIN);
+    [d] = addStation(d, [0, 0], { level: "street", sides: 0, islands: 2, platformLength: 120, name: "Hama" });
+    const t = newTrack(
+      d,
+      { type: "station", station: 1, end: 1, tracks: [0, 1] },
+      { tracks: 2, level: "street", power: "auto", use: "running" },
+    );
+    const saved: Network = { ...d, tracks: [{ ...t, end: { type: "free", x: 2000, y: 0 } }] };
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    (map as unknown as { queryRenderedFeatures: () => unknown[] }).queryRenderedFeatures = () => [
+      { properties: { ref: t.id } },
+    ];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(onDocChange).toHaveBeenLastCalledWith(saved));
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
+    const joins = (await screen.findByLabelText("Start joins")) as HTMLSelectElement;
+    const options = [...joins.options].map((o) => o.textContent);
+    expect(options).toContain("Hama · tracks 1–2");
+    expect(options).toContain("Hama · tracks 2–3");
+    expect(joins.value).toBe("0,1");
+    fireEvent.change(joins, { target: { value: "1,2" } });
+    await waitFor(() =>
+      expect((onDocChange.mock.lastCall![0] as Network).tracks[0]!.start).toMatchObject({
+        type: "station",
+        station: 1,
+        end: 1,
+        tracks: [1, 2],
+      }),
+    );
+    // A free end has no such choice.
+    expect(screen.queryByLabelText("End joins")).toBeNull();
+  });
+
+  it("adds a corner point where a selected track's line is dragged, and a click alone adds none (B071)", async () => {
+    const base = lineAcross("tram");
+    const saved: Network = { ...base, tracks: [{ ...base.tracks[0]!, points: [{ x: 0, y: 100 }] }] };
+    const id = saved.tracks[0]!.id;
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    (map as unknown as { queryRenderedFeatures: () => unknown[] }).queryRenderedFeatures = () => [
+      { properties: { ref: id } },
+    ];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(onDocChange).toHaveBeenLastCalledWith(saved));
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    // About a metre a pixel; local (x, y) is (lng offset * 70 000, lat offset * 111 000).
+    const at = (x: number, y: number, px: number) => ({
+      lngLat: { lng: ORIGIN[0] + x / 70_000, lat: ORIGIN[1] + y / 111_000 },
+      point: { x: px, y: 0 },
+      preventDefault: () => undefined,
+    });
+    act(() => handlers.get("click")!(at(200, 50, 0)));
+    const frame = () => act(async () => await new Promise((r) => requestAnimationFrame(() => r())));
+    const points = () => (onDocChange.mock.lastCall![0] as Network).tracks[0]!.points;
+
+    // A press and release on the line without moving changes nothing.
+    act(() => handlers.get("mousedown")!(at(200, 50, 0)));
+    act(() => handlers.get("mouseup")!({}));
+    await frame();
+    expect(points()).toHaveLength(1);
+
+    // On the leg from the corner point to the end, dragged to (200, 150): a new point after the first.
+    act(() => handlers.get("mousedown")!(at(200, 50, 0)));
+    act(() => handlers.get("mousemove")!(at(200, 100, 10)));
+    await frame();
+    act(() => handlers.get("mousemove")!(at(200, 150, 20)));
+    await frame();
+    act(() => handlers.get("mouseup")!({}));
+    await waitFor(() => expect(points()).toHaveLength(2));
+    expect(points()[0]).toMatchObject({ x: 0, y: 100 });
+    expect(Math.abs(points()[1]!.x - 200)).toBeLessThan(3);
+    expect(Math.abs(points()[1]!.y - 150)).toBeLessThan(3);
+    // The map does not pan while the point moves.
+    expect(map.dragPan.disable).toHaveBeenCalled();
   });
 
   it("names the station tracks the next click joins where connection points overlap, unless switched off", async () => {

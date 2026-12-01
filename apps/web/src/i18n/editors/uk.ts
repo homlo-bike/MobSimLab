@@ -415,6 +415,8 @@ export const editorsUk = {
   "rail.under.track": "{station} · колія {a}",
   "rail.under.tracks": "{station} · колії {a}–{b}",
   "rail.under.station": "Станція",
+  "rail.startJoins": "Початок примикає до",
+  "rail.endJoins": "Кінець примикає до",
   "rail.say.missedStationEnd":
     "Клацніть точно на кінець станції, щоб приєднати до нього колію. Наблизьте мапу, якщо в кінці важко влучити.",
   "rail.say.trackFinished": "Намальовану досі колію збережено, бо вибрано інший інструмент.",

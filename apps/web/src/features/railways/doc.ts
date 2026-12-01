@@ -9,6 +9,7 @@ import type {
   Anchor,
   Level,
   Network,
+  Pi,
   Power,
   RailView,
   Signal,
@@ -462,4 +463,42 @@ export function withdrawFinding(doc: Network, at: AcceptAt): Network {
   const next: Network = { ...doc, accepted: kept };
   if (!kept.length) delete next.accepted;
   return next;
+}
+
+/**
+ * Purpose: a new corner point on a track where it was taken hold of, between the two corner points (or ends)
+ * nearest that place, so dragging a selected track's line bends it there (Syria test, B071).
+ * Inputs: the track, the place (local m), and the position of an end (null when it is not known).
+ * Output: the track with the point and the point's index; the point takes the level of the one before it.
+ */
+export function insertPoint(
+  t: Track,
+  at: [number, number],
+  endAt: (a: Anchor) => [number, number] | null,
+): [Track, number] {
+  const ends = (a: Anchor | null): [number, number] | null =>
+    !a ? null : a.type === "free" ? [a.x, a.y] : endAt(a);
+  const first = ends(t.start);
+  const last = ends(t.end);
+  // The line runs start, corner points, end; leg k ends at corner point k (or at the end).
+  const verts: ([number, number] | null)[] = [
+    first,
+    ...t.points.map((p): [number, number] => [p.x, p.y]),
+    last,
+  ];
+  let best = { d: Infinity, k: t.points.length };
+  for (let k = 0; k + 1 < verts.length; k++) {
+    const a = verts[k];
+    const b = verts[k + 1];
+    if (!a || !b) continue;
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+    const len2 = dx * dx + dy * dy;
+    const u = len2 > 0 ? Math.max(0, Math.min(1, ((at[0] - a[0]) * dx + (at[1] - a[1]) * dy) / len2)) : 0;
+    const d = Math.hypot(a[0] + u * dx - at[0], a[1] + u * dy - at[1]);
+    if (d < best.d) best = { d, k };
+  }
+  const before = t.points[best.k - 1];
+  const pi: Pi = { x: at[0], y: at[1], ...(before?.level != null ? { level: before.level } : {}) };
+  const points = [...t.points.slice(0, best.k), pi, ...t.points.slice(best.k)];
+  return [{ ...t, points }, best.k];
 }

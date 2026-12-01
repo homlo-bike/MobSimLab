@@ -376,6 +376,8 @@ export const editorsKk = {
   "rail.under.track": "{station} · {a}-жол",
   "rail.under.tracks": "{station} · {a}–{b}-жолдар",
   "rail.under.station": "Станция",
+  "rail.startJoins": "Басы қосылады",
+  "rail.endJoins": "Соңы қосылады",
   "rail.say.missedStationEnd":
     "Жолды қосу үшін станцияның шетін дәл басыңыз. Шеттерді басу қиын болса, жақындатыңыз.",
   "rail.say.trackFinished": "Басқа құрал таңдалғандықтан, осы уақытқа дейін сызылған жол сақталды.",

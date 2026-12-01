@@ -375,6 +375,8 @@ export const editorsHa = {
   "rail.under.track": "{station} · layi {a}",
   "rail.under.tracks": "{station} · layuka {a}–{b}",
   "rail.under.station": "Tasha",
+  "rail.startJoins": "Farko yana haɗuwa da",
+  "rail.endJoins": "Ƙarshe yana haɗuwa da",
   "rail.say.missedStationEnd":
     "Danna daidai a ƙarshen tasha don haɗa dogo da shi. Ka zuƙo idan yana da wuya a taɓa ƙarshen.",
   "rail.say.trackFinished": "An adana layin da aka zana zuwa yanzu, saboda an zaɓi wani kayan aiki.",

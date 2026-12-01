@@ -351,6 +351,8 @@ export const editorsKo = {
   "rail.under.track": "{station} · {a}번 선",
   "rail.under.tracks": "{station} · {a}–{b}번 선",
   "rail.under.station": "역",
+  "rail.startJoins": "시작 연결",
+  "rail.endJoins": "끝 연결",
   "rail.say.missedStationEnd":
     "선로를 연결하려면 역의 끝을 정확히 클릭하세요. 끝을 맞히기 어려우면 확대하세요.",
   "rail.say.trackFinished": "다른 도구를 선택했으므로 지금까지 그린 선로를 저장했습니다.",

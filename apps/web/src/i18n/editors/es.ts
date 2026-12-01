@@ -380,6 +380,8 @@ export const editorsEs = {
   "rail.under.track": "{station} · vía {a}",
   "rail.under.tracks": "{station} · vías {a}–{b}",
   "rail.under.station": "Estación",
+  "rail.startJoins": "Inicio une con",
+  "rail.endJoins": "Final une con",
   "rail.say.missedStationEnd":
     "Haz clic justo en un extremo de la estación para unir la vía a él. Acércate si cuesta acertar en los extremos.",
   "rail.say.trackFinished": "La vía dibujada hasta aquí se ha guardado, porque se eligió otra herramienta.",
