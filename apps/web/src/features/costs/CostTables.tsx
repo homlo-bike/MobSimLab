@@ -60,6 +60,11 @@ interface Props {
   onPreferences?: (doc: PreferencesDoc) => void;
   costs: CostsDoc | null;
   onCosts?: (doc: CostsDoc) => void;
+  /**
+   * The project's country (ISO alpha-2: Calendar and years, else the main country of its area); absent or null,
+   * the country at the drawing's origin.
+   */
+  country?: string | null;
   /** The project's currency (Project preferences); null keeps the country's own currency. */
   currency?: ProjectCurrency | null;
   /**
@@ -145,6 +150,7 @@ export function CostTables({
   costs,
   onCosts,
   currency = null,
+  country = null,
   onEstimate,
   loadRail = loadRailEngine,
   fetchHeights = fetchTerrainHeights,
@@ -187,8 +193,9 @@ export function CostTables({
   const rail = built.value;
   const railError = built.error;
 
-  // Where the project is: the railway's origin, else the first street line's first point.
-  const place = railway?.origin ?? streetLines?.lines[0]?.points[0]?.lonlat ?? null;
+  // Where the project is, when its country is not known: the railway's origin, else the first street line's
+  // first point. The origin is where the drawing began, which can be in another country (Syria test, B052).
+  const place = country ? null : (railway?.origin ?? streetLines?.lines[0]?.points[0]?.lonlat ?? null);
   const placeKey = place ? `${place[0].toFixed(2)},${place[1].toFixed(2)}` : null;
   useEffect(() => {
     if (costs?.country || !place) return;
@@ -202,7 +209,7 @@ export function CostTables({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `placeKey` stands for the place, rounded so small moves do not ask again
   }, [placeKey, costs?.country, api]);
-  const code = costs?.country ?? placeCode;
+  const code = costs?.country ?? country ?? placeCode;
   useEffect(() => {
     if (!code) return;
     let live = true;
