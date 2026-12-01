@@ -664,7 +664,12 @@ const ACCEPTED_CURVE_M: f64 = 5.0;
 /// The same for a steep stretch, whose steepest spot shifts a little with the terrain loaded, m.
 const ACCEPTED_GRADIENT_M: f64 = 100.0;
 
-/// Purpose: mark the findings a planner may accept (tight curves and steep stretches), and turn
+/// The same for a track end on station tracks nothing leaves at the other end, m (the end was not
+/// moved to another connection point: those are a track spacing apart).
+const ACCEPTED_STATION_TRACKS_M: f64 = 1.0;
+
+/// Purpose: mark the findings a planner may accept (tight curves, steep stretches and track ends on
+/// station tracks nothing leaves at the other end), and turn
 /// those they accepted into information carrying their reason.
 /// Side effects: changes `dz.issues`.
 fn apply_accepted(dz: &mut Design) {
@@ -676,6 +681,7 @@ fn apply_accepted(dz: &mut Design) {
             | "rail.alignment.radius_below_minimum_squeezed"
             | "rail.alignment.radius_below_recommended" => AcceptKind::Curve,
             "rail.terrain.track_climbs" | "rail.terrain.track_falls" => AcceptKind::Gradient,
+            "rail.track.station_tracks_end" => AcceptKind::StationTracks,
             _ => continue,
         };
         let (Some(at), Some(id)) = (i.at, i.ref_id) else {
@@ -685,6 +691,7 @@ fn apply_accepted(dz: &mut Design) {
         let within = match kind {
             AcceptKind::Curve => ACCEPTED_CURVE_M,
             AcceptKind::Gradient => ACCEPTED_GRADIENT_M,
+            AcceptKind::StationTracks => ACCEPTED_STATION_TRACKS_M,
         };
         if let Some(a) = accepted
             .iter()
@@ -1926,6 +1933,28 @@ mod tests {
             "{}",
             one.text
         );
+        // The planner meant it: accepted with a reason, it is information.
+        let place = one.at.unwrap();
+        assert_eq!(one.accept, Some(crate::model::AcceptKind::StationTracks));
+        net.accepted.push(crate::model::Accepted {
+            kind: crate::model::AcceptKind::StationTracks,
+            track: 3,
+            x: place.x,
+            y: place.y,
+            reason: "Bay platform for the branch".into(),
+        });
+        let dz = build(&net, None);
+        let kept = dz
+            .issues
+            .iter()
+            .find(|i| i.msg.key == "rail.track.station_tracks_end" && i.ref_id == Some(3))
+            .unwrap();
+        assert_eq!(kept.severity, Severity::Info);
+        assert_eq!(
+            kept.accepted.as_deref(),
+            Some("Bay platform for the branch")
+        );
+        net.accepted.clear();
         // On the same station track the line runs through.
         net.tracks[1].end = Some(at(0, 0));
         assert!(flagged(&net).is_empty());

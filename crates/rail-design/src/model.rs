@@ -137,6 +137,9 @@ pub enum AcceptKind {
     /// A stretch steeper than the maximum gradient, for example where the terrain heights beside
     /// an existing line are not those of the line.
     Gradient,
+    /// A running track on station tracks no track leaves at the other end: a bay or loop track
+    /// the planner meant.
+    StationTracks,
 }
 
 /// A finding the planner accepted, found again by its track and place.
