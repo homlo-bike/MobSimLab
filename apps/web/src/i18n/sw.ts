@@ -4,6 +4,7 @@ import { calendarSw } from "./calendar/sw";
 import { editorsSw } from "./editors/sw";
 import { cargoBikeSw } from "./cargo-bike/sw";
 import { commentsSw } from "./comments/sw";
+import { liveSw } from "./live/sw";
 import { depotsSw } from "./depots/sw";
 import { geodataSw } from "./geodata/sw";
 import { tablesSw } from "./tables/sw";
@@ -568,6 +569,7 @@ export const sw: Messages = {
   ...fleetSw,
   ...timetablesSw,
   ...commentsSw,
+  ...liveSw,
   ...mslabSw,
   ...areaSw,
   ...workspaceUiSw,

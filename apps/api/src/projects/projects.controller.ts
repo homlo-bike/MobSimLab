@@ -68,6 +68,7 @@ const duplicateBody = z.strictObject({ name: name.optional() });
 const deleteBody = z.strictObject({ confirmName: z.string().max(200) });
 const addMemberBody = z.strictObject({ email: z.email().max(320), role: memberRole });
 const roleBody = z.strictObject({ role: memberRole });
+const suggestQuery = z.strictObject({ q: z.string().trim().min(2).max(100) });
 const visibilityBody = z.strictObject({
   visibility: z.enum(PROJECT_VISIBILITIES),
   licenceAccepted: z.boolean().optional(),
@@ -81,6 +82,7 @@ const historyQuery = z.strictObject({
   before: z.coerce.number().int().positive().optional(),
   limit: z.coerce.number().int().min(1).max(500).default(100),
 });
+const drawingsQuery = z.strictObject({ kind: z.string().max(40).optional() });
 const drawingBody = z.strictObject({
   doc: z.unknown(),
   baseVersion: z.number().int().min(1).nullable(),
@@ -189,6 +191,17 @@ export class ProjectsController {
   }
 
   /** Purpose: change someone's role. Body: `{ role }`. */
+  /**
+   * Purpose: people to suggest while the Owner types in the share dialog. Query: `q`, at least 2 characters of a
+   * name or e-mail. Owners only.
+   */
+  @Get(":id/member-suggestions")
+  @Requires("projects.read")
+  async memberSuggestions(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
+    const { q } = parse(suggestQuery, query);
+    return { people: await this.projects.memberSuggestions(this.actor(req), parse(uuid, id), q) };
+  }
+
   @Put(":id/members/:userId")
   @Requires("projects.read")
   async setRole(
@@ -211,11 +224,17 @@ export class ProjectsController {
     return { ok: true };
   }
 
-  /** Purpose: every drawing saved in the project (street lines, railway, street setups), by kind. */
+  /**
+   * Purpose: every drawing saved in the project (street lines, railway, street setups), by kind. Query: `kind`
+   * returns that one only (a drawing someone else just saved, 10 §1.2 change feed).
+   */
   @Get(":id/drawings")
   @Requires("projects.read")
-  async drawings(@Param("id") id: string, @Req() req: MslRequest) {
-    return { drawings: await this.projects.drawings(this.actor(req), parse(uuid, id)) };
+  async drawings(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
+    const { kind } = parse(drawingsQuery, query);
+    if (kind !== undefined && !isDrawingKind(kind))
+      throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
+    return { drawings: await this.projects.drawings(this.actor(req), parse(uuid, id), kind) };
   }
 
   /**

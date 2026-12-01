@@ -120,13 +120,22 @@ const empty = (): Entry => ({
 
 /** What the hook needs of the projects API. */
 export interface DrawingsApi {
-  drawings(projectId: string): Promise<Partial<Record<DrawingKind, Drawing>>>;
+  /** Every drawing of the project, or only the one of `kind`. */
+  drawings(projectId: string, kind?: DrawingKind): Promise<Partial<Record<DrawingKind, Drawing>>>;
   saveDrawing(
     projectId: string,
     kind: DrawingKind,
     doc: unknown,
     baseVersion: number | null,
   ): Promise<Drawing>;
+}
+
+/** A drawing someone else saved and this window loaded (live changes, 10 §1.2). */
+export interface RemoteChange {
+  kind: DrawingKind;
+  by: string | null;
+  /** Counts up, so the same person saving the same drawing again is news too. */
+  n: number;
 }
 
 /**
@@ -161,6 +170,12 @@ export function useDrawings(
   const live = useRef({ api, projectId, editable, drafts });
   live.current = { api, projectId, editable, drafts };
   const [restored, setRestored] = useState(0);
+  // Live changes: the newest version someone else saved, per kind, and the kinds a tool is in the middle of
+  // changing (a track half drawn, a drag), which load once the tool lets go.
+  const newer = useRef(new Map<DrawingKind, { version: number; by: string | null }>());
+  const held = useRef(new Set<DrawingKind>());
+  const pressed = useRef(false);
+  const [changed, setChanged] = useState<RemoteChange | null>(null);
 
   /** Keep the unsaved document on this device; forget it once the server has it. */
   const keepDraft = (kind: DrawingKind, e: Entry) => {
@@ -208,6 +223,8 @@ export function useDrawings(
           e.error = null;
           if (e.dirty) push(kind);
           else keepDraft(kind, e);
+          // Someone else saved meanwhile: their version is newer than this one only if they saved after.
+          loadRemoteRef.current(kind);
           tick();
         },
         (err: unknown) => {
@@ -300,10 +317,73 @@ export function useDrawings(
     for (const k of entries.current.keys()) push(k);
   }, [push]);
 
+  /**
+   * Purpose: load a drawing someone else saved, when this window has nothing of its own waiting for it. With
+   * changes of its own, the next save is refused and the person chooses (the clash banner), as before.
+   */
+  const loadRemote = (kind: DrawingKind) => {
+    const want = newer.current.get(kind);
+    if (!want) return;
+    const e = entries.current.get(kind);
+    if (e && want.version <= (e.version ?? 0)) {
+      newer.current.delete(kind);
+      return;
+    }
+    if (e && (e.dirty || e.inFlight || e.clash !== undefined)) return;
+    if (held.current.has(kind) || pressed.current) return;
+    const mine = session.current;
+    const { api: client, projectId: pid } = live.current;
+    void client.drawings(pid, kind).then(
+      (all) => {
+        const d = all[kind];
+        const now = entry(kind);
+        if (session.current !== mine || !d || d.version <= (now.version ?? 0)) return;
+        if (now.dirty || now.inFlight || now.clash !== undefined) return;
+        if (held.current.has(kind) || pressed.current) return;
+        if ((newer.current.get(kind)?.version ?? 0) <= d.version) newer.current.delete(kind);
+        now.doc = d.doc;
+        now.json = JSON.stringify(d.doc);
+        now.version = d.version;
+        now.error = null;
+        // The tool showing it opens again from the new drawing; undo no longer goes back over someone else's work.
+        now.generation++;
+        undoStack.current = undoStack.current.filter((x) => x.kind !== kind);
+        redoStack.current = redoStack.current.filter((x) => x.kind !== kind);
+        setChanged((c) => ({ kind, by: d.updatedBy?.displayName ?? want.by, n: (c?.n ?? 0) + 1 }));
+        tick();
+      },
+      () => undefined,
+    );
+  };
+  const loadRemoteRef = useRef(loadRemote);
+  loadRemoteRef.current = loadRemote;
+
+  // A drag on the map or a panel is never cut short by someone else's change: it loads once the button is up.
+  useEffect(() => {
+    const down = () => {
+      pressed.current = true;
+    };
+    const up = () => {
+      if (!pressed.current) return;
+      pressed.current = false;
+      for (const k of newer.current.keys()) loadRemoteRef.current(k);
+    };
+    window.addEventListener("pointerdown", down, true);
+    window.addEventListener("pointerup", up, true);
+    window.addEventListener("pointercancel", up, true);
+    return () => {
+      window.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
+    };
+  }, []);
+
   // Load on open; on leaving the project, send what is still waiting.
   useEffect(() => {
     const mine = ++session.current;
     entries.current = new Map();
+    newer.current = new Map();
+    setChanged(null);
     undoStack.current = [];
     redoStack.current = [];
     settle.current = null;
@@ -426,6 +506,24 @@ export function useDrawings(
     redo: () => step(redoStack.current, undoStack.current, "after"),
     /** Purpose: save now instead of after the pause. */
     flush,
+    /**
+     * Purpose: someone else saved a drawing (the live connection says so): load it now, or once this window's
+     * own change of it is saved or settled, or once the tool lets go of it.
+     */
+    remoteSaved: (kind: DrawingKind, version: number, by: string | null) => {
+      const have = entries.current.get(kind)?.version ?? 0;
+      const known = newer.current.get(kind)?.version ?? 0;
+      if (version <= have || version <= known) return;
+      newer.current.set(kind, { version, by });
+      loadRemote(kind);
+    },
+    /** Purpose: a tool is in the middle of a change (a track half drawn): someone else's waits until it is done. */
+    hold: (kind: DrawingKind, on: boolean) => {
+      if (on) held.current.add(kind);
+      else if (held.current.delete(kind)) loadRemote(kind);
+    },
+    /** The last drawing someone else changed that this window loaded, to say so. */
+    changed,
     /** Purpose: after a refused save (say an expired session), send every unsaved drawing again. */
     retry: () => {
       for (const [k, e] of entries.current) {

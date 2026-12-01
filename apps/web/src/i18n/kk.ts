@@ -4,6 +4,7 @@ import { calendarKk } from "./calendar/kk";
 import { editorsKk } from "./editors/kk";
 import { cargoBikeKk } from "./cargo-bike/kk";
 import { commentsKk } from "./comments/kk";
+import { liveKk } from "./live/kk";
 import { depotsKk } from "./depots/kk";
 import { geodataKk } from "./geodata/kk";
 import { tablesKk } from "./tables/kk";
@@ -568,6 +569,7 @@ export const kk: Messages = {
   ...fleetKk,
   ...timetablesKk,
   ...commentsKk,
+  ...liveKk,
   ...mslabKk,
   ...areaKk,
   ...workspaceUiKk,

@@ -19,8 +19,10 @@ import {
   newTrack,
   stationPlaces,
   resetSignals,
+  kindOf,
   type LocalConnection,
 } from "./doc";
+import { fitShape, type Shape, useShareSelection } from "../../collab/live";
 import { addImportedLines, boundsOf, centreOf, ImportError, readGeometryFile } from "./importGeometry";
 import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
@@ -171,6 +173,11 @@ interface Props {
   onDocChange?: (doc: Network) => void;
   /** Called with the published service lines' timetable (`null` when withdrawn), for the journey planner. */
   onPublish?: (timetable: Timetable | null) => void;
+  /**
+   * Told while a change is under way (a track half drawn, a drag), so someone else's saved railway waits until it
+   * is done instead of opening the editor again under the planner's hands.
+   */
+  onBusy?: (busy: boolean) => void;
 }
 
 export type { Selection } from "./editorState";
@@ -252,6 +259,7 @@ export function RailwayEditor({
   optsKey,
   onDocChange,
   onPublish,
+  onBusy,
 }: Props) {
   const { t } = useI18n();
   const dayLabel = useDayTypeLabel();
@@ -579,6 +587,27 @@ export function RailwayEditor({
     if (map && view && engine.current && map.getSource("rd-tracks"))
       drawRail(map, engine.current.layers, view, selection);
   }, [map, view, selection]);
+  // The selected element is shown to the others in the project, outlined on their maps (10 §1.2 presence).
+  const shared = useMemo(() => {
+    if (!sel || !doc || !view) return null;
+    const kind = kindOf(doc, sel.id, sigs(view));
+    if (!kind) return null;
+    const ids = new Set([sel.id, ...(sel.more ?? [])]);
+    const features = (["tracks", "platforms", "signals"] as const).flatMap((l) =>
+      view.layers[l].features.filter((f) => ids.has(f.properties.ref as number)),
+    );
+    const shape = features.length ? fitShape({ type: "FeatureCollection", features } as Shape) : null;
+    const object = { type: kind, id: String(sel.id) };
+    return { selected: { object, shape }, key: `${kind}:${sel.id}:${JSON.stringify(shape)}` };
+  }, [sel, doc, view]);
+  useShareSelection(shared?.selected ?? null, shared?.key ?? "");
+  // Someone else's railway waits while a track is half drawn.
+  const busyTold = useRef(onBusy);
+  busyTold.current = onBusy;
+  useEffect(() => {
+    busyTold.current?.(draft !== null);
+  }, [draft]);
+  useEffect(() => () => busyTold.current?.(false), []);
   useEffect(() => {
     if (!map || !view || !doc || !map.getSource("rd-tracks")) return;
     drawStorageLabels(

@@ -4,6 +4,7 @@ import { calendarHa } from "./calendar/ha";
 import { editorsHa } from "./editors/ha";
 import { cargoBikeHa } from "./cargo-bike/ha";
 import { commentsHa } from "./comments/ha";
+import { liveHa } from "./live/ha";
 import { depotsHa } from "./depots/ha";
 import { geodataHa } from "./geodata/ha";
 import { tablesHa } from "./tables/ha";
@@ -569,6 +570,7 @@ export const ha: Messages = {
   ...fleetHa,
   ...timetablesHa,
   ...commentsHa,
+  ...liveHa,
   ...mslabHa,
   ...areaHa,
   ...workspaceUiHa,

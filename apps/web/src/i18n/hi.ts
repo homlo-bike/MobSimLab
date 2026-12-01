@@ -4,6 +4,7 @@ import { calendarHi } from "./calendar/hi";
 import { editorsHi } from "./editors/hi";
 import { cargoBikeHi } from "./cargo-bike/hi";
 import { commentsHi } from "./comments/hi";
+import { liveHi } from "./live/hi";
 import { depotsHi } from "./depots/hi";
 import { geodataHi } from "./geodata/hi";
 import { tablesHi } from "./tables/hi";
@@ -566,6 +567,7 @@ export const hi: Messages = {
   ...fleetHi,
   ...timetablesHi,
   ...commentsHi,
+  ...liveHi,
   ...mslabHi,
   ...areaHi,
   ...workspaceUiHi,

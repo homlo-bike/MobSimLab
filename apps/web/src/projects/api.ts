@@ -48,6 +48,14 @@ export interface Member {
   role: ProjectRole;
 }
 
+/** Someone the share dialog suggests while the Owner types a name or e-mail. */
+export interface MemberSuggestion {
+  userId: string;
+  displayName: string | null;
+  email: string;
+  picture: string | null;
+}
+
 /** Modes a project can plan for, grouped as the Create tab groups them. */
 export const STREET_MODES = ["bus", "brt", "trolleybus", "intercity_bus"] as const;
 export const RAIL_MODES = [
@@ -124,6 +132,11 @@ export function projectsApi(csrf: string) {
       ),
     remove: (id: string, confirmName: string) => send<{ ok: true }>("DELETE", one(id), csrf, { confirmName }),
     members: (id: string) => get<{ members: Member[] }>(`${one(id)}/members`).then((r) => r.members),
+    /** People of this instance to suggest while the Owner types (at least 2 characters), at most 8. */
+    memberSuggestions: (id: string, q: string) =>
+      get<{ people: MemberSuggestion[] }>(`${one(id)}/member-suggestions?q=${encodeURIComponent(q)}`).then(
+        (r) => r.people,
+      ),
     addMember: (id: string, email: string, role: Exclude<ProjectRole, "owner">) =>
       send<{ members: Member[] }>("POST", `${one(id)}/members`, csrf, { email, role }).then((r) => r.members),
     setRole: (id: string, userId: string, role: Exclude<ProjectRole, "owner">) =>
@@ -222,7 +235,7 @@ export function projectsApi(csrf: string) {
       get<{ rows?: SavedDataRow[] }>(`${one(id)}/mslab/contents`).then((r) => r.rows ?? []),
     /** Open a `.mslab` file as a new project owned by the caller; `skipped` lists what was left out. */
     importMslab: (file: Blob) => importMslab(csrf, file),
-    drawings: (id: string) => loadDrawings(id),
+    drawings: (id: string, kind?: DrawingKind) => loadDrawings(id, kind),
     saveDrawing: <T>(id: string, kind: DrawingKind, doc: T, baseVersion: number | null) =>
       saveDrawing(csrf, id, kind, doc, baseVersion),
     /** The project's simulation runs on the background worker, saved with the project. */

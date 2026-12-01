@@ -4,6 +4,7 @@ import { calendarKo } from "./calendar/ko";
 import { editorsKo } from "./editors/ko";
 import { cargoBikeKo } from "./cargo-bike/ko";
 import { commentsKo } from "./comments/ko";
+import { liveKo } from "./live/ko";
 import { depotsKo } from "./depots/ko";
 import { geodataKo } from "./geodata/ko";
 import { tablesKo } from "./tables/ko";
@@ -558,6 +559,7 @@ export const ko: Messages = {
   ...fleetKo,
   ...timetablesKo,
   ...commentsKo,
+  ...liveKo,
   ...mslabKo,
   ...areaKo,
   ...workspaceUiKo,

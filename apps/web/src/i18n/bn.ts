@@ -4,6 +4,7 @@ import { calendarBn } from "./calendar/bn";
 import { editorsBn } from "./editors/bn";
 import { cargoBikeBn } from "./cargo-bike/bn";
 import { commentsBn } from "./comments/bn";
+import { liveBn } from "./live/bn";
 import { depotsBn } from "./depots/bn";
 import { geodataBn } from "./geodata/bn";
 import { tablesBn } from "./tables/bn";
@@ -562,6 +563,7 @@ export const bn: Messages = {
   ...fleetBn,
   ...timetablesBn,
   ...commentsBn,
+  ...liveBn,
   ...mslabBn,
   ...areaBn,
   ...workspaceUiBn,

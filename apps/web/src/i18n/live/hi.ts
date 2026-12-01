@@ -1,0 +1,10 @@
+import type { LiveMessages } from "./en";
+
+/** Presence and live change messages (hi). */
+export const liveHi = {
+  "live.title": "इस प्रोजेक्ट में और भी",
+  "live.people": "इस प्रोजेक्ट में और भी: {count}",
+  "live.selected": "चुना गया: {object}",
+  "live.otherData": "प्रोजेक्ट डेटा",
+  "live.changed": "{who} ने नया संस्करण सहेजा ({drawing})। अब वही दिख रहा है।",
+} satisfies LiveMessages;

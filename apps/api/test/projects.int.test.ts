@@ -175,6 +175,27 @@ describe("projects", () => {
     expect(ids).toContain(browsers.dave?.id);
   });
 
+  it("suggests people to add while the owner types: verified, active, not yet members", async () => {
+    const created = await as("alice").post("/api/projects", { name: "Suggestions", modes: ["bus"] });
+    const id = created.body.project.id as string;
+    const suggest = (who: string, q: string) =>
+      as(who).get(`/api/projects/${id}/member-suggestions?q=${encodeURIComponent(q)}`);
+    const emails = async (q: string) =>
+      ((await suggest("alice", q)).body.people as { email: string }[]).map((p) => p.email).sort();
+    // Mallory's unverified dave@example.org is never offered; the owner herself is a member already.
+    expect(await emails("example.org")).toEqual(["bob@example.org", "carol@example.org", "dave@example.org"]);
+    expect(await emails("BO")).toEqual(["bob@example.org"]);
+    // `%` and `_` are taken as text, not as wildcards.
+    expect(await emails("b%")).toEqual([]);
+    await as("alice").post(`/api/projects/${id}/members`, { email: "bob@example.org", role: "editor" });
+    expect(await emails("example.org")).toEqual(["carol@example.org", "dave@example.org"]);
+    // Only the owner gets suggestions; two letters at least.
+    expect((await suggest("bob", "example")).status).toBe(403);
+    expect((await suggest("alice", "b")).status).toBe(400);
+    // Leave Bob's project list as the later tests expect it.
+    expect((await as("alice").del(`/api/projects/${id}/members/${browsers.bob?.id}`)).status).toBe(200);
+  });
+
   it("lets a member leave and the owner remove members", async () => {
     expect((await as("carol").del(`/api/projects/${lakeside}/members/${browsers.carol?.id}`)).status).toBe(
       200,
@@ -268,6 +289,10 @@ describe("projects", () => {
     const all = (await as("alice").get(path)).body.drawings;
     expect(Object.keys(all).sort()).toEqual(["railway", "street-setups"]);
     expect(all.railway.doc).toEqual(moved);
+    // One kind only, as a window loads a drawing someone else just saved.
+    const one = (await as("alice").get(`${path}?kind=railway`)).body.drawings;
+    expect(Object.keys(one)).toEqual(["railway"]);
+    expect((await as("alice").get(`${path}?kind=noise`)).status).toBe(400);
 
     // Bob is a Viewer now and Carol reaches the project through its link: both read, neither writes.
     expect((await as("bob").get(path)).body.drawings.railway.version).toBe(2);

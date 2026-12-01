@@ -4,6 +4,7 @@ import { calendarUr } from "./calendar/ur";
 import { editorsUr } from "./editors/ur";
 import { cargoBikeUr } from "./cargo-bike/ur";
 import { commentsUr } from "./comments/ur";
+import { liveUr } from "./live/ur";
 import { depotsUr } from "./depots/ur";
 import { geodataUr } from "./geodata/ur";
 import { tablesUr } from "./tables/ur";
@@ -569,6 +570,7 @@ export const ur: Messages = {
   ...fleetUr,
   ...timetablesUr,
   ...commentsUr,
+  ...liveUr,
   ...mslabUr,
   ...areaUr,
   ...workspaceUiUr,

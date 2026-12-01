@@ -4,6 +4,7 @@ import { calendarJa } from "./calendar/ja";
 import { editorsJa } from "./editors/ja";
 import { cargoBikeJa } from "./cargo-bike/ja";
 import { commentsJa } from "./comments/ja";
+import { liveJa } from "./live/ja";
 import { depotsJa } from "./depots/ja";
 import { geodataJa } from "./geodata/ja";
 import { tablesJa } from "./tables/ja";
@@ -561,6 +562,7 @@ export const ja: Messages = {
   ...fleetJa,
   ...timetablesJa,
   ...commentsJa,
+  ...liveJa,
   ...mslabJa,
   ...areaJa,
   ...workspaceUiJa,

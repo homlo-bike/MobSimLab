@@ -4,6 +4,7 @@ import { calendarIg } from "./calendar/ig";
 import { editorsIg } from "./editors/ig";
 import { cargoBikeIg } from "./cargo-bike/ig";
 import { commentsIg } from "./comments/ig";
+import { liveIg } from "./live/ig";
 import { depotsIg } from "./depots/ig";
 import { geodataIg } from "./geodata/ig";
 import { tablesIg } from "./tables/ig";
@@ -569,6 +570,7 @@ export const ig: Messages = {
   ...fleetIg,
   ...timetablesIg,
   ...commentsIg,
+  ...liveIg,
   ...mslabIg,
   ...areaIg,
   ...workspaceUiIg,

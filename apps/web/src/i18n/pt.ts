@@ -4,6 +4,7 @@ import { calendarPt } from "./calendar/pt";
 import { editorsPt } from "./editors/pt";
 import { cargoBikePt } from "./cargo-bike/pt";
 import { commentsPt } from "./comments/pt";
+import { livePt } from "./live/pt";
 import { depotsPt } from "./depots/pt";
 import { geodataPt } from "./geodata/pt";
 import { tablesPt } from "./tables/pt";
@@ -571,6 +572,7 @@ export const pt: Messages = {
   ...fleetPt,
   ...timetablesPt,
   ...commentsPt,
+  ...livePt,
   ...mslabPt,
   ...areaPt,
   ...workspaceUiPt,

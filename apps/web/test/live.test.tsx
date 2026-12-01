@@ -1,0 +1,267 @@
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fitShape, type Peer, type Shape } from "../src/collab/live";
+import { PeerOutlines, peerFeatures } from "../src/collab/PeerOutlines";
+import { PeopleBar, peopleOf } from "../src/collab/PeopleBar";
+import { type Drawing, DrawingConflict, type DrawingKind } from "../src/projects/drawings";
+import { memoryDrafts } from "../src/workspace/localDraft";
+import { useDrawings } from "../src/workspace/useDrawings";
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+const peer = (id: string, userId: string, name: string | null, where: Peer["where"] = null): Peer => ({
+  id,
+  userId,
+  name,
+  picture: null,
+  where,
+});
+
+describe("people in a project", () => {
+  it("lists each other person once, newest first, without the caller", () => {
+    const people = peopleOf(
+      [peer("a", "u1", "Ana"), peer("b", "me", "Me"), peer("c", "u2", "Ben"), peer("d", "u1", "Ana")],
+      "me",
+    );
+    expect(people.map((p) => p.userId)).toEqual(["u1", "u2"]);
+    // Ana's window that moved last comes first.
+    expect(people[0]!.windows.map((w) => w.id)).toEqual(["d", "a"]);
+  });
+
+  it("shows three pictures, then +N, and the list of everyone with where they are", () => {
+    const people = peopleOf(
+      ["Ana", "Ben", "Chloé", "Dawit", "Emeka"].map((n, i) =>
+        peer(`s${i}`, `u${i}`, n, { tab: "create", view: "rail", object: null, shape: null }),
+      ),
+      null,
+    );
+    render(
+      <PeopleBar
+        people={people}
+        projectId="p1"
+        place={(p) => ({
+          where: `Create · Railway (${p.id})`,
+          selected: p.id === "s4" ? "Station Marjeh" : null,
+        })}
+      />,
+    );
+    const bar = screen.getByTestId("people-bar");
+    expect(bar.querySelectorAll(".avatar")).toHaveLength(3);
+    expect(bar.textContent).toContain("+2");
+    // Newest first: Emeka, Dawit, Chloé.
+    expect(bar.textContent).toMatch(/^EMDACH/);
+    fireEvent.click(bar);
+    const list = screen.getByTestId("people-list");
+    expect(list.querySelectorAll("li")).toHaveLength(5);
+    expect(list.textContent).toContain("Emeka");
+    expect(list.textContent).toContain("Create · Railway (s4)");
+    expect(list.textContent).toContain("Selected: Station Marjeh");
+  });
+
+  it("shows nothing while nobody else is there", () => {
+    const { container } = render(
+      <PeopleBar people={[]} projectId="p1" place={() => ({ where: "", selected: null })} />,
+    );
+    expect(container.textContent).toBe("");
+  });
+
+  it("loads pictures of others from the project", () => {
+    const people = peopleOf([{ ...peer("a", "u1", "Ana"), picture: "abc" }], null);
+    render(<PeopleBar people={people} projectId="p1" place={() => ({ where: "", selected: null })} />);
+    expect(screen.getByTestId("people-bar").querySelector("img")?.getAttribute("src")).toBe(
+      "/api/projects/p1/people/u1/picture?v=abc",
+    );
+  });
+});
+
+describe("outlines of what the others selected", () => {
+  it("colours each outline by person and puts their name at its start", () => {
+    const shape: Shape = {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: {},
+          geometry: {
+            type: "LineString",
+            coordinates: [
+              [1, 2],
+              [3, 4],
+            ],
+          },
+        },
+      ],
+    };
+    const fc = peerFeatures(
+      [
+        peer("a", "u1", "Ana", { tab: "create", view: "rail", object: { type: "track", id: "3" }, shape }),
+        peer("b", "u2", "Ben"),
+      ],
+      (p) => p.name ?? "?",
+    );
+    expect(fc.features).toHaveLength(2);
+    expect(fc.features[1]).toMatchObject({
+      properties: { name: "Ana" },
+      geometry: { type: "Point", coordinates: [1, 2] },
+    });
+    expect(fc.features[0]!.properties.color).toBe(fc.features[1]!.properties.color);
+  });
+
+  it("keeps its layers on top of layers added later", () => {
+    const layers: { id: string }[] = [];
+    const handlers: Record<string, () => void> = {};
+    const sources = new Map<string, { setData: ReturnType<typeof vi.fn> }>();
+    const map = {
+      getSource: (id: string) => sources.get(id),
+      addSource: (id: string) => sources.set(id, { setData: vi.fn() }),
+      getLayer: (id: string) => layers.find((l) => l.id === id),
+      addLayer: (l: { id: string }) => layers.push({ id: l.id }),
+      moveLayer: (id: string) => {
+        const i = layers.findIndex((l) => l.id === id);
+        layers.push(...layers.splice(i, 1));
+      },
+      getStyle: () => ({ layers }),
+      on: (e: string, f: () => void) => (handlers[e] = f),
+      off: vi.fn(),
+      removeLayer: (id: string) =>
+        layers.splice(
+          layers.findIndex((l) => l.id === id),
+          1,
+        ),
+      removeSource: (id: string) => sources.delete(id),
+    };
+    render(<PeerOutlines map={map as never} peers={[]} nameOf={() => ""} />);
+    layers.push({ id: "rd-tracks" });
+    handlers.styledata!();
+    expect(layers.at(-1)!.id).toBe("live-peers-name");
+    expect(sources.get("live-peers")!.setData).toHaveBeenCalled();
+  });
+});
+
+describe("outlines sent to the others", () => {
+  it("rounds positions and thins long lines until they fit", () => {
+    const coords = Array.from({ length: 5000 }, (_, i) => [13.123456789 + i * 1e-5, 52.987654321]);
+    const fitted = fitShape({
+      type: "FeatureCollection",
+      features: [
+        { type: "Feature", properties: { ref: 3 }, geometry: { type: "LineString", coordinates: coords } },
+      ],
+    })!;
+    expect(new TextEncoder().encode(JSON.stringify(fitted)).length).toBeLessThanOrEqual(40_000);
+    const out = fitted.features[0]!.geometry.coordinates as number[][];
+    expect(out[0]).toEqual([13.123457, 52.987654]);
+    // Both ends stay.
+    expect(out.at(-1)![0]).toBeCloseTo(coords.at(-1)![0]!, 5);
+    expect(fitted.features[0]!.properties).toEqual({});
+  });
+});
+
+const drawing = (kind: DrawingKind, doc: unknown, version: number, by = "Ana Kovač"): Drawing => ({
+  kind,
+  schemaVersion: 1,
+  doc,
+  version,
+  updatedAt: "2026-11-03T10:00:00Z",
+  updatedBy: { id: "u2", displayName: by },
+});
+
+function fakeApi(start: Partial<Record<DrawingKind, Drawing>> = {}) {
+  const store = { ...start };
+  const api = {
+    drawings: vi.fn(async () => ({ ...store })),
+    saveDrawing: vi.fn(async (_id: string, kind: DrawingKind, doc: unknown, base: number | null) => {
+      const cur = store[kind];
+      if ((cur?.version ?? null) !== base) throw new DrawingConflict(cur ?? null);
+      return (store[kind] = drawing(kind, doc, (cur?.version ?? 0) + 1, "Me"));
+    }),
+  };
+  return { api, store };
+}
+
+async function open(api: ReturnType<typeof fakeApi>["api"]) {
+  const h = renderHook(() => useDrawings(api, "p1", true, memoryDrafts()));
+  await waitFor(() => expect(h.result.current.loaded).toBe(true));
+  return h;
+}
+
+describe("drawings someone else saved", () => {
+  it("load at once when this window has nothing of its own waiting, and the tool opens again", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    const generation = h.result.current.generation("railway");
+    store.railway = drawing("railway", { stations: [1] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Ana Kovač"));
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1] }));
+    expect(h.result.current.generation("railway")).toBe(generation + 1);
+    expect(h.result.current.changed).toMatchObject({ kind: "railway", by: "Ana Kovač" });
+    expect(h.result.current.status).toBe("saved");
+    // The next save builds on their version.
+    vi.useFakeTimers();
+    act(() => h.result.current.set("railway", { stations: [1, 2] }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(api.saveDrawing).toHaveBeenLastCalledWith("p1", "railway", { stations: [1, 2] }, 5);
+  });
+
+  it("ignore this window's own save coming back", async () => {
+    const { api } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    act(() => h.result.current.set("railway", { stations: [7] }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    const calls = api.drawings.mock.calls.length;
+    act(() => h.result.current.remoteSaved("railway", 5, "Me"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(api.drawings.mock.calls.length).toBe(calls);
+    expect(h.result.current.changed).toBeNull();
+  });
+
+  it("leave unsaved changes alone: the next save clashes and the person chooses", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    act(() => h.result.current.set("railway", { stations: ["mine"] }));
+    store.railway = drawing("railway", { stations: ["theirs"] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Ana Kovač"));
+    expect(h.result.current.doc("railway")).toEqual({ stations: ["mine"] });
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(h.result.current.status).toBe("conflict");
+    expect(h.result.current.doc("railway")).toEqual({ stations: ["mine"] });
+  });
+
+  it("wait while a tool holds the drawing or a button is down, and load once it lets go", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    act(() => h.result.current.hold("railway", true));
+    store.railway = drawing("railway", { stations: [1] }, 5);
+    act(() => h.result.current.remoteSaved("railway", 5, "Ana Kovač"));
+    await act(async () => {});
+    expect(h.result.current.doc("railway")).toEqual({ stations: [] });
+    act(() => h.result.current.hold("railway", false));
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1] }));
+
+    fireEvent.pointerDown(window);
+    store.railway = drawing("railway", { stations: [1, 2] }, 6);
+    act(() => h.result.current.remoteSaved("railway", 6, "Ana Kovač"));
+    await act(async () => {});
+    expect(h.result.current.doc("railway")).toEqual({ stations: [1] });
+    fireEvent.pointerUp(window);
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1, 2] }));
+  });
+
+  it("drop undo steps of that drawing, so undo never takes back someone else's work", async () => {
+    const { api, store } = fakeApi({ railway: drawing("railway", { stations: [] }, 4) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    act(() => h.result.current.set("railway", { stations: [1] }));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(h.result.current.canUndo).toBe(true);
+    vi.useRealTimers();
+    store.railway = drawing("railway", { stations: [1, 9] }, 6);
+    act(() => h.result.current.remoteSaved("railway", 6, "Ana Kovač"));
+    await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1, 9] }));
+    expect(h.result.current.canUndo).toBe(false);
+  });
+});

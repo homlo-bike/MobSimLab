@@ -25,11 +25,14 @@ export function Avatar({
   name,
   picture,
   className = "h-9 w-9",
+  src = "/api/auth/picture",
 }: {
   name: string;
   /** The picture's version from `Me` (null: none). */
   picture: string | null | undefined;
   className?: string;
+  /** Where the picture is, without its version: one's own by default, or someone's in a project. */
+  src?: string;
 }) {
   const [failed, setFailed] = useState<string | null>(null);
   const shown = picture && failed !== picture;
@@ -37,7 +40,7 @@ export function Avatar({
     <span className={`avatar overflow-hidden ${className}`} aria-hidden="true">
       {shown ? (
         <img
-          src={`/api/auth/picture?v=${encodeURIComponent(picture)}`}
+          src={`${src}?v=${encodeURIComponent(picture)}`}
           alt=""
           className="h-full w-full object-cover"
           onError={() => setFailed(picture)}

@@ -36,7 +36,8 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(version),
     __APP_BUILD__: JSON.stringify(build),
   },
-  server: { proxy: { "/api": "http://localhost:8080" } },
+  // `ws`: the live connection of a shared project (apps/api/src/collab) goes through too.
+  server: { proxy: { "/api": { target: "http://localhost:8080", ws: true } } },
   // The railway editor tests run the WebAssembly engine many times: 2 to 4 s locally, over 5 s on CI runners.
   test: {
     environment: "jsdom",

@@ -4,6 +4,7 @@ import { calendarDe } from "./calendar/de";
 import { editorsDe } from "./editors/de";
 import { cargoBikeDe } from "./cargo-bike/de";
 import { commentsDe } from "./comments/de";
+import { liveDe } from "./live/de";
 import { depotsDe } from "./depots/de";
 import { geodataDe } from "./geodata/de";
 import { tablesDe } from "./tables/de";
@@ -579,6 +580,7 @@ export const de: Messages = {
   ...fleetDe,
   ...timetablesDe,
   ...commentsDe,
+  ...liveDe,
   ...mslabDe,
   ...areaDe,
   ...workspaceUiDe,
