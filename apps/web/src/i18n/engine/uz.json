@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} yoʻl oxiridan chiqib ketadi.",
   "rail.switch.too_close": "{name}: yoʻllar orasidagi masofa {spacing}, katalogdagi strelka oʻtkazgichlarining shoxobchalari uchrashishi uchun juda yaqin. Yotiqroq strelka oʻtkazgichidan foydalaning yoki yoʻllar oraligʻini kengaytiring.",
   "rail.switch.unknown_element": "Nomaʼlum katalog elementi {element}.",
+  "rail.terrain.cutting": "Eng katta qiyalik {max} doirasida qolish uchun bu yo‘l jami {length} davomida chuqurligi {height} gacha bo‘lgan o‘yma orqali o‘tadi (eng chuqur joyi km {at}). Balandliklar sirt modelidan olingan, shuning uchun raqamlar taxminiy; chuqur o‘yma tunnel bo‘lishi mumkin.",
+  "rail.terrain.embankment": "Eng katta qiyalik {max} doirasida qolish uchun bu yo‘l jami {length} davomida balandligi {height} gacha bo‘lgan ko‘tarma ustidan o‘tadi (eng baland joyi km {at}). Balandliklar sirt modelidan olingan, shuning uchun raqamlar taxminiy; baland ko‘tarma ko‘prik bo‘lishi mumkin.",
   "rail.terrain.station_height": "{station} gorizontal, relslari dengiz sathidan {rail} balandlikda; uning boʻylab yer {low} va {high} orasida.",
   "rail.terrain.station_street_falls": "{height} Koʻcha sathida yer stansiya boʻylab {fall} ga pasayadi, shuning uchun uning atrofidagi koʻchani {regrade} gacha qayta tekislash kerak. Stansiyani tekisroq yerga koʻchiring yoki uni estakadada yoki yer ostida quring.",
   "rail.terrain.steep_ground": "Bu yerda yer shunchalik tik. Sathni oʻzgartiring (estakada yoki yer osti) yoki yoʻlni qiyalik boʻylab oʻtkazing. Balandliklar sirt modelidan olinadi, shuning uchun binolar va daraxtlar hali ham koʻrinishi mumkin.",

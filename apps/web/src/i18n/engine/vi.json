@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} vượt quá điểm cuối của đường ray.",
   "rail.switch.too_close": "{name}: các đường ray cách nhau {spacing}, quá gần để các nhánh của ghi trong danh mục gặp nhau. Hãy dùng ghi thoải hơn, hoặc nới rộng khoảng cách đường ray.",
   "rail.switch.unknown_element": "Phần tử danh mục không xác định {element}.",
+  "rail.terrain.cutting": "Để giữ trong độ dốc tối đa {max}, đường ray này đi trong nền đào sâu tới {height}, trên tổng cộng {length} (sâu nhất tại km {at}). Cao độ lấy từ mô hình bề mặt nên số liệu chỉ gần đúng; nền đào sâu có thể là hầm.",
+  "rail.terrain.embankment": "Để giữ trong độ dốc tối đa {max}, đường ray này đi trên nền đắp cao tới {height}, trên tổng cộng {length} (cao nhất tại km {at}). Cao độ lấy từ mô hình bề mặt nên số liệu chỉ gần đúng; nền đắp cao có thể là cầu.",
   "rail.terrain.station_height": "{station} nằm bằng phẳng với ray ở độ cao {rail} so với mực nước biển; mặt đất dọc ga nằm trong khoảng {low} đến {high}.",
   "rail.terrain.station_street_falls": "{height} Ở mặt đường, mặt đất dốc xuống {fall} dọc theo ga, nên đường phố quanh ga phải san lại đến {regrade}. Hãy dời ga đến chỗ bằng phẳng hơn hoặc xây ga trên cao hay ngầm.",
   "rail.terrain.steep_ground": "Mặt đất ở đây dốc như vậy. Hãy đổi cao độ (trên cao hoặc ngầm) hoặc cho đường ray chạy dọc theo sườn dốc. Độ cao lấy từ mô hình bề mặt, nên công trình và cây cối vẫn có thể lộ ra.",

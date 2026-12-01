@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} ya wuce ƙarshen dogon.",
   "rail.switch.too_close": "{name}: dogayen suna da nisa {spacing}, sun yi kusa da yawa don ƙafafun makunnan kundin bayani su haɗu. Yi amfani da makunni mafi lebur, ko faɗaɗa tazarar dogo.",
   "rail.switch.unknown_element": "Abin kundin bayani da ba a sani ba {element}.",
+  "rail.terrain.cutting": "Don kasancewa cikin mafi girman gangara na {max}, wannan layi yana bi ta cikin yanke mai zurfin har zuwa {height}, a jimlar {length} (mafi zurfi a km {at}). Tsayin ya fito ne daga samfurin saman ƙasa, don haka alkaluman kimantawa ne; yanke mai zurfi na iya zama rami.",
+  "rail.terrain.embankment": "Don kasancewa cikin mafi girman gangara na {max}, wannan layi yana bi ta kan tudun ƙasa mai tsayin har zuwa {height}, a jimlar {length} (mafi tsayi a km {at}). Tsayin ya fito ne daga samfurin saman ƙasa, don haka alkaluman kimantawa ne; tudun ƙasa mai tsayi na iya zama gada.",
   "rail.terrain.station_height": "{station} yana daidaice tare da dogayensa a {rail} sama da matakin teku; ƙasar da ke tsawonsa tana tsakanin {low} da {high}.",
   "rail.terrain.station_street_falls": "{height} A matakin titi ƙasa tana faɗuwa {fall} a tsawon tashar, don haka dole a sake daidaita titin da ke kewaye da ita har zuwa {regrade}. Matsar da tashar zuwa ƙasa mafi lebur ko gina ta a sama ko ƙarƙashin ƙasa.",
   "rail.terrain.steep_ground": "Ƙasa tana da wannan gangare a nan. Canza matakin (a sama ko ƙarƙashin ƙasa) ko bi da dogon a tsawon gangaren. Tsayi suna zuwa daga samfurin saman ƙasa, don haka gine-gine da bishiyoyi na iya bayyana har yanzu.",

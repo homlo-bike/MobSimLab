@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} reicht über das Gleisende hinaus.",
   "rail.switch.too_close": "{name}: Die Gleise liegen {spacing} auseinander, zu nah, als dass sich die Schenkel der Katalogweichen treffen könnten. Verwenden Sie eine flachere Weiche oder vergrößern Sie den Gleisabstand.",
   "rail.switch.unknown_element": "Unbekanntes Katalogelement {element}.",
+  "rail.terrain.cutting": "Um die Höchstneigung von {max} einzuhalten, verläuft dieses Gleis auf insgesamt {length} in einem bis zu {height} tiefen Einschnitt (am tiefsten bei km {at}). Die Höhen stammen aus einem Oberflächenmodell, die Zahlen sind daher grob; ein tiefer Einschnitt kann ein Tunnel sein.",
+  "rail.terrain.embankment": "Um die Höchstneigung von {max} einzuhalten, verläuft dieses Gleis auf insgesamt {length} auf einem bis zu {height} hohen Damm (am höchsten bei km {at}). Die Höhen stammen aus einem Oberflächenmodell, die Zahlen sind daher grob; ein hoher Damm kann eine Brücke sein.",
   "rail.terrain.station_height": "{station} liegt eben mit Schienen auf {rail} über dem Meeresspiegel; das Gelände entlang der Station liegt zwischen {low} und {high}.",
   "rail.terrain.station_street_falls": "{height} Auf Straßenebene fällt das Gelände entlang der Station um {fall}, daher muss die Straße um sie herum um bis zu {regrade} angepasst werden. Verlegen Sie die Station auf ebeneres Gelände oder bauen Sie sie als Hochbahn oder im Tunnel.",
   "rail.terrain.steep_ground": "So steil ist das Gelände hier. Ändern Sie die Ebene (als Hochbahn oder im Tunnel) oder führen Sie das Gleis entlang des Hangs. Die Höhen stammen aus einem Oberflächenmodell, daher können Gebäude und Bäume noch durchscheinen.",

@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} inapita mwisho wa reli.",
   "rail.switch.too_close": "{name}: reli ziko umbali wa {spacing}, karibu mno kwa matawi ya swichi za katalogi kukutana. Tumia swichi tambarare zaidi, au panua nafasi kati ya reli.",
   "rail.switch.unknown_element": "Kipengele cha katalogi kisichojulikana {element}.",
+  "rail.terrain.cutting": "Ili kubaki ndani ya mteremko wa juu kabisa wa {max}, njia hii inapita kwenye mkato wenye kina cha hadi {height}, kwa jumla ya {length} (kina kikubwa zaidi kwenye km {at}). Vimo vinatoka kwenye modeli ya uso wa ardhi, kwa hiyo takwimu ni za kukadiria; mkato wenye kina kirefu unaweza kuwa handaki.",
+  "rail.terrain.embankment": "Ili kubaki ndani ya mteremko wa juu kabisa wa {max}, njia hii inapita juu ya tuta lenye kimo cha hadi {height}, kwa jumla ya {length} (kimo kikubwa zaidi kwenye km {at}). Vimo vinatoka kwenye modeli ya uso wa ardhi, kwa hiyo takwimu ni za kukadiria; tuta refu linaweza kuwa daraja.",
   "rail.terrain.station_height": "{station} ni tambarare na reli zake ziko {rail} juu ya usawa wa bahari; ardhi kando yake iko kati ya {low} na {high}.",
   "rail.terrain.station_street_falls": "{height} Kwenye usawa wa barabara ardhi inashuka {fall} kando ya stesheni, kwa hiyo mtaa unaoizunguka unapaswa kusawazishwa upya hadi {regrade}. Sogeza stesheni kwenye ardhi tambarare zaidi au ijenge iliyoinuliwa au chini ya ardhi.",
   "rail.terrain.steep_ground": "Ardhi ina mteremko mkali hivi hapa. Badilisha kiwango (iliyoinuliwa au chini ya ardhi) au pitisha reli kando ya mteremko. Urefu hutoka modeli ya uso, kwa hiyo majengo na miti bado vinaweza kuonekana.",
