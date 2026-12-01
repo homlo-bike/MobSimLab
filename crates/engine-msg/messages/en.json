@@ -418,6 +418,7 @@
   "rail.track.station_tracks_end": "This track arrives at {station} on station track {tracks}, which no track leaves at the other end of the station, so trains from here cannot run through. Join it to the station tracks the line continues on, or leave it if this is a bay or loop track.",
   "rail.track.storage_short": "{name} holds {length}, shorter than one {train} train.",
   "rail.track.storage_short_unnamed": "Storage track holds {length}, shorter than one {train} train.",
+  "rail.track.storage_unreached": "No train can reach this storage track: it joins {station} on station track {tracks}, which no running track leads to. Join it to a station track the line uses, or to the line with a switch.",
   "rail.track.through_station": "This track runs through station {station} on the same level. Connect it to the station's tracks, or change its level.",
   "street.depot.no_entrance_gate": "The depot has no entrance gate.",
   "street.depot.no_exit_gate": "The depot has no exit gate.",

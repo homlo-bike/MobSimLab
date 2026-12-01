@@ -895,6 +895,61 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             ));
         }
     }
+    // A storage track joined to station tracks no running track reaches: no train can get to it,
+    // and the timetable planner stables the line's trains elsewhere, however far (Syria test, B070).
+    for t in &net.tracks {
+        if t.usage != TrackUse::Storage || draft == Some(t.id) {
+            continue;
+        }
+        for (first, a) in [(true, Some(&t.start)), (false, t.end.as_ref())] {
+            let Some(Anchor::Station {
+                station, tracks, ..
+            }) = a
+            else {
+                continue;
+            };
+            let reached = net.tracks.iter().any(|o| {
+                o.usage == TrackUse::Running
+                    && [Some(&o.start), o.end.as_ref()]
+                        .into_iter()
+                        .flatten()
+                        .any(|b| {
+                            matches!(b, Anchor::Station { station: s2, tracks: t2, .. }
+                            if s2 == station && t2.iter().any(|k| tracks.contains(k)))
+                        })
+            });
+            if reached {
+                continue;
+            }
+            let (Some(st), Some(lo), Some(hi)) = (
+                net.stations.iter().find(|s| s.id == *station),
+                tracks.iter().min(),
+                tracks.iter().max(),
+            ) else {
+                continue;
+            };
+            let at = dz.track(t.id).and_then(|g| {
+                if first {
+                    g.centre.first().map(|q| q.p)
+                } else {
+                    g.centre.last().map(|q| q.p)
+                }
+            });
+            iss.push(Issue::warning(
+                msg!(
+                    "rail.track.storage_unreached",
+                    station = st.name.clone(),
+                    tracks = if lo == hi {
+                        format!("{}", lo + 1)
+                    } else {
+                        format!("{}–{}", lo + 1, hi + 1)
+                    }
+                ),
+                at,
+                t.id,
+            ));
+        }
+    }
     // Switches.
     for sw in &dz.switches {
         let Some(g) = dz.track(sw.track) else {
@@ -1973,6 +2028,49 @@ mod tests {
         // It stops only at station 1; station 2 is passed, and checked against the mode's usual train.
         net.station_train_m = [(1, 179.0)].into_iter().collect();
         assert_eq!(short(&net), vec![1]);
+    }
+
+    #[test]
+    fn a_storage_track_on_station_tracks_no_running_track_reaches_is_flagged() {
+        let mut net = Network::new(RailMode::Metro, [7.0, 50.9]);
+        net.stations.push(Station {
+            id: 1,
+            name: "Qadam".into(),
+            x: 0.0,
+            y: 0.0,
+            rotation_deg: 0.0,
+            level: Level::Street,
+            side_platforms: 0,
+            island_platforms: 1,
+            platform_length_m: 120.0,
+            mode: None,
+        });
+        let at = |end: u8, track: usize| Anchor::Station {
+            station: 1,
+            end,
+            tracks: vec![track],
+        };
+        // The line arrives on station track 1 from the west.
+        let mut line = straight(2, (-900.0, 0.0), (0.0, 0.0), None);
+        line.end = Some(at(0, 0));
+        net.tracks.push(line);
+        // A siding beyond the other end of station track 2, which no running track reaches (B070).
+        let mut siding = straight(3, (0.0, 0.0), (200.0, 0.0), None);
+        siding.start = at(1, 1);
+        siding.usage = TrackUse::Storage;
+        net.tracks.push(siding);
+        let flagged = |net: &Network| -> Vec<u32> {
+            build(net, None)
+                .issues
+                .iter()
+                .filter(|i| i.msg.key == "rail.track.storage_unreached")
+                .filter_map(|i| i.ref_id)
+                .collect()
+        };
+        assert_eq!(flagged(&net), vec![3]);
+        // Beyond station track 1, which the line uses: trains reach it.
+        net.tracks[1].start = at(1, 0);
+        assert!(flagged(&net).is_empty());
     }
 
     #[test]

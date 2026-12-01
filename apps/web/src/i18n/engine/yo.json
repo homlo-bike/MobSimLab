@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "àwọn ọkọ̀ ojú irin láti {from} ń dé {at}, ṣùgbọ́n lórí àwọn ojú irin ibùdókọ̀ tí kò lọ sí {next}. Ṣàyẹ̀wò pé àwọn ojú irin tó ń wọ {at} àti tó ń jáde níbẹ̀ so mọ́ àwọn ojú irin ibùdókọ̀ kan náà ní òpin méjèèjì, tàbí gbé ìyípadà síbẹ̀",
   "rail.plan.gap_no_track": "kò sí ojú irin láti {from} sí {to}",
   "rail.plan.no_track_outbound_at": "Kò sí ojú irin tó so àwọn ibùdókọ̀ pọ̀ ní ìhà ìlà náà: {gap}.",
-  "rail.plan.no_track_return_at": "Kò sí ojú irin tó so àwọn ibùdókọ̀ pọ̀ ní ìhà ìpadàbọ̀: {gap}."
+  "rail.plan.no_track_return_at": "Kò sí ojú irin tó so àwọn ibùdókọ̀ pọ̀ ní ìhà ìpadàbọ̀: {gap}.",
+  "rail.track.storage_unreached": "Kò sí ọkọ̀ ojú irin tó lè dé ọ̀nà ìpamọ́ yìí: ó so mọ́ ọ̀nà ibùdó {tracks} ní {station}, tí kò sí ọ̀nà ìrìn kankan tó lọ síbẹ̀. So ó mọ́ ọ̀nà ibùdó tí ọ̀nà náà ń lò, tàbí mọ́ ọ̀nà náà pẹ̀lú ìyípadà."
 }

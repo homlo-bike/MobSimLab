@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "os comboios a partir de {from} chegam a {at}, mas por vias da estação que não seguem para {next}. Verifique se as vias que entram e saem de {at} ligam às mesmas vias da estação nas duas extremidades, ou coloque lá AMVs",
   "rail.plan.gap_no_track": "nenhuma via leva de {from} a {to}",
   "rail.plan.no_track_outbound_at": "Nenhuma via liga as paradas no sentido da linha: {gap}.",
-  "rail.plan.no_track_return_at": "Nenhuma via liga as paradas no sentido de volta: {gap}."
+  "rail.plan.no_track_return_at": "Nenhuma via liga as paradas no sentido de volta: {gap}.",
+  "rail.track.storage_unreached": "Nenhum comboio pode chegar a esta via de resguardo: liga a {station} na via de estação {tracks}, à qual não chega nenhuma via de circulação. Ligue-a a uma via de estação que a linha use, ou à linha com um aparelho de via."
 }

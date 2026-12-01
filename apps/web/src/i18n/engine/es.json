@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "los trenes desde {from} llegan a {at}, pero por vías de estación que no siguen hacia {next}. Comprueba que las vías que entran y salen de {at} se unen a las mismas vías de la estación en ambos extremos, o pon desvíos allí",
   "rail.plan.gap_no_track": "ninguna vía lleva de {from} a {to}",
   "rail.plan.no_track_outbound_at": "Ninguna vía une las paradas en el sentido de la línea: {gap}.",
-  "rail.plan.no_track_return_at": "Ninguna vía une las paradas en el sentido de regreso: {gap}."
+  "rail.plan.no_track_return_at": "Ninguna vía une las paradas en el sentido de regreso: {gap}.",
+  "rail.track.storage_unreached": "Ningún tren puede llegar a esta vía de apartado: se une a {station} en la vía de estación {tracks}, a la que no llega ninguna vía de circulación. Únala a una vía de estación que use la línea, o a la línea con un desvío."
 }
