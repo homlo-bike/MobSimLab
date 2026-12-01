@@ -326,6 +326,7 @@ export const editorsZh = {
   "rail.say.clickTrackSwitch": "点击轨道放置道岔。",
   "rail.say.straightOnly": "目录中的道岔需铺设在直线段上。请点击直线部分。",
   "rail.say.doubleOnly": "渡线连接两条平行轨道。请选择双线轨道。",
+  "rail.say.crossoverNoRoom": "此渡线需要 {need} 米直线双线；此处直线段为 {have} 米。请点击更长的直线段。",
   "rail.under.track": "{station} · {a} 道",
   "rail.under.tracks": "{station} · {a}–{b} 道",
   "rail.under.station": "车站",

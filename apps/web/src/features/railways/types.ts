@@ -667,6 +667,8 @@ export interface TrackHit {
   tracks: number;
   straight: boolean;
   spacing: number;
+  /** The straight stretch around the point, [from, to] m along the track; null on a curve. */
+  straight_m?: [number, number] | null;
 }
 
 /** A point on an existing railway from OpenStreetMap that a track end can snap to. */

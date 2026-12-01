@@ -363,6 +363,8 @@ export const editorsUz = {
   "rail.say.clickTrackSwitch": "Strelka qoʻyish uchun yoʻlni bosing.",
   "rail.say.straightOnly": "Katalog strelkalari toʻgʻri yoʻlga qoʻyiladi. Toʻgʻri qismni bosing.",
   "rail.say.doubleOnly": "Oʻtish yoʻli ikki parallel yoʻlni bogʻlaydi. Ikki yoʻlli liniyani tanlang.",
+  "rail.say.crossoverNoRoom":
+    "Bu o'tish strelkasiga {need} m to'g'ri ikki yo'lli qism kerak; bu yerdagi to'g'ri qism {have} m. Uzunroq to'g'ri qismni bosing.",
   "rail.under.track": "{station} · {a}-yo‘l",
   "rail.under.tracks": "{station} · {a}–{b}-yo‘llar",
   "rail.under.station": "Stansiya",

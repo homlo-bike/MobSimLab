@@ -356,6 +356,8 @@ export const editorsBn = {
   "rail.say.clickTrackSwitch": "সুইচ বসাতে লাইনে ক্লিক করুন।",
   "rail.say.straightOnly": "তালিকার সুইচ সোজা লাইনে বসানো হয়। একটি সোজা অংশে ক্লিক করুন।",
   "rail.say.doubleOnly": "ক্রসওভার দুটি সমান্তরাল লাইন যুক্ত করে। দ্বৈত লাইন বেছে নিন।",
+  "rail.say.crossoverNoRoom":
+    "এই ক্রসওভারের জন্য {need} মি সোজা ডাবল লাইন দরকার; এখানে সোজা অংশ {have} মি। আরও লম্বা সোজা অংশে ক্লিক করুন।",
   "rail.under.track": "{station} · লাইন {a}",
   "rail.under.tracks": "{station} · লাইন {a}–{b}",
   "rail.under.station": "স্টেশন",

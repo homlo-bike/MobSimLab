@@ -356,6 +356,8 @@ export const editorsUr = {
   "rail.say.clickTrackSwitch": "سوئچ رکھنے کے لیے پٹری پر کلک کریں۔",
   "rail.say.straightOnly": "فہرست کے سوئچ سیدھی پٹری پر رکھے جاتے ہیں۔ سیدھے حصے پر کلک کریں۔",
   "rail.say.doubleOnly": "کراس اوور دو متوازی پٹریوں کو جوڑتا ہے۔ دوہری پٹری چنیں۔",
+  "rail.say.crossoverNoRoom":
+    "اس کراس اوور کو {need} میٹر سیدھی ڈبل لائن چاہیے؛ یہاں سیدھا حصہ {have} میٹر ہے۔ کسی لمبے سیدھے حصے پر کلک کریں۔",
   "rail.under.track": "{station} · پٹری {a}",
   "rail.under.tracks": "{station} · پٹریاں {a}–{b}",
   "rail.under.station": "اسٹیشن",

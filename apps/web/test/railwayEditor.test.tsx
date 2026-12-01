@@ -747,6 +747,12 @@ describe("railway engine (WebAssembly)", () => {
     const hit = e.nearestTrack(at, 5);
     expect(hit?.track).toBe(3);
     expect(hit!.distance).toBeLessThan(0.5);
+    // The straight stretch around a point on a straight (B051), none on a curve.
+    if (hit!.straight) {
+      const [from, to] = hit!.straight_m!;
+      expect(from).toBeLessThanOrEqual(hit!.s);
+      expect(to).toBeGreaterThanOrEqual(hit!.s);
+    } else expect(hit!.straight_m).toBeNull();
     const [x, y] = e.toLocal(ORIGIN, [ORIGIN[0] + 0.001, ORIGIN[1]]);
     expect(x).toBeCloseTo(70.4, 0);
     expect(Math.abs(y)).toBeLessThan(0.01);

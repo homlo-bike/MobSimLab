@@ -367,6 +367,8 @@ export const editorsZu = {
   "rail.say.clickTrackSwitch": "Chofoza ujantshi ukuze ubeke isishintshi.",
   "rail.say.straightOnly": "Izishintshi zekhathalogi zibekwa kujantshi oqondile. Chofoza ingxenye eqondile.",
   "rail.say.doubleOnly": "Iziwela zixhuma ojantshi ababili abahambisanayo. Khetha ujantshi ophindwe kabili.",
+  "rail.say.crossoverNoRoom":
+    "Lokhu kuwela kudinga u-{need} m kajantshi ophindwe kabili oqondile; ingxenye eqondile lapha ingu-{have} m. Chofoza ingxenye eqondile ende.",
   "rail.under.track": "{station} · umzila {a}",
   "rail.under.tracks": "{station} · imizila {a}–{b}",
   "rail.under.station": "Isiteshi",
