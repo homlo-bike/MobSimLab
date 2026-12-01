@@ -314,6 +314,8 @@ export const editorsHa = {
   "rail.line.turnback": "Mafi ƙarancin juyawa a ƙarshe",
   "rail.line.recovery": "Ƙarin lokacin farfaɗowa",
   "rail.line.stopDwell": "Tsayawa a {name}, d (babu: na layi)",
+  "rail.line.reverseHere": "Jiragen ƙasa suna juya alƙibla a {name}",
+  "rail.line.reverseTime": "Lokacin juya alƙibla",
   "rail.line.trainFacts": "Tsawon jirgi {length} · {speed} km/h · wurare {places}",
   "rail.line.first": "Tashi na farko",
   "rail.line.last": "Tashi na ƙarshe",

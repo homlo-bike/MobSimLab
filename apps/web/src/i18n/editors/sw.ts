@@ -313,6 +313,8 @@ export const editorsSw = {
   "rail.line.turnback": "Kugeuka kwa muda mfupi zaidi mwishoni",
   "rail.line.recovery": "Akiba ya muda",
   "rail.line.stopDwell": "Kusimama {name}, s (tupu: ya laini)",
+  "rail.line.reverseHere": "Treni hugeuza mwelekeo {name}",
+  "rail.line.reverseTime": "Muda wa kugeuza mwelekeo",
   "rail.line.trainFacts": "Urefu wa treni {length} · {speed} km/h · nafasi {places}",
   "rail.line.first": "Kuondoka kwa kwanza",
   "rail.line.last": "Kuondoka kwa mwisho",

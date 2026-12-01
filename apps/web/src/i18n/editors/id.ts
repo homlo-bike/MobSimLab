@@ -312,6 +312,8 @@ export const editorsId = {
   "rail.line.turnback": "Putar balik terpendek di ujung",
   "rail.line.recovery": "Margin pemulihan",
   "rail.line.stopDwell": "Henti di {name}, dtk (kosong: milik lin)",
+  "rail.line.reverseHere": "Kereta berbalik arah di {name}",
+  "rail.line.reverseTime": "Waktu untuk berbalik arah",
   "rail.line.trainFacts": "Rangkaian {length} · {speed} km/j · {places} tempat",
   "rail.line.first": "Keberangkatan pertama",
   "rail.line.last": "Keberangkatan terakhir",

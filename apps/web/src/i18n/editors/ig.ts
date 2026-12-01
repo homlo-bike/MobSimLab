@@ -291,6 +291,8 @@ export const editorsIg = {
   "rail.line.turnback": "Ntụgharị kacha nso n'isi abụọ",
   "rail.line.recovery": "Oghere mgbake",
   "rail.line.stopDwell": "Nkwụsị na {name}, s (efu: nke ụzọ)",
+  "rail.line.reverseHere": "Ụgbọ oloko na-atụgharị ụzọ na {name}",
+  "rail.line.reverseTime": "Oge ịtụgharị ụzọ",
   "rail.line.trainFacts": "Ogologo ụgbọ {length} · {speed} km/h · ebe {places}",
   "rail.line.first": "Ọpụpụ mbụ",
   "rail.line.last": "Ọpụpụ ikpeazụ",

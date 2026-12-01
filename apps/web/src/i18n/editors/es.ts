@@ -316,6 +316,8 @@ export const editorsEs = {
   "rail.line.turnback": "Retorno mínimo en los extremos",
   "rail.line.recovery": "Margen de recuperación",
   "rail.line.stopDwell": "Parada en {name}, s (vacío: la de la línea)",
+  "rail.line.reverseHere": "Los trenes cambian de sentido en {name}",
+  "rail.line.reverseTime": "Tiempo para cambiar de sentido",
   "rail.line.trainFacts": "Longitud del tren {length} · {speed} km/h · {places} plazas",
   "rail.line.first": "Primera salida",
   "rail.line.last": "Última salida",

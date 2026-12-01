@@ -306,6 +306,8 @@ export const editorsAm = {
   "rail.line.turnback": "በጫፎች ዝቅተኛ መመለሻ",
   "rail.line.recovery": "የማገገሚያ ህዳግ",
   "rail.line.stopDwell": "በ{name} ቆይታ፣ ሰ (ባዶ፦ የመስመሩ)",
+  "rail.line.reverseHere": "ባቡሮች በ{name} አቅጣጫ ይቀይራሉ",
+  "rail.line.reverseTime": "አቅጣጫ ለመቀየር የሚወስደው ጊዜ",
   "rail.line.trainFacts": "የባቡር ርዝመት {length} · {speed} ኪሜ/ሰ · {places} ቦታዎች",
   "rail.line.first": "የመጀመሪያ መነሻ",
   "rail.line.last": "የመጨረሻ መነሻ",

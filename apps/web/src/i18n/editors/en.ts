@@ -324,6 +324,8 @@ export const editorsEn = {
   "rail.line.turnback": "Shortest turnaround at the ends",
   "rail.line.recovery": "Recovery margin",
   "rail.line.stopDwell": "Dwell at {name}, s (empty: the line's)",
+  "rail.line.reverseHere": "Trains reverse at {name}",
+  "rail.line.reverseTime": "Time to reverse",
   "rail.line.trainFacts": "Train length {length} · {speed} km/h · {places} places",
   "rail.line.first": "First departure",
   "rail.line.last": "Last departure",

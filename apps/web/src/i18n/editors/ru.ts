@@ -354,6 +354,8 @@ export const editorsRu = {
   "rail.line.turnback": "Минимальный оборот на конечных",
   "rail.line.recovery": "Резерв времени хода",
   "rail.line.stopDwell": "Стоянка в {name}, с (пусто: как на линии)",
+  "rail.line.reverseHere": "Поезда меняют направление в {name}",
+  "rail.line.reverseTime": "Время на смену направления",
   "rail.line.trainFacts": "Длина поезда {length} · {speed} км/ч · мест: {places}",
   "rail.line.first": "Первое отправление",
   "rail.line.last": "Последнее отправление",

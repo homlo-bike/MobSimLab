@@ -293,6 +293,8 @@ export const editorsJa = {
   "rail.line.turnback": "終端での最短折返し時間",
   "rail.line.recovery": "余裕時分",
   "rail.line.stopDwell": "{name} の停車時間（秒、空欄は路線の値）",
+  "rail.line.reverseHere": "{name} で列車が折り返す",
+  "rail.line.reverseTime": "折り返し時間",
   "rail.line.trainFacts": "編成長 {length} · {speed} km/h · 定員 {places}人",
   "rail.line.first": "始発",
   "rail.line.last": "終発",

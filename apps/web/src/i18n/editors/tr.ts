@@ -295,6 +295,8 @@ export const editorsTr = {
   "rail.line.turnback": "Uçlarda en kısa dönüş süresi",
   "rail.line.recovery": "Toparlanma payı",
   "rail.line.stopDwell": "{name} bekleme süresi, sn (boş: hattınki)",
+  "rail.line.reverseHere": "Trenler {name} istasyonunda yön değiştirir",
+  "rail.line.reverseTime": "Yön değiştirme süresi",
   "rail.line.trainFacts": "Tren {length} · {speed} km/sa · {places} yer",
   "rail.line.first": "İlk kalkış",
   "rail.line.last": "Son kalkış",

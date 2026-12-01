@@ -315,6 +315,8 @@ export const editorsPt = {
   "rail.line.turnback": "Inversão mínima nos terminais",
   "rail.line.recovery": "Margem de recuperação",
   "rail.line.stopDwell": "Paragem em {name}, s (vazio: a da linha)",
+  "rail.line.reverseHere": "Os trens invertem a marcha em {name}",
+  "rail.line.reverseTime": "Tempo para inverter a marcha",
   "rail.line.trainFacts": "Comprimento do trem {length} · {speed} km/h · {places} lugares",
   "rail.line.first": "Primeira partida",
   "rail.line.last": "Última partida",

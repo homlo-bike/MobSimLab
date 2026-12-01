@@ -84,6 +84,8 @@ import {
   electrified,
   stopDwell,
   withStopDwell,
+  withReversal,
+  reversesAt,
   LINE_COLORS,
   engineLines,
   hhmm,
@@ -1972,6 +1974,9 @@ describe("Railway editor", () => {
     fireEvent.change(screen.getByLabelText("Off-peak headway"), { target: { value: "20" } });
     // The calendar's peaks of the day type.
     expect(screen.getByText("Peaks 07:00–09:00, 16:00–19:00.")).toBeTruthy();
+    // Only stops between the terminals can be marked as reversals (B065).
+    expect(screen.queryByRole("button", { name: /Trains reverse at/ })).toBeNull();
+    expect(screen.queryByLabelText("Time to reverse")).toBeNull();
     // The line's own turnaround and recovery margin; the project's until it sets them (B047).
     const turn = screen.getByLabelText("Shortest turnaround at the ends") as HTMLInputElement;
     const recovery = screen.getByLabelText("Recovery margin") as HTMLInputElement;
@@ -2417,5 +2422,23 @@ describe("service lines", () => {
     expect(withStopDwell(l, 2, 30, 30)).not.toHaveProperty("stop_dwell_s");
     expect(withStopDwell(l, 2, null, 30)).not.toHaveProperty("stop_dwell_s");
     expect(engineLines(d, [withStopDwell(l, 2, null, 30)])[0]).not.toHaveProperty("stop_dwells_s");
+  });
+
+  it("gives the engine the stops where a line's trains reverse, by their place in the line (B065)", () => {
+    const [d0] = addLine(doc(), 115);
+    const d = updateLine(d0, "line1", (l) => ({ ...l, stations: [1, 2, 4] }));
+    let l = withReversal(d.lines![0]!, 2, true);
+    expect(reversesAt(l, 2)).toBe(true);
+    expect(reversesAt(l, 4)).toBe(false);
+    // A terminal is never a reversal on the way: trains always turn there.
+    l = withReversal(l, 4, true);
+    const [e] = engineLines(d, [{ ...l, reverse_min: 3 }]);
+    expect(e!.reverse_at).toEqual([1]);
+    expect(e!.reverse_s).toBe(180);
+    // Without a time of its own, the planner takes the turnaround at the ends.
+    expect(engineLines(d, [l])[0]).not.toHaveProperty("reverse_s");
+    const none = withReversal(withReversal(l, 2, false), 4, false);
+    expect(none).not.toHaveProperty("reverse_at");
+    expect(engineLines(d, [none])[0]).not.toHaveProperty("reverse_at");
   });
 });

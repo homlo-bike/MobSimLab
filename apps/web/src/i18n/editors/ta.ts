@@ -318,6 +318,8 @@ export const editorsTa = {
   "rail.line.turnback": "முனைகளில் குறைந்தபட்ச திரும்புதல்",
   "rail.line.recovery": "மீட்பு இடைவெளி",
   "rail.line.stopDwell": "{name} இல் நிற்கும் நேரம், வி (காலி: வழித்தடத்தினது)",
+  "rail.line.reverseHere": "{name} இல் ரயில்கள் திசை மாறுகின்றன",
+  "rail.line.reverseTime": "திசை மாற்றும் நேரம்",
   "rail.line.trainFacts": "ரயில் நீளம் {length} · {speed} கி.மீ/ம · {places} இடங்கள்",
   "rail.line.first": "முதல் புறப்பாடு",
   "rail.line.last": "கடைசிப் புறப்பாடு",

@@ -295,6 +295,8 @@ export const editorsFa = {
   "rail.line.turnback": "کوتاه‌ترین زمان برگشت در دو سر",
   "rail.line.recovery": "حاشیهٔ جبرانی",
   "rail.line.stopDwell": "توقف در {name}، ث (خالی: مقدار خط)",
+  "rail.line.reverseHere": "قطارها در {name} تغییر جهت می‌دهند",
+  "rail.line.reverseTime": "زمان تغییر جهت",
   "rail.line.trainFacts": "قطار {length} · {speed} km/h · {places} جا",
   "rail.line.first": "نخستین حرکت",
   "rail.line.last": "آخرین حرکت",

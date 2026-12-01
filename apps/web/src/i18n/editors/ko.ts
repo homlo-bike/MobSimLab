@@ -290,6 +290,8 @@ export const editorsKo = {
   "rail.line.turnback": "종점 최소 회차 시간",
   "rail.line.recovery": "여유 시간",
   "rail.line.stopDwell": "{name} 정차 시간, 초 (비우면 노선 값)",
+  "rail.line.reverseHere": "열차가 {name}에서 방향을 바꿈",
+  "rail.line.reverseTime": "방향 전환 시간",
   "rail.line.trainFacts": "편성 길이 {length} · {speed} km/h · 정원 {places}명",
   "rail.line.first": "첫차",
   "rail.line.last": "막차",

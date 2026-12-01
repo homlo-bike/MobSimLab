@@ -315,6 +315,8 @@ export const editorsTe = {
   "rail.line.turnback": "చివర్లలో కనిష్ఠ మలుపు సమయం",
   "rail.line.recovery": "రికవరీ మార్జిన్",
   "rail.line.stopDwell": "{name} వద్ద నిలుపుదల, సె (ఖాళీ: లైన్‌ది)",
+  "rail.line.reverseHere": "{name} వద్ద రైళ్లు దిశ మారుస్తాయి",
+  "rail.line.reverseTime": "దిశ మార్చే సమయం",
   "rail.line.trainFacts": "రైలు పొడవు {length} · {speed} కి.మీ/గం · {places} స్థలాలు",
   "rail.line.first": "మొదటి బయలుదేరు",
   "rail.line.last": "చివరి బయలుదేరు",

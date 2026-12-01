@@ -351,6 +351,8 @@ export const editorsPl = {
   "rail.line.turnback": "Najkrótszy nawrót na krańcach",
   "rail.line.recovery": "Rezerwa czasowa",
   "rail.line.stopDwell": "Postój w {name}, s (puste: jak na linii)",
+  "rail.line.reverseHere": "Pociągi zmieniają kierunek jazdy w {name}",
+  "rail.line.reverseTime": "Czas na zmianę kierunku jazdy",
   "rail.line.trainFacts": "Pociąg {length} · {speed} km/h · miejsca: {places}",
   "rail.line.first": "Pierwszy odjazd",
   "rail.line.last": "Ostatni odjazd",

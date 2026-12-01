@@ -315,6 +315,8 @@ export const editorsNl = {
   "rail.line.turnback": "Kortste keertijd aan de eindpunten",
   "rail.line.recovery": "Spelingstijd",
   "rail.line.stopDwell": "Halteertijd in {name}, s (leeg: die van de lijn)",
+  "rail.line.reverseHere": "Treinen maken kop in {name}",
+  "rail.line.reverseTime": "Tijd voor kopmaken",
   "rail.line.trainFacts": "Treinlengte {length} · {speed} km/h · {places} plaatsen",
   "rail.line.first": "Eerste vertrek",
   "rail.line.last": "Laatste vertrek",

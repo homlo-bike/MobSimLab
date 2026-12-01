@@ -400,6 +400,7 @@
   "rail.plan.platform_changes_one": "Kwenye {station}, safari 1 ilitumia jukwaa jingine kuliko kawaida.",
   "rail.plan.platform_short": "jukwaa {platform} lina urefu wa {length}, treni inahitaji {needed}",
   "rail.plan.platform_taken": "treni iliyoshindwa kuondoka imesimama jukwaani",
+  "rail.plan.part_before_not_run": "sehemu yake kabla ya kugeuza mwelekeo haikusafiri",
   "rail.plan.pull_out": "kutoka karakana: {reason}",
   "rail.plan.route_break": "njia {route} haifuati njia {previous}",
   "rail.plan.run_failed": "{run}: {detail}",

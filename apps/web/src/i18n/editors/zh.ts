@@ -285,6 +285,8 @@ export const editorsZh = {
   "rail.line.turnback": "终点最短折返时间",
   "rail.line.recovery": "缓冲余量",
   "rail.line.stopDwell": "{name} 停站时间，秒（留空：线路的）",
+  "rail.line.reverseHere": "列车在{name}折返",
+  "rail.line.reverseTime": "折返时间",
   "rail.line.trainFacts": "列车长度 {length} · {speed} 公里/小时 · {places} 个座位和站位",
   "rail.line.first": "首班发车",
   "rail.line.last": "末班发车",

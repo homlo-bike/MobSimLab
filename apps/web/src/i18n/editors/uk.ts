@@ -352,6 +352,8 @@ export const editorsUk = {
   "rail.line.turnback": "Найкоротший оборот на кінцевих",
   "rail.line.recovery": "Резерв часу ходу",
   "rail.line.stopDwell": "Стоянка в {name}, с (порожньо: як на лінії)",
+  "rail.line.reverseHere": "Поїзди змінюють напрямок у {name}",
+  "rail.line.reverseTime": "Час на зміну напрямку",
   "rail.line.trainFacts": "Поїзд {length} · {speed} км/год · місць: {places}",
   "rail.line.first": "Перше відправлення",
   "rail.line.last": "Останнє відправлення",

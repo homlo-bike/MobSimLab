@@ -312,6 +312,8 @@ export const editorsMr = {
   "rail.line.turnback": "टोकांवर किमान फेरी",
   "rail.line.recovery": "पुनर्प्राप्ती मार्जिन",
   "rail.line.stopDwell": "{name} येथे थांबा, से (रिकामे: मार्गाचा)",
+  "rail.line.reverseHere": "{name} येथे गाड्या दिशा बदलतात",
+  "rail.line.reverseTime": "दिशा बदलण्याचा वेळ",
   "rail.line.trainFacts": "गाडीची लांबी {length} · {speed} किमी/ता · {places} जागा",
   "rail.line.first": "पहिले प्रस्थान",
   "rail.line.last": "शेवटचे प्रस्थान",

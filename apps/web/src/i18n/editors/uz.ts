@@ -316,6 +316,8 @@ export const editorsUz = {
   "rail.line.turnback": "Uchlarda eng qisqa qaytish",
   "rail.line.recovery": "Tiklanish zaxirasi",
   "rail.line.stopDwell": "{name} da turish, s (bo'sh: liniyaniki)",
+  "rail.line.reverseHere": "Poyezdlar {name} da yoʻnalishini oʻzgartiradi",
+  "rail.line.reverseTime": "Yoʻnalishni oʻzgartirish vaqti",
   "rail.line.trainFacts": "Poyezd uzunligi {length} · {speed} km/s · {places} ta joy",
   "rail.line.first": "Birinchi joʻnash",
   "rail.line.last": "Oxirgi joʻnash",

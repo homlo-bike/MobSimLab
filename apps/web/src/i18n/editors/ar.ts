@@ -350,6 +350,8 @@ export const editorsAr = {
   "rail.line.turnback": "أقصر مدة للالتفاف عند الطرفين",
   "rail.line.recovery": "هامش الاستدراك",
   "rail.line.stopDwell": "مدة التوقف في {name}، ث (فارغ: مدة الخط)",
+  "rail.line.reverseHere": "تعكس القطارات اتجاهها في {name}",
+  "rail.line.reverseTime": "مدة عكس الاتجاه",
   "rail.line.trainFacts": "طول القطار {length} · {speed} كم/س · {places} مقعدًا وموقفًا",
   "rail.line.first": "أول انطلاق",
   "rail.line.last": "آخر انطلاق",

@@ -313,6 +313,8 @@ export const editorsHi = {
   "rail.line.turnback": "छोरों पर न्यूनतम वापसी",
   "rail.line.recovery": "रिकवरी मार्जिन",
   "rail.line.stopDwell": "{name} पर ठहराव, से (खाली: लाइन का)",
+  "rail.line.reverseHere": "{name} पर ट्रेनें दिशा बदलती हैं",
+  "rail.line.reverseTime": "दिशा बदलने का समय",
   "rail.line.trainFacts": "गाड़ी की लंबाई {length} · {speed} किमी/घं · {places} स्थान",
   "rail.line.first": "पहला प्रस्थान",
   "rail.line.last": "अंतिम प्रस्थान",

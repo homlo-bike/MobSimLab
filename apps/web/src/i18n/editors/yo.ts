@@ -294,6 +294,8 @@ export const editorsYo = {
   "rail.line.turnback": "Ìpadà tó kúrú jù ní àwọn òpin",
   "rail.line.recovery": "Àlàfo ìmúpadàbọ̀sípò",
   "rail.line.stopDwell": "Ìdúró ní {name}, ìṣ (òfo: ti ọ̀nà)",
+  "rail.line.reverseHere": "Àwọn ọkọ̀ ojú irin ń yí ọ̀nà padà ní {name}",
+  "rail.line.reverseTime": "Àkókò láti yí ọ̀nà padà",
   "rail.line.trainFacts": "Gígùn ọkọ̀ {length} · {speed} km/h · ààyè {places}",
   "rail.line.first": "Ìlọ àkọ́kọ́",
   "rail.line.last": "Ìlọ ìkẹyìn",

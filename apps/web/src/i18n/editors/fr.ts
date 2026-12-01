@@ -317,6 +317,8 @@ export const editorsFr = {
   "rail.line.turnback": "Retournement minimal aux terminus",
   "rail.line.recovery": "Marge de régularité",
   "rail.line.stopDwell": "Arrêt à {name}, s (vide : celui de la ligne)",
+  "rail.line.reverseHere": "Les trains rebroussent à {name}",
+  "rail.line.reverseTime": "Durée du rebroussement",
   "rail.line.trainFacts": "Longueur du train {length} · {speed} km/h · {places} places",
   "rail.line.first": "Premier départ",
   "rail.line.last": "Dernier départ",

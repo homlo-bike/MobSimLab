@@ -316,6 +316,8 @@ export const editorsIt = {
   "rail.line.turnback": "Inversione minima ai capolinea",
   "rail.line.recovery": "Margine di regolarità",
   "rail.line.stopDwell": "Sosta a {name}, s (vuoto: quella della linea)",
+  "rail.line.reverseHere": "I treni invertono la marcia a {name}",
+  "rail.line.reverseTime": "Tempo per l’inversione di marcia",
   "rail.line.trainFacts": "Treno di {length} · {speed} km/h · {places} posti",
   "rail.line.first": "Prima partenza",
   "rail.line.last": "Ultima partenza",

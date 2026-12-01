@@ -318,6 +318,8 @@ export const editorsDe = {
   "rail.line.turnback": "Kürzeste Wendezeit an den Endpunkten",
   "rail.line.recovery": "Fahrzeitreserve",
   "rail.line.stopDwell": "Haltezeit in {name}, s (leer: die der Linie)",
+  "rail.line.reverseHere": "Züge wechseln in {name} die Fahrtrichtung",
+  "rail.line.reverseTime": "Zeit für den Fahrtrichtungswechsel",
   "rail.line.trainFacts": "Zuglänge {length} · {speed} km/h · {places} Plätze",
   "rail.line.first": "Erste Abfahrt",
   "rail.line.last": "Letzte Abfahrt",

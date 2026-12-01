@@ -319,6 +319,8 @@ export const editorsZu = {
   "rail.line.turnback": "Ukujika okufushane emaphethelweni",
   "rail.line.recovery": "Isikhala sokubuyisela",
   "rail.line.stopDwell": "Ukuma e-{name}, s (akunalutho: okomugqa)",
+  "rail.line.reverseHere": "Izitimela ziphendula indlela e-{name}",
+  "rail.line.reverseTime": "Isikhathi sokuphendula indlela",
   "rail.line.trainFacts": "Ubude besitimela {length} · {speed} km/h · izindawo ezingu-{places}",
   "rail.line.first": "Ukusuka kokuqala",
   "rail.line.last": "Ukusuka kokugcina",

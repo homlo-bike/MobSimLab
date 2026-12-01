@@ -312,6 +312,8 @@ export const editorsUr = {
   "rail.line.turnback": "سروں پر کم از کم واپسی",
   "rail.line.recovery": "بحالی کا مارجن",
   "rail.line.stopDwell": "{name} پر رکاؤ، سیکنڈ (خالی: لائن والا)",
+  "rail.line.reverseHere": "{name} پر ٹرینیں سمت بدلتی ہیں",
+  "rail.line.reverseTime": "سمت بدلنے کا وقت",
   "rail.line.trainFacts": "ٹرین کی لمبائی {length} · {speed} کلومیٹر/گھنٹہ · {places} نشستیں/جگہیں",
   "rail.line.first": "پہلی روانگی",
   "rail.line.last": "آخری روانگی",

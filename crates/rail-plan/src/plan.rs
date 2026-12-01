@@ -282,6 +282,10 @@ struct Trip {
     name: String,
     pred: Option<usize>,
     succ: Option<usize>,
+    /// Set on a trip that goes on from the one before it after reversing on the way (a part of a
+    /// line's trip, see [`crate::line::Chain`]): the time standing there, s. Such a trip runs
+    /// only after the one before it.
+    turn_s: Option<f64>,
 }
 
 #[derive(Clone, Debug)]
@@ -609,6 +613,54 @@ fn planner<'a>(
         pulled_in: HashMap::new(),
         left_standing: HashMap::new(),
     }
+}
+
+/// Purpose: the trips of a line whose trains reverse on the way, as trips of its parts.
+/// Inputs: the line's trips over all parts (at positions `first..` of the day's trips, with their
+/// circulation), the first part's line, each part's running time and start after the trip's
+/// departure per direction, and the time standing at a reversal.
+/// Output: per trip, one trip per part in running order, linked one after the other; the trip's
+/// extra time held on its last part. Named `<trip>~<n>`, n = 1, 2… in running order.
+fn split_into_parts(
+    whole: &[Trip],
+    first: usize,
+    line: usize,
+    t_part: &[[f64; 2]],
+    part_start: &[[f64; 2]],
+    reverse_s: f64,
+) -> Vec<Trip> {
+    let parts = t_part.len();
+    let at = |i: usize, k: usize| first + i * parts + k;
+    let mut out = Vec::with_capacity(whole.len() * parts);
+    for (i, t) in whole.iter().enumerate() {
+        let d = t.dir as usize;
+        for k in 0..parts {
+            let j = if d == 0 { k } else { parts - 1 - k };
+            let dep = t.dep + part_start[j][d];
+            let last = k + 1 == parts;
+            let extra = if last { t.extra_s } else { 0.0 };
+            out.push(Trip {
+                line: line + j,
+                dir: t.dir,
+                extra_s: extra,
+                dep,
+                arr: dep + t_part[j][d] + extra,
+                name: format!("{}~{}", t.name, k + 1),
+                pred: if k == 0 {
+                    t.pred.map(|p| at(p - first, parts - 1))
+                } else {
+                    Some(at(i, k - 1))
+                },
+                succ: if last {
+                    t.succ.map(|s| at(s - first, 0))
+                } else {
+                    Some(at(i, k + 1))
+                },
+                turn_s: (k > 0).then_some(reverse_s),
+            });
+        }
+    }
+    out
 }
 
 /// Purpose: trips per line rank, highest rank first, to compare plans by the trains of the higher
@@ -1120,44 +1172,86 @@ impl<'a> Planner<'a> {
         let mut order: Vec<usize> = (0..self.lines.len()).collect();
         order.sort_by_key(|&li| std::cmp::Reverse(self.lines[li].priority));
         for li in order {
-            self.seed_tracks(li);
-            let mut t_run = [0.0f64; 2];
-            let mut blocks: [Vec<(TdsId, f64, f64)>; 2] = [Vec::new(), Vec::new()];
-            for dir in 0..2u8 {
-                match self.template_run(li, dir) {
-                    Ok((t, b, routes)) => {
-                        t_run[dir as usize] = t;
-                        blocks[dir as usize] = b;
-                        // The other direction's paths avoid running against this one.
-                        let heads = route_steps(self.m, &routes)
-                            .unwrap_or_default()
-                            .iter()
-                            .map(|st| (st.piece, st.dir))
-                            .collect();
-                        self.heads.insert((li, dir), heads);
-                        self.forget_paths();
-                    }
-                    Err(reason) => {
-                        let gap = if reason.is_none() {
-                            self.track_gap(li, dir)
-                        } else {
-                            None
-                        };
-                        self.issues.push(Issue::NoPath {
-                            line: self.lines[li].id.clone(),
-                            direction: dir,
-                            reason,
-                            gap,
-                        });
-                        t_run[dir as usize] = f64::NAN;
+            // A line whose trains reverse on the way is planned as one line over its parts.
+            let (parts, reverse_s) = match self.lines[li].chain {
+                Some(c) if c.part > 0 => continue,
+                Some(c) => (c.parts.max(1), c.reverse_s),
+                None => (1, 0.0),
+            };
+            let last = li + parts - 1;
+            let mut t_part = vec![[0.0f64; 2]; parts];
+            let mut b_part: Vec<[Vec<(TdsId, f64, f64)>; 2]> = Vec::with_capacity(parts);
+            let mut failed = false;
+            for part in li..=last {
+                self.seed_tracks(part);
+                let mut b2: [Vec<(TdsId, f64, f64)>; 2] = [Vec::new(), Vec::new()];
+                for dir in 0..2u8 {
+                    match self.template_run(part, dir) {
+                        Ok((t, b, routes)) => {
+                            t_part[part - li][dir as usize] = t;
+                            b2[dir as usize] = b;
+                            // The other direction's paths avoid running against this one.
+                            let heads = route_steps(self.m, &routes)
+                                .unwrap_or_default()
+                                .iter()
+                                .map(|st| (st.piece, st.dir))
+                                .collect();
+                            self.heads.insert((part, dir), heads);
+                            self.forget_paths();
+                        }
+                        Err(reason) => {
+                            let gap = if reason.is_none() {
+                                self.track_gap(part, dir)
+                            } else {
+                                None
+                            };
+                            self.issues.push(Issue::NoPath {
+                                line: self.lines[part].id.clone(),
+                                direction: dir,
+                                reason,
+                                gap,
+                            });
+                            failed = true;
+                        }
                     }
                 }
+                b_part.push(b2);
             }
-            if t_run.iter().any(|t| t.is_nan()) {
+            if failed {
                 continue;
             }
+            // The whole line: the parts one after the other, with the reversals between them
+            // (the return direction from the last part to the first).
+            let mut t_run = [0.0f64; 2];
+            let mut blocks: [Vec<(TdsId, f64, f64)>; 2] = [Vec::new(), Vec::new()];
+            // Each part's start after the trip's departure, per direction.
+            let mut part_start = vec![[0.0f64; 2]; parts];
+            for dir in 0..2usize {
+                let order: Vec<usize> = if dir == 0 {
+                    (0..parts).collect()
+                } else {
+                    (0..parts).rev().collect()
+                };
+                let mut at = 0.0;
+                for (k, &j) in order.iter().enumerate() {
+                    if k > 0 {
+                        at += reverse_s;
+                    }
+                    part_start[j][dir] = at;
+                    blocks[dir].extend(
+                        b_part[j][dir]
+                            .iter()
+                            .map(|&(t, s0, e0)| (t, s0 + at, e0 + at)),
+                    );
+                    at += t_part[j][dir];
+                }
+                t_run[dir] = at;
+            }
             // Whether the terminal each direction ends at has only one platform trains can turn in.
-            let one_platform = [0u8, 1].map(|d| self.turning_platforms(li, d) == 1);
+            let one_platform = [
+                self.turning_platforms(last, 0) == 1,
+                self.turning_platforms(li, 1) == 1,
+            ];
             let lines = self.lines;
             let l = &lines[li];
             let first = trips.len();
@@ -1173,9 +1267,10 @@ impl<'a> Planner<'a> {
             // Whether the two directions meet on track they share outside the end stations (a double
             // junction whose crossing move is the line's own, a single-track stretch), for a return
             // offset and headway; the pattern avoids it (Damascus T2, bug 9).
-            let end_tds: HashSet<TdsId> = [0, self.cands[li][0].len() - 1]
-                .iter()
-                .flat_map(|&i| self.cands[li][0][i].iter())
+            let end_tds: HashSet<TdsId> = [self.cands[li][0].first(), self.cands[last][0].last()]
+                .into_iter()
+                .flatten()
+                .flat_map(|c| c.iter())
                 .flat_map(|&p| {
                     let st = self.m.platforms[p as usize].station;
                     self.m.stations[st as usize].platforms.clone()
@@ -1297,6 +1392,7 @@ impl<'a> Planner<'a> {
                             name: format!("{}-{}-{:03}", l.id, dir, k[dir as usize]),
                             pred: None,
                             succ: None,
+                            turn_s: None,
                         });
                         k[dir as usize] += 1;
                         t += b.headway_s;
@@ -1352,6 +1448,17 @@ impl<'a> Planner<'a> {
             }
             for v in placed.values_mut() {
                 v.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+            }
+            if parts > 1 {
+                let whole = trips.split_off(first);
+                trips.extend(split_into_parts(
+                    &whole,
+                    first,
+                    li,
+                    &t_part,
+                    &part_start,
+                    reverse_s,
+                ));
             }
         }
         trips
@@ -2379,6 +2486,20 @@ impl<'a> Planner<'a> {
                         }
                     }
                     Task::Trip(i) => {
+                        // The rest of a trip whose part before the reversal did not run does not
+                        // run either: no train is there to go on.
+                        if trips[i].turn_s.is_some() && trips[i].pred.is_none() {
+                            self.issues.push(Issue::Unplaced {
+                                trip: trips[i].name.clone(),
+                                reason: msg!("rail.plan.part_before_not_run"),
+                                blocked_by: None,
+                                section: None,
+                            });
+                            if let Some(s) = trips[i].succ {
+                                trips[s].pred = None;
+                            }
+                            continue;
+                        }
                         let pred_v = trips[i].pred.and_then(|a| trip_vehicle[a]);
                         // The train holds its last platform until its next departure.
                         let hold = match trips[i].succ {
@@ -2541,7 +2662,9 @@ impl<'a> Planner<'a> {
         match pred_v {
             Some(v) => {
                 let ve = self.vehicles[v].clone();
-                let earliest = trip.dep.max(ve.ready_s + l.turnback_s);
+                let earliest = trip
+                    .dep
+                    .max(ve.ready_s + trip.turn_s.unwrap_or(l.turnback_s));
                 match self.try_trip(
                     trip,
                     &dwells,
@@ -4524,6 +4647,54 @@ impl<'a> Planner<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_trip_that_reverses_on_the_way_is_split_into_its_parts_in_running_order() {
+        let trip = |dir: u8, dep: f64, pred: Option<usize>, succ: Option<usize>| Trip {
+            line: 4,
+            dir,
+            extra_s: 30.0,
+            dep,
+            arr: dep + 1000.0,
+            name: format!("L-{dir}"),
+            pred,
+            succ,
+            turn_s: None,
+        };
+        // Out at 0, back at 2000; parts of 600 s and 340 s out, 610 s and 330 s back, 60 s to reverse.
+        let whole = [
+            trip(0, 0.0, None, Some(11)),
+            trip(1, 2000.0, Some(10), None),
+        ];
+        let t_part = [[600.0, 610.0], [340.0, 330.0]];
+        let start = [[0.0, 390.0], [660.0, 0.0]];
+        let parts = split_into_parts(&whole, 10, 4, &t_part, &start, 60.0);
+        let got: Vec<_> = parts
+            .iter()
+            .map(|t| {
+                (
+                    t.name.as_str(),
+                    t.line,
+                    t.dep,
+                    t.arr,
+                    t.pred,
+                    t.succ,
+                    t.turn_s,
+                )
+            })
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("L-0~1", 4, 0.0, 600.0, None, Some(11), None),
+                ("L-0~2", 5, 660.0, 1030.0, Some(10), Some(12), Some(60.0)),
+                ("L-1~1", 5, 2000.0, 2330.0, Some(11), Some(13), None),
+                ("L-1~2", 4, 2390.0, 3030.0, Some(12), None, Some(60.0)),
+            ]
+        );
+        assert_eq!(parts[0].extra_s, 0.0);
+        assert_eq!(parts[1].extra_s, 30.0);
+    }
 
     #[test]
     fn the_pattern_keeps_the_two_directions_apart_where_they_share_track() {

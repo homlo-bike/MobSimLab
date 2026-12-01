@@ -312,6 +312,8 @@ export const editorsBn = {
   "rail.line.turnback": "প্রান্তে ন্যূনতম ঘোরার সময়",
   "rail.line.recovery": "পুনরুদ্ধার মার্জিন",
   "rail.line.stopDwell": "{name}-এ থামার সময়, সে (খালি: লাইনের)",
+  "rail.line.reverseHere": "{name}-এ ট্রেন দিক বদলায়",
+  "rail.line.reverseTime": "দিক বদলের সময়",
   "rail.line.trainFacts": "ট্রেনের দৈর্ঘ্য {length} · {speed} কিমি/ঘ · {places}টি আসন/জায়গা",
   "rail.line.first": "প্রথম ছাড়ার সময়",
   "rail.line.last": "শেষ ছাড়ার সময়",
