@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "버스 km당 달러(2023, PPP)",
     "t CO2e per km": "km당 t CO2e",
     "t CO2e per station": "역당 t CO2e",
-    "kg CO2e per vehicle-km": "차량·km당 kg CO2e"
+    "kg CO2e per vehicle-km": "차량·km당 kg CO2e",
+    "boardings per route-km a day": "하루 노선 km당 승차 수",
+    "boardings per vehicle a day": "하루 운행 차량당 승차 수"
   }
 }

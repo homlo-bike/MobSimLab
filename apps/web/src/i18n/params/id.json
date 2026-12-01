@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ per bus-km (2023, PPP)",
     "t CO2e per km": "t CO2e per km",
     "t CO2e per station": "t CO2e per stasiun",
-    "kg CO2e per vehicle-km": "kg CO2e per kendaraan-km"
+    "kg CO2e per vehicle-km": "kg CO2e per kendaraan-km",
+    "boardings per route-km a day": "naik penumpang per km jalur per hari",
+    "boardings per vehicle a day": "naik penumpang per kendaraan yang beroperasi per hari"
   }
 }

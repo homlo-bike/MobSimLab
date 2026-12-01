@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ je Bus-km (2023, KKP)",
     "t CO2e per km": "t CO2e je km",
     "t CO2e per station": "t CO2e je Station",
-    "kg CO2e per vehicle-km": "kg CO2e je Fahrzeug-km"
+    "kg CO2e per vehicle-km": "kg CO2e je Fahrzeug-km",
+    "boardings per route-km a day": "Einstiege je Strecken-km und Tag",
+    "boardings per vehicle a day": "Einstiege je Fahrzeug im Einsatz und Tag"
   }
 }

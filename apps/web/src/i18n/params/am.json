@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ በአውቶቡስ-ኪ.ሜ (2023፣ PPP)",
     "t CO2e per km": "t CO2e በኪ.ሜ",
     "t CO2e per station": "t CO2e በጣቢያ",
-    "kg CO2e per vehicle-km": "kg CO2e በተሽከርካሪ-ኪ.ሜ"
+    "kg CO2e per vehicle-km": "kg CO2e በተሽከርካሪ-ኪ.ሜ",
+    "boardings per route-km a day": "መሳፈሮች በመስመር-ኪ.ሜ በቀን",
+    "boardings per vehicle a day": "መሳፈሮች በአገልግሎት ላይ ባለ ተሽከርካሪ በቀን"
   }
 }

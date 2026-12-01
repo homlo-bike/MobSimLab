@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ бір автобус-км-ге (2023, PPP)",
     "t CO2e per km": "т CO2e бір км-ге",
     "t CO2e per station": "т CO2e бір станцияға",
-    "kg CO2e per vehicle-km": "кг CO2e бір көлік-кмге"
+    "kg CO2e per vehicle-km": "кг CO2e бір көлік-кмге",
+    "boardings per route-km a day": "күніне бағыттың бір км-іне отырғызулар",
+    "boardings per vehicle a day": "күніне қызметтегі көлік құралына отырғызулар"
   }
 }

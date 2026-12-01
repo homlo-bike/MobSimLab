@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "دولار لكل كم حافلة (2023، تعادل القوة الشرائية)",
     "t CO2e per km": "طن CO2e لكل كم",
     "t CO2e per station": "طن CO2e لكل محطة",
-    "kg CO2e per vehicle-km": "كغ CO2e لكل مركبة-كم"
+    "kg CO2e per vehicle-km": "كغ CO2e لكل مركبة-كم",
+    "boardings per route-km a day": "الصعودات لكل كم خط في اليوم",
+    "boardings per vehicle a day": "الصعودات لكل مركبة في الخدمة في اليوم"
   }
 }

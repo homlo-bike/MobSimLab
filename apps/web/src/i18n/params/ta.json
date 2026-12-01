@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ ஒரு பேருந்து-கி.மீ.க்கு (2023, PPP)",
     "t CO2e per km": "t CO2e ஒரு கி.மீ.க்கு",
     "t CO2e per station": "t CO2e ஒரு நிலையத்துக்கு",
-    "kg CO2e per vehicle-km": "kg CO2e ஒரு வாகன-கி.மீ.க்கு"
+    "kg CO2e per vehicle-km": "kg CO2e ஒரு வாகன-கி.மீ.க்கு",
+    "boardings per route-km a day": "ஒரு நாளில் வழித்தட கி.மீ.க்கு ஏறுதல்கள்",
+    "boardings per vehicle a day": "ஒரு நாளில் சேவையிலுள்ள வாகனத்துக்கு ஏறுதல்கள்"
   }
 }

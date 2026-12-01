@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ за автобусо-км (2023, ППС)",
     "t CO2e per km": "т CO2e на км",
     "t CO2e per station": "т CO2e на станцию",
-    "kg CO2e per vehicle-km": "кг CO2e на машино-км"
+    "kg CO2e per vehicle-km": "кг CO2e на машино-км",
+    "boardings per route-km a day": "посадки на км линии в день",
+    "boardings per vehicle a day": "посадки на машину в работе в день"
   }
 }

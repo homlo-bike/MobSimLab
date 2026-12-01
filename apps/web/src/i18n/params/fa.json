@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "دلار هر اتوبوس-کیلومتر (2023، برابری قدرت خرید)",
     "t CO2e per km": "تن CO2e برای هر کیلومتر",
     "t CO2e per station": "تن CO2e برای هر ایستگاه",
-    "kg CO2e per vehicle-km": "کیلوگرم CO2e در هر وسیله-کیلومتر"
+    "kg CO2e per vehicle-km": "کیلوگرم CO2e در هر وسیله-کیلومتر",
+    "boardings per route-km a day": "سوارشدن به ازای هر کیلومتر خط در روز",
+    "boardings per vehicle a day": "سوارشدن به ازای هر وسیله در خدمت در روز"
   }
 }

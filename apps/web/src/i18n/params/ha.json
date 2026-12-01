@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ a kowace bas-km (2023, PPP)",
     "t CO2e per km": "t CO2e a kowace km",
     "t CO2e per station": "t CO2e a kowace tasha",
-    "kg CO2e per vehicle-km": "kg CO2e a kowace abin hawa-km"
+    "kg CO2e per vehicle-km": "kg CO2e a kowace abin hawa-km",
+    "boardings per route-km a day": "hawa a kowane km ta hanya a rana",
+    "boardings per vehicle a day": "hawa a kowane abin hawa mai aiki a rana"
   }
 }

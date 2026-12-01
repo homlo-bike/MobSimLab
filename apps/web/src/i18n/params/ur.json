@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ فی بس-کلومیٹر (2023، PPP)",
     "t CO2e per km": "ٹن CO2e فی کلومیٹر",
     "t CO2e per station": "ٹن CO2e فی اسٹیشن",
-    "kg CO2e per vehicle-km": "کلوگرام CO2e فی گاڑی-کلومیٹر"
+    "kg CO2e per vehicle-km": "کلوگرام CO2e فی گاڑی-کلومیٹر",
+    "boardings per route-km a day": "روزانہ فی روٹ کلومیٹر سوار ہونے کی تعداد",
+    "boardings per vehicle a day": "روزانہ سروس میں فی گاڑی سوار ہونے کی تعداد"
   }
 }

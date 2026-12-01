@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ fún bọ́ọ̀sì-km kọ̀ọ̀kan (2023, PPP)",
     "t CO2e per km": "t CO2e fún km kọ̀ọ̀kan",
     "t CO2e per station": "t CO2e fún ibùdó kọ̀ọ̀kan",
-    "kg CO2e per vehicle-km": "kg CO2e fún ọkọ̀-km kan"
+    "kg CO2e per vehicle-km": "kg CO2e fún ọkọ̀-km kan",
+    "boardings per route-km a day": "ìgòkè fún km ìlà kọ̀ọ̀kan lójúmọ́",
+    "boardings per vehicle a day": "ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ lójúmọ́"
   }
 }

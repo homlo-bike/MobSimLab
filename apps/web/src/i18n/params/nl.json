@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ per buskilometer (2023, KKP)",
     "t CO2e per km": "t CO2e per km",
     "t CO2e per station": "t CO2e per station",
-    "kg CO2e per vehicle-km": "kg CO2e per voertuig-km"
+    "kg CO2e per vehicle-km": "kg CO2e per voertuig-km",
+    "boardings per route-km a day": "instappen per lijnkm per dag",
+    "boardings per vehicle a day": "instappen per voertuig in dienst per dag"
   }
 }

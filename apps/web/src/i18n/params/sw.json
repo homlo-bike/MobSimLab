@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ kwa kila basi-km (2023, PPP)",
     "t CO2e per km": "t CO2e kwa kila km",
     "t CO2e per station": "t CO2e kwa kila kituo",
-    "kg CO2e per vehicle-km": "kg CO2e kwa gari-km"
+    "kg CO2e per vehicle-km": "kg CO2e kwa gari-km",
+    "boardings per route-km a day": "upandaji kwa km ya njia kwa siku",
+    "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku"
   }
 }

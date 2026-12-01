@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ mỗi xe buýt-km (2023, PPP)",
     "t CO2e per km": "t CO2e mỗi km",
     "t CO2e per station": "t CO2e mỗi nhà ga",
-    "kg CO2e per vehicle-km": "kg CO2e mỗi xe-km"
+    "kg CO2e per vehicle-km": "kg CO2e mỗi xe-km",
+    "boardings per route-km a day": "lượt lên xe trên mỗi km tuyến mỗi ngày",
+    "boardings per vehicle a day": "lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày"
   }
 }

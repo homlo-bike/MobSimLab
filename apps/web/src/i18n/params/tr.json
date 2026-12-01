@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "Otobüs-km başına US$ (2023, SAGP)",
     "t CO2e per km": "km başına t CO2e",
     "t CO2e per station": "istasyon başına t CO2e",
-    "kg CO2e per vehicle-km": "taşıt-km başına kg CO2e"
+    "kg CO2e per vehicle-km": "taşıt-km başına kg CO2e",
+    "boardings per route-km a day": "günde hat-km başına biniş",
+    "boardings per vehicle a day": "günde hizmetteki araç başına biniş"
   }
 }

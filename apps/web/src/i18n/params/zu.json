@@ -755,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ nge-bhasi-km (2023, PPP)",
     "t CO2e per km": "t CO2e nge-km",
     "t CO2e per station": "t CO2e ngesiteshi",
-    "kg CO2e per vehicle-km": "kg CO2e ngemoto-km ngayinye"
+    "kg CO2e per vehicle-km": "kg CO2e ngemoto-km ngayinye",
+    "boardings per route-km a day": "ukugibela nge-km yomzila ngosuku",
+    "boardings per vehicle a day": "ukugibela ngemoto ekusebenzeni ngosuku"
   }
 }
