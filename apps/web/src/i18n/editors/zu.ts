@@ -272,6 +272,15 @@ export const editorsZu = {
     "Lungisa amaphutha ngaphambi kokushicilela. Asohlwini ngaphansi kokuthi Ukuhlola, inkinobho yensimbi phezulu.",
   "rail.line.stale":
     "Umdwebo ushintshile kusukela ushicilelwe. Shicilela futhi ukuze ubuyekeze umhleli wohambo.",
+  "rail.netcheck.run": "Hlola inethiwekhi",
+  "rail.netcheck.running": "Ihlola inethiwekhi…",
+  "rail.netcheck.hint":
+    "Ihlola umugqa ngamunye kujantshi odwetshiwe: izinhlangothi zombili kujantshi wohlangothi lwazo, ukuphenduka eziteshini zokugcina, nezindawo lapho umugqa osheshayo ungadlula ohamba kancane. Ukushicilela kwengeza ukugcinwa kobusuku, ukulinda eziteshini zokugcina nomthamo wengxenye ngayinye yomugqa (UIC 406).",
+  "rail.netcheck.clear": "Ukuhlolwa kwenethiwekhi: akutholakalanga lutho emigqeni esejantshini.",
+  "rail.netcheck.found": "Ukuhlolwa kwenethiwekhi: bheka ukuhlola ({count}).",
+  "rail.netcheck.failed": "Ukuhlolwa kwenethiwekhi kuhlulekile: {error}",
+  "rail.netcheck.layer2": "Ukusebenza komugqa",
+  "rail.netcheck.layer3": "Umthamo",
   "rail.line.published": "Kushicilelwe {lines} · {trips}. Bagibele ku-Isilingisi → Umhleli wohambo.",
   "rail.line.notes": "Amanothi",
   "rail.tdg.open": "Igrafu yesikhathi nebanga",

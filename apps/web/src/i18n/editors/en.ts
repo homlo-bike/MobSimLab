@@ -277,6 +277,15 @@ export const editorsEn = {
   "rail.line.fixFirstMenu":
     "Fix the errors before publishing. They are listed under Checks, the bell button at the top.",
   "rail.line.stale": "The drawing changed since publishing. Publish again to update the journey planner.",
+  "rail.netcheck.run": "Check network",
+  "rail.netcheck.running": "Checking the network…",
+  "rail.netcheck.hint":
+    "Checks each line on the drawn track: both directions on the track of their direction, turning at the terminals, and places where a faster line can pass a slower one. Publishing adds overnight stabling, terminal waits and the capacity of each line section (UIC 406).",
+  "rail.netcheck.clear": "Network check: nothing found for the lines on the track.",
+  "rail.netcheck.found": "Network check: see Checks ({count}).",
+  "rail.netcheck.failed": "The network check failed: {error}",
+  "rail.netcheck.layer2": "Line operation",
+  "rail.netcheck.layer3": "Capacity",
   "rail.line.published": "Published {lines} · {trips}. Ride them in Simulator → Journey planner.",
   "rail.line.notes": "Notes",
   "rail.tdg.open": "Time-distance graph",

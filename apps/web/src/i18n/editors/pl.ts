@@ -304,6 +304,15 @@ export const editorsPl = {
     "Przed publikacją popraw błędy. Są wymienione w Kontrolach, pod przyciskiem dzwonka u góry.",
   "rail.line.stale":
     "Rysunek zmienił się od publikacji. Opublikuj ponownie, aby zaktualizować wyszukiwarkę podróży.",
+  "rail.netcheck.run": "Sprawdź sieć",
+  "rail.netcheck.running": "Sprawdzanie sieci…",
+  "rail.netcheck.hint":
+    "Sprawdza każdą linię na narysowanych torach: oba kierunki na torze swojego kierunku, zawracanie na stacjach końcowych i miejsca, gdzie szybsza linia może wyprzedzić wolniejszą. Publikacja dodaje postój nocny, oczekiwanie na stacjach końcowych i przepustowość każdego odcinka (UIC 406).",
+  "rail.netcheck.clear": "Sprawdzenie sieci: nic nie znaleziono dla linii na torach.",
+  "rail.netcheck.found": "Sprawdzenie sieci: zobacz Kontrole ({count}).",
+  "rail.netcheck.failed": "Sprawdzenie sieci nie powiodło się: {error}",
+  "rail.netcheck.layer2": "Ruch na liniach",
+  "rail.netcheck.layer3": "Przepustowość",
   "rail.line.published": "Opublikowano {lines} · {trips}. Jedź w Symulator → Podróże.",
   "rail.line.notes": "Uwagi",
   "rail.tdg.open": "Wykres ruchu",

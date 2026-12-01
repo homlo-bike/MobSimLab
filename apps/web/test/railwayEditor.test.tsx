@@ -903,6 +903,35 @@ describe("Railway editor", () => {
     expect(screen.getAllByText(hint)).toHaveLength(1);
   });
 
+  it("sends the network check's findings to the message console", async () => {
+    let engine: RailEngine | null = null;
+    const { map } = fakeMap();
+    const [doc] = addLine(sample("metro"), 120);
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          fetchRails={() => Promise.reject(new Error("offline"))}
+          initial={doc}
+          loadEngine={async () => (engine = await loadRailEngine())}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await waitFor(() => expect(engine).not.toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "Check network" }));
+    const result = await screen.findByTestId("network-check", {}, { timeout: 10_000 });
+    const found = /see Checks \((\d+)\)/.exec(result.textContent ?? "");
+    const log = screen.getByRole("log");
+    // Each finding goes to the console with what it is about.
+    // The check finds something on the metro sample's line.
+    expect(found).not.toBeNull();
+    const lines = within(log).queryAllByText(/^(Line operation|Capacity) · /);
+    expect(lines).toHaveLength(Number(found![1]));
+  });
+
   it("starts a new drawing in the first rail mode the project plans to use", async () => {
     const { map } = fakeMap();
     render(

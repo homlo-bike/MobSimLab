@@ -1,6 +1,6 @@
 import type { ServiceCalendar } from "../../workspace/calendar";
 import type { Selection } from "./editorState";
-import type { Publication } from "./ServiceLinesPanel";
+import type { NetworkCheckState, Publication } from "./ServiceLinesPanel";
 import type { IssueView, Level, LonLat, Network, Power, RailMode, RailView, Track, TrackUse } from "./types";
 
 /** Railway editing tools, as in the mockup. */
@@ -70,7 +70,7 @@ export interface RailPanelProps {
   switchOpts: NewSwitchOpts;
   error: string | null;
   actions: RailPanelActions;
-  /** Checks from plugins (noise), added after the design's own. */
+  /** Checks added after the design's own: the network check's findings. */
   extraIssues?: IssueView[];
   /** Service lines: the last publication, publishing, and picking stops on the map. */
   service: {
@@ -80,6 +80,8 @@ export interface RailPanelProps {
     prefValues?: Readonly<Record<string, number>> | null;
     publication: Publication | null;
     publish: () => void;
+    /** The network check of the lines on the track: run it, and how the last one went. */
+    networkCheck?: NetworkCheckState;
     picking: string | null;
     setPicking: (id: string | null) => void;
     /** The project calendar (peak windows of each day type); the default calendar when absent. */

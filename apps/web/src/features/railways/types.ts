@@ -370,6 +370,19 @@ export interface ServicePublication {
   blocks?: RailVehicleBlock[];
   /** Trains per hour on each section, for the noise map's timetabled input. */
   section_trains?: SectionTrains[];
+  /** The network check's findings from the day's plan: stabling, terminal waits, capacity per line section. */
+  checks?: NetworkFinding[];
+}
+
+/** One finding of the network check (Rust `rail_plan::Finding`). */
+export interface NetworkFinding {
+  /** 2 operation of the lines, 3 capacity (layer 1 is the drawing's own checks). */
+  layer: 2 | 3;
+  severity: "warning" | "info";
+  text: string;
+  msg?: EngineMsg | null;
+  /** Document id of the station or track it is about. */
+  ref_id: number | null;
 }
 
 /** A service line as the engine takes it (Rust `rail_plan::ServiceLine`). */
@@ -411,6 +424,8 @@ export interface IssueView {
   accept?: AcceptAt;
   /** The planner's reason once they accepted it; the finding is then information. */
   accepted?: string;
+  /** A finding of the network check: its layer (2 operation of the lines, 3 capacity). */
+  layer?: 2 | 3;
 }
 
 export interface ConnectionView {
@@ -743,6 +758,11 @@ export interface RailEngine {
   ): Promise<ServicePublication>;
   /** Whether trains can run from one station (document id) to another on the last build; throws on errors. */
   reachable(from: number, to: number): { ok: boolean; reason: string | null; reason_msg?: EngineMsg | null };
+  /**
+   * The network check of a day's service lines on the last build, before planning: both directions on the track
+   * of their direction, turning at the terminals, places for a faster line to pass. Absent from older engines.
+   */
+  networkCheck?(lines: EngineServiceLine[]): NetworkFinding[];
   dispose(): void;
 }
 

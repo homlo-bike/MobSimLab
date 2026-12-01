@@ -266,6 +266,15 @@ export const editorsSw = {
   "rail.line.fixFirstMenu":
     "Rekebisha hitilafu kabla ya kuchapisha. Zimeorodheshwa chini ya Ukaguzi, kitufe cha kengele juu.",
   "rail.line.stale": "Mchoro umebadilika tangu kuchapishwa. Chapisha tena ili kusasisha kipanga safari.",
+  "rail.netcheck.run": "Kagua mtandao",
+  "rail.netcheck.running": "Inakagua mtandao…",
+  "rail.netcheck.hint":
+    "Inakagua kila laini kwenye njia iliyochorwa: pande zote mbili kwenye njia ya mwelekeo wao, kugeuka vituo vya mwisho, na mahali ambapo laini ya haraka inaweza kuipita ya polepole. Kuchapisha kunaongeza kulaza treni usiku, kusubiri vituo vya mwisho na uwezo wa kila sehemu ya laini (UIC 406).",
+  "rail.netcheck.clear": "Ukaguzi wa mtandao: hakuna kilichopatikana kwa laini kwenye njia.",
+  "rail.netcheck.found": "Ukaguzi wa mtandao: tazama ukaguzi ({count}).",
+  "rail.netcheck.failed": "Ukaguzi wa mtandao umeshindwa: {error}",
+  "rail.netcheck.layer2": "Uendeshaji wa laini",
+  "rail.netcheck.layer3": "Uwezo",
   "rail.line.published": "Zimechapishwa {lines} · {trips}. Zipande kwenye Kiigaji → Kipanga safari.",
   "rail.line.notes": "Madokezo",
   "rail.tdg.open": "Grafu ya muda na umbali",

@@ -268,6 +268,15 @@ export const editorsUz = {
     "Eʼlon qilishdan oldin xatolarni tuzating. Ular yuqoridagi qo'ng'iroqcha tugmasi, Tekshiruvlar ostida.",
   "rail.line.stale":
     "Eʼlon qilingandan keyin chizma oʻzgardi. Safar rejalashtiruvchisini yangilash uchun qayta eʼlon qiling.",
+  "rail.netcheck.run": "Tarmoqni tekshirish",
+  "rail.netcheck.running": "Tarmoq tekshirilmoqda…",
+  "rail.netcheck.hint":
+    "Chizilgan yo‘ldagi har bir liniyani tekshiradi: ikki yo‘nalish o‘z yo‘nalishi yo‘lida, oxirgi stansiyalarda orqaga burilish va tez liniya sekinini quvib o‘tishi mumkin bo‘lgan joylar. Nashr qilish tungi turish, oxirgi stansiyada kutish va har bir liniya qismining o‘tkazuvchanligini (UIC 406) qo‘shadi.",
+  "rail.netcheck.clear": "Tarmoqni tekshirish: yo‘ldagi liniyalar uchun hech narsa topilmadi.",
+  "rail.netcheck.found": "Tarmoqni tekshirish: tekshiruvlarni ko‘ring ({count}).",
+  "rail.netcheck.failed": "Tarmoqni tekshirish muvaffaqiyatsiz: {error}",
+  "rail.netcheck.layer2": "Liniya ishi",
+  "rail.netcheck.layer3": "O‘tkazuvchanlik",
   "rail.line.published":
     "Eʼlon qilindi: {lines} · {trips}. Simulyator → Safar rejalashtiruvchisida ularda yuring.",
   "rail.line.notes": "Eslatmalar",
