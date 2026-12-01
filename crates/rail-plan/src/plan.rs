@@ -689,15 +689,23 @@ fn periodic_pattern(
             let sep = circ(far).min(circ(home));
             let fleet = ((t_out + t_back + e + layover(far) + layover(home)) / h).round();
             // Separation counts in 10 s steps, so a fraction of a second never costs extra time.
-            let key = (
+            let mut key = (
                 (sep < target) as u8 as f64,
                 (crowded(far, one_platform[0]) as u8 + crowded(home, one_platform[1]) as u8) as f64,
-                meets(off, e) as u8 as f64,
+                0.0,
                 fleet,
                 -(sep / 10.0).floor(),
                 e,
                 off,
             );
+            // Whether the directions meet is by far the dearest part of the key: asked only when the
+            // offset can still beat the best one even if they do not meet. A free search over a 4-hour
+            // headway is 2,880 × 2,880 offsets, and asking each took the Syria test's IC1N two minutes
+            // (B067).
+            if best.as_ref().is_some_and(|(k, _)| key >= *k) {
+                continue;
+            }
+            key.2 = meets(off, e) as u8 as f64;
             if best.as_ref().is_none_or(|(k, _)| key < *k) {
                 best = Some((
                     key,

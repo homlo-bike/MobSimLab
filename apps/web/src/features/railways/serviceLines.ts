@@ -259,12 +259,14 @@ export function engineLines(
       capacity: t.capacity,
     };
     const own = serviceValuesFor(values, lineMode(doc, l));
+    const stations = l.stations.filter((id) => doc.stations.some((s) => s.id === id));
+    const stopDwells = stations.map((id) => stopDwell(l, id));
     return [
       {
         id: l.id,
         name: l.name || l.id,
         color: l.color,
-        stations: l.stations.filter((id) => doc.stations.some((s) => s.id === id)).map((id) => `st${id}`),
+        stations: stations.map((id) => `st${id}`),
         vehicle,
         units: Math.max(1, Math.round(l.units)),
         mode: lineMode(doc, l),
@@ -274,9 +276,34 @@ export function engineLines(
         offpeak_headway_s: l.offpeak_headway_min * 60,
         ...own,
         dwell_s: l.dwell_s ?? own.dwell_s ?? null,
+        // The line's own timetable values (Syria test, B047) win over the project's.
+        ...(stopDwells.some((d) => d !== null) ? { stop_dwells_s: stopDwells } : {}),
+        ...(l.turnback_min != null && l.turnback_min >= 0 ? { turnback_s: l.turnback_min * 60 } : {}),
+        ...(l.recovery_share != null && l.recovery_share >= 0 ? { supplement_share: l.recovery_share } : {}),
       },
     ];
   });
+}
+
+/** Purpose: a line's own dwell at a stop, s, or null when the stop takes the line's dwell. */
+export function stopDwell(l: ServiceLine, station: number): number | null {
+  const d = l.stop_dwell_s?.[String(station)];
+  return typeof d === "number" && Number.isFinite(d) && d >= 0 ? d : null;
+}
+
+/** Purpose: set a line's own dwell at a stop, s; null (or the line's dwell, `lineDwell`) takes it away. */
+export function withStopDwell(
+  l: ServiceLine,
+  station: number,
+  dwell: number | null,
+  lineDwell: number,
+): ServiceLine {
+  const rest = { ...l.stop_dwell_s };
+  delete rest[String(station)];
+  if (dwell !== null && Math.abs(dwell - lineDwell) > 1e-9) rest[String(station)] = dwell;
+  const line = { ...l };
+  delete line.stop_dwell_s;
+  return Object.keys(rest).length ? { ...line, stop_dwell_s: rest } : line;
 }
 
 /** Purpose: "HH:MM" from minutes after midnight (24:30 stays 24:30). */

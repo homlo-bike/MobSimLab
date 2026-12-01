@@ -76,6 +76,8 @@ export interface RailPanelProps {
   service: {
     /** The project's design rules (Project preferences), for the platform access check. */
     designValues?: Readonly<Record<string, number>> | null;
+    /** The project's preference values, for the timetable values a line takes unless it sets its own. */
+    prefValues?: Readonly<Record<string, number>> | null;
     publication: Publication | null;
     publish: () => void;
     picking: string | null;

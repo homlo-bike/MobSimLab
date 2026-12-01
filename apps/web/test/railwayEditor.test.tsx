@@ -81,6 +81,8 @@ import { PlannedModesProvider } from "../src/projects/plannedModes";
 import {
   addLine,
   electrified,
+  stopDwell,
+  withStopDwell,
   LINE_COLORS,
   engineLines,
   hhmm,
@@ -1717,6 +1719,23 @@ describe("Railway editor", () => {
     fireEvent.change(screen.getByLabelText("Off-peak headway"), { target: { value: "20" } });
     // The calendar's peaks of the day type.
     expect(screen.getByText("Peaks 07:00–09:00, 16:00–19:00.")).toBeTruthy();
+    // The line's own turnaround and recovery margin; the project's until it sets them (B047).
+    const turn = screen.getByLabelText("Shortest turnaround at the ends") as HTMLInputElement;
+    const recovery = screen.getByLabelText("Recovery margin") as HTMLInputElement;
+    expect(Number(turn.value)).toBeGreaterThan(0);
+    expect(Number(recovery.value)).toBeGreaterThan(0);
+    const [turn0, recovery0] = [turn.value, recovery.value];
+    fireEvent.change(turn, { target: { value: "15" } });
+    fireEvent.change(recovery, { target: { value: "8" } });
+    fireEvent.blur(turn);
+    fireEvent.blur(recovery);
+    expect(turn.value).toBe("15");
+    expect(recovery.value).toBe("8");
+    // Back to the project's values for the rest of the test.
+    fireEvent.change(turn, { target: { value: turn0 } });
+    fireEvent.change(recovery, { target: { value: recovery0 } });
+    fireEvent.blur(turn);
+    fireEvent.blur(recovery);
     // Sundays every 30 minutes all day.
     const dayType = screen.getByLabelText("Timetable for");
     fireEvent.change(dayType, { target: { value: "sunday" } });
@@ -2125,5 +2144,25 @@ describe("service lines", () => {
     const own = updateLine(d, "line1", (l) => ({ ...l, dwell_s: 20 }));
     expect(engineLines(own, own.lines!, values)[0]!.dwell_s).toBe(20);
     expect(engineLines(d)[0]).not.toHaveProperty("turnback_s");
+  });
+
+  it("gives the engine a line's own turnaround, recovery margin and dwell at particular stops (B047)", () => {
+    const [d0] = addLine(doc(), 115);
+    const d = updateLine(d0, "line1", (l) => ({ ...l, stations: [1, 2, 4] }));
+    const values = { "timetable.layover_min": 4, "timetable.recovery_share": 0.07 };
+    let l = d.lines![0]!;
+    l = withStopDwell(l, 2, 1500, 30);
+    expect(stopDwell(l, 2)).toBe(1500);
+    expect(stopDwell(l, 4)).toBeNull();
+    l = { ...l, turnback_min: 15, recovery_share: 0.1 };
+    const [e] = engineLines(d, [l], values);
+    expect(e!.stations).toEqual(["st1", "st2", "st4"]);
+    expect(e!.stop_dwells_s).toEqual([null, 1500, null]);
+    expect(e!.turnback_s).toBe(900);
+    expect(e!.supplement_share).toBe(0.1);
+    // The line's dwell, or none, takes the stop's own away.
+    expect(withStopDwell(l, 2, 30, 30)).not.toHaveProperty("stop_dwell_s");
+    expect(withStopDwell(l, 2, null, 30)).not.toHaveProperty("stop_dwell_s");
+    expect(engineLines(d, [withStopDwell(l, 2, null, 30)])[0]).not.toHaveProperty("stop_dwells_s");
   });
 });
