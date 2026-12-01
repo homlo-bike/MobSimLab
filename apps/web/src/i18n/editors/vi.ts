@@ -189,6 +189,9 @@ export const editorsVi = {
   "rail.tunnel.tbm": "Hầm khoan (TBM)",
   "rail.structure": "Nâng cao trên",
   "rail.existingStructure": "Tận dụng kết cấu hiện có",
+  "rail.renewsExisting": "Cải tạo một tuyến đường sắt hiện có",
+  "rail.renewsExistingHint":
+    "Đường ray này thay thế tuyến hiện có trên cùng hướng tuyến: nằm chồng lên nó không phải lỗi, nên không có cảnh báo.",
   "rail.existingStructureHint":
     "Hầm, cầu và cầu cạn đã có sẵn (như một hầm đường sắt cũ) và được tính chi phí cải tạo.",
   "rail.existingStation": "Trong kết cấu hiện có",
@@ -1062,6 +1065,7 @@ export const editorsVi = {
   "jp.itinerary": "Lộ trình",
   "jp.stops.other": "{count} điểm dừng",
   "jp.timed": " (đảm bảo nối chuyến)",
+  "jp.shortTrip": "(chuyến rút ngắn: kết thúc tại {end})",
   "jp.throughDay": "Trong ngày",
   "jp.stats": "Nhanh nhất {fast} · trung vị {median} · chậm nhất {slow} phút",
   "jp.chartNote": "Đường đậm: trung bình theo giờ. Xám: từng chuyến khởi hành, thay đổi theo thời gian chờ.",

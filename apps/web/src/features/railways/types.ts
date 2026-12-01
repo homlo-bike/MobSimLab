@@ -118,6 +118,8 @@ export interface Track {
   mode?: RailMode | null;
   /** Storage tracks: what trains stand there for; absent = not set (inferred). */
   storage_role?: StorageRole | null;
+  /** The track renews an existing railway on the same alignment: no warning that it lies on top of it. */
+  renews_existing?: boolean;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }

@@ -3,7 +3,7 @@
  * together on one clock through the test's period with its warm-up and recovery. It is a replay in the road
  * simulation's format (road-sim/types.ts `Replay`), so the road simulation's player and colours show it.
  *
- * Trains come from the rail engine's replay of the period without random delays (`RailReplay`): the head of
+ * Trains come from the rail engine's replay of the period without random delays (`RailReplay`): the middle of
  * each train on a track, placed on the map along the drawn track (place.ts). Street line vehicles run their
  * timetable as in the test's first run with traffic (streetRun.ts `runTrips`), at constant speed along each
  * leg's route and standing at each stop for as long as they stood there. A vehicle is in service from its first

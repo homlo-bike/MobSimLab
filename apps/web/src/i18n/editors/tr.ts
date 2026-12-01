@@ -188,6 +188,9 @@ export const editorsTr = {
   "rail.tunnel.tbm": "TBM ile delinmiş tünel",
   "rail.structure": "Yükseltildiği yapı",
   "rail.existingStructure": "Mevcut bir yapıyı yeniden kullanır",
+  "rail.renewsExisting": "Mevcut bir demiryolunu yeniler",
+  "rail.renewsExistingHint":
+    "Hat, aynı güzergâhtaki mevcut demiryolunun yerini alır: onun üzerinde olması hata değildir, bu yüzden uyarı verilmez.",
   "rail.existingStructureHint":
     "Tünelleri, köprüleri ve viyadükleri zaten var (eski bir demiryolu tüneli gibi) ve yenileme olarak maliyetlendirilir.",
   "rail.existingStation": "Mevcut bir yapıda",
@@ -1070,6 +1073,7 @@ export const editorsTr = {
   "jp.itinerary": "Güzergâh",
   "jp.stops.other": "{count} durak",
   "jp.timed": " (garantili)",
+  "jp.shortTrip": "(kısaltılmış sefer: {end} durağında biter)",
   "jp.throughDay": "Gün boyunca",
   "jp.stats": "En hızlı {fast} · medyan {median} · en yavaş {slow} dk",
   "jp.chartNote": "Kalın çizgi: saatlik ortalama. Gri: her kalkış, bekleme süresine göre değişir.",

@@ -205,6 +205,9 @@ export const editorsHa = {
   "rail.tunnel.tbm": "Ramin da injin ya haƙa (TBM)",
   "rail.structure": "An ɗaga shi a kan",
   "rail.existingStructure": "Yana sake amfani da tsarin da ke akwai",
+  "rail.renewsExisting": "Yana sabunta layin dogo da ke akwai",
+  "rail.renewsExistingHint":
+    "Layin yana maye gurbin layin dogo da ke akwai a hanya ɗaya: kasancewa a kansa ba kuskure ba ne, don haka babu gargaɗi.",
   "rail.existingStructureHint":
     "Ramukansa, gadoji da gadojin sama suna nan tun da (kamar tsohon ramin jirgin ƙasa), ana lissafin kuɗin gyara.",
   "rail.existingStation": "A cikin tsarin da ke akwai",
@@ -1092,6 +1095,7 @@ export const editorsHa = {
   "jp.stops.one": "tasha {count}",
   "jp.stops.other": "tashoshi {count}",
   "jp.timed": "(haɗi da aka tsara lokacinsa)",
+  "jp.shortTrip": "(gajeriyar tafiya: tana ƙarewa a {end})",
   "jp.throughDay": "A dukan rana",
   "jp.stats": "mafi sauri {fast} · matsakaici {median} · mafi jinkiri {slow} min",
   "jp.chartNote": "Mai kauri: matsakaicin sa'a ɗaya. Toka: kowane tashi, wanda ya bambanta da jira.",

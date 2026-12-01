@@ -205,6 +205,9 @@ export const editorsFr = {
   "rail.tunnel.tbm": "Tunnel au tunnelier (TBM)",
   "rail.structure": "Surélevé sur",
   "rail.existingStructure": "Réutilise un ouvrage existant",
+  "rail.renewsExisting": "Renouvelle une voie ferrée existante",
+  "rail.renewsExistingHint":
+    "La voie remplace la voie existante sur le même tracé : se superposer à elle n’est pas une erreur, aucun avertissement ne le signale donc.",
   "rail.existingStructureHint":
     "Ses tunnels, ponts et viaducs existent déjà (comme un ancien tunnel ferroviaire) et sont chiffrés en réhabilitation.",
   "rail.existingStation": "Dans un ouvrage existant",
@@ -1117,6 +1120,7 @@ export const editorsFr = {
   "jp.stops.one": "{count} arrêt",
   "jp.stops.other": "{count} arrêts",
   "jp.timed": "(correspondance garantie)",
+  "jp.shortTrip": "(trajet raccourci : se termine à {end})",
   "jp.throughDay": "Au fil de la journée",
   "jp.stats": "plus rapide {fast} · médiane {median} · plus lent {slow} min",
   "jp.chartNote": "En gras : moyenne sur une heure. En gris : chaque départ, qui varie avec l’attente.",

@@ -205,6 +205,9 @@ export const editorsNl = {
   "rail.tunnel.tbm": "Geboorde tunnel (TBM)",
   "rail.structure": "Verhoogd op",
   "rail.existingStructure": "Hergebruikt een bestaand kunstwerk",
+  "rail.renewsExisting": "Vernieuwt een bestaande spoorlijn",
+  "rail.renewsExistingHint":
+    "Het spoor vervangt de bestaande spoorlijn op hetzelfde tracé: erop liggen is geen fout, dus geen waarschuwing meldt dat.",
   "rail.existingStructureHint":
     "De tunnels, bruggen en viaducten bestaan al (zoals een oude spoortunnel) en worden als renovatie gerekend.",
   "rail.existingStation": "In een bestaand bouwwerk",
@@ -1101,6 +1104,7 @@ export const editorsNl = {
   "jp.stops.one": "{count} halte",
   "jp.stops.other": "{count} haltes",
   "jp.timed": "(gegarandeerde aansluiting)",
+  "jp.shortTrip": "(ingekorte rit: eindigt in {end})",
   "jp.throughDay": "Door de dag",
   "jp.stats": "snelste {fast} · mediaan {median} · traagste {slow} min",
   "jp.chartNote": "Vet: uurgemiddelde. Grijs: elk vertrek, dat varieert met de wachttijd.",

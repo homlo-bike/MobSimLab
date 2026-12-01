@@ -203,6 +203,9 @@ export const editorsMr = {
   "rail.tunnel.tbm": "बोअर केलेला बोगदा (TBM)",
   "rail.structure": "उंचावर कशावर",
   "rail.existingStructure": "विद्यमान रचना पुन्हा वापरते",
+  "rail.renewsExisting": "अस्तित्वातील रेल्वेमार्गाचे नूतनीकरण",
+  "rail.renewsExistingHint":
+    "हा ट्रॅक त्याच मार्गावरील अस्तित्वातील रेल्वेमार्गाची जागा घेतो: त्यावर असणे ही चूक नाही, म्हणून कोणताही इशारा दिला जात नाही.",
   "rail.existingStructureHint":
     "त्याचे बोगदे, पूल आणि व्हायाडक्ट आधीच आहेत (जसे जुना रेल्वे बोगदा) आणि नूतनीकरण म्हणून खर्च धरला जातो.",
   "rail.existingStation": "विद्यमान रचनेत",
@@ -1085,6 +1088,7 @@ export const editorsMr = {
   "jp.stops.one": "{count} थांबा",
   "jp.stops.other": "{count} थांबे",
   "jp.timed": "(वेळ जुळवलेली जोडणी)",
+  "jp.shortTrip": "(लहान फेरी: {end} येथे संपते)",
   "jp.throughDay": "दिवसभर",
   "jp.stats": "सर्वात जलद {fast} · मध्यम {median} · सर्वात संथ {slow} मिनिटे",
   "jp.chartNote": "गडद: एका तासाची सरासरी. राखाडी: प्रत्येक प्रस्थान, प्रतीक्षेनुसार बदलते.",

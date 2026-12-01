@@ -34,10 +34,31 @@ export function useAreaZoom(
     if (!map || !read) return;
     let moved = false;
     let live = true;
-    const onMove = () => {
-      moved = true;
+    // A move of the map's own (it resized: the phone layout or the static viewer settling while the project
+    // loads) is not the planner or a tool moving it, so the fit still happens, and is made again to the new size.
+    let moving = false;
+    let resized = false;
+    let fitting = false;
+    let lastFit: (() => void) | null = null;
+    const onMoveStart = () => {
+      moving = true;
+      resized = false;
     };
-    map.once?.("movestart", onMove);
+    const onResize = () => {
+      resized = true;
+    };
+    const onMoveEnd = () => {
+      const own = resized || fitting;
+      moving = false;
+      resized = false;
+      if (!own) moved = true;
+      else if (!fitting && !moved) lastFit?.();
+    };
+    /** Whether the planner or a tool moved the map, or is moving it now. */
+    const movedByOthers = () => moved || (moving && !resized && !fitting);
+    map.on?.("movestart", onMoveStart);
+    map.on?.("resize", onResize);
+    map.on?.("moveend", onMoveEnd);
     const draw = (a: AreaView) => {
       const go = () => drawAreaLayer(map, a.polygons ?? []);
       if (typeof map.isStyleLoaded !== "function" || map.isStyleLoaded()) go();
@@ -54,19 +75,27 @@ export function useAreaZoom(
     };
     window.addEventListener(AREA_CHANGED, reload);
     const fit = (b: Bbox | null, maxZoom?: number) => {
-      if (!live || moved || !b) return;
-      map.fitBounds(
-        [
-          [b[0], b[1]],
-          [b[2], b[3]],
-        ],
-        { padding: 40, duration: 0, ...(maxZoom === undefined ? {} : { maxZoom }) },
-      );
+      if (!live || movedByOthers() || !b) return;
+      lastFit = () => {
+        fitting = true;
+        try {
+          map.fitBounds(
+            [
+              [b[0], b[1]],
+              [b[2], b[3]],
+            ],
+            { padding: 40, duration: 0, ...(maxZoom === undefined ? {} : { maxZoom }) },
+          );
+        } finally {
+          fitting = false;
+        }
+      };
+      lastFit();
     };
     // Without an area (or when it cannot be read: the static viewer has none), the box round the drawing.
     const fallback = () => {
       const box = drawnNow.current;
-      if (!live || moved || !box) return;
+      if (!live || movedByOthers() || !box) return;
       box(projectId)
         .then((b) => fit(b, DRAWN_MAX_ZOOM))
         .catch(() => {});
@@ -83,7 +112,9 @@ export function useAreaZoom(
       .catch(() => {});
     return () => {
       live = false;
-      map.off?.("movestart", onMove);
+      map.off?.("movestart", onMoveStart);
+      map.off?.("resize", onResize);
+      map.off?.("moveend", onMoveEnd);
       window.removeEventListener(AREA_CHANGED, reload);
     };
   }, [map, projectId]);

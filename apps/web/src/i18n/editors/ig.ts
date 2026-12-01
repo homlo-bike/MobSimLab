@@ -187,6 +187,9 @@ export const editorsIg = {
   "rail.tunnel.tbm": "Ọwara igwe gwuru (TBM)",
   "rail.structure": "E bulitere ya n'elu",
   "rail.existingStructure": "Na-eji ihe owuwu dị adị eme ihe ọzọ",
+  "rail.renewsExisting": "Na-emezigharị ụzọ ụgbọ oloko dị adị",
+  "rail.renewsExistingHint":
+    "Ụzọ a na-anọchi ụzọ ụgbọ oloko dị adị n'otu ụzọ ahụ: ịnọ n'elu ya abụghị njehie, ya mere enweghị ịdọ aka na ntị.",
   "rail.existingStructureHint":
     "Ọwara, akwa mmiri na viaduct ya adịlarịị (dịka ọwara ụgbọ okporo ígwè ochie), a na-agụ ha dịka imezi ọhụrụ.",
   "rail.existingStation": "N'ime ihe owuwu dị adị",
@@ -1059,6 +1062,7 @@ export const editorsIg = {
   "jp.itinerary": "Usoro njem",
   "jp.stops.other": "ebe nkwụsị {count}",
   "jp.timed": "(njikọ ahaziri oge ya)",
+  "jp.shortTrip": "(njem dị mkpụmkpụ: na-akwụsị na {end})",
   "jp.throughDay": "N'ụbọchị niile",
   "jp.stats": "kacha ọsọ {fast} · etiti {median} · kacha nwayọ {slow} nkeji",
   "jp.chartNote": "Siri ike: nkezi otu elekere. Ntụ: ọpụpụ ọ bụla, nke na-adịgasị iche na nchere.",

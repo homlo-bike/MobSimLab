@@ -236,6 +236,9 @@ export const editorsPl = {
   "rail.tunnel.tbm": "Tunel drążony (TBM)",
   "rail.structure": "Wyniesione na",
   "rail.existingStructure": "Wykorzystuje istniejącą konstrukcję",
+  "rail.renewsExisting": "Odnawia istniejącą linię kolejową",
+  "rail.renewsExistingHint":
+    "Tor zastępuje istniejącą linię na tej samej trasie: leżenie na niej nie jest błędem, więc żadne ostrzeżenie o tym nie mówi.",
   "rail.existingStructureHint":
     "Jego tunele, mosty i wiadukty już istnieją (np. stary tunel kolejowy) i są liczone jako remont.",
   "rail.existingStation": "W istniejącej konstrukcji",
@@ -1151,6 +1154,7 @@ export const editorsPl = {
   "jp.stops.many": "{count} przystanków",
   "jp.stops.other": "{count} przystanku",
   "jp.timed": " (gwarantowana)",
+  "jp.shortTrip": "(kurs skrócony: kończy się w {end})",
   "jp.throughDay": "W ciągu dnia",
   "jp.stats": "Najszybciej {fast} · mediana {median} · najwolniej {slow} min",
   "jp.chartNote": "Gruba linia: średnia godzinowa. Szare: każdy odjazd, zmienny w zależności od czekania.",

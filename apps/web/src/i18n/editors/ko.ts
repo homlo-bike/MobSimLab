@@ -186,6 +186,9 @@ export const editorsKo = {
   "rail.tunnel.tbm": "TBM 굴착 터널",
   "rail.structure": "고가 구조",
   "rail.existingStructure": "기존 구조물 재사용",
+  "rail.renewsExisting": "기존 철도를 개량",
+  "rail.renewsExistingHint":
+    "이 선로는 같은 선형의 기존 철도를 대체합니다. 그 위에 놓이는 것은 오류가 아니므로 경고하지 않습니다.",
   "rail.existingStructureHint": "터널·교량·고가교가 이미 있으며(옛 철도 터널 등) 개보수 비용으로 계산합니다.",
   "rail.existingStation": "기존 구조물 내",
   "rail.existingStationHint": "역 박스나 홀이 이미 있으며 개보수 및 설비 비용으로 계산합니다.",
@@ -1046,6 +1049,7 @@ export const editorsKo = {
   "jp.itinerary": "여정",
   "jp.stops.other": "정류장 {count}개",
   "jp.timed": "(연계 보장)",
+  "jp.shortTrip": "(단축 운행: {end}에서 종료)",
   "jp.throughDay": "하루 동안",
   "jp.stats": "최단 {fast} · 중앙값 {median} · 최장 {slow}분",
   "jp.chartNote": "진한 선: 시간 평균. 회색: 각 출발 시각(대기 시간에 따라 변동).",

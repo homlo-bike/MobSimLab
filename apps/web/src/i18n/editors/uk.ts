@@ -236,6 +236,9 @@ export const editorsUk = {
   "rail.tunnel.tbm": "Щитовий тунель (ТПМК)",
   "rail.structure": "Піднято на",
   "rail.existingStructure": "Використовує наявну споруду",
+  "rail.renewsExisting": "Оновлює наявну залізницю",
+  "rail.renewsExistingHint":
+    "Колія замінює наявну залізницю на тій самій трасі: те, що вона лежить поверх неї, не помилка, тож попередження немає.",
   "rail.existingStructureHint":
     "Його тунелі, мости й віадуки вже є (наприклад, старий залізничний тунель) і рахуються як реконструкція.",
   "rail.existingStation": "У наявній споруді",
@@ -1150,6 +1153,7 @@ export const editorsUk = {
   "jp.stops.many": "{count} зупинок",
   "jp.stops.other": "{count} зупинки",
   "jp.timed": " (гарантована)",
+  "jp.shortTrip": "(скорочений рейс: до {end})",
   "jp.throughDay": "Протягом дня",
   "jp.stats": "Найшвидше {fast} · медіана {median} · найповільніше {slow} хв",
   "jp.chartNote": "Товста лінія: середнє за годину. Сіре: кожне відправлення, залежить від очікування.",

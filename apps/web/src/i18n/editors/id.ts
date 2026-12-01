@@ -202,6 +202,9 @@ export const editorsId = {
   "rail.tunnel.tbm": "Terowongan bor (TBM)",
   "rail.structure": "Ditinggikan di atas",
   "rail.existingStructure": "Memakai ulang struktur yang ada",
+  "rail.renewsExisting": "Memperbarui jalur kereta yang ada",
+  "rail.renewsExistingHint":
+    "Jalur ini menggantikan jalur kereta yang ada di trase yang sama: berada di atasnya bukan kesalahan, jadi tidak ada peringatan.",
   "rail.existingStructureHint":
     "Terowongan, jembatan, dan viaduknya sudah ada (misalnya terowongan kereta lama) dan dihitung sebagai renovasi.",
   "rail.existingStation": "Di struktur yang ada",
@@ -1092,6 +1095,7 @@ export const editorsId = {
   "jp.stops.one": "{count} halte",
   "jp.stops.other": "{count} halte",
   "jp.timed": " (terjamin)",
+  "jp.shortTrip": "(perjalanan dipersingkat: berakhir di {end})",
   "jp.throughDay": "Sepanjang hari",
   "jp.stats": "Tercepat {fast} · median {median} · terlama {slow} mnt",
   "jp.chartNote":

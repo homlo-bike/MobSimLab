@@ -196,6 +196,18 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         <input
           type="checkbox"
           className="mt-1"
+          checked={!!t.renews_existing}
+          onChange={(e) => set((x) => ({ ...x, renews_existing: e.target.checked || undefined }))}
+        />
+        <span>
+          {tr("rail.renewsExisting")}
+          <span className="block text-xs text-slate-600">{tr("rail.renewsExistingHint")}</span>
+        </span>
+      </label>
+      <label className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          className="mt-1"
           checked={!!t.land}
           onChange={(e) => set((x) => ({ ...x, land: e.target.checked || undefined }))}
         />
