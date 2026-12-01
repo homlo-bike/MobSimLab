@@ -1849,6 +1849,20 @@ describe("Railway editor", () => {
     expect(screen.getByText(/12 errors · 3 warnings$/)).toBeTruthy();
   });
 
+  it("says checks against existing railways cover only the map loaded so far (B082)", () => {
+    const view = { counts: { errors: 0, warnings: 1 } } as unknown as RailView;
+    const actions = {} as unknown as Parameters<typeof ChecksSection>[0]["actions"];
+    const onTop = {
+      severity: "warning",
+      text: "This track lies on top of the existing railway for 120 m.",
+      msg: { key: "rail.existing.on_top", args: { existing: "the existing railway", length: "120 m" } },
+    } as unknown as Parameters<typeof ChecksSection>[0]["issues"][number];
+    const { rerender } = render(<ChecksSection view={view} issues={[]} error={null} actions={actions} />);
+    expect(screen.queryByText(/parts of the map loaded so far/)).toBeNull();
+    rerender(<ChecksSection view={view} issues={[onTop]} error={null} actions={actions} />);
+    expect(screen.getByText(/parts of the map loaded so far/)).toBeTruthy();
+  });
+
   it("switches tools from the keyboard and cancels a draft with Escape", async () => {
     const { handlers } = await opened();
     fireEvent.keyDown(window, { key: "t" });

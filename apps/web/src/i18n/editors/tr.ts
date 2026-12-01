@@ -348,6 +348,8 @@ export const editorsTr = {
   "rail.railsFailed": "Bazı mevcut demiryolları yüklenemedi.",
   "rail.crossingsWhereLoaded": "Hemzemin geçitler yalnızca sokakların yüklendiği yerlerde bulunur.",
   "rail.joinsWhereLoaded": "Yeni raylar yalnızca mevcut demiryollarının yüklendiği yerlerde bağlanır.",
+  "rail.existingWhereLoaded":
+    "Mevcut demiryollarına karşı denetimler yalnızca haritanın şimdiye kadar yüklenen kısımlarını kapsar: haritayı kaydırdıkça sayıları değişir.",
   "rail.moveMap": "Yeniden denemek için haritayı kaydırın.",
   "rail.pick.clickStation": "Sefere eklemek için bir istasyona tıklayın.",
   "rail.pick.thisStation": "Bu istasyon",

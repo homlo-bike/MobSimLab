@@ -375,6 +375,8 @@ export const editorsEn = {
   "rail.railsFailed": "Some existing railways did not load.",
   "rail.crossingsWhereLoaded": "Level crossings are only found where streets have loaded.",
   "rail.joinsWhereLoaded": "New track only joins existing railways where they have loaded.",
+  "rail.existingWhereLoaded":
+    "Checks against existing railways cover only the parts of the map loaded so far: their number changes as you move the map.",
   "rail.moveMap": "Move the map to try again.",
   "rail.pick.clickStation": "Click a station to add it to the line.",
   "rail.pick.thisStation": "This station",
