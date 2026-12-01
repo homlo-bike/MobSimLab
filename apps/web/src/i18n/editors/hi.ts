@@ -204,6 +204,9 @@ export const editorsHi = {
   "rail.tunnel.tbm": "बोर की गई सुरंग (TBM)",
   "rail.structure": "ऊँचाई पर किस पर",
   "rail.existingStructure": "मौजूदा संरचना का पुन: उपयोग",
+  "rail.renewsExisting": "मौजूदा रेलमार्ग का नवीनीकरण",
+  "rail.renewsExistingHint":
+    "यह ट्रैक उसी मार्ग पर मौजूदा रेलमार्ग की जगह लेता है: उसके ऊपर होना गलती नहीं, इसलिए कोई चेतावनी नहीं दी जाती।",
   "rail.existingStructureHint":
     "इसकी सुरंगें, पुल और वायडक्ट पहले से हैं (जैसे पुरानी रेल सुरंग) और नवीनीकरण की लागत गिनी जाती है।",
   "rail.existingStation": "मौजूदा संरचना में",

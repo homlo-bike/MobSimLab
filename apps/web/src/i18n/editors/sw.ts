@@ -205,6 +205,9 @@ export const editorsSw = {
   "rail.tunnel.tbm": "Handaki lililotobolewa (TBM)",
   "rail.structure": "Imeinuliwa juu ya",
   "rail.existingStructure": "Inatumia tena muundo uliopo",
+  "rail.renewsExisting": "Inakarabati reli iliyopo",
+  "rail.renewsExistingHint":
+    "Njia hii inachukua nafasi ya reli iliyopo kwenye mkondo uleule: kuwa juu yake si kosa, kwa hiyo hakuna onyo.",
   "rail.existingStructureHint":
     "Mahandaki, madaraja na viaduct zake tayari zipo (kama handaki la zamani la reli) na gharama ni ya ukarabati.",
   "rail.existingStation": "Ndani ya muundo uliopo",

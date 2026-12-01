@@ -204,6 +204,9 @@ export const editorsBn = {
   "rail.tunnel.tbm": "বোরড টানেল (TBM)",
   "rail.structure": "উঁচুতে যার উপর",
   "rail.existingStructure": "বিদ্যমান কাঠামো পুনরায় ব্যবহার করে",
+  "rail.renewsExisting": "বিদ্যমান রেলপথ নবায়ন করে",
+  "rail.renewsExistingHint":
+    "ট্র্যাকটি একই পথে বিদ্যমান রেলপথের জায়গা নেয়: তার ওপরে থাকা ভুল নয়, তাই কোনো সতর্কতা দেখানো হয় না।",
   "rail.existingStructureHint":
     "এর সুড়ঙ্গ, সেতু ও ভায়াডাক্ট আগে থেকেই আছে (যেমন পুরোনো রেল সুড়ঙ্গ) এবং সংস্কারের খরচ ধরা হয়।",
   "rail.existingStation": "বিদ্যমান কাঠামোর মধ্যে",

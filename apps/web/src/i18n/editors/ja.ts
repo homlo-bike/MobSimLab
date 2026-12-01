@@ -188,6 +188,9 @@ export const editorsJa = {
   "rail.tunnel.tbm": "シールドトンネル（TBM）",
   "rail.structure": "高架の構造",
   "rail.existingStructure": "既存構造物を再利用",
+  "rail.renewsExisting": "既存の鉄道を更新",
+  "rail.renewsExistingHint":
+    "この線路は同じ線形の既存鉄道を置き換えます。重なっているのは誤りではないため、警告は出ません。",
   "rail.existingStructureHint":
     "トンネル・橋梁・高架橋は既にあり（旧鉄道トンネルなど）、改修費として計上します。",
   "rail.existingStation": "既存構造物内",

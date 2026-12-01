@@ -201,6 +201,9 @@ export const editorsAm = {
   "rail.tunnel.tbm": "በማሽን የተቦረቦረ ዋሻ (TBM)",
   "rail.structure": "ከፍ ብሎ የሚያርፍበት",
   "rail.existingStructure": "ነባር መዋቅር እንደገና ይጠቀማል",
+  "rail.renewsExisting": "ነባር የባቡር መስመርን ያድሳል",
+  "rail.renewsExistingHint":
+    "ይህ ሀዲድ በዚያው አቅጣጫ ያለውን ነባር የባቡር መስመር ይተካል፤ በላዩ ላይ መሆኑ ስህተት አይደለም፣ ስለዚህ ማስጠንቀቂያ አይሰጥም።",
   "rail.existingStructureHint": "ዋሻዎቹ፣ ድልድዮቹ እና ቪያዳክቶቹ አስቀድመው አሉ (እንደ አሮጌ የባቡር ዋሻ) እና እንደታደሱ ይሰላሉ።",
   "rail.existingStation": "በነባር መዋቅር ውስጥ",
   "rail.existingStationHint": "የጣቢያው ሳጥን ወይም አዳራሽ አስቀድሞ አለ፤ እንደታደሰ እና እንደተገጠመ ይሰላል።",

@@ -215,6 +215,9 @@ export const editorsEn = {
   "rail.tunnel.tbm": "Bored tunnel (TBM)",
   "rail.structure": "Raised on",
   "rail.existingStructure": "Re-uses an existing structure",
+  "rail.renewsExisting": "Renews an existing railway",
+  "rail.renewsExistingHint":
+    "The track replaces the existing railway on the same alignment: lying on top of it is no mistake, so no warning says so.",
   "rail.existingStructureHint":
     "Its tunnels, bridges and viaducts already exist (such as an old railway tunnel) and are costed as refurbished.",
   "rail.existingStation": "In an existing structure",

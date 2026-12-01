@@ -1741,6 +1741,7 @@ mod tests {
             directions: vec![],
             mode,
             storage_role: None,
+            renews_existing: false,
         }
     }
 

@@ -206,6 +206,9 @@ export const editorsEs = {
   "rail.tunnel.tbm": "Túnel con tuneladora (TBM)",
   "rail.structure": "Elevado sobre",
   "rail.existingStructure": "Reutiliza una estructura existente",
+  "rail.renewsExisting": "Renueva un ferrocarril existente",
+  "rail.renewsExistingHint":
+    "La vía sustituye al ferrocarril existente en el mismo trazado: superponerse a él no es un error, así que ningún aviso lo señala.",
   "rail.existingStructureHint":
     "Sus túneles, puentes y viaductos ya existen (como un antiguo túnel ferroviario) y se costean como rehabilitación.",
   "rail.existingStation": "En una estructura existente",

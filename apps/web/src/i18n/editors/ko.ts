@@ -187,6 +187,9 @@ export const editorsKo = {
   "rail.tunnel.tbm": "TBM 굴착 터널",
   "rail.structure": "고가 구조",
   "rail.existingStructure": "기존 구조물 재사용",
+  "rail.renewsExisting": "기존 철도를 개량",
+  "rail.renewsExistingHint":
+    "이 선로는 같은 선형의 기존 철도를 대체합니다. 그 위에 놓이는 것은 오류가 아니므로 경고하지 않습니다.",
   "rail.existingStructureHint": "터널·교량·고가교가 이미 있으며(옛 철도 터널 등) 개보수 비용으로 계산합니다.",
   "rail.existingStation": "기존 구조물 내",
   "rail.existingStationHint": "역 박스나 홀이 이미 있으며 개보수 및 설비 비용으로 계산합니다.",

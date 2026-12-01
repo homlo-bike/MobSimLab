@@ -546,6 +546,7 @@ mod tests {
             directions: vec![],
             mode: None,
             storage_role: None,
+            renews_existing: false,
         });
         net
     }

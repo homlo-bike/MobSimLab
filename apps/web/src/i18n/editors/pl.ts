@@ -237,6 +237,9 @@ export const editorsPl = {
   "rail.tunnel.tbm": "Tunel drążony (TBM)",
   "rail.structure": "Wyniesione na",
   "rail.existingStructure": "Wykorzystuje istniejącą konstrukcję",
+  "rail.renewsExisting": "Odnawia istniejącą linię kolejową",
+  "rail.renewsExistingHint":
+    "Tor zastępuje istniejącą linię na tej samej trasie: leżenie na niej nie jest błędem, więc żadne ostrzeżenie o tym nie mówi.",
   "rail.existingStructureHint":
     "Jego tunele, mosty i wiadukty już istnieją (np. stary tunel kolejowy) i są liczone jako remont.",
   "rail.existingStation": "W istniejącej konstrukcji",

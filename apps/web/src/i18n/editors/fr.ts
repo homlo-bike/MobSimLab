@@ -206,6 +206,9 @@ export const editorsFr = {
   "rail.tunnel.tbm": "Tunnel au tunnelier (TBM)",
   "rail.structure": "Surélevé sur",
   "rail.existingStructure": "Réutilise un ouvrage existant",
+  "rail.renewsExisting": "Renouvelle une voie ferrée existante",
+  "rail.renewsExistingHint":
+    "La voie remplace la voie existante sur le même tracé : se superposer à elle n’est pas une erreur, aucun avertissement ne le signale donc.",
   "rail.existingStructureHint":
     "Ses tunnels, ponts et viaducs existent déjà (comme un ancien tunnel ferroviaire) et sont chiffrés en réhabilitation.",
   "rail.existingStation": "Dans un ouvrage existant",

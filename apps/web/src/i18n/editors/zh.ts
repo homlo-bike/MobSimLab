@@ -184,6 +184,8 @@ export const editorsZh = {
   "rail.tunnel.tbm": "盾构隧道（TBM）",
   "rail.structure": "架空结构",
   "rail.existingStructure": "利用既有结构",
+  "rail.renewsExisting": "更新既有铁路",
+  "rail.renewsExistingHint": "该轨道在同一线位上取代既有铁路：与其重叠并非错误，因此不提示警告。",
   "rail.existingStructureHint": "其隧道、桥梁和高架桥已经存在（如旧铁路隧道），按翻新计算费用。",
   "rail.existingStation": "位于既有结构内",
   "rail.existingStationHint": "车站箱体或站厅已存在，按翻新和装修计算费用。",

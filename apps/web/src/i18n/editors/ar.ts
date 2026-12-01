@@ -237,6 +237,9 @@ export const editorsAr = {
   "rail.tunnel.tbm": "نفق محفور بآلة (TBM)",
   "rail.structure": "مرفوع على",
   "rail.existingStructure": "يعيد استخدام منشأة قائمة",
+  "rail.renewsExisting": "يجدّد سكة حديد قائمة",
+  "rail.renewsExistingHint":
+    "تحلّ السكة محل السكة القائمة على المسار نفسه: وقوعها فوقها ليس خطأً، لذلك لا يظهر تحذير بذلك.",
   "rail.existingStructureHint": "أنفاقه وجسوره موجودة أصلًا (مثل نفق سكة حديد قديم) وتُحسب تكلفتها كتجديد.",
   "rail.existingStation": "في منشأة قائمة",
   "rail.existingStationHint": "صندوق المحطة أو قاعتها موجود أصلًا، وتُحسب تكلفة تجديده وتجهيزه.",

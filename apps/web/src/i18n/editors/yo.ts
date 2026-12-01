@@ -190,6 +190,9 @@ export const editorsYo = {
   "rail.tunnel.tbm": "Ihò tí ẹ̀rọ gbẹ́ (TBM)",
   "rail.structure": "Gbé sókè lórí",
   "rail.existingStructure": "Ń tún lo ilé tó wà tẹ́lẹ̀",
+  "rail.renewsExisting": "Ń tún ojú irin tó wà tẹ́lẹ̀ ṣe",
+  "rail.renewsExistingHint":
+    "Ọ̀nà yìí rọ́pò ojú irin tó wà tẹ́lẹ̀ ní ipa ọ̀nà kan náà: wíwà lórí rẹ̀ kì í ṣe àṣìṣe, nítorí náà kò sí ìkìlọ̀.",
   "rail.existingStructureHint":
     "Àwọn ihò ojú ọ̀nà, afárá àti viaduct rẹ̀ ti wà tẹ́lẹ̀ (bí ihò ojú irin àtijọ́), a sì ń ka iye owó àtúnṣe.",
   "rail.existingStation": "Nínú ilé tó wà tẹ́lẹ̀",

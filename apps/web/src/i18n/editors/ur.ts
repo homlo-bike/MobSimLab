@@ -204,6 +204,9 @@ export const editorsUr = {
   "rail.tunnel.tbm": "مشین سے کھودی گئی سرنگ (TBM)",
   "rail.structure": "بلند کس پر",
   "rail.existingStructure": "موجودہ ڈھانچہ دوبارہ استعمال کرتا ہے",
+  "rail.renewsExisting": "موجودہ ریلوے کی تجدید",
+  "rail.renewsExistingHint":
+    "یہ ٹریک اسی راستے پر موجودہ ریلوے کی جگہ لیتا ہے: اس کے اوپر ہونا غلطی نہیں، اس لیے کوئی انتباہ نہیں دیا جاتا۔",
   "rail.existingStructureHint":
     "اس کی سرنگیں، پل اور وایاڈکٹ پہلے سے موجود ہیں (جیسے پرانی ریلوے سرنگ) اور تجدید کی لاگت لگتی ہے۔",
   "rail.existingStation": "موجودہ ڈھانچے میں",

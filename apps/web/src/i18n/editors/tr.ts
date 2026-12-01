@@ -189,6 +189,9 @@ export const editorsTr = {
   "rail.tunnel.tbm": "TBM ile delinmiş tünel",
   "rail.structure": "Yükseltildiği yapı",
   "rail.existingStructure": "Mevcut bir yapıyı yeniden kullanır",
+  "rail.renewsExisting": "Mevcut bir demiryolunu yeniler",
+  "rail.renewsExistingHint":
+    "Hat, aynı güzergâhtaki mevcut demiryolunun yerini alır: onun üzerinde olması hata değildir, bu yüzden uyarı verilmez.",
   "rail.existingStructureHint":
     "Tünelleri, köprüleri ve viyadükleri zaten var (eski bir demiryolu tüneli gibi) ve yenileme olarak maliyetlendirilir.",
   "rail.existingStation": "Mevcut bir yapıda",

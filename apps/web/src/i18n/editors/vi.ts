@@ -190,6 +190,9 @@ export const editorsVi = {
   "rail.tunnel.tbm": "Hầm khoan (TBM)",
   "rail.structure": "Nâng cao trên",
   "rail.existingStructure": "Tận dụng kết cấu hiện có",
+  "rail.renewsExisting": "Cải tạo một tuyến đường sắt hiện có",
+  "rail.renewsExistingHint":
+    "Đường ray này thay thế tuyến hiện có trên cùng hướng tuyến: nằm chồng lên nó không phải lỗi, nên không có cảnh báo.",
   "rail.existingStructureHint":
     "Hầm, cầu và cầu cạn đã có sẵn (như một hầm đường sắt cũ) và được tính chi phí cải tạo.",
   "rail.existingStation": "Trong kết cấu hiện có",

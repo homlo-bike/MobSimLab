@@ -206,6 +206,9 @@ export const editorsPt = {
   "rail.tunnel.tbm": "Túnel escavado com TBM",
   "rail.structure": "Elevado sobre",
   "rail.existingStructure": "Reutiliza uma estrutura existente",
+  "rail.renewsExisting": "Renova uma ferrovia existente",
+  "rail.renewsExistingHint":
+    "A via substitui a ferrovia existente no mesmo traçado: sobrepor-se a ela não é um erro, por isso nenhum aviso o indica.",
   "rail.existingStructureHint":
     "Os seus túneis, pontes e viadutos já existem (como um antigo túnel ferroviário) e são orçados como reabilitação.",
   "rail.existingStation": "Numa estrutura existente",

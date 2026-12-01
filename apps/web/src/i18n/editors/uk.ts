@@ -237,6 +237,9 @@ export const editorsUk = {
   "rail.tunnel.tbm": "Щитовий тунель (ТПМК)",
   "rail.structure": "Піднято на",
   "rail.existingStructure": "Використовує наявну споруду",
+  "rail.renewsExisting": "Оновлює наявну залізницю",
+  "rail.renewsExistingHint":
+    "Колія замінює наявну залізницю на тій самій трасі: те, що вона лежить поверх неї, не помилка, тож попередження немає.",
   "rail.existingStructureHint":
     "Його тунелі, мости й віадуки вже є (наприклад, старий залізничний тунель) і рахуються як реконструкція.",
   "rail.existingStation": "У наявній споруді",
