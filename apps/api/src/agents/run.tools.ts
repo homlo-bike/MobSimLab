@@ -14,6 +14,7 @@ import {
   type SweepMetric,
   variantCount,
 } from "../simulation/params";
+import type { DrawnNetworkService } from "../simulation/drawn-network";
 import type { AgentVia, RunDetail, RunNetwork, RunsService, RunSummary } from "../simulation/runs.service";
 import type { Scope } from "./oauth";
 
@@ -33,6 +34,7 @@ export const MAX_FULL_RESULT_CHARS = 400_000;
 export interface RunToolDeps {
   runs: RunsService;
   projects: ProjectsService;
+  drawn: DrawnNetworkService;
 }
 
 /** What the tools need from the MCP server: the agent, and the scope-checking wrapper of mcp.tools.ts. */
@@ -70,17 +72,22 @@ const network = z
       kind: z.literal("run"),
       run_id: z.uuid().describe("a saved run of the same project whose network and lines to use"),
     }),
+    z
+      .strictObject({ kind: z.literal("project") })
+      .describe(
+        "the project's own drawn railway and its service lines, built with its terrain, design rules, vehicles and values as the simulator tab builds them",
+      ),
   ])
   .describe(
-    "the railway to run: the example metro, a track topology with a lines file, or the network of a saved run of this project",
+    "the railway to run: the project's own drawing, the example metro, a track topology with a lines file, or the network of a saved run of this project",
   );
 
 const params = capacityParams.describe(
   "capacity run settings: the period from_s–to_s (s from the start of the service day) and optional settings; missing settings take the assumption-library defaults",
 );
 
-/** Purpose: the runs service's network from the tool's input. */
-function toNetwork(n: z.infer<typeof network>): RunNetwork {
+/** Purpose: the runs service's network from the tool's input (the project's drawing is built in `withNetwork`). */
+function toNetwork(n: Exclude<z.infer<typeof network>, { kind: "project" }>): RunNetwork {
   if (n.kind === "files")
     return {
       kind: "files",
@@ -91,6 +98,22 @@ function toNetwork(n: z.infer<typeof network>): RunNetwork {
     };
   if (n.kind === "run") return { kind: "run", runId: n.run_id };
   return n;
+}
+
+/** Name of the project's drawing as a saved run shows its topology and lines. */
+export const PROJECT_DRAWING_NAME = "Project railway drawing";
+
+/**
+ * Purpose: a capacity run's settings over the project's own (Project preferences → All parameters), as the
+ * simulator tab merges them: the tool's settings win, a signalling setting one by one.
+ */
+export function overProject(project: Record<string, unknown>, own: CapacitySettings): CapacitySettings {
+  const sig = { ...(project.signalling as object | undefined), ...own.signalling };
+  return {
+    ...(project as Partial<CapacitySettings>),
+    ...own,
+    ...(Object.keys(sig).length ? { signalling: sig } : {}),
+  } as CapacitySettings;
 }
 
 /** Purpose: one run as the agent sees it in a list. */
@@ -227,8 +250,32 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
   });
   const read = { readOnlyHint: true, openWorldHint: false } as const;
   const write = { readOnlyHint: false, destructiveHint: false, openWorldHint: false } as const;
-  const started = (r: RunDetail) => ({
+  /**
+   * The runs service's network and settings: for the project's own drawing, built now (it waits for the build,
+   * a few seconds for a large railway) with the project's run settings under the tool's.
+   */
+  const withNetwork = async (
+    projectId: string,
+    n: z.infer<typeof network>,
+    params: CapacitySettings,
+  ): Promise<{ network: RunNetwork; params: CapacitySettings; cannotRun: string[] }> => {
+    if (n.kind !== "project") return { network: toNetwork(n), params, cannotRun: [] };
+    const b = await d.drawn.build(actor, projectId);
+    return {
+      network: {
+        kind: "files",
+        topology: b.topology,
+        topologyName: PROJECT_DRAWING_NAME,
+        lines: b.lines,
+        linesName: PROJECT_DRAWING_NAME,
+      },
+      params: overProject(b.settings, params),
+      cannotRun: b.cannotRun,
+    };
+  };
+  const started = (r: RunDetail, cannotRun: string[] = []) => ({
     run: brief(r),
+    ...(cannotRun.length ? { lines_that_cannot_run: cannotRun } : {}),
     next: "The run is queued on the background worker. Call get_run_status with this run id to follow it; it is also listed under Saved runs in the project's simulator tab.",
   });
 
@@ -292,15 +339,18 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         network: z.infer<typeof network>;
         params: CapacitySettings;
         sweep_headways: boolean;
-      }) =>
-        started(
+      }) => {
+        const w = await withNetwork(a.project_id, a.network, a.params);
+        return started(
           await d.runs.start(
             actor,
             a.project_id,
-            { kind: "capacity", network: toNetwork(a.network), params: a.params, sweep: a.sweep_headways },
+            { kind: "capacity", network: w.network, params: w.params, sweep: a.sweep_headways },
             via("start_run"),
           ),
-        ),
+          w.cannotRun,
+        );
+      },
     ),
   );
 
@@ -346,14 +396,15 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           metric: m,
           better: SWEEP_METRICS[m].better,
         }));
+        const w = await withNetwork(a.project_id, a.network, a.params);
         const r = await d.runs.start(
           actor,
           a.project_id,
-          { kind: "sweep", network: toNetwork(a.network), params: a.params, design: a.design, objectives },
+          { kind: "sweep", network: w.network, params: w.params, design: a.design, objectives },
           via("run_sweep"),
         );
         return {
-          ...started(r),
+          ...started(r, w.cannotRun),
           variants: variantCount(a.design),
           varied: [...varied],
         };
