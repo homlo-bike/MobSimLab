@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useMapDataWaiting } from "../geodata/mapRequests";
 import { useI18n } from "../i18n/i18n";
+import type { DayTypeId } from "../workspace/calendar";
+import { useDayTypeLabel } from "../workspace/dayTypeLabel";
 import { JobProgress } from "../shell/JobProgress";
 import { usePublishJob } from "../shell/jobs";
 import { type CalcProgress, useCalcProgress } from "./calcProgress";
@@ -53,6 +55,8 @@ export function secondsLeft(lastMs: number | null, startedAt: number, nowMs: num
 /** Purpose: what the progress bar says: the steps under way, the time left, and a wait for map data. */
 function useCalcText(projectId: string, p: CalcProgress): { label: string; step: string } {
   const { t } = useI18n();
+  // The day types by the project's weekend: Friday, not Sunday, where Friday is the rest day (Syria test, B068).
+  const dayName = useDayTypeLabel();
   const waiting = useMapDataWaiting();
   const [nowMs, setNowMs] = useState(() => Date.now());
   const busy = p.running.length > 0;
@@ -65,10 +69,7 @@ function useCalcText(projectId: string, p: CalcProgress): { label: string; step:
   const last = busy ? Number(recallAnswer(calcTimeKey(projectId)) ?? 0) || null : null;
   const left = secondsLeft(last, p.startedAt, nowMs);
   const parts = p.running.map((s) =>
-    t(
-      s.key as "results.step.railway",
-      s.vars?.day ? { day: t(`cal.day.${s.vars.day}` as "cal.day.weekday") } : {},
-    ),
+    t(s.key as "results.step.railway", s.vars?.day ? { day: dayName(String(s.vars.day) as DayTypeId) } : {}),
   );
   if (waiting) parts.push(t("results.waitingMapData"));
   if (left !== null)
