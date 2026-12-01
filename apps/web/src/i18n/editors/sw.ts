@@ -85,6 +85,12 @@ export const editorsSw = {
     "Miinuko ya ardhi haikupakia: {reason}. Miteremko na miinuko ya vituo itafuata ikishapakia.",
   "rail.publishTerrainFailed":
     "Miinuko ya ardhi haikupakiwa: {reason}. Ratiba haikuchapishwa, kwa sababu bila hiyo treni zingeenda kana kwamba njia ni tambarare. Chapisha tena.",
+  "rail.publishFaultLeg":
+    "Kipanga ratiba kimesimama kwa hitilafu yake yenyewe kwenye laini {line}, kati ya {from} na {to}. Tafadhali iripoti pamoja na mchoro wa reli; kwa sasa kagua sehemu hiyo (njia, swichi na majukwaa kati ya stesheni hizo mbili) au panga laini bila sehemu hiyo.",
+  "rail.publishFaultLine":
+    "Kipanga ratiba kimesimama kwa hitilafu yake yenyewe kwenye laini {line}. Tafadhali iripoti pamoja na mchoro wa reli; kwa sasa panga laini nyingine bila hii.",
+  "rail.publishFault":
+    "Kipanga ratiba kimesimama kwa hitilafu yake yenyewe ambayo haisababishwi na laini yoyote peke yake. Tafadhali iripoti pamoja na mchoro wa reli.",
   "rail.terrainRequired":
     "Miinuko ya ardhi haikupakiwa: {reason}. Bila hiyo treni zingeenda kana kwamba njia ni tambarare, kwa hiyo hakuna huduma iliyopangwa. Jaribu tena baadaye.",
   "rail.lineCannotRun": "{line} haina treni: {reason}",

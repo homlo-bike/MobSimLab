@@ -27,6 +27,12 @@ function run(d: RailDesigner, call: AwayCall): string {
       return d.publish_lines_with(...call.args);
     case "topology":
       return d.topology();
+    case "set_values":
+      d.set_values(...call.args);
+      return "";
+    case "set_switch_choice":
+      d.set_switch_choice(...call.args);
+      return "";
   }
 }
 

@@ -87,6 +87,12 @@ export const editorsUz = {
     "Yer balandliklari yuklanmadi: {reason}. Yuklangach, qiyaliklar va bekat balandliklari chiqadi.",
   "rail.publishTerrainFailed":
     "Yer balandliklari yuklanmadi: {reason}. Jadval eʼlon qilinmadi, chunki ularsiz poyezdlar yoʻl tekisdek yurardi. Qayta eʼlon qiling.",
+  "rail.publishFaultLeg":
+    "Jadval rejalovchisi {line} liniyasida {from} va {to} oralig‘ida o‘zining ichki xatosi tufayli to‘xtab qoldi. Iltimos, buni temir yo‘l chizmasi bilan birga xabar qiling; hozircha o‘sha oraliqni (ikki stansiya orasidagi yo‘llar, strelkalar va platformalar) tekshiring yoki liniyani usiz rejalashtiring.",
+  "rail.publishFaultLine":
+    "Jadval rejalovchisi {line} liniyasida o‘zining ichki xatosi tufayli to‘xtab qoldi. Iltimos, buni temir yo‘l chizmasi bilan birga xabar qiling; hozircha boshqa liniyalarni usiz rejalashtiring.",
+  "rail.publishFault":
+    "Jadval rejalovchisi hech bir alohida liniya keltirib chiqarmaydigan ichki xatosi tufayli to‘xtab qoldi. Iltimos, buni temir yo‘l chizmasi bilan birga xabar qiling.",
   "rail.terrainRequired":
     "Yer balandliklari yuklanmadi: {reason}. Ularsiz poyezdlar yoʻl tekisdek yurardi, shuning uchun qatnov rejalashtirilmadi. Keyinroq qayta urinib koʻring.",
   "rail.lineCannotRun": "{line} liniyasida poyezd yoʻq: {reason}",

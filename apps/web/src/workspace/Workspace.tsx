@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
+import { railValues, setProjectRailRules } from "../features/railways/projectRules";
 import { useByValue } from "../shell/useByValue";
 import { useLiveDataNote } from "./useLiveDataNote";
 import { useProjectPlugins } from "./useProjectPlugins";
@@ -735,6 +736,13 @@ export function Workspace({
   useEffect(() => () => setProjectServiceDay(null), []);
   const designTexts: Record<string, string> = useByValue(designTextsFrom, preferences);
   const switchChoice = useByValue(switchChoiceFrom, preferences);
+  // Every rail engine of the page builds with the project's rules, not only the editor's: set before the tools
+  // render, and back to the library's when the project closes.
+  useMemo(
+    () => setProjectRailRules({ values: railValues(designValues, designTexts, delays), switchChoice }),
+    [designValues, designTexts, delays, switchChoice],
+  );
+  useEffect(() => () => setProjectRailRules(null), []);
   // The project's own vehicles and its fleet (Project preferences). Own vehicles join the catalogue's for
   // every tool: set them before the tools render, and leave the catalogue alone when the project closes.
   const fleetRaw = drawings.doc<FleetDoc>("fleet");

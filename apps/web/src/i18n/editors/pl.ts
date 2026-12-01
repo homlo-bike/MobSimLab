@@ -87,6 +87,12 @@ export const editorsPl = {
     "Nie wczytano wysokości terenu: {reason}. Pochylenia i wysokości stacji pojawią się po ich wczytaniu.",
   "rail.publishTerrainFailed":
     "Nie wczytano wysokości terenu: {reason}. Rozkład nie został opublikowany, bo bez nich pociągi jechałyby jak po płaskiej linii. Opublikuj ponownie.",
+  "rail.publishFaultLeg":
+    "Planer rozkładu zatrzymał się na własnym błędzie na linii {line}, między {from} a {to}. Zgłoś go razem z rysunkiem kolei; tymczasem sprawdź ten odcinek (tory, rozjazdy i perony między obiema stacjami) albo zaplanuj linię bez niego.",
+  "rail.publishFaultLine":
+    "Planer rozkładu zatrzymał się na własnym błędzie na linii {line}. Zgłoś go razem z rysunkiem kolei; tymczasem zaplanuj pozostałe linie bez niej.",
+  "rail.publishFault":
+    "Planer rozkładu zatrzymał się na własnym błędzie, którego nie powoduje żadna pojedyncza linia. Zgłoś go razem z rysunkiem kolei.",
   "rail.terrainRequired":
     "Nie wczytano wysokości terenu: {reason}. Bez nich pociągi jechałyby jak po płaskiej linii, więc nie zaplanowano kursów. Spróbuj ponownie później.",
   "rail.lineCannotRun": "{line} nie ma pociągów: {reason}",

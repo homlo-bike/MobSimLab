@@ -87,6 +87,12 @@ export const editorsFr = {
     "Les altitudes du terrain n’ont pas été chargées : {reason}. Les pentes et les altitudes des stations suivront dès leur chargement.",
   "rail.publishTerrainFailed":
     "Les altitudes du terrain n’ont pas été chargées : {reason}. L’horaire n’a pas été publié, car sans elles les trains rouleraient comme sur une ligne plate. Publiez à nouveau.",
+  "rail.publishFaultLeg":
+    "Le calcul des horaires s'est arrêté sur une erreur interne pour la ligne {line}, entre {from} et {to}. Merci de la signaler avec le dessin ferroviaire ; en attendant, vérifiez ce tronçon (voies, aiguillages et quais entre les deux gares) ou planifiez la ligne sans lui.",
+  "rail.publishFaultLine":
+    "Le calcul des horaires s'est arrêté sur une erreur interne pour la ligne {line}. Merci de la signaler avec le dessin ferroviaire ; en attendant, planifiez les autres lignes sans elle.",
+  "rail.publishFault":
+    "Le calcul des horaires s'est arrêté sur une erreur interne qu'aucune ligne seule ne provoque. Merci de la signaler avec le dessin ferroviaire.",
   "rail.terrainRequired":
     "Les altitudes du terrain n’ont pas été chargées : {reason}. Sans elles, les trains rouleraient comme sur une ligne plate ; aucun service n’a donc été planifié. Réessayez plus tard.",
   "rail.lineCannotRun": "{line} n’a aucun train : {reason}",

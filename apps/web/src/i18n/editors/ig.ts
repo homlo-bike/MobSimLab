@@ -83,6 +83,12 @@ export const editorsIg = {
   "rail.terrainFailed": "Ogo ala ebughị: {reason}. Mkpọda na ogo ọdụ ga-eso ozugbo ha bujuru.",
   "rail.publishTerrainFailed":
     "Ogo ala ebughị: {reason}. E bipụtaghị usoro oge, n’ihi na na-enweghị ha ụgbọ oloko ga-agba ka a ga-asị na ụzọ ahụ dị larịị. Bipụta ọzọ.",
+  "rail.publishFaultLeg":
+    "Onye na-ahazi oge kwụsịrị n'ihi njehie nke ya n'ahịrị {line}, n'etiti {from} na {to}. Biko kọọ ya ya na eserese ụzọ ụgbọ okporo ígwè; ka ọ dị ugbu a, lelee akụkụ ahụ (ụzọ, ngbanwe na ikpo okwu n'etiti ọdụ abụọ ahụ) ma ọ bụ hazie ahịrị ahụ na-enweghị ya.",
+  "rail.publishFaultLine":
+    "Onye na-ahazi oge kwụsịrị n'ihi njehie nke ya n'ahịrị {line}. Biko kọọ ya ya na eserese ụzọ ụgbọ okporo ígwè; ka ọ dị ugbu a, hazie ahịrị ndị ọzọ na-enweghị ya.",
+  "rail.publishFault":
+    "Onye na-ahazi oge kwụsịrị n'ihi njehie nke ya nke ọ na-abụghị otu ahịrị kpatara. Biko kọọ ya ya na eserese ụzọ ụgbọ okporo ígwè.",
   "rail.terrainRequired":
     "Ogo ala ebughị: {reason}. Na-enweghị ha ụgbọ oloko ga-agba ka a ga-asị na ụzọ ahụ dị larịị, ya mere a haziteghị ọrụ ọ bụla. Nwaa ọzọ ma emechaa.",
   "rail.lineCannotRun": "{line} enweghị ụgbọ oloko: {reason}",

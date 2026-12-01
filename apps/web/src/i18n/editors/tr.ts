@@ -85,6 +85,12 @@ export const editorsTr = {
     "Arazi yükseklikleri yüklenemedi: {reason}. Eğimler ve istasyon yükseklikleri yüklendiğinde gelecek.",
   "rail.publishTerrainFailed":
     "Zemin yükseklikleri yüklenmedi: {reason}. Tarife yayımlanmadı, çünkü onlar olmadan trenler hat düzmüş gibi çalışırdı. Yeniden yayımlayın.",
+  "rail.publishFaultLeg":
+    "Tarife planlayıcı, {line} hattında {from} ile {to} arasında kendi hatası nedeniyle durdu. Lütfen bunu demiryolu çizimiyle birlikte bildirin; bu arada o kesimi (iki istasyon arasındaki hatlar, makaslar ve peronlar) kontrol edin ya da hattı o kesim olmadan planlayın.",
+  "rail.publishFaultLine":
+    "Tarife planlayıcı, {line} hattında kendi hatası nedeniyle durdu. Lütfen bunu demiryolu çizimiyle birlikte bildirin; bu arada diğer hatları onsuz planlayın.",
+  "rail.publishFault":
+    "Tarife planlayıcı, tek bir hattın yol açmadığı kendi hatası nedeniyle durdu. Lütfen bunu demiryolu çizimiyle birlikte bildirin.",
   "rail.terrainRequired":
     "Zemin yükseklikleri yüklenmedi: {reason}. Onlar olmadan trenler hat düzmüş gibi çalışırdı, bu yüzden sefer planlanmadı. Daha sonra yeniden deneyin.",
   "rail.lineCannotRun": "{line} hattında tren yok: {reason}",
