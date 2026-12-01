@@ -34,3 +34,4 @@ apps/web/src/workspace/assumptions-report.generated.json
 desktop/package-lock.json
 desktop/runtime
 desktop/release
+apps/web/src/admin/map-services.generated.json
