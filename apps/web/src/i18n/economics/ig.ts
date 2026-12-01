@@ -867,4 +867,15 @@ export const economicsIg = {
   "apr.prev.mode.bus": "Bọs ma ọ bụ ụgbọ okporo ígwè dị adị",
   "apr.prev.mode.walk": "Ije ma ọ bụ ịgba igwe kẹkẹ",
   "apr.prev.mode.new": "Njem ọhụrụ",
+  "apr.group.contingency": "Ego mberede site n'ọkwa nhazi (tebụl ọnụ ahịa)",
+  "apr.group.ridershipRisk": "Amụma ndị njem: mgbazi na mmụba nwayọọ nwayọọ",
+  "apr.group.shadowWage": "Ụgwọ ọrụ onyinyo: ọrụ n'ọnụ ya nye akụ na ụba",
+  "apr.test.ridership-past-rail":
+    "Ndị njem dị ka n'ọrụ ụgbọ okporo ígwè gara aga: ụzọ ụgbọ okporo ígwè {share} n'okpuru amụma",
+  "apr.sw.demandBelow":
+    "ENPV na-eru 0 mgbe ndị njem dị {pct} n'okpuru amụma. Ọrụ ụgbọ okporo ígwè gara aga buuru ihe dị ka 40 % pere mpe karịa amụma.",
+  "apr.bd.costsHead": "Ọnụ ahịa, uru ugbu a",
+  "apr.bd.financial": "N'ọnụ ahịa akwụrụ",
+  "apr.bd.economic": "Akụ na ụba",
+  "apr.bd.wageNote": "Ọnụ ahịa akụ na ụba na-agụ òkè ọrụ n'ụgwọ ọrụ onyinyo: {wage} megide ụgwọ ọrụ akwụrụ.",
 } satisfies EconomicsMessages;

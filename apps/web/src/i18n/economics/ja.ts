@@ -855,4 +855,14 @@ export const economicsJa = {
   "apr.prev.mode.bus": "既存のバスまたは鉄道",
   "apr.prev.mode.walk": "徒歩または自転車",
   "apr.prev.mode.new": "新規トリップ",
+  "apr.group.contingency": "設計段階別の予備費（費用表）",
+  "apr.group.ridershipRisk": "利用者数の予測：補正と段階的な増加",
+  "apr.group.shadowWage": "影の賃金：経済にとっての費用で見た労働",
+  "apr.test.ridership-past-rail": "過去の鉄道事業と同じ利用者数：鉄道路線は予測を{share}下回る",
+  "apr.sw.demandBelow":
+    "利用者数が予測を{pct}下回るとき、ENPVは0になります。過去の鉄道事業は、予測より約40%少ない利用者を運びました。",
+  "apr.bd.costsHead": "費用、現在価値",
+  "apr.bd.financial": "支払価格",
+  "apr.bd.economic": "経済",
+  "apr.bd.wageNote": "経済費用は労働の割合を影の賃金で数えます：支払った賃金に対して{wage}。",
 } satisfies EconomicsMessages;

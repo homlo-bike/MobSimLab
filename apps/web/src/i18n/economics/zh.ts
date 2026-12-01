@@ -828,4 +828,13 @@ export const economicsZh = {
   "apr.prev.mode.bus": "现有公交或铁路",
   "apr.prev.mode.walk": "步行或骑自行车",
   "apr.prev.mode.new": "新增出行",
+  "apr.group.contingency": "按设计阶段的不可预见费（费用表）",
+  "apr.group.ridershipRisk": "客流预测：修正与逐步增长",
+  "apr.group.shadowWage": "影子工资：劳动按其对经济的成本计",
+  "apr.test.ridership-past-rail": "客流与以往铁路项目相同：铁路线路比预测低{share}",
+  "apr.sw.demandBelow": "客流比预测低{pct}时，ENPV 达到 0。以往的铁路项目运送的客流比预测少约 40%。",
+  "apr.bd.costsHead": "费用，现值",
+  "apr.bd.financial": "按实付价格",
+  "apr.bd.economic": "经济",
+  "apr.bd.wageNote": "经济费用按影子工资计算劳动所占份额：{wage}，对比实付工资。",
 } satisfies EconomicsMessages;

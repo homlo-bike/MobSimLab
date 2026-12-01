@@ -882,4 +882,16 @@ export const economicsHa = {
   "apr.prev.mode.bus": "Bas ko jirgin ƙasa da ake da shi",
   "apr.prev.mode.walk": "Tafiya da ƙafa ko keke",
   "apr.prev.mode.new": "Sababbin tafiye-tafiye",
+  "apr.group.contingency": "Kuɗin ko-ta-kwana bisa matakin zane (teburan kuɗi)",
+  "apr.group.ridershipRisk": "Hasashen fasinjoji: gyara da ƙaruwa a hankali",
+  "apr.group.shadowWage": "Albashin inuwa: ƙwadago a kuɗinsa ga tattalin arziki",
+  "apr.test.ridership-past-rail":
+    "Fasinjoji kamar na ayyukan jirgin ƙasa na baya: layukan jirgin ƙasa {share} ƙasa da hasashe",
+  "apr.sw.demandBelow":
+    "ENPV yana kai 0 idan fasinjoji sun yi {pct} ƙasa da hasashe. Ayyukan jirgin ƙasa na baya sun ɗauki kusan kashi 40 % ƙasa da hasashe.",
+  "apr.bd.costsHead": "Kuɗaɗe, ƙimar yanzu",
+  "apr.bd.financial": "A farashin da aka biya",
+  "apr.bd.economic": "Na tattalin arziki",
+  "apr.bd.wageNote":
+    "Kuɗaɗen tattalin arziki suna ƙidaya kason ƙwadago a albashin inuwa: {wage} idan aka kwatanta da albashin da aka biya.",
 } satisfies EconomicsMessages;

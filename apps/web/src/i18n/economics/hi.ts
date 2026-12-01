@@ -863,4 +863,16 @@ export const economicsHi = {
   "apr.prev.mode.bus": "मौजूदा बस या ट्रेन",
   "apr.prev.mode.walk": "पैदल या साइकिल",
   "apr.prev.mode.new": "नई यात्राएँ",
+  "apr.group.contingency": "डिज़ाइन चरण के अनुसार आकस्मिकता (लागत तालिकाएँ)",
+  "apr.group.ridershipRisk": "यात्री पूर्वानुमान: सुधार और क्रमिक वृद्धि",
+  "apr.group.shadowWage": "छाया मज़दूरी: श्रम अर्थव्यवस्था के लिए अपनी लागत पर",
+  "apr.test.ridership-past-rail":
+    "यात्री संख्या पिछली रेल परियोजनाओं जैसी: रेल लाइनें पूर्वानुमान से {share} कम",
+  "apr.sw.demandBelow":
+    "ENPV 0 तक तब पहुँचता है जब यात्री संख्या पूर्वानुमान से {pct} कम हो। पिछली रेल परियोजनाओं ने पूर्वानुमान से लगभग 40 % कम यात्री ढोए।",
+  "apr.bd.costsHead": "लागतें, वर्तमान मूल्य",
+  "apr.bd.financial": "चुकाई गई कीमतों पर",
+  "apr.bd.economic": "आर्थिक",
+  "apr.bd.wageNote":
+    "आर्थिक लागतें श्रम का हिस्सा छाया मज़दूरी पर गिनती हैं: चुकाई गई मज़दूरी के मुक़ाबले {wage}।",
 } satisfies EconomicsMessages;

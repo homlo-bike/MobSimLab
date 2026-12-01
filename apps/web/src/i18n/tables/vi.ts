@@ -453,4 +453,8 @@ export const tablesVi = {
   "tbl.unrouted.leftOut": "Bị bỏ sót, ít nhất",
   "nrg.note.countryGrid":
     "Trừ khi bạn tự đặt, cường độ phát thải của lưới điện là của quốc gia dự án: {value} kg CO2e mỗi kWh năm {year} (Our World in Data, từ Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Giai đoạn {stage}: P50 {p50} %, P90 {p90} % của hạ tầng",
+  "cost.stage.strategic": "Chiến lược",
+  "cost.stage.concept": "Ý tưởng",
+  "cost.stage.pre_tender": "Trước đấu thầu",
 } satisfies TablesMessages;

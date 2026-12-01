@@ -885,4 +885,16 @@ export const economicsNl = {
   "apr.prev.mode.bus": "Bestaande bus of trein",
   "apr.prev.mode.walk": "Lopen of fietsen",
   "apr.prev.mode.new": "Nieuwe ritten",
+  "apr.group.contingency": "Onvoorzien per ontwerpfase (kostentabellen)",
+  "apr.group.ridershipRisk": "Reizigersprognose: correctie en opbouw",
+  "apr.group.shadowWage": "Schaduwloon: arbeid tegen zijn kosten voor de economie",
+  "apr.test.ridership-past-rail":
+    "Reizigers zoals bij eerdere spoorprojecten: spoorlijnen {share} onder de prognose",
+  "apr.sw.demandBelow":
+    "De ENPV bereikt 0 bij {pct} minder reizigers dan geprognosticeerd. Eerdere spoorprojecten vervoerden ongeveer 40 % minder dan voorspeld.",
+  "apr.bd.costsHead": "Kosten, contante waarde",
+  "apr.bd.financial": "Tegen betaalde prijzen",
+  "apr.bd.economic": "Economisch",
+  "apr.bd.wageNote":
+    "De economische kosten rekenen het arbeidsaandeel tegen het schaduwloon: {wage} tegenover de betaalde lonen.",
 } satisfies EconomicsMessages;

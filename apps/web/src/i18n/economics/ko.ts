@@ -850,4 +850,14 @@ export const economicsKo = {
   "apr.prev.mode.bus": "기존 버스 또는 철도",
   "apr.prev.mode.walk": "도보 또는 자전거",
   "apr.prev.mode.new": "신규 통행",
+  "apr.group.contingency": "설계 단계별 예비비 (비용 표)",
+  "apr.group.ridershipRisk": "이용객 예측: 보정과 단계적 증가",
+  "apr.group.shadowWage": "그림자 임금: 경제에 대한 비용으로 본 노동",
+  "apr.test.ridership-past-rail": "과거 철도 사업처럼 이용객 수: 철도 노선은 예측보다 {share} 낮음",
+  "apr.sw.demandBelow":
+    "이용객이 예측보다 {pct} 적을 때 ENPV가 0에 이릅니다. 과거 철도 사업은 예측보다 약 40 % 적게 수송했습니다.",
+  "apr.bd.costsHead": "비용, 현재 가치",
+  "apr.bd.financial": "지불 가격 기준",
+  "apr.bd.economic": "경제",
+  "apr.bd.wageNote": "경제 비용은 노동 비중을 그림자 임금으로 셉니다: 지불한 임금 대비 {wage}.",
 } satisfies EconomicsMessages;

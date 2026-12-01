@@ -892,4 +892,16 @@ export const economicsIt = {
   "apr.prev.mode.bus": "Autobus o treno esistente",
   "apr.prev.mode.walk": "A piedi o in bicicletta",
   "apr.prev.mode.new": "Nuovi spostamenti",
+  "apr.group.contingency": "Imprevisti per fase di progettazione (tabelle dei costi)",
+  "apr.group.ridershipRisk": "Previsione dei passeggeri: correzione e messa a regime",
+  "apr.group.shadowWage": "Salario ombra: il lavoro al suo costo per l’economia",
+  "apr.test.ridership-past-rail":
+    "Passeggeri come nei progetti ferroviari passati: linee ferroviarie {share} sotto la previsione",
+  "apr.sw.demandBelow":
+    "L’ENPV arriva a 0 con passeggeri inferiori del {pct} alla previsione. I progetti ferroviari passati hanno trasportato circa il 40 % in meno del previsto.",
+  "apr.bd.costsHead": "Costi, valore attuale",
+  "apr.bd.financial": "Ai prezzi pagati",
+  "apr.bd.economic": "Economico",
+  "apr.bd.wageNote":
+    "I costi economici contano la quota di lavoro al salario ombra: {wage} contro i salari pagati.",
 } satisfies EconomicsMessages;

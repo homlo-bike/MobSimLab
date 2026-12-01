@@ -873,4 +873,16 @@ export const economicsVi = {
   "apr.prev.mode.bus": "Xe buýt hoặc tàu hiện có",
   "apr.prev.mode.walk": "Đi bộ hoặc xe đạp",
   "apr.prev.mode.new": "Chuyến đi mới",
+  "apr.group.contingency": "Dự phòng theo giai đoạn thiết kế (bảng chi phí)",
+  "apr.group.ridershipRisk": "Dự báo lượng hành khách: hiệu chỉnh và tăng dần",
+  "apr.group.shadowWage": "Tiền lương bóng: lao động theo chi phí đối với nền kinh tế",
+  "apr.test.ridership-past-rail":
+    "Lượng hành khách như các dự án đường sắt trước đây: tuyến đường sắt thấp hơn dự báo {share}",
+  "apr.sw.demandBelow":
+    "ENPV đạt 0 khi lượng hành khách thấp hơn dự báo {pct}. Các dự án đường sắt trước đây chở ít hơn dự báo khoảng 40 %.",
+  "apr.bd.costsHead": "Chi phí, giá trị hiện tại",
+  "apr.bd.financial": "Theo giá đã trả",
+  "apr.bd.economic": "Kinh tế",
+  "apr.bd.wageNote":
+    "Chi phí kinh tế tính phần lao động theo tiền lương bóng: {wage} so với tiền lương đã trả.",
 } satisfies EconomicsMessages;

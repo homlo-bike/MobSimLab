@@ -866,4 +866,15 @@ export const economicsMr = {
   "apr.prev.mode.bus": "सध्याची बस किंवा रेल्वे",
   "apr.prev.mode.walk": "पायी किंवा सायकल",
   "apr.prev.mode.new": "नवे प्रवास",
+  "apr.group.contingency": "आराखडा टप्प्यानुसार आकस्मिक खर्च (खर्च तक्ते)",
+  "apr.group.ridershipRisk": "प्रवासी अंदाज: सुधारणा आणि हळूहळू वाढ",
+  "apr.group.shadowWage": "सावली मजुरी: श्रम अर्थव्यवस्थेसाठी त्याच्या खर्चावर",
+  "apr.test.ridership-past-rail":
+    "मागील रेल्वे प्रकल्पांप्रमाणे प्रवासी संख्या: रेल्वे मार्ग अंदाजापेक्षा {share} कमी",
+  "apr.sw.demandBelow":
+    "प्रवासी संख्या अंदाजापेक्षा {pct} कमी असताना ENPV 0 वर पोहोचतो. मागील रेल्वे प्रकल्पांनी अंदाजापेक्षा सुमारे 40 % कमी प्रवासी वाहून नेले.",
+  "apr.bd.costsHead": "खर्च, वर्तमान मूल्य",
+  "apr.bd.financial": "दिलेल्या किमतींवर",
+  "apr.bd.economic": "आर्थिक",
+  "apr.bd.wageNote": "आर्थिक खर्च श्रमाचा हिस्सा सावली मजुरीवर मोजतात: दिलेल्या मजुरीच्या तुलनेत {wage}.",
 } satisfies EconomicsMessages;

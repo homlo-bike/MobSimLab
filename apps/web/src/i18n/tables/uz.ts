@@ -465,4 +465,8 @@ export const tablesUz = {
   "tbl.unrouted.leftOut": "Hisobga olinmagan, kamida",
   "nrg.note.countryGrid":
     "O‘z qiymatingizni belgilamasangiz, tarmoq intensivligi loyiha mamlakatiniki: {year}-yilda kVt·soat uchun {value} kg CO2e (Our World in Data, Ember ma’lumotlari, CC BY 4.0).",
+  "cost.x.contingencyStage": "{stage} bosqichi: infratuzilmaning P50 {p50} %, P90 {p90} %",
+  "cost.stage.strategic": "Strategik",
+  "cost.stage.concept": "Konsepsiya",
+  "cost.stage.pre_tender": "Tenderdan oldin",
 } satisfies TablesMessages;

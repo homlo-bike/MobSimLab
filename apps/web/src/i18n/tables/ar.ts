@@ -460,4 +460,8 @@ export const tablesAr = {
   "tbl.unrouted.leftOut": "المُستبعد، على الأقل",
   "nrg.note.countryGrid":
     "ما لم تحدد قيمتك، كثافة انبعاثات الشبكة هي قيمة بلد المشروع: {value} كغ CO2e لكل كيلوواط ساعة في {year} (Our World in Data، عن Ember، CC BY 4.0).",
+  "cost.x.contingencyStage": "مرحلة {stage}: P50 {p50} %، P90 {p90} % من البنية التحتية",
+  "cost.stage.strategic": "استراتيجية",
+  "cost.stage.concept": "تصوّر",
+  "cost.stage.pre_tender": "ما قبل المناقصة",
 } satisfies TablesMessages;

@@ -840,4 +840,13 @@ export const economicsAm = {
   "apr.prev.mode.bus": "ያለ አውቶቡስ ወይም ባቡር",
   "apr.prev.mode.walk": "በእግር ወይም በብስክሌት",
   "apr.prev.mode.new": "አዲስ ጉዞዎች",
+  "apr.group.contingency": "ያልተጠበቀ ወጪ በንድፍ ደረጃ (የወጪ ሰንጠረዦች)",
+  "apr.group.ridershipRisk": "የተሳፋሪዎች ትንበያ፦ ማስተካከያና ቀስ በቀስ እድገት",
+  "apr.group.shadowWage": "የጥላ ደመወዝ፦ ጉልበት ለኢኮኖሚው በሚያስከፍለው ወጪ",
+  "apr.test.ridership-past-rail": "ተሳፋሪዎች እንደ ቀድሞዎቹ የባቡር ፕሮጀክቶች፦ የባቡር መስመሮች ከትንበያው {share} በታች",
+  "apr.sw.demandBelow": "ተሳፋሪዎች ከትንበያው {pct} ሲያንሱ ENPV 0 ይደርሳል። ያለፉት የባቡር ፕሮጀክቶች ከትንበያው በ40 % ገደማ ያነሰ ጭነዋል።",
+  "apr.bd.costsHead": "ወጪዎች፣ የአሁን ዋጋ",
+  "apr.bd.financial": "በተከፈለ ዋጋ",
+  "apr.bd.economic": "ኢኮኖሚያዊ",
+  "apr.bd.wageNote": "ኢኮኖሚያዊ ወጪዎች የጉልበትን ድርሻ በጥላ ደመወዝ ይቆጥራሉ፦ ከተከፈለው ደመወዝ ጋር ሲነጻጸር {wage}።",
 } satisfies EconomicsMessages;

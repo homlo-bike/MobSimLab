@@ -898,4 +898,16 @@ export const economicsPl = {
   "apr.prev.mode.bus": "Istniejący autobus lub pociąg",
   "apr.prev.mode.walk": "Pieszo lub rowerem",
   "apr.prev.mode.new": "Nowe podróże",
+  "apr.group.contingency": "Rezerwa według etapu projektowania (tabele kosztów)",
+  "apr.group.ridershipRisk": "Prognoza liczby pasażerów: korekta i narastanie",
+  "apr.group.shadowWage": "Cień płacy: praca według jej kosztu dla gospodarki",
+  "apr.test.ridership-past-rail":
+    "Liczba pasażerów jak w dawnych projektach kolejowych: linie kolejowe {share} poniżej prognozy",
+  "apr.sw.demandBelow":
+    "ENPV osiąga 0 przy liczbie pasażerów niższej o {pct} od prognozy. Dawne projekty kolejowe przewiozły około 40 % mniej, niż prognozowano.",
+  "apr.bd.costsHead": "Koszty, wartość bieżąca",
+  "apr.bd.financial": "Po cenach zapłaconych",
+  "apr.bd.economic": "Ekonomiczne",
+  "apr.bd.wageNote":
+    "Koszty ekonomiczne liczą udział pracy według płacy cienia: {wage} wobec płac zapłaconych.",
 } satisfies EconomicsMessages;

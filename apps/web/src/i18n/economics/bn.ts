@@ -858,4 +858,15 @@ export const economicsBn = {
   "apr.prev.mode.bus": "বিদ্যমান বাস বা ট্রেন",
   "apr.prev.mode.walk": "হাঁটা বা সাইকেল",
   "apr.prev.mode.new": "নতুন যাত্রা",
+  "apr.group.contingency": "নকশা ধাপ অনুযায়ী আকস্মিক ব্যয় (ব্যয় সারণি)",
+  "apr.group.ridershipRisk": "যাত্রী পূর্বাভাস: সংশোধন ও ধাপে ধাপে বৃদ্ধি",
+  "apr.group.shadowWage": "ছায়া মজুরি: অর্থনীতির জন্য শ্রম তার ব্যয়ে",
+  "apr.test.ridership-past-rail":
+    "অতীতের রেল প্রকল্পের মতো যাত্রী সংখ্যা: রেল লাইন পূর্বাভাসের চেয়ে {share} কম",
+  "apr.sw.demandBelow":
+    "যাত্রী সংখ্যা পূর্বাভাসের চেয়ে {pct} কম হলে ENPV 0-তে পৌঁছায়। অতীতের রেল প্রকল্প পূর্বাভাসের চেয়ে প্রায় 40 % কম যাত্রী বহন করেছে।",
+  "apr.bd.costsHead": "ব্যয়, বর্তমান মূল্য",
+  "apr.bd.financial": "প্রদত্ত মূল্যে",
+  "apr.bd.economic": "অর্থনৈতিক",
+  "apr.bd.wageNote": "অর্থনৈতিক ব্যয় শ্রমের অংশ ছায়া মজুরিতে গণনা করে: প্রদত্ত মজুরির বিপরীতে {wage}।",
 } satisfies EconomicsMessages;

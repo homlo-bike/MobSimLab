@@ -888,4 +888,15 @@ export const economicsAr = {
   "apr.prev.mode.bus": "حافلة أو قطار قائم",
   "apr.prev.mode.walk": "المشي أو الدراجة",
   "apr.prev.mode.new": "رحلات جديدة",
+  "apr.group.contingency": "احتياطي الطوارئ حسب مرحلة التصميم (جداول التكاليف)",
+  "apr.group.ridershipRisk": "توقع عدد الركاب: التصحيح والنمو التدريجي",
+  "apr.group.shadowWage": "الأجر الظلي: العمل بتكلفته على الاقتصاد",
+  "apr.test.ridership-past-rail":
+    "عدد الركاب كما في مشاريع السكك الحديدية السابقة: خطوط السكك الحديدية أقل من التوقع بنسبة {share}",
+  "apr.sw.demandBelow":
+    "تصل القيمة الحالية الصافية الاقتصادية (ENPV) إلى 0 عندما يكون عدد الركاب أقل من التوقع بنسبة {pct}. نقلت مشاريع السكك الحديدية السابقة نحو 40 % أقل من المتوقع.",
+  "apr.bd.costsHead": "التكاليف، القيمة الحالية",
+  "apr.bd.financial": "بالأسعار المدفوعة",
+  "apr.bd.economic": "اقتصادي",
+  "apr.bd.wageNote": "تحتسب التكاليف الاقتصادية حصة العمل بالأجر الظلي: {wage} مقابل الأجور المدفوعة.",
 } satisfies EconomicsMessages;

@@ -882,4 +882,16 @@ export const economicsSw = {
   "apr.prev.mode.bus": "Basi au treni iliyopo",
   "apr.prev.mode.walk": "Kutembea au kuendesha baiskeli",
   "apr.prev.mode.new": "Safari mpya",
+  "apr.group.contingency": "Fedha za dharura kwa hatua ya usanifu (majedwali ya gharama)",
+  "apr.group.ridershipRisk": "Makadirio ya abiria: marekebisho na ongezeko la taratibu",
+  "apr.group.shadowWage": "Mshahara kivuli: kazi kwa gharama yake kwa uchumi",
+  "apr.test.ridership-past-rail":
+    "Abiria kama katika miradi ya reli iliyopita: njia za reli {share} chini ya makadirio",
+  "apr.sw.demandBelow":
+    "ENPV hufikia 0 abiria wakiwa {pct} chini ya makadirio. Miradi ya reli iliyopita ilibeba takriban 40 % chini ya makadirio.",
+  "apr.bd.costsHead": "Gharama, thamani ya sasa",
+  "apr.bd.financial": "Kwa bei zilizolipwa",
+  "apr.bd.economic": "Kiuchumi",
+  "apr.bd.wageNote":
+    "Gharama za kiuchumi huhesabu sehemu ya kazi kwa mshahara kivuli: {wage} dhidi ya mishahara iliyolipwa.",
 } satisfies EconomicsMessages;

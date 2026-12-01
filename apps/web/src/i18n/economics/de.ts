@@ -896,4 +896,16 @@ export const economicsDe = {
   "apr.prev.mode.bus": "Bestehender Bus oder Zug",
   "apr.prev.mode.walk": "Zu Fuß oder mit dem Rad",
   "apr.prev.mode.new": "Neue Fahrten",
+  "apr.group.contingency": "Reserve nach Planungsstand (Kostentabellen)",
+  "apr.group.ridershipRisk": "Fahrgastprognose: Korrektur und Anlaufphase",
+  "apr.group.shadowWage": "Schattenlohn: Arbeit zu ihren Kosten für die Volkswirtschaft",
+  "apr.test.ridership-past-rail":
+    "Fahrgastzahlen wie bei früheren Schienenprojekten: Schienenlinien {share} unter der Prognose",
+  "apr.sw.demandBelow":
+    "Der ENPV erreicht 0, wenn die Fahrgastzahl {pct} unter der Prognose liegt. Frühere Schienenprojekte beförderten etwa 40 % weniger als prognostiziert.",
+  "apr.bd.costsHead": "Kosten, Barwert",
+  "apr.bd.financial": "Zu gezahlten Preisen",
+  "apr.bd.economic": "Volkswirtschaftlich",
+  "apr.bd.wageNote":
+    "Die volkswirtschaftlichen Kosten setzen den Lohnanteil zum Schattenlohn an: {wage} gegenüber den gezahlten Löhnen.",
 } satisfies EconomicsMessages;

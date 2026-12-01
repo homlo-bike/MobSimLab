@@ -882,4 +882,15 @@ export const economicsTr = {
   "apr.prev.mode.bus": "Mevcut otobüs veya tren",
   "apr.prev.mode.walk": "Yürüyüş veya bisiklet",
   "apr.prev.mode.new": "Yeni yolculuklar",
+  "apr.group.contingency": "Tasarım aşamasına göre beklenmeyen giderler (maliyet tabloları)",
+  "apr.group.ridershipRisk": "Yolcu tahmini: düzeltme ve kademeli artış",
+  "apr.group.shadowWage": "Gölge ücret: emek, ekonomiye maliyetiyle",
+  "apr.test.ridership-past-rail":
+    "Geçmiş raylı sistem projelerindeki gibi yolcu sayısı: raylı hatlarda tahminin {share} altında",
+  "apr.sw.demandBelow":
+    "ENPV, yolcu sayısı tahminin {pct} altında olduğunda 0'a ulaşır. Geçmiş raylı sistem projeleri tahminden yaklaşık %40 daha az yolcu taşıdı.",
+  "apr.bd.costsHead": "Maliyetler, bugünkü değer",
+  "apr.bd.financial": "Ödenen fiyatlarla",
+  "apr.bd.economic": "Ekonomik",
+  "apr.bd.wageNote": "Ekonomik maliyetler emek payını gölge ücretle sayar: ödenen ücretlere karşı {wage}.",
 } satisfies EconomicsMessages;

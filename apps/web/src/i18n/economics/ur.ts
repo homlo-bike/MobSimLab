@@ -861,4 +861,15 @@ export const economicsUr = {
   "apr.prev.mode.bus": "موجودہ بس یا ٹرین",
   "apr.prev.mode.walk": "پیدل یا سائیکل",
   "apr.prev.mode.new": "نئے سفر",
+  "apr.group.contingency": "ڈیزائن مرحلے کے لحاظ سے ہنگامی رقم (لاگت کے جدول)",
+  "apr.group.ridershipRisk": "مسافروں کی پیش گوئی: تصحیح اور بتدریج اضافہ",
+  "apr.group.shadowWage": "سایہ اجرت: محنت اپنی معیشت کے لیے لاگت پر",
+  "apr.test.ridership-past-rail": "مسافر جیسے ماضی کے ریل منصوبوں میں: ریل لائنیں پیش گوئی سے {share} کم",
+  "apr.sw.demandBelow":
+    "ENPV اس وقت 0 تک پہنچتا ہے جب مسافر پیش گوئی سے {pct} کم ہوں۔ ماضی کے ریل منصوبوں نے پیش گوئی سے تقریباً 40 % کم مسافر منتقل کیے۔",
+  "apr.bd.costsHead": "لاگتیں، موجودہ قدر",
+  "apr.bd.financial": "ادا کی گئی قیمتوں پر",
+  "apr.bd.economic": "معاشی",
+  "apr.bd.wageNote":
+    "معاشی لاگتیں محنت کا حصہ سایہ اجرت پر گنتی ہیں: ادا کی گئی اجرتوں کے مقابلے میں {wage}۔",
 } satisfies EconomicsMessages;

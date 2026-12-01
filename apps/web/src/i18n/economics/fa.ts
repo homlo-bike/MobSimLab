@@ -862,4 +862,15 @@ export const economicsFa = {
   "apr.prev.mode.bus": "اتوبوس یا قطار موجود",
   "apr.prev.mode.walk": "پیاده یا دوچرخه",
   "apr.prev.mode.new": "سفرهای جدید",
+  "apr.group.contingency": "پیش‌بینی‌نشده بر اساس مرحله طراحی (جدول‌های هزینه)",
+  "apr.group.ridershipRisk": "پیش‌بینی مسافر: اصلاح و رشد تدریجی",
+  "apr.group.shadowWage": "دستمزد سایه: نیروی کار به هزینه‌اش برای اقتصاد",
+  "apr.test.ridership-past-rail": "مسافر مانند پروژه‌های ریلی گذشته: خطوط ریلی {share} کمتر از پیش‌بینی",
+  "apr.sw.demandBelow":
+    "ENPV وقتی به صفر می‌رسد که مسافر {pct} کمتر از پیش‌بینی باشد. پروژه‌های ریلی گذشته حدود ۴۰ % کمتر از پیش‌بینی مسافر جابه‌جا کردند.",
+  "apr.bd.costsHead": "هزینه‌ها، ارزش فعلی",
+  "apr.bd.financial": "به قیمت‌های پرداخت‌شده",
+  "apr.bd.economic": "اقتصادی",
+  "apr.bd.wageNote":
+    "هزینه‌های اقتصادی سهم نیروی کار را با دستمزد سایه حساب می‌کنند: {wage} در برابر دستمزدهای پرداخت‌شده.",
 } satisfies EconomicsMessages;

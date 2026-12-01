@@ -900,4 +900,16 @@ export const economicsFr = {
   "apr.prev.mode.bus": "Bus ou train existant",
   "apr.prev.mode.walk": "Marche ou vélo",
   "apr.prev.mode.new": "Nouveaux déplacements",
+  "apr.group.contingency": "Aléas par phase d’études (tableaux de coûts)",
+  "apr.group.ridershipRisk": "Prévision de fréquentation : correction et montée en charge",
+  "apr.group.shadowWage": "Salaire fictif : le travail à son coût pour l’économie",
+  "apr.test.ridership-past-rail":
+    "Fréquentation comme dans les projets ferroviaires passés : lignes ferroviaires {share} sous la prévision",
+  "apr.sw.demandBelow":
+    "La VAN économique (ENPV) atteint 0 avec une fréquentation inférieure de {pct} à la prévision. Les projets ferroviaires passés ont transporté environ 40 % de moins que prévu.",
+  "apr.bd.costsHead": "Coûts, valeur actuelle",
+  "apr.bd.financial": "Aux prix payés",
+  "apr.bd.economic": "Économique",
+  "apr.bd.wageNote":
+    "Les coûts économiques comptent la part de main-d’œuvre au salaire fictif : {wage} contre les salaires payés.",
 } satisfies EconomicsMessages;

@@ -875,4 +875,16 @@ export const economicsId = {
   "apr.prev.mode.bus": "Bus atau kereta yang ada",
   "apr.prev.mode.walk": "Jalan kaki atau bersepeda",
   "apr.prev.mode.new": "Perjalanan baru",
+  "apr.group.contingency": "Kontingensi menurut tahap desain (tabel biaya)",
+  "apr.group.ridershipRisk": "Prakiraan penumpang: koreksi dan peningkatan bertahap",
+  "apr.group.shadowWage": "Upah bayangan: tenaga kerja pada biayanya bagi perekonomian",
+  "apr.test.ridership-past-rail":
+    "Penumpang seperti pada proyek kereta api masa lalu: jalur kereta api {share} di bawah prakiraan",
+  "apr.sw.demandBelow":
+    "ENPV mencapai 0 dengan penumpang {pct} di bawah prakiraan. Proyek kereta api masa lalu mengangkut sekitar 40 % lebih sedikit dari prakiraan.",
+  "apr.bd.costsHead": "Biaya, nilai kini",
+  "apr.bd.financial": "Pada harga yang dibayar",
+  "apr.bd.economic": "Ekonomi",
+  "apr.bd.wageNote":
+    "Biaya ekonomi menghitung porsi tenaga kerja dengan upah bayangan: {wage} dibandingkan upah yang dibayar.",
 } satisfies EconomicsMessages;

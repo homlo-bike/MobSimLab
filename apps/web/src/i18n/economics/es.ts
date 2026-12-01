@@ -894,4 +894,16 @@ export const economicsEs = {
   "apr.prev.mode.bus": "Autobús o tren existente",
   "apr.prev.mode.walk": "A pie o en bicicleta",
   "apr.prev.mode.new": "Viajes nuevos",
+  "apr.group.contingency": "Imprevistos por fase de diseño (tablas de costes)",
+  "apr.group.ridershipRisk": "Previsión de viajeros: corrección y puesta en marcha progresiva",
+  "apr.group.shadowWage": "Salario sombra: la mano de obra a su coste para la economía",
+  "apr.test.ridership-past-rail":
+    "Viajeros como en proyectos ferroviarios pasados: líneas ferroviarias {share} por debajo de la previsión",
+  "apr.sw.demandBelow":
+    "El VAN económico (ENPV) llega a 0 con {pct} menos de viajeros que en la previsión. Los proyectos ferroviarios pasados transportaron alrededor de un 40 % menos de lo previsto.",
+  "apr.bd.costsHead": "Costes, valor actual",
+  "apr.bd.financial": "A precios pagados",
+  "apr.bd.economic": "Económico",
+  "apr.bd.wageNote":
+    "Los costes económicos cuentan la parte de mano de obra al salario sombra: {wage} frente a los salarios pagados.",
 } satisfies EconomicsMessages;

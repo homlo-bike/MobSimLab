@@ -464,4 +464,8 @@ export const tablesIt = {
   "tbl.unrouted.leftOut": "Escluso, almeno",
   "nrg.note.countryGrid":
     "Se non imposta un valore suo, l'intensità della rete è quella del paese del progetto: {value} kg CO2e per kWh nel {year} (Our World in Data, da Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Fase {stage}: P50 {p50} %, P90 {p90} % dell’infrastruttura",
+  "cost.stage.strategic": "Strategica",
+  "cost.stage.concept": "Concetto",
+  "cost.stage.pre_tender": "Pre-gara",
 } satisfies TablesMessages;

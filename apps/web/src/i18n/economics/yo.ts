@@ -866,4 +866,16 @@ export const economicsYo = {
   "apr.prev.mode.bus": "Bọ́ọ̀sì tàbí ọkọ̀ ojú irin tí ó wà",
   "apr.prev.mode.walk": "Rírìn tàbí kẹ̀kẹ́ gígùn",
   "apr.prev.mode.new": "Ìrìn-àjò tuntun",
+  "apr.group.contingency": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán (àwọn tábìlì iye owó)",
+  "apr.group.ridershipRisk": "Àsọtẹ́lẹ̀ àwọn arìnrìn-àjò: àtúnṣe àti ìdàgbàsókè díẹ̀díẹ̀",
+  "apr.group.shadowWage": "Owó oṣù òjìji: iṣẹ́ ní iye rẹ̀ fún ọ̀rọ̀-ajé",
+  "apr.test.ridership-past-rail":
+    "Àwọn arìnrìn-àjò gẹ́gẹ́ bí ti àwọn iṣẹ́ ojú irin tí ó ti kọjá: àwọn ọ̀nà ojú irin {share} ní ìsàlẹ̀ àsọtẹ́lẹ̀",
+  "apr.sw.demandBelow":
+    "ENPV dé 0 nígbà tí àwọn arìnrìn-àjò bá jẹ́ {pct} ní ìsàlẹ̀ àsọtẹ́lẹ̀. Àwọn iṣẹ́ ojú irin tí ó ti kọjá gbé nǹkan bí 40 % kéré sí àsọtẹ́lẹ̀.",
+  "apr.bd.costsHead": "Iye owó, iye lọ́wọ́lọ́wọ́",
+  "apr.bd.financial": "Ní iye owó tí a san",
+  "apr.bd.economic": "Ọ̀rọ̀-ajé",
+  "apr.bd.wageNote":
+    "Iye owó ọ̀rọ̀-ajé ń ka ìpín iṣẹ́ ní owó oṣù òjìji: {wage} ní ìfiwéra pẹ̀lú owó oṣù tí a san.",
 } satisfies EconomicsMessages;
