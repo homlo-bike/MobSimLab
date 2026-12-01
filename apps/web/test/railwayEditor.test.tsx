@@ -1,3 +1,4 @@
+import { paramNumber } from "../src/workspace/preferences";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -1015,7 +1016,8 @@ describe("Railway editor", () => {
       />,
     );
     await screen.findByText(/\d+ errors?/);
-    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    // A drawing with stations opens with Select in hand (B075): its track list has "Track …" buttons too.
+    fireEvent.click(screen.getByTitle("Track (T)"));
     const power = (await screen.findByLabelText("Electrification")) as HTMLSelectElement;
     expect(power.value).toBe("none");
   });
@@ -1824,6 +1826,9 @@ describe("Railway editor", () => {
       />,
     );
     await screen.findByText(/0 errors/);
+    // A drawing with stations opens with Select in hand (B075); the mode for new elements is the drawing tools'.
+    expect(screen.getByTitle(/^Select.*\(V\)$/).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByTitle("Station (S)"));
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "tram" } });
     await waitFor(() => expect((built as Network | null)?.mode).toBe("tram"));
     const doc = built! as Network;
@@ -1842,6 +1847,20 @@ describe("Railway editor", () => {
     expect(screen.getByText(/12 errors · 3 warnings · checking…/)).toBeTruthy();
     rerender(<ChecksSection view={view} issues={[]} error={null} actions={actions} />);
     expect(screen.getByText(/12 errors · 3 warnings$/)).toBeTruthy();
+  });
+
+  it("says checks against existing railways cover only the map loaded so far (B082)", () => {
+    const view = { counts: { errors: 0, warnings: 1 } } as unknown as RailView;
+    const actions = {} as unknown as Parameters<typeof ChecksSection>[0]["actions"];
+    const onTop = {
+      severity: "warning",
+      text: "This track lies on top of the existing railway for 120 m.",
+      msg: { key: "rail.existing.on_top", args: { existing: "the existing railway", length: "120 m" } },
+    } as unknown as Parameters<typeof ChecksSection>[0]["issues"][number];
+    const { rerender } = render(<ChecksSection view={view} issues={[]} error={null} actions={actions} />);
+    expect(screen.queryByText(/parts of the map loaded so far/)).toBeNull();
+    rerender(<ChecksSection view={view} issues={[onTop]} error={null} actions={actions} />);
+    expect(screen.getByText(/parts of the map loaded so far/)).toBeTruthy();
   });
 
   it("switches tools from the keyboard and cancels a draft with Escape", async () => {
@@ -2446,11 +2465,12 @@ describe("service lines", () => {
     expect(e!.turnback_s).toBe(240);
     expect(e!.supplement_share).toBe(0.07);
     expect(e!.accel_ms2).toBe(1.0);
-    expect(e).not.toHaveProperty("decel_ms2");
-    // The line's own dwell still wins; without values nothing is added.
+    // Values the project leaves alone are the assumption library's, as Service lines shows them (B083).
+    expect(e!.decel_ms2).toBe(paramNumber("mode.service_braking_ms2", undefined, "metro"));
+    // The line's own dwell still wins.
     const own = updateLine(d, "line1", (l) => ({ ...l, dwell_s: 20 }));
     expect(engineLines(own, own.lines!, values)[0]!.dwell_s).toBe(20);
-    expect(engineLines(d)[0]).not.toHaveProperty("turnback_s");
+    expect(engineLines(d)[0]!.turnback_s).toBe(paramNumber("timetable.layover_min", undefined, "metro") * 60);
   });
 
   it("gives the engine a line's own turnaround, recovery margin and dwell at particular stops (B047)", () => {

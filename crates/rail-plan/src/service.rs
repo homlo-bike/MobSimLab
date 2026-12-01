@@ -572,6 +572,7 @@ fn issue_line(issue: &Issue, ids: &[&str]) -> Option<usize> {
         Issue::Unplaced { trip, .. } => trip,
         Issue::Shifted { run, .. } => run,
         Issue::PlatformChange { trip, .. } => trip,
+        Issue::FarPullOut { trip, .. } => trip,
         Issue::NotStabled { .. } => return None,
     };
     ids.iter()
@@ -651,6 +652,12 @@ fn issue_text(issue: &Issue, names: &PlatformNames) -> Msg {
             trip = trip,
             used = names.platform(used),
             usual = names.platform(usual)
+        ),
+        Issue::FarPullOut { trip, track, km } => msg!(
+            "rail.plan.far_pull_out",
+            trip = trip,
+            track = track,
+            km = format!("{km:.0}")
         ),
         Issue::NotStabled {
             vehicle,

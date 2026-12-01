@@ -5,6 +5,7 @@ import { loadRailEngine } from "../features/railways/engine";
 import type { Network, RailEngineLoader, RailView } from "../features/railways/types";
 import type { SavedStreetLine } from "../features/street-lines/saved";
 import { lineRoutes } from "../features/railways/lineRoutes";
+import type { LinePaths } from "../features/railways/linePaths";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import type { SavedPluginLine } from "../kits/saved";
 import { basemapLayers } from "../map/mapLayers";
@@ -112,6 +113,8 @@ const ORDER: PinnedLayer[] = ["regions", "tracks", "serviceLines", "streetSetups
 
 export interface ProjectContent {
   railway: Network | null;
+  /** Where the railway's lines run as last published (saved with the rail timetable); absent = not published. */
+  railPaths?: LinePaths | null;
   streetLines: readonly SavedStreetLine[];
   pluginLines: Record<string, SavedPluginLine>;
   setups: readonly StreetSetup[];
@@ -134,21 +137,21 @@ export function pinnableLayers(c: ProjectContent): PinnedLayer[] {
 }
 
 /**
- * Purpose: the features of each layer. Rail service lines follow the drawn tracks from station to station
- * (lineRoutes.ts), straight only between stations no track joins.
+ * Purpose: the features of each layer. Rail service lines follow the route the published timetable picked, else
+ * the drawn tracks from station to station (lineRoutes.ts), straight only between stations no track joins.
  */
 export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record<PinnedLayer, Feature[]> {
   const street = streetLinesGeoJson(c.streetLines) as Feature[];
   const plugin = pluginLinesGeoJson(c.pluginLines, null) as Feature[];
-  const routes = lineRoutes(c.railway, view);
+  const routes = lineRoutes(c.railway, view, c.railPaths);
   const rail: Feature[] = (c.railway?.lines ?? []).flatMap((l) => {
-    const coords = routes.get(l.id);
-    return coords && coords.length >= 2
+    const parts = (routes.get(l.id) ?? []).filter((p) => p.length >= 2);
+    return parts.length
       ? [
           {
             type: "Feature" as const,
             properties: { color: l.color },
-            geometry: { type: "LineString", coordinates: coords },
+            geometry: { type: "MultiLineString", coordinates: parts },
           },
         ]
       : [];

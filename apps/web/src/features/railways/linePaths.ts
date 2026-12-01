@@ -18,21 +18,51 @@ type Feature = { type: "Feature"; properties: Record<string, string | number>; g
 type Collection = { type: "FeatureCollection"; features: Feature[] };
 
 /**
- * Purpose: where each service line runs, for the map: the stretches of the drawn tracks its trains use, from
- * the trains per section of the last publication, so the planner sees which tracks (and which side of a double
- * track) a line takes. Lines of the drawing that are not published have no path.
- * Inputs: the drawing, its build, the publication's trains per section, the topology of the same build.
+ * Where each service line's trains run, as published: per line, stretches of the drawn tracks
+ * (`[track id, from m, to m]` on the built centre line), so a map can draw the exact route the timetable picked,
+ * the side of a double track and the platforms included. `key` is the drawing's track layout it was made on
+ * (`trackLayoutKey`); once the tracks change, the stretches no longer fit and the shortest way is drawn instead.
  */
-export function serviceLinePaths(
+export interface LinePaths {
+  key: string;
+  lines: Record<string, [number, number, number][]>;
+}
+
+/** Purpose: a short fingerprint of what places the built tracks: the origin, stations, tracks and switches. */
+export function trackLayoutKey(doc: Network): string {
+  const text = JSON.stringify([
+    doc.origin,
+    (doc.stations ?? []).map((s) => [
+      s.id,
+      s.x,
+      s.y,
+      s.rotation_deg,
+      s.side_platforms,
+      s.island_platforms,
+      s.platform_length_m,
+    ]),
+    doc.tracks ?? [],
+    doc.switches ?? [],
+  ]);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return `${text.length.toString(36)}-${(h >>> 0).toString(36)}`;
+}
+
+/**
+ * Purpose: the stretches of the drawn tracks each line's trains use, from the trains per section of a
+ * publication (one or more day types together). Gaps through a station or a switch on the same line of track
+ * are closed.
+ * Inputs: the drawing, the trains per section, the topology of the build it was published on.
+ */
+export function publishedLinePaths(
   doc: Network,
-  view: RailView,
   sectionTrains: readonly SectionTrains[],
   topology: unknown,
-): Collection {
+): LinePaths {
   const sections = new Map(
     ((topology as { sections?: TopologySection[] } | null)?.sections ?? []).map((s) => [s.id, s]),
   );
-  const colors = new Map((doc.lines ?? []).map((l) => [l.id, { color: l.color, name: l.name || l.id }]));
   const per = new Map<
     string,
     { track: number; line: string; parts: Parameters<typeof trackStretches>[0][number][] }
@@ -46,20 +76,46 @@ export function serviceLinePaths(
     entry.parts.push({ index: sec.source.index, from_m: a, to_m: b, hourly: [...st.hours] });
     per.set(key, entry);
   }
+  const lines: LinePaths["lines"] = {};
+  const r = (m: number) => Math.round(m * 10) / 10;
+  for (const { track, line, parts } of per.values())
+    for (const s of trackStretches(parts)) (lines[line] ??= []).push([track, r(s.from_m), r(s.to_m)]);
+  return { key: trackLayoutKey(doc), lines };
+}
+
+/** Purpose: the map lines of a line's published stretches over the build (stretches of missing tracks left out). */
+export function stretchLines(stretches: readonly [number, number, number][], view: RailView): LonLat[][] {
+  const built = new Map(view.tracks.map((t) => [t.id, t]));
+  return stretches.flatMap(([track, from, to]) => {
+    const t = built.get(track);
+    const coords = t ? cutPolyline(t.centre, from, to, t.length_m) : [];
+    return coords.length >= 2 ? [coords] : [];
+  });
+}
+
+/**
+ * Purpose: where each service line runs, for the map: the stretches of the drawn tracks its trains use, from
+ * the trains per section of the last publication, so the planner sees which tracks (and which side of a double
+ * track) a line takes. Lines of the drawing that are not published have no path.
+ * Inputs: the drawing, its build, the publication's trains per section, the topology of the same build.
+ */
+export function serviceLinePaths(
+  doc: Network,
+  view: RailView,
+  sectionTrains: readonly SectionTrains[],
+  topology: unknown,
+): Collection {
+  const colors = new Map((doc.lines ?? []).map((l) => [l.id, { color: l.color, name: l.name || l.id }]));
   const features: Feature[] = [];
-  for (const { track, line, parts } of per.values()) {
-    const t = view.tracks.find((x) => x.id === track);
+  for (const [line, stretches] of Object.entries(publishedLinePaths(doc, sectionTrains, topology).lines)) {
     const l = colors.get(line);
-    if (!t || !l) continue;
-    for (const s of trackStretches(parts)) {
-      const coords = cutPolyline(t.centre, s.from_m, s.to_m, t.length_m);
-      if (coords.length >= 2)
-        features.push({
-          type: "Feature",
-          properties: { line, color: l.color, name: l.name },
-          geometry: { type: "LineString", coordinates: coords },
-        });
-    }
+    if (!l) continue;
+    for (const coords of stretchLines(stretches, view))
+      features.push({
+        type: "Feature",
+        properties: { line, color: l.color, name: l.name },
+        geometry: { type: "LineString", coordinates: coords },
+      });
   }
   return { type: "FeatureCollection", features };
 }

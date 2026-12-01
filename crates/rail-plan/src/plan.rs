@@ -231,6 +231,17 @@ pub enum Issue {
         /// Platform used.
         used: String,
     },
+    /// A trip's train was brought empty from stabling farther than the planner keeps empty runs
+    /// when it can: no stabling nearby had a train, and no terminal platform of the trip was free
+    /// for one to stand in overnight.
+    FarPullOut {
+        /// Trip.
+        trip: String,
+        /// The storage track the train came from.
+        track: String,
+        /// The empty run, km.
+        km: f64,
+    },
     /// A train could not be stabled and stays in its last platform.
     NotStabled {
         /// Vehicle.
@@ -286,6 +297,14 @@ struct Trip {
     /// line's trip, see [`crate::line::Chain`]): the time standing there, s. Such a trip runs
     /// only after the one before it.
     turn_s: Option<f64>,
+}
+
+/// Where a trip's train came from when it had none ([`Planner::pull_out_near_first`]).
+enum PulledOut {
+    /// Brought out of stabling by the pull-out run (run index, train).
+    Run(usize, usize),
+    /// Stood overnight in the trip's first platform; the trip is placed (train).
+    Started(usize),
 }
 
 #[derive(Clone, Debug)]
@@ -379,6 +398,9 @@ struct Planner<'a> {
     heads: HashMap<(usize, u8), HashSet<(PieceId, Dir)>>,
     vehicles: Vec<Vehicle>,
     stacks: Vec<Stack>,
+    /// Whether a pull-out may bring a train from stabling farther than [`MAX_EMPTY_RUN_M`] away:
+    /// only once neither a nearer one nor a train starting the day in the trip's own platform can.
+    far_ok: bool,
     /// Departure routes reserved for trains standing in a platform: (vehicle, start, end) per section.
     reserved: BTreeMap<TdsId, Vec<(usize, f64, f64)>>,
     /// Speed profiles already worked out, by [`profile_key`], with the dwells they were worked
@@ -603,6 +625,7 @@ fn planner<'a>(
         heads: HashMap::new(),
         vehicles: Vec::new(),
         stacks,
+        far_ok: true,
         reserved: BTreeMap::new(),
         profiles: RefCell::new(HashMap::new()),
         other_dwells: RefCell::new(HashMap::new()),
@@ -2672,7 +2695,7 @@ impl<'a> Planner<'a> {
                     ve.arrive_dir.reverse(),
                     earliest,
                     v,
-                    ve.last_run,
+                    Some(ve.last_run),
                     hold_until,
                 ) {
                     Ok(()) => Ok(v),
@@ -2698,11 +2721,18 @@ impl<'a> Planner<'a> {
                                 .filter(|&c| c != o)
                                 .collect();
                             match self.pull_out(trip, &others) {
-                                Ok(x) => Ok(x),
-                                Err(_) => self.pull_out(trip, &banned),
+                                Ok((po, v)) => Ok(PulledOut::Run(po, v)),
+                                Err(_) => {
+                                    self.pull_out_near_first(trip, &banned, &dwells, hold_until)
+                                }
                             }
                         }
-                        None => self.pull_out(trip, &banned),
+                        None => self.pull_out_near_first(trip, &banned, &dwells, hold_until),
+                    };
+                    let got = match got {
+                        Ok(PulledOut::Started(v)) => return Ok(v),
+                        Ok(PulledOut::Run(po, v)) => Ok((po, v)),
+                        Err(e) => Err(e),
                     };
                     match got {
                         Ok((po, v)) => {
@@ -2715,7 +2745,7 @@ impl<'a> Planner<'a> {
                                 ve.arrive_dir.reverse(),
                                 earliest,
                                 v,
-                                po,
+                                Some(po),
                                 hold_until,
                             ) {
                                 Ok(()) => return Ok(v),
@@ -2786,10 +2816,9 @@ impl<'a> Planner<'a> {
         depart_dir: Dir,
         earliest: f64,
         vehicle: usize,
-        prev_run: usize,
+        prev: Option<usize>,
         hold_until: f64,
     ) -> Result<(), (Msg, Blocker)> {
-        let prev = Some(prev_run);
         // Paths to try: the best, then each with one of its platforms banned.
         let mut attempts: Vec<FoundPath> = Vec::new();
         if let Some(best) = self.trip_path(trip.line, trip.dir, origin, depart_dir, &[]) {
@@ -3582,6 +3611,141 @@ impl<'a> Planner<'a> {
         }
     }
 
+    /// Purpose: a train for a trip that has none: from stabling within [`MAX_EMPTY_RUN_M`] first,
+    /// else one that starts the day in the trip's own first platform, and only then one brought
+    /// from stabling farther away, which is reported (Syria test, B070: S1's trains came 100–200 km
+    /// empty from Homs and Daraa once the two at Qadam were out, and those runs blocked its own
+    /// turn-backs). Output: the pull-out run and train, or the train that started in the platform
+    /// with the trip already placed.
+    fn pull_out_near_first(
+        &mut self,
+        trip: &Trip,
+        banned: &[Place],
+        dwells: &[Option<f64>],
+        hold_until: f64,
+    ) -> Result<PulledOut, (Msg, Blocker)> {
+        self.far_ok = false;
+        let near = self.pull_out(trip, banned);
+        self.far_ok = true;
+        if let Ok((po, v)) = near {
+            return Ok(PulledOut::Run(po, v));
+        }
+        if let Some(v) = self.start_in_platform(trip, banned, dwells, hold_until) {
+            return Ok(PulledOut::Started(v));
+        }
+        let (po, v) = self.pull_out(trip, banned)?;
+        let r = &self.runs[po];
+        let from = match r.calls.first().map(|c| c.place) {
+            Some(Place::Storage(t)) => self.m.tracks[t].id.clone(),
+            _ => String::new(),
+        };
+        let total: f64 = route_steps(self.m, &r.run.routes)
+            .unwrap_or_default()
+            .iter()
+            .map(|s| self.m.pieces[s.piece as usize].length_m())
+            .sum();
+        let km = ((r.run.end_m.unwrap_or(total) - r.run.start_m) / 1000.0).max(0.0);
+        self.issues.push(Issue::FarPullOut {
+            trip: trip.name.clone(),
+            track: from,
+            km,
+        });
+        Ok(PulledOut::Run(po, v))
+    }
+
+    /// Purpose: place a trip with a new train that stood overnight in the trip's first platform,
+    /// a terminal platform the line may stable in: the platform is held from the start of the day
+    /// until the train leaves. Output: the train, or None when no such platform is free.
+    fn start_in_platform(
+        &mut self,
+        trip: &Trip,
+        banned: &[Place],
+        dwells: &[Option<f64>],
+        hold_until: f64,
+    ) -> Option<usize> {
+        let lines = self.lines;
+        let l = &lines[trip.line];
+        for cand in self.candidates(trip.line, trip.dir, 0) {
+            let Place::Platform(pf) = cand.0 else {
+                continue;
+            };
+            if banned.contains(&cand.0) {
+                continue;
+            }
+            let track = self.m.platforms[pf as usize].track;
+            if !l.stabling.contains(&self.m.tracks[track].id) {
+                continue;
+            }
+            // Only a platform no other line stops at: a train standing there all night and morning
+            // would keep that line's trains out (Syria test: fewer trips ran when S1 took the
+            // platforms at Qadam the trains from Daraa and Homs turn in).
+            let shared = self.cands.iter().enumerate().any(|(k, c)| {
+                k != trip.line
+                    && c.iter()
+                        .flatten()
+                        .flatten()
+                        .any(|&q| self.m.platforms[q as usize].track == track)
+            });
+            if shared {
+                continue;
+            }
+            let Some(si) = self.stacks.iter().position(|s| s.track == track) else {
+                continue;
+            };
+            let latest = trip.dep + self.p.max_shift_s;
+            let st = &self.stacks[si];
+            if st.layover
+                || !st.now.is_empty()
+                || st.morning.len() >= st.capacity
+                || st.peak(0.0, latest) >= st.capacity
+            {
+                continue;
+            }
+            for d in [Dir::Up, Dir::Down] {
+                let Some(path) = self.trip_path(trip.line, trip.dir, cand.0, d, &[]) else {
+                    continue;
+                };
+                let Some(&first) = path.routes.first() else {
+                    continue;
+                };
+                // Free from the start of the day until the latest the trip may leave.
+                let (tk, a, b) = self.standing_range(track, first, l.train.length_m);
+                let free = self.range_hold(tk, a, b, 0.0, latest);
+                if self.overlaps(&free, usize::MAX, None).2.is_some() {
+                    continue;
+                }
+                let v = self.vehicles.len();
+                self.vehicles.push(Vehicle {
+                    at: cand.0,
+                    arrive_dir: d.reverse(),
+                    ready_s: 0.0,
+                    last_run: usize::MAX,
+                });
+                if self
+                    .try_trip(trip, dwells, cand.0, d, trip.dep, v, None, hold_until)
+                    .is_err()
+                {
+                    self.vehicles.pop();
+                    continue;
+                }
+                let i = self.vehicles[v].last_run;
+                let t = self.runs[i].run.depart_s;
+                let mut hold = self.range_hold(tk, a, b, 0.0, t);
+                for h in &mut hold {
+                    h.train = i;
+                }
+                self.remove_index(i);
+                self.runs[i].blocking.extend(hold);
+                self.add_index(i);
+                let s = &mut self.stacks[si];
+                s.morning.push(v);
+                s.leave(v, t);
+                return Some(v);
+            }
+        }
+        None
+    }
+
     /// Purpose: bring a train from stabling to the origin of a trip.
     /// Output: (pull-out run index, vehicle), or Err with the reason and blocker.
     fn pull_out(
@@ -3636,6 +3800,9 @@ impl<'a> Planner<'a> {
             }
         }
         near_options(&mut opts, |o| o.2.cost, |o| &mut o.0);
+        if !self.far_ok {
+            opts.retain(|o| o.2.cost <= MAX_EMPTY_RUN_M);
+        }
         opts.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap().then(a.1.cmp(&b.1)));
         if opts.is_empty() {
             // Name the terminal, so the planner knows where trains cannot turn.
