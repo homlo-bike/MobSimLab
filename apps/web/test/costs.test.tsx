@@ -290,6 +290,27 @@ describe("estimate", () => {
     );
   });
 
+  it("measures a rail line along the track when the timetable planner has run it", () => {
+    // The track bends: 2.6 km along it, though the terminals are closer in a straight line.
+    const stations = [
+      { station_id: "group:a", name: "A", km: 0 },
+      { station_id: "group:b", name: "B", km: 2.6 },
+    ];
+    const e = estimate({
+      railway: railway(),
+      view: railView(),
+      reports: { M1: { ...REPORT, stations } },
+      streetLines: [],
+      prefs: {},
+      prices: UNIT,
+    });
+    const line = e.lines.find((l) => l.id === "rail:M1")!;
+    expect(line.lengthKm).toBeCloseTo(2.6);
+    expect(line.lengthKm).toBeGreaterThan(rail().lines.find((l) => l.id === "rail:M1")!.lengthKm);
+    const days = libraryValue("cost.days_per_year", "*")[1];
+    expect(line.kmPerYear).toBeCloseTo(200 * 2.6 * days);
+  });
+
   it("sizes the fleet, depot and service of a rail line", () => {
     const e = rail();
     const line = e.lines.find((l) => l.id === "rail:M1")!;
