@@ -1200,6 +1200,46 @@
   retrieved: 2026-11-30
   checked_via: direct
 
+- id: flyvbjerg-2005-demand
+  title: "Flyvbjerg, Skamris Holm, Buhl: How (in)accurate are demand forecasts in public works projects? The case of transportation. Journal of the American Planning Association 71(2), 131–146 (2005)"
+  publisher: Taylor & Francis
+  url: https://doi.org/10.1080/01944360508976688
+  licence: © American Planning Association; numbers cited as facts
+  access: paywalled
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Figures as quoted in issue #302 and in Poole and Samuel (2011); the article could not be opened from the build environment."
+
+- id: poole-samuel-2011
+  title: "Poole, R. W., Samuel, P. (2011): Transportation mega-projects and risk (Reason Foundation policy brief), p. 9: rail ridership 39 % below forecast on average, costs 45 % over"
+  publisher: Reason Foundation
+  url: https://reason.org/
+  licence: "© Reason Foundation; numbers cited as facts"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (page cited); not opened again from the build environment."
+
+- id: arndt-2009-texas-rail
+  title: "Arndt, J. C. et al. (2009): Transportation, social and economic impacts of light and commuter rail (Texas Transportation Institute report 0-5652-1): Houston light rail ridership p. 90, San Diego Coaster p. 33"
+  publisher: Texas Transportation Institute
+  url: https://tti.tamu.edu/
+  licence: "Public report of the Texas Department of Transportation; numbers cited as facts"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (pages cited); not opened again from the build environment."
+
+- id: tan-makwasha-2010
+  title: "Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)"
+  publisher: Australasian Transport Research Forum
+  url: https://australasiantransportresearchforum.org.au/
+  licence: "© the authors; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (table and page cited); not opened again from the build environment."
+
 - id: eu-external-costs-2019
   title: "Handbook on the external costs of transport, version 2019 – 1.1 (CE Delft for DG MOVE): average and marginal external costs per vehicle-km by mode"
   publisher: European Commission, DG Mobility and Transport

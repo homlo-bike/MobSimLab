@@ -877,6 +877,17 @@ export const economicsEn = {
   "tnav.appraisal.uncertainty": "Uncertainty and tests",
   "tnav.appraisal.mca": "Multi-criteria analysis",
   "tnav.appraisal.settings": "Appraisal settings",
+  "apr.group.contingency": "Contingency by design stage (cost tables)",
+  "apr.group.ridershipRisk": "Ridership forecast: correction and ramp-up",
+  "apr.group.shadowWage": "Shadow wage: labour at its cost to the economy",
+  "apr.test.ridership-past-rail": "Ridership as in past rail projects: rail lines {share} below the forecast",
+  "apr.sw.demandBelow":
+    "The ENPV reaches 0 with ridership {pct} below the forecast. Past rail projects carried about 40 % less than forecast.",
+  "apr.bd.costsHead": "Costs, present value",
+  "apr.bd.financial": "At prices paid",
+  "apr.bd.economic": "Economic",
+  "apr.bd.wageNote":
+    "The economic costs count the labour share at the shadow wage: {wage} against the wages paid.",
 } as const;
 
 export type EconomicsKey = keyof typeof economicsEn;

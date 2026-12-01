@@ -93,6 +93,36 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    consumption per person at PPP × each fifth's income share × 5), shown next to the benefit-cost ratio. The
    settings label each country value by its source: entered by the planner, open data for the country, a default
    scaled to the country, or the library's default.
+   **Ridership risk (issue #302).** Ex-post studies find rail ridership well below the forecast (Flyvbjerg et
+   al. 2005; Poole and Samuel 2011, p. 9: 39 % below), so the risk is mostly on the downside. Rather than skew
+   the Monte Carlo range, which would lower every result silently, a standard test **ridership as in past rail
+   projects** runs every line at (1 − `appraisal.test.ridership_past_rail`) of its forecast, 0.4 for the rail
+   modes and 0 for the others, and the switching value of ridership is worded as the share below the forecast at
+   which the ENPV reaches 0. An optional `appraisal.forecast_correction` (1; a project setting the Monte Carlo
+   run keeps) scales ridership in every case for a reference class forecast. **Ramp-up**: the users' benefit,
+   fares and vehicle-km saved of operation years 1 to 3 are multiplied by `appraisal.ramp_up.year1`–`year3` (0.75,
+   0.9, 1; Houston light rail carried about 30 % more in its second year, Arndt et al. 2009, p. 90), drawn in the
+   Monte Carlo run with a tornado bar each. This is the one default that changes existing results: counting the
+   full ridership from the day of opening was an omission.
+   **Shadow wage (issue #303).** The labour share of each cost class (`appraisal.labour_share.civil`, `systems`,
+   `vehicles`, `operating`; contingency by stage takes the civil works' share) is valued at the shadow wage
+   factor instead of the conversion factor: economic cost = cost × [(1 − L) × cf + L × swf] (EU guide 2014,
+   section 2.8.5 and annex IV; ADB 2017, paragraphs 87–94). `appraisal.shadow_wage_factor` is a project setting;
+   until the project sets it, labour takes the conversion factor, so no result changes. The change is reported as
+   `wage` and kept inside the capital, uplift and operating present values, and the present values table shows
+   each cost at the prices paid (discounted at the social rate) next to its economic cost. The operator's view is
+   unchanged.
+   **Contingency by design stage (issue #332).** The cost tables' contingency is one range (`cost.contingency_share`,
+   10 / 25 / 45 % of the infrastructure). With `appraisal.contingency.by_stage` on (off by default, so existing
+   projects keep their results) it follows `appraisal.design_stage`, the app's concept, outline and detailed
+   design stages taken as Evans & Peck's strategic, concept and pre-tender stages, with the P50 and P90 shares
+   `appraisal.contingency.p50|p90.<stage>` (Tan and Makwasha 2010, table 2, p. 8). A triangular range from 0
+   cannot reach a P90 more than 2.33 times its median, and the strategic stage asks for 3.3, so the contingency
+   item is lognormal: its low, central and high in the cost tables are the P10 (P50² ÷ P90), P50 and P90 on the
+   central estimate of the infrastructure, the spending keeps it apart from the civil works, and the appraisal
+   draws it as `input.contingency` with its median at the P50 and its 90th percentile at the P90, the life,
+   labour share and domestic share of the civil works, and one tornado bar. The optimism bias uplift stays
+   separate: it corrects the bias of early estimates as a whole, in the economic case only.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on

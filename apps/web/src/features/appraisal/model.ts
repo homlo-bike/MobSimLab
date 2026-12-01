@@ -57,6 +57,16 @@ export const POLICY = new Set([
   "appraisal.time_benefit.method",
   "appraisal.shadow_exchange_rate_factor",
   "appraisal.affordability.trips_month",
+  "appraisal.forecast_correction",
+  "appraisal.shadow_wage_factor",
+  "appraisal.test.ridership_past_rail",
+  "appraisal.contingency.by_stage",
+  "appraisal.contingency.p50.strategic",
+  "appraisal.contingency.p90.strategic",
+  "appraisal.contingency.p50.concept",
+  "appraisal.contingency.p90.concept",
+  "appraisal.contingency.p50.pre_tender",
+  "appraisal.contingency.p90.pre_tender",
 ]);
 
 /**
@@ -170,6 +180,30 @@ export const ROAD_DEATHS = "appraisal.road_deaths.elasticity";
 /** The shadow exchange rate factor on the imported share of costs. */
 export const SERF = "appraisal.shadow_exchange_rate_factor";
 
+/** The planner's factor on the ridership forecast (#302): 1 keeps it. */
+export const FORECAST_CORRECTION = "appraisal.forecast_correction";
+
+/** Ridership in the first, second and third year of operation as a share of the full ridership (#302). */
+export const RAMP_UP = [
+  "appraisal.ramp_up.year1",
+  "appraisal.ramp_up.year2",
+  "appraisal.ramp_up.year3",
+] as const;
+
+/** The share below the forecast that the "ridership as in past rail projects" test takes off, by mode (#302). */
+export const PAST_RAIL = "appraisal.test.ridership_past_rail";
+
+/** The economic cost of labour over the wage paid (#303): 1 counts labour at the wage. */
+export const SHADOW_WAGE = "appraisal.shadow_wage_factor";
+
+/** The labour share of each class of spending, which the shadow wage factor applies to (#303). */
+export const LABOUR_SHARE: Record<"civil" | "systems" | "vehicles" | "operating", string> = {
+  civil: "appraisal.labour_share.civil",
+  systems: "appraisal.labour_share.systems",
+  vehicles: "appraisal.labour_share.vehicles",
+  operating: "appraisal.labour_share.operating",
+};
+
 /** Trips a month of a daily commute, for affordability. */
 export const TRIPS_MONTH = "appraisal.affordability.trips_month";
 
@@ -271,6 +305,71 @@ export function designStage(v: number): 1 | 2 | 3 {
 /** Purpose: the uplift parameter of a design stage, from a picked value of the setting. */
 export function biasKeyOf(stage: number): (typeof OPTIMISM_BIAS)[number] {
   return OPTIMISM_BIAS[designStage(stage) - 1]!;
+}
+
+/** The project setting for contingency by design stage (#332): 0 the cost tables' one range, 1 by stage. */
+export const CONTINGENCY_BY_STAGE = "appraisal.contingency.by_stage";
+
+/** The Evans & Peck stages the app's design stages 1 to 3 are taken as, for the contingency shares. */
+export const CONTINGENCY_STAGES = ["strategic", "concept", "pre_tender"] as const;
+
+/**
+ * Purpose: the contingency of the project's design stage when the setting asks for it (#332): the stage and
+ * the shares of the infrastructure at the 10th, 50th and 90th percentile. The P50 and P90 are the library's
+ * (or the project's own); the P10 follows from a lognormal spread through them (P50² ÷ P90).
+ * Inputs: the project's values. Output: null when contingency by stage is off. No side effects.
+ */
+export function stageContingency(
+  prefs: Record<string, number> | undefined,
+): { stage: (typeof CONTINGENCY_STAGES)[number]; shares: Triple } | null {
+  if (paramValue(CONTINGENCY_BY_STAGE, "*", prefs)[1] < 0.5) return null;
+  const stage = CONTINGENCY_STAGES[designStage(paramValue(DESIGN_STAGE, "*", prefs)[1]) - 1]!;
+  const p50 = Math.max(0, paramValue(`appraisal.contingency.p50.${stage}`, "*", prefs)[1]);
+  const p90 = Math.max(p50, paramValue(`appraisal.contingency.p90.${stage}`, "*", prefs)[1]);
+  return { stage, shares: [p90 > 0 ? (p50 * p50) / p90 : 0, p50, p90] };
+}
+
+/** Purpose: the standard normal quantile of u in (0, 1) (Acklam's rational approximation, error below 1.2e-9). */
+export function normalQuantile(u: number): number {
+  const p = Math.min(1 - 1e-12, Math.max(1e-12, u));
+  const a = [
+    -39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716,
+    2.506628277459239,
+  ];
+  const b = [
+    -54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572,
+  ];
+  const c = [
+    -0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968,
+    2.938163982698783,
+  ];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const lo = 0.02425;
+  if (p < lo) {
+    const q = Math.sqrt(-2 * Math.log(p));
+    return (
+      (((((c[0]! * q + c[1]!) * q + c[2]!) * q + c[3]!) * q + c[4]!) * q + c[5]!) /
+      ((((d[0]! * q + d[1]!) * q + d[2]!) * q + d[3]!) * q + 1)
+    );
+  }
+  if (p > 1 - lo) return -normalQuantile(1 - p);
+  const q = p - 0.5;
+  const r = q * q;
+  return (
+    ((((((a[0]! * r + a[1]!) * r + a[2]!) * r + a[3]!) * r + a[4]!) * r + a[5]!) * q) /
+    (((((b[0]! * r + b[1]!) * r + b[2]!) * r + b[3]!) * r + b[4]!) * r + 1)
+  );
+}
+
+/**
+ * Purpose: a draw of the contingency by design stage: lognormal with its median at the middle value and its
+ * 90th percentile at the high one, so the P50 and P90 follow the stage (a triangular range cannot reach a P90
+ * three times the P50, as the strategic stage asks). Inputs: P10, P50, P90 and a random number in (0, 1).
+ */
+export function lognormalDraw(t: Triple, u: number): number {
+  if (!(t[1] > 0) || !(t[2] > t[1])) return t[1];
+  const sigma = Math.log(t[2] / t[1]) / 1.2815515655446004;
+  return t[1] * Math.exp(sigma * normalQuantile(u));
 }
 
 /** The project setting for the benefit-cost ratio's costs: 0 all economic costs, 1 the net cost to government. */
@@ -543,6 +642,8 @@ export interface Shift {
   growth?: { ridership: number; vot: number };
   /** Multiplies the carbon value of every year (the carbon price switching value). */
   carbon?: number;
+  /** Each line's ridership below the forecast by its mode's share in past rail projects (#302). */
+  pastRail?: boolean;
 }
 
 /** How far the discount rate falls after year 30 and, further, after year 75 (shares a year). */
@@ -575,6 +676,14 @@ export interface Present {
   operating: number;
   /** The imported share of capital and operation at the shadow exchange rate, beyond the official one. */
   shadow: number;
+  /**
+   * The same costs at the prices paid (financial), discounted at the social rate for the side-by-side view:
+   * construction and renewals less residual value without the optimism bias uplift, and operation.
+   */
+  capitalFin: number;
+  operatingFin: number;
+  /** The shadow wage's change to the economic costs (in capital, uplift and operating): negative below 1. */
+  wage: number;
   benefits: number;
   costs: number;
   /** With every benefit, GDP growth from agglomeration (the wider benefit) included. */
@@ -622,6 +731,13 @@ export interface CashYear {
   operating: number;
   /** Economic cost of the imported share of construction, renewals less value left and operation at the shadow exchange rate, beyond the official one (0 at a factor of 1). */
   shadow: number;
+  /**
+   * The labour share (#303) of construction and renewals less the value left without the uplift, of the
+   * uplift, and of operation, at the prices paid.
+   */
+  labourCapital: number;
+  labourUplift: number;
+  labourOperating: number;
   user: number;
   fares: number;
   external: number;
@@ -696,7 +812,10 @@ export function irr(flow: number[]): number | null {
   return (lo + hi) / 2;
 }
 
-const CLASSES = ["civil", "systems", "vehicles"] as const;
+const CLASSES = ["civil", "systems", "vehicles", "contingency"] as const;
+
+/** The class whose life, labour share and spending in the country a class of construction takes. */
+const LIKE = (c: (typeof CLASSES)[number]) => (c === "contingency" ? "civil" : c);
 
 /**
  * Purpose: the cash flow of a set of lines, year by year, on one timeline. Construction is spread evenly over
@@ -727,6 +846,9 @@ export function cashFlow(
       uplift: 0,
       operating: 0,
       shadow: 0,
+      labourCapital: 0,
+      labourUplift: 0,
+      labourOperating: 0,
       user: 0,
       fares: 0,
       external: 0,
@@ -741,7 +863,11 @@ export function cashFlow(
   const { prefs } = input;
   const capexK = shift.capex ?? 1;
   const opexK = shift.opex ?? 1;
-  const demandK = shift.demand ?? 1;
+  // The planner's correction of the forecast scales ridership in every case.
+  const demandK =
+    (shift.demand ?? 1) * Math.max(0, pick(FORECAST_CORRECTION, paramValue(FORECAST_CORRECTION, "*", prefs)));
+  // Ramp-up: the share of the full ridership in each of the first years of operation.
+  const ramp = RAMP_UP.map((k) => Math.min(1, Math.max(0, pick(k, paramValue(k, "*", prefs)))));
   const vot =
     pick("appraisal.vot_growth", paramValue("appraisal.vot_growth", "*", prefs)) + (shift.growth?.vot ?? 0);
   const more = shift.growth?.ridership ?? 0;
@@ -806,19 +932,29 @@ export function cashFlow(
   const biasKey = biasKeyOf(pick(DESIGN_STAGE, paramValue(DESIGN_STAGE, "*", prefs)));
   for (const l of lines) {
     const life = (c: (typeof CLASSES)[number]) =>
-      Math.max(1, pick(`appraisal.life.${c}`, paramValue(`appraisal.life.${c}`, l.mode, prefs)));
+      Math.max(1, pick(`appraisal.life.${LIKE(c)}`, paramValue(`appraisal.life.${LIKE(c)}`, l.mode, prefs)));
     // Early estimates run low: the uplift of the design stage raises construction and renewals.
     const bias = Math.max(0, pick(biasKey, paramValue(biasKey, l.mode, prefs)));
     for (const c of CLASSES) {
-      const base = pick("input.capex", l.spending[c]) * capexK;
+      // Contingency by design stage has a draw of its own; otherwise it is part of the civil works.
+      const spent = c === "contingency" ? l.spending.contingency : l.spending[c];
+      if (!spent) continue;
+      const base = pick(c === "contingency" ? "input.contingency" : "input.capex", spent) * capexK;
       if (!(base > 0)) continue;
       const cost = base * (1 + bias);
       const extra = base * bias;
-      const sk = shadowK(c);
+      const like = LIKE(c);
+      const sk = shadowK(like);
+      const lk = Math.min(
+        1,
+        Math.max(0, pick(LABOUR_SHARE[like], paramValue(LABOUR_SHARE[like], l.mode, prefs))),
+      );
       for (let t = 0; t < build; t++) {
         years[t]!.construction += cost / build;
         years[t]!.uplift += extra / build;
         years[t]!.shadow += (sk * cost) / build;
+        years[t]!.labourCapital += (lk * base) / build;
+        years[t]!.labourUplift += (lk * extra) / build;
       }
       const L = life(c);
       // Bought at the start of operation year 1, then again every L years.
@@ -828,6 +964,8 @@ export function cashFlow(
         years[build + at - 1]!.renewals += cost;
         years[build + at - 1]!.uplift += extra;
         years[build + at - 1]!.shadow += sk * cost;
+        years[build + at - 1]!.labourCapital += lk * base;
+        years[build + at - 1]!.labourUplift += lk * extra;
         bought = at;
       }
       const left = L - (tl.period - bought + 1);
@@ -835,6 +973,8 @@ export function cashFlow(
         years[years.length - 1]!.residual += (cost * left) / L;
         years[years.length - 1]!.uplift -= (extra * left) / L;
         years[years.length - 1]!.shadow -= (sk * cost * left) / L;
+        years[years.length - 1]!.labourCapital -= (lk * base * left) / L;
+        years[years.length - 1]!.labourUplift -= (lk * extra * left) / L;
       }
     }
     // The carbon of building the line, emitted evenly over the years of works.
@@ -853,6 +993,13 @@ export function cashFlow(
       }
     const opex = pick("input.opex", l.spending.operating) * opexK;
     const opexShadow = shadowK("operating") * opex;
+    const opexLabour =
+      Math.min(
+        1,
+        Math.max(0, pick(LABOUR_SHARE.operating, paramValue(LABOUR_SHARE.operating, l.mode, prefs))),
+      ) * opex;
+    // The past rail projects test: the line's mode's share below the forecast.
+    const lineK = shift.pastRail ? 1 - Math.min(1, Math.max(0, paramValue(PAST_RAIL, l.mode, prefs)[1])) : 1;
     // Riders split by previous mode when the run gives them and a region's shares apply.
     const riders = perPersonKm && l.riders ? l.riders : null;
     const ridersK = l.annual[1] > 0 ? pick("ridership", l.annual) / l.annual[1] : 1;
@@ -862,8 +1009,10 @@ export function cashFlow(
       const grow = (1 + l.growth + more) ** (k - 1);
       y.operating += opex;
       y.shadow += opexShadow;
+      y.labourOperating += opexLabour;
       y.gdp += gdp;
-      const scale = l.days * demandK * ridersK * grow;
+      const rampK = (k <= ramp.length ? ramp[k - 1]! : 1) * lineK;
+      const scale = l.days * demandK * ridersK * grow * rampK;
       if (riders && timeFromShares) {
         // Each rider's previous door-to-door time less the new line's, at the run's value of time.
         const saved = riders.personKm * hoursPerKm - riders.hours * (1 - shares!.new);
@@ -876,7 +1025,7 @@ export function cashFlow(
         y.tCar += tCar;
         y.carbonCar += tCar * perTonne(build + k - 1);
       } else if (l.carKmDay !== null) {
-        const carKm = l.carKmDay * l.days * demandK * ridersK * grow;
+        const carKm = l.carKmDay * scale;
         y.external += carKm * extPer * input.perIntl;
         const tCar = (carKm * carKg) / 1000;
         y.tCar += tCar;
@@ -893,7 +1042,7 @@ export function cashFlow(
       const f = fares?.[l.id];
       // The fare revenue table grew with the line's own ridership growth: move it to the scenario's.
       const fareK = more === 0 ? 1 : ((1 + l.growth + more) / (1 + l.growth)) ** (k - 1);
-      if (f) y.fares += (f[k - 1] ?? f[f.length - 1] ?? 0) * demandK * fareK;
+      if (f) y.fares += (f[k - 1] ?? f[f.length - 1] ?? 0) * demandK * fareK * rampK;
     }
   }
   return years;
@@ -923,6 +1072,10 @@ export function present(
       : undefined;
   const rf = one("appraisal.discount.financial");
   const cf = one("appraisal.conversion_factor");
+  // The shadow wage replaces the conversion factor on the labour share: cost × [(1 − L) × cf + L × swf].
+  // Without the project's own factor labour takes the conversion factor like the rest, so nothing changes.
+  const swf = ownValue(prefs, SHADOW_WAGE) ? Math.max(0, one(SHADOW_WAGE)) : cf;
+  const dw = swf - cf;
   const pv = (f: (y: CashYear) => number, r: number) => npv(years.map(f), r, decline);
   const user = pv((y) => y.user, rs);
   const fares = pv((y) => y.fares, rs);
@@ -932,10 +1085,15 @@ export function present(
   const carbonBuild = pv((y) => y.carbonBuild, rs);
   const carbon = carbonCar - carbonService - carbonBuild;
   const gdp = pv((y) => y.gdp, rs);
-  const capital = cf * pv((y) => y.construction + y.renewals - y.residual, rs);
-  const uplift = cf * pv((y) => y.uplift, rs);
-  const operating = cf * pv((y) => y.operating, rs);
+  const labCap = dw ? pv((y) => y.labourCapital, rs) : 0;
+  const labUp = dw ? pv((y) => y.labourUplift, rs) : 0;
+  const labOp = dw ? pv((y) => y.labourOperating, rs) : 0;
+  const capital = cf * pv((y) => y.construction + y.renewals - y.residual, rs) + dw * (labCap + labUp);
+  const uplift = cf * pv((y) => y.uplift, rs) + dw * labUp;
+  const operating = cf * pv((y) => y.operating, rs) + dw * labOp;
   const shadow = cf * pv((y) => y.shadow, rs);
+  const capitalFin = pv((y) => y.construction + y.renewals - y.residual - y.uplift, rs);
+  const operatingFin = pv((y) => y.operating, rs);
   const benefits = user + fares + external + carbon + gdp;
   const costs = capital + operating + shadow;
   const econ = years.map(
@@ -947,7 +1105,8 @@ export function present(
       y.carbonService -
       y.carbonBuild +
       y.gdp -
-      cf * (y.construction + y.renewals - y.residual + y.operating + y.shadow),
+      cf * (y.construction + y.renewals - y.residual + y.operating + y.shadow) -
+      dw * (y.labourCapital + y.labourUplift + y.labourOperating),
   );
   // The operator's view counts the estimate as it stands: the uplift belongs to the economic case only.
   // The ratio's costs: all economic costs, or the net cost to government (fares taken off both sides).
@@ -971,6 +1130,9 @@ export function present(
     uplift,
     operating,
     shadow,
+    capitalFin,
+    operatingFin,
+    wage: dw * (labCap + labUp + labOp),
     benefits,
     costs,
     enpv: benefits - costs,
@@ -1089,6 +1251,8 @@ export interface Scenario {
   rate?: number;
   /** The years of operation of the long period test, for its label. */
   years?: number;
+  /** The share below the forecast of the past rail projects test, for its label. */
+  share?: number;
 }
 
 export interface Appraisal {
@@ -1113,6 +1277,7 @@ const TEST_RATE_GUIDE: Record<(typeof TEST_RATES)[number]["id"], string> = {
 export const INPUT_LABEL: Record<string, string> = {
   "input.capex": "Construction cost (cost tables)",
   "input.opex": "Operating cost (cost tables)",
+  "input.contingency": "Contingency by design stage (cost tables)",
   ridership: "Ridership (benefit tables / demand run)",
   "input.gdp": "GDP growth from agglomeration (benefit tables)",
 };
@@ -1185,7 +1350,13 @@ function tornadoNames(
   const byPrev = region !== null && lines.some((l) => l.riders);
   const ownRegion = region ? `appraisal.prev.share.${region.toLowerCase()}.` : null;
   const timeFromShares = byPrev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
-  const names = ["input.capex", "input.opex", "ridership", "input.gdp"];
+  const names = [
+    "input.capex",
+    ...(lines.some((l) => l.spending.contingency) ? ["input.contingency"] : []),
+    "input.opex",
+    "ridership",
+    "input.gdp",
+  ];
   const biasKey = biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1]);
   const set = carbonSetOf(paramValue(CARBON_SET, "*", prefs)[1]);
   const carbonKeys = new Set<string>(set.value ? [set.value, set.growth] : []);
@@ -1207,7 +1378,9 @@ function tornadoNames(
       if (key.startsWith("appraisal.prev.share.") && !key.startsWith(ownRegion!)) continue;
       if (key.startsWith("appraisal.prev.speed.") && !timeFromShares) continue;
     }
-    if (key === TRIPS_MONTH) continue;
+    if (key === TRIPS_MONTH || key === SHADOW_WAGE || key === FORECAST_CORRECTION) continue;
+    // The contingency shares enter through the cost tables' contingency, varied as one input.
+    if (key.startsWith("appraisal.contingency.")) continue;
     names.push(key);
   }
   return lines.length ? names : [];
@@ -1258,7 +1431,11 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
   const mcPick =
     (u: (name: string) => number): Pick =>
     (name, t) =>
-      POLICY.has(name) ? t[1] : triangular(t, u(name));
+      POLICY.has(name)
+        ? t[1]
+        : name === "input.contingency"
+          ? lognormalDraw(t, u(name))
+          : triangular(t, u(name));
   const rows: AppraisalRow[] = rowsOf.map((s) => {
     const c = run(s.lines, central, centralFares(central));
     const runs = us.map((u, d) => run(s.lines, mcPick(u), fareRuns[d] ?? null));
@@ -1376,6 +1553,19 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     { id: "capex20", label: "Construction cost +20 %", result: run(all, central, cf, { capex: 1.2 }).result },
     { id: "capex40", label: "Construction cost +40 %", result: run(all, central, cf, { capex: 1.4 }).result },
     { id: "demand-20", label: "Ridership −20 %", result: run(all, central, cf, { demand: 0.8 }).result },
+    // Every rail line carrying what past rail projects carried, against their forecasts (#302).
+    ...(all.some((l) => l.shown && paramValue(PAST_RAIL, l.mode, input.prefs)[1] > 0)
+      ? [
+          {
+            id: "ridership-past-rail",
+            label: "Ridership as in past rail projects",
+            result: run(all, central, cf, { pastRail: true }).result,
+            share: Math.max(
+              ...all.filter((l) => l.shown).map((l) => paramValue(PAST_RAIL, l.mode, input.prefs)[1]),
+            ),
+          },
+        ]
+      : []),
     { id: "delay2", label: "Opening 2 years later", result: run(all, central, cf, { delay: 2 }).result },
     { id: "opex10", label: "Operating cost +10 %", result: run(all, central, cf, { opex: 1.1 }).result },
     // Things that move together: ridership growth and the growth of the value of time, both up or both down.
@@ -1569,7 +1759,8 @@ export function valueSource(
   if (key.startsWith("appraisal.external.") || key === BUS_AIR)
     return own ? "planner" : incomeKnown ? "scaled" : "default";
   if (key === ROAD_DEATHS) return country?.roadDeaths && country.roadDeathsEu ? "country" : "default";
-  if (key.startsWith("appraisal.prev.share.") || key === SERF) return own ? "planner" : "default";
+  if (key.startsWith("appraisal.prev.share.") || key === SERF || key === SHADOW_WAGE)
+    return own ? "planner" : "default";
   if (key.startsWith("appraisal.discount.social")) return own ? "planner" : "country";
   return null;
 }
@@ -1597,7 +1788,11 @@ export function appraisalSettingGroups(
     },
     {
       title: "apr.group.testRates",
-      keys: [...TEST_GROWTH, TEST_PERIOD, ...TEST_RATES.map((r) => r.key)],
+      keys: [...TEST_GROWTH, TEST_PERIOD, ...TEST_RATES.map((r) => r.key), PAST_RAIL],
+    },
+    {
+      title: "apr.group.ridershipRisk",
+      keys: [FORECAST_CORRECTION, ...RAMP_UP],
     },
     {
       title: "apr.group.bcr",
@@ -1606,6 +1801,20 @@ export function appraisalSettingGroups(
     {
       title: "apr.group.optimismBias",
       keys: [DESIGN_STAGE, ...OPTIMISM_BIAS],
+    },
+    {
+      title: "apr.group.shadowWage",
+      keys: [SHADOW_WAGE, ...Object.values(LABOUR_SHARE)],
+    },
+    {
+      title: "apr.group.contingency",
+      keys: [
+        CONTINGENCY_BY_STAGE,
+        ...CONTINGENCY_STAGES.flatMap((s) => [
+          `appraisal.contingency.p50.${s}`,
+          `appraisal.contingency.p90.${s}`,
+        ]),
+      ],
     },
     {
       title: "apr.group.lives",

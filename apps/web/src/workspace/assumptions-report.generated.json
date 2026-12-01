@@ -25,6 +25,12 @@
    "url": "https://www.adb.org/documents/guidelines-economic-analysis-projects",
    "access": "free"
   },
+  "arndt-2009-texas-rail": {
+   "title": "Arndt, J. C. et al. (2009): Transportation, social and economic impacts of light and commuter rail (Texas Transportation Institute report 0-5652-1): Houston light rail ridership p. 90, San Diego Coaster p. 33",
+   "publisher": "Texas Transportation Institute",
+   "url": "https://tti.tamu.edu/",
+   "access": "free"
+  },
   "bathtrams-uk-costs": {
    "title": "Bath Trams: UK tram track installation costs (£20–30 million per route-km) and German extension costs per km",
    "publisher": "Bath Trams",
@@ -287,6 +293,12 @@
    "title": "Flyvbjerg, Skamris Holm, Buhl: How common and how large are cost overruns in transport infrastructure projects? Transport Reviews 23(1), 71–88 (2003)",
    "publisher": "Taylor & Francis",
    "url": "https://doi.org/10.1080/01441640309904",
+   "access": "paywalled"
+  },
+  "flyvbjerg-2005-demand": {
+   "title": "Flyvbjerg, Skamris Holm, Buhl: How (in)accurate are demand forecasts in public works projects? The case of transportation. Journal of the American Planning Association 71(2), 131–146 (2005)",
+   "publisher": "Taylor & Francis",
+   "url": "https://doi.org/10.1080/01944360508976688",
    "access": "paywalled"
   },
   "fta-c9030": {
@@ -613,6 +625,12 @@
    "url": "https://www.placer.ca.gov/",
    "access": "free"
   },
+  "poole-samuel-2011": {
+   "title": "Poole, R. W., Samuel, P. (2011): Transportation mega-projects and risk (Reason Foundation policy brief), p. 9: rail ridership 39 % below forecast on average, costs 45 % over",
+   "publisher": "Reason Foundation",
+   "url": "https://reason.org/",
+   "access": "free"
+  },
   "railfuture-step-gap": {
    "title": "Railfuture presentation on step-free access (TSI PRM and GB NTSN level boarding defined as horizontal gap ≤ 75 mm and vertical step ≤ 50 mm)",
    "publisher": "Railfuture",
@@ -695,6 +713,12 @@
    "title": "TAG unit M3.1: Highway Assignment Modelling, convergence criteria (relative gap)",
    "publisher": "UK Department for Transport",
    "url": "https://www.gov.uk/government/publications/tag-unit-m3-1-highway-assignment-modelling",
+   "access": "free"
+  },
+  "tan-makwasha-2010": {
+   "title": "Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)",
+   "publisher": "Australasian Transport Research Forum",
+   "url": "https://australasiantransportresearchforum.org.au/",
    "access": "free"
   },
   "tcqsm3": {
@@ -4005,6 +4029,332 @@
       "mobsimlab-derivation"
      ],
      "rationale": "Two trips a working day for 20 to 26 days a month; 22 days is a five-day week."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.test.ridership_past_rail": {
+   "used_by": [
+    "appraisal: standard tests"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "The evidence on forecasts that turned out too high is for rail. Buses, ropeways and ferries keep their forecast in this test; set a share here to include them."
+    },
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "flyvbjerg-2005-demand",
+      "poole-samuel-2011"
+     ],
+     "rationale": "Flyvbjerg, Skamris Holm and Buhl (2005) found rail ridership about half of the forecast on average; Poole and Samuel (2011, p. 9), citing Flyvbjerg's projects, give 39 % below the forecast. The test runs the result with every rail line's ridership 40 % below the forecast, next to the −20 % test of all lines. The switching value of ridership shows how far below the forecast the ENPV reaches 0."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "tram": 1,
+    "light_rail": 1,
+    "metro": 1,
+    "commuter_rail": 1,
+    "regional_rail": 1,
+    "long_distance_rail": 1,
+    "high_speed_rail": 1
+   }
+  },
+  "appraisal.forecast_correction": {
+   "used_by": [
+    "appraisal: ENPV, BCR, fares"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Your choice, for a reference class forecast: 1 keeps the forecast of the benefit tables or the demand run. A value below 1 scales the ridership, users' benefit, fares and vehicle-km saved in every case, for example 0.6 for a rail line if you expect it to carry what past rail projects carried (Poole and Samuel 2011, p. 9: 39 % below the forecast). The Monte Carlo run keeps it fixed."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.ramp_up.year1": {
+   "used_by": [
+    "appraisal: users' benefit, fares, vehicle-km saved"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "arndt-2009-texas-rail",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "New lines take a few years to reach their full ridership while people change where and how they travel. Houston's light rail carried about 30 % more in its second year than in its first (Arndt et al. 2009, p. 90), so the first year is about three quarters of the second. Applied to the users' benefit, fare revenue and the vehicle-km saved; 1 counts the full ridership from opening, as before."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.ramp_up.year2": {
+   "used_by": [
+    "appraisal: users' benefit, fares, vehicle-km saved"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "arndt-2009-texas-rail",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Ridership still grows in the second year: San Diego's Coaster commuter rail went from 0.7 to 1.5 million a year over its first ten years (Arndt et al. 2009, p. 33), most of it early. An estimate between the first year and the full ridership."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.ramp_up.year3": {
+   "used_by": [
+    "appraisal: users' benefit, fares, vehicle-km saved"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "From the third year the line is taken to carry its full ridership. From the fourth year on, ridership grows only with the yearly growth of the fare revenue table."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.shadow_wage_factor": {
+   "used_by": [
+    "appraisal: economic costs"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "eu-cba-guide-2014",
+      "adb-economic-analysis-2017"
+     ],
+     "rationale": "Your choice: the economic cost of labour over the wage paid, where unemployment or underemployment is high. It replaces the conversion factor on the labour share of costs once you set it; until then labour takes the conversion factor like every other cost, so nothing changes. 1 counts labour at the wage paid, as the ADB guidelines (2017, paragraph 94) advise for skilled labour. The EU guide (2014, section 2.8.5, p. 58) gives the shortcut W × (1 − t) × (1 − u), with t the income tax rate and u the regional unemployment rate, for unskilled construction labour, and factors of 0.99, 0.80, 0.62 and 0.54 for EU regions by labour market (Annex IV, table IV.1, p. 317); the ADB's illustrations give 0.80 and 0.66 (appendix 8). The Monte Carlo run keeps it fixed."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.labour_share.civil": {
+   "used_by": [
+    "appraisal: shadow wage"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "eu-cba-guide-2014",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "The share of the cost paid as wages on site. Civil works are the most labour-intensive part of a transport project, more so where machinery is dear and labour cheap. The EU guide's tram case study derives its conversion factors from the labour share of costs (2014, p. 138, note 144) without giving the shares. Only counts when the shadow wage factor is not 1."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.labour_share.systems": {
+   "used_by": [
+    "appraisal: shadow wage"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Systems are mostly bought equipment, installed by specialists who are usually skilled. Only counts when the shadow wage factor is not 1."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.labour_share.vehicles": {
+   "used_by": [
+    "appraisal: shadow wage"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Vehicles are usually built abroad and bought ready; the local labour is delivery and commissioning. Only counts when the shadow wage factor is not 1."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.labour_share.operating": {
+   "used_by": [
+    "appraisal: shadow wage"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Drivers, maintenance staff and overheads are the largest part of operating a bus or rail service; energy, parts and insurance are the rest. Only counts when the shadow wage factor is not 1."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.contingency.by_stage": {
+   "used_by": [
+    "construction cost: contingency"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "secondary",
+     "sources": [
+      "tan-makwasha-2010"
+     ],
+     "rationale": "Your choice. Off (0), the cost tables' contingency is one range whatever the design stage (10, 25 and 45 % of the infrastructure). On (1), the contingency follows the design stage: the P50 and P90 shares of the Evans & Peck guidance (Tan and Makwasha 2010, table 2, p. 8), with the app's concept, outline and detailed design stages taken as Evans & Peck's strategic, concept and pre-tender stages. The Monte Carlo run then draws the contingency so that its median is the P50 share and its 90th percentile the P90 share. Contingency covers the known risks of the estimate itself; the optimism bias uplift corrects the bias of early estimates as a whole, in the economic results only, so the two are not the same allowance."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.contingency.p50.strategic": {
+   "used_by": [
+    "construction cost: contingency"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "tan-makwasha-2010"
+     ],
+     "rationale": "Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 10–20 % at P50 for the strategic stage; the middle of the range is used. Applies to the concept stage of the app (1) when contingency by design stage is on."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.contingency.p90.strategic": {
+   "used_by": [
+    "construction cost: contingency"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "tan-makwasha-2010"
+     ],
+     "rationale": "Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 40–60 % at P90 for the strategic stage; the middle of the range is used. Applies to the concept stage of the app (1) when contingency by design stage is on."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.contingency.p50.concept": {
+   "used_by": [
+    "construction cost: contingency"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "tan-makwasha-2010"
+     ],
+     "rationale": "Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 10–15 % at P50 for the concept stage; the middle of the range is used. Applies to the outline design stage of the app (2) when contingency by design stage is on."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.contingency.p90.concept": {
+   "used_by": [
+    "construction cost: contingency"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "tan-makwasha-2010"
+     ],
+     "rationale": "Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 25–40 % at P90 for the concept stage; the middle of the range is used. Applies to the outline design stage of the app (2) when contingency by design stage is on."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.contingency.p50.pre_tender": {
+   "used_by": [
+    "construction cost: contingency"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "tan-makwasha-2010"
+     ],
+     "rationale": "Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 3–7 % at P50 for the pre-tender stage; the middle of the range is used. Applies to the detailed design stage of the app (3) when contingency by design stage is on."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.contingency.p90.pre_tender": {
+   "used_by": [
+    "construction cost: contingency"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "tan-makwasha-2010"
+     ],
+     "rationale": "Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 5–15 % at P90 for the pre-tender stage; the middle of the range is used. Applies to the detailed design stage of the app (3) when contingency by design stage is on."
     }
    ],
    "modes": {

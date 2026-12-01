@@ -9,6 +9,7 @@ import {
   appraisalLines,
   buildQuantities,
   countryFacts,
+  mcaLines,
   withEnergyAndBuild,
 } from "../src/features/appraisal/inputs";
 import {
@@ -25,6 +26,10 @@ import {
   paramValue,
   present,
   socialRateKey,
+  POLICY,
+  stageContingency,
+  lognormalDraw,
+  normalQuantile,
   TEST_GROWTH,
   tonnesOf,
   transferFactor,
@@ -64,6 +69,13 @@ function line(over: Partial<AppraisalLine> = {}): AppraisalLine {
   };
 }
 
+/** Full ridership from the first year of operation (no ramp-up, #302), so earlier hand-checked numbers hold. */
+const FULL_FROM_OPENING: Record<string, number> = {
+  "appraisal.ramp_up.year1": 1,
+  "appraisal.ramp_up.year2": 1,
+  "appraisal.ramp_up.year3": 1,
+};
+
 /** Settings that make the arithmetic easy: 1 year of works, 10 of operation, 10 % / 5 %, no growth. */
 const PREFS: Record<string, number> = {
   "appraisal.build_years": 1,
@@ -79,6 +91,7 @@ const PREFS: Record<string, number> = {
   "appraisal.vot_growth": 0,
   // Detailed design: no optimism bias uplift, so the costs are the cost tables' own.
   "appraisal.design_stage": 3,
+  ...FULL_FROM_OPENING,
 };
 
 const input = (lines: AppraisalLine[], prefs = PREFS): AppraisalInput => ({
@@ -243,6 +256,7 @@ describe("worked example", () => {
     "appraisal.conversion_factor": 1,
     "appraisal.vot_growth": 0,
     "appraisal.design_stage": 3,
+    ...FULL_FROM_OPENING,
   };
   const at = (income: string, own: Record<string, number> = {}) => {
     const inp = { ...input(example, { ...prefs, ...own }), income };
@@ -440,6 +454,7 @@ describe("worked example: the project's country and greenhouse gases", () => {
     "appraisal.conversion_factor": 1,
     "appraisal.vot_growth": 0,
     "appraisal.design_stage": 3,
+    ...FULL_FROM_OPENING,
     "appraisal.start_year": 2029,
     // Only air pollution, so the transfer is easy to follow.
     "appraisal.external.air_pollution": 0.01,
@@ -599,6 +614,7 @@ describe("worked example: what riders used before (#313, #335)", () => {
     "appraisal.conversion_factor": 1,
     "appraisal.vot_growth": 0,
     "appraisal.design_stage": 3,
+    ...FULL_FROM_OPENING,
     "appraisal.start_year": 2029,
     "appraisal.carbon.set": 4,
     "appraisal.external.air_pollution": 0.01,
@@ -791,6 +807,212 @@ describe("worked example: what riders used before (#313, #335)", () => {
     const old = appraise(inp([{ ...tram, riders: null }]), 20).notes;
     expect(inEnglish(old).join(" ")).toMatch(/Run the demand model again/);
     expect(inEnglish(appraise(inp([tram]), 20).notes).join(" ")).not.toMatch(/region|again/);
+  });
+});
+
+describe("worked example: ridership risk and the shadow wage (#302, #303)", () => {
+  // The first worked example: 1,000 of civil works in one year, 10 a year to run, 0.2 a weekday of users'
+  // benefit on 300 weekdays: 60 a year. No discounting in year 1 (the works).
+  const tram = line({
+    spending: { civil: flat(1000), systems: Z, vehicles: Z, operating: flat(10) },
+    userDay: 0.2,
+  });
+  const bus = line({ id: "street:0", mode: "bus", spending: tram.spending, userDay: 0.2 });
+  const prefs: Record<string, number> = {
+    "appraisal.build_years": 1,
+    "appraisal.period_years": 40,
+    "appraisal.life.civil": 40,
+    "appraisal.conversion_factor": 1,
+    "appraisal.vot_growth": 0,
+    "appraisal.design_stage": 3,
+  };
+  const inp = (lines: AppraisalLine[], own: Record<string, number> = {}): AppraisalInput =>
+    input(lines, { ...prefs, ...own });
+  const tl = { build: 1, period: 40 };
+  const user = (own: Record<string, number> = {}) =>
+    cashFlow(inp([tram], own), [tram], central, null, tl).map((y) => y.user);
+
+  it("builds ridership up over the first three years of operation", () => {
+    expect(libraryValue("appraisal.ramp_up.year1")[1]).toBe(0.75);
+    expect(libraryValue("appraisal.ramp_up.year2")[1]).toBe(0.9);
+    expect(libraryValue("appraisal.ramp_up.year3")[1]).toBe(1);
+    const u = user();
+    expect(u[0]).toBe(0);
+    expect(u[1]).toBeCloseTo(45, 9);
+    expect(u[2]).toBeCloseTo(54, 9);
+    expect(u[3]).toBeCloseTo(60, 9);
+    expect(u[40]).toBeCloseTo(60, 9);
+    // Set to 1, the full ridership counts from opening, as before.
+    expect(user(FULL_FROM_OPENING)[1]).toBeCloseTo(60, 9);
+    // Fares and the car-km saved follow the same shares.
+    const withCars = line({ ...tram, carKmDay: 1000 });
+    const ys = cashFlow(
+      inp([withCars], {
+        "appraisal.external.air_pollution": 0.01,
+        "appraisal.external.noise": 0,
+        "appraisal.external.accidents": 0,
+        "appraisal.external.congestion": 0,
+      }),
+      [withCars],
+      central,
+      { "rail:a": [100, 100, 100, 100] },
+      tl,
+    );
+    expect(ys[1]!.fares).toBeCloseTo(75, 9);
+    expect(ys[2]!.fares).toBeCloseTo(90, 9);
+    expect(ys[3]!.fares).toBeCloseTo(100, 9);
+    expect(ys[1]!.external).toBeCloseTo(1000 * 300 * 0.01 * 0.75, 9);
+  });
+
+  it("scales the forecast by the planner's correction, 1 by default", () => {
+    expect(libraryValue("appraisal.forecast_correction")[1]).toBe(1);
+    const u = user({ ...FULL_FROM_OPENING, "appraisal.forecast_correction": 0.6 });
+    expect(u[1]).toBeCloseTo(36, 9);
+    // It is the planner's choice: the Monte Carlo run keeps it.
+    expect(POLICY.has("appraisal.forecast_correction")).toBe(true);
+  });
+
+  it("tests ridership as in past rail projects: rail lines 40 % below the forecast", () => {
+    expect(libraryValue("appraisal.test.ridership_past_rail", "tram")[1]).toBe(0.4);
+    expect(libraryValue("appraisal.test.ridership_past_rail", "bus")[1]).toBe(0);
+    const a = appraise(inp([tram, bus], FULL_FROM_OPENING), 20);
+    const base = a.tests.find((x) => x.id === "base")!.result;
+    const past = a.tests.find((x) => x.id === "ridership-past-rail")!;
+    expect(past.share).toBe(0.4);
+    // The tram's 60 a year falls to 36; the bus keeps its 60.
+    const both = present(
+      cashFlow(inp([tram, bus], FULL_FROM_OPENING), [tram, bus], central, null, tl),
+      central,
+      inp([tram, bus], FULL_FROM_OPENING),
+      [tram, bus],
+    );
+    expect(past.result.user).toBeCloseTo(both.user * 0.8, 6);
+    expect(base.user).toBeCloseTo(both.user, 6);
+    // A project without rail lines has no such test.
+    expect(
+      appraise(inp([bus], FULL_FROM_OPENING), 20).tests.some((x) => x.id === "ridership-past-rail"),
+    ).toBe(false);
+  });
+
+  it("charges the labour share at the shadow wage, in the economic case only", () => {
+    const own = {
+      ...FULL_FROM_OPENING,
+      "appraisal.shadow_wage_factor": 0.6,
+      "appraisal.labour_share.civil": 0.4,
+      "appraisal.labour_share.operating": 0.5,
+    };
+    const p = present(cashFlow(inp([tram], own), [tram], central, null, tl), central, inp([tram], own), [
+      tram,
+    ]);
+    const base = present(
+      cashFlow(inp([tram], FULL_FROM_OPENING), [tram], central, null, tl),
+      central,
+      inp([tram], FULL_FROM_OPENING),
+      [tram],
+    );
+    // 1,000 × (0.6 × 1 + 0.4 × 0.6) = 840; 10 a year × (0.5 + 0.5 × 0.6) = 8 a year.
+    expect(p.capital).toBeCloseTo(840, 6);
+    expect(p.operating).toBeCloseTo(base.operating * 0.8, 6);
+    expect(p.wage).toBeCloseTo(-160 - base.operating * 0.2, 6);
+    expect(p.costs).toBeCloseTo(base.costs + p.wage, 6);
+    // The financial costs stay as paid, side by side with the economic ones.
+    expect(p.capitalFin).toBeCloseTo(1000, 6);
+    expect(p.operatingFin).toBeCloseTo(base.operating, 6);
+    expect(p.fnpv).toBeCloseTo(base.fnpv, 9);
+    // Without a factor of its own, labour takes the conversion factor like the rest: nothing changes.
+    expect(libraryValue("appraisal.shadow_wage_factor")[1]).toBe(1);
+    expect(base.wage).toBe(0);
+    const half = { ...FULL_FROM_OPENING, "appraisal.conversion_factor": 0.5 };
+    const h = present(cashFlow(inp([tram], half), [tram], central, null, tl), central, inp([tram], half), [
+      tram,
+    ]);
+    expect(h.capital).toBeCloseTo(500, 6);
+    expect(h.wage).toBe(0);
+    // With a conversion factor, the shadow wage replaces it on the labour share only.
+    const cf = {
+      ...FULL_FROM_OPENING,
+      "appraisal.conversion_factor": 0.9,
+      "appraisal.shadow_wage_factor": 0.9,
+    };
+    const q = present(cashFlow(inp([tram], cf), [tram], central, null, tl), central, inp([tram], cf), [tram]);
+    expect(q.capital).toBeCloseTo(900, 6);
+    expect(q.wage).toBeCloseTo(0, 9);
+  });
+
+  it("puts the settings in their groups and keeps the shadow wage out of the tornado chart", () => {
+    const groups = appraisalSettingGroups("UMC");
+    const keys = (title: string) => groups.find((g) => g.title === title)!.keys;
+    expect(keys("apr.group.ridershipRisk")).toEqual([
+      "appraisal.forecast_correction",
+      "appraisal.ramp_up.year1",
+      "appraisal.ramp_up.year2",
+      "appraisal.ramp_up.year3",
+    ]);
+    expect(keys("apr.group.shadowWage")[0]).toBe("appraisal.shadow_wage_factor");
+    expect(keys("apr.group.testRates")).toContain("appraisal.test.ridership_past_rail");
+    const names = appraise(inp([tram], { "appraisal.shadow_wage_factor": 0.6 }), 20).tornado.map(
+      (b) => b.name,
+    );
+    expect(names).toContain("appraisal.ramp_up.year1");
+    expect(names).toContain("appraisal.labour_share.civil");
+    expect(names).not.toContain("appraisal.shadow_wage_factor");
+  });
+});
+
+describe("contingency by design stage (#332)", () => {
+  it("is off by default and takes the stage's P50 and P90 when on", () => {
+    expect(stageContingency({})).toBeNull();
+    expect(libraryValue("appraisal.contingency.by_stage")[1]).toBe(0);
+    const on = (stage: number) =>
+      stageContingency({ "appraisal.contingency.by_stage": 1, "appraisal.design_stage": stage });
+    expect(on(1)!.stage).toBe("strategic");
+    expect(on(1)!.shares[1]).toBeCloseTo(0.15, 9);
+    expect(on(1)!.shares[2]).toBeCloseTo(0.5, 9);
+    expect(on(1)!.shares[0]).toBeCloseTo(0.045, 9);
+    expect(on(2)!.stage).toBe("concept");
+    expect(on(2)!.shares[1]).toBeCloseTo(0.125, 9);
+    expect(on(2)!.shares[2]).toBeCloseTo(0.325, 9);
+    expect(on(3)!.stage).toBe("pre_tender");
+    expect(on(3)!.shares[1]).toBeCloseTo(0.05, 9);
+    expect(on(3)!.shares[2]).toBeCloseTo(0.1, 9);
+  });
+
+  it("draws the contingency with its median at the P50 and its 90th percentile at the P90", () => {
+    const t: Triple = [45, 150, 500];
+    expect(lognormalDraw(t, 0.5)).toBeCloseTo(150, 6);
+    expect(lognormalDraw(t, 0.9)).toBeCloseTo(500, 4);
+    expect(lognormalDraw(t, 0.1)).toBeCloseTo(45, 4);
+    expect(normalQuantile(0.975)).toBeCloseTo(1.959964, 5);
+    // A triangular range from 0 cannot reach a P90 above 2.33 times its median; the stage asks for 3.3.
+    expect(500 / 150).toBeGreaterThan((1 / (1 - Math.sqrt(0.5))) * (1 - Math.sqrt(0.1)));
+  });
+
+  it("counts the contingency as construction, so the P50 and P90 cost follow the stage", () => {
+    const tram = line({
+      spending: {
+        civil: flat(1000),
+        systems: Z,
+        vehicles: Z,
+        operating: flat(10),
+        contingency: [45, 150, 500],
+      },
+    });
+    const a = appraise(input([tram]), 400);
+    const total = a.rows.find((r) => r.scope === "total")!;
+    // Medium case: 1,000 and the P50 of 150, with the value left of civil works.
+    const without = appraise(input([line({ spending: { ...tram.spending, contingency: undefined } })]), 20);
+    expect(total.central.capital).toBeCloseTo(
+      without.rows.find((r) => r.scope === "total")!.central.capital * 1.15,
+      6,
+    );
+    // The draws: P50 near 1,150 and P90 near 1,500.
+    expect(total.capex[1]).toBeGreaterThan(1120);
+    expect(total.capex[1]).toBeLessThan(1180);
+    expect(total.capex[3]).toBeGreaterThan(1400);
+    expect(total.capex[3]).toBeLessThan(1600);
+    expect(a.tornado.map((b) => b.name)).toContain("input.contingency");
+    // The construction cost the multi-criteria analysis scores includes it.
+    expect(mcaLines([tram], new Map(), null)[0]!.values.construction_cost).toBeCloseTo(1150, 6);
   });
 });
 

@@ -119,7 +119,11 @@ export function mcaLines(
           jobs: gain(["jobs"]),
           education: gain(["school", "university"]),
           healthcare: gain(["hospital", "clinic"]),
-          construction_cost: l.spending.civil[1] + l.spending.systems[1] + l.spending.vehicles[1],
+          construction_cost:
+            l.spending.civil[1] +
+            l.spending.systems[1] +
+            l.spending.vehicles[1] +
+            (l.spending.contingency?.[1] ?? 0),
         },
       };
     });
@@ -135,7 +139,10 @@ export function uncostedLines(lines: readonly AppraisalLine[]): AppraisalLine[] 
   return lines.filter((l) => {
     const s = l.spending;
     return (
-      l.shown && sum(l.annual) > 0 && sum(s.civil) + sum(s.systems) + sum(s.vehicles) + sum(s.operating) === 0
+      l.shown &&
+      sum(l.annual) > 0 &&
+      sum(s.civil) + sum(s.systems) + sum(s.vehicles) + sum(s.operating) + sum(s.contingency ?? [0, 0, 0]) ===
+        0
     );
   });
 }
