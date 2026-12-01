@@ -719,7 +719,8 @@ export const economicsUz = {
   "apr.col.project": "Ushbu loyiha",
   "apr.buildRun": "Qurilish + ekspluatatsiya",
   "apr.bd.user": "Foydalanuvchi foydasi: tejalgan vaqt, qulaylik va pul (talab ishga tushirilishi)",
-  "apr.bd.external": "Kamroq avtomobil haydash: iqlim, havo, shovqin, baxtsiz hodisalar, tirbandlik",
+  "apr.bd.external":
+    "Tejalgan avtomobil-km: havo, shovqin, baxtsiz hodisalar va tirbandlik, mamlakatga moslangan; yangi dizel avtobuslarning havoni ifloslantirishi ayirilgan",
   "apr.bd.capital": "Qurilish va yangilash, ayiruv qoldiq qiymat",
   "apr.bd.title": "Foyda va xarajatlar, barcha yo‘nalishlar",
   "apr.bd.note":
@@ -785,4 +786,45 @@ export const economicsUz = {
   "tnav.appraisal.uncertainty": "Noaniqlik va sinovlar",
   "tnav.appraisal.mca": "Ko‘p mezonli tahlil",
   "tnav.appraisal.settings": "Baholash sozlamalari",
+  "apr.perBusKm": "bir avtobus-km uchun {v}",
+  "apr.perBusKmUnit": "bir dizel avtobus-km uchun {currency}",
+  "apr.perTonne": "bir tonna CO2e uchun {v}",
+  "apr.perTonneUnit": "2030-yilda bir tonna CO2e uchun {currency} (ayirboshlash kursi)",
+  "apr.item.carbon": "Iqlim, sof",
+  "apr.bd.carbonCar": "Iqlim: tejalgan avtomobil-km issiqxona gazlari",
+  "apr.bd.carbonService": "Iqlim: yangi xizmatning elektr va yoqilg‘i chiqindilari",
+  "apr.bd.carbonBuild": "Iqlim: liniyani qurish chiqindilari",
+  "apr.col.carbon": "Iqlim, sof",
+  "apr.carbon.tonnes":
+    "Davr davomidagi issiqxona gazlari: sof {net} t CO2e tejaldi (tejalgan avtomobil-km hisobiga {car} t, yangi xizmat chiqargan {service} t va qurilishning {build} t ayirilgan); foydalanishning birinchi yilida sof {year} t.",
+  "apr.carbon.payback": "Qurilish uglerodi {years} yil foydalanishdan keyin qoplanadi.",
+  "apr.carbon.noPayback": "Qurilish uglerodi baholash davri ichida qoplanmaydi.",
+  "apr.note.noEnergy":
+    "Yangi xizmatning o‘z chiqindilari hisoblanmagan: tarmoq jadvallarida Energiya va chiqindilar jadvalini yoqing.",
+  "apr.sw.carbon": "Uglerod qiymati: tejalgan sof tonnalar",
+  "apr.sw.carbonAt": "2030-yilda tonnasi uchun {now} o‘rniga {at}",
+  "apr.group.transfer": "Yevropa qiymatlarini loyiha mamlakatiga moslash",
+  "apr.group.carbon": "Issiqxona gazlari: uglerod qiymati va yangi xizmat chiqindilari",
+  "apr.group.buildCarbon": "Issiqxona gazlari: qurilish",
+  "apr.carbonSet.1": "Jahon banki, pastdan yuqorigacha",
+  "apr.carbonSet.2": "UK DESNZ",
+  "apr.carbonSet.3": "Yevropa investitsiya banki",
+  "apr.carbonSet.4": "Yo‘q (US DOT amaliyoti)",
+  "apr.choice.buildCarbon.0": "Hisobga olinmaydi",
+  "apr.choice.buildCarbon.1": "Hisobga olinadi",
+  "apr.carbonApplies": "bu loyiha ishlatadigan uglerod qiymati",
+  "apr.carbonNotUsed": "bu uglerod qiymati bilan ishlatilmaydi",
+  "apr.buildCarbonOff": "ishlatilmaydi: qurilish uglerodi hisobga olinmagan",
+  "apr.transferNote": "mamlakat daromadi uchun × {factor} = {value}",
+  "apr.transferOwn": "o‘z qiymatingiz: moslanmaydi",
+  "apr.countryIncome":
+    "Loyiha mamlakatining aholi jon boshiga YaIMi {country} xalqaro $, YeIda {eu} (nisbat {ratio}, Jahon banki); Yevropa tashqi xarajatlari shunga ko‘ra moslanadi.",
+  "apr.countryIncomeNone":
+    "Mamlakatning aholi jon boshiga YaIMi noma’lum, shuning uchun tashqi xarajatlar Yevropa qiymatlarida qoladi.",
+  "apr.gridFrom.project":
+    "Yangi xizmat elektri sizning kVt·soat uchun {value} kg CO2e qiymatingiz bilan hisoblanadi.",
+  "apr.gridFrom.country":
+    "Yangi xizmat elektri mamlakat elektr tarmog‘i bilan hisoblanadi, kVt·soat uchun {value} kg CO2e (Our World in Data, Ember ma’lumotlari).",
+  "apr.gridFrom.library":
+    "Mamlakat elektr tarmog‘i noma’lum, shuning uchun yangi xizmat elektri kutubxonaning kVt·soat uchun {value} kg CO2e qiymati bilan hisoblanadi.",
 } satisfies EconomicsMessages;

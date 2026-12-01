@@ -466,4 +466,6 @@ export const tablesZu = {
   "tbl.unrouted.legs": "Izingxenye ezingatholakalanga",
   "tbl.unrouted.runs": "Uhambo lwedepho olungatholakalanga",
   "tbl.unrouted.leftOut": "Okushiyiwe, okungenani",
+  "nrg.note.countryGrid":
+    "Ngaphandle uma usetha elakho, amandla okukhishwa kwegridi angawezwe lephrojekthi: {value} kg CO2e nge-kWh ngo-{year} (Our World in Data, kusuka ku-Ember, CC BY 4.0).",
 } satisfies TablesMessages;

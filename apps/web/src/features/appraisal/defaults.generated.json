@@ -440,19 +440,8 @@
     ]
    }
   },
-  "appraisal.external.climate": {
-   "label": "External cost of a car-km: climate change and well-to-tank emissions",
-   "unit": "US$ per car-km (2023, PPP)",
-   "values": {
-    "*": [
-     0.01,
-     0.025,
-     0.06
-    ]
-   }
-  },
   "appraisal.external.air_pollution": {
-   "label": "External cost of a car-km: air pollution",
+   "label": "External cost of a car-km in the EU: air pollution",
    "unit": "US$ per car-km (2023, PPP)",
    "values": {
     "*": [
@@ -463,7 +452,7 @@
    }
   },
   "appraisal.external.noise": {
-   "label": "External cost of a car-km: noise",
+   "label": "External cost of a car-km in the EU: noise",
    "unit": "US$ per car-km (2023, PPP)",
    "values": {
     "*": [
@@ -474,7 +463,7 @@
    }
   },
   "appraisal.external.accidents": {
-   "label": "External cost of a car-km: accidents not paid by the driver",
+   "label": "External cost of a car-km in the EU: accidents not paid by the driver",
    "unit": "US$ per car-km (2023, PPP)",
    "values": {
     "*": [
@@ -485,13 +474,266 @@
    }
   },
   "appraisal.external.congestion": {
-   "label": "External cost of a car-km: congestion caused to other road users",
+   "label": "External cost of a car-km in the EU: congestion caused to other road users",
    "unit": "US$ per car-km (2023, PPP)",
    "values": {
     "*": [
      0.0,
      0.1,
      0.4
+    ]
+   }
+  },
+  "appraisal.transfer.air_pollution": {
+   "label": "Transfer to the project's country: income elasticity of the air pollution cost",
+   "unit": "elasticity",
+   "values": {
+    "*": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   }
+  },
+  "appraisal.transfer.noise": {
+   "label": "Transfer to the project's country: income elasticity of the noise cost",
+   "unit": "elasticity",
+   "values": {
+    "*": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   }
+  },
+  "appraisal.transfer.accidents": {
+   "label": "Transfer to the project's country: income elasticity of the accident cost",
+   "unit": "elasticity",
+   "values": {
+    "*": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   }
+  },
+  "appraisal.transfer.congestion": {
+   "label": "Transfer to the project's country: income elasticity of the congestion cost",
+   "unit": "elasticity",
+   "values": {
+    "*": [
+     0.5,
+     0.8,
+     1.0
+    ]
+   }
+  },
+  "appraisal.start_year": {
+   "label": "Calendar year the works start (for the carbon value of each year)",
+   "unit": "year",
+   "values": {
+    "*": [
+     2026,
+     2027,
+     2032
+    ]
+   }
+  },
+  "appraisal.carbon.set": {
+   "label": "Carbon value: 1 World Bank (low to high), 2 UK DESNZ, 3 European Investment Bank, 4 none (US DOT practice)",
+   "unit": "category",
+   "values": {
+    "*": [
+     1,
+     1,
+     4
+    ]
+   }
+  },
+  "appraisal.carbon.worldbank": {
+   "label": "Carbon value, World Bank: value of a tonne of CO2e in 2030",
+   "unit": "US$ per tonne CO2e (2023)",
+   "values": {
+    "*": [
+     61,
+     92,
+     122
+    ]
+   }
+  },
+  "appraisal.carbon.worldbank_growth": {
+   "label": "Carbon value, World Bank: yearly real growth",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0.0225,
+     0.0225,
+     0.0225
+    ]
+   }
+  },
+  "appraisal.carbon.uk": {
+   "label": "Carbon value, UK DESNZ: value of a tonne of CO2e in 2030",
+   "unit": "US$ per tonne CO2e (2023)",
+   "values": {
+    "*": [
+     208,
+     417,
+     625
+    ]
+   }
+  },
+  "appraisal.carbon.uk_growth": {
+   "label": "Carbon value, UK DESNZ: yearly real growth",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0.0151,
+     0.0151,
+     0.0151
+    ]
+   }
+  },
+  "appraisal.carbon.eib": {
+   "label": "Carbon value, European Investment Bank: value of a tonne of CO2e in 2030",
+   "unit": "US$ per tonne CO2e (2023)",
+   "values": {
+    "*": [
+     345,
+     345,
+     345
+    ]
+   }
+  },
+  "appraisal.carbon.eib_growth": {
+   "label": "Carbon value, European Investment Bank: yearly real growth",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0.0599,
+     0.0599,
+     0.0599
+    ]
+   }
+  },
+  "appraisal.car_co2e_kg_per_km": {
+   "label": "Greenhouse gas emissions of a car-km, well to wheel",
+   "unit": "kg CO2e per car-km",
+   "values": {
+    "*": [
+     0.15,
+     0.21,
+     0.3
+    ]
+   }
+  },
+  "appraisal.grid_decline": {
+   "label": "Yearly fall of the grid's emission intensity after opening",
+   "unit": "share a year",
+   "values": {
+    "*": [
+     0,
+     0,
+     0.05
+    ]
+   }
+  },
+  "appraisal.external.bus_air_pollution": {
+   "label": "External cost of a diesel bus-km in the EU: air pollution of the new service",
+   "unit": "US$ per bus-km (2023, PPP)",
+   "values": {
+    "*": [
+     0.03,
+     0.08,
+     0.2
+    ]
+   }
+  },
+  "appraisal.build_carbon.count": {
+   "label": "Construction carbon: 1 counted, 0 left out",
+   "unit": "category",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.build_carbon.at_grade": {
+   "label": "Construction carbon per km of line at grade",
+   "unit": "t CO2e per km",
+   "values": {
+    "*": [
+     1000,
+     2500,
+     4000
+    ]
+   }
+  },
+  "appraisal.build_carbon.elevated": {
+   "label": "Construction carbon per km of elevated guideway",
+   "unit": "t CO2e per km",
+   "values": {
+    "*": [
+     4000,
+     7000,
+     12000
+    ]
+   }
+  },
+  "appraisal.build_carbon.viaduct": {
+   "label": "Construction carbon per km of viaduct or bridge",
+   "unit": "t CO2e per km",
+   "values": {
+    "*": [
+     5000,
+     9000,
+     15000
+    ]
+   }
+  },
+  "appraisal.build_carbon.tunnel": {
+   "label": "Construction carbon per km of tunnel",
+   "unit": "t CO2e per km",
+   "values": {
+    "*": [
+     10000,
+     20000,
+     35000
+    ]
+   }
+  },
+  "appraisal.build_carbon.station_at_grade": {
+   "label": "Construction carbon per station or stop platform at grade",
+   "unit": "t CO2e per station",
+   "values": {
+    "*": [
+     200,
+     800,
+     2000
+    ]
+   }
+  },
+  "appraisal.build_carbon.station_elevated": {
+   "label": "Construction carbon per elevated station",
+   "unit": "t CO2e per station",
+   "values": {
+    "*": [
+     1500,
+     3000,
+     6000
+    ]
+   }
+  },
+  "appraisal.build_carbon.station_underground": {
+   "label": "Construction carbon per underground station",
+   "unit": "t CO2e per station",
+   "values": {
+    "*": [
+     5000,
+     10000,
+     20000
     ]
    }
   },

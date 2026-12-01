@@ -451,4 +451,6 @@ export const tablesTr = {
   "tbl.unrouted.legs": "Bulunamayan bölümler",
   "tbl.unrouted.runs": "Bulunamayan garaj seferleri",
   "tbl.unrouted.leftOut": "Dışarıda kalan, en az",
+  "nrg.note.countryGrid":
+    "Kendi değerinizi belirlemezseniz şebeke yoğunluğu proje ülkesininkidir: {year} yılında kWh başına {value} kg CO2e (Our World in Data, Ember'den, CC BY 4.0).",
 } satisfies TablesMessages;

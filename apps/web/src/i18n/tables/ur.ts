@@ -450,4 +450,6 @@ export const tablesUr = {
   "tbl.unrouted.legs": "نہ ملنے والے حصے",
   "tbl.unrouted.runs": "نہ ملنے والے ڈپو سفر",
   "tbl.unrouted.leftOut": "چھوڑا گیا، کم از کم",
+  "nrg.note.countryGrid":
+    "جب تک آپ اپنی قدر مقرر نہ کریں، گرڈ کی شدت منصوبے کے ملک کی ہے: {year} میں {value} کلوگرام CO2e فی کلوواٹ گھنٹہ (Our World in Data، Ember سے، CC BY 4.0)۔",
 } satisfies TablesMessages;

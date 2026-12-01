@@ -451,4 +451,6 @@ export const tablesVi = {
   "tbl.unrouted.legs": "Đoạn không tìm thấy",
   "tbl.unrouted.runs": "Chuyến về bãi không tìm thấy",
   "tbl.unrouted.leftOut": "Bị bỏ sót, ít nhất",
+  "nrg.note.countryGrid":
+    "Trừ khi bạn tự đặt, cường độ phát thải của lưới điện là của quốc gia dự án: {value} kg CO2e mỗi kWh năm {year} (Our World in Data, từ Ember, CC BY 4.0).",
 } satisfies TablesMessages;

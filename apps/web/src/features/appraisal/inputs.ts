@@ -10,7 +10,14 @@ import { paramValue as benefitValue, type Triple } from "../benefits/params";
 import { spendingFrom } from "../benefits/run";
 import type { Estimate as CostEstimate } from "../costs/model";
 import type { DemandRidership } from "../demand/ridership";
-import { type AppraisalLine, type McaLine, ridershipGrowth } from "./model";
+import type { EnergyEstimate } from "../energy/types";
+import {
+  type AppraisalLine,
+  type BuildKind,
+  type CountryFacts,
+  type McaLine,
+  ridershipGrowth,
+} from "./model";
 
 const ZERO: Triple = [0, 0, 0];
 
@@ -120,4 +127,110 @@ export function uncostedLines(lines: readonly AppraisalLine[]): AppraisalLine[] 
       l.shown && sum(l.annual) > 0 && sum(s.civil) + sum(s.systems) + sum(s.vehicles) + sum(s.operating) === 0
     );
   });
+}
+
+/** The cost tables' construction parameters that build each kind of line or station (new works only). */
+const BUILD_OF: Record<string, BuildKind> = {
+  "cost.civil.at_grade_per_km": "at_grade",
+  "cost.civil.ramp_per_km": "at_grade",
+  "cost.civil.cutting_per_km": "at_grade",
+  "cost.civil.elevated_per_km": "elevated",
+  "cost.civil.viaduct_per_km": "viaduct",
+  "cost.civil.bridge_per_km": "viaduct",
+  "cost.civil.cut_and_cover_per_km": "tunnel",
+  "cost.civil.tbm_per_km": "tunnel",
+  "cost.station.at_grade": "station_at_grade",
+  "cost.station.cutting": "station_at_grade",
+  "cost.station.elevated": "station_elevated",
+  "cost.station.underground": "station_underground",
+  "cost.station.underground_deep": "station_underground",
+};
+
+/**
+ * Purpose: what each line builds for the construction carbon: km of new line by structure and new stations
+ * by level, from the cost tables' items. Re-used structures and stations (refurbished) are left out. Items of
+ * one line count for it; items a mode shares go to its lines by vehicle-km, as their cost does, or to
+ * `:<mode>` when no line of the mode runs. Output: line id → kind → quantity. No side effects.
+ */
+export function buildQuantities(e: CostEstimate | null): Map<string, Partial<Record<BuildKind, number>>> {
+  const out = new Map<string, Partial<Record<BuildKind, number>>>();
+  if (!e) return out;
+  const add = (id: string, k: BuildKind, q: number) => {
+    const row = out.get(id) ?? {};
+    row[k] = (row[k] ?? 0) + q;
+    out.set(id, row);
+  };
+  for (const x of e.items) {
+    const k = x.param ? BUILD_OF[x.param] : undefined;
+    if (!k || !(x.quantity > 0)) continue;
+    if (x.line) {
+      add(x.line, k, x.quantity);
+      continue;
+    }
+    const users = e.lines.filter((l) => l.mode === x.mode && l.kmPerYear > 0);
+    const total = users.reduce((s, l) => s + l.kmPerYear, 0);
+    if (!total) add(`:${x.mode}`, k, x.quantity);
+    else for (const l of users) add(l.id, k, (x.quantity * l.kmPerYear) / total);
+  }
+  return out;
+}
+
+const STREET = new Set(["bus", "brt", "trolleybus", "intercity_bus"]);
+
+/**
+ * Purpose: the lines with what their service uses a year (the energy table: electricity, diesel CO2e and
+ * diesel bus-km) and what they build (the cost tables). Without the energy table `service` stays null, and
+ * the appraisal says the service's own emissions are not counted. A mode's shared items (`:<mode>`) use no
+ * energy. No side effects.
+ */
+export function withEnergyAndBuild(
+  lines: AppraisalLine[],
+  energy: EnergyEstimate | null,
+  costs: CostEstimate | null,
+): AppraisalLine[] {
+  const use = new Map((energy?.lines ?? []).map((l) => [l.id, l]));
+  const build = buildQuantities(costs);
+  return lines.map((l) => {
+    const u = use.get(l.id);
+    const service = !energy
+      ? null
+      : u
+        ? {
+            electricityKwh: u.electricity_kwh,
+            dieselCo2eKg: u.co2e_diesel_kg,
+            dieselBusKm: STREET.has(u.mode) ? u.vehicle_km * Math.max(0, 1 - u.electric_share) : 0,
+          }
+        : { electricityKwh: 0, dieselCo2eKg: 0, dieselBusKm: 0 };
+    return { ...l, service, build: build.get(l.id) ?? null };
+  });
+}
+
+/** What the API's appraisal facts give for a country (apps/api economy.service.ts `AppraisalFacts`). */
+export interface AppraisalFacts {
+  gdpPpp: { year: number; value: number } | null;
+  gdpPppEu: { year: number; value: number } | null;
+  roadDeaths?: { year: number; value: number } | null;
+  roadDeathsEu?: { year: number; value: number } | null;
+  consumptionPpp?: { year: number; value: number } | null;
+  quintiles?: { year: number; shares: number[] } | null;
+  grid: { year: number; kgPerKwh: number } | null;
+}
+
+/**
+ * Purpose: what the appraisal fits to the project's country: its GDP per head and the EU's, and the grid
+ * intensity the service's electricity is counted with: the project's own value, else the country's, else the
+ * library's. Inputs: the API's facts (null when not loaded), the project's own grid value, the library's.
+ */
+export function countryFacts(
+  facts: AppraisalFacts | null,
+  ownGrid: number | undefined,
+  libraryGrid: number,
+): CountryFacts {
+  const country = facts?.grid?.kgPerKwh;
+  return {
+    gdpPpp: facts?.gdpPpp?.value ?? null,
+    gdpPppEu: facts?.gdpPppEu?.value ?? null,
+    grid: ownGrid ?? country ?? libraryGrid,
+    gridFrom: ownGrid !== undefined ? "project" : country !== undefined ? "country" : "library",
+  };
 }

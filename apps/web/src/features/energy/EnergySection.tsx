@@ -29,14 +29,18 @@ const tonnesIn = (t: Translate) => (kg: number) => t("tbl.u.t", { v: fmtQty(kg /
 export function energyInputs(
   facts: LineFact[],
   prefs: PreferencesDoc["values"] | undefined,
+  countryGrid: number | null = null,
 ): EnergyLineInput[] {
+  // The country's grid replaces the library's (European) value; a project value replaces both.
+  const grid: Record<string, number> =
+    countryGrid !== null && ownValue(GRID, "*", prefs) === undefined ? { [GRID]: countryGrid } : {};
   return facts.map((f) => ({
     id: f.id,
     name: f.name,
     mode: f.mode,
     vehicle_km: f.kmPerYear,
     places: f.placesPerVehicle,
-    params: energyValues(f.mode, prefs),
+    params: { ...energyValues(f.mode, prefs), ...grid },
   }));
 }
 
@@ -53,6 +57,7 @@ export function EnergySection({
   onPreferences,
   loadEngine = loadWasmEnergy,
   onEstimate,
+  countryGrid = null,
 }: {
   facts: LineFact[];
   preferences: PreferencesDoc | null;
@@ -60,6 +65,8 @@ export function EnergySection({
   loadEngine?: EnergyEngineLoader;
   /** Told each new estimate (the multi-year run takes the energy a year from it). */
   onEstimate?: (e: EnergyEstimate | null) => void;
+  /** The emission intensity of the project country's electricity and its year, when known. */
+  countryGrid?: { kgPerKwh: number; year: number } | null;
 }) {
   const { t: tr } = useI18n();
   const modeLabel = useModeLabel();
@@ -81,7 +88,8 @@ export function EnergySection({
   }, [loadEngine]);
 
   const prefs = preferences?.values;
-  const inputs = useMemo(() => energyInputs(facts, prefs), [facts, prefs]);
+  const gridValue = countryGrid?.kgPerKwh ?? null;
+  const inputs = useMemo(() => energyInputs(facts, prefs, gridValue), [facts, prefs, gridValue]);
   const result: EnergyEstimate | null = useMemo(() => {
     if (!engine) return null;
     try {
@@ -119,7 +127,7 @@ export function EnergySection({
             id={GRID}
             step={0.01}
             max={2}
-            library={libraryRange(GRID, "bus")?.central ?? 0}
+            library={gridValue ?? libraryRange(GRID, "bus")?.central ?? 0}
             value={ownValue(GRID, "*", prefs)}
             onChange={onPreferences ? (v) => set(GRID, v) : undefined}
           />
@@ -250,6 +258,14 @@ export function EnergySection({
               <li>{tr("nrg.note.rail")}</li>
               <li>{tr("nrg.note.diesel")}</li>
               <li>{tr("nrg.note.library")}</li>
+              {countryGrid && (
+                <li>
+                  {tr("nrg.note.countryGrid", {
+                    value: Math.round(countryGrid.kgPerKwh * 1000) / 1000,
+                    year: countryGrid.year,
+                  })}
+                </li>
+              )}
               {missing.length > 0 && <li>{tr("nrg.note.missing", { list: missing.join(", ") })}</li>}
             </ul>
           </section>

@@ -198,6 +198,8 @@ export const tablesEn = {
     "Diesel counts burning it (tank-to-wheel) and producing it (well-to-tank). Electricity counts generation at the grid's emission intensity; a line on green power sets a lower value.",
   "nrg.note.library":
     "Values come from the energy plugin's assumption library (energy.*), all unverified first estimates; the simulation will replace the intensities with each line's own running.",
+  "nrg.note.countryGrid":
+    "Unless you set your own, the grid's intensity is the project country's: {value} kg CO2e per kWh in {year} (Our World in Data, from Ember, CC BY 4.0).",
   "nrg.note.missing": "Missing values, counted as 0: {list}.",
   "nrg.libraryValue": "library value",
   "nrg.useLibrary": "Use the library value ({value})",
