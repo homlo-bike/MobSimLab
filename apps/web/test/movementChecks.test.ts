@@ -64,9 +64,6 @@ const CUT_CORNERS =
 /** Fastest speed of a bus between two stops, km/h (urban streets). */
 const ROAD_TOP_KMH = 60;
 
-const HEAD_SWAP =
-  "when a train reverses at a terminus the map's train jumps by one train length (the replay gives the head, which changes ends)";
-
 /** Purpose: a sample railway of the rail engine with one service line from end to end. */
 const sample = (mode: string, at: LonLat) => async () => {
   const doc = JSON.parse(railDesign.RailDesigner.sample(mode, at[0], at[1])) as Network;
@@ -97,7 +94,6 @@ const PROJECTS: Project[] = [
       streetLegsRouted: "B1, B7, W1 and N1 have legs that could not be routed (saved with routing errors)",
       trainsOnTrack: CUT_CORNERS,
       busesOnRoute: CUT_CORNERS,
-      noJumps: `a bus crosses a leg without a route (0 s running time) between two frames and jumps up to 450 m; ${HEAD_SWAP}`,
     },
   },
   {
@@ -105,7 +101,6 @@ const PROJECTS: Project[] = [
     load: sample("regional_rail", [7, 50.9]),
     known: {
       trainsOnTrack: CUT_CORNERS,
-      noJumps: HEAD_SWAP,
     },
   },
   {
@@ -113,7 +108,6 @@ const PROJECTS: Project[] = [
     load: sample("metro", [7, 50.9]),
     known: {
       trainsOnTrack: CUT_CORNERS,
-      noJumps: HEAD_SWAP,
     },
   },
 ];
