@@ -44,6 +44,7 @@ import type { GtfsFeed, GtfsNetworkDoc } from "../features/gtfs/types";
 import type { Timetable } from "../features/journey-planner/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
 import type { Network } from "../features/railways/types";
+import type { LinePaths } from "../features/railways/linePaths";
 import { PlannedModesProvider, plansRail, plansStreet } from "../projects/plannedModes";
 import {
   lineInput,
@@ -813,13 +814,14 @@ export function Workspace({
   const pinContent = useMemo<ProjectContent>(
     () => ({
       railway,
+      railPaths: (railLines as { line_paths?: LinePaths } | null)?.line_paths ?? null,
       streetLines: savedStreet,
       pluginLines: pluginSaved,
       setups,
       junctions: junctionSetups,
       regions,
     }),
-    [railway, savedStreet, pluginSaved, setups, junctionSetups, regions],
+    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions],
   );
   const pinKey = pinnedLayers.join();
   const pinned = useMemo(

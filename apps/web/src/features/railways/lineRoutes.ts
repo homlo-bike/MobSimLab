@@ -4,11 +4,13 @@
  *
  * The drawing says how tracks join: a track starts and ends at a station, at a switch on another track, or at a
  * free end; a switch sits at a chainage of the track it is on. The built view gives each track's centre line.
- * Between two stations a line takes the shortest way along the tracks; where no track joins them, a straight
- * line. Which side of a double track or which platform a train uses is the timetable's (railway tool,
- * linePaths.ts), not shown here.
+ * A published line is drawn along the exact route its trains take in the timetable: the stretches of track the
+ * planner picked, the side of a double track, the crossovers and the platforms included (linePaths.ts), as long as
+ * the tracks have not changed since. Otherwise, between two stations a line takes the shortest way along the
+ * tracks; where no track joins them, a straight line.
  */
 import { cutPolyline } from "../noise/timetabled";
+import { stretchLines, trackLayoutKey, type LinePaths } from "./linePaths";
 import type { LonLat, Network, RailView } from "./types";
 
 interface Edge {
@@ -89,21 +91,31 @@ function shortest(edges: Map<string, Edge[]>, from: string, to: string): LonLat[
 }
 
 /**
- * Purpose: each service line's way along the tracks, by line id: through every stop in turn, a straight line
- * between two stops no track joins. Lines with fewer than two stops at built stations have none.
+ * Purpose: each service line's way along the tracks, by line id, as one or more map lines: the published route
+ * (`published`, when it was made on the drawing's current tracks), else through every stop in turn along the
+ * shortest way, a straight line between two stops no track joins. Lines with fewer than two stops at built
+ * stations have none.
  */
 export function lineRoutes(
   doc: Network | null | undefined,
   view: RailView | null | undefined,
-): Map<string, LonLat[]> {
-  const out = new Map<string, LonLat[]>();
+  published?: LinePaths | null,
+): Map<string, LonLat[][]> {
+  const out = new Map<string, LonLat[][]>();
   if (!doc || !view) return out;
   const at = new Map(view.stations.map((s) => [s.id, s.lonlat]));
-  const edges = graph(doc, view);
+  const current = published && published.key === trackLayoutKey(doc) ? published.lines : null;
+  let edges: Map<string, Edge[]> | null = null;
   const legs = new Map<string, LonLat[] | null>();
   for (const l of doc.lines ?? []) {
     const stops = l.stations.filter((id) => at.has(id));
     if (stops.length < 2) continue;
+    const own = current?.[l.id] ? stretchLines(current[l.id]!, view) : [];
+    if (own.length) {
+      out.set(l.id, own);
+      continue;
+    }
+    edges ??= graph(doc, view);
     const path: LonLat[] = [];
     for (let i = 0; i + 1 < stops.length; i++) {
       const [a, b] = [stops[i]!, stops[i + 1]!];
@@ -112,7 +124,7 @@ export function lineRoutes(
       const leg = legs.get(key) ?? [at.get(a)!, at.get(b)!];
       path.push(...leg);
     }
-    out.set(l.id, path);
+    out.set(l.id, [path]);
   }
   return out;
 }
