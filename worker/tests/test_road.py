@@ -8,7 +8,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from road_fixture import depot, line, tiles
+from movement import collisions, jumps_and_speeds, off_path
+from road_fixture import N, depot, depot_network, line, lonlat, tiles
 
 from mobsim_worker.jobs.road import sim
 from mobsim_worker.jobs.road.osm import (
@@ -308,6 +309,22 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
         assert st and len(st) % 4 == 0
         assert st[3] == 1 and st[-1] == 2
         assert all(st[i + 1] >= 0 and st[i + 2] >= st[i + 1] for i in range(0, len(st) - 4, 4))
+
+
+def test_buses_stay_on_the_streets_at_their_speed_without_jumps_or_collisions(tmp_path: Path) -> None:
+    """What the map shows of a road run: every bus on a street or in its depot, between frames too."""
+    _, _, replay, _ = _run(tmp_path / "a")
+    assert replay is not None
+    doc = json.loads(gzip.decompress(replay))
+    streets = [[lonlat(i, j) for i in range(N)] for j in range(N)] + [
+        [lonlat(i, j) for j in range(N)] for i in range(N)
+    ]
+    yard = [[tuple(c) for c in e["coords"]] for e in depot_network()["edges"]]
+    # Lanes lie up to a few metres beside the street's centre line.
+    assert off_path(doc, streets + yard, within_m=10) == []
+    # The town's streets allow 50 km/h.
+    assert jumps_and_speeds(doc, max_kmh=50) == []
+    assert collisions(doc) == []
 
 
 def test_the_same_seed_gives_the_same_run(tmp_path: Path) -> None:
