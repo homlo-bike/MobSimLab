@@ -374,6 +374,13 @@ const rangeAt = (r: Ranges, at: number) =>
 const overLimit = (limitKmh: number) => limitKmh * 1.05 + 2;
 
 /**
+ * Purpose: how much faster than a lower limit a train may be in the first second after the limit drops, km/h:
+ * the rail engine moves its trains in steps, so a train can enter a lower limit up to about one second of
+ * service braking (about 1 m/s²) too fast.
+ */
+const BRAKING_STEP_KMH = 3.6;
+
+/**
  * Purpose: what the rail engine's replay says about each train, checked against the track topology: every
  * position is on a real track, no train runs faster than the track or the train allows, no train jumps
  * further along the track between two frames than its speed carries it (or to a track it cannot reach), and
@@ -434,7 +441,10 @@ export function railReplayProblems(
         continue;
       }
       const limit = rangeAt(s.speed_kmh, p.at);
-      if (limit !== undefined && p.speed > overLimit(limit))
+      // Where the limit dropped within the last second of running, the engine may still be braking onto it.
+      const before = rangeAt(s.speed_kmh, p.at - p.speed / 3.6 - 2);
+      const braking = limit !== undefined && before !== undefined && before > limit ? BRAKING_STEP_KMH : 0;
+      if (limit !== undefined && p.speed > overLimit(limit) + braking)
         once(
           "tooFast",
           k,
