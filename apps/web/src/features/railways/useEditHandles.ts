@@ -128,6 +128,10 @@ export function useEditHandles({
                 joinAtFreeEnds(
                   update(d, "tracks", t.id, () => next),
                   t.id,
+                  {
+                    anchorAt: (x) => connLocal(x)?.p ?? null,
+                    radiusM: s.view?.params.recommended_radius_m ?? 0,
+                  },
                 )[0],
             );
             return;

@@ -47,7 +47,7 @@ The commuter and regional rail examples show a tram line crossing the railway on
 - The level is street, underground (−1, −2) or elevated (+1, +2). Underground stations show thick box walls; elevated stations show the deck edge.
 - Each end of a station has connection points: one per station track and one for each pair of tracks. Tracks start and end there and leave the station in a straight line.
 
-Deleting a station keeps the tracks that ran to it: each ends in a free end where it met the station. A drawing saved by an earlier version with tracks still pointing at a deleted station is repaired when it opens, so those tracks can be seen and selected again.
+Deleting a station or a switch keeps the tracks that ran to it: each ends in a free end where it met the station or switch. The number of a deleted station, track or switch is not given to the next new one. Undo and redo keep the tool in hand and the map where it is. A drawing saved by an earlier version with tracks still pointing at a deleted station is repaired when it opens, so those tracks can be seen and selected again.
 
 ## Draw tracks
 
@@ -56,7 +56,7 @@ Deleting a station keeps the tracks that ran to it: each ends in a free end wher
 3. Click to add points. The tool fits a curve at each point: transition curves and an arc with the largest radius that fits, so there are no sharp corners.
 4. Finish on a connection point or the free end of a drawn track, double-click, or press **Enter**. **+** and **−** move the next points up or down one level; **Backspace** removes the last point.
 
-The free ends of drawn tracks are snap points, like a station's connection points. A track started or finished at one becomes part of that track, so the two are one connected track. A track that switches or signals are placed on keeps its start and direction: a track drawn on from its start only meets it.
+The free ends of drawn tracks are snap points, like a station's connection points. A track started or finished at one becomes part of that track, so the two are one connected track. A track that switches or signals are placed on keeps its start and direction: a track drawn on from its start goes before it, and its switches and signals stay where they are on the ground (their distance along the track grows by the added length). Only two tracks that both carry switches or signals, and would have to be turned round to become one, are left to meet.
 
 The Track tool stays on after a track is finished, ready for the next one. (After placing a station, the editor changes to Select and move.)
 

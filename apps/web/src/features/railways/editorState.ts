@@ -65,7 +65,26 @@ export type DraggingRef = MutableRefObject<Dragging>;
 /** Purpose: the drawn signals of a view (generated and the planner's), or none before a build. */
 export const sigs = (v: RailView | null | undefined): SignalView[] => v?.signals ?? [];
 
-export const sameAnchor = (a: Anchor, b: Anchor) => JSON.stringify(a) === JSON.stringify(b);
+/**
+ * Purpose: whether two anchors are the same connection, whatever order their fields are written in. A saved
+ * drawing comes back from the database with its fields in another order than the engine writes them, and an
+ * anchor made here in yet another: compared as text they never matched, so a track did not know its own
+ * start (no lead out of it, and a click near a new turnout ended the branch on the leg it had started from;
+ * Syria test run, B037).
+ */
+export const sameAnchor = (a: Anchor, b: Anchor): boolean => {
+  if (a.type === "station" && b.type === "station")
+    return (
+      a.station === b.station &&
+      a.end === b.end &&
+      a.tracks.length === b.tracks.length &&
+      a.tracks.every((t, i) => t === b.tracks[i])
+    );
+  if (a.type === "switch" && b.type === "switch") return a.switch === b.switch && a.leg === b.leg;
+  if (a.type === "free" && b.type === "free")
+    return a.x === b.x && a.y === b.y && (a.level ?? null) === (b.level ?? null);
+  return false;
+};
 
 /**
  * Purpose: the level the next points of a track being drawn get: the draft's level, which starts at the level of
