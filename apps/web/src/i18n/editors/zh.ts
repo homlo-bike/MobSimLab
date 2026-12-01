@@ -82,6 +82,11 @@ export const editorsZh = {
   "rail.terrainFailed": "未能加载地面高程：{reason}。加载后将显示坡度和车站高程。",
   "rail.publishTerrainFailed":
     "未能加载地面高程：{reason}。没有高程时列车会按平坦线路运行，因此未发布时刻表。请重新发布。",
+  "rail.publishFaultLeg":
+    "时刻表规划器在线路 {line} 的 {from} 与 {to} 之间因自身故障而停止。请连同铁路图纸一起报告；在此之前，请检查该区段（两站之间的轨道、道岔和站台），或不含该区段来规划线路。",
+  "rail.publishFaultLine":
+    "时刻表规划器在线路 {line} 上因自身故障而停止。请连同铁路图纸一起报告；在此之前，请不含该线路来规划其他线路。",
+  "rail.publishFault": "时刻表规划器因自身故障而停止，且并非由任何单条线路引起。请连同铁路图纸一起报告。",
   "rail.terrainRequired":
     "未能加载地面高程：{reason}。没有高程时列车会按平坦线路运行，因此未规划任何运营。请稍后重试。",
   "rail.lineCannotRun": "{line} 没有列车：{reason}",

@@ -87,6 +87,12 @@ export const editorsIt = {
     "Le quote del terreno non sono state caricate: {reason}. Pendenze e quote delle stazioni seguiranno appena caricate.",
   "rail.publishTerrainFailed":
     "Le quote del terreno non sono state caricate: {reason}. L’orario non è stato pubblicato, perché senza di esse i treni viaggerebbero come su una linea piana. Pubblica di nuovo.",
+  "rail.publishFaultLeg":
+    "Il calcolo dell'orario si è fermato per un errore interno sulla linea {line}, tra {from} e {to}. Segnalalo con il disegno ferroviario; nel frattempo controlla quella tratta (binari, scambi e banchine tra le due stazioni) o pianifica la linea senza di essa.",
+  "rail.publishFaultLine":
+    "Il calcolo dell'orario si è fermato per un errore interno sulla linea {line}. Segnalalo con il disegno ferroviario; nel frattempo pianifica le altre linee senza di essa.",
+  "rail.publishFault":
+    "Il calcolo dell'orario si è fermato per un errore interno che nessuna linea da sola provoca. Segnalalo con il disegno ferroviario.",
   "rail.terrainRequired":
     "Le quote del terreno non sono state caricate: {reason}. Senza di esse i treni viaggerebbero come su una linea piana, quindi non è stato pianificato alcun servizio. Riprova più tardi.",
   "rail.lineCannotRun": "{line} non ha treni: {reason}",

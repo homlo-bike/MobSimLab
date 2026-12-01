@@ -87,6 +87,12 @@ export const editorsNl = {
     "Terreinhoogtes zijn niet geladen: {reason}. Hellingen en stationshoogtes volgen zodra ze geladen zijn.",
   "rail.publishTerrainFailed":
     "Terreinhoogtes zijn niet geladen: {reason}. De dienstregeling is niet gepubliceerd, omdat de treinen zonder hoogtes zouden rijden alsof de lijn vlak is. Publiceer opnieuw.",
+  "rail.publishFaultLeg":
+    "De dienstregelingplanner is gestopt op een eigen fout bij lijn {line}, tussen {from} en {to}. Meld die met de spoortekening; controleer intussen dat baanvak (sporen, wissels en perrons tussen de twee stations) of plan de lijn zonder.",
+  "rail.publishFaultLine":
+    "De dienstregelingplanner is gestopt op een eigen fout bij lijn {line}. Meld die met de spoortekening; plan intussen de andere lijnen zonder deze.",
+  "rail.publishFault":
+    "De dienstregelingplanner is gestopt op een eigen fout die geen enkele lijn alleen veroorzaakt. Meld die met de spoortekening.",
   "rail.terrainRequired":
     "Terreinhoogtes zijn niet geladen: {reason}. Zonder hoogtes zouden de treinen rijden alsof de lijn vlak is, dus er is geen dienst gepland. Probeer het later opnieuw.",
   "rail.lineCannotRun": "{line} heeft geen treinen: {reason}",

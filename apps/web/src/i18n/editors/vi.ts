@@ -85,6 +85,12 @@ export const editorsVi = {
     "Không tải được độ cao mặt đất: {reason}. Độ dốc và độ cao nhà ga sẽ có khi tải xong.",
   "rail.publishTerrainFailed":
     "Không tải được độ cao mặt đất: {reason}. Biểu đồ chạy tàu chưa được công bố, vì thiếu chúng tàu sẽ chạy như trên tuyến bằng phẳng. Hãy công bố lại.",
+  "rail.publishFaultLeg":
+    "Bộ lập biểu đồ chạy tàu đã dừng vì lỗi nội bộ ở tuyến {line}, giữa {from} và {to}. Hãy báo lỗi kèm bản vẽ đường sắt; trong lúc chờ, hãy kiểm tra đoạn đó (đường ray, ghi và ke ga giữa hai ga) hoặc lập kế hoạch tuyến mà không có đoạn đó.",
+  "rail.publishFaultLine":
+    "Bộ lập biểu đồ chạy tàu đã dừng vì lỗi nội bộ ở tuyến {line}. Hãy báo lỗi kèm bản vẽ đường sắt; trong lúc chờ, hãy lập kế hoạch các tuyến khác mà không có tuyến này.",
+  "rail.publishFault":
+    "Bộ lập biểu đồ chạy tàu đã dừng vì một lỗi nội bộ không do riêng tuyến nào gây ra. Hãy báo lỗi kèm bản vẽ đường sắt.",
   "rail.terrainRequired":
     "Không tải được độ cao mặt đất: {reason}. Thiếu chúng tàu sẽ chạy như trên tuyến bằng phẳng, nên chưa lập kế hoạch chạy tàu. Hãy thử lại sau.",
   "rail.lineCannotRun": "{line} không có tàu: {reason}",
