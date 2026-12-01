@@ -13,6 +13,7 @@
 import { projectServiceDay, servicePeriods, type ServiceDay } from "../journey-planner/network";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
+import { distanceM } from "../../map/geo";
 
 /** Settings of the street run (the capacity run's names, so one settings panel serves both). */
 export interface StreetRunParams {
@@ -121,6 +122,13 @@ export function triangular(u: number, [lo, mode, hi]: [number, number, number]):
     : hi - Math.sqrt((1 - u) * (hi - lo) * (hi - mode));
 }
 
+/** Speed over a leg without a route when the line has no routed leg to take it from, m/s (18 km/h). */
+const UNROUTED_MPS = 5;
+
+/** Purpose: whether a leg has no route: routing failed, or it has no running time. */
+const unrouted = (leg: SavedStreetLine["view"]["legs"][number]) =>
+  leg.status === "error" || !(leg.time_s > 0);
+
 /**
  * Purpose: the circuit from its first end stop (else its first point): each point after a leg, with the leg's
  * running time and what the vehicle does there. The first point is the last step (the vehicle comes back).
@@ -135,15 +143,25 @@ export function circuit(line: SavedStreetLine): Step[] | null {
     0,
     v.points.findIndex((p) => p.kind === "end_stop"),
   );
+  // A leg without a route (streets missing, or a point off the roads) is run straight at the line's average
+  // speed over its routed legs, so a vehicle takes its time over it instead of jumping across it.
+  const routed = v.legs.filter((l) => !unrouted(l));
+  const lengthM = routed.reduce((a, l) => a + l.length_m, 0);
+  const timeS = routed.reduce((a, l) => a + l.time_s, 0);
+  const speed = lengthM > 0 && timeS > 0 ? lengthM / timeS : UNROUTED_MPS;
   const steps: Step[] = [];
   for (let k = 1; k <= n; k++) {
     const leg = v.legs[(startAt + k - 1) % n]!;
     const p = v.points[(startAt + k) % n]!;
+    const before = v.points[(startAt + k - 1) % n]!;
+    const time = unrouted(leg)
+      ? Math.max(leg.time_s, distanceM(before.lonlat, p.lonlat) / speed)
+      : leg.time_s;
     const traffic = Math.max(0, leg.traffic_delay_s ?? 0);
     const stop = p.kind !== "via";
     const end = p.kind === "end_stop";
     steps.push({
-      free_s: Math.max(0, leg.time_s - traffic),
+      free_s: Math.max(0, time - traffic),
       traffic_s: traffic,
       stop_s: (stop ? line.timing.dwellS : 0) + (end ? line.timing.layoverMin * 60 : 0),
       end,

@@ -13,7 +13,7 @@ describe("track inspector", () => {
     const t = newTrack(
       net,
       { type: "free", x: -400, y: 0 },
-      { tracks: 1, level: "street", power: "auto", use: "main" },
+      { tracks: 1, level: "street", power: "auto", use: "running" },
     );
     const doc: Network = { ...net, tracks: [{ ...t, end: { type: "free", x: 400, y: 0 } }] };
     const setDoc = vi.fn();
