@@ -190,6 +190,7 @@ export const editorsTe = {
   "rail.box": "పెట్టె {length} × {width}",
   "rail.platformLength": "ప్లాట్‌ఫాం పొడవు",
   "rail.rotation": "భ్రమణం",
+  "rail.checking": "తనిఖీ చేస్తోంది…",
   "rail.rotationHint": "తూర్పు నుండి అపసవ్య దిశలో (0° తూర్పు, 90° ఉత్తరం): దిక్సూచి దిశ {bearing}°.",
   "rail.trackN": "పట్టా {id}",
   "rail.trackName": "పట్టా పేరు",

@@ -174,6 +174,7 @@ export const editorsFa = {
   "rail.box": "سازه {length} × {width}",
   "rail.platformLength": "طول سکو",
   "rail.rotation": "چرخش",
+  "rail.checking": "در حال بررسی…",
   "rail.rotationHint": "پادساعتگرد از شرق (0° شرق، 90° شمال): جهت قطب‌نما {bearing}°.",
   "rail.trackN": "ریل {id}",
   "rail.trackName": "نام ریل",

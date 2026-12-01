@@ -72,15 +72,19 @@ export function RailPanel(props: Props) {
     return what ? `${layer} · ${what}` : layer;
   };
   // In a project the checks go to the notifications button in the top bar; on its own the panel lists them.
-  const checksElsewhere = usePublishChecks("rail", t("checks.railway"), [
-    ...(props.error ? [{ severity: "error" as const, text: props.error }] : []),
-    ...issues.map((i) => ({
-      severity: i.severity,
-      text: issueText(i),
-      ...(detail(i) ? { detail: detail(i) } : {}),
-      ...(i.at || i.ref_id ? { onShow: () => a.showIssue(i.at, i.ref_id) } : {}),
-    })),
-  ]);
+  const checksElsewhere = usePublishChecks(
+    "rail",
+    props.checking ? `${t("checks.railway")} · ${t("rail.checking")}` : t("checks.railway"),
+    [
+      ...(props.error ? [{ severity: "error" as const, text: props.error }] : []),
+      ...issues.map((i) => ({
+        severity: i.severity,
+        text: issueText(i),
+        ...(detail(i) ? { detail: detail(i) } : {}),
+        ...(i.at || i.ref_id ? { onShow: () => a.showIssue(i.at, i.ref_id) } : {}),
+      })),
+    ],
+  );
 
   // A selected object shows only its own settings; the tools that place new elements show their settings and the
   // mode they use; otherwise the network: its figures, lines and lists.
@@ -367,7 +371,13 @@ export function RailPanel(props: Props) {
       {checksElsewhere ? (
         props.error && <p className="text-red-700">{props.error}</p>
       ) : (
-        <ChecksSection view={view} issues={issues} error={props.error} actions={a} />
+        <ChecksSection
+          view={view}
+          issues={issues}
+          error={props.error}
+          checking={props.checking}
+          actions={a}
+        />
       )}
 
       {/* Clearing removes the whole drawing, so it sits at the end, away from the everyday buttons. */}

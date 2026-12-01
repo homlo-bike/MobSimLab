@@ -190,6 +190,7 @@ export const editorsIt = {
   "rail.box": "struttura {length} × {width}",
   "rail.platformLength": "Lunghezza della banchina",
   "rail.rotation": "Rotazione",
+  "rail.checking": "verifica in corso…",
   "rail.rotationHint": "In senso antiorario da est (0° est, 90° nord): rotta di bussola {bearing}°.",
   "rail.trackN": "Binario {id}",
   "rail.trackName": "Nome del binario",

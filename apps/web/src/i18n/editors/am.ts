@@ -185,6 +185,7 @@ export const editorsAm = {
   "rail.box": "ሳጥን {length} × {width}",
   "rail.platformLength": "የመድረክ ርዝመት",
   "rail.rotation": "ማዞሪያ",
+  "rail.checking": "በመፈተሽ ላይ…",
   "rail.rotationHint": "ከምሥራቅ በሰዓት አቅጣጫ ተቃራኒ (0° ምሥራቅ፣ 90° ሰሜን)፦ የኮምፓስ አቅጣጫ {bearing}°።",
   "rail.trackN": "ሐዲድ {id}",
   "rail.trackName": "የሐዲድ ስም",

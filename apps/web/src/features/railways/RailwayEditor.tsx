@@ -524,17 +524,26 @@ export function RailwayEditor({
   // The engine builds away from the page and answers later: the view is of the last build that came back,
   // which is the drawing as it was a moment ago while a newer build is under way.
   const [view, setView] = useState<RailView | null>(null);
+  // Whether the last build asked for has not come back: the counts of errors and warnings are then of the
+  // drawing before the last edit, and say so instead of a few seconds of wrong numbers (Syria test).
+  const [checking, setChecking] = useState(false);
+  const builds = useRef(0);
   useEffect(() => {
     const e = engine.current;
     if (!ready || !shown || !e) return;
+    const n = ++builds.current;
+    setChecking(true);
+    const done = () => n === builds.current && setChecking(false);
     e.build(shown.doc, shown.draftId).then(
       (v) => {
+        done();
         // Null: a newer build was asked for before this one started.
         if (engine.current !== e || !v) return;
         setError(null);
         setView(v);
       },
       (err: unknown) => {
+        done();
         if (engine.current !== e) return;
         setError(engineErrorText(err));
         setView(null);
@@ -1317,6 +1326,7 @@ export function RailwayEditor({
       existingRailways={existingRailways}
       actions={panelActions}
       extraIssues={networkIssues}
+      checking={checking}
       service={{
         publication,
         publish: () => void publish(),

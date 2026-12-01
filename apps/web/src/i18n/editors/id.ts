@@ -187,6 +187,7 @@ export const editorsId = {
   "rail.box": "bangunan {length} × {width}",
   "rail.platformLength": "Panjang peron",
   "rail.rotation": "Rotasi",
+  "rail.checking": "memeriksa…",
   "rail.rotationHint": "Berlawanan arah jarum jam dari timur (0° timur, 90° utara): arah kompas {bearing}°.",
   "rail.trackN": "Rel {id}",
   "rail.trackName": "Nama rel",

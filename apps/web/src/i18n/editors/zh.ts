@@ -168,6 +168,7 @@ export const editorsZh = {
   "rail.box": "结构 {length} × {width}",
   "rail.platformLength": "站台长度",
   "rail.rotation": "旋转",
+  "rail.checking": "检查中…",
   "rail.rotationHint": "自东方起逆时针（0° 为东，90° 为北）：罗盘方位 {bearing}°。",
   "rail.trackN": "轨道 {id}",
   "rail.trackName": "轨道名称",

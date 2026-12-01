@@ -173,6 +173,7 @@ export const editorsVi = {
   "rail.box": "kết cấu {length} × {width}",
   "rail.platformLength": "Chiều dài ke ga",
   "rail.rotation": "Xoay",
+  "rail.checking": "đang kiểm tra…",
   "rail.rotationHint":
     "Ngược chiều kim đồng hồ từ hướng đông (0° đông, 90° bắc): phương vị la bàn {bearing}°.",
   "rail.trackN": "Đường ray {id}",

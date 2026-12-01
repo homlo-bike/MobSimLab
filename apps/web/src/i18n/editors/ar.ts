@@ -221,6 +221,7 @@ export const editorsAr = {
   "rail.box": "الهيكل {length} × {width}",
   "rail.platformLength": "طول الرصيف",
   "rail.rotation": "الدوران",
+  "rail.checking": "جارٍ الفحص…",
   "rail.rotationHint": "عكس اتجاه عقارب الساعة من الشرق (0° شرق، 90° شمال): اتجاه بوصلة {bearing}°.",
   "rail.trackN": "السكة {id}",
   "rail.trackName": "اسم السكة",

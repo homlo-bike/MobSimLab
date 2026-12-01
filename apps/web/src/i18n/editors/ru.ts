@@ -221,6 +221,7 @@ export const editorsRu = {
   "rail.box": "котлован {length} × {width}",
   "rail.platformLength": "Длина платформы",
   "rail.rotation": "Поворот",
+  "rail.checking": "проверка…",
   "rail.rotationHint": "Против часовой стрелки от востока (0° восток, 90° север): азимут {bearing}°.",
   "rail.trackN": "Путь {id}",
   "rail.trackName": "Название пути",

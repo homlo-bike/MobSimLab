@@ -220,6 +220,7 @@ export const editorsPl = {
   "rail.box": "konstrukcja {length} × {width}",
   "rail.platformLength": "Długość peronu",
   "rail.rotation": "Obrót",
+  "rail.checking": "sprawdzanie…",
   "rail.rotationHint":
     "Przeciwnie do ruchu wskazówek zegara od wschodu (0° wschód, 90° północ): kurs kompasowy {bearing}°.",
   "rail.trackN": "Tor {id}",

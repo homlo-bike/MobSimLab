@@ -78,6 +78,7 @@ import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
+import { ChecksSection } from "../src/features/railways/RailNetworkSections";
 import { PlannedModesProvider } from "../src/projects/plannedModes";
 import {
   addLine,
@@ -101,7 +102,7 @@ import {
   trainById,
   updateLine,
 } from "../src/features/railways/serviceLines";
-import type { Network, RailEngine, RailMode, Track } from "../src/features/railways/types";
+import type { Network, RailEngine, RailMode, RailView, Track } from "../src/features/railways/types";
 
 beforeAll(async () => {
   // The engine module is built by tools/wasm/build-rail-design.sh; load its bytes from disk.
@@ -1830,6 +1831,17 @@ describe("Railway editor", () => {
     expect(doc.stations.every((st) => st.mode === "metro")).toBe(true);
     expect(doc.tracks.every((t) => t.mode === "metro")).toBe(true);
     expect(screen.getByText(/0 errors/)).toBeTruthy();
+  });
+
+  it("says the checks are of the drawing before the last edit while its build is under way", () => {
+    const view = { counts: { errors: 12, warnings: 3 } } as unknown as RailView;
+    const actions = {} as unknown as Parameters<typeof ChecksSection>[0]["actions"];
+    const { rerender } = render(
+      <ChecksSection view={view} issues={[]} error={null} checking actions={actions} />,
+    );
+    expect(screen.getByText(/12 errors · 3 warnings · checking…/)).toBeTruthy();
+    rerender(<ChecksSection view={view} issues={[]} error={null} actions={actions} />);
+    expect(screen.getByText(/12 errors · 3 warnings$/)).toBeTruthy();
   });
 
   it("switches tools from the keyboard and cancels a draft with Escape", async () => {

@@ -190,6 +190,7 @@ export const editorsUz = {
   "rail.box": "Quti {length} × {width}",
   "rail.platformLength": "Platforma uzunligi",
   "rail.rotation": "Burilish",
+  "rail.checking": "tekshirilmoqda…",
   "rail.rotationHint": "Sharqdan soat miliga teskari (0° sharq, 90° shimol): kompas yoʻnalishi {bearing}°.",
   "rail.trackN": "Yoʻl {id}",
   "rail.trackName": "Yoʻl nomi",

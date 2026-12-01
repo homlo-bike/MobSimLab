@@ -188,6 +188,7 @@ export const editorsMr = {
   "rail.box": "पेटी {length} × {width}",
   "rail.platformLength": "फलाटाची लांबी",
   "rail.rotation": "परिभ्रमण",
+  "rail.checking": "तपासणी सुरू…",
   "rail.rotationHint": "पूर्वेपासून घड्याळाच्या उलट दिशेने (0° पूर्व, 90° उत्तर): होकायंत्र दिशा {bearing}°.",
   "rail.trackN": "रूळ {id}",
   "rail.trackName": "रुळाचे नाव",

@@ -277,18 +277,20 @@ export function ChecksSection({
   view,
   issues,
   error,
+  checking,
   actions: a,
 }: {
   view: RailView;
   issues: IssueView[];
   error: string | null;
+  checking?: boolean;
   actions: RailPanelActions;
 }) {
   const { t, tn } = useI18n();
   const issueText = useEngineText();
   return (
     <Section
-      title={`${t("rail.checks")} · ${tn("rail.errors", view.counts.errors)} · ${tn("rail.warnings", view.counts.warnings)}`}
+      title={`${t("rail.checks")} · ${tn("rail.errors", view.counts.errors)} · ${tn("rail.warnings", view.counts.warnings)}${checking ? ` · ${t("rail.checking")}` : ""}`}
     >
       {error && <p className="text-red-700">{error}</p>}
       <ul className="flex flex-col gap-1">

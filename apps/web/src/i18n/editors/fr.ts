@@ -190,6 +190,7 @@ export const editorsFr = {
   "rail.box": "boîte {length} × {width}",
   "rail.platformLength": "Longueur de quai",
   "rail.rotation": "Rotation",
+  "rail.checking": "vérification…",
   "rail.rotationHint": "Dans le sens antihoraire depuis l’est (0° est, 90° nord) : cap boussole {bearing}°.",
   "rail.trackN": "Voie {id}",
   "rail.trackName": "Nom de la voie",

@@ -191,6 +191,7 @@ export const editorsZu = {
   "rail.box": "ibhokisi {length} × {width}",
   "rail.platformLength": "Ubude bepulatifomu",
   "rail.rotation": "Ukuzungeza",
+  "rail.checking": "kuyahlolwa…",
   "rail.rotationHint":
     "Ngokuphambene newashi kusukela empumalanga (0° empumalanga, 90° enyakatho): inkomba yekhampasi {bearing}°.",
   "rail.trackN": "Ujantshi {id}",
