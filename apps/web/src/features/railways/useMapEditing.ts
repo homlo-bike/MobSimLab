@@ -11,6 +11,7 @@ import {
   addSwitch,
   autoLeads,
   fallbackStationName,
+  insertPoint,
   kindOf,
   pickElement,
   type LocalConnection,
@@ -394,6 +395,8 @@ export function useMapEditing({
       );
     };
     let frame = 0;
+    // The track with the point a drag of its line adds, until the pointer has moved far enough to mean it.
+    let pending: { track: Track; at: { x: number; y: number }; moved: boolean } | null = null;
     /** Counts what a drag asked the engine, so that an answer overtaken by a newer question is dropped. */
     let asked = 0;
     const onMove = (ev: MapMouseEvent) => {
@@ -427,6 +430,28 @@ export function useMapEditing({
             );
           },
           () => undefined,
+        );
+        return;
+      }
+      if (dr?.kind === "point") {
+        if (pending && !pending.moved) {
+          if (Math.hypot(ev.point.x - pending.at.x, ev.point.y - pending.at.y) < 3) return;
+          const added = pending.track;
+          pending.moved = true;
+          setDoc((d) => d && update(d, "tracks", dr.id, () => added));
+          setSel({ id: dr.id, pi: dr.index });
+        }
+        const at = e.toLocal(s.doc.origin, ll);
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() =>
+          setDoc(
+            (d) =>
+              d &&
+              update(d, "tracks", dr.id, (t) => ({
+                ...t,
+                points: t.points.map((p, i) => (i === dr.index ? { ...p, x: at[0], y: at[1] } : p)),
+              })),
+          ),
         );
         return;
       }
@@ -516,12 +541,21 @@ export function useMapEditing({
         );
       } else if (kind === "signal") {
         dragging.current = { kind: "signal", id: ref };
+      } else if (kind === "track") {
+        // Dragging the selected track's line adds a corner point there and moves it, instead of panning
+        // the map (Syria test, B071). A click without a move adds nothing (see onUp).
+        const t = s.doc.tracks.find((x) => x.id === ref)!;
+        const at = engine.current.toLocal(s.doc.origin, ll);
+        const [next, index] = insertPoint(t, at, (a) => connLocal(a)?.p ?? null);
+        dragging.current = { kind: "point", id: ref, index };
+        pending = { track: next, at: ev.point, moved: false };
       } else return;
       ev.preventDefault();
       map.dragPan.disable();
       hold(true);
     };
     const onUp = () => {
+      pending = null;
       if (dragging.current && dragging.current.kind !== "end") {
         dragging.current = null;
         map.dragPan.enable();

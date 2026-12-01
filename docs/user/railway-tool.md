@@ -64,7 +64,7 @@ The Track tool stays on after a track is finished, ready for the next one. (Afte
 
 After drawing, select the track to change it:
 
-- Drag a point to move it. Click a point to set its radius or level, or to remove it.
+- Drag a point to move it. Drag the line of a selected track to add a point there and move it; a click on the line adds none. Click a point to set its radius or level, or to remove it.
 - Drag the square handles to make the straight out of a station or switch longer or shorter.
 - Drag a free end onto a connection point, or onto the free end of another track, to connect it.
 - The panel lists each curve with its radius, transition length, cant and speed, the ramps between levels, and the time from end to end.

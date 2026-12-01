@@ -1186,6 +1186,57 @@ describe("Railway editor", () => {
     expect(screen.queryByRole("dialog", { name: "Checks" })).toBeNull();
   });
 
+  it("adds a corner point where a selected track's line is dragged, and a click alone adds none (B071)", async () => {
+    const base = lineAcross("tram");
+    const saved: Network = { ...base, tracks: [{ ...base.tracks[0]!, points: [{ x: 0, y: 100 }] }] };
+    const id = saved.tracks[0]!.id;
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    (map as unknown as { queryRenderedFeatures: () => unknown[] }).queryRenderedFeatures = () => [
+      { properties: { ref: id } },
+    ];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(onDocChange).toHaveBeenLastCalledWith(saved));
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    // About a metre a pixel; local (x, y) is (lng offset * 70 000, lat offset * 111 000).
+    const at = (x: number, y: number, px: number) => ({
+      lngLat: { lng: ORIGIN[0] + x / 70_000, lat: ORIGIN[1] + y / 111_000 },
+      point: { x: px, y: 0 },
+      preventDefault: () => undefined,
+    });
+    act(() => handlers.get("click")!(at(200, 50, 0)));
+    const frame = () => act(async () => await new Promise((r) => requestAnimationFrame(() => r())));
+    const points = () => (onDocChange.mock.lastCall![0] as Network).tracks[0]!.points;
+
+    // A press and release on the line without moving changes nothing.
+    act(() => handlers.get("mousedown")!(at(200, 50, 0)));
+    act(() => handlers.get("mouseup")!({}));
+    await frame();
+    expect(points()).toHaveLength(1);
+
+    // On the leg from the corner point to the end, dragged to (200, 150): a new point after the first.
+    act(() => handlers.get("mousedown")!(at(200, 50, 0)));
+    act(() => handlers.get("mousemove")!(at(200, 100, 10)));
+    await frame();
+    act(() => handlers.get("mousemove")!(at(200, 150, 20)));
+    await frame();
+    act(() => handlers.get("mouseup")!({}));
+    await waitFor(() => expect(points()).toHaveLength(2));
+    expect(points()[0]).toMatchObject({ x: 0, y: 100 });
+    expect(Math.abs(points()[1]!.x - 200)).toBeLessThan(3);
+    expect(Math.abs(points()[1]!.y - 150)).toBeLessThan(3);
+    // The map does not pan while the point moves.
+    expect(map.dragPan.disable).toHaveBeenCalled();
+  });
+
   it("names the station tracks the next click joins where connection points overlap, unless switched off", async () => {
     const [saved] = addStation(lineAcross("tram"), [0, 0], {
       level: "street",
