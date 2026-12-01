@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Kelandaian rel terbesar di sepanjang peron, trem, kereta ringan, dan metro",
     "stop.reuse_distance_m": "Jarak di mana halte atau stasiun baru memakai yang sudah ada",
     "switch.cant_deficiency_mm": "Wesel: kekurangan peninggian yang diizinkan di cabang belok",
+    "switch.min_main_track_radius_m": "Wesel: jari-jari terkecil jalur utama untuk wesel di lengkung",
     "curve.vertical_radius_m": "Jari-jari lengkung vertikal pada perubahan kelandaian, minimum",
     "curve.cant_change_rate_mm_s": "Lengkung peralihan: laju perubahan peninggian, maksimum",
     "curve.cant_deficiency_change_rate_mm_s": "Lengkung peralihan: laju perubahan kekurangan peninggian, maksimum",

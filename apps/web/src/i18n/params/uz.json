@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Platforma boʻylab rels yoʻlining eng katta nishabligi, tramvay, yengil relsli transport va metro",
     "stop.reuse_distance_m": "Yangi bekat mavjud bekatdan qayta foydalanadigan masofa",
     "switch.cant_deficiency_mm": "Strelkalar: burilish tarmogʻida ruxsat etilgan koʻtarilish yetishmasligi",
+    "switch.min_main_track_radius_m": "Strelkalar: egrilikdagi strelka uchun asosiy yo‘lning eng kichik radiusi",
     "curve.vertical_radius_m": "Nishablik oʻzgarishidagi vertikal egrilik radiusi, eng kichik",
     "curve.cant_change_rate_mm_s": "Oʻtish egriligi: koʻtarilish oʻzgarish tezligi, eng katta",
     "curve.cant_deficiency_change_rate_mm_s": "Oʻtish egriligi: koʻtarilish yetishmasligi oʻzgarish tezligi, eng katta",

@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Pendiente máxima de la vía en un andén, tranvía, tren ligero y metro",
     "stop.reuse_distance_m": "Distancia dentro de la cual una nueva parada o estación reutiliza una existente",
     "switch.cant_deficiency_mm": "Desvíos: insuficiencia de peralte admitida en la vía desviada",
+    "switch.min_main_track_radius_m": "Desvíos: radio mínimo de la vía directa para un desvío en curva",
     "curve.vertical_radius_m": "Radio de acuerdo vertical en un cambio de pendiente, mínimo",
     "curve.cant_change_rate_mm_s": "Curva de transición: velocidad de variación del peralte, máxima",
     "curve.cant_deficiency_change_rate_mm_s": "Curva de transición: velocidad de variación de la insuficiencia de peralte, máxima",

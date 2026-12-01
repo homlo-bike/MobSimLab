@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Największe pochylenie toru wzdłuż peronu, tramwaj, szybki tramwaj i metro",
     "stop.reuse_distance_m": "Odległość, w której nowy przystanek lub stacja wykorzystuje istniejący",
     "switch.cant_deficiency_mm": "Rozjazdy: dopuszczalny niedomiar przechyłki na torze zwrotnym",
+    "switch.min_main_track_radius_m": "Rozjazdy: najmniejszy promień toru zasadniczego dla rozjazdu na łuku",
     "curve.vertical_radius_m": "Promień łuku pionowego przy załomie profilu, minimalny",
     "curve.cant_change_rate_mm_s": "Krzywa przejściowa: prędkość zmiany przechyłki, maksymalna",
     "curve.cant_deficiency_change_rate_mm_s": "Krzywa przejściowa: prędkość zmiany niedomiaru przechyłki, maksymalna",

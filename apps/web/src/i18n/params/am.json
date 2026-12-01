@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "በመድረክ ርዝመት ከፍተኛ የሐዲድ ዝንባሌ፣ ትራም፣ ቀላል ባቡርና ሜትሮ",
     "stop.reuse_distance_m": "አዲስ ማቆሚያ ያለውን ማቆሚያ መልሶ የሚጠቀምበት ርቀት",
     "switch.cant_deficiency_mm": "የሐዲድ መቀየሪያዎች፡ በሚታጠፈው ቅርንጫፍ የሚፈቀድ የዘንበል ጉድለት",
+    "switch.min_main_track_radius_m": "መቀየሪያዎች፡ በኩርባ ላይ ላለ መቀየሪያ የዋናው ሀዲድ ዝቅተኛ ራዲየስ",
     "curve.vertical_radius_m": "በዝንባሌ ለውጥ የቋሚ ኩርባ ራዲየስ፣ ዝቅተኛ",
     "curve.cant_change_rate_mm_s": "የሽግግር ኩርባ፡ የዘንበል ለውጥ መጠን፣ ከፍተኛ",
     "curve.cant_deficiency_change_rate_mm_s": "የሽግግር ኩርባ፡ የዘንበል ጉድለት ለውጥ መጠን፣ ከፍተኛ",
