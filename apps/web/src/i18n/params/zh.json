@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "站台沿线最大轨道坡度，有轨电车、轻轨和地铁",
     "stop.reuse_distance_m": "新车站复用现有车站的距离",
     "switch.cant_deficiency_mm": "道岔：侧向允许的欠超高",
+    "switch.min_main_track_radius_m": "道岔：曲线道岔的正线最小半径",
     "curve.vertical_radius_m": "变坡点竖曲线半径，最小",
     "curve.cant_change_rate_mm_s": "缓和曲线：超高变化率，最大",
     "curve.cant_deficiency_change_rate_mm_s": "缓和曲线：欠超高变化率，最大",

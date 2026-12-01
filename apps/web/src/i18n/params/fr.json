@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Déclivité maximale de la voie le long d'un quai, tramway, métro léger et métro",
     "stop.reuse_distance_m": "Distance dans laquelle un nouvel arrêt ou une nouvelle station réutilise un existant",
     "switch.cant_deficiency_mm": "Appareils de voie : insuffisance de dévers admise dans la voie déviée",
+    "switch.min_main_track_radius_m": "Aiguillages : plus petit rayon de voie directe pour un aiguillage en courbe",
     "curve.vertical_radius_m": "Rayon de raccordement vertical à un changement de déclivité, minimum",
     "curve.cant_change_rate_mm_s": "Raccordement progressif : vitesse de variation du dévers, maximum",
     "curve.cant_deficiency_change_rate_mm_s": "Raccordement progressif : vitesse de variation de l'insuffisance de dévers, maximum",

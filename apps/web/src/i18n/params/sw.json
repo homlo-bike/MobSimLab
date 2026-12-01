@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Mteremko wa juu kabisa wa reli kando ya jukwaa, tramu, reli nyepesi na metro",
     "stop.reuse_distance_m": "Umbali ambapo kituo kipya hutumia tena kituo kilichopo",
     "switch.cant_deficiency_mm": "Swichi: upungufu unaoruhusiwa wa mwinuko kwenye tawi linalogeuka",
+    "switch.min_main_track_radius_m": "Swichi: nusu kipenyo cha chini cha njia kuu kwa swichi kwenye kona",
     "curve.vertical_radius_m": "Nusu kipenyo cha kona ya wima kwenye mabadiliko ya mteremko, cha chini kabisa",
     "curve.cant_change_rate_mm_s": "Kona ya mpito: kiwango cha mabadiliko ya mwinuko, cha juu kabisa",
     "curve.cant_deficiency_change_rate_mm_s": "Kona ya mpito: kiwango cha mabadiliko ya upungufu wa mwinuko, cha juu kabisa",
