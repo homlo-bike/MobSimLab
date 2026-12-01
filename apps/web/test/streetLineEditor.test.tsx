@@ -1,5 +1,6 @@
 import type { SavedDepot } from "../src/features/depots/types";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -1329,5 +1330,33 @@ describe("a saved street route", () => {
     } as unknown as SavedStreetLine);
     expect(keys).toContain(`${tileX(7.2)}/${tileY(50)}`);
     expect(keys).toContain(`${tileX(7)}/${tileY(50)}`);
+  });
+
+  it("sends its hint, the engine starting and a failed load to the message console instead of over the map", async () => {
+    const engine = fakeEngine();
+    const { map } = fakeMap(15);
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => {
+            throw new Error("OpenStreetMap streets are unavailable right now.");
+          }}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
+    const log = screen.getByRole("log");
+    await waitFor(() =>
+      expect(
+        within(log).getByText(/OpenStreetMap streets are unavailable right now\. Move the map/),
+      ).toBeTruthy(),
+    );
+    expect(within(log).getByText("Starting the routing engine…")).toBeTruthy();
+    expect(within(log).getByText(/Click on a street to add the next point/)).toBeTruthy();
+    // The hint is not over the map as well.
+    expect(screen.getAllByText(/Click on a street to add the next point/)).toHaveLength(1);
   });
 });

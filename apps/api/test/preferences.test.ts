@@ -10,4 +10,12 @@ describe("account preferences", () => {
     expect(preferencesBody.safeParse({ mapLayers: { [id]: ["buildings"] } }).success).toBe(false);
     expect(preferencesBody.safeParse({ mapLayers: { "not-a-project": [] } }).success).toBe(false);
   });
+
+  it("keeps the message console switch and the kinds of message it shows", () => {
+    expect(preferencesBody.parse({ messageConsole: true, consoleKinds: ["error", "agent"] })).toEqual({
+      messageConsole: true,
+      consoleKinds: ["error", "agent"],
+    });
+    expect(preferencesBody.safeParse({ consoleKinds: ["gossip"] }).success).toBe(false);
+  });
 });

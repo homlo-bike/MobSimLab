@@ -1156,6 +1156,31 @@ describe("user menu and settings", () => {
     );
   });
 
+  it("switches the message console on and chooses the kinds of message it shows", async () => {
+    const calls = stubApi(owner);
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: "Account and settings" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /User settings/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "App settings" }));
+    const toggle = screen.getByRole("switch", { name: "Message console under the map" });
+    expect(toggle.getAttribute("aria-checked")).toBe("false");
+    expect(screen.queryByRole("switch", { name: "System messages" })).toBeNull();
+    fireEvent.click(toggle);
+    await waitFor(() =>
+      expect(calls.find((c) => c.url === "/api/auth/preferences")?.body).toEqual({ messageConsole: true }),
+    );
+    // Every kind is shown until the planner turns one off.
+    const system = screen.getByRole("switch", { name: "System messages" });
+    expect(system.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(system);
+    expect(system.getAttribute("aria-checked")).toBe("false");
+    await waitFor(() =>
+      expect(calls.filter((c) => c.url === "/api/auth/preferences").at(-1)?.body).toEqual({
+        consoleKinds: ["tool", "suggestion", "warning", "error", "agent"],
+      }),
+    );
+  });
+
   it("shows the setup wizard to the Owner and sends the CSRF token", async () => {
     const setupOwner = { ...owner, instance: { mode: "setup" as const, name: "MobSimLab" } };
     const calls = stubApi([setupOwner, { ...owner, instance: { mode: "open", name: "Köln" } }], {

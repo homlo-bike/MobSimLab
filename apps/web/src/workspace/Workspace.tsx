@@ -100,6 +100,7 @@ import {
 import { ProjectName } from "./ProjectName";
 import { ChecksProvider } from "../shell/checks";
 import { JobsBar, JobsProvider } from "../shell/jobs";
+import { MessageConsole } from "../shell/messageConsole";
 import { PINNED_LAYERS, type PinnedLayer, PinnedLayersContext } from "../map/pinnedLayers";
 import { PinnedLayers, pinnableLayers, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
@@ -1269,173 +1270,181 @@ export function Workspace({
         </div>
       )}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
-        <div className={`relative min-h-0 min-w-0 flex-1 ${onMap ? "" : "hidden"}`}>
-          <PinnedLayersContext.Provider value={pinState}>
-            <MapView onReady={setMap} />
-          </PinnedLayersContext.Provider>
-          {project && live.connected && <PeerOutlines map={map} peers={live.peers} nameOf={peerName} />}
-          {project && live.connected && (
-            <ShareWhere
-              send={live.send}
-              tab={tab}
-              view={
-                tab === "create" ? (chosen ?? null) : tab === "simulator" ? sim : tab === "gis" ? gis : null
-              }
-              street={
-                tab === "create" &&
-                chosen === "street" &&
-                editedStreet !== null &&
-                savedStreet[editedStreet]?.id
-                  ? { id: savedStreet[editedStreet]!.id!, view: line?.view ?? null }
-                  : null
-              }
-              selected={tab === "create" ? selected : null}
-            />
-          )}
-          {project && drawings.loaded && pinned.size > 0 && (
-            <PinnedLayers map={map} pinned={pinned} content={pinContent} />
-          )}
-          {/* The drawn network (track, stations, platforms, street lines and stops, depots) stays in view on
+        <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${onMap ? "" : "hidden"}`}>
+          <div className="relative min-h-0 flex-1">
+            <PinnedLayersContext.Provider value={pinState}>
+              <MapView onReady={setMap} />
+            </PinnedLayersContext.Provider>
+            {project && live.connected && <PeerOutlines map={map} peers={live.peers} nameOf={peerName} />}
+            {project && live.connected && (
+              <ShareWhere
+                send={live.send}
+                tab={tab}
+                view={
+                  tab === "create" ? (chosen ?? null) : tab === "simulator" ? sim : tab === "gis" ? gis : null
+                }
+                street={
+                  tab === "create" &&
+                  chosen === "street" &&
+                  editedStreet !== null &&
+                  savedStreet[editedStreet]?.id
+                    ? { id: savedStreet[editedStreet]!.id!, view: line?.view ?? null }
+                    : null
+                }
+                selected={tab === "create" ? selected : null}
+              />
+            )}
+            {project && drawings.loaded && pinned.size > 0 && (
+              <PinnedLayers map={map} pinned={pinned} content={pinContent} />
+            )}
+            {/* The drawn network (track, stations, platforms, street lines and stops, depots) stays in view on
               every map tab: faded under the tool in use on Create, and as the backdrop on GIS and Simulator. */}
-          {project && drawings.loaded && (tab === "create" || tab === "gis" || tab === "simulator") && (
-            <OtherModesLayer
-              map={map}
-              active={
-                tab === "create" && editable && !(chosen === "street" && editedStreet === null)
-                  ? (lineKey ?? chosen)
-                  : null
-              }
-              railway={railway}
-              streetLines={savedStreet}
-              depots={depotsDoc?.depots ?? NO_DEPOTS}
-              pluginLines={pluginSaved}
-            />
-          )}
-          {tab === "create" && (
-            <CreateTools
-              project={project}
-              drawings={drawings}
-              projectId={projectId}
-              editable={editable}
-              chosen={chosen}
-              chosenPlugin={chosenPlugin}
-              setBuild={setBuild}
-              map={map}
-              panel={panel}
-              preferences={preferences}
-              setups={setups}
-              delays={delays}
-              streetRules={streetRules}
-              savedStreet={savedStreet}
-              editedStreet={editedStreet}
-              streetSwitch={streetSwitch}
-              switchStreet={switchStreet}
-              setLine={setLine}
-              saveStreet={saveStreet}
-              deleteStreet={deleteStreet}
-              otherStreet={otherStreet}
-              railTopology={railTopology}
-              setRailTopology={setRailTopology}
-              depotsDoc={depotsDoc}
-              depots={depotsDoc?.depots ?? NO_DEPOTS}
-              designValues={designValues}
-              designTexts={designTexts}
-              switchChoice={switchChoice}
-              existingRailways={existingRailways}
-              area={areaView?.polygons}
-              onOpenArea={() => onTab("preferences")}
-              railway={railway}
-              lineKey={lineKey}
-              toolKeys={toolKeys}
-              pluginSaved={pluginSaved}
-              savePluginLine={savePluginLine}
-              lineList={lineList}
-              setDemandZones={setDemandZones}
-            />
-          )}
-          {tab === "gis" && (
-            <GisTools
-              project={project}
-              drawings={drawings}
-              api={api}
-              projectId={projectId}
-              gis={gis}
-              editable={editable}
-              map={map}
-              panel={panel}
-              regions={regions}
-              regionCurrency={currency?.code ?? costInfo?.currency ?? null}
-              geodata={geodata}
-              networkTimetable={networkTimetable}
-              preferences={preferences}
-              population={population}
-              setPopulationVersion={setPopulationVersion}
-              setups={setups}
-              changeSetups={changeSetups}
-              junctionSetups={junctionSetups}
-              changeJunctions={changeJunctions}
-              delays={delays}
-              trafficSide={streetRules.traffic_side}
-              savedStreet={savedStreet}
-            />
-          )}
-          {project && drawings.loaded && pluginTab?.view === "cargo-bike" && (
-            <Suspense fallback={null}>
-              <CargoBikeTab
-                key={`${projectId}-${drawings.generation("cargo-bike")}`}
+            {project && drawings.loaded && (tab === "create" || tab === "gis" || tab === "simulator") && (
+              <OtherModesLayer
                 map={map}
-                panel={panel}
-                doc={drawings.doc<CargoBikeDoc>("cargo-bike")}
-                onDoc={editable ? (d) => drawings.set("cargo-bike", d) : undefined}
-                setups={setups}
-                currency={currency}
-              />
-            </Suspense>
-          )}
-          {project && tab === "simulator" && sim === "journey" && (
-            <Suspense fallback={null}>
-              <JourneyPlanner
-                map={map}
-                panel={panel}
-                streetLines={ridden}
-                railLines={railLines}
+                active={
+                  tab === "create" && editable && !(chosen === "street" && editedStreet === null)
+                    ? (lineKey ?? chosen)
+                    : null
+                }
                 railway={railway}
-                pluginLines={pluginLineList}
-                demandZones={demandZoneList}
-                sameNameM={sameNameStationM(preferences?.values)}
-                projectSettings={journeySettings}
-                gtfsFeeds={gtfsFeeds}
-                {...(editable ? { onGtfsFeeds: (d: GtfsNetworkDoc) => drawings.set("gtfs-network", d) } : {})}
-                projectName={project.name}
-                allDayFeed={async () => {
-                  const cal = calendarFrom(preferences);
-                  const today = new Date();
-                  const timetable = await projectFeed({
-                    railway,
-                    streetLines: savedStreet,
-                    pluginLines: pluginLineList,
-                    cal,
-                    options: publishOptionsFrom(preferences?.values),
-                    values: preferences?.values ?? null,
-                  });
-                  return {
-                    timetable,
-                    holidays: feedHolidays(cal, today, new Date(today.getTime() + 365 * 86_400_000)),
-                    weekend: weekendOf(cal),
-                  };
-                }}
-                {...(editable ? { onEditGtfsRoute: (f: string, r: string) => void editGtfsRoute(f, r) } : {})}
+                streetLines={savedStreet}
+                depots={depotsDoc?.depots ?? NO_DEPOTS}
+                pluginLines={pluginSaved}
               />
-            </Suspense>
-          )}
-          {convertError && tab === "simulator" && (
-            <p
-              role="alert"
-              className="absolute top-2 left-1/2 z-30 -translate-x-1/2 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-sm text-red-900"
-            >
-              {convertError}
-            </p>
-          )}
+            )}
+            {tab === "create" && (
+              <CreateTools
+                project={project}
+                drawings={drawings}
+                projectId={projectId}
+                editable={editable}
+                chosen={chosen}
+                chosenPlugin={chosenPlugin}
+                setBuild={setBuild}
+                map={map}
+                panel={panel}
+                preferences={preferences}
+                setups={setups}
+                delays={delays}
+                streetRules={streetRules}
+                savedStreet={savedStreet}
+                editedStreet={editedStreet}
+                streetSwitch={streetSwitch}
+                switchStreet={switchStreet}
+                setLine={setLine}
+                saveStreet={saveStreet}
+                deleteStreet={deleteStreet}
+                otherStreet={otherStreet}
+                railTopology={railTopology}
+                setRailTopology={setRailTopology}
+                depotsDoc={depotsDoc}
+                depots={depotsDoc?.depots ?? NO_DEPOTS}
+                designValues={designValues}
+                designTexts={designTexts}
+                switchChoice={switchChoice}
+                existingRailways={existingRailways}
+                area={areaView?.polygons}
+                onOpenArea={() => onTab("preferences")}
+                railway={railway}
+                lineKey={lineKey}
+                toolKeys={toolKeys}
+                pluginSaved={pluginSaved}
+                savePluginLine={savePluginLine}
+                lineList={lineList}
+                setDemandZones={setDemandZones}
+              />
+            )}
+            {tab === "gis" && (
+              <GisTools
+                project={project}
+                drawings={drawings}
+                api={api}
+                projectId={projectId}
+                gis={gis}
+                editable={editable}
+                map={map}
+                panel={panel}
+                regions={regions}
+                regionCurrency={currency?.code ?? costInfo?.currency ?? null}
+                geodata={geodata}
+                networkTimetable={networkTimetable}
+                preferences={preferences}
+                population={population}
+                setPopulationVersion={setPopulationVersion}
+                setups={setups}
+                changeSetups={changeSetups}
+                junctionSetups={junctionSetups}
+                changeJunctions={changeJunctions}
+                delays={delays}
+                trafficSide={streetRules.traffic_side}
+                savedStreet={savedStreet}
+              />
+            )}
+            {project && drawings.loaded && pluginTab?.view === "cargo-bike" && (
+              <Suspense fallback={null}>
+                <CargoBikeTab
+                  key={`${projectId}-${drawings.generation("cargo-bike")}`}
+                  map={map}
+                  panel={panel}
+                  doc={drawings.doc<CargoBikeDoc>("cargo-bike")}
+                  onDoc={editable ? (d) => drawings.set("cargo-bike", d) : undefined}
+                  setups={setups}
+                  currency={currency}
+                />
+              </Suspense>
+            )}
+            {project && tab === "simulator" && sim === "journey" && (
+              <Suspense fallback={null}>
+                <JourneyPlanner
+                  map={map}
+                  panel={panel}
+                  streetLines={ridden}
+                  railLines={railLines}
+                  railway={railway}
+                  pluginLines={pluginLineList}
+                  demandZones={demandZoneList}
+                  sameNameM={sameNameStationM(preferences?.values)}
+                  projectSettings={journeySettings}
+                  gtfsFeeds={gtfsFeeds}
+                  {...(editable
+                    ? { onGtfsFeeds: (d: GtfsNetworkDoc) => drawings.set("gtfs-network", d) }
+                    : {})}
+                  projectName={project.name}
+                  allDayFeed={async () => {
+                    const cal = calendarFrom(preferences);
+                    const today = new Date();
+                    const timetable = await projectFeed({
+                      railway,
+                      streetLines: savedStreet,
+                      pluginLines: pluginLineList,
+                      cal,
+                      options: publishOptionsFrom(preferences?.values),
+                      values: preferences?.values ?? null,
+                    });
+                    return {
+                      timetable,
+                      holidays: feedHolidays(cal, today, new Date(today.getTime() + 365 * 86_400_000)),
+                      weekend: weekendOf(cal),
+                    };
+                  }}
+                  {...(editable
+                    ? { onEditGtfsRoute: (f: string, r: string) => void editGtfsRoute(f, r) }
+                    : {})}
+                />
+              </Suspense>
+            )}
+            {convertError && tab === "simulator" && (
+              <p
+                role="alert"
+                className="absolute top-2 left-1/2 z-30 -translate-x-1/2 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-sm text-red-900"
+              >
+                {convertError}
+              </p>
+            )}
+          </div>
+          {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
+          <MessageConsole />
         </div>
 
         {!onMap && project && tab === "preferences" && (

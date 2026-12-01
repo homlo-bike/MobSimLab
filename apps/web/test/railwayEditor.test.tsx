@@ -73,6 +73,7 @@ import {
 } from "../src/features/railways/doc";
 import { sameAnchor } from "../src/features/railways/editorState";
 import { loadRailEngine } from "../src/features/railways/engine";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
@@ -877,6 +878,30 @@ describe("Railway editor", () => {
     if (mode) await screen.findByText(/0 errors/);
     return { map, handlers, engine: () => engine! };
   }
+
+  it("sends its hint and the engine starting to the message console instead of over the map", async () => {
+    let engine: RailEngine | null = null;
+    const { map } = fakeMap();
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          fetchRails={() => Promise.reject(new Error("offline"))}
+          loadEngine={async () => (engine = await loadRailEngine())}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await waitFor(() => expect(engine).not.toBeNull());
+    const log = screen.getByRole("log");
+    await waitFor(() => expect(within(log).getByText("Starting the railway engine…")).toBeTruthy());
+    const hint = "Click on the map to place a station. Then drag it into place and rotate it.";
+    expect(within(log).getByText(hint)).toBeTruthy();
+    // Nothing floats over the map.
+    expect(screen.queryByRole("note")).toBeNull();
+    expect(screen.getAllByText(hint)).toHaveLength(1);
+  });
 
   it("starts a new drawing in the first rail mode the project plans to use", async () => {
     const { map } = fakeMap();
