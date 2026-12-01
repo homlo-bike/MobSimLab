@@ -161,6 +161,8 @@ In a project with imported map data, the railways inside the project area come f
 - **Crossing an existing line** on the same level is a warning: it needs a diamond crossing in someone else's track and a shared interlocking. Take the new track over or under it. A tram crossing a tram line is fine: the panel just notes the diamond.
 - **Drawing on top of an existing line** is a warning: join the existing track instead.
 
+Railways load for the area on screen from zoom 13. Zoomed out further, for example to a whole national network, the editor draws an overview of the railways in use from the project's imported map data, so you can check the drawing against the real lines anywhere; zoom in to snap to them and to see disused and abandoned lines. Without imported map data the overview stays empty.
+
 Existing railways cannot be edited, and their stations and signals are not loaded. Where they did not load (for example, while signed out), the panel says so.
 
 ## Signals

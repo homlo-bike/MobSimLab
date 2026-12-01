@@ -1660,6 +1660,47 @@ describe("Railway editor", () => {
     expect(screen.getByText(/Existing railways · \d+ joins?/)).toBeTruthy();
   });
 
+  it("draws the existing railways of the whole view from the project's import when zoomed out", async () => {
+    // Syria N1: zoomed out to the network, the railways only showed where the map had been zoomed in.
+    const { map } = fakeMap();
+    const m = map as unknown as { getZoom: () => number; getSource: (id: string) => unknown };
+    m.getZoom = () => 9;
+    const setData = vi.fn();
+    m.getSource = (id) => (id === "rd-existing-overview" ? { setData } : undefined);
+    const lines = {
+      type: "FeatureCollection" as const,
+      features: [
+        {
+          type: "Feature" as const,
+          geometry: { type: "LineString" as const, coordinates: [ORIGIN, [ORIGIN[0] + 0.5, ORIGIN[1]]] },
+          properties: { kind: "rail", service: null },
+        },
+      ],
+    };
+    const fetchOverview = vi.fn(async (_b: [number, number, number, number]) => lines);
+    const fetchRails = vi.fn(async () => railTile());
+    let engine: RailEngine | null = null;
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        fetchRails={fetchRails}
+        fetchOverview={fetchOverview}
+        existingRailways
+        loadEngine={async () => (engine = await loadRailEngine())}
+      />,
+    );
+    await waitFor(() => expect(engine).not.toBeNull());
+    await waitFor(() => expect(setData).toHaveBeenCalledWith(lines));
+    // The box is the view and half a view more on each side; the tiles wait for the zoom-in.
+    const [w, s, e, n] = fetchOverview.mock.calls[0]![0];
+    expect(w).toBeLessThan(ORIGIN[0] - 0.01);
+    expect(e).toBeGreaterThan(ORIGIN[0] + 0.01);
+    expect(s).toBeLessThan(ORIGIN[1] - 0.01);
+    expect(n).toBeGreaterThan(ORIGIN[1] + 0.01);
+    expect(fetchRails).not.toHaveBeenCalled();
+  });
+
   it("offers slips for a diamond of two single tracks", async () => {
     const { engine } = await opened({ mode: "tram" });
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));

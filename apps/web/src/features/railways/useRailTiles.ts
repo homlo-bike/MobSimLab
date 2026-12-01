@@ -5,7 +5,11 @@ import { MIN_LOAD_ZOOM, tilesFor } from "../street-lines/tiles";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import type { RailEditorEngine } from "./editorEngine";
-import type { SwitchChoice } from "./types";
+import { drawRailOverview } from "./mapLayers";
+import type { FeatureCollection, SwitchChoice } from "./types";
+
+/** The overview of existing railways answers boxes up to this many degrees a side (the API's limit). */
+const OVERVIEW_SPAN_DEG = 12;
 
 /**
  * Purpose: feed the railway engine what it builds on besides the drawing: streets for level crossings,
@@ -20,6 +24,7 @@ export function useRailTiles({
   engine,
   fetchTile,
   fetchRails,
+  fetchOverview,
   existingRailways,
   streetSetups,
   delays,
@@ -32,6 +37,8 @@ export function useRailTiles({
   engine: MutableRefObject<RailEditorEngine | null>;
   fetchTile: TileFetcher;
   fetchRails: TileFetcher;
+  /** The existing railways of a box from the project's import, drawn while zoomed out past the tiles. */
+  fetchOverview?: (b: [number, number, number, number]) => Promise<FeatureCollection>;
   existingRailways: boolean;
   streetSetups: readonly StreetSetup[];
   delays: DelayShares | null;
@@ -90,6 +97,7 @@ export function useRailTiles({
     // Turning existing railways off forgets them; turning them on reloads the tiles on screen.
     if (!existingRailways) {
       engine.current?.clearRails();
+      drawRailOverview(map, { type: "FeatureCollection", features: [] });
       setStreets((n) => n + 1);
     }
     // The one set of loaded tiles, emptied when the map or what is loaded changes.
@@ -97,7 +105,34 @@ export function useRailTiles({
     let busy = false;
     let again = false;
     let stopped = false;
+    // The overview of existing railways: the box fetched last, a view inside it needs nothing new.
+    let overviewBox: [number, number, number, number] | null = null;
+    const overview = () => {
+      if (!existingRailways || !fetchOverview || map.getZoom() >= MIN_LOAD_ZOOM) return;
+      const b = map.getBounds();
+      const [w, s, e, n] = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+      const o = overviewBox;
+      if (o && w >= o[0] && s >= o[1] && e <= o[2] && n <= o[3]) return;
+      // Half a view more on each side, so a short pan needs nothing new; within the API's limit.
+      const half = (lo: number, hi: number, min: number, max: number): [number, number] => {
+        const c = (lo + hi) / 2;
+        const r = Math.min(hi - lo, OVERVIEW_SPAN_DEG / 2 - 0.01);
+        return [Math.max(min, c - r), Math.min(max, c + r)];
+      };
+      const [x0, x1] = half(w, e, -180, 180);
+      const [y0, y1] = half(s, n, -85, 85);
+      const box: [number, number, number, number] = [x0, y0, x1, y1];
+      fetchOverview(box).then(
+        (lines) => {
+          if (stopped) return;
+          overviewBox = box;
+          drawRailOverview(map, lines);
+        },
+        () => undefined,
+      );
+    };
     const load = async () => {
+      overview();
       const e = engine.current;
       if (!e || stopped) return;
       if (busy) {
@@ -181,6 +216,6 @@ export function useRailTiles({
       map.off("moveend", onMove);
       loaded.clear();
     };
-  }, [engine, map, ready, fetchTile, fetchRails, existingRailways]);
+  }, [engine, map, ready, fetchTile, fetchRails, fetchOverview, existingRailways]);
   return { streets, setStreets, streetNote };
 }
