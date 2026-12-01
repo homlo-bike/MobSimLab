@@ -411,7 +411,7 @@ export const tablesId = {
   "tt.tbl.blocksIntro":
     "Setiap blok adalah hari kerja satu kendaraan (satu kereta untuk rel): keluar dari depo, perjalanan yang dijalankan berurutan dengan waktu jeda di setiap ujung, dan masuk kembali. Kendaraan yang harus menunggu perjalanan berikutnya lebih lama dari batas di bawah kembali ke depo dan keluar lagi nanti. Armada adalah satu kendaraan per blok ditambah porsi cadangan.",
   "tt.tbl.wait": "Tunggu terlama di terminal, menit",
-  "tt.tbl.waitAria": "Tunggu terlama di terminal sebelum kembali ke depo, menit",
+  "tt.tbl.waitInPrefs": "Ubah di Preferensi proyek → Semua parameter",
   "tt.tbl.spare": "Kendaraan cadangan, {mode}, %",
   "tt.tbl.spareAria": "Kendaraan cadangan untuk {mode}, persen dari kendaraan yang beroperasi",
   "tt.tbl.planning": "Merencanakan jalur kereta…",

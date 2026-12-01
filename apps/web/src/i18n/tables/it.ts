@@ -418,7 +418,7 @@ export const tablesIt = {
   "tt.tbl.blocksIntro":
     "Ogni turno è la giornata di un veicolo (un treno per la ferrovia): l'uscita dal deposito, le corse che fa una dopo l'altra con la sosta a ogni capolinea, e il rientro. Un veicolo che aspetterebbe più del limite qui sotto la corsa successiva rientra in deposito e riesce più tardi. Il parco è un veicolo per turno più la quota di riserva.",
   "tt.tbl.wait": "Attesa massima a un capolinea, min",
-  "tt.tbl.waitAria": "Attesa massima a un capolinea prima di rientrare in deposito, min",
+  "tt.tbl.waitInPrefs": "Modifica in Preferenze del progetto → Tutti i parametri",
   "tt.tbl.spare": "Veicoli di riserva, {mode}, %",
   "tt.tbl.spareAria": "Veicoli di riserva per {mode}, percentuale dei veicoli in servizio",
   "tt.tbl.planning": "Pianificazione delle linee ferroviarie…",

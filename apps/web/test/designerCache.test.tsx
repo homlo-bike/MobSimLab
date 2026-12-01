@@ -5,6 +5,7 @@ import {
   CachedDesignerAway,
   type Designer,
   forgetDesignerAnswers,
+  publicationForDay,
   terrainToken,
 } from "../src/features/railways/designerCache";
 
@@ -205,7 +206,7 @@ describe("an engine in a worker", () => {
     };
     const [sat, sun] = await Promise.all([
       c.publishLines("[1]", "saturday", "{}", plan("saturday")),
-      c.publishLines("[1]", "sunday", "{}", plan("sunday")),
+      c.publishLines("[2]", "sunday", "{}", plan("sunday")),
     ]);
     expect([sat, sun]).toEqual(["planned saturday", "planned sunday"]);
     expect(two.calls).toEqual(["build doc", "tile 1/2", "build doc", "topology"]);
@@ -220,6 +221,34 @@ describe("an engine in a worker", () => {
     p.build("doc", 0);
     expect(p.publishLines("[1]", "saturday", "{}")).toBe("planned saturday");
     expect(page.calls).toEqual([]);
+  });
+
+  it("plans day types with the same lines once, each with its own service id (Syria test, slow publish)", async () => {
+    const c = new CachedDesignerAway(away().run);
+    await buildAway(c);
+    let planned = 0;
+    const plan = (day: string) => async () => {
+      planned++;
+      return JSON.stringify({ timetable: { trips: [{ trip_id: "r1", service_id: day }] }, notes: ["n"] });
+    };
+    const days = ["weekday", "saturday", "sunday"];
+    const pubs = await Promise.all(days.map((d) => c.publishLines("[1]", d, "{}", plan(d))));
+    expect(planned).toBe(1);
+    expect(
+      pubs.map(
+        (p) =>
+          (JSON.parse(p) as { timetable: { trips: { service_id: string }[] } }).timetable.trips[0]!
+            .service_id,
+      ),
+    ).toEqual(days);
+    expect(JSON.parse(pubs[2]!)).toMatchObject({ notes: ["n"] });
+    // Other lines or other settings are planned on their own.
+    await c.publishLines("[2]", "holiday", "{}", plan("holiday"));
+    await c.publishLines("[1]", "holiday", '{"max_idle_s":60}', plan("holiday"));
+    expect(planned).toBe(3);
+    expect(publicationForDay('{"timetable":{"trips":[{"service_id":"a"}]}}', "a", "a")).toBe(
+      '{"timetable":{"trips":[{"service_id":"a"}]}}',
+    );
   });
 
   it("plans with the project's settings on the engine when no planner is given", async () => {

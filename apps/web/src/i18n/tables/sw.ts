@@ -419,7 +419,7 @@ export const tablesSw = {
   "tt.tbl.blocksIntro":
     "Kila zamu ni siku ya gari moja (treni moja kwa reli): kutoka karakana, safari zake moja baada ya nyingine na mapumziko kila mwisho, na kurudi. Gari ambalo lingesubiri safari inayofuata zaidi ya kikomo kilicho chini hurudi karakana na kutoka tena baadaye. Kundi la magari ni gari moja kwa kila zamu pamoja na sehemu ya ziada.",
   "tt.tbl.wait": "Kusubiri kwa muda mrefu zaidi kituo cha mwisho, dak",
-  "tt.tbl.waitAria": "Kusubiri kwa muda mrefu zaidi kituo cha mwisho kabla ya kurudi karakana, dak",
+  "tt.tbl.waitInPrefs": "Badilisha katika Mapendeleo ya mradi → Vigezo vyote",
   "tt.tbl.spare": "Magari ya ziada, {mode}, %",
   "tt.tbl.spareAria": "Magari ya ziada kwa {mode}, asilimia ya magari yaliyo kazini",
   "tt.tbl.planning": "Inapanga njia za reli…",

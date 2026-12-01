@@ -26,6 +26,9 @@ import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
  * costs a request to the Overpass service. With `?project=<id>` (a project the caller can read) the tiles,
  * buildings, places and water come from that project's OpenStreetMap import where it covers them (ADR-0046).
  */
+/** The railway overview answers boxes up to this many degrees a side (a country such as Syria). */
+const RAIL_OVERVIEW_SPAN_DEG = 12;
+
 @Controller("api/street-network")
 @UseInterceptors(NoStoreOnError)
 export class StreetNetworkController {
@@ -142,6 +145,26 @@ export class StreetNetworkController {
         throw new HttpException("The project's OpenStreetMap import could not be read", 502);
       throw e;
     }
+  }
+
+  /**
+   * Purpose: the existing railways of the project's OpenStreetMap import inside a box, simplified, for the railway
+   * design tool's overview when the map is zoomed out past where it loads railway tiles: a GeoJSON FeatureCollection
+   * with `covered` (false without an import there). Inputs: `bbox=west,south,east,north`, at most
+   * RAIL_OVERVIEW_SPAN_DEG a side. Output: 400 for an invalid box.
+   */
+  @Get("rail-overview")
+  @Requires("instance.read")
+  @Header("Content-Type", "application/json; charset=utf-8")
+  @Header("Cache-Control", "private, max-age=3600")
+  async railOverview(
+    @Query("bbox") bbox: string | undefined,
+    @Query("project") project: string | undefined,
+    @Req() req: MslRequest,
+  ): Promise<string> {
+    const b = parseBbox(bbox, RAIL_OVERVIEW_SPAN_DEG);
+    const projectId = await this.gate?.readable(req, project);
+    return this.streets.railOverview(b, projectId);
   }
 
   /**
@@ -268,7 +291,7 @@ export class StreetNetworkController {
  * Purpose: a water box from `west,south,east,north`, rounded outward to 0.01° so nearby requests share the
  * cache; a 400 when it is not a valid box or larger than MAX_WATER_SPAN_DEG on a side.
  */
-export function parseBbox(v: string | undefined): Bbox {
+export function parseBbox(v: string | undefined, maxSpan = MAX_WATER_SPAN_DEG): Bbox {
   const n = (v ?? "").split(",").map((x) => (/^-?\d+(\.\d+)?$/.test(x.trim()) ? Number(x) : NaN));
   const [w, s, e, nn] = n;
   if (
@@ -280,12 +303,10 @@ export function parseBbox(v: string | undefined): Bbox {
     nn! > 85 ||
     w! >= e! ||
     s! >= nn! ||
-    e! - w! > MAX_WATER_SPAN_DEG ||
-    nn! - s! > MAX_WATER_SPAN_DEG
+    e! - w! > maxSpan ||
+    nn! - s! > maxSpan
   )
-    throw new BadRequestException(
-      `bbox must be west,south,east,north and at most ${MAX_WATER_SPAN_DEG}° on a side`,
-    );
+    throw new BadRequestException(`bbox must be west,south,east,north and at most ${maxSpan}° on a side`);
   const down = (x: number) => Math.floor(x * 100) / 100;
   const up = (x: number) => Math.ceil(x * 100) / 100;
   return [down(w!), down(s!), up(e!), up(nn!)];

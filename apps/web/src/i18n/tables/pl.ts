@@ -417,7 +417,7 @@ export const tablesPl = {
   "tt.tbl.blocksIntro":
     "Każda brygada to dzień jednego pojazdu (jednego pociągu na kolei): wyjazd z zajezdni, kursy wykonywane jeden po drugim z postojem na każdym końcu i zjazd. Pojazd, który czekałby na następny kurs dłużej niż poniższy limit, wraca do zajezdni i wyjeżdża ponownie później. Tabor to jeden pojazd na brygadę plus udział rezerwy.",
   "tt.tbl.wait": "Najdłuższe oczekiwanie na pętli, min",
-  "tt.tbl.waitAria": "Najdłuższe oczekiwanie na pętli przed powrotem do zajezdni, min",
+  "tt.tbl.waitInPrefs": "Zmień w Preferencjach projektu → Wszystkie parametry",
   "tt.tbl.spare": "Pojazdy rezerwowe, {mode}, %",
   "tt.tbl.spareAria": "Pojazdy rezerwowe dla {mode}, procent pojazdów w ruchu",
   "tt.tbl.planning": "Planowanie linii kolejowych…",

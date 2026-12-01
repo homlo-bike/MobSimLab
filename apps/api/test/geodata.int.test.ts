@@ -219,6 +219,18 @@ describe("geodata import", () => {
     );
     expect(water.status).toBe(200);
     expect(Object.keys(water.body).sort()).toEqual(["areas", "rivers", "sea"]);
+    // The overview of existing railways, for a map zoomed out past the railway tiles.
+    const overview = await as("alice").get(
+      `/api/street-network/rail-overview?bbox=6.5,49.5,7.5,50.5&project=${project}`,
+    );
+    expect(overview.status).toBe(200);
+    expect(overview.body.covered).toBe(true);
+    expect(overview.body.features).toEqual([
+      expect.objectContaining({
+        geometry: expect.objectContaining({ type: "LineString" }),
+        properties: expect.objectContaining({ way: 103 }),
+      }),
+    ]);
     // Nothing of that came from Overpass.
     expect(overpassQueries).toEqual([]);
     // A project the caller cannot read is a 404, and a malformed one a 400.

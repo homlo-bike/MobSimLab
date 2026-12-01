@@ -7,6 +7,22 @@ import { boxMeetsPolygons } from "../projects/area-polygons";
 import { GeodataService, importPolygons, type ImportRun } from "./geodata.service";
 import type { Box } from "./osm-tools";
 
+/** At most this many railway ways go into one overview answer. */
+const RAIL_LINES_MAX = 50_000;
+
+/** One railway way of the overview of existing railways (`railLines`). */
+export interface RailLine {
+  type: "Feature";
+  geometry: { type: "LineString"; coordinates: [number, number][] };
+  properties: {
+    kind: string;
+    name: string | null;
+    service: string | null;
+    usage: string | null;
+    way: number;
+  };
+}
+
 /**
  * Reads a project's imported OpenStreetMap data and elevation for the features that used to ask Overpass and
  * the GLO-30 bucket directly: street, walk and railway tiles, buildings, places, water, and terrain heights.
@@ -214,6 +230,41 @@ export class GeodataReader {
     );
     await this.kept?.put(projectId, "osm", key, xml);
     return xml;
+  }
+
+  /**
+   * Purpose: the railway lines of the project's import inside a box, each simplified to `tolDeg` degrees, as GeoJSON
+   * features `{kind, name, service, usage, way}`: the overview of existing railways when the map shows more than the
+   * railway editor loads tiles for. Null when the project has no import over the box.
+   */
+  async railLines(projectId: string, wanted: Box, tolDeg: number): Promise<RailLine[] | null> {
+    const hit = await this.osmFor(projectId, wanted);
+    if (!hit) return null;
+    const { run, box } = hit;
+    const { rows } = await sql<{
+      osm_id: string;
+      railway: string;
+      name: string | null;
+      service: string | null;
+      usage: string | null;
+      g: string;
+    }>`
+      SELECT osm_id, railway, name, tags->>'service' AS service, tags->>'usage' AS usage,
+        ST_AsGeoJSON(ST_Simplify(geom, ${tolDeg}), 6) AS g
+      FROM geo.osm_way_rail
+      WHERE import_id = ${run.id} AND geom && ST_MakeEnvelope(${box[0]}, ${box[1]}, ${box[2]}, ${box[3]}, 4326)
+      LIMIT ${RAIL_LINES_MAX}`.execute(this.db);
+    return rows.map((r) => ({
+      type: "Feature",
+      geometry: JSON.parse(r.g) as RailLine["geometry"],
+      properties: {
+        kind: r.railway,
+        name: r.name,
+        service: r.service,
+        usage: r.usage,
+        way: Number(r.osm_id),
+      },
+    }));
   }
 
   /** Purpose: Overpass-style JSON of the buildings in a box (for `footprints` and `crossings`), or null. */

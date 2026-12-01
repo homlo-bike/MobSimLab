@@ -3,6 +3,7 @@ import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { OverpassClient, OverpassError, overpassEndpoint } from "../src/gateway/overpass.client";
 import type { GeodataReader } from "../src/geodata/geodata-reader";
+import { parseBbox } from "../src/street-network/street-network.controller";
 import {
   bikeAmenities,
   bikeAmenityKind,
@@ -231,6 +232,51 @@ describe("street tiles", () => {
     await expect(outside.buildingTile(1, 2, "p1")).rejects.toMatchObject({ status: 502 });
     const none = new StreetNetworkService(overpass, imported(false));
     await expect(none.buildingTile(1, 2, "p1")).rejects.toThrow(/import the area/);
+  });
+
+  it("draws the overview of existing railways from the project's import only, simplified to the box", async () => {
+    const overpass = {
+      run: async () => {
+        throw new Error("the overview never asks Overpass");
+      },
+    } as unknown as OverpassClient;
+    const line = {
+      type: "Feature",
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [36.3, 33.5],
+          [36.7, 34.7],
+        ],
+      },
+      properties: { kind: "rail", name: "Hejaz", service: null, usage: "main", way: 7 },
+    };
+    const asked: [string, number[], number][] = [];
+    const imported = {
+      onChange: () => {},
+      railLines: async (p: string, b: number[], tol: number) => {
+        asked.push([p, b, tol]);
+        return p === "p1" ? [line] : null;
+      },
+    } as unknown as GeodataReader;
+    const s = new StreetNetworkService(overpass, imported);
+    const got = JSON.parse(await s.railOverview([35, 32, 39, 37], "p1")) as Record<string, unknown>;
+    expect(got).toEqual({ type: "FeatureCollection", covered: true, features: [line] });
+    // About a pixel of a map 4,000 pixels across: 5° / 4000.
+    expect(asked[0]![2]).toBeCloseTo(5 / 4000, 6);
+    // No import there, or no project: nothing, and it says so.
+    expect(JSON.parse(await s.railOverview([35, 32, 39, 37], "p2"))).toMatchObject({
+      covered: false,
+      features: [],
+    });
+    expect(JSON.parse(await s.railOverview([35, 32, 39, 37]))).toMatchObject({
+      covered: false,
+      features: [],
+    });
+    // A country fits in one box; the water's 1° limit stays as it was.
+    expect(parseBbox("35.5,32.25,42.5,37.5", 12)).toEqual([35.5, 32.25, 42.5, 37.5]);
+    expect(() => parseBbox("35.5,32.3,48.4,37.4", 12)).toThrow(/12°/);
+    expect(() => parseBbox("35.5,32.3,42.4,37.4")).toThrow(/1°/);
   });
 
   it("only accepts an https Overpass endpoint", () => {

@@ -22,6 +22,51 @@ export function publishToken(lines: string, serviceId: string, options?: string)
   return `publish\u0000${serviceId}\u0000${options ?? ""}\u0000${lines}`;
 }
 
+/**
+ * Purpose: a publication planned for day type `from` as one for day type `to`, when both days have the same lines
+ * and options: the planner uses the day type only as the trips' service id (rail_plan journeys.rs), so only that
+ * differs. Day types with the same service (the Syria test's four) are then planned once (publishing took 2.5 min).
+ */
+export function publicationForDay(out: string, from: string, to: string): string {
+  if (from === to) return out;
+  const p = JSON.parse(out) as { timetable?: { trips?: { service_id?: string }[] } };
+  for (const t of p.timetable?.trips ?? []) if (t.service_id === from) t.service_id = to;
+  return JSON.stringify(p);
+}
+
+/** At most this many plans are kept for other day types. */
+const MAX_SHARED_PLANS = 8;
+/** Plans under way or done on this page, by build, options and lines, whatever the day type. */
+const plans = new Map<string, Promise<{ serviceId: string; out: string }>>();
+
+/**
+ * Purpose: plan a day's lines once for every day type that has the same ones: a day type asked for while another
+ * with the same build, lines and options is planned, or after it was, gets that plan with its own service id.
+ * Inputs: the build's fingerprint ("" before a build: nothing is shared), the lines, day type and options, and
+ * `plan`, which plans them. Output: the publication's JSON. Side effects: keeps the plans for the page.
+ */
+async function sharedPlan(
+  built: string,
+  lines: string,
+  serviceId: string,
+  options: string | undefined,
+  plan: () => Promise<string>,
+): Promise<string> {
+  if (!built) return plan();
+  const key = hashText(`${built}\u0000${publishToken(lines, "", options)}`);
+  let p = plans.get(key);
+  if (!p) {
+    p = plan().then((out) => ({ serviceId, out }));
+    plans.set(key, p);
+    // The newest few: a plan is megabytes, and the kept answers hold them anyway.
+    for (const k of plans.keys()) if (plans.size > MAX_SHARED_PLANS) plans.delete(k);
+    // A plan that failed is tried again next time.
+    p.catch(() => plans.delete(key));
+  }
+  const got = await p;
+  return publicationForDay(got.out, got.serviceId, serviceId);
+}
+
 /** Purpose: what adding a terrain tile is known by in an engine's fingerprint (heights as JSON text). */
 export function terrainToken(x: number, y: number, heights: string) {
   return `terrain\u0000${x}\u0000${y}\u0000${heights}`;
@@ -30,6 +75,7 @@ export function terrainToken(x: number, y: number, heights: string) {
 /** Purpose: forget every kept answer (tests). */
 export function forgetDesignerAnswers() {
   forgetAnswers();
+  plans.clear();
 }
 
 /**
@@ -123,7 +169,7 @@ export class CachedDesigner<D extends Designer> {
     const key = hashText(`${built}\u0000${publishToken(lines, serviceId, options)}`);
     const v = built ? recall(key) : undefined;
     if (v !== undefined) return v;
-    const out = await plan(this.catchUp().topology());
+    const out = await sharedPlan(built, lines, serviceId, options, () => plan(this.catchUp().topology()));
     if (built) remember(key, out);
     return out;
   }
@@ -251,7 +297,7 @@ export class CachedDesignerAway {
     const key = hashText(`${built}\u0000${token}`);
     const v = built ? recall(key) : undefined;
     if (v !== undefined) return v;
-    const out = await plan(await this.topology());
+    const out = await sharedPlan(built, lines, serviceId, options, async () => plan(await this.topology()));
     if (built) remember(key, out);
     return out;
   }

@@ -38,6 +38,8 @@ type P<C extends ElementType> = ComponentProps<C>;
 
 /** What the Tables tab shows: the project's drawings as last calculated and the figures its groups share. */
 export type TablesTabProps = {
+  /** Opens Project preferences (the longest wait at a terminal is set there). */
+  onOpenPreferences?: () => void;
   project: { name: string } | null;
   drawings: Drawings;
   editable: boolean;
@@ -126,6 +128,7 @@ export function TablesTab({
   setFareInput,
   appraisalCosts,
   fareInput,
+  onOpenPreferences,
 }: TablesTabProps) {
   const { t } = useI18n();
   const scroll = useRef<HTMLDivElement>(null);
@@ -190,6 +193,7 @@ export function TablesTab({
                       pluginLines={calcPluginSaved}
                       preferences={calcPreferences}
                       onPreferences={setPreferencesInTab}
+                      onOpenPreferences={onOpenPreferences}
                     />
                   </LoadingScreen>
                 </div>

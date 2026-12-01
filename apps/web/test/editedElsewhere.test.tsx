@@ -17,7 +17,6 @@ describe("each library value is set in one place", () => {
       "benefit.ridership.saturday_share",
       "appraisal.discount.financial",
       "energy.grid_kg_co2e_per_kwh",
-      "timetable.max_terminal_wait_min",
       "mode.spare_share",
       "journey.same_name_station_m",
       "appraisal.mca.weight.jobs",
@@ -26,6 +25,8 @@ describe("each library value is set in one place", () => {
     // Used by the cost model without a row of its own in the cost tables: still in All parameters.
     expect(hasOwnSection("cost.single_track_share")).toBe(false);
     expect(hasOwnSection("noise.grid_spacing_m")).toBe(false);
+    // Set in All parameters, where search finds it and a reason goes with it (Syria test); Tables only shows it.
+    expect(hasOwnSection("timetable.max_terminal_wait_min")).toBe(false);
   });
 
   it("leaves them out of All parameters, with groups that are left empty", () => {

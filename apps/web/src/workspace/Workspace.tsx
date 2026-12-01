@@ -1524,6 +1524,7 @@ export function Workspace({
         )}
         {!onMap && tab === "tables" && (
           <TablesTab
+            onOpenPreferences={() => onTab("preferences")}
             project={project}
             drawings={drawings}
             editable={editable}

@@ -421,7 +421,7 @@ export const tablesFr = {
   "tt.tbl.blocksIntro":
     "Chaque service est la journée d'un véhicule (un train pour le ferroviaire) : sa sortie du dépôt, les trajets qu'il enchaîne avec le battement à chaque terminus, et sa rentrée. Un véhicule qui attendrait plus longtemps que la limite ci-dessous son prochain trajet rentre au dépôt et ressort plus tard. Le parc est d'un véhicule par service plus la part de réserve.",
   "tt.tbl.wait": "Attente maximale à un terminus, min",
-  "tt.tbl.waitAria": "Attente maximale à un terminus avant de rentrer au dépôt, min",
+  "tt.tbl.waitInPrefs": "Modifier dans Préférences du projet → Tous les paramètres",
   "tt.tbl.spare": "Véhicules de réserve, {mode}, %",
   "tt.tbl.spareAria": "Véhicules de réserve pour {mode}, pourcentage des véhicules en service",
   "tt.tbl.planning": "Planification des lignes ferroviaires…",

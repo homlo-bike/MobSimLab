@@ -62,6 +62,8 @@ interface Props {
   preferences: PreferencesDoc | null;
   /** Saves the project's own values (longest terminal wait, spare share); absent when read only. */
   onPreferences?: (d: PreferencesDoc) => void;
+  /** Opens Project preferences, where the longest wait at a terminal is set. */
+  onOpenPreferences?: () => void;
   /** Project name, for the file names of the downloads. */
   projectName?: string;
   /** Tests inject the engines. */
@@ -223,6 +225,7 @@ export function TimetableTables({
   streetLines,
   preferences,
   onPreferences,
+  onOpenPreferences,
   projectName = "",
   pluginLines,
   loadRail,
@@ -384,6 +387,7 @@ export function TimetableTables({
               prefs={prefs}
               editable={editable}
               setPref={setPref}
+              onOpenPreferences={onOpenPreferences}
             />
           </TablePart>
           <TablePart id="timetables.departures">
@@ -528,6 +532,7 @@ function VehicleBlocks({
   prefs,
   editable,
   setPref,
+  onOpenPreferences,
 }: {
   lines: LineBlocks[];
   day: DayTypeId;
@@ -535,6 +540,7 @@ function VehicleBlocks({
   prefs: PreferencesDoc["values"] | undefined;
   editable: boolean;
   setPref: (id: string, v: number | null) => void;
+  onOpenPreferences?: () => void;
 }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const line = lines.find((l) => l.key === chosen) ?? lines[0] ?? null;
@@ -559,16 +565,16 @@ function VehicleBlocks({
       </h3>
       <p className="mt-1 text-sm text-slate-600">{t("tt.tbl.blocksIntro")}</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-        <label className="flex items-center gap-2">
+        {/* Set in Project preferences, where search finds it and a reason goes with it (Syria test). */}
+        <p className="m-0 flex flex-wrap items-center gap-2">
           <span>{t("tt.tbl.wait")}</span>
-          <NumberField
-            label={t("tt.tbl.waitAria")}
-            value={prefs?.[WAIT_KEY]}
-            placeholder={fmtQty(waitLib)}
-            editable={editable}
-            onCommit={(v) => setPref(WAIT_KEY, v)}
-          />
-        </label>
+          <strong className="tabular-nums">{fmtQty(prefs?.[WAIT_KEY] ?? waitLib)}</strong>
+          {onOpenPreferences && (
+            <button type="button" className="min-h-10 text-blue-700 underline" onClick={onOpenPreferences}>
+              {t("tt.tbl.waitInPrefs")}
+            </button>
+          )}
+        </p>
         {modes.map((m) => {
           const id = prefId(SPARE_KEY, m);
           const own = prefs?.[id];

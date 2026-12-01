@@ -3,6 +3,7 @@ import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { TileFetcher } from "../street-lines/types";
 import type {
   EngineServiceLine,
+  FeatureCollection,
   LonLat,
   PublishOptions,
   RailEngine,
@@ -346,6 +347,18 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
     },
   };
 }
+
+/**
+ * Purpose: fetch the overview of existing railways in a box (`[west, south, east, north]`) from the project's import,
+ * as GeoJSON lines; empty when the project has no import there.
+ */
+export const fetchRailOverview = async (b: [number, number, number, number]): Promise<FeatureCollection> => {
+  const res = await fetch(
+    withProject(`/api/street-network/rail-overview?bbox=${b.map((v) => v.toFixed(4)).join(",")}`),
+  );
+  if (!res.ok) throw new Error(tNow("rail.osmUnavailable"));
+  return (await res.json()) as FeatureCollection;
+};
 
 /** Purpose: fetch one railway tile from the API (existing OSM railways, cached server-side). */
 export const fetchRailTile: TileFetcher = async (x, y) => {

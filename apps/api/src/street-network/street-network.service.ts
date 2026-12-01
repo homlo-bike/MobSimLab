@@ -72,6 +72,9 @@ export function walkQuery(z: number, x: number, y: number): string {
   );
 }
 
+/** The railway overview is simplified to about one pixel of a map this many pixels across. */
+const RAIL_OVERVIEW_PIXELS = 4000;
+
 /** Railway kinds the railway design tool shows as existing infrastructure (crates/rail-design `existing`). */
 const RAIL_KINDS =
   "rail|light_rail|tram|subway|narrow_gauge|monorail|funicular|construction|disused|abandoned|preserved";
@@ -606,6 +609,18 @@ export class StreetNetworkService {
       projectId,
       source,
     );
+  }
+
+  /**
+   * Purpose: the existing railways of the project's import inside a box, simplified to about a pixel of a map
+   * showing the box, as a GeoJSON FeatureCollection with `covered` (whether an import holds the box). Railways are
+   * only read from the project's import: a whole region at once is too much for Overpass.
+   * Inputs: `[west, south, east, north]`, already checked and rounded by the controller.
+   */
+  async railOverview(b: Bbox, projectId?: string): Promise<string> {
+    const tol = Math.max(b[2] - b[0], b[3] - b[1]) / RAIL_OVERVIEW_PIXELS;
+    const features = projectId && this.imported ? await this.imported.railLines(projectId, b, tol) : null;
+    return JSON.stringify({ type: "FeatureCollection", covered: features != null, features: features ?? [] });
   }
 
   /**
