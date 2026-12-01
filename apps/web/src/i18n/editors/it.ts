@@ -206,6 +206,9 @@ export const editorsIt = {
   "rail.tunnel.tbm": "Galleria scavata con TBM",
   "rail.structure": "Sopraelevata su",
   "rail.existingStructure": "Riutilizza una struttura esistente",
+  "rail.renewsExisting": "Rinnova una ferrovia esistente",
+  "rail.renewsExistingHint":
+    "Il binario sostituisce la ferrovia esistente sullo stesso tracciato: sovrapporsi a essa non è un errore, quindi nessun avviso lo segnala.",
   "rail.existingStructureHint":
     "Gallerie, ponti e viadotti esistono già (come una vecchia galleria ferroviaria) e sono stimati come riqualificazione.",
   "rail.existingStation": "In una struttura esistente",
@@ -1113,6 +1116,7 @@ export const editorsIt = {
   "jp.stops.one": "{count} fermata",
   "jp.stops.other": "{count} fermate",
   "jp.timed": " (garantita)",
+  "jp.shortTrip": "(corsa limitata: termina a {end})",
   "jp.throughDay": "Nell'arco della giornata",
   "jp.stats": "Più veloce {fast} · mediana {median} · più lento {slow} min",
   "jp.chartNote": "Linea spessa: media oraria. Grigio: ogni partenza, varia con l'attesa.",

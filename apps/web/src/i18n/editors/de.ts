@@ -207,6 +207,9 @@ export const editorsDe = {
   "rail.tunnel.tbm": "Schildvortrieb (TBM)",
   "rail.structure": "Hochlage auf",
   "rail.existingStructure": "Nutzt ein vorhandenes Bauwerk",
+  "rail.renewsExisting": "Erneuert eine bestehende Bahnstrecke",
+  "rail.renewsExistingHint":
+    "Das Gleis ersetzt die bestehende Bahn auf derselben Trasse: dass es auf ihr liegt, ist kein Fehler, also warnt keine Prüfung davor.",
   "rail.existingStructureHint":
     "Seine Tunnel, Brücken und Viadukte gibt es schon (etwa ein alter Eisenbahntunnel); sie werden als Sanierung gerechnet.",
   "rail.existingStation": "In einem vorhandenen Bauwerk",
@@ -1129,6 +1132,7 @@ export const editorsDe = {
   "jp.stops.one": "{count} Halt",
   "jp.stops.other": "{count} Halte",
   "jp.timed": "(gesicherter Anschluss)",
+  "jp.shortTrip": "(verkürzte Fahrt: endet in {end})",
   "jp.throughDay": "Über den Tag",
   "jp.stats": "schnellste {fast} · Median {median} · langsamste {slow} min",
   "jp.chartNote": "Fett: Einstundenmittel. Grau: jede Abfahrt, die mit der Wartezeit schwankt.",
