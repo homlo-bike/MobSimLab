@@ -60,7 +60,10 @@ type Joined = { ok: true; me: string; peers: Peer[] } | { ok: false; error: stri
 
 /** Purpose: open a connection (a test passes its own). */
 export type Connect = () => Socket;
-const connectDefault: Connect = () => io({ path: LIVE_PATH, withCredentials: true });
+// WebSocket only: a browser always sends Origin on a WebSocket handshake, which the server checks, but not on the
+// same-origin GET that HTTP long-polling would start with, so polling would be refused.
+const connectDefault: Connect = () =>
+  io({ path: LIVE_PATH, withCredentials: true, transports: ["websocket"] });
 
 /**
  * Purpose: the live connection of one open project.
