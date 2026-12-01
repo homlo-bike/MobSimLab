@@ -88,6 +88,12 @@ export const editorsZu = {
     "Ukuphakama komhlabathi akulayishekanga: {reason}. Imithambeka nokuphakama kweziteshi kuzolandela uma sekulayishiwe.",
   "rail.publishTerrainFailed":
     "Ukuphakama komhlaba akulayishiwe: {reason}. Isheduli ayishicilelwanga, ngoba ngaphandle kwakho izitimela bezizohamba sengathi ulayini uyisicaba. Shicilela futhi.",
+  "rail.publishFaultLeg":
+    "Umhleli wesheduli umile ngenxa yephutha lakhe kulayini {line}, phakathi kuka-{from} no-{to}. Sicela ulibike kanye nomdwebo wesitimela; okwamanje hlola leyo ngxenye (imizila, iziguquli namapulatifomu phakathi kweziteshi zombili) noma uhlele ulayini ngaphandle kwayo.",
+  "rail.publishFaultLine":
+    "Umhleli wesheduli umile ngenxa yephutha lakhe kulayini {line}. Sicela ulibike kanye nomdwebo wesitimela; okwamanje hlela eminye imigqa ngaphandle kwawo.",
+  "rail.publishFault":
+    "Umhleli wesheduli umile ngenxa yephutha lakhe elingabangelwa umugqa owodwa. Sicela ulibike kanye nomdwebo wesitimela.",
   "rail.terrainRequired":
     "Ukuphakama komhlaba akulayishiwe: {reason}. Ngaphandle kwakho izitimela bezizohamba sengathi ulayini uyisicaba, ngakho ayikho isevisi ehleliwe. Zama futhi kamuva.",
   "rail.lineCannotRun": "{line} ayinazo izitimela: {reason}",

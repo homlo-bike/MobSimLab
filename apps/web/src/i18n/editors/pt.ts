@@ -86,6 +86,12 @@ export const editorsPt = {
     "As altitudes do terreno não foram carregadas: {reason}. As inclinações e as altitudes das estações aparecem quando forem carregadas.",
   "rail.publishTerrainFailed":
     "As altitudes do terreno não foram carregadas: {reason}. O horário não foi publicado, porque sem elas os comboios circulariam como se a linha fosse plana. Publique novamente.",
+  "rail.publishFaultLeg":
+    "O planeador de horários parou por uma falha própria na linha {line}, entre {from} e {to}. Comunique-a com o desenho ferroviário; entretanto, verifique esse troço (vias, aparelhos de via e plataformas entre as duas estações) ou planeie a linha sem ele.",
+  "rail.publishFaultLine":
+    "O planeador de horários parou por uma falha própria na linha {line}. Comunique-a com o desenho ferroviário; entretanto, planeie as outras linhas sem ela.",
+  "rail.publishFault":
+    "O planeador de horários parou por uma falha própria que nenhuma linha sozinha causa. Comunique-a com o desenho ferroviário.",
   "rail.terrainRequired":
     "As altitudes do terreno não foram carregadas: {reason}. Sem elas os comboios circulariam como se a linha fosse plana, por isso não foi planeado nenhum serviço. Tente novamente mais tarde.",
   "rail.lineCannotRun": "{line} não tem comboios: {reason}",

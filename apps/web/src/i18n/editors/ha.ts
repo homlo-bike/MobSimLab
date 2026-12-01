@@ -87,6 +87,12 @@ export const editorsHa = {
     "Tsayin ƙasa bai loda ba: {reason}. Gangara da tsayin tashoshi za su biyo bayan sun loda.",
   "rail.publishTerrainFailed":
     "Tsayin ƙasa bai loda ba: {reason}. Ba a wallafa jadawalin ba, domin ba tare da su ba jiragen ƙasa za su yi tafiya kamar layin a shimfiɗe yake. Sake wallafawa.",
+  "rail.publishFaultLeg":
+    "Mai tsara jadawali ya tsaya saboda kuskuren cikinsa a layin {line}, tsakanin {from} da {to}. Da fatan za a kai rahoto tare da zanen layin dogo; kafin nan a duba wannan sashi (layuka, maɓallan sauya hanya da dandamali tsakanin tashoshin biyu) ko a tsara layin ba tare da shi ba.",
+  "rail.publishFaultLine":
+    "Mai tsara jadawali ya tsaya saboda kuskuren cikinsa a layin {line}. Da fatan za a kai rahoto tare da zanen layin dogo; kafin nan a tsara sauran layuka ba tare da shi ba.",
+  "rail.publishFault":
+    "Mai tsara jadawali ya tsaya saboda kuskuren cikinsa wanda babu layi ɗaya da ke haddasa shi. Da fatan za a kai rahoto tare da zanen layin dogo.",
   "rail.terrainRequired":
     "Tsayin ƙasa bai loda ba: {reason}. Ba tare da su ba jiragen ƙasa za su yi tafiya kamar layin a shimfiɗe yake, don haka ba a tsara wani sabis ba. Sake gwadawa daga baya.",
   "rail.lineCannotRun": "{line} ba shi da jiragen ƙasa: {reason}",

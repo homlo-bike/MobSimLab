@@ -86,6 +86,12 @@ export const editorsEs = {
     "No se cargaron las alturas del terreno: {reason}. Las pendientes y las alturas de las estaciones aparecerán cuando se carguen.",
   "rail.publishTerrainFailed":
     "Las alturas del terreno no se cargaron: {reason}. El horario no se publicó, porque sin ellas los trenes circularían como si la línea fuera llana. Vuelva a publicar.",
+  "rail.publishFaultLeg":
+    "El planificador de horarios se detuvo por un fallo propio en la línea {line}, entre {from} y {to}. Notifíquelo con el dibujo ferroviario; mientras tanto, revise ese tramo (vías, desvíos y andenes entre las dos estaciones) o planifique la línea sin él.",
+  "rail.publishFaultLine":
+    "El planificador de horarios se detuvo por un fallo propio en la línea {line}. Notifíquelo con el dibujo ferroviario; mientras tanto, planifique las demás líneas sin ella.",
+  "rail.publishFault":
+    "El planificador de horarios se detuvo por un fallo propio que ninguna línea causa por sí sola. Notifíquelo con el dibujo ferroviario.",
   "rail.terrainRequired":
     "Las alturas del terreno no se cargaron: {reason}. Sin ellas los trenes circularían como si la línea fuera llana, así que no se planificó ningún servicio. Vuelva a intentarlo más tarde.",
   "rail.lineCannotRun": "{line} no tiene trenes: {reason}",

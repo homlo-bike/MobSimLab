@@ -85,6 +85,12 @@ export const editorsYo = {
     "Àwọn gíga ilẹ̀ kò ṣí: {reason}. Àwọn ìtẹ̀sí àti gíga ibùdókọ̀ yóò tẹ̀lé nígbà tí wọ́n bá ṣí.",
   "rail.publishTerrainFailed":
     "Gíga ilẹ̀ kò gbé wọlé: {reason}. A kò tẹ àkókò ìrìnàjò jáde, nítorí láìsí wọn àwọn ọkọ̀ ojú irin yóò máa sáré bí ẹni pé ọ̀nà náà tẹ́jú. Tún un tẹ̀ jáde.",
+  "rail.publishFaultLeg":
+    "Olùṣètò àkókò dúró nítorí àṣìṣe inú rẹ̀ lórí ìlà {line}, láàrin {from} àti {to}. Jọ̀wọ́ fi tó wa létí pẹ̀lú àwòrán ojú irin; ní báyìí ṣàyẹ̀wò apá yẹn (àwọn ojú irin, àwọn ìyípadà àti àwọn pèpéle láàrin ibùdókọ̀ méjèèjì) tàbí ṣètò ìlà náà láìsí i.",
+  "rail.publishFaultLine":
+    "Olùṣètò àkókò dúró nítorí àṣìṣe inú rẹ̀ lórí ìlà {line}. Jọ̀wọ́ fi tó wa létí pẹ̀lú àwòrán ojú irin; ní báyìí ṣètò àwọn ìlà yòókù láìsí i.",
+  "rail.publishFault":
+    "Olùṣètò àkókò dúró nítorí àṣìṣe inú rẹ̀ tí kò sí ìlà kan ṣoṣo tó fà á. Jọ̀wọ́ fi tó wa létí pẹ̀lú àwòrán ojú irin.",
   "rail.terrainRequired":
     "Gíga ilẹ̀ kò gbé wọlé: {reason}. Láìsí wọn àwọn ọkọ̀ ojú irin yóò máa sáré bí ẹni pé ọ̀nà náà tẹ́jú, nítorí náà a kò ṣètò iṣẹ́ kankan. Tún gbìyànjú lẹ́yìn náà.",
   "rail.lineCannotRun": "{line} kò ní ọkọ̀ ojú irin: {reason}",

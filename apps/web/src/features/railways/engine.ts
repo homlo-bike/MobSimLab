@@ -14,6 +14,7 @@ import { noteSource, withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
 import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainToken } from "./designerCache";
 import { answersReady, codeVersion } from "../../projects/keptAnswers";
+import { projectRailRules } from "./projectRules";
 
 /**
  * The engine's version in the fingerprint of its kept answers: its WebAssembly file and this wrapper, which a
@@ -121,6 +122,10 @@ export const loadRailEngine: RailEngineLoader = async () => {
       ),
     dispose: () => c.engine.free(),
   };
+  // Built with the project's design rules, as the editor's Checks are (Syria test, bug 49).
+  const rules = projectRailRules();
+  if (Object.keys(rules.values).length) engine.setValues!(rules.values);
+  if (rules.switchChoice) engine.setSwitchChoice!(rules.switchChoice);
   if (typeof Worker !== "undefined")
     engine.publishLinesInWorker = async (lines, serviceId, options) =>
       JSON.parse(
@@ -147,7 +152,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
  * Output: the publication as JSON text; rejects with the engine's error.
  * Side effects: starts a worker and ends it when it has answered.
  */
-export function publishInWorker(
+function publishInWorkerOnce(
   topology: string,
   lines: string,
   serviceId: string,
@@ -175,6 +180,70 @@ export function publishInWorker(
     };
     worker.postMessage({ topology, lines, serviceId, options });
   });
+}
+
+/** Purpose: whether an error is the engine stopping on a fault of its own (a WebAssembly trap), not a finding. */
+function isEngineFault(e: unknown): boolean {
+  return e instanceof Error && /^unreachable|RuntimeError|unreachable executed/i.test(e.message);
+}
+
+/**
+ * Purpose: plan and publish a day's service lines on a topology in a worker (see `publishInWorkerOnce`). When the
+ * planner stops on a fault of its own, which said only "unreachable" (Syria test, bug 50), each line is planned
+ * alone, and the first line that fails is planned leg by leg, so the error names the line and the leg.
+ * Output: the publication as JSON text. Throws the planner's error, or one naming the line and leg at fault.
+ * Side effects: starts a worker per plan; after a fault, one per line and per leg of the failing line.
+ */
+export async function publishInWorker(
+  topology: string,
+  lines: string,
+  serviceId: string,
+  options: string,
+  stops?: Set<() => void>,
+): Promise<string> {
+  try {
+    return await publishInWorkerOnce(topology, lines, serviceId, options, stops);
+  } catch (e) {
+    if (!isEngineFault(e)) throw e;
+    const all = JSON.parse(lines) as EngineServiceLine[];
+    const fails = async (ls: EngineServiceLine[]) => {
+      try {
+        await publishInWorkerOnce(topology, JSON.stringify(ls), serviceId, options, stops);
+        return false;
+      } catch (err) {
+        return isEngineFault(err);
+      }
+    };
+    const names = stationNames(topology);
+    const name = (id: string) => names.get(id) ?? id;
+    for (const line of all) {
+      if (!(await fails([line]))) continue;
+      for (let i = 0; i + 1 < line.stations.length; i++)
+        if (await fails([{ ...line, stations: line.stations.slice(i, i + 2) }]))
+          throw new Error(
+            tNow("rail.publishFaultLeg", {
+              line: line.name,
+              from: name(line.stations[i]!),
+              to: name(line.stations[i + 1]!),
+            }),
+            { cause: e },
+          );
+      throw new Error(tNow("rail.publishFaultLine", { line: line.name }), { cause: e });
+    }
+    throw new Error(tNow("rail.publishFault"), { cause: e });
+  }
+}
+
+/** Purpose: station names by the planner's station ids (`st<id>`), from a topology's platform edges. */
+function stationNames(topology: string): Map<string, string> {
+  const out = new Map<string, string>();
+  try {
+    const t = JSON.parse(topology) as { platform_edges?: { station: number; station_name: string }[] };
+    for (const e of t.platform_edges ?? []) out.set(`st${e.station}`, e.station_name);
+  } catch {
+    // Without names the ids are said.
+  }
+  return out;
 }
 
 /** A railway engine in a Web Worker, for building with terrain and planning a day's service (railAway.ts). */
@@ -231,6 +300,16 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
       worker.postMessage({ id, ...call });
     });
   const c = new CachedDesignerAway(run, ENGINE_VERSION);
+  // Built with the project's design rules, as the editor's Checks are (Syria test, bug 49).
+  const rules = projectRailRules();
+  if (Object.keys(rules.values).length) {
+    const j = JSON.stringify(rules.values);
+    c.change(`values\u0000${j}`, { method: "set_values", args: [j] });
+  }
+  if (rules.switchChoice) {
+    const j = JSON.stringify(rules.switchChoice);
+    c.change(`switches\u0000${j}`, { method: "set_switch_choice", args: [j] });
+  }
   /** Ends the planner workers under way. */
   const planners = new Set<() => void>();
   /** Plans under way: the same day asked for again meanwhile is the same plan. */

@@ -88,6 +88,12 @@ export const editorsDe = {
     "Geländehöhen wurden nicht geladen: {reason}. Neigungen und Stationshöhen folgen, sobald sie geladen sind.",
   "rail.publishTerrainFailed":
     "Geländehöhen wurden nicht geladen: {reason}. Der Fahrplan wurde nicht veröffentlicht, weil die Züge ohne sie wie auf einer ebenen Strecke fahren würden. Veröffentlichen Sie erneut.",
+  "rail.publishFaultLeg":
+    "Der Fahrplanrechner ist bei Linie {line} zwischen {from} und {to} an einem eigenen Fehler stehen geblieben. Bitte melden Sie ihn mit der Bahnzeichnung; prüfen Sie bis dahin diesen Abschnitt (Gleise, Weichen und Bahnsteige zwischen den beiden Bahnhöfen) oder planen Sie die Linie ohne ihn.",
+  "rail.publishFaultLine":
+    "Der Fahrplanrechner ist bei Linie {line} an einem eigenen Fehler stehen geblieben. Bitte melden Sie ihn mit der Bahnzeichnung; planen Sie bis dahin die übrigen Linien ohne sie.",
+  "rail.publishFault":
+    "Der Fahrplanrechner ist an einem eigenen Fehler stehen geblieben, den keine einzelne Linie auslöst. Bitte melden Sie ihn mit der Bahnzeichnung.",
   "rail.terrainRequired":
     "Geländehöhen wurden nicht geladen: {reason}. Ohne sie würden die Züge wie auf einer ebenen Strecke fahren, daher wurde kein Betrieb geplant. Versuchen Sie es später erneut.",
   "rail.lineCannotRun": "{line} hat keine Züge: {reason}",

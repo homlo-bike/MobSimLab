@@ -140,7 +140,9 @@ export type AwayCall =
   | { method: "missing_terrain_tiles"; args: [] }
   | { method: "publish_lines"; args: [lines: string, serviceId: string] }
   | { method: "publish_lines_with"; args: [lines: string, serviceId: string, options: string] }
-  | { method: "topology"; args: [] };
+  | { method: "topology"; args: [] }
+  | { method: "set_values"; args: [values: string] }
+  | { method: "set_switch_choice"; args: [choice: string] };
 
 /**
  * Purpose: {@link CachedDesigner} for an engine that runs elsewhere (a Web Worker), so building and planning a
@@ -176,6 +178,12 @@ export class CachedDesignerAway {
         for (const c of calls) await this.run(c);
       });
     return this.caught;
+  }
+
+  /** Purpose: a call that changes what the engine builds (settings): run in order, remembered. */
+  change(token: string, call: AwayCall) {
+    this.inputs = hashText(`${this.inputs}\u0000${token}`);
+    this.behind.push(call);
   }
 
   /** Purpose: add a terrain tile (heights as JSON text); the next build has its gradients. */

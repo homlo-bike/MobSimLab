@@ -88,6 +88,12 @@ export const editorsEn = {
     "Ground heights did not load: {reason}. Gradients and station heights follow once they load.",
   "rail.publishTerrainFailed":
     "Ground heights did not load: {reason}. The timetable was not published, because without them the trains would run as if the line were flat. Try publishing again.",
+  "rail.publishFaultLeg":
+    "The timetable planner stopped on a fault of its own in line {line}, between {from} and {to}. Please report it with the railway drawing; meanwhile check that leg (tracks, switches and platforms between the two stations) or plan the line without it.",
+  "rail.publishFaultLine":
+    "The timetable planner stopped on a fault of its own in line {line}. Please report it with the railway drawing; meanwhile plan the other lines without it.",
+  "rail.publishFault":
+    "The timetable planner stopped on a fault of its own that no single line causes. Please report it with the railway drawing.",
   "rail.terrainRequired":
     "Ground heights did not load: {reason}. Without them the trains would run as if the line were flat, so no service was planned. Try again later.",
   "rail.lineCannotRun": "{line} has no trains: {reason}",

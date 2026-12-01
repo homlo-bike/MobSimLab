@@ -84,6 +84,12 @@ export const editorsId = {
     "Ketinggian tanah tidak termuat: {reason}. Kemiringan dan ketinggian stasiun akan muncul setelah termuat.",
   "rail.publishTerrainFailed":
     "Ketinggian tanah tidak termuat: {reason}. Jadwal tidak diterbitkan, karena tanpa itu kereta akan berjalan seolah jalurnya datar. Terbitkan lagi.",
+  "rail.publishFaultLeg":
+    "Perencana jadwal berhenti karena kesalahannya sendiri pada lin {line}, antara {from} dan {to}. Laporkan bersama gambar jalur kereta; sementara itu periksa ruas tersebut (jalur, wesel, dan peron di antara kedua stasiun) atau rencanakan lin tanpa ruas itu.",
+  "rail.publishFaultLine":
+    "Perencana jadwal berhenti karena kesalahannya sendiri pada lin {line}. Laporkan bersama gambar jalur kereta; sementara itu rencanakan lin lainnya tanpa lin ini.",
+  "rail.publishFault":
+    "Perencana jadwal berhenti karena kesalahannya sendiri yang tidak disebabkan oleh satu lin pun. Laporkan bersama gambar jalur kereta.",
   "rail.terrainRequired":
     "Ketinggian tanah tidak termuat: {reason}. Tanpa itu kereta akan berjalan seolah jalurnya datar, jadi tidak ada layanan yang direncanakan. Coba lagi nanti.",
   "rail.lineCannotRun": "{line} tidak memiliki kereta: {reason}",

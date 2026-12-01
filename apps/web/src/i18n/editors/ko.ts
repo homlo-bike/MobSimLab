@@ -83,6 +83,12 @@ export const editorsKo = {
   "rail.terrainFailed": "지면 높이를 불러오지 못했습니다: {reason}. 불러오면 경사와 역 높이가 표시됩니다.",
   "rail.publishTerrainFailed":
     "지면 높이를 불러오지 못했습니다: {reason}. 높이가 없으면 열차가 평탄한 노선처럼 달리므로 시간표를 게시하지 않았습니다. 다시 게시하세요.",
+  "rail.publishFaultLeg":
+    "시간표 계획기가 노선 {line}의 {from}과 {to} 사이에서 자체 오류로 멈췄습니다. 철도 도면과 함께 신고해 주십시오. 그동안 그 구간(두 역 사이의 선로, 분기기, 승강장)을 확인하거나 그 구간 없이 노선을 계획하십시오.",
+  "rail.publishFaultLine":
+    "시간표 계획기가 노선 {line}에서 자체 오류로 멈췄습니다. 철도 도면과 함께 신고해 주십시오. 그동안 이 노선 없이 다른 노선을 계획하십시오.",
+  "rail.publishFault":
+    "시간표 계획기가 어느 한 노선 때문이 아닌 자체 오류로 멈췄습니다. 철도 도면과 함께 신고해 주십시오.",
   "rail.terrainRequired":
     "지면 높이를 불러오지 못했습니다: {reason}. 높이가 없으면 열차가 평탄한 노선처럼 달리므로 운행을 계획하지 않았습니다. 나중에 다시 시도하세요.",
   "rail.lineCannotRun": "{line}에는 열차가 없습니다: {reason}",
