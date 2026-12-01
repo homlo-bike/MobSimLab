@@ -183,7 +183,38 @@ const NO_CALENDAR: ServiceCalendar = {};
  * the Station tool and the map on the whole drawing (Syria test run, B039). An entry lasts while an editor of
  * that drawing is open, so opening the tool afresh starts as before.
  */
-const inHand = new Map<string, { tool: RailTool; open: number }>();
+const inHand = new Map<string, { tool: RailTool; open: number; mode?: RailMode }>();
+
+/**
+ * Purpose: the drawing with `mode` as the mode for new stations and tracks. What is already drawn keeps its
+ * railway system: elements that followed the old network mode get it as their own.
+ * Inputs: the drawing, the mode, and the engine's view when there is one (the mode each element was built in).
+ */
+function withNewMode(doc: Network, mode: RailMode, view?: RailView | null): Network {
+  const tm = new Map(view?.tracks.map((t) => [t.id, t.mode]));
+  const sm = new Map(view?.stations.map((st) => [st.id, st.mode]));
+  const pin = (own: RailMode | null | undefined, built: RailMode | undefined) => {
+    const m = own ?? built ?? doc.mode;
+    return m === mode ? null : m;
+  };
+  return {
+    ...doc,
+    mode,
+    params: null,
+    train_length_m: null,
+    stations: doc.stations.map((st) => ({ ...st, mode: pin(st.mode, sm.get(st.id)) })),
+    tracks: doc.tracks.map((t) => ({ ...t, mode: pin(t.mode, tm.get(t.id)) })),
+  };
+}
+
+/** Purpose: the options for new tracks in a drawing nothing is remembered for: electrified like its last track. */
+function likeLastTrack(doc: Network | null): NewTrackOpts {
+  const last = doc?.tracks.reduce<Track | null>((a, t) => (!a || t.id > a.id ? t : a), null);
+  return last ? { ...NEW_TRACK, power: last.power } : NEW_TRACK;
+}
+
+/** How long a note about what just happened stays on the map, ms. */
+const NOTE_MS = 8000;
 
 const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
 const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
@@ -258,7 +289,10 @@ export function RailwayEditor({
   const resumed = useRef(!!optsKey && inHand.has(optsKey));
   useEffect(() => {
     if (!optsKey) return;
-    const kept = inHand.get(optsKey) ?? { tool: "station" as RailTool, open: 0 };
+    const kept: { tool: RailTool; open: number; mode?: RailMode } = inHand.get(optsKey) ?? {
+      tool: "station",
+      open: 0,
+    };
     kept.open++;
     inHand.set(optsKey, kept);
     return () => {
@@ -276,7 +310,11 @@ export function RailwayEditor({
   }, [optsKey, tool]);
   const [sel, setSel] = useState<Selection | null>(null);
   // Remembered per project in this browser, so tracks drawn after a reload are like those before it.
-  const [trackOpts, setTrackOpts] = useKeptOpts<NewTrackOpts>(optsKey && `${optsKey}.track`, NEW_TRACK);
+  // Where this browser remembers nothing yet, new tracks are electrified like the track drawn last: in a
+  // railway drawn without electrification the next track was electrified again after a reload (Syria test,
+  // bug 17).
+  const [likeDrawn] = useState<NewTrackOpts>(() => likeLastTrack(doc));
+  const [trackOpts, setTrackOpts] = useKeptOpts<NewTrackOpts>(optsKey && `${optsKey}.track`, likeDrawn);
   const [stationOpts, setStationOpts] = useKeptOpts<NewStationOpts>(
     optsKey && `${optsKey}.station`,
     NEW_STATION,
@@ -284,7 +322,20 @@ export function RailwayEditor({
   const [switchOpts, setSwitchOpts] = useKeptOpts<NewSwitchOpts>(optsKey && `${optsKey}.switch`, NEW_SWITCH);
   const [flash, setFlash] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNoteState] = useState<string | null>(null);
+  // A note about what just happened (how a station was named) goes away by itself; one that says what to do next
+  // (pick a line's stops) stays while it applies. Notes left over the map for minutes covered what was drawn
+  // under them (Syria test, bug 44).
+  const noteTimer = useRef(0);
+  const setNote = useCallback((text: string | null, stays = false) => {
+    window.clearTimeout(noteTimer.current);
+    setNoteState(text);
+    if (text && !stays) noteTimer.current = window.setTimeout(() => setNoteState(null), NOTE_MS);
+  }, []);
+  useEffect(() => () => window.clearTimeout(noteTimer.current), []);
+  // The notice that the railway leaves the project area can be put away; it comes back when the railway leaves
+  // the area anew.
+  const [outsideSeen, setOutsideSeen] = useState(false);
   const [published, setPublished] = useState<Published | null>(null);
   const [picking, setPicking] = useState<string | null>(null);
 
@@ -322,8 +373,30 @@ export function RailwayEditor({
   useEffect(() => {
     if (!map || doc) return;
     const c = map.getCenter();
-    setDoc(emptyNetwork(newMode, [c.lng, c.lat]));
-  }, [map, doc, newMode, setDoc]);
+    setDoc(emptyNetwork((optsKey && inHand.get(optsKey)?.mode) || newMode, [c.lng, c.lat]));
+  }, [map, doc, newMode, optsKey, setDoc]);
+  // The mode chosen for new stations and tracks is the planner's, like the tool in hand: undo takes back what
+  // was drawn, not that choice (the third station of a regional railway came out as a tram stop; Syria test,
+  // bug 43). The drawing undo brought back is given the choice again, and saved with the next change.
+  const quiet = useRef<Network | null>(null);
+  useEffect(() => {
+    const chosen = optsKey ? inHand.get(optsKey)?.mode : undefined;
+    const d = latestRef.current?.doc;
+    if (!resumed.current || !chosen || !d || d.mode === chosen) return;
+    setDoc(withNewMode(d, chosen));
+    quiet.current = latestRef.current?.doc ?? null;
+    // Once, as the editor opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // An empty drawing follows the project's plan while the planner has not chosen: a plan changed to regional
+  // rail alone no longer leaves the tram of the first plan as the mode of the first station.
+  useEffect(() => {
+    if (!doc || !isEmptyDrawing(doc) || doc.mode === newMode) return;
+    if (optsKey && inHand.get(optsKey)?.mode) return;
+    if (!planned.length || plannedRail.length === RAIL_MODES.length) return;
+    if (plannedRail.some((m) => m.id === doc.mode)) return;
+    setDoc({ ...doc, mode: newMode, params: null, train_length_m: null });
+  }, [doc, newMode, optsKey, planned.length, plannedRail, setDoc]);
   // Positions are local metres around the drawing's origin, which is only exact near it: an origin left where the
   // map first opened (say over Europe) rotates and stretches a station drawn 2,500 km away. While nothing is drawn,
   // the origin follows the map.
@@ -375,7 +448,8 @@ export function RailwayEditor({
   useEffect(() => {
     if (!doc || holding.current) return;
     drawn.current ||= doc.stations.length + doc.tracks.length + doc.switches.length > 0;
-    if (drawn.current) docChanged.current?.(doc);
+    // The mode given back after undo is not a change of its own: it is saved with the next one.
+    if (drawn.current && doc !== quiet.current) docChanged.current?.(doc);
   }, [doc, released]);
 
   // Read through a ref so the callbacks built on it keep their identity while the drawing changes:
@@ -385,6 +459,9 @@ export function RailwayEditor({
     () => !!doc && !!area?.length && outsideDrawings({ railway: doc }, area).length > 0,
     [doc, area],
   );
+  useEffect(() => {
+    if (!outsideArea) setOutsideSeen(false);
+  }, [outsideArea]);
   const docRef = useRef(doc);
   docRef.current = doc;
   const local = useCallback((ll: LonLat): [number, number] => {
@@ -848,7 +925,11 @@ export function RailwayEditor({
   const changeTool = (t: RailTool) => {
     // Leaving the track tool keeps what was drawn: the track ends at its last point (a click on the tool
     // palette while drawing used to drop it without a word). Escape is the way to discard it.
-    if (t !== "track") finishDraft(null);
+    if (t !== "track") {
+      // Said, so a click meant for the map under the palette does not end the track unnoticed.
+      if (latest.current.draft?.points.length) setNote(tNow("rail.say.trackFinished"));
+      finishDraft(null);
+    }
     // A tool that places something shows its own settings, not the element selected before.
     if (t !== "select" && t !== "pan" && t !== tool) setSel(null);
     if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();
@@ -865,7 +946,7 @@ export function RailwayEditor({
     setCursor(null);
     setPicking(id);
     setSel(null);
-    setNote(tNow("rail.pick.start"));
+    setNote(tNow("rail.pick.start"), true);
     setTool("line");
   };
   /** Purpose: stop picking; a line left without stops is removed again. */
@@ -1007,20 +1088,9 @@ export function RailwayEditor({
     // railway system: elements that followed the old network mode get it as their own.
     setMode: (mode: RailMode) => {
       if (!doc) return;
-      const tm = new Map(view?.tracks.map((t) => [t.id, t.mode]));
-      const sm = new Map(view?.stations.map((st) => [st.id, st.mode]));
-      const pin = (own: RailMode | null | undefined, built: RailMode | undefined) => {
-        const m = own ?? built ?? doc.mode;
-        return m === mode ? null : m;
-      };
-      setDoc({
-        ...doc,
-        mode,
-        params: null,
-        train_length_m: null,
-        stations: doc.stations.map((st) => ({ ...st, mode: pin(st.mode, sm.get(st.id)) })),
-        tracks: doc.tracks.map((t) => ({ ...t, mode: pin(t.mode, tm.get(t.id)) })),
-      });
+      const kept = optsKey ? inHand.get(optsKey) : undefined;
+      if (kept) kept.mode = mode;
+      setDoc(withNewMode(doc, mode, view));
     },
     clear: () => {
       if (!map) return;
@@ -1144,19 +1214,30 @@ export function RailwayEditor({
             {note}
           </p>
         )}
-        {outsideArea && (
-          <p
-            className="pointer-events-auto rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow"
-            role="status"
-          >
+        {outsideArea && !outsideSeen && (
+          // Only the buttons take clicks: a click on the text goes to the map under it.
+          <p className="rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow" role="status">
             {t("aw.outside.railway")}{" "}
             {onOpenArea ? (
-              <button type="button" className="min-h-10 font-medium underline" onClick={onOpenArea}>
+              <button
+                type="button"
+                className="pointer-events-auto min-h-10 font-medium underline"
+                onClick={onOpenArea}
+              >
                 {t("map.group.projectArea")}
               </button>
             ) : (
               t("aw.outside.fix")
             )}
+            <button
+              type="button"
+              className="pointer-events-auto ml-2 min-h-10 min-w-10 font-medium"
+              aria-label={t("common.dismiss")}
+              title={t("common.dismiss")}
+              onClick={() => setOutsideSeen(true)}
+            >
+              ×
+            </button>
           </p>
         )}
         <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">

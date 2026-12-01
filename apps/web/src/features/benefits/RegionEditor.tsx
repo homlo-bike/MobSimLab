@@ -246,6 +246,7 @@ export function RegionEditor({
         lang: typeof navigator !== "undefined" ? navigator.language : undefined,
         near: c ? [c.lng, c.lat] : undefined,
         signal: ctl.signal,
+        areas: true,
       })
         .then((p) => {
           setPlaces(p);

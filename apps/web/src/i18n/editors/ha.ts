@@ -356,6 +356,7 @@ export const editorsHa = {
   "rail.under.station": "Tasha",
   "rail.say.missedStationEnd":
     "Danna daidai a ƙarshen tasha don haɗa dogo da shi. Ka zuƙo idan yana da wuya a taɓa ƙarshen.",
+  "rail.say.trackFinished": "An adana layin da aka zana zuwa yanzu, saboda an zaɓi wani kayan aiki.",
   "rail.say.clickTrackSignal": "Danna dogo, dogon tasha ko reshen makunni don sanya alama.",
   "rail.signalsReset": "An mayar da alamomi zuwa waɗanda aka samar daga tsarin.",
   "rail.noiseFlows":

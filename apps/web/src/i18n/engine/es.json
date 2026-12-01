@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} sobrepasa el final de la vía.",
   "rail.switch.too_close": "{name}: las vías están a {spacing}, demasiado cerca para que los ramales de los desvíos del catálogo se encuentren. Usa un desvío más tendido o aumenta el entreeje.",
   "rail.switch.unknown_element": "Elemento del catálogo desconocido: {element}.",
+  "rail.terrain.cutting": "Para no superar la pendiente máxima de {max}, esta vía discurre en trinchera de hasta {height} de profundidad, a lo largo de {length} en total (lo más profundo en el km {at}). Las alturas proceden de un modelo de superficie, así que las cifras son aproximadas; una trinchera profunda puede ser un túnel.",
+  "rail.terrain.embankment": "Para no superar la pendiente máxima de {max}, esta vía discurre sobre un terraplén de hasta {height} de altura, a lo largo de {length} en total (lo más alto en el km {at}). Las alturas proceden de un modelo de superficie, así que las cifras son aproximadas; un terraplén alto puede ser un puente.",
   "rail.terrain.station_height": "{station} es horizontal, con sus carriles a {rail} sobre el nivel del mar; el terreno a lo largo de ella está entre {low} y {high}.",
   "rail.terrain.station_street_falls": "{height} A nivel de calle el terreno desciende {fall} a lo largo de la estación, así que la calle que la rodea debe rasantearse hasta {regrade}. Lleva la estación a un terreno más llano o constrúyela elevada o subterránea.",
   "rail.terrain.steep_ground": "Aquí el terreno tiene esta pendiente. Cambia el nivel (elevado o subterráneo) o traza la vía a lo largo de la ladera. Las alturas proceden de un modelo de superficie, así que aún pueden verse edificios y árboles.",

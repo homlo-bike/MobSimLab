@@ -325,6 +325,7 @@ export const editorsZh = {
   "rail.under.tracks": "{station} · {a}–{b} 道",
   "rail.under.station": "车站",
   "rail.say.missedStationEnd": "请准确点击车站的一端，把轨道接到那里。如果难以点中端点，请放大地图。",
+  "rail.say.trackFinished": "已保存目前画出的轨道，因为选择了其他工具。",
   "rail.say.clickTrackSignal": "点击轨道、站内轨道或道岔分支放置信号机。",
   "rail.signalsReset": "信号机已恢复为根据设计自动生成的。",
   "rail.noiseFlows": "每条轨道每小时列车数（绘制线路前使用示例运营）",

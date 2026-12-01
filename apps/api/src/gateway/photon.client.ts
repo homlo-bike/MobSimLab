@@ -16,6 +16,9 @@ const HOUR_MS = 3600 * 1000;
 /** Languages the public Photon names places in; others get the local name. */
 const PHOTON_LANGUAGES = new Set(["en", "de", "fr", "it"]);
 
+/** Photon's layers for settlements and regions, from a hamlet or quarter up to a country. */
+const SETTLEMENT_LAYERS = ["locality", "district", "city", "county", "state", "country"];
+
 export interface PhotonOptions {
   endpoint: string;
   timeoutMs: number;
@@ -123,9 +126,13 @@ export class PhotonClient {
   /**
    * Purpose: places matching a text, best first.
    * Inputs: the text, the reader's language (names in it where Photon has them), the map centre to
-   * prefer nearby places, and how many to return.
+   * prefer nearby places, how many to return, and whether only settlements and regions are wanted (no
+   * streets, addresses or shops).
    */
-  search(q: string, opts: { lang?: string; near?: [number, number]; limit?: number } = {}): Promise<Place[]> {
+  search(
+    q: string,
+    opts: { lang?: string; near?: [number, number]; limit?: number; settlements?: boolean } = {},
+  ): Promise<Place[]> {
     const text = q.trim().slice(0, 200);
     if (!text) return Promise.resolve([]);
     const params = new URLSearchParams({ q: text, limit: String(opts.limit ?? 6) });
@@ -135,6 +142,7 @@ export class PhotonClient {
       params.set("lon", opts.near[0].toFixed(3));
       params.set("lat", opts.near[1].toFixed(3));
     }
+    if (opts.settlements) for (const layer of SETTLEMENT_LAYERS) params.append("layer", layer);
     const url = `${this.o.endpoint}/api/?${params}`;
     const hit = this.cache.get(url);
     if (hit && this.o.now() - hit.at < this.o.cacheMs) return hit.value;

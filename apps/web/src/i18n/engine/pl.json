@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} wychodzi poza koniec toru.",
   "rail.switch.too_close": "{name}: tory są oddalone o {spacing}, za blisko, by odgałęzienia rozjazdów z katalogu mogły się spotkać. Użyj rozjazdu o łagodniejszym skosie lub zwiększ rozstaw osi torów.",
   "rail.switch.unknown_element": "Nieznany element katalogu {element}.",
+  "rail.terrain.cutting": "Aby nie przekroczyć największego pochylenia {max}, ten tor biegnie w przekopie o głębokości do {height}, łącznie na {length} (najgłębiej w km {at}). Wysokości pochodzą z modelu powierzchni, więc liczby są przybliżone; głęboki przekop może być tunelem.",
+  "rail.terrain.embankment": "Aby nie przekroczyć największego pochylenia {max}, ten tor biegnie na nasypie o wysokości do {height}, łącznie na {length} (najwyżej w km {at}). Wysokości pochodzą z modelu powierzchni, więc liczby są przybliżone; wysoki nasyp może być mostem.",
   "rail.terrain.station_height": "{station} leży poziomo, z szynami na wysokości {rail} n.p.m.; teren wzdłuż niej leży między {low} a {high}.",
   "rail.terrain.station_street_falls": "{height} W poziomie ulicy teren opada wzdłuż stacji o {fall}, więc ulicę wokół niej trzeba przeprofilować o maksymalnie {regrade}. Przenieś stację na płaski teren lub zbuduj ją na estakadzie albo pod ziemią.",
   "rail.terrain.steep_ground": "Teren jest tu tak stromy. Zmień poziom (estakada lub pod ziemią) lub poprowadź tor wzdłuż stoku. Wysokości pochodzą z numerycznego modelu pokrycia terenu, więc budynki i drzewa mogą nadal być widoczne.",

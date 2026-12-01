@@ -481,7 +481,12 @@ export function AreaWindow({
     const ctl = new AbortController();
     const timer = setTimeout(() => {
       const c = map?.getCenter?.();
-      search(query, { lang: language, near: c ? [c.lng, c.lat] : undefined, signal: ctl.signal })
+      search(query, {
+        lang: language,
+        near: c ? [c.lng, c.lat] : undefined,
+        signal: ctl.signal,
+        areas: true,
+      })
         .then(setPlaces)
         .catch(() => {});
     }, 300);

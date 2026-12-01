@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} が線路の終端を越えています。",
   "rail.switch.too_close": "{name}：線路間隔が {spacing} で、カタログの分岐器の分岐線がつながるには近すぎます。より番数の大きい分岐器を使うか、線路間隔を広げてください。",
   "rail.switch.unknown_element": "不明なカタログ要素 {element}。",
+  "rail.terrain.cutting": "最急勾配 {max} 以内に収めるため、この線路は合計 {length} にわたり深さ最大 {height} の切土を通ります（最深部は km {at}）。標高は地表モデルによるため数値は概算です。深い切土はトンネルになることがあります。",
+  "rail.terrain.embankment": "最急勾配 {max} 以内に収めるため、この線路は合計 {length} にわたり高さ最大 {height} の盛土の上を通ります（最高部は km {at}）。標高は地表モデルによるため数値は概算です。高い盛土は橋になることがあります。",
   "rail.terrain.station_height": "{station} はレール面の標高 {rail} で水平です。駅に沿った地盤の標高は {low} から {high} の間です。",
   "rail.terrain.station_street_falls": "{height} 地上では駅に沿って地盤が {fall} 下がるため、周囲の道路を最大 {regrade} 整地し直す必要があります。駅をより平らな場所へ移すか、高架または地下に建設してください。",
   "rail.terrain.steep_ground": "ここでは地盤がこれほど急です。高さを変える（高架または地下）か、斜面に沿って線路を通してください。標高は表層モデルによるため、建物や樹木が反映されている場合があります。",

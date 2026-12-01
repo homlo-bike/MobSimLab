@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} va oltre la fine del binario.",
   "rail.switch.too_close": "{name}: i binari distano {spacing}, troppo poco perché i rami dei deviatoi del catalogo si incontrino. Usa un deviatoio più tangente o aumenta l'interasse.",
   "rail.switch.unknown_element": "Elemento del catalogo sconosciuto {element}.",
+  "rail.terrain.cutting": "Per restare entro la pendenza massima di {max}, questo binario corre in trincea fino a {height} di profondità, per {length} in tutto (punto più profondo al km {at}). Le quote vengono da un modello di superficie, quindi le cifre sono approssimative; una trincea profonda può essere una galleria.",
+  "rail.terrain.embankment": "Per restare entro la pendenza massima di {max}, questo binario corre su un rilevato alto fino a {height}, per {length} in tutto (punto più alto al km {at}). Le quote vengono da un modello di superficie, quindi le cifre sono approssimative; un rilevato alto può essere un ponte.",
   "rail.terrain.station_height": "{station} è in piano con le rotaie a {rail} sul livello del mare; il terreno lungo la stazione è tra {low} e {high}.",
   "rail.terrain.station_street_falls": "{height} A raso il terreno scende di {fall} lungo la stazione, quindi la strada attorno va rimodellata fino a {regrade}. Sposta la stazione su un terreno più pianeggiante o costruiscila sopraelevata o sotterranea.",
   "rail.terrain.steep_ground": "Qui il terreno ha questa pendenza. Cambia il livello (sopraelevato o sotterraneo) o fai correre il binario lungo il pendio. Le quote provengono da un modello di superficie, quindi possono ancora emergere edifici e alberi.",

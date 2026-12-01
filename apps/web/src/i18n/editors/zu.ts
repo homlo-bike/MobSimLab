@@ -366,6 +366,7 @@ export const editorsZu = {
   "rail.under.station": "Isiteshi",
   "rail.say.missedStationEnd":
     "Chofoza kahle esiphethweni sesiteshi ukuze uxhume ujantshi kuso. Sondeza uma kunzima ukushaya iziphetho.",
+  "rail.say.trackFinished": "Umzila odwetshwe kuze kube manje ulondoloziwe, ngoba kukhethwe elinye ithuluzi.",
   "rail.say.clickTrackSignal":
     "Chofoza ujantshi, ujantshi wesiteshi noma igatsha lesishintshi ukuze ubeke isiginali.",
   "rail.signalsReset": "Amasiginali abuyiselwe kulawo akhiqizwe kusuka ekuklameni.",

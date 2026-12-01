@@ -397,6 +397,8 @@
   "rail.switch.past_end": "{name} runs past the end of the track.",
   "rail.switch.too_close": "{name}: the tracks are {spacing} apart, too close for the catalogue turnouts' legs to meet. Use a flatter turnout, or widen the track spacing.",
   "rail.switch.unknown_element": "Unknown catalogue element {element}.",
+  "rail.terrain.cutting": "Kept within the maximum gradient of {max}, this track runs in a cutting up to {height} deep, over {length} in all (deepest at km {at}). Heights come from a surface model, so the figures are rough; a deep cutting may be a tunnel.",
+  "rail.terrain.embankment": "Kept within the maximum gradient of {max}, this track runs on an embankment up to {height} high, over {length} in all (highest at km {at}). Heights come from a surface model, so the figures are rough; a high embankment may be a bridge.",
   "rail.terrain.station_height": "{station} is level with its rails at {rail} above sea level; the ground along it lies between {low} and {high}.",
   "rail.terrain.station_street_falls": "{height} At street level the ground falls {fall} along the station, so the street round it has to be regraded by up to {regrade}. Move the station to flatter ground or build it elevated or underground.",
   "rail.terrain.steep_ground": "The ground is this steep here. Change the level (elevated or underground) or route the track along the slope. Heights come from a surface model, so buildings and trees can still show through.",

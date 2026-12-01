@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} loopt voorbij het einde van het spoor.",
   "rail.switch.too_close": "{name}: de sporen liggen {spacing} uit elkaar, te dicht om de benen van de wissels uit de catalogus samen te laten komen. Gebruik een flauwere wissel, of vergroot de spoorafstand.",
   "rail.switch.unknown_element": "Onbekend catalogus-element {element}.",
+  "rail.terrain.cutting": "Om binnen de maximale helling van {max} te blijven, ligt dit spoor over in totaal {length} in een ingraving tot {height} diep (het diepst bij km {at}). De hoogten komen uit een oppervlaktemodel, dus de cijfers zijn grof; een diepe ingraving kan een tunnel zijn.",
+  "rail.terrain.embankment": "Om binnen de maximale helling van {max} te blijven, ligt dit spoor over in totaal {length} op een dijklichaam tot {height} hoog (het hoogst bij km {at}). De hoogten komen uit een oppervlaktemodel, dus de cijfers zijn grof; een hoog dijklichaam kan een brug zijn.",
   "rail.terrain.station_height": "{station} ligt vlak, met de spoorstaven op {rail} boven zeeniveau; het terrein erlangs ligt tussen {low} en {high}.",
   "rail.terrain.station_street_falls": "{height} Op straatniveau daalt het terrein {fall} langs het station, dus de straat eromheen moet tot {regrade} opnieuw worden geprofileerd. Verplaats het station naar vlakker terrein of bouw het verhoogd of ondergronds.",
   "rail.terrain.steep_ground": "Het terrein is hier zo steil. Wijzig het niveau (verhoogd of ondergronds) of leid het spoor langs de helling. De hoogtes komen uit een oppervlaktemodel, dus gebouwen en bomen kunnen nog doorschemeren.",

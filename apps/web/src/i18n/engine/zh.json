@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name}超出了轨道终点。",
   "rail.switch.too_close": "{name}：轨道间距为 {spacing}，太近，目录道岔的分支无法衔接。请采用更平的道岔，或加大线间距。",
   "rail.switch.unknown_element": "未知的目录元素 {element}。",
+  "rail.terrain.cutting": "为保持在最大坡度 {max} 以内，这条轨道有共计 {length} 位于深达 {height} 的路堑中（最深处在 km {at}）。高程来自地表模型，数字较粗略；深路堑可能应为隧道。",
+  "rail.terrain.embankment": "为保持在最大坡度 {max} 以内，这条轨道有共计 {length} 位于高达 {height} 的路堤上（最高处在 km {at}）。高程来自地表模型，数字较粗略；高路堤可能应为桥梁。",
   "rail.terrain.station_height": "{station}为平坡车站，轨面高程为海拔 {rail}；沿站地面高程在 {low} 至 {high} 之间。",
   "rail.terrain.station_street_falls": "{height} 在地面，沿车站地面下降 {fall}，因此车站周围的街道需要调整竖向标高，最多 {regrade}。请将车站移到较平坦的地面，或建为高架或地下车站。",
   "rail.terrain.steep_ground": "此处地面就是这么陡。请改变层面（高架或地下），或使轨道沿坡面走行。高程来自数字表面模型，因此建筑和树木仍可能显现出来。",

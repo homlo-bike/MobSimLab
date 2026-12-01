@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} gafere njedebe ụzọ ígwè.",
   "rail.switch.too_close": "{name}: ụzọ ígwè dị {spacing} n'etiti, nso nke ukwuu ka alaka ihe ntụgharị katalọgụ zute. Jiri ihe ntụgharị dị larịị karịa, ma ọ bụ mee ka oghere ụzọ ígwè saa mbara.",
   "rail.switch.unknown_element": "Ihe katalọgụ a na-amaghị {element}.",
+  "rail.terrain.cutting": "Iji nọrọ n'ime mkpọda kacha elu nke {max}, ụzọ a na-agafe n'ime ala e gwuru nke miri ruo {height}, n'ogologo {length} n'ozuzu (ebe kacha omimi na km {at}). Ịdị elu ndị a si n'ihe nlereanya elu ala, ya mere ọnụọgụ ndị a bụ atụmatụ; ala e gwuru miri emi nwere ike ịbụ ọwara.",
+  "rail.terrain.embankment": "Iji nọrọ n'ime mkpọda kacha elu nke {max}, ụzọ a na-agafe n'elu mkpokọta ala dị elu ruo {height}, n'ogologo {length} n'ozuzu (ebe kacha elu na km {at}). Ịdị elu ndị a si n'ihe nlereanya elu ala, ya mere ọnụọgụ ndị a bụ atụmatụ; mkpokọta ala dị elu nwere ike ịbụ àkwà mmiri.",
   "rail.terrain.station_height": "{station} dị larịị nwere ígwè ya na {rail} karịa oke osimiri; ala n'ogologo ya dị n'etiti {low} na {high}.",
   "rail.terrain.station_street_falls": "{height} N'ọkwa okporo ụzọ ala na-ada {fall} n'ogologo ọdụ ahụ, ya mere a ga-ahazigharị okporo ụzọ gburugburu ya ruo {regrade}. Bugharịa ọdụ ahụ gaa n'ala dị larịị karịa ma ọ bụ wuo ya n'elu ma ọ bụ n'okpuru ala.",
   "rail.terrain.steep_ground": "Ala dị mkpọda otú a ebe a. Gbanwee ọkwa (n'elu ma ọ bụ n'okpuru ala) ma ọ bụ duzie ụzọ ígwè n'ogologo mkpọda ahụ. Ịdị elu sitere n'ụdị elu ala, ya mere ụlọ na osisi ka nwere ike igosipụta.",

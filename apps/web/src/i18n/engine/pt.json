@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} ultrapassa o fim da via.",
   "rail.switch.too_close": "{name}: as vias estão a {spacing} uma da outra, demasiado perto para que as pernas dos AMVs do catálogo se encontrem. Use um AMV mais suave, ou aumente o entre-eixos.",
   "rail.switch.unknown_element": "Elemento do catálogo desconhecido: {element}.",
+  "rail.terrain.cutting": "Para respeitar a inclinação máxima de {max}, esta via segue em escavação até {height} de profundidade, ao longo de {length} no total (mais funda ao km {at}). As alturas vêm de um modelo de superfície, pelo que os valores são aproximados; uma escavação profunda pode ser um túnel.",
+  "rail.terrain.embankment": "Para respeitar a inclinação máxima de {max}, esta via segue em aterro até {height} de altura, ao longo de {length} no total (mais alto ao km {at}). As alturas vêm de um modelo de superfície, pelo que os valores são aproximados; um aterro alto pode ser uma ponte.",
   "rail.terrain.station_height": "{station} está em patamar, com os trilhos a {rail} acima do nível do mar; o terreno ao longo dela fica entre {low} e {high}.",
   "rail.terrain.station_street_falls": "{height} Ao nível da rua o terreno desce {fall} ao longo da estação, por isso a rua à volta tem de ser regularizada até {regrade}. Mova a estação para terreno mais plano ou construa-a elevada ou subterrânea.",
   "rail.terrain.steep_ground": "O terreno é aqui assim tão inclinado. Mude o nível (elevado ou subterrâneo) ou faça a via seguir a encosta. As cotas vêm de um modelo de superfície, por isso edifícios e árvores ainda podem aparecer.",

@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name}이(가) 선로 끝을 넘어갑니다.",
   "rail.switch.too_close": "{name}: 선로 간격이 {spacing}로, 카탈로그 분기기의 분기 선로가 만나기에 너무 가깝습니다. 더 완만한 분기기를 쓰거나 선로 간격을 넓히세요.",
   "rail.switch.unknown_element": "알 수 없는 카탈로그 요소 {element}.",
+  "rail.terrain.cutting": "최대 기울기 {max} 이내로 유지하기 위해 이 선로는 총 {length}에 걸쳐 깊이 최대 {height}의 깎기 구간을 지납니다(가장 깊은 곳은 km {at}). 높이는 지표 모델에서 온 것이라 수치는 대략적입니다. 깊은 깎기 구간은 터널이 될 수 있습니다.",
+  "rail.terrain.embankment": "최대 기울기 {max} 이내로 유지하기 위해 이 선로는 총 {length}에 걸쳐 높이 최대 {height}의 쌓기 구간 위를 지납니다(가장 높은 곳은 km {at}). 높이는 지표 모델에서 온 것이라 수치는 대략적입니다. 높은 쌓기 구간은 교량이 될 수 있습니다.",
   "rail.terrain.station_height": "{station}은(는) 레일 높이 해발 {rail}에서 평탄합니다. 역을 따라 지반은 {low}~{high} 사이입니다.",
   "rail.terrain.station_street_falls": "{height} 지상에서는 역을 따라 지반이 {fall} 낮아지므로, 역 주변 도로의 높이를 최대 {regrade}까지 다시 맞춰야 합니다. 역을 더 평탄한 곳으로 옮기거나 고가 또는 지하로 지으세요.",
   "rail.terrain.steep_ground": "이곳 지반이 이만큼 가파릅니다. 층을 바꾸거나(고가 또는 지하) 선로를 경사면을 따라 내세요. 높이는 표면 모델에서 오므로 건물과 나무가 여전히 드러날 수 있습니다.",
