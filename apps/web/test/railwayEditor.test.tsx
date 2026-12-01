@@ -1917,7 +1917,8 @@ describe("Railway editor", () => {
       [JSON.stringify({ type: "FeatureCollection", features: [line("Main line", 0), line("Branch", 0.02)] })],
       "network.geojson",
     );
-    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    // The panel shows once the first build is back, which can take a while on a busy machine.
+    fireEvent.change(await screen.findByLabelText("Import track geometry…"), { target: { files: [file] } });
     await waitFor(() => expect(saved?.tracks).toHaveLength(2));
     const [a, b] = saved!.tracks;
     expect([a!.name, b!.name]).toEqual(["Main line", "Branch"]);
@@ -1937,7 +1938,8 @@ describe("Railway editor", () => {
     await opened({ onDocChange: (d) => (saved = d) });
     fireEvent.keyDown(window, { key: "t" });
     const file = new File([JSON.stringify({ type: "Point", coordinates: [1, 2] })], "stations.geojson");
-    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    // The panel shows once the first build is back, which can take a while on a busy machine.
+    fireEvent.change(await screen.findByLabelText("Import track geometry…"), { target: { files: [file] } });
     expect((await screen.findByRole("alert")).textContent).toBe("The file holds no lines.");
     expect((saved as Network | null)?.tracks ?? []).toHaveLength(0);
   });
