@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "利用者の時間便益：1 需要計算から、2 以前の交通手段から",
     "appraisal.road_deaths.elasticity": "道路死亡：国の死亡率が事故費用をどれだけ上げるか",
     "appraisal.shadow_exchange_rate_factor": "輸入費用の影の為替レート係数",
-    "appraisal.affordability.trips_month": "負担可能性：毎日の通勤での月間乗車回数"
+    "appraisal.affordability.trips_month": "負担可能性：毎日の通勤での月間乗車回数",
+    "appraisal.test.ridership_past_rail": "標準テスト、過去の鉄道事業と同じ利用者数：予測を下回る割合",
+    "appraisal.forecast_correction": "予測の補正：利用者数の予測にかける係数",
+    "appraisal.ramp_up.year1": "段階的な増加：運行1年目の利用者数、全利用者数に対する割合",
+    "appraisal.ramp_up.year2": "段階的な増加：運行2年目の利用者数、全利用者数に対する割合",
+    "appraisal.ramp_up.year3": "段階的な増加：運行3年目の利用者数、全利用者数に対する割合",
+    "appraisal.shadow_wage_factor": "費用のうち労働の割合にかける影の賃金係数",
+    "appraisal.labour_share.civil": "建設費の労働割合：土木工事、駅、車両基地",
+    "appraisal.labour_share.systems": "建設費の労働割合：システム（軌道、電力、信号）",
+    "appraisal.labour_share.vehicles": "建設費の労働割合：車両",
+    "appraisal.labour_share.operating": "運営費の労働割合",
+    "appraisal.contingency.by_stage": "設計段階別の予備費：0はすべての段階で一つの範囲（費用表）、1は設計段階別",
+    "appraisal.contingency.p50.strategic": "設計段階別の予備費、戦略段階：インフラのP50の割合",
+    "appraisal.contingency.p90.strategic": "設計段階別の予備費、戦略段階：インフラのP90の割合",
+    "appraisal.contingency.p50.concept": "設計段階別の予備費、概念段階：インフラのP50の割合",
+    "appraisal.contingency.p90.concept": "設計段階別の予備費、概念段階：インフラのP90の割合",
+    "appraisal.contingency.p50.pre_tender": "設計段階別の予備費、入札前段階：インフラのP50の割合",
+    "appraisal.contingency.p90.pre_tender": "設計段階別の予備費、入札前段階：インフラのP90の割合",
+    "appraisal.backcheck.boardings_per_route_km": "利用者数の照合：整備済みシステムの平日の路線km当たり乗車数（0：参照集合なし）",
+    "appraisal.backcheck.boardings_per_vehicle": "利用者数の照合：整備済みシステムの平日の運行車両当たり乗車数（0：参照集合なし）",
+    "benefit.ridership.frequency_elasticity": "利用者数：頻度弾力性（路線の便数の変化に対する利用者数の変化）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "米ドル/バス走行 km（2023、PPP）",
     "t CO2e per km": "t CO2e/km",
     "t CO2e per station": "t CO2e/駅",
-    "kg CO2e per vehicle-km": "車両キロあたり kg CO2e"
+    "kg CO2e per vehicle-km": "車両キロあたり kg CO2e",
+    "boardings per route-km a day": "1日の路線km当たり乗車数",
+    "boardings per vehicle a day": "1日の運行車両当たり乗車数"
   }
 }

@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Kullanıcıların zaman faydası: 1 talep çalışmasından, 2 önceki ulaşım türlerinden",
     "appraisal.road_deaths.elasticity": "Trafik ölümleri: ülkenin ölüm oranı kaza maliyetini ne kadar artırır",
     "appraisal.shadow_exchange_rate_factor": "İthal maliyetler için gölge döviz kuru katsayısı",
-    "appraisal.affordability.trips_month": "Karşılanabilirlik: günlük işe gidişte aylık yolculuk sayısı"
+    "appraisal.affordability.trips_month": "Karşılanabilirlik: günlük işe gidişte aylık yolculuk sayısı",
+    "appraisal.test.ridership_past_rail": "Standart test, geçmiş raylı sistem projelerindeki gibi yolcu sayısı: tahminin altındaki pay",
+    "appraisal.forecast_correction": "Tahmin düzeltmesi: yolcu tahmini üzerinde çarpan",
+    "appraisal.ramp_up.year1": "Kademeli artış: işletmenin ilk yılında yolcu sayısı, tam yolcu sayısının payı",
+    "appraisal.ramp_up.year2": "Kademeli artış: işletmenin ikinci yılında yolcu sayısı, tam yolcu sayısının payı",
+    "appraisal.ramp_up.year3": "Kademeli artış: işletmenin üçüncü yılında yolcu sayısı, tam yolcu sayısının payı",
+    "appraisal.shadow_wage_factor": "Maliyetlerin emek payı için gölge ücret çarpanı",
+    "appraisal.labour_share.civil": "İnşaat maliyetinin emek payı: sivil işler, istasyonlar ve depolar",
+    "appraisal.labour_share.systems": "İnşaat maliyetinin emek payı: sistemler (hat, enerji, sinyalizasyon)",
+    "appraisal.labour_share.vehicles": "İnşaat maliyetinin emek payı: araçlar",
+    "appraisal.labour_share.operating": "İşletme maliyetinin emek payı",
+    "appraisal.contingency.by_stage": "Tasarım aşamasına göre beklenmeyen giderler: 0 her aşama için tek aralık (maliyet tabloları), 1 tasarım aşamasına göre",
+    "appraisal.contingency.p50.strategic": "Tasarım aşamasına göre beklenmeyen giderler, stratejik aşama: altyapının P50 payı",
+    "appraisal.contingency.p90.strategic": "Tasarım aşamasına göre beklenmeyen giderler, stratejik aşama: altyapının P90 payı",
+    "appraisal.contingency.p50.concept": "Tasarım aşamasına göre beklenmeyen giderler, konsept aşama: altyapının P50 payı",
+    "appraisal.contingency.p90.concept": "Tasarım aşamasına göre beklenmeyen giderler, konsept aşama: altyapının P90 payı",
+    "appraisal.contingency.p50.pre_tender": "Tasarım aşamasına göre beklenmeyen giderler, i̇hale öncesi aşama: altyapının P50 payı",
+    "appraisal.contingency.p90.pre_tender": "Tasarım aşamasına göre beklenmeyen giderler, i̇hale öncesi aşama: altyapının P90 payı",
+    "appraisal.backcheck.boardings_per_route_km": "Yolcu sayısı kontrolü: yapılmış sistemlerde hafta içi güzergâh km başına biniş (0: referans kümesi yok)",
+    "appraisal.backcheck.boardings_per_vehicle": "Yolcu sayısı kontrolü: yapılmış sistemlerde hafta içi hizmetteki araç başına biniş (0: referans kümesi yok)",
+    "benefit.ridership.frequency_elasticity": "Yolcu sayısı: sıklık esnekliği (bir hattın seferlerindeki değişime karşı yolcularındaki değişim)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "Otobüs-km başına US$ (2023, SAGP)",
     "t CO2e per km": "km başına t CO2e",
     "t CO2e per station": "istasyon başına t CO2e",
-    "kg CO2e per vehicle-km": "taşıt-km başına kg CO2e"
+    "kg CO2e per vehicle-km": "taşıt-km başına kg CO2e",
+    "boardings per route-km a day": "günde hat-km başına biniş",
+    "boardings per vehicle a day": "günde hizmetteki araç başına biniş"
   }
 }

@@ -456,4 +456,8 @@ export const tablesMr = {
   "tbl.unrouted.leftOut": "वगळलेले, किमान",
   "nrg.note.countryGrid":
     "तुम्ही स्वतःचे मूल्य ठरवले नाही तर ग्रिडची तीव्रता प्रकल्पाच्या देशाची असते: {year} मध्ये {value} kg CO2e प्रति kWh (Our World in Data, Ember कडून, CC BY 4.0).",
+  "cost.x.contingencyStage": "{stage} टप्पा: पायाभूत सुविधांचा P50 {p50} %, P90 {p90} %",
+  "cost.stage.strategic": "धोरणात्मक",
+  "cost.stage.concept": "संकल्पना",
+  "cost.stage.pre_tender": "निविदापूर्व",
 } satisfies TablesMessages;

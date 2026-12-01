@@ -464,4 +464,8 @@ export const tablesSw = {
   "tbl.unrouted.leftOut": "Iliyoachwa, angalau",
   "nrg.note.countryGrid":
     "Usipoweka yako mwenyewe, ukali wa gridi ni wa nchi ya mradi: kg {value} CO2e kwa kWh mwaka {year} (Our World in Data, kutoka Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Hatua ya {stage}: P50 {p50} %, P90 {p90} % ya miundombinu",
+  "cost.stage.strategic": "Kimkakati",
+  "cost.stage.concept": "Dhana",
+  "cost.stage.pre_tender": "Kabla ya zabuni",
 } satisfies TablesMessages;

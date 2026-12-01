@@ -23,6 +23,7 @@ import {
 import type { EnergyEstimate } from "../energy/types";
 import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
 import { TablePart } from "../tables/sections";
+import { type BackCheckRow, type BackCheckValue, ridershipBackCheck } from "./backcheck";
 import {
   type Appraisal,
   type AppraisalDoc,
@@ -292,6 +293,7 @@ export function AppraisalSection({
               />
             )}
             <Rows rows={result.rows} money={money} prefs={prefs} />
+            <BackCheck rows={ridershipBackCheck(lines, costs?.estimate.lines ?? [], prefs)} />
             <CashFlow a={result} base={total.central} money={money} />
           </TablePart>
           <TablePart id="appraisal.uncertainty">
@@ -447,6 +449,61 @@ function Rows({
   );
 }
 
+/**
+ * The ridership back-check (#337): each line's boardings a weekday and linked trips, and its boardings per
+ * route-km and per vehicle against the mode's built systems, with a one-line note when it is outside them.
+ */
+function BackCheck({ rows }: { rows: BackCheckRow[] }) {
+  const { t } = useI18n();
+  const modeLabel = useModeLabel();
+  if (!rows.length) return null;
+  const cell = (v: BackCheckValue, mode: string) => (
+    <td className={num}>
+      {v.value === null ? "–" : sig(v.value)}
+      <span className="block text-xs text-slate-500">
+        {v.range ? t("apr.bc.range", { low: sig(v.range[0]), high: sig(v.range[1]) }) : t("apr.bc.noRange")}
+      </span>
+      {(v.verdict === "above" || v.verdict === "below") && (
+        <span className="block text-xs text-amber-800">
+          {t(v.verdict === "above" ? "apr.bc.above" : "apr.bc.below", { mode: modeLabel(mode) })}
+        </span>
+      )}
+    </td>
+  );
+  return (
+    <section className={card} aria-labelledby="appraisal-backcheck">
+      <h3 id="appraisal-backcheck" className="caps m-0">
+        {t("apr.bc.title")}
+      </h3>
+      <p className="mt-1 text-xs text-slate-500">{t("apr.bc.note")}</p>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full min-w-[48rem] text-sm">
+          <thead>
+            <tr className="border-b border-slate-200">
+              <th className={th}>{t("apr.col.line")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.boardings")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.linked")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.perKm")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.perVehicle")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id} className="border-b border-slate-100">
+                <td className={td}>{r.name}</td>
+                <td className={num}>{sig(r.boardings)}</td>
+                <td className={num}>{r.linked === null ? "–" : sig(r.linked)}</td>
+                {cell(r.perRouteKm, r.mode)}
+                {cell(r.perVehicle, r.mode)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 function Breakdown({
   p,
   row,
@@ -470,16 +527,20 @@ function Breakdown({
     ...(p.carbonBuild ? ([[t("apr.bd.carbonBuild"), -p.carbonBuild]] as [string, number][]) : []),
     [t("apr.sw.gdp"), p.gdp],
   ];
-  // The base estimate and the optimism bias uplift as two rows, so the uplift is visible.
-  const costs: [string, number][] = [
-    [t("apr.bd.capital"), p.capital - p.uplift],
-    [t("apr.bd.uplift"), p.uplift],
-    [t("apr.item.operating"), p.operating],
-    ...(p.shadow ? ([[t("apr.item.shadow"), p.shadow]] as [string, number][]) : []),
+  // The base estimate and the optimism bias uplift as two rows, so the uplift is visible. Each cost at the
+  // prices paid (financial) next to its economic cost (#303); the uplift and the shadow exchange rate are
+  // economic only.
+  const costs: [string, number, number | null][] = [
+    [t("apr.bd.capital"), p.capital - p.uplift, p.capitalFin],
+    [t("apr.bd.uplift"), p.uplift, 0],
+    [t("apr.item.operating"), p.operating, p.operatingFin],
+    ...(p.shadow ? ([[t("apr.item.shadow"), p.shadow, 0]] as [string, number, number][]) : []),
   ];
-  const line = ([label, v]: [string, number], bold = false) => (
+  const finTotal = costs.reduce((s, c) => s + (c[2] ?? 0), 0);
+  const line = ([label, v, fin]: [string, number, (number | null)?], bold = false) => (
     <tr key={label} className={`border-b border-slate-100 ${bold ? "bg-slate-50 font-medium" : ""}`}>
       <td className={td}>{label}</td>
+      <td className={num}>{fin === undefined ? "" : fin === null ? "–" : money(fin)}</td>
       <td className={num}>{money(v)}</td>
     </tr>
   );
@@ -508,8 +569,20 @@ function Breakdown({
             <tbody>
               {items.map((x) => line(x))}
               {line([t("apr.benefits"), p.benefits], true)}
+              <tr className="border-b border-slate-200">
+                <th className={th}>{t("apr.bd.costsHead")}</th>
+                <th className={`${th} text-right`}>{t("apr.bd.financial")}</th>
+                <th className={`${th} text-right`}>{t("apr.bd.economic")}</th>
+              </tr>
               {costs.map((x) => line(x))}
-              {line([t("apr.costs"), p.costs], true)}
+              {line([t("apr.costs"), p.costs, finTotal], true)}
+              {p.wage !== 0 && (
+                <tr className="border-b border-slate-100">
+                  <td className={`${td} text-xs text-slate-500`} colSpan={3}>
+                    {t("apr.bd.wageNote", { wage: money(p.wage) })}
+                  </td>
+                </tr>
+              )}
               {line([t("apr.tile.enpv"), p.enpv], true)}
               {line([t("apr.bd.enpvCore"), p.enpvCore], true)}
               {(
@@ -519,7 +592,7 @@ function Breakdown({
                 ] as [string, number | null][]
               ).map(([label, v]) => (
                 <tr key={label} className="border-b border-slate-100 bg-slate-50 font-medium">
-                  <td className={td}>
+                  <td className={td} colSpan={2}>
                     {label}
                     <span className="block text-xs font-normal text-slate-500">
                       {t(
@@ -783,6 +856,11 @@ function SwitchingAndTests({
                     : s.change === null
                       ? "–"
                       : `${s.change >= 0 ? "+" : "−"}${Math.abs(s.change * 100).toFixed(1)} %`}
+                  {s.id === "demand" && s.change !== null && s.change < 0 && (
+                    <span className="block text-xs text-slate-500">
+                      {t("apr.sw.demandBelow", { pct: `${Math.abs(s.change * 100).toFixed(0)} %` })}
+                    </span>
+                  )}
                   {s.perTonne && s.perTonne.at !== null && (
                     <span className="block text-xs text-slate-500">
                       {t("apr.sw.carbonAt", {
@@ -820,6 +898,7 @@ function SwitchingAndTests({
                     ? t(`apr.test.${x.id}` as MessageKey, {
                         rate: x.rate === undefined ? "" : pct(x.rate),
                         years: x.years ?? "",
+                        share: x.share === undefined ? "" : `${Math.round(x.share * 100)} %`,
                       })
                     : x.label}
                 </td>

@@ -40,7 +40,10 @@ export function appraisalLines(
   const meta = new Map((costs?.lines ?? []).map((l) => [l.id, l]));
   const ids = [...new Set([...rows.keys(), ...[...spending.keys()].filter((k) => !k.startsWith(":"))])];
   const a = demand?.appraisal ?? null;
-  const boardings = demand ? Object.values(demand.lines).reduce((s, v) => s + v, 0) : 0;
+  // A line's share of the run's boardings, times its frequency factor where its timetable changed since the
+  // run (#336): the run's totals are shared by the run's own boardings.
+  const factor = (id: string) => demand?.frequency?.[id] ?? 1;
+  const boardings = demand ? Object.entries(demand.lines).reduce((s, [id, v]) => s + v / factor(id), 0) : 0;
   const share = (id: string) => (a && boardings > 0 ? (demand!.lines[id] ?? 0) / boardings : 0);
   // The riders by previous mode need a run that gives the trips' length and time.
   const ridersOf = (id: string) =>
@@ -119,7 +122,11 @@ export function mcaLines(
           jobs: gain(["jobs"]),
           education: gain(["school", "university"]),
           healthcare: gain(["hospital", "clinic"]),
-          construction_cost: l.spending.civil[1] + l.spending.systems[1] + l.spending.vehicles[1],
+          construction_cost:
+            l.spending.civil[1] +
+            l.spending.systems[1] +
+            l.spending.vehicles[1] +
+            (l.spending.contingency?.[1] ?? 0),
         },
       };
     });
@@ -135,7 +142,10 @@ export function uncostedLines(lines: readonly AppraisalLine[]): AppraisalLine[] 
   return lines.filter((l) => {
     const s = l.spending;
     return (
-      l.shown && sum(l.annual) > 0 && sum(s.civil) + sum(s.systems) + sum(s.vehicles) + sum(s.operating) === 0
+      l.shown &&
+      sum(l.annual) > 0 &&
+      sum(s.civil) + sum(s.systems) + sum(s.vehicles) + sum(s.operating) + sum(s.contingency ?? [0, 0, 0]) ===
+        0
     );
   });
 }

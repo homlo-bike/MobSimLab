@@ -452,4 +452,8 @@ export const tablesBn = {
   "tbl.unrouted.leftOut": "বাদ পড়েছে, অন্তত",
   "nrg.note.countryGrid":
     "আপনি নিজের মান না দিলে গ্রিডের তীব্রতা প্রকল্পের দেশের: {year} সালে প্রতি kWh {value} kg CO2e (Our World in Data, Ember থেকে, CC BY 4.0)।",
+  "cost.x.contingencyStage": "{stage} ধাপ: অবকাঠামোর P50 {p50} %, P90 {p90} %",
+  "cost.stage.strategic": "কৌশলগত",
+  "cost.stage.concept": "ধারণা",
+  "cost.stage.pre_tender": "দরপত্রপূর্ব",
 } satisfies TablesMessages;

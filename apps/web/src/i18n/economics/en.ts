@@ -300,6 +300,8 @@ export const economicsEn = {
   "dem.note.run": "Ridership is the demand model run, with the formula's low–high spread.",
   "dem.note.runUncal":
     "Ridership is the demand model run (uncalibrated), with the formula's low–high spread.",
+  "dem.note.frequency":
+    "Adjusted for frequency, not a full demand run: {n} lines run a different number of departures than in the run, and their ridership follows with a frequency elasticity of {e}. Run the demand model again for its result.",
   "dem.note.runOf": "Ridership is the demand model run of {date}, with the formula's low–high spread.",
   "dem.note.runOfUncal":
     "Ridership is the demand model run of {date} (uncalibrated), with the formula's low–high spread.",
@@ -877,6 +879,29 @@ export const economicsEn = {
   "tnav.appraisal.uncertainty": "Uncertainty and tests",
   "tnav.appraisal.mca": "Multi-criteria analysis",
   "tnav.appraisal.settings": "Appraisal settings",
+  "apr.group.backcheck": "Ridership back-check",
+  "apr.bc.title": "Ridership back-check",
+  "apr.bc.note":
+    "Each line's weekday boardings against built systems of its mode, from the assumption library. Boardings count every time a rider gets on, transfers included; linked trips count each journey once (from the demand run). A result outside the range is unlike every system in the reference set, not an error.",
+  "apr.bc.boardings": "Boardings a weekday",
+  "apr.bc.linked": "Linked trips a weekday",
+  "apr.bc.perKm": "Boardings per route-km a day",
+  "apr.bc.perVehicle": "Boardings per vehicle in service a day",
+  "apr.bc.range": "built: {low}–{high}",
+  "apr.bc.noRange": "no reference set",
+  "apr.bc.above": "Above every built {mode} in the reference set",
+  "apr.bc.below": "Below every built {mode} in the reference set",
+  "apr.group.contingency": "Contingency by design stage (cost tables)",
+  "apr.group.ridershipRisk": "Ridership forecast: correction and ramp-up",
+  "apr.group.shadowWage": "Shadow wage: labour at its cost to the economy",
+  "apr.test.ridership-past-rail": "Ridership as in past rail projects: rail lines {share} below the forecast",
+  "apr.sw.demandBelow":
+    "The ENPV reaches 0 with ridership {pct} below the forecast. Past rail projects carried about 40 % less than forecast.",
+  "apr.bd.costsHead": "Costs, present value",
+  "apr.bd.financial": "At prices paid",
+  "apr.bd.economic": "Economic",
+  "apr.bd.wageNote":
+    "The economic costs count the labour share at the shadow wage: {wage} against the wages paid.",
 } as const;
 
 export type EconomicsKey = keyof typeof economicsEn;

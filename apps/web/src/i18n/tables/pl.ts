@@ -462,4 +462,8 @@ export const tablesPl = {
   "tbl.unrouted.leftOut": "Pominięto, co najmniej",
   "nrg.note.countryGrid":
     "Jeśli nie ustawisz własnej wartości, intensywność sieci jest taka jak w kraju projektu: {value} kg CO2e na kWh w {year} r. (Our World in Data, na podstawie Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Etap {stage}: P50 {p50} %, P90 {p90} % infrastruktury",
+  "cost.stage.strategic": "Strategiczny",
+  "cost.stage.concept": "Koncepcyjny",
+  "cost.stage.pre_tender": "Przedprzetargowy",
 } satisfies TablesMessages;

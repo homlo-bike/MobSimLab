@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "منفعة الوقت للمستخدمين: 1 من تشغيل الطلب، 2 من وسائل النقل السابقة",
     "appraisal.road_deaths.elasticity": "وفيات الطرق: مقدار رفع معدل الوفيات في البلد لتكلفة الحوادث",
     "appraisal.shadow_exchange_rate_factor": "معامل سعر الصرف الظلي للتكاليف المستوردة",
-    "appraisal.affordability.trips_month": "القدرة على تحمّل التكلفة: رحلات شهريًا للتنقل اليومي إلى العمل"
+    "appraisal.affordability.trips_month": "القدرة على تحمّل التكلفة: رحلات شهريًا للتنقل اليومي إلى العمل",
+    "appraisal.test.ridership_past_rail": "اختبار قياسي، عدد الركاب كما في مشاريع السكك الحديدية السابقة: النسبة الأقل من التوقع",
+    "appraisal.forecast_correction": "تصحيح التوقع: عامل على توقع عدد الركاب",
+    "appraisal.ramp_up.year1": "النمو التدريجي: عدد الركاب في السنة الأولى من التشغيل، نسبة من عدد الركاب الكامل",
+    "appraisal.ramp_up.year2": "النمو التدريجي: عدد الركاب في السنة الثانية من التشغيل، نسبة من عدد الركاب الكامل",
+    "appraisal.ramp_up.year3": "النمو التدريجي: عدد الركاب في السنة الثالثة من التشغيل، نسبة من عدد الركاب الكامل",
+    "appraisal.shadow_wage_factor": "عامل الأجر الظلي على حصة العمل من التكاليف",
+    "appraisal.labour_share.civil": "حصة العمل من تكلفة الإنشاء: الأعمال المدنية والمحطات والمستودعات",
+    "appraisal.labour_share.systems": "حصة العمل من تكلفة الإنشاء: الأنظمة (المسار والطاقة والإشارات)",
+    "appraisal.labour_share.vehicles": "حصة العمل من تكلفة الإنشاء: المركبات",
+    "appraisal.labour_share.operating": "حصة العمل من تكلفة التشغيل",
+    "appraisal.contingency.by_stage": "احتياطي الطوارئ حسب مرحلة التصميم: 0 نطاق واحد لكل مرحلة (جداول التكاليف)، 1 حسب مرحلة التصميم",
+    "appraisal.contingency.p50.strategic": "احتياطي الطوارئ حسب مرحلة التصميم، مرحلة استراتيجية: حصة P50 من البنية التحتية",
+    "appraisal.contingency.p90.strategic": "احتياطي الطوارئ حسب مرحلة التصميم، مرحلة استراتيجية: حصة P90 من البنية التحتية",
+    "appraisal.contingency.p50.concept": "احتياطي الطوارئ حسب مرحلة التصميم، مرحلة تصوّر: حصة P50 من البنية التحتية",
+    "appraisal.contingency.p90.concept": "احتياطي الطوارئ حسب مرحلة التصميم، مرحلة تصوّر: حصة P90 من البنية التحتية",
+    "appraisal.contingency.p50.pre_tender": "احتياطي الطوارئ حسب مرحلة التصميم، مرحلة ما قبل المناقصة: حصة P50 من البنية التحتية",
+    "appraisal.contingency.p90.pre_tender": "احتياطي الطوارئ حسب مرحلة التصميم، مرحلة ما قبل المناقصة: حصة P90 من البنية التحتية",
+    "appraisal.backcheck.boardings_per_route_km": "فحص عدد الركاب: الصعودات لكل كم من المسار في يوم عمل في الأنظمة المبنية (0: لا توجد مجموعة مرجعية)",
+    "appraisal.backcheck.boardings_per_vehicle": "فحص عدد الركاب: الصعودات لكل مركبة في الخدمة في يوم عمل في الأنظمة المبنية (0: لا توجد مجموعة مرجعية)",
+    "benefit.ridership.frequency_elasticity": "عدد الركاب: مرونة التردد (تغير ركاب الخط عند تغير رحلاته)"
   },
   "units": {
     "US$ million each (2023, PPP)": "مليون دولار للوحدة (2023، تعادل القوة الشرائية)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "دولار لكل كم حافلة (2023، تعادل القوة الشرائية)",
     "t CO2e per km": "طن CO2e لكل كم",
     "t CO2e per station": "طن CO2e لكل محطة",
-    "kg CO2e per vehicle-km": "كغ CO2e لكل مركبة-كم"
+    "kg CO2e per vehicle-km": "كغ CO2e لكل مركبة-كم",
+    "boardings per route-km a day": "الصعودات لكل كم خط في اليوم",
+    "boardings per vehicle a day": "الصعودات لكل مركبة في الخدمة في اليوم"
   }
 }

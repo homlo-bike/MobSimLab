@@ -3287,6 +3287,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 280 | 300 | 330 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Annual ridership is usually 280–330 times average weekday ridership, as weekends and holidays carry less. |
 
+### Ridership: frequency elasticity (change in a line's riders for a change in its departures)
+
+`benefit.ridership.frequency_elasticity` · unit: elasticity · used by: demand run ridership: lines whose timetable changed since the run
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.3 | 0.5 | 0.7 | documented | secondary | [levinson-fundamentals](#src-levinson-fundamentals) | Levinson and colleagues, Fundamentals of Transportation, 4.1 Transit demand, p. 106, give +0.5 for service frequency, next to −0.3 for the fare. The low and high are an estimate of the spread and are not read from a source (TCRP Report 95 is the primary source to read). A line whose weekday departures changed since the demand run gets its ridership × (departures now / departures in the run) ^ elasticity, until the demand model is run again. |
+
 ### Ridership: a Saturday's riders as a share of a weekday's
 
 `benefit.ridership.saturday_share` · unit: share · used by: multi-year runs (passengers per day type)
@@ -4753,6 +4761,161 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 40 | 44 | 52 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Two trips a working day for 20 to 26 days a month; 22 days is a five-day week. |
 
+### Standard test, ridership as in past rail projects: share below the forecast
+
+`appraisal.test.ridership_past_rail` · unit: share · used by: appraisal: standard tests
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | The evidence on forecasts that turned out too high is for rail. Buses, ropeways and ferries keep their forecast in this test; set a share here to include them. |
+| tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail | 0.4 | 0.4 | 0.4 | cited | secondary | [flyvbjerg-2005-demand](#src-flyvbjerg-2005-demand), [poole-samuel-2011](#src-poole-samuel-2011) | Flyvbjerg, Skamris Holm and Buhl (2005) found rail ridership about half of the forecast on average; Poole and Samuel (2011, p. 9), citing Flyvbjerg's projects, give 39 % below the forecast. The test runs the result with every rail line's ridership 40 % below the forecast, next to the −20 % test of all lines. The switching value of ridership shows how far below the forecast the ENPV reaches 0. |
+
+### Forecast correction: factor on the ridership forecast
+
+`appraisal.forecast_correction` · unit: factor · used by: appraisal: ENPV, BCR, fares
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1 | 1 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Your choice, for a reference class forecast: 1 keeps the forecast of the benefit tables or the demand run. A value below 1 scales the ridership, users' benefit, fares and vehicle-km saved in every case, for example 0.6 for a rail line if you expect it to carry what past rail projects carried (Poole and Samuel 2011, p. 9: 39 % below the forecast). The Monte Carlo run keeps it fixed. |
+
+### Ramp-up: ridership in the first year of operation, share of the full ridership
+
+`appraisal.ramp_up.year1` · unit: share · used by: appraisal: users' benefit, fares, vehicle-km saved
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.6 | 0.75 | 1 | educated-guess | unverified | [arndt-2009-texas-rail](#src-arndt-2009-texas-rail), [mobsimlab-derivation](#src-mobsimlab-derivation) | New lines take a few years to reach their full ridership while people change where and how they travel. Houston's light rail carried about 30 % more in its second year than in its first (Arndt et al. 2009, p. 90), so the first year is about three quarters of the second. Applied to the users' benefit, fare revenue and the vehicle-km saved; 1 counts the full ridership from opening, as before. |
+
+### Ramp-up: ridership in the second year of operation, share of the full ridership
+
+`appraisal.ramp_up.year2` · unit: share · used by: appraisal: users' benefit, fares, vehicle-km saved
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.8 | 0.9 | 1 | educated-guess | unverified | [arndt-2009-texas-rail](#src-arndt-2009-texas-rail), [mobsimlab-derivation](#src-mobsimlab-derivation) | Ridership still grows in the second year: San Diego's Coaster commuter rail went from 0.7 to 1.5 million a year over its first ten years (Arndt et al. 2009, p. 33), most of it early. An estimate between the first year and the full ridership. |
+
+### Ramp-up: ridership in the third year of operation, share of the full ridership
+
+`appraisal.ramp_up.year3` · unit: share · used by: appraisal: users' benefit, fares, vehicle-km saved
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.9 | 1 | 1 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | From the third year the line is taken to carry its full ridership. From the fourth year on, ridership grows only with the yearly growth of the fare revenue table. |
+
+### Shadow wage factor on the labour share of costs
+
+`appraisal.shadow_wage_factor` · unit: factor · used by: appraisal: economic costs
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.55 | 1 | 1 | cited | read | [eu-cba-guide-2014](#src-eu-cba-guide-2014), [adb-economic-analysis-2017](#src-adb-economic-analysis-2017) | Your choice: the economic cost of labour over the wage paid, where unemployment or underemployment is high. It replaces the conversion factor on the labour share of costs once you set it; until then labour takes the conversion factor like every other cost, so nothing changes. 1 counts labour at the wage paid, as the ADB guidelines (2017, paragraph 94) advise for skilled labour. The EU guide (2014, section 2.8.5, p. 58) gives the shortcut W × (1 − t) × (1 − u), with t the income tax rate and u the regional unemployment rate, for unskilled construction labour, and factors of 0.99, 0.80, 0.62 and 0.54 for EU regions by labour market (Annex IV, table IV.1, p. 317); the ADB's illustrations give 0.80 and 0.66 (appendix 8). The Monte Carlo run keeps it fixed. |
+
+### Labour share of construction cost: civil works, stations and depots
+
+`appraisal.labour_share.civil` · unit: share · used by: appraisal: shadow wage
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.3 | 0.4 | 0.5 | educated-guess | unverified | [eu-cba-guide-2014](#src-eu-cba-guide-2014), [mobsimlab-derivation](#src-mobsimlab-derivation) | The share of the cost paid as wages on site. Civil works are the most labour-intensive part of a transport project, more so where machinery is dear and labour cheap. The EU guide's tram case study derives its conversion factors from the labour share of costs (2014, p. 138, note 144) without giving the shares. Only counts when the shadow wage factor is not 1. |
+
+### Labour share of construction cost: systems (track, power, signalling)
+
+`appraisal.labour_share.systems` · unit: share · used by: appraisal: shadow wage
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.25 | 0.35 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Systems are mostly bought equipment, installed by specialists who are usually skilled. Only counts when the shadow wage factor is not 1. |
+
+### Labour share of construction cost: vehicles
+
+`appraisal.labour_share.vehicles` · unit: share · used by: appraisal: shadow wage
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0.05 | 0.15 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Vehicles are usually built abroad and bought ready; the local labour is delivery and commissioning. Only counts when the shadow wage factor is not 1. |
+
+### Labour share of operating cost
+
+`appraisal.labour_share.operating` · unit: share · used by: appraisal: shadow wage
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.4 | 0.55 | 0.7 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Drivers, maintenance staff and overheads are the largest part of operating a bus or rail service; energy, parts and insurance are the rest. Only counts when the shadow wage factor is not 1. |
+
+### Contingency by design stage: 0 one range for every stage (cost tables), 1 by the design stage
+
+`appraisal.contingency.by_stage` · unit: category · used by: construction cost: contingency
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 1 | documented | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Your choice. Off (0), the cost tables' contingency is one range whatever the design stage (10, 25 and 45 % of the infrastructure). On (1), the contingency follows the design stage: the P50 and P90 shares of the Evans & Peck guidance (Tan and Makwasha 2010, table 2, p. 8), with the app's concept, outline and detailed design stages taken as Evans & Peck's strategic, concept and pre-tender stages. The Monte Carlo run then draws the contingency so that its median is the P50 share and its 90th percentile the P90 share. Contingency covers the known risks of the estimate itself; the optimism bias uplift corrects the bias of early estimates as a whole, in the economic results only, so the two are not the same allowance. |
+
+### Contingency by design stage, strategic stage: P50 share of the infrastructure
+
+`appraisal.contingency.p50.strategic` · unit: share · used by: construction cost: contingency
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.1 | 0.15 | 0.2 | cited | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 10–20 % at P50 for the strategic stage; the middle of the range is used. Applies to the concept stage of the app (1) when contingency by design stage is on. |
+
+### Contingency by design stage, strategic stage: P90 share of the infrastructure
+
+`appraisal.contingency.p90.strategic` · unit: share · used by: construction cost: contingency
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.4 | 0.5 | 0.6 | cited | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 40–60 % at P90 for the strategic stage; the middle of the range is used. Applies to the concept stage of the app (1) when contingency by design stage is on. |
+
+### Contingency by design stage, concept stage: P50 share of the infrastructure
+
+`appraisal.contingency.p50.concept` · unit: share · used by: construction cost: contingency
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.1 | 0.125 | 0.15 | cited | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 10–15 % at P50 for the concept stage; the middle of the range is used. Applies to the outline design stage of the app (2) when contingency by design stage is on. |
+
+### Contingency by design stage, concept stage: P90 share of the infrastructure
+
+`appraisal.contingency.p90.concept` · unit: share · used by: construction cost: contingency
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.25 | 0.325 | 0.4 | cited | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 25–40 % at P90 for the concept stage; the middle of the range is used. Applies to the outline design stage of the app (2) when contingency by design stage is on. |
+
+### Contingency by design stage, pre-tender stage: P50 share of the infrastructure
+
+`appraisal.contingency.p50.pre_tender` · unit: share · used by: construction cost: contingency
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.03 | 0.05 | 0.07 | cited | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 3–7 % at P50 for the pre-tender stage; the middle of the range is used. Applies to the detailed design stage of the app (3) when contingency by design stage is on. |
+
+### Contingency by design stage, pre-tender stage: P90 share of the infrastructure
+
+`appraisal.contingency.p90.pre_tender` · unit: share · used by: construction cost: contingency
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.1 | 0.15 | cited | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 5–15 % at P90 for the pre-tender stage; the middle of the range is used. Applies to the detailed design stage of the app (3) when contingency by design stage is on. |
+
+### Ridership back-check: boardings per route-km a weekday in built systems (0: no reference set)
+
+`appraisal.backcheck.boardings_per_route_km` · unit: boardings per route-km a day · used by: appraisal: ridership back-check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a low and high from built systems like the project to check its lines against them. |
+| brt | 1800 | 2900 | 8300 | cited | secondary | [kogdenko-2011](#src-kogdenko-2011) | Kogdenko (2011, pp. 44, 53, 61–62): about 1,800 boardings per route-km a day in Jakarta, 2,900 in Beijing and 8,300 in Delhi. The low and high are the lowest and highest of the three systems, not a statistical range; a result outside them is unlike every system in the reference set, not wrong. |
+
+### Ridership back-check: boardings per vehicle in service a weekday in built systems (0: no reference set)
+
+`appraisal.backcheck.boardings_per_vehicle` · unit: boardings per vehicle a day · used by: appraisal: ridership back-check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a low and high from built systems like the project to check its lines against them. |
+| bus | 950 | 950 | 950 | cited | secondary | [sida-2006-dhaka-brtc](#src-sida-2006-dhaka-brtc) | Sida Evaluation 06/38 (2006, p. 21): about 950 boardings per bus a day on the BRTC buses in Dhaka. It is one system, so the low and high are that value: widen them with systems like the project. |
+
 ## Energy supply systems
 
 Vehicles list the supply systems they support (`supplySystems`); a section can only be run by a vehicle
@@ -4955,6 +5118,13 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-fishman-2016"></a>`fishman-2016` | [Fishman, E.: Bikeshare: A Review of Recent Literature, Transport Reviews 36(1), 92–113 (2016)](https://doi.org/10.1080/01441647.2015.1033036) | paywalled | © Taylor & Francis; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-who-2011-disability"></a>`who-2011-disability` | [World Health Organization and World Bank: World report on disability (2011)](https://www.who.int/publications/i/item/9789241564182) | free | CC BY-NC-SA 3.0 IGO | 2026-11-16 | none |
 | <a id="src-eu-cba-guide-2014"></a>`eu-cba-guide-2014` | [Guide to Cost-Benefit Analysis of Investment Projects: Economic appraisal tool for Cohesion Policy 2014–2020 (reference periods, 4 % financial and 5 %/3 % social discount rates, conversion factors, residual value)](https://ec.europa.eu/regional_policy/sources/studies/cba_guide.pdf) | free | © European Union, reuse authorised with acknowledgement (Commission Decision 2011/833/EU) | 2026-11-30 | direct |
+| <a id="src-flyvbjerg-2005-demand"></a>`flyvbjerg-2005-demand` | [Flyvbjerg, Skamris Holm, Buhl: How (in)accurate are demand forecasts in public works projects? The case of transportation. Journal of the American Planning Association 71(2), 131–146 (2005)](https://doi.org/10.1080/01944360508976688) | paywalled | © American Planning Association; numbers cited as facts | 2026-12-01 | none |
+| <a id="src-poole-samuel-2011"></a>`poole-samuel-2011` | [Poole, R. W., Samuel, P. (2011): Transportation mega-projects and risk (Reason Foundation policy brief), p. 9: rail ridership 39 % below forecast on average, costs 45 % over](https://reason.org/) | free | © Reason Foundation; numbers cited as facts | 2026-12-01 | none |
+| <a id="src-arndt-2009-texas-rail"></a>`arndt-2009-texas-rail` | [Arndt, J. C. et al. (2009): Transportation, social and economic impacts of light and commuter rail (Texas Transportation Institute report 0-5652-1): Houston light rail ridership p. 90, San Diego Coaster p. 33](https://tti.tamu.edu/) | free | Public report of the Texas Department of Transportation; numbers cited as facts | 2026-12-01 | none |
+| <a id="src-levinson-fundamentals"></a>`levinson-fundamentals` | [Levinson, D. and colleagues: Fundamentals of Transportation (LibreTexts), 4.1 Transit demand, p. 106: elasticities of transit ridership (fare −0.3, frequency +0.5, travel time −0.6, waiting time −1.2)](https://eng.libretexts.org/) | free | free to read; see the book's licence page | 2026-12-01 | none |
+| <a id="src-kogdenko-2011"></a>`kogdenko-2011` | [Kogdenko (2011): Successfulness of bus rapid transit systems in Asia, ex-post evaluation, pp. 44, 53, 61–62: boardings per route-km a day of the Jakarta, Beijing and Delhi BRT](https://scholar.google.com/scholar?q=Kogdenko+Successfulness+of+bus+rapid+transit+systems+in+Asia) | free | © the author; free to read | 2026-12-01 | none |
+| <a id="src-sida-2006-dhaka-brtc"></a>`sida-2006-dhaka-brtc` | [Sida Evaluation 06/38 (2006): BRTC bus project in Dhaka, p. 21: boardings per bus a day](https://www.sida.se/) | free | © Sida; free to read | 2026-12-01 | none |
+| <a id="src-tan-makwasha-2010"></a>`tan-makwasha-2010` | [Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)](https://australasiantransportresearchforum.org.au/) | free | © the authors; free to read | 2026-12-01 | none |
 | <a id="src-eu-external-costs-2019"></a>`eu-external-costs-2019` | [Handbook on the external costs of transport, version 2019 – 1.1 (CE Delft for DG MOVE): average and marginal external costs per vehicle-km by mode](https://cedelft.eu/publications/handbook-on-the-external-costs-of-transport-version-2019) | free | © European Union, reuse authorised with acknowledgement (Commission Decision 2011/833/EU) | 2026-11-16 | search-snippet |
 | <a id="src-worldbank-sdr-2016"></a>`worldbank-sdr-2016` | [Discounting Costs and Benefits in Economic Analysis of World Bank Projects (OPSPQ technical note, 9 May 2016): a social discount rate of 6 % for client countries from 3 % growth per person, range 2–10 %](https://documents1.worldbank.org/curated/en/099610503022315638/pdf/IDU02e978a2a023f704c140bb1b082595e67e593.pdf) | free | © World Bank; not World Bank policy | 2026-11-16 | search-snippet |
 | <a id="src-adb-economic-analysis-2017"></a>`adb-economic-analysis-2017` | [Guidelines for the Economic Analysis of Projects (2017): a minimum economic internal rate of return of 9 %, 6 % for social sector projects](https://www.adb.org/documents/guidelines-economic-analysis-projects) | free | © Asian Development Bank, CC BY 3.0 IGO | 2026-11-30 | direct |

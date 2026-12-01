@@ -866,4 +866,30 @@ export const economicsYo = {
   "apr.prev.mode.bus": "Bọ́ọ̀sì tàbí ọkọ̀ ojú irin tí ó wà",
   "apr.prev.mode.walk": "Rírìn tàbí kẹ̀kẹ́ gígùn",
   "apr.prev.mode.new": "Ìrìn-àjò tuntun",
+  "apr.group.contingency": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán (àwọn tábìlì iye owó)",
+  "apr.group.ridershipRisk": "Àsọtẹ́lẹ̀ àwọn arìnrìn-àjò: àtúnṣe àti ìdàgbàsókè díẹ̀díẹ̀",
+  "apr.group.shadowWage": "Owó oṣù òjìji: iṣẹ́ ní iye rẹ̀ fún ọ̀rọ̀-ajé",
+  "apr.test.ridership-past-rail":
+    "Àwọn arìnrìn-àjò gẹ́gẹ́ bí ti àwọn iṣẹ́ ojú irin tí ó ti kọjá: àwọn ọ̀nà ojú irin {share} ní ìsàlẹ̀ àsọtẹ́lẹ̀",
+  "apr.sw.demandBelow":
+    "ENPV dé 0 nígbà tí àwọn arìnrìn-àjò bá jẹ́ {pct} ní ìsàlẹ̀ àsọtẹ́lẹ̀. Àwọn iṣẹ́ ojú irin tí ó ti kọjá gbé nǹkan bí 40 % kéré sí àsọtẹ́lẹ̀.",
+  "apr.bd.costsHead": "Iye owó, iye lọ́wọ́lọ́wọ́",
+  "apr.bd.financial": "Ní iye owó tí a san",
+  "apr.bd.economic": "Ọ̀rọ̀-ajé",
+  "apr.bd.wageNote":
+    "Iye owó ọ̀rọ̀-ajé ń ka ìpín iṣẹ́ ní owó oṣù òjìji: {wage} ní ìfiwéra pẹ̀lú owó oṣù tí a san.",
+  "dem.note.frequency":
+    "A ṣe àtúnṣe fún ìgbà tí ọkọ̀ ń ṣiṣẹ́, kì í ṣe ìṣiṣẹ́ ìbéèrè pípé: àwọn ọ̀nà {n} ń ṣe iye ìgbéra tí ó yàtọ̀ sí ti ìṣiṣẹ́ náà, àwọn arìnrìn-àjò wọn sì ń tẹ̀lé e pẹ̀lú ìrọ̀rùn ìgbà tí ọkọ̀ ń ṣiṣẹ́ ti {e}. Tún ṣe àpẹẹrẹ ìbéèrè náà fún àbájáde rẹ̀.",
+  "apr.group.backcheck": "Àyẹ̀wò iye àwọn arìnrìn-àjò",
+  "apr.bc.title": "Àyẹ̀wò iye àwọn arìnrìn-àjò",
+  "apr.bc.note":
+    "Àwọn ìgòkè ọ̀nà kọ̀ọ̀kan ní ọjọ́ iṣẹ́ ní ìfiwéra pẹ̀lú àwọn ètò tí a ti kọ́ ti irú ìrìnnà rẹ̀, láti ibi ìkàwé ìfojúsùn. Ìgòkè ń ka ìgbà kọ̀ọ̀kan tí arìnrìn-àjò bá gòkè, pẹ̀lú ìyípadà ọkọ̀; àwọn ìrìn-àjò tí a so pọ̀ ń ka ìrìn-àjò kọ̀ọ̀kan lẹ́ẹ̀kan (láti ìṣiṣẹ́ ìbéèrè). Àbájáde tí ó wà lẹ́yìn ààlà kò jọ ètò kankan nínú àkójọ ìtọ́kasí, kì í ṣe àṣìṣe.",
+  "apr.bc.boardings": "Ìgòkè ní ọjọ́ iṣẹ́",
+  "apr.bc.linked": "Àwọn ìrìn-àjò tí a so pọ̀ ní ọjọ́ iṣẹ́",
+  "apr.bc.perKm": "Ìgòkè fún km ọ̀nà kan lójúmọ́",
+  "apr.bc.perVehicle": "Ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ lójúmọ́",
+  "apr.bc.range": "tí a ti kọ́: {low}–{high}",
+  "apr.bc.noRange": "kò sí àkójọ ìtọ́kasí",
+  "apr.bc.above": "Lókè gbogbo {mode} tí a ti kọ́ nínú àkójọ ìtọ́kasí",
+  "apr.bc.below": "Nísàlẹ̀ gbogbo {mode} tí a ti kọ́ nínú àkójọ ìtọ́kasí",
 } satisfies EconomicsMessages;

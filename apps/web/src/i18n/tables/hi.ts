@@ -452,4 +452,8 @@ export const tablesHi = {
   "tbl.unrouted.leftOut": "छूटा हुआ, कम से कम",
   "nrg.note.countryGrid":
     "जब तक आप अपना मान तय न करें, ग्रिड की तीव्रता परियोजना के देश की है: {year} में {value} kg CO2e प्रति kWh (Our World in Data, Ember से, CC BY 4.0)।",
+  "cost.x.contingencyStage": "{stage} चरण: अवसंरचना का P50 {p50} %, P90 {p90} %",
+  "cost.stage.strategic": "रणनीतिक",
+  "cost.stage.concept": "अवधारणा",
+  "cost.stage.pre_tender": "निविदा-पूर्व",
 } satisfies TablesMessages;

@@ -885,4 +885,30 @@ export const economicsNl = {
   "apr.prev.mode.bus": "Bestaande bus of trein",
   "apr.prev.mode.walk": "Lopen of fietsen",
   "apr.prev.mode.new": "Nieuwe ritten",
+  "apr.group.contingency": "Onvoorzien per ontwerpfase (kostentabellen)",
+  "apr.group.ridershipRisk": "Reizigersprognose: correctie en opbouw",
+  "apr.group.shadowWage": "Schaduwloon: arbeid tegen zijn kosten voor de economie",
+  "apr.test.ridership-past-rail":
+    "Reizigers zoals bij eerdere spoorprojecten: spoorlijnen {share} onder de prognose",
+  "apr.sw.demandBelow":
+    "De ENPV bereikt 0 bij {pct} minder reizigers dan geprognosticeerd. Eerdere spoorprojecten vervoerden ongeveer 40 % minder dan voorspeld.",
+  "apr.bd.costsHead": "Kosten, contante waarde",
+  "apr.bd.financial": "Tegen betaalde prijzen",
+  "apr.bd.economic": "Economisch",
+  "apr.bd.wageNote":
+    "De economische kosten rekenen het arbeidsaandeel tegen het schaduwloon: {wage} tegenover de betaalde lonen.",
+  "dem.note.frequency":
+    "Aangepast voor frequentie, geen volledige vraagberekening: {n} lijnen rijden een ander aantal vertrekken dan in de berekening, en hun reizigers volgen met een frequentie-elasticiteit van {e}. Voer het vraagmodel opnieuw uit voor het resultaat.",
+  "apr.group.backcheck": "Controle van de reizigersaantallen",
+  "apr.bc.title": "Controle van de reizigersaantallen",
+  "apr.bc.note":
+    "De instappen van elke lijn op een werkdag ten opzichte van gebouwde systemen van haar vervoerwijze, uit de aannamebibliotheek. Instappen tellen elke keer dat een reiziger instapt, overstappen inbegrepen; gekoppelde ritten tellen elke reis één keer (uit de vraagberekening). Een uitkomst buiten de bandbreedte lijkt op geen enkel systeem in de referentieset, het is geen fout.",
+  "apr.bc.boardings": "Instappen op een werkdag",
+  "apr.bc.linked": "Gekoppelde ritten op een werkdag",
+  "apr.bc.perKm": "Instappen per routekilometer per dag",
+  "apr.bc.perVehicle": "Instappen per voertuig in dienst per dag",
+  "apr.bc.range": "gebouwd: {low}–{high}",
+  "apr.bc.noRange": "geen referentieset",
+  "apr.bc.above": "Boven elk gebouwd {mode} in de referentieset",
+  "apr.bc.below": "Onder elk gebouwd {mode} in de referentieset",
 } satisfies EconomicsMessages;

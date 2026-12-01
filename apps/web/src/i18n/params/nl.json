@@ -654,7 +654,27 @@
     "appraisal.time_benefit.method": "Tijdsbaat voor reizigers: 1 uit de vraagrun, 2 uit de vorige vervoerswijzen",
     "appraisal.road_deaths.elasticity": "Verkeersdoden: hoeveel het sterftecijfer van het land de ongevalskosten verhoogt",
     "appraisal.shadow_exchange_rate_factor": "Schaduwwisselkoersfactor op geïmporteerde kosten",
-    "appraisal.affordability.trips_month": "Betaalbaarheid: ritten per maand van een dagelijkse woon-werkrit"
+    "appraisal.affordability.trips_month": "Betaalbaarheid: ritten per maand van een dagelijkse woon-werkrit",
+    "appraisal.test.ridership_past_rail": "Standaardtest, reizigers zoals bij eerdere spoorprojecten: aandeel onder de prognose",
+    "appraisal.forecast_correction": "Prognosecorrectie: factor op de reizigersprognose",
+    "appraisal.ramp_up.year1": "Opbouw: reizigers in het eerste exploitatiejaar, aandeel van de volledige reizigers",
+    "appraisal.ramp_up.year2": "Opbouw: reizigers in het tweede exploitatiejaar, aandeel van de volledige reizigers",
+    "appraisal.ramp_up.year3": "Opbouw: reizigers in het derde exploitatiejaar, aandeel van de volledige reizigers",
+    "appraisal.shadow_wage_factor": "Schaduwloonfactor op het arbeidsaandeel van de kosten",
+    "appraisal.labour_share.civil": "Arbeidsaandeel van de bouwkosten: civiele werken, stations en depots",
+    "appraisal.labour_share.systems": "Arbeidsaandeel van de bouwkosten: systemen (spoor, voeding, seinen)",
+    "appraisal.labour_share.vehicles": "Arbeidsaandeel van de bouwkosten: voertuigen",
+    "appraisal.labour_share.operating": "Arbeidsaandeel van de exploitatiekosten",
+    "appraisal.contingency.by_stage": "Onvoorzien per ontwerpfase: 0 één bandbreedte voor elke fase (kostentabellen), 1 per ontwerpfase",
+    "appraisal.contingency.p50.strategic": "Onvoorzien per ontwerpfase, fase strategisch: P50-aandeel van de infrastructuur",
+    "appraisal.contingency.p90.strategic": "Onvoorzien per ontwerpfase, fase strategisch: P90-aandeel van de infrastructuur",
+    "appraisal.contingency.p50.concept": "Onvoorzien per ontwerpfase, fase concept: P50-aandeel van de infrastructuur",
+    "appraisal.contingency.p90.concept": "Onvoorzien per ontwerpfase, fase concept: P90-aandeel van de infrastructuur",
+    "appraisal.contingency.p50.pre_tender": "Onvoorzien per ontwerpfase, fase vóór aanbesteding: P50-aandeel van de infrastructuur",
+    "appraisal.contingency.p90.pre_tender": "Onvoorzien per ontwerpfase, fase vóór aanbesteding: P90-aandeel van de infrastructuur",
+    "appraisal.backcheck.boardings_per_route_km": "Controle van de reizigersaantallen: instappen per routekilometer op een werkdag in gebouwde systemen (0: geen referentieset)",
+    "appraisal.backcheck.boardings_per_vehicle": "Controle van de reizigersaantallen: instappen per voertuig in dienst op een werkdag in gebouwde systemen (0: geen referentieset)",
+    "benefit.ridership.frequency_elasticity": "Reizigers: frequentie-elasticiteit (verandering in de reizigers van een lijn bij een verandering in haar vertrekken)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",
@@ -735,6 +755,8 @@
     "US$ per bus-km (2023, PPP)": "US$ per buskilometer (2023, KKP)",
     "t CO2e per km": "t CO2e per km",
     "t CO2e per station": "t CO2e per station",
-    "kg CO2e per vehicle-km": "kg CO2e per voertuig-km"
+    "kg CO2e per vehicle-km": "kg CO2e per voertuig-km",
+    "boardings per route-km a day": "instappen per lijnkm per dag",
+    "boardings per vehicle a day": "instappen per voertuig in dienst per dag"
   }
 }

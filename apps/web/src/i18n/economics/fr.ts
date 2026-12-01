@@ -900,4 +900,30 @@ export const economicsFr = {
   "apr.prev.mode.bus": "Bus ou train existant",
   "apr.prev.mode.walk": "Marche ou vélo",
   "apr.prev.mode.new": "Nouveaux déplacements",
+  "apr.group.contingency": "Aléas par phase d’études (tableaux de coûts)",
+  "apr.group.ridershipRisk": "Prévision de fréquentation : correction et montée en charge",
+  "apr.group.shadowWage": "Salaire fictif : le travail à son coût pour l’économie",
+  "apr.test.ridership-past-rail":
+    "Fréquentation comme dans les projets ferroviaires passés : lignes ferroviaires {share} sous la prévision",
+  "apr.sw.demandBelow":
+    "La VAN économique (ENPV) atteint 0 avec une fréquentation inférieure de {pct} à la prévision. Les projets ferroviaires passés ont transporté environ 40 % de moins que prévu.",
+  "apr.bd.costsHead": "Coûts, valeur actuelle",
+  "apr.bd.financial": "Aux prix payés",
+  "apr.bd.economic": "Économique",
+  "apr.bd.wageNote":
+    "Les coûts économiques comptent la part de main-d’œuvre au salaire fictif : {wage} contre les salaires payés.",
+  "dem.note.frequency":
+    "Ajusté pour la fréquence, pas une simulation complète de la demande : {n} lignes ont un nombre de départs différent de celui de la simulation, et leur fréquentation suit avec une élasticité de fréquence de {e}. Relancez le modèle de demande pour en obtenir le résultat.",
+  "apr.group.backcheck": "Contrôle de la fréquentation",
+  "apr.bc.title": "Contrôle de la fréquentation",
+  "apr.bc.note":
+    "Les montées de chaque ligne un jour ouvrable comparées aux systèmes construits de son mode, issus de la bibliothèque d’hypothèses. Les montées comptent chaque fois qu’un voyageur monte, correspondances comprises ; les déplacements liés comptent chaque trajet une fois (d’après la simulation de la demande). Un résultat hors de la fourchette ne ressemble à aucun système de l’ensemble de référence, ce n’est pas une erreur.",
+  "apr.bc.boardings": "Montées un jour ouvrable",
+  "apr.bc.linked": "Déplacements liés un jour ouvrable",
+  "apr.bc.perKm": "Montées par km de ligne et par jour",
+  "apr.bc.perVehicle": "Montées par véhicule en service et par jour",
+  "apr.bc.range": "construit : {low}–{high}",
+  "apr.bc.noRange": "aucun ensemble de référence",
+  "apr.bc.above": "Au-dessus de tous les {mode} construits de l’ensemble de référence",
+  "apr.bc.below": "En dessous de tous les {mode} construits de l’ensemble de référence",
 } satisfies EconomicsMessages;

@@ -458,4 +458,8 @@ export const tablesHa = {
   "tbl.unrouted.leftOut": "An bari, aƙalla",
   "nrg.note.countryGrid":
     "Sai dai idan ka saita naka, ƙarfin hayaƙin layin wuta na ƙasar aikin ne: kg {value} CO2e a kowace kWh a {year} (Our World in Data, daga Ember, CC BY 4.0).",
+  "cost.x.contingencyStage": "Matakin {stage}: P50 {p50} %, P90 {p90} % na ababen more rayuwa",
+  "cost.stage.strategic": "Dabarun",
+  "cost.stage.concept": "Ra'ayi",
+  "cost.stage.pre_tender": "Kafin gayyatar neman aiki",
 } satisfies TablesMessages;
