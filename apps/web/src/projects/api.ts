@@ -222,7 +222,7 @@ export function projectsApi(csrf: string) {
       get<{ rows?: SavedDataRow[] }>(`${one(id)}/mslab/contents`).then((r) => r.rows ?? []),
     /** Open a `.mslab` file as a new project owned by the caller; `skipped` lists what was left out. */
     importMslab: (file: Blob) => importMslab(csrf, file),
-    drawings: (id: string) => loadDrawings(id),
+    drawings: (id: string, kind?: DrawingKind) => loadDrawings(id, kind),
     saveDrawing: <T>(id: string, kind: DrawingKind, doc: T, baseVersion: number | null) =>
       saveDrawing(csrf, id, kind, doc, baseVersion),
     /** The project's simulation runs on the background worker, saved with the project. */

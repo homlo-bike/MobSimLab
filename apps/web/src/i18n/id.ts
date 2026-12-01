@@ -4,6 +4,7 @@ import { calendarId } from "./calendar/id";
 import { editorsId } from "./editors/id";
 import { cargoBikeId } from "./cargo-bike/id";
 import { commentsId } from "./comments/id";
+import { liveId } from "./live/id";
 import { depotsId } from "./depots/id";
 import { geodataId } from "./geodata/id";
 import { tablesId } from "./tables/id";
@@ -570,6 +571,7 @@ export const id: Messages = {
   ...fleetId,
   ...timetablesId,
   ...commentsId,
+  ...liveId,
   ...mslabId,
   ...areaId,
   ...workspaceUiId,

@@ -4,6 +4,7 @@ import { calendarPl } from "./calendar/pl";
 import { editorsPl } from "./editors/pl";
 import { cargoBikePl } from "./cargo-bike/pl";
 import { commentsPl } from "./comments/pl";
+import { livePl } from "./live/pl";
 import { depotsPl } from "./depots/pl";
 import { geodataPl } from "./geodata/pl";
 import { tablesPl } from "./tables/pl";
@@ -569,6 +570,7 @@ export const pl: Messages = {
   ...fleetPl,
   ...timetablesPl,
   ...commentsPl,
+  ...livePl,
   ...mslabPl,
   ...areaPl,
   ...workspaceUiPl,

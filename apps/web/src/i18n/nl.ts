@@ -4,6 +4,7 @@ import { calendarNl } from "./calendar/nl";
 import { editorsNl } from "./editors/nl";
 import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
+import { liveNl } from "./live/nl";
 import { depotsNl } from "./depots/nl";
 import { geodataNl } from "./geodata/nl";
 import { tablesNl } from "./tables/nl";
@@ -573,6 +574,7 @@ export const nl: Messages = {
   ...fleetNl,
   ...timetablesNl,
   ...commentsNl,
+  ...liveNl,
   ...mslabNl,
   ...areaNl,
   ...workspaceUiNl,

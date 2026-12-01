@@ -104,6 +104,7 @@ import { PINNED_LAYERS, type PinnedLayer, PinnedLayersContext } from "../map/pin
 import { PinnedLayers, pinnableLayers, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
 import { COMMENT_KIND, ChecksMenu } from "../shell/ChecksMenu";
+import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
 import type { CoreTab, Tab } from "../shell/route";
 import { HelpMenu } from "../shell/HelpMenu";
@@ -140,6 +141,11 @@ import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
+import { LiveSelectionContext, type Peer, type Selected, useLive } from "../collab/live";
+import { PeerOutlines } from "../collab/PeerOutlines";
+import { PeopleBar, peopleOf } from "../collab/PeopleBar";
+import { ShareWhere } from "../collab/ShareWhere";
+import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { commentableObjects, CommentsPanel } from "../features/comments/CommentsPanel";
@@ -461,6 +467,33 @@ export function Workspace({
 
   // What is drawn in the project, saved with it a moment after each change.
   const drawings = useDrawings(api, projectId, editable);
+  // Who else has the project open and where, and the drawings they save, over one WebSocket (10 §1.2).
+  const live = useLive(projectId, !STATIC_VIEWER && !!project, (x) => {
+    if (DRAWING_KINDS.has(x.kind as DrawingKind))
+      drawings.remoteSaved(x.kind as DrawingKind, x.version, x.by?.displayName ?? null);
+  });
+  // The object selected in the tool in use, which the others see outlined on the map.
+  const [selected, setSelected] = useState<Selected | null>(null);
+  const people = useMemo(() => peopleOf(live.peers, userId), [live.peers, userId]);
+  // Someone else's drawing loaded here is said for a few seconds, so a tool opening again is no surprise.
+  const [changedNote, setChangedNote] = useState<string | null>(null);
+  useEffect(() => {
+    const c = drawings.changed;
+    if (!c) return;
+    setChangedNote(
+      t("live.changed", {
+        who: c.by ?? t("save.someone"),
+        // Not every kind has a name of its own.
+        drawing:
+          t(`drawing.${c.kind}` as MessageKey) === `drawing.${c.kind}`
+            ? t("live.otherData")
+            : t(`drawing.${c.kind}` as MessageKey),
+      }),
+    );
+    const timer = window.setTimeout(() => setChangedNote(null), 5000);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per change loaded
+  }, [drawings.changed]);
   // Map data the tools read live, outside the project's imports, said once (useLiveDataNote.ts).
   const { liveData, liveNote, hideLiveNote } = useLiveDataNote(projectId);
   // A new session (Try again after a refused save loads it) sends what was refused once more.
@@ -949,6 +982,39 @@ export function Workspace({
     />
   );
 
+  // Where another person is, in words: the tab and the tool or view in it, and the name of what they selected.
+  const peerPlace = useCallback(
+    (p: Peer) => {
+      const w = p.where;
+      if (!w) return { where: "…", selected: null };
+      const views: Record<string, string> = {
+        street: t("create.street"),
+        rail: t("create.rail"),
+        depots: t("create.depots"),
+        test: t("sim.test"),
+        journey: t("sim.journey"),
+        road: t("sim.road"),
+        calendar: t("calrun.tab"),
+        streets: t("gis.streetsView"),
+        regions: t("gis.regionsView"),
+        zones: t("gis.zonesView"),
+      };
+      const tabName = projectTabs.includes(w.tab) ? tabLabel(w.tab) : w.tab;
+      const viewName = w.view
+        ? (views[w.view] ?? PLUGIN_TOOLS.find((x) => x.id === w.view)?.label ?? null)
+        : null;
+      const o = w.object;
+      const selectedName = o
+        ? (commentLabels.get(objectKey(o.type as CommentObjectType, o.id)) ??
+          (o.type in COMMENT_KIND ? t(COMMENT_KIND[o.type as keyof typeof COMMENT_KIND]) : null))
+        : null;
+      return { where: viewName ? `${tabName} · ${viewName}` : tabName, selected: selectedName };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `tabLabel` follows the language and the tabs
+    [t, projectTabs, commentLabels],
+  );
+  const peerName = useCallback((p: Peer) => p.name || t("save.someone"), [t]);
+
   const top = (
     <TopBar
       brand={brand}
@@ -983,6 +1049,7 @@ export function Workspace({
                 </button>
               </>
             )}
+            <PeopleBar people={people} projectId={projectId} place={peerPlace} />
             <ChecksMenu notices={notices} onOpenNotice={openNotice} objectLabel={noticeLabel} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
@@ -1162,6 +1229,15 @@ export function Workspace({
           </button>
         </div>
       )}
+      {changedNote && (
+        <div
+          role="status"
+          className="border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950"
+          data-testid="live-changed"
+        >
+          {changedNote}
+        </div>
+      )}
       {drawings.loadError && (
         <div
           role="alert"
@@ -1199,6 +1275,25 @@ export function Workspace({
           <PinnedLayersContext.Provider value={pinState}>
             <MapView onReady={setMap} />
           </PinnedLayersContext.Provider>
+          {project && live.connected && <PeerOutlines map={map} peers={live.peers} nameOf={peerName} />}
+          {project && live.connected && (
+            <ShareWhere
+              send={live.send}
+              tab={tab}
+              view={
+                tab === "create" ? (chosen ?? null) : tab === "simulator" ? sim : tab === "gis" ? gis : null
+              }
+              street={
+                tab === "create" &&
+                chosen === "street" &&
+                editedStreet !== null &&
+                savedStreet[editedStreet]?.id
+                  ? { id: savedStreet[editedStreet]!.id!, view: line?.view ?? null }
+                  : null
+              }
+              selected={tab === "create" ? selected : null}
+            />
+          )}
           {project && drawings.loaded && pinned.size > 0 && (
             <PinnedLayers map={map} pinned={pinned} content={pinContent} />
           )}
@@ -1635,7 +1730,7 @@ export function Workspace({
           >
             <ChecksProvider key={projectId} onReopen={editable ? reopenCheck : undefined}>
               <JobsProvider key={projectId}>
-                {body}
+                <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
                 {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
                 <CalcJob projectId={projectId} />
                 {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}

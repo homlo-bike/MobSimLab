@@ -4,6 +4,7 @@ import { calendarRu } from "./calendar/ru";
 import { editorsRu } from "./editors/ru";
 import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
+import { liveRu } from "./live/ru";
 import { depotsRu } from "./depots/ru";
 import { geodataRu } from "./geodata/ru";
 import { tablesRu } from "./tables/ru";
@@ -571,6 +572,7 @@ export const ru: Messages = {
   ...fleetRu,
   ...timetablesRu,
   ...commentsRu,
+  ...liveRu,
   ...mslabRu,
   ...areaRu,
   ...workspaceUiRu,

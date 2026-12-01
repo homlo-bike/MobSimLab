@@ -4,6 +4,7 @@ import { calendarIt } from "./calendar/it";
 import { editorsIt } from "./editors/it";
 import { cargoBikeIt } from "./cargo-bike/it";
 import { commentsIt } from "./comments/it";
+import { liveIt } from "./live/it";
 import { depotsIt } from "./depots/it";
 import { geodataIt } from "./geodata/it";
 import { tablesIt } from "./tables/it";
@@ -568,6 +569,7 @@ export const it: Messages = {
   ...fleetIt,
   ...timetablesIt,
   ...commentsIt,
+  ...liveIt,
   ...mslabIt,
   ...areaIt,
   ...workspaceUiIt,

@@ -4,6 +4,7 @@ import { calendarYo } from "./calendar/yo";
 import { editorsYo } from "./editors/yo";
 import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
+import { liveYo } from "./live/yo";
 import { depotsYo } from "./depots/yo";
 import { geodataYo } from "./geodata/yo";
 import { tablesYo } from "./tables/yo";
@@ -566,6 +567,7 @@ export const yo: Messages = {
   ...fleetYo,
   ...timetablesYo,
   ...commentsYo,
+  ...liveYo,
   ...mslabYo,
   ...areaYo,
   ...workspaceUiYo,

@@ -58,6 +58,7 @@ server {
         # Replace, never append: a client must not be able to add its own X-Forwarded-For entries.
         proxy_set_header X-Forwarded-For   $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
+        # WebSockets: who else is in a project and their saved changes, live (/api/live).
         proxy_set_header Upgrade           $http_upgrade;
         proxy_set_header Connection        $connection_upgrade;
     }

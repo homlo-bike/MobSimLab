@@ -4,6 +4,7 @@ import { calendarAm } from "./calendar/am";
 import { editorsAm } from "./editors/am";
 import { cargoBikeAm } from "./cargo-bike/am";
 import { commentsAm } from "./comments/am";
+import { liveAm } from "./live/am";
 import { depotsAm } from "./depots/am";
 import { geodataAm } from "./geodata/am";
 import { tablesAm } from "./tables/am";
@@ -550,6 +551,7 @@ export const am: Messages = {
   ...fleetAm,
   ...timetablesAm,
   ...commentsAm,
+  ...liveAm,
   ...mslabAm,
   ...areaAm,
   ...workspaceUiAm,

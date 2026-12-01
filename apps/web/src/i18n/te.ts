@@ -4,6 +4,7 @@ import { calendarTe } from "./calendar/te";
 import { editorsTe } from "./editors/te";
 import { cargoBikeTe } from "./cargo-bike/te";
 import { commentsTe } from "./comments/te";
+import { liveTe } from "./live/te";
 import { depotsTe } from "./depots/te";
 import { geodataTe } from "./geodata/te";
 import { tablesTe } from "./tables/te";
@@ -565,6 +566,7 @@ export const te: Messages = {
   ...fleetTe,
   ...timetablesTe,
   ...commentsTe,
+  ...liveTe,
   ...mslabTe,
   ...areaTe,
   ...workspaceUiTe,

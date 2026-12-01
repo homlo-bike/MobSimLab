@@ -5,9 +5,11 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  Optional,
 } from "@nestjs/common";
 import { sql } from "kysely";
 import { AuditService, projectChain } from "../audit/audit.service";
+import { LiveHub } from "../collab/live.hub";
 import {
   DATABASE,
   type Database,
@@ -146,6 +148,7 @@ export class ProjectsService {
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly audit: AuditService,
+    @Optional() private readonly live?: LiveHub,
   ) {}
 
   /**
@@ -468,6 +471,8 @@ export class ProjectsService {
         tx,
       );
     });
+    // Their open windows stop seeing the project and its people.
+    this.live?.kick(id, userId);
   }
 
   /**
@@ -509,10 +514,19 @@ export class ProjectsService {
     return (await this.load(actor, id, action)).role;
   }
 
-  /** Purpose: every drawing saved in a project the caller may read, by kind. Kinds never saved are absent. */
-  async drawings(actor: ProjectActor, id: string): Promise<Partial<Record<DrawingKind, ProjectDrawing>>> {
+  /**
+   * Purpose: every drawing saved in a project the caller may read, by kind, or only the one of `kind`. Kinds never
+   * saved are absent.
+   */
+  async drawings(
+    actor: ProjectActor,
+    id: string,
+    kind?: DrawingKind,
+  ): Promise<Partial<Record<DrawingKind, ProjectDrawing>>> {
     await this.load(actor, id, "read");
-    const rows = await this.drawingQuery(this.db).where("d.project_id", "=", id).execute();
+    let q = this.drawingQuery(this.db).where("d.project_id", "=", id);
+    if (kind) q = q.where("d.kind", "=", kind);
+    const rows = await q.execute();
     const out: Partial<Record<DrawingKind, ProjectDrawing>> = {};
     for (const r of rows)
       if (Object.hasOwn(DRAWING_KINDS, r.kind)) out[r.kind as DrawingKind] = this.drawing(r);
@@ -604,11 +618,15 @@ export class ProjectsService {
             tx,
           );
     });
-    const saved = await this.drawingQuery(this.db)
-      .where("d.project_id", "=", id)
-      .where("d.kind", "=", kind)
-      .executeTakeFirstOrThrow();
-    return this.drawing(saved);
+    const saved = this.drawing(
+      await this.drawingQuery(this.db)
+        .where("d.project_id", "=", id)
+        .where("d.kind", "=", kind)
+        .executeTakeFirstOrThrow(),
+    );
+    // Everyone with the project open loads the new version (10 §1.2 change feed).
+    this.live?.saved(id, { kind, version: saved.version, by: saved.updatedBy, at: saved.updatedAt });
+    return saved;
   }
 
   /**
