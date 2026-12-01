@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Rabin diamita na lanƙwasa {radius} ya gaza mafi ƙanƙanta {minimum} ga {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Rabin diamita na lanƙwasa {radius} ya gaza mafi ƙanƙanta {minimum} ga {what} (babu isasshen sarari tsakanin wuraren).",
   "rail.alignment.radius_below_recommended": "Rabin diamita na lanƙwasa {radius} ya gaza wanda ake ba da shawara {recommended}; jiragen ƙasa suna rage gudu zuwa {speed} a nan.",
+  "rail.alignment.radius_below_recommended_many": "Lanƙwasa {count} na wannan layin dogo sun gaza radius ɗin da aka ba da shawara {recommended}. Mafi matsewa, {radius}, tana rage gudun jirage zuwa {speed}; an yi mata alama a nan.",
   "rail.alignment.ramp_not_clear": "Babu isasshen tsawo mara cikas don tafiya daga {from} zuwa {to}: gangaren yana buƙatar {ramp} a {gradient}, amma {clear} kawai ne babu makunnai ({start} zuwa {end} a tsawon dogo). Matsar da makunnin ko tsawaita dogon.",
   "rail.alignment.ramp_too_long": "Babu isasshen tsawo don tafiya daga {from} zuwa {to}: gangaren yana buƙatar {ramp} a {gradient} tare da lanƙwasar tsaye ta {vertical_radius}, amma dogon tsawonsa {length} ne (ya rage {short}). Tsawaita dogon ko matsar da canjin mataki zuwa tasha mafi nisa.",
   "rail.alignment.ramps_overlap": "Canje-canjen mataki biyu suna haɗuwa a kan juna (gangaren {first} da {second}). Matsar da wuraren nesa da juna.",

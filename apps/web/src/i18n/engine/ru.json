@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Радиус кривой {radius} меньше минимального {minimum} ({what}).",
   "rail.alignment.radius_below_minimum_squeezed": "Радиус кривой {radius} меньше минимального {minimum} ({what}): между точками недостаточно места.",
   "rail.alignment.radius_below_recommended": "Радиус кривой {radius} меньше рекомендуемого {recommended}; здесь поезда замедляются до {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} кривых этого пути имеют радиус меньше рекомендуемого {recommended}. Самая крутая, {radius}, замедляет поезда до {speed}; она отмечена здесь.",
   "rail.alignment.ramp_not_clear": "Недостаточно свободной длины для перехода с уровня «{from}» на уровень «{to}»: рампе нужно {ramp} при уклоне {gradient}, но свободно от стрелок только {clear} (от {start} до {end} вдоль пути). Передвиньте стрелку или удлините путь.",
   "rail.alignment.ramp_too_long": "Недостаточно длины для перехода с уровня «{from}» на уровень «{to}»: рампе нужно {ramp} при уклоне {gradient} с вертикальными кривыми {vertical_radius}, но длина пути {length} (не хватает {short}). Удлините путь или перенесите смену уровня к более дальней станции.",
   "rail.alignment.ramps_overlap": "Две смены уровня накладываются друг на друга (рампы {first} и {second}). Разнесите точки дальше.",

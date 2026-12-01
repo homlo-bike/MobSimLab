@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "I-radius yejika engu-{radius} ingaphansi kokuncane kakhulu okungu-{minimum} kwe-{what}.",
   "rail.alignment.radius_below_minimum_squeezed": "I-radius yejika engu-{radius} ingaphansi kokuncane kakhulu okungu-{minimum} kwe-{what} (asikho isikhala esanele phakathi kwamaphuzu).",
   "rail.alignment.radius_below_recommended": "I-radius yejika engu-{radius} ingaphansi kwenconyiwe engu-{recommended}; izitimela zehlela ku-{speed} lapha.",
+  "rail.alignment.radius_below_recommended_many": "Amajika angu-{count} alo mzila angaphansi kwerediyasi enconyiwe engu-{recommended}. Elincane kakhulu, {radius}, lehlisa izitimela zibe ngu-{speed}; limakwe lapha.",
   "rail.alignment.ramp_not_clear": "Abukho ubude obanele obuvulekile bokusuka ku-{from} kuya ku-{to}: irempu idinga u-{ramp} ngomthambeko ka-{gradient}, kodwa u-{clear} kuphela ongenazo izishintshi ({start} kuya ku-{end} ebudeni bukajantshi). Hambisa isishintshi noma welule ujantshi.",
   "rail.alignment.ramp_too_long": "Abukho ubude obanele bokusuka ku-{from} kuya ku-{to}: irempu idinga u-{ramp} ngomthambeko ka-{gradient} namajika aqondile angu-{vertical_radius}, kodwa ujantshi ubude bawo bungu-{length} (kushoda u-{short}). Yelula ujantshi noma uhambise ushintsho lwezinga luye esiteshini esikude kakhulu.",
   "rail.alignment.ramps_overlap": "Izinguquko ezimbili zezinga ziyangqubuzana (amarempu angu-{first} no-{second}). Qhelelanisa amaphuzu kakhulu.",

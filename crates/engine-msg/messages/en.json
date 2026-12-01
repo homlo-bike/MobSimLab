@@ -121,6 +121,7 @@
   "rail.alignment.radius_below_minimum": "Curve radius {radius} is below the {minimum} minimum for {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Curve radius {radius} is below the {minimum} minimum for {what} (not enough room between the points).",
   "rail.alignment.radius_below_recommended": "Curve radius {radius} is below the recommended {recommended}; trains slow to {speed} here.",
+  "rail.alignment.radius_below_recommended_many": "{count} curves of this track are below the recommended radius {recommended}. The tightest, {radius}, slows trains to {speed}; it is marked here.",
   "rail.alignment.ramp_not_clear": "Not enough clear length to go from {from} to {to}: the ramp needs {ramp} at {gradient}, but only {clear} is clear of switches ({start} to {end} along the track). Move the switch or lengthen the track.",
   "rail.alignment.ramp_too_long": "Not enough length to go from {from} to {to}: the ramp needs {ramp} at {gradient} with {vertical_radius} vertical curves, but the track is {length} long ({short} short). Lengthen the track or move a level change to a station further away.",
   "rail.alignment.ramps_overlap": "Two level changes overlap (ramps of {first} and {second}). Move the points further apart.",

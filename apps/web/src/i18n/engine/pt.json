@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "O raio de curva {radius} está abaixo do mínimo de {minimum} para {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "O raio de curva {radius} está abaixo do mínimo de {minimum} para {what} (não há espaço suficiente entre os pontos).",
   "rail.alignment.radius_below_recommended": "O raio de curva {radius} está abaixo do recomendado de {recommended}; os trens reduzem a velocidade aqui para {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} curvas desta via estão abaixo do raio recomendado {recommended}. A mais apertada, {radius}, abranda os comboios para {speed}; está marcada aqui.",
   "rail.alignment.ramp_not_clear": "Não há comprimento livre suficiente para passar de {from} para {to}: a rampa precisa de {ramp} a {gradient}, mas só {clear} estão livres de AMVs ({start} a {end} ao longo da via). Mova o AMV ou alongue a via.",
   "rail.alignment.ramp_too_long": "Não há comprimento suficiente para passar de {from} para {to}: a rampa precisa de {ramp} a {gradient} com curvas verticais de {vertical_radius}, mas a via tem {length} ({short} a menos). Alongue a via ou mova uma mudança de nível para uma estação mais afastada.",
   "rail.alignment.ramps_overlap": "Duas mudanças de nível sobrepõem-se (rampas de {first} e {second}). Afaste mais os pontos.",

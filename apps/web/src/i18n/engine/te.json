@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "వంపు వ్యాసార్ధం {radius}, {what} కోసం కనిష్ఠం {minimum} కంటే తక్కువ.",
   "rail.alignment.radius_below_minimum_squeezed": "వంపు వ్యాసార్ధం {radius}, {what} కోసం కనిష్ఠం {minimum} కంటే తక్కువ (బిందువుల మధ్య తగినంత స్థలం లేదు).",
   "rail.alignment.radius_below_recommended": "వంపు వ్యాసార్ధం {radius}, సిఫార్సు చేసిన {recommended} కంటే తక్కువ; ఇక్కడ రైళ్లు {speed}కు నెమ్మదిస్తాయి.",
+  "rail.alignment.radius_below_recommended_many": "ఈ ట్రాక్‌లోని {count} వంపులు సిఫార్సు చేసిన వ్యాసార్ధం {recommended} కంటే తక్కువ. అత్యంత ఇరుకైనది, {radius}, రైళ్లను {speed} కు నెమ్మదిస్తుంది; అది ఇక్కడ గుర్తించబడింది.",
   "rail.alignment.ramp_not_clear": "{from} నుండి {to}కు వెళ్లడానికి తగినంత ఖాళీ పొడవు లేదు: {gradient} వద్ద ర్యాంప్‌కు {ramp} అవసరం, కానీ స్విచ్‌లు లేనిది {clear} మాత్రమే (పట్టా వెంబడి {start} నుండి {end} వరకు). స్విచ్‌ను జరపండి లేదా పట్టాను పొడిగించండి.",
   "rail.alignment.ramp_too_long": "{from} నుండి {to}కు వెళ్లడానికి తగినంత పొడవు లేదు: {vertical_radius} నిలువు వంపులతో {gradient} వద్ద ర్యాంప్‌కు {ramp} అవసరం, కానీ పట్టా పొడవు {length} ({short} తక్కువ). పట్టాను పొడిగించండి లేదా స్థాయి మార్పును ఇంకా దూరంలోని స్టేషన్‌కు జరపండి.",
   "rail.alignment.ramps_overlap": "రెండు స్థాయి మార్పులు ఒకదానిపై ఒకటి వస్తున్నాయి ({first} మరియు {second} ర్యాంప్‌లు). బిందువులను ఇంకా దూరంగా జరపండి.",

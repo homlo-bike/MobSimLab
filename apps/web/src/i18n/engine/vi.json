@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Bán kính đường cong {radius} nhỏ hơn mức tối thiểu {minimum} cho {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Bán kính đường cong {radius} nhỏ hơn mức tối thiểu {minimum} cho {what} (không đủ chỗ giữa các điểm).",
   "rail.alignment.radius_below_recommended": "Bán kính đường cong {radius} nhỏ hơn mức khuyến nghị {recommended}; tàu phải giảm tốc xuống {speed} tại đây.",
+  "rail.alignment.radius_below_recommended_many": "{count} đường cong của đường này có bán kính nhỏ hơn mức khuyến nghị {recommended}. Đường cong gắt nhất, {radius}, làm tàu giảm tốc còn {speed}; nó được đánh dấu tại đây.",
   "rail.alignment.ramp_not_clear": "Không đủ chiều dài trống để chuyển từ {from} sang {to}: đoạn dốc dẫn cần {ramp} ở độ dốc {gradient}, nhưng chỉ có {clear} không vướng ghi ({start} đến {end} dọc đường ray). Hãy di chuyển ghi hoặc kéo dài đường ray.",
   "rail.alignment.ramp_too_long": "Không đủ chiều dài để chuyển từ {from} sang {to}: đoạn dốc dẫn cần {ramp} ở độ dốc {gradient} với đường cong đứng {vertical_radius}, nhưng đường ray chỉ dài {length} (thiếu {short}). Hãy kéo dài đường ray hoặc dời chỗ thay đổi cao độ đến một ga xa hơn.",
   "rail.alignment.ramps_overlap": "Hai chỗ thay đổi cao độ chồng lên nhau (đoạn dốc dẫn {first} và {second}). Hãy dời các điểm ra xa nhau hơn.",

@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Radius ngbanwe {radius} dị n'okpuru nke kacha nta {minimum} maka {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Radius ngbanwe {radius} dị n'okpuru nke kacha nta {minimum} maka {what} (ohere ezughị n'etiti ntụpọ ndị ahụ).",
   "rail.alignment.radius_below_recommended": "Radius ngbanwe {radius} dị n'okpuru nke a tụrụ aro {recommended}; ụgbọ oloko na-ebelata ọsọ ruo {speed} ebe a.",
+  "rail.alignment.radius_below_recommended_many": "Akụkụ gbagọrọ agbagọ {count} nke ụzọ a dị n'okpuru radius a tụrụ aro {recommended}. Nke kachasị dị warara, {radius}, na-eme ka ụgbọ oloko jee ije {speed}; a kara ya akara ebe a.",
   "rail.alignment.ramp_not_clear": "Ogologo efu ezughị iji si na {from} gaa na {to}: ụzọ mgbada chọrọ {ramp} na {gradient}, mana naanị {clear} enweghị ihe ntụgharị ({start} ruo {end} n'ogologo ụzọ ígwè). Bugharịa ihe ntụgharị ahụ ma ọ bụ mee ka ụzọ ígwè ahụ dị ogologo.",
   "rail.alignment.ramp_too_long": "Ogologo ezughị iji si na {from} gaa na {to}: ụzọ mgbada chọrọ {ramp} na {gradient} nwere ngbanwe kwụ ọtọ {vertical_radius}, mana ụzọ ígwè ahụ dị {length} n'ogologo (ọ fọdụrụ {short}). Mee ka ụzọ ígwè ahụ dị ogologo ma ọ bụ bugharịa mgbanwe ọkwa gaa n'ọdụ dị anya karịa.",
   "rail.alignment.ramps_overlap": "Mgbanwe ọkwa abụọ na-akpakọ (ụzọ mgbada {first} na {second}). Bugharịa ntụpọ ndị ahụ ka ha dị anya karịa.",

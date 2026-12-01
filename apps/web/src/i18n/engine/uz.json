@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Egrilik radiusi {radius} eng kichik qiymat {minimum} dan kam (qayerda: {what}).",
   "rail.alignment.radius_below_minimum_squeezed": "Egrilik radiusi {radius} eng kichik qiymat {minimum} dan kam (qayerda: {what}; nuqtalar orasida joy yetarli emas).",
   "rail.alignment.radius_below_recommended": "Egrilik radiusi {radius} tavsiya etilgan {recommended} dan kam; bu yerda poyezdlar {speed} gacha sekinlashadi.",
+  "rail.alignment.radius_below_recommended_many": "Bu yoʻlning {count} ta egriligi tavsiya etilgan {recommended} radiusdan kichik. Eng tori, {radius}, poyezdlarni {speed} gacha sekinlashtiradi; u shu yerda belgilangan.",
   "rail.alignment.ramp_not_clear": "{from} dan {to} ga oʻtish uchun boʻsh uzunlik yetarli emas: pandusga {gradient} nishablikda {ramp} kerak, lekin strelkalardan faqat {clear} boʻsh (yoʻl boʻylab {start} dan {end} gacha). Strelkani koʻchiring yoki yoʻlni uzaytiring.",
   "rail.alignment.ramp_too_long": "{from} dan {to} ga oʻtish uchun uzunlik yetarli emas: pandusga {gradient} nishablikda va {vertical_radius} vertikal egriliklar bilan {ramp} kerak, lekin yoʻl uzunligi {length} ({short} yetishmaydi). Yoʻlni uzaytiring yoki sath oʻzgarishini uzoqroqdagi stansiyaga koʻchiring.",
   "rail.alignment.ramps_overlap": "Ikki sath oʻzgarishi ustma-ust tushadi (pandus uzunliklari: {first} va {second}). Nuqtalarni bir-biridan uzoqroq qiling.",

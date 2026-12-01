@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "موڑ کا رداس {radius}، {what} کے لیے کم از کم {minimum} سے کم ہے۔",
   "rail.alignment.radius_below_minimum_squeezed": "موڑ کا رداس {radius}، {what} کے لیے کم از کم {minimum} سے کم ہے (نقاط کے درمیان کافی جگہ نہیں)۔",
   "rail.alignment.radius_below_recommended": "موڑ کا رداس {radius} تجویز کردہ {recommended} سے کم ہے؛ یہاں ٹرینیں {speed} تک سست ہو جاتی ہیں۔",
+  "rail.alignment.radius_below_recommended_many": "اس پٹری کے {count} موڑ تجویز کردہ رداس {recommended} سے کم ہیں۔ سب سے تنگ، {radius}، ٹرینوں کو {speed} تک سست کرتا ہے؛ وہ یہاں نشان زد ہے۔",
   "rail.alignment.ramp_not_clear": "{from} سے {to} تک جانے کے لیے کافی خالی لمبائی نہیں: ڈھلوان کو {gradient} پر {ramp} چاہیے، لیکن سوئچوں سے صرف {clear} خالی ہے (پٹری کے ساتھ {start} سے {end} تک)۔ سوئچ ہٹائیں یا پٹری لمبی کریں۔",
   "rail.alignment.ramp_too_long": "{from} سے {to} تک جانے کے لیے کافی لمبائی نہیں: ڈھلوان کو {vertical_radius} کے عمودی موڑوں کے ساتھ {gradient} پر {ramp} چاہیے، لیکن پٹری {length} لمبی ہے ({short} کم)۔ پٹری لمبی کریں یا سطح کی تبدیلی کو زیادہ دور کے اسٹیشن پر لے جائیں۔",
   "rail.alignment.ramps_overlap": "سطح کی دو تبدیلیاں ایک دوسرے پر چڑھی ہوئی ہیں ({first} اور {second} کی ڈھلوانیں)۔ نقاط کو ایک دوسرے سے دور کریں۔",

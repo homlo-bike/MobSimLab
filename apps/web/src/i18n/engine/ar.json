@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "نصف قطر المنحنى {radius} أقل من الحد الأدنى {minimum} المطلوب عند {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "نصف قطر المنحنى {radius} أقل من الحد الأدنى {minimum} المطلوب عند {what} (لا توجد مسافة كافية بين النقاط).",
   "rail.alignment.radius_below_recommended": "نصف قطر المنحنى {radius} أقل من القيمة الموصى بها {recommended}؛ تُبطئ القطارات هنا إلى {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} من منحنيات هذا المسار أقل من نصف القطر الموصى به {recommended}. أضيقها، {radius}، يبطئ القطارات إلى {speed}؛ وهو محدد هنا.",
   "rail.alignment.ramp_not_clear": "لا يوجد طول خالٍ كافٍ للانتقال من {from} إلى {to}: يحتاج المنحدر إلى {ramp} بانحدار {gradient}، لكن الخالي من المحوّلات {clear} فقط (من {start} إلى {end} على طول السكة). انقل المحوّل أو أطِل السكة.",
   "rail.alignment.ramp_too_long": "لا يوجد طول كافٍ للانتقال من {from} إلى {to}: يحتاج المنحدر إلى {ramp} بانحدار {gradient} مع منحنيات رأسية نصف قطرها {vertical_radius}، لكن طول السكة {length} (ينقصها {short}). أطِل السكة أو انقل تغيير المستوى إلى محطة أبعد.",
   "rail.alignment.ramps_overlap": "يتداخل تغييران في المستوى (منحدران بطول {first} و{second}). باعِد بين النقاط.",

@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Rédíọ̀sì ìtẹ̀ {radius} kéré sí èyí tó kéré jù, {minimum}, fún {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Rédíọ̀sì ìtẹ̀ {radius} kéré sí èyí tó kéré jù, {minimum}, fún {what} (ààyè kò tó láàrin àwọn ojú àmì).",
   "rail.alignment.radius_below_recommended": "Rédíọ̀sì ìtẹ̀ {radius} kéré sí èyí tí a gbà nímọ̀ràn, {recommended}; àwọn ọkọ̀ ojú irin ń dín ìyára kù sí {speed} níbí.",
+  "rail.alignment.radius_below_recommended_many": "Àwọn ìtẹ̀ {count} ti ojú irin yìí kéré ju rádíọ̀sì tí a dámọ̀ràn {recommended}. Èyí tí ó há jù, {radius}, dín ìyára ọkọ̀ kù sí {speed}; a ti sàmì sí i níbí.",
   "rail.alignment.ramp_not_clear": "Gígùn tó ṣófo kò tó láti lọ láti {from} sí {to}: àkàbà náà nílò {ramp} ní {gradient}, ṣùgbọ́n {clear} nìkan ló ṣófo láìsí ìyípadà ojú irin ({start} sí {end} lẹ́gbẹ̀ẹ́ ojú irin). Sún ìyípadà ojú irin náà tàbí mú ojú irin gùn sí i.",
   "rail.alignment.ramp_too_long": "Gígùn kò tó láti lọ láti {from} sí {to}: àkàbà náà nílò {ramp} ní {gradient} pẹ̀lú ìtẹ̀ inaro {vertical_radius}, ṣùgbọ́n ojú irin náà gùn ní {length} (ó kù {short}). Mú ojú irin gùn sí i tàbí sún ìyípadà ìpele sí ibùdó tó jìnnà jù.",
   "rail.alignment.ramps_overlap": "Ìyípadà ìpele méjì bò ara wọn (àkàbà {first} àti {second}). Sún àwọn ojú àmì jìnnà sí ara wọn.",

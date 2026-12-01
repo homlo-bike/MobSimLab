@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "곡선 반경 {radius}이(가) {what}의 최소값 {minimum}보다 작습니다.",
   "rail.alignment.radius_below_minimum_squeezed": "곡선 반경 {radius}이(가) {what}의 최소값 {minimum}보다 작습니다(점 사이에 공간이 부족합니다).",
   "rail.alignment.radius_below_recommended": "곡선 반경 {radius}이(가) 권장값 {recommended}보다 작습니다. 이 구간에서 열차는 {speed}까지 감속합니다.",
+  "rail.alignment.radius_below_recommended_many": "이 선로의 곡선 {count}개가 권장 반경 {recommended}보다 작습니다. 가장 급한 {radius} 곡선에서 열차가 {speed}로 감속합니다. 여기에 표시했습니다.",
   "rail.alignment.ramp_not_clear": "{from}에서 {to}까지 바꿀 여유 길이가 부족합니다. 경사로는 {gradient}에서 {ramp}이(가) 필요하지만 분기기가 없는 구간은 {clear}뿐입니다(선로를 따라 {start}~{end}). 분기기를 옮기거나 선로를 늘리세요.",
   "rail.alignment.ramp_too_long": "{from}에서 {to}까지 바꿀 길이가 부족합니다. 경사로는 {gradient}, 종곡선 {vertical_radius}에서 {ramp}이(가) 필요하지만 선로 길이는 {length}입니다({short} 부족). 선로를 늘리거나 층 변경을 더 먼 역으로 옮기세요.",
   "rail.alignment.ramps_overlap": "두 층 변경이 겹칩니다({first}와 {second}의 경사로). 점 사이를 더 벌리세요.",

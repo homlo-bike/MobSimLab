@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Le rayon de courbe {radius} est inférieur au minimum de {minimum} pour {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Le rayon de courbe {radius} est inférieur au minimum de {minimum} pour {what} (pas assez de place entre les points).",
   "rail.alignment.radius_below_recommended": "Le rayon de courbe {radius} est inférieur au rayon recommandé de {recommended} ; les trains ralentissent ici à {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} courbes de cette voie sont sous le rayon recommandé {recommended}. La plus serrée, {radius}, ralentit les trains à {speed} ; elle est marquée ici.",
   "rail.alignment.ramp_not_clear": "Longueur dégagée insuffisante pour passer du niveau {from} au niveau {to} : la rampe demande {ramp} à {gradient}, mais seuls {clear} sont libres d'aiguillages ({start} à {end} le long de la voie). Déplacez l'aiguillage ou allongez la voie.",
   "rail.alignment.ramp_too_long": "Longueur insuffisante pour passer du niveau {from} au niveau {to} : la rampe demande {ramp} à {gradient} avec des raccordements verticaux de {vertical_radius}, mais la voie mesure {length} (il manque {short}). Allongez la voie ou reportez le changement de niveau à une station plus éloignée.",
   "rail.alignment.ramps_overlap": "Deux changements de niveau se chevauchent (rampes de {first} et de {second}). Éloignez les points l'un de l'autre.",

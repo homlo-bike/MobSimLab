@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Il raggio di curva {radius} è inferiore al minimo di {minimum} per {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Il raggio di curva {radius} è inferiore al minimo di {minimum} per {what} (spazio insufficiente tra i punti).",
   "rail.alignment.radius_below_recommended": "Il raggio di curva {radius} è inferiore al valore consigliato di {recommended}; qui i treni rallentano a {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} curve di questo binario sono sotto il raggio raccomandato {recommended}. La più stretta, {radius}, rallenta i treni a {speed}; è segnata qui.",
   "rail.alignment.ramp_not_clear": "Lunghezza libera insufficiente per passare da {from} a {to}: la rampa richiede {ramp} con pendenza {gradient}, ma solo {clear} è libero da deviatoi (da {start} a {end} lungo il binario). Sposta il deviatoio o allunga il binario.",
   "rail.alignment.ramp_too_long": "Lunghezza insufficiente per passare da {from} a {to}: la rampa richiede {ramp} con pendenza {gradient} e raccordi verticali di {vertical_radius}, ma il binario è lungo {length} (mancano {short}). Allunga il binario o sposta un cambio di livello verso una stazione più lontana.",
   "rail.alignment.ramps_overlap": "Due cambi di livello si sovrappongono (rampe di {first} e {second}). Allontana i punti tra loro.",

@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Der Bogenradius {radius} liegt unter dem Minimum von {minimum} für {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Der Bogenradius {radius} liegt unter dem Minimum von {minimum} für {what} (nicht genug Platz zwischen den Punkten).",
   "rail.alignment.radius_below_recommended": "Der Bogenradius {radius} liegt unter dem empfohlenen Wert von {recommended}; Züge verlangsamen hier auf {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} Bögen dieses Gleises liegen unter dem empfohlenen Radius {recommended}. Der engste, {radius}, bremst Züge auf {speed}; er ist hier markiert.",
   "rail.alignment.ramp_not_clear": "Nicht genug freie Länge für den Ebenenwechsel ({from} → {to}): Die Rampe braucht {ramp} bei {gradient}, aber nur {clear} sind frei von Weichen ({start} bis {end} entlang des Gleises). Verschieben Sie die Weiche oder verlängern Sie das Gleis.",
   "rail.alignment.ramp_too_long": "Nicht genug Länge für den Ebenenwechsel ({from} → {to}): Die Rampe braucht {ramp} bei {gradient} mit Ausrundungen von {vertical_radius}, aber das Gleis ist {length} lang ({short} zu kurz). Verlängern Sie das Gleis oder verlegen Sie einen Ebenenwechsel zu einer weiter entfernten Station.",
   "rail.alignment.ramps_overlap": "Zwei Ebenenwechsel überschneiden sich (Rampen von {first} und {second}). Rücken Sie die Punkte weiter auseinander.",

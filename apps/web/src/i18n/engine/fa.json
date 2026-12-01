@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "شعاع قوس {radius} کمتر از کمینه {minimum} برای {what} است.",
   "rail.alignment.radius_below_minimum_squeezed": "شعاع قوس {radius} کمتر از کمینه {minimum} برای {what} است (فضای کافی میان نقطه‌ها نیست).",
   "rail.alignment.radius_below_recommended": "شعاع قوس {radius} کمتر از مقدار توصیه‌شده {recommended} است؛ قطارها اینجا تا {speed} کند می‌شوند.",
+  "rail.alignment.radius_below_recommended_many": "{count} قوس این خط کمتر از شعاع توصیه‌شدهٔ {recommended} است. تندترینِ آن‌ها، {radius}، قطارها را تا {speed} کند می‌کند؛ اینجا نشان داده شده است.",
   "rail.alignment.ramp_not_clear": "طول آزاد کافی برای رفتن از {from} به {to} نیست: رمپ با شیب {gradient} به {ramp} نیاز دارد، ولی فقط {clear} بدون سوزن است ({start} تا {end} در طول خط). سوزن را جابه‌جا کنید یا خط را بلندتر کنید.",
   "rail.alignment.ramp_too_long": "طول کافی برای رفتن از {from} به {to} نیست: رمپ با شیب {gradient} و قوس‌های قائم {vertical_radius} به {ramp} نیاز دارد، ولی طول خط {length} است ({short} کم دارد). خط را بلندتر کنید یا تغییر تراز را به ایستگاهی دورتر ببرید.",
   "rail.alignment.ramps_overlap": "دو تغییر تراز روی هم افتاده‌اند (رمپ‌های {first} و {second}). نقطه‌ها را از هم دورتر کنید.",

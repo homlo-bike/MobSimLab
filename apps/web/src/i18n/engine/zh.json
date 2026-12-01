@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "曲线半径 {radius} 低于{what}的最小值 {minimum}。",
   "rail.alignment.radius_below_minimum_squeezed": "曲线半径 {radius} 低于{what}的最小值 {minimum}（点之间空间不足）。",
   "rail.alignment.radius_below_recommended": "曲线半径 {radius} 低于推荐值 {recommended}；列车在此处降速至 {speed}。",
+  "rail.alignment.radius_below_recommended_many": "这条线路有 {count} 处曲线半径小于建议的 {recommended}。最小的一处 {radius} 使列车降速至 {speed}，已在此标出。",
   "rail.alignment.ramp_not_clear": "从{from}过渡到{to}的净长度不足：坡道在 {gradient} 坡度下需要 {ramp}，但只有 {clear} 没有道岔（沿轨道从 {start} 到 {end}）。请移动道岔或延长轨道。",
   "rail.alignment.ramp_too_long": "从{from}过渡到{to}的长度不足：坡道在 {gradient} 坡度、{vertical_radius} 竖曲线下需要 {ramp}，但轨道长 {length}（差 {short}）。请延长轨道，或将层面变化移到更远的车站。",
   "rail.alignment.ramps_overlap": "两处层面变化重叠（坡道 {first} 和 {second}）。请将点移得更远。",

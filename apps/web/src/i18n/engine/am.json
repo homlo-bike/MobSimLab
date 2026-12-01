@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "የኩርባ ራዲየስ {radius} ለ{what} ከሚያስፈልገው ዝቅተኛ {minimum} በታች ነው።",
   "rail.alignment.radius_below_minimum_squeezed": "የኩርባ ራዲየስ {radius} ለ{what} ከሚያስፈልገው ዝቅተኛ {minimum} በታች ነው (በነጥቦቹ መካከል በቂ ቦታ የለም)።",
   "rail.alignment.radius_below_recommended": "የኩርባ ራዲየስ {radius} ከሚመከረው {recommended} በታች ነው፤ ባቡሮች እዚህ ወደ {speed} ይቀንሳሉ።",
+  "rail.alignment.radius_below_recommended_many": "የዚህ መስመር {count} ኩርባዎች ከሚመከረው ራዲየስ {recommended} በታች ናቸው። በጣም ጠባቡ {radius} ባቡሮችን ወደ {speed} ያዘገያል፤ እዚህ ተመልክቷል።",
   "rail.alignment.ramp_not_clear": "ከ{from} ወደ {to} ለመሄድ በቂ ነፃ ርዝመት የለም፡ ዳገቱ በ{gradient} ዝንባሌ {ramp} ይፈልጋል፣ ግን ከመቀየሪያዎች ነፃ የሆነው {clear} ብቻ ነው (በሐዲዱ ርዝመት ከ{start} እስከ {end})። መቀየሪያውን ያንቀሳቅሱ ወይም ሐዲዱን ያስረዝሙ።",
   "rail.alignment.ramp_too_long": "ከ{from} ወደ {to} ለመሄድ በቂ ርዝመት የለም፡ ዳገቱ በ{gradient} ዝንባሌና በ{vertical_radius} ቋሚ ኩርባዎች {ramp} ይፈልጋል፣ ግን ሐዲዱ {length} ብቻ ነው ({short} ይጎድላል)። ሐዲዱን ያስረዝሙ ወይም የደረጃ ለውጡን ወደ ራቀ ጣቢያ ያንቀሳቅሱ።",
   "rail.alignment.ramps_overlap": "ሁለት የደረጃ ለውጦች ይደራረባሉ (የ{first} እና የ{second} ዳገቶች)። ነጥቦቹን የበለጠ ያራርቁ።",

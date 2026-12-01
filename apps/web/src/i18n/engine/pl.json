@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Promień łuku {radius} jest mniejszy od minimum {minimum} dla: {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Promień łuku {radius} jest mniejszy od minimum {minimum} dla: {what} (za mało miejsca między punktami).",
   "rail.alignment.radius_below_recommended": "Promień łuku {radius} jest mniejszy od zalecanego {recommended}; pociągi zwalniają tu do {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} łuków tego toru ma promień mniejszy niż zalecany {recommended}. Najciaśniejszy, {radius}, spowalnia pociągi do {speed}; jest tu zaznaczony.",
   "rail.alignment.ramp_not_clear": "Za mało wolnej długości, by przejść z poziomu {from} na poziom {to}: rampa wymaga {ramp} przy pochyleniu {gradient}, ale tylko {clear} jest wolne od rozjazdów (od {start} do {end} wzdłuż toru). Przesuń rozjazd lub wydłuż tor.",
   "rail.alignment.ramp_too_long": "Za mało długości, by przejść z poziomu {from} na poziom {to}: rampa wymaga {ramp} przy pochyleniu {gradient} z łukami pionowymi {vertical_radius}, ale tor ma długość {length} (brakuje {short}). Wydłuż tor lub przenieś zmianę poziomu do stacji położonej dalej.",
   "rail.alignment.ramps_overlap": "Dwie zmiany poziomu nachodzą na siebie (rampy {first} i {second}). Rozsuń punkty.",

@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "वक्र त्रिज्या {radius}, {what} के लिए न्यूनतम {minimum} से कम है।",
   "rail.alignment.radius_below_minimum_squeezed": "वक्र त्रिज्या {radius}, {what} के लिए न्यूनतम {minimum} से कम है (बिंदुओं के बीच पर्याप्त जगह नहीं)।",
   "rail.alignment.radius_below_recommended": "वक्र त्रिज्या {radius} अनुशंसित {recommended} से कम है; यहाँ ट्रेनें {speed} तक धीमी होती हैं।",
+  "rail.alignment.radius_below_recommended_many": "इस ट्रैक के {count} मोड़ अनुशंसित त्रिज्या {recommended} से कम हैं। सबसे तीखा, {radius}, ट्रेनों को {speed} तक धीमा करता है; वह यहाँ चिह्नित है।",
   "rail.alignment.ramp_not_clear": "{from} से {to} तक जाने के लिए पर्याप्त ख़ाली लंबाई नहीं: रैंप को {gradient} पर {ramp} चाहिए, पर केवल {clear} स्विच से ख़ाली है (पटरी के साथ {start} से {end})। स्विच हटाएँ या पटरी लंबी करें।",
   "rail.alignment.ramp_too_long": "{from} से {to} तक जाने के लिए पर्याप्त लंबाई नहीं: रैंप को {vertical_radius} ऊर्ध्वाधर वक्रों के साथ {gradient} पर {ramp} चाहिए, पर पटरी {length} लंबी है ({short} कम)। पटरी लंबी करें या स्तर बदलाव को अधिक दूर के स्टेशन पर ले जाएँ।",
   "rail.alignment.ramps_overlap": "दो स्तर बदलाव एक-दूसरे पर चढ़े हैं ({first} और {second} के रैंप)। बिंदुओं को और दूर करें।",

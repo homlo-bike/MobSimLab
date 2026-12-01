@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "曲線半径 {radius} は、{what} の最小値 {minimum} を下回っています。",
   "rail.alignment.radius_below_minimum_squeezed": "曲線半径 {radius} は、{what} の最小値 {minimum} を下回っています（点と点の間に十分な余裕がありません）。",
   "rail.alignment.radius_below_recommended": "曲線半径 {radius} は推奨値 {recommended} を下回っています。列車はここで {speed} に減速します。",
+  "rail.alignment.radius_below_recommended_many": "この線路の {count} か所の曲線が推奨半径 {recommended} を下回っています。最も急な {radius} では列車が {speed} に減速します。ここに示しています。",
   "rail.alignment.ramp_not_clear": "{from} から {to} へ移るのに十分な有効長がありません：勾配 {gradient} のスロープには {ramp} が必要ですが、分岐器にかからない長さは {clear} しかありません（線路に沿って {start} から {end}）。分岐器を移動するか、線路を延ばしてください。",
   "rail.alignment.ramp_too_long": "{from} から {to} へ移るのに十分な長さがありません：勾配 {gradient}、縦曲線半径 {vertical_radius} のスロープには {ramp} が必要ですが、線路の長さは {length} です（{short} 不足）。線路を延ばすか、高さの変化をより遠くの駅へ移してください。",
   "rail.alignment.ramps_overlap": "2 つの高さの変化が重なっています（スロープ {first} と {second}）。点同士をもっと離してください。",

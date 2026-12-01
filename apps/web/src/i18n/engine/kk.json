@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Қисық радиусы {radius} ең кіші мәннен ({minimum}) төмен, қолданылуы: {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Қисық радиусы {radius} ең кіші мәннен ({minimum}) төмен, қолданылуы: {what} (нүктелер арасында орын жеткіліксіз).",
   "rail.alignment.radius_below_recommended": "Қисық радиусы {radius} ұсынылатын мәннен ({recommended}) төмен; пойыздар мұнда жылдамдықты {speed} дейін азайтады.",
+  "rail.alignment.radius_below_recommended_many": "Бұл жолдың {count} қисығы ұсынылған {recommended} радиусынан кіші. Ең тығызы, {radius}, пойыздарды {speed} дейін баяулатады; ол осында белгіленген.",
   "rail.alignment.ramp_not_clear": "Бір деңгейден ({from}) екіншісіне ({to}) өтуге бос ұзындық жеткіліксіз: пандусқа {gradient} еңісте {ramp} қажет, бірақ бағыттамалардан бос бөлік тек {clear} (жол бойымен {start} – {end}). Бағыттаманы жылжытыңыз немесе жолды ұзартыңыз.",
   "rail.alignment.ramp_too_long": "Бір деңгейден ({from}) екіншісіне ({to}) өтуге ұзындық жеткіліксіз: пандусқа {gradient} еңісте және тік қисықтар радиусы {vertical_radius} болғанда {ramp} қажет, бірақ жол ұзындығы {length} ({short} жетпейді). Жолды ұзартыңыз немесе деңгей өзгерісін алысырақ станцияға жылжытыңыз.",
   "rail.alignment.ramps_overlap": "Екі деңгей өзгерісі бір-бірімен қабаттасады (пандустар: {first} және {second}). Нүктелерді бір-бірінен алшақтатыңыз.",

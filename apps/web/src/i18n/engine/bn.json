@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "বাঁকের ব্যাসার্ধ {radius}, যা {what}-এর জন্য ন্যূনতম {minimum}-এর কম।",
   "rail.alignment.radius_below_minimum_squeezed": "বাঁকের ব্যাসার্ধ {radius}, যা {what}-এর জন্য ন্যূনতম {minimum}-এর কম (বিন্দুগুলোর মধ্যে যথেষ্ট জায়গা নেই)।",
   "rail.alignment.radius_below_recommended": "বাঁকের ব্যাসার্ধ {radius}, যা প্রস্তাবিত {recommended}-এর কম; এখানে ট্রেন {speed}-এ ধীর হয়।",
+  "rail.alignment.radius_below_recommended_many": "এই ট্র্যাকের {count}টি বাঁক প্রস্তাবিত ব্যাসার্ধ {recommended}-এর চেয়ে কম। সবচেয়ে সরুটি, {radius}, ট্রেনকে {speed}-এ ধীর করে; এটি এখানে চিহ্নিত।",
   "rail.alignment.ramp_not_clear": "{from} থেকে {to}-তে যাওয়ার মতো যথেষ্ট খালি দৈর্ঘ্য নেই: {gradient} ঢালে র‍্যাম্পের {ramp} লাগে, কিন্তু সুইচমুক্ত আছে মাত্র {clear} (ট্র্যাক বরাবর {start} থেকে {end})। সুইচটি সরান বা ট্র্যাক দীর্ঘ করুন।",
   "rail.alignment.ramp_too_long": "{from} থেকে {to}-তে যাওয়ার মতো যথেষ্ট দৈর্ঘ্য নেই: {vertical_radius} উল্লম্ব বাঁকসহ {gradient} ঢালে র‍্যাম্পের {ramp} লাগে, কিন্তু ট্র্যাক {length} দীর্ঘ ({short} কম)। ট্র্যাক দীর্ঘ করুন বা স্তর পরিবর্তনটি আরও দূরের কোনো স্টেশনে সরান।",
   "rail.alignment.ramps_overlap": "দুটি স্তর পরিবর্তন একে অপরের ওপর পড়েছে ({first} ও {second}-এর র‍্যাম্প)। বিন্দুগুলো আরও দূরে সরান।",

@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Радіус кривої {radius} менший за мінімум {minimum} для: {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Радіус кривої {radius} менший за мінімум {minimum} для: {what} (між точками недостатньо місця).",
   "rail.alignment.radius_below_recommended": "Радіус кривої {radius} менший за рекомендований {recommended}; поїзди тут сповільнюються до {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} кривих цієї колії мають радіус, менший за рекомендований {recommended}. Найкрутіша, {radius}, сповільнює поїзди до {speed}; її позначено тут.",
   "rail.alignment.ramp_not_clear": "Недостатньо вільної довжини для переходу з рівня «{from}» на рівень «{to}»: рампі потрібно {ramp} при ухилі {gradient}, але вільно від стрілок лише {clear} (від {start} до {end} уздовж колії). Перемістіть стрілку або подовжте колію.",
   "rail.alignment.ramp_too_long": "Недостатньо довжини для переходу з рівня «{from}» на рівень «{to}»: рампі потрібно {ramp} при ухилі {gradient} з вертикальними кривими радіусом {vertical_radius}, але колія має довжину {length} (бракує {short}). Подовжте колію або перенесіть зміну рівня до віддаленішої станції.",
   "rail.alignment.ramps_overlap": "Дві зміни рівня накладаються (рампи довжиною {first} і {second}). Розсуньте точки далі одна від одної.",

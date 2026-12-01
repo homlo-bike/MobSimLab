@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "El radio de curva {radius} está por debajo del mínimo de {minimum} para {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "El radio de curva {radius} está por debajo del mínimo de {minimum} para {what} (no hay espacio suficiente entre los puntos).",
   "rail.alignment.radius_below_recommended": "El radio de curva {radius} está por debajo del recomendado de {recommended}; aquí los trenes reducen a {speed}.",
+  "rail.alignment.radius_below_recommended_many": "{count} curvas de esta vía están por debajo del radio recomendado {recommended}. La más cerrada, {radius}, frena los trenes a {speed}; está marcada aquí.",
   "rail.alignment.ramp_not_clear": "No hay longitud libre suficiente para pasar de {from} a {to}: la rampa necesita {ramp} con {gradient}, pero solo {clear} están libres de desvíos ({start} a {end} a lo largo de la vía). Mueve el desvío o alarga la vía.",
   "rail.alignment.ramp_too_long": "No hay longitud suficiente para pasar de {from} a {to}: la rampa necesita {ramp} con {gradient} y acuerdos verticales de {vertical_radius}, pero la vía mide {length} (faltan {short}). Alarga la vía o lleva el cambio de nivel a una estación más alejada.",
   "rail.alignment.ramps_overlap": "Dos cambios de nivel se solapan (rampas de {first} y {second}). Separa más los puntos.",

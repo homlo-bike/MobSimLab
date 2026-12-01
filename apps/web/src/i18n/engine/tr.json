@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Kurp yarıçapı {radius}, şunun için en küçük değer olan {minimum} altında: {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Kurp yarıçapı {radius}, şunun için en küçük değer olan {minimum} altında: {what} (noktalar arasında yeterli yer yok).",
   "rail.alignment.radius_below_recommended": "Kurp yarıçapı {radius}, önerilen {recommended} değerinin altında; trenler burada {speed} hıza yavaşlar.",
+  "rail.alignment.radius_below_recommended_many": "Bu hattın {count} kurbu önerilen {recommended} yarıçapın altında. En dar olanı, {radius}, trenleri {speed} hıza düşürüyor; burada işaretli.",
   "rail.alignment.ramp_not_clear": "Seviye değişimi ({from} → {to}) için yeterli serbest uzunluk yok: rampa {gradient} eğimde {ramp} gerektiriyor, ama makaslardan serbest olan yalnızca {clear} (hat boyunca {start} ile {end} arası). Makası taşıyın veya hattı uzatın.",
   "rail.alignment.ramp_too_long": "Seviye değişimi ({from} → {to}) için yeterli uzunluk yok: rampa {gradient} eğimde ve {vertical_radius} düşey kurplarla {ramp} gerektiriyor, ama hattın uzunluğu {length} ({short} eksik). Hattı uzatın veya seviye değişimini daha uzaktaki bir istasyona taşıyın.",
   "rail.alignment.ramps_overlap": "İki seviye değişimi çakışıyor ({first} ve {second} rampaları). Noktaları birbirinden uzaklaştırın.",

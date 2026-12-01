@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "वळणाची त्रिज्या {radius} ही {what} साठीच्या किमान {minimum} पेक्षा कमी आहे.",
   "rail.alignment.radius_below_minimum_squeezed": "वळणाची त्रिज्या {radius} ही {what} साठीच्या किमान {minimum} पेक्षा कमी आहे (बिंदूंमध्ये पुरेशी जागा नाही).",
   "rail.alignment.radius_below_recommended": "वळणाची त्रिज्या {radius} ही शिफारस केलेल्या {recommended} पेक्षा कमी आहे; येथे गाड्या {speed} पर्यंत मंदावतात.",
+  "rail.alignment.radius_below_recommended_many": "या मार्गाची {count} वळणे शिफारस केलेल्या त्रिज्या {recommended} पेक्षा कमी आहेत. सर्वात तीव्र, {radius}, गाड्यांना {speed} पर्यंत मंद करते; ते येथे चिन्हांकित आहे.",
   "rail.alignment.ramp_not_clear": "{from} पासून {to} पर्यंत जाण्यासाठी पुरेशी मोकळी लांबी नाही: उताराला {gradient} वर {ramp} लागतात, पण फक्त {clear} स्विचपासून मोकळे आहे (रुळालगत {start} ते {end}). स्विच हलवा किंवा रूळ लांब करा.",
   "rail.alignment.ramp_too_long": "{from} पासून {to} पर्यंत जाण्यासाठी पुरेशी लांबी नाही: {vertical_radius} उभ्या वळणांसह उताराला {gradient} वर {ramp} लागतात, पण रूळ {length} लांब आहे ({short} कमी). रूळ लांब करा किंवा पातळी बदल अधिक दूरच्या स्थानकाकडे हलवा.",
   "rail.alignment.ramps_overlap": "दोन पातळी बदल एकमेकांवर येतात ({first} आणि {second} चे उतार). बिंदू एकमेकांपासून दूर हलवा.",

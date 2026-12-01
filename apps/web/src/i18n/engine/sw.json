@@ -254,6 +254,7 @@
   "rail.alignment.radius_below_minimum": "Nusu kipenyo cha kona {radius} kiko chini ya kiwango cha chini cha {minimum} kwa {what}.",
   "rail.alignment.radius_below_minimum_squeezed": "Nusu kipenyo cha kona {radius} kiko chini ya kiwango cha chini cha {minimum} kwa {what} (hakuna nafasi ya kutosha kati ya nukta).",
   "rail.alignment.radius_below_recommended": "Nusu kipenyo cha kona {radius} kiko chini ya kinachopendekezwa cha {recommended}; treni hupunguza kasi hadi {speed} hapa.",
+  "rail.alignment.radius_below_recommended_many": "Mikunjo {count} ya njia hii iko chini ya kipenyo kinachopendekezwa {recommended}. Mkunjo mkali zaidi, {radius}, hupunguza kasi ya treni hadi {speed}; umewekwa alama hapa.",
   "rail.alignment.ramp_not_clear": "Hakuna urefu wa wazi wa kutosha kwenda kutoka {from} hadi {to}: mteremko unahitaji {ramp} kwa {gradient}, lakini ni {clear} tu ulio wazi bila swichi ({start} hadi {end} kando ya reli). Sogeza swichi au refusha reli.",
   "rail.alignment.ramp_too_long": "Hakuna urefu wa kutosha kwenda kutoka {from} hadi {to}: mteremko unahitaji {ramp} kwa {gradient} pamoja na mikunjo wima ya {vertical_radius}, lakini reli ina urefu wa {length} (upungufu wa {short}). Refusha reli au sogeza badiliko la kiwango kwenye stesheni iliyo mbali zaidi.",
   "rail.alignment.ramps_overlap": "Mabadiliko mawili ya kiwango yanaingiliana (miteremko ya {first} na {second}). Sogeza nukta mbali zaidi.",
