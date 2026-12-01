@@ -69,6 +69,7 @@ import type {
   ConnectionView,
   EngineServiceLine,
   FeatureCollection,
+  IssueView,
   LonLat,
   Network,
   PublishOptions,
@@ -85,6 +86,7 @@ import { useEditorKeys } from "./useEditorKeys";
 import { hintKey, trackHint, type TrackHint } from "./connectionHint";
 import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
+import { IssuePopover, useSelectCursor } from "./IssuePopover";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText } from "../../i18n/engine";
@@ -322,6 +324,10 @@ export function RailwayEditor({
   );
   const [switchOpts, setSwitchOpts] = useKeptOpts<NewSwitchOpts>(optsKey && `${optsKey}.switch`, NEW_SWITCH);
   const [flash, setFlash] = useState<string | null>(null);
+  // The errors and warnings whose marker was clicked, and where.
+  const [issuesAt, setIssuesAt] = useState<{ issues: IssueView[]; at: { x: number; y: number } } | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [note, setNoteState] = useState<string | null>(null);
   // A note about what just happened (how a station was named) goes away by itself; one that says what to do next
@@ -845,6 +851,18 @@ export function RailwayEditor({
     [connLocal, minLead, setDoc, setDraft],
   );
 
+  const showIssues = useCallback(
+    (ns: number[], at: { x: number; y: number }) => {
+      const all = latest.current.view?.issues ?? [];
+      const issues = ns.flatMap((n) => (all[n] ? [all[n]] : []));
+      setIssuesAt(issues.length ? { issues, at } : null);
+    },
+    [latest],
+  );
+  const closeIssues = useCallback(() => setIssuesAt(null), []);
+  useEffect(() => setIssuesAt(null), [tool]);
+  useSelectCursor(map, tool === "select");
+
   useMapEditing({
     map,
     engine,
@@ -867,6 +885,7 @@ export function RailwayEditor({
     startDraft,
     minLead,
     pxToM,
+    showIssues,
   });
 
   useEditHandles({
@@ -1251,6 +1270,7 @@ export function RailwayEditor({
           {t(HINTS[tool])}
         </p>
       </div>
+      {issuesAt && <IssuePopover issues={issuesAt.issues} at={issuesAt.at} onClose={closeIssues} />}
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
       {error && !view && (
         <p className="absolute top-3 right-14 z-10 rounded bg-red-50 px-2 py-1 text-sm text-red-700">

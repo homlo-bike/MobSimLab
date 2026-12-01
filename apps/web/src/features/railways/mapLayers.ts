@@ -32,6 +32,8 @@ export const HIT_LAYERS = [SIGNAL_LAYER].concat(
   ]),
   [`${P}corridors`],
 );
+/** The error and warning markers: a click on one in Select and move says what it is about. */
+export const ISSUE_LAYERS = [`${P}issues-error`, `${P}issues-warn`];
 export const CONNECTION_LAYER = `${P}connections`;
 /** Labels of storage tracks: role and how many trains fit. */
 export const STORAGE_LABEL_LAYER = `${P}storage-labels`;
@@ -536,16 +538,21 @@ export function drawTrackEnds(map: MapLibreMap, ends: TrackEnd[]): void {
   });
 }
 
-/** Purpose: errors and warnings with a position, as map points. */
+/** Purpose: errors and warnings with a position, as map points, each with its index `n` in `issues`. */
 export function issuesToGeoJson(issues: IssueView[]): FeatureCollection {
   return {
     type: "FeatureCollection",
-    features: issues
-      .filter((i) => i.at && (i.severity === "error" || i.severity === "warning"))
-      .map((i) => ({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: i.at },
-        properties: { severity: i.severity, ref: i.ref_id },
-      })),
+    // `n` is the finding's place in `issues`, so a click on its marker finds its text again.
+    features: issues.flatMap((i, n) =>
+      i.at && (i.severity === "error" || i.severity === "warning")
+        ? [
+            {
+              type: "Feature" as const,
+              geometry: { type: "Point" as const, coordinates: i.at },
+              properties: { severity: i.severity, ref: i.ref_id, n },
+            },
+          ]
+        : [],
+    ),
   };
 }

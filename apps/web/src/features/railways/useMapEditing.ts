@@ -28,7 +28,7 @@ import {
   sigs,
   toggleInSelection,
 } from "./editorState";
-import { HIT_LAYERS } from "./mapLayers";
+import { HIT_LAYERS, ISSUE_LAYERS } from "./mapLayers";
 import type { RailTool } from "./railPanelTypes";
 import { updateLine } from "./serviceLines";
 import { facingStart } from "./connectionPick";
@@ -69,6 +69,7 @@ export function useMapEditing({
   startDraft,
   minLead,
   pxToM,
+  showIssues,
 }: {
   map: MapLibreMap | null;
   engine: MutableRefObject<RailEditorEngine | null>;
@@ -100,6 +101,8 @@ export function useMapEditing({
   startDraft: (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => void;
   minLead: number;
   pxToM: (px: number) => number;
+  /** Opens what the clicked error and warning markers are about (indexes into the view's issues) at a point. */
+  showIssues: (ns: number[], at: { x: number; y: number }) => void;
 }) {
   // Shift-click adds tracks and stations to the selection, so box zoom must not take Shift.
   useShiftClickSelect(map);
@@ -322,6 +325,28 @@ export function useMapEditing({
           () => undefined,
         );
       } else if (s.tool === "select") {
+        // An error or warning marker says what it is about; the element it names is selected too.
+        const marks = ISSUE_LAYERS.filter((l) => map.getLayer(l));
+        const found = marks.length
+          ? map.queryRenderedFeatures(
+              [
+                [ev.point.x - 8, ev.point.y - 8],
+                [ev.point.x + 8, ev.point.y + 8],
+              ],
+              { layers: marks },
+            )
+          : [];
+        const ns = [...new Set(found.map((h) => Number(h.properties?.n)).filter(Number.isInteger))];
+        if (ns.length) {
+          showIssues(ns, { x: ev.point.x, y: ev.point.y });
+          const ref = pickElement(
+            s.doc,
+            ns.map((n) => s.view?.issues[n]?.ref_id ?? NaN),
+            sigs(s.view),
+          );
+          if (ref) setSel({ id: ref });
+          return;
+        }
         const box: [[number, number], [number, number]] = [
           [ev.point.x - 5, ev.point.y - 5],
           [ev.point.x + 5, ev.point.y + 5],
@@ -526,6 +551,7 @@ export function useMapEditing({
     pxToM,
     startDraft,
     say,
+    showIssues,
     // Refs and state setters: always the same.
     dragging,
     engine,
