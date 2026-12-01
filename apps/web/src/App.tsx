@@ -188,14 +188,18 @@ function Shell({
           onClose={close}
         />
       )}
-      {(overlay?.kind === "admin" || overlay?.kind === "agents") && user && csrf && (
+      {overlay?.kind === "admin" && user && csrf && (
         <div className="fixed inset-0 z-40 bg-scrim/30">
           <LoadingScreen>
-            {overlay.kind === "admin" ? (
-              <AdminPanel role={user.role} userId={user.id} csrfToken={csrf} onClose={close} />
-            ) : (
-              <AgentsPanel role={user.role} csrfToken={csrf} map={null} onClose={close} />
-            )}
+            <AdminPanel role={user.role} userId={user.id} csrfToken={csrf} onClose={close} />
+          </LoadingScreen>
+        </div>
+      )}
+      {/* A dialog like the settings: it brings its own scrim. */}
+      {overlay?.kind === "agents" && user && csrf && (
+        <div className="fixed inset-0 z-50">
+          <LoadingScreen>
+            <AgentsPanel role={user.role} csrfToken={csrf} map={null} onClose={close} />
           </LoadingScreen>
         </div>
       )}
