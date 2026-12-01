@@ -106,11 +106,14 @@ test("Schematic", async ({ page }) => {
 
 test("GIS", async ({ page }) => {
   await openTab(page, "gis");
+  await mapOnProject(page);
   await expect(page).toHaveScreenshot("gis.png");
 });
 
 test("Tables", async ({ page }) => {
   await openTab(page, "tables");
+  // The page may still be working something out when it opens: wait until it is done.
+  await expect(page.getByText(/^Calculating/)).toHaveCount(0, { timeout: 60_000 });
   await expect(page).toHaveScreenshot("tables.png", { fullPage: true });
 });
 
