@@ -71,6 +71,15 @@ describe("the movement checks", () => {
     expect(jumpsAndSpeeds(fast, limits).map((p) => p.kind)).toContain("tooFast");
   });
 
+  it("allow a vehicle standing at both frames to run a short leg between them, but not further", () => {
+    const limits = { offPathM: 6, maxSpeedKmh: { bus: 50 }, jumpSlackM: 15, collisionM: 2, substeps: 4 };
+    const stand = (k: number) => ({ at: along(k).at, kmh: 0 });
+    expect(jumpsAndSpeeds(replay("bus", [[stand(0), stand(1)]]), limits)).toEqual([]);
+    expect(jumpsAndSpeeds(replay("bus", [[stand(0), stand(4)]]), limits).map((p) => p.kind)).toContain(
+      "teleport",
+    );
+  });
+
   it("find two moving trains at the same place", () => {
     const r = replay("rail", [
       [along(0), along(1)],

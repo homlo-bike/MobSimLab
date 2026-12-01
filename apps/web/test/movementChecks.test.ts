@@ -61,6 +61,9 @@ const wasmFile = (name: string, file: string) =>
 
 const CUT_CORNERS =
   "between two frames (10 s apart) the map moves a vehicle in a straight line (road-sim/replay.ts vehiclesAt), so it cuts curves and corners";
+/** Fastest speed of a bus between two stops, km/h (urban streets). */
+const ROAD_TOP_KMH = 60;
+
 const HEAD_SWAP =
   "when a train reverses at a terminus the map's train jumps by one train length (the replay gives the head, which changes ends)";
 
@@ -281,7 +284,13 @@ describe.each(PROJECTS)("$name", (project) => {
   });
 
   check("noJumps", "never shows a vehicle jumping further than its speed carries it", () => {
-    const ps = jumpsAndSpeeds(replay).filter((p) => p.kind === "teleport");
+    // Fastest speeds, used when a vehicle stands at both frames and ran a short leg between them.
+    const top = Math.max(...trains.map((t) => t.vehicle.top_speed_kmh));
+    const maxSpeedKmh: Record<string, number> = { rail: top };
+    for (const l of replay.lines) if (l.mode !== "rail") maxSpeedKmh[l.mode] = ROAD_TOP_KMH;
+    const ps = jumpsAndSpeeds(replay, { ...DEFAULT_LIMITS, maxSpeedKmh }).filter(
+      (p) => p.kind === "teleport",
+    );
     expect(ps, describeProblems(ps)).toEqual([]);
   });
 

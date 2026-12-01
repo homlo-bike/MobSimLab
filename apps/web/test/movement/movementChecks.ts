@@ -165,7 +165,8 @@ export function offPath(
 
 /**
  * Purpose: vehicles that jump: further between two frames than the faster of the two speeds shown carries
- * them (with `jumpSlackM` for rounding and acceleration), or faster than their mode's fastest speed.
+ * them (with `jumpSlackM` for rounding and acceleration; the mode's fastest speed when both frames stand), or
+ * faster than their mode's fastest speed.
  * Output: the first problem of each kind for each vehicle.
  */
 export function jumpsAndSpeeds(r: Replay, limits: MovementLimits = DEFAULT_LIMITS): MovementProblem[] {
@@ -192,7 +193,11 @@ export function jumpsAndSpeeds(r: Replay, limits: MovementLimits = DEFAULT_LIMIT
       if (k === 0 || jumped) continue;
       const prev = fs[k - 1]!;
       const d = metres(prev.at, here.at);
-      const allowed = (Math.max(prev.speed, here.speed) / 3.6) * r.frame_s * 1.2 + limits.jumpSlackM;
+      // Standing at both frames: a short leg between two close stops is run within the frame, so the vehicle
+      // may have covered up to its mode's fastest speed over the frame.
+      const standing = prev.speed <= 5 && here.speed <= 5 && max !== undefined;
+      const allowed =
+        ((standing ? max : Math.max(prev.speed, here.speed)) / 3.6) * r.frame_s * 1.2 + limits.jumpSlackM;
       if (d > allowed) {
         jumped = true;
         out.push({
