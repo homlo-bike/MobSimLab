@@ -118,6 +118,10 @@ export const roadDe = {
   "visuals.veryLate": "Im Einsatz, stark verspätet",
   "visuals.outOfService": "Nicht im Einsatz, auf der Straße",
   "visuals.parked": "Im Betriebshof abgestellt",
+  "visuals.railTitle": "Bahn-Editor",
+  "visuals.trackHint": "Bahnhofsgleise unter dem Zeiger benennen",
+  "visuals.trackHintNote":
+    "Beim Zeichnen eines Gleises werden die Bahnhofsgleise, an die der nächste Klick anschließt, neben dem Zeiger benannt, wo mehrere Anschlusspunkte übereinanderliegen.",
   "visuals.defaultMin": "Standard: {value} min",
   "visuals.reset": "Standard verwenden",
   "visuals.legend.onTime": "Pünktlich (bis {min} min Verspätung)",

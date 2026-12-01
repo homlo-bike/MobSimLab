@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Dieses Gleis hat seine Anfangsverbindung verloren (die Station, ihre Gleise oder die Weiche haben sich geändert). Löschen Sie es oder zeichnen Sie es neu.",
   "rail.track.open_end": "Offenes Gleisende. Verbinden Sie es mit einer Station oder einer Weiche, oder machen Sie das Gleis zum Abstellgleis, damit es an einem Prellbock endet.",
   "rail.track.open_start": "Offener Gleisanfang. Verbinden Sie ihn mit einer Station oder einer Weiche, oder machen Sie das Gleis zum Abstellgleis, damit es an einem Prellbock endet.",
+  "rail.track.station_tracks_end": "Dieses Gleis erreicht {station} auf Bahnhofsgleis {tracks}, von dem am anderen Ende des Bahnhofs kein Gleis weiterführt; Züge von hier können nicht durchfahren. Schließen Sie es an die Bahnhofsgleise an, auf denen die Strecke weiterführt, oder lassen Sie es so, wenn es ein Stumpf- oder Überholgleis ist.",
   "rail.track.storage_short": "{name} fasst {length}, kürzer als ein Zug ({train}).",
   "rail.track.storage_short_unnamed": "Das Abstellgleis fasst {length}, kürzer als ein Zug ({train}).",
   "rail.track.through_station": "Dieses Gleis führt auf gleicher Ebene durch die Station {station}. Verbinden Sie es mit den Gleisen der Station oder ändern Sie seine Ebene.",

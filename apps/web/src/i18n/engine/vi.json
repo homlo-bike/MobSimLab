@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Đường ray này mất kết nối ở điểm đầu (ga, các đường ray của ga hoặc ghi đã thay đổi). Hãy xóa nó hoặc vẽ lại.",
   "rail.track.open_end": "Điểm cuối đường ray còn hở. Hãy nối nó vào một ga hoặc một ghi, hoặc đặt đường ray thành đường ray đỗ tàu để kết thúc ở trụ chắn.",
   "rail.track.open_start": "Điểm đầu đường ray còn hở. Hãy nối nó vào một ga hoặc một ghi, hoặc đặt đường ray thành đường ray đỗ tàu để kết thúc ở trụ chắn.",
+  "rail.track.station_tracks_end": "Đường ray này vào {station} trên đường ga {tracks}, mà ở đầu kia của ga không có đường nào đi tiếp, nên tàu từ đây không thể chạy thông qua. Hãy nối nó vào các đường ga mà tuyến đi tiếp, hoặc để nguyên nếu đây là đường cụt hay đường tránh.",
   "rail.track.storage_short": "{name} chứa được {length}, ngắn hơn một đoàn tàu {train}.",
   "rail.track.storage_short_unnamed": "Đường ray đỗ tàu chứa được {length}, ngắn hơn một đoàn tàu {train}.",
   "rail.track.through_station": "Đường ray này chạy xuyên qua ga {station} cùng cao độ. Hãy nối nó vào các đường ray của ga, hoặc đổi cao độ của nó.",

@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Ten tor utracił połączenie na początku (zmieniła się stacja, jej tory lub rozjazd). Usuń go lub narysuj ponownie.",
   "rail.track.open_end": "Otwarty koniec toru. Połącz go ze stacją lub rozjazdem albo ustaw tor jako odstawczy, aby zakończyć go kozłem oporowym.",
   "rail.track.open_start": "Otwarty początek toru. Połącz go ze stacją lub rozjazdem albo ustaw tor jako odstawczy, aby zakończyć go kozłem oporowym.",
+  "rail.track.station_tracks_end": "Ten tor dochodzi do stacji {station} torem stacyjnym {tracks}, z którego na drugim końcu stacji nie odchodzi żaden tor; pociągi stąd nie mogą przejechać dalej. Połącz go z torami stacyjnymi, którymi linia biegnie dalej, albo zostaw, jeśli to tor ślepy lub mijankowy.",
   "rail.track.storage_short": "{name} mieści {length}, mniej niż jeden pociąg {train}.",
   "rail.track.storage_short_unnamed": "Tor odstawczy mieści {length}, mniej niż jeden pociąg {train}.",
   "rail.track.through_station": "Ten tor przechodzi przez stację {station} w tym samym poziomie. Połącz go z torami stacji lub zmień jego poziom.",

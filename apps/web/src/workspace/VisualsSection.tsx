@@ -7,7 +7,9 @@ import {
   type PreferencesDoc,
   VEHICLE_STATES,
   type VehicleState,
+  trackHintFrom,
   vehicleVisualsFrom,
+  withTrackHint,
   withVehicleVisuals,
 } from "./preferences";
 
@@ -77,6 +79,20 @@ export function VisualsSection({
           />
         ))}
       </ul>
+      <h3 className="caps mt-4 mb-1">{t("visuals.railTitle")}</h3>
+      <label className="flex min-h-10 items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={trackHintFrom(preferences)}
+          disabled={!editable}
+          onChange={(e) => onPreferences(withTrackHint(preferences, e.target.checked))}
+        />
+        <span>
+          {t("visuals.trackHint")}
+          <span className="block text-xs text-slate-500">{t("visuals.trackHintNote")}</span>
+        </span>
+      </label>
       {!editable && <p className="mt-3 text-sm text-slate-500">{t("prefs.readOnly")}</p>}
     </section>
   );

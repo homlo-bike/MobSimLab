@@ -541,6 +541,7 @@
   "rail.track.lost_start": "Wannan dogo ya rasa haɗin farkonsa (tashar, dogayenta ko makunnin sun canza). Share shi ko sake zana shi.",
   "rail.track.open_end": "Ƙarshen dogo a buɗe. Haɗa shi da tasha ko makunni, ko saita dogon a matsayin dogon ajiya don ya ƙare a shingen ƙarshen dogo.",
   "rail.track.open_start": "Farkon dogo a buɗe. Haɗa shi da tasha ko makunni, ko saita dogon a matsayin dogon ajiya don ya ƙare a shingen ƙarshen dogo.",
+  "rail.track.station_tracks_end": "Wannan layi yana isa {station} a kan layin tasha na {tracks}, wanda babu wani layi da ke fita daga gare shi a ɗayan ƙarshen tashar, don haka jiragen da suka fito daga nan ba za su iya wucewa ba. Haɗa shi da layukan tashar da hanyar ke ci gaba a kansu, ko ka bar shi idan layi ne marar mafita ko na kaucewa.",
   "rail.track.storage_short": "{name} yana ɗaukar {length}, gajere fiye da jirgin ƙasa {train} ɗaya.",
   "rail.track.storage_short_unnamed": "Dogon ajiya yana ɗaukar {length}, gajere fiye da jirgin ƙasa {train} ɗaya.",
   "rail.track.through_station": "Wannan dogo yana wucewa ta tasha {station} a mataki ɗaya. Haɗa shi da dogayen tashar, ko canza matakinsa.",

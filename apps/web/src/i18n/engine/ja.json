@@ -541,6 +541,7 @@
   "rail.track.lost_start": "この線路の起点の接続が失われました（駅、その線路、または分岐器が変更されました）。削除するか、描き直してください。",
   "rail.track.open_end": "線路の終点が開いています。駅か分岐器に接続するか、線路を留置線にして車止めで終わらせてください。",
   "rail.track.open_start": "線路の起点が開いています。駅か分岐器に接続するか、線路を留置線にして車止めで終わらせてください。",
+  "rail.track.station_tracks_end": "この線路は {station} の構内線 {tracks} に入りますが、駅の反対側ではその構内線から出る線路がないため、ここからの列車は通り抜けできません。路線が続く構内線につなぐか、行き止まり線や待避線であればそのままにしてください。",
   "rail.track.storage_short": "{name} の有効長は {length} で、{train} の列車 1 本より短くなっています。",
   "rail.track.storage_short_unnamed": "留置線の有効長は {length} で、{train} の列車 1 本より短くなっています。",
   "rail.track.through_station": "この線路は同じ高さで駅 {station} を通り抜けています。駅の線路に接続するか、高さを変えてください。",

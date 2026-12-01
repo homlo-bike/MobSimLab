@@ -114,6 +114,10 @@ export const roadUr = {
   "visuals.veryLate": "سروس میں، بہت تاخیر سے",
   "visuals.outOfService": "سروس سے باہر، سڑک پر",
   "visuals.parked": "ڈپو میں کھڑی",
+  "visuals.railTitle": "ریلوے ایڈیٹر",
+  "visuals.trackHint": "پوائنٹر کے نیچے اسٹیشن کی پٹریوں کے نام دکھائیں",
+  "visuals.trackHintNote":
+    "پٹری بناتے وقت، جہاں کئی اتصالی نقطے ایک دوسرے پر ہوں وہاں اگلا کلک جن اسٹیشن پٹریوں سے جڑے گا ان کے نام پوائنٹر کے ساتھ دکھائے جاتے ہیں۔",
   "visuals.defaultMin": "طے شدہ: {value} منٹ",
   "visuals.reset": "طے شدہ استعمال کریں",
   "visuals.legend.onTime": "بروقت ({min} منٹ تاخیر تک)",

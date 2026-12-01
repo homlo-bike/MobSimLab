@@ -360,6 +360,9 @@ export const editorsIt = {
   "rail.say.straightOnly":
     "I deviatoi del catalogo vanno su un tratto rettilineo. Fai clic su una parte rettilinea.",
   "rail.say.doubleOnly": "Una comunicazione collega due binari paralleli. Scegli un doppio binario.",
+  "rail.under.track": "{station} · binario {a}",
+  "rail.under.tracks": "{station} · binari {a}–{b}",
+  "rail.under.station": "Stazione",
   "rail.say.missedStationEnd":
     "Fai clic proprio su un'estremità della stazione per collegarvi il binario. Ingrandisci se le estremità sono difficili da colpire.",
   "rail.say.clickTrackSignal":

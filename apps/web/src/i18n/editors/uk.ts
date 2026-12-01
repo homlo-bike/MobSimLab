@@ -391,6 +391,9 @@ export const editorsUk = {
   "rail.say.clickTrackSwitch": "Клацніть колію, щоб розмістити стрілку.",
   "rail.say.straightOnly": "Стрілки з каталогу розміщують на прямій ділянці. Клацніть пряму частину.",
   "rail.say.doubleOnly": "З'їзд з'єднує дві паралельні колії. Виберіть двоколійну ділянку.",
+  "rail.under.track": "{station} · колія {a}",
+  "rail.under.tracks": "{station} · колії {a}–{b}",
+  "rail.under.station": "Станція",
   "rail.say.missedStationEnd":
     "Клацніть точно на кінець станції, щоб приєднати до нього колію. Наблизьте мапу, якщо в кінці важко влучити.",
   "rail.say.clickTrackSignal":

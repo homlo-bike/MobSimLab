@@ -541,6 +541,7 @@
   "rail.track.lost_start": "此轨道失去了起点连接（车站、其轨道或道岔已更改）。请删除它或重新绘制。",
   "rail.track.open_end": "轨道终点未连接。请将其连接到车站或道岔，或将该轨道设为停车线，使其终止于车挡。",
   "rail.track.open_start": "轨道起点未连接。请将其连接到车站或道岔，或将该轨道设为停车线，使其终止于车挡。",
+  "rail.track.station_tracks_end": "这条轨道在 {station} 接入站线 {tracks}，而车站另一端没有轨道从该站线引出，因此从这里来的列车无法通过。请把它接到线路继续延伸的站线上；如果这是尽头线或待避线，可保持不变。",
   "rail.track.storage_short": "{name}可容纳 {length}，短于一列 {train} 列车。",
   "rail.track.storage_short_unnamed": "停车线可容纳 {length}，短于一列 {train} 列车。",
   "rail.track.through_station": "此轨道在同一层面穿过车站 {station}。请将其连接到车站的轨道，或改变其层面。",

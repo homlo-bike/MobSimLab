@@ -114,6 +114,10 @@ export const roadHi = {
   "visuals.veryLate": "सेवा में, बहुत देरी से",
   "visuals.outOfService": "सेवा से बाहर, सड़क पर",
   "visuals.parked": "डिपो में खड़ा",
+  "visuals.railTitle": "रेलवे संपादक",
+  "visuals.trackHint": "पॉइंटर के नीचे स्टेशन की पटरियों के नाम दिखाएँ",
+  "visuals.trackHintNote":
+    "पटरी बनाते समय, जहाँ कई जोड़ बिंदु एक-दूसरे पर हों वहाँ अगला क्लिक जिन स्टेशन पटरियों से जुड़ेगा उनके नाम पॉइंटर के पास दिखते हैं।",
   "visuals.defaultMin": "डिफ़ॉल्ट: {value} मिनट",
   "visuals.reset": "डिफ़ॉल्ट उपयोग करें",
   "visuals.legend.onTime": "समय पर ({min} मिनट देरी तक)",

@@ -115,6 +115,10 @@ export const roadHa = {
   "visuals.veryLate": "Tana aiki, jinkiri sosai",
   "visuals.outOfService": "Ba ta aiki, a kan titi",
   "visuals.parked": "An ajiye a depo",
+  "visuals.railTitle": "Editan layin dogo",
+  "visuals.trackHint": "Faɗi sunan layukan tasha a ƙarƙashin mai nuni",
+  "visuals.trackHintNote":
+    "Yayin zana layi, ana faɗin layukan tashar da danna na gaba zai haɗa da su a gefen mai nuni inda wuraren haɗi da yawa suka hau kan juna.",
   "visuals.defaultMin": "Tsoho: minti {value}",
   "visuals.reset": "Yi amfani da tsoho",
   "visuals.legend.onTime": "A kan lokaci (jinkiri har minti {min})",

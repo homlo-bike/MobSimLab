@@ -115,6 +115,10 @@ export const roadEn = {
   "visuals.veryLate": "In service, very late",
   "visuals.outOfService": "Out of service, on the street",
   "visuals.parked": "Parked in the depot",
+  "visuals.railTitle": "Railway editor",
+  "visuals.trackHint": "Name the station tracks under the pointer",
+  "visuals.trackHintNote":
+    "While you draw a track, the station tracks the next click joins are named beside the pointer where several connection points lie on top of each other.",
   "visuals.defaultMin": "Default: {value} min",
   "visuals.reset": "Use the default",
   "visuals.legend.onTime": "On time (up to {min} min late)",

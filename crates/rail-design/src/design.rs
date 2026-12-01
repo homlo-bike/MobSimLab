@@ -664,7 +664,12 @@ const ACCEPTED_CURVE_M: f64 = 5.0;
 /// The same for a steep stretch, whose steepest spot shifts a little with the terrain loaded, m.
 const ACCEPTED_GRADIENT_M: f64 = 100.0;
 
-/// Purpose: mark the findings a planner may accept (tight curves and steep stretches), and turn
+/// The same for a track end on station tracks nothing leaves at the other end, m (the end was not
+/// moved to another connection point: those are a track spacing apart).
+const ACCEPTED_STATION_TRACKS_M: f64 = 1.0;
+
+/// Purpose: mark the findings a planner may accept (tight curves, steep stretches and track ends on
+/// station tracks nothing leaves at the other end), and turn
 /// those they accepted into information carrying their reason.
 /// Side effects: changes `dz.issues`.
 fn apply_accepted(dz: &mut Design) {
@@ -676,6 +681,7 @@ fn apply_accepted(dz: &mut Design) {
             | "rail.alignment.radius_below_minimum_squeezed"
             | "rail.alignment.radius_below_recommended" => AcceptKind::Curve,
             "rail.terrain.track_climbs" | "rail.terrain.track_falls" => AcceptKind::Gradient,
+            "rail.track.station_tracks_end" => AcceptKind::StationTracks,
             _ => continue,
         };
         let (Some(at), Some(id)) = (i.at, i.ref_id) else {
@@ -685,6 +691,7 @@ fn apply_accepted(dz: &mut Design) {
         let within = match kind {
             AcceptKind::Curve => ACCEPTED_CURVE_M,
             AcceptKind::Gradient => ACCEPTED_GRADIENT_M,
+            AcceptKind::StationTracks => ACCEPTED_STATION_TRACKS_M,
         };
         if let Some(a) = accepted
             .iter()
@@ -795,6 +802,64 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             } else {
                 iss.push(Issue::warning(text, g.centre.first().map(|q| q.p), t.id));
             }
+        }
+    }
+    // A running track that arrives on station tracks no track leaves at the other end: zoomed out,
+    // a click easily takes a loop track instead of the through tracks (Syria test, bug 39).
+    for st in &net.stations {
+        // (track id, at its start?, station end, station tracks) of every running track joined here.
+        let mut uses: Vec<(u32, bool, u8, &Vec<usize>)> = vec![];
+        for t in &net.tracks {
+            if t.usage != TrackUse::Running || draft == Some(t.id) {
+                continue;
+            }
+            for (first, a) in [(true, Some(&t.start)), (false, t.end.as_ref())] {
+                if let Some(Anchor::Station {
+                    station,
+                    end,
+                    tracks,
+                }) = a
+                {
+                    if *station == st.id {
+                        uses.push((t.id, first, *end, tracks));
+                    }
+                }
+            }
+        }
+        // A terminus, where no track leaves at one end, has nothing to run through to.
+        if !(uses.iter().any(|u| u.2 == 0) && uses.iter().any(|u| u.2 != 0)) {
+            continue;
+        }
+        for (id, first, end, tracks) in &uses {
+            let through = uses
+                .iter()
+                .any(|o| (o.2 == 0) != (*end == 0) && o.3.iter().any(|k| tracks.contains(k)));
+            if through {
+                continue;
+            }
+            let (Some(lo), Some(hi)) = (tracks.iter().min(), tracks.iter().max()) else {
+                continue;
+            };
+            let at = dz.track(*id).and_then(|g| {
+                if *first {
+                    g.centre.first().map(|q| q.p)
+                } else {
+                    g.centre.last().map(|q| q.p)
+                }
+            });
+            iss.push(Issue::warning(
+                msg!(
+                    "rail.track.station_tracks_end",
+                    station = st.name.clone(),
+                    tracks = if lo == hi {
+                        format!("{}", lo + 1)
+                    } else {
+                        format!("{}–{}", lo + 1, hi + 1)
+                    }
+                ),
+                at,
+                *id,
+            ));
         }
     }
     // Switches.
@@ -1814,5 +1879,90 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.text.contains("separate railway systems")));
+    }
+
+    #[test]
+    fn a_track_on_station_tracks_nothing_leaves_at_the_other_end_is_flagged() {
+        let mut net = Network::new(RailMode::Metro, [7.0, 50.9]);
+        net.stations.push(Station {
+            id: 1,
+            name: "Damir".into(),
+            x: 0.0,
+            y: 0.0,
+            rotation_deg: 0.0,
+            level: Level::Street,
+            side_platforms: 0,
+            island_platforms: 1,
+            platform_length_m: 120.0,
+            mode: None,
+        });
+        let at = |end: u8, track: usize| Anchor::Station {
+            station: 1,
+            end,
+            tracks: vec![track],
+        };
+        let mut east = straight(2, (0.0, 0.0), (900.0, 0.0), None);
+        east.start = at(1, 0);
+        net.tracks.push(east);
+        let flagged = |net: &Network| -> Vec<u32> {
+            build(net, None)
+                .issues
+                .iter()
+                .filter(|i| i.msg.key == "rail.track.station_tracks_end")
+                .filter_map(|i| i.ref_id)
+                .collect()
+        };
+        // A terminus: nothing leaves at the other end, so nothing is flagged.
+        assert!(flagged(&net).is_empty());
+        // The line goes on from the other station track: neither track runs through.
+        let mut west = straight(3, (-900.0, 0.0), (0.0, 0.0), None);
+        west.end = Some(at(0, 1));
+        net.tracks.push(west);
+        let mut both = flagged(&net);
+        both.sort_unstable();
+        assert_eq!(both, vec![2, 3]);
+        let dz = build(&net, None);
+        let one = dz
+            .issues
+            .iter()
+            .find(|i| i.msg.key == "rail.track.station_tracks_end" && i.ref_id == Some(3))
+            .unwrap();
+        assert_eq!(one.severity, Severity::Warning);
+        assert!(
+            one.text.contains("Damir on station track 2,"),
+            "{}",
+            one.text
+        );
+        // The planner meant it: accepted with a reason, it is information.
+        let place = one.at.unwrap();
+        assert_eq!(one.accept, Some(crate::model::AcceptKind::StationTracks));
+        net.accepted.push(crate::model::Accepted {
+            kind: crate::model::AcceptKind::StationTracks,
+            track: 3,
+            x: place.x,
+            y: place.y,
+            reason: "Bay platform for the branch".into(),
+        });
+        let dz = build(&net, None);
+        let kept = dz
+            .issues
+            .iter()
+            .find(|i| i.msg.key == "rail.track.station_tracks_end" && i.ref_id == Some(3))
+            .unwrap();
+        assert_eq!(kept.severity, Severity::Info);
+        assert_eq!(
+            kept.accepted.as_deref(),
+            Some("Bay platform for the branch")
+        );
+        net.accepted.clear();
+        // On the same station track the line runs through.
+        net.tracks[1].end = Some(at(0, 0));
+        assert!(flagged(&net).is_empty());
+        // A storage track on the other station track is a siding, not a line that ends.
+        let mut siding = straight(4, (-900.0, 30.0), (0.0, 0.0), None);
+        siding.end = Some(at(0, 1));
+        siding.usage = TrackUse::Storage;
+        net.tracks.push(siding);
+        assert!(flagged(&net).is_empty());
     }
 }
