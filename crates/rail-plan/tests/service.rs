@@ -488,3 +488,91 @@ fn the_system_tests_stop_dwells_reach_the_calls() {
         .iter()
         .all(|c| c.dwell_s.is_none()));
 }
+
+/// Purpose: the regional test railway with its open line stretched `k` times, so its stations lie
+/// far apart (chainages and lengths of the line's sections scaled).
+fn stretched_regional(k: f64) -> String {
+    let mut v: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../rail-model/tests/data/regional_rail.json"
+        ))
+        .unwrap(),
+    )
+    .unwrap();
+    fn scale(x: &mut serde_json::Value, k: f64) {
+        match x {
+            serde_json::Value::Object(o) => {
+                for (key, val) in o.iter_mut() {
+                    if matches!(key.as_str(), "from_m" | "to_m" | "length_m") {
+                        if let Some(n) = val.as_f64() {
+                            *val = (n * k).into();
+                        }
+                    } else {
+                        scale(val, k);
+                    }
+                }
+            }
+            serde_json::Value::Array(a) => a.iter_mut().for_each(|x| scale(x, k)),
+            _ => {}
+        }
+    }
+    for s in v["sections"].as_array_mut().unwrap() {
+        let id = s["id"].as_str().unwrap_or("").to_string();
+        if id.starts_with("t3.") || id.starts_with("t7.") {
+            scale(s, k);
+        }
+    }
+    v.to_string()
+}
+
+#[test]
+fn a_train_starts_the_day_in_its_terminal_platform_before_one_comes_from_far_away() {
+    // Syria test, B070: S1's trains came 100–200 km empty from other lines' sidings. Here the one
+    // siding lies by one end of a line some 50 km long; trips from the other end take a train
+    // that stood there overnight instead of one brought empty along the whole line.
+    let topo = stretched_regional(12.0);
+    let l = ServiceLine {
+        id: "R9".into(),
+        name: "R9".into(),
+        mode: "regional_rail".into(),
+        vehicle: ServiceVehicle {
+            id: "flirt".into(),
+            name: "FLIRT".into(),
+            length_m: 75.0,
+            top_speed_kmh: 160.0,
+            power_kw: Some(2600.0),
+            empty_mass_t: None,
+            capacity: 400.0,
+        },
+        first_s: 6.0 * 3600.0,
+        last_s: 9.0 * 3600.0,
+        peak_headway_s: 3600.0,
+        offpeak_headway_s: 3600.0,
+        peaks: Vec::new(),
+        ..shuttle()
+    };
+    let p = publish_service(&topo, &[l], "weekday").unwrap();
+    let report = &p.lines[0];
+    assert!(report.trips > 0, "{:?}", report.issues);
+    assert!(
+        !report.issues.iter().any(|i| i.contains("km empty")),
+        "{:?}",
+        report.issues
+    );
+    // Some train begins with a trip from a platform, with no pull-out before it.
+    assert!(
+        p.blocks
+            .iter()
+            .any(|b| b.runs.first().is_some_and(|r| r.kind == "service")),
+        "{:?}",
+        p.blocks
+            .iter()
+            .map(|b| b
+                .runs
+                .iter()
+                .map(|r| (r.kind.clone(), r.km))
+                .collect::<Vec<_>>())
+            .collect::<Vec<_>>()
+    );
+}
