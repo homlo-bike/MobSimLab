@@ -423,7 +423,7 @@ export const tablesZu = {
   "tt.tbl.blocksIntro":
     "Umsebenzi ngamunye wusuku lwemoto eyodwa (isitimela esisodwa kujantshi): ukuphuma kwayo edepho, uhambo eluhamba ngokulandelana nekhefu ekugcineni ngakunye, nokubuya kwayo. Imoto ezolinda uhambo olulandelayo isikhathi eside kunomkhawulo ongezansi ibuyela edepho bese iphuma futhi kamuva. Izimoto ziyimoto eyodwa ngomsebenzi ngamunye kuhlanganise nesabelo sezigciniwe.",
   "tt.tbl.wait": "Ukulinda okude kakhulu esiteshini sokugcina, imiz",
-  "tt.tbl.waitAria": "Ukulinda okude kakhulu esiteshini sokugcina ngaphambi kokubuyela edepho, imiz",
+  "tt.tbl.waitInPrefs": "Shintsha kokuthandwayo kwephrojekthi → Wonke amapharamitha",
   "tt.tbl.spare": "Izimoto ezigciniwe, {mode}, %",
   "tt.tbl.spareAria": "Izimoto ezigciniwe ze-{mode}, iphesenti lezimoto ezisebenzayo",
   "tt.tbl.planning": "Kuhlelwa imizila yesitimela…",

@@ -409,7 +409,7 @@ export const tablesIg = {
   "tt.tbl.blocksIntro":
     "Ọrụ ọ bụla bụ ụbọchị otu ụgbọ (otu ụgbọ oloko maka ụzọ ígwè): ọpụpụ ya n'ebe ndọba ụgbọ, njem ọ na-eme otu n'otu ya na ezumike na nsọtụ ọ bụla, na nlọghachi ya. Ụgbọ ga-echere njem ọzọ karịa oke dị n'okpuru na-alaghachi n'ebe ndọba ụgbọ ma pụta ọzọ emesịa. Ụgbọ niile bụ otu ụgbọ kwa ọrụ gbakwunyere òkè nchekwa.",
   "tt.tbl.wait": "Nchere kachasị ogologo na ọdụ ikpeazụ, nkeji",
-  "tt.tbl.waitAria": "Nchere kachasị ogologo na ọdụ ikpeazụ tupu ịlaghachi n'ebe ndọba ụgbọ, nkeji",
+  "tt.tbl.waitInPrefs": "Gbanwee na Mmasị ọrụ → Paramita niile",
   "tt.tbl.spare": "Ụgbọ nchekwa, {mode}, %",
   "tt.tbl.spareAria": "Ụgbọ nchekwa maka {mode}, pasentị nke ụgbọ na-arụ ọrụ",
   "tt.tbl.planning": "A na-ahazi ahịrị ụzọ ígwè…",

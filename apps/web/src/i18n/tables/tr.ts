@@ -408,7 +408,7 @@ export const tablesTr = {
   "tt.tbl.blocksIntro":
     "Her görev bir aracın (demiryolunda bir trenin) günüdür: garajdan çıkışı, her uçta bekleme süresiyle art arda yaptığı seferler ve garaja dönüşü. Bir sonraki seferi için aşağıdaki sınırdan uzun bekleyecek araç garaja döner ve daha sonra yeniden çıkar. Filo, görev başına bir araç artı yedek payıdır.",
   "tt.tbl.wait": "Son durakta en uzun bekleme, dk",
-  "tt.tbl.waitAria": "Garaja dönmeden önce son durakta en uzun bekleme, dk",
+  "tt.tbl.waitInPrefs": "Proje tercihleri → Tüm parametreler içinde değiştir",
   "tt.tbl.spare": "Yedek araçlar, {mode}, %",
   "tt.tbl.spareAria": "{mode} için yedek araçlar, hizmetteki araçların yüzdesi",
   "tt.tbl.planning": "Demiryolu hatları planlanıyor…",

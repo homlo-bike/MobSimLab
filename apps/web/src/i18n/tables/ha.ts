@@ -413,7 +413,7 @@ export const tablesHa = {
   "tt.tbl.blocksIntro":
     "Kowane aiki rana ce ta mota ɗaya (jirgi ɗaya a layin dogo): fitarta daga wurin ajiye motoci, tafiye-tafiyen da take yi ɗaya bayan ɗaya tare da hutu a kowane ƙarshe, da komawarta. Motar da za ta jira tafiyarta ta gaba fiye da iyakar da ke ƙasa tana komawa wurin ajiye motoci kuma ta sake fitowa daga baya. Rukunin motoci mota ɗaya ce ga kowane aiki tare da rabon ajiya.",
   "tt.tbl.wait": "Mafi tsawon jira a tashar ƙarshe, min",
-  "tt.tbl.waitAria": "Mafi tsawon jira a tashar ƙarshe kafin komawa wurin ajiye motoci, min",
+  "tt.tbl.waitInPrefs": "Canza a Zaɓuɓɓukan aiki → Duk sigogi",
   "tt.tbl.spare": "Motocin ajiya, {mode}, %",
   "tt.tbl.spareAria": "Motocin ajiya na {mode}, kashi na motocin da ke aiki",
   "tt.tbl.planning": "Ana tsara layukan dogo…",

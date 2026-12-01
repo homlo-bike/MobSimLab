@@ -415,7 +415,7 @@ export const tablesPt = {
   "tt.tbl.blocksIntro":
     "Cada bloco é o dia de um veículo (um trem na ferrovia): a saída da garagem, as viagens que faz uma após a outra com o tempo de terminal em cada ponta e o recolhimento. Um veículo que esperaria mais que o limite abaixo pela próxima viagem volta à garagem e sai de novo mais tarde. A frota é um veículo por bloco mais a parcela de reserva.",
   "tt.tbl.wait": "Espera máxima num terminal, min",
-  "tt.tbl.waitAria": "Espera máxima num terminal antes de voltar à garagem, min",
+  "tt.tbl.waitInPrefs": "Alterar em Preferências do projeto → Todos os parâmetros",
   "tt.tbl.spare": "Veículos de reserva, {mode}, %",
   "tt.tbl.spareAria": "Veículos de reserva para {mode}, porcentagem dos veículos em serviço",
   "tt.tbl.planning": "Planejando as linhas ferroviárias…",
