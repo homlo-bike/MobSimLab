@@ -6,7 +6,6 @@ export const editorsUk = {
   "severity.warning": "Попередження",
   "severity.info": "Примітка",
   "severity.ok": "OK",
-
   "rail.title": "Залізниця",
   "rail.modeForNew": "Вид транспорту для нових станцій і колій",
   "rail.mode.long_distance_rail": "Далеке сполучення",
@@ -279,7 +278,6 @@ export const editorsUk = {
   "rail.trackworkAt": "Верхня будова в перетині {id}",
   "rail.diamond": "Глухий перетин",
   "rail.turnSlip": "Повернути перехресну стрілку",
-
   "rail.stationN": "Станція {id}",
   "rail.line.title": "Маршрути",
   "rail.line.intro":
@@ -382,7 +380,6 @@ export const editorsUk = {
   "rail.access.shortAt": "{name}: платформа {platform}, потрібно {needed}",
   "rail.access.platformMm": "Платформа {value} мм",
   "rail.access.floorMm": "Підлога поїзда {value} мм",
-
   "rail.hint.select":
     "Клацніть станцію, колію, стрілку чи світлофор, щоб редагувати. Перетягуйте станції й точки колій, щоб переміщувати їх; стрілки й світлофори перетягуйте вздовж колії.",
   "rail.hint.station":
@@ -436,7 +433,6 @@ export const editorsUk = {
   "rail.handle.rotateHint": "Перетягніть, щоб повернути станцію",
   "rail.handle.leadHint": "Перетягніть, щоб подовжити чи вкоротити прямий відрізок від з'єднання",
   "rail.handle.moveHint": "Перетягніть, щоб пересунути, клацніть, щоб вибрати",
-
   "rail.tools": "Рейкові інструменти",
   "rail.tool.select": "Вибрати й пересунути",
   "rail.tool.station": "Станція",
@@ -449,7 +445,6 @@ export const editorsUk = {
   "rail.osmUnauthorised": "Увійдіть, щоб завантажити наявні залізниці.",
   "rail.osmInvalidTile": "Недійсна плитка",
   "rail.osmUnavailable": "Залізничні дані OpenStreetMap зараз недоступні.",
-
   "street.kind.via": "Через",
   "street.kind.viaTitle": "Проміжна точка: лише формує маршрут, без пасажирів",
   "street.kind.stop": "Зупинка",
@@ -842,7 +837,6 @@ export const editorsUk = {
   "schematic.stationCount.few": "{count} станції",
   "schematic.stationCount.many": "{count} станцій",
   "schematic.stationCount.other": "{count} станції",
-
   "station.features": "Оснащення",
   "station.symbol.step_free": "Безбар’єрний доступ",
   "station.symbol.ramp": "Пандус",
@@ -940,7 +934,6 @@ export const editorsUk = {
   "schematic.row.gradient": "Ухил між станціями: середній і найкрутіші {step} м",
   "schematic.gradientMax": "макс. {n}",
   "schematic.percent": "{n} %",
-
   "noise.title": "Шум",
   "noise.showBand": "Показати смугу шуму",
   "noise.indicator": "Показник шуму",
@@ -1675,7 +1668,6 @@ export const editorsUk = {
     "Висоти за рівнями та рампами колії відносно рівня вулиці (висоти рельєфу тут не завантажено).",
   "rail.profileLegend":
     "Суцільна: головка рейки. Пунктир: рельєф (Copernicus GLO-30, згладжено). Висоти за моделлю поверхні, ±4 м.",
-
   "walk.title": "Пішки до зупинки",
   "walk.intro":
     "Яка частина території навколо ліній розташована в пішій доступності від зупинки чи станції вулицями й пішохідними доріжками, з очікуванням на кожному регульованому переході.",
@@ -1742,4 +1734,7 @@ export const editorsUk = {
   "spacing.onFootHint":
     "Розрахуйте вище пішу доступність, щоб додати пішу відстань між позначеними зупинками.",
   "kit.savedWithProject": "Креслення зберігається разом із проєктом.",
+  "rail.landToBuy": "Потрібен викуп землі",
+  "rail.landToBuyHint":
+    "Колія проходить поза громадськими дорогами: таблиці витрат додають землю вздовж неї (не в тунелях і не на мостах) та під станціями, до яких вона доходить на поверхні, з компенсацією за будівлі.",
 } satisfies EditorMessages;

@@ -6,7 +6,6 @@ export const editorsVi = {
   "severity.warning": "Cảnh báo",
   "severity.info": "Lưu ý",
   "severity.ok": "OK",
-
   "rail.title": "Đường sắt",
   "rail.modeForNew": "Phương thức cho ga và đường ray mới",
   "rail.mode.long_distance_rail": "Đường sắt đường dài",
@@ -232,7 +231,6 @@ export const editorsVi = {
   "rail.trackworkAt": "Kết cấu đường tại giao cắt {id}",
   "rail.diamond": "Giao cắt chéo",
   "rail.turnSlip": "Đổi hướng ghi trượt",
-
   "rail.stationN": "Ga {id}",
   "rail.line.title": "Tuyến chạy tàu",
   "rail.line.intro":
@@ -326,7 +324,6 @@ export const editorsVi = {
   "rail.access.shortAt": "{name}: sân ga {platform}, cần {needed}",
   "rail.access.platformMm": "Sân ga {value} mm",
   "rail.access.floorMm": "Sàn tàu {value} mm",
-
   "rail.hint.select":
     "Nhấp vào ga, đường ray, ghi hoặc tín hiệu để chỉnh sửa. Kéo ga và điểm của đường ray để di chuyển; kéo ghi và tín hiệu dọc theo đường ray.",
   "rail.hint.station": "Nhấp vào bản đồ để đặt ga, rồi kéo để chỉnh vị trí và hướng.",
@@ -378,7 +375,6 @@ export const editorsVi = {
   "rail.handle.rotateHint": "Kéo để xoay ga",
   "rail.handle.leadHint": "Kéo để kéo dài hoặc rút ngắn đoạn thẳng ra khỏi điểm nối",
   "rail.handle.moveHint": "Kéo để di chuyển, nhấp để chọn",
-
   "rail.tools": "Công cụ đường sắt",
   "rail.tool.select": "Chọn và di chuyển",
   "rail.tool.station": "Ga",
@@ -391,7 +387,6 @@ export const editorsVi = {
   "rail.osmUnauthorised": "Đăng nhập để tải đường sắt hiện có.",
   "rail.osmInvalidTile": "Ô bản đồ không hợp lệ",
   "rail.osmUnavailable": "Dữ liệu đường sắt OpenStreetMap hiện không khả dụng.",
-
   "street.kind.via": "Qua",
   "street.kind.viaTitle": "Điểm đi qua: chỉ định hình tuyến, không có hành khách",
   "street.kind.stop": "Điểm dừng",
@@ -767,7 +762,6 @@ export const editorsVi = {
   "schematic.stripAria": "Sơ đồ tuyến {line}",
   "schematic.count.other": "{count} tuyến",
   "schematic.stationCount.other": "{count} ga",
-
   "station.features": "Tiện ích",
   "station.symbol.step_free": "Lối vào không bậc",
   "station.symbol.ramp": "Dốc",
@@ -861,7 +855,6 @@ export const editorsVi = {
   "schematic.row.gradient": "Độ dốc giữa các ga: trung bình và {step} m dốc nhất",
   "schematic.gradientMax": "tối đa {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Tiếng ồn",
   "noise.showBand": "Hiển thị dải tiếng ồn",
   "noise.indicator": "Chỉ số tiếng ồn",
@@ -1565,7 +1558,6 @@ export const editorsVi = {
     "Độ cao theo các cao độ và dốc của tuyến, so với mặt đường (chưa tải độ cao địa hình ở đây).",
   "rail.profileLegend":
     "Nét liền: đỉnh ray. Nét đứt: mặt đất (Copernicus GLO-30, làm mượt). Độ cao từ mô hình bề mặt, ±4 m.",
-
   "walk.title": "Đi bộ đến trạm dừng",
   "walk.intro":
     "Bao nhiêu phần khu vực quanh các tuyến nằm trong quãng đi bộ ngắn tới trạm dừng hoặc nhà ga, theo đường phố và lối đi bộ, có thời gian chờ ở mỗi chỗ qua đường có đèn tín hiệu.",
@@ -1633,4 +1625,7 @@ export const editorsVi = {
   "spacing.straight": "Đo theo đường thẳng giữa các nhà ga.",
   "spacing.onFootHint": "Tính độ phủ đi bộ ở trên để thêm quãng đi bộ giữa các trạm được đánh dấu.",
   "kit.savedWithProject": "Bản vẽ được lưu cùng dự án.",
+  "rail.landToBuy": "Cần mua đất",
+  "rail.landToBuyHint":
+    "Đường ray chạy ngoài đường công cộng: các bảng chi phí cộng thêm đất dọc theo nó (không tính trong hầm hay trên cầu) và đất dưới các ga mà nó đến trên mặt đất, kèm bồi thường cho công trình.",
 } satisfies EditorMessages;

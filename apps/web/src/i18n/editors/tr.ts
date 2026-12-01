@@ -6,7 +6,6 @@ export const editorsTr = {
   "severity.warning": "Uyarı",
   "severity.info": "Not",
   "severity.ok": "Tamam",
-
   "rail.title": "Demiryolu",
   "rail.modeForNew": "Yeni istasyon ve raylar için tür",
   "rail.mode.long_distance_rail": "Uzun mesafe treni",
@@ -231,7 +230,6 @@ export const editorsTr = {
   "rail.trackworkAt": "{id} kesişimindeki üstyapı",
   "rail.diamond": "Kruvazman",
   "rail.turnSlip": "İngiliz makasını çevir",
-
   "rail.stationN": "İstasyon {id}",
   "rail.line.title": "Seferler",
   "rail.line.intro":
@@ -326,7 +324,6 @@ export const editorsTr = {
   "rail.access.shortAt": "{name}: peron {platform}, gereken {needed}",
   "rail.access.platformMm": "Peron {value} mm",
   "rail.access.floorMm": "Tren tabanı {value} mm",
-
   "rail.hint.select":
     "Düzenlemek için istasyon, ray, makas veya sinyale tıklayın. İstasyonları ve ray noktalarını taşımak için sürükleyin; makasları ve sinyalleri rayları boyunca sürükleyin.",
   "rail.hint.station":
@@ -382,7 +379,6 @@ export const editorsTr = {
   "rail.handle.rotateHint": "İstasyonu döndürmek için sürükleyin",
   "rail.handle.leadHint": "Bağlantıdan çıkan düz bölümü uzatmak veya kısaltmak için sürükleyin",
   "rail.handle.moveHint": "Taşımak için sürükleyin, seçmek için tıklayın",
-
   "rail.tools": "Raylı araçlar",
   "rail.tool.select": "Seç ve taşı",
   "rail.tool.station": "İstasyon",
@@ -395,7 +391,6 @@ export const editorsTr = {
   "rail.osmUnauthorised": "Mevcut demiryollarını yüklemek için oturum açın.",
   "rail.osmInvalidTile": "Geçersiz karo",
   "rail.osmUnavailable": "OpenStreetMap demiryolu verileri şu anda kullanılamıyor.",
-
   "street.kind.via": "Ara nokta",
   "street.kind.viaTitle": "Ara nokta: yalnızca güzergâhı şekillendirir, yolcu yok",
   "street.kind.stop": "Durak",
@@ -776,7 +771,6 @@ export const editorsTr = {
   "schematic.count.other": "{count} hat",
   "schematic.stationCount.one": "{count} istasyon",
   "schematic.stationCount.other": "{count} istasyon",
-
   "station.features": "Donanım",
   "station.symbol.step_free": "Basamaksız erişim",
   "station.symbol.ramp": "Rampa",
@@ -873,7 +867,6 @@ export const editorsTr = {
   "schematic.row.gradient": "İstasyonlar arası eğim: ortalama ve en dik {step} m",
   "schematic.gradientMax": "en çok {n}",
   "schematic.percent": "%{n}",
-
   "noise.title": "Gürültü",
   "noise.showBand": "Gürültü bandını göster",
   "noise.indicator": "Gürültü göstergesi",
@@ -1584,7 +1577,6 @@ export const editorsTr = {
     "Hattın seviyeleri ve rampalarından yükseklikler, sokak seviyesine göre (burada arazi yükseklikleri yüklenmedi).",
   "rail.profileLegend":
     "Düz çizgi: ray üstü. Kesikli: arazi (Copernicus GLO-30, yumuşatılmış). Yükseklikler bir yüzey modelinden, ±4 m.",
-
   "walk.title": "Durağa yürüme",
   "walk.intro":
     "Hatların çevresindeki alanın ne kadarının bir durağa veya istasyona sokaklar ve yaya yolları üzerinden kısa yürüme mesafesinde olduğu; her sinyalli geçitte bekleme dahil.",
@@ -1653,4 +1645,7 @@ export const editorsTr = {
   "spacing.onFootHint":
     "İşaretli duraklar arasındaki yürüme mesafesini eklemek için yukarıda yürüme kapsamını hesaplayın.",
   "kit.savedWithProject": "Çizim projeyle birlikte kaydedilir.",
+  "rail.landToBuy": "Arazi satın alınmalı",
+  "rail.landToBuyHint":
+    "Hat, kamuya açık yolların dışından geçer: maliyet tabloları hat boyunca araziyi (tünellerde ve köprülerde değil) ve hattın yer üstünde ulaştığı istasyonların altındaki araziyi, binalar için tazminatla birlikte ekler.",
 } satisfies EditorMessages;

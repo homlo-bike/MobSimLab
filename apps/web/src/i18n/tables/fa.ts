@@ -452,4 +452,10 @@ export const tablesFa = {
   "cost.stage.strategic": "راهبردی",
   "cost.stage.concept": "طرح مفهومی",
   "cost.stage.pre_tender": "پیش از مناقصه",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "خرید زمین و ملک",
+  "cost.x.landTrack": "زمین در امتداد {name} ({km} کیلومتر خارج از تونل‌ها و پل‌ها)",
+  "cost.x.landStation": "زمین زیر ایستگاه {name}",
+  "cost.note.landNoValue":
+    "زمین مورد نیاز برای خرید برای {count} ریل یا ایستگاه علامت‌خورده کنار گذاشته شد: ارزش زمین در آنجا معلوم نیست. در زبانهٔ GIS برای منطقهٔ آن‌ها ارزش زمین و ساختمان بدهید، یا منتظر تولید ناخالص داخلی سرانهٔ کشور بمانید.",
 } satisfies TablesMessages;

@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Kontingensi menurut tahap desain, tahap pra-tender: porsi P90 dari infrastruktur",
     "appraisal.backcheck.boardings_per_route_km": "Pemeriksaan jumlah penumpang: naik penumpang per km rute pada hari kerja di sistem terbangun (0: tidak ada himpunan acuan)",
     "appraisal.backcheck.boardings_per_vehicle": "Pemeriksaan jumlah penumpang: naik penumpang per kendaraan yang beroperasi pada hari kerja di sistem terbangun (0: tidak ada himpunan acuan)",
-    "benefit.ridership.frequency_elasticity": "Jumlah penumpang: elastisitas frekuensi (perubahan penumpang suatu jalur untuk perubahan keberangkatannya)"
+    "benefit.ridership.frequency_elasticity": "Jumlah penumpang: elastisitas frekuensi (perubahan penumpang suatu jalur untuk perubahan keberangkatannya)",
+    "cost.land.width_double_m": "Pembelian tanah dan properti: lebar tanah yang dibeli di sepanjang rel ganda",
+    "cost.land.width_single_m": "Pembelian tanah dan properti: lebar tanah yang dibeli di sepanjang rel tunggal",
+    "cost.land.compensation_share": "Pembelian tanah dan properti: bangunan dan kompensasi lain di atas nilai tanah"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

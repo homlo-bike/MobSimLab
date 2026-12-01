@@ -6,7 +6,6 @@ export const editorsKo = {
   "severity.warning": "경고",
   "severity.info": "참고",
   "severity.ok": "OK",
-
   "rail.title": "철도",
   "rail.modeForNew": "새 역과 선로의 교통수단",
   "rail.mode.long_distance_rail": "장거리 철도",
@@ -228,7 +227,6 @@ export const editorsKo = {
   "rail.trackworkAt": "교차 {id}의 궤도 구조",
   "rail.diamond": "다이아몬드",
   "rail.turnSlip": "슬립 스위치 방향 바꾸기",
-
   "rail.stationN": "역 {id}",
   "rail.line.title": "운행 계통",
   "rail.line.intro":
@@ -320,7 +318,6 @@ export const editorsKo = {
   "rail.access.shortAt": "{name}: 승강장 {platform}, 필요 {needed}",
   "rail.access.platformMm": "승강장 {value} mm",
   "rail.access.floorMm": "열차 바닥 {value} mm",
-
   "rail.hint.select":
     "역, 선로, 분기기, 신호기를 클릭해 편집합니다. 역과 선로의 점은 드래그로 옮기고, 분기기와 신호기는 선로를 따라 드래그합니다.",
   "rail.hint.station": "지도를 클릭해 역을 배치한 다음 드래그해 위치와 방향을 조정합니다.",
@@ -371,7 +368,6 @@ export const editorsKo = {
   "rail.handle.rotateHint": "드래그해 역 회전",
   "rail.handle.leadHint": "드래그해 연결부에서 나오는 직선 구간 길이 조정",
   "rail.handle.moveHint": "드래그로 이동, 클릭으로 선택",
-
   "rail.tools": "철도 도구",
   "rail.tool.select": "선택 및 이동",
   "rail.tool.station": "역",
@@ -384,7 +380,6 @@ export const editorsKo = {
   "rail.osmUnauthorised": "기존 철도를 불러오려면 로그인하세요.",
   "rail.osmInvalidTile": "잘못된 타일",
   "rail.osmUnavailable": "OpenStreetMap 철도 데이터를 지금 사용할 수 없습니다.",
-
   "street.kind.via": "경유",
   "street.kind.viaTitle": "경유점: 경로 모양만 정하며 승하차는 없습니다",
   "street.kind.stop": "정류장",
@@ -757,7 +752,6 @@ export const editorsKo = {
   "schematic.stripAria": "{line} 노선 띠 지도",
   "schematic.count.other": "노선 {count}개",
   "schematic.stationCount.other": "역 {count}개",
-
   "station.features": "시설",
   "station.symbol.step_free": "무단차 접근",
   "station.symbol.ramp": "경사로",
@@ -850,7 +844,6 @@ export const editorsKo = {
   "schematic.row.gradient": "역 간 경사: 평균과 가장 가파른 {step} m",
   "schematic.gradientMax": "최대 {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "소음",
   "noise.showBand": "소음 띠 표시",
   "noise.indicator": "소음 지표",
@@ -1543,7 +1536,6 @@ export const editorsKo = {
     "선로의 레벨과 경사 구간에 따른 높이, 도로면 기준 (여기서는 지형 고도를 불러오지 않음).",
   "rail.profileLegend":
     "실선: 레일 윗면. 점선: 지면(Copernicus GLO-30, 평활화). 높이는 지표 모델 기준, ±4 m.",
-
   "walk.title": "정류장까지 걷기",
   "walk.intro":
     "노선 주변 지역 중 도로와 보행로를 따라 정류장이나 역까지 짧게 걸어갈 수 있는 비율입니다. 신호 횡단보도마다 대기 시간을 포함합니다.",
@@ -1607,4 +1599,7 @@ export const editorsKo = {
   "spacing.straight": "역 사이를 직선으로 측정했습니다.",
   "spacing.onFootHint": "위에서 도보 접근성을 계산하면 표시된 정류장 사이의 도보 거리가 추가됩니다.",
   "kit.savedWithProject": "도면은 프로젝트와 함께 저장됩니다.",
+  "rail.landToBuy": "토지 매입 필요",
+  "rail.landToBuyHint":
+    "이 선로는 공공 도로 밖을 지납니다. 비용 표는 선로를 따라 있는 토지(터널이나 교량 구간 제외)와 지상에서 닿는 역 아래의 토지를 건물 보상과 함께 더합니다.",
 } satisfies EditorMessages;

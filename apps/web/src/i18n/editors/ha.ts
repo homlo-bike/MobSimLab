@@ -6,7 +6,6 @@ export const editorsHa = {
   "severity.warning": "Gargaɗi",
   "severity.info": "Bayani",
   "severity.ok": "Lafiya",
-
   "rail.title": "Layin dogo",
   "rail.modeForNew": "Nau'i don sababbin tashoshi da dogo",
   "rail.mode.long_distance_rail": "Tsakanin birane",
@@ -248,7 +247,6 @@ export const editorsHa = {
   "rail.trackworkAt": "Aikin dogo a mahaɗa {id}",
   "rail.diamond": "Lu'u-lu'u",
   "rail.turnSlip": "Juya makunnin zamewa zuwa ɗayan gefe",
-
   "rail.stationN": "Tasha {id}",
   "rail.line.title": "Layukan sabis",
   "rail.line.intro":
@@ -344,7 +342,6 @@ export const editorsHa = {
   "rail.access.shortAt": "{name}: dandamali {platform}, ana buƙatar {needed}",
   "rail.access.platformMm": "Dandamali mm {value}",
   "rail.access.floorMm": "Ƙasan jirgi mm {value}",
-
   "rail.hint.select":
     "Danna tasha, dogo, makunni ko alama don gyara ta. Ja tashoshi da wuraren dogo; ja makunni ko alama a kan dogonsa.",
   "rail.hint.station": "Danna taswira don sanya tasha. Sannan ja ta zuwa wurinta ka juya ta.",
@@ -396,7 +393,6 @@ export const editorsHa = {
   "rail.handle.rotateHint": "Ja don juya tasha",
   "rail.handle.leadHint": "Ja don tsawaita ko taƙaita miƙaƙƙen sashe daga haɗin",
   "rail.handle.moveHint": "Ja don matsarwa; danna don zaɓa",
-
   "rail.tools": "Kayan aikin dogo",
   "rail.tool.select": "Zaɓa ka matsar",
   "rail.tool.station": "Tasha",
@@ -409,7 +405,6 @@ export const editorsHa = {
   "rail.osmUnauthorised": "Shiga don loda dogon da ake da su.",
   "rail.osmInvalidTile": "Tayil mara inganci",
   "rail.osmUnavailable": "Dogon OpenStreetMap ba su samuwa yanzu.",
-
   "street.kind.via": "Ta hanyar",
   "street.kind.viaTitle": "Wurin wucewa: yana tsara hanya, babu fasinjoji",
   "street.kind.stop": "Tasha",
@@ -788,7 +783,6 @@ export const editorsHa = {
   "schematic.count.other": "layuka {count}",
   "schematic.stationCount.one": "tasha {count}",
   "schematic.stationCount.other": "tashoshi {count}",
-
   "station.features": "Kayan aiki",
   "station.symbol.step_free": "Shiga ba tare da matakala ba",
   "station.symbol.ramp": "Gangara",
@@ -884,7 +878,6 @@ export const editorsHa = {
   "schematic.row.gradient": "Gangara tsakanin tashoshi: matsakaici da m {step} mafi tsauri",
   "schematic.gradientMax": "mafi yawa {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Hayaniya",
   "noise.showBand": "Nuna yankin hayaniya",
   "noise.indicator": "Ma'aunin hayaniya",
@@ -1613,7 +1606,6 @@ export const editorsHa = {
     "Tsayi daga matakai da gangaren layin, idan aka kwatanta da matakin titi (ba a loda tsayin ƙasa a nan ba).",
   "rail.profileLegend":
     "Cikakken layi: saman ƙarfe. Layin tsinke: ƙasa (Copernicus GLO-30, an daidaita). Tsayi daga samfurin saman ƙasa, ±4 m.",
-
   "walk.title": "Tafiya zuwa tasha",
   "walk.intro":
     "Yawan yankin da ke kewaye da layukan da ke cikin ɗan gajeren tafiya daga tasha, ta tituna da hanyoyin masu tafiya, tare da jira a kowace mahadar fitila.",
@@ -1682,4 +1674,7 @@ export const editorsHa = {
   "spacing.onFootHint":
     "Ƙididdige isa da ƙafa a sama don ƙara nisan tafiya tsakanin tasoshin da aka yi wa alama.",
   "kit.savedWithProject": "Ana adana zanen tare da aikin.",
+  "rail.landToBuy": "Yana buƙatar sayen ƙasa",
+  "rail.landToBuyHint":
+    "Dogon yana wucewa a wajen hanyoyin jama'a: teburan kuɗi suna ƙara ƙasar da ke gefensa (ba a cikin rami ko kan gada ba) da ƙarƙashin tashoshin da yake kaiwa a saman ƙasa, tare da diyya ga gine-gine.",
 } satisfies EditorMessages;

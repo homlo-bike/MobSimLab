@@ -341,7 +341,8 @@
     "9c60fcce": "baholash: soya ish haqi",
     "804dea0a": "qurilish xarajati: kutilmagan xarajatlar",
     "7b28c03a": "baholash: yo‘lovchilar sonini tekshirish",
-    "f09e4e51": "talab hisobining yo‘lovchilar soni: hisobdan keyin jadvali o‘zgargan liniyalar"
+    "f09e4e51": "talab hisobining yo‘lovchilar soni: hisobdan keyin jadvali o‘zgargan liniyalar",
+    "7cec7f07": "qurilish xarajati: yer va mulkni sotib olish"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1211,6 +1212,9 @@
     "e89e4136": "Bu transport turi uchun qurilgan tizimlardan havola to‘plami hali o‘qilmagan, shuning uchun uning liniyalarida tekshiruv ko‘rsatilmaydi. Liniyalarni tekshirish uchun loyihaga o‘xshash qurilgan tizimlardan quyi va yuqori qiymat kiriting.",
     "56506abe": "Kogdenko (2011, 44, 53, 61–62-bet): kuniga marshrut kilometriga taxminan Jakarta-da 1 800, Beijing-da 2 900 va Delhi-da 8 300 chiqish. Quyi va yuqori qiymat uch tizimning eng kichik va eng katta qiymati, statistik oraliq emas; ulardan tashqaridagi natija havola to‘plamidagi hech bir tizimga o‘xshamaydi, noto‘g‘ri emas.",
     "b377f525": "Sida Evaluation 06/38 (2006, 21-bet): Dhaka-dagi BRTC avtobuslarida kuniga avtobusga taxminan 950 chiqish. Bu bitta tizim, shuning uchun quyi va yuqori qiymat shu qiymat: ularni loyihaga o‘xshash tizimlar bilan kengaytiring.",
-    "00f8dc73": "Levinson va hamkasblari, Fundamentals of Transportation, 4.1 Transit demand, 106-bet, xizmat chastotasi uchun +0,5, yo‘lkira uchun −0,3 beradi. Quyi va yuqori qiymat tarqoqlik bahosi va manbadan o‘qilmagan (TCRP Report 95 o‘qiladigan asosiy manba). Ish kuni reyslari talab hisobidan keyin o‘zgargan liniya o‘z yo‘lovchilar soni × (hozirgi reyslar / hisobdagi reyslar) ^ elastiklik qiymatini oladi, talab modeli qayta ishga tushirilguncha."
+    "00f8dc73": "Levinson va hamkasblari, Fundamentals of Transportation, 4.1 Transit demand, 106-bet, xizmat chastotasi uchun +0,5, yo‘lkira uchun −0,3 beradi. Quyi va yuqori qiymat tarqoqlik bahosi va manbadan o‘qilmagan (TCRP Report 95 o‘qiladigan asosiy manba). Ish kuni reyslari talab hisobidan keyin o‘zgargan liniya o‘z yo‘lovchilar soni × (hozirgi reyslar / hisobdagi reyslar) ^ elastiklik qiymatini oladi, talab modeli qayta ishga tushirilguncha.",
+    "f540908e": "Bir-biridan taxminan 4 m masofadagi ikki yoʻl, ularning gabariti, drenaj, toʻsiqlar va bir tomondagi xizmat yoʻli: tekis yerda taxminan 12–15 m, ustun yoki chuqurliklarda koʻproq. Faqat rejalashtiruvchi yer sotib olish kerak deb belgilagan yoʻllarda hisoblanadi, tunnel va koʻpriklarda emas.",
+    "c206aff8": "Gabariti, drenaji, toʻsiqlari va xizmat yoʻli bilan bir yoʻl: qoʻsh yoʻldan taxminan 4 m kam.",
+    "cab2a156": "Kim et al. (2020, 5-bet): texnik-iqtisodiy asoslarda inshootlar uchun kompensatsiya yer xarajati ustiga taxminan 10–20 % ni tashkil etadi."
   }
 }

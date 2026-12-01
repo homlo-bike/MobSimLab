@@ -6,7 +6,6 @@ export const editorsUr = {
   "severity.warning": "انتباہ",
   "severity.info": "معلومات",
   "severity.ok": "ٹھیک ہے",
-
   "rail.title": "ریلوے",
   "rail.modeForNew": "نئے اسٹیشنوں اور پٹریوں کا ذریعہ",
   "rail.mode.long_distance_rail": "طویل فاصلے کی ریل",
@@ -247,7 +246,6 @@ export const editorsUr = {
   "rail.trackworkAt": "کراسنگ {id} پر پٹری کا کام",
   "rail.diamond": "ڈائمنڈ",
   "rail.turnSlip": "سلپ سوئچ دوسری طرف گھمائیں",
-
   "rail.stationN": "اسٹیشن {id}",
   "rail.line.title": "سروس لائنیں",
   "rail.line.intro":
@@ -342,7 +340,6 @@ export const editorsUr = {
   "rail.access.shortAt": "{name}: پلیٹ فارم {platform}، درکار {needed}",
   "rail.access.platformMm": "پلیٹ فارم {value} ملی میٹر",
   "rail.access.floorMm": "ٹرین کا فرش {value} ملی میٹر",
-
   "rail.hint.select":
     "ترمیم کے لیے اسٹیشن، پٹری، سوئچ یا سگنل پر کلک کریں۔ اسٹیشن اور پٹری کے نقطے کھینچیں؛ سوئچ یا سگنل کو اس کی پٹری کے ساتھ کھینچیں۔",
   "rail.hint.station": "اسٹیشن رکھنے کے لیے نقشے پر کلک کریں۔ پھر اسے جگہ پر کھینچیں اور گھمائیں۔",
@@ -394,7 +391,6 @@ export const editorsUr = {
   "rail.handle.rotateHint": "اسٹیشن گھمانے کے لیے کھینچیں",
   "rail.handle.leadHint": "جوڑ سے سیدھا حصہ لمبا یا چھوٹا کرنے کے لیے کھینچیں",
   "rail.handle.moveHint": "ہلانے کے لیے کھینچیں؛ منتخب کرنے کے لیے کلک کریں",
-
   "rail.tools": "ریلوے کے آلات",
   "rail.tool.select": "منتخب کریں اور ہلائیں",
   "rail.tool.station": "اسٹیشن",
@@ -407,7 +403,6 @@ export const editorsUr = {
   "rail.osmUnauthorised": "موجودہ ریلوے لوڈ کرنے کے لیے سائن اِن کریں۔",
   "rail.osmInvalidTile": "غلط ٹائل",
   "rail.osmUnavailable": "OpenStreetMap ریلوے ابھی دستیاب نہیں۔",
-
   "street.kind.via": "راستے سے",
   "street.kind.viaTitle": "راستے کا نقطہ: راستے کو شکل دیتا ہے، کوئی مسافر نہیں",
   "street.kind.stop": "اسٹاپ",
@@ -787,7 +782,6 @@ export const editorsUr = {
   "schematic.count.other": "{count} لائنیں",
   "schematic.stationCount.one": "{count} اسٹیشن",
   "schematic.stationCount.other": "{count} اسٹیشن",
-
   "station.features": "سہولیات",
   "station.symbol.step_free": "بغیر سیڑھی رسائی",
   "station.symbol.ramp": "ڈھلوان",
@@ -882,7 +876,6 @@ export const editorsUr = {
   "schematic.row.gradient": "اسٹیشنوں کے درمیان ڈھلان: اوسط اور سب سے تیز {step} میٹر",
   "schematic.gradientMax": "زیادہ سے زیادہ {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "شور",
   "noise.showBand": "شور کی پٹی دکھائیں",
   "noise.indicator": "شور کا اشاریہ",
@@ -1595,7 +1588,6 @@ export const editorsUr = {
     "پٹری کی سطحوں اور ڈھلوانوں سے اونچائیاں، گلی کی سطح کے لحاظ سے (یہاں زمین کی اونچائیاں لوڈ نہیں ہوئیں)۔",
   "rail.profileLegend":
     "مسلسل: ریل کی سطح۔ ٹوٹی لکیر: زمین (Copernicus GLO-30، ہموار)۔ بلندیاں سطحی ماڈل سے، ±4 میٹر۔",
-
   "walk.title": "اسٹاپ تک پیدل",
   "walk.intro":
     "لائنوں کے آس پاس کے علاقے کا کتنا حصہ کسی اسٹاپ یا اسٹیشن سے سڑکوں اور فٹ پاتھوں کے ذریعے مختصر پیدل فاصلے پر ہے، ہر سگنل والی کراسنگ پر انتظار سمیت۔",
@@ -1663,4 +1655,7 @@ export const editorsUr = {
   "spacing.onFootHint":
     "نشان زدہ اسٹاپوں کے درمیان پیدل فاصلہ شامل کرنے کے لیے اوپر پیدل رسائی کا حساب لگائیں۔",
   "kit.savedWithProject": "ڈرائنگ منصوبے کے ساتھ محفوظ ہوتی ہے۔",
+  "rail.landToBuy": "زمین خریدنا ضروری ہے",
+  "rail.landToBuyHint":
+    "پٹری عوامی سڑکوں سے باہر چلتی ہے: لاگت کے جدول اس کے ساتھ زمین (سرنگوں یا پلوں پر نہیں) اور ان اسٹیشنوں کے نیچے زمین شامل کرتے ہیں جن تک وہ زمین کی سطح پر پہنچتی ہے، عمارتوں کے معاوضے کے ساتھ۔",
 } satisfies EditorMessages;

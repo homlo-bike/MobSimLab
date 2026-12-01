@@ -341,7 +341,8 @@
     "9c60fcce": "Bewertung: Schattenlohn",
     "804dea0a": "Baukosten: Reserve",
     "7b28c03a": "Bewertung: Plausibilitätsprüfung der Fahrgastzahl",
-    "f09e4e51": "Nachfragelauf-Fahrgastzahl: Linien, deren Fahrplan sich seit dem Lauf geändert hat"
+    "f09e4e51": "Nachfragelauf-Fahrgastzahl: Linien, deren Fahrplan sich seit dem Lauf geändert hat",
+    "7cec7f07": "Baukosten: Grund- und Immobilienerwerb"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1211,6 +1212,9 @@
     "e89e4136": "Für diese Verkehrsart wurde noch keine Vergleichsmenge aus gebauten Systemen eingelesen, daher zeigen ihre Linien keine Prüfung. Geben Sie einen unteren und oberen Wert aus gebauten Systemen wie dem Projekt ein, um die Linien daran zu prüfen.",
     "56506abe": "Kogdenko (2011, S. 44, 53, 61–62): etwa 1.800 Einstiege je Streckenkilometer und Tag in Jakarta, 2.900 in Beijing und 8.300 in Delhi. Unterer und oberer Wert sind der niedrigste und der höchste der drei Systeme, keine statistische Spanne; ein Ergebnis außerhalb gleicht keinem System der Vergleichsmenge, es ist nicht falsch.",
     "b377f525": "Sida Evaluation 06/38 (2006, S. 21): etwa 950 Einstiege je Bus und Tag bei den BRTC-Bussen in Dhaka. Das ist ein einziges System, daher sind unterer und oberer Wert dieser Wert: Weiten Sie sie mit Systemen wie dem Projekt.",
-    "00f8dc73": "Levinson und Kollegen, Fundamentals of Transportation, 4.1 Transit demand, S. 106, geben +0,5 für die Bedienungshäufigkeit an, neben −0,3 für den Fahrpreis. Unterer und oberer Wert sind eine Schätzung der Streuung und nicht einer Quelle entnommen (TCRP Report 95 ist die zu lesende Primärquelle). Eine Linie, deren Werktagsabfahrten sich seit dem Nachfragelauf geändert haben, erhält ihre Fahrgastzahl × (Abfahrten jetzt / Abfahrten im Lauf) ^ Elastizität, bis das Nachfragemodell erneut ausgeführt wird."
+    "00f8dc73": "Levinson und Kollegen, Fundamentals of Transportation, 4.1 Transit demand, S. 106, geben +0,5 für die Bedienungshäufigkeit an, neben −0,3 für den Fahrpreis. Unterer und oberer Wert sind eine Schätzung der Streuung und nicht einer Quelle entnommen (TCRP Report 95 ist die zu lesende Primärquelle). Eine Linie, deren Werktagsabfahrten sich seit dem Nachfragelauf geändert haben, erhält ihre Fahrgastzahl × (Abfahrten jetzt / Abfahrten im Lauf) ^ Elastizität, bis das Nachfragemodell erneut ausgeführt wird.",
+    "f540908e": "Zwei Gleise im Abstand von etwa 4 m, ihr Lichtraumprofil, Entwässerung, Zäune und ein Wartungsweg auf einer Seite: etwa 12–15 m im ebenen Gelände, mehr mit Dämmen oder Einschnitten. Nur bei Gleisen gezählt, die die Planenden als Gleise mit Grunderwerb markieren, und nicht in Tunneln oder auf Brücken.",
+    "c206aff8": "Ein Gleis mit Lichtraumprofil, Entwässerung, Zäunen und einem Wartungsweg: etwa 4 m weniger als bei einem zweigleisigen Gleis.",
+    "cab2a156": "Kim et al. (2020, S. 5): Die Entschädigung für Bauwerke beträgt in Machbarkeitsstudien etwa 10–20 % zusätzlich zu den Grundkosten."
   }
 }

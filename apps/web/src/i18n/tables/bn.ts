@@ -456,4 +456,10 @@ export const tablesBn = {
   "cost.stage.strategic": "কৌশলগত",
   "cost.stage.concept": "ধারণা",
   "cost.stage.pre_tender": "দরপত্রপূর্ব",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "জমি ও সম্পত্তি ক্রয়",
+  "cost.x.landTrack": "{name} বরাবর জমি (সুড়ঙ্গ ও সেতুর বাইরে {km} কিমি)",
+  "cost.x.landStation": "{name} স্টেশনের নিচের জমি",
+  "cost.note.landNoValue":
+    "চিহ্নিত {count}টি রেললাইন বা স্টেশনের জন্য কেনার জমি বাদ দেওয়া হয়েছে: সেখানে জমির মূল্য জানা নেই। GIS ট্যাবে তাদের অঞ্চলে জমি ও ভবনের মূল্য দিন, অথবা দেশের মাথাপিছু GDP-র জন্য অপেক্ষা করুন।",
 } satisfies TablesMessages;

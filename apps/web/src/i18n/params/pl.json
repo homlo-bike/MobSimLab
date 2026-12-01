@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Rezerwa według etapu projektowania, etap przedprzetargowy: udział P90 infrastruktury",
     "appraisal.backcheck.boardings_per_route_km": "Kontrola liczby pasażerów: wsiadania na km trasy w dzień roboczy w zbudowanych systemach (0: brak zbioru odniesienia)",
     "appraisal.backcheck.boardings_per_vehicle": "Kontrola liczby pasażerów: wsiadania na pojazd w służbie w dzień roboczy w zbudowanych systemach (0: brak zbioru odniesienia)",
-    "benefit.ridership.frequency_elasticity": "Liczba pasażerów: elastyczność względem częstotliwości (zmiana liczby pasażerów linii przy zmianie jej odjazdów)"
+    "benefit.ridership.frequency_elasticity": "Liczba pasażerów: elastyczność względem częstotliwości (zmiana liczby pasażerów linii przy zmianie jej odjazdów)",
+    "cost.land.width_double_m": "Zakup gruntów i nieruchomości: szerokość kupowanego gruntu wzdłuż toru dwutorowego",
+    "cost.land.width_single_m": "Zakup gruntów i nieruchomości: szerokość kupowanego gruntu wzdłuż toru jednotorowego",
+    "cost.land.compensation_share": "Zakup gruntów i nieruchomości: budynki i inne odszkodowania ponad wartość gruntu"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

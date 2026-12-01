@@ -456,4 +456,10 @@ export const tablesUr = {
   "cost.stage.strategic": "حکمتِ عملی",
   "cost.stage.concept": "تصور",
   "cost.stage.pre_tender": "ٹینڈر سے پہلے",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "زمین اور جائیداد کی خریداری",
+  "cost.x.landTrack": "{name} کے ساتھ زمین ({km} کلومیٹر سرنگوں اور پلوں سے باہر)",
+  "cost.x.landStation": "اسٹیشن {name} کے نیچے زمین",
+  "cost.note.landNoValue":
+    "نشان زد {count} پٹریوں یا اسٹیشنوں کے لیے خریدی جانے والی زمین شامل نہیں کی گئی: وہاں زمین کی قیمت معلوم نہیں۔ GIS ٹیب میں ان کے علاقے کو زمین اور عمارت کی قیمت دیں، یا ملک کی فی کس GDP کا انتظار کریں۔",
 } satisfies TablesMessages;

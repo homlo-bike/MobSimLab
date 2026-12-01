@@ -851,4 +851,6 @@ export const economicsZh = {
   "apr.bc.noRange": "无参照集",
   "apr.bc.above": "高于参照集中所有已建的{mode}",
   "apr.bc.below": "低于参照集中所有已建的{mode}",
+  "apr.in.input.contingency": "按设计阶段的不可预见费（成本表）",
+  "apr.in.input.land": "土地和房产购置（成本表）",
 } satisfies EconomicsMessages;

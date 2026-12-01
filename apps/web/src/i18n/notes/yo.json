@@ -341,7 +341,8 @@
     "9c60fcce": "ìgbéléwọ̀n: owó oṣù òjìji",
     "804dea0a": "iye owó ìkọ́lé: owó àìròtẹ́lẹ̀",
     "7b28c03a": "ìgbéléwọ̀n: àyẹ̀wò iye àwọn arìnrìn-àjò",
-    "f09e4e51": "iye àwọn arìnrìn-àjò ìṣiṣẹ́ ìbéèrè: àwọn ọ̀nà tí àkókò wọn ti yípadà láti ìgbà ìṣiṣẹ́ náà"
+    "f09e4e51": "iye àwọn arìnrìn-àjò ìṣiṣẹ́ ìbéèrè: àwọn ọ̀nà tí àkókò wọn ti yípadà láti ìgbà ìṣiṣẹ́ náà",
+    "7cec7f07": "iye owó ìkọ́lé: rírà ilẹ̀ àti dúkìá"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1211,6 +1212,9 @@
     "e89e4136": "A kò tíì ka àkójọ ìtọ́kasí láti inú àwọn ètò tí a ti kọ́ fún irú ìrìnnà yìí, nítorí náà àwọn ọ̀nà rẹ̀ kò fi àyẹ̀wò hàn. Tẹ iye ìsàlẹ̀ àti òkè láti inú àwọn ètò tí a ti kọ́ tí ó dà bí iṣẹ́ náà láti ṣe àyẹ̀wò àwọn ọ̀nà rẹ̀.",
     "56506abe": "Kogdenko (2011, ojú ìwé 44, 53, 61–62): nǹkan bí ìgòkè 1,800 fún km ọ̀nà kan lójúmọ́ ní Jakarta, 2,900 ní Beijing àti 8,300 ní Delhi. Ìsàlẹ̀ àti òkè ni èyí tí ó kéré jù àti èyí tí ó tóbi jù nínú àwọn ètò mẹ́ta náà, kì í ṣe ààlà ìṣirò; àbájáde lẹ́yìn wọn kò jọ ètò kankan nínú àkójọ ìtọ́kasí, kì í ṣe àṣìṣe.",
     "b377f525": "Sida Evaluation 06/38 (2006, ojú ìwé 21): nǹkan bí ìgòkè 950 fún bọ́ọ̀sì kan lójúmọ́ lórí àwọn bọ́ọ̀sì BRTC ní Dhaka. Ètò kan ni, nítorí náà ìsàlẹ̀ àti òkè ni iye náà: fẹ̀ wọ́n pẹ̀lú àwọn ètò tí ó dà bí iṣẹ́ náà.",
-    "00f8dc73": "Levinson àti àwọn ẹlẹgbẹ́, Fundamentals of Transportation, 4.1 Transit demand, ojú ìwé 106, fún +0.5 fún ìgbà tí iṣẹ́ ń ṣiṣẹ́, lẹ́gbẹ̀ẹ́ −0.3 fún owó ọkọ̀. Ìsàlẹ̀ àti òkè jẹ́ ìdíwọ̀n ìtànkálẹ̀ a kò sì ka wọ́n láti orísun kan (TCRP Report 95 ni orísun àkọ́kọ́ láti kà). Ọ̀nà tí ìgbéra ọjọ́ iṣẹ́ rẹ̀ ti yípadà láti ìṣiṣẹ́ ìbéèrè ń gba iye àwọn arìnrìn-àjò rẹ̀ × (ìgbéra nísinsin yìí / ìgbéra nínú ìṣiṣẹ́) ^ ìrọ̀rùn, títí a ó fi tún ṣe àpẹẹrẹ ìbéèrè."
+    "00f8dc73": "Levinson àti àwọn ẹlẹgbẹ́, Fundamentals of Transportation, 4.1 Transit demand, ojú ìwé 106, fún +0.5 fún ìgbà tí iṣẹ́ ń ṣiṣẹ́, lẹ́gbẹ̀ẹ́ −0.3 fún owó ọkọ̀. Ìsàlẹ̀ àti òkè jẹ́ ìdíwọ̀n ìtànkálẹ̀ a kò sì ka wọ́n láti orísun kan (TCRP Report 95 ni orísun àkọ́kọ́ láti kà). Ọ̀nà tí ìgbéra ọjọ́ iṣẹ́ rẹ̀ ti yípadà láti ìṣiṣẹ́ ìbéèrè ń gba iye àwọn arìnrìn-àjò rẹ̀ × (ìgbéra nísinsin yìí / ìgbéra nínú ìṣiṣẹ́) ^ ìrọ̀rùn, títí a ó fi tún ṣe àpẹẹrẹ ìbéèrè.",
+    "f540908e": "Ojú irin méjì tí ó jìnnà sí ara wọn tó 4 m, àyè ìkọ́lé wọn, ọ̀nà omi, ọgbà àti ọ̀nà iṣẹ́ ní ẹ̀gbẹ́ kan: nǹkan bí 12–15 m lórí ilẹ̀ títẹ́jú, ó pọ̀ síi pẹ̀lú ìtẹ̀dó tàbí gígé. A ń ka á nìkan lórí àwọn ojú irin tí olùgbérò fi àmì sí gẹ́gẹ́ bí èyí tí ó nílò kí a ra ilẹ̀, kì í ṣe nínú ihò abẹ́lẹ̀ tàbí lórí afárá.",
+    "c206aff8": "Ojú irin kan pẹ̀lú àyè ìkọ́lé rẹ̀, ọ̀nà omi, ọgbà àti ọ̀nà iṣẹ́: nǹkan bí 4 m dín sí ojú irin méjì.",
+    "cab2a156": "Kim et al. (2020, ojú ìwé 5): ìdáràn fún àwọn ilé jẹ́ nǹkan bí 10–20 % lókè iye owó ilẹ̀ nínú àwọn ìwádìí ṣíṣeéṣe."
   }
 }

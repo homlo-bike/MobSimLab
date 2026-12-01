@@ -924,4 +924,6 @@ export const economicsPl = {
   "apr.bc.noRange": "brak zbioru odniesienia",
   "apr.bc.above": "Powyżej każdego zbudowanego systemu {mode} w zbiorze odniesienia",
   "apr.bc.below": "Poniżej każdego zbudowanego systemu {mode} w zbiorze odniesienia",
+  "apr.in.input.contingency": "Rezerwa na nieprzewidziane według etapu projektu (tabele kosztów)",
+  "apr.in.input.land": "Zakup gruntów i nieruchomości (tabele kosztów)",
 } satisfies EconomicsMessages;

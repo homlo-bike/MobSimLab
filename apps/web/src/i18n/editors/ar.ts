@@ -9,7 +9,6 @@ export const editorsAr = {
   "severity.warning": "تحذير",
   "severity.info": "ملاحظة",
   "severity.ok": "سليم",
-
   "rail.title": "السكك الحديدية",
   "rail.modeForNew": "النمط للمحطات والسكك الجديدة",
   "rail.mode.long_distance_rail": "قطار المسافات الطويلة",
@@ -279,7 +278,6 @@ export const editorsAr = {
   "rail.trackworkAt": "تجهيزات السكة عند التقاطع {id}",
   "rail.diamond": "تقاطع ماسي",
   "rail.turnSlip": "تدوير المحوّل التقاطعي إلى الجهة الأخرى",
-
   "rail.stationN": "المحطة {id}",
   "rail.line.title": "خطوط الخدمة",
   "rail.line.intro":
@@ -380,7 +378,6 @@ export const editorsAr = {
   "rail.access.shortAt": "{name}: الرصيف {platform}، المطلوب {needed}",
   "rail.access.platformMm": "الرصيف {value} مم",
   "rail.access.floorMm": "أرضية القطار {value} مم",
-
   "rail.hint.select":
     "انقر على محطة أو سكة أو محوّل أو إشارة لتعديلها. اسحب المحطات ونقاط السكة؛ واسحب المحوّل أو الإشارة على طول سكته.",
   "rail.hint.station": "انقر على الخريطة لوضع محطة. ثم اسحبها إلى مكانها وأدِرها.",
@@ -431,7 +428,6 @@ export const editorsAr = {
   "rail.handle.rotateHint": "اسحب لتدوير المحطة",
   "rail.handle.leadHint": "اسحب لإطالة الجزء المستقيم الخارج من نقطة الاتصال أو تقصيره",
   "rail.handle.moveHint": "اسحب للتحريك؛ انقر للتحديد",
-
   "rail.tools": "أدوات السكك الحديدية",
   "rail.tool.select": "تحديد وتحريك",
   "rail.tool.station": "محطة",
@@ -444,7 +440,6 @@ export const editorsAr = {
   "rail.osmUnauthorised": "سجّل الدخول لتحميل السكك الحديدية القائمة.",
   "rail.osmInvalidTile": "مربّع خريطة غير صالح",
   "rail.osmUnavailable": "سكك OpenStreetMap الحديدية غير متاحة حاليًا.",
-
   "street.kind.via": "عبور",
   "street.kind.viaTitle": "نقطة عبور: تحدد المسار، بلا ركاب",
   "street.kind.stop": "موقف",
@@ -549,7 +544,6 @@ export const editorsAr = {
   "street.drawingSource": "رسم أداة السكك الحديدية",
   "street.noiseFlows": "عدد المركبات في الساعة لكل اتجاه",
   "street.dayFrom": "النهار محسوب من فاصل {headway} دقيقة.",
-
   "setup.title": "الشوارع",
   "setup.intro":
     "اضغط على شارع لتُبقي حارات OpenStreetMap أو لتخطّطه بنفسك قسماً بقسم: حارات للسيارات والحافلات والترام والدراجات، وأرصفة، ومواقف، وجزر مرورية، وأشرطة خضراء، وحواجز حماية. يحلّ تخطيطك محلّ OpenStreetMap في أداة خطوط الشوارع ومحرّر السكك ومحاكاة الطرق، لأزمنة الرحلة وفحوص الموثوقية والسلامة.",
@@ -767,7 +761,6 @@ export const editorsAr = {
   "setup.x.parking": "حارة وقوف",
   "setup.x.busMark": "حافلة",
   "setup.x.bikeMark": "دراجة",
-
   "schematic.view.network": "خريطة الشبكة",
   "schematic.view.line": "مخطط الخط",
   "schematic.empty":
@@ -833,7 +826,6 @@ export const editorsAr = {
   "schematic.stationCount.few": "{count} محطات",
   "schematic.stationCount.many": "{count} محطة",
   "schematic.stationCount.other": "{count} محطة",
-
   "station.features": "المرافق",
   "station.symbol.step_free": "دخول بلا درج",
   "station.symbol.ramp": "منحدر",
@@ -930,7 +922,6 @@ export const editorsAr = {
   "schematic.row.gradient": "الانحدار بين المحطات: المتوسط وأشد {step} م انحدارًا",
   "schematic.gradientMax": "حتى {n}",
   "schematic.percent": "{n}٪",
-
   "noise.title": "الضوضاء",
   "noise.showBand": "إظهار نطاق الضوضاء",
   "noise.indicator": "مؤشر الضوضاء",
@@ -1039,7 +1030,6 @@ export const editorsAr = {
   "noise.change": "التغير",
   "noise.exportContours": "تصدير الخطوط الكنتورية (GeoJSON)",
   "noise.exportTable": "تصدير الجدول (CSV)",
-
   "jp.title": "مخطط الرحلات",
   "jp.s": "{n} ث",
   "jp.min": "{n} د",
@@ -1168,7 +1158,6 @@ export const editorsAr = {
   "jp.slopeNote":
     "يُحسب زمن المشي على الانحدار بين طرفيه (دالة توبلر للمشي، مع ارتفاعات التضاريس): المشي صعودًا أو نزولًا شديدًا يستغرق وقتًا أطول.",
   "jp.slopeNoHeights": "لم تُحمَّل ارتفاعات التضاريس، لذلك يُحسب زمن المشي كأنه على أرض مستوية.",
-
   "kit.minSec": "{m} د {s} ث",
   "kit.checks": "الفحوص",
   "kit.issue": "{level}:",
@@ -1341,7 +1330,6 @@ export const editorsAr = {
   "ferry.zoneLimitOf": "حد السرعة في {name}",
   "ferry.kn": "عقدة",
   "ferry.carLater": "عبّارات السيارات لاحقًا.",
-
   "naming.source": "{category}: {name}",
   "naming.cat.transit_station": "محطة نقل",
   "naming.cat.landmark": "معلم",
@@ -1655,7 +1643,6 @@ export const editorsAr = {
     "الارتفاعات من مستويات السكة ومنحدراتها بالنسبة لمستوى الشارع (لم تُحمَّل ارتفاعات التضاريس هنا).",
   "rail.profileLegend":
     "متصل: سطح القضيب. متقطع: الأرض (Copernicus GLO-30، منعّمة). الارتفاعات من نموذج سطح، ±4 م.",
-
   "walk.title": "المشي إلى محطة",
   "walk.intro":
     "ما نسبة المنطقة المحيطة بالخطوط التي تقع على مسافة مشي قصيرة من محطة، عبر الشوارع وممرات المشاة، مع انتظار عند كل معبر بإشارة ضوئية.",
@@ -1720,4 +1707,7 @@ export const editorsAr = {
   "spacing.straight": "مقيسة في خط مستقيم بين المحطات.",
   "spacing.onFootHint": "احسب تغطية المشي أعلاه لإضافة مسافة المشي بين المحطات المعلَّمة.",
   "kit.savedWithProject": "يُحفظ الرسم مع المشروع.",
+  "rail.landToBuy": "تحتاج إلى شراء أرض",
+  "rail.landToBuyHint":
+    "تمر السكة خارج الطرق العامة: تضيف جداول التكاليف الأرض على امتدادها (وليس في الأنفاق أو على الجسور) وتحت المحطات التي تصل إليها فوق سطح الأرض، مع تعويض عن المباني.",
 } satisfies EditorMessages;

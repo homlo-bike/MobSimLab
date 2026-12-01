@@ -6,7 +6,6 @@ export const editorsFa = {
   "severity.warning": "هشدار",
   "severity.info": "نکته",
   "severity.ok": "OK",
-
   "rail.title": "راه‌آهن",
   "rail.modeForNew": "شیوه برای ایستگاه‌ها و ریل‌های جدید",
   "rail.mode.long_distance_rail": "قطار مسافت طولانی",
@@ -232,7 +231,6 @@ export const editorsFa = {
   "rail.trackworkAt": "بستر خط در تقاطع {id}",
   "rail.diamond": "الماسی",
   "rail.turnSlip": "تغییر جهت سوزن لغزشی",
-
   "rail.stationN": "ایستگاه {id}",
   "rail.line.title": "سرویس‌ها",
   "rail.line.intro":
@@ -325,7 +323,6 @@ export const editorsFa = {
   "rail.access.shortAt": "{name}: سکو {platform}، لازم {needed}",
   "rail.access.platformMm": "سکو {value} میلی‌متر",
   "rail.access.floorMm": "کف قطار {value} میلی‌متر",
-
   "rail.hint.select":
     "روی ایستگاه، ریل، سوزن یا علامت کلیک کنید تا ویرایش شود. ایستگاه‌ها و نقاط ریل را بکشید تا جابه‌جا شوند؛ سوزن‌ها و علائم را در طول ریل بکشید.",
   "rail.hint.station": "روی نقشه کلیک کنید تا ایستگاه قرار گیرد، سپس برای تنظیم موقعیت و جهت بکشید.",
@@ -377,7 +374,6 @@ export const editorsFa = {
   "rail.handle.rotateHint": "برای چرخاندن ایستگاه بکشید",
   "rail.handle.leadHint": "برای بلندتر یا کوتاه‌تر کردن بخش مستقیم خروجی از اتصال بکشید",
   "rail.handle.moveHint": "برای جابه‌جایی بکشید، برای انتخاب کلیک کنید",
-
   "rail.tools": "ابزارهای ریلی",
   "rail.tool.select": "انتخاب و جابه‌جایی",
   "rail.tool.station": "ایستگاه",
@@ -390,7 +386,6 @@ export const editorsFa = {
   "rail.osmUnauthorised": "برای بارگیری راه‌آهن‌های موجود وارد شوید.",
   "rail.osmInvalidTile": "کاشی نامعتبر",
   "rail.osmUnavailable": "داده‌های راه‌آهن OpenStreetMap اکنون در دسترس نیست.",
-
   "street.kind.via": "گذر",
   "street.kind.viaTitle": "نقطهٔ گذر: فقط مسیر را شکل می‌دهد، بدون مسافر",
   "street.kind.stop": "ایستگاه",
@@ -773,7 +768,6 @@ export const editorsFa = {
   "schematic.count.other": "{count} خط",
   "schematic.stationCount.one": "{count} ایستگاه",
   "schematic.stationCount.other": "{count} ایستگاه",
-
   "station.features": "امکانات",
   "station.symbol.step_free": "دسترسی بدون پله",
   "station.symbol.ramp": "سطح شیب‌دار",
@@ -869,7 +863,6 @@ export const editorsFa = {
   "schematic.row.gradient": "شیب بین ایستگاه‌ها: میانگین و پرشیب‌ترین {step} متر",
   "schematic.gradientMax": "حداکثر {n}",
   "schematic.percent": "{n}٪",
-
   "noise.title": "صدا",
   "noise.showBand": "نمایش نوار صدا",
   "noise.indicator": "شاخص صدا",
@@ -1568,7 +1561,6 @@ export const editorsFa = {
     "ارتفاع‌ها از ترازها و رمپ‌های خط، نسبت به تراز خیابان (ارتفاع زمین اینجا بارگیری نشده است).",
   "rail.profileLegend":
     "پیوسته: سطح ریل. خط‌چین: زمین (Copernicus GLO-30، هموارشده). ارتفاع‌ها از یک مدل سطح، ±4 متر.",
-
   "walk.title": "پیاده تا ایستگاه",
   "walk.intro":
     "چه بخشی از محدوده‌ی اطراف خطوط در فاصله‌ی پیاده‌روی کوتاه از یک ایستگاه است، از راه خیابان‌ها و پیاده‌روها، با انتظار در هر گذرگاه چراغ‌دار.",
@@ -1636,4 +1628,7 @@ export const editorsFa = {
   "spacing.onFootHint":
     "پوشش پیاده را در بالا محاسبه کنید تا فاصله‌ی پیاده بین ایستگاه‌های علامت‌خورده افزوده شود.",
   "kit.savedWithProject": "نقشه همراه پروژه ذخیره می‌شود.",
+  "rail.landToBuy": "نیاز به خرید زمین دارد",
+  "rail.landToBuyHint":
+    "ریل بیرون از جاده‌های عمومی می‌گذرد: جدول‌های هزینه زمین امتداد آن (نه در تونل یا روی پل) و زیر ایستگاه‌هایی را که روی سطح زمین به آن‌ها می‌رسد، همراه با غرامت ساختمان‌ها اضافه می‌کنند.",
 } satisfies EditorMessages;

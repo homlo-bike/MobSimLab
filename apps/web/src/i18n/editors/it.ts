@@ -6,7 +6,6 @@ export const editorsIt = {
   "severity.warning": "Avviso",
   "severity.info": "Nota",
   "severity.ok": "OK",
-
   "rail.title": "Ferrovia",
   "rail.modeForNew": "Modo per nuove stazioni e binari",
   "rail.mode.long_distance_rail": "Lunga percorrenza",
@@ -249,7 +248,6 @@ export const editorsIt = {
   "rail.trackworkAt": "Armamento all'incrocio {id}",
   "rail.diamond": "Incrocio",
   "rail.turnSlip": "Ruota la comunicazione inglese",
-
   "rail.stationN": "Stazione {id}",
   "rail.line.title": "Servizi",
   "rail.line.intro":
@@ -347,7 +345,6 @@ export const editorsIt = {
   "rail.access.shortAt": "{name}: marciapiede {platform}, servono {needed}",
   "rail.access.platformMm": "Marciapiede {value} mm",
   "rail.access.floorMm": "Pavimento treno {value} mm",
-
   "rail.hint.select":
     "Fai clic su una stazione, un binario, un deviatoio o un segnale per modificarlo. Trascina stazioni e punti dei binari per spostarli; trascina deviatoi e segnali lungo il loro binario.",
   "rail.hint.station":
@@ -407,7 +404,6 @@ export const editorsIt = {
   "rail.handle.rotateHint": "Trascina per ruotare la stazione",
   "rail.handle.leadHint": "Trascina per allungare o accorciare il tratto rettilineo dal collegamento",
   "rail.handle.moveHint": "Trascina per spostare, fai clic per selezionare",
-
   "rail.tools": "Strumenti ferroviari",
   "rail.tool.select": "Seleziona e sposta",
   "rail.tool.station": "Stazione",
@@ -420,7 +416,6 @@ export const editorsIt = {
   "rail.osmUnauthorised": "Accedi per caricare le ferrovie esistenti.",
   "rail.osmInvalidTile": "Tassello non valido",
   "rail.osmUnavailable": "I dati ferroviari di OpenStreetMap non sono disponibili al momento.",
-
   "street.kind.via": "Passaggio",
   "street.kind.viaTitle": "Punto di passaggio: modella solo il percorso, nessun passeggero",
   "street.kind.stop": "Fermata",
@@ -802,7 +797,6 @@ export const editorsIt = {
   "schematic.count.other": "{count} linee",
   "schematic.stationCount.one": "{count} stazione",
   "schematic.stationCount.other": "{count} stazioni",
-
   "station.features": "Dotazioni",
   "station.symbol.step_free": "Accesso senza gradini",
   "station.symbol.ramp": "Rampa",
@@ -898,7 +892,6 @@ export const editorsIt = {
   "schematic.row.gradient": "Pendenza tra le stazioni: media e i {step} m più ripidi",
   "schematic.gradientMax": "max {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Rumore",
   "noise.showBand": "Mostra la fascia di rumore",
   "noise.indicator": "Indicatore di rumore",
@@ -1628,7 +1621,6 @@ export const editorsIt = {
     "Quote dai livelli e dalle rampe del binario, rispetto al livello stradale (qui non sono caricate le quote del terreno).",
   "rail.profileLegend":
     "Continua: piano del ferro. Tratteggiata: terreno (Copernicus GLO-30, smussato). Quote da un modello di superficie, ±4 m.",
-
   "walk.title": "A piedi fino a una fermata",
   "walk.intro":
     "Quanta parte dell'area intorno alle linee è a breve distanza a piedi da una fermata o stazione, lungo strade e percorsi pedonali, con un'attesa a ogni attraversamento semaforizzato.",
@@ -1698,4 +1690,7 @@ export const editorsIt = {
   "spacing.onFootHint":
     "Calcola sopra la copertura a piedi per aggiungere la distanza a piedi tra le fermate segnalate.",
   "kit.savedWithProject": "Il disegno viene salvato con il progetto.",
+  "rail.landToBuy": "Richiede acquisto di terreno",
+  "rail.landToBuyHint":
+    "Il binario corre fuori dalle strade pubbliche: le tabelle dei costi aggiungono il terreno lungo di esso (non in galleria né sui ponti) e sotto le stazioni che raggiunge in superficie, con l’indennizzo per i fabbricati.",
 } satisfies EditorMessages;

@@ -6,7 +6,6 @@ export const editorsNl = {
   "severity.warning": "Waarschuwing",
   "severity.info": "Opmerking",
   "severity.ok": "OK",
-
   "rail.title": "Spoor",
   "rail.modeForNew": "Vervoerwijze voor nieuwe stations en sporen",
   "rail.mode.long_distance_rail": "Intercity",
@@ -248,7 +247,6 @@ export const editorsNl = {
   "rail.trackworkAt": "Spoorconstructie bij kruising {id}",
   "rail.diamond": "Kruising",
   "rail.turnSlip": "Engelse wissel naar de andere kant draaien",
-
   "rail.stationN": "Station {id}",
   "rail.line.title": "Dienstlijnen",
   "rail.line.intro":
@@ -346,7 +344,6 @@ export const editorsNl = {
   "rail.access.shortAt": "{name}: perron {platform}, nodig {needed}",
   "rail.access.platformMm": "Perron {value} mm",
   "rail.access.floorMm": "Treinvloer {value} mm",
-
   "rail.hint.select":
     "Klik op een station, spoor, wissel of sein om het te bewerken. Sleep stations en spoorpunten; sleep een wissel of sein langs zijn spoor.",
   "rail.hint.station":
@@ -402,7 +399,6 @@ export const editorsNl = {
   "rail.handle.rotateHint": "Sleep om het station te draaien",
   "rail.handle.leadHint": "Sleep om het rechte stuk uit de aansluiting langer of korter te maken",
   "rail.handle.moveHint": "Sleep om te verplaatsen; klik om te selecteren",
-
   "rail.tools": "Spoorgereedschap",
   "rail.tool.select": "Selecteren en verplaatsen",
   "rail.tool.station": "Station",
@@ -415,7 +411,6 @@ export const editorsNl = {
   "rail.osmUnauthorised": "Meld je aan om bestaande spoorlijnen te laden.",
   "rail.osmInvalidTile": "Ongeldige tegel",
   "rail.osmUnavailable": "Spoorlijnen uit OpenStreetMap zijn nu niet beschikbaar.",
-
   "street.kind.via": "Via",
   "street.kind.viaTitle": "Viapunt: bepaalt het pad, geen reizigers",
   "street.kind.stop": "Halte",
@@ -523,7 +518,6 @@ export const editorsNl = {
   "street.drawingSource": "tekening van het spoorgereedschap",
   "street.noiseFlows": "Voertuigen per uur, per richting",
   "street.dayFrom": "Dag volgt uit het interval van {headway} min.",
-
   "setup.title": "Straten",
   "setup.intro":
     "Tik op een straat om de rijstroken van OpenStreetMap te houden of deel haar zelf in, strook voor strook: rijstroken voor auto's, bussen, trams en fietsen, stoepen, parkeren, verkeerseilanden, groenstroken en afscheiding. Uw indeling vervangt OpenStreetMap in de straatlijntool, de spoorwegeditor en de wegsimulatie, voor rijtijden en de betrouwbaarheids- en veiligheidscontroles.",
@@ -740,7 +734,6 @@ export const editorsNl = {
   "setup.x.parking": "parkeerstrook",
   "setup.x.busMark": "BUS",
   "setup.x.bikeMark": "FIETS",
-
   "schematic.view.network": "Netkaart",
   "schematic.view.line": "Lijnkaart",
   "schematic.empty":
@@ -800,7 +793,6 @@ export const editorsNl = {
   "schematic.count.other": "{count} lijnen",
   "schematic.stationCount.one": "{count} station",
   "schematic.stationCount.other": "{count} stations",
-
   "station.features": "Voorzieningen",
   "station.symbol.step_free": "Drempelvrije toegang",
   "station.symbol.ramp": "Hellingbaan",
@@ -897,7 +889,6 @@ export const editorsNl = {
   "schematic.row.gradient": "Helling tussen stations: gemiddeld en de steilste {step} m",
   "schematic.gradientMax": "max. {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Geluid",
   "noise.showBand": "Geluidsband tonen",
   "noise.indicator": "Geluidsindicator",
@@ -1014,7 +1005,6 @@ export const editorsNl = {
   "noise.change": "Verandering",
   "noise.exportContours": "Contouren exporteren (GeoJSON)",
   "noise.exportTable": "Tabel exporteren (CSV)",
-
   "jp.title": "Reisplanner",
   "jp.s": "{n} s",
   "jp.min": "{n} min",
@@ -1138,7 +1128,6 @@ export const editorsNl = {
     "Looptijden worden berekend op de helling tussen beide uiteinden (Toblers wandelfunctie met de terreinhoogten): bergop en steil bergaf duurt langer.",
   "jp.slopeNoHeights":
     "De terreinhoogten zijn niet geladen, dus looptijden worden berekend als op vlak terrein.",
-
   "kit.minSec": "{m} min {s} s",
   "kit.checks": "Controles",
   "kit.issue": "{level}:",
@@ -1308,7 +1297,6 @@ export const editorsNl = {
   "ferry.zoneLimitOf": "Snelheidslimiet van {name}",
   "ferry.kn": "kn",
   "ferry.carLater": "Autoveerboten komen later.",
-
   "naming.source": "{category}: {name}",
   "naming.cat.transit_station": "ov-station",
   "naming.cat.landmark": "bezienswaardigheid",
@@ -1623,7 +1611,6 @@ export const editorsNl = {
     "Hoogtes uit de niveaus en hellingen van het spoor, ten opzichte van straatniveau (hier geen terreinhoogtes geladen).",
   "rail.profileLegend":
     "Doorgetrokken: bovenkant spoor. Gestreept: maaiveld (Copernicus GLO-30, afgevlakt). Hoogtes uit een oppervlaktemodel, ±4 m.",
-
   "walk.title": "Lopen naar een halte",
   "walk.intro":
     "Hoeveel van het gebied rond de lijnen op korte loopafstand van een halte of station ligt, via straten en voetpaden, met wachttijd bij elke oversteek met verkeerslichten.",
@@ -1693,4 +1680,7 @@ export const editorsNl = {
   "spacing.onFootHint":
     "Bereken hierboven de loopdekking om de loopafstand tussen gemarkeerde haltes toe te voegen.",
   "kit.savedWithProject": "De tekening wordt met het project opgeslagen.",
+  "rail.landToBuy": "Grond moet worden gekocht",
+  "rail.landToBuyHint":
+    "Het spoor loopt buiten openbare wegen: de kostentabellen tellen de grond langs het spoor erbij (niet in tunnels of op bruggen) en onder de stations die het bovengronds bereikt, met vergoeding voor gebouwen.",
 } satisfies EditorMessages;

@@ -6,7 +6,6 @@ export const editorsUz = {
   "severity.warning": "Ogohlantirish",
   "severity.info": "Eslatma",
   "severity.ok": "OK",
-
   "rail.title": "Temir yoʻl",
   "rail.modeForNew": "Yangi stansiyalar va relslar uchun tur",
   "rail.mode.long_distance_rail": "Uzoq masofali poyezd",
@@ -248,7 +247,6 @@ export const editorsUz = {
   "rail.trackworkAt": "{id} kesishmasidagi yoʻl qurilmasi",
   "rail.diamond": "Romb",
   "rail.turnSlip": "Ikki tomonlama strelkani boshqa tomonga burish",
-
   "rail.stationN": "Stansiya {id}",
   "rail.line.title": "Xizmat liniyalari",
   "rail.line.intro":
@@ -346,7 +344,6 @@ export const editorsUz = {
   "rail.access.shortAt": "{name}: platforma {platform}, kerak {needed}",
   "rail.access.platformMm": "Platforma {value} mm",
   "rail.access.floorMm": "Poyezd poli {value} mm",
-
   "rail.hint.select":
     "Tahrirlash uchun stansiya, yoʻl, strelka yoki svetoforni bosing. Stansiyalar va yoʻl nuqtalarini torting; strelka yoki svetoforni yoʻli boʻylab torting.",
   "rail.hint.station": "Stansiya qoʻyish uchun xaritani bosing. Keyin uni joyiga torting va buring.",
@@ -401,7 +398,6 @@ export const editorsUz = {
   "rail.handle.rotateHint": "Stansiyani burish uchun torting",
   "rail.handle.leadHint": "Ulanishdan toʻgʻri qismni uzaytirish yoki qisqartirish uchun torting",
   "rail.handle.moveHint": "Siljitish uchun torting; tanlash uchun bosing",
-
   "rail.tools": "Temir yoʻl vositalari",
   "rail.tool.select": "Tanlash va siljitish",
   "rail.tool.station": "Stansiya",
@@ -414,7 +410,6 @@ export const editorsUz = {
   "rail.osmUnauthorised": "Mavjud temir yoʻllarni yuklash uchun tizimga kiring.",
   "rail.osmInvalidTile": "Notoʻgʻri plitka",
   "rail.osmUnavailable": "OpenStreetMap temir yoʻllari hozir mavjud emas.",
-
   "street.kind.via": "orqali",
   "street.kind.viaTitle": "Oraliq nuqta: yoʻnalishni shakllantiradi, yoʻlovchisiz",
   "street.kind.stop": "bekat",
@@ -804,7 +799,6 @@ export const editorsUz = {
   "schematic.count.other": "{count} liniya",
   "schematic.stationCount.one": "{count} bekat",
   "schematic.stationCount.other": "{count} bekat",
-
   "station.features": "Jihozlar",
   "station.symbol.step_free": "Zinapoyasiz kirish",
   "station.symbol.ramp": "Pandus",
@@ -901,7 +895,6 @@ export const editorsUz = {
   "schematic.row.gradient": "Bekatlar orasidagi qiyalik: o‘rtacha va eng tik {step} m",
   "schematic.gradientMax": "ko‘pi bilan {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Shovqin",
   "noise.showBand": "Shovqin chizigʻini koʻrsatish",
   "noise.indicator": "Shovqin koʻrsatkichi",
@@ -1627,7 +1620,6 @@ export const editorsUz = {
     "Yo'lning darajalari va qiyaliklaridan balandliklar, ko'cha sathiga nisbatan (bu yerda yer balandliklari yuklanmagan).",
   "rail.profileLegend":
     "Yaxlit: rels ustki qismi. Uzuq: yer (Copernicus GLO-30, tekislangan). Balandliklar sirt modelidan, ±4 m.",
-
   "walk.title": "Bekatgacha piyoda",
   "walk.intro":
     "Liniyalar atrofidagi hududning qancha qismi ko'chalar va piyodalar yo'llari orqali bekat yoki stansiyadan qisqa piyoda masofada, har bir svetoforli o'tishda kutish bilan.",
@@ -1696,4 +1688,7 @@ export const editorsUz = {
   "spacing.onFootHint":
     "Belgilangan bekatlar orasidagi piyoda masofani qo'shish uchun yuqorida piyoda qamrovni hisoblang.",
   "kit.savedWithProject": "Chizma loyiha bilan birga saqlanadi.",
+  "rail.landToBuy": "Yer sotib olish kerak",
+  "rail.landToBuyHint":
+    "Yoʻl jamoat yoʻllaridan tashqarida oʻtadi: xarajat jadvallari uning boʻyidagi yerni (tunnel va koʻpriklarda emas) hamda u yer yuzida yetib boradigan stansiyalar ostidagi yerni, binolar uchun kompensatsiya bilan qoʻshadi.",
 } satisfies EditorMessages;

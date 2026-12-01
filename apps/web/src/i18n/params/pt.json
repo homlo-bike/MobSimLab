@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Contingência por fase de projeto, fase pré-concurso: parcela P90 da infraestrutura",
     "appraisal.backcheck.boardings_per_route_km": "Verificação dos passageiros: embarques por km de linha num dia útil em sistemas construídos (0: sem conjunto de referência)",
     "appraisal.backcheck.boardings_per_vehicle": "Verificação dos passageiros: embarques por veículo em serviço num dia útil em sistemas construídos (0: sem conjunto de referência)",
-    "benefit.ridership.frequency_elasticity": "Passageiros: elasticidade da frequência (variação dos passageiros de uma linha para uma variação das suas partidas)"
+    "benefit.ridership.frequency_elasticity": "Passageiros: elasticidade da frequência (variação dos passageiros de uma linha para uma variação das suas partidas)",
+    "cost.land.width_double_m": "Compra de terrenos e imóveis: largura do terreno comprado ao longo de uma via dupla",
+    "cost.land.width_single_m": "Compra de terrenos e imóveis: largura do terreno comprado ao longo de uma via única",
+    "cost.land.compensation_share": "Compra de terrenos e imóveis: edificações e outras indenizações além do valor do terreno"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

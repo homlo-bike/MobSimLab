@@ -6,7 +6,6 @@ export const editorsJa = {
   "severity.warning": "警告",
   "severity.info": "注意",
   "severity.ok": "OK",
-
   "rail.title": "鉄道",
   "rail.modeForNew": "新しい駅と線路のモード",
   "rail.mode.long_distance_rail": "長距離鉄道",
@@ -230,7 +229,6 @@ export const editorsJa = {
   "rail.trackworkAt": "交差 {id} の軌道構造",
   "rail.diamond": "ダイヤモンド",
   "rail.turnSlip": "スリップスイッチの向きを変える",
-
   "rail.stationN": "駅 {id}",
   "rail.line.title": "運行系統",
   "rail.line.intro":
@@ -323,7 +321,6 @@ export const editorsJa = {
   "rail.access.shortAt": "{name}：ホーム {platform}、必要 {needed}",
   "rail.access.platformMm": "ホーム {value} mm",
   "rail.access.floorMm": "車両床面 {value} mm",
-
   "rail.hint.select":
     "駅・線路・分岐器・信号機をクリックして編集します。駅や線路の点はドラッグで動かせます。分岐器や信号機は線路に沿ってドラッグします。",
   "rail.hint.station": "地図をクリックして駅を配置します。その後ドラッグで位置と向きを調整します。",
@@ -374,7 +371,6 @@ export const editorsJa = {
   "rail.handle.rotateHint": "ドラッグして駅を回転",
   "rail.handle.leadHint": "ドラッグして接続部からの直線区間を伸縮",
   "rail.handle.moveHint": "ドラッグで移動、クリックで選択",
-
   "rail.tools": "鉄道ツール",
   "rail.tool.select": "選択と移動",
   "rail.tool.station": "駅",
@@ -387,7 +383,6 @@ export const editorsJa = {
   "rail.osmUnauthorised": "既存の鉄道を読み込むにはサインインしてください。",
   "rail.osmInvalidTile": "無効なタイル",
   "rail.osmUnavailable": "OpenStreetMap の鉄道データは現在利用できません。",
-
   "street.kind.via": "経由",
   "street.kind.viaTitle": "経由点：経路の形を決めるだけで、乗降はありません",
   "street.kind.stop": "停留所",
@@ -762,7 +757,6 @@ export const editorsJa = {
   "schematic.stripAria": "{line}の路線ストリップ図",
   "schematic.count.other": "{count} 路線",
   "schematic.stationCount.other": "{count} 駅",
-
   "station.features": "設備",
   "station.symbol.step_free": "段差なしアクセス",
   "station.symbol.ramp": "スロープ",
@@ -855,7 +849,6 @@ export const editorsJa = {
   "schematic.row.gradient": "駅間の勾配：平均と最も急な {step} m",
   "schematic.gradientMax": "最大 {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "騒音",
   "noise.showBand": "騒音帯を表示",
   "noise.indicator": "騒音指標",
@@ -1546,7 +1539,6 @@ export const editorsJa = {
     "線路のレベルと勾配区間による高さ（地上面基準。ここでは地形の標高を読み込んでいません）。",
   "rail.profileLegend":
     "実線：レール面。破線：地面（Copernicus GLO-30、平滑化）。高さは表面モデルから、±4 m。",
-
   "walk.title": "停留所までの徒歩",
   "walk.intro":
     "路線周辺のうち、道路や歩道を通って停留所や駅まで短い徒歩で行ける範囲の割合。信号付き横断歩道ごとに待ち時間を含みます。",
@@ -1611,4 +1603,7 @@ export const editorsJa = {
   "spacing.straight": "駅間を直線で計測しています。",
   "spacing.onFootHint": "上で徒歩圏カバー率を計算すると、指摘された停留所間の徒歩距離が加わります。",
   "kit.savedWithProject": "図面はプロジェクトと一緒に保存されます。",
+  "rail.landToBuy": "用地取得が必要",
+  "rail.landToBuyHint":
+    "この線路は公道の外を通ります。費用表には、沿線の土地（トンネル内や橋梁上を除く）と、線路が地上で到達する駅の下の土地を、建物の補償とあわせて加えます。",
 } satisfies EditorMessages;

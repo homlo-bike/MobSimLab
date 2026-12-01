@@ -6,7 +6,6 @@ export const editorsBn = {
   "severity.warning": "সতর্কতা",
   "severity.info": "তথ্য",
   "severity.ok": "ঠিক আছে",
-
   "rail.title": "রেলপথ",
   "rail.modeForNew": "নতুন স্টেশন ও রেললাইনের মাধ্যম",
   "rail.mode.long_distance_rail": "আন্তঃনগর",
@@ -246,7 +245,6 @@ export const editorsBn = {
   "rail.trackworkAt": "ক্রসিং {id}-এ লাইনের কাজ",
   "rail.diamond": "ডায়মন্ড",
   "rail.turnSlip": "স্লিপ সুইচ অন্য দিকে ঘোরান",
-
   "rail.stationN": "স্টেশন {id}",
   "rail.line.title": "পরিষেবা লাইন",
   "rail.line.intro":
@@ -342,7 +340,6 @@ export const editorsBn = {
   "rail.access.shortAt": "{name}: প্ল্যাটফর্ম {platform}, দরকার {needed}",
   "rail.access.platformMm": "প্ল্যাটফর্ম {value} মিমি",
   "rail.access.floorMm": "ট্রেনের মেঝে {value} মিমি",
-
   "rail.hint.select":
     "সম্পাদনা করতে স্টেশন, লাইন, সুইচ বা সিগন্যালে ক্লিক করুন। স্টেশন ও লাইনের বিন্দু টানুন; সুইচ বা সিগন্যাল তার লাইন বরাবর টানুন।",
   "rail.hint.station": "স্টেশন বসাতে মানচিত্রে ক্লিক করুন। তারপর জায়গায় টেনে আনুন ও ঘোরান।",
@@ -394,7 +391,6 @@ export const editorsBn = {
   "rail.handle.rotateHint": "স্টেশন ঘোরাতে টানুন",
   "rail.handle.leadHint": "সংযোগ থেকে সোজা অংশ লম্বা বা ছোট করতে টানুন",
   "rail.handle.moveHint": "সরাতে টানুন; নির্বাচন করতে ক্লিক করুন",
-
   "rail.tools": "রেলপথ টুল",
   "rail.tool.select": "নির্বাচন ও সরানো",
   "rail.tool.station": "স্টেশন",
@@ -407,7 +403,6 @@ export const editorsBn = {
   "rail.osmUnauthorised": "বিদ্যমান রেলপথ লোড করতে সাইন ইন করুন।",
   "rail.osmInvalidTile": "অবৈধ টাইল",
   "rail.osmUnavailable": "OpenStreetMap রেলপথ এখন পাওয়া যাচ্ছে না।",
-
   "street.kind.via": "মাধ্যমে",
   "street.kind.viaTitle": "পথবিন্দু: রুটের আকার দেয়, কোনো যাত্রী নেই",
   "street.kind.stop": "স্টপ",
@@ -784,7 +779,6 @@ export const editorsBn = {
   "schematic.count.other": "{count}টি লাইন",
   "schematic.stationCount.one": "{count}টি স্টেশন",
   "schematic.stationCount.other": "{count}টি স্টেশন",
-
   "station.features": "সুবিধা",
   "station.symbol.step_free": "সিঁড়িহীন প্রবেশ",
   "station.symbol.ramp": "র‍্যাম্প",
@@ -878,7 +872,6 @@ export const editorsBn = {
   "schematic.row.gradient": "স্টেশনের মধ্যে ঢাল: গড় ও সবচেয়ে খাড়া {step} মি",
   "schematic.gradientMax": "সর্বোচ্চ {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "শব্দ",
   "noise.showBand": "শব্দের বলয় দেখান",
   "noise.indicator": "শব্দের সূচক",
@@ -1585,7 +1578,6 @@ export const editorsBn = {
     "লাইনের স্তর ও ঢাল থেকে উচ্চতা, রাস্তার স্তরের সাপেক্ষে (এখানে ভূখণ্ডের উচ্চতা লোড হয়নি)।",
   "rail.profileLegend":
     "একটানা: রেলের উপরিভাগ। ড্যাশ: মাটি (Copernicus GLO-30, মসৃণ করা)। উচ্চতা একটি পৃষ্ঠ মডেল থেকে, ±4 মি।",
-
   "walk.title": "স্টপ পর্যন্ত হাঁটা",
   "walk.intro":
     "লাইনগুলোর আশপাশের এলাকার কতটা রাস্তা ও ফুটপাথ ধরে কোনো স্টপ বা স্টেশন থেকে অল্প হাঁটার দূরত্বে আছে, প্রতিটি সিগন্যালযুক্ত পারাপারে অপেক্ষাসহ।",
@@ -1651,4 +1643,7 @@ export const editorsBn = {
   "spacing.straight": "স্টেশনগুলোর মধ্যে সরলরেখায় মাপা।",
   "spacing.onFootHint": "চিহ্নিত স্টপগুলোর মধ্যে হাঁটার দূরত্ব যোগ করতে ওপরে হাঁটার আওতা হিসাব করুন।",
   "kit.savedWithProject": "অঙ্কনটি প্রকল্পের সঙ্গে সংরক্ষিত হয়।",
+  "rail.landToBuy": "জমি কিনতে হবে",
+  "rail.landToBuyHint":
+    "রেললাইন সরকারি সড়কের বাইরে দিয়ে যায়: খরচ সারণি এর বরাবর জমি (সুড়ঙ্গে বা সেতুতে নয়) এবং যেসব স্টেশনে এটি ভূপৃষ্ঠে পৌঁছায় তাদের নিচের জমি যোগ করে, ভবনের ক্ষতিপূরণসহ।",
 } satisfies EditorMessages;
