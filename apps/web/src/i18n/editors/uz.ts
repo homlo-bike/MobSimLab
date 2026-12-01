@@ -362,6 +362,7 @@ export const editorsUz = {
   "rail.under.station": "Stansiya",
   "rail.say.missedStationEnd":
     "Yoʻlni ulash uchun aynan stansiya uchini bosing. Uchlarni bosish qiyin boʻlsa, yaqinlashtiring.",
+  "rail.say.trackFinished": "Boshqa asbob tanlangani uchun shu paytgacha chizilgan yo‘l saqlandi.",
   "rail.say.clickTrackSignal": "Svetofor qoʻyish uchun yoʻl, stansiya yoʻli yoki strelka tarmogʻini bosing.",
   "rail.signalsReset": "Svetoforlar loyihadan hosil qilingan holatga qaytarildi.",
   "rail.noiseFlows": "Har bir yoʻlda soatiga poyezdlar (relsli liniyalar chizilguncha namunaviy xizmat)",

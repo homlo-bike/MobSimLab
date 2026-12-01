@@ -361,6 +361,7 @@ export const editorsEs = {
   "rail.under.station": "Estación",
   "rail.say.missedStationEnd":
     "Haz clic justo en un extremo de la estación para unir la vía a él. Acércate si cuesta acertar en los extremos.",
+  "rail.say.trackFinished": "La vía dibujada hasta aquí se ha guardado, porque se eligió otra herramienta.",
   "rail.say.clickTrackSignal":
     "Haz clic en una vía, una vía de estación o un ramal de desvío para colocar una señal.",
   "rail.signalsReset": "Señales restablecidas a las generadas a partir del diseño.",

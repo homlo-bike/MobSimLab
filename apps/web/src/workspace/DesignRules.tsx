@@ -178,6 +178,12 @@ function RuleField({
               })
             : t("prefs.rulesLibrary", { value: num(central), unit: rule.unit })}
         </span>
+        {/* On the line of the library's value, so the fields below do not move when it appears (Syria test, bug 7). */}
+        {outside && (
+          <span role="status" className="font-semibold text-amber-800">
+            {t("prefs.outsideRange")}
+          </span>
+        )}
         {value === undefined && inherited !== undefined && <span>· {t("prefs.paramsFromAll")}</span>}
         {editable && value !== undefined && (
           <button
@@ -192,11 +198,6 @@ function RuleField({
           </button>
         )}
         {reason}
-        {outside && (
-          <span role="status" className="w-full font-semibold text-amber-800">
-            {t("prefs.outsideRange")}
-          </span>
-        )}
       </div>
     </div>
   );

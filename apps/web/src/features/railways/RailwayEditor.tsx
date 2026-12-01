@@ -925,7 +925,11 @@ export function RailwayEditor({
   const changeTool = (t: RailTool) => {
     // Leaving the track tool keeps what was drawn: the track ends at its last point (a click on the tool
     // palette while drawing used to drop it without a word). Escape is the way to discard it.
-    if (t !== "track") finishDraft(null);
+    if (t !== "track") {
+      // Said, so a click meant for the map under the palette does not end the track unnoticed.
+      if (latest.current.draft?.points.length) setNote(tNow("rail.say.trackFinished"));
+      finishDraft(null);
+    }
     // A tool that places something shows its own settings, not the element selected before.
     if (t !== "select" && t !== "pan" && t !== tool) setSel(null);
     if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();

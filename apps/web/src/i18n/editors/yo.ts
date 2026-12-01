@@ -337,6 +337,7 @@ export const editorsYo = {
   "rail.under.station": "Ibùdókọ̀",
   "rail.say.missedStationEnd":
     "Tẹ gangan sí òpin ibùdókọ̀ láti so ojú irin mọ́ ọn. Sún mọ́ tí ó bá ṣòro láti tẹ àwọn òpin.",
+  "rail.say.trackFinished": "A ti fi ojú irin tí a yà títí di ìsinsìnyí pamọ́, nítorí a yan irinṣẹ́ mìíràn.",
   "rail.say.clickTrackSignal": "Tẹ ojú irin, ojú irin ibùdókọ̀ tàbí ẹ̀ka ìyípadà láti gbé àmì sí.",
   "rail.signalsReset": "A mú àwọn àmì padà sí àwọn tí a ṣẹ̀dá láti inú àpẹrẹ.",
   "rail.noiseFlows":

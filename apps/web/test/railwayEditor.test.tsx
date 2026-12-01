@@ -1550,6 +1550,8 @@ describe("Railway editor", () => {
     const track = saved!.tracks[0]!;
     expect(track.end?.type).toBe("free");
     expect(track.points.length).toBeGreaterThan(0);
+    // And it is said, so the track does not end unnoticed.
+    expect(screen.getByText(/The track drawn so far was saved/)).toBeTruthy();
   });
 
   it("imports the lines of a GeoJSON file as tracks with the settings for new tracks (#324)", async () => {

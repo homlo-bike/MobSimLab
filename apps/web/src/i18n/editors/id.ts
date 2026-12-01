@@ -358,6 +358,7 @@ export const editorsId = {
   "rail.under.station": "Stasiun",
   "rail.say.missedStationEnd":
     "Klik tepat di ujung stasiun untuk menyambungkan rel ke sana. Perbesar peta jika ujungnya sulit dikenai.",
+  "rail.say.trackFinished": "Jalur yang sudah digambar disimpan, karena alat lain dipilih.",
   "rail.say.clickTrackSignal": "Klik rel, rel stasiun, atau sisi belok wesel untuk menempatkan sinyal.",
   "rail.signalsReset": "Sinyal dikembalikan ke yang dibuat dari desain.",
   "rail.noiseFlows": "Kereta per jam di setiap rel (layanan asumsi sampai layanan kereta digambar)",
