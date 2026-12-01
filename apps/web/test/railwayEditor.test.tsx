@@ -1016,7 +1016,8 @@ describe("Railway editor", () => {
       />,
     );
     await screen.findByText(/\d+ errors?/);
-    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    // A drawing with stations opens with Select in hand (B075): its track list has "Track …" buttons too.
+    fireEvent.click(screen.getByTitle("Track (T)"));
     const power = (await screen.findByLabelText("Electrification")) as HTMLSelectElement;
     expect(power.value).toBe("none");
   });
@@ -1825,6 +1826,9 @@ describe("Railway editor", () => {
       />,
     );
     await screen.findByText(/0 errors/);
+    // A drawing with stations opens with Select in hand (B075); the mode for new elements is the drawing tools'.
+    expect(screen.getByTitle(/^Select.*\(V\)$/).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByTitle("Station (S)"));
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "tram" } });
     await waitFor(() => expect((built as Network | null)?.mode).toBe("tram"));
     const doc = built! as Network;
