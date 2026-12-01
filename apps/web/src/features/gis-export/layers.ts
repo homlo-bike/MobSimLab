@@ -4,7 +4,7 @@
  * GeoPackage, Shapefile, GeoJSON and KML (WGS 84, longitude and latitude).
  */
 import type { DepotsDoc } from "../depots/types";
-import { trackPath } from "../journey-planner/rides";
+import { lineRoutes } from "../railways/lineRoutes";
 import type { Network, RailView } from "../railways/types";
 import { streetLineColor, type StreetLinesDoc } from "../street-lines/saved";
 
@@ -139,15 +139,13 @@ function railLayers(net: Network | null, view: RailView | null): Layer[] {
   for (const y of net?.yards ?? []) for (const id of y.tracks) yardOf.set(id, y.name || `${y.id}`);
   const stations = new Map((view?.stations ?? []).filter((s) => ok(s.lonlat)).map((s) => [s.id, s]));
   const lines: Feature[] = [];
+  const routes = lineRoutes(net, view);
   for (const l of net?.lines ?? []) {
     const at = l.stations.map((s) => stations.get(s)?.lonlat).filter(ok);
     if (at.length < 2) continue;
-    // Along the tracks from station to station; a straight line where the tracks do not join them.
-    const path: LonLat[] = [];
-    for (let i = 0; i + 1 < at.length; i++) {
-      const part = trackPath(centres, at[i]!, at[i + 1]!) ?? [at[i]!, at[i + 1]!];
-      path.push(...(path.length ? part.slice(1) : part));
-    }
+    // Along the tracks from station to station, through the switches; a straight line where the tracks do not
+    // join them.
+    const path = (routes.get(l.id) ?? at).filter(ok);
     lines.push({
       geometry: path,
       values: [

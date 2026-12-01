@@ -122,4 +122,58 @@ describe("project layers kept shown on every map tab", () => {
     expect(f.streetSetups).toHaveLength(1);
     expect((f.regions[0]!.geometry as { coordinates: number[][][] }).coordinates[0]).toHaveLength(4);
   });
+
+  it("draws a rail service line along the tracks and through a switch, not straight between its stations", () => {
+    // Track 1 runs from A east and then north to B (1,000 m along it); a switch 500 m along it leads track 2
+    // north-east to C.
+    const railway = {
+      tracks: [
+        { id: 1, start: { type: "station", station: 1 }, end: { type: "station", station: 2 } },
+        { id: 2, start: { type: "switch", switch: 10, leg: 1 }, end: { type: "station", station: 3 } },
+      ],
+      switches: [{ id: 10, track: 1, s: 500 }],
+      stations: [{ id: 1 }, { id: 2 }, { id: 3 }],
+      lines: [
+        { id: "l1", color: "#f00", stations: [1, 3] },
+        { id: "l2", color: "#00f", stations: [1, 2] },
+      ],
+    } as unknown as Network;
+    const view = {
+      stations: [
+        { id: 1, name: "A", lonlat: [8, 47] },
+        { id: 2, name: "B", lonlat: [8.01, 47.01] },
+        { id: 3, name: "C", lonlat: [8.02, 47.005] },
+      ],
+      tracks: [
+        {
+          id: 1,
+          length_m: 1000,
+          centre: [
+            [8, 47],
+            [8.01, 47],
+            [8.01, 47.01],
+          ],
+        },
+        {
+          id: 2,
+          length_m: 800,
+          centre: [
+            [8.01, 47],
+            [8.02, 47.005],
+          ],
+        },
+      ],
+      layers: { tracks: { features: [] }, platforms: { features: [] } },
+    } as never;
+    const f = pinnedFeatures({ ...empty, railway }, view);
+    const coords = (i: number) => (f.serviceLines[i]!.geometry as { coordinates: number[][] }).coordinates;
+    // A to C: east along track 1 to the switch at its corner, then track 2.
+    expect(coords(0)[0]).toEqual([8, 47]);
+    expect(coords(0)).toContainEqual([8.01, 47]);
+    expect(coords(0)[coords(0).length - 1]).toEqual([8.02, 47.005]);
+    expect(coords(0)).not.toContainEqual([8.01, 47.01]);
+    // A to B: the whole of track 1, round its corner.
+    expect(coords(1)).toContainEqual([8.01, 47]);
+    expect(coords(1)[coords(1).length - 1]).toEqual([8.01, 47.01]);
+  });
 });
