@@ -1,0 +1,10 @@
+import type { LiveMessages } from "./en";
+
+/** Presence and live change messages (ur). */
+export const liveUr = {
+  "live.title": "اس منصوبے میں اور بھی",
+  "live.people": "اس منصوبے میں اور بھی: {count}",
+  "live.selected": "منتخب: {object}",
+  "live.otherData": "منصوبے کا ڈیٹا",
+  "live.changed": "{who} نے نیا ورژن محفوظ کیا ({drawing})۔ اب وہی دکھایا جا رہا ہے۔",
+} satisfies LiveMessages;

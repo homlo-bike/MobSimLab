@@ -17,6 +17,9 @@ import { StreetPhotosService } from "./street-photos/street-photos.service";
 import { AuthService } from "./auth/auth.service";
 import { CommentNoticesController, CommentsController } from "./comments/comments.controller";
 import { CommentsService } from "./comments/comments.service";
+import { LiveController } from "./collab/live.controller";
+import { LiveGateway } from "./collab/live.gateway";
+import { LiveHub } from "./collab/live.hub";
 import { OidcService } from "./auth/oidc.service";
 import { PictureService } from "./auth/picture.service";
 import { SessionService } from "./auth/session.service";
@@ -89,6 +92,7 @@ export class AppModule {
         ProjectsController,
         CommentsController,
         CommentNoticesController,
+        LiveController,
         PluginsController,
         BasemapsController,
         MapLayersController,
@@ -111,6 +115,8 @@ export class AppModule {
         StreetPhotosService,
         { provide: PanoramaxClient, useFactory: () => new PanoramaxClient() },
         CommentsService,
+        LiveHub,
+        LiveGateway,
         OidcService,
         PictureService,
         ProjectsService,

@@ -231,6 +231,7 @@ export function CreateTools({
             onDocChange={(d) => drawings.set("railway", d)}
             onTopologyChange={setRailTopology}
             onPublish={(tt) => tt && drawings.set("rail-timetable", tt)}
+            onBusy={(b) => drawings.hold("railway", b)}
           />
         </Suspense>
       )}

@@ -4,6 +4,7 @@ import { calendarFa } from "./calendar/fa";
 import { editorsFa } from "./editors/fa";
 import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
+import { liveFa } from "./live/fa";
 import { depotsFa } from "./depots/fa";
 import { geodataFa } from "./geodata/fa";
 import { tablesFa } from "./tables/fa";
@@ -563,6 +564,7 @@ export const fa: Messages = {
   ...fleetFa,
   ...timetablesFa,
   ...commentsFa,
+  ...liveFa,
   ...mslabFa,
   ...areaFa,
   ...workspaceUiFa,

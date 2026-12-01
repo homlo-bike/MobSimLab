@@ -23,6 +23,29 @@ export type DrawingKind =
   | "fares"
   | "appraisal";
 
+/** Every kind, to check a kind that came from elsewhere (the live connection). */
+export const DRAWING_KINDS: ReadonlySet<string> = new Set<DrawingKind>([
+  "street-lines",
+  "railway",
+  "street-setups",
+  "junction-setups",
+  "preferences",
+  "rail-timetable",
+  "gtfs-network",
+  "costs",
+  "schematic",
+  "benefits",
+  "regions",
+  "scenarios",
+  "cargo-bike",
+  "plugin-lines",
+  "depots",
+  "fleet",
+  "demand",
+  "fares",
+  "appraisal",
+] satisfies DrawingKind[]);
+
 /** One saved drawing as the API returns it. */
 export interface Drawing<T = unknown> {
   kind: DrawingKind;
@@ -53,9 +76,13 @@ export class DrawingSaveError extends Error {
 
 const path = (projectId: string) => `/api/projects/${encodeURIComponent(projectId)}/drawings`;
 
-/** Purpose: every drawing saved in a project, by kind. Kinds never saved are absent. */
-export async function loadDrawings(projectId: string): Promise<Partial<Record<DrawingKind, Drawing>>> {
-  const r = await get<{ drawings?: Partial<Record<DrawingKind, Drawing>> }>(path(projectId));
+/** Purpose: every drawing saved in a project, by kind, or only the one of `kind`. Kinds never saved are absent. */
+export async function loadDrawings(
+  projectId: string,
+  kind?: DrawingKind,
+): Promise<Partial<Record<DrawingKind, Drawing>>> {
+  const q = kind ? `?kind=${encodeURIComponent(kind)}` : "";
+  const r = await get<{ drawings?: Partial<Record<DrawingKind, Drawing>> }>(`${path(projectId)}${q}`);
   return r.drawings ?? {};
 }
 
