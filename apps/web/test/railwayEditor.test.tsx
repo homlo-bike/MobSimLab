@@ -79,6 +79,8 @@ import { RailwayEditor } from "../src/features/railways/RailwayEditor";
 import { PlannedModesProvider } from "../src/projects/plannedModes";
 import {
   addLine,
+  electrified,
+  LINE_COLORS,
   engineLines,
   hhmm,
   insertStop,
@@ -93,7 +95,7 @@ import {
   trainById,
   updateLine,
 } from "../src/features/railways/serviceLines";
-import type { Network, RailEngine, RailMode } from "../src/features/railways/types";
+import type { Network, RailEngine, RailMode, Track } from "../src/features/railways/types";
 
 beforeAll(async () => {
   // The engine module is built by tools/wasm/build-rail-design.sh; load its bytes from disk.
@@ -2009,6 +2011,29 @@ describe("service lines", () => {
     const [d2] = addLine(d, 115);
     expect(d2.lines!.map((x) => x.name)).toEqual(["M1", "M2"]);
     expect(removeLine(removeLine(d2, "line1"), "line2").lines).toBeNull();
+  });
+
+  it("gives a new line a colour no line has and, without electrification, a train that needs none (B025)", () => {
+    const [d] = addLine(doc(), 115);
+    const [d2] = addLine({ ...d, lines: [{ ...d.lines![0]!, color: LINE_COLORS[1]! }] }, 115);
+    expect(d2.lines!.map((l) => l.color)).toEqual([LINE_COLORS[1], LINE_COLORS[0]]);
+    const regional: Network = { ...doc(), mode: "regional_rail" };
+    const wired = trainById(
+      addLine(regional, 400, { electrification: "ocl-25kv-50hz" })[0].lines![0]!.vehicle,
+    )!;
+    expect(wired.mode).toBe("regional_rail");
+    const track = (power: Track["power"]) => ({ id: 9, power }) as Track;
+    const bare: Network = { ...regional, tracks: [track("none")] };
+    expect(electrified({ ...regional, tracks: [track("none"), track("overhead")] }, "none")).toBe(true);
+    expect(electrified({ ...regional, tracks: [track("auto")] }, "none")).toBe(false);
+    expect(electrified(bare)).toBe(false);
+    expect(electrified(regional, "none")).toBe(false);
+    expect(electrified(regional, "ocl-25kv-50hz")).toBe(true);
+    const diesel = trainById(addLine(bare, 400)[0].lines![0]!.vehicle)!;
+    expect(diesel.electric_only).toBe(false);
+    expect(
+      trainById(addLine(regional, 400, { electrification: "none" })[0].lines![0]!.vehicle)!.electric_only,
+    ).toBe(false);
   });
 
   it("puts a new stop where it fits along the line, and moves stops", () => {

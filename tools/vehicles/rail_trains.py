@@ -71,6 +71,9 @@ def trains() -> list[dict]:
             power = value(v, "power")  # kW
             width = value(v, "width")  # m
             floor = value(v, "floorHeight")  # mm
+            source = (v.get("energySource") or {}).get("value") or ""
+            # Runs only under a wire or on a conductor rail (not diesel, dual-mode or battery).
+            electric_only = source.startswith(("overhead", "third-rail", "fourth-rail"))
             out.append(
                 {
                     "id": f.stem,
@@ -83,6 +86,7 @@ def trains() -> list[dict]:
                     "capacity": round(seats + standing),
                     "width_m": round(width, 3) if width else None,
                     "floor_height_mm": round(floor) if floor else None,
+                    "electric_only": electric_only,
                 }
             )
     out.sort(key=lambda t: (list(FOLDERS.values()).index(t["mode"]), t["name"]))

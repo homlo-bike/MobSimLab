@@ -75,7 +75,7 @@ export function lineMode(doc: Network, line: ServiceLine): RailMode {
 export function addLine(
   doc: Network,
   trainLengthM: number,
-  opts: { empty?: boolean; vehiclesOff?: ReadonlySet<string> } = {},
+  opts: { empty?: boolean; vehiclesOff?: ReadonlySet<string>; electrification?: string } = {},
 ): [Network, string] {
   const lines = doc.lines ?? [];
   let n = lines.length + 1;
@@ -89,15 +89,15 @@ export function addLine(
   const [peak, off] = HEADWAYS[mode];
   const st = opts.empty ? [] : endStations(doc);
   // Only trains the project uses (Project preferences → Vehicles).
-  const train = suggestTrain(
-    mode,
-    trainLengthM,
-    usedVehicles(trainsFor(mode), opts.vehiclesOff ?? new Set()),
-  );
+  const used = usedVehicles(trainsFor(mode), opts.vehiclesOff ?? new Set());
+  // On a railway without wires or a conductor rail, a train that needs them cannot run (B025).
+  const own = electrified(doc, opts.electrification) ? used : used.filter((t) => !t.electric_only);
+  const train = suggestTrain(mode, trainLengthM, own.length ? own : used);
+  const taken = new Set(lines.map((l) => l.color.toLowerCase()));
   const line: ServiceLine = {
     id,
     name: `${PREFIX[mode]}${k}`,
-    color: LINE_COLORS[lines.length % LINE_COLORS.length]!,
+    color: LINE_COLORS.find((c) => !taken.has(c)) ?? LINE_COLORS[lines.length % LINE_COLORS.length]!,
     stations: st,
     vehicle: train?.id ?? "",
     units: 1,
@@ -107,6 +107,19 @@ export function addLine(
     offpeak_headway_min: off,
   };
   return [{ ...doc, lines: [...lines, line] }, id];
+}
+
+/**
+ * Purpose: whether any track of the railway is electrified: set to overhead or third rail, or left on
+ * auto with the mode's electrification (`electrification`, the engine's id; "none" = none). Without
+ * tracks, the mode's electrification alone; unknown counts as electrified.
+ */
+export function electrified(doc: Network, electrification?: string): boolean {
+  const auto = electrification === undefined || electrification !== "none";
+  if (!doc.tracks.length) return auto;
+  return doc.tracks.some(
+    (t) => t.power === "overhead" || t.power === "third_rail" || (t.power === "auto" && auto),
+  );
 }
 
 /** Purpose: the two stations farthest apart (empty with fewer than two). */

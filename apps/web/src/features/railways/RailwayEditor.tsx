@@ -940,7 +940,11 @@ export function RailwayEditor({
   const newLine = () => {
     const d0 = latest.current.doc;
     if (!d0) return;
-    const [d, id] = addLine(d0, (view?.params.platform_length_m ?? 120) - 5, { empty: true, vehiclesOff });
+    const [d, id] = addLine(d0, (view?.params.platform_length_m ?? 120) - 5, {
+      empty: true,
+      vehiclesOff,
+      electrification: view?.params.electrification,
+    });
     setDoc(d);
     setDraft(null);
     setCursor(null);

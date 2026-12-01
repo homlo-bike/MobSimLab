@@ -260,6 +260,8 @@ export interface CatalogueTrain {
   width_m: number | null;
   /** Floor height above rail at the doors, mm; null when the catalogue has none (the mode's default applies). */
   floor_height_mm: number | null;
+  /** Runs only under a wire or on a conductor rail (not diesel, dual-mode or battery); absent for own vehicles. */
+  electric_only?: boolean;
 }
 
 /** A service line of the design: the stations it stops at, its train and its headways. */
