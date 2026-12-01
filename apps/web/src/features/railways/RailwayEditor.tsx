@@ -92,7 +92,7 @@ import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
-import { engineErrorText } from "../../i18n/engine";
+import { engineErrorText, engineTextNow } from "../../i18n/engine";
 import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
 
 const HINTS: Record<RailTool, MessageKey> = {
@@ -1073,6 +1073,16 @@ export function RailwayEditor({
    * track as drawn: both directions on the track of their direction, turning at the terminals, places to pass.
    * Its findings go to the checks. `built`: the engine has just built this drawing.
    */
+  /**
+   * Purpose: send the network check's findings to the message console (App settings), with what each is about
+   * (line operation or capacity): a warning as a warning, a note as a suggestion. Nothing while it is off.
+   */
+  const postFindings = (findings: readonly NetworkFinding[]) => {
+    for (const f of findings) {
+      const layer = tNow(f.layer === 3 ? "rail.netcheck.layer3" : "rail.netcheck.layer2");
+      post(f.severity === "warning" ? "warning" : "suggestion", source, `${layer} · ${engineTextNow(f)}`);
+    }
+  };
   const checkNetwork = async (built = false) => {
     const e = engine.current;
     if (!e || !doc) return;
@@ -1082,9 +1092,13 @@ export function RailwayEditor({
     setNetCheck({ key, findings: null, running: true, error: null });
     try {
       if (!built) await e.build(doc, null, true);
-      setNetCheck({ key, findings: await e.networkCheck(lines), running: false, error: null });
+      const findings = await e.networkCheck(lines);
+      setNetCheck({ key, findings, running: false, error: null });
+      postFindings(findings);
     } catch (err) {
-      setNetCheck({ key, findings: null, running: false, error: engineErrorText(err) });
+      const error = engineErrorText(err);
+      setNetCheck({ key, findings: null, running: false, error });
+      post("error", source, tNow("rail.netcheck.failed", { error }));
     }
   };
   const publish = async () => {
@@ -1134,6 +1148,7 @@ export function RailwayEditor({
           publishOptionsFrom(prefValues),
         ));
       byDay.weekday = result;
+      postFindings(result.checks ?? []);
       next = { result, byDay, error: null, key: publishKey(doc), topology: await e.topology() };
       onPublish?.(result.timetable);
     } catch (err) {
