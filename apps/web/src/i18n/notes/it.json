@@ -1134,6 +1134,8 @@
     "c7b2d278": "Rivestimenti, rimozione dello smarino ed energia dello scavo danno alle gallerie diverse volte il carbonio del binario a raso; da leggere nella fonte.",
     "54d0adcf": "Banchine, pensiline e accessi a livello della strada; da leggere nella fonte.",
     "4ca0922d": "Struttura, scale e ascensori di una stazione sopra la strada; da leggere nella fonte.",
-    "9443b821": "Scavo, muri, solette e finiture di un manufatto di stazione sotterraneo; spesso la maggiore fonte singola del carbonio di costruzione di una metropolitana. Da leggere nella fonte."
+    "9443b821": "Scavo, muri, solette e finiture di un manufatto di stazione sotterraneo; spesso la maggiore fonte singola del carbonio di costruzione di una metropolitana. Da leggere nella fonte.",
+    "ec8729c7": "Un deviatoio può essere curvato in una curva (deviatoio curvo), come sulle linee principali senza tratti rettilinei. Il suo binario più stretto ha allora un raggio minore del deviatoio del catalogo. Oltre circa 1.000 m ciò cambia poco un deviatoio da 1:9 a 1:12, quindi il deviatoio del catalogo lo rappresenta con un avviso; in curve più strette è un errore. Da verificare secondo le norme nazionali (EN 13232, DB Ril 800.0120).",
+    "eb68cd1e": "I deviatoi tranviari di R 25–100 m sono spesso posati in curve stradali; 150 m mantiene il binario più stretto sopra il raggio della maggior parte dei deviatoi tranviari del catalogo."
   }
 }

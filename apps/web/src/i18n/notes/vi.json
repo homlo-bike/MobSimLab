@@ -1134,6 +1134,8 @@
     "c7b2d278": "Vỏ hầm, vận chuyển đất đá và năng lượng đào làm cho hầm có carbon gấp nhiều lần đường ray đồng mức; còn phải đọc từ nguồn.",
     "54d0adcf": "Sân ga, mái che và lối vào ở mặt đường; còn phải đọc từ nguồn.",
     "4ca0922d": "Kết cấu, cầu thang và thang máy của nhà ga trên mặt đường; còn phải đọc từ nguồn.",
-    "9443b821": "Đào đất, tường, sàn và hoàn thiện hộp nhà ga dưới lòng đất; thường là nguồn đơn lẻ lớn nhất của carbon xây dựng tàu điện ngầm. Còn phải đọc từ nguồn."
+    "9443b821": "Đào đất, tường, sàn và hoàn thiện hộp nhà ga dưới lòng đất; thường là nguồn đơn lẻ lớn nhất của carbon xây dựng tàu điện ngầm. Còn phải đọc từ nguồn.",
+    "ec8729c7": "Ghi có thể được uốn vào đường cong (ghi cong), như trên các tuyến chính không có đoạn thẳng. Khi đó ray hẹp hơn có bán kính nhỏ hơn ghi trong danh mục. Trên khoảng 1.000 m, điều này chỉ thay đổi ít ghi 1:9 đến 1:12, nên ghi trong danh mục đại diện cho nó kèm cảnh báo; trên đường cong hẹp hơn là lỗi. Cần kiểm tra theo quy chuẩn quốc gia (EN 13232, DB Ril 800.0120).",
+    "eb68cd1e": "Ghi tàu điện R 25–100 m thường được đặt ở các khúc cua đường phố; 150 m giữ ray hẹp hơn trên bán kính của hầu hết ghi tàu điện trong danh mục."
   }
 }

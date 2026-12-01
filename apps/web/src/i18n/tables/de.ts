@@ -416,7 +416,7 @@ export const tablesDe = {
   "tt.tbl.blocksIntro":
     "Jeder Umlauf ist der Tag eines Fahrzeugs (bei der Bahn eines Zuges): die Ausfahrt aus dem Depot, die Fahrten nacheinander mit der Wendezeit an jedem Ende und die Einfahrt. Ein Fahrzeug, das länger als die Grenze unten auf seine nächste Fahrt warten würde, fährt ins Depot und kommt später wieder heraus. Der Fuhrpark ist ein Fahrzeug je Umlauf plus der Reserveanteil.",
   "tt.tbl.wait": "Längste Wartezeit an einer Endhaltestelle, min",
-  "tt.tbl.waitAria": "Längste Wartezeit an einer Endhaltestelle vor der Rückkehr ins Depot, min",
+  "tt.tbl.waitInPrefs": "In den Projekteinstellungen → Alle Parameter ändern",
   "tt.tbl.spare": "Reservefahrzeuge, {mode}, %",
   "tt.tbl.spareAria": "Reservefahrzeuge für {mode}, Prozent der Fahrzeuge im Einsatz",
   "tt.tbl.planning": "Bahnlinien werden geplant…",

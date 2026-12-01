@@ -4677,6 +4677,30 @@
    }
   },
   {
+   "id": "switch.min_main_track_radius_m",
+   "label": "Turnouts: smallest main-track radius for a turnout in a curve",
+   "group": "Infrastructure standards",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     500,
+     1000,
+     2000
+    ],
+    "tram": [
+     100,
+     150,
+     300
+    ],
+    "light_rail": [
+     100,
+     150,
+     300
+    ]
+   }
+  },
+  {
    "id": "curve.vertical_radius_m",
    "label": "Vertical curve radius at a change of gradient, minimum",
    "group": "Infrastructure standards",

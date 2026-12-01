@@ -153,7 +153,13 @@ function PlaceSearch({ map, onClose }: { map: MapLibreMap | null; onClose: () =>
     request.current = ctrl;
     setState({ kind: "searching" });
     const c = map?.getCenter?.();
-    searchPlaces(text, { lang: language, near: c ? [c.lng, c.lat] : undefined, signal: ctrl.signal }).then(
+    // Towns and regions first, then streets: "Al Kiswah" near Damascus found only a street in Amman (B045).
+    searchPlaces(text, {
+      lang: language,
+      near: c ? [c.lng, c.lat] : undefined,
+      signal: ctrl.signal,
+      areas: true,
+    }).then(
       (places) => !ctrl.signal.aborted && setState({ kind: "found", q: text, places }),
       (err) => !ctrl.signal.aborted && setState({ kind: "error", text: engineErrorText(err) }),
     );

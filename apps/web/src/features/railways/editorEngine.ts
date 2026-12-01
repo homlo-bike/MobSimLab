@@ -17,6 +17,7 @@ import {
   type ExistingSnap,
   type LonLat,
   type Network,
+  type NetworkFinding,
   type PublishOptions,
   type RailEngine,
   type RailView,
@@ -46,6 +47,8 @@ export interface RailEditorEngine {
     from: number,
     to: number,
   ): Promise<{ ok: boolean; reason: string | null; reason_msg?: EngineMsg | null }>;
+  /** The network check of a day's service lines on the last build, before planning; rejects on errors. */
+  networkCheck(lines: EngineServiceLine[]): Promise<NetworkFinding[]>;
   /** Track topology of the last build (contracts/rail-topology.schema.json). */
   topology(): Promise<unknown>;
   /** Terrain tiles the last build needs and that are not loaded yet, as [x, y]. */
@@ -194,6 +197,8 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     signalAnchor: async ([lon, lat], maxM) =>
       JSON.parse(await call({ method: "signal_anchor", args: [lon, lat, maxM] }, true)) as SignalAt | null,
     reachable: async (from, to) => JSON.parse(await call({ method: "reachable", args: [from, to] })),
+    networkCheck: async (lines) =>
+      JSON.parse(await call({ method: "network_check", args: [JSON.stringify(lines)] })) as NetworkFinding[],
     topology: async () => JSON.parse(await call({ method: "topology", args: [] })) as unknown,
     missingTerrainTiles: async () =>
       JSON.parse(await call({ method: "missing_terrain_tiles", args: [] })) as [number, number][],
@@ -279,6 +284,7 @@ export function editorEngineInPage(e: RailEngine): RailEditorEngine {
     existingSnap: (at, maxM) => soon(() => e.existingSnap(at, maxM)),
     signalAnchor: (at, maxM) => soon(() => e.signalAnchor(at, maxM)),
     reachable: (from, to) => soon(() => e.reachable(from, to)),
+    networkCheck: (lines) => soon(() => e.networkCheck?.(lines) ?? []),
     topology: () => soon(() => e.topology()),
     missingTerrainTiles: () => soon(() => e.missingTerrainTiles?.() ?? []),
     toLocal: (origin, at) => e.toLocal(origin, at),

@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Rampa máxima da via em uma plataforma, bonde, VLT e metrô",
     "stop.reuse_distance_m": "Distância dentro da qual uma nova parada ou estação reutiliza uma existente",
     "switch.cant_deficiency_mm": "AMVs: insuficiência de superelevação admitida na via desviada",
+    "switch.min_main_track_radius_m": "Aparelhos de via: raio mínimo da via direta para um aparelho em curva",
     "curve.vertical_radius_m": "Raio de curva vertical em uma mudança de inclinação, mínimo",
     "curve.cant_change_rate_mm_s": "Curva de transição: taxa de variação da superelevação, máxima",
     "curve.cant_deficiency_change_rate_mm_s": "Curva de transição: taxa de variação da insuficiência de superelevação, máxima",

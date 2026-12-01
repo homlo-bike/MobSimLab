@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Độ dốc đường ray lớn nhất dọc sân ga, tàu điện, đường sắt nhẹ và tàu điện ngầm",
     "stop.reuse_distance_m": "Khoảng cách trong đó điểm dừng hoặc ga mới dùng lại cái có sẵn",
     "switch.cant_deficiency_mm": "Ghi: thiếu hụt siêu cao cho phép ở nhánh rẽ",
+    "switch.min_main_track_radius_m": "Ghi: bán kính nhỏ nhất của đường chính cho ghi trên đường cong",
     "curve.vertical_radius_m": "Bán kính đường cong đứng tại điểm đổi dốc, tối thiểu",
     "curve.cant_change_rate_mm_s": "Đường cong chuyển tiếp: tốc độ thay đổi siêu cao, tối đa",
     "curve.cant_deficiency_change_rate_mm_s": "Đường cong chuyển tiếp: tốc độ thay đổi thiếu hụt siêu cao, tối đa",

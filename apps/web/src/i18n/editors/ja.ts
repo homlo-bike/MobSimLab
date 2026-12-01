@@ -246,6 +246,15 @@ export const editorsJa = {
   "rail.line.fixFirstMenu":
     "公開する前にエラーを修正してください。エラーは上部のベルのボタン「チェック」に表示されます。",
   "rail.line.stale": "公開後に図面が変更されました。経路検索に反映するには再公開してください。",
+  "rail.netcheck.run": "路線網をチェック",
+  "rail.netcheck.running": "路線網をチェック中…",
+  "rail.netcheck.hint":
+    "描いた線路上の各系統をチェックします：両方向が自方向の線路を走れるか、終点での折り返し、速い系統が遅い系統を追い越せる場所。公開時には夜間留置、終点での待ち時間、各区間の容量（UIC 406）も加わります。",
+  "rail.netcheck.clear": "路線網チェック：線路上の系統に問題は見つかりませんでした。",
+  "rail.netcheck.found": "路線網チェック：チェック一覧を参照（{count}）。",
+  "rail.netcheck.failed": "路線網チェックに失敗しました：{error}",
+  "rail.netcheck.layer2": "系統の運行",
+  "rail.netcheck.layer3": "容量",
   "rail.line.published": "{lines} · {trips} を公開しました。シミュレーター → 経路検索で乗車できます。",
   "rail.line.notes": "注記",
   "rail.tdg.open": "ダイヤグラム",

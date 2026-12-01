@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "ホームに沿った最大軌道勾配、路面電車・ライトレール・地下鉄",
     "stop.reuse_distance_m": "新しい停留所・駅が既存のものを再利用する距離",
     "switch.cant_deficiency_mm": "分岐器：分岐側で許容するカント不足量",
+    "switch.min_main_track_radius_m": "分岐器：曲線内の分岐器に対する本線の最小半径",
     "curve.vertical_radius_m": "勾配変化点の縦曲線半径、最小",
     "curve.cant_change_rate_mm_s": "緩和曲線：カントの変化率、最大",
     "curve.cant_deficiency_change_rate_mm_s": "緩和曲線：カント不足量の変化率、最大",

@@ -408,7 +408,7 @@ export const tablesVi = {
   "tt.tbl.blocksIntro":
     "Mỗi ca là một ngày của một xe (một đoàn tàu với đường sắt): ra khỏi depot, các chuyến chạy nối tiếp với thời gian chờ ở mỗi đầu, và về depot. Xe phải chờ chuyến kế tiếp lâu hơn giới hạn dưới đây sẽ về depot và ra lại sau. Đội xe là một xe cho mỗi ca cộng phần dự phòng.",
   "tt.tbl.wait": "Chờ lâu nhất ở bến cuối, phút",
-  "tt.tbl.waitAria": "Chờ lâu nhất ở bến cuối trước khi về depot, phút",
+  "tt.tbl.waitInPrefs": "Thay đổi trong Tùy chọn dự án → Tất cả tham số",
   "tt.tbl.spare": "Xe dự phòng, {mode}, %",
   "tt.tbl.spareAria": "Xe dự phòng cho {mode}, phần trăm số xe đang khai thác",
   "tt.tbl.planning": "Đang lập kế hoạch các tuyến đường sắt…",

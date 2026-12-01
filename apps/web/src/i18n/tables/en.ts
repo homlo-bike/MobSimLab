@@ -439,7 +439,7 @@ export const tablesEn = {
   "tt.tbl.blocksIntro":
     "Each block is the day of one vehicle (one train for rail): its pull-out from the depot, the trips it runs one after another with the layover at each end, and its pull-in. A vehicle that would wait longer than the limit below for its next trip returns to the depot and comes out again later. The fleet is one vehicle per block plus the spare share.",
   "tt.tbl.wait": "Longest wait at a terminal, min",
-  "tt.tbl.waitAria": "Longest wait at a terminal before returning to the depot, min",
+  "tt.tbl.waitInPrefs": "Change in Project preferences → All parameters",
   "tt.tbl.spare": "Spare vehicles, {mode}, %",
   "tt.tbl.spareAria": "Spare vehicles for {mode}, percent of the vehicles in service",
   "tt.tbl.planning": "Planning the rail lines…",

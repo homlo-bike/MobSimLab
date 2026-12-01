@@ -1446,6 +1446,7 @@
     "structure.underground_level_depth_m",
     "switch.cant_deficiency_mm",
     "switch.default_turnout",
+    "switch.min_main_track_radius_m",
     "terrain.smoothing_window_m",
     "terrain.street_level_tolerance_m",
     "terrain.tie_in_gradient_share",

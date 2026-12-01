@@ -408,7 +408,7 @@ export const tablesYo = {
   "tt.tbl.blocksIntro":
     "Iṣẹ́ kọ̀ọ̀kan ni ọjọ́ ọkọ̀ kan (ọkọ̀ ojú irin kan fún ojú irin): bí ó ṣe jáde láti ibùdó ọkọ̀, àwọn ìrìn-àjò tí ó ń ṣe tẹ̀léra pẹ̀lú ìsinmi ní òpin kọ̀ọ̀kan, àti bí ó ṣe padà. Ọkọ̀ tí yóò dúró pẹ́ ju ààlà ìsàlẹ̀ lọ fún ìrìn-àjò rẹ̀ tó kàn yóò padà sí ibùdó ọkọ̀ yóò sì tún jáde lẹ́yìn náà. Àwọn ọkọ̀ jẹ́ ọkọ̀ kan fún iṣẹ́ kọ̀ọ̀kan pẹ̀lú ìpín àfipamọ́.",
   "tt.tbl.wait": "Ìdúró tó gùn jù ní ibùdókọ̀ ìparí, ìṣẹ́jú",
-  "tt.tbl.waitAria": "Ìdúró tó gùn jù ní ibùdókọ̀ ìparí kí ó tó padà sí ibùdó ọkọ̀, ìṣẹ́jú",
+  "tt.tbl.waitInPrefs": "Yí i padà nínú Àwọn ààyò iṣẹ́ àkànṣe → Gbogbo pàrámítà",
   "tt.tbl.spare": "Ọkọ̀ àfipamọ́, {mode}, %",
   "tt.tbl.spareAria": "Ọkọ̀ àfipamọ́ fún {mode}, ìdá ọgọ́rùn-ún àwọn ọkọ̀ tí ń ṣiṣẹ́",
   "tt.tbl.planning": "À ń ṣètò àwọn ìlà ojú irin…",

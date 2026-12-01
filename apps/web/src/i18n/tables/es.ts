@@ -417,7 +417,7 @@ export const tablesEs = {
   "tt.tbl.blocksIntro":
     "Cada servicio es la jornada de un vehículo (un tren en ferrocarril): su salida de cocheras, los viajes que hace uno tras otro con la regulación en cada extremo y su entrada. Un vehículo que esperaría más que el límite de abajo su siguiente viaje vuelve a cocheras y sale de nuevo más tarde. La flota es un vehículo por servicio más la cuota de reserva.",
   "tt.tbl.wait": "Espera máxima en una terminal, min",
-  "tt.tbl.waitAria": "Espera máxima en una terminal antes de volver a cocheras, min",
+  "tt.tbl.waitInPrefs": "Cambiar en Preferencias del proyecto → Todos los parámetros",
   "tt.tbl.spare": "Vehículos de reserva, {mode}, %",
   "tt.tbl.spareAria": "Vehículos de reserva para {mode}, porcentaje de los vehículos en servicio",
   "tt.tbl.planning": "Planificando las líneas ferroviarias…",

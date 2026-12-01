@@ -1134,6 +1134,8 @@
     "c7b2d278": "Tunnel qoplamasi, qazilgan tuproqni olib chiqish va qazish energiyasi tunnellar uglerodini yer sathidagi yo‘ldan bir necha baravar oshiradi; manbadan o‘qilishi kerak.",
     "54d0adcf": "Ko‘cha sathidagi platformalar, soyabonlar va kirish joylari; manbadan o‘qilishi kerak.",
     "4ca0922d": "Ko‘cha ustidagi bekatning konstruksiyasi, zinalari va liftlari; manbadan o‘qilishi kerak.",
-    "9443b821": "Yer osti bekati qutisining qazilishi, devorlari, plitalari va jihozlanishi; ko‘pincha metro qurilishi uglerodining eng katta yagona manbai. Manbadan o‘qilishi kerak."
+    "9443b821": "Yer osti bekati qutisining qazilishi, devorlari, plitalari va jihozlanishi; ko‘pincha metro qurilishi uglerodining eng katta yagona manbai. Manbadan o‘qilishi kerak.",
+    "ec8729c7": "Strelkani egrilikka egish mumkin (egri strelka), to‘g‘ri qismi yo‘q magistrallardagidek. Shunda uning torroq yo‘li katalogdagi strelkadan kichikroq radiusga ega bo‘ladi. Taxminan 1000 m dan yuqorida bu 1:9–1:12 strelkani ozgina o‘zgartiradi, shuning uchun katalogdagi strelka uni ogohlantirish bilan ifodalaydi; torroq egriliklarda bu xato. Milliy qoidalar bo‘yicha tekshirilsin (EN 13232, DB Ril 800.0120).",
+    "eb68cd1e": "R 25–100 m tramvay strelkalari ko‘pincha ko‘cha egriliklariga yotqiziladi; 150 m torroq yo‘lni katalogdagi ko‘pchilik tramvay strelkalari radiusidan yuqorida ushlaydi."
   }
 }

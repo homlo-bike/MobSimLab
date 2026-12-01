@@ -247,6 +247,15 @@ export const editorsVi = {
   "rail.line.fixFirstMenu":
     "Hãy sửa các lỗi trước khi xuất bản. Các lỗi được liệt kê trong Kiểm tra, nút chuông ở trên cùng.",
   "rail.line.stale": "Bản vẽ đã thay đổi kể từ khi xuất bản. Xuất bản lại để cập nhật mục tìm hành trình.",
+  "rail.netcheck.run": "Kiểm tra mạng",
+  "rail.netcheck.running": "Đang kiểm tra mạng…",
+  "rail.netcheck.hint":
+    "Kiểm tra từng tuyến trên đường ray đã vẽ: hai chiều trên đường ray của chiều mình, quay đầu ở ga đầu cuối và chỗ tuyến nhanh hơn có thể vượt tuyến chậm hơn. Khi xuất bản sẽ thêm chỗ đỗ đêm, thời gian chờ ở ga đầu cuối và năng lực từng khu gian (UIC 406).",
+  "rail.netcheck.clear": "Kiểm tra mạng: không thấy vấn đề gì với các tuyến trên đường ray.",
+  "rail.netcheck.found": "Kiểm tra mạng: xem Kiểm tra ({count}).",
+  "rail.netcheck.failed": "Kiểm tra mạng thất bại: {error}",
+  "rail.netcheck.layer2": "Vận hành tuyến",
+  "rail.netcheck.layer3": "Năng lực",
   "rail.line.published": "Đã xuất bản {lines} · {trips}. Đi thử trong Mô phỏng → Hành trình.",
   "rail.line.notes": "Ghi chú",
   "rail.tdg.open": "Biểu đồ chạy tàu",

@@ -8047,6 +8047,36 @@
     "metro": 2
    }
   },
+  "switch.min_main_track_radius_m": {
+   "used_by": [
+    "switch catalogue checks"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "dewiki-weiche",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A turnout can be bent into a curve (a curved turnout), as on main lines with no straight part. Its tighter track then has a smaller radius than the catalogue turnout. Above about 1,000 m this changes a 1:9 to 1:12 turnout only slightly, so the catalogue turnout stands in for it with a warning; on tighter curves it is an error. To be checked against national rules (EN 13232, DB Ril 800.0120)."
+    },
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "nortrak-transit",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Tram turnouts of R 25–100 m are often laid in street curves; 150 m keeps the tighter track above the radius of most catalogue tram turnouts."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "tram": 1,
+    "light_rail": 1
+   }
+  },
   "switch.default_turnout": {
    "used_by": [
     "railway design tool",

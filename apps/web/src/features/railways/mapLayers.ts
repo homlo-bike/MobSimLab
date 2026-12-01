@@ -5,6 +5,7 @@ import type {
   LayerSpecification,
   Map as MapLibreMap,
 } from "maplibre-gl";
+import { MIN_LOAD_ZOOM } from "../street-lines/tiles";
 import { COLORS } from "./modes";
 import type { TrackEnd } from "./trackEnds";
 import type { RailLayers } from "./editorLayers";
@@ -85,7 +86,22 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
   map.addSource(`${P}selection`, { type: "geojson", data: EMPTY });
   map.addSource(TRACK_END_LAYER, { type: "geojson", data: EMPTY });
   map.addSource(STORAGE_LABEL_LAYER, { type: "geojson", data: EMPTY });
+  map.addSource(OVERVIEW, { type: "geojson", data: EMPTY });
   const layers: LayerSpecification[] = [];
+  // The overview of existing railways from the project's import, while the map is zoomed out past where the
+  // railway tiles load; from there on the tiles' railways (below) take over.
+  layers.push({
+    id: OVERVIEW,
+    type: "line",
+    source: OVERVIEW,
+    maxzoom: MIN_LOAD_ZOOM,
+    layout: { "line-join": "round", "line-cap": "round" },
+    paint: {
+      "line-color": COLORS.existing,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1, 12, 1.5],
+      "line-opacity": ["case", ["==", ["get", "service"], null], 0.75, 0.4],
+    },
+  });
   // Existing railways from OpenStreetMap, under the design: solid in use, dashed under
   // construction, faint when disused or preserved, faint and dotted when abandoned (track lifted).
   layers.push({
@@ -513,6 +529,14 @@ export function drawRail(
   }
   (map.getSource(`${P}issues`) as GeoJSONSource | undefined)?.setData(issuesToGeoJson(view.issues));
   (map.getSource(`${P}selection`) as GeoJSONSource | undefined)?.setData(selection);
+}
+
+/** Source and layer of the overview of existing railways (`drawRailOverview`). */
+const OVERVIEW = `${P}existing-overview`;
+
+/** Purpose: show the overview of existing railways (GeoJSON lines with `service`), drawn below MIN_LOAD_ZOOM. */
+export function drawRailOverview(map: MapLibreMap, lines: FeatureCollection): void {
+  (map.getSource(OVERVIEW) as GeoJSONSource | undefined)?.setData(lines);
 }
 
 /** Purpose: label the storage tracks. Side effects: replaces the source's data. */

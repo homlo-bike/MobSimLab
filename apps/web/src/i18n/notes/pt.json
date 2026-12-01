@@ -1134,6 +1134,8 @@
     "c7b2d278": "Revestimentos, remoção de terras e a energia da escavação dão aos túneis várias vezes o carbono da via em nível; a ler na fonte.",
     "54d0adcf": "Plataformas, coberturas e acessos ao nível da rua; a ler na fonte.",
     "4ca0922d": "Estrutura, escadas e elevadores de uma estação acima da rua; a ler na fonte.",
-    "9443b821": "Escavação, paredes, lajes e acabamentos de uma caixa de estação subterrânea; muitas vezes a maior fonte individual do carbono de construção de um metrô. A ler na fonte."
+    "9443b821": "Escavação, paredes, lajes e acabamentos de uma caixa de estação subterrânea; muitas vezes a maior fonte individual do carbono de construção de um metrô. A ler na fonte.",
+    "ec8729c7": "Um aparelho de via pode ser curvado numa curva (aparelho curvo), como em linhas principais sem troço reto. A sua via mais apertada tem então um raio menor do que o aparelho do catálogo. Acima de cerca de 1000 m isto altera pouco um aparelho de 1:9 a 1:12, por isso o aparelho do catálogo representa-o com um aviso; em curvas mais apertadas é um erro. A verificar segundo as normas nacionais (EN 13232, DB Ril 800.0120).",
+    "eb68cd1e": "Aparelhos de via de elétrico de R 25–100 m são muitas vezes assentes em curvas de rua; 150 m mantém a via mais apertada acima do raio da maioria dos aparelhos de elétrico do catálogo."
   }
 }

@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Ukwehla kukajantshi okuphezulu ebudeni bepulatifomu, ithremu, isitimela esilula ne-metro",
     "stop.reuse_distance_m": "Ibanga lapho isitobhi esisha sisebenzisa futhi isitobhi esikhona",
     "switch.cant_deficiency_mm": "Izishintshi zikajantshi: ukushoda kokutsheka okuvunyelwe egatsheni elijikayo",
+    "switch.min_main_track_radius_m": "Amaswishi: irediyasi encane kakhulu kajantshi omkhulu weswishi ejikweni",
     "curve.vertical_radius_m": "Irediyasi yejika eliqondile ekushintsheni kokwehla, encane kakhulu",
     "curve.cant_change_rate_mm_s": "Ijika lokushintsha: izinga lokushintsha kokutsheka, eliphezulu",
     "curve.cant_deficiency_change_rate_mm_s": "Ijika lokushintsha: izinga lokushintsha kokushoda kokutsheka, eliphezulu",

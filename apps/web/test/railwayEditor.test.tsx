@@ -903,6 +903,35 @@ describe("Railway editor", () => {
     expect(screen.getAllByText(hint)).toHaveLength(1);
   });
 
+  it("sends the network check's findings to the message console", async () => {
+    let engine: RailEngine | null = null;
+    const { map } = fakeMap();
+    const [doc] = addLine(sample("metro"), 120);
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          fetchRails={() => Promise.reject(new Error("offline"))}
+          initial={doc}
+          loadEngine={async () => (engine = await loadRailEngine())}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await waitFor(() => expect(engine).not.toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "Check network" }));
+    const result = await screen.findByTestId("network-check", {}, { timeout: 10_000 });
+    const found = /see Checks \((\d+)\)/.exec(result.textContent ?? "");
+    const log = screen.getByRole("log");
+    // Each finding goes to the console with what it is about.
+    // The check finds something on the metro sample's line.
+    expect(found).not.toBeNull();
+    const lines = within(log).queryAllByText(/^(Line operation|Capacity) · /);
+    expect(lines).toHaveLength(Number(found![1]));
+  });
+
   it("starts a new drawing in the first rail mode the project plans to use", async () => {
     const { map } = fakeMap();
     render(
@@ -1658,6 +1687,49 @@ describe("Railway editor", () => {
     expect(fetchRails).toHaveBeenCalled();
     expect(await screen.findByText(/\(1 loaded\)/)).toBeTruthy();
     expect(screen.getByText(/Existing railways · \d+ joins?/)).toBeTruthy();
+  });
+
+  it("draws the existing railways of the whole view from the project's import when zoomed out", async () => {
+    // Syria N1: zoomed out to the network, the railways only showed where the map had been zoomed in.
+    const { map } = fakeMap();
+    const m = map as unknown as { getZoom: () => number; getSource: (id: string) => unknown };
+    m.getZoom = () => 9;
+    const setData = vi.fn();
+    m.getSource = (id) => (id === "rd-existing-overview" ? { setData } : undefined);
+    const lines = {
+      type: "FeatureCollection" as const,
+      features: [
+        {
+          type: "Feature" as const,
+          geometry: { type: "LineString" as const, coordinates: [ORIGIN, [ORIGIN[0] + 0.5, ORIGIN[1]]] },
+          properties: { kind: "rail", service: null },
+        },
+      ],
+    };
+    const fetchOverview = vi.fn<(b: [number, number, number, number]) => Promise<typeof lines>>(
+      async () => lines,
+    );
+    const fetchRails = vi.fn(async () => railTile());
+    let engine: RailEngine | null = null;
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        fetchRails={fetchRails}
+        fetchOverview={fetchOverview}
+        existingRailways
+        loadEngine={async () => (engine = await loadRailEngine())}
+      />,
+    );
+    await waitFor(() => expect(engine).not.toBeNull());
+    await waitFor(() => expect(setData).toHaveBeenCalledWith(lines));
+    // The box is the view and half a view more on each side; the tiles wait for the zoom-in.
+    const [w, s, e, n] = fetchOverview.mock.calls[0]![0];
+    expect(w).toBeLessThan(ORIGIN[0] - 0.01);
+    expect(e).toBeGreaterThan(ORIGIN[0] + 0.01);
+    expect(s).toBeLessThan(ORIGIN[1] - 0.01);
+    expect(n).toBeGreaterThan(ORIGIN[1] + 0.01);
+    expect(fetchRails).not.toHaveBeenCalled();
   });
 
   it("offers slips for a diamond of two single tracks", async () => {

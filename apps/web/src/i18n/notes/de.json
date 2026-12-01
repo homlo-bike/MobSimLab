@@ -1134,6 +1134,8 @@
     "c7b2d278": "Tunnelauskleidung, Abtransport des Aushubs und die Energie des Vortriebs machen Tunnel zu einem Mehrfachen des CO2 ebenerdiger Strecke; noch aus der Quelle zu lesen.",
     "54d0adcf": "Bahnsteige, Dächer und Zugänge auf Straßenebene; noch aus der Quelle zu lesen.",
     "4ca0922d": "Tragwerk, Treppen und Aufzüge einer Station über der Straße; noch aus der Quelle zu lesen.",
-    "9443b821": "Aushub, Wände, Decken und Ausbau eines Stationsbauwerks unter der Erde; oft die größte einzelne Quelle des Bau-CO2 einer U-Bahn. Noch aus der Quelle zu lesen."
+    "9443b821": "Aushub, Wände, Decken und Ausbau eines Stationsbauwerks unter der Erde; oft die größte einzelne Quelle des Bau-CO2 einer U-Bahn. Noch aus der Quelle zu lesen.",
+    "ec8729c7": "Eine Weiche kann in einen Bogen gebogen werden (Bogenweiche), etwa auf Hauptstrecken ohne gerades Stück. Ihr engerer Strang hat dann einen kleineren Radius als die Katalogweiche. Oberhalb von etwa 1.000 m ändert das eine Weiche 1:9 bis 1:12 nur wenig, daher steht die Katalogweiche mit einer Warnung für sie; in engeren Bögen ist es ein Fehler. Nach nationalen Regeln zu prüfen (EN 13232, DB Ril 800.0120).",
+    "eb68cd1e": "Straßenbahnweichen mit R 25–100 m liegen oft in Straßenkurven; 150 m hält den engeren Strang über dem Radius der meisten Straßenbahnweichen im Katalog."
   }
 }

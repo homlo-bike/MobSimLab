@@ -268,6 +268,15 @@ export const editorsNl = {
     "Los de fouten op voordat je publiceert. Ze staan onder Controles, de belknop bovenaan.",
   "rail.line.stale":
     "De tekening is veranderd sinds het publiceren. Publiceer opnieuw om de reisplanner bij te werken.",
+  "rail.netcheck.run": "Netwerk controleren",
+  "rail.netcheck.running": "Netwerk wordt gecontroleerd…",
+  "rail.netcheck.hint":
+    "Controleert elke lijn op het getekende spoor: beide richtingen op het spoor van hun richting, keren aan de eindstations en plekken waar een snellere lijn een langzamere kan inhalen. Publiceren voegt nachtelijk opstellen, wachttijden aan eindstations en de capaciteit van elk baanvakdeel (UIC 406) toe.",
+  "rail.netcheck.clear": "Netwerkcontrole: niets gevonden voor de lijnen op het spoor.",
+  "rail.netcheck.found": "Netwerkcontrole: zie Controles ({count}).",
+  "rail.netcheck.failed": "De netwerkcontrole is mislukt: {error}",
+  "rail.netcheck.layer2": "Lijnexploitatie",
+  "rail.netcheck.layer3": "Capaciteit",
   "rail.line.published": "{lines} · {trips} gepubliceerd. Reis ermee in Simulator → Reisplanner.",
   "rail.line.notes": "Opmerkingen",
   "rail.tdg.open": "Tijd-afstanddiagram",

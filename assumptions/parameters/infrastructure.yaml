@@ -410,6 +410,31 @@
       check: unverified
       rationale: As curve.cant_deficiency_tram_mm. The Kraków limit of 25 km/h for R 50 m deep-groove switches corresponds to about 150 mm, the upper end.
 
+- key: switch.min_main_track_radius_m
+  label: "Turnouts: smallest main-track radius for a turnout in a curve"
+  group: Infrastructure standards
+  unit: m
+  used_by: [switch catalogue checks]
+  values:
+    - context:
+        mode: "*"
+      low: 500
+      central: 1000
+      high: 2000
+      basis: educated-guess
+      sources: [dewiki-weiche, mobsimlab-derivation]
+      check: unverified
+      rationale: "A turnout can be bent into a curve (a curved turnout), as on main lines with no straight part. Its tighter track then has a smaller radius than the catalogue turnout. Above about 1,000 m this changes a 1:9 to 1:12 turnout only slightly, so the catalogue turnout stands in for it with a warning; on tighter curves it is an error. To be checked against national rules (EN 13232, DB Ril 800.0120)."
+    - context:
+        mode: [tram, light_rail]
+      low: 100
+      central: 150
+      high: 300
+      basis: educated-guess
+      sources: [nortrak-transit, mobsimlab-derivation]
+      check: unverified
+      rationale: Tram turnouts of R 25–100 m are often laid in street curves; 150 m keeps the tighter track above the radius of most catalogue tram turnouts.
+
 - key: switch.default_turnout
   label: "Turnouts: default catalogue turnout offered when connecting tracks"
   group: Infrastructure standards

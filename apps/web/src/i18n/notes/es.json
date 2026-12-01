@@ -1134,6 +1134,8 @@
     "c7b2d278": "Los revestimientos, la retirada de tierras y la energía de la excavación hacen que un túnel tenga varias veces el carbono de la vía a nivel; pendiente de leer en la fuente.",
     "54d0adcf": "Andenes, marquesinas y accesos a nivel de calle; pendiente de leer en la fuente.",
     "4ca0922d": "Estructura, escaleras y ascensores de una estación sobre la calle; pendiente de leer en la fuente.",
-    "9443b821": "Excavación, muros, losas y acabados de una caja de estación bajo tierra; a menudo la mayor fuente individual del carbono de construcción de un metro. Pendiente de leer en la fuente."
+    "9443b821": "Excavación, muros, losas y acabados de una caja de estación bajo tierra; a menudo la mayor fuente individual del carbono de construcción de un metro. Pendiente de leer en la fuente.",
+    "ec8729c7": "Un desvío puede curvarse dentro de una curva (desvío curvo), como en líneas principales sin tramo recto. Su vía más cerrada tiene entonces un radio menor que el desvío del catálogo. Por encima de unos 1.000 m esto cambia poco un desvío 1:9 a 1:12, así que el desvío del catálogo lo representa con una advertencia; en curvas más cerradas es un error. A comprobar según las normas nacionales (EN 13232, DB Ril 800.0120).",
+    "eb68cd1e": "Los desvíos de tranvía de R 25–100 m se colocan a menudo en curvas de calle; 150 m mantiene la vía más cerrada por encima del radio de la mayoría de los desvíos de tranvía del catálogo."
   }
 }

@@ -1134,6 +1134,8 @@
     "c7b2d278": "Le revêtement, l'évacuation des déblais et l'énergie du creusement donnent aux tunnels plusieurs fois le carbone de la voie au sol ; à lire dans la source.",
     "54d0adcf": "Quais, abris et accès au niveau de la rue ; à lire dans la source.",
     "4ca0922d": "Structure, escaliers et ascenseurs d'une station au-dessus de la rue ; à lire dans la source.",
-    "9443b821": "Excavation, murs, dalles et aménagement d'une boîte de station souterraine ; souvent la plus grande source unique du carbone de construction d'un métro. À lire dans la source."
+    "9443b821": "Excavation, murs, dalles et aménagement d'une boîte de station souterraine ; souvent la plus grande source unique du carbone de construction d'un métro. À lire dans la source.",
+    "ec8729c7": "Un aiguillage peut être cintré dans une courbe (aiguillage cintré), comme sur les lignes principales sans partie droite. Sa voie la plus serrée a alors un rayon plus petit que l'aiguillage du catalogue. Au-delà d'environ 1 000 m, cela ne change que peu un aiguillage 1:9 à 1:12 ; l'aiguillage du catalogue le représente donc avec un avertissement ; dans des courbes plus serrées, c'est une erreur. À vérifier selon les règles nationales (EN 13232, DB Ril 800.0120).",
+    "eb68cd1e": "Les aiguillages de tramway de R 25–100 m sont souvent posés dans des courbes de rue ; 150 m garde la voie la plus serrée au-dessus du rayon de la plupart des aiguillages de tramway du catalogue."
   }
 }

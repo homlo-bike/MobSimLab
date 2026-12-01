@@ -419,7 +419,7 @@ export const tablesUz = {
   "tt.tbl.blocksIntro":
     "Har bir navbat bitta transport vositasining (temir yoʻlda bitta poyezdning) kuni: depodan chiqishi, har bir uchida tanaffus bilan ketma-ket bajaradigan reyslari va qaytishi. Keyingi reysini quyidagi chegaradan uzoqroq kutadigan transport vositasi depoga qaytadi va keyinroq yana chiqadi. Park — har bir navbatga bitta transport vositasi va zaxira ulushi.",
   "tt.tbl.wait": "Oxirgi bekatda eng uzoq kutish, daq",
-  "tt.tbl.waitAria": "Depoga qaytishdan oldin oxirgi bekatda eng uzoq kutish, daq",
+  "tt.tbl.waitInPrefs": "Loyiha sozlamalari → Barcha parametrlar ichida o‘zgartirish",
   "tt.tbl.spare": "Zaxira transport vositalari, {mode}, %",
   "tt.tbl.spareAria": "{mode} uchun zaxira transport vositalari, xizmatdagilarning foizi",
   "tt.tbl.planning": "Temir yoʻl yoʻnalishlari rejalashtirilmoqda…",

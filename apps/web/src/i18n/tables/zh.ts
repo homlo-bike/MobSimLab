@@ -401,7 +401,7 @@ export const tablesZh = {
   "tt.tbl.blocksIntro":
     "每个排班是一辆车（铁路为一列车）的一天：从车场出车，依次运行各班次并在两端折返停留，然后回场。若车辆等待下一班次的时间超过下方限值，则返回车场，稍后再出车。车队为每个排班一辆车再加备用比例。",
   "tt.tbl.wait": "终点站最长等待，分钟",
-  "tt.tbl.waitAria": "返回车场前在终点站的最长等待，分钟",
+  "tt.tbl.waitInPrefs": "在项目偏好设置 → 所有参数中更改",
   "tt.tbl.spare": "备用车辆，{mode}，%",
   "tt.tbl.spareAria": "{mode} 的备用车辆，占运营车辆的百分比",
   "tt.tbl.planning": "正在规划铁路线路…",
