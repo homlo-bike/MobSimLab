@@ -1,4 +1,5 @@
 import type { PinnedLayer } from "../map/pinnedLayers";
+import type { ConsoleKind } from "../shell/messageConsole";
 import { withApiMsg } from "../i18n/engine";
 /** What `GET /api/auth/me` returns. */
 export interface Me {
@@ -34,6 +35,10 @@ export interface Preferences {
   reduceMotion?: boolean;
   /** Load and draw existing railways from OpenStreetMap in the railway tool (off when absent). */
   existingRailways?: boolean;
+  /** Show the message console under the map instead of the messages floating over it (off when absent). */
+  messageConsole?: boolean;
+  /** The kinds of message the console shows; all when absent. */
+  consoleKinds?: ConsoleKind[];
   /** Per project (by id), the project layers kept shown on every map tab. */
   mapLayers?: Record<string, PinnedLayer[]>;
 }

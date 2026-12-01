@@ -2,17 +2,33 @@ import { type FormEvent, useState } from "react";
 import { LANGUAGES, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import type { Me, Preferences } from "../session/api";
+import { CONSOLE_KINDS } from "./messageConsole";
 import { Dialog } from "./Dialog";
 import { BackIcon } from "./icons";
 import { LanguageList } from "./LanguagePicker";
 import type { SettingsSection } from "./UserMenu";
 import { serverName } from "./serverNames";
 
-/** An on/off switch with a visible label. */
-function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange: (v: boolean) => void }) {
+/** An on/off switch with a visible label; with `about`, a line under the label and the row set in. */
+function Toggle({
+  label,
+  about,
+  on,
+  onChange,
+}: {
+  label: string;
+  about?: string;
+  on: boolean;
+  onChange: (v: boolean) => void;
+}) {
   return (
-    <label className="flex min-h-13 cursor-pointer items-center gap-3 border-b border-slate-200 bg-white px-4 last:border-b-0">
-      <span className="flex-1">{label}</span>
+    <label
+      className={`flex min-h-13 cursor-pointer items-center gap-3 border-b border-slate-200 bg-white px-4 last:border-b-0 ${about ? "py-1.5 ps-9" : ""}`}
+    >
+      <span className="flex-1">
+        {label}
+        {about && <span className="block text-xs text-slate-500">{about}</span>}
+      </span>
       <button
         type="button"
         role="switch"
@@ -162,6 +178,33 @@ export function SettingsDialog({
               on={Boolean(preferences.existingRailways)}
               onChange={(v) => onChange({ existingRailways: v })}
             />
+          </div>
+          <div className={`${group} mt-4`}>
+            <Toggle
+              label={t("settings.console")}
+              on={Boolean(preferences.messageConsole)}
+              onChange={(v) => onChange({ messageConsole: v })}
+            />
+            {preferences.messageConsole && (
+              <div role="group" aria-label={t("settings.consoleKinds")}>
+                {CONSOLE_KINDS.map((k) => {
+                  const kinds = preferences.consoleKinds ?? CONSOLE_KINDS;
+                  return (
+                    <Toggle
+                      key={k}
+                      label={t(`console.kind.${k}`)}
+                      about={t(`console.kind.${k}.about`)}
+                      on={kinds.includes(k)}
+                      onChange={(v) =>
+                        onChange({
+                          consoleKinds: CONSOLE_KINDS.filter((x) => (x === k ? v : kinds.includes(x))),
+                        })
+                      }
+                    />
+                  );
+                })}
+              </div>
+            )}
           </div>
           <p className="mx-4 mt-2 text-xs text-slate-500">{t("settings.savedToAccount")}</p>
         </div>
