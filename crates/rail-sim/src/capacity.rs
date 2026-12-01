@@ -967,7 +967,7 @@ pub struct ReplayTrain {
     pub vehicle: usize,
     /// Index of its line in [`Replay::lines`] (the line of its first passenger trip).
     pub line: usize,
-    /// Three numbers per frame: index in [`Replay::tracks`], chainage of the head on that track (m,
+    /// Three numbers per frame: index in [`Replay::tracks`], chainage of the middle of the train on that track (m,
     /// to 0.1 m) and speed (km/h, to 0.1); the track index is -1 for a frame without a position.
     pub s: Vec<f64>,
     /// Its passenger calls in time order, four numbers each: planned departure, arrival and
