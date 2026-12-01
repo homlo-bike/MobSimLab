@@ -63,6 +63,10 @@ export interface ProfileOptions {
   fetchImpl?: typeof fetch;
 }
 
+/** Answers that are worth asking again, and the pauses before each new try, ms. */
+const RETRY_STATUS = new Set([502, 503, 504]);
+const RETRY_PAUSES_MS = [2_000, 6_000];
+
 const cache = new Map<string, Promise<unknown>>();
 const CACHE_SIZE = 64;
 
@@ -71,13 +75,22 @@ async function post<T>(path: string, body: unknown, fetchImpl: typeof fetch): Pr
   const hit = cache.get(key);
   if (hit) return hit as Promise<T>;
   const p = (async () => {
-    const res = await fetchImpl(path, {
-      method: "POST",
-      // The API checks the session's CSRF token on every POST; without it the heights were refused (403).
-      headers: { "Content-Type": "application/json", ...csrfHeader() },
-      credentials: "same-origin",
-      body: JSON.stringify(body),
-    });
+    const send = () =>
+      fetchImpl(path, {
+        method: "POST",
+        // The API checks the session's CSRF token on every POST; without it the heights were refused (403).
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
+        credentials: "same-origin",
+        body: JSON.stringify(body),
+      });
+    // A gateway that timed out or a busy terrain source answers 502, 503 or 504: asked again after a pause, the
+    // heights usually come (Syria test, B085: the first Publish failed with 504 and the next one worked).
+    let res = await send();
+    for (const pause of RETRY_PAUSES_MS) {
+      if (!RETRY_STATUS.has(res.status)) break;
+      await new Promise((r) => setTimeout(r, pause));
+      res = await send();
+    }
     if (!res.ok) {
       const j = (await res.json().catch(() => undefined)) as { message?: string } | undefined;
       throw withApiMsg(new Error(j?.message ?? `Terrain heights failed (${res.status})`), j);

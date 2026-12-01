@@ -266,6 +266,13 @@ export function autoLeads(
   const along = (c: LocalConnection, q: [number, number]) =>
     (q[0] - c.p[0]) * c.dir[0] + (q[1] - c.p[1]) * c.dir[1];
   const out = { ...t };
+  // Between two connections close together, the leads leave the middle of the track room for its curves: the
+  // shortest lead the design asks for (8 % of the recommended radius, 80 m on a main line) on both ends of a
+  // 169 m connecting track left a 7 m curve between them (Syria test, B088).
+  if (start && end) {
+    const gap = Math.hypot(end.p[0] - start.p[0], end.p[1] - start.p[1]);
+    minLead = Math.min(minLead, 0.3 * gap);
+  }
   const first: [number, number] | null = t.points[0] ? [t.points[0].x, t.points[0].y] : end ? end.p : cursor;
   if (start && first)
     out.lead_start_m = Math.max(minLead, (t.points.length ? 0.5 : 0.3) * along(start, first));

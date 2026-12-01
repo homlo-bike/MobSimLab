@@ -465,6 +465,13 @@ pub fn check(dz: &mut Design) {
     }
     // Crossings and track on top of existing track.
     let joined: Vec<(u32, P2)> = dz.joins.iter().map(|j| (j.track, j.p)).collect();
+    let renewing: Vec<u32> = dz
+        .network
+        .tracks
+        .iter()
+        .filter(|t| t.renews_existing)
+        .map(|t| t.id)
+        .collect();
     for g in &dz.tracks {
         let cp: Vec<P2> = g.centre.iter().map(|q| q.p).collect();
         let tb = BBox::of(cp.iter().copied());
@@ -521,6 +528,10 @@ pub fn check(dz: &mut Design) {
                 });
             }
             // On top: samples every 10 m within ON_TOP_M of the existing track, running alongside.
+            // A track that renews the existing railway lies on top of it on purpose.
+            if renewing.contains(&g.id) {
+                continue;
+            }
             let step = 10.0;
             let mut run: Option<(f64, f64)> = None;
             let report = |a: f64, b: f64, iss: &mut Vec<Issue>| {
@@ -613,6 +624,7 @@ mod tests {
             directions: vec![],
             mode: None,
             storage_role: None,
+            renews_existing: false,
         });
         net
     }
@@ -773,12 +785,21 @@ mod tests {
         );
         // Drawn on top of an existing line.
         let on = osm(9, &MAINLINE, &[(-200.0, 0.5), (200.0, 0.5)]);
-        let dz = build_with_osm(&net, None, &[], &[on]);
+        let dz = build_with_osm(&net, None, &[], std::slice::from_ref(&on));
         let w = texts(&dz, Severity::Warning);
         assert!(
             w.iter()
                 .any(|t| t.contains("lies on top of the existing railway Rhine Line for")),
             "{w:?}"
         );
+        // A track marked as renewing the existing line lies on it on purpose: no warning.
+        let mut renewed = net.clone();
+        for t in &mut renewed.tracks {
+            t.renews_existing = true;
+        }
+        let dz = build_with_osm(&renewed, None, &[], &[on]);
+        assert!(!texts(&dz, Severity::Warning)
+            .iter()
+            .any(|t| t.contains("lies on top of the existing")));
     }
 }

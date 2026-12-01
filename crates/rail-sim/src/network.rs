@@ -185,16 +185,16 @@ pub enum NetEvent {
     },
 }
 
-/// Where the head of one train is, for the replay on the map.
+/// Where the middle of one train is, for the replay on the map.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TrainAt {
     /// Vehicle number from the plan.
     pub vehicle: usize,
     /// Plan run index of its current (or last) run.
     pub plan_run: usize,
-    /// Index of the track in [`Model::tracks`] under the head of the train.
+    /// Index of the track in [`Model::tracks`] under the middle of the train.
     pub track: usize,
-    /// Chainage of the head on that track, m.
+    /// Chainage of the middle of the train on that track, m.
     pub chainage_m: f64,
     /// Speed, m/s.
     pub speed_mps: f64,
@@ -689,15 +689,19 @@ impl<'m> NetworkSim<'m> {
         let mut out = Vec::with_capacity(self.trains.len());
         for tr in &self.trains {
             let path = &tr.path;
+            // The middle of the train, which stays where it is when the train reverses (its head
+            // changes ends). The path reaches far enough behind the head for the whole train.
+            let mid = tr.s - tr.params.length_m / 2.0;
             let Some(i) = (0..path.steps.len())
                 .rev()
-                .find(|&i| path.start[i] <= tr.s + 1e-9)
+                .find(|&i| path.start[i] <= mid + 1e-9)
+                .or_else(|| (!path.steps.is_empty()).then_some(0))
             else {
                 continue;
             };
             let st = &path.steps[i];
             let pc = &self.m.pieces[st.piece as usize];
-            let u = (tr.s - path.start[i]).clamp(0.0, pc.length_m());
+            let u = (mid - path.start[i]).clamp(0.0, pc.length_m());
             let chainage_m = match st.dir {
                 Dir::Up => pc.from_m + u,
                 Dir::Down => pc.to_m - u,

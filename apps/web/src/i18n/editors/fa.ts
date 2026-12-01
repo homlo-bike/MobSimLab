@@ -190,6 +190,9 @@ export const editorsFa = {
   "rail.tunnel.tbm": "تونل حفاری‌شده (TBM)",
   "rail.structure": "مرتفع روی",
   "rail.existingStructure": "از سازهٔ موجود دوباره استفاده می‌کند",
+  "rail.renewsExisting": "نوسازی یک راه‌آهن موجود",
+  "rail.renewsExistingHint":
+    "این خط جایگزین راه‌آهن موجود در همان مسیر می‌شود: قرار گرفتن روی آن اشتباه نیست، پس هشداری درباره‌اش داده نمی‌شود.",
   "rail.existingStructureHint":
     "تونل‌ها، پل‌ها و پل‌راه‌های آن از پیش هستند (مثل تونل قدیمی راه‌آهن) و هزینهٔ بازسازی برایشان حساب می‌شود.",
   "rail.existingStation": "در سازهٔ موجود",
@@ -1073,6 +1076,7 @@ export const editorsFa = {
   "jp.itinerary": "برنامهٔ سفر",
   "jp.stops.other": "{count} ایستگاه",
   "jp.timed": " (تضمین‌شده)",
+  "jp.shortTrip": "(سفر کوتاه‌شده: در {end} پایان می‌یابد)",
   "jp.throughDay": "در طول روز",
   "jp.stats": "سریع‌ترین {fast} · میانه {median} · کندترین {slow} دقیقه",
   "jp.chartNote": "خط پررنگ: میانگین ساعتی. خاکستری: هر حرکت، متغیر با زمان انتظار.",

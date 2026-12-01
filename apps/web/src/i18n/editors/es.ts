@@ -206,6 +206,9 @@ export const editorsEs = {
   "rail.tunnel.tbm": "Túnel con tuneladora (TBM)",
   "rail.structure": "Elevado sobre",
   "rail.existingStructure": "Reutiliza una estructura existente",
+  "rail.renewsExisting": "Renueva un ferrocarril existente",
+  "rail.renewsExistingHint":
+    "La vía sustituye al ferrocarril existente en el mismo trazado: superponerse a él no es un error, así que ningún aviso lo señala.",
   "rail.existingStructureHint":
     "Sus túneles, puentes y viaductos ya existen (como un antiguo túnel ferroviario) y se costean como rehabilitación.",
   "rail.existingStation": "En una estructura existente",
@@ -1113,6 +1116,7 @@ export const editorsEs = {
   "jp.stops.one": "{count} parada",
   "jp.stops.other": "{count} paradas",
   "jp.timed": "(conexión garantizada)",
+  "jp.shortTrip": "(viaje acortado: termina en {end})",
   "jp.throughDay": "A lo largo del día",
   "jp.stats": "más rápido {fast} · mediana {median} · más lento {slow} min",
   "jp.chartNote": "En negrita: media de una hora. En gris: cada salida, que varía con la espera.",

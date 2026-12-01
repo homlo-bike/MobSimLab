@@ -204,6 +204,9 @@ export const editorsUr = {
   "rail.tunnel.tbm": "مشین سے کھودی گئی سرنگ (TBM)",
   "rail.structure": "بلند کس پر",
   "rail.existingStructure": "موجودہ ڈھانچہ دوبارہ استعمال کرتا ہے",
+  "rail.renewsExisting": "موجودہ ریلوے کی تجدید",
+  "rail.renewsExistingHint":
+    "یہ ٹریک اسی راستے پر موجودہ ریلوے کی جگہ لیتا ہے: اس کے اوپر ہونا غلطی نہیں، اس لیے کوئی انتباہ نہیں دیا جاتا۔",
   "rail.existingStructureHint":
     "اس کی سرنگیں، پل اور وایاڈکٹ پہلے سے موجود ہیں (جیسے پرانی ریلوے سرنگ) اور تجدید کی لاگت لگتی ہے۔",
   "rail.existingStation": "موجودہ ڈھانچے میں",
@@ -1091,6 +1094,7 @@ export const editorsUr = {
   "jp.stops.one": "{count} اسٹاپ",
   "jp.stops.other": "{count} اسٹاپ",
   "jp.timed": "(وقت کے مطابق رابطہ)",
+  "jp.shortTrip": "(مختصر سفر: {end} پر ختم)",
   "jp.throughDay": "دن بھر",
   "jp.stats": "تیز ترین {fast} · درمیانی {median} · سست ترین {slow} منٹ",
   "jp.chartNote": "گہرا: ایک گھنٹے کی اوسط۔ سرمئی: ہر روانگی، انتظار کے ساتھ بدلتی ہے۔",

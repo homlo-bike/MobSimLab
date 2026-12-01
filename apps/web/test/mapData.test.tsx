@@ -115,6 +115,29 @@ describe("terrain requests", () => {
     expect((init.headers as Record<string, string>)["X-CSRF-Token"]).toBe("tok-1");
     setCsrfToken(null);
   });
+
+  it("are asked again after a gateway timeout (B085)", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchElevations } = await import("../src/terrain/terrain");
+      let n = 0;
+      const fetchImpl = vi.fn(async () =>
+        ++n < 3
+          ? new Response("{}", { status: 504 })
+          : new Response(JSON.stringify({ elevationsM: [7], source: {} }), { status: 200 }),
+      );
+      const got = fetchElevations([[7.5, 50.5]], fetchImpl as unknown as typeof fetch);
+      await vi.runAllTimersAsync();
+      expect((await got).elevationsM).toEqual([7]);
+      expect(fetchImpl).toHaveBeenCalledTimes(3);
+      // A refusal is not asked again.
+      const bad = vi.fn(async () => new Response("{}", { status: 400 }));
+      await expect(fetchElevations([[7.6, 50.6]], bad as unknown as typeof fetch)).rejects.toThrow(/400/);
+      expect(bad).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("Map data panel", () => {

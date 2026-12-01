@@ -108,7 +108,7 @@ export interface LineInfo {
 
 /**
  * The replay of a test run's period without random delays (crates/rail-sim `capacity::Replay`): where every
- * train's head is, frame by frame.
+ * train's middle is, frame by frame.
  */
 export interface RailReplay {
   /** First frame, s after midnight, and the time between frames, s. */

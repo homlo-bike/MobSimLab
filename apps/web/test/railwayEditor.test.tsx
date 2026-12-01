@@ -415,6 +415,14 @@ describe("railway document edits", () => {
     const start = { p: [0, 0] as [number, number], dir: [1, 0] as [number, number] };
     expect(autoLeads(t, start, null, [400, 100], 20).lead_start_m).toBeCloseTo(120);
     expect(autoLeads(t, start, null, [30, 100], 20).lead_start_m).toBe(20);
+    // Between two connections 169 m apart, the leads leave room for the curves between them: not the design's
+    // 80 m each, which left a 7 m curve (B088).
+    const end = { p: [165, 35] as [number, number], dir: [-1, 0] as [number, number] };
+    const both = autoLeads(t, start, end, null, 80);
+    expect(both.lead_start_m).toBeCloseTo(0.3 * Math.hypot(165, 35));
+    expect(both.lead_end_m).toBeCloseTo(0.3 * Math.hypot(165, 35));
+    // Far apart, the design's shortest lead still holds.
+    expect(autoLeads(t, start, { ...end, p: [2000, 35] }, null, 80).lead_start_m).toBeGreaterThanOrEqual(80);
   });
 });
 

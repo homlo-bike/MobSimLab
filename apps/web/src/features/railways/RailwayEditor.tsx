@@ -1142,6 +1142,9 @@ export function RailwayEditor({
       await e.build(doc, null, true);
       // Gradients slow trains or stall them: every ground height the drawing needs loads before planning, and
       // a publish whose heights did not load stops with the reason instead of planning as if on flat ground.
+      // Say what it waits for: a slow terrain source took 45 s and the panel looked stuck (Syria test, B085).
+      setPublishing({ step: tNow("schematic.row.elevationLoading"), index: 1, steps });
+      await paint();
       const terrainFailed = await loadAllTerrain(e, () => e.build(doc, null, true));
       if (terrainFailed) throw new Error(tNow("rail.publishTerrainFailed", { reason: terrainFailed }));
       // The network check comes with every publish: it says why a line cannot run as asked.

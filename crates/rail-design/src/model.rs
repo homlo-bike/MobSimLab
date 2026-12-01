@@ -404,6 +404,14 @@ pub struct Track {
     /// What trains stand on a storage track for; `None` leaves it to the planner to infer.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub storage_role: Option<StorageRole>,
+    /// The track renews an existing railway on the same alignment: lying on top of it is the
+    /// plan, not a mistake (Syria test, N1 rebuilds the old line).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub renews_existing: bool,
+}
+
+fn is_false(v: &bool) -> bool {
+    !*v
 }
 
 /// What a storage track is for.

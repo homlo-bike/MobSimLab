@@ -18,6 +18,7 @@ import type { Zone } from "../src/features/benefits/model";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { LegView, LineView, PointView } from "../src/features/street-lines/types";
+import { distanceM } from "../src/map/geo";
 
 afterEach(cleanup);
 
@@ -104,6 +105,21 @@ describe("street line run", () => {
     expect(c.map((s) => s.name)).toEqual(["B", "C", "D", "A"]);
     expect(c[1]!.stop_s).toBe(20 + 300);
     expect(c[0]!.stop_s).toBe(20);
+  });
+
+  it("runs a leg without a route straight at the line's average speed instead of in no time", () => {
+    const line = bus();
+    const legs = line.view.legs.map((l, i) =>
+      i === 1 ? { ...l, status: "error" as const, time_s: 0, length_m: 0, message: "No legal path" } : l,
+    );
+    const c = circuit({ ...line, view: { ...line.view, legs } })!;
+    // The legs run 2000 m in 300 s; the unrouted leg runs its straight distance at that speed.
+    const [a, b] = [line.view.points[1]!.lonlat, line.view.points[2]!.lonlat];
+    const straight = distanceM(a, b);
+    const run = (k: number) => c[k]!.free_s + c[k]!.traffic_s;
+    expect(run(0)).toBe(300);
+    expect(run(1)).toBeCloseTo(straight / (2000 / 300), 6);
+    expect(c[1]!.free_s).toBeGreaterThan(0);
   });
 
   it("departs every headway, twice as often in the peak", () => {

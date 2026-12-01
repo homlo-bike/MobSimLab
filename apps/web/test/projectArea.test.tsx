@@ -374,6 +374,7 @@ describe("Opening a project puts the map on its area", () => {
       handlers,
       map: {
         once: (ev: string, f: () => void) => handlers.set(ev, f),
+        on: (ev: string, f: () => void) => handlers.set(ev, f),
         off: (ev: string) => handlers.delete(ev),
         fitBounds: vi.fn(),
         isStyleLoaded: () => true,
@@ -446,6 +447,29 @@ describe("Opening a project puts the map on its area", () => {
     renderHook(() => useAreaZoom(other.map as unknown as MapLibreMap, "p2", async () => boxView(null)));
     await act(async () => {});
     expect(other.map.fitBounds).not.toHaveBeenCalled();
+  });
+
+  it("still fits the project when the map resizes while it loads, and fits again to the new size", async () => {
+    const { map, handlers } = fakeMap();
+    let done!: (v: AreaView) => void;
+    const load = vi.fn(() => new Promise<AreaView>((r) => (done = r)));
+    renderHook(() => useAreaZoom(map as unknown as MapLibreMap, "p1", load));
+    // The map resizes (the phone layout settling): MapLibre's resize() fires these together.
+    const resize = () => {
+      handlers.get("movestart")!();
+      handlers.get("resize")!();
+      handlers.get("moveend")!();
+    };
+    resize();
+    await act(async () => done(boxView([0, 0, 1, 1])));
+    expect(map.fitBounds).toHaveBeenCalledTimes(1);
+    resize();
+    expect(map.fitBounds).toHaveBeenCalledTimes(2);
+    // Once the planner moves the map, a resize leaves it where they put it.
+    handlers.get("movestart")!();
+    handlers.get("moveend")!();
+    resize();
+    expect(map.fitBounds).toHaveBeenCalledTimes(2);
   });
 
   it("opens on the drawing when the project has no area or its area cannot be read (Damascus bug 23)", async () => {
