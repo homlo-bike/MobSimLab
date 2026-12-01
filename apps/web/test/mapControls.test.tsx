@@ -265,6 +265,8 @@ describe("map controls", () => {
     const fetch = vi.fn(async (url: string) => {
       expect(url).toContain("/api/places/search?q=zurich");
       expect(url).toContain("lat=47.4000");
+      // Towns and regions before streets of the same name (B045).
+      expect(url).toContain("areas=1");
       return new Response(
         JSON.stringify({
           places: [
