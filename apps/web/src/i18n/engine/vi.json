@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "tàu từ {from} đến được {at}, nhưng trên các đường ga không dẫn tiếp đến {next}. Hãy kiểm tra các đường ray vào và ra khỏi {at} có nối với cùng các đường ga ở cả hai đầu không, hoặc đặt ghi ở đó",
   "rail.plan.gap_no_track": "không có đường ray dẫn từ {from} đến {to}",
   "rail.plan.no_track_outbound_at": "Không có đường ray nối các điểm dừng theo chiều đi của tuyến: {gap}.",
-  "rail.plan.no_track_return_at": "Không có đường ray nối các điểm dừng theo chiều về: {gap}."
+  "rail.plan.no_track_return_at": "Không có đường ray nối các điểm dừng theo chiều về: {gap}.",
+  "rail.track.storage_unreached": "Không tàu nào tới được đường đỗ này: nó nối vào {station} ở đường ga {tracks}, nơi không có đường chạy nào dẫn tới. Hãy nối nó với một đường ga mà tuyến sử dụng, hoặc với tuyến bằng một ghi."
 }

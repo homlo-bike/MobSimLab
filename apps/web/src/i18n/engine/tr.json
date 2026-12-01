@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "{from} çıkışlı trenler {at} istasyonuna ulaşıyor, ancak {next} yönüne devam etmeyen istasyon yollarında. {at} istasyonuna giren ve çıkan hatların iki uçta da aynı istasyon yollarına bağlandığını kontrol edin ya da oraya makas ekleyin",
   "rail.plan.gap_no_track": "{from} ile {to} arasında hiçbir hat yok",
   "rail.plan.no_track_outbound_at": "Hiçbir hat durakları hattın yönünde bağlamıyor: {gap}.",
-  "rail.plan.no_track_return_at": "Hiçbir hat durakları dönüş yönünde bağlamıyor: {gap}."
+  "rail.plan.no_track_return_at": "Hiçbir hat durakları dönüş yönünde bağlamıyor: {gap}.",
+  "rail.track.storage_unreached": "Hiçbir tren bu park hattına ulaşamaz: {station} istasyonunda hiçbir ana hattın ulaşmadığı {tracks} numaralı istasyon hattına bağlanıyor. Onu hattın kullandığı bir istasyon hattına ya da bir makasla hatta bağlayın."
 }

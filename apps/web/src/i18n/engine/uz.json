@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "{from} dan poyezdlar {at} ga yetadi, lekin {next} tomon davom etmaydigan stansiya yoʻllarida. {at} ga kiradigan va undan chiqadigan yoʻllar ikkala uchida ham stansiyaning bir xil yoʻllariga ulanganini tekshiring, yoki u yerga strelkalar qoʻying",
   "rail.plan.gap_no_track": "{from} dan {to} ga hech bir yoʻl olib bormaydi",
   "rail.plan.no_track_outbound_at": "Hech bir rels yoʻli bekatlarni yoʻnalish tomonida ulamaydi: {gap}.",
-  "rail.plan.no_track_return_at": "Hech bir rels yoʻli bekatlarni qaytish tomonida ulamaydi: {gap}."
+  "rail.plan.no_track_return_at": "Hech bir rels yoʻli bekatlarni qaytish tomonida ulamaydi: {gap}.",
+  "rail.track.storage_unreached": "Hech bir poyezd bu turish yo'liga yeta olmaydi: u {station} da {tracks} stansiya yo'liga ulangan, unga hech bir asosiy yo'l olib bormaydi. Uni liniya foydalanadigan stansiya yo'liga yoki strelka bilan liniyaga ulang."
 }

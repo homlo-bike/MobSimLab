@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "izitimela ezisuka e-{from} zifika e-{at}, kodwa kojantshi besiteshi abangaqhubeki baye e-{next}. Hlola ukuthi ojantshi abangena futhi baphume e-{at} baxhuma kojantshi abafanayo besiteshi ezinhlangothini zombili, noma ufake izishintshi lapho",
   "rail.plan.gap_no_track": "akukho jantshi osuka e-{from} uya e-{to}",
   "rail.plan.no_track_outbound_at": "Akukho jantshi oxhuma izitobhi ohlangothini lolayini: {gap}.",
-  "rail.plan.no_track_return_at": "Akukho jantshi oxhuma izitobhi ohlangothini lokubuya: {gap}."
+  "rail.plan.no_track_return_at": "Akukho jantshi oxhuma izitobhi ohlangothini lokubuya: {gap}.",
+  "rail.track.storage_unreached": "Asikho isitimela esingafika kulo jantshi lokugcina: lixhuma e-{station} kujantshi wesiteshi {tracks}, okungekho jantshi osebenzayo oholela kuwo. Lixhume kujantshi wesiteshi osetshenziswa umugqa, noma kumugqa ngeswishi."
 }

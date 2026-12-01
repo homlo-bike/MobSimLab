@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "从{from}出发的列车能到达{at}，但停在不通往{next}的站线上。请检查进出{at}的轨道在两端是否接到同一组站线，或在那里加装道岔",
   "rail.plan.gap_no_track": "没有轨道从{from}通往{to}",
   "rail.plan.no_track_outbound_at": "没有轨道按线路方向连接各站点：{gap}。",
-  "rail.plan.no_track_return_at": "没有轨道按返程方向连接各站点：{gap}。"
+  "rail.plan.no_track_return_at": "没有轨道按返程方向连接各站点：{gap}。",
+  "rail.track.storage_unreached": "没有列车能到达这条存车线：它在 {station} 接到 {tracks} 号站线，而没有任何正线通往该站线。请把它接到线路使用的站线，或用道岔接到正线。"
 }

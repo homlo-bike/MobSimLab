@@ -583,5 +583,6 @@
   "rail.plan.gap_does_not_lead_on": "i treni da {from} raggiungono {at}, ma su binari di stazione che non proseguono verso {next}. Verifica che i binari in entrata e in uscita da {at} si colleghino agli stessi binari di stazione a entrambe le estremità, oppure aggiungi lì dei deviatoi",
   "rail.plan.gap_no_track": "nessun binario porta da {from} a {to}",
   "rail.plan.no_track_outbound_at": "Nessun binario collega le fermate nella direzione della linea: {gap}.",
-  "rail.plan.no_track_return_at": "Nessun binario collega le fermate nella direzione di ritorno: {gap}."
+  "rail.plan.no_track_return_at": "Nessun binario collega le fermate nella direzione di ritorno: {gap}.",
+  "rail.track.storage_unreached": "Nessun treno può raggiungere questo binario di ricovero: si collega a {station} sul binario di stazione {tracks}, a cui non porta nessun binario di corsa. Collegalo a un binario di stazione usato dalla linea, o alla linea con uno scambio."
 }
