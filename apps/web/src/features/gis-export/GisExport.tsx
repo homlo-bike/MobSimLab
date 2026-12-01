@@ -4,6 +4,7 @@ import { engineErrorText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
 import type { DepotsDoc } from "../depots/types";
 import { loadRailEngine } from "../railways/engine";
+import type { LinePaths } from "../railways/linePaths";
 import type { Network, RailEngineLoader, RailView } from "../railways/types";
 import { download, fileName } from "../schematic/export";
 import type { StreetLinesDoc } from "../street-lines/saved";
@@ -47,6 +48,8 @@ interface Props {
   projectName: string;
   streetLines: StreetLinesDoc | null;
   railway: Network | null;
+  /** Where the railway's lines run as last published; absent = the shortest way along the tracks. */
+  railPaths?: LinePaths | null;
   depots: DepotsDoc | null;
   /** Rail engine loader (where the tracks and stations are); tests inject one. */
   loadRail?: RailEngineLoader;
@@ -63,6 +66,7 @@ export function GisExport({
   projectName,
   streetLines,
   railway,
+  railPaths = null,
   depots,
   loadRail = loadRailEngine,
   save = download,
@@ -84,7 +88,7 @@ export function GisExport({
           e.dispose();
         }
       }
-      const layers = projectLayers({ streetLines, railway, railView, depots });
+      const layers = projectLayers({ streetLines, railway, railView, railPaths, depots });
       if (!layers.length) {
         setNote(t("gisx.empty"));
         return;
