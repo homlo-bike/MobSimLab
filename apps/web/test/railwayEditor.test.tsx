@@ -934,6 +934,11 @@ describe("Railway editor", () => {
     // A degree each way holds it all.
     rerender(<RailwayEditor {...props} area={[{ ring: box(1) }]} />);
     expect(screen.queryByText(/The railway reaches outside the project area/)).toBeNull();
+    // Out again: the notice is back, and can be put away so it does not cover the drawing.
+    rerender(<RailwayEditor {...props} area={[{ ring: box(0.00001) }]} />);
+    const notice = await screen.findByText(/The railway reaches outside the project area/);
+    fireEvent.click(within(notice).getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByText(/The railway reaches outside the project area/)).toBeNull();
   });
 
   it("checks the drawing against the project's design rules for its mode", async () => {

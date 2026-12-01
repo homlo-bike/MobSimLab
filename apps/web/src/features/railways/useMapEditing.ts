@@ -80,7 +80,7 @@ export function useMapEditing({
   setDoc: Dispatch<SetStateAction<Network | null>>;
   setSel: Dispatch<SetStateAction<Selection | null>>;
   setTool: Dispatch<SetStateAction<RailTool>>;
-  setNote: Dispatch<SetStateAction<string | null>>;
+  setNote: (text: string | null) => void;
   setDraft: Dispatch<SetStateAction<Track | null>>;
   setCursor: Dispatch<SetStateAction<Cursor | null>>;
   connectionAt: (

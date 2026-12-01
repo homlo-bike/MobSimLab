@@ -207,6 +207,9 @@ function withNewMode(doc: Network, mode: RailMode, view?: RailView | null): Netw
   };
 }
 
+/** How long a note about what just happened stays on the map, ms. */
+const NOTE_MS = 8000;
+
 const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
 const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
 const NEW_SWITCH: NewSwitchOpts = { junction: true, scissors: false, element: null };
@@ -309,7 +312,20 @@ export function RailwayEditor({
   const [switchOpts, setSwitchOpts] = useKeptOpts<NewSwitchOpts>(optsKey && `${optsKey}.switch`, NEW_SWITCH);
   const [flash, setFlash] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNoteState] = useState<string | null>(null);
+  // A note about what just happened (how a station was named) goes away by itself; one that says what to do next
+  // (pick a line's stops) stays while it applies. Notes left over the map for minutes covered what was drawn
+  // under them (Syria test, bug 44).
+  const noteTimer = useRef(0);
+  const setNote = useCallback((text: string | null, stays = false) => {
+    window.clearTimeout(noteTimer.current);
+    setNoteState(text);
+    if (text && !stays) noteTimer.current = window.setTimeout(() => setNoteState(null), NOTE_MS);
+  }, []);
+  useEffect(() => () => window.clearTimeout(noteTimer.current), []);
+  // The notice that the railway leaves the project area can be put away; it comes back when the railway leaves
+  // the area anew.
+  const [outsideSeen, setOutsideSeen] = useState(false);
   const [published, setPublished] = useState<Published | null>(null);
   const [picking, setPicking] = useState<string | null>(null);
 
@@ -433,6 +449,9 @@ export function RailwayEditor({
     () => !!doc && !!area?.length && outsideDrawings({ railway: doc }, area).length > 0,
     [doc, area],
   );
+  useEffect(() => {
+    if (!outsideArea) setOutsideSeen(false);
+  }, [outsideArea]);
   const docRef = useRef(doc);
   docRef.current = doc;
   const local = useCallback((ll: LonLat): [number, number] => {
@@ -913,7 +932,7 @@ export function RailwayEditor({
     setCursor(null);
     setPicking(id);
     setSel(null);
-    setNote(tNow("rail.pick.start"));
+    setNote(tNow("rail.pick.start"), true);
     setTool("line");
   };
   /** Purpose: stop picking; a line left without stops is removed again. */
@@ -1181,19 +1200,30 @@ export function RailwayEditor({
             {note}
           </p>
         )}
-        {outsideArea && (
-          <p
-            className="pointer-events-auto rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow"
-            role="status"
-          >
+        {outsideArea && !outsideSeen && (
+          // Only the buttons take clicks: a click on the text goes to the map under it.
+          <p className="rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow" role="status">
             {t("aw.outside.railway")}{" "}
             {onOpenArea ? (
-              <button type="button" className="min-h-10 font-medium underline" onClick={onOpenArea}>
+              <button
+                type="button"
+                className="pointer-events-auto min-h-10 font-medium underline"
+                onClick={onOpenArea}
+              >
                 {t("map.group.projectArea")}
               </button>
             ) : (
               t("aw.outside.fix")
             )}
+            <button
+              type="button"
+              className="pointer-events-auto ml-2 min-h-10 min-w-10 font-medium"
+              aria-label={t("common.dismiss")}
+              title={t("common.dismiss")}
+              onClick={() => setOutsideSeen(true)}
+            >
+              ×
+            </button>
           </p>
         )}
         <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
