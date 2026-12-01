@@ -264,6 +264,7 @@
   "rail.plan.no_trips": "No trips between {from} and {to}.",
   "rail.plan.no_way_on": "a train from {track} reaches {to} with no way on to start the trip",
   "rail.plan.not_stabled": "Train {train} stays overnight at {at}: {reason}.",
+  "rail.plan.far_pull_out": "The train of {trip} comes {km} km empty from {track}: no stabling nearby had a train and no terminal platform was free for one overnight. More stabling near the line's ends saves these runs.",
   "rail.plan.note.platform_estimated": "Platform {platform} has no position in the design; placed at the middle of {station}.",
   "rail.plan.note.station_at_origin": "Station {station} has no position in the design; placed at the origin.",
   "rail.plan.path_misses_platform": "the path does not run along platform {platform}",

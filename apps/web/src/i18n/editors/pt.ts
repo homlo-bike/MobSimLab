@@ -368,6 +368,8 @@ export const editorsPt = {
   "rail.railsFailed": "Algumas ferrovias existentes não carregaram.",
   "rail.crossingsWhereLoaded": "Passagens de nível só são encontradas onde as ruas carregaram.",
   "rail.joinsWhereLoaded": "Uma via nova só se liga a ferrovias existentes onde elas carregaram.",
+  "rail.existingWhereLoaded":
+    "As verificações com as ferrovias existentes cobrem apenas as partes do mapa carregadas até agora: o número muda quando você move o mapa.",
   "rail.moveMap": "Mova o mapa para tentar novamente.",
   "rail.pick.clickStation": "Clique em uma estação para adicioná-la à linha.",
   "rail.pick.thisStation": "Esta estação",

@@ -361,6 +361,8 @@ export const editorsUr = {
   "rail.railsFailed": "کچھ موجودہ ریلوے لوڈ نہیں ہوئیں۔",
   "rail.crossingsWhereLoaded": "کراسنگ صرف وہیں ملتی ہیں جہاں سڑکیں لوڈ ہوئی ہوں۔",
   "rail.joinsWhereLoaded": "نئی پٹریاں موجودہ ریلوے سے صرف وہیں جڑتی ہیں جہاں وہ لوڈ ہوئی ہوں۔",
+  "rail.existingWhereLoaded":
+    "موجودہ ریلوے لائنوں سے جانچ اب تک لوڈ ہونے والے نقشے کے حصوں تک ہی محدود ہے: نقشہ ہلانے پر ان کی تعداد بدل جاتی ہے۔",
   "rail.moveMap": "دوبارہ کوشش کے لیے نقشہ ہلائیں۔",
   "rail.pick.clickStation": "لائن میں شامل کرنے کے لیے اسٹیشن پر کلک کریں۔",
   "rail.pick.thisStation": "یہ اسٹیشن",

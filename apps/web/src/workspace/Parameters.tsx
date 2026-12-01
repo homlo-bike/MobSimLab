@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { createContext, useContext, useEffect, useId, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import { isolate, paramLabel, paramUnit } from "../i18n/params";
 import type { MessageKey } from "../i18n/messages";
@@ -81,6 +81,15 @@ function changedParam(p: LibraryParam, doc: PreferencesDoc | null): boolean {
  * Purpose: every parameter of the assumption library, by group, with the library's value beside each and a way
  * back to it. A value can be set for every mode or for one mode; one for the mode wins.
  */
+/**
+ * The page's search (Project preferences): the text searched for and how the page prepares text for it. The
+ * parameters section shows the group of a parameter it finds.
+ */
+export const ParamSearch = createContext<{ search: string; searchText: (text: string) => string }>({
+  search: "",
+  searchText: (text) => text.toLowerCase(),
+});
+
 export function ParametersSection({
   preferences,
   editable,
@@ -90,6 +99,7 @@ export function ParametersSection({
   editable: boolean;
   onPreferences: (doc: PreferencesDoc) => void;
 }) {
+  const { search, searchText } = useContext(ParamSearch);
   const { t, language } = useI18n();
   const groupId = useId();
   const modeId = useId();
@@ -111,6 +121,14 @@ export function ParametersSection({
     return owner ? pluginText(owner, g, language) : g;
   };
   const params = shown.filter((p) => p.group === group);
+  // Every parameter's name and id, so the page's search finds parameters of the groups not shown (Syria test,
+  // B086: "Terminal wait" under Operations was not found), and the group of the first one found is shown.
+  const terms = (p: LibraryParam) => `${paramLabel(language, p.id, p.label)} ${p.id}`;
+  const found = search ? shown.find((p) => searchText(terms(p)).includes(search)) : undefined;
+  useEffect(() => {
+    if (found && !params.some((p) => searchText(terms(p)).includes(search))) setGroup(found.group);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- follows the search, not the group chosen since
+  }, [search, found?.id]);
   return (
     <section
       aria-labelledby="pp-params"
@@ -186,6 +204,7 @@ export function ParametersSection({
         })}
       </div>
       {!editable && <p className="mt-3 text-sm text-slate-500">{t("prefs.readOnly")}</p>}
+      <span hidden>{shown.map(terms).join(" · ")}</span>
     </section>
   );
 }

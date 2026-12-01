@@ -363,6 +363,8 @@ export const editorsId = {
   "rail.railsFailed": "Sebagian jalur kereta yang ada tidak dapat dimuat.",
   "rail.crossingsWhereLoaded": "Perlintasan sebidang hanya ditemukan di tempat jalan sudah dimuat.",
   "rail.joinsWhereLoaded": "Rel baru hanya tersambung di tempat jalur kereta yang ada sudah dimuat.",
+  "rail.existingWhereLoaded":
+    "Pemeriksaan terhadap jalur kereta yang ada hanya mencakup bagian peta yang sudah dimuat: jumlahnya berubah saat Anda menggeser peta.",
   "rail.moveMap": "Geser peta untuk mencoba lagi.",
   "rail.pick.clickStation": "Klik stasiun untuk menambahkannya ke layanan.",
   "rail.pick.thisStation": "Stasiun ini",

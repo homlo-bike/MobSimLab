@@ -364,6 +364,8 @@ export const editorsSw = {
   "rail.railsFailed": "Baadhi ya reli zilizopo hazikupakia.",
   "rail.crossingsWhereLoaded": "Vivuko hupatikana tu mahali barabara zilipopakia.",
   "rail.joinsWhereLoaded": "Reli mpya huungana na reli zilizopo tu mahali zilipopakia.",
+  "rail.existingWhereLoaded":
+    "Ukaguzi dhidi ya reli zilizopo unahusu tu sehemu za ramani zilizopakiwa hadi sasa: idadi yake hubadilika unaposogeza ramani.",
   "rail.moveMap": "Sogeza ramani kujaribu tena.",
   "rail.pick.clickStation": "Bofya stesheni kuiongeza kwenye njia.",
   "rail.pick.thisStation": "Stesheni hii",

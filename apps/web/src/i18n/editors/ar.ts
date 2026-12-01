@@ -398,6 +398,8 @@ export const editorsAr = {
   "rail.railsFailed": "لم يتم تحميل بعض السكك الحديدية القائمة.",
   "rail.crossingsWhereLoaded": "لا يُعثر على المزلقانات إلا حيث تم تحميل الشوارع.",
   "rail.joinsWhereLoaded": "لا تتصل السكة الجديدة بالسكك القائمة إلا حيث تم تحميلها.",
+  "rail.existingWhereLoaded":
+    "تشمل الفحوص مقابل السكك الحديدية القائمة أجزاء الخريطة المحمّلة حتى الآن فقط: يتغير عددها كلما حرّكت الخريطة.",
   "rail.moveMap": "حرّك الخريطة للمحاولة مرة أخرى.",
   "rail.pick.clickStation": "انقر على محطة لإضافتها إلى الخط.",
   "rail.pick.thisStation": "هذه المحطة",
