@@ -47,6 +47,16 @@ export interface Publication {
   running?: { step: string; index: number; steps: number } | null;
 }
 
+/** The network check of the service lines for the panel: run it, and how the last one went. */
+export interface NetworkCheckState {
+  run: () => void;
+  running: boolean;
+  /** Why the last check of this drawing failed. */
+  error: string | null;
+  /** Findings of the last check of this drawing; null when it has not run since the drawing changed. */
+  findings: number | null;
+}
+
 interface Props {
   doc: Network;
   view: RailView;
@@ -65,6 +75,8 @@ interface Props {
   calendar?: ServiceCalendar;
   /** The drawing's checks are under the Checks (bell) button of the project's top bar, not in this panel. */
   checksInMenu?: boolean;
+  /** The network check of the lines on the track: run it, and how the last one went. */
+  networkCheck?: NetworkCheckState;
 }
 
 /** The default calendar (its day types' usual peaks). */
@@ -103,6 +115,7 @@ export function ServiceLinesPanel({
   prefValues = null,
   calendar = NO_CALENDAR,
   checksInMenu = false,
+  networkCheck,
 }: Props) {
   const { t, tn } = useI18n();
   const noteText = useEngineText();
@@ -198,7 +211,35 @@ export function ServiceLinesPanel({
         >
           {publication?.result && !publication.stale ? t("rail.line.publishAgain") : t("rail.line.publish")}
         </button>
+        {networkCheck && (
+          <button
+            type="button"
+            onClick={networkCheck.run}
+            disabled={ready.length === 0 || networkCheck.running || !!publication?.running}
+            title={t("rail.netcheck.hint")}
+            className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100 disabled:opacity-40"
+          >
+            {t("rail.netcheck.run")}
+          </button>
+        )}
       </div>
+      {networkCheck?.running && !publication?.running && (
+        <p role="status" className="text-xs text-slate-600">
+          {t("rail.netcheck.running")}
+        </p>
+      )}
+      {networkCheck && !networkCheck.running && networkCheck.error && (
+        <p role="alert" className="text-xs text-red-800">
+          {t("rail.netcheck.failed", { error: networkCheck.error })}
+        </p>
+      )}
+      {networkCheck && !networkCheck.running && networkCheck.findings !== null && (
+        <p role="status" data-testid="network-check" className="text-xs text-slate-700">
+          {networkCheck.findings === 0
+            ? t("rail.netcheck.clear")
+            : t("rail.netcheck.found", { count: networkCheck.findings })}
+        </p>
+      )}
       {view.counts.errors > 0 && lines.length > 0 && (
         <p className="text-xs text-amber-800">
           {t(checksInMenu ? "rail.line.fixFirstMenu" : "rail.line.fixFirst")}

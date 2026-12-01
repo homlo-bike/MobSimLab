@@ -746,6 +746,105 @@ fn apply_accepted(dz: &mut Design) {
     }
 }
 
+/// Purpose: whole-network layout checks of each station (railML / RailTopoModel-style consistency
+/// rules): a double track that narrows to one station track through a station, so it works as
+/// single track there (Syria test, Hama), and a platform track no track joins at either end, so no
+/// train reaches it (Syria test, station throats at Qadam, Aleppo and Homs).
+/// Inputs: the design, its document, the track still being drawn. Side effects: adds warnings.
+fn station_layout(dz: &Design, net: &Network, draft: Option<u32>, iss: &mut Vec<Issue>) {
+    let range = |t: &[usize]| match (t.iter().min(), t.iter().max()) {
+        (Some(lo), Some(hi)) if lo == hi => format!("{}", lo + 1),
+        (Some(lo), Some(hi)) => format!("{}–{}", lo + 1, hi + 1),
+        _ => String::new(),
+    };
+    for st in &net.stations {
+        let Some(geo) = dz.station(st.id) else {
+            continue;
+        };
+        // (track id, double track?, station end, station tracks) of every track joined here.
+        let mut uses: Vec<(u32, bool, u8, &Vec<usize>, TrackUse)> = vec![];
+        for t in &net.tracks {
+            if draft == Some(t.id) {
+                continue;
+            }
+            for a in [Some(&t.start), t.end.as_ref()].into_iter().flatten() {
+                if let Anchor::Station {
+                    station,
+                    end,
+                    tracks,
+                } = a
+                {
+                    if *station == st.id {
+                        uses.push((t.id, t.tracks == 2, *end, tracks, t.usage));
+                    }
+                }
+            }
+        }
+        let running: Vec<_> = uses.iter().filter(|u| u.4 == TrackUse::Running).collect();
+        let continues = |k: usize, end: u8| {
+            running
+                .iter()
+                .any(|o| (o.2 == 0) == (end == 0) && o.3.contains(&k))
+        };
+        // A double track on each side that share only one station track, the other track of each
+        // ending in the station: one track runs through, so the double track is single here.
+        'pairs: for a in running.iter().filter(|u| u.1 && u.2 == 0) {
+            for b in running.iter().filter(|u| u.1 && u.2 != 0) {
+                let common: Vec<usize> = a.3.iter().copied().filter(|k| b.3.contains(k)).collect();
+                if common.len() != 1 {
+                    continue;
+                }
+                let a_other = a.3.iter().any(|k| !common.contains(k) && continues(*k, 1));
+                let b_other = b.3.iter().any(|k| !common.contains(k) && continues(*k, 0));
+                if a_other || b_other {
+                    continue;
+                }
+                iss.push(Issue::warning(
+                    msg!(
+                        "rail.station.double_track_narrows",
+                        station = st.name.clone(),
+                        a = range(a.3),
+                        b = range(b.3),
+                        through = range(&common)
+                    ),
+                    Some(geo.centre),
+                    st.id,
+                ));
+                break 'pairs;
+            }
+        }
+        // A platform track nothing joins at either end, in a station the line runs through.
+        if running.is_empty() {
+            continue;
+        }
+        let unreached: Vec<String> = (0..geo.tracks.len())
+            .filter(|k| !uses.iter().any(|u| u.3.contains(k)))
+            .map(|k| format!("{}", k + 1))
+            .collect();
+        let Some((last, rest)) = unreached.split_last() else {
+            continue;
+        };
+        iss.push(Issue::warning(
+            if rest.is_empty() {
+                msg!(
+                    "rail.station.track_unreached",
+                    station = st.name.clone(),
+                    track = last.clone()
+                )
+            } else {
+                msg!(
+                    "rail.station.tracks_unreached",
+                    station = st.name.clone(),
+                    tracks = rest.join(", "),
+                    last = last.clone()
+                )
+            },
+            Some(geo.centre),
+            st.id,
+        ));
+    }
+}
+
 fn validate(dz: &mut Design, draft: Option<u32>) {
     let mut iss: Vec<Issue> = std::mem::take(&mut dz.issues);
     let net = dz.network.clone();
@@ -905,6 +1004,7 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             ));
         }
     }
+    station_layout(dz, &net, draft, &mut iss);
     // A storage track joined to station tracks no running track reaches: no train can get to it,
     // and the timetable planner stables the line's trains elsewhere, however far (Syria test, B070).
     for t in &net.tracks {
@@ -2145,6 +2245,73 @@ mod tests {
         // Beyond station track 1, which the line uses: trains reach it.
         net.tracks[1].start = at(1, 0);
         assert!(flagged(&net).is_empty());
+    }
+
+    /// A station of three tracks (one side platform and an island) with a double track at each end.
+    fn through_station(west: Vec<usize>, east: Vec<usize>) -> Network {
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.stations.push(Station {
+            id: 1,
+            name: "Hama".into(),
+            x: 0.0,
+            y: 0.0,
+            rotation_deg: 0.0,
+            level: Level::Street,
+            side_platforms: 1,
+            island_platforms: 1,
+            platform_length_m: 170.0,
+            mode: None,
+        });
+        let mut w = straight(2, (-3000.0, 0.0), (0.0, 0.0), None);
+        w.tracks = 2;
+        w.end = Some(Anchor::Station {
+            station: 1,
+            end: 0,
+            tracks: west,
+        });
+        let mut e = straight(3, (0.0, 0.0), (3000.0, 0.0), None);
+        e.tracks = 2;
+        e.start = Anchor::Station {
+            station: 1,
+            end: 1,
+            tracks: east,
+        };
+        net.tracks.push(w);
+        net.tracks.push(e);
+        net
+    }
+
+    #[test]
+    fn a_double_track_joining_other_station_tracks_on_each_side_is_flagged() {
+        let found = |net: &Network, key: &str| -> Vec<Issue> {
+            build(net, None)
+                .issues
+                .into_iter()
+                .filter(|i| i.msg.key == key)
+                .collect()
+        };
+        // Hama (Syria test): station tracks 2–3 on one side, 1–2 on the other. Only track 2 runs through.
+        let hama = through_station(vec![1, 2], vec![0, 1]);
+        let narrows = found(&hama, "rail.station.double_track_narrows");
+        assert_eq!(narrows.len(), 1);
+        assert_eq!(narrows[0].ref_id, Some(1));
+        assert_eq!(narrows[0].severity, Severity::Warning);
+        assert!(narrows[0]
+            .text
+            .contains("only station track 2 runs through"));
+        // The same station tracks on both sides, in either order (Mislay): no finding.
+        for (w, e) in [(vec![0, 1], vec![0, 1]), (vec![1, 0], vec![0, 1])] {
+            assert!(found(&through_station(w, e), "rail.station.double_track_narrows").is_empty());
+        }
+        // Station track 3 of the even layout is joined at neither end: no train reaches its platform.
+        let unreached = found(
+            &through_station(vec![0, 1], vec![0, 1]),
+            "rail.station.track_unreached",
+        );
+        assert_eq!(unreached.len(), 1);
+        assert!(unreached[0].text.contains("station track 3 at Hama"));
+        // At Hama every station track is joined at one end at least.
+        assert!(found(&hama, "rail.station.track_unreached").is_empty());
     }
 
     #[test]

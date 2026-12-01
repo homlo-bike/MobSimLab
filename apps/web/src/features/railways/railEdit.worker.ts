@@ -20,6 +20,7 @@ export type EditCall =
     }
   | { method: "chainage"; args: [track: number, lon: number, lat: number] }
   | { method: "reachable"; args: [from: number, to: number] }
+  | { method: "network_check"; args: [lines: string] }
   | { method: "topology" | "missing_terrain_tiles" | "clear_streets" | "clear_rails"; args: [] }
   | { method: "add_street_tile" | "add_rail_tile"; args: [xml: string] }
   | { method: "set_street_setups" | "set_values" | "set_switch_choice"; args: [json: string] }
@@ -65,6 +66,8 @@ function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" }>): str
       return JSON.stringify(d.chainage(...call.args));
     case "reachable":
       return d.reachable(...call.args);
+    case "network_check":
+      return d.network_check(...call.args);
     case "topology":
       return d.topology();
     case "missing_terrain_tiles":

@@ -248,6 +248,15 @@ export const editorsTr = {
     "Yayımlamadan önce hataları düzeltin. Hatalar üstteki zil düğmesinde, Denetimler altında listelenir.",
   "rail.line.stale":
     "Çizim yayımlandıktan sonra değişti. Yolculuk planlayıcıyı güncellemek için yeniden yayımlayın.",
+  "rail.netcheck.run": "Ağı denetle",
+  "rail.netcheck.running": "Ağ denetleniyor…",
+  "rail.netcheck.hint":
+    "Çizilen hattaki her hattı denetler: iki yön kendi yönünün hattında, son istasyonlarda dönüş ve daha hızlı bir hattın yavaş olanı geçebileceği yerler. Yayımlama gece parkını, son istasyon beklemelerini ve her hat kesiminin kapasitesini (UIC 406) ekler.",
+  "rail.netcheck.clear": "Ağ denetimi: hattaki hatlar için bir şey bulunmadı.",
+  "rail.netcheck.found": "Ağ denetimi: Denetimlere bakın ({count}).",
+  "rail.netcheck.failed": "Ağ denetimi başarısız oldu: {error}",
+  "rail.netcheck.layer2": "Hat işletmesi",
+  "rail.netcheck.layer3": "Kapasite",
   "rail.line.published": "{lines} · {trips} yayımlandı. Simülatör → Yolculuklar'da binin.",
   "rail.line.notes": "Notlar",
   "rail.tdg.open": "Zaman-mesafe grafiği",

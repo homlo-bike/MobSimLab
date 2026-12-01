@@ -269,6 +269,15 @@ export const editorsIt = {
     "Correggi gli errori prima di pubblicare. Sono elencati in Controlli, il pulsante con la campanella in alto.",
   "rail.line.stale":
     "Il disegno è cambiato dopo la pubblicazione. Pubblica di nuovo per aggiornare il calcolo dei percorsi.",
+  "rail.netcheck.run": "Verifica rete",
+  "rail.netcheck.running": "Verifica della rete…",
+  "rail.netcheck.hint":
+    "Verifica ogni linea sui binari disegnati: i due sensi sul binario del loro senso, l’inversione ai capolinea e i punti dove una linea più veloce può superare una più lenta. La pubblicazione aggiunge il ricovero notturno, le attese ai capolinea e la capacità di ogni tratta (UIC 406).",
+  "rail.netcheck.clear": "Verifica della rete: nulla trovato per le linee sui binari.",
+  "rail.netcheck.found": "Verifica della rete: vedere Controlli ({count}).",
+  "rail.netcheck.failed": "La verifica della rete non è riuscita: {error}",
+  "rail.netcheck.layer2": "Esercizio delle linee",
+  "rail.netcheck.layer3": "Capacità",
   "rail.line.published": "Pubblicati {lines} · {trips}. Viaggia in Simulatore → Viaggi.",
   "rail.line.notes": "Note",
   "rail.tdg.open": "Grafico orario",

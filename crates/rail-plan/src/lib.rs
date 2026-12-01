@@ -11,6 +11,9 @@
 //! - [`plan`]: **timetable construction**: a periodic pattern per line and
 //!   band, circulation with turn-back in the platform, conflict-free train
 //!   paths, consistent platforms, pull-out and pull-in runs and stabling.
+//! - [`network`]: whole-network **check** of the lines on the track: both directions on their own
+//!   track, turning at the terminals, places to overtake, overnight stabling, terminal waits and UIC 406
+//!   capacity of each line section.
 //! - [`report`]: validation, fleet and UIC 406 capacity per hour, maximum capacity.
 //! - [`closures`]: road **closures at level crossings** from the planned runs, for the
 //!   street line tool's expected wait at each crossing.
@@ -28,6 +31,7 @@ pub mod demand;
 pub mod examples;
 pub mod journeys;
 pub mod line;
+pub mod network;
 pub mod path;
 pub mod plan;
 pub mod published;
@@ -45,6 +49,7 @@ pub use demand::{
 };
 pub use journeys::{journey_timetable, JourneyTimetable, RouteInfo};
 pub use line::{resolve, Call, LineSpec, Pick};
+pub use network::{check_lines, plan_findings, Finding};
 pub use path::{find_path, reached_stations, FoundPath, Place};
 pub use plan::{plan, CallTime, Issue, Plan, PlanParams, PlannedRun, RunKind};
 pub use published::{gtfs_time, publish, Published, StopRow, StopTimeRow, TripRow};

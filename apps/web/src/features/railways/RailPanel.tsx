@@ -64,13 +64,20 @@ export function RailPanel(props: Props) {
     if (doc.switches.some((x) => x.id === id)) return `${t("rail.switch")} ${id}`;
     return undefined;
   };
+  // A network check's finding says which of its layers it comes from.
+  const detail = (i: (typeof issues)[number]): string | undefined => {
+    const what = about(i.ref_id);
+    if (!i.layer) return what;
+    const layer = t(i.layer === 3 ? "rail.netcheck.layer3" : "rail.netcheck.layer2");
+    return what ? `${layer} · ${what}` : layer;
+  };
   // In a project the checks go to the notifications button in the top bar; on its own the panel lists them.
   const checksElsewhere = usePublishChecks("rail", t("checks.railway"), [
     ...(props.error ? [{ severity: "error" as const, text: props.error }] : []),
     ...issues.map((i) => ({
       severity: i.severity,
       text: issueText(i),
-      ...(about(i.ref_id) ? { detail: about(i.ref_id) } : {}),
+      ...(detail(i) ? { detail: detail(i) } : {}),
       ...(i.at || i.ref_id ? { onShow: () => a.showIssue(i.at, i.ref_id) } : {}),
     })),
   ]);

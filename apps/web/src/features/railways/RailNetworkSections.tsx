@@ -305,7 +305,14 @@ export function ChecksSection({
                 style={{ background: CHIP[i.severity] }}
                 aria-label={t(`severity.${i.severity}`)}
               />
-              <span>{issueText(i)}</span>
+              <span>
+                {i.layer && (
+                  <span className="text-slate-500">
+                    {t(i.layer === 3 ? "rail.netcheck.layer3" : "rail.netcheck.layer2")} ·{" "}
+                  </span>
+                )}
+                {issueText(i)}
+              </span>
             </button>
           </li>
         ))}

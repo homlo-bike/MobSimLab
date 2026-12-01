@@ -178,6 +178,9 @@ pub struct ServicePublication {
     /// The day's vehicle blocks (vehicle schedules): each train's runs in order, from its first
     /// pull-out or trip to its last trip or pull-in. Sorted by the first departure.
     pub blocks: Vec<VehicleBlock>,
+    /// The network check's findings from the day's plan: overnight stabling, terminal waits and
+    /// the UIC 406 capacity of each line section ([`crate::network::plan_findings`]).
+    pub checks: Vec<crate::network::Finding>,
 }
 
 /// One run of a vehicle block.
@@ -933,6 +936,15 @@ pub fn publish_service_with(
     note_msgs.extend(jt.notes);
     let notes = note_msgs.iter().map(Msg::english).collect();
     let section_trains = section_trains(&m, &p, &ids);
+    let checks = crate::network::plan_findings(
+        &m,
+        &p,
+        lines,
+        &specs,
+        &reports,
+        params.max_idle_s,
+        params.min_buffer_s,
+    );
     Ok(ServicePublication {
         timetable: jt.timetable,
         lines: reports,
@@ -940,6 +952,7 @@ pub fn publish_service_with(
         note_msgs,
         section_trains,
         blocks: vehicle_blocks(&m, &p, &ids),
+        checks,
     })
 }
 
