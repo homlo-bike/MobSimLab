@@ -356,6 +356,8 @@ export const editorsMr = {
   "rail.say.clickTrackSwitch": "स्विच ठेवण्यासाठी रुळावर क्लिक करा.",
   "rail.say.straightOnly": "सूचीतील स्विच सरळ रुळावर ठेवले जातात. सरळ भागावर क्लिक करा.",
   "rail.say.doubleOnly": "क्रॉसओव्हर दोन समांतर रूळ जोडतो. दुहेरी रूळ निवडा.",
+  "rail.say.crossoverNoRoom":
+    "या क्रॉसओव्हरला {need} मी सरळ दुहेरी मार्ग लागतो; येथे सरळ भाग {have} मी आहे. अधिक लांब सरळ भागावर क्लिक करा.",
   "rail.under.track": "{station} · रूळ {a}",
   "rail.under.tracks": "{station} · रूळ {a}–{b}",
   "rail.under.station": "स्थानक",

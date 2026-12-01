@@ -334,6 +334,8 @@ export const editorsIg = {
   "rail.say.clickTrackSwitch": "Pịa ụzọ ígwè iji tinye ihe ntụgharị.",
   "rail.say.straightOnly": "A na-etinye ihe ntụgharị katalọgụ n'ụzọ ígwè kwụ ọtọ. Pịa akụkụ kwụ ọtọ.",
   "rail.say.doubleOnly": "Ngafe na-ejikọ ụzọ ígwè abụọ yitere. Họrọ ụzọ ígwè abụọ.",
+  "rail.say.crossoverNoRoom":
+    "Mgbanwe a chọrọ {need} m nke ụzọ abụọ kwụ ọtọ; akụkụ kwụ ọtọ ebe a bụ {have} m. Pịa akụkụ kwụ ọtọ ka ogologo.",
   "rail.under.track": "{station} · ụzọ {a}",
   "rail.under.tracks": "{station} · ụzọ {a}–{b}",
   "rail.under.station": "Ọdụ",

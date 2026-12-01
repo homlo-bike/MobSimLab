@@ -362,6 +362,8 @@ export const editorsEs = {
   "rail.say.clickTrackSwitch": "Haz clic en una vía para colocar un desvío.",
   "rail.say.straightOnly": "Los desvíos del catálogo van en vía recta. Haz clic en un tramo recto.",
   "rail.say.doubleOnly": "Los escapes unen dos vías paralelas. Elige una vía doble.",
+  "rail.say.crossoverNoRoom":
+    "Este escape necesita {need} m de vía doble en recta; la recta aquí tiene {have} m. Haga clic en un tramo recto más largo.",
   "rail.under.track": "{station} · vía {a}",
   "rail.under.tracks": "{station} · vías {a}–{b}",
   "rail.under.station": "Estación",

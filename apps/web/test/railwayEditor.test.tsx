@@ -60,6 +60,7 @@ import {
   addStation,
   addSwitch,
   autoLeads,
+  turnoutFacingBranch,
   deleteElement,
   repairAnchors,
   resetSignals,
@@ -79,11 +80,15 @@ import { RailwayEditor } from "../src/features/railways/RailwayEditor";
 import { PlannedModesProvider } from "../src/projects/plannedModes";
 import {
   addLine,
+  electrified,
+  LINE_COLORS,
   engineLines,
   hhmm,
   insertStop,
   lineProblem,
   linesTrainLength,
+  stationTrainLengths,
+  withLineTrains,
   moveStop,
   parseHhmm,
   removeLine,
@@ -91,7 +96,7 @@ import {
   trainById,
   updateLine,
 } from "../src/features/railways/serviceLines";
-import type { Network, RailEngine, RailMode } from "../src/features/railways/types";
+import type { Network, RailEngine, RailMode, Track } from "../src/features/railways/types";
 
 beforeAll(async () => {
   // The engine module is built by tools/wasm/build-rail-design.sh; load its bytes from disk.
@@ -346,6 +351,38 @@ describe("railway document edits", () => {
     [d] = addSwitch(d, { kind: "turnout", track: t.id, s: 100, element: "x", side: -1 });
     expect(d.switches[0]!.side).toBe(-1);
     expect(deleteElement(d, t.id, () => null).switches).toHaveLength(0);
+  });
+
+  it("turns a new turnout to face the way its branch goes (B054)", () => {
+    let d = emptyNetwork("regional_rail", ORIGIN);
+    const t = newTrack(
+      d,
+      { type: "free", x: 0, y: 0 },
+      { tracks: 1, level: "street", power: "auto", use: "running" },
+    );
+    d = { ...d, tracks: [{ ...t, end: { type: "free", x: 400, y: 0 } }] };
+    const [withSwitch, sw] = addSwitch(d, { kind: "turnout", track: t.id, s: 200, element: "x", side: 1 });
+    d = withSwitch;
+    const branch = (endX: number) => ({
+      ...newTrack(
+        d,
+        { type: "switch", switch: sw, leg: 0 },
+        { tracks: 1, level: "street", power: "auto", use: "running" },
+      ),
+      end: { type: "free" as const, x: endX, y: 10 },
+    });
+    // The leg leaves towards increasing x: a branch back to x = 0 reverses the turnout, and its leg.
+    const leg = { p: [233, 2] as [number, number], dir: [0.99, 0.11] as [number, number] };
+    const [back, legBack] = turnoutFacingBranch(d, branch(0), leg);
+    expect(back.switches[0]!.direction).toBe(-1);
+    expect(legBack!.dir[0]).toBeLessThan(0);
+    // Onwards: as placed.
+    const [on, legOn] = turnoutFacingBranch(d, branch(400), leg);
+    expect(on).toBe(d);
+    expect(legOn).toBe(leg);
+    // A turnout another track already uses stays as it is.
+    const used = { ...d, tracks: [...d.tracks, { ...branch(400), id: 99 }] };
+    expect(turnoutFacingBranch(used, branch(0), leg)[0]).toBe(used);
   });
 
   it("sets the straight out of a connection to a share of the distance to the next point", () => {
@@ -743,6 +780,12 @@ describe("railway engine (WebAssembly)", () => {
     const hit = e.nearestTrack(at, 5);
     expect(hit?.track).toBe(3);
     expect(hit!.distance).toBeLessThan(0.5);
+    // The straight stretch around a point on a straight (B051), none on a curve.
+    if (hit!.straight) {
+      const [from, to] = hit!.straight_m!;
+      expect(from).toBeLessThanOrEqual(hit!.s);
+      expect(to).toBeGreaterThanOrEqual(hit!.s);
+    } else expect(hit!.straight_m).toBeNull();
     const [x, y] = e.toLocal(ORIGIN, [ORIGIN[0] + 0.001, ORIGIN[1]]);
     expect(x).toBeCloseTo(70.4, 0);
     expect(Math.abs(y)).toBeLessThan(0.01);
@@ -1986,6 +2029,13 @@ describe("service lines", () => {
     expect(linesTrainLength(d)).toBeCloseTo(len, 1);
     const coupled = updateLine(d, id, (l) => ({ ...l, units: 3 }));
     expect(linesTrainLength(coupled)).toBeCloseTo(len * 3, 1);
+    // Each station takes the longest train that stops there; a station no line stops at is not listed.
+    const stopping = updateLine(coupled, id, (l) => ({ ...l, stations: [1, 4] }));
+    expect(stationTrainLengths(stopping)).toEqual({
+      1: expect.closeTo(len * 3, 1),
+      4: expect.closeTo(len * 3, 1),
+    });
+    expect(withLineTrains(stopping).station_train_m).toEqual(stationTrainLengths(stopping));
   });
 
   it("starts a line at the two stations farthest apart, west to east, with a train that fits", () => {
@@ -2000,6 +2050,29 @@ describe("service lines", () => {
     const [d2] = addLine(d, 115);
     expect(d2.lines!.map((x) => x.name)).toEqual(["M1", "M2"]);
     expect(removeLine(removeLine(d2, "line1"), "line2").lines).toBeNull();
+  });
+
+  it("gives a new line a colour no line has and, without electrification, a train that needs none (B025)", () => {
+    const [d] = addLine(doc(), 115);
+    const [d2] = addLine({ ...d, lines: [{ ...d.lines![0]!, color: LINE_COLORS[1]! }] }, 115);
+    expect(d2.lines!.map((l) => l.color)).toEqual([LINE_COLORS[1], LINE_COLORS[0]]);
+    const regional: Network = { ...doc(), mode: "regional_rail" };
+    const wired = trainById(
+      addLine(regional, 400, { electrification: "ocl-25kv-50hz" })[0].lines![0]!.vehicle,
+    )!;
+    expect(wired.mode).toBe("regional_rail");
+    const track = (power: Track["power"]) => ({ id: 9, power }) as Track;
+    const bare: Network = { ...regional, tracks: [track("none")] };
+    expect(electrified({ ...regional, tracks: [track("none"), track("overhead")] }, "none")).toBe(true);
+    expect(electrified({ ...regional, tracks: [track("auto")] }, "none")).toBe(false);
+    expect(electrified(bare)).toBe(false);
+    expect(electrified(regional, "none")).toBe(false);
+    expect(electrified(regional, "ocl-25kv-50hz")).toBe(true);
+    const diesel = trainById(addLine(bare, 400)[0].lines![0]!.vehicle)!;
+    expect(diesel.electric_only).toBe(false);
+    expect(
+      trainById(addLine(regional, 400, { electrification: "none" })[0].lines![0]!.vehicle)!.electric_only,
+    ).toBe(false);
   });
 
   it("puts a new stop where it fits along the line, and moves stops", () => {

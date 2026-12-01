@@ -366,6 +366,8 @@ export const editorsIt = {
   "rail.say.straightOnly":
     "I deviatoi del catalogo vanno su un tratto rettilineo. Fai clic su una parte rettilinea.",
   "rail.say.doubleOnly": "Una comunicazione collega due binari paralleli. Scegli un doppio binario.",
+  "rail.say.crossoverNoRoom":
+    "Questa comunicazione richiede {need} m di doppio binario in rettilineo; il rettilineo qui misura {have} m. Fai clic su un tratto rettilineo più lungo.",
   "rail.under.track": "{station} · binario {a}",
   "rail.under.tracks": "{station} · binari {a}–{b}",
   "rail.under.station": "Stazione",

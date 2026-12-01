@@ -357,6 +357,8 @@ export const editorsHi = {
   "rail.say.clickTrackSwitch": "स्विच रखने के लिए पटरी पर क्लिक करें।",
   "rail.say.straightOnly": "सूची के स्विच सीधी पटरी पर रखे जाते हैं। किसी सीधे हिस्से पर क्लिक करें।",
   "rail.say.doubleOnly": "क्रॉसओवर दो समानांतर पटरियों को जोड़ते हैं। दोहरी पटरी चुनें।",
+  "rail.say.crossoverNoRoom":
+    "इस क्रॉसओवर को {need} मी सीधी दोहरी लाइन चाहिए; यहाँ सीधा भाग {have} मी है। किसी लंबे सीधे भाग पर क्लिक करें।",
   "rail.under.track": "{station} · पटरी {a}",
   "rail.under.tracks": "{station} · पटरियाँ {a}–{b}",
   "rail.under.station": "स्टेशन",

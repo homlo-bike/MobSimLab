@@ -361,6 +361,8 @@ export const editorsTe = {
   "rail.say.straightOnly":
     "జాబితా స్విచ్‌లు నేరుగా ఉన్న పట్టాపై ఉంచబడతాయి. నేరుగా ఉన్న భాగంపై క్లిక్ చేయండి.",
   "rail.say.doubleOnly": "క్రాసోవర్ రెండు సమాంతర పట్టాలను కలుపుతుంది. రెండు పట్టాల మార్గాన్ని ఎంచుకోండి.",
+  "rail.say.crossoverNoRoom":
+    "ఈ క్రాస్‌ఓవర్‌కు {need} మీ నేరైన డబుల్ లైన్ అవసరం; ఇక్కడ నేరైన భాగం {have} మీ. పొడవైన నేరైన భాగంపై క్లిక్ చేయండి.",
   "rail.under.track": "{station} · ట్రాక్ {a}",
   "rail.under.tracks": "{station} · ట్రాక్‌లు {a}–{b}",
   "rail.under.station": "స్టేషన్",

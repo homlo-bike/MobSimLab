@@ -339,6 +339,8 @@ export const editorsFa = {
   "rail.say.clickTrackSwitch": "روی یک ریل کلیک کنید تا سوزن قرار گیرد.",
   "rail.say.straightOnly": "سوزن‌های کاتالوگ روی بخش مستقیم قرار می‌گیرند. روی بخشی مستقیم کلیک کنید.",
   "rail.say.doubleOnly": "خط رابط دو ریل موازی را به هم وصل می‌کند. یک خط دوخطه انتخاب کنید.",
+  "rail.say.crossoverNoRoom":
+    "این تقاطع سوزنی به {need} متر خط دوخطه مستقیم نیاز دارد؛ بخش مستقیم اینجا {have} متر است. روی بخش مستقیم بلندتری کلیک کنید.",
   "rail.under.track": "{station} · خط {a}",
   "rail.under.tracks": "{station} · خط‌های {a}–{b}",
   "rail.under.station": "ایستگاه",

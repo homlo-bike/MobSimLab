@@ -398,6 +398,8 @@ export const editorsPl = {
   "rail.say.clickTrackSwitch": "Kliknij tor, aby umieścić rozjazd.",
   "rail.say.straightOnly": "Rozjazdy z katalogu leżą na prostym odcinku. Kliknij prostą część.",
   "rail.say.doubleOnly": "Przejazd międzytorowy łączy dwa równoległe tory. Wybierz tor dwutorowy.",
+  "rail.say.crossoverNoRoom":
+    "Ten przejazd międzytorowy wymaga {need} m prostego toru dwutorowego; prosty odcinek ma tu {have} m. Kliknij dłuższy prosty odcinek.",
   "rail.under.track": "{station} · tor {a}",
   "rail.under.tracks": "{station} · tory {a}–{b}",
   "rail.under.station": "Stacja",

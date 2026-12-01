@@ -270,13 +270,22 @@ export function useMapEditing({
               const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
               // Keep it on the parallel stretch: not past the track's ends, nor where the tracks spread
               // towards a platform (both are errors the planner then has to fix by dragging).
+              // Nor onto the curve on either side of the straight clicked (Syria test, B051).
               const g = now.view?.tracks.find((x) => x.id === hit.track);
-              const [lo, hi] = g ? [g.spread_m[0], g.length_m - g.spread_m[1] - len] : [-Infinity, Infinity];
-              const at = hit.s - len / 2;
+              const [from, to] = hit.straight_m ?? [-Infinity, Infinity];
+              const lo = Math.max(g?.spread_m[0] ?? -Infinity, from);
+              const hi = Math.min(g ? g.length_m - g.spread_m[1] : Infinity, to) - len;
+              if (hi < lo)
+                return say(
+                  tNow("rail.say.crossoverNoRoom", {
+                    need: Math.ceil(len),
+                    have: Math.max(0, Math.floor(hi + len - lo)),
+                  }),
+                );
               const [d, id] = addSwitch(now.doc, {
                 kind: now.switchOpts.scissors ? "scissors" : "crossover",
                 track: hit.track,
-                s: hi >= lo ? Math.min(Math.max(at, lo), hi) : at,
+                s: Math.min(Math.max(hit.s - len / 2, lo), hi),
                 element,
                 side: 1,
               });
@@ -296,7 +305,8 @@ export function useMapEditing({
             setTool("track");
             startDraft({ type: "switch", switch: id, leg: 0 }, d, now.trackOpts.level, junction ? 2 : 1);
           },
-          () => undefined,
+          // Never a click that does nothing and says nothing.
+          (err: unknown) => say(engineErrorText(err)),
         );
       } else if (s.tool === "signal") {
         // The engine says where on the track a signal clicked there stands.

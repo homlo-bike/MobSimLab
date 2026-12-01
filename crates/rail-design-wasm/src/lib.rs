@@ -302,7 +302,8 @@ impl RailDesigner {
     }
 
     /// Purpose: the track nearest to a map position within `max_m` metres, as JSON
-    /// `{track, s, side, distance, tracks, straight}`, or `null`.
+    /// `{track, s, side, distance, tracks, straight, spacing, straight_m}`, or `null`; `straight_m` is the
+    /// straight stretch around the point, `[from, to]` m, null on a curve.
     pub fn nearest_track(&self, lon: f64, lat: f64, max_m: f64) -> String {
         let Some(d) = &self.design else {
             return "null".into();
@@ -318,10 +319,22 @@ impl RailDesigner {
                 continue;
             }
             let straight = !g.curves.iter().any(|c| r.s >= c.s0 && r.s <= c.s1);
+            // The straight stretch around the click: from the curve before it to the next one, so that a
+            // switch longer than the click point can be kept on it (B051).
+            let mut from = 0.0_f64;
+            let mut to = g.length;
+            for (a, b) in g.curves.iter().map(|c| (c.s0, c.s1)) {
+                if b <= r.s {
+                    from = from.max(b);
+                } else if a >= r.s {
+                    to = to.min(a);
+                }
+            }
             best = Some((
                 r.d,
                 serde_json::json!({"track": g.id, "s": r.s, "side": r.side.signum(), "distance": r.d,
-                                   "tracks": g.ntracks, "straight": straight, "spacing": g.spacing_at(r.s)}),
+                                   "tracks": g.ntracks, "straight": straight, "spacing": g.spacing_at(r.s),
+                                   "straight_m": if straight { Some([from, to]) } else { None }}),
             ));
         }
         best.map_or("null".into(), |b| b.1.to_string())

@@ -1440,6 +1440,7 @@ export function Workspace({
             setEnergyEst={setEnergyEst}
             currency={currency}
             onCostEstimate={onCostEstimate}
+            projectCountry={calendarFrom(preferences).country ?? placeCountry}
             results={results}
             benefitsApiOfProject={benefitsApiOfProject}
             networkTimetable={networkTimetable}

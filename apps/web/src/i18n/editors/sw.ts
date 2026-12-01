@@ -358,6 +358,8 @@ export const editorsSw = {
   "rail.say.clickTrackSwitch": "Bofya kwenye reli kuweka swichi.",
   "rail.say.straightOnly": "Swichi za katalogi huwekwa kwenye reli iliyonyooka. Bofya sehemu iliyonyooka.",
   "rail.say.doubleOnly": "Vivuko vya reli huunganisha reli mbili sambamba. Chagua reli mbili.",
+  "rail.say.crossoverNoRoom":
+    "Kivuko hiki kinahitaji m {need} za njia mbili iliyonyooka; sehemu iliyonyooka hapa ni m {have}. Bofya sehemu iliyonyooka ndefu zaidi.",
   "rail.under.track": "{station} · njia {a}",
   "rail.under.tracks": "{station} · njia {a}–{b}",
   "rail.under.station": "Stesheni",

@@ -393,6 +393,8 @@ export const editorsAr = {
   "rail.say.clickTrackSwitch": "انقر على سكة لوضع محوّل.",
   "rail.say.straightOnly": "توضع محوّلات الكتالوج على سكة مستقيمة. انقر على جزء مستقيم.",
   "rail.say.doubleOnly": "تربط وصلات العبور بين سكتين متوازيتين. اختر سكة مزدوجة.",
+  "rail.say.crossoverNoRoom":
+    "يحتاج هذا التحويل المتقاطع إلى {need} م من خط مزدوج مستقيم؛ الجزء المستقيم هنا {have} م. انقر على جزء مستقيم أطول.",
   "rail.under.track": "{station} · السكة {a}",
   "rail.under.tracks": "{station} · السكتان {a}–{b}",
   "rail.under.station": "محطة",

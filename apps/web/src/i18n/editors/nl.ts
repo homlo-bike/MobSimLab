@@ -363,6 +363,8 @@ export const editorsNl = {
   "rail.say.clickTrackSwitch": "Klik op een spoor om een wissel te plaatsen.",
   "rail.say.straightOnly": "Cataloguswissels liggen op recht spoor. Klik op een recht stuk.",
   "rail.say.doubleOnly": "Overloopwissels verbinden twee evenwijdige sporen. Kies dubbelspoor.",
+  "rail.say.crossoverNoRoom":
+    "Deze overloopwissel heeft {need} m recht dubbelspoor nodig; het rechte stuk hier is {have} m. Klik op een langer recht stuk.",
   "rail.under.track": "{station} · spoor {a}",
   "rail.under.tracks": "{station} · sporen {a}–{b}",
   "rail.under.station": "Station",

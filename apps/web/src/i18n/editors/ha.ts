@@ -357,6 +357,8 @@ export const editorsHa = {
   "rail.say.clickTrackSwitch": "Danna dogo don sanya makunni.",
   "rail.say.straightOnly": "Ana sanya makunnan kundin a kan miƙaƙƙen dogo. Danna miƙaƙƙen sashe.",
   "rail.say.doubleOnly": "Mahaɗar dogo suna haɗa dogo biyu masu layi ɗaya. Zaɓi dogo biyu.",
+  "rail.say.crossoverNoRoom":
+    "Wannan mahaɗar layi tana buƙatar {need} m na layi biyu madaidaici; madaidaicin sashe a nan {have} m ne. Danna kan sashe madaidaici mafi tsawo.",
   "rail.under.track": "{station} · layi {a}",
   "rail.under.tracks": "{station} · layuka {a}–{b}",
   "rail.under.station": "Tasha",
