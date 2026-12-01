@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Ìdàgẹ̀rẹ̀ ojú irin tó ga jù ní gígùn pẹpẹ, tírámù, ọkọ̀ ojú irin fífúyẹ́ àti mẹ́tírò",
     "stop.reuse_distance_m": "Ìjìnnà tí ibùdókọ̀ tuntun ń tún lo ibùdókọ̀ tó wà tẹ́lẹ̀",
     "switch.cant_deficiency_mm": "Ìyípadà ojú irin: àìtó ìdàgẹ̀rẹ̀ tí a gbà láàyè ní ẹ̀ka tó ń yà",
+    "switch.min_main_track_radius_m": "Àwọn ìyípadà: rédíọ̀sì tó kéré jù ti ojú irin pàtàkì fún ìyípadà lórí títẹ̀",
     "curve.vertical_radius_m": "Rédíọ̀sì ìtẹ̀ inaro ní ìyípadà ìdàgẹ̀rẹ̀, tó kéré jù",
     "curve.cant_change_rate_mm_s": "Ìtẹ̀ ìyípadà: ìwọ̀n ìyípadà ìdàgẹ̀rẹ̀, tó ga jù",
     "curve.cant_deficiency_change_rate_mm_s": "Ìtẹ̀ ìyípadà: ìwọ̀n ìyípadà àìtó ìdàgẹ̀rẹ̀, tó ga jù",

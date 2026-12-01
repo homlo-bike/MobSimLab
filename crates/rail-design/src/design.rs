@@ -252,6 +252,16 @@ fn refers_to_missing(a: &Anchor, net: &Network) -> bool {
     }
 }
 
+/// Purpose: the smallest radius of a track's centre line between chainages `s0` and `s1`, or
+/// `None` when that stretch is straight (a switch there is a curved turnout when `Some`).
+fn min_radius(g: &TrackGeo, s0: f64, s1: f64) -> Option<f64> {
+    g.centre
+        .iter()
+        .filter(|q| q.s >= s0 - 0.5 && q.s <= s1 + 0.5 && q.k.abs() > 1e-7)
+        .map(|q| 1.0 / q.k.abs())
+        .reduce(f64::min)
+}
+
 /// Purpose: whether chainages `s0` to `s1` of a track are free of curves.
 fn on_straight(g: &TrackGeo, s0: f64, s1: f64) -> bool {
     !g.centre
@@ -968,12 +978,27 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 sw.id,
             ));
         }
-        if !on_straight(g, sw.s0, sw.s1) {
-            iss.push(Issue::error(
-                msg!("rail.switch.on_curve", name = name),
-                at,
-                sw.id,
-            ));
+        if let Some(r) = min_radius(g, sw.s0, sw.s1) {
+            let limit = dz.track_params(sw.track).switch_min_main_radius_m;
+            let radius = format!("{r:.0} m");
+            if r >= limit {
+                iss.push(Issue::warning(
+                    msg!("rail.switch.on_gentle_curve", name = name, radius = radius),
+                    at,
+                    sw.id,
+                ));
+            } else {
+                iss.push(Issue::error(
+                    msg!(
+                        "rail.switch.on_curve",
+                        name = name,
+                        radius = radius,
+                        limit = format!("{limit:.0} m")
+                    ),
+                    at,
+                    sw.id,
+                ));
+            }
         }
         if in_spread(g, sw.s0, sw.s1) {
             iss.push(Issue::error(
@@ -1580,6 +1605,55 @@ mod tests {
         assert!(tight(&build(&net, None))
             .iter()
             .all(|i| i.accepted.is_none()));
+    }
+
+    #[test]
+    fn a_turnout_on_a_gentle_curve_is_a_warning_and_on_a_tight_one_an_error() {
+        // Syria N1: a main line fitted as one long curve has no straight part for its turnout.
+        use crate::model::Pi;
+        let mode = RailMode::RegionalRail;
+        let limit = defaults().mode(mode).switch_min_main_radius_m;
+        let issue = |radius: f64| {
+            let mut net = Network::new(mode, [7.0, 50.9]);
+            let mut t = straight(1, (0.0, 0.0), (4000.0, 0.0), None);
+            t.points = vec![Pi {
+                x: 2000.0,
+                y: 400.0,
+                radius_m: Some(radius),
+                level: None,
+            }];
+            net.tracks.push(t);
+            // The middle of the curve, where the track bends most.
+            let dz = build(&net, None);
+            let g = dz.track(1).unwrap();
+            let bent: Vec<f64> = g
+                .centre
+                .iter()
+                .filter(|q| q.k.abs() > 1e-7)
+                .map(|q| q.s)
+                .collect();
+            assert!(!bent.is_empty());
+            net.switches.push(crate::model::Switch {
+                id: 2,
+                kind: SwitchKind::Turnout,
+                track: 1,
+                s: (bent[0] + bent[bent.len() - 1]) / 2.0,
+                element: defaults().mode(mode).default_turnout.clone(),
+                side: 1,
+                direction: 1,
+                flip: false,
+            });
+            build(&net, None)
+                .issues
+                .into_iter()
+                .find(|i| i.ref_id == Some(2) && i.msg.key.starts_with("rail.switch.on_"))
+        };
+        let gentle = issue(limit * 2.0).expect("a curved turnout is reported");
+        assert_eq!(gentle.msg.key, "rail.switch.on_gentle_curve");
+        assert_eq!(gentle.severity, Severity::Warning);
+        let tight = issue(limit * 0.7).expect("a turnout on a tight curve is reported");
+        assert_eq!(tight.msg.key, "rail.switch.on_curve");
+        assert_eq!(tight.severity, Severity::Error);
     }
 
     #[test]

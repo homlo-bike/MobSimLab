@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Mkpọda ụzọ ígwè kacha elu n'ogologo ikpo okwu, tram, ụgbọ oloko dị mfe na metro",
     "stop.reuse_distance_m": "Anya ebe nkwụsị ọhụrụ na-eji ebe nkwụsị dị adị ọzọ",
     "switch.cant_deficiency_mm": "Ihe ntụgharị: ụkọ ihulata a nabatara na alaka na-atụgharị",
+    "switch.min_main_track_radius_m": "Mgbanwe: radius kacha nta nke ụzọ isi maka mgbanwe n'ụzọ gbagọrọ agbagọ",
     "curve.vertical_radius_m": "Radius nke ngbanwe kwụ ọtọ na mgbanwe ihulata, nke kacha nta",
     "curve.cant_change_rate_mm_s": "Ngbanwe mgbanwe: ọnụego mgbanwe ihulata, nke kacha elu",
     "curve.cant_deficiency_change_rate_mm_s": "Ngbanwe mgbanwe: ọnụego mgbanwe ụkọ ihulata, nke kacha elu",

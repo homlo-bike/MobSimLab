@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Peron boyunca en büyük hat eğimi, tramvay, hafif raylı ve metro",
     "stop.reuse_distance_m": "Yeni bir durak veya istasyonun mevcut olanı yeniden kullandığı mesafe",
     "switch.cant_deficiency_mm": "Makaslar: sapan kolda izin verilen dever eksikliği",
+    "switch.min_main_track_radius_m": "Makaslar: kurbadaki bir makas için ana hattın en küçük yarıçapı",
     "curve.vertical_radius_m": "Eğim değişiminde düşey kurp yarıçapı, en küçük",
     "curve.cant_change_rate_mm_s": "Geçiş eğrisi: dever değişim hızı, en büyük",
     "curve.cant_deficiency_change_rate_mm_s": "Geçiş eğrisi: dever eksikliği değişim hızı, en büyük",

@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "फलाटालगत रुळाचा कमाल उतार, ट्राम, लाइट रेल आणि मेट्रो",
     "stop.reuse_distance_m": "अंतर ज्यावर नवा थांबा विद्यमान थांबा पुन्हा वापरतो",
     "switch.cant_deficiency_mm": "स्विच: वळणाऱ्या शाखेवरील परवानगी असलेली झुकाव कमतरता",
+    "switch.min_main_track_radius_m": "सांधे: वळणातील सांध्यासाठी मुख्य रुळाची किमान त्रिज्या",
     "curve.vertical_radius_m": "उतार बदलावर उभ्या वळणाची त्रिज्या, किमान",
     "curve.cant_change_rate_mm_s": "संक्रमण वळण: झुकाव बदलाचा दर, कमाल",
     "curve.cant_deficiency_change_rate_mm_s": "संक्रमण वळण: झुकाव कमतरता बदलाचा दर, कमाल",

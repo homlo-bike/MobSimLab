@@ -103,6 +103,7 @@ RAIL_FIELDS = {
     "electrification": "mode.new_track_electrification",
     "ocl_span_m": "ocl.span_m",
     "default_turnout": "switch.default_turnout",
+    "switch_min_main_radius_m": "switch.min_main_track_radius_m",
     "acceleration_ms2": "mode.acceleration_ms2",
     "service_braking_ms2": "mode.service_braking_ms2",
     "colour": "mode.colour",

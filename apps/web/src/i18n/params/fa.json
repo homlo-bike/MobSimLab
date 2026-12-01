@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "بیشترین شیب خط در طول سکو، تراموا، قطار سبک و مترو",
     "stop.reuse_distance_m": "فاصله‌ای که در آن ایستگاه جدید از ایستگاه موجود دوباره استفاده می‌کند",
     "switch.cant_deficiency_mm": "سوزن‌ها: کمبود دور مجاز در شاخه انحرافی",
+    "switch.min_main_track_radius_m": "سوزن‌ها: کمترین شعاع خط اصلی برای سوزن در قوس",
     "curve.vertical_radius_m": "شعاع قوس قائم در تغییر شیب، کمینه",
     "curve.cant_change_rate_mm_s": "قوس اتصال: نرخ تغییر دور، بیشینه",
     "curve.cant_deficiency_change_rate_mm_s": "قوس اتصال: نرخ تغییر کمبود دور، بیشینه",

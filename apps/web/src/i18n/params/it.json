@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Pendenza massima del binario lungo una banchina, tram, metrotranvia e metropolitana",
     "stop.reuse_distance_m": "Distanza entro cui una nuova fermata o stazione riusa una esistente",
     "switch.cant_deficiency_mm": "Deviatoi: insufficienza di sopraelevazione ammessa nel ramo deviato",
+    "switch.min_main_track_radius_m": "Deviatoi: raggio minimo del corretto tracciato per un deviatoio in curva",
     "curve.vertical_radius_m": "Raggio del raccordo verticale a un cambio di pendenza, minimo",
     "curve.cant_change_rate_mm_s": "Curva di transizione: velocità di variazione della sopraelevazione, massima",
     "curve.cant_deficiency_change_rate_mm_s": "Curva di transizione: velocità di variazione dell'insufficienza di sopraelevazione, massima",

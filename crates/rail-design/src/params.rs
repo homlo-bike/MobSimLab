@@ -162,6 +162,9 @@ pub struct ModeParams {
     pub ocl_span_m: f64,
     /// Default turnout id from the catalogue.
     pub default_turnout: String,
+    /// Smallest main-track radius a catalogue turnout may be bent to (a curved turnout), m;
+    /// tighter is an error, a curve at least this wide a warning.
+    pub switch_min_main_radius_m: f64,
     /// Train acceleration, m/s².
     pub acceleration_ms2: f64,
     /// Service braking, m/s².

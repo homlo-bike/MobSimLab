@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Größte Längsneigung des Gleises an einem Bahnsteig, Straßenbahn, Stadtbahn und U-Bahn",
     "stop.reuse_distance_m": "Abstand, innerhalb dessen eine neue Haltestelle oder Station eine bestehende nutzt",
     "switch.cant_deficiency_mm": "Weichen: zulässiger Überhöhungsfehlbetrag im abzweigenden Strang",
+    "switch.min_main_track_radius_m": "Weichen: kleinster Stammgleisradius für eine Weiche im Bogen",
     "curve.vertical_radius_m": "Ausrundungshalbmesser bei einem Neigungswechsel, Minimum",
     "curve.cant_change_rate_mm_s": "Übergangsbogen: Überhöhungsänderungsgeschwindigkeit, Maximum",
     "curve.cant_deficiency_change_rate_mm_s": "Übergangsbogen: Änderungsgeschwindigkeit des Überhöhungsfehlbetrags, Maximum",

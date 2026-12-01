@@ -2064,6 +2064,15 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | metro | 70 | 76 | 100 | cited | secondary | [gb-50157](#src-gb-50157) | GB 50157 commentary: 0.5 m/s² unbalanced lateral acceleration in metro turnouts (R 200 m gives 36 km/h); 0.5 · 1500 / 9.81 = 76 mm. |
 | tram, light_rail | 70 | 100 | 150 | documented | unverified | [krakow-tram-switches](#src-krakow-tram-switches), [mobsimlab-derivation](#src-mobsimlab-derivation) | As curve.cant_deficiency_tram_mm. The Kraków limit of 25 km/h for R 50 m deep-groove switches corresponds to about 150 mm, the upper end. |
 
+### Turnouts: smallest main-track radius for a turnout in a curve
+
+`switch.min_main_track_radius_m` · unit: m · used by: switch catalogue checks
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 500 | 1000 | 2000 | educated-guess | unverified | [dewiki-weiche](#src-dewiki-weiche), [mobsimlab-derivation](#src-mobsimlab-derivation) | A turnout can be bent into a curve (a curved turnout), as on main lines with no straight part. Its tighter track then has a smaller radius than the catalogue turnout. Above about 1,000 m this changes a 1:9 to 1:12 turnout only slightly, so the catalogue turnout stands in for it with a warning; on tighter curves it is an error. To be checked against national rules (EN 13232, DB Ril 800.0120). |
+| tram, light_rail | 100 | 150 | 300 | educated-guess | unverified | [nortrak-transit](#src-nortrak-transit), [mobsimlab-derivation](#src-mobsimlab-derivation) | Tram turnouts of R 25–100 m are often laid in street curves; 150 m keeps the tighter track above the radius of most catalogue tram turnouts. |
+
 ### Turnouts: default catalogue turnout offered when connecting tracks
 
 `switch.default_turnout` · unit: id · used by: railway design tool, connection between tracks

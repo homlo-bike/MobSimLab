@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Mafi girman gangaren dogo a tsawon dandamali, tram, jirgin ƙasa mai sauƙi da metro",
     "stop.reuse_distance_m": "Nisan da sabuwar tasha ke sake amfani da tashar da ke akwai",
     "switch.cant_deficiency_mm": "Makunnai: ƙarancin karkatarwa da aka yarda a reshen da ke juyawa",
+    "switch.min_main_track_radius_m": "Maɓallai: mafi ƙanƙantar radius na babban layi don maɓalli a lanƙwasa",
     "curve.vertical_radius_m": "Rabin diamita na lanƙwasar tsaye a canjin gangare, mafi ƙanƙanta",
     "curve.cant_change_rate_mm_s": "Lanƙwasar sauyi: ƙimar canjin karkatarwa, mafi girma",
     "curve.cant_deficiency_change_rate_mm_s": "Lanƙwasar sauyi: ƙimar canjin ƙarancin karkatarwa, mafi girma",

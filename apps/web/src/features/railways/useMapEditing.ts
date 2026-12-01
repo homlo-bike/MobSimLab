@@ -261,7 +261,9 @@ export function useMapEditing({
             const now = latest.current;
             if (engine.current !== e || !now.doc) return;
             if (!hit) return say(tNow("rail.say.clickTrackSwitch"));
-            if (!hit.straight) return say(tNow("rail.say.straightOnly"));
+            // A turnout may sit on a curve (a curved turnout): the check judges its radius. A
+            // crossover needs the two tracks straight and parallel.
+            if (!hit.straight && crossover) return say(tNow("rail.say.straightOnly"));
             // The panel's element is from the catalogue of the mode for new elements; a track of
             // another railway system gets its own mode's default turnout.
             const trackMode = now.view?.tracks.find((t) => t.id === hit.track)?.mode ?? now.doc.mode;

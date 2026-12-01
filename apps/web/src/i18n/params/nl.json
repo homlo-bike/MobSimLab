@@ -220,6 +220,7 @@
     "platform.max_gradient_pct": "Grootste hellingsgraad van het spoor langs een perron, tram, sneltram en metro",
     "stop.reuse_distance_m": "Afstand waarbinnen een nieuwe halte of nieuw station een bestaande hergebruikt",
     "switch.cant_deficiency_mm": "Wissels: toegestaan verkantingstekort in de afbuigende tak",
+    "switch.min_main_track_radius_m": "Wissels: kleinste straal van het rechte spoor voor een wissel in een boog",
     "curve.vertical_radius_m": "Straal van de verticale boog bij een hellingswisseling, minimum",
     "curve.cant_change_rate_mm_s": "Overgangsboog: snelheid van verkantingsverandering, maximum",
     "curve.cant_deficiency_change_rate_mm_s": "Overgangsboog: snelheid van verandering van het verkantingstekort, maximum",
