@@ -207,6 +207,12 @@ function withNewMode(doc: Network, mode: RailMode, view?: RailView | null): Netw
   };
 }
 
+/** Purpose: the options for new tracks in a drawing nothing is remembered for: electrified like its last track. */
+function likeLastTrack(doc: Network | null): NewTrackOpts {
+  const last = doc?.tracks.reduce<Track | null>((a, t) => (!a || t.id > a.id ? t : a), null);
+  return last ? { ...NEW_TRACK, power: last.power } : NEW_TRACK;
+}
+
 /** How long a note about what just happened stays on the map, ms. */
 const NOTE_MS = 8000;
 
@@ -304,7 +310,11 @@ export function RailwayEditor({
   }, [optsKey, tool]);
   const [sel, setSel] = useState<Selection | null>(null);
   // Remembered per project in this browser, so tracks drawn after a reload are like those before it.
-  const [trackOpts, setTrackOpts] = useKeptOpts<NewTrackOpts>(optsKey && `${optsKey}.track`, NEW_TRACK);
+  // Where this browser remembers nothing yet, new tracks are electrified like the track drawn last: in a
+  // railway drawn without electrification the next track was electrified again after a reload (Syria test,
+  // bug 17).
+  const [likeDrawn] = useState<NewTrackOpts>(() => likeLastTrack(doc));
+  const [trackOpts, setTrackOpts] = useKeptOpts<NewTrackOpts>(optsKey && `${optsKey}.track`, likeDrawn);
   const [stationOpts, setStationOpts] = useKeptOpts<NewStationOpts>(
     optsKey && `${optsKey}.station`,
     NEW_STATION,

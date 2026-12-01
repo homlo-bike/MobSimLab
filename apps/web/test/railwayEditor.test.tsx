@@ -889,6 +889,24 @@ describe("Railway editor", () => {
     expect(saved.stations[n]!.mode ?? saved.mode).toBe("regional_rail");
   });
 
+  it("offers new tracks electrified like the track drawn last when nothing is remembered", async () => {
+    const { map } = fakeMap();
+    const drawn = sample("tram");
+    const initial = { ...drawn, tracks: drawn.tracks.map((t) => ({ ...t, power: "none" as const })) };
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={initial}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const power = (await screen.findByLabelText("Electrification")) as HTMLSelectElement;
+    expect(power.value).toBe("none");
+  });
+
   it("starts an empty drawing in the plan's rail mode when the plan changed after it was made", async () => {
     const { map } = fakeMap();
     const editor = (planned: string[]) => (
