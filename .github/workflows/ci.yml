@@ -98,6 +98,9 @@ jobs:
         run: |
           docker run --rm --ipc=host -e CI=true -v "$PWD:/work" -w /work/apps/web \
             mcr.microsoft.com/playwright:v1.63.0-noble npx playwright test
+      - name: TEMPORARY screenshots in the log
+        if: failure()
+        run: tar czf - -C apps/web/e2e __screenshots__ | base64 -w 120 | sed 's/^/SHOT:/'
       - name: Differences, and screenshots taken where none was kept
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

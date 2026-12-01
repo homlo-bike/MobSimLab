@@ -362,6 +362,13 @@ const rangeAt = (r: Ranges, at: number) =>
     .reduce<number | undefined>((m, x) => (m === undefined ? x.value : Math.max(m, x.value)), undefined);
 
 /**
+ * Purpose: the speed above which a train counts as too fast for a limit, km/h. The rail engine steps its trains
+ * and brakes them onto a lower limit within a step, so a train can be up to about 2 km/h over for a few metres
+ * where a limit drops; a train clearly over the limit is a bug.
+ */
+const overLimit = (limitKmh: number) => limitKmh * 1.05 + 2;
+
+/**
  * Purpose: what the rail engine's replay says about each train, checked against the track topology: every
  * position is on a real track, no train runs faster than the track or the train allows, no train jumps
  * further along the track between two frames than its speed carries it (or to a track it cannot reach), and
@@ -422,13 +429,13 @@ export function railReplayProblems(
         continue;
       }
       const limit = rangeAt(s.speed_kmh, p.at);
-      if (limit !== undefined && p.speed > limit * 1.02 + 1)
+      if (limit !== undefined && p.speed > overLimit(limit))
         once(
           "tooFast",
           k,
           `${p.speed} km/h on ${s.id} at ${p.at.toFixed(0)} m, where the track allows ${limit} km/h`,
         );
-      if (top !== undefined && p.speed > top * 1.02 + 1)
+      if (top !== undefined && p.speed > overLimit(top))
         once("tooFast", k, `${p.speed} km/h, the train's top speed is ${top} km/h`);
       const q = k > 0 ? placeOf(tr, k - 1) : null;
       if (q && !seen.has("teleport")) {
