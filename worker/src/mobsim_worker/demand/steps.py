@@ -298,7 +298,10 @@ class Gain:
     ``money`` is the change in consumer surplus (logsum change ÷ the time coefficient × value of time, in the
     project currency) of the trips that have another way to travel; ``no_alternative`` counts the trips that
     have none without public transport, which are left out. ``car_trips`` and ``car_km`` are the person trips
-    and person-km by car without public transport less those with it.
+    and person-km by car without public transport less those with it. ``transit_trips`` and ``transit_km`` are
+    the public transport trips with it and their length by road (person-km): the appraisal splits them between
+    the modes the riders would otherwise use; ``transit_min`` is their perceived door-to-door time and
+    ``transit_money`` that time at the purpose's value of time, for the time saving by previous mode.
     """
 
     money: float
@@ -306,6 +309,10 @@ class Gain:
     no_alternative: float
     car_trips: float
     car_km: float
+    transit_trips: float = 0.0
+    transit_km: float = 0.0
+    transit_min: float = 0.0
+    transit_money: float = 0.0
 
 
 def gain(purpose: str, sk: Skims, m: Money, v: Values, ch: Choice, trips: Callable[[Floats], Floats]) -> Gain:
@@ -327,12 +334,19 @@ def gain(purpose: str, sk: Skims, m: Money, v: Values, ch: Choice, trips: Callab
     car_with = trips(ch.shares["car"])
     car_without = trips(np.where(ok, ref.shares["car"], ch.shares["car"]))
     km = np.where(sk.car_km < UNREACHABLE, sk.car_km, 0.0)
+    transit = trips(ch.shares["transit"])
+    pt_min = np.where(sk.transit_perceived_min < UNREACHABLE, sk.transit_perceived_min, 0.0)
+    transit_min = float((transit * pt_min).sum())
     return Gain(
         money=minutes * m.vot_per_min[purpose],
         minutes=minutes,
         no_alternative=lost,
         car_trips=float((car_without - car_with).sum()),
         car_km=float(((car_without - car_with) * km).sum()),
+        transit_trips=float(transit.sum()),
+        transit_km=float((transit * km).sum()),
+        transit_min=transit_min,
+        transit_money=transit_min * m.vot_per_min[purpose],
     )
 
 

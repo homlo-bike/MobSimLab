@@ -639,7 +639,7 @@ export const economicsHa = {
   "apr.in.input.gdp": "Ci gaban GDP daga taruwa (teburan fa'idodi)",
   "apr.sw.capex": "Kuɗin gini, sabuntawa da ragowar ƙima",
   "apr.sw.opex": "Kuɗin gudanarwa",
-  "apr.sw.demand": "Buƙata: fa'idodi ga masu amfani, kuɗin mota, ƙarancin tukin mota",
+  "apr.sw.demand": "Adadin fasinjoji: fa'idar masu amfani, kuɗin tikiti da mota-km da aka adana",
   "apr.sw.user": "Fa'idodi ga masu amfani (ƙimar lokaci)",
   "apr.sw.gdp": "Ci gaban GDP daga taruwa",
   "apr.test.base": "Yanayin tsakiya",
@@ -824,4 +824,62 @@ export const economicsHa = {
     "Ana ƙidaya wutar lantarkin sabon sabis da layin wutar ƙasar, kg {value} CO2e a kowace kWh (Our World in Data, daga Ember).",
   "apr.gridFrom.library":
     "Ba a san layin wutar ƙasar ba, don haka ana ƙidaya wutar lantarkin sabon sabis da ƙimar ɗakin karatu ta kg {value} CO2e a kowace kWh.",
+  "apr.bd.userPrev":
+    "Fa'idar masu amfani: lokacin da aka adana daga gida zuwa gida idan aka kwatanta da hanyoyin da fasinjoji suka yi amfani da su a baya",
+  "apr.item.shadow": "Shigo da kaya a farashin musayar inuwa",
+  "apr.note.noRegion":
+    "Ƙasar aikin ba ta da yankin Bankin Duniya, saboda haka ba a san abin da fasinjoji suka yi amfani da shi a baya ba: kimantawa tana ƙidaya mota-km da aka adana ta gwajin buƙata.",
+  "apr.note.oldRun":
+    "An yi wannan gwajin buƙata kafin kimantawa ta raba fasinjoji bisa hanyar da suka yi amfani da ita a baya, saboda haka tana ƙidaya mota-km da aka adana ta gwajin. Sake gudanar da samfurin buƙata domin a ƙidaya ƙananan bas, babura da sauran hanyoyin da aka yi amfani da su a baya.",
+  "apr.group.previous": "Abin da fasinjoji suka yi amfani da shi a baya: rabo, ababen hawa da lokaci",
+  "apr.timeMethod.1": "Daga gwajin buƙata",
+  "apr.timeMethod.2": "Daga hanyoyin da aka yi amfani da su a baya",
+  "apr.source.planner": "kai ne ka shigar",
+  "apr.source.country": "buɗaɗɗen bayanan ƙasar",
+  "apr.source.scaled": "tsohon ƙima da aka daidaita da ƙasar",
+  "apr.source.default": "tsohon ƙimar ɗakin karatu",
+  "apr.perTripUnit": "{currency} a kowace tafiya",
+  "apr.vot":
+    "Gwajin buƙata yana ƙimanta lokacin kowa da ƙima ɗaya ta ƙasa, {value} a awa, daga GDP ga kowane mutum, saboda haka lokacin da attajirai fasinjoji suka adana ba ya ƙidayuwa fiye da na wasu.",
+  "apr.roadDeaths":
+    "Mace-macen hanya su ne {country} ga kowane mutum 100,000 idan aka kwatanta da {eu} a Tarayyar Turai (WHO, ta Bankin Duniya); kuɗin haɗura × {factor}.",
+  "apr.roadDeathsNone":
+    "Ba a san mace-macen hanya na ƙasar ba, saboda haka kuɗin haɗura suna riƙe da adadin Turai.",
+  "apr.roadDeathsFactor": "haɗura × {factor} saboda mace-macen hanya na ƙasar",
+  "apr.regionNote":
+    "Abin da fasinjoji suka yi amfani da shi a baya yana farawa ne daga tsohon ƙima na {region}.",
+  "apr.noRegionNote":
+    "Ba a san yankin Bankin Duniya na ƙasar ba, saboda haka mota-km da aka adana ta gwajin buƙata ake ƙidaya maimakon hanyoyin da aka yi amfani da su a baya.",
+  "apr.afford.title": "Iya biya",
+  "apr.afford.note":
+    "tafiya ta yau da kullum zuwa aiki mai tikiti {trips} na tafiya ɗaya a wata a kan {fare} tana kashe {monthly}, a matsayin kaso na amfani ga kowane mutum a wata (Bankin Duniya):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "kashi na biyar mafi talauci",
+  "apr.afford.q2": "kashi na biyar na biyu",
+  "apr.afford.q3": "kashi na biyar na tsakiya",
+  "apr.afford.q4": "kashi na biyar na huɗu",
+  "apr.afford.q5": "kashi na biyar mafi arziki",
+  "apr.prev.title": "Abin da fasinjoji suka yi amfani da shi a baya",
+  "apr.prev.note":
+    "Matsakaicin yanayi, ranar aiki, dukkan layuka, daga tsohon ƙima na {region} sai dai idan ka saita rabonka a saitunan. Bas da jiragen ƙasa da ake da su suna ci gaba da aiki, saboda haka fasinjojinsu ba sa adana mota-km. Kuɗin tikiti da aka adana suna matsawa daga masu gudanarwa zuwa fasinjoji kuma ba a ƙara su cikin fa'ida ba.",
+  "apr.prev.col.mode": "Hanyar da aka yi amfani da ita a baya",
+  "apr.prev.col.share": "Rabo",
+  "apr.prev.col.trips": "Tafiye-tafiye",
+  "apr.prev.col.vkm": "Mota-km da aka adana",
+  "apr.prev.col.co2e": "kg CO2e da aka adana",
+  "apr.prev.col.fares": "Kuɗin tikiti da aka adana",
+  "apr.region.EAS": "Gabashin Asiya da Pasifik",
+  "apr.region.ECS": "Turai da Tsakiyar Asiya",
+  "apr.region.LCN": "Latin Amurka da Caribbean",
+  "apr.region.MEA": "Gabas ta Tsakiya da Arewacin Afirka",
+  "apr.region.NAC": "Arewacin Amurka",
+  "apr.region.SAS": "Kudancin Asiya",
+  "apr.region.SSF": "Afirka ta Kudu da Sahara",
+  "apr.prev.mode.car": "Mota ta kai",
+  "apr.prev.mode.minibus": "Ƙaramar bas ko tasi ta tarayya",
+  "apr.prev.mode.motorcycle": "Babur ko skuta",
+  "apr.prev.mode.three_wheeler": "Mai ƙafa uku (auto-rickshaw, tuk-tuk)",
+  "apr.prev.mode.bus": "Bas ko jirgin ƙasa da ake da shi",
+  "apr.prev.mode.walk": "Tafiya da ƙafa ko keke",
+  "apr.prev.mode.new": "Sababbin tafiye-tafiye",
 } satisfies EconomicsMessages;

@@ -643,7 +643,7 @@ export const economicsNl = {
   "apr.in.input.gdp": "Bbp-groei door agglomeratie (batentabellen)",
   "apr.sw.capex": "Bouwkosten, vervangingen en restwaarde",
   "apr.sw.opex": "Exploitatiekosten",
-  "apr.sw.demand": "Vraag: baten voor reizigers, opbrengsten en vermeden autokilometers",
+  "apr.sw.demand": "Reizigersaantal: baat voor reizigers, ritopbrengsten en uitgespaarde voertuig-km",
   "apr.sw.user": "Baten voor reizigers (reistijdwaardering)",
   "apr.sw.gdp": "Bbp-groei door agglomeratie",
   "apr.test.base": "Middenscenario",
@@ -720,7 +720,7 @@ export const economicsNl = {
   "apr.buildRun": "bouw + exploitatie",
   "apr.bd.user": "Baten voor reizigers: bespaarde tijd, comfort en geld (vraagrun)",
   "apr.bd.external":
-    "Bespaarde autokilometers: lucht, geluid, ongevallen en congestie, aangepast aan het land; min de luchtvervuiling van de nieuwe dieselbussen",
+    "Uitgespaarde voertuig-km: lucht, geluid, ongevallen en congestie, aangepast aan het land; min de luchtvervuiling van de nieuwe dieselbussen",
   "apr.bd.capital": "Bouw en vervangingen, min de restwaarde",
   "apr.bd.title": "Baten tegenover kosten, alle lijnen",
   "apr.bd.note":
@@ -792,12 +792,12 @@ export const economicsNl = {
   "apr.perTonne": "{v} per ton CO2e",
   "apr.perTonneUnit": "{currency} per ton CO2e in 2030 (wisselkoers)",
   "apr.item.carbon": "Klimaat, netto",
-  "apr.bd.carbonCar": "Klimaat: broeikasgassen van de bespaarde autokilometers",
+  "apr.bd.carbonCar": "Klimaat: broeikasgassen van de uitgespaarde voertuig-km",
   "apr.bd.carbonService": "Klimaat: uitstoot van de elektriciteit en brandstof van de nieuwe dienst",
   "apr.bd.carbonBuild": "Klimaat: uitstoot van de aanleg van de lijn",
   "apr.col.carbon": "Klimaat, netto",
   "apr.carbon.tonnes":
-    "Broeikasgassen over de periode: {net} t CO2e netto bespaard ({car} t door de bespaarde autokilometers, min {service} t uitgestoten door de nieuwe dienst en {build} t door de aanleg); {year} t netto in het eerste exploitatiejaar.",
+    "Broeikasgassen over de periode: {net} t CO2e netto bespaard ({car} t door de uitgespaarde voertuig-km, min {service} t uitgestoten door de nieuwe dienst en {build} t door de bouw); {year} t per jaar netto in het eerste exploitatiejaar.",
   "apr.carbon.payback": "De uitstoot van de aanleg is na {years} exploitatiejaren terugverdiend.",
   "apr.carbon.noPayback": "De uitstoot van de aanleg wordt binnen de beoordelingsperiode niet terugverdiend.",
   "apr.note.noEnergy":
@@ -828,4 +828,61 @@ export const economicsNl = {
     "De elektriciteit van de nieuwe dienst telt mee tegen het stroomnet van het land, {value} kg CO2e per kWh (Our World in Data, op basis van Ember).",
   "apr.gridFrom.library":
     "Het stroomnet van het land is niet bekend, dus de elektriciteit van de nieuwe dienst telt mee tegen de waarde van de bibliotheek, {value} kg CO2e per kWh.",
+  "apr.bd.userPrev":
+    "Baat voor reizigers: deur-tot-deurtijd bespaard ten opzichte van de vorige vervoerswijzen van de reizigers",
+  "apr.item.shadow": "Import tegen de schaduwwisselkoers",
+  "apr.note.noRegion":
+    "Het land van het project heeft geen Wereldbank-regio, dus is onbekend waarmee reizigers eerder reisden: de beoordeling telt de uitgespaarde auto-km van de vraagrun.",
+  "apr.note.oldRun":
+    "Deze vraagrun is gemaakt voordat de beoordeling reizigers naar hun vorige vervoerswijze verdeelde, dus telt hij de uitgespaarde auto-km van de run. Draai het vraagmodel opnieuw om minibussen, motoren en de andere vorige vervoerswijzen te tellen.",
+  "apr.group.previous": "Waarmee reizigers eerder reisden: aandelen, voertuigen en tijd",
+  "apr.timeMethod.1": "Uit de vraagrun",
+  "apr.timeMethod.2": "Uit de vorige vervoerswijzen",
+  "apr.source.planner": "door u ingevoerd",
+  "apr.source.country": "open data van het land",
+  "apr.source.scaled": "standaardwaarde aangepast aan het land",
+  "apr.source.default": "standaardwaarde van de bibliotheek",
+  "apr.perTripUnit": "{currency} per rit",
+  "apr.vot":
+    "De vraagrun waardeert ieders tijd met één nationale waarde, {value} per uur, uit het bbp per hoofd, zodat tijd die rijkere reizigers besparen niet zwaarder telt.",
+  "apr.roadDeaths":
+    "Er sterven {country} mensen per 100.000 inwoners in het verkeer tegen {eu} in de EU (WHO, via de Wereldbank); ongevalskosten × {factor}.",
+  "apr.roadDeathsNone":
+    "De verkeersdoden van het land zijn onbekend, dus houden de ongevalskosten het Europese tarief.",
+  "apr.roadDeathsFactor": "ongevallen × {factor} voor de verkeersdoden van het land",
+  "apr.regionNote": "De vorige vervoerswijzen gaan uit van de standaard voor {region}.",
+  "apr.noRegionNote":
+    "De Wereldbank-regio van het land is onbekend, dus tellen de uitgespaarde auto-km van de vraagrun in plaats van de vorige vervoerswijzen.",
+  "apr.afford.title": "Betaalbaarheid",
+  "apr.afford.note":
+    "een dagelijkse woon-werkrit van {trips} enkele reizen per maand à {fare} kost {monthly}, als aandeel van de consumptie per persoon per maand (Wereldbank):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "armste vijfde",
+  "apr.afford.q2": "tweede vijfde",
+  "apr.afford.q3": "middelste vijfde",
+  "apr.afford.q4": "vierde vijfde",
+  "apr.afford.q5": "rijkste vijfde",
+  "apr.prev.title": "Waarmee reizigers eerder reisden",
+  "apr.prev.note":
+    "Middelste geval, een werkdag, alle lijnen, volgens de standaard voor {region}, tenzij u in de instellingen eigen aandelen opgeeft. Bestaande bussen en treinen blijven rijden, dus hun reizigers sparen geen voertuig-km uit. Bespaarde ritprijzen verschuiven geld van vervoerders naar reizigers en worden niet bij de baat opgeteld.",
+  "apr.prev.col.mode": "Vorige vervoerswijze",
+  "apr.prev.col.share": "Aandeel",
+  "apr.prev.col.trips": "Ritten",
+  "apr.prev.col.vkm": "Uitgespaarde voertuig-km",
+  "apr.prev.col.co2e": "Bespaarde kg CO2e",
+  "apr.prev.col.fares": "Bespaarde ritprijzen",
+  "apr.region.EAS": "Oost-Azië en Stille Oceaan",
+  "apr.region.ECS": "Europa en Centraal-Azië",
+  "apr.region.LCN": "Latijns-Amerika en het Caribisch gebied",
+  "apr.region.MEA": "Midden-Oosten en Noord-Afrika",
+  "apr.region.NAC": "Noord-Amerika",
+  "apr.region.SAS": "Zuid-Azië",
+  "apr.region.SSF": "Afrika ten zuiden van de Sahara",
+  "apr.prev.mode.car": "Eigen auto",
+  "apr.prev.mode.minibus": "Minibus of gedeelde taxi",
+  "apr.prev.mode.motorcycle": "Motor of scooter",
+  "apr.prev.mode.three_wheeler": "Driewieler (autoriksja, tuktuk)",
+  "apr.prev.mode.bus": "Bestaande bus of trein",
+  "apr.prev.mode.walk": "Lopen of fietsen",
+  "apr.prev.mode.new": "Nieuwe ritten",
 } satisfies EconomicsMessages;

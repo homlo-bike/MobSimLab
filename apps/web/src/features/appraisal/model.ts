@@ -1,6 +1,6 @@
 /**
  * The appraisal of a project (ADR-0045, 09-planning-models §3.2–3.4): construction and operating costs from the
- * cost tables, fare revenue from the fare revenue table, the users' benefit and the car-km saved from the demand
+ * cost tables, fare revenue from the fare revenue table, the users' benefit and the vehicle-km saved by previous mode from the demand
  * model, and GDP growth from the benefit tables, laid out year by year. From the cash flows: economic net present
  * value (ENPV), economic rate of return (ERR) and benefit-cost ratio (BCR), financial net present value (FNPV)
  * and financial rate of return (FIRR), per line, per mode and in total. Low, medium and high are the 10th, 50th
@@ -12,7 +12,7 @@
 import type { Note } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import data from "./defaults.generated.json";
-import { p10p50p90, seeded, triangular, type Triple } from "../benefits/params";
+import { p10p50p90, paramValue as benefitValue, seeded, triangular, type Triple } from "../benefits/params";
 import type { Spending } from "../benefits/model";
 import { drawNumbers, fareDraw, type FareInput, fareValue } from "../fares/model";
 
@@ -54,6 +54,9 @@ export const POLICY = new Set([
   "appraisal.start_year",
   "appraisal.carbon.set",
   "appraisal.build_carbon.count",
+  "appraisal.time_benefit.method",
+  "appraisal.shadow_exchange_rate_factor",
+  "appraisal.affordability.trips_month",
 ]);
 
 /**
@@ -117,6 +120,70 @@ export const BUILD_KINDS = [
 ] as const;
 export type BuildKind = (typeof BUILD_KINDS)[number];
 
+/**
+ * What riders of the new lines used before (#313, #335): the modes whose vehicle-km they no longer travel,
+ * existing buses and trains (which keep running, so nothing is saved), walking or cycling, and new trips.
+ */
+export const PREV_MODES = ["car", "minibus", "motorcycle", "three_wheeler", "bus", "walk", "new"] as const;
+export type PrevMode = (typeof PREV_MODES)[number];
+
+/** The previous modes with vehicles of their own, whose km the riders save. */
+export const PREV_VEHICLES = ["car", "minibus", "motorcycle", "three_wheeler"] as const;
+export type PrevVehicle = (typeof PREV_VEHICLES)[number];
+
+/** World Bank regions with a default split of previous modes (the library's keys are lower case). */
+export const REGIONS = ["EAS", "ECS", "LCN", "MEA", "NAC", "SAS", "SSF"] as const;
+
+/** Purpose: the key of a region's share of a previous mode. */
+export function prevShareKey(region: string, m: PrevMode): string {
+  return `appraisal.prev.share.${region.toLowerCase()}.${m}`;
+}
+
+/** Purpose: the region whose shares apply: the country's World Bank region when the library has one. */
+export function regionOf(country: CountryFacts | null | undefined): string | null {
+  const r = country?.region?.toUpperCase();
+  return r && (REGIONS as readonly string[]).includes(r) ? r : null;
+}
+
+/** People per vehicle of each previous mode with a vehicle. */
+export const PREV_OCCUPANCY = (m: PrevVehicle) => `appraisal.prev.occupancy.${m}`;
+
+/** Greenhouse gases of a vehicle-km of each previous mode (the car's is the car's own value). */
+export const PREV_CO2E = (m: PrevVehicle) => (m === "car" ? CAR_CO2E : `appraisal.prev.co2e.${m}`);
+
+/** An external cost of a vehicle-km of a previous mode relative to a car-km (1 for the car). */
+export const PREV_EXTERNAL = (m: Exclude<PrevVehicle, "car">, k: External) =>
+  `appraisal.prev.external.${m}.${k}`;
+
+/** Door-to-door speed of each previous mode except new trips, for the time saving by previous mode. */
+export const PREV_SPEED = (m: Exclude<PrevMode, "new">) => `appraisal.prev.speed.${m}`;
+
+/** The previous modes with a fare the riders no longer pay. */
+export const PREV_FARED = ["minibus", "three_wheeler", "bus"] as const;
+
+/** The project setting for the users' time benefit: 1 the demand run's, 2 from the previous modes. */
+export const TIME_METHOD = "appraisal.time_benefit.method";
+
+/** How far the country's road deaths per person raise the cost of accidents. */
+export const ROAD_DEATHS = "appraisal.road_deaths.elasticity";
+
+/** The shadow exchange rate factor on the imported share of costs. */
+export const SERF = "appraisal.shadow_exchange_rate_factor";
+
+/** Trips a month of a daily commute, for affordability. */
+export const TRIPS_MONTH = "appraisal.affordability.trips_month";
+
+/** The stimulated economy's share of each class of spending that stays in the country (benefit tables). */
+export const DOMESTIC: Record<"civil" | "systems" | "vehicles" | "operating", string> = {
+  civil: "benefit.domestic_share.civil",
+  systems: "benefit.domestic_share.systems",
+  vehicles: "benefit.domestic_share.vehicles",
+  operating: "benefit.domestic_share.operating",
+};
+
+/** US GDP deflator, 2023 over 2021 (BEA, 2017 = 100: 122.4 and 110.2): 2021 international $ to 2023. */
+export const PPP_2021_TO_2023 = 1.111;
+
 /** What the appraisal knows of the project's country; null where no source has a value. */
 export interface CountryFacts {
   /** GDP per head at PPP of the country and of the European Union, on the same base. */
@@ -126,6 +193,14 @@ export interface CountryFacts {
   grid: number;
   /** Where the grid's intensity comes from: the project's own value, the country's data, or the library. */
   gridFrom: "project" | "country" | "library";
+  /** World Bank region code (EAS, ECS, LCN, MEA, NAC, SAS, SSF), for the default previous modes. */
+  region?: string | null;
+  /** Road deaths per 100,000 people of the country and of the EU (WHO estimates). */
+  roadDeaths?: number | null;
+  roadDeathsEu?: number | null;
+  /** Households' consumption per person a year at PPP (2021 international $), and its shares by fifth (%). */
+  consumptionPpp?: number | null;
+  quintiles?: number[] | null;
 }
 
 /** The energy the new service of a line uses a year (energy table). */
@@ -269,8 +344,13 @@ export interface AppraisalLine {
   gdp: Triple;
   /** The demand run's users' benefit on a weekday that falls to this line (null without a run). */
   userDay: number | null;
-  /** Car vehicle-km a weekday the line saves (null without a run). */
+  /** Car vehicle-km a weekday the line saves (null without a run): used when no previous modes apply. */
   carKmDay: number | null;
+  /**
+   * The line's riders on a weekday from the demand run (absent or null: a run from before #313): trips, their
+   * person-km by road, their door-to-door hours on public transport, and the run's value of time an hour.
+   */
+  riders?: { trips: number; personKm: number; hours: number; votHour: number } | null;
   /** Weekday equivalents a year. */
   days: number;
   /** Yearly change in ridership (fare revenue table). */
@@ -332,6 +412,117 @@ export function carbonValue(pick: Pick, prefs: AppraisalInput["prefs"]): (year: 
 }
 
 /**
+ * Purpose: the shares of the riders' previous modes, scaled to add up to 1: the library's for the country's
+ * World Bank region, each replaced by the project's own value where it set one. Null without a region (the
+ * appraisal then counts the demand run's car-km saved, as before #313).
+ * Inputs: how to pick the values, the project. Output: mode → share. No side effects.
+ */
+export function prevShares(pick: Pick, input: CountryInput): Record<PrevMode, number> | null {
+  const region = regionOf(input.country);
+  if (!region) return null;
+  const raw = PREV_MODES.map((m) => {
+    const key = prevShareKey(region, m);
+    return Math.max(0, pick(key, paramValue(key, "*", input.prefs)));
+  });
+  const sum = raw.reduce((a, b) => a + b, 0);
+  return Object.fromEntries(PREV_MODES.map((m, i) => [m, sum > 0 ? raw[i]! / sum : 0])) as Record<
+    PrevMode,
+    number
+  >;
+}
+
+/**
+ * Purpose: the factor on the cost of accidents for the country's road deaths: (deaths per 100,000 people of
+ * the country ÷ the EU's) to the power of the project's elasticity. 1 when either is unknown or the project
+ * set its own value of accidents (which is the country's already).
+ */
+export function deathsFactor(pick: Pick, input: CountryInput): number {
+  const c = input.country;
+  if (!c || !(c.roadDeaths && c.roadDeaths > 0) || !(c.roadDeathsEu && c.roadDeathsEu > 0)) return 1;
+  if (ownValue(input.prefs, "appraisal.external.accidents")) return 1;
+  return (c.roadDeaths / c.roadDeathsEu) ** pick(ROAD_DEATHS, paramValue(ROAD_DEATHS, "*", input.prefs));
+}
+
+/**
+ * Purpose: what riders save a weekday by previous mode for the lines with riders from the demand run: trips,
+ * vehicle-km, tonnes CO2e and fares no longer paid (project currency), at the medium values. Null without a
+ * run that gives riders or without previous modes.
+ */
+export function previousModes(
+  input: AppraisalInput,
+  lines: AppraisalLine[],
+):
+  | { mode: PrevMode; trips: number; vehicleKm: number | null; co2eKg: number | null; fares: number | null }[]
+  | null {
+  const shares = prevShares(central, input);
+  const withRiders = lines.filter((l) => l.riders);
+  if (!shares || !withRiders.length) return null;
+  const trips = withRiders.reduce((s, l) => s + l.riders!.trips, 0);
+  const km = withRiders.reduce((s, l) => s + l.riders!.personKm, 0);
+  const v = (key: string) => paramValue(key, "*", input.prefs)[1];
+  return PREV_MODES.map((m) => {
+    const vehicle = (PREV_VEHICLES as readonly string[]).includes(m) ? (m as PrevVehicle) : null;
+    const vkm = vehicle ? (km * shares[m]) / Math.max(1e-6, v(PREV_OCCUPANCY(vehicle))) : null;
+    const fared = (PREV_FARED as readonly string[]).includes(m);
+    return {
+      mode: m,
+      trips: trips * shares[m],
+      vehicleKm: vkm,
+      co2eKg: vehicle && vkm !== null ? vkm * v(PREV_CO2E(vehicle)) : null,
+      fares: fared ? trips * shares[m] * v(`appraisal.prev.fare.${m}`) * input.perIntl : null,
+    };
+  });
+}
+
+/** What a daily commute on the new lines costs against the income of each fifth of the population. */
+export interface Affordability {
+  /** The average single fare on the lines, weighted by their riders (project currency). */
+  fare: number;
+  trips: number;
+  /** Fare × trips a month. */
+  monthly: number;
+  /** Households' consumption per person a month of each fifth, poorest first (project currency). */
+  income: number[];
+  /** The monthly cost as a share of each fifth's consumption per person. */
+  share: number[];
+}
+
+/**
+ * Purpose: affordability (#313): the monthly cost of a daily commute on the fare revenue table's single
+ * fares as a share of consumption per person in each fifth of the population (World Bank: households'
+ * consumption per person at PPP times each fifth's income share × 5). Null without fares, consumption or
+ * income shares. Inputs: the appraisal input. Output: the costs and shares. No side effects.
+ */
+export function affordability(input: AppraisalInput): Affordability | null {
+  const c = input.country;
+  if (!input.fares || !input.fares.lines.length || !c?.consumptionPpp || !c.quintiles?.length) return null;
+  // Every fare value at its medium: the random number that the triangular draw maps to it.
+  const own = input.fares.own;
+  const draw = fareDraw(input.fares, 1, (name) => {
+    const [key, mode] = name.split("|");
+    if (!mode) return 0.5;
+    const t = fareValue(key!, own, mode);
+    return t[2] > t[0] ? (t[1] - t[0]) / (t[2] - t[0]) : 0.5;
+  });
+  let w = 0;
+  let sum = 0;
+  for (const l of input.fares.lines) {
+    const f = draw.fares[l.id];
+    const r = draw.lines[l.id]?.[0]?.riders ?? 0;
+    if (!f) continue;
+    sum += f.single * Math.max(r, 1e-9);
+    w += Math.max(r, 1e-9);
+  }
+  if (!(w > 0) || !(sum > 0)) return null;
+  const fare = sum / w;
+  const trips = paramValue(TRIPS_MONTH, "*", input.prefs)[1];
+  const monthly = fare * trips;
+  const perPerson = (c.consumptionPpp * PPP_2021_TO_2023 * input.perIntl) / 12;
+  const income = c.quintiles.map((q) => (perPerson * q * 5) / 100);
+  return { fare, trips, monthly, income, share: income.map((i) => (i > 0 ? monthly / i : NaN)) };
+}
+
+/**
  * How a calculation picks each uncertain value from its low, central and high: `name` is a parameter key or
  * one of `input.capex`, `input.opex`, `ridership`, `input.gdp`.
  */
@@ -364,15 +555,15 @@ export interface Decline {
 export interface Present {
   user: number;
   fares: number;
-  /** Air pollution, noise, accidents and congestion of the car-km saved, less the new diesel buses' air pollution. */
+  /** Air pollution, noise, accidents and congestion of the vehicle-km saved, less the new diesel buses' air pollution. */
   external: number;
-  /** The climate value of the car-km saved. */
+  /** The climate value of the vehicle-km saved (cars, or every previous mode with a vehicle). */
   carbonCar: number;
   /** The climate cost of the new service's electricity and fuel (a positive number, taken off). */
   carbonService: number;
   /** The climate cost of building the line (positive, taken off; 0 when it is left out). */
   carbonBuild: number;
-  /** The net climate value: car-km saved less the service and the construction. */
+  /** The net climate value: vehicle-km saved less the service and the construction. */
   carbon: number;
   /** Tonnes CO2e: saved by the car-km, emitted by the service and by construction, over the period. */
   tonnes: Tonnes;
@@ -382,6 +573,8 @@ export interface Present {
   /** The part of `capital` that is the optimism bias uplift (the base estimate is the rest). */
   uplift: number;
   operating: number;
+  /** The imported share of capital and operation at the shadow exchange rate, beyond the official one. */
+  shadow: number;
   benefits: number;
   costs: number;
   /** With every benefit, GDP growth from agglomeration (the wider benefit) included. */
@@ -427,10 +620,12 @@ export interface CashYear {
   /** The part of construction and renewals less the value left that is the optimism bias uplift. */
   uplift: number;
   operating: number;
+  /** Economic cost of the imported share of construction, renewals less value left and operation at the shadow exchange rate, beyond the official one (0 at a factor of 1). */
+  shadow: number;
   user: number;
   fares: number;
   external: number;
-  /** Climate value of the car-km saved, cost of the service's and of construction's emissions (positive). */
+  /** Climate value of the vehicle-km saved, cost of the service's and of construction's emissions (positive). */
   carbonCar: number;
   carbonService: number;
   carbonBuild: number;
@@ -531,6 +726,7 @@ export function cashFlow(
       residual: 0,
       uplift: 0,
       operating: 0,
+      shadow: 0,
       user: 0,
       fares: 0,
       external: 0,
@@ -549,11 +745,51 @@ export function cashFlow(
   const vot =
     pick("appraisal.vot_growth", paramValue("appraisal.vot_growth", "*", prefs)) + (shift.growth?.vot ?? 0);
   const more = shift.growth?.ridership ?? 0;
-  // The European values, each scaled to the country by its income.
-  const extPer = EXTERNAL.reduce((s, k) => {
-    const key = `appraisal.external.${k}`;
-    return s + pick(key, paramValue(key, "*", prefs)) * transferFactor(k, pick, input);
-  }, 0);
+  // The European values of a car-km, each scaled to the country by its income; accidents also by its road deaths.
+  const deaths = deathsFactor(pick, input);
+  const extCar = Object.fromEntries(
+    EXTERNAL.map((k) => {
+      const key = `appraisal.external.${k}`;
+      const v = pick(key, paramValue(key, "*", prefs)) * transferFactor(k, pick, input);
+      return [k, k === "accidents" ? v * deaths : v];
+    }),
+  ) as Record<External, number>;
+  const extPer = EXTERNAL.reduce((s, k) => s + extCar[k], 0);
+  // What riders used before: the vehicle-km, external costs and emissions of each previous mode.
+  const shares = prevShares(pick, input);
+  // Per person-km of the riders: the vehicle-km they no longer travel, its external costs and its kg CO2e.
+  const perPersonKm = shares
+    ? PREV_VEHICLES.reduce(
+        (acc, m) => {
+          const occ = Math.max(1e-6, pick(PREV_OCCUPANCY(m), paramValue(PREV_OCCUPANCY(m), "*", prefs)));
+          const vkm = shares[m] / occ;
+          const ext = EXTERNAL.reduce((s, k) => {
+            if (m === "car") return s + extCar[k];
+            return s + extCar[k] * pick(PREV_EXTERNAL(m, k), paramValue(PREV_EXTERNAL(m, k), "*", prefs));
+          }, 0);
+          const kg = pick(PREV_CO2E(m), paramValue(PREV_CO2E(m), "*", prefs));
+          return { ext: acc.ext + vkm * ext, kg: acc.kg + vkm * kg };
+        },
+        { ext: 0, kg: 0 },
+      )
+    : null;
+  // The users' time benefit from the previous modes: each one's door-to-door time less the new line's.
+  const timeFromShares =
+    shares !== null && Math.round(pick(TIME_METHOD, paramValue(TIME_METHOD, "*", prefs))) === 2;
+  const hoursPerKm = shares
+    ? PREV_MODES.reduce((s, m) => {
+        if (m === "new") return s;
+        const v = Math.max(0.1, pick(PREV_SPEED(m), paramValue(PREV_SPEED(m), "*", prefs)));
+        return s + shares[m] / v;
+      }, 0)
+    : 0;
+  // The shadow exchange rate on the imported share of each class of spending.
+  const serf = pick(SERF, paramValue(SERF, "*", prefs));
+  const shadowK = (c: keyof typeof DOMESTIC) => {
+    if (serf === 1) return 0;
+    const d = Math.min(1, Math.max(0, pick(DOMESTIC[c], benefitValue(DOMESTIC[c], "*", prefs))));
+    return (1 - d) * (serf - 1);
+  };
   const busAir =
     pick(BUS_AIR, paramValue(BUS_AIR, "*", prefs)) *
     (ownValue(prefs, BUS_AIR) ? 1 : transferFactor("air_pollution", pick, input));
@@ -578,9 +814,11 @@ export function cashFlow(
       if (!(base > 0)) continue;
       const cost = base * (1 + bias);
       const extra = base * bias;
+      const sk = shadowK(c);
       for (let t = 0; t < build; t++) {
         years[t]!.construction += cost / build;
         years[t]!.uplift += extra / build;
+        years[t]!.shadow += (sk * cost) / build;
       }
       const L = life(c);
       // Bought at the start of operation year 1, then again every L years.
@@ -589,12 +827,14 @@ export function cashFlow(
         const at = Math.floor(s);
         years[build + at - 1]!.renewals += cost;
         years[build + at - 1]!.uplift += extra;
+        years[build + at - 1]!.shadow += sk * cost;
         bought = at;
       }
       const left = L - (tl.period - bought + 1);
       if (left > 0) {
         years[years.length - 1]!.residual += (cost * left) / L;
         years[years.length - 1]!.uplift -= (extra * left) / L;
+        years[years.length - 1]!.shadow -= (sk * cost * left) / L;
       }
     }
     // The carbon of building the line, emitted evenly over the years of works.
@@ -612,15 +852,30 @@ export function cashFlow(
         years[t]!.carbonBuild += (built / build) * perTonne(t);
       }
     const opex = pick("input.opex", l.spending.operating) * opexK;
+    const opexShadow = shadowK("operating") * opex;
+    // Riders split by previous mode when the run gives them and a region's shares apply.
+    const riders = perPersonKm && l.riders ? l.riders : null;
     const ridersK = l.annual[1] > 0 ? pick("ridership", l.annual) / l.annual[1] : 1;
     const gdp = pick("input.gdp", l.gdp);
     for (let k = 1; k <= tl.period; k++) {
       const y = years[build + k - 1]!;
       const grow = (1 + l.growth + more) ** (k - 1);
       y.operating += opex;
+      y.shadow += opexShadow;
       y.gdp += gdp;
-      if (l.userDay !== null) y.user += l.userDay * l.days * demandK * ridersK * grow * (1 + vot) ** (k - 1);
-      if (l.carKmDay !== null) {
+      const scale = l.days * demandK * ridersK * grow;
+      if (riders && timeFromShares) {
+        // Each rider's previous door-to-door time less the new line's, at the run's value of time.
+        const saved = riders.personKm * hoursPerKm - riders.hours * (1 - shares!.new);
+        y.user += saved * riders.votHour * scale * (1 + vot) ** (k - 1);
+      } else if (l.userDay !== null) y.user += l.userDay * scale * (1 + vot) ** (k - 1);
+      if (riders) {
+        const personKm = riders.personKm * scale;
+        y.external += personKm * perPersonKm!.ext * input.perIntl;
+        const tCar = (personKm * perPersonKm!.kg) / 1000;
+        y.tCar += tCar;
+        y.carbonCar += tCar * perTonne(build + k - 1);
+      } else if (l.carKmDay !== null) {
         const carKm = l.carKmDay * l.days * demandK * ridersK * grow;
         y.external += carKm * extPer * input.perIntl;
         const tCar = (carKm * carKg) / 1000;
@@ -680,8 +935,9 @@ export function present(
   const capital = cf * pv((y) => y.construction + y.renewals - y.residual, rs);
   const uplift = cf * pv((y) => y.uplift, rs);
   const operating = cf * pv((y) => y.operating, rs);
+  const shadow = cf * pv((y) => y.shadow, rs);
   const benefits = user + fares + external + carbon + gdp;
-  const costs = capital + operating;
+  const costs = capital + operating + shadow;
   const econ = years.map(
     (y) =>
       y.user +
@@ -691,7 +947,7 @@ export function present(
       y.carbonService -
       y.carbonBuild +
       y.gdp -
-      cf * (y.construction + y.renewals - y.residual + y.operating),
+      cf * (y.construction + y.renewals - y.residual + y.operating + y.shadow),
   );
   // The operator's view counts the estimate as it stands: the uplift belongs to the economic case only.
   // The ratio's costs: all economic costs, or the net cost to government (fares taken off both sides).
@@ -714,6 +970,7 @@ export function present(
     capital,
     uplift,
     operating,
+    shadow,
     benefits,
     costs,
     enpv: benefits - costs,
@@ -922,7 +1179,12 @@ function tornadoNames(
   income: string | null,
   withDemand: boolean,
   prefs: AppraisalInput["prefs"],
+  country?: CountryFacts | null,
 ): string[] {
+  const region = regionOf(country);
+  const byPrev = region !== null && lines.some((l) => l.riders);
+  const ownRegion = region ? `appraisal.prev.share.${region.toLowerCase()}.` : null;
+  const timeFromShares = byPrev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
   const names = ["input.capex", "input.opex", "ridership", "input.gdp"];
   const biasKey = biasKeyOf(paramValue(DESIGN_STAGE, "*", prefs)[1]);
   const set = carbonSetOf(paramValue(CARBON_SET, "*", prefs)[1]);
@@ -937,7 +1199,15 @@ function tornadoNames(
     if ((key.startsWith("appraisal.external.") || key === "appraisal.vot_growth") && !withDemand) continue;
     // Only the carbon value set the project uses enters the result; the settings are not estimates.
     if (key.startsWith("appraisal.carbon.") && !carbonKeys.has(key)) continue;
-    if (key === BUILD_CARBON || key === CARBON_SET) continue;
+    if (key === BUILD_CARBON || key === CARBON_SET || key === TIME_METHOD) continue;
+    // The previous modes count with riders and a region: only that region's shares, and the speeds only for the
+    // time saving from them. Fares saved are shown, not counted.
+    if (key.startsWith("appraisal.prev.")) {
+      if (!byPrev || key.startsWith("appraisal.prev.fare.")) continue;
+      if (key.startsWith("appraisal.prev.share.") && !key.startsWith(ownRegion!)) continue;
+      if (key.startsWith("appraisal.prev.speed.") && !timeFromShares) continue;
+    }
+    if (key === TRIPS_MONTH) continue;
     names.push(key);
   }
   return lines.length ? names : [];
@@ -1035,9 +1305,12 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
   if (!input.fares) notes.push({ key: "apr.note.noFares" });
   // The service's own emissions need the energy table.
   if (all.some((l) => l.shown && l.service == null)) notes.push({ key: "apr.note.noEnergy" });
+  // The previous modes need the country's region and a demand run that gives the riders (#313).
+  if (withDemand && !regionOf(input.country)) notes.push({ key: "apr.note.noRegion" });
+  else if (withDemand && !all.some((l) => l.riders)) notes.push({ key: "apr.note.oldRun" });
   // Tornado: each value at its low and its high, the others at their central.
   const tornado: TornadoBar[] = [];
-  for (const name of tornadoNames(all, input.income, withDemand, input.prefs)) {
+  for (const name of tornadoNames(all, input.income, withDemand, input.prefs, input.country)) {
     const at =
       (i: 0 | 2): Pick =>
       (nm, t) =>
@@ -1089,7 +1362,7 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     sw("opex", "Operating cost", r.operating, true),
     sw(
       "demand",
-      "Ridership: users' benefit, fares and car-km saved",
+      "Ridership: users' benefit, fares and vehicle-km saved",
       r.user + r.fares + r.external + r.carbonCar,
       false,
     ),
@@ -1278,8 +1551,35 @@ export function ridershipGrowth(mode: string, own: Record<string, number> | unde
   return fareValue("fare.ridership_growth", own, mode)[1];
 }
 
+/** Where a country-dependent value comes from (#313). */
+export type ValueSource = "planner" | "country" | "scaled" | "default";
+
+/**
+ * Purpose: which of four sources a country-dependent setting uses: the planner's own value, open data for the
+ * country, a default scaled to the country by income (and road deaths), or the library's default (for the
+ * shares, the region's). Null for a setting that does not depend on the country.
+ */
+export function valueSource(
+  key: string,
+  prefs: AppraisalInput["prefs"],
+  country: CountryFacts | null | undefined,
+): ValueSource | null {
+  const own = ownValue(prefs, key);
+  const incomeKnown = !!(country?.gdpPpp && country.gdpPppEu);
+  if (key.startsWith("appraisal.external.") || key === BUS_AIR)
+    return own ? "planner" : incomeKnown ? "scaled" : "default";
+  if (key === ROAD_DEATHS) return country?.roadDeaths && country.roadDeathsEu ? "country" : "default";
+  if (key.startsWith("appraisal.prev.share.") || key === SERF) return own ? "planner" : "default";
+  if (key.startsWith("appraisal.discount.social")) return own ? "planner" : "country";
+  return null;
+}
+
 /** Purpose: the Appraisal settings of the Tables tab, by group, in the order a planner thinks about them. */
-export function appraisalSettingGroups(income: string | null): { title: MessageKey; keys: string[] }[] {
+export function appraisalSettingGroups(
+  income: string | null,
+  region: string | null = null,
+): { title: MessageKey; keys: string[] }[] {
+  const others = PREV_VEHICLES.filter((m) => m !== "car") as Exclude<PrevVehicle, "car">[];
   return [
     {
       title: "apr.group.timeline",
@@ -1317,7 +1617,20 @@ export function appraisalSettingGroups(income: string | null): { title: MessageK
     },
     {
       title: "apr.group.transfer",
-      keys: EXTERNAL.map((k) => TRANSFER[k]),
+      keys: [...EXTERNAL.map((k) => TRANSFER[k]), ROAD_DEATHS, SERF, TRIPS_MONTH],
+    },
+    {
+      // Only the shares of the country's region; without one the demand run's car-km count.
+      title: "apr.group.previous",
+      keys: [
+        TIME_METHOD,
+        ...(region ? PREV_MODES.map((m) => prevShareKey(region, m)) : []),
+        ...PREV_VEHICLES.map(PREV_OCCUPANCY),
+        ...others.map(PREV_CO2E),
+        ...others.flatMap((m) => EXTERNAL.map((k) => PREV_EXTERNAL(m, k))),
+        ...PREV_MODES.filter((m) => m !== "new").map((m) => PREV_SPEED(m as Exclude<PrevMode, "new">)),
+        ...PREV_FARED.map((m) => `appraisal.prev.fare.${m}`),
+      ],
     },
     {
       title: "apr.group.carbon",

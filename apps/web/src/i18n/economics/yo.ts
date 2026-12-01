@@ -627,7 +627,7 @@ export const economicsYo = {
   "apr.in.input.gdp": "Ìdàgbàsókè GDP láti ìkójọpọ̀ (àwọn tábìlì àǹfààní)",
   "apr.sw.capex": "Iye owó ìkọ́lé, ìsọdọ̀tun àti iye tí ó kù",
   "apr.sw.opex": "Iye owó ìṣiṣẹ́",
-  "apr.sw.demand": "Ìbéèrè: àǹfààní fún àwọn olùlò, owó ọkọ̀, wíwakọ̀ ayọ́kẹ́lẹ́ tí ó dínkù",
+  "apr.sw.demand": "Iye èrò: àǹfààní àwọn olùlò, owó ọkọ̀ àti ọkọ̀-km tí a fi pamọ́",
   "apr.sw.user": "Àǹfààní fún àwọn olùlò (iye àkókò)",
   "apr.sw.gdp": "Ìdàgbàsókè GDP láti ìkójọpọ̀",
   "apr.test.base": "Ipò àárín",
@@ -704,7 +704,7 @@ export const economicsYo = {
   "apr.buildRun": "Ìkọ́lé + ìṣiṣẹ́",
   "apr.bd.user": "Àǹfààní fún àwọn olùlò: àkókò, ìtùnú àti owó tí a fipamọ́ (ìṣiṣẹ́ ìbéèrè)",
   "apr.bd.external":
-    "Mọ́tò-km tí a fi pamọ́: afẹ́fẹ́, ariwo, ìjàm̀bá àti súnkẹrẹ-fàkẹrẹ, tí a ṣe déédé fún orílẹ̀-èdè náà; yọ ìbàjẹ́ afẹ́fẹ́ àwọn bọ́ọ̀sì díésẹ́lì tuntun kúrò",
+    "Ọkọ̀-km tí a fi pamọ́: afẹ́fẹ́, ariwo, ìjàm̀bá àti súnkẹrẹ-fàkẹrẹ, tí a ṣe déédé fún orílẹ̀-èdè náà; yọ ìbàjẹ́ afẹ́fẹ́ àwọn bọ́ọ̀sì díésẹ́lì tuntun kúrò",
   "apr.bd.capital": "Ìkọ́lé àti ìsọdọ̀tun, yọ iye tí ó kù kúrò",
   "apr.bd.title": "Àǹfààní sí iye owó, gbogbo ìlà",
   "apr.bd.note":
@@ -775,12 +775,12 @@ export const economicsYo = {
   "apr.perTonne": "{v} fún tọ́ọ̀nù CO2e kọ̀ọ̀kan",
   "apr.perTonneUnit": "{currency} fún tọ́ọ̀nù CO2e kọ̀ọ̀kan ní 2030 (òṣùwọ̀n pàṣípààrọ̀)",
   "apr.item.carbon": "Ojú ọjọ́, àpapọ̀",
-  "apr.bd.carbonCar": "Ojú ọjọ́: gáàsì ilé-ewéko ti mọ́tò-km tí a fi pamọ́",
+  "apr.bd.carbonCar": "Ojú ọjọ́: gáàsì ilé-ewéko ti ọkọ̀-km tí a fi pamọ́",
   "apr.bd.carbonService": "Ojú ọjọ́: èéfín iná mànàmáná àti epo iṣẹ́ tuntun",
   "apr.bd.carbonBuild": "Ojú ọjọ́: èéfín kíkọ́ ọ̀nà náà",
   "apr.col.carbon": "Ojú ọjọ́, àpapọ̀",
   "apr.carbon.tonnes":
-    "Gáàsì ilé-ewéko ní àsìkò náà: t {net} CO2e tí a fi pamọ́, àpapọ̀ ({car} t láti mọ́tò-km tí a fi pamọ́, yọ {service} t tí iṣẹ́ tuntun ń tú jáde àti {build} t láti ìkọ́lé kúrò); {year} t àpapọ̀ ní ọdún àkọ́kọ́ iṣẹ́.",
+    "Gáàsì ilé-ewéko ní àsìkò náà: t {net} CO2e tí a fi pamọ́, àpapọ̀ ({car} t láti ọkọ̀-km tí a fi pamọ́, yọ {service} t tí iṣẹ́ tuntun ń tú jáde àti {build} t láti ìkọ́lé kúrò); {year} t àpapọ̀ ní ọdún àkọ́kọ́ iṣẹ́.",
   "apr.carbon.payback": "Kábọ́ọ̀nù ìkọ́lé máa ń sanpadà lẹ́yìn ọdún {years} iṣẹ́.",
   "apr.carbon.noPayback": "Kábọ́ọ̀nù ìkọ́lé kò sanpadà láàárín àsìkò àyẹ̀wò.",
   "apr.note.noEnergy":
@@ -810,4 +810,60 @@ export const economicsYo = {
     "A ka iná mànàmáná iṣẹ́ tuntun ní grid orílẹ̀-èdè náà, kg {value} CO2e fún kWh kọ̀ọ̀kan (Our World in Data, láti Ember).",
   "apr.gridFrom.library":
     "A kò mọ grid orílẹ̀-èdè náà, nítorí náà a ka iná mànàmáná iṣẹ́ tuntun ní iye ibi-ìkàwé, kg {value} CO2e fún kWh kọ̀ọ̀kan.",
+  "apr.bd.userPrev":
+    "Àǹfààní àwọn olùlò: àkókò ẹnu-ọ̀nà dé ẹnu-ọ̀nà tí a fi pamọ́ ní ìfiwéra pẹ̀lú ọ̀nà tí àwọn arìnrìn-àjò ń lò ṣáájú",
+  "apr.item.shadow": "Ohun tí a mú wọlé ní iye pàṣípààrọ̀ owó òjìji",
+  "apr.note.noRegion":
+    "Orílẹ̀-èdè iṣẹ́ náà kò ní agbègbè Ilé-ìfowópamọ́ Àgbáyé, nítorí náà a kò mọ ohun tí àwọn arìnrìn-àjò ń lò ṣáájú: ìgbéléwọ̀n ń ka ọkọ̀-km tí a fi pamọ́ ti ìṣiṣẹ́ ìbéèrè.",
+  "apr.note.oldRun":
+    "A ṣe ìṣiṣẹ́ ìbéèrè yìí kí ìgbéléwọ̀n tó pín àwọn arìnrìn-àjò ní ọ̀nà tí wọ́n ń lò ṣáájú, nítorí náà ó ń ka ọkọ̀-km tí a fi pamọ́ ti ìṣiṣẹ́ náà. Tún ṣe àpẹẹrẹ ìbéèrè náà kí a lè ka àwọn bọ́ọ̀sì kékeré, alùpùpù àti àwọn ọ̀nà ìṣáájú mìíràn.",
+  "apr.group.previous": "Ohun tí àwọn arìnrìn-àjò ń lò ṣáájú: ìpín, ọkọ̀ àti àkókò",
+  "apr.timeMethod.1": "Láti ìṣiṣẹ́ ìbéèrè",
+  "apr.timeMethod.2": "Láti àwọn ọ̀nà ìṣáájú",
+  "apr.source.planner": "tí o fi sínú rẹ̀",
+  "apr.source.country": "dátà ṣíṣí ti orílẹ̀-èdè náà",
+  "apr.source.scaled": "àtìlẹ̀yìn tí a ṣe déédé fún orílẹ̀-èdè náà",
+  "apr.source.default": "àtìlẹ̀yìn ilé-ìkàwé",
+  "apr.perTripUnit": "{currency} fún ìrìn-àjò kọ̀ọ̀kan",
+  "apr.vot":
+    "Ìṣiṣẹ́ ìbéèrè ń díwọ̀n àkókò gbogbo ènìyàn ní iye orílẹ̀-èdè kan, {value} ní wákàtí kan, láti GDP fún ẹni kọ̀ọ̀kan, nítorí náà àkókò tí àwọn arìnrìn-àjò ọlọ́rọ̀ fi pamọ́ kò níye jù.",
+  "apr.roadDeaths":
+    "Ikú ojú ọ̀nà jẹ́ {country} fún ènìyàn 100,000 ní ìfiwéra pẹ̀lú {eu} ní EU (WHO, nípasẹ̀ Ilé-ìfowópamọ́ Àgbáyé); owó ìjàm̀bá × {factor}.",
+  "apr.roadDeathsNone": "A kò mọ ikú ojú ọ̀nà orílẹ̀-èdè náà, nítorí náà owó ìjàm̀bá ń dúró ní iye Yúróòpù.",
+  "apr.roadDeathsFactor": "ìjàm̀bá × {factor} fún ikú ojú ọ̀nà orílẹ̀-èdè náà",
+  "apr.regionNote": "Ohun tí àwọn arìnrìn-àjò ń lò ṣáájú bẹ̀rẹ̀ láti àtìlẹ̀yìn fún {region}.",
+  "apr.noRegionNote":
+    "A kò mọ agbègbè Ilé-ìfowópamọ́ Àgbáyé orílẹ̀-èdè náà, nítorí náà ọkọ̀-km tí a fi pamọ́ ti ìṣiṣẹ́ ìbéèrè ni a ń ka dípò àwọn ọ̀nà ìṣáájú.",
+  "apr.afford.title": "Agbára láti san owó",
+  "apr.afford.note":
+    "ìrìn-àjò ojoojúmọ́ lọ síbi iṣẹ́ pẹ̀lú tikẹ́ẹ̀tì ìrìn kan {trips} ní oṣù kan ní {fare} jẹ́ {monthly}, gẹ́gẹ́ bí ìpín ìnáwó fún ẹni kọ̀ọ̀kan ní oṣù kan (Ilé-ìfowópamọ́ Àgbáyé):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "ìdá-karùn-ún tí ó tòṣì jùlọ",
+  "apr.afford.q2": "ìdá-karùn-ún kejì",
+  "apr.afford.q3": "ìdá-karùn-ún àárín",
+  "apr.afford.q4": "ìdá-karùn-ún kẹrin",
+  "apr.afford.q5": "ìdá-karùn-ún tí ó lọ́rọ̀ jùlọ",
+  "apr.prev.title": "Ohun tí àwọn arìnrìn-àjò ń lò ṣáájú",
+  "apr.prev.note":
+    "Ọ̀rọ̀ àárín, ọjọ́ iṣẹ́, gbogbo ọ̀nà, láti àtìlẹ̀yìn fún {region} àfi tí o bá ṣètò ìpín tìrẹ nínú àwọn ètò. Àwọn bọ́ọ̀sì àti ọkọ̀ ojú irin tí ó wà ń bá iṣẹ́ lọ, nítorí náà àwọn arìnrìn-àjò wọn kò fi ọkọ̀-km pamọ́. Owó ọkọ̀ tí a fi pamọ́ ń yí owó láti ọ̀dọ̀ àwọn olùṣiṣẹ́ sí àwọn arìnrìn-àjò, a kò sì fi kún àǹfààní.",
+  "apr.prev.col.mode": "Ọ̀nà ìṣáájú",
+  "apr.prev.col.share": "Ìpín",
+  "apr.prev.col.trips": "Ìrìn-àjò",
+  "apr.prev.col.vkm": "Ọkọ̀-km tí a fi pamọ́",
+  "apr.prev.col.co2e": "kg CO2e tí a fi pamọ́",
+  "apr.prev.col.fares": "Owó ọkọ̀ tí a fi pamọ́",
+  "apr.region.EAS": "Ìlà-oòrùn Éṣíà àti Pàsífíìkì",
+  "apr.region.ECS": "Yúróòpù àti Àárín Gbùngbùn Éṣíà",
+  "apr.region.LCN": "Látìn Amẹ́ríkà àti Karibíànì",
+  "apr.region.MEA": "Ìlà-oòrùn Àárín àti Àríwá Áfíríkà",
+  "apr.region.NAC": "Àríwá Amẹ́ríkà",
+  "apr.region.SAS": "Gúúsù Éṣíà",
+  "apr.region.SSF": "Áfíríkà ìsàlẹ̀ Sàhárà",
+  "apr.prev.mode.car": "Ọkọ̀ ayọ́kẹ́lẹ́ aládàáni",
+  "apr.prev.mode.minibus": "Bọ́ọ̀sì kékeré tàbí tákísì àjọpín",
+  "apr.prev.mode.motorcycle": "Alùpùpù tàbí skúùtà",
+  "apr.prev.mode.three_wheeler": "Ọlọ́kẹ̀ mẹ́ta (auto-rickshaw, tuk-tuk)",
+  "apr.prev.mode.bus": "Bọ́ọ̀sì tàbí ọkọ̀ ojú irin tí ó wà",
+  "apr.prev.mode.walk": "Rírìn tàbí kẹ̀kẹ́ gígùn",
+  "apr.prev.mode.new": "Ìrìn-àjò tuntun",
 } satisfies EconomicsMessages;

@@ -17,6 +17,8 @@ export const SLOT: [string, string, string, string, string, string] = [
 ];
 /** The net climate value in the benefit-cost chart. */
 const CARBON = "#7a5cc7";
+/** The shadow exchange rate's extra cost of imports in the benefit-cost chart. */
+const SHADOW = "#64748b";
 /** Benefits above the axis and costs below it, in the cash flow chart. */
 const BENEFIT = SLOT[0];
 const COST = SLOT[1];
@@ -86,6 +88,7 @@ export function BenefitCostChart({ p, money }: { p: Present; money: (v: number) 
   const costs = [
     { label: t("apr.item.capital"), v: p.capital, color: SLOT[4] },
     { label: t("apr.item.operating"), v: p.operating, color: SLOT[5] },
+    ...(p.shadow ? [{ label: t("apr.item.shadow"), v: p.shadow, color: SHADOW }] : []),
   ];
   const max = Math.max(p.benefits, p.costs, 1);
   const bar = (
@@ -158,7 +161,7 @@ export function CashFlowChart({
   const { show, hide, bubble } = useTip();
   const rows = years.map((y) => {
     const benefits = y.user + y.fares + y.external + y.carbonCar - y.carbonService - y.carbonBuild + y.gdp;
-    const costs = cf * (y.construction + y.renewals + y.operating - y.residual);
+    const costs = cf * (y.construction + y.renewals + y.operating - y.residual + y.shadow);
     return { y, benefits, costs };
   });
   let run = 0;

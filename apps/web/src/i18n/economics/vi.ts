@@ -633,7 +633,7 @@ export const economicsVi = {
   "apr.in.input.gdp": "Tăng trưởng GDP do tích tụ (bảng lợi ích)",
   "apr.sw.capex": "Chi phí xây dựng, thay thế và giá trị còn lại",
   "apr.sw.opex": "Chi phí vận hành",
-  "apr.sw.demand": "Nhu cầu: lợi ích người dùng, doanh thu vé và km ô tô tránh được",
+  "apr.sw.demand": "Lượng khách: lợi ích người dùng, doanh thu vé và xe-km tiết kiệm",
   "apr.sw.user": "Lợi ích người dùng (giá trị thời gian)",
   "apr.sw.gdp": "Tăng trưởng GDP do tích tụ",
   "apr.test.base": "Kịch bản trung bình",
@@ -710,7 +710,7 @@ export const economicsVi = {
   "apr.buildRun": "xây dựng + vận hành",
   "apr.bd.user": "Lợi ích người dùng: thời gian, sự thoải mái và tiền tiết kiệm (lần chạy nhu cầu)",
   "apr.bd.external":
-    "Xe-km ô tô tiết kiệm được: không khí, tiếng ồn, tai nạn và ùn tắc, điều chỉnh theo quốc gia; trừ ô nhiễm không khí của xe buýt diesel mới",
+    "Xe-km tiết kiệm: không khí, tiếng ồn, tai nạn và ùn tắc, điều chỉnh theo quốc gia; trừ ô nhiễm không khí của xe buýt diesel mới",
   "apr.bd.capital": "Xây dựng và thay thế, trừ giá trị còn lại",
   "apr.bd.title": "Lợi ích so với chi phí, tất cả các tuyến",
   "apr.bd.note":
@@ -781,12 +781,12 @@ export const economicsVi = {
   "apr.perTonne": "{v} mỗi tấn CO2e",
   "apr.perTonneUnit": "{currency} mỗi tấn CO2e năm 2030 (tỷ giá hối đoái)",
   "apr.item.carbon": "Khí hậu, ròng",
-  "apr.bd.carbonCar": "Khí hậu: khí nhà kính của xe-km ô tô tiết kiệm được",
+  "apr.bd.carbonCar": "Khí hậu: khí nhà kính của xe-km tiết kiệm",
   "apr.bd.carbonService": "Khí hậu: phát thải từ điện và nhiên liệu của dịch vụ mới",
   "apr.bd.carbonBuild": "Khí hậu: phát thải từ việc xây dựng tuyến",
   "apr.col.carbon": "Khí hậu, ròng",
   "apr.carbon.tonnes":
-    "Khí nhà kính trong thời kỳ: tiết kiệm ròng {net} t CO2e ({car} t nhờ xe-km ô tô tiết kiệm được, trừ {service} t do dịch vụ mới phát thải và {build} t do xây dựng); ròng {year} t trong năm vận hành đầu tiên.",
+    "Khí nhà kính trong kỳ: ròng {net} t CO2e tiết kiệm ({car} t từ xe-km tiết kiệm, trừ {service} t do dịch vụ mới phát thải và {build} t do xây dựng); ròng {year} t mỗi năm trong năm vận hành đầu tiên.",
   "apr.carbon.payback": "Carbon xây dựng được bù lại sau {years} năm vận hành.",
   "apr.carbon.noPayback": "Carbon xây dựng không được bù lại trong thời kỳ thẩm định.",
   "apr.note.noEnergy":
@@ -816,4 +816,61 @@ export const economicsVi = {
     "Điện của dịch vụ mới được tính theo lưới điện quốc gia, {value} kg CO2e mỗi kWh (Our World in Data, từ Ember).",
   "apr.gridFrom.library":
     "Chưa biết lưới điện quốc gia, nên điện của dịch vụ mới được tính theo giá trị của thư viện, {value} kg CO2e mỗi kWh.",
+  "apr.bd.userPrev":
+    "Lợi ích người dùng: thời gian từ cửa đến cửa tiết kiệm so với phương thức trước đây của hành khách",
+  "apr.item.shadow": "Nhập khẩu theo tỷ giá mờ",
+  "apr.note.noRegion":
+    "Quốc gia của dự án không có khu vực Ngân hàng Thế giới, nên không biết hành khách trước đây dùng gì: thẩm định tính ô tô-km tiết kiệm của lượt chạy nhu cầu.",
+  "apr.note.oldRun":
+    "Lượt chạy nhu cầu này được thực hiện trước khi thẩm định chia hành khách theo phương thức trước đây, nên tính ô tô-km tiết kiệm của lượt chạy. Hãy chạy lại mô hình nhu cầu để tính xe buýt nhỏ, xe máy và các phương thức trước đây khác.",
+  "apr.group.previous": "Hành khách trước đây dùng gì: tỷ lệ, phương tiện và thời gian",
+  "apr.timeMethod.1": "Từ lượt chạy nhu cầu",
+  "apr.timeMethod.2": "Từ các phương thức trước đây",
+  "apr.source.planner": "do bạn nhập",
+  "apr.source.country": "dữ liệu mở của quốc gia",
+  "apr.source.scaled": "mặc định điều chỉnh theo quốc gia",
+  "apr.source.default": "mặc định của thư viện",
+  "apr.perTripUnit": "{currency} mỗi lượt đi",
+  "apr.vot":
+    "Lượt chạy nhu cầu định giá thời gian của mọi người bằng một giá trị quốc gia, {value} mỗi giờ, từ GDP bình quân đầu người, nên thời gian tiết kiệm của hành khách khá giả hơn không được tính nhiều hơn.",
+  "apr.roadDeaths":
+    "Trên đường có {country} người chết trên 100.000 dân so với {eu} ở EU (WHO, qua Ngân hàng Thế giới); chi phí tai nạn × {factor}.",
+  "apr.roadDeathsNone":
+    "Số người chết do giao thông đường bộ của quốc gia chưa biết, nên chi phí tai nạn giữ mức châu Âu.",
+  "apr.roadDeathsFactor": "tai nạn × {factor} theo số người chết trên đường của quốc gia",
+  "apr.regionNote": "Các phương thức trước đây bắt đầu từ giá trị mặc định cho {region}.",
+  "apr.noRegionNote":
+    "Khu vực Ngân hàng Thế giới của quốc gia chưa biết, nên ô tô-km tiết kiệm của lượt chạy nhu cầu được tính thay cho các phương thức trước đây.",
+  "apr.afford.title": "Khả năng chi trả",
+  "apr.afford.note":
+    "đi làm hằng ngày với {trips} vé lượt mỗi tháng, giá {fare}, tốn {monthly}, tính theo tỷ lệ tiêu dùng mỗi người mỗi tháng (Ngân hàng Thế giới):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "nhóm một phần năm nghèo nhất",
+  "apr.afford.q2": "nhóm một phần năm thứ hai",
+  "apr.afford.q3": "nhóm một phần năm giữa",
+  "apr.afford.q4": "nhóm một phần năm thứ tư",
+  "apr.afford.q5": "nhóm một phần năm giàu nhất",
+  "apr.prev.title": "Hành khách trước đây dùng gì",
+  "apr.prev.note":
+    "Trường hợp trung bình, ngày thường, tất cả các tuyến, theo giá trị mặc định cho {region} trừ khi bạn nhập tỷ lệ của riêng mình trong phần cài đặt. Xe buýt và tàu hiện có vẫn chạy, nên hành khách của chúng không tiết kiệm xe-km. Tiền vé tiết kiệm chuyển tiền từ nhà vận hành sang hành khách và không được cộng vào lợi ích.",
+  "apr.prev.col.mode": "Phương thức trước đây",
+  "apr.prev.col.share": "Tỷ lệ",
+  "apr.prev.col.trips": "Chuyến đi",
+  "apr.prev.col.vkm": "Xe-km tiết kiệm",
+  "apr.prev.col.co2e": "kg CO2e tiết kiệm",
+  "apr.prev.col.fares": "Tiền vé tiết kiệm",
+  "apr.region.EAS": "Đông Á và Thái Bình Dương",
+  "apr.region.ECS": "Châu Âu và Trung Á",
+  "apr.region.LCN": "Mỹ Latinh và Caribe",
+  "apr.region.MEA": "Trung Đông và Bắc Phi",
+  "apr.region.NAC": "Bắc Mỹ",
+  "apr.region.SAS": "Nam Á",
+  "apr.region.SSF": "Châu Phi cận Sahara",
+  "apr.prev.mode.car": "Ô tô cá nhân",
+  "apr.prev.mode.minibus": "Xe buýt nhỏ hoặc taxi đi chung",
+  "apr.prev.mode.motorcycle": "Xe máy hoặc xe tay ga",
+  "apr.prev.mode.three_wheeler": "Xe ba bánh (xe lôi máy, tuk-tuk)",
+  "apr.prev.mode.bus": "Xe buýt hoặc tàu hiện có",
+  "apr.prev.mode.walk": "Đi bộ hoặc xe đạp",
+  "apr.prev.mode.new": "Chuyến đi mới",
 } satisfies EconomicsMessages;

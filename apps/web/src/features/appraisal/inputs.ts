@@ -42,6 +42,16 @@ export function appraisalLines(
   const a = demand?.appraisal ?? null;
   const boardings = demand ? Object.values(demand.lines).reduce((s, v) => s + v, 0) : 0;
   const share = (id: string) => (a && boardings > 0 ? (demand!.lines[id] ?? 0) / boardings : 0);
+  // The riders by previous mode need a run that gives the trips' length and time.
+  const ridersOf = (id: string) =>
+    a && a.transit_trips && a.transit_person_km !== undefined && a.transit_hours !== undefined
+      ? {
+          trips: a.transit_trips * share(id),
+          personKm: a.transit_person_km * share(id),
+          hours: a.transit_hours * share(id),
+          votHour: a.value_of_time_per_hour ?? 0,
+        }
+      : null;
   const out: AppraisalLine[] = [];
   for (const id of ids) {
     const r = rows.get(id);
@@ -60,6 +70,7 @@ export function appraisalLines(
       gdp: r?.values.gdp ?? ZERO,
       userDay: a ? a.user_benefit * share(id) : null,
       carKmDay: a ? a.car_vehicle_km_saved * share(id) : null,
+      riders: ridersOf(id),
       days: benefitValue("benefit.ridership.days_per_year", mode, prefs)[1],
       growth: ridershipGrowth(mode, faresOwn),
     });
@@ -207,6 +218,8 @@ export function withEnergyAndBuild(
 
 /** What the API's appraisal facts give for a country (apps/api economy.service.ts `AppraisalFacts`). */
 export interface AppraisalFacts {
+  /** World Bank region of the country (EAS, ECS, LCN, MEA, NAC, SAS, SSF), for the default previous modes. */
+  country?: { region?: string | null } | null;
   gdpPpp: { year: number; value: number } | null;
   gdpPppEu: { year: number; value: number } | null;
   roadDeaths?: { year: number; value: number } | null;
@@ -217,7 +230,8 @@ export interface AppraisalFacts {
 }
 
 /**
- * Purpose: what the appraisal fits to the project's country: its GDP per head and the EU's, and the grid
+ * Purpose: what the appraisal fits to the project's country: its GDP per head and the EU's, its World Bank
+ * region, road deaths, consumption and its shares by fifth, and the grid
  * intensity the service's electricity is counted with: the project's own value, else the country's, else the
  * library's. Inputs: the API's facts (null when not loaded), the project's own grid value, the library's.
  */
@@ -232,5 +246,10 @@ export function countryFacts(
     gdpPppEu: facts?.gdpPppEu?.value ?? null,
     grid: ownGrid ?? country ?? libraryGrid,
     gridFrom: ownGrid !== undefined ? "project" : country !== undefined ? "country" : "library",
+    region: facts?.country?.region ?? null,
+    roadDeaths: facts?.roadDeaths?.value ?? null,
+    roadDeathsEu: facts?.roadDeathsEu?.value ?? null,
+    consumptionPpp: facts?.consumptionPpp?.value ?? null,
+    quintiles: facts?.quintiles?.shares ?? null,
   };
 }

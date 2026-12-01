@@ -427,6 +427,7 @@ class DemandModel:
             return float(sum(getattr(res[per].gains[p], attr) for per in ALL_PERIODS if p in res[per].gains))
 
         by = {p: round(day(p, "money"), 2) for p in PURPOSES}
+        hours = sum(day(p, "transit_min") for p in PURPOSES) / 60.0
         return {
             "method": "logsum change of the weekday's trips without public transport, at fixed destinations",
             "currency": self.b.economy.currency,
@@ -436,6 +437,12 @@ class DemandModel:
             "no_alternative_trips": round(sum(day(p, "no_alternative") for p in PURPOSES), 1),
             "car_trips_saved": round(sum(day(p, "car_trips") for p in PURPOSES), 1),
             "car_vehicle_km_saved": round(sum(day(p, "car_km") for p in PURPOSES) / occ, 1),
+            "transit_trips": round(sum(day(p, "transit_trips") for p in PURPOSES), 1),
+            "transit_person_km": round(sum(day(p, "transit_km") for p in PURPOSES), 1),
+            "transit_hours": round(hours, 1),
+            "value_of_time_per_hour": round(sum(day(p, "transit_money") for p in PURPOSES) / hours, 4)
+            if hours > 0
+            else 0.0,
         }
 
     def _road(self, res: dict[str, PeriodResult], car_net: network.CarNetwork) -> dict[str, Any]:

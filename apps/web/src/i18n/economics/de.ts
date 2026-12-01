@@ -654,7 +654,7 @@ export const economicsDe = {
   "apr.in.input.gdp": "BIP-Wachstum durch Agglomeration (Nutzentabellen)",
   "apr.sw.capex": "Baukosten, Ersatzinvestitionen und Restwert",
   "apr.sw.opex": "Betriebskosten",
-  "apr.sw.demand": "Nachfrage: Nutzen der Fahrgäste, Fahrgeld und eingesparte Pkw-km",
+  "apr.sw.demand": "Fahrgastzahl: Nutzen der Fahrgäste, Fahrgeldeinnahmen und eingesparte Fahrzeug-km",
   "apr.sw.user": "Nutzen der Fahrgäste (Zeitwert)",
   "apr.sw.gdp": "BIP-Wachstum durch Agglomeration",
   "apr.test.base": "Mittlerer Fall",
@@ -731,7 +731,7 @@ export const economicsDe = {
   "apr.buildRun": "Bau + Betrieb",
   "apr.bd.user": "Nutzen der Fahrgäste: gesparte Zeit, Komfort und Geld (Nachfragelauf)",
   "apr.bd.external":
-    "Eingesparte Pkw-km: Luft, Lärm, Unfälle und Stau, an das Land angepasst; abzüglich der Luftverschmutzung der neuen Dieselbusse",
+    "Eingesparte Fahrzeug-km: Luft, Lärm, Unfälle und Stau, an das Land angepasst; abzüglich der Luftverschmutzung der neuen Dieselbusse",
   "apr.bd.capital": "Bau und Ersatzinvestitionen, abzüglich Restwert",
   "apr.bd.title": "Nutzen gegen Kosten, alle Linien",
   "apr.bd.note":
@@ -803,12 +803,12 @@ export const economicsDe = {
   "apr.perTonne": "{v} je Tonne CO2e",
   "apr.perTonneUnit": "{currency} je Tonne CO2e im Jahr 2030 (Wechselkurs)",
   "apr.item.carbon": "Klima, netto",
-  "apr.bd.carbonCar": "Klima: Treibhausgase der eingesparten Pkw-km",
+  "apr.bd.carbonCar": "Klima: Treibhausgase der eingesparten Fahrzeug-km",
   "apr.bd.carbonService": "Klima: Emissionen aus Strom und Kraftstoff des neuen Angebots",
   "apr.bd.carbonBuild": "Klima: Emissionen aus dem Bau der Linie",
   "apr.col.carbon": "Klima, netto",
   "apr.carbon.tonnes":
-    "Treibhausgase über den Zeitraum: {net} t CO2e netto eingespart ({car} t durch die eingesparten Pkw-km, abzüglich {service} t aus dem neuen Angebot und {build} t aus dem Bau); {year} t netto im ersten Betriebsjahr.",
+    "Treibhausgase über den Zeitraum: {net} t CO2e netto eingespart ({car} t durch die eingesparten Fahrzeug-km, abzüglich {service} t aus dem neuen Angebot und {build} t aus dem Bau); {year} t netto pro Jahr im ersten Betriebsjahr.",
   "apr.carbon.payback": "Die Emissionen aus dem Bau sind nach {years} Betriebsjahren ausgeglichen.",
   "apr.carbon.noPayback": "Die Emissionen aus dem Bau werden im Bewertungszeitraum nicht ausgeglichen.",
   "apr.note.noEnergy":
@@ -839,4 +839,61 @@ export const economicsDe = {
     "Der Strom des neuen Angebots wird mit dem Stromnetz des Landes gezählt, {value} kg CO2e je kWh (Our World in Data, nach Ember).",
   "apr.gridFrom.library":
     "Das Stromnetz des Landes ist nicht bekannt, daher wird der Strom des neuen Angebots mit dem Wert der Bibliothek von {value} kg CO2e je kWh gezählt.",
+  "apr.bd.userPrev":
+    "Nutzen der Fahrgäste: gesparte Reisezeit von Tür zu Tür gegenüber den bisherigen Verkehrsmitteln",
+  "apr.item.shadow": "Importe zum Schattenwechselkurs",
+  "apr.note.noRegion":
+    "Das Land des Projekts hat keine Weltbank-Region, daher ist unbekannt, womit die Fahrgäste bisher unterwegs waren: Die Bewertung zählt die eingesparten Pkw-km des Nachfragelaufs.",
+  "apr.note.oldRun":
+    "Dieser Nachfragelauf stammt aus der Zeit, bevor die Bewertung die Fahrgäste nach ihrem bisherigen Verkehrsmittel aufteilte; er zählt daher die eingesparten Pkw-km des Laufs. Rechnen Sie das Nachfragemodell neu, um Minibusse, Motorräder und die anderen bisherigen Verkehrsmittel zu zählen.",
+  "apr.group.previous": "Womit die Fahrgäste bisher unterwegs waren: Anteile, Fahrzeuge und Zeit",
+  "apr.timeMethod.1": "Aus dem Nachfragelauf",
+  "apr.timeMethod.2": "Aus den bisherigen Verkehrsmitteln",
+  "apr.source.planner": "von Ihnen eingegeben",
+  "apr.source.country": "offene Daten des Landes",
+  "apr.source.scaled": "Standardwert, an das Land angepasst",
+  "apr.source.default": "Standardwert der Bibliothek",
+  "apr.perTripUnit": "{currency} je Fahrt",
+  "apr.vot":
+    "Der Nachfragelauf bewertet die Zeit aller mit einem landesweiten Wert, {value} pro Stunde, aus dem BIP pro Kopf; gesparte Zeit reicherer Fahrgäste zählt so nicht mehr.",
+  "apr.roadDeaths":
+    "Im Straßenverkehr sterben {country} je 100.000 Menschen gegenüber {eu} in der EU (WHO, über die Weltbank); Unfallkosten × {factor}.",
+  "apr.roadDeathsNone":
+    "Die Verkehrstoten des Landes sind unbekannt, daher behalten die Unfallkosten die europäische Rate.",
+  "apr.roadDeathsFactor": "Unfälle × {factor} für die Verkehrstoten des Landes",
+  "apr.regionNote": "Die bisherigen Verkehrsmittel gehen vom Standard für {region} aus.",
+  "apr.noRegionNote":
+    "Die Weltbank-Region des Landes ist unbekannt, daher zählen statt der bisherigen Verkehrsmittel die eingesparten Pkw-km des Nachfragelaufs.",
+  "apr.afford.title": "Bezahlbarkeit",
+  "apr.afford.note":
+    "ein täglicher Arbeitsweg mit {trips} Einzelfahrscheinen im Monat zu {fare} kostet {monthly}, als Anteil am Konsum pro Kopf und Monat (Weltbank):",
+  "apr.afford.fifth": "{fifth} {share}",
+  "apr.afford.q1": "ärmstes Fünftel",
+  "apr.afford.q2": "zweites Fünftel",
+  "apr.afford.q3": "mittleres Fünftel",
+  "apr.afford.q4": "viertes Fünftel",
+  "apr.afford.q5": "reichstes Fünftel",
+  "apr.prev.title": "Womit die Fahrgäste bisher unterwegs waren",
+  "apr.prev.note":
+    "Mittlerer Fall, ein Werktag, alle Linien, nach dem Standard für {region}, sofern Sie in den Einstellungen keine eigenen Anteile setzen. Bestehende Busse und Bahnen fahren weiter, ihre Fahrgäste sparen also keine Fahrzeug-km. Gesparte Fahrpreise verschieben Geld von Betreibern zu Fahrgästen und werden nicht zum Nutzen addiert.",
+  "apr.prev.col.mode": "Bisheriges Verkehrsmittel",
+  "apr.prev.col.share": "Anteil",
+  "apr.prev.col.trips": "Fahrten",
+  "apr.prev.col.vkm": "Eingesparte Fahrzeug-km",
+  "apr.prev.col.co2e": "Eingesparte kg CO2e",
+  "apr.prev.col.fares": "Gesparte Fahrpreise",
+  "apr.region.EAS": "Ostasien und Pazifik",
+  "apr.region.ECS": "Europa und Zentralasien",
+  "apr.region.LCN": "Lateinamerika und Karibik",
+  "apr.region.MEA": "Naher Osten und Nordafrika",
+  "apr.region.NAC": "Nordamerika",
+  "apr.region.SAS": "Südasien",
+  "apr.region.SSF": "Afrika südlich der Sahara",
+  "apr.prev.mode.car": "Privat-Pkw",
+  "apr.prev.mode.minibus": "Minibus oder Sammeltaxi",
+  "apr.prev.mode.motorcycle": "Motorrad oder Roller",
+  "apr.prev.mode.three_wheeler": "Dreirad (Autorikscha, Tuk-Tuk)",
+  "apr.prev.mode.bus": "Bestehender Bus oder Zug",
+  "apr.prev.mode.walk": "Zu Fuß oder mit dem Rad",
+  "apr.prev.mode.new": "Neue Fahrten",
 } satisfies EconomicsMessages;

@@ -189,6 +189,12 @@ def test_values_the_tram_against_no_public_transport(run: tuple[str, dict[str, A
     assert a["user_benefit"] == pytest.approx(sum(a["user_benefit_by_purpose"].values()), rel=1e-6)
     assert a["generalised_hours"] > 0
     assert a["car_trips_saved"] > 0 and a["car_vehicle_km_saved"] > 0
+    # The tram's trips and their length by road, which the appraisal splits by previous mode.
+    assert a["transit_trips"] == pytest.approx(result["totals"]["by_mode"]["transit"], rel=0.01)
+    assert a["transit_person_km"] > a["transit_trips"] * 0.1
+    # Their door-to-door time and its value, for the time saving by previous mode: minutes, not hours.
+    assert 1 < a["transit_hours"] * 60 / a["transit_trips"] < 180
+    assert a["value_of_time_per_hour"] > 0
     # Nobody in the town depends on the tram alone: everyone can walk.
     assert a["no_alternative_trips"] == pytest.approx(0, abs=1e-6)
 
