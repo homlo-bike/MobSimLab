@@ -254,6 +254,15 @@ describe("railway document edits", () => {
     expect(out.switches).toEqual([]);
     // A sound drawing is handed back as it is.
     expect(repairAnchors(out)).toBe(out);
+    // A stabling yard keeps only tracks that are still there, and one left without any goes (Syria test, track 114).
+    const yards: Network["yards"] = [
+      { id: 7, name: "Yard A", tracks: [2, 4], charging: false, cleaning: false },
+      { id: 8, name: "Yard B", tracks: [114], charging: false, cleaning: false },
+    ];
+    expect(repairAnchors({ ...doc, yards }).yards).toEqual([{ ...yards[0]!, tracks: [4] }]);
+    // A yard whose tracks are all there is kept as it is.
+    const kept = { ...out, yards: [{ ...yards[0]!, tracks: [4] }] };
+    expect(repairAnchors(kept)).toBe(kept);
   });
 
   it("frees the branch of a deleted switch, so no track is left that cannot be seen", () => {
