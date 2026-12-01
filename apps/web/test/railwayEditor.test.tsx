@@ -846,6 +846,67 @@ describe("Railway editor", () => {
     expect(mode.value).toBe("tram");
   });
 
+  it("keeps the mode chosen for new stations and tracks when undo brings an earlier drawing back", async () => {
+    const { map, handlers } = fakeMap();
+    const onDocChange = vi.fn();
+    const editor = (generation: number, initial: Network | null) => (
+      <PlannedModesProvider value={["tram", "regional_rail"]}>
+        <RailwayEditor
+          key={generation}
+          optsKey="test.mode-kept"
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={initial}
+          onDocChange={onDocChange}
+        />
+      </PlannedModesProvider>
+    );
+    const mode = async () =>
+      (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
+    const { rerender } = render(editor(1, null));
+    expect((await mode()).value).toBe("tram");
+    fireEvent.change(await mode(), { target: { value: "regional_rail" } });
+    await waitFor(async () => expect((await mode()).value).toBe("regional_rail"));
+    // Undo back to the empty drawing: the choice stays.
+    rerender(editor(2, null));
+    await waitFor(async () => expect((await mode()).value).toBe("regional_rail"));
+    // Undo back to a drawing saved as a tram network: the next station is still a regional one, and giving the
+    // drawing the choice again is not a change of its own.
+    const tram = sample("tram");
+    const n = tram.stations.length;
+    onDocChange.mockClear();
+    rerender(editor(3, tram));
+    await waitFor(async () => expect((await mode()).value).toBe("regional_rail"));
+    for (const [d] of onDocChange.mock.calls) expect((d as Network).mode).toBe("tram");
+    act(() =>
+      handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] + 0.02 }, point: { x: 0, y: 900 } }),
+    );
+    await waitFor(() => expect((onDocChange.mock.lastCall![0] as Network).stations).toHaveLength(n + 1));
+    const saved = onDocChange.mock.lastCall![0] as Network;
+    expect(saved.mode).toBe("regional_rail");
+    expect(saved.stations[0]!.mode).toBe("tram");
+    expect(saved.stations[n]!.mode ?? saved.mode).toBe("regional_rail");
+  });
+
+  it("starts an empty drawing in the plan's rail mode when the plan changed after it was made", async () => {
+    const { map } = fakeMap();
+    const editor = (planned: string[]) => (
+      <PlannedModesProvider value={planned}>
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+        />
+      </PlannedModesProvider>
+    );
+    const { rerender } = render(editor(["bus", "tram"]));
+    const mode = (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
+    expect(mode.value).toBe("tram");
+    rerender(editor(["regional_rail"]));
+    await waitFor(() => expect(mode.value).toBe("regional_rail"));
+  });
+
   it("says on the map when the railway reaches outside the project area, with the way to the area", async () => {
     const { map } = fakeMap();
     const initial = sample("tram");

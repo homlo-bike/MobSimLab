@@ -183,7 +183,29 @@ const NO_CALENDAR: ServiceCalendar = {};
  * the Station tool and the map on the whole drawing (Syria test run, B039). An entry lasts while an editor of
  * that drawing is open, so opening the tool afresh starts as before.
  */
-const inHand = new Map<string, { tool: RailTool; open: number }>();
+const inHand = new Map<string, { tool: RailTool; open: number; mode?: RailMode }>();
+
+/**
+ * Purpose: the drawing with `mode` as the mode for new stations and tracks. What is already drawn keeps its
+ * railway system: elements that followed the old network mode get it as their own.
+ * Inputs: the drawing, the mode, and the engine's view when there is one (the mode each element was built in).
+ */
+function withNewMode(doc: Network, mode: RailMode, view?: RailView | null): Network {
+  const tm = new Map(view?.tracks.map((t) => [t.id, t.mode]));
+  const sm = new Map(view?.stations.map((st) => [st.id, st.mode]));
+  const pin = (own: RailMode | null | undefined, built: RailMode | undefined) => {
+    const m = own ?? built ?? doc.mode;
+    return m === mode ? null : m;
+  };
+  return {
+    ...doc,
+    mode,
+    params: null,
+    train_length_m: null,
+    stations: doc.stations.map((st) => ({ ...st, mode: pin(st.mode, sm.get(st.id)) })),
+    tracks: doc.tracks.map((t) => ({ ...t, mode: pin(t.mode, tm.get(t.id)) })),
+  };
+}
 
 const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
 const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
@@ -258,7 +280,10 @@ export function RailwayEditor({
   const resumed = useRef(!!optsKey && inHand.has(optsKey));
   useEffect(() => {
     if (!optsKey) return;
-    const kept = inHand.get(optsKey) ?? { tool: "station" as RailTool, open: 0 };
+    const kept: { tool: RailTool; open: number; mode?: RailMode } = inHand.get(optsKey) ?? {
+      tool: "station",
+      open: 0,
+    };
     kept.open++;
     inHand.set(optsKey, kept);
     return () => {
@@ -322,8 +347,30 @@ export function RailwayEditor({
   useEffect(() => {
     if (!map || doc) return;
     const c = map.getCenter();
-    setDoc(emptyNetwork(newMode, [c.lng, c.lat]));
-  }, [map, doc, newMode, setDoc]);
+    setDoc(emptyNetwork((optsKey && inHand.get(optsKey)?.mode) || newMode, [c.lng, c.lat]));
+  }, [map, doc, newMode, optsKey, setDoc]);
+  // The mode chosen for new stations and tracks is the planner's, like the tool in hand: undo takes back what
+  // was drawn, not that choice (the third station of a regional railway came out as a tram stop; Syria test,
+  // bug 43). The drawing undo brought back is given the choice again, and saved with the next change.
+  const quiet = useRef<Network | null>(null);
+  useEffect(() => {
+    const chosen = optsKey ? inHand.get(optsKey)?.mode : undefined;
+    const d = latestRef.current?.doc;
+    if (!resumed.current || !chosen || !d || d.mode === chosen) return;
+    setDoc(withNewMode(d, chosen));
+    quiet.current = latestRef.current?.doc ?? null;
+    // Once, as the editor opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // An empty drawing follows the project's plan while the planner has not chosen: a plan changed to regional
+  // rail alone no longer leaves the tram of the first plan as the mode of the first station.
+  useEffect(() => {
+    if (!doc || !isEmptyDrawing(doc) || doc.mode === newMode) return;
+    if (optsKey && inHand.get(optsKey)?.mode) return;
+    if (!planned.length || plannedRail.length === RAIL_MODES.length) return;
+    if (plannedRail.some((m) => m.id === doc.mode)) return;
+    setDoc({ ...doc, mode: newMode, params: null, train_length_m: null });
+  }, [doc, newMode, optsKey, planned.length, plannedRail, setDoc]);
   // Positions are local metres around the drawing's origin, which is only exact near it: an origin left where the
   // map first opened (say over Europe) rotates and stretches a station drawn 2,500 km away. While nothing is drawn,
   // the origin follows the map.
@@ -375,7 +422,8 @@ export function RailwayEditor({
   useEffect(() => {
     if (!doc || holding.current) return;
     drawn.current ||= doc.stations.length + doc.tracks.length + doc.switches.length > 0;
-    if (drawn.current) docChanged.current?.(doc);
+    // The mode given back after undo is not a change of its own: it is saved with the next one.
+    if (drawn.current && doc !== quiet.current) docChanged.current?.(doc);
   }, [doc, released]);
 
   // Read through a ref so the callbacks built on it keep their identity while the drawing changes:
@@ -1007,20 +1055,9 @@ export function RailwayEditor({
     // railway system: elements that followed the old network mode get it as their own.
     setMode: (mode: RailMode) => {
       if (!doc) return;
-      const tm = new Map(view?.tracks.map((t) => [t.id, t.mode]));
-      const sm = new Map(view?.stations.map((st) => [st.id, st.mode]));
-      const pin = (own: RailMode | null | undefined, built: RailMode | undefined) => {
-        const m = own ?? built ?? doc.mode;
-        return m === mode ? null : m;
-      };
-      setDoc({
-        ...doc,
-        mode,
-        params: null,
-        train_length_m: null,
-        stations: doc.stations.map((st) => ({ ...st, mode: pin(st.mode, sm.get(st.id)) })),
-        tracks: doc.tracks.map((t) => ({ ...t, mode: pin(t.mode, tm.get(t.id)) })),
-      });
+      const kept = optsKey ? inHand.get(optsKey) : undefined;
+      if (kept) kept.mode = mode;
+      setDoc(withNewMode(doc, mode, view));
     },
     clear: () => {
       if (!map) return;
