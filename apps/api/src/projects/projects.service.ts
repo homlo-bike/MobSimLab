@@ -28,6 +28,15 @@ export interface ProjectActor {
   requestId: string | null;
 }
 
+/** Someone the share dialog suggests while the Owner types. */
+export interface MemberSuggestion {
+  userId: string;
+  displayName: string | null;
+  email: string;
+  /** The profile picture's version, or null when there is none. */
+  picture: string | null;
+}
+
 /** One project as the projects home and the project header see it. */
 export interface ProjectSummary {
   id: string;
@@ -419,6 +428,45 @@ export class ProjectsService {
       await this.log(actor, id, "project.member_added", null, { userId: user.id, role }, tx);
     });
     return this.members(actor, id);
+  }
+
+  /**
+   * Purpose: people the Owner may want to add, while typing in the share dialog: active users of this instance with
+   * a verified e-mail (the only ones `addMember` takes) whose name or e-mail contains `query`, not restricted and not
+   * yet in the project. Owners only (they are the ones who add people). Output: at most 8, by name.
+   */
+  async memberSuggestions(actor: ProjectActor, id: string, query: string): Promise<MemberSuggestion[]> {
+    await this.load(actor, id, "manage");
+    const like = `%${query.toLowerCase().replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    const rows = await this.db
+      .selectFrom("iam.user as u")
+      .select(["u.id", "u.display_name", "u.email", "u.picture_hash"])
+      .where("u.status", "=", "active")
+      .where("u.email_verified", "=", true)
+      .where("u.email", "is not", null)
+      .where("u.instance_role", "!=", "restricted")
+      .where((eb) =>
+        eb.or([eb(sql`lower(u.display_name)`, "like", like), eb(sql`lower(u.email)`, "like", like)]),
+      )
+      .where(({ not, exists, selectFrom }) =>
+        not(
+          exists(
+            selectFrom("project.member as m")
+              .select("m.user_id")
+              .whereRef("m.user_id", "=", "u.id")
+              .where("m.project_id", "=", id),
+          ),
+        ),
+      )
+      .orderBy(sql`lower(coalesce(u.display_name, u.email))`)
+      .limit(8)
+      .execute();
+    return rows.map((r) => ({
+      userId: r.id,
+      displayName: r.display_name,
+      email: r.email ?? "",
+      picture: r.picture_hash,
+    }));
   }
 
   /** Purpose: change a member's role. Owners only; the owner's own role cannot change here. */

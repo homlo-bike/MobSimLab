@@ -9,6 +9,7 @@ import { LinkIcon } from "../shell/icons";
 import { initials } from "../shell/UserMenu";
 import {
   type Member,
+  type MemberSuggestion,
   type Mode,
   type Project,
   type ProjectRole,
@@ -371,6 +372,37 @@ export function ShareDialog({
   const [members, setMembers] = useState<Member[] | null>(null);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<GrantRole>("editor");
+  // People to suggest while the Owner types a name or e-mail, and the one highlighted with the arrow keys.
+  const [suggested, setSuggested] = useState<MemberSuggestion[]>([]);
+  const [active, setActive] = useState(-1);
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => {
+    const q = email.trim();
+    if (!owner || q.length < 2 || q === picked) {
+      setSuggested([]);
+      return;
+    }
+    let live = true;
+    const timer = window.setTimeout(() => {
+      api.memberSuggestions(project.id, q).then(
+        (people) => {
+          if (!live) return;
+          setSuggested(people);
+          setActive(-1);
+        },
+        () => live && setSuggested([]),
+      );
+    }, 200);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [api, project.id, email, owner, picked]);
+  const pick = (p: MemberSuggestion) => {
+    setEmail(p.email);
+    setPicked(p.email);
+    setSuggested([]);
+  };
   const [error, setError] = useState<string | null>(null);
   const [visibility, setVisibility] = useState(project.visibility);
   const [confirming, setConfirming] = useState(false);
@@ -391,6 +423,7 @@ export function ShareDialog({
     void act(async () => {
       setMembers(await api.addMember(project.id, email.trim(), role));
       setEmail("");
+      setPicked(null);
     });
   };
   const url = `${window.location.origin}/projects/${project.id}/simulator`;
@@ -421,16 +454,71 @@ export function ShareDialog({
     >
       {owner && (
         <form className="mt-1 flex flex-wrap gap-2" onSubmit={invite}>
-          <div className="field min-w-48 flex-1">
+          <div className="field relative min-w-48 flex-1">
             <input
               type="email"
               required
+              role="combobox"
+              autoComplete="off"
+              aria-autocomplete="list"
+              aria-expanded={suggested.length > 0}
+              aria-controls="share-suggestions"
+              aria-activedescendant={active >= 0 ? `share-suggestion-${active}` : undefined}
               data-autofocus={focus === "invite" ? true : undefined}
               aria-label={t("share.invite")}
               placeholder={t("share.emailPlaceholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => {
+                if (!suggested.length) return;
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  const n = suggested.length;
+                  setActive((a) => (e.key === "ArrowDown" ? (a + 1) % n : (a - 1 + n) % n));
+                } else if (e.key === "Enter" && active >= 0) {
+                  e.preventDefault();
+                  pick(suggested[active]!);
+                } else if (e.key === "Escape") {
+                  // Closes the list, not the dialog.
+                  e.stopPropagation();
+                  setSuggested([]);
+                }
+              }}
+              onBlur={() => window.setTimeout(() => setSuggested([]), 150)}
             />
+            {suggested.length > 0 && (
+              <ul
+                id="share-suggestions"
+                role="listbox"
+                aria-label={t("share.invite")}
+                className="menu absolute start-0 top-full z-50 mt-1 w-full list-none"
+              >
+                {suggested.map((p, i) => (
+                  <li
+                    key={p.userId}
+                    id={`share-suggestion-${i}`}
+                    role="option"
+                    aria-selected={i === active}
+                    className={`menu-item min-h-0 cursor-pointer py-1.5 ${i === active ? "bg-slate-100" : ""}`}
+                    // Before the input loses focus, so the click lands.
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      pick(p);
+                    }}
+                  >
+                    <span className="avatar h-7 w-7 text-[11px]" aria-hidden="true">
+                      {initials(p.displayName ?? p.email)}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate">{p.displayName ?? p.email}</span>
+                      {p.displayName && (
+                        <span className="block truncate text-xs font-normal text-slate-500">{p.email}</span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           {roleSelect(role, setRole, t("share.inviteRole"))}
           <button type="submit" className="btn btn-pri" disabled={!email.trim()}>

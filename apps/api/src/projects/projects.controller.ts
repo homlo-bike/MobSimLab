@@ -68,6 +68,7 @@ const duplicateBody = z.strictObject({ name: name.optional() });
 const deleteBody = z.strictObject({ confirmName: z.string().max(200) });
 const addMemberBody = z.strictObject({ email: z.email().max(320), role: memberRole });
 const roleBody = z.strictObject({ role: memberRole });
+const suggestQuery = z.strictObject({ q: z.string().trim().min(2).max(100) });
 const visibilityBody = z.strictObject({
   visibility: z.enum(PROJECT_VISIBILITIES),
   licenceAccepted: z.boolean().optional(),
@@ -190,6 +191,17 @@ export class ProjectsController {
   }
 
   /** Purpose: change someone's role. Body: `{ role }`. */
+  /**
+   * Purpose: people to suggest while the Owner types in the share dialog. Query: `q`, at least 2 characters of a
+   * name or e-mail. Owners only.
+   */
+  @Get(":id/member-suggestions")
+  @Requires("projects.read")
+  async memberSuggestions(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
+    const { q } = parse(suggestQuery, query);
+    return { people: await this.projects.memberSuggestions(this.actor(req), parse(uuid, id), q) };
+  }
+
   @Put(":id/members/:userId")
   @Requires("projects.read")
   async setRole(
