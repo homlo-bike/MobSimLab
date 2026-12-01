@@ -1,4 +1,11 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type { LineSummary } from "../src/features/costs/model";
+import {
+  BACKCHECK_ROUTE_KM,
+  BACKCHECK_VEHICLE,
+  type BackCheckRow,
+  ridershipBackCheck,
+} from "../src/features/appraisal/backcheck";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Estimate as BenefitEstimate } from "../src/features/benefits/model";
 import type { Triple } from "../src/features/benefits/params";
@@ -959,6 +966,56 @@ describe("worked example: ridership risk and the shadow wage (#302, #303)", () =
   });
 });
 
+describe("ridership back-check (#337)", () => {
+  const summary = (id: string, mode: string, lengthKm: number, inService: number) =>
+    ({
+      id,
+      name: id,
+      mode,
+      color: "#000",
+      lengthKm,
+      inService,
+      fleet: inService,
+      hoursPerYear: 0,
+      kmPerYear: 0,
+    }) as LineSummary;
+
+  it("divides a line's weekday boardings by its route-km and vehicles and compares them with built systems", () => {
+    // 3,000,000 boardings a year over 300 weekday equivalents: 10,000 a weekday on 5 route-km and 20 buses.
+    const brt = line({ id: "street:1", name: "BRT 1", mode: "brt", annual: flat(3_000_000) });
+    const bus = line({ id: "street:2", name: "Bus 2", mode: "bus", annual: flat(3_000_000) });
+    const tram = line({ annual: flat(300_000), riders: { trips: 700, personKm: 0, hours: 0, votHour: 0 } });
+    const rows = ridershipBackCheck(
+      [brt, bus, tram, line({ id: ":bus", shown: false })],
+      [summary("street:1", "brt", 5, 20), summary("street:2", "bus", 5, 20), summary("rail:a", "tram", 0, 4)],
+      undefined,
+    );
+    expect(rows.map((r) => r.id)).toEqual(["street:1", "street:2", "rail:a"]);
+    const [b, u, tr] = rows as [BackCheckRow, BackCheckRow, BackCheckRow];
+    expect(b.boardings).toBe(10_000);
+    // 2,000 a route-km lies within Kogdenko's 1,800–8,300; BRT has no per-vehicle reference.
+    expect(b.perRouteKm).toEqual({ value: 2000, range: [1800, 8300], verdict: "within" });
+    expect(b.perVehicle).toEqual({ value: 500, range: null, verdict: null });
+    // 500 a bus is below Dhaka's 950; buses have no per-route-km reference.
+    expect(u.perVehicle).toEqual({ value: 500, range: [950, 950], verdict: "below" });
+    expect(u.perRouteKm.range).toBeNull();
+    // Linked trips come from the demand run; no route-km gives no value.
+    expect(b.linked).toBeNull();
+    expect(tr.linked).toBe(700);
+    expect(tr.perRouteKm.value).toBeNull();
+    expect(tr.perVehicle).toEqual({ value: 250, range: null, verdict: null });
+    // A range the project enters for its mode is used, and a result above it is flagged.
+    const own = ridershipBackCheck([brt], [summary("street:1", "brt", 5, 20)], {
+      "appraisal.backcheck.boardings_per_route_km.brt": 500,
+    });
+    expect(own[0]!.perRouteKm.verdict).toBe("above");
+    expect(appraisalSettingGroups("UMC").find((g) => g.title === "apr.group.backcheck")?.keys).toEqual([
+      BACKCHECK_ROUTE_KM,
+      BACKCHECK_VEHICLE,
+    ]);
+  });
+});
+
 describe("contingency by design stage (#332)", () => {
   it("is off by default and takes the stage's P50 and P90 when on", () => {
     expect(stageContingency({})).toBeNull();
@@ -1510,6 +1567,10 @@ describe("appraisal section", () => {
     );
     expect(screen.getAllByText("Economic net present value").length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { name: "Per line" })).toBeTruthy();
+    // The ridership back-check of the line, labelled by boardings and linked trips (#337).
+    const check = screen.getByRole("region", { name: "Ridership back-check" });
+    expect(within(check).getByText("Boardings a weekday")).toBeTruthy();
+    expect(within(check).getByText("Linked trips a weekday")).toBeTruthy();
     expect(screen.getByLabelText("Tornado chart of the economic net present value")).toBeTruthy();
     expect(screen.getByText("Construction cost +40 %")).toBeTruthy();
     // The growth scenarios, the core ratio next to the full one and the value for money category.

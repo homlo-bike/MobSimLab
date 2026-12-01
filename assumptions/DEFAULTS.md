@@ -4898,6 +4898,24 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.05 | 0.1 | 0.15 | cited | secondary | [tan-makwasha-2010](#src-tan-makwasha-2010) | Evans & Peck guidance as given by Tan and Makwasha (2010, table 2, p. 8): 5–15 % at P90 for the pre-tender stage; the middle of the range is used. Applies to the detailed design stage of the app (3) when contingency by design stage is on. |
 
+### Ridership back-check: boardings per route-km a weekday in built systems (0: no reference set)
+
+`appraisal.backcheck.boardings_per_route_km` · unit: boardings per route-km a day · used by: appraisal: ridership back-check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a low and high from built systems like the project to check its lines against them. |
+| brt | 1800 | 2900 | 8300 | cited | secondary | [kogdenko-2011](#src-kogdenko-2011) | Kogdenko (2011, pp. 44, 53, 61–62): about 1,800 boardings per route-km a day in Jakarta, 2,900 in Beijing and 8,300 in Delhi. The low and high are the lowest and highest of the three systems, not a statistical range; a result outside them is unlike every system in the reference set, not wrong. |
+
+### Ridership back-check: boardings per vehicle in service a weekday in built systems (0: no reference set)
+
+`appraisal.backcheck.boardings_per_vehicle` · unit: boardings per vehicle a day · used by: appraisal: ridership back-check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a low and high from built systems like the project to check its lines against them. |
+| bus | 950 | 950 | 950 | cited | secondary | [sida-2006-dhaka-brtc](#src-sida-2006-dhaka-brtc) | Sida Evaluation 06/38 (2006, p. 21): about 950 boardings per bus a day on the BRTC buses in Dhaka. It is one system, so the low and high are that value: widen them with systems like the project. |
+
 ## Energy supply systems
 
 Vehicles list the supply systems they support (`supplySystems`); a section can only be run by a vehicle
@@ -5104,6 +5122,8 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-poole-samuel-2011"></a>`poole-samuel-2011` | [Poole, R. W., Samuel, P. (2011): Transportation mega-projects and risk (Reason Foundation policy brief), p. 9: rail ridership 39 % below forecast on average, costs 45 % over](https://reason.org/) | free | © Reason Foundation; numbers cited as facts | 2026-12-01 | none |
 | <a id="src-arndt-2009-texas-rail"></a>`arndt-2009-texas-rail` | [Arndt, J. C. et al. (2009): Transportation, social and economic impacts of light and commuter rail (Texas Transportation Institute report 0-5652-1): Houston light rail ridership p. 90, San Diego Coaster p. 33](https://tti.tamu.edu/) | free | Public report of the Texas Department of Transportation; numbers cited as facts | 2026-12-01 | none |
 | <a id="src-levinson-fundamentals"></a>`levinson-fundamentals` | [Levinson, D. and colleagues: Fundamentals of Transportation (LibreTexts), 4.1 Transit demand, p. 106: elasticities of transit ridership (fare −0.3, frequency +0.5, travel time −0.6, waiting time −1.2)](https://eng.libretexts.org/) | free | free to read; see the book's licence page | 2026-12-01 | none |
+| <a id="src-kogdenko-2011"></a>`kogdenko-2011` | [Kogdenko (2011): Successfulness of bus rapid transit systems in Asia, ex-post evaluation, pp. 44, 53, 61–62: boardings per route-km a day of the Jakarta, Beijing and Delhi BRT](https://scholar.google.com/scholar?q=Kogdenko+Successfulness+of+bus+rapid+transit+systems+in+Asia) | free | © the author; free to read | 2026-12-01 | none |
+| <a id="src-sida-2006-dhaka-brtc"></a>`sida-2006-dhaka-brtc` | [Sida Evaluation 06/38 (2006): BRTC bus project in Dhaka, p. 21: boardings per bus a day](https://www.sida.se/) | free | © Sida; free to read | 2026-12-01 | none |
 | <a id="src-tan-makwasha-2010"></a>`tan-makwasha-2010` | [Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)](https://australasiantransportresearchforum.org.au/) | free | © the authors; free to read | 2026-12-01 | none |
 | <a id="src-eu-external-costs-2019"></a>`eu-external-costs-2019` | [Handbook on the external costs of transport, version 2019 – 1.1 (CE Delft for DG MOVE): average and marginal external costs per vehicle-km by mode](https://cedelft.eu/publications/handbook-on-the-external-costs-of-transport-version-2019) | free | © European Union, reuse authorised with acknowledgement (Commission Decision 2011/833/EU) | 2026-11-16 | search-snippet |
 | <a id="src-worldbank-sdr-2016"></a>`worldbank-sdr-2016` | [Discounting Costs and Benefits in Economic Analysis of World Bank Projects (OPSPQ technical note, 9 May 2016): a social discount rate of 6 % for client countries from 3 % growth per person, range 2–10 %](https://documents1.worldbank.org/curated/en/099610503022315638/pdf/IDU02e978a2a023f704c140bb1b082595e67e593.pdf) | free | © World Bank; not World Bank policy | 2026-11-16 | search-snippet |

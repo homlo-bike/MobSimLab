@@ -23,6 +23,7 @@ import {
 import type { EnergyEstimate } from "../energy/types";
 import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
 import { TablePart } from "../tables/sections";
+import { type BackCheckRow, type BackCheckValue, ridershipBackCheck } from "./backcheck";
 import {
   type Appraisal,
   type AppraisalDoc,
@@ -292,6 +293,7 @@ export function AppraisalSection({
               />
             )}
             <Rows rows={result.rows} money={money} prefs={prefs} />
+            <BackCheck rows={ridershipBackCheck(lines, costs?.estimate.lines ?? [], prefs)} />
             <CashFlow a={result} base={total.central} money={money} />
           </TablePart>
           <TablePart id="appraisal.uncertainty">
@@ -438,6 +440,61 @@ function Rows({
                   <Range v={r.fnpv} f={money} />
                 </td>
                 <td className={num}>{rate(r.firr, r.firrShare)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The ridership back-check (#337): each line's boardings a weekday and linked trips, and its boardings per
+ * route-km and per vehicle against the mode's built systems, with a one-line note when it is outside them.
+ */
+function BackCheck({ rows }: { rows: BackCheckRow[] }) {
+  const { t } = useI18n();
+  const modeLabel = useModeLabel();
+  if (!rows.length) return null;
+  const cell = (v: BackCheckValue, mode: string) => (
+    <td className={num}>
+      {v.value === null ? "–" : sig(v.value)}
+      <span className="block text-xs text-slate-500">
+        {v.range ? t("apr.bc.range", { low: sig(v.range[0]), high: sig(v.range[1]) }) : t("apr.bc.noRange")}
+      </span>
+      {(v.verdict === "above" || v.verdict === "below") && (
+        <span className="block text-xs text-amber-800">
+          {t(v.verdict === "above" ? "apr.bc.above" : "apr.bc.below", { mode: modeLabel(mode) })}
+        </span>
+      )}
+    </td>
+  );
+  return (
+    <section className={card} aria-labelledby="appraisal-backcheck">
+      <h3 id="appraisal-backcheck" className="caps m-0">
+        {t("apr.bc.title")}
+      </h3>
+      <p className="mt-1 text-xs text-slate-500">{t("apr.bc.note")}</p>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full min-w-[48rem] text-sm">
+          <thead>
+            <tr className="border-b border-slate-200">
+              <th className={th}>{t("apr.col.line")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.boardings")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.linked")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.perKm")}</th>
+              <th className={`${th} text-right`}>{t("apr.bc.perVehicle")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id} className="border-b border-slate-100">
+                <td className={td}>{r.name}</td>
+                <td className={num}>{sig(r.boardings)}</td>
+                <td className={num}>{r.linked === null ? "–" : sig(r.linked)}</td>
+                {cell(r.perRouteKm, r.mode)}
+                {cell(r.perVehicle, r.mode)}
               </tr>
             ))}
           </tbody>

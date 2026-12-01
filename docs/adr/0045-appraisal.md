@@ -131,6 +131,13 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    source to read). The run's totals are shared by the run's own boardings, so a line whose frequency did not
    change keeps its value. The benefit tables say the ridership is adjusted for frequency, not a full demand
    run. Runs made before this change carry no headways and are not adjusted; a new run replaces the estimate.
+   **Ridership back-check (issue #337).** Each shown line's weekday boardings (the forecast, before ramp-up and
+   the forecast correction) are divided by its route-km and by its vehicles in service at the peak from the cost
+   tables, and set against `appraisal.backcheck.boardings_per_route_km` and `boardings_per_vehicle` for its mode.
+   Only sourced reference sets are in the library: BRT per route-km (Kogdenko 2011: Jakarta, Beijing, Delhi) and
+   buses per vehicle (Sida 2006: Dhaka); every other mode is 0, which shows "no reference set" rather than an
+   invented range. A result outside the range is a note, not an error. Linked trips come from the demand run's
+   public transport trips, shared by boardings, and are labelled apart from boardings.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on

@@ -397,6 +397,12 @@
    "url": "https://kth.diva-portal.org/",
    "access": "free"
   },
+  "kogdenko-2011": {
+   "title": "Kogdenko (2011): Successfulness of bus rapid transit systems in Asia, ex-post evaluation, pp. 44, 53, 61–62: boardings per route-km a day of the Jakarta, Beijing and Delhi BRT",
+   "publisher": "the author (the PDF in the project's Studies folder, o11013.pdf)",
+   "url": "https://scholar.google.com/scholar?q=Kogdenko+Successfulness+of+bus+rapid+transit+systems+in+Asia",
+   "access": "free"
+  },
   "krakow-tram-switches": {
    "title": "Kraków tramway (MPK / ZDMK) turnout specification (switches with shallow-groove crossings 15 km/h; R = 50 m switches with deep-groove crossings 25 km/h)",
    "publisher": "Zarząd Dróg Miasta Krakowa",
@@ -683,6 +689,12 @@
    "title": "Shaikh, A. and Deulkar, V. (2015): Pune metro rail project: a review, pp. 5-7: a reasonable previous-mode split of 35 % bus, 40 % two-wheeler, 25 % car; two-wheelers 45 km per litre against 10 for cars",
    "publisher": "International Journal of Engineering Research and Applications",
    "url": "https://github.com/homlo-bike/MobSimLab/issues/335",
+   "access": "free"
+  },
+  "sida-2006-dhaka-brtc": {
+   "title": "Sida Evaluation 06/38 (2006): BRTC bus project in Dhaka, p. 21: boardings per bus a day",
+   "publisher": "Swedish International Development Cooperation Agency (Sida)",
+   "url": "https://www.sida.se/",
    "access": "free"
   },
   "stvo": {
@@ -4365,6 +4377,60 @@
    ],
    "modes": {
     "*": 0
+   }
+  },
+  "appraisal.backcheck.boardings_per_route_km": {
+   "used_by": [
+    "appraisal: ridership back-check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a low and high from built systems like the project to check its lines against them."
+    },
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "kogdenko-2011"
+     ],
+     "rationale": "Kogdenko (2011, pp. 44, 53, 61–62): about 1,800 boardings per route-km a day in Jakarta, 2,900 in Beijing and 8,300 in Delhi. The low and high are the lowest and highest of the three systems, not a statistical range; a result outside them is unlike every system in the reference set, not wrong."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "brt": 1
+   }
+  },
+  "appraisal.backcheck.boardings_per_vehicle": {
+   "used_by": [
+    "appraisal: ridership back-check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a low and high from built systems like the project to check its lines against them."
+    },
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "sida-2006-dhaka-brtc"
+     ],
+     "rationale": "Sida Evaluation 06/38 (2006, p. 21): about 950 boardings per bus a day on the BRTC buses in Dhaka. It is one system, so the low and high are that value: widen them with systems like the project."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "bus": 1
    }
   },
   "benefit.uplift_inner_share": {

@@ -1915,6 +1915,38 @@
      0.15
     ]
    }
+  },
+  "appraisal.backcheck.boardings_per_route_km": {
+   "label": "Ridership back-check: boardings per route-km a weekday in built systems (0: no reference set)",
+   "unit": "boardings per route-km a day",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ],
+    "brt": [
+     1800,
+     2900,
+     8300
+    ]
+   }
+  },
+  "appraisal.backcheck.boardings_per_vehicle": {
+   "label": "Ridership back-check: boardings per vehicle in service a weekday in built systems (0: no reference set)",
+   "unit": "boardings per vehicle a day",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ],
+    "bus": [
+     950,
+     950,
+     950
+    ]
+   }
   }
  }
 }

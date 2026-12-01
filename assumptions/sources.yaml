@@ -1240,6 +1240,26 @@
   checked_via: none
   note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (page cited); not opened again from the build environment."
 
+- id: kogdenko-2011
+  title: "Kogdenko (2011): Successfulness of bus rapid transit systems in Asia, ex-post evaluation, pp. 44, 53, 61–62: boardings per route-km a day of the Jakarta, Beijing and Delhi BRT"
+  publisher: "the author (the PDF in the project's Studies folder, o11013.pdf)"
+  url: https://scholar.google.com/scholar?q=Kogdenko+Successfulness+of+bus+rapid+transit+systems+in+Asia
+  licence: "© the author; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (pages cited); not opened again from the build environment."
+
+- id: sida-2006-dhaka-brtc
+  title: "Sida Evaluation 06/38 (2006): BRTC bus project in Dhaka, p. 21: boardings per bus a day"
+  publisher: Swedish International Development Cooperation Agency (Sida)
+  url: https://www.sida.se/
+  licence: "© Sida; free to read"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (page cited); not opened again from the build environment."
+
 - id: tan-makwasha-2010
   title: "Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)"
   publisher: Australasian Transport Research Forum

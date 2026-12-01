@@ -1817,6 +1817,10 @@ export function appraisalSettingGroups(
       ],
     },
     {
+      title: "apr.group.backcheck",
+      keys: ["appraisal.backcheck.boardings_per_route_km", "appraisal.backcheck.boardings_per_vehicle"],
+    },
+    {
       title: "apr.group.lives",
       keys: ["appraisal.life.civil", "appraisal.life.systems", "appraisal.life.vehicles"],
     },

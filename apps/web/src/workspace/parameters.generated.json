@@ -10089,6 +10089,44 @@
    }
   },
   {
+   "id": "appraisal.backcheck.boardings_per_route_km",
+   "label": "Ridership back-check: boardings per route-km a weekday in built systems (0: no reference set)",
+   "group": "Appraisal",
+   "unit": "boardings per route-km a day",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ],
+    "brt": [
+     1800,
+     2900,
+     8300
+    ]
+   }
+  },
+  {
+   "id": "appraisal.backcheck.boardings_per_vehicle",
+   "label": "Ridership back-check: boardings per vehicle in service a weekday in built systems (0: no reference set)",
+   "group": "Appraisal",
+   "unit": "boardings per vehicle a day",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ],
+    "bus": [
+     950,
+     950,
+     950
+    ]
+   }
+  },
+  {
    "id": "noise.receiver_height_m",
    "label": "Receiver height above ground",
    "group": "Noise",
