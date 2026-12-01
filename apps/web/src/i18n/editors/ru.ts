@@ -409,6 +409,8 @@ export const editorsRu = {
   "rail.under.track": "{station} · путь {a}",
   "rail.under.tracks": "{station} · пути {a}–{b}",
   "rail.under.station": "Станция",
+  "rail.startJoins": "Начало примыкает к",
+  "rail.endJoins": "Конец примыкает к",
   "rail.say.missedStationEnd":
     "Нажмите точно на конец станции, чтобы присоединить к нему путь. Приблизьте карту, если в концы трудно попасть.",
   "rail.say.trackFinished": "Нарисованный до сих пор путь сохранён, так как выбран другой инструмент.",

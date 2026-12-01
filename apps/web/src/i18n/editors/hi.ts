@@ -366,6 +366,8 @@ export const editorsHi = {
   "rail.under.track": "{station} · पटरी {a}",
   "rail.under.tracks": "{station} · पटरियाँ {a}–{b}",
   "rail.under.station": "स्टेशन",
+  "rail.startJoins": "आरंभ जुड़ता है",
+  "rail.endJoins": "अंत जुड़ता है",
   "rail.say.missedStationEnd":
     "पटरी जोड़ने के लिए ठीक स्टेशन के सिरे पर क्लिक करें। सिरों पर क्लिक करना कठिन हो तो ज़ूम इन करें।",
   "rail.say.trackFinished": "अब तक खींची गई पटरी सहेज ली गई, क्योंकि दूसरा टूल चुना गया।",
