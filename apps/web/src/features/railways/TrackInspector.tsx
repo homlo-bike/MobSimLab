@@ -192,6 +192,18 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
           </span>
         </label>
       )}
+      <label className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={!!t.land}
+          onChange={(e) => set((x) => ({ ...x, land: e.target.checked || undefined }))}
+        />
+        <span>
+          {tr("rail.landToBuy")}
+          <span className="block text-xs text-slate-600">{tr("rail.landToBuyHint")}</span>
+        </span>
+      </label>
       <Segmented<TrackUse>
         label={tr("rail.use")}
         value={t.use}
