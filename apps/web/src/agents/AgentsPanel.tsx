@@ -4,6 +4,7 @@ import { formatDateTime, tNow, useI18n } from "../i18n/i18n";
 import { get, send } from "../session/api";
 import { clearScenario, type ScenarioView, showScenario } from "./scenarioLayer";
 import { engineErrorText } from "../i18n/engine";
+import { Dialog } from "../shell/Dialog";
 
 /** A registered OAuth client, as Admins see it. */
 interface AgentClient {
@@ -76,6 +77,9 @@ export function AgentsPanel({
   const [error, setError] = useState<string | null>(null);
   const admin = role === "owner" || role === "admin";
   const allowed = admin || role === "user";
+  // The same grouped rows as the settings dialog.
+  const group = "overflow-hidden rounded-xl border border-slate-200";
+  const row = "flex min-h-13 items-center gap-3 border-b border-slate-200 bg-white px-4 last:border-b-0";
 
   const run = useCallback(async (f: () => Promise<unknown>) => {
     setError(null);
@@ -139,45 +143,41 @@ export function AgentsPanel({
   };
 
   return (
-    <section
-      aria-label={t("agents.title")}
-      className="absolute inset-y-4 start-4 z-20 flex w-[34rem] max-w-[calc(100%-2rem)] flex-col rounded border border-slate-300 bg-white text-sm shadow-lg"
-    >
-      <header className="flex items-center gap-3 border-b border-slate-200 px-4 py-2">
-        <h2 className="font-semibold">{t("agents.title")}</h2>
-        <button type="button" className="ms-auto rounded border border-slate-300 px-2 py-0.5" onClick={close}>
-          {t("agents.close")}
-        </button>
-      </header>
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-3">
+    <Dialog title={t("user.agents")} onClose={close} width="max-w-2xl">
+      <div className="space-y-6 text-sm">
         {error && (
-          <p role="alert" className="rounded border border-red-300 bg-red-50 px-2 py-1 text-red-800">
+          <p role="alert" className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-red-800">
             {error}
           </p>
         )}
         {!allowed && <p>{t("agents.notAllowed")}</p>}
         {allowed && info && (
           <section aria-label={t("agents.connect")}>
-            <h3 className="mb-1 font-medium">{t("agents.connectTitle")}</h3>
-            <p className="mb-1">{t("agents.connectHelp")}</p>
-            <code className="block rounded bg-slate-100 px-2 py-1 select-all">{info.mcpUrl}</code>
+            <h3 className="caps mb-2">{t("agents.connectTitle")}</h3>
+            <p className="mb-2 text-slate-600">{t("agents.connectHelp")}</p>
+            <code className="block rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 break-all select-all">
+              {info.mcpUrl}
+            </code>
           </section>
         )}
         {allowed && (
           <section aria-label={t("agents.connected")}>
-            <h3 className="mb-1 font-medium">{t("agents.connectedTitle")}</h3>
+            <h3 className="caps mb-2">{t("agents.connectedTitle")}</h3>
             {connections.length === 0 && <p className="text-slate-600">{t("agents.nothing")}</p>}
-            <ul className="space-y-2">
+            <ul className={connections.length ? group : "hidden"}>
               {connections.map((c) => (
-                <li key={c.id} className="rounded border border-slate-200 px-2 py-1">
+                <li
+                  key={c.id}
+                  className="space-y-1 border-b border-slate-200 bg-white px-4 py-3 last:border-b-0"
+                >
                   <div className="flex items-center gap-2">
-                    <strong>{c.name}</strong>
+                    <strong className="font-semibold">{c.name}</strong>
                     <span className="text-slate-500">
                       {t(c.kind === "pat" ? "agents.kindToken" : "agents.kindApp")}
                     </span>
                     <button
                       type="button"
-                      className="ms-auto rounded border border-slate-300 px-2 py-0.5"
+                      className="btn ms-auto"
                       aria-expanded={asking === c.id}
                       onClick={() => setAsking(asking === c.id ? null : c.id)}
                     >
@@ -217,13 +217,13 @@ export function AgentsPanel({
         )}
         {allowed && info && (
           <section aria-label={t("agents.pat")}>
-            <h3 className="mb-1 font-medium">{t("agents.patTitle")}</h3>
+            <h3 className="caps mb-2">{t("agents.patTitle")}</h3>
             {newToken && (
-              <p className="mb-2 rounded border border-amber-300 bg-amber-50 px-2 py-1">
+              <p className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
                 {t("agents.copyNow")} <code className="select-all break-all">{newToken}</code>{" "}
                 <button
                   type="button"
-                  className="rounded border border-slate-400 bg-white px-2 py-0.5"
+                  className="btn"
                   onClick={() => {
                     // Without clipboard access (plain http, or permission refused) the token stays selectable.
                     navigator.clipboard?.writeText(newToken).then(
@@ -237,13 +237,8 @@ export function AgentsPanel({
                 <span role="status">{copied && t("share.copied")}</span>
               </p>
             )}
-            <form onSubmit={createToken} className="flex flex-wrap items-center gap-2">
-              <input
-                name="name"
-                required
-                placeholder={t("agents.name")}
-                className="rounded border border-slate-300 px-2 py-0.5"
-              />
+            <form onSubmit={createToken} className="flex flex-wrap items-center gap-3">
+              <input name="name" required placeholder={t("agents.name")} className="input min-w-0 flex-1" />
               {info.scopes.map((s) => (
                 <label key={s.id} className="flex items-center gap-1" title={s.label}>
                   <input type="checkbox" name={`scope-${s.id}`} defaultChecked />
@@ -252,16 +247,9 @@ export function AgentsPanel({
               ))}
               <label className="flex items-center gap-1">
                 {t("agents.days")}
-                <input
-                  name="days"
-                  type="number"
-                  min={1}
-                  max={365}
-                  defaultValue={30}
-                  className="w-16 rounded border border-slate-300 px-1"
-                />
+                <input name="days" type="number" min={1} max={365} defaultValue={30} className="input w-20" />
               </label>
-              <button type="submit" className="rounded bg-slate-800 px-2 py-0.5 text-white">
+              <button type="submit" className="btn btn-pri">
                 {t("agents.create")}
               </button>
             </form>
@@ -269,32 +257,25 @@ export function AgentsPanel({
         )}
         {allowed && (
           <section aria-label={t("agents.scenarios")}>
-            <h3 className="mb-1 font-medium">{t("agents.scenariosTitle")}</h3>
+            <h3 className="caps mb-2">{t("agents.scenariosTitle")}</h3>
             {scenarios.length === 0 && <p className="text-slate-600">{t("agents.noScenarios")}</p>}
-            <ul className="space-y-1">
+            <ul className={scenarios.length ? group : "hidden"}>
               {scenarios.map((s) => (
-                <li key={s.id} className="flex items-center gap-2">
+                <li key={s.id} className={`${row} flex-wrap py-2`}>
                   {s.origin === "agent" && (
-                    <span
-                      className="rounded bg-violet-100 px-1 text-xs text-violet-800"
-                      title={s.client_name ?? ""}
-                    >
+                    <span className="tag bg-violet-100 text-violet-800" title={s.client_name ?? ""}>
                       {t("agents.agent")}
                     </span>
                   )}
                   <span className="min-w-0 flex-1 truncate" title={s.description}>
                     {s.name} <span className="text-slate-500">v{s.version}</span>
                   </span>
-                  <button
-                    type="button"
-                    className="rounded border border-slate-300 px-2 py-0.5"
-                    onClick={() => void show(s.id)}
-                  >
+                  <button type="button" className="btn" onClick={() => void show(s.id)}>
                     {t("agents.show")}
                   </button>
                   <button
                     type="button"
-                    className="rounded border border-slate-300 px-2 py-0.5"
+                    className="btn"
                     onClick={() =>
                       void run(async () => {
                         await send("DELETE", `/api/agents/scenarios/${s.id}`, csrfToken);
@@ -308,7 +289,7 @@ export function AgentsPanel({
               ))}
             </ul>
             {shown?.coverage && (
-              <p className="mt-2 rounded border border-slate-200 bg-slate-50 px-2 py-1">
+              <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
                 {t("agents.coverage", {
                   headline: shown.coverage.report.headline,
                   crow: shown.coverage.report.crow_flies_share_pct,
@@ -320,7 +301,7 @@ export function AgentsPanel({
         )}
         {admin && registration !== null && (
           <section aria-label={t("agents.settings")}>
-            <h3 className="mb-1 font-medium">{t("agents.settingsTitle")}</h3>
+            <h3 className="caps mb-2">{t("agents.settingsTitle")}</h3>
             <label className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -341,11 +322,11 @@ export function AgentsPanel({
               />
               {t("agents.registration")}
             </label>
-            <h4 className="mt-2 font-medium">{t("agents.clientsTitle")}</h4>
+            <h4 className="caps mt-4 mb-2">{t("agents.clientsTitle")}</h4>
             {clients.length === 0 && <p className="text-slate-600">{t("agents.noClients")}</p>}
-            <ul className="space-y-1">
+            <ul className={clients.length ? group : "hidden"}>
               {clients.map((c) => (
-                <li key={c.id} className="flex flex-wrap items-center gap-2">
+                <li key={c.id} className={`${row} flex-wrap py-2`}>
                   {/* The name is what the app registered: shown as text, never as markup. */}
                   <span className="min-w-0 flex-1 truncate" title={c.name}>
                     {c.name}
@@ -355,7 +336,7 @@ export function AgentsPanel({
                   </span>
                   <button
                     type="button"
-                    className="rounded border border-slate-300 px-2 py-0.5 disabled:opacity-50"
+                    className="btn"
                     disabled={c.connections > 0}
                     title={c.connections > 0 ? t("agents.clientInUse") : undefined}
                     aria-expanded={asking === c.id}
@@ -383,7 +364,7 @@ export function AgentsPanel({
           </section>
         )}
       </div>
-    </section>
+    </Dialog>
   );
 }
 
@@ -397,7 +378,7 @@ function Ask({ text, yes, onYes, onNo }: { text: string; yes: string; onYes: () 
     <div
       role="alertdialog"
       aria-label={text}
-      className="mt-1 flex w-full basis-full flex-wrap items-center gap-2 rounded border border-amber-300 bg-amber-50 px-2 py-1"
+      className="mt-1 flex w-full basis-full flex-wrap items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2"
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
         e.stopPropagation();
@@ -405,15 +386,10 @@ function Ask({ text, yes, onYes, onNo }: { text: string; yes: string; onYes: () 
       }}
     >
       <span className="min-w-0 flex-1">{text}</span>
-      <button
-        type="button"
-        autoFocus
-        className="rounded border border-slate-400 bg-white px-2 py-0.5"
-        onClick={onNo}
-      >
+      <button type="button" autoFocus className="btn" onClick={onNo}>
         {t("common.cancel")}
       </button>
-      <button type="button" className="rounded bg-red-700 px-2 py-0.5 text-white" onClick={onYes}>
+      <button type="button" className="btn btn-danger" onClick={onYes}>
         {yes}
       </button>
     </div>

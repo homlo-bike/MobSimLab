@@ -8,7 +8,7 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
 
 ## Connect Claude
 
-1. In MobSimLab, open the account menu and click **AI agents**. Copy the address shown under _Connect Claude or another MCP app_. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
+1. In MobSimLab, open the account menu and click **Connected agents**. Copy the address shown under _Connect Claude or another MCP app_. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
 2. In Claude, add a **custom connector** with that address (Settings → Connectors → Add custom connector). Claude finds MobSimLab's sign-in by itself.
 3. Your browser opens MobSimLab. Sign in if asked, then the consent page shows the app's name, where it will send you back, and what it may do:
    - **project:read**: read your agent scenarios (stops, lines, service levels, validation).
@@ -22,7 +22,7 @@ The instance must be reachable from the AI app over HTTPS. For an instance on a 
 
 ## Personal access tokens (scripts, CI)
 
-Under **Personal access token** in the AI agents panel, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
+Under **Personal access token** in the Connected agents window, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
 
 ## What agents can do
 

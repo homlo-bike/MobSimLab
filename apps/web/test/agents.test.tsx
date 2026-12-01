@@ -179,6 +179,32 @@ describe("AI agents panel (#341)", () => {
     ]);
   });
 
+  it("opens as the app's dialog, titled like the menu item, and Escape or Close closes it", async () => {
+    serve();
+    const onClose = vi.fn();
+    const { AgentsPanel } = await import("../src/agents/AgentsPanel");
+    render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={onClose} />);
+    await screen.findByText("CI script");
+    const dialog = screen.getByRole("dialog", { name: "Connected agents" });
+    expect(dialog.getAttribute("aria-modal")).toBe("true");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  it("Escape in the disconnect question cancels the question, not the whole window", async () => {
+    serve();
+    const onClose = vi.fn();
+    const { AgentsPanel } = await import("../src/agents/AgentsPanel");
+    render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={onClose} />);
+    await screen.findByText("CI script");
+    fireEvent.click(screen.getByRole("button", { name: "Disconnect" }));
+    fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it("copies a new token with a button and says so", async () => {
     serve();
     const writeText = vi.fn(async () => {});
