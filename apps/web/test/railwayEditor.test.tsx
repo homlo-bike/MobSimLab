@@ -1677,7 +1677,9 @@ describe("Railway editor", () => {
         },
       ],
     };
-    const fetchOverview = vi.fn(async (_b: [number, number, number, number]) => lines);
+    const fetchOverview = vi.fn<(b: [number, number, number, number]) => Promise<typeof lines>>(
+      async () => lines,
+    );
     const fetchRails = vi.fn(async () => railTile());
     let engine: RailEngine | null = null;
     render(
