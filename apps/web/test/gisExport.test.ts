@@ -323,6 +323,11 @@ describe("the project's layers", () => {
     const railway = {
       mode: "metro",
       yards: [{ id: 1, name: "North yard", tracks: [12] }],
+      tracks: [
+        { id: 11, start: { type: "station", station: 1 }, end: { type: "station", station: 2 } },
+        { id: 12, start: { type: "station", station: 2 }, end: { type: "free", x: 0, y: 0 } },
+      ],
+      switches: [],
       lines: [
         {
           id: "M1",

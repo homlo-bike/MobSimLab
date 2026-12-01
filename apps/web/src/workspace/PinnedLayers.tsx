@@ -4,6 +4,7 @@ import type { Region } from "../features/benefits/regions";
 import { loadRailEngine } from "../features/railways/engine";
 import type { Network, RailEngineLoader, RailView } from "../features/railways/types";
 import type { SavedStreetLine } from "../features/street-lines/saved";
+import { lineRoutes } from "../features/railways/lineRoutes";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import type { SavedPluginLine } from "../kits/saved";
 import { basemapLayers } from "../map/mapLayers";
@@ -132,14 +133,17 @@ export function pinnableLayers(c: ProjectContent): PinnedLayer[] {
   return PINNED_LAYERS.filter((id) => has[id]);
 }
 
-/** Purpose: the features of each layer. Rail service lines run straight from station to station. */
+/**
+ * Purpose: the features of each layer. Rail service lines follow the drawn tracks from station to station
+ * (lineRoutes.ts), straight only between stations no track joins.
+ */
 export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record<PinnedLayer, Feature[]> {
   const street = streetLinesGeoJson(c.streetLines) as Feature[];
   const plugin = pluginLinesGeoJson(c.pluginLines, null) as Feature[];
-  const at = new Map((view?.stations ?? []).map((s) => [s.id, s.lonlat]));
+  const routes = lineRoutes(c.railway, view);
   const rail: Feature[] = (c.railway?.lines ?? []).flatMap((l) => {
-    const coords = l.stations.map((id) => at.get(id)).filter((p): p is [number, number] => !!p);
-    return coords.length >= 2
+    const coords = routes.get(l.id);
+    return coords && coords.length >= 2
       ? [
           {
             type: "Feature" as const,
