@@ -10,6 +10,7 @@ import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import {
   autoLeads,
+  turnoutFacingBranch,
   deleteElement,
   rememberIds,
   repairAnchors,
@@ -825,12 +826,13 @@ export function RailwayEditor({
           end: { type: "free", x: last.x, y: last.y, level: last.level ?? t.level },
         };
       }
-      const startC = connLocal(t.start);
       const endC = t.end && t.end.type !== "free" ? connLocal(t.end) : null;
+      // A new turnout faces the way its branch goes.
+      const [d1, startC] = turnoutFacingBranch(d, t, connLocal(t.start), endC?.p ?? null);
       t = autoLeads(t, startC, endC, null, minLead);
       // Snapped to the free end of a drawn track: the two become one connected track.
       setDoc(
-        joinAtFreeEnds({ ...d, tracks: [...d.tracks, t] }, t.id, {
+        joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
           anchorAt: (a) => connLocal(a)?.p ?? null,
           radiusM: lastView.current?.params.recommended_radius_m ?? 0,
         })[0],

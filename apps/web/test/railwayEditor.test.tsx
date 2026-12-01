@@ -60,6 +60,7 @@ import {
   addStation,
   addSwitch,
   autoLeads,
+  turnoutFacingBranch,
   deleteElement,
   repairAnchors,
   resetSignals,
@@ -350,6 +351,38 @@ describe("railway document edits", () => {
     [d] = addSwitch(d, { kind: "turnout", track: t.id, s: 100, element: "x", side: -1 });
     expect(d.switches[0]!.side).toBe(-1);
     expect(deleteElement(d, t.id, () => null).switches).toHaveLength(0);
+  });
+
+  it("turns a new turnout to face the way its branch goes (B054)", () => {
+    let d = emptyNetwork("regional_rail", ORIGIN);
+    const t = newTrack(
+      d,
+      { type: "free", x: 0, y: 0 },
+      { tracks: 1, level: "street", power: "auto", use: "running" },
+    );
+    d = { ...d, tracks: [{ ...t, end: { type: "free", x: 400, y: 0 } }] };
+    const [withSwitch, sw] = addSwitch(d, { kind: "turnout", track: t.id, s: 200, element: "x", side: 1 });
+    d = withSwitch;
+    const branch = (endX: number) => ({
+      ...newTrack(
+        d,
+        { type: "switch", switch: sw, leg: 0 },
+        { tracks: 1, level: "street", power: "auto", use: "running" },
+      ),
+      end: { type: "free" as const, x: endX, y: 10 },
+    });
+    // The leg leaves towards increasing x: a branch back to x = 0 reverses the turnout, and its leg.
+    const leg = { p: [233, 2] as [number, number], dir: [0.99, 0.11] as [number, number] };
+    const [back, legBack] = turnoutFacingBranch(d, branch(0), leg);
+    expect(back.switches[0]!.direction).toBe(-1);
+    expect(legBack!.dir[0]).toBeLessThan(0);
+    // Onwards: as placed.
+    const [on, legOn] = turnoutFacingBranch(d, branch(400), leg);
+    expect(on).toBe(d);
+    expect(legOn).toBe(leg);
+    // A turnout another track already uses stays as it is.
+    const used = { ...d, tracks: [...d.tracks, { ...branch(400), id: 99 }] };
+    expect(turnoutFacingBranch(used, branch(0), leg)[0]).toBe(used);
   });
 
   it("sets the straight out of a connection to a share of the distance to the next point", () => {

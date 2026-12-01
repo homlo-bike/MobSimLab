@@ -277,6 +277,38 @@ export function autoLeads(
   return out;
 }
 
+/**
+ * Purpose: a new turnout's branch drawn the way the turnout faces. A branch from a turnout's diverging leg that
+ * heads back past the turnout cannot be built (a turn of more than 150°: Syria test, B054, at a station end):
+ * when no other track uses the turnout yet, it is reversed so that it faces where the branch goes.
+ * Inputs: the drawing; the finished branch; where its start leg is and points (`start`); where a branch with
+ * no points ends, when it ends at a connection (`endAt`).
+ * Output: the drawing with the turnout reversed, and the leg as it then points; unchanged otherwise.
+ */
+export function turnoutFacingBranch(
+  doc: Network,
+  t: Track,
+  start: LocalConnection | null,
+  endAt: [number, number] | null = null,
+): [Network, LocalConnection | null] {
+  const a = t.start;
+  if (a.type !== "switch" || a.leg !== 0 || !start) return [doc, start];
+  const sw = doc.switches.find((x) => x.id === a.switch);
+  if (!sw || sw.kind !== "turnout") return [doc, start];
+  const used = doc.tracks.some(
+    (o) => o.id !== t.id && [o.start, o.end].some((e) => e?.type === "switch" && e.switch === sw.id),
+  );
+  const first = t.points[0] ?? (t.end && t.end.type === "free" ? t.end : null) ?? endAt;
+  if (used || !first) return [doc, start];
+  const [fx, fy] = "x" in first ? [first.x, first.y] : first;
+  const along = (fx - start.p[0]) * start.dir[0] + (fy - start.p[1]) * start.dir[1];
+  if (along >= 0) return [doc, start];
+  return [
+    update(doc, "switches", sw.id, (x) => ({ ...x, direction: x.direction === 1 ? -1 : 1 })),
+    { p: start.p, dir: [-start.dir[0], -start.dir[1]] },
+  ];
+}
+
 /** Purpose: place a catalogue switch on a track. Output: the document and the switch id. */
 export function addSwitch(
   doc: Network,
