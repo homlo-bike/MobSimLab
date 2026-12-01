@@ -244,6 +244,9 @@ fn mode_of(net: &Network, t: &Track, depth: u8) -> RailMode {
     }
 }
 
+/// Control points of a track closer than this (m) are on top of each other.
+const STACKED_POINTS_M: f64 = 0.5;
+
 fn refers_to_missing(a: &Anchor, net: &Network) -> bool {
     match a {
         Anchor::Free { .. } => false,
@@ -875,6 +878,24 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 iss.push(Issue::warning(msg!("rail.track.open_end"), end_at, t.id))
             }
             _ => {}
+        }
+        // Control points on top of each other: clicks while the map moved left 70 of them on a few
+        // spots of one track, and it bent sharply there (Syria test, Homs–Hama).
+        let stacked: Vec<P2> = t
+            .points
+            .windows(2)
+            .filter(|w| (w[0].x - w[1].x).hypot(w[0].y - w[1].y) < STACKED_POINTS_M)
+            .map(|w| P2::new(w[1].x, w[1].y))
+            .collect();
+        if let Some(&at) = stacked.first() {
+            iss.push(Issue::warning(
+                msg!(
+                    "rail.track.stacked_points",
+                    count = stacked.len().to_string()
+                ),
+                Some(at),
+                t.id,
+            ));
         }
         // A double track joined to one station track (or a single one to two) is laid out on
         // neither, so it is not connected there: a siding doubled in the track panel kept its one
@@ -1736,6 +1757,38 @@ mod tests {
         assert!(tight(&build(&net, None))
             .iter()
             .all(|i| i.accepted.is_none()));
+    }
+
+    #[test]
+    fn control_points_on_top_of_each_other_are_a_warning() {
+        // Syria test, Homs–Hama: clicks while the map moved left points piled on one spot.
+        use crate::model::Pi;
+        let pi = |x: f64, y: f64| Pi {
+            x,
+            y,
+            radius_m: None,
+            level: None,
+        };
+        let stacked = |points: Vec<Pi>| {
+            let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+            let mut t = straight(1, (0.0, 0.0), (4000.0, 0.0), None);
+            t.points = points;
+            net.tracks.push(t);
+            build(&net, None)
+                .issues
+                .into_iter()
+                .find(|i| i.msg.key == "rail.track.stacked_points")
+        };
+        let i = stacked(vec![
+            pi(1000.0, 300.0),
+            pi(1000.1, 300.0),
+            pi(1000.0, 300.2),
+            pi(2500.0, 300.0),
+        ])
+        .expect("a warning");
+        assert_eq!(i.ref_id, Some(1));
+        assert!(i.text.starts_with("2 control points"), "{}", i.text);
+        assert!(stacked(vec![pi(1000.0, 300.0), pi(2500.0, 300.0)]).is_none());
     }
 
     #[test]

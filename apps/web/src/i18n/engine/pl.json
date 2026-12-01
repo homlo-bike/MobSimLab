@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Ten tor ({mode}) dochodzi do rozjazdu ({other}). To oddzielne systemy kolejowe; łącz tory jednego systemu albo pozwól im się skrzyżować.",
   "rail.track.double_joins_one": "Ten tor dwutorowy łączy się tylko z jednym torem stacji {station}, więc żaden z jego torów nie jest tam połączony. Wybierz dwa tory stacyjne w polu „Początek łączy z” lub „Koniec łączy z” w panelu toru.",
   "rail.track.single_joins_two": "Ten tor jednotorowy łączy się z dwoma torami stacji {station}, więc nie jest tam połączony. Wybierz jeden tor stacyjny w polu „Początek łączy z” lub „Koniec łączy z” w panelu toru.",
+  "rail.track.stacked_points": "{count} punktów kontrolnych tego toru leży na poprzednim. Usuń nadmiarowe: tor ostro się tam zagina.",
   "rail.track.lost_end": "Ten tor utracił połączenie na końcu (zmieniła się stacja lub jej tory). Przeciągnij koniec na punkt połączenia.",
   "rail.track.lost_start": "Ten tor utracił połączenie na początku (zmieniła się stacja, jej tory lub rozjazd). Usuń go lub narysuj ponownie.",
   "rail.track.open_end": "Otwarty koniec toru. Połącz go ze stacją lub rozjazdem albo ustaw tor jako odstawczy, aby zakończyć go kozłem oporowym.",

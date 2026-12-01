@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Ụzọ ígwè {mode} a na-ejikọ ihe ntụgharị {other}. Ha bụ usoro ụzọ ụgbọ oloko dị iche; jikọọ ụzọ ígwè nke otu usoro, ma ọ bụ hapụ ha ka ha gafee.",
   "rail.track.double_joins_one": "Ụzọ ụgbọ oloko abụọ a jikọtara naanị otu ụzọ nke {station}, ya mere ọ dịghị nke ọ bụla n'ime ụzọ ya jikọrọ ebe ahụ. Họrọ ụzọ ọdụ abụọ n'okpuru “Mmalite jikọtara na” ma ọ bụ “Njedebe jikọtara na” na panel ụzọ.",
   "rail.track.single_joins_two": "Otu ụzọ ụgbọ oloko a jikọtara ụzọ abụọ nke {station}, ya mere ọ jikọghị ebe ahụ. Họrọ otu ụzọ ọdụ n'okpuru “Mmalite jikọtara na” ma ọ bụ “Njedebe jikọtara na” na panel ụzọ.",
+  "rail.track.stacked_points": "Ntụpọ njikwa {count} nke ụzọ a dị n'elu nke bu ya ụzọ. Wepụ ndị gafere: ụzọ ahụ na-ehulata nke ukwuu ebe ahụ.",
   "rail.track.lost_end": "Ụzọ ígwè a funahụrụ njikọ njedebe ya (ọdụ ma ọ bụ ụzọ ígwè ya gbanwere). Dọkpụ njedebe ahụ gaa na ntụpọ njikọ.",
   "rail.track.lost_start": "Ụzọ ígwè a funahụrụ njikọ mmalite ya (ọdụ, ụzọ ígwè ya ma ọ bụ ihe ntụgharị gbanwere). Hichapụ ya ma ọ bụ see ya ọzọ.",
   "rail.track.open_end": "Njedebe ụzọ ígwè mepere emepe. Jikọọ ya na ọdụ ma ọ bụ ihe ntụgharị, ma ọ bụ tọọ ụzọ ígwè ahụ ka ọ bụrụ nchekwa iji kwụsị ya n'ihe nkwụsị njedebe.",

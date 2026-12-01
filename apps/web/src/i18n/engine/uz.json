@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Bu yoʻl ({mode}) boshqa tizim strelkasiga ({other}) ulanadi. Ular alohida temir yoʻl tizimlari; bitta tizim yoʻllarini ulang yoki ularni kesishtiring.",
   "rail.track.double_joins_one": "Bu ikki yoʻlli yoʻl {station} ning faqat bitta yoʻliga ulanadi, shuning uchun uning birorta yoʻli u yerda ulanmagan. Yoʻl panelida “Boshi ulanadi” yoki “Oxiri ulanadi” ostida stansiyaning ikkita yoʻlini tanlang.",
   "rail.track.single_joins_two": "Bu bir yoʻlli yoʻl {station} ning ikkita yoʻliga ulanadi, shuning uchun u yerda ulanmagan. Yoʻl panelida “Boshi ulanadi” yoki “Oxiri ulanadi” ostida stansiyaning bitta yoʻlini tanlang.",
+  "rail.track.stacked_points": "Bu yoʻlning {count} ta boshqaruv nuqtasi oldingi nuqta ustida joylashgan. Ortiqchalarini oʻchiring: u yerda yoʻl keskin buriladi.",
   "rail.track.lost_end": "Bu yoʻl oxirgi ulanishini yoʻqotdi (stansiya yoki uning yoʻllari oʻzgardi). Oxirini ulanish nuqtasiga torting.",
   "rail.track.lost_start": "Bu yoʻl boshlangʻich ulanishini yoʻqotdi (stansiya, uning yoʻllari yoki strelka oʻzgardi). Uni oʻchiring yoki qayta chizing.",
   "rail.track.open_end": "Ochiq yoʻl oxiri. Uni stansiya yoki strelkaga ulang yoki tupik tirgagida tugashi uchun yoʻlni turish yoʻli qiling.",

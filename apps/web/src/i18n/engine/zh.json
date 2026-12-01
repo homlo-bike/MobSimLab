@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "此{mode}轨道接入{other}道岔。它们是不同的铁路系统；请只连接同一系统的轨道，或让它们交叉。",
   "rail.track.double_joins_one": "这条双线只连接到{station}的一条股道，因此它的两条线在那里都未接通。请在线路面板的“起点连接”或“终点连接”中选择两条车站股道。",
   "rail.track.single_joins_two": "这条单线连接到{station}的两条股道，因此在那里未接通。请在线路面板的“起点连接”或“终点连接”中选择一条车站股道。",
+  "rail.track.stacked_points": "这条线路有 {count} 个控制点与前一个点重叠。请删除多余的点：线路在那里急弯。",
   "rail.track.lost_end": "此轨道失去了终点连接（车站或其轨道已更改）。请将终点拖到连接点上。",
   "rail.track.lost_start": "此轨道失去了起点连接（车站、其轨道或道岔已更改）。请删除它或重新绘制。",
   "rail.track.open_end": "轨道终点未连接。请将其连接到车站或道岔，或将该轨道设为停车线，使其终止于车挡。",

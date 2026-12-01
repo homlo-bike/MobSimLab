@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Dieses Gleis ({mode}) schließt an eine Weiche ({other}) an. Es sind getrennte Bahnsysteme; verbinden Sie Gleise eines Systems oder lassen Sie sie sich kreuzen.",
   "rail.track.double_joins_one": "Dieses zweigleisige Gleis schließt nur an ein Gleis von {station} an, daher ist dort keines seiner Gleise verbunden. Wählen Sie im Gleisbereich unter „Anfang an“ oder „Ende an“ zwei Bahnhofsgleise.",
   "rail.track.single_joins_two": "Dieses eingleisige Gleis schließt an zwei Gleise von {station} an und ist dort daher nicht verbunden. Wählen Sie im Gleisbereich unter „Anfang an“ oder „Ende an“ ein Bahnhofsgleis.",
+  "rail.track.stacked_points": "{count} Stützpunkte dieses Gleises liegen auf dem vorherigen. Entfernen Sie die überzähligen: Das Gleis knickt dort scharf ab.",
   "rail.track.lost_end": "Dieses Gleis hat seine Endverbindung verloren (die Station oder ihre Gleise haben sich geändert). Ziehen Sie das Ende auf einen Anschlusspunkt.",
   "rail.track.lost_start": "Dieses Gleis hat seine Anfangsverbindung verloren (die Station, ihre Gleise oder die Weiche haben sich geändert). Löschen Sie es oder zeichnen Sie es neu.",
   "rail.track.open_end": "Offenes Gleisende. Verbinden Sie es mit einer Station oder einer Weiche, oder machen Sie das Gleis zum Abstellgleis, damit es an einem Prellbock endet.",

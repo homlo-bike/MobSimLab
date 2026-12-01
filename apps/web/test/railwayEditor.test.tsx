@@ -1863,6 +1863,30 @@ describe("Railway editor", () => {
     expect(screen.getByText(/The track drawn so far was saved/)).toBeTruthy();
   });
 
+  it("does not pile points of a track being drawn on one spot (Syria test, Homs–Hama)", async () => {
+    let saved: Network | null = null;
+    const { handlers } = await opened({ onDocChange: (d) => (saved = d) });
+    const click = (dx: number) =>
+      act(() =>
+        handlers.get("click")!({ lngLat: { lng: ORIGIN[0] + dx, lat: ORIGIN[1] }, point: { x: 0, y: 0 } }),
+      );
+    fireEvent.keyDown(window, { key: "t" });
+    click(0);
+    expect(await screen.findByText("Drawing track")).toBeTruthy();
+    // Clicks again where the last point is (while the map moved under the pointer) add no point there.
+    click(0.004);
+    click(0.004);
+    click(0.004);
+    act(() => handlers.get("move")!({}));
+    click(0.008);
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    await waitFor(() => expect(saved?.tracks).toHaveLength(1));
+    const pts = saved!.tracks[0]!.points;
+    for (let i = 1; i < pts.length; i++)
+      expect(Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.y - pts[i - 1]!.y)).toBeGreaterThan(1);
+    expect(pts.filter((p) => Math.abs(p.x - pts[0]!.x) < 1 && Math.abs(p.y - pts[0]!.y) < 1)).toHaveLength(1);
+  });
+
   it("imports the lines of a GeoJSON file as tracks with the settings for new tracks (#324)", async () => {
     let saved: Network | null = null;
     const { map } = await opened({ onDocChange: (d) => (saved = d) });

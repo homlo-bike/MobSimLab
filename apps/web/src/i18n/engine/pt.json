@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Esta via ({mode}) liga-se com um AMV de outro sistema ({other}). São sistemas ferroviários separados; ligue vias de um mesmo sistema, ou deixe-as cruzar-se.",
   "rail.track.double_joins_one": "Esta via dupla liga-se a apenas uma via de {station}, por isso nenhuma das suas vias fica ligada aí. Escolha duas vias da estação em “Início liga a” ou “Fim liga a” no painel da via.",
   "rail.track.single_joins_two": "Esta via única liga-se a duas vias de {station}, por isso não fica ligada aí. Escolha uma via da estação em “Início liga a” ou “Fim liga a” no painel da via.",
+  "rail.track.stacked_points": "{count} pontos de controlo desta via estão sobre o anterior. Remova os excedentes: a via dobra bruscamente aí.",
   "rail.track.lost_end": "Esta via perdeu a ligação do seu fim (a estação ou as suas vias mudaram). Arraste o fim para um ponto de ligação.",
   "rail.track.lost_start": "Esta via perdeu a ligação do seu início (a estação, as suas vias ou o AMV mudaram). Apague-a ou desenhe-a de novo.",
   "rail.track.open_end": "Fim de via aberto. Ligue-o a uma estação ou a um AMV, ou defina a via como via de estacionamento para terminar em um para-choques.",

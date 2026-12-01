@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Bu {mode} hattı bir {other} makasına bağlanıyor. Bunlar ayrı demiryolu sistemleri; tek bir sistemin hatlarını bağlayın veya kesişmelerine izin verin.",
   "rail.track.double_joins_one": "Bu çift hat, {station} istasyonunun yalnızca bir hattına bağlanıyor; bu yüzden hatlarının hiçbiri orada bağlı değil. Hat panelinde “Başlangıç bağlantısı” veya “Bitiş bağlantısı” altında iki istasyon hattı seçin.",
   "rail.track.single_joins_two": "Bu tek hat, {station} istasyonunun iki hattına bağlanıyor; bu yüzden orada bağlı değil. Hat panelinde “Başlangıç bağlantısı” veya “Bitiş bağlantısı” altında bir istasyon hattı seçin.",
+  "rail.track.stacked_points": "Bu hattın {count} kontrol noktası bir öncekinin üzerinde duruyor. Fazla olanları silin: hat orada keskin biçimde kırılıyor.",
   "rail.track.lost_end": "Bu hat son bağlantısını kaybetti (istasyon veya hatları değişti). Ucu bir bağlantı noktasına sürükleyin.",
   "rail.track.lost_start": "Bu hat başlangıç bağlantısını kaybetti (istasyon, hatları veya makas değişti). Silin veya yeniden çizin.",
   "rail.track.open_end": "Açık hat sonu. Bir istasyona veya makasa bağlayın ya da hattı bir tamponda bitirmek için park hattı yapın.",

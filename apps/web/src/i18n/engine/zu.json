@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Lo jantshi we-{mode} uhlangana nesishintshi se-{other}. Kuyizinhlelo zikajantshi ezihlukene; hlanganisa ujantshi wohlelo olulodwa, noma uwavumele awelane.",
   "rail.track.double_joins_one": "Lo mzila ophindwe kabili uxhuma kumzila owodwa kuphela we-{station}, ngakho akukho mzila wawo oxhunyiwe lapho. Khetha imizila emibili yesiteshi ngaphansi kokuthi “Ukuqala kuxhuma ku” noma “Ukuphela kuxhuma ku” kuphaneli yomzila.",
   "rail.track.single_joins_two": "Lo mzila owodwa uxhuma emizileni emibili ye-{station}, ngakho awuxhunyiwe lapho. Khetha umzila owodwa wesiteshi ngaphansi kokuthi “Ukuqala kuxhuma ku” noma “Ukuphela kuxhuma ku” kuphaneli yomzila.",
+  "rail.track.stacked_points": "Amaphuzu okulawula angu-{count} alo mzila asendaweni efanayo naleli elingaphambili. Susa angeqile: umzila ugoba kakhulu lapho.",
   "rail.track.lost_end": "Lo jantshi ulahlekelwe ukuxhumana kwawo kokugcina (isiteshi noma ujantshi waso kushintshile). Hudula ukuphela kuye ephuzwini lokuxhuma.",
   "rail.track.lost_start": "Lo jantshi ulahlekelwe ukuxhumana kwawo kokuqala (isiteshi, ujantshi waso noma isishintshi kushintshile). Wususe noma uwudwebe futhi.",
   "rail.track.open_end": "Ukuphela kukajantshi okuvulekile. Kuxhume esiteshini noma esishintshini, noma usethe ujantshi ube ngowokugcina izitimela ukuze uphele esimisini (buffer stop).",

@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Cette voie de type {mode} rejoint un aiguillage de type {other}. Ce sont des systèmes ferroviaires distincts ; reliez des voies d'un même système, ou faites-les se croiser.",
   "rail.track.double_joins_one": "Cette voie double ne rejoint qu’une voie de {station}, donc aucune de ses voies n’y est raccordée. Choisissez deux voies de la gare sous « Début relié à » ou « Fin reliée à » dans le panneau de la voie.",
   "rail.track.single_joins_two": "Cette voie unique rejoint deux voies de {station}, donc elle n’y est pas raccordée. Choisissez une voie de la gare sous « Début relié à » ou « Fin reliée à » dans le panneau de la voie.",
+  "rail.track.stacked_points": "{count} points de contrôle de cette voie se superposent au précédent. Supprimez les points en trop : la voie y fait un coude brusque.",
   "rail.track.lost_end": "Cette voie a perdu son raccordement de fin (la station ou ses voies ont changé). Faites glisser l'extrémité sur un point de raccordement.",
   "rail.track.lost_start": "Cette voie a perdu son raccordement de début (la station, ses voies ou l'aiguillage ont changé). Supprimez-la ou redessinez-la.",
   "rail.track.open_end": "Fin de voie ouverte. Raccordez-la à une station ou à un aiguillage, ou définissez la voie comme voie de garage pour la terminer sur un heurtoir.",

@@ -558,6 +558,7 @@
   "rail.track.joins_other_system_switch": "Ojú irin ({mode}) yìí darapọ̀ mọ́ ìyípadà ojú irin ({other}). Ètò ojú irin ọ̀tọ̀ ni wọ́n; so àwọn ojú irin ètò kan pọ̀, tàbí jẹ́ kí wọ́n ré ara wọn kọjá.",
   "rail.track.double_joins_one": "Ojú irin méjì yìí so mọ́ ojú irin kan péré ti {station}, nítorí náà kò sí èyíkéyìí nínú àwọn ojú irin rẹ̀ tí ó so pọ̀ níbẹ̀. Yan ojú irin ibùdó méjì lábẹ́ “Ìbẹ̀rẹ̀ so mọ́” tàbí “Ìparí so mọ́” nínú pánẹ́ẹ̀lì ojú irin.",
   "rail.track.single_joins_two": "Ojú irin kan yìí so mọ́ ojú irin méjì ti {station}, nítorí náà kò so pọ̀ níbẹ̀. Yan ojú irin ibùdó kan lábẹ́ “Ìbẹ̀rẹ̀ so mọ́” tàbí “Ìparí so mọ́” nínú pánẹ́ẹ̀lì ojú irin.",
+  "rail.track.stacked_points": "Àwọn ojú ìdarí {count} ti ojú irin yìí wà lórí èyí tí ó ṣáájú. Yọ àwọn àfikún kúrò: ojú irin náà tẹ̀ gan-an níbẹ̀.",
   "rail.track.lost_end": "Ojú irin yìí pàdánù ìsopọ̀ òpin rẹ̀ (ibùdó náà tàbí àwọn ojú irin rẹ̀ ti yí padà). Fa òpin náà sórí ibi ìsopọ̀ kan.",
   "rail.track.lost_start": "Ojú irin yìí pàdánù ìsopọ̀ ìbẹ̀rẹ̀ rẹ̀ (ibùdó náà, àwọn ojú irin rẹ̀ tàbí ìyípadà ojú irin ti yí padà). Pa á rẹ́ tàbí tún un yà.",
   "rail.track.open_end": "Òpin ojú irin ṣíṣí. So ó mọ́ ibùdó tàbí ìyípadà ojú irin, tàbí ṣètò ojú irin náà sí ìpaǹkọ̀ láti parí rẹ̀ ní ìdènà òpin.",
