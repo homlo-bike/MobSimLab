@@ -7082,6 +7082,20 @@
    }
   },
   {
+   "id": "benefit.ridership.frequency_elasticity",
+   "label": "Ridership: frequency elasticity (change in a line's riders for a change in its departures)",
+   "group": "Benefits",
+   "unit": "elasticity",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.3,
+     0.5,
+     0.7
+    ]
+   }
+  },
+  {
    "id": "benefit.ridership.saturday_share",
    "label": "Ridership: a Saturday's riders as a share of a weekday's",
    "group": "Benefits",

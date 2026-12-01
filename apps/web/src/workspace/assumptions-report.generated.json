@@ -409,6 +409,12 @@
    "url": "https://files.ceqanet.opr.ca.gov/264989-5/attachment/6ABDVrTa5RmnOmM1W8nmQznfIHUHX-_ydOYFBSH5PHPq3dwZpVZUNgZ4nIkObgjV2w2SnbAnw4kRUeLN0",
    "access": "free"
   },
+  "levinson-fundamentals": {
+   "title": "Levinson, D. and colleagues: Fundamentals of Transportation (LibreTexts), 4.1 Transit demand, p. 106: elasticities of transit ridership (fare −0.3, frequency +0.5, travel time −0.6, waiting time −1.2)",
+   "publisher": "LibreTexts",
+   "url": "https://eng.libretexts.org/",
+   "access": "free"
+  },
   "lille-tram-energy-simulation": {
    "title": "Lille tram network energy simulation (391.7 kWh for 126 tram-km in one hour, about 3.1 kWh per tram-km)",
    "publisher": "Université de Lille, CUMIN",
@@ -4784,6 +4790,24 @@
       "mobsimlab-derivation"
      ],
      "rationale": "Annual ridership is usually 280–330 times average weekday ridership, as weekends and holidays carry less."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "benefit.ridership.frequency_elasticity": {
+   "used_by": [
+    "demand run ridership: lines whose timetable changed since the run"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "secondary",
+     "sources": [
+      "levinson-fundamentals"
+     ],
+     "rationale": "Levinson and colleagues, Fundamentals of Transportation, 4.1 Transit demand, p. 106, give +0.5 for service frequency, next to −0.3 for the fare. The low and high are an estimate of the spread and are not read from a source (TCRP Report 95 is the primary source to read). A line whose weekday departures changed since the demand run gets its ridership × (departures now / departures in the run) ^ elasticity, until the demand model is run again."
     }
    ],
    "modes": {

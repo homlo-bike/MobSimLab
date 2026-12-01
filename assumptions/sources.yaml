@@ -1230,6 +1230,16 @@
   checked_via: none
   note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (pages cited); not opened again from the build environment."
 
+- id: levinson-fundamentals
+  title: "Levinson, D. and colleagues: Fundamentals of Transportation (LibreTexts), 4.1 Transit demand, p. 106: elasticities of transit ridership (fare −0.3, frequency +0.5, travel time −0.6, waiting time −1.2)"
+  publisher: LibreTexts
+  url: https://eng.libretexts.org/
+  licence: "free to read; see the book's licence page"
+  access: free
+  retrieved: 2026-12-01
+  checked_via: none
+  note: "Read from the PDF in the project's Studies folder by the studies review of 30 November 2026 (page cited); not opened again from the build environment."
+
 - id: tan-makwasha-2010
   title: "Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)"
   publisher: Australasian Transport Research Forum

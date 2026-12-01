@@ -300,6 +300,8 @@ export const economicsEn = {
   "dem.note.run": "Ridership is the demand model run, with the formula's low–high spread.",
   "dem.note.runUncal":
     "Ridership is the demand model run (uncalibrated), with the formula's low–high spread.",
+  "dem.note.frequency":
+    "Adjusted for frequency, not a full demand run: {n} lines run a different number of departures than in the run, and their ridership follows with a frequency elasticity of {e}. Run the demand model again for its result.",
   "dem.note.runOf": "Ridership is the demand model run of {date}, with the formula's low–high spread.",
   "dem.note.runOfUncal":
     "Ridership is the demand model run of {date} (uncalibrated), with the formula's low–high spread.",

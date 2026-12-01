@@ -7,7 +7,14 @@ import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { partStepFree, schematicNetwork } from "../features/schematic/lines";
-import { type DemandRidership, demandRidership } from "../features/demand/ridership";
+import { periodWindows, transitOf } from "../features/demand/bundle";
+import {
+  type DemandRidership,
+  demandRidership,
+  lineDepartures,
+  withFrequency,
+} from "../features/demand/ridership";
+import { paramValue as benefitParam } from "../features/benefits/params";
 import type { DemandDoc } from "../features/demand/zones";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import { benefitsApi } from "../features/benefits/data";
@@ -582,7 +589,7 @@ export function Workspace({
       alive = false;
     };
   }, [ridershipRun, demandRuns]);
-  const usedRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
+  const runRidership = demandRidershipState?.runId === ridershipRun ? demandRidershipState : null;
   // Drawn stops and platforms with their recorded step-free access, for the demand model.
   const stopAccess = useMemo(
     () =>
@@ -1117,6 +1124,15 @@ export function Workspace({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `pluginKey` stands for the plugin lines
     [streetLines, railLines, pluginKey],
   );
+  // The run's ridership, moved with the frequency elasticity on lines whose timetable changed since (#336).
+  const usedRidership = useMemo(() => {
+    if (!runRidership?.departures) return runRidership;
+    const w = periodWindows(preferences);
+    const hours = Object.fromEntries(Object.entries(w).map(([k, [a, b]]) => [k, (b - a) / 3600]));
+    const now = lineDepartures(transitOf(networkTimetable, preferences).lines, hours);
+    const e = benefitParam("benefit.ridership.frequency_elasticity", "*", preferences?.values)[1];
+    return withFrequency(runRidership, now, e);
+  }, [runRidership, networkTimetable, preferences]);
 
   if (missing)
     return (

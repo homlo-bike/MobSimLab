@@ -45,8 +45,7 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    (`appraisal.start_year` places year 1). A project setting picks the value set (`appraisal.carbon.set`): the
    World Bank's low and high shadow prices (2024 guidance note: US$ 50 and 100 in 2030 in 2017 dollars, +2.25 %
    a year; the default, as the most used for projects outside Europe; the Monte Carlo run draws between them),
-   UK DESNZ (£280 central in 2030, £2020, +1.51 % a year), the EIB (€250 in 2030, €2016, +5.99 % a year after
-   2030) or none (US DOT since 2025). Each set's value in 2030 is held in 2023 US$ and converted at the
+   UK DESNZ (£280 central in 2030, £2020, +1.51 % a year), the EIB (€250 in 2030, €2016, +5.99 % a year after 2030) or none (US DOT since 2025). Each set's value in 2030 is held in 2023 US$ and converted at the
    exchange rate, not at PPP, since a tonne is valued the same anywhere. The car side is car-km × kg CO2e a
    car-km (`appraisal.car_co2e_kg_per_km`, 0.21 well to wheel, DESNZ 2024); the service side is the energy
    table's electricity × the grid's intensity (the project's own value, else the country's latest from Our World
@@ -123,6 +122,15 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    draws it as `input.contingency` with its median at the P50 and its 90th percentile at the P90, the life,
    labour share and domestic share of the civil works, and one tornado bar. The optimism bias uplift stays
    separate: it corrects the bias of early estimates as a whole, in the economic case only.
+   **Frequency elasticity (issue #336).** A demand run now returns each pattern's headways with its loads, so
+   the web app knows each line's weekday departures in the run (the period hours over the headway, night left
+   out). When the picked run's line now runs a different number of departures, its boardings, its stops'
+   boardings and its share of the run's users' benefit, car-km and riders by previous mode are multiplied by
+   (departures now ÷ departures in the run) ^ `benefit.ridership.frequency_elasticity` (+0.5, Levinson et al.,
+   Fundamentals of Transportation, p. 106; low 0.3 and high 0.7 are an estimate, TCRP Report 95 is the primary
+   source to read). The run's totals are shared by the run's own boardings, so a line whose frequency did not
+   change keeps its value. The benefit tables say the ridership is adjusted for frequency, not a full demand
+   run. Runs made before this change carry no headways and are not adjusted; a new run replaces the estimate.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on
@@ -170,18 +178,18 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    reachable per resident (gain, from the benefit tables) and construction cost, each scored 0–100 between the worst
    and the best line; weights are assumption-library values (equal by default). The planner adds criteria and
    scores lines by hand; they are saved as the drawing kind `appraisal`.
-8. **Parameters** in `assumptions/parameters/appraisal.yaml` (group *Appraisal*), exported by
+8. **Parameters** in `assumptions/parameters/appraisal.yaml` (group _Appraisal_), exported by
    `tools/appraisal/export_defaults.py`, saved as project preferences so they also show in All parameters.
 
 ## Alternatives considered
 
-| Option | Why not |
-|--------|---------|
+| Option                                                             | Why not                                                                                                               |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Two demand runs, with and without the lines, picked by the planner | The product owner was asked; one run gives the comparison automatically and the same skims keep the difference clean. |
-| Rule-of-half on generalised cost skims | The model is a nested logit; the logsum change is the consistent measure and covers mode switching. |
-| Adding land value, earnings and spending impacts | Double counting (EU CBA Guide, UK TAG); they stay as wider context in the benefit tables. |
-| Outranking (PROMETHEE, ELECTRE) for the multi-criteria analysis | Not asked for; the weighted sum is transparent and editable. |
-| Export to XLSX, CSV or PDF | Left out at the product owner's request. |
+| Rule-of-half on generalised cost skims                             | The model is a nested logit; the logsum change is the consistent measure and covers mode switching.                   |
+| Adding land value, earnings and spending impacts                   | Double counting (EU CBA Guide, UK TAG); they stay as wider context in the benefit tables.                             |
+| Outranking (PROMETHEE, ELECTRE) for the multi-criteria analysis    | Not asked for; the weighted sum is transparent and editable.                                                          |
+| Export to XLSX, CSV or PDF                                         | Left out at the product owner's request.                                                                              |
 
 ## Consequences
 

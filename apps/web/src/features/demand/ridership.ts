@@ -18,6 +18,76 @@ export interface DemandRidership {
   stops: Record<string, number>;
   /** The run's users' benefit and car-km saved, for the appraisal (null for runs made before it). */
   appraisal: DemandAppraisal | null;
+  /** Weekday departures per line id in the run (null for runs made before the run kept its headways). */
+  departures?: Record<string, number> | null;
+  /**
+   * The factor on each line whose departures changed since the run, from the frequency elasticity
+   * (`withFrequency`); the line's boardings above already include it. Absent when nothing changed.
+   */
+  frequency?: Record<string, number>;
+  /** The frequency elasticity the factors used. */
+  elasticity?: number;
+}
+
+/** The periods the demand model assigns with a timetable (the night has none). */
+const SERVICE_PERIODS = ["am", "md", "pm", "ev"] as const;
+
+/**
+ * Purpose: weekday departures per line from its patterns' headways: each period's hours over its headway.
+ * Inputs: lines with patterns and headways (s), and the hours of each period. Output: departures per line id.
+ */
+export function lineDepartures(
+  lines: readonly {
+    id: string;
+    patterns: readonly { headway_s?: Partial<Record<string, number | null>> }[];
+  }[],
+  hours: Partial<Record<string, number>>,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const l of lines) {
+    let n = 0;
+    for (const p of l.patterns)
+      for (const per of SERVICE_PERIODS) {
+        const h = p.headway_s?.[per];
+        const len = hours[per] ?? 0;
+        if (h && h > 0 && len > 0) n += (len * 3600) / h;
+      }
+    out[l.id] = (out[l.id] ?? 0) + n;
+  }
+  return out;
+}
+
+/**
+ * Purpose: the run's ridership moved with the frequency elasticity on every line whose weekday departures
+ * changed since the run (#336): boardings × (departures now / departures in the run) ^ elasticity, per line,
+ * per stop of the line and in the stop totals. Lines no longer run, or new since the run, are left as they
+ * are, and so are runs that did not keep their headways. A new demand run replaces the estimate.
+ * Inputs: the run's ridership, the departures per line now, the elasticity. Output: the ridership. Pure.
+ */
+export function withFrequency(
+  r: DemandRidership,
+  now: Record<string, number>,
+  elasticity: number,
+): DemandRidership {
+  if (!r.departures || !Number.isFinite(elasticity)) return r;
+  const frequency: Record<string, number> = {};
+  for (const id of Object.keys(r.lines)) {
+    const was = r.departures[id] ?? 0;
+    const is = now[id] ?? 0;
+    if (!(was > 0) || !(is > 0) || Math.abs(is / was - 1) < 1e-6) continue;
+    frequency[id] = Math.pow(is / was, elasticity);
+  }
+  if (!Object.keys(frequency).length) return r;
+  const lines = { ...r.lines };
+  const stations = { ...r.stations };
+  const stops = { ...r.stops };
+  for (const [id, f] of Object.entries(frequency)) {
+    lines[id] = (lines[id] ?? 0) * f;
+    const byStop = r.stations[id] ?? {};
+    stations[id] = Object.fromEntries(Object.entries(byStop).map(([k, v]) => [k, v * f]));
+    for (const [k, v] of Object.entries(byStop)) if (stops[k] !== undefined) stops[k] += v * (f - 1);
+  }
+  return { ...r, lines, stations, stops, frequency, elasticity };
 }
 
 /** Purpose: a demand run's weekday boardings per line, per line and stop name, and per stop name. */
@@ -54,6 +124,9 @@ export function demandRidership(
     stations,
     stops,
     appraisal: result.appraisal ?? null,
+    departures: result.transit.lines.some((l) => l.patterns.some((p) => p.headway_s))
+      ? lineDepartures(result.transit.lines, result.period_hours)
+      : null,
   };
 }
 
@@ -137,6 +210,14 @@ export function withDemandRidership(
             : "dem.note.run",
         vars: { date: when },
       },
+      ...(r.frequency
+        ? [
+            {
+              key: "dem.note.frequency" as const,
+              vars: { n: Object.keys(r.frequency).length, e: r.elasticity ?? 0 },
+            },
+          ]
+        : []),
     ],
   };
 }

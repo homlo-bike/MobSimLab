@@ -3287,6 +3287,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 280 | 300 | 330 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Annual ridership is usually 280–330 times average weekday ridership, as weekends and holidays carry less. |
 
+### Ridership: frequency elasticity (change in a line's riders for a change in its departures)
+
+`benefit.ridership.frequency_elasticity` · unit: elasticity · used by: demand run ridership: lines whose timetable changed since the run
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.3 | 0.5 | 0.7 | documented | secondary | [levinson-fundamentals](#src-levinson-fundamentals) | Levinson and colleagues, Fundamentals of Transportation, 4.1 Transit demand, p. 106, give +0.5 for service frequency, next to −0.3 for the fare. The low and high are an estimate of the spread and are not read from a source (TCRP Report 95 is the primary source to read). A line whose weekday departures changed since the demand run gets its ridership × (departures now / departures in the run) ^ elasticity, until the demand model is run again. |
+
 ### Ridership: a Saturday's riders as a share of a weekday's
 
 `benefit.ridership.saturday_share` · unit: share · used by: multi-year runs (passengers per day type)
@@ -5095,6 +5103,7 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-flyvbjerg-2005-demand"></a>`flyvbjerg-2005-demand` | [Flyvbjerg, Skamris Holm, Buhl: How (in)accurate are demand forecasts in public works projects? The case of transportation. Journal of the American Planning Association 71(2), 131–146 (2005)](https://doi.org/10.1080/01944360508976688) | paywalled | © American Planning Association; numbers cited as facts | 2026-12-01 | none |
 | <a id="src-poole-samuel-2011"></a>`poole-samuel-2011` | [Poole, R. W., Samuel, P. (2011): Transportation mega-projects and risk (Reason Foundation policy brief), p. 9: rail ridership 39 % below forecast on average, costs 45 % over](https://reason.org/) | free | © Reason Foundation; numbers cited as facts | 2026-12-01 | none |
 | <a id="src-arndt-2009-texas-rail"></a>`arndt-2009-texas-rail` | [Arndt, J. C. et al. (2009): Transportation, social and economic impacts of light and commuter rail (Texas Transportation Institute report 0-5652-1): Houston light rail ridership p. 90, San Diego Coaster p. 33](https://tti.tamu.edu/) | free | Public report of the Texas Department of Transportation; numbers cited as facts | 2026-12-01 | none |
+| <a id="src-levinson-fundamentals"></a>`levinson-fundamentals` | [Levinson, D. and colleagues: Fundamentals of Transportation (LibreTexts), 4.1 Transit demand, p. 106: elasticities of transit ridership (fare −0.3, frequency +0.5, travel time −0.6, waiting time −1.2)](https://eng.libretexts.org/) | free | free to read; see the book's licence page | 2026-12-01 | none |
 | <a id="src-tan-makwasha-2010"></a>`tan-makwasha-2010` | [Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)](https://australasiantransportresearchforum.org.au/) | free | © the authors; free to read | 2026-12-01 | none |
 | <a id="src-eu-external-costs-2019"></a>`eu-external-costs-2019` | [Handbook on the external costs of transport, version 2019 – 1.1 (CE Delft for DG MOVE): average and marginal external costs per vehicle-km by mode](https://cedelft.eu/publications/handbook-on-the-external-costs-of-transport-version-2019) | free | © European Union, reuse authorised with acknowledgement (Commission Decision 2011/833/EU) | 2026-11-16 | search-snippet |
 | <a id="src-worldbank-sdr-2016"></a>`worldbank-sdr-2016` | [Discounting Costs and Benefits in Economic Analysis of World Bank Projects (OPSPQ technical note, 9 May 2016): a social discount rate of 6 % for client countries from 3 % growth per person, range 2–10 %](https://documents1.worldbank.org/curated/en/099610503022315638/pdf/IDU02e978a2a023f704c140bb1b082595e67e593.pdf) | free | © World Bank; not World Bank policy | 2026-11-16 | search-snippet |
