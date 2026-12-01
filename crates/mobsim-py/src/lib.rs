@@ -10,7 +10,7 @@ use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use rail_model::Model;
 use rail_plan::LineSpec;
-use rail_sim::capacity::{capacity_run, sweep_headways, sweep_point, CapacityParams};
+use rail_sim::capacity::{capacity_run_until, sweep_headways, sweep_point, CapacityParams};
 use rail_sim::capacity_input::{
     compile_network, example_lines_json, line_summaries, note_texts, parse_lines,
 };
@@ -155,11 +155,34 @@ impl PyCapacityRunner {
     }
 
     /// Purpose: the capacity run of the period (JSON `CapacityParams`; missing fields take their
-    /// defaults). Output: JSON `CapacityRun`. Raises ValueError on invalid settings.
-    fn run(&self, params_json: &str) -> PyResult<String> {
-        let r = capacity_run(&self.model, &self.lines, &params(params_json)?)
+    /// defaults). Output: JSON `CapacityRun`, or None when `should_stop` (a callable without
+    /// arguments, asked between the runs of the kernel) said yes. Raises ValueError on invalid
+    /// settings, and what `should_stop` raises.
+    #[pyo3(signature = (params_json, should_stop=None))]
+    fn run(
+        &self,
+        py: Python<'_>,
+        params_json: &str,
+        should_stop: Option<Py<PyAny>>,
+    ) -> PyResult<Option<String>> {
+        let failed: std::cell::RefCell<Option<PyErr>> = std::cell::RefCell::new(None);
+        let stop = || match &should_stop {
+            None => false,
+            Some(f) => match f.call0(py).and_then(|v| v.is_truthy(py)) {
+                Ok(b) => b,
+                Err(e) => {
+                    *failed.borrow_mut() = Some(e);
+                    true
+                }
+            },
+        };
+        let r = capacity_run_until(&self.model, &self.lines, &params(params_json)?, &stop)
             .map_err(|e| PyValueError::new_err(e.english()))?;
-        serde_json::to_string(&r).map_err(json_err)
+        if let Some(e) = failed.into_inner() {
+            return Err(e);
+        }
+        r.map(|r| serde_json::to_string(&r).map_err(json_err))
+            .transpose()
     }
 
     /// Purpose: the headways the frequency sweep tries for line `line`. Output: JSON list of s.

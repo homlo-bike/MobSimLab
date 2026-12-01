@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -24,8 +25,10 @@ class FakeKernel:
     def notes(self) -> str:
         return json.dumps(["a note"])
 
-    def run(self, params_json: str) -> str:
+    def run(self, params_json: str, should_stop: Callable[[], bool] | None = None) -> str | None:
         self.calls.append(("run", json.loads(params_json)))
+        if should_stop is not None and should_stop():
+            return None
         return json.dumps(
             {
                 "verdict": "over_limit",
@@ -73,6 +76,15 @@ def test_runs_the_period_and_sweeps_like_the_panel() -> None:
     assert not a["sweeping"] and not b["sweeping"]
     assert rec.steps[0] == {"step": "planning"}
     assert {"step": "sweeping", "line": "Line A", "headway_s": 90, "n": 5, "total": 6} in rec.steps
+
+
+def test_a_cancel_stops_the_period_run_itself() -> None:
+    # The kernel asks between its runs; once told to stop it gives nothing and the job ends there.
+    k = FakeKernel()
+    outcome, result = run_capacity(k, {"from_s": 0, "to_s": 3600}, True, Recorder(stop_after=1))
+    assert outcome == "stopped"
+    assert result["run"] is None and result["lines"] == []
+    assert [c[0] for c in k.calls] == ["run"]
 
 
 def test_without_sweep_only_the_period_runs() -> None:
