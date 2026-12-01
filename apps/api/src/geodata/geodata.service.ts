@@ -35,6 +35,7 @@ import { type ProjectActor, ProjectsService } from "../projects/projects.service
 
 import { cutTiles, type DemTile, encodeValues, tileBounds } from "./dem-tiles";
 import { DemUploadError, resampleDem } from "./dem-upload";
+import { type ImportLane, ImportLanes } from "./import-lanes";
 import { type Box, OsmTools } from "./osm-tools";
 import { fetchArea } from "./overpass-import";
 import { type GeodataSettings, geodataDirs, geodataSettings } from "./settings";
@@ -152,7 +153,7 @@ export class GeodataService implements OnApplicationBootstrap {
   private readonly tools: OsmTools;
   private readonly geofabrik: GeofabrikClient;
   private readonly overpass: OverpassClient;
-  private chain: Promise<void> = Promise.resolve();
+  private readonly lanes = new ImportLanes();
   private readonly cancelled = new Set<string>();
   /** One per running import: aborted on Cancel, so a download under way stops at once, not at the next step. */
   private readonly aborts = new Map<string, AbortController>();
@@ -305,7 +306,10 @@ export class GeodataService implements OnApplicationBootstrap {
           }
         : {}),
     });
-    this.enqueue(run.id, () => this.osmJob(run, projectId, { planned: o.planned, regions }));
+    await this.supersedeOsm(projectId, run.id);
+    this.enqueue(run.id, projectId, o.method === "overpass" ? "own" : "shared", () =>
+      this.osmJob(run, projectId, { planned: o.planned, regions }),
+    );
     return run;
   }
 
@@ -333,7 +337,8 @@ export class GeodataService implements OnApplicationBootstrap {
       planned: o.planned,
       upload: { name: o.fileName.slice(0, 200), bytes: size },
     });
-    this.enqueue(run.id, async () => {
+    await this.supersedeOsm(projectId, run.id);
+    this.enqueue(run.id, projectId, "shared", async () => {
       try {
         await this.osmJob(run, projectId, { planned: o.planned, upload: file });
       } finally {
@@ -365,7 +370,8 @@ export class GeodataService implements OnApplicationBootstrap {
       planned: o.planned,
       fromFile: true,
     });
-    this.enqueue(run.id, async () => {
+    await this.supersedeOsm(projectId, run.id);
+    this.enqueue(run.id, projectId, "shared", async () => {
       try {
         await this.osmJob(run, projectId, { planned: o.planned, upload: file, restored: o.source });
       } finally {
@@ -385,7 +391,7 @@ export class GeodataService implements OnApplicationBootstrap {
         `The project area is ${Math.round(km2)} km², more than the ${this.settings.dem.maxAreaKm2} km² an elevation import accepts`,
       );
     const run = await this.insert(actor, projectId, "dem", "copernicus", area, {});
-    this.enqueue(run.id, () => this.demJob(run, projectId));
+    this.enqueue(run.id, projectId, "shared", () => this.demJob(run, projectId));
     return run;
   }
 
@@ -424,7 +430,7 @@ export class GeodataService implements OnApplicationBootstrap {
       accuracyM: o.accuracyM ?? null,
     };
     const run = await this.insert(actor, projectId, "dem_upload", "geotiff", area, options);
-    this.enqueue(run.id, async () => {
+    this.enqueue(run.id, projectId, "shared", async () => {
       try {
         await this.demUploadJob(run, projectId, file, options);
       } finally {
@@ -486,8 +492,8 @@ export class GeodataService implements OnApplicationBootstrap {
 
   // ---- jobs ------------------------------------------------------------------------------------------------
 
-  private enqueue(id: string, job: () => Promise<void>): void {
-    this.chain = this.chain.then(async () => {
+  private enqueue(id: string, projectId: string, lane: ImportLane, job: () => Promise<void>): void {
+    this.lanes.add(projectId, lane, async () => {
       const { rows } = await sql<{ status: ImportStatus }>`
         SELECT status FROM geo.import WHERE id = ${id}`.execute(this.db);
       if (rows[0]?.status !== "queued") return;
@@ -506,7 +512,25 @@ export class GeodataService implements OnApplicationBootstrap {
 
   /** Purpose: wait until every queued import has run (tests). */
   idle(): Promise<void> {
-    return this.chain;
+    return this.lanes.idle();
+  }
+
+  /**
+   * Purpose: cancel the project's OpenStreetMap imports still queued or running when a newer one is asked for:
+   * its data would replace theirs, and the planner who gave up on a slow download and uploaded a file instead
+   * should not wait for that download.
+   */
+  private async supersedeOsm(projectId: string, by: string): Promise<void> {
+    const { rows } = await sql<{ id: string; status: ImportStatus }>`
+      UPDATE geo.import SET status = CASE WHEN status = 'queued' THEN 'cancelled' ELSE status END,
+        finished_at = CASE WHEN status = 'queued' THEN now() ELSE finished_at END
+      WHERE project_id = ${projectId} AND kind = 'osm' AND id <> ${by} AND status IN ('queued', 'running')
+      RETURNING id, status`.execute(this.db);
+    for (const r of rows)
+      if (r.status === "running") {
+        this.cancelled.add(r.id);
+        this.aborts.get(r.id)?.abort();
+      }
   }
 
   private check(id: string): void {

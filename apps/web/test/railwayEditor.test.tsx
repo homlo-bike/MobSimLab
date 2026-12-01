@@ -846,6 +846,85 @@ describe("Railway editor", () => {
     expect(mode.value).toBe("tram");
   });
 
+  it("keeps the mode chosen for new stations and tracks when undo brings an earlier drawing back", async () => {
+    const { map, handlers } = fakeMap();
+    const onDocChange = vi.fn();
+    const editor = (generation: number, initial: Network | null) => (
+      <PlannedModesProvider value={["tram", "regional_rail"]}>
+        <RailwayEditor
+          key={generation}
+          optsKey="test.mode-kept"
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={initial}
+          onDocChange={onDocChange}
+        />
+      </PlannedModesProvider>
+    );
+    const mode = async () =>
+      (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
+    const { rerender } = render(editor(1, null));
+    expect((await mode()).value).toBe("tram");
+    fireEvent.change(await mode(), { target: { value: "regional_rail" } });
+    await waitFor(async () => expect((await mode()).value).toBe("regional_rail"));
+    // Undo back to the empty drawing: the choice stays.
+    rerender(editor(2, null));
+    await waitFor(async () => expect((await mode()).value).toBe("regional_rail"));
+    // Undo back to a drawing saved as a tram network: the next station is still a regional one, and giving the
+    // drawing the choice again is not a change of its own.
+    const tram = sample("tram");
+    const n = tram.stations.length;
+    onDocChange.mockClear();
+    rerender(editor(3, tram));
+    await waitFor(async () => expect((await mode()).value).toBe("regional_rail"));
+    for (const [d] of onDocChange.mock.calls) expect((d as Network).mode).toBe("tram");
+    act(() =>
+      handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] + 0.02 }, point: { x: 0, y: 900 } }),
+    );
+    await waitFor(() => expect((onDocChange.mock.lastCall![0] as Network).stations).toHaveLength(n + 1));
+    const saved = onDocChange.mock.lastCall![0] as Network;
+    expect(saved.mode).toBe("regional_rail");
+    expect(saved.stations[0]!.mode).toBe("tram");
+    expect(saved.stations[n]!.mode ?? saved.mode).toBe("regional_rail");
+  });
+
+  it("offers new tracks electrified like the track drawn last when nothing is remembered", async () => {
+    const { map } = fakeMap();
+    const drawn = sample("tram");
+    const initial = { ...drawn, tracks: drawn.tracks.map((t) => ({ ...t, power: "none" as const })) };
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={initial}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const power = (await screen.findByLabelText("Electrification")) as HTMLSelectElement;
+    expect(power.value).toBe("none");
+  });
+
+  it("starts an empty drawing in the plan's rail mode when the plan changed after it was made", async () => {
+    const { map } = fakeMap();
+    const editor = (planned: string[]) => (
+      <PlannedModesProvider value={planned}>
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+        />
+      </PlannedModesProvider>
+    );
+    const { rerender } = render(editor(["bus", "tram"]));
+    const mode = (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
+    expect(mode.value).toBe("tram");
+    rerender(editor(["regional_rail"]));
+    await waitFor(() => expect(mode.value).toBe("regional_rail"));
+  });
+
   it("says on the map when the railway reaches outside the project area, with the way to the area", async () => {
     const { map } = fakeMap();
     const initial = sample("tram");
@@ -872,6 +951,11 @@ describe("Railway editor", () => {
     expect(onOpenArea).toHaveBeenCalled();
     // A degree each way holds it all.
     rerender(<RailwayEditor {...props} area={[{ ring: box(1) }]} />);
+    expect(screen.queryByText(/The railway reaches outside the project area/)).toBeNull();
+    // Out again: the notice is back, and can be put away so it does not cover the drawing.
+    rerender(<RailwayEditor {...props} area={[{ ring: box(0.00001) }]} />);
+    const notice = await screen.findByText(/The railway reaches outside the project area/);
+    fireEvent.click(within(notice).getByRole("button", { name: "Dismiss" }));
     expect(screen.queryByText(/The railway reaches outside the project area/)).toBeNull();
   });
 
@@ -1277,6 +1361,27 @@ describe("Railway editor", () => {
     expect(screen.queryByRole("button", { name: /Delete track/ })).toBeNull();
   });
 
+  it("leaves no point under the end of a track finished with a double-click", async () => {
+    const onDocChange = vi.fn();
+    const { handlers } = await opened({ onDocChange });
+    fireEvent.click(screen.getByRole("button", { name: /^Track/ }));
+    const at = (dx: number) => ({
+      lngLat: { lng: ORIGIN[0] + dx, lat: ORIGIN[1] },
+      point: { x: dx * 1e5, y: 0 },
+    });
+    act(() => handlers.get("click")!(at(0)));
+    act(() => handlers.get("click")!(at(0.003)));
+    // A double-click is two clicks and then the double-click itself.
+    act(() => handlers.get("click")!(at(0.006)));
+    act(() => handlers.get("click")!(at(0.006)));
+    act(() => handlers.get("dblclick")!({ ...at(0.006), preventDefault() {} }));
+    await waitFor(() => expect(onDocChange).toHaveBeenCalled());
+    const track = (onDocChange.mock.lastCall![0] as Network).tracks[0]!;
+    expect(track.points).toHaveLength(1);
+    const end = track.end as { x: number; y: number };
+    expect(Math.hypot(track.points[0]!.x - end.x, track.points[0]!.y - end.y)).toBeGreaterThan(100);
+  });
+
   it("names a station placed beside a bus stop after it, and a far one uniquely", async () => {
     publishPlaces("street", [
       { id: "street:1", name: "Harbour", lonlat: [ORIGIN[0] + 0.001, ORIGIN[1]] },
@@ -1445,6 +1550,8 @@ describe("Railway editor", () => {
     const track = saved!.tracks[0]!;
     expect(track.end?.type).toBe("free");
     expect(track.points.length).toBeGreaterThan(0);
+    // And it is said, so the track does not end unnoticed.
+    expect(screen.getByText(/The track drawn so far was saved/)).toBeTruthy();
   });
 
   it("imports the lines of a GeoJSON file as tracks with the settings for new tracks (#324)", async () => {

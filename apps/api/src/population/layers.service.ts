@@ -58,7 +58,7 @@ export interface PopulationSettings {
   maxUploadBytes: number;
   /** Most features (cells with people, zones, points) one layer may hold (default 2,000,000). */
   maxFeatures: number;
-  /** Largest project area a grid is imported for, km² (default 10,000). */
+  /** Largest project area a grid is imported for, km² (default 50,000, as for map data and elevation). */
   maxAreaKm2: number;
 }
 
@@ -74,7 +74,7 @@ export function populationSettings(env: NodeJS.ProcessEnv = process.env): Popula
   return {
     maxUploadBytes: int(env.MOBSIMLAB_POPULATION_UPLOAD_MB, 200, 2_000) * 1024 * 1024,
     maxFeatures: int(env.MOBSIMLAB_POPULATION_MAX_FEATURES, 2_000_000, 20_000_000),
-    maxAreaKm2: int(env.MOBSIMLAB_POPULATION_MAX_AREA_KM2, 10_000, 1_000_000),
+    maxAreaKm2: int(env.MOBSIMLAB_POPULATION_MAX_AREA_KM2, 50_000, 1_000_000),
   };
 }
 

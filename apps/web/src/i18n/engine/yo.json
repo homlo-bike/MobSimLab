@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} kọjá òpin ojú irin.",
   "rail.switch.too_close": "{name}: àwọn ojú irin jìnnà sí ara wọn ní {spacing}, wọ́n súnmọ́ jù fún ẹsẹ̀ àwọn ìyípadà ojú irin àkójọ láti pàdé. Lo ìyípadà ojú irin tó tẹ́jú jù, tàbí mú ìjìnnà ojú irin gbòòrò sí i.",
   "rail.switch.unknown_element": "Èròjà àkójọ tí a kò mọ̀: {element}.",
+  "rail.terrain.cutting": "Láti dúró láàrin ìdàgẹ̀rẹ̀ tó pọ̀ jù lọ ti {max}, ojú irin yìí gba inú ilẹ̀ tí a gé tó jìn tó {height} kọjá, fún àpapọ̀ {length} (ibi tó jìn jù ní km {at}). Àwọn gíga wá láti inú àwòṣe ojú ilẹ̀, nítorí náà àwọn nọ́ńbà náà jẹ́ ìfojúdíwọ̀n; ilẹ̀ gígé tó jìn lè jẹ́ ihò abẹ́lẹ̀.",
+  "rail.terrain.embankment": "Láti dúró láàrin ìdàgẹ̀rẹ̀ tó pọ̀ jù lọ ti {max}, ojú irin yìí gba orí òkìtì ilẹ̀ tó ga tó {height} kọjá, fún àpapọ̀ {length} (ibi tó ga jù ní km {at}). Àwọn gíga wá láti inú àwòṣe ojú ilẹ̀, nítorí náà àwọn nọ́ńbà náà jẹ́ ìfojúdíwọ̀n; òkìtì ilẹ̀ gíga lè jẹ́ afárá.",
   "rail.terrain.station_height": "{station} tẹ́jú pẹ̀lú ojú irin rẹ̀ ní {rail} lókè ìpele òkun; ilẹ̀ lẹ́gbẹ̀ẹ́ rẹ̀ wà láàrin {low} àti {high}.",
   "rail.terrain.station_street_falls": "{height} Ní ìpele òpópónà, ilẹ̀ ń rẹlẹ̀ ní {fall} lẹ́gbẹ̀ẹ́ ibùdó náà, nítorí náà a gbọ́dọ̀ tún ìtẹ́jú títì yí i ká ṣe ní tó {regrade}. Sún ibùdó náà sí ilẹ̀ tó tẹ́jú jù tàbí kọ́ ọ sórí afárá tàbí sí abẹ́ ilẹ̀.",
   "rail.terrain.steep_ground": "Ilẹ̀ dàgẹ̀rẹ̀ tó báyìí níbí. Yí ìpele padà (orí afárá tàbí abẹ́ ilẹ̀) tàbí tọ ojú irin lẹ́gbẹ̀ẹ́ ìdàgẹ̀rẹ̀ náà. Gíga wá láti àwòṣe ojú ilẹ̀, nítorí náà àwọn ilé àti igi ṣì lè hàn nínú rẹ̀.",

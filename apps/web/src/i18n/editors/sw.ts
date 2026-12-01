@@ -357,6 +357,7 @@ export const editorsSw = {
   "rail.under.station": "Stesheni",
   "rail.say.missedStationEnd":
     "Bofya hasa kwenye mwisho wa stesheni ili kuunganisha reli hapo. Kuza ramani ikiwa ni vigumu kugusa ncha.",
+  "rail.say.trackFinished": "Njia iliyochorwa hadi sasa imehifadhiwa, kwa sababu zana nyingine imechaguliwa.",
   "rail.say.clickTrackSignal": "Bofya kwenye reli, reli ya stesheni au tawi la swichi kuweka ishara.",
   "rail.signalsReset": "Ishara zimerudishwa kwa zile zilizotengenezwa kutoka kwenye usanifu.",
   "rail.noiseFlows": "Treni kwa saa kwenye kila reli (huduma ya mfano hadi njia za reli zichorwe)",

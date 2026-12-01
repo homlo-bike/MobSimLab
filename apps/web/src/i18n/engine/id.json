@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} melewati ujung rel.",
   "rail.switch.too_close": "{name}: jarak antarrel {spacing}, terlalu dekat bagi kaki-kaki wesel katalog untuk bertemu. Gunakan wesel yang lebih landai, atau perlebar jarak antarsumbu rel.",
   "rail.switch.unknown_element": "Elemen katalog tidak dikenal: {element}.",
+  "rail.terrain.cutting": "Agar tetap dalam kelandaian maksimum {max}, jalur ini berada di galian sedalam hingga {height}, sepanjang total {length} (terdalam di km {at}). Ketinggian berasal dari model permukaan, jadi angkanya kasar; galian yang dalam bisa berupa terowongan.",
+  "rail.terrain.embankment": "Agar tetap dalam kelandaian maksimum {max}, jalur ini berada di atas timbunan setinggi hingga {height}, sepanjang total {length} (tertinggi di km {at}). Ketinggian berasal dari model permukaan, jadi angkanya kasar; timbunan yang tinggi bisa berupa jembatan.",
   "rail.terrain.station_height": "{station} datar dengan relnya pada {rail} di atas permukaan laut; tanah di sepanjangnya berada di antara {low} dan {high}.",
   "rail.terrain.station_street_falls": "{height} Di permukaan jalan, tanah turun {fall} sepanjang stasiun, sehingga jalan di sekitarnya harus diratakan ulang hingga {regrade}. Pindahkan stasiun ke tanah yang lebih datar atau bangun sebagai stasiun layang atau bawah tanah.",
   "rail.terrain.steep_ground": "Tanah di sini securam ini. Ubah level (layang atau bawah tanah) atau arahkan rel mengikuti lereng. Ketinggian berasal dari model permukaan, sehingga bangunan dan pohon masih dapat terlihat di dalamnya.",

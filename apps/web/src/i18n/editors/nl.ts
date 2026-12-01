@@ -362,6 +362,8 @@ export const editorsNl = {
   "rail.under.station": "Station",
   "rail.say.missedStationEnd":
     "Klik precies op een stationseinde om het spoor daar aan te sluiten. Zoom in als de einden moeilijk te raken zijn.",
+  "rail.say.trackFinished":
+    "Het tot nu toe getekende spoor is opgeslagen, omdat een ander gereedschap is gekozen.",
   "rail.say.clickTrackSignal": "Klik op een spoor, stationsspoor of wisseltak om een sein te plaatsen.",
   "rail.signalsReset": "Seinen teruggezet naar de uit het ontwerp gegenereerde.",
   "rail.noiseFlows": "Treinen per uur op elk spoor (voorbeelddienst tot er lijnen getekend zijn)",

@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} hattın sonunu aşıyor.",
   "rail.switch.too_close": "{name}: hatlar arası mesafe {spacing}; katalog makaslarının kollarının buluşması için çok yakın. Daha yatık bir makas kullanın veya hat aralığını genişletin.",
   "rail.switch.unknown_element": "Bilinmeyen katalog öğesi: {element}.",
+  "rail.terrain.cutting": "En büyük eğim olan {max} değerini aşmamak için bu hat, toplam {length} boyunca {height} derinliğe varan bir yarmada ilerliyor (en derin yer km {at}). Yükseklikler bir yüzey modelinden geldiği için rakamlar kabadır; derin bir yarma tünel olabilir.",
+  "rail.terrain.embankment": "En büyük eğim olan {max} değerini aşmamak için bu hat, toplam {length} boyunca {height} yüksekliğe varan bir dolguda ilerliyor (en yüksek yer km {at}). Yükseklikler bir yüzey modelinden geldiği için rakamlar kabadır; yüksek bir dolgu köprü olabilir.",
   "rail.terrain.station_height": "{station} düz; rayları deniz seviyesinden {rail} yüksekte. Boyunca zemin {low} ile {high} arasında.",
   "rail.terrain.station_street_falls": "{height} Cadde seviyesinde zemin istasyon boyunca {fall} düşüyor, bu yüzden çevresindeki sokağın {regrade} kadar yeniden kotlandırılması gerekiyor. İstasyonu daha düz bir zemine taşıyın veya viyadük ya da yeraltı yapın.",
   "rail.terrain.steep_ground": "Zemin burada bu kadar dik. Seviyeyi değiştirin (viyadük veya yeraltı) ya da hattı yamaç boyunca götürün. Yükseklikler bir yüzey modelinden gelir, bu yüzden binalar ve ağaçlar yine de görünebilir.",

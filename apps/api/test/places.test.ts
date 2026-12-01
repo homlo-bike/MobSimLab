@@ -99,6 +99,33 @@ describe("place search route", () => {
     await app.close();
   });
 
+  it("puts towns and regions first when the search is for an area", async () => {
+    const street = { ...HB, properties: { ...HB.properties, name: "Kiswah Street", osm_key: "highway" } };
+    const town = { ...ZURICH, properties: { ...ZURICH.properties, name: "Al-Kiswa" } };
+    const calls: string[] = [];
+    const fetchImpl = (async (url: string | URL) => {
+      calls.push(String(url));
+      // Among everything, the street nearby wins; the town is only found when settlements are asked for.
+      const features = String(url).includes("layer=city") ? [town] : [street];
+      return new Response(JSON.stringify({ type: "FeatureCollection", features }), { status: 200 });
+    }) as typeof fetch;
+    const client = new PhotonClient({ fetchImpl, sleep: async () => {}, endpoint: "https://photon.test" });
+    const mod = await Test.createTestingModule({ imports: [PlacesModule] })
+      .overrideProvider(PhotonClient)
+      .useValue(client)
+      .compile();
+    const app = mod.createNestApplication();
+    await app.init();
+    const names = async (path: string) =>
+      (await request(app.getHttpServer()).get(path).expect(200)).body.places.map(
+        (p: { name: string }) => p.name,
+      );
+    expect(await names("/api/places/search?q=Al+Kiswah&areas=1")).toEqual(["Al-Kiswa", "Kiswah Street"]);
+    expect(await names("/api/places/search?q=Al+Kiswah")).toEqual(["Kiswah Street"]);
+    expect(calls.filter((c) => c.includes("layer=")).length).toBe(1);
+    await app.close();
+  });
+
   it("passes an unavailable service on as 502", async () => {
     const { client } = fakePhoton(500);
     const mod = await Test.createTestingModule({ imports: [PlacesModule] })

@@ -397,6 +397,7 @@ export const editorsPl = {
   "rail.under.station": "Stacja",
   "rail.say.missedStationEnd":
     "Kliknij dokładnie koniec stacji, aby połączyć z nim tor. Przybliż mapę, jeśli trudno trafić w końce.",
+  "rail.say.trackFinished": "Narysowany dotąd tor został zapisany, ponieważ wybrano inne narzędzie.",
   "rail.say.clickTrackSignal":
     "Kliknij tor, tor stacyjny lub kierunek zwrotny rozjazdu, aby umieścić sygnalizator.",
   "rail.signalsReset": "Przywrócono sygnalizatory wygenerowane z projektu.",

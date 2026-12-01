@@ -139,9 +139,27 @@ export function groupOf(id: string, places: readonly NamedPlace[], radiusM: numb
   return group;
 }
 
-/** Pick the localised name if there is one: name:<lang>, then name, then name:en. */
+/** The languages of the page written in Latin letters. */
+const LATIN_LANGUAGES = new Set("de en es fr ha id ig it nl pl pt sw tr uz vi yo zu".split(" "));
+const LATIN_LETTER = /\p{Script=Latin}/u;
+
+/** Purpose: whether a reader of `language` reads Latin letters and `name` has none (an Arabic or Chinese name). */
+export function inAnotherScript(name: string, language?: string): boolean {
+  return !!language && LATIN_LANGUAGES.has(language.split("-")[0]!.toLowerCase()) && !LATIN_LETTER.test(name);
+}
+
+/**
+ * Pick the localised name if there is one: name:<lang>, then name, then name:en. A reader of a language in Latin
+ * letters gets the name in Latin letters where the map has one (name:latin, int_name, name:en) before a local name
+ * in another script: a station was named "منطقة زهران" in the English page (Syria test, bug 46).
+ */
 export function localName(f: NameFeature, language?: string): string | null {
-  const n = (language && f.names[`name:${language}`]) || f.name || f.names["name:en"] || "";
+  const own = language && f.names[`name:${language}`];
+  const latin =
+    !own && inAnotherScript(f.name, language)
+      ? f.names["name:latin"] || f.names["int_name"] || f.names["name:en"]
+      : "";
+  const n = own || latin || f.name || f.names["name:en"] || "";
   return n.trim() || null;
 }
 
@@ -188,7 +206,9 @@ export function suggestNames(
       priority: priority.intersection,
       ...(district ? { qualifier: district.name } : {}),
     });
-  candidates.sort((x, y) => x.priority - y.priority || x.distanceM - y.distanceM);
+  // A name the reader cannot read comes after every name they can: the map had it in the local script only.
+  const unread = (c: NameSuggestion) => (inAnotherScript(c.name, options.language) ? 1 : 0);
+  candidates.sort((x, y) => unread(x) - unread(y) || x.priority - y.priority || x.distanceM - y.distanceM);
   const seen = new Set<string>();
   return candidates.filter((c) => {
     const k = normaliseName(c.name);

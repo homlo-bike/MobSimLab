@@ -369,6 +369,7 @@ export const editorsEn = {
   "rail.under.station": "Station",
   "rail.say.missedStationEnd":
     "Click right on a station end to join the track to it. Zoom in if the ends are hard to hit.",
+  "rail.say.trackFinished": "The track drawn so far was saved, because another tool was chosen.",
   "rail.say.clickTrackSignal": "Click on a track, station track or switch leg to place a signal.",
   "rail.signalsReset": "Signals reset to the ones generated from the design.",
   "rail.noiseFlows": "Trains per hour on each track (sample service until rail lines are drawn)",

@@ -332,6 +332,7 @@ export const editorsKo = {
   "rail.under.station": "역",
   "rail.say.missedStationEnd":
     "선로를 연결하려면 역의 끝을 정확히 클릭하세요. 끝을 맞히기 어려우면 확대하세요.",
+  "rail.say.trackFinished": "다른 도구를 선택했으므로 지금까지 그린 선로를 저장했습니다.",
   "rail.say.clickTrackSignal": "선로, 역 선로 또는 분기기의 분기 측을 클릭해 신호기를 배치하세요.",
   "rail.signalsReset": "신호기를 설계에서 생성한 상태로 되돌렸습니다.",
   "rail.noiseFlows": "선로별 시간당 열차 수(철도 계통을 그리기 전까지는 가정 운행)",

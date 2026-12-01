@@ -6,9 +6,13 @@ import { layerFraction, layerJobKey, layerStepIndex, layerStepText } from "../po
 import type { GeodataApi, GeodataStatus, ImportRun } from "./api";
 import { importBusy, importProgress } from "./MapDataPanel";
 
-/** How often a running import is followed, and how often the project looks for one started elsewhere. */
+/**
+ * How often a running import is followed, and how often the project looks for one started elsewhere (by another
+ * member or an agent). Imports started on this page are followed at once, so the idle look is seldom, and not at
+ * all while the page is in the background (Syria test, bug 16: two requests every half minute on an idle page).
+ */
 const BUSY_MS = 2_000;
-const IDLE_MS = 30_000;
+const IDLE_MS = 120_000;
 
 /** One running import in the bottom bar. */
 function ImportJob({ run }: { run: ImportRun }) {
@@ -57,7 +61,10 @@ export function ImportsWatcher({ api, population }: { api: GeodataApi; populatio
   useEffect(() => {
     let live = true;
     const timer = setTimeout(
-      () =>
+      () => {
+        // In the background and nothing running: look again later, without asking the server.
+        if (status !== null && !busy && typeof document !== "undefined" && document.hidden)
+          return setStatus({ ...status });
         void Promise.all([
           api.status().catch(() => status?.geo ?? null),
           population
@@ -66,7 +73,8 @@ export function ImportsWatcher({ api, population }: { api: GeodataApi; populatio
                 () => status?.population ?? [],
               )
             : Promise.resolve([]),
-        ]).then(([geo, pop]) => live && setStatus({ geo, population: pop })),
+        ]).then(([geo, pop]) => live && setStatus({ geo, population: pop }));
+      },
       status === null ? 0 : busy ? BUSY_MS : IDLE_MS,
     );
     return () => {

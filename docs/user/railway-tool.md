@@ -94,13 +94,15 @@ Once a drawing has tracks or stations, the tool loads the ground heights under t
 - The rail top is the ground plus the height of the track's level: street level, elevated +1 or +2, underground −1 or −2, or an open cutting (Cut) half as deep as −1. Along a ramp it changes from one level to the other. The gradient follows from the rail top.
 - An **open cutting** is a trench below the street without a roof, such as the stretches between tunnels on an old railway alignment. It is drawn open on the map, streets and street-level tracks cross it on bridges (no level crossings), and the cost estimate prices it as an open cutting rather than a tunnel.
 - **Stations are always level.** Their rails sit at the average ground height under the station, plus the station's level. A track that starts or ends at a station, or at a switch on another track, meets that height exactly. It takes up the difference over a length that uses half the mode's maximum gradient.
+- **A railway off the street keeps within its maximum gradient.** Metro, commuter, regional, long-distance and high-speed track is built with cuttings and embankments, so its rail top does not follow every rise of the ground: it stays as near the ground as the mode's maximum gradient allows. The checks then note, once per track, how deep its cuttings and how high its embankments are and over what length. A deep cutting may in fact be a tunnel and a high embankment a bridge; change the track's level there if so. A tram or light rail track runs in the street and follows the ground.
 
 Select a track to see its profile: the rail top and the ground, the height range, and the steepest gradient against the mode's maximum. Select a station to see its rail height and the ground along it. The track topology for operations carries the gradients, so running times include them.
 
 The checks report:
 
-- **Too steep:** track steeper than the mode's maximum gradient (warning). This is either because of the ground, or because a level station or switch has to be met close by.
-- **Off the ground:** street-level track more than 1 m above or below the ground where it meets a level station or switch (warning). The street has to be regraded there.
+- **Too steep:** track steeper than the mode's maximum gradient (warning). For a tram or light rail track this is either because of the ground, or because a level station or switch has to be met close by. For other railways it is reported only where the two ends of a track are fixed at heights further apart than the gradient allows over its length.
+- **Off the ground:** street-level tram or light rail track more than 1 m above or below the ground where it meets a level station or switch (warning). The street has to be regraded there.
+- **Cuttings and embankments:** for other railways, a note per track with the deepest cutting and the highest embankment that keeping within the maximum gradient needs, and their length (information).
 - **Station on a slope:** a street-level station where the ground falls more than 2 m along it (warning). Every station also gets a note with its height.
 
 Heights are accurate to about ±4 m. Without heights, because they have not loaded or the area is outside coverage, tracks keep the flat-ground ramps.

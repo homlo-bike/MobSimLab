@@ -361,6 +361,7 @@ export const editorsPt = {
   "rail.under.station": "Estação",
   "rail.say.missedStationEnd":
     "Clique exatamente numa extremidade da estação para ligar a via a ela. Aproxime o mapa se for difícil acertar nas extremidades.",
+  "rail.say.trackFinished": "A via desenhada até aqui foi guardada, porque foi escolhida outra ferramenta.",
   "rail.say.clickTrackSignal":
     "Clique em uma via, uma via de estação ou um ramo de AMV para colocar um sinal.",
   "rail.signalsReset": "Sinais redefinidos para os gerados a partir do projeto.",

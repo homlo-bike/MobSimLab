@@ -333,6 +333,7 @@ export const editorsIg = {
   "rail.under.station": "Ọdụ",
   "rail.say.missedStationEnd":
     "Pịa kpọmkwem n'otu nsọtụ ọdụ ụgbọ oloko iji jikọọ ụzọ ígwè ahụ ebe ahụ. Bulie maapụ ma ọ bụrụ na ọ na-esiri ike ịpịa nsọtụ ndị ahụ.",
+  "rail.say.trackFinished": "E chekwara ụzọ e sere ruo ugbu a, n'ihi na a họọrọ ngwá ọrụ ọzọ.",
   "rail.say.clickTrackSignal": "Pịa ụzọ ígwè, ụzọ ígwè ọdụ ma ọ bụ alaka ihe ntụgharị iji tinye akara.",
   "rail.signalsReset": "Eweghachila akara na ndị emepụtara site na nhazi.",
   "rail.noiseFlows": "Ụgbọ oloko kwa elekere n'ụzọ ígwè ọ bụla (ọrụ ọmụmaatụ ruo mgbe e sere ahịrị ụzọ ígwè)",

@@ -335,6 +335,7 @@ export const editorsJa = {
   "rail.under.station": "駅",
   "rail.say.missedStationEnd":
     "線路をつなぐには駅の端を正確にクリックしてください。端をクリックしにくい場合は拡大してください。",
+  "rail.say.trackFinished": "別のツールが選ばれたため、ここまで描いた線路を保存しました。",
   "rail.say.clickTrackSignal": "線路、駅の線路、または分岐器の分岐側をクリックして信号機を配置します。",
   "rail.signalsReset": "信号機を設計から生成した状態に戻しました。",
   "rail.noiseFlows": "各線路の1時間あたりの列車本数（鉄道系統を描くまでは仮の運行）",

@@ -27,7 +27,10 @@ export interface OverpassOptions {
    * for a map tile is answered within it, before a reverse proxy gives up on the request.
    */
   deadlineMs?: number;
-  /** How long a server that ran a request into the deadline is not asked again, ms (default one minute). */
+  /**
+   * How long a server that ran a request into the deadline is not asked again, ms (default one minute); twice as
+   * long each time in a row, up to a quarter of an hour. After it, one request tries the server.
+   */
   slowForMs?: number;
   fetchImpl: typeof fetch;
   sleep: (ms: number) => Promise<void>;
@@ -63,6 +66,9 @@ const UNREACHABLE = new Set(["ECONNREFUSED", "EHOSTUNREACH", "ENETUNREACH", "ENO
 /** How long a server that could not be reached is not asked again, ms. */
 const UNREACHABLE_FOR_MS = 60_000;
 
+/** Longest a server that keeps running requests into the deadline is not asked again, ms. */
+const SLOW_FOR_MAX_MS = 15 * 60_000;
+
 /** Purpose: the error code of a failed connection, from fetch's error or its causes. */
 function connectionCode(e: unknown): string | null {
   for (let c: unknown = e, depth = 0; c && depth < 4; depth++) {
@@ -89,6 +95,10 @@ export class OverpassClient {
   private slowUntil = 0;
   /** When the server last answered a request. */
   private lastAnswer = 0;
+  /** How many times in a row the server ran a request into the deadline without answering anything. */
+  private slowStreak = 0;
+  /** Whether one request is trying a server that was too slow last time. */
+  private probing = false;
 
   constructor(options: Partial<OverpassOptions> = {}) {
     this.o = {
@@ -123,16 +133,34 @@ export class OverpassClient {
           "later, or import the area's OpenStreetMap data into the project (Map data) so it is read from there.",
         503,
       );
+    // After the pause one request tries the server; the others are answered at once until it is back. Without
+    // this, every pause ended with a whole screen of tiles waiting through the deadline again (Syria test, bug 15).
+    const probe = this.slowStreak > 0;
+    if (probe && this.probing)
+      throw new OverpassError(
+        `OpenStreetMap's Overpass service did not answer within ${seconds} s a moment ago and is being tried ` +
+          "again now. Try again later, or import the area's OpenStreetMap data into the project (Map data) so " +
+          "it is read from there.",
+        503,
+      );
+    if (probe) this.probing = true;
     const started = Date.now();
     const late = new AbortController();
     const timer = setTimeout(() => late.abort(), this.o.deadlineMs);
     try {
-      return await this.attempts(query, signal ? AbortSignal.any([signal, late.signal]) : late.signal);
+      const body = await this.attempts(query, signal ? AbortSignal.any([signal, late.signal]) : late.signal);
+      this.slowStreak = 0;
+      return body;
     } catch (e) {
       // Past the deadline: OpenStreetMap is too slow now; the caller is told at once, not asked to retry.
       if (late.signal.aborted && !signal?.aborted) {
         // No answer to anything since this request began: the server is slow, not just this request's turn late.
-        if (this.lastAnswer < started) this.slowUntil = Date.now() + (this.o.slowForMs ?? UNREACHABLE_FOR_MS);
+        // Each time in a row, the pause before the next try is twice as long, up to a quarter of an hour.
+        if (this.lastAnswer < started) {
+          const pause = (this.o.slowForMs ?? UNREACHABLE_FOR_MS) * 2 ** Math.min(this.slowStreak, 4);
+          this.slowStreak++;
+          this.slowUntil = Date.now() + Math.min(pause, SLOW_FOR_MAX_MS);
+        }
         throw new OverpassError(
           `OpenStreetMap's Overpass service did not answer within ${seconds} s. ` +
             "It is busy or slow right now: try again later, or import the area's OpenStreetMap data into the " +
@@ -143,6 +171,7 @@ export class OverpassClient {
       throw e;
     } finally {
       clearTimeout(timer);
+      if (probe) this.probing = false;
     }
   }
 

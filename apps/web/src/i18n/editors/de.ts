@@ -370,6 +370,8 @@ export const editorsDe = {
   "rail.under.station": "Bahnhof",
   "rail.say.missedStationEnd":
     "Klicken Sie genau auf ein Bahnhofsende, um das Gleis dort anzuschließen. Zoomen Sie hinein, wenn die Enden schwer zu treffen sind.",
+  "rail.say.trackFinished":
+    "Das bisher gezeichnete Gleis wurde gespeichert, weil ein anderes Werkzeug gewählt wurde.",
   "rail.say.clickTrackSignal":
     "Klicken Sie auf ein Gleis, ein Bahnhofsgleis oder einen Weichenstrang, um ein Signal zu setzen.",
   "rail.signalsReset": "Signale auf die aus dem Entwurf erzeugten zurückgesetzt.",

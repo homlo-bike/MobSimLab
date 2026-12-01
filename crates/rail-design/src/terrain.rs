@@ -25,7 +25,7 @@ use crate::design::Design;
 use crate::geom::{at_s, nearest, P2};
 use crate::issue::{fmt_m, msg, Issue};
 use crate::model::{Anchor, Level};
-use crate::params::ModeParams;
+use crate::params::{ModeParams, RailMode};
 use std::collections::BTreeMap;
 
 /// Size of a terrain tile, degrees of longitude and latitude.
@@ -475,6 +475,99 @@ pub fn profiles(dz: &mut Design, terrain: &Terrain) {
     dz.heights = h;
 }
 
+/// Purpose: a rail top as near to `z` as the maximum gradient `g` (m per m) allows: half way between
+/// the highest profile under `z` and the lowest above it that keep within the gradient. A fixed height
+/// at an end (a station, a switch) is met exactly.
+/// Output: None when the two fixed heights are further apart than the gradient allows over the
+/// track's length; the profile then stays as it is and its steep stretches are reported.
+fn within_gradient(
+    s: &[f64],
+    z: &[f64],
+    g: f64,
+    z0: Option<f64>,
+    z1: Option<f64>,
+) -> Option<Vec<f64>> {
+    let n = z.len();
+    let len = *s.last()?;
+    if let (Some(a), Some(b)) = (z0, z1) {
+        if (b - a).abs() > g * len {
+            return None;
+        }
+    }
+    let (mut lo, mut hi) = (z.to_vec(), z.to_vec());
+    for i in 1..n {
+        let d = g * (s[i] - s[i - 1]);
+        lo[i] = lo[i].min(lo[i - 1] + d);
+        hi[i] = hi[i].max(hi[i - 1] - d);
+    }
+    for i in (0..n.saturating_sub(1)).rev() {
+        let d = g * (s[i + 1] - s[i]);
+        lo[i] = lo[i].min(lo[i + 1] + d);
+        hi[i] = hi[i].max(hi[i + 1] - d);
+    }
+    Some(
+        (0..n)
+            .map(|i| {
+                let mut r = (lo[i] + hi[i]) / 2.0;
+                // Within reach of the fixed heights at the ends.
+                for (fixed, d) in [(z0, s[i]), (z1, len - s[i])] {
+                    if let Some(f) = fixed {
+                        r = r.clamp(f - g * d, f + g * d);
+                    }
+                }
+                r
+            })
+            .collect(),
+    )
+}
+
+/// Purpose: say what keeping within the maximum gradient costs a track at ground level: one note for
+/// its cuttings and one for its embankments, each with the greatest depth or height and the length in
+/// all. Differences within the mode's tolerance for ground-level track are left out.
+fn earthworks(
+    g: &TrackGeo,
+    id: u32,
+    s: &[f64],
+    rail: &[f64],
+    ground: &[f64],
+    p: &ModeParams,
+    issues: &mut Vec<Issue>,
+) {
+    let tol = p.terrain_street_level_tolerance_m;
+    for (key, sign) in [
+        ("rail.terrain.cutting", -1.0),
+        ("rail.terrain.embankment", 1.0),
+    ] {
+        let (mut worst, mut length) = (None::<usize>, 0.0);
+        for i in 0..s.len() {
+            let off = sign * (rail[i] - ground[i]);
+            if g.level_at(s[i]) != Some(Level::Street) || off <= tol {
+                continue;
+            }
+            length += if i + 1 < s.len() {
+                s[i + 1] - s[i]
+            } else {
+                0.0
+            };
+            if worst.is_none_or(|w| off > sign * (rail[w] - ground[w])) {
+                worst = Some(i);
+            }
+        }
+        let Some(w) = worst else {
+            continue;
+        };
+        issues.push(Issue::info(
+            crate::issue::Msg::new(key)
+                .arg("height", format!("{:.1} m", (rail[w] - ground[w]).abs()))
+                .arg("length", fmt_m(length.max(PROFILE_STEP_M)))
+                .arg("at", format!("{:.2}", s[w] / 1000.0))
+                .arg("max", format!("{:.1} ‰", p.max_gradient_permille)),
+            Some(at_s(&g.centre, s[w]).p),
+            Some(id),
+        ));
+    }
+}
+
 #[allow(clippy::type_complexity)]
 fn track_profile(
     dz: &Design,
@@ -523,6 +616,16 @@ fn track_profile(
             *r += d1;
         }
     }
+    // A railway off the street is built with cuttings and embankments: its rail top keeps within the
+    // maximum gradient instead of following every rise of the ground model, which beside a cutting or
+    // an embankment is not the height of the line (Syria test, bug 23: hundreds of gradients of 40 to
+    // 580 ‰ on existing formation). A tram or light rail line runs in the street and follows it.
+    let street_running = matches!(dz.track_mode(id), RailMode::Tram | RailMode::LightRail);
+    if !street_running {
+        if let Some(limited) = within_gradient(&s, &rail, p.max_gradient(), z0, z1) {
+            rail = limited;
+        }
+    }
     let grade: Vec<f64> = s
         .windows(2)
         .zip(rail.windows(2))
@@ -569,7 +672,10 @@ fn track_profile(
 
     // Street-level track lifted off or sunk into the ground by the tie-ins.
     let tol = p.terrain_street_level_tolerance_m;
-    let mut i = 0;
+    if !street_running {
+        earthworks(g, id, &s, &rail, &sm, p, issues);
+    }
+    let mut i = if street_running { 0 } else { s.len() };
     while i < s.len() {
         let off = rail[i] - sm[i];
         let street = g.level_at(s[i]) == Some(Level::Street);
@@ -661,6 +767,11 @@ mod tests {
 
     /// A design on ground rising east at `per_mille`.
     fn on_ground(net: &crate::model::Network, per_mille: f64) -> Design {
+        on_heights(net, &|p| 100.0 + per_mille / 1000.0 * p.x)
+    }
+
+    /// A design on ground of the height `ground` gives each point (local metres).
+    fn on_heights(net: &crate::model::Network, ground: &dyn Fn(P2) -> f64) -> Design {
         let none = BTreeMap::new();
         let mut t = Terrain::new();
         let mut dz = crate::design::build_with_terrain(net, None, &[], &[], &none, &t);
@@ -672,9 +783,7 @@ mod tests {
             for (x, y) in want {
                 let h: Vec<Option<f64>> = Terrain::tile_points(x, y)
                     .iter()
-                    .map(|[lon, lat]| {
-                        Some(100.0 + per_mille / 1000.0 * dz.proj.to_xy(*lon, *lat).x)
-                    })
+                    .map(|[lon, lat]| Some(ground(dz.proj.to_xy(*lon, *lat))))
                     .collect();
                 t.add_tile(x, y, &h).unwrap();
             }
@@ -753,6 +862,63 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.text.contains("has to be regraded")));
+    }
+
+    #[test]
+    fn a_profile_within_the_gradient_meets_its_fixed_ends() {
+        let s: Vec<f64> = (0..101).map(|i| i as f64 * 10.0).collect();
+        // Level ground with a 12 m ridge 200 m wide in the middle: its sides rise at 120 ‰.
+        let z: Vec<f64> = s
+            .iter()
+            .map(|x| 50.0 + (12.0 - (x - 500.0).abs() * 0.12).max(0.0))
+            .collect();
+        let r = within_gradient(&s, &z, 0.02, Some(50.0), Some(51.0)).unwrap();
+        assert!((r[0] - 50.0).abs() < 1e-9 && (r[100] - 51.0).abs() < 1e-9);
+        for w in r.windows(2) {
+            assert!((w[1] - w[0]).abs() <= 0.02 * 10.0 + 1e-9);
+        }
+        // Through the ridge, not over it: half cutting, half embankment on the way up to it.
+        assert!(r[50] > 55.0 && r[50] < 59.0, "{}", r[50]);
+        assert!(r.iter().zip(&z).all(|(a, b)| (a - b).abs() <= 6.5));
+        // Ends further apart than the gradient allows: left as it is, to be reported.
+        assert!(within_gradient(&s, &z, 0.02, Some(50.0), Some(80.0)).is_none());
+    }
+
+    #[test]
+    fn a_railway_cuts_through_a_ridge_and_a_tram_climbs_it() {
+        use crate::params::RailMode;
+        let ridge = |mode: RailMode| {
+            let net = crate::sample::sample(mode, 13.4, 52.5);
+            let flat = crate::design::build(&net, None);
+            let g = flat.track(3).unwrap();
+            let mid = at_s(&g.centre, g.length / 2.0).p;
+            // A ridge 20 m high across the middle of track 3, its sides far steeper than any railway.
+            on_heights(&net, &|p| {
+                100.0 + 20.0 * (-((p.x - mid.x).powi(2) + (p.y - mid.y).powi(2)) / 2.0e4).exp()
+            })
+        };
+        let steep = |dz: &Design| {
+            dz.issues
+                .iter()
+                .filter(|i| i.text.contains("‰ over") && i.ref_id == Some(3))
+                .count()
+        };
+        let rail = ridge(RailMode::RegionalRail);
+        assert_eq!(steep(&rail), 0, "{:?}", rail.issues);
+        let p = rail.track_params(3);
+        assert!(
+            rail.heights.tracks[&3].steepest().abs()
+                <= p.max_gradient_permille + GRADIENT_TOLERANCE_PERMILLE
+        );
+        let cut: Vec<_> = rail
+            .issues
+            .iter()
+            .filter(|i| i.text.contains("runs in a cutting") && i.ref_id == Some(3))
+            .collect();
+        assert_eq!(cut.len(), 1, "{:?}", rail.issues);
+        assert_eq!(cut[0].severity, crate::issue::Severity::Info);
+        // A tram runs in the street: it follows the ground, and the gradient is reported.
+        assert!(steep(&ridge(RailMode::Tram)) > 0);
     }
 
     #[test]

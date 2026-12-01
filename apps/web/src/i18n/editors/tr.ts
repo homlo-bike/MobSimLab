@@ -342,6 +342,7 @@ export const editorsTr = {
   "rail.under.station": "İstasyon",
   "rail.say.missedStationEnd":
     "Yolu bağlamak için tam olarak bir istasyon ucuna tıklayın. Uçlara denk getirmek zorsa yakınlaştırın.",
+  "rail.say.trackFinished": "Başka bir araç seçildiği için buraya kadar çizilen hat kaydedildi.",
   "rail.say.clickTrackSignal":
     "Sinyal yerleştirmek için bir raya, istasyon rayına veya makasın sapan koluna tıklayın.",
   "rail.signalsReset": "Sinyaller tasarımdan üretilen hallerine döndürüldü.",

@@ -365,6 +365,8 @@ export const editorsIt = {
   "rail.under.station": "Stazione",
   "rail.say.missedStationEnd":
     "Fai clic proprio su un'estremità della stazione per collegarvi il binario. Ingrandisci se le estremità sono difficili da colpire.",
+  "rail.say.trackFinished":
+    "Il binario disegnato finora è stato salvato, perché è stato scelto un altro strumento.",
   "rail.say.clickTrackSignal":
     "Fai clic su un binario, un binario di stazione o il ramo deviato di un deviatoio per posizionare un segnale.",
   "rail.signalsReset": "Segnali ripristinati come generati dal progetto.",

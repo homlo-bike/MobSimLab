@@ -337,6 +337,12 @@ function ParamField({
       {input}
       <div className="flex min-h-10 w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
         <span>{library}</span>
+        {/* On the line of the library's value, so the fields below do not move when it appears (Syria test, bug 7). */}
+        {outside && (
+          <span role="status" className="font-semibold text-amber-800">
+            {t("prefs.outsideRange")}
+          </span>
+        )}
         {fromAll !== undefined && <span>· {t("prefs.paramsFromAll")}</span>}
         {editable && own !== undefined && (
           <button
@@ -357,11 +363,6 @@ function ParamField({
             editable={editable}
             onPreferences={onPreferences}
           />
-        )}
-        {outside && (
-          <span role="status" className="w-full font-semibold text-amber-800">
-            {t("prefs.outsideRange")}
-          </span>
         )}
       </div>
     </div>

@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} dépasse l'extrémité de la voie.",
   "rail.switch.too_close": "{name} : les voies sont à {spacing} l'une de l'autre, trop près pour que les branches des aiguillages du catalogue se rejoignent. Utilisez un aiguillage plus ouvert, ou augmentez l'entraxe des voies.",
   "rail.switch.unknown_element": "Élément de catalogue inconnu : {element}.",
+  "rail.terrain.cutting": "Pour rester dans la rampe maximale de {max}, cette voie passe en déblai jusqu'à {height} de profondeur, sur {length} au total (au plus profond au km {at}). Les altitudes viennent d'un modèle de surface, les chiffres sont donc approximatifs ; un déblai profond peut être un tunnel.",
+  "rail.terrain.embankment": "Pour rester dans la rampe maximale de {max}, cette voie passe en remblai jusqu'à {height} de hauteur, sur {length} au total (au plus haut au km {at}). Les altitudes viennent d'un modèle de surface, les chiffres sont donc approximatifs ; un remblai élevé peut être un pont.",
   "rail.terrain.station_height": "{station} est en palier, avec ses rails à {rail} au-dessus du niveau de la mer ; le terrain le long de la station se situe entre {low} et {high}.",
   "rail.terrain.station_street_falls": "{height} Au niveau de la rue, le terrain descend de {fall} le long de la station, si bien que la rue qui l'entoure doit être reprofilée jusqu'à {regrade}. Déplacez la station sur un terrain plus plat ou construisez-la en aérien ou en souterrain.",
   "rail.terrain.steep_ground": "Le terrain est aussi raide à cet endroit. Changez de niveau (aérien ou souterrain) ou faites suivre la pente à la voie. Les altitudes proviennent d'un modèle de surface, si bien que des bâtiments et des arbres peuvent encore apparaître.",

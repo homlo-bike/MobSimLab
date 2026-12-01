@@ -525,6 +525,8 @@
   "rail.switch.past_end": "{name} yeqa ukuphela kukajantshi.",
   "rail.switch.too_close": "{name}: ujantshi uqhelelene ngo-{spacing}, eduze kakhulu ukuthi imilenze yezishintshi zekhathalogi ihlangane. Sebenzisa isishintshi esithe ukuba yisicaba, noma wandise isikhala sikajantshi.",
   "rail.switch.unknown_element": "Into yekhathalogi engaziwa {element}.",
+  "rail.terrain.cutting": "Ukuze uhlale ngaphakathi komthambeka omkhulu ka-{max}, lo mzila udlula emseleni ombiwe ojule kuze kufike ku-{height}, ubude obungu-{length} sebubonke (ujule kakhulu ku-km {at}). Ukuphakama kuvela kumodeli yobuso bomhlaba, ngakho izibalo ziyizilinganiso; umsele ojulile ungaba umhubhe.",
+  "rail.terrain.embankment": "Ukuze uhlale ngaphakathi komthambeka omkhulu ka-{max}, lo mzila udlula phezu kodonga lomhlabathi oluphakeme kuze kufike ku-{height}, ubude obungu-{length} sebubonke (uphakeme kakhulu ku-km {at}). Ukuphakama kuvela kumodeli yobuso bomhlaba, ngakho izibalo ziyizilinganiso; udonga oluphakeme lungaba ibhuloho.",
   "rail.terrain.station_height": "{station} isezingeni nojantshi bayo ku-{rail} ngaphezu kolwandle; umhlaba ebudeni bayo uphakathi kuka-{low} no-{high}.",
   "rail.terrain.station_street_falls": "{height} Ezingeni lomgwaqo umhlaba wehla ngo-{fall} ebudeni besiteshi, ngakho umgwaqo osizungezile kumele ulinganiswe kabusha kuze kufike ku-{regrade}. Hambisa isiteshi siye emhlabathini oyisicaba noma usakhe siphakeme noma ngaphansi komhlaba.",
   "rail.terrain.steep_ground": "Umhlaba unomqansa ongaka lapha. Shintsha izinga (okuphakeme noma ngaphansi komhlaba) noma uhambise ujantshi ebudeni bomthambeko. Ukuphakama kuvela kumodeli yobuso, ngakho izakhiwo nezihlahla zingase zibonakale.",
