@@ -712,8 +712,8 @@ impl<'m> NetworkSim<'m> {
             .collect()
     }
 
-    /// Purpose: where the head of each train is (track and chainage), for the replay on the map.
-    /// Output: one entry per train whose head lies on its path.
+    /// Purpose: where the middle of each train is (track and chainage), for the replay on the map.
+    /// Output: one entry per train on its path.
     pub fn positions(&self) -> Vec<TrainAt> {
         let mut out = Vec::with_capacity(self.trains.len());
         for tr in &self.trains {
