@@ -10,6 +10,9 @@ export default tseslint.config(
       "desktop/runtime/**",
       "desktop/release/**",
       "apps/web/dist-static/**",
+      "apps/web/dist-visual/**",
+      "apps/web/playwright-report/**",
+      "apps/web/test-results/**",
       "**/node_modules/**",
       "target/**",
       "**/*.d.ts",
@@ -53,8 +56,8 @@ export default tseslint.config(
     },
   },
   {
-    // Command-line scripts run by Node.js (the static viewer's build and add-projects tools).
-    files: ["tools/**/*.mjs"],
+    // Command-line scripts run by Node.js (the static viewer's build and add-projects tools, the screenshot tests' site).
+    files: ["tools/**/*.mjs", "apps/web/e2e/**/*.mjs"],
     languageOptions: { globals: { process: "readonly", console: "readonly", Buffer: "readonly" } },
     rules: { "no-console": "off" },
   },
