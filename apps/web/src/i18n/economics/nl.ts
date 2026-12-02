@@ -911,4 +911,6 @@ export const economicsNl = {
   "apr.bc.noRange": "geen referentieset",
   "apr.bc.above": "Boven elk gebouwd {mode} in de referentieset",
   "apr.bc.below": "Onder elk gebouwd {mode} in de referentieset",
+  "apr.in.input.contingency": "Onvoorzien per ontwerpfase (kostentabellen)",
+  "apr.in.input.land": "Aankoop van grond en vastgoed (kostentabellen)",
 } satisfies EconomicsMessages;

@@ -6,7 +6,6 @@ export const editorsDe = {
   "severity.warning": "Warnung",
   "severity.info": "Hinweis",
   "severity.ok": "OK",
-
   "rail.title": "Bahn",
   "rail.modeForNew": "Verkehrsmittel für neue Stationen und Gleise",
   "rail.mode.long_distance_rail": "Fernverkehr",
@@ -253,7 +252,6 @@ export const editorsDe = {
   "rail.trackworkAt": "Gleisanlage an Kreuzung {id}",
   "rail.diamond": "Kreuzung",
   "rail.turnSlip": "Kreuzungsweiche zur anderen Seite drehen",
-
   "rail.stationN": "Station {id}",
   "rail.line.title": "Linien",
   "rail.line.intro":
@@ -352,7 +350,6 @@ export const editorsDe = {
   "rail.access.shortAt": "{name}: Bahnsteig {platform}, nötig {needed}",
   "rail.access.platformMm": "Bahnsteig {value} mm",
   "rail.access.floorMm": "Zugboden {value} mm",
-
   "rail.hint.select":
     "Klicken Sie auf eine Station, ein Gleis, eine Weiche oder ein Signal, um es zu bearbeiten. Ziehen Sie Stationen und Gleispunkte; ziehe eine Weiche oder ein Signal entlang seines Gleises.",
   "rail.hint.station":
@@ -414,7 +411,6 @@ export const editorsDe = {
   "rail.handle.rotateHint": "Ziehen, um die Station zu drehen",
   "rail.handle.leadHint": "Ziehen, um die Gerade aus dem Anschluss zu verlängern oder zu kürzen",
   "rail.handle.moveHint": "Ziehen zum Verschieben; klicken zum Auswählen",
-
   "rail.tools": "Bahn-Werkzeuge",
   "rail.tool.select": "Auswählen und verschieben",
   "rail.tool.station": "Station",
@@ -427,7 +423,6 @@ export const editorsDe = {
   "rail.osmUnauthorised": "Melden Sie sich an, um bestehende Bahnen zu laden.",
   "rail.osmInvalidTile": "Ungültige Kachel",
   "rail.osmUnavailable": "Bahnen aus OpenStreetMap sind gerade nicht verfügbar.",
-
   "street.kind.via": "Via",
   "street.kind.viaTitle": "Wegpunkt: formt den Weg, keine Fahrgäste",
   "street.kind.stop": "Halt",
@@ -537,7 +532,6 @@ export const editorsDe = {
   "street.drawingSource": "Zeichnung des Bahn-Werkzeugs",
   "street.noiseFlows": "Fahrzeuge pro Stunde je Richtung",
   "street.dayFrom": "Tag aus dem {headway}-min-Takt.",
-
   "setup.title": "Straßen",
   "setup.intro":
     "Tippen Sie auf eine Straße, um die Fahrstreifen aus OpenStreetMap zu behalten oder sie selbst Abschnitt für Abschnitt anzulegen: Fahrstreifen für Autos, Busse, Straßenbahnen und Räder, Gehwege, Parken, Verkehrsinseln, Grünstreifen und Schutz. Ihre Aufteilung ersetzt OpenStreetMap im Straßenlinien-Werkzeug, im Bahneditor und in der Straßensimulation, für Fahrzeiten sowie die Zuverlässigkeits- und Sicherheitsprüfungen.",
@@ -756,7 +750,6 @@ export const editorsDe = {
   "setup.x.parking": "Parkstreifen",
   "setup.x.busMark": "BUS",
   "setup.x.bikeMark": "RAD",
-
   "schematic.view.network": "Liniennetzplan",
   "schematic.view.line": "Linienband",
   "schematic.empty":
@@ -817,7 +810,6 @@ export const editorsDe = {
   "schematic.count.other": "{count} Linien",
   "schematic.stationCount.one": "{count} Station",
   "schematic.stationCount.other": "{count} Stationen",
-
   "station.features": "Ausstattung",
   "station.symbol.step_free": "Stufenfreier Zugang",
   "station.symbol.ramp": "Rampe",
@@ -914,7 +906,6 @@ export const editorsDe = {
   "schematic.row.gradient": "Steigung zwischen den Stationen: Mittel und steilste {step} m",
   "schematic.gradientMax": "max. {n}",
   "schematic.percent": "{n} %",
-
   "noise.title": "Lärm",
   "noise.showBand": "Lärmband anzeigen",
   "noise.indicator": "Lärmindikator",
@@ -1034,7 +1025,6 @@ export const editorsDe = {
   "noise.change": "Änderung",
   "noise.exportContours": "Konturen exportieren (GeoJSON)",
   "noise.exportTable": "Tabelle exportieren (CSV)",
-
   "jp.title": "Reiseplaner",
   "jp.s": "{n} s",
   "jp.min": "{n} min",
@@ -1160,7 +1150,6 @@ export const editorsDe = {
     "Fußwege werden auf der Steigung zwischen ihren beiden Enden berechnet (Wanderfunktion nach Tobler mit den Geländehöhen): bergauf und steil bergab dauern sie länger.",
   "jp.slopeNoHeights":
     "Die Geländehöhen wurden nicht geladen, daher werden Fußwege wie in der Ebene berechnet.",
-
   "kit.minSec": "{m} min {s} s",
   "kit.checks": "Prüfungen",
   "kit.issue": "{level}:",
@@ -1331,7 +1320,6 @@ export const editorsDe = {
   "ferry.zoneLimitOf": "Geschwindigkeitsgrenze von {name}",
   "ferry.kn": "kn",
   "ferry.carLater": "Autofähren kommen später.",
-
   "naming.source": "{category}: {name}",
   "naming.cat.transit_station": "Haltestelle des ÖPNV",
   "naming.cat.landmark": "Wahrzeichen",
@@ -1650,7 +1638,6 @@ export const editorsDe = {
     "Höhen aus den Ebenen und Rampen des Gleises, bezogen auf das Straßenniveau (hier keine Geländehöhen geladen).",
   "rail.profileLegend":
     "Durchgezogen: Schienenoberkante. Gestrichelt: Gelände (Copernicus GLO-30, geglättet). Höhen aus einem Oberflächenmodell, ±4 m.",
-
   "walk.title": "Fußweg zur Haltestelle",
   "walk.intro":
     "Wie viel der Umgebung der Linien in kurzer Gehzeit von einer Haltestelle oder einem Bahnhof liegt, über Straßen und Fußwege, mit Wartezeit an jeder Ampelquerung.",
@@ -1720,4 +1707,7 @@ export const editorsDe = {
   "spacing.onFootHint":
     "Berechnen Sie oben die Fußweg-Abdeckung, um die Fußwegstrecke zwischen markierten Haltestellen zu ergänzen.",
   "kit.savedWithProject": "Die Zeichnung wird mit dem Projekt gespeichert.",
+  "rail.landToBuy": "Grunderwerb nötig",
+  "rail.landToBuyHint":
+    "Das Gleis verläuft außerhalb öffentlicher Straßen: Die Kostentabellen addieren den Grund entlang des Gleises (nicht in Tunneln oder auf Brücken) und unter den oberirdischen Stationen, die es erreicht, samt Entschädigung für Gebäude.",
 } satisfies EditorMessages;

@@ -460,4 +460,10 @@ export const tablesId = {
   "cost.stage.strategic": "Strategis",
   "cost.stage.concept": "Konsep",
   "cost.stage.pre_tender": "Pra-tender",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Pembelian tanah dan properti",
+  "cost.x.landTrack": "Tanah di sepanjang {name} ({km} km di luar terowongan dan jembatan)",
+  "cost.x.landStation": "Tanah di bawah stasiun {name}",
+  "cost.note.landNoValue":
+    "Tanah yang harus dibeli dikecualikan untuk {count} rel atau stasiun yang ditandai: nilai tanah di sana tidak diketahui. Beri wilayahnya nilai tanah dan bangunan di tab GIS, atau tunggu PDB per orang negara tersebut.",
 } satisfies TablesMessages;

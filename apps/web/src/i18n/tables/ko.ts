@@ -451,4 +451,10 @@ export const tablesKo = {
   "cost.stage.strategic": "전략",
   "cost.stage.concept": "개념",
   "cost.stage.pre_tender": "입찰 전",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "토지·부동산 매입",
+  "cost.x.landTrack": "{name} 따라 토지(터널과 교량을 제외한 {km} km)",
+  "cost.x.landStation": "{name} 역 아래 토지",
+  "cost.note.landNoValue":
+    "표시된 선로 또는 역 {count}곳은 매입할 토지가 제외되었습니다. 그곳의 토지 가치를 알 수 없기 때문입니다. GIS 탭에서 해당 지역에 토지·건물 가치를 설정하거나 국가의 1인당 GDP를 기다리세요.",
 } satisfies TablesMessages;

@@ -470,4 +470,10 @@ export const tablesUk = {
   "cost.stage.strategic": "Стратегічна",
   "cost.stage.concept": "Концепція",
   "cost.stage.pre_tender": "Перед тендером",
+  "cost.unit.m2": "м²",
+  "cost.cat.land": "Викуп землі та нерухомості",
+  "cost.x.landTrack": "Земля вздовж {name} ({km} км поза тунелями та мостами)",
+  "cost.x.landStation": "Земля під станцією {name}",
+  "cost.note.landNoValue":
+    "Викуп землі не враховано для {count} позначених колій або станцій: вартість землі там невідома. Задайте їхньому регіону вартість землі й будівель на вкладці ГІС або дочекайтеся ВВП на душу населення країни.",
 } satisfies TablesMessages;

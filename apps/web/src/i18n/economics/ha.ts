@@ -908,4 +908,6 @@ export const economicsHa = {
   "apr.bc.noRange": "babu rukunin tunani",
   "apr.bc.above": "Sama da duk {mode} da aka gina a cikin rukunin tunani",
   "apr.bc.below": "Ƙasa da duk {mode} da aka gina a cikin rukunin tunani",
+  "apr.in.input.contingency": "Na ba-zata bisa ga matakin ƙira (teburan kuɗi)",
+  "apr.in.input.land": "Sayen ƙasa da kadarori (teburan kuɗi)",
 } satisfies EconomicsMessages;

@@ -433,6 +433,39 @@
     ]
    }
   },
+  "cost.land.width_double_m": {
+   "label": "Land and property purchase: width of land bought along a double track",
+   "unit": "m",
+   "values": {
+    "*": [
+     12,
+     15,
+     20
+    ]
+   }
+  },
+  "cost.land.width_single_m": {
+   "label": "Land and property purchase: width of land bought along a single track",
+   "unit": "m",
+   "values": {
+    "*": [
+     8,
+     10,
+     14
+    ]
+   }
+  },
+  "cost.land.compensation_share": {
+   "label": "Land and property purchase: buildings and other compensation on top of the land value",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.1,
+     0.15,
+     0.2
+    ]
+   }
+  },
   "cost.opex.vehicle_hour": {
    "label": "Road vehicle operating cost per vehicle-hour",
    "unit": "US$ per hour (2023, PPP)",

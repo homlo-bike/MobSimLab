@@ -341,7 +341,8 @@
     "9c60fcce": "değerlendirme: gölge ücret",
     "804dea0a": "inşaat maliyeti: beklenmeyen giderler",
     "7b28c03a": "değerlendirme: yolcu sayısı kontrolü",
-    "f09e4e51": "talep çalıştırması yolcu sayısı: çalıştırmadan beri tarifesi değişen hatlar"
+    "f09e4e51": "talep çalıştırması yolcu sayısı: çalıştırmadan beri tarifesi değişen hatlar",
+    "7cec7f07": "inşaat maliyeti: arazi ve mülk satın alma"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1211,6 +1212,9 @@
     "e89e4136": "Bu tür için yapılmış sistemlerden henüz bir referans kümesi okunmadı, bu yüzden hatları kontrol göstermiyor. Hatlarını kontrol etmek için projeye benzer yapılmış sistemlerden bir alt ve üst değer girin.",
     "56506abe": "Kogdenko (2011, s. 44, 53, 61–62): günde güzergâh km başına yaklaşık 1.800 biniş Jakarta'da, 2.900 Beijing'de ve 8.300 Delhi'de. Alt ve üst değer, üç sistemin en düşüğü ve en yükseğidir, istatistiksel bir aralık değildir; bunların dışındaki bir sonuç referans kümesindeki hiçbir sisteme benzemez, yanlış değildir.",
     "b377f525": "Sida Evaluation 06/38 (2006, s. 21): Dhaka'daki BRTC otobüslerinde günde otobüs başına yaklaşık 950 biniş. Tek bir sistemdir, bu yüzden alt ve üst değer bu değerdir: projeye benzer sistemlerle genişletin.",
-    "00f8dc73": "Levinson ve arkadaşları, Fundamentals of Transportation, 4.1 Transit demand, s. 106, hizmet sıklığı için +0,5, ücret için −0,3 verir. Alt ve üst değer yayılımın bir tahminidir ve bir kaynaktan okunmamıştır (TCRP Report 95 okunacak birincil kaynaktır). Hafta içi seferleri talep çalıştırmasından beri değişen bir hat, talep modeli yeniden çalıştırılana dek yolcu sayısını × (şimdiki seferler / çalıştırmadaki seferler) ^ esneklik olarak alır."
+    "00f8dc73": "Levinson ve arkadaşları, Fundamentals of Transportation, 4.1 Transit demand, s. 106, hizmet sıklığı için +0,5, ücret için −0,3 verir. Alt ve üst değer yayılımın bir tahminidir ve bir kaynaktan okunmamıştır (TCRP Report 95 okunacak birincil kaynaktır). Hafta içi seferleri talep çalıştırmasından beri değişen bir hat, talep modeli yeniden çalıştırılana dek yolcu sayısını × (şimdiki seferler / çalıştırmadaki seferler) ^ esneklik olarak alır.",
+    "f540908e": "Aralarında yaklaşık 4 m olan iki hat, yapı gabarisi, drenaj, çitler ve bir yanda bir servis yolu: düz arazide yaklaşık 12–15 m, dolgu veya yarmalarda daha fazla. Yalnızca planlamacının arazi satın alınması gerekir diye işaretlediği hatlarda sayılır; tünellerde ve köprülerde sayılmaz.",
+    "c206aff8": "Yapı gabarisi, drenajı, çitleri ve servis yolu olan tek hat: çift hattan yaklaşık 4 m daha az.",
+    "cab2a156": "Kim et al. (2020, s. 5): fizibilite çalışmalarında yapılar için tazminat, arazi maliyetinin üzerine yaklaşık %10–20 tutar."
   }
 }

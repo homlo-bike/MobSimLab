@@ -892,4 +892,6 @@ export const economicsYo = {
   "apr.bc.noRange": "kò sí àkójọ ìtọ́kasí",
   "apr.bc.above": "Lókè gbogbo {mode} tí a ti kọ́ nínú àkójọ ìtọ́kasí",
   "apr.bc.below": "Nísàlẹ̀ gbogbo {mode} tí a ti kọ́ nínú àkójọ ìtọ́kasí",
+  "apr.in.input.contingency": "Àìròtẹ́lẹ̀ gẹ́gẹ́ bí ipele àwòrán (àwọn tábìlì iye owó)",
+  "apr.in.input.land": "Rírà ilẹ̀ àti dúkìá (àwọn tábìlì iye owó)",
 } satisfies EconomicsMessages;

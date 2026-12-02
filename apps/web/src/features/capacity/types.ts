@@ -125,6 +125,12 @@ export interface RailReplay {
     line: number;
     /** Three numbers per frame: index in `tracks` (-1: no position), chainage on that track m, speed km/h. */
     s: number[];
+    /**
+     * The way it went where it changed tracks between two frames: under key k (from frame k − 1 to frame k),
+     * three numbers per stretch of track in travel order: index in `tracks`, chainage where it entered and
+     * where it left the stretch, m.
+     */
+    via?: Record<number, number[]>;
     /** Passenger calls, four numbers each: planned departure, arrival, departure (-1: not reached), kind. */
     st: number[];
   }[];

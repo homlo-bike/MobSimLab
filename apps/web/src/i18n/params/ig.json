@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Ego mberede site n'ọkwa nhazi, ọkwa tupu mkpọsa nkwekọrịta: òkè P90 nke akụrụngwa",
     "appraisal.backcheck.boardings_per_route_km": "Nyocha ọnụ ọgụgụ ndị njem: ịrịgo n'otu km ụzọ n'ụbọchị ọrụ n'ime sistemụ e wuru (0: enweghị ọtụtụ ntụnye aka)",
     "appraisal.backcheck.boardings_per_vehicle": "Nyocha ọnụ ọgụgụ ndị njem: ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị ọrụ n'ime sistemụ e wuru (0: enweghị ọtụtụ ntụnye aka)",
-    "benefit.ridership.frequency_elasticity": "Ọnụ ọgụgụ ndị njem: mgbanwe ugboro ọgbaghara (mgbanwe ndị njem nke ụzọ maka mgbanwe nrụọ ya)"
+    "benefit.ridership.frequency_elasticity": "Ọnụ ọgụgụ ndị njem: mgbanwe ugboro ọgbaghara (mgbanwe ndị njem nke ụzọ maka mgbanwe nrụọ ya)",
+    "cost.land.width_double_m": "Ịzụta ala na ihe onwunwe: obosara ala a zụtara n'akụkụ ụzọ ígwè abụọ",
+    "cost.land.width_single_m": "Ịzụta ala na ihe onwunwe: obosara ala a zụtara n'akụkụ otu ụzọ ígwè",
+    "cost.land.compensation_share": "Ịzụta ala na ihe onwunwe: ụlọ na ụgwọ mgbazi ndị ọzọ n'elu uru ala"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

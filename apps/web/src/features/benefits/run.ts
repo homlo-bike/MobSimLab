@@ -104,6 +104,7 @@ type Group = keyof Spending;
 export function groupOf(category: string): Group {
   if (!isConstruction(category as never)) return "operating";
   if (category === "vehicles") return "vehicles";
+  if (category === "land") return "land";
   if (category === "systems" || category === "switches") return "systems";
   return "civil";
 }

@@ -460,4 +460,10 @@ export const tablesMr = {
   "cost.stage.strategic": "धोरणात्मक",
   "cost.stage.concept": "संकल्पना",
   "cost.stage.pre_tender": "निविदापूर्व",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "जमीन आणि मालमत्ता खरेदी",
+  "cost.x.landTrack": "{name} च्या कडेने जमीन (बोगदे आणि पुलांबाहेर {km} किमी)",
+  "cost.x.landStation": "{name} स्थानकाखालील जमीन",
+  "cost.note.landNoValue":
+    "चिन्हांकित {count} रूळ किंवा स्थानकांसाठी खरेदी करायची जमीन वगळली आहे: तेथे जमिनीचे मूल्य माहीत नाही. GIS टॅबमध्ये त्यांच्या प्रदेशाला जमीन आणि इमारत मूल्य द्या, किंवा देशाच्या दरडोई GDP ची वाट पाहा.",
 } satisfies TablesMessages;

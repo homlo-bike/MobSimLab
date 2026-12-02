@@ -6,7 +6,6 @@ export const editorsAm = {
   "severity.warning": "ማስጠንቀቂያ",
   "severity.info": "ማስታወሻ",
   "severity.ok": "ደህና",
-
   "rail.title": "ባቡር",
   "rail.modeForNew": "ለአዲስ ጣቢያዎች እና ሐዲዶች ዓይነት",
   "rail.mode.long_distance_rail": "የከተሞች መካከል",
@@ -244,7 +243,6 @@ export const editorsAm = {
   "rail.trackworkAt": "በመሻገሪያ {id} የሐዲድ ሥራ",
   "rail.diamond": "አልማዝ",
   "rail.turnSlip": "የመንሸራተቻ መቀየሪያውን ወደ ሌላኛው ጎን አዙር",
-
   "rail.stationN": "ጣቢያ {id}",
   "rail.line.title": "የአገልግሎት መስመሮች",
   "rail.line.intro":
@@ -339,7 +337,6 @@ export const editorsAm = {
   "rail.access.shortAt": "{name}፦ መድረክ {platform}፣ ያስፈልጋል {needed}",
   "rail.access.platformMm": "መድረክ {value} ሚ.ሜ",
   "rail.access.floorMm": "የባቡር ወለል {value} ሚ.ሜ",
-
   "rail.hint.select":
     "ለማርትዕ ጣቢያ፣ ሐዲድ፣ መቀየሪያ ወይም ምልክት ጠቅ ያድርጉ። ጣቢያዎችን እና የሐዲድ ነጥቦችን ይጎትቱ፤ መቀየሪያን ወይም ምልክትን በሐዲዱ ላይ ይጎትቱ።",
   "rail.hint.station": "ጣቢያ ለማስቀመጥ ካርታውን ጠቅ ያድርጉ። ከዚያ ወደ ቦታው ይጎትቱት እና ያዙሩት።",
@@ -389,7 +386,6 @@ export const editorsAm = {
   "rail.handle.rotateHint": "ጣቢያውን ለማዞር ይጎትቱ",
   "rail.handle.leadHint": "ከመጋጠሚያው ያለውን ቀጥ ያለ ክፍል ለማርዘም ወይም ለማሳጠር ይጎትቱ",
   "rail.handle.moveHint": "ለማንቀሳቀስ ይጎትቱ፤ ለመምረጥ ጠቅ ያድርጉ",
-
   "rail.tools": "የባቡር መሣሪያዎች",
   "rail.tool.select": "ምረጥ እና አንቀሳቅስ",
   "rail.tool.station": "ጣቢያ",
@@ -402,7 +398,6 @@ export const editorsAm = {
   "rail.osmUnauthorised": "ያሉ የባቡር መስመሮችን ለመጫን ይግቡ።",
   "rail.osmInvalidTile": "ልክ ያልሆነ ሰድር",
   "rail.osmUnavailable": "የ OpenStreetMap የባቡር መስመሮች አሁን አይገኙም።",
-
   "street.kind.via": "በኩል",
   "street.kind.viaTitle": "የማለፊያ ነጥብ፦ መስመሩን ይቀርጻል፣ ተሳፋሪዎች የሉም",
   "street.kind.stop": "ማቆሚያ",
@@ -775,7 +770,6 @@ export const editorsAm = {
   "schematic.count.other": "{count} መስመሮች",
   "schematic.stationCount.one": "{count} ጣቢያ",
   "schematic.stationCount.other": "{count} ጣቢያዎች",
-
   "station.features": "አገልግሎቶች",
   "station.symbol.step_free": "ያለ ደረጃ መግቢያ",
   "station.symbol.ramp": "ተዳፋት",
@@ -868,7 +862,6 @@ export const editorsAm = {
   "schematic.row.gradient": "በጣቢያዎች መካከል ያለ ዝንባሌ፦ አማካይ እና በጣም ቁልቁል {step} ሜ",
   "schematic.gradientMax": "ከፍተኛ {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "ጫጫታ",
   "noise.showBand": "የጫጫታ ቀጠናን አሳይ",
   "noise.indicator": "የጫጫታ አመልካች",
@@ -1553,7 +1546,6 @@ export const editorsAm = {
   "rail.levelProfileAria": "ከደረጃዎች የተገኘ ቁመታዊ መገለጫ፦ በሀዲዱ ርዝመት ከመንገድ ደረጃ አንጻር የሀዲድ ላይኛው",
   "rail.levelProfileNote": "ከሀዲዱ ደረጃዎችና ዳገቶች የተገኙ ከፍታዎች፣ ከመንገድ ደረጃ አንጻር (የመሬት ከፍታ እዚህ አልተጫነም)።",
   "rail.profileLegend": "ሙሉ መስመር፦ የሀዲድ አናት። ነጠብጣብ፦ መሬት (Copernicus GLO-30፣ የተለሰለሰ)። ከፍታዎች ከገጽ ሞዴል፣ ±4 ሜ።",
-
   "walk.title": "ወደ ፌርማታ በእግር",
   "walk.intro":
     "በመስመሮቹ ዙሪያ ካለው አካባቢ ምን ያህሉ በመንገዶችና በእግረኛ መንገዶች ከፌርማታ ወይም ጣቢያ በአጭር የእግር ርቀት ላይ እንዳለ፣ በእያንዳንዱ የትራፊክ መብራት መሻገሪያ ላይ መጠበቅን ጨምሮ።",
@@ -1615,4 +1607,7 @@ export const editorsAm = {
   "spacing.straight": "በጣቢያዎች መካከል በቀጥታ መስመር የተለካ።",
   "spacing.onFootHint": "በምልክት በተደረጉ ፌርማታዎች መካከል ያለውን የእግር ርቀት ለመጨመር ከላይ የእግር ተደራሽነትን ያስሉ።",
   "kit.savedWithProject": "ስዕሉ ከፕሮጀክቱ ጋር ይቀመጣል።",
+  "rail.landToBuy": "መሬት መገዛት ያስፈልጋል",
+  "rail.landToBuyHint":
+    "ሐዲዱ ከሕዝብ መንገዶች ውጭ ያልፋል፦ የወጪ ሰንጠረዦች በዳሩ ያለውን መሬት (በዋሻዎች ወይም በድልድዮች ላይ አይደለም) እና በምድር ላይ በሚደርስባቸው ጣቢያዎች በታች ያለውን መሬት፣ ለሕንፃዎች ካሳ ጋር ይጨምራሉ።",
 } satisfies EditorMessages;

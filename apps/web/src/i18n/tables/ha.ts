@@ -462,4 +462,10 @@ export const tablesHa = {
   "cost.stage.strategic": "Dabarun",
   "cost.stage.concept": "Ra'ayi",
   "cost.stage.pre_tender": "Kafin gayyatar neman aiki",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Sayen ƙasa da kadarori",
+  "cost.x.landTrack": "Ƙasa a gefen {name} ({km} km a wajen rami da gada)",
+  "cost.x.landStation": "Ƙasa ƙarƙashin tashar {name}",
+  "cost.note.landNoValue":
+    "An bar ƙasar da za a saya ga dogo ko tasha {count} da aka yi wa alama: ba a san ƙimar ƙasa a can ba. Ba wa yankinsu ƙimar ƙasa da gini a shafin GIS, ko a jira GDP na kowane mutum na ƙasar.",
 } satisfies TablesMessages;

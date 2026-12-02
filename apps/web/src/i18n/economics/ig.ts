@@ -892,4 +892,6 @@ export const economicsIg = {
   "apr.bc.noRange": "enweghị ọtụtụ ntụnye aka",
   "apr.bc.above": "Karịa {mode} ọ bụla e wuru n'ọtụtụ ntụnye aka",
   "apr.bc.below": "N'okpuru {mode} ọ bụla e wuru n'ọtụtụ ntụnye aka",
+  "apr.in.input.contingency": "Ihe a na-atụghị anya dị ka ọkwa nhazi si dị (tebụl ọnụ ahịa)",
+  "apr.in.input.land": "Ịzụta ala na ihe onwunwe (tebụl ọnụ ahịa)",
 } satisfies EconomicsMessages;

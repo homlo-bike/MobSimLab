@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Imali yezidingo ngesigaba sokuklama, isigaba sangaphambi kwethenda: ingxenye ye-P90 yengqalasizinda",
     "appraisal.backcheck.boardings_per_route_km": "Ukuhlolwa kwenani labagibeli: ukugibela ngekhilomitha lomzila ngosuku lomsebenzi ezinhlelweni ezakhiwe (0: alikho iseti yokubhekisela)",
     "appraisal.backcheck.boardings_per_vehicle": "Ukuhlolwa kwenani labagibeli: ukugibela ngemoto ekusebenzeni ngosuku lomsebenzi ezinhlelweni ezakhiwe (0: alikho iseti yokubhekisela)",
-    "benefit.ridership.frequency_elasticity": "Inani labagibeli: ukuguquguquka kwenani lamabhizinisi (ushintsho kubagibeli bomzila ngoshintsho lokuhamba kwawo)"
+    "benefit.ridership.frequency_elasticity": "Inani labagibeli: ukuguquguquka kwenani lamabhizinisi (ushintsho kubagibeli bomzila ngoshintsho lokuhamba kwawo)",
+    "cost.land.width_double_m": "Ukuthenga umhlaba nempahla: ububanzi bomhlaba othengiwe eduze kukajantshi onguhhafu",
+    "cost.land.width_single_m": "Ukuthenga umhlaba nempahla: ububanzi bomhlaba othengiwe eduze kukajantshi oyedwa",
+    "cost.land.compensation_share": "Ukuthenga umhlaba nempahla: izakhiwo nesinye isinxephezelo phezu kwenani lomhlaba"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

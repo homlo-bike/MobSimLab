@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Owó àìròtẹ́lẹ̀ ní ìbámu pẹ̀lú ìpele àwòrán, ìpele ṣáájú ìgbóguntà: ìpín P90 ti àwọn ohun amáyédẹrùn",
     "appraisal.backcheck.boardings_per_route_km": "Àyẹ̀wò iye àwọn arìnrìn-àjò: ìgòkè fún km ọ̀nà kan ní ọjọ́ iṣẹ́ nínú àwọn ètò tí a ti kọ́ (0: kò sí àkójọ ìtọ́kasí)",
     "appraisal.backcheck.boardings_per_vehicle": "Àyẹ̀wò iye àwọn arìnrìn-àjò: ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ ní ọjọ́ iṣẹ́ nínú àwọn ètò tí a ti kọ́ (0: kò sí àkójọ ìtọ́kasí)",
-    "benefit.ridership.frequency_elasticity": "Iye àwọn arìnrìn-àjò: ìrọ̀rùn ìgbà tí ọkọ̀ ń ṣiṣẹ́ (ìyípadà àwọn arìnrìn-àjò ọ̀nà kan fún ìyípadà ìgbéra rẹ̀)"
+    "benefit.ridership.frequency_elasticity": "Iye àwọn arìnrìn-àjò: ìrọ̀rùn ìgbà tí ọkọ̀ ń ṣiṣẹ́ (ìyípadà àwọn arìnrìn-àjò ọ̀nà kan fún ìyípadà ìgbéra rẹ̀)",
+    "cost.land.width_double_m": "Rírà ilẹ̀ àti dúkìá: fífẹ̀ ilẹ̀ tí a rà lẹ́gbẹ̀ẹ́ ojú irin méjì",
+    "cost.land.width_single_m": "Rírà ilẹ̀ àti dúkìá: fífẹ̀ ilẹ̀ tí a rà lẹ́gbẹ̀ẹ́ ojú irin kan",
+    "cost.land.compensation_share": "Rírà ilẹ̀ àti dúkìá: àwọn ilé àti ìdáràn mìíràn lókè iye ilẹ̀"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

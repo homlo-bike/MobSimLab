@@ -458,4 +458,10 @@ export const tablesIg = {
   "cost.stage.strategic": "Atụmatụ",
   "cost.stage.concept": "Echiche",
   "cost.stage.pre_tender": "Tupu mkpọsa nkwekọrịta",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Ịzụta ala na ihe onwunwe",
+  "cost.x.landTrack": "Ala n'akụkụ {name} ({km} km n'èzí ọwara na àkwà mmiri)",
+  "cost.x.landStation": "Ala n'okpuru ọdụ {name}",
+  "cost.note.landNoValue":
+    "Ewepụrụ ala a ga-azụta maka ụzọ ígwè ma ọ bụ ọdụ {count} akaara akara: amaghị uru ala ebe ahụ. Nye mpaghara ha uru ala na ụlọ na taabụ GIS, ma ọ bụ chere GDP nke onye ọ bụla nke obodo ahụ.",
 } satisfies TablesMessages;
