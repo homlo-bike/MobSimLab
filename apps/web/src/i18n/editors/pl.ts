@@ -1720,6 +1720,12 @@ export const editorsPl = {
     "{share} % ulic dostępnych pieszo wokół linii leży w odległości do {minutes} minut pieszo od przystanku lub stacji.",
   "walk.crowFlies": "W linii prostej byłoby to {share} %: ulice i ścieżki wydłużają dojścia.",
   "walk.bands": "Dojście do najbliższego przystanku",
+  "walk.frequentPeople":
+    "Blisko częstych kursów: {share} % mieszka najwyżej {minutes} minut pieszo od przystanku, którego linie kursują cały dzień co {headway} min lub częściej.",
+  "walk.frequentStreets":
+    "Blisko częstych kursów: {share} % ulic dostępnych pieszo leży najwyżej {minutes} minut pieszo od przystanku, którego linie kursują cały dzień co {headway} min lub częściej.",
+  "walk.frequentNone":
+    "Żadna linia nie kursuje cały dzień co {headway} min lub częściej, więc żaden przystanek nie liczy się jako częsta obsługa.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min lub więcej",
   "walk.residents": "Mieszkańcy",

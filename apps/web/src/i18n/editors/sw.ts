@@ -1660,6 +1660,12 @@ export const editorsSw = {
     "{share} % ya barabara zinazopitika kwa miguu karibu na njia ziko ndani ya dakika {minutes} za kutembea kutoka kituo.",
   "walk.crowFlies": "Kwa mstari ulionyooka ingekuwa {share} %: barabara na njia hurefusha matembezi.",
   "walk.bands": "Kutembea hadi kituo kilicho karibu",
+  "walk.frequentPeople":
+    "Karibu na huduma ya mara kwa mara: {share} % wanaishi ndani ya dakika {minutes} za kutembea kutoka kituo ambacho njia zake hupita kila dakika {headway} au mara zaidi siku nzima.",
+  "walk.frequentStreets":
+    "Karibu na huduma ya mara kwa mara: {share} % ya mitaa inayotembeka iko ndani ya dakika {minutes} za kutembea kutoka kituo ambacho njia zake hupita kila dakika {headway} au mara zaidi siku nzima.",
+  "walk.frequentNone":
+    "Hakuna njia inayopita kila dakika {headway} au mara zaidi siku nzima, kwa hiyo hakuna kituo kinachohesabiwa kuwa huduma ya mara kwa mara.",
   "walk.band": "dak {from}–{to}",
   "walk.bandOver": "dak {from} au zaidi",
   "walk.residents": "Wakazi",

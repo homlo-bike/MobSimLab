@@ -96,6 +96,7 @@ export const tablesJa = {
   "net.places": "定員",
   "net.capacity": "輸送力",
   "net.ridersDay": "1日の利用者",
+  "net.ridersPerVehicleHour": "車両時間あたり乗客",
   "net.spacing": "{m} m ごと",
   "net.offPeak": "オフピーク {min} 分",
   "net.assumed": "仮定",
@@ -115,6 +116,8 @@ export const tablesJa = {
   "net.note.riders":
     "利用者は下の便益推計による平日の予測乗車数で、中位値の下に低位値と高位値、続いて中位値が路線の1日の提供定員（1台または1列車あたりの定員 × 便数）に占める割合です。100%を超える割合は、1便の間に座席が複数回使われることを意味します。",
   "net.note.ridersWaiting": "その推計ができると表示されます。",
+  "net.note.productivity":
+    "車両時間あたり乗客は、平日の中位乗客数を、費用見積もりにある路線の平日の車両時間または列車時間で割った値です。事業者はこの値で弱い路線、つまり運行量に比べて乗客が少ない路線を見つけます。",
   "net.note.places":
     "カタログの車両がない道路路線は、ライブラリの1台あたり定員（mode.vehicle_capacity）を使います。道路路線ツールで車両を選んでください。その他の路線は、選んだ車両の座席と立席を使います。",
   "net.problem.unpublished": "路線を公開できませんでした。",

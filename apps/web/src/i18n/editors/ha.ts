@@ -1653,6 +1653,12 @@ export const editorsHa = {
     "{share} % na titunan da ake iya tafiya a kai kewaye da layukan suna cikin tafiyar minti {minutes} daga tasha.",
   "walk.crowFlies": "A layi madaidaici zai zama {share} %: tituna da hanyoyi suna tsawaita tafiya.",
   "walk.bands": "Tafiya zuwa tasha mafi kusa",
+  "walk.frequentPeople":
+    "Kusa da sabis mai yawan zuwa: {share} % suna zaune cikin tafiyar ƙafa ta minti {minutes} daga tasha wadda layukanta ke zuwa kowane minti {headway} ko ƙasa da haka duk yini.",
+  "walk.frequentStreets":
+    "Kusa da sabis mai yawan zuwa: {share} % na titunan da ake iya tafiya a ƙafa suna cikin tafiyar minti {minutes} daga tasha wadda layukanta ke zuwa kowane minti {headway} ko ƙasa da haka duk yini.",
+  "walk.frequentNone":
+    "Babu layin da ke zuwa kowane minti {headway} ko ƙasa da haka duk yini, don haka babu tasha da ake ƙidaya a matsayin sabis mai yawan zuwa.",
   "walk.band": "minti {from}–{to}",
   "walk.bandOver": "minti {from} ko fiye",
   "walk.residents": "Mazauna",

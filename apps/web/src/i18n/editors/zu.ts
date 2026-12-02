@@ -1691,6 +1691,12 @@ export const editorsZu = {
     "U-{share} % wemigwaqo ehambeka ngezinyawo ezungeze imigqa ungaphakathi kwemizuzu engu-{minutes} yokuhamba ukusuka esitobhini noma esiteshini.",
   "walk.crowFlies":
     "Ngomugqa oqondile bekungaba ngu-{share} %: imigwaqo nezindlela zenza ukuhamba kube kude.",
+  "walk.frequentPeople":
+    "Eduze nensizakalo evamile: u-{share} % uhlala ngaphakathi kwemizuzu engu-{minutes} yokuhamba ngezinyawo ukuya esitobhini esinemizila edlula njalo emizuzwini engu-{headway} noma ngaphansi usuku lonke.",
+  "walk.frequentStreets":
+    "Eduze nensizakalo evamile: u-{share} % wemigwaqo ehambeka ngezinyawo ungaphakathi kwemizuzu engu-{minutes} yokuhamba ukuya esitobhini esinemizila edlula njalo emizuzwini engu-{headway} noma ngaphansi usuku lonke.",
+  "walk.frequentNone":
+    "Awukho umzila odlula njalo emizuzwini engu-{headway} noma ngaphansi usuku lonke, ngakho asikho isitobhi esibalwa njengensizakalo evamile.",
   "walk.bands": "Ukuhamba uye esitobhini esiseduze",
   "walk.band": "imiz {from}–{to}",
   "walk.bandOver": "imiz {from} noma ngaphezulu",

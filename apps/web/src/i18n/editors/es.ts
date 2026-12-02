@@ -1669,6 +1669,12 @@ export const editorsEs = {
     "El {share} % de las calles transitables a pie alrededor de las líneas está a menos de {minutes} minutos a pie de una parada o estación.",
   "walk.crowFlies": "En línea recta sería el {share} %: las calles y caminos alargan los recorridos.",
   "walk.bands": "A pie hasta la parada más cercana",
+  "walk.frequentPeople":
+    "Cerca de servicio frecuente: {share} % vive a {minutes} minutos a pie como máximo de una parada cuyas líneas pasan cada {headway} min o menos todo el día.",
+  "walk.frequentStreets":
+    "Cerca de servicio frecuente: {share} % de las calles transitables está a {minutes} minutos a pie como máximo de una parada cuyas líneas pasan cada {headway} min o menos todo el día.",
+  "walk.frequentNone":
+    "Ninguna línea pasa cada {headway} min o menos todo el día, así que ninguna parada cuenta como servicio frecuente.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min o más",
   "walk.residents": "Residentes",

@@ -1650,6 +1650,12 @@ export const editorsEn = {
     "{share} % of the walkable streets round the lines are within a {minutes}-minute walk of a stop or station.",
   "walk.crowFlies": "In a straight line it would be {share} %: streets and footpaths make walks longer.",
   "walk.bands": "Walk to the nearest stop",
+  "walk.frequentPeople":
+    "Near frequent service: {share} % live within a {minutes}-minute walk of a stop whose lines run every {headway} min or better all day.",
+  "walk.frequentStreets":
+    "Near frequent service: {share} % of the walkable streets are within a {minutes}-minute walk of a stop whose lines run every {headway} min or better all day.",
+  "walk.frequentNone":
+    "No line runs every {headway} min or better all day, so no stop counts as frequent service.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min or more",
   "walk.residents": "Residents",

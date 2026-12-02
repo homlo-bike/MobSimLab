@@ -1667,6 +1667,12 @@ export const editorsUz = {
     "Liniyalar atrofidagi piyoda yuriladigan ko'chalarning {share} % bekat yoki stansiyadan {minutes} daqiqalik piyoda masofada.",
   "walk.crowFlies": "To'g'ri chiziqda {share} % bo'lardi: ko'chalar va yo'llar yurishni uzaytiradi.",
   "walk.bands": "Eng yaqin bekatgacha piyoda",
+  "walk.frequentPeople":
+    "Tez-tez qatnovga yaqin: {share} % liniyalari kun boʻyi har {headway} daqiqada yoki tezroq yuradigan bekatdan koʻpi bilan {minutes} daqiqa piyoda masofada yashaydi.",
+  "walk.frequentStreets":
+    "Tez-tez qatnovga yaqin: piyoda yuriladigan koʻchalarning {share} % liniyalari kun boʻyi har {headway} daqiqada yoki tezroq yuradigan bekatdan koʻpi bilan {minutes} daqiqa piyoda masofada.",
+  "walk.frequentNone":
+    "Hech bir liniya kun boʻyi har {headway} daqiqada yoki tezroq yurmaydi, shuning uchun hech bir bekat tez-tez qatnov hisoblanmaydi.",
   "walk.band": "{from}–{to} daq",
   "walk.bandOver": "{from} daq yoki ko'proq",
   "walk.residents": "Aholi",

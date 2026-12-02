@@ -1668,6 +1668,12 @@ export const editorsIt = {
     "Il {share} % delle strade percorribili a piedi intorno alle linee è entro {minutes} minuti a piedi da una fermata o stazione.",
   "walk.crowFlies": "In linea d'aria sarebbe il {share} %: strade e percorsi allungano i tragitti.",
   "walk.bands": "A piedi fino alla fermata più vicina",
+  "walk.frequentPeople":
+    "Vicino a un servizio frequente: il {share} % vive entro {minutes} minuti a piedi da una fermata le cui linee passano ogni {headway} min o meno tutto il giorno.",
+  "walk.frequentStreets":
+    "Vicino a un servizio frequente: il {share} % delle strade percorribili è entro {minutes} minuti a piedi da una fermata le cui linee passano ogni {headway} min o meno tutto il giorno.",
+  "walk.frequentNone":
+    "Nessuna linea passa ogni {headway} min o meno tutto il giorno, quindi nessuna fermata conta come servizio frequente.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min o più",
   "walk.residents": "Residenti",

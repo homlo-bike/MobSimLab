@@ -1650,6 +1650,12 @@ export const editorsId = {
     "{share} % jalan yang dapat dilalui pejalan kaki di sekitar jalur berada dalam {minutes} menit berjalan kaki dari halte atau stasiun.",
   "walk.crowFlies":
     "Dalam garis lurus akan menjadi {share} %: jalan dan jalur membuat perjalanan lebih panjang.",
+  "walk.frequentPeople":
+    "Dekat layanan sering: {share} % tinggal paling jauh {minutes} menit jalan kaki dari halte yang trayeknya lewat setiap {headway} menit atau lebih sering sepanjang hari.",
+  "walk.frequentStreets":
+    "Dekat layanan sering: {share} % jalan yang bisa dilalui pejalan kaki berada paling jauh {minutes} menit jalan kaki dari halte yang trayeknya lewat setiap {headway} menit atau lebih sering sepanjang hari.",
+  "walk.frequentNone":
+    "Tidak ada trayek yang lewat setiap {headway} menit atau lebih sering sepanjang hari, jadi tidak ada halte yang dihitung sebagai layanan sering.",
   "walk.bands": "Berjalan ke halte terdekat",
   "walk.band": "{from}–{to} mnt",
   "walk.bandOver": "{from} mnt atau lebih",

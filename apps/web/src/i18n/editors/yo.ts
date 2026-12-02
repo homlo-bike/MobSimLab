@@ -1610,6 +1610,12 @@ export const editorsYo = {
     "{share} % nínú òpópónà tí a lè rìn yíká àwọn ìlà wà láàrin ìrìn ìṣẹ́jú {minutes} sí ibùdókọ̀ tàbí ibùdó.",
   "walk.crowFlies": "Ní ìlà títọ́ yóò jẹ́ {share} %: òpópónà àti ọ̀nà ń mú ìrìn gùn sí i.",
   "walk.bands": "Rírìn dé ibùdókọ̀ tó súnmọ́ jù",
+  "walk.frequentPeople":
+    "Nítòsí iṣẹ́ tó ń wá léraléra: {share} % ń gbé láàrin ìṣẹ́jú {minutes} ìrìn ẹsẹ̀ sí ibùdó tí àwọn ọ̀nà rẹ̀ ń wá ní gbogbo ìṣẹ́jú {headway} tàbí kíákíá ju bẹ́ẹ̀ lọ ní gbogbo ọjọ́.",
+  "walk.frequentStreets":
+    "Nítòsí iṣẹ́ tó ń wá léraléra: {share} % àwọn òpópónà tí a lè rìn wà láàrin ìṣẹ́jú {minutes} ìrìn ẹsẹ̀ sí ibùdó tí àwọn ọ̀nà rẹ̀ ń wá ní gbogbo ìṣẹ́jú {headway} tàbí kíákíá ju bẹ́ẹ̀ lọ ní gbogbo ọjọ́.",
+  "walk.frequentNone":
+    "Kò sí ọ̀nà tó ń wá ní gbogbo ìṣẹ́jú {headway} tàbí kíákíá ju bẹ́ẹ̀ lọ ní gbogbo ọjọ́, nítorí náà kò sí ibùdó tí a kà sí iṣẹ́ tó ń wá léraléra.",
   "walk.band": "ìṣẹ́jú {from}–{to}",
   "walk.bandOver": "ìṣẹ́jú {from} tàbí jù bẹ́ẹ̀ lọ",
   "walk.residents": "Olùgbé",
