@@ -2,11 +2,11 @@ import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { MessageKey } from "../../i18n/en";
-import { type Translate, type TranslatePlural, tNow, useI18n } from "../../i18n/i18n";
+import { type Translate, type TranslatePlural, useI18n } from "../../i18n/i18n";
 import { fetchStreetTile, loadStreetInfos } from "../street-lines/engine";
-import { MIN_LOAD_ZOOM, tilesFor } from "../street-lines/tiles";
 import type { TileFetcher } from "../street-lines/types";
 import { DEFAULT_SERVICE_DAY, projectServiceDay } from "../journey-planner/network";
+import { useStreetLayout } from "../street-layout/useStreetLayout";
 import { CrossSection } from "./CrossSection";
 import { SectionEditor } from "./SectionEditor";
 import { sectionsFromInfo, sectionsFromLanes } from "./sections";
@@ -14,9 +14,7 @@ import { addsToSelection, toggleSelection } from "./selection";
 import { useShiftClickSelect } from "../../map/shiftClick";
 import {
   LANE_MIN_ZOOM,
-  type LaneEngine,
   type LaneEngineLoader,
-  type LaneGeometry,
   type LaneKind,
   type LaneProfile,
   loadLaneEngine,
@@ -24,7 +22,6 @@ import {
 } from "./lanes";
 import {
   drawJunctions,
-  drawLanes,
   drawStreets,
   ensureLayers,
   JUNCTION_LAYER,
@@ -55,7 +52,6 @@ import {
 import type { JunctionSetup, StreetInfo, StreetInfoLoader, StreetSetup } from "./types";
 import { reroutedLines, type Reroute } from "./reroutes";
 import type { LineView, LonLat } from "../street-lines/types";
-import { engineErrorText } from "../../i18n/engine";
 import { useConsoleMessage } from "../../shell/messageConsole";
 
 interface Props {
@@ -161,8 +157,6 @@ export function StreetSetupEditor({
   trafficSide = "right",
   streetLines = NO_LINES,
 }: Props) {
-  const [parse, setParse] = useState<((xml: string) => StreetInfo[]) | null>(null);
-  const [infos, setInfos] = useState<Map<number, StreetInfo>>(new Map());
   // Streets selected on the map (Shift, Ctrl or Cmd adds one), in the order they were tapped; one shows its own
   // panel, several the settings they share.
   const [streets, setStreets] = useState<number[]>([]);
@@ -171,121 +165,17 @@ export function StreetSetupEditor({
   // Junctions selected on the map (one or more), in the order they were tapped.
   const [picked, setPicked] = useState<PickedJunction[]>([]);
   const { t, tn } = useI18n();
-  const [note, setNote] = useState<string | null>(() => tNow("street.loading"));
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let alive = true;
-    loadInfos()
-      .then((p) => alive && setParse(() => p))
-      .catch((err) => setError(tNow("setup.engineFailed", { error: engineErrorText(err) })));
-    return () => {
-      alive = false;
-    };
-  }, [loadInfos]);
-
-  // The lane engine. Tiles that arrive before it has started are handed over when it does.
-  const xmls = useRef(new Map<string, string>());
-  const laneRef = useRef<LaneEngine | null>(null);
-  const [lanes, setLanes] = useState<LaneEngine | null>(null);
-  const [tileCount, setTileCount] = useState(0);
-  const [laneError, setLaneError] = useState<string | null>(null);
-  // The shapes drawn last and the setups they were built with: the cross-section uses their lanes.
-  const [drawn, setDrawn] = useState<{ g: LaneGeometry | null; setups: readonly StreetSetup[] } | null>(null);
-  useEffect(() => {
-    let alive = true;
-    let engine: LaneEngine | null = null;
-    loadLanes()
-      .then((e) => {
-        if (!alive) return e?.dispose();
-        if (!e) return;
-        engine = e;
-        for (const [k, xml] of xmls.current) e.addTile(k, xml);
-        laneRef.current = e;
-        setLanes(e);
-      })
-      .catch((err) => alive && setLaneError(tNow("setup.lanesFailed", { error: engineErrorText(err) })));
-    return () => {
-      alive = false;
-      laneRef.current = null;
-      engine?.dispose();
-    };
-  }, [loadLanes]);
-
-  // Streets on screen, loaded tile by tile when the map stops moving (the street line tool's tiles).
-  const tiles = useRef(new Set<string>());
-  useEffect(() => {
-    if (!map || !parse) return;
-    let busy = false;
-    let again = false;
-    let stopped = false;
-    const load = async () => {
-      if (stopped) return;
-      if (busy) {
-        again = true;
-        return;
-      }
-      if (map.getZoom() < MIN_LOAD_ZOOM) {
-        setNote(tNow("setup.zoomIn", { zoom: MIN_LOAD_ZOOM }));
-        return;
-      }
-      const b = map.getBounds();
-      const want = tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()])
-        .map(([x, y]) => `${x}/${y}`)
-        .filter((k) => !tiles.current.has(k));
-      if (!want.length) {
-        setNote(null);
-        return;
-      }
-      busy = true;
-      want.forEach((k) => tiles.current.add(k));
-      setNote(tNow("street.loading"));
-      const got = await Promise.allSettled(
-        want.map((k) => {
-          const [x, y] = k.split("/").map(Number);
-          return fetchTile(x!, y!);
-        }),
-      );
-      busy = false;
-      if (stopped) return;
-      const found: StreetInfo[] = [];
-      let reason: string | null = null;
-      got.forEach((r, i) => {
-        try {
-          if (r.status === "rejected") throw r.reason;
-          found.push(...parse(r.value));
-          xmls.current.set(want[i]!, r.value);
-          laneRef.current?.addTile(want[i]!, r.value);
-        } catch (err) {
-          tiles.current.delete(want[i]!);
-          reason ??= err instanceof Error ? err.message : tNow("setup.someFailed");
-        }
-      });
-      setTileCount(xmls.current.size);
-      if (found.length)
-        setInfos((old) => {
-          const next = new Map(old);
-          // A way cut at a tile edge: keep the longer shape.
-          for (const s of found) {
-            const prev = next.get(s.way);
-            if (!prev || prev.coords.length < s.coords.length) next.set(s.way, s);
-          }
-          return next;
-        });
-      setNote(reason ? tNow("setup.tryAgain", { reason }) : null);
-      if (again) {
-        again = false;
-        void load();
-      }
-    };
-    const onMove = () => void load();
-    map.on("moveend", onMove);
-    void load();
-    return () => {
-      stopped = true;
-      map.off("moveend", onMove);
-    };
-  }, [map, parse, fetchTile]);
+  // The streets on screen, drawn as every map tab draws them (features/street-layout), with the setups as they
+  // are edited here; the lanes drawn last give the cross-section and the junctions to tap.
+  const { infos, drawn, note, error, laneError } = useStreetLayout(map, {
+    setups,
+    junctions,
+    trafficSide,
+    fetchTile,
+    loadInfos,
+    loadLanes,
+  });
 
   useEffect(() => {
     if (!map) return;
@@ -293,65 +183,18 @@ export function StreetSetupEditor({
     return () => removeLayers(map);
   }, [map]);
 
+  // The streets and junctions drawn, to tap and highlight.
   useEffect(() => {
-    if (map) drawStreets(map, infos.values(), setups);
-  }, [map, infos, setups]);
-
-  // Lanes of the loaded tiles on screen, rebuilt shortly after the map stops or a setup changes.
-  const built = useRef<{ keys: string; setups: readonly StreetSetup[]; side: TrafficSide } | null>(null);
+    if (map) drawStreets(map, infos.values());
+  }, [map, infos]);
   useEffect(() => {
-    if (!map || !lanes) return;
-    let stopped = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let seq = 0;
-    const run = () => {
-      clearTimeout(timer);
-      timer = setTimeout(async () => {
-        if (stopped || map.getZoom() < LANE_MIN_ZOOM) return;
-        const b = map.getBounds();
-        const keys = tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()])
-          .map(([x, y]) => `${x}/${y}`)
-          .filter((k) => xmls.current.has(k));
-        const sig = keys.join(",");
-        const same =
-          built.current?.keys === sig &&
-          built.current.setups === setups &&
-          built.current.side === trafficSide;
-        if (!keys.length || same) return;
-        const mine = ++seq;
-        try {
-          const g = await lanes.build(keys, setups, trafficSide);
-          if (stopped || mine !== seq) return;
-          built.current = { keys: sig, setups, side: trafficSide };
-          drawLanes(map, g);
-          setDrawn({ g, setups });
-          setLaneError(null);
-        } catch (err) {
-          if (stopped || mine !== seq) return;
-          built.current = null;
-          drawLanes(map, null);
-          setDrawn(null);
-          setLaneError(tNow("setup.lanesFailed", { error: engineErrorText(err) }));
-        }
-      }, 250);
-    };
-    map.on("moveend", run);
-    run();
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-      map.off("moveend", run);
-    };
-  }, [map, lanes, setups, tileCount, trafficSide]);
+    if (map) drawJunctions(map, drawn?.g ?? null);
+  }, [map, drawn]);
 
   useEffect(() => {
     if (map) selectStreet(map, streets);
   }, [map, streets, infos]);
 
-  // Junctions coloured by their traffic lights: OSM's, or the planner's where set.
-  useEffect(() => {
-    if (map) drawJunctions(map, drawn?.g ?? null, junctions);
-  }, [map, drawn, junctions]);
   useEffect(() => {
     if (map)
       selectJunction(

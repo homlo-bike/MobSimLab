@@ -21,7 +21,7 @@ const ON_DARK: Record<string, string> = {
 };
 
 /** Layers drawn as things look on the ground (rails on ballast, lanes and white road markings): never changed. */
-const AS_ON_GROUND = /-(rails|stop-lines|lanes|junctions|markings)$/;
+const AS_ON_GROUND = /-(rails|stop-lines|lanes|junctions|markings)$|^st-(lanes|junctions|markings)/;
 
 function swap(value: unknown): unknown {
   if (typeof value === "string") return ON_DARK[value.toLowerCase()] ?? value;

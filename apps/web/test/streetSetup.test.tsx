@@ -14,7 +14,7 @@ import {
 } from "../src/features/street-setup/model";
 import type { LaneEngine, LaneEngineLoader, LaneGeometry } from "../src/features/street-setup/lanes";
 import { StreetSetupEditor } from "../src/features/street-setup/StreetSetupEditor";
-import { LanesBackdrop } from "../src/features/street-setup/LanesBackdrop";
+import { StreetLayoutLayer } from "../src/features/street-layout/StreetLayoutLayer";
 import {
   layoutOf,
   newSection,
@@ -278,6 +278,7 @@ function fakeMap(zoom = 16) {
     moveLayer: vi.fn(),
     setFilter: vi.fn(),
     setLayerZoomRange: vi.fn(),
+    setPaintProperty: vi.fn(),
     easeTo: vi.fn(),
     boxZoom: { disable: vi.fn(), enable: vi.fn() },
     queryRenderedFeatures: (_at: unknown, o?: { layers?: string[] }) =>
@@ -533,8 +534,8 @@ describe("Street setup editor", () => {
     expect(engine.addTile).toHaveBeenCalledWith(keys[0], "<osm/>");
     // Traffic keeps to the project's side (Project preferences).
     expect(engine.build).toHaveBeenLastCalledWith(keys, [], "left");
-    await waitFor(() => expect(sources.get("ss-lanes")!.setData).toHaveBeenCalled());
-    const drawn = sources.get("ss-lanes")!.setData.mock.lastCall![0];
+    await waitFor(() => expect(sources.get("st-lanes")!.setData).toHaveBeenCalled());
+    const drawn = sources.get("st-lanes")!.setData.mock.lastCall![0];
     expect(drawn.features[0]).toMatchObject({
       properties: { kind: "bus", way: 100 },
       geometry: {
@@ -549,12 +550,12 @@ describe("Street setup editor", () => {
         ],
       },
     });
+    // The street layout draws the junctions; the tool keeps them to tap.
+    expect(sources.get("st-junctions")!.setData.mock.lastCall![0].features).toHaveLength(1);
     expect(sources.get("ss-junctions")!.setData.mock.lastCall![0].features).toHaveLength(1);
-    expect(sources.get("ss-lane-markings")!.setData.mock.lastCall![0].features[0].properties.kind).toBe(
-      "centre",
-    );
-    // The street lines make way for the lanes from zoom 16.
-    expect(setLayerZoomRange).toHaveBeenCalledWith("ss-streets", 0, 16);
+    expect(sources.get("st-markings")!.setData.mock.lastCall![0].features[0].properties.kind).toBe("centre");
+    // The street lines make way for the lanes from zoom 16, fading out over half a zoom level.
+    expect(setLayerZoomRange).toHaveBeenCalledWith("st-streets", 13, 16.5);
     expect(screen.getByText("Lanes, from zoom 16")).toBeTruthy();
 
     // The cross-section shows the street's own lanes, at their widths.
@@ -782,7 +783,8 @@ describe("Street setup editor", () => {
     };
     render(withConsole(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />));
     expect(await screen.findByText(/The lanes could not be drawn/)).toBeTruthy();
-    expect(setLayerZoomRange).toHaveBeenLastCalledWith("ss-streets", 0, 24);
+    // The street lines stay at every zoom.
+    expect(setLayerZoomRange).toHaveBeenCalledWith("st-streets", 13, 24);
   });
 
   it("asks to zoom in before loading streets", async () => {
@@ -869,8 +871,8 @@ describe("Street setup changes that re-route saved bus lines", () => {
   });
 });
 
-describe("Street lanes under the Create tab's tools", () => {
-  it("draws the streets lane by lane, faded, with the street setups, and a tram lane without track as an empty strip", async () => {
+describe("The street layout on every map tab", () => {
+  it("draws the streets lane by lane, with the street setups, and a tram lane without track as an empty strip", async () => {
     const { map, sources } = fakeMap(17);
     const added: string[] = [];
     const build = vi.fn(async (): Promise<LaneGeometry> => ({
@@ -884,7 +886,8 @@ describe("Street lanes under the Create tab's tools", () => {
         {
           kind: "tram_space",
           way: 100,
-          layer: 0,
+          layer: 1,
+          structure: "bridge",
           ring: [7.414, 43.7331, 7.416, 43.7331, 7.416, 43.7332, 7.414, 43.7331],
         },
       ],
@@ -899,22 +902,93 @@ describe("Street lanes under the Create tab's tools", () => {
       dispose: vi.fn(),
     } as unknown as LaneEngine;
     const setups: StreetSetup[] = [{ way: 100, tram: "own_lane" }];
+    const fetchTile = async () => "<osm/>";
     const { unmount } = render(
-      <LanesBackdrop
+      <StreetLayoutLayer
         map={map}
         setups={setups}
-        fetchTile={async () => "<osm/>"}
+        fetchTile={fetchTile}
+        loadInfos={async () => () => [HIGH, BACK]}
         loadLanes={async () => engine}
       />,
     );
-    await waitFor(() => expect(sources.get("om-lanes")!.setData).toHaveBeenCalled());
+    await waitFor(() => expect(sources.get("st-lanes")!.setData).toHaveBeenCalled());
     expect(added.length).toBeGreaterThan(0);
     expect(build).toHaveBeenLastCalledWith(expect.any(Array), setups, "right");
-    const data = sources.get("om-lanes")!.setData.mock.lastCall![0] as {
-      features: { properties: { kind: string } }[];
+    const data = sources.get("st-lanes")!.setData.mock.lastCall![0] as {
+      features: { properties: { kind: string; structure: string } }[];
     };
-    expect(data.features.map((f) => f.properties.kind)).toEqual(["traffic", "tram_space"]);
+    expect(data.features.map((f) => [f.properties.kind, f.properties.structure])).toEqual([
+      ["traffic", "ground"],
+      ["tram_space", "bridge"],
+    ]);
+    // Street lines coloured by transit priority with the setups applied: High Street's own tram lane is painted.
+    const lines = sources.get("st-streets")!.setData.mock.lastCall![0] as {
+      features: { properties: { way: number; priority: string; setup: boolean } }[];
+    };
+    expect(lines.features.find((f) => f.properties.way === 100)!.properties).toMatchObject({
+      priority: "painted",
+      setup: true,
+    });
     unmount();
-    expect(sources.has("om-lanes")).toBe(false);
+    expect(sources.has("st-lanes")).toBe(false);
+  });
+
+  it("reads the street lines of the whole view from the project's import when zoomed out, with bridges and tunnels", async () => {
+    const { map, sources } = fakeMap(14);
+    const fetchTile = vi.fn(async () => "<osm/>");
+    const fetchOverview = vi.fn(async () => "<osm overview/>");
+    const parse = vi.fn((xml: string) =>
+      xml.includes("overview")
+        ? [
+            { ...HIGH, bridge: true, layer: 1 },
+            { ...BACK, tunnel: true, layer: -1 },
+          ]
+        : [],
+    );
+    render(
+      <StreetLayoutLayer
+        map={map}
+        setups={[]}
+        fetchTile={fetchTile}
+        fetchOverview={fetchOverview}
+        loadInfos={async () => parse}
+        loadLanes={NO_LANES}
+      />,
+    );
+    await waitFor(() =>
+      expect(sources.get("st-streets")!.setData.mock.lastCall![0].features).toHaveLength(2),
+    );
+    // One read for the view, snapped outwards to the 0.05° grid; no street tiles.
+    expect(fetchOverview).toHaveBeenCalledWith([7.4, 43.7, 7.45, 43.75]);
+    expect(fetchTile).not.toHaveBeenCalled();
+    const props = (
+      sources.get("st-streets")!.setData.mock.lastCall![0] as {
+        features: { properties: { way: number; bridge: boolean; tunnel: boolean; layer: number } }[];
+      }
+    ).features.map((f) => f.properties);
+    expect(props).toEqual([
+      expect.objectContaining({ way: 100, bridge: true, tunnel: false, layer: 1 }),
+      expect.objectContaining({ way: 200, bridge: false, tunnel: true, layer: -1 }),
+    ]);
+  });
+
+  it("reads the street tiles when the project's import does not hold the view", async () => {
+    const { map, sources } = fakeMap(14);
+    const fetchTile = vi.fn(async () => "<osm/>");
+    render(
+      <StreetLayoutLayer
+        map={map}
+        setups={[]}
+        fetchTile={fetchTile}
+        fetchOverview={async () => null}
+        loadInfos={async () => () => [HIGH]}
+        loadLanes={NO_LANES}
+      />,
+    );
+    await waitFor(() => expect(fetchTile).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(sources.get("st-streets")!.setData.mock.lastCall![0].features).toHaveLength(1),
+    );
   });
 });

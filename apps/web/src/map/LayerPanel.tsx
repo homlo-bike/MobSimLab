@@ -350,6 +350,7 @@ export function rowLabel(
   if (kind === "overlay") return overlays.find((l) => l.id === name)?.label ?? name;
   if (kind === "element") return t(`layers.element.${name}` as MessageKey);
   if (kind === "helper") return t(`layers.helper.${name}` as MessageKey);
+  if (kind === "street") return t(`layers.street.${name}` as MessageKey);
   if (kind === "tool") return t(`map.group.${name}` as MessageKey);
   return name;
 }
@@ -360,6 +361,8 @@ function rowTag(row: string, t: (k: MessageKey) => string): { text: string; clas
     return { text: t("layers.tag.helper"), className: "bg-violet-100 text-violet-900" };
   if (row.startsWith("tool:"))
     return { text: t("layers.tag.tool"), className: "bg-amber-100 text-amber-900" };
+  if (row.startsWith("street:"))
+    return { text: t("layers.tag.street"), className: "bg-slate-200 text-slate-800" };
   if (row.startsWith("overlay:"))
     return { text: t("layers.tag.imagery"), className: "bg-sky-100 text-sky-900" };
   return null;

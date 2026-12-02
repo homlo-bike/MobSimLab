@@ -29,10 +29,15 @@ const empty: ProjectContent = {
 describe("the project's elements on every map tab", () => {
   it("lists the open tool, the project's elements, the helper layers and overlays as rows", () => {
     const { rows, marks } = layerRows(map, ["tracks", "stops"], true, ["ogc-1-0"], {});
+    const street = ["bridges", "markings", "lanes", "junctions", "streets", "tunnels"].map(
+      (r) => `street:${r}`,
+    );
     expect(rows).toEqual([
       "tool:railways",
       "element:stops",
       "element:tracks",
+      // The street layout, its parts each a row of their own: bridges over the streets, tunnels under them.
+      ...street,
       "helper:streets",
       "helper:buildings",
       "overlay:ogc-1-0",
@@ -49,6 +54,7 @@ describe("the project's elements on every map tab", () => {
       "element:stops",
       "overlay:ogc-1-0",
       "element:tracks",
+      ...street,
       "helper:streets",
       "helper:buildings",
     ]);

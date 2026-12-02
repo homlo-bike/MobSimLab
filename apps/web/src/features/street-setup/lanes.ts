@@ -24,6 +24,9 @@ export type LaneKind =
   | "island"
   | "green";
 
+/** Whether a road runs at ground level, on a bridge or in a tunnel (Rust `street_geometry::Structure`). */
+export type Structure = "ground" | "bridge" | "tunnel";
+
 /** A line on the street (Rust `street_geometry::LineKind`). */
 export type LineKind = "lane" | "centre" | "rails";
 
@@ -38,13 +41,21 @@ export interface LaneProfile {
 
 /** Lane and junction shapes (Rust `street_geometry::Geometry`); rings and paths are flat `[lon, lat, …]`. */
 export interface LaneGeometry {
-  lanes: { kind: LaneKind; way: number; layer: number; ring: number[] }[];
+  /** `structure` missing: ground. */
+  lanes: { kind: LaneKind; way: number; layer: number; structure?: Structure; ring: number[] }[];
   /**
    * Junction shapes with their OSM nodes and ways; `crossing` where at least three roads meet (the ones
    * that may have traffic lights), `signals` where OSM maps traffic lights.
    */
-  junctions: { ring: number[]; nodes: number[]; ways: number[]; crossing: boolean; signals: boolean }[];
-  lines: { kind: LineKind; layer: number; path: number[] }[];
+  junctions: {
+    ring: number[];
+    nodes: number[];
+    ways: number[];
+    crossing: boolean;
+    signals: boolean;
+    structure?: Structure;
+  }[];
+  lines: { kind: LineKind; layer: number; structure?: Structure; path: number[] }[];
   /** The lanes of each street way, left to right looking along the way. */
   roads: { way: number; lanes: LaneProfile[] }[];
   driving_side: "right" | "left";

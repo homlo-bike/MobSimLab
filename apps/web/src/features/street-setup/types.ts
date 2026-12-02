@@ -98,6 +98,12 @@ export interface StreetInfo {
   bike_lane: boolean;
   /** Tram rails in the street. */
   tram: boolean;
+  /** On a bridge (OSM `bridge`); missing: no. */
+  bridge?: boolean;
+  /** In a tunnel (OSM `tunnel`); missing: no. */
+  tunnel?: boolean;
+  /** OSM `layer`, above ground over 0; missing: 0. */
+  layer?: number;
   coords: LonLat[];
 }
 

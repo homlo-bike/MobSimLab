@@ -9,6 +9,68 @@ import type { Box } from "./osm-tools";
 
 /** At most this many railway ways go into one overview answer. */
 const RAIL_LINES_MAX = 50_000;
+/** At most this many streets in one street overview answer. */
+const ROAD_WAYS_MAX = 60_000;
+/** Street classes of the street overview, as the street tiles hold them (street-network.service ROAD_CLASSES). */
+const OVERVIEW_ROAD_CLASSES = [
+  "motorway",
+  "motorway_link",
+  "trunk",
+  "trunk_link",
+  "primary",
+  "primary_link",
+  "secondary",
+  "secondary_link",
+  "tertiary",
+  "tertiary_link",
+  "unclassified",
+  "residential",
+  "living_street",
+  "service",
+  "road",
+  "busway",
+  "bus_guideway",
+  "pedestrian",
+];
+
+/** Purpose: text safe inside an XML attribute. */
+const xmlAttr = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Purpose: streets as OSM XML the street parser reads (crates/street-routing `street_infos`): each way with its tags
+ * and its shape, its points as nodes with made-up negative ids (shared where two ways meet at the same point). For
+ * drawing street lines only: routing and lanes read the real tiles.
+ */
+export function overviewXml(
+  ways: readonly { id: number; tags: Record<string, string>; coords: number[][] }[],
+): string {
+  const ids = new Map<string, number>();
+  const nodes: string[] = [];
+  const body: string[] = [];
+  for (const w of ways) {
+    const keys = w.coords.map(([lon, lat]) => `${lon},${lat}`).filter((k, i, a) => i === 0 || a[i - 1] !== k);
+    if (keys.length < 2) continue;
+    const refs = keys.map((k) => {
+      let id = ids.get(k);
+      if (id === undefined) {
+        id = -(ids.size + 1);
+        ids.set(k, id);
+        const [lon, lat] = k.split(",");
+        nodes.push(`<node id="${id}" lat="${lat}" lon="${lon}"/>`);
+      }
+      return id;
+    });
+    body.push(
+      `<way id="${w.id}">${refs.map((r) => `<nd ref="${r}"/>`).join("")}` +
+        Object.entries(w.tags)
+          .map(([k, v]) => `<tag k="${xmlAttr(k)}" v="${xmlAttr(String(v))}"/>`)
+          .join("") +
+        `</way>`,
+    );
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<osm version="0.6" generator="MobSimLab">${nodes.join("")}${body.join("")}</osm>\n`;
+}
 
 /** One railway way of the overview of existing railways (`railLines`). */
 export interface RailLine {
@@ -265,6 +327,30 @@ export class GeodataReader {
         way: Number(r.osm_id),
       },
     }));
+  }
+
+  /**
+   * Purpose: the streets of the project's import inside a box as OSM XML (`overviewXml`), for the street layout's
+   * street lines from zoom 13 to 16: one quick database read for the whole view instead of a street tile cut from the
+   * extract for every zoom-14 tile. Null unless the import holds the whole box (the street tiles are read then).
+   */
+  async roadOverview(projectId: string, wanted: Box): Promise<string | null> {
+    const hit = await this.osmFor(projectId, wanted);
+    if (!hit || !holds(hit.run.bbox, wanted)) return null;
+    const { run, box } = hit;
+    const { rows } = await sql<{ osm_id: string; tags: Record<string, string> | null; g: string }>`
+      SELECT osm_id, tags, ST_AsGeoJSON(geom, 6) AS g
+      FROM geo.osm_way_road
+      WHERE import_id = ${run.id} AND osm_type = 'W' AND highway IN (${sql.join(OVERVIEW_ROAD_CLASSES)})
+        AND geom && ST_MakeEnvelope(${box[0]}, ${box[1]}, ${box[2]}, ${box[3]}, 4326)
+      LIMIT ${ROAD_WAYS_MAX}`.execute(this.db);
+    return overviewXml(
+      rows.map((r) => ({
+        id: Number(r.osm_id),
+        tags: r.tags ?? {},
+        coords: (JSON.parse(r.g) as { coordinates: number[][] }).coordinates,
+      })),
+    );
   }
 
   /** Purpose: Overpass-style JSON of the buildings in a box (for `footprints` and `crossings`), or null. */

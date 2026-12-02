@@ -425,3 +425,50 @@ fn junctions_name_their_osm_nodes_and_mapped_traffic_lights() {
         .expect("the crossroads is drawn");
     assert!(j.signals, "highway=traffic_signals on the junction node");
 }
+
+#[test]
+fn bridges_and_tunnels_are_marked_on_lanes_lines_and_junctions() {
+    let xml = r#"<?xml version="1.0"?>
+<osm version="0.6">
+  <node id="1" lat="33.5130" lon="36.2880"/>
+  <node id="2" lat="33.5130" lon="36.2896"/>
+  <node id="3" lat="33.5130" lon="36.2912"/>
+  <node id="4" lat="33.5116" lon="36.2896"/>
+  <node id="5" lat="33.5144" lon="36.2896"/>
+  <way id="100">
+    <nd ref="1"/><nd ref="2"/><nd ref="3"/>
+    <tag k="highway" v="primary"/><tag k="lanes" v="2"/><tag k="bridge" v="yes"/><tag k="layer" v="1"/>
+  </way>
+  <way id="200">
+    <nd ref="4"/><nd ref="5"/>
+    <tag k="highway" v="secondary"/><tag k="lanes" v="2"/><tag k="tunnel" v="yes"/><tag k="layer" v="-1"/>
+  </way>
+</osm>"#;
+    let g = build(&parse_osm_xml(xml).unwrap(), &[], None).expect("builds");
+    let of = |way: i64| {
+        g.lanes
+            .iter()
+            .filter(|l| l.way == way)
+            .map(|l| (l.structure, l.layer))
+            .collect::<Vec<_>>()
+    };
+    assert!(
+        of(100).iter().all(|&s| s == (Structure::Bridge, 1)),
+        "{:?}",
+        of(100)
+    );
+    assert!(
+        of(200).iter().all(|&s| s == (Structure::Tunnel, -1)),
+        "{:?}",
+        of(200)
+    );
+    // Tunnel lanes first: lanes are sorted lowest layer first.
+    assert_eq!(
+        g.lanes.first().map(|l| l.structure),
+        Some(Structure::Tunnel)
+    );
+    assert!(g.lines.iter().any(|l| l.structure == Structure::Bridge));
+    // The two ways do not meet (no shared node): each end is a dead end of its own structure.
+    assert!(g.junctions.iter().any(|j| j.structure == Structure::Bridge));
+    assert!(g.junctions.iter().all(|j| j.structure != Structure::Ground));
+}
