@@ -47,6 +47,7 @@ export const fleetKk = {
   "fleet.field.cars": "Вагондар",
   "fleet.field.articulations": "Буындар",
   "fleet.field.turning_circle_m": "Бұрылу диаметрі (м)",
+  "fleet.field.noise_delta_db": "Дизельмен салыстырғанда тарту шуы (дБ, теріс мән — тынышырақ)",
   "fleet.field.sources": "Дереккөздер (веб-мекенжайлар, әр жолда біреу)",
   "fleet.field.notes": "Ескертпелер",
   "fleet.energy.diesel": "Дизель",

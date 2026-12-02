@@ -47,6 +47,7 @@ export const fleetTr = {
   "fleet.field.cars": "Vagon",
   "fleet.field.articulations": "Körük",
   "fleet.field.turning_circle_m": "Dönüş çapı (m)",
+  "fleet.field.noise_delta_db": "Dizele göre tahrik gürültüsü (dB, negatif daha sessiz)",
   "fleet.field.sources": "Kaynaklar (web adresleri, her satıra bir tane)",
   "fleet.field.notes": "Notlar",
   "fleet.energy.diesel": "Dizel",

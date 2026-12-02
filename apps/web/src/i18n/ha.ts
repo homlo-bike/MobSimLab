@@ -129,6 +129,12 @@ export const ha: Messages = {
   "console.agent.changed": "{client} ya canza yanayin “{name}”.",
   "console.agent.deleted": "{client} ya goge yanayin “{name}”.",
   "console.agent.unnamed": "Wani wakilin AI",
+  "console.source.results": "Sakamako",
+  "console.comments": "Sharhi",
+  "console.noComments": "Babu sabon sharhi.",
+  "console.job.done": "{job} ya kammala.",
+  "console.job.failed": "{job} ya kasa: {error}",
+  "console.job.calculation": "Lissafi",
   "settings.savedToAccount": "An adana a asusunka, don haka suna bin ka zuwa sauran na'urori.",
 
   "language.title": "Harshe",

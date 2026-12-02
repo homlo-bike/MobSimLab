@@ -130,6 +130,12 @@ export const tr: Messages = {
   "console.agent.changed": "{client} “{name}” senaryosunu değiştirdi.",
   "console.agent.deleted": "{client} “{name}” senaryosunu sildi.",
   "console.agent.unnamed": "Bir YZ ajanı",
+  "console.source.results": "Sonuçlar",
+  "console.comments": "Yorumlar",
+  "console.noComments": "Yeni yorum yok.",
+  "console.job.done": "{job} tamamlandı.",
+  "console.job.failed": "{job} başarısız: {error}",
+  "console.job.calculation": "Hesaplama",
   "settings.savedToAccount": "Hesabınıza kaydedilir, böylece diğer cihazlarınızda da geçerli olur.",
 
   "language.title": "Dil",

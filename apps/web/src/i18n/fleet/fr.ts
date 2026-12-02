@@ -47,6 +47,7 @@ export const fleetFr = {
   "fleet.field.cars": "Voitures",
   "fleet.field.articulations": "Articulations",
   "fleet.field.turning_circle_m": "Diamètre de braquage (m)",
+  "fleet.field.noise_delta_db": "Bruit de propulsion par rapport au diesel (dB, négatif = plus silencieux)",
   "fleet.field.sources": "Sources (adresses web, une par ligne)",
   "fleet.field.notes": "Notes",
   "fleet.energy.diesel": "Diesel",

@@ -353,24 +353,9 @@ export function RailPanel(props: Props) {
 
       {lists && view.street_running.length > 0 && <StreetRunningSection view={view} actions={a} />}
 
-      {lists && (view.level_crossings.length > 0 || !!props.streetNote) && (
-        <LevelCrossingsSection view={view} streetNote={props.streetNote} actions={a} />
-      )}
+      {lists && view.level_crossings.length > 0 && <LevelCrossingsSection view={view} actions={a} />}
 
-      {props.terrainError && (
-        <div role="status" className="flex flex-wrap items-center gap-2 text-xs text-amber-800">
-          <p>{t("rail.terrainFailed", { reason: props.terrainError })}</p>
-          {props.onRetryTerrain && (
-            <button type="button" className="btn" onClick={props.onRetryTerrain}>
-              {t("save.retry")}
-            </button>
-          )}
-        </div>
-      )}
-
-      {checksElsewhere ? (
-        props.error && <p className="text-red-700">{props.error}</p>
-      ) : (
+      {checksElsewhere ? null : (
         <ChecksSection
           view={view}
           issues={issues}

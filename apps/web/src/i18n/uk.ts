@@ -130,6 +130,12 @@ export const uk: Messages = {
   "console.agent.changed": "{client} змінив сценарій «{name}».",
   "console.agent.deleted": "{client} видалив сценарій «{name}».",
   "console.agent.unnamed": "ШІ-агент",
+  "console.source.results": "Результати",
+  "console.comments": "Коментарі",
+  "console.noComments": "Нових коментарів немає.",
+  "console.job.done": "{job}: готово.",
+  "console.job.failed": "{job}: помилка: {error}",
+  "console.job.calculation": "Розрахунок",
   "settings.savedToAccount": "Зберігається в обліковому записі, тож діє й на інших пристроях.",
 
   "language.title": "Мова",

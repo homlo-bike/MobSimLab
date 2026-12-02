@@ -29,6 +29,7 @@ import {
 } from "./model";
 import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 type View = "trip" | "range" | "savings";
 type Pick = "start" | "destination" | null;
@@ -888,17 +889,9 @@ export function CargoBikeTab({
           />
         </div>
       ) : (
-        busy && (
-          <p role="status" className="mt-3 text-sm text-slate-600">
-            {busy}
-          </p>
-        )
+        <ConsoleLine kind="system" source={t("tab.simulator")} text={busy} />
       )}
-      {error && (
-        <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-900">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.simulator")} text={error} />
       {view !== "savings" && defaults && (
         <>
           {fieldGroup(t("cb.bikeAndRider"), BIKE_KEYS)}

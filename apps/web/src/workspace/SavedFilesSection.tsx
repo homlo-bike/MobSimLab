@@ -14,6 +14,7 @@ import {
   updateTarget,
   withSaved,
 } from "./savedFiles";
+import { ConsoleLine } from "../shell/messageConsole";
 
 /** The name of each kind of data, as Saved project files lists it. */
 export const SAVED_DATA_NAMES: Record<SavedDataId, MessageKey> = {
@@ -120,11 +121,11 @@ export function SavedFilesSection({
         </button>
       </div>
       <p className="mt-1 text-sm text-slate-600">{t("savedFiles.intro")}</p>
-      {failed && (
-        <p role="alert" className="mt-2 text-sm text-red-700">
-          {t("savedFiles.loadFailed")}
-        </p>
-      )}
+      <ConsoleLine
+        kind="error"
+        source={t("tab.preferences")}
+        text={failed ? t("savedFiles.loadFailed") : null}
+      />
       <ul className="m-0 mt-3 list-none divide-y divide-slate-100 p-0">
         {SAVED_DATA_IDS.map((id) => {
           const row = rows?.get(id);

@@ -134,6 +134,12 @@ export const de: Messages = {
   "console.agent.changed": "{client} hat das Szenario „{name}“ geändert.",
   "console.agent.deleted": "{client} hat das Szenario „{name}“ gelöscht.",
   "console.agent.unnamed": "Ein KI-Agent",
+  "console.source.results": "Ergebnisse",
+  "console.comments": "Kommentare",
+  "console.noComments": "Keine neuen Kommentare.",
+  "console.job.done": "{job} abgeschlossen.",
+  "console.job.failed": "{job} fehlgeschlagen: {error}",
+  "console.job.calculation": "Berechnung",
   "settings.savedToAccount": "In Ihrem Konto gespeichert, damit sie auf allen Geräten gelten.",
 
   "language.title": "Sprache",

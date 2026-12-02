@@ -11,6 +11,7 @@ import {
   drawLine,
   drawOtherLines,
   drawRoads,
+  drawStopNames,
   ensureLayers,
   HIT_LAYER,
   OTHERS_HIT_LAYER,
@@ -18,6 +19,8 @@ import {
   setLineColor,
 } from "./mapLayers";
 import { depotElement, pointElement } from "./markers";
+import { STOP_RULES } from "../../map/stopRules";
+import { useZoomAtLeast } from "../../map/useZoomAtLeast";
 import { fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
@@ -65,7 +68,12 @@ import type {
 } from "./types";
 import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
-import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
+import {
+  ConsoleLine,
+  type ConsoleKind,
+  useConsoleMessage,
+  useMessageConsole,
+} from "../../shell/messageConsole";
 import { typingKey } from "../../shell/typing";
 
 const EMPTY_VIEW: LineView = {
@@ -262,13 +270,11 @@ export function StreetLineEditor({
   const [showRoads, setShowRoads] = useState(false);
   const [status, setStatus] = useState<string | null>(tNow("street.starting"));
   const [error, setError] = useState<string | null>(null);
-  const [note, setNoteState] = useState<string | null>(null);
-  // With the message console on (App settings), notes go there and keep, not over the map.
-  const { on: consoleOn, post } = useMessageConsole();
+  // What the tool says (how a stop was named, a clash) goes to the message console.
+  const { post } = useMessageConsole();
   const source = tNow("create.street");
   const setNote = useCallback(
     (text: string | null, kind: ConsoleKind = "suggestion") => {
-      setNoteState(text);
       if (text) post(kind, source, text);
     },
     [post, source],
@@ -356,12 +362,11 @@ export function StreetLineEditor({
       if (!e) return;
       // The saved line is not in the engine yet (its streets have not loaded): it stays shown as saved.
       if (pending.current && pending.current.points.length > 0) {
-        if (edit) setNoteState(tNow("street.waitingForStreets"));
+        if (edit) setNote(tNow("street.waitingForStreets"), "system");
         else f(e);
         return;
       }
       try {
-        setNoteState(null);
         if (!hydrated.current) {
           if (!edit) {
             f(e);
@@ -383,7 +388,7 @@ export function StreetLineEditor({
         setError(engineErrorText(err));
       }
     },
-    [hydrate],
+    [hydrate, setNote],
   );
 
   useEffect(() => {
@@ -808,16 +813,28 @@ export function StreetLineEditor({
         tool === "add" || tool === "depot" ? "crosshair" : tool === "pan" ? "grab" : "";
   }, [map, tool]);
 
-  // Markers for points and the depot, rebuilt on every change.
+  // Stop names as map labels (map/stopRules): a stop group is named once, at its first stop.
   useEffect(() => {
-    if (!map) return;
+    if (!map || !map.getSource("sl-stop-names")) return;
     const firstOfGroup = new Map<number, string>();
     for (const g of view.station_groups) if (g.stops[0] !== undefined) firstOfGroup.set(g.stops[0], g.name);
     const grouped = new Set(view.station_groups.flatMap((g) => g.stops));
+    drawStopNames(
+      map,
+      view.points.flatMap((p) => {
+        const name = p.kind === "via" ? null : grouped.has(p.id) ? firstOfGroup.get(p.id) : p.name;
+        return name ? [{ lonlat: p.lonlat, name, selected: p.id === selected }] : [];
+      }),
+    );
+  }, [map, view, selected]);
+
+  // Markers for points and the depot, rebuilt on every change: small dots when zoomed out (map/stopRules).
+  const full = useZoomAtLeast(map, STOP_RULES.bus.dot);
+  useEffect(() => {
+    if (!map) return;
     const draggable = tool === "select" || tool === "add";
     const markers: Marker[] = view.points.map((p) => {
-      const label = p.kind === "via" ? null : grouped.has(p.id) ? (firstOfGroup.get(p.id) ?? null) : p.name;
-      const el = pointElement(p, color, p.id === selected, label);
+      const el = pointElement(p, color, p.id === selected, !full && p.id !== selected);
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
         setSelected(p.id);
@@ -842,7 +859,7 @@ export function StreetLineEditor({
       markers.push(m);
     }
     return () => markers.forEach((m) => m.remove());
-  }, [map, view, selected, color, tool, run, depotId]);
+  }, [map, view, selected, color, tool, run, depotId, full]);
 
   // Keyboard: V, P, H and D pick tools; Delete removes the selected point; Escape stops what is going on.
   useEffect(() => {
@@ -1038,7 +1055,6 @@ export function StreetLineEditor({
   };
 
   const zoomNotice = zoomedOut && !ready ? t("street.zoomStreet") : zoomedOut ? t("street.zoomArea") : null;
-  const notice = zoomNotice ?? status;
 
   const sidePanel = profile && rules && (
     <LinePanel
@@ -1058,13 +1074,9 @@ export function StreetLineEditor({
       showDepot={showDepot}
       showRoads={showRoads}
       crossingSource={railTopology ? t("street.drawingSource") : null}
-      status={null}
-      error={error}
       routeNotice={
         waiting ? (
-          <p className="rounded bg-amber-50 p-2 text-amber-900" role="status">
-            {t("street.waitingForStreets")}
-          </p>
+          <ConsoleLine kind="system" source={source} text={t("street.waitingForStreets")} />
         ) : savedStale ? (
           <SavedResultNotice state="stale" onRecalculate={() => run((e) => e.view())} />
         ) : null
@@ -1085,26 +1097,7 @@ export function StreetLineEditor({
         statusFailed={statusFailed}
         error={error}
       />
-      {/* On phones the hints sit beside the tool palette, not over its lower tools; centred from md up. */}
-      {!consoleOn && (
-        <div className="pointer-events-none absolute right-3 bottom-8 left-[12.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
-          {notice && <p className="rounded-full bg-slate-900/85 px-3 py-1 text-white">{notice}</p>}
-          {note && (
-            <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
-              {note}
-            </p>
-          )}
-          <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
-            {t(HINTS[tool])}
-          </p>
-        </div>
-      )}
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
-      {!consoleOn && !profile && error && (
-        <p className="absolute top-3 right-14 z-10 rounded bg-red-50 px-2 py-1 text-sm text-red-700">
-          {error}
-        </p>
-      )}
     </>
   );
 }

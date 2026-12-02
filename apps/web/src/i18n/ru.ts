@@ -129,6 +129,12 @@ export const ru: Messages = {
   "console.agent.changed": "{client} изменил сценарий «{name}».",
   "console.agent.deleted": "{client} удалил сценарий «{name}».",
   "console.agent.unnamed": "ИИ-агент",
+  "console.source.results": "Результаты",
+  "console.comments": "Комментарии",
+  "console.noComments": "Новых комментариев нет.",
+  "console.job.done": "{job}: готово.",
+  "console.job.failed": "{job}: ошибка: {error}",
+  "console.job.calculation": "Расчёт",
   "settings.savedToAccount": "Сохраняется в учётной записи и доступно на других устройствах.",
 
   "language.title": "Язык",

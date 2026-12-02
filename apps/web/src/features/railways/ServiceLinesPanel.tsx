@@ -36,6 +36,7 @@ import { paramNumber, usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import type { CatalogueTrain, LonLat, Network, RailView, ServiceLine, ServicePublication } from "./types";
 import { JobProgress } from "../../shell/JobProgress";
+import { useConsoleMessage } from "../../shell/messageConsole";
 import { withUnit } from "../../i18n/units";
 
 /** The last publication, and whether the drawing changed since. */
@@ -137,6 +138,30 @@ export function ServiceLinesPanel({
     if (picking) setOpen(picking);
   }, [picking]);
 
+  // With the message console on (App settings), how Check network and publishing went are lines there.
+  const source = t("rail.line.title");
+  const checked = networkCheck && !networkCheck.running ? networkCheck : null;
+  useConsoleMessage(
+    "system",
+    source,
+    networkCheck?.running && !publication?.running ? t("rail.netcheck.running") : null,
+  );
+  useConsoleMessage(
+    "error",
+    source,
+    checked?.error ? t("rail.netcheck.failed", { error: checked.error }) : null,
+  );
+  useConsoleMessage(
+    checked?.findings ? "warning" : "system",
+    source,
+    checked && checked.findings !== null
+      ? checked.findings === 0
+        ? t("rail.netcheck.clear")
+        : t("rail.netcheck.found", { count: checked.findings })
+      : null,
+  );
+  useConsoleMessage("error", source, !publication?.running && publication?.error ? publication.error : null);
+
   return (
     <Section title={`${t("rail.line.title")} · ${lines.length}`}>
       <p className="text-xs text-slate-600">{t("rail.line.intro")}</p>
@@ -225,23 +250,6 @@ export function ServiceLinesPanel({
           </button>
         )}
       </div>
-      {networkCheck?.running && !publication?.running && (
-        <p role="status" className="text-xs text-slate-600">
-          {t("rail.netcheck.running")}
-        </p>
-      )}
-      {networkCheck && !networkCheck.running && networkCheck.error && (
-        <p role="alert" className="text-xs text-red-800">
-          {t("rail.netcheck.failed", { error: networkCheck.error })}
-        </p>
-      )}
-      {networkCheck && !networkCheck.running && networkCheck.findings !== null && (
-        <p role="status" data-testid="network-check" className="text-xs text-slate-700">
-          {networkCheck.findings === 0
-            ? t("rail.netcheck.clear")
-            : t("rail.netcheck.found", { count: networkCheck.findings })}
-        </p>
-      )}
       {view.counts.errors > 0 && lines.length > 0 && (
         <p className="text-xs text-amber-800">
           {t(checksInMenu ? "rail.line.fixFirstMenu" : "rail.line.fixFirst")}
@@ -258,11 +266,6 @@ export function ServiceLinesPanel({
       )}
       {/* How the last publishing went, in one box: failed (red), published with conflicts (amber), or done
           (green); faded once the drawing changed. */}
-      {!publication?.running && publication?.error && (
-        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
-          ✕ {publication.error}
-        </p>
-      )}
       {!publication?.running && publication?.result && (
         <div
           role="status"

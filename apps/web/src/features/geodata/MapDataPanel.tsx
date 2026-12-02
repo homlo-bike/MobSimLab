@@ -10,6 +10,7 @@ import {
   terrainVersion,
 } from "./api";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 const POLL_MS = 2_000;
 
@@ -201,11 +202,7 @@ export function MapDataPanel({
   };
 
   const failure = (at: Section) =>
-    failed?.at === at && (
-      <p role="alert" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
-        {failed.text}
-      </p>
-    );
+    failed?.at === at && <ConsoleLine kind="error" source={t("data.title")} text={failed.text} />;
 
   const date = (iso: string | null | undefined) =>
     iso ? new Date(iso).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" }) : "";
@@ -215,9 +212,11 @@ export function MapDataPanel({
     if (!latest || latest.id === current?.id) return null;
     if (latest.status === "failed")
       return (
-        <p role="alert" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
-          {t("data.failed", { error: latest.error ?? "" })}
-        </p>
+        <ConsoleLine
+          kind="error"
+          source={t("data.title")}
+          text={t("data.failed", { error: latest.error ?? "" })}
+        />
       );
     if (latest.status === "cancelled")
       return <p className="mt-2 text-sm text-slate-600">{t("data.cancelled")}</p>;
@@ -276,11 +275,7 @@ export function MapDataPanel({
         <h2 className="text-lg font-semibold">{t("data.title")}</h2>
         <p className="mt-1 text-sm text-slate-600">{t("data.intro")}</p>
       </div>
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("data.title")} text={error} />
       {status && !status.area && (
         <p className="rounded-xl border border-dashed border-slate-300 px-3.5 py-3 text-sm text-slate-600">
           {t("aw.data.noArea")}
@@ -342,11 +337,11 @@ export function MapDataPanel({
                   </select>
                 </span>
               </label>
-              {chosen !== "geofabrik" && regionsError && (
-                <p role="alert" className="text-sm text-red-700">
-                  {regionsError}
-                </p>
-              )}
+              <ConsoleLine
+                kind="error"
+                source={t("data.title")}
+                text={chosen !== "geofabrik" && regionsError ? regionsError : null}
+              />
               {chosen === "overpass" && tooLarge && (
                 <p className="text-sm text-amber-900">
                   {t("data.tooLarge", { area: num(status.area.areaKm2) })}
@@ -359,11 +354,7 @@ export function MapDataPanel({
                     <span role="status" className="text-slate-600">
                       {t("data.regionsLoading")}
                     </span>
-                  ) : regionsError ? (
-                    <span role="alert" className="text-red-700">
-                      {regionsError}
-                    </span>
-                  ) : regions.length === 0 ? (
+                  ) : regionsError ? null : regions.length === 0 ? (
                     <span className="text-slate-600">{t("data.noRegions")}</span>
                   ) : (
                     <>

@@ -47,6 +47,7 @@ export const fleetIt = {
   "fleet.field.cars": "Carrozze",
   "fleet.field.articulations": "Snodi",
   "fleet.field.turning_circle_m": "Diametro di sterzata (m)",
+  "fleet.field.noise_delta_db": "Rumore di propulsione rispetto al diesel (dB, negativo è più silenzioso)",
   "fleet.field.sources": "Fonti (indirizzi web, uno per riga)",
   "fleet.field.notes": "Note",
   "fleet.energy.diesel": "Diesel",

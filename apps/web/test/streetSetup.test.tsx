@@ -27,6 +27,7 @@ import type { JunctionSetup, StreetInfo, StreetSetup } from "../src/features/str
 import { addsToSelection, toggleSelection } from "../src/features/street-setup/selection";
 import { busDirections, drivenDirections, reroutedLines } from "../src/features/street-setup/reroutes";
 import type { LegView, LineView } from "../src/features/street-lines/types";
+import { withConsole } from "./console";
 
 afterEach(cleanup);
 
@@ -779,14 +780,14 @@ describe("Street setup editor", () => {
       },
       dispose: () => {},
     };
-    render(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />);
+    render(withConsole(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />));
     expect(await screen.findByText(/The lanes could not be drawn/)).toBeTruthy();
     expect(setLayerZoomRange).toHaveBeenLastCalledWith("ss-streets", 0, 24);
   });
 
   it("asks to zoom in before loading streets", async () => {
     const { map } = fakeMap(11);
-    render(<Harness map={map} onChange={() => {}} />);
+    render(withConsole(<Harness map={map} onChange={() => {}} />));
     expect(await screen.findByText(/Zoom in to street level/)).toBeTruthy();
   });
 });

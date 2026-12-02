@@ -47,6 +47,7 @@ export const fleetNl = {
   "fleet.field.cars": "Rijtuigen",
   "fleet.field.articulations": "Geledingen",
   "fleet.field.turning_circle_m": "Draaicirkel (m)",
+  "fleet.field.noise_delta_db": "Aandrijfgeluid ten opzichte van diesel (dB, negatief is stiller)",
   "fleet.field.sources": "Bronnen (webadressen, één per regel)",
   "fleet.field.notes": "Notities",
   "fleet.energy.diesel": "Diesel",

@@ -127,6 +127,12 @@ export const ar: Messages = {
   "console.agent.changed": "غيّر {client} السيناريو «{name}».",
   "console.agent.deleted": "حذف {client} السيناريو «{name}».",
   "console.agent.unnamed": "وكيل ذكاء اصطناعي",
+  "console.source.results": "النتائج",
+  "console.comments": "التعليقات",
+  "console.noComments": "لا توجد تعليقات جديدة.",
+  "console.job.done": "اكتمل {job}.",
+  "console.job.failed": "فشل {job}: {error}",
+  "console.job.calculation": "الحساب",
   "settings.savedToAccount": "تُحفظ في حسابك، فترافقك على أجهزتك الأخرى.",
 
   "language.title": "اللغة",

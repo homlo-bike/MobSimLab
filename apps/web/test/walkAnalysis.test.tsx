@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -28,6 +28,7 @@ import {
 import type { CoverageRequest, SpacingRequest, WalkEngine } from "../src/features/walk/types";
 import { WalkAnalysis } from "../src/features/walk/WalkAnalysis";
 import type { ResultsApi } from "../src/projects/results";
+import { consoleText, withConsole } from "./console";
 
 /** A two-way line of three stops (one via point) at 50° N, 300 m apart, with one direction. */
 function view(): LineView {
@@ -338,17 +339,19 @@ describe("WalkAnalysis", () => {
     const again: Log = { spacing: [], xml: [] };
     const tiles = vi.fn(async () => "<osm/>");
     render(
-      <WalkAnalysis
-        map={null}
-        streetLines={DOC}
-        railway={null}
-        loadWalk={fakeEngine(again)}
-        loadRail={noRail}
-        fetchTile={tiles}
-        fetchPeople={async () => GRID}
-        results={results}
-        canSave
-      />,
+      withConsole(
+        <WalkAnalysis
+          map={null}
+          streetLines={DOC}
+          railway={null}
+          loadWalk={fakeEngine(again)}
+          loadRail={noRail}
+          fetchTile={tiles}
+          fetchPeople={async () => GRID}
+          results={results}
+          canSave
+        />,
+      ),
     );
     expect(await screen.findByText(/75 % of the 2,000 residents/)).toBeTruthy();
     expect(screen.getByText(/Saved with the project, worked out/)).toBeTruthy();
@@ -359,7 +362,7 @@ describe("WalkAnalysis", () => {
 
     // A changed walk rule dates the saved coverage.
     fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "10" } });
-    expect(await screen.findByText(/Out of date/)).toBeTruthy();
+    await waitFor(() => expect(consoleText()).toMatch(/Out of date/));
   });
 
   it("shows how far the calculation is, and cancels it", async () => {

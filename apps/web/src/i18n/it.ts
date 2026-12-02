@@ -129,6 +129,12 @@ export const it: Messages = {
   "console.agent.changed": "{client} ha modificato lo scenario «{name}».",
   "console.agent.deleted": "{client} ha eliminato lo scenario «{name}».",
   "console.agent.unnamed": "Un agente IA",
+  "console.source.results": "Risultati",
+  "console.comments": "Commenti",
+  "console.noComments": "Nessun nuovo commento.",
+  "console.job.done": "{job}: completato.",
+  "console.job.failed": "{job}: non riuscito: {error}",
+  "console.job.calculation": "Calcolo",
   "settings.savedToAccount": "Salvato nel tuo account, quindi vale anche sugli altri dispositivi.",
 
   "language.title": "Lingua",

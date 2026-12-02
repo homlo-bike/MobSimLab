@@ -128,6 +128,12 @@ export const ko: Messages = {
   "console.agent.changed": "{client}이(가) 시나리오 “{name}”을(를) 변경했습니다.",
   "console.agent.deleted": "{client}이(가) 시나리오 “{name}”을(를) 삭제했습니다.",
   "console.agent.unnamed": "AI 에이전트",
+  "console.source.results": "결과",
+  "console.comments": "댓글",
+  "console.noComments": "새 댓글이 없습니다.",
+  "console.job.done": "{job} 완료.",
+  "console.job.failed": "{job} 실패: {error}",
+  "console.job.calculation": "계산",
   "settings.savedToAccount": "계정에 저장되어 다른 기기에서도 유지됩니다.",
 
   "language.title": "언어",

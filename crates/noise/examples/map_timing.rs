@@ -10,6 +10,7 @@ fn main() {
         label: String::new(),
         mode: Mode::Tram,
         electric: false,
+        electric_delta_db: None,
         vehicle_length_m: 35.0,
         flows: Flows {
             day: 12.0,

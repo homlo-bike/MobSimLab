@@ -70,6 +70,7 @@ import {
 import { AREA_LINE, AREA_SOURCE, notifyAreaChanged } from "../src/features/area/areaLayer";
 import { drawnBox } from "../src/features/area/drawnBox";
 import { useAreaZoom } from "../src/features/area/useAreaZoom";
+import { consoleText, withConsole } from "./console";
 
 afterEach(() => {
   cleanup();
@@ -332,7 +333,7 @@ describe("Project preferences, Project area", () => {
 
   it("edits the area in the area window and says which imports started", async () => {
     const api = fakeApi(view([damascus]));
-    render(<AreaSection api={api} editable projectName="Syria intercity" />);
+    render(withConsole(<AreaSection api={api} editable projectName="Syria intercity" />));
     fireEvent.click(await screen.findByRole("button", { name: /Edit area/ }));
     const win = await screen.findByRole("dialog", { name: "Project area" });
     fireEvent.click(within(win).getByRole("button", { name: /Damascus/ }));
@@ -340,7 +341,7 @@ describe("Project preferences, Project area", () => {
     await waitFor(() => expect(api.estimate).toHaveBeenCalled());
     fireEvent.click(within(win).getByRole("button", { name: "Save area" }));
     await waitFor(() => expect(api.set).toHaveBeenCalledWith([{ ...damascus, detail: "main" }], true));
-    expect(await screen.findByText("Area saved.")).toBeTruthy();
+    await waitFor(() => expect(consoleText()).toContain("Area saved."));
     expect(screen.queryByRole("dialog", { name: "Project area" })).toBeNull();
     expect(screen.getByText("Elevation: already imported")).toBeTruthy();
     expect(screen.getByText("Population: could not start. The area is too big")).toBeTruthy();
