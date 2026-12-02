@@ -12,6 +12,7 @@ import {
   Optional,
   UseInterceptors,
 } from "@nestjs/common";
+import { z } from "zod";
 import type { MslRequest } from "../auth/session.service";
 import type { DataSource } from "../projects/data-cache";
 import { OverpassError } from "../gateway/overpass.client";
@@ -215,7 +216,7 @@ export class StreetNetworkController {
     @Req() req: MslRequest,
   ) {
     const parsed = clashBody.safeParse(body);
-    if (!parsed.success) throw new BadRequestException("Malformed infrastructure");
+    if (!parsed.success) throw new BadRequestException(z.prettifyError(parsed.error));
     const { items } = parsed.data;
     const near = parsed.data.near_m ?? NEAR_M;
     const projectId = await this.gate?.readable(req, project);
