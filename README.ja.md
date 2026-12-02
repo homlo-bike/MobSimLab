@@ -76,7 +76,7 @@ docker compose up -d                 # two containers: mobsimlab and postgres
 open http://localhost:8080
 ```
 
-各リリースでは、Intel/AMD と ARM のサーバー向けのビルド済みイメージを `ghcr.io/homlo-bike/mobsimlab` に公開します。タグはバージョン番号のみです（例：`2026.11.1-alpha`。`latest` タグはありません）。pull の前にそのバージョンを `.env` の `MOBSIMLAB_VERSION` に設定してください。更新するときは新しいバージョンに書き換えて `docker compose pull && docker compose up -d` を実行します。このリポジトリから自分でイメージをビルドする場合は `MOBSIMLAB_BUILD=$(git describe --tags --always) docker compose up -d --build` を実行します。
+各リリースでは、Intel/AMD と ARM のサーバー向けのビルド済みイメージを `ghcr.io/homlo-bike/mobsimlab` に公開します。タグはバージョン番号のみです（例：`2026.11.1-alpha`。`latest` タグはありません）。pull の前にそのバージョンを `.env` の `MOBSIMLAB_VERSION` に設定してください。更新するときは新しいバージョンに書き換えて `docker compose pull && docker compose up -d` を実行します。このリポジトリから自分でイメージをビルドする場合は `deploy/scripts/update` を実行します。
 
 リリースはバージョンタグを push して作成します（`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`）。**Release image** ワークフローがイメージをビルドし、スモークテストを行い、公開します。
 
