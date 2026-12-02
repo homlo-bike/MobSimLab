@@ -98,6 +98,7 @@ export const tablesTr = {
   "net.places": "Yerler",
   "net.capacity": "Kapasite",
   "net.ridersDay": "Günlük yolcu",
+  "net.ridersPerVehicleHour": "Araç-saat başına yolcu",
   "net.spacing": "her {m} m",
   "net.offPeak": "zirve dışı {min} dk",
   "net.assumed": "varsayılan",
@@ -117,6 +118,8 @@ export const tablesTr = {
   "net.note.riders":
     "Yolcular, aşağıdaki fayda tahmininden bir hafta içi günündeki öngörülen binişlerdir; orta değerin altında düşük ve yüksek, ardından orta değerin hattın günde sunduğu yerlere oranı (araç veya tren başına yer × sefer). %100'ü aşan oran, yerlerin bir sefer boyunca birden fazla kullanıldığı anlamına gelir.",
   "net.note.ridersWaiting": "Bu tahmin hazır olunca görünürler.",
+  "net.note.productivity":
+    "Araç-saat başına yolcu, ortalama hafta içi yolcu sayısının maliyet tahminindeki hattın hafta içi araç ya da tren saatlerine bölümüdür. İşletmeler bu sayıyla zayıf hatları bulur: verdikleri hizmete göre az yolcu.",
   "net.note.places":
     "Katalog aracı olmayan cadde hatları kitaplıktaki araç başına yer sayısını (mode.vehicle_capacity) kullanır; cadde hattı aracında onlar için bir araç seçin. Diğer hatlar seçilen aracın oturma ve ayakta yerlerini kullanır.",
   "net.problem.unpublished": "Hat yayımlanamadı.",
