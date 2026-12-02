@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Scelta modale: minuti per raggiungere e lasciare l'auto e parcheggiare, per spostamento in auto",
     "demand.transit.access_factor": "Trasporto pubblico: percorso a piedi più lungo verso o da una fermata, come multiplo del bacino del modo",
     "demand.transit.transfer_max_m": "Trasporto pubblico: percorso a piedi più lungo tra due fermate per cambiare linea",
+    "demand.transit.unserved_time_ratio": "Risultati: segnalare una coppia come mal servita quando il trasporto pubblico impiega più di questo multiplo del tempo in auto",
     "demand.cycle.factor.track": "Bacino: un metro su pista ciclabile separata vale questa parte di un metro su strada normale",
     "demand.cycle.factor.lane": "Bacino: un metro su corsia ciclabile dipinta vale questa parte di un metro su strada normale",
     "demand.cycle.factor.busy_road": "Bacino: un metro su strada principale senza corsia ciclabile vale questa parte di un metro su strada normale",

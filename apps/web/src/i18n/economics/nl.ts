@@ -464,6 +464,15 @@ export const economicsNl = {
   "dem.col.busiest": "Drukste deel van de dag",
   "dem.busiestStops": "Drukste haltes",
   "dem.desire": "Belangrijkste wensverbindingen in het openbaar vervoer",
+  "dem.unserved": "Verplaatsingen die het ov slecht bedient",
+  "dem.unservedIntro":
+    "Zoneparen met de meeste auto- en ov-verplaatsingen waar het ov in de ochtendspits meer dan {ratio} keer zo lang doet als de auto, of geen verbinding heeft. Een nieuwe of directere lijn kan daar reizigers winnen.",
+  "dem.col.tripsWeekday": "Verplaatsingen per werkdag",
+  "dem.col.ptVsCar": "Ov tegenover auto",
+  "dem.ptVsCarMin": "{pt} tegenover {car} min",
+  "dem.noPath": "geen verbinding, auto {car} min",
+  "dem.unservedNone":
+    "Het ov doet tussen alle zoneparen met verplaatsingen hooguit {ratio} keer zo lang als de auto.",
   "dem.roads":
     "Wegen: {links} straatdelen dragen autoverkeer; {crowded} bereiken in een periode 90 % van hun capaciteit.",
   "dem.downloadOmx": "Ritmatrices downloaden (OMX)",

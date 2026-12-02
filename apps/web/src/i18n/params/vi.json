@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Lựa chọn phương thức: số phút đi đến, rời ô tô và đỗ xe, mỗi chuyến ô tô",
     "demand.transit.access_factor": "Vận tải công cộng: quãng đi bộ dài nhất đến hoặc từ điểm dừng, bội số vùng phục vụ của phương thức",
     "demand.transit.transfer_max_m": "Vận tải công cộng: quãng đi bộ dài nhất giữa hai điểm dừng để chuyển tuyến",
+    "demand.transit.unserved_time_ratio": "Kết quả: coi một cặp là phục vụ kém khi giao thông công cộng mất hơn bấy nhiêu lần thời gian ô tô",
     "demand.cycle.factor.track": "Vùng phục vụ: một mét trên đường xe đạp tách biệt tính bằng phần này của một mét trên phố thường",
     "demand.cycle.factor.lane": "Vùng phục vụ: một mét trên làn xe đạp sơn vạch tính bằng phần này của một mét trên phố thường",
     "demand.cycle.factor.busy_road": "Vùng phục vụ: một mét trên đường chính không có làn xe đạp tính bằng phần này của một mét trên phố thường",

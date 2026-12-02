@@ -342,7 +342,8 @@
     "804dea0a": "koszt budowy: rezerwa",
     "7b28c03a": "ocena: kontrola liczby pasażerów",
     "f09e4e51": "liczba pasażerów z przebiegu modelu popytu: linie, których rozkład jazdy zmienił się od przebiegu",
-    "7cec7f07": "koszt budowy: zakup gruntów i nieruchomości"
+    "7cec7f07": "koszt budowy: zakup gruntów i nieruchomości",
+    "812b3bb1": "Wyniki: podróże źle obsługiwane przez transport publiczny"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1217,6 +1218,7 @@
     "c206aff8": "Jeden tor z jego skrajnią, odwodnieniem, ogrodzeniami i drogą serwisową: około 4 m mniej niż tor dwutorowy.",
     "cab2a156": "Kim et al. (2020, s. 5): odszkodowanie za budowle wynosi w studiach wykonalności około 10–20 % ponad koszt gruntu.",
     "a7098af0": "Bezpośredniość trasy: długość kierunku między krańcówkami podzielona przez odległość w linii prostej. Wytyczne dla sieci autobusowych zwykle utrzymują trasy poniżej ok. 1,3–1,4 tej odległości; sama siatka ulic daje ok. 1,2. Linie okrężne nie są sprawdzane.",
-    "550e8adf": "Na krótkich liniach jeden kwartał to duża część odległości w linii prostej, więc wskaźnik mówi niewiele; kontrola pomija krańcówki oddalone o mniej niż ok. 1 km."
+    "550e8adf": "Na krótkich liniach jeden kwartał to duża część odległości w linii prostej, więc wskaźnik mówi niewiele; kontrola pomija krańcówki oddalone o mniej niż ok. 1 km.",
+    "d1992e1b": "Od drzwi do drzwi w porannym szczycie: dojście, czekanie i jazda transportem publicznym wobec czasu jazdy autem przy swobodnym ruchu. Transport publiczny uchodzi za konkurencyjny do ok. 1,5 czasu auta i za słaby powyżej ok. 2; pary bez żadnego połączenia transportem publicznym są zawsze wymieniane."
   }
 }

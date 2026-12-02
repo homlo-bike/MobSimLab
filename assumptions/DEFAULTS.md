@@ -1505,6 +1505,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 200 | 400 | 800 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Changes at one stop or station need no walk; between nearby stops riders accept a few minutes on foot, about 400 m. The walk is weighed with demand.mode.walk_weight and every change with demand.mode.transfer_penalty_min. |
 
+### Results: list a pair as badly served when public transport takes more than this many times the car time
+
+`demand.transit.unserved_time_ratio` · unit: × · used by: results: trips public transport serves badly
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.5 | 2 | 2.5 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door in the morning peak, public transport walk, wait and ride time against the car's free-flow time. Transit is commonly called competitive within about 1.5 times the car time and poor beyond about 2 times; pairs with no public transport path at all are always listed. |
+
 ### Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street
 
 `demand.cycle.factor.track` · unit: × · used by: cycling skims: perceived distance, bike-and-ride and shared-bike access
