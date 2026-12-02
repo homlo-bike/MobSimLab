@@ -1095,6 +1095,63 @@ fn a_leg_round_a_closed_street_says_so_over_its_other_warnings() {
 }
 
 #[test]
+fn a_winding_direction_is_flagged_as_indirect() {
+    let g = grid().graph();
+    let rules = RoutingRules {
+        directness_min_m: 100.0,
+        ..RoutingRules::default()
+    };
+    // Straight along Row 0: from the first end stop to the second is about the straight distance.
+    let mut line = StreetLine::new(bus(), rules);
+    add(&mut line, &g, 100.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 500.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    let d0 = &v.directions[0];
+    assert!((d0.straight_m - 400.0).abs() < 20.0, "{}", d0.straight_m);
+    let r = d0.directness.expect("checked");
+    assert!(r < 1.2, "straight direction is direct: {r}");
+    // Only the directions over the limit are warned about (the way back turns round at the end stop).
+    let over = v
+        .directions
+        .iter()
+        .filter(|d| {
+            d.directness
+                .is_some_and(|r| r > rules.directness_warn_ratio)
+        })
+        .count();
+    let warned = v
+        .issue_msgs
+        .iter()
+        .filter(|m| m.key == "street.line.indirect")
+        .count();
+    assert_eq!(warned, over);
+
+    // The same end stops, but the line first runs up to Row 3 and back.
+    let mut line = StreetLine::new(bus(), rules);
+    add(&mut line, &g, 100.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 205.0, 550.0, PointKind::Via);
+    add(&mut line, &g, 395.0, 550.0, PointKind::Via);
+    add(&mut line, &g, 500.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    let r = v.directions[0].directness.expect("checked");
+    assert!(r > 2.0, "winding direction: {r}");
+    assert!(
+        v.issue_msgs.iter().any(|m| m.key == "street.line.indirect"),
+        "{:?}",
+        v.issues
+    );
+
+    // End stops closer than the minimum are not checked.
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 100.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 205.0, 550.0, PointKind::Via);
+    add(&mut line, &g, 500.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    assert_eq!(v.directions[0].directness, None);
+    assert!(!v.issue_msgs.iter().any(|m| m.key == "street.line.indirect"));
+}
+
+#[test]
 fn routes_are_drawn_in_the_kerb_lane_and_stops_on_the_sidewalk() {
     let g = grid().graph();
     let mut line = StreetLine::new(bus(), RoutingRules::default());

@@ -428,6 +428,7 @@ export const editorsBn = {
   "street.reliabilityFacts": "{mixed} প্রধান সড়কের যানজটে · {lanes} বাস লেনে",
   "street.reliabilityDelay": "ব্যস্ত সময়ে যাত্রার সময়ের প্রায় {min} মিনিট যানজটজনিত দেরি",
   "street.inTrafficOn": "{streets}-এ যানজটে।",
+  "street.directness": "সরলতা",
   "street.giveBusLane": "GIS ট্যাবে এই রাস্তাগুলোকে যানজট থেকে আলাদা বাস লেন দিন।",
   "street.untitled": "শিরোনামহীন লাইন",
   "street.mode": "মাধ্যম",

@@ -5460,6 +5460,34 @@
    }
   },
   {
+   "id": "street.directness_warn_ratio",
+   "label": "Street lines: warn when a direction is longer than this many times the straight distance",
+   "group": "Depots and streets",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.25,
+     1.4,
+     1.6
+    ]
+   }
+  },
+  {
+   "id": "street.directness_min_m",
+   "label": "Street lines: check directness only when the end stops are at least this far apart",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     500,
+     1000,
+     2000
+    ]
+   }
+  },
+  {
    "id": "track.running_side",
    "label": "Running side for new double track",
    "group": "Depots and streets",

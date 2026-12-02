@@ -455,6 +455,7 @@
   "street.error.osm_xml": "OSM XML error at byte {byte}: {error}",
   "street.line.beyond_battery": "{length} without overhead wire exceeds the battery range of {range}.",
   "street.line.end_stops": "More than two end stops. A route has one end stop (circular line) or two (two directions); use a pattern for short turns.",
+  "street.line.indirect": "From {from} to {to} the line runs {length} for {straight} in a straight line: {ratio} times as far. Passengers riding the whole way go a long way round; bus lines are usually kept under {limit} times the straight distance. Straighten the route, or split it into two lines.",
   "street.line.mixed_traffic": "The line runs {length} in the traffic of main roads: traffic jams and gridlock hold the buses up, about {delay} per round at peak, and they run late. Give these streets a bus lane in the GIS tab, separated from the traffic to keep cars out of it.",
   "street.line.mixed_traffic_along": "The line runs {length} in the traffic of main roads ({streets}): traffic jams and gridlock hold the buses up, about {delay} per round at peak, and they run late. Give these streets a bus lane in the GIS tab, separated from the traffic to keep cars out of it.",
   "street.line.mixed_traffic_along_more": "The line runs {length} in the traffic of main roads ({streets} and {more} more): traffic jams and gridlock hold the buses up, about {delay} per round at peak, and they run late. Give these streets a bus lane in the GIS tab, separated from the traffic to keep cars out of it.",

@@ -394,6 +394,7 @@ export const editorsZh = {
   "street.reliabilityFacts": "{mixed} 在主干道混合交通中 · {lanes} 在公交专用道上",
   "street.reliabilityDelay": "运行时间中约 {min} 分钟是高峰时段的交通延误",
   "street.inTrafficOn": "在以下街道的混合交通中：{streets}。",
+  "street.directness": "直达度",
   "street.giveBusLane": "请在 GIS 选项卡中为这些街道设置与机动车道分隔的公交专用道。",
   "street.untitled": "未命名线路",
   "street.mode": "交通方式",

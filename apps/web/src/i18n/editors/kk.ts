@@ -430,6 +430,7 @@ export const editorsKk = {
   "street.reliabilityFacts": "{mixed} негізгі жол ағынында · {lanes} автобус жолақтарында",
   "street.reliabilityDelay": "Қарбалас уақытта сапар уақытына шамамен {min} минут кептеліс кідірісі",
   "street.inTrafficOn": "{streets} кептелісінде.",
+  "street.directness": "Тікелейлік",
   "street.giveBusLane": "GIS қойындысында бұл көшелерге кептелістен бөлінген автобус жолағын беріңіз.",
   "street.untitled": "Атаусыз желі",
   "street.mode": "Түр",

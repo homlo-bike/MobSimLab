@@ -412,6 +412,7 @@ export const editorsVi = {
   "street.reliabilityFacts": "{mixed} trong dòng xe chung trên đường chính · {lanes} trên làn xe buýt",
   "street.reliabilityDelay": "khoảng {min} phút chậm do kẹt xe trong thời gian chạy giờ cao điểm",
   "street.inTrafficOn": "Trong dòng xe trên {streets}.",
+  "street.directness": "Độ thẳng",
   "street.giveBusLane": "Hãy cấp cho các đường này làn xe buýt tách khỏi dòng xe trong tab GIS.",
   "street.untitled": "Tuyến chưa đặt tên",
   "street.mode": "Phương thức",

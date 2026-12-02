@@ -433,6 +433,7 @@ export const editorsTe = {
   "street.reliabilityFacts": "{mixed} ప్రధాన రహదారి ట్రాఫిక్‌లో · {lanes} బస్ లేన్‌లలో",
   "street.reliabilityDelay": "రద్దీ సమయంలో ప్రయాణ సమయానికి సుమారు {min} నిమిషాల ట్రాఫిక్ ఆలస్యం",
   "street.inTrafficOn": "{streets} పై ట్రాఫిక్‌లో.",
+  "street.directness": "నేరుతనం",
   "street.giveBusLane": "GIS ట్యాబ్‌లో ఈ వీధులకు ట్రాఫిక్ నుండి వేరు చేసిన బస్ లేన్ ఇవ్వండి.",
   "street.untitled": "శీర్షిక లేని మార్గం",
   "street.mode": "విధానం",

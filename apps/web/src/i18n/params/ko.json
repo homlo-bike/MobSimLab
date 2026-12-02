@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "주거·보행자 구역 속도(보행 속도)",
     "street.driving_side": "버스, BRT, 트롤리버스 주행 방향",
     "street.detour_warn_m": "도로 노선: 회차로 이보다 더 늘어나면 경고",
+    "street.directness_warn_ratio": "도로 노선: 한 방향이 직선거리의 이 배수보다 길면 경고",
+    "street.directness_min_m": "도로 노선: 종점 간 직선거리가 이 값 이상일 때만 직선성 검사",
     "track.running_side": "신설 복선의 주행 방향",
     "street.peak_cars_trunk_vph": "프로젝트에 없을 때 도시 간선 도로(OSM trunk, trunk_link, motorway_link)의 첨두 승용차, 방향별 시간당",
     "street.peak_cars_primary_vph": "프로젝트에 없을 때 주간선 도로(OSM primary, primary_link)의 첨두 승용차, 방향별 시간당",

@@ -435,6 +435,7 @@ export const editorsUz = {
   "street.reliabilityFacts": "{mixed} asosiy yoʻl oqimida · {lanes} avtobus yoʻlaklarida",
   "street.reliabilityDelay": "Tigʻiz soatlarda safar vaqtiga taxminan {min} daqiqa tirbandlik kechikishi",
   "street.inTrafficOn": "{streets} da tirbandlikda.",
+  "street.directness": "Toʻgʻrilik",
   "street.giveBusLane": "GIS yorligʻida bu koʻchalarga tirbandlikdan ajratilgan avtobus yoʻlagi bering.",
   "street.untitled": "Nomsiz liniya",
   "street.mode": "Tur",

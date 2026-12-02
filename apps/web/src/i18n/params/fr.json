@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Vitesse dans une zone de rencontre ou piétonne (au pas)",
     "street.driving_side": "Côté de circulation des bus, BHNS et trolleybus",
     "street.detour_warn_m": "Lignes routières : avertir quand le demi-tour ajoute plus que ceci",
+    "street.directness_warn_ratio": "Lignes routières : avertir quand un sens est plus long que ce nombre de fois la distance à vol d'oiseau",
+    "street.directness_min_m": "Lignes routières : vérifier la rectitude seulement si les terminus sont au moins à cette distance",
     "track.running_side": "Côté de circulation des nouvelles doubles voies",
     "street.peak_cars_trunk_vph": "Voitures en pointe sur une voie rapide urbaine (OSM trunk, trunk_link, motorway_link), par heure et par sens, quand le planificateur n'en donne pas",
     "street.peak_cars_primary_vph": "Voitures en pointe sur une route principale (OSM primary, primary_link), par heure et par sens, quand le planificateur n'en donne pas",

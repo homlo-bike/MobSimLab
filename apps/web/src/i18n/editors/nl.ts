@@ -436,6 +436,7 @@ export const editorsNl = {
   "street.reliabilityFacts": "{mixed} in het verkeer op hoofdwegen · {lanes} op busbanen",
   "street.reliabilityDelay": "ongeveer {min} min van de rijtijd is vertraging in het verkeer in de spits",
   "street.inTrafficOn": "In het verkeer op {streets}.",
+  "street.directness": "Directheid",
   "street.giveBusLane": "Geef deze straten in het GIS-tabblad een busbaan, gescheiden van het verkeer.",
   "street.untitled": "Naamloze lijn",
   "street.mode": "Vervoerwijze",
