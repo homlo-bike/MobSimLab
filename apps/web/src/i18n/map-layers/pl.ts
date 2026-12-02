@@ -1,0 +1,62 @@
+import type { mapLayersEn } from "./en";
+
+/** Polski: messages of the map's layer list, its helper layers and their colours. */
+export const mapLayersPl: Record<keyof typeof mapLayersEn, string> = {
+  "layers.list": "Warstwy",
+  "layers.listHint":
+    "Górna warstwa jest rysowana na wierzchu. Przeciągnij warstwę za uchwyt, aby zmienić kolejność.",
+  "layers.empty": "Tu pojawią się narysowane linie, tory i przystanki.",
+  "layers.drag": "Przesuń {name}",
+  "layers.dragHelp":
+    "Aby przesunąć warstwę, naciśnij Spację lub Enter na jej uchwycie, przesuń ją strzałkami, a potem znów naciśnij Spację lub Enter. Escape anuluje.",
+  "layers.pickedUp": "Podniesiono {name}.",
+  "layers.movedOver": "{name} jest teraz na miejscu {n} z {count}.",
+  "layers.dropped": "{name} odłożono na miejsce {n} z {count}.",
+  "layers.cancelled": "{name} nie przesunięto.",
+  "layers.settings": "Ustawienia: {name}",
+  "layers.opacity": "Krycie",
+  "layers.blend": "Mieszanie",
+  "layers.blendHint":
+    "Jak obraz miesza się z tym, co narysowano pod nim. Mnożenie pasuje do cieniowania rzeźby: mapa pozostaje czytelna.",
+  "layers.blend.normal": "Normalne",
+  "layers.blend.multiply": "Mnożenie",
+  "layers.blend.screen": "Ekran",
+  "layers.blend.darken": "Ciemniej",
+  "layers.blend.lighten": "Jaśniej",
+  "layers.blend.add": "Dodawanie",
+  "layers.legend": "Legenda",
+  "layers.tag.helper": "Pomoc",
+  "layers.tag.tool": "Otwarte narzędzie",
+  "layers.tag.imagery": "Obraz",
+  "layers.base.labels": "Nazwy miejsc i ulic",
+  "layers.baseHint":
+    "Włącz tyle, ile potrzebujesz. Górna jest rysowana na wierzchu; wszystkie leżą pod warstwami powyżej.",
+  "layers.style": "Styl",
+  "layers.styleOf": "Styl: {name}",
+  "layers.element.stops": "Przystanki autobusowe",
+  "layers.element.stations": "Stacje",
+  "layers.element.serviceLines": "Linie",
+  "layers.element.tracks": "Tory",
+  "layers.element.depots": "Zajezdnie",
+  "layers.element.streetSetups": "Ustawienia ulic",
+  "layers.element.regions": "Regiony",
+  "layers.helper.buildings": "Budynki przy infrastrukturze",
+  "layers.helper.streets": "Ulice używane przez linie",
+  "layers.buildings.through": "Tor lub linia przechodzi przez budynek",
+  "layers.buildings.touching": "Styka się (do 1 m)",
+  "layers.buildings.under": "Tunel pod budynkiem",
+  "layers.buildings.near": "Blisko (do 5 m)",
+  "layers.streets.atGrade": "Na poziomie ulicy",
+  "layers.streets.below": "Poniżej poziomu ulicy",
+  "layers.streets.above": "Powyżej poziomu ulicy",
+  "layers.buildings.source": "Budynki przy infrastrukturze",
+  "layers.buildings.checking": "Sprawdzanie na serwerze budynków wzdłuż sieci…",
+  "layers.buildings.done":
+    "Budynki przy infrastrukturze: {through} przecięte, {touching} stykające się, {under} nad tunelem, {near} blisko.",
+  "layers.buildings.partly":
+    "Sprawdzono tylko część sieci: obejmuje zbyt duży obszar. Przybliż potrzebną część.",
+  "layers.buildings.failed": "Nie udało się sprawdzić budynków: {error}",
+  "layers.buildings.removed": "Wyłączono Budynki przy infrastrukturze: wynik usunięto.",
+  "visuals.mapTitle": "Warstwy pomocnicze mapy",
+  "visuals.mapIntro": "Kolory warstw pomocniczych w Warstwach mapy.",
+};

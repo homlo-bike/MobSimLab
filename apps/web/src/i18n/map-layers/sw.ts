@@ -1,0 +1,62 @@
+import type { mapLayersEn } from "./en";
+
+/** Kiswahili: messages of the map's layer list, its helper layers and their colours. */
+export const mapLayersSw: Record<keyof typeof mapLayersEn, string> = {
+  "layers.list": "Matabaka",
+  "layers.listHint":
+    "Tabaka la juu huchorwa juu ya mengine. Buruta tabaka kwa kishikio chake ili kubadilisha mpangilio.",
+  "layers.empty": "Njia, reli na vituo unavyochora huonekana hapa.",
+  "layers.drag": "Hamisha {name}",
+  "layers.dragHelp":
+    "Ili kuhamisha tabaka, bonyeza Space au Enter kwenye kishikio chake, lisogeze kwa vitufe vya mishale, kisha bonyeza tena Space au Enter. Escape hughairi.",
+  "layers.pickedUp": "{name} imechukuliwa.",
+  "layers.movedOver": "{name} sasa iko nafasi ya {n} kati ya {count}.",
+  "layers.dropped": "{name} imewekwa nafasi ya {n} kati ya {count}.",
+  "layers.cancelled": "{name} haikuhamishwa.",
+  "layers.settings": "Mipangilio ya {name}",
+  "layers.opacity": "Uangavu",
+  "layers.blend": "Mchanganyiko",
+  "layers.blendHint":
+    "Jinsi picha inavyochanganyika na kilichochorwa chini yake. Zidisha linafaa kivuli cha milima: ramani iliyo chini husomeka.",
+  "layers.blend.normal": "Kawaida",
+  "layers.blend.multiply": "Zidisha",
+  "layers.blend.screen": "Skrini",
+  "layers.blend.darken": "Fifisha giza",
+  "layers.blend.lighten": "Angaza",
+  "layers.blend.add": "Ongeza",
+  "layers.legend": "Ufunguo wa ramani",
+  "layers.tag.helper": "Msaidizi",
+  "layers.tag.tool": "Zana iliyo wazi",
+  "layers.tag.imagery": "Picha",
+  "layers.base.labels": "Majina ya mahali na mitaa",
+  "layers.baseHint":
+    "Washa kadiri unavyohitaji. Ya juu kabisa huchorwa juu; zote huchorwa chini ya tabaka zilizo juu.",
+  "layers.style": "Mtindo",
+  "layers.styleOf": "Mtindo wa {name}",
+  "layers.element.stops": "Vituo vya basi",
+  "layers.element.stations": "Vituo",
+  "layers.element.serviceLines": "Njia za huduma",
+  "layers.element.tracks": "Reli",
+  "layers.element.depots": "Karakana",
+  "layers.element.streetSetups": "Mipangilio ya mitaa",
+  "layers.element.regions": "Maeneo",
+  "layers.helper.buildings": "Majengo karibu na miundombinu",
+  "layers.helper.streets": "Barabara zinazotumiwa na njia",
+  "layers.buildings.through": "Reli au njia inapita ndani",
+  "layers.buildings.touching": "Inagusa (ndani ya m 1)",
+  "layers.buildings.under": "Handaki chini ya jengo",
+  "layers.buildings.near": "Karibu (ndani ya m 5)",
+  "layers.streets.atGrade": "Usawa wa barabara",
+  "layers.streets.below": "Chini ya usawa wa barabara",
+  "layers.streets.above": "Juu ya usawa wa barabara",
+  "layers.buildings.source": "Majengo karibu na miundombinu",
+  "layers.buildings.checking": "Majengo kando ya mtandao yanakaguliwa kwenye seva…",
+  "layers.buildings.done":
+    "Majengo karibu na miundombinu: {through} yanapitwa, {touching} yanaguswa, {under} juu ya handaki, {near} karibu.",
+  "layers.buildings.partly":
+    "Sehemu tu ya mtandao imekaguliwa: unaenea eneo kubwa mno. Kuza sehemu unayohitaji.",
+  "layers.buildings.failed": "Majengo hayakuweza kukaguliwa: {error}",
+  "layers.buildings.removed": "Majengo karibu na miundombinu yamezimwa: matokeo yameondolewa.",
+  "visuals.mapTitle": "Matabaka saidizi ya ramani",
+  "visuals.mapIntro": "Rangi za matabaka saidizi katika Matabaka ya ramani.",
+};

@@ -19,6 +19,7 @@ import { populationKk } from "./population/kk";
 import { resultsKk } from "./results/kk";
 import { consoleKk } from "./console/kk";
 import { pluginsKk } from "./plugins/kk";
+import { mapLayersKk } from "./map-layers/kk";
 import { streetPhotosKk } from "./street-photos/kk";
 import { pluginAdminKk } from "./plugin-admin/kk";
 import type { Messages } from "./en";
@@ -515,22 +516,12 @@ export const kk: Messages = {
   "map.places": "Табылған орындар",
   "map.searchCredit": "Орын атаулары © OpenStreetMap қатысушылары, Photon арқылы табылды",
   "map.layers": "Карта қабаттары",
-  "map.alwaysShow": "Әрқашан көрсету",
-  "map.alwaysShowHint":
-    "Қай құрал ашық болса да, әр карта қойындысында көрінеді. Осы жоба үшін тіркелгіңізде сақталады.",
-  "map.pin.serviceLines": "Қызмет желілері",
-  "map.pin.tracks": "Жолдар",
-  "map.pin.stations": "Станциялар",
-  "map.pin.stops": "Аялдамалар",
-  "map.pin.streetSetups": "Көше баптаулары",
-  "map.pin.regions": "Аймақтар",
   "map.basemap": "Негізгі карта",
   "map.streetMap": "Карта",
   "map.aerial": "Аэрофото",
   "map.aerialNote":
     "Пиксельге шамамен 10 м болатын жерсерік суреттері: жер пайдалануды көруге жақсы, рельс не жиек сызуға тым дөрекі.",
   "map.imageryDate": "Түсірілім күні",
-  "map.projectLayers": "Жоба қабаттары",
   "map.cvd": "Түс көру алдын ала қарауы",
   "map.cvd.none": "Қалыпты түс көру",
   "map.cvd.protanopia": "Протанопия (қызыл құтышалар жоқ)",
@@ -539,7 +530,6 @@ export const kk: Messages = {
   "map.cvd.achromatopsia": "Ахроматопсия (түстер жоқ)",
   "map.cvd.hint":
     "Картаны осындай түс көретін адамдар қалай көретінін көрсетеді, желі түстері мен жолақтарды ажыратуға болатынын тексеру үшін. Тек осы браузер қойындысындағы алдын ала қарау; экспортта түстер сақталады.",
-  "map.noLayers": "Сіз сызған желілер мен нәтижелер осында көрінеді.",
   "map.group.streetLines": "Көше желілері",
   "map.group.railways": "Темір жолдар",
   "map.group.cableFerry": "Аспалы жолдар мен паромдар",
@@ -619,5 +609,6 @@ export const kk: Messages = {
   ...calendarKk,
   ...pluginsKk,
   ...streetPhotosKk,
+  ...mapLayersKk,
   ...pluginAdminKk,
 };

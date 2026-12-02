@@ -107,6 +107,24 @@ export const can = {
   comment: (p: Pick<Project, "myRole">) => p.myRole !== "viewer",
 };
 
+/** One piece of the network for the buildings check: a line, a stop or station, or a street line's route. */
+export interface ClashItem {
+  kind: "line" | "point" | "route";
+  level: "below" | "street" | "above";
+  coords: [number, number][];
+}
+
+/** How the API found each building meets the network (GeoJSON, `clash` on each), and whether it read all of it. */
+export interface BuildingClashes {
+  type: "FeatureCollection";
+  features: {
+    type: "Feature";
+    properties: { id: string; clash: "through" | "touching" | "under" | "near" };
+    geometry: { type: "Polygon"; coordinates: [number, number][][] };
+  }[];
+  truncated?: boolean;
+}
+
 const base = "/api/projects";
 const one = (id: string) => `${base}/${encodeURIComponent(id)}`;
 
@@ -118,6 +136,17 @@ export function projectsApi(csrf: string) {
     /** Public projects the caller is not a member of. */
     listPublic: () => get<{ projects: Project[] }>(`${base}?public=true`).then((r) => r.projects),
     get: (id: string) => get<{ project: Project }>(one(id)).then((r) => r.project),
+    /**
+     * The buildings the project's network comes near, touches or runs through (map helper layer), worked out by
+     * the API from the OSM buildings under the network the map sends.
+     */
+    buildingClashes: (id: string, body: { items: ClashItem[] }) =>
+      send<BuildingClashes>(
+        "POST",
+        `/api/street-network/building-clashes?project=${encodeURIComponent(id)}`,
+        csrf,
+        body,
+      ),
     create: (body: { name: string; areaName?: string | null; modes?: string[]; description?: string }) =>
       send<{ project: Project }>("POST", base, csrf, body).then((r) => r.project),
     update: (id: string, body: Partial<Pick<Project, "name" | "description" | "areaName" | "modes">>) =>

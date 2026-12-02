@@ -3,6 +3,10 @@ import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import {
   DEFAULT_VEHICLE_VISUALS,
+  HELPER_COLORS,
+  type HelperColor,
+  helperColorsFrom,
+  withHelperColor,
   MAX_VISUAL_DELAY_MIN,
   type PreferencesDoc,
   VEHICLE_STATES,
@@ -12,6 +16,16 @@ import {
   withTrackHint,
   withVehicleVisuals,
 } from "./preferences";
+
+const HELPER_LABEL = {
+  building_through: "layers.buildings.through",
+  building_touching: "layers.buildings.touching",
+  building_under: "layers.buildings.under",
+  building_near: "layers.buildings.near",
+  street_at_grade: "layers.streets.atGrade",
+  street_below: "layers.streets.below",
+  street_above: "layers.streets.above",
+} as const satisfies Record<HelperColor, MessageKey>;
 
 const COLOR_LABEL = {
   on_time: "visuals.onTime",
@@ -24,8 +38,8 @@ const COLOR_LABEL = {
 /**
  * Purpose: the Preferences section for how vehicles look in the simulation (Simulator → Road simulation's
  * replay): up to how many minutes late a vehicle in service is on time and late (later is very late), and the
- * colour of each: on time, late, very late, out of service on the street, parked in the depot. `editable` false
- * shows the values only.
+ * colour of each: on time, late, very late, out of service on the street, parked in the depot. Also the colours
+ * of the map's helper layers (Map layers). `editable` false shows the values only.
  */
 export function VisualsSection({
   preferences,
@@ -38,6 +52,7 @@ export function VisualsSection({
 }) {
   const { t } = useI18n();
   const v = vehicleVisualsFrom(preferences);
+  const helper = helperColorsFrom(preferences);
   return (
     <section
       aria-labelledby="pp-visuals"
@@ -93,6 +108,20 @@ export function VisualsSection({
           <span className="block text-xs text-slate-500">{t("visuals.trackHintNote")}</span>
         </span>
       </label>
+      <h3 className="caps mt-4 mb-1">{t("visuals.mapTitle")}</h3>
+      <p className="m-0 text-sm text-slate-600">{t("visuals.mapIntro")}</p>
+      <ul className="m-0 flex list-none flex-col p-0">
+        {HELPER_COLORS.map((k) => (
+          <ColorField
+            key={k}
+            label={t(HELPER_LABEL[k])}
+            value={helper[k]}
+            own={preferences?.visuals?.map_colors?.[k] !== undefined}
+            editable={editable}
+            onChange={(c) => onPreferences(withHelperColor(preferences, k, c))}
+          />
+        ))}
+      </ul>
       {!editable && <p className="mt-3 text-sm text-slate-500">{t("prefs.readOnly")}</p>}
     </section>
   );

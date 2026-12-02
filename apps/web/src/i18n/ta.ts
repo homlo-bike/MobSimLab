@@ -19,6 +19,7 @@ import { populationTa } from "./population/ta";
 import { resultsTa } from "./results/ta";
 import { consoleTa } from "./console/ta";
 import { pluginsTa } from "./plugins/ta";
+import { mapLayersTa } from "./map-layers/ta";
 import { streetPhotosTa } from "./street-photos/ta";
 import { pluginAdminTa } from "./plugin-admin/ta";
 import type { Messages } from "./en";
@@ -520,22 +521,12 @@ export const ta: Messages = {
   "map.places": "கிடைத்த இடங்கள்",
   "map.searchCredit": "இடப் பெயர்கள் © OpenStreetMap பங்களிப்பாளர்கள், Photon மூலம் கண்டறியப்பட்டவை",
   "map.layers": "வரைபட அடுக்குகள்",
-  "map.alwaysShow": "எப்போதும் காட்டு",
-  "map.alwaysShowHint":
-    "எந்தக் கருவி திறந்திருந்தாலும் ஒவ்வொரு வரைபடத் தாவலிலும் தெரியும். இந்தத் திட்டத்துக்காக உங்கள் கணக்கில் சேமிக்கப்படும்.",
-  "map.pin.serviceLines": "சேவை வழிகள்",
-  "map.pin.tracks": "தண்டவாளங்கள்",
-  "map.pin.stations": "நிலையங்கள்",
-  "map.pin.stops": "நிறுத்தங்கள்",
-  "map.pin.streetSetups": "தெரு அமைப்புகள்",
-  "map.pin.regions": "பகுதிகள்",
   "map.basemap": "அடிப்படை வரைபடம்",
   "map.streetMap": "வரைபடம்",
   "map.aerial": "வான்வழி",
   "map.aerialNote":
     "ஒரு பிக்சலுக்குச் சுமார் 10 மீ செயற்கைக்கோள் படங்கள்: நிலப் பயன்பாட்டைப் பார்க்க நல்லது, தண்டவாளம் அல்லது விளிம்புகளை வரைய மிகவும் கரடுமுரடானது.",
   "map.imageryDate": "படத்தின் தேதி",
-  "map.projectLayers": "திட்ட அடுக்குகள்",
   "map.cvd": "நிறப் பார்வை முன்னோட்டம்",
   "map.cvd.none": "இயல்பான நிறப் பார்வை",
   "map.cvd.protanopia": "புரோட்டனோபியா (சிவப்புக் கூம்புகள் இல்லை)",
@@ -544,7 +535,6 @@ export const ta: Messages = {
   "map.cvd.achromatopsia": "அக்ரோமடோப்சியா (நிறங்கள் இல்லை)",
   "map.cvd.hint":
     "இந்த நிறப் பார்வை உள்ளவர்கள் வரைபடத்தைப் பார்க்கும் விதத்தில் காட்டுகிறது; வழித்தட நிறங்களும் பட்டைகளும் வேறுபடுத்தத் தக்கவையா எனச் சரிபார்க்க. இந்த உலாவித் தாவலில் மட்டும் முன்னோட்டம்; ஏற்றுமதிகள் தம் நிறங்களைத் தக்கவைக்கும்.",
-  "map.noLayers": "நீங்கள் வரையும் வழித்தடங்களும் முடிவுகளும் இங்கே தெரியும்.",
   "map.group.streetLines": "தெரு வழித்தடங்கள்",
   "map.group.railways": "ரயில்பாதைகள்",
   "map.group.cableFerry": "கம்பி வண்டிகள் மற்றும் படகுகள்",
@@ -627,5 +617,6 @@ export const ta: Messages = {
   ...calendarTa,
   ...pluginsTa,
   ...streetPhotosTa,
+  ...mapLayersTa,
   ...pluginAdminTa,
 };

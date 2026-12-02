@@ -19,6 +19,7 @@ import { populationAr } from "./population/ar";
 import { resultsAr } from "./results/ar";
 import { consoleAr } from "./console/ar";
 import { pluginsAr } from "./plugins/ar";
+import { mapLayersAr } from "./map-layers/ar";
 import { streetPhotosAr } from "./street-photos/ar";
 import { pluginAdminAr } from "./plugin-admin/ar";
 import type { Messages } from "./en";
@@ -506,21 +507,12 @@ export const ar: Messages = {
   "map.places": "الأماكن التي عُثر عليها",
   "map.searchCredit": "أسماء الأماكن © مساهمو OpenStreetMap، عُثر عليها عبر Photon",
   "map.layers": "طبقات الخريطة",
-  "map.alwaysShow": "إظهار دائمًا",
-  "map.alwaysShowHint": "تظهر في كل تبويب خريطة أيًا كانت الأداة المفتوحة. تُحفظ في حسابك لهذا المشروع.",
-  "map.pin.serviceLines": "خطوط الخدمة",
-  "map.pin.tracks": "المسارات",
-  "map.pin.stations": "المحطات",
-  "map.pin.stops": "المواقف",
-  "map.pin.streetSetups": "إعدادات الشوارع",
-  "map.pin.regions": "المناطق",
   "map.basemap": "الخريطة الأساسية",
   "map.streetMap": "خريطة",
   "map.aerial": "جوية",
   "map.aerialNote":
     "صور أقمار صناعية بدقة نحو 10 م لكل بكسل: جيدة لرؤية استخدامات الأراضي، وخشنة جدًا لرسم السكك أو حواف الأرصفة.",
   "map.imageryDate": "تاريخ الصورة",
-  "map.projectLayers": "طبقات المشروع",
   "map.cvd": "معاينة رؤية الألوان",
   "map.cvd.none": "رؤية ألوان طبيعية",
   "map.cvd.protanopia": "عمى الأحمر (بلا مخاريط حمراء)",
@@ -529,7 +521,6 @@ export const ar: Messages = {
   "map.cvd.achromatopsia": "عمى الألوان الكلي (بلا ألوان)",
   "map.cvd.hint":
     "تعرض الخريطة كما يراها أصحاب هذه الرؤية للألوان، للتحقق من إمكانية التمييز بين ألوان الخطوط والنطاقات. معاينة في هذا التبويب فقط؛ وتحتفظ الملفات المصدَّرة بألوانها.",
-  "map.noLayers": "تظهر هنا الخطوط والنتائج التي ترسمها.",
   "map.group.streetLines": "خطوط الشوارع",
   "map.group.railways": "السكك الحديدية",
   "map.group.cableFerry": "التلفريك والعبّارات",
@@ -605,5 +596,6 @@ export const ar: Messages = {
   ...calendarAr,
   ...pluginsAr,
   ...streetPhotosAr,
+  ...mapLayersAr,
   ...pluginAdminAr,
 };

@@ -48,35 +48,6 @@ export function groupsOnMap(map: MapLibreMap): OverlayGroup[] {
   return OVERLAY_GROUPS.map((g) => g.id).filter((g) => present.has(g));
 }
 
-/** The visibility a tool gave each layer the control hid, so showing the group again gives it back. */
-const hiddenBy = new WeakMap<MapLibreMap, Map<string, "visible" | "none">>();
-
-/**
- * Purpose: hide the layers of the `hidden` groups (a layer in two groups when either is hidden) and give the others back the visibility they had.
- * Call it again whenever layers are added (tools add theirs as they open), which hides the new ones too.
- * Side effects: changes layout visibility of the project's layers only.
- */
-export function applyHidden(map: MapLibreMap, hidden: ReadonlySet<OverlayGroup>): void {
-  let saved = hiddenBy.get(map);
-  if (!saved) hiddenBy.set(map, (saved = new Map()));
-  const ids = new Set<string>();
-  for (const l of map.getStyle()?.layers ?? []) {
-    ids.add(l.id);
-    const gs = groupsOf(l.id);
-    if (gs.length === 0) continue;
-    const now = (map.getLayoutProperty(l.id, "visibility") as "visible" | "none" | undefined) ?? "visible";
-    if (gs.some((g) => hidden.has(g))) {
-      if (!saved.has(l.id)) saved.set(l.id, now);
-      if (now !== "none") map.setLayoutProperty(l.id, "visibility", "none");
-    } else if (saved.has(l.id)) {
-      const before = saved.get(l.id)!;
-      saved.delete(l.id);
-      if (now !== before) map.setLayoutProperty(l.id, "visibility", before);
-    }
-  }
-  for (const id of [...saved.keys()]) if (!ids.has(id)) saved.delete(id);
-}
-
 /** The basemap's own sources and layers, so a switch keeps everything else (the project's drawings). */
 const baseOf = new WeakMap<MapLibreMap, { sources: Set<string>; layers: Set<string> }>();
 

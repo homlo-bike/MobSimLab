@@ -124,10 +124,16 @@ describe("WMS, WMTS and XYZ layers on the map", () => {
         map={map}
         basemap={availableBasemaps()[0]!}
         onBasemap={() => {}}
-        hidden={new Set()}
-        onHidden={() => {}}
-        overlays={new Set()}
-        onOverlays={onOverlays}
+        layers={{
+          rows: [`overlay:${landCover.id}`],
+          marks: [],
+          base: ["base:labels", "base:map"],
+          imagery: [],
+          stack: {},
+          onStack: () => {},
+          overlays: new Set(),
+          onOverlays,
+        }}
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Map layers" }));

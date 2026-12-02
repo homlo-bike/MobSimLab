@@ -19,6 +19,7 @@ import { populationEn } from "./population/en";
 import { resultsEn } from "./results/en";
 import { consoleEn } from "./console/en";
 import { pluginsEn } from "./plugins";
+import { mapLayersEn } from "./map-layers/en";
 import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
 
@@ -510,22 +511,12 @@ export const en = {
   "map.places": "Places found",
   "map.searchCredit": "Place names © OpenStreetMap contributors, found with Photon",
   "map.layers": "Map layers",
-  "map.alwaysShow": "Always show",
-  "map.alwaysShowHint":
-    "Shown on every map tab, whichever tool is open. Saved in your account for this project.",
-  "map.pin.serviceLines": "Service lines",
-  "map.pin.tracks": "Tracks",
-  "map.pin.stations": "Stations",
-  "map.pin.stops": "Stops",
-  "map.pin.streetSetups": "Street setups",
-  "map.pin.regions": "Regions",
   "map.basemap": "Basemap",
   "map.streetMap": "Map",
   "map.aerial": "Aerial",
   "map.aerialNote":
     "Satellite imagery at about 10 m per pixel: good for seeing land use, too coarse to draw track or kerbs.",
   "map.imageryDate": "Imagery date",
-  "map.projectLayers": "Project layers",
   "map.cvd": "Colour vision preview",
   "map.cvd.none": "Normal colour vision",
   "map.cvd.protanopia": "Protanopia (no red cones)",
@@ -534,7 +525,6 @@ export const en = {
   "map.cvd.achromatopsia": "Achromatopsia (no colours)",
   "map.cvd.hint":
     "Shows the map as people with this colour vision see it, to check that line colours and bands can be told apart. A preview in this browser tab only; exports keep their colours.",
-  "map.noLayers": "The lines and results you draw show here.",
   "map.group.streetLines": "Street lines",
   "map.group.railways": "Railways",
   "map.group.cableFerry": "Cable cars and ferries",
@@ -612,6 +602,7 @@ export const en = {
   ...consoleEn,
   ...pluginsEn,
   ...streetPhotosEn,
+  ...mapLayersEn,
   ...pluginAdminEn,
 } as const;
 

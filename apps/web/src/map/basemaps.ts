@@ -22,6 +22,11 @@ export interface Basemap {
     /** [west, south, east, north]: the map asks for no tiles outside. */
     bounds?: [number, number, number, number];
   };
+  /**
+   * Styles of one map (the same OpenStreetMap data drawn differently) are one choice in the layer control, with a
+   * dropdown of their styles: the map's name, and this style's.
+   */
+  family?: { name: string; style: string };
   /** Shown in the layer control instead of "Aerial" or "Street map" (WMS, WMTS or XYZ for an Admin's service). */
   tag?: string;
   /** Plugin basemaps: one sentence on the imagery (its resolution), shown instead of the core note. */
@@ -47,6 +52,7 @@ export const DEFAULT_BASEMAP: Basemap = {
   id: "openfreemap-positron",
   label: "OpenFreeMap Positron",
   kind: "street",
+  family: { name: "OpenFreeMap", style: "Positron" },
   styleUrl: "https://tiles.openfreemap.org/styles/positron",
   darkStyleUrl: "https://tiles.openfreemap.org/styles/dark",
   attribution: OSM_ATTRIBUTION,
@@ -69,6 +75,7 @@ export const BASEMAPS: readonly Basemap[] = [
     id: "openfreemap-liberty",
     label: "OpenFreeMap Liberty",
     kind: "street",
+    family: { name: "OpenFreeMap", style: "Liberty" },
     styleUrl: "https://tiles.openfreemap.org/styles/liberty",
     attribution: OSM_ATTRIBUTION,
   },
@@ -76,6 +83,7 @@ export const BASEMAPS: readonly Basemap[] = [
     id: "openfreemap-bright",
     label: "OpenFreeMap Bright",
     kind: "street",
+    family: { name: "OpenFreeMap", style: "Bright" },
     styleUrl: "https://tiles.openfreemap.org/styles/bright",
     attribution: OSM_ATTRIBUTION,
   },
@@ -252,6 +260,24 @@ export function availableBasemaps(plugins: readonly Plugin[] = activePlugins()):
   ];
 }
 
+/** Purpose: the map styles offered (OpenFreeMap's): one is always the style the map draws. */
+export function streetBasemaps(plugins: readonly Plugin[] = activePlugins()): Basemap[] {
+  return availableBasemaps(plugins).filter((b) => !b.imagery);
+}
+
+/** Purpose: the imagery basemaps offered (aerial, satellite, an Admin's WMS or WMTS): rows of the basemap group. */
+export function imageryBasemaps(plugins: readonly Plugin[] = activePlugins()): Basemap[] {
+  return availableBasemaps(plugins).filter((b) => b.imagery);
+}
+
+/**
+ * Purpose: the credit of an imagery basemap's own source, without the OpenStreetMap credit of the labels it was
+ * drawn under as a basemap of its own (the map always credits those).
+ */
+export function imageryCredit(b: Basemap): string {
+  return b.attribution.replace(` · ${OSM_ATTRIBUTION}`, "");
+}
+
 /** Purpose: the basemap with an id among `list`, else the default. */
 export function basemapById(
   id: string | null | undefined,
@@ -279,10 +305,13 @@ export function imageryTiles(basemap: Basemap, now: Date = new Date()): string[]
   });
 }
 
-/** Layer types of an OpenMapTiles style that are kept over imagery: names, and borders. */
-function keptOverImagery(l: LayerSpecification): boolean {
+/**
+ * Purpose: whether a layer of an OpenMapTiles style is one of its names or borders: kept over the imagery of an
+ * aerial style, and the basemap group's "names" row.
+ */
+export function keptOverImagery(l: Pick<LayerSpecification, "type"> & { "source-layer"?: string }): boolean {
   if (l.type === "symbol") return true;
-  return l.type === "line" && "source-layer" in l && l["source-layer"] === "boundary";
+  return l.type === "line" && l["source-layer"] === "boundary";
 }
 
 /**
@@ -336,10 +365,13 @@ export function basemapStyle(basemap: Basemap, given: StyleSpecification): Style
 
 const STORAGE_KEY = "mobsimlab.basemap";
 
-/** Purpose: the basemap last picked in this browser (a per-viewer convenience), else the default. */
+/** Purpose: the map style last picked in this browser (a per-viewer convenience), else the default. */
 export function rememberedBasemap(): Basemap {
   try {
-    return basemapById(localStorage.getItem(STORAGE_KEY));
+    return basemapById(
+      localStorage.getItem(STORAGE_KEY),
+      BASEMAPS.filter((b) => !b.imagery),
+    );
   } catch {
     return DEFAULT_BASEMAP;
   }

@@ -9,16 +9,19 @@ import type { LinePaths } from "../features/railways/linePaths";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import type { SavedPluginLine } from "../kits/saved";
 import { basemapLayers } from "../map/mapLayers";
-import { PINNED_LAYERS, type PinnedLayer } from "../map/pinnedLayers";
-import { pluginLinesGeoJson, streetLinesGeoJson } from "./OtherModesLayer";
+import { ELEMENTS, type Element } from "../map/layerStack";
 
 type Feature = { type: "Feature"; properties: Record<string, unknown>; geometry: object };
 const fc = (features: Feature[]) => ({ type: "FeatureCollection" as const, features });
-const isLine = (f: Feature) => (f.geometry as { type: string }).type === "LineString";
-const isPoint = (f: Feature) => (f.geometry as { type: string }).type === "Point";
 
-/** Each kept layer's source and map layers. Ids start `pin-`: no tool removes them and the layer control's
- * project groups never hide them. */
+/**
+ * The elements the network backdrop (OtherModesLayer) does not draw, drawn here on every map tab when switched on
+ * in Map layers: rail service lines, station points, street setups and regions. Ids start `pin-`: no tool removes
+ * them, and the layer list moves, fades and hides them with their element (map/layerStack).
+ */
+export const PINNABLE = ["serviceLines", "stations", "streetSetups", "regions"] as const;
+export type PinnedLayer = (typeof PINNABLE)[number];
+
 const LAYERS: Record<PinnedLayer, LayerSpecification[]> = {
   regions: [
     {
@@ -34,22 +37,13 @@ const LAYERS: Record<PinnedLayer, LayerSpecification[]> = {
       paint: { "line-color": "#7c3aed", "line-width": 1.5 },
     },
   ],
-  tracks: [
-    {
-      id: "pin-tracks",
-      type: "line",
-      source: "pin-tracks",
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": "#334155", "line-width": 2.5 },
-    },
-  ],
   serviceLines: [
     {
       id: "pin-service-lines",
       type: "line",
       source: "pin-service-lines",
       layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": ["get", "color"], "line-width": 3.5 },
+      paint: { "line-color": ["get", "color"], "line-width": 3.5, "line-opacity": 0.45 },
     },
   ],
   streetSetups: [
@@ -67,17 +61,9 @@ const LAYERS: Record<PinnedLayer, LayerSpecification[]> = {
   ],
   stations: [
     {
-      id: "pin-stations-platforms",
-      type: "fill",
-      source: "pin-stations",
-      filter: ["==", ["geometry-type"], "Polygon"],
-      paint: { "fill-color": "#64748b", "fill-opacity": 0.6 },
-    },
-    {
       id: "pin-stations",
       type: "circle",
       source: "pin-stations",
-      filter: ["==", ["geometry-type"], "Point"],
       paint: {
         "circle-radius": 5.5,
         "circle-color": "#ffffff",
@@ -86,30 +72,15 @@ const LAYERS: Record<PinnedLayer, LayerSpecification[]> = {
       },
     },
   ],
-  stops: [
-    {
-      id: "pin-stops",
-      type: "circle",
-      source: "pin-stops",
-      paint: {
-        "circle-radius": 4,
-        "circle-color": "#ffffff",
-        "circle-stroke-color": ["get", "color"],
-        "circle-stroke-width": 2,
-      },
-    },
-  ],
 };
 const SOURCE: Record<PinnedLayer, string> = {
   regions: "pin-regions",
-  tracks: "pin-tracks",
   serviceLines: "pin-service-lines",
   streetSetups: "pin-street-setups",
   stations: "pin-stations",
-  stops: "pin-stops",
 };
-/** Bottom to top: areas, then track, lines and points. */
-const ORDER: PinnedLayer[] = ["regions", "tracks", "serviceLines", "streetSetups", "stations", "stops"];
+/** Bottom to top: areas, then lines and points. */
+const ORDER: PinnedLayer[] = ["regions", "serviceLines", "streetSetups", "stations"];
 
 export interface ProjectContent {
   railway: Network | null;
@@ -120,29 +91,31 @@ export interface ProjectContent {
   setups: readonly StreetSetup[];
   junctions: readonly JunctionSetup[];
   regions: readonly Region[];
+  /** The road depots (their outlines are drawn by the network backdrop). */
+  depots?: readonly unknown[];
 }
 
-/** Purpose: the layers the project has something in, so the layer control offers only those. */
-export function pinnableLayers(c: ProjectContent): PinnedLayer[] {
+/** Purpose: the elements the project has something in, so the layer list offers only those (map/layerStack order). */
+export function projectElements(c: ProjectContent): Element[] {
   const plugin = Object.values(c.pluginLines).some((p) => p.line);
-  const has: Record<PinnedLayer, boolean> = {
+  const has: Record<Element, boolean> = {
     serviceLines: c.streetLines.length > 0 || plugin || (c.railway?.lines?.length ?? 0) > 0,
     tracks: (c.railway?.tracks.length ?? 0) > 0,
     stations: (c.railway?.stations.length ?? 0) > 0,
     stops: c.streetLines.length > 0 || plugin,
+    depots: (c.depots?.length ?? 0) > 0,
     streetSetups: c.setups.some((s) => s.at) || c.junctions.length > 0,
     regions: c.regions.length > 0,
   };
-  return PINNED_LAYERS.filter((id) => has[id]);
+  return ELEMENTS.filter((id) => has[id]);
 }
 
 /**
- * Purpose: the features of each layer. Rail service lines follow the route the published timetable picked, else
+ * Purpose: the features of each layer: rail service lines (street and plugin lines are the backdrop's), station
+ * points, street setups and regions. Rail service lines follow the route the published timetable picked, else
  * the drawn tracks from station to station (lineRoutes.ts), straight only between stations no track joins.
  */
 export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record<PinnedLayer, Feature[]> {
-  const street = streetLinesGeoJson(c.streetLines) as Feature[];
-  const plugin = pluginLinesGeoJson(c.pluginLines, null) as Feature[];
   const routes = lineRoutes(c.railway, view, c.railPaths);
   const rail: Feature[] = (c.railway?.lines ?? []).flatMap((l) => {
     const parts = (routes.get(l.id) ?? []).filter((p) => p.length >= 2);
@@ -157,17 +130,12 @@ export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record
       : [];
   });
   return {
-    serviceLines: [...street.filter(isLine), ...plugin.filter(isLine), ...rail],
-    stops: [...street.filter(isPoint), ...plugin.filter(isPoint)],
-    tracks: ((view?.layers.tracks.features ?? []) as unknown as Feature[]).filter(isLine),
-    stations: [
-      ...((view?.layers.platforms.features ?? []) as unknown as Feature[]),
-      ...(view?.stations ?? []).map((s) => ({
-        type: "Feature" as const,
-        properties: { name: s.name },
-        geometry: { type: "Point", coordinates: s.lonlat },
-      })),
-    ],
+    serviceLines: rail,
+    stations: (view?.stations ?? []).map((s) => ({
+      type: "Feature" as const,
+      properties: { name: s.name },
+      geometry: { type: "Point", coordinates: s.lonlat },
+    })),
     streetSetups: [
       ...c.setups.flatMap((s) =>
         s.at
@@ -191,8 +159,8 @@ export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record
 }
 
 /**
- * Purpose: draw the project layers the person keeps shown (Map layers → Always show) on every map tab, whatever
- * tool is open, under the tools' own layers. They answer no clicks.
+ * Purpose: draw the elements switched on in Map layers that the network backdrop does not draw (PINNABLE) on every
+ * map tab, whatever tool is open, under the tools' own layers. They answer no clicks.
  * Side effects: adds and removes `pin-` sources and layers on the map.
  */
 export function PinnedLayers({
@@ -206,7 +174,7 @@ export function PinnedLayers({
   content: ProjectContent;
   loadRail?: RailEngineLoader;
 }) {
-  const needRail = pinned.has("tracks") || pinned.has("stations") || pinned.has("serviceLines");
+  const needRail = pinned.has("stations") || pinned.has("serviceLines");
   const railway = content.railway;
   const [view, setView] = useState<RailView | null>(null);
   useEffect(() => {

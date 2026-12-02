@@ -1,0 +1,62 @@
+import type { mapLayersEn } from "./en";
+
+/** isiZulu: messages of the map's layer list, its helper layers and their colours. */
+export const mapLayersZu: Record<keyof typeof mapLayersEn, string> = {
+  "layers.list": "Izendlalelo",
+  "layers.listHint":
+    "Isendlalelo esiphezulu sidwetshwa ngaphezu kwezinye. Hudula isendlalelo ngesibambo saso ukuze ushintshe uhlelo.",
+  "layers.empty": "Imizila, ojantshi nezitobhi ozidwebayo kuvela lapha.",
+  "layers.drag": "Hambisa {name}",
+  "layers.dragHelp":
+    "Ukuze uhambise isendlalelo, cindezela u-Space noma u-Enter esibanjweni saso, usihambise ngezinkinobho zomcibisholo, bese uphinda ucindezela u-Space noma u-Enter. U-Escape uyakhansela.",
+  "layers.pickedUp": "{name} siphakanyisiwe.",
+  "layers.movedOver": "{name} manje sisendaweni {n} kwezingu-{count}.",
+  "layers.dropped": "{name} sibekwe endaweni {n} kwezingu-{count}.",
+  "layers.cancelled": "{name} asihanjisiwe.",
+  "layers.settings": "Izilungiselelo ze-{name}",
+  "layers.opacity": "Ukungacaci",
+  "layers.blend": "Ukuxuba",
+  "layers.blendHint":
+    "Indlela isithombe esixuba ngayo nalokho okudwetshwe ngaphansi kwaso. Ukuphindaphinda kufanelana nesithunzi samagquma: imephu engezansi isafundeka.",
+  "layers.blend.normal": "Okujwayelekile",
+  "layers.blend.multiply": "Phindaphinda",
+  "layers.blend.screen": "Isikrini",
+  "layers.blend.darken": "Fiphaza",
+  "layers.blend.lighten": "Khanyisa",
+  "layers.blend.add": "Engeza",
+  "layers.legend": "Incazelo yezimpawu",
+  "layers.tag.helper": "Umsizi",
+  "layers.tag.tool": "Ithuluzi elivuliwe",
+  "layers.tag.imagery": "Isithombe",
+  "layers.base.labels": "Amagama ezindawo nemigwaqo",
+  "layers.baseHint":
+    "Vula ezingakanani ozidingayo. Okuphezulu kudwetshwa phezulu; konke kudwetshwa ngaphansi kwezendlalelo ezingenhla.",
+  "layers.style": "Isitayela",
+  "layers.styleOf": "Isitayela se-{name}",
+  "layers.element.stops": "Izitobhi zamabhasi",
+  "layers.element.stations": "Iziteshi",
+  "layers.element.serviceLines": "Imizila yesevisi",
+  "layers.element.tracks": "Ojantshi",
+  "layers.element.depots": "Iziteshi zokupaka",
+  "layers.element.streetSetups": "Ukusethwa kwemigwaqo",
+  "layers.element.regions": "Izifunda",
+  "layers.helper.buildings": "Izakhiwo eziseduze nengqalasizinda",
+  "layers.helper.streets": "Imigwaqo esetshenziswa yimizila",
+  "layers.buildings.through": "Ujantshi noma umzila udabula phakathi",
+  "layers.buildings.touching": "Kuyathinta (ngaphakathi kwe-m 1)",
+  "layers.buildings.under": "Umhubhe ngaphansi kwesakhiwo",
+  "layers.buildings.near": "Eduze (ngaphakathi kwe-m 5)",
+  "layers.streets.atGrade": "Ezingeni lomgwaqo",
+  "layers.streets.below": "Ngaphansi kwezinga lomgwaqo",
+  "layers.streets.above": "Ngaphezu kwezinga lomgwaqo",
+  "layers.buildings.source": "Izakhiwo eziseduze nengqalasizinda",
+  "layers.buildings.checking": "Kuhlolwa izakhiwo eceleni kwenethiwekhi kuseva…",
+  "layers.buildings.done":
+    "Izakhiwo eziseduze nengqalasizinda: {through} kudatshulwa, {touching} kuthintwa, {under} ngaphezu komhubhe, {near} eduze.",
+  "layers.buildings.partly":
+    "Kuhlolwe ingxenye yenethiwekhi kuphela: ibanzi kakhulu. Sondeza ingxenye oyidingayo.",
+  "layers.buildings.failed": "Izakhiwo azikwazanga ukuhlolwa: {error}",
+  "layers.buildings.removed": "Izakhiwo eziseduze nengqalasizinda zicinyiwe: umphumela ususiwe.",
+  "visuals.mapTitle": "Izendlalelo ezisizayo zemephu",
+  "visuals.mapIntro": "Imibala yezendlalelo ezisizayo ku-Izendlalelo zemephu.",
+};

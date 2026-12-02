@@ -1,0 +1,62 @@
+import type { mapLayersEn } from "./en";
+
+/** Español: messages of the map's layer list, its helper layers and their colours. */
+export const mapLayersEs: Record<keyof typeof mapLayersEn, string> = {
+  "layers.list": "Capas",
+  "layers.listHint":
+    "La capa de arriba se dibuja encima. Arrastre una capa por su asa para cambiar el orden.",
+  "layers.empty": "Las líneas, vías y paradas que dibuje aparecen aquí.",
+  "layers.drag": "Mover {name}",
+  "layers.dragHelp":
+    "Para mover una capa, pulse Espacio o Intro en su asa, muévala con las flechas y vuelva a pulsar Espacio o Intro. Escape cancela.",
+  "layers.pickedUp": "{name} tomada.",
+  "layers.movedOver": "{name} está ahora en el puesto {n} de {count}.",
+  "layers.dropped": "{name} colocada en el puesto {n} de {count}.",
+  "layers.cancelled": "{name} no se movió.",
+  "layers.settings": "Ajustes de {name}",
+  "layers.opacity": "Opacidad",
+  "layers.blend": "Fusión",
+  "layers.blendHint":
+    "Cómo se mezcla la imagen con lo que hay debajo. Multiplicar va bien con el sombreado del relieve: el mapa sigue legible debajo.",
+  "layers.blend.normal": "Normal",
+  "layers.blend.multiply": "Multiplicar",
+  "layers.blend.screen": "Trama",
+  "layers.blend.darken": "Oscurecer",
+  "layers.blend.lighten": "Aclarar",
+  "layers.blend.add": "Sumar",
+  "layers.legend": "Leyenda",
+  "layers.tag.helper": "Ayuda",
+  "layers.tag.tool": "Herramienta abierta",
+  "layers.tag.imagery": "Imagen",
+  "layers.base.labels": "Nombres de lugares y calles",
+  "layers.baseHint":
+    "Activa todos los que necesites. El de arriba se dibuja encima; todos se dibujan bajo las capas de arriba.",
+  "layers.style": "Estilo",
+  "layers.styleOf": "Estilo de {name}",
+  "layers.element.stops": "Paradas de autobús",
+  "layers.element.stations": "Estaciones",
+  "layers.element.serviceLines": "Líneas",
+  "layers.element.tracks": "Vías",
+  "layers.element.depots": "Cocheras",
+  "layers.element.streetSetups": "Configuración de calles",
+  "layers.element.regions": "Regiones",
+  "layers.helper.buildings": "Edificios cerca de la infraestructura",
+  "layers.helper.streets": "Calles usadas por las líneas",
+  "layers.buildings.through": "Una vía o línea lo atraviesa",
+  "layers.buildings.touching": "Lo toca (a menos de 1 m)",
+  "layers.buildings.under": "Túnel bajo el edificio",
+  "layers.buildings.near": "Cerca (a menos de 5 m)",
+  "layers.streets.atGrade": "A nivel de calle",
+  "layers.streets.below": "Bajo el nivel de calle",
+  "layers.streets.above": "Sobre el nivel de calle",
+  "layers.buildings.source": "Edificios cerca de la infraestructura",
+  "layers.buildings.checking": "Comprobando en el servidor los edificios a lo largo de la red…",
+  "layers.buildings.done":
+    "Edificios cerca de la infraestructura: {through} atravesados, {touching} tocados, {under} sobre un túnel, {near} cerca.",
+  "layers.buildings.partly":
+    "Solo se comprobó parte de la red: abarca un área demasiado grande. Acérquese a la parte que necesite.",
+  "layers.buildings.failed": "No se pudieron comprobar los edificios: {error}",
+  "layers.buildings.removed": "Edificios cerca de la infraestructura desactivado: se quitó el resultado.",
+  "visuals.mapTitle": "Capas de ayuda del mapa",
+  "visuals.mapIntro": "Colores de las capas de ayuda en Capas del mapa.",
+};

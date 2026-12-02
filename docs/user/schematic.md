@@ -49,7 +49,7 @@ For rail lines the vehicles, round trip, driving times and levels come from the 
 
 ## Colour vision preview
 
-**Colour vision preview** in the panel shows the schematic as people with protanopia, deuteranopia, tritanopia or achromatopsia see it, so you can check that the line colours can be told apart. The same choice is in the map's layers menu, and it applies to the map and the schematic together. It is a preview in this browser tab only: nothing is saved, and exports keep their colours. The simulation follows Machado, Oliveira and Fernandes (2009).
+**Colour vision preview** in the panel shows the schematic as people with protanopia, deuteranopia, tritanopia or achromatopsia see it, so you can check that the line colours can be told apart. It is a preview in this browser tab only: nothing is saved, and exports keep their colours. The simulation follows Machado, Oliveira and Fernandes (2009).
 
 ## Export
 

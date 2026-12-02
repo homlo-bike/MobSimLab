@@ -1,4 +1,4 @@
-import type { PinnedLayer } from "../map/pinnedLayers";
+import type { LayerStack } from "../map/layerStack";
 import type { WebLogLevel } from "../logging/logger";
 import type { MessageKind } from "../shell/messageConsole";
 import { withApiMsg } from "../i18n/engine";
@@ -44,8 +44,11 @@ export interface Preferences {
   consoleLogs?: boolean;
   /** The lowest level the web app logs at (INFO when absent). */
   webLogLevel?: WebLogLevel;
-  /** Per project (by id), the project layers kept shown on every map tab. */
-  mapLayers?: Record<string, PinnedLayer[]>;
+  /**
+   * Per project (by id), the map's layer list (map/layerStack.ts). Projects last opened before the layer list may
+   * hold the project layers then kept shown (a list of names), which is read as no changes.
+   */
+  mapLayers?: Record<string, LayerStack | string[]>;
 }
 
 /** Purpose: change some preferences; the others stay. Output: the stored set. */
