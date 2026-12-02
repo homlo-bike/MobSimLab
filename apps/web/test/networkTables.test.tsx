@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { estimate } from "../src/features/costs/model";
 import { BASE_PRICES } from "../src/features/costs/economy";
+import { fmtQty } from "../src/features/costs/CostTables";
 import { libraryValue } from "../src/features/costs/params";
 import type { LineReport, Network, RailEngine, RailView, TrackView } from "../src/features/railways/types";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
@@ -238,6 +239,8 @@ describe("line facts", () => {
       const s = e.lines.find((l) => l.id === f.id)!;
       expect(f.fleet).toBe(s.fleet);
       expect(f.kmPerYear).toBeCloseTo(s.kmPerYear);
+      expect(f.hoursPerWeekday).toBeCloseTo(s.hoursPerWeekday ?? 0);
+      expect(f.hoursPerWeekday).toBeGreaterThan(0);
     }
   });
 
@@ -433,6 +436,18 @@ describe("network tables", () => {
     await waitFor(() => expect(names()).toEqual(["M1", "Route 7"]));
     fireEvent.click(riders);
     await waitFor(() => expect(names()).toEqual(["Route 7", "M1"]));
+    // Riders per vehicle-hour: the medium weekday riders over the weekday vehicle-hours.
+    const r7 = lineFacts({
+      railway: railway(),
+      view: railView(),
+      reports: { M1: REPORT },
+      streetLines: STREET.lines,
+      prefs: {},
+    }).find((f) => f.id === "street:0")!;
+    const perHour = 1500 / r7.hoursPerWeekday;
+    expect(within(service).getByRole("button", { name: /Riders per vehicle-hour/ })).toBeTruthy();
+    expect(within(service).getByText(fmtQty(perHour))).toBeTruthy();
+    expect(within(service).getByText(/spot weak lines/)).toBeTruthy();
   });
 
   it("says when there is nothing to measure", () => {

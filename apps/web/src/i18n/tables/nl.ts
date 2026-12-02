@@ -99,6 +99,7 @@ export const tablesNl = {
   "net.places": "Plaatsen",
   "net.capacity": "Capaciteit",
   "net.ridersDay": "Reizigers per dag",
+  "net.ridersPerVehicleHour": "Reizigers per voertuiguur",
   "net.spacing": "elke {m} m",
   "net.offPeak": "buiten de spits {min} min",
   "net.assumed": "aangenomen",
@@ -118,6 +119,8 @@ export const tablesNl = {
   "net.note.riders":
     "Reizigers zijn de verwachte instappers op een werkdag uit de batenraming hieronder, midden met laag en hoog eronder, en daarna het midden als aandeel van de plaatsen die de lijn per dag aanbiedt (plaatsen per voertuig of trein × ritten). Een aandeel boven 100% betekent dat plaatsen tijdens een rit meer dan eens worden gebruikt.",
   "net.note.ridersWaiting": "Ze verschijnen zodra die raming klaar is.",
+  "net.note.productivity":
+    "Reizigers per voertuiguur zijn de gemiddelde reizigers op een werkdag gedeeld door de voertuig- of treinuren van de lijn op een werkdag uit de kostenraming. Vervoerders gebruiken dit getal om zwakke lijnen te vinden: weinig reizigers voor de dienst die ze rijden.",
   "net.note.places":
     "Straatlijnen zonder catalogusvoertuig gebruiken de plaatsen per voertuig uit de bibliotheek (mode.vehicle_capacity); kies er een voertuig voor in het straatlijngereedschap. Andere lijnen gebruiken de zit- en staanplaatsen van het gekozen voertuig.",
   "net.problem.unpublished": "De lijn kon niet worden gepubliceerd.",

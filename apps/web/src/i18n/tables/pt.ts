@@ -101,6 +101,7 @@ export const tablesPt = {
   "net.places": "Lugares",
   "net.capacity": "Capacidade",
   "net.ridersDay": "Passageiros por dia",
+  "net.ridersPerVehicleHour": "Passageiros por hora-veículo",
   "net.spacing": "a cada {m} m",
   "net.offPeak": "fora do pico {min} min",
   "net.assumed": "presumido",
@@ -120,6 +121,8 @@ export const tablesPt = {
   "net.note.riders":
     "Passageiros são os embarques previstos em um dia útil pela estimativa de benefícios abaixo, o médio com o baixo e o alto abaixo, e depois o médio como parcela dos lugares que a linha oferece por dia (lugares por veículo ou trem × viagens). Uma parcela acima de 100% significa que lugares são usados mais de uma vez ao longo de uma viagem.",
   "net.note.ridersWaiting": "Eles aparecem quando essa estimativa estiver pronta.",
+  "net.note.productivity":
+    "Passageiros por hora-veículo são os passageiros médios de um dia útil divididos pelas horas-veículo ou horas-trem da linha nesse dia, segundo a estimativa de custos. Os operadores usam este número para identificar linhas fracas: poucos passageiros para o serviço que oferecem.",
   "net.note.places":
     "Linhas em rua sem veículo do catálogo usam os lugares por veículo da biblioteca (mode.vehicle_capacity); escolha um veículo para elas na ferramenta de linhas em rua. As outras linhas usam os assentos mais os lugares em pé do veículo escolhido.",
   "net.problem.unpublished": "Não foi possível publicar a linha.",

@@ -109,6 +109,7 @@ export const tablesEn = {
   "net.places": "Places",
   "net.capacity": "Capacity",
   "net.ridersDay": "Riders a day",
+  "net.ridersPerVehicleHour": "Riders per vehicle-hour",
   "net.spacing": "every {m} m",
   "net.offPeak": "off peak {min} min",
   "net.assumed": "assumed",
@@ -128,6 +129,8 @@ export const tablesEn = {
   "net.note.riders":
     "Riders are the projected boardings a weekday from the benefit estimate below, medium with low and high under it, then the medium as a share of the places the line offers a day (places per vehicle or train × trips). A share over 100% means places are used more than once along a trip.",
   "net.note.ridersWaiting": "They show once that estimate is ready.",
+  "net.note.productivity":
+    "Riders per vehicle-hour are the medium weekday riders over the line's weekday vehicle- or train-hours from the cost estimate. Transit agencies use this figure to spot weak lines: few riders for the service they run.",
   "net.note.places":
     "Street lines without a catalogue vehicle use the library's places per vehicle (mode.vehicle_capacity); choose a vehicle for them in the street line tool. Other lines use the chosen vehicle's seats plus standing places.",
   "net.problem.unpublished": "The line could not be published.",

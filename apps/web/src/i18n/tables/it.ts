@@ -101,6 +101,7 @@ export const tablesIt = {
   "net.places": "Posti",
   "net.capacity": "Capacità",
   "net.ridersDay": "Passeggeri al giorno",
+  "net.ridersPerVehicleHour": "Passeggeri per ora-veicolo",
   "net.spacing": "ogni {m} m",
   "net.offPeak": "fuori punta {min} min",
   "net.assumed": "ipotizzato",
@@ -120,6 +121,8 @@ export const tablesIt = {
   "net.note.riders":
     "I passeggeri sono le salite previste in un giorno feriale dalla stima dei benefici più sotto, il valore medio con il basso e l’alto sotto, poi il medio come quota dei posti che la linea offre al giorno (posti per veicolo o treno × corse). Una quota oltre il 100% significa che i posti vengono usati più volte durante una corsa.",
   "net.note.ridersWaiting": "Appaiono quando quella stima è pronta.",
+  "net.note.productivity":
+    "I passeggeri per ora-veicolo sono i passeggeri medi di un giorno feriale divisi per le ore-veicolo o ore-treno della linea in quel giorno, dalla stima dei costi. Le aziende di trasporto usano questo dato per individuare le linee deboli: pochi passeggeri per il servizio offerto.",
   "net.note.places":
     "Le linee stradali senza un veicolo del catalogo usano i posti per veicolo della libreria (mode.vehicle_capacity); scegli un veicolo nello strumento delle linee stradali. Le altre linee usano i posti a sedere più quelli in piedi del veicolo scelto.",
   "net.problem.unpublished": "Impossibile pubblicare la linea.",

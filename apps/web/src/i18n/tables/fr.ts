@@ -102,6 +102,7 @@ export const tablesFr = {
   "net.places": "Places",
   "net.capacity": "Capacité",
   "net.ridersDay": "Voyageurs par jour",
+  "net.ridersPerVehicleHour": "Voyageurs par heure-véhicule",
   "net.spacing": "tous les {m} m",
   "net.offPeak": "hors pointe {min} min",
   "net.assumed": "supposé",
@@ -121,6 +122,8 @@ export const tablesFr = {
   "net.note.riders":
     "Les voyageurs sont les montées prévues un jour de semaine d’après l’estimation des bénéfices ci-dessous, la valeur moyenne avec la basse et la haute en dessous, puis la moyenne en part des places offertes par la ligne en une journée (places par véhicule ou train × courses). Une part au-delà de 100 % signifie que des places servent plusieurs fois au cours d’une course.",
   "net.note.ridersWaiting": "Ils s’affichent dès que cette estimation est prête.",
+  "net.note.productivity":
+    "Les voyageurs par heure-véhicule sont les voyageurs moyens d'un jour ouvrable divisés par les heures-véhicule ou heures-train de la ligne ce jour-là, issues de l'estimation des coûts. Les exploitants s'en servent pour repérer les lignes faibles : peu de voyageurs pour l'offre qu'elles assurent.",
   "net.note.places":
     "Les lignes sur rue sans véhicule du catalogue utilisent les places par véhicule de la bibliothèque (mode.vehicle_capacity) ; choisissez-leur un véhicule dans l’outil de ligne sur rue. Les autres lignes utilisent les places assises et debout du véhicule choisi.",
   "net.problem.unpublished": "La ligne n’a pas pu être publiée.",

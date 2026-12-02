@@ -101,6 +101,7 @@ export const tablesUz = {
   "net.places": "Oʻrinlar",
   "net.capacity": "Sigʻim",
   "net.ridersDay": "Kunlik yoʻlovchilar",
+  "net.ridersPerVehicleHour": "Transport-soatiga yoʻlovchi",
   "net.spacing": "har {m} m",
   "net.offPeak": "tigʻiz boʻlmagan vaqtda {min} daq",
   "net.assumed": "taxminiy",
@@ -120,6 +121,8 @@ export const tablesUz = {
   "net.note.riders":
     "Yoʻlovchilar — quyidagi foyda bahosidan ish kunida kutilayotgan chiqishlar, oʻrtacha va uning ostida past va yuqori, soʻngra oʻrtachaning yoʻnalish kuniga taklif qiladigan oʻrinlardagi ulushi (transport vositasi yoki poyezd uchun oʻrinlar × reyslar). 100% dan ortiq ulush oʻrinlar bir reysda bir necha marta ishlatilishini bildiradi.",
   "net.note.ridersWaiting": "Ular bu baho tayyor boʻlgach paydo boʻladi.",
+  "net.note.productivity":
+    "Transport-soatiga yoʻlovchi — ish kunining oʻrtacha yoʻlovchilari xarajat smetasidagi liniyaning ish kunidagi transport yoki poyezd soatlariga boʻlinadi. Tashuvchilar bu son bilan zaif liniyalarni topadi: koʻrsatilgan xizmatga nisbatan yoʻlovchi kam.",
   "net.note.places":
     "Katalog transport vositasi boʻlmagan koʻcha yoʻnalishlari kutubxonadagi transport vositasi uchun oʻrinlardan foydalanadi (mode.vehicle_capacity); ular uchun koʻcha yoʻnalishlari vositasida transport vositasini tanlang. Boshqa yoʻnalishlar tanlangan transport vositasining oʻtirish va turish oʻrinlaridan foydalanadi.",
   "net.problem.unpublished": "Yoʻnalishni eʼlon qilib boʻlmadi.",

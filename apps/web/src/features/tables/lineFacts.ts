@@ -60,6 +60,8 @@ export interface LineFact {
   /** Vehicle- or train-hours and km a year, as in the cost estimate. */
   hoursPerYear: number;
   kmPerYear: number;
+  /** Vehicle- or train-hours on a weekday, as in the cost estimate (0 without service). */
+  hoursPerWeekday: number;
   /** Why the line has no service figures, when it has none. */
   problem: string | null;
 }
@@ -140,6 +142,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: running && l.peak_headway_min > 0 ? (60 / l.peak_headway_min) * places : 0,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: running
         ? null
         : ((r?.issues[0] !== undefined
@@ -186,6 +189,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: headway ? (60 / headway) * places : 0,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: s.inService > 0 ? null : t("net.problem.noService"),
     });
   });
@@ -219,6 +223,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: (3600 / r.headwayS) * r.placesPerCabin,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: null,
     });
   }
@@ -252,6 +257,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: (3600 / f.headwayS) * f.placesPerVessel,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: null,
     });
   }

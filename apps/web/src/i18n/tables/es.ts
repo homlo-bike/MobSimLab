@@ -101,6 +101,7 @@ export const tablesEs = {
   "net.places": "Plazas",
   "net.capacity": "Capacidad",
   "net.ridersDay": "Viajeros al día",
+  "net.ridersPerVehicleHour": "Viajeros por hora-vehículo",
   "net.spacing": "cada {m} m",
   "net.offPeak": "fuera de punta {min} min",
   "net.assumed": "supuesto",
@@ -120,6 +121,8 @@ export const tablesEs = {
   "net.note.riders":
     "Los viajeros son las subidas previstas en un día laborable según la estimación de beneficios de abajo, el valor medio con el bajo y el alto debajo, y luego el medio como parte de las plazas que la línea ofrece al día (plazas por vehículo o tren × viajes). Una parte superior al 100 % significa que las plazas se usan más de una vez en un viaje.",
   "net.note.ridersWaiting": "Aparecen cuando esa estimación esté lista.",
+  "net.note.productivity":
+    "Los viajeros por hora-vehículo son los viajeros medios de un día laborable divididos por las horas-vehículo o horas-tren de la línea ese día, según la estimación de costes. Los operadores usan esta cifra para detectar líneas débiles: pocos viajeros para el servicio que ofrecen.",
   "net.note.places":
     "Las líneas de calle sin vehículo del catálogo usan las plazas por vehículo de la biblioteca (mode.vehicle_capacity); elige un vehículo para ellas en la herramienta de líneas de calle. Las demás líneas usan los asientos más las plazas de pie del vehículo elegido.",
   "net.problem.unpublished": "No se pudo publicar la línea.",

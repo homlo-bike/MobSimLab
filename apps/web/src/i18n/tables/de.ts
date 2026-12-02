@@ -100,6 +100,7 @@ export const tablesDe = {
   "net.places": "Plätze",
   "net.capacity": "Kapazität",
   "net.ridersDay": "Fahrgäste pro Tag",
+  "net.ridersPerVehicleHour": "Fahrgäste pro Fahrzeugstunde",
   "net.spacing": "alle {m} m",
   "net.offPeak": "außerhalb der Spitze {min} min",
   "net.assumed": "angenommen",
@@ -119,6 +120,8 @@ export const tablesDe = {
   "net.note.riders":
     "Fahrgäste sind die erwarteten Einstiege an einem Werktag aus der Nutzenschätzung unten, mittel mit niedrig und hoch darunter, dann der mittlere Wert als Anteil der Plätze, die die Linie pro Tag anbietet (Plätze pro Fahrzeug oder Zug × Fahrten). Ein Anteil über 100 % bedeutet, dass Plätze auf einer Fahrt mehrfach genutzt werden.",
   "net.note.ridersWaiting": "Sie erscheinen, sobald diese Schätzung fertig ist.",
+  "net.note.productivity":
+    "Fahrgäste pro Fahrzeugstunde sind die mittleren Werktagsfahrgäste geteilt durch die Fahrzeug- oder Zugstunden der Linie an einem Werktag aus der Kostenschätzung. Verkehrsunternehmen erkennen daran schwache Linien: wenige Fahrgäste für das angebotene Verkehrsangebot.",
   "net.note.places":
     "Straßenlinien ohne Katalogfahrzeug verwenden die Plätze pro Fahrzeug aus der Bibliothek (mode.vehicle_capacity); wählen Sie im Straßenlinien-Werkzeug ein Fahrzeug für sie. Andere Linien verwenden die Sitz- und Stehplätze des gewählten Fahrzeugs.",
   "net.problem.unpublished": "Die Linie konnte nicht veröffentlicht werden.",

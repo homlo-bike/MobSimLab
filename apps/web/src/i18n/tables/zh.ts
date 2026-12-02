@@ -96,6 +96,7 @@ export const tablesZh = {
   "net.places": "载客位",
   "net.capacity": "运力",
   "net.ridersDay": "每日乘客",
+  "net.ridersPerVehicleHour": "每车小时乘客",
   "net.spacing": "每 {m} 米",
   "net.offPeak": "平峰 {min} 分钟",
   "net.assumed": "假定",
@@ -115,6 +116,8 @@ export const tablesZh = {
   "net.note.riders":
     "乘客为下方效益估算得出的工作日预计上车人次，中值下方为低值和高值，然后是中值占线路每日提供载客位（每车或每列载客位 × 班次）的比例。超过 100% 表示载客位在一次行程中被多次使用。",
   "net.note.ridersWaiting": "该估算完成后即会显示。",
+  "net.note.productivity":
+    "每车小时乘客为工作日中位乘客数除以成本估算中该线路工作日的车辆或列车小时数。公交运营方用这一指标找出薄弱线路：相对于所提供的服务，乘客偏少。",
   "net.note.places":
     "没有目录车辆的道路线路使用假设库中的每车载客位（mode.vehicle_capacity）；请在道路线路工具中为其选择车辆。其他线路使用所选车辆的座位加站位。",
   "net.problem.unpublished": "无法发布该线路。",

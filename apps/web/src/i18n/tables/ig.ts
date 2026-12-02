@@ -99,6 +99,7 @@ export const tablesIg = {
   "net.places": "Oche",
   "net.capacity": "Ikike",
   "net.ridersDay": "Ndị njem kwa ụbọchị",
+  "net.ridersPerVehicleHour": "Ndị njem kwa awa ụgbọ",
   "net.spacing": "kwa {m} m",
   "net.offPeak": "{min} nkeji mgbe mkpọchi adịghị",
   "net.assumed": "e chere",
@@ -118,6 +119,8 @@ export const tablesIg = {
   "net.note.riders":
     "Ndị njem bụ ndị a tụrụ anya ịbanye n'ụbọchị ọrụ site na nchịkọta uru dị n'okpuru, etiti na n'okpuru ya ala na elu, mgbe ahụ òkè etiti n'ime oche ahịrị na-enye kwa ụbọchị (oche kwa ụgbọ ma ọ bụ ụgbọ oloko × njem). Òkè karịrị 100% pụtara na a na-eji oche karịa otu ugboro n'otu njem.",
   "net.note.ridersWaiting": "Ndị a ga-apụta ozugbo nchịkọta ahụ dị njikere.",
+  "net.note.productivity":
+    "Ndị njem kwa awa ụgbọ bụ nkezi ndị njem ụbọchị ọrụ kewara site na awa ụgbọ ma ọ bụ ụgbọ oloko nke ụzọ ahụ n'ụbọchị ọrụ site na atụmatụ ọnụ ahịa. Ụlọ ọrụ njem na-eji ọnụọgụ a achọpụta ụzọ na-adịghị ike: ndị njem ole na ole maka ọrụ ha na-arụ.",
   "net.note.places":
     "Ahịrị okporo ụzọ na-enweghị ụgbọ katalọgụ na-eji oche kwa ụgbọ nke ọbá akwụkwọ (mode.vehicle_capacity); họrọ ụgbọ maka ha na ngwá ọrụ ahịrị okporo ụzọ. Ahịrị ndị ọzọ na-eji oche na ebe iguzo nke ụgbọ a họọrọ.",
   "net.problem.unpublished": "Enweghị ike ibipụta ahịrị ahụ.",

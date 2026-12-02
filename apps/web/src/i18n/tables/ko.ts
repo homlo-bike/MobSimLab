@@ -96,6 +96,7 @@ export const tablesKo = {
   "net.places": "정원",
   "net.capacity": "수송력",
   "net.ridersDay": "일 이용객",
+  "net.ridersPerVehicleHour": "차량시간당 승객",
   "net.spacing": "{m}m 간격",
   "net.offPeak": "비첨두 {min}분",
   "net.assumed": "가정값",
@@ -115,6 +116,8 @@ export const tablesKo = {
   "net.note.riders":
     "이용객은 아래 편익 추정에서 나온 평일 예상 승차 인원으로, 중간값 아래에 낮은 값과 높은 값을 두고, 이어서 중간값이 노선의 하루 제공 정원(차량 또는 열차당 정원 × 운행 횟수)에서 차지하는 비율을 보여 줍니다. 100%를 넘으면 한 번의 운행 중 좌석이 여러 번 쓰인다는 뜻입니다.",
   "net.note.ridersWaiting": "그 추정이 준비되면 표시됩니다.",
+  "net.note.productivity":
+    "차량시간당 승객은 평일 중위 승객을 비용 추정의 노선 평일 차량 또는 열차 시간으로 나눈 값입니다. 운송 기관은 이 수치로 약한 노선, 즉 운행량에 비해 승객이 적은 노선을 찾습니다.",
   "net.note.places":
     "카탈로그 차량이 없는 도로 노선은 라이브러리의 차량당 정원(mode.vehicle_capacity)을 사용합니다. 도로 노선 도구에서 차량을 선택하세요. 다른 노선은 선택한 차량의 좌석과 입석을 사용합니다.",
   "net.problem.unpublished": "노선을 게시할 수 없습니다.",

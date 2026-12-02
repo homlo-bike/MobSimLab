@@ -100,6 +100,7 @@ export const tablesZu = {
   "net.places": "Izihlalo",
   "net.capacity": "Umthamo",
   "net.ridersDay": "Abagibeli bansuku zonke",
+  "net.ridersPerVehicleHour": "Abagibeli ngehora lemoto",
   "net.spacing": "njalo ngo-{m} m",
   "net.offPeak": "{min} imiz ngaphandle kokuminyana",
   "net.assumed": "kucatshangwa",
@@ -119,6 +120,8 @@ export const tablesZu = {
   "net.note.riders":
     "Abagibeli yilabo abalindeleke ukugibela ngosuku lomsebenzi kusukela esilinganisweni senzuzo ngezansi, okumaphakathi nangaphansi kwakho okuphansi nokuphezulu, bese isabelo sokumaphakathi sezihlalo umzila ozinikezayo ngosuku (izihlalo ngemoto noma ngesitimela × uhambo). Isabelo esingaphezu kuka-100% sisho ukuthi izihlalo zisetshenziswa kaningi ohambweni olulodwa.",
   "net.note.ridersWaiting": "Lokhu kuzovela uma leso silinganiso sesilungile.",
+  "net.note.productivity":
+    "Abagibeli ngehora lemoto bangabagibeli abamaphakathi bosuku lokusebenza behlukaniswe ngamahora ezimoto noma ezitimela zomzila ngosuku lokusebenza kusuka esilinganisweni sezindleko. Izinhlangano zezokuthutha zisebenzisa le nombolo ukuthola imizila ebuthakathaka: abagibeli abambalwa ngomsebenzi oqhutshwayo.",
   "net.note.places":
     "Imizila yomgwaqo engenayo imoto yekhathalogi isebenzisa izihlalo ngemoto zomtapo (mode.vehicle_capacity); khetha imoto yayo kuthuluzi lemizila yomgwaqo. Eminye imizila isebenzisa izihlalo nezindawo zokuma zemoto ekhethiwe.",
   "net.problem.unpublished": "Umzila awukwazanga ukushicilelwa.",
