@@ -100,6 +100,9 @@ export const en = {
   "settings.existingRailways": "Show existing railways from OpenStreetMap",
   "settings.console": "Message console under the map",
   "settings.consoleKinds": "Messages the console shows",
+  "settings.consoleChecks": "Checks and comments in the console",
+  "settings.consoleChecks.about":
+    "Errors, warnings and new comments in console tabs, instead of under the bell",
   "console.kind.tool": "Tool information",
   "console.kind.tool.about": "How to use the tool you picked",
   "console.kind.suggestion": "Suggestions",
@@ -129,6 +132,11 @@ export const en = {
   "console.agent.deleted": "{client} deleted the scenario “{name}”.",
   "console.agent.unnamed": "An AI agent",
   "console.source.results": "Results",
+  "console.comments": "Comments",
+  "console.noComments": "No new comments.",
+  "console.job.done": "{job} finished.",
+  "console.job.failed": "{job} failed: {error}",
+  "console.job.calculation": "Calculation",
   "settings.savedToAccount": "Saved to your account, so they follow you to other devices.",
 
   "language.title": "Language",

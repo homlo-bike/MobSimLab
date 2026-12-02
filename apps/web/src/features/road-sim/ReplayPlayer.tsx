@@ -11,6 +11,7 @@ import { clock } from "../journey-planner/format";
 import { VEHICLE_STATES, type VehicleState, type VehicleVisuals } from "../../workspace/preferences";
 import { ensureReplayLayers, hasServiceTimes, removeReplayLayers, replaySpan, setReplayTime } from "./replay";
 import type { Replay } from "./types";
+import { useConsoleMessage } from "../../shell/messageConsole";
 
 const SPEEDS = [1, 10, 30, 60, 120, 300] as const;
 const message = (e: unknown) => engineErrorText(e);
@@ -89,6 +90,8 @@ export function ReplayPlayer({
     };
   }, [playing, replay, speed]);
 
+  // Also a line in the message console (App settings); the player keeps saying it, as it has nothing else to show.
+  useConsoleMessage("error", t("sim.road"), failed ? t("road.replay.failed", { error: failed }) : null);
   if (failed)
     return (
       <p role="alert" className="text-sm text-red-700">

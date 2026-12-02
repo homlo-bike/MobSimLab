@@ -284,6 +284,7 @@ function Shell({
           <MessageConsoleProvider
             on={Boolean(prefs.messageConsole)}
             kinds={prefs.consoleKinds}
+            checks={Boolean(prefs.consoleChecks)}
             agents={
               me.instance.agents !== false &&
               (user.role === "owner" || user.role === "admin" || user.role === "user")

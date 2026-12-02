@@ -582,6 +582,14 @@ export function RailwayEditor({
     fetchHeights,
     setStreets,
   });
+  // Terrain that did not load, with its Retry button, as a console line when the console is on.
+  const terrainInConsole = useConsoleNotice(
+    "rail.terrain",
+    "warning",
+    source,
+    terrainError ? t("rail.terrainFailed", { reason: terrainError }) : null,
+    [{ label: t("save.retry"), run: retryTerrain }],
+  );
 
   // A saved drawing opens with the map on it.
   const framed = useRef(initial === null || resumed.current);
@@ -1346,7 +1354,7 @@ export function RailwayEditor({
       switchOpts={switchOpts}
       error={error}
       streetNote={streetNote}
-      terrainError={terrainError}
+      terrainError={terrainInConsole ? null : terrainError}
       onRetryTerrain={retryTerrain}
       existingRailways={existingRailways}
       actions={panelActions}

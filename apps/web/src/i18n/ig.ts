@@ -101,6 +101,9 @@ export const ig: Messages = {
   "settings.existingRailways": "Gosi ụzọ ụgbọ oloko dị adị site na OpenStreetMap",
   "settings.console": "Igbe ozi n'okpuru maapụ",
   "settings.consoleKinds": "Ozi igbe ahụ na-egosi",
+  "settings.consoleChecks": "Nlele na nkọwa n'ime njikwa ozi",
+  "settings.consoleChecks.about":
+    "Njehie, ịdọ aka ná ntị na nkọwa ọhụrụ na taabụ njikwa, kama n'okpuru mgbịrịgba",
   "console.kind.tool": "Ozi ngwá ọrụ",
   "console.kind.tool.about": "Otu esi eji ngwá ọrụ ị họọrọ",
   "console.kind.suggestion": "Ntụnye aro",
@@ -130,6 +133,11 @@ export const ig: Messages = {
   "console.agent.deleted": "{client} hichapụrụ ọnọdụ “{name}”.",
   "console.agent.unnamed": "Otu onye nnọchite AI",
   "console.source.results": "Nsonaazụ",
+  "console.comments": "Nkọwa",
+  "console.noComments": "Enweghị nkọwa ọhụrụ.",
+  "console.job.done": "{job} agwụla.",
+  "console.job.failed": "{job} adaghị: {error}",
+  "console.job.calculation": "Ngụkọ",
   "settings.savedToAccount": "Echekwara ha n'akaụntụ gị, ya mere ha na-eso gị gaa na ngwaọrụ ndị ọzọ.",
 
   "language.title": "Asụsụ",

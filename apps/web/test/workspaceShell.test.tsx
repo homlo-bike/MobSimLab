@@ -6,14 +6,17 @@ import type { SavedDepot } from "../src/features/depots/types";
 import type { RailEngine } from "../src/features/railways/types";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { Me } from "../src/session/api";
+import type { CommentNotices } from "../src/features/comments/notices";
 import { type CheckItem, ChecksProvider, usePublishChecks } from "../src/shell/checks";
 import { ChecksMenu } from "../src/shell/ChecksMenu";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { SettingsDialog } from "../src/shell/SettingsDialog";
 import { OtherModesLayer } from "../src/workspace/OtherModesLayer";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  localStorage.clear();
 });
 
 function Tool({ source, label, items }: { source: string; label: string; items: CheckItem[] }) {
@@ -22,6 +25,69 @@ function Tool({ source, label, items }: { source: string; label: string; items: 
 }
 
 describe("checks of every mode", () => {
+  it("lists the checks and new comments in console tabs instead of the bell when App settings say so", () => {
+    const show = vi.fn();
+    const opened = vi.fn();
+    const markRead = vi.fn();
+    const notices: CommentNotices = {
+      total: 1,
+      comments: [
+        {
+          id: "c1",
+          projectId: "p1",
+          projectName: "Tram study",
+          objectType: "station",
+          objectId: "s1",
+          parentId: null,
+          body: "Can the platform be longer?",
+          author: { id: "u2", displayName: "Lina" },
+          createdAt: "2026-12-01T09:00:00Z",
+        } as CommentNotices["comments"][number],
+      ],
+      markRead,
+    };
+    const page = (checks: boolean) => (
+      <MessageConsoleProvider on kinds={undefined} agents={false} checks={checks}>
+        <ChecksProvider>
+          <ChecksMenu notices={notices} onOpenNotice={opened} />
+          <Tool
+            source="rail"
+            label="Railway"
+            items={[
+              { severity: "warning", text: "Platform shorter than the train" },
+              { severity: "error", text: "Radius below the minimum", onShow: show },
+            ]}
+          />
+          <MessageConsole comments={{ notices, onOpenNotice: opened }} />
+        </ChecksProvider>
+      </MessageConsoleProvider>
+    );
+    const { rerender } = render(page(true));
+    // No bell: the checks and the comments are in the console.
+    expect(screen.queryByRole("button", { name: /^Checks/ })).toBeNull();
+    expect(screen.getByRole("tab", { name: /Messages/ }).getAttribute("aria-selected")).toBe("true");
+    fireEvent.click(screen.getByRole("tab", { name: "1 new comment" }));
+    const comments = screen.getByRole("tabpanel");
+    fireEvent.click(within(comments).getByRole("button", { name: /Lina commented on Station/ }));
+    expect(opened).toHaveBeenCalledWith(notices.comments[0]);
+    fireEvent.click(within(comments).getByRole("button", { name: "Mark all as read" }));
+    expect(markRead).toHaveBeenCalledWith({ all: true });
+    const tab = screen.getByRole("tab", { name: "Checks: 1 errors, 1 warnings" });
+    fireEvent.click(tab);
+    expect(tab.getAttribute("aria-selected")).toBe("true");
+    const panel = screen.getByRole("tabpanel");
+    expect(within(panel).getByRole("list", { name: "Railway" }).textContent).toMatch(
+      /Radius below the minimum.*Platform shorter than the train/,
+    );
+    fireEvent.click(within(panel).getByRole("button", { name: /Radius below the minimum/ }));
+    expect(show).toHaveBeenCalledTimes(1);
+    // Switched off again: the bell as before, and the console has only its messages.
+    rerender(page(false));
+    expect(screen.getByRole("button", { name: "Checks: 1 errors, 1 warnings · 1 new comment" })).toBeTruthy();
+    expect(screen.queryByRole("tab")).toBeNull();
+    expect(screen.getByRole("log")).toBeTruthy();
+  });
+
   it("lists the open tools' checks under the bell, errors first, and keeps a closed tool's last checks", async () => {
     const show = vi.fn();
     function Page() {

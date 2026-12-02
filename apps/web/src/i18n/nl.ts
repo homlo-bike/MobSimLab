@@ -102,6 +102,9 @@ export const nl: Messages = {
   "settings.existingRailways": "Bestaande spoorlijnen uit OpenStreetMap tonen",
   "settings.console": "Berichtenconsole onder de kaart",
   "settings.consoleKinds": "Berichten die de console toont",
+  "settings.consoleChecks": "Controles en opmerkingen in de console",
+  "settings.consoleChecks.about":
+    "Fouten, waarschuwingen en nieuwe opmerkingen in tabbladen van de console, in plaats van onder de bel",
   "console.kind.tool": "Toolinformatie",
   "console.kind.tool.about": "Hoe je de gekozen tool gebruikt",
   "console.kind.suggestion": "Suggesties",
@@ -131,6 +134,11 @@ export const nl: Messages = {
   "console.agent.deleted": "{client} heeft het scenario ‘{name}’ verwijderd.",
   "console.agent.unnamed": "Een AI-agent",
   "console.source.results": "Resultaten",
+  "console.comments": "Opmerkingen",
+  "console.noComments": "Geen nieuwe opmerkingen.",
+  "console.job.done": "{job} klaar.",
+  "console.job.failed": "{job} mislukt: {error}",
+  "console.job.calculation": "Berekening",
   "settings.savedToAccount": "Opgeslagen in je account, dus ze gelden ook op je andere apparaten.",
 
   "language.title": "Taal",

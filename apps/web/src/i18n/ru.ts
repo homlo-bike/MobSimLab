@@ -101,6 +101,9 @@ export const ru: Messages = {
   "settings.existingRailways": "Показывать существующие железные дороги из OpenStreetMap",
   "settings.console": "Консоль сообщений под картой",
   "settings.consoleKinds": "Сообщения, которые показывает консоль",
+  "settings.consoleChecks": "Проверки и комментарии в консоли",
+  "settings.consoleChecks.about":
+    "Ошибки, предупреждения и новые комментарии на вкладках консоли, а не под колокольчиком",
   "console.kind.tool": "Подсказки инструмента",
   "console.kind.tool.about": "Как пользоваться выбранным инструментом",
   "console.kind.suggestion": "Предложения",
@@ -130,6 +133,11 @@ export const ru: Messages = {
   "console.agent.deleted": "{client} удалил сценарий «{name}».",
   "console.agent.unnamed": "ИИ-агент",
   "console.source.results": "Результаты",
+  "console.comments": "Комментарии",
+  "console.noComments": "Новых комментариев нет.",
+  "console.job.done": "{job}: готово.",
+  "console.job.failed": "{job}: ошибка: {error}",
+  "console.job.calculation": "Расчёт",
   "settings.savedToAccount": "Сохраняется в учётной записи и доступно на других устройствах.",
 
   "language.title": "Язык",

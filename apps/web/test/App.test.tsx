@@ -1181,6 +1181,20 @@ describe("user menu and settings", () => {
     );
   });
 
+  it("moves the checks and new comments into the console with their own switch", async () => {
+    const calls = stubApi({ ...owner, user: { ...owner.user!, preferences: { messageConsole: true } } });
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: "Account and settings" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /User settings/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "App settings" }));
+    const checks = screen.getByRole("switch", { name: "Checks and comments in the console" });
+    expect(checks.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(checks);
+    await waitFor(() =>
+      expect(calls.find((c) => c.url === "/api/auth/preferences")?.body).toEqual({ consoleChecks: true }),
+    );
+  });
+
   it("shows the setup wizard to the Owner and sends the CSRF token", async () => {
     const setupOwner = { ...owner, instance: { mode: "setup" as const, name: "MobSimLab" } };
     const calls = stubApi([setupOwner, { ...owner, instance: { mode: "open", name: "Köln" } }], {

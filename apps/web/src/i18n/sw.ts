@@ -101,6 +101,9 @@ export const sw: Messages = {
   "settings.existingRailways": "Onyesha reli zilizopo kutoka OpenStreetMap",
   "settings.console": "Dirisha la ujumbe chini ya ramani",
   "settings.consoleKinds": "Ujumbe ambao dirisha linaonyesha",
+  "settings.consoleChecks": "Ukaguzi na maoni kwenye dirisha la ujumbe",
+  "settings.consoleChecks.about":
+    "Hitilafu, maonyo na maoni mapya kwenye vichupo vya dirisha, badala ya chini ya kengele",
   "console.kind.tool": "Maelezo ya zana",
   "console.kind.tool.about": "Jinsi ya kutumia zana uliyochagua",
   "console.kind.suggestion": "Mapendekezo",
@@ -130,6 +133,11 @@ export const sw: Messages = {
   "console.agent.deleted": "{client} imefuta hali “{name}”.",
   "console.agent.unnamed": "Wakala wa AI",
   "console.source.results": "Matokeo",
+  "console.comments": "Maoni",
+  "console.noComments": "Hakuna maoni mapya.",
+  "console.job.done": "{job} imekamilika.",
+  "console.job.failed": "{job} imeshindwa: {error}",
+  "console.job.calculation": "Hesabu",
   "settings.savedToAccount": "Imehifadhiwa kwenye akaunti yako, hivyo inakufuata kwenye vifaa vingine.",
 
   "language.title": "Lugha",

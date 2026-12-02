@@ -4,6 +4,7 @@ import type { GeodataApi, GeodataStatus } from "../src/features/geodata/api";
 import { ImportsWatcher } from "../src/features/geodata/ImportsWatcher";
 import type { PopulationApi, PopulationLayer, PopulationOverview } from "../src/features/population/api";
 import { JobsBar, JobsProvider } from "../src/shell/jobs";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import type { FetchedClimate, MonthClimate } from "../src/workspace/climate";
 import { ClimateKeeper } from "../src/workspace/ClimateKeeper";
 import type { PreferencesDoc } from "../src/workspace/preferences";
@@ -38,6 +39,32 @@ describe("bar at the bottom of the project", () => {
     const bar = await screen.findByRole("progressbar", { name: "WorldPop 2025" });
     // Step 1 of 2, a quarter downloaded.
     expect(bar.getAttribute("aria-valuenow")).toBe("13");
+  });
+
+  it("says in the message console when an import it saw running finishes or fails", async () => {
+    const answers = [
+      [importing, { ...importing, id: "l2", name: "Census 2020" }],
+      [
+        { ...importing, status: "ready" },
+        { ...importing, id: "l2", name: "Census 2020", status: "failed", error: "no space left" },
+      ],
+    ];
+    const population = {
+      overview: () => Promise.resolve({ layers: answers.shift() ?? [] } as unknown as PopulationOverview),
+    } as unknown as PopulationApi;
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <JobsProvider>
+          <ImportsWatcher api={geodata} population={population} />
+          <MessageConsole />
+        </JobsProvider>
+      </MessageConsoleProvider>,
+    );
+    const log = screen.getByRole("log");
+    await waitFor(() => expect(log.textContent).toContain("Census 2020 failed: no space left"), {
+      timeout: 4000,
+    });
+    expect(log.textContent).toContain("WorldPop 2025 finished.");
   });
 
   it("shows the climate while it is fetched, then keeps it in the project", async () => {

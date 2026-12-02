@@ -101,6 +101,9 @@ export const ha: Messages = {
   "settings.existingRailways": "Nuna layukan dogo da ake da su daga OpenStreetMap",
   "settings.console": "Na'urar saƙonni a ƙasan taswira",
   "settings.consoleKinds": "Saƙonnin da na'urar ke nunawa",
+  "settings.consoleChecks": "Bincike da sharhi a cikin na'urar saƙonni",
+  "settings.consoleChecks.about":
+    "Kurakurai, gargaɗi da sababbin sharhi a shafukan na'urar, maimakon ƙarƙashin ƙararrawa",
   "console.kind.tool": "Bayanin kayan aiki",
   "console.kind.tool.about": "Yadda ake amfani da kayan aikin da kuka zaɓa",
   "console.kind.suggestion": "Shawarwari",
@@ -130,6 +133,11 @@ export const ha: Messages = {
   "console.agent.deleted": "{client} ya goge yanayin “{name}”.",
   "console.agent.unnamed": "Wani wakilin AI",
   "console.source.results": "Sakamako",
+  "console.comments": "Sharhi",
+  "console.noComments": "Babu sabon sharhi.",
+  "console.job.done": "{job} ya kammala.",
+  "console.job.failed": "{job} ya kasa: {error}",
+  "console.job.calculation": "Lissafi",
   "settings.savedToAccount": "An adana a asusunka, don haka suna bin ka zuwa sauran na'urori.",
 
   "language.title": "Harshe",

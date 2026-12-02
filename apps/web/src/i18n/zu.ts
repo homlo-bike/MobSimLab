@@ -101,6 +101,9 @@ export const zu: Messages = {
   "settings.existingRailways": "Bonisa ojantshi abakhona abavela ku-OpenStreetMap",
   "settings.console": "Ikhonsoli yemilayezo ngaphansi kwebalazwe",
   "settings.consoleKinds": "Imilayezo ekhonjiswa yikhonsoli",
+  "settings.consoleChecks": "Ukuhlola nokuphawula kukhonsoli",
+  "settings.consoleChecks.about":
+    "Amaphutha, izixwayiso nokuphawula okusha kumathebhu ekhonsoli, esikhundleni sangaphansi kwensimbi",
   "console.kind.tool": "Ulwazi lwethuluzi",
   "console.kind.tool.about": "Indlela yokusebenzisa ithuluzi olikhethile",
   "console.kind.suggestion": "Iziphakamiso",
@@ -130,6 +133,11 @@ export const zu: Messages = {
   "console.agent.deleted": "U-{client} usule isimo esithi “{name}”.",
   "console.agent.unnamed": "Umenzeli we-AI",
   "console.source.results": "Imiphumela",
+  "console.comments": "Ukuphawula",
+  "console.noComments": "Akukho kuphawula okusha.",
+  "console.job.done": "{job} kuqediwe.",
+  "console.job.failed": "{job} kuhlulekile: {error}",
+  "console.job.calculation": "Ukubala",
   "settings.savedToAccount": "Kugcinwe ku-akhawunti yakho, ngakho kukulandela kwamanye amadivayisi.",
 
   "language.title": "Ulimi",

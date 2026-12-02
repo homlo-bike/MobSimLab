@@ -739,6 +739,10 @@ export function Workspace({
     },
     [projectId, onOpenProject],
   );
+  // The new comments for the console's Comments tab (App settings), where comments can be followed.
+  const consoleComments = noticesApi
+    ? { notices, onOpenNotice: openNotice, objectLabel: noticeLabel }
+    : undefined;
   // While an object's comments are open, its new comments count as read.
   const { comments: noticeList, markRead } = notices;
   useEffect(() => {
@@ -1517,7 +1521,7 @@ export function Workspace({
             )}
           </div>
           {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
-          <MessageConsole />
+          <MessageConsole comments={consoleComments} />
         </div>
 
         {!onMap && project && tab === "preferences" && (
@@ -1792,7 +1796,7 @@ export function Workspace({
         </ConsoleNotice>
       )}
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
-      {!onMap && <MessageConsole />}
+      {!onMap && <MessageConsole comments={consoleComments} />}
       <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}

@@ -101,6 +101,9 @@ export const id: Messages = {
   "settings.existingRailways": "Tampilkan jalur kereta yang ada dari OpenStreetMap",
   "settings.console": "Konsol pesan di bawah peta",
   "settings.consoleKinds": "Pesan yang ditampilkan konsol",
+  "settings.consoleChecks": "Pemeriksaan dan komentar di konsol",
+  "settings.consoleChecks.about":
+    "Galat, peringatan, dan komentar baru di tab konsol, bukan di bawah lonceng",
   "console.kind.tool": "Info alat",
   "console.kind.tool.about": "Cara memakai alat yang Anda pilih",
   "console.kind.suggestion": "Saran",
@@ -130,6 +133,11 @@ export const id: Messages = {
   "console.agent.deleted": "{client} menghapus skenario “{name}”.",
   "console.agent.unnamed": "Sebuah agen AI",
   "console.source.results": "Hasil",
+  "console.comments": "Komentar",
+  "console.noComments": "Tidak ada komentar baru.",
+  "console.job.done": "{job} selesai.",
+  "console.job.failed": "{job} gagal: {error}",
+  "console.job.calculation": "Perhitungan",
   "settings.savedToAccount": "Disimpan ke akun Anda, sehingga ikut ke perangkat lain.",
 
   "language.title": "Bahasa",

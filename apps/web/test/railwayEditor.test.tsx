@@ -943,9 +943,11 @@ describe("Railway editor", () => {
     await waitFor(() => expect(engine).not.toBeNull());
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     fireEvent.click(await screen.findByRole("button", { name: "Check network" }));
-    const result = await screen.findByTestId("network-check", {}, { timeout: 10_000 });
-    const found = /see Checks \((\d+)\)/.exec(result.textContent ?? "");
     const log = screen.getByRole("log");
+    // The summary is a console line too, instead of a note in the panel.
+    await waitFor(() => expect(log.textContent).toMatch(/see Checks \(\d+\)/), { timeout: 10_000 });
+    expect(screen.queryByTestId("network-check")).toBeNull();
+    const found = /see Checks \((\d+)\)/.exec(log.textContent ?? "");
     // Each finding goes to the console with what it is about.
     // The check finds something on the metro sample's line.
     expect(found).not.toBeNull();

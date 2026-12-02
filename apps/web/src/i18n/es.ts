@@ -103,6 +103,9 @@ export const es: Messages = {
   "settings.existingRailways": "Mostrar ferrocarriles existentes de OpenStreetMap",
   "settings.console": "Consola de mensajes bajo el mapa",
   "settings.consoleKinds": "Mensajes que muestra la consola",
+  "settings.consoleChecks": "Comprobaciones y comentarios en la consola",
+  "settings.consoleChecks.about":
+    "Errores, avisos y comentarios nuevos en pestañas de la consola, en lugar de bajo la campana",
   "console.kind.tool": "Información de la herramienta",
   "console.kind.tool.about": "Cómo usar la herramienta elegida",
   "console.kind.suggestion": "Sugerencias",
@@ -132,6 +135,11 @@ export const es: Messages = {
   "console.agent.deleted": "{client} eliminó el escenario «{name}».",
   "console.agent.unnamed": "Un agente de IA",
   "console.source.results": "Resultados",
+  "console.comments": "Comentarios",
+  "console.noComments": "No hay comentarios nuevos.",
+  "console.job.done": "{job}: terminado.",
+  "console.job.failed": "{job}: falló: {error}",
+  "console.job.calculation": "Cálculo",
   "settings.savedToAccount": "Se guardan en tu cuenta y te siguen a otros dispositivos.",
 
   "language.title": "Idioma",

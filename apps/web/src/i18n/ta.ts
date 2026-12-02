@@ -102,6 +102,9 @@ export const ta: Messages = {
   "settings.existingRailways": "OpenStreetMap இலிருந்து உள்ள ரயில்பாதைகளைக் காட்டு",
   "settings.console": "வரைபடத்தின் கீழ் செய்தி பணியகம்",
   "settings.consoleKinds": "பணியகம் காட்டும் செய்திகள்",
+  "settings.consoleChecks": "கன்சோலில் சரிபார்ப்புகளும் கருத்துகளும்",
+  "settings.consoleChecks.about":
+    "பிழைகள், எச்சரிக்கைகள், புதிய கருத்துகள் மணிக்குக் கீழ் அல்ல, கன்சோல் தாவல்களில்",
   "console.kind.tool": "கருவித் தகவல்",
   "console.kind.tool.about": "தேர்ந்தெடுத்த கருவியைப் பயன்படுத்துவது எப்படி",
   "console.kind.suggestion": "பரிந்துரைகள்",
@@ -131,6 +134,11 @@ export const ta: Messages = {
   "console.agent.deleted": "{client} “{name}” சூழ்நிலையை நீக்கியது.",
   "console.agent.unnamed": "ஒரு AI முகவர்",
   "console.source.results": "முடிவுகள்",
+  "console.comments": "கருத்துகள்",
+  "console.noComments": "புதிய கருத்துகள் இல்லை.",
+  "console.job.done": "{job} முடிந்தது.",
+  "console.job.failed": "{job} தோல்வியடைந்தது: {error}",
+  "console.job.calculation": "கணக்கீடு",
   "settings.savedToAccount": "உங்கள் கணக்கில் சேமிக்கப்படும், எனவே பிற சாதனங்களிலும் உங்களுடன் இருக்கும்.",
 
   "language.title": "மொழி",

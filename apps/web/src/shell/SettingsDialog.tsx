@@ -186,6 +186,14 @@ export function SettingsDialog({
               onChange={(v) => onChange({ messageConsole: v })}
             />
             {preferences.messageConsole && (
+              <Toggle
+                label={t("settings.consoleChecks")}
+                about={t("settings.consoleChecks.about")}
+                on={Boolean(preferences.consoleChecks)}
+                onChange={(v) => onChange({ consoleChecks: v })}
+              />
+            )}
+            {preferences.messageConsole && (
               <div role="group" aria-label={t("settings.consoleKinds")}>
                 {CONSOLE_KINDS.map((k) => {
                   const kinds = preferences.consoleKinds ?? CONSOLE_KINDS;

@@ -39,6 +39,8 @@ export interface Preferences {
   messageConsole?: boolean;
   /** The kinds of message the console shows; all when absent. */
   consoleKinds?: ConsoleKind[];
+  /** Show the checks of every tool in a Checks tab of the console instead of under the bell (off when absent). */
+  consoleChecks?: boolean;
   /** Per project (by id), the project layers kept shown on every map tab. */
   mapLayers?: Record<string, PinnedLayer[]>;
 }

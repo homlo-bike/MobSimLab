@@ -101,6 +101,9 @@ export const kk: Messages = {
   "settings.existingRailways": "OpenStreetMap-тағы бар теміржолдарды көрсету",
   "settings.console": "Карта астындағы хабарлар консолі",
   "settings.consoleKinds": "Консоль көрсететін хабарлар",
+  "settings.consoleChecks": "Консольдегі тексерулер мен пікірлер",
+  "settings.consoleChecks.about":
+    "Қателер, ескертулер және жаңа пікірлер қоңырауда емес, консоль қойындыларында",
   "console.kind.tool": "Құрал туралы ақпарат",
   "console.kind.tool.about": "Таңдалған құралды қалай пайдалану керек",
   "console.kind.suggestion": "Ұсыныстар",
@@ -130,6 +133,11 @@ export const kk: Messages = {
   "console.agent.deleted": "{client} «{name}» сценарийін жойды.",
   "console.agent.unnamed": "ЖИ агенті",
   "console.source.results": "Нәтижелер",
+  "console.comments": "Пікірлер",
+  "console.noComments": "Жаңа пікір жоқ.",
+  "console.job.done": "{job} аяқталды.",
+  "console.job.failed": "{job} сәтсіз аяқталды: {error}",
+  "console.job.calculation": "Есептеу",
   "settings.savedToAccount": "Тіркелгіңізде сақталады, сондықтан басқа құрылғыларда да сізбен бірге болады.",
 
   "language.title": "Тіл",

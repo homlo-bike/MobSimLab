@@ -60,6 +60,8 @@ export const preferencesBody = z.strictObject({
     .array(z.enum(["tool", "suggestion", "warning", "system", "error", "agent"]))
     .max(6)
     .optional(),
+  /** The checks of every tool in a Checks tab of the console, instead of under the bell. */
+  consoleChecks: z.boolean().optional(),
   /** Per project (by id), the project layers the person keeps shown on every map tab. Sent whole when changed. */
   mapLayers: z
     .record(z.uuid(), z.array(z.enum(PINNED_LAYERS)).max(PINNED_LAYERS.length))

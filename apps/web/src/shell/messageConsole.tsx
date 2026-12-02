@@ -4,6 +4,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -11,6 +12,8 @@ import {
 } from "react";
 import { tNow, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
+import { CheckList, useCheckCounts } from "./CheckList";
+import { type CommentNoticeProps, CommentNoticeList } from "./CommentNoticeList";
 
 /** The kinds of message the console shows, in the order App settings lists them. */
 export const CONSOLE_KINDS = ["tool", "suggestion", "warning", "system", "error", "agent"] as const;
@@ -54,6 +57,8 @@ interface Store {
   /** The console is switched on in App settings: the tools send their messages here instead of over the map. */
   on: boolean;
   kinds: ReadonlySet<ConsoleKind>;
+  /** The checks of every tool are in the console's Checks tab (App settings) instead of under the bell. */
+  checks: boolean;
   entries: readonly ConsoleEntry[];
   post: (kind: ConsoleKind, source: string, text: string) => void;
   clear: () => void;
@@ -67,24 +72,32 @@ interface Store {
 
 const ConsoleContext = createContext<Store | null>(null);
 
-const OFF: Pick<Store, "on" | "post" | "kinds"> = { on: false, post: () => {}, kinds: new Set() };
+const OFF: Pick<Store, "on" | "post" | "kinds" | "checks"> = {
+  on: false,
+  post: () => {},
+  kinds: new Set(),
+  checks: false,
+};
 
 /**
  * Purpose: keep the messages of the map tools and connected agents for the message console (App settings), so
  * they stay readable after they change instead of floating over the map. The history lasts while the page is
  * open, across projects and tabs.
  * Inputs: whether the console is on, the kinds it shows (all when absent), and whether to follow what the
- * person's AI agents do (they may use agents and the console shows that kind).
+ * person's AI agents do (they may use agents and the console shows that kind), and whether the console has the
+ * Checks tab (`checks`, off when absent).
  */
 export function MessageConsoleProvider({
   on,
   kinds,
   agents,
+  checks = false,
   children,
 }: {
   on: boolean;
   kinds: readonly ConsoleKind[] | undefined;
   agents: boolean;
+  checks?: boolean;
   children: ReactNode;
 }) {
   const [entries, setEntries] = useState<readonly ConsoleEntry[]>([]);
@@ -137,8 +150,19 @@ export function MessageConsoleProvider({
     [kindsKey],
   );
   const store = useMemo(
-    () => ({ on, kinds: shown, entries, post: on ? post : OFF.post, clear, standing, raise, settle, runs }),
-    [on, shown, entries, post, clear, standing, raise, settle, runs],
+    () => ({
+      on,
+      kinds: shown,
+      checks: on && checks,
+      entries,
+      post: on ? post : OFF.post,
+      clear,
+      standing,
+      raise,
+      settle,
+      runs,
+    }),
+    [on, shown, checks, entries, post, clear, standing, raise, settle, runs],
   );
   return (
     <ConsoleContext.Provider value={store}>
@@ -149,10 +173,11 @@ export function MessageConsoleProvider({
 }
 
 /**
- * Purpose: the console for the map tools: `on` (send messages to the console, not over the map) and `post`.
+ * Purpose: the console for the map tools: `on` (send messages to the console, not over the map) and `post`; and
+ * `checks`, when the tools' checks are listed in the console instead of under the bell.
  * Outside a MessageConsoleProvider the console is off.
  */
-export function useMessageConsole(): Pick<Store, "on" | "post" | "kinds"> {
+export function useMessageConsole(): Pick<Store, "on" | "post" | "kinds" | "checks"> {
   return useContext(ConsoleContext) ?? OFF;
 }
 
@@ -196,13 +221,19 @@ export function useConsoleNotice(
 
 /**
  * Purpose: send a message that a tool shows while it holds (a hint, a status) to the console each time it
- * changes to a new text. Nothing is sent while the console is off or the text is null.
+ * changes to a new text. Nothing is sent while the console is off or the text is null. Output: true when the
+ * console shows the kind, so the caller can leave out its own note.
  */
-export function useConsoleMessage(kind: ConsoleKind, source: string, text: string | null | undefined): void {
-  const { on, post } = useMessageConsole();
+export function useConsoleMessage(
+  kind: ConsoleKind,
+  source: string,
+  text: string | null | undefined,
+): boolean {
+  const { on, post, kinds } = useMessageConsole();
   useEffect(() => {
     if (on && text) post(kind, source, text);
   }, [on, post, kind, source, text]);
+  return on && kinds.has(kind);
 }
 
 /**
@@ -301,6 +332,25 @@ const TAG: Record<ConsoleKind, { label: MessageKey; dot: string; ink: string }> 
 };
 
 const OPEN_KEY = "mobsimlab.console.open";
+const TAB_KEY = "mobsimlab.console.tab";
+type Tab = "messages" | "checks" | "comments";
+
+function storedTab(): Tab {
+  try {
+    const v = localStorage.getItem(TAB_KEY);
+    return v === "checks" || v === "comments" ? v : "messages";
+  } catch {
+    return "messages";
+  }
+}
+
+function remember(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage blocked: the console opens as it was by default next time.
+  }
+}
 
 function storedOpen(): boolean {
   try {
@@ -313,12 +363,19 @@ function storedOpen(): boolean {
 /**
  * Purpose: the message console docked under the map: the messages of the kinds chosen in App settings, newest at
  * the bottom, with the time, kind and source of each. Clear empties it; the arrow folds it to its header line.
+ * With checks and comments in the console (App settings), a Checks tab lists the live checks of every tool and a
+ * Comments tab the new comments (`comments`, left out where there are none to follow), as the bell did.
  * Renders nothing while the console is off.
  */
-export function MessageConsole() {
-  const { t, language } = useI18n();
+export function MessageConsole({ comments }: { comments?: CommentNoticeProps } = {}) {
+  const { t, tn, language } = useI18n();
   const store = useContext(ConsoleContext);
   const [open, setOpen] = useState(storedOpen);
+  const [picked, setPicked] = useState(storedTab);
+  const tab: Tab = !store?.checks || (picked === "comments" && !comments) ? "messages" : picked;
+  const fresh = comments?.notices.total ?? 0;
+  const checks = useCheckCounts();
+  const ids = useId();
   const list = useRef<HTMLOListElement>(null);
   const shown = useMemo(() => (store ? store.entries.filter((e) => store.kinds.has(e.kind)) : []), [store]);
   const newest = shown[shown.length - 1];
@@ -326,16 +383,23 @@ export function MessageConsole() {
   useLayoutEffect(() => {
     const el = list.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [newest?.id, newest?.times, open]);
+  }, [newest?.id, newest?.times, open, tab]);
   if (!store?.on) return null;
   const toggle = () => {
     setOpen(!open);
-    try {
-      localStorage.setItem(OPEN_KEY, open ? "0" : "1");
-    } catch {
-      // Storage blocked: the console opens again next time.
+    remember(OPEN_KEY, open ? "0" : "1");
+  };
+  const choose = (next: Tab) => {
+    setPicked(next);
+    remember(TAB_KEY, next);
+    if (!open) {
+      setOpen(true);
+      remember(OPEN_KEY, "1");
     }
   };
+  const problems = checks.errors + checks.warnings;
+  const tabClass = (on: boolean) =>
+    `inline-flex min-h-8 items-center gap-1.5 rounded px-2 text-sm font-semibold ${on ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:bg-slate-100"}`;
   const time = (at: number) =>
     new Date(at).toLocaleTimeString(language, {
       hour: "2-digit",
@@ -350,12 +414,74 @@ export function MessageConsole() {
       className={`flex shrink-0 flex-col border-t border-slate-300 bg-white ${open ? "h-52 max-h-[40%]" : ""}`}
     >
       <div className="flex min-h-9 shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50 ps-3 pe-1 text-sm">
-        <h2 className="m-0 text-sm font-semibold">{t("console.title")}</h2>
-        <span className="rounded-full bg-slate-200 px-2 text-xs text-slate-700 tabular-nums">
-          {shown.length}
-        </span>
+        {store.checks ? (
+          <div role="tablist" aria-label={t("console.title")} className="-ms-2 flex items-center gap-1">
+            <button
+              type="button"
+              role="tab"
+              id={`${ids}-messages`}
+              aria-selected={tab === "messages"}
+              aria-controls={`${ids}-messages-panel`}
+              className={tabClass(tab === "messages")}
+              onClick={() => choose("messages")}
+            >
+              {t("console.title")}
+              <span className="rounded-full bg-slate-200 px-2 text-xs font-normal text-slate-700 tabular-nums">
+                {shown.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id={`${ids}-checks`}
+              data-tour="checks"
+              aria-selected={tab === "checks"}
+              aria-controls={`${ids}-checks-panel`}
+              aria-label={
+                problems > 0
+                  ? t("checks.menuCount", { errors: checks.errors, warnings: checks.warnings })
+                  : t("checks.menu")
+              }
+              className={tabClass(tab === "checks")}
+              onClick={() => choose("checks")}
+            >
+              {t("checks.menu")}
+              <span
+                className={`rounded-full px-2 text-xs font-normal tabular-nums ${checks.errors > 0 ? "bg-red-600 text-white" : checks.warnings > 0 ? "bg-amber-500 text-white" : "bg-slate-200 text-slate-700"}`}
+              >
+                {problems}
+              </span>
+            </button>
+            {comments && (
+              <button
+                type="button"
+                role="tab"
+                id={`${ids}-comments`}
+                aria-selected={tab === "comments"}
+                aria-controls={`${ids}-comments-panel`}
+                aria-label={fresh > 0 ? tn("comments.newCount", fresh) : t("console.comments")}
+                className={tabClass(tab === "comments")}
+                onClick={() => choose("comments")}
+              >
+                {t("console.comments")}
+                <span
+                  className={`rounded-full px-2 text-xs font-normal tabular-nums ${fresh > 0 ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-700"}`}
+                >
+                  {fresh > 99 ? "99+" : fresh}
+                </span>
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            <h2 className="m-0 text-sm font-semibold">{t("console.title")}</h2>
+            <span className="rounded-full bg-slate-200 px-2 text-xs text-slate-700 tabular-nums">
+              {shown.length}
+            </span>
+          </>
+        )}
         <span className="flex-1" />
-        {open && (
+        {open && tab === "messages" && (
           <button
             type="button"
             className="btn btn-ghost min-h-8 px-2 text-sm"
@@ -376,9 +502,45 @@ export function MessageConsole() {
           <span aria-hidden="true">{open ? "▾" : "▴"}</span>
         </button>
       </div>
-      {open && (
+      {open && tab === "checks" && (
+        <div
+          role="tabpanel"
+          id={`${ids}-checks-panel`}
+          aria-labelledby={`${ids}-checks`}
+          className="min-h-0 flex-1 overflow-y-auto pb-1"
+        >
+          <CheckList />
+        </div>
+      )}
+      {open && tab === "comments" && comments && (
+        <div
+          role="tabpanel"
+          id={`${ids}-comments-panel`}
+          aria-labelledby={`${ids}-comments`}
+          className="min-h-0 flex-1 overflow-y-auto pb-1"
+        >
+          {comments.notices.comments.length === 0 ? (
+            <p className="px-3 py-2 text-sm text-slate-500">{t("console.noComments")}</p>
+          ) : (
+            <>
+              <div className="flex justify-end px-3 pt-1">
+                <button
+                  type="button"
+                  className="rounded px-1.5 py-0.5 text-xs text-blue-700 hover:bg-slate-100"
+                  onClick={() => comments.notices.markRead({ all: true })}
+                >
+                  {t("comments.markAllRead")}
+                </button>
+              </div>
+              <CommentNoticeList {...comments} />
+            </>
+          )}
+        </div>
+      )}
+      {open && tab === "messages" && (
         <ol
           ref={list}
+          {...(store.checks ? { id: `${ids}-messages-panel` } : {})}
           role="log"
           aria-live="polite"
           aria-label={t("console.title")}

@@ -99,6 +99,9 @@ export const ar: Messages = {
   "settings.existingRailways": "إظهار السكك الحديدية الموجودة من OpenStreetMap",
   "settings.console": "وحدة الرسائل أسفل الخريطة",
   "settings.consoleKinds": "الرسائل التي تعرضها وحدة الرسائل",
+  "settings.consoleChecks": "الفحوصات والتعليقات في وحدة الرسائل",
+  "settings.consoleChecks.about":
+    "الأخطاء والتحذيرات والتعليقات الجديدة في تبويبات الوحدة بدلًا من قائمة الجرس",
   "console.kind.tool": "معلومات الأداة",
   "console.kind.tool.about": "كيفية استخدام الأداة التي اخترتها",
   "console.kind.suggestion": "اقتراحات",
@@ -128,6 +131,11 @@ export const ar: Messages = {
   "console.agent.deleted": "حذف {client} السيناريو «{name}».",
   "console.agent.unnamed": "وكيل ذكاء اصطناعي",
   "console.source.results": "النتائج",
+  "console.comments": "التعليقات",
+  "console.noComments": "لا توجد تعليقات جديدة.",
+  "console.job.done": "اكتمل {job}.",
+  "console.job.failed": "فشل {job}: {error}",
+  "console.job.calculation": "الحساب",
   "settings.savedToAccount": "تُحفظ في حسابك، فترافقك على أجهزتك الأخرى.",
 
   "language.title": "اللغة",

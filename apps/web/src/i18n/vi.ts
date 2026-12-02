@@ -101,6 +101,9 @@ export const vi: Messages = {
   "settings.existingRailways": "Hiển thị đường sắt hiện có từ OpenStreetMap",
   "settings.console": "Bảng thông báo dưới bản đồ",
   "settings.consoleKinds": "Các thông báo bảng hiển thị",
+  "settings.consoleChecks": "Kiểm tra và bình luận trong bảng điều khiển",
+  "settings.consoleChecks.about":
+    "Lỗi, cảnh báo và bình luận mới trong các thẻ của bảng điều khiển, thay vì dưới chuông",
   "console.kind.tool": "Thông tin công cụ",
   "console.kind.tool.about": "Cách dùng công cụ bạn đã chọn",
   "console.kind.suggestion": "Gợi ý",
@@ -130,6 +133,11 @@ export const vi: Messages = {
   "console.agent.deleted": "{client} đã xóa kịch bản “{name}”.",
   "console.agent.unnamed": "Một tác tử AI",
   "console.source.results": "Kết quả",
+  "console.comments": "Bình luận",
+  "console.noComments": "Không có bình luận mới.",
+  "console.job.done": "{job} đã xong.",
+  "console.job.failed": "{job} thất bại: {error}",
+  "console.job.calculation": "Tính toán",
   "settings.savedToAccount": "Được lưu vào tài khoản nên áp dụng trên các thiết bị khác.",
 
   "language.title": "Ngôn ngữ",

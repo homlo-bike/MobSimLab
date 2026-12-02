@@ -57,6 +57,7 @@ import type {
 } from "./types";
 import { withUnit } from "../../i18n/units";
 import { typingKey } from "../../shell/typing";
+import { useConsoleMessage } from "../../shell/messageConsole";
 
 type Tool =
   | { kind: "idle" }
@@ -408,6 +409,22 @@ export function DepotEditor({
         }))
       : [],
   );
+  // With the message console on (App settings), the hint, the work in progress and failures are lines there.
+  const source = t("depot.title");
+  const hint = !selected
+    ? null
+    : drawing
+      ? t(tool.kind === "outline" ? "depot.hint.outline" : "depot.hint.zone")
+      : tool.kind === "gate"
+        ? t("depot.hint.gate")
+        : lane && (tool.kind === "move" || tool.kind === "copy")
+          ? t("depot.hint.place")
+          : !lane && selected.layout
+            ? t("depot.hint.pick")
+            : null;
+  const hintInConsole = useConsoleMessage("tool", source, hint);
+  const busyInConsole = useConsoleMessage("system", source, busy ? t(busy) : null);
+  const errorInConsole = useConsoleMessage("error", source, error ? t("depot.failed", { error }) : null);
   const laneCheck = lane && report?.lanes.find((c) => c.lane === lane.id);
   const laneReach = lane && report?.reach.find((r) => r.lane === lane.id);
 
@@ -417,12 +434,12 @@ export function DepotEditor({
         <h2 className="text-lg font-semibold">{t("depot.title")}</h2>
         <p className="mt-1 text-slate-600">{t("depot.intro")}</p>
       </div>
-      {error && (
+      {error && !errorInConsole && (
         <p role="alert" className="rounded-lg bg-red-50 p-2 text-red-800">
           {t("depot.failed", { error })}
         </p>
       )}
-      {busy && (
+      {busy && !busyInConsole && (
         <p role="status" className="text-slate-600">
           {t(busy)}
         </p>
@@ -518,9 +535,11 @@ export function DepotEditor({
             </p>
             {drawing ? (
               <div className="mt-1 flex flex-wrap items-center gap-2">
-                <span className="text-amber-800">
-                  {t(tool.kind === "outline" ? "depot.hint.outline" : "depot.hint.zone")}
-                </span>
+                {!hintInConsole && (
+                  <span className="text-amber-800">
+                    {t(tool.kind === "outline" ? "depot.hint.outline" : "depot.hint.zone")}
+                  </span>
+                )}
                 <button
                   type="button"
                   className="btn btn-pri min-h-10"
@@ -582,7 +601,7 @@ export function DepotEditor({
               ))}
             </ul>
             {tool.kind === "gate" ? (
-              <p className="mt-1 text-amber-800">{t("depot.hint.gate")}</p>
+              !hintInConsole && <p className="mt-1 text-amber-800">{t("depot.hint.gate")}</p>
             ) : (
               <div className="mt-1 flex flex-wrap gap-2">
                 {(Object.keys(GATE_LABEL) as GateKind[]).map((k) => (
@@ -716,7 +735,7 @@ export function DepotEditor({
                   </label>
                 </div>
                 {tool.kind === "move" || tool.kind === "copy" ? (
-                  <p className="mt-1 text-amber-800">{t("depot.hint.place")}</p>
+                  !hintInConsole && <p className="mt-1 text-amber-800">{t("depot.hint.place")}</p>
                 ) : (
                   <div className="mt-1 flex flex-wrap gap-2">
                     <button type="button" className="btn min-h-10" onClick={() => setTool({ kind: "move" })}>
@@ -735,7 +754,8 @@ export function DepotEditor({
                 )}
               </div>
             ) : (
-              selected.layout && <p className="mt-1 text-xs text-slate-600">{t("depot.hint.pick")}</p>
+              selected.layout &&
+              !hintInConsole && <p className="mt-1 text-xs text-slate-600">{t("depot.hint.pick")}</p>
             )}
           </div>
 
