@@ -54,6 +54,8 @@ export function RailPanel(props: Props) {
             : null
     : null;
   const issues = [...view.issues, ...(props.extraIssues ?? [])];
+  // The top bar's checks are of the drawing, not of a track half drawn (B098).
+  const published = [...(props.drawnIssues ?? view.issues), ...(props.extraIssues ?? [])];
   // Name what a check is about, so the list says where without clicking each one.
   const about = (id: number | null): string | undefined => {
     if (id === null) return undefined;
@@ -77,7 +79,7 @@ export function RailPanel(props: Props) {
     props.checking ? `${t("checks.railway")} · ${t("rail.checking")}` : t("checks.railway"),
     [
       ...(props.error ? [{ severity: "error" as const, text: props.error }] : []),
-      ...issues.map((i) => ({
+      ...published.map((i) => ({
         severity: i.severity,
         text: issueText(i),
         ...(detail(i) ? { detail: detail(i) } : {}),
