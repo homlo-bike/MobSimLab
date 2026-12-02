@@ -436,6 +436,7 @@ export const editorsPt = {
   "street.reliabilityFacts": "{mixed} no trânsito de vias principais · {lanes} em faixas de ônibus",
   "street.reliabilityDelay": "cerca de {min} min do tempo de percurso são atraso no trânsito no pico",
   "street.inTrafficOn": "No trânsito em {streets}.",
+  "street.directness": "Retidão",
   "street.giveBusLane": "Dê a essas ruas uma faixa de ônibus separada do trânsito, na aba SIG.",
   "street.untitled": "Linha sem nome",
   "street.mode": "Modo",

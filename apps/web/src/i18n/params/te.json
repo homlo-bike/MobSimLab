@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "నివాస లేదా పాదచారుల ప్రాంతంలో వేగం (నడక వేగం)",
     "street.driving_side": "బస్సు, BRT మరియు ట్రాలీబస్ నడిచే వైపు",
     "street.detour_warn_m": "వీధి లైన్లు: చుట్టుదారి దీనికంటే ఎక్కువ జోడిస్తే హెచ్చరిక",
+    "street.directness_warn_ratio": "వీధి లైన్లు: ఒక దిశ సరళ దూరానికి ఇన్ని రెట్ల కంటే పొడవైతే హెచ్చరించు",
+    "street.directness_min_m": "వీధి లైన్లు: చివరి స్టాప్‌లు కనీసం ఇంత దూరంలో ఉంటేనే నేరుతనాన్ని తనిఖీ చేయి",
     "track.running_side": "కొత్త రెండు పట్టాలపై నడిచే వైపు",
     "street.peak_cars_trunk_vph": "నగర ఎక్స్‌ప్రెస్‌వేపై రద్దీ కార్లు (OSM trunk, trunk_link, motorway_link), గంటకు దిశకు, ప్రాజెక్ట్ చెప్పనప్పుడు",
     "street.peak_cars_primary_vph": "ప్రధాన రహదారిపై రద్దీ కార్లు (OSM primary, primary_link), గంటకు దిశకు, ప్రాజెక్ట్ చెప్పనప్పుడు",

@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Velocidade em uma zona residencial ou de pedestres (passo de pedestre)",
     "street.driving_side": "Lado de circulação de ônibus, BRT e trólebus",
     "street.detour_warn_m": "Linhas rodoviárias: avisar quando a inversão de marcha acrescenta mais do que isto",
+    "street.directness_warn_ratio": "Linhas de rua: avisar quando um sentido for mais longo que estas vezes a distância em linha reta",
+    "street.directness_min_m": "Linhas de rua: verificar a retidão só quando os terminais distam pelo menos isto",
     "track.running_side": "Lado de circulação em nova via dupla",
     "street.peak_cars_trunk_vph": "Automóveis no pico em uma via rápida urbana (OSM trunk, trunk_link, motorway_link), por hora e sentido, quando o planejador não indica",
     "street.peak_cars_primary_vph": "Automóveis no pico em uma via primária (OSM primary, primary_link), por hora e sentido, quando o planejador não indica",

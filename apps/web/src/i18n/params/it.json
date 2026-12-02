@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Velocità in una zona residenziale o pedonale (a passo d'uomo)",
     "street.driving_side": "Lato di marcia di autobus, BRT e filobus",
     "street.detour_warn_m": "Linee stradali: avvisare quando l'inversione aggiunge più di questo",
+    "street.directness_warn_ratio": "Linee stradali: avvisare quando una direzione è più lunga di queste volte la distanza in linea d'aria",
+    "street.directness_min_m": "Linee stradali: controllare la linearità solo se i capolinea distano almeno questo",
     "track.running_side": "Lato di marcia del nuovo doppio binario",
     "street.peak_cars_trunk_vph": "Auto nell'ora di punta su una strada urbana di scorrimento (OSM trunk, trunk_link, motorway_link), per ora e senso, quando il progetto non ne indica",
     "street.peak_cars_primary_vph": "Auto nell'ora di punta su una strada primaria (OSM primary, primary_link), per ora e senso, quando il progetto non ne indica",

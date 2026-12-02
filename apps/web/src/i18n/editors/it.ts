@@ -441,6 +441,7 @@ export const editorsIt = {
   "street.reliabilityFacts": "{mixed} nel traffico generale su strade principali · {lanes} in corsia bus",
   "street.reliabilityDelay": "circa {min} min di ritardo da traffico sul tempo di punta",
   "street.inTrafficOn": "Nel traffico su {streets}.",
+  "street.directness": "Linearità",
   "street.giveBusLane": "Assegna a queste strade una corsia bus separata dal traffico nella scheda GIS.",
   "street.untitled": "Linea senza titolo",
   "street.mode": "Modo",

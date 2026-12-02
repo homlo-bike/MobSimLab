@@ -1215,6 +1215,8 @@
     "00f8dc73": "Levinson en collega’s, Fundamentals of Transportation, 4.1 Transit demand, p. 106, geven +0,5 voor de dienstfrequentie, naast −0,3 voor het tarief. Laag en hoog zijn een schatting van de spreiding en niet uit een bron gelezen (TCRP Report 95 is de primaire bron om te lezen). Een lijn waarvan de werkdagvertrekken sinds de vraagberekening zijn veranderd, krijgt haar reizigers × (vertrekken nu / vertrekken in de berekening) ^ elasticiteit, tot het vraagmodel opnieuw wordt uitgevoerd.",
     "f540908e": "Twee sporen op ongeveer 4 m van elkaar, hun profiel van vrije ruimte, afwatering, hekken en een onderhoudspad aan één kant: ongeveer 12–15 m op vlak terrein, meer met ophogingen of ontgravingen. Alleen geteld op sporen die de planner markeert als sporen waarvoor grond moet worden gekocht, en niet in tunnels of op bruggen.",
     "c206aff8": "Eén spoor met zijn profiel van vrije ruimte, afwatering, hekken en een onderhoudspad: ongeveer 4 m minder dan een dubbelspoor.",
-    "cab2a156": "Kim et al. (2020, p. 5): de vergoeding voor bouwwerken is in haalbaarheidsstudies ongeveer 10–20 % bovenop de grondkosten."
+    "cab2a156": "Kim et al. (2020, p. 5): de vergoeding voor bouwwerken is in haalbaarheidsstudies ongeveer 10–20 % bovenop de grondkosten.",
+    "a7098af0": "Directheid van de route: lengte van een richting tussen de eindhaltes gedeeld door de rechte afstand. Richtlijnen voor busnetten houden routes meestal onder ongeveer 1,3 tot 1,4 keer die afstand; het stratenpatroon alleen geeft al zo'n 1,2. Ringlijnen worden niet gecontroleerd.",
+    "550e8adf": "Op korte lijnen is één blok een groot deel van de rechte afstand, dus zegt de verhouding weinig; de controle slaat eindhaltes over die minder dan ongeveer 1 km uit elkaar liggen."
   }
 }

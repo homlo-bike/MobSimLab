@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Isivinini endaweni yokuhlala noma yabahamba ngezinyawo (isivinini sokuhamba ngezinyawo)",
     "street.driving_side": "Uhlangothi lokushayela lwamabhasi, i-BRT namabhasi entambo",
     "street.detour_warn_m": "Olayini bemigwaqo: isexwayiso lapho ukuphambuka kwengeza ngaphezu kwalokhu",
+    "street.directness_warn_ratio": "Imizila yasemgwaqweni: xwayisa uma uhlangothi lude kunalezi zikhathi zebanga eliqondile",
+    "street.directness_min_m": "Imizila yasemgwaqweni: hlola ukuqonda kuphela uma iziteshi zokugcina zihlukene okungenani ngalokhu",
     "track.running_side": "Uhlangothi lokushayela kujantshi omusha ophindwe kabili",
     "street.peak_cars_trunk_vph": "Izimoto zokuminyana emgwaqweni osheshayo wedolobha (OSM trunk, trunk_link, motorway_link), ngehora ngohlangothi ngalunye, uma iphrojekthi ingasho",
     "street.peak_cars_primary_vph": "Izimoto zokuminyana emgwaqweni oyinhloko (OSM primary, primary_link), ngehora ngohlangothi ngalunye, uma iphrojekthi ingasho",

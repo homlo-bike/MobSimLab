@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "আবাসিক বা পথচারী এলাকায় গতি (হাঁটার গতি)",
     "street.driving_side": "বাস, BRT ও ট্রলিবাসের চলার দিক",
     "street.detour_warn_m": "রাস্তার লাইন: সতর্কতা যখন ঘুরপথ এর চেয়ে বেশি যোগ করে",
+    "street.directness_warn_ratio": "রাস্তার লাইন: কোনো দিক সরল দূরত্বের এত গুণের বেশি লম্বা হলে সতর্ক করুন",
+    "street.directness_min_m": "রাস্তার লাইন: শেষ স্টপগুলো অন্তত এতটা দূরে থাকলে তবেই সরলতা যাচাই করুন",
     "track.running_side": "নতুন ডাবল ট্র্যাকে চলার দিক",
     "street.peak_cars_trunk_vph": "শহুরে এক্সপ্রেসওয়েতে পিক গাড়ি (OSM trunk, trunk_link, motorway_link), প্রতি ঘণ্টায় প্রতি দিকে, যখন প্রকল্প জানায় না",
     "street.peak_cars_primary_vph": "প্রধান সড়কে পিক গাড়ি (OSM primary, primary_link), প্রতি ঘণ্টায় প্রতি দিকে, যখন প্রকল্প জানায় না",

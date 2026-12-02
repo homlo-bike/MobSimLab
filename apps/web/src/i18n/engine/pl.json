@@ -581,6 +581,7 @@
   "street.error.osm_xml": "Błąd OSM XML w bajcie {byte}: {error}",
   "street.line.beyond_battery": "Odcinek {length} bez sieci trakcyjnej przekracza zasięg baterii {range}.",
   "street.line.end_stops": "Więcej niż dwie pętle. Trasa ma jedną pętlę (linia okrężna) lub dwie (dwa kierunki); do kursów skróconych użyj wariantu trasy.",
+  "street.line.indirect": "Z {from} do {to} linia jedzie {length} przy {straight} w linii prostej: {ratio} razy dalej. Pasażerowie jadący całą trasę nadkładają dużo drogi; linie autobusowe zwykle mieszczą się poniżej {limit} razy odległości w linii prostej. Wyprostuj trasę albo podziel ją na dwie linie.",
   "street.line.mixed_traffic": "Linia jedzie na odcinku {length} w ruchu ulic głównych: korki i zatory zatrzymują autobusy, w szczycie około {delay} na obieg, i autobusy się spóźniają. Nadaj tym ulicom buspas na karcie GIS, oddzielony od ruchu, aby samochody na niego nie wjeżdżały.",
   "street.line.mixed_traffic_along": "Linia jedzie na odcinku {length} w ruchu ulic głównych ({streets}): korki i zatory zatrzymują autobusy, w szczycie około {delay} na obieg, i autobusy się spóźniają. Nadaj tym ulicom buspas na karcie GIS, oddzielony od ruchu, aby samochody na niego nie wjeżdżały.",
   "street.line.mixed_traffic_along_more": "Linia jedzie na odcinku {length} w ruchu ulic głównych ({streets} i jeszcze {more}): korki i zatory zatrzymują autobusy, w szczycie około {delay} na obieg, i autobusy się spóźniają. Nadaj tym ulicom buspas na karcie GIS, oddzielony od ruchu, aby samochody na niego nie wjeżdżały.",

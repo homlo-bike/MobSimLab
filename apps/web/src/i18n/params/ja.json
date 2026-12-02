@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "居住区域・歩行者区域内の速度（歩行速度）",
     "street.driving_side": "バス、BRT、トロリーバスの通行側",
     "street.detour_warn_m": "街路の路線：折返しでこれ以上増えると警告",
+    "street.directness_warn_ratio": "道路路線：一方向の長さが直線距離のこの倍数を超えたら警告",
+    "street.directness_min_m": "道路路線：終点間の直線距離がこの値以上のときだけ直行性を確認",
     "track.running_side": "新設複線の走行側",
     "street.peak_cars_trunk_vph": "プロジェクトに記載がない場合の都市幹線道路（OSM trunk、trunk_link、motorway_link）のピーク時自動車台数、方向別毎時",
     "street.peak_cars_primary_vph": "プロジェクトに記載がない場合の主要道路（OSM primary、primary_link）のピーク時自動車台数、方向別毎時",

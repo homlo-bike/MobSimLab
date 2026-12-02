@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "居住区或步行区内速度（步行速度）",
     "street.driving_side": "公交车、快速公交（BRT）和无轨电车的行驶侧",
     "street.detour_warn_m": "街道线路：调头增加超过此值时警告",
+    "street.directness_warn_ratio": "街道线路：某方向长度超过直线距离的这一倍数时发出警告",
+    "street.directness_min_m": "街道线路：仅当首末站直线距离至少为此值时检查直达度",
     "track.running_side": "新建双线的行车侧",
     "street.peak_cars_trunk_vph": "项目未给出时城市快速路高峰车辆数（OSM trunk、trunk_link、motorway_link），每小时每方向",
     "street.peak_cars_primary_vph": "项目未给出时主干路高峰车辆数（OSM primary、primary_link），每小时每方向",

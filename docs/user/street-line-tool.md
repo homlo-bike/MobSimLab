@@ -44,10 +44,11 @@ A point sits where you click, on the nearest street the vehicle may use. Each ti
 - **Stat tiles:** circuit length; stops and end stops; cycle time (running time + dwell at every stop + layover at every end stop); vehicles needed for the headway. Headway, dwell and layover are under _Service_.
 - **Route points:** the circuit in order with the length of each leg. The arrow back to point 1 is the closing leg.
 - **Checks:** problems first, then advice. Click a check to select the point it is about.
+- **Directness** (under _Reliability_): for a line with two end stops, each direction's length over the straight distance between its end stops, such as `1.18× Hamra → Antelias`. Above 1.4 the checks warn that riders going end to end take a long way round; straighten the route or split it into two lines. Circular lines and lines whose end stops are less than 1 km apart are not checked.
 
 ## Rules the router follows
 
-The rules are the project's, for every street line: **Project preferences → Parameters** sets the driving side (`street.driving_side`), the station grouping distance (`analysis.station_grouping_m`) and when a detour from turning round is warned about (`street.detour_warn_m`, 500 m).
+The rules are the project's, for every street line: **Project preferences → Parameters** sets the driving side (`street.driving_side`), the station grouping distance (`analysis.station_grouping_m`) when a detour from turning round is warned about (`street.detour_warn_m`, 500 m) and when a line is not direct enough (`street.directness_warn_ratio`, 1.4; `street.directness_min_m`, 1 km).
 
 - Buses never make a U-turn on the street or reverse. They may turn round only at mapped turning circles, turning loops and mini roundabouts. Otherwise the route goes round the block.
 - A stop sits on the sidewalk you click next to. In right-hand traffic it is served by vehicles that have it on their right (left in left-hand traffic). A two-way line puts its outbound stops on one sidewalk and its return stops on the other. Stops within the station distance form one station.

@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Gudu a yankin zama ko na masu tafiya da ƙafa (gudun tafiya da ƙafa)",
     "street.driving_side": "Gefen tuƙin bas, BRT da bas mai waya",
     "street.detour_warn_m": "Hanyoyin titi: gargaɗi idan zagaye ya ƙara fiye da wannan",
+    "street.directness_warn_ratio": "Hanyoyin titi: gargaɗi idan wata hanya ta fi nisan miƙaƙƙe sau nawa haka",
+    "street.directness_min_m": "Hanyoyin titi: duba kai tsaye ne kawai idan tasoshin ƙarshe sun yi nisa aƙalla haka",
     "track.running_side": "Gefen tuƙi a sabon dogo biyu",
     "street.peak_cars_trunk_vph": "Motocin cunkoso a hanyar gaggawa ta birni (OSM trunk, trunk_link, motorway_link), a awa a kowace hanya, idan aikin bai faɗa ba",
     "street.peak_cars_primary_vph": "Motocin cunkoso a babban titi (OSM primary, primary_link), a awa a kowace hanya, idan aikin bai faɗa ba",

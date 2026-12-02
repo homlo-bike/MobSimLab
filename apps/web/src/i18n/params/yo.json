@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Ìyára ní agbègbè ibùgbé tàbí ti ẹlẹ́sẹ̀ (ìyára ìrìn ẹsẹ̀)",
     "street.driving_side": "Ẹ̀gbẹ́ wíwakọ̀ fún bọ́ọ̀sì, BRT àti bọ́ọ̀sì oníwáyà",
     "street.detour_warn_m": "Àwọn ìlà títì: ìkìlọ̀ nígbà tí ìyapa bá fi ju èyí lọ kún",
+    "street.directness_warn_ratio": "Àwọn ọ̀nà òpópónà: kìlọ̀ nígbà tí ìhà kan bá gùn ju ìlọ́po yìí ti ìjìnnà títọ́ lọ",
+    "street.directness_min_m": "Àwọn ọ̀nà òpópónà: ṣàyẹ̀wò ìtààrà nìkan nígbà tí ibùdó ìparí bá jìnnà síra ó kéré tán báyìí",
     "track.running_side": "Ẹ̀gbẹ́ wíwakọ̀ lórí ọ̀nà méjì tuntun",
     "street.peak_cars_trunk_vph": "Mọ́tò ìkúnlẹ̀ ọkọ̀ lórí ọ̀nà kíákíá ìlú (OSM trunk, trunk_link, motorway_link), fún wákàtí fún ìhà kọ̀ọ̀kan, bí iṣẹ́ náà kò bá sọ",
     "street.peak_cars_primary_vph": "Mọ́tò ìkúnlẹ̀ ọkọ̀ lórí títì àkọ́kọ́ (OSM primary, primary_link), fún wákàtí fún ìhà kọ̀ọ̀kan, bí iṣẹ́ náà kò bá sọ",

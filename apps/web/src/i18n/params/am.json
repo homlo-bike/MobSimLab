@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "በመኖሪያ ወይም የእግረኛ ዞን ፍጥነት (የእግር ፍጥነት)",
     "street.driving_side": "የአውቶቡስ፣ BRT እና የትሮሊባስ የመንዳት ጎን",
     "street.detour_warn_m": "የመንገድ መስመሮች፡ ዙሪያ መንገድ ከዚህ በላይ ሲጨምር ማስጠንቀቂያ",
+    "street.directness_warn_ratio": "የመንገድ መስመሮች፦ አንድ አቅጣጫ ከቀጥተኛ ርቀት ይህን ያህል እጥፍ ሲረዝም አስጠንቅቅ",
+    "street.directness_min_m": "የመንገድ መስመሮች፦ የመጨረሻ ፌርማታዎች ቢያንስ ይህን ያህል ሲራራቁ ብቻ ቀጥተኛነትን ፈትሽ",
     "track.running_side": "በአዲስ ድርብ ሐዲድ የመንዳት ጎን",
     "street.peak_cars_trunk_vph": "በከተማ ፈጣን መንገድ (OSM trunk፣ trunk_link፣ motorway_link) የጫፍ ሰዓት መኪኖች፣ በሰዓት በአቅጣጫ፣ ፕሮጀክቱ ካልገለጸ",
     "street.peak_cars_primary_vph": "በዋና መንገድ (OSM primary፣ primary_link) የጫፍ ሰዓት መኪኖች፣ በሰዓት በአቅጣጫ፣ ፕሮጀክቱ ካልገለጸ",

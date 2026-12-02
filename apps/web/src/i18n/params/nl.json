@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Snelheid in een woonerf of voetgangersgebied (stapvoets)",
     "street.driving_side": "Rijzijde van bussen, HOV-bussen en trolleybussen",
     "street.detour_warn_m": "Straatlijnen: waarschuwen als keren meer dan dit toevoegt",
+    "street.directness_warn_ratio": "Straatlijnen: waarschuwen als een richting meer dan zoveel keer de rechte afstand is",
+    "street.directness_min_m": "Straatlijnen: directheid alleen controleren als de eindhaltes minstens zo ver uit elkaar liggen",
     "track.running_side": "Rijzijde van nieuw dubbelspoor",
     "street.peak_cars_trunk_vph": "Auto's in de spits op een stedelijke stroomweg (OSM trunk, trunk_link, motorway_link), per uur en richting, als het project er geen vermeldt",
     "street.peak_cars_primary_vph": "Auto's in de spits op een hoofdweg (OSM primary, primary_link), per uur en richting, als het project er geen vermeldt",

@@ -79,6 +79,24 @@ pub struct RoutingRules {
     pub grouping_distance_m: f64,
     /// A click farther than this from any usable road is rejected.
     pub max_snap_m: f64,
+    /// Warn when a direction between the two end stops is longer than this many times the straight
+    /// distance between them (route directness, `street.directness_warn_ratio`).
+    #[serde(default = "default_directness_warn_ratio")]
+    pub directness_warn_ratio: f64,
+    /// Directions whose end stops are closer than this (metres, straight) are not checked for
+    /// directness (`street.directness_min_m`).
+    #[serde(default = "default_directness_min_m")]
+    pub directness_min_m: f64,
+}
+
+/// Purpose: the library's central `street.directness_warn_ratio`, for rules saved before it existed.
+fn default_directness_warn_ratio() -> f64 {
+    1.4
+}
+
+/// Purpose: the library's central `street.directness_min_m`, for rules saved before it existed.
+fn default_directness_min_m() -> f64 {
+    1000.0
 }
 
 impl Default for RoutingRules {
@@ -89,6 +107,8 @@ impl Default for RoutingRules {
             detour_warn_ratio: 0.25,
             grouping_distance_m: 150.0,
             max_snap_m: 150.0,
+            directness_warn_ratio: default_directness_warn_ratio(),
+            directness_min_m: default_directness_min_m(),
         }
     }
 }

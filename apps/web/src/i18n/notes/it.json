@@ -1215,6 +1215,8 @@
     "00f8dc73": "Levinson e colleghi, Fundamentals of Transportation, 4.1 Transit demand, p. 106, indicano +0,5 per la frequenza del servizio, accanto a −0,3 per la tariffa. Il minimo e il massimo sono una stima della dispersione e non sono letti da una fonte (il TCRP Report 95 è la fonte primaria da leggere). Una linea le cui corse feriali sono cambiate dalla simulazione della domanda ottiene i suoi passeggeri × (corse ora / corse nella simulazione) ^ elasticità, finché il modello della domanda non viene eseguito di nuovo.",
     "f540908e": "Due binari a circa 4 m l’uno dall’altro, la loro sagoma, il drenaggio, le recinzioni e un camminamento di servizio su un lato: circa 12–15 m in piano, di più con rilevati o trincee. Conteggiato solo sui binari che il pianificatore segna come bisognosi di acquisto di terreno, e non in galleria né sui ponti.",
     "c206aff8": "Un binario con la sua sagoma, il drenaggio, le recinzioni e un camminamento di servizio: circa 4 m in meno di un binario doppio.",
-    "cab2a156": "Kim et al. (2020, p. 5): l’indennizzo per le strutture è circa il 10–20 % in più rispetto al costo del terreno negli studi di fattibilità."
+    "cab2a156": "Kim et al. (2020, p. 5): l’indennizzo per le strutture è circa il 10–20 % in più rispetto al costo del terreno negli studi di fattibilità.",
+    "a7098af0": "Linearità del percorso: lunghezza di una direzione tra i capolinea divisa per la distanza in linea d'aria. Le guide per reti bus tengono di solito i percorsi sotto 1,3-1,4 volte tale distanza; la sola maglia stradale aggiunge circa 1,2. Le linee circolari non sono controllate.",
+    "550e8adf": "Sulle linee brevi un isolato pesa molto sulla distanza in linea d'aria e il rapporto dice poco; il controllo esclude capolinea distanti meno di circa 1 km."
   }
 }

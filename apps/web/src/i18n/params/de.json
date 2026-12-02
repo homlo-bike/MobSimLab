@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Geschwindigkeit in einem verkehrsberuhigten Bereich oder einer Fußgängerzone (Schrittgeschwindigkeit)",
     "street.driving_side": "Fahrseite von Bussen, BRT und Oberleitungsbussen",
     "street.detour_warn_m": "Straßenlinien: warnen, wenn das Wenden mehr als dies hinzufügt",
+    "street.directness_warn_ratio": "Straßenlinien: warnen, wenn eine Richtung mehr als so viel Mal länger als die Luftlinie ist",
+    "street.directness_min_m": "Straßenlinien: Direktheit nur prüfen, wenn die Endhaltestellen mindestens so weit auseinander liegen",
     "track.running_side": "Fahrseite für neue zweigleisige Strecken",
     "street.peak_cars_trunk_vph": "Pkw in der Spitze auf einer städtischen Fernstraße (OSM trunk, trunk_link, motorway_link), je Stunde und Richtung, wenn die Planung keine angibt",
     "street.peak_cars_primary_vph": "Pkw in der Spitze auf einer Hauptstraße (OSM primary, primary_link), je Stunde und Richtung, wenn die Planung keine angibt",

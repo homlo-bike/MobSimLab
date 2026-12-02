@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Ọsọ na mpaghara obibi ma ọ bụ nke ndị ije (ọsọ ije ụkwụ)",
     "street.driving_side": "Akụkụ ịnya ụgbọ maka bọs, BRT na bọs nwere waya",
     "street.detour_warn_m": "Ahịrị okporo ụzọ: ịdọ aka ná ntị mgbe ụzọ ntụgharị gbakwunyere karịa nke a",
+    "street.directness_warn_ratio": "Ụzọ okporo ámá: dọọ aka ná ntị mgbe otu ntụzịaka karịrị ugboro a nke anya kwụ ọtọ",
+    "street.directness_min_m": "Ụzọ okporo ámá: lelee ịdị kwụ ọtọ naanị mgbe ebe nkwụsị ikpeazụ dị anya opekata mpe a",
     "track.running_side": "Akụkụ ịnya ụgbọ n'ụzọ ígwè abụọ ọhụrụ",
     "street.peak_cars_trunk_vph": "Ụgbọ ala ọgbaghara n'okporo ụzọ ọsọ obodo (OSM trunk, trunk_link, motorway_link), kwa awa kwa ntụziaka, ma ọ bụrụ na ọrụ ahụ ekwughị",
     "street.peak_cars_primary_vph": "Ụgbọ ala ọgbaghara n'okporo ụzọ isi (OSM primary, primary_link), kwa awa kwa ntụziaka, ma ọ bụrụ na ọrụ ahụ ekwughị",

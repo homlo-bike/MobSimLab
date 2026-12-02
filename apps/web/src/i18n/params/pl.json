@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Prędkość w strefie zamieszkania lub pieszej (tempo pieszego)",
     "street.driving_side": "Strona ruchu autobusów, BRT i trolejbusów",
     "street.detour_warn_m": "Linie uliczne: ostrzegaj, gdy zawracanie dodaje więcej niż to",
+    "street.directness_warn_ratio": "Linie uliczne: ostrzegaj, gdy kierunek jest dłuższy niż tyle razy odległość w linii prostej",
+    "street.directness_min_m": "Linie uliczne: sprawdzaj bezpośredniość tylko, gdy krańcówki są co najmniej tak daleko od siebie",
     "track.running_side": "Strona ruchu na nowej linii dwutorowej",
     "street.peak_cars_trunk_vph": "Samochody w szczycie na miejskiej drodze ekspresowej (OSM trunk, trunk_link, motorway_link), na godzinę i kierunek, gdy projekt ich nie podaje",
     "street.peak_cars_primary_vph": "Samochody w szczycie na drodze głównej (OSM primary, primary_link), na godzinę i kierunek, gdy projekt ich nie podaje",

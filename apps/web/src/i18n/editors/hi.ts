@@ -429,6 +429,7 @@ export const editorsHi = {
   "street.reliabilityFacts": "{mixed} मुख्य सड़क के ट्रैफ़िक में · {lanes} बस लेन में",
   "street.reliabilityDelay": "व्यस्त समय में यात्रा समय का लगभग {min} मिनट ट्रैफ़िक की देरी है",
   "street.inTrafficOn": "{streets} पर ट्रैफ़िक में।",
+  "street.directness": "सीधापन",
   "street.giveBusLane": "GIS टैब में इन सड़कों को ट्रैफ़िक से अलग बस लेन दें।",
   "street.untitled": "बिना शीर्षक की लाइन",
   "street.mode": "साधन",

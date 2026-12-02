@@ -1534,6 +1534,8 @@
     "street.bus_lane_delay_share",
     "street.car_emission_class",
     "street.detour_warn_m",
+    "street.directness_min_m",
+    "street.directness_warn_ratio",
     "street.driving_side",
     "street.lane_width_m",
     "street.lanes",

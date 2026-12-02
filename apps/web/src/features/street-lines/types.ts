@@ -54,6 +54,10 @@ export interface RoutingRules {
   detour_warn_ratio: number;
   grouping_distance_m: number;
   max_snap_m: number;
+  /** Warn when a direction is longer than this many times the straight distance between its end stops. */
+  directness_warn_ratio?: number;
+  /** Directions whose end stops are closer than this (m, straight) are not checked for directness. */
+  directness_min_m?: number;
 }
 
 export interface PointView {
@@ -148,6 +152,10 @@ export interface DirectionView {
   legs: number[];
   length_m: number;
   time_s: number;
+  /** Straight distance between the first and last stop, m (0 on a circular line; absent in lines saved before). */
+  straight_m?: number;
+  /** Route directness, length over straight distance; null on a circular line or a short one. */
+  directness?: number | null;
 }
 
 export interface StationGroupView {

@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Yaşam sokağında veya yaya bölgesinde hız (yürüme hızı)",
     "street.driving_side": "Otobüs, metrobüs (BRT) ve troleybüslerin seyir yönü",
     "street.detour_warn_m": "Sokak hatları: geri dönüş bundan fazlasını eklerse uyar",
+    "street.directness_warn_ratio": "Sokak hatları: bir yön kuş uçuşu mesafenin bu katından uzunsa uyar",
+    "street.directness_min_m": "Sokak hatları: doğrusallığı yalnızca son duraklar en az bu kadar uzaksa denetle",
     "track.running_side": "Yeni çift hatta seyir yönü",
     "street.peak_cars_trunk_vph": "Kentsel ana arterde zirvede otomobil (OSM trunk, trunk_link, motorway_link), saat ve yön başına, proje belirtmediğinde",
     "street.peak_cars_primary_vph": "Birincil yolda zirvede otomobil (OSM primary, primary_link), saat ve yön başına, proje belirtmediğinde",

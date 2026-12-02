@@ -473,6 +473,7 @@ export const editorsRu = {
   "street.reliabilityFacts": "{mixed} в потоке на главных улицах · {lanes} по выделенным полосам",
   "street.reliabilityDelay": "около {min} мин времени в пути — задержка в потоке в час пик",
   "street.inTrafficOn": "В общем потоке: {streets}.",
+  "street.directness": "Прямолинейность",
   "street.giveBusLane": "Дайте этим улицам выделенную полосу, отделённую от потока, во вкладке ГИС.",
   "street.untitled": "Маршрут без названия",
   "street.mode": "Вид транспорта",

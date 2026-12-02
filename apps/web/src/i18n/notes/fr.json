@@ -1215,6 +1215,8 @@
     "00f8dc73": "Levinson et collègues, Fundamentals of Transportation, 4.1 Transit demand, p. 106, donnent +0,5 pour la fréquence du service, à côté de −0,3 pour le tarif. Le minimum et le maximum sont une estimation de la dispersion et ne proviennent pas d’une source (TCRP Report 95 est la source primaire à lire). Une ligne dont les départs d’un jour ouvrable ont changé depuis la simulation de la demande reçoit sa fréquentation × (départs actuels / départs de la simulation) ^ élasticité, jusqu’à ce que le modèle de demande soit relancé.",
     "f540908e": "Deux voies espacées d’environ 4 m, leur gabarit, le drainage, les clôtures et un chemin de service d’un côté : environ 12–15 m en terrain plat, plus avec des remblais ou des déblais. Compté seulement sur les voies que le planificateur marque comme nécessitant l’acquisition de terrain, et hors tunnels et ponts.",
     "c206aff8": "Une voie avec son gabarit, le drainage, les clôtures et un chemin de service : environ 4 m de moins qu’une voie double.",
-    "cab2a156": "Kim et al. (2020, p. 5) : l’indemnisation des structures représente environ 10–20 % en plus du coût du terrain dans les études de faisabilité."
+    "cab2a156": "Kim et al. (2020, p. 5) : l’indemnisation des structures représente environ 10–20 % en plus du coût du terrain dans les études de faisabilité.",
+    "a7098af0": "Rectitude de l'itinéraire : longueur d'un sens entre ses terminus divisée par la distance à vol d'oiseau. Les guides de réseaux de bus gardent en général les lignes sous 1,3 à 1,4 fois cette distance ; la trame des rues seule ajoute environ 1,2. Les lignes circulaires ne sont pas vérifiées.",
+    "550e8adf": "Sur une ligne courte, un pâté de maisons pèse lourd dans la distance à vol d'oiseau et le rapport dit peu ; la vérification ignore les terminus distants de moins d'environ 1 km."
   }
 }

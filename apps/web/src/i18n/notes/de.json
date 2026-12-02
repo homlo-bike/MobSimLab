@@ -1215,6 +1215,8 @@
     "00f8dc73": "Levinson und Kollegen, Fundamentals of Transportation, 4.1 Transit demand, S. 106, geben +0,5 für die Bedienungshäufigkeit an, neben −0,3 für den Fahrpreis. Unterer und oberer Wert sind eine Schätzung der Streuung und nicht einer Quelle entnommen (TCRP Report 95 ist die zu lesende Primärquelle). Eine Linie, deren Werktagsabfahrten sich seit dem Nachfragelauf geändert haben, erhält ihre Fahrgastzahl × (Abfahrten jetzt / Abfahrten im Lauf) ^ Elastizität, bis das Nachfragemodell erneut ausgeführt wird.",
     "f540908e": "Zwei Gleise im Abstand von etwa 4 m, ihr Lichtraumprofil, Entwässerung, Zäune und ein Wartungsweg auf einer Seite: etwa 12–15 m im ebenen Gelände, mehr mit Dämmen oder Einschnitten. Nur bei Gleisen gezählt, die die Planenden als Gleise mit Grunderwerb markieren, und nicht in Tunneln oder auf Brücken.",
     "c206aff8": "Ein Gleis mit Lichtraumprofil, Entwässerung, Zäunen und einem Wartungsweg: etwa 4 m weniger als bei einem zweigleisigen Gleis.",
-    "cab2a156": "Kim et al. (2020, S. 5): Die Entschädigung für Bauwerke beträgt in Machbarkeitsstudien etwa 10–20 % zusätzlich zu den Grundkosten."
+    "cab2a156": "Kim et al. (2020, S. 5): Die Entschädigung für Bauwerke beträgt in Machbarkeitsstudien etwa 10–20 % zusätzlich zu den Grundkosten.",
+    "a7098af0": "Direktheit der Route: Länge einer Richtung zwischen ihren Endhaltestellen geteilt durch die Luftlinie dazwischen. Leitfäden für Busnetze halten Routen meist unter etwa dem 1,3- bis 1,4-Fachen der Luftlinie; das Straßenraster allein ergibt etwa 1,2. Ringlinien werden nicht geprüft.",
+    "550e8adf": "Auf kurzen Linien ist ein Block ein großer Teil der Luftlinie, sodass das Verhältnis wenig aussagt; die Prüfung lässt Endhaltestellen aus, die weniger als etwa 1 km auseinander liegen."
   }
 }

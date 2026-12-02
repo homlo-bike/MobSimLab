@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Kecepatan di kawasan permukiman atau pejalan kaki (kecepatan berjalan)",
     "street.driving_side": "Sisi jalan bus, BRT, dan bus listrik troli",
     "street.detour_warn_m": "Jalur jalan: beri peringatan jika putar balik menambah lebih dari ini",
+    "street.directness_warn_ratio": "Trayek jalan: peringatkan bila satu arah lebih panjang dari sekian kali jarak garis lurus",
+    "street.directness_min_m": "Trayek jalan: periksa kelurusan hanya bila halte ujung berjarak setidaknya ini",
     "track.running_side": "Sisi jalan di jalur ganda baru",
     "street.peak_cars_trunk_vph": "Mobil jam sibuk di jalan arteri kota (OSM trunk, trunk_link, motorway_link), per jam per arah, jika proyek tidak mencantumkannya",
     "street.peak_cars_primary_vph": "Mobil jam sibuk di jalan primer (OSM primary, primary_link), per jam per arah, jika proyek tidak mencantumkannya",
