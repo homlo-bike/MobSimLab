@@ -22,6 +22,7 @@ import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { OwnVehiclesSection } from "../src/workspace/OwnVehicles";
 import { FleetSection } from "../src/workspace/Fleet";
 import type { SavedDepot } from "../src/features/depots/types";
+import { consoleText, withConsole } from "./console";
 
 const ROOT = `${__dirname}/../../..`;
 
@@ -262,7 +263,7 @@ const docOf = () => JSON.parse(screen.getByTestId("doc").textContent ?? "{}") as
 
 describe("own vehicles and fleet in Project preferences", () => {
   it("uploads files, adding the good vehicles and saying why others are not added", async () => {
-    render(<Harness />);
+    render(withConsole(<Harness />));
     const good = new File([JSON.stringify(BUS)], "bus.json", { type: "application/json" });
     const bad = new File([JSON.stringify({ ...BUS, id: "x", dimensions: {} })], "bad.json");
     fireEvent.change(screen.getByTestId("fleet-upload"), { target: { files: [good, bad] } });
@@ -274,14 +275,14 @@ describe("own vehicles and fleet in Project preferences", () => {
   });
 
   it("creates a vehicle with the form, and needs its core values", () => {
-    render(<Harness />);
+    render(withConsole(<Harness />));
     fireEvent.click(screen.getByRole("button", { name: "Create vehicle" }));
     const form = screen.getByRole("form", { name: "New vehicle" });
     const q = within(form);
     fireEvent.change(q.getByLabelText("Name *"), { target: { value: "Town minibus" } });
     fireEvent.change(q.getByLabelText("Length (m) *"), { target: { value: "8,5" } });
     fireEvent.click(q.getByRole("button", { name: "Save vehicle" }));
-    expect(q.getByRole("alert").textContent).toBe(
+    expect(consoleText()).toContain(
       "Missing: Width (m), Seats, Standing places, Top speed (km/h), Energy source.",
     );
     fireEvent.change(q.getByLabelText("Width (m) *"), { target: { value: "2.3" } });
@@ -329,11 +330,11 @@ describe("own vehicles and fleet in Project preferences", () => {
   });
 
   it("refuses to add nonsense", () => {
-    render(<Harness />);
+    render(withConsole(<Harness />));
     const q = within(screen.getByRole("form", { name: "Add vehicles" }));
     fireEvent.change(q.getByLabelText("How many"), { target: { value: "0" } });
     fireEvent.click(q.getByRole("button", { name: "Add" }));
-    expect(q.getByRole("alert").textContent).toBe("Add 1 to 500 vehicles at a time.");
+    expect(consoleText()).toContain("Add 1 to 500 vehicles at a time.");
     expect(docOf().units).toHaveLength(0);
   });
 });

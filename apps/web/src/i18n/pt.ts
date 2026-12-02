@@ -131,6 +131,11 @@ export const pt: Messages = {
   "console.agent.deleted": "{client} apagou o cenário «{name}».",
   "console.agent.unnamed": "Um agente de IA",
   "console.source.results": "Resultados",
+  "console.comments": "Comentários",
+  "console.noComments": "Sem comentários novos.",
+  "console.job.done": "{job}: concluído.",
+  "console.job.failed": "{job}: falhou: {error}",
+  "console.job.calculation": "Cálculo",
   "settings.savedToAccount": "Salvas na sua conta, então acompanham você em outros dispositivos.",
 
   "language.title": "Idioma",

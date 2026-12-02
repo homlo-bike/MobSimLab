@@ -131,6 +131,11 @@ export const hi: Messages = {
   "console.agent.deleted": "{client} ने परिदृश्य “{name}” हटाया।",
   "console.agent.unnamed": "एक AI एजेंट",
   "console.source.results": "परिणाम",
+  "console.comments": "टिप्पणियाँ",
+  "console.noComments": "कोई नई टिप्पणी नहीं।",
+  "console.job.done": "{job} पूरा हुआ।",
+  "console.job.failed": "{job} विफल: {error}",
+  "console.job.calculation": "गणना",
   "settings.savedToAccount": "आपके खाते में सहेजा गया, इसलिए ये दूसरे उपकरणों पर भी आपके साथ रहती हैं।",
 
   "language.title": "भाषा",

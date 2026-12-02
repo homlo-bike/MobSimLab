@@ -230,23 +230,12 @@ export function StreetRunningSection({ view, actions: a }: { view: RailView; act
 }
 
 /** Purpose: the level crossings with streets and paths. */
-export function LevelCrossingsSection({
-  view,
-  streetNote,
-  actions: a,
-}: {
-  view: RailView;
-  streetNote?: string | null;
-  actions: RailPanelActions;
-}) {
+export function LevelCrossingsSection({ view, actions: a }: { view: RailView; actions: RailPanelActions }) {
   const { t } = useI18n();
   return (
     <Section title={`${t("rail.levelCrossings")} · ${view.level_crossings.length}`}>
       <p className="text-xs text-slate-600">{t("rail.levelCrossingsNote")}</p>
       {/* The check is incomplete without the streets: said as a warning, not as small print. */}
-      {streetNote && (
-        <p className="rounded bg-amber-50 px-2 py-1 text-sm font-semibold text-amber-900">▲ {streetNote}</p>
-      )}
       <ul className="flex flex-col gap-1">
         {view.level_crossings.map((x) => (
           <li key={x.id}>

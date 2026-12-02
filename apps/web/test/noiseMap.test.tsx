@@ -33,6 +33,7 @@ import { projectResults, type ResultsApi, resultFromJson, resultToJson } from ".
 import type { RailEngineLoader } from "../src/features/railways/types";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import type { LineView } from "../src/features/street-lines/types";
+import { consoleText, withConsole } from "./console";
 
 function view(): LineView {
   const points = (["end_stop", "stop"] as const).map((kind, seq) => ({
@@ -437,22 +438,24 @@ describe("noise map in the GIS tab", () => {
       setPaintProperty: vi.fn(),
     } as unknown as MapLibreMap;
     render(
-      <NoiseMap
-        map={map}
-        streetLines={DOC}
-        railway={null}
-        preferences={{ "noise.building_default_height_m": 12, "street.bus_lane_delay_share": 0.1 }}
-        runNoise={engineRunner(async () => engine)}
-        popWaitMs={waits.popWaitMs}
-        popPollMs={waits.popPollMs}
-        loadRail={noRail}
-        fetchTile={fetchTile}
-        fetchTerrain={fetchTerrain}
-        fetchPeople={fetchPeople}
-        screenBuildings={screenBuildings}
-        results={results}
-        canSave
-      />,
+      withConsole(
+        <NoiseMap
+          map={map}
+          streetLines={DOC}
+          railway={null}
+          preferences={{ "noise.building_default_height_m": 12, "street.bus_lane_delay_share": 0.1 }}
+          runNoise={engineRunner(async () => engine)}
+          popWaitMs={waits.popWaitMs}
+          popPollMs={waits.popPollMs}
+          loadRail={noRail}
+          fetchTile={fetchTile}
+          fetchTerrain={fetchTerrain}
+          fetchPeople={fetchPeople}
+          screenBuildings={screenBuildings}
+          results={results}
+          canSave
+        />,
+      ),
     );
     return { estimate, fetchTile, fetchTerrain, fetchPeople, map };
   }
@@ -529,7 +532,7 @@ describe("noise map in the GIS tab", () => {
     cleanup();
     // Worked out from other inputs (the design changed since), it shows as out of date.
     setup(undefined, undefined, RESULT, { popWaitMs: 0 }, false, reopen("older"));
-    expect(await screen.findByText(/Out of date/)).toBeTruthy();
+    await waitFor(() => expect(consoleText()).toMatch(/Out of date/));
   });
 
   it("can leave the buildings out", async () => {

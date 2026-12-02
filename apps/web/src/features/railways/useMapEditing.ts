@@ -83,7 +83,7 @@ export function useMapEditing({
   setDoc: Dispatch<SetStateAction<Network | null>>;
   setSel: Dispatch<SetStateAction<Selection | null>>;
   setTool: Dispatch<SetStateAction<RailTool>>;
-  setNote: (text: string | null, stays?: boolean, kind?: ConsoleKind) => void;
+  setNote: (text: string | null, kind?: ConsoleKind) => void;
   setDraft: Dispatch<SetStateAction<Track | null>>;
   setCursor: Dispatch<SetStateAction<Cursor | null>>;
   connectionAt: (
@@ -185,7 +185,6 @@ export function useMapEditing({
             pickLine.stations.length === 0
               ? tNow("rail.pick.first", { name })
               : tNow("rail.pick.added", { name }),
-            false,
             "tool",
           );
         };
@@ -224,7 +223,7 @@ export function useMapEditing({
           radiusM: s.stationGroupingM,
           language: activeLanguage(),
         });
-        setNote(describeChoice(choice, "station"), false, "suggestion");
+        setNote(describeChoice(choice, "station"), "suggestion");
         const [d, id] = addStation(s.doc, at, {
           ...s.stationOpts,
           platformLength: params?.platform_length_m ?? 120,

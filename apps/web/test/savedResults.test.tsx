@@ -10,6 +10,7 @@ import {
 } from "../src/projects/results";
 import { SavedResultNotice } from "../src/projects/SavedResultNotice";
 import { factKeyOf } from "../src/static/shim";
+import { consoleText, withConsole } from "./console";
 
 afterEach(cleanup);
 
@@ -97,9 +98,15 @@ describe("saved results in a tool", () => {
   it("says when a result is out of date and offers to recalculate it", () => {
     const onRecalculate = vi.fn();
     render(
-      <SavedResultNotice state="stale" computedAt="2026-11-18T17:00:00.000Z" onRecalculate={onRecalculate} />,
+      withConsole(
+        <SavedResultNotice
+          state="stale"
+          computedAt="2026-11-18T17:00:00.000Z"
+          onRecalculate={onRecalculate}
+        />,
+      ),
     );
-    expect(screen.getByText(/Out of date/)).toBeTruthy();
+    expect(consoleText()).toMatch(/Out of date/);
     fireEvent.click(screen.getByRole("button", { name: "Recalculate" }));
     expect(onRecalculate).toHaveBeenCalled();
     cleanup();

@@ -57,6 +57,7 @@ import type { Replay } from "../road-sim/types";
 import { streetLineColor } from "../street-lines/saved";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import { REPLAY_FRAME_S, systemReplay } from "./systemReplay";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 export { explain, practicalMaximum, VERDICTS, verdictText } from "./capacityText";
 
@@ -822,14 +823,7 @@ export function CapacityRun({
           ))}
         </ul>
       )}
-      {serverError && (
-        <p
-          role="alert"
-          className="rounded-[10px] border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
-        >
-          {serverError}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.simulator")} text={serverError} />
 
       {runs && <SavedRunsList saved={saved} viewing={viewing} open={open} when={when} />}
 
@@ -869,14 +863,7 @@ export function CapacityRun({
           </p>
         )
       )}
-      {shownError && (
-        <p
-          role="alert"
-          className="rounded-[10px] border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
-        >
-          {shownError}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.simulator")} text={shownError} />
 
       {!shownStatus && (shownRun || streetResults.length > 0) && (
         <>

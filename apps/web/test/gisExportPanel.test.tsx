@@ -4,6 +4,7 @@ import { exportFile, GisExport } from "../src/features/gis-export/GisExport";
 import type { Layer } from "../src/features/gis-export/layers";
 import { readZip } from "../src/features/gtfs/zip";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
+import { consoleText, withConsole } from "./console";
 
 afterEach(cleanup);
 
@@ -65,9 +66,13 @@ describe("GIS export", () => {
 
   it("says so when the project has nothing to export", async () => {
     const save = vi.fn();
-    render(<GisExport projectName="Empty" streetLines={null} railway={null} depots={null} save={save} />);
+    render(
+      withConsole(
+        <GisExport projectName="Empty" streetLines={null} railway={null} depots={null} save={save} />,
+      ),
+    );
     fireEvent.click(screen.getByRole("button", { name: "GeoJSON (zip)" }));
-    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("nothing to export"));
+    await waitFor(() => expect(consoleText()).toContain("nothing to export"));
     expect(save).not.toHaveBeenCalled();
   });
 

@@ -35,6 +35,7 @@ import {
 import { dayTypeName, weekdayName } from "./dayTypeLabel";
 import type { PreferencesDoc } from "./preferences";
 import { engineErrorText } from "../i18n/engine";
+import { ConsoleLine, ConsoleNotice } from "../shell/messageConsole";
 
 const DEFAULT_API = calendarApi();
 
@@ -245,22 +246,19 @@ export function CalendarSection({
         </div>
       </div>
       {!country && <p className="mt-2 text-sm text-slate-600">{t("cal.noCountry")}</p>}
-      {fetchState === "loading" && (
-        <p role="status" className="mt-2 text-sm text-slate-600">
-          {t("cal.loading")}
-        </p>
-      )}
+      <ConsoleLine
+        kind="system"
+        source={t("tab.preferences")}
+        text={fetchState === "loading" ? t("cal.loading") : null}
+      />
       {typeof fetchState === "object" && (
-        <p role="alert" className="mt-2 text-sm text-red-800">
-          {t("cal.fetchFailed", { error: fetchState.error })}{" "}
-          <button
-            type="button"
-            className="min-h-10 text-blue-700 underline"
-            onClick={() => setAttempt((a) => a + 1)}
-          >
-            {t("cal.retry")}
-          </button>
-        </p>
+        <ConsoleNotice
+          id="CalendarSection.fetch"
+          kind="error"
+          source={t("tab.preferences")}
+          text={t("cal.fetchFailed", { error: fetchState.error })}
+          actions={[{ label: t("cal.retry"), run: () => setAttempt((a) => a + 1) }]}
+        />
       )}
       {rows.length === 0 && country && fetchState !== "loading" && (
         <p className="mt-2 text-sm text-slate-600">{t("cal.noneYet")}</p>

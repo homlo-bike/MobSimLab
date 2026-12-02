@@ -2,6 +2,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useM
 import { useI18n } from "../../i18n/i18n";
 import type { CommentObjectType, CommentsApi, ProjectComment } from "./api";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 /** The project's comments and what the person may do with them, shared by every panel of the workspace. */
 interface CommentsState {
@@ -134,11 +135,11 @@ export function ObjectComments({ type, id }: { type: CommentObjectType; id: stri
         {t("comments.title")}
         {open.length > 0 && ` (${open.length})`}
       </h3>
-      {ctx.error && (
-        <p role="alert" className="text-xs text-red-700">
-          {t("comments.failed", { error: ctx.error })}
-        </p>
-      )}
+      <ConsoleLine
+        kind="error"
+        source={t("tab.label")}
+        text={ctx.error ? t("comments.failed", { error: ctx.error }) : null}
+      />
       {threads.length === 0 && <p className="text-xs text-slate-600">{t("comments.none")}</p>}
       {open.map((c) => (
         <Thread key={c.id} root={c} />

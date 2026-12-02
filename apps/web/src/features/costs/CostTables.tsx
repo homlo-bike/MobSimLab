@@ -48,6 +48,7 @@ import { activePlugins } from "../../plugins/registry";
 import { ferryLines } from "../tables/ferries";
 import { ropewayLines } from "../tables/ropeways";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 /** Cost tables settings (drawing kind `costs`): the country the planner chose for prices. */
 export interface CostsDoc {
@@ -346,11 +347,11 @@ export function CostTables({
                 })}
           </span>
         </div>
-        {railError && (
-          <p role="alert" className="mt-3 text-sm text-red-700">
-            {t("tbl.railwayUnreadable", { error: railError })}
-          </p>
-        )}
+        <ConsoleLine
+          kind="error"
+          source={t("tab.tables")}
+          text={railError ? t("tbl.railwayUnreadable", { error: railError }) : null}
+        />
         {empty ? (
           <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
             {t("cost.nothing")}
@@ -992,11 +993,11 @@ function PricesSection({
         </select>
         {!chosen && econ && <span className="text-xs text-slate-500">{t("cost.foundAtLocation")}</span>}
       </div>
-      {error && (
-        <p role="alert" className="mt-2 text-sm text-amber-800">
-          {t("cost.wbError", { error, year: BASE_YEAR })}
-        </p>
-      )}
+      <ConsoleLine
+        kind="warning"
+        source={t("tab.tables")}
+        text={error ? t("cost.wbError", { error, year: BASE_YEAR }) : null}
+      />
       {!econ && !error && !code && (
         <p className="mt-2 text-sm text-slate-600">{t("cost.noPlace", { year: BASE_YEAR })}</p>
       )}

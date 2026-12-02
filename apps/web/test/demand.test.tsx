@@ -55,6 +55,7 @@ const box = ([x, y]: [number, number], d: number): [number, number][] => [
   [x - d, y - d],
 ];
 import { type Note, translate } from "../src/i18n/i18n";
+import { consoleText, withConsole } from "./console";
 
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
@@ -690,38 +691,28 @@ describe("catchment effects in the demand run input", () => {
     const runs = fakeRuns();
     const onDoc = vi.fn();
     const doc: DemandDoc = { source: "auto", gbfsUrl: "https://bikes.example/gbfs.json" };
-    const { rerender } = render(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={null}
-        onDoc={onDoc}
-        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-        runs={runs}
-        canRun
-        api={fakeBenefits()}
-      />,
-    );
+    const at = (d: DemandDoc | null) =>
+      withConsole(
+        <DemandSection
+          timetable={network()}
+          regions={[]}
+          preferences={{ values: { "demand.zone_max_count": 40 } }}
+          doc={d}
+          onDoc={onDoc}
+          costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
+          runs={runs}
+          canRun
+          api={fakeBenefits()}
+        />,
+      );
+    const { rerender } = render(at(null));
     const field = screen.getByLabelText("Shared-bike feed (GBFS)");
     fireEvent.blur(field, { target: { value: "http://insecure.example/gbfs.json" } });
-    expect(screen.getByRole("alert").textContent).toMatch(/https address/);
+    expect(consoleText()).toMatch(/https address/);
     expect(onDoc).not.toHaveBeenCalled();
     fireEvent.blur(field, { target: { value: " https://bikes.example/gbfs.json " } });
     expect(onDoc).toHaveBeenCalledWith(doc);
-    rerender(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={doc}
-        onDoc={onDoc}
-        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-        runs={runs}
-        canRun
-        api={fakeBenefits()}
-      />,
-    );
+    rerender(at(doc));
     fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
     const run = screen.getByRole("button", { name: "Run the demand model" });
     await waitFor(() => expect((run as HTMLButtonElement).disabled).toBe(false));

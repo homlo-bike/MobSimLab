@@ -29,6 +29,7 @@ import {
   STRUCTURES,
   YEARS,
 } from "./model";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   /** The benefit tables' estimate: boardings a year per line, and per station for spreading trips. */
@@ -176,11 +177,7 @@ export function FareTables({
           </p>
         )}
       </TablePart>
-      {status && (
-        <p role="status" className="mt-4 text-sm text-slate-500">
-          {status}
-        </p>
-      )}
+      <ConsoleLine kind="system" source={t("tab.tables")} text={status} />
       <TablePart id="fares.revenue">
         {benefits && prices && !est && (
           <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">

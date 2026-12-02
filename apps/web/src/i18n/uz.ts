@@ -131,6 +131,11 @@ export const uz: Messages = {
   "console.agent.deleted": "{client} “{name}” ssenariysini o‘chirdi.",
   "console.agent.unnamed": "AI agenti",
   "console.source.results": "Natijalar",
+  "console.comments": "Izohlar",
+  "console.noComments": "Yangi izoh yo‘q.",
+  "console.job.done": "{job} tugadi.",
+  "console.job.failed": "{job} bajarilmadi: {error}",
+  "console.job.calculation": "Hisob-kitob",
   "settings.savedToAccount":
     "Hisobingizda saqlanadi, shuning uchun boshqa qurilmalarda ham siz bilan boʻladi.",
 

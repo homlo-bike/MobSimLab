@@ -143,17 +143,13 @@ describe("message console", () => {
     expect(f).toHaveBeenCalledTimes(1);
   });
 
-  it("shows a notice with its buttons while it holds, and the banner when the console does not take it", () => {
+  it("shows a notice with its buttons while it holds, and nothing when the console is off", () => {
     const recalc = vi.fn();
     function Notice({ stale }: { stale: boolean }) {
-      const taken = useConsoleNotice(
-        "results",
-        "warning",
-        "Results",
-        stale ? "Results are out of date." : null,
-        [{ label: "Recalculate", run: recalc, primary: true }],
-      );
-      return stale && !taken ? <p>banner</p> : null;
+      useConsoleNotice("results", "warning", "Results", stale ? "Results are out of date." : null, [
+        { label: "Recalculate", run: recalc, primary: true },
+      ]);
+      return null;
     }
     const at = (on: boolean, stale: boolean, kinds?: ConsoleKind[]) => (
       <MessageConsoleProvider on={on} kinds={kinds} agents={false}>
@@ -162,7 +158,6 @@ describe("message console", () => {
       </MessageConsoleProvider>
     );
     const { rerender } = render(at(true, true));
-    expect(screen.queryByText("banner")).toBeNull();
     expect(lines()[0]).toContain("Results are out of date.");
     fireEvent.click(screen.getByRole("button", { name: "Recalculate" }));
     expect(recalc).toHaveBeenCalledTimes(1);
@@ -173,10 +168,10 @@ describe("message console", () => {
     rerender(at(true, false));
     expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull();
     expect(lines()).toHaveLength(1);
-    // Warnings hidden in App settings, or the console off: the banner as before.
+    // Warnings hidden in App settings, or the console off: nothing anywhere.
     rerender(at(true, true, ["error"]));
-    expect(screen.getByText("banner")).toBeTruthy();
+    expect(lines()).toEqual(["No messages yet."]);
     rerender(at(false, true));
-    expect(screen.getByText("banner")).toBeTruthy();
+    expect(screen.queryByTestId("message-console")).toBeNull();
   });
 });

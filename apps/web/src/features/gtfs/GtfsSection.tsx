@@ -10,6 +10,7 @@ import { convertibleRoutes } from "./toLines";
 import type { GtfsEngineLoader, GtfsFeed, GtfsNetworkDoc } from "./types";
 import { readZip, writeZip } from "./zip";
 import type { Weekend } from "../../workspace/calendar";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 /** At most this many feeds, and this much JSON, fit in the project (the drawing's limits in the API). */
 export const MAX_FEEDS = 5;
@@ -272,16 +273,8 @@ export function GtfsSection({
           </label>
         </div>
       )}
-      {busy && (
-        <p role="status" className="text-xs text-slate-600">
-          {busy}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="text-xs text-red-700">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="system" source={t("tab.tables")} text={busy} />
+      <ConsoleLine kind="error" source={t("tab.tables")} text={error} />
       {exporter && ownLines && (
         <button
           type="button"

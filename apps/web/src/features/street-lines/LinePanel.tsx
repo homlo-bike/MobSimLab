@@ -126,8 +126,6 @@ interface Props {
   showRoads: boolean;
   /** Where the level crossings come from ("railway tool drawing"), or null when there is no railway. */
   crossingSource?: string | null;
-  status: string | null;
-  error: string | null;
   /** Whether the saved route shown is out of date, with Recalculate; null when it is not. */
   routeNotice?: React.ReactNode;
   actions: PanelActions;
@@ -369,14 +367,6 @@ export function LinePanel(props: Props) {
       {view.points.length >= 2 && <Reliability view={view} />}
 
       {props.routeNotice}
-      {(props.status || props.error) && (
-        <p
-          className={`rounded px-2 py-1 text-xs ${props.error ? "bg-red-50 text-red-700" : "bg-slate-100 text-slate-700"}`}
-          role="status"
-        >
-          {props.error ?? props.status}
-        </p>
-      )}
 
       <Section title={t("street.points")}>
         {view.points.length === 0 && <p className="text-slate-600">{t("street.noPoints")}</p>}

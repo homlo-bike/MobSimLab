@@ -19,6 +19,7 @@ import {
   withScenario,
 } from "./scenarioModel";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   railway: Network | null;
@@ -189,11 +190,11 @@ export function Scenarios({
           {full && <span className="text-sm text-slate-600">{t("scn.full", { max: MAX_SCENARIOS })}</span>}
         </form>
       )}
-      {shownError && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
-          {t("scn.error", { error: shownError })}
-        </p>
-      )}
+      <ConsoleLine
+        kind="error"
+        source={t("tab.tables")}
+        text={shownError ? t("scn.error", { error: shownError }) : null}
+      />
       {list.length === 0 ? (
         <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
           {t("scn.none")}

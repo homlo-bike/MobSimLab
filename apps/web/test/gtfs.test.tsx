@@ -10,6 +10,7 @@ import type { GtfsFeed } from "../src/features/gtfs/types";
 import { crc32, readZip, writeZip } from "../src/features/gtfs/zip";
 import { JourneyPlanner } from "../src/features/journey-planner/JourneyPlanner";
 import type { PlannerEngine, PlannerLoader, Timetable } from "../src/features/journey-planner/types";
+import { consoleText, withConsole } from "./console";
 
 afterEach(cleanup);
 
@@ -175,10 +176,10 @@ describe("GTFS in the journey planner", () => {
 
   it("shows a feed it cannot read", async () => {
     const { loader } = fakeLoader();
-    render(<JourneyPlanner map={null} loadPlanner={loader} onGtfsFeeds={() => {}} />);
+    render(withConsole(<JourneyPlanner map={null} loadPlanner={loader} onGtfsFeeds={() => {}} />));
     const input = screen.getByLabelText("Import GTFS feed…") as HTMLInputElement;
     fireEvent.change(input, { target: { files: [new File(["hello"], "notes.zip")] } });
-    expect((await screen.findByRole("alert")).textContent).toBe("The feed could not be read: not a zip file");
+    await waitFor(() => expect(consoleText()).toContain("The feed could not be read: not a zip file"));
   });
 
   it("downloads the project's lines as a GTFS zip", async () => {

@@ -47,6 +47,7 @@ import {
   zonesToGeoJson,
 } from "./zones";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   /** The published network: street lines, rail service lines and plugin lines. */
@@ -468,11 +469,7 @@ export function DemandSection({
           <p className="mt-2 text-sm text-slate-500">
             {doc?.source === "own" ? t("dem.ownHint") : t("dem.autoHint", { max: fmt(maxZones) })}
           </p>
-          {uploadError && (
-            <p role="alert" className="mt-2 text-sm text-red-700">
-              {uploadError}
-            </p>
-          )}
+          <ConsoleLine kind="error" source={t("tab.tables")} text={uploadError} />
           {uploadNotes.length > 0 && (
             <ul className="mt-2 list-disc pl-5 text-sm text-slate-600">
               {uploadNotes.map((n) => (
@@ -495,11 +492,7 @@ export function DemandSection({
                   {t("dem.loading", { pct: fmt(loading * 100) })}
                 </span>
               )}
-              {loadError && (
-                <span role="alert" className="text-red-700">
-                  {loadError}
-                </span>
-              )}
+              <ConsoleLine kind="error" source={t("tab.tables")} text={loadError} />
             </div>
           )}
           {current && <DataNotes data={current} estimated={estimated} />}
@@ -543,11 +536,7 @@ export function DemandSection({
               </button>
             )}
           </div>
-          {runError && (
-            <p role="alert" className="mt-2 text-sm text-red-700">
-              {runError}
-            </p>
-          )}
+          <ConsoleLine kind="error" source={t("tab.tables")} text={runError} />
           {viewing && <RunStatusLine run={viewing} />}
           {saved.length > 0 && (
             <SavedRuns
@@ -1107,11 +1096,7 @@ function GbfsField({ doc, onDoc }: { doc: DemandDoc | null; onDoc?: (doc: Demand
         />
       </label>
       <p className="mt-1 text-slate-500">{t("dem.gbfsHint")}</p>
-      {error && (
-        <p role="alert" className="mt-1 text-red-700">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.tables")} text={error} />
     </div>
   );
 }

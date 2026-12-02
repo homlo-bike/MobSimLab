@@ -130,6 +130,11 @@ export const zu: Messages = {
   "console.agent.deleted": "U-{client} usule isimo esithi “{name}”.",
   "console.agent.unnamed": "Umenzeli we-AI",
   "console.source.results": "Imiphumela",
+  "console.comments": "Ukuphawula",
+  "console.noComments": "Akukho kuphawula okusha.",
+  "console.job.done": "{job} kuqediwe.",
+  "console.job.failed": "{job} kuhlulekile: {error}",
+  "console.job.calculation": "Ukubala",
   "settings.savedToAccount": "Kugcinwe ku-akhawunti yakho, ngakho kukulandela kwamanye amadivayisi.",
 
   "language.title": "Ulimi",

@@ -7,9 +7,12 @@ import {
   takePendingComments,
   useCommentNotices,
 } from "../src/features/comments/notices";
-import { ChecksMenu } from "../src/shell/ChecksMenu";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
 
 const notice = (over: Partial<CommentNotice>): CommentNotice => ({
   id: "c1",
@@ -39,30 +42,34 @@ function fakeApi(initial: CommentNotice[]) {
   return api;
 }
 
-/** The bell with the notices of a fake API, as a project's top bar shows it. */
-function Bell({ api, onOpen }: { api: CommentNoticesApi; onOpen: (n: CommentNotice) => void }) {
+/** The message console with the notices of a fake API, as a project shows it. */
+function Notices({ api, onOpen }: { api: CommentNoticesApi; onOpen: (n: CommentNotice) => void }) {
   const notices = useCommentNotices(api);
   return (
-    <ChecksMenu
-      notices={notices}
-      onOpenNotice={onOpen}
-      objectLabel={(n) => (n.projectId === "p1" && n.objectId === "7" ? "Ahmad Kiftaro" : null)}
-    />
+    <MessageConsoleProvider on kinds={undefined} agents={false}>
+      <MessageConsole
+        comments={{
+          notices,
+          onOpenNotice: onOpen,
+          objectLabel: (n) => (n.projectId === "p1" && n.objectId === "7" ? "Ahmad Kiftaro" : null),
+        }}
+      />
+    </MessageConsoleProvider>
   );
 }
 
-describe("notices of new comments in the bell", () => {
-  it("counts new comments and replies on the bell and opens a notice's object", async () => {
+describe("notices of new comments in the console", () => {
+  it("counts new comments and replies on the Comments tab and opens a notice's object", async () => {
     const api = fakeApi([
       notice({}),
       notice({ id: "c2", parentId: "c1", author: { id: "u3", displayName: "Bob" }, body: "Agreed" }),
       notice({ id: "c3", projectId: "p2", projectName: "Riverside", objectType: "depot", objectId: "d1" }),
     ]);
     const onOpen = vi.fn();
-    render(<Bell api={api} onOpen={onOpen} />);
-    const bell = await screen.findByRole("button", { name: "Checks · 3 new comments" });
-    expect(bell.textContent).toContain("3");
-    fireEvent.click(bell);
+    render(<Notices api={api} onOpen={onOpen} />);
+    const tab = await screen.findByRole("tab", { name: "3 new comments" });
+    expect(tab.textContent).toContain("3");
+    fireEvent.click(tab);
     expect(screen.getByText("Carol commented on Ahmad Kiftaro")).toBeTruthy();
     expect(screen.getByText("Bob replied on Ahmad Kiftaro")).toBeTruthy();
     // An object of another project is named by its kind.
@@ -87,16 +94,11 @@ describe("notices of new comments in the bell", () => {
     expect(api.read).toHaveBeenCalledWith({ ids: ["c1"] });
     await waitFor(() => expect(marks!.comments.map((c) => c.id)).toEqual(["c2"]));
 
-    render(<Bell api={api} onOpen={() => {}} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Checks · 1 new comment" }));
+    render(<Notices api={api} onOpen={() => {}} />);
+    fireEvent.click(await screen.findByRole("tab", { name: "1 new comment" }));
     fireEvent.click(screen.getByRole("button", { name: "Mark all as read" }));
     expect(api.read).toHaveBeenCalledWith({ all: true });
-    await waitFor(() => expect(screen.queryByText("New comments · 1")).toBeNull());
-  });
-
-  it("shows only the checks without an API", () => {
-    render(<Bell api={null as unknown as CommentNoticesApi} onOpen={() => {}} />);
-    expect(screen.getByRole("button", { name: "Checks" })).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("No new comments.")).toBeTruthy());
   });
 
   it("opens an object's comments once its project has opened", () => {

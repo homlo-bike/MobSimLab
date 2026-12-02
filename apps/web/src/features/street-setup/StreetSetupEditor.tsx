@@ -56,6 +56,7 @@ import type { JunctionSetup, StreetInfo, StreetInfoLoader, StreetSetup } from ".
 import { reroutedLines, type Reroute } from "./reroutes";
 import type { LineView, LonLat } from "../street-lines/types";
 import { engineErrorText } from "../../i18n/engine";
+import { useConsoleMessage } from "../../shell/messageConsole";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -534,27 +535,16 @@ export function StreetSetupEditor({
     [setups],
   );
 
+  // With the message console on (App settings), these are lines there instead of notes in the panel.
+  useConsoleMessage("error", t("setup.title"), error);
+  useConsoleMessage("warning", t("setup.title"), error ? null : laneError);
+  useConsoleMessage("system", t("setup.title"), error ? null : note);
   const body = (
     <div className="flex flex-col gap-4 px-4 pt-1 pb-6 md:px-5">
       <div>
         <h2 className="text-lg font-semibold">{t("setup.title")}</h2>
         <p className={`mt-1 text-sm text-slate-600 ${info ? "hidden md:block" : ""}`}>{t("setup.intro")}</p>
       </div>
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
-          {error}
-        </p>
-      )}
-      {laneError && !error && (
-        <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {laneError}
-        </p>
-      )}
-      {note && !error && (
-        <p role="status" className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">
-          {note}
-        </p>
-      )}
 
       {pending && (
         <div

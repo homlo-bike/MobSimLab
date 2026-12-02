@@ -6,6 +6,7 @@ import type { RunsApi, SavedRunDetail } from "../src/features/capacity/server";
 import type { CapacityEngine, CapacityRun as Run, EngineLoader, Point } from "../src/features/capacity/types";
 import { engineLines } from "../src/features/railways/serviceLines";
 import type { Network, RailEngine, RailView } from "../src/features/railways/types";
+import { consoleText, withConsole } from "./console";
 
 afterEach(cleanup);
 
@@ -246,9 +247,11 @@ describe("capacity run panel", () => {
 
   it("reports errors in the drawn railway", async () => {
     const { loader } = fakeLoader();
-    render(<CapacityRun loadEngine={loader} railway={drawn()} buildDrawn={async () => "errors"} />);
+    render(
+      withConsole(<CapacityRun loadEngine={loader} railway={drawn()} buildDrawn={async () => "errors"} />),
+    );
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
-    expect((await screen.findByRole("alert")).textContent).toContain("The drawn railway has errors");
+    await waitFor(() => expect(consoleText()).toContain("The drawn railway has errors"));
     expect(loader).not.toHaveBeenCalled();
   });
 
@@ -299,7 +302,7 @@ describe("capacity run panel", () => {
 
   it("runs another period and refuses an end before the start", async () => {
     const { loader, engine } = fakeLoader();
-    render(<CapacityRun loadEngine={loader} {...drawnProps()} />);
+    render(withConsole(<CapacityRun loadEngine={loader} {...drawnProps()} />));
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("radio", { name: /Midday/ }));
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
@@ -310,16 +313,16 @@ describe("capacity run panel", () => {
     fireEvent.change(screen.getByLabelText("From"), { target: { value: "10:00" } });
     fireEvent.change(screen.getByLabelText("To"), { target: { value: "09:00" } });
     fireEvent.click(screen.getByRole("button", { name: "Run again" }));
-    expect((await screen.findByRole("alert")).textContent).toContain("the end after the start");
+    await waitFor(() => expect(consoleText()).toContain("the end after the start"));
   });
 
   it("shows an engine error", async () => {
     const loader: EngineLoader = async () => {
       throw new Error("not a lines file: expected value");
     };
-    render(<CapacityRun loadEngine={loader} {...drawnProps()} />);
+    render(withConsole(<CapacityRun loadEngine={loader} {...drawnProps()} />));
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
-    expect((await screen.findByRole("alert")).textContent).toContain("not a lines file");
+    await waitFor(() => expect(consoleText()).toContain("not a lines file"));
   });
 });
 
@@ -506,9 +509,9 @@ describe("capacity runs on the server", () => {
 
   it("shows why a run failed", async () => {
     const runs = fakeRuns([saved({ status: "failed", error: "topology: expected value at line 1" })]);
-    render(<CapacityRun runs={runs} canRun {...drawnProps()} />);
+    render(withConsole(<CapacityRun runs={runs} canRun {...drawnProps()} />));
     fireEvent.click(await screen.findByRole("button", { name: "Run on the server and save" }));
-    expect((await screen.findByRole("alert")).textContent).toContain("topology: expected value");
+    await waitFor(() => expect(consoleText()).toContain("topology: expected value"));
   });
 
   it("runs a saved run again and deletes one after asking", async () => {

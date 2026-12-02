@@ -131,6 +131,11 @@ export const ur: Messages = {
   "console.agent.deleted": "{client} نے منظرنامہ “{name}” حذف کیا۔",
   "console.agent.unnamed": "ایک AI ایجنٹ",
   "console.source.results": "نتائج",
+  "console.comments": "تبصرے",
+  "console.noComments": "کوئی نیا تبصرہ نہیں۔",
+  "console.job.done": "{job} مکمل ہو گیا۔",
+  "console.job.failed": "{job} ناکام: {error}",
+  "console.job.calculation": "حساب",
   "settings.savedToAccount": "آپ کے اکاؤنٹ میں محفوظ، اس لیے یہ دوسرے آلات پر بھی آپ کے ساتھ رہتی ہیں۔",
 
   "language.title": "زبان",

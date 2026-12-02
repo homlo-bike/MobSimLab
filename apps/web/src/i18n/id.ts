@@ -130,6 +130,11 @@ export const id: Messages = {
   "console.agent.deleted": "{client} menghapus skenario “{name}”.",
   "console.agent.unnamed": "Sebuah agen AI",
   "console.source.results": "Hasil",
+  "console.comments": "Komentar",
+  "console.noComments": "Tidak ada komentar baru.",
+  "console.job.done": "{job} selesai.",
+  "console.job.failed": "{job} gagal: {error}",
+  "console.job.calculation": "Perhitungan",
   "settings.savedToAccount": "Disimpan ke akun Anda, sehingga ikut ke perangkat lain.",
 
   "language.title": "Bahasa",

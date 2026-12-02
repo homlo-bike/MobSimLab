@@ -130,6 +130,11 @@ export const sw: Messages = {
   "console.agent.deleted": "{client} imefuta hali “{name}”.",
   "console.agent.unnamed": "Wakala wa AI",
   "console.source.results": "Matokeo",
+  "console.comments": "Maoni",
+  "console.noComments": "Hakuna maoni mapya.",
+  "console.job.done": "{job} imekamilika.",
+  "console.job.failed": "{job} imeshindwa: {error}",
+  "console.job.calculation": "Hesabu",
   "settings.savedToAccount": "Imehifadhiwa kwenye akaunti yako, hivyo inakufuata kwenye vifaa vingine.",
 
   "language.title": "Lugha",

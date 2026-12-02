@@ -1,4 +1,6 @@
+import { useId } from "react";
 import { useI18n } from "../i18n/i18n";
+import { useConsoleMessage, useConsoleNotice } from "../shell/messageConsole";
 
 /** Whether a saved result matches what it depends on now. */
 export type ResultState = "current" | "stale";
@@ -17,8 +19,9 @@ interface Props {
 }
 
 /**
- * Purpose: one line under a calculated result saved with the project: when it was worked out, or that it is out
- * of date, with a Recalculate button when the planner may change the project.
+ * Purpose: one line under a calculated result saved with the project: when it was worked out. That it is out of
+ * date (with Recalculate when the planner may change the project) and that saving it failed are lines in the
+ * message console.
  */
 export function SavedResultNotice({
   state,
@@ -28,38 +31,21 @@ export function SavedResultNotice({
   error = null,
 }: Props) {
   const { t } = useI18n();
+  const key = useId();
   const when = computedAt ? new Date(computedAt).toLocaleString() : null;
-  const text =
-    state === "stale"
-      ? when
-        ? t("results.staleAt", { when })
-        : t("results.stale")
-      : when
-        ? t("results.savedAt", { when })
-        : t("results.saved");
+  const stale = when ? t("results.staleAt", { when }) : t("results.stale");
+  useConsoleNotice(
+    `saved-result${key}`,
+    "warning",
+    t("console.source.results"),
+    state === "stale" ? stale : null,
+    onRecalculate && !busy ? [{ label: t("results.recalculate"), run: onRecalculate, primary: true }] : [],
+  );
+  useConsoleMessage("error", t("console.source.results"), error ? t("results.saveFailed", { error }) : null);
+  if (state === "stale") return null;
   return (
-    <div className="flex flex-col gap-1 text-xs" data-result-state={state}>
-      <p
-        role="status"
-        className={state === "stale" ? "rounded bg-amber-50 px-2 py-1 text-amber-900" : "text-slate-600"}
-      >
-        {text}
-      </p>
-      {state === "stale" && onRecalculate && (
-        <button
-          type="button"
-          className="btn min-h-9 self-start text-sm"
-          disabled={busy}
-          onClick={onRecalculate}
-        >
-          {busy ? t("results.recalculating") : t("results.recalculate")}
-        </button>
-      )}
-      {error && (
-        <p role="alert" className="text-red-700">
-          {t("results.saveFailed", { error })}
-        </p>
-      )}
-    </div>
+    <p className="text-xs text-slate-600" data-result-state={state}>
+      {when ? t("results.savedAt", { when }) : t("results.saved")}
+    </p>
   );
 }
