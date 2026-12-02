@@ -440,6 +440,8 @@ export const editorsUz = {
   "street.battery": "Batareya zaxirasi",
   "street.doorsBoth": "Ikki tomonda eshiklar",
   "street.points": "Yoʻnalish nuqtalari · aylanma tartibi",
+  "street.waitingForStreets":
+    "Saqlangan liniya saqlanganidek koʻrsatilmoqda. Atrofidagi koʻchalar yuklangach, uni oʻzgartirish mumkin.",
   "street.noPoints": "Hali nuqtalar yoʻq. Nuqta qoʻshishni tanlang va koʻchani bosing.",
   "street.viaN": "Oraliq nuqta {n}",
   "street.end": "Oxir",

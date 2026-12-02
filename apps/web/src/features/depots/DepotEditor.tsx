@@ -56,6 +56,7 @@ import type {
   Zone,
 } from "./types";
 import { withUnit } from "../../i18n/units";
+import { typingKey } from "../../shell/typing";
 
 type Tool =
   | { kind: "idle" }
@@ -263,8 +264,7 @@ export function DepotEditor({
   // Escape stops drawing; Enter finishes an outline or a zone.
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
-      const target = ev.target as HTMLElement | null;
-      if (target && ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
+      if (typingKey(ev)) return;
       const tl = latest.current.tool;
       if (ev.key === "Escape") setTool({ kind: "idle" });
       else if (ev.key === "Enter" && (tl.kind === "outline" || tl.kind === "zone")) finish(tl);

@@ -433,6 +433,8 @@ export const editorsHa = {
   "street.battery": "Nisan batir",
   "street.doorsBoth": "Ƙofofi a gefe biyu",
   "street.points": "Wuraren hanya · tsarin zagaye",
+  "street.waitingForStreets":
+    "Ana nuna layin da aka ajiye kamar yadda aka ajiye shi. Za a iya canza shi idan titunan da ke kewaye da shi sun gama lodawa.",
   "street.noPoints": "Babu wurare tukuna. Zaɓi Ƙara wurare ka danna titi.",
   "street.viaN": "Wurin wucewa {n}",
   "street.end": "ƙarshe",

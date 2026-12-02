@@ -418,6 +418,8 @@ export const editorsTr = {
   "street.battery": "Batarya menzili",
   "street.doorsBoth": "İki tarafta kapı",
   "street.points": "Güzergâh noktaları · tur sırası",
+  "street.waitingForStreets":
+    "Kaydedilen hat kaydedildiği gibi gösteriliyor. Çevresindeki sokaklar yüklendiğinde değiştirilebilir.",
   "street.noPoints": "Henüz nokta yok. Nokta ekle'yi seçip bir sokağa tıklayın.",
   "street.viaN": "Ara nokta {n}",
   "street.end": "Son durak",
