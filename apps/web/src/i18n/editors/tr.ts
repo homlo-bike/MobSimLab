@@ -407,6 +407,7 @@ export const editorsTr = {
   "street.reliabilityFacts": "{mixed} ana caddelerde genel trafikte · {lanes} otobüs şeridinde",
   "street.reliabilityDelay": "zirve seyir süresinde yaklaşık {min} dk trafik gecikmesi",
   "street.inTrafficOn": "{streets} üzerinde trafikte.",
+  "street.directness": "Doğrusallık",
   "street.giveBusLane": "CBS sekmesinde bu caddelere trafikten ayrılmış otobüs şeridi verin.",
   "street.untitled": "Adsız hat",
   "street.mode": "Tür",

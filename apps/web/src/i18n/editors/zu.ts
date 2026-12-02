@@ -433,6 +433,7 @@ export const editorsZu = {
   "street.reliabilityFacts": "{mixed} esiminyaminyeni somgwaqo omkhulu · {lanes} emizileni yamabhasi",
   "street.reliabilityDelay":
     "cishe imizuzu engu-{min} yesikhathi sohambo ukubambezeleka kwesiminyaminya ngesikhathi esiphezulu",
+  "street.directness": "Ukuqonda",
   "street.inTrafficOn": "Esiminyaminyeni ku-{streets}.",
   "street.giveBusLane": "Nikeza le migwaqo umzila webhasi, ohlukaniswe nesiminyaminya, kuthebhu ye-GIS.",
   "street.untitled": "Umugqa ongenasihloko",

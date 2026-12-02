@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "سرعت در محدوده مسکونی یا پیاده (سرعت پیاده)",
     "street.driving_side": "سمت حرکت اتوبوس، BRT و اتوبوس برقی",
     "street.detour_warn_m": "خطوط خیابانی: هشدار وقتی دور زدن بیش از این می‌افزاید",
+    "street.directness_warn_ratio": "خطوط خیابانی: هشدار وقتی یک جهت بیش از این چند برابر فاصلهٔ مستقیم است",
+    "street.directness_min_m": "خطوط خیابانی: مستقیم‌بودن را فقط وقتی بسنج که ایستگاه‌های پایانی دست‌کم این‌قدر دور باشند",
     "track.running_side": "سمت حرکت در خط دوخطه جدید",
     "street.peak_cars_trunk_vph": "خودروهای اوج در بزرگراه شهری (OSM trunk، trunk_link، motorway_link)، در ساعت و هر جهت، وقتی پروژه ذکر نکرده",
     "street.peak_cars_primary_vph": "خودروهای اوج در شریانی درجه یک (OSM primary، primary_link)، در ساعت و هر جهت، وقتی پروژه ذکر نکرده",

@@ -419,6 +419,7 @@ export const editorsMr = {
   "street.reliabilityFacts": "{mixed} मुख्य रस्त्याच्या वाहतुकीत · {lanes} बस मार्गिकांमध्ये",
   "street.reliabilityDelay": "गर्दीच्या वेळी प्रवास वेळेत सुमारे {min} मिनिटे वाहतूक विलंब",
   "street.inTrafficOn": "{streets} वर वाहतुकीत.",
+  "street.directness": "सरळपणा",
   "street.giveBusLane": "GIS टॅबमध्ये या रस्त्यांना वाहतुकीपासून वेगळी बस मार्गिका द्या.",
   "street.untitled": "शीर्षक नसलेला मार्ग",
   "street.mode": "साधन",

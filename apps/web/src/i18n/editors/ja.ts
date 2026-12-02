@@ -399,6 +399,7 @@ export const editorsJa = {
   "street.reliabilityFacts": "幹線道路の一般交通 {mixed} · バスレーン {lanes}",
   "street.reliabilityDelay": "ピーク時の所要時間に約 {min} 分の渋滞遅延",
   "street.inTrafficOn": "{streets} で一般交通と混在。",
+  "street.directness": "直行性",
   "street.giveBusLane": "GIS タブで、これらの道路に一般交通から分離したバスレーンを設定してください。",
   "street.untitled": "名称未設定の系統",
   "street.mode": "モード",

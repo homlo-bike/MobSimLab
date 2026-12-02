@@ -422,6 +422,7 @@ export const editorsSw = {
   "street.reliabilityFacts": "{mixed} katika msongamano wa barabara kuu · {lanes} kwenye njia za basi",
   "street.reliabilityDelay":
     "takriban dakika {min} za muda wa safari ni ucheleweshaji wa msongamano wakati wa kilele",
+  "street.directness": "Unyoofu",
   "street.inTrafficOn": "Katika msongamano kwenye {streets}.",
   "street.giveBusLane":
     "Zipe barabara hizi njia ya basi, iliyotenganishwa na msongamano, kwenye kichupo cha GIS.",

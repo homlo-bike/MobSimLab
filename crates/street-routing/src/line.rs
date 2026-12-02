@@ -248,6 +248,12 @@ pub struct DirectionView {
     pub length_m: f64,
     /// Running time in seconds (without dwell).
     pub time_s: f64,
+    /// Straight distance between the direction's first and last stop, m (0 on a circular line, whose
+    /// one direction starts and ends at the same stop).
+    pub straight_m: f64,
+    /// Route directness: `length_m / straight_m`; `None` on a circular line or when the end stops are
+    /// closer than `RoutingRules::directness_min_m`, where the ratio says little.
+    pub directness: Option<f64>,
 }
 
 /// Stops shown to passengers as one station.
@@ -1384,16 +1390,53 @@ impl StreetLine {
                             break;
                         }
                     }
+                    let length_m: f64 = leg_ids.iter().map(|&l| legs[l].length_m).sum();
+                    let straight_m = if stop_at == s {
+                        0.0
+                    } else {
+                        let (a, b) = (points[s].lonlat, points[stop_at].lonlat);
+                        dist(g.proj.to_xy(a[0], a[1]), g.proj.to_xy(b[0], b[1]))
+                    };
+                    let directness = (straight_m > 0.0
+                        && straight_m >= self.rules.directness_min_m)
+                        .then(|| length_m / straight_m);
                     DirectionView {
                         direction: d as u8,
                         stops: stop_ids,
-                        length_m: leg_ids.iter().map(|&l| legs[l].length_m).sum(),
+                        length_m,
                         time_s: leg_ids.iter().map(|&l| legs[l].time_s).sum(),
                         legs: leg_ids,
+                        straight_m,
+                        directness,
                     }
                 })
                 .collect()
         };
+        if !legs.iter().any(|l| l.status == Status::Error) {
+            for dv in &directions {
+                let Some(ratio) = dv.directness else { continue };
+                if ratio <= self.rules.directness_warn_ratio {
+                    continue;
+                }
+                let name = |id: u32| {
+                    points
+                        .iter()
+                        .find(|p| p.id == id)
+                        .map(|p| p.name.clone())
+                        .unwrap_or_default()
+                };
+                let (first, last) = (dv.stops[0], *dv.stops.last().unwrap_or(&dv.stops[0]));
+                issues.push(msg!(
+                    "street.line.indirect",
+                    from = name(first),
+                    to = name(last),
+                    ratio = format!("{ratio:.2}"),
+                    length = format!("{:.1} km", dv.length_m / 1000.0),
+                    straight = format!("{:.1} km", dv.straight_m / 1000.0),
+                    limit = format!("{:.2}", self.rules.directness_warn_ratio)
+                ));
+            }
+        }
         let station_groups = self.groups(&stops, &points);
         let terminals: Vec<usize> = if !ends.is_empty() {
             ends

@@ -146,7 +146,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /**
  * Purpose: how much of the circuit runs in main-road traffic or in bus lanes, and the delay that adds to
- * the running time (street setups from the GIS tab change it).
+ * the running time (street setups from the GIS tab change it), and how direct each direction is (route length
+ * over the straight distance between its end stops).
  */
 function Reliability({ view }: { view: LineView }) {
   const { t } = useI18n();
@@ -154,6 +155,13 @@ function Reliability({ view }: { view: LineView }) {
   const lanes = view.bus_lane_m ?? 0;
   const delayMin = (view.traffic_delay_s ?? 0) / 60;
   const streets = (view.mixed_streets ?? []).filter((m) => m.name).slice(0, 4);
+  // Route length over the straight distance between the end stops, per direction (circular and short lines have none).
+  const stopName = (id: number | undefined) => view.points.find((p) => p.id === id)?.name ?? "";
+  const directness = (view.directions ?? []).flatMap((d) =>
+    d.directness == null
+      ? []
+      : [`${d.directness.toFixed(2)}× ${stopName(d.stops[0])} → ${stopName(d.stops[d.stops.length - 1])}`],
+  );
   return (
     <section
       aria-label={t("street.reliability")}
@@ -170,6 +178,11 @@ function Reliability({ view }: { view: LineView }) {
             ? `${t("street.inTrafficOn", { streets: streets.map((m) => m.name).join(", ") })} `
             : ""}
           {t("street.giveBusLane")}
+        </p>
+      )}
+      {directness.length > 0 && (
+        <p>
+          <b className="font-semibold">{t("street.directness")}:</b> {directness.join(" · ")}
         </p>
       )}
     </section>

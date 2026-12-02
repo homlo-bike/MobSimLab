@@ -437,6 +437,7 @@ export const editorsTa = {
   "street.reliabilityFacts": "{mixed} முக்கியச் சாலை நெரிசலில் · {lanes} பேருந்துப் பாதைகளில்",
   "street.reliabilityDelay": "நெரிசல் நேரத்தில் பயண நேரத்தில் சுமார் {min} நிமிட நெரிசல் தாமதம்",
   "street.inTrafficOn": "{streets} இல் நெரிசலில்.",
+  "street.directness": "நேர்த்தன்மை",
   "street.giveBusLane":
     "GIS தாவலில் இந்தத் தெருக்களுக்கு நெரிசலிலிருந்து பிரிக்கப்பட்ட பேருந்துப் பாதையைக் கொடுங்கள்.",
   "street.untitled": "தலைப்பில்லா வழித்தடம்",

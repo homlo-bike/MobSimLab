@@ -462,6 +462,7 @@ export const editorsUk = {
     "{mixed} у загальному потоці на головних вулицях · {lanes} на смузі для автобусів",
   "street.reliabilityDelay": "близько {min} хв затримки через затори в часі руху в пік",
   "street.inTrafficOn": "У потоці на: {streets}.",
+  "street.directness": "Прямолінійність",
   "street.giveBusLane": "Дайте цим вулицям відокремлену від потоку смугу для автобусів на вкладці ГІС.",
   "street.untitled": "Лінія без назви",
   "street.mode": "Вид транспорту",

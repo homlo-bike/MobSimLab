@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Tốc độ trong khu dân cư hoặc khu đi bộ (tốc độ đi bộ)",
     "street.driving_side": "Phía chạy của xe buýt, BRT và xe buýt điện bánh hơi",
     "street.detour_warn_m": "Tuyến đường phố: cảnh báo khi quay đầu thêm quá mức này",
+    "street.directness_warn_ratio": "Tuyến đường phố: cảnh báo khi một chiều dài hơn khoảng cách đường chim bay bấy nhiêu lần",
+    "street.directness_min_m": "Tuyến đường phố: chỉ kiểm tra độ thẳng khi hai bến cuối cách nhau ít nhất chừng này",
     "track.running_side": "Phía chạy trên đường đôi mới",
     "street.peak_cars_trunk_vph": "Ô tô giờ cao điểm trên đường trục đô thị (OSM trunk, trunk_link, motorway_link), mỗi giờ mỗi chiều, khi dự án không ghi",
     "street.peak_cars_primary_vph": "Ô tô giờ cao điểm trên đường cấp một (OSM primary, primary_link), mỗi giờ mỗi chiều, khi dự án không ghi",

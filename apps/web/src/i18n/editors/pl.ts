@@ -463,6 +463,7 @@ export const editorsPl = {
   "street.reliabilityFacts": "{mixed} w ogólnym ruchu na głównych ulicach · {lanes} na buspasie",
   "street.reliabilityDelay": "ok. {min} min opóźnienia z powodu ruchu w czasie jazdy w szczycie",
   "street.inTrafficOn": "W ruchu na: {streets}.",
+  "street.directness": "Bezpośredniość",
   "street.giveBusLane": "Nadaj tym ulicom buspas oddzielony od ruchu na karcie GIS.",
   "street.untitled": "Linia bez nazwy",
   "street.mode": "Środek transportu",

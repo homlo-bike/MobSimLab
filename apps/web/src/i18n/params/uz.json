@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Turar-joy yoki piyodalar hududidagi tezlik (piyoda tezligi)",
     "street.driving_side": "Avtobus, BRT va trolleybus harakatlanadigan tomon",
     "street.detour_warn_m": "Koʻcha yoʻnalishlari: aylanma yoʻl bundan koʻp qoʻshsa ogohlantirish",
+    "street.directness_warn_ratio": "Koʻcha liniyalari: yoʻnalish toʻgʻri masofadan shuncha martadan uzun boʻlsa ogohlantirish",
+    "street.directness_min_m": "Koʻcha liniyalari: toʻgʻrilikni faqat oxirgi bekatlar kamida shuncha uzoq boʻlsa tekshirish",
     "track.running_side": "Yangi ikki rels yoʻlli liniyadagi harakat tomoni",
     "street.peak_cars_trunk_vph": "Shahar tezyurar yoʻlida tigʻiz vaqtdagi avtomobillar (OSM trunk, trunk_link, motorway_link), soatiga har yoʻnalishda, loyiha bermasa",
     "street.peak_cars_primary_vph": "Asosiy koʻchada tigʻiz vaqtdagi avtomobillar (OSM primary, primary_link), soatiga har yoʻnalishda, loyiha bermasa",

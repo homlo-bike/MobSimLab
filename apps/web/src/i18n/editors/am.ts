@@ -411,6 +411,7 @@ export const editorsAm = {
   "street.reliabilityFacts": "{mixed} በዋና መንገድ ትራፊክ ውስጥ · {lanes} በአውቶቡስ መስመሮች ላይ",
   "street.reliabilityDelay": "በከፍተኛ ሰዓት ከጉዞ ጊዜው {min} ደቂቃ ያህሉ የትራፊክ መዘግየት ነው",
   "street.inTrafficOn": "በ {streets} ላይ በትራፊክ ውስጥ።",
+  "street.directness": "ቀጥተኛነት",
   "street.giveBusLane": "ለእነዚህ መንገዶች ከትራፊክ የተለየ የአውቶቡስ መስመር በ GIS ትር ውስጥ ይስጧቸው።",
   "street.untitled": "ርዕስ የሌለው መስመር",
   "street.mode": "ዓይነት",

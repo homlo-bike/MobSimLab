@@ -456,6 +456,7 @@ export const editorsAr = {
   "street.reliabilityFacts": "{mixed} وسط حركة الطرق الرئيسية · {lanes} في مسارات الحافلات",
   "street.reliabilityDelay": "نحو {min} دقيقة من زمن السير تأخير بسبب حركة المرور في الذروة",
   "street.inTrafficOn": "وسط حركة المرور في {streets}.",
+  "street.directness": "الاستقامة",
   "street.giveBusLane": "امنح هذه الشوارع مسارًا للحافلات مفصولًا عن حركة المرور، من تبويب GIS.",
   "street.untitled": "خط بلا اسم",
   "street.mode": "النمط",

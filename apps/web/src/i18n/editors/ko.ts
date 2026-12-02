@@ -396,6 +396,7 @@ export const editorsKo = {
   "street.reliabilityFacts": "간선도로 일반 교통 {mixed} · 버스 차로 {lanes}",
   "street.reliabilityDelay": "첨두 시 운행 시간에 약 {min}분의 교통 지연",
   "street.inTrafficOn": "{streets}에서 일반 교통과 혼재.",
+  "street.directness": "직선성",
   "street.giveBusLane": "GIS 탭에서 이 도로에 일반 교통과 분리된 버스 차로를 설정하세요.",
   "street.untitled": "이름 없는 노선",
   "street.mode": "교통수단",

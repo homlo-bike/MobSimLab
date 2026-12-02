@@ -581,6 +581,7 @@
   "street.error.osm_xml": "OSM XML のエラー（{byte} バイト目）：{error}",
   "street.line.beyond_battery": "架線のない {length} は、バッテリー走行距離 {range} を超えています。",
   "street.line.end_stops": "終点が 3 つ以上あります。系統の終点は 1 つ（循環系統）か 2 つ（両方向）です。区間便にはパターンを使ってください。",
+  "street.line.indirect": "{from}から{to}まで路線は{length}走りますが、直線距離は{straight}で、{ratio}倍です。全区間を乗る人は大きく遠回りします。バス路線は通常、直線距離の{limit}倍以内に収めます。経路をまっすぐにするか、2路線に分けてください。",
   "street.line.mixed_traffic": "系統は幹線道路の一般交通の中を {length} 走ります：渋滞や交差点の詰まりでバスが遅れ、ピーク時には 1 周あたり約 {delay} 余計にかかり、定時に走れません。GIS タブでこれらの道路に一般交通から分離したバスレーンを設定し、車を締め出してください。",
   "street.line.mixed_traffic_along": "系統は幹線道路（{streets}）の一般交通の中を {length} 走ります：渋滞や交差点の詰まりでバスが遅れ、ピーク時には 1 周あたり約 {delay} 余計にかかり、定時に走れません。GIS タブでこれらの道路に一般交通から分離したバスレーンを設定し、車を締め出してください。",
   "street.line.mixed_traffic_along_more": "系統は幹線道路（{streets} ほか {more} 本）の一般交通の中を {length} 走ります：渋滞や交差点の詰まりでバスが遅れ、ピーク時には 1 周あたり約 {delay} 余計にかかり、定時に走れません。GIS タブでこれらの道路に一般交通から分離したバスレーンを設定し、車を締め出してください。",

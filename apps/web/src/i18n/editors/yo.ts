@@ -403,6 +403,7 @@ export const editorsYo = {
   "street.reliabilityFacts": "{mixed} nínú súnkẹrẹ-fàkẹrẹ òpópónà ńlá · {lanes} lórí ọ̀nà bọ́ọ̀sì",
   "street.reliabilityDelay": "nǹkan bí ìṣẹ́jú {min} nínú àkókò ìrìn jẹ́ ìdádúró súnkẹrẹ-fàkẹrẹ ní àkókò ìkọ̀lù",
   "street.inTrafficOn": "Nínú súnkẹrẹ-fàkẹrẹ lórí {streets}.",
+  "street.directness": "Ìtààrà",
   "street.giveBusLane":
     "Fún àwọn òpópónà wọ̀nyí ní ọ̀nà bọ́ọ̀sì, tí a yà sọ́tọ̀ kúrò nínú súnkẹrẹ-fàkẹrẹ, nínú táàbù GIS.",
   "street.untitled": "Ìlà aláìlórúkọ",

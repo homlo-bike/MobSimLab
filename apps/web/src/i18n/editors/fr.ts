@@ -435,6 +435,7 @@ export const editorsFr = {
   "street.reliabilityFacts": "{mixed} dans la circulation des axes principaux · {lanes} en couloir bus",
   "street.reliabilityDelay":
     "environ {min} min du temps de parcours sont du retard dû à la circulation en pointe",
+  "street.directness": "Rectitude",
   "street.inTrafficOn": "Dans la circulation sur {streets}.",
   "street.giveBusLane": "Donnez à ces rues un couloir bus séparé de la circulation, dans l’onglet SIG.",
   "street.untitled": "Ligne sans nom",

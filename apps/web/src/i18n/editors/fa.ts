@@ -402,6 +402,7 @@ export const editorsFa = {
   "street.reliabilityFacts": "{mixed} در ترافیک عمومی خیابان‌های اصلی · {lanes} در خط اتوبوس",
   "street.reliabilityDelay": "حدود {min} دقیقه تأخیر ترافیکی در زمان سفر اوج",
   "street.inTrafficOn": "در ترافیک در {streets}.",
+  "street.directness": "مستقیم‌بودن",
   "street.giveBusLane": "در زبانهٔ GIS به این خیابان‌ها خط اتوبوس جدا از ترافیک بدهید.",
   "street.untitled": "خط بی‌عنوان",
   "street.mode": "شیوه",

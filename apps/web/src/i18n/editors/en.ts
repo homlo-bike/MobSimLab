@@ -440,6 +440,7 @@ export const editorsEn = {
   "street.reliability": "Reliability",
   "street.reliabilityFacts": "{mixed} in main-road traffic · {lanes} in bus lanes",
   "street.reliabilityDelay": "about {min} min of the running time is delay in traffic at peak",
+  "street.directness": "Directness",
   "street.inTrafficOn": "In traffic on {streets}.",
   "street.giveBusLane": "Give these streets a bus lane, separated from the traffic, in the GIS tab.",
   "street.untitled": "Untitled line",

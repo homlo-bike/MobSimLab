@@ -581,6 +581,7 @@
   "street.error.osm_xml": "Lỗi OSM XML tại byte {byte}: {error}",
   "street.line.beyond_battery": "{length} không có dây điện trên cao vượt quá quãng chạy pin {range}.",
   "street.line.end_stops": "Có nhiều hơn hai bến cuối. Một lộ trình có một bến cuối (tuyến vòng) hoặc hai (hai chiều); hãy dùng một mẫu chạy cho các chuyến quay đầu sớm.",
+  "street.line.indirect": "Từ {from} đến {to} tuyến chạy {length} cho {straight} đường chim bay: gấp {ratio} lần. Hành khách đi hết tuyến phải đi vòng xa; tuyến xe buýt thường được giữ dưới {limit} lần khoảng cách đường chim bay. Hãy nắn thẳng lộ trình hoặc tách thành hai tuyến.",
   "street.line.mixed_traffic": "Tuyến chạy {length} trong dòng xe chung trên đường chính: kẹt xe và tắc nghẽn làm xe buýt chậm lại, khoảng {delay} mỗi vòng vào giờ cao điểm, và xe chạy trễ. Hãy cấp cho các đường này làn xe buýt trong tab GIS, tách khỏi dòng xe để ô tô không đi vào.",
   "street.line.mixed_traffic_along": "Tuyến chạy {length} trong dòng xe chung trên đường chính ({streets}): kẹt xe và tắc nghẽn làm xe buýt chậm lại, khoảng {delay} mỗi vòng vào giờ cao điểm, và xe chạy trễ. Hãy cấp cho các đường này làn xe buýt trong tab GIS, tách khỏi dòng xe để ô tô không đi vào.",
   "street.line.mixed_traffic_along_more": "Tuyến chạy {length} trong dòng xe chung trên đường chính ({streets} và {more} đường khác): kẹt xe và tắc nghẽn làm xe buýt chậm lại, khoảng {delay} mỗi vòng vào giờ cao điểm, và xe chạy trễ. Hãy cấp cho các đường này làn xe buýt trong tab GIS, tách khỏi dòng xe để ô tô không đi vào.",

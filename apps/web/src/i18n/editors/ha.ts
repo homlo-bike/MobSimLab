@@ -421,6 +421,7 @@ export const editorsHa = {
   "street.reliabilityFacts": "{mixed} cikin cunkoson babban titi · {lanes} a hanyoyin bas",
   "street.reliabilityDelay": "kusan minti {min} na lokacin tafiya jinkirin cunkoso ne a lokacin cunkoso",
   "street.inTrafficOn": "Cikin cunkoso a {streets}.",
+  "street.directness": "Kai tsaye",
   "street.giveBusLane": "Ba wa waɗannan tituna hanyar bas, ware daga cunkoso, a shafin GIS.",
   "street.untitled": "Layi mara suna",
   "street.mode": "Nau'i",

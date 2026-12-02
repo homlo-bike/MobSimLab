@@ -398,6 +398,7 @@ export const editorsIg = {
   "street.reliabilityFacts": "{mixed} n'okporo ụzọ isi jupụtara · {lanes} n'ụzọ bọs",
   "street.reliabilityDelay":
     "ihe dị ka nkeji {min} nke oge njem bụ igbu oge okporo ụzọ jupụtara n'oge ọgbaghara",
+  "street.directness": "Ịdị kwụ ọtọ",
   "street.inTrafficOn": "N'okporo ụzọ jupụtara na {streets}.",
   "street.giveBusLane": "Nye okporo ụzọ ndị a ụzọ bọs, kewapụrụ n'okporo ụzọ jupụtara, na taabụ GIS.",
   "street.untitled": "Ahịrị enweghị aha",

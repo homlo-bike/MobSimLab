@@ -1215,6 +1215,8 @@
     "00f8dc73": "Levinson và cộng sự, Fundamentals of Transportation, 4.1 Transit demand, tr. 106, đưa ra +0,5 cho tần suất dịch vụ, bên cạnh −0,3 cho giá vé. Giá trị thấp và cao là ước tính độ phân tán và không đọc từ nguồn nào (TCRP Report 95 là nguồn chính cần đọc). Tuyến có số chuyến ngày làm việc thay đổi kể từ lần chạy nhu cầu nhận lượng hành khách × (số chuyến hiện nay / số chuyến trong lần chạy) ^ độ co giãn, cho đến khi mô hình nhu cầu được chạy lại.",
     "f540908e": "Hai đường ray cách nhau khoảng 4 m, khổ giới hạn công trình, thoát nước, hàng rào và một lối đi bảo trì ở một bên: khoảng 12–15 m trên đất bằng, lớn hơn với đường đắp hoặc đào. Chỉ tính trên các đường ray mà người lập kế hoạch đánh dấu là cần mua đất, và không tính trong hầm hay trên cầu.",
     "c206aff8": "Một đường ray với khổ giới hạn công trình, thoát nước, hàng rào và lối đi bảo trì: hẹp hơn đường ray đôi khoảng 4 m.",
-    "cab2a156": "Kim et al. (2020, tr. 5): bồi thường cho công trình xây dựng vào khoảng 10–20 % cộng thêm vào chi phí đất trong các nghiên cứu khả thi."
+    "cab2a156": "Kim et al. (2020, tr. 5): bồi thường cho công trình xây dựng vào khoảng 10–20 % cộng thêm vào chi phí đất trong các nghiên cứu khả thi.",
+    "a7098af0": "Độ thẳng của tuyến: chiều dài một chiều giữa hai bến cuối chia cho khoảng cách đường chim bay giữa chúng. Các hướng dẫn mạng xe buýt thường giữ tuyến dưới khoảng 1,3 đến 1,4 lần khoảng cách này; riêng lưới đường đã thêm khoảng 1,2. Tuyến vòng không được kiểm tra.",
+    "550e8adf": "Trên tuyến ngắn, một khối nhà chiếm phần lớn khoảng cách đường chim bay nên tỷ số ít ý nghĩa; phép kiểm tra bỏ qua các bến cuối cách nhau dưới khoảng 1 km."
   }
 }

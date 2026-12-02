@@ -436,6 +436,7 @@ export const editorsDe = {
   "street.reliabilityFacts": "{mixed} im Verkehr auf Hauptstraßen · {lanes} auf Busspuren",
   "street.reliabilityDelay": "etwa {min} min der Fahrzeit sind Verzögerung im Verkehr zur Hauptverkehrszeit",
   "street.inTrafficOn": "Im Verkehr auf {streets}.",
+  "street.directness": "Direktheit",
   "street.giveBusLane": "Geben Sie diesen Straßen im GIS-Tab eine vom Verkehr getrennte Busspur.",
   "street.untitled": "Unbenannte Linie",
   "street.mode": "Verkehrsmittel",

@@ -138,7 +138,8 @@ interface Props {
    */
   railTopology?: unknown;
   /**
-   * The project's street rules (Project preferences): driving side, station grouping and detour warning.
+   * The project's street rules (Project preferences): driving side, station grouping, detour warning and
+   * the directness check.
    * They apply to every street line and take the place of the rules a line was saved with.
    */
   projectRules?: ProjectRules;
@@ -172,7 +173,10 @@ interface Props {
 
 /** The street rules a project sets in its preferences; a missing one keeps the line's own. */
 export type ProjectRules = Partial<
-  Pick<RoutingRules, "traffic_side" | "grouping_distance_m" | "detour_warn_m">
+  Pick<
+    RoutingRules,
+    "traffic_side" | "grouping_distance_m" | "detour_warn_m" | "directness_warn_ratio" | "directness_min_m"
+  >
 >;
 
 /**

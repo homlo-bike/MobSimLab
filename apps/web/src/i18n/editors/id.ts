@@ -422,6 +422,7 @@ export const editorsId = {
   "street.reliabilityFacts": "{mixed} dalam lalu lintas umum di jalan utama · {lanes} di lajur bus",
   "street.reliabilityDelay": "sekitar {min} menit keterlambatan lalu lintas pada waktu tempuh jam sibuk",
   "street.inTrafficOn": "Dalam lalu lintas di {streets}.",
+  "street.directness": "Kelurusan rute",
   "street.giveBusLane": "Beri jalan-jalan ini lajur bus yang terpisah dari lalu lintas di tab GIS.",
   "street.untitled": "Jalur tanpa judul",
   "street.mode": "Moda",

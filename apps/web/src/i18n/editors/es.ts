@@ -427,6 +427,7 @@ export const editorsEs = {
   "street.reliabilityFacts": "{mixed} en el tráfico de vías principales · {lanes} en carriles bus",
   "street.reliabilityDelay": "unos {min} min del tiempo de recorrido son retraso por tráfico en hora punta",
   "street.inTrafficOn": "En el tráfico en {streets}.",
+  "street.directness": "Directitud",
   "street.giveBusLane": "Dale a estas calles un carril bus separado del tráfico en la pestaña SIG.",
   "street.untitled": "Línea sin nombre",
   "street.mode": "Modo",

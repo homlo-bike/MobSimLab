@@ -419,6 +419,7 @@ export const editorsUr = {
   "street.reliabilityFacts": "{mixed} بڑی سڑک کی ٹریفک میں · {lanes} بس لینوں میں",
   "street.reliabilityDelay": "رش کے اوقات میں سفر کے وقت میں تقریباً {min} منٹ ٹریفک کی تاخیر",
   "street.inTrafficOn": "{streets} پر ٹریفک میں۔",
+  "street.directness": "سیدھا پن",
   "street.giveBusLane": "GIS ٹیب میں ان سڑکوں کو ٹریفک سے الگ بس لین دیں۔",
   "street.untitled": "بے عنوان لائن",
   "street.mode": "ذریعہ",
