@@ -1,13 +1,39 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { ComponentProps, ElementType } from "react";
+import { type ComponentProps, type ElementType, useEffect } from "react";
 import type { PreferencesDoc } from "./preferences";
 import type { Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import type { Drawings } from "./useDrawings";
 
-const CapacityRun = lazyNamed(() => import("../features/capacity/CapacityRun"), "CapacityRun");
-const RoadSimulation = lazyNamed(() => import("../features/road-sim/RoadSimulation"), "RoadSimulation");
-const CalendarRun = lazyNamed(() => import("../features/calendar-run/CalendarRun"), "CalendarRun");
+const loadCapacity = () => import("../features/capacity/CapacityRun");
+const loadRoad = () => import("../features/road-sim/RoadSimulation");
+const loadCalendar = () => import("../features/calendar-run/CalendarRun");
+const loadJourney = () => import("../features/journey-planner/JourneyPlanner");
+const CapacityRun = lazyNamed(loadCapacity, "CapacityRun");
+const RoadSimulation = lazyNamed(loadRoad, "RoadSimulation");
+const CalendarRun = lazyNamed(loadCalendar, "CalendarRun");
+
+/**
+ * Purpose: download the code of every Simulator view in the background once the tab is open, so the first click
+ * on another view does not wait for its download (the browser caches the modules; a later import is instant).
+ */
+function usePrefetchViews() {
+  useEffect(() => {
+    const go = () => {
+      for (const load of [loadCapacity, loadRoad, loadCalendar, loadJourney]) load().catch(() => undefined);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(go, { timeout: 2_000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = setTimeout(go, 500);
+    return () => clearTimeout(id);
+  }, []);
+}
 
 /** The views of the Simulator tab. */
 export type SimView = "test" | "journey" | "road" | "calendar";
@@ -74,6 +100,7 @@ export function SimulatorPanel({
   tableFigures,
   costCurrency,
 }: SimulatorPanelProps) {
+  usePrefetchViews();
   return (
     <>
       {sim === "test" && (

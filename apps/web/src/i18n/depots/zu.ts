@@ -111,6 +111,7 @@ export const depotsZu = {
   "depot.fit.size": "asikho isikhala esifanele le moto",
   "depot.line.depot": "Isiteshi",
   "depot.line.none": "Asikho isiteshi",
+  "depot.line.auto": "Ngokuzenzakalelayo (idepho eseduze kakhulu)",
   "depot.line.gone": "Isiteshi obesisetshenziswa yilo mzila sisusiwe.",
   "depot.line.noDepots": "Azikho iziteshi okwamanje. Dweba esisodwa ethuluzini lesiteshi.",
 } satisfies DepotsMessages;

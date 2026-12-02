@@ -112,6 +112,7 @@ export const depotsTa = {
   "depot.fit.size": "இந்த வாகனத்துக்கு எந்த இடமும் பொருந்தாது",
   "depot.line.depot": "பணிமனை",
   "depot.line.none": "பணிமனை இல்லை",
+  "depot.line.auto": "தானியங்கி (அருகிலுள்ள பணிமனை)",
   "depot.line.gone": "இந்த வழித்தடம் பயன்படுத்திய பணிமனை அழிக்கப்பட்டது.",
   "depot.line.noDepots": "இன்னும் பணிமனைகள் இல்லை. பணிமனைக் கருவியில் ஒன்றை வரையுங்கள்.",
 } satisfies DepotsMessages;

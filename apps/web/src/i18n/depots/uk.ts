@@ -110,6 +110,7 @@ export const depotsUk = {
   "depot.fit.size": "жодне місце не підходить цій машині",
   "depot.line.depot": "Парк",
   "depot.line.none": "Без парку",
+  "depot.line.auto": "Автоматично (найближче депо)",
   "depot.line.gone": "Парк, який використовувала ця лінія, видалено.",
   "depot.line.noDepots": "Парків поки немає. Намалюйте парк в інструменті парків.",
 } satisfies DepotsMessages;

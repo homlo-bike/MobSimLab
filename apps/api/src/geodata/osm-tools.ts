@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createHash } from "node:crypto";
+import { rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 
 /**
@@ -147,27 +147,58 @@ export class OsmTools {
     return last || null;
   }
 
+  /** The filtered copies of an extract being made or made, by their path (one tags-filter run each). */
+  private readonly filtered = new Map<string, Promise<string>>();
+
+  /**
+   * Purpose: the extract with only the ways (and their nodes and relations) matching the filters, as a file next
+   * to it, made once per extract and filter set. Cutting a tile from this much smaller file takes a fraction of
+   * the time of cutting it from the whole extract, so a tool's first view of the streets loads quickly.
+   * Output: the path of the filtered file. Side effects: writes it beside the extract (kept with the import).
+   */
+  filteredExtract(input: string, filters: string[]): Promise<string> {
+    const hash = createHash("sha256").update(filters.join("\n")).digest("hex").slice(0, 12);
+    const path = `${input.replace(/\.osm\.pbf$/, "")}.only-${hash}.osm.pbf`;
+    let p = this.filtered.get(path);
+    if (!p) {
+      p = (async () => {
+        if (existsSync(path)) return path;
+        const part = `${path}.part-${process.pid}-${Date.now()}`;
+        try {
+          await runTool(
+            "osmium",
+            ["tags-filter", "--overwrite", "-f", "pbf", "-o", part, input, ...filters],
+            {
+              timeoutMs: this.timeoutMs,
+            },
+          );
+          await rename(part, path);
+        } catch (e) {
+          await rm(part, { force: true });
+          throw e;
+        }
+        return path;
+      })();
+      p.catch(() => this.filtered.delete(path));
+      this.filtered.set(path, p);
+    }
+    return p;
+  }
+
   /**
    * Purpose: OSM XML for the ways of a box that match osmium tag filters (such as `w/highway=primary,secondary`),
    * with every node they use, like the Overpass tile queries of the street-network service.
    * Inputs: the project's extract, the box, the filters. Output: OSM XML.
+   * The box is cut from the extract filtered once (`filteredExtract`), not from the whole extract each time.
    */
   async filteredXml(input: string, box: Box, filters: string[], maxBytes: number): Promise<string> {
-    // tags-filter reads its input twice (to add the nodes of the ways it keeps), so the cut goes to a file.
-    const dir = await mkdtemp(join(tmpdir(), "msl-tile-"));
-    try {
-      const cut = join(dir, "tile.osm.pbf");
-      await runTool("osmium", ["extract", "-s", "complete_ways", "-b", boxArg(box), "-o", cut, input], {
-        timeoutMs: this.timeoutMs,
-      });
-      const xml = await runTool("osmium", ["tags-filter", "-f", "osm", "-o", "-", cut, ...filters], {
-        timeoutMs: this.timeoutMs,
-        maxOutput: maxBytes,
-      });
-      return xml.toString("utf8");
-    } finally {
-      await rm(dir, { recursive: true, force: true });
-    }
+    const only = await this.filteredExtract(input, filters);
+    const xml = await runTool(
+      "osmium",
+      ["extract", "-s", "complete_ways", "-b", boxArg(box), "-f", "osm", "-o", "-", only],
+      { timeoutMs: this.timeoutMs, maxOutput: maxBytes },
+    );
+    return xml.toString("utf8");
   }
 
   /**

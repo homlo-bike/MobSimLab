@@ -109,6 +109,7 @@ export const depotsAr = {
   "depot.fit.size": "لا يناسب أي موقف هذه المركبة",
   "depot.line.depot": "المرأب",
   "depot.line.none": "بلا مرأب",
+  "depot.line.auto": "تلقائي (أقرب مرأب)",
   "depot.line.gone": "حُذف المرأب الذي كان هذا الخط يستخدمه.",
   "depot.line.noDepots": "لا توجد مرائب بعد. ارسم واحدًا في أداة المرائب.",
 } satisfies DepotsMessages;

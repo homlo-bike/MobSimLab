@@ -1093,3 +1093,26 @@ fn a_leg_round_a_closed_street_says_so_over_its_other_warnings() {
     let m = marked.message.clone().unwrap();
     assert!(m.contains("Row 1"), "{m}");
 }
+
+#[test]
+fn routes_are_drawn_in_the_kerb_lane_and_stops_on_the_sidewalk() {
+    let g = grid().graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    // Row 1 (y = 200): the south sidewalk is served eastbound in right-hand traffic.
+    add(&mut line, &g, 300.0, 192.0, PointKind::Stop);
+    add(&mut line, &g, 500.0, 192.0, PointKind::Stop);
+    let v = line.view(&g);
+    let leg = &v.legs[0];
+    assert_eq!(leg.lane_coords.len(), leg.coords.len());
+    // Eastbound along y = 200: the lane line lies south of the centreline (right of travel), on the street.
+    let lat_c = LAT0 + 200.0 * DLAT;
+    let south = leg.lane_coords[1][1];
+    assert!(
+        south < lat_c - 0.5 * DLAT && south > lat_c - 5.0 * DLAT,
+        "{south} vs {lat_c}"
+    );
+    // The stop's waiting area is beside the kerb on the sidewalk, wholly off the carriageway.
+    let bay = v.points[0].bay.as_ref().expect("a stop has a waiting area");
+    let kerb = lat_c - 2.0 * DLAT;
+    assert!(bay.iter().all(|c| c[1] < kerb), "{bay:?}");
+}

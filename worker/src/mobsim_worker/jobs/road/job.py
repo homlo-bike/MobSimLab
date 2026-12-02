@@ -477,5 +477,5 @@ def run_road(
                 min=round(sim.CAR_STUCK_S / 60),
             )
         )
-    replay = sim.pack_replay(runnable, out, stops)
+    replay = sim.pack_replay(runnable, out, stops, sizes=sim.vehicle_sizes(lines))
     return ("stopped" if out.stopped else "done"), result, replay

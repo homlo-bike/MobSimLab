@@ -109,6 +109,7 @@ export const depotsUr = {
   "depot.fit.size": "اس گاڑی کے لیے کوئی جگہ موزوں نہیں",
   "depot.line.depot": "ڈپو",
   "depot.line.none": "کوئی ڈپو نہیں",
+  "depot.line.auto": "خودکار (قریب ترین ڈپو)",
   "depot.line.gone": "اس لائن کا ڈپو حذف کر دیا گیا۔",
   "depot.line.noDepots": "ابھی کوئی ڈپو نہیں۔ ڈپو کے آلے میں ایک بنائیں۔",
 } satisfies DepotsMessages;
