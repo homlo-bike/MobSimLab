@@ -92,6 +92,11 @@
 
     "topSpeed": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "km/h" } } },
     "power": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "kW" } } },
+    "electricPropulsionNoiseDelta": {
+      "description": "Electric road vehicles: change to the CNOSSOS-EU propulsion noise term compared with a diesel vehicle of the same category, dB (negative is quieter). Replaces the project's noise.electric_road_propulsion_delta_db for this vehicle.",
+      "$ref": "#/$defs/quantity",
+      "properties": { "value": { "type": "number", "minimum": -30, "maximum": 10 }, "unit": { "const": "dB" } }
+    },
     "maxAcceleration": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "m/s2" } } },
     "serviceDeceleration": { "$ref": "#/$defs/quantity", "properties": { "unit": { "const": "m/s2" } } },
 

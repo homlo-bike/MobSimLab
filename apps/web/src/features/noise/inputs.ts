@@ -9,7 +9,8 @@ import { buildWithTerrain, fetchTerrainHeights, type HeightsFetcher } from "../r
 import type { Replay, RoadParams, RoadScenario } from "../road-sim/types";
 import type { StreetLinesDoc } from "../street-lines/saved";
 import { simulatedStreetSources } from "./simulated";
-import { RAIL_FLOWS, railSources, streetLineSources } from "./sources";
+import { lineEnergy } from "../road-sim/scenario";
+import { lineNoiseDelta, RAIL_FLOWS, railSources, streetLineSources } from "./sources";
 import { publishedRailSources, timetabledStreetSources } from "./timetabled";
 import type { Flows, InputLevel, LonLat, NoiseLine } from "./types";
 
@@ -56,7 +57,9 @@ export async function designSources(
     for (const [i, l] of street.entries()) {
       if (l.view.points.length < 2) continue;
       const day = l.timing.headwayMin > 0 ? 60 / l.timing.headwayMin : 0;
-      for (const s of streetLineSources(l.view, l.profile, { day, ...STREET_OFF_PEAK }, false))
+      const flows = { day, ...STREET_OFF_PEAK };
+      const electric = lineEnergy(l) !== "other";
+      for (const s of streetLineSources(l.view, l.profile, flows, electric, lineNoiseDelta(l)))
         lines.push({ ...s, id: `street-${i}-${s.id}`, label: l.name || `Street line ${i + 1}` });
     }
   } else if (level === "timetabled") {

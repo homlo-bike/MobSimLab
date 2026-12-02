@@ -46,6 +46,8 @@ export const fleetYo = {
   "fleet.field.cars": "Kẹ̀kẹ́ ọkọ̀",
   "fleet.field.articulations": "Ìsopọ̀",
   "fleet.field.turning_circle_m": "Ìbú yíyípadà (m)",
+  "fleet.field.noise_delta_db":
+    "Ariwo agbára ìwakọ̀ ní ìfiwéra pẹ̀lú díẹ́sẹ́lì (dB, nísàlẹ̀ òdo túmọ̀ sí ìdákẹ́jẹ́ẹ́ jù)",
   "fleet.field.sources": "Orísun (àdírẹ́sì wẹ́ẹ̀bù, ọ̀kan ní ìlà kọ̀ọ̀kan)",
   "fleet.field.notes": "Àkọsílẹ̀",
   "fleet.energy.diesel": "Díẹ́sẹ́lì",

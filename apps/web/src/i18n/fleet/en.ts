@@ -48,6 +48,7 @@ export const fleetEn = {
   "fleet.field.cars": "Cars",
   "fleet.field.articulations": "Articulations",
   "fleet.field.turning_circle_m": "Turning circle (m)",
+  "fleet.field.noise_delta_db": "Drive noise compared with diesel (dB, negative is quieter)",
   "fleet.field.sources": "Sources (web addresses, one per line)",
   "fleet.field.notes": "Notes",
   "fleet.energy.diesel": "Diesel",

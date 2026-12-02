@@ -47,6 +47,7 @@ export const fleetPl = {
   "fleet.field.cars": "Wagony",
   "fleet.field.articulations": "Przeguby",
   "fleet.field.turning_circle_m": "Średnica zawracania (m)",
+  "fleet.field.noise_delta_db": "Hałas napędu w porównaniu z dieslem (dB, wartość ujemna to ciszej)",
   "fleet.field.sources": "Źródła (adresy internetowe, jeden w wierszu)",
   "fleet.field.notes": "Uwagi",
   "fleet.energy.diesel": "Olej napędowy",

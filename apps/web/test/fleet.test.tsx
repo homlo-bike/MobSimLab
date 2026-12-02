@@ -151,6 +151,43 @@ describe("own vehicles", () => {
     setOwnVehicles([]);
     expect(railVehicles().some((t) => t.id.startsWith("own-"))).toBe(false);
   });
+
+  it("keeps an electric bus's own propulsion noise value for the noise map", () => {
+    const base = {
+      name: "Quiet bus",
+      mode: "bus",
+      length_m: 12,
+      width_m: 2.55,
+      seats: 30,
+      standing: 60,
+      top_speed_kmh: 70,
+      energy: "battery",
+    };
+    const ok = checkVehicle({ ...base, noise_delta_db: -10 });
+    expect("vehicle" in ok && ok.vehicle.noise_delta_db).toBe(-10);
+    const none = checkVehicle(base);
+    expect("vehicle" in none && none.vehicle.noise_delta_db).toBe(null);
+    const wrong = checkVehicle({ ...base, noise_delta_db: -45 });
+    expect("rejected" in wrong && wrong.rejected.invalid).toEqual(["noise_delta_db"]);
+    // The catalogue format carries it as electricPropulsionNoiseDelta.
+    const file = {
+      schemaVersion: "1.0.0",
+      name: "Quiet bus",
+      mode: "bus",
+      length: { value: 12 },
+      width: { value: 2.55 },
+      seats: { value: 30 },
+      standingQuoted: { value: 60 },
+      topSpeed: { value: 70 },
+      energySource: { value: "battery" },
+      electricPropulsionNoiseDelta: { value: -6.5, unit: "dB" },
+    };
+    const [r] = readVehicleFile("q.json", JSON.stringify(file));
+    if (!r || !("vehicle" in r)) throw new Error("not read");
+    expect(r.vehicle.noise_delta_db).toBe(-6.5);
+    setOwnVehicles([r.vehicle]);
+    expect(vehicleById(r.vehicle.id)?.noise_delta_db).toBe(-6.5);
+  });
 });
 
 describe("fleet", () => {

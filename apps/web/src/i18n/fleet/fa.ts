@@ -47,6 +47,7 @@ export const fleetFa = {
   "fleet.field.cars": "واگن",
   "fleet.field.articulations": "مفصل",
   "fleet.field.turning_circle_m": "قطر دور زدن (متر)",
+  "fleet.field.noise_delta_db": "صدای پیشرانه در مقایسه با دیزل (dB، مقدار منفی یعنی کم‌صداتر)",
   "fleet.field.sources": "منابع (نشانی وب، در هر خط یکی)",
   "fleet.field.notes": "یادداشت‌ها",
   "fleet.energy.diesel": "دیزل",
