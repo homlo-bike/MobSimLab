@@ -1,3 +1,4 @@
+import { STOP_RULES } from "../../map/stopRules";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import type { Journey, Leg, LonLat, Timetable } from "./types";
 
@@ -124,8 +125,11 @@ export function ensureLayers(map: MapLibreMap): void {
     id: "jp-stops",
     type: "circle",
     source: "jp-stops",
+    // As the rulebook draws stops (map/stopRules): a small dot that grows with the zoom, gone where the network
+    // itself shows them (platforms, and the stop markers of the street lines).
+    maxzoom: STOP_RULES.tram.shape!,
     paint: {
-      "circle-radius": 3.5,
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 2, STOP_RULES.station.name, 3.5] as never,
       "circle-color": "#ffffff",
       "circle-stroke-color": "#334155",
       "circle-stroke-width": 1.5,
