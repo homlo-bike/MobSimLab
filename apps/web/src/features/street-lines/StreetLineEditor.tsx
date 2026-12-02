@@ -348,6 +348,7 @@ export function StreetLineEditor({
         v = e.insertPoint(i, p.lonlat, p.kind);
         const id = v.points[i]?.id;
         if (id !== undefined && p.name) v = e.setName(id, p.name);
+        if (id !== undefined && p.design && p.design !== "curbside") v = e.setDesign(id, p.design);
       });
       if (saved.depot) v = e.setDepot(saved.depot);
       else if (gatesNow.current && gatesNow.current !== "gone") {
@@ -461,6 +462,7 @@ export function StreetLineEditor({
           const f = p.features;
           setStopFeatures((m) => ({ ...m, [id]: f }));
         }
+        if (id !== undefined && p.design && p.design !== "curbside") v = e.setDesign(id, p.design);
       });
       if (saved.depot) v = e.setDepot(saved.depot);
       const idAt = (i: number | undefined) => (i === undefined ? undefined : v.points[i]?.id);
@@ -989,6 +991,7 @@ export function StreetLineEditor({
             kind: p.kind,
             name: named.current.get(p.id) ?? null,
             ...(p.kind !== "via" && stopFeatures[p.id]?.length ? { features: stopFeatures[p.id] } : {}),
+            ...(p.kind !== "via" && p.design === "bay" ? { design: p.design } : {}),
           })),
           depot: depotId ? null : view.depot,
           ...(depotId ? { depotId } : {}),
@@ -1100,6 +1103,7 @@ export function StreetLineEditor({
     select: setSelected,
     setKind,
     switchSide: (id) => run((e) => e.switchSide(id)),
+    setDesign: (id, design) => run((e) => e.setDesign(id, design)),
     sideCost: (id) => {
       const c = engine.current?.sideCost(id);
       return c === undefined || Number.isNaN(c) ? null : c;

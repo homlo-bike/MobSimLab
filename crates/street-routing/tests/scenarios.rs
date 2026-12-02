@@ -1,6 +1,6 @@
 //! Scenario tests for the route-point tool on small synthetic street networks.
 
-use street_routing::line::{PointKind, Status, StreetLine};
+use street_routing::line::{PointKind, Status, StopDesign, StreetLine};
 use street_routing::osm::parse_osm_xml;
 use street_routing::profile::{Mode, RoutingRules, VehicleProfile};
 use street_routing::RoadGraph;
@@ -1103,10 +1103,10 @@ fn routes_are_drawn_in_the_kerb_lane_and_stops_on_the_sidewalk() {
     add(&mut line, &g, 500.0, 192.0, PointKind::Stop);
     let v = line.view(&g);
     let leg = &v.legs[0];
-    assert_eq!(leg.lane_coords.len(), leg.coords.len());
+    assert!(leg.lane_coords.len() >= leg.coords.len());
     // Eastbound along y = 200: the lane line lies south of the centreline (right of travel), on the street.
     let lat_c = LAT0 + 200.0 * DLAT;
-    let south = leg.lane_coords[1][1];
+    let south = leg.lane_coords[leg.lane_coords.len() / 2][1];
     assert!(
         south < lat_c - 0.5 * DLAT && south > lat_c - 5.0 * DLAT,
         "{south} vs {lat_c}"
@@ -1115,4 +1115,54 @@ fn routes_are_drawn_in_the_kerb_lane_and_stops_on_the_sidewalk() {
     let bay = v.points[0].bay.as_ref().expect("a stop has a waiting area");
     let kerb = lat_c - 2.0 * DLAT;
     assert!(bay.iter().all(|c| c[1] < kerb), "{bay:?}");
+}
+
+#[test]
+fn the_route_swings_to_the_kerb_at_a_curbside_stop_and_into_a_bay() {
+    let g = grid().graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    // Row 1 (y = 200), south sidewalk, eastbound in right-hand traffic.
+    let a = add(&mut line, &g, 300.0, 192.0, PointKind::Stop);
+    add(&mut line, &g, 500.0, 192.0, PointKind::Stop);
+    let lat_c = LAT0 + 200.0 * DLAT;
+    // How far south of the centreline the route is at the first stop (the start of the first leg), m.
+    let south_at_stop = |line: &StreetLine| {
+        let v = line.view(&g);
+        (lat_c - v.legs[0].lane_coords[0][1]) / DLAT
+    };
+    let half = |line: &StreetLine| {
+        let v = line.view(&g);
+        // The waiting area starts at the kerb (curbside) or behind the recess (bay).
+        let bay = v.points[0].bay.as_ref().unwrap();
+        bay.iter()
+            .map(|c| (lat_c - c[1]) / DLAT)
+            .fold(f64::MAX, f64::min)
+    };
+    let kerb = half(&line);
+    let curbside = south_at_stop(&line);
+    assert!(
+        curbside < kerb && curbside > kerb - 2.0,
+        "curbside {curbside} kerb {kerb}"
+    );
+    assert!(line.view(&g).points[0].recess.is_none());
+    // Away from the stops the route is back in the middle of its lane.
+    let mid = {
+        let v = line.view(&g);
+        let c = &v.legs[0].lane_coords;
+        (lat_c - c[c.len() / 2][1]) / DLAT
+    };
+    // (On this narrow street the kerb lane's middle is already close to the kerb.)
+    assert!(mid <= curbside, "mid {mid} curbside {curbside}");
+
+    line.set_design(a, StopDesign::Bay).unwrap();
+    let in_bay = south_at_stop(&line);
+    assert!(
+        in_bay > kerb,
+        "a bus in a bay stands beyond the kerb: {in_bay} vs {kerb}"
+    );
+    let v = line.view(&g);
+    assert_eq!(v.points[0].design, StopDesign::Bay);
+    assert!(v.points[0].recess.is_some());
+    // The waiting area moves back behind the recess.
+    assert!(half(&line) >= kerb + 2.9);
 }

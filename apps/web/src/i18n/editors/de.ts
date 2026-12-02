@@ -460,6 +460,9 @@ export const editorsDe = {
   "street.deletePoint": "Punkt {n} löschen",
   "street.delete": "Löschen",
   "street.sideSwitch": "Seite wechseln",
+  "street.stopDesign": "Haltestellenform",
+  "street.stopDesign.curbside": "Am Fahrbahnrand",
+  "street.stopDesign.bay": "Busbucht",
   "street.sideAdds":
     "Diese Haltestelle von der anderen Straßenseite zu bedienen verlängert die Linie um {length}.",
   "street.sideSaves": "Diese Haltestelle von der anderen Straßenseite zu bedienen spart {length}.",

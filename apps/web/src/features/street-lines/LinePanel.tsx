@@ -22,7 +22,7 @@ import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
-import type { LineView, Mode, PointKind, VehicleProfile } from "./types";
+import type { LineView, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
 import { AUTO_DEPOT, type FitProblem } from "../depots/model";
 import { withUnit } from "../../i18n/units";
 
@@ -52,6 +52,8 @@ export interface PanelActions {
   setKind: (id: number, kind: PointKind) => void;
   /** Put a stop on the other sidewalk; and what that would change in the circuit's length (m, null unknown). */
   switchSide: (id: number) => void;
+  /** Sets how a stop is built (curbside or bus bay). */
+  setDesign: (id: number, design: StopDesign) => void;
   sideCost: (id: number) => number | null;
   setPointName: (id: number, name: string) => void;
   /** Facilities of a stop (step-free access, elevators and so on). */
@@ -461,6 +463,19 @@ export function LinePanel(props: Props) {
                       />
                     )}
                     {p.kind !== "via" && <StopSide id={p.id} actions={a} t={t} />}
+                    {p.kind !== "via" && (
+                      <label className="flex items-center gap-2 text-xs text-slate-600">
+                        {t("street.stopDesign")}
+                        <select
+                          className="rounded border border-slate-300 bg-white p-0.5"
+                          value={p.design ?? "curbside"}
+                          onChange={(e) => a.setDesign(p.id, e.target.value as StopDesign)}
+                        >
+                          <option value="curbside">{t("street.stopDesign.curbside")}</option>
+                          <option value="bay">{t("street.stopDesign.bay")}</option>
+                        </select>
+                      </label>
+                    )}
                     <div className="flex items-center gap-1">
                       <span
                         role="group"
