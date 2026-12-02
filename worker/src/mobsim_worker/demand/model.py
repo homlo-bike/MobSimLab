@@ -369,6 +369,8 @@ class DemandModel:
             zones.append(
                 {
                     "id": zid,
+                    "lonlat": [round(float(z.lonlat[i, 0]), 6), round(float(z.lonlat[i, 1]), 6)],
+                    "people": r1(z.population[i]),
                     "centre": bool(ends.cbd[i]),
                     "productions": {p: r1(ends.productions[p][i]) for p in PURPOSES},
                     "attractions": {p: r1(ends.attractions[p][i]) for p in PURPOSES},

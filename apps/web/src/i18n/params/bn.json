@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "জমি ও সম্পত্তি ক্রয়: একক লাইন বরাবর কেনা জমির প্রস্থ",
     "cost.land.compensation_share": "জমি ও সম্পত্তি ক্রয়: জমির মূল্যের উপর ভবন ও অন্যান্য ক্ষতিপূরণ",
     "road.passenger_load_share": "সড়ক সিমুলেশন: যানবাহনের জায়গার যে অংশ গড়ে ভরা থাকে, তার চলমান ভরের জন্য",
-    "road.passenger_mass_kg": "সড়ক সিমুলেশন: একজন যাত্রীর ভর"
+    "road.passenger_mass_kg": "সড়ক সিমুলেশন: একজন যাত্রীর ভর",
+    "analysis.suggest_speed_kmh": "লাইন প্রস্তাব: স্টপগুলোর মধ্যে খসড়া বাসের গতি",
+    "analysis.suggest_detour": "লাইন প্রস্তাব: খসড়া লাইনের রাস্তার দৈর্ঘ্য তার সোজা দৈর্ঘ্যের অনুপাতে",
+    "analysis.suggest_transfer_weight": "লাইন প্রস্তাব: এক বদলের যাত্রা সরাসরি যাত্রার তুলনায় কতটা ধরা হয়",
+    "analysis.suggest_min_trips_per_bus_hour": "লাইন প্রস্তাব: খসড়া লাইন আঁকতে প্রতি বাস-ঘণ্টায় ন্যূনতম যাত্রা",
+    "analysis.suggest_trips_per_person": "চাহিদা রান ছাড়া লাইন প্রস্তাব: কর্মদিবসে একজন বাসিন্দার মোটরচালিত যাত্রা",
+    "analysis.suggest_reach_m": "চাহিদা রান ছাড়া লাইন প্রস্তাব: যে দূরত্বে দুই স্থানের মধ্যে যাত্রা প্রায় এক-তৃতীয়াংশে নামে"
   },
   "units": {
     "US$ million each (2023, PPP)": "মিলিয়ন US$ প্রতিটি (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e প্রতি স্টেশন",
     "kg CO2e per vehicle-km": "প্রতি যান-কিমি কেজি CO2e",
     "boardings per route-km a day": "প্রতি রুট-কিমিতে দৈনিক বোর্ডিং",
-    "boardings per vehicle a day": "পরিষেবায় প্রতি যানে দৈনিক বোর্ডিং"
+    "boardings per vehicle a day": "পরিষেবায় প্রতি যানে দৈনিক বোর্ডিং",
+    "trips/bus-hour": "যাত্রা/বাস-ঘণ্টা"
   }
 }

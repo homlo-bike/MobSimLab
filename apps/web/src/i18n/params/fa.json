@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "خرید زمین و ملک: عرض زمین خریداری‌شده در امتداد ریل تک‌خطه",
     "cost.land.compensation_share": "خرید زمین و ملک: ساختمان‌ها و سایر غرامت‌ها علاوه بر ارزش زمین",
     "road.passenger_load_share": "شبیه‌سازی جاده: سهم جاهای یک وسیله که به‌طور میانگین پر است، برای جرم آن در حرکت",
-    "road.passenger_mass_kg": "شبیه‌سازی جاده: جرم یک مسافر"
+    "road.passenger_mass_kg": "شبیه‌سازی جاده: جرم یک مسافر",
+    "analysis.suggest_speed_kmh": "پیشنهاد خطوط: سرعت اتوبوس پیش‌نویس بین ایستگاه‌ها",
+    "analysis.suggest_detour": "پیشنهاد خطوط: طول خیابانی خط پیش‌نویس به طول مستقیم آن",
+    "analysis.suggest_transfer_weight": "پیشنهاد خطوط: ارزش سفر با یک تعویض در برابر سفر مستقیم",
+    "analysis.suggest_min_trips_per_bus_hour": "پیشنهاد خطوط: کمترین سفر در هر اتوبوس‌ساعت برای کشیدن خط پیش‌نویس",
+    "analysis.suggest_trips_per_person": "پیشنهاد خطوط بدون اجرای تقاضا: سفرهای موتوری یک ساکن در روز کاری",
+    "analysis.suggest_reach_m": "پیشنهاد خطوط بدون اجرای تقاضا: مسافتی که سفرها میان دو مکان در آن به حدود یک‌سوم می‌رسد"
   },
   "units": {
     "US$ million each (2023, PPP)": "میلیون دلار هر واحد (2023، برابری قدرت خرید)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "تن CO2e برای هر ایستگاه",
     "kg CO2e per vehicle-km": "کیلوگرم CO2e در هر وسیله-کیلومتر",
     "boardings per route-km a day": "سوارشدن به ازای هر کیلومتر خط در روز",
-    "boardings per vehicle a day": "سوارشدن به ازای هر وسیله در خدمت در روز"
+    "boardings per vehicle a day": "سوارشدن به ازای هر وسیله در خدمت در روز",
+    "trips/bus-hour": "سفر/اتوبوس‌ساعت"
   }
 }

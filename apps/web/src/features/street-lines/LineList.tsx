@@ -13,13 +13,15 @@ interface Props {
   onDelete: (index: number) => void;
   /** Close the line and go back to the list of lines; absent while the project has none. */
   onClose?: () => void;
+  /** Open "Suggest lines"; absent, it is not offered. */
+  onSuggest?: () => void;
 }
 
 /**
  * Purpose: the project's street lines at the top of the street line panel: pick the one to edit, start a new
  * one, or delete the one being edited (after asking).
  */
-export function LineList({ names, ids = [], current, onSelect, onNew, onDelete, onClose }: Props) {
+export function LineList({ names, ids = [], current, onSelect, onNew, onDelete, onClose, onSuggest }: Props) {
   const { t } = useI18n();
   const open = useOpenThreads();
   const id = ids[current];
@@ -74,6 +76,15 @@ export function LineList({ names, ids = [], current, onSelect, onNew, onDelete, 
         >
           {t("street.deleteLine")}
         </button>
+        {onSuggest && (
+          <button
+            type="button"
+            className="rounded border border-slate-300 bg-white px-2 py-1 hover:bg-slate-100"
+            onClick={onSuggest}
+          >
+            {t("suggest.open")}
+          </button>
+        )}
       </div>
       {id && <ObjectComments type="street-line" id={id} />}
     </div>

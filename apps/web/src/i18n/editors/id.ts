@@ -1700,4 +1700,59 @@ export const editorsId = {
   "rail.landToBuy": "Perlu beli tanah",
   "rail.landToBuyHint":
     "Rel berjalan di luar jalan umum: tabel biaya menambahkan tanah di sepanjangnya (bukan di terowongan atau di jembatan) dan di bawah stasiun yang dicapainya di permukaan tanah, dengan kompensasi untuk bangunan.",
+  "suggest.open": "Sarankan trayek",
+  "suggest.title": "Sarankan trayek bus",
+  "suggest.intro":
+    "Membuat draf trayek di tempat banyak perjalanan tidak punya angkutan umum yang baik, untuk bus yang bisa Anda operasikan. Trayek yang Anda gambar tetap seperti adanya.",
+  "suggest.mode": "Moda",
+  "suggest.buses": "Bus beroperasi",
+  "suggest.maxLines": "Trayek paling banyak (0: tanpa batas)",
+  "suggest.headway": "Selang waktu opsi paling sering (menit)",
+  "suggest.walk": "Jalan kaki ke halte (m)",
+  "suggest.run": "Sarankan",
+  "suggest.close": "Tutup",
+  "suggest.loadingDemand": "Membaca simulasi permintaan terbaru…",
+  "suggest.loadingPeople": "Memuat tempat tinggal penduduk…",
+  "suggest.computing": "Membuat draf trayek…",
+  "suggest.fromDemand":
+    "Dari simulasi permintaan {date}: perjalanan antarzona yang dilayani buruk oleh angkutan umum.",
+  "suggest.fromEstimate":
+    "Perkiraan, belum dikalibrasi: tidak ada simulasi permintaan selesai yang memiliki pusat zona, jadi perjalanan disebar dari tempat tinggal penduduk di {area}. Simulasi permintaan (bagian Permintaan) memberi draf yang lebih baik.",
+  "suggest.areaProject": "area proyek",
+  "suggest.areaView": "tampilan peta",
+  "suggest.noArea": "Tidak ada area untuk dilihat: gambar area proyek atau geser peta.",
+  "suggest.tooLarge":
+    "Area terlalu luas untuk perkiraan (lebih dari {km} km). Perbesar atau gambar area proyek yang lebih kecil.",
+  "suggest.popLoading":
+    "Data penduduk untuk {countries} masih diunduh ke server. Coba lagi dalam beberapa menit.",
+  "suggest.popUnavailable":
+    "Tidak ada data penduduk untuk area ini: {reason}. Impor lapisan penduduk di GIS › Penduduk.",
+  "suggest.problem.noTrips":
+    "Tidak ada perjalanan untuk dilayani: simulasi permintaan tidak mencantumkan perjalanan yang dilayani buruk oleh angkutan umum, atau tidak ada yang tinggal di area ini.",
+  "suggest.problem.noCandidates":
+    "Tidak ada trayek yang bisa digambar: perjalanan terkuat lebih pendek dari {km} km, atau trayek di sepanjangnya terlalu berkelok.",
+  "suggest.problem.fewBuses":
+    "Bahkan draf trayek terpendek butuh lebih banyak bus daripada yang Anda tetapkan. Izinkan lebih banyak bus atau selang waktu lebih panjang.",
+  "suggest.problem.weakLines":
+    "Permintaan terlalu sedikit untuk trayek yang layak: beberapa draf trayek melayani kurang dari {min} perjalanan per jam-bus dan ditinggalkan.",
+  "suggest.served": "{trips} perjalanan per hari kerja sudah dilayani trayek Anda dan ditinggalkan.",
+  "suggest.kind.frequent": "Trayek sering",
+  "suggest.kind.balanced": "Seimbang",
+  "suggest.kind.coverage": "Cakupan luas",
+  "suggest.optionLine": "{lines} trayek · tiap {headway} menit · {buses} bus",
+  "suggest.trips":
+    "Perjalanan terlayani per hari kerja: {direct} langsung, {change} dengan satu kali pindah ({share} % dari semua perjalanan)",
+  "suggest.people": "Orang dalam jarak jalan kaki ke halte: {people}",
+  "suggest.productivity": "{rate} perjalanan per jam-bus · {hours} jam-bus per hari kerja",
+  "suggest.cost": "Biaya operasi sekitar US$ {cost} per tahun (tarif pustaka, PPP 2023)",
+  "suggest.show": "Tampilkan di peta",
+  "suggest.shown": "Di peta",
+  "suggest.addAll": "Tambahkan trayek ini",
+  "suggest.add": "Tambah",
+  "suggest.lineRow": "{km} km · {stops} halte · {buses} bus · {trips} perjalanan",
+  "suggest.lineName": "Trayek saran {n}",
+  "suggest.added":
+    "{n} trayek ditambahkan. Buka trayek untuk merutekannya di jalan; lalu pindahkan halte dan ubah seperti trayek lain.",
+  "suggest.estimateNote":
+    "Panjang dan jumlah bus adalah perkiraan dari garis lurus antarhalte; dihitung di jalan setelah trayek dirutekan.",
 } satisfies EditorMessages;

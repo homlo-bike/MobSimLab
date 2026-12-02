@@ -1655,4 +1655,59 @@ export const editorsIg = {
   "rail.landToBuy": "Ọ chọrọ ka a zụta ala",
   "rail.landToBuyHint":
     "Ụzọ ígwè ahụ na-agafe n'èzí okporo ụzọ ọha: tebụl ọnụ ahịa na-agbakwụnye ala n'akụkụ ya (ọ bụghị n'ọwara ma ọ bụ n'àkwà mmiri) na n'okpuru ọdụ ndị ọ na-erute n'elu ala, yana ụgwọ mgbazi maka ụlọ.",
+  "suggest.open": "Tụọ aro ụzọ",
+  "suggest.title": "Tụọ aro ụzọ ụgbọ ala",
+  "suggest.intro":
+    "Ọ na-ese ụzọ nwa oge ebe ọtụtụ njem enweghị ezigbo njem ọha, maka ụgbọ ala ị nwere ike ịgba. Ụzọ ndị ị sere na-anọgide otu ha dị.",
+  "suggest.mode": "Ụdị njem",
+  "suggest.buses": "Ụgbọ ala na-arụ ọrụ",
+  "suggest.maxLines": "Ọnụ ọgụgụ ụzọ kacha (0: enweghị oke)",
+  "suggest.headway": "Oge n'etiti njem nke nhọrọ kacha ugboro ugboro (nkeji)",
+  "suggest.walk": "Ije ruo ebe nkwụsị (m)",
+  "suggest.run": "Tụọ aro",
+  "suggest.close": "Mechie",
+  "suggest.loadingDemand": "Na-agụ ọrụ ọchịchọ ọhụrụ kacha…",
+  "suggest.loadingPeople": "Na-ebudata ebe ndị mmadụ bi…",
+  "suggest.computing": "Na-ese ụzọ nwa oge…",
+  "suggest.fromDemand":
+    "Site n'ọrụ ọchịchọ nke {date}: njem n'etiti mpaghara ndị njem ọha na-ejere ozi ọjọọ.",
+  "suggest.fromEstimate":
+    "Atụmatụ, a hazibeghị ya: enweghị ọrụ ọchịchọ gwụchara nwere etiti mpaghara, ya mere a na-ekesa njem site n'ebe ndị mmadụ bi na {area}. Ọrụ ọchịchọ (ngalaba Ọchịchọ) na-enye ụzọ nwa oge ka mma.",
+  "suggest.areaProject": "mpaghara ọrụ",
+  "suggest.areaView": "ihe a na-ahụ na maapụ",
+  "suggest.noArea": "Enweghị mpaghara a ga-ele anya: see mpaghara ọrụ ma ọ bụ bugharịa maapụ.",
+  "suggest.tooLarge":
+    "Mpaghara ahụ buru oke ibu maka atụmatụ (sara mbara karịa km {km}). Bịaruo nso ma ọ bụ see obere mpaghara ọrụ.",
+  "suggest.popLoading":
+    "A ka na-ebudata data ọnụ ọgụgụ mmadụ maka {countries} na sava. Nwaa ọzọ n'ime nkeji ole na ole.",
+  "suggest.popUnavailable":
+    "Enweghị data ọnụ ọgụgụ mmadụ maka mpaghara a: {reason}. Bubata akwa ọnụ ọgụgụ mmadụ na GIS › Ọnụ ọgụgụ mmadụ.",
+  "suggest.problem.noTrips":
+    "Enweghị njem a ga-ejere ozi: ọrụ ọchịchọ edepụtaghị njem ndị njem ọha na-ejere ozi ọjọọ, ma ọ bụ ọ dịghị onye bi na mpaghara ahụ.",
+  "suggest.problem.noCandidates":
+    "Enweghị ike ịse ụzọ ọ bụla: njem kacha sie ike dị mkpụmkpụ karịa km {km}, ma ọ bụ ụzọ na-agbaso ha ga-agbagọ nke ukwuu.",
+  "suggest.problem.fewBuses":
+    "Ọbụna ụzọ nwa oge kacha mkpụmkpụ chọrọ ụgbọ ala karịa ka ị setịrị. Kwe ka ụgbọ ala ọzọ ma ọ bụ oge dị ogologo n'etiti njem.",
+  "suggest.problem.weakLines":
+    "Ọchịchọ dị ntakịrị maka ụzọ kwesịrị ekwesị: ụfọdụ ụzọ nwa oge na-ejere njem na-erughị {min} kwa elekere-ụgbọ ozi, a hapụrụ ha.",
+  "suggest.served": "Ụzọ gị na-ejerelarị njem {trips} ozi n'ụbọchị ọrụ; a hapụrụ ha.",
+  "suggest.kind.frequent": "Ụzọ na-abịa ugboro ugboro",
+  "suggest.kind.balanced": "Nhazi nke ọma",
+  "suggest.kind.coverage": "Mkpuchi sara mbara",
+  "suggest.optionLine": "Ụzọ {lines} · kwa nkeji {headway} · ụgbọ ala {buses}",
+  "suggest.trips":
+    "Njem a jeere ozi n'ụbọchị ọrụ: {direct} kpọmkwem, {change} ji otu mgbanwe ({share} % nke njem niile)",
+  "suggest.people": "Ndị nọ n'ebe e nwere ike ije ije ruo ebe nkwụsị: {people}",
+  "suggest.productivity": "Njem {rate} kwa elekere-ụgbọ · elekere-ụgbọ {hours} n'ụbọchị ọrụ",
+  "suggest.cost": "Ọnụ ahịa ịrụ ọrụ dị ihe dị ka US$ {cost} kwa afọ (ọnụ ahịa ọbá akwụkwọ, PPP 2023)",
+  "suggest.show": "Gosi na maapụ",
+  "suggest.shown": "Na maapụ",
+  "suggest.addAll": "Tinye ụzọ ndị a",
+  "suggest.add": "Tinye",
+  "suggest.lineRow": "km {km} · ebe nkwụsị {stops} · ụgbọ ala {buses} · njem {trips}",
+  "suggest.lineName": "Ụzọ a tụrụ aro {n}",
+  "suggest.added":
+    "Etinyela ụzọ {n}. Mepee ụzọ iji gbaa ya n'okporo ụzọ; mgbe ahụ bugharịa ebe nkwụsị ma gbanwee ya dị ka ụzọ ọ bụla.",
+  "suggest.estimateNote":
+    "Ogologo na ụgbọ ala bụ atụmatụ site n'ahịrị kwụ ọtọ n'etiti ebe nkwụsị; a na-agụ ha n'okporo ụzọ ozugbo a gbara ụzọ ahụ.",
 } satisfies EditorMessages;
