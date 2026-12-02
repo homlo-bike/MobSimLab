@@ -285,8 +285,13 @@ describe("Depot tool", () => {
     fireEvent.click(screen.getByRole("button", { name: "Auto layout" }));
     await waitFor(() => expect(docs.at(-1)!.depots[0]!.layout?.lanes).toHaveLength(1));
     expect(engine.generate).toHaveBeenCalledWith(expect.objectContaining({ boundary: RING, layout: null }));
-    await waitFor(() => expect(screen.getByText(/Parking 3, charging 0/)).toBeTruthy());
-    expect(screen.getByText("No line uses the depot yet.")).toBeTruthy();
+    // The depot is checked again a moment after the layout changes. Wait for the check of the laid-out depot: the
+    // one from before the layout can still show for a moment before it is cleared.
+    await waitFor(() => {
+      expect(vi.mocked(engine.analyse).mock.lastCall?.[0].layout?.lanes).toHaveLength(1);
+      expect(screen.getByText(/Parking 3, charging 0/)).toBeTruthy();
+      expect(screen.getByText("No line uses the depot yet.")).toBeTruthy();
+    });
 
     fireEvent.click(screen.getByRole("button", { name: "Size the depot" }));
     await waitFor(() => expect(screen.getByText("60 × 40 m")).toBeTruthy());

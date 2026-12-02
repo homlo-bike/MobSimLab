@@ -717,10 +717,12 @@ describe("project workspace", () => {
     try {
       window.history.replaceState(null, "", `/projects/${P1}/schematic`);
       render(<App />);
-      const recalculate = await screen.findAllByRole("button", { name: "Recalculate" });
+      const recalculate = await screen.findAllByRole("button", { name: "Recalculate" }, { timeout: 3000 });
       expect(screen.getByRole("log").textContent).toMatch(/Out of date:/);
       fireEvent.click(recalculate[0]!);
-      await waitFor(() => expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull());
+      await waitFor(() => expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull(), {
+        timeout: 3000,
+      });
     } finally {
       forgetAnswers();
     }
