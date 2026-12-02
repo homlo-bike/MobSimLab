@@ -2362,9 +2362,19 @@ describe("Railway editor", () => {
     await waitFor(() => expect(doc().switches).toHaveLength(1));
     // The drawing says the branch comes next, and how to place another turnout instead.
     await waitFor(() => expect(consoleText()).toMatch(/draw the new turnout's branch/));
+    // The branch drawn so far follows the cursor to the click: the next turnout goes on track 10, not on
+    // the branch, which is not kept (Syria retest, B099: it went on a track 14 that did not exist).
+    const frame = () => act(async () => await new Promise((r) => requestAnimationFrame(() => r())));
+    const move = (ll: [number, number]) =>
+      act(() => handlers.get("mousemove")!({ lngLat: { lng: ll[0], lat: ll[1] }, point: project(ll) }));
+    move(north(700));
+    await frame();
+    move(north(800));
+    await frame();
     click(north(800));
     await waitFor(() => expect(doc().switches).toHaveLength(2));
     expect(doc().tracks).toHaveLength(1);
+    expect(doc().switches.map((x) => x.track)).toEqual([10, 10]);
     // Escape keeps the second turnout, without a branch, and the Turnout tool for the next one.
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() =>
