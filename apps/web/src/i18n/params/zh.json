@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "客流：频率弹性（线路发车次数变化引起的乘客变化）",
     "cost.land.width_double_m": "土地和房产购置：沿双线购买的土地宽度",
     "cost.land.width_single_m": "土地和房产购置：沿单线购买的土地宽度",
-    "cost.land.compensation_share": "土地和房产购置：在土地价值之上的建筑物及其他补偿"
+    "cost.land.compensation_share": "土地和房产购置：在土地价值之上的建筑物及其他补偿",
+    "road.passenger_load_share": "道路仿真：车辆平均被占用的座位和站位比例，用于计算其运行质量",
+    "road.passenger_mass_kg": "道路仿真：每名乘客的质量"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

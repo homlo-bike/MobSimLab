@@ -133,6 +133,8 @@ export const roadIt = {
   "road.note.junctionSetup": "Incroci: {on} incroci con semaforo, {off} senza",
   "road.note.gateOffStreet":
     "Deposito {depot}: un accesso non è vicino a una strada percorribile da un autobus",
+  "road.note.flatGround":
+    "Le quote del terreno non sono state caricate, quindi in questa simulazione le strade sono piane: il consumo della batteria non considera salite e discese.",
   "road.note.noOsmSignals":
     "OpenStreetMap non riporta semafori su queste strade, quindi tutti gli incroci funzionano senza semafori e le strade secondarie attendono varchi nel traffico delle strade principali. Assegna semafori agli incroci principali in GIS › Strade.",
   "road.note.lineCannotRun": "{line} non può circolare: {why}",

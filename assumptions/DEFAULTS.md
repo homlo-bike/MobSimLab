@@ -2558,6 +2558,22 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | brt | 350 | 500 | 650 | educated-guess | unverified | [vde-ebus-fleet](#src-vde-ebus-fleet), [mobsimlab-derivation](#src-mobsimlab-derivation) | 18 m articulated battery buses carry about 450–800 kWh installed. |
 | trolleybus | 30 | 60 | 120 | educated-guess | unverified | [uitp-trolleybus-tco](#src-uitp-trolleybus-tco), [mobsimlab-derivation](#src-mobsimlab-derivation) | In-motion charging trolleybuses carry a smaller battery for sections without wires, typically 30–120 kWh. |
 
+### Road simulation: share of a vehicle's places that are full on average, for its running mass
+
+`road.passenger_load_share` · unit: share · used by: road simulation battery energy
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.25 | 0.4 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line. |
+
+### Road simulation: mass of one passenger
+
+`road.passenger_mass_kg` · unit: kg · used by: road simulation battery energy
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 70 | 75 | 80 | documented | unverified | [en-15663](#src-en-15663) | EN 15663 counts 75 kg for a standing passenger in reference masses for loaded vehicles. |
+
 ### Road simulation advice: a street line with a smaller share of departures on time gets advice
 
 `road.advice_on_time_share` · unit: share · used by: road simulation advice

@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "利用者数：頻度弾力性（路線の便数の変化に対する利用者数の変化）",
     "cost.land.width_double_m": "土地・不動産の取得：複線沿いに取得する土地の幅",
     "cost.land.width_single_m": "土地・不動産の取得：単線沿いに取得する土地の幅",
-    "cost.land.compensation_share": "土地・不動産の取得：土地の価値に上乗せする建物などの補償"
+    "cost.land.compensation_share": "土地・不動産の取得：土地の価値に上乗せする建物などの補償",
+    "road.passenger_load_share": "道路シミュレーション：車両の定員のうち平均して埋まっている割合（走行時の質量に使用）",
+    "road.passenger_mass_kg": "道路シミュレーション：乗客1人の質量"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

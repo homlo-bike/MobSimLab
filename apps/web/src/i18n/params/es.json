@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Viajeros: elasticidad de frecuencia (cambio en los viajeros de una línea ante un cambio en sus salidas)",
     "cost.land.width_double_m": "Compra de suelo y propiedades: ancho del suelo comprado a lo largo de una vía doble",
     "cost.land.width_single_m": "Compra de suelo y propiedades: ancho del suelo comprado a lo largo de una vía única",
-    "cost.land.compensation_share": "Compra de suelo y propiedades: edificaciones y otras indemnizaciones además del valor del suelo"
+    "cost.land.compensation_share": "Compra de suelo y propiedades: edificaciones y otras indemnizaciones además del valor del suelo",
+    "road.passenger_load_share": "Simulación vial: parte de las plazas de un vehículo ocupadas de media, para su masa en marcha",
+    "road.passenger_mass_kg": "Simulación vial: masa de un pasajero"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",
