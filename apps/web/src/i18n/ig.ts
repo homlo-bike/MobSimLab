@@ -17,6 +17,7 @@ import { workspaceUiIg } from "./workspace-ui/ig";
 import { pluginCodeIg } from "./plugin-code/ig";
 import { populationIg } from "./population/ig";
 import { resultsIg } from "./results/ig";
+import { consoleIg } from "./console/ig";
 import { pluginsIg } from "./plugins/ig";
 import { mapLayersIg } from "./map-layers/ig";
 import { streetPhotosIg } from "./street-photos/ig";
@@ -603,6 +604,7 @@ export const ig: Messages = {
   ...pluginCodeIg,
   ...populationIg,
   ...resultsIg,
+  ...consoleIg,
   ...roadIg,
   ...adviceIg,
   ...calendarIg,

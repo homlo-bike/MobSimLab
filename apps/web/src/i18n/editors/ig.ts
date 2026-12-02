@@ -329,6 +329,8 @@ export const editorsIg = {
   "rail.hint.track":
     "Pịa ntụpọ njikọ ma ọ bụ maapụ iji malite, pịa iji tinye ntụpọ, pịa ntụpọ njikọ ma ọ bụ pịa ugboro abụọ iji mechaa. + / − na-agbanwe ọkwa.",
   "rail.hint.turnout": "Pịa ụzọ ígwè iji tinye ihe ntụgharị (njikọ abụọ n'ụzọ ígwè abụọ), wee see alaka ahụ.",
+  "rail.hint.branch":
+    "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ọzọ; Esc na-edebe ihe ntụgharị ahụ na-enweghị alaka.",
   "rail.hint.crossover": "Pịa ụzọ ígwè abụọ iji tinye ngafe.",
   "rail.hint.signal": "Pịa ụzọ ígwè iji tinye akara. F na-atụgharị akara a họpụtara.",
   "rail.hint.pan": "Dọkpụ iji bugharịa maapụ.",

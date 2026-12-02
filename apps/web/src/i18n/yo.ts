@@ -17,6 +17,7 @@ import { workspaceUiYo } from "./workspace-ui/yo";
 import { pluginCodeYo } from "./plugin-code/yo";
 import { populationYo } from "./population/yo";
 import { resultsYo } from "./results/yo";
+import { consoleYo } from "./console/yo";
 import { pluginsYo } from "./plugins/yo";
 import { mapLayersYo } from "./map-layers/yo";
 import { streetPhotosYo } from "./street-photos/yo";
@@ -600,6 +601,7 @@ export const yo: Messages = {
   ...pluginCodeYo,
   ...populationYo,
   ...resultsYo,
+  ...consoleYo,
   ...roadYo,
   ...adviceYo,
   ...calendarYo,

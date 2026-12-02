@@ -17,6 +17,7 @@ import { workspaceUiUr } from "./workspace-ui/ur";
 import { pluginCodeUr } from "./plugin-code/ur";
 import { populationUr } from "./population/ur";
 import { resultsUr } from "./results/ur";
+import { consoleUr } from "./console/ur";
 import { pluginsUr } from "./plugins/ur";
 import { mapLayersUr } from "./map-layers/ur";
 import { streetPhotosUr } from "./street-photos/ur";
@@ -603,6 +604,7 @@ export const ur: Messages = {
   ...pluginCodeUr,
   ...populationUr,
   ...resultsUr,
+  ...consoleUr,
   ...roadUr,
   ...adviceUr,
   ...calendarUr,

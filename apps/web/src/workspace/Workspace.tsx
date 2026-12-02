@@ -107,6 +107,7 @@ import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
 import { LayerStackContext } from "../map/layerStackContext";
 import { PinnedLayers, PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
+import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
@@ -1783,6 +1784,7 @@ export function Workspace({
                 {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
                 <CalcJob projectId={projectId} />
                 {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
+                {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
                 {project && !STATIC_VIEWER && (
                   <ClimateKeeper
                     place={climateAt}

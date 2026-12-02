@@ -17,6 +17,7 @@ import { workspaceUiZu } from "./workspace-ui/zu";
 import { pluginCodeZu } from "./plugin-code/zu";
 import { populationZu } from "./population/zu";
 import { resultsZu } from "./results/zu";
+import { consoleZu } from "./console/zu";
 import { pluginsZu } from "./plugins/zu";
 import { mapLayersZu } from "./map-layers/zu";
 import { streetPhotosZu } from "./street-photos/zu";
@@ -610,6 +611,7 @@ export const zu: Messages = {
   ...pluginCodeZu,
   ...populationZu,
   ...resultsZu,
+  ...consoleZu,
   ...roadZu,
   ...adviceZu,
   ...calendarZu,

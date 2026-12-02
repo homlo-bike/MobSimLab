@@ -17,6 +17,7 @@ import { workspaceUiBn } from "./workspace-ui/bn";
 import { pluginCodeBn } from "./plugin-code/bn";
 import { populationBn } from "./population/bn";
 import { resultsBn } from "./results/bn";
+import { consoleBn } from "./console/bn";
 import { pluginsBn } from "./plugins/bn";
 import { mapLayersBn } from "./map-layers/bn";
 import { streetPhotosBn } from "./street-photos/bn";
@@ -596,6 +597,7 @@ export const bn: Messages = {
   ...pluginCodeBn,
   ...populationBn,
   ...resultsBn,
+  ...consoleBn,
   ...roadBn,
   ...adviceBn,
   ...calendarBn,

@@ -17,6 +17,7 @@ import { workspaceUiFr } from "./workspace-ui/fr";
 import { pluginCodeFr } from "./plugin-code/fr";
 import { populationFr } from "./population/fr";
 import { resultsFr } from "./results/fr";
+import { consoleFr } from "./console/fr";
 import { pluginsFr } from "./plugins/fr";
 import { mapLayersFr } from "./map-layers/fr";
 import { streetPhotosFr } from "./street-photos/fr";
@@ -610,6 +611,7 @@ export const fr: Messages = {
   ...pluginCodeFr,
   ...populationFr,
   ...resultsFr,
+  ...consoleFr,
   ...roadFr,
   ...adviceFr,
   ...calendarFr,

@@ -17,6 +17,7 @@ import { workspaceUiNl } from "./workspace-ui/nl";
 import { pluginCodeNl } from "./plugin-code/nl";
 import { populationNl } from "./population/nl";
 import { resultsNl } from "./results/nl";
+import { consoleNl } from "./console/nl";
 import { pluginsNl } from "./plugins/nl";
 import { mapLayersNl } from "./map-layers/nl";
 import { streetPhotosNl } from "./street-photos/nl";
@@ -607,6 +608,7 @@ export const nl: Messages = {
   ...pluginCodeNl,
   ...populationNl,
   ...resultsNl,
+  ...consoleNl,
   ...roadNl,
   ...adviceNl,
   ...calendarNl,

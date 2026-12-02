@@ -17,6 +17,7 @@ import { workspaceUiKo } from "./workspace-ui/ko";
 import { pluginCodeKo } from "./plugin-code/ko";
 import { populationKo } from "./population/ko";
 import { resultsKo } from "./results/ko";
+import { consoleKo } from "./console/ko";
 import { pluginsKo } from "./plugins/ko";
 import { mapLayersKo } from "./map-layers/ko";
 import { streetPhotosKo } from "./street-photos/ko";
@@ -592,6 +593,7 @@ export const ko: Messages = {
   ...pluginCodeKo,
   ...populationKo,
   ...resultsKo,
+  ...consoleKo,
   ...roadKo,
   ...adviceKo,
   ...calendarKo,

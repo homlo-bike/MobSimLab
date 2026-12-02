@@ -17,6 +17,7 @@ import { workspaceUiTr } from "./workspace-ui/tr";
 import { pluginCodeTr } from "./plugin-code/tr";
 import { populationTr } from "./population/tr";
 import { resultsTr } from "./results/tr";
+import { consoleTr } from "./console/tr";
 import { pluginsTr } from "./plugins/tr";
 import { mapLayersTr } from "./map-layers/tr";
 import { streetPhotosTr } from "./street-photos/tr";
@@ -602,6 +603,7 @@ export const tr: Messages = {
   ...pluginCodeTr,
   ...populationTr,
   ...resultsTr,
+  ...consoleTr,
   ...roadTr,
   ...adviceTr,
   ...calendarTr,

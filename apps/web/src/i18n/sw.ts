@@ -17,6 +17,7 @@ import { workspaceUiSw } from "./workspace-ui/sw";
 import { pluginCodeSw } from "./plugin-code/sw";
 import { populationSw } from "./population/sw";
 import { resultsSw } from "./results/sw";
+import { consoleSw } from "./console/sw";
 import { pluginsSw } from "./plugins/sw";
 import { mapLayersSw } from "./map-layers/sw";
 import { streetPhotosSw } from "./street-photos/sw";
@@ -602,6 +603,7 @@ export const sw: Messages = {
   ...pluginCodeSw,
   ...populationSw,
   ...resultsSw,
+  ...consoleSw,
   ...roadSw,
   ...adviceSw,
   ...calendarSw,

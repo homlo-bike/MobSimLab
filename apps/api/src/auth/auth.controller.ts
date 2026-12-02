@@ -28,6 +28,7 @@ import { AuthService } from "./auth.service";
 import { describeOidcError, OidcNotConfiguredError, OidcService } from "./oidc.service";
 import { PictureService, pictureUrl } from "./picture.service";
 import { ABSOLUTE_MS, hashToken, type MslRequest, SessionService } from "./session.service";
+import { LOG_LEVELS } from "../logging/logger";
 
 /** The project layers a person could keep shown on every map tab before the layer list (still read, then ignored). */
 export const PINNED_LAYERS = [
@@ -85,10 +86,14 @@ export const preferencesBody = z.strictObject({
     .array(z.enum(["tool", "suggestion", "warning", "system", "error", "agent"]))
     .max(6)
     .optional(),
+  /** Show the server's and the browser's log lines in the console (off when absent), and the browser's level. */
+  consoleLogs: z.boolean().optional(),
+  webLogLevel: z.enum(LOG_LEVELS).optional(),
   /**
    * Per project (by id), the person's map layer list (web `map/layerStack.ts`): the layers' order top first, which
-   * are switched on or off, their opacity, the imagery's blend mode and the day of daily imagery. Sent whole when changed. Before the layer
-   * list it was the project layers kept shown on every map tab, which is still read (and then ignored).
+   * are switched on or off, their opacity, the imagery's blend mode and the day of daily imagery. Sent whole when
+   * changed. Before the layer list it was the project layers kept shown on every map tab, which is still read (and
+   * then ignored).
    */
   mapLayers: z
     .record(z.uuid(), z.union([z.array(z.enum(PINNED_LAYERS)).max(PINNED_LAYERS.length), layerStack]))

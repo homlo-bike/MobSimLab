@@ -17,6 +17,7 @@ import { workspaceUiDe } from "./workspace-ui/de";
 import { pluginCodeDe } from "./plugin-code/de";
 import { populationDe } from "./population/de";
 import { resultsDe } from "./results/de";
+import { consoleDe } from "./console/de";
 import { pluginsDe } from "./plugins/de";
 import { mapLayersDe } from "./map-layers/de";
 import { streetPhotosDe } from "./street-photos/de";
@@ -613,6 +614,7 @@ export const de: Messages = {
   ...pluginCodeDe,
   ...populationDe,
   ...resultsDe,
+  ...consoleDe,
   ...roadDe,
   ...adviceDe,
   ...calendarDe,

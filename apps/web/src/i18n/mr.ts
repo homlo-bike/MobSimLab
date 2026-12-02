@@ -17,6 +17,7 @@ import { workspaceUiMr } from "./workspace-ui/mr";
 import { pluginCodeMr } from "./plugin-code/mr";
 import { populationMr } from "./population/mr";
 import { resultsMr } from "./results/mr";
+import { consoleMr } from "./console/mr";
 import { pluginsMr } from "./plugins/mr";
 import { mapLayersMr } from "./map-layers/mr";
 import { streetPhotosMr } from "./street-photos/mr";
@@ -597,6 +598,7 @@ export const mr: Messages = {
   ...pluginCodeMr,
   ...populationMr,
   ...resultsMr,
+  ...consoleMr,
   ...roadMr,
   ...adviceMr,
   ...calendarMr,

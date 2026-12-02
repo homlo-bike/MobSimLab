@@ -1,5 +1,7 @@
 import {
   createContext,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
   useCallback,
   useContext,
@@ -11,13 +13,23 @@ import {
   useState,
 } from "react";
 import { tNow, useI18n } from "../i18n/i18n";
+import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger";
 import type { MessageKey } from "../i18n/messages";
 import { CheckList, useCheckCounts } from "./CheckList";
 import { type CommentNoticeProps, CommentNoticeList } from "./CommentNoticeList";
 
 /** The kinds of message the console shows, in the order App settings lists them. */
 export const CONSOLE_KINDS = ["tool", "suggestion", "warning", "system", "error", "agent"] as const;
-export type ConsoleKind = (typeof CONSOLE_KINDS)[number];
+/** A kind of message App settings lets the planner pick. */
+export type MessageKind = (typeof CONSOLE_KINDS)[number];
+/** A kind of console line: a message, or a log line of the server or the web app (App settings → Show logs). */
+export type ConsoleKind = MessageKind | "log";
+
+/** Where a log line was written, and at what level. */
+export interface LogMark {
+  origin: "web" | "server";
+  level: WebLogLevel;
+}
 
 /** One line of the console. */
 export interface ConsoleEntry {
@@ -32,6 +44,8 @@ export interface ConsoleEntry {
   times: number;
   /** A notice that holds while its condition does (useConsoleNotice): its key, for its buttons. */
   notice?: string;
+  /** A log line's origin and level. */
+  log?: LogMark;
 }
 
 /** A button on a console line, such as Recalculate: shown while the line's notice holds. */
@@ -52,13 +66,17 @@ interface Standing {
 const KEEP = 300;
 /** How often the console asks the server what connected agents did. */
 const AGENT_POLL_MS = 20_000;
+/** How often the console asks the server for its new log lines, while logs are shown. */
+const LOG_POLL_MS = 3_000;
+/** The server's lines shown when the console starts following them; older ones are left out. */
+const LOG_BACKLOG = 20;
 
 interface Store {
   /** The console is switched on in App settings: the tools send their messages here instead of over the map. */
   on: boolean;
   kinds: ReadonlySet<ConsoleKind>;
   entries: readonly ConsoleEntry[];
-  post: (kind: ConsoleKind, source: string, text: string) => void;
+  post: (kind: ConsoleKind, source: string, text: string, log?: LogMark) => void;
   clear: () => void;
   /** The notices that hold now, by key. */
   standing: ReadonlyMap<string, Standing>;
@@ -76,30 +94,43 @@ const OFF: Pick<Store, "on" | "post" | "kinds"> = { on: false, post: () => {}, k
  * Purpose: keep the messages of the map tools and connected agents for the message console (App settings), so
  * they stay readable after they change instead of floating over the map. The history lasts while the page is
  * open, across projects and tabs.
- * Inputs: whether the console is on, the kinds it shows (all when absent), and whether to follow what the
- * person's AI agents do (they may use agents and the console shows that kind).
+ * Inputs: whether the console is on, the kinds it shows (all when absent), whether to follow what the
+ * person's AI agents do (they may use agents and the console shows that kind), and whether it shows the log
+ * lines of the server and the web app (off when absent).
  */
 export function MessageConsoleProvider({
   on,
   kinds,
   agents,
+  logs = false,
   children,
 }: {
   on: boolean;
-  kinds: readonly ConsoleKind[] | undefined;
+  kinds: readonly MessageKind[] | undefined;
   agents: boolean;
+  logs?: boolean;
   children: ReactNode;
 }) {
   const [entries, setEntries] = useState<readonly ConsoleEntry[]>([]);
   const next = useRef(1);
-  const post = useCallback((kind: ConsoleKind, source: string, text: string) => {
+  const post = useCallback((kind: ConsoleKind, source: string, text: string, log?: LogMark) => {
     const at = Date.now();
     setEntries((prev) => {
       const last = prev[prev.length - 1];
       // The same message again (a tool picked twice, the same click refused twice) adds up on its line.
-      if (last && last.kind === kind && last.source === source && last.text === text)
+      if (
+        last &&
+        last.kind === kind &&
+        last.source === source &&
+        last.text === text &&
+        last.log?.origin === log?.origin &&
+        last.log?.level === log?.level
+      )
         return [...prev.slice(0, -1), { ...last, at, times: last.times + 1 }];
-      const added = [...prev, { id: next.current++, at, kind, source, text, times: 1 }];
+      const added = [
+        ...prev,
+        { id: next.current++, at, kind, source, text, times: 1, ...(log ? { log } : {}) },
+      ];
       return added.length > KEEP ? added.slice(added.length - KEEP) : added;
     });
   }, []);
@@ -134,9 +165,10 @@ export function MessageConsoleProvider({
       ),
     [],
   );
-  const kindsKey = (kinds ?? CONSOLE_KINDS).join();
+  const kindsKey = (kinds ?? CONSOLE_KINDS).join() + (logs ? ",log" : "");
   const shown = useMemo(
-    () => new Set(CONSOLE_KINDS.filter((k) => kindsKey.split(",").includes(k))),
+    () =>
+      new Set<ConsoleKind>([...CONSOLE_KINDS, "log" as const].filter((k) => kindsKey.split(",").includes(k))),
     [kindsKey],
   );
   const store = useMemo(
@@ -156,6 +188,7 @@ export function MessageConsoleProvider({
   return (
     <ConsoleContext.Provider value={store}>
       {on && agents && shown.has("agent") && <AgentActivity post={post} />}
+      {on && logs && <LogFeed post={post} />}
       {children}
     </ConsoleContext.Provider>
   );
@@ -316,6 +349,85 @@ function AgentActivity({ post }: { post: Store["post"] }) {
   return null;
 }
 
+/** One line of the server's log, as `GET /api/logs/recent` gives it. */
+interface ServerLogLine {
+  seq: number;
+  level: WebLogLevel;
+  origin: string;
+  module: string | null;
+  message: string;
+}
+
+/**
+ * Purpose: show the log lines of the web app (at its level, App settings) and of the server (at the server's
+ * level; an administrator sees every line, others the lines of their own requests) in the console, so a planner
+ * can debug the server from the browser. Starts with the server's latest lines; stops asking the server when it
+ * says no.
+ */
+function LogFeed({ post }: { post: Store["post"] }) {
+  useEffect(() => {
+    // A line may be written while the page draws: it is posted just after.
+    let waiting: WebLogEntry[] = [];
+    let flush = 0;
+    const stop = onWebLog((e) => {
+      waiting.push(e);
+      flush ||= window.setTimeout(() => {
+        flush = 0;
+        const lines = waiting;
+        waiting = [];
+        for (const l of lines) post("log", l.module ?? "web", l.message, { origin: "web", level: l.level });
+      }, 0);
+    });
+    return () => {
+      stop();
+      window.clearTimeout(flush);
+    };
+  }, [post]);
+  useEffect(() => {
+    let after: number | null = null;
+    let timer = 0;
+    let alive = true;
+    const ask = async () => {
+      if (typeof document === "undefined" || !document.hidden || after === null) {
+        try {
+          const res = await fetch(`/api/logs/recent${after !== null ? `?after=${after}` : ""}`, {
+            credentials: "same-origin",
+          });
+          // Signed out, not allowed, or a server without the endpoint (the static viewer): stop asking.
+          if (res.status === 401 || res.status === 403 || res.status === 404) return;
+          if (res.ok) {
+            const r = (await res.json()) as { latest: number; items: ServerLogLine[] };
+            if (!alive) return;
+            const items = after === null ? r.items.slice(-LOG_BACKLOG) : r.items;
+            for (const l of items)
+              post("log", l.module ?? l.origin, l.message, { origin: "server", level: l.level });
+            after = r.latest;
+          }
+        } catch {
+          // Offline for a moment: ask again later.
+        }
+      }
+      if (alive) timer = window.setTimeout(() => void ask(), LOG_POLL_MS);
+    };
+    void ask();
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [post]);
+  return null;
+}
+
+/** The colour of a log line's level. */
+const LEVEL_INK: Record<WebLogLevel, string> = {
+  trace: "text-slate-500",
+  debug: "text-slate-600",
+  info: "text-teal-800",
+  warn: "text-amber-800",
+  error: "text-red-700",
+  critical: "text-red-800",
+};
+
 const TAG: Record<ConsoleKind, { label: MessageKey; dot: string; ink: string }> = {
   tool: { label: "console.tag.tool", dot: "bg-slate-500", ink: "text-slate-700" },
   suggestion: { label: "console.tag.suggestion", dot: "bg-blue-700", ink: "text-blue-800" },
@@ -323,10 +435,29 @@ const TAG: Record<ConsoleKind, { label: MessageKey; dot: string; ink: string }> 
   system: { label: "console.tag.system", dot: "bg-slate-900", ink: "text-slate-900" },
   error: { label: "console.tag.error", dot: "bg-red-600", ink: "text-red-700" },
   agent: { label: "console.tag.agent", dot: "bg-violet-600", ink: "text-violet-700" },
+  log: { label: "console.tag.log", dot: "bg-teal-700", ink: "text-teal-800" },
 };
 
 const OPEN_KEY = "mobsimlab.console.open";
 const TAB_KEY = "mobsimlab.console.tab";
+const HEIGHT_KEY = "mobsimlab.console.height";
+/** The console's height when it opens the first time, and the least and most it can be dragged to, px. */
+export const CONSOLE_HEIGHT = 208;
+const MIN_HEIGHT = 96;
+/** The most of the space above it the console can take: the map or the tab keeps the rest. */
+const MAX_SHARE = 0.85;
+/** How far one press of an arrow key moves the console's edge, px. */
+const HEIGHT_STEP = 24;
+
+/** Purpose: the console's height as it was left, px. */
+function storedHeight(): number {
+  try {
+    const v = Number(localStorage.getItem(HEIGHT_KEY));
+    return Number.isFinite(v) && v >= MIN_HEIGHT ? v : CONSOLE_HEIGHT;
+  } catch {
+    return CONSOLE_HEIGHT;
+  }
+}
 type Tab = "messages" | "checks" | "comments";
 
 function storedTab(): Tab {
@@ -356,7 +487,8 @@ function storedOpen(): boolean {
 
 /**
  * Purpose: the message console docked under the map: the messages of the kinds chosen in App settings, newest at
- * the bottom, with the time, kind and source of each. Clear empties it; the arrow folds it to its header line.
+ * the bottom, with the time, kind and source of each. Clear empties it; the arrow folds it to its header line; its
+ * top edge is dragged (or moved with the arrow keys) to make it taller or shorter, and the height is kept.
  * A Checks tab lists the live checks of every tool and a Comments tab the new comments (`comments`, left out where
  * there are none to follow).
  * Renders nothing while the console is off.
@@ -365,6 +497,8 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
   const { t, tn, language } = useI18n();
   const store = useContext(ConsoleContext);
   const [open, setOpen] = useState(storedOpen);
+  const [height, setHeight] = useState(storedHeight);
+  const box = useRef<HTMLElement>(null);
   const [picked, setPicked] = useState(storedTab);
   const tab: Tab = picked === "comments" && !comments ? "messages" : picked;
   const fresh = comments?.notices.total ?? 0;
@@ -391,6 +525,50 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
       remember(OPEN_KEY, "1");
     }
   };
+  // The most the console can be: a share of the space it and what is above it have.
+  const tallest = () => {
+    const room = box.current?.parentElement?.clientHeight ?? 0;
+    return room > 0 ? Math.max(MIN_HEIGHT, Math.floor(room * MAX_SHARE)) : Number.POSITIVE_INFINITY;
+  };
+  const resize = (h: number) => {
+    const next = Math.round(Math.min(tallest(), Math.max(MIN_HEIGHT, h)));
+    setHeight(next);
+    remember(HEIGHT_KEY, String(next));
+  };
+  const drag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const handle = e.currentTarget;
+    const startY = e.clientY;
+    const startH = box.current?.getBoundingClientRect().height ?? height;
+    handle.setPointerCapture?.(e.pointerId);
+    const move = (m: PointerEvent) => resize(startH + (startY - m.clientY));
+    const up = () => {
+      handle.removeEventListener("pointermove", move);
+      handle.removeEventListener("pointerup", up);
+      handle.removeEventListener("pointercancel", up);
+    };
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("pointerup", up);
+    handle.addEventListener("pointercancel", up);
+  };
+  const keyResize = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const by =
+      e.key === "ArrowUp"
+        ? HEIGHT_STEP
+        : e.key === "ArrowDown"
+          ? -HEIGHT_STEP
+          : e.key === "PageUp"
+            ? 4 * HEIGHT_STEP
+            : e.key === "PageDown"
+              ? -4 * HEIGHT_STEP
+              : 0;
+    if (e.key === "Home") resize(MIN_HEIGHT);
+    else if (e.key === "End") resize(tallest());
+    else if (by) resize(height + by);
+    else return;
+    e.preventDefault();
+  };
   const problems = checks.errors + checks.warnings;
   const tabClass = (on: boolean) =>
     `inline-flex min-h-8 items-center gap-1.5 rounded px-2 text-sm font-semibold ${on ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:bg-slate-100"}`;
@@ -403,10 +581,27 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
     });
   return (
     <section
+      ref={box}
       aria-label={t("console.title")}
       data-testid="message-console"
-      className={`flex shrink-0 flex-col border-t border-slate-300 bg-white ${open ? "h-52 max-h-[40%]" : ""}`}
+      className={`relative flex shrink-0 flex-col border-t border-slate-300 bg-white ${open ? "max-h-[85%]" : ""}`}
+      style={open ? { height } : undefined}
     >
+      {open && (
+        <div
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label={t("console.resize")}
+          title={t("console.resize")}
+          aria-valuemin={MIN_HEIGHT}
+          aria-valuenow={height}
+          tabIndex={0}
+          data-testid="console-resize"
+          className="absolute inset-x-0 -top-1.5 z-10 h-3 cursor-row-resize touch-none focus-visible:bg-blue-500/40 hover:bg-blue-500/20"
+          onPointerDown={drag}
+          onKeyDown={keyResize}
+        />
+      )}
       <div className="flex min-h-9 shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50 ps-3 pe-1 text-sm">
         <div role="tablist" aria-label={t("console.title")} className="-ms-2 flex items-center gap-1">
           <button
@@ -544,10 +739,21 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
                 </span>
                 <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${tag.ink}`}>
                   <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${tag.dot}`} />
-                  {t(tag.label)}
+                  {e.log ? (
+                    <>
+                      {t(e.log.origin === "server" ? "console.tag.serverLog" : "console.tag.webLog")}
+                      <span className={`font-mono ${LEVEL_INK[e.log.level] ?? ""}`}>
+                        {e.log.level.toUpperCase()}
+                      </span>
+                    </>
+                  ) : (
+                    t(tag.label)
+                  )}
                 </span>
                 <span className="hidden truncate text-slate-500 sm:block">{e.source}</span>
-                <span className="col-span-2 text-slate-800 sm:col-span-1">
+                <span
+                  className={`col-span-2 text-slate-800 sm:col-span-1 ${e.log ? "font-mono text-xs break-all whitespace-pre-wrap" : ""}`}
+                >
                   {e.text}
                   {e.times > 1 && (
                     <span className="ms-1.5 text-xs text-slate-500 tabular-nums">×{e.times}</span>

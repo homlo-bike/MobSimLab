@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  type ConsoleKind,
+  type MessageKind,
   MessageConsole,
   MessageConsoleProvider,
   useConsoleMessage,
@@ -27,7 +27,7 @@ function Tool({ hint }: { hint: string | null }) {
   );
 }
 
-function page(on: boolean, hint: string | null, kinds?: ConsoleKind[]) {
+function page(on: boolean, hint: string | null, kinds?: MessageKind[]) {
   return (
     <MessageConsoleProvider on={on} kinds={kinds} agents={false}>
       <Tool hint={hint} />
@@ -151,7 +151,7 @@ describe("message console", () => {
       ]);
       return null;
     }
-    const at = (on: boolean, stale: boolean, kinds?: ConsoleKind[]) => (
+    const at = (on: boolean, stale: boolean, kinds?: MessageKind[]) => (
       <MessageConsoleProvider on={on} kinds={kinds} agents={false}>
         <Notice stale={stale} />
         <MessageConsole />

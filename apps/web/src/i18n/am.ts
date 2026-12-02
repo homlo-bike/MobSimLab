@@ -17,6 +17,7 @@ import { workspaceUiAm } from "./workspace-ui/am";
 import { pluginCodeAm } from "./plugin-code/am";
 import { populationAm } from "./population/am";
 import { resultsAm } from "./results/am";
+import { consoleAm } from "./console/am";
 import { pluginsAm } from "./plugins/am";
 import { mapLayersAm } from "./map-layers/am";
 import { streetPhotosAm } from "./street-photos/am";
@@ -585,6 +586,7 @@ export const am: Messages = {
   ...pluginCodeAm,
   ...populationAm,
   ...resultsAm,
+  ...consoleAm,
   ...roadAm,
   ...adviceAm,
   ...calendarAm,

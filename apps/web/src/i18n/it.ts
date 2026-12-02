@@ -17,6 +17,7 @@ import { workspaceUiIt } from "./workspace-ui/it";
 import { pluginCodeIt } from "./plugin-code/it";
 import { populationIt } from "./population/it";
 import { resultsIt } from "./results/it";
+import { consoleIt } from "./console/it";
 import { pluginsIt } from "./plugins/it";
 import { mapLayersIt } from "./map-layers/it";
 import { streetPhotosIt } from "./street-photos/it";
@@ -602,6 +603,7 @@ export const it: Messages = {
   ...pluginCodeIt,
   ...populationIt,
   ...resultsIt,
+  ...consoleIt,
   ...roadIt,
   ...adviceIt,
   ...calendarIt,

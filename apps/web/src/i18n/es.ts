@@ -17,6 +17,7 @@ import { workspaceUiEs } from "./workspace-ui/es";
 import { pluginCodeEs } from "./plugin-code/es";
 import { populationEs } from "./population/es";
 import { resultsEs } from "./results/es";
+import { consoleEs } from "./console/es";
 import { pluginsEs } from "./plugins/es";
 import { mapLayersEs } from "./map-layers/es";
 import { streetPhotosEs } from "./street-photos/es";
@@ -606,6 +607,7 @@ export const es: Messages = {
   ...pluginCodeEs,
   ...populationEs,
   ...resultsEs,
+  ...consoleEs,
   ...roadEs,
   ...adviceEs,
   ...calendarEs,

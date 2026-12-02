@@ -17,6 +17,7 @@ import { workspaceUiUz } from "./workspace-ui/uz";
 import { pluginCodeUz } from "./plugin-code/uz";
 import { populationUz } from "./population/uz";
 import { resultsUz } from "./results/uz";
+import { consoleUz } from "./console/uz";
 import { pluginsUz } from "./plugins/uz";
 import { mapLayersUz } from "./map-layers/uz";
 import { streetPhotosUz } from "./street-photos/uz";
@@ -608,6 +609,7 @@ export const uz: Messages = {
   ...pluginCodeUz,
   ...populationUz,
   ...resultsUz,
+  ...consoleUz,
   ...roadUz,
   ...adviceUz,
   ...calendarUz,

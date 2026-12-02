@@ -17,6 +17,7 @@ import { workspaceUiFa } from "./workspace-ui/fa";
 import { pluginCodeFa } from "./plugin-code/fa";
 import { populationFa } from "./population/fa";
 import { resultsFa } from "./results/fa";
+import { consoleFa } from "./console/fa";
 import { pluginsFa } from "./plugins/fa";
 import { mapLayersFa } from "./map-layers/fa";
 import { streetPhotosFa } from "./street-photos/fa";
@@ -597,6 +598,7 @@ export const fa: Messages = {
   ...pluginCodeFa,
   ...populationFa,
   ...resultsFa,
+  ...consoleFa,
   ...roadFa,
   ...adviceFa,
   ...calendarFa,

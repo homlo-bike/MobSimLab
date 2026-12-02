@@ -17,6 +17,7 @@ import { workspaceUiAr } from "./workspace-ui/ar";
 import { pluginCodeAr } from "./plugin-code/ar";
 import { populationAr } from "./population/ar";
 import { resultsAr } from "./results/ar";
+import { consoleAr } from "./console/ar";
 import { pluginsAr } from "./plugins/ar";
 import { mapLayersAr } from "./map-layers/ar";
 import { streetPhotosAr } from "./street-photos/ar";
@@ -589,6 +590,7 @@ export const ar: Messages = {
   ...pluginCodeAr,
   ...populationAr,
   ...resultsAr,
+  ...consoleAr,
   ...roadAr,
   ...adviceAr,
   ...calendarAr,
