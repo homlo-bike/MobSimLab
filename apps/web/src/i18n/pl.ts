@@ -17,6 +17,7 @@ import { workspaceUiPl } from "./workspace-ui/pl";
 import { pluginCodePl } from "./plugin-code/pl";
 import { populationPl } from "./population/pl";
 import { resultsPl } from "./results/pl";
+import { consolePl } from "./console/pl";
 import { pluginsPl } from "./plugins/pl";
 import { streetPhotosPl } from "./street-photos/pl";
 import { pluginAdminPl } from "./plugin-admin/pl";
@@ -613,6 +614,7 @@ export const pl: Messages = {
   ...pluginCodePl,
   ...populationPl,
   ...resultsPl,
+  ...consolePl,
   ...roadPl,
   ...advicePl,
   ...calendarPl,

@@ -17,6 +17,7 @@ import { workspaceUiPt } from "./workspace-ui/pt";
 import { pluginCodePt } from "./plugin-code/pt";
 import { populationPt } from "./population/pt";
 import { resultsPt } from "./results/pt";
+import { consolePt } from "./console/pt";
 import { pluginsPt } from "./plugins/pt";
 import { streetPhotosPt } from "./street-photos/pt";
 import { pluginAdminPt } from "./plugin-admin/pt";
@@ -615,6 +616,7 @@ export const pt: Messages = {
   ...pluginCodePt,
   ...populationPt,
   ...resultsPt,
+  ...consolePt,
   ...roadPt,
   ...advicePt,
   ...calendarPt,

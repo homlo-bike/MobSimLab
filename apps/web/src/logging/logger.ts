@@ -119,13 +119,63 @@ export function setLogSession(token: string | null): void {
   }
 }
 
+/** Levels, least severe first. */
+export const WEB_LOG_LEVELS: readonly WebLogLevel[] = ["trace", "debug", "info", "warn", "error", "critical"];
+
+/** Entries below this level are kept in the browser (the message console) and not sent to the API. */
+const SENT_FROM = WEB_LOG_LEVELS.indexOf("info");
+
+/** Whoever follows the entries as they are written (the message console). */
+const listeners = new Set<(entry: WebLogEntry) => void>();
+
+/** Purpose: hand an entry to the console and, from INFO on, to the API. */
+function written(label: string, ev: LogEvent): void {
+  // Pino hands every entry from the transmit level on, whatever the logger's level: those below it are dropped.
+  if (
+    WEB_LOG_LEVELS.indexOf(label === "fatal" ? "critical" : (label as WebLogLevel)) <
+    WEB_LOG_LEVELS.indexOf(webLogLevel())
+  )
+    return;
+  const entry = toEntry(label, ev);
+  for (const f of listeners) {
+    try {
+      f(entry);
+    } catch {
+      // A listener that fails must not stop the logging.
+    }
+  }
+  if (WEB_LOG_LEVELS.indexOf(entry.level) >= SENT_FROM) enqueue(entry);
+}
+
 const base = pino({
   level: "info",
   browser: {
     asObject: true,
-    transmit: { level: "info", send: (level, ev) => enqueue(toEntry(level, ev)) },
+    transmit: { level: "trace", send: written },
   },
 });
+
+/**
+ * Purpose: set the lowest level the web app writes (App settings → Message console). Entries below INFO are
+ * only shown in the console; the API still takes INFO and above.
+ */
+export function setWebLogLevel(level: WebLogLevel): void {
+  base.level = level === "critical" ? "fatal" : level;
+}
+
+/** Purpose: the lowest level the web app writes now. */
+export function webLogLevel(): WebLogLevel {
+  return base.level === "fatal" ? "critical" : (base.level as WebLogLevel);
+}
+
+/**
+ * Purpose: follow the entries the web app writes at its level, as they are written.
+ * Output: a function that stops following.
+ */
+export function onWebLog(listener: (entry: WebLogEntry) => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
 
 /** A logger with the MobSimLab level names. */
 export interface WebLogger {
@@ -142,18 +192,22 @@ export interface WebLogger {
  * Inputs: module name (and optionally the open project). Output: the logger.
  */
 export function getLogger(module: string, projectId?: string): WebLogger {
-  const l = base.child(projectId ? { module, projectId } : { module });
+  const bindings = projectId ? { module, projectId } : { module };
+  // A child is made for each entry, so it writes at the level set now (setWebLogLevel), not the level it had
+  // when it was made.
   const call =
-    (fn: (...a: never[]) => void) =>
-    (...args: unknown[]) =>
-      (fn as (...a: unknown[]) => void).apply(l, args);
+    (level: "trace" | "debug" | "info" | "warn" | "error" | "fatal") =>
+    (...args: unknown[]) => {
+      const l = base.child(bindings);
+      (l[level] as (...a: unknown[]) => void).apply(l, args);
+    };
   return {
-    trace: call(l.trace),
-    debug: call(l.debug),
-    info: call(l.info),
-    warn: call(l.warn),
-    error: call(l.error),
-    critical: call(l.fatal),
+    trace: call("trace"),
+    debug: call("debug"),
+    info: call("info"),
+    warn: call("warn"),
+    error: call("error"),
+    critical: call("fatal"),
   };
 }
 

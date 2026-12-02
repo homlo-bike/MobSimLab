@@ -17,6 +17,7 @@ import { adviceEn } from "./advice/en";
 import { calendarEn } from "./calendar/en";
 import { populationEn } from "./population/en";
 import { resultsEn } from "./results/en";
+import { consoleEn } from "./console/en";
 import { pluginsEn } from "./plugins";
 import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
@@ -608,6 +609,7 @@ export const en = {
   ...calendarEn,
   ...populationEn,
   ...resultsEn,
+  ...consoleEn,
   ...pluginsEn,
   ...streetPhotosEn,
   ...pluginAdminEn,

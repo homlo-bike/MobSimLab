@@ -17,6 +17,7 @@ import { workspaceUiZh } from "./workspace-ui/zh";
 import { pluginCodeZh } from "./plugin-code/zh";
 import { populationZh } from "./population/zh";
 import { resultsZh } from "./results/zh";
+import { consoleZh } from "./console/zh";
 import { pluginsZh } from "./plugins/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
@@ -586,6 +587,7 @@ export const zh: Messages = {
   ...pluginCodeZh,
   ...populationZh,
   ...resultsZh,
+  ...consoleZh,
   ...roadZh,
   ...adviceZh,
   ...calendarZh,

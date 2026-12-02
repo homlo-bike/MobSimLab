@@ -17,6 +17,7 @@ import { workspaceUiTe } from "./workspace-ui/te";
 import { pluginCodeTe } from "./plugin-code/te";
 import { populationTe } from "./population/te";
 import { resultsTe } from "./results/te";
+import { consoleTe } from "./console/te";
 import { pluginsTe } from "./plugins/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
@@ -609,6 +610,7 @@ export const te: Messages = {
   ...pluginCodeTe,
   ...populationTe,
   ...resultsTe,
+  ...consoleTe,
   ...roadTe,
   ...adviceTe,
   ...calendarTe,

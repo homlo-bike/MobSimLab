@@ -28,6 +28,7 @@ import { AuthService } from "./auth.service";
 import { describeOidcError, OidcNotConfiguredError, OidcService } from "./oidc.service";
 import { PictureService, pictureUrl } from "./picture.service";
 import { ABSOLUTE_MS, hashToken, type MslRequest, SessionService } from "./session.service";
+import { LOG_LEVELS } from "../logging/logger";
 
 /** The project layers a person can keep shown on every map tab (web `PINNED_LAYERS`). */
 export const PINNED_LAYERS = [
@@ -60,6 +61,9 @@ export const preferencesBody = z.strictObject({
     .array(z.enum(["tool", "suggestion", "warning", "system", "error", "agent"]))
     .max(6)
     .optional(),
+  /** Show the server's and the browser's log lines in the console (off when absent), and the browser's level. */
+  consoleLogs: z.boolean().optional(),
+  webLogLevel: z.enum(LOG_LEVELS).optional(),
   /** Per project (by id), the project layers the person keeps shown on every map tab. Sent whole when changed. */
   mapLayers: z
     .record(z.uuid(), z.array(z.enum(PINNED_LAYERS)).max(PINNED_LAYERS.length))

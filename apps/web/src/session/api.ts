@@ -1,5 +1,6 @@
 import type { PinnedLayer } from "../map/pinnedLayers";
-import type { ConsoleKind } from "../shell/messageConsole";
+import type { WebLogLevel } from "../logging/logger";
+import type { MessageKind } from "../shell/messageConsole";
 import { withApiMsg } from "../i18n/engine";
 /** What `GET /api/auth/me` returns. */
 export interface Me {
@@ -38,7 +39,11 @@ export interface Preferences {
   /** Show the message console, where the app says everything it has to say (on when absent). */
   messageConsole?: boolean;
   /** The kinds of message the console shows; all when absent. */
-  consoleKinds?: ConsoleKind[];
+  consoleKinds?: MessageKind[];
+  /** Show the log lines of the server and of the web app in the console (off when absent). */
+  consoleLogs?: boolean;
+  /** The lowest level the web app logs at (INFO when absent). */
+  webLogLevel?: WebLogLevel;
   /** Per project (by id), the project layers kept shown on every map tab. */
   mapLayers?: Record<string, PinnedLayer[]>;
 }

@@ -17,6 +17,7 @@ import { workspaceUiKk } from "./workspace-ui/kk";
 import { pluginCodeKk } from "./plugin-code/kk";
 import { populationKk } from "./population/kk";
 import { resultsKk } from "./results/kk";
+import { consoleKk } from "./console/kk";
 import { pluginsKk } from "./plugins/kk";
 import { streetPhotosKk } from "./street-photos/kk";
 import { pluginAdminKk } from "./plugin-admin/kk";
@@ -612,6 +613,7 @@ export const kk: Messages = {
   ...pluginCodeKk,
   ...populationKk,
   ...resultsKk,
+  ...consoleKk,
   ...roadKk,
   ...adviceKk,
   ...calendarKk,
