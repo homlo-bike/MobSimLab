@@ -186,7 +186,12 @@ describe.each(PROJECTS)("$name", (project) => {
   };
 
   /** Purpose: a street line's route: its legs as routed, and the way from each stop's bay onto the road. */
+  const routes = new Map<string, PathIndex | null>();
   const routeOf = (name: string): PathIndex | null => {
+    if (!routes.has(name)) routes.set(name, buildRoute(name));
+    return routes.get(name)!;
+  };
+  const buildRoute = (name: string): PathIndex | null => {
     const line = streets.find((l) => l.name === name);
     if (!line) return null;
     const v = line.view;
