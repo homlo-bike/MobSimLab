@@ -359,6 +359,13 @@ export const editorsFr = {
     "Cliquez sur une voie pour placer un aiguillage (double bifurcation sur voie double), puis dessinez la branche.",
   "rail.hint.branch":
     "Dessinez maintenant la branche du nouvel aiguillage : cliquez là où elle va, double-cliquez pour terminer. Cliquez de nouveau sur la même voie pour placer un autre aiguillage ; Échap garde l'aiguillage sans branche.",
+  "rail.single.title": "Tronçons à voie unique",
+  "rail.single.add": "Ajouter un tronçon à voie unique",
+  "rail.single.from": "de (m)",
+  "rail.single.to": "à (m)",
+  "rail.single.remove": "Supprimer ce tronçon",
+  "rail.single.hint":
+    "Partie de la double voie construite en une seule voie que les trains empruntent dans les deux sens, comme un pont étroit. Une communication à chaque extrémité relie les deux voies ; le tronçon reste à une longueur de communication des extrémités de la voie.",
   "rail.hint.crossover": "Cliquez sur une voie double pour placer une communication.",
   "rail.hint.signal": "Cliquez sur une voie pour placer un signal. F retourne le signal sélectionné.",
   "rail.hint.pan": "Faites glisser pour déplacer la carte.",
@@ -437,6 +444,7 @@ export const editorsFr = {
   "street.reliabilityFacts": "{mixed} dans la circulation des axes principaux · {lanes} en couloir bus",
   "street.reliabilityDelay":
     "environ {min} min du temps de parcours sont du retard dû à la circulation en pointe",
+  "street.directness": "Rectitude",
   "street.inTrafficOn": "Dans la circulation sur {streets}.",
   "street.giveBusLane": "Donnez à ces rues un couloir bus séparé de la circulation, dans l’onglet SIG.",
   "street.untitled": "Ligne sans nom",
@@ -460,6 +468,9 @@ export const editorsFr = {
   "street.deletePoint": "Supprimer le point {n}",
   "street.delete": "Supprimer",
   "street.sideSwitch": "Changer de côté",
+  "street.stopDesign": "Type d’arrêt",
+  "street.stopDesign.curbside": "En ligne",
+  "street.stopDesign.bay": "Encoche de bus",
   "street.sideAdds": "Desservir cet arrêt depuis l’autre trottoir ajoute {length}.",
   "street.sideSaves": "Desservir cet arrêt depuis l’autre trottoir fait gagner {length}.",
   "street.backTo1": "retour au point 1",

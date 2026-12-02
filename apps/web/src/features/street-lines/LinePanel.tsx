@@ -22,8 +22,8 @@ import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
-import type { LineView, Mode, PointKind, VehicleProfile } from "./types";
-import type { FitProblem } from "../depots/model";
+import type { LineView, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
+import { AUTO_DEPOT, type FitProblem } from "../depots/model";
 import { withUnit } from "../../i18n/units";
 
 const KINDS: { id: PointKind; label: MessageKey; title: MessageKey }[] = [
@@ -52,6 +52,8 @@ export interface PanelActions {
   setKind: (id: number, kind: PointKind) => void;
   /** Put a stop on the other sidewalk; and what that would change in the circuit's length (m, null unknown). */
   switchSide: (id: number) => void;
+  /** Sets how a stop is built (curbside or bus bay). */
+  setDesign: (id: number, design: StopDesign) => void;
   sideCost: (id: number) => number | null;
   setPointName: (id: number, name: string) => void;
   /** Facilities of a stop (step-free access, elevators and so on). */
@@ -119,6 +121,8 @@ interface Props {
   showDepot: boolean;
   /** The shared road depot the line uses, or null. */
   depotId?: string | null;
+  /** The depot is chosen automatically (the closest one the vehicle fits). */
+  depotAuto?: boolean;
   /** The project's road depots, with why the line cannot use one (null: it can). */
   depots?: { id: string; name: string; problem: FitProblem }[];
   /** Length of the line's vehicle, m, named when no depot slot fits it. */
@@ -144,7 +148,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /**
  * Purpose: how much of the circuit runs in main-road traffic or in bus lanes, and the delay that adds to
- * the running time (street setups from the GIS tab change it).
+ * the running time (street setups from the GIS tab change it), and how direct each direction is (route length
+ * over the straight distance between its end stops).
  */
 function Reliability({ view }: { view: LineView }) {
   const { t } = useI18n();
@@ -152,6 +157,13 @@ function Reliability({ view }: { view: LineView }) {
   const lanes = view.bus_lane_m ?? 0;
   const delayMin = (view.traffic_delay_s ?? 0) / 60;
   const streets = (view.mixed_streets ?? []).filter((m) => m.name).slice(0, 4);
+  // Route length over the straight distance between the end stops, per direction (circular and short lines have none).
+  const stopName = (id: number | undefined) => view.points.find((p) => p.id === id)?.name ?? "";
+  const directness = (view.directions ?? []).flatMap((d) =>
+    d.directness == null
+      ? []
+      : [`${d.directness.toFixed(2)}× ${stopName(d.stops[0])} → ${stopName(d.stops[d.stops.length - 1])}`],
+  );
   return (
     <section
       aria-label={t("street.reliability")}
@@ -168,6 +180,11 @@ function Reliability({ view }: { view: LineView }) {
             ? `${t("street.inTrafficOn", { streets: streets.map((m) => m.name).join(", ") })} `
             : ""}
           {t("street.giveBusLane")}
+        </p>
+      )}
+      {directness.length > 0 && (
+        <p>
+          <b className="font-semibold">{t("street.directness")}:</b> {directness.join(" · ")}
         </p>
       )}
     </section>
@@ -459,6 +476,19 @@ export function LinePanel(props: Props) {
                       />
                     )}
                     {p.kind !== "via" && <StopSide id={p.id} actions={a} t={t} />}
+                    {p.kind !== "via" && (
+                      <label className="flex items-center gap-2 text-xs text-slate-600">
+                        {t("street.stopDesign")}
+                        <select
+                          className="rounded border border-slate-300 bg-white p-0.5"
+                          value={p.design ?? "curbside"}
+                          onChange={(e) => a.setDesign(p.id, e.target.value as StopDesign)}
+                        >
+                          <option value="curbside">{t("street.stopDesign.curbside")}</option>
+                          <option value="bay">{t("street.stopDesign.bay")}</option>
+                        </select>
+                      </label>
+                    )}
                     <div className="flex items-center gap-1">
                       <span
                         role="group"
@@ -588,10 +618,16 @@ export function LinePanel(props: Props) {
             <label className="flex items-center gap-2">
               <span className="w-20">{t("depot.line.depot")}</span>
               <select
-                value={props.depotId ?? ""}
+                value={props.depotAuto ? AUTO_DEPOT : (props.depotId ?? "")}
                 onChange={(e) => a.chooseDepot(e.target.value || null)}
                 className="min-w-0 flex-1 rounded border border-slate-300 p-0.5"
               >
+                <option value={AUTO_DEPOT}>
+                  {t("depot.line.auto")}
+                  {props.depotAuto && props.depotId
+                    ? `: ${(props.depots ?? []).find((d) => d.id === props.depotId)?.name ?? ""}`
+                    : ""}
+                </option>
                 <option value="">{t("depot.line.none")}</option>
                 {(props.depots ?? []).map((d) => (
                   <option key={d.id} value={d.id} disabled={d.problem !== null && d.id !== props.depotId}>

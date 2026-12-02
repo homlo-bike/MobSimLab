@@ -59,7 +59,15 @@ const line = z
     layover_s: z.number().finite().min(0).max(7200),
     /** The circuit's points from its first end stop; leg k runs from point k to point k + 1 (the last back to 0). */
     points: z
-      .array(z.object({ name: text(200), kind: z.enum(["via", "stop", "end_stop"]), lonlat }))
+      .array(
+        z.object({
+          name: text(200),
+          kind: z.enum(["via", "stop", "end_stop"]),
+          lonlat,
+          /** A stop built as a bus bay: the vehicle pulls off the lane there. */
+          design: z.literal("bay").optional(),
+        }),
+      )
       .min(2)
       .max(1000),
     legs: z.array(z.object({ coords, time_s: z.number().finite().min(0).max(DAY) })).max(1000),

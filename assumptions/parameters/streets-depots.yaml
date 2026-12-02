@@ -274,6 +274,38 @@
       check: unverified
       rationale: "Buses never U-turn or reverse, so a point reached in the wrong direction makes the line go round the block. A detour of a few hundred metres is one urban block; more than about 500 m usually means a point is on the wrong street or the wrong side, so the street line tool warns about that leg."
 
+- key: street.directness_warn_ratio
+  label: "Street lines: warn when a direction is longer than this many times the straight distance"
+  group: Depots and streets
+  unit: ratio
+  used_by: [street line checks]
+  values:
+    - context:
+        mode: "*"
+      low: 1.25
+      central: 1.4
+      high: 1.6
+      basis: educated-guess
+      sources: [tcqsm3, mobsimlab-derivation]
+      check: unverified
+      rationale: "Route directness: the length of a direction between its end stops over the straight distance between them. Bus network guidance commonly keeps routes within about 1.3 to 1.4 times the straight distance; the street grid alone adds about 1.2. Circular lines are not checked."
+
+- key: street.directness_min_m
+  label: "Street lines: check directness only when the end stops are at least this far apart"
+  group: Depots and streets
+  unit: m
+  used_by: [street line checks]
+  values:
+    - context:
+        mode: "*"
+      low: 500
+      central: 1000
+      high: 2000
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "On short lines one block is a large share of the straight distance, so the ratio says little; the check leaves out end stops closer than about 1 km."
+
 - key: track.running_side
   label: Running side for new double track
   group: Depots and streets

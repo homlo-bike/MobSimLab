@@ -408,6 +408,11 @@ pub struct Track {
     /// plan, not a mistake (Syria test, N1 rebuilds the old line).
     #[serde(default, skip_serializing_if = "is_false")]
     pub renews_existing: bool,
+    /// Stretches of a double track built as one track that trains use both ways (a single-track
+    /// bridge), by their chainages on the centre line, m: a crossover at each end leads the
+    /// right track onto the left one (Syria test, B091).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub single: Vec<[f64; 2]>,
 }
 
 fn is_false(v: &bool) -> bool {

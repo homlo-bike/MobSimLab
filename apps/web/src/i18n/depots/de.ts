@@ -113,6 +113,7 @@ export const depotsDe = {
   "depot.fit.size": "kein Stellplatz passt für dieses Fahrzeug",
   "depot.line.depot": "Betriebshof",
   "depot.line.none": "Kein Betriebshof",
+  "depot.line.auto": "Automatisch (nächster Betriebshof)",
   "depot.line.gone": "Der Betriebshof dieser Linie wurde gelöscht.",
   "depot.line.noDepots": "Noch keine Betriebshöfe. Zeichnen Sie einen im Betriebshof-Werkzeug.",
 } satisfies DepotsMessages;

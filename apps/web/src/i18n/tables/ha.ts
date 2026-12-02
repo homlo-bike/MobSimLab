@@ -100,6 +100,7 @@ export const tablesHa = {
   "net.places": "Kujeru",
   "net.capacity": "Ƙarfin ɗauka",
   "net.ridersDay": "Fasinjoji a rana",
+  "net.ridersPerVehicleHour": "Fasinjoji a kowace awar mota",
   "net.spacing": "kowane m {m}",
   "net.offPeak": "min {min} ba lokacin cunkoso ba",
   "net.assumed": "an ɗauka",
@@ -119,6 +120,8 @@ export const tablesHa = {
   "net.note.riders":
     "Fasinjoji su ne masu hawa da ake sa ran a ranar aiki daga ƙididdigar fa'idodi da ke ƙasa, matsakaici kuma ƙasansa ƙasa da sama, sannan rabon matsakaicin na kujerun da layin yake bayarwa a rana (kujeru kowace mota ko jirgi × tafiye-tafiye). Rabo sama da 100% yana nufin ana amfani da kujeru fiye da sau ɗaya a tafiya.",
   "net.note.ridersWaiting": "Waɗannan za su bayyana da zarar wannan ƙididdiga ta shirya.",
+  "net.note.productivity":
+    "Fasinjoji a kowace awar mota su ne matsakaicin fasinjojin ranar aiki raba da awoyin mota ko jirgin ƙasa na layin a ranar aiki daga ƙiyasin kuɗi. Hukumomin sufuri suna amfani da wannan adadi don gano layuka masu rauni: fasinjoji kaɗan ga sabis ɗin da suke bayarwa.",
   "net.note.places":
     "Layukan titi da ba su da motar kundin bayanai suna amfani da kujeru kowace mota na ɗakin karatu (mode.vehicle_capacity); zaɓi mota gare su a kayan aikin layukan titi. Sauran layuka suna amfani da kujeru da wuraren tsayuwa na motar da aka zaɓa.",
   "net.problem.unpublished": "Ba a iya buga layin ba.",

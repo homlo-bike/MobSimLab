@@ -1,6 +1,6 @@
 //! Scenario tests for the route-point tool on small synthetic street networks.
 
-use street_routing::line::{PointKind, Status, StreetLine};
+use street_routing::line::{PointKind, Status, StopDesign, StreetLine};
 use street_routing::osm::parse_osm_xml;
 use street_routing::profile::{Mode, RoutingRules, VehicleProfile};
 use street_routing::RoadGraph;
@@ -1092,4 +1092,134 @@ fn a_leg_round_a_closed_street_says_so_over_its_other_warnings() {
     assert_eq!(marked.status, Status::Warning);
     let m = marked.message.clone().unwrap();
     assert!(m.contains("Row 1"), "{m}");
+}
+
+#[test]
+fn a_winding_direction_is_flagged_as_indirect() {
+    let g = grid().graph();
+    let rules = RoutingRules {
+        directness_min_m: 100.0,
+        ..RoutingRules::default()
+    };
+    // Straight along Row 0: from the first end stop to the second is about the straight distance.
+    let mut line = StreetLine::new(bus(), rules);
+    add(&mut line, &g, 100.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 500.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    let d0 = &v.directions[0];
+    assert!((d0.straight_m - 400.0).abs() < 20.0, "{}", d0.straight_m);
+    let r = d0.directness.expect("checked");
+    assert!(r < 1.2, "straight direction is direct: {r}");
+    // Only the directions over the limit are warned about (the way back turns round at the end stop).
+    let over = v
+        .directions
+        .iter()
+        .filter(|d| {
+            d.directness
+                .is_some_and(|r| r > rules.directness_warn_ratio)
+        })
+        .count();
+    let warned = v
+        .issue_msgs
+        .iter()
+        .filter(|m| m.key == "street.line.indirect")
+        .count();
+    assert_eq!(warned, over);
+
+    // The same end stops, but the line first runs up to Row 3 and back.
+    let mut line = StreetLine::new(bus(), rules);
+    add(&mut line, &g, 100.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 205.0, 550.0, PointKind::Via);
+    add(&mut line, &g, 395.0, 550.0, PointKind::Via);
+    add(&mut line, &g, 500.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    let r = v.directions[0].directness.expect("checked");
+    assert!(r > 2.0, "winding direction: {r}");
+    assert!(
+        v.issue_msgs.iter().any(|m| m.key == "street.line.indirect"),
+        "{:?}",
+        v.issues
+    );
+
+    // End stops closer than the minimum are not checked.
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 100.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 205.0, 550.0, PointKind::Via);
+    add(&mut line, &g, 500.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    assert_eq!(v.directions[0].directness, None);
+    assert!(!v.issue_msgs.iter().any(|m| m.key == "street.line.indirect"));
+}
+
+#[test]
+fn routes_are_drawn_in_the_kerb_lane_and_stops_on_the_sidewalk() {
+    let g = grid().graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    // Row 1 (y = 200): the south sidewalk is served eastbound in right-hand traffic.
+    add(&mut line, &g, 300.0, 192.0, PointKind::Stop);
+    add(&mut line, &g, 500.0, 192.0, PointKind::Stop);
+    let v = line.view(&g);
+    let leg = &v.legs[0];
+    assert!(leg.lane_coords.len() >= leg.coords.len());
+    // Eastbound along y = 200: the lane line lies south of the centreline (right of travel), on the street.
+    let lat_c = LAT0 + 200.0 * DLAT;
+    let south = leg.lane_coords[leg.lane_coords.len() / 2][1];
+    assert!(
+        south < lat_c - 0.5 * DLAT && south > lat_c - 5.0 * DLAT,
+        "{south} vs {lat_c}"
+    );
+    // The stop's waiting area is beside the kerb on the sidewalk, wholly off the carriageway.
+    let bay = v.points[0].bay.as_ref().expect("a stop has a waiting area");
+    let kerb = lat_c - 2.0 * DLAT;
+    assert!(bay.iter().all(|c| c[1] < kerb), "{bay:?}");
+}
+
+#[test]
+fn the_route_swings_to_the_kerb_at_a_curbside_stop_and_into_a_bay() {
+    let g = grid().graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    // Row 1 (y = 200), south sidewalk, eastbound in right-hand traffic.
+    let a = add(&mut line, &g, 300.0, 192.0, PointKind::Stop);
+    add(&mut line, &g, 500.0, 192.0, PointKind::Stop);
+    let lat_c = LAT0 + 200.0 * DLAT;
+    // How far south of the centreline the route is at the first stop (the start of the first leg), m.
+    let south_at_stop = |line: &StreetLine| {
+        let v = line.view(&g);
+        (lat_c - v.legs[0].lane_coords[0][1]) / DLAT
+    };
+    let half = |line: &StreetLine| {
+        let v = line.view(&g);
+        // The waiting area starts at the kerb (curbside) or behind the recess (bay).
+        let bay = v.points[0].bay.as_ref().unwrap();
+        bay.iter()
+            .map(|c| (lat_c - c[1]) / DLAT)
+            .fold(f64::MAX, f64::min)
+    };
+    let kerb = half(&line);
+    let curbside = south_at_stop(&line);
+    assert!(
+        curbside < kerb && curbside > kerb - 2.0,
+        "curbside {curbside} kerb {kerb}"
+    );
+    assert!(line.view(&g).points[0].recess.is_none());
+    // Away from the stops the route is back in the middle of its lane.
+    let mid = {
+        let v = line.view(&g);
+        let c = &v.legs[0].lane_coords;
+        (lat_c - c[c.len() / 2][1]) / DLAT
+    };
+    // (On this narrow street the kerb lane's middle is already close to the kerb.)
+    assert!(mid <= curbside, "mid {mid} curbside {curbside}");
+
+    line.set_design(a, StopDesign::Bay).unwrap();
+    let in_bay = south_at_stop(&line);
+    assert!(
+        in_bay > kerb,
+        "a bus in a bay stands beyond the kerb: {in_bay} vs {kerb}"
+    );
+    let v = line.view(&g);
+    assert_eq!(v.points[0].design, StopDesign::Bay);
+    assert!(v.points[0].recess.is_some());
+    // The waiting area moves back behind the recess.
+    assert!(half(&line) >= kerb + 2.9);
 }

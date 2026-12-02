@@ -96,7 +96,13 @@ export function roadLine(
     layover_s: t.layoverMin * 60,
     points: order.map((i) => {
       const p = v.points[i]!;
-      return { name: stopName(p), kind: p.kind, lonlat: p.lonlat };
+      return {
+        name: stopName(p),
+        kind: p.kind,
+        lonlat: p.lonlat,
+        // A stop built as a bay: the vehicle pulls off the lane there.
+        ...(p.kind !== "via" && p.design === "bay" ? { design: "bay" as const } : {}),
+      };
     }),
     legs: order.map((i) => ({ coords: v.legs[i]!.coords, time_s: v.legs[i]!.time_s })),
     departures,

@@ -19,6 +19,7 @@ import { populationEs } from "./population/es";
 import { resultsEs } from "./results/es";
 import { consoleEs } from "./console/es";
 import { pluginsEs } from "./plugins/es";
+import { mapLayersEs } from "./map-layers/es";
 import { streetPhotosEs } from "./street-photos/es";
 import { pluginAdminEs } from "./plugin-admin/es";
 import type { Messages } from "./en";
@@ -517,22 +518,12 @@ export const es: Messages = {
   "map.places": "Lugares encontrados",
   "map.searchCredit": "Nombres de lugares © colaboradores de OpenStreetMap, encontrados con Photon",
   "map.layers": "Capas del mapa",
-  "map.alwaysShow": "Mostrar siempre",
-  "map.alwaysShowHint":
-    "Se ve en todas las pestañas con mapa, sea cual sea la herramienta abierta. Se guarda en tu cuenta para este proyecto.",
-  "map.pin.serviceLines": "Líneas",
-  "map.pin.tracks": "Vías",
-  "map.pin.stations": "Estaciones",
-  "map.pin.stops": "Paradas",
-  "map.pin.streetSetups": "Configuración de calles",
-  "map.pin.regions": "Regiones",
   "map.basemap": "Mapa base",
   "map.streetMap": "Mapa",
   "map.aerial": "Aérea",
   "map.aerialNote":
     "Imágenes de satélite de unos 10 m por píxel: útiles para ver el uso del suelo, demasiado bastas para dibujar vías o bordillos.",
   "map.imageryDate": "Fecha de la imagen",
-  "map.projectLayers": "Capas del proyecto",
   "map.cvd": "Vista previa de visión del color",
   "map.cvd.none": "Visión normal del color",
   "map.cvd.protanopia": "Protanopía (sin conos rojos)",
@@ -541,7 +532,6 @@ export const es: Messages = {
   "map.cvd.achromatopsia": "Acromatopsia (sin colores)",
   "map.cvd.hint":
     "Muestra el mapa como lo ven las personas con esta visión del color, para comprobar que los colores de las líneas y las bandas se distinguen. Solo una vista previa en esta pestaña; las exportaciones conservan sus colores.",
-  "map.noLayers": "Las líneas y resultados que dibujes aparecen aquí.",
   "map.group.streetLines": "Líneas viales",
   "map.group.railways": "Ferrocarriles",
   "map.group.cableFerry": "Teleféricos y transbordadores",
@@ -623,5 +613,6 @@ export const es: Messages = {
   ...calendarEs,
   ...pluginsEs,
   ...streetPhotosEs,
+  ...mapLayersEs,
   ...pluginAdminEs,
 };

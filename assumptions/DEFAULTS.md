@@ -2460,6 +2460,22 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 300 | 500 | 1000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Buses never U-turn or reverse, so a point reached in the wrong direction makes the line go round the block. A detour of a few hundred metres is one urban block; more than about 500 m usually means a point is on the wrong street or the wrong side, so the street line tool warns about that leg. |
 
+### Street lines: warn when a direction is longer than this many times the straight distance
+
+`street.directness_warn_ratio` · unit: ratio · used by: street line checks
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.25 | 1.4 | 1.6 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | Route directness: the length of a direction between its end stops over the straight distance between them. Bus network guidance commonly keeps routes within about 1.3 to 1.4 times the straight distance; the street grid alone adds about 1.2. Circular lines are not checked. |
+
+### Street lines: check directness only when the end stops are at least this far apart
+
+`street.directness_min_m` · unit: m · used by: street line checks
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 500 | 1000 | 2000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | On short lines one block is a large share of the straight distance, so the ratio says little; the check leaves out end stops closer than about 1 km. |
+
 ### Running side for new double track
 
 `track.running_side` · unit: side · used by: new double track, signal placement

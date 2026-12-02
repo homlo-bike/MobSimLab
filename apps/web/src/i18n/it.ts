@@ -19,6 +19,7 @@ import { populationIt } from "./population/it";
 import { resultsIt } from "./results/it";
 import { consoleIt } from "./console/it";
 import { pluginsIt } from "./plugins/it";
+import { mapLayersIt } from "./map-layers/it";
 import { streetPhotosIt } from "./street-photos/it";
 import { pluginAdminIt } from "./plugin-admin/it";
 import type { Messages } from "./en";
@@ -517,22 +518,12 @@ export const it: Messages = {
   "map.places": "Luoghi trovati",
   "map.searchCredit": "Nomi dei luoghi © collaboratori di OpenStreetMap, trovati con Photon",
   "map.layers": "Livelli della mappa",
-  "map.alwaysShow": "Mostra sempre",
-  "map.alwaysShowHint":
-    "Visibile in ogni scheda con mappa, qualunque strumento sia aperto. Salvato nel tuo account per questo progetto.",
-  "map.pin.serviceLines": "Linee",
-  "map.pin.tracks": "Binari",
-  "map.pin.stations": "Stazioni",
-  "map.pin.stops": "Fermate",
-  "map.pin.streetSetups": "Impostazioni delle strade",
-  "map.pin.regions": "Regioni",
   "map.basemap": "Mappa di base",
   "map.streetMap": "Mappa",
   "map.aerial": "Aerea",
   "map.aerialNote":
     "Immagini satellitari di circa 10 m per pixel: utili per vedere l’uso del suolo, troppo grossolane per disegnare binari o cordoli.",
   "map.imageryDate": "Data dell'immagine",
-  "map.projectLayers": "Livelli del progetto",
   "map.cvd": "Anteprima della visione dei colori",
   "map.cvd.none": "Visione normale dei colori",
   "map.cvd.protanopia": "Protanopia (senza coni rossi)",
@@ -541,7 +532,6 @@ export const it: Messages = {
   "map.cvd.achromatopsia": "Acromatopsia (nessun colore)",
   "map.cvd.hint":
     "Mostra la mappa come la vedono le persone con questa visione dei colori, per verificare che i colori delle linee e delle fasce si distinguano. Solo un’anteprima in questa scheda; le esportazioni mantengono i loro colori.",
-  "map.noLayers": "Le linee e i risultati che disegni compaiono qui.",
   "map.group.streetLines": "Linee stradali",
   "map.group.railways": "Ferrovie",
   "map.group.cableFerry": "Funivie e traghetti",
@@ -619,5 +609,6 @@ export const it: Messages = {
   ...calendarIt,
   ...pluginsIt,
   ...streetPhotosIt,
+  ...mapLayersIt,
   ...pluginAdminIt,
 };

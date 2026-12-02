@@ -6,10 +6,12 @@ import type { Network, RailEngineLoader } from "../features/railways/types";
 import { legsToGeoJson } from "../features/street-lines/geojson";
 import { type SavedStreetLine, streetLineColor } from "../features/street-lines/saved";
 import type { SavedPluginLine } from "../kits/saved";
-import { STOP_RULES, stopRadius } from "../map/stopRules";
+import { STOP_RULES } from "../map/stopRules";
 
-/** Ids of the read-only layers: no tool's prefix, so no tool removes them and no click reaches them. */
+/** Ids of the read-only layers: no tool's prefix, so no tool removes them; only the street line tool reads a click on a depot. */
 const SRC = { lines: "om-lines", rail: "om-rail", rails: "om-rails", depots: "om-depots" } as const;
+/** From this zoom a saved stop is drawn as a solid marker in its line colour, as the street tool draws it. */
+const STREET_ZOOM = 17;
 /** From this zoom the tracks are drawn rail by rail, as they lie in the street. */
 const RAILS_MIN_ZOOM = 16;
 const LAYERS: LayerSpecification[] = [
@@ -75,13 +77,37 @@ const LAYERS: LayerSpecification[] = [
     source: SRC.lines,
     filter: ["all", ["==", ["geometry-type"], "Point"], kind] as never,
     minzoom: rule.dot,
+    // At street level a stop is drawn like the street tool's stop marker (a dot in the line colour with a white
+    // edge, growing with the zoom), so it stays easy to see beside a line drawn in its lane.
     paint: {
-      "circle-radius": stopRadius(rule),
-      "circle-color": "#ffffff",
-      "circle-stroke-color": ["get", "color"],
-      "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], rule.dot, 1.5, rule.name, 2] as never,
-      "circle-opacity": 0.8,
-      "circle-stroke-opacity": 0.6,
+      "circle-radius": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        rule.dot,
+        rule.dotPx / 2,
+        rule.name,
+        rule.symbolPx / 2,
+        STREET_ZOOM,
+        7,
+        20,
+        10,
+      ] as never,
+      "circle-color": ["step", ["zoom"], "#ffffff", STREET_ZOOM, ["get", "color"]] as never,
+      "circle-stroke-color": ["step", ["zoom"], ["get", "color"], STREET_ZOOM, "#ffffff"] as never,
+      "circle-stroke-width": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        rule.dot,
+        1.5,
+        rule.name,
+        2,
+        STREET_ZOOM,
+        2,
+      ] as never,
+      "circle-opacity": ["step", ["zoom"], 0.8, STREET_ZOOM, 1] as never,
+      "circle-stroke-opacity": ["step", ["zoom"], 0.6, STREET_ZOOM, 1] as never,
     },
   })),
 ];
@@ -143,7 +169,7 @@ export function depotOutlinesGeoJson(depots: readonly SavedDepot[]) {
       .filter((d) => d.boundary.length >= 3)
       .map((d) => ({
         type: "Feature" as const,
-        properties: { name: d.name },
+        properties: { name: d.name, depot: d.id },
         geometry: { type: "Polygon", coordinates: [[...d.boundary, d.boundary[0]!]] },
       })),
   );

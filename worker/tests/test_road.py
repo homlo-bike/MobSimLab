@@ -8,7 +8,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from road_fixture import depot, line, tiles
+from movement import collisions, jumps_and_speeds, off_path
+from road_fixture import N, depot, depot_network, line, lonlat, tiles
 
 from mobsim_worker.jobs.road import sim
 from mobsim_worker.jobs.road.osm import (
@@ -301,6 +302,8 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
     assert replay is not None
     doc = json.loads(gzip.decompress(replay))
     assert doc["version"] == 1 and doc["vehicles"] and doc["frames"] > 1
+    # Each line gives its vehicle's size, so the map can draw the vehicles to scale.
+    assert all(ln["length_m"] > 0 and ln["width_m"] > 0 for ln in doc["lines"])
     assert all(v["slot_out"] is not None for v in doc["vehicles"])
     # Each vehicle's stops: planned departure, arrival, departure, kind; it served them all and came back.
     for v in doc["vehicles"]:
@@ -308,6 +311,22 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
         assert st and len(st) % 4 == 0
         assert st[3] == 1 and st[-1] == 2
         assert all(st[i + 1] >= 0 and st[i + 2] >= st[i + 1] for i in range(0, len(st) - 4, 4))
+
+
+def test_buses_stay_on_the_streets_at_their_speed_without_jumps_or_collisions(tmp_path: Path) -> None:
+    """What the map shows of a road run: every bus on a street or in its depot, between frames too."""
+    _, _, replay, _ = _run(tmp_path / "a")
+    assert replay is not None
+    doc = json.loads(gzip.decompress(replay))
+    streets = [[lonlat(i, j) for i in range(N)] for j in range(N)] + [
+        [lonlat(i, j) for j in range(N)] for i in range(N)
+    ]
+    yard = [[tuple(c) for c in e["coords"]] for e in depot_network()["edges"]]
+    # Lanes lie up to a few metres beside the street's centre line.
+    assert off_path(doc, streets + yard, within_m=10) == []
+    # The town's streets allow 50 km/h.
+    assert jumps_and_speeds(doc, max_kmh=50) == []
+    assert collisions(doc) == []
 
 
 def test_the_same_seed_gives_the_same_run(tmp_path: Path) -> None:
@@ -676,3 +695,22 @@ def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_p
     assert c["places"] and c["places"][0]["n"] >= c["places"][-1]["n"]
     assert all(p["kind"] in ("junction", "street") and len(p["lonlat"]) == 2 for p in c["places"])
     assert sum(p["n"] for p in c["places"]) <= c["total"]
+
+
+def test_a_stop_built_as_a_bay_pulls_the_bus_off_the_lane(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    ln = line(0, "battery")
+    for p in ln["points"]:
+        if p["kind"] == "stop":
+            p["design"] = "bay"
+    scenario = {**SCENARIO, "lines": [ln], "depots": [depot()]}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    # The bus's stops at the bay are off the lane (SUMO parking).
+    assert 'parking="true"' in (tmp_path / "transit.rou.xml").read_text()
+    ln_out = result["lines"][0]
+    assert ln_out["problem"] is None and ln_out["trips_run"] == ln_out["trips"] > 0

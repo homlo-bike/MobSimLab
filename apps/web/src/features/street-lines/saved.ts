@@ -4,7 +4,7 @@ import { inputKey } from "../../projects/inputKey";
 import { fullTiming, MODES, type Timing } from "./modes";
 import { distanceM } from "../../map/geo";
 import { tileX, tileY } from "./tiles";
-import type { LineView, LonLat, PointKind, RoutingRules, VehicleProfile } from "./types";
+import type { LineView, LonLat, PointKind, RoutingRules, StopDesign, VehicleProfile } from "./types";
 
 /** One point as the planner placed it; `name` only when the planner named it (otherwise the street's name). */
 export interface SavedPoint {
@@ -13,6 +13,8 @@ export interface SavedPoint {
   name: string | null;
   /** Facilities of a stop (`stations/features.tsx`), shown in the Schematic tab; absent when none. */
   features?: string[];
+  /** How a stop is built; absent: curbside. */
+  design?: StopDesign;
 }
 
 /** One street line: what the planner drew and set, plus the route last computed from it. */
@@ -32,6 +34,11 @@ export interface SavedStreetLine {
   depot: LonLat | null;
   /** The shared road depot (drawing kind `depots`) the line pulls out of and in to; its gates start and end the depot runs. */
   depotId?: string | null;
+  /**
+   * The depot is chosen automatically: the closest of the project's depots the line's vehicle fits, kept in
+   * `depotId` and chosen again when the line or the depots change. New lines start with it.
+   */
+  depotAuto?: boolean;
   /** The terminals the depot runs serve, as indexes into `points`. */
   depotStops: { out?: number; in?: number };
   /**

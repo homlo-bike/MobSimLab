@@ -25,7 +25,8 @@ export interface RoadLine {
   };
   dwell_s: number;
   layover_s: number;
-  points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat }[];
+  /** The route points; `design: "bay"` on a stop built as a bus bay (the vehicle pulls off the lane there). */
+  points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat; design?: "bay" }[];
   legs: { coords: LonLat[]; time_s: number }[];
   departures: number[];
   pull_out: { coords: LonLat[]; time_s: number; at: number } | null;
@@ -258,7 +259,8 @@ export interface Replay {
   begin: number;
   frame_s: number;
   frames: number;
-  lines: { index: number; name: string; color: string; mode: string }[];
+  /** The lines, with their vehicle's length and width, m (absent in replays made before they were recorded). */
+  lines: { index: number; name: string; color: string; mode: string; length_m?: number; width_m?: number }[];
   vehicles: {
     id: string;
     line: number;

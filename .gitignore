@@ -25,3 +25,8 @@ apps/web/mobsimlab-static.zip
 # Desktop app (desktop/): bundled server and installers built in CI
 desktop/runtime/
 desktop/release/
+
+# Screenshot tests (apps/web/e2e): the site they photograph and their results
+apps/web/dist-visual/
+apps/web/test-results/
+apps/web/playwright-report/

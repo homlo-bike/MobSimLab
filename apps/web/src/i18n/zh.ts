@@ -19,6 +19,7 @@ import { populationZh } from "./population/zh";
 import { resultsZh } from "./results/zh";
 import { consoleZh } from "./console/zh";
 import { pluginsZh } from "./plugins/zh";
+import { mapLayersZh } from "./map-layers/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
 import type { Messages } from "./en";
@@ -497,20 +498,11 @@ export const zh: Messages = {
   "map.places": "找到的地点",
   "map.searchCredit": "地名 © OpenStreetMap 贡献者，由 Photon 查找",
   "map.layers": "地图图层",
-  "map.alwaysShow": "始终显示",
-  "map.alwaysShowHint": "无论打开哪个工具，都显示在每个带地图的标签页上。按本项目保存在您的账户中。",
-  "map.pin.serviceLines": "服务线路",
-  "map.pin.tracks": "轨道",
-  "map.pin.stations": "车站",
-  "map.pin.stops": "站点",
-  "map.pin.streetSetups": "街道设置",
-  "map.pin.regions": "区域",
   "map.basemap": "底图",
   "map.streetMap": "地图",
   "map.aerial": "航拍",
   "map.aerialNote": "卫星影像约每像素 10 米：适合查看土地利用，但太粗糙，无法绘制轨道或路缘。",
   "map.imageryDate": "影像日期",
-  "map.projectLayers": "项目图层",
   "map.cvd": "色觉预览",
   "map.cvd.none": "正常色觉",
   "map.cvd.protanopia": "红色盲（无红视锥）",
@@ -519,7 +511,6 @@ export const zh: Messages = {
   "map.cvd.achromatopsia": "全色盲（无颜色）",
   "map.cvd.hint":
     "按此类色觉者所见显示地图，用于检查线路颜色和色带是否可以区分。仅在此浏览器标签页中预览；导出内容保持原有颜色。",
-  "map.noLayers": "你绘制的线路和结果显示在这里。",
   "map.group.streetLines": "道路线路",
   "map.group.railways": "铁路",
   "map.group.cableFerry": "缆车和渡轮",
@@ -593,5 +584,6 @@ export const zh: Messages = {
   ...calendarZh,
   ...pluginsZh,
   ...streetPhotosZh,
+  ...mapLayersZh,
   ...pluginAdminZh,
 };

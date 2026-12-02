@@ -112,6 +112,7 @@ export const depotsKk = {
   "depot.fit.size": "бұл көлікке сай орын жоқ",
   "depot.line.depot": "Парк",
   "depot.line.none": "Парксіз",
+  "depot.line.auto": "Автоматты (ең жақын депо)",
   "depot.line.gone": "Бұл желі пайдаланған парк жойылды.",
   "depot.line.noDepots": "Әзірге парктер жоқ. Парк құралында біреуін сызыңыз.",
 } satisfies DepotsMessages;

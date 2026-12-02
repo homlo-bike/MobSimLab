@@ -98,6 +98,7 @@ export const tablesYo = {
   "net.places": "Ìjókòó",
   "net.capacity": "Agbára",
   "net.ridersDay": "Èrò lójoojúmọ́",
+  "net.ridersPerVehicleHour": "Èrò fún wákàtí-ọkọ̀ kọ̀ọ̀kan",
   "net.spacing": "ní gbogbo {m} m",
   "net.offPeak": "{min} ìṣẹ́jú ní àkókò èrò díẹ̀",
   "net.assumed": "a fojú díwọ̀n",
@@ -117,6 +118,8 @@ export const tablesYo = {
   "net.note.riders":
     "Èrò ni àwọn tí a ń retí kí wọ́n wọkọ̀ ní ọjọ́ iṣẹ́ láti inú ìfojúdíwọ̀n àǹfààní ní ìsàlẹ̀, àárín àti ní ìsàlẹ̀ rẹ̀ ìsàlẹ̀ àti òkè, lẹ́yìn náà ìpín àárín nínú ìjókòó tí ìlà náà ń pèsè lójoojúmọ́ (ìjókòó fún ọkọ̀ tàbí ọkọ̀ ojú irin × ìrìn-àjò). Ìpín tó ju 100% lọ túmọ̀ sí pé a ń lo ìjókòó ju ẹ̀ẹ̀kan lọ nínú ìrìn-àjò kan.",
   "net.note.ridersWaiting": "Ìwọ̀nyí yóò hàn nígbà tí ìfojúdíwọ̀n náà bá ṣetán.",
+  "net.note.productivity":
+    "Èrò fún wákàtí-ọkọ̀ kọ̀ọ̀kan ni àròpín èrò ọjọ́ iṣẹ́ tí a pín sí wákàtí ọkọ̀ tàbí ọkọ̀ ojú irin ọ̀nà náà ní ọjọ́ iṣẹ́ láti inú ìdíyelé iye owó. Àwọn ilé iṣẹ́ ìrìnnà ń lò ó láti rí àwọn ọ̀nà aláìlágbára: èrò díẹ̀ fún iṣẹ́ tí wọ́n ń ṣe.",
   "net.note.places":
     "Àwọn ìlà òpópónà tí kò ní ọkọ̀ àkójọ ń lo ìjókòó fún ọkọ̀ kọ̀ọ̀kan ti ilé-ìkàwé (mode.vehicle_capacity); yan ọkọ̀ fún wọn nínú irinṣẹ́ ìlà òpópónà. Àwọn ìlà míràn ń lo ìjókòó àti ààyè ìdúró ti ọkọ̀ tí a yàn.",
   "net.problem.unpublished": "A kò lè tẹ ìlà náà jáde.",

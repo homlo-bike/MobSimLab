@@ -422,6 +422,12 @@ pub struct StreetInfo {
     pub bike_lane: bool,
     /// Tram rails in the street (`embedded_rails=tram`, `railway=tram`).
     pub tram: bool,
+    /// On a bridge (OSM `bridge`, any value but `no`).
+    pub bridge: bool,
+    /// In a tunnel (OSM `tunnel`, any value but `no`).
+    pub tunnel: bool,
+    /// OSM `layer`: above ground over 0, below under 0; 0 when not tagged.
+    pub layer: i32,
     /// Shape, `[lon, lat]`.
     pub coords: Vec<[f64; 2]>,
 }
@@ -453,6 +459,18 @@ fn number(v: Option<&String>) -> Option<f64> {
         .take_while(|c| c.is_ascii_digit() || *c == '.')
         .collect();
     n.parse().ok().filter(|x: &f64| *x > 0.0)
+}
+
+/// Purpose: whether a way is tagged as a bridge or tunnel (`key`): any value but `no`.
+pub fn structure(t: &Tags, key: &str) -> bool {
+    t.get(key).is_some_and(|v| v != "no")
+}
+
+/// Purpose: OSM `layer` as a whole number (`-1`, `2`…); 0 when missing or not a number.
+pub fn osm_layer(t: &Tags) -> i32 {
+    t.get("layer")
+        .and_then(|v| v.trim().parse::<f64>().ok())
+        .map_or(0, |x| x.round().clamp(-5.0, 5.0) as i32)
 }
 
 /// Purpose: the streets of OSM data that the GIS tab can set up, with what OSM says about them.
@@ -493,6 +511,9 @@ pub fn street_infos(data: &OsmData) -> Vec<StreetInfo> {
                 bike_lane: osm_bike_lane(t),
                 tram: t.get("embedded_rails").is_some_and(|v| v.contains("tram"))
                     || t.get("railway").is_some_and(|v| v == "tram"),
+                bridge: structure(t, "bridge"),
+                tunnel: structure(t, "tunnel"),
+                layer: osm_layer(t),
                 coords,
             })
         })
@@ -507,6 +528,21 @@ mod tests {
         kv.iter()
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect()
+    }
+
+    #[test]
+    fn street_infos_carry_bridges_tunnels_and_layers() {
+        let xml = r#"<osm>
+<node id="1" lat="0" lon="0"/><node id="2" lat="0" lon="0.001"/>
+<way id="10"><nd ref="1"/><nd ref="2"/><tag k="highway" v="primary"/><tag k="bridge" v="viaduct"/><tag k="layer" v="2"/></way>
+<way id="11"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/><tag k="tunnel" v="yes"/><tag k="layer" v="-1"/></way>
+<way id="12"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/><tag k="bridge" v="no"/><tag k="layer" v="x"/></way>
+</osm>"#;
+        let infos = street_infos(&crate::osm::parse_osm_xml(xml).unwrap());
+        let by = |id: i64| infos.iter().find(|i| i.way == id).unwrap();
+        assert!(by(10).bridge && !by(10).tunnel && by(10).layer == 2);
+        assert!(by(11).tunnel && !by(11).bridge && by(11).layer == -1);
+        assert!(!by(12).bridge && !by(12).tunnel && by(12).layer == 0);
     }
 
     #[test]

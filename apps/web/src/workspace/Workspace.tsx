@@ -82,7 +82,7 @@ import type { LonLat, Pier } from "../kits/types";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
 import { pluginTabs, type PluginTool } from "../plugins/registry";
-import { can, type Project, type ProjectsApi } from "../projects/api";
+import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
   BackIcon,
   CargoBikeIcon,
@@ -103,13 +103,15 @@ import { ProjectName } from "./ProjectName";
 import { ChecksProvider } from "../shell/checks";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
-import { PINNED_LAYERS, type PinnedLayer, PinnedLayersContext } from "../map/pinnedLayers";
-import { PinnedLayers, pinnableLayers, type ProjectContent } from "./PinnedLayers";
+import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
+import { LayerStackContext } from "../map/layerStackContext";
+import { PinnedLayers, PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
 import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
+import { HelperLayers, helperLegends } from "./HelperLayers";
 import type { CoreTab, Tab } from "../shell/route";
 import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
@@ -130,6 +132,7 @@ import {
   withCountryDrivingSide,
   switchChoiceFrom,
   vehiclesOffFrom,
+  helperColorsFrom,
 } from "./preferences";
 import { VehiclesOffContext } from "./projectVehicles";
 import { EMPTY_FLEET, fleetFrom, type FleetDoc } from "../features/fleet/model";
@@ -173,6 +176,10 @@ const JourneyPlanner = lazyNamed(
   "JourneyPlanner",
 );
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
+const StreetLayoutLayer = lazyNamed(
+  () => import("../features/street-layout/StreetLayoutLayer"),
+  "StreetLayoutLayer",
+);
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
 
@@ -192,7 +199,6 @@ const tabIcon = (x: Tab): IconFn =>
   TAB_ICONS[x as CoreTab] ?? VIEW_ICONS[PLUGIN_TABS.find((p) => p.id === x)?.view ?? ""] ?? LayersIcon;
 /** Tabs drawn over the map; the others are full pages. The plugins' tabs all use the map. */
 const MAP_TABS: readonly Tab[] = ["simulator", "create", "gis", ...PLUGIN_TABS.map((x) => x.id)];
-const NO_PINS: readonly PinnedLayer[] = [];
 const NO_SETUPS: StreetSetup[] = [];
 const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
@@ -250,8 +256,8 @@ export function Workspace({
   existingRailways = false,
   userId = null,
   onRefreshSession,
-  pinnedLayers = NO_PINS,
-  onPinnedLayers,
+  layerStack,
+  onLayerStack,
 }: {
   api: ProjectsApi;
   projectId: string;
@@ -272,9 +278,9 @@ export function Workspace({
   userId?: string | null;
   /** Load the session again (a fresh CSRF token), before saving again after a refused save. */
   onRefreshSession?: () => void;
-  /** The project layers this person keeps shown on every map tab (saved in their account). */
-  pinnedLayers?: readonly PinnedLayer[];
-  onPinnedLayers?: (layers: PinnedLayer[]) => void;
+  /** This person's map layer list for the project (saved in their account; older accounts may hold a name list). */
+  layerStack?: LayerStack | string[];
+  onLayerStack?: (stack: LayerStack) => void;
 }) {
   const { t, language } = useI18n();
   const [project, setProject] = useState<Project | null>(null);
@@ -818,7 +824,7 @@ export function Workspace({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- moved once, when the drawings have loaded
   }, [drawings.loaded, editable, projectId]);
   const savedStreet = streetLines?.lines ?? NO_STREET_LINES;
-  // The project layers kept shown on every map tab (Map layers → Always show), from the person's account.
+  // The project's things drawn on every map tab, as the person's map layer list (Map layers) switches them.
   const pinContent = useMemo<ProjectContent>(
     () => ({
       railway,
@@ -828,26 +834,28 @@ export function Workspace({
       setups,
       junctions: junctionSetups,
       regions,
+      depots: depotsDoc?.depots ?? NO_DEPOTS,
     }),
-    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions],
+    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc],
   );
-  const pinKey = pinnedLayers.join();
+  const stack = useMemo(() => asLayerStack(layerStack), [layerStack]);
+  const elements = useMemo(() => projectElements(pinContent), [pinContent]);
   const pinned = useMemo(
-    () => new Set<PinnedLayer>(pinKey ? (pinKey.split(",") as PinnedLayer[]) : []),
-    [pinKey],
+    () => new Set(PINNABLE.filter((e) => elements.includes(e) && isOn(stack, `element:${e}`))),
+    [elements, stack],
   );
-  const pinAvailable = useMemo(() => pinnableLayers(pinContent), [pinContent]);
-  const pinState = useMemo(
+  const helperColors = useMemo(() => helperColorsFrom(preferences), [preferences]);
+  const legends = useMemo(() => helperLegends(t, helperColors), [t, helperColors]);
+  const checkBuildings = useMemo(
     () =>
-      project && onPinnedLayers
-        ? {
-            available: pinAvailable,
-            pinned,
-            onChange: (next: ReadonlySet<PinnedLayer>) =>
-              onPinnedLayers(PINNED_LAYERS.filter((x) => next.has(x))),
-          }
+      typeof api.buildingClashes === "function"
+        ? (body: { items: ClashItem[] }) => api.buildingClashes(projectId, body)
         : null,
-    [project, onPinnedLayers, pinAvailable, pinned],
+    [api, projectId],
+  );
+  const stackState = useMemo(
+    () => (project && onLayerStack ? { stack, onStack: onLayerStack, elements } : null),
+    [project, onLayerStack, stack, elements],
   );
   // Street lines saved before lines had ids get one, so their comments stay with them, and before lines had
   // colours a colour of their own, so lines of one mode can be told apart (Owners and Editors save).
@@ -1288,9 +1296,9 @@ export function Workspace({
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
         <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${onMap ? "" : "hidden"}`}>
           <div className="relative min-h-0 flex-1">
-            <PinnedLayersContext.Provider value={pinState}>
-              <MapView onReady={setMap} />
-            </PinnedLayersContext.Provider>
+            <LayerStackContext.Provider value={stackState}>
+              <MapView onReady={setMap} legends={legends} />
+            </LayerStackContext.Provider>
             {project && live.connected && <PeerOutlines map={map} peers={live.peers} nameOf={peerName} />}
             {project && live.connected && (
               <ShareWhere
@@ -1313,9 +1321,33 @@ export function Workspace({
             {project && drawings.loaded && pinned.size > 0 && (
               <PinnedLayers map={map} pinned={pinned} content={pinContent} />
             )}
+            {project && drawings.loaded && onMap && (
+              <HelperLayers
+                map={map}
+                buildings={isOn(stack, "helper:buildings")}
+                streets={isOn(stack, "helper:streets")}
+                railway={railway}
+                streetLines={savedStreet}
+                colors={helperColors}
+                checkBuildings={checkBuildings}
+              />
+            )}
+            {/* The street layout (streets, lanes, junctions, bridges, tunnels), the same on every map tab and
+              read-only: the GIS tab's street setup tool draws it itself, with its editing tools on top. */}
+            {project && drawings.loaded && onMap && !(tab === "gis" && gis === "streets") && (
+              <Suspense fallback={null}>
+                <StreetLayoutLayer
+                  map={map}
+                  setups={setups}
+                  junctions={junctionSetups}
+                  trafficSide={streetRules.traffic_side}
+                />
+              </Suspense>
+            )}
             {/* The drawn network (track, stations, platforms, street lines and stops, depots) stays in view on
-              every map tab: faded under the tool in use on Create, and as the backdrop on GIS and Simulator. */}
-            {project && drawings.loaded && (tab === "create" || tab === "gis" || tab === "simulator") && (
+              every map tab: faded under the tool in use on Create, and as the backdrop elsewhere. Each kind of
+              thing is switched on or off in Map layers. */}
+            {project && drawings.loaded && onMap && (
               <OtherModesLayer
                 map={map}
                 active={

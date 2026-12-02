@@ -26,6 +26,22 @@ From zoom 16 the map draws each street lane by lane, with its junctions, as Open
 
 On the map, streets are coloured by how well buses and trams are protected from traffic: green for a separated bus or tram lane, blue for a painted one, orange for a main road where they run in traffic, grey for other streets. Streets you set up have a dark outline and are listed under **Streets set up**; tap one in the list to go to it.
 
+## The street layout on every map tab
+
+The **Simulator**, **Create** and **GIS** tabs, and the map tabs of plugins, draw the streets the same way, with your setups applied. Only the GIS tab's street setup changes them; the other tabs only show them.
+
+| Zoom | What the map shows |
+| --- | --- |
+| Below 13 | The basemap's own roads |
+| 13 to 16 | Streets as lines, main roads wider, coloured by transit priority as above |
+| 16 and closer | Lanes, junctions (amber where there are traffic lights), road markings and tram rails in the street |
+
+Bridges are drawn over the streets they cross, with a dark edge. Tunnels are dashed and faded, under the streets above them. Both follow OpenStreetMap's `bridge`, `tunnel` and `layer` tags.
+
+Each part has its own row under **Street layout** in the map's **Layers** list: **Bridges**, **Road markings**, **Lanes**, **Junctions**, **Streets** and **Tunnels**. Switch a row off to hide that part on every tab, or lower its opacity to fade it.
+
+From zoom 13 to 16 the street lines of a project with imported OpenStreetMap data load at once for the whole view. Projects without an import load them tile by tile. Streets loaded once stay loaded when you switch between tabs.
+
 The setups are saved in your browser for this project, until projects keep their drawings on the server.
 
 ## What changes

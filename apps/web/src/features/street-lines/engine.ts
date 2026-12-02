@@ -61,6 +61,7 @@ export const loadWasmEngine: EngineLoader = async () => {
     switchSide: (id) => v(ed.switch_side(id)),
     sideCost: (id) => ed.side_cost(id),
     setName: (id, name) => v(ed.set_name(id, name)),
+    setDesign: (id, design) => v(ed.set_design(id, design)),
     setDepot: ([lon, lat]) => v(ed.set_depot(lon, lat)),
     clearDepot: () => v(ed.clear_depot()),
     setDepotGates: (exits, entrances) =>

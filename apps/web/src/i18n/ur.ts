@@ -19,6 +19,7 @@ import { populationUr } from "./population/ur";
 import { resultsUr } from "./results/ur";
 import { consoleUr } from "./console/ur";
 import { pluginsUr } from "./plugins/ur";
+import { mapLayersUr } from "./map-layers/ur";
 import { streetPhotosUr } from "./street-photos/ur";
 import { pluginAdminUr } from "./plugin-admin/ur";
 import type { Messages } from "./en";
@@ -515,22 +516,12 @@ export const ur: Messages = {
   "map.places": "ملے ہوئے مقامات",
   "map.searchCredit": "مقامات کے نام © OpenStreetMap کے معاونین، Photon سے تلاش کیے گئے",
   "map.layers": "نقشے کی پرتیں",
-  "map.alwaysShow": "ہمیشہ دکھائیں",
-  "map.alwaysShowHint":
-    "کوئی بھی ٹول کھلا ہو، ہر نقشہ ٹیب پر نظر آتا ہے۔ اس منصوبے کے لیے آپ کے اکاؤنٹ میں محفوظ ہوتا ہے۔",
-  "map.pin.serviceLines": "سروس لائنیں",
-  "map.pin.tracks": "پٹریاں",
-  "map.pin.stations": "اسٹیشن",
-  "map.pin.stops": "اسٹاپ",
-  "map.pin.streetSetups": "سڑک کی ترتیبات",
-  "map.pin.regions": "علاقے",
   "map.basemap": "بنیادی نقشہ",
   "map.streetMap": "نقشہ",
   "map.aerial": "فضائی",
   "map.aerialNote":
     "تقریباً 10 میٹر فی پکسل کی سیٹلائٹ تصاویر: زمین کے استعمال کو دیکھنے کے لیے اچھی، پٹری یا فٹ پاتھ کے کنارے بنانے کے لیے بہت موٹی۔",
   "map.imageryDate": "تصویر کی تاریخ",
-  "map.projectLayers": "منصوبے کی پرتیں",
   "map.cvd": "رنگ بینی کا پیش منظر",
   "map.cvd.none": "عام رنگ بینی",
   "map.cvd.protanopia": "پروٹینوپیا (سرخ مخروطے نہیں)",
@@ -539,7 +530,6 @@ export const ur: Messages = {
   "map.cvd.achromatopsia": "ایکرومیٹوپسیا (کوئی رنگ نہیں)",
   "map.cvd.hint":
     "نقشہ ویسا دکھاتا ہے جیسا اس رنگ بینی والے لوگ دیکھتے ہیں، تاکہ جانچا جا سکے کہ لائنوں کے رنگ اور پٹیاں الگ پہچانی جاتی ہیں۔ صرف اسی براؤزر ٹیب میں پیش منظر؛ برآمد شدہ فائلیں اپنے رنگ برقرار رکھتی ہیں۔",
-  "map.noLayers": "آپ کی بنائی ہوئی لائنیں اور نتائج یہاں دکھائی دیتے ہیں۔",
   "map.group.streetLines": "سڑک کی لائنیں",
   "map.group.railways": "ریلوے",
   "map.group.cableFerry": "کیبل کار اور فیری",
@@ -620,5 +610,6 @@ export const ur: Messages = {
   ...calendarUr,
   ...pluginsUr,
   ...streetPhotosUr,
+  ...mapLayersUr,
   ...pluginAdminUr,
 };

@@ -19,6 +19,7 @@ import { populationBn } from "./population/bn";
 import { resultsBn } from "./results/bn";
 import { consoleBn } from "./console/bn";
 import { pluginsBn } from "./plugins/bn";
+import { mapLayersBn } from "./map-layers/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
 import type { Messages } from "./en";
@@ -513,22 +514,12 @@ export const bn: Messages = {
   "map.places": "পাওয়া স্থান",
   "map.searchCredit": "স্থানের নাম © OpenStreetMap অবদানকারী, Photon দিয়ে খোঁজা",
   "map.layers": "মানচিত্রের স্তর",
-  "map.alwaysShow": "সবসময় দেখান",
-  "map.alwaysShowHint":
-    "যে টুলই খোলা থাকুক, প্রতিটি মানচিত্র ট্যাবে দেখা যায়। এই প্রকল্পের জন্য আপনার অ্যাকাউন্টে সংরক্ষিত।",
-  "map.pin.serviceLines": "সার্ভিস লাইন",
-  "map.pin.tracks": "ট্র্যাক",
-  "map.pin.stations": "স্টেশন",
-  "map.pin.stops": "স্টপ",
-  "map.pin.streetSetups": "রাস্তার সেটআপ",
-  "map.pin.regions": "অঞ্চল",
   "map.basemap": "ভিত্তি মানচিত্র",
   "map.streetMap": "মানচিত্র",
   "map.aerial": "আকাশ থেকে",
   "map.aerialNote":
     "প্রতি পিক্সেলে প্রায় ১০ মিটারের উপগ্রহ চিত্র: ভূমি ব্যবহার দেখতে ভালো, রেললাইন বা ফুটপাতের কিনারা আঁকতে খুব মোটা।",
   "map.imageryDate": "চিত্রের তারিখ",
-  "map.projectLayers": "প্রকল্পের স্তর",
   "map.cvd": "বর্ণদৃষ্টির পূর্বরূপ",
   "map.cvd.none": "স্বাভাবিক বর্ণদৃষ্টি",
   "map.cvd.protanopia": "প্রোটানোপিয়া (লাল কোন নেই)",
@@ -537,7 +528,6 @@ export const bn: Messages = {
   "map.cvd.achromatopsia": "অ্যাক্রোমাটোপসিয়া (কোনো রং নেই)",
   "map.cvd.hint":
     "এই বর্ণদৃষ্টির মানুষ মানচিত্রটি যেমন দেখেন তেমন দেখায়, যাতে লাইনের রং ও ব্যান্ড আলাদা করা যায় কি না যাচাই করা যায়। শুধু এই ব্রাউজার ট্যাবে পূর্বরূপ; রপ্তানিতে রং অপরিবর্তিত থাকে।",
-  "map.noLayers": "আপনার আঁকা লাইন ও ফলাফল এখানে দেখা যায়।",
   "map.group.streetLines": "সড়ক লাইন",
   "map.group.railways": "রেলপথ",
   "map.group.cableFerry": "কেবল কার ও ফেরি",
@@ -613,5 +603,6 @@ export const bn: Messages = {
   ...calendarBn,
   ...pluginsBn,
   ...streetPhotosBn,
+  ...mapLayersBn,
   ...pluginAdminBn,
 };

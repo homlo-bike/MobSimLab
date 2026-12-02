@@ -141,6 +141,17 @@ export const SchematicIcon = (p: P) => (
     <circle cx="15" cy="7" r="2" />
   </Icon>
 );
+/** A drag handle: two columns of three dots. */
+export const GripIcon = (p: P) => (
+  <Icon {...p}>
+    <circle cx="9" cy="6" r="1" fill="currentColor" />
+    <circle cx="15" cy="6" r="1" fill="currentColor" />
+    <circle cx="9" cy="12" r="1" fill="currentColor" />
+    <circle cx="15" cy="12" r="1" fill="currentColor" />
+    <circle cx="9" cy="18" r="1" fill="currentColor" />
+    <circle cx="15" cy="18" r="1" fill="currentColor" />
+  </Icon>
+);
 export const LayersIcon = (p: P) => (
   <Icon {...p}>
     <path d="m12 3 9 5-9 5-9-5z" />

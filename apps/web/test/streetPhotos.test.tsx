@@ -109,15 +109,7 @@ describe("street photo sources", () => {
 
 describe("Street photos panel", () => {
   const renderControls = (map: MapLibreMap) =>
-    render(
-      <MapControls
-        map={map}
-        basemap={DEFAULT_BASEMAP}
-        onBasemap={vi.fn()}
-        hidden={new Set()}
-        onHidden={vi.fn()}
-      />,
-    );
+    render(<MapControls map={map} basemap={DEFAULT_BASEMAP} onBasemap={vi.fn()} />);
 
   it("has no button when the API serves no source", async () => {
     stubApi([]);

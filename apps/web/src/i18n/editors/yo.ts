@@ -335,6 +335,13 @@ export const editorsYo = {
     "Tẹ ojú irin láti gbé ìyípadà sí (ìsopọ̀ méjì lórí ojú irin méjì), lẹ́yìn náà ya ẹ̀ka náà.",
   "rail.hint.branch":
     "Ní báyìí ya ẹ̀ka ìyípadà ọ̀nà tuntun náà: tẹ ibi tí ó ń lọ, tẹ ẹ̀ẹ̀mejì láti parí. Tún tẹ ọ̀nà ojú irin kan náà láti gbé ìyípadà mìíràn; Esc máa ń pa ìyípadà náà mọ́ láìsí ẹ̀ka.",
+  "rail.single.title": "Àwọn apá ọ̀nà ojú irin kan",
+  "rail.single.add": "Ṣàfikún apá ọ̀nà ojú irin kan",
+  "rail.single.from": "láti (m)",
+  "rail.single.to": "dé (m)",
+  "rail.single.remove": "Yọ apá yìí kúrò",
+  "rail.single.hint":
+    "Apá kan nínú ọ̀nà ojú irin méjì tí a kọ́ bí ọ̀nà kan tí ọkọ̀ ojú irin ń lò ní ọ̀nà méjèèjì, bí afárá tóóró. Ìsopọ̀ ìkọjá ní òpin kọ̀ọ̀kan so àwọn ọ̀nà méjèèjì pọ̀; apá náà jìnnà sí òpin ọ̀nà ní gígùn ìsopọ̀ ìkọjá kan.",
   "rail.hint.crossover": "Tẹ ojú irin méjì láti gbé ìkọjá sí.",
   "rail.hint.signal": "Tẹ ojú irin láti gbé àmì sí. F ń yí àmì tí a yàn padà.",
   "rail.hint.pan": "Fà á láti gbé máàpù.",
@@ -405,6 +412,7 @@ export const editorsYo = {
   "street.reliabilityFacts": "{mixed} nínú súnkẹrẹ-fàkẹrẹ òpópónà ńlá · {lanes} lórí ọ̀nà bọ́ọ̀sì",
   "street.reliabilityDelay": "nǹkan bí ìṣẹ́jú {min} nínú àkókò ìrìn jẹ́ ìdádúró súnkẹrẹ-fàkẹrẹ ní àkókò ìkọ̀lù",
   "street.inTrafficOn": "Nínú súnkẹrẹ-fàkẹrẹ lórí {streets}.",
+  "street.directness": "Ìtààrà",
   "street.giveBusLane":
     "Fún àwọn òpópónà wọ̀nyí ní ọ̀nà bọ́ọ̀sì, tí a yà sọ́tọ̀ kúrò nínú súnkẹrẹ-fàkẹrẹ, nínú táàbù GIS.",
   "street.untitled": "Ìlà aláìlórúkọ",
@@ -427,6 +435,9 @@ export const editorsYo = {
   "street.deletePoint": "Pa ojúàmì {n} rẹ́",
   "street.delete": "Pa rẹ́",
   "street.sideSwitch": "Yí ẹ̀gbẹ́ padà",
+  "street.stopDesign": "Ìrísí ibùdókọ̀",
+  "street.stopDesign.curbside": "Ní ẹ̀gbẹ́ ọ̀nà",
+  "street.stopDesign.bay": "Ibi ìdúró bọ́ọ̀sì",
   "street.sideAdds": "Síṣe iṣẹ́ ibùdókọ̀ yìí láti ẹ̀gbẹ́ ọ̀nà kejì ń fi {length} kún un.",
   "street.sideSaves": "Síṣe iṣẹ́ ibùdókọ̀ yìí láti ẹ̀gbẹ́ ọ̀nà kejì ń dín {length} kù.",
   "street.backTo1": "padà sí ojúàmì 1",

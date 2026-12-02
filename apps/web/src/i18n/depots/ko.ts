@@ -108,6 +108,7 @@ export const depotsKo = {
   "depot.fit.size": "이 차량에 맞는 주차면이 없음",
   "depot.line.depot": "차고지",
   "depot.line.none": "차고지 없음",
+  "depot.line.auto": "자동 (가장 가까운 차고지)",
   "depot.line.gone": "이 노선이 쓰던 차고지가 삭제되었습니다.",
   "depot.line.noDepots": "아직 차고지가 없습니다. 차고지 도구에서 그리세요.",
 } satisfies DepotsMessages;

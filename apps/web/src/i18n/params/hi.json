@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "आवासीय या पैदल क्षेत्र में गति (पैदल गति)",
     "street.driving_side": "बस, BRT और ट्रॉलीबस के चलने की दिशा",
     "street.detour_warn_m": "गली की लाइनें: चेतावनी जब चक्कर इससे अधिक जोड़े",
+    "street.directness_warn_ratio": "सड़क लाइनें: चेतावनी दें जब कोई दिशा सीधी दूरी से इतने गुना से अधिक लंबी हो",
+    "street.directness_min_m": "सड़क लाइनें: सीधापन तभी जाँचें जब अंतिम स्टॉप कम से कम इतनी दूरी पर हों",
     "track.running_side": "नई दोहरी लाइन पर चलने की दिशा",
     "street.peak_cars_trunk_vph": "शहरी एक्सप्रेसवे पर पीक कारें (OSM trunk, trunk_link, motorway_link), प्रति घंटा प्रति दिशा, जब परियोजना न बताए",
     "street.peak_cars_primary_vph": "मुख्य धमनी सड़क पर पीक कारें (OSM primary, primary_link), प्रति घंटा प्रति दिशा, जब परियोजना न बताए",

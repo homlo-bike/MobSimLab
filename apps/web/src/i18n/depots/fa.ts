@@ -110,6 +110,7 @@ export const depotsFa = {
   "depot.fit.size": "هیچ جایی برای این خودرو مناسب نیست",
   "depot.line.depot": "پارکینگ",
   "depot.line.none": "بدون پارکینگ",
+  "depot.line.auto": "خودکار (نزدیک\u200cترین پارکینگ)",
   "depot.line.gone": "پارکینگی که این خط استفاده می‌کرد حذف شد.",
   "depot.line.noDepots": "هنوز پارکینگی نیست. یکی را در ابزار پارکینگ بکشید.",
 } satisfies DepotsMessages;

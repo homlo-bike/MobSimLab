@@ -101,6 +101,7 @@ export const tablesPl = {
   "net.places": "Miejsca",
   "net.capacity": "Przepustowość",
   "net.ridersDay": "Pasażerowie dziennie",
+  "net.ridersPerVehicleHour": "Pasażerowie na wozogodzinę",
   "net.spacing": "co {m} m",
   "net.offPeak": "poza szczytem {min} min",
   "net.assumed": "założone",
@@ -120,6 +121,8 @@ export const tablesPl = {
   "net.note.riders":
     "Pasażerowie to prognozowane wsiadania w dniu roboczym z poniższego szacunku korzyści, wartość średnia z niską i wysoką pod nią, a następnie średnia jako udział miejsc oferowanych przez linię dziennie (miejsca na pojazd lub pociąg × kursy). Udział powyżej 100% oznacza, że miejsca są wykorzystywane więcej niż raz w trakcie kursu.",
   "net.note.ridersWaiting": "Pojawią się, gdy ten szacunek będzie gotowy.",
+  "net.note.productivity":
+    "Pasażerowie na wozogodzinę to średnia liczba pasażerów w dzień roboczy podzielona przez wozogodziny lub pociągogodziny linii w tym dniu z szacunku kosztów. Przewoźnicy używają tej liczby, by wskazać słabe linie: mało pasażerów jak na oferowaną usługę.",
   "net.note.places":
     "Linie uliczne bez pojazdu z katalogu używają liczby miejsc na pojazd z biblioteki (mode.vehicle_capacity); wybierz dla nich pojazd w narzędziu linii ulicznych. Pozostałe linie używają miejsc siedzących i stojących wybranego pojazdu.",
   "net.problem.unpublished": "Nie udało się opublikować linii.",

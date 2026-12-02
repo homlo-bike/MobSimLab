@@ -100,6 +100,7 @@ export const tablesSw = {
   "net.places": "Viti",
   "net.capacity": "Uwezo",
   "net.ridersDay": "Abiria wa kila siku",
+  "net.ridersPerVehicleHour": "Abiria kwa saa-gari",
   "net.spacing": "kila m {m}",
   "net.offPeak": "dak {min} nje ya msongamano",
   "net.assumed": "imekadiriwa",
@@ -119,6 +120,8 @@ export const tablesSw = {
   "net.note.riders":
     "Abiria ni wanaopanda wanaotarajiwa kwa siku ya kazi kutoka kwenye makadirio ya manufaa hapa chini, ya kati na chini yake ya chini na ya juu, kisha sehemu ya ya kati kati ya viti ambavyo njia hutoa kwa siku (viti kwa gari au treni × safari). Sehemu iliyo juu ya 100% inamaanisha viti vinatumika zaidi ya mara moja katika safari.",
   "net.note.ridersWaiting": "Hivi vitaonekana makadirio hayo yakishakuwa tayari.",
+  "net.note.productivity":
+    "Abiria kwa saa-gari ni abiria wa wastani wa siku ya kazi wakigawanywa kwa saa za magari au treni za njia hiyo siku ya kazi kutoka makadirio ya gharama. Mashirika ya usafiri hutumia namba hii kubaini njia dhaifu: abiria wachache kwa huduma inayotolewa.",
   "net.note.places":
     "Njia za barabarani zisizo na gari la orodha hutumia viti kwa gari vya maktaba (mode.vehicle_capacity); chagua gari kwa ajili yao katika zana ya njia za barabarani. Njia nyingine hutumia viti na nafasi za kusimama za gari lililochaguliwa.",
   "net.problem.unpublished": "Njia haikuweza kuchapishwa.",
