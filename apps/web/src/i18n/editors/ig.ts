@@ -331,6 +331,13 @@ export const editorsIg = {
   "rail.hint.turnout": "Pịa ụzọ ígwè iji tinye ihe ntụgharị (njikọ abụọ n'ụzọ ígwè abụọ), wee see alaka ahụ.",
   "rail.hint.branch":
     "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ọzọ; Esc na-edebe ihe ntụgharị ahụ na-enweghị alaka.",
+  "rail.single.title": "Akụkụ ụzọ ụgbọ oloko otu",
+  "rail.single.add": "Tinye akụkụ ụzọ ụgbọ oloko otu",
+  "rail.single.from": "site na (m)",
+  "rail.single.to": "ruo (m)",
+  "rail.single.remove": "Wepụ akụkụ a",
+  "rail.single.hint":
+    "Akụkụ nke ụzọ ụgbọ oloko abụọ a rụrụ dị ka otu ụzọ nke ụgbọ oloko na-eji n'akụkụ abụọ, dị ka àkwà mmiri dị warara. Ihe ngafe n'isi ọ bụla na-ejikọ ụzọ abụọ ahụ; akụkụ a na-anọ ogologo otu ihe ngafe site na nsọtụ ụzọ ahụ.",
   "rail.hint.crossover": "Pịa ụzọ ígwè abụọ iji tinye ngafe.",
   "rail.hint.signal": "Pịa ụzọ ígwè iji tinye akara. F na-atụgharị akara a họpụtara.",
   "rail.hint.pan": "Dọkpụ iji bugharịa maapụ.",

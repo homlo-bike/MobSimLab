@@ -445,7 +445,13 @@ pub fn build_with_choice(
                 keep_clear: &[],
             }));
         }
-        for sw in &net.switches {
+        let narrowing = narrowings(net, &tracks, |id| {
+            let p = mode_params(track_modes[&id]);
+            d.switch(&p.default_turnout)
+                .and_then(|x| x.turnout_geometry())
+                .map(|g| (p.default_turnout.clone(), g))
+        });
+        for sw in net.switches.iter().chain(&narrowing) {
             if switches.iter().any(|g| g.id == sw.id)
                 || switch_errors.iter().any(|i| i.ref_id == Some(sw.id))
             {
@@ -555,6 +561,21 @@ pub fn build_with_choice(
                 Err(e) => {
                     switch_errors.push(Issue::error(e, Some(at_s(&parent.centre, sw.s).p), sw.id))
                 }
+            }
+        }
+    }
+    // The right line is not built along a single-track stretch, from the crossover that leads it
+    // onto the left line to the one that leads it off again (B091).
+    for g in tracks.iter_mut() {
+        let Some(t) = net.tracks.iter().find(|t| t.id == g.id) else {
+            continue;
+        };
+        for k in 0..t.single.len() {
+            let (a, b) = narrowing_ids(t.id, k);
+            let on = switches.iter().find(|x| x.id == a);
+            let off = switches.iter().find(|x| x.id == b);
+            if let (Some(on), Some(off)) = (on, off) {
+                g.dropped.push([on.s0, off.s1]);
             }
         }
     }
@@ -1707,6 +1728,69 @@ fn speed_profile_capped(
     }
 }
 
+/// Ids of the crossovers built at the ends of single-track stretches: above any drawn element's.
+const NARROWING_ID: u32 = 3_000_000_000;
+
+/// Purpose: the ids of the two crossovers of a track's single-track stretch `k` (onto the left
+/// line at its start, off it at its end).
+fn narrowing_ids(track: u32, k: usize) -> (u32, u32) {
+    let base = NARROWING_ID
+        .wrapping_add(track.wrapping_mul(64))
+        .wrapping_add(2 * k as u32);
+    (base, base + 1)
+}
+
+/// Purpose: the crossovers at the ends of the single-track stretches of double tracks (B091):
+/// at the start one from the right line onto the left one, ending where the stretch starts; at
+/// the end one from the left line back to the right one, starting where it ends. A stretch is
+/// kept clear of the track's ends by a crossover length; one with no room left is not built.
+/// Inputs: the drawing, the tracks fitted so far, and the default turnout of a track's mode
+/// (its id and geometry). Output: the crossovers, as switches of the drawing.
+fn narrowings(
+    net: &Network,
+    tracks: &[TrackGeo],
+    turnout: impl Fn(u32) -> Option<(String, crate::params::TurnoutGeometry)>,
+) -> Vec<crate::model::Switch> {
+    let mut out = Vec::new();
+    for t in net
+        .tracks
+        .iter()
+        .filter(|t| t.tracks == 2 && !t.single.is_empty())
+    {
+        let (Some(g), Some((element, tg))) = (tracks.iter().find(|g| g.id == t.id), turnout(t.id))
+        else {
+            continue;
+        };
+        let lx = crate::switch::crossover_path(&tg, g.spacing).1;
+        for (k, span) in t.single.iter().enumerate() {
+            let a = span[0].min(span[1]).max(lx + g.spread_start + 1.0);
+            let b = span[0].max(span[1]).min(g.length - lx - g.spread_end - 1.0);
+            if b <= a {
+                continue;
+            }
+            let (on, off) = narrowing_ids(t.id, k);
+            let base = crate::model::Switch {
+                id: on,
+                kind: SwitchKind::Crossover,
+                track: t.id,
+                s: a - lx,
+                element: element.clone(),
+                side: 1,
+                direction: 1,
+                flip: false,
+            };
+            out.push(crate::model::Switch {
+                id: off,
+                s: b,
+                flip: true,
+                ..base.clone()
+            });
+            out.push(base);
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1742,6 +1826,7 @@ mod tests {
             mode,
             storage_role: None,
             renews_existing: false,
+            single: Vec::new(),
         }
     }
 

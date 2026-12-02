@@ -358,6 +358,13 @@ export const editorsEs = {
     "Haz clic en una vía para colocar un desvío (bifurcación doble en vía doble) y luego dibuja el ramal.",
   "rail.hint.branch":
     "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para colocar otro desvío; Esc conserva el desvío sin ramal.",
+  "rail.single.title": "Tramos de vía única",
+  "rail.single.add": "Añadir un tramo de vía única",
+  "rail.single.from": "desde (m)",
+  "rail.single.to": "hasta (m)",
+  "rail.single.remove": "Quitar este tramo",
+  "rail.single.hint":
+    "Parte de la vía doble construida como una sola vía que los trenes usan en ambos sentidos, como un puente estrecho. Un escape en cada extremo une las dos vías; el tramo deja la longitud de un escape libre hasta los extremos de la vía.",
   "rail.hint.crossover": "Haz clic en una vía doble para colocar un escape.",
   "rail.hint.signal": "Haz clic en una vía para colocar una señal. F gira la señal seleccionada.",
   "rail.hint.pan": "Arrastra para mover el mapa.",

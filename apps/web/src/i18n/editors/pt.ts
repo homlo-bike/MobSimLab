@@ -357,6 +357,13 @@ export const editorsPt = {
     "Clique em uma via para colocar um AMV (bifurcação dupla em via dupla) e depois desenhe o ramal.",
   "rail.hint.branch":
     "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para colocar outro; Esc mantém o aparelho sem ramal.",
+  "rail.single.title": "Trechos de via única",
+  "rail.single.add": "Adicionar um trecho de via única",
+  "rail.single.from": "de (m)",
+  "rail.single.to": "até (m)",
+  "rail.single.remove": "Remover este trecho",
+  "rail.single.hint":
+    "Parte da via dupla construída como uma só via que os comboios usam nos dois sentidos, como uma ponte estreita. Uma comunicação em cada extremo liga as duas vias; o trecho fica a um comprimento de comunicação das pontas da via.",
   "rail.hint.crossover": "Clique em uma via dupla para colocar um travessão.",
   "rail.hint.signal": "Clique em uma via para colocar um sinal. F inverte o sentido do sinal selecionado.",
   "rail.hint.pan": "Arraste para mover o mapa.",

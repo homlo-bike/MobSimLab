@@ -105,7 +105,7 @@ fn crossover_half(t: &TurnoutGeometry, e: f64) -> (Vec<P2>, f64) {
 }
 
 /// Purpose: a whole crossover from `(0, −e/2)` to `(2·xm, e/2)`, point-symmetric about the middle.
-fn crossover_path(t: &TurnoutGeometry, e: f64) -> (Vec<P2>, f64) {
+pub(crate) fn crossover_path(t: &TurnoutGeometry, e: f64) -> (Vec<P2>, f64) {
     let (half, xm) = crossover_half(t, e);
     let mut v = half.clone();
     let mid = P2::new(xm, 0.0);

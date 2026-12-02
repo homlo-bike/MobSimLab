@@ -289,5 +289,8 @@ export function withTrackCount(t: Track, n: 1 | 2, connections: readonly Connect
     fits.sort((p, q) => Number(p.used) - Number(q.used) || Math.min(...p.tracks) - Math.min(...q.tracks));
     return fits[0]?.anchor ?? a;
   };
-  return { ...t, tracks: n, start: refit(t.start), end: t.end && refit(t.end) };
+  // A single track has no single-track stretches (B091).
+  const out: Track = { ...t, tracks: n, start: refit(t.start), end: t.end && refit(t.end) };
+  if (n === 1) delete out.single;
+  return out;
 }

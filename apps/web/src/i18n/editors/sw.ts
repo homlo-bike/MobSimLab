@@ -355,6 +355,13 @@ export const editorsSw = {
     "Bofya kwenye reli kuweka swichi (makutano mawili kwenye reli mbili), kisha chora tawi.",
   "rail.hint.branch":
     "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha kingine; Esc huacha kibadilisha bila tawi.",
+  "rail.single.title": "Sehemu za njia moja",
+  "rail.single.add": "Ongeza sehemu ya njia moja",
+  "rail.single.from": "kutoka (m)",
+  "rail.single.to": "hadi (m)",
+  "rail.single.remove": "Ondoa sehemu hii",
+  "rail.single.hint":
+    "Sehemu ya njia mbili inayojengwa kama njia moja ambayo treni hutumia pande zote mbili, kama daraja jembamba. Kivuko katika kila mwisho huunganisha njia mbili; sehemu hii hukaa umbali wa urefu wa kivuko kutoka miisho ya njia.",
   "rail.hint.crossover": "Bofya kwenye reli mbili kuweka kivuko cha reli.",
   "rail.hint.signal": "Bofya kwenye reli kuweka ishara. F huigeuza ishara iliyochaguliwa.",
   "rail.hint.pan": "Buruta kusogeza ramani.",

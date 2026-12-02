@@ -357,6 +357,13 @@ export const editorsNl = {
     "Klik op een spoor om een wissel te plaatsen (dubbele aftakking op dubbelspoor) en teken dan de aftakking.",
   "rail.hint.branch":
     "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor voor nog een wissel; Esc houdt de wissel zonder aftakking.",
+  "rail.single.title": "Enkelsporige stukken",
+  "rail.single.add": "Enkelsporig stuk toevoegen",
+  "rail.single.from": "van (m)",
+  "rail.single.to": "tot (m)",
+  "rail.single.remove": "Dit stuk verwijderen",
+  "rail.single.hint":
+    "Deel van het dubbelspoor dat als één spoor wordt gebouwd dat treinen in beide richtingen gebruiken, zoals een smalle brug. Een overloopwissel aan elk einde verbindt de twee sporen; het stuk blijft een overlooplengte van de einden van het spoor.",
   "rail.hint.crossover": "Klik op dubbelspoor om een overloopwissel te plaatsen.",
   "rail.hint.signal": "Klik op een spoor om een sein te plaatsen. F draait het gekozen sein om.",
   "rail.hint.pan": "Sleep om de kaart te verschuiven.",

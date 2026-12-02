@@ -360,6 +360,13 @@ export const editorsDe = {
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
   "rail.hint.branch":
     "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
+  "rail.single.title": "Eingleisige Abschnitte",
+  "rail.single.add": "Eingleisigen Abschnitt hinzufügen",
+  "rail.single.from": "von (m)",
+  "rail.single.to": "bis (m)",
+  "rail.single.remove": "Diesen Abschnitt entfernen",
+  "rail.single.hint":
+    "Teil der zweigleisigen Strecke, der als ein Gleis gebaut wird, das Züge in beide Richtungen nutzen, etwa eine schmale Brücke. Ein Gleiswechsel an jedem Ende verbindet die beiden Gleise; der Abschnitt hält eine Gleiswechsellänge Abstand zu den Enden des Gleises.",
   "rail.hint.crossover": "Klicken Sie auf eine zweigleisige Strecke, um einen Gleiswechsel zu setzen.",
   "rail.hint.signal": "Klicken Sie auf ein Gleis, um ein Signal zu setzen. F dreht das gewählte Signal um.",
   "rail.hint.pan": "Ziehe, um die Karte zu verschieben.",

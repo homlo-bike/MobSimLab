@@ -358,6 +358,13 @@ export const editorsIt = {
     "Fai clic su un binario per posizionare una diramazione (o un bivio a doppio binario) e disegnane il ramo.",
   "rail.hint.branch":
     "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per collocare un altro deviatoio; Esc tiene il deviatoio senza diramazione.",
+  "rail.single.title": "Tratti a binario unico",
+  "rail.single.add": "Aggiungi un tratto a binario unico",
+  "rail.single.from": "da (m)",
+  "rail.single.to": "a (m)",
+  "rail.single.remove": "Rimuovi questo tratto",
+  "rail.single.hint":
+    "Parte del doppio binario costruita come un solo binario che i treni usano in entrambi i sensi, come un ponte stretto. Una comunicazione a ogni estremità collega i due binari; il tratto resta a una lunghezza di comunicazione dalle estremità del binario.",
   "rail.hint.crossover": "Fai clic su un doppio binario per posizionare una comunicazione.",
   "rail.hint.signal": "Fai clic su un binario per posizionare un segnale. F inverte il segnale selezionato.",
   "rail.hint.pan": "Trascina per spostare la mappa.",
