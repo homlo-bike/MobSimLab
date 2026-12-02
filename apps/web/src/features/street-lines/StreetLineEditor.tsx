@@ -229,7 +229,16 @@ export function StreetLineEditor({
       (savedRoute0?.points ?? []).flatMap((p, i) => (p.features?.length ? [[i + 1, p.features]] : [])),
     ),
   );
-  const [view, setView] = useState<LineView>(() => (savedRoute0 ? numbered(savedRoute0.view) : EMPTY_VIEW));
+  // A saved line still to be routed again shows as saved until its streets have loaded, and cannot be changed
+  // before: with the streets unavailable, the panel showed "No points yet" for a line of 62 points (B094).
+  const [waiting, setWaiting] = useState(savedRoute0 === null && (initial?.points.length ?? 0) > 0);
+  const [view, setView] = useState<LineView>(() =>
+    savedRoute0
+      ? numbered(savedRoute0.view)
+      : initial && initial.points.length > 0
+        ? numbered(initial.view)
+        : EMPTY_VIEW,
+  );
   const [ready, setReady] = useState(false);
   const [profile, setProfile] = useState<VehicleProfile | null>(null);
   const [rules, setRules] = useState<RoutingRules | null>(null);
@@ -344,6 +353,12 @@ export function StreetLineEditor({
     (f: (e: StreetEngine) => LineView, edit = true) => {
       const e = engine.current;
       if (!e) return;
+      // The saved line is not in the engine yet (its streets have not loaded): it stays shown as saved.
+      if (pending.current && pending.current.points.length > 0) {
+        if (edit) setNoteState(tNow("street.waitingForStreets"));
+        else f(e);
+        return;
+      }
       try {
         setNoteState(null);
         if (!hydrated.current) {
@@ -415,6 +430,7 @@ export function StreetLineEditor({
     const saved = pending.current;
     if (!ready || !saved || !engine.current) return;
     pending.current = null;
+    setWaiting(false);
     run((e) => {
       let v = e.view();
       saved.points.forEach((p, i) => {
@@ -1045,7 +1061,13 @@ export function StreetLineEditor({
       status={null}
       error={error}
       routeNotice={
-        savedStale ? <SavedResultNotice state="stale" onRecalculate={() => run((e) => e.view())} /> : null
+        waiting ? (
+          <p className="rounded bg-amber-50 p-2 text-amber-900" role="status">
+            {t("street.waitingForStreets")}
+          </p>
+        ) : savedStale ? (
+          <SavedResultNotice state="stale" onRecalculate={() => run((e) => e.view())} />
+        ) : null
       }
       actions={actions}
       stopFeatures={stopFeatures}
