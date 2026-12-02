@@ -1,3 +1,4 @@
+import { STOP_RULES } from "../map/stopRules";
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useMemo, useState } from "react";
 import type { Region } from "../features/benefits/regions";
@@ -64,8 +65,11 @@ const LAYERS: Record<PinnedLayer, LayerSpecification[]> = {
       id: "pin-stations",
       type: "circle",
       source: "pin-stations",
+      // As the rulebook draws a station (map/stopRules): a dot that grows with the zoom, gone once the platforms
+      // show where it is.
+      maxzoom: STOP_RULES.station.shape!,
       paint: {
-        "circle-radius": 5.5,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 2.5, STOP_RULES.station.name, 5.5] as never,
         "circle-color": "#ffffff",
         "circle-stroke-color": "#0f172a",
         "circle-stroke-width": 2,
