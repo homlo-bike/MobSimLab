@@ -19,6 +19,7 @@ import { populationDe } from "./population/de";
 import { resultsDe } from "./results/de";
 import { consoleDe } from "./console/de";
 import { pluginsDe } from "./plugins/de";
+import { mapLayersDe } from "./map-layers/de";
 import { streetPhotosDe } from "./street-photos/de";
 import { pluginAdminDe } from "./plugin-admin/de";
 import type { Messages } from "./en";
@@ -524,22 +525,12 @@ export const de: Messages = {
   "map.places": "Gefundene Orte",
   "map.searchCredit": "Ortsnamen © OpenStreetMap-Mitwirkende, gefunden mit Photon",
   "map.layers": "Kartenebenen",
-  "map.alwaysShow": "Immer zeigen",
-  "map.alwaysShowHint":
-    "Auf jedem Kartentab sichtbar, egal welches Werkzeug offen ist. Für dieses Projekt in Ihrem Konto gespeichert.",
-  "map.pin.serviceLines": "Linien",
-  "map.pin.tracks": "Gleise",
-  "map.pin.stations": "Stationen",
-  "map.pin.stops": "Haltestellen",
-  "map.pin.streetSetups": "Straßeneinstellungen",
-  "map.pin.regions": "Regionen",
   "map.basemap": "Grundkarte",
   "map.streetMap": "Karte",
   "map.aerial": "Luftbild",
   "map.aerialNote":
     "Satellitenbilder mit etwa 10 m pro Pixel: gut, um die Landnutzung zu sehen, zu grob, um Gleise oder Bordsteine zu zeichnen.",
   "map.imageryDate": "Aufnahmedatum",
-  "map.projectLayers": "Projektebenen",
   "map.cvd": "Farbsehen-Vorschau",
   "map.cvd.none": "Normales Farbsehen",
   "map.cvd.protanopia": "Protanopie (keine Rot-Zapfen)",
@@ -548,7 +539,6 @@ export const de: Messages = {
   "map.cvd.achromatopsia": "Achromatopsie (keine Farben)",
   "map.cvd.hint":
     "Zeigt die Karte so, wie Menschen mit diesem Farbsehen sie sehen, um zu prüfen, ob Linienfarben und Bänder unterscheidbar sind. Nur eine Vorschau in diesem Browser-Tab; Exporte behalten ihre Farben.",
-  "map.noLayers": "Die Linien und Ergebnisse, die du zeichnest, erscheinen hier.",
   "map.group.streetLines": "Straßenlinien",
   "map.group.railways": "Bahnstrecken",
   "map.group.cableFerry": "Seilbahnen und Fähren",
@@ -630,5 +620,6 @@ export const de: Messages = {
   ...calendarDe,
   ...pluginsDe,
   ...streetPhotosDe,
+  ...mapLayersDe,
   ...pluginAdminDe,
 };

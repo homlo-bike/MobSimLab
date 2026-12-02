@@ -1,0 +1,62 @@
+import type { mapLayersEn } from "./en";
+
+/** Türkçe: messages of the map's layer list, its helper layers and their colours. */
+export const mapLayersTr: Record<keyof typeof mapLayersEn, string> = {
+  "layers.list": "Katmanlar",
+  "layers.listHint":
+    "En üstteki katman en üste çizilir. Sırayı değiştirmek için bir katmanı tutamacından sürükleyin.",
+  "layers.empty": "Çizdiğiniz hatlar, raylar ve duraklar burada görünür.",
+  "layers.drag": "{name} taşı",
+  "layers.dragHelp":
+    "Bir katmanı taşımak için tutamacında Boşluk veya Enter'a basın, ok tuşlarıyla taşıyın, sonra yine Boşluk veya Enter'a basın. Escape iptal eder.",
+  "layers.pickedUp": "{name} alındı.",
+  "layers.movedOver": "{name} şimdi {count} içinde {n}. sırada.",
+  "layers.dropped": "{name}, {count} içinde {n}. sıraya bırakıldı.",
+  "layers.cancelled": "{name} taşınmadı.",
+  "layers.settings": "{name} ayarları",
+  "layers.opacity": "Opaklık",
+  "layers.blend": "Karışım",
+  "layers.blendHint":
+    "Görüntünün altında çizilenle nasıl karıştığı. Çarpma, tepe gölgelendirmesine uyar: harita altında okunur kalır.",
+  "layers.blend.normal": "Normal",
+  "layers.blend.multiply": "Çarpma",
+  "layers.blend.screen": "Ekran",
+  "layers.blend.darken": "Koyulaştır",
+  "layers.blend.lighten": "Açıklaştır",
+  "layers.blend.add": "Ekle",
+  "layers.legend": "Gösterge",
+  "layers.tag.helper": "Yardımcı",
+  "layers.tag.tool": "Açık araç",
+  "layers.tag.imagery": "Görüntü",
+  "layers.base.labels": "Yer ve sokak adları",
+  "layers.baseHint":
+    "İhtiyacın kadarını aç. En üstteki üstte çizilir; hepsi yukarıdaki katmanların altında çizilir.",
+  "layers.style": "Stil",
+  "layers.styleOf": "{name} stili",
+  "layers.element.stops": "Otobüs durakları",
+  "layers.element.stations": "İstasyonlar",
+  "layers.element.serviceLines": "Hatlar",
+  "layers.element.tracks": "Raylar",
+  "layers.element.depots": "Garajlar",
+  "layers.element.streetSetups": "Sokak ayarları",
+  "layers.element.regions": "Bölgeler",
+  "layers.helper.buildings": "Altyapıya yakın binalar",
+  "layers.helper.streets": "Hatların kullandığı sokaklar",
+  "layers.buildings.through": "Ray veya hat içinden geçiyor",
+  "layers.buildings.touching": "Dokunuyor (1 m içinde)",
+  "layers.buildings.under": "Binanın altında tünel",
+  "layers.buildings.near": "Yakın (5 m içinde)",
+  "layers.streets.atGrade": "Sokak seviyesinde",
+  "layers.streets.below": "Sokak seviyesinin altında",
+  "layers.streets.above": "Sokak seviyesinin üstünde",
+  "layers.buildings.source": "Altyapıya yakın binalar",
+  "layers.buildings.checking": "Ağ boyunca binalar sunucuda denetleniyor…",
+  "layers.buildings.done":
+    "Altyapıya yakın binalar: {through} içinden geçilen, {touching} dokunan, {under} tünel üstünde, {near} yakın.",
+  "layers.buildings.partly":
+    "Ağın yalnızca bir kısmı denetlendi: çok geniş bir alana yayılıyor. Gereken kısma yakınlaşın.",
+  "layers.buildings.failed": "Binalar denetlenemedi: {error}",
+  "layers.buildings.removed": "Altyapıya yakın binalar kapatıldı: sonuç kaldırıldı.",
+  "visuals.mapTitle": "Haritanın yardımcı katmanları",
+  "visuals.mapIntro": "Harita katmanlarındaki yardımcı katmanların renkleri.",
+};

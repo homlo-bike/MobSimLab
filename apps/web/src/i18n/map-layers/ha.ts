@@ -1,0 +1,62 @@
+import type { mapLayersEn } from "./en";
+
+/** Hausa: messages of the map's layer list, its helper layers and their colours. */
+export const mapLayersHa: Record<keyof typeof mapLayersEn, string> = {
+  "layers.list": "Matakai",
+  "layers.listHint":
+    "Matakin da ke sama ana zana shi a saman sauran. Ja matakin ta wurin riƙonsa don canza tsari.",
+  "layers.empty": "Hanyoyi, layukan dogo da tashoshin da kuka zana suna bayyana a nan.",
+  "layers.drag": "Matsar da {name}",
+  "layers.dragHelp":
+    "Don matsar da matakin, danna Space ko Enter a wurin riƙonsa, matsar da shi da maɓallan kibiya, sannan sake danna Space ko Enter. Escape yana soke.",
+  "layers.pickedUp": "An ɗauki {name}.",
+  "layers.movedOver": "{name} yanzu yana matsayi na {n} cikin {count}.",
+  "layers.dropped": "An ajiye {name} a matsayi na {n} cikin {count}.",
+  "layers.cancelled": "Ba a matsar da {name} ba.",
+  "layers.settings": "Saitunan {name}",
+  "layers.opacity": "Rashin haske",
+  "layers.blend": "Haɗawa",
+  "layers.blendHint":
+    "Yadda hoton ke haɗuwa da abin da aka zana a ƙasansa. Ninkawa ya dace da inuwar tuddai: taswirar ƙasa tana karantuwa.",
+  "layers.blend.normal": "Na al'ada",
+  "layers.blend.multiply": "Ninkawa",
+  "layers.blend.screen": "Allo",
+  "layers.blend.darken": "Duhuntar",
+  "layers.blend.lighten": "Haskaka",
+  "layers.blend.add": "Ƙara",
+  "layers.legend": "Bayanin alamomi",
+  "layers.tag.helper": "Mai taimako",
+  "layers.tag.tool": "Kayan aiki a buɗe",
+  "layers.tag.imagery": "Hoto",
+  "layers.base.labels": "Sunayen wurare da tituna",
+  "layers.baseHint":
+    "Kunna duk adadin da kake bukata. Na saman ana zana shi a sama; duka ana zana su ƙarƙashin layukan da ke sama.",
+  "layers.style": "Salo",
+  "layers.styleOf": "Salon {name}",
+  "layers.element.stops": "Tashoshin bas",
+  "layers.element.stations": "Tashoshi",
+  "layers.element.serviceLines": "Layukan sabis",
+  "layers.element.tracks": "Hanyoyin dogo",
+  "layers.element.depots": "Tashoshin ajiye",
+  "layers.element.streetSetups": "Saitin tituna",
+  "layers.element.regions": "Yankuna",
+  "layers.helper.buildings": "Gine-gine kusa da ababen more rayuwa",
+  "layers.helper.streets": "Titunan da hanyoyi ke amfani da su",
+  "layers.buildings.through": "Layin dogo ko hanya ya ratsa",
+  "layers.buildings.touching": "Yana taɓawa (cikin m 1)",
+  "layers.buildings.under": "Rami ƙarƙashin ginin",
+  "layers.buildings.near": "Kusa (cikin m 5)",
+  "layers.streets.atGrade": "A matakin titi",
+  "layers.streets.below": "Ƙasa da matakin titi",
+  "layers.streets.above": "Sama da matakin titi",
+  "layers.buildings.source": "Gine-gine kusa da ababen more rayuwa",
+  "layers.buildings.checking": "Ana duba gine-gine a gefen hanyar sadarwa a sabar…",
+  "layers.buildings.done":
+    "Gine-gine kusa da ababen more rayuwa: {through} an ratsa, {touching} ana taɓawa, {under} a kan rami, {near} kusa.",
+  "layers.buildings.partly":
+    "An duba wani ɓangare kawai na hanyar sadarwa: tana da girma sosai. Zuƙo ɓangaren da kuke buƙata.",
+  "layers.buildings.failed": "Ba a iya duba gine-ginen ba: {error}",
+  "layers.buildings.removed": "An kashe Gine-gine kusa da ababen more rayuwa: an cire sakamakon.",
+  "visuals.mapTitle": "Matakan taimako na taswira",
+  "visuals.mapIntro": "Launukan matakan taimako a Matakan taswira.",
+};

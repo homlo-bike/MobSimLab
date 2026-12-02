@@ -19,6 +19,7 @@ import { populationId } from "./population/id";
 import { resultsId } from "./results/id";
 import { consoleId } from "./console/id";
 import { pluginsId } from "./plugins/id";
+import { mapLayersId } from "./map-layers/id";
 import { streetPhotosId } from "./street-photos/id";
 import { pluginAdminId } from "./plugin-admin/id";
 import type { Messages } from "./en";
@@ -518,22 +519,12 @@ export const id: Messages = {
   "map.places": "Tempat yang ditemukan",
   "map.searchCredit": "Nama tempat © kontributor OpenStreetMap, ditemukan dengan Photon",
   "map.layers": "Lapisan peta",
-  "map.alwaysShow": "Selalu tampilkan",
-  "map.alwaysShowHint":
-    "Tampil di setiap tab peta, alat apa pun yang terbuka. Disimpan di akun Anda untuk proyek ini.",
-  "map.pin.serviceLines": "Jalur layanan",
-  "map.pin.tracks": "Rel",
-  "map.pin.stations": "Stasiun",
-  "map.pin.stops": "Halte",
-  "map.pin.streetSetups": "Pengaturan jalan",
-  "map.pin.regions": "Wilayah",
   "map.basemap": "Peta dasar",
   "map.streetMap": "Peta",
   "map.aerial": "Udara",
   "map.aerialNote":
     "Citra satelit sekitar 10 m per piksel: baik untuk melihat tata guna lahan, terlalu kasar untuk menggambar rel atau tepi jalan.",
   "map.imageryDate": "Tanggal citra",
-  "map.projectLayers": "Lapisan proyek",
   "map.cvd": "Pratinjau penglihatan warna",
   "map.cvd.none": "Penglihatan warna normal",
   "map.cvd.protanopia": "Protanopia (tanpa kerucut merah)",
@@ -542,7 +533,6 @@ export const id: Messages = {
   "map.cvd.achromatopsia": "Akromatopsia (tanpa warna)",
   "map.cvd.hint":
     "Menampilkan peta seperti yang dilihat orang dengan penglihatan warna ini, untuk memeriksa apakah warna jalur dan pita dapat dibedakan. Hanya pratinjau di tab peramban ini; ekspor tetap memakai warnanya.",
-  "map.noLayers": "Jalur dan hasil yang Anda gambar tampil di sini.",
   "map.group.streetLines": "Jalur jalan",
   "map.group.railways": "Jalur kereta",
   "map.group.cableFerry": "Kereta gantung dan feri",
@@ -621,5 +611,6 @@ export const id: Messages = {
   ...calendarId,
   ...pluginsId,
   ...streetPhotosId,
+  ...mapLayersId,
   ...pluginAdminId,
 };
