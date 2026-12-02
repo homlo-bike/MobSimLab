@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DepotEngine, SavedDepot } from "../src/features/depots/types";
+import type { DepotReports, SavedDepot } from "../src/features/depots/types";
 import { projectRoadRuns, type RoadRunDetail, type RoadRunsApi } from "../src/features/road-sim/api";
 import {
   replayGeoJson,
@@ -146,7 +146,7 @@ function fakeEngine() {
     capacity: { assignments: [{ line: "street:0", vehicle: 0, lane: "L1", slot: "L1-s1", charger: false }] },
     issues: [],
   }));
-  return { analyse } as unknown as Pick<DepotEngine, "analyse"> & { analyse: typeof analyse };
+  return { analyse } as unknown as DepotReports & { analyse: typeof analyse };
 }
 
 describe("road scenario", () => {
