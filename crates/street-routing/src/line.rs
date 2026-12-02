@@ -1556,6 +1556,9 @@ fn kerb_lane_offset(g: &RoadGraph, arc: u32) -> f64 {
     (half - lane / 2.0).max(0.0)
 }
 
+/// One piece of a path moved sideways: its start, its end, and its direction (None with no length).
+type Piece = ((f64, f64), (f64, f64), Option<(f64, f64)>);
+
 /// Purpose: a path's polyline moved, arc by arc, into the kerb-side lane of the direction driven (right of
 /// travel in right-hand traffic, left in left-hand traffic), corners joined where the moved lines meet.
 /// Output: points in local metres, as many as the path's.
@@ -1569,7 +1572,7 @@ pub(crate) fn lane_line(g: &RoadGraph, p: &Path, side: TrafficSide) -> Vec<(f64,
         TrafficSide::Left => -1.0,
     };
     // Each piece moved sideways: start, end, and its direction (None for a piece with no length).
-    let pieces: Vec<((f64, f64), (f64, f64), Option<(f64, f64)>)> = (0..p.arcs.len())
+    let pieces: Vec<Piece> = (0..p.arcs.len())
         .map(|k| {
             let (a, b) = (xy[k], xy[k + 1]);
             let (dx, dy) = (b.0 - a.0, b.1 - a.1);
@@ -1585,7 +1588,7 @@ pub(crate) fn lane_line(g: &RoadGraph, p: &Path, side: TrafficSide) -> Vec<(f64,
         })
         .collect();
     let mut out = Vec::with_capacity(xy.len());
-    for i in 0..xy.len() {
+    for (i, &here) in xy.iter().enumerate() {
         let before = i.checked_sub(1).map(|k| pieces[k]);
         let after = pieces.get(i).copied();
         let at = match (before, after) {
@@ -1601,7 +1604,7 @@ pub(crate) fn lane_line(g: &RoadGraph, p: &Path, side: TrafficSide) -> Vec<(f64,
                         let (wx, wy) = (a.0 .0 - b.1 .0, a.0 .1 - b.1 .1);
                         let t = (wx * v.1 - wy * v.0) / cross;
                         let q = (b.1 .0 + u.0 * t, b.1 .1 + u.1 * t);
-                        if (q.0 - xy[i].0).hypot(q.1 - xy[i].1) > 15.0 {
+                        if (q.0 - here.0).hypot(q.1 - here.1) > 15.0 {
                             mid
                         } else {
                             q
@@ -1610,11 +1613,11 @@ pub(crate) fn lane_line(g: &RoadGraph, p: &Path, side: TrafficSide) -> Vec<(f64,
                 }
                 (Some(_), None) => b.1,
                 (None, Some(_)) => a.0,
-                (None, None) => xy[i],
+                (None, None) => here,
             },
             (Some(b), None) => b.1,
             (None, Some(a)) => a.0,
-            (None, None) => xy[i],
+            (None, None) => here,
         };
         out.push(at);
     }
