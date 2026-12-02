@@ -98,6 +98,7 @@ export const tablesId = {
   "net.places": "Tempat",
   "net.capacity": "Kapasitas",
   "net.ridersDay": "Penumpang per hari",
+  "net.ridersPerVehicleHour": "Penumpang per jam-kendaraan",
   "net.spacing": "setiap {m} m",
   "net.offPeak": "di luar jam sibuk {min} mnt",
   "net.assumed": "diasumsikan",
@@ -117,6 +118,8 @@ export const tablesId = {
   "net.note.riders":
     "Penumpang adalah perkiraan naik pada hari kerja dari estimasi manfaat di bawah, nilai tengah dengan rendah dan tinggi di bawahnya, lalu nilai tengah sebagai bagian dari tempat yang ditawarkan jalur per hari (tempat per kendaraan atau kereta × perjalanan). Bagian di atas 100% berarti tempat dipakai lebih dari sekali dalam satu perjalanan.",
   "net.note.ridersWaiting": "Angka ini muncul setelah estimasi itu siap.",
+  "net.note.productivity":
+    "Penumpang per jam-kendaraan adalah penumpang rata-rata hari kerja dibagi jam-kendaraan atau jam-kereta trayek pada hari kerja dari perkiraan biaya. Operator angkutan memakai angka ini untuk menemukan trayek lemah: sedikit penumpang untuk layanan yang dijalankan.",
   "net.note.places":
     "Jalur jalan tanpa kendaraan katalog memakai tempat per kendaraan dari pustaka (mode.vehicle_capacity); pilih kendaraan untuknya di alat jalur jalan. Jalur lain memakai kursi ditambah tempat berdiri kendaraan yang dipilih.",
   "net.problem.unpublished": "Jalur tidak dapat diterbitkan.",

@@ -20,6 +20,8 @@ import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { drawWalk, type GapPoint, removeWalk, type SpacingPair } from "./mapLayer";
 import {
   BAND_COLORS,
+  frequentHeadwayMin,
+  frequentStops,
   gapCellM,
   MAX_MINUTES,
   MAX_WALK_TILES,
@@ -93,6 +95,12 @@ interface CoverageDone {
   catchment: CatchmentGeoJson;
   people: PopulationSource | null;
   notes: string[];
+  /**
+   * The frequent-only coverage (ITDP People Near Frequent Transit): the longest all-day headway that counts,
+   * min, and how many stops a frequent line serves; the share is `result.groups[1]` when that is above 0.
+   * Absent in coverages saved before it was worked out.
+   */
+  frequent?: { headwayMin: number; stops: number };
 }
 
 /** The saved walk coverage with the step-free choice it was worked out with. */
@@ -188,6 +196,7 @@ export function WalkAnalysis({
     lines: linesKey,
     settings: walkSettings(preferences, stepFree),
     minutes: limitNow,
+    frequent: frequentHeadwayMin(preferences),
     // Lights at junctions change walk times (not distances): only the coverage depends on them.
     ...(lights.length ? { junctions: lights } : {}),
   });
@@ -414,6 +423,10 @@ export function WalkAnalysis({
       busy(5, tNow("walk.computing"));
       await new Promise((r) => setTimeout(r, 30));
       const points = stopPoints(stops);
+      // The same walk limit to the stops of frequent lines only, as a second group (none when no line is frequent).
+      const headwayMax = frequentHeadwayMin(preferences);
+      const frequentIds = new Set(frequentStops(network, headwayMax));
+      const frequentIdx = points.flatMap((p, i) => (frequentIds.has(p.id) ? [i] : []));
       const result = await e.coverage({
         stops: points,
         groups: [
@@ -423,6 +436,16 @@ export function WalkAnalysis({
             metric: "time",
             limit: limit * 60,
           },
+          ...(frequentIdx.length
+            ? [
+                {
+                  label: `frequent ≤ ${withUnit(headwayMax, "min")}`,
+                  stops: frequentIdx,
+                  metric: "time" as const,
+                  limit: limit * 60,
+                },
+              ]
+            : []),
         ],
         demand,
         study_area: area,
@@ -438,7 +461,15 @@ export function WalkAnalysis({
           }),
         );
       if (!alive()) return;
-      const done: CoverageDone = { kind: "done", minutes: limit, result, catchment, people, notes };
+      const done: CoverageDone = {
+        kind: "done",
+        minutes: limit,
+        result,
+        catchment,
+        people,
+        notes,
+        frequent: { headwayMin: headwayMax, stops: frequentIdx.length },
+      };
       setCoverage(done);
       keptCoverage.save({ coverage: done, stepFree }, runInputs);
     } catch (err) {
@@ -520,6 +551,17 @@ export function WalkAnalysis({
                   })
                 : t("walk.headlineStreets", { share: pct(r.share), minutes: coverage.minutes })}
             </p>
+            {coverage.frequent && (
+              <p className="text-xs text-slate-700">
+                {coverage.frequent.stops > 0
+                  ? t(byPeople ? "walk.frequentPeople" : "walk.frequentStreets", {
+                      share: pct(r.groups[1]?.share ?? 0),
+                      headway: coverage.frequent.headwayMin,
+                      minutes: coverage.minutes,
+                    })
+                  : t("walk.frequentNone", { headway: coverage.frequent.headwayMin })}
+              </p>
+            )}
             <p className="text-xs text-slate-600">{t("walk.crowFlies", { share: pct(r.buffer_share) })}</p>
             <table className="w-full text-xs" aria-label={t("walk.bands")}>
               <thead>

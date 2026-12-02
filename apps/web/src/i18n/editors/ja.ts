@@ -1582,6 +1582,12 @@ export const editorsJa = {
     "路線周辺の歩ける道路の {share} % が、停留所または駅から徒歩 {minutes} 分以内にあります。",
   "walk.crowFlies": "直線距離なら {share} % です。道路や歩道によって徒歩は長くなります。",
   "walk.bands": "最寄りの停留所までの徒歩",
+  "walk.frequentPeople":
+    "高頻度サービスの近く：終日 {headway} 分以内の間隔で路線が走る停留所から徒歩 {minutes} 分以内に住む人は {share} % です。",
+  "walk.frequentStreets":
+    "高頻度サービスの近く：歩ける道路の {share} % が、終日 {headway} 分以内の間隔で路線が走る停留所から徒歩 {minutes} 分以内にあります。",
+  "walk.frequentNone":
+    "終日 {headway} 分以内の間隔で走る路線がないため、高頻度サービスに数えられる停留所はありません。",
   "walk.band": "{from}–{to} 分",
   "walk.bandOver": "{from} 分以上",
   "walk.residents": "住民",

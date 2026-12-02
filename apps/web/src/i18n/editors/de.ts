@@ -1679,6 +1679,12 @@ export const editorsDe = {
     "{share} % der begehbaren Straßen rund um die Linien liegen höchstens {minutes} Gehminuten von einer Haltestelle oder einem Bahnhof entfernt.",
   "walk.crowFlies": "Luftlinie wären es {share} %: Straßen und Fußwege machen die Wege länger.",
   "walk.bands": "Fußweg zur nächsten Haltestelle",
+  "walk.frequentPeople":
+    "Nahe an dichtem Takt: {share} % wohnen höchstens {minutes} Gehminuten von einer Haltestelle, deren Linien den ganzen Tag mindestens alle {headway} min fahren.",
+  "walk.frequentStreets":
+    "Nahe an dichtem Takt: {share} % der begehbaren Straßen liegen höchstens {minutes} Gehminuten von einer Haltestelle, deren Linien den ganzen Tag mindestens alle {headway} min fahren.",
+  "walk.frequentNone":
+    "Keine Linie fährt den ganzen Tag mindestens alle {headway} min, daher zählt keine Haltestelle als dichter Takt.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min oder mehr",
   "walk.residents": "Einwohner",
