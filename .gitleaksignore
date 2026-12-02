@@ -15,3 +15,8 @@ cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:g
 cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:generic-api-key:3274
 cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:generic-api-key:3334
 cc3af9eb5638aad8a9f73690b0a5509956c864dc:assumptions/parameters/appraisal.yaml:generic-api-key:3354
+# The same contingency parameter names in the squash commit of #421; not secrets.
+5691e7ea295e3dcd8c245cfa1029990b7e69d8f8:assumptions/parameters/appraisal.yaml:generic-api-key:3254
+5691e7ea295e3dcd8c245cfa1029990b7e69d8f8:assumptions/parameters/appraisal.yaml:generic-api-key:3274
+5691e7ea295e3dcd8c245cfa1029990b7e69d8f8:assumptions/parameters/appraisal.yaml:generic-api-key:3334
+5691e7ea295e3dcd8c245cfa1029990b7e69d8f8:assumptions/parameters/appraisal.yaml:generic-api-key:3354
