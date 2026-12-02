@@ -130,6 +130,7 @@ export const ta: Messages = {
   "console.agent.changed": "{client} “{name}” சூழ்நிலையை மாற்றியது.",
   "console.agent.deleted": "{client} “{name}” சூழ்நிலையை நீக்கியது.",
   "console.agent.unnamed": "ஒரு AI முகவர்",
+  "console.source.results": "முடிவுகள்",
   "settings.savedToAccount": "உங்கள் கணக்கில் சேமிக்கப்படும், எனவே பிற சாதனங்களிலும் உங்களுடன் இருக்கும்.",
 
   "language.title": "மொழி",

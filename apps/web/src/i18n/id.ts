@@ -129,6 +129,7 @@ export const id: Messages = {
   "console.agent.changed": "{client} mengubah skenario “{name}”.",
   "console.agent.deleted": "{client} menghapus skenario “{name}”.",
   "console.agent.unnamed": "Sebuah agen AI",
+  "console.source.results": "Hasil",
   "settings.savedToAccount": "Disimpan ke akun Anda, sehingga ikut ke perangkat lain.",
 
   "language.title": "Bahasa",

@@ -130,6 +130,7 @@ export const mr: Messages = {
   "console.agent.changed": "{client} ने परिस्थिती “{name}” बदलली.",
   "console.agent.deleted": "{client} ने परिस्थिती “{name}” हटवली.",
   "console.agent.unnamed": "एक AI एजंट",
+  "console.source.results": "निकाल",
   "settings.savedToAccount": "तुमच्या खात्यात जतन, त्यामुळे इतर उपकरणांवरही त्या तुमच्यासोबत राहतात.",
 
   "language.title": "भाषा",

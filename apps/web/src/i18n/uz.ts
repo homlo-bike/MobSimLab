@@ -130,6 +130,7 @@ export const uz: Messages = {
   "console.agent.changed": "{client} “{name}” ssenariysini o‘zgartirdi.",
   "console.agent.deleted": "{client} “{name}” ssenariysini o‘chirdi.",
   "console.agent.unnamed": "AI agenti",
+  "console.source.results": "Natijalar",
   "settings.savedToAccount":
     "Hisobingizda saqlanadi, shuning uchun boshqa qurilmalarda ham siz bilan boʻladi.",
 
