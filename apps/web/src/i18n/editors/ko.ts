@@ -1579,6 +1579,12 @@ export const editorsKo = {
     "노선 주변 보행 가능한 도로의 {share} %가 정류장이나 역에서 도보 {minutes}분 이내에 있습니다.",
   "walk.crowFlies": "직선거리로는 {share} %입니다. 도로와 보행로 때문에 걷는 거리가 길어집니다.",
   "walk.bands": "가장 가까운 정류장까지 도보",
+  "walk.frequentPeople":
+    "고빈도 서비스 근처: 하루 종일 {headway}분 이하 간격으로 노선이 다니는 정류장에서 걸어서 {minutes}분 이내에 {share} %가 삽니다.",
+  "walk.frequentStreets":
+    "고빈도 서비스 근처: 걸을 수 있는 거리의 {share} %가 하루 종일 {headway}분 이하 간격으로 노선이 다니는 정류장에서 걸어서 {minutes}분 이내에 있습니다.",
+  "walk.frequentNone":
+    "하루 종일 {headway}분 이하 간격으로 다니는 노선이 없어, 고빈도 서비스로 셀 정류장이 없습니다.",
   "walk.band": "{from}–{to}분",
   "walk.bandOver": "{from}분 이상",
   "walk.residents": "주민",

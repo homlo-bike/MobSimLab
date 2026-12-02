@@ -1523,6 +1523,11 @@ export const editorsZh = {
   "walk.headlineStreets": "线路周边可步行街道中有 {share} % 位于距车站步行 {minutes} 分钟以内。",
   "walk.crowFlies": "按直线距离为 {share} %：街道和人行道会使步行更远。",
   "walk.bands": "步行到最近车站",
+  "walk.frequentPeople":
+    "靠近高频服务：{share} % 的居民住在步行 {minutes} 分钟内可达、全天每 {headway} 分钟或更短一班的线路所停靠的车站附近。",
+  "walk.frequentStreets":
+    "靠近高频服务：{share} % 的可步行街道位于步行 {minutes} 分钟内可达、全天每 {headway} 分钟或更短一班的线路所停靠的车站附近。",
+  "walk.frequentNone": "没有线路全天每 {headway} 分钟或更短一班，因此没有车站算作高频服务。",
   "walk.band": "{from}–{to} 分钟",
   "walk.bandOver": "{from} 分钟及以上",
   "walk.residents": "居民",
