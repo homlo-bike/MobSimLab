@@ -28,6 +28,9 @@ export const mapLayersZu: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Umsizi",
   "layers.tag.tool": "Ithuluzi elivuliwe",
   "layers.tag.imagery": "Isithombe",
+  "layers.base.labels": "Amagama ezindawo nemigwaqo",
+  "layers.baseHint":
+    "Vula ezingakanani ozidingayo. Okuphezulu kudwetshwa phezulu; konke kudwetshwa ngaphansi kwezendlalelo ezingenhla.",
   "layers.style": "Isitayela",
   "layers.styleOf": "Isitayela se-{name}",
   "layers.element.stops": "Izitobhi zamabhasi",

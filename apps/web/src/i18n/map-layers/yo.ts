@@ -28,6 +28,9 @@ export const mapLayersYo: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Olùrànlọ́wọ́",
   "layers.tag.tool": "Irinṣẹ́ tó ṣí",
   "layers.tag.imagery": "Àwòrán",
+  "layers.base.labels": "Orúkọ ibi àti òpópónà",
+  "layers.baseHint":
+    "Tan iye tí o nílò. Èyí tó wà lókè ni a ya sí òkè; gbogbo wọn wà lábẹ́ àwọn ìpele tó wà lókè.",
   "layers.style": "Àṣà",
   "layers.styleOf": "Àṣà {name}",
   "layers.element.stops": "Ibùdókọ̀ bọ́ọ̀sì",

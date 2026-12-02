@@ -26,6 +26,8 @@ export const mapLayersZh: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "辅助",
   "layers.tag.tool": "打开的工具",
   "layers.tag.imagery": "影像",
+  "layers.base.labels": "地名和街道名",
+  "layers.baseHint": "按需打开任意多个。最上面的绘制在最上层；全部绘制在上方图层之下。",
   "layers.style": "样式",
   "layers.styleOf": "{name}的样式",
   "layers.element.stops": "公交站",

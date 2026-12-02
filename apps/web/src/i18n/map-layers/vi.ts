@@ -27,6 +27,9 @@ export const mapLayersVi: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Trợ giúp",
   "layers.tag.tool": "Công cụ đang mở",
   "layers.tag.imagery": "Ảnh",
+  "layers.base.labels": "Tên địa điểm và đường phố",
+  "layers.baseHint":
+    "Bật bao nhiêu tùy cần. Lớp trên cùng được vẽ ở trên; tất cả được vẽ dưới các lớp phía trên.",
   "layers.style": "Kiểu",
   "layers.styleOf": "Kiểu của {name}",
   "layers.element.stops": "Điểm dừng xe buýt",

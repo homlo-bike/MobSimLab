@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { applyStack, scaleOpacity } from "../src/map/applyStack";
 import { tilesInView } from "../src/map/blendRaster";
 import { LayerList } from "../src/map/LayerPanel";
-import { isOn, opacityOf, orderRows, ownerOf, switchesOf, withRow } from "../src/map/layerStack";
+import { isOn, layerRows, opacityOf, orderRows, ownerOf, switchesOf, withRow } from "../src/map/layerStack";
+import { markBasemap } from "../src/map/mapLayers";
 import type { RailView } from "../src/features/railways/types";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { clashItems, gradeOfOrder, serviceStreets } from "../src/workspace/HelperLayers";
@@ -18,11 +19,19 @@ import {
 afterEach(cleanup);
 
 /** A map with typed layers, their visibility, opacity and order, enough for the layer list. */
-function fakeMap(layers: { id: string; type: string; paint?: Record<string, unknown> }[]) {
+type FakeLayer = { id: string; type: string; "source-layer"?: string; paint?: Record<string, unknown> };
+
+function fakeMap(layers: FakeLayer[]) {
   let stack = layers.map((l) => ({ ...l, paint: { ...(l.paint ?? {}) } }));
   const vis: Record<string, string> = {};
   const map = {
-    getStyle: () => ({ layers: stack.map(({ id, type }) => ({ id, type })) }),
+    getStyle: () => ({
+      layers: stack.map(({ id, type, ...l }) => ({
+        id,
+        type,
+        ...(l["source-layer"] ? { "source-layer": l["source-layer"] } : {}),
+      })),
+    }),
     getLayoutProperty: (id: string) => vis[id],
     setLayoutProperty: vi.fn((id: string, _k: string, v: string) => (vis[id] = v)),
     getPaintProperty: (id: string, p: string) => stack.find((l) => l.id === id)!.paint[p],
@@ -44,6 +53,7 @@ function fakeMap(layers: { id: string; type: string; paint?: Record<string, unkn
     ids: () => stack.map((l) => l.id),
     vis,
     layer: (id: string) => stack.find((l) => l.id === id)!,
+    add: (l: FakeLayer) => stack.push({ ...l, paint: { ...(l.paint ?? {}) } }),
   };
 }
 
@@ -147,6 +157,70 @@ describe("the layer list", () => {
     applyStack(m.map, {}, rows);
     expect(m.layer("om-rail-tracks").paint["line-opacity"]).toBe(0.55);
     expect(m.vis["om-stops"]).toBe("visible");
+  });
+
+  it("draws the basemap group at the bottom in its own order: the map, its names and imagery", () => {
+    const m = fakeMap([
+      { id: "background", type: "background" },
+      { id: "water", type: "fill", paint: { "fill-opacity": 0.8 } },
+      { id: "boundary_2", type: "line", "source-layer": "boundary" },
+      { id: "place_city", type: "symbol" },
+    ]);
+    markBasemap(m.map);
+    // A tool's layer, and imagery added at the bottom (overlays.ts) and a day later than the newest.
+    m.add({ id: "om-rail-tracks", type: "line" });
+    m.add({ id: "bm-gibs@2024-06-01", type: "raster" });
+    expect(ownerOf("bm-gibs@2024-06-01")).toBe("base:gibs");
+    expect(ownerOf("bm-eox~credit")).toBe("base:eox");
+    // Imagery over the names, over the map; the layers group above all of it.
+    const base = ["base:gibs", "base:labels", "base:map"];
+    applyStack(m.map, { opacity: { "base:map": 0.5 } }, ["element:tracks"], base);
+    expect(m.ids()).toEqual([
+      "background",
+      "water",
+      "boundary_2",
+      "place_city",
+      "bm-gibs@2024-06-01",
+      "om-rail-tracks",
+    ]);
+    expect(m.layer("water").paint["fill-opacity"]).toBe(0.4);
+    expect(m.layer("background").paint["background-opacity"]).toBe(0.5);
+    // The map switched off hides all its layers but not its names; imagery has its own switch (not hidden here).
+    applyStack(m.map, { visible: { "base:map": false } }, ["element:tracks"], base);
+    expect(m.vis).toMatchObject({ background: "none", water: "none" });
+    expect(m.vis["place_city"]).toBeUndefined();
+    expect(m.vis["bm-gibs@2024-06-01"]).toBeUndefined();
+    // Names to the bottom, under the map.
+    applyStack(m.map, {}, ["element:tracks"], ["base:gibs", "base:map", "base:labels"]);
+    expect(m.ids().slice(0, 5)).toEqual([
+      "boundary_2",
+      "place_city",
+      "background",
+      "water",
+      "bm-gibs@2024-06-01",
+    ]);
+    expect(m.vis).toMatchObject({ background: "visible", water: "visible" });
+  });
+
+  it("starts with the map and its names on, imagery off, names over imagery over the map", () => {
+    expect(isOn({}, "base:map")).toBe(true);
+    expect(isOn({}, "base:labels")).toBe(true);
+    expect(isOn({}, "base:eox")).toBe(false);
+    expect(withRow({ visible: { "base:eox": true } }, "base:eox", { on: false })).toEqual({});
+    expect(layerRows(null, [], false, [], {}, ["eox", "gibs"]).base).toEqual([
+      "base:labels",
+      "base:eox",
+      "base:gibs",
+      "base:map",
+    ]);
+    // The person's order of either group is kept apart from the other's.
+    const stack = { order: ["element:tracks", "base:map", "base:eox", "base:labels"] };
+    expect(layerRows(null, ["tracks"], false, [], stack, ["eox", "gibs"]).base).toEqual([
+      "base:map",
+      "base:eox",
+      "base:gibs",
+      "base:labels",
+    ]);
   });
 
   it("scales opacity values and zoom curves, and leaves a nested zoom expression alone", () => {

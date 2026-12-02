@@ -28,6 +28,9 @@ export const mapLayersIg: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Onye inyeaka",
   "layers.tag.tool": "Ngwa meghere",
   "layers.tag.imagery": "Onyonyo",
+  "layers.base.labels": "Aha ebe na okporo ụzọ",
+  "layers.baseHint":
+    "Gbanye ole ị chọrọ. Nke dị n'elu ka a na-ese n'elu; a na-ese ha niile n'okpuru ọkwa ndị dị n'elu.",
   "layers.style": "Ụdị",
   "layers.styleOf": "Ụdị {name}",
   "layers.element.stops": "Ebe nkwụsị bọs",

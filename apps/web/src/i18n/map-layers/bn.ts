@@ -27,6 +27,9 @@ export const mapLayersBn: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "সহায়ক",
   "layers.tag.tool": "খোলা টুল",
   "layers.tag.imagery": "ছবি",
+  "layers.base.labels": "স্থান ও রাস্তার নাম",
+  "layers.baseHint":
+    "যতগুলো দরকার চালু করুন। সবচেয়ে উপরেরটি উপরে আঁকা হয়; সবগুলো উপরের স্তরগুলোর নিচে আঁকা হয়।",
   "layers.style": "শৈলী",
   "layers.styleOf": "{name}-এর শৈলী",
   "layers.element.stops": "বাস স্টপ",

@@ -4,7 +4,7 @@ import { useI18n } from "../i18n/i18n";
 import { CameraIcon, CloseIcon, LayersIcon, SearchIcon } from "../shell/icons";
 import { availableOverlays, type Basemap } from "./basemaps";
 import type { LayerStack, MARKS } from "./layerStack";
-import { BasemapPicker, LayerList, type LegendEntry } from "./LayerPanel";
+import { BaseList, LayerList, type LegendEntry } from "./LayerPanel";
 import { type Place, searchPlaces } from "./places";
 import { StreetPhotoPanel } from "./StreetPhotoPanel";
 import { onStreetPhotoSources, refreshStreetPhotoSources, streetPhotoSources } from "./streetPhotos";
@@ -17,6 +17,10 @@ export interface LayerProps {
   /** Row ids shown, top first. */
   rows: readonly string[];
   marks: readonly (typeof MARKS)[number][];
+  /** The basemap group's rows, top first. */
+  base: readonly string[];
+  /** The imagery basemaps offered (rows of the basemap group). */
+  imagery: readonly Basemap[];
   stack: LayerStack;
   onStack: (next: LayerStack) => void;
   /** The WMS and WMTS overlays shown, by id. */
@@ -28,6 +32,8 @@ export interface LayerProps {
 const NO_LAYERS: LayerProps = {
   rows: [],
   marks: [],
+  base: ["base:labels", "base:map"],
+  imagery: [],
   stack: {},
   onStack: () => {},
   overlays: new Set(),
@@ -287,6 +293,7 @@ function LayerPanel({
       <PanelHead title={t("map.layers")} onClose={onClose} />
       <LayerList
         rows={layers.rows}
+        others={layers.base}
         marks={layers.marks}
         stack={layers.stack}
         onStack={layers.onStack}
@@ -295,7 +302,15 @@ function LayerPanel({
         onOverlays={layers.onOverlays}
         legends={layers.legends}
       />
-      <BasemapPicker basemap={basemap} onBasemap={onBasemap} />
+      <BaseList
+        rows={layers.base}
+        others={layers.rows}
+        imagery={layers.imagery}
+        stack={layers.stack}
+        onStack={layers.onStack}
+        basemap={basemap}
+        onBasemap={onBasemap}
+      />
     </div>
   );
 }

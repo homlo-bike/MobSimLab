@@ -27,6 +27,8 @@ export const mapLayersMr: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "सहायक",
   "layers.tag.tool": "उघडे साधन",
   "layers.tag.imagery": "प्रतिमा",
+  "layers.base.labels": "ठिकाणे आणि रस्त्यांची नावे",
+  "layers.baseHint": "हवे तितके चालू करा. सर्वात वरचा वर काढला जातो; सर्व वरच्या स्तरांखाली काढले जातात.",
   "layers.style": "शैली",
   "layers.styleOf": "{name} ची शैली",
   "layers.element.stops": "बस थांबे",

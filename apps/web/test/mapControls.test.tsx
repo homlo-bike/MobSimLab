@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -230,18 +230,20 @@ describe("basemaps and project layers", () => {
 });
 
 describe("map controls", () => {
-  it("switches the basemap and switches a layer of the list off", () => {
+  it("switches a layer of the list off, and an imagery basemap on", () => {
     const { map } = fakeMap(["sl-legs"]);
-    const onBasemap = vi.fn();
     const onStack = vi.fn();
+    const eox = basemapById("eox-s2cloudless-2016");
     render(
       <MapControls
         map={map}
         basemap={DEFAULT_BASEMAP}
-        onBasemap={onBasemap}
+        onBasemap={vi.fn()}
         layers={{
           rows: ["tool:streetLines", "element:tracks"],
           marks: [],
+          base: ["base:labels", "base:eox-s2cloudless-2016", "base:map"],
+          imagery: [eox],
           stack: {},
           onStack,
           overlays: new Set(),
@@ -250,19 +252,33 @@ describe("map controls", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
-    fireEvent.click(screen.getByRole("radio", { name: /Sentinel-2 cloudless 2016/ }));
-    expect(onBasemap).toHaveBeenCalledWith(basemapById("eox-s2cloudless-2016"));
     fireEvent.click(screen.getByRole("checkbox", { name: "Street lines" }));
     expect(onStack).toHaveBeenLastCalledWith({ visible: { "tool:streetLines": false } });
     fireEvent.click(screen.getByRole("checkbox", { name: "Tracks" }));
     expect(onStack).toHaveBeenLastCalledWith({ visible: { "element:tracks": false } });
+    // The basemap group: the map and its names are on, imagery is off until switched on; several can be on.
+    const basemaps = screen.getByRole("list", { name: "Basemap" });
+    const boxes = within(basemaps).getAllByRole("checkbox") as HTMLInputElement[];
+    expect(boxes.map((b) => [b.closest("li")!.dataset.row, b.checked])).toEqual([
+      ["base:labels", true],
+      ["base:eox-s2cloudless-2016", false],
+      ["base:map", true],
+    ]);
+    fireEvent.click(within(basemaps).getByRole("checkbox", { name: "Sentinel-2 cloudless 2016" }));
+    expect(onStack).toHaveBeenLastCalledWith({ visible: { "base:eox-s2cloudless-2016": true } });
+    fireEvent.click(within(basemaps).getByRole("checkbox", { name: "Place and street names" }));
+    expect(onStack).toHaveBeenLastCalledWith({ visible: { "base:labels": false } });
+    // Imagery can blend; the map cannot.
+    fireEvent.click(screen.getByRole("button", { name: "Settings of Sentinel-2 cloudless 2016" }));
+    expect(screen.getByRole("combobox", { name: "Blend" })).toBeTruthy();
   });
 
-  it("offers the OpenFreeMap styles as one basemap with a style list", () => {
+  it("picks the OpenFreeMap style in the map row of the basemap group", () => {
     const onBasemap = vi.fn();
     render(<MapControls map={fakeMap([]).map} basemap={DEFAULT_BASEMAP} onBasemap={onBasemap} />);
     fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
-    expect(screen.getAllByRole("radio", { name: /OpenFreeMap/ })).toHaveLength(1);
+    expect(screen.getByText("OpenFreeMap · Positron")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Settings of OpenFreeMap · Positron" }));
     const style = screen.getByRole("combobox", { name: "Style of OpenFreeMap" }) as HTMLSelectElement;
     expect([...style.options].map((o) => o.text)).toEqual(["Positron", "Liberty", "Bright"]);
     fireEvent.change(style, { target: { value: "openfreemap-liberty" } });
@@ -271,16 +287,33 @@ describe("map controls", () => {
     expect(screen.queryByText("Colour vision preview")).toBeNull();
   });
 
-  it("offers a date for daily imagery and shows its own note", () => {
-    const onBasemap = vi.fn();
+  it("offers a date for daily imagery in its row and shows its own note", () => {
+    const onStack = vi.fn();
     const hls = basemapById("gibs-hls-sentinel-2");
-    render(<MapControls map={fakeMap([]).map} basemap={hls} onBasemap={onBasemap} />);
+    render(
+      <MapControls
+        map={fakeMap([]).map}
+        basemap={DEFAULT_BASEMAP}
+        onBasemap={vi.fn()}
+        layers={{
+          rows: [],
+          marks: [],
+          base: ["base:labels", `base:${hls.id}`, "base:map"],
+          imagery: [hls],
+          stack: {},
+          onStack,
+          overlays: new Set(),
+          onOverlays: vi.fn(),
+        }}
+      />,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
+    fireEvent.click(screen.getByRole("button", { name: `Settings of ${hls.label}` }));
     expect(screen.getByText(/About 30 m per pixel/)).toBeTruthy();
     const date = screen.getByLabelText("Imagery date") as HTMLInputElement;
     expect(date.min).toBe("2015-11-28");
     fireEvent.change(date, { target: { value: "2024-06-01" } });
-    expect(onBasemap).toHaveBeenCalledWith({ ...hls, day: "2024-06-01" });
+    expect(onStack).toHaveBeenCalledWith({ day: { [`base:${hls.id}`]: "2024-06-01" } });
   });
 
   it("finds a place and moves the map to it", async () => {

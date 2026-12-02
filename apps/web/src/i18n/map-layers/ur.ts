@@ -28,6 +28,8 @@ export const mapLayersUr: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "مددگار",
   "layers.tag.tool": "کھلا آلہ",
   "layers.tag.imagery": "تصویر",
+  "layers.base.labels": "مقامات اور گلیوں کے نام",
+  "layers.baseHint": "جتنے چاہییں آن کریں۔ سب سے اوپر والا اوپر بنتا ہے؛ سب اوپر کی تہوں کے نیچے بنتے ہیں۔",
   "layers.style": "انداز",
   "layers.styleOf": "{name} کا انداز",
   "layers.element.stops": "بس اسٹاپ",

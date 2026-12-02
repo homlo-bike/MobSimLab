@@ -28,6 +28,9 @@ export const mapLayersPl: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Pomoc",
   "layers.tag.tool": "Otwarte narzędzie",
   "layers.tag.imagery": "Obraz",
+  "layers.base.labels": "Nazwy miejsc i ulic",
+  "layers.baseHint":
+    "Włącz tyle, ile potrzebujesz. Górna jest rysowana na wierzchu; wszystkie leżą pod warstwami powyżej.",
   "layers.style": "Styl",
   "layers.styleOf": "Styl: {name}",
   "layers.element.stops": "Przystanki autobusowe",

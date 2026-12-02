@@ -27,6 +27,8 @@ export const mapLayersTe: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "సహాయక",
   "layers.tag.tool": "తెరిచిన సాధనం",
   "layers.tag.imagery": "చిత్రం",
+  "layers.base.labels": "ప్రదేశాలు మరియు వీధుల పేర్లు",
+  "layers.baseHint": "కావలసినన్ని ఆన్ చేయండి. పైది పైన గీయబడుతుంది; అన్నీ పై పొరల కింద గీయబడతాయి.",
   "layers.style": "శైలి",
   "layers.styleOf": "{name} శైలి",
   "layers.element.stops": "బస్ స్టాప్‌లు",

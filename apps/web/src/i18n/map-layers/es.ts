@@ -28,6 +28,9 @@ export const mapLayersEs: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Ayuda",
   "layers.tag.tool": "Herramienta abierta",
   "layers.tag.imagery": "Imagen",
+  "layers.base.labels": "Nombres de lugares y calles",
+  "layers.baseHint":
+    "Activa todos los que necesites. El de arriba se dibuja encima; todos se dibujan bajo las capas de arriba.",
   "layers.style": "Estilo",
   "layers.styleOf": "Estilo de {name}",
   "layers.element.stops": "Paradas de autobús",

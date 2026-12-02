@@ -28,6 +28,9 @@ export const mapLayersHa: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Mai taimako",
   "layers.tag.tool": "Kayan aiki a buɗe",
   "layers.tag.imagery": "Hoto",
+  "layers.base.labels": "Sunayen wurare da tituna",
+  "layers.baseHint":
+    "Kunna duk adadin da kake bukata. Na saman ana zana shi a sama; duka ana zana su ƙarƙashin layukan da ke sama.",
   "layers.style": "Salo",
   "layers.styleOf": "Salon {name}",
   "layers.element.stops": "Tashoshin bas",

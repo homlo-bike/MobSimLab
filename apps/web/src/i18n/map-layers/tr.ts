@@ -28,6 +28,9 @@ export const mapLayersTr: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Yardımcı",
   "layers.tag.tool": "Açık araç",
   "layers.tag.imagery": "Görüntü",
+  "layers.base.labels": "Yer ve sokak adları",
+  "layers.baseHint":
+    "İhtiyacın kadarını aç. En üstteki üstte çizilir; hepsi yukarıdaki katmanların altında çizilir.",
   "layers.style": "Stil",
   "layers.styleOf": "{name} stili",
   "layers.element.stops": "Otobüs durakları",

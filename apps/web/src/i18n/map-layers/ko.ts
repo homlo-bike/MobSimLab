@@ -27,6 +27,8 @@ export const mapLayersKo: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "보조",
   "layers.tag.tool": "열린 도구",
   "layers.tag.imagery": "영상",
+  "layers.base.labels": "장소 및 거리 이름",
+  "layers.baseHint": "필요한 만큼 켜세요. 맨 위의 것이 위에 그려지며, 모두 위의 레이어 아래에 그려집니다.",
   "layers.style": "스타일",
   "layers.styleOf": "{name} 스타일",
   "layers.element.stops": "버스 정류장",

@@ -57,6 +57,11 @@ export const layerStack = z.strictObject({
     .record(layerId, z.enum(BLEND_MODES))
     .refine((r) => Object.keys(r).length <= 200)
     .optional(),
+  /** The day shown by daily imagery basemaps, YYYY-MM-DD. */
+  day: z
+    .record(layerId, z.string().regex(/^\d{4}-\d{2}-\d{2}$/))
+    .refine((r) => Object.keys(r).length <= 200)
+    .optional(),
 });
 
 /**
@@ -82,7 +87,7 @@ export const preferencesBody = z.strictObject({
     .optional(),
   /**
    * Per project (by id), the person's map layer list (web `map/layerStack.ts`): the layers' order top first, which
-   * are switched on or off, their opacity and the imagery's blend mode. Sent whole when changed. Before the layer
+   * are switched on or off, their opacity, the imagery's blend mode and the day of daily imagery. Sent whole when changed. Before the layer
    * list it was the project layers kept shown on every map tab, which is still read (and then ignored).
    */
   mapLayers: z

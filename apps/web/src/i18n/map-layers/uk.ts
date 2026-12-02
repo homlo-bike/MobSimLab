@@ -27,6 +27,8 @@ export const mapLayersUk: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Допомога",
   "layers.tag.tool": "Відкритий інструмент",
   "layers.tag.imagery": "Знімок",
+  "layers.base.labels": "Назви місць і вулиць",
+  "layers.baseHint": "Увімкніть скільки потрібно. Верхня малюється поверх; усі малюються під шарами вище.",
   "layers.style": "Стиль",
   "layers.styleOf": "Стиль: {name}",
   "layers.element.stops": "Автобусні зупинки",

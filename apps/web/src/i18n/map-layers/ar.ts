@@ -27,6 +27,8 @@ export const mapLayersAr: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "مساعدة",
   "layers.tag.tool": "أداة مفتوحة",
   "layers.tag.imagery": "صورة",
+  "layers.base.labels": "أسماء الأماكن والشوارع",
+  "layers.baseHint": "فعّل ما تحتاجه منها. الأعلى يُرسم في الأعلى، وكلها تُرسم تحت الطبقات أعلاه.",
   "layers.style": "النمط",
   "layers.styleOf": "نمط {name}",
   "layers.element.stops": "مواقف الحافلات",

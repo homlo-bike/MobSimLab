@@ -11,7 +11,9 @@ import { groupsOnMap, OVERLAY_GROUPS, type OverlayGroup } from "./mapLayers";
  * - `mark:*` the tools' error and warning marks (a switch only: they stay with their tool's layers);
  * - `helper:*` the helper layers (buildings near infrastructure, streets used by lines);
  * - `overlay:<id>` an Admin's WMS, WMTS or XYZ imagery drawn over the basemap.
- * The basemap is not a row: it is always at the bottom and picked on its own.
+ * The basemap is a group of rows of its own, always drawn under the rows above, and sorted on its own:
+ * - `base:map` the OpenFreeMap map (its style picked in the row), `base:labels` its place and street names and
+ *   borders, and `base:<id>` each aerial or other imagery basemap. Any number can be on at once.
  */
 
 /** How imagery is mixed with what is drawn under it; only modes the GPU can do directly are offered. */
@@ -28,6 +30,27 @@ export interface LayerStack {
   opacity?: Record<string, number>;
   /** Blend modes of imagery rows changed from normal. */
   blend?: Record<string, BlendMode>;
+  /** The day daily imagery shows (YYYY-MM-DD), by row; the newest day when not set. */
+  day?: Record<string, string>;
+}
+
+/** The basemap group's rows of the OpenFreeMap map: the map itself and its names and borders. */
+export const BASE_MAP = "base:map";
+export const BASE_LABELS = "base:labels";
+/** Layer id prefix of imagery basemaps drawn as rows (`bm-<basemap id>`). */
+export const IMAGERY_PREFIX = "bm-";
+
+/** Purpose: whether a row is an imagery basemap (added and taken away by its switch, like an overlay). */
+export function isImageryRow(row: string): boolean {
+  return row.startsWith("base:") && row !== BASE_MAP && row !== BASE_LABELS;
+}
+
+/**
+ * Purpose: the basemap group's default order, top first: names over imagery over the map, so an aerial switched
+ * on shows over the map with the names still on top.
+ */
+export function baseDefaults(imageryIds: readonly string[]): string[] {
+  return [BASE_LABELS, ...imageryIds.map((id) => `base:${id}`), BASE_MAP];
 }
 
 /** The kinds of thing a project holds, each a row of its own. */
@@ -109,7 +132,12 @@ export const DEFAULT_ORDER: readonly string[] = [
 
 /** Purpose: whether a row is switched on: as the person left it, else its default. */
 export function isOn(stack: LayerStack, row: string): boolean {
-  return stack.visible?.[row] ?? !OFF_BY_DEFAULT.has(row);
+  return stack.visible?.[row] ?? !offByDefault(row);
+}
+
+/** Purpose: whether a row starts switched off (imagery basemaps do: the map is the one drawn at first). */
+function offByDefault(row: string): boolean {
+  return OFF_BY_DEFAULT.has(row) || isImageryRow(row);
 }
 
 /** How much of the basemap shows through imagery until its opacity is changed. */
@@ -135,13 +163,18 @@ export function blendOf(stack: LayerStack, row: string): BlendMode {
 /**
  * Purpose: the order of the rows shown now, top first: the person's order for the rows in it, and each other row
  * in its default place (just under the nearest row above it in the default order, else at the top).
- * Inputs: the rows shown now (in default order for those the person never moved), and the person's order.
+ * Inputs: the rows shown now (in default order for those the person never moved), the person's order, and the
+ * default order (the layer group's unless given).
  */
-export function orderRows(present: readonly string[], stored: readonly string[] = []): string[] {
+export function orderRows(
+  present: readonly string[],
+  stored: readonly string[] = [],
+  defaultOrder: readonly string[] = DEFAULT_ORDER,
+): string[] {
   const here = new Set(present);
   const out = stored.filter((r, i) => here.has(r) && stored.indexOf(r) === i);
   const placed = new Set(out);
-  const defaults = [...DEFAULT_ORDER, ...present.filter((r) => !DEFAULT_ORDER.includes(r))];
+  const defaults = [...defaultOrder, ...present.filter((r) => !defaultOrder.includes(r))];
   for (const r of defaults.filter((x) => here.has(x))) {
     if (placed.has(r)) continue;
     const at = defaults.indexOf(r);
@@ -158,6 +191,8 @@ export function orderRows(present: readonly string[], stored: readonly string[] 
 export function ownerOf(layerId: string): string | null {
   for (const e of ELEMENTS) if (ELEMENT_LAYERS[e].includes(layerId)) return `element:${e}`;
   for (const h of HELPERS) if (layerId.startsWith(HELPER_PREFIX[h])) return `helper:${h}`;
+  if (layerId.startsWith(IMAGERY_PREFIX))
+    return `base:${layerId.slice(IMAGERY_PREFIX.length).replace(/[~@].*$/, "")}`;
   // A blended overlay's credit layer (`~credit`) is its overlay's.
   if (layerId.startsWith("ogc-")) return `overlay:${layerId.replace(/~.*$/, "")}`;
   const g = OVERLAY_GROUPS.find((x) => (x.prefixes as readonly string[]).some((p) => layerId.startsWith(p)));
@@ -182,12 +217,12 @@ export function switchesOf(layerId: string): string[] {
 export function withRow(
   stack: LayerStack,
   row: string,
-  change: { on?: boolean; opacity?: number; blend?: BlendMode },
+  change: { on?: boolean; opacity?: number; blend?: BlendMode; day?: string | null },
 ): LayerStack {
   const next: LayerStack = { ...stack };
   if (change.on !== undefined) {
     const v = { ...(stack.visible ?? {}) };
-    if (change.on === !OFF_BY_DEFAULT.has(row)) delete v[row];
+    if (change.on === !offByDefault(row)) delete v[row];
     else v[row] = change.on;
     next.visible = v;
     if (!Object.keys(v).length) delete next.visible;
@@ -206,6 +241,13 @@ export function withRow(
     else b[row] = change.blend;
     next.blend = b;
     if (!Object.keys(b).length) delete next.blend;
+  }
+  if (change.day !== undefined) {
+    const d = { ...(stack.day ?? {}) };
+    if (change.day === null) delete d[row];
+    else d[row] = change.day;
+    next.day = d;
+    if (!Object.keys(d).length) delete next.day;
   }
   return next;
 }
@@ -237,7 +279,8 @@ export function rememberStack(stack: LayerStack): void {
 
 /**
  * Purpose: the rows of the layer list for what is on the map now, top first: the open tools' groups, the project's
- * elements and helper layers (in a project), and the overlays offered; plus the error and warning marks drawn.
+ * elements and helper layers (in a project), and the overlays offered; plus the error and warning marks drawn,
+ * and the basemap group's rows (the map, its names, and the imagery basemaps offered).
  */
 export function layerRows(
   map: MapLibreMap | null,
@@ -245,7 +288,8 @@ export function layerRows(
   helpers: boolean,
   overlayIds: readonly string[],
   stack: LayerStack,
-): { rows: string[]; marks: (typeof MARKS)[number][] } {
+  imageryIds: readonly string[] = [],
+): { rows: string[]; marks: (typeof MARKS)[number][]; base: string[] } {
   const groups = map ? groupsOnMap(map) : [];
   const present = [
     ...groups.filter((g) => g !== "errors" && g !== "warnings").map((g) => `tool:${g}`),
@@ -256,5 +300,6 @@ export function layerRows(
   return {
     rows: orderRows(present, stack.order),
     marks: MARKS.filter((m) => groups.includes(m)),
+    base: orderRows(baseDefaults(imageryIds), stack.order, baseDefaults(imageryIds)),
   };
 }

@@ -28,6 +28,9 @@ export const mapLayersKk: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Көмекші",
   "layers.tag.tool": "Ашық құрал",
   "layers.tag.imagery": "Сурет",
+  "layers.base.labels": "Жер және көше атаулары",
+  "layers.baseHint":
+    "Қажетінше қосыңыз. Ең жоғарғысы үстінде салынады; бәрі жоғарыдағы қабаттардың астында салынады.",
   "layers.style": "Мәнер",
   "layers.styleOf": "{name} мәнері",
   "layers.element.stops": "Автобус аялдамалары",

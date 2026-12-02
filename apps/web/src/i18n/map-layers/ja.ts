@@ -27,6 +27,8 @@ export const mapLayersJa: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "補助",
   "layers.tag.tool": "開いているツール",
   "layers.tag.imagery": "画像",
+  "layers.base.labels": "地名と通り名",
+  "layers.baseHint": "必要なだけオンにできます。一番上が上に描かれ、すべて上のレイヤーの下に描かれます。",
   "layers.style": "スタイル",
   "layers.styleOf": "{name}のスタイル",
   "layers.element.stops": "バス停",

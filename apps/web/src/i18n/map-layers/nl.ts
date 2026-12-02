@@ -28,6 +28,9 @@ export const mapLayersNl: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Hulp",
   "layers.tag.tool": "Open gereedschap",
   "layers.tag.imagery": "Beeld",
+  "layers.base.labels": "Plaats- en straatnamen",
+  "layers.baseHint":
+    "Zet er zoveel aan als je nodig hebt. De bovenste wordt bovenop getekend; alle liggen onder de lagen hierboven.",
   "layers.style": "Stijl",
   "layers.styleOf": "Stijl van {name}",
   "layers.element.stops": "Bushaltes",

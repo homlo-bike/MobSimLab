@@ -27,6 +27,9 @@ export const mapLayersFa: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "کمکی",
   "layers.tag.tool": "ابزار باز",
   "layers.tag.imagery": "تصویر",
+  "layers.base.labels": "نام مکان‌ها و خیابان‌ها",
+  "layers.baseHint":
+    "هر تعداد که لازم است روشن کنید. بالاترین روی بقیه کشیده می‌شود؛ همه زیر لایه‌های بالا کشیده می‌شوند.",
   "layers.style": "سبک",
   "layers.styleOf": "سبک {name}",
   "layers.element.stops": "ایستگاه‌های اتوبوس",

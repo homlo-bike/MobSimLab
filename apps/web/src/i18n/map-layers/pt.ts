@@ -28,6 +28,9 @@ export const mapLayersPt: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Ajuda",
   "layers.tag.tool": "Ferramenta aberta",
   "layers.tag.imagery": "Imagem",
+  "layers.base.labels": "Nomes de lugares e ruas",
+  "layers.baseHint":
+    "Ative quantos precisar. O do topo é desenhado por cima; todos ficam sob as camadas acima.",
   "layers.style": "Estilo",
   "layers.styleOf": "Estilo de {name}",
   "layers.element.stops": "Paragens de autocarro",

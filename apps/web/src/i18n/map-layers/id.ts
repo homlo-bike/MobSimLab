@@ -28,6 +28,9 @@ export const mapLayersId: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Bantu",
   "layers.tag.tool": "Alat terbuka",
   "layers.tag.imagery": "Citra",
+  "layers.base.labels": "Nama tempat dan jalan",
+  "layers.baseHint":
+    "Nyalakan sebanyak yang perlu. Yang teratas digambar paling atas; semuanya digambar di bawah lapisan di atas.",
   "layers.style": "Gaya",
   "layers.styleOf": "Gaya {name}",
   "layers.element.stops": "Halte bus",

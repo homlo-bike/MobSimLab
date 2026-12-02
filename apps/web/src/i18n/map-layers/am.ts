@@ -26,6 +26,8 @@ export const mapLayersAm: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "ረዳት",
   "layers.tag.tool": "የተከፈተ መሣሪያ",
   "layers.tag.imagery": "ምስል",
+  "layers.base.labels": "የቦታ እና የመንገድ ስሞች",
+  "layers.baseHint": "የሚፈልጉትን ያህል ያብሩ። ከላይ ያለው በላይ ይሳላል፤ ሁሉም ከላይ ካሉት ንብርብሮች በታች ይሳላሉ።",
   "layers.style": "ቅጥ",
   "layers.styleOf": "የ{name} ቅጥ",
   "layers.element.stops": "የአውቶቡስ ማቆሚያዎች",

@@ -1,5 +1,15 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { isOn, type LayerStack, opacityOf, ownerOf, switchesOf } from "./layerStack";
+import { keptOverImagery } from "./basemaps";
+import {
+  BASE_LABELS,
+  BASE_MAP,
+  isImageryRow,
+  isOn,
+  type LayerStack,
+  opacityOf,
+  ownerOf,
+  switchesOf,
+} from "./layerStack";
 import { basemapLayers } from "./mapLayers";
 
 /** The paint properties that make each layer type see-through. */
@@ -15,6 +25,18 @@ const OPACITY_PROPS: Record<string, readonly string[]> = {
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+type Layer = { id: string; type: string; "source-layer"?: string };
+
+/**
+ * Purpose: the map's layers bottom first, with the custom ones (blended imagery), which `getStyle` leaves out.
+ */
+function layersOf(map: MapLibreMap): Layer[] {
+  const specs = (map.getStyle()?.layers ?? []) as Layer[];
+  if (typeof map.getLayersOrder !== "function") return specs;
+  const byId = new Map(specs.map((l) => [l.id, l]));
+  return map.getLayersOrder().map((id) => byId.get(id) ?? { id, type: "custom" });
+}
 
 /**
  * Purpose: an opacity value times `f`: a number, or the outputs of a zoom curve (`interpolate`, `step`), or
@@ -55,14 +77,19 @@ const fadedBy = new WeakMap<MapLibreMap, Map<string, Map<string, { orig: unknown
 
 /**
  * Purpose: draw the map as the layer list says: each row's layers in the list's order (top of the list on top),
- * hidden when any of their switches is off, and faded by their row's opacity. Call it again whenever layers are
- * added (tools add theirs as they open); it changes nothing when the map already matches.
- * Inputs: the map, the person's list and the rows shown now, top first.
- * Side effects: moves the project's layers, and changes their visibility and opacity paint properties. The
- * basemap's own layers are never touched.
+ * hidden when any of their switches is off, and faded by their row's opacity; the basemap group's rows at the
+ * bottom, in the group's order. Call it again whenever layers are added (tools add theirs as they open); it
+ * changes nothing when the map already matches.
+ * Inputs: the map, the person's list, the layer rows shown now and the basemap group's rows, each top first.
+ * Side effects: moves the map's layers, and changes their visibility and opacity paint properties.
  */
-export function applyStack(map: MapLibreMap, stack: LayerStack, rows: readonly string[]): void {
-  const layers = map.getStyle()?.layers ?? [];
+export function applyStack(
+  map: MapLibreMap,
+  stack: LayerStack,
+  rows: readonly string[],
+  baseRows: readonly string[] = [],
+): void {
+  const layers = layersOf(map);
   const base = basemapLayers(map);
   let hidden = hiddenBy.get(map);
   if (!hidden) hiddenBy.set(map, (hidden = new Map()));
@@ -70,22 +97,31 @@ export function applyStack(map: MapLibreMap, stack: LayerStack, rows: readonly s
   if (!faded) fadedBy.set(map, (faded = new Map()));
   const ids = new Set<string>();
 
+  /** The row of the basemap group a layer is drawn by, or null. */
+  const baseRowOf = (l: Layer): string | null => {
+    if (base?.has(l.id)) return keptOverImagery(l as never) ? BASE_LABELS : BASE_MAP;
+    const o = ownerOf(l.id);
+    return o && isImageryRow(o) ? o : null;
+  };
   for (const l of layers) {
     ids.add(l.id);
-    if (base?.has(l.id)) continue;
-    // Switches: an overlay is added or taken away by its own switch (overlays.ts), so it is never hidden here.
-    const off = switchesOf(l.id).some((r) => !r.startsWith("overlay:") && !isOn(stack, r));
-    const now = (map.getLayoutProperty(l.id, "visibility") as "visible" | "none" | undefined) ?? "visible";
+    // Switches: overlays and imagery basemaps are added or taken away by their own switch (overlays.ts), so
+    // they are never hidden here; the map and its names are.
+    const switches = base?.has(l.id) ? [baseRowOf(l)!] : switchesOf(l.id);
+    const off = switches.some((r) => !r.startsWith("overlay:") && !isImageryRow(r) && !isOn(stack, r));
+    const now = () =>
+      (map.getLayoutProperty(l.id, "visibility") as "visible" | "none" | undefined) ?? "visible";
     if (off) {
-      if (!hidden.has(l.id)) hidden.set(l.id, now);
-      if (now !== "none") map.setLayoutProperty(l.id, "visibility", "none");
+      const was = now();
+      if (!hidden.has(l.id)) hidden.set(l.id, was);
+      if (was !== "none") map.setLayoutProperty(l.id, "visibility", "none");
     } else if (hidden.has(l.id)) {
       const before = hidden.get(l.id)!;
       hidden.delete(l.id);
-      if (now !== before) map.setLayoutProperty(l.id, "visibility", before);
+      if (now() !== before) map.setLayoutProperty(l.id, "visibility", before);
     }
     // Opacity of the row that owns the layer.
-    const owner = ownerOf(l.id);
+    const owner = base?.has(l.id) ? baseRowOf(l) : ownerOf(l.id);
     const f = owner ? opacityOf(stack, owner) : 1;
     const props = OPACITY_PROPS[l.type] ?? [];
     const mem = faded.get(l.id);
@@ -106,10 +142,25 @@ export function applyStack(map: MapLibreMap, stack: LayerStack, rows: readonly s
   for (const id of [...hidden.keys()]) if (!ids.has(id)) hidden.delete(id);
   for (const id of [...faded.keys()]) if (!ids.has(id)) faded.delete(id);
 
-  // Order: the layers of the rows, bottom row first, each row's layers in the order they have now.
   if (typeof map.moveLayer !== "function") return;
+  // The basemap group first: its layers at the bottom of the map, its bottom row first.
+  if (baseRows.length) {
+    const brank = new Map(baseRows.map((r, i) => [r, baseRows.length - i]));
+    const inBase = layers
+      .map((l, i) => ({ id: l.id, r: brank.get(baseRowOf(l) ?? "") ?? 0, i }))
+      .filter((x) => x.r > 0);
+    const want = [...inBase].sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.id);
+    const now = layers.slice(0, want.length).map((l) => l.id);
+    if (!same(want, now)) {
+      const wanted = new Set(want);
+      const before = layers.find((l) => !wanted.has(l.id))?.id;
+      for (const id of want) map.moveLayer(id, before);
+    }
+  }
+  // The other rows: their layers, bottom row first, each row's layers in the order they have now.
   const rank = new Map(rows.map((r, i) => [r, rows.length - i]));
-  const managed = layers.filter((l) => !base?.has(l.id) && rank.has(ownerOf(l.id) ?? ""));
+  const after = layersOf(map);
+  const managed = after.filter((l) => !base?.has(l.id) && rank.has(ownerOf(l.id) ?? ""));
   const want = [...managed]
     .map((l, i) => ({ id: l.id, r: rank.get(ownerOf(l.id)!)!, i }))
     .sort((a, b) => a.r - b.r || a.i - b.i)
@@ -122,8 +173,8 @@ export function applyStack(map: MapLibreMap, stack: LayerStack, rows: readonly s
   )
     return;
   // The managed layers end up together, under the first other layer above the topmost of them.
-  const last = layers.findIndex((l) => l.id === managed[managed.length - 1]!.id);
-  let before = layers.slice(last + 1).find((l) => !rank.has(ownerOf(l.id) ?? ""))?.id;
+  const last = after.findIndex((l) => l.id === managed[managed.length - 1]!.id);
+  let before = after.slice(last + 1).find((l) => !rank.has(ownerOf(l.id) ?? ""))?.id;
   for (const id of [...want].reverse()) {
     map.moveLayer(id, before);
     before = id;

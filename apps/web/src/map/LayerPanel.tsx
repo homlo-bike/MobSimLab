@@ -15,12 +15,14 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useId, useMemo, useState } from "react";
+import { type ReactNode, useId, useMemo, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { ChevronDownIcon, GripIcon } from "../shell/icons";
-import { availableBasemaps, type Basemap, newestDay, type ServiceLayer } from "./basemaps";
+import { type Basemap, newestDay, type ServiceLayer, streetBasemaps } from "./basemaps";
 import {
+  BASE_LABELS,
+  BASE_MAP,
   BLEND_MODES,
   type BlendMode,
   blendOf,
@@ -37,14 +39,114 @@ export interface LegendEntry {
   label: string;
 }
 
+/** What one row shows and changes. */
+interface RowView {
+  name: string;
+  tag: { text: string; className: string } | null;
+  on: boolean;
+  onToggle: (on: boolean) => void;
+  opacity: number;
+  onOpacity: (o: number) => void;
+  /** Null when the layer cannot blend (only imagery can). */
+  blend: BlendMode | null;
+  onBlend: (b: BlendMode) => void;
+  legend?: readonly LegendEntry[];
+  /** More settings of the row (a map's style, the day of daily imagery). */
+  extra?: ReactNode;
+}
+
 /**
- * Purpose: the layer list and the basemap of the Map layers panel. Every layer the map can show is a row (top of
- * the list drawn on top): a handle to drag it up or down (or move it with the keyboard), a switch, and settings
- * with its opacity and, for imagery, a blend mode. The basemap is picked below the list; styles of one map
- * (OpenFreeMap) are one choice with a dropdown of their styles.
+ * Purpose: one group of the Map layers panel as a sortable list: a heading, a hint, and its rows (top drawn on
+ * top), each with a handle to drag it up or down (or move it with the keyboard).
+ * Inputs: the rows, top first; the stack and the rows of the other group, so a move keeps their order too.
+ */
+function SortableRows({
+  title,
+  hint,
+  empty,
+  rows,
+  others,
+  stack,
+  onStack,
+  view,
+}: {
+  title: string;
+  hint: string;
+  empty?: string;
+  rows: readonly string[];
+  others: readonly string[];
+  stack: LayerStack;
+  onStack: (next: LayerStack) => void;
+  view: (row: string) => RowView;
+}) {
+  const { t } = useI18n();
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+  const label = (row: string) => view(row).name;
+  const end = (e: DragEndEvent) => {
+    const from = rows.indexOf(String(e.active.id));
+    const to = e.over ? rows.indexOf(String(e.over.id)) : -1;
+    if (from < 0 || to < 0 || from === to) return;
+    const moved = arrayMove([...rows], from, to);
+    // The other group's rows, and rows not on the map now (a tool closed), keep their places.
+    const kept = [...others, ...(stack.order ?? [])].filter(
+      (r, i, a) => !moved.includes(r) && a.indexOf(r) === i,
+    );
+    onStack({ ...stack, order: [...moved, ...kept] });
+  };
+  const at = (id: string | number) => rows.indexOf(String(id)) + 1;
+  type Id = { id: string | number };
+  const announcements = {
+    onDragStart: ({ active }: { active: Id }) => t("layers.pickedUp", { name: label(String(active.id)) }),
+    onDragOver: ({ active, over }: { active: Id; over: Id | null }) =>
+      over
+        ? t("layers.movedOver", { name: label(String(active.id)), n: at(over.id), count: rows.length })
+        : "",
+    onDragEnd: ({ active, over }: { active: Id; over: Id | null }) =>
+      over ? t("layers.dropped", { name: label(String(active.id)), n: at(over.id), count: rows.length }) : "",
+    onDragCancel: ({ active }: { active: Id }) => t("layers.cancelled", { name: label(String(active.id)) }),
+  };
+  return (
+    <>
+      <h3 className="caps m-0 pb-0.5">{title}</h3>
+      {rows.length === 0 ? (
+        <p className="text-xs text-slate-500">{empty}</p>
+      ) : (
+        <>
+          <p className="m-0 pb-1 text-xs text-slate-500">{hint}</p>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={end}
+            accessibility={{
+              announcements,
+              screenReaderInstructions: { draggable: t("layers.dragHelp") },
+            }}
+          >
+            <SortableContext items={[...rows]} strategy={verticalListSortingStrategy}>
+              <ul className="m-0 flex list-none flex-col p-0" aria-label={title}>
+                {rows.map((row) => (
+                  <LayerRow key={row} row={row} {...view(row)} />
+                ))}
+              </ul>
+            </SortableContext>
+          </DndContext>
+        </>
+      )}
+    </>
+  );
+}
+
+/**
+ * Purpose: the layer group of the Map layers panel. Every layer the map can show over the basemap is a row (top
+ * of the list drawn on top), with a switch, and settings with its opacity and, for imagery, a blend mode; the
+ * tools' error and warning marks are switches under it.
  */
 export function LayerList({
   rows,
+  others = [],
   marks,
   stack,
   onStack,
@@ -55,6 +157,8 @@ export function LayerList({
 }: {
   /** Row ids shown, top first (layerStack.ts). */
   rows: readonly string[];
+  /** The basemap group's rows, kept in their order when a row here moves. */
+  others?: readonly string[];
   /** The error and warning marks on the map now. */
   marks: readonly (typeof MARKS)[number][];
   stack: LayerStack;
@@ -66,43 +170,6 @@ export function LayerList({
   legends?: Record<string, readonly LegendEntry[]>;
 }) {
   const { t } = useI18n();
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  );
-  const label = (row: string) => rowLabel(row, t, overlays);
-  const end = (e: DragEndEvent) => {
-    const from = rows.indexOf(String(e.active.id));
-    const to = e.over ? rows.indexOf(String(e.over.id)) : -1;
-    if (from < 0 || to < 0 || from === to) return;
-    onStack({ ...stack, order: arrayMove([...rows], from, to) });
-  };
-  const at = (id: string | number) => rows.indexOf(String(id)) + 1;
-  const announcements = {
-    onDragStart: ({ active }: { active: { id: string | number } }) =>
-      t("layers.pickedUp", { name: label(String(active.id)) }),
-    onDragOver: ({
-      active,
-      over,
-    }: {
-      active: { id: string | number };
-      over: { id: string | number } | null;
-    }) =>
-      over
-        ? t("layers.movedOver", { name: label(String(active.id)), n: at(over.id), count: rows.length })
-        : "",
-    onDragEnd: ({
-      active,
-      over,
-    }: {
-      active: { id: string | number };
-      over: { id: string | number } | null;
-    }) =>
-      over ? t("layers.dropped", { name: label(String(active.id)), n: at(over.id), count: rows.length }) : "",
-    onDragCancel: ({ active }: { active: { id: string | number } }) =>
-      t("layers.cancelled", { name: label(String(active.id)) }),
-  };
-
   const toggle = (row: string, on: boolean) => {
     if (row.startsWith("overlay:")) {
       const id = row.slice("overlay:".length);
@@ -112,48 +179,30 @@ export function LayerList({
       onOverlays(next);
     } else onStack(withRow(stack, row, { on }));
   };
-  const on = (row: string) =>
-    row.startsWith("overlay:") ? shownOverlays.has(row.slice("overlay:".length)) : isOn(stack, row);
+  const view = (row: string): RowView => ({
+    name: rowLabel(row, t, overlays),
+    tag: rowTag(row, t),
+    on: row.startsWith("overlay:") ? shownOverlays.has(row.slice("overlay:".length)) : isOn(stack, row),
+    onToggle: (v) => toggle(row, v),
+    opacity: opacityOf(stack, row),
+    onOpacity: (o) => onStack(withRow(stack, row, { opacity: o })),
+    blend: row.startsWith("overlay:") ? blendOf(stack, row) : null,
+    onBlend: (b) => onStack(withRow(stack, row, { blend: b })),
+    legend: legends[row],
+  });
 
   return (
     <div className="border-t border-slate-100 px-3 pt-2 pb-2">
-      <h3 className="caps m-0 pb-0.5">{t("layers.list")}</h3>
-      {rows.length === 0 ? (
-        <p className="text-xs text-slate-500">{t("layers.empty")}</p>
-      ) : (
-        <>
-          <p className="m-0 pb-1 text-xs text-slate-500">{t("layers.listHint")}</p>
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={end}
-            accessibility={{
-              announcements,
-              screenReaderInstructions: { draggable: t("layers.dragHelp") },
-            }}
-          >
-            <SortableContext items={[...rows]} strategy={verticalListSortingStrategy}>
-              <ul className="m-0 flex list-none flex-col p-0" aria-label={t("layers.list")}>
-                {rows.map((row) => (
-                  <LayerRow
-                    key={row}
-                    row={row}
-                    name={label(row)}
-                    tag={rowTag(row, t)}
-                    on={on(row)}
-                    onToggle={(v) => toggle(row, v)}
-                    opacity={opacityOf(stack, row)}
-                    onOpacity={(o) => onStack(withRow(stack, row, { opacity: o }))}
-                    blend={row.startsWith("overlay:") ? blendOf(stack, row) : null}
-                    onBlend={(b) => onStack(withRow(stack, row, { blend: b }))}
-                    legend={legends[row]}
-                  />
-                ))}
-              </ul>
-            </SortableContext>
-          </DndContext>
-        </>
-      )}
+      <SortableRows
+        title={t("layers.list")}
+        hint={t("layers.listHint")}
+        empty={t("layers.empty")}
+        rows={rows}
+        others={others}
+        stack={stack}
+        onStack={onStack}
+        view={view}
+      />
       {marks.length > 0 && (
         <div className="mt-1 flex flex-wrap gap-x-4 border-t border-slate-100 pt-1">
           {marks.map((m) => (
@@ -169,6 +218,124 @@ export function LayerList({
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Purpose: the basemap group of the Map layers panel, always drawn under the layer group. Its rows are the
+ * OpenFreeMap map (its style picked in the row's settings), its place and street names, and each imagery
+ * basemap offered (aerial and satellite imagery, an Admin's WMS or WMTS); any number can be on, sorted like the
+ * layers, each with an opacity and, for imagery, a blend mode and the day of daily imagery.
+ */
+export function BaseList({
+  rows,
+  others = [],
+  imagery,
+  stack,
+  onStack,
+  basemap,
+  onBasemap,
+}: {
+  /** The group's rows, top first (layerStack.ts). */
+  rows: readonly string[];
+  /** The layer group's rows, kept in their order when a row here moves. */
+  others?: readonly string[];
+  /** The imagery basemaps offered. */
+  imagery: readonly Basemap[];
+  stack: LayerStack;
+  onStack: (next: LayerStack) => void;
+  /** The map style drawn by the map row. */
+  basemap: Basemap;
+  onBasemap: (b: Basemap) => void;
+}) {
+  const { t } = useI18n();
+  const styles = streetBasemaps();
+  const imageryOf = (row: string) => imagery.find((b) => `base:${b.id}` === row);
+  const view = (row: string): RowView => {
+    const img = imageryOf(row);
+    const common = {
+      on: isOn(stack, row),
+      onToggle: (v: boolean) => onStack(withRow(stack, row, { on: v })),
+      opacity: opacityOf(stack, row),
+      onOpacity: (o: number) => onStack(withRow(stack, row, { opacity: o })),
+      onBlend: (b: BlendMode) => onStack(withRow(stack, row, { blend: b })),
+    };
+    if (row === BASE_MAP) {
+      const name = basemap.family?.name ?? basemap.label;
+      return {
+        ...common,
+        name: basemap.family ? `${name} · ${basemap.family.style}` : name,
+        tag: { text: t("map.streetMap"), className: "bg-slate-100 text-slate-700" },
+        blend: null,
+        extra: styles.length > 1 && (
+          <label className="flex items-center gap-2 text-xs">
+            <span className="w-16 shrink-0 font-semibold">{t("layers.style")}</span>
+            <select
+              className="input min-h-9! flex-1 py-0 text-sm"
+              aria-label={t("layers.styleOf", { name })}
+              value={basemap.id}
+              onChange={(e) => {
+                const b = styles.find((m) => m.id === e.target.value);
+                if (b) onBasemap(b);
+              }}
+            >
+              {styles.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.family?.style ?? m.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        ),
+      };
+    }
+    if (row === BASE_LABELS || !img)
+      return { ...common, name: t("layers.base.labels"), tag: null, blend: null };
+    const newest = newestDay(img);
+    const day = stack.day?.[row] ?? newest ?? "";
+    return {
+      ...common,
+      name: img.label,
+      tag: img.tag
+        ? { text: img.tag, className: "bg-sky-100 text-sky-900" }
+        : { text: t("map.aerial"), className: "bg-emerald-100 text-emerald-900" },
+      blend: blendOf(stack, row),
+      extra: (
+        <>
+          {img.date && (
+            <label className="flex items-center gap-2 text-xs">
+              <span className="w-16 shrink-0 font-semibold">{t("map.imageryDate")}</span>
+              <input
+                type="date"
+                className="input min-h-9! flex-1 py-0 text-sm"
+                min={img.date.first}
+                max={newest ?? undefined}
+                value={day}
+                onChange={(e) => {
+                  const d = e.target.value;
+                  if (/^\d{4}-\d{2}-\d{2}$/.test(d))
+                    onStack(withRow(stack, row, { day: d === newest ? null : d }));
+                }}
+              />
+            </label>
+          )}
+          {img.note !== "" && <p className="m-0 text-xs text-slate-500">{img.note ?? t("map.aerialNote")}</p>}
+        </>
+      ),
+    };
+  };
+  return (
+    <div className="border-t border-slate-100 px-3 pt-2 pb-3">
+      <SortableRows
+        title={t("map.basemap")}
+        hint={t("layers.baseHint")}
+        rows={rows}
+        others={others}
+        stack={stack}
+        onStack={onStack}
+        view={view}
+      />
     </div>
   );
 }
@@ -210,19 +377,8 @@ function LayerRow({
   blend,
   onBlend,
   legend,
-}: {
-  row: string;
-  name: string;
-  tag: { text: string; className: string } | null;
-  on: boolean;
-  onToggle: (on: boolean) => void;
-  opacity: number;
-  onOpacity: (o: number) => void;
-  /** Null when the layer cannot blend (only imagery can). */
-  blend: BlendMode | null;
-  onBlend: (b: BlendMode) => void;
-  legend?: readonly LegendEntry[];
-}) {
+  extra,
+}: RowView & { row: string }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -277,6 +433,7 @@ function LayerRow({
       </div>
       {open && (
         <div id={id} className="mb-1 ms-8 flex flex-col gap-2 rounded-lg bg-slate-50 px-2.5 py-2">
+          {extra}
           <label className="flex items-center gap-2 text-xs">
             <span className="w-16 shrink-0 font-semibold">{t("layers.opacity")}</span>
             <input
@@ -323,102 +480,5 @@ function LayerRow({
         </div>
       )}
     </li>
-  );
-}
-
-/** A choice of basemap: one basemap, or the styles of one map. */
-interface BasemapChoice {
-  key: string;
-  label: string;
-  members: Basemap[];
-}
-
-/** Purpose: the basemaps as choices: the styles of one map (same `family`) become one choice. */
-export function basemapChoices(list: readonly Basemap[]): BasemapChoice[] {
-  const out: BasemapChoice[] = [];
-  for (const b of list) {
-    const fam = b.family?.name;
-    const found = fam ? out.find((c) => c.key === `family:${fam}`) : undefined;
-    if (found) found.members.push(b);
-    else
-      out.push(
-        fam
-          ? { key: `family:${fam}`, label: fam, members: [b] }
-          : { key: b.id, label: b.label, members: [b] },
-      );
-  }
-  return out;
-}
-
-/** Purpose: the basemap picker under the layer list: one radio per choice, a style dropdown for a map's styles. */
-export function BasemapPicker({ basemap, onBasemap }: { basemap: Basemap; onBasemap: (b: Basemap) => void }) {
-  const { t } = useI18n();
-  const choices = basemapChoices(availableBasemaps());
-  return (
-    <fieldset className="border-t border-slate-100 px-3 pt-2 pb-3">
-      <legend className="caps float-left w-full pb-1">{t("map.basemap")}</legend>
-      {choices.map((c) => {
-        const first = c.members[0]!;
-        const picked = c.members.find((m) => m.id === basemap.id);
-        return (
-          <div key={c.key} className="clear-both">
-            <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
-              <input
-                type="radio"
-                name="basemap"
-                checked={Boolean(picked)}
-                onChange={() => onBasemap(first)}
-                className="h-4 w-4 accent-blue-700"
-              />
-              <span className="min-w-0 flex-1">{c.label}</span>
-              <span
-                className={`tag ${first.tag ? "bg-sky-100 text-sky-900" : first.kind === "aerial" ? "bg-emerald-100 text-emerald-900" : "bg-slate-100 text-slate-700"}`}
-              >
-                {first.tag ?? t(first.kind === "aerial" ? "map.aerial" : "map.streetMap")}
-              </span>
-            </label>
-            {c.members.length > 1 && (
-              <label className="mb-1 ms-6.5 flex items-center gap-2 text-sm">
-                <span className="text-slate-600">{t("layers.style")}</span>
-                <select
-                  className="input min-h-9! flex-1 py-0"
-                  aria-label={t("layers.styleOf", { name: c.label })}
-                  value={(picked ?? first).id}
-                  onChange={(e) => {
-                    const b = c.members.find((m) => m.id === e.target.value);
-                    if (b) onBasemap(b);
-                  }}
-                >
-                  {c.members.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.family?.style ?? m.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
-        );
-      })}
-      {basemap.date && (
-        <label className="mt-1 flex min-h-10 items-center gap-2.5 text-sm">
-          {t("map.imageryDate")}
-          <input
-            type="date"
-            className="w-auto"
-            min={basemap.date.first}
-            max={newestDay(basemap) ?? undefined}
-            value={basemap.day ?? newestDay(basemap) ?? ""}
-            onChange={(e) => {
-              const day = e.target.value;
-              if (/^\d{4}-\d{2}-\d{2}$/.test(day)) onBasemap({ ...basemap, day });
-            }}
-          />
-        </label>
-      )}
-      {basemap.kind === "aerial" && basemap.note !== "" && (
-        <p className="mt-1 text-xs text-slate-600">{basemap.note ?? t("map.aerialNote")}</p>
-      )}
-    </fieldset>
   );
 }

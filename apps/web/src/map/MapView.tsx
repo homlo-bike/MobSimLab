@@ -10,14 +10,14 @@ import { createPortal } from "react-dom";
 import {
   type Basemap,
   basemapStyle,
-  availableBasemaps,
   availableOverlays,
-  DEFAULT_BASEMAP,
+  imageryBasemaps,
+  imageryCredit,
+  imageryTiles,
   onServerBasemaps,
   refreshServerBasemaps,
   rememberBasemap,
   rememberedBasemap,
-  rememberedBasemapId,
   themedBasemap,
 } from "./basemaps";
 import { activePlugins } from "../plugins/registry";
@@ -27,6 +27,7 @@ import { applyStack } from "./applyStack";
 import {
   blendOf,
   type Element,
+  isOn,
   layerRows,
   type LayerStack,
   opacityOf,
@@ -39,7 +40,7 @@ import { MapControls } from "./MapControls";
 import { createMap, NoMapNotice } from "./NoMapNotice";
 import "./worker";
 import { markBasemap, switchBasemap } from "./mapLayers";
-import { applyOverlays, rememberOverlays, rememberedOverlays } from "./overlays";
+import { applyBaseImagery, applyOverlays, rememberOverlays, rememberedOverlays } from "./overlays";
 
 interface Props {
   /** Called once the map style has loaded, and with `null` when the map is removed. */
@@ -61,12 +62,9 @@ class HostControl implements IControl {
   }
 }
 
-/** How long the map waits for the API's keyed basemaps before tools get it with the default basemap. */
-const SERVER_WAIT_MS = 5000;
-
 /**
- * Purpose: full-size MapLibre map with the basemap last picked in this browser and its attribution, the
- * place search and the layer control (basemaps and the project's layers) above the zoom buttons.
+ * Purpose: full-size MapLibre map with the map style last picked in this browser and its attribution, the
+ * place search and the layer control (the project's layers and the basemap group) above the zoom buttons.
  * Side effects: creates a WebGL map on mount and removes it on unmount.
  */
 export function MapView({ onReady, legends }: Props) {
@@ -116,10 +114,7 @@ export function MapView({ onReady, legends }: Props) {
       setNoMap(true);
       return;
     }
-    attribution.current = new AttributionControl({
-      compact: first.kind === "aerial",
-      customAttribution: first.attribution,
-    });
+    attribution.current = new AttributionControl({ customAttribution: first.attribution });
     map.addControl(attribution.current);
     const el = document.createElement("div");
     el.className = "maplibregl-ctrl";
@@ -128,25 +123,12 @@ export function MapView({ onReady, legends }: Props) {
     map.addControl(new NavigationControl(), "top-right");
     map.addControl(new ScaleControl({ unit: "metric" }), "bottom-left");
     let gone = false;
-    const asked = refreshServerBasemaps();
+    void refreshServerBasemaps();
     map.on?.("load", () => {
       markBasemap(map);
-      const give = () => {
-        setMap(map);
-        ready.current?.(map);
-      };
-      // A remembered basemap is drawn before the tools get the map: their layers added while its style
-      // loads threw "Style is not done loading" and blanked the page (Damascus bug 14).
-      const decide = () => {
-        if (gone) return;
-        if (restore.current(map)) map.once("style.load", give);
-        else give();
-      };
-      // A keyed basemap (Esri) is offered once the API answers, so wait for that answer, a few seconds at most.
-      const wanted = rememberedBasemapId();
-      if (wanted && wanted !== DEFAULT_BASEMAP.id && !availableBasemaps().some((b) => b.id === wanted))
-        void Promise.race([asked, new Promise((r) => setTimeout(r, SERVER_WAIT_MS))]).then(decide);
-      else decide();
+      if (gone) return;
+      setMap(map);
+      ready.current?.(map);
     });
     // Tools add their layers as they open: the layer list orders, hides and fades the new ones too.
     // Once a frame at most: the list's own changes to the style fire this again.
@@ -177,49 +159,44 @@ export function MapView({ onReady, legends }: Props) {
   const overlayIds = availableOverlays()
     .map((l) => l.id)
     .join("\n");
-  const { rows, marks } = useMemo(
-    () => layerRows(map, elements, Boolean(project), overlayIds ? overlayIds.split("\n") : [], stack),
+  // Imagery basemaps (aerials; Esri once an Admin saved its key) are rows of the basemap group.
+  const [serverVersion, setServerVersion] = useState(0);
+  useEffect(() => onServerBasemaps(() => setServerVersion((n) => n + 1)), []);
+  const activeNow = activePlugins();
+  const imagery = useMemo(
+    () => imageryBasemaps(activeNow),
+    // `serverVersion` stands for what the API offers.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `serverVersion` stands for what the API offers
+    [activeNow, serverVersion],
+  );
+  const imageryIds = imagery.map((b) => b.id).join("\n");
+  const { rows, marks, base } = useMemo(
+    () =>
+      layerRows(
+        map,
+        elements,
+        Boolean(project),
+        overlayIds ? overlayIds.split("\n") : [],
+        stack,
+        imageryIds ? imageryIds.split("\n") : [],
+      ),
     // `styleVersion` stands for the map's layers.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `styleVersion` stands for the map's layers
-    [map, elements, project, overlayIds, stack, styleVersion],
+    [map, elements, project, overlayIds, imageryIds, stack, styleVersion],
   );
   const applyNow = useRef<() => void>(() => {});
   applyNow.current = () => {
     if (!map) return;
     try {
-      applyStack(map, stack, rows);
+      applyStack(map, stack, rows, base);
     } catch {
       // The style is loading (a basemap switch): its load applies the list again.
     }
   };
-  useEffect(() => applyNow.current(), [map, stack, rows, styleVersion]);
+  useEffect(() => applyNow.current(), [map, stack, rows, base, styleVersion]);
 
-  // Keyed basemaps (Esri) are offered once the API says an Admin has saved their key, also when the key is saved
-  // while this map is open. A keyed basemap picked before a reload comes back once it is offered again.
-  const [, setServerBasemaps] = useState(0);
-  const pickNow = useRef<(b: Basemap, on: MapLibreMap | null) => void>(() => {});
   const basemapNow = useRef(basemap);
   basemapNow.current = basemap;
-  /** Draws the remembered basemap if it is offered and not drawn yet; true when it starts switching. */
-  const restore = useRef<(on?: MapLibreMap | null) => boolean>(() => false);
-  restore.current = (on = map) => {
-    // Only on a loaded map, so the style really switches; the map's load runs this again.
-    if (!on) return false;
-    const wanted = rememberedBasemapId();
-    const offered = availableBasemaps().find((b) => b.id === wanted);
-    if (!offered || basemapNow.current.id !== DEFAULT_BASEMAP.id || wanted === DEFAULT_BASEMAP.id)
-      return false;
-    pickNow.current(offered, on);
-    return true;
-  };
-  useEffect(() => void restore.current(), [map]);
-  useEffect(() => {
-    const stop = onServerBasemaps(() => {
-      setServerBasemaps((n) => n + 1);
-      restore.current();
-    });
-    return stop;
-  }, []);
 
   useEffect(() => {
     if (map) applyMapTheme(map, darkMap);
@@ -228,9 +205,6 @@ export function MapView({ onReady, legends }: Props) {
   const stackNow = useRef(stack);
   stackNow.current = stack;
   // WMS and WMTS overlays: drawn when picked, also once the API offers them or the project's plugins change.
-  const [serverVersion, setServerVersion] = useState(0);
-  useEffect(() => onServerBasemaps(() => setServerVersion((n) => n + 1)), []);
-  const activeNow = activePlugins();
   useEffect(() => {
     if (!map) return;
     const draw = () => {
@@ -247,12 +221,50 @@ export function MapView({ onReady, legends }: Props) {
     map.on?.("style.load", draw);
     return () => void map.off?.("style.load", draw);
   }, [map, overlays, serverVersion, activeNow, stack.blend, stack.opacity]);
+  // Imagery basemaps switched on in the basemap group, with the day picked for daily imagery.
+  const shownImagery = imagery
+    .filter((b) => isOn(stack, `base:${b.id}`))
+    .map((b) => `${b.id}@${stack.day?.[`base:${b.id}`] ?? ""}`)
+    .join("\n");
+  useEffect(() => {
+    if (!map) return;
+    const draw = () => {
+      const st = stackNow.current;
+      const items = imagery.map((b) => {
+        const day = st.day?.[`base:${b.id}`];
+        const img = b.imagery!;
+        return {
+          // Another day is another source: its id changes, so the old day's layer is taken away.
+          id: day ? `${b.id}@${day}` : b.id,
+          tiles: imageryTiles({ ...b, ...(day ? { day } : {}) }),
+          tileSize: img.tileSize,
+          minzoom: img.minzoom,
+          maxzoom: img.maxzoom,
+          ...(img.bounds ? { bounds: img.bounds } : {}),
+          attribution: imageryCredit(b),
+        };
+      });
+      const shown = new Set(shownImagery ? shownImagery.split("\n").map((x) => x.replace(/@$/, "")) : []);
+      try {
+        applyBaseImagery(map, items, shown, (id) => {
+          const row = `base:${id.replace(/@.*$/, "")}`;
+          return { blend: blendOf(st, row), opacity: opacityOf(st, row) };
+        });
+      } catch {
+        // The style is loading (a style switch): the switch's own load draws them.
+      }
+    };
+    draw();
+    map.on?.("style.load", draw);
+    return () => void map.off?.("style.load", draw);
+  }, [map, imagery, shownImagery, stack.blend, stack.opacity]);
+
   const pickOverlays = (ids: ReadonlySet<string>) => {
     setOverlays(ids);
     rememberOverlays(ids);
   };
 
-  // Dark mode switched on or off: draw the basemap's other design, if it has one.
+  // Dark mode switched on or off: draw the map style's other design, if it has one.
   useEffect(() => {
     if (!map) return;
     const shown = themedBasemap(basemap, dark);
@@ -265,9 +277,8 @@ export function MapView({ onReady, legends }: Props) {
 
   const pickBasemap = (b: Basemap, on: MapLibreMap | null = map) => {
     const now = basemapNow.current;
-    if (b.id === now.id && b.day === now.day) return;
-    // Now, not on the next render: the restore can run twice before it (map load, then the server's
-    // basemaps), and a second switch while the first style loads blanked the page (Damascus bug 14).
+    if (b.id === now.id) return;
+    // Now, not on the next render, so a second pick while the first style loads is not switched twice.
     basemapNow.current = b;
     setBasemap(b);
     rememberBasemap(b.id);
@@ -276,13 +287,9 @@ export function MapView({ onReady, legends }: Props) {
     drawn.current = shown.styleUrl;
     switchBasemap(on, shown, () => applyNow.current());
     if (attribution.current) on.removeControl(attribution.current);
-    attribution.current = new AttributionControl({
-      compact: b.kind === "aerial",
-      customAttribution: b.attribution,
-    });
+    attribution.current = new AttributionControl({ customAttribution: b.attribution });
     on.addControl(attribution.current);
   };
-  pickNow.current = pickBasemap;
 
   // MapLibre's stylesheet sets `position: relative` on the map element and, being unlayered, beats
   // Tailwind's `absolute`; so the map fills an absolutely positioned wrapper instead.
@@ -296,7 +303,17 @@ export function MapView({ onReady, legends }: Props) {
             map={map}
             basemap={basemap}
             onBasemap={(b) => pickBasemap(b)}
-            layers={{ rows, marks, stack, onStack, overlays, onOverlays: pickOverlays, legends }}
+            layers={{
+              rows,
+              marks,
+              base,
+              imagery,
+              stack,
+              onStack,
+              overlays,
+              onOverlays: pickOverlays,
+              legends,
+            }}
           />,
           host,
         )}

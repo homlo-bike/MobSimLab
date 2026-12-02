@@ -29,6 +29,9 @@ export const mapLayersEn = {
   "layers.tag.helper": "Helper",
   "layers.tag.tool": "Open tool",
   "layers.tag.imagery": "Imagery",
+  "layers.base.labels": "Place and street names",
+  "layers.baseHint":
+    "Switch on as many as you need. The one at the top is drawn on top; all are drawn under the layers above.",
   "layers.style": "Style",
   "layers.styleOf": "Style of {name}",
   "layers.element.stops": "Bus stops",

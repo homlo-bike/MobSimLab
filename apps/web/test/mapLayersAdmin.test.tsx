@@ -127,6 +127,8 @@ describe("WMS, WMTS and XYZ layers on the map", () => {
         layers={{
           rows: [`overlay:${landCover.id}`],
           marks: [],
+          base: ["base:labels", "base:map"],
+          imagery: [],
           stack: {},
           onStack: () => {},
           overlays: new Set(),

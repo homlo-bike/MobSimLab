@@ -28,6 +28,9 @@ export const mapLayersSw: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Msaidizi",
   "layers.tag.tool": "Zana iliyo wazi",
   "layers.tag.imagery": "Picha",
+  "layers.base.labels": "Majina ya mahali na mitaa",
+  "layers.baseHint":
+    "Washa kadiri unavyohitaji. Ya juu kabisa huchorwa juu; zote huchorwa chini ya tabaka zilizo juu.",
   "layers.style": "Mtindo",
   "layers.styleOf": "Mtindo wa {name}",
   "layers.element.stops": "Vituo vya basi",

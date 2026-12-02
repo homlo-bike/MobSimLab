@@ -28,6 +28,8 @@ export const mapLayersRu: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Помощь",
   "layers.tag.tool": "Открытый инструмент",
   "layers.tag.imagery": "Снимок",
+  "layers.base.labels": "Названия мест и улиц",
+  "layers.baseHint": "Включите сколько нужно. Верхняя рисуется поверх; все рисуются под слоями выше.",
   "layers.style": "Стиль",
   "layers.styleOf": "Стиль: {name}",
   "layers.element.stops": "Автобусные остановки",

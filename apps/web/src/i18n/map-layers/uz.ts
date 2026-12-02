@@ -28,6 +28,9 @@ export const mapLayersUz: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "Yordamchi",
   "layers.tag.tool": "Ochiq vosita",
   "layers.tag.imagery": "Tasvir",
+  "layers.base.labels": "Joy va ko‘cha nomlari",
+  "layers.baseHint":
+    "Keraklicha yoqing. Eng yuqoridagisi ustida chiziladi; hammasi yuqoridagi qatlamlar ostida chiziladi.",
   "layers.style": "Uslub",
   "layers.styleOf": "{name} uslubi",
   "layers.element.stops": "Avtobus bekatlari",

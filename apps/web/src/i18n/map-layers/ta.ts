@@ -28,6 +28,9 @@ export const mapLayersTa: Record<keyof typeof mapLayersEn, string> = {
   "layers.tag.helper": "உதவி",
   "layers.tag.tool": "திறந்த கருவி",
   "layers.tag.imagery": "படம்",
+  "layers.base.labels": "இடம் மற்றும் தெரு பெயர்கள்",
+  "layers.baseHint":
+    "தேவையான அளவு இயக்கவும். மேலே உள்ளது மேலே வரையப்படும்; அனைத்தும் மேலே உள்ள அடுக்குகளுக்குக் கீழே வரையப்படும்.",
   "layers.style": "பாணி",
   "layers.styleOf": "{name} பாணி",
   "layers.element.stops": "பேருந்து நிறுத்தங்கள்",
