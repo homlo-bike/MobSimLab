@@ -127,7 +127,7 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     id: "sl-bays-fill",
     type: "fill",
     source: "sl-bays",
-    paint: { "fill-color": color, "fill-opacity": 0.3 },
+    paint: { "fill-color": bayFill(color), "fill-opacity": ["match", ["get", "part"], "recess", 0.8, 0.3] },
   });
   map.addLayer({
     id: "sl-bays-line",
@@ -263,11 +263,19 @@ export function drawStopNames(
   });
 }
 
+/** The colour of a bus bay's recess: road surface, as the carriageway in the lanes backdrop. */
+const RECESS_COLOR = "#9ca3af";
+
+/** Purpose: the fill of the stops to scale: road surface for a bay's recess, the line colour for a waiting area. */
+function bayFill(color: string) {
+  return ["match", ["get", "part"], "recess", RECESS_COLOR, color] as never;
+}
+
 /** Purpose: recolour the route and stop bays for another mode. */
 export function setLineColor(map: MapLibreMap, color: string): void {
   if (!map.getLayer("sl-legs")) return;
   map.setPaintProperty("sl-legs", "line-color", color);
-  map.setPaintProperty("sl-bays-fill", "fill-color", color);
+  map.setPaintProperty("sl-bays-fill", "fill-color", bayFill(color));
   map.setPaintProperty("sl-bays-line", "line-color", color);
 }
 

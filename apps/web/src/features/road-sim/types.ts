@@ -25,7 +25,8 @@ export interface RoadLine {
   };
   dwell_s: number;
   layover_s: number;
-  points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat }[];
+  /** The route points; `design: "bay"` on a stop built as a bus bay (the vehicle pulls off the lane there). */
+  points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat; design?: "bay" }[];
   legs: { coords: LonLat[]; time_s: number }[];
   departures: number[];
   pull_out: { coords: LonLat[]; time_s: number; at: number } | null;

@@ -180,6 +180,10 @@ function fakeEngine(): StreetEngine {
     switchSide: vi.fn(() => view),
     sideCost: vi.fn(() => 260),
     setName: vi.fn(() => view),
+    setDesign: vi.fn((id: number, design: "curbside" | "bay") => {
+      view = { ...view, points: view.points.map((p) => (p.id === id ? { ...p, design } : p)) };
+      return view;
+    }),
     setDepot: vi.fn(() => view),
     setDepotGates: vi.fn(() => view),
     clearDepot: vi.fn(() => view),
@@ -398,6 +402,17 @@ describe("Street line editor", () => {
     expect(screen.getByRole("button", { name: "Switch side" })).toBeTruthy();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("button", { name: "Switch side" })).toBeNull();
+  });
+
+  it("builds a stop as a bus bay from its panel", async () => {
+    const { engine } = await opened();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    fireEvent.click(screen.getByText("Street 3"));
+    const design = screen.getByRole("combobox", { name: "Stop design" }) as HTMLSelectElement;
+    expect(design.value).toBe("curbside");
+    fireEvent.change(design, { target: { value: "bay" } });
+    expect(engine.setDesign).toHaveBeenCalledWith(3, "bay");
+    expect((screen.getByRole("combobox", { name: "Stop design" }) as HTMLSelectElement).value).toBe("bay");
   });
 
   it("names a new stop after the stop next to it, so they are one stop", async () => {

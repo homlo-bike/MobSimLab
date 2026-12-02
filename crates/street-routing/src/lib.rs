@@ -34,7 +34,7 @@ pub mod setup;
 pub mod walk;
 
 pub use graph::RoadGraph;
-pub use line::{LineView, PointKind, Status, StreetLine};
+pub use line::{LineView, PointKind, Status, StopDesign, StreetLine};
 pub use osm::parse_osm_xml;
 pub use profile::{Mode, RoutingRules, TrafficSide, VehicleProfile};
 pub use router::{route, Anchor, Path, SearchOptions};
