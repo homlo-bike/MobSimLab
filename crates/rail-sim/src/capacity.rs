@@ -970,6 +970,12 @@ pub struct ReplayTrain {
     /// Three numbers per frame: index in [`Replay::tracks`], chainage of the middle of the train on that track (m,
     /// to 0.1 m) and speed (km/h, to 0.1); the track index is -1 for a frame without a position.
     pub s: Vec<f64>,
+    /// The way the train went between two frames where it changed tracks between them: from the
+    /// frame before to frame k, under key k, three numbers per stretch of track in travel order:
+    /// index in [`Replay::tracks`], chainage where it entered and where it left that stretch (m,
+    /// to 0.1 m), so the map follows the track through the switches and curves in between.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub via: BTreeMap<usize, Vec<f64>>,
     /// Its passenger calls in time order, four numbers each: planned departure, arrival and
     /// departure (s after midnight, -1 when it did not get there) and the kind (0 along a trip,
     /// 2 the last call of its last trip).
@@ -1063,6 +1069,9 @@ pub fn replay(
     let mut track_index: BTreeMap<usize, usize> = BTreeMap::new();
     let mut tracks: Vec<(String, f64)> = Vec::new();
     let mut stopped = None;
+    let mut vias: Vec<BTreeMap<usize, Vec<f64>>> = vec![BTreeMap::new(); vehicles.len()];
+    // Where each train was at the frame before: its run, its middle along the run's path, its track.
+    let mut before: Vec<Option<(usize, f64, usize)>> = vec![None; vehicles.len()];
     for k in 0..frames {
         let t = begin + k as f64 * frame_s;
         if stopped.is_none() {
@@ -1079,10 +1088,28 @@ pub fn replay(
                 continue;
             }
             seen[i] = true;
-            let ti = *track_index.entry(at.track).or_insert_with(|| {
-                tracks.push(topology_place(m, at.track));
-                tracks.len() - 1
-            });
+            let mut index_of = |track: usize| {
+                *track_index.entry(track).or_insert_with(|| {
+                    tracks.push(topology_place(m, track));
+                    tracks.len() - 1
+                })
+            };
+            let ti = index_of(at.track);
+            if let Some((run_k, from_m, track)) = before[i] {
+                if track != at.track {
+                    if let Some(way) = sim.walked(at.vehicle, run_k, from_m, at.along_m) {
+                        if run_k == at.run_k && way.len() > 1 {
+                            let r = |x: f64| (x * 10.0).round() / 10.0;
+                            let flat = way
+                                .into_iter()
+                                .flat_map(|(t, a, b)| [index_of(t) as f64, r(a), r(b)])
+                                .collect();
+                            vias[i].insert(k, flat);
+                        }
+                    }
+                }
+            }
+            before[i] = Some((at.run_k, at.along_m, at.track));
             samples[i].extend([
                 ti as f64,
                 (at.chainage_m * 10.0).round() / 10.0,
@@ -1091,6 +1118,7 @@ pub fn replay(
         }
         for (i, s) in seen.iter().enumerate() {
             if !s {
+                before[i] = None;
                 samples[i].extend([-1.0, 0.0, 0.0]);
             }
         }
@@ -1139,6 +1167,7 @@ pub fn replay(
                 vehicle: v,
                 line: line_of(v),
                 s: std::mem::take(&mut samples[i]),
+                via: std::mem::take(&mut vias[i]),
                 st,
             }
         })

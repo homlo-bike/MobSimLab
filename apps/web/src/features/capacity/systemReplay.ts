@@ -68,6 +68,66 @@ export function alongLine(coords: readonly LonLat[], k: number): { at: LonLat; h
   return { at: coords.at(-1)!, heading: 0 };
 }
 
+/** How far apart the points of a curve between two frames are taken before thinning, m. */
+const VIA_STEP_M = 5;
+/** How far the line through the kept points may be from those left out, m. */
+const VIA_TOLERANCE_M = 0.3;
+
+/** Purpose: distance of point p from the segment a–b, m (equirectangular). */
+function offSegment(p: LonLat, a: LonLat, b: LonLat): number {
+  const k = Math.cos(a[1] * RAD);
+  const [bx, by] = [(b[0] - a[0]) * k, b[1] - a[1]];
+  const [px, py] = [(p[0] - a[0]) * k, p[1] - a[1]];
+  const l2 = bx * bx + by * by;
+  const f = l2 > 0 ? Math.max(0, Math.min(1, (px * bx + py * by) / l2)) : 0;
+  return Math.hypot(px - bx * f, py - by * f) * 111_320;
+}
+
+/** Purpose: the points of a line needed to keep it within the tolerance (Douglas–Peucker), ends included. */
+function thin(pts: readonly LonLat[]): LonLat[] {
+  if (pts.length <= 2) return [...pts];
+  const keep = new Array<boolean>(pts.length).fill(false);
+  keep[0] = keep[pts.length - 1] = true;
+  const stack: [number, number][] = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop()!;
+    let worst = -1;
+    let at = -1;
+    for (let k = i + 1; k < j; k++) {
+      const d = offSegment(pts[k]!, pts[i]!, pts[j]!);
+      if (d > worst) [worst, at] = [d, k];
+    }
+    if (worst > VIA_TOLERANCE_M) {
+      keep[at] = true;
+      stack.push([i, at], [at, j]);
+    }
+  }
+  return pts.filter((_, k) => keep[k]);
+}
+
+/**
+ * Purpose: the points a vehicle passed between two frames that a straight line between them would miss, as a
+ * replay's `via` (lon·1e5, lat·1e5 pairs); null when the straight line is close enough.
+ */
+function viaOf(pts: readonly LonLat[]): number[] | null {
+  const inner = thin(pts).slice(1, -1);
+  return inner.length ? inner.flatMap((p) => [Math.round(p[0] * 1e5), Math.round(p[1] * 1e5)]) : null;
+}
+
+/** Purpose: the corners of a polyline strictly between the shares `a` and `b` (a < b) of the way along it. */
+function cornersBetween(coords: readonly LonLat[], a: number, b: number): LonLat[] {
+  if (coords.length < 3 || !(b > a)) return [];
+  const seg = coords.slice(1).map((p, i) => distance(coords[i]!, p));
+  const total = seg.reduce((x, y) => x + y, 0);
+  const out: LonLat[] = [];
+  let at = 0;
+  for (let i = 1; i < coords.length - 1; i++) {
+    at += seg[i - 1]!;
+    if (at > a * total && at < b * total) out.push(coords[i]!);
+  }
+  return out;
+}
+
 /** Purpose: one replay sample: lon·1e5, lat·1e5, heading, speed km/h, no battery. */
 const sample = (at: LonLat, heading: number, speedKmh: number) => [
   Math.round(at[0] * 1e5),
@@ -96,6 +156,7 @@ export function railVehicles(rail: RailReplay, locate: Locate, begin: number, li
     const first = at.findIndex((p) => p !== null);
     if (first < 0) continue;
     const s: number[] = [];
+    const via: Record<number, number[]> = {};
     let last = at[first]!;
     let heading = 0;
     for (let k = first; k < rail.frames; k++) {
@@ -103,6 +164,8 @@ export function railVehicles(rail: RailReplay, locate: Locate, begin: number, li
       const next = at.slice(k + 1).find((q) => q !== null && distance(p, q) > 1);
       if (next) heading = bearing(p, next);
       s.push(...sample(p, heading, at[k] ? tr.s[k * 3 + 2]! : 0));
+      const way = k > first && at[k - 1] && at[k] ? railWay(rail, tr, k, locate) : null;
+      if (way) via[k - first] = way;
       last = p;
     }
     out.push({
@@ -113,10 +176,41 @@ export function railVehicles(rail: RailReplay, locate: Locate, begin: number, li
       slot_in: null,
       f0: shift + first,
       s,
+      ...(Object.keys(via).length ? { via } : {}),
       st: tr.st,
     });
   }
   return out;
+}
+
+/**
+ * Purpose: the points a train passed from frame k − 1 to frame k along the track, as a replay's `via`: along
+ * its track when it stayed on one, else along the stretches the rail replay gives; null when it went straight.
+ */
+function railWay(
+  rail: RailReplay,
+  tr: RailReplay["trains"][number],
+  k: number,
+  locate: Locate,
+): number[] | null {
+  const stretches: [number, number, number][] = [];
+  const given = tr.via?.[k];
+  if (given)
+    for (let j = 0; j + 2 < given.length; j += 3) stretches.push([given[j]!, given[j + 1]!, given[j + 2]!]);
+  else if (tr.s[(k - 1) * 3] === tr.s[k * 3])
+    stretches.push([tr.s[k * 3]!, tr.s[(k - 1) * 3 + 1]!, tr.s[k * 3 + 1]!]);
+  else return null;
+  const pts: LonLat[] = [];
+  for (const [ti, a, b] of stretches) {
+    const track = rail.tracks[ti];
+    if (!track) return null;
+    const n = Math.max(1, Math.ceil(Math.abs(b - a) / VIA_STEP_M));
+    for (let j = 0; j <= n; j++) {
+      const p = locate(track[0], track[1] + a + ((b - a) * j) / n);
+      if (p) pts.push(p);
+    }
+  }
+  return pts.length > 2 ? viaOf(pts) : null;
 }
 
 /**
@@ -153,12 +247,30 @@ export function streetVehicles(
     const f1 = Math.min(frames - 1, Math.floor((end - begin) / REPLAY_FRAME_S));
     if (f1 < f0) continue;
     const s: number[] = [];
+    const via: Record<number, number[]> = {};
     let heading = 0;
+    let before: ReturnType<typeof placeOnTrips> | null = null;
     for (let f = f0; f <= f1; f++) {
       const t = begin + f * REPLAY_FRAME_S;
       const placed = placeOnTrips(mine, steps, home, t);
       if (placed.moving) heading = placed.heading;
       s.push(...sample(placed.at, heading, placed.speed));
+      // Between frames, where it was every second, so the map follows the street round its corners.
+      if (before && distance(before.at, placed.at) > 1) {
+        const pts: LonLat[] = [before.at];
+        let last = before;
+        for (let d = 1; d <= REPLAY_FRAME_S; d++) {
+          const now = d < REPLAY_FRAME_S ? placeOnTrips(mine, steps, home, t - REPLAY_FRAME_S + d) : placed;
+          // The corners of its route passed in this second, then where it is.
+          if (last.on && now.on && last.on.path === now.on.path)
+            pts.push(...cornersBetween(now.on.path, last.on.k, now.on.k));
+          pts.push(now.at);
+          last = now;
+        }
+        const way = viaOf(pts);
+        if (way) via[f - f0] = way;
+      }
+      before = placed;
     }
     out.push({
       id: `street:${index}:${v}`,
@@ -168,6 +280,7 @@ export function streetVehicles(
       slot_in: depot,
       f0,
       s,
+      ...(Object.keys(via).length ? { via } : {}),
       st: streetStops(mine, steps, planned),
     });
   }
@@ -180,7 +293,14 @@ function placeOnTrips(
   steps: Step[],
   home: LonLat,
   t: number,
-): { at: LonLat; heading: number; speed: number; moving: boolean } {
+): {
+  at: LonLat;
+  heading: number;
+  speed: number;
+  moving: boolean;
+  /** Where along which path it is, when moving: the path and the share of the way along it. */
+  on?: { path: LonLat[]; k: number };
+} {
   const still = (at: LonLat) => ({ at, heading: 0, speed: 0, moving: false });
   const trip = [...trips].reverse().find((x) => x.start <= t);
   if (!trip || t >= trip.arrive.at(-1)!) return still(home);
@@ -192,9 +312,10 @@ function placeOnTrips(
       // The leg's route, else straight from the point before.
       const path = s.coords.length >= 2 ? s.coords : [i === 0 ? home : steps[i - 1]!.at, s.at];
       const span = arrive - from;
-      const { at, heading } = alongLine(path, span > 0 ? (t - from) / span : 1);
+      const k = span > 0 ? (t - from) / span : 1;
+      const { at, heading } = alongLine(path, k);
       const len = path.slice(1).reduce((a, q, j) => a + distance(path[j]!, q), 0);
-      return { at, heading, speed: span > 0 ? (len / span) * 3.6 : 0, moving: true };
+      return { at, heading, speed: span > 0 ? (len / span) * 3.6 : 0, moving: true, on: { path, k } };
     }
     if (t < trip.depart[i]!) return still(steps[i]!.at);
     from = trip.depart[i]!;
