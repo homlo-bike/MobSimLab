@@ -448,6 +448,8 @@ export const editorsZu = {
   "street.battery": "Ibanga lebhethri",
   "street.doorsBoth": "Iminyango nhlangothi zombili",
   "street.points": "Amaphoyinti omzila · ukulandelana komjikelezo",
+  "street.waitingForStreets":
+    "Ulayini olondoloziwe uboniswa njengoba walondolozwa. Ungashintshwa uma imigwaqo ezungezile isilayishiwe.",
   "street.noPoints": "Awekho amaphoyinti okwamanje. Khetha Engeza amaphoyinti bese uchofoza umgwaqo.",
   "street.viaN": "Iphoyinti lokudlula {n}",
   "street.end": "ukuphela",

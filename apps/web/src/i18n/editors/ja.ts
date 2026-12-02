@@ -409,6 +409,8 @@ export const editorsJa = {
   "street.battery": "バッテリー走行距離",
   "street.doorsBoth": "両側に扉",
   "street.points": "経路の点 · 1周の順序",
+  "street.waitingForStreets":
+    "保存した路線を保存時のまま表示しています。周辺の道路が読み込まれると変更できます。",
   "street.noPoints": "まだ点がありません。「点を追加」を選んで道路をクリックしてください。",
   "street.viaN": "経由点 {n}",
   "street.end": "終点",

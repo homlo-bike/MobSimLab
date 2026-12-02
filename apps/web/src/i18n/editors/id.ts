@@ -433,6 +433,8 @@ export const editorsId = {
   "street.battery": "Jangkauan baterai",
   "street.doorsBoth": "Pintu di kedua sisi",
   "street.points": "Titik rute · urutan putaran",
+  "street.waitingForStreets":
+    "Jalur yang disimpan ditampilkan seperti saat disimpan. Jalur ini dapat diubah setelah jalan di sekitarnya dimuat.",
   "street.noPoints": "Belum ada titik. Pilih Tambah titik dan klik jalan.",
   "street.viaN": "Lewat {n}",
   "street.end": "Terminal",

@@ -410,6 +410,8 @@ export const editorsIg = {
   "street.battery": "Ogologo batrị",
   "street.doorsBoth": "Ọnụ ụzọ n'akụkụ abụọ",
   "street.points": "Ntụpọ ụzọ · usoro okirikiri",
+  "street.waitingForStreets":
+    "A na-egosi ahịrị echekwara dịka e chekwara ya. Enwere ike ịgbanwe ya ozugbo okporo ụzọ gburugburu ya bujuru.",
   "street.noPoints": "Enwebeghị ntụpọ. Họrọ Tinye ntụpọ ma pịa okporo ụzọ.",
   "street.viaN": "Ntụpọ ngafe {n}",
   "street.end": "njedebe",

@@ -1,7 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Request, Response } from "express";
-import { OverpassClient } from "../src/gateway/overpass.client";
+import { OverpassClient, overpassEndpoints } from "../src/gateway/overpass.client";
 import { addToLogContext, requestLogContext } from "../src/logging/context";
+
+/** One server: the tests of one server's queue, retries and deadline. */
+const ONE = "https://overpass.test/api/interpreter";
 
 describe("Overpass client queue", () => {
   it("lets the next query go while a failed one backs off before its retry", async () => {
@@ -20,7 +23,7 @@ describe("Overpass client queue", () => {
     }) as unknown as typeof fetch;
     // The back-off before A's retry lasts until B has answered.
     const sleep = (ms: number) => (ms >= 100 ? backingOff : Promise.resolve());
-    const c = new OverpassClient({ fetchImpl, sleep, minIntervalMs: 0, backoffMs: [100] });
+    const c = new OverpassClient({ endpoint: ONE, fetchImpl, sleep, minIntervalMs: 0, backoffMs: [100] });
     const a = c.run("A");
     const b = c.run("B");
     expect(await b).toBe("ok B");
@@ -39,7 +42,7 @@ describe("Overpass client queue", () => {
       open -= 1;
       return new Response("ok", { status: 200 });
     }) as unknown as typeof fetch;
-    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0 });
+    const c = new OverpassClient({ endpoint: ONE, fetchImpl, minIntervalMs: 0 });
     await Promise.all([c.run("1"), c.run("2"), c.run("3")]);
     expect(most).toBe(1);
   });
@@ -51,7 +54,7 @@ describe("Overpass client queue", () => {
       order.push(q);
       return new Response(q, { status: 200 });
     }) as unknown as typeof fetch;
-    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0 });
+    const c = new OverpassClient({ endpoint: ONE, fetchImpl, minIntervalMs: 0 });
     const as = (userId: string, f: () => Promise<string>) =>
       new Promise<string>((ok, fail) =>
         requestLogContext({} as Request, {} as Response, () => {
@@ -76,7 +79,7 @@ describe("Overpass client queue", () => {
       calls++;
       throw new TypeError("fetch failed", { cause: { code: "ECONNREFUSED" } });
     }) as unknown as typeof fetch;
-    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, backoffMs: [1, 1, 1] });
+    const c = new OverpassClient({ endpoint: ONE, fetchImpl, minIntervalMs: 0, backoffMs: [1, 1, 1] });
     await expect(c.run("A")).rejects.toMatchObject({ status: 503 });
     await expect(c.run("B")).rejects.toThrow(/cannot be reached.*ECONNREFUSED/);
     expect(calls).toBe(1);
@@ -90,7 +93,7 @@ describe("Overpass client queue", () => {
         init.signal.addEventListener("abort", () => reject(new Error("aborted"))),
       );
     }) as unknown as typeof fetch;
-    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, deadlineMs: 50 });
+    const c = new OverpassClient({ endpoint: ONE, fetchImpl, minIntervalMs: 0, deadlineMs: 50 });
     const t0 = Date.now();
     await expect(c.run("A")).rejects.toMatchObject({ status: 503 });
     expect(Date.now() - t0).toBeLessThan(2000);
@@ -100,6 +103,7 @@ describe("Overpass client queue", () => {
   it("does not sleep through its deadline while backing off before a retry", async () => {
     const fetchImpl = (async () => new Response("busy", { status: 503 })) as unknown as typeof fetch;
     const c = new OverpassClient({
+      endpoint: ONE,
       fetchImpl,
       minIntervalMs: 0,
       deadlineMs: 50,
@@ -121,7 +125,13 @@ describe("Overpass client queue", () => {
         init.signal.addEventListener("abort", () => reject(new Error("aborted"))),
       );
     }) as unknown as typeof fetch;
-    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, deadlineMs: 50, slowForMs: 300 });
+    const c = new OverpassClient({
+      endpoint: ONE,
+      fetchImpl,
+      minIntervalMs: 0,
+      deadlineMs: 50,
+      slowForMs: 300,
+    });
     await expect(c.run("A")).rejects.toThrow(/did not answer within 0 s\. /);
     // The next tiles are answered at once, without holding a connection for the deadline again.
     const t0 = Date.now();
@@ -146,7 +156,13 @@ describe("Overpass client queue", () => {
         init.signal.addEventListener("abort", () => reject(new Error("aborted"))),
       );
     }) as unknown as typeof fetch;
-    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, deadlineMs: 50, slowForMs: 100 });
+    const c = new OverpassClient({
+      endpoint: ONE,
+      fetchImpl,
+      minIntervalMs: 0,
+      deadlineMs: 50,
+      slowForMs: 100,
+    });
     await expect(c.run("A")).rejects.toMatchObject({ status: 503 });
     await new Promise((r) => setTimeout(r, 120));
     // The pause is over: a screen of tiles asks at once. One tries the server, the others are answered at once.
@@ -179,10 +195,82 @@ describe("Overpass client queue", () => {
         );
       return Promise.resolve(new Response("<osm/>", { status: 200 }));
     }) as unknown as typeof fetch;
-    const c = new OverpassClient({ fetchImpl, minIntervalMs: 0, deadlineMs: 60, timeoutMs: 20 });
+    const c = new OverpassClient({
+      endpoint: ONE,
+      fetchImpl,
+      minIntervalMs: 0,
+      deadlineMs: 60,
+      timeoutMs: 20,
+    });
     const first = c.run("A").catch((e: unknown) => e);
     await expect(c.run("B")).resolves.toBe("<osm/>");
     await first;
     await expect(c.run("C")).resolves.toBe("<osm/>");
+  });
+});
+
+describe("Overpass servers (B093)", () => {
+  const A = "https://a.test/api/interpreter";
+  const B = "https://b.test/api/interpreter";
+
+  it("asks the next server at once when one answers busy, and that one first for a minute", async () => {
+    const asked: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      asked.push(new URL(url).host);
+      return url === A ? new Response("busy", { status: 502 }) : new Response("ok", { status: 200 });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A, B], fetchImpl, minIntervalMs: 0, backoffMs: [1, 1] });
+    expect(await c.run("Q")).toBe("ok");
+    // No retries on the first server while another is left.
+    expect(asked).toEqual(["a.test", "b.test"]);
+    expect(await c.run("Q")).toBe("ok");
+    expect(asked).toEqual(["a.test", "b.test", "b.test"]);
+  });
+
+  it("waits a short while for a server that does not answer when others are left", async () => {
+    const fetchImpl = (async (url: string, init: { signal: AbortSignal }) => {
+      if (url === B) return new Response("ok", { status: 200 });
+      return new Promise((_, reject) =>
+        init.signal.addEventListener("abort", () => reject(new Error("aborted"))),
+      );
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A, B], fetchImpl, minIntervalMs: 0, deadlineMs: 40_000 });
+    // The first server is given 15 s of the 40 s, then the second is asked.
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const p = c.run("Q");
+      await vi.advanceTimersByTimeAsync(15_000);
+      expect(await p).toBe("ok");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("names what each server did when none answered", async () => {
+    const fetchImpl = (async (url: string) =>
+      new Response("busy", { status: url === A ? 502 : 504 })) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A, B], fetchImpl, minIntervalMs: 0, backoffMs: [1] });
+    const err = c.run("Q");
+    await expect(err).rejects.toThrow(
+      /No OpenStreetMap Overpass server answered\. a\.test: .*502.* b\.test: .*504/,
+    );
+    await expect(err).rejects.toMatchObject({ status: 502 });
+  });
+
+  it("does not ask another server when the query is rejected", async () => {
+    const asked: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      asked.push(url);
+      return new Response("bad query", { status: 400 });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A, B], fetchImpl, minIntervalMs: 0 });
+    await expect(c.run("Q")).rejects.toThrow(/400/);
+    expect(asked).toEqual([A]);
+  });
+
+  it("reads several servers from MOBSIMLAB_OVERPASS_URL, and asks public servers by default", () => {
+    expect(overpassEndpoints({ MOBSIMLAB_OVERPASS_URL: `${A}, ${B}` })).toEqual([A, B]);
+    expect(overpassEndpoints({}).length).toBeGreaterThan(1);
+    expect(() => overpassEndpoints({ MOBSIMLAB_OVERPASS_URL: `${A},http://b.test/api` })).toThrow();
   });
 });

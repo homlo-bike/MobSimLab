@@ -430,6 +430,8 @@ export const editorsHi = {
   "street.battery": "बैटरी रेंज",
   "street.doorsBoth": "दोनों ओर दरवाज़े",
   "street.points": "मार्ग बिंदु · चक्र का क्रम",
+  "street.waitingForStreets":
+    "सहेजी गई लाइन जैसी सहेजी गई थी वैसी दिखाई जा रही है। आसपास की सड़कें लोड होने के बाद इसे बदला जा सकता है।",
   "street.noPoints": "अभी कोई बिंदु नहीं। बिंदु जोड़ें चुनें और किसी सड़क पर क्लिक करें।",
   "street.viaN": "मार्ग बिंदु {n}",
   "street.end": "अंत",
