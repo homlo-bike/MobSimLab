@@ -43,6 +43,8 @@ import {
   sameAnchor,
   type Selection,
   sigs,
+  type Branch,
+  branching,
 } from "./editorState";
 import { fetchRailOverview, fetchRailTile } from "./engine";
 import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
@@ -562,6 +564,11 @@ export function RailwayEditor({
   }, [ready, shown, streets]);
   const lastView = useRef<RailView | null>(null);
   if (view) lastView.current = view;
+  // The checks of the drawing as it stood before a track was started: while one is drawn, its
+  // loose end and the turnout it leaves were counted as errors in the top bar for a few seconds,
+  // and gone again when it was finished (Damascus test, B098).
+  const drawnView = useRef<RailView | null>(null);
+  if (view && !draft && !checking) drawnView.current = view;
 
   const { terrainError, retryTerrain, loadAllTerrain } = useTerrainHeights({
     engine,
@@ -892,6 +899,8 @@ export function RailwayEditor({
   };
   latestRef.current = latest.current;
   const dragging = useRef<Dragging>(null);
+  // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
+  const branchOf = useRef<Branch | null>(null);
 
   const startDraft = useCallback(
     (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
@@ -977,6 +986,7 @@ export function RailwayEditor({
     minLead,
     pxToM,
     showIssues,
+    branchOf,
   });
 
   useEditHandles({
@@ -1070,6 +1080,7 @@ export function RailwayEditor({
     finishLine,
     anchorAt,
     toolChange,
+    branchOf,
   });
 
   // Publishing: plan the service lines on the drawn track (timetable planner) for the journey planner. It runs
@@ -1322,6 +1333,7 @@ export function RailwayEditor({
       existingRailways={existingRailways}
       actions={panelActions}
       extraIssues={networkIssues}
+      drawnIssues={draft ? drawnView.current?.issues : undefined}
       checking={checking}
       service={{
         publication,
@@ -1350,12 +1362,16 @@ export function RailwayEditor({
     onOpenArea ? [{ label: t("map.group.projectArea"), run: onOpenArea }] : [],
   );
 
+  // Drawing a new turnout's branch says so, with the way out (Damascus test, B097).
+  const hintKeyNow: MessageKey =
+    tool === "track" && branching(draft, branchOf.current) ? "rail.hint.branch" : HINTS[tool];
+
   return (
     <>
       <RailToolPalette tool={tool} onTool={changeTool} />
       <RailConsoleMessages
         source={source}
-        hint={t(HINTS[tool])}
+        hint={t(hintKeyNow)}
         starting={!ready && !error ? t("rail.starting") : null}
         error={error}
         streetNote={streetNote ?? null}

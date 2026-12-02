@@ -360,6 +360,8 @@ export const editorsZu = {
     "Chofoza iphoyinti lokuxhuma noma imephu ukuze uqale, chofoza ukuze wengeze amaphoyinti, chofoza iphoyinti lokuxhuma noma uchofoze kabili ukuze uqede. + / − kushintsha izinga.",
   "rail.hint.turnout":
     "Chofoza ujantshi ukuze ubeke isishintshi (ukuhlangana okuphindwe kabili kujantshi ophindwe kabili), bese udweba igatsha.",
+  "rail.hint.branch":
+    "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke esinye isishintshi; u-Esc ugcina isishintshi singenalo igatsha.",
   "rail.hint.crossover": "Chofoza ujantshi ophindwe kabili ukuze ubeke isiwela.",
   "rail.hint.signal": "Chofoza ujantshi ukuze ubeke isiginali. U-F uphendula isiginali ekhethiwe.",
   "rail.hint.pan": "Donsa ukuze uhambise imephu.",

@@ -392,6 +392,8 @@ export const editorsPl = {
     "Kliknij połączenie lub mapę, aby zacząć, klikaj, aby dodawać punkty, kliknij połączenie lub kliknij dwukrotnie, aby zakończyć. + / − zmienia poziom.",
   "rail.hint.turnout":
     "Kliknij tor, aby umieścić odgałęzienie (lub rozgałęzienie dwutorowe) i narysuj jego ramię.",
+  "rail.hint.branch":
+    "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić kolejny rozjazd; Esc zostawia rozjazd bez odgałęzienia.",
   "rail.hint.crossover": "Kliknij tor dwutorowy, aby umieścić przejazd międzytorowy.",
   "rail.hint.signal": "Kliknij tor, aby umieścić sygnalizator. F odwraca zaznaczony sygnalizator.",
   "rail.hint.pan": "Przeciągnij, aby przesunąć mapę.",

@@ -335,6 +335,8 @@ export const editorsTr = {
     "Başlamak için bir bağlantıya veya haritaya tıklayın, nokta eklemek için tıklayın, bitirmek için bir bağlantıya tıklayın veya çift tıklayın. + / − seviyeyi değiştirir.",
   "rail.hint.turnout":
     "Ayrılma (veya çift hat ayrılması) yerleştirmek ve kolunu çizmek için bir raya tıklayın.",
+  "rail.hint.branch":
+    "Şimdi yeni makasın kolunu çizin: gittiği yere tıklayın, bitirmek için çift tıklayın. Başka bir makas koymak için aynı hatta yeniden tıklayın; Esc makası kolsuz bırakır.",
   "rail.hint.crossover": "Geçiş makası yerleştirmek için çift hatta tıklayın.",
   "rail.hint.signal": "Sinyal yerleştirmek için bir raya tıklayın. F seçili sinyalin yönünü çevirir.",
   "rail.hint.pan": "Haritayı kaydırmak için sürükleyin.",

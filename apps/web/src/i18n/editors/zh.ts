@@ -319,6 +319,8 @@ export const editorsZh = {
   "rail.hint.station": "点击地图放置车站，然后将其拖到位并旋转。",
   "rail.hint.track": "点击连接点或地图开始，点击添加点，点击连接点或双击结束。+ / − 改变层。",
   "rail.hint.turnout": "点击轨道放置道岔（双线上为双向分岔），然后绘制分支。",
+  "rail.hint.branch":
+    "现在绘制新道岔的支线：点击它要去的位置，双击结束。再次点击同一条线路可放置下一个道岔；按 Esc 保留道岔而不画支线。",
   "rail.hint.crossover": "点击双线轨道放置渡线。",
   "rail.hint.signal": "点击轨道放置信号机。按 F 调转所选信号机的方向。",
   "rail.hint.pan": "拖动以移动地图。",

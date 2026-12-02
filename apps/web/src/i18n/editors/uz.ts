@@ -354,6 +354,8 @@ export const editorsUz = {
     "Boshlash uchun ulanish nuqtasi yoki xaritani bosing, nuqtalar qoʻshish uchun bosing, tugatish uchun ulanish nuqtasini bosing yoki ikki marta bosing. + / − sathni oʻzgartiradi.",
   "rail.hint.turnout":
     "Strelkali oʻtkazgich (ikki yoʻlli liniyada ikki tomonlama tutashma) qoʻyish uchun yoʻlni bosing, keyin tarmoqni chizing.",
+  "rail.hint.branch":
+    "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Yana bir strelka qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani tarmoqsiz qoldiradi.",
   "rail.hint.crossover": "Oʻtish yoʻlini qoʻyish uchun ikki yoʻlli liniyani bosing.",
   "rail.hint.signal": "Svetofor qoʻyish uchun yoʻlni bosing. F tanlangan svetoforni buradi.",
   "rail.hint.pan": "Xaritani siljitish uchun torting.",

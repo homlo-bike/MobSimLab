@@ -351,6 +351,8 @@ export const editorsHa = {
   "rail.hint.track":
     "Danna wurin haɗi ko taswira don farawa, danna don ƙara wurare, danna wurin haɗi ko danna sau biyu don gamawa. + / − yana canza mataki.",
   "rail.hint.turnout": "Danna dogo don sanya makunni (mahaɗa biyu a kan dogo biyu), sannan zana reshe.",
+  "rail.hint.branch":
+    "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka wani mai sauya hanya; Esc yana barin mai sauya hanya ba tare da reshe ba.",
   "rail.hint.crossover": "Danna dogo biyu don sanya mahaɗar dogo.",
   "rail.hint.signal": "Danna dogo don sanya alama. F yana juya alamar da aka zaɓa.",
   "rail.hint.pan": "Ja don matsar da taswira.",

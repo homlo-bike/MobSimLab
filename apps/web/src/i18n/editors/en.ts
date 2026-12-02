@@ -369,6 +369,8 @@ export const editorsEn = {
     "Click a connection point or the map to start, click to add points, click a connection point or double-click to finish. + / − change the level.",
   "rail.hint.turnout":
     "Click on a track to place a turnout (double junction on double track), then draw the branch.",
+  "rail.hint.branch":
+    "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to place another turnout; Esc keeps the turnout without a branch.",
   "rail.hint.crossover": "Click on a double track to place a crossover.",
   "rail.hint.signal": "Click on a track to place a signal. F turns the selected signal round.",
   "rail.hint.pan": "Drag to move the map.",

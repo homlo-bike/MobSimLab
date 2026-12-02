@@ -67,6 +67,11 @@ export interface RailPanelProps {
   actions: RailPanelActions;
   /** Checks added after the design's own: the network check's findings. */
   extraIssues?: IssueView[];
+  /**
+   * The design's own checks of the drawing without the track being drawn, for the checks button in the
+   * top bar (left out: the view's).
+   */
+  drawnIssues?: IssueView[];
   /** A build of a newer drawing is under way: the checks shown are of the drawing as it was a moment ago. */
   checking?: boolean;
   /** Service lines: the last publication, publishing, and picking stops on the map. */

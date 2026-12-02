@@ -333,6 +333,8 @@ export const editorsVi = {
   "rail.hint.track":
     "Nhấp vào điểm nối hoặc bản đồ để bắt đầu, nhấp để thêm điểm, nhấp vào điểm nối hoặc nhấp đúp để kết thúc. + / − đổi cao độ.",
   "rail.hint.turnout": "Nhấp vào đường ray để đặt rẽ nhánh (hoặc nút rẽ nhánh đường đôi) và vẽ nhánh.",
+  "rail.hint.branch":
+    "Bây giờ hãy vẽ nhánh của ghi mới: nhấp vào nơi nhánh đi tới, nhấp đúp để kết thúc. Nhấp lại vào cùng đường ray để đặt thêm một ghi; Esc giữ ghi mà không có nhánh.",
   "rail.hint.crossover": "Nhấp vào đường đôi để đặt đường chuyển tuyến.",
   "rail.hint.signal": "Nhấp vào đường ray để đặt tín hiệu. F đảo hướng tín hiệu đang chọn.",
   "rail.hint.pan": "Kéo để di chuyển bản đồ.",

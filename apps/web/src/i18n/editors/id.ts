@@ -351,6 +351,8 @@ export const editorsId = {
     "Klik sambungan atau peta untuk mulai, klik untuk menambah titik, klik sambungan atau klik dua kali untuk selesai. + / − mengubah tingkat.",
   "rail.hint.turnout":
     "Klik rel untuk menempatkan percabangan (atau percabangan jalur ganda) dan gambar cabangnya.",
+  "rail.hint.branch":
+    "Sekarang gambar cabang wesel baru: klik ke mana cabang itu pergi, klik dua kali untuk selesai. Klik lagi jalur yang sama untuk memasang wesel berikutnya; Esc mempertahankan wesel tanpa cabang.",
   "rail.hint.crossover": "Klik jalur ganda untuk menempatkan penyeberangan rel.",
   "rail.hint.signal": "Klik rel untuk menempatkan sinyal. F membalik arah sinyal yang dipilih.",
   "rail.hint.pan": "Seret untuk menggeser peta.",

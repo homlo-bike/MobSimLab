@@ -353,6 +353,8 @@ export const editorsSw = {
     "Bofya nukta ya muunganiko au ramani kuanza, bofya kuongeza nukta, bofya nukta ya muunganiko au bofya mara mbili kumaliza. + / − hubadilisha kiwango.",
   "rail.hint.turnout":
     "Bofya kwenye reli kuweka swichi (makutano mawili kwenye reli mbili), kisha chora tawi.",
+  "rail.hint.branch":
+    "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha kingine; Esc huacha kibadilisha bila tawi.",
   "rail.hint.crossover": "Bofya kwenye reli mbili kuweka kivuko cha reli.",
   "rail.hint.signal": "Bofya kwenye reli kuweka ishara. F huigeuza ishara iliyochaguliwa.",
   "rail.hint.pan": "Buruta kusogeza ramani.",
