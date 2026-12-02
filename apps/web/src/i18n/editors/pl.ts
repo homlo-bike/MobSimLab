@@ -394,6 +394,13 @@ export const editorsPl = {
     "Kliknij tor, aby umieścić odgałęzienie (lub rozgałęzienie dwutorowe) i narysuj jego ramię.",
   "rail.hint.branch":
     "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić kolejny rozjazd; Esc zostawia rozjazd bez odgałęzienia.",
+  "rail.single.title": "Odcinki jednotorowe",
+  "rail.single.add": "Dodaj odcinek jednotorowy",
+  "rail.single.from": "od (m)",
+  "rail.single.to": "do (m)",
+  "rail.single.remove": "Usuń ten odcinek",
+  "rail.single.hint":
+    "Część linii dwutorowej zbudowana jako jeden tor, z którego pociągi korzystają w obu kierunkach, np. wąski most. Przejazd na każdym końcu łączy oba tory; odcinek zachowuje długość przejazdu od końców toru.",
   "rail.hint.crossover": "Kliknij tor dwutorowy, aby umieścić przejazd międzytorowy.",
   "rail.hint.signal": "Kliknij tor, aby umieścić sygnalizator. F odwraca zaznaczony sygnalizator.",
   "rail.hint.pan": "Przeciągnij, aby przesunąć mapę.",

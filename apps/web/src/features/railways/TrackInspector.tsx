@@ -57,6 +57,9 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         ]}
         onChange={(tracks) => set((x) => withTrackCount(x, tracks, view.connections))}
       />
+      {t.tracks === 2 && t.use === "running" && tv && (
+        <SingleStretches t={t} length={tv.length_m} set={set} />
+      )}
       <Segmented
         label={tr("rail.level")}
         value={t.level}
@@ -433,6 +436,87 @@ function ElevationProfile({ e }: { e: TrackElevation }) {
         <path d={line(2)} fill="none" stroke="var(--diagram-ink, #1e293b)" strokeWidth={1.5} />
       </svg>
       <p className="text-[11px] text-slate-500">{t("rail.profileLegend")}</p>
+    </div>
+  );
+}
+
+/**
+ * Purpose: the single-track stretches of a double track (a single-track bridge; B091): each with where it starts
+ * and ends along the track, and a button to add one in the middle third.
+ * Inputs: the track, its length (m) and the way to change it.
+ */
+function SingleStretches({
+  t,
+  length,
+  set,
+}: {
+  t: Track;
+  length: number;
+  set: (f: (x: Track) => Track) => void;
+}) {
+  const { t: tr } = useI18n();
+  const spans = t.single ?? [];
+  const put = (k: number, v: [number, number] | null) =>
+    set((x) => {
+      const next = (x.single ?? []).flatMap((s, i) => (i !== k ? [s] : v ? [v] : []));
+      const out: Track = { ...x, single: next };
+      if (!next.length) delete out.single;
+      return out;
+    });
+  const metres = (v: string) => Math.max(0, Math.min(length, Number(v) || 0));
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="text-xs text-slate-600">{tr("rail.single.title")}</span>
+      {spans.map(([a, b], k) => (
+        <div key={k} className="flex items-center gap-2">
+          <label className="flex items-center gap-1">
+            <span className="text-xs text-slate-600">{tr("rail.single.from")}</span>
+            <input
+              type="number"
+              min={0}
+              max={length}
+              step={10}
+              value={Math.round(a)}
+              onChange={(e) => put(k, [metres(e.target.value), b])}
+              className={`${input} w-24`}
+            />
+          </label>
+          <label className="flex items-center gap-1">
+            <span className="text-xs text-slate-600">{tr("rail.single.to")}</span>
+            <input
+              type="number"
+              min={0}
+              max={length}
+              step={10}
+              value={Math.round(b)}
+              onChange={(e) => put(k, [a, metres(e.target.value)])}
+              className={`${input} w-24`}
+            />
+          </label>
+          <button
+            type="button"
+            className="rounded px-2 py-1 text-red-700 hover:bg-red-50"
+            aria-label={tr("rail.single.remove")}
+            title={tr("rail.single.remove")}
+            onClick={() => put(k, null)}
+          >
+            ×
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="self-start rounded border border-slate-300 px-2 py-1 hover:bg-slate-50"
+        onClick={() =>
+          set((x) => ({
+            ...x,
+            single: [...(x.single ?? []), [Math.round(length / 3), Math.round((2 * length) / 3)]],
+          }))
+        }
+      >
+        {tr("rail.single.add")}
+      </button>
+      <span className="text-xs text-slate-600">{tr("rail.single.hint")}</span>
     </div>
   );
 }

@@ -2427,6 +2427,48 @@ describe("Railway editor", () => {
     expect(bell()).toMatch(/Checks: 0 errors/);
   });
 
+  it("adds a single-track stretch to a double track, built without its second track there (B091)", async () => {
+    const net = emptyNetwork("tram", ORIGIN);
+    const t0 = newTrack(
+      net,
+      { type: "free", x: -1000, y: 0 },
+      { tracks: 2, level: "street", power: "auto", use: "running" },
+    );
+    const saved: Network = { ...net, tracks: [{ ...t0, end: { type: "free", x: 1000, y: 0 } }] };
+    const id = saved.tracks[0]!.id;
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    const m = map as unknown as { getLayer: () => unknown; queryRenderedFeatures: () => unknown[] };
+    m.getLayer = () => ({});
+    m.queryRenderedFeatures = () => [{ properties: { ref: id } }];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(onDocChange).toHaveBeenLastCalledWith(saved));
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
+    fireEvent.click(await screen.findByRole("button", { name: "Add a single-track stretch" }));
+    const doc = () => onDocChange.mock.lastCall![0] as Network;
+    await waitFor(() => expect(doc().tracks[0]!.single).toHaveLength(1));
+    const [a, b] = doc().tracks[0]!.single![0]!;
+    expect(b - a).toBeGreaterThan(500);
+    // The engine builds it with one track along the stretch: less track than twice the route.
+    const e = await loadRailEngine();
+    const v = e.build(doc(), null);
+    e.dispose();
+    expect(v.counts.errors).toBe(0);
+    expect(v.counts.track_km).toBeLessThan(2 * v.counts.route_km - (b - a) / 1000 + 0.01);
+    // Removed again, the track has none.
+    fireEvent.click(screen.getByRole("button", { name: "Remove this stretch" }));
+    await waitFor(() => expect(doc().tracks[0]!.single).toBeUndefined());
+  });
+
   it("keeps the tool and the map view when undo opens the editor again", async () => {
     const saved = lineAcross("tram");
     const { map } = fakeMap();

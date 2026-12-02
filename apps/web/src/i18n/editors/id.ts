@@ -353,6 +353,13 @@ export const editorsId = {
     "Klik rel untuk menempatkan percabangan (atau percabangan jalur ganda) dan gambar cabangnya.",
   "rail.hint.branch":
     "Sekarang gambar cabang wesel baru: klik ke mana cabang itu pergi, klik dua kali untuk selesai. Klik lagi jalur yang sama untuk memasang wesel berikutnya; Esc mempertahankan wesel tanpa cabang.",
+  "rail.single.title": "Petak jalur tunggal",
+  "rail.single.add": "Tambah petak jalur tunggal",
+  "rail.single.from": "dari (m)",
+  "rail.single.to": "sampai (m)",
+  "rail.single.remove": "Hapus petak ini",
+  "rail.single.hint":
+    "Bagian jalur ganda yang dibangun sebagai satu jalur yang dipakai kereta dua arah, misalnya jembatan sempit. Wesel silang di tiap ujung menghubungkan kedua jalur; petak ini berjarak sepanjang satu wesel silang dari ujung jalur.",
   "rail.hint.crossover": "Klik jalur ganda untuk menempatkan penyeberangan rel.",
   "rail.hint.signal": "Klik rel untuk menempatkan sinyal. F membalik arah sinyal yang dipilih.",
   "rail.hint.pan": "Seret untuk menggeser peta.",

@@ -332,6 +332,13 @@ export const editorsJa = {
   "rail.hint.turnout": "線路をクリックして分岐（複線では両渡り分岐）を配置し、分岐線を描きます。",
   "rail.hint.branch":
     "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると次の分岐を配置し、Esc で分岐線なしの分岐を残します。",
+  "rail.single.title": "単線区間",
+  "rail.single.add": "単線区間を追加",
+  "rail.single.from": "始点 (m)",
+  "rail.single.to": "終点 (m)",
+  "rail.single.remove": "この区間を削除",
+  "rail.single.hint":
+    "複線のうち、列車が両方向に使う1本の線路として造る部分です（狭い橋など）。両端の渡り線で2本の線路を結びます。区間は線路の端から渡り線1つ分の長さを空けます。",
   "rail.hint.crossover": "複線をクリックして渡り線を配置します。",
   "rail.hint.signal": "線路をクリックして信号機を配置します。F で選択中の信号機の向きを反転します。",
   "rail.hint.pan": "ドラッグで地図を移動します。",

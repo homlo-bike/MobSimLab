@@ -362,6 +362,13 @@ export const editorsZu = {
     "Chofoza ujantshi ukuze ubeke isishintshi (ukuhlangana okuphindwe kabili kujantshi ophindwe kabili), bese udweba igatsha.",
   "rail.hint.branch":
     "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke esinye isishintshi; u-Esc ugcina isishintshi singenalo igatsha.",
+  "rail.single.title": "Izingxenye zomzila owodwa",
+  "rail.single.add": "Engeza ingxenye yomzila owodwa",
+  "rail.single.from": "kusuka (m)",
+  "rail.single.to": "kuya (m)",
+  "rail.single.remove": "Susa le ngxenye",
+  "rail.single.hint":
+    "Ingxenye yomzila ophindiwe eyakhiwa njengomzila owodwa izitimela ezisebenzisa ezinhlangothini zombili, njengebhuloho elincane. Isiwela ekugcineni ngakunye sixhuma imizila emibili; ingxenye ihlala ibanga lobude besiwela elilodwa ukusuka emaphethelweni omzila.",
   "rail.hint.crossover": "Chofoza ujantshi ophindwe kabili ukuze ubeke isiwela.",
   "rail.hint.signal": "Chofoza ujantshi ukuze ubeke isiginali. U-F uphendula isiginali ekhethiwe.",
   "rail.hint.pan": "Donsa ukuze uhambise imephu.",

@@ -356,6 +356,13 @@ export const editorsUz = {
     "Strelkali oʻtkazgich (ikki yoʻlli liniyada ikki tomonlama tutashma) qoʻyish uchun yoʻlni bosing, keyin tarmoqni chizing.",
   "rail.hint.branch":
     "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Yana bir strelka qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani tarmoqsiz qoldiradi.",
+  "rail.single.title": "Bir yo'lli uchastkalar",
+  "rail.single.add": "Bir yo'lli uchastka qo'shish",
+  "rail.single.from": "dan (m)",
+  "rail.single.to": "gacha (m)",
+  "rail.single.remove": "Bu uchastkani olib tashlash",
+  "rail.single.hint":
+    "Ikki yo'lli liniyaning poyezdlar ikki yo'nalishda foydalanadigan bitta yo'l sifatida quriladigan qismi, masalan, tor ko'prik. Har bir uchidagi o'tish strelkasi ikki yo'lni bog'laydi; uchastka yo'l uchlaridan bitta o'tish uzunligicha uzoqda turadi.",
   "rail.hint.crossover": "Oʻtish yoʻlini qoʻyish uchun ikki yoʻlli liniyani bosing.",
   "rail.hint.signal": "Svetofor qoʻyish uchun yoʻlni bosing. F tanlangan svetoforni buradi.",
   "rail.hint.pan": "Xaritani siljitish uchun torting.",

@@ -335,6 +335,13 @@ export const editorsVi = {
   "rail.hint.turnout": "Nhấp vào đường ray để đặt rẽ nhánh (hoặc nút rẽ nhánh đường đôi) và vẽ nhánh.",
   "rail.hint.branch":
     "Bây giờ hãy vẽ nhánh của ghi mới: nhấp vào nơi nhánh đi tới, nhấp đúp để kết thúc. Nhấp lại vào cùng đường ray để đặt thêm một ghi; Esc giữ ghi mà không có nhánh.",
+  "rail.single.title": "Đoạn đường đơn",
+  "rail.single.add": "Thêm đoạn đường đơn",
+  "rail.single.from": "từ (m)",
+  "rail.single.to": "đến (m)",
+  "rail.single.remove": "Xóa đoạn này",
+  "rail.single.hint":
+    "Phần của đường đôi được xây thành một đường mà tàu dùng cả hai chiều, như một cây cầu hẹp. Một ghi chéo ở mỗi đầu nối hai đường; đoạn này cách hai đầu đường một chiều dài ghi chéo.",
   "rail.hint.crossover": "Nhấp vào đường đôi để đặt đường chuyển tuyến.",
   "rail.hint.signal": "Nhấp vào đường ray để đặt tín hiệu. F đảo hướng tín hiệu đang chọn.",
   "rail.hint.pan": "Kéo để di chuyển bản đồ.",

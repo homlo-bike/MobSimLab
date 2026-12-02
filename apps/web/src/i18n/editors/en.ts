@@ -371,6 +371,13 @@ export const editorsEn = {
     "Click on a track to place a turnout (double junction on double track), then draw the branch.",
   "rail.hint.branch":
     "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to place another turnout; Esc keeps the turnout without a branch.",
+  "rail.single.title": "Single-track stretches",
+  "rail.single.add": "Add a single-track stretch",
+  "rail.single.from": "from (m)",
+  "rail.single.to": "to (m)",
+  "rail.single.remove": "Remove this stretch",
+  "rail.single.hint":
+    "Part of the double track built as one track that trains use both ways, such as a narrow bridge. A crossover at each end joins the two tracks; the stretch keeps a crossover's length clear of the track's ends.",
   "rail.hint.crossover": "Click on a double track to place a crossover.",
   "rail.hint.signal": "Click on a track to place a signal. F turns the selected signal round.",
   "rail.hint.pan": "Drag to move the map.",
