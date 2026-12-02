@@ -1,5 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { type ComponentProps, type Dispatch, type ElementType, type SetStateAction, Suspense } from "react";
+import {
+  type ComponentProps,
+  type Dispatch,
+  type ElementType,
+  type SetStateAction,
+  Suspense,
+  useMemo,
+} from "react";
 import { useI18n } from "../i18n/i18n";
 import { LineList } from "../features/street-lines/LineList";
 import { StreetLinePicker } from "../features/street-lines/StreetLinePicker";
@@ -72,7 +79,7 @@ export type CreateToolsProps = {
   lineKey: string | null;
   /** The keys of the chosen plugin tool's lines. */
   toolKeys: readonly string[];
-  pluginSaved: Record<string, { doc?: unknown } | undefined>;
+  pluginSaved: Record<string, SavedPluginLine | undefined>;
   savePluginLine: (id: string, saved: SavedPluginLine) => void;
   lineList: (tool: PluginTool, key: string) => KitLineList;
   setDemandZones: Dispatch<
@@ -129,6 +136,14 @@ export function CreateTools({
   setDemandZones,
 }: CreateToolsProps) {
   const { t } = useI18n();
+  // Stops of the street lines and plugin lines: a railway station beside one is an interchange (map/stopRules).
+  const otherStops = useMemo(() => {
+    const out: [number, number][] = [];
+    for (const l of savedStreet) for (const p of l.view.points) if (p.kind !== "via") out.push(p.lonlat);
+    for (const saved of Object.values(pluginSaved))
+      for (const s of saved?.line?.stops ?? []) out.push(s.lonlat);
+    return out;
+  }, [savedStreet, pluginSaved]);
   return (
     <>
       {/* The streets lane by lane, with the GIS tab's setups, faded under the tools from zoom 16. */}
@@ -224,6 +239,7 @@ export function CreateTools({
             switchChoice={switchChoice}
             trackHint={trackHintFrom(preferences)}
             stationGroupingM={paramNumber("analysis.station_grouping_m", preferences?.values)}
+            otherStops={otherStops}
             existingRailways={existingRailways}
             area={area}
             onOpenArea={onOpenArea}

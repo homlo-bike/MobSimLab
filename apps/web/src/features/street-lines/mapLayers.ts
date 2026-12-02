@@ -9,6 +9,7 @@ import {
   type FeatureCollection,
 } from "./geojson";
 import type { LineView } from "./types";
+import { NAME_PAINT, nameLayout, STOP_RULES } from "../../map/stopRules";
 
 /** Layer that receives clicks on the route (to insert a point into a leg). */
 export const HIT_LAYER = "sl-legs-hit";
@@ -16,7 +17,16 @@ export const HIT_LAYER = "sl-legs-hit";
 export const OTHERS_HIT_LAYER = "sl-others-hit";
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
-const SOURCES = ["sl-others", "sl-roads", "sl-depot", "sl-groups", "sl-bays", "sl-closed", "sl-legs"];
+const SOURCES = [
+  "sl-others",
+  "sl-roads",
+  "sl-depot",
+  "sl-groups",
+  "sl-bays",
+  "sl-closed",
+  "sl-legs",
+  "sl-stop-names",
+];
 const LAYERS = [
   "sl-others",
   "sl-roads",
@@ -32,6 +42,8 @@ const LAYERS = [
   "sl-legs-arrows",
   HIT_LAYER,
   OTHERS_HIT_LAYER,
+  "sl-stop-names",
+  "sl-stop-name-selected",
 ];
 const DEPOT_COLOR = "#6b7280";
 /** The mockup's warning colour, for the band under a leg with a warning. */
@@ -201,6 +213,42 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     type: "line",
     source: "sl-legs",
     paint: { "line-color": "#000000", "line-opacity": 0, "line-width": hitWidth },
+  });
+  // Stop names as map labels, from the bus stop zoom of the rulebook (map/stopRules), never overlapping; the
+  // selected stop's name always shows. Beside the stop marker (an HTML element of up to 21 px).
+  const bus = STOP_RULES.bus;
+  const beside = { ...STOP_RULES.bus, symbolPx: 24 };
+  map.addLayer({
+    id: "sl-stop-names",
+    type: "symbol",
+    source: "sl-stop-names",
+    minzoom: bus.name,
+    filter: ["!", ["get", "selected"]],
+    layout: nameLayout(beside) as never,
+    paint: NAME_PAINT,
+  });
+  map.addLayer({
+    id: "sl-stop-name-selected",
+    type: "symbol",
+    source: "sl-stop-names",
+    filter: ["==", ["get", "selected"], true],
+    layout: { ...(nameLayout({ ...beside, bold: true }) as object), "text-allow-overlap": true } as never,
+    paint: NAME_PAINT,
+  });
+}
+
+/** Purpose: name the stops (points with `name` and `selected`). Side effects: replaces the source's data. */
+export function drawStopNames(
+  map: MapLibreMap,
+  stops: { lonlat: [number, number]; name: string; selected: boolean }[],
+): void {
+  set(map, "sl-stop-names", {
+    type: "FeatureCollection",
+    features: stops.map((s) => ({
+      type: "Feature",
+      properties: { name: s.name, selected: s.selected },
+      geometry: { type: "Point", coordinates: s.lonlat },
+    })),
   });
 }
 

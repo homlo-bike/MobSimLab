@@ -6,6 +6,16 @@ import type {
   Map as MapLibreMap,
 } from "maplibre-gl";
 import { MIN_LOAD_ZOOM } from "../street-lines/tiles";
+import {
+  CLASS_ORDER,
+  NAME_PAINT,
+  nameLayout,
+  STOP_RULES,
+  stopFill,
+  stopRadius,
+  stopRing,
+  type StopClass,
+} from "../../map/stopRules";
 import { COLORS } from "./modes";
 import type { TrackEnd } from "./trackEnds";
 import type { RailLayers } from "./editorLayers";
@@ -40,6 +50,12 @@ export const CONNECTION_LAYER = `${P}connections`;
 export const STORAGE_LABEL_LAYER = `${P}storage-labels`;
 /** Free ends of drawn tracks a new track can start or end at. */
 export const TRACK_END_LAYER = `${P}track-ends`;
+/** Stations as dots, symbols and markers, with their names (map/stopRules). */
+export const STATION_MARKS = `${P}station-marks`;
+/** Name layer of the selected station (always shown); the layers below it are the classes' names. */
+const SELECTED_NAME = `${P}station-name-selected`;
+/** Purpose: the name layer of a station class; `hub` is the highest in the stack, `bus` the lowest. */
+export const stationNameLayer = (c: StopClass) => `${P}station-name-${c}`;
 
 /**
  * Purpose: a width given in metres as a zoom expression in pixels, so the drawing stays to scale.
@@ -87,6 +103,7 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
   map.addSource(TRACK_END_LAYER, { type: "geojson", data: EMPTY });
   map.addSource(STORAGE_LABEL_LAYER, { type: "geojson", data: EMPTY });
   map.addSource(OVERVIEW, { type: "geojson", data: EMPTY });
+  map.addSource(STATION_MARKS, { type: "geojson", data: EMPTY });
   const layers: LayerSpecification[] = [];
   // The overview of existing railways from the project's import, while the map is zoomed out past where the
   // railway tiles load; from there on the tiles' railways (below) take over.
@@ -472,7 +489,7 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
       id: STORAGE_LABEL_LAYER,
       type: "symbol",
       source: STORAGE_LABEL_LAYER,
-      minzoom: 14,
+      minzoom: 15,
       layout: { "text-field": ["get", "label"], "text-size": 11, "text-offset": [0, 1.2] },
       paint: { "text-color": COLORS.storage, "text-halo-color": "#fff", "text-halo-width": 1.5 },
     },
@@ -489,7 +506,86 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
       },
     },
   );
+  layers.push(...stationMarkLayers());
   for (const l of layers) map.addLayer(l);
+}
+
+/**
+ * Purpose: the station layers of the rulebook (map/stopRules): per class a dot that grows into a symbol and goes
+ * once the platforms show, and a name from the class's zoom on. Names never overlap:
+ * MapLibre places the layers highest in the stack first, so the classes' names go in least important first and
+ * the selected station's name, always shown, goes on top.
+ */
+function stationMarkLayers(): LayerSpecification[] {
+  const out: LayerSpecification[] = [];
+  const isClass = (c: StopClass): FilterSpecification =>
+    ["all", ["==", ["get", "cls"], c], ["!", ["get", "selected"]]] as FilterSpecification;
+  for (const c of [...CLASS_ORDER].reverse()) {
+    const rule = STOP_RULES[c];
+    out.push({
+      id: `${P}station-mark-${c}`,
+      type: "circle",
+      source: STATION_MARKS,
+      minzoom: rule.dot,
+      // Once the platforms show, they mark the station: no dot over them.
+      ...(rule.shape !== null ? { maxzoom: rule.shape } : {}),
+      filter: isClass(c),
+      paint: {
+        "circle-radius": stopRadius(rule),
+        "circle-color": stopFill(rule, COLORS.rail),
+        "circle-stroke-color": COLORS.rail,
+        "circle-stroke-width": stopRing(rule),
+      },
+    });
+  }
+  out.push({
+    id: `${P}station-mark-selected`,
+    type: "circle",
+    source: STATION_MARKS,
+    filter: ["==", ["get", "selected"], true] as FilterSpecification,
+    paint: {
+      "circle-radius": 5,
+      "circle-color": "#ffffff",
+      "circle-stroke-color": COLORS.accent,
+      "circle-stroke-width": 2.5,
+    },
+  });
+  for (const c of [...CLASS_ORDER].reverse()) {
+    const rule = STOP_RULES[c];
+    out.push({
+      id: stationNameLayer(c),
+      type: "symbol",
+      source: STATION_MARKS,
+      minzoom: rule.name,
+      filter: isClass(c),
+      layout: nameLayout(rule) as never,
+      paint: NAME_PAINT,
+    });
+  }
+  out.push({
+    id: SELECTED_NAME,
+    type: "symbol",
+    source: STATION_MARKS,
+    filter: ["==", ["get", "selected"], true] as FilterSpecification,
+    layout: {
+      ...(nameLayout(STOP_RULES.hub) as object),
+      "text-size": 13,
+      "text-allow-overlap": true,
+    } as never,
+    paint: NAME_PAINT,
+  });
+  return out;
+}
+
+/** The lowest station mark layer, under which the service lines' paths go. */
+export const LOWEST_STATION_MARK = `${P}station-mark-${CLASS_ORDER[CLASS_ORDER.length - 1]!}`;
+
+/** Purpose: the lowest station name layer, under which other labels go so the station names win. */
+export const LOWEST_STATION_NAME = stationNameLayer(CLASS_ORDER[CLASS_ORDER.length - 1]!);
+
+/** Purpose: draw the stations (points with `id`, `name`, `cls` and `selected`). Side effects: replaces the data. */
+export function drawStationMarks(map: MapLibreMap, marks: FeatureCollection): void {
+  (map.getSource(STATION_MARKS) as GeoJSONSource | undefined)?.setData(marks);
 }
 
 /** Purpose: remove every railway layer and source. Side effects: changes the map style. */

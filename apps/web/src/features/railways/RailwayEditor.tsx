@@ -26,6 +26,7 @@ import { fitShape, type Shape, useShareSelection } from "../../collab/live";
 import { addImportedLines, boundsOf, centreOf, ImportError, readGeometryFile } from "./importGeometry";
 import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
+import { shapeZooms, stationMarks } from "./stationMarks";
 import {
   drawServiceLines,
   type LinePaths,
@@ -51,7 +52,9 @@ import {
   drawRail,
   drawStorageLabels,
   drawTrackEnds,
+  drawStationMarks,
   ensureRailLayers,
+  STATION_MARKS,
   removeRailLayers,
   showConnections,
 } from "./mapLayers";
@@ -118,6 +121,7 @@ const HINTS: Record<RailTool, MessageKey> = {
   line: "rail.hint.line",
 };
 
+const NO_STOPS: readonly LonLat[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 
 /** Purpose: what a publication depends on: the drawing without its view-only parts. */
@@ -187,6 +191,8 @@ interface Props {
   trackHint?: boolean;
   /** Stations closer than this share a name, m (`analysis.station_grouping_m`); the library's when absent. */
   stationGroupingM?: number;
+  /** Stops of the project's other modes (street lines, cable cars, ferries): a station beside one is a hub. */
+  otherStops?: readonly LonLat[];
   /** The polygons of the project area: a station or track placed outside them is said on the map. */
   area?: readonly { ring: readonly LonLat[] }[];
   /** Opens the project area's settings, from the notice about a drawing outside it. */
@@ -285,6 +291,7 @@ export function RailwayEditor({
   switchChoice = null,
   trackHint: trackHintOn = true,
   stationGroupingM = STATION_GROUPING_M,
+  otherStops = NO_STOPS,
   area,
   onOpenArea,
   initial = null,
@@ -688,9 +695,19 @@ export function RailwayEditor({
         : null,
     [doc, view, published],
   );
+  const marks = useMemo(
+    () =>
+      view && doc
+        ? stationMarks(view.stations, doc.lines ?? [], otherStops, stationGroupingM, sel?.id ?? null)
+        : null,
+    [view, doc, otherStops, stationGroupingM, sel],
+  );
   const lineStops = useMemo(
-    () => (doc && view ? serviceLineStops(doc, view) : { type: "FeatureCollection" as const, features: [] }),
-    [doc, view],
+    () =>
+      doc && view
+        ? serviceLineStops(doc, view, shapeZooms(marks))
+        : { type: "FeatureCollection" as const, features: [] },
+    [doc, view, marks],
   );
   const linesStale = !!doc && !!published && published.key !== publishKey(doc);
   useEffect(() => {
@@ -992,41 +1009,11 @@ export function RailwayEditor({
     minLead,
   });
 
-  // Station names: one marker per station, moved rather than made again while a station is dragged.
-  const nameMarkers = useRef(new Map<string, Marker>());
-  const stationKey = view?.stations.map((s) => `${s.id}:${s.name}@${s.lonlat.join()}`).join("|");
+  // Stations as dots, symbols and markers with their names, by class (map/stopRules): names are map labels
+  // that appear by zoom and never overlap.
   useEffect(() => {
-    if (!map || !view) return;
-    const ms = nameMarkers.current;
-    const keep = new Set<string>();
-    for (const st of view.stations) {
-      const key = `${st.id}:${st.name}`;
-      keep.add(key);
-      const m = ms.get(key);
-      if (m) m.setLngLat(st.lonlat);
-      else
-        ms.set(
-          key,
-          new Marker({ element: labelElement(st.name), anchor: "bottom", offset: [0, -14] })
-            .setLngLat(st.lonlat)
-            .addTo(map),
-        );
-    }
-    for (const [key, m] of ms)
-      if (!keep.has(key)) {
-        m.remove();
-        ms.delete(key);
-      }
-    // `view` is read for the stations behind `stationKey`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `stationKey` stands for the stations of `view`
-  }, [map, stationKey]);
-  useEffect(() => {
-    const ms = nameMarkers.current;
-    return () => {
-      ms.forEach((m) => m.remove());
-      ms.clear();
-    };
-  }, [map]);
+    if (map && marks && map.getSource(STATION_MARKS)) drawStationMarks(map, marks);
+  }, [map, marks]);
 
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
