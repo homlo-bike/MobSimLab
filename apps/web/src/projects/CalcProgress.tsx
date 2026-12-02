@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMapDataWaiting } from "../geodata/mapRequests";
 import { useI18n } from "../i18n/i18n";
 import type { DayTypeId } from "../workspace/calendar";
@@ -95,12 +95,40 @@ export function useCalcJob(projectId: string): void {
   const busy = p.running.length > 0;
   const [doneAt, setDoneAt] = useState(0);
   const { post } = useMessageConsole();
+  const dayName = useDayTypeLabel();
+  // The steps said in the message console in this run, so each is said once as it starts.
+  const said = useRef({ run: 0, steps: new Set<string>() });
+  // Steps of calculations long enough for the bar (not results read back from the project in a moment).
   useEffect(() => {
-    if (busy || !p.startedAt || p.cancelled) return;
+    if (!p.startedAt || !shown) return;
+    if (said.current.run !== p.startedAt) said.current = { run: p.startedAt, steps: new Set() };
+    for (const s of p.running) {
+      const text = t(
+        s.key as "results.step.railway",
+        s.vars?.day ? { day: dayName(String(s.vars.day) as DayTypeId) } : {},
+      );
+      if (said.current.steps.has(text)) continue;
+      said.current.steps.add(text);
+      post(
+        "system",
+        t("console.source.results"),
+        t("console.calc.step", { job: t("console.job.calculation"), step: text }),
+      );
+    }
+    // Each time the steps under way change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- each time the steps under way change
+  }, [p.running, p.startedAt, shown]);
+  useEffect(() => {
+    if (busy || !p.startedAt) return;
+    // A line in the message console (App settings) that a calculation one waited for is ready, or was stopped.
+    if (said.current.run === p.startedAt)
+      post(
+        p.cancelled ? "warning" : "system",
+        t("console.source.results"),
+        t(p.cancelled ? "console.run.cancelled" : "console.run.ready", { job: t("console.job.calculation") }),
+      );
     const took = Date.now() - p.startedAt;
-    if (took < REMEMBER_FROM_MS) return;
-    // A line in the message console (App settings) that a calculation one waited for is done.
-    post("system", t("console.source.results"), t("console.job.done", { job: t("console.job.calculation") }));
+    if (took < REMEMBER_FROM_MS || p.cancelled) return;
     rememberAnswer(calcTimeKey(projectId), String(Math.round(took)));
     setDoneAt(Date.now());
     const timer = setTimeout(() => setDoneAt(0), DONE_FOR_MS);

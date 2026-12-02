@@ -17,6 +17,7 @@ import { workspaceUiHi } from "./workspace-ui/hi";
 import { pluginCodeHi } from "./plugin-code/hi";
 import { populationHi } from "./population/hi";
 import { resultsHi } from "./results/hi";
+import { consoleHi } from "./console/hi";
 import { pluginsHi } from "./plugins/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
@@ -610,6 +611,7 @@ export const hi: Messages = {
   ...pluginCodeHi,
   ...populationHi,
   ...resultsHi,
+  ...consoleHi,
   ...roadHi,
   ...adviceHi,
   ...calendarHi,

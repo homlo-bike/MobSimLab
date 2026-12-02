@@ -17,6 +17,7 @@ import { workspaceUiVi } from "./workspace-ui/vi";
 import { pluginCodeVi } from "./plugin-code/vi";
 import { populationVi } from "./population/vi";
 import { resultsVi } from "./results/vi";
+import { consoleVi } from "./console/vi";
 import { pluginsVi } from "./plugins/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
@@ -607,6 +608,7 @@ export const vi: Messages = {
   ...pluginCodeVi,
   ...populationVi,
   ...resultsVi,
+  ...consoleVi,
   ...roadVi,
   ...adviceVi,
   ...calendarVi,

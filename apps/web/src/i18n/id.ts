@@ -17,6 +17,7 @@ import { workspaceUiId } from "./workspace-ui/id";
 import { pluginCodeId } from "./plugin-code/id";
 import { populationId } from "./population/id";
 import { resultsId } from "./results/id";
+import { consoleId } from "./console/id";
 import { pluginsId } from "./plugins/id";
 import { streetPhotosId } from "./street-photos/id";
 import { pluginAdminId } from "./plugin-admin/id";
@@ -614,6 +615,7 @@ export const id: Messages = {
   ...pluginCodeId,
   ...populationId,
   ...resultsId,
+  ...consoleId,
   ...roadId,
   ...adviceId,
   ...calendarId,

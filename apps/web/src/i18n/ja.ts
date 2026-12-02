@@ -17,6 +17,7 @@ import { workspaceUiJa } from "./workspace-ui/ja";
 import { pluginCodeJa } from "./plugin-code/ja";
 import { populationJa } from "./population/ja";
 import { resultsJa } from "./results/ja";
+import { consoleJa } from "./console/ja";
 import { pluginsJa } from "./plugins/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
@@ -605,6 +606,7 @@ export const ja: Messages = {
   ...pluginCodeJa,
   ...populationJa,
   ...resultsJa,
+  ...consoleJa,
   ...roadJa,
   ...adviceJa,
   ...calendarJa,
