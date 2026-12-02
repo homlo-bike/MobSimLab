@@ -130,6 +130,11 @@ export const ig: Messages = {
   "console.agent.deleted": "{client} hichapụrụ ọnọdụ “{name}”.",
   "console.agent.unnamed": "Otu onye nnọchite AI",
   "console.source.results": "Nsonaazụ",
+  "console.comments": "Nkọwa",
+  "console.noComments": "Enweghị nkọwa ọhụrụ.",
+  "console.job.done": "{job} agwụla.",
+  "console.job.failed": "{job} adaghị: {error}",
+  "console.job.calculation": "Ngụkọ",
   "settings.savedToAccount": "Echekwara ha n'akaụntụ gị, ya mere ha na-eso gị gaa na ngwaọrụ ndị ọzọ.",
 
   "language.title": "Asụsụ",

@@ -4,6 +4,7 @@ import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../i18n/i18n";
+import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
 import { loadKits, spanSystem } from "./engine";
@@ -434,6 +435,10 @@ export function SpanLineEditor({
 
   const modes = tool.modes.map((id) => findMode(id)?.mode).filter((x) => x !== undefined);
   const reversible = system.operation === "reversible";
+  // With the message console on (App settings), the hint, start-up and errors are lines there instead.
+  useConsoleMessage("tool", tool.label, mode === "add" ? t("cable.hint.add") : t("cable.hint.select"));
+  useConsoleMessage("system", tool.label, !kits && !error ? t("cable.starting") : null);
+  useConsoleMessage("error", tool.label, error);
   const body = (
     <div className="flex flex-col gap-3 px-4 pt-1 pb-5 text-sm md:px-5">
       <LinePicker
@@ -463,9 +468,6 @@ export function SpanLineEditor({
           </button>
         </div>
       </div>
-      <p className="text-xs text-slate-500">
-        {mode === "add" ? t("cable.hint.add") : t("cable.hint.select")}
-      </p>
       <label className="flex flex-col gap-1">
         <span className="text-xs font-medium text-slate-600">{t("cable.modeSystem")}</span>
         <select
@@ -531,12 +533,6 @@ export function SpanLineEditor({
           />
         </label>
       </div>
-      {error && (
-        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 text-red-900">
-          {error}
-        </p>
-      )}
-      {!kits && !error && <p className="text-slate-500">{t("cable.starting")}</p>}
       {view && doc.stations.length >= 2 && (
         <div className="grid grid-cols-2 gap-2" aria-label={t("kit.summary")}>
           <Stat label={t("kit.length")} value={fmtLen(view.length_m)} />

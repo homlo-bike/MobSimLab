@@ -282,7 +282,7 @@ function Shell({
       <>
         <LoadingScreen>
           <MessageConsoleProvider
-            on={Boolean(prefs.messageConsole)}
+            on={prefs.messageConsole !== false}
             kinds={prefs.consoleKinds}
             agents={
               me.instance.agents !== false &&

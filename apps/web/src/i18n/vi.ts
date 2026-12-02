@@ -130,6 +130,11 @@ export const vi: Messages = {
   "console.agent.deleted": "{client} đã xóa kịch bản “{name}”.",
   "console.agent.unnamed": "Một tác tử AI",
   "console.source.results": "Kết quả",
+  "console.comments": "Bình luận",
+  "console.noComments": "Không có bình luận mới.",
+  "console.job.done": "{job} đã xong.",
+  "console.job.failed": "{job} thất bại: {error}",
+  "console.job.calculation": "Tính toán",
   "settings.savedToAccount": "Được lưu vào tài khoản nên áp dụng trên các thiết bị khác.",
 
   "language.title": "Ngôn ngữ",

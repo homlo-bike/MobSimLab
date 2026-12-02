@@ -16,6 +16,7 @@ import type { SchematicArea } from "../src/features/schematic/common";
 import { defaultOrigin, project } from "../src/features/schematic/layout";
 import { schematicNetwork } from "../src/features/schematic/lines";
 import { RAILWAY, STREET_LINES } from "./fixtures/schematic";
+import { consoleText, withConsole } from "./console";
 
 afterEach(cleanup);
 
@@ -260,19 +261,21 @@ describe("fare revenue table", () => {
 
   it("waits for the ridership estimate and the prices", () => {
     render(
-      <FareTables
-        benefits={null}
-        railway={RAILWAY}
-        streetLines={STREET_LINES}
-        pluginLines={[]}
-        schematic={null}
-        boardings={undefined}
-        prices={null}
-        doc={null}
-      />,
+      withConsole(
+        <FareTables
+          benefits={null}
+          railway={RAILWAY}
+          streetLines={STREET_LINES}
+          pluginLines={[]}
+          schematic={null}
+          boardings={undefined}
+          prices={null}
+          doc={null}
+        />,
+      ),
     );
     expect(screen.getByRole("heading", { name: "Fare revenue" })).toBeTruthy();
-    expect(screen.getByRole("status").textContent).toMatch(/ridership estimate/);
+    expect(consoleText()).toMatch(/ridership estimate/);
   });
 
   it("shows the revenue per line and year, and saves the structure and fares in international dollars", () => {

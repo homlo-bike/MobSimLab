@@ -7,6 +7,7 @@ import { JobProgress } from "../shell/JobProgress";
 import { usePublishJob } from "../shell/jobs";
 import { type CalcProgress, useCalcProgress } from "./calcProgress";
 import { recallAnswer, rememberAnswer } from "./keptAnswers";
+import { useMessageConsole } from "../shell/messageConsole";
 
 /** Calculations shorter than this show no bar (results read back from the project take a moment only), ms. */
 const SHOW_AFTER_MS = 400;
@@ -84,7 +85,7 @@ function useCalcText(projectId: string, p: CalcProgress): { label: string; step:
 /**
  * Purpose: report the tabs' calculations to the bar at the bottom of the project, whichever tab is open, say
  * for a moment that they are done, and remember how long they took for the next time's estimate.
- * Side effects: keeps the time with the project's kept answers.
+ * Side effects: keeps the time with the project's kept answers; says in the message console when one is done.
  */
 export function useCalcJob(projectId: string): void {
   const { t } = useI18n();
@@ -93,10 +94,13 @@ export function useCalcJob(projectId: string): void {
   const text = useCalcText(projectId, p);
   const busy = p.running.length > 0;
   const [doneAt, setDoneAt] = useState(0);
+  const { post } = useMessageConsole();
   useEffect(() => {
     if (busy || !p.startedAt || p.cancelled) return;
     const took = Date.now() - p.startedAt;
     if (took < REMEMBER_FROM_MS) return;
+    // A line in the message console (App settings) that a calculation one waited for is done.
+    post("system", t("console.source.results"), t("console.job.done", { job: t("console.job.calculation") }));
     rememberAnswer(calcTimeKey(projectId), String(Math.round(took)));
     setDoneAt(Date.now());
     const timer = setTimeout(() => setDoneAt(0), DONE_FOR_MS);
@@ -160,28 +164,6 @@ export function NotCalculatedNotice({ onCalculate }: { onCalculate: () => void }
       </p>
       <button type="button" className="btn min-h-9 self-start text-sm" onClick={onCalculate}>
         {t("results.calculate")}
-      </button>
-    </div>
-  );
-}
-
-/**
- * Purpose: one line above the bar at the bottom of a project, on the tabs that do not show the results: the
- * results worked out from the railway are out of date, with Recalculate.
- * Inputs: what Recalculate does. Output: the line.
- */
-export function OutOfDateBar({ onRecalculate }: { onRecalculate: () => void }) {
-  const { t } = useI18n();
-  return (
-    <div
-      data-out-of-date
-      className="flex shrink-0 items-center gap-3 border-t border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-900"
-    >
-      <span role="status" className="min-w-0 flex-1">
-        {t("results.staleBar")}
-      </span>
-      <button type="button" className="btn min-h-9 shrink-0 text-sm" onClick={onRecalculate}>
-        {t("results.recalculate")}
       </button>
     </div>
   );

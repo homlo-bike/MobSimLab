@@ -11,6 +11,7 @@ import type { StreetLinesDoc } from "../street-lines/saved";
 import { geoJson, kml, shapefile, zipFiles } from "./formats";
 import { geoPackage } from "./geopackage";
 import { projectLayers, type Layer } from "./layers";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 export type GisFormat = "gpkg" | "shp" | "geojson" | "kml";
 
@@ -126,11 +127,7 @@ export function GisExport({
           </button>
         ))}
       </div>
-      {note && (
-        <p role="status" className="mt-2 text-sm text-amber-800">
-          {note}
-        </p>
-      )}
+      <ConsoleLine kind="warning" source={t("tab.gis")} text={note} />
     </section>
   );
 }

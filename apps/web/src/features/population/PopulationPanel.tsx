@@ -16,6 +16,7 @@ import { type FileFormat, fieldsOf, formatOf, guessField } from "./files";
 import { layerFraction, layerJobKey, layerStepIndex, layerStepText } from "./progress";
 import { drawArea, drawLattice, legend, removeLattice, scaleTop } from "./mapLayer";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine, ConsoleNotice } from "../../shell/messageConsole";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -112,12 +113,13 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
   if (!api || (!overview && !loadError)) content = <p role="status">{t("pop.loading")}</p>;
   else if (!overview)
     content = (
-      <div role="alert" className="text-sm text-red-700">
-        <p>{t("pop.failed", { error: loadError ?? "" })}</p>
-        <button type="button" className="btn mt-2 min-h-10" onClick={() => setAttempt((n) => n + 1)}>
-          {t("pop.retry")}
-        </button>
-      </div>
+      <ConsoleNotice
+        id="population.load"
+        kind="error"
+        source={t("pop.title")}
+        text={t("pop.failed", { error: loadError ?? "" })}
+        actions={[{ label: t("pop.retry"), run: () => setAttempt((n) => n + 1) }]}
+      />
     );
   else
     content = (
@@ -220,16 +222,8 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
         <h2 className="text-lg font-semibold">{t("pop.title")}</h2>
         <p className="mt-1 text-sm text-slate-600">{t("pop.intro")}</p>
       </div>
-      {error && (
-        <p role="alert" className="rounded bg-red-50 px-2 py-1 text-sm text-red-800">
-          {t("pop.error", { error })}
-        </p>
-      )}
-      {busy && (
-        <p role="status" className="text-sm text-slate-600">
-          {t("pop.busy")}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("pop.title")} text={error ? t("pop.error", { error }) : null} />
+      <ConsoleLine kind="system" source={t("pop.title")} text={busy ? t("pop.busy") : null} />
       {content}
     </div>
   );
@@ -677,9 +671,11 @@ function LayerOutcome({ layer: l }: { layer: PopulationLayer }) {
   if (l.status === "importing") return <LayerProgress layer={l} />;
   if (l.status === "failed")
     return (
-      <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
-        {t("pop.status.failed", { error: l.error ?? "" })}
-      </p>
+      <ConsoleLine
+        kind="error"
+        source={t("pop.title")}
+        text={t("pop.status.failed", { error: l.error ?? "" })}
+      />
     );
   return (
     <div
@@ -970,11 +966,7 @@ function CompareSection({
         )}
       </div>
       {loading && <p role="status">{t("pop.busy")}</p>}
-      {error && (
-        <p role="alert" className="text-sm text-red-700">
-          {t("pop.error", { error })}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("pop.title")} text={error ? t("pop.error", { error }) : null} />
       {shown && (
         <figure className="text-xs">
           <figcaption className="font-medium">

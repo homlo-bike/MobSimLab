@@ -9,6 +9,7 @@ import { loadWasmEnergy } from "./engine";
 import { ELECTRIC_SHARE, energyValues, GRID, libraryRange, ownValue } from "./params";
 import type { EnergyEngine, EnergyEngineLoader, EnergyEstimate, EnergyLineInput } from "./types";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 /** Street modes whose fleet may be partly battery electric (`energy.electric_share` set per mode). */
 const BUS_MODES = ["bus", "brt", "intercity_bus"];
@@ -112,11 +113,7 @@ export function EnergySection({
         {tr("nrg.title")}
       </h2>
       <p className="mt-1 max-w-3xl text-slate-600">{tr("nrg.intro")}</p>
-      {error && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
-          {tr("nrg.error", { error })}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={tr("tab.tables")} text={error ? tr("nrg.error", { error }) : null} />
       <section className={card} aria-labelledby="energy-inputs">
         <h3 id="energy-inputs" className="caps m-0">
           {tr("nrg.values")}

@@ -50,6 +50,7 @@ import {
 import type { CountryEconomy, EconomyApi } from "../src/features/costs/economy";
 import { pluginTabs } from "../src/plugins/registry";
 import { parseRoute, TABS } from "../src/shell/route";
+import { consoleText, withConsole } from "./console";
 
 const KOBLENZ: LonLat = [7.6, 50.36];
 
@@ -239,15 +240,17 @@ function setup(over: Partial<CargoBikeEngine> = {}) {
   };
   const onDoc = vi.fn();
   render(
-    <CargoBikeTab
-      map={null}
-      panel={null}
-      doc={{ start: KOBLENZ, destination: [7.65, 50.38] }}
-      onDoc={onDoc}
-      setups={[]}
-      engine={engine}
-      economy={economy}
-    />,
+    withConsole(
+      <CargoBikeTab
+        map={null}
+        panel={null}
+        doc={{ start: KOBLENZ, destination: [7.65, 50.38] }}
+        onDoc={onDoc}
+        setups={[]}
+        engine={engine}
+        economy={economy}
+      />,
+    ),
   );
   return { engine, economy, onDoc };
 }
@@ -297,7 +300,7 @@ describe("cargo bike tab", () => {
   it("explains a destination that is too far", async () => {
     setup({ trip: vi.fn(async () => Promise.reject(new TripError("too_far"))) });
     fireEvent.click(screen.getByRole("button", { name: "Calculate the trip there and back" }));
-    expect((await screen.findByRole("alert")).textContent).toMatch(/far/i);
+    await waitFor(() => expect(consoleText()).toMatch(/far/i));
   });
 
   it("keeps the project's own battery size and uses it for the trip", async () => {

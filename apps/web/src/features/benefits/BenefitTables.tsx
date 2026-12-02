@@ -58,6 +58,7 @@ import { accessByScenario, spendingFrom } from "./run";
 import { TablePart } from "../tables/sections";
 import { RIDER_SHARE_PREFS } from "../../workspace/editedElsewhere";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 /** The benefit model's version in the fingerprint of kept zones. */
 const PREPARED_VERSION = codeVersion(import.meta.url);
@@ -437,11 +438,7 @@ export function BenefitTables({
         </p>
       ) : (
         <>
-          {status && (
-            <p role="status" className="mt-4 text-sm text-slate-500">
-              {status}
-            </p>
-          )}
+          <ConsoleLine kind="system" source={t("tab.tables")} text={status} />
           {acc && keptAcc.saved?.value === acc && keptAcc.state && (
             <div className="mt-3">
               <SavedResultNotice
@@ -452,11 +449,11 @@ export function BenefitTables({
               />
             </div>
           )}
-          {accError && (
-            <p role="alert" className="mt-3 text-sm text-red-700">
-              {t("ben.timesFailed", { error: accError })}
-            </p>
-          )}
+          <ConsoleLine
+            kind="error"
+            source={t("tab.tables")}
+            text={accError ? t("ben.timesFailed", { error: accError }) : null}
+          />
           <TablePart id="benefits.summary">
             <Sources
               ind={ind}

@@ -24,13 +24,7 @@ import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import {
-  CalcProgressBar,
-  NotCalculatedNotice,
-  OutOfDateBar,
-  useCalcBusy,
-  CalcJob,
-} from "../projects/CalcProgress";
+import { CalcProgressBar, NotCalculatedNotice, useCalcBusy, CalcJob } from "../projects/CalcProgress";
 import { cancelCalculations } from "../projects/calcProgress";
 import { calculateInBackground } from "../features/timetables/railPublish";
 import { projectTimetable } from "../features/benefits/timetable";
@@ -112,7 +106,7 @@ import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { PINNED_LAYERS, type PinnedLayer, PinnedLayersContext } from "../map/pinnedLayers";
 import { PinnedLayers, pinnableLayers, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
-import { COMMENT_KIND, ChecksMenu } from "../shell/ChecksMenu";
+import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
 import type { CoreTab, Tab } from "../shell/route";
@@ -665,6 +659,8 @@ export function Workspace({
         }
       : undefined;
   const resultsStale = calculated.stale || others.stale;
+  // The render before the effect above adopts the change made while nothing is drawn: no warning in the console.
+  const othersAdopting = others.ready && others.stale && nothingDrawn && othersFresh.current;
   const inputsAtOpen = useRef<{ project: string; railway: Network | null; others: CalculatedOthers } | null>(
     null,
   );
@@ -739,6 +735,10 @@ export function Workspace({
     },
     [projectId, onOpenProject],
   );
+  // The new comments for the console's Comments tab (App settings), where comments can be followed.
+  const consoleComments = noticesApi
+    ? { notices, onOpenNotice: openNotice, objectLabel: noticeLabel }
+    : undefined;
   // While an object's comments are open, its new comments count as read.
   const { comments: noticeList, markRead } = notices;
   useEffect(() => {
@@ -1068,7 +1068,6 @@ export function Workspace({
               </>
             )}
             <PeopleBar people={people} projectId={projectId} place={peerPlace} />
-            <ChecksMenu notices={notices} onOpenNotice={openNotice} objectLabel={noticeLabel} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
           </>
@@ -1238,7 +1237,7 @@ export function Workspace({
   const body = (
     <div className="flex h-full flex-col overflow-clip">
       {top}
-      {/* With the message console on (App settings), these notices are lines in it, with their buttons. */}
+      {/* These notices are lines in the message console, with their buttons. */}
       {drawings.clash && (
         <ConsoleNotice
           id="project.clash"
@@ -1252,25 +1251,7 @@ export function Workspace({
             { label: t("save.keepMine"), run: drawings.keepMine },
             { label: t("save.takeTheirs"), run: drawings.takeTheirs, primary: true },
           ]}
-        >
-          <div
-            role="alert"
-            className="flex flex-wrap items-center gap-3 border-b border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-950"
-          >
-            <p className="min-w-48 flex-1">
-              {t("save.conflict", {
-                who: drawings.clash.by ?? t("save.someone"),
-                drawing: t(`drawing.${drawings.clash.kind}` as MessageKey),
-              })}
-            </p>
-            <button type="button" className="btn min-h-10" onClick={drawings.keepMine}>
-              {t("save.keepMine")}
-            </button>
-            <button type="button" className="btn btn-pri min-h-10" onClick={drawings.takeTheirs}>
-              {t("save.takeTheirs")}
-            </button>
-          </div>
-        </ConsoleNotice>
+        />
       )}
       {drawings.loadError && (
         <ConsoleNotice
@@ -1279,17 +1260,7 @@ export function Workspace({
           source={t("tab.label")}
           text={t("save.loadFailed", { error: drawings.loadError })}
           actions={[{ label: t("save.retry"), run: drawings.reload }]}
-        >
-          <div
-            role="alert"
-            className="flex flex-wrap items-center gap-3 border-b border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-900"
-          >
-            <p className="min-w-48 flex-1">{t("save.loadFailed", { error: drawings.loadError })}</p>
-            <button type="button" className="btn min-h-10" onClick={drawings.reload}>
-              {t("save.retry")}
-            </button>
-          </div>
-        </ConsoleNotice>
+        />
       )}
       {liveNote && (
         <ConsoleNotice
@@ -1311,27 +1282,7 @@ export function Workspace({
               : []),
             { label: t("data.hideLive"), run: hideLiveNote },
           ]}
-        >
-          <div
-            role="status"
-            className="flex flex-wrap items-center gap-3 border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950"
-          >
-            <p className="min-w-48 flex-1">
-              {t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
-                tiles: liveData.tiles,
-                heights: liveData.heights,
-              })}
-            </p>
-            {tab !== "gis" && (
-              <button type="button" className="btn min-h-10" onClick={() => onTab("gis")}>
-                {t(liveData.noImport ? "data.startImport" : "data.extendImport")}
-              </button>
-            )}
-            <button type="button" className="btn btn-ghost min-h-10" onClick={hideLiveNote}>
-              {t("data.hideLive")}
-            </button>
-          </div>
-        </ConsoleNotice>
+        />
       )}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
         <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${onMap ? "" : "hidden"}`}>
@@ -1504,20 +1455,11 @@ export function Workspace({
                 kind="error"
                 source={t("tab.simulator")}
                 text={convertError}
-              >
-                {tab === "simulator" && (
-                  <p
-                    role="alert"
-                    className="absolute top-2 left-1/2 z-30 -translate-x-1/2 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-sm text-red-900"
-                  >
-                    {convertError}
-                  </p>
-                )}
-              </ConsoleNotice>
+              />
             )}
           </div>
           {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
-          <MessageConsole />
+          {onMap && <MessageConsole comments={consoleComments} />}
         </div>
 
         {!onMap && project && tab === "preferences" && (
@@ -1780,19 +1722,17 @@ export function Workspace({
           </aside>
         )}
       </main>
-      {resultsStale && !calcBusy && (
+      {(calculated.stale || (others.stale && !othersAdopting)) && !calcBusy && (
         <ConsoleNotice
           id="project.resultsStale"
           kind="warning"
           source={t("console.source.results")}
           text={t("results.staleBar")}
           actions={[{ label: t("results.recalculate"), run: startCalculation, primary: true }]}
-        >
-          {tab !== "schematic" && tab !== "tables" && <OutOfDateBar onRecalculate={startCalculation} />}
-        </ConsoleNotice>
+        />
       )}
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
-      {!onMap && <MessageConsole />}
+      {!onMap && <MessageConsole comments={consoleComments} />}
       <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}

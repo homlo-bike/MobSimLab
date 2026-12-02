@@ -130,6 +130,11 @@ export const kk: Messages = {
   "console.agent.deleted": "{client} «{name}» сценарийін жойды.",
   "console.agent.unnamed": "ЖИ агенті",
   "console.source.results": "Нәтижелер",
+  "console.comments": "Пікірлер",
+  "console.noComments": "Жаңа пікір жоқ.",
+  "console.job.done": "{job} аяқталды.",
+  "console.job.failed": "{job} сәтсіз аяқталды: {error}",
+  "console.job.calculation": "Есептеу",
   "settings.savedToAccount": "Тіркелгіңізде сақталады, сондықтан басқа құрылғыларда да сізбен бірге болады.",
 
   "language.title": "Тіл",
