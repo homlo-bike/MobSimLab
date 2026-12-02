@@ -140,7 +140,7 @@ main() {
   MOBSIMLAB_IMAGE="$image" docker compose up -d --no-build --no-deps mobsimlab
 
   step "Waiting for $image to be healthy"
-  wait_healthy "$image" "$health_minutes" || fail "the new container did not become healthy in $health_minutes minutes"
+  wait_healthy "$image" "$health_minutes" || fail "the new container did not become healthy within $health_minutes min"
   cid="$(docker compose ps -q mobsimlab)"
   check_build_info "$(docker exec "$cid" cat /app/api/build-info.json)" "$described" \
     || fail "the running container does not report build $described"
