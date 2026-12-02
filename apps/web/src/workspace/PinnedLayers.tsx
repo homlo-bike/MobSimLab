@@ -11,6 +11,7 @@ import type { JunctionSetup, StreetSetup } from "../features/street-setup/types"
 import type { SavedPluginLine } from "../kits/saved";
 import { basemapLayers } from "../map/mapLayers";
 import { ELEMENTS, type Element } from "../map/layerStack";
+import { sideBySide, sideOffset } from "../map/sideBySide";
 
 type Feature = { type: "Feature"; properties: Record<string, unknown>; geometry: object };
 const fc = (features: Feature[]) => ({ type: "FeatureCollection" as const, features });
@@ -44,7 +45,12 @@ const LAYERS: Record<PinnedLayer, LayerSpecification[]> = {
       type: "line",
       source: "pin-service-lines",
       layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": ["get", "color"], "line-width": 3.5, "line-opacity": 0.45 },
+      paint: {
+        "line-color": ["get", "color"],
+        "line-width": 3.5,
+        "line-opacity": 0.45,
+        "line-offset": sideOffset(4),
+      },
     },
   ],
   streetSetups: [
@@ -121,18 +127,26 @@ export function projectElements(c: ProjectContent): Element[] {
  */
 export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record<PinnedLayer, Feature[]> {
   const routes = lineRoutes(c.railway, view, c.railPaths);
-  const rail: Feature[] = (c.railway?.lines ?? []).flatMap((l) => {
-    const parts = (routes.get(l.id) ?? []).filter((p) => p.length >= 2);
-    return parts.length
-      ? [
-          {
-            type: "Feature" as const,
-            properties: { color: l.color },
-            geometry: { type: "MultiLineString", coordinates: parts },
-          },
-        ]
-      : [];
-  });
+  // Lines that share a track side by side (map/sideBySide): one feature per line and slot.
+  const runs = sideBySide(
+    (c.railway?.lines ?? []).flatMap((l) =>
+      (routes.get(l.id) ?? [])
+        .filter((p) => p.length >= 2)
+        .map((coords) => ({ coords, group: l.id, props: { line: l.id, color: l.color } })),
+    ),
+  );
+  const bySlot = new Map<string, Feature>();
+  for (const r of runs) {
+    const k = `${r.props.line}|${r.off}`;
+    const f = bySlot.get(k) ?? {
+      type: "Feature" as const,
+      properties: { ...r.props, off: r.off },
+      geometry: { type: "MultiLineString", coordinates: [] as (readonly [number, number])[][] },
+    };
+    (f.geometry as { coordinates: unknown[] }).coordinates.push(r.coords);
+    bySlot.set(k, f);
+  }
+  const rail = [...bySlot.values()];
   return {
     serviceLines: rail,
     stations: (view?.stations ?? []).map((s) => ({

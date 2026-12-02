@@ -1053,6 +1053,20 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                     })
                 }),
                 "centre": slice(&g.centre, 0.0, g.length).iter().step_by((g.centre.len() / 400).max(1)).map(|q| ly.ll(q.p)).collect::<Vec<_>>(),
+                // Each line of a double track as [lon, lat, chainage on the centre line m], so a map can draw a
+                // service line on the side it runs on; empty for a single track.
+                "lines": if g.ntracks == 2 { g.lines.iter().map(|l| {
+                    let step = (l.len() / 400).max(1);
+                    let mut pts: Vec<Value> = l.iter().step_by(step).map(|q| {
+                        let ll = ly.ll(q.p);
+                        json!([ll[0], ll[1], (q.s * 10.0).round() / 10.0])
+                    }).collect();
+                    if let Some(q) = l.last().filter(|_| (l.len() - 1) % step != 0) {
+                        let ll = ly.ll(q.p);
+                        pts.push(json!([ll[0], ll[1], (q.s * 10.0).round() / 10.0]));
+                    }
+                    pts
+                }).collect::<Vec<_>>() } else { vec![] },
             })
         })
         .collect();

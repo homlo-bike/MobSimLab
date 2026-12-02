@@ -16,7 +16,7 @@ export const editorsRu = {
   "rail.stations.many": "{count} станций",
   "rail.stations.other": "{count} станции",
   "rail.backToNetwork": "Назад к сети",
-  "street.allLines": "Все линии",
+  "street.finishEditing": "Завершить редактирование",
   "street.pickLine": "Выберите линию на карте или в списке, чтобы увидеть её настройки, или начните новую.",
   "rail.multi.mixed": "Разные значения",
   "rail.multi.mixedShort": "разные",

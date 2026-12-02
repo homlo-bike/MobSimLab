@@ -14,7 +14,7 @@ export const editorsSw = {
   "rail.stations.one": "stesheni {count}",
   "rail.stations.other": "stesheni {count}",
   "rail.backToNetwork": "Rudi kwenye mtandao",
-  "street.allLines": "Laini zote",
+  "street.finishEditing": "Maliza kuhariri",
   "street.pickLine": "Chagua laini kwenye ramani au orodha kuona mipangilio yake, au anza mpya.",
   "rail.multi.mixed": "Thamani tofauti",
   "rail.multi.mixedShort": "mchanganyiko",

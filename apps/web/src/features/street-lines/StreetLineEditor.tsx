@@ -19,11 +19,13 @@ import {
   setLineColor,
 } from "./mapLayers";
 import { depotElement, pointElement } from "./markers";
+import { sidedLegs } from "./geojson";
 import { STOP_RULES } from "../../map/stopRules";
 import { useZoomAtLeast } from "../../map/useZoomAtLeast";
 import { fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
+  beforeLanes,
   closedBySetups,
   keepRoutedLegs,
   lineBounds,
@@ -135,6 +137,8 @@ const NO_LINES: readonly SavedStreetLine[] = [];
 const NO_DEPOTS: readonly SavedDepot[] = [];
 /** The map layer of the project's depots (OtherModesLayer), which a click with the select or add tool picks from. */
 const DEPOT_HIT_LAYER = "om-depot-fill";
+/** The id the line being edited goes by among the lines drawn side by side. */
+const OPEN_LINE = "\u0000open";
 
 interface Props {
   /** The map to draw on; `null` until the map has loaded. */
@@ -170,6 +174,13 @@ interface Props {
    * routed again once the streets around it have loaded, and saved with one).
    */
   initial?: SavedStreetLine | null;
+  /**
+   * Whether the map moves onto the saved line when it opens (the planner picked it); false keeps the map where
+   * it is (the tool opened again on a tab or tool switch).
+   */
+  frame?: boolean;
+  /** Told once the map has moved onto the line (`frame`), so the line opened again later keeps the map. */
+  onFramed?: () => void;
   /** Told about the line after every change the planner makes, so the project can save it. */
   onSave?: (line: SavedStreetLine) => void;
   /** Name for a new line (the project's other lines have theirs). */
@@ -216,6 +227,8 @@ export function StreetLineEditor({
   streetSetups = NO_SETUPS,
   delays = null,
   initial = null,
+  frame = true,
+  onFramed,
   onSave,
   defaultName,
   defaultColor,
@@ -230,9 +243,14 @@ export function StreetLineEditor({
   // A saved route with a fingerprint opens as saved: the engine is given the line only when the planner changes
   // it or recalculates it (`hydrated`). A new line, or one saved before routes had a fingerprint, is routed by
   // the engine from the start, and so is a saved route with legs or depot runs not found: the streets that load
-  // as it opens may complete it, and the fuller route is then saved for Tables, costs and the appraisal.
+  // as it opens may complete it, and the fuller route is then saved for Tables, costs and the appraisal. A route
+  // saved before routes were drawn in their lane is routed again too, and saved in its lane.
   const savedRoute0 =
-    initial && initial.view.points.length > 0 && initial.routedWith && !unroutedParts(initial.view)
+    initial &&
+    initial.view.points.length > 0 &&
+    initial.routedWith &&
+    !unroutedParts(initial.view) &&
+    !beforeLanes(initial.view)
       ? initial
       : null;
   const hydrated = useRef(savedRoute0 === null);
@@ -269,7 +287,8 @@ export function StreetLineEditor({
   const [lineName, setLineName] = useState(initial?.name ?? defaultName ?? tNow("street.defaultName"));
   // The line's own colour; absent (a line saved before lines had colours, no default given): its mode's.
   const [lineColor, setOwnColor] = useState<string | null>(initial?.color ?? defaultColor ?? null);
-  const [tool, setTool] = useState<Tool>("add");
+  // Select and move in hand on opening, as in every Create tool.
+  const [tool, setTool] = useState<Tool>("select");
   const [selected, setSelected] = useState<number | null>(null);
   const [depotStops, setDepotStops] = useState<{ out?: number; in?: number }>(() => {
     const d = savedRoute0?.depotStops;
@@ -431,11 +450,14 @@ export function StreetLineEditor({
     };
   }, [loadEngine]);
 
-  // A saved line opens with the map on it, close enough for its streets to load.
+  // A saved line the planner picks opens with the map on it, close enough for its streets to load.
+  const frameNow = useRef(frame);
+  const framedNow = useRef(onFramed);
+  framedNow.current = onFramed;
   useEffect(() => {
     const saved = pending.current;
     const b = saved && lineBounds(saved);
-    if (!map || !b) return;
+    if (!map || !b || !frameNow.current) return;
     map.fitBounds(
       [
         [b[0], b[1]],
@@ -445,6 +467,7 @@ export function StreetLineEditor({
     );
     if (map.getZoom() < MIN_LOAD_ZOOM)
       map.jumpTo({ center: saved.points[0]?.lonlat ?? saved.depot!, zoom: MIN_LOAD_ZOOM });
+    framedNow.current?.();
   }, [map]);
 
   // Once streets have loaded, route the saved points again, in order, with their kinds, names and depot.
@@ -732,22 +755,34 @@ export function StreetLineEditor({
     if (map && map.getSource("sl-legs")) setLineColor(map, color);
   }, [map, color, rules?.traffic_side]);
 
+  // The line and the others, side by side where they share a lane.
+  const sided = useMemo(
+    () =>
+      sidedLegs([
+        { id: OPEN_LINE, view },
+        ...otherLines.map((l, i) => ({ id: l.id ?? `other-${i}`, view: l.view })),
+      ]),
+    [view, otherLines],
+  );
+
   useEffect(() => {
-    if (map && map.getSource("sl-legs")) drawLine(map, view, showDepot ? shownDepot : null);
+    if (map && map.getSource("sl-legs"))
+      drawLine(map, view, showDepot ? shownDepot : null, sided.get(OPEN_LINE));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `shownDepot` is compared by its two stops
-  }, [map, view, showDepot, shownDepot.out, shownDepot.in, rules?.traffic_side]);
+  }, [map, view, sided, showDepot, shownDepot.out, shownDepot.in, rules?.traffic_side]);
 
   useEffect(() => {
     if (map && map.getSource("sl-others"))
       drawOtherLines(
         map,
-        otherLines.map((l) => ({
+        otherLines.map((l, i) => ({
           view: l.view,
           color: streetLineColor(l),
           id: l.id,
+          legs: sided.get(l.id ?? `other-${i}`),
         })),
       );
-  }, [map, otherLines, rules?.traffic_side]);
+  }, [map, otherLines, sided, rules?.traffic_side]);
 
   useEffect(() => {
     if (map && map.getSource("sl-roads"))
@@ -1023,8 +1058,16 @@ export function StreetLineEditor({
     drawn.current ||= line.points.length > 0 || line.depot !== null || !!line.depotId;
     // Opening the tool is not a change; the first state after opening is only saved for a new drawing, for a
     // line that was never routed (one made from an imported GTFS route), or for a line saved before routes had
-    // a fingerprint (routed again on opening, and saved with one so it opens as saved from then on).
-    if (first && initial !== null && initial.view.points.length > 0 && initial.routedWith) return;
+    // a fingerprint or before routes were drawn in their lane (routed again on opening, and saved so it opens as
+    // saved from then on).
+    if (
+      first &&
+      initial !== null &&
+      initial.view.points.length > 0 &&
+      initial.routedWith &&
+      !beforeLanes(initial.view)
+    )
+      return;
     if (drawn.current) {
       savedRoute.current = latestView.current;
       saveTo.current?.({ ...line, view: latestView.current });
@@ -1036,7 +1079,8 @@ export function StreetLineEditor({
   // too, not only the planner's changes. A route with parts still missing never replaces a fuller one.
   useEffect(() => {
     const before = savedRoute.current;
-    if (!lastKey.current || lastKey.current !== savedKey || !before || !routesMore(view, before)) return;
+    const better = before && (routesMore(view, before) || (beforeLanes(before) && !beforeLanes(view)));
+    if (!lastKey.current || lastKey.current !== savedKey || !better) return;
     savedRoute.current = view;
     saveTo.current?.({ ...(JSON.parse(lastKey.current) as Omit<SavedStreetLine, "view">), view });
   }, [view, savedKey]);
