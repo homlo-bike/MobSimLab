@@ -1330,6 +1330,18 @@ describe("Railway editor", () => {
     expect(Math.abs(points()[1]!.y - 150)).toBeLessThan(3);
     // The map does not pan while the point moves.
     expect(map.dragPan.disable).toHaveBeenCalled();
+
+    // A press on a handle drags the handle only: no point is added under it (B089, B090).
+    const handle = document.createElement("div");
+    handle.className = "maplibregl-marker";
+    const knob = document.createElement("span");
+    handle.appendChild(knob);
+    act(() => handlers.get("mousedown")!({ ...at(100, 25, 0), originalEvent: { target: knob } }));
+    act(() => handlers.get("mousemove")!(at(100, 80, 20)));
+    await frame();
+    act(() => handlers.get("mouseup")!({}));
+    await frame();
+    expect(points()).toHaveLength(2);
   });
 
   it("names the station tracks the next click joins where connection points overlap, unless switched off", async () => {
