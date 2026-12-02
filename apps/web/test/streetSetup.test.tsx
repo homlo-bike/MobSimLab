@@ -783,7 +783,8 @@ describe("Street setup editor", () => {
     };
     render(withConsole(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />));
     expect(await screen.findByText(/The lanes could not be drawn/)).toBeTruthy();
-    expect(setLayerZoomRange).toHaveBeenLastCalledWith("ss-streets", 0, 24);
+    // The street lines stay at every zoom.
+    expect(setLayerZoomRange).toHaveBeenCalledWith("st-streets", 13, 24);
   });
 
   it("asks to zoom in before loading streets", async () => {

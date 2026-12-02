@@ -1,3 +1,4 @@
+import { streetLayoutLayers } from "../src/features/street-layout/layers";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -70,6 +71,22 @@ describe("the layer list", () => {
     expect(switchesOf("rd-z2-platforms")).toEqual(["tool:railways", "element:stations"]);
     expect(switchesOf("sl-stop-names")).toEqual(["tool:streetLines", "element:stops"]);
     expect(switchesOf("sl-legs-error")).toEqual(["tool:streetLines", "mark:errors"]);
+  });
+
+  it("gives every layer of the street layout a row, and hides a bridge's lanes with Bridges or Lanes", () => {
+    for (const id of streetLayoutLayers()) expect(ownerOf(id), id).toMatch(/^street:/);
+    expect(ownerOf("st-streets")).toBe("street:streets");
+    expect(ownerOf("st-lanes")).toBe("street:lanes");
+    expect(ownerOf("st-junctions")).toBe("street:junctions");
+    expect(ownerOf("st-markings-centre")).toBe("street:markings");
+    expect(switchesOf("st-lanes")).toEqual(["street:lanes"]);
+    // A bridge's and a tunnel's layers move with their row, so bridges stay over the streets they cross.
+    expect(switchesOf("st-lanes-bridge")).toEqual(["street:bridges", "street:lanes"]);
+    expect(switchesOf("st-markings-bridge-lane")).toEqual(["street:bridges", "street:markings"]);
+    expect(switchesOf("st-junctions-bridge")).toEqual(["street:bridges", "street:junctions"]);
+    expect(switchesOf("st-bridges")).toEqual(["street:bridges", "street:streets"]);
+    expect(switchesOf("st-tunnels-casing")).toEqual(["street:tunnels", "street:streets"]);
+    expect(switchesOf("st-lanes-tunnel")).toEqual(["street:tunnels", "street:lanes"]);
   });
 
   it("keeps only changes from the defaults", () => {
