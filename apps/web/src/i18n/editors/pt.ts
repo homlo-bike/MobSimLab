@@ -438,6 +438,8 @@ export const editorsPt = {
   "street.battery": "Autonomia da bateria",
   "street.doorsBoth": "Portas dos dois lados",
   "street.points": "Pontos do trajeto · ordem do circuito",
+  "street.waitingForStreets":
+    "A linha salva é mostrada como foi salva. Ela pode ser alterada quando as ruas ao redor forem carregadas.",
   "street.noPoints": "Ainda sem pontos. Escolha Adicionar ponto e clique em uma rua.",
   "street.viaN": "Ponto de passagem {n}",
   "street.end": "terminal",

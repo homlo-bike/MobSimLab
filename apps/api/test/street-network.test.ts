@@ -32,7 +32,13 @@ function client(responses: Array<number | string>) {
   });
   return {
     fetchImpl,
-    c: new OverpassClient({ fetchImpl, sleep: async () => {}, minIntervalMs: 0, backoffMs: [1, 1] }),
+    c: new OverpassClient({
+      endpoint: "https://overpass.test/api/interpreter",
+      fetchImpl,
+      sleep: async () => {},
+      minIntervalMs: 0,
+      backoffMs: [1, 1],
+    }),
   };
 }
 

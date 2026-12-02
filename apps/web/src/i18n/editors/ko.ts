@@ -406,6 +406,8 @@ export const editorsKo = {
   "street.battery": "배터리 주행 거리",
   "street.doorsBoth": "양쪽 출입문",
   "street.points": "경로 점 · 순환 순서",
+  "street.waitingForStreets":
+    "저장된 노선을 저장된 그대로 표시합니다. 주변 도로가 불러와지면 변경할 수 있습니다.",
   "street.noPoints": "아직 점이 없습니다. '점 추가'를 선택하고 도로를 클릭하세요.",
   "street.viaN": "경유 {n}",
   "street.end": "종점",

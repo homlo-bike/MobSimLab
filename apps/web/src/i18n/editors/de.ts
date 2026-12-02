@@ -448,6 +448,8 @@ export const editorsDe = {
   "street.battery": "Batteriereichweite",
   "street.doorsBoth": "Türen auf beiden Seiten",
   "street.points": "Routenpunkte · Reihenfolge im Umlauf",
+  "street.waitingForStreets":
+    "Die gespeicherte Linie wird wie gespeichert gezeigt. Sie kann geändert werden, sobald die Straßen in ihrer Umgebung geladen sind.",
   "street.noPoints": "Noch keine Punkte. Wählen Sie „Punkt hinzufügen“ und klicken Sie auf eine Straße.",
   "street.viaN": "Wegpunkt {n}",
   "street.end": "Ende",

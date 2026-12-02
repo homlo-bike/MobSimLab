@@ -443,6 +443,8 @@ export const editorsIt = {
   "street.battery": "Autonomia a batteria",
   "street.doorsBoth": "Porte su entrambi i lati",
   "street.points": "Punti del percorso · ordine del giro",
+  "street.waitingForStreets":
+    "La linea salvata è mostrata come salvata. Si potrà modificare quando le strade intorno saranno caricate.",
   "street.noPoints": "Ancora nessun punto. Scegli Aggiungi punti e fai clic su una strada.",
   "street.viaN": "Passaggio {n}",
   "street.end": "Capolinea",

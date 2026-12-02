@@ -430,6 +430,8 @@ export const editorsMr = {
   "street.battery": "बॅटरीचा पल्ला",
   "street.doorsBoth": "दोन्ही बाजूंना दरवाजे",
   "street.points": "मार्गबिंदू · फेरीचा क्रम",
+  "street.waitingForStreets":
+    "जतन केलेली लाइन जतन केल्याप्रमाणे दाखवली आहे. आजूबाजूचे रस्ते लोड झाल्यावर ती बदलता येईल.",
   "street.noPoints": "अजून बिंदू नाहीत. बिंदू जोडा निवडा आणि रस्त्यावर क्लिक करा.",
   "street.viaN": "मार्गबिंदू {n}",
   "street.end": "शेवट",

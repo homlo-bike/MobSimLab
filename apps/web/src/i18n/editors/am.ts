@@ -422,6 +422,7 @@ export const editorsAm = {
   "street.battery": "የባትሪ ርቀት",
   "street.doorsBoth": "በሁለቱም በኩል በሮች",
   "street.points": "የመስመር ነጥቦች · የዙር ቅደም ተከተል",
+  "street.waitingForStreets": "የተቀመጠው መስመር እንደተቀመጠ ይታያል። በዙሪያው ያሉት መንገዶች ከተጫኑ በኋላ መቀየር ይቻላል።",
   "street.noPoints": "ገና ነጥቦች የሉም። ነጥቦችን አክልን ይምረጡ እና መንገድ ጠቅ ያድርጉ።",
   "street.viaN": "የማለፊያ ነጥብ {n}",
   "street.end": "መጨረሻ",

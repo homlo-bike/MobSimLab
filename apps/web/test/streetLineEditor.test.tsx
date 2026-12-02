@@ -615,6 +615,38 @@ describe("Street line saved with the project", () => {
     expect(onSave).toHaveBeenCalledTimes(1);
   });
 
+  it("shows a saved line as saved while its streets cannot load, and keeps it from changes (B094)", async () => {
+    const engine = fakeEngine();
+    const onSave = vi.fn();
+    const { map, handlers } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const broken = sampleView(["end_stop", "via", "stop"]);
+    broken.legs = broken.legs.map((l, i) => (i === 2 ? { ...l, status: "error" as const, length_m: 0 } : l));
+    render(
+      <StreetLineEditor
+        map={map}
+        loadEngine={async () => engine}
+        fetchTile={() => Promise.reject(new Error("OpenStreetMap areas are unavailable right now."))}
+        initial={{ ...saved, view: broken }}
+        onSave={onSave}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/unavailable right now/)).toBeTruthy());
+    // Its points, not "No points yet", with why it cannot be changed yet.
+    expect(screen.queryByText(/No points yet/)).toBeNull();
+    expect(screen.getByText("Street 1")).toBeTruthy();
+    expect(
+      screen.getByText(/shown as saved\. It can be changed once the streets around it have loaded/),
+    ).toBeTruthy();
+    // A click on the map does not start a new line in its place, and nothing is saved.
+    act(() => handlers.get("click")!({ lngLat: { lng: 7.42, lat: 43.735 }, point: { x: 10, y: 10 } }));
+    expect(engine.insertPoint).not.toHaveBeenCalled();
+    await new Promise((r) => setTimeout(r, 20));
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.getByText("Street 1")).toBeTruthy();
+  });
+
   it("opens a line saved with its route in its own mode and vehicle profile", async () => {
     const engine = fakeEngine();
     const { map } = fakeMap(15);

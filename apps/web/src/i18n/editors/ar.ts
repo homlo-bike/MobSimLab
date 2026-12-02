@@ -467,6 +467,7 @@ export const editorsAr = {
   "street.battery": "مدى البطارية",
   "street.doorsBoth": "أبواب على الجانبين",
   "street.points": "نقاط المسار · ترتيب الدورة",
+  "street.waitingForStreets": "يُعرض الخط المحفوظ كما حُفظ. يمكن تغييره بعد تحميل الشوارع المحيطة به.",
   "street.noPoints": "لا نقاط بعد. اختر إضافة نقطة وانقر على شارع.",
   "street.viaN": "نقطة العبور {n}",
   "street.end": "نهائي",

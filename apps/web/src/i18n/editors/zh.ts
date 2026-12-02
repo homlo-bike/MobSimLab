@@ -395,6 +395,7 @@ export const editorsZh = {
   "street.battery": "电池续航",
   "street.doorsBoth": "两侧均有车门",
   "street.points": "路线点 · 环线顺序",
+  "street.waitingForStreets": "已保存的线路按保存时的样子显示。周围的街道加载后即可修改。",
   "street.noPoints": "还没有点。选择“添加点”并点击一条街道。",
   "street.viaN": "途经点 {n}",
   "street.end": "终点",

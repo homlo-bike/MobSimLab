@@ -476,6 +476,8 @@ export const editorsPl = {
   "street.battery": "Zasięg bateryjny",
   "street.doorsBoth": "Drzwi po obu stronach",
   "street.points": "Punkty trasy · kolejność obiegu",
+  "street.waitingForStreets":
+    "Zapisana linia jest pokazana tak, jak ją zapisano. Można ją zmienić, gdy ulice wokół niej się wczytają.",
   "street.noPoints": "Brak punktów. Wybierz Dodaj punkty i kliknij ulicę.",
   "street.viaN": "Przez {n}",
   "street.end": "Pętla",

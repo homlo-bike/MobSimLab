@@ -452,6 +452,8 @@ export const editorsEn = {
   "street.battery": "Battery range",
   "street.doorsBoth": "Doors on both sides",
   "street.points": "Route points · circuit order",
+  "street.waitingForStreets":
+    "The saved line is shown as saved. It can be changed once the streets around it have loaded.",
   "street.noPoints": "No points yet. Choose Add point and click on a street.",
   "street.viaN": "Via point {n}",
   "street.end": "end",

@@ -415,6 +415,8 @@ export const editorsYo = {
   "street.battery": "Ìjìnnà bátìrì",
   "street.doorsBoth": "Ilẹ̀kùn ní ẹ̀gbẹ́ méjèèjì",
   "street.points": "Àwọn ojúàmì ọ̀nà · ìtẹ̀léra ìyípo",
+  "street.waitingForStreets":
+    "A ń fi ìlà tí a fipamọ́ hàn bí a ṣe fipamọ́ rẹ̀. A lè yí i padà nígbà tí àwọn òpópónà tó yí i ká bá ti gbé wọlé.",
   "street.noPoints": "Kò tíì sí ojúàmì. Yan Fi ojúàmì kún un kí o sì tẹ òpópónà kan.",
   "street.viaN": "Ojúàmì ìkọjá {n}",
   "street.end": "òpin",

@@ -429,6 +429,8 @@ export const editorsBn = {
   "street.battery": "ব্যাটারির পরিসর",
   "street.doorsBoth": "দুই পাশে দরজা",
   "street.points": "রুট বিন্দু · চক্রের ক্রম",
+  "street.waitingForStreets":
+    "সংরক্ষিত লাইনটি সংরক্ষিত অবস্থায় দেখানো হচ্ছে। এর আশেপাশের রাস্তা লোড হলে এটি বদলানো যাবে।",
   "street.noPoints": "এখনও কোনো বিন্দু নেই। বিন্দু যোগ করুন বেছে নিয়ে একটি রাস্তায় ক্লিক করুন।",
   "street.viaN": "পথবিন্দু {n}",
   "street.end": "শেষ",

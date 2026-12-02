@@ -439,6 +439,8 @@ export const editorsEs = {
   "street.battery": "Autonomía de batería",
   "street.doorsBoth": "Puertas a ambos lados",
   "street.points": "Puntos del recorrido · orden del circuito",
+  "street.waitingForStreets":
+    "La línea guardada se muestra tal como se guardó. Se podrá cambiar cuando se hayan cargado las calles de su entorno.",
   "street.noPoints": "Aún no hay puntos. Elige Añadir punto y haz clic en una calle.",
   "street.viaN": "Punto de paso {n}",
   "street.end": "cabecera",

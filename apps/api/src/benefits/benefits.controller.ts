@@ -96,7 +96,8 @@ async function upstream<T>(fn: () => Promise<T>): Promise<T> {
         e.status === 400 ? 400 : e.status,
       );
     if (e instanceof OverpassError)
-      throw new HttpException("OpenStreetMap areas are unavailable right now", e.status);
+      // With the reason, which names the servers that failed (B093).
+      throw new HttpException(`OpenStreetMap areas are unavailable right now. ${e.message}`, e.status);
     throw e;
   }
 }

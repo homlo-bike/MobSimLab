@@ -448,6 +448,8 @@ export const editorsFr = {
   "street.battery": "Autonomie sur batterie",
   "street.doorsBoth": "Portes des deux côtés",
   "street.points": "Points de l’itinéraire · ordre du circuit",
+  "street.waitingForStreets":
+    "La ligne enregistrée est affichée telle qu’enregistrée. Elle pourra être modifiée une fois les rues alentour chargées.",
   "street.noPoints": "Aucun point. Choisissez Ajouter un point et cliquez sur une rue.",
   "street.viaN": "Point de passage {n}",
   "street.end": "terminus",

@@ -414,6 +414,8 @@ export const editorsVi = {
   "street.battery": "Quãng chạy pin",
   "street.doorsBoth": "Cửa hai bên",
   "street.points": "Điểm tuyến · thứ tự vòng",
+  "street.waitingForStreets":
+    "Tuyến đã lưu được hiển thị như khi lưu. Có thể thay đổi tuyến sau khi các đường phố xung quanh được tải.",
   "street.noPoints": "Chưa có điểm. Chọn Thêm điểm và nhấp vào đường phố.",
   "street.viaN": "Qua {n}",
   "street.end": "Bến cuối",

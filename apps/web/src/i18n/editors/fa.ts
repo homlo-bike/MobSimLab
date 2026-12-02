@@ -415,6 +415,8 @@ export const editorsFa = {
   "street.battery": "برد باتری",
   "street.doorsBoth": "در در هر دو طرف",
   "street.points": "نقاط مسیر · ترتیب دور",
+  "street.waitingForStreets":
+    "خط ذخیره\u200cشده همان\u200cطور که ذخیره شده نشان داده می\u200cشود. پس از بارگیری خیابان\u200cهای اطراف آن می\u200cتوان آن را تغییر داد.",
   "street.noPoints": "هنوز نقطه‌ای نیست. «افزودن نقطه» را انتخاب و روی خیابان کلیک کنید.",
   "street.viaN": "گذر {n}",
   "street.end": "پایانه",

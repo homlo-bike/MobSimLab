@@ -438,6 +438,8 @@ export const editorsNl = {
   "street.battery": "Batterijbereik",
   "street.doorsBoth": "Deuren aan beide kanten",
   "street.points": "Routepunten · volgorde van de omloop",
+  "street.waitingForStreets":
+    "De opgeslagen lijn wordt getoond zoals opgeslagen. Je kunt hem wijzigen zodra de straten eromheen geladen zijn.",
   "street.noPoints": "Nog geen punten. Kies Punt toevoegen en klik op een straat.",
   "street.viaN": "Viapunt {n}",
   "street.end": "eind",

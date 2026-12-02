@@ -437,6 +437,8 @@ export const editorsSw = {
   "street.battery": "Umbali wa betri",
   "street.doorsBoth": "Milango pande zote mbili",
   "street.points": "Nukta za njia · mpangilio wa mzunguko",
+  "street.waitingForStreets":
+    "Mstari uliohifadhiwa unaonyeshwa kama ulivyohifadhiwa. Unaweza kubadilishwa mara barabara zinazouzunguka zikishapakiwa.",
   "street.noPoints": "Bado hakuna nukta. Chagua Ongeza nukta na ubofye kwenye barabara.",
   "street.viaN": "Nukta ya kupitia {n}",
   "street.end": "mwisho",
