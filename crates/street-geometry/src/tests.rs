@@ -452,10 +452,21 @@ fn bridges_and_tunnels_are_marked_on_lanes_lines_and_junctions() {
             .map(|l| (l.structure, l.layer))
             .collect::<Vec<_>>()
     };
-    assert!(of(100).iter().all(|&s| s == (Structure::Bridge, 1)), "{:?}", of(100));
-    assert!(of(200).iter().all(|&s| s == (Structure::Tunnel, -1)), "{:?}", of(200));
+    assert!(
+        of(100).iter().all(|&s| s == (Structure::Bridge, 1)),
+        "{:?}",
+        of(100)
+    );
+    assert!(
+        of(200).iter().all(|&s| s == (Structure::Tunnel, -1)),
+        "{:?}",
+        of(200)
+    );
     // Tunnel lanes first: lanes are sorted lowest layer first.
-    assert_eq!(g.lanes.first().map(|l| l.structure), Some(Structure::Tunnel));
+    assert_eq!(
+        g.lanes.first().map(|l| l.structure),
+        Some(Structure::Tunnel)
+    );
     assert!(g.lines.iter().any(|l| l.structure == Structure::Bridge));
     // The two ways do not meet (no shared node): each end is a dead end of its own structure.
     assert!(g.junctions.iter().any(|j| j.structure == Structure::Bridge));
