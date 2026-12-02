@@ -98,12 +98,6 @@ jobs:
         run: |
           docker run --rm --ipc=host -e CI=true -v "$PWD:/work" -w /work/apps/web \
             mcr.microsoft.com/playwright:v1.63.0-noble npx playwright test
-      - name: TEMPORARY differences in the log
-        if: failure()
-        run: |
-          tar czf /tmp/diffs.tgz -C apps/web test-results
-          sha256sum /tmp/diffs.tgz
-          for pass in 1 2; do base64 -w 120 /tmp/diffs.tgz | sed "s/^/SHOT$pass:/" | nl -ba -nln -w1 -s: ; done
       - name: Differences, and screenshots taken where none was kept
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
