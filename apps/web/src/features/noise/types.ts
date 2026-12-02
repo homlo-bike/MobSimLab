@@ -39,6 +39,11 @@ export interface NoiseLine {
   label?: string;
   mode: NoiseMode;
   electric?: boolean;
+  /**
+   * Electric road vehicles: the vehicle's own change to the propulsion noise term, dB, in place of
+   * `noise.electric_road_propulsion_delta_db` (absent or null: that parameter applies).
+   */
+  electric_delta_db?: number | null;
   vehicle_length_m: number;
   flows: Flows;
   /** Vehicles in each clock hour 0–23 (timetabled and simulated input); replaces `flows` when given. */

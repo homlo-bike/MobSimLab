@@ -46,6 +46,7 @@ export const fleetJa = {
   "fleet.field.cars": "両数",
   "fleet.field.articulations": "連接部",
   "fleet.field.turning_circle_m": "最小回転直径 (m)",
+  "fleet.field.noise_delta_db": "ディーゼル車と比べた駆動騒音（dB、負の値は静か）",
   "fleet.field.sources": "出典 (Web アドレス、1 行に 1 つ)",
   "fleet.field.notes": "メモ",
   "fleet.energy.diesel": "ディーゼル",

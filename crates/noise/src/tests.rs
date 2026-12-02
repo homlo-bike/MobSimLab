@@ -14,6 +14,7 @@ fn line(mode: Mode, points: Vec<[f64; 2]>, flows: Flows, v: f64, length: f64) ->
         label: String::new(),
         mode,
         electric: false,
+        electric_delta_db: None,
         vehicle_length_m: length,
         flows,
         points,
@@ -1088,4 +1089,37 @@ fn a_shared_cover_gives_two_estimates_the_same_grid() {
     });
     assert!(own.grid.unwrap().nx < a.nx);
     assert_eq!(own.input_level, InputLevel::Planned);
+}
+
+#[test]
+fn electric_bus_own_value_replaces_the_default() {
+    let bus = |electric: bool, own: Option<f64>| {
+        let busy = Flows {
+            day: 60.0,
+            evening: 40.0,
+            night: 10.0,
+        };
+        let mut l = line(Mode::Bus, straight(1000.0), busy, 15.0, 12.0);
+        l.electric = electric;
+        l.electric_delta_db = own;
+        run(vec![l])
+    };
+    let diesel = bus(false, None);
+    let default = bus(true, None);
+    let quieter = bus(true, Some(-20.0));
+    let same = bus(true, Some(0.0));
+    let d = |e: &Estimate| e.lden.typical_m[1];
+    assert!(d(&quieter) < d(&default), "{} {}", d(&quieter), d(&default));
+    assert!(d(&default) < d(&diesel), "{} {}", d(&default), d(&diesel));
+    assert!((d(&same) - d(&diesel)).abs() < 1e-9);
+    // A diesel bus ignores a stray value.
+    assert!((d(&bus(false, Some(-20.0))) - d(&diesel)).abs() < 1e-9);
+    // The note names the project's value, so it is left out when every electric line has its own.
+    let note = |e: &Estimate| {
+        e.checks
+            .iter()
+            .any(|c| c.msg.key == "noise.check.electric_buses")
+    };
+    assert!(note(&default));
+    assert!(!note(&quieter));
 }

@@ -14,7 +14,7 @@ import { lineEnergy, roadLine } from "../road-sim/scenario";
 import type { RoadLine } from "../road-sim/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
-import { railSources } from "./sources";
+import { lineNoiseDelta, railSources } from "./sources";
 import type { NoiseLine, NoiseMode, NoiseRange } from "./types";
 import { engineErrorText } from "../../i18n/engine";
 
@@ -64,13 +64,15 @@ export function byHour(times: readonly number[]): Hourly {
 /**
  * Purpose: a road line as noise sources, one per leg of its circuit with the vehicles entering it in each
  * clock hour. Speed is the leg's planned mean speed unless `speedKmh` gives one per leg; a leg that starts or
- * ends at a stop gets the acceleration zone there.
+ * ends at a stop gets the acceleration zone there. `electricDeltaDb` is the vehicle's own propulsion noise
+ * change (null: the project's default).
  */
 export function roadLineSources(
   line: RoadLine,
   hourly: readonly Hourly[],
   idPrefix: string,
   speedKmh?: readonly (number | null)[],
+  electricDeltaDb: number | null = null,
 ): NoiseLine[] {
   const n = line.legs.length;
   const out: NoiseLine[] = [];
@@ -88,6 +90,7 @@ export function roadLineSources(
       label: line.name,
       mode: line.mode as NoiseMode,
       electric: line.vehicle.energy !== "other",
+      electric_delta_db: electricDeltaDb,
       vehicle_length_m: line.vehicle.length_m,
       flows: { day: 0, evening: 0, night: 0 },
       hourly: [...(hourly[k] ?? noHours())],
@@ -116,7 +119,7 @@ export function timetabledStreetSources(lines: readonly SavedStreetLine[]): Nois
     const r = streetRoadLine(l, i);
     if (!r) return [];
     const hourly = legEntryTimes(r).map(byHour);
-    return roadLineSources(r, hourly, `street-${i}`);
+    return roadLineSources(r, hourly, `street-${i}`, undefined, lineNoiseDelta(l));
   });
 }
 

@@ -211,6 +211,8 @@ const NUMBER_FIELDS: {
   core?: boolean;
   street?: boolean;
   rail?: boolean;
+  /** May be negative: phone keyboards without a minus key get a text keyboard. */
+  signed?: boolean;
 }[] = [
   { key: "length_m", label: "length", core: true },
   { key: "width_m", label: "width", core: true },
@@ -226,6 +228,7 @@ const NUMBER_FIELDS: {
   { key: "cars", label: "cars", rail: true },
   { key: "articulations", label: "articulations" },
   { key: "turning_circle_m", label: "turning_circle_m", street: true },
+  { key: "noise_delta_db", label: "noise_delta_db", street: true, signed: true },
 ];
 
 /** Purpose: the form to create an own vehicle, or change one. Saving checks it as an upload is checked. */
@@ -271,7 +274,7 @@ function VehicleForm({
       origin: "created",
     };
     for (const f of NUMBER_FIELDS) {
-      const raw = (values[f.key] ?? "").trim().replace(",", ".");
+      const raw = (values[f.key] ?? "").trim().replace(",", ".").replace("\u2212", "-");
       const hidden = (f.street && !street) || (f.rail && street);
       draft[f.key] = hidden || raw === "" ? undefined : Number(raw);
     }
@@ -357,7 +360,7 @@ function VehicleForm({
             <div className="field">
               <input
                 id={`${base}-${f.key}`}
-                inputMode="decimal"
+                inputMode={f.signed ? "text" : "decimal"}
                 value={values[f.key]}
                 onChange={(e) => set(f.key, e.target.value)}
               />
