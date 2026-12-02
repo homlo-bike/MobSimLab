@@ -17,6 +17,7 @@ import { workspaceUiUk } from "./workspace-ui/uk";
 import { pluginCodeUk } from "./plugin-code/uk";
 import { populationUk } from "./population/uk";
 import { resultsUk } from "./results/uk";
+import { consoleUk } from "./console/uk";
 import { pluginsUk } from "./plugins/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
@@ -615,6 +616,7 @@ export const uk: Messages = {
   ...pluginCodeUk,
   ...populationUk,
   ...resultsUk,
+  ...consoleUk,
   ...roadUk,
   ...adviceUk,
   ...calendarUk,

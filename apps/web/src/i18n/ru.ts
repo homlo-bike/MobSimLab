@@ -17,6 +17,7 @@ import { workspaceUiRu } from "./workspace-ui/ru";
 import { pluginCodeRu } from "./plugin-code/ru";
 import { populationRu } from "./population/ru";
 import { resultsRu } from "./results/ru";
+import { consoleRu } from "./console/ru";
 import { pluginsRu } from "./plugins/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
@@ -615,6 +616,7 @@ export const ru: Messages = {
   ...pluginCodeRu,
   ...populationRu,
   ...resultsRu,
+  ...consoleRu,
   ...roadRu,
   ...adviceRu,
   ...calendarRu,

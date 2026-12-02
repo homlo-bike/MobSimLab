@@ -17,6 +17,7 @@ import { workspaceUiTa } from "./workspace-ui/ta";
 import { pluginCodeTa } from "./plugin-code/ta";
 import { populationTa } from "./population/ta";
 import { resultsTa } from "./results/ta";
+import { consoleTa } from "./console/ta";
 import { pluginsTa } from "./plugins/ta";
 import { streetPhotosTa } from "./street-photos/ta";
 import { pluginAdminTa } from "./plugin-admin/ta";
@@ -620,6 +621,7 @@ export const ta: Messages = {
   ...pluginCodeTa,
   ...populationTa,
   ...resultsTa,
+  ...consoleTa,
   ...roadTa,
   ...adviceTa,
   ...calendarTa,
