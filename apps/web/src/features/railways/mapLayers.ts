@@ -511,8 +511,8 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
 }
 
 /**
- * Purpose: the station layers of the rulebook (map/stopRules): per class a dot that grows into a symbol and
- * shrinks to a marker once the platforms show, and a name from the class's zoom on. Names never overlap:
+ * Purpose: the station layers of the rulebook (map/stopRules): per class a dot that grows into a symbol and goes
+ * once the platforms show, and a name from the class's zoom on. Names never overlap:
  * MapLibre places the layers highest in the stack first, so the classes' names go in least important first and
  * the selected station's name, always shown, goes on top.
  */
@@ -527,6 +527,8 @@ function stationMarkLayers(): LayerSpecification[] {
       type: "circle",
       source: STATION_MARKS,
       minzoom: rule.dot,
+      // Once the platforms show, they mark the station: no dot over them.
+      ...(rule.shape !== null ? { maxzoom: rule.shape } : {}),
       filter: isClass(c),
       paint: {
         "circle-radius": stopRadius(rule),

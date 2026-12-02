@@ -1,4 +1,4 @@
-import { nearAny, railStationClass } from "../../map/stopRules";
+import { nearAny, railStationClass, STOP_RULES, type StopClass } from "../../map/stopRules";
 import type { FeatureCollection, LonLat, ServiceLine, StationView } from "./types";
 
 /**
@@ -27,4 +27,17 @@ export function stationMarks(
       },
     })),
   };
+}
+
+/**
+ * Purpose: the zoom from which each station's platforms take over (by station id), from its class: from there
+ * on its marker and the service lines' numbered stops on it are not drawn.
+ */
+export function shapeZooms(marks: FeatureCollection | null): Map<number, number> {
+  const out = new Map<number, number>();
+  for (const f of marks?.features ?? []) {
+    const shape = STOP_RULES[f.properties.cls as StopClass]?.shape;
+    if (shape != null) out.set(f.properties.id as number, shape);
+  }
+  return out;
 }

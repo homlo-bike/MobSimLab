@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CLASS_ORDER, nearAny, railStationClass, STOP_RULES, stopRadius } from "../src/map/stopRules";
-import { stationMarks } from "../src/features/railways/stationMarks";
+import { shapeZooms, stationMarks } from "../src/features/railways/stationMarks";
 import type { StationView } from "../src/features/railways/types";
 
 const tram = { id: 1, mode: "tram", platform_edges: 2 };
@@ -56,20 +56,8 @@ describe("the rulebook", () => {
     }
   });
 
-  it("grows the mark from dot to symbol and shrinks it to the marker as the platforms show", () => {
-    expect(stopRadius(STOP_RULES.tram)).toEqual([
-      "interpolate",
-      ["linear"],
-      ["zoom"],
-      13,
-      2,
-      15,
-      3.5,
-      15.5,
-      3.5,
-      16,
-      2.5,
-    ]);
+  it("grows the mark from dot to symbol", () => {
+    expect(stopRadius(STOP_RULES.tram)).toEqual(["interpolate", ["linear"], ["zoom"], 13, 2, 15, 3.5]);
     expect(stopRadius(STOP_RULES.bus)).toEqual(["interpolate", ["linear"], ["zoom"], 14, 2, 16, 3.5]);
   });
 });
@@ -90,6 +78,28 @@ describe("stationMarks", () => {
       { id: 1, name: "S1", cls: "main", selected: false },
       { id: 2, name: "S2", cls: "main", selected: true },
       { id: 3, name: "S3", cls: "hub", selected: false },
+    ]);
+  });
+});
+
+describe("shapeZooms", () => {
+  it("gives each station the zoom its platforms take over from, by its class", () => {
+    const marks = stationMarks(
+      [
+        { id: 1, name: "A", mode: "tram", platform_edges: 2, lonlat: [36.3, 33.5] },
+        { id: 2, name: "B", mode: "tram", platform_edges: 2, lonlat: [36.31, 33.5] },
+        { id: 3, name: "C", mode: "tram", platform_edges: 2, lonlat: [36.32, 33.5] },
+      ] as StationView[],
+      [{ stations: [1, 2, 3] }],
+      [],
+      150,
+      null,
+    );
+    // The ends of the line are main stations (15), the stop between them a tram stop (16).
+    expect([...shapeZooms(marks)]).toEqual([
+      [1, 15],
+      [2, 16],
+      [3, 15],
     ]);
   });
 });

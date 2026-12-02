@@ -4,7 +4,8 @@ import { distanceM, type LonLat } from "./geo";
 /**
  * The map label rulebook for stations and stops, modelled on OpenStreetMap's own styles (OSM Carto and
  * OpenFreeMap): each station or stop has a class, and the class sets when it appears as a small dot, when it
- * becomes a symbol with its name, and when its real shape (its platforms) takes over with a small marker.
+ * becomes a symbol with its name, and when its real shape (its platforms) takes over and the symbol goes, leaving
+ * the name.
  * Names are map labels that never overlap: a more important class is placed first and keeps its name.
  * All zooms are MapLibre zooms (512 px tiles): OSM Carto's zoom 14 is zoom 13 here.
  */
@@ -15,24 +16,23 @@ export interface StopRule {
   dot: number;
   /** The dot becomes a symbol and the name appears from this zoom. */
   name: number;
-  /** The real shape (platforms) takes over from this zoom, with a small marker; null when the map draws none. */
+  /** The real shape (platforms) takes over from this zoom and the symbol goes; null when the map draws none. */
   shape: number | null;
-  /** Diameters, px: the dot, the symbol and the marker over the real shape. */
+  /** Diameters, px: the dot and the symbol. */
   dotPx: number;
   symbolPx: number;
-  markerPx: number;
   /** Size of the name, px, and whether it is bold. */
   textPx: number;
   bold: boolean;
 }
 
 export const STOP_RULES: Record<StopClass, StopRule> = {
-  hub: { dot: 10, name: 11, shape: 15, dotPx: 6, symbolPx: 10, markerPx: 6, textPx: 13, bold: true },
-  main: { dot: 11, name: 12, shape: 15, dotPx: 5, symbolPx: 9, markerPx: 6, textPx: 12, bold: true },
-  station: { dot: 11, name: 13, shape: 15, dotPx: 4, symbolPx: 8, markerPx: 6, textPx: 12, bold: true },
-  tram: { dot: 13, name: 15, shape: 16, dotPx: 4, symbolPx: 7, markerPx: 5, textPx: 11, bold: false },
-  kit: { dot: 12, name: 13, shape: null, dotPx: 4, symbolPx: 8, markerPx: 8, textPx: 11, bold: false },
-  bus: { dot: 14, name: 16, shape: null, dotPx: 4, symbolPx: 7, markerPx: 7, textPx: 11, bold: false },
+  hub: { dot: 10, name: 11, shape: 15, dotPx: 6, symbolPx: 10, textPx: 13, bold: true },
+  main: { dot: 11, name: 12, shape: 15, dotPx: 5, symbolPx: 9, textPx: 12, bold: true },
+  station: { dot: 11, name: 13, shape: 15, dotPx: 4, symbolPx: 8, textPx: 12, bold: true },
+  tram: { dot: 13, name: 15, shape: 16, dotPx: 4, symbolPx: 7, textPx: 11, bold: false },
+  kit: { dot: 12, name: 13, shape: null, dotPx: 4, symbolPx: 8, textPx: 11, bold: false },
+  bus: { dot: 14, name: 16, shape: null, dotPx: 4, symbolPx: 7, textPx: 11, bold: false },
 };
 
 /** Most important first: labels are placed in this order, so the first wins where two would overlap. */
@@ -79,14 +79,11 @@ export function nearAny(at: LonLat, others: readonly LonLat[], m: number): boole
 }
 
 /**
- * Purpose: the radius of a class's dot, symbol and marker as a zoom expression: it grows smoothly from the dot
- * to the symbol, then shrinks to the marker over the last half zoom before the real shape takes over.
+ * Purpose: the radius of a class's dot and symbol as a zoom expression: it grows smoothly from the dot to the
+ * symbol; the layer ends where the real shape takes over.
  */
 export function stopRadius(rule: StopRule, scale = 1): ExpressionSpecification {
   const stops: number[] = [rule.dot, (rule.dotPx / 2) * scale, rule.name, (rule.symbolPx / 2) * scale];
-  if (rule.shape !== null) {
-    stops.push(rule.shape - 0.5, (rule.symbolPx / 2) * scale, rule.shape, (rule.markerPx / 2) * scale);
-  }
   return ["interpolate", ["linear"], ["zoom"], ...stops] as ExpressionSpecification;
 }
 

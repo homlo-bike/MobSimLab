@@ -26,7 +26,7 @@ import { fitShape, type Shape, useShareSelection } from "../../collab/live";
 import { addImportedLines, boundsOf, centreOf, ImportError, readGeometryFile } from "./importGeometry";
 import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
-import { stationMarks } from "./stationMarks";
+import { shapeZooms, stationMarks } from "./stationMarks";
 import {
   drawServiceLines,
   type LinePaths,
@@ -690,9 +690,19 @@ export function RailwayEditor({
         : null,
     [doc, view, published],
   );
+  const marks = useMemo(
+    () =>
+      view && doc
+        ? stationMarks(view.stations, doc.lines ?? [], otherStops, stationGroupingM, sel?.id ?? null)
+        : null,
+    [view, doc, otherStops, stationGroupingM, sel],
+  );
   const lineStops = useMemo(
-    () => (doc && view ? serviceLineStops(doc, view) : { type: "FeatureCollection" as const, features: [] }),
-    [doc, view],
+    () =>
+      doc && view
+        ? serviceLineStops(doc, view, shapeZooms(marks))
+        : { type: "FeatureCollection" as const, features: [] },
+    [doc, view, marks],
   );
   const linesStale = !!doc && !!published && published.key !== publishKey(doc);
   useEffect(() => {
@@ -997,12 +1007,8 @@ export function RailwayEditor({
   // Stations as dots, symbols and markers with their names, by class (map/stopRules): names are map labels
   // that appear by zoom and never overlap.
   useEffect(() => {
-    if (!map || !view || !doc || !map.getSource(STATION_MARKS)) return;
-    drawStationMarks(
-      map,
-      stationMarks(view.stations, doc.lines ?? [], otherStops, stationGroupingM, sel?.id ?? null),
-    );
-  }, [map, view, doc, otherStops, stationGroupingM, sel]);
+    if (map && marks && map.getSource(STATION_MARKS)) drawStationMarks(map, marks);
+  }, [map, marks]);
 
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
