@@ -31,6 +31,7 @@ vi.mock("../src/features/street-lines/mapLayers", () => ({
   drawLine: vi.fn(),
   drawRoads: vi.fn(),
   drawOtherLines: vi.fn(),
+  drawStopNames: vi.fn(),
 }));
 
 import {

@@ -1,3 +1,4 @@
+import { LOWEST_STATION_MARK, LOWEST_STATION_NAME } from "./mapLayers";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import { cutPolyline, trackStretches } from "../noise/timetabled";
 import type { LonLat } from "../street-lines/types";
@@ -140,6 +141,8 @@ export function serviceLineStops(doc: Network, view: RailView): Collection {
   return { type: "FeatureCollection", features };
 }
 
+/** The numbered stops of the service lines appear from this zoom (map/stopRules rulebook). */
+const STOP_NUMBERS_ZOOM = 13;
 const PATH = "rd-line-paths";
 const STOPS = "rd-line-stops";
 const EMPTY: Collection = { type: "FeatureCollection", features: [] };
@@ -154,37 +157,52 @@ export function drawServiceLines(
   if (!map.getSource(PATH)) {
     map.addSource(PATH, { type: "geojson", data: EMPTY });
     map.addSource(STOPS, { type: "geojson", data: EMPTY });
-    map.addLayer({
-      id: PATH,
-      type: "line",
-      source: PATH,
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": ["get", "color"], "line-width": 7, "line-opacity": 0.55 },
-    });
-    map.addLayer({
-      id: `${STOPS}-dot`,
-      type: "circle",
-      source: STOPS,
-      paint: {
-        "circle-radius": 9,
-        "circle-color": "#ffffff",
-        "circle-stroke-color": ["get", "color"],
-        "circle-stroke-width": 2.5,
+    // Under the stations' marks; the numbered stops over them, their numbers placed after the station names
+    // (map/stopRules: a station keeps its name where a number would cover it).
+    const marks = map.getLayer(LOWEST_STATION_MARK) ? LOWEST_STATION_MARK : undefined;
+    const names = map.getLayer(LOWEST_STATION_NAME) ? LOWEST_STATION_NAME : undefined;
+    map.addLayer(
+      {
+        id: PATH,
+        type: "line",
+        source: PATH,
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": ["get", "color"], "line-width": 7, "line-opacity": 0.55 },
       },
-    });
-    map.addLayer({
-      id: `${STOPS}-n`,
-      type: "symbol",
-      source: STOPS,
-      layout: {
-        "text-field": ["to-string", ["get", "n"]],
-        "text-font": ["Noto Sans Bold"],
-        "text-size": 11,
-        "text-allow-overlap": true,
-        "text-ignore-placement": true,
+      marks,
+    );
+    map.addLayer(
+      {
+        id: `${STOPS}-dot`,
+        type: "circle",
+        source: STOPS,
+        minzoom: STOP_NUMBERS_ZOOM,
+        paint: {
+          "circle-radius": 9,
+          "circle-color": "#ffffff",
+          "circle-stroke-color": ["get", "color"],
+          "circle-stroke-width": 2.5,
+        },
       },
-      paint: { "text-color": ["get", "color"] },
-    });
+      names,
+    );
+    map.addLayer(
+      {
+        id: `${STOPS}-n`,
+        type: "symbol",
+        source: STOPS,
+        minzoom: STOP_NUMBERS_ZOOM,
+        layout: {
+          "text-field": ["to-string", ["get", "n"]],
+          "text-font": ["Noto Sans Bold"],
+          "text-size": 11,
+          // Always in its circle (a circle without its number says nothing); the station names keep clear of it.
+          "text-allow-overlap": true,
+        },
+        paint: { "text-color": ["get", "color"] },
+      },
+      names,
+    );
   }
   (map.getSource(PATH) as GeoJSONSource | undefined)?.setData((paths ?? EMPTY) as never);
   (map.getSource(STOPS) as GeoJSONSource | undefined)?.setData(stops as never);

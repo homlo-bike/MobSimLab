@@ -5,15 +5,11 @@ import type { PointView } from "./types";
 /**
  * Purpose: DOM element for a route point, drawn as in the line and track drawing mockup: a numbered circle in
  * the line colour for stops, a numbered rounded square for end stops (both with a white edge), a small white
- * circle edged in the line colour for via points; a dashed ring when selected, a red ring on an error; the
- * station name beside the first stop of a group.
+ * circle edged in the line colour for via points; a dashed ring when selected, a red ring on an error. `compact`
+ * (zoomed out, map/stopRules) draws a stop as a small dot without its number. The names are map labels
+ * (mapLayers `drawStopNames`).
  */
-export function pointElement(
-  p: PointView,
-  color: string,
-  selected: boolean,
-  label: string | null,
-): HTMLElement {
+export function pointElement(p: PointView, color: string, selected: boolean, compact = false): HTMLElement {
   const el = document.createElement("div");
   el.setAttribute("role", "button");
   el.setAttribute(
@@ -24,21 +20,25 @@ export function pointElement(
   const via = p.kind === "via";
   const end = p.kind === "end_stop";
   const error = p.status === "error";
-  const size = via ? (selected ? 13 : 10) : end ? 21 : 19;
+  const size = compact ? (via ? 6 : 9) : via ? (selected ? 13 : 10) : end ? 21 : 19;
   const rings = [
     ...(error ? ["0 0 0 4px #ffffff", `0 0 0 6.5px ${ERROR}`] : []),
     "0 1px 2px rgba(0,0,0,.35)",
   ];
   // No `position` here: MapLibre's marker class makes the element absolute and places it with a transform.
   // An inline `position: relative` puts every marker in the page flow, so each one sits lower than the last
-  // and none stays where the planner clicked. Absolute still anchors the name label below.
+  // and none stays where the planner clicked.
   Object.assign(el.style, {
     width: `${size}px`,
     height: `${size}px`,
     boxSizing: "border-box",
     borderRadius: end ? "3px" : "50%",
     background: via ? "#ffffff" : color,
-    border: via ? `2.2px solid ${color}` : "2px solid #ffffff",
+    border: via
+      ? `${compact ? 1.5 : 2.2}px solid ${color}`
+      : compact
+        ? "1.5px solid #ffffff"
+        : "2px solid #ffffff",
     boxShadow: rings.join(", "),
     outline: selected ? `2.5px dashed ${ACCENT}` : "none",
     outlineOffset: via ? "3px" : "4px",
@@ -48,25 +48,7 @@ export function pointElement(
     cursor: "pointer",
     userSelect: "none",
   });
-  if (!via) el.textContent = String(p.seq + 1);
-  if (label) {
-    const span = document.createElement("span");
-    span.textContent = label;
-    Object.assign(span.style, {
-      position: "absolute",
-      left: `${size + 5}px`,
-      top: "50%",
-      transform: "translateY(-50%)",
-      whiteSpace: "nowrap",
-      color: "var(--map-label, #1b2125)",
-      font: "600 12px Barlow, system-ui, sans-serif",
-      // On a dark basemap the name is light on a dark halo (MapView, index.css `.map-dark`).
-      textShadow:
-        "0 0 3px var(--map-halo, #fff), 0 0 3px var(--map-halo, #fff), 0 0 3px var(--map-halo, #fff)",
-      pointerEvents: "none",
-    });
-    el.appendChild(span);
-  }
+  if (!via && !compact) el.textContent = String(p.seq + 1);
   return el;
 }
 
