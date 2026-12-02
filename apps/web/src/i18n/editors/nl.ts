@@ -1760,7 +1760,11 @@ export const editorsNl = {
   "suggest.lineRow": "{km} km · {stops} haltes · {buses} bussen · {trips} verplaatsingen",
   "suggest.lineName": "Voorgestelde lijn {n}",
   "suggest.added":
-    "{n} lijnen toegevoegd. Open een lijn om haar over de straten te routeren; verplaats daarna haltes en wijzig haar zoals elke lijn.",
+    "{n} lijnen toegevoegd en over de straten gerouteerd. Open een lijn om haltes te verplaatsen en haar te wijzigen zoals elke lijn; de route wordt opnieuw berekend met uw straatinstellingen.",
   "suggest.estimateNote":
     "Lengtes en bussen zijn schattingen met rechte stukken tussen haltes; ze worden over de straten berekend zodra een lijn gerouteerd is.",
+  "suggest.routing": "Toegevoegde lijnen over de straten routeren… {done} van {count}",
+  "suggest.notRouted":
+    "{name}: er is geen volledige route over de straten gevonden. Open de lijn en verplaats de rode haltes naar straten die de bus mag gebruiken.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

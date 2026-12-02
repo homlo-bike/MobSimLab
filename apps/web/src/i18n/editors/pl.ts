@@ -1822,7 +1822,11 @@ export const editorsPl = {
   "suggest.lineRow": "{km} km · {stops} przystanków · {buses} autobusów · {trips} podróży",
   "suggest.lineName": "Proponowana linia {n}",
   "suggest.added":
-    "Dodano linie: {n}. Otwórz linię, aby wytyczyć ją po ulicach; potem przesuwaj przystanki i zmieniaj ją jak każdą linię.",
+    "Dodano linie ({n}) wytyczone po ulicach. Otwórz linię, aby przesuwać przystanki i zmieniać ją jak każdą linię; trasa zostanie przeliczona z twoimi ustawieniami ulic.",
   "suggest.estimateNote":
     "Długości i autobusy to szacunki z prostych odcinków między przystankami; liczy się je po ulicach, gdy linia zostanie wytyczona.",
+  "suggest.routing": "Wytyczanie dodanych linii po ulicach… {done} z {count}",
+  "suggest.notRouted":
+    "{name}: nie znaleziono pełnej trasy po ulicach. Otwórz linię i przesuń jej czerwone przystanki na ulice, po których może jechać autobus.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

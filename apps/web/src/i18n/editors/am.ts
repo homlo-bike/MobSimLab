@@ -1676,6 +1676,11 @@ export const editorsAm = {
   "suggest.add": "አክል",
   "suggest.lineRow": "{km} ኪ.ሜ · {stops} ፌርማታዎች · {buses} አውቶቡሶች · {trips} ጉዞዎች",
   "suggest.lineName": "የተጠቆመ መስመር {n}",
-  "suggest.added": "{n} መስመሮች ታክለዋል። በመንገዶች ላይ ለማስኬድ መስመሩን ይክፈቱ፤ ከዚያ ፌርማታዎችን ያንቀሳቅሱ እና እንደማንኛውም መስመር ይቀይሩት።",
+  "suggest.added":
+    "{n} መስመሮች ታክለው በመንገዶች ላይ ተሄደባቸው። ፌርማታዎችን ለማንቀሳቀስ እና እንደማንኛውም መስመር ለመቀየር መስመሩን ይክፈቱ፤ መንገዱ በእርስዎ የመንገድ ቅንብሮች እንደገና ይሰላል።",
   "suggest.estimateNote": "ርዝመቶች እና አውቶቡሶች በፌርማታዎች መካከል ባሉ ቀጥታ መስመሮች የተገመቱ ናቸው፤ መስመሩ በመንገዶች ላይ ሲሄድ ይሰላሉ።",
+  "suggest.routing": "የታከሉትን መስመሮች በመንገዶች ላይ በማስኬድ ላይ… ከ{count} {done}",
+  "suggest.notRouted":
+    "{name}፦ በመንገዶች ላይ ሙሉ መንገድ አልተገኘም። መስመሩን ይክፈቱና ቀይ ፌርማታዎቹን አውቶቡስ ሊሄድባቸው ወደሚችል መንገዶች ያንቀሳቅሱ።",
+  "suggest.checkLine": "{name}፦ {check}",
 } satisfies EditorMessages;

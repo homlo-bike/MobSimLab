@@ -1704,7 +1704,11 @@ export const editorsVi = {
   "suggest.lineRow": "{km} km · {stops} trạm · {buses} xe · {trips} chuyến đi",
   "suggest.lineName": "Tuyến gợi ý {n}",
   "suggest.added":
-    "Đã thêm {n} tuyến. Mở một tuyến để định tuyến trên đường phố; sau đó di chuyển trạm và sửa như mọi tuyến.",
+    "Đã thêm {n} tuyến và định tuyến trên đường phố. Mở một tuyến để dời trạm và sửa như mọi tuyến; lộ trình được tính lại theo thiết lập đường phố của bạn.",
   "suggest.estimateNote":
     "Độ dài và số xe là ước tính theo đường thẳng giữa các trạm; chúng được tính trên đường phố khi tuyến được định tuyến.",
+  "suggest.routing": "Đang định tuyến các tuyến đã thêm trên đường phố… {done}/{count}",
+  "suggest.notRouted":
+    "{name}: không tìm được lộ trình đầy đủ trên đường phố. Hãy mở tuyến và dời các trạm màu đỏ sang đường xe buýt được đi.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

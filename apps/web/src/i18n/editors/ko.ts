@@ -1676,7 +1676,11 @@ export const editorsKo = {
   "suggest.lineRow": "{km} km · 정류장 {stops}개 · 버스 {buses}대 · 통행 {trips}회",
   "suggest.lineName": "제안 노선 {n}",
   "suggest.added":
-    "노선 {n}개를 추가했습니다. 노선을 열면 도로 위로 경로를 냅니다. 그다음 다른 노선처럼 정류장을 옮기고 바꿀 수 있습니다.",
+    "노선 {n}개를 추가하고 도로 경로를 냈습니다. 노선을 열면 다른 노선처럼 정류장을 옮기고 바꿀 수 있으며, 경로는 도로 설정에 맞춰 다시 계산됩니다.",
   "suggest.estimateNote":
     "길이와 버스 대수는 정류장 사이 직선으로 추정한 값입니다. 노선 경로를 도로에 내면 다시 계산합니다.",
+  "suggest.routing": "추가한 노선의 도로 경로를 만드는 중… {count}개 중 {done}개",
+  "suggest.notRouted":
+    "{name}: 도로에서 온전한 경로를 찾지 못했습니다. 노선을 열고 빨간 정류장을 버스가 다닐 수 있는 도로로 옮기세요.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

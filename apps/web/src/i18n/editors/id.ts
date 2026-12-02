@@ -1752,7 +1752,11 @@ export const editorsId = {
   "suggest.lineRow": "{km} km · {stops} halte · {buses} bus · {trips} perjalanan",
   "suggest.lineName": "Trayek saran {n}",
   "suggest.added":
-    "{n} trayek ditambahkan. Buka trayek untuk merutekannya di jalan; lalu pindahkan halte dan ubah seperti trayek lain.",
+    "{n} trayek ditambahkan dan dirutekan di jalan. Buka trayek untuk memindahkan halte dan mengubahnya seperti trayek lain; rutenya dihitung ulang dengan pengaturan jalan Anda.",
   "suggest.estimateNote":
     "Panjang dan jumlah bus adalah perkiraan dari garis lurus antarhalte; dihitung di jalan setelah trayek dirutekan.",
+  "suggest.routing": "Merutekan trayek yang ditambahkan di jalan… {done} dari {count}",
+  "suggest.notRouted":
+    "{name}: rute lengkap di jalan tidak ditemukan. Buka trayek dan pindahkan halte merahnya ke jalan yang boleh dilalui bus.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

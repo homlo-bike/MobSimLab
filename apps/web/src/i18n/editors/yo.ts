@@ -1710,7 +1710,11 @@ export const editorsYo = {
   "suggest.lineRow": "km {km} · ibùdókọ̀ {stops} · bọ́ọ̀sì {buses} · ìrìn-àjò {trips}",
   "suggest.lineName": "Ọ̀nà tí a dábàá {n}",
   "suggest.added":
-    "A ti fi ọ̀nà {n} kún. Ṣí ọ̀nà kan láti tọ̀ ọ́ lórí òpópónà; lẹ́yìn náà gbé ibùdókọ̀ kí o sì yí i padà bí ọ̀nà èyíkéyìí.",
+    "A ti fi ọ̀nà {n} kún, a sì ti tọ̀ wọ́n lórí òpópónà. Ṣí ọ̀nà kan láti gbé ibùdókọ̀ kí o sì yí i padà bí ọ̀nà èyíkéyìí; a ó tún ọ̀nà rẹ̀ ṣírò pẹ̀lú ètò òpópónà rẹ.",
   "suggest.estimateNote":
     "Gígùn àti bọ́ọ̀sì jẹ́ àròjinlẹ̀ pẹ̀lú ìlà tààrà láàárín ibùdókọ̀; a ń ṣírò wọn lórí òpópónà nígbà tí a bá tọ ọ̀nà náà.",
+  "suggest.routing": "À ń tọ àwọn ọ̀nà tí a fi kún lórí òpópónà… {done} nínú {count}",
+  "suggest.notRouted":
+    "{name}: a kò rí ọ̀nà pípé lórí òpópónà. Ṣí ọ̀nà náà kí o sì gbé àwọn ibùdókọ̀ pupa rẹ̀ sí òpópónà tí bọ́ọ̀sì lè gbà.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

@@ -1769,7 +1769,11 @@ export const editorsUz = {
   "suggest.lineRow": "{km} km · {stops} bekat · {buses} avtobus · {trips} safar",
   "suggest.lineName": "Taklif qilingan yo'nalish {n}",
   "suggest.added":
-    "{n} yo'nalish qo'shildi. Ko'chalar bo'ylab yo'naltirish uchun yo'nalishni oching; so'ng bekatlarni suring va har qanday yo'nalish kabi o'zgartiring.",
+    "{n} yo'nalish qo'shildi va ko'chalar bo'ylab yo'naltirildi. Bekatlarni surish va har qanday yo'nalish kabi o'zgartirish uchun yo'nalishni oching; uning yo'li ko'cha sozlamalaringiz bilan qayta hisoblanadi.",
   "suggest.estimateNote":
     "Uzunliklar va avtobuslar bekatlar orasidagi to'g'ri chiziqlar bo'yicha taxmin; yo'nalish ko'chalar bo'ylab yo'naltirilgach hisoblanadi.",
+  "suggest.routing": "Qo'shilgan yo'nalishlar ko'chalar bo'ylab yo'naltirilmoqda… {count} tadan {done}",
+  "suggest.notRouted":
+    "{name}: ko'chalarda to'liq yo'l topilmadi. Yo'nalishni oching va qizil bekatlarini avtobus yura oladigan ko'chalarga suring.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

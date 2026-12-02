@@ -1747,9 +1747,13 @@ export const editorsEn = {
   "suggest.lineRow": "{km} km · {stops} stops · {buses} buses · {trips} trips",
   "suggest.lineName": "Suggested line {n}",
   "suggest.added":
-    "Added {n} lines. Open a line to route it on the streets; then move stops and change it like any line.",
+    "Added {n} lines, routed on the streets. Open a line to move stops and change it like any line; its route is worked out again with your street setups.",
   "suggest.estimateNote":
     "Lengths and buses are estimates from straight lines between stops; they are worked out on the streets once a line is routed.",
+  "suggest.routing": "Routing the added lines on the streets… {done} of {count}",
+  "suggest.notRouted":
+    "{name}: no full route was found on the streets. Open the line and move its red stops onto streets the bus may use.",
+  "suggest.checkLine": "{name}: {check}",
 } as const;
 
 /** Keys of the editor messages. */

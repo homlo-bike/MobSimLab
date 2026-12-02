@@ -1795,7 +1795,11 @@ export const editorsZu = {
   "suggest.lineRow": "km {km} · izitobhi ezingu-{stops} · amabhasi angu-{buses} · uhambo olu-{trips}",
   "suggest.lineName": "Umzila ophakanyisiwe {n}",
   "suggest.added":
-    "Kwengezwe imizila engu-{n}. Vula umzila ukuze uwuhambise emigwaqweni; bese uhambisa izitobhi futhi uwushintshe njengomzila nanoma yimuphi.",
+    "Kwengezwe imizila engu-{n} futhi yahanjiswa emigwaqweni. Vula umzila ukuze uhambise izitobhi futhi uwushintshe njengomzila nanoma yimuphi; umzila wawo ubalwa kabusha ngezilungiselelo zakho zemigwaqo.",
   "suggest.estimateNote":
     "Ubude namabhasi yizilinganiso ngemigqa eqondile phakathi kwezitobhi; kubalwa emigwaqweni uma umzila usuhanjisiwe.",
+  "suggest.routing": "Kuhanjiswa imizila eyengeziwe emigwaqweni… {done} kokungu-{count}",
+  "suggest.notRouted":
+    "{name}: awutholakalanga umzila ophelele emigwaqweni. Vula umzila bese uhambisa izitobhi zawo ezibomvu uziyise emigwaqweni ibhasi elingasebenzisa yona.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

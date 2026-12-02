@@ -2,14 +2,17 @@ import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { formatDateTime, formatInt, tNow, useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
+import { type CheckItem, usePublishChecks } from "../../shell/checks";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import { paramValue } from "../costs/params";
 import type { DemandRunsApi } from "../demand/api";
 import { fetchPopulation, fetchPopulationOver, type PopulationFetcher } from "../noise/population";
 import { MODE_ORDER, MODES } from "../street-lines/modes";
-import type { SavedStreetLine } from "../street-lines/saved";
-import type { LonLat, Mode } from "../street-lines/types";
+import { fetchStreetTile, loadWasmEngine } from "../street-lines/engine";
+import { type SavedStreetLine, unroutedParts } from "../street-lines/saved";
+import { lineChecks } from "../street-lines/summary";
+import type { EngineLoader, LonLat, Mode, TileFetcher } from "../street-lines/types";
 import { streetNetwork } from "../walk/model";
 import { paramNumber } from "../../workspace/preferences";
 import {
@@ -24,6 +27,7 @@ import {
   type SuggestInput,
 } from "./input";
 import { type DraftLine, type SuggestOption, type SuggestResult, suggestLines } from "./model";
+import { routeDraft } from "./route";
 
 const SOURCE = "line-suggest";
 const LINE_LAYER = "line-suggest-lines";
@@ -42,6 +46,9 @@ interface Props {
   onAdd: (lines: SavedStreetLine[]) => void;
   onClose: () => void;
   fetchPeople?: PopulationFetcher;
+  /** The street engine and tiles the added lines are routed with. */
+  loadEngine?: EngineLoader;
+  fetchTile?: TileFetcher;
 }
 
 type State =
@@ -121,6 +128,8 @@ export function SuggestLines({
   onAdd,
   onClose,
   fetchPeople = fetchPopulation,
+  loadEngine = loadWasmEngine,
+  fetchTile = fetchStreetTile,
 }: Props) {
   const { t } = useI18n();
   const values = preferences?.values;
@@ -128,6 +137,9 @@ export function SuggestLines({
   const [state, setState] = useState<State>({ kind: "form" });
   const [shown, setShown] = useState(0);
   const [added, setAdded] = useState<number | null>(null);
+  const [routing, setRouting] = useState<string | null>(null);
+  // The lines added from here, as routed, for the checks in the notifications button.
+  const [addedLines, setAddedLines] = useState<SavedStreetLine[]>([]);
   const run = useRef(0);
 
   const done = state.kind === "done" ? state : null;
@@ -147,6 +159,16 @@ export function SuggestLines({
         }),
       )
     : [];
+  const checks: CheckItem[] = addedLines.flatMap((l): CheckItem[] =>
+    !l.view.points.length || unroutedParts(l.view)
+      ? [{ severity: "warning", text: t("suggest.notRouted", { name: l.name }) }]
+      : lineChecks(l.view).map((c) => ({
+          severity: c.sev === "warn" ? "warning" : c.sev,
+          text: t("suggest.checkLine", { name: l.name, check: c.text }),
+        })),
+  );
+  // Shown on its own (no project around it), the panel lists them itself.
+  const published = usePublishChecks("line-suggest", t("suggest.title"), checks);
   useConsoleMessage("suggestion", t("suggest.title"), done?.basis);
   useConsoleMessage(
     "warning",
@@ -207,8 +229,8 @@ export function SuggestLines({
     }
   };
 
-  const add = (drafts: DraftLine[], o: SuggestOption) => {
-    if (!done) return;
+  const add = async (drafts: DraftLine[], o: SuggestOption) => {
+    if (!done || routing) return;
     const colors = lines.map((l) => l.color);
     const made = drafts.map((d, i) => {
       const l = draftLine(
@@ -222,8 +244,16 @@ export function SuggestLines({
       colors.push(l.color);
       return l;
     });
-    onAdd(made);
-    setAdded(made.length);
+    // Routed one by one on the streets around their stops; a line whose streets fail is added as drafted.
+    const routed: SavedStreetLine[] = [];
+    for (const l of made) {
+      setRouting(t("suggest.routing", { done: routed.length, count: made.length }));
+      routed.push(await routeDraft(l, loadEngine, fetchTile).catch(() => l));
+    }
+    setRouting(null);
+    onAdd(routed);
+    setAdded(routed.length);
+    setAddedLines((prev) => [...prev, ...routed]);
   };
 
   const costPerHour = (mode: Mode) => paramValue("cost.opex.vehicle_hour", mode, values)[1];
@@ -335,10 +365,22 @@ export function SuggestLines({
               {p}
             </p>
           ))}
+          {routing && (
+            <p role="status" className="text-xs text-slate-600">
+              {routing}
+            </p>
+          )}
           {added !== null && (
             <p role="status" className="text-green-800">
               {t("suggest.added", { n: added })}
             </p>
+          )}
+          {!published && checks.length > 0 && (
+            <ul className="list-disc pl-4 text-xs text-amber-800">
+              {checks.map((c, k) => (
+                <li key={k}>{c.text}</li>
+              ))}
+            </ul>
           )}
           {done.result.options.map((o, i) => (
             <article
@@ -387,14 +429,24 @@ export function SuggestLines({
                           trips: formatInt(l.trips),
                         })}
                       </span>
-                      <button type="button" className="btn-ghost text-xs" onClick={() => add([l], o)}>
+                      <button
+                        type="button"
+                        className="btn-ghost text-xs"
+                        disabled={routing !== null}
+                        onClick={() => void add([l], o)}
+                      >
                         {t("suggest.add")}
                       </button>
                     </li>
                   ))}
                 </ol>
               )}
-              <button type="button" className="btn self-start text-xs" onClick={() => add(o.lines, o)}>
+              <button
+                type="button"
+                className="btn self-start text-xs"
+                disabled={routing !== null}
+                onClick={() => void add(o.lines, o)}
+              >
                 {t("suggest.addAll")}
               </button>
             </article>

@@ -1707,7 +1707,11 @@ export const editorsIg = {
   "suggest.lineRow": "km {km} · ebe nkwụsị {stops} · ụgbọ ala {buses} · njem {trips}",
   "suggest.lineName": "Ụzọ a tụrụ aro {n}",
   "suggest.added":
-    "Etinyela ụzọ {n}. Mepee ụzọ iji gbaa ya n'okporo ụzọ; mgbe ahụ bugharịa ebe nkwụsị ma gbanwee ya dị ka ụzọ ọ bụla.",
+    "Etinyela ụzọ {n} ma gbaa ha n'okporo ụzọ. Mepee ụzọ iji bugharịa ebe nkwụsị ma gbanwee ya dị ka ụzọ ọ bụla; a na-agụgharị ụzọ ya site na nhazi okporo ụzọ gị.",
   "suggest.estimateNote":
     "Ogologo na ụgbọ ala bụ atụmatụ site n'ahịrị kwụ ọtọ n'etiti ebe nkwụsị; a na-agụ ha n'okporo ụzọ ozugbo a gbara ụzọ ahụ.",
+  "suggest.routing": "Na-agba ụzọ ndị a tinyere n'okporo ụzọ… {done} n'ime {count}",
+  "suggest.notRouted":
+    "{name}: a hụghị ụzọ zuru oke n'okporo ụzọ. Mepee ụzọ ahụ ma bugharịa ebe nkwụsị ya na-acha uhie uhie gaa n'okporo ụzọ ụgbọ ala nwere ike iji.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

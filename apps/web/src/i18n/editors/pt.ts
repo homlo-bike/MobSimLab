@@ -1760,7 +1760,11 @@ export const editorsPt = {
   "suggest.lineRow": "{km} km · {stops} paragens · {buses} autocarros · {trips} viagens",
   "suggest.lineName": "Linha sugerida {n}",
   "suggest.added":
-    "Foram adicionadas {n} linhas. Abra uma linha para a traçar pelas ruas; depois mova paragens e altere-a como qualquer linha.",
+    "Foram adicionadas {n} linhas, traçadas pelas ruas. Abra uma linha para mover paragens e alterá-la como qualquer linha; o percurso é recalculado com as suas configurações de ruas.",
   "suggest.estimateNote":
     "Comprimentos e autocarros são estimativas com troços retos entre paragens; são calculados nas ruas quando a linha é traçada.",
+  "suggest.routing": "A traçar as linhas adicionadas pelas ruas… {done} de {count}",
+  "suggest.notRouted":
+    "{name}: não foi encontrado um percurso completo pelas ruas. Abra a linha e mova as paragens vermelhas para ruas que o autocarro possa usar.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;
