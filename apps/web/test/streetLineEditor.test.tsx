@@ -636,7 +636,9 @@ describe("Street line saved with the project", () => {
     // Its points, not "No points yet", with why it cannot be changed yet.
     expect(screen.queryByText(/No points yet/)).toBeNull();
     expect(screen.getByText("Street 1")).toBeTruthy();
-    expect(screen.getByText(/shown as saved\. It can be changed once the streets around it have loaded/)).toBeTruthy();
+    expect(
+      screen.getByText(/shown as saved\. It can be changed once the streets around it have loaded/),
+    ).toBeTruthy();
     // A click on the map does not start a new line in its place, and nothing is saved.
     act(() => handlers.get("click")!({ lngLat: { lng: 7.42, lat: 43.735 }, point: { x: 10, y: 10 } }));
     expect(engine.insertPoint).not.toHaveBeenCalled();
