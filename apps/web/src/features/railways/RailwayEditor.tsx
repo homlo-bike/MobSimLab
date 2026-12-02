@@ -564,6 +564,11 @@ export function RailwayEditor({
   }, [ready, shown, streets]);
   const lastView = useRef<RailView | null>(null);
   if (view) lastView.current = view;
+  // The checks of the drawing as it stood before a track was started: while one is drawn, its
+  // loose end and the turnout it leaves were counted as errors in the top bar for a few seconds,
+  // and gone again when it was finished (Damascus test, B098).
+  const drawnView = useRef<RailView | null>(null);
+  if (view && !draft && !checking) drawnView.current = view;
 
   const { terrainError, retryTerrain, loadAllTerrain } = useTerrainHeights({
     engine,
@@ -1328,6 +1333,7 @@ export function RailwayEditor({
       existingRailways={existingRailways}
       actions={panelActions}
       extraIssues={networkIssues}
+      drawnIssues={draft ? drawnView.current?.issues : undefined}
       checking={checking}
       service={{
         publication,

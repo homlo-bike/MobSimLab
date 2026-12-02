@@ -76,6 +76,7 @@ import { sameAnchor } from "../src/features/railways/editorState";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { consoleText, withConsole } from "./console";
+import { ChecksProvider } from "../src/shell/checks";
 import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
@@ -2333,13 +2334,15 @@ describe("Railway editor", () => {
     m.getLayer = () => ({});
     m.queryRenderedFeatures = () => [{ properties: { ref: 10 } }];
     render(
-      <RailwayEditor
-        map={map}
-        fetchTile={() => Promise.reject(new Error("offline"))}
-        loadEngine={loadRailEngine}
-        initial={saved}
-        onDocChange={onDocChange}
-      />,
+      withConsole(
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={saved}
+          onDocChange={onDocChange}
+        />,
+      ),
     );
     await screen.findByText(/\d+ errors?/);
     fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
@@ -2358,7 +2361,7 @@ describe("Railway editor", () => {
     click(north(500));
     await waitFor(() => expect(doc().switches).toHaveLength(1));
     // The drawing says the branch comes next, and how to place another turnout instead.
-    expect((await screen.findAllByText(/draw the new turnout's branch/)).length).toBeGreaterThan(0);
+    await waitFor(() => expect(consoleText()).toMatch(/draw the new turnout's branch/));
     click(north(800));
     await waitFor(() => expect(doc().switches).toHaveLength(2));
     expect(doc().tracks).toHaveLength(1);
@@ -2369,6 +2372,59 @@ describe("Railway editor", () => {
     );
     expect(doc().switches).toHaveLength(2);
     expect(doc().tracks).toHaveLength(1);
+  });
+
+  it("keeps the console's checks of the drawing while a track is drawn (B098)", async () => {
+    const base = twoStations();
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(base, { type: "station", station: 1, end: 1, tracks: [1] }, opts),
+          id: 10,
+          end: { type: "station", station: 2, end: 0, tracks: [1] },
+        },
+      ],
+    };
+    const { map, handlers } = fakeMap();
+    render(
+      <ChecksProvider>
+        {withConsole(
+          <RailwayEditor
+            map={map}
+            fetchTile={() => Promise.reject(new Error("offline"))}
+            loadEngine={loadRailEngine}
+            initial={saved}
+          />,
+        )}
+      </ChecksProvider>,
+    );
+    const bell = () => screen.getByRole("tab", { name: /^Checks/ }).getAttribute("aria-label") ?? "";
+    await waitFor(() => expect(bell()).toMatch(/Checks: 0 errors/));
+    fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    const at = (east: number, north: number): [number, number] => [
+      ORIGIN[0] + east / (111_000 * Math.cos((ORIGIN[1] * Math.PI) / 180)),
+      ORIGIN[1] + north / 111_000,
+    ];
+    const ev = (ll: [number, number]) => ({
+      lngLat: { lng: ll[0], lat: ll[1] },
+      point: project(ll),
+      originalEvent: { detail: 1 },
+    });
+    act(() => handlers.get("click")!(ev(at(0, 500))));
+    await screen.findByText(/Drawing track/);
+    // The pointer where the branch turns too sharply: the track being drawn has errors of its own.
+    act(() => handlers.get("mousemove")!(ev(at(60, 560))));
+    await act(async () => await new Promise((r) => setTimeout(r, 1000)));
+    expect(bell()).toMatch(/Checks: 0 errors/);
   });
 
   it("keeps the tool and the map view when undo opens the editor again", async () => {
