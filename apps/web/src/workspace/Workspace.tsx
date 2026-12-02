@@ -176,6 +176,10 @@ const JourneyPlanner = lazyNamed(
   "JourneyPlanner",
 );
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
+const StreetLayoutLayer = lazyNamed(
+  () => import("../features/street-layout/StreetLayoutLayer"),
+  "StreetLayoutLayer",
+);
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
 
@@ -1327,6 +1331,18 @@ export function Workspace({
                 colors={helperColors}
                 checkBuildings={checkBuildings}
               />
+            )}
+            {/* The street layout (streets, lanes, junctions, bridges, tunnels), the same on every map tab and
+              read-only: the GIS tab's street setup tool draws it itself, with its editing tools on top. */}
+            {project && drawings.loaded && onMap && !(tab === "gis" && gis === "streets") && (
+              <Suspense fallback={null}>
+                <StreetLayoutLayer
+                  map={map}
+                  setups={setups}
+                  junctions={junctionSetups}
+                  trafficSide={streetRules.traffic_side}
+                />
+              </Suspense>
             )}
             {/* The drawn network (track, stations, platforms, street lines and stops, depots) stays in view on
               every map tab: faded under the tool in use on Create, and as the backdrop elsewhere. Each kind of

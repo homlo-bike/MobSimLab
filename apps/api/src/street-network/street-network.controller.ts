@@ -9,6 +9,7 @@ import {
   Post,
   Query,
   Req,
+  Res,
   Optional,
   UseInterceptors,
 } from "@nestjs/common";
@@ -33,6 +34,8 @@ import type { BuildingFootprint } from "./street-network.service";
  */
 /** The railway overview answers boxes up to this many degrees a side (a country such as Syria). */
 const RAIL_OVERVIEW_SPAN_DEG = 12;
+/** Largest street overview box: a view at zoom 13 on a wide screen, with room to spare. */
+const STREET_OVERVIEW_SPAN_DEG = 1;
 
 @Controller("api/street-network")
 @UseInterceptors(NoStoreOnError)
@@ -150,6 +153,33 @@ export class StreetNetworkController {
         throw new HttpException("The project's OpenStreetMap import could not be read", 502);
       throw e;
     }
+  }
+
+  /**
+   * Purpose: the streets of the project's OpenStreetMap import inside a box as OSM XML, for the street lines every
+   * map tab draws from zoom 13 to 16: one answer for the view instead of a street tile per zoom-14 tile.
+   * Inputs: `bbox=west,south,east,north`, at most STREET_OVERVIEW_SPAN_DEG a side; `?project=` (read access
+   * checked). Output: `application/xml`; 204 without an import holding the whole box (read the street tiles then);
+   * 400 for an invalid box.
+   */
+  @Get("street-overview")
+  @Requires("instance.read")
+  @Header("Content-Type", "application/xml; charset=utf-8")
+  @Header("Cache-Control", "private, max-age=3600")
+  async streetOverview(
+    @Query("bbox") bbox: string | undefined,
+    @Query("project") project: string | undefined,
+    @Req() req: MslRequest,
+    @Res({ passthrough: true }) res: { status(code: number): unknown },
+  ): Promise<string> {
+    const b = parseBbox(bbox, STREET_OVERVIEW_SPAN_DEG);
+    const projectId = await this.gate?.readable(req, project);
+    const xml = await this.streets.streetOverview(b, projectId);
+    if (xml === null) {
+      res.status(204);
+      return "";
+    }
+    return xml;
   }
 
   /**

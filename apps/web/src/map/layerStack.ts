@@ -10,6 +10,8 @@ import { groupsOnMap, OVERLAY_GROUPS, type OverlayGroup } from "./mapLayers";
  * - `tool:*` the layers of the tool or result open now (railway tool, noise map…);
  * - `mark:*` the tools' error and warning marks (a switch only: they stay with their tool's layers);
  * - `helper:*` the helper layers (buildings near infrastructure, streets used by lines);
+ * - `street:*` the street layout every map tab draws (features/street-layout, ids `st-`): street lines, lanes,
+ *   junctions, road markings, bridges and tunnels, each shown or hidden on its own;
  * - `overlay:<id>` an Admin's WMS, WMTS or XYZ imagery drawn over the basemap.
  * The basemap is a group of rows of its own, always drawn under the rows above, and sorted on its own:
  * - `base:map` the OpenFreeMap map (its style picked in the row), `base:labels` its place and street names and
@@ -64,6 +66,35 @@ export const ELEMENTS = [
   "regions",
 ] as const;
 export type Element = (typeof ELEMENTS)[number];
+
+/** The street layout's rows, top first: bridges over the streets, tunnels under them. */
+export const STREET_ROWS = ["bridges", "markings", "lanes", "junctions", "streets", "tunnels"] as const;
+export type StreetRow = (typeof STREET_ROWS)[number];
+
+/**
+ * Purpose: the street layout row that owns a layer (moves and fades it): a bridge's or tunnel's layers are its
+ * structure's, so a bridge stays over the streets it crosses; the others by what they draw. Null for other layers.
+ */
+function streetOwnerOf(layerId: string): StreetRow | null {
+  if (!layerId.startsWith("st-")) return null;
+  if (layerId.includes("bridge")) return "bridges";
+  if (layerId.includes("tunnel")) return "tunnels";
+  if (layerId.startsWith("st-markings")) return "markings";
+  if (layerId.startsWith("st-lanes")) return "lanes";
+  if (layerId.startsWith("st-junctions")) return "junctions";
+  return "streets";
+}
+
+/** Purpose: the street layout rows that also hide a bridge's or tunnel's layer: what it draws (lines, lanes…). */
+function streetKindOf(layerId: string): StreetRow | null {
+  if (!layerId.startsWith("st-")) return null;
+  if (layerId.startsWith("st-markings")) return "markings";
+  if (layerId.startsWith("st-lanes")) return "lanes";
+  if (layerId.startsWith("st-junctions")) return "junctions";
+  // The bridge outline under the lanes goes with the lanes; the lines from zoom 13 are the streets.
+  if (layerId === "st-bridge-outline") return "lanes";
+  return "streets";
+}
 
 /** Helper layers worked out from the project's network. */
 export const HELPERS = ["buildings", "streets"] as const;
@@ -126,6 +157,7 @@ export const DEFAULT_ORDER: readonly string[] = [
   "tool:streetSetups",
   "tool:projectArea",
   ...ELEMENTS.map((e) => `element:${e}`),
+  ...STREET_ROWS.map((r) => `street:${r}`),
   "helper:streets",
   "helper:buildings",
 ];
@@ -191,6 +223,8 @@ export function orderRows(
 export function ownerOf(layerId: string): string | null {
   for (const e of ELEMENTS) if (ELEMENT_LAYERS[e].includes(layerId)) return `element:${e}`;
   for (const h of HELPERS) if (layerId.startsWith(HELPER_PREFIX[h])) return `helper:${h}`;
+  const street = streetOwnerOf(layerId);
+  if (street) return `street:${street}`;
   if (layerId.startsWith(IMAGERY_PREFIX))
     return `base:${layerId.slice(IMAGERY_PREFIX.length).replace(/[~@].*$/, "")}`;
   // A blended overlay's credit layer (`~credit`) is its overlay's.
@@ -208,6 +242,8 @@ export function switchesOf(layerId: string): string[] {
     const re = ELEMENT_TOOL_LAYERS[e];
     if (re?.test(layerId) && !out.includes(`element:${e}`)) out.push(`element:${e}`);
   }
+  const kind = streetKindOf(layerId);
+  if (kind && !out.includes(`street:${kind}`)) out.push(`street:${kind}`);
   for (const g of OVERLAY_GROUPS)
     if ("ids" in g && (g.ids as readonly string[]).includes(layerId)) out.push(`mark:${g.id}`);
   return out;
@@ -294,6 +330,8 @@ export function layerRows(
   const present = [
     ...groups.filter((g) => g !== "errors" && g !== "warnings").map((g) => `tool:${g}`),
     ...elements.map((e) => `element:${e}`),
+    // The street layout is drawn on every map tab of a project.
+    ...(helpers ? STREET_ROWS.map((r) => `street:${r}`) : []),
     ...(helpers ? HELPERS.map((h) => `helper:${h}`) : []),
     ...overlayIds.map((id) => `overlay:${id}`),
   ];
