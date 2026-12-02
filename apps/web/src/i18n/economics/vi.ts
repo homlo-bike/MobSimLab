@@ -899,4 +899,6 @@ export const economicsVi = {
   "apr.bc.noRange": "không có tập tham chiếu",
   "apr.bc.above": "Cao hơn mọi {mode} đã xây dựng trong tập tham chiếu",
   "apr.bc.below": "Thấp hơn mọi {mode} đã xây dựng trong tập tham chiếu",
+  "apr.in.input.contingency": "Dự phòng theo giai đoạn thiết kế (bảng chi phí)",
+  "apr.in.input.land": "Mua đất và tài sản (bảng chi phí)",
 } satisfies EconomicsMessages;

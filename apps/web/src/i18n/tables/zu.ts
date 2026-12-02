@@ -472,4 +472,10 @@ export const tablesZu = {
   "cost.stage.strategic": "Sesu",
   "cost.stage.concept": "Somqondo",
   "cost.stage.pre_tender": "Sangaphambi kwethenda",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Ukuthenga umhlaba nempahla",
+  "cost.x.landTrack": "Umhlaba eduze kuka-{name} ({km} km ngaphandle kwemihubhe namabhuloho)",
+  "cost.x.landStation": "Umhlaba ngaphansi kwesiteshi i-{name}",
+  "cost.note.landNoValue":
+    "Umhlaba okufanele uthengwe ushiywe ngaphandle kwezintambo zojantshi noma iziteshi ezingu-{count} ezimakiwe: inani lomhlaba alaziwa lapho. Nikeza isifunda sazo inani lomhlaba nesakhiwo kuthebhu ye-GIS, noma ulinde i-GDP ngomuntu ngamunye yezwe.",
 } satisfies TablesMessages;

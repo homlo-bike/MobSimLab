@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "ያልተጠበቀ ወጪ በንድፍ ደረጃ፣ ከጨረታ በፊት ደረጃ፦ የመሠረተ ልማቱ P90 ድርሻ",
     "appraisal.backcheck.boardings_per_route_km": "የተሳፋሪዎች ብዛት ማረጋገጫ፦ በተገነቡ ሥርዓቶች የሥራ ቀን በመስመር ኪ.ሜ መሳፈሮች (0፦ የማጣቀሻ ስብስብ የለም)",
     "appraisal.backcheck.boardings_per_vehicle": "የተሳፋሪዎች ብዛት ማረጋገጫ፦ በተገነቡ ሥርዓቶች የሥራ ቀን አገልግሎት ላይ ባለ ተሽከርካሪ መሳፈሮች (0፦ የማጣቀሻ ስብስብ የለም)",
-    "benefit.ridership.frequency_elasticity": "የተሳፋሪዎች ብዛት፦ የድግግሞሽ ተለዋዋጭነት (በመስመር ጉዞዎች ለውጥ የተሳፋሪዎቹ ለውጥ)"
+    "benefit.ridership.frequency_elasticity": "የተሳፋሪዎች ብዛት፦ የድግግሞሽ ተለዋዋጭነት (በመስመር ጉዞዎች ለውጥ የተሳፋሪዎቹ ለውጥ)",
+    "cost.land.width_double_m": "የመሬት እና ንብረት ግዢ፦ በሁለት ሐዲድ ዳር የሚገዛ የመሬት ስፋት",
+    "cost.land.width_single_m": "የመሬት እና ንብረት ግዢ፦ በአንድ ሐዲድ ዳር የሚገዛ የመሬት ስፋት",
+    "cost.land.compensation_share": "የመሬት እና ንብረት ግዢ፦ ከመሬት ዋጋ በላይ ሕንፃዎችና ሌላ ካሳ"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

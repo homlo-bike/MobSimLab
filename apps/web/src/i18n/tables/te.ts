@@ -459,4 +459,10 @@ export const tablesTe = {
   "cost.stage.strategic": "వ్యూహాత్మక",
   "cost.stage.concept": "భావన",
   "cost.stage.pre_tender": "టెండర్‌కు ముందు",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "భూమి మరియు ఆస్తి కొనుగోలు",
+  "cost.x.landTrack": "{name} వెంట భూమి (సొరంగాలు, వంతెనల వెలుపల {km} కి.మీ.)",
+  "cost.x.landStation": "{name} స్టేషన్ కింద భూమి",
+  "cost.note.landNoValue":
+    "గుర్తించిన {count} పట్టాలు లేదా స్టేషన్లకు కొనవలసిన భూమిని వదిలేశారు: అక్కడ భూమి విలువ తెలియదు. GIS ట్యాబ్‌లో వాటి ప్రాంతానికి భూమి మరియు భవన విలువ ఇవ్వండి, లేదా దేశ తలసరి GDP కోసం వేచి ఉండండి.",
 } satisfies TablesMessages;

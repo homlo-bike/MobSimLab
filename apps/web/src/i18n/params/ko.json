@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "설계 단계별 예비비, 입찰 전 단계: 기반 시설의 P90 비율",
     "appraisal.backcheck.boardings_per_route_km": "이용객 수 대조: 건설 완료 시스템의 평일 노선 km당 승차 수 (0: 참조 집합 없음)",
     "appraisal.backcheck.boardings_per_vehicle": "이용객 수 대조: 건설 완료 시스템의 평일 운행 차량당 승차 수 (0: 참조 집합 없음)",
-    "benefit.ridership.frequency_elasticity": "이용객 수: 빈도 탄력성 (노선의 운행 횟수 변화에 따른 이용객 변화)"
+    "benefit.ridership.frequency_elasticity": "이용객 수: 빈도 탄력성 (노선의 운행 횟수 변화에 따른 이용객 변화)",
+    "cost.land.width_double_m": "토지·부동산 매입: 복선을 따라 매입하는 토지의 폭",
+    "cost.land.width_single_m": "토지·부동산 매입: 단선을 따라 매입하는 토지의 폭",
+    "cost.land.compensation_share": "토지·부동산 매입: 토지 가치에 더하는 건물 및 기타 보상"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

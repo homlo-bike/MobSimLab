@@ -6,7 +6,6 @@ export const editorsPl = {
   "severity.warning": "Ostrzeżenie",
   "severity.info": "Uwaga",
   "severity.ok": "OK",
-
   "rail.title": "Kolej",
   "rail.modeForNew": "Środek transportu dla nowych stacji i torów",
   "rail.mode.long_distance_rail": "Kolej dalekobieżna",
@@ -282,7 +281,6 @@ export const editorsPl = {
   "rail.trackworkAt": "Nawierzchnia na skrzyżowaniu {id}",
   "rail.diamond": "Skrzyżowanie",
   "rail.turnSlip": "Obróć rozjazd krzyżowy",
-
   "rail.stationN": "Stacja {id}",
   "rail.line.title": "Połączenia",
   "rail.line.intro":
@@ -386,7 +384,6 @@ export const editorsPl = {
   "rail.access.shortAt": "{name}: peron {platform}, potrzeba {needed}",
   "rail.access.platformMm": "Peron {value} mm",
   "rail.access.floorMm": "Podłoga pociągu {value} mm",
-
   "rail.hint.select":
     "Kliknij stację, tor, rozjazd lub sygnalizator, aby go edytować. Przeciągaj stacje i punkty torów, aby je przesunąć; rozjazdy i sygnalizatory przeciągaj wzdłuż toru.",
   "rail.hint.station":
@@ -441,7 +438,6 @@ export const editorsPl = {
   "rail.handle.rotateHint": "Przeciągnij, aby obrócić stację",
   "rail.handle.leadHint": "Przeciągnij, aby wydłużyć lub skrócić prosty odcinek od połączenia",
   "rail.handle.moveHint": "Przeciągnij, aby przesunąć, kliknij, aby zaznaczyć",
-
   "rail.tools": "Narzędzia kolejowe",
   "rail.tool.select": "Zaznacz i przesuń",
   "rail.tool.station": "Stacja",
@@ -454,7 +450,6 @@ export const editorsPl = {
   "rail.osmUnauthorised": "Zaloguj się, aby wczytać istniejące linie kolejowe.",
   "rail.osmInvalidTile": "Nieprawidłowy kafelek",
   "rail.osmUnavailable": "Dane kolejowe OpenStreetMap są teraz niedostępne.",
-
   "street.kind.via": "Przez",
   "street.kind.viaTitle": "Punkt pośredni: tylko kształtuje trasę, bez pasażerów",
   "street.kind.stop": "Przystanek",
@@ -844,7 +839,6 @@ export const editorsPl = {
   "schematic.stationCount.few": "{count} stacje",
   "schematic.stationCount.many": "{count} stacji",
   "schematic.stationCount.other": "{count} stacji",
-
   "station.features": "Wyposażenie",
   "station.symbol.step_free": "Dostęp bez schodów",
   "station.symbol.ramp": "Pochylnia",
@@ -942,7 +936,6 @@ export const editorsPl = {
   "schematic.row.gradient": "Nachylenie między stacjami: średnie i najbardziej strome {step} m",
   "schematic.gradientMax": "maks. {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Hałas",
   "noise.showBand": "Pokaż pas hałasu",
   "noise.indicator": "Wskaźnik hałasu",
@@ -1685,7 +1678,6 @@ export const editorsPl = {
     "Wysokości z poziomów i ramp toru, względem poziomu ulicy (nie wczytano tu wysokości terenu).",
   "rail.profileLegend":
     "Ciągła: główka szyny. Przerywana: teren (Copernicus GLO-30, wygładzony). Wysokości z modelu powierzchni, ±4 m.",
-
   "walk.title": "Pieszo do przystanku",
   "walk.intro":
     "Jaka część obszaru wokół linii leży w krótkiej odległości pieszo od przystanku lub stacji, ulicami i ścieżkami, z oczekiwaniem na każdym przejściu z sygnalizacją.",
@@ -1754,4 +1746,7 @@ export const editorsPl = {
   "spacing.onFootHint":
     "Oblicz powyżej dostępność pieszą, aby dodać odległość pieszo między oznaczonymi przystankami.",
   "kit.savedWithProject": "Rysunek jest zapisywany razem z projektem.",
+  "rail.landToBuy": "Wymaga wykupu gruntu",
+  "rail.landToBuyHint":
+    "Tor biegnie poza drogami publicznymi: tabele kosztów dodają grunt wzdłuż niego (nie w tunelach ani na mostach) oraz pod stacjami, do których dociera na powierzchni, z odszkodowaniem za budynki.",
 } satisfies EditorMessages;

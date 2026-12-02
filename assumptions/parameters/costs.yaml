@@ -838,6 +838,67 @@
         the bias of early estimates (Flyvbjerg et al. found rail projects about 45 % over their
         estimates on average).
 
+- key: cost.land.width_double_m
+  label: "Land and property purchase: width of land bought along a double track"
+  group: Cost
+  unit: m
+  used_by:
+    - "construction cost: land and property purchase"
+  values:
+    - context:
+        mode: "*"
+      low: 12
+      central: 15
+      high: 20
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        Two tracks about 4 m apart, their structure gauge, drainage, fences and a service path on one side: about
+        12–15 m on level ground, more with embankments or cuttings. Counted only on tracks the planner marks as
+        needing land bought, and not in tunnels or on bridges.
+
+- key: cost.land.width_single_m
+  label: "Land and property purchase: width of land bought along a single track"
+  group: Cost
+  unit: m
+  used_by:
+    - "construction cost: land and property purchase"
+  values:
+    - context:
+        mode: "*"
+      low: 8
+      central: 10
+      high: 14
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        One track with its structure gauge, drainage, fences and a service path: about 4 m less than a double
+        track.
+
+- key: cost.land.compensation_share
+  label: "Land and property purchase: buildings and other compensation on top of the land value"
+  group: Cost
+  unit: share
+  used_by:
+    - "construction cost: land and property purchase"
+  values:
+    - context:
+        mode: "*"
+      low: 0.1
+      central: 0.15
+      high: 0.2
+      basis: cited
+      sources:
+        - kim-2020-cost-estimation
+      check: secondary
+      rationale: >-
+        Kim et al. (2020, p. 5): compensation for structures is about 10–20 % on top of the land cost in
+        feasibility studies.
+
 - key: cost.opex.vehicle_hour
   label: Road vehicle operating cost per vehicle-hour
   group: Cost

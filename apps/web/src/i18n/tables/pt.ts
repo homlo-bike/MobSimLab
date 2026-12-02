@@ -464,4 +464,10 @@ export const tablesPt = {
   "cost.stage.strategic": "Estratégica",
   "cost.stage.concept": "Conceito",
   "cost.stage.pre_tender": "Pré-concurso",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Compra de terrenos e imóveis",
+  "cost.x.landTrack": "Terreno ao longo de {name} ({km} km fora de túneis e pontes)",
+  "cost.x.landStation": "Terreno sob a estação {name}",
+  "cost.note.landNoValue":
+    "O terreno a comprar fica de fora em {count} vias ou estações marcadas: não se conhece ali o valor da terra. Dê à região delas um valor da terra e da edificação na aba SIG, ou espere o PIB per capita do país.",
 } satisfies TablesMessages;

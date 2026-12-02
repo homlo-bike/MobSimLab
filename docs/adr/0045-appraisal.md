@@ -131,6 +131,10 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    source to read). The run's totals are shared by the run's own boardings, so a line whose frequency did not
    change keeps its value. The benefit tables say the ridership is adjusted for frequency, not a full demand
    run. Runs made before this change carry no headways and are not adjusted; a new run replaces the estimate.
+   **Land (issue #333).** The cost tables' land and property purchase is a class of its own
+   (`Spending.land`, drawn as `input.land`): bought evenly over the construction years with the design stage's
+   uplift, never renewed, with no labour and nothing imported, and returned in full as residual value in the last
+   year. Its cost in the appraisal is therefore the discounted value of holding the land over the period.
    **Ridership back-check (issue #337).** Each shown line's weekday boardings (the forecast, before ramp-up and
    the forecast correction) are divided by its route-km and by its vehicles in service at the peak from the cost
    tables, and set against `appraisal.backcheck.boardings_per_route_km` and `boardings_per_vehicle` for its mode.

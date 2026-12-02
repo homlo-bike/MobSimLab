@@ -889,4 +889,6 @@ export const economicsHi = {
   "apr.bc.noRange": "कोई संदर्भ समूह नहीं",
   "apr.bc.above": "संदर्भ समूह के हर बने {mode} से ऊपर",
   "apr.bc.below": "संदर्भ समूह के हर बने {mode} से नीचे",
+  "apr.in.input.contingency": "डिज़ाइन चरण के अनुसार आकस्मिकता (लागत तालिकाएँ)",
+  "apr.in.input.land": "भूमि और संपत्ति की खरीद (लागत तालिकाएँ)",
 } satisfies EconomicsMessages;

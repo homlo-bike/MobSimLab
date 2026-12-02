@@ -918,4 +918,6 @@ export const economicsIt = {
   "apr.bc.noRange": "nessun insieme di riferimento",
   "apr.bc.above": "Sopra ogni {mode} realizzato dell’insieme di riferimento",
   "apr.bc.below": "Sotto ogni {mode} realizzato dell’insieme di riferimento",
+  "apr.in.input.contingency": "Imprevisti per fase di progetto (tabelle dei costi)",
+  "apr.in.input.land": "Acquisto di terreni e immobili (tabelle dei costi)",
 } satisfies EconomicsMessages;

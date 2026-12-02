@@ -6,7 +6,6 @@ export const editorsSw = {
   "severity.warning": "Onyo",
   "severity.info": "Dokezo",
   "severity.ok": "Sawa",
-
   "rail.title": "Reli",
   "rail.modeForNew": "Aina kwa stesheni na reli mpya",
   "rail.mode.long_distance_rail": "Miji mikubwa",
@@ -251,7 +250,6 @@ export const editorsSw = {
   "rail.trackworkAt": "Kazi ya reli kwenye kivuko {id}",
   "rail.diamond": "Almasi",
   "rail.turnSlip": "Geuza swichi ya kuteleza upande mwingine",
-
   "rail.stationN": "Stesheni {id}",
   "rail.line.title": "Njia za huduma",
   "rail.line.intro":
@@ -348,7 +346,6 @@ export const editorsSw = {
   "rail.access.shortAt": "{name}: jukwaa {platform}, linahitaji {needed}",
   "rail.access.platformMm": "Jukwaa mm {value}",
   "rail.access.floorMm": "Sakafu ya treni mm {value}",
-
   "rail.hint.select":
     "Bofya stesheni, reli, swichi au ishara kuihariri. Buruta stesheni na nukta za reli; buruta swichi au ishara kando ya reli yake.",
   "rail.hint.station": "Bofya kwenye ramani kuweka stesheni. Kisha iburute mahali pake na uizungushe.",
@@ -400,7 +397,6 @@ export const editorsSw = {
   "rail.handle.rotateHint": "Buruta kuzungusha stesheni",
   "rail.handle.leadHint": "Buruta kurefusha au kufupisha sehemu iliyonyooka kutoka kwenye muunganiko",
   "rail.handle.moveHint": "Buruta kusogeza; bofya kuchagua",
-
   "rail.tools": "Zana za reli",
   "rail.tool.select": "Chagua na sogeza",
   "rail.tool.station": "Stesheni",
@@ -413,7 +409,6 @@ export const editorsSw = {
   "rail.osmUnauthorised": "Ingia kupakia reli zilizopo.",
   "rail.osmInvalidTile": "Kigae batili",
   "rail.osmUnavailable": "Reli za OpenStreetMap hazipatikani kwa sasa.",
-
   "street.kind.via": "Kupitia",
   "street.kind.viaTitle": "Nukta ya kupitia: huunda njia, hakuna abiria",
   "street.kind.stop": "Kituo",
@@ -801,7 +796,6 @@ export const editorsSw = {
   "schematic.count.other": "njia {count}",
   "schematic.stationCount.one": "kituo {count}",
   "schematic.stationCount.other": "vituo {count}",
-
   "station.features": "Huduma",
   "station.symbol.step_free": "Kuingia bila ngazi",
   "station.symbol.ramp": "Njia ya mteremko",
@@ -898,7 +892,6 @@ export const editorsSw = {
   "schematic.row.gradient": "Mwinuko kati ya stesheni: wastani na m {step} zenye mwinuko zaidi",
   "schematic.gradientMax": "juu {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Kelele",
   "noise.showBand": "Onyesha ukanda wa kelele",
   "noise.indicator": "Kiashiria cha kelele",
@@ -1624,7 +1617,6 @@ export const editorsSw = {
     "Urefu kutoka kwa viwango na miteremko ya njia, ukilinganisha na usawa wa barabara (urefu wa ardhi haujapakiwa hapa).",
   "rail.profileLegend":
     "Mstari kamili: juu ya reli. Mistari mifupi: ardhi (Copernicus GLO-30, iliyolainishwa). Miinuko kutoka modeli ya uso, ±4 m.",
-
   "walk.title": "Kutembea hadi kituo",
   "walk.intro":
     "Ni kiasi gani cha eneo karibu na njia kilicho umbali mfupi wa kutembea kutoka kituo, kupitia barabara na njia za waenda kwa miguu, pamoja na kusubiri kwenye kila kivuko chenye taa.",
@@ -1693,4 +1685,7 @@ export const editorsSw = {
   "spacing.onFootHint":
     "Kokotoa ufikiaji kwa miguu hapo juu ili kuongeza umbali wa kutembea kati ya vituo vilivyowekwa alama.",
   "kit.savedWithProject": "Mchoro huhifadhiwa pamoja na mradi.",
+  "rail.landToBuy": "Inahitaji ardhi inunuliwe",
+  "rail.landToBuyHint":
+    "Reli inapita nje ya barabara za umma: majedwali ya gharama huongeza ardhi kando yake (si kwenye vichuguu wala madarajani) na chini ya stesheni inazofikia juu ya ardhi, pamoja na fidia kwa majengo.",
 } satisfies EditorMessages;

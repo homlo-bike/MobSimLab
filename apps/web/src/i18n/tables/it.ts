@@ -468,4 +468,10 @@ export const tablesIt = {
   "cost.stage.strategic": "Strategica",
   "cost.stage.concept": "Concetto",
   "cost.stage.pre_tender": "Pre-gara",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Acquisto di terreni e immobili",
+  "cost.x.landTrack": "Terreno lungo {name} ({km} km fuori da gallerie e ponti)",
+  "cost.x.landStation": "Terreno sotto la stazione {name}",
+  "cost.note.landNoValue":
+    "Il terreno da acquistare è escluso per {count} binari o stazioni contrassegnati: lì non si conosce il valore del terreno. Assegna alla loro regione un valore di terreno e fabbricati nella scheda GIS, oppure attendi il PIL pro capite del paese.",
 } satisfies TablesMessages;

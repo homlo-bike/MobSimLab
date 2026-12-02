@@ -450,4 +450,10 @@ export const tablesZh = {
   "cost.stage.strategic": "战略",
   "cost.stage.concept": "概念",
   "cost.stage.pre_tender": "招标前",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "土地和房产购置",
+  "cost.x.landTrack": "{name} 沿线土地（隧道和桥梁之外 {km} 公里）",
+  "cost.x.landStation": "{name} 站下的土地",
+  "cost.note.landNoValue":
+    "已标记的 {count} 条轨道或车站未计入需购买的土地：那里的土地价值未知。请在 GIS 选项卡中为其所在区域设置土地和建筑价值，或等待该国的人均 GDP。",
 } satisfies TablesMessages;

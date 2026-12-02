@@ -915,4 +915,6 @@ export const economicsZu = {
   "apr.bc.noRange": "alikho iseti yokubhekisela",
   "apr.bc.above": "Ngaphezu kwanoma yiluphi {mode} olwakhiwe esethini lokubhekisela",
   "apr.bc.below": "Ngaphansi kwanoma yiluphi {mode} olwakhiwe esethini lokubhekisela",
+  "apr.in.input.contingency": "Okungalindelekile ngokwesigaba sokuklama (amathebula ezindleko)",
+  "apr.in.input.land": "Ukuthenga umhlaba nempahla (amathebula ezindleko)",
 } satisfies EconomicsMessages;

@@ -6,7 +6,6 @@ export const editorsHi = {
   "severity.warning": "चेतावनी",
   "severity.info": "सूचना",
   "severity.ok": "ठीक",
-
   "rail.title": "रेलवे",
   "rail.modeForNew": "नए स्टेशनों और पटरियों के लिए साधन",
   "rail.mode.long_distance_rail": "अंतर-शहरी",
@@ -249,7 +248,6 @@ export const editorsHi = {
   "rail.trackworkAt": "क्रॉसिंग {id} पर पटरी कार्य",
   "rail.diamond": "डायमंड",
   "rail.turnSlip": "स्लिप स्विच को दूसरी ओर मोड़ें",
-
   "rail.stationN": "स्टेशन {id}",
   "rail.line.title": "सेवा लाइनें",
   "rail.line.intro":
@@ -346,7 +344,6 @@ export const editorsHi = {
   "rail.access.shortAt": "{name}: प्लेटफ़ॉर्म {platform}, चाहिए {needed}",
   "rail.access.platformMm": "प्लेटफ़ॉर्म {value} मिमी",
   "rail.access.floorMm": "ट्रेन फ़र्श {value} मिमी",
-
   "rail.hint.select":
     "संपादित करने के लिए स्टेशन, पटरी, स्विच या सिग्नल पर क्लिक करें। स्टेशनों और पटरी के बिंदुओं को खींचें; स्विच या सिग्नल को उसकी पटरी पर खींचें।",
   "rail.hint.station": "स्टेशन रखने के लिए मानचित्र पर क्लिक करें। फिर उसे जगह पर खींचें और घुमाएँ।",
@@ -398,7 +395,6 @@ export const editorsHi = {
   "rail.handle.rotateHint": "स्टेशन घुमाने के लिए खींचें",
   "rail.handle.leadHint": "जोड़ से सीधे हिस्से को लंबा या छोटा करने के लिए खींचें",
   "rail.handle.moveHint": "खिसकाने के लिए खींचें; चुनने के लिए क्लिक करें",
-
   "rail.tools": "रेलवे टूल",
   "rail.tool.select": "चुनें और खिसकाएँ",
   "rail.tool.station": "स्टेशन",
@@ -411,7 +407,6 @@ export const editorsHi = {
   "rail.osmUnauthorised": "मौजूदा रेलवे लोड करने के लिए साइन इन करें।",
   "rail.osmInvalidTile": "अमान्य टाइल",
   "rail.osmUnavailable": "OpenStreetMap रेलवे अभी उपलब्ध नहीं हैं।",
-
   "street.kind.via": "होकर",
   "street.kind.viaTitle": "मार्ग बिंदु: मार्ग को आकार देता है, कोई यात्री नहीं",
   "street.kind.stop": "स्टॉप",
@@ -790,7 +785,6 @@ export const editorsHi = {
   "schematic.count.other": "{count} लाइनें",
   "schematic.stationCount.one": "{count} स्टेशन",
   "schematic.stationCount.other": "{count} स्टेशन",
-
   "station.features": "सुविधाएँ",
   "station.symbol.step_free": "बिना सीढ़ी पहुँच",
   "station.symbol.ramp": "रैंप",
@@ -885,7 +879,6 @@ export const editorsHi = {
   "schematic.row.gradient": "स्टेशनों के बीच ढलान: औसत और सबसे खड़ी {step} मी",
   "schematic.gradientMax": "अधिकतम {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "शोर",
   "noise.showBand": "शोर पट्टी दिखाएँ",
   "noise.indicator": "शोर संकेतक",
@@ -1601,7 +1594,6 @@ export const editorsHi = {
     "पटरी के स्तरों और ढलानों से ऊँचाइयाँ, सड़क स्तर के सापेक्ष (यहाँ भू-भाग की ऊँचाइयाँ लोड नहीं हुईं)।",
   "rail.profileLegend":
     "ठोस: रेल का ऊपरी भाग। डैश: ज़मीन (Copernicus GLO-30, समतल किया)। ऊँचाइयाँ सतह मॉडल से, ±4 मी।",
-
   "walk.title": "स्टॉप तक पैदल",
   "walk.intro":
     "लाइनों के आसपास के क्षेत्र का कितना हिस्सा सड़कों और फुटपाथों से किसी स्टॉप या स्टेशन तक थोड़ी पैदल दूरी पर है, हर सिग्नल वाले क्रॉसिंग पर प्रतीक्षा सहित।",
@@ -1668,4 +1660,7 @@ export const editorsHi = {
   "spacing.straight": "स्टेशनों के बीच सीधी रेखा में मापा गया।",
   "spacing.onFootHint": "चिह्नित स्टॉपों के बीच पैदल दूरी जोड़ने के लिए ऊपर पैदल कवरेज की गणना करें।",
   "kit.savedWithProject": "ड्रॉइंग परियोजना के साथ सहेजी जाती है।",
+  "rail.landToBuy": "भूमि खरीदनी है",
+  "rail.landToBuyHint":
+    "पटरी सार्वजनिक सड़कों के बाहर चलती है: लागत तालिकाएँ उसके साथ की भूमि (सुरंगों में या पुलों पर नहीं) और उन स्टेशनों के नीचे की भूमि जोड़ती हैं जिन तक वह ज़मीन के ऊपर पहुँचती है, इमारतों के मुआवज़े के साथ।",
 } satisfies EditorMessages;

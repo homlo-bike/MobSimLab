@@ -1,4 +1,7 @@
 import { trackStep } from "../../projects/calcProgress";
+import { type BenefitIndicators, type BenefitsApi, benefitsApi, countryFigures } from "../benefits/data";
+import type { Region } from "../benefits/regions";
+import { landValueAt } from "./land";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { loadRailEngine } from "../railways/engine";
 import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
@@ -86,9 +89,15 @@ interface Props {
   loadRail?: RailEngineLoader;
   fetchHeights?: HeightsFetcher;
   api?: EconomyApi;
+  /** The GIS tab's regions, whose land and building values price the land to buy (#333). */
+  regions?: readonly Region[];
+  /** The country's GDP per person for the land to buy where no region gives a value; tests inject it. */
+  landApi?: Pick<BenefitsApi, "indicators">;
 }
 
 const DEFAULT_API = economyApi();
+const DEFAULT_LAND_API = benefitsApi();
+const NO_REGIONS: readonly Region[] = [];
 const BASE_YEAR = libraryValue("cost.price_base_year", "*")[1];
 
 /** Purpose: a mode's name in the language on screen, for code outside a component (see `useModeLabel`). */
@@ -157,6 +166,8 @@ export function CostTables({
   api = DEFAULT_API,
   results = null,
   canSave = false,
+  regions = NO_REGIONS,
+  landApi = DEFAULT_LAND_API,
 }: Props) {
   const { t, language } = useI18n();
   const modeLabel = useModeLabel();
@@ -257,6 +268,24 @@ export function CostTables({
     () => ferryLines(pluginLines, undefined, plugins, prefs),
     [pluginLines, plugins, prefs],
   );
+  // Land to buy (#333): only when the planner marks a track, the country's GDP per person for the fallback.
+  const wantsLand = !!railway?.tracks.some((x) => x.land);
+  const [landInd, setLandInd] = useState<BenefitIndicators | null>(null);
+  useEffect(() => {
+    if (!wantsLand || !code) return;
+    let live = true;
+    landApi
+      .indicators(code)
+      .then((v) => live && setLandInd(v))
+      .catch(() => live && setLandInd(null));
+    return () => {
+      live = false;
+    };
+  }, [wantsLand, code, landApi]);
+  const landValue = useMemo(
+    () => (wantsLand ? landValueAt(regions, countryFigures(landInd, conv.rate).gdpPerCapita, prefs) : null),
+    [wantsLand, regions, landInd, conv.rate, prefs],
+  );
   const est = useMemo(
     () =>
       estimate({
@@ -269,8 +298,9 @@ export function CostTables({
         ropeways,
         ferries,
         t,
+        landValueAt: landValue,
       }),
-    [railway, rail, streetLines, prefs, prices, ropeways, ferries, t],
+    [railway, rail, streetLines, prefs, prices, ropeways, ferries, t, landValue],
   );
   // The appraisal waits for the country's figures and the railway's publication, so it never shows interim
   // numbers (another currency, a shorter timeline) that change a moment later.

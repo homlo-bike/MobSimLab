@@ -901,4 +901,6 @@ export const economicsId = {
   "apr.bc.noRange": "tidak ada himpunan acuan",
   "apr.bc.above": "Di atas setiap {mode} terbangun dalam himpunan acuan",
   "apr.bc.below": "Di bawah setiap {mode} terbangun dalam himpunan acuan",
+  "apr.in.input.contingency": "Kontingensi menurut tahap desain (tabel biaya)",
+  "apr.in.input.land": "Pembelian tanah dan properti (tabel biaya)",
 } satisfies EconomicsMessages;

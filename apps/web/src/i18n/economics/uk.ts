@@ -923,4 +923,6 @@ export const economicsUk = {
   "apr.bc.noRange": "немає референтного набору",
   "apr.bc.above": "Вище за всі побудовані системи {mode} у референтному наборі",
   "apr.bc.below": "Нижче за всі побудовані системи {mode} у референтному наборі",
+  "apr.in.input.contingency": "Непередбачені витрати за етапами проєктування (таблиці витрат)",
+  "apr.in.input.land": "Викуп землі та нерухомості (таблиці витрат)",
 } satisfies EconomicsMessages;

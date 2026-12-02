@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { landValueAt } from "../src/features/costs/land";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CostTables, fmtMoney } from "../src/features/costs/CostTables";
 import { currencyOf } from "../src/features/costs/currencies";
@@ -288,6 +289,72 @@ describe("estimate", () => {
     expect(v("cost.civil.refurbish_structure_per_km")[1]).toBeLessThan(
       v("cost.civil.cut_and_cover_per_km")[1],
     );
+  });
+
+  it("buys the land along a marked track and under its stations above ground (#333)", () => {
+    const view = railView();
+    view.tracks[0]!.centre = [
+      [4.9, 52.37],
+      [4.92, 52.37],
+    ];
+    view.stations[0] = { ...view.stations[0]!, name: "West", box_length_m: 120, box_width_m: 20 } as never;
+    view.stations[1] = { ...view.stations[1]!, name: "East", box_length_m: 120, box_width_m: 20 } as never;
+    const run = (land: boolean, valueAt?: () => [number, number, number] | null) =>
+      estimate({
+        railway: railway(land ? { land: true } : {}),
+        view,
+        reports: { M1: REPORT },
+        streetLines: [],
+        prefs: {},
+        prices: UNIT,
+        landValueAt: valueAt,
+      });
+    const value = () => [800, 1000, 1500] as [number, number, number];
+    const e = run(true, value);
+    const land = e.items.filter((x) => x.category === "land");
+    // 0.5 km at street level and 0.2 km of ramp, not the 1.3 km in tunnel: 700 m × 15 m.
+    const track = land.find((x) => x.label.startsWith("Land along Main"))!;
+    expect(track.quantity).toBeCloseTo(10_500);
+    // The land value plus 15 % for buildings and other compensation (Kim et al. 2020).
+    expect(track.amount[1]).toBeCloseTo(10_500 * 1000 * 1.15);
+    expect(track.amount[0]).toBeCloseTo(12 * 700 * 800 * 1.1);
+    expect(track.amount[2]).toBeCloseTo(20 * 700 * 1500 * 1.2);
+    // The station at street level is bought, the deep one is not.
+    const stations = land.filter((x) => x.label.startsWith("Land under station"));
+    expect(stations.map((x) => x.label)).toEqual(["Land under station West"]);
+    expect(stations[0]!.amount[1]).toBeCloseTo(2400 * 1000 * 1.15);
+    // Land gets no design, contingency or upkeep share, and nothing changes without a marked track.
+    const plain = run(false, value);
+    const cat = (x: typeof e, c: string) =>
+      sum(x.items.filter((i) => i.category === c).map((i) => i.amount))[1];
+    expect(cat(e, "engineering")).toBeCloseTo(cat(plain, "engineering"));
+    expect(cat(e, "contingency")).toBeCloseTo(cat(plain, "contingency"));
+    expect(plain.items.some((x) => x.category === "land")).toBe(false);
+    // Without a value of land, the land is left out and a note says so.
+    const unknown = run(true, () => null);
+    expect(unknown.items.some((x) => x.category === "land")).toBe(false);
+    expect(unknown.notes.at(-1)).toMatch(/^Land to buy is left out for 2 marked tracks or stations/);
+  });
+
+  it("values land from the region's land value, else GDP per person × the benefit tables' ratio (#333)", () => {
+    const ring: [number, number][] = [
+      [4.8, 52.3],
+      [5.0, 52.3],
+      [5.0, 52.4],
+      [4.8, 52.4],
+      [4.8, 52.3],
+    ];
+    const region = (values: Record<string, number>) =>
+      [{ id: "r", name: "R", ring, source: "drawn", values }] as never;
+    expect(landValueAt(region({ landValuePerM2: 3000 }), 20_000, undefined)([4.9, 52.37])).toEqual([
+      3000, 3000, 3000,
+    ]);
+    // The library's 0.03, 0.07 and 0.15 of GDP per person.
+    const fallback = landValueAt(region({}), 20_000, undefined)([4.9, 52.37])!;
+    expect(fallback[0]).toBeCloseTo(600);
+    expect(fallback[1]).toBeCloseTo(1400);
+    expect(fallback[2]).toBeCloseTo(3000);
+    expect(landValueAt([], null, undefined)([4.9, 52.37])).toBeNull();
   });
 
   it("measures a rail line along the track when the timetable planner has run it", () => {

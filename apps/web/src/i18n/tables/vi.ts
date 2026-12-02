@@ -457,4 +457,10 @@ export const tablesVi = {
   "cost.stage.strategic": "Chiến lược",
   "cost.stage.concept": "Ý tưởng",
   "cost.stage.pre_tender": "Trước đấu thầu",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Mua đất và tài sản",
+  "cost.x.landTrack": "Đất dọc theo {name} ({km} km ngoài hầm và cầu)",
+  "cost.x.landStation": "Đất dưới ga {name}",
+  "cost.note.landNoValue":
+    "Đất cần mua bị bỏ qua cho {count} đường ray hoặc ga đã đánh dấu: ở đó chưa biết giá trị đất. Hãy gán cho vùng của chúng giá trị đất và công trình trong tab GIS, hoặc chờ GDP bình quân đầu người của quốc gia.",
 } satisfies TablesMessages;

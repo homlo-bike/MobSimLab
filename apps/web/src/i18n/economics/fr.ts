@@ -926,4 +926,6 @@ export const economicsFr = {
   "apr.bc.noRange": "aucun ensemble de référence",
   "apr.bc.above": "Au-dessus de tous les {mode} construits de l’ensemble de référence",
   "apr.bc.below": "En dessous de tous les {mode} construits de l’ensemble de référence",
+  "apr.in.input.contingency": "Aléas par étape de conception (tableaux des coûts)",
+  "apr.in.input.land": "Acquisition de terrains et de biens (tableaux des coûts)",
 } satisfies EconomicsMessages;

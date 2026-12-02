@@ -3024,6 +3024,30 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.1 | 0.25 | 0.45 | documented | unverified | [flyvbjerg-2003](#src-flyvbjerg-2003), [mobsimlab-derivation](#src-mobsimlab-derivation) | An allowance for the known risks of the estimate itself (quantities, ground, prices); 25 % is a usual planning allowance. The appraisal adds its own optimism bias uplift by design stage for the bias of early estimates (Flyvbjerg et al. found rail projects about 45 % over their estimates on average). |
 
+### Land and property purchase: width of land bought along a double track
+
+`cost.land.width_double_m` · unit: m · used by: construction cost: land and property purchase
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 12 | 15 | 20 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Two tracks about 4 m apart, their structure gauge, drainage, fences and a service path on one side: about 12–15 m on level ground, more with embankments or cuttings. Counted only on tracks the planner marks as needing land bought, and not in tunnels or on bridges. |
+
+### Land and property purchase: width of land bought along a single track
+
+`cost.land.width_single_m` · unit: m · used by: construction cost: land and property purchase
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 8 | 10 | 14 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | One track with its structure gauge, drainage, fences and a service path: about 4 m less than a double track. |
+
+### Land and property purchase: buildings and other compensation on top of the land value
+
+`cost.land.compensation_share` · unit: share · used by: construction cost: land and property purchase
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.1 | 0.15 | 0.2 | cited | secondary | [kim-2020-cost-estimation](#src-kim-2020-cost-estimation) | Kim et al. (2020, p. 5): compensation for structures is about 10–20 % on top of the land cost in feasibility studies. |
+
 ### Road vehicle operating cost per vehicle-hour
 
 `cost.opex.vehicle_hour` · unit: US$ per hour (2023, PPP) · used by: operating cost: service
@@ -5122,6 +5146,7 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-poole-samuel-2011"></a>`poole-samuel-2011` | [Poole, R. W., Samuel, P. (2011): Transportation mega-projects and risk (Reason Foundation policy brief), p. 9: rail ridership 39 % below forecast on average, costs 45 % over](https://reason.org/) | free | © Reason Foundation; numbers cited as facts | 2026-12-01 | none |
 | <a id="src-arndt-2009-texas-rail"></a>`arndt-2009-texas-rail` | [Arndt, J. C. et al. (2009): Transportation, social and economic impacts of light and commuter rail (Texas Transportation Institute report 0-5652-1): Houston light rail ridership p. 90, San Diego Coaster p. 33](https://tti.tamu.edu/) | free | Public report of the Texas Department of Transportation; numbers cited as facts | 2026-12-01 | none |
 | <a id="src-levinson-fundamentals"></a>`levinson-fundamentals` | [Levinson, D. and colleagues: Fundamentals of Transportation (LibreTexts), 4.1 Transit demand, p. 106: elasticities of transit ridership (fare −0.3, frequency +0.5, travel time −0.6, waiting time −1.2)](https://eng.libretexts.org/) | free | free to read; see the book's licence page | 2026-12-01 | none |
+| <a id="src-kim-2020-cost-estimation"></a>`kim-2020-cost-estimation` | [Kim and colleagues (2020): Cost estimation methods in feasibility studies on eco-friendly transportation facilities, p. 5: compensation for structures about 10–20 % on top of the land cost](https://scholar.google.com/scholar?q=Cost+Estimation+Methods+in+Feasibility+Studies+on+Eco-Friendly+Transportation+Facilities) | free | free to read | 2026-12-01 | none |
 | <a id="src-kogdenko-2011"></a>`kogdenko-2011` | [Kogdenko (2011): Successfulness of bus rapid transit systems in Asia, ex-post evaluation, pp. 44, 53, 61–62: boardings per route-km a day of the Jakarta, Beijing and Delhi BRT](https://scholar.google.com/scholar?q=Kogdenko+Successfulness+of+bus+rapid+transit+systems+in+Asia) | free | © the author; free to read | 2026-12-01 | none |
 | <a id="src-sida-2006-dhaka-brtc"></a>`sida-2006-dhaka-brtc` | [Sida Evaluation 06/38 (2006): BRTC bus project in Dhaka, p. 21: boardings per bus a day](https://www.sida.se/) | free | © Sida; free to read | 2026-12-01 | none |
 | <a id="src-tan-makwasha-2010"></a>`tan-makwasha-2010` | [Tan, F., Makwasha, T. (2010): 'Best practice' cost estimation in land transport infrastructure projects, Australasian Transport Research Forum, table 2 p. 8: contingency at P50 and P90 by project stage (Evans & Peck)](https://australasiantransportresearchforum.org.au/) | free | © the authors; free to read | 2026-12-01 | none |

@@ -636,6 +636,8 @@ export const economicsEn = {
   "apr.ratesByGuide":
     "Which guide uses which rate. UK Green Book and TAG: 3.0 % (2.5 % after year 30, 2.25 % after year 75). EU guide: 3 %, cohesion countries 5 %. World Bank: 6 %. Asian Development Bank: 9 % (social projects 6 %). US DOT: 7 %. The standard tests show the result at 5 %, 7 % and 9 %.",
   "apr.in.input.capex": "Construction cost (cost tables)",
+  "apr.in.input.contingency": "Contingency by design stage (cost tables)",
+  "apr.in.input.land": "Land and property purchase (cost tables)",
   "apr.in.input.opex": "Operating cost (cost tables)",
   "apr.in.ridership": "Ridership (benefit tables / demand run)",
   "apr.in.input.gdp": "GDP growth from agglomeration (benefit tables)",

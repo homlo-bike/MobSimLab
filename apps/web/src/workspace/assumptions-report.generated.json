@@ -397,6 +397,12 @@
    "url": "https://kth.diva-portal.org/",
    "access": "free"
   },
+  "kim-2020-cost-estimation": {
+   "title": "Kim and colleagues (2020): Cost estimation methods in feasibility studies on eco-friendly transportation facilities, p. 5: compensation for structures about 10–20 % on top of the land cost",
+   "publisher": "the authors (the PDF in the project's Studies folder)",
+   "url": "https://scholar.google.com/scholar?q=Cost+Estimation+Methods+in+Feasibility+Studies+on+Eco-Friendly+Transportation+Facilities",
+   "access": "free"
+  },
   "kogdenko-2011": {
    "title": "Kogdenko (2011): Successfulness of bus rapid transit systems in Asia, ex-post evaluation, pp. 44, 53, 61–62: boardings per route-km a day of the Jakarta, Beijing and Delhi BRT",
    "publisher": "the author (the PDF in the project's Studies folder, o11013.pdf)",
@@ -5980,6 +5986,60 @@
       "mobsimlab-derivation"
      ],
      "rationale": "An allowance for the known risks of the estimate itself (quantities, ground, prices); 25 % is a usual planning allowance. The appraisal adds its own optimism bias uplift by design stage for the bias of early estimates (Flyvbjerg et al. found rail projects about 45 % over their estimates on average)."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "cost.land.width_double_m": {
+   "used_by": [
+    "construction cost: land and property purchase"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Two tracks about 4 m apart, their structure gauge, drainage, fences and a service path on one side: about 12–15 m on level ground, more with embankments or cuttings. Counted only on tracks the planner marks as needing land bought, and not in tunnels or on bridges."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "cost.land.width_single_m": {
+   "used_by": [
+    "construction cost: land and property purchase"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "One track with its structure gauge, drainage, fences and a service path: about 4 m less than a double track."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "cost.land.compensation_share": {
+   "used_by": [
+    "construction cost: land and property purchase"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "kim-2020-cost-estimation"
+     ],
+     "rationale": "Kim et al. (2020, p. 5): compensation for structures is about 10–20 % on top of the land cost in feasibility studies."
     }
    ],
    "modes": {

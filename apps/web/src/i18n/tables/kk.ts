@@ -461,4 +461,10 @@ export const tablesKk = {
   "cost.stage.strategic": "Стратегиялық",
   "cost.stage.concept": "Тұжырымдама",
   "cost.stage.pre_tender": "Тендерге дейін",
+  "cost.unit.m2": "м²",
+  "cost.cat.land": "Жер мен мүлікті сатып алу",
+  "cost.x.landTrack": "{name} бойындағы жер (тоннельдер мен көпірлерден тыс {km} км)",
+  "cost.x.landStation": "{name} станциясының астындағы жер",
+  "cost.note.landNoValue":
+    "Белгіленген {count} жолда немесе станцияда сатып алынатын жер есепке алынбады: онда жердің құны белгісіз. GIS қойындысында олардың аймағына жер мен ғимарат құнын беріңіз немесе елдің жан басына шаққандағы ЖІӨ-сін күтіңіз.",
 } satisfies TablesMessages;

@@ -466,4 +466,10 @@ export const tablesDe = {
   "cost.stage.strategic": "Strategisch",
   "cost.stage.concept": "Konzept",
   "cost.stage.pre_tender": "Vor der Ausschreibung",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Grund- und Immobilienerwerb",
+  "cost.x.landTrack": "Grund entlang {name} ({km} km außerhalb von Tunneln und Brücken)",
+  "cost.x.landStation": "Grund unter Station {name}",
+  "cost.note.landNoValue":
+    "Der Grunderwerb entfällt für {count} markierte Gleise oder Stationen: Dort ist kein Bodenwert bekannt. Geben Sie ihrer Region im GIS-Tab einen Boden- und Gebäudewert oder warten Sie auf das BIP pro Kopf des Landes.",
 } satisfies TablesMessages;

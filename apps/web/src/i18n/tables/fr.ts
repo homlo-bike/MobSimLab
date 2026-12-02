@@ -471,4 +471,10 @@ export const tablesFr = {
   "cost.stage.strategic": "Stratégique",
   "cost.stage.concept": "Concept",
   "cost.stage.pre_tender": "Avant appel d’offres",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Acquisition de terrains et de biens",
+  "cost.x.landTrack": "Terrain le long de {name} ({km} km hors tunnels et ponts)",
+  "cost.x.landStation": "Terrain sous la gare {name}",
+  "cost.note.landNoValue":
+    "Les terrains à acquérir sont laissés de côté pour {count} voies ou gares marquées : la valeur du terrain y est inconnue. Donnez à leur région une valeur du terrain et du bâti dans l’onglet SIG, ou attendez le PIB par habitant du pays.",
 } satisfies TablesMessages;

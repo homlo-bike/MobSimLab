@@ -341,7 +341,8 @@
     "9c60fcce": "penilaian: upah bayangan",
     "804dea0a": "biaya konstruksi: kontingensi",
     "7b28c03a": "penilaian: pemeriksaan jumlah penumpang",
-    "f09e4e51": "jumlah penumpang proses permintaan: jalur yang jadwalnya berubah sejak proses itu"
+    "f09e4e51": "jumlah penumpang proses permintaan: jalur yang jadwalnya berubah sejak proses itu",
+    "7cec7f07": "biaya pembangunan: pembelian tanah dan properti"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1211,6 +1212,9 @@
     "e89e4136": "Belum ada himpunan acuan dari sistem terbangun yang dibaca untuk moda ini, sehingga jalurnya tidak menampilkan pemeriksaan. Masukkan nilai rendah dan tinggi dari sistem terbangun yang serupa proyek untuk memeriksa jalurnya.",
     "56506abe": "Kogdenko (2011, hlm. 44, 53, 61–62): sekitar 1.800 naik penumpang per km rute per hari di Jakarta, 2.900 di Beijing, dan 8.300 di Delhi. Nilai rendah dan tinggi adalah yang terendah dan tertinggi dari tiga sistem itu, bukan rentang statistik; hasil di luarnya tidak menyerupai sistem mana pun dalam himpunan acuan, bukan salah.",
     "b377f525": "Sida Evaluation 06/38 (2006, hlm. 21): sekitar 950 naik penumpang per bus per hari pada bus BRTC di Dhaka. Ini satu sistem, jadi nilai rendah dan tinggi adalah nilai itu: lebarkan dengan sistem yang serupa proyek.",
-    "00f8dc73": "Levinson dan rekan, Fundamentals of Transportation, 4.1 Transit demand, hlm. 106, memberi +0,5 untuk frekuensi layanan, di samping −0,3 untuk tarif. Nilai rendah dan tinggi adalah perkiraan sebaran dan tidak dibaca dari sumber (TCRP Report 95 adalah sumber primer yang perlu dibaca). Jalur yang keberangkatan hari kerjanya berubah sejak proses permintaan mendapat jumlah penumpangnya × (keberangkatan sekarang / keberangkatan dalam proses) ^ elastisitas, sampai model permintaan dijalankan lagi."
+    "00f8dc73": "Levinson dan rekan, Fundamentals of Transportation, 4.1 Transit demand, hlm. 106, memberi +0,5 untuk frekuensi layanan, di samping −0,3 untuk tarif. Nilai rendah dan tinggi adalah perkiraan sebaran dan tidak dibaca dari sumber (TCRP Report 95 adalah sumber primer yang perlu dibaca). Jalur yang keberangkatan hari kerjanya berubah sejak proses permintaan mendapat jumlah penumpangnya × (keberangkatan sekarang / keberangkatan dalam proses) ^ elastisitas, sampai model permintaan dijalankan lagi.",
+    "f540908e": "Dua rel berjarak sekitar 4 m, ruang bebas bangunannya, drainase, pagar, dan jalan servis di satu sisi: sekitar 12–15 m di tanah datar, lebih besar dengan tanggul atau galian. Dihitung hanya pada rel yang ditandai perencana sebagai perlu beli tanah, dan bukan di terowongan atau di jembatan.",
+    "c206aff8": "Satu rel dengan ruang bebas bangunan, drainase, pagar, dan jalan servis: sekitar 4 m lebih sempit daripada rel ganda.",
+    "cab2a156": "Kim et al. (2020, hlm. 5): kompensasi untuk bangunan sekitar 10–20 % di atas biaya tanah dalam studi kelayakan."
   }
 }

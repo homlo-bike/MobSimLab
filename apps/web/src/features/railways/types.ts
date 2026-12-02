@@ -104,6 +104,11 @@ export interface Track {
    * level are costed as refurbished, not new; absent = new.
    */
   existing?: boolean;
+  /**
+   * The track runs outside public roads and needs land bought (cost estimate, #333): the land along it and
+   * under the stations it reaches above ground is costed; absent = no land to buy.
+   */
+  land?: boolean;
   lead_start_m: number;
   lead_end_m: number;
   radius_start_m?: number | null;

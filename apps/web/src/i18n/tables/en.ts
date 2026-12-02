@@ -340,6 +340,12 @@ export const tablesEn = {
 
   // Units of cost items.
   "cost.unit.km": "km",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Land and property purchase",
+  "cost.x.landTrack": "Land along {name} ({km} km outside tunnels and bridges)",
+  "cost.x.landStation": "Land under station {name}",
+  "cost.note.landNoValue":
+    "Land to buy is left out for {count} marked tracks or stations: no value of land is known there. Give their region a land and building value in the GIS tab, or wait for the country's GDP per person.",
   "cost.unit.each": "each",
   "cost.unit.trains": "trains",
   "cost.unit.trainHours": "train-h / year",

@@ -922,4 +922,6 @@ export const economicsDe = {
   "apr.bc.noRange": "keine Vergleichsmenge",
   "apr.bc.above": "Über jedem gebauten {mode} der Vergleichsmenge",
   "apr.bc.below": "Unter jedem gebauten {mode} der Vergleichsmenge",
+  "apr.in.input.contingency": "Reserve für Unvorhergesehenes nach Planungsstufe (Kostentabellen)",
+  "apr.in.input.land": "Grund- und Immobilienerwerb (Kostentabellen)",
 } satisfies EconomicsMessages;

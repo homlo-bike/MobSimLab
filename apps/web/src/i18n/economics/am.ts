@@ -863,4 +863,6 @@ export const economicsAm = {
   "apr.bc.noRange": "የማጣቀሻ ስብስብ የለም",
   "apr.bc.above": "በማጣቀሻ ስብስቡ ካሉ ሁሉም የተገነቡ {mode} በላይ",
   "apr.bc.below": "በማጣቀሻ ስብስቡ ካሉ ሁሉም የተገነቡ {mode} በታች",
+  "apr.in.input.contingency": "በንድፍ ደረጃ ያልተጠበቀ ወጪ (የወጪ ሰንጠረዦች)",
+  "apr.in.input.land": "የመሬት እና ንብረት ግዢ (የወጪ ሰንጠረዦች)",
 } satisfies EconomicsMessages;

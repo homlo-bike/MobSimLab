@@ -126,7 +126,8 @@ export function mcaLines(
             l.spending.civil[1] +
             l.spending.systems[1] +
             l.spending.vehicles[1] +
-            (l.spending.contingency?.[1] ?? 0),
+            (l.spending.contingency?.[1] ?? 0) +
+            (l.spending.land?.[1] ?? 0),
         },
       };
     });
@@ -144,7 +145,12 @@ export function uncostedLines(lines: readonly AppraisalLine[]): AppraisalLine[] 
     return (
       l.shown &&
       sum(l.annual) > 0 &&
-      sum(s.civil) + sum(s.systems) + sum(s.vehicles) + sum(s.operating) + sum(s.contingency ?? [0, 0, 0]) ===
+      sum(s.civil) +
+        sum(s.systems) +
+        sum(s.vehicles) +
+        sum(s.operating) +
+        sum(s.contingency ?? [0, 0, 0]) +
+        sum(s.land ?? [0, 0, 0]) ===
         0
     );
   });

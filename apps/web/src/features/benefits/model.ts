@@ -54,6 +54,8 @@ export interface Spending {
   operating: Triple;
   /** Contingency by design stage (#332), drawn on its own; absent when it is part of the civil works. */
   contingency?: Triple;
+  /** Land and property purchase (#333): bought once, never renewed, its value returned at the end. */
+  land?: Triple;
 }
 
 /** Travel times between stations in minutes, door to door from the zone's average walk. */

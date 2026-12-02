@@ -456,4 +456,10 @@ export const tablesHi = {
   "cost.stage.strategic": "रणनीतिक",
   "cost.stage.concept": "अवधारणा",
   "cost.stage.pre_tender": "निविदा-पूर्व",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "भूमि और संपत्ति की खरीद",
+  "cost.x.landTrack": "{name} के साथ भूमि ({km} किमी सुरंगों और पुलों के बाहर)",
+  "cost.x.landStation": "स्टेशन {name} के नीचे की भूमि",
+  "cost.note.landNoValue":
+    "{count} चिह्नित पटरियों या स्टेशनों के लिए खरीदी जाने वाली भूमि छोड़ दी गई है: वहाँ भूमि का मूल्य ज्ञात नहीं है। GIS टैब में उनके क्षेत्र को भूमि और इमारत का मूल्य दें, या देश की प्रति व्यक्ति GDP की प्रतीक्षा करें।",
 } satisfies TablesMessages;

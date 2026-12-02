@@ -453,4 +453,10 @@ export const tablesAm = {
   "cost.stage.strategic": "ስልታዊ",
   "cost.stage.concept": "ጽንሰ-ሐሳብ",
   "cost.stage.pre_tender": "ከጨረታ በፊት",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "የመሬት እና ንብረት ግዢ",
+  "cost.x.landTrack": "በ{name} ዳር ያለ መሬት ({km} ኪ.ሜ ከዋሻዎችና ድልድዮች ውጭ)",
+  "cost.x.landStation": "ከ{name} ጣቢያ በታች ያለ መሬት",
+  "cost.note.landNoValue":
+    "ምልክት ለተደረገባቸው {count} ሐዲዶች ወይም ጣቢያዎች የሚገዛ መሬት ተትቷል፦ እዚያ የመሬት ዋጋ አይታወቅም። በ GIS ትር ለክልላቸው የመሬት እና የሕንፃ ዋጋ ይስጡ፣ ወይም የአገሪቱን የነፍስ ወከፍ GDP ይጠብቁ።",
 } satisfies TablesMessages;

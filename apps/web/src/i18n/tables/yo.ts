@@ -457,4 +457,10 @@ export const tablesYo = {
   "cost.stage.strategic": "Ọgbọ́n",
   "cost.stage.concept": "Èrò",
   "cost.stage.pre_tender": "Ṣáájú ìgbóguntà",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Rírà ilẹ̀ àti dúkìá",
+  "cost.x.landTrack": "Ilẹ̀ lẹ́gbẹ̀ẹ́ {name} ({km} km lẹ́yìn àwọn ihò abẹ́lẹ̀ àti afárá)",
+  "cost.x.landStation": "Ilẹ̀ lábẹ́ ibùdókọ̀ {name}",
+  "cost.note.landNoValue":
+    "A fi ilẹ̀ tí a ó rà sílẹ̀ fún ojú irin tàbí ibùdókọ̀ {count} tí a fi àmì sí: a kò mọ iye ilẹ̀ níbẹ̀. Fún agbègbè wọn ní iye ilẹ̀ àti ilé nínú táàbù GIS, tàbí dúró de GDP ẹnìkan kọ̀ọ̀kan orílẹ̀-èdè náà.",
 } satisfies TablesMessages;

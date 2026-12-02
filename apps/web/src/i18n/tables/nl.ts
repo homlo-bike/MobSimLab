@@ -461,4 +461,10 @@ export const tablesNl = {
   "cost.stage.strategic": "Strategisch",
   "cost.stage.concept": "Concept",
   "cost.stage.pre_tender": "Vóór aanbesteding",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Aankoop van grond en vastgoed",
+  "cost.x.landTrack": "Grond langs {name} ({km} km buiten tunnels en bruggen)",
+  "cost.x.landStation": "Grond onder station {name}",
+  "cost.note.landNoValue":
+    "De aan te kopen grond blijft buiten beschouwing voor {count} gemarkeerde sporen of stations: daar is geen grondwaarde bekend. Geef hun regio een waarde van grond en gebouwen in het GIS-tabblad, of wacht op het bbp per persoon van het land.",
 } satisfies TablesMessages;

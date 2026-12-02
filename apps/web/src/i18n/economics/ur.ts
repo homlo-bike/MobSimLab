@@ -886,4 +886,6 @@ export const economicsUr = {
   "apr.bc.noRange": "کوئی حوالہ جاتی مجموعہ نہیں",
   "apr.bc.above": "حوالہ جاتی مجموعے کے ہر بنے ہوئے {mode} سے اوپر",
   "apr.bc.below": "حوالہ جاتی مجموعے کے ہر بنے ہوئے {mode} سے نیچے",
+  "apr.in.input.contingency": "ڈیزائن کے مرحلے کے لحاظ سے ہنگامی اخراجات (لاگت کے جدول)",
+  "apr.in.input.land": "زمین اور جائیداد کی خریداری (لاگت کے جدول)",
 } satisfies EconomicsMessages;

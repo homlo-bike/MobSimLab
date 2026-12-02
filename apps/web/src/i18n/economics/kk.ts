@@ -902,4 +902,6 @@ export const economicsKk = {
   "apr.bc.noRange": "референттік жиын жоқ",
   "apr.bc.above": "Референттік жиындағы салынған барлық {mode} жүйесінен жоғары",
   "apr.bc.below": "Референттік жиындағы салынған барлық {mode} жүйесінен төмен",
+  "apr.in.input.contingency": "Жобалау кезеңі бойынша күтпеген шығындар (шығын кестелері)",
+  "apr.in.input.land": "Жер мен мүлікті сатып алу (шығын кестелері)",
 } satisfies EconomicsMessages;

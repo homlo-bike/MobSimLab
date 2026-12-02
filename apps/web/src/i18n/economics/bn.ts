@@ -883,4 +883,6 @@ export const economicsBn = {
   "apr.bc.noRange": "কোনো রেফারেন্স সেট নেই",
   "apr.bc.above": "রেফারেন্স সেটের প্রতিটি নির্মিত {mode}-এর উপরে",
   "apr.bc.below": "রেফারেন্স সেটের প্রতিটি নির্মিত {mode}-এর নিচে",
+  "apr.in.input.contingency": "নকশার ধাপ অনুযায়ী আকস্মিক ব্যয় (খরচ সারণি)",
+  "apr.in.input.land": "জমি ও সম্পত্তি ক্রয় (খরচ সারণি)",
 } satisfies EconomicsMessages;

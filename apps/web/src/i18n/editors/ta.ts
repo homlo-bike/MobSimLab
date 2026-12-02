@@ -6,7 +6,6 @@ export const editorsTa = {
   "severity.warning": "எச்சரிக்கை",
   "severity.info": "தகவல்",
   "severity.ok": "சரி",
-
   "rail.title": "ரயில்பாதை",
   "rail.modeForNew": "புதிய நிலையங்கள் மற்றும் தண்டவாளங்களுக்கான முறை",
   "rail.mode.long_distance_rail": "நெடுந்தூர ரயில்",
@@ -254,7 +253,6 @@ export const editorsTa = {
   "rail.trackworkAt": "கிராசிங் {id} இல் தண்டவாள வேலை",
   "rail.diamond": "டயமண்ட்",
   "rail.turnSlip": "ஸ்லிப் சுவிட்சை மறுபக்கம் திருப்பு",
-
   "rail.stationN": "நிலையம் {id}",
   "rail.line.title": "சேவை வழித்தடங்கள்",
   "rail.line.intro":
@@ -353,7 +351,6 @@ export const editorsTa = {
   "rail.access.shortAt": "{name}: நடைமேடை {platform}, தேவை {needed}",
   "rail.access.platformMm": "நடைமேடை {value} மி.மீ.",
   "rail.access.floorMm": "ரயில் தளம் {value} மி.மீ.",
-
   "rail.hint.select":
     "திருத்த நிலையம், தண்டவாளம், சுவிட்சு அல்லது சமிக்ஞையைக் கிளிக் செய்யவும். நிலையங்களையும் தண்டவாளப் புள்ளிகளையும் இழுக்கவும்; சுவிட்சு அல்லது சமிக்ஞையை அதன் தண்டவாளத்தில் இழுக்கவும்.",
   "rail.hint.station":
@@ -415,7 +412,6 @@ export const editorsTa = {
   "rail.handle.rotateHint": "நிலையத்தைச் சுழற்ற இழுக்கவும்",
   "rail.handle.leadHint": "இணைப்பிலிருந்து நேரான பகுதியை நீட்ட அல்லது குறைக்க இழுக்கவும்",
   "rail.handle.moveHint": "நகர்த்த இழுக்கவும்; தேர்ந்தெடுக்கக் கிளிக் செய்யவும்",
-
   "rail.tools": "ரயில்பாதைக் கருவிகள்",
   "rail.tool.select": "தேர்ந்தெடுத்து நகர்த்து",
   "rail.tool.station": "நிலையம்",
@@ -428,7 +424,6 @@ export const editorsTa = {
   "rail.osmUnauthorised": "உள்ள ரயில்பாதைகளை ஏற்ற உள்நுழையவும்.",
   "rail.osmInvalidTile": "தவறான ஓடு",
   "rail.osmUnavailable": "OpenStreetMap ரயில்பாதைகள் தற்போது கிடைக்கவில்லை.",
-
   "street.kind.via": "வழியாக",
   "street.kind.viaTitle": "வழிப்புள்ளி: வழித்தடத்திற்கு வடிவம் கொடுக்கிறது, பயணிகள் இல்லை",
   "street.kind.stop": "நிறுத்தம்",
@@ -820,7 +815,6 @@ export const editorsTa = {
   "schematic.count.other": "{count} வழித்தடங்கள்",
   "schematic.stationCount.one": "{count} நிலையம்",
   "schematic.stationCount.other": "{count} நிலையங்கள்",
-
   "station.features": "வசதிகள்",
   "station.symbol.step_free": "படியில்லா அணுகல்",
   "station.symbol.ramp": "சாய்தளம்",
@@ -917,7 +911,6 @@ export const editorsTa = {
   "schematic.row.gradient": "நிலையங்களுக்கு இடையே சரிவு: சராசரி மற்றும் மிகச் செங்குத்தான {step} மீ",
   "schematic.gradientMax": "அதிகபட்சம் {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "இரைச்சல்",
   "noise.showBand": "இரைச்சல் பட்டையைக் காட்டு",
   "noise.indicator": "இரைச்சல் குறிகாட்டி",
@@ -1650,7 +1643,6 @@ export const editorsTa = {
     "தடத்தின் நிலைகள் மற்றும் சரிவுகளிலிருந்து உயரங்கள், தெரு மட்டத்தைப் பொறுத்து (இங்கே நில உயரங்கள் ஏற்றப்படவில்லை).",
   "rail.profileLegend":
     "தொடர்கோடு: தண்டவாள மேற்பரப்பு. இடைக்கோடு: நிலம் (Copernicus GLO-30, மென்மையாக்கப்பட்டது). உயரங்கள் மேற்பரப்பு மாதிரியிலிருந்து, ±4 மீ.",
-
   "walk.title": "நிறுத்தம் வரை நடை",
   "walk.intro":
     "வழித்தடங்களைச் சுற்றியுள்ள பகுதியின் எவ்வளவு, தெருக்கள் மற்றும் நடைபாதைகள் வழியாக ஒரு நிறுத்தம் அல்லது நிலையத்திலிருந்து குறுகிய நடை தூரத்தில் உள்ளது; ஒவ்வொரு சிக்னல் கடவையிலும் காத்திருப்பு உட்பட.",
@@ -1720,4 +1712,7 @@ export const editorsTa = {
   "spacing.onFootHint":
     "குறிக்கப்பட்ட நிறுத்தங்களுக்கு இடையிலான நடை தூரத்தைச் சேர்க்க மேலே நடை அணுகலைக் கணக்கிடவும்.",
   "kit.savedWithProject": "வரைபடம் திட்டத்துடன் சேமிக்கப்படுகிறது.",
+  "rail.landToBuy": "நிலம் வாங்கவேண்டும்",
+  "rail.landToBuyHint":
+    "தண்டவாளம் பொதுச் சாலைகளுக்கு வெளியே செல்கிறது: செலவு அட்டவணைகள் அதன் வழியே உள்ள நிலத்தையும் (சுரங்கங்களிலோ பாலங்களிலோ அல்ல) அது தரைமட்டத்தில் சென்றடையும் நிலையங்களின் கீழுள்ள நிலத்தையும், கட்டடங்களுக்கான இழப்பீட்டுடன் சேர்க்கின்றன.",
 } satisfies EditorMessages;

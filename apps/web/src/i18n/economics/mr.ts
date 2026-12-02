@@ -891,4 +891,6 @@ export const economicsMr = {
   "apr.bc.noRange": "संदर्भ संच नाही",
   "apr.bc.above": "संदर्भ संचातील प्रत्येक बांधलेल्या {mode} च्या वर",
   "apr.bc.below": "संदर्भ संचातील प्रत्येक बांधलेल्या {mode} च्या खाली",
+  "apr.in.input.contingency": "रचना टप्प्यानुसार आकस्मिक खर्च (खर्च तक्ते)",
+  "apr.in.input.land": "जमीन आणि मालमत्ता खरेदी (खर्च तक्ते)",
 } satisfies EconomicsMessages;

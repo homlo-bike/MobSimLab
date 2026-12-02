@@ -913,4 +913,6 @@ export const economicsTa = {
   "apr.bc.noRange": "குறிப்புத் தொகுப்பு இல்லை",
   "apr.bc.above": "குறிப்புத் தொகுப்பில் கட்டப்பட்ட ஒவ்வொரு {mode}-க்கும் மேல்",
   "apr.bc.below": "குறிப்புத் தொகுப்பில் கட்டப்பட்ட ஒவ்வொரு {mode}-க்கும் கீழ்",
+  "apr.in.input.contingency": "வடிவமைப்பு நிலைக்கேற்ற எதிர்பாராச் செலவு (செலவு அட்டவணைகள்)",
+  "apr.in.input.land": "நிலம் மற்றும் சொத்து வாங்குதல் (செலவு அட்டவணைகள்)",
 } satisfies EconomicsMessages;

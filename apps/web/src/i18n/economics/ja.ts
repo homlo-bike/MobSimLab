@@ -879,4 +879,6 @@ export const economicsJa = {
   "apr.bc.noRange": "参照集合なし",
   "apr.bc.above": "参照集合の整備済みの{mode}すべてを上回る",
   "apr.bc.below": "参照集合の整備済みの{mode}すべてを下回る",
+  "apr.in.input.contingency": "設計段階別の予備費（費用表）",
+  "apr.in.input.land": "土地・不動産の取得（費用表）",
 } satisfies EconomicsMessages;

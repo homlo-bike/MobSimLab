@@ -907,4 +907,6 @@ export const economicsTr = {
   "apr.bc.noRange": "referans kümesi yok",
   "apr.bc.above": "Referans kümesindeki yapılmış tüm {mode} sistemlerinin üstünde",
   "apr.bc.below": "Referans kümesindeki yapılmış tüm {mode} sistemlerinin altında",
+  "apr.in.input.contingency": "Tasarım aşamasına göre beklenmeyen giderler (maliyet tabloları)",
+  "apr.in.input.land": "Arazi ve mülk satın alma (maliyet tabloları)",
 } satisfies EconomicsMessages;

@@ -469,4 +469,10 @@ export const tablesUz = {
   "cost.stage.strategic": "Strategik",
   "cost.stage.concept": "Konsepsiya",
   "cost.stage.pre_tender": "Tenderdan oldin",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Yer va mulkni sotib olish",
+  "cost.x.landTrack": "{name} boʻylab yer (tunnel va koʻpriklardan tashqari {km} km)",
+  "cost.x.landStation": "{name} stansiyasi ostidagi yer",
+  "cost.note.landNoValue":
+    "Belgilangan {count} yoʻl yoki stansiya uchun sotib olinadigan yer hisobga olinmadi: u yerda yer qiymati nomaʼlum. GIS yorligʻida ularning hududiga yer va bino qiymatini bering yoki mamlakatning aholi jon boshiga YaIMini kuting.",
 } satisfies TablesMessages;
