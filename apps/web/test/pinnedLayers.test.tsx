@@ -157,9 +157,12 @@ describe("the project's elements on every map tab", () => {
       ],
       layers: { tracks: { features: [] }, platforms: { features: [] } },
     } as never;
-    const f = pinnedFeatures({ ...empty, railway }, view);
-    const coords = (i: number) =>
-      (f.serviceLines[i]!.geometry as { coordinates: number[][][] }).coordinates[0]!;
+    // A line's parts, wherever it is drawn beside another line on a shared track.
+    const partsOf = (c: ProjectContent, line: string) =>
+      pinnedFeatures(c, view)
+        .serviceLines.filter((x) => x.properties.line === line)
+        .flatMap((x) => (x.geometry as { coordinates: number[][][] }).coordinates);
+    const coords = (i: number) => partsOf({ ...empty, railway }, i === 0 ? "l1" : "l2").flat();
     // A to C: east along track 1 to the switch at its corner, then track 2.
     expect(coords(0)[0]).toEqual([8, 47]);
     expect(coords(0)).toContainEqual([8.01, 47]);
@@ -180,8 +183,7 @@ describe("the project's elements on every map tab", () => {
         ] as [number, number, number][],
       },
     };
-    const parts = (c: ProjectContent) =>
-      (pinnedFeatures(c, view).serviceLines[1]!.geometry as { coordinates: number[][][] }).coordinates;
+    const parts = (c: ProjectContent) => partsOf(c, "l2");
     const published = parts({ ...empty, railway, railPaths });
     expect(published).toHaveLength(2);
     expect(published[0]![0]).toEqual([8, 47]);
@@ -189,6 +191,17 @@ describe("the project's elements on every map tab", () => {
     expect(published[1]![published[1]!.length - 1]).toEqual([8.02, 47.005]);
     // A track moved since: the shortest way again.
     const moved = { ...railway, switches: [{ id: 10, track: 1, s: 400 }] } as unknown as Network;
-    expect(parts({ ...empty, railway: moved, railPaths })).toHaveLength(1);
+    const again = parts({ ...empty, railway: moved, railPaths }).flat();
+    expect(again[again.length - 1]).toEqual([8.01, 47.01]);
+    // The two lines share track 1 from A to the switch: drawn side by side there, each alone beyond it.
+    const lines = pinnedFeatures({ ...empty, railway }, view).serviceLines;
+    const at = (line: string, off: number) =>
+      lines
+        .filter((x) => x.properties.line === line && x.properties.off === off)
+        .flatMap((x) => (x.geometry as { coordinates: number[][][] }).coordinates.flat());
+    expect(at("l1", -0.5)).toContainEqual([8.01, 47]);
+    expect(at("l2", 0.5)).toContainEqual([8.01, 47]);
+    expect(at("l1", 0)).toContainEqual([8.02, 47.005]);
+    expect(at("l2", 0)).toContainEqual([8.01, 47.01]);
   });
 });

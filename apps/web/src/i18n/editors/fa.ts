@@ -13,7 +13,7 @@ export const editorsFa = {
     "عرض خط {gauge} mm · فاصلهٔ محور خطوط {centres} m · حداقل شعاع {minRadius} m (توصیه‌شده {radius} m) · حداکثر شیب {gradient} ‰ · سرعت طراحی {speed} km/h · سکو {platform} m، ارتفاع {height} mm · {power}",
   "rail.stations.other": "{count} ایستگاه",
   "rail.backToNetwork": "بازگشت به شبکه",
-  "street.allLines": "همه خطوط",
+  "street.finishEditing": "پایان ویرایش",
   "street.pickLine":
     "برای دیدن تنظیمات یک خط، آن را روی نقشه یا در فهرست انتخاب کنید، یا خط تازه‌ای آغاز کنید.",
   "rail.multi.mixed": "مقادیر متفاوت",

@@ -14,7 +14,7 @@ export const editorsKk = {
   "rail.stations.one": "{count} станция",
   "rail.stations.other": "{count} станция",
   "rail.backToNetwork": "Желіге оралу",
-  "street.allLines": "Барлық желілер",
+  "street.finishEditing": "Өңдеуді аяқтау",
   "street.pickLine": "Баптауларын көру үшін картадан не тізімнен желіні таңдаңыз немесе жаңасын бастаңыз.",
   "rail.multi.mixed": "Әртүрлі мәндер",
   "rail.multi.mixedShort": "аралас",

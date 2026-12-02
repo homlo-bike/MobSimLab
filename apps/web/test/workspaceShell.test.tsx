@@ -288,8 +288,8 @@ describe("other modes on the map", () => {
     };
     const { rerender, unmount } = render(<OtherModesLayer {...props} active="street" />);
     expect(layers).toContain("om-rail-tracks");
-    // The street tool draws its own lines; the railway and the depot show.
-    expect(features("om-lines")).toHaveLength(0);
+    // The street tool draws its own lines; the other lines' stops, the railway and the depot show.
+    expect(features("om-lines").map((f) => f.geometry.type)).toEqual(["Point", "Point"]);
     expect(features("om-depots")).toHaveLength(1);
     await waitFor(() => expect(features("om-rail")).toHaveLength(1));
     // From zoom 16 the drawn tracks show rail by rail: the only rails on a street.

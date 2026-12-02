@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { serviceLinePaths, serviceLineStops } from "../src/features/railways/linePaths";
+import {
+  cutByChainage,
+  publishedLinePaths,
+  serviceLinePaths,
+  serviceLineStops,
+  stretchLines,
+} from "../src/features/railways/linePaths";
 import type { Network, RailView, SectionTrains } from "../src/features/railways/types";
 
 const doc = {
@@ -52,6 +58,62 @@ describe("service lines on the map", () => {
     const coords = (paths[0]!.geometry as { coordinates: [number, number][] }).coordinates;
     expect(coords[0]![0]).toBeCloseTo(7.002, 4);
     expect(coords[coords.length - 1]![0]).toBeCloseTo(7.008, 4);
+  });
+
+  it("draws a line on the side of a double track its trains use, not the middle", () => {
+    // A double track 1,000 m long: the left line 2 m north of the centre, the right line 2 m south.
+    const left: [number, number, number][] = [
+      [7, 50.00002, 0],
+      [7.01, 50.00002, 1000],
+    ];
+    const right: [number, number, number][] = [
+      [7, 49.99998, 0],
+      [7.01, 49.99998, 1000],
+    ];
+    const double = {
+      ...view,
+      tracks: [{ ...view.tracks[0]!, tracks: 2, lines: [left, right] }],
+    } as unknown as RailView;
+    const hours = Array.from({ length: 24 }, () => 4);
+    const topology = {
+      sections: [
+        { id: "a", source: { kind: "track", ref: 9, index: 0, chainage_m: [0, 500] } },
+        { id: "b", source: { kind: "track", ref: 9, index: 1, chainage_m: [0, 500] } },
+      ],
+    };
+    // L1 runs out on the left line and back on the right one; the stretches keep the line of track.
+    const paths = publishedLinePaths(
+      { ...doc, tracks: [], stations: [] } as unknown as Network,
+      [
+        { section: "a", line: "L1", hours },
+        { section: "b", line: "L1", hours },
+      ],
+      topology,
+    );
+    expect(paths.lines.L1).toEqual([
+      [9, 0, 500, 0],
+      [9, 0, 500, 1],
+    ]);
+    const drawn = stretchLines(paths.lines.L1!, double);
+    expect(drawn[0]!.map((p) => p[1])).toEqual([50.00002, 50.00002]);
+    expect(drawn[1]!.map((p) => p[1])).toEqual([49.99998, 49.99998]);
+    expect(drawn[0]![1]![0]).toBeCloseTo(7.005, 6);
+    // Stretches published before the line of track was kept are drawn on the centre line.
+    expect(stretchLines([[9, 0, 500]], double)[0]![0]).toEqual([7, 50]);
+  });
+
+  it("cuts a line of track between two chainages", () => {
+    const pts: [number, number, number][] = [
+      [0, 0, 0],
+      [1, 0, 100],
+      [1, 1, 200],
+    ];
+    expect(cutByChainage(pts, 50, 150)).toEqual([
+      [0.5, 0],
+      [1, 0],
+      [1, 0.5],
+    ]);
+    expect(cutByChainage(pts, 300, 400)).toEqual([]);
   });
 
   it("has no path for a line that was not published", () => {

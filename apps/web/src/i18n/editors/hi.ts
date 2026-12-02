@@ -14,7 +14,7 @@ export const editorsHi = {
   "rail.stations.one": "{count} स्टेशन",
   "rail.stations.other": "{count} स्टेशन",
   "rail.backToNetwork": "नेटवर्क पर वापस",
-  "street.allLines": "सभी लाइनें",
+  "street.finishEditing": "संपादन पूरा करें",
   "street.pickLine": "किसी लाइन की सेटिंग देखने के लिए उसे नक्शे या सूची में चुनें, या नई लाइन शुरू करें।",
   "rail.multi.mixed": "अलग-अलग मान",
   "rail.multi.mixedShort": "मिश्रित",

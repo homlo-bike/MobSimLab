@@ -495,6 +495,11 @@ export interface TrackView {
   mode: RailMode;
   speed: { max_kmh: number; time_s: number; profile: [number, number, number][] } | null;
   centre: LonLat[];
+  /**
+   * Each line of a double track (left, then right, as the topology numbers them) as
+   * `[lon, lat, chainage on the centre line m]`; empty or absent for a single track.
+   */
+  lines?: [number, number, number][][];
   /** Tram track embedded in paving (the noise estimate adds the embedded-track correction). */
   embedded?: boolean;
   /** Vertical profile from the terrain heights; absent or null until they have loaded. */
