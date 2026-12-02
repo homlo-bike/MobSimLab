@@ -353,6 +353,13 @@ export const editorsHa = {
   "rail.hint.turnout": "Danna dogo don sanya makunni (mahaɗa biyu a kan dogo biyu), sannan zana reshe.",
   "rail.hint.branch":
     "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka wani mai sauya hanya; Esc yana barin mai sauya hanya ba tare da reshe ba.",
+  "rail.single.title": "Sassan layin dogo guda",
+  "rail.single.add": "Ƙara sashen layin dogo guda",
+  "rail.single.from": "daga (m)",
+  "rail.single.to": "zuwa (m)",
+  "rail.single.remove": "Cire wannan sashe",
+  "rail.single.hint":
+    "Wani ɓangare na layin dogo biyu da aka gina a matsayin layi ɗaya da jiragen ƙasa ke amfani da shi a hanyoyi biyu, kamar ƙunƙuntar gada. Mahaɗin ketarewa a kowane ƙarshe yana haɗa layukan biyu; sashen yana nisa da ƙarshen layin da tsawon mahaɗin ketarewa ɗaya.",
   "rail.hint.crossover": "Danna dogo biyu don sanya mahaɗar dogo.",
   "rail.hint.signal": "Danna dogo don sanya alama. F yana juya alamar da aka zaɓa.",
   "rail.hint.pan": "Ja don matsar da taswira.",

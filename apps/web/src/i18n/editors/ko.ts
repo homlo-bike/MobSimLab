@@ -329,6 +329,13 @@ export const editorsKo = {
   "rail.hint.turnout": "선로를 클릭해 분기(복선에서는 복선 분기)를 배치하고 분기선을 그립니다.",
   "rail.hint.branch":
     "이제 새 분기기의 분기선을 그리세요. 가는 곳을 클릭하고 두 번 클릭하면 끝납니다. 같은 선로를 다시 클릭하면 분기기를 하나 더 놓고, Esc는 분기선 없이 분기기만 남깁니다.",
+  "rail.single.title": "단선 구간",
+  "rail.single.add": "단선 구간 추가",
+  "rail.single.from": "시작 (m)",
+  "rail.single.to": "끝 (m)",
+  "rail.single.remove": "이 구간 삭제",
+  "rail.single.hint":
+    "복선 중 열차가 양방향으로 쓰는 한 선로로 짓는 부분입니다(좁은 다리 등). 양 끝의 건넘선이 두 선로를 잇고, 구간은 선로 끝에서 건넘선 하나 길이만큼 떨어집니다.",
   "rail.hint.crossover": "복선을 클릭해 건넘선을 배치합니다.",
   "rail.hint.signal": "선로를 클릭해 신호기를 배치합니다. F로 선택한 신호기의 방향을 반전합니다.",
   "rail.hint.pan": "드래그해 지도를 이동합니다.",

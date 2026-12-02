@@ -120,6 +120,11 @@ export interface Track {
   storage_role?: StorageRole | null;
   /** The track renews an existing railway on the same alignment: no warning that it lies on top of it. */
   renews_existing?: boolean;
+  /**
+   * Double track: stretches built as one track that trains use both ways (a single-track bridge), by their
+   * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).
+   */
+  single?: [number, number][];
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }

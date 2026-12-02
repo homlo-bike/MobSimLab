@@ -321,6 +321,13 @@ export const editorsZh = {
   "rail.hint.turnout": "点击轨道放置道岔（双线上为双向分岔），然后绘制分支。",
   "rail.hint.branch":
     "现在绘制新道岔的支线：点击它要去的位置，双击结束。再次点击同一条线路可放置下一个道岔；按 Esc 保留道岔而不画支线。",
+  "rail.single.title": "单线区段",
+  "rail.single.add": "添加单线区段",
+  "rail.single.from": "起点 (米)",
+  "rail.single.to": "终点 (米)",
+  "rail.single.remove": "删除此区段",
+  "rail.single.hint":
+    "复线中建成一条线路、列车双向使用的部分，例如窄桥。两端各有一组渡线连接两条线路；该区段与线路两端至少相隔一组渡线的长度。",
   "rail.hint.crossover": "点击双线轨道放置渡线。",
   "rail.hint.signal": "点击轨道放置信号机。按 F 调转所选信号机的方向。",
   "rail.hint.pan": "拖动以移动地图。",
