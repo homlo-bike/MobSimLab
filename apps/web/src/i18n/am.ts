@@ -127,6 +127,7 @@ export const am: Messages = {
   "console.agent.changed": "{client} “{name}” የሚለውን ሁኔታ ቀየረ።",
   "console.agent.deleted": "{client} “{name}” የሚለውን ሁኔታ ሰረዘ።",
   "console.agent.unnamed": "የAI ወኪል",
+  "console.source.results": "ውጤቶች",
   "settings.savedToAccount": "በመለያዎ ተቀምጧል፣ ስለዚህ ወደ ሌሎች መሣሪያዎች ይከተሉዎታል።",
 
   "language.title": "ቋንቋ",

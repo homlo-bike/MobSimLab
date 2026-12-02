@@ -131,6 +131,7 @@ export const es: Messages = {
   "console.agent.changed": "{client} cambió el escenario «{name}».",
   "console.agent.deleted": "{client} eliminó el escenario «{name}».",
   "console.agent.unnamed": "Un agente de IA",
+  "console.source.results": "Resultados",
   "settings.savedToAccount": "Se guardan en tu cuenta y te siguen a otros dispositivos.",
 
   "language.title": "Idioma",

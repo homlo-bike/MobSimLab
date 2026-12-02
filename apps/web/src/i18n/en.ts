@@ -128,6 +128,7 @@ export const en = {
   "console.agent.changed": "{client} changed the scenario “{name}”.",
   "console.agent.deleted": "{client} deleted the scenario “{name}”.",
   "console.agent.unnamed": "An AI agent",
+  "console.source.results": "Results",
   "settings.savedToAccount": "Saved to your account, so they follow you to other devices.",
 
   "language.title": "Language",

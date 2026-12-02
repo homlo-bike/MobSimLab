@@ -129,6 +129,7 @@ export const sw: Messages = {
   "console.agent.changed": "{client} imebadilisha hali “{name}”.",
   "console.agent.deleted": "{client} imefuta hali “{name}”.",
   "console.agent.unnamed": "Wakala wa AI",
+  "console.source.results": "Matokeo",
   "settings.savedToAccount": "Imehifadhiwa kwenye akaunti yako, hivyo inakufuata kwenye vifaa vingine.",
 
   "language.title": "Lugha",

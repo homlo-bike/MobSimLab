@@ -130,6 +130,7 @@ export const nl: Messages = {
   "console.agent.changed": "{client} heeft het scenario ‘{name}’ gewijzigd.",
   "console.agent.deleted": "{client} heeft het scenario ‘{name}’ verwijderd.",
   "console.agent.unnamed": "Een AI-agent",
+  "console.source.results": "Resultaten",
   "settings.savedToAccount": "Opgeslagen in je account, dus ze gelden ook op je andere apparaten.",
 
   "language.title": "Taal",

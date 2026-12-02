@@ -27,6 +27,22 @@ export interface ConsoleEntry {
   text: string;
   /** How many times in a row the same thing was said. */
   times: number;
+  /** A notice that holds while its condition does (useConsoleNotice): its key, for its buttons. */
+  notice?: string;
+}
+
+/** A button on a console line, such as Recalculate: shown while the line's notice holds. */
+export interface ConsoleAction {
+  label: string;
+  run: () => void;
+  /** The main thing to do (drawn as the primary button). */
+  primary?: boolean;
+}
+
+/** A notice that holds now: the line it is on, and its buttons' labels (a "!" before the primary one's). */
+interface Standing {
+  entry: number;
+  labels: string[];
 }
 
 /** The console keeps this many lines; older ones drop off. */
@@ -41,11 +57,17 @@ interface Store {
   entries: readonly ConsoleEntry[];
   post: (kind: ConsoleKind, source: string, text: string) => void;
   clear: () => void;
+  /** The notices that hold now, by key. */
+  standing: ReadonlyMap<string, Standing>;
+  raise: (key: string, kind: ConsoleKind, source: string, text: string, labels: string[]) => void;
+  settle: (key: string) => void;
+  /** What each notice's buttons do, by key: kept current on every render, without redrawing the console. */
+  runs: Map<string, (() => void)[]>;
 }
 
 const ConsoleContext = createContext<Store | null>(null);
 
-const OFF: Pick<Store, "on" | "post"> = { on: false, post: () => {} };
+const OFF: Pick<Store, "on" | "post" | "kinds"> = { on: false, post: () => {}, kinds: new Set() };
 
 /**
  * Purpose: keep the messages of the map tools and connected agents for the message console (App settings), so
@@ -78,15 +100,45 @@ export function MessageConsoleProvider({
       return added.length > KEEP ? added.slice(added.length - KEEP) : added;
     });
   }, []);
-  const clear = useCallback(() => setEntries([]), []);
+  const [standing, setStanding] = useState<ReadonlyMap<string, Standing>>(new Map());
+  const runs = useRef(new Map<string, (() => void)[]>()).current;
+  const standingRef = useRef(standing);
+  standingRef.current = standing;
+  const raise = useCallback(
+    (key: string, kind: ConsoleKind, source: string, text: string, labels: string[]) => {
+      const id = next.current++;
+      setEntries((prev) => {
+        const added = [...prev, { id, at: Date.now(), kind, source, text, times: 1, notice: key }];
+        return added.length > KEEP ? added.slice(added.length - KEEP) : added;
+      });
+      setStanding((m) => new Map(m).set(key, { entry: id, labels }));
+    },
+    [],
+  );
+  const settle = useCallback((key: string) => {
+    setStanding((m) => {
+      if (!m.has(key)) return m;
+      const n = new Map(m);
+      n.delete(key);
+      return n;
+    });
+  }, []);
+  // Clear keeps the notices that still hold, so their buttons stay at hand.
+  const clear = useCallback(
+    () =>
+      setEntries((prev) =>
+        prev.filter((e) => e.notice !== undefined && standingRef.current.get(e.notice)?.entry === e.id),
+      ),
+    [],
+  );
   const kindsKey = (kinds ?? CONSOLE_KINDS).join();
   const shown = useMemo(
     () => new Set(CONSOLE_KINDS.filter((k) => kindsKey.split(",").includes(k))),
     [kindsKey],
   );
   const store = useMemo(
-    () => ({ on, kinds: shown, entries, post: on ? post : OFF.post, clear }),
-    [on, shown, entries, post, clear],
+    () => ({ on, kinds: shown, entries, post: on ? post : OFF.post, clear, standing, raise, settle, runs }),
+    [on, shown, entries, post, clear, standing, raise, settle, runs],
   );
   return (
     <ConsoleContext.Provider value={store}>
@@ -100,8 +152,46 @@ export function MessageConsoleProvider({
  * Purpose: the console for the map tools: `on` (send messages to the console, not over the map) and `post`.
  * Outside a MessageConsoleProvider the console is off.
  */
-export function useMessageConsole(): Pick<Store, "on" | "post"> {
+export function useMessageConsole(): Pick<Store, "on" | "post" | "kinds"> {
   return useContext(ConsoleContext) ?? OFF;
+}
+
+/**
+ * Purpose: show a notice that holds while its condition does (results out of date, a save that clashed) in the
+ * console, with its buttons, instead of as a banner. The line is added each time the text changes; its buttons
+ * work until the text becomes null or the caller goes away.
+ * Inputs: a key naming the notice, its kind, source, text (null when it does not hold) and buttons.
+ * Output: true when the console shows it (on, and its kind shown), so the caller leaves out its own banner;
+ * false when the caller shows the banner as before.
+ */
+export function useConsoleNotice(
+  key: string,
+  kind: ConsoleKind,
+  source: string,
+  text: string | null | undefined,
+  actions: readonly ConsoleAction[] = [],
+): boolean {
+  const store = useContext(ConsoleContext);
+  const taken = Boolean(store?.on && store.kinds.has(kind));
+  const raise = store?.raise;
+  const settle = store?.settle;
+  const runs = store?.runs;
+  const labels = actions.map((a) => (a.primary ? "!" : "") + a.label).join("\n");
+  const latest = useRef(actions);
+  latest.current = actions;
+  useEffect(() => {
+    if (!runs) return;
+    runs.set(
+      key,
+      latest.current.map((_, i) => () => latest.current[i]?.run()),
+    );
+  });
+  useEffect(() => {
+    if (!taken || !text || !raise || !settle) return;
+    raise(key, kind, source, text, labels ? labels.split("\n") : []);
+    return () => settle(key);
+  }, [taken, key, kind, source, text, labels, raise, settle]);
+  return taken;
 }
 
 /**
@@ -113,6 +203,29 @@ export function useConsoleMessage(kind: ConsoleKind, source: string, text: strin
   useEffect(() => {
     if (on && text) post(kind, source, text);
   }, [on, post, kind, source, text]);
+}
+
+/**
+ * Purpose: a notice that is a line in the console when the console takes it (useConsoleNotice), else its banner
+ * (`children`) as before. Mount it while the notice holds; its buttons go when it unmounts.
+ */
+export function ConsoleNotice({
+  id,
+  kind,
+  source,
+  text,
+  actions,
+  children,
+}: {
+  id: string;
+  kind: ConsoleKind;
+  source: string;
+  text: string;
+  actions?: readonly ConsoleAction[];
+  children?: ReactNode;
+}) {
+  const taken = useConsoleNotice(id, kind, source, text, actions);
+  return taken ? null : <>{children}</>;
 }
 
 /** One action of a connected agent, as `GET /api/agents/activity` gives it. */
@@ -291,6 +404,20 @@ export function MessageConsole() {
                   {e.text}
                   {e.times > 1 && (
                     <span className="ms-1.5 text-xs text-slate-500 tabular-nums">×{e.times}</span>
+                  )}
+                  {e.notice !== undefined && store.standing.get(e.notice)?.entry === e.id && (
+                    <span className="ms-2 inline-flex flex-wrap gap-1.5 align-middle">
+                      {store.standing.get(e.notice)!.labels.map((l, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          className={`btn min-h-7 px-2 py-0 text-xs ${l.startsWith("!") ? "btn-pri" : ""}`}
+                          onClick={() => store.runs.get(e.notice!)?.[i]?.()}
+                        >
+                          {l.startsWith("!") ? l.slice(1) : l}
+                        </button>
+                      ))}
+                    </span>
                   )}
                 </span>
               </li>

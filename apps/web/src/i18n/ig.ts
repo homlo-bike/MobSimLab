@@ -129,6 +129,7 @@ export const ig: Messages = {
   "console.agent.changed": "{client} gbanwere ọnọdụ “{name}”.",
   "console.agent.deleted": "{client} hichapụrụ ọnọdụ “{name}”.",
   "console.agent.unnamed": "Otu onye nnọchite AI",
+  "console.source.results": "Nsonaazụ",
   "settings.savedToAccount": "Echekwara ha n'akaụntụ gị, ya mere ha na-eso gị gaa na ngwaọrụ ndị ọzọ.",
 
   "language.title": "Asụsụ",

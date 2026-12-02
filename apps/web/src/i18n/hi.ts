@@ -130,6 +130,7 @@ export const hi: Messages = {
   "console.agent.changed": "{client} ने परिदृश्य “{name}” बदला।",
   "console.agent.deleted": "{client} ने परिदृश्य “{name}” हटाया।",
   "console.agent.unnamed": "एक AI एजेंट",
+  "console.source.results": "परिणाम",
   "settings.savedToAccount": "आपके खाते में सहेजा गया, इसलिए ये दूसरे उपकरणों पर भी आपके साथ रहती हैं।",
 
   "language.title": "भाषा",

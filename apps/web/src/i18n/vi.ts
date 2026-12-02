@@ -129,6 +129,7 @@ export const vi: Messages = {
   "console.agent.changed": "{client} đã thay đổi kịch bản “{name}”.",
   "console.agent.deleted": "{client} đã xóa kịch bản “{name}”.",
   "console.agent.unnamed": "Một tác tử AI",
+  "console.source.results": "Kết quả",
   "settings.savedToAccount": "Được lưu vào tài khoản nên áp dụng trên các thiết bị khác.",
 
   "language.title": "Ngôn ngữ",
