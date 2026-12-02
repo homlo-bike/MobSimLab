@@ -717,6 +717,8 @@ export const editorsAm = {
   "setup.class.road": "መንገድ",
   "setup.class.pedestrian": "የእግረኞች ዞን",
   "setup.class.motorway_link": "የፈጣን መንገድ ማገናኛ",
+  "setup.class.motorway": "የፍጥነት መንገድ",
+  "setup.class.bus_guideway": "የሚመራ የአውቶቡስ መንገድ",
   "setup.x.label": "የጎን ቁርጥ፦ {list}",
   "setup.x.sep": "፣ ",
   "setup.x.walk": "የእግረኛ መንገድ",

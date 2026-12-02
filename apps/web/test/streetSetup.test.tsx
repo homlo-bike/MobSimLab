@@ -14,6 +14,7 @@ import {
 } from "../src/features/street-setup/model";
 import type { LaneEngine, LaneEngineLoader, LaneGeometry } from "../src/features/street-setup/lanes";
 import { StreetSetupEditor } from "../src/features/street-setup/StreetSetupEditor";
+import { overviewCells } from "../src/features/street-layout/overview";
 import { StreetLayoutLayer } from "../src/features/street-layout/StreetLayoutLayer";
 import {
   layoutOf,
@@ -971,6 +972,18 @@ describe("The street layout on every map tab", () => {
       expect.objectContaining({ way: 100, bridge: true, tunnel: false, layer: 1 }),
       expect.objectContaining({ way: 200, bridge: false, tunnel: true, layer: -1 }),
     ]);
+  });
+
+  it("splits a wide view into 0.05° squares, nearest to the centre first", () => {
+    const cells = overviewCells([36.21, 33.46, 36.34, 33.54]);
+    expect(cells).toHaveLength(3 * 2);
+    expect(cells[0]).toEqual([36.25, 33.45, 36.3, 33.5]);
+    for (const [w, s, e, n] of cells) {
+      expect(e - w).toBeCloseTo(0.05);
+      expect(n - s).toBeCloseTo(0.05);
+    }
+    // A view inside one square reads that square only.
+    expect(overviewCells([7.41, 43.71, 7.44, 43.74])).toEqual([[7.4, 43.7, 7.45, 43.75]]);
   });
 
   it("reads the street tiles when the project's import does not hold the view", async () => {

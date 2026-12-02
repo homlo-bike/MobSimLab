@@ -720,6 +720,8 @@ export const editorsTr = {
   "setup.class.road": "Yol",
   "setup.class.pedestrian": "Yaya bölgesi",
   "setup.class.motorway_link": "Otoyol bağlantısı",
+  "setup.class.motorway": "Otoyol",
+  "setup.class.bus_guideway": "Kılavuzlu otobüs yolu",
   "setup.x.label": "Enkesit: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "kaldırım",

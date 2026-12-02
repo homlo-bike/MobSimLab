@@ -709,6 +709,8 @@ export const editorsJa = {
   "setup.class.road": "道路",
   "setup.class.pedestrian": "歩行者区域",
   "setup.class.motorway_link": "高速道路の連絡路",
+  "setup.class.motorway": "高速道路",
+  "setup.class.bus_guideway": "ガイドウェイバス専用道",
   "setup.x.label": "横断面：{list}",
   "setup.x.sep": "、",
   "setup.x.walk": "歩道",

@@ -747,6 +747,8 @@ export const editorsIt = {
   "setup.class.road": "Strada",
   "setup.class.pedestrian": "Zona pedonale",
   "setup.class.motorway_link": "Svincolo autostradale",
+  "setup.class.motorway": "Autostrada",
+  "setup.class.bus_guideway": "Corsia per bus guidato",
   "setup.x.label": "Sezione trasversale: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "marciapiede",

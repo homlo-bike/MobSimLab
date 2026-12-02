@@ -362,7 +362,8 @@ export function drawStreetLines(
     type: "Feature" as const,
     properties: {
       way: info.way,
-      main: info.main_road,
+      // Motorways are drawn as wide as the main roads.
+      main: info.main_road || info.class.startsWith("motorway"),
       setup: by.has(info.way),
       priority: priority(info, effective(info, by.get(info.way))),
       bridge: info.bridge === true,

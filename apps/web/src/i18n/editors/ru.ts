@@ -781,6 +781,8 @@ export const editorsRu = {
   "setup.class.road": "Дорога",
   "setup.class.pedestrian": "Пешеходная зона",
   "setup.class.motorway_link": "Съезд автомагистрали",
+  "setup.class.motorway": "Автомагистраль",
+  "setup.class.bus_guideway": "Направляемая автобусная дорога",
   "setup.x.label": "Поперечный профиль: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "тротуар",

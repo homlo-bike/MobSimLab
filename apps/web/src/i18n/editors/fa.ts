@@ -717,6 +717,8 @@ export const editorsFa = {
   "setup.class.road": "جاده",
   "setup.class.pedestrian": "منطقهٔ پیاده",
   "setup.class.motorway_link": "رابط آزادراه",
+  "setup.class.motorway": "آزادراه",
+  "setup.class.bus_guideway": "مسیر اتوبوس هدایت‌شونده",
   "setup.x.label": "مقطع عرضی: {list}",
   "setup.x.sep": "، ",
   "setup.x.walk": "پیاده‌رو",
