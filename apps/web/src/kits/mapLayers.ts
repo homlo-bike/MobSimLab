@@ -114,20 +114,29 @@ export function removeKitLayers(map: MapLibreMap, prefix: string): void {
     if (map.getSource(`${prefix}-${s}`)) map.removeSource(`${prefix}-${s}`);
 }
 
-/** Purpose: a numbered square marker element for a station or pier. */
-export function stationElement(n: number, name: string, color: string, selected: boolean): HTMLElement {
+/**
+ * Purpose: a numbered square marker element for a station or pier; `compact` (zoomed out, map/stopRules) draws a
+ * small square without the number.
+ */
+export function stationElement(
+  n: number,
+  name: string,
+  color: string,
+  selected: boolean,
+  compact = false,
+): HTMLElement {
   const el = document.createElement("div");
   el.setAttribute("role", "button");
   el.setAttribute("aria-label", `${n}: ${name}`);
   el.title = `${n}. ${name}`;
-  el.textContent = String(n);
+  if (!compact) el.textContent = String(n);
   Object.assign(el.style, {
-    width: "22px",
-    height: "22px",
+    width: compact ? "10px" : "22px",
+    height: compact ? "10px" : "22px",
     boxSizing: "border-box",
-    borderRadius: "5px",
+    borderRadius: compact ? "2px" : "5px",
     background: color,
-    border: "2px solid #ffffff",
+    border: compact ? "1.5px solid #ffffff" : "2px solid #ffffff",
     boxShadow: selected ? "0 0 0 3px #f59e0b, 0 1px 3px rgba(0,0,0,.4)" : "0 1px 3px rgba(0,0,0,.4)",
     color: "#ffffff",
     font: "700 11px/18px system-ui, sans-serif",

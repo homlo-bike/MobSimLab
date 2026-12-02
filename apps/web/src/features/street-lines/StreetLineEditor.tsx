@@ -11,6 +11,7 @@ import {
   drawLine,
   drawOtherLines,
   drawRoads,
+  drawStopNames,
   ensureLayers,
   HIT_LAYER,
   OTHERS_HIT_LAYER,
@@ -18,6 +19,8 @@ import {
   setLineColor,
 } from "./mapLayers";
 import { depotElement, pointElement } from "./markers";
+import { STOP_RULES } from "../../map/stopRules";
+import { useZoomAtLeast } from "../../map/useZoomAtLeast";
 import { fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
@@ -808,16 +811,28 @@ export function StreetLineEditor({
         tool === "add" || tool === "depot" ? "crosshair" : tool === "pan" ? "grab" : "";
   }, [map, tool]);
 
-  // Markers for points and the depot, rebuilt on every change.
+  // Stop names as map labels (map/stopRules): a stop group is named once, at its first stop.
   useEffect(() => {
-    if (!map) return;
+    if (!map || !map.getSource("sl-stop-names")) return;
     const firstOfGroup = new Map<number, string>();
     for (const g of view.station_groups) if (g.stops[0] !== undefined) firstOfGroup.set(g.stops[0], g.name);
     const grouped = new Set(view.station_groups.flatMap((g) => g.stops));
+    drawStopNames(
+      map,
+      view.points.flatMap((p) => {
+        const name = p.kind === "via" ? null : grouped.has(p.id) ? firstOfGroup.get(p.id) : p.name;
+        return name ? [{ lonlat: p.lonlat, name, selected: p.id === selected }] : [];
+      }),
+    );
+  }, [map, view, selected]);
+
+  // Markers for points and the depot, rebuilt on every change: small dots when zoomed out (map/stopRules).
+  const full = useZoomAtLeast(map, STOP_RULES.bus.dot);
+  useEffect(() => {
+    if (!map) return;
     const draggable = tool === "select" || tool === "add";
     const markers: Marker[] = view.points.map((p) => {
-      const label = p.kind === "via" ? null : grouped.has(p.id) ? (firstOfGroup.get(p.id) ?? null) : p.name;
-      const el = pointElement(p, color, p.id === selected, label);
+      const el = pointElement(p, color, p.id === selected, !full && p.id !== selected);
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
         setSelected(p.id);
@@ -842,7 +857,7 @@ export function StreetLineEditor({
       markers.push(m);
     }
     return () => markers.forEach((m) => m.remove());
-  }, [map, view, selected, color, tool, run, depotId]);
+  }, [map, view, selected, color, tool, run, depotId, full]);
 
   // Keyboard: V, P, H and D pick tools; Delete removes the selected point; Escape stops what is going on.
   useEffect(() => {

@@ -1,3 +1,5 @@
+import { STOP_RULES } from "../map/stopRules";
+import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -354,11 +356,19 @@ export function SpanLineEditor({
     });
   }, [map, doc.stations, view]);
 
+  // Markers are small squares until the cable car and ferry stop zoom (map/stopRules).
+  const full = useZoomAtLeast(map, STOP_RULES.kit.name);
   // Station markers.
   useEffect(() => {
     if (!map) return;
     const markers = doc.stations.map((s, i) => {
-      const el = stationElement(i + 1, s.name || tNow("cable.station", { n: i + 1 }), color, selected === i);
+      const el = stationElement(
+        i + 1,
+        s.name || tNow("cable.station", { n: i + 1 }),
+        color,
+        selected === i,
+        !full && selected !== i,
+      );
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         setSelected(i);
@@ -371,7 +381,7 @@ export function SpanLineEditor({
       return mk;
     });
     return () => markers.forEach((mk) => mk.remove());
-  }, [map, doc.stations, color, selected]);
+  }, [map, doc.stations, color, selected, full]);
 
   // Clicks add stations.
   const latest = useRef({ mode, otherStops });

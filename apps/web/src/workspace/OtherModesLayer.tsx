@@ -6,6 +6,7 @@ import type { Network, RailEngineLoader } from "../features/railways/types";
 import { legsToGeoJson } from "../features/street-lines/geojson";
 import { type SavedStreetLine, streetLineColor } from "../features/street-lines/saved";
 import type { SavedPluginLine } from "../kits/saved";
+import { STOP_RULES, stopRadius } from "../map/stopRules";
 
 /** Ids of the read-only layers: no tool's prefix, so no tool removes them and no click reaches them. */
 const SRC = { lines: "om-lines", rail: "om-rail", rails: "om-rails", depots: "om-depots" } as const;
@@ -62,21 +63,27 @@ const LAYERS: LayerSpecification[] = [
     layout: { "line-join": "round", "line-cap": "round" },
     paint: { "line-color": ["get", "color"], "line-width": 3.5, "line-opacity": 0.45 },
   },
-  {
-    id: "om-stops",
+  // Stops as the rulebook has them (map/stopRules): a dot from the class's zoom that grows into a symbol.
+  ...(
+    [
+      ["om-stops", STOP_RULES.bus, ["!", ["has", "kit"]]],
+      ["om-kit-stops", STOP_RULES.kit, ["has", "kit"]],
+    ] as const
+  ).map(([id, rule, kind]): LayerSpecification => ({
+    id,
     type: "circle",
     source: SRC.lines,
-    filter: ["==", ["geometry-type"], "Point"],
-    minzoom: 13,
+    filter: ["all", ["==", ["geometry-type"], "Point"], kind] as never,
+    minzoom: rule.dot,
     paint: {
-      "circle-radius": 3.5,
+      "circle-radius": stopRadius(rule),
       "circle-color": "#ffffff",
       "circle-stroke-color": ["get", "color"],
-      "circle-stroke-width": 2,
+      "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], rule.dot, 1.5, rule.name, 2] as never,
       "circle-opacity": 0.8,
       "circle-stroke-opacity": 0.6,
     },
-  },
+  })),
 ];
 
 type Feature = { type: "Feature"; properties: Record<string, unknown>; geometry: object };
@@ -122,7 +129,7 @@ export function pluginLinesGeoJson(lines: Record<string, SavedPluginLine>, skip:
     for (const s of saved.line.stops)
       out.push({
         type: "Feature",
-        properties: { color },
+        properties: { color, kit: true },
         geometry: { type: "Point", coordinates: s.lonlat },
       });
   }

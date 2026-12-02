@@ -1,3 +1,5 @@
+import { STOP_RULES } from "../map/stopRules";
+import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -330,10 +332,18 @@ export function WaterRouteEditor({
     });
   }, [map, view, doc.calls, doc.zones, draft]);
 
+  // Markers are small squares until the cable car and ferry stop zoom (map/stopRules).
+  const full = useZoomAtLeast(map, STOP_RULES.kit.name);
   useEffect(() => {
     if (!map) return;
     const markers = doc.piers.map((p, i) => {
-      const el = stationElement(i + 1, p.name || tNow("ferry.pier", { n: i + 1 }), color, pier === i);
+      const el = stationElement(
+        i + 1,
+        p.name || tNow("ferry.pier", { n: i + 1 }),
+        color,
+        pier === i,
+        !full && pier !== i,
+      );
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         setPierShown(i);
@@ -352,7 +362,7 @@ export function WaterRouteEditor({
       return mk;
     });
     return () => markers.forEach((mk) => mk.remove());
-  }, [map, doc.piers, color, pier]);
+  }, [map, doc.piers, color, pier, full]);
 
   const latest = useRef({ mode, leg, otherStops });
   latest.current = { mode, leg, otherStops };
