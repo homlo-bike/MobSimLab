@@ -258,7 +258,8 @@ export interface Replay {
   begin: number;
   frame_s: number;
   frames: number;
-  lines: { index: number; name: string; color: string; mode: string }[];
+  /** The lines, with their vehicle's length and width, m (absent in replays made before they were recorded). */
+  lines: { index: number; name: string; color: string; mode: string; length_m?: number; width_m?: number }[];
   vehicles: {
     id: string;
     line: number;

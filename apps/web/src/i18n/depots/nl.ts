@@ -111,6 +111,7 @@ export const depotsNl = {
   "depot.fit.size": "geen plaats past voor dit voertuig",
   "depot.line.depot": "Stalling",
   "depot.line.none": "Geen stalling",
+  "depot.line.auto": "Automatisch (dichtstbijzijnde stalling)",
   "depot.line.gone": "De stalling van deze lijn is verwijderd.",
   "depot.line.noDepots": "Nog geen stallingen. Teken er een in het stallingsgereedschap.",
 } satisfies DepotsMessages;

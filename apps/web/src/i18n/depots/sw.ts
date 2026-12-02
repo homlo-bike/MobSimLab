@@ -112,6 +112,7 @@ export const depotsSw = {
   "depot.fit.size": "hakuna nafasi inayotosha gari hili",
   "depot.line.depot": "Karakana",
   "depot.line.none": "Hakuna karakana",
+  "depot.line.auto": "Kiotomatiki (bohari iliyo karibu zaidi)",
   "depot.line.gone": "Karakana iliyotumiwa na njia hii imefutwa.",
   "depot.line.noDepots": "Bado hakuna karakana. Chora moja katika zana ya karakana.",
 } satisfies DepotsMessages;

@@ -111,6 +111,7 @@ export const depotsPt = {
   "depot.fit.size": "nenhuma vaga serve para este veículo",
   "depot.line.depot": "Garagem",
   "depot.line.none": "Sem garagem",
+  "depot.line.auto": "Automático (garagem mais próxima)",
   "depot.line.gone": "A garagem que esta linha usava foi excluída.",
   "depot.line.noDepots": "Ainda não há garagens. Desenhe uma na ferramenta de garagens.",
 } satisfies DepotsMessages;

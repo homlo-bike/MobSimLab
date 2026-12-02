@@ -686,8 +686,20 @@ def replay_stops(v: TransitVehicle, stops: Sequence[Mapping[str, str]]) -> list[
     return out
 
 
+def vehicle_sizes(lines: Sequence[Mapping[str, Any]]) -> dict[int, tuple[float, float]]:
+    """Each line's vehicle length and width, m, by line index (12 m by 2.55 m where the line gives none)."""
+    out: dict[int, tuple[float, float]] = {}
+    for ln in lines:
+        v = ln.get("vehicle") or {}
+        out[int(ln["index"])] = (float(v.get("length_m", 12.0)), float(v.get("width_m", 2.55)))
+    return out
+
+
 def pack_replay(
-    plans: Sequence[LinePlan], outcome: SimOutcome, stops: Sequence[Mapping[str, str]] = ()
+    plans: Sequence[LinePlan],
+    outcome: SimOutcome,
+    stops: Sequence[Mapping[str, str]] = (),
+    sizes: Mapping[int, tuple[float, float]] | None = None,
 ) -> bytes:
     """The replay as gzipped JSON: lines, vehicles with their slots, and a track of samples per vehicle.
 
@@ -695,7 +707,21 @@ def pack_replay(
     frame ``f0`` and has one sample per frame while it is in the network. ``st`` lists the vehicle's stops
     (``replay_stops``, from SUMO's stop output), so the replay can show whether it is in service and on time.
     """
-    lines = [{"index": p.index, "name": p.name, "color": p.color, "mode": p.mode} for p in plans]
+    lines = [
+        {
+            "index": p.index,
+            "name": p.name,
+            "color": p.color,
+            "mode": p.mode,
+            # The vehicle's size, so the map draws it to scale when zoomed in.
+            **(
+                {"length_m": round(sizes[p.index][0], 2), "width_m": round(sizes[p.index][1], 2)}
+                if sizes and p.index in sizes
+                else {}
+            ),
+        }
+        for p in plans
+    ]
     vehicles = []
     for p in plans:
         for v in p.vehicles:

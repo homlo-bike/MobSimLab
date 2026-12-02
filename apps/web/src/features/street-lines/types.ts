@@ -75,6 +75,11 @@ export interface LegView {
   from: number;
   to: number;
   coords: LonLat[];
+  /**
+   * The same route in the kerb-side lane of the direction driven, for drawing at street level; empty when the
+   * leg failed, and missing in lines saved before it existed (`coords` is drawn then).
+   */
+  lane_coords?: LonLat[];
   length_m: number;
   time_s: number;
   direct_m: number | null;

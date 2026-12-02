@@ -8,7 +8,7 @@ import { type SavedStreetLine, streetLineColor } from "../features/street-lines/
 import type { SavedPluginLine } from "../kits/saved";
 import { STOP_RULES, stopRadius } from "../map/stopRules";
 
-/** Ids of the read-only layers: no tool's prefix, so no tool removes them and no click reaches them. */
+/** Ids of the read-only layers: no tool's prefix, so no tool removes them; only the street line tool reads a click on a depot. */
 const SRC = { lines: "om-lines", rail: "om-rail", rails: "om-rails", depots: "om-depots" } as const;
 /** From this zoom the tracks are drawn rail by rail, as they lie in the street. */
 const RAILS_MIN_ZOOM = 16;
@@ -143,7 +143,7 @@ export function depotOutlinesGeoJson(depots: readonly SavedDepot[]) {
       .filter((d) => d.boundary.length >= 3)
       .map((d) => ({
         type: "Feature" as const,
-        properties: { name: d.name },
+        properties: { name: d.name, depot: d.id },
         geometry: { type: "Polygon", coordinates: [[...d.boundary, d.boundary[0]!]] },
       })),
   );

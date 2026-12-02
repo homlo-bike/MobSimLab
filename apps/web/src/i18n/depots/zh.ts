@@ -108,6 +108,7 @@ export const depotsZh = {
   "depot.fit.size": "没有适合该车辆的车位",
   "depot.line.depot": "车场",
   "depot.line.none": "无车场",
+  "depot.line.auto": "自动（最近的车场）",
   "depot.line.gone": "这条线路使用的车场已被删除。",
   "depot.line.noDepots": "还没有车场。请在车场工具中绘制一个。",
 } satisfies DepotsMessages;

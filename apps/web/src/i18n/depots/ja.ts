@@ -108,6 +108,7 @@ export const depotsJa = {
   "depot.fit.size": "この車両に合う駐車枠がありません",
   "depot.line.depot": "車庫",
   "depot.line.none": "車庫なし",
+  "depot.line.auto": "自動（最寄りの車庫）",
   "depot.line.gone": "この路線が使っていた車庫は削除されました。",
   "depot.line.noDepots": "まだ車庫はありません。車庫ツールで描いてください。",
 } satisfies DepotsMessages;

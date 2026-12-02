@@ -110,6 +110,7 @@ export const depotsTr = {
   "depot.fit.size": "bu araca uygun yer yok",
   "depot.line.depot": "Garaj",
   "depot.line.none": "Garaj yok",
+  "depot.line.auto": "Otomatik (en yakın garaj)",
   "depot.line.gone": "Bu hattın kullandığı garaj silindi.",
   "depot.line.noDepots": "Henüz garaj yok. Garaj aracında bir tane çizin.",
 } satisfies DepotsMessages;

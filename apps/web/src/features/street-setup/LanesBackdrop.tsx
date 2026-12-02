@@ -151,17 +151,23 @@ export function LanesBackdrop({
           { lanes: g?.lanes.length ?? 0, tiles: have.length, zoom: Math.round(map.getZoom() * 10) / 10 },
           "faded lanes built",
         );
+        const polygon = (flat: number[], kind: string) => {
+          const ring: [number, number][] = [];
+          for (let i = 0; i + 1 < flat.length; i += 2) ring.push([flat[i]!, flat[i + 1]!]);
+          return {
+            type: "Feature",
+            properties: { kind },
+            geometry: { type: "Polygon", coordinates: [ring] },
+          };
+        };
         (map.getSource(SOURCE) as GeoJSONSource | undefined)?.setData({
           type: "FeatureCollection",
-          features: (g?.lanes ?? []).map((l) => {
-            const ring: [number, number][] = [];
-            for (let i = 0; i + 1 < l.ring.length; i += 2) ring.push([l.ring[i]!, l.ring[i + 1]!]);
-            return {
-              type: "Feature",
-              properties: { kind: l.kind },
-              geometry: { type: "Polygon", coordinates: [ring] },
-            };
-          }),
+          // The junctions first, in the traffic lanes' colour, so the streets join up rather than stopping short
+          // of every crossing; the lanes are drawn over them.
+          features: [
+            ...(g?.junctions ?? []).filter((j) => j.ring.length >= 6).map((j) => polygon(j.ring, "traffic")),
+            ...(g?.lanes ?? []).map((l) => polygon(l.ring, l.kind)),
+          ],
         } as never);
         sink(map);
       } catch (err) {

@@ -110,6 +110,7 @@ export const depotsId = {
   "depot.fit.size": "tidak ada petak yang muat untuk kendaraan ini",
   "depot.line.depot": "Depo",
   "depot.line.none": "Tanpa depo",
+  "depot.line.auto": "Otomatis (depo terdekat)",
   "depot.line.gone": "Depo yang dipakai trayek ini telah dihapus.",
   "depot.line.noDepots": "Belum ada depo. Gambar satu di alat depo.",
 } satisfies DepotsMessages;

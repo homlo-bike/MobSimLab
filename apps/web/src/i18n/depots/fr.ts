@@ -113,6 +113,7 @@ export const depotsFr = {
   "depot.fit.size": "aucune place ne convient à ce véhicule",
   "depot.line.depot": "Dépôt",
   "depot.line.none": "Aucun dépôt",
+  "depot.line.auto": "Automatique (dépôt le plus proche)",
   "depot.line.gone": "Le dépôt utilisé par cette ligne a été supprimé.",
   "depot.line.noDepots": "Aucun dépôt pour l'instant. Tracez-en un dans l'outil dépôt.",
 } satisfies DepotsMessages;

@@ -112,6 +112,7 @@ export const depotsEn = {
   "depot.fit.size": "no slot fits this vehicle",
   "depot.line.depot": "Depot",
   "depot.line.none": "No depot",
+  "depot.line.auto": "Auto (closest depot)",
   "depot.line.gone": "The depot this line used was deleted.",
   "depot.line.noDepots": "No depots yet. Draw one in the depot tool.",
 };

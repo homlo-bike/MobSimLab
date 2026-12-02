@@ -111,6 +111,7 @@ export const depotsPl = {
   "depot.fit.size": "żadne miejsce nie pasuje do tego pojazdu",
   "depot.line.depot": "Zajezdnia",
   "depot.line.none": "Bez zajezdni",
+  "depot.line.auto": "Automatycznie (najbliższa zajezdnia)",
   "depot.line.gone": "Zajezdnia używana przez tę linię została usunięta.",
   "depot.line.noDepots": "Nie ma jeszcze zajezdni. Narysuj ją w narzędziu zajezdni.",
 } satisfies DepotsMessages;

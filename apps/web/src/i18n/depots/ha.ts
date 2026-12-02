@@ -110,6 +110,7 @@ export const depotsHa = {
   "depot.fit.size": "babu wurin da ya dace da wannan mota",
   "depot.line.depot": "Tashar ajiye",
   "depot.line.none": "Babu tashar ajiye",
+  "depot.line.auto": "Kai tsaye (ma’ajiyar mafi kusa)",
   "depot.line.gone": "An share tashar ajiye da wannan hanya ke amfani da ita.",
   "depot.line.noDepots": "Babu tashar ajiye tukuna. Zana ɗaya a kayan aikin tashar ajiye.",
 } satisfies DepotsMessages;

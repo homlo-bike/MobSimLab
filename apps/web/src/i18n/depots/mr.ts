@@ -111,6 +111,7 @@ export const depotsMr = {
   "depot.fit.size": "या वाहनासाठी कोणतीही जागा योग्य नाही",
   "depot.line.depot": "आगार",
   "depot.line.none": "आगार नाही",
+  "depot.line.auto": "स्वयंचलित (सर्वात जवळचा डेपो)",
   "depot.line.gone": "या मार्गाचे आगार हटवले गेले.",
   "depot.line.noDepots": "अजून कोणतेही आगार नाही. आगार साधनात एक काढा.",
 } satisfies DepotsMessages;

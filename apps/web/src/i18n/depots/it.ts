@@ -112,6 +112,7 @@ export const depotsIt = {
   "depot.fit.size": "nessuno stallo è adatto a questo veicolo",
   "depot.line.depot": "Deposito",
   "depot.line.none": "Nessun deposito",
+  "depot.line.auto": "Automatico (deposito più vicino)",
   "depot.line.gone": "Il deposito usato da questa linea è stato eliminato.",
   "depot.line.noDepots": "Ancora nessun deposito. Disegnane uno nello strumento depositi.",
 } satisfies DepotsMessages;
