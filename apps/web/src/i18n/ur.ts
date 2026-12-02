@@ -17,6 +17,7 @@ import { workspaceUiUr } from "./workspace-ui/ur";
 import { pluginCodeUr } from "./plugin-code/ur";
 import { populationUr } from "./population/ur";
 import { resultsUr } from "./results/ur";
+import { consoleUr } from "./console/ur";
 import { pluginsUr } from "./plugins/ur";
 import { streetPhotosUr } from "./street-photos/ur";
 import { pluginAdminUr } from "./plugin-admin/ur";
@@ -130,6 +131,12 @@ export const ur: Messages = {
   "console.agent.changed": "{client} نے منظرنامہ “{name}” بدلا۔",
   "console.agent.deleted": "{client} نے منظرنامہ “{name}” حذف کیا۔",
   "console.agent.unnamed": "ایک AI ایجنٹ",
+  "console.source.results": "نتائج",
+  "console.comments": "تبصرے",
+  "console.noComments": "کوئی نیا تبصرہ نہیں۔",
+  "console.job.done": "{job} مکمل ہو گیا۔",
+  "console.job.failed": "{job} ناکام: {error}",
+  "console.job.calculation": "حساب",
   "settings.savedToAccount": "آپ کے اکاؤنٹ میں محفوظ، اس لیے یہ دوسرے آلات پر بھی آپ کے ساتھ رہتی ہیں۔",
 
   "language.title": "زبان",
@@ -607,6 +614,7 @@ export const ur: Messages = {
   ...pluginCodeUr,
   ...populationUr,
   ...resultsUr,
+  ...consoleUr,
   ...roadUr,
   ...adviceUr,
   ...calendarUr,

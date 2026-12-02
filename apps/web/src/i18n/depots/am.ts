@@ -108,6 +108,7 @@ export const depotsAm = {
   "depot.fit.size": "ለዚህ ተሽከርካሪ የሚስማማ ቦታ የለም",
   "depot.line.depot": "ማቆሚያ ጣቢያ",
   "depot.line.none": "ማቆሚያ ጣቢያ የለም",
+  "depot.line.auto": "ራስ-ሰር (ቅርብ ዴፖ)",
   "depot.line.gone": "ይህ መስመር ይጠቀምበት የነበረው ማቆሚያ ጣቢያ ተሰርዟል።",
   "depot.line.noDepots": "እስካሁን ማቆሚያ ጣቢያ የለም። በማቆሚያ ጣቢያ መሳሪያው አንድ ይሳሉ።",
 } satisfies DepotsMessages;

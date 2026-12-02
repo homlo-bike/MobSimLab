@@ -17,6 +17,7 @@ import { workspaceUiHi } from "./workspace-ui/hi";
 import { pluginCodeHi } from "./plugin-code/hi";
 import { populationHi } from "./population/hi";
 import { resultsHi } from "./results/hi";
+import { consoleHi } from "./console/hi";
 import { pluginsHi } from "./plugins/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
@@ -130,6 +131,12 @@ export const hi: Messages = {
   "console.agent.changed": "{client} ने परिदृश्य “{name}” बदला।",
   "console.agent.deleted": "{client} ने परिदृश्य “{name}” हटाया।",
   "console.agent.unnamed": "एक AI एजेंट",
+  "console.source.results": "परिणाम",
+  "console.comments": "टिप्पणियाँ",
+  "console.noComments": "कोई नई टिप्पणी नहीं।",
+  "console.job.done": "{job} पूरा हुआ।",
+  "console.job.failed": "{job} विफल: {error}",
+  "console.job.calculation": "गणना",
   "settings.savedToAccount": "आपके खाते में सहेजा गया, इसलिए ये दूसरे उपकरणों पर भी आपके साथ रहती हैं।",
 
   "language.title": "भाषा",
@@ -604,6 +611,7 @@ export const hi: Messages = {
   ...pluginCodeHi,
   ...populationHi,
   ...resultsHi,
+  ...consoleHi,
   ...roadHi,
   ...adviceHi,
   ...calendarHi,

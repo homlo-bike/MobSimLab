@@ -11,6 +11,7 @@ import {
   drawLine,
   drawOtherLines,
   drawRoads,
+  drawStopNames,
   ensureLayers,
   HIT_LAYER,
   OTHERS_HIT_LAYER,
@@ -18,6 +19,8 @@ import {
   setLineColor,
 } from "./mapLayers";
 import { depotElement, pointElement } from "./markers";
+import { STOP_RULES } from "../../map/stopRules";
+import { useZoomAtLeast } from "../../map/useZoomAtLeast";
 import { fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
@@ -37,7 +40,14 @@ import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
 /** Corridor tiles ("Main roads and railways only") loaded per round, after the tiles on screen. */
 const MAIN_BATCH = 24;
 import type { StreetLineInput } from "../journey-planner/network";
-import { depotFit, depotGates, lineVehicle } from "../depots/model";
+import {
+  AUTO_DEPOT,
+  closestDepot,
+  depotFit,
+  depotGates,
+  type FitProblem,
+  lineVehicle,
+} from "../depots/model";
 import type { SavedDepot } from "../depots/types";
 import type { StreetSetup } from "../street-setup/types";
 import { basemapLabels, featuresFromLabels, preferTransitKind } from "../naming/labels";
@@ -65,7 +75,12 @@ import type {
 } from "./types";
 import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
-import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
+import {
+  ConsoleLine,
+  type ConsoleKind,
+  useConsoleMessage,
+  useMessageConsole,
+} from "../../shell/messageConsole";
 import { typingKey } from "../../shell/typing";
 
 const EMPTY_VIEW: LineView = {
@@ -118,6 +133,8 @@ function stopPlaces(view: LineView): NamedPlace[] {
 const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_LINES: readonly SavedStreetLine[] = [];
 const NO_DEPOTS: readonly SavedDepot[] = [];
+/** The map layer of the project's depots (OtherModesLayer), which a click with the select or add tool picks from. */
+const DEPOT_HIT_LAYER = "om-depot-fill";
 
 interface Props {
   /** The map to draw on; `null` until the map has loaded. */
@@ -262,17 +279,17 @@ export function StreetLineEditor({
     };
   });
   const [depotId, setDepotId] = useState<string | null>(initial?.depotId ?? null);
+  // A new line takes the closest depot that fits its vehicle; a saved line keeps what it was saved with.
+  const [depotAuto, setDepotAuto] = useState<boolean>(initial ? !!initial.depotAuto : true);
   const [showDepot, setShowDepot] = useState(true);
   const [showRoads, setShowRoads] = useState(false);
   const [status, setStatus] = useState<string | null>(tNow("street.starting"));
   const [error, setError] = useState<string | null>(null);
-  const [note, setNoteState] = useState<string | null>(null);
-  // With the message console on (App settings), notes go there and keep, not over the map.
-  const { on: consoleOn, post } = useMessageConsole();
+  // What the tool says (how a stop was named, a clash) goes to the message console.
+  const { post } = useMessageConsole();
   const source = tNow("create.street");
   const setNote = useCallback(
     (text: string | null, kind: ConsoleKind = "suggestion") => {
-      setNoteState(text);
       if (text) post(kind, source, text);
     },
     [post, source],
@@ -360,12 +377,11 @@ export function StreetLineEditor({
       if (!e) return;
       // The saved line is not in the engine yet (its streets have not loaded): it stays shown as saved.
       if (pending.current && pending.current.points.length > 0) {
-        if (edit) setNoteState(tNow("street.waitingForStreets"));
+        if (edit) setNote(tNow("street.waitingForStreets"), "system");
         else f(e);
         return;
       }
       try {
-        setNoteState(null);
         if (!hydrated.current) {
           if (!edit) {
             f(e);
@@ -387,7 +403,7 @@ export function StreetLineEditor({
         setError(engineErrorText(err));
       }
     },
-    [hydrate],
+    [hydrate, setNote],
   );
 
   useEffect(() => {
@@ -504,6 +520,24 @@ export function StreetLineEditor({
     }
   }, [gatesKey, ready, run]);
 
+  // "Auto": the closest depot the line's vehicle fits, to the line's first end stop (or first point).
+  const autoPick = useMemo(() => {
+    if (!depotAuto || !profile) return null;
+    const from = (view.points.find((p) => p.kind === "end_stop") ?? view.points[0])?.lonlat;
+    if (!from) return null;
+    return closestDepot(
+      depots.filter((d) => depotFit(d, { profile, vehicle }) === null),
+      from,
+    );
+  }, [depotAuto, profile, vehicle, depots, view.points]);
+  useEffect(() => {
+    if (!depotAuto || !profile || autoPick === depotId) return;
+    if (autoPick === null && view.points.length === 0) return;
+    setDepotId(autoPick);
+    if (autoPick === null) run((e) => e.clearDepot(), false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- follows the pick; `depotId` is what it changes
+  }, [autoPick, depotAuto]);
+
   // Street setups from the GIS tab: bus lanes and separation change running times and checks.
   useEffect(() => {
     if (!profile) return;
@@ -582,12 +616,19 @@ export function StreetLineEditor({
       busy = true;
       const done = (t: { key: string; light: boolean }) => (t.light ? lightDone : tiles.current);
       want.forEach((t) => done(t).add(t.key));
-      setStatus(tNow("street.loading"));
+      // The count of areas loaded so far, so a slow load shows it is moving rather than stuck.
+      let arrived = 0;
+      const progress = () => setStatus(`${tNow("street.loading")} ${arrived}/${want.length}`);
+      progress();
       setStatusFailed(false);
       const got = await Promise.allSettled(
         want.map((t) => {
           const [x, y] = t.key.split("/").map(Number);
-          return t.light ? fetchTile(x!, y!, true) : fetchTile(x!, y!);
+          const p = t.light ? fetchTile(x!, y!, true) : fetchTile(x!, y!);
+          return p.finally(() => {
+            arrived++;
+            if (!stopped) progress();
+          });
         }),
       );
       busy = false;
@@ -711,6 +752,16 @@ export function StreetLineEditor({
       drawRoads(map, showRoads && engine.current ? engine.current.usableRoads() : null);
   }, [map, profile, ready, showRoads, rules?.traffic_side]);
 
+  // The depots and whether the line's vehicle fits each, for map clicks handled by a listener registered once.
+  const latestDepots = useRef({
+    find: (id: string) => depots.find((d) => d.id === id),
+    fit: (d: SavedDepot): FitProblem => (profile ? depotFit(d, { profile, vehicle }) : null),
+  });
+  latestDepots.current = {
+    find: (id: string) => depots.find((d) => d.id === id),
+    fit: (d: SavedDepot): FitProblem => (profile ? depotFit(d, { profile, vehicle }) : null),
+  };
+
   const pickLine = useRef(onPickLine);
   pickLine.current = onPickLine;
 
@@ -721,8 +772,32 @@ export function StreetLineEditor({
       const { tool: t, view: v } = latest.current;
       if (!engine.current) return;
       const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
+      // A click on one of the project's depots (with the select or add tool) makes it the line's depot, when the
+      // line's vehicle fits it.
+      if ((t === "select" || t === "add") && map.getLayer(DEPOT_HIT_LAYER)) {
+        const { x, y } = ev.point;
+        const hit = map.queryRenderedFeatures(
+          [
+            [x - 2, y - 2],
+            [x + 2, y + 2],
+          ],
+          { layers: [DEPOT_HIT_LAYER] },
+        )[0]?.properties?.depot;
+        const d = typeof hit === "string" ? latestDepots.current.find(hit) : undefined;
+        if (d) {
+          const problem = latestDepots.current.fit(d);
+          if (problem) setNote(`${d.name}: ${tNow(problem)}`, "warning");
+          else {
+            setDepotAuto(false);
+            setDepotId(d.id);
+            setNote(`${tNow("depot.line.depot")}: ${d.name}`);
+          }
+          return;
+        }
+      }
       if (t === "depot") {
         // A depot gate placed on the map is the line's own depot, in place of a shared one.
+        setDepotAuto(false);
         setDepotId(null);
         run((e) => e.setDepot(at));
         setTool("select");
@@ -804,7 +879,7 @@ export function StreetLineEditor({
       map.off("mouseup", onUp);
       map.off("mousemove", onHover);
     };
-  }, [map, run]);
+  }, [map, run, setNote]);
 
   useEffect(() => {
     if (map)
@@ -812,16 +887,28 @@ export function StreetLineEditor({
         tool === "add" || tool === "depot" ? "crosshair" : tool === "pan" ? "grab" : "";
   }, [map, tool]);
 
-  // Markers for points and the depot, rebuilt on every change.
+  // Stop names as map labels (map/stopRules): a stop group is named once, at its first stop.
   useEffect(() => {
-    if (!map) return;
+    if (!map || !map.getSource("sl-stop-names")) return;
     const firstOfGroup = new Map<number, string>();
     for (const g of view.station_groups) if (g.stops[0] !== undefined) firstOfGroup.set(g.stops[0], g.name);
     const grouped = new Set(view.station_groups.flatMap((g) => g.stops));
+    drawStopNames(
+      map,
+      view.points.flatMap((p) => {
+        const name = p.kind === "via" ? null : grouped.has(p.id) ? firstOfGroup.get(p.id) : p.name;
+        return name ? [{ lonlat: p.lonlat, name, selected: p.id === selected }] : [];
+      }),
+    );
+  }, [map, view, selected]);
+
+  // Markers for points and the depot, rebuilt on every change: small dots when zoomed out (map/stopRules).
+  const full = useZoomAtLeast(map, STOP_RULES.bus.dot);
+  useEffect(() => {
+    if (!map) return;
     const draggable = tool === "select" || tool === "add";
     const markers: Marker[] = view.points.map((p) => {
-      const label = p.kind === "via" ? null : grouped.has(p.id) ? (firstOfGroup.get(p.id) ?? null) : p.name;
-      const el = pointElement(p, color, p.id === selected, label);
+      const el = pointElement(p, color, p.id === selected, !full && p.id !== selected);
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
         setSelected(p.id);
@@ -846,7 +933,7 @@ export function StreetLineEditor({
       markers.push(m);
     }
     return () => markers.forEach((m) => m.remove());
-  }, [map, view, selected, color, tool, run, depotId]);
+  }, [map, view, selected, color, tool, run, depotId, full]);
 
   // Keyboard: V, P, H and D pick tools; Delete removes the selected point; Escape stops what is going on.
   useEffect(() => {
@@ -909,6 +996,7 @@ export function StreetLineEditor({
           })),
           depot: depotId ? null : view.depot,
           ...(depotId ? { depotId } : {}),
+          ...(depotAuto ? { depotAuto: true } : {}),
           depotStops: {
             ...(depotStops.out !== undefined && ids.has(depotStops.out) && { out: ids.get(depotStops.out) }),
             ...(depotStops.in !== undefined && ids.has(depotStops.in) && { in: ids.get(depotStops.in) }),
@@ -1033,6 +1121,8 @@ export function StreetLineEditor({
     placeDepot: () => setTool("depot"),
     removeDepot: () => run((e) => e.clearDepot()),
     chooseDepot: (id) => {
+      setDepotAuto(id === AUTO_DEPOT);
+      if (id === AUTO_DEPOT) return;
       setDepotId(id);
       if (!id) run((e) => e.clearDepot());
     },
@@ -1042,7 +1132,6 @@ export function StreetLineEditor({
   };
 
   const zoomNotice = zoomedOut && !ready ? t("street.zoomStreet") : zoomedOut ? t("street.zoomArea") : null;
-  const notice = zoomNotice ?? status;
 
   const sidePanel = profile && rules && (
     <LinePanel
@@ -1057,18 +1146,15 @@ export function StreetLineEditor({
       tool={tool}
       depotStops={shownDepot}
       depotId={depotId}
+      depotAuto={depotAuto}
       depots={depots.map((d) => ({ id: d.id, name: d.name, problem: depotFit(d, { profile, vehicle }) }))}
       vehicleLengthM={lineVehicle({ profile, vehicle }).length_m}
       showDepot={showDepot}
       showRoads={showRoads}
       crossingSource={railTopology ? t("street.drawingSource") : null}
-      status={null}
-      error={error}
       routeNotice={
         waiting ? (
-          <p className="rounded bg-amber-50 p-2 text-amber-900" role="status">
-            {t("street.waitingForStreets")}
-          </p>
+          <ConsoleLine kind="system" source={source} text={t("street.waitingForStreets")} />
         ) : savedStale ? (
           <SavedResultNotice state="stale" onRecalculate={() => run((e) => e.view())} />
         ) : null
@@ -1089,26 +1175,7 @@ export function StreetLineEditor({
         statusFailed={statusFailed}
         error={error}
       />
-      {/* On phones the hints sit beside the tool palette, not over its lower tools; centred from md up. */}
-      {!consoleOn && (
-        <div className="pointer-events-none absolute right-3 bottom-8 left-[12.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
-          {notice && <p className="rounded-full bg-slate-900/85 px-3 py-1 text-white">{notice}</p>}
-          {note && (
-            <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
-              {note}
-            </p>
-          )}
-          <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
-            {t(HINTS[tool])}
-          </p>
-        </div>
-      )}
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
-      {!consoleOn && !profile && error && (
-        <p className="absolute top-3 right-14 z-10 rounded bg-red-50 px-2 py-1 text-sm text-red-700">
-          {error}
-        </p>
-      )}
     </>
   );
 }

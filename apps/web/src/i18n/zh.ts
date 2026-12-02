@@ -17,6 +17,7 @@ import { workspaceUiZh } from "./workspace-ui/zh";
 import { pluginCodeZh } from "./plugin-code/zh";
 import { populationZh } from "./population/zh";
 import { resultsZh } from "./results/zh";
+import { consoleZh } from "./console/zh";
 import { pluginsZh } from "./plugins/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
@@ -127,6 +128,12 @@ export const zh: Messages = {
   "console.agent.changed": "{client} 更改了方案“{name}”。",
   "console.agent.deleted": "{client} 删除了方案“{name}”。",
   "console.agent.unnamed": "一个 AI 智能体",
+  "console.source.results": "结果",
+  "console.comments": "评论",
+  "console.noComments": "没有新评论。",
+  "console.job.done": "{job}已完成。",
+  "console.job.failed": "{job}失败：{error}",
+  "console.job.calculation": "计算",
   "settings.savedToAccount": "保存在你的账户中，会同步到你的其他设备。",
 
   "language.title": "语言",
@@ -580,6 +587,7 @@ export const zh: Messages = {
   ...pluginCodeZh,
   ...populationZh,
   ...resultsZh,
+  ...consoleZh,
   ...roadZh,
   ...adviceZh,
   ...calendarZh,

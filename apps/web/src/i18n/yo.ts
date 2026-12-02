@@ -17,6 +17,7 @@ import { workspaceUiYo } from "./workspace-ui/yo";
 import { pluginCodeYo } from "./plugin-code/yo";
 import { populationYo } from "./population/yo";
 import { resultsYo } from "./results/yo";
+import { consoleYo } from "./console/yo";
 import { pluginsYo } from "./plugins/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
@@ -129,6 +130,12 @@ export const yo: Messages = {
   "console.agent.changed": "{client} yí àkàwé “{name}” padà.",
   "console.agent.deleted": "{client} pa àkàwé “{name}” rẹ́.",
   "console.agent.unnamed": "Aṣojú AI kan",
+  "console.source.results": "Àbájáde",
+  "console.comments": "Àsọyé",
+  "console.noComments": "Kò sí àsọyé tuntun.",
+  "console.job.done": "{job} ti parí.",
+  "console.job.failed": "{job} kùnà: {error}",
+  "console.job.calculation": "Ìṣirò",
   "settings.savedToAccount": "A tọ́jú wọn sínú àkọọ́lẹ̀ rẹ, nítorí náà wọ́n á tẹ̀lé ọ lọ sí àwọn ẹ̀rọ míì.",
 
   "language.title": "Èdè",
@@ -604,6 +611,7 @@ export const yo: Messages = {
   ...pluginCodeYo,
   ...populationYo,
   ...resultsYo,
+  ...consoleYo,
   ...roadYo,
   ...adviceYo,
   ...calendarYo,

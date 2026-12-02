@@ -41,6 +41,11 @@ export interface CatalogueVehicle {
   turning_circle_m: number | null;
   /** Energy source (`battery`, `diesel`, `overhead-dc`, `dual`…); null when unknown. */
   energy: string | null;
+  /**
+   * Electric vehicles: change to the propulsion noise term against a diesel vehicle, dB (negative is
+   * quieter). Absent or null: the project's `noise.electric_road_propulsion_delta_db` applies.
+   */
+  noise_delta_db?: number | null;
 }
 
 export interface RoutingRules {
@@ -74,6 +79,11 @@ export interface LegView {
   from: number;
   to: number;
   coords: LonLat[];
+  /**
+   * The same route in the kerb-side lane of the direction driven, for drawing at street level; empty when the
+   * leg failed, and missing in lines saved before it existed (`coords` is drawn then).
+   */
+  lane_coords?: LonLat[];
   length_m: number;
   time_s: number;
   direct_m: number | null;

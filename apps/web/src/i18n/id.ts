@@ -17,6 +17,7 @@ import { workspaceUiId } from "./workspace-ui/id";
 import { pluginCodeId } from "./plugin-code/id";
 import { populationId } from "./population/id";
 import { resultsId } from "./results/id";
+import { consoleId } from "./console/id";
 import { pluginsId } from "./plugins/id";
 import { streetPhotosId } from "./street-photos/id";
 import { pluginAdminId } from "./plugin-admin/id";
@@ -129,6 +130,12 @@ export const id: Messages = {
   "console.agent.changed": "{client} mengubah skenario “{name}”.",
   "console.agent.deleted": "{client} menghapus skenario “{name}”.",
   "console.agent.unnamed": "Sebuah agen AI",
+  "console.source.results": "Hasil",
+  "console.comments": "Komentar",
+  "console.noComments": "Tidak ada komentar baru.",
+  "console.job.done": "{job} selesai.",
+  "console.job.failed": "{job} gagal: {error}",
+  "console.job.calculation": "Perhitungan",
   "settings.savedToAccount": "Disimpan ke akun Anda, sehingga ikut ke perangkat lain.",
 
   "language.title": "Bahasa",
@@ -608,6 +615,7 @@ export const id: Messages = {
   ...pluginCodeId,
   ...populationId,
   ...resultsId,
+  ...consoleId,
   ...roadId,
   ...adviceId,
   ...calendarId,

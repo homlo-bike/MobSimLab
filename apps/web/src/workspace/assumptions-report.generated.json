@@ -15286,7 +15286,7 @@
      "sources": [
       "nzta-rr703"
      ],
-     "rationale": "PLACEHOLDER awaiting the product owner's value (asked 2026-11-03). NZTA RR 703 found electric buses about 8 dB quieter at 10 km/h and no different at 30 km/h; applying the change to the CNOSSOS propulsion term only reproduces that fade-out because rolling noise dominates with speed. CNOSSOS-EU has no electric category yet."
+     "rationale": "NZTA RR 703 found electric buses about 8 dB quieter at 10 km/h and no different at 30 km/h; applying the change to the CNOSSOS propulsion term only reproduces that fade-out because rolling noise dominates with speed. CNOSSOS-EU has no electric category yet. This is the default for every electric bus and trolleybus (product owner, 2026-12-02) until a specific vehicle is chosen: a vehicle in the catalogue or among the project's own vehicles can carry its own value (electricPropulsionNoiseDelta, for example from the manufacturer), which then replaces this one on the lines it runs."
     }
    ],
    "modes": {

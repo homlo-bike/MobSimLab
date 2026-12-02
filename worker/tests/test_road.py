@@ -301,6 +301,8 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
     assert replay is not None
     doc = json.loads(gzip.decompress(replay))
     assert doc["version"] == 1 and doc["vehicles"] and doc["frames"] > 1
+    # Each line gives its vehicle's size, so the map can draw the vehicles to scale.
+    assert all(ln["length_m"] > 0 and ln["width_m"] > 0 for ln in doc["lines"])
     assert all(v["slot_out"] is not None for v in doc["vehicles"])
     # Each vehicle's stops: planned departure, arrival, departure, kind; it served them all and came back.
     for v in doc["vehicles"]:

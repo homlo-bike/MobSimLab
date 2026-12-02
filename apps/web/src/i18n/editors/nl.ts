@@ -355,6 +355,8 @@ export const editorsNl = {
     "Klik op een aansluitpunt of op de kaart om te beginnen, klik om punten toe te voegen, en klik op een aansluitpunt of dubbelklik om af te ronden. + / − wijzigen het niveau.",
   "rail.hint.turnout":
     "Klik op een spoor om een wissel te plaatsen (dubbele aftakking op dubbelspoor) en teken dan de aftakking.",
+  "rail.hint.branch":
+    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor voor nog een wissel; Esc houdt de wissel zonder aftakking.",
   "rail.hint.crossover": "Klik op dubbelspoor om een overloopwissel te plaatsen.",
   "rail.hint.signal": "Klik op een spoor om een sein te plaatsen. F draait het gekozen sein om.",
   "rail.hint.pan": "Sleep om de kaart te verschuiven.",

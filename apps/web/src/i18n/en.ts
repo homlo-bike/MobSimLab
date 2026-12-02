@@ -17,6 +17,7 @@ import { adviceEn } from "./advice/en";
 import { calendarEn } from "./calendar/en";
 import { populationEn } from "./population/en";
 import { resultsEn } from "./results/en";
+import { consoleEn } from "./console/en";
 import { pluginsEn } from "./plugins";
 import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
@@ -128,6 +129,12 @@ export const en = {
   "console.agent.changed": "{client} changed the scenario “{name}”.",
   "console.agent.deleted": "{client} deleted the scenario “{name}”.",
   "console.agent.unnamed": "An AI agent",
+  "console.source.results": "Results",
+  "console.comments": "Comments",
+  "console.noComments": "No new comments.",
+  "console.job.done": "{job} finished.",
+  "console.job.failed": "{job} failed: {error}",
+  "console.job.calculation": "Calculation",
   "settings.savedToAccount": "Saved to your account, so they follow you to other devices.",
 
   "language.title": "Language",
@@ -602,6 +609,7 @@ export const en = {
   ...calendarEn,
   ...populationEn,
   ...resultsEn,
+  ...consoleEn,
   ...pluginsEn,
   ...streetPhotosEn,
   ...pluginAdminEn,

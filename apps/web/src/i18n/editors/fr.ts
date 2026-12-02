@@ -357,6 +357,8 @@ export const editorsFr = {
     "Cliquez sur un point de connexion ou sur la carte pour commencer, cliquez pour ajouter des points, puis cliquez sur un point de connexion ou double-cliquez pour terminer. + / − changent le niveau.",
   "rail.hint.turnout":
     "Cliquez sur une voie pour placer un aiguillage (double bifurcation sur voie double), puis dessinez la branche.",
+  "rail.hint.branch":
+    "Dessinez maintenant la branche du nouvel aiguillage : cliquez là où elle va, double-cliquez pour terminer. Cliquez de nouveau sur la même voie pour placer un autre aiguillage ; Échap garde l'aiguillage sans branche.",
   "rail.hint.crossover": "Cliquez sur une voie double pour placer une communication.",
   "rail.hint.signal": "Cliquez sur une voie pour placer un signal. F retourne le signal sélectionné.",
   "rail.hint.pan": "Faites glisser pour déplacer la carte.",

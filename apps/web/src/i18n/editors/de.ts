@@ -358,6 +358,8 @@ export const editorsDe = {
     "Klicken Sie auf einen Anschlusspunkt oder die Karte, um zu beginnen, klicken Sie, um Punkte hinzuzufügen, und klicken Sie auf einen Anschlusspunkt oder doppelklicken Sie, um zu beenden. + / − ändern die Ebene.",
   "rail.hint.turnout":
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
+  "rail.hint.branch":
+    "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
   "rail.hint.crossover": "Klicken Sie auf eine zweigleisige Strecke, um einen Gleiswechsel zu setzen.",
   "rail.hint.signal": "Klicken Sie auf ein Gleis, um ein Signal zu setzen. F dreht das gewählte Signal um.",
   "rail.hint.pan": "Ziehe, um die Karte zu verschieben.",

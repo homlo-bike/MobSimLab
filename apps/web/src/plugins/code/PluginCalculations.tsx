@@ -6,6 +6,7 @@ import { pluginRuntime } from "./context";
 import { calculationInput, type PluginOutput, type PluginProjectData, readOutput } from "./inputs";
 import { runPluginCode, type WorkerFactory } from "./runtime";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 type Calc = PluginCalculation & { plugin: Plugin };
 
@@ -159,11 +160,11 @@ export function PluginCalculations({
                 {s.busy ? t("pcode.running") : t("pcode.run")}
               </button>
             </div>
-            {s.error && (
-              <p role="alert" className="mt-2 text-sm text-red-700">
-                {t("pcode.failed", { plugin: c.plugin.name, error: s.error })}
-              </p>
-            )}
+            <ConsoleLine
+              kind="error"
+              source={t("tab.tables")}
+              text={s.error ? t("pcode.failed", { plugin: c.plugin.name, error: s.error }) : null}
+            />
             {s.output && <PluginOutputView output={s.output} />}
             {s.logs && s.logs.length > 0 && (
               <details className="mt-2 text-xs text-slate-500">

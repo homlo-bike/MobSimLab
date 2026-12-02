@@ -7,7 +7,7 @@ import {
   storedChoice,
   useI18n,
 } from "./i18n/i18n";
-import { setLogSession } from "./logging/logger";
+import { setLogSession, setWebLogLevel } from "./logging/logger";
 import { setCsrfToken } from "./session/csrf";
 import { useStaleToken } from "./session/staleToken";
 import { projectsApi } from "./projects/api";
@@ -71,6 +71,9 @@ export function App() {
     setLogSession(csrf ?? null);
     setCsrfToken(csrf ?? null);
   }, [csrf]);
+  // The web app's log level (App settings → Message console), INFO unless the planner chose another.
+  const webLevel = prefs.webLogLevel ?? "info";
+  useEffect(() => setWebLogLevel(webLevel), [webLevel]);
   const savePrefs = useCallback(
     (patch: Preferences) => {
       setPrefs((p) => ({ ...p, ...patch }));
@@ -282,8 +285,9 @@ function Shell({
       <>
         <LoadingScreen>
           <MessageConsoleProvider
-            on={Boolean(prefs.messageConsole)}
+            on={prefs.messageConsole !== false}
             kinds={prefs.consoleKinds}
+            logs={Boolean(prefs.consoleLogs)}
             agents={
               me.instance.agents !== false &&
               (user.role === "owner" || user.role === "admin" || user.role === "user")

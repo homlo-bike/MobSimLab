@@ -37,6 +37,7 @@ import type { TrackEnd } from "./trackEnds";
 import type { RailEditorEngine } from "./editorEngine";
 import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } from "./types";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
+import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
@@ -72,6 +73,7 @@ export function useMapEditing({
   minLead,
   pxToM,
   showIssues,
+  branchOf,
 }: {
   map: MapLibreMap | null;
   engine: MutableRefObject<RailEditorEngine | null>;
@@ -83,7 +85,7 @@ export function useMapEditing({
   setDoc: Dispatch<SetStateAction<Network | null>>;
   setSel: Dispatch<SetStateAction<Selection | null>>;
   setTool: Dispatch<SetStateAction<RailTool>>;
-  setNote: (text: string | null, stays?: boolean, kind?: ConsoleKind) => void;
+  setNote: (text: string | null, kind?: ConsoleKind) => void;
   setDraft: Dispatch<SetStateAction<Track | null>>;
   setCursor: Dispatch<SetStateAction<Cursor | null>>;
   connectionAt: (
@@ -105,6 +107,8 @@ export function useMapEditing({
   pxToM: (px: number) => number;
   /** Opens what the clicked error and warning markers are about (indexes into the view's issues) at a point. */
   showIssues: (ns: number[], at: { x: number; y: number }) => void;
+  /** The turnout the Turnout tool placed last, whose branch is being drawn (see `branching`). */
+  branchOf: MutableRefObject<Branch | null>;
 }) {
   // Shift-click adds tracks and stations to the selection, so box zoom must not take Shift.
   useShiftClickSelect(map);
@@ -153,6 +157,73 @@ export function useMapEditing({
       snapped = null;
       snapAsked++;
     };
+    // Places a turnout or crossover on the track under a click, and starts a turnout's branch.
+    const placeSwitch = (e: RailEditorEngine, ll: LonLat, crossover: boolean) => {
+      const params = latest.current.view?.params;
+      // The engine says which track is under the click.
+      void e.nearestTrack(ll, pxToM(10)).then(
+        (hit) => {
+          const now = latest.current;
+          if (engine.current !== e || !now.doc) return;
+          if (!hit) return say(tNow("rail.say.clickTrackSwitch"));
+          // A turnout may sit on a curve (a curved turnout): the check judges its radius. A
+          // crossover needs the two tracks straight and parallel.
+          if (!hit.straight && crossover) return say(tNow("rail.say.straightOnly"));
+          // The panel's element is from the catalogue of the mode for new elements; a track of
+          // another railway system gets its own mode's default turnout.
+          const trackMode = now.view?.tracks.find((t) => t.id === hit.track)?.mode ?? now.doc.mode;
+          const catalogue = now.view?.modes[trackMode];
+          const element =
+            (trackMode === now.doc.mode ? now.switchOpts.element : null) ??
+            catalogue?.params.default_turnout ??
+            params?.default_turnout ??
+            "";
+          if (crossover) {
+            if (hit.tracks !== 2) return say(tNow("rail.say.doubleOnly"));
+            const t = (catalogue?.turnouts ?? now.view?.turnouts)?.find((x) => x.id === element);
+            const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
+            // Keep it on the parallel stretch: not past the track's ends, nor where the tracks spread
+            // towards a platform (both are errors the planner then has to fix by dragging).
+            // Nor onto the curve on either side of the straight clicked (Syria test, B051).
+            const g = now.view?.tracks.find((x) => x.id === hit.track);
+            const [from, to] = hit.straight_m ?? [-Infinity, Infinity];
+            const lo = Math.max(g?.spread_m[0] ?? -Infinity, from);
+            const hi = Math.min(g ? g.length_m - g.spread_m[1] : Infinity, to) - len;
+            if (hi < lo)
+              return say(
+                tNow("rail.say.crossoverNoRoom", {
+                  need: Math.ceil(len),
+                  have: Math.max(0, Math.floor(hi + len - lo)),
+                }),
+              );
+            const [d, id] = addSwitch(now.doc, {
+              kind: now.switchOpts.scissors ? "scissors" : "crossover",
+              track: hit.track,
+              s: Math.min(Math.max(hit.s - len / 2, lo), hi),
+              element,
+              side: 1,
+            });
+            setDoc(d);
+            setSel({ id });
+            return;
+          }
+          const junction = hit.tracks === 2 && now.switchOpts.junction;
+          const [d, id] = addSwitch(now.doc, {
+            kind: junction ? "double_junction" : "turnout",
+            track: hit.track,
+            s: hit.s,
+            element,
+            side: hit.side >= 0 ? 1 : -1,
+          });
+          setDoc(d);
+          setTool("track");
+          startDraft({ type: "switch", switch: id, leg: 0 }, d, now.trackOpts.level, junction ? 2 : 1);
+          branchOf.current = { switch: id, track: hit.track };
+        },
+        // Never a click that does nothing and says nothing.
+        (err: unknown) => say(engineErrorText(err), "error"),
+      );
+    };
     const onClick = (ev: MapMouseEvent) => {
       const s = latest.current;
       const e = engine.current;
@@ -185,7 +256,6 @@ export function useMapEditing({
             pickLine.stations.length === 0
               ? tNow("rail.pick.first", { name })
               : tNow("rail.pick.added", { name }),
-            false,
             "tool",
           );
         };
@@ -224,7 +294,7 @@ export function useMapEditing({
           radiusM: s.stationGroupingM,
           language: activeLanguage(),
         });
-        setNote(describeChoice(choice, "station"), false, "suggestion");
+        setNote(describeChoice(choice, "station"), "suggestion");
         const [d, id] = addStation(s.doc, at, {
           ...s.stationOpts,
           platformLength: params?.platform_length_m ?? 120,
@@ -234,6 +304,27 @@ export function useMapEditing({
         setSel({ id });
         setTool("select");
       } else if (s.tool === "track") {
+        // The branch of a turnout just placed, not drawn yet: a click back on the turnout's track
+        // places the next turnout there instead (Damascus test, B097: the click drew a stray
+        // branch to it).
+        const br = branching(s.draft, branchOf.current);
+        // Not a click on the turnout itself: that is where its branch starts (B037).
+        const from = s.draft ? connLocal(s.draft.start)?.p : null;
+        if (br && from && Math.hypot(at[0] - from[0], at[1] - from[1]) > pxToM(20)) {
+          const box: [[number, number], [number, number]] = [
+            [ev.point.x - 5, ev.point.y - 5],
+            [ev.point.x + 5, ev.point.y + 5],
+          ];
+          const layers = HIT_LAYERS.filter((l) => map.getLayer(l));
+          const refs = map.queryRenderedFeatures(box, { layers }).map((h) => Number(h.properties?.ref));
+          if (refs.includes(br.track)) {
+            setDraft(null);
+            setCursor(null);
+            setTool("turnout");
+            placeSwitch(e, ll, false);
+            return;
+          }
+        }
         // A free point close to an existing railway snaps onto it, so the track joins it.
         const snap = snapAt(ev.point);
         const p = snap ? e.toLocal(s.doc.origin, snap.lonlat) : at;
@@ -265,69 +356,7 @@ export function useMapEditing({
         const next = autoLeads({ ...dr, points: pts }, connLocal(dr.start), null, null, minLead);
         setDraft(next);
       } else if (s.tool === "turnout" || s.tool === "crossover") {
-        const crossover = s.tool === "crossover";
-        // The engine says which track is under the click.
-        void e.nearestTrack(ll, pxToM(10)).then(
-          (hit) => {
-            const now = latest.current;
-            if (engine.current !== e || !now.doc) return;
-            if (!hit) return say(tNow("rail.say.clickTrackSwitch"));
-            // A turnout may sit on a curve (a curved turnout): the check judges its radius. A
-            // crossover needs the two tracks straight and parallel.
-            if (!hit.straight && crossover) return say(tNow("rail.say.straightOnly"));
-            // The panel's element is from the catalogue of the mode for new elements; a track of
-            // another railway system gets its own mode's default turnout.
-            const trackMode = now.view?.tracks.find((t) => t.id === hit.track)?.mode ?? now.doc.mode;
-            const catalogue = now.view?.modes[trackMode];
-            const element =
-              (trackMode === now.doc.mode ? now.switchOpts.element : null) ??
-              catalogue?.params.default_turnout ??
-              params?.default_turnout ??
-              "";
-            if (crossover) {
-              if (hit.tracks !== 2) return say(tNow("rail.say.doubleOnly"));
-              const t = (catalogue?.turnouts ?? now.view?.turnouts)?.find((x) => x.id === element);
-              const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
-              // Keep it on the parallel stretch: not past the track's ends, nor where the tracks spread
-              // towards a platform (both are errors the planner then has to fix by dragging).
-              // Nor onto the curve on either side of the straight clicked (Syria test, B051).
-              const g = now.view?.tracks.find((x) => x.id === hit.track);
-              const [from, to] = hit.straight_m ?? [-Infinity, Infinity];
-              const lo = Math.max(g?.spread_m[0] ?? -Infinity, from);
-              const hi = Math.min(g ? g.length_m - g.spread_m[1] : Infinity, to) - len;
-              if (hi < lo)
-                return say(
-                  tNow("rail.say.crossoverNoRoom", {
-                    need: Math.ceil(len),
-                    have: Math.max(0, Math.floor(hi + len - lo)),
-                  }),
-                );
-              const [d, id] = addSwitch(now.doc, {
-                kind: now.switchOpts.scissors ? "scissors" : "crossover",
-                track: hit.track,
-                s: Math.min(Math.max(hit.s - len / 2, lo), hi),
-                element,
-                side: 1,
-              });
-              setDoc(d);
-              setSel({ id });
-              return;
-            }
-            const junction = hit.tracks === 2 && now.switchOpts.junction;
-            const [d, id] = addSwitch(now.doc, {
-              kind: junction ? "double_junction" : "turnout",
-              track: hit.track,
-              s: hit.s,
-              element,
-              side: hit.side >= 0 ? 1 : -1,
-            });
-            setDoc(d);
-            setTool("track");
-            startDraft({ type: "switch", switch: id, leg: 0 }, d, now.trackOpts.level, junction ? 2 : 1);
-          },
-          // Never a click that does nothing and says nothing.
-          (err: unknown) => say(engineErrorText(err), "error"),
-        );
+        placeSwitch(e, ll, s.tool === "crossover");
       } else if (s.tool === "signal") {
         // The engine says where on the track a signal clicked there stands.
         void e.signalAnchor(ll, pxToM(15)).then(
@@ -598,6 +627,7 @@ export function useMapEditing({
   }, [
     map,
     hold,
+    branchOf,
     connectionAt,
     showHint,
     stationEndNear,

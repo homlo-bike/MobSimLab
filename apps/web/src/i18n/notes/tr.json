@@ -862,7 +862,7 @@
     "c0d326eb": "Ayrılmış kesimlerde sinyalizasyonlu tramvay gibi.",
     "c0e10284": "Sokağa gömülü oluklu ray makası.",
     "c146219b": "Peron tabliyesi, asansörler, yürüyen merdivenler ve merdivenler.",
-    "c1f7fe31": "ÜRÜN SAHİBİNİN değerini bekleyen YER TUTUCU (2026-11-03'te soruldu). NZTA RR 703, elektrikli otobüslerin 10 km/h'te yaklaşık 8 dB daha sessiz olduğunu ve 30 km/h'te farkın olmadığını buldu; değişikliği yalnızca CNOSSOS tahrik terimine uygulamak bu sönümlenmeyi yeniden üretir, çünkü hızla birlikte yuvarlanma gürültüsü baskın olur. CNOSSOS-EU'da henüz elektrikli kategori yoktur.",
+    "a6e0739b": "NZTA RR 703, elektrikli otobüslerin 10 km/h'te yaklaşık 8 dB daha sessiz olduğunu ve 30 km/h'te farkın olmadığını buldu; değişikliği yalnızca CNOSSOS tahrik terimine uygulamak bu sönümlenmeyi yeniden üretir, çünkü hızla birlikte yuvarlanma gürültüsü baskın olur. CNOSSOS-EU'da henüz elektrikli kategori yoktur. Belirli bir araç seçilene kadar tüm elektrikli otobüs ve troleybüsler için varsayılan değer budur (ürün sahibi, 2026-12-02): katalogdaki ya da projenin kendi araçlarındaki bir aracın kendi değeri olabilir (electricPropulsionNoiseDelta, örneğin üreticiden) ve bu değer o aracın çalıştığı hatlarda bunun yerini alır.",
     "c2285c44": "Değer artışı bir demiryolu istasyonunun yaklaşık 400 m içinde en güçlüdür ve yaklaşık 800 m'de sıfıra iner; tam artış türün etki alanının (mode.catchment_m) bu payı içinde uygulanır, ardından etki alanı kenarında doğrusal olarak sıfıra düşer.",
     "c2f0f7ad": "SUMO varsayılan tau değeri 1.0 s'dir; ağır taşıtların profesyonel sürücüleri daha uzun aralıklar bırakır.",
     "c3859519": "Daha uzun sıralar alan kazandırır ama araçları içeride kilitler (son giren ilk çıkar); 3–5 yaygın bir uzlaşmadır.",

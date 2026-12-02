@@ -29,6 +29,7 @@ import {
 } from "./regions";
 import { engineErrorText } from "../../i18n/engine";
 import { draftGeoJson, ensureDraftLayers, removeLayersAndSources } from "../../geodata/draftRing";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 const SRC = "regions";
 const FILL = "regions-fill";
@@ -456,11 +457,7 @@ export function RegionEditor({
               className="min-h-10 rounded border border-slate-300 bg-white px-2"
             />
           </label>
-          {placeError && (
-            <p role="alert" className="mt-2 text-red-700">
-              {placeError}
-            </p>
-          )}
+          <ConsoleLine kind="error" source={t("tab.tables")} text={placeError} />
           {places && places.length === 0 && <p className="mt-2 text-slate-600">{t("reg.noPlaces")}</p>}
           {places && places.length > 0 && (
             <ul aria-label={t("reg.placesFound")} className="mt-2 flex flex-col gap-1">
@@ -481,16 +478,12 @@ export function RegionEditor({
             </ul>
           )}
           <p className="mt-2 text-slate-600">{t("reg.pickHint")}</p>
-          {mode.at && !areas && !areaError && (
-            <p role="status" className="mt-2 text-slate-600">
-              {t("reg.lookingUp")}
-            </p>
-          )}
-          {areaError && (
-            <p role="alert" className="mt-2 text-red-700">
-              {areaError}
-            </p>
-          )}
+          <ConsoleLine
+            kind="system"
+            source={t("tab.tables")}
+            text={mode.at && !areas && !areaError ? t("reg.lookingUp") : null}
+          />
+          <ConsoleLine kind="error" source={t("tab.tables")} text={areaError} />
           {areas && areas.length === 0 && <p className="mt-2 text-slate-600">{t("reg.noAreas")}</p>}
           {areas && areas.length > 0 && (
             <ul className="mt-2 flex flex-col gap-1">

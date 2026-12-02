@@ -17,6 +17,7 @@ import { workspaceUiFa } from "./workspace-ui/fa";
 import { pluginCodeFa } from "./plugin-code/fa";
 import { populationFa } from "./population/fa";
 import { resultsFa } from "./results/fa";
+import { consoleFa } from "./console/fa";
 import { pluginsFa } from "./plugins/fa";
 import { streetPhotosFa } from "./street-photos/fa";
 import { pluginAdminFa } from "./plugin-admin/fa";
@@ -127,6 +128,12 @@ export const fa: Messages = {
   "console.agent.changed": "{client} سناریوی «{name}» را تغییر داد.",
   "console.agent.deleted": "{client} سناریوی «{name}» را حذف کرد.",
   "console.agent.unnamed": "یک عامل هوش مصنوعی",
+  "console.source.results": "نتایج",
+  "console.comments": "نظرها",
+  "console.noComments": "نظر تازه‌ای نیست.",
+  "console.job.done": "{job} تمام شد.",
+  "console.job.failed": "{job} ناموفق بود: {error}",
+  "console.job.calculation": "محاسبه",
   "settings.savedToAccount": "در حساب شما ذخیره می‌شود و در دستگاه‌های دیگر هم اعمال می‌شود.",
 
   "language.title": "زبان",
@@ -601,6 +608,7 @@ export const fa: Messages = {
   ...pluginCodeFa,
   ...populationFa,
   ...resultsFa,
+  ...consoleFa,
   ...roadFa,
   ...adviceFa,
   ...calendarFa,

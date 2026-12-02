@@ -17,6 +17,7 @@ import { workspaceUiFr } from "./workspace-ui/fr";
 import { pluginCodeFr } from "./plugin-code/fr";
 import { populationFr } from "./population/fr";
 import { resultsFr } from "./results/fr";
+import { consoleFr } from "./console/fr";
 import { pluginsFr } from "./plugins/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
@@ -131,6 +132,12 @@ export const fr: Messages = {
   "console.agent.changed": "{client} a modifié le scénario « {name} ».",
   "console.agent.deleted": "{client} a supprimé le scénario « {name} ».",
   "console.agent.unnamed": "Un agent IA",
+  "console.source.results": "Résultats",
+  "console.comments": "Commentaires",
+  "console.noComments": "Aucun nouveau commentaire.",
+  "console.job.done": "{job} : terminé.",
+  "console.job.failed": "{job} : échec : {error}",
+  "console.job.calculation": "Calcul",
   "settings.savedToAccount": "Enregistrés dans votre compte, ils vous suivent sur vos autres appareils.",
 
   "language.title": "Langue",
@@ -614,6 +621,7 @@ export const fr: Messages = {
   ...pluginCodeFr,
   ...populationFr,
   ...resultsFr,
+  ...consoleFr,
   ...roadFr,
   ...adviceFr,
   ...calendarFr,

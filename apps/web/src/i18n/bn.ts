@@ -17,6 +17,7 @@ import { workspaceUiBn } from "./workspace-ui/bn";
 import { pluginCodeBn } from "./plugin-code/bn";
 import { populationBn } from "./population/bn";
 import { resultsBn } from "./results/bn";
+import { consoleBn } from "./console/bn";
 import { pluginsBn } from "./plugins/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
@@ -130,6 +131,12 @@ export const bn: Messages = {
   "console.agent.changed": "{client} “{name}” পরিস্থিতি বদলেছে।",
   "console.agent.deleted": "{client} “{name}” পরিস্থিতি মুছেছে।",
   "console.agent.unnamed": "একটি AI এজেন্ট",
+  "console.source.results": "ফলাফল",
+  "console.comments": "মন্তব্য",
+  "console.noComments": "কোনো নতুন মন্তব্য নেই।",
+  "console.job.done": "{job} শেষ হয়েছে।",
+  "console.job.failed": "{job} ব্যর্থ হয়েছে: {error}",
+  "console.job.calculation": "গণনা",
   "settings.savedToAccount": "আপনার অ্যাকাউন্টে সংরক্ষিত, তাই অন্য ডিভাইসেও এগুলো আপনার সাথে থাকে।",
 
   "language.title": "ভাষা",
@@ -600,6 +607,7 @@ export const bn: Messages = {
   ...pluginCodeBn,
   ...populationBn,
   ...resultsBn,
+  ...consoleBn,
   ...roadBn,
   ...adviceBn,
   ...calendarBn,

@@ -46,6 +46,8 @@ export const fleetIg = {
   "fleet.field.cars": "Ụgbọ njikọ",
   "fleet.field.articulations": "Nkwonkwo",
   "fleet.field.turning_circle_m": "Okirikiri ntụgharị (m)",
+  "fleet.field.noise_delta_db":
+    "Mkpọtụ ọkụ ụgbọ ma e jiri ya tụnyere diesel (dB, n'okpuru efu pụtara jụụ karịa)",
   "fleet.field.sources": "Isi iyi (adreesị weebụ, otu n'ahịrị ọ bụla)",
   "fleet.field.notes": "Ndetu",
   "fleet.energy.diesel": "Dizel",

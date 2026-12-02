@@ -17,6 +17,7 @@ import { workspaceUiTe } from "./workspace-ui/te";
 import { pluginCodeTe } from "./plugin-code/te";
 import { populationTe } from "./population/te";
 import { resultsTe } from "./results/te";
+import { consoleTe } from "./console/te";
 import { pluginsTe } from "./plugins/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
@@ -130,6 +131,12 @@ export const te: Messages = {
   "console.agent.changed": "{client} “{name}” సన్నివేశాన్ని మార్చింది.",
   "console.agent.deleted": "{client} “{name}” సన్నివేశాన్ని తొలగించింది.",
   "console.agent.unnamed": "ఒక AI ఏజెంట్",
+  "console.source.results": "ఫలితాలు",
+  "console.comments": "వ్యాఖ్యలు",
+  "console.noComments": "కొత్త వ్యాఖ్యలు లేవు.",
+  "console.job.done": "{job} పూర్తయింది.",
+  "console.job.failed": "{job} విఫలమైంది: {error}",
+  "console.job.calculation": "లెక్కింపు",
   "settings.savedToAccount": "మీ ఖాతాలో సేవ్ అవుతాయి, కాబట్టి ఇతర పరికరాల్లోనూ మీతో ఉంటాయి.",
 
   "language.title": "భాష",
@@ -603,6 +610,7 @@ export const te: Messages = {
   ...pluginCodeTe,
   ...populationTe,
   ...resultsTe,
+  ...consoleTe,
   ...roadTe,
   ...adviceTe,
   ...calendarTe,

@@ -13,6 +13,7 @@ import { AreaOutline, AreaWindow, DETAIL_COLOUR } from "./AreaWindow";
 import { notifyAreaChanged } from "./areaLayer";
 import { countryName } from "../costs/economy";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 const IMPORT_NAMES: Record<AreaImport["kind"], MessageKey> = {
   osm: "data.osm",
@@ -179,9 +180,11 @@ export function AreaSection({
                 {t("aw.refresh")}
               </button>
             )}
-            <span role="status" className="text-sm text-slate-600">
-              {state === "saved" ? t("aw.saved") : typeof state === "object" ? state.error : ""}
-            </span>
+            <ConsoleLine
+              kind={typeof state === "object" ? "error" : "system"}
+              source={t("tab.gis")}
+              text={state === "saved" ? t("aw.saved") : typeof state === "object" ? state.error : null}
+            />
           </div>
           {polygons.length > 0 && <p className="mt-2 text-xs text-slate-500">{t("aw.refreshHelp")}</p>}
         </>

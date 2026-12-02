@@ -41,6 +41,7 @@ import { CURRENCY_CODES } from "../features/costs/currencies";
 import { type CurrencyState, NO_CURRENCY, RATE_PREF, withCurrency } from "../features/costs/currency";
 import { OFF_PEAK_PREF } from "./editedElsewhere";
 import { engineErrorText } from "../i18n/engine";
+import { ConsoleLine } from "../shell/messageConsole";
 
 /**
  * Preferences tab (mockup "Project preferences"): the project's name, description, study area and modes, which
@@ -183,13 +184,17 @@ export function ProjectPreferences({
               >
                 {t("prefs.save")}
               </button>
-              <span role="status" className="text-sm text-slate-600">
-                {state === "saved" && !dirty
-                  ? t("prefs.saved")
-                  : typeof state === "object"
-                    ? state.error
-                    : ""}
-              </span>
+              <ConsoleLine
+                kind={typeof state === "object" ? "error" : "system"}
+                source={t("tab.preferences")}
+                text={
+                  state === "saved" && !dirty
+                    ? t("prefs.saved")
+                    : typeof state === "object"
+                      ? state.error
+                      : null
+                }
+              />
             </div>
           ) : (
             <p className="mt-4 text-sm text-slate-500">{t("prefs.readOnly")}</p>

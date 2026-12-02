@@ -17,6 +17,7 @@ import { workspaceUiEs } from "./workspace-ui/es";
 import { pluginCodeEs } from "./plugin-code/es";
 import { populationEs } from "./population/es";
 import { resultsEs } from "./results/es";
+import { consoleEs } from "./console/es";
 import { pluginsEs } from "./plugins/es";
 import { streetPhotosEs } from "./street-photos/es";
 import { pluginAdminEs } from "./plugin-admin/es";
@@ -131,6 +132,12 @@ export const es: Messages = {
   "console.agent.changed": "{client} cambió el escenario «{name}».",
   "console.agent.deleted": "{client} eliminó el escenario «{name}».",
   "console.agent.unnamed": "Un agente de IA",
+  "console.source.results": "Resultados",
+  "console.comments": "Comentarios",
+  "console.noComments": "No hay comentarios nuevos.",
+  "console.job.done": "{job}: terminado.",
+  "console.job.failed": "{job}: falló: {error}",
+  "console.job.calculation": "Cálculo",
   "settings.savedToAccount": "Se guardan en tu cuenta y te siguen a otros dispositivos.",
 
   "language.title": "Idioma",
@@ -610,6 +617,7 @@ export const es: Messages = {
   ...pluginCodeEs,
   ...populationEs,
   ...resultsEs,
+  ...consoleEs,
   ...roadEs,
   ...adviceEs,
   ...calendarEs,

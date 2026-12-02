@@ -17,6 +17,7 @@ import { workspaceUiUk } from "./workspace-ui/uk";
 import { pluginCodeUk } from "./plugin-code/uk";
 import { populationUk } from "./population/uk";
 import { resultsUk } from "./results/uk";
+import { consoleUk } from "./console/uk";
 import { pluginsUk } from "./plugins/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
@@ -130,6 +131,12 @@ export const uk: Messages = {
   "console.agent.changed": "{client} змінив сценарій «{name}».",
   "console.agent.deleted": "{client} видалив сценарій «{name}».",
   "console.agent.unnamed": "ШІ-агент",
+  "console.source.results": "Результати",
+  "console.comments": "Коментарі",
+  "console.noComments": "Нових коментарів немає.",
+  "console.job.done": "{job}: готово.",
+  "console.job.failed": "{job}: помилка: {error}",
+  "console.job.calculation": "Розрахунок",
   "settings.savedToAccount": "Зберігається в обліковому записі, тож діє й на інших пристроях.",
 
   "language.title": "Мова",
@@ -609,6 +616,7 @@ export const uk: Messages = {
   ...pluginCodeUk,
   ...populationUk,
   ...resultsUk,
+  ...consoleUk,
   ...roadUk,
   ...adviceUk,
   ...calendarUk,

@@ -17,6 +17,7 @@ import { workspaceUiRu } from "./workspace-ui/ru";
 import { pluginCodeRu } from "./plugin-code/ru";
 import { populationRu } from "./population/ru";
 import { resultsRu } from "./results/ru";
+import { consoleRu } from "./console/ru";
 import { pluginsRu } from "./plugins/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
@@ -129,6 +130,12 @@ export const ru: Messages = {
   "console.agent.changed": "{client} изменил сценарий «{name}».",
   "console.agent.deleted": "{client} удалил сценарий «{name}».",
   "console.agent.unnamed": "ИИ-агент",
+  "console.source.results": "Результаты",
+  "console.comments": "Комментарии",
+  "console.noComments": "Новых комментариев нет.",
+  "console.job.done": "{job}: готово.",
+  "console.job.failed": "{job}: ошибка: {error}",
+  "console.job.calculation": "Расчёт",
   "settings.savedToAccount": "Сохраняется в учётной записи и доступно на других устройствах.",
 
   "language.title": "Язык",
@@ -609,6 +616,7 @@ export const ru: Messages = {
   ...pluginCodeRu,
   ...populationRu,
   ...resultsRu,
+  ...consoleRu,
   ...roadRu,
   ...adviceRu,
   ...calendarRu,

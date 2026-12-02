@@ -356,6 +356,8 @@ export const editorsEs = {
     "Haz clic en un punto de conexión o en el mapa para empezar, haz clic para añadir puntos y haz clic en un punto de conexión o doble clic para terminar. + / − cambian el nivel.",
   "rail.hint.turnout":
     "Haz clic en una vía para colocar un desvío (bifurcación doble en vía doble) y luego dibuja el ramal.",
+  "rail.hint.branch":
+    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para colocar otro desvío; Esc conserva el desvío sin ramal.",
   "rail.hint.crossover": "Haz clic en una vía doble para colocar un escape.",
   "rail.hint.signal": "Haz clic en una vía para colocar una señal. F gira la señal seleccionada.",
   "rail.hint.pan": "Arrastra para mover el mapa.",

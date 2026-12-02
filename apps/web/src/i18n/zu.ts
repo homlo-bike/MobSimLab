@@ -17,6 +17,7 @@ import { workspaceUiZu } from "./workspace-ui/zu";
 import { pluginCodeZu } from "./plugin-code/zu";
 import { populationZu } from "./population/zu";
 import { resultsZu } from "./results/zu";
+import { consoleZu } from "./console/zu";
 import { pluginsZu } from "./plugins/zu";
 import { streetPhotosZu } from "./street-photos/zu";
 import { pluginAdminZu } from "./plugin-admin/zu";
@@ -129,6 +130,12 @@ export const zu: Messages = {
   "console.agent.changed": "U-{client} ushintshe isimo esithi “{name}”.",
   "console.agent.deleted": "U-{client} usule isimo esithi “{name}”.",
   "console.agent.unnamed": "Umenzeli we-AI",
+  "console.source.results": "Imiphumela",
+  "console.comments": "Ukuphawula",
+  "console.noComments": "Akukho kuphawula okusha.",
+  "console.job.done": "{job} kuqediwe.",
+  "console.job.failed": "{job} kuhlulekile: {error}",
+  "console.job.calculation": "Ukubala",
   "settings.savedToAccount": "Kugcinwe ku-akhawunti yakho, ngakho kukulandela kwamanye amadivayisi.",
 
   "language.title": "Ulimi",
@@ -614,6 +621,7 @@ export const zu: Messages = {
   ...pluginCodeZu,
   ...populationZu,
   ...resultsZu,
+  ...consoleZu,
   ...roadZu,
   ...adviceZu,
   ...calendarZu,

@@ -17,6 +17,7 @@ import { workspaceUiMr } from "./workspace-ui/mr";
 import { pluginCodeMr } from "./plugin-code/mr";
 import { populationMr } from "./population/mr";
 import { resultsMr } from "./results/mr";
+import { consoleMr } from "./console/mr";
 import { pluginsMr } from "./plugins/mr";
 import { streetPhotosMr } from "./street-photos/mr";
 import { pluginAdminMr } from "./plugin-admin/mr";
@@ -130,6 +131,12 @@ export const mr: Messages = {
   "console.agent.changed": "{client} ने परिस्थिती “{name}” बदलली.",
   "console.agent.deleted": "{client} ने परिस्थिती “{name}” हटवली.",
   "console.agent.unnamed": "एक AI एजंट",
+  "console.source.results": "निकाल",
+  "console.comments": "टिप्पण्या",
+  "console.noComments": "नवीन टिप्पण्या नाहीत.",
+  "console.job.done": "{job} पूर्ण झाले.",
+  "console.job.failed": "{job} अयशस्वी: {error}",
+  "console.job.calculation": "गणना",
   "settings.savedToAccount": "तुमच्या खात्यात जतन, त्यामुळे इतर उपकरणांवरही त्या तुमच्यासोबत राहतात.",
 
   "language.title": "भाषा",
@@ -601,6 +608,7 @@ export const mr: Messages = {
   ...pluginCodeMr,
   ...populationMr,
   ...resultsMr,
+  ...consoleMr,
   ...roadMr,
   ...adviceMr,
   ...calendarMr,

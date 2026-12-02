@@ -17,6 +17,7 @@ import { workspaceUiTr } from "./workspace-ui/tr";
 import { pluginCodeTr } from "./plugin-code/tr";
 import { populationTr } from "./population/tr";
 import { resultsTr } from "./results/tr";
+import { consoleTr } from "./console/tr";
 import { pluginsTr } from "./plugins/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
@@ -130,6 +131,12 @@ export const tr: Messages = {
   "console.agent.changed": "{client} “{name}” senaryosunu değiştirdi.",
   "console.agent.deleted": "{client} “{name}” senaryosunu sildi.",
   "console.agent.unnamed": "Bir YZ ajanı",
+  "console.source.results": "Sonuçlar",
+  "console.comments": "Yorumlar",
+  "console.noComments": "Yeni yorum yok.",
+  "console.job.done": "{job} tamamlandı.",
+  "console.job.failed": "{job} başarısız: {error}",
+  "console.job.calculation": "Hesaplama",
   "settings.savedToAccount": "Hesabınıza kaydedilir, böylece diğer cihazlarınızda da geçerli olur.",
 
   "language.title": "Dil",
@@ -606,6 +613,7 @@ export const tr: Messages = {
   ...pluginCodeTr,
   ...populationTr,
   ...resultsTr,
+  ...consoleTr,
   ...roadTr,
   ...adviceTr,
   ...calendarTr,

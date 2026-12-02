@@ -17,6 +17,7 @@ import { workspaceUiUz } from "./workspace-ui/uz";
 import { pluginCodeUz } from "./plugin-code/uz";
 import { populationUz } from "./population/uz";
 import { resultsUz } from "./results/uz";
+import { consoleUz } from "./console/uz";
 import { pluginsUz } from "./plugins/uz";
 import { streetPhotosUz } from "./street-photos/uz";
 import { pluginAdminUz } from "./plugin-admin/uz";
@@ -130,6 +131,12 @@ export const uz: Messages = {
   "console.agent.changed": "{client} “{name}” ssenariysini o‘zgartirdi.",
   "console.agent.deleted": "{client} “{name}” ssenariysini o‘chirdi.",
   "console.agent.unnamed": "AI agenti",
+  "console.source.results": "Natijalar",
+  "console.comments": "Izohlar",
+  "console.noComments": "Yangi izoh yo‘q.",
+  "console.job.done": "{job} tugadi.",
+  "console.job.failed": "{job} bajarilmadi: {error}",
+  "console.job.calculation": "Hisob-kitob",
   "settings.savedToAccount":
     "Hisobingizda saqlanadi, shuning uchun boshqa qurilmalarda ham siz bilan boʻladi.",
 
@@ -612,6 +619,7 @@ export const uz: Messages = {
   ...pluginCodeUz,
   ...populationUz,
   ...resultsUz,
+  ...consoleUz,
   ...roadUz,
   ...adviceUz,
   ...calendarUz,

@@ -17,6 +17,7 @@ import { workspaceUiVi } from "./workspace-ui/vi";
 import { pluginCodeVi } from "./plugin-code/vi";
 import { populationVi } from "./population/vi";
 import { resultsVi } from "./results/vi";
+import { consoleVi } from "./console/vi";
 import { pluginsVi } from "./plugins/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
@@ -129,6 +130,12 @@ export const vi: Messages = {
   "console.agent.changed": "{client} đã thay đổi kịch bản “{name}”.",
   "console.agent.deleted": "{client} đã xóa kịch bản “{name}”.",
   "console.agent.unnamed": "Một tác tử AI",
+  "console.source.results": "Kết quả",
+  "console.comments": "Bình luận",
+  "console.noComments": "Không có bình luận mới.",
+  "console.job.done": "{job} đã xong.",
+  "console.job.failed": "{job} thất bại: {error}",
+  "console.job.calculation": "Tính toán",
   "settings.savedToAccount": "Được lưu vào tài khoản nên áp dụng trên các thiết bị khác.",
 
   "language.title": "Ngôn ngữ",
@@ -601,6 +608,7 @@ export const vi: Messages = {
   ...pluginCodeVi,
   ...populationVi,
   ...resultsVi,
+  ...consoleVi,
   ...roadVi,
   ...adviceVi,
   ...calendarVi,

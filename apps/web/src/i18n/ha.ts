@@ -17,6 +17,7 @@ import { workspaceUiHa } from "./workspace-ui/ha";
 import { pluginCodeHa } from "./plugin-code/ha";
 import { populationHa } from "./population/ha";
 import { resultsHa } from "./results/ha";
+import { consoleHa } from "./console/ha";
 import { pluginsHa } from "./plugins/ha";
 import { streetPhotosHa } from "./street-photos/ha";
 import { pluginAdminHa } from "./plugin-admin/ha";
@@ -129,6 +130,12 @@ export const ha: Messages = {
   "console.agent.changed": "{client} ya canza yanayin “{name}”.",
   "console.agent.deleted": "{client} ya goge yanayin “{name}”.",
   "console.agent.unnamed": "Wani wakilin AI",
+  "console.source.results": "Sakamako",
+  "console.comments": "Sharhi",
+  "console.noComments": "Babu sabon sharhi.",
+  "console.job.done": "{job} ya kammala.",
+  "console.job.failed": "{job} ya kasa: {error}",
+  "console.job.calculation": "Lissafi",
   "settings.savedToAccount": "An adana a asusunka, don haka suna bin ka zuwa sauran na'urori.",
 
   "language.title": "Harshe",
@@ -607,6 +614,7 @@ export const ha: Messages = {
   ...pluginCodeHa,
   ...populationHa,
   ...resultsHa,
+  ...consoleHa,
   ...roadHa,
   ...adviceHa,
   ...calendarHa,

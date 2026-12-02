@@ -33,6 +33,11 @@ describe("service lines on the map", () => {
       ],
     );
     expect(stops[0]!.properties.color).toBe("#c2410c");
+    // Without platform zooms the numbered stops show at every zoom from 13.
+    expect(stops[0]!.properties.upto).toBe(99);
+    // Station 2's platforms take over at 16: its numbered stop goes from there.
+    const upto = serviceLineStops(doc, view, new Map([[2, 16]])).features.map((f) => f.properties.upto);
+    expect(upto).toEqual([16, 99]);
   });
 
   it("draws the stretch of track the line's trains use, in the line's colour", () => {

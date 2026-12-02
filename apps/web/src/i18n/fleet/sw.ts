@@ -47,6 +47,7 @@ export const fleetSw = {
   "fleet.field.cars": "Mabehewa",
   "fleet.field.articulations": "Viungo",
   "fleet.field.turning_circle_m": "Kipenyo cha kugeuka (m)",
+  "fleet.field.noise_delta_db": "Kelele ya uvutaji ikilinganishwa na dizeli (dB, hasi ni kimya zaidi)",
   "fleet.field.sources": "Vyanzo (anwani za wavuti, moja kwa kila mstari)",
   "fleet.field.notes": "Maelezo",
   "fleet.energy.diesel": "Dizeli",

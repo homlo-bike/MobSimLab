@@ -31,6 +31,7 @@ import {
 } from "./quantities";
 import { type HeightsFetcher, useRailBuild } from "./railBuild";
 import { TablePart } from "./sections";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   railway: Network | null;
@@ -123,11 +124,11 @@ export function NetworkTables({
 
   return (
     <div>
-      {error && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
-          {t("tbl.railwayUnreadable", { error })}
-        </p>
-      )}
+      <ConsoleLine
+        kind="error"
+        source={t("tab.tables")}
+        text={error ? t("tbl.railwayUnreadable", { error }) : null}
+      />
       {waiting ? (
         <p role="status" className="mt-6 text-slate-500">
           {t("net.measuring")}

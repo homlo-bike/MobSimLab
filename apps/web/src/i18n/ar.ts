@@ -17,6 +17,7 @@ import { workspaceUiAr } from "./workspace-ui/ar";
 import { pluginCodeAr } from "./plugin-code/ar";
 import { populationAr } from "./population/ar";
 import { resultsAr } from "./results/ar";
+import { consoleAr } from "./console/ar";
 import { pluginsAr } from "./plugins/ar";
 import { streetPhotosAr } from "./street-photos/ar";
 import { pluginAdminAr } from "./plugin-admin/ar";
@@ -127,6 +128,12 @@ export const ar: Messages = {
   "console.agent.changed": "غيّر {client} السيناريو «{name}».",
   "console.agent.deleted": "حذف {client} السيناريو «{name}».",
   "console.agent.unnamed": "وكيل ذكاء اصطناعي",
+  "console.source.results": "النتائج",
+  "console.comments": "التعليقات",
+  "console.noComments": "لا توجد تعليقات جديدة.",
+  "console.job.done": "اكتمل {job}.",
+  "console.job.failed": "فشل {job}: {error}",
+  "console.job.calculation": "الحساب",
   "settings.savedToAccount": "تُحفظ في حسابك، فترافقك على أجهزتك الأخرى.",
 
   "language.title": "اللغة",
@@ -592,6 +599,7 @@ export const ar: Messages = {
   ...pluginCodeAr,
   ...populationAr,
   ...resultsAr,
+  ...consoleAr,
   ...roadAr,
   ...adviceAr,
   ...calendarAr,

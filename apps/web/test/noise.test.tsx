@@ -37,7 +37,9 @@ vi.mock("../src/features/noise/mapLayer", () => ({
 }));
 
 import { noiseCalculationIn } from "../src/features/noise/plugin";
-import { railSources, streetLineSources } from "../src/features/noise/sources";
+import { lineNoiseDelta, railSources, streetLineSources } from "../src/features/noise/sources";
+import { setOwnVehicles } from "../src/features/fleet/registry";
+import type { OwnVehicle } from "../src/features/fleet/model";
 import type { LineView, VehicleProfile } from "../src/features/street-lines/types";
 import type { Network, RailView } from "../src/features/railways/types";
 
@@ -102,6 +104,25 @@ describe("noise sources", () => {
     expect(lines[0]!.flows.day).toBe(6);
     const trolley = streetLineSources(lineView(), { ...profile, mode: "trolleybus" }, lines[0]!.flows, false);
     expect(trolley[0]!.electric).toBe(true);
+    expect(trolley[0]!.electric_delta_db).toBe(null);
+    const own = streetLineSources(lineView(), profile, lines[0]!.flows, true, -11);
+    expect(own.every((l) => l.electric && l.electric_delta_db === -11)).toBe(true);
+  });
+
+  it("takes the propulsion noise value of the line's vehicle when it has one", () => {
+    const bus = {
+      id: "own-quiet-bus",
+      name: "Quiet bus",
+      mode: "bus",
+      energy: "battery",
+      noise_delta_db: -10,
+    } as unknown as OwnVehicle;
+    setOwnVehicles([bus]);
+    expect(lineNoiseDelta({ vehicle: "own-quiet-bus" })).toBe(-10);
+    expect(lineNoiseDelta({ vehicle: null })).toBe(null);
+    setOwnVehicles([{ ...bus, noise_delta_db: null }]);
+    expect(lineNoiseDelta({ vehicle: "own-quiet-bus" })).toBe(null);
+    setOwnVehicles([]);
   });
 
   it("turns running tracks into sources with tunnels, viaducts and switches", () => {

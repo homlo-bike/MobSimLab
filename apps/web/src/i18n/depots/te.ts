@@ -111,6 +111,7 @@ export const depotsTe = {
   "depot.fit.size": "ఈ వాహనానికి ఏ స్లాట్ సరిపోదు",
   "depot.line.depot": "డిపో",
   "depot.line.none": "డిపో లేదు",
+  "depot.line.auto": "ఆటోమేటిక్ (సమీప డిపో)",
   "depot.line.gone": "ఈ మార్గం వాడిన డిపో తొలగించబడింది.",
   "depot.line.noDepots": "ఇంకా డిపోలు లేవు. డిపో సాధనంలో ఒకటి గీయండి.",
 } satisfies DepotsMessages;

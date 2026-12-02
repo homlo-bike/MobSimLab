@@ -33,11 +33,13 @@ const line = (coordinates: LonLat[], properties: Record<string, unknown>): Featu
   geometry: { type: "LineString", coordinates },
 });
 
-/** Purpose: leg polylines with `index` and `status` properties. */
+/** Purpose: leg polylines (in the lane driven, where the engine gives it) with `index` and `status` properties. */
 export function legsToGeoJson(view: LineView): FeatureCollection<LineString> {
   return {
     type: "FeatureCollection",
-    features: view.legs.map((l) => line(l.coords, { index: l.index, status: l.status })),
+    features: view.legs.map((l) =>
+      line(l.lane_coords?.length ? l.lane_coords : l.coords, { index: l.index, status: l.status }),
+    ),
   };
 }
 

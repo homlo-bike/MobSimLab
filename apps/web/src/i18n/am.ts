@@ -17,6 +17,7 @@ import { workspaceUiAm } from "./workspace-ui/am";
 import { pluginCodeAm } from "./plugin-code/am";
 import { populationAm } from "./population/am";
 import { resultsAm } from "./results/am";
+import { consoleAm } from "./console/am";
 import { pluginsAm } from "./plugins/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
@@ -127,6 +128,12 @@ export const am: Messages = {
   "console.agent.changed": "{client} “{name}” የሚለውን ሁኔታ ቀየረ።",
   "console.agent.deleted": "{client} “{name}” የሚለውን ሁኔታ ሰረዘ።",
   "console.agent.unnamed": "የAI ወኪል",
+  "console.source.results": "ውጤቶች",
+  "console.comments": "አስተያየቶች",
+  "console.noComments": "አዲስ አስተያየት የለም።",
+  "console.job.done": "{job} ተጠናቋል።",
+  "console.job.failed": "{job} አልተሳካም፦ {error}",
+  "console.job.calculation": "ስሌት",
   "settings.savedToAccount": "በመለያዎ ተቀምጧል፣ ስለዚህ ወደ ሌሎች መሣሪያዎች ይከተሉዎታል።",
 
   "language.title": "ቋንቋ",
@@ -588,6 +595,7 @@ export const am: Messages = {
   ...pluginCodeAm,
   ...populationAm,
   ...resultsAm,
+  ...consoleAm,
   ...roadAm,
   ...adviceAm,
   ...calendarAm,

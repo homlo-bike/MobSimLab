@@ -355,6 +355,8 @@ export const editorsPt = {
     "Clique em um ponto de conexão ou no mapa para começar, clique para adicionar pontos e clique em um ponto de conexão ou dê um duplo clique para concluir. + / − mudam o nível.",
   "rail.hint.turnout":
     "Clique em uma via para colocar um AMV (bifurcação dupla em via dupla) e depois desenhe o ramal.",
+  "rail.hint.branch":
+    "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para colocar outro; Esc mantém o aparelho sem ramal.",
   "rail.hint.crossover": "Clique em uma via dupla para colocar um travessão.",
   "rail.hint.signal": "Clique em uma via para colocar um sinal. F inverte o sentido do sinal selecionado.",
   "rail.hint.pan": "Arraste para mover o mapa.",

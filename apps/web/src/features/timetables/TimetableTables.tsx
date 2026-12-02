@@ -53,6 +53,7 @@ import { TablePart } from "../tables/sections";
 import { SPARE_PREF, TERMINAL_WAIT_PREF } from "../../workspace/editedElsewhere";
 import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   railway: Network | null;
@@ -344,35 +345,29 @@ export function TimetableTables({
         )}
       </div>
       {!nothing && <p className="mt-1 text-xs text-slate-500">{t("tt.tbl.downloadsNote")}</p>}
-      {designErrors ? (
-        <div
-          role="alert"
-          className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
-        >
-          <p className="m-0 font-medium">{t("tt.tbl.drawingErrors")}</p>
-          <details className="mt-1">
-            <summary className="cursor-pointer text-red-700">
-              {t("tt.tbl.drawingErrorsShow", { count: designErrors.length })}
-            </summary>
-            <ul className="mt-1 list-disc ps-5">
-              {designErrors.map((e, i) => (
-                <li key={i}>{e}</li>
-              ))}
-            </ul>
-          </details>
-        </div>
-      ) : (
-        (error || failed) && (
-          <p role="alert" className="mt-3 text-sm text-red-700">
-            {error ? t("tt.tbl.railError", { error }) : t("tt.tbl.gtfsError", { error: failed ?? "" })}
-          </p>
-        )
-      )}
-      {designErrors && failed && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
-          {t("tt.tbl.gtfsError", { error: failed })}
-        </p>
-      )}
+      <ConsoleLine
+        kind="error"
+        source={t("tab.tables")}
+        text={designErrors ? `${t("tt.tbl.drawingErrors")} ${designErrors.join(" · ")}` : null}
+      />
+      <ConsoleLine
+        kind="error"
+        source={t("tab.tables")}
+        text={
+          designErrors
+            ? null
+            : error
+              ? t("tt.tbl.railError", { error })
+              : failed
+                ? t("tt.tbl.gtfsError", { error: failed })
+                : null
+        }
+      />
+      <ConsoleLine
+        kind="error"
+        source={t("tab.tables")}
+        text={designErrors && failed ? t("tt.tbl.gtfsError", { error: failed }) : null}
+      />
       {nothing ? (
         <p className="mt-3 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
           {t("tt.tbl.empty")}

@@ -182,6 +182,36 @@ export function depotFit(depot: SavedDepot, line: Pick<SavedStreetLine, "profile
   return ok ? null : "depot.fit.size";
 }
 
+/** The depot choice "Auto (closest depot)" of a street line. */
+export const AUTO_DEPOT = "auto";
+
+/**
+ * Purpose: of `depots`, the id of the one closest to `from` (by its nearest gate, else the middle of its outline),
+ * or null when none has a gate or an outline.
+ */
+export function closestDepot(depots: readonly SavedDepot[], from: LonLat): string | null {
+  const k = Math.cos((from[1] * Math.PI) / 180);
+  const d2 = (p: LonLat) => ((p[0] - from[0]) * k) ** 2 + (p[1] - from[1]) ** 2;
+  let best: { id: string; d: number } | null = null;
+  for (const dp of depots) {
+    const pts: LonLat[] = dp.gates.length
+      ? dp.gates.map((g) => g.lonlat)
+      : dp.boundary.length
+        ? [
+            [
+              dp.boundary.reduce((a, p) => a + p[0], 0) / dp.boundary.length,
+              dp.boundary.reduce((a, p) => a + p[1], 0) / dp.boundary.length,
+            ],
+          ]
+        : [];
+    for (const p of pts) {
+      const d = d2(p);
+      if (!best || d < best.d) best = { id: dp.id, d };
+    }
+  }
+  return best?.id ?? null;
+}
+
 /** Purpose: a depot's gates for the street line tool's depot runs: exits for pull-out, entrances for pull-in. */
 export function depotGates(depot: SavedDepot): { exits: LonLat[]; entrances: LonLat[] } {
   const by = (k: (g: Gate) => boolean) => depot.gates.filter(k).map((g) => g.lonlat);

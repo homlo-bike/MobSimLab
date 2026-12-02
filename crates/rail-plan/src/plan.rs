@@ -381,6 +381,7 @@ type Blocker = Option<(usize, TdsId)>;
 /// [`Blocking::follow`]).
 type Placed = (usize, f64, f64, Option<(Dir, f64)>);
 
+#[derive(Clone)]
 struct Planner<'a> {
     m: &'a Model,
     lines: &'a [LineSpec],
@@ -421,6 +422,11 @@ struct Planner<'a> {
     /// Where each placed pull-out took its train from, by run index: the stack, the train's
     /// place in it (None for a train of the morning stabling), and the train as it stood there.
     pulled_from: HashMap<usize, (usize, Option<usize>, Vehicle)>,
+    /// The hold of a first run off a shared track its train stood on since the start of the day,
+    /// by run: kept when the run's blocking is worked out again (sample metro, Northgate: a
+    /// train's pull-out was lengthened for its next trip, lost that hold, and another train was
+    /// planned into the platform it still stood in; the kernel stopped there).
+    stood: HashMap<usize, Vec<Blocking>>,
     /// The stack each pull-in placed by [`Planner::pull_in`] took its train to, by run index.
     pulled_in: HashMap<usize, usize>,
     /// The stack of the terminal platform each train placed by [`Planner::start_in_platform`]
@@ -532,8 +538,11 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
     // again with the higher ranks first, and that plan kept if it runs more trains of the higher
     // ranks (fast trains first where they cannot all fit, as at a terminal with one platform the
     // trains come into: Syria test line, 2 of 22 high-speed trips with regional trains every 20 min).
-    let mut pl = planner(m, lines, p, cands.clone(), stacks.clone());
-    let trips = pl.trips();
+    // The trips and their paths are worked out once; each order of placing them starts from there
+    // (working out the trips was most of the time a plan took: Syria test, B092).
+    let mut base = planner(m, lines, p, cands, stacks);
+    let trips = base.trips();
+    let mut pl = base.clone();
     pl.construct(trips.clone(), false);
     let lowest = lines.iter().map(|l| l.priority).min().unwrap_or(0);
     let wanted = ranked_counts(lines, trips.iter().map(|t| t.line));
@@ -552,11 +561,40 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
         .zip(&wanted)
         .any(|(g, w)| g.0 > lowest && g.1 < w.1)
     {
-        let mut first = planner(m, lines, p, cands, stacks);
-        let trips = first.trips();
-        first.construct(trips, true);
+        let mut first = base.clone();
+        first.construct(trips.clone(), true);
         if placed(&first) > got {
             pl = first;
+        }
+    }
+    // Where trips are still left out, the lines are also placed one after another, each for the
+    // whole day, in a few orders (within each rank), and the plan that runs the most trips is
+    // kept. Which line got a platform or a path first decided how many trips ran, so a small
+    // edit could swing the count (Syria test: 15 to 56 trips of the same lines, B092).
+    let nl = lines.len();
+    let total = |x: &[(u8, usize)]| x.iter().map(|y| y.1).sum::<usize>();
+    if nl > 1 && total(&placed(&pl)) < trips.len() {
+        let count = |l: usize| trips.iter().filter(|t| t.line == l).count();
+        let mut most: Vec<usize> = (0..nl).collect();
+        most.sort_by_key(|&l| (std::cmp::Reverse(count(l)), l));
+        let mut orders: Vec<Vec<usize>> = vec![
+            (0..nl).collect(),
+            (0..nl).rev().collect(),
+            most.clone(),
+            most.iter().rev().copied().collect(),
+        ];
+        orders.dedup();
+        for order in orders {
+            // Higher ranks first all the same; the order decides within a rank.
+            let mut key = vec![0u32; nl];
+            for (i, &l) in order.iter().enumerate() {
+                key[l] = u32::from(lines[l].priority) * nl as u32 + (nl - i) as u32;
+            }
+            let mut alt = base.clone();
+            alt.construct_by(trips.clone(), Some(&key));
+            if placed(&alt) > placed(&pl) {
+                pl = alt;
+            }
         }
     }
     pl.clear_layovers();
@@ -642,6 +680,7 @@ fn planner<'a>(
         depot_paths: RefCell::new(HashMap::new()),
         trip_of_run: HashMap::new(),
         pulled_from: HashMap::new(),
+        stood: HashMap::new(),
         pulled_in: HashMap::new(),
         started_in: HashMap::new(),
         left_standing: HashMap::new(),
@@ -2445,7 +2484,7 @@ impl<'a> Planner<'a> {
             if let Some(last) = self.runs[p].calls.last_mut() {
                 last.depart_s = Some(until);
             }
-            self.runs[p].blocking = pt.blocking;
+            self.set_blocking(p, pt.blocking);
             self.add_index(p);
         }
         self.add_index(idx);
@@ -2469,7 +2508,13 @@ impl<'a> Planner<'a> {
     }
 
     /// Purpose: place every trip, with pull-outs and pull-ins.
-    fn construct(&mut self, mut trips: Vec<Trip>, rank_first: bool) {
+    fn construct(&mut self, trips: Vec<Trip>, rank_first: bool) {
+        let keys: Option<Vec<u32>> =
+            rank_first.then(|| self.lines.iter().map(|l| u32::from(l.priority)).collect());
+        self.construct_by(trips, keys.as_deref());
+    }
+
+    fn construct_by(&mut self, mut trips: Vec<Trip>, rank_key: Option<&[u32]>) {
         let mut queue = BinaryHeap::new();
         let mut seq = 0u64;
         let mut trip_vehicle: Vec<Option<usize>> = vec![None; trips.len()];
@@ -2478,22 +2523,24 @@ impl<'a> Planner<'a> {
         // stabling for them, by trip.
         let mut takeover: HashMap<usize, usize> = HashMap::new();
         let mut pull_in_tries: HashMap<usize, u32> = HashMap::new();
+        // Trains standing in a platform take back the runs in their way, which can leave other
+        // trains standing that take back runs in turn: a bound on all of them, so two trains
+        // cannot take each other's runs back for ever (sample metro: publishing never finished).
+        let mut take_backs_left = 20 * trips.len() + 100;
         // With `rank_first`, the lines of the highest rank are planned for the whole day first, then
         // each lower rank around them: a train of a higher rank gets its path and its terminal
         // platform first, and a lower-ranked train waits for it, leaves later or does not run.
         // Otherwise all lines in one order of departure.
-        let mut ranks: Vec<Option<u8>> = if rank_first {
-            trips
-                .iter()
-                .map(|t| Some(self.lines[t.line].priority))
-                .collect()
+        let mut ranks: Vec<Option<u32>> = if let Some(k) = rank_key {
+            trips.iter().map(|t| Some(k[t.line])).collect()
         } else {
             vec![None]
         };
         ranks.sort_unstable_by(|a, b| b.cmp(a));
         ranks.dedup();
         let lines = self.lines;
-        let in_pass = |t: &Trip, rank: Option<u8>| rank.is_none_or(|r| lines[t.line].priority == r);
+        let key = |l: usize| rank_key.map_or(u32::from(lines[l].priority), |k| k[l]);
+        let in_pass = |t: &Trip, rank: Option<u32>| rank.is_none_or(|r| key(t.line) == r);
         for rank in ranks {
             for (i, t) in trips.iter().enumerate() {
                 if !in_pass(t, rank) {
@@ -2675,6 +2722,7 @@ impl<'a> Planner<'a> {
                                 // The first is taken back all the same: a train left in a platform with
                                 // another planned into it stopped the kernel (Damascus test, T4).
                                 if taken >= MAX_TAKEN_BACK
+                                    || take_backs_left == 0
                                     || taken > 0
                                         && self.left_standing.get(&v).is_some_and(
                                             |&(run, since)| {
@@ -2693,6 +2741,7 @@ impl<'a> Planner<'a> {
                                 else {
                                     break;
                                 };
+                                take_backs_left -= 1;
                                 taken += 1;
                                 let since = self.vehicles[w].ready_s;
                                 self.left_standing
@@ -3614,7 +3663,7 @@ impl<'a> Planner<'a> {
         self.remove_index(r);
         self.runs[r].run = run;
         self.runs[r].calls = calls;
-        self.runs[r].blocking = tm.blocking;
+        self.set_blocking(r, tm.blocking);
         self.add_index(r);
         self.vehicles[v].ready_s = self.runs[r].arrive_s();
         true
@@ -3692,7 +3741,17 @@ impl<'a> Planner<'a> {
         }
     }
 
+    /// Purpose: set a run's blocking worked out again, with the hold it keeps from the start of
+    /// the day where it is a pull-out off a shared track (see `stood`).
+    fn set_blocking(&mut self, run: usize, mut blocking: Vec<Blocking>) {
+        if let Some(h) = self.stood.get(&run) {
+            blocking.extend(h.iter().cloned());
+        }
+        self.runs[run].blocking = blocking;
+    }
+
     fn unplace_pull_out(&mut self, run: usize, vehicle: usize) {
+        self.stood.remove(&run);
         self.remove_index(run);
         // Push the train back onto its track.
         let track = match self.runs[run].calls.first().map(|c| c.place) {
@@ -3874,6 +3933,7 @@ impl<'a> Planner<'a> {
                     h.train = i;
                 }
                 self.remove_index(i);
+                self.stood.insert(i, hold.clone());
                 self.runs[i].blocking.extend(hold);
                 self.add_index(i);
                 let s = &mut self.stacks[si];
@@ -4157,6 +4217,7 @@ impl<'a> Planner<'a> {
                                 last = (msg!("rail.plan.cannot_wait"), Some(who));
                                 continue;
                             }
+                            self.stood.insert(idx, hold.clone());
                             timing.blocking.extend(hold);
                         }
                         let s = &mut self.stacks[si];
@@ -4388,6 +4449,7 @@ impl<'a> Planner<'a> {
                 self.remove_index(i);
             }
             self.runs.truncate(n0);
+            self.stood.retain(|&r, _| r < n0);
             if let (Some(p), Some(r)) = (prev, saved_prev) {
                 self.remove_index(p);
                 self.runs[p] = r;
@@ -4566,7 +4628,7 @@ impl<'a> Planner<'a> {
         }
         self.remove_index(pr);
         self.runs[pr].run.occupy_until_s = Some(until);
-        self.runs[pr].blocking = pt.blocking;
+        self.set_blocking(pr, pt.blocking);
         self.add_index(pr);
         Ok(())
     }
@@ -4696,6 +4758,7 @@ impl<'a> Planner<'a> {
                 blocked_by: Some(blocked_by.clone()),
                 section: None,
             });
+            self.stood.remove(&i);
             self.runs[i].blocking.clear();
             self.runs[i].calls.clear();
             self.runs[i].name = format!("{name} (cancelled)");
@@ -4742,6 +4805,7 @@ impl<'a> Planner<'a> {
     /// Purpose: take back a placed pull-out: its train goes back onto its storage track where it
     /// stood. Inputs: the pull-out's run index (one in `pulled_from`).
     fn cancel_pull_out(&mut self, run: usize) {
+        self.stood.remove(&run);
         let Some((si, slot, was)) = self.pulled_from.remove(&run) else {
             return;
         };
