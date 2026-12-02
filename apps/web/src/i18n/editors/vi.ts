@@ -1602,6 +1602,12 @@ export const editorsVi = {
     "{share} % đường đi bộ được quanh các tuyến nằm trong vòng {minutes} phút đi bộ tới trạm dừng hoặc nhà ga.",
   "walk.crowFlies": "Theo đường chim bay sẽ là {share} %: đường phố và lối đi làm quãng đi bộ dài hơn.",
   "walk.bands": "Đi bộ đến trạm gần nhất",
+  "walk.frequentPeople":
+    "Gần dịch vụ tần suất cao: {share} % dân sống cách tối đa {minutes} phút đi bộ tới một trạm có tuyến chạy cả ngày {headway} phút một chuyến hoặc dày hơn.",
+  "walk.frequentStreets":
+    "Gần dịch vụ tần suất cao: {share} % đường đi bộ được nằm cách tối đa {minutes} phút đi bộ tới một trạm có tuyến chạy cả ngày {headway} phút một chuyến hoặc dày hơn.",
+  "walk.frequentNone":
+    "Không tuyến nào chạy cả ngày {headway} phút một chuyến hoặc dày hơn, nên không trạm nào được tính là dịch vụ tần suất cao.",
   "walk.band": "{from}–{to} phút",
   "walk.bandOver": "{from} phút trở lên",
   "walk.residents": "Cư dân",

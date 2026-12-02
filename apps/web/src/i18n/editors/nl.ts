@@ -1656,6 +1656,12 @@ export const editorsNl = {
     "{share} % van de beloopbare straten rond de lijnen ligt binnen {minutes} minuten lopen van een halte of station.",
   "walk.crowFlies":
     "In een rechte lijn zou het {share} % zijn: straten en voetpaden maken looproutes langer.",
+  "walk.frequentPeople":
+    "Dicht bij frequente dienst: {share} % woont binnen {minutes} minuten lopen van een halte waarvan de lijnen de hele dag elke {headway} min of vaker rijden.",
+  "walk.frequentStreets":
+    "Dicht bij frequente dienst: {share} % van de beloopbare straten ligt binnen {minutes} minuten lopen van een halte waarvan de lijnen de hele dag elke {headway} min of vaker rijden.",
+  "walk.frequentNone":
+    "Geen lijn rijdt de hele dag elke {headway} min of vaker, dus geen halte telt als frequente dienst.",
   "walk.bands": "Lopen naar de dichtstbijzijnde halte",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min of meer",

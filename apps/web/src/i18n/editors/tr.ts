@@ -1622,6 +1622,12 @@ export const editorsTr = {
     "Hatların çevresindeki yürünebilir sokakların %{share} kadarı bir durağa veya istasyona en fazla {minutes} dakika yürüme mesafesinde.",
   "walk.crowFlies": "Kuş uçuşu %{share} olurdu: sokaklar ve yollar yürüyüşü uzatır.",
   "walk.bands": "En yakın durağa yürüme",
+  "walk.frequentPeople":
+    "Sık seferlere yakın: %{share} kişi, hatları gün boyu {headway} dk'da bir ya da daha sık geçen bir durağa en çok {minutes} dakika yürüme mesafesinde oturuyor.",
+  "walk.frequentStreets":
+    "Sık seferlere yakın: yürünebilir sokakların %{share} kadarı, hatları gün boyu {headway} dk'da bir ya da daha sık geçen bir durağa en çok {minutes} dakika yürüme mesafesinde.",
+  "walk.frequentNone":
+    "Hiçbir hat gün boyu {headway} dk'da bir ya da daha sık geçmiyor; bu yüzden hiçbir durak sık sefer sayılmıyor.",
   "walk.band": "{from}–{to} dk",
   "walk.bandOver": "{from} dk veya daha fazla",
   "walk.residents": "Sakinler",

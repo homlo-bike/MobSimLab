@@ -1605,6 +1605,12 @@ export const editorsIg = {
     "{share} % nke okporo ụzọ a na-ejegharị gburugburu ahịrị ndị ahụ dị n'ime ije ụkwụ nkeji {minutes} site n'ebe nkwụsị ma ọ bụ ọdụ.",
   "walk.crowFlies": "N'ahịrị kwụ ọtọ ọ ga-abụ {share} %: okporo ụzọ na ụzọ na-eme ka ije ogologo.",
   "walk.bands": "Ije ụkwụ ruo ebe nkwụsị kacha nso",
+  "walk.frequentPeople":
+    "Nso ọrụ na-abịa ugboro ugboro: {share} % bi n'ime nkeji {minutes} ije ụkwụ site n'ebe nkwụsị nke ụzọ ya na-abịa kwa nkeji {headway} ma ọ bụ ngwa ngwa ụbọchị niile.",
+  "walk.frequentStreets":
+    "Nso ọrụ na-abịa ugboro ugboro: {share} % nke okporo ámá a na-eje ije dị n'ime nkeji {minutes} ije ụkwụ site n'ebe nkwụsị nke ụzọ ya na-abịa kwa nkeji {headway} ma ọ bụ ngwa ngwa ụbọchị niile.",
+  "walk.frequentNone":
+    "Ọ dịghị ụzọ na-abịa kwa nkeji {headway} ma ọ bụ ngwa ngwa ụbọchị niile, ya mere ọ dịghị ebe nkwụsị a gụrụ dị ka ọrụ na-abịa ugboro ugboro.",
   "walk.band": "nkeji {from}–{to}",
   "walk.bandOver": "nkeji {from} ma ọ bụ karịa",
   "walk.residents": "Ndị bi",

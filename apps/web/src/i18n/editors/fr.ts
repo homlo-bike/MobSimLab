@@ -1684,6 +1684,12 @@ export const editorsFr = {
     "{share} % des rues praticables à pied autour des lignes sont à moins de {minutes} minutes à pied d'un arrêt ou d'une gare.",
   "walk.crowFlies": "À vol d'oiseau, ce serait {share} % : les rues et chemins allongent les trajets.",
   "walk.bands": "Marche jusqu'à l'arrêt le plus proche",
+  "walk.frequentPeople":
+    "Près d'un service fréquent : {share} % habitent à {minutes} minutes à pied au plus d'un arrêt dont les lignes passent toutes les {headway} min ou mieux toute la journée.",
+  "walk.frequentStreets":
+    "Près d'un service fréquent : {share} % des rues praticables sont à {minutes} minutes à pied au plus d'un arrêt dont les lignes passent toutes les {headway} min ou mieux toute la journée.",
+  "walk.frequentNone":
+    "Aucune ligne ne passe toutes les {headway} min ou mieux toute la journée ; aucun arrêt ne compte comme service fréquent.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min ou plus",
   "walk.residents": "Habitants",
