@@ -129,6 +129,7 @@ export const kk: Messages = {
   "console.agent.changed": "{client} «{name}» сценарийін өзгертті.",
   "console.agent.deleted": "{client} «{name}» сценарийін жойды.",
   "console.agent.unnamed": "ЖИ агенті",
+  "console.source.results": "Нәтижелер",
   "settings.savedToAccount": "Тіркелгіңізде сақталады, сондықтан басқа құрылғыларда да сізбен бірге болады.",
 
   "language.title": "Тіл",

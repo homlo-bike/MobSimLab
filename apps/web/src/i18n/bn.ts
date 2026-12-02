@@ -130,6 +130,7 @@ export const bn: Messages = {
   "console.agent.changed": "{client} “{name}” পরিস্থিতি বদলেছে।",
   "console.agent.deleted": "{client} “{name}” পরিস্থিতি মুছেছে।",
   "console.agent.unnamed": "একটি AI এজেন্ট",
+  "console.source.results": "ফলাফল",
   "settings.savedToAccount": "আপনার অ্যাকাউন্টে সংরক্ষিত, তাই অন্য ডিভাইসেও এগুলো আপনার সাথে থাকে।",
 
   "language.title": "ভাষা",

@@ -130,6 +130,7 @@ export const te: Messages = {
   "console.agent.changed": "{client} “{name}” సన్నివేశాన్ని మార్చింది.",
   "console.agent.deleted": "{client} “{name}” సన్నివేశాన్ని తొలగించింది.",
   "console.agent.unnamed": "ఒక AI ఏజెంట్",
+  "console.source.results": "ఫలితాలు",
   "settings.savedToAccount": "మీ ఖాతాలో సేవ్ అవుతాయి, కాబట్టి ఇతర పరికరాల్లోనూ మీతో ఉంటాయి.",
 
   "language.title": "భాష",

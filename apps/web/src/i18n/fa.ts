@@ -127,6 +127,7 @@ export const fa: Messages = {
   "console.agent.changed": "{client} سناریوی «{name}» را تغییر داد.",
   "console.agent.deleted": "{client} سناریوی «{name}» را حذف کرد.",
   "console.agent.unnamed": "یک عامل هوش مصنوعی",
+  "console.source.results": "نتایج",
   "settings.savedToAccount": "در حساب شما ذخیره می‌شود و در دستگاه‌های دیگر هم اعمال می‌شود.",
 
   "language.title": "زبان",

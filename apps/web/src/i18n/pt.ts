@@ -130,6 +130,7 @@ export const pt: Messages = {
   "console.agent.changed": "{client} alterou o cenário «{name}».",
   "console.agent.deleted": "{client} apagou o cenário «{name}».",
   "console.agent.unnamed": "Um agente de IA",
+  "console.source.results": "Resultados",
   "settings.savedToAccount": "Salvas na sua conta, então acompanham você em outros dispositivos.",
 
   "language.title": "Idioma",

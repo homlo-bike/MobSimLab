@@ -100,7 +100,12 @@ import { IssuePopover, useSelectCursor } from "./IssuePopover";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
-import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
+import {
+  type ConsoleKind,
+  useConsoleMessage,
+  useConsoleNotice,
+  useMessageConsole,
+} from "../../shell/messageConsole";
 
 const HINTS: Record<RailTool, MessageKey> = {
   select: "rail.hint.select",
@@ -1365,6 +1370,15 @@ export function RailwayEditor({
     />
   );
 
+  // The notice that the railway leaves the project area, with its button, as a console line when the console is on.
+  const outsideInConsole = useConsoleNotice(
+    "rail.outsideArea",
+    "warning",
+    source,
+    outsideArea ? t("aw.outside.railway") : null,
+    onOpenArea ? [{ label: t("map.group.projectArea"), run: onOpenArea }] : [],
+  );
+
   return (
     <>
       <RailToolPalette tool={tool} onTool={changeTool} />
@@ -1373,7 +1387,6 @@ export function RailwayEditor({
         hint={t(HINTS[tool])}
         starting={!ready && !error ? t("rail.starting") : null}
         error={error}
-        outside={outsideArea ? t("aw.outside.railway") : null}
       />
       {/* On phones the hints sit beside the tool palette, not over its lower tools; centred from md up. */}
       <div className="pointer-events-none absolute right-3 bottom-8 left-[14.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
@@ -1391,7 +1404,7 @@ export function RailwayEditor({
             {note}
           </p>
         )}
-        {outsideArea && !outsideSeen && (
+        {outsideArea && !outsideSeen && !outsideInConsole && (
           // Only the buttons take clicks: a click on the text goes to the map under it.
           <p className="rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow" role="status">
             {t("aw.outside.railway")}{" "}
@@ -1435,26 +1448,22 @@ export function RailwayEditor({
 }
 
 /**
- * Purpose: send what the railway tool shows while it holds (the hint for the tool, the engine starting, an error,
- * the railway leaving the project area) to the message console when it changes. The notice about the project
- * area stays on the map too, for its buttons.
+ * Purpose: send what the railway tool shows while it holds (the hint for the tool, the engine starting, an error)
+ * to the message console when it changes.
  */
 function RailConsoleMessages({
   source,
   hint,
   starting,
   error,
-  outside,
 }: {
   source: string;
   hint: string;
   starting: string | null;
   error: string | null;
-  outside: string | null;
 }) {
   useConsoleMessage("tool", source, hint);
   useConsoleMessage("system", source, starting);
   useConsoleMessage("error", source, error);
-  useConsoleMessage("warning", source, outside);
   return null;
 }

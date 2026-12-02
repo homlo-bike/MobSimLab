@@ -131,6 +131,7 @@ export const ja: Messages = {
   "console.agent.changed": "{client} がシナリオ「{name}」を変更しました。",
   "console.agent.deleted": "{client} がシナリオ「{name}」を削除しました。",
   "console.agent.unnamed": "AI エージェント",
+  "console.source.results": "結果",
   "settings.savedToAccount": "アカウントに保存されるため、他のデバイスでも引き継がれます。",
 
   "language.title": "言語",

@@ -130,6 +130,7 @@ export const ur: Messages = {
   "console.agent.changed": "{client} نے منظرنامہ “{name}” بدلا۔",
   "console.agent.deleted": "{client} نے منظرنامہ “{name}” حذف کیا۔",
   "console.agent.unnamed": "ایک AI ایجنٹ",
+  "console.source.results": "نتائج",
   "settings.savedToAccount": "آپ کے اکاؤنٹ میں محفوظ، اس لیے یہ دوسرے آلات پر بھی آپ کے ساتھ رہتی ہیں۔",
 
   "language.title": "زبان",
