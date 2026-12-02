@@ -53,14 +53,12 @@ type Check =
 interface Project {
   name: string;
   load: () => Promise<{ railway: Network; streets: SavedStreetLine[] }>;
-  known: Partial<Record<Check, string>>;
+  known?: Partial<Record<Check, string>>;
 }
 
 const wasmFile = (name: string, file: string) =>
   readFileSync(resolve(__dirname, `../src/wasm/${name}/${file}`));
 
-const CUT_CORNERS =
-  "between two frames (10 s apart) the map moves a vehicle in a straight line (road-sim/replay.ts vehiclesAt), so it cuts curves and corners";
 /** Fastest speed of a bus between two stops, km/h (urban streets). */
 const ROAD_TOP_KMH = 60;
 
@@ -92,23 +90,15 @@ const PROJECTS: Project[] = [
       runsWholePeriod:
         "the morning peak stops with a deadlock at 06:41:30 (trams 2 and 3 wait for each other at s153.1)",
       streetLegsRouted: "B1, B7, W1 and N1 have legs that could not be routed (saved with routing errors)",
-      trainsOnTrack: CUT_CORNERS,
-      busesOnRoute: CUT_CORNERS,
     },
   },
   {
     name: "sample regional railway",
     load: sample("regional_rail", [7, 50.9]),
-    known: {
-      trainsOnTrack: CUT_CORNERS,
-    },
   },
   {
     name: "sample metro",
     load: sample("metro", [7, 50.9]),
-    known: {
-      trainsOnTrack: CUT_CORNERS,
-    },
   },
 ];
 
@@ -180,7 +170,7 @@ describe.each(PROJECTS)("$name", (project) => {
 
   /** Purpose: run a check, as an expected failure while the project lists it as a known bug. */
   const check = (id: Check, title: string, body: () => void) => {
-    const reason = project.known[id];
+    const reason = project.known?.[id];
     if (reason) it.fails(`${title} (known bug: ${reason})`, body);
     else it(title, body);
   };
