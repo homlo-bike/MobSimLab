@@ -1790,6 +1790,13 @@ describe("Railway editor", () => {
     expect(screen.getByText("New crossover")).toBeTruthy();
   });
 
+  it("places one turnout by default, also on double track", async () => {
+    await opened({ mode: "regional_rail" });
+    fireEvent.keyDown(window, { key: "b" });
+    const box = screen.getByRole("checkbox", { name: "Double junction on double track" }) as HTMLInputElement;
+    expect(box.checked).toBe(false);
+  });
+
   it("puts the selected station down when the Track tool is picked, so the new track's settings show", async () => {
     const { handlers } = await opened();
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
