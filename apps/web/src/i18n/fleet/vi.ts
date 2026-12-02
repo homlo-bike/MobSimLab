@@ -48,6 +48,7 @@ export const fleetVi = {
   "fleet.field.cars": "Toa",
   "fleet.field.articulations": "Khớp nối",
   "fleet.field.turning_circle_m": "Đường kính quay vòng (m)",
+  "fleet.field.noise_delta_db": "Tiếng ồn truyền động so với diesel (dB, giá trị âm là êm hơn)",
   "fleet.field.sources": "Nguồn (địa chỉ web, mỗi dòng một địa chỉ)",
   "fleet.field.notes": "Ghi chú",
   "fleet.energy.diesel": "Diesel",

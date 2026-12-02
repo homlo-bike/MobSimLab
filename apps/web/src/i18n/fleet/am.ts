@@ -46,6 +46,7 @@ export const fleetAm = {
   "fleet.field.cars": "ፉርጎዎች",
   "fleet.field.articulations": "መገጣጠሚያዎች",
   "fleet.field.turning_circle_m": "የመዞሪያ ዲያሜትር (m)",
+  "fleet.field.noise_delta_db": "ከናፍጣ ጋር ሲነጻጸር የሞተር ጫጫታ (dB፣ አሉታዊ እሴት ጸጥ ያለ ነው)",
   "fleet.field.sources": "ምንጮች (የድር አድራሻዎች፣ በአንድ መስመር አንድ)",
   "fleet.field.notes": "ማስታወሻዎች",
   "fleet.energy.diesel": "ናፍጣ",

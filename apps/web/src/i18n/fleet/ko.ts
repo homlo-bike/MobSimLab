@@ -47,6 +47,7 @@ export const fleetKo = {
   "fleet.field.cars": "량 수",
   "fleet.field.articulations": "굴절부",
   "fleet.field.turning_circle_m": "회전 직경 (m)",
+  "fleet.field.noise_delta_db": "디젤 대비 구동 소음 (dB, 음수는 더 조용함)",
   "fleet.field.sources": "출처 (웹 주소, 한 줄에 하나)",
   "fleet.field.notes": "메모",
   "fleet.energy.diesel": "디젤",

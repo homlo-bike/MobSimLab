@@ -47,6 +47,7 @@ export const fleetUz = {
   "fleet.field.cars": "Vagonlar",
   "fleet.field.articulations": "Boʻgʻinlar",
   "fleet.field.turning_circle_m": "Burilish diametri (m)",
+  "fleet.field.noise_delta_db": "Dizelga nisbatan tortish shovqini (dB, manfiy qiymat jimroq)",
   "fleet.field.sources": "Manbalar (veb-manzillar, har qatorda bittadan)",
   "fleet.field.notes": "Izohlar",
   "fleet.energy.diesel": "Dizel",

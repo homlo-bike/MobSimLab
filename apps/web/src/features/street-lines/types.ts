@@ -41,6 +41,11 @@ export interface CatalogueVehicle {
   turning_circle_m: number | null;
   /** Energy source (`battery`, `diesel`, `overhead-dc`, `dual`…); null when unknown. */
   energy: string | null;
+  /**
+   * Electric vehicles: change to the propulsion noise term against a diesel vehicle, dB (negative is
+   * quieter). Absent or null: the project's `noise.electric_road_propulsion_delta_db` applies.
+   */
+  noise_delta_db?: number | null;
 }
 
 export interface RoutingRules {

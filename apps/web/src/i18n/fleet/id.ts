@@ -46,6 +46,7 @@ export const fleetId = {
   "fleet.field.cars": "Kereta",
   "fleet.field.articulations": "Sambungan",
   "fleet.field.turning_circle_m": "Diameter putar (m)",
+  "fleet.field.noise_delta_db": "Kebisingan penggerak dibanding diesel (dB, negatif berarti lebih senyap)",
   "fleet.field.sources": "Sumber (alamat web, satu per baris)",
   "fleet.field.notes": "Catatan",
   "fleet.energy.diesel": "Diesel",

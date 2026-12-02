@@ -17,6 +17,7 @@ import {
   roadLineSources,
   streetRoadLine,
 } from "./timetabled";
+import { lineNoiseDelta } from "./sources";
 import type { NoiseLine } from "./types";
 
 /** A replay sample matches a leg within this distance, m (a lane or two off the routed centre line). */
@@ -171,7 +172,8 @@ export function simulatedStreetSources(
     const hourly = counts.hourly.map((h, k) =>
       h.map((n, hour) => (covered.has(hour) ? n : (timetable[k]?.[hour] ?? 0))),
     );
-    lines.push(...roadLineSources(rl, hourly, `run-${rl.index}`, counts.speed));
+    const delta = saved ? lineNoiseDelta(saved) : null;
+    lines.push(...roadLineSources(rl, hourly, `run-${rl.index}`, counts.speed, delta));
   }
   return { lines, hours, noTimetable };
 }

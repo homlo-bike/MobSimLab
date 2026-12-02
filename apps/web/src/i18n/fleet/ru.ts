@@ -47,6 +47,7 @@ export const fleetRu = {
   "fleet.field.cars": "Вагоны",
   "fleet.field.articulations": "Сочленения",
   "fleet.field.turning_circle_m": "Диаметр разворота (м)",
+  "fleet.field.noise_delta_db": "Шум тяги по сравнению с дизелем (дБ, отрицательное значение — тише)",
   "fleet.field.sources": "Источники (веб-адреса, по одному в строке)",
   "fleet.field.notes": "Примечания",
   "fleet.energy.diesel": "Дизель",

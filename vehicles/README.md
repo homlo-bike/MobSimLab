@@ -24,6 +24,7 @@ Every value is a record `{value, unit, assumed, basis, sources, rationale}`, wit
 
 - `standingQuoted` and `totalCapacityQuoted` keep the source's figures. Planning capacity is recomputed from `standingArea` at the project's standing density (08-vehicles.md §3 rule 4). When the source states no density, `standingArea` is an educated guess at 4 pers/m² (range 3–6).
 - `supplySystems` lists the electrical supply systems the vehicle can take power from, as ids defined in `assumptions/supply-systems.yaml` (`ocl-25kv-50hz`, `ocl-1000v-dc`, `trolley-600v-dc`, `third-rail-750v-dc`, …).
+- `electricPropulsionNoiseDelta` (optional, electric road vehicles) is the change to the CNOSSOS-EU propulsion noise term against a diesel vehicle of the same category, in dB (negative is quieter), for example from a manufacturer's pass-by comparison. The noise map uses it for lines run by that vehicle instead of the project's `noise.electric_road_propulsion_delta_db`.
 - `costRecords` are published order values, usually for a whole fleet, not per-vehicle prices.
 - `livery` colours are always educated guesses.
 - `wikipedia` is a link to identify the vehicle, `{url, scope, checked_via}`. `scope` says whether the article covers this `model`, its product `family`, or the operator's `fleet`. Nothing from the article is copied, and photos are not embedded: the app shows a link that opens the article.

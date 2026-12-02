@@ -862,7 +862,7 @@
     "c0d326eb": "Như tàu điện, có tín hiệu trên các đoạn tách biệt.",
     "c0e10284": "Ghi ray có rãnh chôn trong đường phố.",
     "c146219b": "Sàn sân ga, thang máy, thang cuốn và cầu thang.",
-    "c1f7fe31": "GIÁ TRỊ TẠM chờ giá trị của chủ sản phẩm (đã hỏi 2026-11-03). NZTA RR 703 thấy xe buýt điện êm hơn khoảng 8 dB ở 10 km/h và không khác biệt ở 30 km/h; chỉ áp dụng thay đổi cho thành phần động lực của CNOSSOS là tái hiện được sự mờ dần đó vì tiếng ồn lăn chiếm ưu thế khi tốc độ tăng. CNOSSOS-EU chưa có loại xe điện.",
+    "a6e0739b": "NZTA RR 703 thấy xe buýt điện êm hơn khoảng 8 dB ở 10 km/h và không khác biệt ở 30 km/h; chỉ áp dụng thay đổi cho thành phần động lực của CNOSSOS là tái hiện được sự mờ dần đó vì tiếng ồn lăn chiếm ưu thế khi tốc độ tăng. CNOSSOS-EU chưa có loại xe điện. Đây là giá trị mặc định cho mọi xe buýt điện và xe buýt bánh hơi chạy điện (chủ sản phẩm, 2026-12-02) cho đến khi chọn một loại xe cụ thể: một xe trong danh mục hoặc trong các xe riêng của dự án có thể mang giá trị riêng (electricPropulsionNoiseDelta, ví dụ từ nhà sản xuất), giá trị đó khi ấy thay thế giá trị này trên các tuyến xe chạy.",
     "c2285c44": "Mức tăng giá trị mạnh nhất trong khoảng 400 m quanh ga đường sắt và giảm về không ở khoảng 800 m; mức tăng đầy đủ áp dụng trong tỷ lệ này của vùng phục vụ của phương thức (mode.catchment_m), sau đó giảm tuyến tính về không ở rìa vùng phục vụ.",
     "c2f0f7ad": "tau mặc định của SUMO là 1.0 s; tài xế chuyên nghiệp của xe hạng nặng giữ khoảng cách dài hơn.",
     "c3859519": "Hàng dài hơn tiết kiệm diện tích nhưng chặn các xe bên trong (vào sau, ra trước); 3–5 là phương án dung hòa thông dụng.",

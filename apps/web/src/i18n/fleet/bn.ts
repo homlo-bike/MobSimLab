@@ -47,6 +47,7 @@ export const fleetBn = {
   "fleet.field.cars": "কামরা",
   "fleet.field.articulations": "সংযোগ",
   "fleet.field.turning_circle_m": "ঘোরার ব্যাস (m)",
+  "fleet.field.noise_delta_db": "ডিজেলের তুলনায় চালনা শব্দ (dB, ঋণাত্মক মান মানে কম শব্দ)",
   "fleet.field.sources": "উৎস (ওয়েব ঠিকানা, প্রতি লাইনে একটি)",
   "fleet.field.notes": "নোট",
   "fleet.energy.diesel": "ডিজেল",

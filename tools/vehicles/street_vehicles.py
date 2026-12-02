@@ -10,7 +10,8 @@ values the tool needs into ``apps/web/src/features/street-lines/vehicles.ts``:
 - planning capacity: seats plus the standing area at the mode's planning density
   (``mode.standing_density_ppm2`` in ``assumptions/DEFAULTS.md``; 08-vehicles.md §3 rule 4);
 - for depot layouts: width, articulations, axle positions and turning circle (the swept-path check)
-  and the energy source (battery vehicles charge in the depot).
+  and the energy source (battery vehicles charge in the depot);
+- for the noise map: ``electricPropulsionNoiseDelta``, written only when the vehicle has one.
 
 Usage:
     python tools/vehicles/street_vehicles.py          # rewrite vehicles.ts
@@ -67,6 +68,7 @@ def vehicles() -> list[dict]:
             axles = (consist.get("axlePositions") or {}).get("value")
             turning = value(v, "turningCircle")
             energy = (v.get("energySource") or {}).get("value")
+            noise = value(v, "electricPropulsionNoiseDelta")
             out.append(
                 {
                     "id": f.stem,
@@ -85,6 +87,7 @@ def vehicles() -> list[dict]:
                     "turning_circle_m": round(turning, 2) if turning else None,
                     "energy": energy if isinstance(energy, str) else None,
                 }
+                | ({"noise_delta_db": round(noise, 1)} if noise is not None else {})
             )
     out.sort(key=lambda t: (list(FOLDERS.values()).index(t["mode"]), t["name"]))
     return out

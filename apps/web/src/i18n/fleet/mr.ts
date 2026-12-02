@@ -47,6 +47,7 @@ export const fleetMr = {
   "fleet.field.cars": "डबे",
   "fleet.field.articulations": "सांधे",
   "fleet.field.turning_circle_m": "वळण व्यास (m)",
+  "fleet.field.noise_delta_db": "डिझेलच्या तुलनेत कर्षण आवाज (dB, ऋण मूल्य म्हणजे कमी आवाज)",
   "fleet.field.sources": "स्रोत (वेब पत्ते, प्रत्येक ओळीत एक)",
   "fleet.field.notes": "टिपा",
   "fleet.energy.diesel": "डिझेल",

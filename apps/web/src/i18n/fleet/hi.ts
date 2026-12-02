@@ -46,6 +46,7 @@ export const fleetHi = {
   "fleet.field.cars": "डिब्बे",
   "fleet.field.articulations": "जोड़",
   "fleet.field.turning_circle_m": "मोड़ व्यास (m)",
+  "fleet.field.noise_delta_db": "डीज़ल की तुलना में कर्षण शोर (dB, ऋणात्मक मान यानी कम शोर)",
   "fleet.field.sources": "स्रोत (वेब पते, हर पंक्ति में एक)",
   "fleet.field.notes": "नोट्स",
   "fleet.energy.diesel": "डीज़ल",

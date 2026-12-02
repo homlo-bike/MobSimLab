@@ -47,6 +47,7 @@ export const fleetTa = {
   "fleet.field.cars": "பெட்டிகள்",
   "fleet.field.articulations": "இணைப்புகள்",
   "fleet.field.turning_circle_m": "திருப்பு விட்டம் (m)",
+  "fleet.field.noise_delta_db": "டீசலுடன் ஒப்பிடும்போது இழுவை இரைச்சல் (dB, எதிர்மறை மதிப்பு அமைதியானது)",
   "fleet.field.sources": "மூலங்கள் (இணைய முகவரிகள், ஒரு வரிக்கு ஒன்று)",
   "fleet.field.notes": "குறிப்புகள்",
   "fleet.energy.diesel": "டீசல்",

@@ -89,6 +89,10 @@ pub struct LineInput {
     /// Electric road vehicle (battery bus); trolleybuses are always electric.
     #[serde(default)]
     pub electric: bool,
+    /// The vehicle's own change to the propulsion noise term, dB (a manufacturer's figure for the chosen
+    /// electric bus), used in place of `noise.electric_road_propulsion_delta_db` in every variant.
+    #[serde(default)]
+    pub electric_delta_db: Option<f64>,
     /// Vehicle or train length, m.
     pub vehicle_length_m: f64,
     /// Vehicles per hour on this line.
@@ -791,11 +795,15 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
             let Some(trains) = &trains else {
                 let power: [[f64; NB]; 3] = VARIANTS.map(|var| {
                     let delta = if electric {
-                        lib.get(
-                            "noise.electric_road_propulsion_delta_db",
-                            Some(line.mode),
-                            var,
-                        )
+                        line.electric_delta_db
+                            .filter(|d| d.is_finite())
+                            .unwrap_or_else(|| {
+                                lib.get(
+                                    "noise.electric_road_propulsion_delta_db",
+                                    Some(line.mode),
+                                    var,
+                                )
+                            })
                     } else {
                         0.0
                     };
@@ -1606,7 +1614,9 @@ fn checks(
         if ps.is_empty() {
             continue;
         }
-        if l.mode.is_road() && (l.electric || l.mode == Mode::Trolleybus) {
+        // The note names the project's value, so only lines without a vehicle value of their own count.
+        let own = l.electric_delta_db.is_some_and(f64::is_finite);
+        if l.mode.is_road() && (l.electric || l.mode == Mode::Trolleybus) && !own {
             any_electric.get_or_insert(l.mode);
         }
         for (class, key) in [

@@ -47,6 +47,7 @@ export const fleetUr = {
   "fleet.field.cars": "ڈبے",
   "fleet.field.articulations": "جوڑ",
   "fleet.field.turning_circle_m": "موڑ کا قطر (m)",
+  "fleet.field.noise_delta_db": "ڈیزل کے مقابلے میں دھکیلنے کا شور (dB، منفی قدر زیادہ خاموش)",
   "fleet.field.sources": "ماخذ (ویب پتے، ہر سطر میں ایک)",
   "fleet.field.notes": "نوٹس",
   "fleet.energy.diesel": "ڈیزل",

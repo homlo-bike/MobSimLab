@@ -47,6 +47,7 @@ export const fleetTe = {
   "fleet.field.cars": "బోగీలు",
   "fleet.field.articulations": "కీళ్లు",
   "fleet.field.turning_circle_m": "మలుపు వ్యాసం (m)",
+  "fleet.field.noise_delta_db": "డీజిల్‌తో పోలిస్తే చోదక శబ్దం (dB, రుణ విలువ అంటే తక్కువ శబ్దం)",
   "fleet.field.sources": "మూలాలు (వెబ్ చిరునామాలు, ఒక్కో పంక్తికి ఒకటి)",
   "fleet.field.notes": "గమనికలు",
   "fleet.energy.diesel": "డీజిల్",

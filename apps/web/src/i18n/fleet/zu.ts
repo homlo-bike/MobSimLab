@@ -47,6 +47,8 @@ export const fleetZu = {
   "fleet.field.cars": "Izinqola",
   "fleet.field.articulations": "Amalunga",
   "fleet.field.turning_circle_m": "Ububanzi bokujika (m)",
+  "fleet.field.noise_delta_db":
+    "Umsindo wokushayela uma kuqhathaniswa nodizili (dB, ngaphansi kukaziro kuthule kakhulu)",
   "fleet.field.sources": "Imithombo (amakheli ewebhu, elilodwa emugqeni ngamunye)",
   "fleet.field.notes": "Amanothi",
   "fleet.energy.diesel": "Udizili",
