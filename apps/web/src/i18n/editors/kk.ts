@@ -735,6 +735,8 @@ export const editorsKk = {
   "setup.class.road": "жол",
   "setup.class.pedestrian": "жаяу жүргіншілер аймағы",
   "setup.class.motorway_link": "автомагистраль қосылысы",
+  "setup.class.motorway": "Автомагистраль",
+  "setup.class.bus_guideway": "Бағыттаушы автобус жолы",
   "setup.x.label": "Көлденең қима: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "тротуар",

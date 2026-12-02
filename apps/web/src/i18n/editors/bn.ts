@@ -729,6 +729,8 @@ export const editorsBn = {
   "setup.class.road": "রাস্তা",
   "setup.class.pedestrian": "পথচারী এলাকা",
   "setup.class.motorway_link": "এক্সপ্রেসওয়ে সংযোগ",
+  "setup.class.motorway": "মোটরওয়ে",
+  "setup.class.bus_guideway": "নির্দেশিত বাসওয়ে",
   "setup.x.label": "প্রস্থচ্ছেদ: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "ফুটপাত",

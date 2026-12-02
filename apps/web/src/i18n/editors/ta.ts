@@ -760,6 +760,8 @@ export const editorsTa = {
   "setup.class.road": "சாலை",
   "setup.class.pedestrian": "பாதசாரிகள் பகுதி",
   "setup.class.motorway_link": "விரைவுச் சாலை இணைப்பு",
+  "setup.class.motorway": "விரைவுச்சாலை",
+  "setup.class.bus_guideway": "வழிகாட்டப்பட்ட பேருந்துப் பாதை",
   "setup.x.label": "குறுக்குவெட்டு: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "நடைபாதை",

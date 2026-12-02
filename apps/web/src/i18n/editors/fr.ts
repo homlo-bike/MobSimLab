@@ -753,6 +753,8 @@ export const editorsFr = {
   "setup.class.road": "Route",
   "setup.class.pedestrian": "Zone piétonne",
   "setup.class.motorway_link": "Bretelle d’autoroute",
+  "setup.class.motorway": "Autoroute",
+  "setup.class.bus_guideway": "Couloir de bus guidé",
   "setup.x.label": "Coupe transversale : {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "trottoir",

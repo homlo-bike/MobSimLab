@@ -704,6 +704,8 @@ export const editorsKo = {
   "setup.class.road": "도로",
   "setup.class.pedestrian": "보행자 구역",
   "setup.class.motorway_link": "고속도로 연결로",
+  "setup.class.motorway": "고속도로",
+  "setup.class.bus_guideway": "가이드웨이 버스 전용로",
   "setup.x.label": "횡단면: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "보도",

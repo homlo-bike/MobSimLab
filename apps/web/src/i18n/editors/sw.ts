@@ -742,6 +742,8 @@ export const editorsSw = {
   "setup.class.road": "Barabara",
   "setup.class.pedestrian": "Eneo la watembea kwa miguu",
   "setup.class.motorway_link": "Kiungo cha barabara kuu ya haraka",
+  "setup.class.motorway": "Barabara kuu ya mwendo kasi",
+  "setup.class.bus_guideway": "Njia ya basi inayoongozwa",
   "setup.x.label": "Kata mlalo: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "njia ya watembea",

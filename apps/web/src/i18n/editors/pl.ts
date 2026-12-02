@@ -781,6 +781,8 @@ export const editorsPl = {
   "setup.class.road": "Droga",
   "setup.class.pedestrian": "Strefa piesza",
   "setup.class.motorway_link": "Łącznik autostrady",
+  "setup.class.motorway": "Autostrada",
+  "setup.class.bus_guideway": "Prowadnicowa droga autobusowa",
   "setup.x.label": "Przekrój poprzeczny: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "chodnik",

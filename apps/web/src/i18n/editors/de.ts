@@ -754,6 +754,8 @@ export const editorsDe = {
   "setup.class.road": "Straße",
   "setup.class.pedestrian": "Fußgängerzone",
   "setup.class.motorway_link": "Autobahnanschluss",
+  "setup.class.motorway": "Autobahn",
+  "setup.class.bus_guideway": "Spurbus-Strecke",
   "setup.x.label": "Querschnitt: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "Gehweg",
