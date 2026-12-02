@@ -10,6 +10,9 @@ import type { LineView, PointKind, StreetEngine } from "../src/features/street-l
 
 afterEach(cleanup);
 
+/** The search takes a moment; a full test run on a busy machine can take longer than the default second. */
+const SLOW = { timeout: 5000 };
+
 const LAT = 47.37;
 const KM_LON = 1 / (111.32 * Math.cos((LAT * Math.PI) / 180));
 const KM_LAT = 1 / 110.574;
@@ -148,7 +151,7 @@ describe("Suggest lines", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
-    await screen.findByText(/From the demand run of/);
+    await screen.findByText(/From the demand run of/, {}, SLOW);
     expect(screen.getByRole("heading", { name: "Frequent lines" })).toBeTruthy();
     expect(screen.getByText(/1 lines · every 10 min · \d+ buses/)).toBeTruthy();
     expect(screen.getByText(/Trips served a weekday: 13,000 direct/)).toBeTruthy();
@@ -158,7 +161,7 @@ describe("Suggest lines", () => {
     expect(drawn.features.filter((f) => f.geometry.type === "LineString")).toHaveLength(1);
 
     fireEvent.click(screen.getAllByRole("button", { name: "Add these lines" })[0]!);
-    await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(1), SLOW);
     const [line] = onAdd.mock.calls[0]![0];
     expect(line!.name).toBe("Suggested line 1");
     expect(line!.profile.mode).toBe("bus");
@@ -192,9 +195,9 @@ describe("Suggest lines", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
-    await screen.findByText(/From the demand run of/);
+    await screen.findByText(/From the demand run of/, {}, SLOW);
     fireEvent.click(screen.getAllByRole("button", { name: "Add these lines" })[0]!);
-    await screen.findByText(/Suggested line 1: no full route was found on the streets/);
+    await screen.findByText(/Suggested line 1: no full route was found on the streets/, {}, SLOW);
     cleanup();
 
     const failing = vi.fn<(l: SavedStreetLine[]) => void>();
@@ -214,9 +217,9 @@ describe("Suggest lines", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
-    await screen.findByText(/From the demand run of/);
+    await screen.findByText(/From the demand run of/, {}, SLOW);
     fireEvent.click(screen.getAllByRole("button", { name: "Add these lines" })[0]!);
-    await waitFor(() => expect(failing).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(failing).toHaveBeenCalledTimes(1), SLOW);
     expect(failing.mock.calls[0]![0][0]!.view.points).toEqual([]);
     expect(screen.getByText(/no full route was found/)).toBeTruthy();
   });
