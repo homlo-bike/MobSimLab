@@ -7,7 +7,7 @@ import {
   storedChoice,
   useI18n,
 } from "./i18n/i18n";
-import { setLogSession } from "./logging/logger";
+import { setLogSession, setWebLogLevel } from "./logging/logger";
 import { setCsrfToken } from "./session/csrf";
 import { useStaleToken } from "./session/staleToken";
 import { projectsApi } from "./projects/api";
@@ -71,6 +71,9 @@ export function App() {
     setLogSession(csrf ?? null);
     setCsrfToken(csrf ?? null);
   }, [csrf]);
+  // The web app's log level (App settings → Message console), INFO unless the planner chose another.
+  const webLevel = prefs.webLogLevel ?? "info";
+  useEffect(() => setWebLogLevel(webLevel), [webLevel]);
   const savePrefs = useCallback(
     (patch: Preferences) => {
       setPrefs((p) => ({ ...p, ...patch }));
@@ -125,8 +128,6 @@ function StaleTokenBar() {
     </div>
   );
 }
-
-const NO_PINS: never[] = [];
 
 type Overlay =
   | { kind: "about" }
@@ -284,6 +285,7 @@ function Shell({
           <MessageConsoleProvider
             on={prefs.messageConsole !== false}
             kinds={prefs.consoleKinds}
+            logs={Boolean(prefs.consoleLogs)}
             agents={
               me.instance.agents !== false &&
               (user.role === "owner" || user.role === "admin" || user.role === "user")
@@ -304,8 +306,8 @@ function Shell({
               existingRailways={Boolean(prefs.existingRailways)}
               userId={user?.id ?? null}
               onRefreshSession={reload}
-              pinnedLayers={prefs.mapLayers?.[route.id] ?? NO_PINS}
-              onPinnedLayers={(layers) => onPrefs({ mapLayers: { ...prefs.mapLayers, [route.id]: layers } })}
+              layerStack={prefs.mapLayers?.[route.id]}
+              onLayerStack={(stack) => onPrefs({ mapLayers: { ...prefs.mapLayers, [route.id]: stack } })}
             />
           </MessageConsoleProvider>
         </LoadingScreen>

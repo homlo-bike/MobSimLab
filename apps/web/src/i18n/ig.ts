@@ -17,7 +17,9 @@ import { workspaceUiIg } from "./workspace-ui/ig";
 import { pluginCodeIg } from "./plugin-code/ig";
 import { populationIg } from "./population/ig";
 import { resultsIg } from "./results/ig";
+import { consoleIg } from "./console/ig";
 import { pluginsIg } from "./plugins/ig";
+import { mapLayersIg } from "./map-layers/ig";
 import { streetPhotosIg } from "./street-photos/ig";
 import { pluginAdminIg } from "./plugin-admin/ig";
 import type { Messages } from "./en";
@@ -515,22 +517,12 @@ export const ig: Messages = {
   "map.places": "Ebe ndị a hụrụ",
   "map.searchCredit": "Aha ebe © ndị na-enye aka na OpenStreetMap, ejiri Photon chọta",
   "map.layers": "Ọkwa map",
-  "map.alwaysShow": "Gosi mgbe niile",
-  "map.alwaysShowHint":
-    "A na-egosi ya na taabụ map ọ bụla, n'agbanyeghị ngwa mepere emepe. A na-echekwa ya n'akaụntụ gị maka ọrụ a.",
-  "map.pin.serviceLines": "Ahịrị ọrụ",
-  "map.pin.tracks": "Ụzọ ụgbọ oloko",
-  "map.pin.stations": "Ọdụ",
-  "map.pin.stops": "Ebe nkwụsị",
-  "map.pin.streetSetups": "Nhazi okporo ụzọ",
-  "map.pin.regions": "Mpaghara",
   "map.basemap": "Map ntọala",
   "map.streetMap": "Map",
   "map.aerial": "Site n'elu",
   "map.aerialNote":
     "Foto satịlaịtị dị ihe dịka mita 10 kwa piksel: ọ dị mma ịhụ ka e si eji ala, ọ siri ike nke ukwuu iji see ụzọ ụgbọ oloko ma ọ bụ ọnụ okporo ụzọ.",
   "map.imageryDate": "Ụbọchị onyonyo",
-  "map.projectLayers": "Ọkwa ọrụ",
   "map.cvd": "Nlele ọhụụ agba",
   "map.cvd.none": "Ọhụụ agba nkịtị",
   "map.cvd.protanopia": "Protanopia (enweghị cone uhie)",
@@ -539,7 +531,6 @@ export const ig: Messages = {
   "map.cvd.achromatopsia": "Achromatopsia (enweghị agba)",
   "map.cvd.hint":
     "Ọ na-egosi maapụ ka ndị nwere ọhụụ agba a si ahụ ya, iji lelee ma enwere ike ịmata agba ahịrị na eriri dị iche. Ọ bụ nlele naanị na taabụ ihe nchọgharị a; faịlụ ebupụrụ na-edobe agba ha.",
-  "map.noLayers": "Ahịrị na nsonaazụ ị na-ese na-apụta ebe a.",
   "map.group.streetLines": "Ahịrị okporo ụzọ",
   "map.group.railways": "Ụzọ ụgbọ oloko",
   "map.group.cableFerry": "Ụgbọ eriri na ụgbọ mmiri",
@@ -613,10 +604,12 @@ export const ig: Messages = {
   ...pluginCodeIg,
   ...populationIg,
   ...resultsIg,
+  ...consoleIg,
   ...roadIg,
   ...adviceIg,
   ...calendarIg,
   ...pluginsIg,
   ...streetPhotosIg,
+  ...mapLayersIg,
   ...pluginAdminIg,
 };

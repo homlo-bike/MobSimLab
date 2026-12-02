@@ -109,6 +109,7 @@ export const depotsIg = {
   "depot.fit.size": "enweghị ohere dabara ụgbọ a",
   "depot.line.depot": "Ebe nchekwa",
   "depot.line.none": "Enweghị ebe nchekwa",
+  "depot.line.auto": "Akpaaka (depo kacha nso)",
   "depot.line.gone": "E hichapụla ebe nchekwa ụzọ a na-eji.",
   "depot.line.noDepots": "Enweghị ebe nchekwa ọ bụla ka ugbu a. See otu na ngwá ọrụ ebe nchekwa.",
 } satisfies DepotsMessages;

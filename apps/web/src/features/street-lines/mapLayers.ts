@@ -84,6 +84,9 @@ function arrowImage(): ImageData | null {
 export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "right" | "left"): void {
   if (map.getSource("sl-legs")) return;
   const offset = trafficSide === "right" ? 3 : -3;
+  // The legs are drawn in their lane (geojson `legsToGeoJson`), so the few pixels that keep the two directions
+  // apart when zoomed out fade away at street level, where the lanes themselves are apart.
+  const laneOffset = ["interpolate", ["linear"], ["zoom"], 15, offset, 17, 0] as never;
   for (const id of SOURCES) map.addSource(id, { type: "geojson", data: EMPTY });
   map.addLayer({
     id: "sl-others",
@@ -124,7 +127,7 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     id: "sl-bays-fill",
     type: "fill",
     source: "sl-bays",
-    paint: { "fill-color": color, "fill-opacity": 0.3 },
+    paint: { "fill-color": bayFill(color), "fill-opacity": ["match", ["get", "part"], "recess", 0.8, 0.3] },
   });
   map.addLayer({
     id: "sl-bays-line",
@@ -153,7 +156,7 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     source: "sl-legs",
     filter: ["==", ["get", "status"], "warning"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": WARN_BAND, "line-opacity": 0.45, "line-width": 10, "line-offset": offset },
+    paint: { "line-color": WARN_BAND, "line-opacity": 0.45, "line-width": 10, "line-offset": laneOffset },
   });
   map.addLayer({
     id: "sl-legs-casing",
@@ -161,7 +164,7 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     source: "sl-legs",
     filter: ["!=", ["get", "status"], "error"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": "#ffffff", "line-width": 6.5, "line-offset": offset },
+    paint: { "line-color": "#ffffff", "line-width": 6.5, "line-offset": laneOffset },
   });
   map.addLayer({
     id: "sl-legs",
@@ -169,7 +172,7 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     source: "sl-legs",
     filter: ["!=", ["get", "status"], "error"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": color, "line-width": 4, "line-offset": offset },
+    paint: { "line-color": color, "line-width": 4, "line-offset": laneOffset },
   });
   map.addLayer({
     id: "sl-legs-error",
@@ -195,7 +198,15 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
         "icon-rotation-alignment": "map",
         // The chevron turns with the line (pointing along it), so its offset is across the line in its own
         // frame: the same pixels as the leg's line-offset puts it on the middle of the drawn line.
-        "icon-offset": [0, offset],
+        "icon-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          15,
+          ["literal", [0, offset]],
+          17,
+          ["literal", [0, 0]],
+        ],
       },
     });
   }
@@ -252,11 +263,19 @@ export function drawStopNames(
   });
 }
 
+/** The colour of a bus bay's recess: road surface, as the carriageway in the lanes backdrop. */
+const RECESS_COLOR = "#9ca3af";
+
+/** Purpose: the fill of the stops to scale: road surface for a bay's recess, the line colour for a waiting area. */
+function bayFill(color: string) {
+  return ["match", ["get", "part"], "recess", RECESS_COLOR, color] as never;
+}
+
 /** Purpose: recolour the route and stop bays for another mode. */
 export function setLineColor(map: MapLibreMap, color: string): void {
   if (!map.getLayer("sl-legs")) return;
   map.setPaintProperty("sl-legs", "line-color", color);
-  map.setPaintProperty("sl-bays-fill", "fill-color", color);
+  map.setPaintProperty("sl-bays-fill", "fill-color", bayFill(color));
   map.setPaintProperty("sl-bays-line", "line-color", color);
 }
 

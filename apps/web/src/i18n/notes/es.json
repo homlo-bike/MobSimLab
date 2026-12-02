@@ -1215,6 +1215,8 @@
     "00f8dc73": "Levinson y colegas, Fundamentals of Transportation, 4.1 Transit demand, p. 106, dan +0,5 para la frecuencia del servicio, junto a −0,3 para la tarifa. El mínimo y el máximo son una estimación de la dispersión y no se leen de una fuente (TCRP Report 95 es la fuente primaria que hay que leer). Una línea cuyas salidas en día laborable han cambiado desde la simulación de demanda obtiene sus viajeros × (salidas ahora / salidas en la simulación) ^ elasticidad, hasta que se vuelva a ejecutar el modelo de demanda.",
     "f540908e": "Dos vías separadas unos 4 m, su gálibo, el drenaje, las vallas y un camino de servicio a un lado: unos 12–15 m en terreno llano, más con terraplenes o desmontes. Solo se cuenta en las vías que el planificador marca como que requieren comprar suelo, y no en túneles ni puentes.",
     "c206aff8": "Una vía con su gálibo, drenaje, vallas y un camino de servicio: unos 4 m menos que una vía doble.",
-    "cab2a156": "Kim et al. (2020, p. 5): la indemnización por estructuras es de un 10–20 % adicional al coste del suelo en los estudios de viabilidad."
+    "cab2a156": "Kim et al. (2020, p. 5): la indemnización por estructuras es de un 10–20 % adicional al coste del suelo en los estudios de viabilidad.",
+    "a7098af0": "Directitud de la ruta: longitud de un sentido entre sus paradas terminales dividida por la distancia en línea recta. Las guías de redes de autobús suelen mantener las rutas por debajo de 1,3 a 1,4 veces esa distancia; la trama de calles sola añade cerca de 1,2. Las líneas circulares no se comprueban.",
+    "550e8adf": "En líneas cortas una manzana es gran parte de la distancia en línea recta y el cociente dice poco; la comprobación omite terminales a menos de 1 km aproximadamente."
   }
 }

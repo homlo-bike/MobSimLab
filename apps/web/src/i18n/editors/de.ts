@@ -358,6 +358,15 @@ export const editorsDe = {
     "Klicken Sie auf einen Anschlusspunkt oder die Karte, um zu beginnen, klicken Sie, um Punkte hinzuzufügen, und klicken Sie auf einen Anschlusspunkt oder doppelklicken Sie, um zu beenden. + / − ändern die Ebene.",
   "rail.hint.turnout":
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
+  "rail.hint.branch":
+    "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
+  "rail.single.title": "Eingleisige Abschnitte",
+  "rail.single.add": "Eingleisigen Abschnitt hinzufügen",
+  "rail.single.from": "von (m)",
+  "rail.single.to": "bis (m)",
+  "rail.single.remove": "Diesen Abschnitt entfernen",
+  "rail.single.hint":
+    "Teil der zweigleisigen Strecke, der als ein Gleis gebaut wird, das Züge in beide Richtungen nutzen, etwa eine schmale Brücke. Ein Gleiswechsel an jedem Ende verbindet die beiden Gleise; der Abschnitt hält eine Gleiswechsellänge Abstand zu den Enden des Gleises.",
   "rail.hint.crossover": "Klicken Sie auf eine zweigleisige Strecke, um einen Gleiswechsel zu setzen.",
   "rail.hint.signal": "Klicken Sie auf ein Gleis, um ein Signal zu setzen. F dreht das gewählte Signal um.",
   "rail.hint.pan": "Ziehe, um die Karte zu verschieben.",
@@ -436,6 +445,7 @@ export const editorsDe = {
   "street.reliabilityFacts": "{mixed} im Verkehr auf Hauptstraßen · {lanes} auf Busspuren",
   "street.reliabilityDelay": "etwa {min} min der Fahrzeit sind Verzögerung im Verkehr zur Hauptverkehrszeit",
   "street.inTrafficOn": "Im Verkehr auf {streets}.",
+  "street.directness": "Direktheit",
   "street.giveBusLane": "Geben Sie diesen Straßen im GIS-Tab eine vom Verkehr getrennte Busspur.",
   "street.untitled": "Unbenannte Linie",
   "street.mode": "Verkehrsmittel",
@@ -458,6 +468,9 @@ export const editorsDe = {
   "street.deletePoint": "Punkt {n} löschen",
   "street.delete": "Löschen",
   "street.sideSwitch": "Seite wechseln",
+  "street.stopDesign": "Haltestellenform",
+  "street.stopDesign.curbside": "Am Fahrbahnrand",
+  "street.stopDesign.bay": "Busbucht",
   "street.sideAdds":
     "Diese Haltestelle von der anderen Straßenseite zu bedienen verlängert die Linie um {length}.",
   "street.sideSaves": "Diese Haltestelle von der anderen Straßenseite zu bedienen spart {length}.",

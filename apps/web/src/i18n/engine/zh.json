@@ -581,6 +581,7 @@
   "street.error.osm_xml": "OSM XML 错误，位于字节 {byte}：{error}",
   "street.line.beyond_battery": "无架空线路段 {length}，超出了 {range} 的电池续航。",
   "street.line.end_stops": "终点站多于两个。一条线路有一个终点站（环线）或两个（上下行）；小交路请使用运行模式。",
+  "street.line.indirect": "从{from}到{to}，线路行驶{length}，直线距离为{straight}：是其{ratio}倍。全程乘客要绕很远；公交线路通常保持在直线距离的{limit}倍以内。请把线路拉直，或拆成两条线路。",
   "street.line.mixed_traffic": "该线路在主干道的混合交通中运行 {length}：交通拥堵和路网锁死会拖延公交车，高峰时每个周转约 {delay}，导致晚点。请在 GIS 选项卡中为这些街道设置与机动车道分隔的公交专用道，使小汽车无法驶入。",
   "street.line.mixed_traffic_along": "该线路在主干道的混合交通中运行 {length}（{streets}）：交通拥堵和路网锁死会拖延公交车，高峰时每个周转约 {delay}，导致晚点。请在 GIS 选项卡中为这些街道设置与机动车道分隔的公交专用道，使小汽车无法驶入。",
   "street.line.mixed_traffic_along_more": "该线路在主干道的混合交通中运行 {length}（{streets}，另有 {more} 条）：交通拥堵和路网锁死会拖延公交车，高峰时每个周转约 {delay}，导致晚点。请在 GIS 选项卡中为这些街道设置与机动车道分隔的公交专用道，使小汽车无法驶入。",

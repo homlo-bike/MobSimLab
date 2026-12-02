@@ -17,7 +17,9 @@ import { workspaceUiUk } from "./workspace-ui/uk";
 import { pluginCodeUk } from "./plugin-code/uk";
 import { populationUk } from "./population/uk";
 import { resultsUk } from "./results/uk";
+import { consoleUk } from "./console/uk";
 import { pluginsUk } from "./plugins/uk";
+import { mapLayersUk } from "./map-layers/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
 import type { Messages } from "./en";
@@ -517,22 +519,12 @@ export const uk: Messages = {
   "map.places": "Знайдені місця",
   "map.searchCredit": "Назви місць © учасники OpenStreetMap, знайдено за допомогою Photon",
   "map.layers": "Шари карти",
-  "map.alwaysShow": "Показувати завжди",
-  "map.alwaysShowHint":
-    "Видно на кожній вкладці з мапою, хоч який інструмент відкрито. Зберігається у вашому обліковому записі для цього проєкту.",
-  "map.pin.serviceLines": "Маршрути",
-  "map.pin.tracks": "Колії",
-  "map.pin.stations": "Станції",
-  "map.pin.stops": "Зупинки",
-  "map.pin.streetSetups": "Налаштування вулиць",
-  "map.pin.regions": "Райони",
   "map.basemap": "Підкладка",
   "map.streetMap": "Карта",
   "map.aerial": "Аерознімок",
   "map.aerialNote":
     "Супутникові знімки близько 10 м на піксель: добре видно землекористування, але надто грубо, щоб малювати колії чи бордюри.",
   "map.imageryDate": "Дата знімка",
-  "map.projectLayers": "Шари проєкту",
   "map.cvd": "Перегляд колірного зору",
   "map.cvd.none": "Звичайний колірний зір",
   "map.cvd.protanopia": "Протанопія (немає червоних колбочок)",
@@ -541,7 +533,6 @@ export const uk: Messages = {
   "map.cvd.achromatopsia": "Ахроматопсія (без кольорів)",
   "map.cvd.hint":
     "Показує карту так, як її бачать люди з таким колірним зором, щоб перевірити, чи можна розрізнити кольори ліній і смуг. Лише попередній перегляд у цій вкладці; експорт зберігає кольори.",
-  "map.noLayers": "Тут з’являться намальовані лінії та результати.",
   "map.group.streetLines": "Вуличні лінії",
   "map.group.railways": "Залізниці",
   "map.group.cableFerry": "Канатні дороги й пороми",
@@ -615,10 +606,12 @@ export const uk: Messages = {
   ...pluginCodeUk,
   ...populationUk,
   ...resultsUk,
+  ...consoleUk,
   ...roadUk,
   ...adviceUk,
   ...calendarUk,
   ...pluginsUk,
   ...streetPhotosUk,
+  ...mapLayersUk,
   ...pluginAdminUk,
 };

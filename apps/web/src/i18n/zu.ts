@@ -17,7 +17,9 @@ import { workspaceUiZu } from "./workspace-ui/zu";
 import { pluginCodeZu } from "./plugin-code/zu";
 import { populationZu } from "./population/zu";
 import { resultsZu } from "./results/zu";
+import { consoleZu } from "./console/zu";
 import { pluginsZu } from "./plugins/zu";
+import { mapLayersZu } from "./map-layers/zu";
 import { streetPhotosZu } from "./street-photos/zu";
 import { pluginAdminZu } from "./plugin-admin/zu";
 import type { Messages } from "./en";
@@ -521,22 +523,12 @@ export const zu: Messages = {
   "map.places": "Izindawo ezitholakele",
   "map.searchCredit": "Amagama ezindawo © abanikeli be-OpenStreetMap, atholakale nge-Photon",
   "map.layers": "Izendlalelo zemephu",
-  "map.alwaysShow": "Bonisa njalo",
-  "map.alwaysShowHint":
-    "Kuyabonakala kuzo zonke izithebhu zemephu, noma ngabe yiliphi ithuluzi elivuliwe. Kulondolozwa ku-akhawunti yakho kule phrojekthi.",
-  "map.pin.serviceLines": "Imizila yesevisi",
-  "map.pin.tracks": "Ojantshi",
-  "map.pin.stations": "Iziteshi",
-  "map.pin.stops": "Izitobhi",
-  "map.pin.streetSetups": "Ukusethwa kwemigwaqo",
-  "map.pin.regions": "Izifunda",
   "map.basemap": "Imephu eyisisekelo",
   "map.streetMap": "Imephu",
   "map.aerial": "Emoyeni",
   "map.aerialNote":
     "Izithombe zesathelayithi ezingaba ngamamitha ayi-10 ngephikseli ngayinye: zinhle ukubona ukusetshenziswa komhlaba, zimahhadla kakhulu ukudweba ujantshi noma imiphetho yomgwaqo.",
   "map.imageryDate": "Usuku lwesithombe",
-  "map.projectLayers": "Izendlalelo zephrojekthi",
   "map.cvd": "Ukubuka kuqala kokubona imibala",
   "map.cvd.none": "Ukubona imibala okujwayelekile",
   "map.cvd.protanopia": "I-Protanopia (awekho amakhoni abomvu)",
@@ -545,7 +537,6 @@ export const zu: Messages = {
   "map.cvd.achromatopsia": "I-Achromatopsia (ayikho imibala)",
   "map.cvd.hint":
     "Kubonisa imephu njengoba abantu abanalokhu kubona imibala beyibona, ukuhlola ukuthi imibala yemizila namabhande kuyahlukaniseka yini. Ukubuka kuqala kule thebhu yesiphequluli kuphela; okuthunyelwa ngaphandle kugcina imibala yakho.",
-  "map.noLayers": "Imizila nemiphumela oyidwebayo ivela lapha.",
   "map.group.streetLines": "Imizila yasemgwaqweni",
   "map.group.railways": "Ujantshi",
   "map.group.cableFerry": "Izimoto zentambo nezikebhe",
@@ -620,10 +611,12 @@ export const zu: Messages = {
   ...pluginCodeZu,
   ...populationZu,
   ...resultsZu,
+  ...consoleZu,
   ...roadZu,
   ...adviceZu,
   ...calendarZu,
   ...pluginsZu,
   ...streetPhotosZu,
+  ...mapLayersZu,
   ...pluginAdminZu,
 };

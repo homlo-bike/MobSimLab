@@ -17,7 +17,9 @@ import { workspaceUiFr } from "./workspace-ui/fr";
 import { pluginCodeFr } from "./plugin-code/fr";
 import { populationFr } from "./population/fr";
 import { resultsFr } from "./results/fr";
+import { consoleFr } from "./console/fr";
 import { pluginsFr } from "./plugins/fr";
+import { mapLayersFr } from "./map-layers/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
 import type { Messages } from "./en";
@@ -519,22 +521,12 @@ export const fr: Messages = {
   "map.places": "Lieux trouvés",
   "map.searchCredit": "Noms de lieux © contributeurs OpenStreetMap, trouvés avec Photon",
   "map.layers": "Couches de la carte",
-  "map.alwaysShow": "Toujours afficher",
-  "map.alwaysShowHint":
-    "Visible sur chaque onglet avec carte, quel que soit l'outil ouvert. Enregistré dans votre compte pour ce projet.",
-  "map.pin.serviceLines": "Lignes",
-  "map.pin.tracks": "Voies",
-  "map.pin.stations": "Stations",
-  "map.pin.stops": "Arrêts",
-  "map.pin.streetSetups": "Réglages des rues",
-  "map.pin.regions": "Régions",
   "map.basemap": "Fond de carte",
   "map.streetMap": "Carte",
   "map.aerial": "Aérienne",
   "map.aerialNote":
     "Imagerie satellite d’environ 10 m par pixel : utile pour voir l’occupation du sol, trop grossière pour dessiner des voies ou des bordures.",
   "map.imageryDate": "Date de l'image",
-  "map.projectLayers": "Couches du projet",
   "map.cvd": "Aperçu de la vision des couleurs",
   "map.cvd.none": "Vision normale des couleurs",
   "map.cvd.protanopia": "Protanopie (pas de cônes rouges)",
@@ -543,7 +535,6 @@ export const fr: Messages = {
   "map.cvd.achromatopsia": "Achromatopsie (aucune couleur)",
   "map.cvd.hint":
     "Montre la carte telle que la voient les personnes ayant cette vision des couleurs, pour vérifier que les couleurs des lignes et des bandes se distinguent. Aperçu dans cet onglet seulement ; les exports gardent leurs couleurs.",
-  "map.noLayers": "Les lignes et résultats que vous dessinez apparaissent ici.",
   "map.group.streetLines": "Lignes routières",
   "map.group.railways": "Voies ferrées",
   "map.group.cableFerry": "Téléphériques et ferries",
@@ -620,10 +611,12 @@ export const fr: Messages = {
   ...pluginCodeFr,
   ...populationFr,
   ...resultsFr,
+  ...consoleFr,
   ...roadFr,
   ...adviceFr,
   ...calendarFr,
   ...pluginsFr,
   ...streetPhotosFr,
+  ...mapLayersFr,
   ...pluginAdminFr,
 };

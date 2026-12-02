@@ -351,6 +351,15 @@ export const editorsHa = {
   "rail.hint.track":
     "Danna wurin haɗi ko taswira don farawa, danna don ƙara wurare, danna wurin haɗi ko danna sau biyu don gamawa. + / − yana canza mataki.",
   "rail.hint.turnout": "Danna dogo don sanya makunni (mahaɗa biyu a kan dogo biyu), sannan zana reshe.",
+  "rail.hint.branch":
+    "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka wani mai sauya hanya; Esc yana barin mai sauya hanya ba tare da reshe ba.",
+  "rail.single.title": "Sassan layin dogo guda",
+  "rail.single.add": "Ƙara sashen layin dogo guda",
+  "rail.single.from": "daga (m)",
+  "rail.single.to": "zuwa (m)",
+  "rail.single.remove": "Cire wannan sashe",
+  "rail.single.hint":
+    "Wani ɓangare na layin dogo biyu da aka gina a matsayin layi ɗaya da jiragen ƙasa ke amfani da shi a hanyoyi biyu, kamar ƙunƙuntar gada. Mahaɗin ketarewa a kowane ƙarshe yana haɗa layukan biyu; sashen yana nisa da ƙarshen layin da tsawon mahaɗin ketarewa ɗaya.",
   "rail.hint.crossover": "Danna dogo biyu don sanya mahaɗar dogo.",
   "rail.hint.signal": "Danna dogo don sanya alama. F yana juya alamar da aka zaɓa.",
   "rail.hint.pan": "Ja don matsar da taswira.",
@@ -421,6 +430,7 @@ export const editorsHa = {
   "street.reliabilityFacts": "{mixed} cikin cunkoson babban titi · {lanes} a hanyoyin bas",
   "street.reliabilityDelay": "kusan minti {min} na lokacin tafiya jinkirin cunkoso ne a lokacin cunkoso",
   "street.inTrafficOn": "Cikin cunkoso a {streets}.",
+  "street.directness": "Kai tsaye",
   "street.giveBusLane": "Ba wa waɗannan tituna hanyar bas, ware daga cunkoso, a shafin GIS.",
   "street.untitled": "Layi mara suna",
   "street.mode": "Nau'i",
@@ -443,6 +453,9 @@ export const editorsHa = {
   "street.deletePoint": "Share wuri {n}",
   "street.delete": "Share",
   "street.sideSwitch": "Sauya gefe",
+  "street.stopDesign": "Tsarin tasha",
+  "street.stopDesign.curbside": "A gefen hanya",
+  "street.stopDesign.bay": "Wurin ajiye bas",
   "street.sideAdds": "Yi wa wannan tasha hidima daga ɗayan gefen hanya yana ƙara {length}.",
   "street.sideSaves": "Yi wa wannan tasha hidima daga ɗayan gefen hanya yana rage {length}.",
   "street.backTo1": "komawa wuri 1",

@@ -1,7 +1,8 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { LANGUAGES, useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
-import type { Me, Preferences } from "../session/api";
+import { WEB_LOG_LEVELS, type WebLogLevel } from "../logging/logger";
+import { get, type Me, type Preferences, send } from "../session/api";
 import { CONSOLE_KINDS } from "./messageConsole";
 import { Dialog } from "./Dialog";
 import { BackIcon } from "./icons";
@@ -206,10 +207,124 @@ export function SettingsDialog({
               </div>
             )}
           </div>
+          {preferences.messageConsole !== false && (
+            <LogSettings
+              preferences={preferences}
+              onChange={onChange}
+              admin={user.role === "owner" || user.role === "admin"}
+              csrfToken={me.csrfToken ?? null}
+            />
+          )}
           <p className="mx-4 mt-2 text-xs text-slate-500">{t("settings.savedToAccount")}</p>
         </div>
       )}
     </Dialog>
+  );
+}
+
+/**
+ * Purpose: the console's log settings: whether it shows the log lines of the server and of the web app (off by
+ * default), the web app's log level (saved to the account), and the server's log level, which an administrator
+ * changes for the whole server until it restarts (the same setting as in Administration).
+ */
+function LogSettings({
+  preferences,
+  onChange,
+  admin,
+  csrfToken,
+}: {
+  preferences: Preferences;
+  onChange: (patch: Preferences) => void;
+  admin: boolean;
+  csrfToken: string | null;
+}) {
+  const { t } = useI18n();
+  const on = Boolean(preferences.consoleLogs);
+  const [server, setServer] = useState<{ level: string; startLevel: string; levels: string[] } | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  useEffect(() => {
+    if (!on || !admin) return;
+    let live = true;
+    get<{ level: string; startLevel: string; levels: string[] }>("/api/admin/log-level").then(
+      (r) => live && setServer(r),
+      (e: unknown) => live && setFailed(e instanceof Error ? e.message : String(e)),
+    );
+    return () => {
+      live = false;
+    };
+  }, [on, admin]);
+  const setServerLevel = (level: string) => {
+    if (!csrfToken) return;
+    setFailed(null);
+    send<{ level: string; startLevel: string; levels: string[] }>("PUT", "/api/admin/log-level", csrfToken, {
+      level,
+    }).then(setServer, (e: unknown) => setFailed(e instanceof Error ? e.message : String(e)));
+  };
+  const select = "min-h-9 rounded border border-slate-300 bg-white px-2";
+  const row =
+    "flex min-h-13 flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-4 py-2 last:border-b-0";
+  return (
+    <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+      <Toggle
+        label={t("settings.consoleLogs")}
+        about={t("settings.consoleLogs.about")}
+        on={on}
+        onChange={(v) => onChange({ consoleLogs: v })}
+      />
+      {on && (
+        <>
+          <label className={row}>
+            <span className="flex-1">{t("settings.webLogLevel")}</span>
+            <select
+              className={select}
+              value={preferences.webLogLevel ?? "info"}
+              onChange={(e) => onChange({ webLogLevel: e.target.value as WebLogLevel })}
+            >
+              {WEB_LOG_LEVELS.map((l) => (
+                <option key={l} value={l}>
+                  {l.toUpperCase()}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className={row}>
+            {admin ? (
+              <label className="flex w-full flex-wrap items-center gap-2">
+                <span className="flex-1">{t("admin.logLevel")}</span>
+                <select
+                  className={select}
+                  value={server?.level ?? ""}
+                  disabled={!server}
+                  aria-describedby="settings-server-log-hint"
+                  onChange={(e) => setServerLevel(e.target.value)}
+                >
+                  {!server && <option value="">…</option>}
+                  {(server?.levels ?? []).map((l) => (
+                    <option key={l} value={l}>
+                      {l.toUpperCase()}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <span className="flex-1">{t("admin.logLevel")}</span>
+            )}
+            <p id="settings-server-log-hint" className="w-full text-xs text-slate-500">
+              {admin
+                ? server
+                  ? t("admin.logLevelHint", { start: server.startLevel.toUpperCase() })
+                  : ""
+                : t("settings.serverLogLevel.adminOnly")}
+            </p>
+            {failed && (
+              <p role="alert" className="w-full text-xs text-red-700">
+                {failed}
+              </p>
+            )}
+          </div>
+        </>
+      )}
+    </div>
   );
 }
 

@@ -353,6 +353,15 @@ export const editorsSw = {
     "Bofya nukta ya muunganiko au ramani kuanza, bofya kuongeza nukta, bofya nukta ya muunganiko au bofya mara mbili kumaliza. + / − hubadilisha kiwango.",
   "rail.hint.turnout":
     "Bofya kwenye reli kuweka swichi (makutano mawili kwenye reli mbili), kisha chora tawi.",
+  "rail.hint.branch":
+    "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha kingine; Esc huacha kibadilisha bila tawi.",
+  "rail.single.title": "Sehemu za njia moja",
+  "rail.single.add": "Ongeza sehemu ya njia moja",
+  "rail.single.from": "kutoka (m)",
+  "rail.single.to": "hadi (m)",
+  "rail.single.remove": "Ondoa sehemu hii",
+  "rail.single.hint":
+    "Sehemu ya njia mbili inayojengwa kama njia moja ambayo treni hutumia pande zote mbili, kama daraja jembamba. Kivuko katika kila mwisho huunganisha njia mbili; sehemu hii hukaa umbali wa urefu wa kivuko kutoka miisho ya njia.",
   "rail.hint.crossover": "Bofya kwenye reli mbili kuweka kivuko cha reli.",
   "rail.hint.signal": "Bofya kwenye reli kuweka ishara. F huigeuza ishara iliyochaguliwa.",
   "rail.hint.pan": "Buruta kusogeza ramani.",
@@ -422,6 +431,7 @@ export const editorsSw = {
   "street.reliabilityFacts": "{mixed} katika msongamano wa barabara kuu · {lanes} kwenye njia za basi",
   "street.reliabilityDelay":
     "takriban dakika {min} za muda wa safari ni ucheleweshaji wa msongamano wakati wa kilele",
+  "street.directness": "Unyoofu",
   "street.inTrafficOn": "Katika msongamano kwenye {streets}.",
   "street.giveBusLane":
     "Zipe barabara hizi njia ya basi, iliyotenganishwa na msongamano, kwenye kichupo cha GIS.",
@@ -447,6 +457,9 @@ export const editorsSw = {
   "street.deletePoint": "Futa nukta {n}",
   "street.delete": "Futa",
   "street.sideSwitch": "Badilisha upande",
+  "street.stopDesign": "Muundo wa kituo",
+  "street.stopDesign.curbside": "Kando ya barabara",
+  "street.stopDesign.bay": "Ghuba ya basi",
   "street.sideAdds": "Kuhudumia kituo hiki kutoka kando nyingine kunaongeza {length}.",
   "street.sideSaves": "Kuhudumia kituo hiki kutoka kando nyingine kunaokoa {length}.",
   "street.backTo1": "rudi kwenye nukta 1",

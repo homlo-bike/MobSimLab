@@ -1,6 +1,14 @@
 import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect, useRef } from "react";
 import { deleteElement, kindOf, update, updateSignal } from "./doc";
-import { type Cursor, draftLevel, type LatestRef, type Selection, sigs } from "./editorState";
+import {
+  type Branch,
+  branching,
+  type Cursor,
+  draftLevel,
+  type LatestRef,
+  type Selection,
+  sigs,
+} from "./editorState";
 import { shiftLevel } from "./modes";
 import type { NewTrackOpts, RailTool } from "./railPanelTypes";
 import type { Anchor, Network, Track } from "./types";
@@ -21,6 +29,7 @@ export function useEditorKeys({
   finishLine,
   anchorAt,
   toolChange,
+  branchOf,
 }: {
   latest: LatestRef;
   setDoc: Dispatch<SetStateAction<Network | null>>;
@@ -32,6 +41,8 @@ export function useEditorKeys({
   finishLine: () => void;
   anchorAt: (a: Anchor) => [number, number] | null;
   toolChange: MutableRefObject<(t: RailTool) => void>;
+  /** The turnout the Turnout tool placed last (see `branching`). */
+  branchOf: MutableRefObject<Branch | null>;
 }) {
   // Remade on every render: the key handler reads the latest ones, so it never deletes with an older view.
   const fns = useRef({ finishLine, anchorAt });
@@ -58,8 +69,12 @@ export function useEditorKeys({
         }
         if (ev.key === "Enter") return finishDraft(null);
         if (ev.key === "Escape") {
+          // The branch of a turnout just placed: the turnout stays, and the next click places
+          // another (Damascus test, B097).
+          const br = branching(s.draft, branchOf.current);
           setDraft(null);
           setCursor(null);
+          if (br) toolChange.current("turnout");
           return;
         }
       }
@@ -111,5 +126,5 @@ export function useEditorKeys({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // The refs and state setters are always the same.
-  }, [finishDraft, latest, setCursor, setDoc, setDraft, setSel, setTrackOpts, toolChange]);
+  }, [branchOf, finishDraft, latest, setCursor, setDoc, setDraft, setSel, setTrackOpts, toolChange]);
 }

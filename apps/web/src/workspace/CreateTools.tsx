@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import type { TrafficSide } from "../features/street-setup/lanes";
 import {
   type ComponentProps,
   type Dispatch,
@@ -26,7 +27,6 @@ const StreetLineEditor = lazyNamed(
   () => import("../features/street-lines/StreetLineEditor"),
   "StreetLineEditor",
 );
-const LanesBackdrop = lazyNamed(() => import("../features/street-setup/LanesBackdrop"), "LanesBackdrop");
 const SpanLineEditor = lazyNamed(() => import("../kits/SpanLineEditor"), "SpanLineEditor");
 const WaterRouteEditor = lazyNamed(() => import("../kits/WaterRouteEditor"), "WaterRouteEditor");
 const ZoneEditor = lazyNamed(() => import("../kits/ZoneEditor"), "ZoneEditor");
@@ -49,10 +49,10 @@ export type CreateToolsProps = {
   map: P<typeof StreetLineEditor>["map"];
   panel: P<typeof StreetLinePicker>["panel"];
   preferences: PreferencesDoc | null;
-  setups: P<typeof LanesBackdrop>["setups"];
+  setups: NonNullable<P<typeof StreetLineEditor>["streetSetups"]>;
   delays: P<typeof StreetLineEditor>["delays"];
   streetRules: NonNullable<P<typeof StreetLineEditor>["projectRules"]> & {
-    traffic_side: P<typeof LanesBackdrop>["trafficSide"];
+    traffic_side: TrafficSide;
   };
   savedStreet: P<typeof StreetLinePicker>["lines"];
   /** The street line being edited, or null while the list of lines shows. */
@@ -146,12 +146,6 @@ export function CreateTools({
   }, [savedStreet, pluginSaved]);
   return (
     <>
-      {/* The streets lane by lane, with the GIS tab's setups, faded under the tools from zoom 16. */}
-      {project && drawings.loaded && (
-        <Suspense fallback={null}>
-          <LanesBackdrop map={map} setups={setups} trafficSide={streetRules.traffic_side} />
-        </Suspense>
-      )}
       {project && drawings.loaded && editable && chosen === "street" && editedStreet === null && (
         <StreetLinePicker
           map={map}

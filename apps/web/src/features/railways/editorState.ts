@@ -31,6 +31,20 @@ export function toggleInSelection(
   return more.length ? { id: id!, more } : { id: id! };
 }
 
+/** A turnout the Turnout tool placed, and the track it sits on: its branch is drawn next. */
+export type Branch = { switch: number; track: number };
+
+/**
+ * Purpose: whether the track being drawn is the branch of a turnout the Turnout tool just placed,
+ * with no point yet: the drawing then says so, a click back on the turnout's track places the next
+ * turnout, and Escape keeps the turnout without a branch (Damascus test, B097).
+ * Inputs: the track being drawn and the last turnout the tool placed. Output: that turnout, or null.
+ */
+export function branching(draft: Track | null, branch: Branch | null): Branch | null {
+  if (!draft || !branch || draft.points.length > 0) return null;
+  return draft.start.type === "switch" && draft.start.switch === branch.switch ? branch : null;
+}
+
 /** The point under the cursor while drawing, and the connection there. */
 export type Cursor = { at: [number, number]; conn: ConnectionView | null };
 

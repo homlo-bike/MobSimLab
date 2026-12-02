@@ -392,6 +392,15 @@ export const editorsPl = {
     "Kliknij połączenie lub mapę, aby zacząć, klikaj, aby dodawać punkty, kliknij połączenie lub kliknij dwukrotnie, aby zakończyć. + / − zmienia poziom.",
   "rail.hint.turnout":
     "Kliknij tor, aby umieścić odgałęzienie (lub rozgałęzienie dwutorowe) i narysuj jego ramię.",
+  "rail.hint.branch":
+    "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić kolejny rozjazd; Esc zostawia rozjazd bez odgałęzienia.",
+  "rail.single.title": "Odcinki jednotorowe",
+  "rail.single.add": "Dodaj odcinek jednotorowy",
+  "rail.single.from": "od (m)",
+  "rail.single.to": "do (m)",
+  "rail.single.remove": "Usuń ten odcinek",
+  "rail.single.hint":
+    "Część linii dwutorowej zbudowana jako jeden tor, z którego pociągi korzystają w obu kierunkach, np. wąski most. Przejazd na każdym końcu łączy oba tory; odcinek zachowuje długość przejazdu od końców toru.",
   "rail.hint.crossover": "Kliknij tor dwutorowy, aby umieścić przejazd międzytorowy.",
   "rail.hint.signal": "Kliknij tor, aby umieścić sygnalizator. F odwraca zaznaczony sygnalizator.",
   "rail.hint.pan": "Przeciągnij, aby przesunąć mapę.",
@@ -463,6 +472,7 @@ export const editorsPl = {
   "street.reliabilityFacts": "{mixed} w ogólnym ruchu na głównych ulicach · {lanes} na buspasie",
   "street.reliabilityDelay": "ok. {min} min opóźnienia z powodu ruchu w czasie jazdy w szczycie",
   "street.inTrafficOn": "W ruchu na: {streets}.",
+  "street.directness": "Bezpośredniość",
   "street.giveBusLane": "Nadaj tym ulicom buspas oddzielony od ruchu na karcie GIS.",
   "street.untitled": "Linia bez nazwy",
   "street.mode": "Środek transportu",
@@ -486,6 +496,9 @@ export const editorsPl = {
   "street.deletePoint": "Usuń punkt {n}",
   "street.delete": "Usuń",
   "street.sideSwitch": "Zmień stronę",
+  "street.stopDesign": "Rodzaj przystanku",
+  "street.stopDesign.curbside": "Przy krawężniku",
+  "street.stopDesign.bay": "Zatoka autobusowa",
   "street.sideAdds": "Obsługa tego przystanku z drugiego chodnika dodaje {length}.",
   "street.sideSaves": "Obsługa tego przystanku z drugiego chodnika oszczędza {length}.",
   "street.backTo1": "powrót do punktu 1",

@@ -52,6 +52,8 @@ class PlannedStop:
     first: bool  # the first stop of a trip (the vehicle waits for its departure)
     lane: str
     pos: float
+    #: Pulls into a bus bay off the lane (SUMO ``parking``), so traffic behind it can pass.
+    bay: bool = False
 
 
 @dataclass
@@ -318,6 +320,7 @@ def _stop(
         first=False,
         lane=lane,
         pos=pos,
+        bay=p.get("design") == "bay",
     )
 
 
@@ -572,6 +575,9 @@ def write_transit(
             }
             if s.first or s.kind == "end_stop":
                 st["until"] = f"{s.planned_dep:.1f}"
+            if s.bay:
+                # Off the lane while it stands, so the traffic behind passes the bay.
+                st["parking"] = "true"
             ET.SubElement(el, "stop", st)
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 

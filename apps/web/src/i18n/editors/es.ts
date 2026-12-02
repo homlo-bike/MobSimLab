@@ -356,6 +356,15 @@ export const editorsEs = {
     "Haz clic en un punto de conexión o en el mapa para empezar, haz clic para añadir puntos y haz clic en un punto de conexión o doble clic para terminar. + / − cambian el nivel.",
   "rail.hint.turnout":
     "Haz clic en una vía para colocar un desvío (bifurcación doble en vía doble) y luego dibuja el ramal.",
+  "rail.hint.branch":
+    "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para colocar otro desvío; Esc conserva el desvío sin ramal.",
+  "rail.single.title": "Tramos de vía única",
+  "rail.single.add": "Añadir un tramo de vía única",
+  "rail.single.from": "desde (m)",
+  "rail.single.to": "hasta (m)",
+  "rail.single.remove": "Quitar este tramo",
+  "rail.single.hint":
+    "Parte de la vía doble construida como una sola vía que los trenes usan en ambos sentidos, como un puente estrecho. Un escape en cada extremo une las dos vías; el tramo deja la longitud de un escape libre hasta los extremos de la vía.",
   "rail.hint.crossover": "Haz clic en una vía doble para colocar un escape.",
   "rail.hint.signal": "Haz clic en una vía para colocar una señal. F gira la señal seleccionada.",
   "rail.hint.pan": "Arrastra para mover el mapa.",
@@ -427,6 +436,7 @@ export const editorsEs = {
   "street.reliabilityFacts": "{mixed} en el tráfico de vías principales · {lanes} en carriles bus",
   "street.reliabilityDelay": "unos {min} min del tiempo de recorrido son retraso por tráfico en hora punta",
   "street.inTrafficOn": "En el tráfico en {streets}.",
+  "street.directness": "Directitud",
   "street.giveBusLane": "Dale a estas calles un carril bus separado del tráfico en la pestaña SIG.",
   "street.untitled": "Línea sin nombre",
   "street.mode": "Modo",
@@ -449,6 +459,9 @@ export const editorsEs = {
   "street.deletePoint": "Borrar el punto {n}",
   "street.delete": "Borrar",
   "street.sideSwitch": "Cambiar de lado",
+  "street.stopDesign": "Tipo de parada",
+  "street.stopDesign.curbside": "En el carril",
+  "street.stopDesign.bay": "Bahía de autobús",
   "street.sideAdds": "Atender esta parada desde la otra acera añade {length}.",
   "street.sideSaves": "Atender esta parada desde la otra acera ahorra {length}.",
   "street.backTo1": "vuelta al punto 1",

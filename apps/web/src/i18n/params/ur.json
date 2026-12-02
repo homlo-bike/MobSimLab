@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "رہائشی یا پیدل علاقے میں رفتار (پیدل رفتار)",
     "street.driving_side": "بس، BRT اور ٹرالی بس کے چلنے کی سمت",
     "street.detour_warn_m": "گلی کی لائنیں: انتباہ جب چکر اس سے زیادہ بڑھائے",
+    "street.directness_warn_ratio": "سڑک کی لائنیں: خبردار کریں جب کوئی سمت سیدھے فاصلے سے اتنے گنا زیادہ لمبی ہو",
+    "street.directness_min_m": "سڑک کی لائنیں: سیدھا پن صرف تب جانچیں جب آخری اسٹاپ کم از کم اتنے فاصلے پر ہوں",
     "track.running_side": "نئی دوہری پٹری پر چلنے کی سمت",
     "street.peak_cars_trunk_vph": "شہری ایکسپریس وے پر رش کی کاریں (OSM trunk، trunk_link، motorway_link)، فی گھنٹہ فی سمت، جب منصوبہ نہ بتائے",
     "street.peak_cars_primary_vph": "بنیادی شاہراہ پر رش کی کاریں (OSM primary، primary_link)، فی گھنٹہ فی سمت، جب منصوبہ نہ بتائے",

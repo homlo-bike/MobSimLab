@@ -387,6 +387,15 @@ export const editorsAr = {
   "rail.hint.track":
     "انقر على نقطة اتصال أو على الخريطة للبدء، وانقر لإضافة نقاط، ثم انقر على نقطة اتصال أو انقر نقرًا مزدوجًا للإنهاء. ‎+ / −‎ لتغيير المستوى.",
   "rail.hint.turnout": "انقر على سكة لوضع محوّل (تفرّع مزدوج على السكة المزدوجة)، ثم ارسم الفرع.",
+  "rail.hint.branch":
+    "ارسم الآن فرع المحوّلة الجديدة: انقر حيث يمتد، وانقر نقرًا مزدوجًا للإنهاء. انقر على المسار نفسه مرة أخرى لوضع محوّلة أخرى؛ ويُبقي Esc المحوّلة دون فرع.",
+  "rail.single.title": "مقاطع المسار المفرد",
+  "rail.single.add": "إضافة مقطع مسار مفرد",
+  "rail.single.from": "من (م)",
+  "rail.single.to": "إلى (م)",
+  "rail.single.remove": "إزالة هذا المقطع",
+  "rail.single.hint":
+    "جزء من المسار المزدوج يُبنى مسارًا واحدًا تستخدمه القطارات في الاتجاهين، مثل جسر ضيق. يصل تحويل عابر عند كل طرف بين المسارين، ويبقى المقطع بعيدًا عن طرفي المسار بطول تحويل عابر.",
   "rail.hint.crossover": "انقر على سكة مزدوجة لوضع وصلة عبور.",
   "rail.hint.signal": "انقر على سكة لوضع إشارة. يعكس F اتجاه الإشارة المحددة.",
   "rail.hint.pan": "اسحب لتحريك الخريطة.",
@@ -456,6 +465,7 @@ export const editorsAr = {
   "street.reliabilityFacts": "{mixed} وسط حركة الطرق الرئيسية · {lanes} في مسارات الحافلات",
   "street.reliabilityDelay": "نحو {min} دقيقة من زمن السير تأخير بسبب حركة المرور في الذروة",
   "street.inTrafficOn": "وسط حركة المرور في {streets}.",
+  "street.directness": "الاستقامة",
   "street.giveBusLane": "امنح هذه الشوارع مسارًا للحافلات مفصولًا عن حركة المرور، من تبويب GIS.",
   "street.untitled": "خط بلا اسم",
   "street.mode": "النمط",
@@ -476,6 +486,9 @@ export const editorsAr = {
   "street.deletePoint": "حذف النقطة {n}",
   "street.delete": "حذف",
   "street.sideSwitch": "تبديل الجانب",
+  "street.stopDesign": "تصميم المحطة",
+  "street.stopDesign.curbside": "على حافة الرصيف",
+  "street.stopDesign.bay": "خليج حافلات",
   "street.sideAdds": "خدمة هذه المحطة من الرصيف الآخر تضيف {length}.",
   "street.sideSaves": "خدمة هذه المحطة من الرصيف الآخر توفّر {length}.",
   "street.backTo1": "العودة إلى النقطة 1",

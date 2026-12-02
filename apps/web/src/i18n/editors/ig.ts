@@ -329,6 +329,15 @@ export const editorsIg = {
   "rail.hint.track":
     "Pịa ntụpọ njikọ ma ọ bụ maapụ iji malite, pịa iji tinye ntụpọ, pịa ntụpọ njikọ ma ọ bụ pịa ugboro abụọ iji mechaa. + / − na-agbanwe ọkwa.",
   "rail.hint.turnout": "Pịa ụzọ ígwè iji tinye ihe ntụgharị (njikọ abụọ n'ụzọ ígwè abụọ), wee see alaka ahụ.",
+  "rail.hint.branch":
+    "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ọzọ; Esc na-edebe ihe ntụgharị ahụ na-enweghị alaka.",
+  "rail.single.title": "Akụkụ ụzọ ụgbọ oloko otu",
+  "rail.single.add": "Tinye akụkụ ụzọ ụgbọ oloko otu",
+  "rail.single.from": "site na (m)",
+  "rail.single.to": "ruo (m)",
+  "rail.single.remove": "Wepụ akụkụ a",
+  "rail.single.hint":
+    "Akụkụ nke ụzọ ụgbọ oloko abụọ a rụrụ dị ka otu ụzọ nke ụgbọ oloko na-eji n'akụkụ abụọ, dị ka àkwà mmiri dị warara. Ihe ngafe n'isi ọ bụla na-ejikọ ụzọ abụọ ahụ; akụkụ a na-anọ ogologo otu ihe ngafe site na nsọtụ ụzọ ahụ.",
   "rail.hint.crossover": "Pịa ụzọ ígwè abụọ iji tinye ngafe.",
   "rail.hint.signal": "Pịa ụzọ ígwè iji tinye akara. F na-atụgharị akara a họpụtara.",
   "rail.hint.pan": "Dọkpụ iji bugharịa maapụ.",
@@ -398,6 +407,7 @@ export const editorsIg = {
   "street.reliabilityFacts": "{mixed} n'okporo ụzọ isi jupụtara · {lanes} n'ụzọ bọs",
   "street.reliabilityDelay":
     "ihe dị ka nkeji {min} nke oge njem bụ igbu oge okporo ụzọ jupụtara n'oge ọgbaghara",
+  "street.directness": "Ịdị kwụ ọtọ",
   "street.inTrafficOn": "N'okporo ụzọ jupụtara na {streets}.",
   "street.giveBusLane": "Nye okporo ụzọ ndị a ụzọ bọs, kewapụrụ n'okporo ụzọ jupụtara, na taabụ GIS.",
   "street.untitled": "Ahịrị enweghị aha",
@@ -420,6 +430,9 @@ export const editorsIg = {
   "street.deletePoint": "Hichapụ ntụpọ {n}",
   "street.delete": "Hichapụ",
   "street.sideSwitch": "Gbanwee akụkụ",
+  "street.stopDesign": "Ụdị ebe nkwụsị",
+  "street.stopDesign.curbside": "N'akụkụ ụzọ",
+  "street.stopDesign.bay": "Ọdụ bọs",
   "street.sideAdds": "Ijere ebe nkwụsị a ozi site n'akụkụ ụzọ nke ọzọ na-agbakwunye {length}.",
   "street.sideSaves": "Ijere ebe nkwụsị a ozi site n'akụkụ ụzọ nke ọzọ na-echekwa {length}.",
   "street.backTo1": "laghachi na ntụpọ 1",

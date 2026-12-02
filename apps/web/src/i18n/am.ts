@@ -17,7 +17,9 @@ import { workspaceUiAm } from "./workspace-ui/am";
 import { pluginCodeAm } from "./plugin-code/am";
 import { populationAm } from "./population/am";
 import { resultsAm } from "./results/am";
+import { consoleAm } from "./console/am";
 import { pluginsAm } from "./plugins/am";
+import { mapLayersAm } from "./map-layers/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
 import type { Messages } from "./en";
@@ -502,21 +504,12 @@ export const am: Messages = {
   "map.places": "የተገኙ ቦታዎች",
   "map.searchCredit": "የቦታ ስሞች © የOpenStreetMap አስተዋጽዖ አድራጊዎች፣ በPhoton የተገኙ",
   "map.layers": "የካርታ ንብርብሮች",
-  "map.alwaysShow": "ሁልጊዜ አሳይ",
-  "map.alwaysShowHint": "የትኛውም መሣሪያ ክፍት ቢሆን በእያንዳንዱ የካርታ ትር ላይ ይታያል። ለዚህ ፕሮጀክት በመለያዎ ውስጥ ይቀመጣል።",
-  "map.pin.serviceLines": "የአገልግሎት መስመሮች",
-  "map.pin.tracks": "ሐዲዶች",
-  "map.pin.stations": "ጣቢያዎች",
-  "map.pin.stops": "ፌርማታዎች",
-  "map.pin.streetSetups": "የመንገድ ቅንብሮች",
-  "map.pin.regions": "ክልሎች",
   "map.basemap": "መሠረታዊ ካርታ",
   "map.streetMap": "ካርታ",
   "map.aerial": "የአየር ላይ",
   "map.aerialNote":
     "በአንድ ፒክሰል 10 ሜ ገደማ የሳተላይት ምስሎች፦ የመሬት አጠቃቀምን ለማየት ጥሩ ናቸው፣ ሐዲድ ወይም የመንገድ ጠርዝ ለመሳል በጣም ሻካራ ናቸው።",
   "map.imageryDate": "የምስሉ ቀን",
-  "map.projectLayers": "የፕሮጀክት ንብርብሮች",
   "map.cvd": "የቀለም እይታ ቅድመ እይታ",
   "map.cvd.none": "መደበኛ የቀለም እይታ",
   "map.cvd.protanopia": "ፕሮታኖፒያ (ቀይ ኮኖች የሉም)",
@@ -525,7 +518,6 @@ export const am: Messages = {
   "map.cvd.achromatopsia": "አክሮማቶፕሲያ (ቀለም የለም)",
   "map.cvd.hint":
     "ይህ የቀለም እይታ ያላቸው ሰዎች ካርታውን እንደሚያዩት ያሳያል፤ የመስመር ቀለሞችና ባንዶች መለየት መቻላቸውን ለመፈተሽ። በዚህ የአሳሽ ትር ብቻ ያለ ቅድመ እይታ ነው፤ ወደ ውጭ የሚላኩ ፋይሎች ቀለማቸውን ይይዛሉ።",
-  "map.noLayers": "የሚስሏቸው መስመሮችና ውጤቶች እዚህ ይታያሉ።",
   "map.group.streetLines": "የመንገድ መስመሮች",
   "map.group.railways": "የባቡር መስመሮች",
   "map.group.cableFerry": "የገመድ ተሽከርካሪዎችና ጀልባዎች",
@@ -594,10 +586,12 @@ export const am: Messages = {
   ...pluginCodeAm,
   ...populationAm,
   ...resultsAm,
+  ...consoleAm,
   ...roadAm,
   ...adviceAm,
   ...calendarAm,
   ...pluginsAm,
   ...streetPhotosAm,
+  ...mapLayersAm,
   ...pluginAdminAm,
 };

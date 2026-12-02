@@ -17,7 +17,9 @@ import { workspaceUiHi } from "./workspace-ui/hi";
 import { pluginCodeHi } from "./plugin-code/hi";
 import { populationHi } from "./population/hi";
 import { resultsHi } from "./results/hi";
+import { consoleHi } from "./console/hi";
 import { pluginsHi } from "./plugins/hi";
+import { mapLayersHi } from "./map-layers/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
 import type { Messages } from "./en";
@@ -513,22 +515,12 @@ export const hi: Messages = {
   "map.places": "मिले स्थान",
   "map.searchCredit": "स्थानों के नाम © OpenStreetMap योगदानकर्ता, Photon से खोजे गए",
   "map.layers": "मानचित्र परतें",
-  "map.alwaysShow": "हमेशा दिखाएँ",
-  "map.alwaysShowHint":
-    "कोई भी टूल खुला हो, हर मानचित्र टैब पर दिखता है। इस परियोजना के लिए आपके खाते में सहेजा जाता है।",
-  "map.pin.serviceLines": "सेवा लाइनें",
-  "map.pin.tracks": "ट्रैक",
-  "map.pin.stations": "स्टेशन",
-  "map.pin.stops": "स्टॉप",
-  "map.pin.streetSetups": "सड़क सेटअप",
-  "map.pin.regions": "क्षेत्र",
   "map.basemap": "आधार मानचित्र",
   "map.streetMap": "मानचित्र",
   "map.aerial": "हवाई",
   "map.aerialNote":
     "लगभग 10 मीटर प्रति पिक्सेल की उपग्रह छवियाँ: भूमि उपयोग देखने के लिए अच्छी, पटरी या फुटपाथ किनारे बनाने के लिए बहुत मोटी।",
   "map.imageryDate": "चित्र की तारीख",
-  "map.projectLayers": "परियोजना परतें",
   "map.cvd": "रंग दृष्टि पूर्वावलोकन",
   "map.cvd.none": "सामान्य रंग दृष्टि",
   "map.cvd.protanopia": "प्रोटानोपिया (लाल शंकु नहीं)",
@@ -537,7 +529,6 @@ export const hi: Messages = {
   "map.cvd.achromatopsia": "एक्रोमैटोप्सिया (कोई रंग नहीं)",
   "map.cvd.hint":
     "मानचित्र वैसा दिखाता है जैसा इस रंग दृष्टि वाले लोग देखते हैं, ताकि जाँचा जा सके कि लाइनों के रंग और पट्टियाँ अलग पहचानी जा सकती हैं। केवल इस ब्राउज़र टैब में पूर्वावलोकन; निर्यात अपने रंग बनाए रखते हैं।",
-  "map.noLayers": "आपकी बनाई लाइनें और परिणाम यहाँ दिखते हैं।",
   "map.group.streetLines": "सड़क लाइनें",
   "map.group.railways": "रेलवे",
   "map.group.cableFerry": "केबल कार और फ़ेरी",
@@ -610,10 +601,12 @@ export const hi: Messages = {
   ...pluginCodeHi,
   ...populationHi,
   ...resultsHi,
+  ...consoleHi,
   ...roadHi,
   ...adviceHi,
   ...calendarHi,
   ...pluginsHi,
   ...streetPhotosHi,
+  ...mapLayersHi,
   ...pluginAdminHi,
 };

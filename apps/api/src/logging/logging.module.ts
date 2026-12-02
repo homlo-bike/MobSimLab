@@ -16,6 +16,7 @@ import { AuditService } from "../audit/audit.service";
 import { LogLevelController } from "./log-level.controller";
 import { LogsController } from "./logs.controller";
 import { NestWinstonLogger } from "./nest-logger";
+import { RecentLogs } from "./recent.transport";
 
 /** How often the log partitions are created ahead and old ones dropped. */
 const MAINTAIN_EVERY_MS = 60 * 60 * 1000;
@@ -76,16 +77,22 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
 /**
  * Logging (ADR-0022, 03 §4 `logging`): the Winston logger every module can inject as LOGGER, the Nest adapter
  * that sends Nest's own and every `new Logger()` message through it, the database sink, and the browser log
- * endpoint.
+ * endpoint, and the latest lines for the message console.
  */
 @Global()
 @Module({
   controllers: [LogsController, LogLevelController],
   providers: [
+    { provide: RecentLogs, useFactory: () => new RecentLogs() },
     {
       provide: LOGGER,
-      inject: [APP_CONFIG],
-      useFactory: (config: AppConfig) => createLogger(config.logging ?? { level: "info" }),
+      inject: [APP_CONFIG, RecentLogs],
+      useFactory: (config: AppConfig, recent: RecentLogs) => {
+        const logger = createLogger(config.logging ?? { level: "info" });
+        // The latest lines, for the message console of the web app (GET /api/logs/recent).
+        logger.add(recent);
+        return logger;
+      },
     },
     {
       provide: NestWinstonLogger,

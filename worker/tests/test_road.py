@@ -302,6 +302,8 @@ def test_a_line_runs_out_of_its_depot_and_back_in_traffic(tmp_path: Path) -> Non
     assert replay is not None
     doc = json.loads(gzip.decompress(replay))
     assert doc["version"] == 1 and doc["vehicles"] and doc["frames"] > 1
+    # Each line gives its vehicle's size, so the map can draw the vehicles to scale.
+    assert all(ln["length_m"] > 0 and ln["width_m"] > 0 for ln in doc["lines"])
     assert all(v["slot_out"] is not None for v in doc["vehicles"])
     # Each vehicle's stops: planned departure, arrival, departure, kind; it served them all and came back.
     for v in doc["vehicles"]:
@@ -693,3 +695,22 @@ def test_a_run_gives_the_cars_exhaust_and_counts_conflicts_only_when_asked(tmp_p
     assert c["places"] and c["places"][0]["n"] >= c["places"][-1]["n"]
     assert all(p["kind"] in ("junction", "street") and len(p["lonlat"]) == 2 for p in c["places"])
     assert sum(p["n"] for p in c["places"]) <= c["total"]
+
+
+def test_a_stop_built_as_a_bay_pulls_the_bus_off_the_lane(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    ln = line(0, "battery")
+    for p in ln["points"]:
+        if p["kind"] == "stop":
+            p["design"] = "bay"
+    scenario = {**SCENARIO, "lines": [ln], "depots": [depot()]}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    # The bus's stops at the bay are off the lane (SUMO parking).
+    assert 'parking="true"' in (tmp_path / "transit.rou.xml").read_text()
+    ln_out = result["lines"][0]
+    assert ln_out["problem"] is None and ln_out["trips_run"] == ln_out["trips"] > 0

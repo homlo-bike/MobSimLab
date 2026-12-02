@@ -330,6 +330,15 @@ export const editorsJa = {
   "rail.hint.track":
     "接続点または地図をクリックして開始し、クリックで点を追加、接続点のクリックかダブルクリックで終了します。+ / − で階層を変更します。",
   "rail.hint.turnout": "線路をクリックして分岐（複線では両渡り分岐）を配置し、分岐線を描きます。",
+  "rail.hint.branch":
+    "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると次の分岐を配置し、Esc で分岐線なしの分岐を残します。",
+  "rail.single.title": "単線区間",
+  "rail.single.add": "単線区間を追加",
+  "rail.single.from": "始点 (m)",
+  "rail.single.to": "終点 (m)",
+  "rail.single.remove": "この区間を削除",
+  "rail.single.hint":
+    "複線のうち、列車が両方向に使う1本の線路として造る部分です（狭い橋など）。両端の渡り線で2本の線路を結びます。区間は線路の端から渡り線1つ分の長さを空けます。",
   "rail.hint.crossover": "複線をクリックして渡り線を配置します。",
   "rail.hint.signal": "線路をクリックして信号機を配置します。F で選択中の信号機の向きを反転します。",
   "rail.hint.pan": "ドラッグで地図を移動します。",
@@ -399,6 +408,7 @@ export const editorsJa = {
   "street.reliabilityFacts": "幹線道路の一般交通 {mixed} · バスレーン {lanes}",
   "street.reliabilityDelay": "ピーク時の所要時間に約 {min} 分の渋滞遅延",
   "street.inTrafficOn": "{streets} で一般交通と混在。",
+  "street.directness": "直行性",
   "street.giveBusLane": "GIS タブで、これらの道路に一般交通から分離したバスレーンを設定してください。",
   "street.untitled": "名称未設定の系統",
   "street.mode": "モード",
@@ -419,6 +429,9 @@ export const editorsJa = {
   "street.deletePoint": "点 {n} を削除",
   "street.delete": "削除",
   "street.sideSwitch": "反対側へ",
+  "street.stopDesign": "停留所の形式",
+  "street.stopDesign.curbside": "車線上",
+  "street.stopDesign.bay": "バスベイ",
   "street.sideAdds": "この停留所を反対側の歩道から扱うと {length} 長くなります。",
   "street.sideSaves": "この停留所を反対側の歩道から扱うと {length} 短くなります。",
   "street.backTo1": "点 1 に戻る",

@@ -17,7 +17,9 @@ import { workspaceUiRu } from "./workspace-ui/ru";
 import { pluginCodeRu } from "./plugin-code/ru";
 import { populationRu } from "./population/ru";
 import { resultsRu } from "./results/ru";
+import { consoleRu } from "./console/ru";
 import { pluginsRu } from "./plugins/ru";
+import { mapLayersRu } from "./map-layers/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
 import type { Messages } from "./en";
@@ -517,22 +519,12 @@ export const ru: Messages = {
   "map.places": "Найденные места",
   "map.searchCredit": "Названия мест © участники OpenStreetMap, найдены с помощью Photon",
   "map.layers": "Слои карты",
-  "map.alwaysShow": "Показывать всегда",
-  "map.alwaysShowHint":
-    "Видно на каждой вкладке с картой, какой бы инструмент ни был открыт. Сохраняется в вашей учётной записи для этого проекта.",
-  "map.pin.serviceLines": "Маршруты",
-  "map.pin.tracks": "Пути",
-  "map.pin.stations": "Станции",
-  "map.pin.stops": "Остановки",
-  "map.pin.streetSetups": "Настройки улиц",
-  "map.pin.regions": "Районы",
   "map.basemap": "Подложка",
   "map.streetMap": "Карта",
   "map.aerial": "Аэроснимок",
   "map.aerialNote":
     "Спутниковые снимки около 10 м на пиксель: подходят, чтобы видеть землепользование, но слишком грубые, чтобы рисовать пути или бордюры.",
   "map.imageryDate": "Дата снимка",
-  "map.projectLayers": "Слои проекта",
   "map.cvd": "Просмотр цветового зрения",
   "map.cvd.none": "Обычное цветовое зрение",
   "map.cvd.protanopia": "Протанопия (нет красных колбочек)",
@@ -541,7 +533,6 @@ export const ru: Messages = {
   "map.cvd.achromatopsia": "Ахроматопсия (без цветов)",
   "map.cvd.hint":
     "Показывает карту так, как её видят люди с таким цветовым зрением, чтобы проверить, различимы ли цвета линий и полос. Только предварительный просмотр в этой вкладке; при экспорте цвета сохраняются.",
-  "map.noLayers": "Здесь появятся нарисованные линии и результаты.",
   "map.group.streetLines": "Уличные линии",
   "map.group.railways": "Железные дороги",
   "map.group.cableFerry": "Канатные дороги и паромы",
@@ -615,10 +606,12 @@ export const ru: Messages = {
   ...pluginCodeRu,
   ...populationRu,
   ...resultsRu,
+  ...consoleRu,
   ...roadRu,
   ...adviceRu,
   ...calendarRu,
   ...pluginsRu,
   ...streetPhotosRu,
+  ...mapLayersRu,
   ...pluginAdminRu,
 };

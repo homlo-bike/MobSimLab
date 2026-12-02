@@ -360,6 +360,15 @@ export const editorsZu = {
     "Chofoza iphoyinti lokuxhuma noma imephu ukuze uqale, chofoza ukuze wengeze amaphoyinti, chofoza iphoyinti lokuxhuma noma uchofoze kabili ukuze uqede. + / − kushintsha izinga.",
   "rail.hint.turnout":
     "Chofoza ujantshi ukuze ubeke isishintshi (ukuhlangana okuphindwe kabili kujantshi ophindwe kabili), bese udweba igatsha.",
+  "rail.hint.branch":
+    "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke esinye isishintshi; u-Esc ugcina isishintshi singenalo igatsha.",
+  "rail.single.title": "Izingxenye zomzila owodwa",
+  "rail.single.add": "Engeza ingxenye yomzila owodwa",
+  "rail.single.from": "kusuka (m)",
+  "rail.single.to": "kuya (m)",
+  "rail.single.remove": "Susa le ngxenye",
+  "rail.single.hint":
+    "Ingxenye yomzila ophindiwe eyakhiwa njengomzila owodwa izitimela ezisebenzisa ezinhlangothini zombili, njengebhuloho elincane. Isiwela ekugcineni ngakunye sixhuma imizila emibili; ingxenye ihlala ibanga lobude besiwela elilodwa ukusuka emaphethelweni omzila.",
   "rail.hint.crossover": "Chofoza ujantshi ophindwe kabili ukuze ubeke isiwela.",
   "rail.hint.signal": "Chofoza ujantshi ukuze ubeke isiginali. U-F uphendula isiginali ekhethiwe.",
   "rail.hint.pan": "Donsa ukuze uhambise imephu.",
@@ -433,6 +442,7 @@ export const editorsZu = {
   "street.reliabilityFacts": "{mixed} esiminyaminyeni somgwaqo omkhulu · {lanes} emizileni yamabhasi",
   "street.reliabilityDelay":
     "cishe imizuzu engu-{min} yesikhathi sohambo ukubambezeleka kwesiminyaminya ngesikhathi esiphezulu",
+  "street.directness": "Ukuqonda",
   "street.inTrafficOn": "Esiminyaminyeni ku-{streets}.",
   "street.giveBusLane": "Nikeza le migwaqo umzila webhasi, ohlukaniswe nesiminyaminya, kuthebhu ye-GIS.",
   "street.untitled": "Umugqa ongenasihloko",
@@ -458,6 +468,9 @@ export const editorsZu = {
   "street.deletePoint": "Susa iphoyinti {n}",
   "street.delete": "Susa",
   "street.sideSwitch": "Shintsha uhlangothi",
+  "street.stopDesign": "Uhlobo lwesitobhi",
+  "street.stopDesign.curbside": "Eceleni komgwaqo",
+  "street.stopDesign.bay": "Isikhala sebhasi",
   "street.sideAdds": "Ukusebenzela lesi siteshi usuka kolunye uhlangothi lwendlela kwengeza {length}.",
   "street.sideSaves": "Ukusebenzela lesi siteshi usuka kolunye uhlangothi lwendlela konga {length}.",
   "street.backTo1": "buyela ephoyintini 1",

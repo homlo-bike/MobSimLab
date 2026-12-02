@@ -17,7 +17,9 @@ import { workspaceUiSw } from "./workspace-ui/sw";
 import { pluginCodeSw } from "./plugin-code/sw";
 import { populationSw } from "./population/sw";
 import { resultsSw } from "./results/sw";
+import { consoleSw } from "./console/sw";
 import { pluginsSw } from "./plugins/sw";
+import { mapLayersSw } from "./map-layers/sw";
 import { streetPhotosSw } from "./street-photos/sw";
 import { pluginAdminSw } from "./plugin-admin/sw";
 import type { Messages } from "./en";
@@ -514,22 +516,12 @@ export const sw: Messages = {
   "map.places": "Maeneo yaliyopatikana",
   "map.searchCredit": "Majina ya maeneo © wachangiaji wa OpenStreetMap, yamepatikana kwa Photon",
   "map.layers": "Tabaka za ramani",
-  "map.alwaysShow": "Onyesha kila wakati",
-  "map.alwaysShowHint":
-    "Huonekana kwenye kila kichupo cha ramani, zana yoyote ikiwa wazi. Huhifadhiwa kwenye akaunti yako kwa mradi huu.",
-  "map.pin.serviceLines": "Njia za huduma",
-  "map.pin.tracks": "Reli",
-  "map.pin.stations": "Vituo",
-  "map.pin.stops": "Vituo vya kusimama",
-  "map.pin.streetSetups": "Mipangilio ya mitaa",
-  "map.pin.regions": "Maeneo",
   "map.basemap": "Ramani ya msingi",
   "map.streetMap": "Ramani",
   "map.aerial": "Angani",
   "map.aerialNote":
     "Picha za setilaiti za takriban mita 10 kwa pikseli: nzuri kuona matumizi ya ardhi, hafifu mno kuchora reli au kingo za barabara.",
   "map.imageryDate": "Tarehe ya picha",
-  "map.projectLayers": "Tabaka za mradi",
   "map.cvd": "Hakikisho la uonaji wa rangi",
   "map.cvd.none": "Uonaji wa rangi wa kawaida",
   "map.cvd.protanopia": "Protanopia (hakuna koni nyekundu)",
@@ -538,7 +530,6 @@ export const sw: Messages = {
   "map.cvd.achromatopsia": "Akromatopsia (hakuna rangi)",
   "map.cvd.hint":
     "Huonyesha ramani jinsi watu wenye uonaji huu wa rangi wanavyoiona, ili kukagua kama rangi za njia na bendi zinatofautishika. Ni hakikisho katika kichupo hiki cha kivinjari tu; faili zinazohamishwa hubaki na rangi zake.",
-  "map.noLayers": "Njia na matokeo unayochora huonekana hapa.",
   "map.group.streetLines": "Njia za barabarani",
   "map.group.railways": "Reli",
   "map.group.cableFerry": "Magari ya kamba na vivuko",
@@ -612,10 +603,12 @@ export const sw: Messages = {
   ...pluginCodeSw,
   ...populationSw,
   ...resultsSw,
+  ...consoleSw,
   ...roadSw,
   ...adviceSw,
   ...calendarSw,
   ...pluginsSw,
   ...streetPhotosSw,
+  ...mapLayersSw,
   ...pluginAdminSw,
 };

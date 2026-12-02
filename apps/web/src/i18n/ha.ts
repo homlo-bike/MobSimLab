@@ -17,7 +17,9 @@ import { workspaceUiHa } from "./workspace-ui/ha";
 import { pluginCodeHa } from "./plugin-code/ha";
 import { populationHa } from "./population/ha";
 import { resultsHa } from "./results/ha";
+import { consoleHa } from "./console/ha";
 import { pluginsHa } from "./plugins/ha";
+import { mapLayersHa } from "./map-layers/ha";
 import { streetPhotosHa } from "./street-photos/ha";
 import { pluginAdminHa } from "./plugin-admin/ha";
 import type { Messages } from "./en";
@@ -515,22 +517,12 @@ export const ha: Messages = {
   "map.places": "Wuraren da aka samu",
   "map.searchCredit": "Sunayen wurare © masu ba da gudummawa ga OpenStreetMap, an samo su da Photon",
   "map.layers": "Matakan taswira",
-  "map.alwaysShow": "Nuna koyaushe",
-  "map.alwaysShowHint":
-    "Ana nunawa a kowane shafin taswira, ko wane kayan aiki ne a buɗe. Ana adana shi a asusunka don wannan aikin.",
-  "map.pin.serviceLines": "Layukan sabis",
-  "map.pin.tracks": "Hanyoyin dogo",
-  "map.pin.stations": "Tashoshi",
-  "map.pin.stops": "Tashoshin tsayawa",
-  "map.pin.streetSetups": "Saitin tituna",
-  "map.pin.regions": "Yankuna",
   "map.basemap": "Taswirar tushe",
   "map.streetMap": "Taswira",
   "map.aerial": "Daga sama",
   "map.aerialNote":
     "Hotunan tauraron dan adam kusan mita 10 a kowane pikisel: suna da kyau don ganin amfani da ƙasa, sun yi kauri sosai don zana layin dogo ko gefen titi.",
   "map.imageryDate": "Ranar hoton",
-  "map.projectLayers": "Matakan aikin",
   "map.cvd": "Samfotin ganin launi",
   "map.cvd.none": "Ganin launi na al’ada",
   "map.cvd.protanopia": "Protanopia (babu mazugan ja)",
@@ -539,7 +531,6 @@ export const ha: Messages = {
   "map.cvd.achromatopsia": "Achromatopsia (babu launi)",
   "map.cvd.hint":
     "Yana nuna taswira yadda masu irin wannan ganin launi suke ganinta, don duba ko ana iya bambance launukan layuka da ɗamara. Samfoti ne a wannan shafin burauza kawai; fayilolin da aka fitar suna riƙe launukansu.",
-  "map.noLayers": "Layukan da sakamakon da kuka zana suna bayyana a nan.",
   "map.group.streetLines": "Layukan titi",
   "map.group.railways": "Layin dogo",
   "map.group.cableFerry": "Motocin igiya da jiragen ruwa",
@@ -613,10 +604,12 @@ export const ha: Messages = {
   ...pluginCodeHa,
   ...populationHa,
   ...resultsHa,
+  ...consoleHa,
   ...roadHa,
   ...adviceHa,
   ...calendarHa,
   ...pluginsHa,
   ...streetPhotosHa,
+  ...mapLayersHa,
   ...pluginAdminHa,
 };

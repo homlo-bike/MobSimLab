@@ -1,15 +1,19 @@
 import {
   BadRequestException,
+  Body,
   Controller,
   Get,
   Header,
   HttpException,
   Param,
+  Post,
   Query,
   Req,
+  Res,
   Optional,
   UseInterceptors,
 } from "@nestjs/common";
+import { z } from "zod";
 import type { MslRequest } from "../auth/session.service";
 import type { DataSource } from "../projects/data-cache";
 import { OverpassError } from "../gateway/overpass.client";
@@ -20,6 +24,8 @@ import { Requires } from "../iam/requires";
 import { NoStoreOnError } from "./no-store-on-error";
 import { EMPTY_OSM_XML, StreetNetworkService, TILE_ZOOM } from "./street-network.service";
 import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
+import { buildingClashes, clashBody, MAX_TILES, NEAR_M, TOUCH_M, tilesFor } from "./building-clashes";
+import type { BuildingFootprint } from "./street-network.service";
 
 /**
  * Street tiles for the map editor. Read-only public OSM data, but members only: each uncached tile
@@ -28,6 +34,8 @@ import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
  */
 /** The railway overview answers boxes up to this many degrees a side (a country such as Syria). */
 const RAIL_OVERVIEW_SPAN_DEG = 12;
+/** Largest street overview box: a view at zoom 13 on a wide screen, with room to spare. */
+const STREET_OVERVIEW_SPAN_DEG = 1;
 
 @Controller("api/street-network")
 @UseInterceptors(NoStoreOnError)
@@ -148,6 +156,33 @@ export class StreetNetworkController {
   }
 
   /**
+   * Purpose: the streets of the project's OpenStreetMap import inside a box as OSM XML, for the street lines every
+   * map tab draws from zoom 13 to 16: one answer for the view instead of a street tile per zoom-14 tile.
+   * Inputs: `bbox=west,south,east,north`, at most STREET_OVERVIEW_SPAN_DEG a side; `?project=` (read access
+   * checked). Output: `application/xml`; 204 without an import holding the whole box (read the street tiles then);
+   * 400 for an invalid box.
+   */
+  @Get("street-overview")
+  @Requires("instance.read")
+  @Header("Content-Type", "application/xml; charset=utf-8")
+  @Header("Cache-Control", "private, max-age=3600")
+  async streetOverview(
+    @Query("bbox") bbox: string | undefined,
+    @Query("project") project: string | undefined,
+    @Req() req: MslRequest,
+    @Res({ passthrough: true }) res: { status(code: number): unknown },
+  ): Promise<string> {
+    const b = parseBbox(bbox, STREET_OVERVIEW_SPAN_DEG);
+    const projectId = await this.gate?.readable(req, project);
+    const xml = await this.streets.streetOverview(b, projectId);
+    if (xml === null) {
+      res.status(204);
+      return "";
+    }
+    return xml;
+  }
+
+  /**
    * Purpose: the existing railways of the project's OpenStreetMap import inside a box, simplified, for the railway
    * design tool's overview when the map is zoomed out past where it loads railway tiles: a GeoJSON FeatureCollection
    * with `covered` (false without an import there). Inputs: `bbox=west,south,east,north`, at most
@@ -192,6 +227,49 @@ export class StreetNetworkController {
         throw new HttpException("OpenStreetMap buildings are unavailable right now", e.status);
       throw e;
     }
+  }
+
+  /**
+   * Purpose: the buildings the project's infrastructure comes near, touches or runs through (map helper layer
+   * "Buildings near infrastructure"), worked out here from the OSM buildings under it.
+   * Inputs: JSON `{items: [{kind: "line" | "point" | "route", level: "below" | "street" | "above", coords}], near_m?}`
+   * (building-clashes.ts) and `?project=` for the project's import. Output: a GeoJSON FeatureCollection of the
+   * buildings with `clash` ("through", "touching", "under" or "near"), and `truncated` when the items span more
+   * than MAX_TILES tiles (only the first are read). 400 for a malformed body, 502/504 when OSM is unavailable.
+   */
+  @Post("building-clashes")
+  @Requires("instance.read")
+  @Header("Cache-Control", "no-store")
+  async buildingClashes(
+    @Body() body: unknown,
+    @Query("project") project: string | undefined,
+    @Req() req: MslRequest,
+  ) {
+    const parsed = clashBody.safeParse(body);
+    if (!parsed.success) throw new BadRequestException(z.prettifyError(parsed.error));
+    const { items } = parsed.data;
+    const near = parsed.data.near_m ?? NEAR_M;
+    const projectId = await this.gate?.readable(req, project);
+    const all = tilesFor(items, near + TOUCH_M);
+    const tiles = all.slice(0, MAX_TILES);
+    const buildings: BuildingFootprint[] = [];
+    try {
+      // A few tiles at a time: uncached tiles each cost an Overpass request.
+      for (let i = 0; i < tiles.length; i += 6)
+        await Promise.all(
+          tiles.slice(i, i + 6).map(async (key) => {
+            const [x, y] = key.split("/").map(Number) as [number, number];
+            if (await this.main(projectId, x, y)) return;
+            const json = await this.streets.buildingTile(x, y, projectId);
+            buildings.push(...(JSON.parse(json) as { buildings: BuildingFootprint[] }).buildings);
+          }),
+        );
+    } catch (e) {
+      if (e instanceof OverpassError)
+        throw new HttpException("OpenStreetMap buildings are unavailable right now", e.status);
+      throw e;
+    }
+    return { ...buildingClashes(items, buildings, near), truncated: all.length > tiles.length };
   }
 
   /**

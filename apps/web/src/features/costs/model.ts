@@ -140,6 +140,8 @@ export interface LineSummary {
   /** Vehicle- or train-hours and km per year. */
   hoursPerYear: number;
   kmPerYear: number;
+  /** Vehicle- or train-hours on a weekday (0 without service). */
+  hoursPerWeekday?: number;
 }
 
 export interface Estimate {
@@ -613,6 +615,7 @@ export function estimate(input: EstimateInput): Estimate {
           fleet: 0,
           hoursPerYear: 0,
           kmPerYear: 0,
+          hoursPerWeekday: 0,
         });
         continue;
       }
@@ -637,6 +640,7 @@ export function estimate(input: EstimateInput): Estimate {
         fleet: fleet[1] * units,
         hoursPerYear: trainHours[1],
         kmPerYear: trainKm[1],
+        hoursPerWeekday: (r.trips * runS) / 3600,
       });
       const vehicleRate = mul(v("cost.vehicle_per_train_m", mode), market * 1e6 * trainM);
       items.push({
@@ -709,7 +713,8 @@ export function estimate(input: EstimateInput): Estimate {
     // A small tolerance keeps 20 × 1.15 at 23, not 24 (as the vehicle blocks' fleet).
     const fleet = spare.map((s) => Math.ceil(vehicles * (1 + s) - 1e-9)) as Triple;
     // Vehicle-hours a weekday from the line's own service day: peak and off-peak headways, first to last.
-    const vehHours = mul(days, vehicles > 0 ? dayService(timing, stats.cycleMin).vehicleHours : 0);
+    const weekdayHours = vehicles > 0 ? dayService(timing, stats.cycleMin).vehicleHours : 0;
+    const vehHours = mul(days, weekdayHours);
     const kmh = stats.cycleMin > 0 ? l.view.length_m / 1000 / (stats.cycleMin / 60) : 0;
     lines.push({
       id,
@@ -721,6 +726,7 @@ export function estimate(input: EstimateInput): Estimate {
       fleet: fleet[1],
       hoursPerYear: vehHours[1],
       kmPerYear: vehHours[1] * kmh,
+      hoursPerWeekday: weekdayHours,
     });
     add(
       "stations",
@@ -855,6 +861,7 @@ export function estimate(input: EstimateInput): Estimate {
       inService: r.inService,
       fleet: r.fleet,
       hoursPerYear: days[1] * r.cabinHoursPerDay,
+      hoursPerWeekday: r.cabinHoursPerDay,
       kmPerYear: days[1] * r.cabinKmPerDay,
     });
     const rope = { id, mode, context: r.system };
@@ -912,6 +919,7 @@ export function estimate(input: EstimateInput): Estimate {
       inService: f.inService,
       fleet: f.fleet,
       hoursPerYear: days[1] * f.vesselHoursPerDay,
+      hoursPerWeekday: f.vesselHoursPerDay,
       kmPerYear: days[1] * f.vesselKmPerDay,
     });
     pluginItem(

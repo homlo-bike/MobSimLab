@@ -76,6 +76,7 @@ import { sameAnchor } from "../src/features/railways/editorState";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { consoleText, withConsole } from "./console";
+import { ChecksProvider } from "../src/shell/checks";
 import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
@@ -2306,6 +2307,166 @@ describe("Railway editor", () => {
     // A double-click that ended a track does not start the next one with its second click.
     click([at[0] + 0.004, at[1] + 0.002], 2);
     expect(screen.queryByText(/Drawing track/)).toBeNull();
+  });
+
+  it("places the next turnout on a click back on the track, and Escape keeps a turnout without a branch (B097)", async () => {
+    const base = twoStations();
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(base, { type: "station", station: 1, end: 1, tracks: [1] }, opts),
+          id: 10,
+          end: { type: "station", station: 2, end: 0, tracks: [1] },
+        },
+      ],
+    };
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    // Track 10 is under the pointer wherever it is.
+    const m = map as unknown as { getLayer: () => unknown; queryRenderedFeatures: () => unknown[] };
+    m.getLayer = () => ({});
+    m.queryRenderedFeatures = () => [{ properties: { ref: 10 } }];
+    render(
+      withConsole(
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={saved}
+          onDocChange={onDocChange}
+        />,
+      ),
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    const north = (m: number): [number, number] => [ORIGIN[0], ORIGIN[1] + m / 111_000];
+    const click = (ll: [number, number]) =>
+      act(() =>
+        handlers.get("click")!({
+          lngLat: { lng: ll[0], lat: ll[1] },
+          point: project(ll),
+          originalEvent: { detail: 1 },
+        }),
+      );
+    const doc = () => onDocChange.mock.lastCall![0] as Network;
+    click(north(500));
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    // The drawing says the branch comes next, and how to place another turnout instead.
+    await waitFor(() => expect(consoleText()).toMatch(/draw the new turnout's branch/));
+    click(north(800));
+    await waitFor(() => expect(doc().switches).toHaveLength(2));
+    expect(doc().tracks).toHaveLength(1);
+    // Escape keeps the second turnout, without a branch, and the Turnout tool for the next one.
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /^Turnout/ }).getAttribute("aria-pressed")).toBe("true"),
+    );
+    expect(doc().switches).toHaveLength(2);
+    expect(doc().tracks).toHaveLength(1);
+  });
+
+  it("keeps the console's checks of the drawing while a track is drawn (B098)", async () => {
+    const base = twoStations();
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(base, { type: "station", station: 1, end: 1, tracks: [1] }, opts),
+          id: 10,
+          end: { type: "station", station: 2, end: 0, tracks: [1] },
+        },
+      ],
+    };
+    const { map, handlers } = fakeMap();
+    render(
+      <ChecksProvider>
+        {withConsole(
+          <RailwayEditor
+            map={map}
+            fetchTile={() => Promise.reject(new Error("offline"))}
+            loadEngine={loadRailEngine}
+            initial={saved}
+          />,
+        )}
+      </ChecksProvider>,
+    );
+    const bell = () => screen.getByRole("tab", { name: /^Checks/ }).getAttribute("aria-label") ?? "";
+    await waitFor(() => expect(bell()).toMatch(/Checks: 0 errors/));
+    fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    const at = (east: number, north: number): [number, number] => [
+      ORIGIN[0] + east / (111_000 * Math.cos((ORIGIN[1] * Math.PI) / 180)),
+      ORIGIN[1] + north / 111_000,
+    ];
+    const ev = (ll: [number, number]) => ({
+      lngLat: { lng: ll[0], lat: ll[1] },
+      point: project(ll),
+      originalEvent: { detail: 1 },
+    });
+    act(() => handlers.get("click")!(ev(at(0, 500))));
+    await screen.findByText(/Drawing track/);
+    // The pointer where the branch turns too sharply: the track being drawn has errors of its own.
+    act(() => handlers.get("mousemove")!(ev(at(60, 560))));
+    await act(async () => await new Promise((r) => setTimeout(r, 1000)));
+    expect(bell()).toMatch(/Checks: 0 errors/);
+  });
+
+  it("adds a single-track stretch to a double track, built without its second track there (B091)", async () => {
+    const net = emptyNetwork("tram", ORIGIN);
+    const t0 = newTrack(
+      net,
+      { type: "free", x: -1000, y: 0 },
+      { tracks: 2, level: "street", power: "auto", use: "running" },
+    );
+    const saved: Network = { ...net, tracks: [{ ...t0, end: { type: "free", x: 1000, y: 0 } }] };
+    const id = saved.tracks[0]!.id;
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    const m = map as unknown as { getLayer: () => unknown; queryRenderedFeatures: () => unknown[] };
+    m.getLayer = () => ({});
+    m.queryRenderedFeatures = () => [{ properties: { ref: id } }];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(onDocChange).toHaveBeenLastCalledWith(saved));
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
+    fireEvent.click(await screen.findByRole("button", { name: "Add a single-track stretch" }));
+    const doc = () => onDocChange.mock.lastCall![0] as Network;
+    await waitFor(() => expect(doc().tracks[0]!.single).toHaveLength(1));
+    const [a, b] = doc().tracks[0]!.single![0]!;
+    expect(b - a).toBeGreaterThan(500);
+    // The engine builds it with one track along the stretch: less track than twice the route.
+    const e = await loadRailEngine();
+    const v = e.build(doc(), null);
+    e.dispose();
+    expect(v.counts.errors).toBe(0);
+    expect(v.counts.track_km).toBeLessThan(2 * v.counts.route_km - (b - a) / 1000 + 0.01);
+    // Removed again, the track has none.
+    fireEvent.click(screen.getByRole("button", { name: "Remove this stretch" }));
+    await waitFor(() => expect(doc().tracks[0]!.single).toBeUndefined());
   });
 
   it("keeps the tool and the map view when undo opens the editor again", async () => {

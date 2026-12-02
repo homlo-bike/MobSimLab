@@ -355,6 +355,15 @@ export const editorsPt = {
     "Clique em um ponto de conexão ou no mapa para começar, clique para adicionar pontos e clique em um ponto de conexão ou dê um duplo clique para concluir. + / − mudam o nível.",
   "rail.hint.turnout":
     "Clique em uma via para colocar um AMV (bifurcação dupla em via dupla) e depois desenhe o ramal.",
+  "rail.hint.branch":
+    "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para colocar outro; Esc mantém o aparelho sem ramal.",
+  "rail.single.title": "Trechos de via única",
+  "rail.single.add": "Adicionar um trecho de via única",
+  "rail.single.from": "de (m)",
+  "rail.single.to": "até (m)",
+  "rail.single.remove": "Remover este trecho",
+  "rail.single.hint":
+    "Parte da via dupla construída como uma só via que os comboios usam nos dois sentidos, como uma ponte estreita. Uma comunicação em cada extremo liga as duas vias; o trecho fica a um comprimento de comunicação das pontas da via.",
   "rail.hint.crossover": "Clique em uma via dupla para colocar um travessão.",
   "rail.hint.signal": "Clique em uma via para colocar um sinal. F inverte o sentido do sinal selecionado.",
   "rail.hint.pan": "Arraste para mover o mapa.",
@@ -427,6 +436,7 @@ export const editorsPt = {
   "street.reliabilityFacts": "{mixed} no trânsito de vias principais · {lanes} em faixas de ônibus",
   "street.reliabilityDelay": "cerca de {min} min do tempo de percurso são atraso no trânsito no pico",
   "street.inTrafficOn": "No trânsito em {streets}.",
+  "street.directness": "Retidão",
   "street.giveBusLane": "Dê a essas ruas uma faixa de ônibus separada do trânsito, na aba SIG.",
   "street.untitled": "Linha sem nome",
   "street.mode": "Modo",
@@ -448,6 +458,9 @@ export const editorsPt = {
   "street.deletePoint": "Excluir o ponto {n}",
   "street.delete": "Excluir",
   "street.sideSwitch": "Mudar de lado",
+  "street.stopDesign": "Tipo de paragem",
+  "street.stopDesign.curbside": "Junto ao passeio",
+  "street.stopDesign.bay": "Baía de autocarro",
   "street.sideAdds": "Servir esta paragem a partir do outro passeio acrescenta {length}.",
   "street.sideSaves": "Servir esta paragem a partir do outro passeio poupa {length}.",
   "street.backTo1": "volta ao ponto 1",

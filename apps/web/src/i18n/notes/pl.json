@@ -1215,6 +1215,8 @@
     "00f8dc73": "Levinson i współpracownicy, Fundamentals of Transportation, 4.1 Transit demand, s. 106, podają +0,5 dla częstotliwości usługi, obok −0,3 dla opłaty. Dolna i górna wartość to oszacowanie rozrzutu, nie odczytane ze źródła (TCRP Report 95 to źródło pierwotne do przeczytania). Linia, której odjazdy w dzień roboczy zmieniły się od przebiegu modelu popytu, dostaje swoją liczbę pasażerów × (odjazdy teraz / odjazdy w przebiegu) ^ elastyczność, aż model popytu zostanie uruchomiony ponownie.",
     "f540908e": "Dwa tory w odstępie około 4 m, ich skrajnia, odwodnienie, ogrodzenia i droga serwisowa po jednej stronie: około 12–15 m na terenie płaskim, więcej przy nasypach lub wykopach. Liczone tylko na torach, które planista oznaczy jako wymagające wykupu gruntu, i nie w tunelach ani na mostach.",
     "c206aff8": "Jeden tor z jego skrajnią, odwodnieniem, ogrodzeniami i drogą serwisową: około 4 m mniej niż tor dwutorowy.",
-    "cab2a156": "Kim et al. (2020, s. 5): odszkodowanie za budowle wynosi w studiach wykonalności około 10–20 % ponad koszt gruntu."
+    "cab2a156": "Kim et al. (2020, s. 5): odszkodowanie za budowle wynosi w studiach wykonalności około 10–20 % ponad koszt gruntu.",
+    "a7098af0": "Bezpośredniość trasy: długość kierunku między krańcówkami podzielona przez odległość w linii prostej. Wytyczne dla sieci autobusowych zwykle utrzymują trasy poniżej ok. 1,3–1,4 tej odległości; sama siatka ulic daje ok. 1,2. Linie okrężne nie są sprawdzane.",
+    "550e8adf": "Na krótkich liniach jeden kwartał to duża część odległości w linii prostej, więc wskaźnik mówi niewiele; kontrola pomija krańcówki oddalone o mniej niż ok. 1 km."
   }
 }

@@ -264,6 +264,8 @@
     "street.walking_pace_kmh": "Kasi katika eneo la makazi au la watembea kwa miguu (kasi ya kutembea)",
     "street.driving_side": "Upande wa kuendesha wa basi, BRT na basi la umeme la waya",
     "street.detour_warn_m": "Njia za mtaani: onyo mzunguko unapoongeza zaidi ya hii",
+    "street.directness_warn_ratio": "Njia za mtaani: onya mwelekeo unapokuwa mrefu kuliko mara hizi umbali wa mstari ulionyooka",
+    "street.directness_min_m": "Njia za mtaani: kagua unyoofu tu vituo vya mwisho vikiwa mbali angalau hivi",
     "track.running_side": "Upande wa kuendesha kwenye reli mbili mpya",
     "street.peak_cars_trunk_vph": "Magari ya msongamano kwenye barabara ya haraka ya mjini (OSM trunk, trunk_link, motorway_link), kwa saa kwa kila upande, mradi usipotaja",
     "street.peak_cars_primary_vph": "Magari ya msongamano kwenye barabara kuu (OSM primary, primary_link), kwa saa kwa kila upande, mradi usipotaja",
