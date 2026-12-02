@@ -66,6 +66,7 @@ import type {
 import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
 import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
+import { typingKey } from "../../shell/typing";
 
 const EMPTY_VIEW: LineView = {
   points: [],
@@ -846,8 +847,7 @@ export function StreetLineEditor({
   // Keyboard: V, P, H and D pick tools; Delete removes the selected point; Escape stops what is going on.
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
-      const target = ev.target as HTMLElement | null;
-      if (target && ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
+      if (typingKey(ev)) return;
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       const sel = latest.current.selected;
       const key = ev.key.toLowerCase();
