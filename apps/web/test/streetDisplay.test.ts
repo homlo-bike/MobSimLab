@@ -86,3 +86,24 @@ describe("street and bus display", () => {
     ]);
   });
 });
+
+describe("stops built as bays", () => {
+  it("draws a bay's recess under its waiting area", async () => {
+    const { baysToGeoJson } = await import("../src/features/street-lines/geojson");
+    const ring: [number, number][] = [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 0],
+    ];
+    const view = {
+      points: [
+        { id: 1, kind: "stop", bay: ring, recess: ring, design: "bay" },
+        { id: 2, kind: "stop", bay: ring, recess: null, design: "curbside" },
+        { id: 3, kind: "via", bay: null },
+      ],
+    } as unknown as LineView;
+    const parts = baysToGeoJson(view).features.map((f) => `${f.properties.id}:${f.properties.part}`);
+    expect(parts).toEqual(["1:recess", "1:wait", "2:wait"]);
+  });
+});

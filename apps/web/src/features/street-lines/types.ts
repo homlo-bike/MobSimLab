@@ -71,8 +71,16 @@ export interface PointView {
   /** The same as an engine message, for the app language. */
   message_msg?: EngineMsg | null;
   bearing_deg: number | null;
+  /** Stops: the waiting area on the sidewalk beside the kerb. */
   bay: LonLat[] | null;
+  /** Stops: how the stop is built (absent in lines saved before stop designs). */
+  design?: StopDesign;
+  /** Stops built as a bay: the recess in the sidewalk where the vehicle stands. */
+  recess?: LonLat[] | null;
 }
+
+/** How a stop is built: the vehicle stops in the kerb lane, or pulls into a bay cut into the sidewalk. */
+export type StopDesign = "curbside" | "bay";
 
 export interface LegView {
   index: number;
@@ -222,6 +230,8 @@ export interface StreetEngine {
   /** Metres the circuit gains (positive) or saves (negative) with the stop on the other sidewalk; NaN when unknown. */
   sideCost(id: number): number;
   setName(id: number, name: string): LineView;
+  /** Sets how a stop is built. */
+  setDesign(id: number, design: StopDesign): LineView;
   setDepot(lonlat: LonLat): LineView;
   clearDepot(): LineView;
   /** Depot runs start at the nearest of `exits` and end at the nearest of `entrances` (a shared depot's gates). */

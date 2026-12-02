@@ -36,6 +36,22 @@ impl PointKind {
     }
 }
 
+/// How a stop is built (TCRP Report 19 stop designs).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StopDesign {
+    /// The vehicle stops in the kerb-side lane, at the kerb; traffic behind it waits or overtakes.
+    #[default]
+    Curbside,
+    /// A bay cut into the sidewalk: the vehicle pulls out of the lane into it, so traffic can pass.
+    Bay,
+}
+
+/// Depth of a bus bay, from the kerb line into the sidewalk, m.
+pub const BAY_DEPTH_M: f64 = 3.0;
+/// Length of the taper into and out of a stop, m.
+pub const STOP_TAPER_M: f64 = 15.0;
+
 /// Severity of a leg or point problem.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -64,6 +80,8 @@ pub struct RoutePoint {
     anchor: Option<Anchor>,
     error: Option<Msg>,
     side: Option<f64>,
+    /// How the stop is built (stops only).
+    design: StopDesign,
 }
 
 /// One depot gate, snapped to the streets.
@@ -145,8 +163,14 @@ pub struct PointView {
     pub message_msg: Option<Msg>,
     /// Direction of travel through the point, degrees clockwise from north.
     pub bearing_deg: Option<f64>,
-    /// Stops: the bus bay on the kerb (vehicle length + 3 m by 3 m), as a closed ring in degrees.
+    /// Stops: the waiting area on the sidewalk beside the kerb (vehicle length + 3 m long), as a closed
+    /// ring in degrees.
     pub bay: Option<Vec<[f64; 2]>>,
+    /// Stops: how the stop is built.
+    pub design: StopDesign,
+    /// Stops built as a bay: the recess cut into the sidewalk where the vehicle stands, with its tapers,
+    /// as a closed ring in degrees.
+    pub recess: Option<Vec<[f64; 2]>>,
 }
 
 /// Leg as reported to the UI.
@@ -412,6 +436,7 @@ impl StreetLine {
             anchor: None,
             error: None,
             side: None,
+            design: StopDesign::default(),
         };
         self.points.insert(seq, p);
         self.legs.insert(seq, Leg::empty());
@@ -511,6 +536,13 @@ impl StreetLine {
             let n = self.points.len();
             self.reroute_after_edit(g, &[(i + n - 1) % n, i]);
         }
+        Ok(())
+    }
+
+    /// Purpose: set how a stop is built (curbside or bay); the route's lane line follows it.
+    pub fn set_design(&mut self, id: u32, design: StopDesign) -> Result<(), Msg> {
+        let i = self.index_of(id)?;
+        self.points[i].design = design;
         Ok(())
     }
 
@@ -962,8 +994,14 @@ impl StreetLine {
         };
         let (nx, ny) = (-uy * sign, ux * sign);
         let half = (self.profile.length_m + 3.0) / 2.0;
-        // From the kerb (half the carriageway from the centreline) to `SIDEWALK_STOP_M` onto the sidewalk.
-        let inner = seg.width_m / 2.0;
+        // From the kerb (half the carriageway from the centreline) to `SIDEWALK_STOP_M` onto the sidewalk;
+        // behind the recess when the stop is a bay.
+        let inner = seg.width_m / 2.0
+            + if p.design == StopDesign::Bay {
+                BAY_DEPTH_M
+            } else {
+                0.0
+            };
         let outer = inner + SIDEWALK_STOP_M;
         let corner = |along: f64, off: f64| {
             let (lon, lat) = g
@@ -980,6 +1018,68 @@ impl StreetLine {
         ])
     }
 
+    /// A bay stop's recess in the sidewalk: as long as the stop's waiting area, `BAY_DEPTH_M` deep from the
+    /// kerb, with a taper of `STOP_TAPER_M` at each end; None for other points and curbside stops.
+    fn recess(&self, g: &RoadGraph, p: &RoutePoint) -> Option<Vec<[f64; 2]>> {
+        let a = p
+            .anchor
+            .filter(|_| p.kind.is_stop() && p.design == StopDesign::Bay)?;
+        let arc = &g.arcs[a.arc as usize];
+        let seg = &g.segments[arc.segment as usize];
+        let on = g.point_on_arc(a.arc, a.t);
+        let (ux, uy) = (arc.heading.cos(), arc.heading.sin());
+        let sign = match self.rules.traffic_side {
+            TrafficSide::Right => -1.0,
+            TrafficSide::Left => 1.0,
+        };
+        let (nx, ny) = (-uy * sign, ux * sign);
+        let half = (self.profile.length_m + 3.0) / 2.0;
+        let kerb = seg.width_m / 2.0;
+        let back = kerb + BAY_DEPTH_M;
+        let corner = |along: f64, off: f64| {
+            let (lon, lat) = g
+                .proj
+                .to_lonlat(on.0 + ux * along + nx * off, on.1 + uy * along + ny * off);
+            [lon, lat]
+        };
+        Some(vec![
+            corner(-half - STOP_TAPER_M, kerb),
+            corner(half + STOP_TAPER_M, kerb),
+            corner(half, back),
+            corner(-half, back),
+            corner(-half - STOP_TAPER_M, kerb),
+        ])
+    }
+
+    /// How far beyond the middle of its lane a vehicle stands at stop `i`, towards the kerb, m: at the kerb
+    /// for a curbside stop, in the middle of the recess for a bay; None for via points or unsnapped stops.
+    fn stop_shift(&self, g: &RoadGraph, i: usize) -> Option<f64> {
+        let p = &self.points[i];
+        let a = p.anchor.filter(|_| p.kind.is_stop())?;
+        let seg = &g.segments[g.arcs[a.arc as usize].segment as usize];
+        let kerb = seg.width_m / 2.0;
+        let lane = kerb_lane_offset(g, a.arc);
+        let target = match p.design {
+            StopDesign::Curbside => kerb - VEHICLE_WIDTH_M / 2.0 - 0.2,
+            StopDesign::Bay => kerb + BAY_DEPTH_M / 2.0,
+        };
+        Some((target - lane).max(0.0))
+    }
+
+    /// The route of a leg in its lane, swinging towards the kerb (or into the bay) at the stops at its ends.
+    fn leg_lane(&self, g: &RoadGraph, p: &Path, i: usize, j: usize) -> Vec<[f64; 2]> {
+        let lane = lane_line(g, p, self.rules.traffic_side);
+        let ends = (self.stop_shift(g, i), self.stop_shift(g, j));
+        if ends == (None, None) {
+            return to_lonlat(g, &lane);
+        }
+        let half = (self.profile.length_m + 3.0) / 2.0;
+        to_lonlat(
+            g,
+            &swing(&lane, ends, half, STOP_TAPER_M, self.rules.traffic_side),
+        )
+    }
+
     fn display_xy(&self, g: &RoadGraph, p: &RoutePoint) -> (f64, f64) {
         let Some(a) = p.anchor else { return p.click };
         let on = g.point_on_arc(a.arc, a.t);
@@ -992,7 +1092,13 @@ impl StreetLine {
         let (sa, sb) = (g.nodes[seg.a as usize].xy, g.nodes[seg.b as usize].xy);
         let (dx, dy) = (sb.0 - sa.0, sb.1 - sa.1);
         let len = dx.hypot(dy).max(1e-9);
-        let off = (seg.width_m / 2.0 + 1.5) * p.side.unwrap_or(-1.0);
+        // Behind the recess when the stop is a bay.
+        let bay = if p.design == StopDesign::Bay {
+            BAY_DEPTH_M
+        } else {
+            0.0
+        };
+        let off = (seg.width_m / 2.0 + bay + 1.5) * p.side.unwrap_or(-1.0);
         (on.0 - dy / len * off, on.1 + dx / len * off)
     }
 
@@ -1208,6 +1314,8 @@ impl StreetLine {
                 PointView {
                     bearing_deg,
                     bay: self.bay(g, p),
+                    design: p.design,
+                    recess: self.recess(g, p),
                     id: p.id,
                     seq,
                     kind: p.kind,
@@ -1238,7 +1346,7 @@ impl StreetLine {
                     let lane_coords = l
                         .path
                         .as_ref()
-                        .map(|p| to_lonlat(g, &lane_line(g, p, self.rules.traffic_side)))
+                        .map(|p| self.leg_lane(g, p, i, j))
                         .unwrap_or_default();
                     let mut ways: Vec<i64> = Vec::new();
                     for a in l.path.iter().flat_map(|p| &p.arcs) {
@@ -1578,6 +1686,79 @@ impl Leg {
             message: None,
         }
     }
+}
+
+/// Body width of a bus or tram, m (the vehicle profile has none).
+const VEHICLE_WIDTH_M: f64 = 2.55;
+
+/// Spacing of the points a lane line is cut into where it swings to a stop, m.
+const SWING_STEP_M: f64 = 2.0;
+
+/// Purpose: a lane line moved sideways near its ends, where it serves a stop: by `ends.0` at its start and
+/// `ends.1` at its end (m towards the kerb; None: no stop), fully within `hold` m of the end and easing back
+/// to the lane over `taper` m after that.
+/// Output: the moved line, cut into points `SWING_STEP_M` apart (local metres).
+fn swing(
+    line: &[(f64, f64)],
+    ends: (Option<f64>, Option<f64>),
+    hold: f64,
+    taper: f64,
+    side: TrafficSide,
+) -> Vec<(f64, f64)> {
+    // Points along the line, close enough together for the bend, with the distance from the start.
+    let mut pts: Vec<((f64, f64), f64)> = Vec::new();
+    let mut s = 0.0;
+    for w in line.windows(2) {
+        let (a, b) = (w[0], w[1]);
+        let d = (b.0 - a.0).hypot(b.1 - a.1);
+        let n = (d / SWING_STEP_M).ceil().max(1.0) as usize;
+        for k in 0..n {
+            let f = k as f64 / n as f64;
+            pts.push(((a.0 + (b.0 - a.0) * f, a.1 + (b.1 - a.1) * f), s + d * f));
+        }
+        s += d;
+    }
+    if let Some(&last) = line.last() {
+        pts.push((last, s));
+    }
+    let total = s;
+    if pts.len() < 2 {
+        return line.to_vec();
+    }
+    let sign = match side {
+        TrafficSide::Right => 1.0,
+        TrafficSide::Left => -1.0,
+    };
+    // Full shift within `hold`, then a smooth ease back over `taper`.
+    let weight = |d: f64| {
+        if d <= hold {
+            1.0
+        } else if d >= hold + taper {
+            0.0
+        } else {
+            let x = 1.0 - (d - hold) / taper;
+            x * x * (3.0 - 2.0 * x)
+        }
+    };
+    let n = pts.len();
+    (0..n)
+        .map(|k| {
+            let (p, d) = pts[k];
+            let shift =
+                (ends.0.unwrap_or(0.0) * weight(d)).max(ends.1.unwrap_or(0.0) * weight(total - d));
+            if shift <= 0.0 {
+                return p;
+            }
+            let (a, b) = (pts[k.saturating_sub(1)].0, pts[(k + 1).min(n - 1)].0);
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            let len = dx.hypot(dy);
+            if len < 1e-9 {
+                return p;
+            }
+            // Right of travel is (dy, -dx).
+            (p.0 + dy / len * shift * sign, p.1 - dx / len * shift * sign)
+        })
+        .collect()
 }
 
 /// Depth of a stop's waiting area on the sidewalk, from the kerb, m.

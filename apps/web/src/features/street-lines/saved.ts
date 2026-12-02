@@ -4,7 +4,7 @@ import { inputKey } from "../../projects/inputKey";
 import { fullTiming, MODES, type Timing } from "./modes";
 import { distanceM } from "../../map/geo";
 import { tileX, tileY } from "./tiles";
-import type { LineView, LonLat, PointKind, RoutingRules, VehicleProfile } from "./types";
+import type { LineView, LonLat, PointKind, RoutingRules, StopDesign, VehicleProfile } from "./types";
 
 /** One point as the planner placed it; `name` only when the planner named it (otherwise the street's name). */
 export interface SavedPoint {
@@ -13,6 +13,8 @@ export interface SavedPoint {
   name: string | null;
   /** Facilities of a stop (`stations/features.tsx`), shown in the Schematic tab; absent when none. */
   features?: string[];
+  /** How a stop is built; absent: curbside. */
+  design?: StopDesign;
 }
 
 /** One street line: what the planner drew and set, plus the route last computed from it. */

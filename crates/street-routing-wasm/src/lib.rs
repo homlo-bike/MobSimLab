@@ -11,7 +11,7 @@ use std::collections::HashMap;
 use street_routing::access::{MatrixRequest, PtalRequest, ReachCountRequest};
 use street_routing::closures::{bus_closures, Closed};
 use street_routing::geo::LocalProjection;
-use street_routing::line::{PointKind, StreetLine};
+use street_routing::line::{PointKind, StopDesign, StreetLine};
 use street_routing::osm::OsmData;
 use street_routing::walk::{
     apply_junction_signals, stop_spacing, CoverageRequest, JunctionSignals, NetworkProfile,
@@ -261,6 +261,17 @@ impl StreetLineEditor {
         self.line
             .set_kind(g, id, kind(point_kind)?)
             .map_err(|e| js_error(&e))?;
+        Ok(self.view())
+    }
+
+    /// Purpose: set how a stop is built (`curbside` or `bay`). Returns the view.
+    pub fn set_design(&mut self, id: u32, design: &str) -> Result<String, JsValue> {
+        let d = match design {
+            "curbside" => StopDesign::Curbside,
+            "bay" => StopDesign::Bay,
+            _ => return Err(JsError::new(&format!("unknown stop design {design}")).into()),
+        };
+        self.line.set_design(id, d).map_err(|e| js_error(&e))?;
         Ok(self.view())
     }
 

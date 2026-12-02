@@ -71,17 +71,23 @@ export function depotTripsToGeoJson(
   };
 }
 
-/** Purpose: bus bays of the stops, to scale. */
+/**
+ * Purpose: the stops to scale: each stop's waiting area on the sidewalk (`part: "wait"`) and, for a stop built as
+ * a bay, the recess cut into the sidewalk where the vehicle stands (`part: "recess"`, listed first so the
+ * waiting area is drawn over its edge).
+ */
 export function baysToGeoJson(view: LineView): FeatureCollection<Polygon> {
+  const poly = (ring: LonLat[], p: { id: number; kind: string }, part: string): Feature<Polygon> => ({
+    type: "Feature",
+    properties: { id: p.id, kind: p.kind, part },
+    geometry: { type: "Polygon", coordinates: [ring] },
+  });
   return {
     type: "FeatureCollection",
-    features: view.points
-      .filter((p) => p.bay)
-      .map((p) => ({
-        type: "Feature",
-        properties: { id: p.id, kind: p.kind },
-        geometry: { type: "Polygon", coordinates: [p.bay!] },
-      })),
+    features: [
+      ...view.points.filter((p) => p.recess).map((p) => poly(p.recess!, p, "recess")),
+      ...view.points.filter((p) => p.bay).map((p) => poly(p.bay!, p, "wait")),
+    ],
   };
 }
 
