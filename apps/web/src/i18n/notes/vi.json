@@ -343,7 +343,8 @@
     "7b28c03a": "đánh giá: kiểm tra lượng hành khách",
     "f09e4e51": "lượng hành khách của lần chạy nhu cầu: các tuyến có lịch chạy thay đổi kể từ lần chạy",
     "7cec7f07": "chi phí xây dựng: mua đất và tài sản",
-    "812b3bb1": "Kết quả: chuyến đi giao thông công cộng phục vụ kém"
+    "812b3bb1": "Kết quả: chuyến đi giao thông công cộng phục vụ kém",
+    "cdd1449a": "gợi ý tuyến"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1221,6 +1222,12 @@
     "550e8adf": "Trên tuyến ngắn, một khối nhà chiếm phần lớn khoảng cách đường chim bay nên tỷ số ít ý nghĩa; phép kiểm tra bỏ qua các bến cuối cách nhau dưới khoảng 1 km.",
     "d1992e1b": "Từ cửa đến cửa vào giờ cao điểm sáng: thời gian đi bộ, chờ và đi xe bằng giao thông công cộng so với thời gian ô tô khi đường thông thoáng. Giao thông công cộng thường được coi là cạnh tranh trong khoảng 1,5 lần thời gian ô tô và kém khi vượt khoảng 2 lần; các cặp không có tuyến giao thông công cộng nào luôn được liệt kê.",
     "2e4493d0": "Xe buýt đô thị chạy cả ngày với khoảng một phần tư số chỗ có người: gần đầy vào giờ cao điểm theo chiều đông, gần trống ngoài giờ cao điểm và ở hai đầu tuyến.",
-    "eccd1a42": "EN 15663 tính 75 kg cho mỗi hành khách đứng trong khối lượng tham chiếu của xe có tải."
+    "eccd1a42": "EN 15663 tính 75 kg cho mỗi hành khách đứng trong khối lượng tham chiếu của xe có tải.",
+    "3e0937ce": "Xe buýt đô thị chạy giữa các trạm trong dòng xe hỗn hợp khoảng 20–25 km/h (khoảng 15 km/h tính cả dừng); thời gian dừng ở mỗi trạm được cộng thêm. Bản phác thảo dùng giá trị này cho tới khi tuyến được định tuyến trên đường phố, khi đó mỗi con đường có tốc độ riêng.",
+    "3890140e": "Mạng đường phố làm chuyến đi dài khoảng 1,2–1,3 lần khoảng cách đường thẳng ở thành phố dạng ô bàn cờ, nhiều hơn ở nơi đường quanh co hoặc bị sông và đường sắt chia cắt. Bản phác thảo đi thẳng từ trạm tới trạm nên thời gian chạy dùng hệ số này.",
+    "bf0ff1db": "Hành khách coi một lần chuyển như thêm 10–15 phút đi lại, nên khi cần chuyển thì ít chuyến đi giữa hai nơi đi bằng xe buýt hơn. Tính chuyến đi đó bằng 0,6 chuyến đi thẳng giúp ưu tiên tuyến đi thẳng mà không bỏ qua mạng lưới kết nối tốt.",
+    "0dca3d50": "Các nhà vận hành xem xét lại tuyến xe buýt dưới khoảng 15–25 lượt lên mỗi xe-giờ. Bản phác thảo tính mọi chuyến đi bằng ô tô và giao thông công cộng giữa những nơi nó phục vụ, trong đó chỉ một phần sẽ đi xe buýt, nên ngưỡng được đặt thấp.",
+    "329d59b1": "Mỗi người đi khoảng 3 chuyến mỗi ngày thường, ở đô thị khoảng một nửa bằng ô tô hoặc giao thông công cộng; chuyến đi bộ và xe đạp quá ngắn cho một tuyến xe buýt. Chỉ dùng khi không có lần chạy nhu cầu nào cho chuyến đi.",
+    "12400765": "Mô hình hấp dẫn chia chuyến đi của mỗi nơi cho các nơi khác theo dân số của chúng và exp(−khoảng cách / tầm). Chuyến đi cơ giới đô thị trung bình 5–8 km; tầm 3 km giữ phần lớn chuyến đi dưới 10 km. Chỉ dùng khi không có lần chạy nhu cầu nào cho chuyến đi."
   }
 }

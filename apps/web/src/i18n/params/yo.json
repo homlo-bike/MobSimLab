@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Rírà ilẹ̀ àti dúkìá: fífẹ̀ ilẹ̀ tí a rà lẹ́gbẹ̀ẹ́ ojú irin kan",
     "cost.land.compensation_share": "Rírà ilẹ̀ àti dúkìá: àwọn ilé àti ìdáràn mìíràn lókè iye ilẹ̀",
     "road.passenger_load_share": "Ìṣàfihàn ọ̀nà: ìpín àwọn àyè ọkọ̀ tí ó kún ní àròpin, fún ìwúwo rẹ̀ nígbà ìrìn",
-    "road.passenger_mass_kg": "Ìṣàfihàn ọ̀nà: ìwúwo èrò kan"
+    "road.passenger_mass_kg": "Ìṣàfihàn ọ̀nà: ìwúwo èrò kan",
+    "analysis.suggest_speed_kmh": "Àbá ọ̀nà: ìyára bọ́ọ̀sì àkọsílẹ̀ láàárín àwọn ibùdókọ̀",
+    "analysis.suggest_detour": "Àbá ọ̀nà: gígùn òpópónà ọ̀nà àkọsílẹ̀ ní ìfiwéra pẹ̀lú gígùn rẹ̀ ní ìlà tààrà",
+    "analysis.suggest_transfer_weight": "Àbá ọ̀nà: bí a ṣe ń ka ìrìn-àjò pẹ̀lú àyípadà kan sí ti tààrà",
+    "analysis.suggest_min_trips_per_bus_hour": "Àbá ọ̀nà: ìrìn-àjò tó kéré jù ní wákàtí-bọ́ọ̀sì kí a tó ya ọ̀nà àkọsílẹ̀",
+    "analysis.suggest_trips_per_person": "Àbá ọ̀nà láìsí ìṣiṣẹ́ ìbéèrè: ìrìn-àjò ọkọ̀ olùgbé kan ní ọjọ́ iṣẹ́",
+    "analysis.suggest_reach_m": "Àbá ọ̀nà láìsí ìṣiṣẹ́ ìbéèrè: ìjìnnà tí ìrìn-àjò láàárín ibi méjì fi dín kù sí bí ìdá mẹ́ta"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e fún ibùdó kọ̀ọ̀kan",
     "kg CO2e per vehicle-km": "kg CO2e fún ọkọ̀-km kan",
     "boardings per route-km a day": "ìgòkè fún km ìlà kọ̀ọ̀kan lójúmọ́",
-    "boardings per vehicle a day": "ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ lójúmọ́"
+    "boardings per vehicle a day": "ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ lójúmọ́",
+    "trips/bus-hour": "ìrìn-àjò/wákàtí-bọ́ọ̀sì"
   }
 }

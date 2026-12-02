@@ -1770,4 +1770,59 @@ export const editorsPl = {
   "rail.landToBuy": "Wymaga wykupu gruntu",
   "rail.landToBuyHint":
     "Tor biegnie poza drogami publicznymi: tabele kosztów dodają grunt wzdłuż niego (nie w tunelach ani na mostach) oraz pod stacjami, do których dociera na powierzchni, z odszkodowaniem za budynki.",
+  "suggest.open": "Zaproponuj linie",
+  "suggest.title": "Zaproponuj linie autobusowe",
+  "suggest.intro":
+    "Szkicuje linie tam, gdzie wiele podróży nie ma dobrego transportu publicznego, dla autobusów, którymi dysponujesz. Narysowane przez ciebie linie zostają bez zmian.",
+  "suggest.mode": "Środek transportu",
+  "suggest.buses": "Autobusy w ruchu",
+  "suggest.maxLines": "Najwyżej tyle linii (0: bez limitu)",
+  "suggest.headway": "Częstotliwość najczęstszego wariantu (min)",
+  "suggest.walk": "Dojście do przystanku (m)",
+  "suggest.run": "Zaproponuj",
+  "suggest.close": "Zamknij",
+  "suggest.loadingDemand": "Odczyt ostatniego przebiegu popytu…",
+  "suggest.loadingPeople": "Wczytywanie miejsc zamieszkania…",
+  "suggest.computing": "Szkicowanie linii…",
+  "suggest.fromDemand":
+    "Z przebiegu popytu z {date}: podróże między strefami źle obsługiwane przez transport publiczny.",
+  "suggest.fromEstimate":
+    "Szacunek, nieskalibrowany: nie ma zakończonego przebiegu popytu ze środkami stref, więc podróże rozkładane są według miejsc zamieszkania w {area}. Przebieg popytu (sekcja Popyt) daje lepsze szkice.",
+  "suggest.areaProject": "obszarze projektu",
+  "suggest.areaView": "widoku mapy",
+  "suggest.noArea": "Nie ma obszaru do przejrzenia: narysuj obszar projektu albo przesuń mapę.",
+  "suggest.tooLarge":
+    "Obszar jest za duży na szacunek (ponad {km} km szerokości). Przybliż albo narysuj mniejszy obszar projektu.",
+  "suggest.popLoading":
+    "Dane o ludności dla {countries} wciąż pobierają się na serwer. Spróbuj ponownie za kilka minut.",
+  "suggest.popUnavailable":
+    "Brak danych o ludności dla tego obszaru: {reason}. Zaimportuj warstwę ludności w GIS › Ludność.",
+  "suggest.problem.noTrips":
+    "Nie ma podróży do obsłużenia: przebieg popytu nie wymienia podróży źle obsługiwanych przez transport publiczny albo nikt nie mieszka na obszarze.",
+  "suggest.problem.noCandidates":
+    "Nie da się narysować żadnej linii: najsilniejsze podróże są krótsze niż {km} km albo linia wzdłuż nich byłaby zbyt kręta.",
+  "suggest.problem.fewBuses":
+    "Nawet najkrótsza szkicowana linia wymaga więcej autobusów, niż ustawiono. Dopuść więcej autobusów albo dłuższą częstotliwość.",
+  "suggest.problem.weakLines":
+    "Za mały popyt na opłacalną linię: niektóre szkicowane linie obsługują mniej niż {min} podróży na autobusogodzinę i są pominięte.",
+  "suggest.served": "{trips} podróży w dzień roboczy obsługują już twoje linie; są pominięte.",
+  "suggest.kind.frequent": "Częste linie",
+  "suggest.kind.balanced": "Zrównoważony",
+  "suggest.kind.coverage": "Szerokie pokrycie",
+  "suggest.optionLine": "{lines} linii · co {headway} min · {buses} autobusów",
+  "suggest.trips":
+    "Obsłużone podróże w dzień roboczy: {direct} bezpośrednio, {change} z jedną przesiadką ({share} % wszystkich podróży)",
+  "suggest.people": "Osoby w zasięgu dojścia do przystanku: {people}",
+  "suggest.productivity": "{rate} podróży na autobusogodzinę · {hours} autobusogodzin w dzień roboczy",
+  "suggest.cost": "Koszt eksploatacji około {cost} USD rocznie (stawka biblioteki, PSN 2023)",
+  "suggest.show": "Pokaż na mapie",
+  "suggest.shown": "Na mapie",
+  "suggest.addAll": "Dodaj te linie",
+  "suggest.add": "Dodaj",
+  "suggest.lineRow": "{km} km · {stops} przystanków · {buses} autobusów · {trips} podróży",
+  "suggest.lineName": "Proponowana linia {n}",
+  "suggest.added":
+    "Dodano linie: {n}. Otwórz linię, aby wytyczyć ją po ulicach; potem przesuwaj przystanki i zmieniaj ją jak każdą linię.",
+  "suggest.estimateNote":
+    "Długości i autobusy to szacunki z prostych odcinków między przystankami; liczy się je po ulicach, gdy linia zostanie wytyczona.",
 } satisfies EditorMessages;

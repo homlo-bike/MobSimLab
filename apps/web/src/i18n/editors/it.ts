@@ -1718,4 +1718,59 @@ export const editorsIt = {
   "rail.landToBuy": "Richiede acquisto di terreno",
   "rail.landToBuyHint":
     "Il binario corre fuori dalle strade pubbliche: le tabelle dei costi aggiungono il terreno lungo di esso (non in galleria né sui ponti) e sotto le stazioni che raggiunge in superficie, con l’indennizzo per i fabbricati.",
+  "suggest.open": "Suggerisci linee",
+  "suggest.title": "Suggerisci linee di autobus",
+  "suggest.intro":
+    "Abbozza linee dove molti spostamenti non hanno un buon trasporto pubblico, per gli autobus che puoi impiegare. Le linee che hai disegnato restano come sono.",
+  "suggest.mode": "Modo",
+  "suggest.buses": "Autobus in servizio",
+  "suggest.maxLines": "Linee al massimo (0: senza limite)",
+  "suggest.headway": "Frequenza dell'opzione più frequente (min)",
+  "suggest.walk": "Cammino fino a una fermata (m)",
+  "suggest.run": "Suggerisci",
+  "suggest.close": "Chiudi",
+  "suggest.loadingDemand": "Lettura dell'ultima simulazione della domanda…",
+  "suggest.loadingPeople": "Caricamento di dove vivono le persone…",
+  "suggest.computing": "Abbozzo delle linee…",
+  "suggest.fromDemand":
+    "Dalla simulazione della domanda del {date}: spostamenti tra zone serviti male dal trasporto pubblico.",
+  "suggest.fromEstimate":
+    "Stima non calibrata: non c'è una simulazione della domanda conclusa con i centri delle zone, quindi gli spostamenti sono distribuiti da dove vivono le persone in {area}. Una simulazione della domanda (sezione Domanda) dà abbozzi migliori.",
+  "suggest.areaProject": "l'area del progetto",
+  "suggest.areaView": "la vista della mappa",
+  "suggest.noArea": "Non c'è un'area da esaminare: disegna l'area del progetto o sposta la mappa.",
+  "suggest.tooLarge":
+    "L'area è troppo grande per una stima (oltre {km} km di larghezza). Ingrandisci o disegna un'area di progetto più piccola.",
+  "suggest.popLoading":
+    "I dati di popolazione per {countries} si stanno ancora scaricando sul server. Riprova tra qualche minuto.",
+  "suggest.popUnavailable":
+    "Non ci sono dati di popolazione per quest'area: {reason}. Importa un livello di popolazione in GIS › Popolazione.",
+  "suggest.problem.noTrips":
+    "Non ci sono spostamenti da servire: la simulazione della domanda non elenca spostamenti serviti male dal trasporto pubblico, oppure nell'area non vive nessuno.",
+  "suggest.problem.noCandidates":
+    "Non si può disegnare alcuna linea: gli spostamenti più forti sono più corti di {km} km, oppure una linea lungo di essi sarebbe troppo tortuosa.",
+  "suggest.problem.fewBuses":
+    "Anche la linea abbozzata più corta richiede più autobus di quelli impostati. Consenti più autobus o una frequenza più lunga.",
+  "suggest.problem.weakLines":
+    "Domanda troppo bassa per una linea che valga la pena: alcune linee abbozzate servono meno di {min} spostamenti per ora-autobus e sono escluse.",
+  "suggest.served": "{trips} spostamenti per giorno feriale sono già serviti dalle tue linee e sono esclusi.",
+  "suggest.kind.frequent": "Linee frequenti",
+  "suggest.kind.balanced": "Bilanciata",
+  "suggest.kind.coverage": "Ampia copertura",
+  "suggest.optionLine": "{lines} linee · ogni {headway} min · {buses} autobus",
+  "suggest.trips":
+    "Spostamenti serviti per giorno feriale: {direct} diretti, {change} con un cambio ({share} % di tutti gli spostamenti)",
+  "suggest.people": "Persone a distanza a piedi da una fermata: {people}",
+  "suggest.productivity": "{rate} spostamenti per ora-autobus · {hours} ore-autobus per giorno feriale",
+  "suggest.cost": "Costo di esercizio di circa {cost} US$ l'anno (tariffa della libreria, PPA 2023)",
+  "suggest.show": "Mostra sulla mappa",
+  "suggest.shown": "Sulla mappa",
+  "suggest.addAll": "Aggiungi queste linee",
+  "suggest.add": "Aggiungi",
+  "suggest.lineRow": "{km} km · {stops} fermate · {buses} autobus · {trips} spostamenti",
+  "suggest.lineName": "Linea suggerita {n}",
+  "suggest.added":
+    "Aggiunte {n} linee. Apri una linea per tracciarla sulle strade; poi sposta le fermate e modificala come qualsiasi linea.",
+  "suggest.estimateNote":
+    "Lunghezze e autobus sono stime con tratti rettilinei tra le fermate; vengono calcolati sulle strade quando la linea viene tracciata.",
 } satisfies EditorMessages;

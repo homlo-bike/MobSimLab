@@ -50,6 +50,9 @@ export interface DemandResult {
   convergence: Record<string, unknown>;
   zones: {
     id: string;
+    /** The zone's centroid and its people; absent in runs made before line suggestions used them. */
+    lonlat?: [number, number];
+    people?: number;
     centre: boolean;
     productions: Record<Purpose, number>;
     attractions: Record<Purpose, number>;
