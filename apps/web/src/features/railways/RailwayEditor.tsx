@@ -43,6 +43,8 @@ import {
   sameAnchor,
   type Selection,
   sigs,
+  type Branch,
+  branching,
 } from "./editorState";
 import { fetchRailOverview, fetchRailTile } from "./engine";
 import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
@@ -892,6 +894,8 @@ export function RailwayEditor({
   };
   latestRef.current = latest.current;
   const dragging = useRef<Dragging>(null);
+  // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
+  const branchOf = useRef<Branch | null>(null);
 
   const startDraft = useCallback(
     (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
@@ -977,6 +981,7 @@ export function RailwayEditor({
     minLead,
     pxToM,
     showIssues,
+    branchOf,
   });
 
   useEditHandles({
@@ -1070,6 +1075,7 @@ export function RailwayEditor({
     finishLine,
     anchorAt,
     toolChange,
+    branchOf,
   });
 
   // Publishing: plan the service lines on the drawn track (timetable planner) for the journey planner. It runs
@@ -1350,12 +1356,16 @@ export function RailwayEditor({
     onOpenArea ? [{ label: t("map.group.projectArea"), run: onOpenArea }] : [],
   );
 
+  // Drawing a new turnout's branch says so, with the way out (Damascus test, B097).
+  const hintKeyNow: MessageKey =
+    tool === "track" && branching(draft, branchOf.current) ? "rail.hint.branch" : HINTS[tool];
+
   return (
     <>
       <RailToolPalette tool={tool} onTool={changeTool} />
       <RailConsoleMessages
         source={source}
-        hint={t(HINTS[tool])}
+        hint={t(hintKeyNow)}
         starting={!ready && !error ? t("rail.starting") : null}
         error={error}
         streetNote={streetNote ?? null}

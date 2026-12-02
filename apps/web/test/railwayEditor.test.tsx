@@ -2308,6 +2308,69 @@ describe("Railway editor", () => {
     expect(screen.queryByText(/Drawing track/)).toBeNull();
   });
 
+  it("places the next turnout on a click back on the track, and Escape keeps a turnout without a branch (B097)", async () => {
+    const base = twoStations();
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(base, { type: "station", station: 1, end: 1, tracks: [1] }, opts),
+          id: 10,
+          end: { type: "station", station: 2, end: 0, tracks: [1] },
+        },
+      ],
+    };
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    // Track 10 is under the pointer wherever it is.
+    const m = map as unknown as { getLayer: () => unknown; queryRenderedFeatures: () => unknown[] };
+    m.getLayer = () => ({});
+    m.queryRenderedFeatures = () => [{ properties: { ref: 10 } }];
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    fireEvent.click(screen.getByRole("button", { name: /^Turnout/ }));
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    const north = (m: number): [number, number] => [ORIGIN[0], ORIGIN[1] + m / 111_000];
+    const click = (ll: [number, number]) =>
+      act(() =>
+        handlers.get("click")!({
+          lngLat: { lng: ll[0], lat: ll[1] },
+          point: project(ll),
+          originalEvent: { detail: 1 },
+        }),
+      );
+    const doc = () => onDocChange.mock.lastCall![0] as Network;
+    click(north(500));
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    // The drawing says the branch comes next, and how to place another turnout instead.
+    expect((await screen.findAllByText(/draw the new turnout's branch/)).length).toBeGreaterThan(0);
+    click(north(800));
+    await waitFor(() => expect(doc().switches).toHaveLength(2));
+    expect(doc().tracks).toHaveLength(1);
+    // Escape keeps the second turnout, without a branch, and the Turnout tool for the next one.
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /^Turnout/ }).getAttribute("aria-pressed")).toBe("true"),
+    );
+    expect(doc().switches).toHaveLength(2);
+    expect(doc().tracks).toHaveLength(1);
+  });
+
   it("keeps the tool and the map view when undo opens the editor again", async () => {
     const saved = lineAcross("tram");
     const { map } = fakeMap();

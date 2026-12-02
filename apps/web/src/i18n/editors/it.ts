@@ -356,6 +356,8 @@ export const editorsIt = {
     "Fai clic su un collegamento o sulla mappa per iniziare, fai clic per aggiungere punti, fai clic su un collegamento o doppio clic per terminare. + / − cambia livello.",
   "rail.hint.turnout":
     "Fai clic su un binario per posizionare una diramazione (o un bivio a doppio binario) e disegnane il ramo.",
+  "rail.hint.branch":
+    "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per collocare un altro deviatoio; Esc tiene il deviatoio senza diramazione.",
   "rail.hint.crossover": "Fai clic su un doppio binario per posizionare una comunicazione.",
   "rail.hint.signal": "Fai clic su un binario per posizionare un segnale. F inverte il segnale selezionato.",
   "rail.hint.pan": "Trascina per spostare la mappa.",
