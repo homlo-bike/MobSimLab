@@ -55,6 +55,64 @@ export interface VisualsDoc {
    * stored; absent: on.
    */
   track_hint?: boolean;
+  /** Colours of the map's helper layers (Map layers), `#rrggbb`; absent: the defaults. */
+  map_colors?: Partial<Record<HelperColor, string>>;
+}
+
+/**
+ * What the map's helper layers colour: buildings a track or line runs through, touches, tunnels under or comes
+ * near (server: street-network/building-clashes.ts), and the streets service lines use at, below and above street
+ * level.
+ */
+export const HELPER_COLORS = [
+  "building_through",
+  "building_touching",
+  "building_under",
+  "building_near",
+  "street_at_grade",
+  "street_below",
+  "street_above",
+] as const;
+export type HelperColor = (typeof HELPER_COLORS)[number];
+
+/** The default helper layer colours: red through, orange touching, purple under, amber near; blue, teal, pink streets. */
+export const DEFAULT_HELPER_COLORS: Record<HelperColor, string> = {
+  building_through: "#dc2626",
+  building_touching: "#ea580c",
+  building_under: "#7c3aed",
+  building_near: "#f59e0b",
+  street_at_grade: "#2563eb",
+  street_below: "#0d9488",
+  street_above: "#db2777",
+};
+
+/** Purpose: the helper layer colours of the project: its own where it set them, else the defaults. */
+export function helperColorsFrom(doc: PreferencesDoc | null | undefined): Record<HelperColor, string> {
+  const out = { ...DEFAULT_HELPER_COLORS };
+  for (const k of HELPER_COLORS) {
+    const c = doc?.visuals?.map_colors?.[k];
+    if (typeof c === "string" && HEX_COLOR.test(c)) out[k] = c.toLowerCase();
+  }
+  return out;
+}
+
+/** Purpose: the document with one helper layer colour changed; `null` (or the default) puts the default back. */
+export function withHelperColor(
+  doc: PreferencesDoc | null | undefined,
+  key: HelperColor,
+  color: string | null,
+): PreferencesDoc {
+  const visuals: VisualsDoc = { ...(doc?.visuals ?? {}) };
+  const colors = { ...(visuals.map_colors ?? {}) };
+  if (color && HEX_COLOR.test(color) && color.toLowerCase() !== DEFAULT_HELPER_COLORS[key])
+    colors[key] = color.toLowerCase();
+  else delete colors[key];
+  if (Object.keys(colors).length) visuals.map_colors = colors;
+  else delete visuals.map_colors;
+  const next: PreferencesDoc = { ...(doc ?? {}), values: { ...(doc?.values ?? {}) } };
+  if (Object.keys(visuals).length) next.visuals = visuals;
+  else delete next.visuals;
+  return next;
 }
 
 /** The vehicle colours and delays the simulation uses, every value set. */
@@ -129,6 +187,7 @@ export function withVehicleVisuals(
   }
   if (Object.keys(colors).length) out.colors = colors;
   if (cur.track_hint === false) out.track_hint = false;
+  if (cur.map_colors) out.map_colors = cur.map_colors;
   const next: PreferencesDoc = { ...(doc ?? {}), values: { ...(doc?.values ?? {}) } };
   if (Object.keys(out).length) next.visuals = out;
   else delete next.visuals;

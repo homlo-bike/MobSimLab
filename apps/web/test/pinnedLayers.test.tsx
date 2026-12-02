@@ -1,24 +1,20 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("maplibre-gl", () => ({ Marker: undefined }));
 
-import { DEFAULT_BASEMAP } from "../src/map/basemaps";
-import { MapControls } from "../src/map/MapControls";
-import { type PinnedLayer, PinnedLayersContext } from "../src/map/pinnedLayers";
 import { trackLayoutKey } from "../src/features/railways/linePaths";
 import type { Network } from "../src/features/railways/types";
-import { pinnableLayers, pinnedFeatures, type ProjectContent } from "../src/workspace/PinnedLayers";
+import { layerRows } from "../src/map/layerStack";
+import { pinnedFeatures, projectElements, type ProjectContent } from "../src/workspace/PinnedLayers";
 
 afterEach(cleanup);
 
 const map = {
-  getStyle: () => ({ layers: [] }),
+  getStyle: () => ({ layers: [{ id: "rd-tracks" }, { id: "rd-issues-warn" }] }),
   on: () => {},
   off: () => {},
-  getCenter: () => ({ lng: 8.5, lat: 47.4 }),
-  getZoom: () => 12,
 } as unknown as MapLibreMap;
 
 const empty: ProjectContent = {
@@ -30,50 +26,36 @@ const empty: ProjectContent = {
   regions: [],
 };
 
-describe("project layers kept shown on every map tab", () => {
-  it("offers the layers the project has, and ticks one to keep it shown", () => {
-    const onChange = vi.fn();
-    render(
-      <PinnedLayersContext.Provider
-        value={{
-          available: ["tracks", "stations", "regions"],
-          pinned: new Set<PinnedLayer>(["regions"]),
-          onChange,
-        }}
-      >
-        <MapControls
-          map={map}
-          basemap={DEFAULT_BASEMAP}
-          onBasemap={vi.fn()}
-          hidden={new Set()}
-          onHidden={vi.fn()}
-        />
-      </PinnedLayersContext.Provider>,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
-    expect(screen.getByText("Always show")).toBeTruthy();
-    expect((screen.getByRole("checkbox", { name: "Regions" }) as HTMLInputElement).checked).toBe(true);
-    expect(screen.queryByRole("checkbox", { name: "Stops" })).toBeNull();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Tracks" }));
-    expect([...onChange.mock.calls[0]![0]].sort()).toEqual(["regions", "tracks"]);
-  });
-
-  it("has no Always show outside a project", () => {
-    render(
-      <MapControls
-        map={map}
-        basemap={DEFAULT_BASEMAP}
-        onBasemap={vi.fn()}
-        hidden={new Set()}
-        onHidden={vi.fn()}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
-    expect(screen.queryByText("Always show")).toBeNull();
+describe("the project's elements on every map tab", () => {
+  it("lists the open tool, the project's elements, the helper layers and overlays as rows", () => {
+    const { rows, marks } = layerRows(map, ["tracks", "stops"], true, ["ogc-1-0"], {});
+    expect(rows).toEqual([
+      "tool:railways",
+      "element:stops",
+      "element:tracks",
+      "helper:streets",
+      "helper:buildings",
+      "overlay:ogc-1-0",
+    ]);
+    expect(marks).toEqual(["warnings"]);
+    // Outside a project: the open tool's layers and the overlays only.
+    expect(layerRows(map, [], false, [], {}).rows).toEqual(["tool:railways"]);
+    // The person's order is kept; a row they never moved goes under the row above it by default, else on top.
+    expect(
+      layerRows(map, ["tracks", "stops"], true, ["ogc-1-0"], { order: ["overlay:ogc-1-0", "element:tracks"] })
+        .rows,
+    ).toEqual([
+      "tool:railways",
+      "element:stops",
+      "overlay:ogc-1-0",
+      "element:tracks",
+      "helper:streets",
+      "helper:buildings",
+    ]);
   });
 
   it("lists only what the project holds, and draws regions, street setups and rail service lines", () => {
-    expect(pinnableLayers(empty)).toEqual([]);
+    expect(projectElements(empty)).toEqual([]);
     const railway = {
       tracks: [{ id: 1 }],
       stations: [{ id: 1 }, { id: 2 }],
@@ -97,10 +79,11 @@ describe("project layers kept shown on every map tab", () => {
         },
       ],
     };
-    expect(pinnableLayers(content)).toEqual([
+    expect(projectElements({ ...content, depots: [{}] })).toEqual([
+      "stations",
       "serviceLines",
       "tracks",
-      "stations",
+      "depots",
       "streetSetups",
       "regions",
     ]);

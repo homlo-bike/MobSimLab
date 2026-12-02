@@ -18,6 +18,7 @@ import { pluginCodeMr } from "./plugin-code/mr";
 import { populationMr } from "./population/mr";
 import { resultsMr } from "./results/mr";
 import { pluginsMr } from "./plugins/mr";
+import { mapLayersMr } from "./map-layers/mr";
 import { streetPhotosMr } from "./street-photos/mr";
 import { pluginAdminMr } from "./plugin-admin/mr";
 import type { Messages } from "./en";
@@ -512,22 +513,12 @@ export const mr: Messages = {
   "map.places": "सापडलेली ठिकाणे",
   "map.searchCredit": "ठिकाणांची नावे © OpenStreetMap योगदानकर्ते, Photon ने शोधली",
   "map.layers": "नकाशा स्तर",
-  "map.alwaysShow": "नेहमी दाखवा",
-  "map.alwaysShowHint":
-    "कोणतेही साधन उघडे असले तरी प्रत्येक नकाशा टॅबवर दिसते. या प्रकल्पासाठी तुमच्या खात्यात जतन होते.",
-  "map.pin.serviceLines": "सेवा मार्ग",
-  "map.pin.tracks": "रूळ",
-  "map.pin.stations": "स्थानके",
-  "map.pin.stops": "थांबे",
-  "map.pin.streetSetups": "रस्ता सेटअप",
-  "map.pin.regions": "प्रदेश",
   "map.basemap": "आधार नकाशा",
   "map.streetMap": "नकाशा",
   "map.aerial": "हवाई",
   "map.aerialNote":
     "सुमारे 10 मी प्रति पिक्सेल उपग्रह प्रतिमा: जमीन वापर पाहण्यासाठी चांगल्या, रूळ किंवा कडा काढण्यासाठी फार ढोबळ.",
   "map.imageryDate": "प्रतिमेची तारीख",
-  "map.projectLayers": "प्रकल्प स्तर",
   "map.cvd": "रंगदृष्टी पूर्वावलोकन",
   "map.cvd.none": "सामान्य रंगदृष्टी",
   "map.cvd.protanopia": "प्रोटानोपिया (लाल शंकू नाहीत)",
@@ -536,7 +527,6 @@ export const mr: Messages = {
   "map.cvd.achromatopsia": "अक्रोमॅटोप्सिया (रंग नाहीत)",
   "map.cvd.hint":
     "या रंगदृष्टीच्या लोकांना नकाशा जसा दिसतो तसा दाखवते, जेणेकरून मार्गांचे रंग आणि पट्टे वेगळे ओळखता येतात का ते तपासता येईल. फक्त या ब्राउझर टॅबमधील पूर्वावलोकन; निर्यातींचे रंग तसेच राहतात.",
-  "map.noLayers": "तुम्ही काढलेल्या मार्गिका आणि निकाल येथे दिसतात.",
   "map.group.streetLines": "रस्ता मार्गिका",
   "map.group.railways": "रेल्वे",
   "map.group.cableFerry": "रोपवे आणि फेरी",
@@ -612,5 +602,6 @@ export const mr: Messages = {
   ...calendarMr,
   ...pluginsMr,
   ...streetPhotosMr,
+  ...mapLayersMr,
   ...pluginAdminMr,
 };

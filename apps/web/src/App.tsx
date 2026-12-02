@@ -126,8 +126,6 @@ function StaleTokenBar() {
   );
 }
 
-const NO_PINS: never[] = [];
-
 type Overlay =
   | { kind: "about" }
   | { kind: "guide" }
@@ -304,8 +302,8 @@ function Shell({
               existingRailways={Boolean(prefs.existingRailways)}
               userId={user?.id ?? null}
               onRefreshSession={reload}
-              pinnedLayers={prefs.mapLayers?.[route.id] ?? NO_PINS}
-              onPinnedLayers={(layers) => onPrefs({ mapLayers: { ...prefs.mapLayers, [route.id]: layers } })}
+              layerStack={prefs.mapLayers?.[route.id]}
+              onLayerStack={(stack) => onPrefs({ mapLayers: { ...prefs.mapLayers, [route.id]: stack } })}
             />
           </MessageConsoleProvider>
         </LoadingScreen>

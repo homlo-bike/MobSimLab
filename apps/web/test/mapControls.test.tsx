@@ -20,7 +20,8 @@ import {
   pluginBasemap,
 } from "../src/map/basemaps";
 import { MapControls } from "../src/map/MapControls";
-import { applyHidden, groupOf, groupsOnMap, switchBasemap } from "../src/map/mapLayers";
+import { applyStack } from "../src/map/applyStack";
+import { groupOf, groupsOnMap, switchBasemap } from "../src/map/mapLayers";
 
 afterEach(() => {
   cleanup();
@@ -48,6 +49,12 @@ function fakeMap(ids: string[], visibility: Record<string, string> = {}) {
 describe("basemaps and project layers", () => {
   it("offers the OpenFreeMap styles and Sentinel-2 imagery, each credited", () => {
     expect(BASEMAPS.map((b) => b.kind)).toEqual(["street", "street", "street", "aerial"]);
+    expect(BASEMAPS.map((b) => b.family?.name ?? null)).toEqual([
+      "OpenFreeMap",
+      "OpenFreeMap",
+      "OpenFreeMap",
+      null,
+    ]);
     for (const b of BASEMAPS) expect(b.attribution).toContain("OpenStreetMap contributors");
     expect(basemapById("eox-s2cloudless-2016").attribution).toContain("Copernicus Sentinel data 2016");
     expect(basemapById("nope")).toBe(DEFAULT_BASEMAP);
@@ -185,10 +192,11 @@ describe("basemaps and project layers", () => {
       "rd-connections": "none",
     });
     expect(groupsOnMap(map)).toEqual(["streetLines", "railways"]);
-    applyHidden(map, new Set(["railways"]));
+    const rows = ["tool:streetLines", "tool:railways"];
+    applyStack(map, { visible: { "tool:railways": false } }, rows);
     expect(vis).toMatchObject({ "rd-tracks": "none", "rd-connections": "none" });
     expect(vis["sl-legs"]).toBeUndefined();
-    applyHidden(map, new Set());
+    applyStack(map, {}, rows);
     // Each layer gets back what its tool gave it.
     expect(vis).toMatchObject({ "rd-tracks": "visible", "rd-connections": "none" });
   });
@@ -207,52 +215,66 @@ describe("basemaps and project layers", () => {
       "rd-issues-error",
     ]);
     expect(groupsOnMap(map)).toEqual(["streetLines", "railways", "errors", "warnings"]);
-    applyHidden(map, new Set(["errors"]));
+    const rows = ["tool:streetLines", "tool:railways"];
+    applyStack(map, { visible: { "mark:errors": false } }, rows);
     expect(vis).toMatchObject({ "sl-legs-error": "none", "rd-issues-error": "none" });
     expect(vis["sl-legs-warn"]).toBeUndefined();
     expect(vis["rd-tracks"]).toBeUndefined();
-    applyHidden(map, new Set(["warnings"]));
+    applyStack(map, { visible: { "mark:warnings": false } }, rows);
     expect(vis).toMatchObject({ "sl-legs-error": "visible", "sl-legs-warn": "none" });
     // Hiding a tool's layers hides its errors and warnings too.
-    applyHidden(map, new Set(["streetLines"]));
+    applyStack(map, { visible: { "tool:streetLines": false } }, rows);
     expect(vis).toMatchObject({ "sl-legs": "none", "sl-legs-error": "none", "sl-legs-warn": "none" });
     expect(vis["rd-issues-error"]).toBe("visible");
   });
 });
 
 describe("map controls", () => {
-  it("switches the basemap and hides a group of project layers", () => {
+  it("switches the basemap and switches a layer of the list off", () => {
     const { map } = fakeMap(["sl-legs"]);
     const onBasemap = vi.fn();
-    const onHidden = vi.fn();
+    const onStack = vi.fn();
     render(
       <MapControls
         map={map}
         basemap={DEFAULT_BASEMAP}
         onBasemap={onBasemap}
-        hidden={new Set()}
-        onHidden={onHidden}
+        layers={{
+          rows: ["tool:streetLines", "element:tracks"],
+          marks: [],
+          stack: {},
+          onStack,
+          overlays: new Set(),
+          onOverlays: vi.fn(),
+        }}
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
     fireEvent.click(screen.getByRole("radio", { name: /Sentinel-2 cloudless 2016/ }));
     expect(onBasemap).toHaveBeenCalledWith(basemapById("eox-s2cloudless-2016"));
     fireEvent.click(screen.getByRole("checkbox", { name: "Street lines" }));
-    expect([...onHidden.mock.calls[0]![0]]).toEqual(["streetLines"]);
+    expect(onStack).toHaveBeenLastCalledWith({ visible: { "tool:streetLines": false } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Tracks" }));
+    expect(onStack).toHaveBeenLastCalledWith({ visible: { "element:tracks": false } });
+  });
+
+  it("offers the OpenFreeMap styles as one basemap with a style list", () => {
+    const onBasemap = vi.fn();
+    render(<MapControls map={fakeMap([]).map} basemap={DEFAULT_BASEMAP} onBasemap={onBasemap} />);
+    fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
+    expect(screen.getAllByRole("radio", { name: /OpenFreeMap/ })).toHaveLength(1);
+    const style = screen.getByRole("combobox", { name: "Style of OpenFreeMap" }) as HTMLSelectElement;
+    expect([...style.options].map((o) => o.text)).toEqual(["Positron", "Liberty", "Bright"]);
+    fireEvent.change(style, { target: { value: "openfreemap-liberty" } });
+    expect(onBasemap).toHaveBeenCalledWith(basemapById("openfreemap-liberty"));
+    // No colour vision preview in the map's layers any more.
+    expect(screen.queryByText("Colour vision preview")).toBeNull();
   });
 
   it("offers a date for daily imagery and shows its own note", () => {
     const onBasemap = vi.fn();
     const hls = basemapById("gibs-hls-sentinel-2");
-    render(
-      <MapControls
-        map={fakeMap([]).map}
-        basemap={hls}
-        onBasemap={onBasemap}
-        hidden={new Set()}
-        onHidden={vi.fn()}
-      />,
-    );
+    render(<MapControls map={fakeMap([]).map} basemap={hls} onBasemap={onBasemap} />);
     fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
     expect(screen.getByText(/About 30 m per pixel/)).toBeTruthy();
     const date = screen.getByLabelText("Imagery date") as HTMLInputElement;
@@ -290,15 +312,7 @@ describe("map controls", () => {
     });
     vi.stubGlobal("fetch", fetch);
     const { map, raw } = fakeMap([]);
-    render(
-      <MapControls
-        map={map}
-        basemap={DEFAULT_BASEMAP}
-        onBasemap={vi.fn()}
-        hidden={new Set()}
-        onHidden={vi.fn()}
-      />,
-    );
+    render(<MapControls map={map} basemap={DEFAULT_BASEMAP} onBasemap={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Search places" }));
     const input = screen.getByRole("searchbox", { name: "Town, street, station or address" });
     fireEvent.change(input, { target: { value: "zurich" } });
@@ -317,15 +331,7 @@ describe("map controls", () => {
       ),
     );
     const { map } = fakeMap([]);
-    render(
-      <MapControls
-        map={map}
-        basemap={DEFAULT_BASEMAP}
-        onBasemap={vi.fn()}
-        hidden={new Set()}
-        onHidden={vi.fn()}
-      />,
-    );
+    render(<MapControls map={map} basemap={DEFAULT_BASEMAP} onBasemap={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Search places" }));
     const input = screen.getByRole("searchbox");
     fireEvent.change(input, { target: { value: "zurich" } });

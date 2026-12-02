@@ -18,6 +18,7 @@ import { pluginCodeYo } from "./plugin-code/yo";
 import { populationYo } from "./population/yo";
 import { resultsYo } from "./results/yo";
 import { pluginsYo } from "./plugins/yo";
+import { mapLayersYo } from "./map-layers/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
 import type { Messages } from "./en";
@@ -512,22 +513,12 @@ export const yo: Messages = {
   "map.places": "Àwọn ibi tí a rí",
   "map.searchCredit": "Orúkọ àwọn ibi © àwọn olùkópa OpenStreetMap, tí a rí pẹ̀lú Photon",
   "map.layers": "Àwọn ìpele máàpù",
-  "map.alwaysShow": "Máa fihàn nígbà gbogbo",
-  "map.alwaysShowHint":
-    "Ó máa hàn lórí gbogbo táàbù máàpù, ohun èlò yòówù tó ṣí sílẹ̀. A fi pamọ́ sínú àkáǹtì rẹ fún iṣẹ́ àkànṣe yìí.",
-  "map.pin.serviceLines": "Àwọn ọ̀nà iṣẹ́",
-  "map.pin.tracks": "Àwọn ọ̀nà ojú irin",
-  "map.pin.stations": "Àwọn ibùdó",
-  "map.pin.stops": "Àwọn ibùdókọ̀",
-  "map.pin.streetSetups": "Ètò òpópónà",
-  "map.pin.regions": "Àwọn agbègbè",
   "map.basemap": "Máàpù ìpìlẹ̀",
   "map.streetMap": "Máàpù",
   "map.aerial": "Láti òkè",
   "map.aerialNote":
     "Àwòrán sátẹ́láìtì tó tó nǹkan bí mítà 10 fún píkísẹ́lì kan: ó dára láti rí bí a ṣe ń lo ilẹ̀, ó nípọn jù láti ya ọ̀nà ojú irin tàbí ẹ̀gbẹ́ òpópónà.",
   "map.imageryDate": "Ọjọ́ àwòrán",
-  "map.projectLayers": "Àwọn ìpele iṣẹ́ àkànṣe",
   "map.cvd": "Àyẹ̀wò ìríran àwọ̀",
   "map.cvd.none": "Ìríran àwọ̀ déédéé",
   "map.cvd.protanopia": "Protanopia (kò sí kóònù pupa)",
@@ -536,7 +527,6 @@ export const yo: Messages = {
   "map.cvd.achromatopsia": "Achromatopsia (kò sí àwọ̀)",
   "map.cvd.hint":
     "Ó ń fi àwòrán ilẹ̀ hàn bí àwọn tó ní ìríran àwọ̀ yìí ṣe ń rí i, láti ṣàyẹ̀wò bóyá a lè dá àwọ̀ ìlà àti àwọn ẹ̀gbẹ́ mọ̀ yàtọ̀. Àyẹ̀wò nínú táàbù aṣàwákiri yìí nìkan ni; àwọn fáìlì tí a kó jáde máa pa àwọ̀ wọn mọ́.",
-  "map.noLayers": "Àwọn ìlà àti àbájáde tí o yà yóò hàn níbí.",
   "map.group.streetLines": "Àwọn ìlà òpópónà",
   "map.group.railways": "Ọ̀nà ojú irin",
   "map.group.cableFerry": "Ọkọ̀ okùn àti ọkọ̀ ojú omi",
@@ -615,5 +605,6 @@ export const yo: Messages = {
   ...calendarYo,
   ...pluginsYo,
   ...streetPhotosYo,
+  ...mapLayersYo,
   ...pluginAdminYo,
 };

@@ -1,4 +1,3 @@
-import { colourVisionStyle, useColourVision } from "./colourVision";
 import {
   AttributionControl,
   type IControl,
@@ -6,7 +5,7 @@ import {
   NavigationControl,
   ScaleControl,
 } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   type Basemap,
@@ -24,16 +23,32 @@ import {
 import { activePlugins } from "../plugins/registry";
 import { isDark, useDark } from "../shell/theme";
 import { applyMapTheme } from "./darkLayers";
+import { applyStack } from "./applyStack";
+import {
+  blendOf,
+  type Element,
+  layerRows,
+  type LayerStack,
+  opacityOf,
+  rememberedStack,
+  rememberStack,
+} from "./layerStack";
+import { useLayerStackState } from "./layerStackContext";
+import type { LegendEntry } from "./LayerPanel";
 import { MapControls } from "./MapControls";
 import { createMap, NoMapNotice } from "./NoMapNotice";
 import "./worker";
-import { applyHidden, markBasemap, type OverlayGroup, switchBasemap } from "./mapLayers";
+import { markBasemap, switchBasemap } from "./mapLayers";
 import { applyOverlays, rememberOverlays, rememberedOverlays } from "./overlays";
 
 interface Props {
   /** Called once the map style has loaded, and with `null` when the map is removed. */
   onReady?: (map: MapLibreMap | null) => void;
+  /** Legends of the helper layers, by row id (an open project's). */
+  legends?: Record<string, readonly LegendEntry[]>;
 }
+
+const NO_ELEMENTS: readonly Element[] = [];
 
 /** A MapLibre control that only holds an element React renders into (the place search and layer buttons). */
 class HostControl implements IControl {
@@ -54,7 +69,7 @@ const SERVER_WAIT_MS = 5000;
  * place search and the layer control (basemaps and the project's layers) above the zoom buttons.
  * Side effects: creates a WebGL map on mount and removes it on unmount.
  */
-export function MapView({ onReady }: Props) {
+export function MapView({ onReady, legends }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const ready = useRef(onReady);
   ready.current = onReady;
@@ -63,13 +78,20 @@ export function MapView({ onReady }: Props) {
   const [noMap, setNoMap] = useState(false);
   const [host, setHost] = useState<HTMLElement | null>(null);
   const [basemap, setBasemap] = useState<Basemap>(rememberedBasemap);
-  const [hidden, setHidden] = useState<ReadonlySet<OverlayGroup>>(() => new Set());
-  const cvd = useColourVision();
+  // The layer list: an open project's (saved in the person's account), else this browser's.
+  const project = useLayerStackState();
+  const [localStack, setLocalStack] = useState<LayerStack>(rememberedStack);
+  const stack = project?.stack ?? localStack;
+  const onStack = (next: LayerStack) => {
+    if (project) project.onStack(next);
+    else {
+      setLocalStack(next);
+      rememberStack(next);
+    }
+  };
   /** The WMS and WMTS overlays shown (ids of layers an Admin added). */
   const [overlays, setOverlays] = useState<ReadonlySet<string>>(rememberedOverlays);
   const attribution = useRef<AttributionControl | null>(null);
-  const hiddenNow = useRef(hidden);
-  hiddenNow.current = hidden;
   const dark = useDark();
   /** The style the map draws now, so a theme change only reloads a basemap that has a dark design. */
   const drawn = useRef<string | null>(null);
@@ -126,10 +148,17 @@ export function MapView({ onReady }: Props) {
         void Promise.race([asked, new Promise((r) => setTimeout(r, SERVER_WAIT_MS))]).then(decide);
       else decide();
     });
-    // Tools add their layers as they open: hide the new ones of hidden groups too.
+    // Tools add their layers as they open: the layer list orders, hides and fades the new ones too.
+    // Once a frame at most: the list's own changes to the style fire this again.
+    let queued = false;
     map.on?.("styledata", () => {
-      if (hiddenNow.current.size) applyHidden(map, hiddenNow.current);
       applyMapTheme(map, darkMapNow.current);
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (!gone) setStyleVersion((n) => n + 1);
+      });
     });
     return () => {
       gone = true;
@@ -142,9 +171,28 @@ export function MapView({ onReady }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is made once; later basemap picks switch its style
   }, []);
 
-  useEffect(() => {
-    if (map) applyHidden(map, hidden);
-  }, [map, hidden]);
+  // The rows of the layer list follow what is on the map: worked out again when a tool adds or removes layers.
+  const [styleVersion, setStyleVersion] = useState(0);
+  const elements = project?.elements ?? NO_ELEMENTS;
+  const overlayIds = availableOverlays()
+    .map((l) => l.id)
+    .join("\n");
+  const { rows, marks } = useMemo(
+    () => layerRows(map, elements, Boolean(project), overlayIds ? overlayIds.split("\n") : [], stack),
+    // `styleVersion` stands for the map's layers.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `styleVersion` stands for the map's layers
+    [map, elements, project, overlayIds, stack, styleVersion],
+  );
+  const applyNow = useRef<() => void>(() => {});
+  applyNow.current = () => {
+    if (!map) return;
+    try {
+      applyStack(map, stack, rows);
+    } catch {
+      // The style is loading (a basemap switch): its load applies the list again.
+    }
+  };
+  useEffect(() => applyNow.current(), [map, stack, rows, styleVersion]);
 
   // Keyed basemaps (Esri) are offered once the API says an Admin has saved their key, also when the key is saved
   // while this map is open. A keyed basemap picked before a reload comes back once it is offered again.
@@ -177,6 +225,8 @@ export function MapView({ onReady }: Props) {
     if (map) applyMapTheme(map, darkMap);
   }, [map, darkMap]);
 
+  const stackNow = useRef(stack);
+  stackNow.current = stack;
   // WMS and WMTS overlays: drawn when picked, also once the API offers them or the project's plugins change.
   const [serverVersion, setServerVersion] = useState(0);
   useEffect(() => onServerBasemaps(() => setServerVersion((n) => n + 1)), []);
@@ -185,7 +235,10 @@ export function MapView({ onReady }: Props) {
     if (!map) return;
     const draw = () => {
       try {
-        applyOverlays(map, availableOverlays(), overlays);
+        applyOverlays(map, availableOverlays(), overlays, (id) => ({
+          blend: blendOf(stackNow.current, `overlay:${id}`),
+          opacity: opacityOf(stackNow.current, `overlay:${id}`),
+        }));
       } catch {
         // The style is loading (a basemap switch): the switch's own load draws them.
       }
@@ -193,7 +246,7 @@ export function MapView({ onReady }: Props) {
     draw();
     map.on?.("style.load", draw);
     return () => void map.off?.("style.load", draw);
-  }, [map, overlays, serverVersion, activeNow]);
+  }, [map, overlays, serverVersion, activeNow, stack.blend, stack.opacity]);
   const pickOverlays = (ids: ReadonlySet<string>) => {
     setOverlays(ids);
     rememberOverlays(ids);
@@ -205,7 +258,7 @@ export function MapView({ onReady }: Props) {
     const shown = themedBasemap(basemap, dark);
     if (shown.styleUrl === drawn.current) return;
     drawn.current = shown.styleUrl;
-    switchBasemap(map, shown, () => applyHidden(map, hiddenNow.current));
+    switchBasemap(map, shown, () => applyNow.current());
     // Only the theme: picking a basemap switches it below.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the theme: picking a basemap switches it below
   }, [map, dark]);
@@ -221,7 +274,7 @@ export function MapView({ onReady }: Props) {
     if (!on) return;
     const shown = themedBasemap(b, dark);
     drawn.current = shown.styleUrl;
-    switchBasemap(on, shown, () => applyHidden(on, hiddenNow.current));
+    switchBasemap(on, shown, () => applyNow.current());
     if (attribution.current) on.removeControl(attribution.current);
     attribution.current = new AttributionControl({
       compact: b.kind === "aerial",
@@ -235,7 +288,7 @@ export function MapView({ onReady }: Props) {
   // Tailwind's `absolute`; so the map fills an absolutely positioned wrapper instead.
   return (
     <div className={`absolute inset-0${darkMap ? " map-dark" : ""}`}>
-      <div ref={container} className="h-full w-full" data-testid="map" style={colourVisionStyle(cvd)} />
+      <div ref={container} className="h-full w-full" data-testid="map" />
       {noMap && <NoMapNotice />}
       {host &&
         createPortal(
@@ -243,10 +296,7 @@ export function MapView({ onReady }: Props) {
             map={map}
             basemap={basemap}
             onBasemap={(b) => pickBasemap(b)}
-            hidden={hidden}
-            onHidden={setHidden}
-            overlays={overlays}
-            onOverlays={pickOverlays}
+            layers={{ rows, marks, stack, onStack, overlays, onOverlays: pickOverlays, legends }}
           />,
           host,
         )}

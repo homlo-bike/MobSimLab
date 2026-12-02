@@ -22,6 +22,11 @@ export interface Basemap {
     /** [west, south, east, north]: the map asks for no tiles outside. */
     bounds?: [number, number, number, number];
   };
+  /**
+   * Styles of one map (the same OpenStreetMap data drawn differently) are one choice in the layer control, with a
+   * dropdown of their styles: the map's name, and this style's.
+   */
+  family?: { name: string; style: string };
   /** Shown in the layer control instead of "Aerial" or "Street map" (WMS, WMTS or XYZ for an Admin's service). */
   tag?: string;
   /** Plugin basemaps: one sentence on the imagery (its resolution), shown instead of the core note. */
@@ -47,6 +52,7 @@ export const DEFAULT_BASEMAP: Basemap = {
   id: "openfreemap-positron",
   label: "OpenFreeMap Positron",
   kind: "street",
+  family: { name: "OpenFreeMap", style: "Positron" },
   styleUrl: "https://tiles.openfreemap.org/styles/positron",
   darkStyleUrl: "https://tiles.openfreemap.org/styles/dark",
   attribution: OSM_ATTRIBUTION,
@@ -69,6 +75,7 @@ export const BASEMAPS: readonly Basemap[] = [
     id: "openfreemap-liberty",
     label: "OpenFreeMap Liberty",
     kind: "street",
+    family: { name: "OpenFreeMap", style: "Liberty" },
     styleUrl: "https://tiles.openfreemap.org/styles/liberty",
     attribution: OSM_ATTRIBUTION,
   },
@@ -76,6 +83,7 @@ export const BASEMAPS: readonly Basemap[] = [
     id: "openfreemap-bright",
     label: "OpenFreeMap Bright",
     kind: "street",
+    family: { name: "OpenFreeMap", style: "Bright" },
     styleUrl: "https://tiles.openfreemap.org/styles/bright",
     attribution: OSM_ATTRIBUTION,
   },

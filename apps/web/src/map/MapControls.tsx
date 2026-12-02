@@ -1,12 +1,10 @@
-import { ColourVisionPicker } from "./colourVision";
 import { type Map as MapLibreMap, Marker } from "maplibre-gl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/i18n";
-import type { MessageKey } from "../i18n/messages";
 import { CameraIcon, CloseIcon, LayersIcon, SearchIcon } from "../shell/icons";
-import { availableBasemaps, availableOverlays, type Basemap, newestDay } from "./basemaps";
-import { groupsOnMap, OVERLAY_GROUPS, type OverlayGroup } from "./mapLayers";
-import { usePinnedLayers } from "./pinnedLayers";
+import { availableOverlays, type Basemap } from "./basemaps";
+import type { LayerStack, MARKS } from "./layerStack";
+import { BasemapPicker, LayerList, type LegendEntry } from "./LayerPanel";
 import { type Place, searchPlaces } from "./places";
 import { StreetPhotoPanel } from "./StreetPhotoPanel";
 import { onStreetPhotoSources, refreshStreetPhotoSources, streetPhotoSources } from "./streetPhotos";
@@ -14,27 +12,42 @@ import { engineErrorText } from "../i18n/engine";
 
 type Open = "search" | "layers" | "photos" | null;
 
+/** What the layer list shows and changes (MapView works it out from the map and the person's list). */
+export interface LayerProps {
+  /** Row ids shown, top first. */
+  rows: readonly string[];
+  marks: readonly (typeof MARKS)[number][];
+  stack: LayerStack;
+  onStack: (next: LayerStack) => void;
+  /** The WMS and WMTS overlays shown, by id. */
+  overlays: ReadonlySet<string>;
+  onOverlays: (ids: ReadonlySet<string>) => void;
+  legends?: Record<string, readonly LegendEntry[]>;
+}
+
+const NO_LAYERS: LayerProps = {
+  rows: [],
+  marks: [],
+  stack: {},
+  onStack: () => {},
+  overlays: new Set(),
+  onOverlays: () => {},
+};
+
 /**
- * Purpose: the map's own buttons above the zoom buttons: place search, and the layer control (which basemap,
- * and which of the project's layers show). Each opens a panel to the left of the buttons.
+ * Purpose: the map's own buttons above the zoom buttons: place search, and the layer control (the layer list
+ * and the basemap). Each opens a panel to the left of the buttons.
  */
 export function MapControls({
   map,
   basemap,
   onBasemap,
-  hidden,
-  onHidden,
-  overlays = new Set<string>(),
-  onOverlays = () => {},
+  layers = NO_LAYERS,
 }: {
   map: MapLibreMap | null;
   basemap: Basemap;
   onBasemap: (b: Basemap) => void;
-  hidden: ReadonlySet<OverlayGroup>;
-  onHidden: (h: ReadonlySet<OverlayGroup>) => void;
-  /** The WMS and WMTS overlays shown, by id. */
-  overlays?: ReadonlySet<string>;
-  onOverlays?: (ids: ReadonlySet<string>) => void;
+  layers?: LayerProps;
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState<Open>(null);
@@ -90,20 +103,16 @@ export function MapControls({
         {photos && button("photos", t("photos.button"), <CameraIcon size={17} />, "map-photos")}
       </div>
       {open && (
-        <div className="absolute top-0 right-full mr-2 max-h-[38vh] w-80 overflow-y-auto md:max-h-[70vh] max-w-[calc(100vw-4.5rem)] rounded-xl border border-slate-200 bg-white text-sm text-slate-900 shadow-xl">
+        <div className="absolute top-0 right-full mr-2 max-h-[38vh] w-[22rem] overflow-y-auto md:max-h-[70vh] max-w-[calc(100vw-4.5rem)] rounded-xl border border-slate-200 bg-white text-sm text-slate-900 shadow-xl">
           {open === "search" ? (
             <PlaceSearch map={map} onClose={() => setOpen(null)} />
           ) : open === "photos" ? (
             <StreetPhotoPanel map={map} onClose={() => setOpen(null)} />
           ) : (
             <LayerPanel
-              map={map}
               basemap={basemap}
               onBasemap={onBasemap}
-              hidden={hidden}
-              onHidden={onHidden}
-              overlays={overlays}
-              onOverlays={onOverlays}
+              layers={layers}
               onClose={() => setOpen(null)}
             />
           )}
@@ -258,152 +267,35 @@ function showPin(map: MapLibreMap, at: [number, number]) {
 }
 
 /**
- * Purpose: pick the basemap (street maps or aerial imagery) and show or hide each kind of project layer
- * that is on the map now.
+ * Purpose: the Map layers panel: the layer list (every layer the map can show, in drawing order, with switches,
+ * opacity and blend) above the basemap picker.
  */
 function LayerPanel({
-  map,
   basemap,
   onBasemap,
-  hidden,
-  onHidden,
-  overlays,
-  onOverlays,
+  layers,
   onClose,
 }: {
-  map: MapLibreMap | null;
   basemap: Basemap;
   onBasemap: (b: Basemap) => void;
-  hidden: ReadonlySet<OverlayGroup>;
-  onHidden: (h: ReadonlySet<OverlayGroup>) => void;
-  overlays: ReadonlySet<string>;
-  onOverlays: (ids: ReadonlySet<string>) => void;
+  layers: LayerProps;
   onClose: () => void;
 }) {
   const { t } = useI18n();
-  const [present, setPresent] = useState<OverlayGroup[]>(() => (map ? groupsOnMap(map) : []));
-  useEffect(() => {
-    if (!map) return;
-    const update = () => {
-      const now = groupsOnMap(map);
-      setPresent((p) => (p.join() === now.join() ? p : now));
-    };
-    update();
-    map.on("styledata", update);
-    return () => void map.off("styledata", update);
-  }, [map]);
-
-  const offered = availableOverlays();
-  const pins = usePinnedLayers();
-  const flip = (g: OverlayGroup) => {
-    const next = new Set(hidden);
-    if (next.has(g)) next.delete(g);
-    else next.add(g);
-    onHidden(next);
-  };
-
   return (
     <div aria-label={t("map.layers")} role="group">
       <PanelHead title={t("map.layers")} onClose={onClose} />
-      <fieldset className="px-3 pt-1 pb-2">
-        <legend className="caps pb-1">{t("map.basemap")}</legend>
-        {availableBasemaps().map((b) => (
-          <label key={b.id} className="flex min-h-10 cursor-pointer items-center gap-2.5">
-            <input
-              type="radio"
-              name="basemap"
-              checked={basemap.id === b.id}
-              onChange={() => onBasemap(b)}
-              className="h-4 w-4 accent-blue-700"
-            />
-            <span className="min-w-0 flex-1">{b.label}</span>
-            <span
-              className={`tag ${b.tag ? "bg-sky-100 text-sky-900" : b.kind === "aerial" ? "bg-emerald-100 text-emerald-900" : "bg-slate-100 text-slate-700"}`}
-            >
-              {b.tag ?? t(b.kind === "aerial" ? "map.aerial" : "map.streetMap")}
-            </span>
-          </label>
-        ))}
-        {basemap.date && (
-          <label className="mt-1 flex min-h-10 items-center gap-2.5 text-sm">
-            {t("map.imageryDate")}
-            <input
-              type="date"
-              className="w-auto"
-              min={basemap.date.first}
-              max={newestDay(basemap) ?? undefined}
-              value={basemap.day ?? newestDay(basemap) ?? ""}
-              onChange={(e) => {
-                const day = e.target.value;
-                if (/^\d{4}-\d{2}-\d{2}$/.test(day)) onBasemap({ ...basemap, day });
-              }}
-            />
-          </label>
-        )}
-        {basemap.kind === "aerial" && basemap.note !== "" && (
-          <p className="mt-1 text-xs text-slate-600">{basemap.note ?? t("map.aerialNote")}</p>
-        )}
-      </fieldset>
-      {offered.length > 0 && (
-        <fieldset className="border-t border-slate-100 px-3 pt-2 pb-2">
-          <legend className="caps float-left w-full pb-1">{t("map.overlays")}</legend>
-          {offered.map((l) => (
-            <label key={l.id} className="clear-both flex min-h-10 cursor-pointer items-center gap-2.5">
-              <input
-                type="checkbox"
-                checked={overlays.has(l.id)}
-                onChange={() => {
-                  const next = new Set(overlays);
-                  if (next.has(l.id)) next.delete(l.id);
-                  else next.add(l.id);
-                  onOverlays(next);
-                }}
-                className="h-4 w-4 accent-blue-700"
-              />
-              <span className="min-w-0 flex-1">{l.label}</span>
-              <span className="tag bg-sky-100 text-sky-900">{l.kind.toUpperCase()}</span>
-            </label>
-          ))}
-        </fieldset>
-      )}
-      <fieldset className="border-t border-slate-100 px-3 pt-2 pb-3">
-        <legend className="caps float-left w-full pb-1">{t("map.projectLayers")}</legend>
-        {present.length === 0 && <p className="clear-both text-xs text-slate-500">{t("map.noLayers")}</p>}
-        {OVERLAY_GROUPS.filter((g) => present.includes(g.id)).map((g) => (
-          <label key={g.id} className="clear-both flex min-h-10 cursor-pointer items-center gap-2.5">
-            <input
-              type="checkbox"
-              checked={!hidden.has(g.id)}
-              onChange={() => flip(g.id)}
-              className="h-4 w-4 accent-blue-700"
-            />
-            {t(`map.group.${g.id}` as MessageKey)}
-          </label>
-        ))}
-      </fieldset>
-      <ColourVisionPicker className="border-t border-slate-100 px-3 pt-2 pb-3" />
-      {pins && pins.available.length > 0 && (
-        <fieldset className="border-t border-slate-100 px-3 pt-2 pb-3">
-          <legend className="caps float-left w-full pb-1">{t("map.alwaysShow")}</legend>
-          <p className="clear-both text-xs text-slate-500">{t("map.alwaysShowHint")}</p>
-          {pins.available.map((id) => (
-            <label key={id} className="clear-both flex min-h-10 cursor-pointer items-center gap-2.5">
-              <input
-                type="checkbox"
-                checked={pins.pinned.has(id)}
-                onChange={() => {
-                  const next = new Set(pins.pinned);
-                  if (next.has(id)) next.delete(id);
-                  else next.add(id);
-                  pins.onChange(next);
-                }}
-                className="h-4 w-4 accent-blue-700"
-              />
-              {t(`map.pin.${id}` as MessageKey)}
-            </label>
-          ))}
-        </fieldset>
-      )}
+      <LayerList
+        rows={layers.rows}
+        marks={layers.marks}
+        stack={layers.stack}
+        onStack={layers.onStack}
+        overlays={availableOverlays()}
+        shownOverlays={layers.overlays}
+        onOverlays={layers.onOverlays}
+        legends={layers.legends}
+      />
+      <BasemapPicker basemap={basemap} onBasemap={onBasemap} />
     </div>
   );
 }

@@ -39,7 +39,7 @@ export const guideEn: Guide = [
     title: "The map",
     body: [
       "Drag to move, scroll or pinch to zoom, and right-drag or two-finger-drag to turn and tilt. The **search** box finds a town, street, station or address.",
-      "The **layers** button switches between street maps and aerial imagery and shows or hides the project's layers. Under **Always show** you can keep the project's lines, tracks, stations, stops, street setups and regions on every map tab.",
+      "The **layers** button lists every layer the map can show: the project's tracks, stations, service lines, bus stops, depots, street setups and regions, the open tool's layers, helper layers (buildings near the network, streets used by service lines) and imagery. The top layer is drawn on top: drag a layer by its handle to change the order, switch it on or off, and open its settings for its opacity (and, for imagery, a blend mode such as multiply for hill shade). Below the list you pick the basemap; the OpenFreeMap styles are one choice with a style list.",
     ],
   },
   {

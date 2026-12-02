@@ -18,6 +18,7 @@ import { pluginCodeVi } from "./plugin-code/vi";
 import { populationVi } from "./population/vi";
 import { resultsVi } from "./results/vi";
 import { pluginsVi } from "./plugins/vi";
+import { mapLayersVi } from "./map-layers/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
 import type { Messages } from "./en";
@@ -512,22 +513,12 @@ export const vi: Messages = {
   "map.places": "Địa điểm tìm thấy",
   "map.searchCredit": "Tên địa điểm © những người đóng góp OpenStreetMap, tìm bằng Photon",
   "map.layers": "Lớp bản đồ",
-  "map.alwaysShow": "Luôn hiển thị",
-  "map.alwaysShowHint":
-    "Hiện trên mọi thẻ có bản đồ, dù đang mở công cụ nào. Được lưu trong tài khoản của bạn cho dự án này.",
-  "map.pin.serviceLines": "Tuyến dịch vụ",
-  "map.pin.tracks": "Đường ray",
-  "map.pin.stations": "Ga",
-  "map.pin.stops": "Điểm dừng",
-  "map.pin.streetSetups": "Thiết lập đường phố",
-  "map.pin.regions": "Khu vực",
   "map.basemap": "Bản đồ nền",
   "map.streetMap": "Bản đồ",
   "map.aerial": "Ảnh vệ tinh",
   "map.aerialNote":
     "Ảnh vệ tinh khoảng 10 m mỗi điểm ảnh: tốt để xem sử dụng đất, quá thô để vẽ đường ray hay bó vỉa.",
   "map.imageryDate": "Ngày ảnh",
-  "map.projectLayers": "Lớp của dự án",
   "map.cvd": "Xem trước thị giác màu",
   "map.cvd.none": "Thị giác màu bình thường",
   "map.cvd.protanopia": "Mù màu đỏ (không có tế bào nón đỏ)",
@@ -536,7 +527,6 @@ export const vi: Messages = {
   "map.cvd.achromatopsia": "Mù màu hoàn toàn (không có màu)",
   "map.cvd.hint":
     "Hiển thị bản đồ như người có thị giác màu này nhìn thấy, để kiểm tra màu tuyến và các dải có phân biệt được không. Chỉ là bản xem trước trong thẻ trình duyệt này; tệp xuất giữ nguyên màu.",
-  "map.noLayers": "Các tuyến và kết quả bạn vẽ hiện ở đây.",
   "map.group.streetLines": "Tuyến đường bộ",
   "map.group.railways": "Đường sắt",
   "map.group.cableFerry": "Cáp treo và phà",
@@ -612,5 +602,6 @@ export const vi: Messages = {
   ...calendarVi,
   ...pluginsVi,
   ...streetPhotosVi,
+  ...mapLayersVi,
   ...pluginAdminVi,
 };

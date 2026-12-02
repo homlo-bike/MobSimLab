@@ -3,8 +3,8 @@ import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 
 /**
- * Colour vision preview: the map and the schematic as people with a colour vision deficiency see them, so line
- * colours, noise bands and coverage colours can be checked. A preview for this browser tab only; nothing is saved.
+ * Colour vision preview: the schematic as people with a colour vision deficiency see it, so line colours can be
+ * checked. A preview for this browser tab only; nothing is saved.
  *
  * The three dichromacies use the matrices of Machado, Oliveira and Fernandes (2009), "A physiologically-based
  * model for simulation of color vision deficiency", IEEE TVCG 15(6), at severity 1.0, applied in linear RGB (the
