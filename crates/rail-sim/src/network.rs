@@ -877,7 +877,12 @@ impl<'m> NetworkSim<'m> {
                 _ => break,
             }
         }
-        // Trains ahead on the path (moving block, sidings, turn-back).
+        // Trains ahead on the path (moving block, sidings, turn-back). A train past the end of the
+        // routes set is behind the signal there, which protects it: it does not shorten the
+        // authority. Its following margin reached back over that signal, and the authority of a
+        // train running up to it was cut short under it (Damascus test, 20:06: a train passed its
+        // end of authority).
+        let routes_end = eoa;
         let mut behind = false;
         for (oi, o) in self.trains.iter().enumerate() {
             if oi == ti {
@@ -894,7 +899,7 @@ impl<'m> NetworkSim<'m> {
                         Dir::Down => (p.to_m - c1, p.to_m - c0),
                     };
                     let rear = tr.path.start[i] + u0.min(u1);
-                    if rear > tr.s - 1e-6 {
+                    if rear > tr.s - 1e-6 && rear < routes_end - 1e-6 {
                         // On a storage track trains close up to the stabling
                         // gap the planner stacks them with.
                         let margin = if self.m.is_storage(pc) {
