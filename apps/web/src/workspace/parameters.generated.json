@@ -6568,6 +6568,48 @@
    }
   },
   {
+   "id": "cost.land.width_double_m",
+   "label": "Land and property purchase: width of land bought along a double track",
+   "group": "Cost",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     12,
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "cost.land.width_single_m",
+   "label": "Land and property purchase: width of land bought along a single track",
+   "group": "Cost",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     8,
+     10,
+     14
+    ]
+   }
+  },
+  {
+   "id": "cost.land.compensation_share",
+   "label": "Land and property purchase: buildings and other compensation on top of the land value",
+   "group": "Cost",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.1,
+     0.15,
+     0.2
+    ]
+   }
+  },
+  {
    "id": "cost.opex.vehicle_hour",
    "label": "Road vehicle operating cost per vehicle-hour",
    "group": "Cost",

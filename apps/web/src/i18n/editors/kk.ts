@@ -6,7 +6,6 @@ export const editorsKk = {
   "severity.warning": "Ескерту",
   "severity.info": "Ескертпе",
   "severity.ok": "OK",
-
   "rail.title": "Теміржол",
   "rail.modeForNew": "Жаңа станциялар мен жолдар үшін түр",
   "rail.mode.long_distance_rail": "Алыс қашықтықтағы пойыз",
@@ -249,7 +248,6 @@ export const editorsKk = {
   "rail.trackworkAt": "{id} қиылысындағы жол құрылғысы",
   "rail.diamond": "Ромб",
   "rail.turnSlip": "Екі жақты бағыттаманы екінші жаққа бұру",
-
   "rail.stationN": "Станция {id}",
   "rail.line.title": "Қызмет желілері",
   "rail.line.intro":
@@ -346,7 +344,6 @@ export const editorsKk = {
   "rail.access.shortAt": "{name}: платформа {platform}, қажет {needed}",
   "rail.access.platformMm": "Платформа {value} мм",
   "rail.access.floorMm": "Пойыз едені {value} мм",
-
   "rail.hint.select":
     "Өңдеу үшін станцияны, жолды, бағыттаманы немесе бағдаршамды басыңыз. Станциялар мен жол нүктелерін сүйреңіз; бағыттаманы немесе бағдаршамды жолы бойымен сүйреңіз.",
   "rail.hint.station": "Станция қою үшін картаны басыңыз. Содан кейін оны орнына сүйреп, бұраңыз.",
@@ -399,7 +396,6 @@ export const editorsKk = {
   "rail.handle.rotateHint": "Станцияны бұру үшін сүйреңіз",
   "rail.handle.leadHint": "Қосылыстан түзу бөлікті ұзарту немесе қысқарту үшін сүйреңіз",
   "rail.handle.moveHint": "Жылжыту үшін сүйреңіз; таңдау үшін басыңыз",
-
   "rail.tools": "Теміржол құралдары",
   "rail.tool.select": "Таңдау және жылжыту",
   "rail.tool.station": "Станция",
@@ -412,7 +408,6 @@ export const editorsKk = {
   "rail.osmUnauthorised": "Бар теміржолдарды жүктеу үшін кіріңіз.",
   "rail.osmInvalidTile": "Жарамсыз тақта",
   "rail.osmUnavailable": "OpenStreetMap теміржолдары қазір қолжетімсіз.",
-
   "street.kind.via": "арқылы",
   "street.kind.viaTitle": "Аралық нүкте: бағытты пішіндейді, жолаушысыз",
   "street.kind.stop": "аялдама",
@@ -439,6 +434,8 @@ export const editorsKk = {
   "street.battery": "Батарея қоры",
   "street.doorsBoth": "Екі жағында есіктер",
   "street.points": "Бағыт нүктелері · айналым реті",
+  "street.waitingForStreets":
+    "Сақталған желі сақталған күйінде көрсетілген. Айналасындағы көшелер жүктелгеннен кейін оны өзгертуге болады.",
   "street.noPoints": "Әзірге нүкте жоқ. Нүкте қосуды таңдап, көшені басыңыз.",
   "street.viaN": "Аралық нүкте {n}",
   "street.end": "Соңы",
@@ -793,7 +790,6 @@ export const editorsKk = {
   "schematic.count.other": "{count} желі",
   "schematic.stationCount.one": "{count} бекет",
   "schematic.stationCount.other": "{count} бекет",
-
   "station.features": "Жабдықтар",
   "station.symbol.step_free": "Баспалдақсыз кіру",
   "station.symbol.ramp": "Пандус",
@@ -890,7 +886,6 @@ export const editorsKk = {
   "schematic.row.gradient": "Станциялар арасындағы еңіс: орташа және ең тік {step} м",
   "schematic.gradientMax": "ең көбі {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Шу",
   "noise.showBand": "Шу белдеуін көрсету",
   "noise.indicator": "Шу көрсеткіші",
@@ -1615,7 +1610,6 @@ export const editorsKk = {
     "Жолдың деңгейлері мен еңістерінен биіктіктер, көше деңгейіне қатысты (мұнда жер бедерінің биіктіктері жүктелмеген).",
   "rail.profileLegend":
     "Тұтас: рельс басы. Үзік: жер (Copernicus GLO-30, тегістелген). Биіктіктер беткі модельден, ±4 м.",
-
   "walk.title": "Аялдамаға дейін жаяу",
   "walk.intro":
     "Желілер маңындағы аумақтың қаншасы көшелер мен жаяу жүргінші жолдары арқылы аялдамаға не станцияға қысқа жаяу қашықтықта, әр бағдаршамды өткелде күтумен.",
@@ -1683,4 +1677,7 @@ export const editorsKk = {
   "spacing.onFootHint":
     "Белгіленген аялдамалар арасындағы жаяу қашықтықты қосу үшін жоғарыда жаяу қолжетімділікті есептеңіз.",
   "kit.savedWithProject": "Сызба жобамен бірге сақталады.",
+  "rail.landToBuy": "Жер сатып алу керек",
+  "rail.landToBuyHint":
+    "Жол жалпыға ортақ жолдардан тыс өтеді: шығын кестелері оның бойындағы жерді (тоннельдер мен көпірлерде емес) және ол жер бетінде жететін станциялардың астындағы жерді, ғимараттар үшін өтемақымен қоса, қосады.",
 } satisfies EditorMessages;

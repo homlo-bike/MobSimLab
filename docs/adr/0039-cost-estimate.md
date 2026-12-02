@@ -18,13 +18,13 @@ stretch is built, and the cost of each differs by a factor of two to five.
 
 ## Decision
 
-1. **Unit costs in the assumption library.** `assumptions/parameters/costs.yaml` (group *Cost*) holds every unit
+1. **Unit costs in the assumption library.** `assumptions/parameters/costs.yaml` (group _Cost_) holds every unit
    cost with low, central and high values per mode, its source and reasoning. Prices are 2023 international
    dollars at purchasing power parity, the basis of the Transit Costs Project database; vehicles, which are
    traded internationally, are 2023 US dollars at market rates. `tools/costs/export_defaults.py` writes them for
    the web app; CI checks the export is current.
-2. **Construction type in the railway editor.** Each track has *Tunnel built by* (auto, cut and cover, TBM) and
-   *Raised on* (auto, elevated guideway, viaduct, bridge), shown when the track has such stretches. Auto is cut
+2. **Construction type in the railway editor.** Each track has _Tunnel built by_ (auto, cut and cover, TBM) and
+   _Raised on_ (auto, elevated guideway, viaduct, bridge), shown when the track has such stretches. Auto is cut
    and cover on the first underground level and TBM on the second, an elevated guideway for tram, light rail
    and metro and a viaduct for main lines. Ramps between levels are their own type.
 3. **Country and today's prices from the World Bank.** The API finds the country of the project's location in
@@ -46,12 +46,12 @@ stretch is built, and the cost of each differs by a factor of two to five.
 
 ## Alternatives considered
 
-| Option | Why not |
-|--------|---------|
-| Guess the construction type in the table from depth and terrain, editable per stretch there | The product owner chose to set it in the railway editor, where the track is drawn. |
-| One cost per km of line by mode (benchmark only) | Hides the main cost driver (share in tunnel or on structures) and cannot answer "what if this part is elevated". |
-| Market exchange rates for everything | Construction and operation are mostly local labour and materials; PPP reflects their price level better. The Transit Costs Project compares countries at PPP for the same reason. |
-| Country cost indices from national statistics | No open, global, machine-readable source; the World Bank indicators cover nearly every country. |
+| Option                                                                                      | Why not                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Guess the construction type in the table from depth and terrain, editable per stretch there | The product owner chose to set it in the railway editor, where the track is drawn.                                                                                                |
+| One cost per km of line by mode (benchmark only)                                            | Hides the main cost driver (share in tunnel or on structures) and cannot answer "what if this part is elevated".                                                                  |
+| Market exchange rates for everything                                                        | Construction and operation are mostly local labour and materials; PPP reflects their price level better. The Transit Costs Project compares countries at PPP for the same reason. |
+| Country cost indices from national statistics                                               | No open, global, machine-readable source; the World Bank indicators cover nearly every country.                                                                                   |
 
 ## Consequences
 
@@ -59,5 +59,19 @@ stretch is built, and the cost of each differs by a factor of two to five.
   `check: unverified`. Reading the Transit Costs Project dataset per country and construction type and
   replacing the global values with country-group values is the main follow-up.
 - Cable car and ferry lines (plugins) are not costed yet; their tools keep their lines in the browser.
-- Land acquisition is not included.
+- Land acquisition is counted only on tracks the planner marks as needing land bought (issue #333, see the
+  amendment below); otherwise it is not included.
 - The live-sources workflow also checks the World Bank API and the country lookup.
+
+## Amendment: land and property purchase (issue #333)
+
+A track has **Needs land bought** (`land`, off by default), so existing projects keep their costs. On a marked
+track the cost tables add a **Land and property purchase** line: the length outside tunnels and bridges (cut and
+cover, bored tunnel and bridge stretches take none) × the width of land bought (`cost.land.width_double_m` or
+`cost.land.width_single_m`, educated guesses), plus the box of each station the track reaches that is not
+underground and not in an existing structure, × the value of 1 m² of land and buildings there × (1 +
+`cost.land.compensation_share`, 10–20 %, Kim et al. 2020, p. 5). The value is the benefit tables' property value,
+so no new data source is needed: a GIS region's land and building value where the place lies in one, else GDP per
+person (the region's, else the country's) × `benefit.value_per_m2_gdp_ratio`. Without either, the land is left
+out with a note. The planner marks the tracks because the app does not record whether street-level track runs on
+a public road. Land gets no design, contingency or upkeep share. In the appraisal it is its own class (ADR-0045).

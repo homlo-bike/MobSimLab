@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Aléas par phase d’études, phase avant appel d’offres : part P90 de l’infrastructure",
     "appraisal.backcheck.boardings_per_route_km": "Contrôle de la fréquentation : montées par km de ligne un jour ouvrable dans les systèmes construits (0 : aucun ensemble de référence)",
     "appraisal.backcheck.boardings_per_vehicle": "Contrôle de la fréquentation : montées par véhicule en service un jour ouvrable dans les systèmes construits (0 : aucun ensemble de référence)",
-    "benefit.ridership.frequency_elasticity": "Fréquentation : élasticité à la fréquence (variation des voyageurs d’une ligne pour une variation de ses départs)"
+    "benefit.ridership.frequency_elasticity": "Fréquentation : élasticité à la fréquence (variation des voyageurs d’une ligne pour une variation de ses départs)",
+    "cost.land.width_double_m": "Acquisition de terrains et de biens : largeur du terrain acquis le long d’une voie double",
+    "cost.land.width_single_m": "Acquisition de terrains et de biens : largeur du terrain acquis le long d’une voie unique",
+    "cost.land.compensation_share": "Acquisition de terrains et de biens : bâtiments et autres indemnisations en plus de la valeur du terrain"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

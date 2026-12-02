@@ -224,6 +224,7 @@ export function TablesTab({
                       country={projectCountry}
                       results={results}
                       canSave={editable}
+                      regions={regions}
                     />
                   </LoadingScreen>
                 </div>

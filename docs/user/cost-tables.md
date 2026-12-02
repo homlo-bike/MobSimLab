@@ -10,7 +10,7 @@ The tables read what is drawn in the project:
 - **Rail service lines**: the trains each line needs (from publishing its timetable) with reserves, their depot places, crew hours and running cost per car-km.
 - **Street lines**: stops, the bus lanes the line uses, trolley wires, vehicles for the timetable (one per vehicle block) with reserves, depot places and vehicle-hours (service hours a day at the line's headway).
 
-On top come design and management and a contingency (shares of the infrastructure), infrastructure upkeep a year (a share of its construction cost) and administration and overheads (a share of the operating cost). Land is not included. Cable car and ferry lines are not costed yet.
+On top come design and management and a contingency (shares of the infrastructure), infrastructure upkeep a year (a share of its construction cost) and administration and overheads (a share of the operating cost). Land is included only where you mark a track as needing land bought (below). Cable car and ferry lines are not costed yet.
 
 ## The tables
 
@@ -21,6 +21,12 @@ On top come design and management and a contingency (shares of the infrastructur
 - **Construction by infrastructure type** and **Operating cost a year**: every item with its quantity, unit cost and the low, medium and high amounts, grouped by mode and kind. Click a mode or a kind to open or close it, or use **Expand all** and **Collapse all**; **Largest first** orders the groups and items by their medium estimate.
 
 Switch between the country's currency and US dollars at the top.
+
+## Land and property purchase
+
+Land is not costed unless you ask for it. In the railway tool, tick **Needs land bought** on a track that runs outside public roads. The cost tables then add a **Land and property purchase** row: the land along the track (its length outside tunnels and bridges × a width of 15 m for a double track or 10 m for a single track) and under the box of each station the track reaches above ground, at the value of 1 m² of land and buildings there, plus 15 % (10–20 %) for buildings and other compensation (Kim and colleagues 2020).
+
+The value of land comes from the benefit tables: the **Land and building value** of the GIS region the place lies in, else GDP per person (the region's, else the country's) × the benefit tables' ratio of the value of 1 m² of homes to GDP per person. Where neither is known, the land is left out and a note says so. To count a depot or yard, mark its storage tracks. The widths and the compensation share are under Changing unit costs. Land gets no design, contingency or upkeep share, and the appraisal returns its whole value at the end of the appraisal period, since land is not used up.
 
 ## Country and today's prices
 

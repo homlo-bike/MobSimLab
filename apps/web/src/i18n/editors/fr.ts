@@ -6,7 +6,6 @@ export const editorsFr = {
   "severity.warning": "Avertissement",
   "severity.info": "Remarque",
   "severity.ok": "OK",
-
   "rail.title": "Voie ferrée",
   "rail.modeForNew": "Mode pour les nouvelles stations et voies",
   "rail.mode.long_distance_rail": "Grandes lignes",
@@ -252,7 +251,6 @@ export const editorsFr = {
   "rail.trackworkAt": "Appareil de voie au croisement {id}",
   "rail.diamond": "Traversée",
   "rail.turnSlip": "Tourner la traversée-jonction de l’autre côté",
-
   "rail.stationN": "Station {id}",
   "rail.line.title": "Lignes de service",
   "rail.line.intro":
@@ -351,7 +349,6 @@ export const editorsFr = {
   "rail.access.shortAt": "{name} : quai {platform}, il faut {needed}",
   "rail.access.platformMm": "Quai {value} mm",
   "rail.access.floorMm": "Plancher {value} mm",
-
   "rail.hint.select":
     "Cliquez sur une station, une voie, un aiguillage ou un signal pour le modifier. Faites glisser les stations et les points de voie ; faites glisser un aiguillage ou un signal le long de sa voie.",
   "rail.hint.station":
@@ -413,7 +410,6 @@ export const editorsFr = {
   "rail.handle.leadHint":
     "Faites glisser pour allonger ou raccourcir l’alignement droit en sortie du raccordement",
   "rail.handle.moveHint": "Faites glisser pour déplacer ; cliquez pour sélectionner",
-
   "rail.tools": "Outils ferroviaires",
   "rail.tool.select": "Sélectionner et déplacer",
   "rail.tool.station": "Station",
@@ -426,7 +422,6 @@ export const editorsFr = {
   "rail.osmUnauthorised": "Connectez-vous pour charger les voies ferrées existantes.",
   "rail.osmInvalidTile": "Tuile non valide",
   "rail.osmUnavailable": "Les voies ferrées d’OpenStreetMap sont indisponibles pour le moment.",
-
   "street.kind.via": "Passage",
   "street.kind.viaTitle": "Point de passage : façonne le trajet, sans voyageurs",
   "street.kind.stop": "Arrêt",
@@ -453,6 +448,8 @@ export const editorsFr = {
   "street.battery": "Autonomie sur batterie",
   "street.doorsBoth": "Portes des deux côtés",
   "street.points": "Points de l’itinéraire · ordre du circuit",
+  "street.waitingForStreets":
+    "La ligne enregistrée est affichée telle qu’enregistrée. Elle pourra être modifiée une fois les rues alentour chargées.",
   "street.noPoints": "Aucun point. Choisissez Ajouter un point et cliquez sur une rue.",
   "street.viaN": "Point de passage {n}",
   "street.end": "terminus",
@@ -537,7 +534,6 @@ export const editorsFr = {
   "street.drawingSource": "dessin de l’outil ferroviaire",
   "street.noiseFlows": "Véhicules par heure, dans chaque sens",
   "street.dayFrom": "Jour d’après l’intervalle de {headway} min.",
-
   "setup.title": "Rues",
   "setup.intro":
     "Touchez une rue pour garder les voies d'OpenStreetMap ou la composer vous-même, section par section : voies pour voitures, bus, trams et vélos, trottoirs, stationnement, îlots, bandes vertes et protections. Votre aménagement remplace OpenStreetMap dans l'outil de ligne sur rue, l'éditeur ferroviaire et la simulation routière, pour les temps de parcours et les contrôles de fiabilité et de sécurité.",
@@ -755,7 +751,6 @@ export const editorsFr = {
   "setup.x.parking": "voie de stationnement",
   "setup.x.busMark": "BUS",
   "setup.x.bikeMark": "VÉLO",
-
   "schematic.view.network": "Plan du réseau",
   "schematic.view.line": "Plan de ligne",
   "schematic.empty":
@@ -815,7 +810,6 @@ export const editorsFr = {
   "schematic.count.other": "{count} lignes",
   "schematic.stationCount.one": "{count} station",
   "schematic.stationCount.other": "{count} stations",
-
   "station.features": "Équipements",
   "station.symbol.step_free": "Accès de plain-pied",
   "station.symbol.ramp": "Rampe",
@@ -912,7 +906,6 @@ export const editorsFr = {
   "schematic.row.gradient": "Pente entre stations : moyenne et les {step} m les plus raides",
   "schematic.gradientMax": "max. {n}",
   "schematic.percent": "{n} %",
-
   "noise.title": "Bruit",
   "noise.showBand": "Afficher la bande de bruit",
   "noise.indicator": "Indicateur de bruit",
@@ -1032,7 +1025,6 @@ export const editorsFr = {
   "noise.change": "Variation",
   "noise.exportContours": "Exporter les contours (GeoJSON)",
   "noise.exportTable": "Exporter le tableau (CSV)",
-
   "jp.title": "Calculateur d’itinéraire",
   "jp.s": "{n} s",
   "jp.min": "{n} min",
@@ -1158,7 +1150,6 @@ export const editorsFr = {
     "La marche est chronométrée sur la pente entre ses deux extrémités (fonction de randonnée de Tobler avec les altitudes du terrain) : en montée et en forte descente, elle prend plus de temps.",
   "jp.slopeNoHeights":
     "Les altitudes du terrain n’ont pas été chargées : la marche est comptée comme sur le plat.",
-
   "kit.minSec": "{m} min {s} s",
   "kit.checks": "Contrôles",
   "kit.issue": "{level} :",
@@ -1330,7 +1321,6 @@ export const editorsFr = {
   "ferry.zoneLimitOf": "Limite de vitesse de {name}",
   "ferry.kn": "nd",
   "ferry.carLater": "Les ferries pour voitures viendront plus tard.",
-
   "naming.source": "{category} : {name}",
   "naming.cat.transit_station": "station de transport",
   "naming.cat.landmark": "lieu remarquable",
@@ -1655,7 +1645,6 @@ export const editorsFr = {
     "Hauteurs d'après les niveaux et rampes de la voie, par rapport au niveau de la rue (pas d'altitudes du terrain chargées ici).",
   "rail.profileLegend":
     "Trait plein : dessus du rail. Tirets : terrain (Copernicus GLO-30, lissé). Altitudes d’un modèle de surface, ±4 m.",
-
   "walk.title": "À pied jusqu'à un arrêt",
   "walk.intro":
     "Quelle part de la zone autour des lignes se trouve à courte distance à pied d'un arrêt ou d'une gare, par les rues et chemins piétons, avec une attente à chaque traversée à feux.",
@@ -1725,4 +1714,7 @@ export const editorsFr = {
   "spacing.onFootHint":
     "Calculez la couverture à pied ci-dessus pour ajouter la distance à pied entre les arrêts signalés.",
   "kit.savedWithProject": "Le dessin est enregistré avec le projet.",
+  "rail.landToBuy": "Terrain à acquérir",
+  "rail.landToBuyHint":
+    "La voie passe hors des voies publiques : les tableaux des coûts ajoutent le terrain le long de la voie (hors tunnels et ponts) et sous les gares qu’elle atteint en surface, avec l’indemnisation des bâtiments.",
 } satisfies EditorMessages;

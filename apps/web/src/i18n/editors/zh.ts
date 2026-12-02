@@ -6,7 +6,6 @@ export const editorsZh = {
   "severity.warning": "警告",
   "severity.info": "提示",
   "severity.ok": "正常",
-
   "rail.title": "铁路",
   "rail.modeForNew": "新车站和轨道的交通方式",
   "rail.mode.long_distance_rail": "长途铁路",
@@ -226,7 +225,6 @@ export const editorsZh = {
   "rail.trackworkAt": "交叉 {id} 处的轨道设备",
   "rail.diamond": "菱形交叉",
   "rail.turnSlip": "将交分道岔转到另一侧",
-
   "rail.stationN": "车站 {id}",
   "rail.line.title": "运营线路",
   "rail.line.intro":
@@ -317,7 +315,6 @@ export const editorsZh = {
   "rail.access.shortAt": "{name}：站台 {platform}，需要 {needed}",
   "rail.access.platformMm": "站台 {value} 毫米",
   "rail.access.floorMm": "列车地板 {value} 毫米",
-
   "rail.hint.select": "点击车站、轨道、道岔或信号机进行编辑。拖动车站和轨道点；沿轨道拖动道岔或信号机。",
   "rail.hint.station": "点击地图放置车站，然后将其拖到位并旋转。",
   "rail.hint.track": "点击连接点或地图开始，点击添加点，点击连接点或双击结束。+ / − 改变层。",
@@ -363,7 +360,6 @@ export const editorsZh = {
   "rail.handle.rotateHint": "拖动以旋转车站",
   "rail.handle.leadHint": "拖动以加长或缩短连接处引出的直线段",
   "rail.handle.moveHint": "拖动以移动；点击以选择",
-
   "rail.tools": "铁路工具",
   "rail.tool.select": "选择和移动",
   "rail.tool.station": "车站",
@@ -376,7 +372,6 @@ export const editorsZh = {
   "rail.osmUnauthorised": "请登录以加载现有铁路。",
   "rail.osmInvalidTile": "无效的地图瓦片",
   "rail.osmUnavailable": "OpenStreetMap 铁路数据暂时无法使用。",
-
   "street.kind.via": "途经",
   "street.kind.viaTitle": "途经点：用于确定路径，不上下客",
   "street.kind.stop": "站点",
@@ -400,6 +395,7 @@ export const editorsZh = {
   "street.battery": "电池续航",
   "street.doorsBoth": "两侧均有车门",
   "street.points": "路线点 · 环线顺序",
+  "street.waitingForStreets": "已保存的线路按保存时的样子显示。周围的街道加载后即可修改。",
   "street.noPoints": "还没有点。选择“添加点”并点击一条街道。",
   "street.viaN": "途经点 {n}",
   "street.end": "终点",
@@ -477,7 +473,6 @@ export const editorsZh = {
   "street.drawingSource": "铁路工具图纸",
   "street.noiseFlows": "每小时每个方向的车辆数",
   "street.dayFrom": "白天按 {headway} 分钟发车间隔计算。",
-
   "setup.title": "街道",
   "setup.intro":
     "点击一条街道,保留 OpenStreetMap 的车道,或自己逐段布置:机动车、公交、有轨电车和自行车道,人行道,停车带,交通岛,绿化带和隔离设施。你的布置会在街道线路工具、铁路编辑器和道路仿真中取代 OpenStreetMap,用于运行时间以及可靠性和安全检查。",
@@ -688,7 +683,6 @@ export const editorsZh = {
   "setup.x.parking": "停车道",
   "setup.x.busMark": "公交",
   "setup.x.bikeMark": "自行车",
-
   "schematic.view.network": "线网图",
   "schematic.view.line": "线路条形图",
   "schematic.empty":
@@ -742,7 +736,6 @@ export const editorsZh = {
   "schematic.stripAria": "线路 {line} 的条形图",
   "schematic.count.other": "{count} 条线路",
   "schematic.stationCount.other": "{count} 个车站",
-
   "station.features": "设施",
   "station.symbol.step_free": "无台阶通行",
   "station.symbol.ramp": "坡道",
@@ -831,7 +824,6 @@ export const editorsZh = {
   "schematic.row.gradient": "站间坡度：平均值及最陡的 {step} 米",
   "schematic.gradientMax": "最大 {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "噪声",
   "noise.showBand": "显示噪声带",
   "noise.indicator": "噪声指标",
@@ -937,7 +929,6 @@ export const editorsZh = {
   "noise.change": "变化",
   "noise.exportContours": "导出等值线（GeoJSON）",
   "noise.exportTable": "导出表格（CSV）",
-
   "jp.title": "出行规划",
   "jp.s": "{n} 秒",
   "jp.min": "{n} 分钟",
@@ -1051,7 +1042,6 @@ export const editorsZh = {
   "jp.walkStreetsLoading": "正在加载步行所需的街道…",
   "jp.slopeNote": "步行时间按两端之间的坡度计算（Tobler 徒步函数与地形高程）：上坡和陡下坡耗时更长。",
   "jp.slopeNoHeights": "地形高程未能加载，因此步行按平地计算。",
-
   "kit.minSec": "{m} 分 {s} 秒",
   "kit.checks": "检查",
   "kit.issue": "{level}：",
@@ -1210,7 +1200,6 @@ export const editorsZh = {
   "ferry.zoneLimitOf": "{name} 限速",
   "ferry.kn": "节",
   "ferry.carLater": "汽车渡轮稍后推出。",
-
   "naming.source": "{category}：{name}",
   "naming.cat.transit_station": "公交站",
   "naming.cat.landmark": "地标",
@@ -1501,7 +1490,6 @@ export const editorsZh = {
   "rail.levelProfileAria": "按层级的纵断面：沿线轨顶相对街面的高度",
   "rail.levelProfileNote": "按线路层级和坡道得出的高度，相对街面（此处未加载地形高程）。",
   "rail.profileLegend": "实线：轨顶。虚线：地面（Copernicus GLO-30，已平滑）。高程来自表面模型，±4 米。",
-
   "walk.title": "步行到站",
   "walk.intro": "线路周边有多大比例的区域可沿街道和人行道短距离步行到达车站，每个信号灯路口计入等待时间。",
   "walk.minutes": "步行上限（分钟）",
@@ -1560,4 +1548,7 @@ export const editorsZh = {
   "spacing.straight": "按车站之间的直线测量。",
   "spacing.onFootHint": "在上方计算步行覆盖率后，会补充所标出站点之间的步行距离。",
   "kit.savedWithProject": "图纸随项目一起保存。",
+  "rail.landToBuy": "需要购买土地",
+  "rail.landToBuyHint":
+    "该轨道位于公共道路之外：成本表会加上沿线土地（隧道内和桥梁上除外）以及它在地面到达的车站下的土地，并计入建筑物补偿。",
 } satisfies EditorMessages;

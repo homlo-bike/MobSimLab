@@ -11,11 +11,27 @@ import { USER_AGENT } from "./user-agent";
  */
 
 export const DEFAULT_OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+
+/**
+ * The public Overpass servers asked in this order when `MOBSIMLAB_OVERPASS_URL` is not set: when one is down or
+ * busy, the next is asked (B093: the default server answered 502 for hours while another one worked).
+ */
+export const DEFAULT_OVERPASS_URLS = [
+  DEFAULT_OVERPASS_URL,
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+];
+
+/** Longest one server is waited for while other servers are left to ask, ms. */
+const FAILOVER_AFTER_MS = 15_000;
 const RETRY_STATUS = new Set([429, 502, 503, 504]);
 
 /** Settings, with defaults for production. */
 export interface OverpassOptions {
+  /** The server; with `endpoints`, ignored. */
   endpoint: string;
+  /** Servers asked in order, the next when one fails (default `overpassEndpoints()`). */
+  endpoints?: string[];
   timeoutMs: number;
   maxBytes: number;
   minIntervalMs: number;
@@ -41,16 +57,100 @@ export class OverpassError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    /** The server rejected the query itself (a 4xx answer): another server would too. */
+    readonly rejected = false,
   ) {
     super(message);
   }
 }
 
-/** Purpose: read the endpoint from `MOBSIMLAB_OVERPASS_URL`; only https URLs are accepted. */
+/** Purpose: read the endpoint from `MOBSIMLAB_OVERPASS_URL` (the first of a list); only https URLs are accepted. */
 export function overpassEndpoint(env: NodeJS.ProcessEnv = process.env): string {
-  const v = env.MOBSIMLAB_OVERPASS_URL;
-  if (!v) return DEFAULT_OVERPASS_URL;
-  return z.url({ protocol: /^https$/ }).parse(v);
+  return overpassEndpoints(env)[0]!;
+}
+
+/**
+ * Purpose: the servers to ask, in order: `MOBSIMLAB_OVERPASS_URL` (one URL or several separated by commas), else
+ * the public servers in `DEFAULT_OVERPASS_URLS`. Only https URLs are accepted.
+ */
+export function overpassEndpoints(env: NodeJS.ProcessEnv = process.env): string[] {
+  const v = env.MOBSIMLAB_OVERPASS_URL?.trim();
+  if (!v) return [...DEFAULT_OVERPASS_URLS];
+  return v
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => z.url({ protocol: /^https$/ }).parse(x));
+}
+
+/** Purpose: a server's host name for messages ("overpass-api.de"). */
+function hostOf(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Overpass client over one or more servers: asks them in order and the next one when a server is down, busy or
+ * slow, so one dead public server does not stop the tools (B093). A server that just failed is asked last for a
+ * minute. A query the server rejects (a 4xx answer other than 429) and a cancelled request are not asked again
+ * elsewhere.
+ */
+export class OverpassClient {
+  private readonly servers: OverpassServer[];
+  private readonly deadlineMs?: number;
+
+  constructor(options: Partial<OverpassOptions> = {}) {
+    const eps = options.endpoints ?? (options.endpoint ? [options.endpoint] : overpassEndpoints());
+    this.deadlineMs = options.deadlineMs;
+    this.servers = eps.map((endpoint) => new OverpassServer({ ...options, endpoint }));
+  }
+
+  /**
+   * Purpose: run one Overpass QL query on the first server that answers.
+   * Output: the response body. Throws OverpassError when no server answered: the last server's error, naming
+   * what each server did when there were several.
+   */
+  async run(query: string, signal?: AbortSignal): Promise<string> {
+    if (this.servers.length === 1) return this.servers[0]!.run(query, signal);
+    const order = [...this.servers].sort((a, b) => Number(a.failing()) - Number(b.failing()));
+    const started = Date.now();
+    const tried: string[] = [];
+    let last: OverpassError | null = null;
+    for (let i = 0; i < order.length; i++) {
+      const s = order[i]!;
+      const isLast = i === order.length - 1;
+      // With a deadline, a server is waited for a short while when others are left, and the last one for the
+      // rest of the time.
+      let deadline = this.deadlineMs;
+      if (deadline !== undefined) {
+        const left = deadline - (Date.now() - started);
+        if (left <= 0) break;
+        deadline = isLast ? left : Math.min(left, FAILOVER_AFTER_MS);
+      }
+      try {
+        const body = await s.run(query, signal, { deadlineMs: deadline, retry: isLast });
+        s.answered();
+        return body;
+      } catch (e) {
+        const err = e instanceof OverpassError ? e : new OverpassError(String(e), 502);
+        // Cancelled, or the query itself is wrong: another server would say the same.
+        if (err.status === 499 || err.status < 500 || err.rejected) throw err;
+        s.failed();
+        last = err;
+        tried.push(`${s.host}: ${err.message}`);
+      }
+    }
+    const final = last ?? new OverpassError("Overpass request failed", 502);
+    throw new OverpassError(
+      `No OpenStreetMap Overpass server answered. ${tried.join(" ")} Try again later, set another Overpass ` +
+        "server (MOBSIMLAB_OVERPASS_URL), or import the area's OpenStreetMap data into the project (Map data) so " +
+        "it is read from there.",
+      final.status,
+    );
+  }
 }
 
 /**
@@ -83,8 +183,11 @@ function connectionCode(e: unknown): string | null {
   return null;
 }
 
-export class OverpassClient {
+/** One Overpass server: its queue, retries, deadline and health. */
+class OverpassServer {
   private readonly o: OverpassOptions;
+  /** Until when this server is asked after the others: it failed a request a moment ago. */
+  private failingUntil = 0;
   /** The requests waiting for their turn, per person ("" for work outside a person's request). */
   private readonly lines = new Map<string, (() => Promise<void>)[]>();
   private serving = false;
@@ -102,7 +205,7 @@ export class OverpassClient {
 
   constructor(options: Partial<OverpassOptions> = {}) {
     this.o = {
-      endpoint: overpassEndpoint(),
+      endpoint: DEFAULT_OVERPASS_URL,
       timeoutMs: 90_000,
       maxBytes: 64 * 1024 * 1024,
       minIntervalMs: 1_000,
@@ -121,9 +224,15 @@ export class OverpassClient {
    * gives up its turn while it backs off, so the next queries are not held up behind it. An aborted `signal`
    * stops the request under way and any retry (an import cancelled by the planner).
    */
-  async run(query: string, signal?: AbortSignal): Promise<string> {
-    if (!this.o.deadlineMs) return this.attempts(query, signal);
-    const seconds = Math.round(this.o.deadlineMs / 1000);
+  async run(
+    query: string,
+    signal?: AbortSignal,
+    opts: { deadlineMs?: number; retry?: boolean } = {},
+  ): Promise<string> {
+    const deadlineMs = "deadlineMs" in opts ? opts.deadlineMs : this.o.deadlineMs;
+    const retry = opts.retry ?? true;
+    if (!deadlineMs) return this.attempts(query, signal, retry);
+    const seconds = Math.round(deadlineMs / 1000);
     // A server that just let a request wait through the whole deadline is not asked again for every tile: each
     // would hold its connection for the deadline again (a railway's street tiles each answered 503 after 40 s).
     if (Date.now() < this.slowUntil)
@@ -146,9 +255,13 @@ export class OverpassClient {
     if (probe) this.probing = true;
     const started = Date.now();
     const late = new AbortController();
-    const timer = setTimeout(() => late.abort(), this.o.deadlineMs);
+    const timer = setTimeout(() => late.abort(), deadlineMs);
     try {
-      const body = await this.attempts(query, signal ? AbortSignal.any([signal, late.signal]) : late.signal);
+      const body = await this.attempts(
+        query,
+        signal ? AbortSignal.any([signal, late.signal]) : late.signal,
+        retry,
+      );
       this.slowStreak = 0;
       return body;
     } catch (e) {
@@ -213,9 +326,30 @@ export class OverpassClient {
     }
   }
 
-  private async attempts(query: string, signal?: AbortSignal): Promise<string> {
+  /** Purpose: the server's host name, for messages. */
+  get host(): string {
+    return hostOf(this.o.endpoint);
+  }
+
+  /** Purpose: whether the server failed a request a moment ago (it is then asked after the others). */
+  failing(): boolean {
+    return Date.now() < this.failingUntil;
+  }
+
+  /** Purpose: note that the server failed a request: it is asked after the others for a minute. */
+  failed(): void {
+    this.failingUntil = Date.now() + UNREACHABLE_FOR_MS;
+  }
+
+  /** Purpose: note that the server answered: it is asked in its place again. */
+  answered(): void {
+    this.failingUntil = 0;
+  }
+
+  /** Purpose: the query with its retries (`retry`: after a busy answer or a timeout, with backoff). */
+  private async attempts(query: string, signal?: AbortSignal, retry = true): Promise<string> {
     let lastError = new OverpassError("Overpass request failed", 502);
-    for (const backoff of [0, ...this.o.backoffMs]) {
+    for (const backoff of [0, ...(retry ? this.o.backoffMs : [])]) {
       if (signal?.aborted) throw new OverpassError("Overpass request cancelled", 499);
       if (backoff) await this.pause(backoff + Math.random() * (backoff / 2), signal);
       if (signal?.aborted) throw new OverpassError("Overpass request cancelled", 499);
@@ -259,7 +393,7 @@ export class OverpassClient {
       });
       if (RETRY_STATUS.has(res.status))
         throw new OverpassError(`retry: Overpass answered ${res.status}`, 502);
-      if (!res.ok) throw new OverpassError(`Overpass answered ${res.status}`, 502);
+      if (!res.ok) throw new OverpassError(`Overpass answered ${res.status}`, 502, res.status < 500);
       const declared = Number(res.headers.get("content-length") ?? 0);
       if (declared > this.o.maxBytes) throw new OverpassError("Overpass response too large", 502);
       const body = await res.text();

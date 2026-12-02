@@ -6,7 +6,6 @@ export const editorsIg = {
   "severity.warning": "Ịdọ aka na ntị",
   "severity.info": "Ndetu",
   "severity.ok": "Ọ dị mma",
-
   "rail.title": "Ụzọ ígwè",
   "rail.modeForNew": "Ụdị maka ọdụ na ụzọ ígwè ọhụrụ",
   "rail.mode.long_distance_rail": "N'etiti obodo",
@@ -233,7 +232,6 @@ export const editorsIg = {
   "rail.trackworkAt": "Ọrụ ụzọ ígwè na ngafe {id}",
   "rail.diamond": "Daịmọnd",
   "rail.turnSlip": "Tụgharịa ihe ntụgharị ịmị amị gaa n'akụkụ nke ọzọ",
-
   "rail.stationN": "Ọdụ {id}",
   "rail.line.title": "Ahịrị ọrụ",
   "rail.line.intro":
@@ -325,7 +323,6 @@ export const editorsIg = {
   "rail.access.shortAt": "{name}: ikpo okwu {platform}, chọrọ {needed}",
   "rail.access.platformMm": "Ikpo okwu mm {value}",
   "rail.access.floorMm": "Ala ụgbọ mm {value}",
-
   "rail.hint.select":
     "Pịa ọdụ, ụzọ ígwè, ihe ntụgharị ma ọ bụ akara iji dezie ya. Dọkpụ ọdụ na ntụpọ ụzọ ígwè; dọkpụ ihe ntụgharị ma ọ bụ akara n'ụzọ ígwè ya.",
   "rail.hint.station": "Pịa maapụ iji tinye ọdụ. Wee dọkpụ ya gaa n'ọnọdụ ya ma tụgharịa ya.",
@@ -376,7 +373,6 @@ export const editorsIg = {
   "rail.handle.rotateHint": "Dọkpụ iji tụgharịa ọdụ",
   "rail.handle.leadHint": "Dọkpụ iji mee ka akụkụ kwụ ọtọ site na njikọ ahụ dị ogologo ma ọ bụ dị mkpụmkpụ",
   "rail.handle.moveHint": "Dọkpụ iji bugharịa; pịa iji họrọ",
-
   "rail.tools": "Ngwá ọrụ ụzọ ígwè",
   "rail.tool.select": "Họrọ ma bugharịa",
   "rail.tool.station": "Ọdụ",
@@ -389,7 +385,6 @@ export const editorsIg = {
   "rail.osmUnauthorised": "Banye iji bugo ụzọ ụgbọ oloko dị adị.",
   "rail.osmInvalidTile": "Taịl na-ezighị ezi",
   "rail.osmUnavailable": "Ụzọ ụgbọ oloko OpenStreetMap adịghị ugbu a.",
-
   "street.kind.via": "Site na",
   "street.kind.viaTitle": "Ntụpọ ngafe: na-akpụ ụzọ, enweghị ndị njem",
   "street.kind.stop": "Ebe nkwụsị",
@@ -415,6 +410,8 @@ export const editorsIg = {
   "street.battery": "Ogologo batrị",
   "street.doorsBoth": "Ọnụ ụzọ n'akụkụ abụọ",
   "street.points": "Ntụpọ ụzọ · usoro okirikiri",
+  "street.waitingForStreets":
+    "A na-egosi ahịrị echekwara dịka e chekwara ya. Enwere ike ịgbanwe ya ozugbo okporo ụzọ gburugburu ya bujuru.",
   "street.noPoints": "Enwebeghị ntụpọ. Họrọ Tinye ntụpọ ma pịa okporo ụzọ.",
   "street.viaN": "Ntụpọ ngafe {n}",
   "street.end": "njedebe",
@@ -767,7 +764,6 @@ export const editorsIg = {
   "schematic.stripAria": "Map ahịrị {line}",
   "schematic.count.other": "ahịrị {count}",
   "schematic.stationCount.other": "ọdụ {count}",
-
   "station.features": "Ihe ndị dị",
   "station.symbol.step_free": "Ụzọ na-enweghị steepụ",
   "station.symbol.ramp": "Ụzọ mgbada",
@@ -860,7 +856,6 @@ export const editorsIg = {
   "schematic.row.gradient": "Mkpọda n'etiti ọdụ: nkezi na {step} m kachasị mkpọda",
   "schematic.gradientMax": "kacha {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Mkpọtụ",
   "noise.showBand": "Gosi mpaghara mkpọtụ",
   "noise.indicator": "Ihe ngosi mkpọtụ",
@@ -1573,7 +1568,6 @@ export const editorsIg = {
     "Ịdị elu site na ọkwa na mkpọda nke ụzọ, ma e jiri ya tụnyere ọkwa okporo ụzọ (ebubataghị ịdị elu ala ebe a).",
   "rail.profileLegend":
     "Ahịrị zuru oke: elu ígwè. Ahịrị kewara: ala (Copernicus GLO-30, emere ka ọ dị nro). Ịdị elu sitere na ụdị elu ala, ±4 m.",
-
   "walk.title": "Ije ụkwụ ruo ebe nkwụsị",
   "walk.intro":
     "Ole n'ime mpaghara gburugburu ahịrị ndị ahụ dị n'ije ụkwụ dị mkpụmkpụ site n'ebe nkwụsị ma ọ bụ ọdụ, n'okporo ụzọ na ụzọ ndị na-eji ụkwụ, gụnyere nchere n'ebe ọ bụla a na-agafe nwere ọkụ.",
@@ -1639,4 +1633,7 @@ export const editorsIg = {
   "spacing.straight": "A tụrụ ya n'ahịrị kwụ ọtọ n'etiti ọdụ.",
   "spacing.onFootHint": "Gbakọọ nnweta ije ụkwụ n'elu iji tinye anya ije ụkwụ n'etiti ebe nkwụsị akara.",
   "kit.savedWithProject": "A na-echekwa ihe osise ahụ ya na ọrụ ahụ.",
+  "rail.landToBuy": "Ọ chọrọ ka a zụta ala",
+  "rail.landToBuyHint":
+    "Ụzọ ígwè ahụ na-agafe n'èzí okporo ụzọ ọha: tebụl ọnụ ahịa na-agbakwụnye ala n'akụkụ ya (ọ bụghị n'ọwara ma ọ bụ n'àkwà mmiri) na n'okpuru ọdụ ndị ọ na-erute n'elu ala, yana ụgwọ mgbazi maka ụlọ.",
 } satisfies EditorMessages;

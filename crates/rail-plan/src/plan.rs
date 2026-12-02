@@ -418,11 +418,14 @@ struct Planner<'a> {
     depot_paths: RefCell<DepotPaths>,
     /// The trip each placed passenger run serves, by run index.
     trip_of_run: HashMap<usize, usize>,
-    /// Where each placed pull-out took its train from, by run index: the stack and the train's
-    /// place in it (None for a train of the morning stabling).
-    pulled_from: HashMap<usize, (usize, Option<usize>)>,
+    /// Where each placed pull-out took its train from, by run index: the stack, the train's
+    /// place in it (None for a train of the morning stabling), and the train as it stood there.
+    pulled_from: HashMap<usize, (usize, Option<usize>, Vehicle)>,
     /// The stack each pull-in placed by [`Planner::pull_in`] took its train to, by run index.
     pulled_in: HashMap<usize, usize>,
+    /// The stack of the terminal platform each train placed by [`Planner::start_in_platform`]
+    /// stood in overnight, by the run of its first trip.
+    started_in: HashMap<usize, usize>,
     /// Trains left standing because their runs were taken back: the run they stand after, and
     /// from when they stand there in place of the run taken back, s.
     left_standing: HashMap<usize, (usize, f64)>,
@@ -504,6 +507,12 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
             let cap = ((m.tracks[t].length_m - p.stop_margin_m + p.stabling_gap_m) / train)
                 .floor()
                 .max(0.0) as usize;
+            // On a track other trains run over (a terminal platform), one train: a route into
+            // the track needs it free, so a second train could not get in behind the first
+            // (Damascus test: the kernel stopped with a train waiting to enter such a platform).
+            let shared =
+                m.tracks[t].usage == TrackUse::Running || m.platforms.iter().any(|p| p.track == t);
+            let cap = if shared { cap.min(1) } else { cap };
             stacks.push(Stack {
                 track: t,
                 capacity: cap,
@@ -634,6 +643,7 @@ fn planner<'a>(
         trip_of_run: HashMap::new(),
         pulled_from: HashMap::new(),
         pulled_in: HashMap::new(),
+        started_in: HashMap::new(),
         left_standing: HashMap::new(),
     }
 }
@@ -2464,6 +2474,9 @@ impl<'a> Planner<'a> {
         let mut seq = 0u64;
         let mut trip_vehicle: Vec<Option<usize>> = vec![None; trips.len()];
         let mut pulled: HashMap<usize, Place> = HashMap::new();
+        // Trips a train left standing in their first platform runs, in place of one brought out of
+        // stabling for them, by trip.
+        let mut takeover: HashMap<usize, usize> = HashMap::new();
         let mut pull_in_tries: HashMap<usize, u32> = HashMap::new();
         // With `rank_first`, the lines of the highest rank are planned for the whole day first, then
         // each lower rank around them: a train of a higher rank gets its path and its terminal
@@ -2523,7 +2536,9 @@ impl<'a> Planner<'a> {
                             }
                             continue;
                         }
-                        let pred_v = trips[i].pred.and_then(|a| trip_vehicle[a]);
+                        let pred_v = takeover
+                            .remove(&i)
+                            .or_else(|| trips[i].pred.and_then(|a| trip_vehicle[a]));
                         // The train holds its last platform until its next departure.
                         let hold = match trips[i].succ {
                             Some(s) => trips[s].dep,
@@ -2594,7 +2609,54 @@ impl<'a> Planner<'a> {
                             // taken back, one at a time, until it can leave or stay.
                             let mut taken = 0;
                             let mut gone = false;
-                            while let Err(Some((r, _))) = held {
+                            while let Err(Some((r, tds))) = held {
+                                // In the way of a platform reserved for a train still to be brought
+                                // out of stabling for a later trip: that trip finds its platform
+                                // again when it is placed (Damascus test, T2: a train left standing
+                                // held no platform, another was planned into it, and the kernel
+                                // stopped there).
+                                if r == usize::MAX {
+                                    let pre: Vec<usize> = self
+                                        .reserved
+                                        .get(&tds)
+                                        .map(|x| {
+                                            x.iter()
+                                                .map(|e| e.0)
+                                                .filter(|&h| h >= PRE_BASE)
+                                                .collect()
+                                        })
+                                        .unwrap_or_default();
+                                    if pre.is_empty() {
+                                        break;
+                                    }
+                                    // The train standing there runs the first of those trips of its own
+                                    // line that leave after it is ready, as a train brought out for it
+                                    // would have.
+                                    let ve = &self.vehicles[v];
+                                    let line = self.runs[ve.last_run].line;
+                                    let own = pre
+                                        .iter()
+                                        .map(|&h| h - PRE_BASE)
+                                        .filter(|&k| {
+                                            trips[k].line == line
+                                                && trips[k].dep >= ve.ready_s
+                                                && pulled.get(&k) == Some(&ve.at)
+                                        })
+                                        .min_by(|&a, &b| trips[a].dep.total_cmp(&trips[b].dep));
+                                    for h in pre {
+                                        self.unreserve(h);
+                                    }
+                                    if let Some(k) = own {
+                                        if self.hold_last_place(v, trips[k].dep).is_ok() {
+                                            pulled.remove(&k);
+                                            takeover.insert(k, v);
+                                            gone = true;
+                                            break;
+                                        }
+                                    }
+                                    held = self.hold_last_place(v, until);
+                                    continue;
+                                }
                                 if let Some(pull_in_at) =
                                     self.hand_over(r, v, &trips, &mut trip_vehicle)
                                 {
@@ -2610,15 +2672,20 @@ impl<'a> Planner<'a> {
                                 // only runs leaving after it was left there: one leaving earlier would
                                 // leave another train standing earlier in the day, and on a busy line
                                 // that ran back through the whole day and cancelled most of its trips.
+                                // The first is taken back all the same: a train left in a platform with
+                                // another planned into it stopped the kernel (Damascus test, T4).
                                 if taken >= MAX_TAKEN_BACK
-                                    || self.left_standing.get(&v).is_some_and(|&(run, since)| {
-                                        // The holder of a reservation is not a placed run (B066).
-                                        run == self.vehicles[v].last_run
-                                            && self
-                                                .runs
-                                                .get(r)
-                                                .is_none_or(|x| x.run.depart_s < since)
-                                    })
+                                    || taken > 0
+                                        && self.left_standing.get(&v).is_some_and(
+                                            |&(run, since)| {
+                                                // The holder of a reservation is not a placed run (B066).
+                                                run == self.vehicles[v].last_run
+                                                    && self
+                                                        .runs
+                                                        .get(r)
+                                                        .is_none_or(|x| x.run.depart_s < since)
+                                            },
+                                        )
                                 {
                                     break;
                                 }
@@ -2656,6 +2723,50 @@ impl<'a> Planner<'a> {
                             }
                         }
                     }
+                }
+            }
+        }
+        // Last, no train is planned into a place where another stands for the rest of the day: a
+        // train left where its last run ended holds that place, and runs in its way are taken back
+        // (Damascus test: trains that could not be stabled stood in terminal platforms with others
+        // planned into them, and the kernel stopped there). The reservations were for placing.
+        self.reserved.clear();
+        let mut work: Vec<usize> = (0..self.vehicles.len()).rev().collect();
+        let mut budget = 20 * self.vehicles.len() + 100;
+        let mut sent = HashSet::new();
+        while let Some(v) = work.pop() {
+            let ve = &self.vehicles[v];
+            let lr = ve.last_run;
+            if self
+                .runs
+                .get(lr)
+                .is_none_or(|r| r.vehicle != v || r.calls.is_empty())
+            {
+                continue;
+            }
+            // A train put away on a track no other train runs over is out of the way there.
+            if matches!(ve.at, Place::Storage(t) if !self.shared_track(t)) {
+                continue;
+            }
+            while budget > 0 {
+                budget -= 1;
+                match self.hold_last_place(v, END_OF_DAY_S) {
+                    Err(Some((r, _))) if r < self.runs.len() => {
+                        match self.take_back(r, v, &mut trips, &mut trip_vehicle) {
+                            Some(w) => {
+                                // The train taken back is sent to stabling from where it now
+                                // stands, if it can be.
+                                if !matches!(self.vehicles[w].at, Place::Storage(_))
+                                    && sent.insert(w)
+                                {
+                                    let _ = self.pull_in(w, false);
+                                }
+                                work.push(w);
+                            }
+                            None => break,
+                        }
+                    }
+                    _ => break,
                 }
             }
         }
@@ -3596,6 +3707,33 @@ impl<'a> Planner<'a> {
         }
         // Back on its track: a pull-in still to be placed for it has nothing to do.
         self.vehicles[vehicle].at = Place::Storage(track);
+        // It stands there again as it did before the pull-out: a train of the morning stabling
+        // from the start of the day, so a later pull-out holds its track from then (Damascus
+        // test, T5: a train was planned into the terminal platform it stood in, and the kernel
+        // stopped there).
+        if let Some((_, _, was)) = self.pulled_from.remove(&run) {
+            self.vehicles[vehicle] = was;
+        }
+        self.hold_again(vehicle);
+    }
+
+    /// Purpose: whether other trains run over a track (a running track or a platform's).
+    fn shared_track(&self, t: usize) -> bool {
+        self.m.tracks[t].usage == TrackUse::Running || self.m.platforms.iter().any(|p| p.track == t)
+    }
+
+    /// Purpose: a train whose pull-out was taken back holds the track it stands on again, where
+    /// other trains run over it (a terminal platform used for stabling): the pull-out had
+    /// shortened that hold to its departure (Damascus test: the trains of another line were
+    /// planned through the platform a train stood in, and the kernel stopped there).
+    fn hold_again(&mut self, v: usize) {
+        if let Place::Storage(t) = self.vehicles[v].at {
+            let shared = self.shared_track(t);
+            let lr = self.vehicles[v].last_run;
+            if shared && self.runs.get(lr).is_some_and(|r| r.vehicle == v) {
+                let _ = self.hold_last_place(v, END_OF_DAY_S);
+            }
+        }
     }
 
     /// Purpose: a place as the planner's notes name it: the station of a platform (with the
@@ -3725,6 +3863,7 @@ impl<'a> Planner<'a> {
                     .try_trip(trip, dwells, cand.0, d, trip.dep, v, None, hold_until)
                     .is_err()
                 {
+                    self.unreserve(v);
                     self.vehicles.pop();
                     continue;
                 }
@@ -3740,6 +3879,7 @@ impl<'a> Planner<'a> {
                 let s = &mut self.stacks[si];
                 s.morning.push(v);
                 s.leave(v, t);
+                self.started_in.insert(i, si);
                 return Some(v);
             }
         }
@@ -3986,8 +4126,14 @@ impl<'a> Planner<'a> {
                 // stabled in it, and the kernel stopped there (Damascus test, Zahira).
                 let shared = self.m.tracks[track].usage == TrackUse::Running
                     || self.m.platforms.iter().any(|p| p.track == track);
+                // A train of the morning stabling whose pull-out was taken back stands there
+                // still from the start of the day, like a new one (Damascus test, T5: a train
+                // pulled into the terminal platform it stood in, and the kernel stopped there).
+                let unmoved = slot.is_some()
+                    && self.stacks[si].morning.contains(&vehicle)
+                    && self.vehicles[vehicle].ready_s <= 0.0;
                 let prev = slot
-                    .filter(|_| shared)
+                    .filter(|_| shared && !unmoved)
                     .map(|_| self.vehicles[vehicle].last_run);
                 match self.search_time(&mk, ideal, false, window, vehicle, prev, idx) {
                     Ok((mut timing, t, prev_t)) => {
@@ -3999,7 +4145,7 @@ impl<'a> Planner<'a> {
                             last = (msg!("rail.plan.no_stabling_room"), None);
                             continue;
                         }
-                        if shared && slot.is_none() {
+                        if shared && (slot.is_none() || unmoved) {
                             let run = mk(t);
                             let (tk, a, b) =
                                 self.standing_range(track, run.routes[0], run.train.length_m);
@@ -4045,7 +4191,8 @@ impl<'a> Planner<'a> {
                             blocking: Vec::new(),
                         };
                         let i = self.commit(pr, timing, prev.zip(prev_t));
-                        self.pulled_from.insert(i, (si, slot));
+                        self.pulled_from
+                            .insert(i, (si, slot, self.vehicles[vehicle].clone()));
                         self.vehicles[vehicle] = Vehicle {
                             at: origin,
                             arrive_dir: adir,
@@ -4333,6 +4480,7 @@ impl<'a> Planner<'a> {
                 }
                 None => {
                     if fresh {
+                        self.unreserve(v);
                         self.vehicles.pop();
                     }
                 }
@@ -4478,13 +4626,21 @@ impl<'a> Planner<'a> {
                 && self.runs[b].kind == RunKind::PullOut
                 && self.pulled_from.contains_key(&b)
         }) {
-            return self.take_back(b, standing, trips, trip_vehicle);
+            // Unless it cannot go back (its track has been planned over since): then it stays in
+            // the trip's first platform, to be sent to stabling from there.
+            if let Some(x) = self.take_back(b, standing, trips, trip_vehicle) {
+                return Some(x);
+            }
         }
         // A train brought out of stabling goes back onto its track; any other stays where its run
         // before ended, a platform.
+        // A train that started the day in its first trip's platform is taken back with it: it
+        // never stood there (Damascus test, T5: a train that could not be stabled stood in that
+        // platform, and the trip of the train that started there could not be taken back).
+        let started = before.is_none() && self.started_in.contains_key(&run);
         let at = match before {
             Some(b) => self.runs[b].calls.last()?.place,
-            None if kind == RunKind::PullOut => self.runs[run].calls.first()?.place,
+            None if kind == RunKind::PullOut || started => self.runs[run].calls.first()?.place,
             None => return None,
         };
         let pull_out = kind == RunKind::PullOut;
@@ -4493,6 +4649,22 @@ impl<'a> Planner<'a> {
             || later.iter().any(|&i| !self.can_take_back(i))
         {
             return None;
+        }
+        // Back on a track other trains run over (a terminal platform used for stabling), the
+        // train stands there for the rest of the day: not when another train has been planned
+        // over it since it left (Damascus test: a train put back into such a platform with
+        // another planned into it after, and the kernel stopped there).
+        if let (true, Place::Storage(t), Some(b)) = (pull_out, at, before) {
+            if self.shared_track(t) {
+                let mut r = self.runs[b].run.clone();
+                r.occupy_until_s = Some(END_OF_DAY_S);
+                let free = self
+                    .timing(&r, b)
+                    .is_ok_and(|pt| self.overlaps(&pt.blocking, w, Some(b)).2.is_none());
+                if !free {
+                    return None;
+                }
+            }
         }
         let blocked_by = self.runs[self.vehicles[standing].last_run].name.clone();
         // The latest first, so each train goes back onto its track as it stood.
@@ -4533,6 +4705,15 @@ impl<'a> Planner<'a> {
         self.issues
             .retain(|x| !matches!(x, Issue::NotStabled { vehicle, .. } if *vehicle == w));
         self.vehicles[w] = self.state_after(before, at);
+        if started {
+            if let Some(si) = self.started_in.remove(&run) {
+                let s = &mut self.stacks[si];
+                s.morning.retain(|&x| x != w);
+                s.stays.retain(|x| x.0 != w);
+                // Out of the plan: nothing is left to send to stabling.
+                self.vehicles[w].at = Place::Storage(s.track);
+            }
+        }
         Some(w)
     }
 
@@ -4561,7 +4742,7 @@ impl<'a> Planner<'a> {
     /// Purpose: take back a placed pull-out: its train goes back onto its storage track where it
     /// stood. Inputs: the pull-out's run index (one in `pulled_from`).
     fn cancel_pull_out(&mut self, run: usize) {
-        let Some((si, slot)) = self.pulled_from.remove(&run) else {
+        let Some((si, slot, was)) = self.pulled_from.remove(&run) else {
             return;
         };
         let w = self.runs[run].vehicle;
@@ -4580,6 +4761,9 @@ impl<'a> Planner<'a> {
             // buffer end, behind the trains put away since.
             None => st.now.insert(0, w),
         }
+        // It stands there as it did before the pull-out (see `unplace_pull_out`).
+        self.vehicles[w] = was;
+        self.hold_again(w);
     }
 
     /// Purpose: take back a placed pull-in: its train is no longer on the storage track.

@@ -910,4 +910,6 @@ export const economicsUz = {
   "apr.bc.noRange": "havola to‘plami yo‘q",
   "apr.bc.above": "Havola to‘plamidagi barcha qurilgan {mode} tizimlaridan yuqori",
   "apr.bc.below": "Havola to‘plamidagi barcha qurilgan {mode} tizimlaridan past",
+  "apr.in.input.contingency": "Loyihalash bosqichi boʻyicha kutilmagan xarajatlar (xarajat jadvallari)",
+  "apr.in.input.land": "Yer va mulkni sotib olish (xarajat jadvallari)",
 } satisfies EconomicsMessages;

@@ -6,7 +6,6 @@ export const editorsId = {
   "severity.warning": "Peringatan",
   "severity.info": "Catatan",
   "severity.ok": "OK",
-
   "rail.title": "Jalur kereta",
   "rail.modeForNew": "Moda untuk stasiun dan rel baru",
   "rail.mode.long_distance_rail": "Kereta jarak jauh",
@@ -249,7 +248,6 @@ export const editorsId = {
   "rail.trackworkAt": "Struktur rel di persilangan {id}",
   "rail.diamond": "Persilangan",
   "rail.turnSlip": "Ubah arah wesel inggris",
-
   "rail.stationN": "Stasiun {id}",
   "rail.line.title": "Layanan",
   "rail.line.intro":
@@ -346,7 +344,6 @@ export const editorsId = {
   "rail.access.shortAt": "{name}: peron {platform}, perlu {needed}",
   "rail.access.platformMm": "Peron {value} mm",
   "rail.access.floorMm": "Lantai kereta {value} mm",
-
   "rail.hint.select":
     "Klik stasiun, rel, wesel, atau sinyal untuk mengeditnya. Seret stasiun dan titik rel untuk memindahkannya; seret wesel dan sinyal di sepanjang relnya.",
   "rail.hint.station": "Klik peta untuk menempatkan stasiun, lalu seret untuk mengatur posisi dan arahnya.",
@@ -400,7 +397,6 @@ export const editorsId = {
   "rail.handle.rotateHint": "Seret untuk memutar stasiun",
   "rail.handle.leadHint": "Seret untuk memperpanjang atau memperpendek bagian lurus dari sambungan",
   "rail.handle.moveHint": "Seret untuk memindahkan, klik untuk memilih",
-
   "rail.tools": "Alat rel",
   "rail.tool.select": "Pilih dan pindahkan",
   "rail.tool.station": "Stasiun",
@@ -413,7 +409,6 @@ export const editorsId = {
   "rail.osmUnauthorised": "Masuk untuk memuat jalur kereta yang ada.",
   "rail.osmInvalidTile": "Ubin tidak valid",
   "rail.osmUnavailable": "Data jalur kereta OpenStreetMap saat ini tidak tersedia.",
-
   "street.kind.via": "Lewat",
   "street.kind.viaTitle": "Titik lewat: hanya membentuk rute, tidak ada penumpang",
   "street.kind.stop": "Halte",
@@ -438,6 +433,8 @@ export const editorsId = {
   "street.battery": "Jangkauan baterai",
   "street.doorsBoth": "Pintu di kedua sisi",
   "street.points": "Titik rute · urutan putaran",
+  "street.waitingForStreets":
+    "Jalur yang disimpan ditampilkan seperti saat disimpan. Jalur ini dapat diubah setelah jalan di sekitarnya dimuat.",
   "street.noPoints": "Belum ada titik. Pilih Tambah titik dan klik jalan.",
   "street.viaN": "Lewat {n}",
   "street.end": "Terminal",
@@ -794,7 +791,6 @@ export const editorsId = {
   "schematic.stripAria": "Peta jalur {line}",
   "schematic.count.other": "{count} jalur",
   "schematic.stationCount.other": "{count} stasiun",
-
   "station.features": "Fasilitas",
   "station.symbol.step_free": "Akses tanpa tangga",
   "station.symbol.ramp": "Ramp",
@@ -889,7 +885,6 @@ export const editorsId = {
   "schematic.row.gradient": "Kelandaian antarstasiun: rata-rata dan {step} m tercuram",
   "schematic.gradientMax": "maks. {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Kebisingan",
   "noise.showBand": "Tampilkan pita kebisingan",
   "noise.indicator": "Indikator kebisingan",
@@ -1614,7 +1609,6 @@ export const editorsId = {
     "Ketinggian dari level dan tanjakan jalur, relatif terhadap permukaan jalan (ketinggian medan belum dimuat di sini).",
   "rail.profileLegend":
     "Garis penuh: kepala rel. Putus-putus: tanah (Copernicus GLO-30, dihaluskan). Ketinggian dari model permukaan, ±4 m.",
-
   "walk.title": "Berjalan ke halte",
   "walk.intro":
     "Seberapa banyak area di sekitar jalur yang berada dalam jarak jalan kaki singkat dari halte atau stasiun, melalui jalan dan jalur pejalan kaki, dengan waktu tunggu di setiap penyeberangan berlampu.",
@@ -1684,4 +1678,7 @@ export const editorsId = {
   "spacing.onFootHint":
     "Hitung cakupan jalan kaki di atas untuk menambahkan jarak jalan kaki antara halte yang ditandai.",
   "kit.savedWithProject": "Gambar disimpan bersama proyek.",
+  "rail.landToBuy": "Perlu beli tanah",
+  "rail.landToBuyHint":
+    "Rel berjalan di luar jalan umum: tabel biaya menambahkan tanah di sepanjangnya (bukan di terowongan atau di jembatan) dan di bawah stasiun yang dicapainya di permukaan tanah, dengan kompensasi untuk bangunan.",
 } satisfies EditorMessages;

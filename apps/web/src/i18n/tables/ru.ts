@@ -469,4 +469,10 @@ export const tablesRu = {
   "cost.stage.strategic": "Стратегическая",
   "cost.stage.concept": "Концепция",
   "cost.stage.pre_tender": "Перед тендером",
+  "cost.unit.m2": "м²",
+  "cost.cat.land": "Выкуп земли и недвижимости",
+  "cost.x.landTrack": "Земля вдоль {name} ({km} км вне тоннелей и мостов)",
+  "cost.x.landStation": "Земля под станцией {name}",
+  "cost.note.landNoValue":
+    "Выкуп земли не учтён для {count} отмеченных путей или станций: стоимость земли там неизвестна. Задайте их региону стоимость земли и зданий во вкладке ГИС или дождитесь ВВП на душу населения страны.",
 } satisfies TablesMessages;

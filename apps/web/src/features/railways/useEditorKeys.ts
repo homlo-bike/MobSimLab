@@ -4,6 +4,7 @@ import { type Cursor, draftLevel, type LatestRef, type Selection, sigs } from ".
 import { shiftLevel } from "./modes";
 import type { NewTrackOpts, RailTool } from "./railPanelTypes";
 import type { Anchor, Network, Track } from "./types";
+import { typingKey } from "../../shell/typing";
 
 /**
  * Purpose: the editor's keyboard shortcuts: tools, levels and points while drawing, flipping a signal,
@@ -37,8 +38,7 @@ export function useEditorKeys({
   fns.current = { finishLine, anchorAt };
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
-      const target = ev.target as HTMLElement | null;
-      if (target && ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
+      if (typingKey(ev)) return;
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       const s = latest.current;
       const k = ev.key.toLowerCase();

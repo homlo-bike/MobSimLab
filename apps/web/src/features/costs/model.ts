@@ -14,7 +14,7 @@ import type { Prices } from "./economy";
 import { paramValue, prefId, type Triple } from "./params";
 import { type Translate, translate } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
-import { distanceKm } from "../../map/geo";
+import { distanceKm, type LonLat } from "../../map/geo";
 import { activePlugins } from "../../plugins/registry";
 import type { FerryLine } from "../tables/ferries";
 import { ropewayParam, type RopewayLine } from "../tables/ropeways";
@@ -38,6 +38,7 @@ export type Category =
   | "vehicles"
   | "engineering"
   | "contingency"
+  | "land"
   | "service"
   | "maintenance"
   | "overheads";
@@ -60,6 +61,7 @@ export const CATEGORY_LABEL: Record<Category, MessageKey> = {
   vehicles: "cost.cat.vehicles",
   engineering: "cost.cat.engineering",
   contingency: "cost.cat.contingency",
+  land: "cost.cat.land",
   service: "cost.cat.service",
   maintenance: "cost.cat.maintenance",
   overheads: "cost.cat.overheads",
@@ -83,6 +85,7 @@ export const CONSTRUCTION: Category[] = [
   "vehicles",
   "engineering",
   "contingency",
+  "land",
 ];
 export const OPERATING: Category[] = ["service", "maintenance", "overheads"];
 
@@ -163,6 +166,11 @@ export interface EstimateInput {
   ferries?: readonly FerryLine[];
   /** Translates the labels and notes; English when absent. */
   t?: Translate;
+  /**
+   * The value of 1 m² of land and buildings at a place, in the project's currency (low, central, high), for
+   * the tracks the planner marks as needing land bought (#333); absent or null where no value is known.
+   */
+  landValueAt?: ((at: LonLat) => Triple | null) | null;
 }
 
 const URBAN: RailMode[] = ["tram", "light_rail", "metro"];
@@ -495,6 +503,84 @@ export function estimate(input: EstimateInput): Estimate {
         mul(v(p, e.mode), ppp * 1e6),
         e.parts,
       );
+    }
+    // Land and property purchase (#333): on the tracks the planner marks, the land along them (not in tunnels
+    // or on bridges) and under the stations they reach above ground, at the value of land and buildings where
+    // they are, plus the compensation for buildings and other losses.
+    const marked = railway.tracks.filter((d) => d.land);
+    if (marked.length) {
+      const comp = v("cost.land.compensation_share", "*");
+      let unvalued = 0;
+      const valueAt = (at: LonLat | undefined) => (at && input.landValueAt ? input.landValueAt(at) : null);
+      const landRate = (value: Triple): Triple => prod(value, [1 + comp[0], 1 + comp[1], 1 + comp[2]]);
+      const reached = new Set<number>();
+      for (const doc of marked) {
+        const tv = view.tracks.find((x) => x.id === doc.id);
+        if (!tv) continue;
+        for (const a of [doc.start, doc.end]) if (a?.type === "station") reached.add(a.station);
+        const width = v(tv.tracks === 2 ? "cost.land.width_double_m" : "cost.land.width_single_m", tv.mode);
+        let km = 0;
+        const levels = tv.levels.length
+          ? tv.levels
+          : [{ from_m: 0, to_m: tv.length_m, level: doc.level as Level | "ramp" }];
+        for (const z of levels) {
+          const st = structureOf(z.level, doc, tv.mode);
+          if (st === "tbm" || st === "cut_and_cover" || st === "bridge") continue;
+          km += Math.max(0, z.to_m - z.from_m) / 1000;
+        }
+        if (!(km > 0)) continue;
+        const value = valueAt(tv.centre[Math.floor(tv.centre.length / 2)]);
+        if (!value) {
+          unvalued++;
+          continue;
+        }
+        const area = mul(width, km * 1000);
+        const name = doc.name || t("tbl.trackName", { id: doc.id });
+        items.push({
+          category: "land",
+          mode: tv.mode,
+          line: null,
+          label: t("cost.x.landTrack", { name, km: Math.round(km * 100) / 100 }),
+          quantity: area[1],
+          unit: t("cost.unit.m2"),
+          rate: landRate(value),
+          amount: prod(area, landRate(value)),
+          param: null,
+          parts: [{ quantity: area[1], lines: trackUsers(tv.id) }],
+        });
+      }
+      for (const sv of view.stations) {
+        const st = railway.stations.find((x) => x.id === sv.id);
+        if (!reached.has(sv.id) || st?.existing) continue;
+        if (st?.level === "underground" || st?.level === "underground2") continue;
+        const area = sv.box_length_m * sv.box_width_m;
+        if (!(area > 0)) continue;
+        const value = valueAt(sv.lonlat);
+        if (!value) {
+          unvalued++;
+          continue;
+        }
+        items.push({
+          category: "land",
+          mode: sv.mode,
+          line: null,
+          label: t("cost.x.landStation", { name: sv.name }),
+          quantity: area,
+          unit: t("cost.unit.m2"),
+          rate: landRate(value),
+          amount: mul(landRate(value), area),
+          param: null,
+          parts: [
+            {
+              quantity: area,
+              lines: (railway.lines ?? [])
+                .filter((l) => l.stations.includes(sv.id))
+                .map((l) => `rail:${l.id}`),
+            },
+          ],
+        });
+      }
+      if (unvalued) notes.push(t("cost.note.landNoValue", { count: unvalued }));
     }
   }
 

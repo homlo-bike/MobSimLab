@@ -812,10 +812,10 @@ export function irr(flow: number[]): number | null {
   return (lo + hi) / 2;
 }
 
-const CLASSES = ["civil", "systems", "vehicles", "contingency"] as const;
+const CLASSES = ["civil", "systems", "vehicles", "contingency", "land"] as const;
 
 /** The class whose life, labour share and spending in the country a class of construction takes. */
-const LIKE = (c: (typeof CLASSES)[number]) => (c === "contingency" ? "civil" : c);
+const LIKE = (c: Exclude<(typeof CLASSES)[number], "land">) => (c === "contingency" ? "civil" : c);
 
 /**
  * Purpose: the cash flow of a set of lines, year by year, on one timeline. Construction is spread evenly over
@@ -931,18 +931,32 @@ export function cashFlow(
   const countBuild = pick(BUILD_CARBON, paramValue(BUILD_CARBON, "*", prefs)) >= 0.5;
   const biasKey = biasKeyOf(pick(DESIGN_STAGE, paramValue(DESIGN_STAGE, "*", prefs)));
   for (const l of lines) {
-    const life = (c: (typeof CLASSES)[number]) =>
+    const life = (c: Exclude<(typeof CLASSES)[number], "land">) =>
       Math.max(1, pick(`appraisal.life.${LIKE(c)}`, paramValue(`appraisal.life.${LIKE(c)}`, l.mode, prefs)));
     // Early estimates run low: the uplift of the design stage raises construction and renewals.
     const bias = Math.max(0, pick(biasKey, paramValue(biasKey, l.mode, prefs)));
     for (const c of CLASSES) {
-      // Contingency by design stage has a draw of its own; otherwise it is part of the civil works.
-      const spent = c === "contingency" ? l.spending.contingency : l.spending[c];
+      // Contingency by design stage and land (#333) have draws of their own; otherwise contingency is part of
+      // the civil works.
+      const spent =
+        c === "contingency" ? l.spending.contingency : c === "land" ? l.spending.land : l.spending[c];
       if (!spent) continue;
-      const base = pick(c === "contingency" ? "input.contingency" : "input.capex", spent) * capexK;
+      const draw = c === "contingency" ? "input.contingency" : c === "land" ? "input.land" : "input.capex";
+      const base = pick(draw, spent) * capexK;
       if (!(base > 0)) continue;
       const cost = base * (1 + bias);
       const extra = base * bias;
+      if (c === "land") {
+        // Land is bought during the works, all in the country and with no labour, never renewed, and keeps its
+        // value: the whole of it comes back as residual value in the last year.
+        for (let t = 0; t < build; t++) {
+          years[t]!.construction += cost / build;
+          years[t]!.uplift += extra / build;
+        }
+        years[years.length - 1]!.residual += cost;
+        years[years.length - 1]!.uplift -= extra;
+        continue;
+      }
       const like = LIKE(c);
       const sk = shadowK(like);
       const lk = Math.min(
@@ -1278,6 +1292,7 @@ export const INPUT_LABEL: Record<string, string> = {
   "input.capex": "Construction cost (cost tables)",
   "input.opex": "Operating cost (cost tables)",
   "input.contingency": "Contingency by design stage (cost tables)",
+  "input.land": "Land and property purchase (cost tables)",
   ridership: "Ridership (benefit tables / demand run)",
   "input.gdp": "GDP growth from agglomeration (benefit tables)",
 };
@@ -1353,6 +1368,7 @@ function tornadoNames(
   const names = [
     "input.capex",
     ...(lines.some((l) => l.spending.contingency) ? ["input.contingency"] : []),
+    ...(lines.some((l) => l.spending.land) ? ["input.land"] : []),
     "input.opex",
     "ridership",
     "input.gdp",

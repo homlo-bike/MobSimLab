@@ -341,7 +341,8 @@
     "9c60fcce": "tathmini: mshahara kivuli",
     "804dea0a": "gharama ya ujenzi: fedha za dharura",
     "7b28c03a": "tathmini: ukaguzi wa idadi ya abiria",
-    "f09e4e51": "idadi ya abiria ya uendeshaji wa mahitaji: njia ambazo ratiba yake imebadilika tangu uendeshaji"
+    "f09e4e51": "idadi ya abiria ya uendeshaji wa mahitaji: njia ambazo ratiba yake imebadilika tangu uendeshaji",
+    "7cec7f07": "gharama ya ujenzi: ununuzi wa ardhi na mali"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1211,6 +1212,9 @@
     "e89e4136": "Bado seti ya marejeo kutoka mifumo iliyojengwa haijasomwa kwa njia hii ya usafiri, kwa hiyo njia zake hazionyeshi ukaguzi. Weka kiwango cha chini na cha juu kutoka mifumo iliyojengwa inayofanana na mradi ili kukagua njia zake.",
     "56506abe": "Kogdenko (2011, uk. 44, 53, 61–62): takriban upandaji 1,800 kwa km ya njia kwa siku Jakarta, 2,900 Beijing na 8,300 Delhi. Kiwango cha chini na cha juu ni cha chini kabisa na cha juu kabisa kati ya mifumo mitatu, si masafa ya kitakwimu; matokeo nje yake hayafanani na mfumo wowote katika seti ya marejeo, si makosa.",
     "b377f525": "Sida Evaluation 06/38 (2006, uk. 21): takriban upandaji 950 kwa basi kwa siku kwenye mabasi ya BRTC huko Dhaka. Ni mfumo mmoja, kwa hiyo kiwango cha chini na cha juu ni thamani hiyo: vipanue kwa mifumo inayofanana na mradi.",
-    "00f8dc73": "Levinson na wenzake, Fundamentals of Transportation, 4.1 Transit demand, uk. 106, wanatoa +0.5 kwa masafa ya huduma, pamoja na −0.3 kwa nauli. Kiwango cha chini na cha juu ni makadirio ya mtawanyiko na havikusomwa kutoka chanzo (TCRP Report 95 ni chanzo cha msingi cha kusoma). Njia ambayo safari zake za siku ya kazi zimebadilika tangu uendeshaji wa mahitaji hupata idadi ya abiria × (safari sasa / safari katika uendeshaji) ^ unyumbufu, hadi modeli ya mahitaji iendeshwe tena."
+    "00f8dc73": "Levinson na wenzake, Fundamentals of Transportation, 4.1 Transit demand, uk. 106, wanatoa +0.5 kwa masafa ya huduma, pamoja na −0.3 kwa nauli. Kiwango cha chini na cha juu ni makadirio ya mtawanyiko na havikusomwa kutoka chanzo (TCRP Report 95 ni chanzo cha msingi cha kusoma). Njia ambayo safari zake za siku ya kazi zimebadilika tangu uendeshaji wa mahitaji hupata idadi ya abiria × (safari sasa / safari katika uendeshaji) ^ unyumbufu, hadi modeli ya mahitaji iendeshwe tena.",
+    "f540908e": "Reli mbili zilizo umbali wa takriban 4 m, nafasi ya muundo wake, mifereji, ua na njia ya huduma upande mmoja: takriban 12–15 m kwenye ardhi tambarare, zaidi kukiwa na tuta au mikato. Huhesabiwa tu kwenye reli ambazo mpangaji ameziwekea alama kuwa zinahitaji ardhi inunuliwe, na si kwenye vichuguu wala madarajani.",
+    "c206aff8": "Reli moja pamoja na nafasi ya muundo wake, mifereji, ua na njia ya huduma: takriban 4 m chini ya reli mbili.",
+    "cab2a156": "Kim et al. (2020, uk. 5): fidia kwa miundo ni takriban 10–20 % juu ya gharama ya ardhi katika tafiti za upembuzi yakinifu."
   }
 }

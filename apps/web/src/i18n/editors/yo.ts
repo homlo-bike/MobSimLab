@@ -6,7 +6,6 @@ export const editorsYo = {
   "severity.warning": "Ìkìlọ̀",
   "severity.info": "Àkíyèsí",
   "severity.ok": "Ó dára",
-
   "rail.title": "Ojú irin",
   "rail.modeForNew": "Irú fún àwọn ibùdókọ̀ àti ojú irin tuntun",
   "rail.mode.long_distance_rail": "Láàárín ìlú",
@@ -235,7 +234,6 @@ export const editorsYo = {
   "rail.trackworkAt": "Iṣẹ́ ojú irin ní ìkọjá {id}",
   "rail.diamond": "Dáyámọ́ńdì",
   "rail.turnSlip": "Yí ìyípadà yíyọ̀ sí ẹ̀gbẹ́ kejì",
-
   "rail.stationN": "Ibùdókọ̀ {id}",
   "rail.line.title": "Àwọn ìlà iṣẹ́",
   "rail.line.intro":
@@ -328,7 +326,6 @@ export const editorsYo = {
   "rail.access.shortAt": "{name}: pèpéle {platform}, ó nílò {needed}",
   "rail.access.platformMm": "Pèpéle mm {value}",
   "rail.access.floorMm": "Ilẹ̀ ọkọ̀ mm {value}",
-
   "rail.hint.select":
     "Tẹ ibùdókọ̀, ojú irin, ìyípadà tàbí àmì láti ṣàtúnṣe rẹ̀. Fa àwọn ibùdókọ̀ àti ojúàmì ojú irin; fa ìyípadà tàbí àmì lórí ojú irin rẹ̀.",
   "rail.hint.station": "Tẹ máàpù láti gbé ibùdókọ̀ sí. Lẹ́yìn náà fà á sí ipò rẹ̀ kí o sì yí i.",
@@ -381,7 +378,6 @@ export const editorsYo = {
   "rail.handle.rotateHint": "Fà á láti yí ibùdókọ̀",
   "rail.handle.leadHint": "Fà á láti mú apá títọ́ láti ìsopọ̀ gùn sí i tàbí kúrú",
   "rail.handle.moveHint": "Fà á láti gbé e; tẹ̀ láti yàn án",
-
   "rail.tools": "Àwọn irinṣẹ́ ojú irin",
   "rail.tool.select": "Yàn kí o sì gbé",
   "rail.tool.station": "Ibùdókọ̀",
@@ -394,7 +390,6 @@ export const editorsYo = {
   "rail.osmUnauthorised": "Wọlé láti gbé àwọn ọ̀nà ojú irin tó wà wọlé.",
   "rail.osmInvalidTile": "Táìlì tí kò bófin mu",
   "rail.osmUnavailable": "Àwọn ọ̀nà ojú irin OpenStreetMap kò sí lárọ̀ọ́wọ́tó báyìí.",
-
   "street.kind.via": "Nípasẹ̀",
   "street.kind.viaTitle": "Ojúàmì ìkọjá: ń ṣe ìrísí ọ̀nà, kò sí èrò",
   "street.kind.stop": "Ibùdókọ̀",
@@ -420,6 +415,8 @@ export const editorsYo = {
   "street.battery": "Ìjìnnà bátìrì",
   "street.doorsBoth": "Ilẹ̀kùn ní ẹ̀gbẹ́ méjèèjì",
   "street.points": "Àwọn ojúàmì ọ̀nà · ìtẹ̀léra ìyípo",
+  "street.waitingForStreets":
+    "A ń fi ìlà tí a fipamọ́ hàn bí a ṣe fipamọ́ rẹ̀. A lè yí i padà nígbà tí àwọn òpópónà tó yí i ká bá ti gbé wọlé.",
   "street.noPoints": "Kò tíì sí ojúàmì. Yan Fi ojúàmì kún un kí o sì tẹ òpópónà kan.",
   "street.viaN": "Ojúàmì ìkọjá {n}",
   "street.end": "òpin",
@@ -772,7 +769,6 @@ export const editorsYo = {
   "schematic.stripAria": "Máàpù ìlà {line}",
   "schematic.count.other": "ìlà {count}",
   "schematic.stationCount.other": "ibùdókọ̀ {count}",
-
   "station.features": "Àwọn ohun èlò",
   "station.symbol.step_free": "Ìwọlé láìsí àtẹ̀gùn",
   "station.symbol.ramp": "Ọ̀nà ìdagẹ̀rẹ̀",
@@ -866,7 +862,6 @@ export const editorsYo = {
   "schematic.row.gradient": "Ìdagẹ̀rẹ̀ láàrin ibùdókọ̀: àpapọ̀ àti {step} m tó ga jù",
   "schematic.gradientMax": "tó pọ̀ jù {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Ariwo",
   "noise.showBand": "Fi agbègbè ariwo hàn",
   "noise.indicator": "Atọ́ka ariwo",
@@ -1576,7 +1571,6 @@ export const editorsYo = {
     "Gíga láti inú àwọn ìpele àti ìtẹ̀sí ọ̀nà, ní ìfiwéra pẹ̀lú ìpele ojú ọ̀nà (a kò tíì gbé gíga ilẹ̀ wọlé níbí).",
   "rail.profileLegend":
     "Ìlà kíkún: orí irin. Ìlà ẹlẹ́gbẹ́: ilẹ̀ (Copernicus GLO-30, a mú un dán). Gíga láti àwòṣe ojú ilẹ̀, ±4 m.",
-
   "walk.title": "Rírìn dé ibùdókọ̀",
   "walk.intro":
     "Iye agbègbè yíká àwọn ìlà tí ó wà ní ìrìn kúkúrú sí ibùdókọ̀ tàbí ibùdó, lójú òpópónà àti ọ̀nà ẹlẹ́sẹ̀, pẹ̀lú ìdúró ní gbogbo ìrékọjá oníná.",
@@ -1642,4 +1636,7 @@ export const editorsYo = {
   "spacing.straight": "A wọ̀n ní ìlà títọ́ láàrin àwọn ibùdó.",
   "spacing.onFootHint": "Ṣírò àrọ́wọ́tó ẹlẹ́sẹ̀ lókè láti fi ìjìnnà ẹsẹ̀ kún un láàrin àwọn ibùdókọ̀ tí a sàmì sí.",
   "kit.savedWithProject": "A ń fi àwòrán náà pamọ́ pẹ̀lú iṣẹ́ àkànṣe náà.",
+  "rail.landToBuy": "Ó nílò kí a ra ilẹ̀",
+  "rail.landToBuyHint":
+    "Ojú irin náà kọjá lẹ́yìn àwọn òpópónà gbogbo ènìyàn: àwọn tábìlì iye owó fi ilẹ̀ lẹ́gbẹ̀ẹ́ rẹ̀ kún (kì í ṣe nínú ihò abẹ́lẹ̀ tàbí lórí afárá) àti lábẹ́ àwọn ibùdókọ̀ tí ó dé lórí ilẹ̀, pẹ̀lú ìdáràn fún àwọn ilé.",
 } satisfies EditorMessages;

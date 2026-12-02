@@ -6,7 +6,6 @@ export const editorsZu = {
   "severity.warning": "Isexwayiso",
   "severity.info": "Inothi",
   "severity.ok": "Kulungile",
-
   "rail.title": "Ujantshi",
   "rail.modeForNew": "Uhlobo lweziteshi nojantshi abasha",
   "rail.mode.long_distance_rail": "Phakathi kwamadolobha",
@@ -255,7 +254,6 @@ export const editorsZu = {
   "rail.trackworkAt": "Umsebenzi kajantshi esiweleni {id}",
   "rail.diamond": "Idayimane",
   "rail.turnSlip": "Phendulela isishintshi esishelelayo kolunye uhlangothi",
-
   "rail.stationN": "Isiteshi {id}",
   "rail.line.title": "Imigqa yesevisi",
   "rail.line.intro":
@@ -354,7 +352,6 @@ export const editorsZu = {
   "rail.access.shortAt": "{name}: ipulatifomu {platform}, kudingeka {needed}",
   "rail.access.platformMm": "Ipulatifomu mm {value}",
   "rail.access.floorMm": "Phansi kwesitimela mm {value}",
-
   "rail.hint.select":
     "Chofoza isiteshi, ujantshi, isishintshi noma isiginali ukuze ukuhlele. Donsa iziteshi namaphoyinti kajantshi; donsa isishintshi noma isiginali kujantshi wayo.",
   "rail.hint.station":
@@ -411,7 +408,6 @@ export const editorsZu = {
   "rail.handle.rotateHint": "Donsa ukuze uzungezise isiteshi",
   "rail.handle.leadHint": "Donsa ukuze welule noma unciphise ingxenye eqondile kusuka ekuxhumaneni",
   "rail.handle.moveHint": "Donsa ukuze uhambise; chofoza ukuze ukhethe",
-
   "rail.tools": "Amathuluzi kajantshi",
   "rail.tool.select": "Khetha futhi uhambise",
   "rail.tool.station": "Isiteshi",
@@ -424,7 +420,6 @@ export const editorsZu = {
   "rail.osmUnauthorised": "Ngena ukuze ulayishe ojantshi abakhona.",
   "rail.osmInvalidTile": "Ithayili elingalungile",
   "rail.osmUnavailable": "Ojantshi be-OpenStreetMap abatholakali okwamanje.",
-
   "street.kind.via": "Ngo-",
   "street.kind.viaTitle": "Iphoyinti lokudlula: libumba umzila, abekho abagibeli",
   "street.kind.stop": "Isiteshi",
@@ -453,6 +448,8 @@ export const editorsZu = {
   "street.battery": "Ibanga lebhethri",
   "street.doorsBoth": "Iminyango nhlangothi zombili",
   "street.points": "Amaphoyinti omzila · ukulandelana komjikelezo",
+  "street.waitingForStreets":
+    "Ulayini olondoloziwe uboniswa njengoba walondolozwa. Ungashintshwa uma imigwaqo ezungezile isilayishiwe.",
   "street.noPoints": "Awekho amaphoyinti okwamanje. Khetha Engeza amaphoyinti bese uchofoza umgwaqo.",
   "street.viaN": "Iphoyinti lokudlula {n}",
   "street.end": "ukuphela",
@@ -816,7 +813,6 @@ export const editorsZu = {
   "schematic.count.other": "amalayini angu-{count}",
   "schematic.stationCount.one": "isiteshi esingu-{count}",
   "schematic.stationCount.other": "iziteshi ezingu-{count}",
-
   "station.features": "Izinsiza",
   "station.symbol.step_free": "Ukungena ngaphandle kwezitebhisi",
   "station.symbol.ramp": "Irampu",
@@ -914,7 +910,6 @@ export const editorsZu = {
     "Ukuthambeka phakathi kweziteshi: okumaphakathi kanye no-{step} m oluwumqansa kakhulu",
   "schematic.gradientMax": "okuphezulu {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "Umsindo",
   "noise.showBand": "Bonisa ibhande lomsindo",
   "noise.indicator": "Isikhombi somsindo",
@@ -1654,7 +1649,6 @@ export const editorsZu = {
     "Ukuphakama okuvela emazingeni nasemithambekeni yomzila, uma kuqhathaniswa nezinga lomgwaqo (ukuphakama komhlaba akulayishiwe lapha).",
   "rail.profileLegend":
     "Umugqa oqinile: ingaphezulu lensimbi. Imigqa enezikhala: umhlaba (Copernicus GLO-30, wenziwe bushelelezi). Ukuphakama kusuka kumodeli yobuso, ±4 m.",
-
   "walk.title": "Ukuhamba uye esitobhini",
   "walk.intro":
     "Ingakanani indawo ezungeze imigqa esebangeni elifushane lokuhamba ngezinyawo ukusuka esitobhini noma esiteshini, ngemigwaqo nezindlela zabahamba ngezinyawo, kubalwa ukulinda kuwo wonke umgwaqo onamarobhothi.",
@@ -1726,4 +1720,7 @@ export const editorsZu = {
   "spacing.onFootHint":
     "Bala ukufinyeleleka ngezinyawo ngenhla ukuze wengeze ibanga lokuhamba phakathi kwezitobhi eziphawuliwe.",
   "kit.savedWithProject": "Umdwebo ugcinwa nephrojekthi.",
+  "rail.landToBuy": "Udinga umhlaba othengiwe",
+  "rail.landToBuyHint":
+    "Ujantshi uhamba ngaphandle kwemigwaqo yomphakathi: amathebula ezindleko engeza umhlaba eduze kwawo (hhayi emihubheni noma emabhulohweni) nangaphansi kweziteshi ofinyelela kuzo phezu komhlaba, kanye nesinxephezelo sezakhiwo.",
 } satisfies EditorMessages;

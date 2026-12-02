@@ -887,4 +887,6 @@ export const economicsFa = {
   "apr.bc.noRange": "بدون مجموعه مرجع",
   "apr.bc.above": "بالاتر از هر {mode} ساخته‌شده در مجموعه مرجع",
   "apr.bc.below": "پایین‌تر از هر {mode} ساخته‌شده در مجموعه مرجع",
+  "apr.in.input.contingency": "هزینه‌های پیش‌بینی‌نشده به تفکیک مرحلهٔ طراحی (جدول‌های هزینه)",
+  "apr.in.input.land": "خرید زمین و ملک (جدول‌های هزینه)",
 } satisfies EconomicsMessages;

@@ -908,4 +908,6 @@ export const economicsSw = {
   "apr.bc.noRange": "hakuna seti ya marejeo",
   "apr.bc.above": "Juu ya kila {mode} iliyojengwa katika seti ya marejeo",
   "apr.bc.below": "Chini ya kila {mode} iliyojengwa katika seti ya marejeo",
+  "apr.in.input.contingency": "Dharura kwa hatua ya usanifu (majedwali ya gharama)",
+  "apr.in.input.land": "Ununuzi wa ardhi na mali (majedwali ya gharama)",
 } satisfies EconomicsMessages;

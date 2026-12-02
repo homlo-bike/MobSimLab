@@ -917,4 +917,6 @@ export const economicsPt = {
   "apr.bc.noRange": "sem conjunto de referência",
   "apr.bc.above": "Acima de todos os {mode} construídos do conjunto de referência",
   "apr.bc.below": "Abaixo de todos os {mode} construídos do conjunto de referência",
+  "apr.in.input.contingency": "Contingência por etapa de projeto (tabelas de custos)",
+  "apr.in.input.land": "Compra de terrenos e imóveis (tabelas de custos)",
 } satisfies EconomicsMessages;

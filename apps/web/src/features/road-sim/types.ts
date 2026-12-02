@@ -270,6 +270,12 @@ export interface Replay {
     /** Five numbers per frame: lon·1e5, lat·1e5, heading °, speed km/h, charge % (-1 without a battery). */
     s: number[];
     /**
+     * Where the vehicle went round a curve or a corner between two frames: under key k, the points it passed
+     * from frame k − 1 to frame k (counted from `f0`), lon·1e5 and lat·1e5 each, so the map follows its track
+     * or street between frames. Absent where it went straight (and in replays made before it was recorded).
+     */
+    via?: Record<number, number[]>;
+    /**
      * The vehicle's planned stops, four numbers each in plan order: planned departure, arrival and departure
      * (s after midnight, -1 when it did not get there) and the kind (0 along a trip, 1 first stop of a trip,
      * 2 back at the first stop after the last trip). Absent in replays of runs made before it was recorded.

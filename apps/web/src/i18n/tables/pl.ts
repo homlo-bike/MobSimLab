@@ -466,4 +466,10 @@ export const tablesPl = {
   "cost.stage.strategic": "Strategiczny",
   "cost.stage.concept": "Koncepcyjny",
   "cost.stage.pre_tender": "Przedprzetargowy",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Zakup gruntów i nieruchomości",
+  "cost.x.landTrack": "Grunt wzdłuż {name} ({km} km poza tunelami i mostami)",
+  "cost.x.landStation": "Grunt pod stacją {name}",
+  "cost.note.landNoValue":
+    "Grunt do kupienia pominięto dla {count} zaznaczonych torów lub stacji: nie jest tam znana wartość gruntu. Nadaj ich regionowi wartość gruntu i budynków na karcie GIS albo poczekaj na PKB na osobę dla kraju.",
 } satisfies TablesMessages;

@@ -255,7 +255,9 @@ const NOTE_MS = 8000;
 
 const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
 const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
-const NEW_SWITCH: NewSwitchOpts = { junction: true, scissors: false, element: null };
+// One turnout by default, also on double track: the double junction is a tick away (Damascus test: the first
+// click on a double track gave a double junction where a siding was wanted).
+const NEW_SWITCH: NewSwitchOpts = { junction: false, scissors: false, element: null };
 
 /**
  * Purpose: railway design tool (ADR-0030, ADR-0033), laid out like the railways tab of the line

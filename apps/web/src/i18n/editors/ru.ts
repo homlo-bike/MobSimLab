@@ -6,7 +6,6 @@ export const editorsRu = {
   "severity.warning": "Предупреждение",
   "severity.info": "Примечание",
   "severity.ok": "OK",
-
   "rail.title": "Железная дорога",
   "rail.modeForNew": "Вид транспорта для новых станций и путей",
   "rail.mode.long_distance_rail": "Дальнего следования",
@@ -283,7 +282,6 @@ export const editorsRu = {
   "rail.trackworkAt": "Путевое устройство на пересечении {id}",
   "rail.diamond": "Глухое пересечение",
   "rail.turnSlip": "Повернуть перекрёстную стрелку на другую сторону",
-
   "rail.stationN": "Станция {id}",
   "rail.line.title": "Маршруты",
   "rail.line.intro":
@@ -387,7 +385,6 @@ export const editorsRu = {
   "rail.access.shortAt": "{name}: платформа {platform}, нужно {needed}",
   "rail.access.platformMm": "Платформа {value} мм",
   "rail.access.floorMm": "Пол поезда {value} мм",
-
   "rail.hint.select":
     "Нажмите на станцию, путь, стрелку или светофор, чтобы изменить их. Перетаскивайте станции и точки пути; стрелку или светофор перетаскивайте вдоль их пути.",
   "rail.hint.station": "Нажмите на карту, чтобы поставить станцию. Затем перетащите её на место и поверните.",
@@ -442,7 +439,6 @@ export const editorsRu = {
   "rail.handle.rotateHint": "Перетащите, чтобы повернуть станцию",
   "rail.handle.leadHint": "Перетащите, чтобы удлинить или укоротить прямую вставку на выходе из примыкания",
   "rail.handle.moveHint": "Перетащите, чтобы переместить; нажмите, чтобы выбрать",
-
   "rail.tools": "Инструменты железной дороги",
   "rail.tool.select": "Выбрать и переместить",
   "rail.tool.station": "Станция",
@@ -455,7 +451,6 @@ export const editorsRu = {
   "rail.osmUnauthorised": "Войдите, чтобы загрузить существующие железные дороги.",
   "rail.osmInvalidTile": "Неверный фрагмент карты",
   "rail.osmUnavailable": "Железные дороги из OpenStreetMap сейчас недоступны.",
-
   "street.kind.via": "Через",
   "street.kind.viaTitle": "Промежуточная точка: задаёт путь, без пассажиров",
   "street.kind.stop": "Остановка",
@@ -481,6 +476,8 @@ export const editorsRu = {
   "street.battery": "Запас хода на батарее",
   "street.doorsBoth": "Двери с обеих сторон",
   "street.points": "Точки маршрута · порядок оборота",
+  "street.waitingForStreets":
+    "Сохранённая линия показана в сохранённом виде. Её можно будет изменить, когда загрузятся улицы вокруг неё.",
   "street.noPoints": "Точек пока нет. Выберите «Добавить точку» и нажмите на улицу.",
   "street.viaN": "Промежуточная точка {n}",
   "street.end": "конечная",
@@ -564,7 +561,6 @@ export const editorsRu = {
   "street.drawingSource": "чертёж инструмента железных дорог",
   "street.noiseFlows": "Машин в час в каждом направлении",
   "street.dayFrom": "День по интервалу {headway} мин.",
-
   "setup.title": "Улицы",
   "setup.intro":
     "Нажмите на улицу, чтобы оставить полосы из OpenStreetMap или самим разметить её участок за участком: полосы для машин, автобусов, трамваев и велосипедов, тротуары, парковку, островки, зелёные полосы и защиту. Ваша разметка заменяет OpenStreetMap в инструменте уличных линий, редакторе железных дорог и дорожной симуляции — для времени в пути и проверок надёжности и безопасности.",
@@ -783,7 +779,6 @@ export const editorsRu = {
   "setup.x.parking": "парковочная полоса",
   "setup.x.busMark": "А",
   "setup.x.bikeMark": "ВЕЛО",
-
   "schematic.view.network": "Схема сети",
   "schematic.view.line": "Схема линии",
   "schematic.empty":
@@ -847,7 +842,6 @@ export const editorsRu = {
   "schematic.stationCount.few": "{count} станции",
   "schematic.stationCount.many": "{count} станций",
   "schematic.stationCount.other": "{count} станции",
-
   "station.features": "Оснащение",
   "station.symbol.step_free": "Безбарьерный доступ",
   "station.symbol.ramp": "Пандус",
@@ -945,7 +939,6 @@ export const editorsRu = {
   "schematic.row.gradient": "Уклон между станциями: средний и самые крутые {step} м",
   "schematic.gradientMax": "макс. {n}",
   "schematic.percent": "{n} %",
-
   "noise.title": "Шум",
   "noise.showBand": "Показать шумовую полосу",
   "noise.indicator": "Показатель шума",
@@ -1059,7 +1052,6 @@ export const editorsRu = {
   "noise.change": "Изменение",
   "noise.exportContours": "Экспорт изолиний (GeoJSON)",
   "noise.exportTable": "Экспорт таблицы (CSV)",
-
   "jp.title": "Планировщик поездок",
   "jp.s": "{n} с",
   "jp.min": "{n} мин",
@@ -1189,7 +1181,6 @@ export const editorsRu = {
   "jp.slopeNote":
     "Время ходьбы считается по уклону между её концами (функция пешего движения Тоблера с высотами рельефа): в гору и по крутому спуску дольше.",
   "jp.slopeNoHeights": "Высоты рельефа не загрузились, поэтому ходьба считается как по ровной местности.",
-
   "kit.minSec": "{m} мин {s} с",
   "kit.checks": "Проверки",
   "kit.issue": "{level}:",
@@ -1365,7 +1356,6 @@ export const editorsRu = {
   "ferry.zoneLimitOf": "Ограничение скорости в зоне {name}",
   "ferry.kn": "уз",
   "ferry.carLater": "Автомобильные паромы появятся позже.",
-
   "naming.source": "{category}: {name}",
   "naming.cat.transit_station": "станция транспорта",
   "naming.cat.landmark": "достопримечательность",
@@ -1684,7 +1674,6 @@ export const editorsRu = {
     "Высоты по уровням и рампам пути относительно уровня улицы (высоты рельефа здесь не загружены).",
   "rail.profileLegend":
     "Сплошная: головка рельса. Пунктир: рельеф (Copernicus GLO-30, сглажен). Высоты по модели поверхности, ±4 м.",
-
   "walk.title": "Пешком до остановки",
   "walk.intro":
     "Какая часть территории вокруг линий находится в пешей доступности от остановки или станции по улицам и пешеходным дорожкам, с ожиданием на каждом регулируемом переходе.",
@@ -1752,4 +1741,7 @@ export const editorsRu = {
   "spacing.onFootHint":
     "Рассчитайте выше пешую доступность, чтобы добавить пешее расстояние между отмеченными остановками.",
   "kit.savedWithProject": "Чертёж сохраняется вместе с проектом.",
+  "rail.landToBuy": "Нужен выкуп земли",
+  "rail.landToBuyHint":
+    "Путь проходит вне дорог общего пользования: таблицы затрат добавляют землю вдоль него (не в тоннелях и не на мостах) и под станциями, до которых он доходит на поверхности, с компенсацией за здания.",
 } satisfies EditorMessages;

@@ -6,7 +6,6 @@ export const editorsMr = {
   "severity.warning": "इशारा",
   "severity.info": "माहिती",
   "severity.ok": "ठीक",
-
   "rail.title": "रेल्वे",
   "rail.modeForNew": "नवीन स्थानके आणि रुळांसाठी साधन",
   "rail.mode.long_distance_rail": "लांब पल्ल्याची रेल्वे",
@@ -249,7 +248,6 @@ export const editorsMr = {
   "rail.trackworkAt": "क्रॉसिंग {id} येथे रुळांचे काम",
   "rail.diamond": "डायमंड",
   "rail.turnSlip": "स्लिप स्विच दुसऱ्या बाजूला फिरवा",
-
   "rail.stationN": "स्थानक {id}",
   "rail.line.title": "सेवा मार्ग",
   "rail.line.intro":
@@ -345,7 +343,6 @@ export const editorsMr = {
   "rail.access.shortAt": "{name}: फलाट {platform}, आवश्यक {needed}",
   "rail.access.platformMm": "फलाट {value} मिमी",
   "rail.access.floorMm": "गाडीचा तळ {value} मिमी",
-
   "rail.hint.select":
     "संपादित करण्यासाठी स्थानक, रूळ, स्विच किंवा सिग्नलवर क्लिक करा. स्थानके आणि रुळांचे बिंदू ओढा; स्विच किंवा सिग्नल त्याच्या रुळावरून ओढा.",
   "rail.hint.station": "स्थानक ठेवण्यासाठी नकाशावर क्लिक करा. मग ते जागी ओढा आणि फिरवा.",
@@ -397,7 +394,6 @@ export const editorsMr = {
   "rail.handle.rotateHint": "स्थानक फिरवण्यासाठी ओढा",
   "rail.handle.leadHint": "जोडणीपासूनचा सरळ भाग लांब किंवा लहान करण्यासाठी ओढा",
   "rail.handle.moveHint": "हलवण्यासाठी ओढा; निवडण्यासाठी क्लिक करा",
-
   "rail.tools": "रेल्वे साधने",
   "rail.tool.select": "निवडा आणि हलवा",
   "rail.tool.station": "स्थानक",
@@ -410,7 +406,6 @@ export const editorsMr = {
   "rail.osmUnauthorised": "विद्यमान रेल्वे लोड करण्यासाठी साइन इन करा.",
   "rail.osmInvalidTile": "अवैध टाइल",
   "rail.osmUnavailable": "OpenStreetMap रेल्वे सध्या उपलब्ध नाहीत.",
-
   "street.kind.via": "मार्गे",
   "street.kind.viaTitle": "मार्गबिंदू: मार्गाला आकार देतो, प्रवासी नाहीत",
   "street.kind.stop": "थांबा",
@@ -435,6 +430,8 @@ export const editorsMr = {
   "street.battery": "बॅटरीचा पल्ला",
   "street.doorsBoth": "दोन्ही बाजूंना दरवाजे",
   "street.points": "मार्गबिंदू · फेरीचा क्रम",
+  "street.waitingForStreets":
+    "जतन केलेली लाइन जतन केल्याप्रमाणे दाखवली आहे. आजूबाजूचे रस्ते लोड झाल्यावर ती बदलता येईल.",
   "street.noPoints": "अजून बिंदू नाहीत. बिंदू जोडा निवडा आणि रस्त्यावर क्लिक करा.",
   "street.viaN": "मार्गबिंदू {n}",
   "street.end": "शेवट",
@@ -791,7 +788,6 @@ export const editorsMr = {
   "schematic.count.other": "{count} मार्ग",
   "schematic.stationCount.one": "{count} स्थानक",
   "schematic.stationCount.other": "{count} स्थानके",
-
   "station.features": "सुविधा",
   "station.symbol.step_free": "पायरीविना प्रवेश",
   "station.symbol.ramp": "उतार",
@@ -887,7 +883,6 @@ export const editorsMr = {
   "schematic.row.gradient": "स्थानकांमधील उतार: सरासरी व सर्वात तीव्र {step} मी",
   "schematic.gradientMax": "कमाल {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "आवाज",
   "noise.showBand": "आवाजाचा पट्टा दाखवा",
   "noise.indicator": "आवाज निर्देशांक",
@@ -1596,7 +1591,6 @@ export const editorsMr = {
     "रुळाच्या स्तर आणि उतारांवरून उंची, रस्त्याच्या पातळीच्या सापेक्ष (येथे भूप्रदेशाची उंची लोड झालेली नाही).",
   "rail.profileLegend":
     "सलग: रुळाचा वरचा भाग. तुटक: जमीन (Copernicus GLO-30, गुळगुळीत). उंची पृष्ठभाग मॉडेलवरून, ±4 मी.",
-
   "walk.title": "थांब्यापर्यंत चालत",
   "walk.intro":
     "मार्गांच्या आसपासच्या क्षेत्राचा किती भाग रस्ते आणि पदपथांवरून थांबा किंवा स्थानकापासून थोड्या चालण्याच्या अंतरावर आहे, प्रत्येक सिग्नल असलेल्या क्रॉसिंगवरील प्रतीक्षेसह.",
@@ -1663,4 +1657,7 @@ export const editorsMr = {
   "spacing.straight": "स्थानकांमध्ये सरळ रेषेत मोजले.",
   "spacing.onFootHint": "चिन्हांकित थांब्यांमधील चालण्याचे अंतर जोडण्यासाठी वर चालण्याची व्याप्ती मोजा.",
   "kit.savedWithProject": "रेखाचित्र प्रकल्पासोबत जतन केले जाते.",
+  "rail.landToBuy": "जमीन खरेदी करावी लागेल",
+  "rail.landToBuyHint":
+    "रूळ सार्वजनिक रस्त्यांबाहेरून जातो: खर्च तक्ते त्याच्या कडेची जमीन (बोगद्यांत किंवा पुलांवर नाही) आणि तो जमिनीवर ज्या स्थानकांपर्यंत पोहोचतो त्यांच्या खालची जमीन, इमारतींच्या भरपाईसह जोडतात.",
 } satisfies EditorMessages;

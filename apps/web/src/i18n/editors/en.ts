@@ -214,6 +214,9 @@ export const editorsEn = {
   "rail.tunnel.cut_and_cover": "Cut and cover",
   "rail.tunnel.tbm": "Bored tunnel (TBM)",
   "rail.structure": "Raised on",
+  "rail.landToBuy": "Needs land bought",
+  "rail.landToBuyHint":
+    "The track runs outside public roads: the cost tables add the land along it (not in tunnels or on bridges) and under the stations it reaches above ground, with compensation for buildings.",
   "rail.existingStructure": "Re-uses an existing structure",
   "rail.renewsExisting": "Renews an existing railway",
   "rail.renewsExistingHint":
@@ -449,6 +452,8 @@ export const editorsEn = {
   "street.battery": "Battery range",
   "street.doorsBoth": "Doors on both sides",
   "street.points": "Route points · circuit order",
+  "street.waitingForStreets":
+    "The saved line is shown as saved. It can be changed once the streets around it have loaded.",
   "street.noPoints": "No points yet. Choose Add point and click on a street.",
   "street.viaN": "Via point {n}",
   "street.end": "end",

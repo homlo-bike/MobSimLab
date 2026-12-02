@@ -453,4 +453,10 @@ export const tablesJa = {
   "cost.stage.strategic": "戦略",
   "cost.stage.concept": "概念",
   "cost.stage.pre_tender": "入札前",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "土地・不動産の取得",
+  "cost.x.landTrack": "{name} 沿いの土地（トンネルと橋梁を除く {km} km）",
+  "cost.x.landStation": "{name} 駅の下の土地",
+  "cost.note.landNoValue":
+    "印を付けた {count} 件の線路または駅では、取得する土地を除外しています。そこでは土地の価値が分かりません。GIS タブでその地域に土地・建物の価値を設定するか、国の1人当たり GDP をお待ちください。",
 } satisfies TablesMessages;
