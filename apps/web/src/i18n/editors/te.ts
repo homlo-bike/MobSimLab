@@ -6,7 +6,6 @@ export const editorsTe = {
   "severity.warning": "హెచ్చరిక",
   "severity.info": "సమాచారం",
   "severity.ok": "సరే",
-
   "rail.title": "రైల్వే",
   "rail.modeForNew": "కొత్త స్టేషన్లు మరియు పట్టాల కోసం విధానం",
   "rail.mode.long_distance_rail": "సుదూర రైలు",
@@ -251,7 +250,6 @@ export const editorsTe = {
   "rail.trackworkAt": "క్రాసింగ్ {id} వద్ద పట్టా పని",
   "rail.diamond": "డైమండ్",
   "rail.turnSlip": "స్లిప్ స్విచ్‌ను మరో వైపుకు తిప్పండి",
-
   "rail.stationN": "స్టేషన్ {id}",
   "rail.line.title": "సేవా మార్గాలు",
   "rail.line.intro":
@@ -348,7 +346,6 @@ export const editorsTe = {
   "rail.access.shortAt": "{name}: ప్లాట్‌ఫారం {platform}, అవసరం {needed}",
   "rail.access.platformMm": "ప్లాట్‌ఫారం {value} మి.మీ.",
   "rail.access.floorMm": "రైలు నేల {value} మి.మీ.",
-
   "rail.hint.select":
     "సవరించడానికి స్టేషన్, పట్టా, స్విచ్ లేదా సిగ్నల్‌పై క్లిక్ చేయండి. స్టేషన్లు మరియు పట్టా బిందువులను లాగండి; స్విచ్ లేదా సిగ్నల్‌ను దాని పట్టా వెంట లాగండి.",
   "rail.hint.station": "స్టేషన్ ఉంచడానికి మ్యాప్‌పై క్లిక్ చేయండి. తర్వాత దాన్ని స్థానానికి లాగి తిప్పండి.",
@@ -402,7 +399,6 @@ export const editorsTe = {
   "rail.handle.rotateHint": "స్టేషన్ తిప్పడానికి లాగండి",
   "rail.handle.leadHint": "అనుసంధానం నుండి నేరుగా ఉన్న భాగాన్ని పొడిగించడానికి లేదా తగ్గించడానికి లాగండి",
   "rail.handle.moveHint": "జరపడానికి లాగండి; ఎంచుకోవడానికి క్లిక్ చేయండి",
-
   "rail.tools": "రైల్వే సాధనాలు",
   "rail.tool.select": "ఎంచుకుని జరపండి",
   "rail.tool.station": "స్టేషన్",
@@ -415,7 +411,6 @@ export const editorsTe = {
   "rail.osmUnauthorised": "ఉన్న రైల్వేలను లోడ్ చేయడానికి సైన్ ఇన్ చేయండి.",
   "rail.osmInvalidTile": "చెల్లని టైల్",
   "rail.osmUnavailable": "OpenStreetMap రైల్వేలు ప్రస్తుతం అందుబాటులో లేవు.",
-
   "street.kind.via": "మీదుగా",
   "street.kind.viaTitle": "మార్గ బిందువు: మార్గానికి ఆకారం ఇస్తుంది, ప్రయాణికులు లేరు",
   "street.kind.stop": "స్టాప్",
@@ -796,7 +791,6 @@ export const editorsTe = {
   "schematic.count.other": "{count} లైన్లు",
   "schematic.stationCount.one": "{count} స్టేషన్",
   "schematic.stationCount.other": "{count} స్టేషన్లు",
-
   "station.features": "సౌకర్యాలు",
   "station.symbol.step_free": "మెట్లు లేని ప్రవేశం",
   "station.symbol.ramp": "ర్యాంప్",
@@ -892,7 +886,6 @@ export const editorsTe = {
   "schematic.row.gradient": "స్టేషన్ల మధ్య వాలు: సగటు, అత్యంత నిటారైన {step} మీ",
   "schematic.gradientMax": "గరిష్ఠం {n}",
   "schematic.percent": "{n}%",
-
   "noise.title": "శబ్దం",
   "noise.showBand": "శబ్ద పట్టీని చూపండి",
   "noise.indicator": "శబ్ద సూచిక",
@@ -1603,7 +1596,6 @@ export const editorsTe = {
     "ట్రాక్ స్థాయిలు మరియు ర్యాంప్‌ల నుండి ఎత్తులు, వీధి స్థాయికి సాపేక్షంగా (ఇక్కడ భూభాగ ఎత్తులు లోడ్ కాలేదు).",
   "rail.profileLegend":
     "నిండు గీత: పట్టా పైభాగం. చుక్కల గీత: నేల (Copernicus GLO-30, సున్నితం చేసినది). ఎత్తులు ఉపరితల నమూనా నుండి, ±4 మీ.",
-
   "walk.title": "స్టాప్ వరకు నడక",
   "walk.intro":
     "మార్గాల చుట్టూ ఉన్న ప్రాంతంలో ఎంత భాగం వీధులు, కాలిబాటల ద్వారా స్టాప్ లేదా స్టేషన్ నుండి తక్కువ నడక దూరంలో ఉందో; ప్రతి సిగ్నల్ క్రాసింగ్ వద్ద వేచి ఉండే సమయంతో సహా.",
@@ -1671,4 +1663,7 @@ export const editorsTe = {
   "spacing.straight": "స్టేషన్ల మధ్య సరళ రేఖలో కొలవబడింది.",
   "spacing.onFootHint": "గుర్తించిన స్టాప్‌ల మధ్య నడక దూరాన్ని జోడించడానికి పైన నడక అందుబాటును లెక్కించండి.",
   "kit.savedWithProject": "డ్రాయింగ్ ప్రాజెక్ట్‌తో పాటు సేవ్ అవుతుంది.",
+  "rail.landToBuy": "భూమి కొనాలి",
+  "rail.landToBuyHint":
+    "పట్టా ప్రజా రహదారులకు వెలుపల వెళ్తుంది: ఖర్చు పట్టికలు దాని వెంట భూమిని (సొరంగాల్లో లేదా వంతెనలపై కాదు) మరియు అది నేల మీద చేరే స్టేషన్ల కింద భూమిని, భవనాలకు పరిహారంతో కలిపి జోడిస్తాయి.",
 } satisfies EditorMessages;

@@ -895,4 +895,6 @@ export const economicsTe = {
   "apr.bc.noRange": "రిఫరెన్స్ సెట్ లేదు",
   "apr.bc.above": "రిఫరెన్స్ సెట్‌లోని ప్రతి నిర్మిత {mode} కంటే పైన",
   "apr.bc.below": "రిఫరెన్స్ సెట్‌లోని ప్రతి నిర్మిత {mode} కంటే కింద",
+  "apr.in.input.contingency": "డిజైన్ దశ వారీగా ఆకస్మిక ఖర్చు (ఖర్చు పట్టికలు)",
+  "apr.in.input.land": "భూమి మరియు ఆస్తి కొనుగోలు (ఖర్చు పట్టికలు)",
 } satisfies EconomicsMessages;

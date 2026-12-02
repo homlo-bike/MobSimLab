@@ -6,7 +6,6 @@ export const editorsEs = {
   "severity.warning": "Advertencia",
   "severity.info": "Nota",
   "severity.ok": "OK",
-
   "rail.title": "Ferrocarril",
   "rail.modeForNew": "Modo para nuevas estaciones y vías",
   "rail.mode.long_distance_rail": "Larga distancia",
@@ -252,7 +251,6 @@ export const editorsEs = {
   "rail.trackworkAt": "Aparato de vía en el cruce {id}",
   "rail.diamond": "Cruce",
   "rail.turnSlip": "Girar la travesía al otro lado",
-
   "rail.stationN": "Estación {id}",
   "rail.line.title": "Líneas de servicio",
   "rail.line.intro":
@@ -351,7 +349,6 @@ export const editorsEs = {
   "rail.access.shortAt": "{name}: andén {platform}, necesita {needed}",
   "rail.access.platformMm": "Andén {value} mm",
   "rail.access.floorMm": "Piso del tren {value} mm",
-
   "rail.hint.select":
     "Haz clic en una estación, vía, desvío o señal para editarla. Arrastra estaciones y puntos de vía; arrastra un desvío o una señal a lo largo de su vía.",
   "rail.hint.station": "Haz clic en el mapa para colocar una estación. Luego arrástrala a su sitio y gírala.",
@@ -405,7 +402,6 @@ export const editorsEs = {
   "rail.handle.rotateHint": "Arrastra para girar la estación",
   "rail.handle.leadHint": "Arrastra para alargar o acortar la recta de salida de la conexión",
   "rail.handle.moveHint": "Arrastra para mover; haz clic para seleccionar",
-
   "rail.tools": "Herramientas ferroviarias",
   "rail.tool.select": "Seleccionar y mover",
   "rail.tool.station": "Estación",
@@ -418,7 +414,6 @@ export const editorsEs = {
   "rail.osmUnauthorised": "Inicia sesión para cargar los ferrocarriles existentes.",
   "rail.osmInvalidTile": "Tesela no válida",
   "rail.osmUnavailable": "Los ferrocarriles de OpenStreetMap no están disponibles ahora.",
-
   "street.kind.via": "Paso",
   "street.kind.viaTitle": "Punto de paso: da forma al recorrido, sin pasajeros",
   "street.kind.stop": "Parada",
@@ -527,7 +522,6 @@ export const editorsEs = {
   "street.drawingSource": "dibujo de la herramienta ferroviaria",
   "street.noiseFlows": "Vehículos por hora, en cada sentido",
   "street.dayFrom": "Día a partir de la frecuencia de {headway} min.",
-
   "setup.title": "Calles",
   "setup.intro":
     "Toque una calle para mantener los carriles de OpenStreetMap o diseñarla usted, sección por sección: carriles para coches, autobuses, tranvías y bicicletas, aceras, aparcamiento, isletas, franjas verdes y protecciones. Su diseño sustituye a OpenStreetMap en la herramienta de líneas en calle, el editor ferroviario y la simulación vial, para los tiempos de recorrido y las comprobaciones de fiabilidad y seguridad.",
@@ -744,7 +738,6 @@ export const editorsEs = {
   "setup.x.parking": "carril de estacionamiento",
   "setup.x.busMark": "BUS",
   "setup.x.bikeMark": "BICI",
-
   "schematic.view.network": "Plano de la red",
   "schematic.view.line": "Plano de línea",
   "schematic.empty":
@@ -803,7 +796,6 @@ export const editorsEs = {
   "schematic.count.other": "{count} líneas",
   "schematic.stationCount.one": "{count} estación",
   "schematic.stationCount.other": "{count} estaciones",
-
   "station.features": "Equipamiento",
   "station.symbol.step_free": "Acceso sin escalones",
   "station.symbol.ramp": "Rampa",
@@ -900,7 +892,6 @@ export const editorsEs = {
   "schematic.row.gradient": "Pendiente entre estaciones: media y los {step} m más empinados",
   "schematic.gradientMax": "máx. {n}",
   "schematic.percent": "{n} %",
-
   "noise.title": "Ruido",
   "noise.showBand": "Mostrar banda de ruido",
   "noise.indicator": "Indicador de ruido",
@@ -1018,7 +1009,6 @@ export const editorsEs = {
   "noise.change": "Cambio",
   "noise.exportContours": "Exportar contornos (GeoJSON)",
   "noise.exportTable": "Exportar tabla (CSV)",
-
   "jp.title": "Planificador de viajes",
   "jp.s": "{n} s",
   "jp.min": "{n} min",
@@ -1144,7 +1134,6 @@ export const editorsEs = {
     "Las caminatas se calculan con la pendiente entre sus dos extremos (función de senderismo de Tobler con las alturas del terreno): cuesta arriba y en bajadas pronunciadas tardan más.",
   "jp.slopeNoHeights":
     "No se cargaron las alturas del terreno, así que las caminatas se calculan como en llano.",
-
   "kit.minSec": "{m} min {s} s",
   "kit.checks": "Comprobaciones",
   "kit.issue": "{level}:",
@@ -1314,7 +1303,6 @@ export const editorsEs = {
   "ferry.zoneLimitOf": "Límite de velocidad de {name}",
   "ferry.kn": "nudos",
   "ferry.carLater": "Los ferris para coches llegarán más adelante.",
-
   "naming.source": "{category}: {name}",
   "naming.cat.transit_station": "estación de transporte",
   "naming.cat.landmark": "lugar emblemático",
@@ -1638,7 +1626,6 @@ export const editorsEs = {
     "Alturas según los niveles y rampas de la vía, respecto al nivel de calle (aquí no hay alturas del terreno cargadas).",
   "rail.profileLegend":
     "Continua: cabeza del carril. Discontinua: terreno (Copernicus GLO-30, suavizado). Alturas de un modelo de superficie, ±4 m.",
-
   "walk.title": "A pie hasta una parada",
   "walk.intro":
     "Qué parte del área alrededor de las líneas está a poca distancia a pie de una parada o estación, por calles y caminos peatonales, con una espera en cada cruce con semáforo.",
@@ -1708,4 +1695,7 @@ export const editorsEs = {
   "spacing.onFootHint":
     "Calcule arriba la cobertura a pie para añadir la distancia a pie entre las paradas señaladas.",
   "kit.savedWithProject": "El dibujo se guarda con el proyecto.",
+  "rail.landToBuy": "Requiere comprar suelo",
+  "rail.landToBuyHint":
+    "La vía discurre fuera de las vías públicas: las tablas de costes suman el suelo a lo largo de ella (no en túneles ni puentes) y bajo las estaciones que alcanza en superficie, con indemnización por las edificaciones.",
 } satisfies EditorMessages;

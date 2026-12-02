@@ -922,4 +922,6 @@ export const economicsRu = {
   "apr.bc.noRange": "нет референтного набора",
   "apr.bc.above": "Выше всех построенных систем {mode} в референтном наборе",
   "apr.bc.below": "Ниже всех построенных систем {mode} в референтном наборе",
+  "apr.in.input.contingency": "Непредвиденные расходы по этапам проектирования (таблицы затрат)",
+  "apr.in.input.land": "Выкуп земли и недвижимости (таблицы затрат)",
 } satisfies EconomicsMessages;

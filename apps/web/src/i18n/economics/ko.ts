@@ -874,4 +874,6 @@ export const economicsKo = {
   "apr.bc.noRange": "참조 집합 없음",
   "apr.bc.above": "참조 집합의 건설 완료된 모든 {mode}보다 높음",
   "apr.bc.below": "참조 집합의 건설 완료된 모든 {mode}보다 낮음",
+  "apr.in.input.contingency": "설계 단계별 예비비(비용 표)",
+  "apr.in.input.land": "토지·부동산 매입(비용 표)",
 } satisfies EconomicsMessages;

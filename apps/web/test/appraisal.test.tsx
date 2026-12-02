@@ -187,6 +187,21 @@ describe("cash flow", () => {
     expect(ys2[ys2.length - 1]!.residual).toBeCloseTo(120 * (30 / 40), 9);
   });
 
+  it("buys land once, during the works, and returns all of it at the end (#333)", () => {
+    const l = line({ spending: { civil: Z, systems: Z, vehicles: Z, operating: Z, land: [80, 100, 150] } });
+    const inp = input([l], { ...PREFS, "appraisal.life.civil": 4 });
+    const ys = cashFlow(inp, [l], central, null, { build: 2, period: 10 });
+    const built = ys.reduce((s, y) => s + y.construction, 0);
+    expect(built).toBeGreaterThanOrEqual(100);
+    expect(ys[0]!.construction).toBeCloseTo(built / 2, 9);
+    // Never bought again, whatever the life of the civil works; its whole value comes back in the last year.
+    expect(ys.every((y) => y.renewals === 0)).toBe(true);
+    expect(ys[ys.length - 1]!.residual).toBeCloseTo(built, 9);
+    // No labour and nothing imported in it.
+    expect(ys.every((y) => y.labourCapital === 0 && y.shadow === 0)).toBe(true);
+    expect(appraise(inp, 20).tornado.map((b) => b.name)).toContain("input.land");
+  });
+
   it("grows ridership and the value of time, and prices the car-km saved", () => {
     const l = line({ growth: 0.1, userDay: 1, carKmDay: 10, days: 1 });
     const prefs = {

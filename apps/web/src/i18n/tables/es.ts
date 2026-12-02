@@ -466,4 +466,10 @@ export const tablesEs = {
   "cost.stage.strategic": "Estratégica",
   "cost.stage.concept": "Concepto",
   "cost.stage.pre_tender": "Previa a la licitación",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Compra de suelo y propiedades",
+  "cost.x.landTrack": "Suelo a lo largo de {name} ({km} km fuera de túneles y puentes)",
+  "cost.x.landStation": "Suelo bajo la estación {name}",
+  "cost.note.landNoValue":
+    "Se omite el suelo por comprar en {count} vías o estaciones marcadas: no se conoce allí el valor del suelo. Da a su región un valor del suelo y la edificación en la pestaña SIG, o espera al PIB per cápita del país.",
 } satisfies TablesMessages;

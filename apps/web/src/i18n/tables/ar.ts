@@ -464,4 +464,10 @@ export const tablesAr = {
   "cost.stage.strategic": "استراتيجية",
   "cost.stage.concept": "تصوّر",
   "cost.stage.pre_tender": "ما قبل المناقصة",
+  "cost.unit.m2": "م²",
+  "cost.cat.land": "شراء الأراضي والعقارات",
+  "cost.x.landTrack": "الأرض على امتداد {name} ({km} كم خارج الأنفاق والجسور)",
+  "cost.x.landStation": "الأرض تحت محطة {name}",
+  "cost.note.landNoValue":
+    "استُبعدت الأرض المطلوب شراؤها لعدد {count} من السكك أو المحطات المعلَّمة: قيمة الأرض غير معروفة هناك. امنح منطقتها قيمة للأرض والمباني من تبويب GIS، أو انتظر الناتج المحلي الإجمالي للفرد في البلد.",
 } satisfies TablesMessages;

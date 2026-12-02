@@ -913,4 +913,6 @@ export const economicsAr = {
   "apr.bc.noRange": "لا توجد مجموعة مرجعية",
   "apr.bc.above": "أعلى من كل {mode} مبني في المجموعة المرجعية",
   "apr.bc.below": "أدنى من كل {mode} مبني في المجموعة المرجعية",
+  "apr.in.input.contingency": "احتياطي الطوارئ حسب مرحلة التصميم (جداول التكاليف)",
+  "apr.in.input.land": "شراء الأراضي والعقارات (جداول التكاليف)",
 } satisfies EconomicsMessages;

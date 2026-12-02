@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Kuɗin ko-ta-kwana bisa matakin zane, matakin kafin gayyatar neman aiki: kason P90 na ababen more rayuwa",
     "appraisal.backcheck.boardings_per_route_km": "Binciken yawan fasinjoji: hawa a kowane km na hanya a ranar aiki a tsare-tsaren da aka gina (0: babu rukunin tunani)",
     "appraisal.backcheck.boardings_per_vehicle": "Binciken yawan fasinjoji: hawa a kowane abin hawa mai aiki a ranar aiki a tsare-tsaren da aka gina (0: babu rukunin tunani)",
-    "benefit.ridership.frequency_elasticity": "Yawan fasinjoji: sassaucin yawan zirga-zirga (canjin fasinjojin layi saboda canjin tashinsa)"
+    "benefit.ridership.frequency_elasticity": "Yawan fasinjoji: sassaucin yawan zirga-zirga (canjin fasinjojin layi saboda canjin tashinsa)",
+    "cost.land.width_double_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo biyu",
+    "cost.land.width_single_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo ɗaya",
+    "cost.land.compensation_share": "Sayen ƙasa da kadarori: gine-gine da sauran diyya a kan ƙimar ƙasa"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

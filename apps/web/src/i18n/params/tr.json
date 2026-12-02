@@ -674,7 +674,10 @@
     "appraisal.contingency.p90.pre_tender": "Tasarım aşamasına göre beklenmeyen giderler, i̇hale öncesi aşama: altyapının P90 payı",
     "appraisal.backcheck.boardings_per_route_km": "Yolcu sayısı kontrolü: yapılmış sistemlerde hafta içi güzergâh km başına biniş (0: referans kümesi yok)",
     "appraisal.backcheck.boardings_per_vehicle": "Yolcu sayısı kontrolü: yapılmış sistemlerde hafta içi hizmetteki araç başına biniş (0: referans kümesi yok)",
-    "benefit.ridership.frequency_elasticity": "Yolcu sayısı: sıklık esnekliği (bir hattın seferlerindeki değişime karşı yolcularındaki değişim)"
+    "benefit.ridership.frequency_elasticity": "Yolcu sayısı: sıklık esnekliği (bir hattın seferlerindeki değişime karşı yolcularındaki değişim)",
+    "cost.land.width_double_m": "Arazi ve mülk satın alma: çift hat boyunca satın alınan arazinin genişliği",
+    "cost.land.width_single_m": "Arazi ve mülk satın alma: tek hat boyunca satın alınan arazinin genişliği",
+    "cost.land.compensation_share": "Arazi ve mülk satın alma: arazi değerinin üzerine binalar ve diğer tazminatlar"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

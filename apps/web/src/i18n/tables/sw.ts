@@ -468,4 +468,10 @@ export const tablesSw = {
   "cost.stage.strategic": "Kimkakati",
   "cost.stage.concept": "Dhana",
   "cost.stage.pre_tender": "Kabla ya zabuni",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Ununuzi wa ardhi na mali",
+  "cost.x.landTrack": "Ardhi kando ya {name} ({km} km nje ya vichuguu na madaraja)",
+  "cost.x.landStation": "Ardhi chini ya stesheni {name}",
+  "cost.note.landNoValue":
+    "Ardhi ya kununua imeachwa kwa reli au stesheni {count} zilizotiwa alama: thamani ya ardhi haijulikani huko. Wapatie eneo lao thamani ya ardhi na jengo kwenye kichupo cha GIS, au subiri GDP kwa kila mtu ya nchi.",
 } satisfies TablesMessages;

@@ -457,4 +457,10 @@ export const tablesTr = {
   "cost.stage.strategic": "Stratejik",
   "cost.stage.concept": "Konsept",
   "cost.stage.pre_tender": "İhale öncesi",
+  "cost.unit.m2": "m²",
+  "cost.cat.land": "Arazi ve mülk satın alma",
+  "cost.x.landTrack": "{name} boyunca arazi ({km} km, tüneller ve köprüler dışında)",
+  "cost.x.landStation": "{name} istasyonunun altındaki arazi",
+  "cost.note.landNoValue":
+    "İşaretli {count} hat veya istasyon için satın alınacak arazi hesaba katılmadı: orada arazi değeri bilinmiyor. Bölgelerine CBS sekmesinde bir arazi ve bina değeri verin ya da ülkenin kişi başına GSYH değerini bekleyin.",
 } satisfies TablesMessages;
