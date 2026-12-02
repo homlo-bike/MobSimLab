@@ -165,7 +165,9 @@ export function useMapEditing({
         (hit) => {
           const now = latest.current;
           if (engine.current !== e || !now.doc) return;
-          if (!hit) return say(tNow("rail.say.clickTrackSwitch"));
+          // Never on the track being drawn, which the last build holds up to the cursor (B099).
+          if (!hit || !now.doc.tracks.some((t) => t.id === hit.track))
+            return say(tNow("rail.say.clickTrackSwitch"));
           // A turnout may sit on a curve (a curved turnout): the check judges its radius. A
           // crossover needs the two tracks straight and parallel.
           if (!hit.straight && crossover) return say(tNow("rail.say.straightOnly"));
@@ -321,7 +323,12 @@ export function useMapEditing({
             setDraft(null);
             setCursor(null);
             setTool("turnout");
-            placeSwitch(e, ll, false);
+            // The last build holds the branch up to the cursor, right under the click: build the
+            // drawing without it first, or the turnout lands on the branch (Syria retest, B099).
+            void e.build(s.doc, null, true).then(
+              () => placeSwitch(e, ll, false),
+              (err: unknown) => say(engineErrorText(err), "error"),
+            );
             return;
           }
         }
