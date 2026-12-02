@@ -1725,7 +1725,11 @@ export const editorsTr = {
   "suggest.lineRow": "{km} km · {stops} durak · {buses} otobüs · {trips} yolculuk",
   "suggest.lineName": "Önerilen hat {n}",
   "suggest.added":
-    "{n} hat eklendi. Sokaklarda güzergâhını çıkarmak için bir hattı açın; ardından duraklarını taşıyıp her hat gibi değiştirin.",
+    "{n} hat eklendi ve sokaklarda güzergâhlandırıldı. Durakları taşımak ve her hat gibi değiştirmek için bir hattı açın; güzergâhı sokak ayarlarınızla yeniden hesaplanır.",
   "suggest.estimateNote":
     "Uzunluklar ve otobüsler, duraklar arası düz çizgilerle yapılmış tahminlerdir; hattın güzergâhı çıkarılınca sokaklar üzerinden hesaplanır.",
+  "suggest.routing": "Eklenen hatlar sokaklarda güzergâhlandırılıyor… {done} / {count}",
+  "suggest.notRouted":
+    "{name}: sokaklarda tam bir güzergâh bulunamadı. Hattı açıp kırmızı duraklarını otobüsün kullanabileceği sokaklara taşıyın.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

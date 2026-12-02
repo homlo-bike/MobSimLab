@@ -1789,7 +1789,11 @@ export const editorsFr = {
   "suggest.lineRow": "{km} km · {stops} arrêts · {buses} bus · {trips} déplacements",
   "suggest.lineName": "Ligne proposée {n}",
   "suggest.added":
-    "{n} lignes ajoutées. Ouvrez une ligne pour la tracer sur les rues ; déplacez ensuite les arrêts et modifiez-la comme toute ligne.",
+    "{n} lignes ajoutées et tracées sur les rues. Ouvrez une ligne pour déplacer des arrêts et la modifier comme toute ligne ; son itinéraire est recalculé avec vos aménagements de rues.",
   "suggest.estimateNote":
     "Les longueurs et les bus sont des estimations en lignes droites entre les arrêts ; ils sont calculés sur les rues une fois la ligne tracée.",
+  "suggest.routing": "Tracé des lignes ajoutées sur les rues… {done} sur {count}",
+  "suggest.notRouted":
+    "{name} : aucun itinéraire complet n'a été trouvé sur les rues. Ouvrez la ligne et déplacez ses arrêts rouges sur des rues que le bus peut emprunter.",
+  "suggest.checkLine": "{name} : {check}",
 } satisfies EditorMessages;

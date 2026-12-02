@@ -6,6 +6,7 @@ import { demandInput, draftLine, estimateInput, settingsFrom } from "../src/feat
 import { SuggestLines } from "../src/features/line-suggest/SuggestLines";
 import type { PopulationAnswer } from "../src/features/noise/population";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
+import type { LineView, PointKind, StreetEngine } from "../src/features/street-lines/types";
 
 afterEach(cleanup);
 
@@ -73,10 +74,66 @@ function fakeMap() {
   return { map: map as unknown as MapLibreMap, sources, layers };
 }
 
+/** A street engine that routes straight between the stops; `failAfter` makes the legs from that stop on fail. */
+function fakeEngine(failAfter = Infinity) {
+  const pts: { lonlat: [number, number]; kind: PointKind }[] = [];
+  const view = (): LineView =>
+    ({
+      points: pts.map((p, i) => ({
+        id: i + 1,
+        seq: i,
+        kind: p.kind,
+        name: "",
+        lonlat: p.lonlat,
+        status: "ok",
+        message: null,
+        bearing_deg: null,
+        bay: null,
+      })),
+      legs: pts.map((p, i) => ({
+        index: i,
+        from: i + 1,
+        to: ((i + 1) % pts.length) + 1,
+        coords: [p.lonlat, pts[(i + 1) % pts.length]!.lonlat],
+        length_m: 1000,
+        time_s: 120,
+        direct_m: 1000,
+        status: i >= failAfter ? "error" : "ok",
+        message: i >= failAfter ? "No street connects these stops." : null,
+        ways: [],
+        crossing_wait_s: 0,
+      })),
+      directions: [],
+      station_groups: [],
+      depot: null,
+      depot_trips: [],
+      issues: [],
+      length_m: 1000 * pts.length,
+      time_s: 120 * pts.length,
+      level_crossings: [],
+      crossing_wait_s: 0,
+    }) as unknown as LineView;
+  const engine = {
+    addOsm: vi.fn(),
+    rebuild: vi.fn(view),
+    setSettings: vi.fn(view),
+    defaultRules: () => ({}),
+    insertPoint: vi.fn((seq: number, lonlat: [number, number], kind: PointKind) => {
+      pts.splice(seq, 0, { lonlat, kind });
+      return view();
+    }),
+    view,
+    dispose: vi.fn(),
+  };
+  return engine as unknown as StreetEngine & typeof engine;
+}
+
 describe("Suggest lines", () => {
   it("drafts lines from the latest demand run, shows them dashed and adds them as street lines", async () => {
     const { map, sources, layers } = fakeMap();
     const onAdd = vi.fn<(l: SavedStreetLine[]) => void>();
+    const engine = fakeEngine();
+    const fetchTile = vi.fn(async () => "<osm/>");
     render(
       <SuggestLines
         map={map}
@@ -86,6 +143,8 @@ describe("Suggest lines", () => {
         area={undefined}
         onAdd={onAdd}
         onClose={() => {}}
+        loadEngine={async () => engine}
+        fetchTile={fetchTile}
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
@@ -99,7 +158,7 @@ describe("Suggest lines", () => {
     expect(drawn.features.filter((f) => f.geometry.type === "LineString")).toHaveLength(1);
 
     fireEvent.click(screen.getAllByRole("button", { name: "Add these lines" })[0]!);
-    expect(onAdd).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(1));
     const [line] = onAdd.mock.calls[0]![0];
     expect(line!.name).toBe("Suggested line 1");
     expect(line!.profile.mode).toBe("bus");
@@ -107,9 +166,59 @@ describe("Suggest lines", () => {
     expect(line!.points[0]!.kind).toBe("end_stop");
     expect(line!.points.at(-1)!.kind).toBe("end_stop");
     expect(line!.points.slice(1, -1).every((p) => p.kind === "stop")).toBe(true);
-    expect(line!.view.points).toEqual([]);
+    // Routed on the streets under its stops, and worked out again with the project's setups when opened.
+    expect(fetchTile).toHaveBeenCalled();
+    expect(engine.addOsm).toHaveBeenCalledWith("<osm/>");
+    expect(line!.view.points).toHaveLength(line!.points.length);
     expect(line!.routedWith).toBeUndefined();
-    expect(screen.getByText(/Added 1 lines/)).toBeTruthy();
+    expect(engine.dispose).toHaveBeenCalled();
+    expect(screen.getByText(/Added 1 lines, routed/)).toBeTruthy();
+  });
+
+  it("lists the streets an added line could not be routed on, and keeps a line whose engine fails", async () => {
+    const { map } = fakeMap();
+    const onAdd = vi.fn<(l: SavedStreetLine[]) => void>();
+    render(
+      <SuggestLines
+        map={map}
+        lines={[]}
+        preferences={null}
+        demandRuns={runs(result())}
+        area={undefined}
+        onAdd={onAdd}
+        onClose={() => {}}
+        loadEngine={async () => fakeEngine(1)}
+        fetchTile={async () => "<osm/>"}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
+    await screen.findByText(/From the demand run of/);
+    fireEvent.click(screen.getAllByRole("button", { name: "Add these lines" })[0]!);
+    await screen.findByText(/Suggested line 1: no full route was found on the streets/);
+    cleanup();
+
+    const failing = vi.fn<(l: SavedStreetLine[]) => void>();
+    render(
+      <SuggestLines
+        map={map}
+        lines={[]}
+        preferences={null}
+        demandRuns={runs(result())}
+        area={undefined}
+        onAdd={failing}
+        onClose={() => {}}
+        loadEngine={async () => {
+          throw new Error("no wasm");
+        }}
+        fetchTile={async () => "<osm/>"}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Suggest" }));
+    await screen.findByText(/From the demand run of/);
+    fireEvent.click(screen.getAllByRole("button", { name: "Add these lines" })[0]!);
+    await waitFor(() => expect(failing).toHaveBeenCalledTimes(1));
+    expect(failing.mock.calls[0]![0][0]!.view.points).toEqual([]);
+    expect(screen.getByText(/no full route was found/)).toBeTruthy();
   });
 
   it("estimates trips from where people live without a demand run, and says so", async () => {

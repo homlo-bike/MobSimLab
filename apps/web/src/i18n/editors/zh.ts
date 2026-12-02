@@ -1610,6 +1610,10 @@ export const editorsZh = {
   "suggest.add": "添加",
   "suggest.lineRow": "{km} 公里 · {stops} 个站 · {buses} 辆车 · {trips} 次出行",
   "suggest.lineName": "建议线路 {n}",
-  "suggest.added": "已添加 {n} 条线路。打开线路即可在街道上布线；之后可像任何线路一样移动车站并修改。",
+  "suggest.added":
+    "已添加 {n} 条线路，并已在街道上布线。打开线路即可像任何线路一样移动车站并修改；其路线会按您的街道设置重新计算。",
   "suggest.estimateNote": "长度和车辆数按站间直线估算；线路在街道上布线后会重新计算。",
+  "suggest.routing": "正在街道上为添加的线路布线… {done}/{count}",
+  "suggest.notRouted": "{name}：未在街道上找到完整路线。请打开该线路，把红色车站移到公交可通行的街道上。",
+  "suggest.checkLine": "{name}：{check}",
 } satisfies EditorMessages;

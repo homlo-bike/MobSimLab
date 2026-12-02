@@ -1770,7 +1770,11 @@ export const editorsIt = {
   "suggest.lineRow": "{km} km · {stops} fermate · {buses} autobus · {trips} spostamenti",
   "suggest.lineName": "Linea suggerita {n}",
   "suggest.added":
-    "Aggiunte {n} linee. Apri una linea per tracciarla sulle strade; poi sposta le fermate e modificala come qualsiasi linea.",
+    "Aggiunte {n} linee, tracciate sulle strade. Apri una linea per spostare le fermate e modificarla come qualsiasi linea; il percorso viene ricalcolato con le tue configurazioni stradali.",
   "suggest.estimateNote":
     "Lunghezze e autobus sono stime con tratti rettilinei tra le fermate; vengono calcolati sulle strade quando la linea viene tracciata.",
+  "suggest.routing": "Tracciamento delle linee aggiunte sulle strade… {done} di {count}",
+  "suggest.notRouted":
+    "{name}: non è stato trovato un percorso completo sulle strade. Apri la linea e sposta le fermate rosse su strade che l'autobus può percorrere.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

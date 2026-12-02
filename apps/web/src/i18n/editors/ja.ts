@@ -1681,7 +1681,11 @@ export const editorsJa = {
   "suggest.lineRow": "{km} km · 停留所 {stops} · バス {buses} 台 · {trips} 移動",
   "suggest.lineName": "提案路線 {n}",
   "suggest.added":
-    "{n} 路線を追加しました。路線を開くと道路上にルートを引きます。その後は他の路線と同じく停留所を動かして変更できます。",
+    "{n} 路線を追加し、道路上にルートを引きました。路線を開くと他の路線と同じく停留所を動かして変更できます。ルートは道路設定に合わせて引き直されます。",
   "suggest.estimateNote":
     "長さとバス台数は停留所間の直線による推計です。路線を道路上に引くと計算し直します。",
+  "suggest.routing": "追加した路線を道路上にルート設定中… {done}/{count}",
+  "suggest.notRouted":
+    "{name}：道路上に完全なルートが見つかりませんでした。路線を開き、赤い停留所をバスが通れる道路に移してください。",
+  "suggest.checkLine": "{name}：{check}",
 } satisfies EditorMessages;

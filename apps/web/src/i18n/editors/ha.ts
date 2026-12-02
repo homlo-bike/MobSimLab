@@ -1754,7 +1754,11 @@ export const editorsHa = {
   "suggest.lineRow": "km {km} · tashoshi {stops} · motoci {buses} · tafiye-tafiye {trips}",
   "suggest.lineName": "Hanyar da aka ba da shawara {n}",
   "suggest.added":
-    "An ƙara hanyoyi {n}. Buɗe hanya don bi da ita a tituna; sannan matsar da tashoshi ka canza ta kamar kowace hanya.",
+    "An ƙara hanyoyi {n} kuma an bi da su a tituna. Buɗe hanya don matsar da tashoshi ka canza ta kamar kowace hanya; ana sake lissafa hanyarta da saitunan titunanka.",
   "suggest.estimateNote":
     "Tsawo da motoci kiyasi ne da layukan miƙe tsakanin tashoshi; ana lissafa su a tituna da zarar an bi da hanya.",
+  "suggest.routing": "Ana bi da hanyoyin da aka ƙara a tituna… {done} cikin {count}",
+  "suggest.notRouted":
+    "{name}: ba a sami cikakkiyar hanya a tituna ba. Buɗe hanyar ka matsar da jajayen tashoshinta zuwa titunan da bas zai iya bi.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

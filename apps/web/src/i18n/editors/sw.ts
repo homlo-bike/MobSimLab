@@ -1761,7 +1761,11 @@ export const editorsSw = {
   "suggest.lineRow": "km {km} · vituo {stops} · mabasi {buses} · safari {trips}",
   "suggest.lineName": "Njia iliyopendekezwa {n}",
   "suggest.added":
-    "Njia {n} zimeongezwa. Fungua njia ili kuipitisha barabarani; kisha sogeza vituo na uibadilishe kama njia yoyote.",
+    "Njia {n} zimeongezwa na kupitishwa barabarani. Fungua njia ili kusogeza vituo na kuibadilisha kama njia yoyote; njia yake hukokotolewa upya kwa mipangilio yako ya barabara.",
   "suggest.estimateNote":
     "Urefu na mabasi ni makadirio kwa mistari iliyonyooka kati ya vituo; hukokotolewa barabarani njia ikishapitishwa.",
+  "suggest.routing": "Inapitisha njia zilizoongezwa barabarani… {done} kati ya {count}",
+  "suggest.notRouted":
+    "{name}: njia kamili haikupatikana barabarani. Fungua njia na usogeze vituo vyake vyekundu kwenye barabara ambazo basi linaweza kupita.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

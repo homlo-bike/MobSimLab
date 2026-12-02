@@ -1771,7 +1771,11 @@ export const editorsEs = {
   "suggest.lineRow": "{km} km · {stops} paradas · {buses} autobuses · {trips} viajes",
   "suggest.lineName": "Línea sugerida {n}",
   "suggest.added":
-    "Se añadieron {n} líneas. Abra una línea para trazarla por las calles; luego mueva paradas y cámbiela como cualquier línea.",
+    "Se añadieron {n} líneas, trazadas por las calles. Abra una línea para mover paradas y cambiarla como cualquier línea; su ruta se vuelve a calcular con sus configuraciones de calles.",
   "suggest.estimateNote":
     "Las longitudes y los autobuses son estimaciones con tramos rectos entre paradas; se calculan sobre las calles cuando la línea se traza.",
+  "suggest.routing": "Trazando las líneas añadidas por las calles… {done} de {count}",
+  "suggest.notRouted":
+    "{name}: no se encontró una ruta completa por las calles. Abra la línea y mueva sus paradas rojas a calles que el autobús pueda usar.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

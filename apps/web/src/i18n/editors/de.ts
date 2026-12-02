@@ -1784,7 +1784,11 @@ export const editorsDe = {
   "suggest.lineRow": "{km} km · {stops} Haltestellen · {buses} Busse · {trips} Fahrten",
   "suggest.lineName": "Vorgeschlagene Linie {n}",
   "suggest.added":
-    "{n} Linien hinzugefügt. Öffnen Sie eine Linie, um sie auf den Straßen zu routen; danach verschieben und ändern Sie sie wie jede Linie.",
+    "{n} Linien hinzugefügt und auf den Straßen geroutet. Öffnen Sie eine Linie, um Haltestellen zu verschieben und sie wie jede Linie zu ändern; ihre Route wird mit Ihren Straßeneinstellungen neu ermittelt.",
   "suggest.estimateNote":
     "Längen und Busse sind Schätzungen aus geraden Strecken zwischen den Haltestellen; sie werden auf den Straßen ermittelt, sobald eine Linie geroutet ist.",
+  "suggest.routing": "Hinzugefügte Linien auf den Straßen routen… {done} von {count}",
+  "suggest.notRouted":
+    "{name}: Auf den Straßen wurde keine vollständige Route gefunden. Öffnen Sie die Linie und verschieben Sie ihre roten Haltestellen auf Straßen, die der Bus befahren darf.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;
