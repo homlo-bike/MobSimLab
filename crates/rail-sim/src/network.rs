@@ -198,6 +198,11 @@ pub struct TrainAt {
     pub chainage_m: f64,
     /// Speed, m/s.
     pub speed_mps: f64,
+    /// Which of its runs it is on (counted from 0).
+    pub run_k: usize,
+    /// Where its middle is along that run's path, m: with [`NetworkSim::walked`], the way it
+    /// went between two positions.
+    pub along_m: f64,
 }
 
 /// Snapshot of one train.
@@ -249,6 +254,30 @@ impl Path {
                 Dir::Down => (pc.to_m - u1, pc.to_m - u0),
             };
             out.push((st.piece, c0, c1));
+        }
+        out
+    }
+
+    /// Purpose: the stretches of track from path coordinate `a` to `b` (a <= b), in travel order:
+    /// (track, chainage where it enters, chainage where it leaves), stretches on the same track
+    /// one after the other joined.
+    fn walk(&self, m: &Model, a: f64, b: f64) -> Vec<(usize, f64, f64)> {
+        let mut out: Vec<(usize, f64, f64)> = Vec::new();
+        for (i, st) in self.steps.iter().enumerate() {
+            let pc = &m.pieces[st.piece as usize];
+            let (s0, s1) = (self.start[i], self.start[i] + pc.length_m());
+            if s1 <= a + 1e-9 || s0 >= b - 1e-9 {
+                continue;
+            }
+            let (u0, u1) = ((a - s0).max(0.0), (b - s0).min(s1 - s0));
+            let (c0, c1) = match st.dir {
+                Dir::Up => (pc.from_m + u0, pc.from_m + u1),
+                Dir::Down => (pc.to_m - u0, pc.to_m - u1),
+            };
+            match out.last_mut() {
+                Some(last) if last.0 == pc.track && (last.2 - c0).abs() < 1e-6 => last.2 = c1,
+                _ => out.push((pc.track, c0, c1)),
+            }
         }
         out
     }
@@ -683,8 +712,8 @@ impl<'m> NetworkSim<'m> {
             .collect()
     }
 
-    /// Purpose: where the head of each train is (track and chainage), for the replay on the map.
-    /// Output: one entry per train whose head lies on its path.
+    /// Purpose: where the middle of each train is (track and chainage), for the replay on the map.
+    /// Output: one entry per train on its path.
     pub fn positions(&self) -> Vec<TrainAt> {
         let mut out = Vec::with_capacity(self.trains.len());
         for tr in &self.trains {
@@ -713,9 +742,28 @@ impl<'m> NetworkSim<'m> {
                 track: pc.track,
                 chainage_m,
                 speed_mps: tr.v,
+                run_k: tr.k,
+                along_m: mid,
             });
         }
         out
+    }
+
+    /// Purpose: the way a train's middle went from `from_m` to `to_m` along the path of its run
+    /// `run_k` (as [`TrainAt`] gives them), as stretches of track in travel order (see
+    /// `Path::walk`); None when the train is on another run now or went backwards.
+    pub fn walked(
+        &self,
+        vehicle: usize,
+        run_k: usize,
+        from_m: f64,
+        to_m: f64,
+    ) -> Option<Vec<(usize, f64, f64)>> {
+        let tr = self.trains.iter().find(|t| t.vehicle == vehicle)?;
+        if tr.k != run_k || to_m < from_m {
+            return None;
+        }
+        Some(tr.path.walk(self.m, from_m, to_m))
     }
 
     /// Purpose: whether every train has finished its runs.

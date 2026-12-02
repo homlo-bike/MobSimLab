@@ -522,6 +522,11 @@ export function useMapEditing({
       if (s.tool !== "select" || !s.doc || !engine.current) return;
       // Shift-click picks more elements, and several picked ones are not dragged.
       if (ev.originalEvent?.shiftKey || s.sel?.more?.length) return;
+      // A press on a handle (a corner point, a lead, an end) drags the handle only: taken for the line
+      // under it too, it added a corner point that followed the pointer, so a dragged point left a copy
+      // of itself and a dragged lead dropped a point where it was let go (Syria test, B089, B090).
+      const target = ev.originalEvent?.target;
+      if (target instanceof Element && target.closest(".maplibregl-marker")) return;
       const box: [[number, number], [number, number]] = [
         [ev.point.x - 4, ev.point.y - 4],
         [ev.point.x + 4, ev.point.y + 4],

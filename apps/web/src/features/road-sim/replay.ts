@@ -2,7 +2,8 @@
  * The replay of a road run on the map (FR-SIM-06: play, pause, reset, speed; read-only): where each street
  * line vehicle is at a moment, from the worker's tracks (`pack_replay`), drawn as a dot coloured by what it is
  * doing (Project preferences → Visuals): in service on time, late or very late, out of service on the street,
- * or parked in its depot. Between two frames the position is interpolated; a vehicle not yet out stands at its
+ * or parked in its depot. Between two frames the position is interpolated, through the points it passed (`via`)
+ * where the replay has them; a vehicle not yet out stands at its
  * depot slot, and one back in the depot at the slot it parked in. Background cars are not in the replay.
  * Replays of runs made before the stops were recorded have no service times: their vehicles keep their line's
  * colour.
@@ -75,6 +76,35 @@ const lerpAngle = (a: number, b: number, f: number) => {
   return (a + d * f + 360) % 360;
 };
 
+/**
+ * Purpose: the point a share `w` (0 to 1) of the way along a line through points (lon·1e5, lat·1e5 pairs, flat),
+ * and the compass bearing there, degrees; null when the line has no length.
+ */
+function alongCorners(flat: readonly number[], w: number): { at: LonLat; heading: number } | null {
+  const n = flat.length / 2;
+  const kx = Math.cos(((flat[1]! / 1e5) * Math.PI) / 180);
+  const len: number[] = [];
+  let total = 0;
+  for (let j = 1; j < n; j++) {
+    const d = Math.hypot((flat[j * 2]! - flat[j * 2 - 2]!) * kx, flat[j * 2 + 1]! - flat[j * 2 - 1]!);
+    len.push(d);
+    total += d;
+  }
+  if (!(total > 0)) return null;
+  let left = w * total;
+  for (let j = 1; j < n; j++) {
+    const d = len[j - 1]!;
+    if (left <= d || j === n - 1) {
+      const f = d > 0 ? Math.min(1, left / d) : 0;
+      const [x0, y0, x1, y1] = [flat[j * 2 - 2]!, flat[j * 2 - 1]!, flat[j * 2]!, flat[j * 2 + 1]!];
+      const heading = ((Math.atan2((x1 - x0) * kx, y1 - y0) * 180) / Math.PI + 360) % 360;
+      return { at: [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f], heading };
+    }
+    left -= d;
+  }
+  return null;
+}
+
 /** Purpose: the first and last second the replay covers. */
 export function replaySpan(r: Replay): [number, number] {
   return [r.begin, r.begin + Math.max(0, r.frames - 1) * r.frame_s];
@@ -114,10 +144,14 @@ export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
     const a = i * 5;
     const b = Math.min(n - 1, i + 1) * 5;
     const s = v.s;
+    const via = w > 0 ? v.via?.[i + 1] : undefined;
+    const on = via?.length ? alongCorners([s[a]!, s[a + 1]!, ...via, s[b]!, s[b + 1]!], w) : null;
     out.push({
       ...base,
-      lonlat: [(s[a]! + (s[b]! - s[a]!) * w) / 1e5, (s[a + 1]! + (s[b + 1]! - s[a + 1]!) * w) / 1e5],
-      heading: lerpAngle(s[a + 2]!, s[b + 2]!, w),
+      lonlat: on
+        ? [on.at[0] / 1e5, on.at[1] / 1e5]
+        : [(s[a]! + (s[b]! - s[a]!) * w) / 1e5, (s[a + 1]! + (s[b + 1]! - s[a + 1]!) * w) / 1e5],
+      heading: on?.heading ?? lerpAngle(s[a + 2]!, s[b + 2]!, w),
       speed_kmh: s[a + 3]! + (s[b + 3]! - s[a + 3]!) * w,
       charge: s[a + 4]! >= 0 ? s[a + 4]! : null,
       parked: false,

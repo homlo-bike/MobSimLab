@@ -333,4 +333,81 @@ describe("replay of the system test", () => {
     expect(at.lonlat[0]).toBeCloseTo(8.001, 5);
     expect(r.vehicles.filter((v) => v.line === 1).length).toBeGreaterThan(0);
   });
+
+  it("follows the track round a curve between two frames, also onto the next track", () => {
+    // A quarter circle of 200 m radius round (8, 47) in metres, as track t1 (0 to 314 m) and t2 (on from 0 m).
+    const R = 200;
+    const kx = 111_320 * Math.cos((47 * Math.PI) / 180);
+    const onArc = (m: number): [number, number] => {
+      const a = m / R;
+      return [8 + (R * Math.sin(a)) / kx, 47 + (R - R * Math.cos(a)) / 111_320];
+    };
+    const locate = (track: string, m: number) =>
+      track === "t1" ? onArc(m) : track === "t2" ? onArc(250 + m) : null;
+    const rail: RailReplay = {
+      begin: 7 * H,
+      frame_s: REPLAY_FRAME_S,
+      frames: 3,
+      tracks: [
+        ["t1", 0],
+        ["t2", 0],
+      ],
+      lines: [["M1", "Metro 1"]],
+      trains: [
+        {
+          vehicle: 0,
+          line: 0,
+          // 0 m and 200 m on t1, then 50 m on t2, which the train reached through the end of t1.
+          s: [0, 0, 72, 0, 200, 72, 1, 50, 72],
+          via: { 2: [0, 200, 250, 1, 0, 50] },
+          st: [],
+        },
+      ],
+      stopped: null,
+    };
+    const r = systemReplay({ replay: rail, locate, colors: {} }, [], params)!;
+    const train = r.vehicles[0]!;
+    expect(Object.keys(train.via ?? {}).map(Number)).toEqual([1, 2]);
+    const off = (p: [number, number]) => {
+      const dx = (p[0] - 8) * kx;
+      const dy = (p[1] - 47) * 111_320 - R;
+      return Math.abs(Math.hypot(dx, dy) - R);
+    };
+    for (const t of [7 * H + 5, 7 * H + 13, 7 * H + 17]) {
+      const at = vehiclesAt(r, t).find((v) => v.id === "rail:0")!;
+      // On the curve, not on the chord (a straight line would cut it by up to 25 m).
+      expect(off(at.lonlat)).toBeLessThan(0.5);
+    }
+  });
+
+  it("follows a street line's route round its corners between two frames", () => {
+    const begin = params.from_s - params.warmup_s;
+    const frames = (params.to_s + params.recovery_s - begin) / REPLAY_FRAME_S + 1;
+    const line = bus();
+    // Every leg goes north first, then east: a corner halfway.
+    const at = (id: number) => line.view.points.find((p) => p.id === id)!.lonlat;
+    const legs = line.view.legs.map((l) => {
+      const [a, b] = [at(l.from), at(l.to)];
+      return { ...l, coords: [a, [a[0], a[1] + 0.005], [b[0], a[1] + 0.005], b] as [number, number][] };
+    });
+    const vs = streetVehicles({ ...line, view: { ...line.view, legs } }, 0, 0, params, begin, frames);
+    const replay = {
+      version: 1 as const,
+      begin,
+      frame_s: REPLAY_FRAME_S,
+      frames,
+      lines: [{ index: 0, name: "Bus 1", color: "#d2392c", mode: "bus" }],
+      vehicles: vs,
+      events: [],
+    };
+    expect(vs.some((v) => v.via && Object.keys(v.via).length > 0)).toBe(true);
+    // Between frames a vehicle is always on its legs' lines: on a meridian or on the parallel 0.005° north.
+    for (let t = 8 * H; t < 8 * H + 600; t += 1)
+      for (const v of vehiclesAt(replay, t)) {
+        const [x, y] = v.lonlat;
+        const onNorth = Math.abs(y - (47.37 + 0.005)) < 1e-6;
+        const onMeridian = [8.5, 8.51, 8.52, 8.53].some((m) => Math.abs(x - m) < 1e-6);
+        expect(onNorth || onMeridian, `${v.id} at ${t}: ${x}, ${y}`).toBe(true);
+      }
+  });
 });

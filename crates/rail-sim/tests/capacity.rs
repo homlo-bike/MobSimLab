@@ -273,3 +273,25 @@ fn a_train_turning_back_does_not_jump_a_train_length_in_the_replay() {
         }
     }
 }
+
+#[test]
+fn the_replay_gives_the_way_a_train_went_where_it_changed_tracks_between_frames() {
+    let m = model();
+    let p = CapacityParams::default();
+    let r = replay(&m, &[metro_m1()], &p, 10.0).unwrap();
+    let mut ways = 0;
+    for tr in &r.trains {
+        for (&k, way) in &tr.via {
+            ways += 1;
+            assert!(k > 0 && way.len() % 3 == 0 && way.len() >= 6, "{way:?}");
+            let (a, b) = (&tr.s[(k - 1) * 3..k * 3], &tr.s[k * 3..k * 3 + 3]);
+            // From where the train was at the frame before to where it is now, track by track.
+            assert_eq!(way[0], a[0]);
+            assert!((way[1] - a[1]).abs() <= 0.11, "{way:?} from {a:?}");
+            let n = way.len();
+            assert_eq!(way[n - 3], b[0]);
+            assert!((way[n - 1] - b[1]).abs() <= 0.11, "{way:?} to {b:?}");
+        }
+    }
+    assert!(ways > 0);
+}
