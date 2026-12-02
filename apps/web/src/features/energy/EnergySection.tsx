@@ -6,6 +6,7 @@ import { prefId } from "../costs/params";
 import type { LineFact } from "../tables/lineFacts";
 import { type PreferencesDoc, withPref } from "../../workspace/preferences";
 import { loadWasmEnergy } from "./engine";
+import { useEngineValue } from "../../shell/useEngineValue";
 import { ELECTRIC_SHARE, energyValues, GRID, libraryRange, ownValue } from "./params";
 import type { EnergyEngine, EnergyEngineLoader, EnergyEstimate, EnergyLineInput } from "./types";
 import { engineErrorText } from "../../i18n/engine";
@@ -91,15 +92,11 @@ export function EnergySection({
   const prefs = preferences?.values;
   const gridValue = countryGrid?.kgPerKwh ?? null;
   const inputs = useMemo(() => energyInputs(facts, prefs, gridValue), [facts, prefs, gridValue]);
-  const result: EnergyEstimate | null = useMemo(() => {
-    if (!engine) return null;
-    try {
-      return engine.estimate(inputs);
-    } catch (e) {
-      setError(engineErrorText(e));
-      return null;
-    }
-  }, [engine, inputs]);
+  const result: EnergyEstimate | null = useEngineValue(
+    () => (engine ? engine.estimate(inputs) : null),
+    [engine, inputs],
+    (e) => setError(engineErrorText(e)),
+  );
   useEffect(() => onEstimate?.(result), [result, onEstimate]);
 
   const set = (id: string, v: number | null) => onPreferences?.(withPref(preferences, id, v));

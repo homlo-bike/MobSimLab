@@ -1,3 +1,4 @@
+import { startEngine } from "../../shell/serverWorker";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { CapacityEngine, EngineLoader } from "./types";
 
@@ -8,7 +9,11 @@ import type { CapacityEngine, EngineLoader } from "./types";
  * Dependencies: apps/web/src/wasm/rail-sim, built by tools/wasm/build-rail-sim.sh.
  */
 export const loadWorkerEngine: EngineLoader = async (src) => {
-  const worker = new Worker(new URL("./capacity.worker.ts", import.meta.url), { type: "module" });
+  // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+  const worker = startEngine(
+    "capacity",
+    () => new Worker(new URL("./capacity.worker.ts", import.meta.url), { type: "module" }),
+  );
   let next = 0;
   const waiting = new Map<number, { ok: (v: unknown) => void; fail: (e: Error) => void }>();
   worker.onmessage = (

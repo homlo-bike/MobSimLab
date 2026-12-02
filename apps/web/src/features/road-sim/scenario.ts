@@ -5,7 +5,7 @@
  */
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
-import type { DepotEngine, SavedDepot } from "../depots/types";
+import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
 import { projectServiceDay, servicePeriods } from "../journey-planner/network";
 import { fullTiming } from "../street-lines/modes";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
@@ -111,7 +111,7 @@ export function roadDepot(
   depot: SavedDepot,
   lines: readonly SavedStreetLine[],
   prefs: PreferencesDoc["values"] | undefined,
-  engine: Pick<DepotEngine, "analyse">,
+  engine: DepotReports,
 ): RoadDepot {
   const report = engine.analyse(depotInput(depot, lines, prefs));
   return {
@@ -148,6 +148,32 @@ export function carEmissionClass(choices: PreferencesDoc["choices"] | undefined)
 }
 
 /**
+ * Purpose: the depot checks of the laid-out depots, worked out on the server before a road run is built, so
+ * `buildScenario` has their driving networks at hand.
+ * Inputs: the depot engine, the depots, the street lines and the project's values. Output: the checks by input.
+ */
+export async function analysedDepots(
+  engine: Pick<DepotEngine, "analyse">,
+  depots: readonly SavedDepot[],
+  lines: readonly SavedStreetLine[],
+  prefs: PreferencesDoc["values"] | undefined,
+): Promise<DepotReports> {
+  const reports = new Map<string, Report>();
+  for (const d of depots) {
+    if ((d.layout?.lanes.length ?? 0) === 0) continue;
+    const input = depotInput(d, lines, prefs);
+    reports.set(JSON.stringify(input), await engine.analyse(input));
+  }
+  return {
+    analyse: (input) => {
+      const r = reports.get(JSON.stringify(input));
+      if (!r) throw new Error("the depot was not checked");
+      return r;
+    },
+  };
+}
+
+/**
  * Purpose: the whole scenario of a road run for the period `[from, to)` with `warmup` seconds of service
  * before it. Lines the planner did not tick are left out without a message, and so are the depots only they
  * use. Depots without a layout are left out (their lines start and end on the street).
@@ -169,7 +195,7 @@ export function buildScenario(input: {
   /** The lines the planner ticked, by their index in `lines`; left out, every line runs. */
   picked?: (index: number) => boolean;
   /** Null for a preview: which lines run and which depots they use, without the depots' networks. */
-  engine: Pick<DepotEngine, "analyse"> | null;
+  engine: DepotReports | null;
 }): BuiltScenario {
   const { lines, prefs } = input;
   const laidOut = input.depots.filter((d) => (d.layout?.lanes.length ?? 0) > 0);

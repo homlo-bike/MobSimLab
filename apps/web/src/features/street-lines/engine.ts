@@ -1,3 +1,4 @@
+import { startEngine } from "../../shell/serverWorker";
 import { tNow } from "../../i18n/i18n";
 import type { StreetInfo, StreetInfoLoader } from "../street-setup/types";
 import type {
@@ -129,7 +130,8 @@ export async function fetchMainTiles(): Promise<CorridorTiles> {
 export const loadWalkEngine: WalkEngineLoader = async () => {
   if (canRunAway()) {
     const away = awayCalls(
-      new Worker(new URL("./walk.worker.ts", import.meta.url), { type: "module" }),
+      // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+      startEngine("walk", () => new Worker(new URL("./walk.worker.ts", import.meta.url), { type: "module" })),
       "the walk analysis stopped",
     );
     const json = async <T>(method: string, ...args: unknown[]) =>
