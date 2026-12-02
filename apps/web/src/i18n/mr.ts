@@ -102,8 +102,6 @@ export const mr: Messages = {
   "settings.existingRailways": "OpenStreetMap वरील विद्यमान रेल्वे दाखवा",
   "settings.console": "नकाशाखाली संदेश कन्सोल",
   "settings.consoleKinds": "कन्सोलमध्ये दिसणारे संदेश",
-  "settings.consoleChecks": "कन्सोलमध्ये तपासण्या आणि टिप्पण्या",
-  "settings.consoleChecks.about": "त्रुटी, इशारे आणि नवीन टिप्पण्या घंटीखाली नव्हे, कन्सोलच्या टॅबमध्ये",
   "console.kind.tool": "साधनाची माहिती",
   "console.kind.tool.about": "निवडलेले साधन कसे वापरावे",
   "console.kind.suggestion": "सूचना",

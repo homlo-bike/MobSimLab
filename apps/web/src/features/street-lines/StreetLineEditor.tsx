@@ -65,7 +65,12 @@ import type {
 } from "./types";
 import { nearestTerminal } from "./summary";
 import { engineErrorText } from "../../i18n/engine";
-import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
+import {
+  ConsoleLine,
+  type ConsoleKind,
+  useConsoleMessage,
+  useMessageConsole,
+} from "../../shell/messageConsole";
 import { typingKey } from "../../shell/typing";
 
 const EMPTY_VIEW: LineView = {
@@ -262,13 +267,11 @@ export function StreetLineEditor({
   const [showRoads, setShowRoads] = useState(false);
   const [status, setStatus] = useState<string | null>(tNow("street.starting"));
   const [error, setError] = useState<string | null>(null);
-  const [note, setNoteState] = useState<string | null>(null);
-  // With the message console on (App settings), notes go there and keep, not over the map.
-  const { on: consoleOn, post } = useMessageConsole();
+  // What the tool says (how a stop was named, a clash) goes to the message console.
+  const { post } = useMessageConsole();
   const source = tNow("create.street");
   const setNote = useCallback(
     (text: string | null, kind: ConsoleKind = "suggestion") => {
-      setNoteState(text);
       if (text) post(kind, source, text);
     },
     [post, source],
@@ -356,12 +359,11 @@ export function StreetLineEditor({
       if (!e) return;
       // The saved line is not in the engine yet (its streets have not loaded): it stays shown as saved.
       if (pending.current && pending.current.points.length > 0) {
-        if (edit) setNoteState(tNow("street.waitingForStreets"));
+        if (edit) setNote(tNow("street.waitingForStreets"), "system");
         else f(e);
         return;
       }
       try {
-        setNoteState(null);
         if (!hydrated.current) {
           if (!edit) {
             f(e);
@@ -383,7 +385,7 @@ export function StreetLineEditor({
         setError(engineErrorText(err));
       }
     },
-    [hydrate],
+    [hydrate, setNote],
   );
 
   useEffect(() => {
@@ -1038,7 +1040,6 @@ export function StreetLineEditor({
   };
 
   const zoomNotice = zoomedOut && !ready ? t("street.zoomStreet") : zoomedOut ? t("street.zoomArea") : null;
-  const notice = zoomNotice ?? status;
 
   const sidePanel = profile && rules && (
     <LinePanel
@@ -1058,13 +1059,9 @@ export function StreetLineEditor({
       showDepot={showDepot}
       showRoads={showRoads}
       crossingSource={railTopology ? t("street.drawingSource") : null}
-      status={null}
-      error={error}
       routeNotice={
         waiting ? (
-          <p className="rounded bg-amber-50 p-2 text-amber-900" role="status">
-            {t("street.waitingForStreets")}
-          </p>
+          <ConsoleLine kind="system" source={source} text={t("street.waitingForStreets")} />
         ) : savedStale ? (
           <SavedResultNotice state="stale" onRecalculate={() => run((e) => e.view())} />
         ) : null
@@ -1085,26 +1082,7 @@ export function StreetLineEditor({
         statusFailed={statusFailed}
         error={error}
       />
-      {/* On phones the hints sit beside the tool palette, not over its lower tools; centred from md up. */}
-      {!consoleOn && (
-        <div className="pointer-events-none absolute right-3 bottom-8 left-[12.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
-          {notice && <p className="rounded-full bg-slate-900/85 px-3 py-1 text-white">{notice}</p>}
-          {note && (
-            <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
-              {note}
-            </p>
-          )}
-          <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
-            {t(HINTS[tool])}
-          </p>
-        </div>
-      )}
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
-      {!consoleOn && !profile && error && (
-        <p className="absolute top-3 right-14 z-10 rounded bg-red-50 px-2 py-1 text-sm text-red-700">
-          {error}
-        </p>
-      )}
     </>
   );
 }

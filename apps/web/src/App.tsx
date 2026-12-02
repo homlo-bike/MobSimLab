@@ -282,9 +282,8 @@ function Shell({
       <>
         <LoadingScreen>
           <MessageConsoleProvider
-            on={Boolean(prefs.messageConsole)}
+            on={prefs.messageConsole !== false}
             kinds={prefs.consoleKinds}
-            checks={Boolean(prefs.consoleChecks)}
             agents={
               me.instance.agents !== false &&
               (user.role === "owner" || user.role === "admin" || user.role === "user")

@@ -102,9 +102,6 @@ export const ta: Messages = {
   "settings.existingRailways": "OpenStreetMap இலிருந்து உள்ள ரயில்பாதைகளைக் காட்டு",
   "settings.console": "வரைபடத்தின் கீழ் செய்தி பணியகம்",
   "settings.consoleKinds": "பணியகம் காட்டும் செய்திகள்",
-  "settings.consoleChecks": "கன்சோலில் சரிபார்ப்புகளும் கருத்துகளும்",
-  "settings.consoleChecks.about":
-    "பிழைகள், எச்சரிக்கைகள், புதிய கருத்துகள் மணிக்குக் கீழ் அல்ல, கன்சோல் தாவல்களில்",
   "console.kind.tool": "கருவித் தகவல்",
   "console.kind.tool.about": "தேர்ந்தெடுத்த கருவியைப் பயன்படுத்துவது எப்படி",
   "console.kind.suggestion": "பரிந்துரைகள்",

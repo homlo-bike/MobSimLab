@@ -90,14 +90,9 @@ export function ReplayPlayer({
     };
   }, [playing, replay, speed]);
 
-  // Also a line in the message console (App settings); the player keeps saying it, as it has nothing else to show.
+  // A line in the message console.
   useConsoleMessage("error", t("sim.road"), failed ? t("road.replay.failed", { error: failed }) : null);
-  if (failed)
-    return (
-      <p role="alert" className="text-sm text-red-700">
-        {t("road.replay.failed", { error: failed })}
-      </p>
-    );
+  if (failed) return null;
   if (!replay) return <p className="text-sm text-slate-600">{t("road.replay.loading")}</p>;
   const [a, b] = replaySpan(replay);
   return (

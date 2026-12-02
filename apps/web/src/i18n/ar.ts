@@ -99,9 +99,6 @@ export const ar: Messages = {
   "settings.existingRailways": "إظهار السكك الحديدية الموجودة من OpenStreetMap",
   "settings.console": "وحدة الرسائل أسفل الخريطة",
   "settings.consoleKinds": "الرسائل التي تعرضها وحدة الرسائل",
-  "settings.consoleChecks": "الفحوصات والتعليقات في وحدة الرسائل",
-  "settings.consoleChecks.about":
-    "الأخطاء والتحذيرات والتعليقات الجديدة في تبويبات الوحدة بدلًا من قائمة الجرس",
   "console.kind.tool": "معلومات الأداة",
   "console.kind.tool.about": "كيفية استخدام الأداة التي اخترتها",
   "console.kind.suggestion": "اقتراحات",

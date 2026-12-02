@@ -20,6 +20,7 @@ import {
   withOwnVehicles,
   withoutOwnVehicle,
 } from "../features/fleet/model";
+import { ConsoleLine } from "../shell/messageConsole";
 
 /** Largest vehicle file read, bytes. */
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
@@ -386,11 +387,7 @@ function VehicleForm({
         value={values.notes}
         onChange={(e) => set("notes", e.target.value)}
       />
-      {error && (
-        <p role="alert" className="mt-3 text-sm text-red-800">
-          {rejection(error)}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.preferences")} text={error ? rejection(error) : null} />
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="submit" className="btn btn-pri min-h-10">
           {t("fleet.save")}

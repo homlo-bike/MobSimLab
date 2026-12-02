@@ -8,7 +8,6 @@ import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { Me } from "../src/session/api";
 import type { CommentNotices } from "../src/features/comments/notices";
 import { type CheckItem, ChecksProvider, usePublishChecks } from "../src/shell/checks";
-import { ChecksMenu } from "../src/shell/ChecksMenu";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { SettingsDialog } from "../src/shell/SettingsDialog";
 import { OtherModesLayer } from "../src/workspace/OtherModesLayer";
@@ -25,7 +24,7 @@ function Tool({ source, label, items }: { source: string; label: string; items: 
 }
 
 describe("checks of every mode", () => {
-  it("lists the checks and new comments in console tabs instead of the bell when App settings say so", () => {
+  it("lists the checks and new comments in tabs of the message console", () => {
     const show = vi.fn();
     const opened = vi.fn();
     const markRead = vi.fn();
@@ -46,10 +45,9 @@ describe("checks of every mode", () => {
       ],
       markRead,
     };
-    const page = (checks: boolean) => (
-      <MessageConsoleProvider on kinds={undefined} agents={false} checks={checks}>
+    const page = (on: boolean) => (
+      <MessageConsoleProvider on={on} kinds={undefined} agents={false}>
         <ChecksProvider>
-          <ChecksMenu notices={notices} onOpenNotice={opened} />
           <Tool
             source="rail"
             label="Railway"
@@ -63,8 +61,6 @@ describe("checks of every mode", () => {
       </MessageConsoleProvider>
     );
     const { rerender } = render(page(true));
-    // No bell: the checks and the comments are in the console.
-    expect(screen.queryByRole("button", { name: /^Checks/ })).toBeNull();
     expect(screen.getByRole("tab", { name: /Messages/ }).getAttribute("aria-selected")).toBe("true");
     fireEvent.click(screen.getByRole("tab", { name: "1 new comment" }));
     const comments = screen.getByRole("tabpanel");
@@ -81,59 +77,60 @@ describe("checks of every mode", () => {
     );
     fireEvent.click(within(panel).getByRole("button", { name: /Radius below the minimum/ }));
     expect(show).toHaveBeenCalledTimes(1);
-    // Switched off again: the bell as before, and the console has only its messages.
+    // The console switched off in App settings: nothing is shown anywhere.
     rerender(page(false));
-    expect(screen.getByRole("button", { name: "Checks: 1 errors, 1 warnings · 1 new comment" })).toBeTruthy();
     expect(screen.queryByRole("tab")).toBeNull();
-    expect(screen.getByRole("log")).toBeTruthy();
+    expect(screen.queryByText(/Radius below the minimum/)).toBeNull();
   });
 
-  it("lists the open tools' checks under the bell, errors first, and keeps a closed tool's last checks", async () => {
+  it("lists the open tools' checks in the Checks tab, errors first, and keeps a closed tool's last checks", async () => {
     const show = vi.fn();
     function Page() {
       const [open, setOpen] = useState(true);
       return (
-        <ChecksProvider>
-          <ChecksMenu />
-          <button type="button" onClick={() => setOpen(false)}>
-            close tool
-          </button>
-          {open && (
+        <MessageConsoleProvider on kinds={undefined} agents={false}>
+          <ChecksProvider>
+            <MessageConsole />
+            <button type="button" onClick={() => setOpen(false)}>
+              close tool
+            </button>
+            {open && (
+              <Tool
+                source="rail"
+                label="Railway"
+                items={[
+                  { severity: "warning", text: "Platform shorter than the train" },
+                  { severity: "error", text: "Radius below the minimum", onShow: show },
+                ]}
+              />
+            )}
             <Tool
-              source="rail"
-              label="Railway"
-              items={[
-                { severity: "warning", text: "Platform shorter than the train" },
-                { severity: "error", text: "Radius below the minimum", onShow: show },
-              ]}
+              source="street"
+              label="Street line · Line 1"
+              items={[{ severity: "info", text: "2 stops" }]}
             />
-          )}
-          <Tool
-            source="street"
-            label="Street line · Line 1"
-            items={[{ severity: "info", text: "2 stops" }]}
-          />
-        </ChecksProvider>
+          </ChecksProvider>
+        </MessageConsoleProvider>
       );
     }
     render(<Page />);
-    // In a project the tools leave their checks to the bell.
+    // In a project the tools leave their checks to the console.
     expect(screen.queryByText("listed in the panel")).toBeNull();
-    const bell = await screen.findByRole("button", { name: "Checks: 1 errors, 1 warnings" });
-    fireEvent.click(bell);
-    const menu = screen.getByRole("menu", { name: "Checks" });
-    const rail = within(menu).getByRole("list", { name: "Railway" });
+    fireEvent.click(await screen.findByRole("tab", { name: "Checks: 1 errors, 1 warnings" }));
+    const panel = screen.getByRole("tabpanel");
+    const rail = within(panel).getByRole("list", { name: "Railway" });
     expect(rail.textContent).toMatch(/Radius below the minimum.*Platform shorter than the train/);
-    expect(within(menu).getByRole("list", { name: "Street line · Line 1" }).textContent).toContain("2 stops");
-    fireEvent.click(within(menu).getByRole("menuitem", { name: /Radius below the minimum/ }));
+    expect(within(panel).getByRole("list", { name: "Street line · Line 1" }).textContent).toContain(
+      "2 stops",
+    );
+    fireEvent.click(within(panel).getByRole("button", { name: /Radius below the minimum/ }));
     expect(show).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole("button", { name: "close tool" }));
-    fireEvent.click(screen.getByRole("button", { name: /Checks/ }));
-    const again = screen.getByRole("menu", { name: "Checks" });
+    const again = screen.getByRole("tabpanel");
     expect(again.textContent).toContain("as when last open");
     expect(within(again).getByRole("list", { name: "Railway" }).textContent).toContain("Radius below");
-    expect(within(again).queryByRole("menuitem", { name: /Radius below the minimum/ })).toBeNull();
+    expect(within(again).queryByRole("button", { name: /Radius below the minimum/ })).toBeNull();
   });
 
   it("opens a closed tool again from its check and shows the check once the tool reports it", async () => {
@@ -142,31 +139,34 @@ describe("checks of every mode", () => {
     function Page() {
       const [open, setOpen] = useState(true);
       return (
-        <ChecksProvider
-          onReopen={(source) => {
-            reopened(source);
-            setOpen(true);
-          }}
-        >
-          <ChecksMenu />
-          <button type="button" onClick={() => setOpen(false)}>
-            close tool
-          </button>
-          {open && (
-            <Tool
-              source="rail"
-              label="Railway"
-              items={[{ severity: "error", text: "Radius below the minimum", onShow: show }]}
-            />
-          )}
-        </ChecksProvider>
+        <MessageConsoleProvider on kinds={undefined} agents={false}>
+          <ChecksProvider
+            onReopen={(source) => {
+              reopened(source);
+              setOpen(true);
+            }}
+          >
+            <MessageConsole />
+            <button type="button" onClick={() => setOpen(false)}>
+              close tool
+            </button>
+            {open && (
+              <Tool
+                source="rail"
+                label="Railway"
+                items={[{ severity: "error", text: "Radius below the minimum", onShow: show }]}
+              />
+            )}
+          </ChecksProvider>
+        </MessageConsoleProvider>
       );
     }
     render(<Page />);
     fireEvent.click(screen.getByRole("button", { name: "close tool" }));
-    fireEvent.click(await screen.findByRole("button", { name: /Checks/ }));
-    const menu = screen.getByRole("menu", { name: "Checks" });
-    fireEvent.click(within(menu).getByRole("menuitem", { name: /Radius below the minimum/ }));
+    fireEvent.click(await screen.findByRole("tab", { name: /^Checks/ }));
+    fireEvent.click(
+      within(screen.getByRole("tabpanel")).getByRole("button", { name: /Radius below the minimum/ }),
+    );
     expect(reopened).toHaveBeenCalledWith("rail");
     await waitFor(() => expect(show).toHaveBeenCalledTimes(1));
   });

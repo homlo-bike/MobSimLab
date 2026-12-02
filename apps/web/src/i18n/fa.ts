@@ -99,8 +99,6 @@ export const fa: Messages = {
   "settings.existingRailways": "نمایش راه‌آهن‌های موجود از OpenStreetMap",
   "settings.console": "کنسول پیام‌ها زیر نقشه",
   "settings.consoleKinds": "پیام‌هایی که کنسول نشان می‌دهد",
-  "settings.consoleChecks": "بررسی‌ها و نظرها در کنسول",
-  "settings.consoleChecks.about": "خطاها، هشدارها و نظرهای تازه در زبانه‌های کنسول، به جای زیر زنگوله",
   "console.kind.tool": "اطلاعات ابزار",
   "console.kind.tool.about": "نحوهٔ استفاده از ابزاری که انتخاب کرده‌اید",
   "console.kind.suggestion": "پیشنهادها",

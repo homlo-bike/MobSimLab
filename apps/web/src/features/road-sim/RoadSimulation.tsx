@@ -37,7 +37,7 @@ import { download, fileName } from "../schematic/export";
 import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
 import { RUN_STATUS_TONE as STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
-import { useConsoleMessage } from "../../shell/messageConsole";
+import { ConsoleLine, useConsoleMessage } from "../../shell/messageConsole";
 
 const H = 3600;
 const PERIODS = [
@@ -252,10 +252,10 @@ export function RoadSimulation({
   const result = viewing?.result ?? null;
 
   // With the message console on (App settings), failures are lines there instead of in the panel.
-  const errorInConsole = useConsoleMessage("error", t("sim.road"), error);
+  useConsoleMessage("error", t("sim.road"), error);
   const runFailed =
     viewing?.status === "failed" && viewing.error ? t("road.failed", { error: viewing.error }) : null;
-  const runFailedInConsole = useConsoleMessage("error", t("sim.road"), runFailed);
+  useConsoleMessage("error", t("sim.road"), runFailed);
   return (
     <div className="space-y-4 px-4 py-5 md:px-5">
       <div>
@@ -406,11 +406,6 @@ export function RoadSimulation({
         ) : (
           <p className="text-xs text-slate-600">{t("road.viewer")}</p>
         ))}
-      {error && !errorInConsole && (
-        <p role="alert" className="text-sm text-red-700">
-          {error}
-        </p>
-      )}
 
       {api && (
         <section className="space-y-2">
@@ -533,11 +528,6 @@ export function RoadSimulation({
       )}
 
       {viewing && isOpen(viewing) && <Progress step={viewing.progress} />}
-      {runFailed && !runFailedInConsole && (
-        <p role="alert" className="text-sm text-red-700">
-          {runFailed}
-        </p>
-      )}
       {viewing?.status === "cancelled" && result?.run && (
         <p className="text-xs text-slate-600">{t("road.stoppedEarly")}</p>
       )}
@@ -611,11 +601,7 @@ export function ParquetDownload({
         {t("road.parquet")}
       </button>
       <p className="mt-1 text-xs text-slate-600">{t("road.parquet.note")}</p>
-      {error && (
-        <p role="alert" className="mt-1 text-sm text-red-700">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("sim.road")} text={error} />
     </div>
   );
 }

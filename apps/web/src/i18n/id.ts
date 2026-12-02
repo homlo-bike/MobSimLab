@@ -101,9 +101,6 @@ export const id: Messages = {
   "settings.existingRailways": "Tampilkan jalur kereta yang ada dari OpenStreetMap",
   "settings.console": "Konsol pesan di bawah peta",
   "settings.consoleKinds": "Pesan yang ditampilkan konsol",
-  "settings.consoleChecks": "Pemeriksaan dan komentar di konsol",
-  "settings.consoleChecks.about":
-    "Galat, peringatan, dan komentar baru di tab konsol, bukan di bawah lonceng",
   "console.kind.tool": "Info alat",
   "console.kind.tool.about": "Cara memakai alat yang Anda pilih",
   "console.kind.suggestion": "Saran",

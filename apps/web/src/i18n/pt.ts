@@ -102,9 +102,6 @@ export const pt: Messages = {
   "settings.existingRailways": "Mostrar ferrovias existentes do OpenStreetMap",
   "settings.console": "Consola de mensagens sob o mapa",
   "settings.consoleKinds": "Mensagens que a consola mostra",
-  "settings.consoleChecks": "Verificações e comentários na consola",
-  "settings.consoleChecks.about":
-    "Erros, avisos e comentários novos em separadores da consola, em vez de no sino",
   "console.kind.tool": "Informação da ferramenta",
   "console.kind.tool.about": "Como usar a ferramenta escolhida",
   "console.kind.suggestion": "Sugestões",

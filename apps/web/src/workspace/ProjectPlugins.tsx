@@ -5,6 +5,7 @@ import type { MessageKey } from "../i18n/messages";
 import type { ProjectPlugin } from "../plugins/registry";
 import { localizeSummary } from "../plugins/texts";
 import { engineErrorText } from "../i18n/engine";
+import { ConsoleLine } from "../shell/messageConsole";
 
 /** Plain words for what a plugin may read or write (ADR-0036 §5). */
 export const PERMISSION_LABELS: Record<string, MessageKey> = {
@@ -83,11 +84,7 @@ export function ProjectPlugins({
         {t("plugins.title")}
       </h2>
       <p className="mt-1 text-sm text-slate-600">{t("plugins.intro")}</p>
-      {error && (
-        <p role="alert" className="mt-2 rounded bg-red-50 px-3 py-2 text-sm text-red-800">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.preferences")} text={error} />
       {sorted === null ? (
         <p className="mt-3 text-sm text-slate-500">{t("common.loading")}</p>
       ) : (

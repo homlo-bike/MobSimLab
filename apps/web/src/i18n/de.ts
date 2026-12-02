@@ -106,9 +106,6 @@ export const de: Messages = {
   "settings.existingRailways": "Bestehende Bahnstrecken aus OpenStreetMap anzeigen",
   "settings.console": "Meldungskonsole unter der Karte",
   "settings.consoleKinds": "Meldungen, die die Konsole zeigt",
-  "settings.consoleChecks": "Prüfungen und Kommentare in der Konsole",
-  "settings.consoleChecks.about":
-    "Fehler, Warnungen und neue Kommentare in Reitern der Konsole statt unter der Glocke",
   "console.kind.tool": "Werkzeughinweise",
   "console.kind.tool.about": "Wie das gewählte Werkzeug benutzt wird",
   "console.kind.suggestion": "Vorschläge",

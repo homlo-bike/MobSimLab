@@ -100,9 +100,6 @@ export const en = {
   "settings.existingRailways": "Show existing railways from OpenStreetMap",
   "settings.console": "Message console under the map",
   "settings.consoleKinds": "Messages the console shows",
-  "settings.consoleChecks": "Checks and comments in the console",
-  "settings.consoleChecks.about":
-    "Errors, warnings and new comments in console tabs, instead of under the bell",
   "console.kind.tool": "Tool information",
   "console.kind.tool.about": "How to use the tool you picked",
   "console.kind.suggestion": "Suggestions",

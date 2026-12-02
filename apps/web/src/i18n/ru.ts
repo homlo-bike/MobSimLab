@@ -101,9 +101,6 @@ export const ru: Messages = {
   "settings.existingRailways": "Показывать существующие железные дороги из OpenStreetMap",
   "settings.console": "Консоль сообщений под картой",
   "settings.consoleKinds": "Сообщения, которые показывает консоль",
-  "settings.consoleChecks": "Проверки и комментарии в консоли",
-  "settings.consoleChecks.about":
-    "Ошибки, предупреждения и новые комментарии на вкладках консоли, а не под колокольчиком",
   "console.kind.tool": "Подсказки инструмента",
   "console.kind.tool.about": "Как пользоваться выбранным инструментом",
   "console.kind.suggestion": "Предложения",

@@ -102,9 +102,6 @@ export const uz: Messages = {
   "settings.existingRailways": "OpenStreetMap dagi mavjud temir yoʻllarni koʻrsatish",
   "settings.console": "Xarita ostidagi xabarlar konsoli",
   "settings.consoleKinds": "Konsol ko‘rsatadigan xabarlar",
-  "settings.consoleChecks": "Konsoldagi tekshiruvlar va izohlar",
-  "settings.consoleChecks.about":
-    "Xatolar, ogohlantirishlar va yangi izohlar qo‘ng‘iroq ostida emas, konsol yorliqlarida",
   "console.kind.tool": "Vosita haqida ma’lumot",
   "console.kind.tool.about": "Tanlangan vositadan qanday foydalanish",
   "console.kind.suggestion": "Takliflar",

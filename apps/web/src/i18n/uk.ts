@@ -102,9 +102,6 @@ export const uk: Messages = {
   "settings.existingRailways": "Показувати наявні залізниці з OpenStreetMap",
   "settings.console": "Консоль повідомлень під мапою",
   "settings.consoleKinds": "Повідомлення, які показує консоль",
-  "settings.consoleChecks": "Перевірки й коментарі в консолі",
-  "settings.consoleChecks.about":
-    "Помилки, попередження й нові коментарі на вкладках консолі, а не під дзвіночком",
   "console.kind.tool": "Підказки інструмента",
   "console.kind.tool.about": "Як користуватися вибраним інструментом",
   "console.kind.suggestion": "Пропозиції",

@@ -101,9 +101,6 @@ export const vi: Messages = {
   "settings.existingRailways": "Hiển thị đường sắt hiện có từ OpenStreetMap",
   "settings.console": "Bảng thông báo dưới bản đồ",
   "settings.consoleKinds": "Các thông báo bảng hiển thị",
-  "settings.consoleChecks": "Kiểm tra và bình luận trong bảng điều khiển",
-  "settings.consoleChecks.about":
-    "Lỗi, cảnh báo và bình luận mới trong các thẻ của bảng điều khiển, thay vì dưới chuông",
   "console.kind.tool": "Thông tin công cụ",
   "console.kind.tool.about": "Cách dùng công cụ bạn đã chọn",
   "console.kind.suggestion": "Gợi ý",

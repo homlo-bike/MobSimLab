@@ -101,9 +101,6 @@ export const zu: Messages = {
   "settings.existingRailways": "Bonisa ojantshi abakhona abavela ku-OpenStreetMap",
   "settings.console": "Ikhonsoli yemilayezo ngaphansi kwebalazwe",
   "settings.consoleKinds": "Imilayezo ekhonjiswa yikhonsoli",
-  "settings.consoleChecks": "Ukuhlola nokuphawula kukhonsoli",
-  "settings.consoleChecks.about":
-    "Amaphutha, izixwayiso nokuphawula okusha kumathebhu ekhonsoli, esikhundleni sangaphansi kwensimbi",
   "console.kind.tool": "Ulwazi lwethuluzi",
   "console.kind.tool.about": "Indlela yokusebenzisa ithuluzi olikhethile",
   "console.kind.suggestion": "Iziphakamiso",

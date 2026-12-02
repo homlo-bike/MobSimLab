@@ -58,6 +58,7 @@ import { StreetLineEditor } from "../src/features/street-lines/StreetLineEditor"
 import { lineChecks, lineStats, nearestTerminal } from "../src/features/street-lines/summary";
 import { tilesFor, tileX, tileY } from "../src/features/street-lines/tiles";
 import type { LineView, PointKind, StreetEngine, VehicleProfile } from "../src/features/street-lines/types";
+import { consoleText, withConsole } from "./console";
 
 function sampleView(kinds: PointKind[]): LineView {
   const points = kinds.map((kind, seq) => ({
@@ -228,12 +229,14 @@ async function opened(zoom = 15, railTopology: unknown = null) {
   const fetchTile = vi.fn(async (x: number, y: number) => `<osm tile="${x}/${y}"/>`);
   const { map, handlers } = fakeMap(zoom);
   render(
-    <StreetLineEditor
-      map={map}
-      loadEngine={async () => engine}
-      fetchTile={fetchTile}
-      railTopology={railTopology}
-    />,
+    withConsole(
+      <StreetLineEditor
+        map={map}
+        loadEngine={async () => engine}
+        fetchTile={fetchTile}
+        railTopology={railTopology}
+      />,
+    ),
   );
   await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
   return { engine, fetchTile, handlers };
@@ -242,7 +245,11 @@ async function opened(zoom = 15, railTopology: unknown = null) {
 async function openedWithMap() {
   const engine = fakeEngine();
   const { map, handlers } = fakeMap(15);
-  render(<StreetLineEditor map={map} loadEngine={async () => engine} fetchTile={async () => "<osm/>"} />);
+  render(
+    withConsole(
+      <StreetLineEditor map={map} loadEngine={async () => engine} fetchTile={async () => "<osm/>"} />,
+    ),
+  );
   await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
   return { engine, handlers, map };
 }
@@ -263,12 +270,14 @@ describe("Street line editor", () => {
     const engine = fakeEngine();
     const { map } = fakeMap(15);
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        delays={{ mixed_traffic: 0.4, bus_lane: 0.05 }}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          delays={{ mixed_traffic: 0.4, bus_lane: 0.05 }}
+        />,
+      ),
     );
     await waitFor(() =>
       expect(engine.setDelayShares).toHaveBeenCalledWith({ mixed_traffic: 0.4, bus_lane: 0.05 }),
@@ -287,12 +296,14 @@ describe("Street line editor", () => {
     const { map } = fakeMap(8);
     const corridor = Array.from({ length: 60 }, (_, i) => `${9000 + i}/6000`);
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={fetchTile}
-        fetchMain={async () => ({ main: corridor, full: [] })}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={fetchTile}
+          fetchMain={async () => ({ main: corridor, full: [] })}
+        />,
+      ),
     );
     await waitFor(() => expect(fetchTile).toHaveBeenCalledTimes(60));
     expect(fetchTile).toHaveBeenCalledWith(9059, 6000);
@@ -306,12 +317,14 @@ describe("Street line editor", () => {
     const { map, handlers } = fakeMap(8);
     const town = `${tileX(7.415)}/${tileY(43.733)}`;
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={fetchTile}
-        fetchMain={async () => ({ main: ["9000/6000"], full: ["9100/6100", town] })}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={fetchTile}
+          fetchMain={async () => ({ main: ["9000/6000"], full: ["9100/6100", town] })}
+        />,
+      ),
     );
     await waitFor(() => expect(fetchTile).toHaveBeenCalledTimes(3));
     expect(fetchTile).toHaveBeenCalledWith(9000, 6000);
@@ -393,7 +406,7 @@ describe("Street line editor", () => {
     fireEvent.click(screen.getByRole("group", { name: "Kind of point 2" }).querySelectorAll("button")[1]!);
     // Point 2 is 71 m from stops 1 and 3, inside the 150 m station distance.
     expect(engine.setName).toHaveBeenCalledWith(2, expect.stringMatching(/^Street [13]$/));
-    expect(screen.getByRole("status").textContent).toMatch(/one stop with the stop next to it/);
+    expect(consoleText()).toMatch(/one stop with the stop next to it/);
   });
 
   it("renames a whole stop group and numbers a name used by a station far away", async () => {
@@ -407,9 +420,7 @@ describe("Street line editor", () => {
     // Stop 1 is 142 m from stop 3: one stop, so both take the name.
     expect(engine.setName).toHaveBeenCalledWith(3, "Harbour 2");
     expect(engine.setName).toHaveBeenCalledWith(1, "Harbour 2");
-    expect(screen.getByRole("status").textContent).toMatch(
-      /already the name of a stop or station 71\.\d km away/,
-    );
+    expect(consoleText()).toMatch(/already the name of a stop or station 71\.\d km away/);
     clearPlaces();
   });
 
@@ -452,7 +463,7 @@ describe("Street line editor", () => {
     expect(pressed(/Add point/)).toBe("true");
     fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
-    expect(screen.getByRole("note").textContent).toMatch(/Drag a point/);
+    expect(consoleText()).toMatch(/Drag a point/);
     fireEvent.click(screen.getByRole("button", { name: /Pan/ }));
     expect(pressed(/Pan/)).toBe("true");
     fireEvent.keyDown(window, { key: "d" });
@@ -464,7 +475,7 @@ describe("Street line editor", () => {
     const { engine, handlers } = await opened();
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
     fireEvent.click(screen.getByRole("button", { name: /Bus depot/ }));
-    expect(screen.getByRole("note").textContent).toMatch(/depot gate/);
+    expect(consoleText()).toMatch(/depot gate/);
     act(() => handlers.get("click")!({ lngLat: { lng: 7.412, lat: 43.73 }, point: { x: 1, y: 1 } }));
     expect(engine.setDepot).toHaveBeenCalledWith([7.412, 43.73]);
     expect(screen.getByRole("button", { name: /Select and move/ }).getAttribute("aria-pressed")).toBe("true");
@@ -475,12 +486,14 @@ describe("Street line editor", () => {
     const { map } = fakeMap(15);
     const onOpenDepots = vi.fn();
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={vi.fn(async () => "<osm/>")}
-        onOpenDepots={onOpenDepots}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={vi.fn(async () => "<osm/>")}
+          onOpenDepots={onOpenDepots}
+        />,
+      ),
     );
     await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
     fireEvent.click(screen.getByRole("button", { name: /Bus depot/ }));
@@ -547,13 +560,15 @@ describe("Street line saved with the project", () => {
     const fitBounds = vi.fn();
     Object.assign(map, { fitBounds, jumpTo: vi.fn() });
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={saved}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={saved}
+          onSave={onSave}
+        />,
+      ),
     );
     expect(fitBounds).toHaveBeenCalledWith(
       [
@@ -596,13 +611,15 @@ describe("Street line saved with the project", () => {
     broken.legs = broken.legs.map((l, i) => (i === 2 ? { ...l, status: "error" as const, length_m: 0 } : l));
     broken.length_m = 800;
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={{ ...saved, view: broken }}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={{ ...saved, view: broken }}
+          onSave={onSave}
+        />,
+      ),
     );
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
     const line = onSave.mock.calls[0]![0] as SavedStreetLine;
@@ -623,13 +640,15 @@ describe("Street line saved with the project", () => {
     const broken = sampleView(["end_stop", "via", "stop"]);
     broken.legs = broken.legs.map((l, i) => (i === 2 ? { ...l, status: "error" as const, length_m: 0 } : l));
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={() => Promise.reject(new Error("OpenStreetMap areas are unavailable right now."))}
-        initial={{ ...saved, view: broken }}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={() => Promise.reject(new Error("OpenStreetMap areas are unavailable right now."))}
+          initial={{ ...saved, view: broken }}
+          onSave={onSave}
+        />,
+      ),
     );
     await waitFor(() => expect(screen.getByRole("radiogroup", { name: "Mode" })).toBeTruthy());
     await waitFor(() => expect(screen.getByText(/unavailable right now/)).toBeTruthy());
@@ -654,12 +673,14 @@ describe("Street line saved with the project", () => {
     const intercity = { ...saved, profile: { ...saved.profile, mode: "intercity_bus" as const } };
     const fresh = { ...intercity, routedWith: routeKey(intercity, AROUND) };
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={fresh}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+        />,
+      ),
     );
     await waitFor(() => expect(engine.setSettings).toHaveBeenCalled());
     expect(vi.mocked(engine.setSettings).mock.calls[0]![0]).toMatchObject({ mode: "intercity_bus" });
@@ -677,13 +698,15 @@ describe("Street line saved with the project", () => {
     missing.legs = missing.legs.map((l, i) => (i === 2 ? { ...l, status: "error" as const } : l));
     const fresh = { ...saved, routedWith: routeKey(saved, AROUND) };
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={fresh}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+          onSave={onSave}
+        />,
+      ),
     );
     // The saved route shows as it is: its points and the leg warning.
     expect(await screen.findByText("Street 1")).toBeTruthy();
@@ -692,7 +715,7 @@ describe("Street line saved with the project", () => {
     await new Promise((r) => setTimeout(r, 20));
     expect(engine.insertPoint).not.toHaveBeenCalled();
     expect(onSave).not.toHaveBeenCalled();
-    expect(screen.queryByText(/Out of date/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull();
     expect(routesMore(missing, saved.view)).toBe(false);
     expect(routesMore(saved.view, missing)).toBe(true);
 
@@ -720,13 +743,15 @@ describe("Street line saved with the project", () => {
     broken.legs = broken.legs.map((l, i) => (i === 2 ? { ...l, status: "error" as const, length_m: 0 } : l));
     broken.length_m = 800;
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={{ ...saved, view: broken, routedWith: routeKey(saved, AROUND) }}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={{ ...saved, view: broken, routedWith: routeKey(saved, AROUND) }}
+          onSave={onSave}
+        />,
+      ),
     );
     await waitFor(() => expect(engine.insertPoint).toHaveBeenCalledTimes(3));
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
@@ -750,13 +775,15 @@ describe("Street line saved with the project", () => {
     expect(routesMore(saved.view, stale)).toBe(true);
     expect(routesMore(stale, saved.view)).toBe(false);
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={{ ...saved, view: stale, routedWith: routeKey(saved, AROUND) }}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={{ ...saved, view: stale, routedWith: routeKey(saved, AROUND) }}
+          onSave={onSave}
+        />,
+      ),
     );
     await waitFor(() => expect(engine.insertPoint).toHaveBeenCalledTimes(3));
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
@@ -779,14 +806,16 @@ describe("Street line saved with the project", () => {
     Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
     const old = { ...saved, routedWith: routeKey(saved, AROUND) };
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={old}
-        onSave={onSave}
-        delays={{ mixed_traffic: 0.4, bus_lane: 0.05 }}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={old}
+          onSave={onSave}
+          delays={{ mixed_traffic: 0.4, bus_lane: 0.05 }}
+        />,
+      ),
     );
     expect(await screen.findByText(/Out of date/)).toBeTruthy();
     // Once its streets load it is routed again to see whether street layouts close its streets; they don't, so
@@ -801,7 +830,7 @@ describe("Street line saved with the project", () => {
     expect(engine.insertPoint).toHaveBeenCalledTimes(6);
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
     expect((onSave.mock.calls[0]![0] as SavedStreetLine).routedWith).not.toBe(old.routedWith);
-    expect(screen.queryByText(/Out of date/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull();
   });
 
   it("routes an out-of-date line again on opening when the street layouts close its streets, and saves it", async () => {
@@ -842,20 +871,22 @@ describe("Street line saved with the project", () => {
     Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
     const old = { ...saved, routedWith: routeKey(saved, AROUND) };
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={old}
-        onSave={onSave}
-        streetSetups={[{ way: 9, oneway: true }]}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={old}
+          onSave={onSave}
+          streetSetups={[{ way: 9, oneway: true }]}
+        />,
+      ),
     );
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
     const line = onSave.mock.calls[0]![0] as SavedStreetLine;
     expect(line.view.legs[0]!.setup_detour).toEqual(detour);
     expect(line.routedWith).not.toBe(old.routedWith);
-    expect(screen.queryByText(/Out of date/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull();
     expect(closedBySetups(line.view)).toBe(true);
     expect(closedBySetups(saved.view)).toBe(false);
   });
@@ -883,19 +914,21 @@ describe("Street line saved with the project", () => {
     const around = { ...AROUND, setups: JSON.stringify([{ way: 9, oneway: true }]) };
     const old = { ...saved, view: detoured, routedWith: routeKey(saved, around) };
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={old}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={old}
+          onSave={onSave}
+        />,
+      ),
     );
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
     const line = onSave.mock.calls[0]![0] as SavedStreetLine;
     expect(closedBySetups(line.view)).toBe(false);
     expect(line.routedWith).not.toBe(old.routedWith);
-    expect(screen.queryByText(/Out of date/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull();
   });
 
   it("runs to and from a shared depot's gates and saves the depot by id", async () => {
@@ -924,14 +957,16 @@ describe("Street line saved with the project", () => {
     });
     const busOnly: SavedDepot = { ...depot(["bus"]), id: "dp2", name: "Bus depot" };
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={{ ...saved, depot: null }}
-        onSave={onSave}
-        depots={[depot(["trolleybus", "bus"]), busOnly]}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={{ ...saved, depot: null }}
+          onSave={onSave}
+          depots={[depot(["trolleybus", "bus"]), busOnly]}
+        />,
+      ),
     );
     await waitFor(() => expect(engine.insertPoint).toHaveBeenCalledTimes(3));
     // The line's sections show with "Select and move".
@@ -966,12 +1001,14 @@ describe("Street line saved with the project", () => {
     const onSave = vi.fn();
     const { map, handlers } = fakeMap(15);
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          onSave={onSave}
+        />,
+      ),
     );
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
     // The fake engine routes three sample points on the first build; a real one starts empty.
@@ -985,25 +1022,29 @@ describe("Street line saved with the project", () => {
     Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
     const projectRules = { traffic_side: "left" as const, grouping_distance_m: 200, detour_warn_m: 300 };
     const { rerender } = render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={saved}
-        projectRules={projectRules}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={saved}
+          projectRules={projectRules}
+        />,
+      ),
     );
     await waitFor(() =>
       expect(engine.setSettings).toHaveBeenCalledWith(saved.profile, { ...saved.rules, ...projectRules }),
     );
     rerender(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        initial={saved}
-        projectRules={{ ...projectRules, traffic_side: "right" }}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={saved}
+          projectRules={{ ...projectRules, traffic_side: "right" }}
+        />,
+      ),
     );
     await waitFor(() =>
       expect(engine.setSettings).toHaveBeenLastCalledWith(
@@ -1020,12 +1061,14 @@ describe("Street line vehicle and service", () => {
     const onSave = vi.fn();
     const { map, handlers } = fakeMap(15);
     render(
-      <StreetLineEditor
-        map={map}
-        loadEngine={async () => engine}
-        fetchTile={async () => "<osm/>"}
-        onSave={onSave}
-      />,
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          onSave={onSave}
+        />,
+      ),
     );
     const select = (await screen.findByRole("combobox", { name: "Vehicle" })) as HTMLSelectElement;
     expect(select.options).toHaveLength(vehiclesFor("bus").length + 1);

@@ -101,9 +101,6 @@ export const ig: Messages = {
   "settings.existingRailways": "Gosi ụzọ ụgbọ oloko dị adị site na OpenStreetMap",
   "settings.console": "Igbe ozi n'okpuru maapụ",
   "settings.consoleKinds": "Ozi igbe ahụ na-egosi",
-  "settings.consoleChecks": "Nlele na nkọwa n'ime njikwa ozi",
-  "settings.consoleChecks.about":
-    "Njehie, ịdọ aka ná ntị na nkọwa ọhụrụ na taabụ njikwa, kama n'okpuru mgbịrịgba",
   "console.kind.tool": "Ozi ngwá ọrụ",
   "console.kind.tool.about": "Otu esi eji ngwá ọrụ ị họọrọ",
   "console.kind.suggestion": "Ntụnye aro",

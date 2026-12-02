@@ -234,9 +234,9 @@ export function ZoneEditor({
   const mins = (s: number) => t("drt.min", { n: Math.round(s / 60) });
 
   // With the message console on (App settings), the hint, start-up and errors are lines there instead.
-  const hintInConsole = useConsoleMessage("tool", tool.label, t("drt.hint"));
-  const startInConsole = useConsoleMessage("system", tool.label, !kits && !error ? t("drt.starting") : null);
-  const errorInConsole = useConsoleMessage("error", tool.label, error);
+  useConsoleMessage("tool", tool.label, t("drt.hint"));
+  useConsoleMessage("system", tool.label, !kits && !error ? t("drt.starting") : null);
+  useConsoleMessage("error", tool.label, error);
   const body = (
     <div className="flex flex-col gap-3 px-4 pt-1 pb-5 text-sm md:px-5">
       <input
@@ -245,7 +245,6 @@ export function ZoneEditor({
         value={doc.name}
         onChange={(e) => setDoc({ ...doc, name: e.target.value })}
       />
-      {!hintInConsole && <p className="text-xs text-slate-500">{t("drt.hint")}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs text-slate-600">{t("drt.points", { n: doc.ring.length })}</span>
         <button
@@ -305,12 +304,6 @@ export function ZoneEditor({
           />
         </label>
       </div>
-      {error && !errorInConsole && (
-        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 text-red-900">
-          {error}
-        </p>
-      )}
-      {!kits && !error && !startInConsole && <p className="text-slate-500">{t("drt.starting")}</p>}
       {view && doc.ring.length >= 3 && (
         <div className="grid grid-cols-2 gap-2" aria-label={t("kit.summary")}>
           <Stat label={t("drt.area")} value={t("drt.km2", { n: view.area_km2.toFixed(1) })} />

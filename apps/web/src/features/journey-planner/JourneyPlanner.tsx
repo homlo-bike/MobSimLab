@@ -52,6 +52,7 @@ import type {
 import { distanceKm } from "../../map/geo";
 import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
 import { shortTrips } from "./shortTrips";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 const NO_STREET_LINES: readonly StreetLineInput[] = [];
 
@@ -747,11 +748,11 @@ export function JourneyPlanner({
       </div>
 
       <div className="flex flex-1 flex-col gap-3.5 px-5 py-4">
-        {(error ?? planned.error) && (
-          <p role="alert" className="text-xs text-red-700">
-            {error ?? planned.error}
-          </p>
-        )}
+        <ConsoleLine
+          kind="error"
+          source={t("tab.simulator")}
+          text={(error ?? planned.error) ? (error ?? planned.error) : null}
+        />
         {onDemand && (
           <p className="rounded-lg bg-purple-50 px-3 py-2 text-purple-950" data-testid="on-demand">
             {t("jp.drtTrip", {

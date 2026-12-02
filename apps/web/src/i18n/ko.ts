@@ -100,8 +100,6 @@ export const ko: Messages = {
   "settings.existingRailways": "OpenStreetMap의 기존 철도 표시",
   "settings.console": "지도 아래 메시지 콘솔",
   "settings.consoleKinds": "콘솔에 표시할 메시지",
-  "settings.consoleChecks": "콘솔에 검사와 댓글 표시",
-  "settings.consoleChecks.about": "오류, 경고, 새 댓글을 종 대신 콘솔 탭에 표시",
   "console.kind.tool": "도구 정보",
   "console.kind.tool.about": "선택한 도구 사용 방법",
   "console.kind.suggestion": "제안",

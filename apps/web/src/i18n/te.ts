@@ -102,8 +102,6 @@ export const te: Messages = {
   "settings.existingRailways": "OpenStreetMap నుండి ఉన్న రైల్వేలను చూపండి",
   "settings.console": "మ్యాప్ కింద సందేశాల కన్సోల్",
   "settings.consoleKinds": "కన్సోల్ చూపే సందేశాలు",
-  "settings.consoleChecks": "కన్సోల్‌లో తనిఖీలు, వ్యాఖ్యలు",
-  "settings.consoleChecks.about": "లోపాలు, హెచ్చరికలు, కొత్త వ్యాఖ్యలు గంట కింద కాకుండా కన్సోల్ ట్యాబ్‌లలో",
   "console.kind.tool": "సాధనం సమాచారం",
   "console.kind.tool.about": "ఎంచుకున్న సాధనాన్ని ఎలా ఉపయోగించాలి",
   "console.kind.suggestion": "సూచనలు",

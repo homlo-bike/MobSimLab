@@ -11,15 +11,11 @@ describe("account preferences", () => {
     expect(preferencesBody.safeParse({ mapLayers: { "not-a-project": [] } }).success).toBe(false);
   });
 
-  it("keeps the message console switch, the kinds of message it shows and its Checks tab", () => {
-    expect(
-      preferencesBody.parse({ messageConsole: true, consoleKinds: ["error", "agent"], consoleChecks: true }),
-    ).toEqual({
+  it("keeps the message console switch and the kinds of message it shows", () => {
+    expect(preferencesBody.parse({ messageConsole: true, consoleKinds: ["error", "agent"] })).toEqual({
       messageConsole: true,
       consoleKinds: ["error", "agent"],
-      consoleChecks: true,
     });
     expect(preferencesBody.safeParse({ consoleKinds: ["gossip"] }).success).toBe(false);
-    expect(preferencesBody.safeParse({ consoleChecks: "yes" }).success).toBe(false);
   });
 });

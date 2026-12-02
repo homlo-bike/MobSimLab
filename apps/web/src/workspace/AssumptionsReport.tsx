@@ -24,6 +24,7 @@ import {
   type SourceEntry,
   toCsv,
 } from "./assumptionsReport";
+import { ConsoleLine } from "../shell/messageConsole";
 
 /** Catalogue vehicle names by id, for the vehicles a project does not use. */
 const VEHICLE_NAMES = new Map<string, string>([
@@ -257,11 +258,11 @@ export function AssumptionsReportSection({
       </h2>
       <p className="mt-1 text-sm text-slate-600">{t("report.intro")}</p>
       {data === "loading" && <p className="mt-3 text-sm text-slate-500">{t("common.loading")}</p>}
-      {data === "error" && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
-          {t("report.loadError")}
-        </p>
-      )}
+      <ConsoleLine
+        kind="error"
+        source={t("tab.preferences")}
+        text={data === "error" ? t("report.loadError") : null}
+      />
       {typeof data === "object" && (
         <SourcesContext.Provider value={sources}>
           <div className="mt-3 flex flex-wrap gap-2">

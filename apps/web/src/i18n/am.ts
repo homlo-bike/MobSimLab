@@ -99,8 +99,6 @@ export const am: Messages = {
   "settings.existingRailways": "ከ OpenStreetMap ያሉትን የባቡር መስመሮች አሳይ",
   "settings.console": "ከካርታው በታች የመልዕክት መስኮት",
   "settings.consoleKinds": "መስኮቱ የሚያሳያቸው መልዕክቶች",
-  "settings.consoleChecks": "ፍተሻዎች እና አስተያየቶች በመልዕክት መስኮቱ",
-  "settings.consoleChecks.about": "ስህተቶች፣ ማስጠንቀቂያዎች እና አዲስ አስተያየቶች ከደወሉ ስር ሳይሆን በመስኮቱ ትሮች ውስጥ",
   "console.kind.tool": "የመሣሪያ መረጃ",
   "console.kind.tool.about": "የመረጡትን መሣሪያ እንዴት እንደሚጠቀሙ",
   "console.kind.suggestion": "ጥቆማዎች",

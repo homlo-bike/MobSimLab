@@ -168,25 +168,3 @@ export function NotCalculatedNotice({ onCalculate }: { onCalculate: () => void }
     </div>
   );
 }
-
-/**
- * Purpose: one line above the bar at the bottom of a project, on the tabs that do not show the results: the
- * results worked out from the railway are out of date, with Recalculate.
- * Inputs: what Recalculate does. Output: the line.
- */
-export function OutOfDateBar({ onRecalculate }: { onRecalculate: () => void }) {
-  const { t } = useI18n();
-  return (
-    <div
-      data-out-of-date
-      className="flex shrink-0 items-center gap-3 border-t border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-900"
-    >
-      <span role="status" className="min-w-0 flex-1">
-        {t("results.staleBar")}
-      </span>
-      <button type="button" className="btn min-h-9 shrink-0 text-sm" onClick={onRecalculate}>
-        {t("results.recalculate")}
-      </button>
-    </div>
-  );
-}

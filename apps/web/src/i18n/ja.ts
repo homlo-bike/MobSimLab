@@ -103,8 +103,6 @@ export const ja: Messages = {
   "settings.existingRailways": "OpenStreetMap の既存の鉄道を表示",
   "settings.console": "地図の下のメッセージコンソール",
   "settings.consoleKinds": "コンソールに表示するメッセージ",
-  "settings.consoleChecks": "チェックとコメントをコンソールに表示",
-  "settings.consoleChecks.about": "エラー、警告、新しいコメントをベルではなくコンソールのタブに表示",
   "console.kind.tool": "ツールの説明",
   "console.kind.tool.about": "選んだツールの使い方",
   "console.kind.suggestion": "提案",

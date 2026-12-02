@@ -101,9 +101,6 @@ export const kk: Messages = {
   "settings.existingRailways": "OpenStreetMap-тағы бар теміржолдарды көрсету",
   "settings.console": "Карта астындағы хабарлар консолі",
   "settings.consoleKinds": "Консоль көрсететін хабарлар",
-  "settings.consoleChecks": "Консольдегі тексерулер мен пікірлер",
-  "settings.consoleChecks.about":
-    "Қателер, ескертулер және жаңа пікірлер қоңырауда емес, консоль қойындыларында",
   "console.kind.tool": "Құрал туралы ақпарат",
   "console.kind.tool.about": "Таңдалған құралды қалай пайдалану керек",
   "console.kind.suggestion": "Ұсыныстар",

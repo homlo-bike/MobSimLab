@@ -102,8 +102,6 @@ export const ur: Messages = {
   "settings.existingRailways": "OpenStreetMap سے موجودہ ریلوے دکھائیں",
   "settings.console": "نقشے کے نیچے پیغامات کا کنسول",
   "settings.consoleKinds": "پیغامات جو کنسول دکھاتا ہے",
-  "settings.consoleChecks": "کنسول میں جانچ اور تبصرے",
-  "settings.consoleChecks.about": "خرابیاں، انتباہات اور نئے تبصرے گھنٹی کے بجائے کنسول کے ٹیبز میں",
   "console.kind.tool": "ٹول کی معلومات",
   "console.kind.tool.about": "آپ کے چنے ہوئے ٹول کو کیسے استعمال کریں",
   "console.kind.suggestion": "تجاویز",

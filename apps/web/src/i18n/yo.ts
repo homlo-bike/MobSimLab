@@ -101,8 +101,6 @@ export const yo: Messages = {
   "settings.existingRailways": "Fi àwọn ọ̀nà ojú irin tó wà hàn láti OpenStreetMap",
   "settings.console": "Pátákó ìfiránṣẹ́ ní ìsàlẹ̀ máàpù",
   "settings.consoleKinds": "Àwọn ìfiránṣẹ́ tí pátákó náà ń fihàn",
-  "settings.consoleChecks": "Àwọn àyẹ̀wò àti àsọyé nínú àpótí ìfiránṣẹ́",
-  "settings.consoleChecks.about": "Àṣìṣe, ìkìlọ̀ àti àsọyé tuntun nínú táàbù àpótí, dípò lábẹ́ agogo",
   "console.kind.tool": "Àlàyé irinṣẹ́",
   "console.kind.tool.about": "Bí a ṣe ń lo irinṣẹ́ tí o yàn",
   "console.kind.suggestion": "Àbá",

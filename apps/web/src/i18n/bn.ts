@@ -102,8 +102,6 @@ export const bn: Messages = {
   "settings.existingRailways": "OpenStreetMap থেকে বিদ্যমান রেলপথ দেখান",
   "settings.console": "মানচিত্রের নিচে বার্তা কনসোল",
   "settings.consoleKinds": "কনসোলে যে বার্তা দেখায়",
-  "settings.consoleChecks": "কনসোলে পরীক্ষা ও মন্তব্য",
-  "settings.consoleChecks.about": "ত্রুটি, সতর্কতা ও নতুন মন্তব্য ঘণ্টার নিচে নয়, কনসোলের ট্যাবে",
   "console.kind.tool": "টুলের তথ্য",
   "console.kind.tool.about": "বাছাই করা টুল কীভাবে ব্যবহার করবেন",
   "console.kind.suggestion": "পরামর্শ",

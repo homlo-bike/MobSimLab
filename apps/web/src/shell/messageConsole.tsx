@@ -57,8 +57,6 @@ interface Store {
   /** The console is switched on in App settings: the tools send their messages here instead of over the map. */
   on: boolean;
   kinds: ReadonlySet<ConsoleKind>;
-  /** The checks of every tool are in the console's Checks tab (App settings) instead of under the bell. */
-  checks: boolean;
   entries: readonly ConsoleEntry[];
   post: (kind: ConsoleKind, source: string, text: string) => void;
   clear: () => void;
@@ -72,32 +70,24 @@ interface Store {
 
 const ConsoleContext = createContext<Store | null>(null);
 
-const OFF: Pick<Store, "on" | "post" | "kinds" | "checks"> = {
-  on: false,
-  post: () => {},
-  kinds: new Set(),
-  checks: false,
-};
+const OFF: Pick<Store, "on" | "post" | "kinds"> = { on: false, post: () => {}, kinds: new Set() };
 
 /**
  * Purpose: keep the messages of the map tools and connected agents for the message console (App settings), so
  * they stay readable after they change instead of floating over the map. The history lasts while the page is
  * open, across projects and tabs.
  * Inputs: whether the console is on, the kinds it shows (all when absent), and whether to follow what the
- * person's AI agents do (they may use agents and the console shows that kind), and whether the console has the
- * Checks tab (`checks`, off when absent).
+ * person's AI agents do (they may use agents and the console shows that kind).
  */
 export function MessageConsoleProvider({
   on,
   kinds,
   agents,
-  checks = false,
   children,
 }: {
   on: boolean;
   kinds: readonly ConsoleKind[] | undefined;
   agents: boolean;
-  checks?: boolean;
   children: ReactNode;
 }) {
   const [entries, setEntries] = useState<readonly ConsoleEntry[]>([]);
@@ -153,7 +143,6 @@ export function MessageConsoleProvider({
     () => ({
       on,
       kinds: shown,
-      checks: on && checks,
       entries,
       post: on ? post : OFF.post,
       clear,
@@ -162,7 +151,7 @@ export function MessageConsoleProvider({
       settle,
       runs,
     }),
-    [on, shown, checks, entries, post, clear, standing, raise, settle, runs],
+    [on, shown, entries, post, clear, standing, raise, settle, runs],
   );
   return (
     <ConsoleContext.Provider value={store}>
@@ -173,21 +162,18 @@ export function MessageConsoleProvider({
 }
 
 /**
- * Purpose: the console for the map tools: `on` (send messages to the console, not over the map) and `post`; and
- * `checks`, when the tools' checks are listed in the console instead of under the bell.
- * Outside a MessageConsoleProvider the console is off.
+ * Purpose: the console, the one place the app tells the planner things: `on` (App settings) and `post`. While it is
+ * off nothing is shown. Outside a MessageConsoleProvider the console is off.
  */
-export function useMessageConsole(): Pick<Store, "on" | "post" | "kinds" | "checks"> {
+export function useMessageConsole(): Pick<Store, "on" | "post" | "kinds"> {
   return useContext(ConsoleContext) ?? OFF;
 }
 
 /**
  * Purpose: show a notice that holds while its condition does (results out of date, a save that clashed) in the
- * console, with its buttons, instead of as a banner. The line is added each time the text changes; its buttons
- * work until the text becomes null or the caller goes away.
+ * console, with its buttons. The line is added each time the text changes; its buttons work until the text
+ * becomes null or the caller goes away. Nothing is shown while the console is off or the kind is hidden.
  * Inputs: a key naming the notice, its kind, source, text (null when it does not hold) and buttons.
- * Output: true when the console shows it (on, and its kind shown), so the caller leaves out its own banner;
- * false when the caller shows the banner as before.
  */
 export function useConsoleNotice(
   key: string,
@@ -195,7 +181,7 @@ export function useConsoleNotice(
   source: string,
   text: string | null | undefined,
   actions: readonly ConsoleAction[] = [],
-): boolean {
+): void {
   const store = useContext(ConsoleContext);
   const taken = Boolean(store?.on && store.kinds.has(kind));
   const raise = store?.raise;
@@ -216,29 +202,39 @@ export function useConsoleNotice(
     raise(key, kind, source, text, labels ? labels.split("\n") : []);
     return () => settle(key);
   }, [taken, key, kind, source, text, labels, raise, settle]);
-  return taken;
 }
 
 /**
  * Purpose: send a message that a tool shows while it holds (a hint, a status) to the console each time it
- * changes to a new text. Nothing is sent while the console is off or the text is null. Output: true when the
- * console shows the kind, so the caller can leave out its own note.
+ * changes to a new text. Nothing is sent while the console is off or the text is null.
  */
-export function useConsoleMessage(
-  kind: ConsoleKind,
-  source: string,
-  text: string | null | undefined,
-): boolean {
-  const { on, post, kinds } = useMessageConsole();
+export function useConsoleMessage(kind: ConsoleKind, source: string, text: string | null | undefined): void {
+  const { on, post } = useMessageConsole();
   useEffect(() => {
     if (on && text) post(kind, source, text);
   }, [on, post, kind, source, text]);
-  return on && kinds.has(kind);
 }
 
 /**
- * Purpose: a notice that is a line in the console when the console takes it (useConsoleNotice), else its banner
- * (`children`) as before. Mount it while the notice holds; its buttons go when it unmounts.
+ * Purpose: `useConsoleMessage` as a part of the page, for a message that a panel says while it holds (an error, a
+ * status): the panel renders this where it showed the message. Renders nothing.
+ */
+export function ConsoleLine({
+  kind,
+  source,
+  text,
+}: {
+  kind: ConsoleKind;
+  source: string;
+  text: string | null | undefined;
+}) {
+  useConsoleMessage(kind, source, text);
+  return null;
+}
+
+/**
+ * Purpose: `useConsoleNotice` as a part of the page: a line in the console, with its buttons, while it is mounted.
+ * Renders nothing.
  */
 export function ConsoleNotice({
   id,
@@ -246,17 +242,15 @@ export function ConsoleNotice({
   source,
   text,
   actions,
-  children,
 }: {
   id: string;
   kind: ConsoleKind;
   source: string;
   text: string;
   actions?: readonly ConsoleAction[];
-  children?: ReactNode;
 }) {
-  const taken = useConsoleNotice(id, kind, source, text, actions);
-  return taken ? null : <>{children}</>;
+  useConsoleNotice(id, kind, source, text, actions);
+  return null;
 }
 
 /** One action of a connected agent, as `GET /api/agents/activity` gives it. */
@@ -363,8 +357,8 @@ function storedOpen(): boolean {
 /**
  * Purpose: the message console docked under the map: the messages of the kinds chosen in App settings, newest at
  * the bottom, with the time, kind and source of each. Clear empties it; the arrow folds it to its header line.
- * With checks and comments in the console (App settings), a Checks tab lists the live checks of every tool and a
- * Comments tab the new comments (`comments`, left out where there are none to follow), as the bell did.
+ * A Checks tab lists the live checks of every tool and a Comments tab the new comments (`comments`, left out where
+ * there are none to follow).
  * Renders nothing while the console is off.
  */
 export function MessageConsole({ comments }: { comments?: CommentNoticeProps } = {}) {
@@ -372,7 +366,7 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
   const store = useContext(ConsoleContext);
   const [open, setOpen] = useState(storedOpen);
   const [picked, setPicked] = useState(storedTab);
-  const tab: Tab = !store?.checks || (picked === "comments" && !comments) ? "messages" : picked;
+  const tab: Tab = picked === "comments" && !comments ? "messages" : picked;
   const fresh = comments?.notices.total ?? 0;
   const checks = useCheckCounts();
   const ids = useId();
@@ -414,72 +408,63 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
       className={`flex shrink-0 flex-col border-t border-slate-300 bg-white ${open ? "h-52 max-h-[40%]" : ""}`}
     >
       <div className="flex min-h-9 shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50 ps-3 pe-1 text-sm">
-        {store.checks ? (
-          <div role="tablist" aria-label={t("console.title")} className="-ms-2 flex items-center gap-1">
-            <button
-              type="button"
-              role="tab"
-              id={`${ids}-messages`}
-              aria-selected={tab === "messages"}
-              aria-controls={`${ids}-messages-panel`}
-              className={tabClass(tab === "messages")}
-              onClick={() => choose("messages")}
-            >
-              {t("console.title")}
-              <span className="rounded-full bg-slate-200 px-2 text-xs font-normal text-slate-700 tabular-nums">
-                {shown.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id={`${ids}-checks`}
-              data-tour="checks"
-              aria-selected={tab === "checks"}
-              aria-controls={`${ids}-checks-panel`}
-              aria-label={
-                problems > 0
-                  ? t("checks.menuCount", { errors: checks.errors, warnings: checks.warnings })
-                  : t("checks.menu")
-              }
-              className={tabClass(tab === "checks")}
-              onClick={() => choose("checks")}
-            >
-              {t("checks.menu")}
-              <span
-                className={`rounded-full px-2 text-xs font-normal tabular-nums ${checks.errors > 0 ? "bg-red-600 text-white" : checks.warnings > 0 ? "bg-amber-500 text-white" : "bg-slate-200 text-slate-700"}`}
-              >
-                {problems}
-              </span>
-            </button>
-            {comments && (
-              <button
-                type="button"
-                role="tab"
-                id={`${ids}-comments`}
-                aria-selected={tab === "comments"}
-                aria-controls={`${ids}-comments-panel`}
-                aria-label={fresh > 0 ? tn("comments.newCount", fresh) : t("console.comments")}
-                className={tabClass(tab === "comments")}
-                onClick={() => choose("comments")}
-              >
-                {t("console.comments")}
-                <span
-                  className={`rounded-full px-2 text-xs font-normal tabular-nums ${fresh > 0 ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-700"}`}
-                >
-                  {fresh > 99 ? "99+" : fresh}
-                </span>
-              </button>
-            )}
-          </div>
-        ) : (
-          <>
-            <h2 className="m-0 text-sm font-semibold">{t("console.title")}</h2>
-            <span className="rounded-full bg-slate-200 px-2 text-xs text-slate-700 tabular-nums">
+        <div role="tablist" aria-label={t("console.title")} className="-ms-2 flex items-center gap-1">
+          <button
+            type="button"
+            role="tab"
+            id={`${ids}-messages`}
+            aria-selected={tab === "messages"}
+            aria-controls={`${ids}-messages-panel`}
+            className={tabClass(tab === "messages")}
+            onClick={() => choose("messages")}
+          >
+            {t("console.title")}
+            <span className="rounded-full bg-slate-200 px-2 text-xs font-normal text-slate-700 tabular-nums">
               {shown.length}
             </span>
-          </>
-        )}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id={`${ids}-checks`}
+            data-tour="checks"
+            aria-selected={tab === "checks"}
+            aria-controls={`${ids}-checks-panel`}
+            aria-label={
+              problems > 0
+                ? t("checks.menuCount", { errors: checks.errors, warnings: checks.warnings })
+                : t("checks.menu")
+            }
+            className={tabClass(tab === "checks")}
+            onClick={() => choose("checks")}
+          >
+            {t("checks.menu")}
+            <span
+              className={`rounded-full px-2 text-xs font-normal tabular-nums ${checks.errors > 0 ? "bg-red-600 text-white" : checks.warnings > 0 ? "bg-amber-500 text-white" : "bg-slate-200 text-slate-700"}`}
+            >
+              {problems}
+            </span>
+          </button>
+          {comments && (
+            <button
+              type="button"
+              role="tab"
+              id={`${ids}-comments`}
+              aria-selected={tab === "comments"}
+              aria-controls={`${ids}-comments-panel`}
+              aria-label={fresh > 0 ? tn("comments.newCount", fresh) : t("console.comments")}
+              className={tabClass(tab === "comments")}
+              onClick={() => choose("comments")}
+            >
+              {t("console.comments")}
+              <span
+                className={`rounded-full px-2 text-xs font-normal tabular-nums ${fresh > 0 ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-700"}`}
+              >
+                {fresh > 99 ? "99+" : fresh}
+              </span>
+            </button>
+          )}
+        </div>
         <span className="flex-1" />
         {open && tab === "messages" && (
           <button
@@ -540,7 +525,7 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
       {open && tab === "messages" && (
         <ol
           ref={list}
-          {...(store.checks ? { id: `${ids}-messages-panel` } : {})}
+          id={`${ids}-messages-panel`}
           role="log"
           aria-live="polite"
           aria-label={t("console.title")}

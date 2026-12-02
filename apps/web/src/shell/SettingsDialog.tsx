@@ -182,18 +182,10 @@ export function SettingsDialog({
           <div className={`${group} mt-4`}>
             <Toggle
               label={t("settings.console")}
-              on={Boolean(preferences.messageConsole)}
+              on={preferences.messageConsole !== false}
               onChange={(v) => onChange({ messageConsole: v })}
             />
-            {preferences.messageConsole && (
-              <Toggle
-                label={t("settings.consoleChecks")}
-                about={t("settings.consoleChecks.about")}
-                on={Boolean(preferences.consoleChecks)}
-                onChange={(v) => onChange({ consoleChecks: v })}
-              />
-            )}
-            {preferences.messageConsole && (
+            {preferences.messageConsole !== false && (
               <div role="group" aria-label={t("settings.consoleKinds")}>
                 {CONSOLE_KINDS.map((k) => {
                   const kinds = preferences.consoleKinds ?? CONSOLE_KINDS;

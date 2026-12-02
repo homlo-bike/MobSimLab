@@ -407,13 +407,9 @@ export function WaterRouteEditor({
     zone: t("ferry.hint.zone"),
   };
   // With the message console on (App settings), the hint, start-up and errors are lines there instead.
-  const hintInConsole = useConsoleMessage("tool", tool.label, hints[mode]);
-  const startInConsole = useConsoleMessage(
-    "system",
-    tool.label,
-    !kits && !error ? t("ferry.starting") : null,
-  );
-  const errorInConsole = useConsoleMessage("error", tool.label, error);
+  useConsoleMessage("tool", tool.label, hints[mode]);
+  useConsoleMessage("system", tool.label, !kits && !error ? t("ferry.starting") : null);
+  useConsoleMessage("error", tool.label, error);
   const num = (v: string, min = 0) => Math.max(min, Number(v) || 0);
 
   const body = (
@@ -441,7 +437,6 @@ export function WaterRouteEditor({
           {t("ferry.zone")}
         </button>
       </div>
-      {!hintInConsole && <p className="text-xs text-slate-500">{hints[mode]}</p>}
       {mode === "zone" && (
         <div className="flex gap-2">
           <button
@@ -533,12 +528,6 @@ export function WaterRouteEditor({
           />
         </label>
       </div>
-      {error && !errorInConsole && (
-        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 text-red-900">
-          {error}
-        </p>
-      )}
-      {!kits && !error && !startInConsole && <p className="text-slate-500">{t("ferry.starting")}</p>}
       {view && view.legs.length > 0 && (
         <div className="grid grid-cols-2 gap-2" aria-label={t("kit.summary")}>
           <Stat label={t("kit.length")} value={fmtLen(view.length_m)} />

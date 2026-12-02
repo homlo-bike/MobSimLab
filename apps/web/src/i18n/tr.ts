@@ -102,8 +102,6 @@ export const tr: Messages = {
   "settings.existingRailways": "OpenStreetMap'teki mevcut demiryollarını göster",
   "settings.console": "Haritanın altında mesaj konsolu",
   "settings.consoleKinds": "Konsolun gösterdiği mesajlar",
-  "settings.consoleChecks": "Konsolda denetimler ve yorumlar",
-  "settings.consoleChecks.about": "Hatalar, uyarılar ve yeni yorumlar zil yerine konsol sekmelerinde",
   "console.kind.tool": "Araç bilgisi",
   "console.kind.tool.about": "Seçtiğiniz aracın nasıl kullanılacağı",
   "console.kind.suggestion": "Öneriler",

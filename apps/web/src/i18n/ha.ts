@@ -101,9 +101,6 @@ export const ha: Messages = {
   "settings.existingRailways": "Nuna layukan dogo da ake da su daga OpenStreetMap",
   "settings.console": "Na'urar saƙonni a ƙasan taswira",
   "settings.consoleKinds": "Saƙonnin da na'urar ke nunawa",
-  "settings.consoleChecks": "Bincike da sharhi a cikin na'urar saƙonni",
-  "settings.consoleChecks.about":
-    "Kurakurai, gargaɗi da sababbin sharhi a shafukan na'urar, maimakon ƙarƙashin ƙararrawa",
   "console.kind.tool": "Bayanin kayan aiki",
   "console.kind.tool.about": "Yadda ake amfani da kayan aikin da kuka zaɓa",
   "console.kind.suggestion": "Shawarwari",

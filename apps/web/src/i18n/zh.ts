@@ -99,8 +99,6 @@ export const zh: Messages = {
   "settings.existingRailways": "显示 OpenStreetMap 中的现有铁路",
   "settings.console": "地图下方的消息控制台",
   "settings.consoleKinds": "控制台显示的消息",
-  "settings.consoleChecks": "在控制台中显示检查和评论",
-  "settings.consoleChecks.about": "错误、警告和新评论显示在控制台标签页中，而不是铃铛下",
   "console.kind.tool": "工具说明",
   "console.kind.tool.about": "如何使用所选工具",
   "console.kind.suggestion": "建议",
