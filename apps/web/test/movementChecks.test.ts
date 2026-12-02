@@ -87,8 +87,6 @@ const PROJECTS: Project[] = [
       };
     },
     known: {
-      runsWholePeriod:
-        "the morning peak stops with a deadlock at 06:41:30 (trams 2 and 3 wait for each other at s153.1)",
       streetLegsRouted: "B1, B7, W1 and N1 have legs that could not be routed (saved with routing errors)",
     },
   },
