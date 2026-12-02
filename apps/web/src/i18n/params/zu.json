@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Ukukhetha uhlobo lwezokuthutha: imizuzu yokuya, ukusuka nokupaka imoto, ngohambo lwemoto ngalunye",
     "demand.transit.access_factor": "Ezokuthutha zomphakathi: ukuhamba ngezinyawo okude kakhulu kuya noma kusuka esitobhini, njengokuphindaphindwa kwendawo yesevisi yalolo hlobo",
     "demand.transit.transfer_max_m": "Ezokuthutha zomphakathi: ukuhamba ngezinyawo okude kakhulu phakathi kwezitobhi ezimbili zokushintsha",
+    "demand.transit.unserved_time_ratio": "Imiphumela: bala ipheya njengesiphathwe kabi uma izithuthi zomphakathi zithatha ngaphezu kwalezi zikhathi zesikhathi semoto",
     "demand.cycle.factor.track": "Indawo yesevisi: imitha eyodwa endleleni yamabhayisikili ehlukanisiwe ibalwa njengale ngxenye yemitha eyodwa emgwaqweni ojwayelekile",
     "demand.cycle.factor.lane": "Indawo yesevisi: imitha eyodwa emzileni wamabhayisikili opendiwe ibalwa njengale ngxenye yemitha eyodwa emgwaqweni ojwayelekile",
     "demand.cycle.factor.busy_road": "Indawo yesevisi: imitha eyodwa emgwaqweni ominyene ngaphandle komzila wamabhayisikili ibalwa njengale ngxenye yemitha eyodwa emgwaqweni ojwayelekile",

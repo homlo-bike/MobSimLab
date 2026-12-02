@@ -461,6 +461,15 @@ export const economicsTr = {
   "dem.col.busiest": "Günün en yoğun kesimi",
   "dem.busiestStops": "En yoğun duraklar",
   "dem.desire": "Başlıca toplu taşıma istek hatları",
+  "dem.unserved": "Toplu taşımanın kötü hizmet verdiği yolculuklar",
+  "dem.unservedIntro":
+    "Sabah zirvesinde toplu taşımanın arabadan {ratio} kattan fazla uzun sürdüğü ya da hiç yolu olmadığı, en çok araba ve toplu taşıma yolculuğu olan bölge çiftleri. Oradaki yeni ya da daha doğrudan bir hat yolcu kazanabilir.",
+  "dem.col.tripsWeekday": "Hafta içi yolculuk",
+  "dem.col.ptVsCar": "Toplu taşıma ile araba",
+  "dem.ptVsCarMin": "{pt} / {car} dk",
+  "dem.noPath": "yol yok, araba {car} dk",
+  "dem.unservedNone":
+    "Yolculuk olan tüm bölge çiftleri arasında toplu taşıma en çok arabanın {ratio} katı sürüyor.",
   "dem.roads":
     "Yollar: {links} cadde kesimi otomobil trafiği taşıyor; {crowded} tanesi bir dönemde kapasitesinin %90'ına ulaşıyor.",
   "dem.downloadOmx": "Yolculuk matrislerini indir (OMX)",
