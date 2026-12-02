@@ -23,7 +23,7 @@ import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
 import type { LineView, Mode, PointKind, VehicleProfile } from "./types";
-import type { FitProblem } from "../depots/model";
+import { AUTO_DEPOT, type FitProblem } from "../depots/model";
 import { withUnit } from "../../i18n/units";
 
 const KINDS: { id: PointKind; label: MessageKey; title: MessageKey }[] = [
@@ -119,6 +119,8 @@ interface Props {
   showDepot: boolean;
   /** The shared road depot the line uses, or null. */
   depotId?: string | null;
+  /** The depot is chosen automatically (the closest one the vehicle fits). */
+  depotAuto?: boolean;
   /** The project's road depots, with why the line cannot use one (null: it can). */
   depots?: { id: string; name: string; problem: FitProblem }[];
   /** Length of the line's vehicle, m, named when no depot slot fits it. */
@@ -588,10 +590,16 @@ export function LinePanel(props: Props) {
             <label className="flex items-center gap-2">
               <span className="w-20">{t("depot.line.depot")}</span>
               <select
-                value={props.depotId ?? ""}
+                value={props.depotAuto ? AUTO_DEPOT : (props.depotId ?? "")}
                 onChange={(e) => a.chooseDepot(e.target.value || null)}
                 className="min-w-0 flex-1 rounded border border-slate-300 p-0.5"
               >
+                <option value={AUTO_DEPOT}>
+                  {t("depot.line.auto")}
+                  {props.depotAuto && props.depotId
+                    ? `: ${(props.depots ?? []).find((d) => d.id === props.depotId)?.name ?? ""}`
+                    : ""}
+                </option>
                 <option value="">{t("depot.line.none")}</option>
                 {(props.depots ?? []).map((d) => (
                   <option key={d.id} value={d.id} disabled={d.problem !== null && d.id !== props.depotId}>

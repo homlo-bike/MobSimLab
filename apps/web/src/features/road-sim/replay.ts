@@ -1,6 +1,7 @@
 /**
  * The replay of a road run on the map (FR-SIM-06: play, pause, reset, speed; read-only): where each street
- * line vehicle is at a moment, from the worker's tracks (`pack_replay`), drawn as a dot coloured by what it is
+ * line vehicle is at a moment, from the worker's tracks (`pack_replay`), drawn as a dot zoomed out and to scale
+ * zoomed in (its line's vehicle length and width, turned to its heading), coloured by what it is
  * doing (Project preferences → Visuals): in service on time, late or very late, out of service on the street,
  * or parked in its depot. Between two frames the position is interpolated, through the points it passed (`via`)
  * where the replay has them; a vehicle not yet out stands at its
@@ -14,7 +15,45 @@ import type { VehicleState, VehicleVisuals } from "../../workspace/preferences";
 import type { Replay } from "./types";
 
 const SRC = "road-replay";
-export const REPLAY_LAYERS = { body: "road-replay-body", label: "road-replay-label" } as const;
+export const REPLAY_LAYERS = {
+  body: "road-replay-body",
+  shape: "road-replay-shape",
+  outline: "road-replay-outline",
+  label: "road-replay-label",
+} as const;
+
+/** From this zoom each vehicle is drawn to scale (its length and width, turned to its heading), not as a dot. */
+export const TO_SCALE_ZOOM = 15.5;
+
+/** Size of a vehicle whose line gives none (a replay made before sizes were recorded), m, by mode. */
+const DEFAULT_SIZE: Record<string, [number, number]> = {
+  bus: [12, 2.55],
+  trolleybus: [12, 2.55],
+  brt: [18, 2.55],
+  intercity: [12.5, 2.55],
+  tram: [30, 2.65],
+};
+
+/**
+ * Purpose: the outline of a vehicle of `length` × `width` m whose front is at `front` and which heads `heading`
+ * degrees (compass: 0 north, clockwise), as a closed ring of [lon, lat]. SUMO places a vehicle by its front.
+ */
+export function vehicleRing(front: LonLat, heading: number, length: number, width: number): LonLat[] {
+  const h = (heading * Math.PI) / 180;
+  // Unit vectors along the vehicle (forward) and across it (to its right), east and north in metres.
+  const [fx, fy] = [Math.sin(h), Math.cos(h)];
+  const [rx, ry] = [fy, -fx];
+  const mLat = 1 / 111_320;
+  const mLon = mLat / Math.max(0.01, Math.cos((front[1] * Math.PI) / 180));
+  const at = (along: number, across: number): LonLat => [
+    front[0] + (fx * along + rx * across) * mLon,
+    front[1] + (fy * along + ry * across) * mLat,
+  ];
+  const w = width / 2;
+  // A slightly narrowed nose shows which way the vehicle faces.
+  const ring = [at(0, -w * 0.8), at(0, w * 0.8), at(-0.4, w), at(-length, w), at(-length, -w), at(-0.4, -w)];
+  return [...ring, ring[0]!];
+}
 
 /** Where one vehicle is at a moment. */
 export interface VehicleAt {
@@ -172,22 +211,36 @@ export function hasServiceTimes(r: Replay): boolean {
 export function replayGeoJson(r: Replay, t: number, visuals: VehicleVisuals) {
   const color = new Map(r.lines.map((l) => [l.index, l.color]));
   const name = new Map(r.lines.map((l) => [l.index, l.name]));
+  const size = new Map(
+    r.lines.map((l) => {
+      const d = DEFAULT_SIZE[l.mode] ?? DEFAULT_SIZE.bus!;
+      return [l.index, [l.length_m ?? d[0], l.width_m ?? d[1]] as const];
+    }),
+  );
   return {
     type: "FeatureCollection" as const,
-    features: vehiclesAt(r, t).map((v) => {
+    features: vehiclesAt(r, t).flatMap((v) => {
       const state = vehicleState(v, visuals);
-      return {
-        type: "Feature" as const,
-        properties: {
-          id: v.id,
-          color: state ? visuals.colors[state] : (color.get(v.line) ?? "#d2392c"),
-          state: state ?? "line",
-          heading: v.heading,
-          parked: v.parked,
-          label: `${name.get(v.line) ?? ""} ${v.number}`.trim(),
-        },
-        geometry: { type: "Point" as const, coordinates: v.lonlat },
+      const properties = {
+        id: v.id,
+        color: state ? visuals.colors[state] : (color.get(v.line) ?? "#d2392c"),
+        state: state ?? "line",
+        heading: v.heading,
+        parked: v.parked,
+        label: `${name.get(v.line) ?? ""} ${v.number}`.trim(),
       };
+      const [length, width] = size.get(v.line) ?? DEFAULT_SIZE.bus!;
+      return [
+        { type: "Feature" as const, properties, geometry: { type: "Point" as const, coordinates: v.lonlat } },
+        {
+          type: "Feature" as const,
+          properties,
+          geometry: {
+            type: "Polygon" as const,
+            coordinates: [vehicleRing(v.lonlat, v.heading, length, width)],
+          },
+        },
+      ];
     }),
   };
 }
@@ -196,11 +249,35 @@ export function replayGeoJson(r: Replay, t: number, visuals: VehicleVisuals) {
 export function ensureReplayLayers(map: MapLibreMap) {
   if (!map.getSource(SRC))
     map.addSource(SRC, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  if (!map.getLayer(REPLAY_LAYERS.shape))
+    map.addLayer({
+      id: REPLAY_LAYERS.shape,
+      type: "fill",
+      source: SRC,
+      minzoom: TO_SCALE_ZOOM,
+      filter: ["==", ["geometry-type"], "Polygon"],
+      paint: {
+        "fill-color": ["get", "color"],
+        "fill-opacity": ["match", ["get", "state"], "line", ["case", ["get", "parked"], 0.45, 1], 1],
+      },
+    });
+  if (!map.getLayer(REPLAY_LAYERS.outline))
+    map.addLayer({
+      id: REPLAY_LAYERS.outline,
+      type: "line",
+      source: SRC,
+      minzoom: TO_SCALE_ZOOM,
+      filter: ["==", ["geometry-type"], "Polygon"],
+      paint: { "line-color": "#ffffff", "line-width": 1 },
+    });
   if (!map.getLayer(REPLAY_LAYERS.body))
     map.addLayer({
       id: REPLAY_LAYERS.body,
       type: "circle",
       source: SRC,
+      // A dot while zoomed out; to scale (above) from TO_SCALE_ZOOM.
+      maxzoom: TO_SCALE_ZOOM,
+      filter: ["==", ["geometry-type"], "Point"],
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 3, 16, 7, 19, 12],
         "circle-color": ["get", "color"],
@@ -215,7 +292,7 @@ export function ensureReplayLayers(map: MapLibreMap) {
       type: "symbol",
       source: SRC,
       minzoom: 15,
-      filter: ["!", ["get", "parked"]],
+      filter: ["all", ["==", ["geometry-type"], "Point"], ["!", ["get", "parked"]]],
       layout: {
         "text-field": ["get", "label"],
         "text-size": 11,

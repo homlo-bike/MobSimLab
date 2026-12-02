@@ -114,6 +114,7 @@ export const depotsUz = {
   "depot.fit.size": "bu transportga mos joy yo'q",
   "depot.line.depot": "Park",
   "depot.line.none": "Parksiz",
+  "depot.line.auto": "Avtomatik (eng yaqin depo)",
   "depot.line.gone": "Bu yo'nalish foydalangan park o'chirildi.",
   "depot.line.noDepots": "Hali parklar yo'q. Park vositasida bittasini chizing.",
 } satisfies DepotsMessages;

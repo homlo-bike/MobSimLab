@@ -109,6 +109,7 @@ export const depotsYo = {
   "depot.fit.size": "kò sí àyè tó bá ọkọ̀ yìí mu",
   "depot.line.depot": "Ibùdó",
   "depot.line.none": "Kò sí ibùdó",
+  "depot.line.auto": "Aládàáṣe (ibùdó tó súnmọ́ jùlọ)",
   "depot.line.gone": "A ti pa ibùdó tí ọ̀nà yìí ń lò rẹ́.",
   "depot.line.noDepots": "Kò sí ibùdó kankan síbẹ̀. Ya ọ̀kan nínú irinṣẹ́ ibùdó.",
 } satisfies DepotsMessages;

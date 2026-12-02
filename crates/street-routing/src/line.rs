@@ -160,6 +160,9 @@ pub struct LegView {
     pub to: u32,
     /// Polyline in degrees; a straight line when the leg failed.
     pub coords: Vec<[f64; 2]>,
+    /// The same route in the lane the vehicle drives in (the kerb-side lane of its direction), for drawing at
+    /// street level; empty when the leg failed.
+    pub lane_coords: Vec<[f64; 2]>,
     /// Length in metres.
     pub length_m: f64,
     /// Running time in seconds, including the expected delay in main-road traffic and the
@@ -938,7 +941,8 @@ impl StreetLine {
         street
     }
 
-    /// Bus bay rectangle beside the kerb for a stop, centred on the stop along the street.
+    /// The stop's waiting area on the sidewalk beside the kerb, as long as the vehicle plus 3 m and
+    /// centred on the stop along the street; the vehicle itself stops in the kerb-side lane next to it.
     fn bay(&self, g: &RoadGraph, p: &RoutePoint) -> Option<Vec<[f64; 2]>> {
         let a = p.anchor.filter(|_| p.kind.is_stop())?;
         let arc = &g.arcs[a.arc as usize];
@@ -952,8 +956,9 @@ impl StreetLine {
         };
         let (nx, ny) = (-uy * sign, ux * sign);
         let half = (self.profile.length_m + 3.0) / 2.0;
-        let outer = seg.width_m / 2.0;
-        let inner = (outer - 3.0).max(0.5);
+        // From the kerb (half the carriageway from the centreline) to `SIDEWALK_STOP_M` onto the sidewalk.
+        let inner = seg.width_m / 2.0;
+        let outer = inner + SIDEWALK_STOP_M;
         let corner = |along: f64, off: f64| {
             let (lon, lat) = g
                 .proj
@@ -1224,6 +1229,11 @@ impl StreetLine {
                         Some(p) => to_lonlat(g, &p.xy),
                         None => vec![points[i].lonlat, points[j].lonlat],
                     };
+                    let lane_coords = l
+                        .path
+                        .as_ref()
+                        .map(|p| to_lonlat(g, &lane_line(g, p, self.rules.traffic_side)))
+                        .unwrap_or_default();
                     let mut ways: Vec<i64> = Vec::new();
                     for a in l.path.iter().flat_map(|p| &p.arcs) {
                         let w = g.arcs[*a as usize].way;
@@ -1253,6 +1263,7 @@ impl StreetLine {
                         from: self.points[i].id,
                         to: self.points[j].id,
                         coords,
+                        lane_coords,
                         length_m: l.path.as_ref().map_or(0.0, |p| p.length_m),
                         time_s: l.path.as_ref().map_or(0.0, |p| p.time_s) + crossing_wait_s,
                         crossing_wait_s,
@@ -1524,6 +1535,90 @@ impl Leg {
             message: None,
         }
     }
+}
+
+/// Depth of a stop's waiting area on the sidewalk, from the kerb, m.
+const SIDEWALK_STOP_M: f64 = 2.5;
+
+/// Width of a traffic lane where OSM gives no lane count, m.
+const LANE_M: f64 = 3.25;
+
+/// Purpose: how far the middle of the kerb-side lane of an arc's direction is from the street's centreline,
+/// m: on a two-way street the kerb lane of its half, on a one-way street the kerb lane of the whole width.
+fn kerb_lane_offset(g: &RoadGraph, arc: u32) -> f64 {
+    let a = &g.arcs[arc as usize];
+    let seg = &g.segments[a.segment as usize];
+    let two_way = seg.fwd.is_some() && seg.bwd.is_some();
+    let half = seg.width_m / 2.0;
+    let side = if two_way { half } else { seg.width_m };
+    let lane = LANE_M.min(side);
+    // From the centreline to the kerb, less half a lane.
+    (half - lane / 2.0).max(0.0)
+}
+
+/// Purpose: a path's polyline moved, arc by arc, into the kerb-side lane of the direction driven (right of
+/// travel in right-hand traffic, left in left-hand traffic), corners joined where the moved lines meet.
+/// Output: points in local metres, as many as the path's.
+pub(crate) fn lane_line(g: &RoadGraph, p: &Path, side: TrafficSide) -> Vec<(f64, f64)> {
+    let xy = &p.xy;
+    if xy.len() < 2 || p.arcs.len() + 1 != xy.len() {
+        return xy.clone();
+    }
+    let sign = match side {
+        TrafficSide::Right => 1.0,
+        TrafficSide::Left => -1.0,
+    };
+    // Each piece moved sideways: start, end, and its direction (None for a piece with no length).
+    let pieces: Vec<((f64, f64), (f64, f64), Option<(f64, f64)>)> = (0..p.arcs.len())
+        .map(|k| {
+            let (a, b) = (xy[k], xy[k + 1]);
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            let len = dx.hypot(dy);
+            if len < 1e-6 {
+                return (a, b, None);
+            }
+            let (ux, uy) = (dx / len, dy / len);
+            // Right of travel is (uy, -ux).
+            let off = kerb_lane_offset(g, p.arcs[k]) * sign;
+            let (nx, ny) = (uy * off, -ux * off);
+            ((a.0 + nx, a.1 + ny), (b.0 + nx, b.1 + ny), Some((ux, uy)))
+        })
+        .collect();
+    let mut out = Vec::with_capacity(xy.len());
+    for i in 0..xy.len() {
+        let before = i.checked_sub(1).map(|k| pieces[k]);
+        let after = pieces.get(i).copied();
+        let at = match (before, after) {
+            (Some(b), Some(a)) => match (b.2, a.2) {
+                (Some(u), Some(v)) => {
+                    // Where the two moved lines cross; the middle of their ends when they are about parallel
+                    // or cross far away (a sharp turn).
+                    let mid = ((b.1 .0 + a.0 .0) / 2.0, (b.1 .1 + a.0 .1) / 2.0);
+                    let cross = u.0 * v.1 - u.1 * v.0;
+                    if cross.abs() < 0.05 {
+                        mid
+                    } else {
+                        let (wx, wy) = (a.0 .0 - b.1 .0, a.0 .1 - b.1 .1);
+                        let t = (wx * v.1 - wy * v.0) / cross;
+                        let q = (b.1 .0 + u.0 * t, b.1 .1 + u.1 * t);
+                        if (q.0 - xy[i].0).hypot(q.1 - xy[i].1) > 15.0 {
+                            mid
+                        } else {
+                            q
+                        }
+                    }
+                }
+                (Some(_), None) => b.1,
+                (None, Some(_)) => a.0,
+                (None, None) => xy[i],
+            },
+            (Some(b), None) => b.1,
+            (None, Some(a)) => a.0,
+            (None, None) => xy[i],
+        };
+        out.push(at);
+    }
+    out
 }
 
 fn to_lonlat(g: &RoadGraph, xy: &[(f64, f64)]) -> Vec<[f64; 2]> {

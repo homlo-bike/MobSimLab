@@ -109,6 +109,7 @@ export const depotsVi = {
   "depot.fit.size": "không có chỗ đỗ nào vừa xe này",
   "depot.line.depot": "Bãi đỗ",
   "depot.line.none": "Không có bãi đỗ",
+  "depot.line.auto": "Tự động (bãi xe gần nhất)",
   "depot.line.gone": "Bãi đỗ tuyến này dùng đã bị xóa.",
   "depot.line.noDepots": "Chưa có bãi đỗ nào. Hãy vẽ một bãi trong công cụ bãi đỗ.",
 } satisfies DepotsMessages;

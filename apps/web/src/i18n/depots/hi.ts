@@ -111,6 +111,7 @@ export const depotsHi = {
   "depot.fit.size": "इस वाहन के लिए कोई स्लॉट उपयुक्त नहीं",
   "depot.line.depot": "डिपो",
   "depot.line.none": "कोई डिपो नहीं",
+  "depot.line.auto": "स्वचालित (निकटतम डिपो)",
   "depot.line.gone": "इस लाइन का डिपो हटा दिया गया।",
   "depot.line.noDepots": "अभी कोई डिपो नहीं। डिपो टूल में एक बनाएँ।",
 } satisfies DepotsMessages;
