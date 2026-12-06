@@ -1719,4 +1719,63 @@ export const editorsEs = {
   "rail.landToBuy": "Requiere comprar suelo",
   "rail.landToBuyHint":
     "La vía discurre fuera de las vías públicas: las tablas de costes suman el suelo a lo largo de ella (no en túneles ni puentes) y bajo las estaciones que alcanza en superficie, con indemnización por las edificaciones.",
+  "suggest.open": "Sugerir líneas",
+  "suggest.title": "Sugerir líneas de autobús",
+  "suggest.intro":
+    "Esboza líneas donde muchos viajes no tienen buen transporte público, para los autobuses que puede operar. Las líneas que dibujó quedan como están.",
+  "suggest.mode": "Modo",
+  "suggest.buses": "Autobuses en servicio",
+  "suggest.maxLines": "Máximo de líneas (0: sin límite)",
+  "suggest.headway": "Intervalo de la opción más frecuente (min)",
+  "suggest.walk": "Caminata hasta una parada (m)",
+  "suggest.run": "Sugerir",
+  "suggest.close": "Cerrar",
+  "suggest.loadingDemand": "Leyendo la última ejecución de demanda…",
+  "suggest.loadingPeople": "Cargando dónde vive la gente…",
+  "suggest.computing": "Esbozando líneas…",
+  "suggest.fromDemand":
+    "De la ejecución de demanda del {date}: viajes entre zonas que el transporte público atiende mal.",
+  "suggest.fromEstimate":
+    "Estimación sin calibrar: no hay ninguna ejecución de demanda terminada con centros de zona, así que los viajes se reparten desde donde vive la gente en {area}. Una ejecución de demanda (sección Demanda) da mejores esbozos.",
+  "suggest.areaProject": "el área del proyecto",
+  "suggest.areaView": "la vista del mapa",
+  "suggest.noArea": "No hay área que mirar: dibuje el área del proyecto o mueva el mapa.",
+  "suggest.tooLarge":
+    "El área es demasiado grande para una estimación (más de {km} km de ancho). Acérquese o dibuje un área de proyecto más pequeña.",
+  "suggest.popLoading":
+    "Los datos de población de {countries} aún se están descargando en el servidor. Inténtelo de nuevo en unos minutos.",
+  "suggest.popUnavailable":
+    "No hay datos de población para esta área: {reason}. Importe una capa de población en SIG › Población.",
+  "suggest.problem.noTrips":
+    "No hay viajes que atender: la ejecución de demanda no lista viajes mal atendidos por el transporte público, o nadie vive en el área.",
+  "suggest.problem.noCandidates":
+    "No se puede dibujar ninguna línea: los viajes más fuertes miden menos de {km} km, o una línea por ellos sería demasiado sinuosa.",
+  "suggest.problem.fewBuses":
+    "Incluso la línea esbozada más corta necesita más autobuses de los fijados. Permita más autobuses o un intervalo más largo.",
+  "suggest.problem.weakLines":
+    "Demasiada poca demanda para una línea que valga la pena: algunas líneas esbozadas atienden menos de {min} viajes por hora-autobús y se omiten.",
+  "suggest.served": "{trips} viajes por día laborable ya los atienden sus líneas y se omiten.",
+  "suggest.kind.frequent": "Líneas frecuentes",
+  "suggest.kind.balanced": "Equilibrada",
+  "suggest.kind.coverage": "Cobertura amplia",
+  "suggest.optionLine": "{lines} líneas · cada {headway} min · {buses} autobuses",
+  "suggest.trips":
+    "Viajes atendidos por día laborable: {direct} directos, {change} con un transbordo ({share} % de todos los viajes)",
+  "suggest.people": "Personas a distancia a pie de una parada: {people}",
+  "suggest.productivity": "{rate} viajes por hora-autobús · {hours} horas-autobús por día laborable",
+  "suggest.cost": "Coste de operación de unos {cost} US$ al año (tasa de la biblioteca, PPA 2023)",
+  "suggest.show": "Mostrar en el mapa",
+  "suggest.shown": "En el mapa",
+  "suggest.addAll": "Añadir estas líneas",
+  "suggest.add": "Añadir",
+  "suggest.lineRow": "{km} km · {stops} paradas · {buses} autobuses · {trips} viajes",
+  "suggest.lineName": "Línea sugerida {n}",
+  "suggest.added":
+    "Se añadieron {n} líneas, trazadas por las calles. Abra una línea para mover paradas y cambiarla como cualquier línea; su ruta se vuelve a calcular con sus configuraciones de calles.",
+  "suggest.estimateNote":
+    "Las longitudes y los autobuses son estimaciones con tramos rectos entre paradas; se calculan sobre las calles cuando la línea se traza.",
+  "suggest.routing": "Trazando las líneas añadidas por las calles… {done} de {count}",
+  "suggest.notRouted":
+    "{name}: no se encontró una ruta completa por las calles. Abra la línea y mueva sus paradas rojas a calles que el autobús pueda usar.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

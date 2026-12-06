@@ -343,7 +343,8 @@
     "7b28c03a": "avaliação: verificação dos passageiros",
     "f09e4e51": "passageiros da simulação da procura: linhas cujo horário mudou desde a simulação",
     "7cec7f07": "custo de construção: compra de terrenos e imóveis",
-    "812b3bb1": "Resultados: viagens mal atendidas pelo transporte público"
+    "812b3bb1": "Resultados: viagens mal atendidas pelo transporte público",
+    "cdd1449a": "sugestões de linhas"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1221,6 +1222,14 @@
     "550e8adf": "Em linhas curtas um quarteirão é grande parte da distância em linha reta e a razão diz pouco; a verificação ignora terminais a menos de cerca de 1 km.",
     "d1992e1b": "De porta a porta no pico da manhã: caminhada, espera e viagem no transporte público contra o tempo de carro em fluxo livre. O transporte público costuma ser chamado competitivo até cerca de 1,5 vez o tempo do carro e ruim acima de cerca de 2 vezes; pares sem nenhuma rota de transporte público são sempre listados.",
     "710045f0": "Nastasi et al. 2020 (tabela 2, equação 2) ajustam o nível de exposição sonora de cada passagem de ferry à velocidade: +20.97 log10(v / 3.9 m/s) dB (erro padrão 5.78 dB), com ferries que passavam entre 2.5 e 4.8 m/s. Uma fonte pontual que se move à velocidade v dá uma exposição igual à sua potência sonora menos 10 log10 v, pelo que a potência sonora do próprio navio sobe com 20.97 + 10 = 30.97 log10 v. Baixo e alto são o coeficiente mais ou menos o seu erro padrão. O motor de cálculo limita a velocidade aos 2.5 a 4.8 m/s medidos em vez de extrapolar.",
-    "0c2a770a": "A potência sonora do ferry em navegação é convertida a partir da fonte linear de Livorno a 5 nós (2.57 m/s), o limite de velocidade do porto que o primeiro artigo supõe, pelo que a correção de velocidade é zero a essa velocidade."
+    "0c2a770a": "A potência sonora do ferry em navegação é convertida a partir da fonte linear de Livorno a 5 nós (2.57 m/s), o limite de velocidade do porto que o primeiro artigo supõe, pelo que a correção de velocidade é zero a essa velocidade.",
+    "2e4493d0": "Os autocarros urbanos circulam ao longo do dia com cerca de um quarto dos lugares ocupados: quase cheios no pico no sentido carregado, quase vazios fora do pico e nas pontas da linha.",
+    "eccd1a42": "A EN 15663 conta 75 kg por passageiro em pé nas massas de referência de veículos carregados.",
+    "3e0937ce": "Os autocarros urbanos circulam a cerca de 20–25 km/h entre paragens em tráfego misto (cerca de 15 km/h com paragens); o tempo em cada paragem soma-se. Os esboços usam-no até a linha ser traçada pelas ruas, que dão a cada rua a sua velocidade.",
+    "3890140e": "As redes de ruas tornam as viagens cerca de 1,2–1,3 vezes a distância em linha reta em cidades em grelha, e mais onde as ruas serpenteiam ou rios e ferrovias as cortam. Os esboços vão em linha reta de paragem a paragem, por isso o seu tempo usa este fator.",
+    "bf0ff1db": "Os passageiros pesam um transbordo como 10–15 minutos extra de viagem, por isso menos viagens entre dois lugares são feitas de autocarro quando exigem transbordo. Contá-las como 0,6 de uma direta favorece linhas diretas sem ignorar redes bem ligadas.",
+    "0dca3d50": "Os operadores revêem linhas de autocarro abaixo de cerca de 15–25 entradas por hora-veículo. Um esboço conta todas as viagens de carro e transporte público entre os lugares que serve, das quais só uma parte apanharia o autocarro, por isso o limiar é baixo.",
+    "329d59b1": "As pessoas fazem cerca de 3 viagens por dia útil, cerca de metade de carro ou transporte público nas cidades; as viagens a pé e de bicicleta são curtas demais para uma linha de autocarro. Só é usado se nenhuma simulação de procura der as viagens.",
+    "12400765": "Um modelo gravitacional distribui as viagens de cada lugar pelos outros segundo os seus habitantes e exp(−distância / alcance). As viagens motorizadas urbanas têm em média 5–8 km; um alcance de 3 km põe a maioria abaixo de 10 km. Só é usado se nenhuma simulação de procura der as viagens."
   }
 }

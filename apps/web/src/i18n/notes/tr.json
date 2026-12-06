@@ -343,7 +343,8 @@
     "7b28c03a": "değerlendirme: yolcu sayısı kontrolü",
     "f09e4e51": "talep çalıştırması yolcu sayısı: çalıştırmadan beri tarifesi değişen hatlar",
     "7cec7f07": "inşaat maliyeti: arazi ve mülk satın alma",
-    "812b3bb1": "Sonuçlar: toplu taşımanın kötü hizmet verdiği yolculuklar"
+    "812b3bb1": "Sonuçlar: toplu taşımanın kötü hizmet verdiği yolculuklar",
+    "cdd1449a": "hat önerileri"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1221,6 +1222,14 @@
     "550e8adf": "Kısa hatlarda bir yapı adası kuş uçuşu mesafenin büyük bir kısmıdır, bu yüzden oran pek bir şey söylemez; denetim yaklaşık 1 km'den yakın son durakları atlar.",
     "d1992e1b": "Sabah zirvesinde kapıdan kapıya: toplu taşımada yürüme, bekleme ve yolculuk süresi, serbest akıştaki araba süresine karşı. Toplu taşıma genelde araba süresinin yaklaşık 1,5 katına kadar rekabetçi, yaklaşık 2 katından sonra kötü sayılır; hiç toplu taşıma yolu olmayan çiftler her zaman listelenir.",
     "710045f0": "Nastasi vd. 2020 (Tablo 2, Denklem 2) her feribot geçişinin ses maruziyet düzeyini hıza göre uydurur: +20.97 log10(v / 3.9 m/s) dB (standart hata 5.78 dB); veriler 2.5 ile 4.8 m/s arasında geçen feribotlardan gelir. v hızıyla hareket eden bir nokta kaynak, ses gücü eksi 10 log10 v kadar maruziyet verir; bu nedenle geminin kendi ses gücü 20.97 + 10 = 30.97 log10 v ile artar. Düşük ve yüksek değerler, katsayı artı veya eksi standart hatasıdır. Motor, ekstrapolasyon yapmak yerine hızı ölçülen 2.5–4.8 m/s aralığıyla sınırlar.",
-    "0c2a770a": "Seyirdeki feribotun ses gücü, Livorno çizgi kaynağından 5 knotta (2.57 m/s) dönüştürülür; bu, ilk makalenin varsaydığı liman hız sınırıdır, bu yüzden hız düzeltmesi bu hızda sıfırdır."
+    "0c2a770a": "Seyirdeki feribotun ses gücü, Livorno çizgi kaynağından 5 knotta (2.57 m/s) dönüştürülür; bu, ilk makalenin varsaydığı liman hız sınırıdır, bu yüzden hız düzeltmesi bu hızda sıfırdır.",
+    "2e4493d0": "Şehir otobüsleri gün boyunca yerlerinin yaklaşık dörtte biri dolu olarak çalışır: zirvede yoğun yönde neredeyse dolu, zirve dışında ve hat uçlarında neredeyse boş.",
+    "eccd1a42": "EN 15663, yüklü araçların referans kütlelerinde ayakta yolcu başına 75 kg sayar.",
+    "3e0937ce": "Şehir otobüsleri karışık trafikte duraklar arasında yaklaşık 20–25 km/sa gider (duraklarla yaklaşık 15 km/sa); her duraktaki bekleme buna eklenir. Taslaklar, hat sokaklarda güzergâhlandırılıp her sokağa kendi hızı verilene kadar bunu kullanır.",
+    "3890140e": "Sokak ağları ızgara düzenli şehirlerde yolculukları düz mesafenin yaklaşık 1,2–1,3 katı yapar; sokakların kıvrıldığı ya da nehir ve demiryollarının böldüğü yerlerde daha fazla. Taslaklar duraktan durağa düz gittiği için seyir süreleri bu katsayıyı kullanır.",
+    "bf0ff1db": "Yolcular bir aktarmayı 10–15 dakikalık ek yolculuk gibi tartar; bu yüzden aktarma gerektiğinde iki yer arasındaki yolculukların daha azı otobüsle yapılır. Böyle bir yolculuğu aktarmasız olanın 0,6'sı saymak, iyi bağlantılı ağları göz ardı etmeden doğrudan hatları öne çıkarır.",
+    "0dca3d50": "İşletmeler araç-saat başına yaklaşık 15–25 binişin altındaki otobüs hatlarını gözden geçirir. Bir taslak, hizmet verdiği yerler arasındaki tüm araba ve toplu taşıma yolculuklarını sayar; bunların yalnızca bir kısmı otobüse binerdi, bu yüzden eşik düşük tutulur.",
+    "329d59b1": "İnsanlar hafta içi yaklaşık 3 yolculuk yapar; şehirlerde bunların kabaca yarısı araba ya da toplu taşımayla yapılır; yürüme ve bisiklet yolculukları bir otobüs hattı için çok kısadır. Yalnızca hiçbir talep çalıştırması yolculukları vermediğinde kullanılır.",
+    "12400765": "Bir çekim modeli her yerin yolculuklarını diğerlerine nüfuslarına ve exp(−mesafe / erim) değerine göre dağıtır. Kentsel motorlu yolculuklar ortalama 5–8 km'dir; 3 km erim, yolculukların çoğunu 10 km'nin altında tutar. Yalnızca hiçbir talep çalıştırması yolculukları vermediğinde kullanılır."
   }
 }

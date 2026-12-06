@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "이용객 수: 빈도 탄력성 (노선의 운행 횟수 변화에 따른 이용객 변화)",
     "cost.land.width_double_m": "토지·부동산 매입: 복선을 따라 매입하는 토지의 폭",
     "cost.land.width_single_m": "토지·부동산 매입: 단선을 따라 매입하는 토지의 폭",
-    "cost.land.compensation_share": "토지·부동산 매입: 토지 가치에 더하는 건물 및 기타 보상"
+    "cost.land.compensation_share": "토지·부동산 매입: 토지 가치에 더하는 건물 및 기타 보상",
+    "road.passenger_load_share": "도로 시뮬레이션: 차량 정원 중 평균적으로 차 있는 비율, 운행 질량 계산용",
+    "road.passenger_mass_kg": "도로 시뮬레이션: 승객 1명의 질량",
+    "analysis.suggest_speed_kmh": "노선 제안: 노선 초안 버스의 정류장 간 속도",
+    "analysis.suggest_detour": "노선 제안: 노선 초안의 도로 길이 대 직선 길이",
+    "analysis.suggest_transfer_weight": "노선 제안: 1회 환승 통행을 직통 통행 대비 얼마로 셀지",
+    "analysis.suggest_min_trips_per_bus_hour": "노선 제안: 노선 초안을 그리기 위한 버스-시간당 최소 통행",
+    "analysis.suggest_trips_per_person": "수요 분석이 없을 때 노선 제안: 주민 1명의 평일 동력 통행 수",
+    "analysis.suggest_reach_m": "수요 분석이 없을 때 노선 제안: 두 곳 사이 통행이 약 3분의 1로 줄어드는 거리"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",
@@ -765,6 +773,7 @@
     "t CO2e per station": "역당 t CO2e",
     "kg CO2e per vehicle-km": "차량·km당 kg CO2e",
     "boardings per route-km a day": "하루 노선 km당 승차 수",
-    "boardings per vehicle a day": "하루 운행 차량당 승차 수"
+    "boardings per vehicle a day": "하루 운행 차량당 승차 수",
+    "trips/bus-hour": "통행/버스-시간"
   }
 }

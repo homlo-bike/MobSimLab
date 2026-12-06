@@ -343,7 +343,8 @@
     "7b28c03a": "Bewertung: Plausibilitätsprüfung der Fahrgastzahl",
     "f09e4e51": "Nachfragelauf-Fahrgastzahl: Linien, deren Fahrplan sich seit dem Lauf geändert hat",
     "7cec7f07": "Baukosten: Grund- und Immobilienerwerb",
-    "812b3bb1": "Ergebnisse: Fahrten, die der ÖPNV schlecht bedient"
+    "812b3bb1": "Ergebnisse: Fahrten, die der ÖPNV schlecht bedient",
+    "cdd1449a": "Linienvorschläge"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1221,6 +1222,14 @@
     "550e8adf": "Auf kurzen Linien ist ein Block ein großer Teil der Luftlinie, sodass das Verhältnis wenig aussagt; die Prüfung lässt Endhaltestellen aus, die weniger als etwa 1 km auseinander liegen.",
     "d1992e1b": "Von Tür zu Tür in der Morgenspitze: Fuß-, Warte- und Fahrzeit im ÖPNV gegenüber der Autofahrzeit bei freiem Verkehr. ÖPNV gilt meist bis etwa zum 1,5-Fachen der Autozeit als konkurrenzfähig und ab etwa dem 2-Fachen als schlecht; Paare ganz ohne ÖPNV-Verbindung werden immer gelistet.",
     "710045f0": "Nastasi et al. 2020 (Tabelle 2, Gleichung 2) passen den Schallexpositionspegel jeder Fährvorbeifahrt an die Geschwindigkeit an: +20.97 log10(v / 3.9 m/s) dB (Standardfehler 5.78 dB), aus Fähren mit 2.5 bis 4.8 m/s. Eine mit der Geschwindigkeit v bewegte Punktquelle ergibt eine Schallexposition aus ihrer Schallleistung minus 10 log10 v, also steigt die Schallleistung des Schiffs selbst mit 20.97 + 10 = 30.97 log10 v. Niedrig und hoch sind der Koeffizient plus oder minus sein Standardfehler. Die Engine begrenzt die Geschwindigkeit auf die gemessenen 2.5 bis 4.8 m/s, statt zu extrapolieren.",
-    "0c2a770a": "Die Schallleistung der Fähre in Fahrt wird aus der Livorno-Linienquelle bei 5 kn (2.57 m/s) umgerechnet, der Hafenhöchstgeschwindigkeit, die das erste Paper annimmt; bei dieser Geschwindigkeit ist die Geschwindigkeitskorrektur null."
+    "0c2a770a": "Die Schallleistung der Fähre in Fahrt wird aus der Livorno-Linienquelle bei 5 kn (2.57 m/s) umgerechnet, der Hafenhöchstgeschwindigkeit, die das erste Paper annimmt; bei dieser Geschwindigkeit ist die Geschwindigkeitskorrektur null.",
+    "2e4493d0": "Stadtbusse fahren über den ganzen Tag mit etwa einem Viertel ihrer Plätze besetzt: in der Spitze in Lastrichtung fast voll, außerhalb der Spitzen und an den Linienenden fast leer.",
+    "eccd1a42": "EN 15663 rechnet in den Referenzmassen beladener Fahrzeuge mit 75 kg je stehendem Fahrgast.",
+    "3e0937ce": "Stadtbusse fahren im Mischverkehr zwischen den Haltestellen etwa 20–25 km/h (etwa 15 km/h mit Halten); die Haltezeit an jeder Haltestelle kommt hinzu. Entwürfe nutzen den Wert, bis eine Linie auf den Straßen geroutet ist, was jeder Straße ihre eigene Geschwindigkeit gibt.",
+    "3890140e": "Straßennetze machen Fahrten in rasterartigen Städten etwa 1,2–1,3-mal so lang wie die Luftlinie, mehr wo Straßen sich winden oder Flüsse und Bahnen sie zerschneiden. Entwürfe laufen gerade von Haltestelle zu Haltestelle, daher nutzt ihre Fahrzeit diesen Faktor.",
+    "bf0ff1db": "Fahrgäste gewichten einen Umstieg wie 10–15 zusätzliche Minuten Fahrt, daher werden weniger Fahrten zwischen zwei Orten mit dem Bus gemacht, wenn sie einen Umstieg brauchen. Eine solche Fahrt mit 0,6 einer direkten zu zählen, bevorzugt direkte Linien, ohne Netze mit guten Anschlüssen zu übergehen.",
+    "0dca3d50": "Verkehrsunternehmen prüfen Buslinien unter etwa 15–25 Einsteigern je Fahrzeugstunde. Ein Entwurf zählt alle Auto- und ÖV-Fahrten zwischen den Orten, die er bedient, von denen nur ein Teil den Bus nähme, daher liegt die Schwelle am unteren Ende.",
+    "329d59b1": "Menschen machen etwa 3 Wege je Werktag, davon in Städten rund die Hälfte mit Auto oder öffentlichem Verkehr; Fuß- und Radwege sind für eine Buslinie zu kurz. Nur genutzt, wenn kein Nachfragelauf die Fahrten liefert.",
+    "12400765": "Ein Gravitationsmodell verteilt die Fahrten jedes Orts auf die anderen nach ihren Einwohnern und exp(−Entfernung / Reichweite). Städtische motorisierte Fahrten sind im Mittel etwa 5–8 km lang; 3 km Reichweite legen die meisten Fahrten unter 10 km. Nur genutzt, wenn kein Nachfragelauf die Fahrten liefert."
   }
 }

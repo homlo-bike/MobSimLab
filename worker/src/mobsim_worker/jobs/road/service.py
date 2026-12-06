@@ -524,7 +524,8 @@ def vtype(root: ET.Element, line: Mapping[str, Any]) -> str:
     }
     if energy in ("battery", "trolleybus"):
         attrs["emissionClass"] = "Energy/unknown"
-        attrs["mass"] = f"{float(v.get('weight_t', 18.0)) * 1000:.0f}"
+        # The running mass with the average passenger load (the panel's `mass_t`), else the vehicle's weight.
+        attrs["mass"] = f"{float(v.get('mass_t') or v.get('weight_t', 18.0)) * 1000:.0f}"
     t = ET.SubElement(root, "vType", attrs)
     if energy in ("battery", "trolleybus"):
         cap_wh = max(1.0, float(v.get("battery_kwh") or 0.0) * 1000.0)

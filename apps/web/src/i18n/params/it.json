@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Passeggeri: elasticità alla frequenza (variazione dei passeggeri di una linea per una variazione delle sue corse)",
     "cost.land.width_double_m": "Acquisto di terreni e immobili: larghezza del terreno acquistato lungo un binario doppio",
     "cost.land.width_single_m": "Acquisto di terreni e immobili: larghezza del terreno acquistato lungo un binario singolo",
-    "cost.land.compensation_share": "Acquisto di terreni e immobili: fabbricati e altri indennizzi oltre al valore del terreno"
+    "cost.land.compensation_share": "Acquisto di terreni e immobili: fabbricati e altri indennizzi oltre al valore del terreno",
+    "road.passenger_load_share": "Simulazione stradale: quota dei posti di un veicolo occupati in media, per la sua massa in marcia",
+    "road.passenger_mass_kg": "Simulazione stradale: massa di un passeggero",
+    "analysis.suggest_speed_kmh": "Suggerimenti di linee: velocità di un autobus abbozzato tra le fermate",
+    "analysis.suggest_detour": "Suggerimenti di linee: lunghezza su strada di una linea abbozzata rispetto alla lunghezza in linea d'aria",
+    "analysis.suggest_transfer_weight": "Suggerimenti di linee: quanto conta uno spostamento con un cambio rispetto a uno diretto",
+    "analysis.suggest_min_trips_per_bus_hour": "Suggerimenti di linee: spostamenti minimi per ora-autobus perché una linea abbozzata sia disegnata",
+    "analysis.suggest_trips_per_person": "Suggerimenti di linee senza simulazione della domanda: spostamenti motorizzati di un residente per giorno feriale",
+    "analysis.suggest_reach_m": "Suggerimenti di linee senza simulazione della domanda: distanza in cui gli spostamenti tra due luoghi scendono a circa un terzo"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",
@@ -765,6 +773,7 @@
     "t CO2e per station": "t CO2e per stazione",
     "kg CO2e per vehicle-km": "kg CO2e per veicolo-km",
     "boardings per route-km a day": "salite per km di linea al giorno",
-    "boardings per vehicle a day": "salite per veicolo in servizio al giorno"
+    "boardings per vehicle a day": "salite per veicolo in servizio al giorno",
+    "trips/bus-hour": "spostamenti/ora-autobus"
   }
 }

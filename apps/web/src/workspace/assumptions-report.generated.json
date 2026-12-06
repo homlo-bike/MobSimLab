@@ -1359,6 +1359,116 @@
     "*": 0
    }
   },
+  "analysis.suggest_speed_kmh": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "City buses run at about 20–25 km/h between stops in mixed traffic (about 15 km/h with stops); the dwell at each stop is added on top. Drafts use it until a line is routed on the streets, which gives each street's own speed."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_detour": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Street networks make trips about 1.2–1.3 times the straight distance in grid-like cities and more where streets wind or rivers and railways cut them. Drafts are straight from stop to stop, so their running time uses this factor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_transfer_weight": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "ceder-2016",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Riders weigh a change like 10–15 extra minutes of travel, so fewer of the trips between two places are made by bus when they need a change. Counting such a trip as 0.6 of a direct one favours direct lines without ignoring networks with good connections."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_min_trips_per_bus_hour": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Agencies review bus lines below about 15–25 boardings per vehicle-hour. A draft counts every car and public transport trip between the places it serves, of which only part would take the bus, so the bar is set at the low end."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_trips_per_person": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "People make about 3 trips a weekday, of which roughly half go by car or public transport in cities; walking and cycling trips are too short for a bus line. Only used when no demand run gives the trips."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_reach_m": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A gravity model spreads each place's trips over the others by their people and exp(−distance / reach). Urban motorised trips average about 5–8 km; a 3 km reach puts most trips within 10 km. Only used when no demand run gives the trips."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "appraisal.build_years": {
    "used_by": [
     "appraisal: timeline"
@@ -14344,6 +14454,42 @@
     "*": 0,
     "brt": 1,
     "trolleybus": 2
+   }
+  },
+  "road.passenger_load_share": {
+   "used_by": [
+    "road simulation battery energy"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.passenger_mass_kg": {
+   "used_by": [
+    "road simulation battery energy"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "en-15663"
+     ],
+     "rationale": "EN 15663 counts 75 kg for a standing passenger in reference masses for loaded vehicles."
+    }
+   ],
+   "modes": {
+    "*": 0
    }
   },
   "road.advice_on_time_share": {

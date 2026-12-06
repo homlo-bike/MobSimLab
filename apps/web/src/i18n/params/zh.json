@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "客流：频率弹性（线路发车次数变化引起的乘客变化）",
     "cost.land.width_double_m": "土地和房产购置：沿双线购买的土地宽度",
     "cost.land.width_single_m": "土地和房产购置：沿单线购买的土地宽度",
-    "cost.land.compensation_share": "土地和房产购置：在土地价值之上的建筑物及其他补偿"
+    "cost.land.compensation_share": "土地和房产购置：在土地价值之上的建筑物及其他补偿",
+    "road.passenger_load_share": "道路仿真：车辆平均被占用的座位和站位比例，用于计算其运行质量",
+    "road.passenger_mass_kg": "道路仿真：每名乘客的质量",
+    "analysis.suggest_speed_kmh": "线路建议：草案公交车在站间的速度",
+    "analysis.suggest_detour": "线路建议：草案线路沿街长度与直线长度之比",
+    "analysis.suggest_transfer_weight": "线路建议：一次换乘的出行相对直达出行的计数权重",
+    "analysis.suggest_min_trips_per_bus_hour": "线路建议：绘制草案线路所需的每车时最少出行数",
+    "analysis.suggest_trips_per_person": "无需求计算时的线路建议：居民每个工作日的机动化出行次数",
+    "analysis.suggest_reach_m": "无需求计算时的线路建议：两地间出行降至约三分之一的距离"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",
@@ -765,6 +773,7 @@
     "t CO2e per station": "t CO2e/车站",
     "kg CO2e per vehicle-km": "每车公里 kg CO2e",
     "boardings per route-km a day": "每日每线路公里上车人次",
-    "boardings per vehicle a day": "每日每辆在用车辆上车人次"
+    "boardings per vehicle a day": "每日每辆在用车辆上车人次",
+    "trips/bus-hour": "出行/车时"
   }
 }

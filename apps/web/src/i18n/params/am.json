@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "የተሳፋሪዎች ብዛት፦ የድግግሞሽ ተለዋዋጭነት (በመስመር ጉዞዎች ለውጥ የተሳፋሪዎቹ ለውጥ)",
     "cost.land.width_double_m": "የመሬት እና ንብረት ግዢ፦ በሁለት ሐዲድ ዳር የሚገዛ የመሬት ስፋት",
     "cost.land.width_single_m": "የመሬት እና ንብረት ግዢ፦ በአንድ ሐዲድ ዳር የሚገዛ የመሬት ስፋት",
-    "cost.land.compensation_share": "የመሬት እና ንብረት ግዢ፦ ከመሬት ዋጋ በላይ ሕንፃዎችና ሌላ ካሳ"
+    "cost.land.compensation_share": "የመሬት እና ንብረት ግዢ፦ ከመሬት ዋጋ በላይ ሕንፃዎችና ሌላ ካሳ",
+    "road.passenger_load_share": "የመንገድ ማስመሰል፦ ከተሽከርካሪው ቦታዎች በአማካይ የሚሞላው ድርሻ፣ ለሚጓዝበት ክብደቱ",
+    "road.passenger_mass_kg": "የመንገድ ማስመሰል፦ የአንድ ተሳፋሪ ክብደት",
+    "analysis.suggest_speed_kmh": "የመስመር ጥቆማዎች፦ የረቂቅ አውቶቡስ በፌርማታዎች መካከል ያለው ፍጥነት",
+    "analysis.suggest_detour": "የመስመር ጥቆማዎች፦ የረቂቅ መስመር የመንገድ ርዝመት ከቀጥታ ርዝመቱ አንጻር",
+    "analysis.suggest_transfer_weight": "የመስመር ጥቆማዎች፦ አንድ ለውጥ ያለው ጉዞ ከቀጥታ ጉዞ አንጻር ምን ያህል እንደሚቆጠር",
+    "analysis.suggest_min_trips_per_bus_hour": "የመስመር ጥቆማዎች፦ የረቂቅ መስመር እንዲሳል በአውቶቡስ-ሰዓት ዝቅተኛ ጉዞዎች",
+    "analysis.suggest_trips_per_person": "የፍላጎት ሩጫ ሳይኖር የመስመር ጥቆማዎች፦ የአንድ ነዋሪ በሥራ ቀን የሞተር ጉዞዎች",
+    "analysis.suggest_reach_m": "የፍላጎት ሩጫ ሳይኖር የመስመር ጥቆማዎች፦ በሁለት ቦታዎች መካከል ያሉ ጉዞዎች ወደ ሲሶ ገደማ የሚቀንሱበት ርቀት"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",
@@ -765,6 +773,7 @@
     "t CO2e per station": "t CO2e በጣቢያ",
     "kg CO2e per vehicle-km": "kg CO2e በተሽከርካሪ-ኪ.ሜ",
     "boardings per route-km a day": "መሳፈሮች በመስመር-ኪ.ሜ በቀን",
-    "boardings per vehicle a day": "መሳፈሮች በአገልግሎት ላይ ባለ ተሽከርካሪ በቀን"
+    "boardings per vehicle a day": "መሳፈሮች በአገልግሎት ላይ ባለ ተሽከርካሪ በቀን",
+    "trips/bus-hour": "ጉዞዎች/አውቶቡስ-ሰዓት"
   }
 }

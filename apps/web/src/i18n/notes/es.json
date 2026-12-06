@@ -343,7 +343,8 @@
     "7b28c03a": "evaluación: comprobación de los viajeros",
     "f09e4e51": "viajeros de la simulación de demanda: líneas cuyo horario cambió desde la simulación",
     "7cec7f07": "coste de construcción: compra de suelo y propiedades",
-    "812b3bb1": "Resultados: viajes que el transporte público atiende mal"
+    "812b3bb1": "Resultados: viajes que el transporte público atiende mal",
+    "cdd1449a": "sugerencias de líneas"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1221,6 +1222,14 @@
     "550e8adf": "En líneas cortas una manzana es gran parte de la distancia en línea recta y el cociente dice poco; la comprobación omite terminales a menos de 1 km aproximadamente.",
     "d1992e1b": "Puerta a puerta en la punta de la mañana: caminata, espera y viaje en transporte público frente al tiempo en coche a flujo libre. El transporte público suele considerarse competitivo hasta unas 1,5 veces el tiempo del coche y malo por encima de unas 2 veces; los pares sin ninguna ruta de transporte público siempre se listan.",
     "710045f0": "Nastasi et al. 2020 (tabla 2, ecuación 2) ajustan el nivel de exposición sonora de cada paso de ferry a la velocidad: +20.97 log10(v / 3.9 m/s) dB (error estándar 5.78 dB), con ferris que pasaban entre 2.5 y 4.8 m/s. Una fuente puntual que se mueve a velocidad v da una exposición igual a su potencia sonora menos 10 log10 v, así que la potencia sonora propia del buque crece con 20.97 + 10 = 30.97 log10 v. Bajo y alto son el coeficiente más o menos su error estándar. El motor de cálculo limita la velocidad a los 2.5 a 4.8 m/s medidos en lugar de extrapolar.",
-    "0c2a770a": "La potencia sonora del ferry en navegación se convierte desde la fuente lineal de Livorno a 5 nudos (2.57 m/s), el límite de velocidad del puerto que supone el primer artículo, así que la corrección por velocidad es cero a esa velocidad."
+    "0c2a770a": "La potencia sonora del ferry en navegación se convierte desde la fuente lineal de Livorno a 5 nudos (2.57 m/s), el límite de velocidad del puerto que supone el primer artículo, así que la corrección por velocidad es cero a esa velocidad.",
+    "2e4493d0": "Los autobuses urbanos circulan a lo largo del día con cerca de una cuarta parte de sus plazas ocupadas: casi llenos en la punta en el sentido cargado, casi vacíos fuera de la punta y en los extremos de la línea.",
+    "eccd1a42": "La EN 15663 cuenta 75 kg por pasajero de pie en las masas de referencia de vehículos cargados.",
+    "3e0937ce": "Los autobuses urbanos circulan a unos 20–25 km/h entre paradas en tráfico mixto (unos 15 km/h con paradas); el tiempo en cada parada se suma. Los esbozos lo usan hasta que una línea se traza por las calles, que dan a cada calle su propia velocidad.",
+    "3890140e": "Las redes de calles hacen los viajes unas 1,2–1,3 veces la distancia en línea recta en ciudades en cuadrícula, y más donde las calles serpentean o ríos y vías férreas las cortan. Los esbozos van rectos de parada a parada, así que su tiempo usa este factor.",
+    "bf0ff1db": "Los viajeros valoran un transbordo como 10–15 minutos más de viaje, así que menos viajes entre dos lugares se hacen en autobús cuando requieren transbordo. Contar ese viaje como 0,6 de uno directo favorece las líneas directas sin ignorar redes bien conectadas.",
+    "0dca3d50": "Los operadores revisan líneas de autobús por debajo de unas 15–25 subidas por hora-vehículo. Un esbozo cuenta todos los viajes en coche y transporte público entre los lugares que sirve, de los que solo una parte tomaría el autobús, por eso el umbral es bajo.",
+    "329d59b1": "Las personas hacen unos 3 viajes por día laborable, cerca de la mitad en coche o transporte público en ciudad; los viajes a pie y en bicicleta son demasiado cortos para una línea de autobús. Solo se usa si ninguna ejecución de demanda da los viajes.",
+    "12400765": "Un modelo gravitatorio reparte los viajes de cada lugar entre los demás según sus habitantes y exp(−distancia / alcance). Los viajes motorizados urbanos miden de media 5–8 km; un alcance de 3 km deja la mayoría por debajo de 10 km. Solo se usa si ninguna ejecución de demanda da los viajes."
   }
 }

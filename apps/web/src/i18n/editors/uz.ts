@@ -1716,4 +1716,64 @@ export const editorsUz = {
   "rail.landToBuy": "Yer sotib olish kerak",
   "rail.landToBuyHint":
     "Yoʻl jamoat yoʻllaridan tashqarida oʻtadi: xarajat jadvallari uning boʻyidagi yerni (tunnel va koʻpriklarda emas) hamda u yer yuzida yetib boradigan stansiyalar ostidagi yerni, binolar uchun kompensatsiya bilan qoʻshadi.",
+  "suggest.open": "Yo'nalishlar taklif qilish",
+  "suggest.title": "Avtobus yo'nalishlarini taklif qilish",
+  "suggest.intro":
+    "Ko'p safarlarda yaxshi jamoat transporti yo'q joylarda, siz yurgiza oladigan avtobuslar soniga qarab yo'nalish loyihalarini chizadi. Siz chizgan yo'nalishlar o'zgarishsiz qoladi.",
+  "suggest.mode": "Transport turi",
+  "suggest.buses": "Ishlayotgan avtobuslar",
+  "suggest.maxLines": "Eng ko'p yo'nalish (0: cheklovsiz)",
+  "suggest.headway": "Eng tez-tez variantning oralig'i (daq)",
+  "suggest.walk": "Bekatgacha piyoda (m)",
+  "suggest.run": "Taklif qilish",
+  "suggest.close": "Yopish",
+  "suggest.loadingDemand": "So'nggi talab hisobi o'qilmoqda…",
+  "suggest.loadingPeople": "Odamlar yashaydigan joylar yuklanmoqda…",
+  "suggest.computing": "Yo'nalish loyihalari chizilmoqda…",
+  "suggest.fromDemand":
+    "{date} talab hisobidan: jamoat transporti yomon xizmat ko'rsatadigan hududlar orasidagi safarlar.",
+  "suggest.fromEstimate":
+    "Taxmin, kalibrlanmagan: hudud markazlari bor tugallangan talab hisobi yo'q, shuning uchun safarlar {area} ichida odamlar yashaydigan joylardan taqsimlanadi. Talab hisobi (Talab bo'limi) yaxshiroq loyihalar beradi.",
+  "suggest.areaProject": "loyiha hududi",
+  "suggest.areaView": "xarita ko'rinishi",
+  "suggest.noArea": "Ko'riladigan hudud yo'q: loyiha hududini chizing yoki xaritani suring.",
+  "suggest.tooLarge":
+    "Hudud taxmin uchun juda katta ({km} km dan keng). Yaqinlashtiring yoki kichikroq loyiha hududini chizing.",
+  "suggest.popLoading":
+    "{countries} aholi ma'lumotlari hali serverga yuklanmoqda. Bir necha daqiqadan keyin qayta urinib ko'ring.",
+  "suggest.popUnavailable":
+    "Bu hudud uchun aholi ma'lumotlari yo'q: {reason}. GAT › Aholi bo'limida aholi qatlamini import qiling.",
+  "suggest.problem.noTrips":
+    "Xizmat ko'rsatiladigan safar yo'q: talab hisobida jamoat transporti yomon xizmat ko'rsatadigan safarlar yo'q yoki hududda hech kim yashamaydi.",
+  "suggest.problem.noCandidates":
+    "Hech qanday yo'nalish chizib bo'lmaydi: eng kuchli safarlar {km} km dan qisqa yoki ular bo'ylab yo'nalish juda egri bo'lardi.",
+  "suggest.problem.fewBuses":
+    "Eng qisqa yo'nalish loyihasiga ham siz belgilagandan ko'p avtobus kerak. Ko'proq avtobus yoki uzunroq oraliqqa ruxsat bering.",
+  "suggest.problem.weakLines":
+    "Arziydigan yo'nalish uchun talab juda kam: ba'zi yo'nalish loyihalari avtobus-soatiga {min} dan kam safarga xizmat ko'rsatadi va chiqarib tashlandi.",
+  "suggest.served":
+    "Ish kunidagi {trips} safarga yo'nalishlaringiz allaqachon xizmat ko'rsatadi; ular chiqarib tashlandi.",
+  "suggest.kind.frequent": "Tez-tez yo'nalishlar",
+  "suggest.kind.balanced": "Muvozanatli",
+  "suggest.kind.coverage": "Keng qamrov",
+  "suggest.optionLine": "{lines} yo'nalish · har {headway} daq · {buses} avtobus",
+  "suggest.trips":
+    "Ish kuni xizmat ko'rsatilgan safarlar: {direct} to'g'ridan-to'g'ri, {change} bir almashuv bilan (barcha safarlarning {share} %)",
+  "suggest.people": "Bekatdan piyoda masofadagi odamlar: {people}",
+  "suggest.productivity": "Avtobus-soatiga {rate} safar · ish kuni {hours} avtobus-soat",
+  "suggest.cost": "Ishlatish xarajati yiliga taxminan {cost} AQSh dollari (kutubxona stavkasi, 2023 XQP)",
+  "suggest.show": "Xaritada ko'rsatish",
+  "suggest.shown": "Xaritada",
+  "suggest.addAll": "Bu yo'nalishlarni qo'shish",
+  "suggest.add": "Qo'shish",
+  "suggest.lineRow": "{km} km · {stops} bekat · {buses} avtobus · {trips} safar",
+  "suggest.lineName": "Taklif qilingan yo'nalish {n}",
+  "suggest.added":
+    "{n} yo'nalish qo'shildi va ko'chalar bo'ylab yo'naltirildi. Bekatlarni surish va har qanday yo'nalish kabi o'zgartirish uchun yo'nalishni oching; uning yo'li ko'cha sozlamalaringiz bilan qayta hisoblanadi.",
+  "suggest.estimateNote":
+    "Uzunliklar va avtobuslar bekatlar orasidagi to'g'ri chiziqlar bo'yicha taxmin; yo'nalish ko'chalar bo'ylab yo'naltirilgach hisoblanadi.",
+  "suggest.routing": "Qo'shilgan yo'nalishlar ko'chalar bo'ylab yo'naltirilmoqda… {count} tadan {done}",
+  "suggest.notRouted":
+    "{name}: ko'chalarda to'liq yo'l topilmadi. Yo'nalishni oching va qizil bekatlarini avtobus yura oladigan ko'chalarga suring.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

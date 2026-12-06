@@ -343,7 +343,8 @@
     "7b28c03a": "penilaian: pemeriksaan jumlah penumpang",
     "f09e4e51": "jumlah penumpang proses permintaan: jalur yang jadwalnya berubah sejak proses itu",
     "7cec7f07": "biaya pembangunan: pembelian tanah dan properti",
-    "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum"
+    "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum",
+    "cdd1449a": "saran trayek"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1221,6 +1222,14 @@
     "550e8adf": "Pada trayek pendek, satu blok merupakan bagian besar dari jarak garis lurus sehingga rasionya kurang bermakna; pemeriksaan melewatkan halte ujung yang berjarak kurang dari sekitar 1 km.",
     "d1992e1b": "Dari pintu ke pintu pada puncak pagi: waktu jalan kaki, menunggu dan naik angkutan umum dibandingkan waktu mobil saat lalu lintas lancar. Angkutan umum biasanya disebut kompetitif hingga sekitar 1,5 kali waktu mobil dan buruk di atas sekitar 2 kali; pasangan tanpa rute angkutan umum sama sekali selalu dicantumkan.",
     "710045f0": "Nastasi dkk. 2020 (tabel 2, persamaan 2) mencocokkan tingkat paparan bunyi setiap lintasan feri terhadap kecepatan: +20.97 log10(v / 3.9 m/s) dB (galat baku 5.78 dB), dari feri yang lewat pada 2.5 hingga 4.8 m/s. Sumber titik yang bergerak dengan kecepatan v memberi paparan sebesar daya bunyinya dikurangi 10 log10 v, sehingga daya bunyi kapal itu sendiri naik dengan 20.97 + 10 = 30.97 log10 v. Nilai rendah dan tinggi adalah koefisien ditambah atau dikurangi galat bakunya. Mesin membatasi kecepatan pada 2.5 hingga 4.8 m/s yang diukur alih-alih mengekstrapolasi.",
-    "0c2a770a": "Daya bunyi feri yang berlayar dikonversi dari sumber garis Livorno pada 5 knot (2.57 m/s), batas kecepatan pelabuhan yang diasumsikan makalah pertama, sehingga koreksi kecepatan nol pada kecepatan itu."
+    "0c2a770a": "Daya bunyi feri yang berlayar dikonversi dari sumber garis Livorno pada 5 knot (2.57 m/s), batas kecepatan pelabuhan yang diasumsikan makalah pertama, sehingga koreksi kecepatan nol pada kecepatan itu.",
+    "2e4493d0": "Bus kota berjalan sepanjang hari dengan sekitar seperempat tempatnya terisi: hampir penuh saat puncak di arah padat, hampir kosong di luar puncak dan di ujung trayek.",
+    "eccd1a42": "EN 15663 menghitung 75 kg per penumpang berdiri dalam massa acuan kendaraan bermuatan.",
+    "3e0937ce": "Bus kota melaju di antara halte dalam lalu lintas campuran sekitar 20–25 km/jam (sekitar 15 km/jam termasuk berhenti); waktu berhenti di tiap halte ditambahkan. Draf memakai nilai ini sampai trayek dirutekan di jalan, yang memberi tiap jalan kecepatannya sendiri.",
+    "3890140e": "Jaringan jalan membuat perjalanan sekitar 1,2–1,3 kali jarak garis lurus di kota berpola kisi, lebih jauh di tempat jalan berkelok atau dipotong sungai dan rel. Draf berjalan lurus dari halte ke halte, jadi waktu tempuhnya memakai faktor ini.",
+    "bf0ff1db": "Penumpang menilai satu kali pindah seperti tambahan 10–15 menit perjalanan, sehingga lebih sedikit perjalanan antara dua tempat dilakukan dengan bus bila perlu pindah. Menghitungnya sebagai 0,6 perjalanan langsung mengutamakan trayek langsung tanpa mengabaikan jaringan yang terhubung baik.",
+    "0dca3d50": "Operator meninjau trayek bus di bawah sekitar 15–25 penumpang naik per jam-kendaraan. Draf menghitung semua perjalanan mobil dan angkutan umum antara tempat yang dilayaninya, yang hanya sebagian akan naik bus, maka ambangnya rendah.",
+    "329d59b1": "Orang melakukan sekitar 3 perjalanan per hari kerja, di kota kira-kira separuhnya dengan mobil atau angkutan umum; perjalanan jalan kaki dan sepeda terlalu pendek untuk trayek bus. Hanya dipakai bila tidak ada simulasi permintaan yang memberi perjalanan.",
+    "12400765": "Model gravitasi menyebar perjalanan tiap tempat ke tempat lain menurut penduduknya dan exp(−jarak / jangkauan). Perjalanan bermotor perkotaan rata-rata 5–8 km; jangkauan 3 km membuat sebagian besar di bawah 10 km. Hanya dipakai bila tidak ada simulasi permintaan yang memberi perjalanan."
   }
 }

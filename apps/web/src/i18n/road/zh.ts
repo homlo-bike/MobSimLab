@@ -125,6 +125,7 @@ export const roadZh = {
   "road.step.streets": "正在加载街道：{done} / {of} 个地图瓦片…",
   "road.note.junctionSetup": "路口设置：{on} 个路口设有信号灯，{off} 个没有",
   "road.note.gateOffStreet": "车场 {depot}：有一个出入口不靠近公交车可通行的街道",
+  "road.note.flatGround": "未能加载地面高程，因此本次运行中街道是平的：电池能耗未计入上坡和下坡。",
   "road.note.noOsmSignals":
     "OpenStreetMap 在这些街道上没有标注信号灯，因此所有路口都没有信号灯，支路要等主路车流的空隙。请在 GIS › 街道 中为主要路口设置信号灯。",
   "road.note.lineCannotRun": "{line} 无法运行：{why}",

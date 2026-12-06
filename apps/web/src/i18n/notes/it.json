@@ -343,7 +343,8 @@
     "7b28c03a": "valutazione: verifica dei passeggeri",
     "f09e4e51": "passeggeri della simulazione della domanda: linee il cui orario è cambiato dalla simulazione",
     "7cec7f07": "costo di costruzione: acquisto di terreni e immobili",
-    "812b3bb1": "Risultati: spostamenti serviti male dal trasporto pubblico"
+    "812b3bb1": "Risultati: spostamenti serviti male dal trasporto pubblico",
+    "cdd1449a": "suggerimenti di linee"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1221,6 +1222,14 @@
     "550e8adf": "Sulle linee brevi un isolato pesa molto sulla distanza in linea d'aria e il rapporto dice poco; il controllo esclude capolinea distanti meno di circa 1 km.",
     "d1992e1b": "Da porta a porta nella punta del mattino: camminata, attesa e viaggio in trasporto pubblico contro il tempo in auto a flusso libero. Il trasporto pubblico si dice competitivo fino a circa 1,5 volte il tempo dell'auto e scarso oltre circa 2 volte; le coppie senza alcun percorso in trasporto pubblico sono sempre elencate.",
     "710045f0": "Nastasi et al. 2020 (tabella 2, equazione 2) adattano il livello di esposizione sonora di ogni passaggio di traghetto alla velocità: +20.97 log10(v / 3.9 m/s) dB (errore standard 5.78 dB), da traghetti che passavano tra 2.5 e 4.8 m/s. Una sorgente puntiforme che si muove a velocità v dà un'esposizione pari alla sua potenza sonora meno 10 log10 v, quindi la potenza sonora della nave stessa cresce con 20.97 + 10 = 30.97 log10 v. Basso e alto sono il coefficiente più o meno il suo errore standard. Il motore di calcolo limita la velocità ai 2.5–4.8 m/s misurati invece di estrapolare.",
-    "0c2a770a": "La potenza sonora del traghetto in navigazione è convertita dalla sorgente lineare di Livorno a 5 nodi (2.57 m/s), il limite di velocità del porto ipotizzato dal primo articolo, quindi la correzione di velocità è zero a quella velocità."
+    "0c2a770a": "La potenza sonora del traghetto in navigazione è convertita dalla sorgente lineare di Livorno a 5 nodi (2.57 m/s), il limite di velocità del porto ipotizzato dal primo articolo, quindi la correzione di velocità è zero a quella velocità.",
+    "2e4493d0": "Gli autobus urbani viaggiano nell'arco della giornata con circa un quarto dei posti occupati: quasi pieni nell'ora di punta nella direzione carica, quasi vuoti fuori punta e ai capolinea.",
+    "eccd1a42": "La EN 15663 conta 75 kg per passeggero in piedi nelle masse di riferimento dei veicoli carichi.",
+    "3e0937ce": "Gli autobus urbani viaggiano a circa 20–25 km/h tra le fermate nel traffico misto (circa 15 km/h con le fermate); la sosta a ogni fermata si aggiunge. Gli abbozzi la usano finché la linea non è tracciata sulle strade, che danno a ogni strada la sua velocità.",
+    "3890140e": "Le reti stradali rendono gli spostamenti circa 1,2–1,3 volte la distanza in linea d'aria nelle città a griglia, di più dove le strade serpeggiano o fiumi e ferrovie le tagliano. Gli abbozzi vanno dritti da fermata a fermata, quindi il loro tempo usa questo fattore.",
+    "bf0ff1db": "I passeggeri valutano un cambio come 10–15 minuti di viaggio in più, quindi meno spostamenti tra due luoghi avvengono in autobus quando richiedono un cambio. Contarli come 0,6 di uno diretto favorisce le linee dirette senza ignorare le reti ben connesse.",
+    "0dca3d50": "Le aziende rivedono le linee di autobus sotto circa 15–25 saliti per ora-veicolo. Un abbozzo conta tutti gli spostamenti in auto e trasporto pubblico tra i luoghi che serve, di cui solo una parte prenderebbe l'autobus, perciò la soglia è bassa.",
+    "329d59b1": "Le persone fanno circa 3 spostamenti per giorno feriale, circa metà in auto o trasporto pubblico in città; quelli a piedi e in bici sono troppo brevi per una linea di autobus. Usato solo se nessuna simulazione della domanda fornisce gli spostamenti.",
+    "12400765": "Un modello gravitazionale distribuisce gli spostamenti di ogni luogo sugli altri secondo i loro abitanti e exp(−distanza / portata). Gli spostamenti motorizzati urbani sono in media di 5–8 km; una portata di 3 km mette la maggior parte sotto i 10 km. Usato solo se nessuna simulazione della domanda fornisce gli spostamenti."
   }
 }

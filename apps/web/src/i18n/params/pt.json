@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Passageiros: elasticidade da frequência (variação dos passageiros de uma linha para uma variação das suas partidas)",
     "cost.land.width_double_m": "Compra de terrenos e imóveis: largura do terreno comprado ao longo de uma via dupla",
     "cost.land.width_single_m": "Compra de terrenos e imóveis: largura do terreno comprado ao longo de uma via única",
-    "cost.land.compensation_share": "Compra de terrenos e imóveis: edificações e outras indenizações além do valor do terreno"
+    "cost.land.compensation_share": "Compra de terrenos e imóveis: edificações e outras indenizações além do valor do terreno",
+    "road.passenger_load_share": "Simulação viária: parcela dos lugares de um veículo ocupados em média, para a sua massa em marcha",
+    "road.passenger_mass_kg": "Simulação viária: massa de um passageiro",
+    "analysis.suggest_speed_kmh": "Sugestões de linhas: velocidade de um autocarro esboçado entre paragens",
+    "analysis.suggest_detour": "Sugestões de linhas: comprimento pelas ruas de uma linha esboçada face ao comprimento em linha reta",
+    "analysis.suggest_transfer_weight": "Sugestões de linhas: quanto conta uma viagem com um transbordo face a uma direta",
+    "analysis.suggest_min_trips_per_bus_hour": "Sugestões de linhas: mínimo de viagens por hora-autocarro para desenhar uma linha esboçada",
+    "analysis.suggest_trips_per_person": "Sugestões de linhas sem simulação de procura: viagens motorizadas de um residente por dia útil",
+    "analysis.suggest_reach_m": "Sugestões de linhas sem simulação de procura: distância em que as viagens entre dois lugares caem para cerca de um terço"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",
@@ -765,6 +773,7 @@
     "t CO2e per station": "t CO2e por estação",
     "kg CO2e per vehicle-km": "kg CO2e por veículo-km",
     "boardings per route-km a day": "embarques por km de linha por dia",
-    "boardings per vehicle a day": "embarques por veículo em serviço por dia"
+    "boardings per vehicle a day": "embarques por veículo em serviço por dia",
+    "trips/bus-hour": "viagens/hora-autocarro"
   }
 }

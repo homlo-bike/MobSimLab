@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Fréquentation : élasticité à la fréquence (variation des voyageurs d’une ligne pour une variation de ses départs)",
     "cost.land.width_double_m": "Acquisition de terrains et de biens : largeur du terrain acquis le long d’une voie double",
     "cost.land.width_single_m": "Acquisition de terrains et de biens : largeur du terrain acquis le long d’une voie unique",
-    "cost.land.compensation_share": "Acquisition de terrains et de biens : bâtiments et autres indemnisations en plus de la valeur du terrain"
+    "cost.land.compensation_share": "Acquisition de terrains et de biens : bâtiments et autres indemnisations en plus de la valeur du terrain",
+    "road.passenger_load_share": "Simulation routière : part des places d'un véhicule occupées en moyenne, pour sa masse en marche",
+    "road.passenger_mass_kg": "Simulation routière : masse d'un voyageur",
+    "analysis.suggest_speed_kmh": "Propositions de lignes : vitesse d'un bus esquissé entre les arrêts",
+    "analysis.suggest_detour": "Propositions de lignes : longueur sur rue d'une ligne esquissée rapportée à sa longueur à vol d'oiseau",
+    "analysis.suggest_transfer_weight": "Propositions de lignes : poids d'un déplacement avec une correspondance par rapport à un déplacement direct",
+    "analysis.suggest_min_trips_per_bus_hour": "Propositions de lignes : nombre minimal de déplacements par heure-bus pour tracer une ligne esquissée",
+    "analysis.suggest_trips_per_person": "Propositions de lignes sans calcul de demande : déplacements motorisés d'un habitant par jour ouvrable",
+    "analysis.suggest_reach_m": "Propositions de lignes sans calcul de demande : distance sur laquelle les déplacements entre deux lieux tombent à environ un tiers"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",
@@ -765,6 +773,7 @@
     "t CO2e per station": "t CO2e par station",
     "kg CO2e per vehicle-km": "kg CO2e par véhicule-km",
     "boardings per route-km a day": "montées par km de ligne et par jour",
-    "boardings per vehicle a day": "montées par véhicule en service et par jour"
+    "boardings per vehicle a day": "montées par véhicule en service et par jour",
+    "trips/bus-hour": "déplacements/heure-bus"
   }
 }

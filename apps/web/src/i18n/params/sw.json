@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Idadi ya abiria: unyumbufu wa masafa (badiliko la abiria wa njia kwa badiliko la safari zake)",
     "cost.land.width_double_m": "Ununuzi wa ardhi na mali: upana wa ardhi inayonunuliwa kando ya reli mbili",
     "cost.land.width_single_m": "Ununuzi wa ardhi na mali: upana wa ardhi inayonunuliwa kando ya reli moja",
-    "cost.land.compensation_share": "Ununuzi wa ardhi na mali: majengo na fidia nyingine juu ya thamani ya ardhi"
+    "cost.land.compensation_share": "Ununuzi wa ardhi na mali: majengo na fidia nyingine juu ya thamani ya ardhi",
+    "road.passenger_load_share": "Uigaji wa barabara: sehemu ya nafasi za gari zinazojaa kwa wastani, kwa uzito wake wa kusafiri",
+    "road.passenger_mass_kg": "Uigaji wa barabara: uzito wa abiria mmoja",
+    "analysis.suggest_speed_kmh": "Mapendekezo ya njia: kasi ya basi la rasimu kati ya vituo",
+    "analysis.suggest_detour": "Mapendekezo ya njia: urefu wa barabarani wa njia ya rasimu ukilinganishwa na urefu wake wa mstari ulionyooka",
+    "analysis.suggest_transfer_weight": "Mapendekezo ya njia: safari yenye kubadilisha mara moja inahesabiwa kiasi gani ikilinganishwa na ya moja kwa moja",
+    "analysis.suggest_min_trips_per_bus_hour": "Mapendekezo ya njia: safari chache zaidi kwa saa-basi ili njia ya rasimu ichorwe",
+    "analysis.suggest_trips_per_person": "Mapendekezo ya njia bila uendeshaji wa mahitaji: safari za magari za mkazi mmoja kwa siku ya kazi",
+    "analysis.suggest_reach_m": "Mapendekezo ya njia bila uendeshaji wa mahitaji: umbali ambao safari kati ya mahali pawili hushuka hadi karibu theluthi"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",
@@ -765,6 +773,7 @@
     "t CO2e per station": "t CO2e kwa kila kituo",
     "kg CO2e per vehicle-km": "kg CO2e kwa gari-km",
     "boardings per route-km a day": "upandaji kwa km ya njia kwa siku",
-    "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku"
+    "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku",
+    "trips/bus-hour": "safari/saa-basi"
   }
 }

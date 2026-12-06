@@ -682,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Fahrgastzahl: Frequenzelastizität (Änderung der Fahrgäste einer Linie bei Änderung ihrer Abfahrten)",
     "cost.land.width_double_m": "Grund- und Immobilienerwerb: Breite des erworbenen Grunds entlang eines zweigleisigen Gleises",
     "cost.land.width_single_m": "Grund- und Immobilienerwerb: Breite des erworbenen Grunds entlang eines eingleisigen Gleises",
-    "cost.land.compensation_share": "Grund- und Immobilienerwerb: Gebäude und sonstige Entschädigung zusätzlich zum Bodenwert"
+    "cost.land.compensation_share": "Grund- und Immobilienerwerb: Gebäude und sonstige Entschädigung zusätzlich zum Bodenwert",
+    "road.passenger_load_share": "Straßensimulation: Anteil der Plätze eines Fahrzeugs, die im Mittel besetzt sind, für seine Fahrmasse",
+    "road.passenger_mass_kg": "Straßensimulation: Masse eines Fahrgasts",
+    "analysis.suggest_speed_kmh": "Linienvorschläge: Geschwindigkeit eines Entwurfsbusses zwischen Haltestellen",
+    "analysis.suggest_detour": "Linienvorschläge: Straßenlänge einer Entwurfslinie im Verhältnis zu ihrer Luftlinie",
+    "analysis.suggest_transfer_weight": "Linienvorschläge: wie viel eine Fahrt mit einem Umstieg gegenüber einer ohne zählt",
+    "analysis.suggest_min_trips_per_bus_hour": "Linienvorschläge: wenigste Fahrten je Busstunde, damit eine Entwurfslinie gezeichnet wird",
+    "analysis.suggest_trips_per_person": "Linienvorschläge ohne Nachfragelauf: motorisierte Fahrten eines Einwohners je Werktag",
+    "analysis.suggest_reach_m": "Linienvorschläge ohne Nachfragelauf: Entfernung, über die die Fahrten zwischen zwei Orten auf etwa ein Drittel fallen"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",
@@ -765,6 +773,7 @@
     "t CO2e per station": "t CO2e je Station",
     "kg CO2e per vehicle-km": "kg CO2e je Fahrzeug-km",
     "boardings per route-km a day": "Einstiege je Strecken-km und Tag",
-    "boardings per vehicle a day": "Einstiege je Fahrzeug im Einsatz und Tag"
+    "boardings per vehicle a day": "Einstiege je Fahrzeug im Einsatz und Tag",
+    "trips/bus-hour": "Fahrten/Busstunde"
   }
 }

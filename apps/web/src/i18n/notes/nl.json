@@ -343,7 +343,8 @@
     "7b28c03a": "beoordeling: controle van de reizigersaantallen",
     "f09e4e51": "reizigers uit de vraagberekening: lijnen waarvan de dienstregeling sinds de berekening is veranderd",
     "7cec7f07": "bouwkosten: aankoop van grond en vastgoed",
-    "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient"
+    "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
+    "cdd1449a": "lijnvoorstellen"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1221,6 +1222,14 @@
     "550e8adf": "Op korte lijnen is één blok een groot deel van de rechte afstand, dus zegt de verhouding weinig; de controle slaat eindhaltes over die minder dan ongeveer 1 km uit elkaar liggen.",
     "d1992e1b": "Van deur tot deur in de ochtendspits: loop-, wacht- en rijtijd met het ov tegenover de autotijd bij vrije doorstroming. Het ov heet meestal concurrerend tot ongeveer 1,5 keer de autotijd en slecht boven ongeveer 2 keer; paren zonder enige ov-verbinding worden altijd getoond.",
     "710045f0": "Nastasi et al. 2020 (tabel 2, vergelijking 2) passen het geluidsblootstellingsniveau van elke passage van een veerboot aan op de snelheid: +20.97 log10(v / 3.9 m/s) dB (standaardfout 5.78 dB), uit veerboten die met 2.5 tot 4.8 m/s passeerden. Een puntbron die met snelheid v beweegt, geeft een blootstelling gelijk aan haar geluidvermogen min 10 log10 v, dus het eigen geluidvermogen van het schip stijgt met 20.97 + 10 = 30.97 log10 v. Laag en hoog zijn de coëfficiënt plus of min zijn standaardfout. De rekenkern begrenst de snelheid tot de gemeten 2.5 tot 4.8 m/s in plaats van te extrapoleren.",
-    "0c2a770a": "Het geluidvermogen van de veerboot onderweg is omgerekend uit de lijnbron van Livorno bij 5 knopen (2.57 m/s), de havensnelheidslimiet die het eerste artikel aanneemt, dus de snelheidscorrectie is bij die snelheid nul."
+    "0c2a770a": "Het geluidvermogen van de veerboot onderweg is omgerekend uit de lijnbron van Livorno bij 5 knopen (2.57 m/s), de havensnelheidslimiet die het eerste artikel aanneemt, dus de snelheidscorrectie is bij die snelheid nul.",
+    "2e4493d0": "Stadsbussen rijden over de hele dag met ongeveer een kwart van hun plaatsen bezet: in de spits in de drukke richting bijna vol, buiten de spits en aan de uiteinden van de lijn bijna leeg.",
+    "eccd1a42": "EN 15663 rekent 75 kg per staande reiziger in de referentiemassa's van beladen voertuigen.",
+    "3e0937ce": "Stadsbussen rijden in gemengd verkeer tussen haltes ongeveer 20–25 km/h (ongeveer 15 km/h met haltes); de halteertijd komt erbij. Ontwerpen gebruiken dit tot een lijn over de straten is gerouteerd, wat elke straat haar eigen snelheid geeft.",
+    "3890140e": "Straatnetten maken verplaatsingen in rastersteden ongeveer 1,2–1,3 keer de rechte afstand, meer waar straten kronkelen of rivieren en spoorlijnen ze doorsnijden. Ontwerpen gaan recht van halte naar halte, dus hun rijtijd gebruikt deze factor.",
+    "bf0ff1db": "Reizigers wegen een overstap als 10–15 minuten extra reistijd, dus minder verplaatsingen tussen twee plaatsen gaan per bus als ze een overstap vragen. Zo'n verplaatsing als 0,6 van een directe tellen bevoordeelt directe lijnen zonder netten met goede aansluitingen te negeren.",
+    "0dca3d50": "Vervoerders herzien buslijnen onder ongeveer 15–25 instappers per voertuiguur. Een ontwerp telt alle auto- en ov-verplaatsingen tussen de plaatsen die het bedient, waarvan maar een deel de bus zou nemen, daarom ligt de drempel laag.",
+    "329d59b1": "Mensen maken ongeveer 3 verplaatsingen per werkdag, in steden ruwweg de helft per auto of ov; lopen en fietsen zijn te kort voor een buslijn. Alleen gebruikt als geen vraagberekening de verplaatsingen geeft.",
+    "12400765": "Een zwaartekrachtmodel verdeelt de verplaatsingen van elke plaats over de andere naar hun inwoners en exp(−afstand / bereik). Stedelijke gemotoriseerde verplaatsingen zijn gemiddeld 5–8 km; een bereik van 3 km legt de meeste onder 10 km. Alleen gebruikt als geen vraagberekening de verplaatsingen geeft."
   }
 }
