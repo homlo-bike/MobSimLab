@@ -109,43 +109,51 @@ async function downstream(doc: Network): Promise<{ checked: boolean; wrong: stri
 }
 
 describe("no error in the checks means the planner and the simulator can use the drawing", () => {
-  it.each(DRAWINGS)("%s", async (_name, make) => {
-    const { checked, wrong } = await downstream(await make());
-    // The drawings here are meant to be clean.
-    expect(checked, "the checks find errors in the drawing").toBe(true);
-    expect(wrong).toEqual([]);
-  }, 300_000);
+  it.each(DRAWINGS)(
+    "%s",
+    async (_name, make) => {
+      const { checked, wrong } = await downstream(await make());
+      // The drawings here are meant to be clean.
+      expect(checked, "the checks find errors in the drawing").toBe(true);
+      expect(wrong).toEqual([]);
+    },
+    300_000,
+  );
 
   // The planner's own signals, anywhere (a switch leg included, as in bug 8), and generated ones taken away:
   // either the checks say what is wrong, or the planner and the simulator can use the drawing.
   const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
-  it.each(SEEDS)("regional rail sample with signals moved, seed %i", async (seed) => {
-    const doc = await sampleOf("regional_rail");
-    const engine = await loadRailEngine();
-    let view;
-    try {
-      view = engine.build(doc, null);
-    } finally {
-      engine.dispose();
-    }
-    let a = seed * 9301 + 49297;
-    const rnd = () => (a = (a * 9301 + 49297) % 233280) / 233280;
-    const signals = [...(doc.signals ?? [])];
-    const removed = [...(doc.signals_removed ?? [])];
-    let id = Math.max(0, ...[...doc.stations, ...doc.tracks, ...doc.switches].map((x) => x.id)) + 1;
-    for (let k = 0; k < 3; k++) {
-      const facing = rnd() < 0.5 ? 1 : -1;
-      const sw = view.switches[Math.floor(rnd() * view.switches.length)];
-      const tv = view.tracks[Math.floor(rnd() * view.tracks.length)]!;
-      const at =
-        sw && rnd() < 0.5
-          ? { type: "leg" as const, switch: sw.id, leg: Math.floor(rnd() * 3), x: rnd() * sw.length_m }
-          : { type: "track" as const, track: tv.id, line: 0, s: rnd() * tv.length_m };
-      signals.push({ id: id++, at, facing, kind: "main", name: "" });
-      const g = view.signals[Math.floor(rnd() * view.signals.length)];
-      if (g && rnd() < 0.5) removed.push({ at: g.at, facing: g.facing });
-    }
-    const { wrong } = await downstream({ ...doc, signals, signals_removed: removed });
-    expect(wrong).toEqual([]);
-  }, 300_000);
+  it.each(SEEDS)(
+    "regional rail sample with signals moved, seed %i",
+    async (seed) => {
+      const doc = await sampleOf("regional_rail");
+      const engine = await loadRailEngine();
+      let view;
+      try {
+        view = engine.build(doc, null);
+      } finally {
+        engine.dispose();
+      }
+      let a = seed * 9301 + 49297;
+      const rnd = () => (a = (a * 9301 + 49297) % 233280) / 233280;
+      const signals = [...(doc.signals ?? [])];
+      const removed = [...(doc.signals_removed ?? [])];
+      let id = Math.max(0, ...[...doc.stations, ...doc.tracks, ...doc.switches].map((x) => x.id)) + 1;
+      for (let k = 0; k < 3; k++) {
+        const facing = rnd() < 0.5 ? 1 : -1;
+        const sw = view.switches[Math.floor(rnd() * view.switches.length)];
+        const tv = view.tracks[Math.floor(rnd() * view.tracks.length)]!;
+        const at =
+          sw && rnd() < 0.5
+            ? { type: "leg" as const, switch: sw.id, leg: Math.floor(rnd() * 3), x: rnd() * sw.length_m }
+            : { type: "track" as const, track: tv.id, line: 0, s: rnd() * tv.length_m };
+        signals.push({ id: id++, at, facing, kind: "main", name: "" });
+        const g = view.signals[Math.floor(rnd() * view.signals.length)];
+        if (g && rnd() < 0.5) removed.push({ at: g.at, facing: g.facing });
+      }
+      const { wrong } = await downstream({ ...doc, signals, signals_removed: removed });
+      expect(wrong).toEqual([]);
+    },
+    300_000,
+  );
 });

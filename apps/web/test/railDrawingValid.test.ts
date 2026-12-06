@@ -224,29 +224,37 @@ const DRAWINGS: [string, () => Network][] = [
 ];
 
 describe("the railway drawing stays whole after any edit", () => {
-  it.each(DRAWINGS)("%s is whole to start with", (_name, make) => {
-    const doc = make();
-    expect(problems(doc, build(doc))).toEqual([]);
-  }, 300_000);
+  it.each(DRAWINGS)(
+    "%s is whole to start with",
+    (_name, make) => {
+      const doc = make();
+      expect(problems(doc, build(doc))).toEqual([]);
+    },
+    300_000,
+  );
 
   const runs = DRAWINGS.flatMap(([name, make]) => SEEDS.map((seed) => [name, seed, make] as const));
-  it.each(runs)("%s, seed %i", (_name, seed, make) => {
-    const r = random(seed);
-    let doc = make();
-    let view = build(doc) as RailView;
-    const done: string[] = [];
-    for (let step = 0; step < STEPS; step++) {
-      const edit = r.pick(EDITS)!;
-      const made = edit(doc, view, r);
-      if (!made) continue;
-      const [what, next] = made;
-      done.push(what);
-      const built = build(next);
-      const wrong = problems(next, built);
-      expect(wrong, `after ${done.join(" → ")}`).toEqual([]);
-      doc = next;
-      view = built as RailView;
-    }
-    expect(done.length).toBeGreaterThan(STEPS / 3);
-  }, 300_000);
+  it.each(runs)(
+    "%s, seed %i",
+    (_name, seed, make) => {
+      const r = random(seed);
+      let doc = make();
+      let view = build(doc) as RailView;
+      const done: string[] = [];
+      for (let step = 0; step < STEPS; step++) {
+        const edit = r.pick(EDITS)!;
+        const made = edit(doc, view, r);
+        if (!made) continue;
+        const [what, next] = made;
+        done.push(what);
+        const built = build(next);
+        const wrong = problems(next, built);
+        expect(wrong, `after ${done.join(" → ")}`).toEqual([]);
+        doc = next;
+        view = built as RailView;
+      }
+      expect(done.length).toBeGreaterThan(STEPS / 3);
+    },
+    300_000,
+  );
 });
