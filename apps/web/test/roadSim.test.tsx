@@ -11,8 +11,14 @@ import {
 } from "../src/features/road-sim/replay";
 import { DEFAULT_VEHICLE_VISUALS, vehicleVisualsFrom } from "../src/workspace/preferences";
 import { CarEmissionsTable, ConflictsTable, RoadSimulation } from "../src/features/road-sim/RoadSimulation";
-import { buildScenario, carEmissionClass, lineDepartures } from "../src/features/road-sim/scenario";
+import {
+  buildScenario,
+  carEmissionClass,
+  lineDepartures,
+  runningMass,
+} from "../src/features/road-sim/scenario";
 import type { Replay, RoadResult } from "../src/features/road-sim/types";
+import { paramValue } from "../src/features/costs/params";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { LegView, LineView, PointView } from "../src/features/street-lines/types";
@@ -172,6 +178,26 @@ describe("road scenario", () => {
     expect(l.departures.length).toBeGreaterThan(0);
     expect(scenario.driving_side).toBe("left");
     expect(scenario.traffic.off_peak_share).toBeGreaterThan(0);
+  });
+
+  it("runs a vehicle at its gross weight less the passengers it does not carry on average", () => {
+    const places = paramValue("mode.vehicle_capacity", "bus", undefined)[1];
+    expect(runningMass(bus(), undefined)).toBeCloseTo(19 - (0.75 * places * 75) / 1000, 1);
+    expect(runningMass(bus(), { "road.passenger_load_share": 1 })).toBe(19);
+    expect(
+      runningMass(bus({ vehicle: "solaris_urbino-12-electric-stoag" }), { "road.passenger_load_share": 0 }),
+    ).toBe(Math.round((19 - (70 * 75) / 1000) * 10) / 10);
+    const { scenario } = buildScenario({
+      lines: [bus()],
+      depots: [],
+      setups: [],
+      prefs: undefined,
+      from: 7 * H,
+      to: 9 * H,
+      warmup: 0,
+      engine: null,
+    });
+    expect(scenario.lines[0]!.vehicle.mass_t).toBe(runningMass(bus(), undefined));
   });
 
   it("leaves out lines that are not routed or have no service, and names lines without a depot", () => {

@@ -21,7 +21,8 @@ import { OverpassError } from "../gateway/overpass.client";
 import { type BikeAccess, StreetNetworkService, TILE_ZOOM } from "../street-network/street-network.service";
 import type { CapacitySettings, SweepDesign, SweepMetric } from "./params";
 import { type JobState, RunQueue } from "./queue";
-import { MAX_ROAD_TILES, type RoadScenario, type RoadSettings, roadTiles, tileOf } from "./road";
+import { MAX_ROAD_TILES, type RoadScenario, type RoadSettings, roadTiles, tileOf, withHeights } from "./road";
+import { TerrainService } from "../terrain/terrain.service";
 import type { CalendarPlan, CalendarSettings } from "./calendar";
 
 /** The network of a capacity run: the example metro, or the railway editor's topology with a lines file. */
@@ -321,7 +322,26 @@ export class RunsService {
     private readonly gbfs: GbfsClient,
     // Absent when the API is assembled without the project's kept data (some tests): feeds are then read live only.
     @Optional() private readonly kept?: ProjectDataCache,
+    // Absent in some tests: road runs are then flat (the worker says so).
+    @Optional() private readonly terrain?: TerrainService,
   ) {}
+
+  /**
+   * Purpose: a road run's street tile with the ground height of its nodes (the project's imported terrain, else
+   * Copernicus GLO-30), so battery and trolleybus energy climb and regenerate on the slopes.
+   * Output: the tile with `ele` tags; the tile as it was when the heights do not load (the run is then flat).
+   */
+  private async roadTileHeights(xml: string, projectId: string): Promise<string> {
+    if (!this.terrain) return xml;
+    try {
+      return await withHeights(xml, (points) => this.terrain!.points(points, projectId));
+    } catch (e) {
+      this.log.warn(
+        `road run: ground heights for a street tile did not load: ${e instanceof Error ? e.message : e}`,
+      );
+      return xml;
+    }
+  }
 
   /**
    * Purpose: save a run and queue it for the background worker.
@@ -775,7 +795,7 @@ export class RunsService {
             failedTile ??= `tile ${TILE_ZOOM}/${x}/${y} of ${tiles.length}: ${e instanceof Error ? e.message : String(e)}`;
             throw e;
           }
-          put(i, xml);
+          put(i, kind === "road" ? await this.roadTileHeights(xml, projectId) : xml);
           done++;
           if (done % 8 === 0 || done === tiles.length) {
             if (!(await open())) stopped = true;

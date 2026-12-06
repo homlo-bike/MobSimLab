@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Yawan fasinjoji: sassaucin yawan zirga-zirga (canjin fasinjojin layi saboda canjin tashinsa)",
     "cost.land.width_double_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo biyu",
     "cost.land.width_single_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo ɗaya",
-    "cost.land.compensation_share": "Sayen ƙasa da kadarori: gine-gine da sauran diyya a kan ƙimar ƙasa"
+    "cost.land.compensation_share": "Sayen ƙasa da kadarori: gine-gine da sauran diyya a kan ƙimar ƙasa",
+    "road.passenger_load_share": "Kwaikwayon hanya: rabon wuraren abin hawa da ke cike a matsakaici, don nauyinsa yayin tafiya",
+    "road.passenger_mass_kg": "Kwaikwayon hanya: nauyin fasinja ɗaya"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

@@ -129,6 +129,8 @@ export const roadEn = {
   "road.step.streets": "Loading the streets: {done} of {of} map tiles…",
   "road.note.junctionSetup": "Junction setup: {on} junctions given traffic lights, {off} without",
   "road.note.gateOffStreet": "Depot {depot}: a gate is not near a street a bus may use",
+  "road.note.flatGround":
+    "The ground heights did not load, so the streets are flat in this run: battery use leaves out climbs and descents.",
   "road.note.noOsmSignals":
     "OpenStreetMap maps no traffic lights on these streets, so every junction runs without lights and side streets wait for gaps in the main roads' traffic. Give the main junctions traffic lights in GIS › Streets.",
   "road.note.lineCannotRun": "{line} cannot run: {why}",

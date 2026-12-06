@@ -133,6 +133,8 @@ export const roadZu = {
   "road.note.junctionSetup":
     "Ukuhlelwa kwezimpambano: izimpambano ezingu-{on} zinamarobhothi, ezingu-{off} azinawo",
   "road.note.gateOffStreet": "Idepho {depot}: elinye isango alikho eduze komgwaqo ibhasi elingawusebenzisa",
+  "road.note.flatGround":
+    "Ukuphakama komhlabathi akulayishekanga, ngakho imigwaqo iyisicaba kulokhu kusebenza: ukusetshenziswa kwebhethri akubali ukwenyuka nokwehla.",
   "road.note.noOsmSignals":
     "I-OpenStreetMap ayibonisi marobhothi kule migwaqo, ngakho yonke impambano isebenza ngaphandle kwamarobhothi futhi imigwaqo emincane ilinda izikhala ethrafikini yemigwaqo emikhulu. Nika izimpambano ezinkulu amarobhothi ku-GIS › Imigwaqo.",
   "road.note.lineCannotRun": "I-{line} ayikwazi ukuqhuba: {why}",

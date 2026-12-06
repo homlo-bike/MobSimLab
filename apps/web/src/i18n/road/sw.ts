@@ -132,6 +132,8 @@ export const roadSw = {
   "road.note.junctionSetup": "Mpangilio wa makutano: makutano {on} yamepewa taa za barabarani, {off} bila",
   "road.note.gateOffStreet":
     "Bohari {depot}: lango moja haliko karibu na barabara ambayo basi linaweza kutumia",
+  "road.note.flatGround":
+    "Miinuko ya ardhi haikupakiwa, kwa hiyo barabara ni tambarare katika uendeshaji huu: matumizi ya betri hayajumuishi miinuko na miteremko.",
   "road.note.noOsmSignals":
     "OpenStreetMap haionyeshi taa za barabarani kwenye barabara hizi, kwa hiyo kila makutano huendeshwa bila taa na barabara ndogo husubiri nafasi katika msongamano wa barabara kuu. Wape makutano makuu taa za barabarani katika GIS › Barabara.",
   "road.note.lineCannotRun": "{line} haiwezi kuendeshwa: {why}",

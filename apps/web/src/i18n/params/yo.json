@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Iye àwọn arìnrìn-àjò: ìrọ̀rùn ìgbà tí ọkọ̀ ń ṣiṣẹ́ (ìyípadà àwọn arìnrìn-àjò ọ̀nà kan fún ìyípadà ìgbéra rẹ̀)",
     "cost.land.width_double_m": "Rírà ilẹ̀ àti dúkìá: fífẹ̀ ilẹ̀ tí a rà lẹ́gbẹ̀ẹ́ ojú irin méjì",
     "cost.land.width_single_m": "Rírà ilẹ̀ àti dúkìá: fífẹ̀ ilẹ̀ tí a rà lẹ́gbẹ̀ẹ́ ojú irin kan",
-    "cost.land.compensation_share": "Rírà ilẹ̀ àti dúkìá: àwọn ilé àti ìdáràn mìíràn lókè iye ilẹ̀"
+    "cost.land.compensation_share": "Rírà ilẹ̀ àti dúkìá: àwọn ilé àti ìdáràn mìíràn lókè iye ilẹ̀",
+    "road.passenger_load_share": "Ìṣàfihàn ọ̀nà: ìpín àwọn àyè ọkọ̀ tí ó kún ní àròpin, fún ìwúwo rẹ̀ nígbà ìrìn",
+    "road.passenger_mass_kg": "Ìṣàfihàn ọ̀nà: ìwúwo èrò kan"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

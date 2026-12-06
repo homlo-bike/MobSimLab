@@ -129,6 +129,8 @@ export const roadVi = {
   "road.step.streets": "Đang tải đường phố: {done} / {of} ô bản đồ…",
   "road.note.junctionSetup": "Thiết lập nút giao: {on} nút giao có đèn tín hiệu, {off} không có",
   "road.note.gateOffStreet": "Bãi xe {depot}: một cổng không ở gần con đường xe buýt được đi",
+  "road.note.flatGround":
+    "Không tải được độ cao mặt đất, nên đường phố trong lần chạy này là bằng phẳng: mức dùng pin không tính dốc lên và dốc xuống.",
   "road.note.noOsmSignals":
     "OpenStreetMap không ghi đèn tín hiệu nào trên các đường này, nên mọi nút giao đều chạy không có đèn và đường nhánh phải chờ khoảng trống trong dòng xe của đường chính. Hãy đặt đèn tín hiệu cho các nút giao chính trong GIS › Đường phố.",
   "road.note.lineCannotRun": "{line} không thể chạy: {why}",

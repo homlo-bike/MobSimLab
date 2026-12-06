@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Ọnụ ọgụgụ ndị njem: mgbanwe ugboro ọgbaghara (mgbanwe ndị njem nke ụzọ maka mgbanwe nrụọ ya)",
     "cost.land.width_double_m": "Ịzụta ala na ihe onwunwe: obosara ala a zụtara n'akụkụ ụzọ ígwè abụọ",
     "cost.land.width_single_m": "Ịzụta ala na ihe onwunwe: obosara ala a zụtara n'akụkụ otu ụzọ ígwè",
-    "cost.land.compensation_share": "Ịzụta ala na ihe onwunwe: ụlọ na ụgwọ mgbazi ndị ọzọ n'elu uru ala"
+    "cost.land.compensation_share": "Ịzụta ala na ihe onwunwe: ụlọ na ụgwọ mgbazi ndị ọzọ n'elu uru ala",
+    "road.passenger_load_share": "Ịme ihe atụ okporo ụzọ: òkè ebe ụgbọ dị n'ụzọ nkezi juputara, maka ịdị arọ ya mgbe ọ na-aga",
+    "road.passenger_mass_kg": "Ịme ihe atụ okporo ụzọ: ịdị arọ otu onye njem"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

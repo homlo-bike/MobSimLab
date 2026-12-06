@@ -468,6 +468,36 @@
       check: unverified
       rationale: "In-motion charging trolleybuses carry a smaller battery for sections without wires, typically 30–120 kWh."
 
+- key: road.passenger_load_share
+  label: "Road simulation: share of a vehicle's places that are full on average, for its running mass"
+  group: Depots and streets
+  unit: share
+  used_by: [road simulation battery energy]
+  values:
+    - context:
+        mode: "*"
+      low: 0.15
+      central: 0.25
+      high: 0.4
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line."
+- key: road.passenger_mass_kg
+  label: "Road simulation: mass of one passenger"
+  group: Depots and streets
+  unit: kg
+  used_by: [road simulation battery energy]
+  values:
+    - context:
+        mode: "*"
+      low: 70
+      central: 75
+      high: 80
+      basis: documented
+      sources: [en-15663]
+      check: unverified
+      rationale: "EN 15663 counts 75 kg for a standing passenger in reference masses for loaded vehicles."
 - key: road.advice_on_time_share
   label: "Road simulation advice: a street line with a smaller share of departures on time gets advice"
   group: Depots and streets

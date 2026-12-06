@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Lượng hành khách: độ co giãn tần suất (thay đổi hành khách của một tuyến khi số chuyến của nó thay đổi)",
     "cost.land.width_double_m": "Mua đất và tài sản: bề rộng đất mua dọc theo đường ray đôi",
     "cost.land.width_single_m": "Mua đất và tài sản: bề rộng đất mua dọc theo đường ray đơn",
-    "cost.land.compensation_share": "Mua đất và tài sản: công trình và các khoản bồi thường khác cộng thêm vào giá trị đất"
+    "cost.land.compensation_share": "Mua đất và tài sản: công trình và các khoản bồi thường khác cộng thêm vào giá trị đất",
+    "road.passenger_load_share": "Mô phỏng đường bộ: tỷ lệ chỗ của xe có người trung bình, để tính khối lượng khi chạy",
+    "road.passenger_mass_kg": "Mô phỏng đường bộ: khối lượng một hành khách"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

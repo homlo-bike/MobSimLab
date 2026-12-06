@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Yolcu sayısı: sıklık esnekliği (bir hattın seferlerindeki değişime karşı yolcularındaki değişim)",
     "cost.land.width_double_m": "Arazi ve mülk satın alma: çift hat boyunca satın alınan arazinin genişliği",
     "cost.land.width_single_m": "Arazi ve mülk satın alma: tek hat boyunca satın alınan arazinin genişliği",
-    "cost.land.compensation_share": "Arazi ve mülk satın alma: arazi değerinin üzerine binalar ve diğer tazminatlar"
+    "cost.land.compensation_share": "Arazi ve mülk satın alma: arazi değerinin üzerine binalar ve diğer tazminatlar",
+    "road.passenger_load_share": "Yol simülasyonu: bir aracın yerlerinden ortalamada dolu olan pay, seyir kütlesi için",
+    "road.passenger_mass_kg": "Yol simülasyonu: bir yolcunun kütlesi"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

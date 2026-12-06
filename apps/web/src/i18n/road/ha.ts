@@ -130,6 +130,8 @@ export const roadHa = {
   "road.note.junctionSetup":
     "Tsarin mahadar hanya: mahadai {on} an ba su fitilun hanya, {off} ba tare da su ba",
   "road.note.gateOffStreet": "Tashar motoci {depot}: wata ƙofa ba ta kusa da titin da bas zai iya bi",
+  "road.note.flatGround":
+    "Tsayin ƙasa bai loda ba, don haka tituna sun yi lebur a wannan gudu: amfani da batir bai haɗa da hawa da gangara ba.",
   "road.note.noOsmSignals":
     "OpenStreetMap ba ta nuna fitilun hanya a waɗannan tituna, don haka kowace mahada tana aiki ba tare da fitila ba, ƙananan tituna kuma suna jiran gibi a cunkoson manyan hanyoyi. Ba manyan mahadai fitilun hanya a GIS › Tituna.",
   "road.note.lineCannotRun": "{line} ba za ta iya gudana ba: {why}",

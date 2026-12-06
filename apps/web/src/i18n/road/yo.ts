@@ -128,6 +128,8 @@ export const roadYo = {
   "road.step.streets": "Ń ṣí àwọn òpópónà: àwòrán {done} nínú {of} ti máàpù…",
   "road.note.junctionSetup": "Ètò oríta: oríta {on} ní iná ìrìnnà, {off} kò ní",
   "road.note.gateOffStreet": "Ibùdó ọkọ̀ {depot}: ẹnu ọ̀nà kan kò sún mọ́ òpópónà tí bọ́ọ̀sì lè gbà",
+  "road.note.flatGround":
+    "Àwọn gíga ilẹ̀ kò gbé wọlé, nítorí náà àwọn òpópónà tẹ́jú nínú ìṣiṣẹ́ yìí: lílo bátírì kò ka ìgòkè àti ìsọ̀kalẹ̀ kún.",
   "road.note.noOsmSignals":
     "OpenStreetMap kò fi iná ìrìnnà kankan hàn lórí àwọn òpópónà wọ̀nyí, nítorí náà gbogbo oríta ń ṣiṣẹ́ láìsí iná, àwọn òpópónà kékeré sì ń dúró de àlàfo nínú ọkọ̀ àwọn ojú ọ̀nà ńlá. Fún àwọn oríta pàtàkì ní iná ìrìnnà ní GIS › Àwọn òpópónà.",
   "road.note.lineCannotRun": "{line} kò lè ṣiṣẹ́: {why}",

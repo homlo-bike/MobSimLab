@@ -129,6 +129,8 @@ export const roadPt = {
   "road.note.junctionSetup": "Cruzamentos: {on} cruzamentos com semáforos, {off} sem",
   "road.note.gateOffStreet":
     "Garagem {depot}: uma entrada não fica junto a uma rua que um autocarro possa usar",
+  "road.note.flatGround":
+    "As alturas do terreno não foram carregadas, por isso as ruas são planas nesta simulação: o consumo de bateria não inclui subidas e descidas.",
   "road.note.noOsmSignals":
     "O OpenStreetMap não regista semáforos nestas ruas, por isso todos os cruzamentos funcionam sem semáforos e as ruas secundárias esperam por intervalos no trânsito das vias principais. Coloque semáforos nos principais cruzamentos em SIG › Ruas.",
   "road.note.lineCannotRun": "{line} não pode circular: {why}",

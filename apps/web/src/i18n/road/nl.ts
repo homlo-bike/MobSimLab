@@ -130,6 +130,8 @@ export const roadNl = {
   "road.step.streets": "Straten laden: {done} van {of} kaarttegels…",
   "road.note.junctionSetup": "Kruispunten: {on} kruispunten met verkeerslichten, {off} zonder",
   "road.note.gateOffStreet": "Remise {depot}: een ingang ligt niet bij een straat die een bus mag gebruiken",
+  "road.note.flatGround":
+    "De terreinhoogten zijn niet geladen, dus de straten zijn in deze run vlak: het batterijverbruik laat stijgingen en dalingen buiten beschouwing.",
   "road.note.noOsmSignals":
     "OpenStreetMap kent op deze straten geen verkeerslichten, dus alle kruispunten werken zonder lichten en zijstraten wachten op gaten in het verkeer van de hoofdwegen. Geef de belangrijkste kruispunten verkeerslichten in GIS › Straten.",
   "road.note.lineCannotRun": "{line} kan niet rijden: {why}",

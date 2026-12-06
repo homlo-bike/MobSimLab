@@ -7,9 +7,10 @@ import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
 import type { DepotEngine, SavedDepot } from "../depots/types";
 import { projectServiceDay, servicePeriods } from "../journey-planner/network";
+import { paramValue } from "../costs/params";
 import { fullTiming } from "../street-lines/modes";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
-import { lineServiceDay } from "../street-lines/service";
+import { lineServiceDay, vehicleById } from "../street-lines/service";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
 import { central } from "./params";
@@ -88,6 +89,7 @@ export function roadLine(
       width_m: veh.width_m,
       max_speed_kmh: line.profile.max_speed_kmh,
       weight_t: line.profile.weight_t,
+      mass_t: runningMass(line, prefs),
       energy,
       battery_kwh: energy === "other" ? null : central("road.battery_capacity_kwh", mode, prefs),
       hvac_kw: central("energy.hvac_power_kw", mode, prefs),
@@ -110,6 +112,19 @@ export function roadLine(
     pull_in: trip("pull_in"),
     depot: line.depotId && depotIds.has(line.depotId) ? line.depotId : null,
   };
+}
+
+/**
+ * Purpose: the mass a line's vehicle runs at: its gross weight less the passengers it does not carry on average
+ * (`road.passenger_load_share` of its places full, `road.passenger_mass_kg` each). Places come from the catalogue
+ * vehicle, else the library's (`mode.vehicle_capacity`).
+ */
+export function runningMass(line: SavedStreetLine, prefs: PreferencesDoc["values"] | undefined): number {
+  const mode = line.profile.mode;
+  const places = vehicleById(line.vehicle)?.capacity ?? paramValue("mode.vehicle_capacity", mode, prefs)[1];
+  const empty = (1 - Math.min(1, central("road.passenger_load_share", mode, prefs))) * places;
+  const mass = line.profile.weight_t - (empty * central("road.passenger_mass_kg", mode, prefs)) / 1000;
+  return Math.max(1, Math.round(mass * 10) / 10);
 }
 
 /** Purpose: a depot for the road run: its driving network and a slot for each vehicle of its lines. */

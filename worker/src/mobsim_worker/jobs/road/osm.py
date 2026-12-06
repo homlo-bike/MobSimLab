@@ -512,6 +512,64 @@ def clip(data: OsmData, west: float, south: float, east: float, north: float) ->
     }
 
 
+def _height(tags: dict[str, str]) -> float | None:
+    """The node's ``ele`` tag in metres, or None when it has none or it is not a number."""
+    try:
+        v = float(tags.get("ele", "").replace(",", ".").split()[0])
+    except (ValueError, IndexError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def fill_heights(data: OsmData, cell_m: float = 200.0) -> int:
+    """Give every node a ground height for SUMO's elevation, from the ``ele`` tags the API added.
+
+    A node without one (the depots' added nodes, or a point the terrain had no data for) takes the height of
+    the nearest node that has one, so no slope is invented between a known height and a missing one (which
+    netconvert would read as 0 m). Nodes are looked up in a grid of ``cell_m`` cells, ring by ring.
+
+    Returns:
+        How many nodes had a height of their own; 0 leaves the data as it is (the run is then flat).
+    """
+    known: dict[tuple[int, int], list[tuple[float, float, float]]] = {}
+    lat0 = sum(v[1] for v in data.nodes.values()) / max(1, len(data.nodes))
+    kx = 111_320.0 * math.cos(math.radians(lat0))
+    ky = 110_574.0
+
+    def cell(lon: float, lat: float) -> tuple[int, int]:
+        return (int(math.floor(lon * kx / cell_m)), int(math.floor(lat * ky / cell_m)))
+
+    missing: list[int] = []
+    for nid, (lon, lat, tags) in data.nodes.items():
+        h = _height(tags)
+        if h is None:
+            missing.append(nid)
+        else:
+            known.setdefault(cell(lon, lat), []).append((lon, lat, h))
+            tags["ele"] = f"{h:.1f}"
+    have = len(data.nodes) - len(missing)
+    if not have:
+        return 0
+    for nid in missing:
+        lon, lat, tags = data.nodes[nid]
+        cx, cy = cell(lon, lat)
+        best: tuple[float, float] | None = None
+        r = 0
+        # Search rings until a height is found, and one ring more (a nearer node can sit in the next ring).
+        while best is None or r <= 1 + math.ceil(math.sqrt(best[0]) / cell_m):
+            for dx in range(-r, r + 1):
+                for dy in range(-r, r + 1):
+                    if max(abs(dx), abs(dy)) != r:
+                        continue
+                    for klon, klat, h in known.get((cx + dx, cy + dy), ()):
+                        d = ((klon - lon) * kx) ** 2 + ((klat - lat) * ky) ** 2
+                        if best is None or d < best[0]:
+                            best = (d, h)
+            r += 1
+        tags["ele"] = f"{best[1]:.1f}"
+    return have
+
+
 def write(data: OsmData, path: str) -> None:
     """Write the data as one OSM XML file (nodes, then ways, then relations, as netconvert expects)."""
     root = ET.Element("osm", version="0.6", generator="mobsimlab")

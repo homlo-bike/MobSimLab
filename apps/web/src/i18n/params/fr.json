@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Fréquentation : élasticité à la fréquence (variation des voyageurs d’une ligne pour une variation de ses départs)",
     "cost.land.width_double_m": "Acquisition de terrains et de biens : largeur du terrain acquis le long d’une voie double",
     "cost.land.width_single_m": "Acquisition de terrains et de biens : largeur du terrain acquis le long d’une voie unique",
-    "cost.land.compensation_share": "Acquisition de terrains et de biens : bâtiments et autres indemnisations en plus de la valeur du terrain"
+    "cost.land.compensation_share": "Acquisition de terrains et de biens : bâtiments et autres indemnisations en plus de la valeur du terrain",
+    "road.passenger_load_share": "Simulation routière : part des places d'un véhicule occupées en moyenne, pour sa masse en marche",
+    "road.passenger_mass_kg": "Simulation routière : masse d'un voyageur"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

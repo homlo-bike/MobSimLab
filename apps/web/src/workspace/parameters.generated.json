@@ -5638,6 +5638,34 @@
    }
   },
   {
+   "id": "road.passenger_load_share",
+   "label": "Road simulation: share of a vehicle's places that are full on average, for its running mass",
+   "group": "Depots and streets",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.15,
+     0.25,
+     0.4
+    ]
+   }
+  },
+  {
+   "id": "road.passenger_mass_kg",
+   "label": "Road simulation: mass of one passenger",
+   "group": "Depots and streets",
+   "unit": "kg",
+   "kind": "number",
+   "values": {
+    "*": [
+     70,
+     75,
+     80
+    ]
+   }
+  },
+  {
    "id": "road.advice_on_time_share",
    "label": "Road simulation advice: a street line with a smaller share of departures on time gets advice",
    "group": "Depots and streets",

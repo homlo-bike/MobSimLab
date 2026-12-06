@@ -35,6 +35,8 @@ const vehicle = z.object({
   width_m: z.number().finite().min(1.5).max(3.5),
   max_speed_kmh: z.number().finite().min(10).max(150),
   weight_t: z.number().finite().min(1).max(60),
+  /** Running mass with the average passenger load, t (the energy model's mass); `weight_t` when absent. */
+  mass_t: z.number().finite().min(1).max(60).optional(),
   /** `battery` and `trolleybus` run with SUMO's battery model; `other` (diesel and the rest) without. */
   energy: z.enum(["battery", "trolleybus", "other"]),
   battery_kwh: z.number().finite().min(0).max(2000).nullable(),
@@ -259,4 +261,37 @@ export function roadTiles(s: RoadScenario): [number, number][] {
     });
   }
   return [...seen.values()].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+}
+
+/**
+ * Purpose: an OSM XML street tile with a ground height (`ele`, m) on every node the terrain has one for, so the
+ * road run's streets have their slopes (the worker passes `--osm.elevation` to netconvert).
+ * Inputs: the tile; a function giving the heights of points in order (null where there is no data).
+ * Output: the tile with the heights added; the tile as it was when it has no nodes.
+ */
+export async function withHeights(
+  xml: string,
+  heightsOf: (points: [number, number][]) => Promise<Array<number | null>>,
+): Promise<string> {
+  const NODE = /<node\b([^>]*?)(\/?)>/g;
+  const attr = (attrs: string, name: string) => {
+    const m = new RegExp(`\\b${name}="([^"]*)"`).exec(attrs);
+    return m ? Number(m[1]) : NaN;
+  };
+  const points: [number, number][] = [];
+  for (const m of xml.matchAll(NODE)) points.push([attr(m[1]!, "lon"), attr(m[1]!, "lat")]);
+  if (!points.length) return xml;
+  const ok = points.map(([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat));
+  const asked = points.filter((_, i) => ok[i]);
+  const got = asked.length ? await heightsOf(asked) : [];
+  const heights: Array<number | null> = [];
+  let k = 0;
+  for (let i = 0; i < points.length; i++) heights.push(ok[i] ? (got[k++] ?? null) : null);
+  let i = 0;
+  return xml.replace(NODE, (whole, attrs: string, closed: string) => {
+    const h = heights[i++];
+    if (h === null || h === undefined || !Number.isFinite(h)) return whole;
+    const tag = `<tag k="ele" v="${h.toFixed(1)}"/>`;
+    return closed ? `<node${attrs}>${tag}</node>` : `<node${attrs}>${tag}`;
+  });
 }

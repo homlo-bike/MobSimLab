@@ -157,6 +157,7 @@ def netconvert(
     left_hand: bool,
     keep: Sequence[str] = (),
     should_stop: Callable[[], bool] | None = None,
+    elevation: bool = False,
 ) -> list[str]:
     """Build the SUMO network from the OSM file.
 
@@ -167,6 +168,8 @@ def netconvert(
         left_hand: Traffic drives on the left.
         keep: Edges that must not be merged with their neighbours (the depots' lanes and drives).
         should_stop: Ends netconvert when it says yes (``Stopped``).
+        elevation: Read the nodes' ``ele`` tags as ground heights, so streets have their slopes (battery
+            and trolleybus energy climb and regenerate on them); every node must then have one.
 
     Returns:
         netconvert's warnings (the first few, for the run's notes).
@@ -199,6 +202,8 @@ def netconvert(
     ]
     if left_hand:
         args.append("--lefthand")
+    if elevation:
+        args.append("--osm.elevation")
     if keep:
         keep_file = os.path.join(cwd, "keep.txt")
         with open(keep_file, "w", encoding="utf-8") as f:

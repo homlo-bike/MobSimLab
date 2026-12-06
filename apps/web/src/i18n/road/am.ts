@@ -126,6 +126,7 @@ export const roadAm = {
   "road.step.streets": "መንገዶች በመጫን ላይ፦ ከ{of} የካርታ ሰቆች {done}…",
   "road.note.junctionSetup": "የመገናኛ ቅንብር፦ {on} መገናኛዎች የትራፊክ መብራት ተሰጥቷቸዋል፣ {off} ያለ መብራት",
   "road.note.gateOffStreet": "ዴፖ {depot}፦ አንዱ በር አውቶቡስ ሊጠቀምበት ከሚችል መንገድ አጠገብ አይደለም",
+  "road.note.flatGround": "የመሬት ከፍታዎች አልተጫኑም፣ ስለዚህ በዚህ ሩጫ መንገዶቹ ጠፍጣፋ ናቸው፦ የባትሪ ፍጆታ ዳገትና ቁልቁለትን አያካትትም።",
   "road.note.noOsmSignals":
     "OpenStreetMap በእነዚህ መንገዶች ላይ ምንም የትራፊክ መብራት አያሳይም፤ ስለዚህ ሁሉም መገናኛዎች ያለ መብራት ይሠራሉ፣ ትናንሽ መንገዶችም በዋና መንገዶች ትራፊክ ውስጥ ክፍተት ይጠብቃሉ። በGIS › መንገዶች ለዋና መገናኛዎች የትራፊክ መብራት ይስጡ።",
   "road.note.lineCannotRun": "{line} ሊሠራ አይችልም፦ {why}",

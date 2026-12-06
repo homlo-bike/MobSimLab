@@ -14346,6 +14346,42 @@
     "trolleybus": 2
    }
   },
+  "road.passenger_load_share": {
+   "used_by": [
+    "road simulation battery energy"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.passenger_mass_kg": {
+   "used_by": [
+    "road simulation battery energy"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "en-15663"
+     ],
+     "rationale": "EN 15663 counts 75 kg for a standing passenger in reference masses for loaded vehicles."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "road.advice_on_time_share": {
    "used_by": [
     "road simulation advice"

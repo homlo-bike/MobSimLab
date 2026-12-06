@@ -714,3 +714,39 @@ def test_a_stop_built_as_a_bay_pulls_the_bus_off_the_lane(tmp_path: Path) -> Non
     assert 'parking="true"' in (tmp_path / "transit.rou.xml").read_text()
     ln_out = result["lines"][0]
     assert ln_out["problem"] is None and ln_out["trips_run"] == ln_out["trips"] > 0
+
+
+def test_every_node_gets_a_ground_height_from_its_nearest_neighbour() -> None:
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415
+
+    data = merge_tiles(tiles())
+    assert osm.fill_heights(data) == 0, "no heights loaded: the data stays flat"
+    assert all("ele" not in t for _, _, t in data.nodes.values())
+    ids = sorted(data.nodes)
+    for k, nid in enumerate(ids):
+        if k % 2 == 0:
+            data.nodes[nid][2]["ele"] = str(100 + k)
+    added = data.add_node((data.nodes[ids[0]][0] + 1e-5, data.nodes[ids[0]][1]))
+    assert osm.fill_heights(data) == len(ids[::2])
+    assert all(osm._height(t) is not None for _, _, t in data.nodes.values())
+    # The added node sits next to the first node and takes its height.
+    assert data.nodes[added][2]["ele"] == "100.0"
+
+
+def test_streets_climb_where_the_ground_does(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
+
+    data = merge_tiles(tiles())
+    west = min(v[0] for v in data.nodes.values())
+    for lon, _, t in data.nodes.values():
+        t["ele"] = f"{(lon - west) * 111_320 * 0.05:.1f}"  # a 5 % climb to the east
+    osm.fill_heights(data)
+    osm.write(data, str(tmp_path / "hill.osm"))
+    netconvert(
+        str(tmp_path / "hill.osm"), str(tmp_path / "hill.net.xml"), str(tmp_path), False, elevation=True
+    )
+    net = RoadNet(str(tmp_path / "hill.net.xml"))
+    zs = [n.getCoord3D()[2] for n in net.net.getNodes()]
+    assert max(zs) - min(zs) > 10
