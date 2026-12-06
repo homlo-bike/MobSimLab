@@ -652,6 +652,10 @@ fn dist2_to_segment(q: P2, a: P2, b: P2) -> f64 {
     d.dot(d)
 }
 
+/// How far a route runs clear of a switch point's other routes before its fouling point is taken
+/// as found, m.
+const FOULING_CLEAR_M: f64 = 5.0;
+
 /// Length of route the fouling search collects the other routes' nearby segments for at a time, m.
 const FOULING_STRETCH_M: f64 = 200.0;
 /// Segments of a route per bounding box in [`block_boxes`].
@@ -1167,6 +1171,13 @@ pub fn topology(dz: &Design) -> Topology {
                         .sqrt();
                     if near < cm - 1e-6 {
                         last = d;
+                    } else if d - last >= FOULING_CLEAR_M {
+                        // Clear of the other routes: the fouling point is where the switch's
+                        // routes part. Where they come close again further on (the two tracks of a
+                        // station beyond a loop's turnout, at the clearance marker distance) is
+                        // other track, not the switch (Damascus test: switch 81's fouling point
+                        // lay 224 m away, through the station, and the kernel stopped there).
+                        break;
                     }
                     d += step;
                 }

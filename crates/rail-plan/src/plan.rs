@@ -2825,7 +2825,39 @@ impl<'a> Planner<'a> {
         // train left where its last run ended holds that place, and runs in its way are taken back
         // (Damascus test: trains that could not be stabled stood in terminal platforms with others
         // planned into them, and the kernel stopped there). The reservations were for placing.
+        // Taking back the runs of the trains in the way leaves those trains standing earlier, which
+        // on a line between two one-platform terminals ran back through the whole day (Damascus
+        // retest, T5: 21 of 219 trips). Taking back the standing train's own last runs instead can
+        // keep more: both are tried, and the plan that runs more trips is kept.
         self.reserved.clear();
+        let mut own = self.clone();
+        let (mut own_trips, mut own_tv) = (trips.clone(), trip_vehicle.clone());
+        self.settle_day(&mut trips, &mut trip_vehicle, false);
+        own.settle_day(&mut own_trips, &mut own_tv, true);
+        if own.service_count() > self.service_count() {
+            *self = own;
+        }
+    }
+
+    /// Purpose: the number of passenger trips placed.
+    fn service_count(&self) -> usize {
+        self.runs
+            .iter()
+            .filter(|r| r.kind == RunKind::Service && !r.calls.is_empty())
+            .count()
+    }
+
+    /// Purpose: leave no train planned into a place where another stands for the rest of the day.
+    /// Every train not put away on a track of its own holds where its last run ended; a run in its
+    /// way is taken back with the rest of its train's day, or, with `own_first`, the standing
+    /// train's own last run is taken back first, so it stands where its run before ended.
+    /// Inputs: the trips and the train of each placed trip (both updated as runs are taken back).
+    fn settle_day(
+        &mut self,
+        trips: &mut [Trip],
+        trip_vehicle: &mut [Option<usize>],
+        own_first: bool,
+    ) {
         let mut work: Vec<usize> = (0..self.vehicles.len()).rev().collect();
         let mut budget = 20 * self.vehicles.len() + 100;
         let mut sent = HashSet::new();
@@ -2847,18 +2879,28 @@ impl<'a> Planner<'a> {
                 budget -= 1;
                 match self.hold_last_place(v, END_OF_DAY_S) {
                     Err(Some((r, _))) if r < self.runs.len() => {
-                        match self.take_back(r, v, &mut trips, &mut trip_vehicle) {
-                            Some(w) => {
-                                // The train taken back is sent to stabling from where it now
-                                // stands, if it can be.
-                                if !matches!(self.vehicles[w].at, Place::Storage(_))
-                                    && sent.insert(w)
-                                {
-                                    let _ = self.pull_in(w, false);
-                                }
-                                work.push(w);
-                            }
-                            None => break,
+                        let other = self.runs[r].vehicle;
+                        let taken = if own_first && other != v {
+                            self.take_back(lr, other, trips, trip_vehicle)
+                        } else {
+                            None
+                        };
+                        let taken = match taken {
+                            Some(w) => Some(w),
+                            None => self.take_back(r, v, trips, trip_vehicle),
+                        };
+                        let Some(w) = taken else {
+                            break;
+                        };
+                        // The train taken back is sent to stabling from where it now stands, if
+                        // it can be.
+                        if !matches!(self.vehicles[w].at, Place::Storage(_)) && sent.insert(w) {
+                            let _ = self.pull_in(w, false);
+                        }
+                        work.push(w);
+                        if w == v {
+                            // It stands somewhere else now: looked at again from there.
+                            break;
                         }
                     }
                     _ => break,
@@ -4774,6 +4816,11 @@ impl<'a> Planner<'a> {
                 }
             }
         }
+        // Only the first run decides where the train ends up: a pull-out after a pull-in of its
+        // day finds the train gone from that track as well.
+        if !self.room_to_put_back(run) {
+            return None;
+        }
         let blocked_by = self.runs[self.vehicles[standing].last_run].name.clone();
         // The latest first, so each train goes back onto its track as it stood.
         for &i in later.iter().rev() {
@@ -4846,6 +4893,27 @@ impl<'a> Planner<'a> {
                 last_run: 0,
             },
         }
+    }
+
+    /// Purpose: whether a train whose pull-out is taken back (with the rest of its day) still
+    /// finds room on its storage track: other trains may have been put away there since it left
+    /// (Damascus test: a third train pulled into a two-train siding after one had left, that
+    /// train's pull-out was taken back, and the kernel stopped there).
+    /// Inputs: a placed run's index. Output: true for any run other than such a pull-out.
+    fn room_to_put_back(&self, run: usize) -> bool {
+        let Some(&(si, _, _)) = self.pulled_from.get(&run) else {
+            return true;
+        };
+        let w = self.runs[run].vehicle;
+        let dep = self.runs[run].run.depart_s;
+        let st = &self.stacks[si];
+        let mut after = st.clone();
+        // Its later stays on the track go with the rest of its day; it stays from then on.
+        after.stays.retain(|x| !(x.0 == w && x.1 > dep));
+        if let Some(x) = after.stays.iter_mut().find(|x| x.0 == w && x.2 == dep) {
+            x.2 = f64::INFINITY;
+        }
+        after.peak(dep, f64::INFINITY) <= st.capacity
     }
 
     /// Purpose: take back a placed pull-out: its train goes back onto its storage track where it
@@ -4928,6 +4996,9 @@ impl<'a> Planner<'a> {
                 self.runs[i].kind != RunKind::Service || !self.trip_of_run.contains_key(&i)
             })
         {
+            return None;
+        }
+        if !self.room_to_put_back(run) {
             return None;
         }
         // Try: without the pull-out, and with the trips its own, the standing train waits for the
