@@ -1560,6 +1560,9 @@ export const editorsNl = {
     "Alle getekende lijnen rijden samen op één klok. Treinen rijden volgens plan, zonder willekeurige vertragingen; voertuigen van straatlijnen hebben het verkeer van de eerste testrun.",
   "capacity.replay.none": "Er is niets af te spelen: in de periode reed geen enkele lijn.",
   "capacity.replay.stopped": "De run stopte vroegtijdig, dus de treinen staan vanaf dan stil: {why}",
+  "capacity.planned.title": "Voertuigen volgens plan",
+  "capacity.planned.note":
+    "Er is nog geen test gedraaid. Elk voertuig staat waar de dienstregeling het zet: geparkeerd in de stalling, wachtend bij het eindpunt of onderweg op de route. Treinen rijden zonder vertraging, voertuigen van straatlijnen met het gebruikelijke verkeer.",
   "capacity.summary":
     "{period} · {trips} ritten met marges gepland · {out} treinen in dienst, {reserve} in reserve",
   "capacity.importNotes": "Importnotities ({n})",

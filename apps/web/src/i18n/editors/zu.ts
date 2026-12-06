@@ -1588,6 +1588,9 @@ export const editorsZu = {
   "capacity.replay.none": "Akukho okungadlalwa futhi: awukho umugqa owahamba kulesi sikhathi.",
   "capacity.replay.stopped":
     "Ukugijima kwama ngaphambi kwesikhathi, ngakho izitimela zimile kusukela lapho: {why}",
+  "capacity.planned.title": "Izimoto njengoba kuhleliwe",
+  "capacity.planned.note":
+    "Akukabi khona ukuhlolwa okusebenzile. Imoto ngayinye ikuleyo ndawo isheduli eyibeka kuyo: imile edepho yayo, ilinde esitobhini sokugcina noma isendleleni yayo. Izitimela zihamba ngaphandle kokubambezeleka, izimoto zemizila yemigwaqo nethrafikhi evamile.",
   "capacity.summary":
     "{period} · uhambo olungu-{trips} luhlelwe ngezikhala · izitimela ezingu-{out} ziyasebenza, ezingu-{reserve} zigciniwe",
   "capacity.importNotes": "Amanothi okungenisa ({n})",

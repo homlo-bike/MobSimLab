@@ -337,6 +337,28 @@ describe("road replay", () => {
     expect(vehiclesAt(REPLAY, 7 * H + 30)[0]).toMatchObject({ lonlat: [8.41, 47.31], parked: true });
   });
 
+  it("drives out of its slot over the frame before its first and into it over the frame after its last", () => {
+    // Halfway through the frame before its first: halfway from the slot (8.4) to its first sample (8.5).
+    const out = vehiclesAt(REPLAY, 7 * H + 5)[0]!;
+    expect(out.parked).toBe(false);
+    expect(out.lonlat[0]).toBeCloseTo(8.45, 6);
+    // Halfway through the frame after its last: halfway from its last sample (8.501) to the slot (8.41).
+    const back = vehiclesAt(REPLAY, 7 * H + 25)[0]!;
+    expect(back.parked).toBe(false);
+    expect(back.lonlat[0]).toBeCloseTo((8.501 + 8.41) / 2, 6);
+  });
+
+  it("keeps a vehicle without a slot on the map: where its track starts before, where it ends after", () => {
+    const r: Replay = {
+      ...REPLAY,
+      frames: 6,
+      vehicles: [{ ...REPLAY.vehicles[0]!, slot_out: null, slot_in: null }],
+    };
+    for (let t = 7 * H; t <= 7 * H + 50; t += 5) expect(vehiclesAt(r, t).length).toBe(1);
+    expect(vehiclesAt(r, 7 * H)[0]).toMatchObject({ lonlat: [8.5, 47.37], parked: true, heading: 350 });
+    expect(vehiclesAt(r, 7 * H + 50)[0]).toMatchObject({ lonlat: [8.501, 47.37], speed_kmh: 0 });
+  });
+
   it("interpolates between frames, the heading the short way round", () => {
     const v = vehiclesAt(REPLAY, 7 * H + 15)[0]!;
     expect(v.parked).toBe(false);

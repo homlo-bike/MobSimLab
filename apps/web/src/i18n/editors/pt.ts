@@ -1559,6 +1559,9 @@ export const editorsPt = {
     "Todas as linhas desenhadas se movem juntas num mesmo relógio. Os trens circulam como planejado, sem atrasos aleatórios; os veículos das linhas de rua enfrentam o tráfego da primeira execução do teste.",
   "capacity.replay.none": "Não há nada para reproduzir: nenhuma linha circulou no período.",
   "capacity.replay.stopped": "A execução parou antes, por isso os trens ficam parados a partir daí: {why}",
+  "capacity.planned.title": "Veículos conforme o planeado",
+  "capacity.planned.note":
+    "Ainda não foi feito nenhum teste. Cada veículo está onde o horário o coloca: estacionado na garagem, à espera no terminal ou no seu percurso. Os comboios circulam sem atrasos e os veículos das linhas de rua com o trânsito habitual.",
   "capacity.summary":
     "{period} · {trips} viagens planejadas com folgas · {out} trens em serviço, {reserve} de reserva",
   "capacity.importNotes": "Notas de importação ({n})",

@@ -1512,6 +1512,9 @@ export const editorsIg = {
   "capacity.replay.none": "Ọ dịghị ihe a ga-akpọghachi: ọ dịghị ahịrị gara n'oge a.",
   "capacity.replay.stopped":
     "Ọsọ ahụ kwụsịrị n'oge, ya mere ụgbọ okporo ígwè na-anọ ọdụ site n'oge ahụ: {why}",
+  "capacity.planned.title": "Ụgbọala dịka e mere atụmatụ",
+  "capacity.planned.note":
+    "Enwebeghị ule a gbara. Ụgbọala ọ bụla nọ ebe usoro oge tinyere ya: a dọbara ya n'ebe nchekwa ya, ọ na-eche na ọdụ ikpeazụ ma ọ bụ ọ nọ n'ụzọ ya. Ụgbọ okporo ígwè na-aga n'egbughị oge, ụgbọala ahịrị okporo ámá na-aga n'okporo ụzọ dịka ọ na-adị.",
   "capacity.summary":
     "{period} · njem {trips} ka ahaziri nwere oghere · ụgbọ {out} na-arụ ọrụ, {reserve} na nchekwa",
   "capacity.importNotes": "Ndetu mbubata ({n})",

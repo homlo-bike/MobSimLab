@@ -84,7 +84,13 @@ The frequencies do not always improve in order. A line can work every 5 minutes 
 After a test that ran in your browser, **Replay on the map** shows every drawn line's vehicles moving together on one clock, trains and street line vehicles alike, from the start of the warm-up to the end of the recovery after the period. **Play**, **Pause**, **Reset**, **Speed** and the time slider work as in the [road simulation's replay](road-simulation.md), and the vehicles have the same colours (Project preferences → Visuals): on time, late, very late, out of service, or parked.
 
 - **Trains** run the period as planned and run through the interlocking without the random delays, the same run that gives the on-time figure without delays. A train is in service from its first passenger departure until it arrives at the end of its last trip; before and after, it runs or stands out of service, for example on its storage track. If that run stops early (a deadlock), the trains stand still from then on and the replay says why.
-- **Street line vehicles** run their timetable with the traffic of the test's first run, at an even speed along each leg's route and standing at each stop for as long as they stood there. Before their first trip and after their last, they are parked at the line's depot, or at the first stop when the line has none.
+- **Street line vehicles** run their timetable with the traffic of the test's first run, at an even speed along each leg's route and standing at each stop for as long as they stood there. Before their first trip each vehicle drives out of its depot along the line's pull-out run to the first stop, arriving a few minutes before it leaves; after its last trip it drives back along the pull-in run. The rest of the time it is parked in its depot slot (the slot the depot's layout gives it, as in the road simulation), else at the line's depot point or its depot's gate, else at the first stop when the line has no depot.
+
+No vehicle appears or disappears on the map: every vehicle is shown from the first moment of the replay to the last, parked, waiting or moving.
+
+### Vehicles as planned
+
+Before a test has run in your browser, **Vehicles as planned** shows the whole fleet on the map for the period you chose: every train and street line vehicle where the timetable puts it, parked in its depot, waiting at its layover or out on its route. It opens at the start of the period, and **Play** and the time slider work as in the replay. Trains run as planned without delays; street line vehicles run each trip with the usual traffic (the expected delay, not one that varies). It follows the period and the network as you change them, and gives way to the replay once a test has finished.
 
 The replay is worked out when the test has finished; on a large network this takes a few seconds more. Runs saved on the server and runs opened from the project have no replay: run the test again in the browser to see it.
 

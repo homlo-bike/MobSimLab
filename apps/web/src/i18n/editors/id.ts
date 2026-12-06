@@ -1551,6 +1551,9 @@ export const editorsId = {
   "capacity.replay.none":
     "Tidak ada yang bisa diputar ulang: tidak ada jalur yang berjalan pada periode ini.",
   "capacity.replay.stopped": "Putaran berhenti lebih awal, jadi kereta diam sejak saat itu: {why}",
+  "capacity.planned.title": "Kendaraan sesuai rencana",
+  "capacity.planned.note":
+    "Belum ada uji yang dijalankan. Setiap kendaraan berada di tempat yang ditetapkan jadwal: diparkir di depo, menunggu di terminal, atau di rutenya. Kereta berjalan tanpa keterlambatan, kendaraan jalur jalan dengan lalu lintas biasa.",
   "capacity.summary":
     "{period} · {trips} perjalanan direncanakan dengan cadangan · {out} kereta beroperasi, {reserve} cadangan",
   "capacity.importNotes": "Catatan impor ({n})",
