@@ -342,7 +342,8 @@
     "804dea0a": "biaya konstruksi: kontingensi",
     "7b28c03a": "penilaian: pemeriksaan jumlah penumpang",
     "f09e4e51": "jumlah penumpang proses permintaan: jalur yang jadwalnya berubah sejak proses itu",
-    "7cec7f07": "biaya pembangunan: pembelian tanah dan properti"
+    "7cec7f07": "biaya pembangunan: pembelian tanah dan properti",
+    "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1217,6 +1218,7 @@
     "c206aff8": "Satu rel dengan ruang bebas bangunan, drainase, pagar, dan jalan servis: sekitar 4 m lebih sempit daripada rel ganda.",
     "cab2a156": "Kim et al. (2020, hlm. 5): kompensasi untuk bangunan sekitar 10–20 % di atas biaya tanah dalam studi kelayakan.",
     "a7098af0": "Kelurusan rute: panjang satu arah di antara halte ujungnya dibagi jarak garis lurus di antara keduanya. Pedoman jaringan bus umumnya menjaga rute di bawah sekitar 1,3 hingga 1,4 kali jarak garis lurus; pola jalan sendiri menambah sekitar 1,2. Trayek melingkar tidak diperiksa.",
-    "550e8adf": "Pada trayek pendek, satu blok merupakan bagian besar dari jarak garis lurus sehingga rasionya kurang bermakna; pemeriksaan melewatkan halte ujung yang berjarak kurang dari sekitar 1 km."
+    "550e8adf": "Pada trayek pendek, satu blok merupakan bagian besar dari jarak garis lurus sehingga rasionya kurang bermakna; pemeriksaan melewatkan halte ujung yang berjarak kurang dari sekitar 1 km.",
+    "d1992e1b": "Dari pintu ke pintu pada puncak pagi: waktu jalan kaki, menunggu dan naik angkutan umum dibandingkan waktu mobil saat lalu lintas lancar. Angkutan umum biasanya disebut kompetitif hingga sekitar 1,5 kali waktu mobil dan buruk di atas sekitar 2 kali; pasangan tanpa rute angkutan umum sama sekali selalu dicantumkan."
   }
 }

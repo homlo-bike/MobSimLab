@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Vervoerwijzekeuze: minuten om naar en van de auto te gaan en te parkeren, per autoverplaatsing",
     "demand.transit.access_factor": "Openbaar vervoer: langste looproute naar of van een halte, als veelvoud van het invloedsgebied van de modus",
     "demand.transit.transfer_max_m": "Openbaar vervoer: langste looproute tussen twee haltes om over te stappen",
+    "demand.transit.unserved_time_ratio": "Resultaten: een paar als slecht bediend tonen als het ov meer dan zoveel keer de autotijd nodig heeft",
     "demand.cycle.factor.track": "Invloedsgebied: een meter op een vrijliggend fietspad telt als dit deel van een meter op een gewone straat",
     "demand.cycle.factor.lane": "Invloedsgebied: een meter op een geschilderde fietsstrook telt als dit deel van een meter op een gewone straat",
     "demand.cycle.factor.busy_road": "Invloedsgebied: een meter op een hoofdweg zonder fietsstrook telt als dit deel van een meter op een gewone straat",

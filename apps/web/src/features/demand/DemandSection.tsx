@@ -1035,6 +1035,46 @@ function Results({
           </table>
         </div>
       </div>
+      {result.unserved_lines && (
+        <div className="mt-4">
+          <h4 className="font-medium">{t("dem.unserved")}</h4>
+          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+            {result.unserved_lines.length
+              ? t("dem.unservedIntro", {
+                  ratio: demandValue("demand.transit.unserved_time_ratio", preferences),
+                })
+              : t("dem.unservedNone", {
+                  ratio: demandValue("demand.transit.unserved_time_ratio", preferences),
+                })}
+          </p>
+          {result.unserved_lines.length > 0 && (
+            <table className="mt-1 min-w-full text-sm">
+              <thead>
+                <tr className="border-b border-slate-200">
+                  <th className={th}>{t("dem.col.from")}</th>
+                  <th className={th}>{t("dem.col.to")}</th>
+                  <th className={`${th} text-right`}>{t("dem.col.tripsWeekday")}</th>
+                  <th className={`${th} text-right`}>{t("dem.col.ptVsCar")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.unserved_lines.slice(0, 15).map((u) => (
+                  <tr key={`${u.from}-${u.to}`} className="border-b border-slate-100">
+                    <td className={td}>{zoneName.get(u.from) ?? u.from}</td>
+                    <td className={td}>{zoneName.get(u.to) ?? u.to}</td>
+                    <td className={num}>{fmt(u.trips)}</td>
+                    <td className={num}>
+                      {u.transit_min === null
+                        ? t("dem.noPath", { car: fmt(u.car_min) })
+                        : t("dem.ptVsCarMin", { pt: fmt(u.transit_min), car: fmt(u.car_min) })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
       <p className="mt-4 text-sm text-slate-600">
         {t("dem.roads", { links: fmt(result.road.links.length), crowded: fmt(crowded) })}
       </p>

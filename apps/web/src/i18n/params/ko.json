@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "수단 선택: 승용차 통행당 차까지 오가고 주차하는 데 드는 분",
     "demand.transit.access_factor": "대중교통: 정류장까지 또는 정류장에서의 최장 보행, 수단 이용권의 배수",
     "demand.transit.transfer_max_m": "대중교통: 환승을 위한 두 정류장 사이 최장 보행",
+    "demand.transit.unserved_time_ratio": "결과: 대중교통이 승용차 시간의 이 배수보다 오래 걸리면 그 쌍을 서비스 불량으로 표시",
     "demand.cycle.factor.track": "이용권: 분리 자전거도로 1 m를 일반 도로 1 m의 이 비율로 계산",
     "demand.cycle.factor.lane": "이용권: 도색 자전거 차로 1 m를 일반 도로 1 m의 이 비율로 계산",
     "demand.cycle.factor.busy_road": "이용권: 자전거 차로가 없는 간선 도로 1 m를 일반 도로 1 m의 이 비율로 계산",
