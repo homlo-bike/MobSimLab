@@ -8399,6 +8399,25 @@
     "*": 0
    }
   },
+  "demand.transit.unserved_time_ratio": {
+   "used_by": [
+    "results: trips public transport serves badly"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Door to door in the morning peak, public transport walk, wait and ride time against the car's free-flow time. Transit is commonly called competitive within about 1.5 times the car time and poor beyond about 2 times; pairs with no public transport path at all are always listed."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "demand.cycle.factor.track": {
    "used_by": [
     "cycling skims: perceived distance",

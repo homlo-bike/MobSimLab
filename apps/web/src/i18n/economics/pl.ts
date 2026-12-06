@@ -471,6 +471,15 @@ export const economicsPl = {
   "dem.col.busiest": "Najbardziej obciążony odcinek dnia",
   "dem.busiestStops": "Najbardziej obciążone przystanki",
   "dem.desire": "Najważniejsze linie pożądanych podróży transportem publicznym",
+  "dem.unserved": "Podróże źle obsługiwane przez transport publiczny",
+  "dem.unservedIntro":
+    "Pary stref z największą liczbą podróży autem i transportem publicznym, gdzie transport publiczny w porannym szczycie jedzie ponad {ratio} razy dłużej niż auto albo nie ma połączenia. Nowa lub prostsza linia mogłaby tam zdobyć pasażerów.",
+  "dem.col.tripsWeekday": "Podróże w dzień roboczy",
+  "dem.col.ptVsCar": "Transport publiczny wobec auta",
+  "dem.ptVsCarMin": "{pt} wobec {car} min",
+  "dem.noPath": "brak połączenia, auto {car} min",
+  "dem.unservedNone":
+    "Transport publiczny jedzie najwyżej {ratio} razy dłużej niż auto między wszystkimi parami stref z podróżami.",
   "dem.roads":
     "Drogi: odcinki ulic z ruchem samochodowym: {links}; {crowded} osiąga 90 % przepustowości w którymś okresie.",
   "dem.downloadOmx": "Pobierz macierze podróży (OMX)",

@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Nhọrọ ụzọ njem: nkeji iji gaa, si na ịdọba ụgbọ ala, kwa njem ụgbọ ala",
     "demand.transit.access_factor": "Njem ọha: ije ụkwụ kacha ogologo gaa ma ọ bụ si n'ebe nkwụsị, dị ka mmụba nke mpaghara nnweta ụdị ahụ",
     "demand.transit.transfer_max_m": "Njem ọha: ije ụkwụ kacha ogologo n'etiti ebe nkwụsị abụọ maka mgbanwe",
+    "demand.transit.unserved_time_ratio": "Nsonaazụ: depụta ụzọ abụọ dị ka nke a na-anaghị arụ ọrụ nke ọma mgbe njem ọha were karịa ugboro a nke oge ụgbọ ala",
     "demand.cycle.factor.track": "Mpaghara nnweta: otu mita n'ụzọ igwe kwụ otu ebe e kewapụrụ na-agụ dị ka òkè a nke otu mita n'okporo ụzọ nkịtị",
     "demand.cycle.factor.lane": "Mpaghara nnweta: otu mita n'ụzọ igwe kwụ otu ebe e sere agba na-agụ dị ka òkè a nke otu mita n'okporo ụzọ nkịtị",
     "demand.cycle.factor.busy_road": "Mpaghara nnweta: otu mita n'okporo ụzọ jupụtara na-enweghị ụzọ igwe kwụ otu ebe na-agụ dị ka òkè a nke otu mita n'okporo ụzọ nkịtị",

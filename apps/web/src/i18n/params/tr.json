@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Tür seçimi: otomobil yolculuğu başına otomobile gidip gelme ve park etme dakikası",
     "demand.transit.access_factor": "Toplu taşıma: durağa veya duraktan en uzun yürüyüş, türün etki alanının katı olarak",
     "demand.transit.transfer_max_m": "Toplu taşıma: aktarma için iki durak arasındaki en uzun yürüyüş",
+    "demand.transit.unserved_time_ratio": "Sonuçlar: toplu taşıma araba süresinin bu katından uzun sürüyorsa çifti kötü hizmet alan olarak listele",
     "demand.cycle.factor.track": "Etki alanı: ayrılmış bisiklet yolunda bir metre, normal sokakta bir metrenin bu kadarı sayılır",
     "demand.cycle.factor.lane": "Etki alanı: boyalı bisiklet şeridinde bir metre, normal sokakta bir metrenin bu kadarı sayılır",
     "demand.cycle.factor.busy_road": "Etki alanı: bisiklet şeridi olmayan ana yolda bir metre, normal sokakta bir metrenin bu kadarı sayılır",

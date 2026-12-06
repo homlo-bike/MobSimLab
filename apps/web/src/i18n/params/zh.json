@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "方式选择：每次小汽车出行往返车辆及停车的分钟数",
     "demand.transit.access_factor": "公共交通：往返车站的最长步行，为该方式服务范围的倍数",
     "demand.transit.transfer_max_m": "公共交通：换乘时两站之间的最长步行",
+    "demand.transit.unserved_time_ratio": "结果：公共交通耗时超过小汽车时间的这一倍数时，将该分区对列为服务较差",
     "demand.cycle.factor.track": "服务范围：独立自行车道上一米折算为普通街道一米的比例",
     "demand.cycle.factor.lane": "服务范围：划线自行车道上一米折算为普通街道一米的比例",
     "demand.cycle.factor.busy_road": "服务范围：无自行车道的主干路上一米折算为普通街道一米的比例",

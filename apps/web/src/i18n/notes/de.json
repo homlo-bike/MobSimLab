@@ -342,7 +342,8 @@
     "804dea0a": "Baukosten: Reserve",
     "7b28c03a": "Bewertung: Plausibilitätsprüfung der Fahrgastzahl",
     "f09e4e51": "Nachfragelauf-Fahrgastzahl: Linien, deren Fahrplan sich seit dem Lauf geändert hat",
-    "7cec7f07": "Baukosten: Grund- und Immobilienerwerb"
+    "7cec7f07": "Baukosten: Grund- und Immobilienerwerb",
+    "812b3bb1": "Ergebnisse: Fahrten, die der ÖPNV schlecht bedient"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1217,6 +1218,7 @@
     "c206aff8": "Ein Gleis mit Lichtraumprofil, Entwässerung, Zäunen und einem Wartungsweg: etwa 4 m weniger als bei einem zweigleisigen Gleis.",
     "cab2a156": "Kim et al. (2020, S. 5): Die Entschädigung für Bauwerke beträgt in Machbarkeitsstudien etwa 10–20 % zusätzlich zu den Grundkosten.",
     "a7098af0": "Direktheit der Route: Länge einer Richtung zwischen ihren Endhaltestellen geteilt durch die Luftlinie dazwischen. Leitfäden für Busnetze halten Routen meist unter etwa dem 1,3- bis 1,4-Fachen der Luftlinie; das Straßenraster allein ergibt etwa 1,2. Ringlinien werden nicht geprüft.",
-    "550e8adf": "Auf kurzen Linien ist ein Block ein großer Teil der Luftlinie, sodass das Verhältnis wenig aussagt; die Prüfung lässt Endhaltestellen aus, die weniger als etwa 1 km auseinander liegen."
+    "550e8adf": "Auf kurzen Linien ist ein Block ein großer Teil der Luftlinie, sodass das Verhältnis wenig aussagt; die Prüfung lässt Endhaltestellen aus, die weniger als etwa 1 km auseinander liegen.",
+    "d1992e1b": "Von Tür zu Tür in der Morgenspitze: Fuß-, Warte- und Fahrzeit im ÖPNV gegenüber der Autofahrzeit bei freiem Verkehr. ÖPNV gilt meist bis etwa zum 1,5-Fachen der Autozeit als konkurrenzfähig und ab etwa dem 2-Fachen als schlecht; Paare ganz ohne ÖPNV-Verbindung werden immer gelistet."
   }
 }

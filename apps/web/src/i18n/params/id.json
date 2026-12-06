@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Pemilihan moda: menit untuk berjalan ke dan dari mobil serta parkir, per perjalanan mobil",
     "demand.transit.access_factor": "Angkutan umum: jalan kaki terjauh ke atau dari halte, sebagai kelipatan area layanan moda",
     "demand.transit.transfer_max_m": "Angkutan umum: jalan kaki terjauh antara dua halte untuk berpindah",
+    "demand.transit.unserved_time_ratio": "Hasil: tandai pasangan sebagai dilayani buruk bila angkutan umum butuh lebih dari kelipatan waktu mobil ini",
     "demand.cycle.factor.track": "Area layanan: satu meter di jalur sepeda terpisah dihitung sebagai bagian ini dari satu meter di jalan biasa",
     "demand.cycle.factor.lane": "Area layanan: satu meter di lajur sepeda bercat dihitung sebagai bagian ini dari satu meter di jalan biasa",
     "demand.cycle.factor.busy_road": "Area layanan: satu meter di jalan utama tanpa lajur sepeda dihitung sebagai bagian ini dari satu meter di jalan biasa",

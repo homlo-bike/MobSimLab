@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Choix modal : minutes pour rejoindre et quitter la voiture et se garer, par déplacement en voiture",
     "demand.transit.access_factor": "Transport public : marche la plus longue vers ou depuis un arrêt, en multiple de la zone de desserte du mode",
     "demand.transit.transfer_max_m": "Transport public : marche la plus longue entre deux arrêts pour changer de ligne",
+    "demand.transit.unserved_time_ratio": "Résultats : signaler une paire comme mal desservie quand les transports publics prennent plus que ce multiple du temps en voiture",
     "demand.cycle.factor.track": "Desserte : un mètre sur piste cyclable séparée compte pour cette fraction d'un mètre sur rue ordinaire",
     "demand.cycle.factor.lane": "Desserte : un mètre sur bande cyclable peinte compte pour cette fraction d'un mètre sur rue ordinaire",
     "demand.cycle.factor.busy_road": "Desserte : un mètre sur route principale sans bande cyclable compte pour cette fraction d'un mètre sur rue ordinaire",

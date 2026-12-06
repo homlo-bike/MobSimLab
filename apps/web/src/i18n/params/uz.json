@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Transport turini tanlash: har bir avtomobil qatnovi uchun avtomobilga borish, kelish va toʻxtatish daqiqalari",
     "demand.transit.access_factor": "Jamoat transporti: bekatga yoki undan eng uzun piyoda yoʻl, tur xizmat hududining karralarida",
     "demand.transit.transfer_max_m": "Jamoat transporti: oʻtirib oʻtish uchun ikki bekat orasidagi eng uzun piyoda yoʻl",
+    "demand.transit.unserved_time_ratio": "Natijalar: jamoat transporti avtomobil vaqtining shuncha baravaridan koʻp vaqt olsa, juftni yomon xizmat koʻrsatilgan deb koʻrsatish",
     "demand.cycle.factor.track": "Xizmat hududi: alohida velosiped yoʻlagidagi bir metr oddiy koʻchadagi bir metrning shu ulushi hisoblanadi",
     "demand.cycle.factor.lane": "Xizmat hududi: boʻyalgan velosiped polosasidagi bir metr oddiy koʻchadagi bir metrning shu ulushi hisoblanadi",
     "demand.cycle.factor.busy_road": "Xizmat hududi: velosiped polosasisiz katta koʻchadagi bir metr oddiy koʻchadagi bir metrning shu ulushi hisoblanadi",

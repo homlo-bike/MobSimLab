@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Wybór środka transportu: minuty na dojście do samochodu, od niego i zaparkowanie, na podróż samochodem",
     "demand.transit.access_factor": "Transport publiczny: najdłuższe dojście do przystanku lub od niego, jako wielokrotność obszaru ciążenia środka",
     "demand.transit.transfer_max_m": "Transport publiczny: najdłuższe dojście między dwoma przystankami przy przesiadce",
+    "demand.transit.unserved_time_ratio": "Wyniki: oznacz parę jako źle obsługiwaną, gdy transport publiczny jedzie dłużej niż tyle razy czas autem",
     "demand.cycle.factor.track": "Obszar ciążenia: metr wydzieloną drogą rowerową liczy się jako taka część metra zwykłą ulicą",
     "demand.cycle.factor.lane": "Obszar ciążenia: metr malowanym pasem rowerowym liczy się jako taka część metra zwykłą ulicą",
     "demand.cycle.factor.busy_road": "Obszar ciążenia: metr drogą główną bez pasa rowerowego liczy się jako taka część metra zwykłą ulicą",

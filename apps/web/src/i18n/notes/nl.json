@@ -342,7 +342,8 @@
     "804dea0a": "bouwkosten: onvoorzien",
     "7b28c03a": "beoordeling: controle van de reizigersaantallen",
     "f09e4e51": "reizigers uit de vraagberekening: lijnen waarvan de dienstregeling sinds de berekening is veranderd",
-    "7cec7f07": "bouwkosten: aankoop van grond en vastgoed"
+    "7cec7f07": "bouwkosten: aankoop van grond en vastgoed",
+    "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1217,6 +1218,7 @@
     "c206aff8": "Eén spoor met zijn profiel van vrije ruimte, afwatering, hekken en een onderhoudspad: ongeveer 4 m minder dan een dubbelspoor.",
     "cab2a156": "Kim et al. (2020, p. 5): de vergoeding voor bouwwerken is in haalbaarheidsstudies ongeveer 10–20 % bovenop de grondkosten.",
     "a7098af0": "Directheid van de route: lengte van een richting tussen de eindhaltes gedeeld door de rechte afstand. Richtlijnen voor busnetten houden routes meestal onder ongeveer 1,3 tot 1,4 keer die afstand; het stratenpatroon alleen geeft al zo'n 1,2. Ringlijnen worden niet gecontroleerd.",
-    "550e8adf": "Op korte lijnen is één blok een groot deel van de rechte afstand, dus zegt de verhouding weinig; de controle slaat eindhaltes over die minder dan ongeveer 1 km uit elkaar liggen."
+    "550e8adf": "Op korte lijnen is één blok een groot deel van de rechte afstand, dus zegt de verhouding weinig; de controle slaat eindhaltes over die minder dan ongeveer 1 km uit elkaar liggen.",
+    "d1992e1b": "Van deur tot deur in de ochtendspits: loop-, wacht- en rijtijd met het ov tegenover de autotijd bij vrije doorstroming. Het ov heet meestal concurrerend tot ongeveer 1,5 keer de autotijd en slecht boven ongeveer 2 keer; paren zonder enige ov-verbinding worden altijd getoond."
   }
 }

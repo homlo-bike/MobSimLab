@@ -462,6 +462,15 @@ export const economicsHa = {
   "dem.col.busiest": "Sashi mafi cunkoso, rana",
   "dem.busiestStops": "Tashoshi mafi cunkoso",
   "dem.desire": "Mafi girman layukan buƙatar sufurin jama'a",
+  "dem.unserved": "Tafiye-tafiyen da sufurin jama'a ke yi wa mummunan sabis",
+  "dem.unservedIntro":
+    "Nau'o'in yankuna masu mafi yawan tafiye-tafiyen mota da na sufurin jama'a, inda a cunkoson safiya sufurin jama'a ke ɗaukar lokaci fiye da ninki {ratio} na mota, ko babu hanya kwata-kwata. Sabon layi ko mafi miƙewa a can zai iya jawo fasinjoji.",
+  "dem.col.tripsWeekday": "Tafiye-tafiye a ranar aiki",
+  "dem.col.ptVsCar": "Sufurin jama'a da mota",
+  "dem.ptVsCarMin": "{pt} da minti {car}",
+  "dem.noPath": "babu hanya, mota minti {car}",
+  "dem.unservedNone":
+    "Sufurin jama'a yana ɗaukar aƙalla ninki {ratio} na lokacin mota tsakanin duk nau'o'in yankuna masu tafiye-tafiye.",
   "dem.roads":
     "Tituna: sassan tituna {links} suna da zirga-zirgar motoci, {crowded} suna kai 90% na ƙarfinsu a wani lokaci.",
   "dem.downloadOmx": "Sauke matrix ɗin tafiye-tafiye (OMX)",

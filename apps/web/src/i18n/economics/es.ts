@@ -471,6 +471,15 @@ export const economicsEs = {
   "dem.col.busiest": "Tramo más cargado del día",
   "dem.busiestStops": "Paradas con más movimiento",
   "dem.desire": "Principales líneas de deseo en transporte público",
+  "dem.unserved": "Viajes que el transporte público atiende mal",
+  "dem.unservedIntro":
+    "Pares de zonas con más viajes en coche y transporte público donde el transporte público tarda más de {ratio} veces lo que el coche en la punta de la mañana, o no tiene ruta. Una línea nueva o más directa podría ganar viajeros allí.",
+  "dem.col.tripsWeekday": "Viajes por día laborable",
+  "dem.col.ptVsCar": "Transporte público frente a coche",
+  "dem.ptVsCarMin": "{pt} frente a {car} min",
+  "dem.noPath": "sin ruta, coche {car} min",
+  "dem.unservedNone":
+    "El transporte público tarda como máximo {ratio} veces el tiempo del coche entre todos los pares de zonas con viajes.",
   "dem.roads":
     "Vías: {links} tramos de calle llevan tráfico de coches; {crowded} alcanzan el 90 % de su capacidad en algún periodo.",
   "dem.downloadOmx": "Descargar matrices de viajes (OMX)",

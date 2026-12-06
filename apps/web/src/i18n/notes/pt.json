@@ -342,7 +342,8 @@
     "804dea0a": "custo de construção: contingência",
     "7b28c03a": "avaliação: verificação dos passageiros",
     "f09e4e51": "passageiros da simulação da procura: linhas cujo horário mudou desde a simulação",
-    "7cec7f07": "custo de construção: compra de terrenos e imóveis"
+    "7cec7f07": "custo de construção: compra de terrenos e imóveis",
+    "812b3bb1": "Resultados: viagens mal atendidas pelo transporte público"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1217,6 +1218,7 @@
     "c206aff8": "Uma via com seu gabarito, drenagem, cercas e um caminho de serviço: cerca de 4 m a menos que uma via dupla.",
     "cab2a156": "Kim et al. (2020, p. 5): a indenização por estruturas é cerca de 10–20 % a mais sobre o custo do terreno nos estudos de viabilidade.",
     "a7098af0": "Retidão da rota: comprimento de um sentido entre os terminais dividido pela distância em linha reta. Os guias de redes de ônibus costumam manter as rotas abaixo de 1,3 a 1,4 vez essa distância; só a malha viária acrescenta cerca de 1,2. Linhas circulares não são verificadas.",
-    "550e8adf": "Em linhas curtas um quarteirão é grande parte da distância em linha reta e a razão diz pouco; a verificação ignora terminais a menos de cerca de 1 km."
+    "550e8adf": "Em linhas curtas um quarteirão é grande parte da distância em linha reta e a razão diz pouco; a verificação ignora terminais a menos de cerca de 1 km.",
+    "d1992e1b": "De porta a porta no pico da manhã: caminhada, espera e viagem no transporte público contra o tempo de carro em fluxo livre. O transporte público costuma ser chamado competitivo até cerca de 1,5 vez o tempo do carro e ruim acima de cerca de 2 vezes; pares sem nenhuma rota de transporte público são sempre listados."
   }
 }

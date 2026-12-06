@@ -3568,6 +3568,20 @@
    }
   },
   {
+   "id": "demand.transit.unserved_time_ratio",
+   "label": "Results: list a pair as badly served when public transport takes more than this many times the car time",
+   "group": "Demand",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     2,
+     2.5
+    ]
+   }
+  },
+  {
    "id": "demand.cycle.factor.track",
    "label": "Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street",
    "group": "Demand",

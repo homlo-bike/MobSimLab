@@ -458,6 +458,15 @@ export const economicsId = {
   "dem.col.busiest": "Ruas tersibuk sehari",
   "dem.busiestStops": "Halte tersibuk",
   "dem.desire": "Garis keinginan angkutan umum teratas",
+  "dem.unserved": "Perjalanan yang dilayani buruk oleh angkutan umum",
+  "dem.unservedIntro":
+    "Pasangan zona dengan perjalanan mobil dan angkutan umum terbanyak, di mana pada puncak pagi angkutan umum butuh lebih dari {ratio} kali waktu mobil, atau tidak ada rute sama sekali. Trayek baru atau lebih lurus di sana bisa menarik penumpang.",
+  "dem.col.tripsWeekday": "Perjalanan per hari kerja",
+  "dem.col.ptVsCar": "Angkutan umum vs mobil",
+  "dem.ptVsCarMin": "{pt} vs {car} menit",
+  "dem.noPath": "tidak ada rute, mobil {car} menit",
+  "dem.unservedNone":
+    "Angkutan umum butuh paling banyak {ratio} kali waktu mobil di antara semua pasangan zona yang memiliki perjalanan.",
   "dem.roads":
     "Jalan: {links} ruas jalan dilalui lalu lintas mobil; {crowded} mencapai 90 % kapasitasnya pada suatu periode.",
   "dem.downloadOmx": "Unduh matriks perjalanan (OMX)",

@@ -453,6 +453,15 @@ export const economicsIg = {
   "dem.col.busiest": "Akụkụ kacha jupụta, ụbọchị",
   "dem.busiestStops": "Ọdụ kacha jupụta",
   "dem.desire": "Ahịrị ọchịchọ ụgbọ ọha kachasị ukwuu",
+  "dem.unserved": "Njem ndị njem ọha anaghị arụ ọrụ nke ọma",
+  "dem.unservedIntro":
+    "Ụzọ abụọ mpaghara nwere njem ụgbọ ala na njem ọha kacha ọtụtụ, ebe n'oge ọgba aghara ụtụtụ njem ọha na-ewe karịa ugboro {ratio} oge ụgbọ ala, ma ọ bụ enweghị ụzọ ọ bụla. Ụzọ ọhụrụ ma ọ bụ nke kwụ ọtọ karị ebe ahụ nwere ike ịdọta ndị njem.",
+  "dem.col.tripsWeekday": "Njem n'ụbọchị ọrụ",
+  "dem.col.ptVsCar": "Njem ọha na ụgbọ ala",
+  "dem.ptVsCarMin": "{pt} na nkeji {car}",
+  "dem.noPath": "enweghị ụzọ, ụgbọ ala nkeji {car}",
+  "dem.unservedNone":
+    "Njem ọha na-ewe kacha ugboro {ratio} oge ụgbọ ala n'etiti mpaghara abụọ niile nwere njem.",
   "dem.roads":
     "Okporo ụzọ: akụkụ okporo ụzọ {links} nwere okporo ụzọ ụgbọ ala, {crowded} na-eru 90% nke ike ha n'oge ụfọdụ.",
   "dem.downloadOmx": "Budata matriks njem (OMX)",

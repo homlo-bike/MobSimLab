@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Elección modal: minutos para ir y volver del coche y aparcar, por viaje en coche",
     "demand.transit.access_factor": "Transporte público: caminata más larga hacia o desde una parada, como múltiplo del área de influencia del modo",
     "demand.transit.transfer_max_m": "Transporte público: caminata más larga entre dos paradas para cambiar de línea",
+    "demand.transit.unserved_time_ratio": "Resultados: marcar un par como mal servido cuando el transporte público tarda más que este múltiplo del tiempo en coche",
     "demand.cycle.factor.track": "Área de influencia: un metro en un carril bici segregado cuenta como esta parte de un metro en una calle normal",
     "demand.cycle.factor.lane": "Área de influencia: un metro en un carril bici pintado cuenta como esta parte de un metro en una calle normal",
     "demand.cycle.factor.busy_road": "Área de influencia: un metro en una vía principal sin carril bici cuenta como esta parte de un metro en una calle normal",

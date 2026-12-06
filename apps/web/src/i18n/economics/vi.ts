@@ -459,6 +459,15 @@ export const economicsVi = {
   "dem.col.busiest": "Đoạn đông nhất trong ngày",
   "dem.busiestStops": "Điểm dừng đông nhất",
   "dem.desire": "Các đường mong muốn hàng đầu bằng giao thông công cộng",
+  "dem.unserved": "Chuyến đi giao thông công cộng phục vụ kém",
+  "dem.unservedIntro":
+    "Các cặp vùng có nhiều chuyến đi bằng ô tô và giao thông công cộng nhất, nơi giờ cao điểm sáng giao thông công cộng mất hơn {ratio} lần thời gian ô tô hoặc không có tuyến nào. Một tuyến mới hoặc thẳng hơn ở đó có thể thu hút hành khách.",
+  "dem.col.tripsWeekday": "Chuyến mỗi ngày thường",
+  "dem.col.ptVsCar": "Giao thông công cộng so với ô tô",
+  "dem.ptVsCarMin": "{pt} so với {car} phút",
+  "dem.noPath": "không có tuyến, ô tô {car} phút",
+  "dem.unservedNone":
+    "Giữa mọi cặp vùng có chuyến đi, giao thông công cộng mất tối đa {ratio} lần thời gian ô tô.",
   "dem.roads":
     "Đường: {links} đoạn phố có ô tô lưu thông; {crowded} đoạn đạt 90 % năng lực trong một khung giờ.",
   "dem.downloadOmx": "Tải ma trận chuyến đi (OMX)",

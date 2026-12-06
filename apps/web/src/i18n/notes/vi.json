@@ -342,7 +342,8 @@
     "804dea0a": "chi phí xây dựng: dự phòng",
     "7b28c03a": "đánh giá: kiểm tra lượng hành khách",
     "f09e4e51": "lượng hành khách của lần chạy nhu cầu: các tuyến có lịch chạy thay đổi kể từ lần chạy",
-    "7cec7f07": "chi phí xây dựng: mua đất và tài sản"
+    "7cec7f07": "chi phí xây dựng: mua đất và tài sản",
+    "812b3bb1": "Kết quả: chuyến đi giao thông công cộng phục vụ kém"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1217,6 +1218,7 @@
     "c206aff8": "Một đường ray với khổ giới hạn công trình, thoát nước, hàng rào và lối đi bảo trì: hẹp hơn đường ray đôi khoảng 4 m.",
     "cab2a156": "Kim et al. (2020, tr. 5): bồi thường cho công trình xây dựng vào khoảng 10–20 % cộng thêm vào chi phí đất trong các nghiên cứu khả thi.",
     "a7098af0": "Độ thẳng của tuyến: chiều dài một chiều giữa hai bến cuối chia cho khoảng cách đường chim bay giữa chúng. Các hướng dẫn mạng xe buýt thường giữ tuyến dưới khoảng 1,3 đến 1,4 lần khoảng cách này; riêng lưới đường đã thêm khoảng 1,2. Tuyến vòng không được kiểm tra.",
-    "550e8adf": "Trên tuyến ngắn, một khối nhà chiếm phần lớn khoảng cách đường chim bay nên tỷ số ít ý nghĩa; phép kiểm tra bỏ qua các bến cuối cách nhau dưới khoảng 1 km."
+    "550e8adf": "Trên tuyến ngắn, một khối nhà chiếm phần lớn khoảng cách đường chim bay nên tỷ số ít ý nghĩa; phép kiểm tra bỏ qua các bến cuối cách nhau dưới khoảng 1 km.",
+    "d1992e1b": "Từ cửa đến cửa vào giờ cao điểm sáng: thời gian đi bộ, chờ và đi xe bằng giao thông công cộng so với thời gian ô tô khi đường thông thoáng. Giao thông công cộng thường được coi là cạnh tranh trong khoảng 1,5 lần thời gian ô tô và kém khi vượt khoảng 2 lần; các cặp không có tuyến giao thông công cộng nào luôn được liệt kê."
   }
 }

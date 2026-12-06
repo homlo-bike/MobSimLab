@@ -472,6 +472,15 @@ export const economicsDe = {
   "dem.col.busiest": "Stärkster Abschnitt am Tag",
   "dem.busiestStops": "Stärkste Haltestellen",
   "dem.desire": "Stärkste ÖPNV-Wunschlinien",
+  "dem.unserved": "Fahrten, die der ÖPNV schlecht bedient",
+  "dem.unservedIntro":
+    "Zonenpaare mit den meisten Auto- und ÖPNV-Fahrten, bei denen der ÖPNV in der Morgenspitze mehr als {ratio}-mal so lange braucht wie das Auto oder gar keine Verbindung hat. Eine neue oder direktere Linie könnte dort Fahrgäste gewinnen.",
+  "dem.col.tripsWeekday": "Fahrten je Werktag",
+  "dem.col.ptVsCar": "ÖPNV gegenüber Auto",
+  "dem.ptVsCarMin": "{pt} gegenüber {car} min",
+  "dem.noPath": "keine Verbindung, Auto {car} min",
+  "dem.unservedNone":
+    "Der ÖPNV braucht zwischen allen Zonenpaaren mit Fahrten höchstens das {ratio}-Fache der Autozeit.",
   "dem.roads":
     "Straßen: {links} Straßenabschnitte tragen Autoverkehr; {crowded} erreichen in einem Zeitraum 90 % ihrer Kapazität.",
   "dem.downloadOmx": "Fahrtenmatrizen herunterladen (OMX)",

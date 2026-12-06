@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Verkehrsmittelwahl: Minuten für den Weg zum und vom Pkw und zum Parken, je Pkw-Fahrt",
     "demand.transit.access_factor": "ÖPNV: längster Fußweg zu oder von einer Haltestelle, als Vielfaches des Einzugsbereichs des Verkehrsmittels",
     "demand.transit.transfer_max_m": "ÖPNV: längster Fußweg zwischen zwei Haltestellen zum Umsteigen",
+    "demand.transit.unserved_time_ratio": "Ergebnisse: ein Paar als schlecht bedient listen, wenn der ÖPNV mehr als so viel Mal die Autozeit braucht",
     "demand.cycle.factor.track": "Einzugsbereich: ein Meter auf einem eigenen Radweg zählt so viel wie ein Meter auf einer normalen Straße",
     "demand.cycle.factor.lane": "Einzugsbereich: ein Meter auf einem markierten Radfahrstreifen zählt so viel wie ein Meter auf einer normalen Straße",
     "demand.cycle.factor.busy_road": "Einzugsbereich: ein Meter auf einer Hauptstraße ohne Radfahrstreifen zählt so viel wie ein Meter auf einer normalen Straße",

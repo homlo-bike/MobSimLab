@@ -469,6 +469,15 @@ export const economicsZu = {
   "dem.col.busiest": "Ingxenye eminyene kakhulu, usuku",
   "dem.busiestStops": "Iziteshi eziminyene kakhulu",
   "dem.desire": "Imigqa yesifiso yezithuthi zomphakathi emikhulu kakhulu",
+  "dem.unserved": "Uhambo izithuthi zomphakathi eziluphatha kabi",
+  "dem.unservedIntro":
+    "Amapheya ezindawo anohambo oluningi lwezimoto nolwezithuthi zomphakathi, lapho ekuseni ngesikhathi esiphithizelayo izithuthi zomphakathi zithatha ngaphezu kwezikhathi ezingu-{ratio} zesikhathi semoto, noma zingenayo indlela nhlobo. Umzila omusha noma oqonde kakhudlwana lapho ungaheha abagibeli.",
+  "dem.col.tripsWeekday": "Uhambo ngosuku lokusebenza",
+  "dem.col.ptVsCar": "Izithuthi zomphakathi uma ziqhathaniswa nemoto",
+  "dem.ptVsCarMin": "{pt} kuya kumizuzu engu-{car}",
+  "dem.noPath": "ayikho indlela, imoto imizuzu engu-{car}",
+  "dem.unservedNone":
+    "Izithuthi zomphakathi zithatha okungenani izikhathi ezingu-{ratio} zesikhathi semoto phakathi kwawo wonke amapheya ezindawo anohambo.",
   "dem.roads":
     "Imigwaqo: izingxenye zemigwaqo ezingu-{links} zinethrafikhi yezimoto, ezingu-{crowded} zifinyelela ku-90% womthamo wazo ngesinye isikhathi.",
   "dem.downloadOmx": "Landa ama-matrix ohambo (OMX)",

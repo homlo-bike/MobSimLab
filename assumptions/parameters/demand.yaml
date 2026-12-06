@@ -2278,6 +2278,28 @@
         Changes at one stop or station need no walk; between nearby stops riders accept a few minutes on foot, about
         400 m. The walk is weighed with demand.mode.walk_weight and every change with demand.mode.transfer_penalty_min.
 
+- key: demand.transit.unserved_time_ratio
+  label: "Results: list a pair as badly served when public transport takes more than this many times the car time"
+  group: Demand
+  unit: ×
+  used_by:
+    - "results: trips public transport serves badly"
+  values:
+    - context:
+        mode: "*"
+      low: 1.5
+      central: 2
+      high: 2.5
+      basis: educated-guess
+      sources:
+        - tcqsm3
+        - mobsimlab-derivation
+      check: unverified
+      rationale:
+        Door to door in the morning peak, public transport walk, wait and ride time against the car's free-flow time.
+        Transit is commonly called competitive within about 1.5 times the car time and poor beyond about 2 times;
+        pairs with no public transport path at all are always listed.
+
 - key: demand.cycle.factor.track
   label: "Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street"
   group: Demand
