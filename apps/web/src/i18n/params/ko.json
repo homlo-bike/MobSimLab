@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "이용객 수: 빈도 탄력성 (노선의 운행 횟수 변화에 따른 이용객 변화)",
     "cost.land.width_double_m": "토지·부동산 매입: 복선을 따라 매입하는 토지의 폭",
     "cost.land.width_single_m": "토지·부동산 매입: 단선을 따라 매입하는 토지의 폭",
-    "cost.land.compensation_share": "토지·부동산 매입: 토지 가치에 더하는 건물 및 기타 보상"
+    "cost.land.compensation_share": "토지·부동산 매입: 토지 가치에 더하는 건물 및 기타 보상",
+    "road.passenger_load_share": "도로 시뮬레이션: 차량 정원 중 평균적으로 차 있는 비율, 운행 질량 계산용",
+    "road.passenger_mass_kg": "도로 시뮬레이션: 승객 1명의 질량"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

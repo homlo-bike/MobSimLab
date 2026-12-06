@@ -128,6 +128,8 @@ export const roadIg = {
   "road.step.streets": "Na-ebugo okporo ụzọ: taịlị {done} n'ime {of} nke maapụ…",
   "road.note.junctionSetup": "Nhazi njikọ ụzọ: e nyere njikọ {on} ọkụ okporo ụzọ, {off} enweghị",
   "road.note.gateOffStreet": "Ụlọ ụgbọ {depot}: otu ọnụ ụzọ anọghị nso okporo ụzọ bọs nwere ike iji",
+  "road.note.flatGround":
+    "Ogo ala ebughị, ya mere okporo ụzọ dị larịị n'ọrụ a: ojiji batrị agụnyeghị ịrị elu na ịrịda.",
   "road.note.noOsmSignals":
     "OpenStreetMap egosighị ọkụ okporo ụzọ ọ bụla n'okporo ụzọ ndị a, ya mere njikọ ọ bụla na-arụ ọrụ na-enweghị ọkụ, okporo ụzọ ndị dị n'akụkụ na-echere oghere n'ụgbọ nke okporo ụzọ ndị bụ isi. Nye njikọ ndị bụ isi ọkụ okporo ụzọ na GIS › Okporo ụzọ.",
   "road.note.lineCannotRun": "{line} enweghị ike ịgba: {why}",

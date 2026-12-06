@@ -129,6 +129,8 @@ export const roadPl = {
   "road.step.streets": "Wczytywanie ulic: {done} z {of} kafelków mapy…",
   "road.note.junctionSetup": "Skrzyżowania: {on} z sygnalizacją, {off} bez",
   "road.note.gateOffStreet": "Zajezdnia {depot}: wjazd nie leży przy ulicy, którą może jechać autobus",
+  "road.note.flatGround":
+    "Wysokości terenu się nie wczytały, więc w tym przebiegu ulice są płaskie: zużycie baterii pomija podjazdy i zjazdy.",
   "road.note.noOsmSignals":
     "OpenStreetMap nie podaje sygnalizacji świetlnej na tych ulicach, więc wszystkie skrzyżowania działają bez świateł, a ulice boczne czekają na luki w ruchu dróg głównych. Dodaj sygnalizację na głównych skrzyżowaniach w GIS › Ulice.",
   "road.note.lineCannotRun": "{line} nie może kursować: {why}",

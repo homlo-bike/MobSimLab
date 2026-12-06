@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Jumlah penumpang: elastisitas frekuensi (perubahan penumpang suatu jalur untuk perubahan keberangkatannya)",
     "cost.land.width_double_m": "Pembelian tanah dan properti: lebar tanah yang dibeli di sepanjang rel ganda",
     "cost.land.width_single_m": "Pembelian tanah dan properti: lebar tanah yang dibeli di sepanjang rel tunggal",
-    "cost.land.compensation_share": "Pembelian tanah dan properti: bangunan dan kompensasi lain di atas nilai tanah"
+    "cost.land.compensation_share": "Pembelian tanah dan properti: bangunan dan kompensasi lain di atas nilai tanah",
+    "road.passenger_load_share": "Simulasi jalan: bagian tempat kendaraan yang terisi rata-rata, untuk massa jalannya",
+    "road.passenger_mass_kg": "Simulasi jalan: massa satu penumpang"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

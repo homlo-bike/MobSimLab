@@ -6,6 +6,7 @@ import {
   roadTiles,
   tileOf,
   type RoadScenario,
+  withHeights,
 } from "../src/simulation/road";
 
 const LEG = {
@@ -188,5 +189,39 @@ describe("road tiles", () => {
     expect(new Set(tiles.map(([x, y]) => `${x}/${y}`)).size).toBe(tiles.length);
     const sorted = [...tiles].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
     expect(tiles).toEqual(sorted);
+  });
+});
+
+describe("road run ground heights", () => {
+  it("gives every node of a street tile its height, leaving out nodes without one", async () => {
+    const xml =
+      '<osm><node id="1" lat="47.37" lon="8.54"/>' +
+      '<node id="2" lat="47.38" lon="8.55"><tag k="highway" v="traffic_signals"/></node>' +
+      '<node id="3" lat="47.39" lon="8.56"/><way id="9"><nd ref="1"/></way></osm>';
+    const asked: [number, number][][] = [];
+    const out = await withHeights(xml, async (p) => {
+      asked.push(p);
+      return [412.34, 415, null];
+    });
+    expect(asked).toEqual([
+      [
+        [8.54, 47.37],
+        [8.55, 47.38],
+        [8.56, 47.39],
+      ],
+    ]);
+    expect(out).toContain('<node id="1" lat="47.37" lon="8.54"><tag k="ele" v="412.3"/></node>');
+    expect(out).toContain(
+      '<node id="2" lat="47.38" lon="8.55"><tag k="ele" v="415.0"/><tag k="highway" v="traffic_signals"/></node>',
+    );
+    expect(out).toContain('<node id="3" lat="47.39" lon="8.56"/>');
+    expect(out).toContain('<way id="9"><nd ref="1"/></way>');
+  });
+
+  it("leaves a tile without nodes as it is", async () => {
+    const heights = async () => {
+      throw new Error("not asked");
+    };
+    expect(await withHeights("<osm></osm>", heights)).toBe("<osm></osm>");
   });
 });

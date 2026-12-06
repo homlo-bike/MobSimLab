@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Fahrgastzahl: Frequenzelastizität (Änderung der Fahrgäste einer Linie bei Änderung ihrer Abfahrten)",
     "cost.land.width_double_m": "Grund- und Immobilienerwerb: Breite des erworbenen Grunds entlang eines zweigleisigen Gleises",
     "cost.land.width_single_m": "Grund- und Immobilienerwerb: Breite des erworbenen Grunds entlang eines eingleisigen Gleises",
-    "cost.land.compensation_share": "Grund- und Immobilienerwerb: Gebäude und sonstige Entschädigung zusätzlich zum Bodenwert"
+    "cost.land.compensation_share": "Grund- und Immobilienerwerb: Gebäude und sonstige Entschädigung zusätzlich zum Bodenwert",
+    "road.passenger_load_share": "Straßensimulation: Anteil der Plätze eines Fahrzeugs, die im Mittel besetzt sind, für seine Fahrmasse",
+    "road.passenger_mass_kg": "Straßensimulation: Masse eines Fahrgasts"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

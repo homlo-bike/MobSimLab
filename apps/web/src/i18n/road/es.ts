@@ -131,6 +131,8 @@ export const roadEs = {
   "road.note.junctionSetup": "Intersecciones: {on} intersecciones con semáforo, {off} sin él",
   "road.note.gateOffStreet":
     "Cochera {depot}: una entrada no está junto a una calle que pueda usar un autobús",
+  "road.note.flatGround":
+    "No se cargaron las alturas del terreno, así que las calles son planas en esta ejecución: el consumo de batería no incluye subidas ni bajadas.",
   "road.note.noOsmSignals":
     "OpenStreetMap no registra semáforos en estas calles, así que todas las intersecciones funcionan sin semáforos y las calles secundarias esperan huecos en el tráfico de las vías principales. Ponga semáforos en las intersecciones principales en SIG › Calles.",
   "road.note.lineCannotRun": "{line} no puede circular: {why}",

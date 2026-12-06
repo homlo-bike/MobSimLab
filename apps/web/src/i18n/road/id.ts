@@ -130,6 +130,8 @@ export const roadId = {
   "road.note.junctionSetup":
     "Pengaturan persimpangan: {on} persimpangan diberi lampu lalu lintas, {off} tanpa",
   "road.note.gateOffStreet": "Depo {depot}: sebuah gerbang tidak berada dekat jalan yang boleh dilalui bus",
+  "road.note.flatGround":
+    "Ketinggian tanah tidak termuat, jadi jalan datar dalam simulasi ini: pemakaian baterai tidak memperhitungkan tanjakan dan turunan.",
   "road.note.noOsmSignals":
     "OpenStreetMap tidak mencatat lampu lalu lintas di jalan-jalan ini, jadi setiap persimpangan berjalan tanpa lampu dan jalan samping menunggu celah di lalu lintas jalan utama. Beri persimpangan utama lampu lalu lintas di GIS › Jalan.",
   "road.note.lineCannotRun": "{line} tidak dapat berjalan: {why}",

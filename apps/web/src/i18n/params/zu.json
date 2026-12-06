@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Inani labagibeli: ukuguquguquka kwenani lamabhizinisi (ushintsho kubagibeli bomzila ngoshintsho lokuhamba kwawo)",
     "cost.land.width_double_m": "Ukuthenga umhlaba nempahla: ububanzi bomhlaba othengiwe eduze kukajantshi onguhhafu",
     "cost.land.width_single_m": "Ukuthenga umhlaba nempahla: ububanzi bomhlaba othengiwe eduze kukajantshi oyedwa",
-    "cost.land.compensation_share": "Ukuthenga umhlaba nempahla: izakhiwo nesinye isinxephezelo phezu kwenani lomhlaba"
+    "cost.land.compensation_share": "Ukuthenga umhlaba nempahla: izakhiwo nesinye isinxephezelo phezu kwenani lomhlaba",
+    "road.passenger_load_share": "Ukulingisa umgwaqo: ingxenye yezindawo zemoto ezigcwele ngokwesilinganiso, ngesisindo sayo lapho ihamba",
+    "road.passenger_mass_kg": "Ukulingisa umgwaqo: isisindo somgibeli oyedwa"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

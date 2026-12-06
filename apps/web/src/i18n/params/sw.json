@@ -680,7 +680,9 @@
     "benefit.ridership.frequency_elasticity": "Idadi ya abiria: unyumbufu wa masafa (badiliko la abiria wa njia kwa badiliko la safari zake)",
     "cost.land.width_double_m": "Ununuzi wa ardhi na mali: upana wa ardhi inayonunuliwa kando ya reli mbili",
     "cost.land.width_single_m": "Ununuzi wa ardhi na mali: upana wa ardhi inayonunuliwa kando ya reli moja",
-    "cost.land.compensation_share": "Ununuzi wa ardhi na mali: majengo na fidia nyingine juu ya thamani ya ardhi"
+    "cost.land.compensation_share": "Ununuzi wa ardhi na mali: majengo na fidia nyingine juu ya thamani ya ardhi",
+    "road.passenger_load_share": "Uigaji wa barabara: sehemu ya nafasi za gari zinazojaa kwa wastani, kwa uzito wake wa kusafiri",
+    "road.passenger_mass_kg": "Uigaji wa barabara: uzito wa abiria mmoja"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

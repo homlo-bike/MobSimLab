@@ -131,6 +131,8 @@ export const roadFr = {
   "road.step.streets": "Chargement des rues : {done} tuiles de carte sur {of}…",
   "road.note.junctionSetup": "Carrefours : {on} carrefours équipés de feux, {off} sans",
   "road.note.gateOffStreet": "Dépôt {depot} : une entrée n’est pas près d’une rue qu’un bus peut emprunter",
+  "road.note.flatGround":
+    "Les altitudes du terrain n'ont pas été chargées, les rues sont donc plates dans ce calcul : la consommation de batterie ne tient pas compte des montées et descentes.",
   "road.note.noOsmSignals":
     "OpenStreetMap n’indique aucun feu sur ces rues ; tous les carrefours fonctionnent donc sans feux et les rues secondaires attendent des créneaux dans le trafic des axes principaux. Équipez les principaux carrefours de feux dans SIG › Rues.",
   "road.note.lineCannotRun": "{line} ne peut pas circuler : {why}",
