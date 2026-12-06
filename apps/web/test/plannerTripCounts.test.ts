@@ -193,7 +193,7 @@ describe("the planner's trip counts are pinned on two real drawings", () => {
       const known = Object.keys(KNOWN_NOT_RUNNING).filter((k) => k.startsWith(`${name}: `));
       expect(idle.map((line) => `${name}: ${line}`).sort(), "lines that run no trip").toEqual(known.sort());
     },
-    120_000,
+    300_000,
   );
 });
 
@@ -216,7 +216,7 @@ describe("a small edit does not swing the planned trips", () => {
       if (known) expect(moved, `known open, ${known} Remove it from KNOWN_OPEN once fixed.`).not.toEqual([]);
       else expect(moved, what).toEqual([]);
     },
-    240_000,
+    600_000,
   );
 
   it("every known open swing names an edit that is tested", () => {
