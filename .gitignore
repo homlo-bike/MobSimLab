@@ -30,3 +30,6 @@ desktop/release/
 apps/web/dist-visual/
 apps/web/test-results/
 apps/web/playwright-report/
+
+# deploy/scripts/update: database backups, logs and status
+/data/

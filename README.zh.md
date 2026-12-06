@@ -76,7 +76,7 @@ docker compose up -d                 # two containers: mobsimlab and postgres
 open http://localhost:8080
 ```
 
-每个版本都会在 `ghcr.io/homlo-bike/mobsimlab` 发布适用于 Intel/AMD 和 ARM 服务器的现成镜像，只使用版本号作为标签（例如 `2026.11.1-alpha`；没有 `latest` 标签）。拉取前请在 `.env` 中将该版本设为 `MOBSIMLAB_VERSION`；升级时改为更新的版本并运行 `docker compose pull && docker compose up -d`。如需从本仓库自行构建镜像，请运行 `MOBSIMLAB_BUILD=$(git describe --tags --always) docker compose up -d --build`。
+每个版本都会在 `ghcr.io/homlo-bike/mobsimlab` 发布适用于 Intel/AMD 和 ARM 服务器的现成镜像，只使用版本号作为标签（例如 `2026.11.1-alpha`；没有 `latest` 标签）。拉取前请在 `.env` 中将该版本设为 `MOBSIMLAB_VERSION`；升级时改为更新的版本并运行 `docker compose pull && docker compose up -d`。如需从本仓库自行构建镜像，请运行 `deploy/scripts/update`。
 
 发布版本的方式是推送版本标签（`git tag -s v2026.11.1-alpha -m "MobSimLab 2026.11.1-alpha" && git push origin v2026.11.1-alpha`）；**Release image** 工作流会构建镜像、做冒烟测试并发布。
 
