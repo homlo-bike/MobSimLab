@@ -1162,7 +1162,7 @@ export const editorsZu = {
   "jp.walkNote":
     "Imigwaqo ezungeze u-A no-B ayikwazanga ukulayishwa, ngakho ukuhamba ngezinyawo kuyibanga lomugqa oqondile × 1.3. Amanani azenzakalelayo avela kumtapo wokucabangela.",
   "jp.walkStreets":
-    "Ukuhamba ngezinyawo ukusuka ku-A nokuya ku-B kulandela imigwaqo, kanye nemithambeka yayo nokulinda ezindaweni zokuwela ezinamarobhothi. Ukuhamba ngezinyawo lapho kushintshwa kuyibanga lomugqa oqondile × 1.3. Amanani azenzakalelayo avela kumtapo wokucabangela.",
+    "Ukuhamba ngezinyawo ukusuka ku-A nokuya ku-B kulandela imigwaqo, kanye nemithambeka yayo nokulinda ezindaweni zokuwela ezinamarobhothi. Ukuhamba ngezinyawo lapho kushintshwa nakho kulandela imigwaqo. Amanani azenzakalelayo avela kumtapo wokucabangela.",
   "jp.walkStreetsLoading": "Kulayishwa imigwaqo yokuhamba ngezinyawo…",
   "jp.slopeNote":
     "Isikhathi sokuhamba sibalwa emthambekeni ophakathi kweziphetho zakho ezimbili (umsebenzi wokuhamba kaTobler nobude bomhlaba): ukwenyuka nokwehla okuqinile kuthatha isikhathi eside.",

@@ -1191,7 +1191,7 @@ export const editorsPl = {
   "jp.walkNote":
     "Nie udało się wczytać ulic wokół A i B, więc dojścia piesze to odległość w linii prostej × 1,3. Wartości domyślne pochodzą z biblioteki założeń.",
   "jp.walkStreets":
-    "Dojścia piesze z A i do B prowadzą ulicami, z ich nachyleniem i czekaniem na przejściach z sygnalizacją. Przejścia przy przesiadce to odległość w linii prostej × 1,3. Wartości domyślne pochodzą z biblioteki założeń.",
+    "Dojścia piesze z A i do B prowadzą ulicami, z ich nachyleniem i czekaniem na przejściach z sygnalizacją. Przejścia przy przesiadce również prowadzą ulicami. Wartości domyślne pochodzą z biblioteki założeń.",
   "jp.walkStreetsLoading": "Wczytywanie ulic dla dojść pieszych…",
   "jp.slopeNote":
     "Czas marszu liczony jest na nachyleniu między jego końcami (funkcja wędrówki Toblera z wysokościami terenu): pod górę i stromo w dół trwa dłużej.",
