@@ -747,6 +747,78 @@ describe("Street line saved with the project", () => {
     expect(line.routedWith).toMatch(/^[0-9a-f]{16}$/);
   });
 
+  it("routes a saved line again only once every street under it has loaded (B100)", async () => {
+    const engine = fakeEngine();
+    const onSave = vi.fn();
+    const { map, handlers } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    // One area under the line does not answer the first time (Overpass half answering).
+    let first = true;
+    const fetchTile = vi.fn(async () => {
+      if (first) {
+        first = false;
+        throw new Error("Streets unavailable");
+      }
+      return "<osm/>";
+    });
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={fetchTile}
+          initial={saved}
+          onSave={onSave}
+        />,
+      ),
+    );
+    await waitFor(() => expect(fetchTile).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 20));
+    // Not placed on the streets there are: a point would move to another street, and be saved so.
+    expect(engine.insertPoint).not.toHaveBeenCalled();
+    expect(onSave).not.toHaveBeenCalled();
+    // The area loads when the map moves: the line is routed again and saved once.
+    act(() => handlers.get("moveend")!({}));
+    await waitFor(() => expect(engine.insertPoint).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+  });
+
+  it("opens a line saved before the project had a rule as saved, without saving it (B100)", async () => {
+    const engine = fakeEngine();
+    const build = engine.rebuild;
+    engine.rebuild = vi.fn(() => (build(), engine.clear()));
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const fresh = { ...saved, routedWith: routeKey(saved, AROUND) };
+    // The project's rules as saved, and two the line was saved before (the directness check).
+    const projectRules = {
+      traffic_side: saved.rules.traffic_side,
+      grouping_distance_m: saved.rules.grouping_distance_m,
+      detour_warn_m: saved.rules.detour_warn_m,
+      directness_warn_ratio: 1.6,
+      directness_min_m: 2000,
+    };
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+          onSave={onSave}
+          projectRules={projectRules}
+        />,
+      ),
+    );
+    expect(await screen.findByText("Street 1")).toBeTruthy();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByText(/Out of date/)).toBeNull();
+    expect(engine.insertPoint).not.toHaveBeenCalled();
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
   it("routes a line saved with a fingerprint again when its route has a leg not found, and saves the fuller route", async () => {
     const engine = fakeEngine();
     const build = engine.rebuild;
