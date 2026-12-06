@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Escolha modal: minutos para ir e vir do automóvel e estacionar, por viagem de automóvel",
     "demand.transit.access_factor": "Transporte público: caminhada mais longa para ou de uma parada, como múltiplo da área de influência do modo",
     "demand.transit.transfer_max_m": "Transporte público: caminhada mais longa entre duas paradas para mudar de linha",
+    "demand.transit.unserved_time_ratio": "Resultados: listar um par como mal atendido quando o transporte público leva mais que este múltiplo do tempo de carro",
     "demand.cycle.factor.track": "Área de influência: um metro em uma ciclovia separada conta como esta parte de um metro em uma rua comum",
     "demand.cycle.factor.lane": "Área de influência: um metro em uma ciclofaixa pintada conta como esta parte de um metro em uma rua comum",
     "demand.cycle.factor.busy_road": "Área de influência: um metro em uma via principal sem ciclofaixa conta como esta parte de um metro em uma rua comum",

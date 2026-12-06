@@ -470,6 +470,15 @@ export const economicsIt = {
   "dem.col.busiest": "Tratta più carica del giorno",
   "dem.busiestStops": "Fermate più frequentate",
   "dem.desire": "Principali linee di desiderio del trasporto pubblico",
+  "dem.unserved": "Spostamenti serviti male dal trasporto pubblico",
+  "dem.unservedIntro":
+    "Coppie di zone con più spostamenti in auto e trasporto pubblico dove il trasporto pubblico impiega più di {ratio} volte il tempo dell'auto nella punta del mattino, o non ha percorso. Una linea nuova o più diretta potrebbe conquistare passeggeri.",
+  "dem.col.tripsWeekday": "Spostamenti per giorno feriale",
+  "dem.col.ptVsCar": "Trasporto pubblico contro auto",
+  "dem.ptVsCarMin": "{pt} contro {car} min",
+  "dem.noPath": "nessun percorso, auto {car} min",
+  "dem.unservedNone":
+    "Il trasporto pubblico impiega al massimo {ratio} volte il tempo dell'auto tra tutte le coppie di zone con spostamenti.",
   "dem.roads":
     "Strade: {links} tratti stradali portano traffico auto; {crowded} raggiungono il 90 % della capacità in una fascia.",
   "dem.downloadOmx": "Scarica le matrici degli spostamenti (OMX)",
