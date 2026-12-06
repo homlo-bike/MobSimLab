@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Ukuthenga umhlaba nempahla: ububanzi bomhlaba othengiwe eduze kukajantshi oyedwa",
     "cost.land.compensation_share": "Ukuthenga umhlaba nempahla: izakhiwo nesinye isinxephezelo phezu kwenani lomhlaba",
     "road.passenger_load_share": "Ukulingisa umgwaqo: ingxenye yezindawo zemoto ezigcwele ngokwesilinganiso, ngesisindo sayo lapho ihamba",
-    "road.passenger_mass_kg": "Ukulingisa umgwaqo: isisindo somgibeli oyedwa"
+    "road.passenger_mass_kg": "Ukulingisa umgwaqo: isisindo somgibeli oyedwa",
+    "analysis.suggest_speed_kmh": "Iziphakamiso zemizila: isivinini sebhasi elisalungiswa phakathi kwezitobhi",
+    "analysis.suggest_detour": "Iziphakamiso zemizila: ubude bomgwaqo bomzila osalungiswa uqhathaniswa nobude bawo obuqondile",
+    "analysis.suggest_transfer_weight": "Iziphakamiso zemizila: ukuthi uhambo olunokushintsha kanye lubalwa kangakanani uma luqhathaniswa noluqondile",
+    "analysis.suggest_min_trips_per_bus_hour": "Iziphakamiso zemizila: uhambo oluncane kakhulu ngehora-lebhasi ukuze umzila osalungiswa udwetshwe",
+    "analysis.suggest_trips_per_person": "Iziphakamiso zemizila ngaphandle kokusebenza kwesidingo: uhambo lwezimoto lomhlali oyedwa ngosuku lomsebenzi",
+    "analysis.suggest_reach_m": "Iziphakamiso zemizila ngaphandle kokusebenza kwesidingo: ibanga lapho uhambo phakathi kwezindawo ezimbili lwehla luye cishe kokukodwa kokuthathu"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e ngesiteshi",
     "kg CO2e per vehicle-km": "kg CO2e ngemoto-km ngayinye",
     "boardings per route-km a day": "ukugibela nge-km yomzila ngosuku",
-    "boardings per vehicle a day": "ukugibela ngemoto ekusebenzeni ngosuku"
+    "boardings per vehicle a day": "ukugibela ngemoto ekusebenzeni ngosuku",
+    "trips/bus-hour": "uhambo/ihora-lebhasi"
   }
 }

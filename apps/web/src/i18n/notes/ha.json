@@ -343,7 +343,8 @@
     "7b28c03a": "kimantawa: binciken yawan fasinjoji",
     "f09e4e51": "yawan fasinjojin gwajin buƙata: layukan da jadawalinsu ya canza tun gwajin",
     "7cec7f07": "kuɗin gini: sayen ƙasa da kadarori",
-    "812b3bb1": "Sakamako: tafiye-tafiyen da sufurin jama'a ke yi wa mummunan sabis"
+    "812b3bb1": "Sakamako: tafiye-tafiyen da sufurin jama'a ke yi wa mummunan sabis",
+    "cdd1449a": "shawarwarin hanyoyi"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1221,6 +1222,12 @@
     "550e8adf": "A gajerun layuka, toshe ɗaya babban kaso ne na nisan miƙaƙƙe, don haka rabon ba ya faɗin abu mai yawa; dubawar tana barin tasoshin ƙarshe da ke kusa da ƙasa da kimanin kilomita 1.",
     "d1992e1b": "Daga ƙofa zuwa ƙofa a cunkoson safiya: lokacin tafiya a ƙafa, jira da hawa a sufurin jama'a idan aka kwatanta da lokacin mota a hanya babu cunkoso. Ana ɗaukar sufurin jama'a mai gasa har kusan ninki 1.5 na lokacin mota, kuma mara kyau sama da kusan ninki 2; nau'o'in da ba su da hanyar sufurin jama'a kwata-kwata ana lissafa su koyaushe.",
     "2e4493d0": "Motocin bas na birni suna tafiya duk yini da kusan kashi ɗaya cikin huɗu na wuraren su a cike: kusan cike lokacin cunkoso a hanyar da ke da yawan mutane, kusan babu kowa a wajen cunkoso da kuma a ƙarshen layi.",
-    "eccd1a42": "EN 15663 tana lissafa kilo 75 ga kowane fasinja da ke tsaye a cikin nauyin tunani na motocin da aka ɗora wa kaya."
+    "eccd1a42": "EN 15663 tana lissafa kilo 75 ga kowane fasinja da ke tsaye a cikin nauyin tunani na motocin da aka ɗora wa kaya.",
+    "3e0937ce": "Motocin bas na birni suna gudu tsakanin tashoshi cikin cunkoson ababen hawa da kusan km/h 20–25 (kusan 15 tare da tsayawa); ana ƙara lokacin tsayawa a kowace tasha. Zane-zane suna amfani da wannan har sai an bi da hanyar a tituna, inda kowace titi ke samun nata saurin.",
+    "3890140e": "Hanyoyin sadarwar tituna suna sa tafiye-tafiye su zama kusan sau 1.2–1.3 na nisan a miƙe a biranen da aka tsara kamar raga, fiye da haka inda tituna ke karkata ko koguna da layin dogo ke yanke su. Zane-zane suna tafiya a miƙe daga tasha zuwa tasha, don haka lokacinsu yana amfani da wannan ma'auni.",
+    "bf0ff1db": "Fasinjoji suna ɗaukar canji ɗaya kamar ƙarin mintuna 10–15 na tafiya, don haka tafiye-tafiye kaɗan tsakanin wurare biyu ake yi da bas idan suna buƙatar canji. Ƙirga irin wannan tafiya a matsayin 0.6 na kai tsaye yana fifita hanyoyi kai tsaye ba tare da watsi da hanyoyin sadarwa masu kyakkyawar haɗi ba.",
+    "0dca3d50": "Masu gudanarwa suna sake duba hanyoyin bas da ke ƙasa da kusan masu hawa 15–25 a kowace awa-abin hawa. Zane yana ƙirga duk tafiye-tafiyen mota da sufurin jama'a tsakanin wuraren da yake yi wa hidima, wanda wani ɓangare kawai zai hau bas, don haka an saukar da ma'aunin.",
+    "329d59b1": "Mutane suna yin kusan tafiye-tafiye 3 a ranar aiki, a birane kusan rabi da mota ko sufurin jama'a; tafiya da ƙafa da keke sun yi gajeru ga hanyar bas. Ana amfani da shi ne kawai idan babu aikin buƙata da ya ba da tafiye-tafiye.",
+    "12400765": "Samfurin jan hankali yana rarraba tafiye-tafiyen kowane wuri zuwa sauran gwargwadon mutanensu da exp(−nisa / iyaka). Matsakaicin tafiye-tafiyen mota na birni km 5–8 ne; iyakar km 3 tana sa yawancin su kasance ƙasa da km 10. Ana amfani da shi ne kawai idan babu aikin buƙata da ya ba da tafiye-tafiye."
   }
 }

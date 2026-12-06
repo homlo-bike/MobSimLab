@@ -1763,6 +1763,54 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 100 | 200 | 400 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | The population grid is 100 m; gathering it in 200 m cells keeps the walk request small and makes each gap a block rather than a single grid cell. Smaller cells show gaps in more detail and take longer; 100 m is the grid itself. |
 
+### Line suggestions: speed of a draft bus between stops
+
+`analysis.suggest_speed_kmh` · unit: km/h · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 18 | 22 | 28 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | City buses run at about 20–25 km/h between stops in mixed traffic (about 15 km/h with stops); the dwell at each stop is added on top. Drafts use it until a line is routed on the streets, which gives each street's own speed. |
+
+### Line suggestions: street length of a draft line over its straight length
+
+`analysis.suggest_detour` · unit: ratio · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.15 | 1.25 | 1.4 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Street networks make trips about 1.2–1.3 times the straight distance in grid-like cities and more where streets wind or rivers and railways cut them. Drafts are straight from stop to stop, so their running time uses this factor. |
+
+### Line suggestions: how much a trip with one change counts against a trip without
+
+`analysis.suggest_transfer_weight` · unit: share · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.4 | 0.6 | 0.8 | educated-guess | unverified | [ceder-2016](#src-ceder-2016), [mobsimlab-derivation](#src-mobsimlab-derivation) | Riders weigh a change like 10–15 extra minutes of travel, so fewer of the trips between two places are made by bus when they need a change. Counting such a trip as 0.6 of a direct one favours direct lines without ignoring networks with good connections. |
+
+### Line suggestions: fewest trips per bus-hour for a draft line to be drawn
+
+`analysis.suggest_min_trips_per_bus_hour` · unit: trips/bus-hour · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 10 | 20 | 40 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Agencies review bus lines below about 15–25 boardings per vehicle-hour. A draft counts every car and public transport trip between the places it serves, of which only part would take the bus, so the bar is set at the low end. |
+
+### Line suggestions without a demand run: motorised trips a resident makes on a weekday
+
+`analysis.suggest_trips_per_person` · unit: trips/person · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1.5 | 2.2 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | People make about 3 trips a weekday, of which roughly half go by car or public transport in cities; walking and cycling trips are too short for a bus line. Only used when no demand run gives the trips. |
+
+### Line suggestions without a demand run: distance over which trips between two places fall to about a third
+
+`analysis.suggest_reach_m` · unit: m · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 2000 | 3000 | 5000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A gravity model spreads each place's trips over the others by their people and exp(−distance / reach). Urban motorised trips average about 5–8 km; a 3 km reach puts most trips within 10 km. Only used when no demand run gives the trips. |
+
 ## Simulation
 
 ### Wheel–rail adhesion for starting, when a vehicle gives no starting tractive effort (simulation)

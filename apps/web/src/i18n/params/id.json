@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Pembelian tanah dan properti: lebar tanah yang dibeli di sepanjang rel tunggal",
     "cost.land.compensation_share": "Pembelian tanah dan properti: bangunan dan kompensasi lain di atas nilai tanah",
     "road.passenger_load_share": "Simulasi jalan: bagian tempat kendaraan yang terisi rata-rata, untuk massa jalannya",
-    "road.passenger_mass_kg": "Simulasi jalan: massa satu penumpang"
+    "road.passenger_mass_kg": "Simulasi jalan: massa satu penumpang",
+    "analysis.suggest_speed_kmh": "Saran trayek: kecepatan bus draf di antara halte",
+    "analysis.suggest_detour": "Saran trayek: panjang jalan trayek draf dibanding panjang garis lurusnya",
+    "analysis.suggest_transfer_weight": "Saran trayek: seberapa dihitung perjalanan dengan satu kali pindah dibanding perjalanan langsung",
+    "analysis.suggest_min_trips_per_bus_hour": "Saran trayek: perjalanan paling sedikit per jam-bus agar trayek draf digambar",
+    "analysis.suggest_trips_per_person": "Saran trayek tanpa simulasi permintaan: perjalanan bermotor seorang penduduk per hari kerja",
+    "analysis.suggest_reach_m": "Saran trayek tanpa simulasi permintaan: jarak di mana perjalanan antara dua tempat turun menjadi sekitar sepertiga"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e per stasiun",
     "kg CO2e per vehicle-km": "kg CO2e per kendaraan-km",
     "boardings per route-km a day": "naik penumpang per km jalur per hari",
-    "boardings per vehicle a day": "naik penumpang per kendaraan yang beroperasi per hari"
+    "boardings per vehicle a day": "naik penumpang per kendaraan yang beroperasi per hari",
+    "trips/bus-hour": "perjalanan/jam-bus"
   }
 }

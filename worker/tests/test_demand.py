@@ -174,6 +174,15 @@ def test_lists_the_trips_public_transport_serves_badly(run: tuple[str, dict[str,
         assert u["transit_min"] is None or u["transit_min"] > limit * u["car_min"] - 0.2
 
 
+def test_gives_each_zone_its_centre_and_people(run: tuple[str, dict[str, Any], list[Any]]) -> None:
+    _, result, _ = run
+    by_id = {z["id"]: z for z in result["zones"]}
+    middle = by_id["z11"]
+    assert middle["lonlat"] == pytest.approx([LON0 + 3 * DX, LAT0 + 3 * DY], abs=1e-6)
+    assert middle["people"] == 800
+    assert by_id["z00"]["people"] == 2000
+
+
 def test_saves_the_od_matrices_as_omx(run: tuple[str, dict[str, Any], list[Any]]) -> None:
     _, result, files = run
     import openmatrix as omx

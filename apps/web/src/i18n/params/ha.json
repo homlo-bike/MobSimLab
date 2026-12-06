@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo ɗaya",
     "cost.land.compensation_share": "Sayen ƙasa da kadarori: gine-gine da sauran diyya a kan ƙimar ƙasa",
     "road.passenger_load_share": "Kwaikwayon hanya: rabon wuraren abin hawa da ke cike a matsakaici, don nauyinsa yayin tafiya",
-    "road.passenger_mass_kg": "Kwaikwayon hanya: nauyin fasinja ɗaya"
+    "road.passenger_mass_kg": "Kwaikwayon hanya: nauyin fasinja ɗaya",
+    "analysis.suggest_speed_kmh": "Shawarwarin hanyoyi: saurin bas na zane tsakanin tashoshi",
+    "analysis.suggest_detour": "Shawarwarin hanyoyi: tsawon hanyar zane a tituna idan aka kwatanta da tsawonta a miƙe",
+    "analysis.suggest_transfer_weight": "Shawarwarin hanyoyi: nawa ake ƙirga tafiya mai canji ɗaya idan aka kwatanta da kai tsaye",
+    "analysis.suggest_min_trips_per_bus_hour": "Shawarwarin hanyoyi: mafi ƙarancin tafiye-tafiye a kowace awa-bas don a zana hanyar zane",
+    "analysis.suggest_trips_per_person": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: tafiye-tafiyen mota na mazauni ɗaya a ranar aiki",
+    "analysis.suggest_reach_m": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: nisan da tafiye-tafiye tsakanin wurare biyu ke raguwa zuwa kusan kashi ɗaya cikin uku"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e a kowace tasha",
     "kg CO2e per vehicle-km": "kg CO2e a kowace abin hawa-km",
     "boardings per route-km a day": "hawa a kowane km ta hanya a rana",
-    "boardings per vehicle a day": "hawa a kowane abin hawa mai aiki a rana"
+    "boardings per vehicle a day": "hawa a kowane abin hawa mai aiki a rana",
+    "trips/bus-hour": "tafiye-tafiye/awa-bas"
   }
 }

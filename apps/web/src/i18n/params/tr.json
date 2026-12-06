@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Arazi ve mülk satın alma: tek hat boyunca satın alınan arazinin genişliği",
     "cost.land.compensation_share": "Arazi ve mülk satın alma: arazi değerinin üzerine binalar ve diğer tazminatlar",
     "road.passenger_load_share": "Yol simülasyonu: bir aracın yerlerinden ortalamada dolu olan pay, seyir kütlesi için",
-    "road.passenger_mass_kg": "Yol simülasyonu: bir yolcunun kütlesi"
+    "road.passenger_mass_kg": "Yol simülasyonu: bir yolcunun kütlesi",
+    "analysis.suggest_speed_kmh": "Hat önerileri: taslak otobüsün duraklar arasındaki hızı",
+    "analysis.suggest_detour": "Hat önerileri: taslak hattın sokak uzunluğunun düz uzunluğuna oranı",
+    "analysis.suggest_transfer_weight": "Hat önerileri: tek aktarmalı bir yolculuğun aktarmasıza göre ne kadar sayıldığı",
+    "analysis.suggest_min_trips_per_bus_hour": "Hat önerileri: taslak hattın çizilmesi için otobüs-saat başına en az yolculuk",
+    "analysis.suggest_trips_per_person": "Talep çalıştırması olmadan hat önerileri: bir sakinin hafta içi motorlu yolculukları",
+    "analysis.suggest_reach_m": "Talep çalıştırması olmadan hat önerileri: iki yer arasındaki yolculukların yaklaşık üçte bire düştüğü mesafe"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "istasyon başına t CO2e",
     "kg CO2e per vehicle-km": "taşıt-km başına kg CO2e",
     "boardings per route-km a day": "günde hat-km başına biniş",
-    "boardings per vehicle a day": "günde hizmetteki araç başına biniş"
+    "boardings per vehicle a day": "günde hizmetteki araç başına biniş",
+    "trips/bus-hour": "yolculuk/otobüs-saat"
   }
 }

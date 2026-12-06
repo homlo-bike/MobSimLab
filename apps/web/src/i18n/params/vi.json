@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Mua đất và tài sản: bề rộng đất mua dọc theo đường ray đơn",
     "cost.land.compensation_share": "Mua đất và tài sản: công trình và các khoản bồi thường khác cộng thêm vào giá trị đất",
     "road.passenger_load_share": "Mô phỏng đường bộ: tỷ lệ chỗ của xe có người trung bình, để tính khối lượng khi chạy",
-    "road.passenger_mass_kg": "Mô phỏng đường bộ: khối lượng một hành khách"
+    "road.passenger_mass_kg": "Mô phỏng đường bộ: khối lượng một hành khách",
+    "analysis.suggest_speed_kmh": "Gợi ý tuyến: tốc độ xe buýt phác thảo giữa các trạm",
+    "analysis.suggest_detour": "Gợi ý tuyến: chiều dài theo đường phố của tuyến phác thảo so với chiều dài đường thẳng",
+    "analysis.suggest_transfer_weight": "Gợi ý tuyến: chuyến đi có một lần chuyển được tính bao nhiêu so với chuyến đi thẳng",
+    "analysis.suggest_min_trips_per_bus_hour": "Gợi ý tuyến: số chuyến đi tối thiểu mỗi xe-giờ để vẽ một tuyến phác thảo",
+    "analysis.suggest_trips_per_person": "Gợi ý tuyến khi không có lần chạy nhu cầu: số chuyến đi cơ giới của một cư dân mỗi ngày thường",
+    "analysis.suggest_reach_m": "Gợi ý tuyến khi không có lần chạy nhu cầu: khoảng cách mà chuyến đi giữa hai nơi giảm còn khoảng một phần ba"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e mỗi nhà ga",
     "kg CO2e per vehicle-km": "kg CO2e mỗi xe-km",
     "boardings per route-km a day": "lượt lên xe trên mỗi km tuyến mỗi ngày",
-    "boardings per vehicle a day": "lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày"
+    "boardings per vehicle a day": "lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày",
+    "trips/bus-hour": "chuyến đi/xe-giờ"
   }
 }

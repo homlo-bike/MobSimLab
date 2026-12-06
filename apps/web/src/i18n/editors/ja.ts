@@ -1631,4 +1631,61 @@ export const editorsJa = {
   "rail.landToBuy": "用地取得が必要",
   "rail.landToBuyHint":
     "この線路は公道の外を通ります。費用表には、沿線の土地（トンネル内や橋梁上を除く）と、線路が地上で到達する駅の下の土地を、建物の補償とあわせて加えます。",
+  "suggest.open": "路線を提案",
+  "suggest.title": "バス路線を提案",
+  "suggest.intro":
+    "多くの移動に良い公共交通がない所に、運行できるバスの台数で路線案を描きます。描いた路線はそのままです。",
+  "suggest.mode": "交通手段",
+  "suggest.buses": "運行台数",
+  "suggest.maxLines": "最大路線数（0：制限なし）",
+  "suggest.headway": "最も高頻度な案の運行間隔（分）",
+  "suggest.walk": "停留所までの徒歩（m）",
+  "suggest.run": "提案",
+  "suggest.close": "閉じる",
+  "suggest.loadingDemand": "最新の需要計算を読み込み中…",
+  "suggest.loadingPeople": "居住地を読み込み中…",
+  "suggest.computing": "路線案を作成中…",
+  "suggest.fromDemand": "{date} の需要計算より：公共交通のサービスが悪いゾーン間の移動。",
+  "suggest.fromEstimate":
+    "推計（未較正）：ゾーン中心を持つ完了済みの需要計算がないため、{area} の居住地から移動を割り振っています。需要計算（需要セクション）を行うとより良い案になります。",
+  "suggest.areaProject": "プロジェクト範囲",
+  "suggest.areaView": "地図の表示範囲",
+  "suggest.noArea": "見る範囲がありません。プロジェクト範囲を描くか地図を動かしてください。",
+  "suggest.tooLarge":
+    "推計するには範囲が大きすぎます（幅 {km} km 超）。拡大するか、より小さいプロジェクト範囲を描いてください。",
+  "suggest.popLoading":
+    "{countries} の人口データはまだサーバーにダウンロード中です。数分後にもう一度お試しください。",
+  "suggest.popUnavailable":
+    "この範囲の人口データがありません：{reason}。GIS › 人口 で人口レイヤーを取り込んでください。",
+  "suggest.problem.noTrips":
+    "対象となる移動がありません。需要計算に公共交通のサービスが悪い移動がないか、範囲に誰も住んでいません。",
+  "suggest.problem.noCandidates":
+    "路線を描けません。最も強い移動が {km} km より短いか、それに沿う路線が遠回りしすぎます。",
+  "suggest.problem.fewBuses":
+    "最も短い路線案でも設定より多くのバスが必要です。バスを増やすか運行間隔を延ばしてください。",
+  "suggest.problem.weakLines":
+    "採算の取れる路線には需要が少なすぎます。一部の路線案はバス1時間あたり {min} 移動未満のため除外しました。",
+  "suggest.served": "平日 {trips} の移動は既存の路線が担っているため除外しました。",
+  "suggest.kind.frequent": "高頻度路線",
+  "suggest.kind.balanced": "バランス",
+  "suggest.kind.coverage": "広いカバー",
+  "suggest.optionLine": "{lines} 路線 · {headway} 分間隔 · バス {buses} 台",
+  "suggest.trips": "平日に担う移動：直通 {direct}、乗り換え1回 {change}（全移動の {share} %）",
+  "suggest.people": "停留所まで徒歩圏の人：{people}",
+  "suggest.productivity": "バス1時間あたり {rate} 移動 · 平日 {hours} バス時間",
+  "suggest.cost": "運行費 年約 {cost} 米ドル（ライブラリ単価、2023年購買力平価）",
+  "suggest.show": "地図に表示",
+  "suggest.shown": "地図に表示中",
+  "suggest.addAll": "これらの路線を追加",
+  "suggest.add": "追加",
+  "suggest.lineRow": "{km} km · 停留所 {stops} · バス {buses} 台 · {trips} 移動",
+  "suggest.lineName": "提案路線 {n}",
+  "suggest.added":
+    "{n} 路線を追加し、道路上にルートを引きました。路線を開くと他の路線と同じく停留所を動かして変更できます。ルートは道路設定に合わせて引き直されます。",
+  "suggest.estimateNote":
+    "長さとバス台数は停留所間の直線による推計です。路線を道路上に引くと計算し直します。",
+  "suggest.routing": "追加した路線を道路上にルート設定中… {done}/{count}",
+  "suggest.notRouted":
+    "{name}：道路上に完全なルートが見つかりませんでした。路線を開き、赤い停留所をバスが通れる道路に移してください。",
+  "suggest.checkLine": "{name}：{check}",
 } satisfies EditorMessages;
