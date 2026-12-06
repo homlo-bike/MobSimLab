@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "ロープウェイ支柱：搬器が受索輪を通過する際の音響パワー",
     "noise.cable_car_station_lw_db": "ロープウェイ駅：駆動、原動滑車、搬器取扱いの音響パワー",
     "noise.ferry_cruise_lw_db": "巡航速度のフェリー：音響パワー",
+    "noise.ferry_cruise_speed_slope_db": "航行中のフェリー：速度による音響パワーの上昇（速度 10 倍あたりの dB）",
+    "noise.ferry_cruise_reference_speed_ms": "航行中のフェリー：音響パワーが与えられている速度",
     "noise.ferry_berth_lw_db": "係留中のフェリー：機関、補機、ランプの音響パワー",
     "noise.ferry_source_height_m": "フェリー音源の水面からの高さ（煙突、機関室給気口、換気）",
     "cost.civil.at_grade_per_km": "地上または専用軌道の土木工事、複線",

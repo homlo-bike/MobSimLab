@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Kabelbaanmast: geluidsvermogen als cabines over de rollenbatterijen gaan",
     "noise.cable_car_station_lw_db": "Kabelbaanstation: geluidsvermogen van aandrijving, aandrijfschijf en cabinebehandeling",
     "noise.ferry_cruise_lw_db": "Veerboot op kruissnelheid: geluidsvermogen",
+    "noise.ferry_cruise_speed_slope_db": "Veerboot onderweg: stijging van het geluidvermogen met de snelheid (dB per tienvoudige snelheid)",
+    "noise.ferry_cruise_reference_speed_ms": "Veerboot onderweg: snelheid waarvoor het geluidvermogen geldt",
     "noise.ferry_berth_lw_db": "Veerboot aan de aanlegplaats: geluidsvermogen van motoren, hulpmotoren en klep",
     "noise.ferry_source_height_m": "Bronhoogte van de veerboot boven het water (schoorsteen, inlaten van de machinekamer, ventilatie)",
     "cost.civil.at_grade_per_km": "Civiele werken op straatniveau of op eigen baan, dubbelspoor",

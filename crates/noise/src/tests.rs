@@ -910,6 +910,7 @@ fn point(key: &str, context: &[&str], active: f64) -> PointSourceInput {
             evening: active,
             night: 0.0,
         },
+        speed_ms: None,
     }
 }
 
@@ -1122,4 +1123,31 @@ fn electric_bus_own_value_replaces_the_default() {
     };
     assert!(note(&default));
     assert!(!note(&quieter));
+}
+
+#[test]
+fn ferry_sound_power_rises_with_speed_within_the_measured_speeds() {
+    let at = |ctx: &[&str], v: Option<f64>| {
+        let mut p = point("noise.ferry_cruise_lw_db", ctx, 1.0);
+        p.speed_ms = v;
+        grid_level(&points_only(vec![p], &[]), [20.0, 0.0]) as f64
+    };
+    let lib = Library::builtin();
+    let slope = lib.range_in("noise.ferry_cruise_speed_slope_db", &[])[1];
+    let reference = lib.range_in("noise.ferry_cruise_reference_speed_ms", &[])[1];
+    assert!((slope - 30.97).abs() < 1e-9);
+    let base = at(&["ferry"], None);
+    assert!((at(&["ferry"], Some(reference)) - base).abs() < 0.05);
+    // Faster is louder by the slope times log10 of the speed ratio, up to the fastest pass-by measured.
+    let fast = at(&["ferry"], Some(4.0));
+    assert!(
+        (fast - base - slope * (4.0 / reference).log10()).abs() < 0.1,
+        "{fast} {base}"
+    );
+    let top = at(&["ferry"], Some(4.8));
+    assert!((at(&["ferry"], Some(12.0)) - top).abs() < 0.05);
+    assert!((at(&["ferry"], Some(1.0)) - at(&["ferry"], Some(2.5))).abs() < 0.05);
+    // Small craft have no speed fit: their placeholder stays as it is.
+    let small = &["ferry/catamaran", "ferry"];
+    assert!((at(small, Some(4.8)) - at(small, None)).abs() < 0.05);
 }

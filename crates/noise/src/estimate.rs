@@ -149,6 +149,29 @@ pub struct PointSourceInput {
     /// How much of each period it operates: the share of the time for one source (0–1), or the
     /// mean number operating at once where several can be (vessels at one pier).
     pub active: Flows,
+    /// Speed of the vessels on this stretch, m/s (ferry routes): the sound power under way then
+    /// follows `noise.ferry_cruise_speed_slope_db` (Nastasi et al. 2020). `None` keeps it as given.
+    #[serde(default)]
+    pub speed_ms: Option<f64>,
+}
+
+/// Speeds the Livorno ferry pass-bys covered, m/s (Nastasi et al. 2020, §2: 4.8–9.3 kn): the speed
+/// correction is not extrapolated beyond them.
+const FERRY_MEASURED_SPEED_MS: (f64, f64) = (2.5, 4.8);
+
+/// Purpose: the change to a ferry's sound power under way at `speed_ms`, dB: the slope for its
+/// vessel type times log10 of the speed (clamped to the measured speeds) over the reference speed.
+fn ferry_speed_db(lib: &Library, context: &[String], speed_ms: f64) -> f64 {
+    if !(speed_ms.is_finite() && speed_ms > 0.0) {
+        return 0.0;
+    }
+    let slope = lib.range_in("noise.ferry_cruise_speed_slope_db", context)[1];
+    let reference = lib.range_in("noise.ferry_cruise_reference_speed_ms", context)[1];
+    if slope == 0.0 || reference <= 0.0 {
+        return 0.0;
+    }
+    let v = speed_ms.clamp(FERRY_MEASURED_SPEED_MS.0, FERRY_MEASURED_SPEED_MS.1);
+    slope * (v / reference).log10()
 }
 
 /// Level of detail of the inputs (ADR-0038 §4), stored with the result and shown on the legend.
@@ -852,11 +875,15 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
     }
     let n_lines = input.lines.len();
     for (pi, ps) in input.point_sources.iter().enumerate() {
-        let lw: [f64; 3] = match (&ps.lw_key, ps.lw_dba) {
+        let mut lw: [f64; 3] = match (&ps.lw_key, ps.lw_dba) {
             (Some(k), _) if lib.has(k) => lib.range_in(k, &ps.context),
             (_, Some(x)) => [x; 3],
             _ => [f64::NEG_INFINITY; 3],
         };
+        if let (Some("noise.ferry_cruise_lw_db"), Some(v)) = (ps.lw_key.as_deref(), ps.speed_ms) {
+            let d = ferry_speed_db(lib, &ps.context, v);
+            lw = lw.map(|x| x + d);
+        }
         let power = lw.map(|x| [pow10(x) / NB as f64; NB]);
         let h = match &ps.height_key {
             Some(k) if lib.has(k) => lib.range_in(k, &ps.context)[1],

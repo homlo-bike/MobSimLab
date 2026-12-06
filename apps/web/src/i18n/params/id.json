@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Menara kereta gantung: daya suara saat kabin melewati rakitan roda",
     "noise.cable_car_station_lw_db": "Stasiun kereta gantung: daya suara penggerak, roda penggerak, dan penanganan kabin",
     "noise.ferry_cruise_lw_db": "Feri pada kecepatan jelajah: daya suara",
+    "noise.ferry_cruise_speed_slope_db": "Feri berlayar: kenaikan daya bunyi dengan kecepatan (dB per kecepatan sepuluh kali lipat)",
+    "noise.ferry_cruise_reference_speed_ms": "Feri berlayar: kecepatan tempat daya bunyi diberikan",
     "noise.ferry_berth_lw_db": "Feri di dermaga: daya suara mesin, mesin bantu, dan rampa",
     "noise.ferry_source_height_m": "Tinggi sumber feri di atas air (cerobong, saluran masuk ruang mesin, ventilasi)",
     "cost.civil.at_grade_per_km": "Pekerjaan sipil sejajar jalan atau di badan jalan sendiri, jalur ganda",

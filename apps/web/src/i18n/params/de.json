@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Seilbahnstütze: Schallleistung beim Überfahren der Rollenbatterien",
     "noise.cable_car_station_lw_db": "Seilbahnstation: Schallleistung von Antrieb, Seilscheibe und Kabinenförderung",
     "noise.ferry_cruise_lw_db": "Fähre bei Reisegeschwindigkeit: Schallleistung",
+    "noise.ferry_cruise_speed_slope_db": "Fähre in Fahrt: Anstieg der Schallleistung mit der Geschwindigkeit (dB je Verzehnfachung)",
+    "noise.ferry_cruise_reference_speed_ms": "Fähre in Fahrt: Geschwindigkeit, für die die Schallleistung gilt",
     "noise.ferry_berth_lw_db": "Fähre am Anleger: Schallleistung von Maschinen, Hilfsaggregaten und Rampe",
     "noise.ferry_source_height_m": "Quellhöhe der Fähre über dem Wasser (Schornstein, Maschinenraumlüftung, Lüftung)",
     "cost.civil.at_grade_per_km": "Ingenieurbau auf Straßenebene oder auf eigenem Bahnkörper, zweigleisig",

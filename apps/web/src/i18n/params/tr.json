@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Teleferik direği: kabinler makara gruplarından geçerken ses gücü",
     "noise.cable_car_station_lw_db": "Teleferik istasyonu: tahrik, tahrik kasnağı ve kabin hareketi ses gücü",
     "noise.ferry_cruise_lw_db": "Seyir hızında feribot: ses gücü",
+    "noise.ferry_cruise_speed_slope_db": "Seyirdeki feribot: ses gücünün hızla artışı (hızın on katına çıkması başına dB)",
+    "noise.ferry_cruise_reference_speed_ms": "Seyirdeki feribot: ses gücünün verildiği hız",
     "noise.ferry_berth_lw_db": "İskelede feribot: motorlar, yardımcı makineler ve rampanın ses gücü",
     "noise.ferry_source_height_m": "Feribotun sudan kaynak yüksekliği (baca, makine dairesi girişleri, havalandırma)",
     "cost.civil.at_grade_per_km": "Cadde seviyesinde veya ayrık yolda inşaat işleri, çift hat",
