@@ -568,10 +568,13 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
         }
     }
     // Where trips are still left out, the lines are also placed one after another, each for the
-    // whole day, in a few orders (within each rank), and the plan that runs the most trips is
-    // kept. Which line got a platform or a path first decided how many trips ran, so a small
-    // edit could swing the count (Syria test: 15 to 56 trips of the same lines, B092).
+    // whole day, in a few orders (within each rank), and the plan that serves the lines best is
+    // kept (`line_service`). Which line got a platform or a path first decided how many trips
+    // ran, so a small edit could swing the count (Syria test: 15 to 56 trips of the same lines,
+    // B092). Not simply the most trips: a line of many short trips placed first ran 2 trips more
+    // in all while both intercity lines lost every trip (Syria N1 retest, B092).
     let nl = lines.len();
+    let service = |pl: &Planner| line_service(lines, &trips, pl);
     let total = |x: &[(u8, usize)]| x.iter().map(|y| y.1).sum::<usize>();
     if nl > 1 && total(&placed(&pl)) < trips.len() {
         let count = |l: usize| trips.iter().filter(|t| t.line == l).count();
@@ -592,7 +595,7 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
             }
             let mut alt = base.clone();
             alt.construct_by(trips.clone(), Some(&key));
-            if placed(&alt) > placed(&pl) {
+            if better_service(&service(&alt), &service(&pl)) {
                 pl = alt;
             }
         }
@@ -737,6 +740,49 @@ fn split_into_parts(
 
 /// Purpose: trips per line rank, highest rank first, to compare plans by the trains of the higher
 /// ranks they run. Inputs: the lines and the line of each trip. Output: (rank, trips) pairs.
+/// Purpose: how well a plan serves each rank, highest first: the sum over the rank's lines of the
+/// square root of the share of the line's trips that run. The root makes the first trips of a line
+/// count most, so a line left with none weighs more than a few trips more on a busy line, while
+/// one or two trips of a line do not outweigh many more of the others.
+fn line_service(lines: &[LineSpec], trips: &[Trip], pl: &Planner) -> Vec<(u8, f64)> {
+    let mut wanted = vec![0usize; lines.len()];
+    for t in trips {
+        wanted[t.line] += 1;
+    }
+    let mut got = vec![0usize; lines.len()];
+    for r in &pl.runs {
+        if r.kind == RunKind::Service && !r.calls.is_empty() {
+            got[r.line] += 1;
+        }
+    }
+    let mut out: Vec<(u8, f64)> = ranked_counts(lines, std::iter::empty())
+        .into_iter()
+        .map(|(r, _)| (r, 0.0))
+        .collect();
+    for (l, line) in lines.iter().enumerate() {
+        if wanted[l] == 0 {
+            continue;
+        }
+        if let Some(x) = out.iter_mut().find(|x| x.0 == line.priority) {
+            x.1 += (got[l] as f64 / wanted[l] as f64).sqrt();
+        }
+    }
+    out
+}
+
+/// Purpose: whether the service `a` beats `b`, rank by rank from the highest; a near tie is no gain.
+fn better_service(a: &[(u8, f64)], b: &[(u8, f64)]) -> bool {
+    for (x, y) in a.iter().zip(b) {
+        if x.1 > y.1 + 1e-9 {
+            return true;
+        }
+        if x.1 < y.1 - 1e-9 {
+            return false;
+        }
+    }
+    false
+}
+
 fn ranked_counts(lines: &[LineSpec], trip_lines: impl Iterator<Item = usize>) -> Vec<(u8, usize)> {
     let mut ranks: Vec<u8> = lines.iter().map(|l| l.priority).collect();
     ranks.sort_unstable_by(|a, b| b.cmp(a));
