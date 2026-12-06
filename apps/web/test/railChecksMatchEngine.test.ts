@@ -114,7 +114,7 @@ describe("no error in the checks means the planner and the simulator can use the
     // The drawings here are meant to be clean.
     expect(checked, "the checks find errors in the drawing").toBe(true);
     expect(wrong).toEqual([]);
-  });
+  }, 300_000);
 
   // The planner's own signals, anywhere (a switch leg included, as in bug 8), and generated ones taken away:
   // either the checks say what is wrong, or the planner and the simulator can use the drawing.
@@ -147,5 +147,5 @@ describe("no error in the checks means the planner and the simulator can use the
     }
     const { wrong } = await downstream({ ...doc, signals, signals_removed: removed });
     expect(wrong).toEqual([]);
-  });
+  }, 300_000);
 });

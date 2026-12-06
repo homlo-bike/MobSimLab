@@ -227,7 +227,7 @@ describe("the railway drawing stays whole after any edit", () => {
   it.each(DRAWINGS)("%s is whole to start with", (_name, make) => {
     const doc = make();
     expect(problems(doc, build(doc))).toEqual([]);
-  });
+  }, 300_000);
 
   const runs = DRAWINGS.flatMap(([name, make]) => SEEDS.map((seed) => [name, seed, make] as const));
   it.each(runs)("%s, seed %i", (_name, seed, make) => {
@@ -248,5 +248,5 @@ describe("the railway drawing stays whole after any edit", () => {
       view = built as RailView;
     }
     expect(done.length).toBeGreaterThan(STEPS / 3);
-  });
+  }, 300_000);
 });

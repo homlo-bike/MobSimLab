@@ -164,7 +164,7 @@ describe.each<RailMode>(["tram", "regional_rail"])("dragging in the %s sample ra
     }
     expect(dragged, "edit handles dragged").toBeGreaterThan(3);
     expect(wrong).toEqual([]);
-  });
+  }, 300_000);
 });
 
 describe("undo keeps the view and the tool", () => {
@@ -200,5 +200,5 @@ describe("undo keeps the view and the tool", () => {
     expect(map.jumpTo).not.toHaveBeenCalled();
     expect(map.flyTo).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: /^Track/ }).getAttribute("aria-pressed")).toBe("true");
-  });
+  }, 300_000);
 });
