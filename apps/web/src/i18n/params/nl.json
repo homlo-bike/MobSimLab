@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Aankoop van grond en vastgoed: breedte van de gekochte grond langs een enkelspoor",
     "cost.land.compensation_share": "Aankoop van grond en vastgoed: gebouwen en andere vergoeding bovenop de grondwaarde",
     "road.passenger_load_share": "Wegsimulatie: aandeel van de plaatsen van een voertuig dat gemiddeld bezet is, voor zijn rijmassa",
-    "road.passenger_mass_kg": "Wegsimulatie: massa van één reiziger"
+    "road.passenger_mass_kg": "Wegsimulatie: massa van één reiziger",
+    "analysis.suggest_speed_kmh": "Lijnvoorstellen: snelheid van een ontwerpbus tussen haltes",
+    "analysis.suggest_detour": "Lijnvoorstellen: straatlengte van een ontwerplijn ten opzichte van haar rechte lengte",
+    "analysis.suggest_transfer_weight": "Lijnvoorstellen: hoeveel een verplaatsing met één overstap telt tegenover een directe",
+    "analysis.suggest_min_trips_per_bus_hour": "Lijnvoorstellen: minste verplaatsingen per busuur om een ontwerplijn te tekenen",
+    "analysis.suggest_trips_per_person": "Lijnvoorstellen zonder vraagberekening: gemotoriseerde verplaatsingen van een inwoner per werkdag",
+    "analysis.suggest_reach_m": "Lijnvoorstellen zonder vraagberekening: afstand waarover verplaatsingen tussen twee plaatsen tot ongeveer een derde dalen"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e per station",
     "kg CO2e per vehicle-km": "kg CO2e per voertuig-km",
     "boardings per route-km a day": "instappen per lijnkm per dag",
-    "boardings per vehicle a day": "instappen per voertuig in dienst per dag"
+    "boardings per vehicle a day": "instappen per voertuig in dienst per dag",
+    "trips/bus-hour": "verplaatsingen/busuur"
   }
 }

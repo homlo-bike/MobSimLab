@@ -1,8 +1,16 @@
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
-import { useEffect } from "react";
+import { type ComponentProps, lazy, Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../../i18n/i18n";
 import { type SavedStreetLine, streetLineColor } from "./saved";
+import type { SuggestLines as SuggestPanel } from "../line-suggest/SuggestLines";
+
+const SuggestLines = lazy(() =>
+  import("../line-suggest/SuggestLines").then((m) => ({ default: m.SuggestLines })),
+);
+
+/** What "Suggest lines" needs besides the map and the lines: absent, the button is not shown. */
+export type SuggestSetup = Omit<ComponentProps<typeof SuggestPanel>, "map" | "lines" | "onClose">;
 
 /** The layer the other modes draw the saved street lines in (workspace/OtherModesLayer). */
 const LINES_LAYER = "om-lines";
@@ -14,14 +22,18 @@ interface Props {
   /** Open the line at this index of `lines`. */
   onPick: (index: number) => void;
   onNew: () => void;
+  suggest?: SuggestSetup;
+  /** Open with "Suggest lines" shown. */
+  suggestFirst?: boolean;
 }
 
 /**
  * Purpose: the street route tool while no line is open: the project's lines to pick from, in the panel or by
  * clicking one on the map, and a new line. A line's settings only show once it is picked.
  */
-export function StreetLinePicker({ map, panel, lines, onPick, onNew }: Props) {
+export function StreetLinePicker({ map, panel, lines, onPick, onNew, suggest, suggestFirst = false }: Props) {
   const { t, tn } = useI18n();
+  const [suggesting, setSuggesting] = useState(suggestFirst);
 
   useEffect(() => {
     if (!map) return;
@@ -78,9 +90,21 @@ export function StreetLinePicker({ map, panel, lines, onPick, onNew }: Props) {
           </li>
         ))}
       </ul>
-      <button type="button" className="btn self-start" onClick={onNew}>
-        {t("street.newLine")}
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn self-start" onClick={onNew}>
+          {t("street.newLine")}
+        </button>
+        {suggest && !suggesting && (
+          <button type="button" className="btn-ghost self-start" onClick={() => setSuggesting(true)}>
+            {t("suggest.open")}
+          </button>
+        )}
+      </div>
+      {suggest && suggesting && (
+        <Suspense fallback={null}>
+          <SuggestLines {...suggest} map={map} lines={lines} onClose={() => setSuggesting(false)} />
+        </Suspense>
+      )}
     </div>
   );
   return panel ? createPortal(body, panel) : body;

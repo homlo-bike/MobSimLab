@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Compra de suelo y propiedades: ancho del suelo comprado a lo largo de una vía única",
     "cost.land.compensation_share": "Compra de suelo y propiedades: edificaciones y otras indemnizaciones además del valor del suelo",
     "road.passenger_load_share": "Simulación vial: parte de las plazas de un vehículo ocupadas de media, para su masa en marcha",
-    "road.passenger_mass_kg": "Simulación vial: masa de un pasajero"
+    "road.passenger_mass_kg": "Simulación vial: masa de un pasajero",
+    "analysis.suggest_speed_kmh": "Sugerencias de líneas: velocidad de un autobús esbozado entre paradas",
+    "analysis.suggest_detour": "Sugerencias de líneas: longitud por calles de una línea esbozada frente a su longitud en línea recta",
+    "analysis.suggest_transfer_weight": "Sugerencias de líneas: cuánto cuenta un viaje con un transbordo frente a uno directo",
+    "analysis.suggest_min_trips_per_bus_hour": "Sugerencias de líneas: mínimo de viajes por hora-autobús para dibujar una línea esbozada",
+    "analysis.suggest_trips_per_person": "Sugerencias de líneas sin ejecución de demanda: viajes motorizados de un residente por día laborable",
+    "analysis.suggest_reach_m": "Sugerencias de líneas sin ejecución de demanda: distancia en la que los viajes entre dos lugares caen a un tercio"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e por estación",
     "kg CO2e per vehicle-km": "kg CO2e por vehículo-km",
     "boardings per route-km a day": "embarques por km de línea al día",
-    "boardings per vehicle a day": "embarques por vehículo en servicio al día"
+    "boardings per vehicle a day": "embarques por vehículo en servicio al día",
+    "trips/bus-hour": "viajes/hora-autobús"
   }
 }

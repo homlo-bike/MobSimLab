@@ -1653,4 +1653,62 @@ export const editorsVi = {
   "rail.landToBuy": "Cần mua đất",
   "rail.landToBuyHint":
     "Đường ray chạy ngoài đường công cộng: các bảng chi phí cộng thêm đất dọc theo nó (không tính trong hầm hay trên cầu) và đất dưới các ga mà nó đến trên mặt đất, kèm bồi thường cho công trình.",
+  "suggest.open": "Gợi ý tuyến",
+  "suggest.title": "Gợi ý tuyến xe buýt",
+  "suggest.intro":
+    "Phác thảo tuyến ở nơi nhiều chuyến đi chưa có giao thông công cộng tốt, theo số xe buýt bạn có thể chạy. Các tuyến bạn đã vẽ giữ nguyên.",
+  "suggest.mode": "Phương thức",
+  "suggest.buses": "Xe buýt chạy",
+  "suggest.maxLines": "Tối đa số tuyến (0: không giới hạn)",
+  "suggest.headway": "Giãn cách của phương án dày nhất (phút)",
+  "suggest.walk": "Đi bộ tới trạm (m)",
+  "suggest.run": "Gợi ý",
+  "suggest.close": "Đóng",
+  "suggest.loadingDemand": "Đang đọc lần chạy nhu cầu mới nhất…",
+  "suggest.loadingPeople": "Đang tải nơi người dân sống…",
+  "suggest.computing": "Đang phác thảo tuyến…",
+  "suggest.fromDemand":
+    "Từ lần chạy nhu cầu ngày {date}: các chuyến đi giữa các vùng mà giao thông công cộng phục vụ kém.",
+  "suggest.fromEstimate":
+    "Ước tính, chưa hiệu chỉnh: không có lần chạy nhu cầu hoàn tất nào có tâm vùng, nên chuyến đi được phân bổ từ nơi người dân sống trong {area}. Một lần chạy nhu cầu (mục Nhu cầu) cho phác thảo tốt hơn.",
+  "suggest.areaProject": "khu vực dự án",
+  "suggest.areaView": "khung nhìn bản đồ",
+  "suggest.noArea": "Không có khu vực để xem: hãy vẽ khu vực dự án hoặc di chuyển bản đồ.",
+  "suggest.tooLarge":
+    "Khu vực quá lớn để ước tính (rộng hơn {km} km). Hãy phóng to hoặc vẽ khu vực dự án nhỏ hơn.",
+  "suggest.popLoading": "Số liệu dân số của {countries} vẫn đang tải về máy chủ. Hãy thử lại sau vài phút.",
+  "suggest.popUnavailable":
+    "Không có dữ liệu dân số cho khu vực này: {reason}. Hãy nhập một lớp dân số trong GIS › Dân số.",
+  "suggest.problem.noTrips":
+    "Không có chuyến đi để phục vụ: lần chạy nhu cầu không liệt kê chuyến đi nào giao thông công cộng phục vụ kém, hoặc không ai sống trong khu vực.",
+  "suggest.problem.noCandidates":
+    "Không vẽ được tuyến nào: các luồng chuyến đi mạnh nhất ngắn hơn {km} km, hoặc tuyến dọc theo chúng sẽ quá vòng vèo.",
+  "suggest.problem.fewBuses":
+    "Ngay cả tuyến phác thảo ngắn nhất cũng cần nhiều xe hơn số bạn đặt. Hãy cho thêm xe hoặc giãn cách dài hơn.",
+  "suggest.problem.weakLines":
+    "Nhu cầu quá ít cho một tuyến đáng chạy: một số tuyến phác thảo phục vụ dưới {min} chuyến đi mỗi xe-giờ và bị bỏ qua.",
+  "suggest.served": "{trips} chuyến đi mỗi ngày thường đã được các tuyến của bạn phục vụ và được bỏ qua.",
+  "suggest.kind.frequent": "Tuyến dày chuyến",
+  "suggest.kind.balanced": "Cân bằng",
+  "suggest.kind.coverage": "Phủ rộng",
+  "suggest.optionLine": "{lines} tuyến · mỗi {headway} phút · {buses} xe",
+  "suggest.trips":
+    "Chuyến đi được phục vụ mỗi ngày thường: {direct} đi thẳng, {change} có một lần chuyển ({share} % tổng số chuyến)",
+  "suggest.people": "Số người trong tầm đi bộ tới trạm: {people}",
+  "suggest.productivity": "{rate} chuyến đi mỗi xe-giờ · {hours} xe-giờ mỗi ngày thường",
+  "suggest.cost": "Chi phí vận hành khoảng {cost} US$ mỗi năm (đơn giá thư viện, PPP 2023)",
+  "suggest.show": "Hiện trên bản đồ",
+  "suggest.shown": "Trên bản đồ",
+  "suggest.addAll": "Thêm các tuyến này",
+  "suggest.add": "Thêm",
+  "suggest.lineRow": "{km} km · {stops} trạm · {buses} xe · {trips} chuyến đi",
+  "suggest.lineName": "Tuyến gợi ý {n}",
+  "suggest.added":
+    "Đã thêm {n} tuyến và định tuyến trên đường phố. Mở một tuyến để dời trạm và sửa như mọi tuyến; lộ trình được tính lại theo thiết lập đường phố của bạn.",
+  "suggest.estimateNote":
+    "Độ dài và số xe là ước tính theo đường thẳng giữa các trạm; chúng được tính trên đường phố khi tuyến được định tuyến.",
+  "suggest.routing": "Đang định tuyến các tuyến đã thêm trên đường phố… {done}/{count}",
+  "suggest.notRouted":
+    "{name}: không tìm được lộ trình đầy đủ trên đường phố. Hãy mở tuyến và dời các trạm màu đỏ sang đường xe buýt được đi.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

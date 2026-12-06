@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "土地・不動産の取得：単線沿いに取得する土地の幅",
     "cost.land.compensation_share": "土地・不動産の取得：土地の価値に上乗せする建物などの補償",
     "road.passenger_load_share": "道路シミュレーション：車両の定員のうち平均して埋まっている割合（走行時の質量に使用）",
-    "road.passenger_mass_kg": "道路シミュレーション：乗客1人の質量"
+    "road.passenger_mass_kg": "道路シミュレーション：乗客1人の質量",
+    "analysis.suggest_speed_kmh": "路線提案：路線案のバスの停留所間の速度",
+    "analysis.suggest_detour": "路線提案：路線案の道路上の長さと直線距離の比",
+    "analysis.suggest_transfer_weight": "路線提案：乗り換え1回の移動を直通の移動に対してどれだけ数えるか",
+    "analysis.suggest_min_trips_per_bus_hour": "路線提案：路線案を描くためのバス1時間あたりの最少移動数",
+    "analysis.suggest_trips_per_person": "需要計算なしの路線提案：住民1人の平日の動力付き移動回数",
+    "analysis.suggest_reach_m": "需要計算なしの路線提案：2地点間の移動が約3分の1に減る距離"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e/駅",
     "kg CO2e per vehicle-km": "車両キロあたり kg CO2e",
     "boardings per route-km a day": "1日の路線km当たり乗車数",
-    "boardings per vehicle a day": "1日の運行車両当たり乗車数"
+    "boardings per vehicle a day": "1日の運行車両当たり乗車数",
+    "trips/bus-hour": "移動/バス時間"
   }
 }

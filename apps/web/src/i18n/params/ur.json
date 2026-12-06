@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "زمین اور جائیداد کی خریداری: اکہری پٹری کے ساتھ خریدی گئی زمین کی چوڑائی",
     "cost.land.compensation_share": "زمین اور جائیداد کی خریداری: زمین کی قیمت کے اوپر عمارتیں اور دیگر معاوضہ",
     "road.passenger_load_share": "سڑک سمولیشن: گاڑی کی جگہوں کا وہ حصہ جو اوسطاً بھرا ہوتا ہے، اس کے چلتے وزن کے لیے",
-    "road.passenger_mass_kg": "سڑک سمولیشن: ایک مسافر کا وزن"
+    "road.passenger_mass_kg": "سڑک سمولیشن: ایک مسافر کا وزن",
+    "analysis.suggest_speed_kmh": "لائن تجاویز: اسٹاپوں کے درمیان مسودہ بس کی رفتار",
+    "analysis.suggest_detour": "لائن تجاویز: مسودہ لائن کی سڑک کی لمبائی اس کی سیدھی لمبائی کے مقابلے میں",
+    "analysis.suggest_transfer_weight": "لائن تجاویز: ایک تبدیلی والا سفر براہ راست سفر کے مقابلے میں کتنا گنا جاتا ہے",
+    "analysis.suggest_min_trips_per_bus_hour": "لائن تجاویز: مسودہ لائن بنانے کے لیے فی بس گھنٹہ کم از کم سفر",
+    "analysis.suggest_trips_per_person": "طلب رن کے بغیر لائن تجاویز: کام کے دن ایک رہائشی کے موٹر والے سفر",
+    "analysis.suggest_reach_m": "طلب رن کے بغیر لائن تجاویز: وہ فاصلہ جس پر دو جگہوں کے درمیان سفر تقریباً ایک تہائی رہ جاتے ہیں"
   },
   "units": {
     "US$ million each (2023, PPP)": "ملین US$ فی عدد (2023، PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "ٹن CO2e فی اسٹیشن",
     "kg CO2e per vehicle-km": "کلوگرام CO2e فی گاڑی-کلومیٹر",
     "boardings per route-km a day": "روزانہ فی روٹ کلومیٹر سوار ہونے کی تعداد",
-    "boardings per vehicle a day": "روزانہ سروس میں فی گاڑی سوار ہونے کی تعداد"
+    "boardings per vehicle a day": "روزانہ سروس میں فی گاڑی سوار ہونے کی تعداد",
+    "trips/bus-hour": "سفر/بس گھنٹہ"
   }
 }

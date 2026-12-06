@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Zakup gruntów i nieruchomości: szerokość kupowanego gruntu wzdłuż toru jednotorowego",
     "cost.land.compensation_share": "Zakup gruntów i nieruchomości: budynki i inne odszkodowania ponad wartość gruntu",
     "road.passenger_load_share": "Symulacja drogowa: część miejsc pojazdu zajęta średnio, do jego masy w ruchu",
-    "road.passenger_mass_kg": "Symulacja drogowa: masa jednego pasażera"
+    "road.passenger_mass_kg": "Symulacja drogowa: masa jednego pasażera",
+    "analysis.suggest_speed_kmh": "Propozycje linii: prędkość szkicowanego autobusu między przystankami",
+    "analysis.suggest_detour": "Propozycje linii: długość szkicowanej linii po ulicach względem jej długości w linii prostej",
+    "analysis.suggest_transfer_weight": "Propozycje linii: ile liczy się podróż z jedną przesiadką względem bezpośredniej",
+    "analysis.suggest_min_trips_per_bus_hour": "Propozycje linii: najmniej podróży na autobusogodzinę, by szkicowana linia została narysowana",
+    "analysis.suggest_trips_per_person": "Propozycje linii bez przebiegu popytu: podróże zmotoryzowane mieszkańca w dzień roboczy",
+    "analysis.suggest_reach_m": "Propozycje linii bez przebiegu popytu: odległość, na której podróże między dwoma miejscami spadają do około jednej trzeciej"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e na stację",
     "kg CO2e per vehicle-km": "kg CO2e na pojazdokilometr",
     "boardings per route-km a day": "wsiadania na km linii na dobę",
-    "boardings per vehicle a day": "wsiadania na pojazd w służbie na dobę"
+    "boardings per vehicle a day": "wsiadania na pojazd w służbie na dobę",
+    "trips/bus-hour": "podróży/autobusogodzinę"
   }
 }

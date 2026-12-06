@@ -682,7 +682,13 @@
     "cost.land.width_single_m": "Yer va mulkni sotib olish: yakka yoʻl boʻylab sotib olinadigan yer kengligi",
     "cost.land.compensation_share": "Yer va mulkni sotib olish: yer qiymati ustiga binolar va boshqa kompensatsiya",
     "road.passenger_load_share": "Yo'l simulyatsiyasi: transport vositasi joylarining o'rtacha band ulushi, uning harakatdagi massasi uchun",
-    "road.passenger_mass_kg": "Yo'l simulyatsiyasi: bitta yo'lovchining massasi"
+    "road.passenger_mass_kg": "Yo'l simulyatsiyasi: bitta yo'lovchining massasi",
+    "analysis.suggest_speed_kmh": "Yo'nalish takliflari: loyiha avtobusining bekatlar orasidagi tezligi",
+    "analysis.suggest_detour": "Yo'nalish takliflari: loyiha yo'nalishining ko'chalar bo'ylab uzunligining to'g'ri uzunligiga nisbati",
+    "analysis.suggest_transfer_weight": "Yo'nalish takliflari: bir almashuvli safar to'g'ridan-to'g'ri safarga nisbatan qancha hisoblanadi",
+    "analysis.suggest_min_trips_per_bus_hour": "Yo'nalish takliflari: loyiha yo'nalishi chizilishi uchun avtobus-soatiga eng kam safar",
+    "analysis.suggest_trips_per_person": "Talab hisobisiz yo'nalish takliflari: aholining ish kunidagi motorli safarlari",
+    "analysis.suggest_reach_m": "Talab hisobisiz yo'nalish takliflari: ikki joy orasidagi safarlar taxminan uchdan birgacha kamayadigan masofa"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",
@@ -765,6 +771,7 @@
     "t CO2e per station": "t CO2e bir bekatga",
     "kg CO2e per vehicle-km": "kg CO2e bir transport-kmga",
     "boardings per route-km a day": "kuniga yoʻnalishning bir km iga chiqishlar",
-    "boardings per vehicle a day": "kuniga xizmatdagi transport vositasiga chiqishlar"
+    "boardings per vehicle a day": "kuniga xizmatdagi transport vositasiga chiqishlar",
+    "trips/bus-hour": "safar/avtobus-soat"
   }
 }

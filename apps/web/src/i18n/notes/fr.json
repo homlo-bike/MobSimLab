@@ -343,7 +343,8 @@
     "7b28c03a": "évaluation : contrôle de la fréquentation",
     "f09e4e51": "fréquentation de la simulation de la demande : lignes dont l’horaire a changé depuis la simulation",
     "7cec7f07": "coût de construction : acquisition de terrains et de biens",
-    "812b3bb1": "Résultats : déplacements mal desservis par les transports publics"
+    "812b3bb1": "Résultats : déplacements mal desservis par les transports publics",
+    "cdd1449a": "propositions de lignes"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1221,6 +1222,12 @@
     "550e8adf": "Sur une ligne courte, un pâté de maisons pèse lourd dans la distance à vol d'oiseau et le rapport dit peu ; la vérification ignore les terminus distants de moins d'environ 1 km.",
     "d1992e1b": "De porte à porte à la pointe du matin : marche, attente et trajet en transports publics contre le temps en voiture à vide. Les transports publics sont dits compétitifs jusqu'à environ 1,5 fois le temps en voiture et médiocres au-delà d'environ 2 fois ; les paires sans aucun trajet en transports publics sont toujours listées.",
     "2e4493d0": "Les bus urbains roulent sur la journée avec environ un quart de leurs places occupées : presque pleins à la pointe dans le sens chargé, presque vides en heures creuses et aux extrémités de la ligne.",
-    "eccd1a42": "L'EN 15663 compte 75 kg par voyageur debout dans les masses de référence des véhicules chargés."
+    "eccd1a42": "L'EN 15663 compte 75 kg par voyageur debout dans les masses de référence des véhicules chargés.",
+    "3e0937ce": "Les bus urbains roulent à environ 20–25 km/h entre les arrêts en circulation mixte (environ 15 km/h avec les arrêts) ; le temps d'arrêt à chaque arrêt s'y ajoute. Les esquisses l'utilisent tant qu'une ligne n'est pas tracée sur les rues, qui donnent à chaque rue sa propre vitesse.",
+    "3890140e": "Les réseaux de rues rendent les trajets environ 1,2–1,3 fois plus longs que la distance à vol d'oiseau dans les villes en damier, davantage là où les rues serpentent ou que rivières et voies ferrées les coupent. Les esquisses vont en ligne droite d'arrêt en arrêt, leur temps de parcours utilise donc ce facteur.",
+    "bf0ff1db": "Les voyageurs comptent une correspondance comme 10–15 minutes de trajet en plus, donc moins de déplacements entre deux lieux se font en bus quand ils exigent une correspondance. Compter un tel déplacement pour 0,6 d'un direct favorise les lignes directes sans ignorer les réseaux bien connectés.",
+    "0dca3d50": "Les exploitants réexaminent les lignes de bus en dessous d'environ 15–25 montées par heure-véhicule. Une esquisse compte tous les déplacements en voiture et en transports publics entre les lieux qu'elle dessert, dont une partie seulement prendrait le bus, d'où un seuil bas.",
+    "329d59b1": "On fait environ 3 déplacements par jour ouvrable, dont à peu près la moitié en voiture ou en transports publics en ville ; la marche et le vélo sont trop courts pour une ligne de bus. Utilisé seulement si aucun calcul de demande ne fournit les déplacements.",
+    "12400765": "Un modèle gravitaire répartit les déplacements de chaque lieu sur les autres selon leurs habitants et exp(−distance / portée). Les déplacements motorisés urbains font en moyenne 5–8 km ; une portée de 3 km place la plupart sous 10 km. Utilisé seulement si aucun calcul de demande ne fournit les déplacements."
   }
 }
