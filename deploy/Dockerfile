@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1.7
 # MobSimLab application image: API + SPA + simulation worker, supervised by s6-overlay (ADR-0003).
-# Build from the repository root:  docker build -f deploy/Dockerfile -t mobsimlab .
+# To build and switch a running instance to it, use deploy/scripts/update. To build only, from the repository root:
+#   docker build -f deploy/Dockerfile --build-arg MOBSIMLAB_BUILD="$(git describe --tags --always --match 'v*')" -t mobsimlab .
+# A build without MOBSIMLAB_BUILD stops in its first seconds: the About dialog would not know its version.
 
 ARG NODE_VERSION=22
 ARG PYTHON_VERSION=3.12
@@ -12,6 +14,31 @@ ARG S6_OVERLAY_VERSION=3.2.1.0
 ARG RUST_DIGEST=sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3
 ARG NODE_DIGEST=sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
 ARG PYTHON_DIGEST=sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
+
+# ---- Version check: the version and build the About dialog shows (apps/api/src/shared/buildVersion.ts). The
+# release workflow passes the tag and commit; a build from a checkout passes `git describe --tags --always` as
+# MOBSIMLAB_BUILD (deploy/scripts/update does), as the checkout's history is not sent to the build. Without it the
+# build stops here, at once, instead of making an image that calls itself "dev". This stage has no dependencies, so
+# it runs and fails before the long compile stages get far.
+FROM node:${NODE_VERSION}-bookworm-slim@${NODE_DIGEST} AS build-info
+ARG MOBSIMLAB_VERSION=""
+ARG MOBSIMLAB_BUILD=""
+RUN set -eu; \
+    if ! printf '%s' "${MOBSIMLAB_BUILD}" | grep -Eqx '[0-9a-f]{7,40}|v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?(-[0-9]+-g[0-9a-f]{4,40})?(-dirty)?'; then \
+      echo "MOBSIMLAB_BUILD is \"${MOBSIMLAB_BUILD}\": pass the commit, for example" >&2; \
+      echo "  --build-arg MOBSIMLAB_BUILD=\"\$(git describe --tags --always --match 'v*')\"" >&2; \
+      echo "or build and switch with deploy/scripts/update, which does it for you." >&2; \
+      exit 1; \
+    fi; \
+    if [ -z "${MOBSIMLAB_VERSION}" ] && printf '%s' "${MOBSIMLAB_BUILD}" | grep -Eqx '[0-9a-f]{7,40}'; then \
+      echo "MOBSIMLAB_BUILD is only a commit, which does not say the version: pass git describe --tags as above" >&2; \
+      echo "(it names the release too), or the release in MOBSIMLAB_VERSION." >&2; \
+      exit 1; \
+    fi; \
+    if [ -n "${MOBSIMLAB_VERSION}" ] && ! printf '%s' "${MOBSIMLAB_VERSION}" | grep -Eqx 'v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?'; then \
+      echo "MOBSIMLAB_VERSION is \"${MOBSIMLAB_VERSION}\", not a version such as 2026.11.3-alpha" >&2; exit 1; \
+    fi; \
+    printf '{"version":"%s","build":"%s"}\n' "${MOBSIMLAB_VERSION}" "${MOBSIMLAB_BUILD}" > /build-info.json
 
 # ---- 0. Street routing, railway design and journey planner compiled to WebAssembly
 FROM rust:${RUST_VERSION}-slim-bookworm@${RUST_DIGEST} AS wasm-build
@@ -43,15 +70,14 @@ RUN pnpm install --frozen-lockfile
 COPY apps apps
 COPY --from=wasm-build /src/apps/web/src/wasm apps/web/src/wasm
 COPY --from=wasm-build /src/apps/api/wasm apps/api/wasm
-# The version and build the About dialog shows (apps/api/src/shared/buildVersion.ts): the release workflow passes
-# the tag and commit; a build from a checkout passes `git describe --tags --always` as MOBSIMLAB_BUILD, as the
-# checkout's history is not sent to the build. The API reads them from build-info.json
-# (apps/api/src/config/build-info.ts) for clients that only talk to it (MCP).
+# The version and build, checked in the build-info stage above. The web build bakes them into the About dialog;
+# the API reads them from build-info.json (apps/api/src/config/build-info.ts) for clients that only talk to it (MCP).
+COPY --from=build-info /build-info.json /tmp/build-info.json
 ARG MOBSIMLAB_VERSION=""
-ARG MOBSIMLAB_BUILD="dev"
+ARG MOBSIMLAB_BUILD=""
 RUN MOBSIMLAB_VERSION="${MOBSIMLAB_VERSION}" MOBSIMLAB_BUILD="${MOBSIMLAB_BUILD}" pnpm -r build \
  && pnpm --filter @mobsimlab/api deploy --prod --legacy /out/api \
- && printf '{"version":"%s","build":"%s"}\n' "${MOBSIMLAB_VERSION}" "${MOBSIMLAB_BUILD}" > /out/api/build-info.json \
+ && cp /tmp/build-info.json /out/api/build-info.json \
  && cp -r apps/api/dist /out/api/dist \
  && rm -rf /out/api/wasm && cp -r apps/api/wasm /out/api/wasm \
  && cp -r apps/web/dist /out/web
@@ -80,6 +106,9 @@ RUN VIRTUAL_ENV=/app/venv uv pip install --no-deps . /wheels/*.whl
 FROM python:${PYTHON_VERSION}-slim-bookworm@${PYTHON_DIGEST} AS runtime
 ARG S6_OVERLAY_VERSION
 ARG TARGETARCH
+# Which commit the image was built from, so deploy/scripts/update can reuse an image and check what runs.
+ARG MOBSIMLAB_BUILD=""
+LABEL org.opencontainers.image.revision="${MOBSIMLAB_BUILD}"
 LABEL org.opencontainers.image.source="https://github.com/homlo-bike/MobSimLab" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
       org.opencontainers.image.title="MobSimLab"
