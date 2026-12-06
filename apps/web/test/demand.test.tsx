@@ -366,6 +366,10 @@ function result(): DemandResult {
     convergence: {},
     zones: [],
     desire_lines: [{ from: "a", to: "b", car: 10, transit: 42, walk: 1, cycle: 0 }],
+    unserved_lines: [
+      { from: "a", to: "c", trips: 310, car: 300, transit: 10, car_min: 12, transit_min: 41 },
+      { from: "c", to: "b", trips: 120, car: 120, transit: 0, car_min: 9, transit_min: null },
+    ],
     road: { columns: [], links: [[0, 0, 100, 0.95]], rgap: {} },
     transit: {
       lines: [
@@ -495,6 +499,11 @@ describe("Demand model section", () => {
       "/files/r1/od.omx",
     );
     expect(screen.getByText(/1 reach 90 %/)).toBeTruthy();
+    // The trips public transport serves badly: slower than twice the car, or no path at all.
+    expect(screen.getByText("Trips public transport serves badly")).toBeTruthy();
+    expect(screen.getByText(/more than 2 times as long as the car/)).toBeTruthy();
+    expect(screen.getByText("41 vs 12 min")).toBeTruthy();
+    expect(screen.getByText("no path, car 9 min")).toBeTruthy();
   });
 
   it("asks for a published line before it can run, and lets the planner type a zone value", async () => {

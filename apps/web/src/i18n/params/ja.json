@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "手段選択：自動車トリップ 1 回あたりの車までの往復と駐車の分数",
     "demand.transit.access_factor": "公共交通：停留所への、またはからの最長徒歩、手段の利用圏の倍数",
     "demand.transit.transfer_max_m": "公共交通：乗換えのための 2 停留所間の最長徒歩",
+    "demand.transit.unserved_time_ratio": "結果：公共交通の所要時間が自動車のこの倍数を超えるとき、その組を便が悪いとして示す",
     "demand.cycle.factor.track": "利用圏：分離自転車道の 1 m は通常の街路の 1 m のこの割合と数える",
     "demand.cycle.factor.lane": "利用圏：塗装された自転車レーンの 1 m は通常の街路の 1 m のこの割合と数える",
     "demand.cycle.factor.busy_road": "利用圏：自転車レーンのない幹線道路の 1 m は通常の街路の 1 m のこの割合と数える",
