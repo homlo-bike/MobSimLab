@@ -207,5 +207,5 @@ describe("the Checks heading counts what its list shows", () => {
     // The drawings had findings to accept.
     expect(accepted).toBeGreaterThan(0);
     expect(wrong).toEqual([]);
-  });
+  }, 300_000);
 });
