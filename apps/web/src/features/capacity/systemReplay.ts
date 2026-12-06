@@ -52,12 +52,25 @@ function distance(a: LonLat, b: LonLat): number {
   return Math.hypot(x, y) * 111_320;
 }
 
+/** The lengths of a polyline's segments and its total length, m, worked out once per polyline. */
+const measured = new WeakMap<readonly LonLat[], { seg: number[]; total: number }>();
+
+/** Purpose: the lengths of a polyline's segments and its total, m (kept, as a replay asks again and again). */
+function measure(coords: readonly LonLat[]): { seg: number[]; total: number } {
+  let m = measured.get(coords);
+  if (!m) {
+    const seg = coords.slice(1).map((p, i) => distance(coords[i]!, p));
+    m = { seg, total: seg.reduce((a, b) => a + b, 0) };
+    measured.set(coords, m);
+  }
+  return m;
+}
+
 /** Purpose: the point a share `k` (0 to 1) of the way along a polyline, and the bearing there. */
 export function alongLine(coords: readonly LonLat[], k: number): { at: LonLat; heading: number } {
   if (coords.length === 0) return { at: [0, 0], heading: 0 };
   if (coords.length === 1) return { at: coords[0]!, heading: 0 };
-  const seg = coords.slice(1).map((p, i) => distance(coords[i]!, p));
-  const total = seg.reduce((a, b) => a + b, 0);
+  const { seg, total } = measure(coords);
   let left = Math.max(0, Math.min(1, k)) * total;
   for (let i = 0; i < seg.length; i++) {
     const d = seg[i]!;
@@ -120,8 +133,7 @@ function viaOf(pts: readonly LonLat[]): number[] | null {
 /** Purpose: the corners of a polyline strictly between the shares `a` and `b` (a < b) of the way along it. */
 function cornersBetween(coords: readonly LonLat[], a: number, b: number): LonLat[] {
   if (coords.length < 3 || !(b > a)) return [];
-  const seg = coords.slice(1).map((p, i) => distance(coords[i]!, p));
-  const total = seg.reduce((x, y) => x + y, 0);
+  const { seg, total } = measure(coords);
   const out: LonLat[] = [];
   let at = 0;
   for (let i = 1; i < coords.length - 1; i++) {
@@ -236,8 +248,7 @@ interface Piece {
 }
 
 /** Purpose: the length of a polyline, m. */
-const lengthOf = (coords: readonly LonLat[]) =>
-  coords.slice(1).reduce((a, q, j) => a + distance(coords[j]!, q), 0);
+const lengthOf = (coords: readonly LonLat[]) => measure(coords).total;
 
 /** Purpose: a straight stretch from a to b at a speed, m/s; null when a and b are the same place. */
 function straight(a: LonLat, b: LonLat, mps: number): Piece | null {
@@ -456,7 +467,7 @@ function placeOnTrips(
       const span = arrive - from;
       const k = span > 0 ? (t - from) / span : 1;
       const { at, heading } = alongLine(path, k);
-      const len = path.slice(1).reduce((a, q, j) => a + distance(path[j]!, q), 0);
+      const len = lengthOf(path);
       return { at, heading, speed: span > 0 ? (len / span) * 3.6 : 0, moving: true, on: { path, k } };
     }
     if (t < trip.depart[i]!) return still(steps[i]!.at);
