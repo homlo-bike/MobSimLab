@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Zaɓin hanyar sufuri: mintunan zuwa, dawowa daga da ajiye mota, a kowace tafiyar mota",
     "demand.transit.access_factor": "Sufurin jama'a: mafi tsawon tafiya da ƙafa zuwa ko daga tasha, a matsayin ninki na yankin hidimar hanyar sufuri",
     "demand.transit.transfer_max_m": "Sufurin jama'a: mafi tsawon tafiya da ƙafa tsakanin tashoshi biyu don canji",
+    "demand.transit.unserved_time_ratio": "Sakamako: lissafa nau'i a matsayin mai mummunan sabis idan sufurin jama'a ya ɗauki fiye da ninki haka na lokacin mota",
     "demand.cycle.factor.track": "Yankin hidima: mita ɗaya a hanyar keke da aka keɓe ana ƙirga ta a matsayin wannan kaso na mita ɗaya a titi na yau da kullum",
     "demand.cycle.factor.lane": "Yankin hidima: mita ɗaya a layin keke da aka fenta ana ƙirga ta a matsayin wannan kaso na mita ɗaya a titi na yau da kullum",
     "demand.cycle.factor.busy_road": "Yankin hidima: mita ɗaya a babban titi ba tare da layin keke ba ana ƙirga ta a matsayin wannan kaso na mita ɗaya a titi na yau da kullum",

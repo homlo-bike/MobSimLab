@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Uchaguzi wa njia ya usafiri: dakika za kwenda, kutoka na kuegesha gari, kwa kila safari ya gari",
     "demand.transit.access_factor": "Usafiri wa umma: kutembea kwa muda mrefu kabisa kwenda au kutoka kituoni, kama kizidisho cha eneo la huduma la njia",
     "demand.transit.transfer_max_m": "Usafiri wa umma: kutembea kwa muda mrefu kabisa kati ya vituo viwili kwa ubadilishaji",
+    "demand.transit.unserved_time_ratio": "Matokeo: orodhesha jozi kama inahudumiwa vibaya usafiri wa umma unapochukua zaidi ya mara hizi muda wa gari",
     "demand.cycle.factor.track": "Eneo la huduma: mita moja kwenye njia ya baiskeli iliyotenganishwa huhesabiwa kama sehemu hii ya mita moja kwenye mtaa wa kawaida",
     "demand.cycle.factor.lane": "Eneo la huduma: mita moja kwenye njia ya baiskeli iliyopakwa rangi huhesabiwa kama sehemu hii ya mita moja kwenye mtaa wa kawaida",
     "demand.cycle.factor.busy_road": "Eneo la huduma: mita moja kwenye barabara kubwa bila njia ya baiskeli huhesabiwa kama sehemu hii ya mita moja kwenye mtaa wa kawaida",

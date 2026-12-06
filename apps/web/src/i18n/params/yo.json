@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Yíyan ọ̀nà ìrìnnà: ìṣẹ́jú láti lọ sí, wá láti àti pa mọ́tò, fún ìrìn mọ́tò kọ̀ọ̀kan",
     "demand.transit.access_factor": "Ọkọ̀ ìrìnnà gbogbogbò: ìrìn ẹsẹ̀ tó gùn jù sí tàbí láti ibùdókọ̀, gẹ́gẹ́ bí ìlọ́po agbègbè iṣẹ́ ọ̀nà ìrìnnà",
     "demand.transit.transfer_max_m": "Ọkọ̀ ìrìnnà gbogbogbò: ìrìn ẹsẹ̀ tó gùn jù láàrin ibùdókọ̀ méjì fún ìyípadà",
+    "demand.transit.unserved_time_ratio": "Àbájáde: ka méjì sí èyí tí a ń sìn dáradára nígbà tí ìrìnnà gbogbogbò bá gba ju ìlọ́po yìí ti àkókò mọ́tò lọ",
     "demand.cycle.factor.track": "Agbègbè iṣẹ́: mítà kan lórí ọ̀nà kẹ̀kẹ́ tí a yà sọ́tọ̀ ka gẹ́gẹ́ bí ìpín yìí ti mítà kan lórí títì àṣà",
     "demand.cycle.factor.lane": "Agbègbè iṣẹ́: mítà kan lórí ìlà kẹ̀kẹ́ tí a kun ka gẹ́gẹ́ bí ìpín yìí ti mítà kan lórí títì àṣà",
     "demand.cycle.factor.busy_road": "Agbègbè iṣẹ́: mítà kan lórí títì tó kún láìsí ìlà kẹ̀kẹ́ ka gẹ́gẹ́ bí ìpín yìí ti mítà kan lórí títì àṣà",
