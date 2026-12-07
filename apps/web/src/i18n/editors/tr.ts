@@ -1110,7 +1110,7 @@ export const editorsTr = {
   "jp.walkNote":
     "A ve B çevresindeki sokaklar yüklenemedi; bu yüzden yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
   "jp.walkStreets":
-    "A'dan ve B'ye yürüyüşler, eğimleri ve ışıklı geçitlerdeki beklemeleriyle sokakları izler. Aktarmadaki yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
+    "A'dan ve B'ye yürüyüşler, eğimleri ve ışıklı geçitlerdeki beklemeleriyle sokakları izler. Aktarmadaki yürüyüşler de sokakları izler. Varsayılanlar varsayım kütüphanesinden gelir.",
   "jp.walkStreetsLoading": "Yürüyüşler için sokaklar yükleniyor…",
   "jp.slopeNote":
     "Yürüme süresi iki ucu arasındaki eğime göre hesaplanır (arazi yükseklikleriyle Tobler yürüyüş fonksiyonu): yokuş yukarı ve dik yokuş aşağı daha uzun sürer.",
@@ -1676,4 +1676,63 @@ export const editorsTr = {
   "rail.landToBuy": "Arazi satın alınmalı",
   "rail.landToBuyHint":
     "Hat, kamuya açık yolların dışından geçer: maliyet tabloları hat boyunca araziyi (tünellerde ve köprülerde değil) ve hattın yer üstünde ulaştığı istasyonların altındaki araziyi, binalar için tazminatla birlikte ekler.",
+  "suggest.open": "Hat öner",
+  "suggest.title": "Otobüs hattı öner",
+  "suggest.intro":
+    "Çalıştırabileceğiniz otobüslerle, pek çok yolculuğun iyi toplu taşıması olmadığı yerlerde hat taslakları çizer. Çizdiğiniz hatlar olduğu gibi kalır.",
+  "suggest.mode": "Ulaşım türü",
+  "suggest.buses": "Hizmetteki otobüs",
+  "suggest.maxLines": "En çok hat (0: sınırsız)",
+  "suggest.headway": "En sık seçeneğin sefer aralığı (dk)",
+  "suggest.walk": "Durağa yürüme (m)",
+  "suggest.run": "Öner",
+  "suggest.close": "Kapat",
+  "suggest.loadingDemand": "Son talep çalıştırması okunuyor…",
+  "suggest.loadingPeople": "İnsanların yaşadığı yerler yükleniyor…",
+  "suggest.computing": "Hatlar çiziliyor…",
+  "suggest.fromDemand":
+    "{date} tarihli talep çalıştırmasından: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
+  "suggest.fromEstimate":
+    "Tahmin, kalibre edilmemiş: bölge merkezli tamamlanmış bir talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. Bir talep çalıştırması (Talep bölümü) daha iyi taslaklar verir.",
+  "suggest.areaProject": "proje alanı",
+  "suggest.areaView": "harita görünümü",
+  "suggest.noArea": "Bakılacak alan yok: proje alanını çizin ya da haritayı kaydırın.",
+  "suggest.tooLarge":
+    "Alan bir tahmin için çok büyük ({km} km'den geniş). Yakınlaştırın ya da daha küçük bir proje alanı çizin.",
+  "suggest.popLoading":
+    "{countries} için nüfus verileri hâlâ sunucuya indiriliyor. Birkaç dakika sonra yeniden deneyin.",
+  "suggest.popUnavailable":
+    "Bu alan için nüfus verisi yok: {reason}. CBS › Nüfus bölümünden bir nüfus katmanı içe aktarın.",
+  "suggest.problem.noTrips":
+    "Hizmet verilecek yolculuk yok: talep çalıştırması toplu taşımanın kötü hizmet verdiği bir yolculuk listelemiyor ya da alanda kimse yaşamıyor.",
+  "suggest.problem.noCandidates":
+    "Hiç hat çizilemiyor: en güçlü yolculuklar {km} km'den kısa ya da onlar boyunca bir hat çok dolambaçlı olur.",
+  "suggest.problem.fewBuses":
+    "En kısa taslak hat bile ayarladığınızdan fazla otobüs istiyor. Daha çok otobüse ya da daha uzun sefer aralığına izin verin.",
+  "suggest.problem.weakLines":
+    "Değecek bir hat için talep çok az: bazı taslak hatlar otobüs-saat başına {min} yolculuktan azına hizmet veriyor ve dışarıda bırakıldı.",
+  "suggest.served": "Hafta içi {trips} yolculuğa hatlarınız zaten hizmet veriyor; bunlar dışarıda bırakıldı.",
+  "suggest.kind.frequent": "Sık hatlar",
+  "suggest.kind.balanced": "Dengeli",
+  "suggest.kind.coverage": "Geniş kapsama",
+  "suggest.optionLine": "{lines} hat · her {headway} dk · {buses} otobüs",
+  "suggest.trips":
+    "Hafta içi hizmet verilen yolculuk: {direct} aktarmasız, {change} tek aktarmalı (tüm yolculukların % {share}'i)",
+  "suggest.people": "Bir durağa yürüme mesafesindeki kişi: {people}",
+  "suggest.productivity": "Otobüs-saat başına {rate} yolculuk · hafta içi {hours} otobüs-saat",
+  "suggest.cost": "İşletme maliyeti yılda yaklaşık {cost} ABD$ (kütüphane oranı, 2023 SAGP)",
+  "suggest.show": "Haritada göster",
+  "suggest.shown": "Haritada",
+  "suggest.addAll": "Bu hatları ekle",
+  "suggest.add": "Ekle",
+  "suggest.lineRow": "{km} km · {stops} durak · {buses} otobüs · {trips} yolculuk",
+  "suggest.lineName": "Önerilen hat {n}",
+  "suggest.added":
+    "{n} hat eklendi ve sokaklarda güzergâhlandırıldı. Durakları taşımak ve her hat gibi değiştirmek için bir hattı açın; güzergâhı sokak ayarlarınızla yeniden hesaplanır.",
+  "suggest.estimateNote":
+    "Uzunluklar ve otobüsler, duraklar arası düz çizgilerle yapılmış tahminlerdir; hattın güzergâhı çıkarılınca sokaklar üzerinden hesaplanır.",
+  "suggest.routing": "Eklenen hatlar sokaklarda güzergâhlandırılıyor… {done} / {count}",
+  "suggest.notRouted":
+    "{name}: sokaklarda tam bir güzergâh bulunamadı. Hattı açıp kırmızı duraklarını otobüsün kullanabileceği sokaklara taşıyın.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

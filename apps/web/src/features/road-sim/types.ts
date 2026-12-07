@@ -19,6 +19,8 @@ export interface RoadLine {
     width_m: number;
     max_speed_kmh: number;
     weight_t: number;
+    /** Mass it runs at, with its average passenger load (t). */
+    mass_t: number;
     energy: Energy;
     battery_kwh: number | null;
     hvac_kw: number;

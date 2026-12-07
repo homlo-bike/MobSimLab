@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Tür seçimi: otomobil yolculuğu başına otomobile gidip gelme ve park etme dakikası",
     "demand.transit.access_factor": "Toplu taşıma: durağa veya duraktan en uzun yürüyüş, türün etki alanının katı olarak",
     "demand.transit.transfer_max_m": "Toplu taşıma: aktarma için iki durak arasındaki en uzun yürüyüş",
+    "demand.transit.unserved_time_ratio": "Sonuçlar: toplu taşıma araba süresinin bu katından uzun sürüyorsa çifti kötü hizmet alan olarak listele",
     "demand.cycle.factor.track": "Etki alanı: ayrılmış bisiklet yolunda bir metre, normal sokakta bir metrenin bu kadarı sayılır",
     "demand.cycle.factor.lane": "Etki alanı: boyalı bisiklet şeridinde bir metre, normal sokakta bir metrenin bu kadarı sayılır",
     "demand.cycle.factor.busy_road": "Etki alanı: bisiklet şeridi olmayan ana yolda bir metre, normal sokakta bir metrenin bu kadarı sayılır",
@@ -468,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Teleferik direği: kabinler makara gruplarından geçerken ses gücü",
     "noise.cable_car_station_lw_db": "Teleferik istasyonu: tahrik, tahrik kasnağı ve kabin hareketi ses gücü",
     "noise.ferry_cruise_lw_db": "Seyir hızında feribot: ses gücü",
+    "noise.ferry_cruise_speed_slope_db": "Seyirdeki feribot: ses gücünün hızla artışı (hızın on katına çıkması başına dB)",
+    "noise.ferry_cruise_reference_speed_ms": "Seyirdeki feribot: ses gücünün verildiği hız",
     "noise.ferry_berth_lw_db": "İskelede feribot: motorlar, yardımcı makineler ve rampanın ses gücü",
     "noise.ferry_source_height_m": "Feribotun sudan kaynak yüksekliği (baca, makine dairesi girişleri, havalandırma)",
     "cost.civil.at_grade_per_km": "Cadde seviyesinde veya ayrık yolda inşaat işleri, çift hat",
@@ -679,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Yolcu sayısı: sıklık esnekliği (bir hattın seferlerindeki değişime karşı yolcularındaki değişim)",
     "cost.land.width_double_m": "Arazi ve mülk satın alma: çift hat boyunca satın alınan arazinin genişliği",
     "cost.land.width_single_m": "Arazi ve mülk satın alma: tek hat boyunca satın alınan arazinin genişliği",
-    "cost.land.compensation_share": "Arazi ve mülk satın alma: arazi değerinin üzerine binalar ve diğer tazminatlar"
+    "cost.land.compensation_share": "Arazi ve mülk satın alma: arazi değerinin üzerine binalar ve diğer tazminatlar",
+    "road.passenger_load_share": "Yol simülasyonu: bir aracın yerlerinden ortalamada dolu olan pay, seyir kütlesi için",
+    "road.passenger_mass_kg": "Yol simülasyonu: bir yolcunun kütlesi",
+    "analysis.suggest_speed_kmh": "Hat önerileri: taslak otobüsün duraklar arasındaki hızı",
+    "analysis.suggest_detour": "Hat önerileri: taslak hattın sokak uzunluğunun düz uzunluğuna oranı",
+    "analysis.suggest_transfer_weight": "Hat önerileri: tek aktarmalı bir yolculuğun aktarmasıza göre ne kadar sayıldığı",
+    "analysis.suggest_min_trips_per_bus_hour": "Hat önerileri: taslak hattın çizilmesi için otobüs-saat başına en az yolculuk",
+    "analysis.suggest_trips_per_person": "Talep çalıştırması olmadan hat önerileri: bir sakinin hafta içi motorlu yolculukları",
+    "analysis.suggest_reach_m": "Talep çalıştırması olmadan hat önerileri: iki yer arasındaki yolculukların yaklaşık üçte bire düştüğü mesafe"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",
@@ -762,6 +773,7 @@
     "t CO2e per station": "istasyon başına t CO2e",
     "kg CO2e per vehicle-km": "taşıt-km başına kg CO2e",
     "boardings per route-km a day": "günde hat-km başına biniş",
-    "boardings per vehicle a day": "günde hizmetteki araç başına biniş"
+    "boardings per vehicle a day": "günde hizmetteki araç başına biniş",
+    "trips/bus-hour": "yolculuk/otobüs-saat"
   }
 }

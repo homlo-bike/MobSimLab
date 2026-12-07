@@ -1009,6 +1009,12 @@
     "analysis.gap_cell_m",
     "analysis.same_place_m",
     "analysis.station_grouping_m",
+    "analysis.suggest_detour",
+    "analysis.suggest_min_trips_per_bus_hour",
+    "analysis.suggest_reach_m",
+    "analysis.suggest_speed_kmh",
+    "analysis.suggest_transfer_weight",
+    "analysis.suggest_trips_per_person",
     "analysis.walk_rule_minutes",
     "appraisal.affordability.trips_month",
     "appraisal.backcheck.boardings_per_route_km",
@@ -1399,6 +1405,7 @@
     "demand.step_free.share",
     "demand.transit.access_factor",
     "demand.transit.transfer_max_m",
+    "demand.transit.unserved_time_ratio",
     "demand.trip_rate.hbe",
     "demand.trip_rate.hbo",
     "demand.trip_rate.hbw",
@@ -1502,6 +1509,8 @@
     "road.conflict_pet_s",
     "road.conflict_ttc_s",
     "road.off_peak_traffic_share",
+    "road.passenger_load_share",
+    "road.passenger_mass_kg",
     "road.trolley_wire_charge_kw",
     "signalling.approach_release_s",
     "signalling.moving_block_margin_m",
@@ -9764,6 +9773,14 @@
           "label": "Ferry at cruise speed: sound power",
           "unit": "dB(A)"
         },
+        "noise.ferry_cruise_speed_slope_db": {
+          "label": "Ferry under way: rise of the sound power with speed (dB per tenfold speed)",
+          "unit": "dB"
+        },
+        "noise.ferry_cruise_reference_speed_ms": {
+          "label": "Ferry under way: speed the sound power is given for",
+          "unit": "m/s"
+        },
         "noise.ferry_berth_lw_db": {
           "label": "Ferry at the berth: sound power of engines, auxiliaries and ramp",
           "unit": "dB(A)"
@@ -10050,6 +10067,16 @@
               "low": 105,
               "central": 108,
               "high": 112
+            },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
               "low": 90,
@@ -10340,6 +10367,16 @@
               "central": 108,
               "high": 112
             },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
+            },
             "noise.ferry_berth_lw_db": {
               "low": 90,
               "central": 100,
@@ -10628,6 +10665,16 @@
               "low": 105,
               "central": 108,
               "high": 112
+            },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
               "low": 90,
@@ -10918,6 +10965,16 @@
               "central": 108,
               "high": 112
             },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
+            },
             "noise.ferry_berth_lw_db": {
               "low": 90,
               "central": 100,
@@ -11206,6 +11263,16 @@
               "low": 105,
               "central": 108,
               "high": 112
+            },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
               "low": 90,
@@ -11496,6 +11563,16 @@
               "central": 108,
               "high": 112
             },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
+            },
             "noise.ferry_berth_lw_db": {
               "low": 90,
               "central": 100,
@@ -11784,6 +11861,16 @@
               "low": 105,
               "central": 108,
               "high": 112
+            },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
               "low": 90,
@@ -12074,6 +12161,16 @@
               "central": 108,
               "high": 112
             },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
+            },
             "noise.ferry_berth_lw_db": {
               "low": 90,
               "central": 100,
@@ -12362,6 +12459,16 @@
               "low": 105,
               "central": 108,
               "high": 112
+            },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
               "low": 90,
@@ -12652,6 +12759,16 @@
               "central": 108,
               "high": 112
             },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
+            },
             "noise.ferry_berth_lw_db": {
               "low": 90,
               "central": 100,
@@ -12940,6 +13057,16 @@
               "low": 105,
               "central": 108,
               "high": 112
+            },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
               "low": 90,
@@ -13230,6 +13357,16 @@
               "central": 108,
               "high": 112
             },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
+            },
             "noise.ferry_berth_lw_db": {
               "low": 90,
               "central": 100,
@@ -13518,6 +13655,16 @@
               "low": 105,
               "central": 108,
               "high": 112
+            },
+            "noise.ferry_cruise_speed_slope_db": {
+              "low": 25.19,
+              "central": 30.97,
+              "high": 36.75
+            },
+            "noise.ferry_cruise_reference_speed_ms": {
+              "low": 2.57,
+              "central": 2.57,
+              "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
               "low": 90,

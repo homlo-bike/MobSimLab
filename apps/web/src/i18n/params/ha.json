@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Zaɓin hanyar sufuri: mintunan zuwa, dawowa daga da ajiye mota, a kowace tafiyar mota",
     "demand.transit.access_factor": "Sufurin jama'a: mafi tsawon tafiya da ƙafa zuwa ko daga tasha, a matsayin ninki na yankin hidimar hanyar sufuri",
     "demand.transit.transfer_max_m": "Sufurin jama'a: mafi tsawon tafiya da ƙafa tsakanin tashoshi biyu don canji",
+    "demand.transit.unserved_time_ratio": "Sakamako: lissafa nau'i a matsayin mai mummunan sabis idan sufurin jama'a ya ɗauki fiye da ninki haka na lokacin mota",
     "demand.cycle.factor.track": "Yankin hidima: mita ɗaya a hanyar keke da aka keɓe ana ƙirga ta a matsayin wannan kaso na mita ɗaya a titi na yau da kullum",
     "demand.cycle.factor.lane": "Yankin hidima: mita ɗaya a layin keke da aka fenta ana ƙirga ta a matsayin wannan kaso na mita ɗaya a titi na yau da kullum",
     "demand.cycle.factor.busy_road": "Yankin hidima: mita ɗaya a babban titi ba tare da layin keke ba ana ƙirga ta a matsayin wannan kaso na mita ɗaya a titi na yau da kullum",
@@ -468,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Sandar motar igiya: ƙarfin sauti yayin da ɗakuna ke wucewa a kan saitin kuraye",
     "noise.cable_car_station_lw_db": "Tashar motar igiya: ƙarfin sautin jan aiki, taya mai tuƙi da sarrafa ɗakuna",
     "noise.ferry_cruise_lw_db": "Jirgin ruwa a gudun tafiya: ƙarfin sauti",
+    "noise.ferry_cruise_speed_slope_db": "Jirgin fasinja a tafiya: ƙaruwar ƙarfin sauti da gudu (dB ga kowane gudu sau goma)",
+    "noise.ferry_cruise_reference_speed_ms": "Jirgin fasinja a tafiya: gudun da aka ba ƙarfin sauti don shi",
     "noise.ferry_berth_lw_db": "Jirgin ruwa a tashar jiragen ruwa: ƙarfin sautin injuna, kayan taimako da tsani",
     "noise.ferry_source_height_m": "Tsayin tushen jirgin ruwa sama da ruwa (bututun hayaƙi, mashigan ɗakin inji, iskar shiga)",
     "cost.civil.at_grade_per_km": "Ayyukan gine-gine a matakin ƙasa ko hanya ta musamman, dogo biyu",
@@ -679,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Yawan fasinjoji: sassaucin yawan zirga-zirga (canjin fasinjojin layi saboda canjin tashinsa)",
     "cost.land.width_double_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo biyu",
     "cost.land.width_single_m": "Sayen ƙasa da kadarori: faɗin ƙasar da ake saya a gefen dogo ɗaya",
-    "cost.land.compensation_share": "Sayen ƙasa da kadarori: gine-gine da sauran diyya a kan ƙimar ƙasa"
+    "cost.land.compensation_share": "Sayen ƙasa da kadarori: gine-gine da sauran diyya a kan ƙimar ƙasa",
+    "road.passenger_load_share": "Kwaikwayon hanya: rabon wuraren abin hawa da ke cike a matsakaici, don nauyinsa yayin tafiya",
+    "road.passenger_mass_kg": "Kwaikwayon hanya: nauyin fasinja ɗaya",
+    "analysis.suggest_speed_kmh": "Shawarwarin hanyoyi: saurin bas na zane tsakanin tashoshi",
+    "analysis.suggest_detour": "Shawarwarin hanyoyi: tsawon hanyar zane a tituna idan aka kwatanta da tsawonta a miƙe",
+    "analysis.suggest_transfer_weight": "Shawarwarin hanyoyi: nawa ake ƙirga tafiya mai canji ɗaya idan aka kwatanta da kai tsaye",
+    "analysis.suggest_min_trips_per_bus_hour": "Shawarwarin hanyoyi: mafi ƙarancin tafiye-tafiye a kowace awa-bas don a zana hanyar zane",
+    "analysis.suggest_trips_per_person": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: tafiye-tafiyen mota na mazauni ɗaya a ranar aiki",
+    "analysis.suggest_reach_m": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: nisan da tafiye-tafiye tsakanin wurare biyu ke raguwa zuwa kusan kashi ɗaya cikin uku"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",
@@ -762,6 +773,7 @@
     "t CO2e per station": "t CO2e a kowace tasha",
     "kg CO2e per vehicle-km": "kg CO2e a kowace abin hawa-km",
     "boardings per route-km a day": "hawa a kowane km ta hanya a rana",
-    "boardings per vehicle a day": "hawa a kowane abin hawa mai aiki a rana"
+    "boardings per vehicle a day": "hawa a kowane abin hawa mai aiki a rana",
+    "trips/bus-hour": "tafiye-tafiye/awa-bas"
   }
 }

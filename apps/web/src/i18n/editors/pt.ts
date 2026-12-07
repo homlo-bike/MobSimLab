@@ -1140,7 +1140,7 @@ export const editorsPt = {
   "jp.walkNote":
     "Não foi possível carregar as ruas em redor de A e B, por isso os percursos a pé são a distância em linha reta × 1,3. Os valores predefinidos vêm da biblioteca de pressupostos.",
   "jp.walkStreets":
-    "Os percursos a pé a partir de A e até B seguem as ruas, com os seus declives e as esperas nas travessias com semáforo. Os percursos a pé num transbordo são a distância em linha reta × 1,3. Os valores predefinidos vêm da biblioteca de pressupostos.",
+    "Os percursos a pé a partir de A e até B seguem as ruas, com os seus declives e as esperas nas travessias com semáforo. Os percursos a pé num transbordo também seguem as ruas. Os valores predefinidos vêm da biblioteca de pressupostos.",
   "jp.walkStreetsLoading": "A carregar as ruas para os percursos a pé…",
   "jp.slopeNote":
     "As caminhadas são calculadas no declive entre as suas duas pontas (função de caminhada de Tobler com as alturas do terreno): a subir e em descidas íngremes demoram mais.",
@@ -1711,4 +1711,63 @@ export const editorsPt = {
   "rail.landToBuy": "Precisa comprar terreno",
   "rail.landToBuyHint":
     "A via corre fora das vias públicas: as tabelas de custos somam o terreno ao longo dela (não em túneis nem em pontes) e sob as estações que ela alcança na superfície, com indenização pelas edificações.",
+  "suggest.open": "Sugerir linhas",
+  "suggest.title": "Sugerir linhas de autocarro",
+  "suggest.intro":
+    "Esboça linhas onde muitas viagens não têm bom transporte público, para os autocarros que pode operar. As linhas que desenhou ficam como estão.",
+  "suggest.mode": "Modo",
+  "suggest.buses": "Autocarros em serviço",
+  "suggest.maxLines": "Máximo de linhas (0: sem limite)",
+  "suggest.headway": "Intervalo da opção mais frequente (min)",
+  "suggest.walk": "Caminhada até uma paragem (m)",
+  "suggest.run": "Sugerir",
+  "suggest.close": "Fechar",
+  "suggest.loadingDemand": "A ler a última simulação de procura…",
+  "suggest.loadingPeople": "A carregar onde as pessoas vivem…",
+  "suggest.computing": "A esboçar linhas…",
+  "suggest.fromDemand":
+    "Da simulação de procura de {date}: viagens entre zonas mal servidas pelo transporte público.",
+  "suggest.fromEstimate":
+    "Estimativa não calibrada: não há nenhuma simulação de procura concluída com centros de zona, por isso as viagens são distribuídas a partir de onde as pessoas vivem em {area}. Uma simulação de procura (secção Procura) dá melhores esboços.",
+  "suggest.areaProject": "a área do projeto",
+  "suggest.areaView": "a vista do mapa",
+  "suggest.noArea": "Não há área para observar: desenhe a área do projeto ou mova o mapa.",
+  "suggest.tooLarge":
+    "A área é grande demais para uma estimativa (mais de {km} km de largura). Aproxime ou desenhe uma área de projeto menor.",
+  "suggest.popLoading":
+    "Os dados de população de {countries} ainda estão a ser descarregados no servidor. Tente de novo dentro de alguns minutos.",
+  "suggest.popUnavailable":
+    "Não há dados de população para esta área: {reason}. Importe uma camada de população em SIG › População.",
+  "suggest.problem.noTrips":
+    "Não há viagens a servir: a simulação de procura não lista viagens mal servidas pelo transporte público, ou ninguém vive na área.",
+  "suggest.problem.noCandidates":
+    "Não é possível desenhar nenhuma linha: as viagens mais fortes têm menos de {km} km, ou uma linha ao longo delas seria demasiado sinuosa.",
+  "suggest.problem.fewBuses":
+    "Mesmo a linha esboçada mais curta precisa de mais autocarros do que os definidos. Permita mais autocarros ou um intervalo mais longo.",
+  "suggest.problem.weakLines":
+    "Procura insuficiente para uma linha que valha a pena: algumas linhas esboçadas servem menos de {min} viagens por hora-autocarro e ficam de fora.",
+  "suggest.served": "{trips} viagens por dia útil já são servidas pelas suas linhas e ficam de fora.",
+  "suggest.kind.frequent": "Linhas frequentes",
+  "suggest.kind.balanced": "Equilibrada",
+  "suggest.kind.coverage": "Cobertura ampla",
+  "suggest.optionLine": "{lines} linhas · a cada {headway} min · {buses} autocarros",
+  "suggest.trips":
+    "Viagens servidas por dia útil: {direct} diretas, {change} com um transbordo ({share} % de todas as viagens)",
+  "suggest.people": "Pessoas a uma distância a pé de uma paragem: {people}",
+  "suggest.productivity": "{rate} viagens por hora-autocarro · {hours} horas-autocarro por dia útil",
+  "suggest.cost": "Custo de operação de cerca de {cost} US$ por ano (taxa da biblioteca, PPC 2023)",
+  "suggest.show": "Mostrar no mapa",
+  "suggest.shown": "No mapa",
+  "suggest.addAll": "Adicionar estas linhas",
+  "suggest.add": "Adicionar",
+  "suggest.lineRow": "{km} km · {stops} paragens · {buses} autocarros · {trips} viagens",
+  "suggest.lineName": "Linha sugerida {n}",
+  "suggest.added":
+    "Foram adicionadas {n} linhas, traçadas pelas ruas. Abra uma linha para mover paragens e alterá-la como qualquer linha; o percurso é recalculado com as suas configurações de ruas.",
+  "suggest.estimateNote":
+    "Comprimentos e autocarros são estimativas com troços retos entre paragens; são calculados nas ruas quando a linha é traçada.",
+  "suggest.routing": "A traçar as linhas adicionadas pelas ruas… {done} de {count}",
+  "suggest.notRouted":
+    "{name}: não foi encontrado um percurso completo pelas ruas. Abra a linha e mova as paragens vermelhas para ruas que o autocarro possa usar.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

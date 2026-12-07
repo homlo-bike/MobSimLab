@@ -12,9 +12,10 @@ name: mobsimlab
 services:
   mobsimlab:
     image: ${MOBSIMLAB_IMAGE:-ghcr.io/homlo-bike/mobsimlab:${MOBSIMLAB_VERSION:-latest}}
-    # Building from this checkout? Pass its release and commit so About names them:
-    #   MOBSIMLAB_BUILD=$(git describe --tags --always) docker compose up -d --build
-    build: { context: ., dockerfile: deploy/Dockerfile, args: { MOBSIMLAB_BUILD: "${MOBSIMLAB_BUILD:-dev}" } }
+    # Running a build of this checkout instead of a release? Use deploy/scripts/update: it builds the image with its
+    # version and commit, backs up the database, switches to it and checks it. It keeps MOBSIMLAB_IMAGE in .env.
+    # A build without MOBSIMLAB_BUILD stops at once (deploy/Dockerfile), so About never shows a wrong version.
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { MOBSIMLAB_BUILD: "${MOBSIMLAB_BUILD:-}" } }
     container_name: mobsimlab
     ports: ["${MOBSIMLAB_BIND:-127.0.0.1}:8080:8080"]
     environment:

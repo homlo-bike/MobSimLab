@@ -1106,7 +1106,7 @@ export const editorsYo = {
   "jp.walkNote":
     "A kò lè gbé àwọn òpópónà tó yí A àti B ká wọlé, nítorí náà ìrìn ẹsẹ̀ jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
   "jp.walkStreets":
-    "Ìrìn ẹsẹ̀ láti A àti dé B ń tẹ̀lé àwọn òpópónà, pẹ̀lú gẹ̀rẹ́gẹ̀rẹ́ wọn àti ìdúró ní àwọn ibi ìrékọjá tó ní iná. Ìrìn ẹsẹ̀ nígbà ìyípadà jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
+    "Ìrìn ẹsẹ̀ láti A àti dé B ń tẹ̀lé àwọn òpópónà, pẹ̀lú gẹ̀rẹ́gẹ̀rẹ́ wọn àti ìdúró ní àwọn ibi ìrékọjá tó ní iná. Ìrìn ẹsẹ̀ nígbà ìyípadà náà ń tẹ̀lé àwọn òpópónà. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
   "jp.walkStreetsLoading": "Ń gbé àwọn òpópónà wọlé fún ìrìn ẹsẹ̀…",
   "jp.slopeNote":
     "A ń ka àkókò ìrìn lórí ìtẹ̀ láàárín òpin méjèèjì rẹ̀ (ìlànà ìrìn Tobler pẹ̀lú gíga ilẹ̀): gígun òkè àti sísọ̀kalẹ̀ gíga máa ń pẹ́ jù.",
@@ -1661,4 +1661,63 @@ export const editorsYo = {
   "rail.landToBuy": "Ó nílò kí a ra ilẹ̀",
   "rail.landToBuyHint":
     "Ojú irin náà kọjá lẹ́yìn àwọn òpópónà gbogbo ènìyàn: àwọn tábìlì iye owó fi ilẹ̀ lẹ́gbẹ̀ẹ́ rẹ̀ kún (kì í ṣe nínú ihò abẹ́lẹ̀ tàbí lórí afárá) àti lábẹ́ àwọn ibùdókọ̀ tí ó dé lórí ilẹ̀, pẹ̀lú ìdáràn fún àwọn ilé.",
+  "suggest.open": "Dábàá ọ̀nà",
+  "suggest.title": "Dábàá ọ̀nà bọ́ọ̀sì",
+  "suggest.intro":
+    "Ó ń ya àkọsílẹ̀ ọ̀nà níbi tí ọ̀pọ̀ ìrìn-àjò kò ti ní ìrìnnà gbogbogbò tó dára, fún àwọn bọ́ọ̀sì tí o lè ṣiṣẹ́. Àwọn ọ̀nà tí o yà wà bí wọ́n ṣe wà.",
+  "suggest.mode": "Ọ̀nà ìrìnnà",
+  "suggest.buses": "Bọ́ọ̀sì tó ń ṣiṣẹ́",
+  "suggest.maxLines": "Ọ̀nà tó pọ̀ jù (0: kò sí òpin)",
+  "suggest.headway": "Àlàfo àṣàyàn tó ń wá jù (ìṣẹ́jú)",
+  "suggest.walk": "Rírìn dé ibùdókọ̀ (m)",
+  "suggest.run": "Dábàá",
+  "suggest.close": "Pa á",
+  "suggest.loadingDemand": "À ń ka ìṣiṣẹ́ ìbéèrè tuntun jù…",
+  "suggest.loadingPeople": "À ń gbé ibi tí àwọn ènìyàn ń gbé…",
+  "suggest.computing": "À ń ya àkọsílẹ̀ ọ̀nà…",
+  "suggest.fromDemand":
+    "Láti ìṣiṣẹ́ ìbéèrè ti {date}: ìrìn-àjò láàárín àwọn agbègbè tí ìrìnnà gbogbogbò kò sìn dáadáa.",
+  "suggest.fromEstimate":
+    "Àròjinlẹ̀, a kò ṣàtúnṣe rẹ̀: kò sí ìṣiṣẹ́ ìbéèrè tó parí tó ní àárín agbègbè, nítorí náà a pín ìrìn-àjò láti ibi tí àwọn ènìyàn ń gbé ní {area}. Ìṣiṣẹ́ ìbéèrè (apá Ìbéèrè) ń fún ní àkọsílẹ̀ tó dára jù.",
+  "suggest.areaProject": "agbègbè iṣẹ́ náà",
+  "suggest.areaView": "ìwò máàpù",
+  "suggest.noArea": "Kò sí agbègbè láti wò: ya agbègbè iṣẹ́ náà tàbí gbé máàpù.",
+  "suggest.tooLarge":
+    "Agbègbè náà tóbi jù fún àròjinlẹ̀ (fífẹ̀ ju km {km} lọ). Sún mọ́ tàbí ya agbègbè iṣẹ́ tó kéré.",
+  "suggest.popLoading":
+    "Dátà iye ènìyàn fún {countries} ṣì ń wọlé sí olupin. Gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn ìṣẹ́jú díẹ̀.",
+  "suggest.popUnavailable":
+    "Kò sí dátà iye ènìyàn fún agbègbè yìí: {reason}. Gbé ìpele iye ènìyàn wọlé ní GIS › Iye ènìyàn.",
+  "suggest.problem.noTrips":
+    "Kò sí ìrìn-àjò láti sìn: ìṣiṣẹ́ ìbéèrè kò ka ìrìn-àjò tí ìrìnnà gbogbogbò kò sìn dáadáa, tàbí kò sí ẹni tó ń gbé agbègbè náà.",
+  "suggest.problem.noCandidates":
+    "A kò lè ya ọ̀nà kankan: ìrìn-àjò tó lágbára jù kúrú ju km {km} lọ, tàbí ọ̀nà tó tẹ̀lé wọn yóò yí ká jù.",
+  "suggest.problem.fewBuses":
+    "Kódà àkọsílẹ̀ ọ̀nà tó kúrú jù nílò bọ́ọ̀sì ju iye tí o ṣètò lọ. Fàyè gba bọ́ọ̀sì púpọ̀ sí i tàbí àlàfo tó gùn jù.",
+  "suggest.problem.weakLines":
+    "Ìbéèrè kéré jù fún ọ̀nà tó yẹ: àwọn àkọsílẹ̀ ọ̀nà kan ń sìn ìrìn-àjò tí kò tó {min} ní wákàtí-bọ́ọ̀sì kọ̀ọ̀kan, a sì fi wọ́n sílẹ̀.",
+  "suggest.served": "Àwọn ọ̀nà rẹ ti ń sìn ìrìn-àjò {trips} ní ọjọ́ iṣẹ́; a fi wọ́n sílẹ̀.",
+  "suggest.kind.frequent": "Ọ̀nà tó ń wá déédéé",
+  "suggest.kind.balanced": "Ìwọ́ntúnwọ̀nsì",
+  "suggest.kind.coverage": "Ìbòrí gbígbòòrò",
+  "suggest.optionLine": "Ọ̀nà {lines} · ní gbogbo ìṣẹ́jú {headway} · bọ́ọ̀sì {buses}",
+  "suggest.trips":
+    "Ìrìn-àjò tí a sìn ní ọjọ́ iṣẹ́: {direct} tààrà, {change} pẹ̀lú àyípadà kan ({share} % gbogbo ìrìn-àjò)",
+  "suggest.people": "Àwọn ènìyàn tó wà ní ìjìnnà rírìn sí ibùdókọ̀: {people}",
+  "suggest.productivity": "Ìrìn-àjò {rate} ní wákàtí-bọ́ọ̀sì · wákàtí-bọ́ọ̀sì {hours} ní ọjọ́ iṣẹ́",
+  "suggest.cost": "Iye owó ìṣiṣẹ́ tó tó US$ {cost} lọ́dún (ìwọ̀n ilé-ìkàwé, PPP 2023)",
+  "suggest.show": "Fihàn lórí máàpù",
+  "suggest.shown": "Lórí máàpù",
+  "suggest.addAll": "Fi àwọn ọ̀nà wọ̀nyí kún",
+  "suggest.add": "Fi kún",
+  "suggest.lineRow": "km {km} · ibùdókọ̀ {stops} · bọ́ọ̀sì {buses} · ìrìn-àjò {trips}",
+  "suggest.lineName": "Ọ̀nà tí a dábàá {n}",
+  "suggest.added":
+    "A ti fi ọ̀nà {n} kún, a sì ti tọ̀ wọ́n lórí òpópónà. Ṣí ọ̀nà kan láti gbé ibùdókọ̀ kí o sì yí i padà bí ọ̀nà èyíkéyìí; a ó tún ọ̀nà rẹ̀ ṣírò pẹ̀lú ètò òpópónà rẹ.",
+  "suggest.estimateNote":
+    "Gígùn àti bọ́ọ̀sì jẹ́ àròjinlẹ̀ pẹ̀lú ìlà tààrà láàárín ibùdókọ̀; a ń ṣírò wọn lórí òpópónà nígbà tí a bá tọ ọ̀nà náà.",
+  "suggest.routing": "À ń tọ àwọn ọ̀nà tí a fi kún lórí òpópónà… {done} nínú {count}",
+  "suggest.notRouted":
+    "{name}: a kò rí ọ̀nà pípé lórí òpópónà. Ṣí ọ̀nà náà kí o sì gbé àwọn ibùdókọ̀ pupa rẹ̀ sí òpópónà tí bọ́ọ̀sì lè gbà.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

@@ -275,12 +275,25 @@ def run_road(
         for w in data.ways.values()
         if "yes" in (w.tags.get("trolley_wire:forward"), w.tags.get("trolley_wire:backward"))
     }
+    # Ground heights (the API's `ele` tags), so battery and trolleybus energy climb and regenerate on slopes.
+    heights = osm.fill_heights(data)
+    energy_lines = scenario.get("lines", [])
+    if heights == 0 and any(ln["vehicle"].get("energy") in ("battery", "trolleybus") for ln in energy_lines):
+        result["notes"].append(
+            note(
+                "The ground heights did not load, so the streets are flat in this run: battery use leaves "
+                "out climbs and descents.",
+                "road.note.flatGround",
+            )
+        )
     osm_file = os.path.join(workdir, "streets.osm")
     net_file = os.path.join(workdir, "net.net.xml")
     osm.write(data, osm_file)
     keep = [str(i) for i in data.ways if i >= osm.ADDED_ID_BASE]
     try:
-        warnings = netconvert(osm_file, net_file, workdir, left, keep, reporter.should_stop)
+        warnings = netconvert(
+            osm_file, net_file, workdir, left, keep, reporter.should_stop, elevation=heights > 0
+        )
     except Stopped:
         return "stopped", result, None
     net = RoadNet(net_file)

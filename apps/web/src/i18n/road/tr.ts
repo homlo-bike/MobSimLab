@@ -129,6 +129,8 @@ export const roadTr = {
   "road.step.streets": "Sokaklar yükleniyor: {of} harita karosundan {done} tanesi…",
   "road.note.junctionSetup": "Kavşaklar: {on} kavşağa trafik ışığı verildi, {off} kavşak ışıksız",
   "road.note.gateOffStreet": "Garaj {depot}: bir giriş, otobüsün kullanabileceği bir sokağın yakınında değil",
+  "road.note.flatGround":
+    "Zemin yükseklikleri yüklenmedi, bu yüzden bu çalıştırmada sokaklar düz: batarya tüketimi yokuşları ve inişleri hesaba katmıyor.",
   "road.note.noOsmSignals":
     "OpenStreetMap bu sokaklarda trafik ışığı göstermiyor; bu yüzden tüm kavşaklar ışıksız çalışır ve yan sokaklar ana yolların trafiğindeki boşlukları bekler. Ana kavşaklara CBS › Sokaklar bölümünde trafik ışığı verin.",
   "road.note.lineCannotRun": "{line} çalışamaz: {why}",

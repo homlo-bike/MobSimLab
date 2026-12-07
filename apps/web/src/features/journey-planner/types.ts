@@ -133,13 +133,23 @@ export interface RoutedWalk {
   duration_s: number;
 }
 
+/** A walk at a change from one stop to another routed along the streets. */
+export interface RoutedTransfer {
+  from_stop_id: string;
+  to_stop_id: string;
+  distance_m: number;
+  duration_s: number;
+}
+
 /**
  * The walks of one question routed along the streets (the walk graph). They replace the planner's straight
- * line times the detour factor; a stop that is not listed keeps that estimate.
+ * line times the detour factor; a stop or change that is not listed keeps that estimate.
  */
 export interface RoutedWalks {
   access: RoutedWalk[];
   egress: RoutedWalk[];
+  /** Walks at a change; a change time set by the timetable stays. */
+  transfers?: RoutedTransfer[];
   direct_m?: number;
   direct_s?: number;
 }

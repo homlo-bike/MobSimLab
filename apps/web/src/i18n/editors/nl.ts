@@ -1141,7 +1141,7 @@ export const editorsNl = {
   "jp.walkNote":
     "De straten rond A en B konden niet worden geladen, dus looproutes zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
   "jp.walkStreets":
-    "Looproutes vanaf A en naar B volgen de straten, met hun hellingen en de wachttijden bij oversteekplaatsen met verkeerslichten. Looproutes bij een overstap zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
+    "Looproutes vanaf A en naar B volgen de straten, met hun hellingen en de wachttijden bij oversteekplaatsen met verkeerslichten. Ook looproutes bij een overstap volgen de straten. De standaardwaarden komen uit de aannamebibliotheek.",
   "jp.walkStreetsLoading": "Straten voor de looproutes laden…",
   "jp.slopeNote":
     "Looptijden worden berekend op de helling tussen beide uiteinden (Toblers wandelfunctie met de terreinhoogten): bergop en steil bergaf duurt langer.",
@@ -1711,4 +1711,63 @@ export const editorsNl = {
   "rail.landToBuy": "Grond moet worden gekocht",
   "rail.landToBuyHint":
     "Het spoor loopt buiten openbare wegen: de kostentabellen tellen de grond langs het spoor erbij (niet in tunnels of op bruggen) en onder de stations die het bovengronds bereikt, met vergoeding voor gebouwen.",
+  "suggest.open": "Lijnen voorstellen",
+  "suggest.title": "Buslijnen voorstellen",
+  "suggest.intro":
+    "Ontwerpt lijnen waar veel verplaatsingen geen goed openbaar vervoer hebben, voor de bussen die u kunt inzetten. Uw getekende lijnen blijven zoals ze zijn.",
+  "suggest.mode": "Vervoerwijze",
+  "suggest.buses": "Bussen in dienst",
+  "suggest.maxLines": "Hoogstens zoveel lijnen (0: onbeperkt)",
+  "suggest.headway": "Interval van de meest frequente variant (min)",
+  "suggest.walk": "Lopen naar een halte (m)",
+  "suggest.run": "Voorstellen",
+  "suggest.close": "Sluiten",
+  "suggest.loadingDemand": "Laatste vraagberekening lezen…",
+  "suggest.loadingPeople": "Woonplaatsen laden…",
+  "suggest.computing": "Lijnen ontwerpen…",
+  "suggest.fromDemand":
+    "Uit de vraagberekening van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
+  "suggest.fromEstimate":
+    "Schatting, niet gekalibreerd: er is geen afgeronde vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een vraagberekening (onderdeel Vraag) geeft betere ontwerpen.",
+  "suggest.areaProject": "het projectgebied",
+  "suggest.areaView": "de kaartweergave",
+  "suggest.noArea": "Er is geen gebied om te bekijken: teken het projectgebied of verschuif de kaart.",
+  "suggest.tooLarge":
+    "Het gebied is te groot voor een schatting (meer dan {km} km breed). Zoom in of teken een kleiner projectgebied.",
+  "suggest.popLoading":
+    "De inwonersaantallen voor {countries} worden nog naar de server gedownload. Probeer het over een paar minuten opnieuw.",
+  "suggest.popUnavailable":
+    "Er zijn geen bevolkingsgegevens voor dit gebied: {reason}. Importeer een bevolkingslaag in GIS › Bevolking.",
+  "suggest.problem.noTrips":
+    "Er zijn geen verplaatsingen te bedienen: de vraagberekening noemt geen verplaatsingen die het openbaar vervoer slecht bedient, of er woont niemand in het gebied.",
+  "suggest.problem.noCandidates":
+    "Er kan geen lijn getekend worden: de sterkste verplaatsingen zijn korter dan {km} km, of een lijn erlangs zou te veel omrijden.",
+  "suggest.problem.fewBuses":
+    "Zelfs de kortste ontwerplijn vraagt meer bussen dan ingesteld. Sta meer bussen of een langer interval toe.",
+  "suggest.problem.weakLines":
+    "Te weinig vraag voor een lijn die de moeite waard is: sommige ontwerplijnen bedienen minder dan {min} verplaatsingen per busuur en vallen af.",
+  "suggest.served": "{trips} verplaatsingen per werkdag bedienen uw lijnen al; die vallen af.",
+  "suggest.kind.frequent": "Frequente lijnen",
+  "suggest.kind.balanced": "Evenwichtig",
+  "suggest.kind.coverage": "Brede dekking",
+  "suggest.optionLine": "{lines} lijnen · elke {headway} min · {buses} bussen",
+  "suggest.trips":
+    "Bediende verplaatsingen per werkdag: {direct} direct, {change} met één overstap ({share} % van alle verplaatsingen)",
+  "suggest.people": "Mensen op loopafstand van een halte: {people}",
+  "suggest.productivity": "{rate} verplaatsingen per busuur · {hours} busuren per werkdag",
+  "suggest.cost": "Exploitatiekosten ongeveer {cost} US$ per jaar (bibliotheektarief, KKP 2023)",
+  "suggest.show": "Op de kaart tonen",
+  "suggest.shown": "Op de kaart",
+  "suggest.addAll": "Deze lijnen toevoegen",
+  "suggest.add": "Toevoegen",
+  "suggest.lineRow": "{km} km · {stops} haltes · {buses} bussen · {trips} verplaatsingen",
+  "suggest.lineName": "Voorgestelde lijn {n}",
+  "suggest.added":
+    "{n} lijnen toegevoegd en over de straten gerouteerd. Open een lijn om haltes te verplaatsen en haar te wijzigen zoals elke lijn; de route wordt opnieuw berekend met uw straatinstellingen.",
+  "suggest.estimateNote":
+    "Lengtes en bussen zijn schattingen met rechte stukken tussen haltes; ze worden over de straten berekend zodra een lijn gerouteerd is.",
+  "suggest.routing": "Toegevoegde lijnen over de straten routeren… {done} van {count}",
+  "suggest.notRouted":
+    "{name}: er is geen volledige route over de straten gevonden. Open de lijn en verplaats de rode haltes naar straten die de bus mag gebruiken.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

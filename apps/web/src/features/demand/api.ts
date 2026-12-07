@@ -50,6 +50,9 @@ export interface DemandResult {
   convergence: Record<string, unknown>;
   zones: {
     id: string;
+    /** The zone's centroid and its people; absent in runs made before line suggestions used them. */
+    lonlat?: [number, number];
+    people?: number;
     centre: boolean;
     productions: Record<Purpose, number>;
     attractions: Record<Purpose, number>;
@@ -57,6 +60,22 @@ export interface DemandResult {
     destinations: Record<Mode, number>;
   }[];
   desire_lines: ({ from: string; to: string } & Record<Mode, number>)[];
+  /**
+   * Pairs of zones with the most car and public transport trips that public transport serves badly (no path in
+   * the morning peak, or over `demand.transit.unserved_time_ratio` times the car time), most trips first.
+   * Absent in runs made before it was added.
+   */
+  unserved_lines?: {
+    from: string;
+    to: string;
+    /** Car and public transport trips a weekday. */
+    trips: number;
+    car: number;
+    transit: number;
+    /** Free-flow car time and door-to-door public transport time in the morning peak, min (null: no path). */
+    car_min: number;
+    transit_min: number | null;
+  }[];
   road: { columns: string[]; links: [number, number, number, number][]; rgap: Record<string, number> };
   transit: {
     lines: { id: string; name: string; mode: string; patterns: PatternLoads[] }[];

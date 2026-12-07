@@ -1157,7 +1157,7 @@ export const editorsFr = {
   "jp.walkNote":
     "Les rues autour de A et de B n'ont pas pu être chargées : les trajets à pied sont donc la distance à vol d'oiseau × 1,3. Les valeurs par défaut viennent de la bibliothèque d'hypothèses.",
   "jp.walkStreets":
-    "Les trajets à pied depuis A et vers B suivent les rues, avec leurs pentes et les attentes aux traversées à feux. Les trajets à pied lors d'une correspondance sont la distance à vol d'oiseau × 1,3. Les valeurs par défaut viennent de la bibliothèque d'hypothèses.",
+    "Les trajets à pied depuis A et vers B suivent les rues, avec leurs pentes et les attentes aux traversées à feux. Les trajets à pied lors d'une correspondance suivent aussi les rues. Les valeurs par défaut viennent de la bibliothèque d'hypothèses.",
   "jp.walkStreetsLoading": "Chargement des rues pour les trajets à pied…",
   "jp.slopeNote":
     "La marche est chronométrée sur la pente entre ses deux extrémités (fonction de randonnée de Tobler avec les altitudes du terrain) : en montée et en forte descente, elle prend plus de temps.",
@@ -1739,4 +1739,64 @@ export const editorsFr = {
   "rail.landToBuy": "Terrain à acquérir",
   "rail.landToBuyHint":
     "La voie passe hors des voies publiques : les tableaux des coûts ajoutent le terrain le long de la voie (hors tunnels et ponts) et sous les gares qu’elle atteint en surface, avec l’indemnisation des bâtiments.",
+  "suggest.open": "Proposer des lignes",
+  "suggest.title": "Proposer des lignes de bus",
+  "suggest.intro":
+    "Esquisse des lignes là où beaucoup de déplacements n'ont pas de bons transports publics, pour les bus dont vous disposez. Les lignes que vous avez tracées restent telles quelles.",
+  "suggest.mode": "Mode",
+  "suggest.buses": "Bus en service",
+  "suggest.maxLines": "Nombre maximal de lignes (0 : sans limite)",
+  "suggest.headway": "Intervalle de l'option la plus fréquente (min)",
+  "suggest.walk": "Marche jusqu'à un arrêt (m)",
+  "suggest.run": "Proposer",
+  "suggest.close": "Fermer",
+  "suggest.loadingDemand": "Lecture du dernier calcul de demande…",
+  "suggest.loadingPeople": "Chargement des lieux de résidence…",
+  "suggest.computing": "Esquisse des lignes…",
+  "suggest.fromDemand":
+    "D'après le calcul de demande du {date} : déplacements entre zones mal desservis par les transports publics.",
+  "suggest.fromEstimate":
+    "Estimation non calibrée : aucun calcul de demande terminé n'a de centres de zones, les déplacements sont donc répartis à partir des lieux de résidence dans {area}. Un calcul de demande (section Demande) donne de meilleures esquisses.",
+  "suggest.areaProject": "la zone du projet",
+  "suggest.areaView": "la vue de la carte",
+  "suggest.noArea": "Il n'y a pas de zone à examiner : tracez la zone du projet ou déplacez la carte.",
+  "suggest.tooLarge":
+    "La zone est trop grande pour une estimation (plus de {km} km de large). Zoomez ou tracez une zone de projet plus petite.",
+  "suggest.popLoading":
+    "Les chiffres de population pour {countries} sont encore en téléchargement sur le serveur. Réessayez dans quelques minutes.",
+  "suggest.popUnavailable":
+    "Il n'y a pas de données de population pour cette zone : {reason}. Importez une couche de population dans SIG › Population.",
+  "suggest.problem.noTrips":
+    "Il n'y a aucun déplacement à desservir : le calcul de demande ne liste aucun déplacement mal desservi par les transports publics, ou personne n'habite la zone.",
+  "suggest.problem.noCandidates":
+    "Aucune ligne ne peut être tracée : les déplacements les plus forts font moins de {km} km, ou une ligne qui les suit serait trop sinueuse.",
+  "suggest.problem.fewBuses":
+    "Même la plus courte ligne esquissée demande plus de bus que vous n'en avez fixé. Autorisez plus de bus ou un intervalle plus long.",
+  "suggest.problem.weakLines":
+    "Trop peu de demande pour une ligne rentable : certaines lignes esquissées desservent moins de {min} déplacements par heure-bus et sont écartées.",
+  "suggest.served":
+    "{trips} déplacements par jour ouvrable sont déjà desservis par vos lignes et sont écartés.",
+  "suggest.kind.frequent": "Lignes fréquentes",
+  "suggest.kind.balanced": "Équilibré",
+  "suggest.kind.coverage": "Large couverture",
+  "suggest.optionLine": "{lines} lignes · toutes les {headway} min · {buses} bus",
+  "suggest.trips":
+    "Déplacements desservis par jour ouvrable : {direct} directs, {change} avec une correspondance ({share} % de tous les déplacements)",
+  "suggest.people": "Personnes à distance de marche d'un arrêt : {people}",
+  "suggest.productivity": "{rate} déplacements par heure-bus · {hours} heures-bus par jour ouvrable",
+  "suggest.cost": "Coût d'exploitation d'environ {cost} $ US par an (taux de la bibliothèque, PPA 2023)",
+  "suggest.show": "Afficher sur la carte",
+  "suggest.shown": "Sur la carte",
+  "suggest.addAll": "Ajouter ces lignes",
+  "suggest.add": "Ajouter",
+  "suggest.lineRow": "{km} km · {stops} arrêts · {buses} bus · {trips} déplacements",
+  "suggest.lineName": "Ligne proposée {n}",
+  "suggest.added":
+    "{n} lignes ajoutées et tracées sur les rues. Ouvrez une ligne pour déplacer des arrêts et la modifier comme toute ligne ; son itinéraire est recalculé avec vos aménagements de rues.",
+  "suggest.estimateNote":
+    "Les longueurs et les bus sont des estimations en lignes droites entre les arrêts ; ils sont calculés sur les rues une fois la ligne tracée.",
+  "suggest.routing": "Tracé des lignes ajoutées sur les rues… {done} sur {count}",
+  "suggest.notRouted":
+    "{name} : aucun itinéraire complet n'a été trouvé sur les rues. Ouvrez la ligne et déplacez ses arrêts rouges sur des rues que le bus peut emprunter.",
+  "suggest.checkLine": "{name} : {check}",
 } satisfies EditorMessages;

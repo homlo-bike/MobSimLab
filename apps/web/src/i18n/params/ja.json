@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "手段選択：自動車トリップ 1 回あたりの車までの往復と駐車の分数",
     "demand.transit.access_factor": "公共交通：停留所への、またはからの最長徒歩、手段の利用圏の倍数",
     "demand.transit.transfer_max_m": "公共交通：乗換えのための 2 停留所間の最長徒歩",
+    "demand.transit.unserved_time_ratio": "結果：公共交通の所要時間が自動車のこの倍数を超えるとき、その組を便が悪いとして示す",
     "demand.cycle.factor.track": "利用圏：分離自転車道の 1 m は通常の街路の 1 m のこの割合と数える",
     "demand.cycle.factor.lane": "利用圏：塗装された自転車レーンの 1 m は通常の街路の 1 m のこの割合と数える",
     "demand.cycle.factor.busy_road": "利用圏：自転車レーンのない幹線道路の 1 m は通常の街路の 1 m のこの割合と数える",
@@ -468,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "ロープウェイ支柱：搬器が受索輪を通過する際の音響パワー",
     "noise.cable_car_station_lw_db": "ロープウェイ駅：駆動、原動滑車、搬器取扱いの音響パワー",
     "noise.ferry_cruise_lw_db": "巡航速度のフェリー：音響パワー",
+    "noise.ferry_cruise_speed_slope_db": "航行中のフェリー：速度による音響パワーの上昇（速度 10 倍あたりの dB）",
+    "noise.ferry_cruise_reference_speed_ms": "航行中のフェリー：音響パワーが与えられている速度",
     "noise.ferry_berth_lw_db": "係留中のフェリー：機関、補機、ランプの音響パワー",
     "noise.ferry_source_height_m": "フェリー音源の水面からの高さ（煙突、機関室給気口、換気）",
     "cost.civil.at_grade_per_km": "地上または専用軌道の土木工事、複線",
@@ -679,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "利用者数：頻度弾力性（路線の便数の変化に対する利用者数の変化）",
     "cost.land.width_double_m": "土地・不動産の取得：複線沿いに取得する土地の幅",
     "cost.land.width_single_m": "土地・不動産の取得：単線沿いに取得する土地の幅",
-    "cost.land.compensation_share": "土地・不動産の取得：土地の価値に上乗せする建物などの補償"
+    "cost.land.compensation_share": "土地・不動産の取得：土地の価値に上乗せする建物などの補償",
+    "road.passenger_load_share": "道路シミュレーション：車両の定員のうち平均して埋まっている割合（走行時の質量に使用）",
+    "road.passenger_mass_kg": "道路シミュレーション：乗客1人の質量",
+    "analysis.suggest_speed_kmh": "路線提案：路線案のバスの停留所間の速度",
+    "analysis.suggest_detour": "路線提案：路線案の道路上の長さと直線距離の比",
+    "analysis.suggest_transfer_weight": "路線提案：乗り換え1回の移動を直通の移動に対してどれだけ数えるか",
+    "analysis.suggest_min_trips_per_bus_hour": "路線提案：路線案を描くためのバス1時間あたりの最少移動数",
+    "analysis.suggest_trips_per_person": "需要計算なしの路線提案：住民1人の平日の動力付き移動回数",
+    "analysis.suggest_reach_m": "需要計算なしの路線提案：2地点間の移動が約3分の1に減る距離"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",
@@ -762,6 +773,7 @@
     "t CO2e per station": "t CO2e/駅",
     "kg CO2e per vehicle-km": "車両キロあたり kg CO2e",
     "boardings per route-km a day": "1日の路線km当たり乗車数",
-    "boardings per vehicle a day": "1日の運行車両当たり乗車数"
+    "boardings per vehicle a day": "1日の運行車両当たり乗車数",
+    "trips/bus-hour": "移動/バス時間"
   }
 }

@@ -128,6 +128,8 @@ export const roadKo = {
   "road.step.streets": "도로를 불러오는 중: 지도 타일 {of}개 중 {done}개…",
   "road.note.junctionSetup": "교차로 설정: 신호등 있는 교차로 {on}개, 없는 교차로 {off}개",
   "road.note.gateOffStreet": "차고지 {depot}: 출입구 하나가 버스가 다닐 수 있는 도로 근처에 없습니다",
+  "road.note.flatGround":
+    "지면 고도를 불러오지 못해 이번 실행에서는 도로가 평탄합니다. 배터리 사용량에 오르막과 내리막이 빠져 있습니다.",
   "road.note.noOsmSignals":
     "OpenStreetMap에는 이 도로들에 신호등이 없어서 모든 교차로가 신호 없이 운영되고, 이면도로는 간선도로 교통의 틈을 기다립니다. GIS › 도로에서 주요 교차로에 신호등을 지정하세요.",
   "road.note.lineCannotRun": "{line} 운행 불가: {why}",

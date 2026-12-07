@@ -1359,6 +1359,116 @@
     "*": 0
    }
   },
+  "analysis.suggest_speed_kmh": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "City buses run at about 20–25 km/h between stops in mixed traffic (about 15 km/h with stops); the dwell at each stop is added on top. Drafts use it until a line is routed on the streets, which gives each street's own speed."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_detour": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Street networks make trips about 1.2–1.3 times the straight distance in grid-like cities and more where streets wind or rivers and railways cut them. Drafts are straight from stop to stop, so their running time uses this factor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_transfer_weight": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "ceder-2016",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Riders weigh a change like 10–15 extra minutes of travel, so fewer of the trips between two places are made by bus when they need a change. Counting such a trip as 0.6 of a direct one favours direct lines without ignoring networks with good connections."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_min_trips_per_bus_hour": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Agencies review bus lines below about 15–25 boardings per vehicle-hour. A draft counts every car and public transport trip between the places it serves, of which only part would take the bus, so the bar is set at the low end."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_trips_per_person": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "People make about 3 trips a weekday, of which roughly half go by car or public transport in cities; walking and cycling trips are too short for a bus line. Only used when no demand run gives the trips."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.suggest_reach_m": {
+   "used_by": [
+    "line suggestions"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A gravity model spreads each place's trips over the others by their people and exp(−distance / reach). Urban motorised trips average about 5–8 km; a 3 km reach puts most trips within 10 km. Only used when no demand run gives the trips."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "appraisal.build_years": {
    "used_by": [
     "appraisal: timeline"
@@ -8399,6 +8509,25 @@
     "*": 0
    }
   },
+  "demand.transit.unserved_time_ratio": {
+   "used_by": [
+    "results: trips public transport serves badly"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Door to door in the morning peak, public transport walk, wait and ride time against the car's free-flow time. Transit is commonly called competitive within about 1.5 times the car time and poor beyond about 2 times; pairs with no public transport path at all are always listed."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "demand.cycle.factor.track": {
    "used_by": [
     "cycling skims: perceived distance",
@@ -14327,6 +14456,42 @@
     "trolleybus": 2
    }
   },
+  "road.passenger_load_share": {
+   "used_by": [
+    "road simulation battery energy"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.passenger_mass_kg": {
+   "used_by": [
+    "road simulation battery energy"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "en-15663"
+     ],
+     "rationale": "EN 15663 counts 75 kg for a standing passenger in reference masses for loaded vehicles."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "road.advice_on_time_share": {
    "used_by": [
     "road simulation advice"
@@ -15441,7 +15606,45 @@
       "livorno-ship-passby-2020",
       "livorno-ship-parameters-2020"
      ],
-     "rationale": "One study, so results using it are labelled indicative. Pass-by measurements of large seagoing ferries (ro-pax, 4.8–9.3 kn) in the port of Livorno. The papers give a sound power per metre of line source, LW/m: 84.3 dB(A) (Fredianelli et al. 2020, Figure 8) and 83.1 dB(A) once corrected for distance and speed (Nastasi et al. 2020, Figure 6), which they say is 'not to be confused with the sound power level of the moving ship'. The engine takes a ship's own sound power, so MobSimLab converts with Lw = LW/m + 10 log10(v T), the same sound exposure from a point source at speed v as from the line over the averaging time T: at the 5 kn (2.57 m/s) the first paper assumes and its 109 ± 38 s mean ferry pass-by, v T = 280 (182–378) m, giving 108 dB(A) (105–112 with the LW/m uncertainty). These are large ferries, so the product owner chose (2026-11-16) to keep the placeholder below for the water bus, catamaran and hydrofoil until a source covers small vessels. Nastasi et al. find the level rises with speed as 20.97 log10(v / 3.9 m/s); the engine does not apply that yet."
+     "rationale": "One study, so results using it are labelled indicative. Pass-by measurements of large seagoing ferries (ro-pax, 4.8–9.3 kn) in the port of Livorno. The papers give a sound power per metre of line source, LW/m: 84.3 dB(A) (Fredianelli et al. 2020, Figure 8) and 83.1 dB(A) once corrected for distance and speed (Nastasi et al. 2020, Figure 6), which they say is 'not to be confused with the sound power level of the moving ship'. The engine takes a ship's own sound power, so MobSimLab converts with Lw = LW/m + 10 log10(v T), the same sound exposure from a point source at speed v as from the line over the averaging time T: at the 5 kn (2.57 m/s) the first paper assumes and its 109 ± 38 s mean ferry pass-by, v T = 280 (182–378) m, giving 108 dB(A) (105–112 with the LW/m uncertainty). These are large ferries, so the product owner chose (2026-11-16) to keep the placeholder below for the water bus, catamaran and hydrofoil until a source covers small vessels. The sound power then rises with speed as noise.ferry_cruise_speed_slope_db gives (Nastasi et al. 2020)."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "noise.ferry_cruise_speed_slope_db": {
+   "used_by": [
+    "noise map (ferries",
+    "indicative)"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "livorno-ship-parameters-2020"
+     ],
+     "rationale": "Nastasi et al. 2020 (Table 2, Equation 2) fit the sound exposure level of each ferry pass-by against speed: +20.97 log10(v / 3.9 m/s) dB (standard error 5.78 dB), from ferries passing at 2.5 to 4.8 m/s. A point source moving at speed v gives a sound exposure of its sound power minus 10 log10 v, so the vessel's own sound power rises with 20.97 + 10 = 30.97 log10 v. Low and high are the coefficient plus or minus its standard error. The engine clamps the speed to the measured 2.5 to 4.8 m/s instead of extrapolating."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "noise.ferry_cruise_reference_speed_ms": {
+   "used_by": [
+    "noise map (ferries",
+    "indicative)"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "livorno-ship-passby-2020"
+     ],
+     "rationale": "The ferry sound power under way is converted from the Livorno line source at 5 kn (2.57 m/s), the port speed limit the first paper assumes, so the speed correction is zero at that speed."
     }
    ],
    "modes": {

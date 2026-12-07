@@ -465,6 +465,15 @@ export const economicsUz = {
   "dem.col.busiest": "Eng band qism, kun",
   "dem.busiestStops": "Eng band bekatlar",
   "dem.desire": "Eng katta jamoat transporti istak chiziqlari",
+  "dem.unserved": "Jamoat transporti yomon xizmat koʻrsatadigan qatnovlar",
+  "dem.unservedIntro":
+    "Avtomobil va jamoat transporti qatnovlari eng koʻp boʻlgan hudud juftlari, bunda ertalabki tigʻizlikda jamoat transporti avtomobildan {ratio} martadan koʻp vaqt oladi yoki umuman yoʻli yoʻq. U yerda yangi yoki toʻgʻriroq liniya yoʻlovchi jalb qilishi mumkin.",
+  "dem.col.tripsWeekday": "Ish kunidagi qatnovlar",
+  "dem.col.ptVsCar": "Jamoat transporti va avtomobil",
+  "dem.ptVsCarMin": "{pt} / {car} daq",
+  "dem.noPath": "yoʻl yoʻq, avtomobil {car} daq",
+  "dem.unservedNone":
+    "Qatnovi bor barcha hudud juftlari orasida jamoat transporti avtomobil vaqtining koʻpi bilan {ratio} baravarini oladi.",
   "dem.roads":
     "Yo‘llar: {links} ta yo‘l qismida avtomobil harakati bor, {crowded} tasi biror davrda o‘tkazuvchanlikning 90% ga yetadi.",
   "dem.downloadOmx": "Qatnov matritsalarini yuklab olish (OMX)",

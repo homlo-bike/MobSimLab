@@ -446,6 +446,14 @@ export const economicsJa = {
   "dem.col.busiest": "1 日の最混雑区間",
   "dem.busiestStops": "最も利用の多い停留所",
   "dem.desire": "主な公共交通の希望線",
+  "dem.unserved": "公共交通の便が悪い移動",
+  "dem.unservedIntro":
+    "自動車と公共交通の移動が多いゾーンの組のうち、朝ピークに公共交通が自動車の {ratio} 倍を超える時間がかかるか、経路がまったくないもの。そこに新しい路線やより直線的な路線を設ければ乗客を得られる可能性があります。",
+  "dem.col.tripsWeekday": "平日の移動",
+  "dem.col.ptVsCar": "公共交通と自動車",
+  "dem.ptVsCarMin": "{pt} 対 {car} 分",
+  "dem.noPath": "経路なし、自動車 {car} 分",
+  "dem.unservedNone": "移動があるすべてのゾーンの組で、公共交通の所要時間は自動車の {ratio} 倍以内です。",
   "dem.roads":
     "道路：{links} の道路区間に自動車交通があり、{crowded} はいずれかの時間帯に容量の 90% に達します。",
   "dem.downloadOmx": "OD 表をダウンロード（OMX）",

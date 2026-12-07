@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Scelta modale: minuti per raggiungere e lasciare l'auto e parcheggiare, per spostamento in auto",
     "demand.transit.access_factor": "Trasporto pubblico: percorso a piedi più lungo verso o da una fermata, come multiplo del bacino del modo",
     "demand.transit.transfer_max_m": "Trasporto pubblico: percorso a piedi più lungo tra due fermate per cambiare linea",
+    "demand.transit.unserved_time_ratio": "Risultati: segnalare una coppia come mal servita quando il trasporto pubblico impiega più di questo multiplo del tempo in auto",
     "demand.cycle.factor.track": "Bacino: un metro su pista ciclabile separata vale questa parte di un metro su strada normale",
     "demand.cycle.factor.lane": "Bacino: un metro su corsia ciclabile dipinta vale questa parte di un metro su strada normale",
     "demand.cycle.factor.busy_road": "Bacino: un metro su strada principale senza corsia ciclabile vale questa parte di un metro su strada normale",
@@ -468,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Sostegno di funivia: potenza sonora al passaggio delle cabine sulle rulliere",
     "noise.cable_car_station_lw_db": "Stazione di funivia: potenza sonora di azionamento, puleggia motrice e movimentazione cabine",
     "noise.ferry_cruise_lw_db": "Traghetto a velocità di crociera: potenza sonora",
+    "noise.ferry_cruise_speed_slope_db": "Traghetto in navigazione: aumento della potenza sonora con la velocità (dB per velocità decuplicata)",
+    "noise.ferry_cruise_reference_speed_ms": "Traghetto in navigazione: velocità a cui è data la potenza sonora",
     "noise.ferry_berth_lw_db": "Traghetto all'ormeggio: potenza sonora di motori, ausiliari e rampa",
     "noise.ferry_source_height_m": "Altezza della sorgente del traghetto sull'acqua (fumaiolo, prese d'aria della sala macchine, ventilazione)",
     "cost.civil.at_grade_per_km": "Opere civili a raso o in sede propria, doppio binario",
@@ -679,7 +682,15 @@
     "benefit.ridership.frequency_elasticity": "Passeggeri: elasticità alla frequenza (variazione dei passeggeri di una linea per una variazione delle sue corse)",
     "cost.land.width_double_m": "Acquisto di terreni e immobili: larghezza del terreno acquistato lungo un binario doppio",
     "cost.land.width_single_m": "Acquisto di terreni e immobili: larghezza del terreno acquistato lungo un binario singolo",
-    "cost.land.compensation_share": "Acquisto di terreni e immobili: fabbricati e altri indennizzi oltre al valore del terreno"
+    "cost.land.compensation_share": "Acquisto di terreni e immobili: fabbricati e altri indennizzi oltre al valore del terreno",
+    "road.passenger_load_share": "Simulazione stradale: quota dei posti di un veicolo occupati in media, per la sua massa in marcia",
+    "road.passenger_mass_kg": "Simulazione stradale: massa di un passeggero",
+    "analysis.suggest_speed_kmh": "Suggerimenti di linee: velocità di un autobus abbozzato tra le fermate",
+    "analysis.suggest_detour": "Suggerimenti di linee: lunghezza su strada di una linea abbozzata rispetto alla lunghezza in linea d'aria",
+    "analysis.suggest_transfer_weight": "Suggerimenti di linee: quanto conta uno spostamento con un cambio rispetto a uno diretto",
+    "analysis.suggest_min_trips_per_bus_hour": "Suggerimenti di linee: spostamenti minimi per ora-autobus perché una linea abbozzata sia disegnata",
+    "analysis.suggest_trips_per_person": "Suggerimenti di linee senza simulazione della domanda: spostamenti motorizzati di un residente per giorno feriale",
+    "analysis.suggest_reach_m": "Suggerimenti di linee senza simulazione della domanda: distanza in cui gli spostamenti tra due luoghi scendono a circa un terzo"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",
@@ -762,6 +773,7 @@
     "t CO2e per station": "t CO2e per stazione",
     "kg CO2e per vehicle-km": "kg CO2e per veicolo-km",
     "boardings per route-km a day": "salite per km di linea al giorno",
-    "boardings per vehicle a day": "salite per veicolo in servizio al giorno"
+    "boardings per vehicle a day": "salite per veicolo in servizio al giorno",
+    "trips/bus-hour": "spostamenti/ora-autobus"
   }
 }

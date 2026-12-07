@@ -74,6 +74,8 @@ export interface NoisePointSource {
   context: string[];
   /** Share of each period it operates, or the mean number operating at once. */
   active: Flows;
+  /** Speed of the vessels on a ferry route stretch, m/s: the sound power under way rises with it. */
+  speed_ms?: number;
 }
 
 /** An OSM building footprint (API building tiles); the engine fills a missing height from storeys or a default. */
