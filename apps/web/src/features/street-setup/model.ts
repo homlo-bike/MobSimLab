@@ -2,7 +2,7 @@ import { tNow } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/en";
 import type { DelayShares } from "../street-lines/types";
 import { layoutOf, type Layout } from "./sections";
-import type { JunctionSetup, StreetInfo, StreetSetup, TramShare } from "./types";
+import type { JunctionControl, JunctionSetup, StreetInfo, StreetSetup, TramShare } from "./types";
 
 /** Assumption `street.mixed_traffic_delay_share` (central): extra running time in a main road's traffic. */
 export const MIXED_DELAY = 0.25;
@@ -150,17 +150,153 @@ export function junctionSetupOf(
   return list.find((j) => j.nodes.some((n) => nodes.includes(n)));
 }
 
+/** What a junction's setup changes; `null` puts that part back to what OSM maps. */
+export interface JunctionPatch {
+  control?: JunctionControl | null;
+  main?: number[] | null;
+  priority_crossings?: boolean | null;
+}
+
 /**
- * Purpose: the list with one junction's traffic lights set (`true`/`false`), or back to what OSM maps
- * (`null`: its setup is removed).
+ * Purpose: the list with one junction's setup changed: its control (lights, two-way stop, all-way stop or none),
+ * a two-way stop's main road, or its priority crossings. A part set to `null` goes back to what OSM maps; a setup
+ * left with nothing of its own is removed. `signals` follows the control, for the engines that only know lights.
  */
 export function setJunction(
   list: readonly JunctionSetup[],
-  junction: Omit<JunctionSetup, "signals">,
-  signals: boolean | null,
+  junction: Omit<JunctionSetup, "signals" | "control" | "main" | "priority_crossings">,
+  patch: JunctionPatch,
 ): JunctionSetup[] {
+  const old = junctionSetupOf(list, junction.nodes);
   const rest = list.filter((j) => !j.nodes.some((n) => junction.nodes.includes(n)));
-  return signals === null ? rest : [...rest, { ...junction, signals }];
+  const before = { control: old ? storedControl(old) : undefined, main: old?.main, crossings: old?.priority_crossings };
+  const control = patch.control === undefined ? before.control : (patch.control ?? undefined);
+  const main = patch.main === undefined ? before.main : (patch.main ?? undefined);
+  const crossings = patch.priority_crossings === undefined ? before.crossings : (patch.priority_crossings ?? undefined);
+  const next: JunctionSetup = { nodes: junction.nodes, lonlat: junction.lonlat };
+  if (junction.name) next.name = junction.name;
+  if (control) {
+    next.control = control;
+    next.signals = control === "signals";
+  }
+  if (control === "two_way_stop" && main?.length) next.main = main;
+  if (crossings !== undefined) next.priority_crossings = crossings;
+  return next.control || next.priority_crossings !== undefined ? [...rest, next] : rest;
+}
+
+/** Purpose: the control a setup sets, if any: its `control`, else what its lights alone said (older setups). */
+export function storedControl(setup: JunctionSetup): JunctionControl | undefined {
+  if (setup.control) return setup.control;
+  if (typeof setup.signals === "boolean") return setup.signals ? "signals" : "none";
+  return undefined;
+}
+
+/**
+ * Purpose: the control a junction has: the planner's where set, else what OSM maps. Lights taken away in an older
+ * setup leave OSM's stop signs (they only said "no lights").
+ */
+export function controlOf(setup: JunctionSetup | undefined, osm: JunctionControl): JunctionControl {
+  if (setup?.control) return setup.control;
+  if (setup?.signals === true) return "signals";
+  if (setup?.signals === false) return osm === "signals" ? "none" : osm;
+  return osm;
+}
+
+/** Purpose: whether a junction has zebra crossings where people on foot go first: the planner's, else OSM's. */
+export function priorityCrossingsOf(setup: JunctionSetup | undefined, osm: boolean): boolean {
+  return setup?.priority_crossings ?? osm;
+}
+
+/** Rank of a street class for a two-way stop's main road, biggest first. */
+const CLASS_RANK = [
+  "motorway",
+  "trunk",
+  "primary",
+  "secondary",
+  "tertiary",
+  "unclassified",
+  "residential",
+  "living_street",
+  "service",
+];
+
+/**
+ * Purpose: a two-way stop's main road when the planner chose none: the ways of the biggest street class there,
+ * with the next class too when that leaves only one street end (a side street with one way through is not a main
+ * road), and OSM's stop signs where they say which streets stop.
+ * Inputs: the street ends at the junction (one per approach, by OSM way); the class of each way.
+ * Output: the main road's OSM ways (sorted).
+ */
+export function defaultMain(
+  approaches: readonly { way: number; osm_stop?: boolean; across?: readonly number[] }[],
+  classOf: (way: number) => string | undefined,
+): number[] {
+  const sorted = (ws: Iterable<number>) => [...new Set(ws)].sort((a, b) => a - b);
+  const stopped = approaches.filter((a) => a.osm_stop);
+  if (stopped.length && stopped.length < approaches.length)
+    return sorted(approaches.filter((a) => !a.osm_stop).map((a) => a.way));
+  const rank = (w: number) => {
+    const c = (classOf(w) ?? "").replace(/_link$/, "");
+    const i = CLASS_RANK.indexOf(c);
+    return i < 0 ? CLASS_RANK.length : i;
+  };
+  const best = Math.min(...approaches.map((a) => rank(a.way)));
+  const top = approaches.filter((a) => rank(a.way) === best);
+  if (top.length === 2) return sorted(top.map((a) => a.way));
+  if (top.length === 1) {
+    // One end of the biggest class: the main road goes on along the next biggest street.
+    const next = approaches.filter((a) => a !== top[0]);
+    const second = Math.min(...next.map((a) => rank(a.way)));
+    const pick = next.filter((a) => rank(a.way) === second);
+    return sorted([top[0]!.way, ...(pick.length ? [straightest(top[0]!, pick)!.way] : [])]);
+  }
+  // Several ends of the same class: the street that goes through, else the two ends most nearly in line.
+  const ends = new Map<number, number>();
+  for (const a of top) ends.set(a.way, (ends.get(a.way) ?? 0) + 1);
+  const through = [...ends].find(([, n]) => n >= 2);
+  if (through) return [through[0]];
+  let pair: [number, number] = [top[0]!.way, top[1]!.way];
+  let score = Infinity;
+  for (const a of top) {
+    const b = straightest(a, top.filter((x) => x !== a));
+    if (!b) continue;
+    const s = alignment(a, b);
+    if (s < score) {
+      score = s;
+      pair = [a.way, b.way];
+    }
+  }
+  return sorted(pair);
+}
+
+/** Heading into the junction, radians, from an approach's `across` (left kerb to right kerb); null without one. */
+function heading(a: { across?: readonly number[] }): number | null {
+  const c = a.across;
+  if (!c || c.length < 4) return null;
+  // Into the junction is a quarter turn left of left-to-right (lon/lat, y up).
+  return Math.atan2(c[2]! - c[0]!, -(c[3]! - c[1]!));
+}
+
+/** How far two approaches are from running straight on into each other: 0 in line, π side by side. */
+function alignment(a: { across?: readonly number[] }, b: { across?: readonly number[] }): number {
+  const ha = heading(a);
+  const hb = heading(b);
+  if (ha === null || hb === null) return Math.PI;
+  const d = Math.abs(((ha - hb + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+  return Math.PI - d;
+}
+
+function straightest<T extends { across?: readonly number[] }>(a: T, others: readonly T[]): T | undefined {
+  let best: T | undefined;
+  let score = Infinity;
+  for (const o of others) {
+    const s = alignment(a, o);
+    if (s < score) {
+      score = s;
+      best = o;
+    }
+  }
+  return best;
 }
 
 /** One line of what the setup means for service and safety. */

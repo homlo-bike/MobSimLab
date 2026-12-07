@@ -660,16 +660,10 @@ export const editorsYo = {
   "setup.legend.lanes": "Ọ̀nà ọkọ̀, láti ìsúnmọ́ {zoom}",
   "setup.junction.title": "Oríta",
   "setup.junction.unnamed": "Oríta láìní orúkọ",
-  "setup.junction.osmYes": "OpenStreetMap: iná ìrìnnà wà",
-  "setup.junction.osmNo": "OpenStreetMap: kò sí iná ìrìnnà",
-  "setup.junction.lights": "Iná ìrìnnà",
   "setup.junction.asOsm": "Bí ó ti wà ní OpenStreetMap",
-  "setup.junction.yes": "Iná ìrìnnà wà",
-  "setup.junction.no": "Kò sí iná ìrìnnà",
   "setup.junction.note":
     "Ìṣàfarawé ọ̀nà ń dá bọ́ọ̀sì àti ọkọ̀ dúró níbí nígbà tí iná bá pupa, àkókò ìrìn ẹsẹ̀ sì ń fi ìdúró ní ibi ìsọdá kún un.",
   "setup.junction.selected": "Àwọn oríta tí a yàn: {count}",
-  "setup.junction.mix": "Pẹ̀lú iná: {on} · láìsí: {off}",
   "setup.junction.differ":
     "Wọ́n yàtọ̀ síra báyìí, nítorí náà kò sí àṣàyàn tí a sàmì sí. Àṣàyàn rẹ yóò kan gbogbo wọn.",
   "setup.junction.unselect": "Yọ {name} kúrò nínú àṣàyàn",

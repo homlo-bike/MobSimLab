@@ -680,16 +680,10 @@ export const editorsKk = {
   "setup.legend.lanes": "Жолақтар, {zoom} масштабынан бастап",
   "setup.junction.title": "Қиылыс",
   "setup.junction.unnamed": "Атаусыз қиылыс",
-  "setup.junction.osmYes": "OpenStreetMap: бағдаршам бар",
-  "setup.junction.osmNo": "OpenStreetMap: бағдаршам жоқ",
-  "setup.junction.lights": "Бағдаршам",
   "setup.junction.asOsm": "OpenStreetMap-тағыдай",
-  "setup.junction.yes": "Бағдаршам бар",
-  "setup.junction.no": "Бағдаршам жоқ",
   "setup.junction.note":
     "Жол симуляциясы мұнда автобустар мен көліктерді қызыл түсте тоқтатады, ал жаяу жүру уақытына өткелдердегі күту қосылады.",
   "setup.junction.selected": "Таңдалған қиылыстар: {count}",
-  "setup.junction.mix": "Бағдаршаммен: {on} · бағдаршамсыз: {off}",
   "setup.junction.differ":
     "Қазір олар әртүрлі, сондықтан ештеңе белгіленбеген. Таңдауыңыз бәріне қолданылады.",
   "setup.junction.unselect": "{name} таңдаудан алып тастау",

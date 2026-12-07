@@ -681,16 +681,10 @@ export const editorsId = {
   "setup.legend.lanes": "Lajur, mulai zoom {zoom}",
   "setup.junction.title": "Persimpangan",
   "setup.junction.unnamed": "Persimpangan tanpa nama",
-  "setup.junction.osmYes": "OpenStreetMap: lampu lalu lintas",
-  "setup.junction.osmNo": "OpenStreetMap: tanpa lampu lalu lintas",
-  "setup.junction.lights": "Lampu lalu lintas",
   "setup.junction.asOsm": "Seperti di OpenStreetMap",
-  "setup.junction.yes": "Lampu lalu lintas",
-  "setup.junction.no": "Tanpa lampu lalu lintas",
   "setup.junction.note":
     "Simulasi jalan menghentikan bus dan mobil di sini saat lampu merah, dan waktu berjalan menambah waktu tunggu di penyeberangan.",
   "setup.junction.selected": "Persimpangan terpilih: {count}",
-  "setup.junction.mix": "Dengan lampu: {on} · tanpa: {off}",
   "setup.junction.differ":
     "Saat ini berbeda, jadi tidak ada pilihan yang ditandai. Pilihan Anda berlaku untuk semuanya.",
   "setup.junction.unselect": "Keluarkan {name} dari pilihan",

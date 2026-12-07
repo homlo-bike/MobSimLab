@@ -254,7 +254,13 @@ export function buildScenario(input: {
         cars_morning_peak: s.cars_morning_peak ?? null,
         cars_evening_peak: s.cars_evening_peak ?? null,
       })),
-      junctions: (input.junctions ?? []).map((j) => ({ nodes: j.nodes, signals: j.signals })),
+      junctions: (input.junctions ?? []).map((j) => ({
+        nodes: j.nodes,
+        ...(typeof j.signals === "boolean" ? { signals: j.signals } : {}),
+        ...(j.control ? { control: j.control } : {}),
+        ...(j.main?.length ? { main: j.main } : {}),
+        ...(typeof j.priority_crossings === "boolean" ? { priority_crossings: j.priority_crossings } : {}),
+      })),
       traffic: {
         defaults: {
           trunk: central("street.peak_cars_trunk_vph", "*", prefs),

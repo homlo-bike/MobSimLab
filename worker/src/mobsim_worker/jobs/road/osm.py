@@ -6,7 +6,10 @@ Here they become one OSM file for ``netconvert``:
 - Tiles overlap (ways are returned whole), so nodes, ways and relations are merged by id.
 - The planner's street setup from the GIS tab (``StreetSetup``) changes the way's lane tags: general traffic
   lanes and a bus lane on the kerb side of each direction. Fields the planner left unset keep what OSM says.
-- The planner's junction setup (``JunctionSetup``) gives a junction traffic lights or takes them away.
+- The planner's junction setup (``JunctionSetup``) gives a junction traffic lights or takes them away, or
+  sets its control: traffic lights, a two-way stop (stop signs on the minor streets, with the planner's main
+  road), an all-way stop or no control. Junctions without a setup keep the lights and stop signs OSM maps
+  (``junction_controls``).
 - Each depot's driving network (gates, aisles, lanes, drives; ``crates/depot-layout``) is added as service
   ways for buses only, and every fence gate is joined to the nearest street a bus may use, at a new node
   inserted into that street.
@@ -313,7 +316,8 @@ def apply_junction_setup(data: OsmData, setups: Sequence[dict[str, Any]]) -> tup
     """
     on = off = 0
     for s in setups:
-        signals = s.get("signals")
+        control = s.get("control")
+        signals = control == "signals" if control in CONTROLS else s.get("signals")
         nodes = [int(n) for n in s.get("nodes", []) if int(n) in data.nodes]
         if not isinstance(signals, bool) or not nodes:
             continue
@@ -352,6 +356,112 @@ def apply_junction_setup(data: OsmData, setups: Sequence[dict[str, Any]]) -> tup
             tags.pop("traffic_signals:direction", None)
         off += 1
     return on, off
+
+
+#: The controls a junction setup may set (``JunctionSetup.control``).
+CONTROLS = ("signals", "two_way_stop", "all_way_stop", "none")
+
+
+@dataclass
+class JunctionControls:
+    """The junction types netconvert is given, and the main roads of the two-way stops.
+
+    ``types``: SUMO node type by OSM node (``priority_stop``: stop signs on the minor streets;
+    ``allway_stop``: on every street). ``main``: per two-way stop, its OSM nodes and the ways of its main road
+    (``network.set_main_roads`` makes them the streets with priority there).
+    """
+
+    types: dict[int, str] = field(default_factory=dict)
+    main: list[tuple[list[int], list[int]]] = field(default_factory=list)
+    planner_stops: int = 0
+    osm_stops: int = 0
+
+
+def junction_controls(data: OsmData, setups: Sequence[dict[str, Any]]) -> JunctionControls:
+    """Find the stop-sign junctions: the planner's two-way and all-way stops, and the stop signs OSM maps.
+
+    OSM: a ``highway=stop`` node on a junction stops every street there; one on a street up to
+    ``APPROACH_SIGNAL_M`` before a junction stops that street (the others are the main road). ``stop=all``,
+    or stop signs on every street of the junction, make an all-way stop. A junction the planner set a control
+    for (``control``) takes that control instead; a setup of lights alone (``signals``) keeps OSM's stop signs.
+
+    Args:
+        data: The merged OSM data (read only).
+        setups: The planner's junction setups.
+
+    Returns:
+        The node types and main roads to give netconvert, and how many junctions got stop signs.
+    """
+    uses: dict[int, int] = {}
+    for w in data.ways.values():
+        for n in set(w.nodes):
+            uses[n] = uses.get(n, 0) + 1
+    ways_at: dict[int, set[int]] = {}
+    for w in data.ways.values():
+        for n in w.nodes:
+            if uses.get(n, 0) > 1:
+                ways_at.setdefault(n, set()).add(w.id)
+    # OSM's stop signs: junction node -> (ways stopped, all-way).
+    mapped: dict[int, tuple[set[int], bool]] = {}
+    for w in data.ways.values():
+        for i, n in enumerate(w.nodes):
+            tags = data.nodes[n][2] if n in data.nodes else {}
+            if tags.get("highway") != "stop":
+                continue
+            every = tags.get("stop") == "all"
+            if uses.get(n, 0) > 1:
+                # On the junction itself it does not say which streets stop: the minor ones (netconvert
+                # ranks them by class), or every one with ``stop=all``.
+                stopped, all_way = mapped.get(n, (set(), False))
+                mapped[n] = (stopped, all_way or every)
+                continue
+            best: tuple[float, int] | None = None
+            for step in (-1, 1):
+                j, dist = i, 0.0
+                while 0 <= j + step < len(w.nodes):
+                    a, b = data.nodes.get(w.nodes[j]), data.nodes.get(w.nodes[j + step])
+                    if a is None or b is None:
+                        break
+                    dist += _metres((a[0], a[1]), (b[0], b[1]))
+                    j += step
+                    if dist > APPROACH_SIGNAL_M:
+                        break
+                    if uses.get(w.nodes[j], 0) > 1:
+                        if best is None or dist < best[0]:
+                            best = (dist, w.nodes[j])
+                        break
+            if best is not None:
+                stopped, all_way = mapped.get(best[1], (set(), False))
+                mapped[best[1]] = (stopped | {w.id}, all_way or every)
+    out = JunctionControls()
+    planned: set[int] = set()
+    for s in setups:
+        control = s.get("control")
+        nodes = [int(n) for n in s.get("nodes", []) if int(n) in data.nodes]
+        if control not in CONTROLS or not nodes:
+            continue
+        planned.update(nodes)
+        if control == "two_way_stop":
+            out.types.update(dict.fromkeys(nodes, "priority_stop"))
+            main = [int(w) for w in s.get("main") or []]
+            if main:
+                out.main.append((nodes, main))
+            out.planner_stops += 1
+        elif control == "all_way_stop":
+            out.types.update(dict.fromkeys(nodes, "allway_stop"))
+            out.planner_stops += 1
+    for n, (stopped, all_way) in mapped.items():
+        if n in planned:
+            continue
+        here = ways_at.get(n, set())
+        if all_way or (stopped and here <= stopped):
+            out.types[n] = "allway_stop"
+        else:
+            out.types[n] = "priority_stop"
+            if stopped and here - stopped:
+                out.main.append(([n], sorted(here - stopped)))
+        out.osm_stops += 1
+    return out
 
 
 def _metres(a: LonLat, b: LonLat) -> float:

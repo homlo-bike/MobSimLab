@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { engineErrorText } from "../../i18n/engine";
 import { tNow } from "../../i18n/i18n";
 import { getLogger } from "../../logging/logger";
@@ -290,6 +290,10 @@ export function useStreetLayout(
   const built = useRef<{ keys: string; setups: readonly StreetSetup[]; side: TrafficSide } | null>(null);
   const junctionsRef = useRef(junctions);
   junctionsRef.current = junctions;
+  // A two-way stop's main road without one set: the biggest streets there, by their OSM class.
+  const infosRef = useRef(infos);
+  infosRef.current = infos;
+  const classOf = useCallback((way: number) => infosRef.current.get(way)?.class, []);
   useEffect(() => {
     if (!map || !lanes) return;
     let stopped = false;
@@ -314,7 +318,7 @@ export function useStreetLayout(
           const g = await lanes.build(keys, setups, trafficSide);
           if (stopped || mine !== seq) return;
           built.current = { keys: sig, setups, side: trafficSide };
-          drawStreetLanes(map, g, junctionsRef.current);
+          drawStreetLanes(map, g, junctionsRef.current, classOf);
           setDrawn({ g, setups });
           setLaneError(null);
         } catch (err) {
@@ -333,12 +337,12 @@ export function useStreetLayout(
       clearTimeout(timer);
       map.off("moveend", run);
     };
-  }, [map, lanes, setups, tileCount, trafficSide]);
+  }, [map, lanes, setups, tileCount, trafficSide, classOf]);
 
   // Traffic lights the planner sets show at once, without building the lanes again.
   useEffect(() => {
-    if (map) drawStreetJunctions(map, drawn?.g ?? null, junctions);
-  }, [map, drawn, junctions]);
+    if (map) drawStreetJunctions(map, drawn?.g ?? null, junctions, classOf);
+  }, [map, drawn, junctions, classOf, infos]);
 
   return { infos, drawn, note, error, laneError };
 }

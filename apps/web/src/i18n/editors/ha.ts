@@ -679,16 +679,10 @@ export const editorsHa = {
   "setup.legend.lanes": "Hanyoyin mota, daga zuƙowa {zoom}",
   "setup.junction.title": "Mahaɗa",
   "setup.junction.unnamed": "Mahaɗa mara suna",
-  "setup.junction.osmYes": "OpenStreetMap: akwai fitilun hanya",
-  "setup.junction.osmNo": "OpenStreetMap: babu fitilun hanya",
-  "setup.junction.lights": "Fitilun hanya",
   "setup.junction.asOsm": "Kamar yadda yake a OpenStreetMap",
-  "setup.junction.yes": "Akwai fitilun hanya",
-  "setup.junction.no": "Babu fitilun hanya",
   "setup.junction.note":
     "Kwaikwayon hanya yana tsayar da bas da motoci a nan idan fitila ta yi ja, kuma lokacin tafiya da ƙafa yana ƙara jira a mashigar.",
   "setup.junction.selected": "Mahaɗun da aka zaɓa: {count}",
-  "setup.junction.mix": "Da fitila: {on} · babu: {off}",
   "setup.junction.differ":
     "Sun bambanta yanzu, don haka ba a yi wa kowane zaɓi alama ba. Zaɓinka zai shafi duka.",
   "setup.junction.unselect": "Cire {name} daga zaɓi",

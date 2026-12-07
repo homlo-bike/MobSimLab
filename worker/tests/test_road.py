@@ -750,3 +750,89 @@ def test_streets_climb_where_the_ground_does(tmp_path: Path) -> None:
     net = RoadNet(str(tmp_path / "hill.net.xml"))
     zs = [n.getCoord3D()[2] for n in net.net.getNodes()]
     assert max(zs) - min(zs) > 10
+
+
+def _col_ways(i: int, *segments: int) -> list[int]:
+    """OSM ways of column ``i`` (road_fixture numbers rows first, 4 segments each)."""
+    return [100 + 4 * 5 + 4 * i + j + 1 for j in segments]
+
+
+def test_junction_controls_take_the_planners_stops_then_the_osm_ones() -> None:
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.osm import junction_controls  # noqa: PLC0415
+
+    data = merge_tiles(tiles())
+    data.nodes[node_id(3, 3)][2].update({"highway": "stop", "stop": "all"})
+    data.nodes[node_id(1, 3)][2]["highway"] = "stop"
+    # The planner's control wins over OSM's stop sign; lights alone keep it.
+    data.nodes[node_id(3, 1)][2]["highway"] = "stop"
+    main = _col_ways(1, 0, 1)
+    c = junction_controls(
+        data,
+        [
+            {"nodes": [node_id(1, 1)], "signals": False, "control": "two_way_stop", "main": main},
+            {"nodes": [node_id(2, 1)], "signals": False, "control": "all_way_stop"},
+            {"nodes": [node_id(3, 1)], "signals": False, "control": "none"},
+            {"nodes": [node_id(1, 3)], "signals": False},
+        ],
+    )
+    assert c.types[node_id(1, 1)] == "priority_stop"
+    assert c.types[node_id(2, 1)] == "allway_stop"
+    assert node_id(3, 1) not in c.types
+    assert c.types[node_id(3, 3)] == "allway_stop"
+    # A stop sign on the junction node without stop=all: the minor streets stop, netconvert ranks them.
+    assert c.types[node_id(1, 3)] == "priority_stop"
+    assert c.main == [([node_id(1, 1)], main)]
+    assert (c.planner_stops, c.osm_stops) == (2, 2)
+
+
+def test_a_stop_sign_before_a_junction_stops_its_street_and_the_others_are_the_main_road() -> None:
+    from road_fixture import lonlat, node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.osm import junction_controls  # noqa: PLC0415
+
+    data = merge_tiles(tiles())
+    # A stop sign 10 m south of junction (1, 3) on Col 1.
+    lon, lat = lonlat(1, 3)
+    data.nodes[1] = (lon, lat - 10 / 111_320.0, {"highway": "stop"})
+    way = data.ways[_col_ways(1, 2)[0]]
+    way.nodes.insert(1, 1)
+    c = junction_controls(data, [])
+    assert c.types == {node_id(1, 3): "priority_stop"}
+    # Row 3 both ways and Col 1 north of the junction have no stop sign: they are the main road.
+    assert c.main == [([node_id(1, 3)], [113, 114, _col_ways(1, 3)[0]])]
+
+
+def test_stop_controls_reach_the_network_and_the_planners_main_road_has_priority(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert, set_main_roads  # noqa: PLC0415
+    from mobsim_worker.jobs.road.osm import junction_controls, way_of_edge  # noqa: PLC0415
+
+    data = merge_tiles(tiles())
+    main = _col_ways(1, 0, 1)
+    setups = [
+        {"nodes": [node_id(1, 1)], "signals": False, "control": "two_way_stop", "main": main},
+        {"nodes": [node_id(3, 1)], "signals": False, "control": "all_way_stop"},
+    ]
+    c = junction_controls(data, setups)
+    osm.apply_junction_setup(data, setups)
+    osm.write(data, str(tmp_path / "town.osm"))
+    net_file = str(tmp_path / "town.net.xml")
+    netconvert(str(tmp_path / "town.osm"), net_file, str(tmp_path), False, node_types=c.types)
+    assert set_main_roads(net_file, str(tmp_path), False, c.main) == 1
+    net = RoadNet(net_file)
+    two = net.net.getNode(str(node_id(1, 1)))
+    assert two.getType() == "priority_stop"
+    assert net.net.getNode(str(node_id(3, 1))).getType() == "allway_stop"
+    states: dict[bool, set[str]] = {True: set(), False: set()}
+    for e in two.getIncoming():
+        for conns in e.getOutgoing().values():
+            for x in conns:
+                states[way_of_edge(e.getID()) in main].add(str(x.getState()))
+    # Col 1 (the planner's main road) goes first; Row 1, of the same class, stops.
+    assert "M" in states[True] and "s" not in states[True]
+    assert states[False] == {"s"}

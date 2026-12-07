@@ -678,16 +678,10 @@ export const editorsMr = {
   "setup.legend.lanes": "लेन, झूम {zoom} पासून",
   "setup.junction.title": "चौक",
   "setup.junction.unnamed": "नाव नसलेला चौक",
-  "setup.junction.osmYes": "OpenStreetMap: सिग्नल",
-  "setup.junction.osmNo": "OpenStreetMap: सिग्नल नाही",
-  "setup.junction.lights": "सिग्नल",
   "setup.junction.asOsm": "OpenStreetMap प्रमाणे",
-  "setup.junction.yes": "सिग्नल",
-  "setup.junction.no": "सिग्नल नाही",
   "setup.junction.note":
     "रस्ता सिम्युलेशन येथे लाल दिव्याला बस व गाड्या थांबवते, आणि चालण्याच्या वेळेत क्रॉसिंगवरील प्रतीक्षा जोडली जाते.",
   "setup.junction.selected": "निवडलेले चौक: {count}",
-  "setup.junction.mix": "सिग्नलसह: {on} · सिग्नलशिवाय: {off}",
   "setup.junction.differ":
     "सध्या ते वेगळे आहेत, म्हणून कोणताही पर्याय चिन्हांकित नाही. तुमची निवड सर्वांना लागू होईल.",
   "setup.junction.unselect": "{name} निवडीतून काढा",

@@ -698,16 +698,10 @@ export const editorsZu = {
   "setup.legend.lanes": "Imizila, kusukela ku-zoom {zoom}",
   "setup.junction.title": "Impambanomgwaqo",
   "setup.junction.unnamed": "Impambanomgwaqo engenagama",
-  "setup.junction.osmYes": "OpenStreetMap: kunamarobhothi",
-  "setup.junction.osmNo": "OpenStreetMap: awekho amarobhothi",
-  "setup.junction.lights": "Amarobhothi",
   "setup.junction.asOsm": "Njengaku-OpenStreetMap",
-  "setup.junction.yes": "Kunamarobhothi",
-  "setup.junction.no": "Awekho amarobhothi",
   "setup.junction.note":
     "Ukulingisa umgwaqo kumisa amabhasi nezimoto lapha uma irobhothi libomvu, futhi isikhathi sokuhamba ngezinyawo sengeza ukulinda ezindaweni zokuwela.",
   "setup.junction.selected": "Izimpambano ezikhethiwe: {count}",
-  "setup.junction.mix": "Ezinamarobhothi: {on} · ezingenawo: {off}",
   "setup.junction.differ":
     "Okwamanje ziyahlukahluka, ngakho akukho okukhethwe kumakiwe. Ukukhetha kwakho kuzosebenza kuzo zonke.",
   "setup.junction.unselect": "Khipha i-{name} ekukhetheni",
