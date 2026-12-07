@@ -363,8 +363,6 @@ export const editorsAm = {
   "rail.railsFailed": "አንዳንድ ያሉ የባቡር መስመሮች አልተጫኑም።",
   "rail.crossingsWhereLoaded": "መሻገሪያዎች የሚገኙት መንገዶች በተጫኑበት ቦታ ብቻ ነው።",
   "rail.joinsWhereLoaded": "አዲስ ሐዲድ ከነባር የባቡር መስመሮች ጋር የሚገናኘው በተጫኑበት ቦታ ብቻ ነው።",
-  "rail.existingWhereLoaded":
-    "ከነባር የባቡር መስመሮች ጋር የሚደረጉ ፍተሻዎች እስካሁን የተጫኑትን የካርታ ክፍሎች ብቻ ይሸፍናሉ፤ ካርታውን ሲያንቀሳቅሱ ቁጥራቸው ይለወጣል።",
   "rail.moveMap": "እንደገና ለመሞከር ካርታውን ያንቀሳቅሱ።",
   "rail.pick.clickStation": "ወደ መስመሩ ለማከል ጣቢያ ጠቅ ያድርጉ።",
   "rail.pick.thisStation": "ይህ ጣቢያ",

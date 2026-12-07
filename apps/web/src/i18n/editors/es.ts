@@ -377,8 +377,6 @@ export const editorsEs = {
   "rail.railsFailed": "Algunos ferrocarriles existentes no se cargaron.",
   "rail.crossingsWhereLoaded": "Los pasos a nivel solo se encuentran donde se han cargado calles.",
   "rail.joinsWhereLoaded": "Una vía nueva solo se conecta a ferrocarriles existentes donde se han cargado.",
-  "rail.existingWhereLoaded":
-    "Las comprobaciones con los ferrocarriles existentes solo cubren las partes del mapa cargadas hasta ahora: su número cambia al mover el mapa.",
   "rail.moveMap": "Mueve el mapa para volver a intentarlo.",
   "rail.pick.clickStation": "Haz clic en una estación para añadirla a la línea.",
   "rail.pick.thisStation": "Esta estación",

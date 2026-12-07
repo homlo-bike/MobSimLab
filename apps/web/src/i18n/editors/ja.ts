@@ -350,8 +350,6 @@ export const editorsJa = {
   "rail.railsFailed": "一部の既存の鉄道を読み込めませんでした。",
   "rail.crossingsWhereLoaded": "踏切は道路が読み込まれた場所でのみ検出されます。",
   "rail.joinsWhereLoaded": "新しい線路は、既存の鉄道が読み込まれた場所でのみ接続されます。",
-  "rail.existingWhereLoaded":
-    "既存の鉄道との照合は、これまでに読み込まれた地図の範囲だけが対象です。地図を動かすと件数が変わります。",
   "rail.moveMap": "地図を動かすと再試行します。",
   "rail.pick.clickStation": "駅をクリックして系統に追加します。",
   "rail.pick.thisStation": "この駅",

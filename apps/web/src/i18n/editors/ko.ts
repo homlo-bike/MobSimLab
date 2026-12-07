@@ -347,8 +347,6 @@ export const editorsKo = {
   "rail.railsFailed": "일부 기존 철도를 불러올 수 없습니다.",
   "rail.crossingsWhereLoaded": "건널목은 도로가 불러와진 곳에서만 찾습니다.",
   "rail.joinsWhereLoaded": "새 선로는 기존 철도가 불러와진 곳에서만 연결됩니다.",
-  "rail.existingWhereLoaded":
-    "기존 철도와의 검사는 지금까지 불러온 지도 부분만 다룹니다. 지도를 옮기면 그 수가 바뀝니다.",
   "rail.moveMap": "지도를 움직이면 다시 시도합니다.",
   "rail.pick.clickStation": "역을 클릭해 계통에 추가하세요.",
   "rail.pick.thisStation": "이 역",

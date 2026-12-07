@@ -9,6 +9,10 @@ import { fetchElevations } from "../../terrain/terrain";
 import { offset } from "../journey-planner/network";
 import type { Timetable } from "../journey-planner/types";
 import { loadRailEngine } from "../railways/engine";
+import type { SavedPluginLine } from "../../kits/saved";
+import { activePlugins } from "../../plugins/registry";
+import { ferryLines } from "../tables/ferries";
+import { ropewayLines } from "../tables/ropeways";
 import type { LonLat, Network, RailEngineLoader, TrackView } from "../railways/types";
 import {
   defaultHeights as railHeights,
@@ -286,11 +290,15 @@ export function withRailDetails(
     const rep = build.reports[id];
     const roundS =
       rep && rep.outbound_s !== null && rep.return_s !== null ? rep.outbound_s + rep.return_s : null;
+    // Along the track, as the timetable planner measured the line (what Tables and the costs show).
+    const km = rep?.stations?.map((s) => s.km) ?? [];
+    const alongKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : 0;
     return {
       ...l,
       service: {
         ...l.service,
         vehicles: rep ? rep.trains : l.service.vehicles,
+        lengthKm: alongKm > 0 ? alongKm : l.service.lengthKm,
         roundTripMin: roundS !== null ? Math.round(roundS / 60) : l.service.roundTripMin,
       },
       runS: l.runS.map((r, k) => {
@@ -332,6 +340,37 @@ export function useSchematicDetails(
 ): SchematicNetwork {
   const { build } = useRailBuild(railway ?? null, loadRail, fetchHeights);
   return useMemo(() => withRailDetails(net, railway, build), [net, railway, build]);
+}
+
+/**
+ * Purpose: the vehicles in service of the plugin lines (cable cars, ferries) as Tables and the costs count
+ * them (the cabins on the rope, not the round trip over the headway). Inputs: the network and the plugin
+ * lines' facts by "plugin:<tool id>". Output: the network with those counts; lines without facts unchanged.
+ */
+export function withPluginVehicles(
+  net: SchematicNetwork,
+  facts: readonly { id: string; inService: number }[],
+): SchematicNetwork {
+  if (!facts.length) return net;
+  const byId = new Map(facts.map((f) => [f.id, f.inService]));
+  const lines = net.lines.map((l): SchematicLine => {
+    const n = byId.get(l.id);
+    return n === undefined ? l : { ...l, service: { ...l.service, vehicles: n } };
+  });
+  return { ...net, lines };
+}
+
+/**
+ * Purpose: the vehicles in service of the project's cable cars and ferries, from their saved tools, as the
+ * Tables tab counts them. Inputs: the saved plugin tools (absent: none) and the project's values.
+ */
+export function pluginVehicleFacts(
+  tools: Readonly<Record<string, SavedPluginLine>> | null | undefined,
+  prefs?: Readonly<Record<string, number>>,
+): { id: string; inService: number }[] {
+  if (!tools) return [];
+  const plugins = activePlugins();
+  return [...ropewayLines(tools, undefined, plugins, prefs), ...ferryLines(tools, undefined, plugins, prefs)];
 }
 
 /**
