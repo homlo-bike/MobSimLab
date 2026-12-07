@@ -7,10 +7,9 @@ import data from "./defaults.generated.json";
 import { paramValue } from "../costs/params";
 import type { MessageKey } from "../../i18n/messages";
 import type { PreferencesDoc } from "../../workspace/preferences";
-import { fullTiming } from "../street-lines/modes";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { vehicleById } from "../street-lines/service";
-import { lineStats } from "../street-lines/summary";
+import { streetInService } from "../street-lines/inService";
 import type { LonLat, Mode } from "../street-lines/types";
 import type {
   DepotInput,
@@ -91,9 +90,9 @@ export function lineVehicle(line: Pick<SavedStreetLine, "profile" | "vehicle">):
 /** Purpose: a line's vehicles with spares, as the cost estimate counts them (0 without a service yet). */
 export function lineFleet(line: SavedStreetLine, prefs: PreferencesDoc["values"] | undefined): number {
   if (line.view.points.length < 2) return 0;
-  const stats = lineStats(line.view, fullTiming(line.timing));
   const spare = paramValue("mode.spare_share", line.profile.mode, prefs)[1];
-  return Math.ceil(stats.vehicles * (1 + spare));
+  // A small tolerance keeps 20 × 1.15 at 23, not 24, as the cost estimate does.
+  return Math.ceil(streetInService(line, prefs) * (1 + spare) - 1e-9);
 }
 
 /** Purpose: the lines that park in a depot, with their index in the project's list. */

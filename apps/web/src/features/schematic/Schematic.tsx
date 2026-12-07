@@ -15,7 +15,8 @@ import {
   type SchematicDoc,
   useModeLabel,
 } from "./common";
-import { useLineProfile, useSchematicDetails } from "./details";
+import { pluginVehicleFacts, useLineProfile, useSchematicDetails, withPluginVehicles } from "./details";
+import type { SavedPluginLine } from "../../kits/saved";
 import { DEFAULT_LONG_RUN, defaultOrigin, LONG_RUN_CHOICES } from "./layout";
 import { LAYERS, schematicNetwork } from "./lines";
 import { type AreaDraft, NetworkMap } from "./NetworkMap";
@@ -63,6 +64,7 @@ export function Schematic({
   railway,
   streetLines,
   pluginLines = [],
+  pluginTools,
   prefs,
   doc,
   onDoc,
@@ -75,6 +77,8 @@ export function Schematic({
   railway: Network | null | undefined;
   streetLines: StreetLinesDoc | null | undefined;
   pluginLines?: readonly PluginLineInput[];
+  /** The saved plugin tools: their cable cars and ferries count vehicles as the Tables tab does. */
+  pluginTools?: Readonly<Record<string, SavedPluginLine>>;
   /** The project's preference values: how near stops must be to be one station (library's when absent). */
   prefs?: Record<string, number>;
   doc: SchematicDoc | null | undefined;
@@ -94,8 +98,12 @@ export function Schematic({
   // The plugin lines arrive as a new list on every render of the workspace: compare their content.
   const pluginJson = JSON.stringify(pluginLines);
   const base = useMemo(
-    () => schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
-    [railway, streetLines, pluginJson, prefs],
+    () =>
+      withPluginVehicles(
+        schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
+        pluginVehicleFacts(pluginTools, prefs),
+      ),
+    [railway, streetLines, pluginJson, prefs, pluginTools],
   );
   const net = useSchematicDetails(base, railway, loadRail, fetchHeights);
   // The layout saved with the project is read before laying out again (bug 14).

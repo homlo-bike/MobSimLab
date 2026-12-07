@@ -9,6 +9,7 @@ import { findMode } from "../../plugins/registry";
 import type { Level, Network, RailMode } from "../railways/types";
 import { cleanFeatures, type StationFeature } from "../stations/features";
 import { lineStats } from "../street-lines/summary";
+import { streetInService } from "../street-lines/inService";
 import { lineMode } from "../railways/serviceLines";
 import { streetLineColor, type StreetLinesDoc } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
@@ -174,6 +175,7 @@ function rawLines(
   railway: Network | null | undefined,
   streetLines: StreetLinesDoc | null | undefined,
   pluginLines: readonly PluginLineInput[],
+  prefs?: PreferencesDoc["values"],
 ): RawLine[] {
   const out: RawLine[] = [];
   if (railway?.lines?.length) {
@@ -279,7 +281,8 @@ function rawLines(
         offPeakMin: headway,
         firstMin: null,
         lastMin: null,
-        vehicles: stats ? stats.vehicles : null,
+        // Counted as Tables and the costs count them (the weekday's vehicle blocks).
+        vehicles: stats ? streetInService(l, prefs) : null,
         roundTripMin: stats ? Math.round(stats.cycleMin) : null,
         lengthKm: (l.view?.length_m ?? 0) / 2000,
       },
@@ -398,7 +401,7 @@ export function schematicNetwork(
     stations.push({ key, name, lonlat, n: 1, parts: [] });
     return add(stations.length - 1);
   };
-  for (const l of rawLines(railway, streetLines, pluginLines)) {
+  for (const l of rawLines(railway, streetLines, pluginLines, prefs)) {
     const at = l.stops.map((s) => ({
       st: stationFor(s.name, s.lonlat, s.part),
       part: s.part,

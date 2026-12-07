@@ -1544,6 +1544,7 @@ export function Workspace({
                         railway={calculated.doc}
                         streetLines={streetLines}
                         pluginLines={pluginLineList}
+                        pluginTools={pluginSaved}
                         prefs={preferences?.values}
                         doc={drawings.doc<SchematicDoc>("schematic")}
                         projectName={project.name}
@@ -1573,6 +1574,7 @@ export function Workspace({
                       railway={calculated.doc}
                       streetLines={calcStreetLines}
                       pluginLines={calcPluginLineList}
+                      pluginTools={calcPluginSaved}
                       prefs={calcPreferences?.values}
                       doc={drawings.doc<SchematicDoc>("schematic")}
                       onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
