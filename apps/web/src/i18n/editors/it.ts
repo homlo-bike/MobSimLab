@@ -378,8 +378,6 @@ export const editorsIt = {
   "rail.railsFailed": "Alcune ferrovie esistenti non sono state caricate.",
   "rail.crossingsWhereLoaded": "I passaggi a livello si trovano solo dove le strade sono caricate.",
   "rail.joinsWhereLoaded": "I nuovi binari si collegano solo dove le ferrovie esistenti sono caricate.",
-  "rail.existingWhereLoaded":
-    "I controlli rispetto alle ferrovie esistenti coprono solo le parti della mappa caricate finora: il loro numero cambia quando sposti la mappa.",
   "rail.moveMap": "Sposta la mappa per riprovare.",
   "rail.pick.clickStation": "Fai clic su una stazione per aggiungerla al servizio.",
   "rail.pick.thisStation": "Questa stazione",

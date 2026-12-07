@@ -157,6 +157,7 @@ function wrongIn(a: Appraisal): string[] {
 describe("the appraisal's numbers can be true", () => {
   const SEEDS = Array.from({ length: 150 }, (_, i) => i + 1);
 
+  // About 20 s on CI runners: the default 20 s limit failed it there.
   it("for 150 random projects", () => {
     const wrong: string[] = [];
     let noCosts = 0;
@@ -181,7 +182,7 @@ describe("the appraisal's numbers can be true", () => {
     expect(noCosts).toBeGreaterThan(5);
     expect(impossible).toBeGreaterThan(5);
     expect(wrong.slice(0, 20)).toEqual([]);
-  });
+  }, 120_000);
 
   it("the check sees a switching value below −100 % and a ratio without costs", () => {
     const a = appraise({ lines: randomLines(3), fares: null, prefs: {}, perIntl: 1, income: "UMC" }, 20);

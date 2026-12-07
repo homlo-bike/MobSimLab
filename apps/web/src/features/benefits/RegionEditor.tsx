@@ -126,7 +126,7 @@ function regionsGeoJson(regions: Region[], selected: string | null): FeatureColl
 }
 
 function ensureLayers(map: MapLibreMap) {
-  if (!map.getSource(SRC)) map.addSource(SRC, { type: "geojson", data: regionsGeoJson([], null) });
+  if (!map.getSource(SRC)) map.addSource(SRC, { type: "geojson", data: regionsGeoJson([], null) as never });
   if (!map.getLayer(FILL))
     map.addLayer({
       id: FILL,
@@ -209,14 +209,14 @@ export function RegionEditor({
 
   useEffect(() => {
     if (!map) return;
-    (map.getSource(SRC) as GeoJSONSource | undefined)?.setData(regionsGeoJson(regions, selected));
+    (map.getSource(SRC) as GeoJSONSource | undefined)?.setData(regionsGeoJson(regions, selected) as never);
   }, [map, regions, selected]);
 
   // One list while nothing is drawn, so the draft is not drawn again on every render.
   const draft = useMemo(() => (mode.kind === "draw" ? mode.points : []), [mode]);
   useEffect(() => {
     if (!map) return;
-    (map.getSource(DRAFT_SRC) as GeoJSONSource | undefined)?.setData(draftGeoJson(draft));
+    (map.getSource(DRAFT_SRC) as GeoJSONSource | undefined)?.setData(draftGeoJson(draft) as never);
   }, [map, draft]);
 
   // The OpenStreetMap areas containing a point (smallest first), for a tapped or a searched place.

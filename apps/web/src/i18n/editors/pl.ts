@@ -412,8 +412,6 @@ export const editorsPl = {
   "rail.railsFailed": "Nie udało się wczytać niektórych istniejących linii kolejowych.",
   "rail.crossingsWhereLoaded": "Przejazdy są wyszukiwane tylko tam, gdzie wczytano ulice.",
   "rail.joinsWhereLoaded": "Nowe tory łączą się tylko tam, gdzie wczytano istniejące linie kolejowe.",
-  "rail.existingWhereLoaded":
-    "Sprawdzenia względem istniejących linii kolejowych obejmują tylko dotąd wczytane części mapy: ich liczba zmienia się, gdy przesuwasz mapę.",
   "rail.moveMap": "Przesuń mapę, aby spróbować ponownie.",
   "rail.pick.clickStation": "Kliknij stację, aby dodać ją do połączenia.",
   "rail.pick.thisStation": "Ta stacja",

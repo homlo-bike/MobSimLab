@@ -1414,6 +1414,12 @@ impl<'a> Planner<'a> {
             let lines = self.lines;
             let l = &lines[li];
             let first = trips.len();
+            // A line with no service in the day has no trips: its headway pattern would be
+            // searched over an infinite headway (a first departure equal to the last one crashed
+            // the planner).
+            if l.bands.is_empty() {
+                continue;
+            }
             let mut k = [0usize; 2];
             // The pattern of the shortest headway; longer headways that are a
             // multiple of it run a subset of its slots, so the change between

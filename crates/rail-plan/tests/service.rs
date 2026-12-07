@@ -159,6 +159,30 @@ fn a_line_drawn_on_the_design_reaches_the_journey_planner() {
 }
 
 #[test]
+fn the_report_gives_the_length_along_the_track_also_for_a_line_without_trips() {
+    let out = publish_service(&topology(), &[shuttle()], "weekday").unwrap();
+    let r = &out.lines[0];
+    let km = r.stations.last().unwrap().km;
+    // Where a trip runs: its distance.
+    assert_eq!(r.length_km, Some(km));
+    // Without trips (no service in the day), the cost table still gets the length along the track,
+    // not a straight line between the terminals (Syria test, B078).
+    let none = ServiceLine {
+        first_s: 6.0 * 3600.0,
+        last_s: 6.0 * 3600.0,
+        peaks: Vec::new(),
+        ..shuttle()
+    };
+    let out = publish_service(&topology(), &[none], "weekday").unwrap();
+    let r = &out.lines[0];
+    assert_eq!(r.trips, 0, "{:?}", r.issues);
+    assert!(r.stations.is_empty());
+    // From signal to signal rather than from stop to stop: close to the trips' distance.
+    let len = r.length_km.unwrap();
+    assert!((len - km).abs() < 0.2 * km, "{len} vs {km}");
+}
+
+#[test]
 fn the_report_gives_station_distances_for_the_time_distance_graph() {
     let out = publish_service(&topology(), &[shuttle()], "weekday").unwrap();
     let r = &out.lines[0];

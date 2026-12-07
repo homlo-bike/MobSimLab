@@ -66,7 +66,7 @@ function zonesGeoJson(
 }
 
 function ensureLayers(map: MapLibreMap) {
-  if (!map.getSource(SRC)) map.addSource(SRC, { type: "geojson", data: zonesGeoJson([], null) });
+  if (!map.getSource(SRC)) map.addSource(SRC, { type: "geojson", data: zonesGeoJson([], null) as never });
   if (!map.getLayer(FILL))
     map.addLayer({
       id: FILL,
@@ -146,14 +146,16 @@ export function DemandZoneEditor({
 
   useEffect(() => {
     if (!map) return;
-    (map.getSource(SRC) as GeoJSONSource | undefined)?.setData(zonesGeoJson(zones, selected, nearest));
+    (map.getSource(SRC) as GeoJSONSource | undefined)?.setData(
+      zonesGeoJson(zones, selected, nearest) as never,
+    );
   }, [map, zones, selected, nearest]);
 
   // One list while nothing is drawn, so the draft is not drawn again on every render.
   const draft = useMemo(() => (mode.kind === "draw" ? mode.points : []), [mode]);
   useEffect(() => {
     if (!map) return;
-    (map.getSource(DRAFT_SRC) as GeoJSONSource | undefined)?.setData(draftGeoJson(draft));
+    (map.getSource(DRAFT_SRC) as GeoJSONSource | undefined)?.setData(draftGeoJson(draft) as never);
   }, [map, draft]);
 
   useEffect(() => {
