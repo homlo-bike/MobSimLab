@@ -76,4 +76,6 @@ export const mapLayersRu: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "ни у одного подходящего депо нет выездных ворот",
   "fleetHomes.layer.energy": "ни у одного подходящего депо нет места зарядки",
   "fleetHomes.layer.capacity": "все подходящие депо заполнены",
+  "fleetHomes.railNoRoom": "{name}: {count} резервных составов не помещаются на путях отстоя.",
+  "fleetHomes.layer.rail_capacity": "ни на одном пути отстоя, куда доходит линия, нет места",
 };

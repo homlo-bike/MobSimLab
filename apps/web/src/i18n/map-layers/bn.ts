@@ -76,4 +76,6 @@ export const mapLayersBn: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "কোনো উপযুক্ত ডিপোর বের হওয়ার গেট নেই",
   "fleetHomes.layer.energy": "কোনো উপযুক্ত ডিপোতে চার্জিং জায়গা নেই",
   "fleetHomes.layer.capacity": "প্রতিটি উপযুক্ত ডিপো ভরা",
+  "fleetHomes.railNoRoom": "{name}: {count}টি অতিরিক্ত ট্রেন কোনো স্টোরেজ লাইনে জায়গা পায় না।",
+  "fleetHomes.layer.rail_capacity": "লাইনটি যে স্টোরেজ লাইনে পৌঁছায় সেগুলোতে জায়গা নেই",
 };

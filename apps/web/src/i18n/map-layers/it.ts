@@ -78,4 +78,6 @@ export const mapLayersIt: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "nessun deposito adatto ha un cancello di uscita",
   "fleetHomes.layer.energy": "nessun deposito adatto ha uno stallo di ricarica",
   "fleetHomes.layer.capacity": "tutti i depositi adatti sono pieni",
+  "fleetHomes.railNoRoom": "{name}: {count} treni di riserva non trovano posto su un binario di sosta.",
+  "fleetHomes.layer.rail_capacity": "nessun binario di sosta raggiunto dalla linea ha posto",
 };

@@ -78,4 +78,6 @@ export const mapLayersPt: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "nenhuma garagem adequada tem portão de saída",
   "fleetHomes.layer.energy": "nenhuma garagem adequada tem lugar de carregamento",
   "fleetHomes.layer.capacity": "todas as garagens adequadas estão cheias",
+  "fleetHomes.railNoRoom": "{name}: {count} composições de reserva não cabem em nenhuma via de resguardo.",
+  "fleetHomes.layer.rail_capacity": "nenhuma via de resguardo que a linha alcança tem lugar",
 };

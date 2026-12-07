@@ -78,4 +78,6 @@ export const mapLayersTa: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "பொருத்தமான எந்தப் பணிமனைக்கும் வெளியேறும் வாயில் இல்லை",
   "fleetHomes.layer.energy": "பொருத்தமான எந்தப் பணிமனையிலும் மின்னேற்ற இடம் இல்லை",
   "fleetHomes.layer.capacity": "பொருத்தமான ஒவ்வொரு பணிமனையும் நிரம்பியுள்ளது",
+  "fleetHomes.railNoRoom": "{name}: {count} உதிரி ரயில்களுக்கு நிறுத்தும் தடத்தில் இடம் இல்லை.",
+  "fleetHomes.layer.rail_capacity": "வழித்தடம் அடையும் எந்த நிறுத்தும் தடத்திலும் இடம் இல்லை",
 };

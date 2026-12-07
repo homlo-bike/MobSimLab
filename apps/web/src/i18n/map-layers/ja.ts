@@ -75,4 +75,6 @@ export const mapLayersJa: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "合う車庫に出口ゲートがありません",
   "fleetHomes.layer.energy": "合う車庫に充電スペースがありません",
   "fleetHomes.layer.capacity": "合う車庫はすべて満車です",
+  "fleetHomes.railNoRoom": "{name}：予備編成 {count} 本が留置線に入りません。",
+  "fleetHomes.layer.rail_capacity": "路線が届く留置線に空きがありません",
 };

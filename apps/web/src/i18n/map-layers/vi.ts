@@ -76,4 +76,6 @@ export const mapLayersVi: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "không bãi phù hợp nào có cổng ra",
   "fleetHomes.layer.energy": "không bãi phù hợp nào có chỗ sạc",
   "fleetHomes.layer.capacity": "mọi bãi phù hợp đều đã đầy",
+  "fleetHomes.railNoRoom": "{name}: {count} đoàn tàu dự phòng không còn chỗ trên đường ray đỗ.",
+  "fleetHomes.layer.rail_capacity": "không đường ray đỗ nào mà tuyến tới được còn chỗ",
 };

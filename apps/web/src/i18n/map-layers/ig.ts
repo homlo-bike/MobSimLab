@@ -78,4 +78,6 @@ export const mapLayersIg: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "ọ dịghị ebe nchekwa kwesịrị ekwesị nwere ọnụ ụzọ ọpụpụ",
   "fleetHomes.layer.energy": "ọ dịghị ebe nchekwa kwesịrị ekwesị nwere ebe nchaji",
   "fleetHomes.layer.capacity": "ebe nchekwa niile kwesịrị ekwesị ejupụtala",
+  "fleetHomes.railNoRoom": "{name}: ụgbọ oloko nchekwa {count} enweghị ohere n'ụzọ nchekwa.",
+  "fleetHomes.layer.rail_capacity": "ọ dịghị ụzọ nchekwa ahịrị ahụ ruru nwere ohere",
 };
