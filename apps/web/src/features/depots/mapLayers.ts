@@ -132,9 +132,9 @@ export function sweptGeoJson(rings: LonLat[][]) {
 /** Purpose: add the depot sources and layers once. */
 export function ensureDepotLayers(map: MapLibreMap) {
   const L = DEPOT_LAYERS;
-  if (!map.getSource(SRC)) map.addSource(SRC, { type: "geojson", data: fc([]) });
-  if (!map.getSource(DRAFT)) map.addSource(DRAFT, { type: "geojson", data: fc([]) });
-  if (!map.getSource(SWEPT)) map.addSource(SWEPT, { type: "geojson", data: fc([]) });
+  if (!map.getSource(SRC)) map.addSource(SRC, { type: "geojson", data: fc([]) as never });
+  if (!map.getSource(DRAFT)) map.addSource(DRAFT, { type: "geojson", data: fc([]) as never });
+  if (!map.getSource(SWEPT)) map.addSource(SWEPT, { type: "geojson", data: fc([]) as never });
   const add = (spec: Parameters<MapLibreMap["addLayer"]>[0]) => {
     if (!map.getLayer(spec.id)) map.addLayer(spec);
   };

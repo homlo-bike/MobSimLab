@@ -390,8 +390,6 @@ export const editorsEn = {
   "rail.railsFailed": "Some existing railways did not load.",
   "rail.crossingsWhereLoaded": "Level crossings are only found where streets have loaded.",
   "rail.joinsWhereLoaded": "New track only joins existing railways where they have loaded.",
-  "rail.existingWhereLoaded":
-    "Checks against existing railways cover only the parts of the map loaded so far: their number changes as you move the map.",
   "rail.moveMap": "Move the map to try again.",
   "rail.pick.clickStation": "Click a station to add it to the line.",
   "rail.pick.thisStation": "This station",
@@ -1151,7 +1149,7 @@ export const editorsEn = {
   "jp.walkNote":
     "The streets round A and B could not be loaded, so walks are straight-line distance × 1.3. Defaults come from the assumption library.",
   "jp.walkStreets":
-    "Walks from A and to B follow the streets, with their slopes and the waits at signalised crossings. Walks at a change are straight-line distance × 1.3. Defaults come from the assumption library.",
+    "Walks from A and to B follow the streets, with their slopes and the waits at signalised crossings. Walks at a change follow the streets too. Defaults come from the assumption library.",
   "jp.walkStreetsLoading": "Loading the streets for the walks…",
   "jp.slopeNote":
     "Walks are timed on the slope between their two ends (Tobler's hiking function, with the terrain heights): uphill and steep downhill walks take longer.",
@@ -1562,6 +1560,9 @@ export const editorsEn = {
     "All drawn lines move together on one clock. Trains run as planned, without random delays; street line vehicles meet the traffic of the test’s first run.",
   "capacity.replay.none": "There is nothing to replay: no line ran in the period.",
   "capacity.replay.stopped": "The run stopped early, so the trains stand still from then on: {why}",
+  "capacity.planned.title": "Vehicles as planned",
+  "capacity.planned.note":
+    "No test has run yet. Every vehicle is where the timetable puts it: parked in its depot, waiting at its layover or out on its route. Trains run without delays, street line vehicles with the usual traffic.",
   "capacity.summary":
     "{period} · {trips} trips planned with margins · {out} trains in service, {reserve} in reserve",
   "capacity.importNotes": "Import notes ({n})",
@@ -1695,6 +1696,65 @@ export const editorsEn = {
   "spacing.onFootHint":
     "Calculate the walk coverage above to add the distance on foot between flagged stops.",
   "kit.savedWithProject": "The drawing is saved with the project.",
+  "suggest.open": "Suggest lines",
+  "suggest.title": "Suggest bus lines",
+  "suggest.intro":
+    "Drafts lines where many trips have no good public transport, for the buses you can run. The lines you drew stay as they are.",
+  "suggest.mode": "Mode",
+  "suggest.buses": "Buses in service",
+  "suggest.maxLines": "Most lines (0: any number)",
+  "suggest.headway": "Headway of the most frequent option (min)",
+  "suggest.walk": "Walk to a stop (m)",
+  "suggest.run": "Suggest",
+  "suggest.close": "Close",
+  "suggest.loadingDemand": "Reading the latest demand run…",
+  "suggest.loadingPeople": "Loading where people live…",
+  "suggest.computing": "Drafting lines…",
+  "suggest.fromDemand":
+    "From the demand run of {date}: trips between zones that public transport serves badly.",
+  "suggest.fromEstimate":
+    "Estimate, uncalibrated: there is no finished demand run with zone centres, so trips are spread from where people live in {area}. A demand run (Demand section) gives better drafts.",
+  "suggest.areaProject": "the project area",
+  "suggest.areaView": "the map view",
+  "suggest.noArea": "There is no area to look at: draw the project area or move the map.",
+  "suggest.tooLarge":
+    "The area is too large for an estimate (over {km} km across). Zoom in, or draw a smaller project area.",
+  "suggest.popLoading":
+    "People counts for {countries} are still downloading to the server. Try again in a few minutes.",
+  "suggest.popUnavailable":
+    "There is no population data for this area: {reason}. Import a population layer in GIS › Population.",
+  "suggest.problem.noTrips":
+    "There are no trips to serve: the demand run lists no trips that public transport serves badly, or nobody lives in the area.",
+  "suggest.problem.noCandidates":
+    "No line can be drawn: the strongest trips are shorter than {km} km, or a line along them would wind too much.",
+  "suggest.problem.fewBuses":
+    "Even the shortest draft line needs more buses than you set. Allow more buses or a longer headway.",
+  "suggest.problem.weakLines":
+    "Too little demand for a line worth running: some draft lines serve fewer than {min} trips per bus-hour and are left out.",
+  "suggest.served": "{trips} trips a weekday are already served by your lines and are left out.",
+  "suggest.kind.frequent": "Frequent lines",
+  "suggest.kind.balanced": "Balanced",
+  "suggest.kind.coverage": "Wide coverage",
+  "suggest.optionLine": "{lines} lines · every {headway} min · {buses} buses",
+  "suggest.trips":
+    "Trips served a weekday: {direct} direct, {change} with one change ({share} % of all trips)",
+  "suggest.people": "People within the walk of a stop: {people}",
+  "suggest.productivity": "{rate} trips per bus-hour · {hours} bus-hours a weekday",
+  "suggest.cost": "Operating cost about US$ {cost} a year (library rate, 2023 PPP)",
+  "suggest.show": "Show on map",
+  "suggest.shown": "On the map",
+  "suggest.addAll": "Add these lines",
+  "suggest.add": "Add",
+  "suggest.lineRow": "{km} km · {stops} stops · {buses} buses · {trips} trips",
+  "suggest.lineName": "Suggested line {n}",
+  "suggest.added":
+    "Added {n} lines, routed on the streets. Open a line to move stops and change it like any line; its route is worked out again with your street setups.",
+  "suggest.estimateNote":
+    "Lengths and buses are estimates from straight lines between stops; they are worked out on the streets once a line is routed.",
+  "suggest.routing": "Routing the added lines on the streets… {done} of {count}",
+  "suggest.notRouted":
+    "{name}: no full route was found on the streets. Open the line and move its red stops onto streets the bus may use.",
+  "suggest.checkLine": "{name}: {check}",
 } as const;
 
 /** Keys of the editor messages. */

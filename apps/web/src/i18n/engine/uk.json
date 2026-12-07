@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 стрілка: ударний шум {db} dB від {extent} до неї до {extent} після неї",
   "noise.check.switch_slow": "Стрілок: {count}; без ударного шуму нижче {speed} км/год (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 стрілка: без ударного шуму нижче {speed} км/год (CNOSSOS-EU)",
-  "noise.check.underground": "{length} під землею: шуму на поверхні немає; портали тунелів поки не моделюються",
+  "noise.check.underground": "{length} під землею: шуму на поверхні немає, крім порталів тунелів, які випромінюють шум за оціночним рівнем звуку всередині тунелю (ISO 12354-4)",
   "osm.highway.bridleway": "кінна доріжка",
   "osm.highway.busway": "автобусна магістраль",
   "osm.highway.cycleway": "велодоріжка",

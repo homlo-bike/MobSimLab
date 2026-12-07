@@ -14,6 +14,7 @@ import {
   insertPoint,
   kindOf,
   pickElement,
+  type LeadRule,
   type LocalConnection,
   stationPlaces,
   update,
@@ -103,7 +104,7 @@ export function useMapEditing({
   connLocal: (a: Anchor) => LocalConnection | null;
   finishDraft: (end: Anchor | null) => void;
   startDraft: (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => void;
-  minLead: number;
+  minLead: number | LeadRule;
   pxToM: (px: number) => number;
   /** Opens what the clicked error and warning markers are about (indexes into the view's issues) at a point. */
   showIssues: (ns: number[], at: { x: number; y: number }) => void;
@@ -165,7 +166,9 @@ export function useMapEditing({
         (hit) => {
           const now = latest.current;
           if (engine.current !== e || !now.doc) return;
-          if (!hit) return say(tNow("rail.say.clickTrackSwitch"));
+          // Never on the track being drawn, which the last build holds up to the cursor (B099).
+          if (!hit || !now.doc.tracks.some((t) => t.id === hit.track))
+            return say(tNow("rail.say.clickTrackSwitch"));
           // A turnout may sit on a curve (a curved turnout): the check judges its radius. A
           // crossover needs the two tracks straight and parallel.
           if (!hit.straight && crossover) return say(tNow("rail.say.straightOnly"));
@@ -321,7 +324,12 @@ export function useMapEditing({
             setDraft(null);
             setCursor(null);
             setTool("turnout");
-            placeSwitch(e, ll, false);
+            // The last build holds the branch up to the cursor, right under the click: build the
+            // drawing without it first, or the turnout lands on the branch (Syria retest, B099).
+            void e.build(s.doc, null, true).then(
+              () => placeSwitch(e, ll, false),
+              (err: unknown) => say(engineErrorText(err), "error"),
+            );
             return;
           }
         }

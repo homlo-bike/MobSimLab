@@ -1,0 +1,254 @@
+#!/usr/bin/env bash
+# Update a MobSimLab instance run with Docker Compose from this checkout, in one step:
+#   1. fetch the commit to run (default: the latest main) and work out its version with git describe
+#   2. build the image from exactly that commit, with its version and commit stamped in (skipped when that image
+#      already exists)
+#   3. back up the database (pg_dump, checked that it can be read back)
+#   4. switch the mobsimlab container to the new image and keep that choice in .env (MOBSIMLAB_IMAGE), so a later
+#      `docker compose up -d` stays on it
+#   5. wait until it is healthy and check that it runs the new commit and reports the right version
+# If step 4 or 5 fails, the previous image is put back and the script says so. Nothing is ever deleted.
+#
+# Usage, from the folder with compose.yaml and .env:
+#   deploy/scripts/update              the latest main
+#   deploy/scripts/update <ref>        a branch (origin/<name> or <name>), a tag (v2026.11.3-alpha) or a commit
+# Everything is written to data/updates/update-<time>.log as well as the screen, and data/updates/status names the
+# current or last update and how it ended. To start an update that keeps going when the terminal closes:
+#   nohup deploy/scripts/update >/dev/null 2>&1 &      then: tail -f "$(ls -t data/updates/*.log | head -1)"
+#
+# Settings (environment variables, all optional):
+#   MOBSIMLAB_BACKUP_DIR            where database backups go (default data/backups)
+#   MOBSIMLAB_UPDATE_BUILD_MINUTES  longest a build may take before it is stopped as stuck (default 120)
+#   MOBSIMLAB_UPDATE_HEALTH_MINUTES longest the new container may take to become healthy (default 10)
+set -euo pipefail
+
+# The whole script is one function that bash reads before running it: the update may change this file.
+main() {
+  cd "$(dirname "$0")/../.."
+  local root; root="$(pwd)"
+  local ref="${1:-origin/main}"
+  local backup_dir="${MOBSIMLAB_BACKUP_DIR:-data/backups}"
+  local build_minutes="${MOBSIMLAB_UPDATE_BUILD_MINUTES:-120}"
+  local health_minutes="${MOBSIMLAB_UPDATE_HEALTH_MINUTES:-10}"
+  local stamp; stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+
+  mkdir -p data/updates
+  LOG="$root/data/updates/update-$stamp.log"
+  STATUS="$root/data/updates/status"
+  exec > >(tee -a "$LOG") 2>&1
+
+  # One update at a time.
+  exec 9>"$root/data/updates/.lock"
+  if command -v flock >/dev/null 2>&1 && ! flock -n 9; then
+    echo "Another update is running (data/updates/status). Wait for it to finish." >&2
+    exit 1
+  fi
+
+  STEP="checking this computer"
+  SWITCHED=""
+  REASON=""
+  trap on_exit EXIT
+  status "running: $ref (log $LOG)"
+
+  step "Checking Docker, git and the running instance"
+  command -v git >/dev/null || fail "git is not installed"
+  command -v docker >/dev/null || fail "docker is not installed"
+  docker compose version >/dev/null 2>&1 || fail "docker compose is not available"
+  [ -f compose.yaml ] || fail "run this from a MobSimLab checkout (compose.yaml is missing)"
+  [ -f .env ] || fail ".env is missing: set up the instance first (README, Run it yourself)"
+  [ -n "$(docker compose ps -q --status running postgres)" ] \
+    || fail "the database container is not running: start the instance with docker compose up -d first"
+
+  step "Fetching $ref"
+  retry 3 git fetch --prune --tags origin
+  if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+    retry 3 git fetch --unshallow --tags origin
+  fi
+  local sha=""
+  for r in "$ref" "origin/$ref"; do
+    sha="$(git rev-parse --verify --quiet "$r^{commit}")" && break || sha=""
+  done
+  [ -n "$sha" ] || fail "no branch, tag or commit called $ref"
+  local short; short="$(git rev-parse --short=7 "$sha")"
+
+  # The version, as the About dialog works it out (apps/api/src/shared/buildVersion.ts).
+  local described; described="$(git describe --tags --always --match 'v*' "$sha")"
+  local want_version want_build
+  if [[ "$described" =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?)-([0-9]+)-g([0-9a-f]+)$ ]]; then
+    want_version="${BASH_REMATCH[1]}+${BASH_REMATCH[3]}"
+    want_build="${BASH_REMATCH[4]}"
+  elif [[ "$described" =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?)$ ]]; then
+    want_version="${BASH_REMATCH[1]}"
+    want_build="$described"
+  else
+    fail "$short has no release tag (v…) in its history, so its version is unknown. Fetch the tags: git fetch --tags origin"
+  fi
+
+  local name="${ref#origin/}"
+  if [[ "$sha" == "$name"* ]]; then name="commit"; fi
+  name="$(printf '%s' "$name" | tr -c 'A-Za-z0-9_.-' '-' | cut -c1-60)"
+  local image="mobsimlab:$name-$short"
+  echo "Commit $short ($described): version $want_version, build $want_build, image $image"
+
+  step "Building $image"
+  if [ "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image" 2>/dev/null)" = "$described" ]; then
+    echo "$image is already built from $short; using it."
+  else
+    local src; src="$(mktemp -d)"
+    # Exactly the commit: not this checkout's branch, and none of its local changes.
+    git archive "$sha" | tar -x -C "$src"
+    # Plain progress for the log where BuildKit's buildx plugin is there. Docker without it (the classic builder)
+    # refuses the option, which stopped the update before anything changed; its build network could not resolve
+    # github.com for the WebAssembly tools either, so it builds on the host's network (Webtop test).
+    local progress=()
+    if docker buildx version > /dev/null 2>&1; then
+      progress=(--progress=plain)
+    else
+      echo "Docker has no buildx plugin: building with the classic builder on the host's network."
+      progress=(--network host)
+    fi
+    local attempt
+    for attempt in 1 2; do
+      if run_timeout "$build_minutes" docker build ${progress[@]+"${progress[@]}"} -f "$src/deploy/Dockerfile" \
+           --build-arg MOBSIMLAB_BUILD="$described" -t "$image" "$src"; then
+        break
+      fi
+      [ "$attempt" = 2 ] && { rm -rf "$src"; fail "the build failed twice; the end of $LOG says why"; }
+      echo "The build failed (attempt $attempt); trying once more, which reuses what was already built."
+    done
+    rm -rf "$src"
+  fi
+  check_build_info "$(docker run --rm --entrypoint cat "$image" /app/api/build-info.json)" "$described" \
+    || fail "$image does not carry build $described"
+
+  step "Backing up the database"
+  mkdir -p "$backup_dir"
+  local backup="$backup_dir/mobsimlab-before-$name-$short-$stamp.dump"
+  local old_umask; old_umask="$(umask)"; umask 077
+  docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -Fc mobsimlab' > "$backup.partial" \
+    || fail "the database backup failed"
+  umask "$old_umask"
+  [ -s "$backup.partial" ] || fail "the database backup is empty"
+  docker compose exec -T postgres pg_restore --list < "$backup.partial" > /dev/null \
+    || fail "the database backup cannot be read back"
+  mv "$backup.partial" "$backup"
+  echo "Backup: $backup ($(du -h "$backup" | cut -f1))"
+
+  step "Switching to $image"
+  local cid prev
+  cid="$(docker compose ps -q mobsimlab)"
+  prev="$( [ -n "$cid" ] && docker inspect -f '{{.Config.Image}}' "$cid" || true)"
+  echo "Running before: ${prev:-nothing}"
+  # So the checkout's compose.yaml matches the running code, when this is the branch it is on.
+  if [ "$ref" = "origin/$(git branch --show-current)" ]; then
+    git merge --ff-only "$sha" || echo "Note: this checkout has commits or changes of its own, so it stays as it is."
+  fi
+  PREV_IMAGE="$prev"
+  PREV_ENV="$(env_value MOBSIMLAB_IMAGE)"
+  SWITCHED=1
+  set_env MOBSIMLAB_IMAGE "$image"
+  MOBSIMLAB_IMAGE="$image" docker compose up -d --no-build --no-deps mobsimlab
+
+  step "Waiting for $image to be healthy"
+  wait_healthy "$image" "$health_minutes" || fail "the new container did not become healthy within $health_minutes min"
+  cid="$(docker compose ps -q mobsimlab)"
+  check_build_info "$(docker exec "$cid" cat /app/api/build-info.json)" "$described" \
+    || fail "the running container does not report build $described"
+  SWITCHED=""
+  DONE=1
+
+  status "succeeded: $image, version $want_version, build $want_build ($(date -u +%H:%MZ))"
+  echo
+  echo "MobSimLab now runs $image: About shows version $want_version, build $want_build."
+  echo "Database backup: $backup"
+  echo "Reload open pages with Ctrl+Shift+R (Cmd+Shift+R on a Mac)."
+}
+
+step() { STEP="$1"; echo; echo "==> $1"; }
+status() { printf '%s\n' "$1" > "$STATUS"; }
+
+fail() { REASON="$1"; exit 1; }
+
+# Any stop before the end, by fail or by a command that failed: say where, and put the previous image back if the
+# switch had started.
+on_exit() {
+  local code=$?
+  [ -n "${DONE:-}" ] && return
+  [ -n "${STATUS:-}" ] || exit "$code"
+  local why="${REASON:-a command failed (exit $code, see above)}"
+  echo >&2
+  echo "Update stopped while $STEP: $why" >&2
+  if [ -n "${SWITCHED:-}" ]; then roll_back; fi
+  status "failed while $STEP: $why (log $LOG)"
+  exit 1
+}
+
+# Puts the previous image back after a failed switch. The database is left as it is; the backup is beside it.
+roll_back() {
+  if [ -n "${PREV_ENV:-}" ]; then set_env MOBSIMLAB_IMAGE "$PREV_ENV"; else unset_env MOBSIMLAB_IMAGE; fi
+  if [ -z "${PREV_IMAGE:-}" ]; then
+    echo "Nothing was running before, so there is nothing to go back to." >&2
+    return
+  fi
+  echo "Going back to $PREV_IMAGE" >&2
+  if MOBSIMLAB_IMAGE="$PREV_IMAGE" docker compose up -d --no-build --no-deps mobsimlab && wait_healthy "$PREV_IMAGE" 10; then
+    echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is in ${MOBSIMLAB_BACKUP_DIR:-data/backups}." >&2
+  else
+    echo "MobSimLab did not come back on $PREV_IMAGE either: see docker compose logs mobsimlab." >&2
+  fi
+}
+
+retry() {
+  local n="$1" i; shift
+  for i in $(seq 1 "$n"); do
+    "$@" && return 0
+    [ "$i" = "$n" ] && return 1
+    echo "Retrying in $((i * 10)) s: $*"; sleep $((i * 10))
+  done
+}
+
+run_timeout() {
+  local minutes="$1"; shift
+  if command -v timeout >/dev/null 2>&1; then timeout --kill-after=60 "$((minutes * 60))" "$@"; else "$@"; fi
+}
+
+# True when the build-info.json text names the expected build.
+check_build_info() {
+  printf '%s' "$1" | grep -q "\"build\":\"$2\"" && return 0
+  echo "build-info.json says: $1" >&2
+  return 1
+}
+
+# Waits until the mobsimlab container runs the given image and its health check passes.
+wait_healthy() {
+  local image="$1" minutes="$2" want_id deadline cid id health
+  want_id="$(docker image inspect -f '{{.Id}}' "$image")"
+  deadline=$(( $(date +%s) + minutes * 60 ))
+  while [ "$(date +%s)" -lt "$deadline" ]; do
+    cid="$(docker compose ps -q mobsimlab)"
+    if [ -n "$cid" ]; then
+      id="$(docker inspect -f '{{.Image}}' "$cid" 2>/dev/null || true)"
+      health="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$cid" 2>/dev/null || true)"
+      if [ "$id" = "$want_id" ] && [ "$health" = healthy ]; then echo "Healthy."; return 0; fi
+      echo "  $(date -u +%H:%M:%S) ${health:-starting}"
+    fi
+    sleep 10
+  done
+  return 1
+}
+
+env_value() { sed -n "s/^$1=//p" .env | tail -1; }
+
+set_env() {
+  cp .env "data/updates/env-before-$(date -u +%Y%m%dT%H%M%SZ)"
+  if grep -q "^$1=" .env; then
+    sed -i.tmp "s|^$1=.*|$1=$2|" .env && rm -f .env.tmp
+  else
+    printf '\n# Set by deploy/scripts/update: the image this instance runs. Remove it to run the release in MOBSIMLAB_VERSION.\n%s=%s\n' "$1" "$2" >> .env
+  fi
+}
+
+unset_env() { sed -i.tmp "/^$1=/d" .env && rm -f .env.tmp; }
+
+main "$@"
+exit

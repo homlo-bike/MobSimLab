@@ -371,8 +371,6 @@ export const editorsHa = {
   "rail.railsFailed": "Wasu dogon da ake da su ba su loda ba.",
   "rail.crossingsWhereLoaded": "Ana samun mahaɗa ne kawai inda tituna suka loda.",
   "rail.joinsWhereLoaded": "Sabon dogo yana haɗuwa da dogon da ake da su ne kawai inda suka loda.",
-  "rail.existingWhereLoaded":
-    "Binciken da ake yi da layukan dogo da ke akwai yana shafar sassan taswirar da aka loda zuwa yanzu kawai: adadinsu yana canzawa idan ka motsa taswirar.",
   "rail.moveMap": "Matsar da taswira don sake gwadawa.",
   "rail.pick.clickStation": "Danna tasha don ƙara ta a layin.",
   "rail.pick.thisStation": "Wannan tashar",
@@ -1132,7 +1130,7 @@ export const editorsHa = {
   "jp.walkNote":
     "Ba a iya loda titunan da ke kewaye da A da B ba, don haka tafiyar ƙafa ita ce nisan layi madaidaici × 1.3. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
   "jp.walkStreets":
-    "Tafiyar ƙafa daga A da zuwa B tana bin tituna, tare da gangarensu da jira a mashigan da ke da fitilun zirga-zirga. Tafiyar ƙafa wajen sauya abin hawa ita ce nisan layi madaidaici × 1.3. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
+    "Tafiyar ƙafa daga A da zuwa B tana bin tituna, tare da gangarensu da jira a mashigan da ke da fitilun zirga-zirga. Tafiyar ƙafa wajen sauya abin hawa ma tana bin tituna. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
   "jp.walkStreetsLoading": "Ana loda tituna don tafiyar ƙafa…",
   "jp.slopeNote":
     "Ana lissafa lokacin tafiya a kan gangaren da ke tsakanin ƙarshensa biyu (tsarin tafiyar Tobler tare da tsawon ƙasa): hawa da sauka mai tsauri suna ɗaukar lokaci fiye.",
@@ -1552,6 +1550,9 @@ export const editorsHa = {
   "capacity.replay.none": "Babu abin da za a sake kunnawa: babu layin da ya yi aiki a wannan lokaci.",
   "capacity.replay.stopped":
     "Zagayen ya tsaya da wuri, don haka jiragen ƙasa suna tsaye tun daga lokacin: {why}",
+  "capacity.planned.title": "Motoci kamar yadda aka tsara",
+  "capacity.planned.note":
+    "Har yanzu ba a gudanar da gwaji ba. Kowace mota tana inda jadawali ya sanya ta: a tsaye a ma'ajiyarta, tana jira a tasha ta ƙarshe ko a kan hanyarta. Jiragen ƙasa suna tafiya ba tare da jinkiri ba, motocin layukan titi tare da cunkoson da aka saba.",
   "capacity.summary":
     "{period} · an tsara tafiye-tafiye {trips} da rata · jirage {out} suna aiki, {reserve} a ajiye",
   "capacity.importNotes": "Bayanan shigo da ({n})",
@@ -1702,4 +1703,63 @@ export const editorsHa = {
   "rail.landToBuy": "Yana buƙatar sayen ƙasa",
   "rail.landToBuyHint":
     "Dogon yana wucewa a wajen hanyoyin jama'a: teburan kuɗi suna ƙara ƙasar da ke gefensa (ba a cikin rami ko kan gada ba) da ƙarƙashin tashoshin da yake kaiwa a saman ƙasa, tare da diyya ga gine-gine.",
+  "suggest.open": "Ba da shawarar hanyoyi",
+  "suggest.title": "Ba da shawarar hanyoyin bas",
+  "suggest.intro":
+    "Yana zana zanen hanyoyi inda tafiye-tafiye da yawa ba su da kyakkyawan sufurin jama'a, gwargwadon motocin bas da za ka iya gudanarwa. Hanyoyin da ka zana suna nan yadda suke.",
+  "suggest.mode": "Nau'in sufuri",
+  "suggest.buses": "Motocin bas da ke aiki",
+  "suggest.maxLines": "Mafi yawan hanyoyi (0: babu iyaka)",
+  "suggest.headway": "Tazarar zabin da ya fi yawan zuwa (minti)",
+  "suggest.walk": "Tafiya zuwa tasha (m)",
+  "suggest.run": "Ba da shawara",
+  "suggest.close": "Rufe",
+  "suggest.loadingDemand": "Ana karanta sabon aikin buƙata…",
+  "suggest.loadingPeople": "Ana loda inda mutane ke zaune…",
+  "suggest.computing": "Ana zana zanen hanyoyi…",
+  "suggest.fromDemand":
+    "Daga aikin buƙata na {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
+  "suggest.fromEstimate":
+    "Kiyasi, ba a daidaita ba: babu kammalallen aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Aikin buƙata (sashen Buƙata) yana ba da kyawawan zane.",
+  "suggest.areaProject": "yankin aikin",
+  "suggest.areaView": "kallon taswira",
+  "suggest.noArea": "Babu yankin da za a duba: zana yankin aikin ko matsar da taswira.",
+  "suggest.tooLarge":
+    "Yankin ya yi girma da yawa don kiyasi (fadinsa ya wuce km {km}). Kusanta ko zana ƙaramin yankin aiki.",
+  "suggest.popLoading":
+    "Bayanan yawan jama'a na {countries} har yanzu ana saukewa zuwa sabar. Sake gwadawa bayan 'yan mintoci.",
+  "suggest.popUnavailable":
+    "Babu bayanan yawan jama'a ga wannan yankin: {reason}. Shigo da layin yawan jama'a a GIS › Yawan jama'a.",
+  "suggest.problem.noTrips":
+    "Babu tafiye-tafiyen da za a yi wa hidima: aikin buƙata bai lissafa tafiye-tafiyen da sufurin jama'a ke yi musu mummunan hidima ba, ko babu wanda ke zaune a yankin.",
+  "suggest.problem.noCandidates":
+    "Ba za a iya zana kowace hanya ba: tafiye-tafiye mafi ƙarfi sun gajarta da km {km}, ko hanya a gefensu za ta yi karkata da yawa.",
+  "suggest.problem.fewBuses":
+    "Ko da mafi gajeren zanen hanya yana bukatar motoci fiye da yadda ka saita. Ba da izinin ƙarin motoci ko tazara mafi tsawo.",
+  "suggest.problem.weakLines":
+    "Buƙata ta yi kaɗan ga hanyar da ta cancanta: wasu zanen hanyoyi suna yi wa ƙasa da tafiye-tafiye {min} a kowace awa-bas hidima, an bar su.",
+  "suggest.served": "Hanyoyinka sun riga sun yi wa tafiye-tafiye {trips} a ranar aiki hidima; an bar su.",
+  "suggest.kind.frequent": "Hanyoyi masu yawan zuwa",
+  "suggest.kind.balanced": "Daidaitacce",
+  "suggest.kind.coverage": "Faɗin isa",
+  "suggest.optionLine": "Hanyoyi {lines} · kowane minti {headway} · motoci {buses}",
+  "suggest.trips":
+    "Tafiye-tafiyen da aka yi wa hidima a ranar aiki: {direct} kai tsaye, {change} da canji ɗaya ({share} % na duk tafiye-tafiye)",
+  "suggest.people": "Mutane a nisan tafiya da ƙafa daga tasha: {people}",
+  "suggest.productivity": "Tafiye-tafiye {rate} a kowace awa-bas · awa-bas {hours} a ranar aiki",
+  "suggest.cost": "Kuɗin gudanarwa kusan US$ {cost} a shekara (farashin ɗakin karatu, PPP 2023)",
+  "suggest.show": "Nuna a taswira",
+  "suggest.shown": "A taswira",
+  "suggest.addAll": "Ƙara waɗannan hanyoyin",
+  "suggest.add": "Ƙara",
+  "suggest.lineRow": "km {km} · tashoshi {stops} · motoci {buses} · tafiye-tafiye {trips}",
+  "suggest.lineName": "Hanyar da aka ba da shawara {n}",
+  "suggest.added":
+    "An ƙara hanyoyi {n} kuma an bi da su a tituna. Buɗe hanya don matsar da tashoshi ka canza ta kamar kowace hanya; ana sake lissafa hanyarta da saitunan titunanka.",
+  "suggest.estimateNote":
+    "Tsawo da motoci kiyasi ne da layukan miƙe tsakanin tashoshi; ana lissafa su a tituna da zarar an bi da hanya.",
+  "suggest.routing": "Ana bi da hanyoyin da aka ƙara a tituna… {done} cikin {count}",
+  "suggest.notRouted":
+    "{name}: ba a sami cikakkiyar hanya a tituna ba. Buɗe hanyar ka matsar da jajayen tashoshinta zuwa titunan da bas zai iya bi.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

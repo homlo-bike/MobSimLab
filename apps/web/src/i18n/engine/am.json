@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 መቀየሪያ፦ የግጭት ጫጫታ {db} dB ከእያንዳንዱ {extent} በፊት እስከ {extent} በኋላ",
   "noise.check.switch_slow": "{count} መቀየሪያዎች፦ ከ{speed} ኪሜ/ሰ በታች የግጭት ጫጫታ የለም (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 መቀየሪያ፦ ከ{speed} ኪሜ/ሰ በታች የግጭት ጫጫታ የለም (CNOSSOS-EU)",
-  "noise.check.underground": "{length} ከመሬት በታች፦ በላይኛው ገጽ ላይ ጫጫታ የለም፤ የዋሻ መግቢያዎች ገና አልተቀረጹም",
+  "noise.check.underground": "{length} ከመሬት በታች፦ ከዋሻ መግቢያዎች በስተቀር በላይኛው ገጽ ላይ ጫጫታ የለም፤ መግቢያዎቹ በዋሻው ውስጥ ካለው ግምታዊ የድምፅ መጠን ይወጣሉ (ISO 12354-4)",
   "osm.highway.bridleway": "የፈረስ መንገድ",
   "osm.highway.busway": "የአውቶቡስ መንገድ",
   "osm.highway.cycleway": "የብስክሌት መንገድ",

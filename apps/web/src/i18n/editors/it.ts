@@ -378,8 +378,6 @@ export const editorsIt = {
   "rail.railsFailed": "Alcune ferrovie esistenti non sono state caricate.",
   "rail.crossingsWhereLoaded": "I passaggi a livello si trovano solo dove le strade sono caricate.",
   "rail.joinsWhereLoaded": "I nuovi binari si collegano solo dove le ferrovie esistenti sono caricate.",
-  "rail.existingWhereLoaded":
-    "I controlli rispetto alle ferrovie esistenti coprono solo le parti della mappa caricate finora: il loro numero cambia quando sposti la mappa.",
   "rail.moveMap": "Sposta la mappa per riprovare.",
   "rail.pick.clickStation": "Fai clic su una stazione per aggiungerla al servizio.",
   "rail.pick.thisStation": "Questa stazione",
@@ -1146,7 +1144,7 @@ export const editorsIt = {
   "jp.walkNote":
     "Non è stato possibile caricare le strade intorno ad A e B, quindi i tratti a piedi sono la distanza in linea d'aria × 1,3. I valori predefiniti provengono dalla libreria delle ipotesi.",
   "jp.walkStreets":
-    "I tratti a piedi da A e verso B seguono le strade, con le loro pendenze e le attese agli attraversamenti semaforizzati. I tratti a piedi a un cambio sono la distanza in linea d'aria × 1,3. I valori predefiniti provengono dalla libreria delle ipotesi.",
+    "I tratti a piedi da A e verso B seguono le strade, con le loro pendenze e le attese agli attraversamenti semaforizzati. Anche i tratti a piedi a un cambio seguono le strade. I valori predefiniti provengono dalla libreria delle ipotesi.",
   "jp.walkStreetsLoading": "Caricamento delle strade per i tratti a piedi…",
   "jp.slopeNote":
     "I tratti a piedi sono calcolati sulla pendenza tra i due estremi (funzione escursionistica di Tobler con le quote del terreno): in salita e in forte discesa richiedono più tempo.",
@@ -1569,6 +1567,9 @@ export const editorsIt = {
   "capacity.replay.none": "Non c’è nulla da riprodurre: nessuna linea ha circolato nel periodo.",
   "capacity.replay.stopped":
     "L’esecuzione si è fermata prima, quindi da quel momento i treni restano fermi: {why}",
+  "capacity.planned.title": "Veicoli come da programma",
+  "capacity.planned.note":
+    "Non è ancora stato eseguito alcun test. Ogni veicolo è dove lo mette l’orario: parcheggiato nel deposito, in sosta al capolinea o lungo il percorso. I treni viaggiano senza ritardi, i veicoli delle linee stradali con il traffico abituale.",
   "capacity.summary":
     "{period} · {trips} corse pianificate con margini · {out} treni in servizio, {reserve} di riserva",
   "capacity.importNotes": "Note di importazione ({n})",
@@ -1718,4 +1719,63 @@ export const editorsIt = {
   "rail.landToBuy": "Richiede acquisto di terreno",
   "rail.landToBuyHint":
     "Il binario corre fuori dalle strade pubbliche: le tabelle dei costi aggiungono il terreno lungo di esso (non in galleria né sui ponti) e sotto le stazioni che raggiunge in superficie, con l’indennizzo per i fabbricati.",
+  "suggest.open": "Suggerisci linee",
+  "suggest.title": "Suggerisci linee di autobus",
+  "suggest.intro":
+    "Abbozza linee dove molti spostamenti non hanno un buon trasporto pubblico, per gli autobus che puoi impiegare. Le linee che hai disegnato restano come sono.",
+  "suggest.mode": "Modo",
+  "suggest.buses": "Autobus in servizio",
+  "suggest.maxLines": "Linee al massimo (0: senza limite)",
+  "suggest.headway": "Frequenza dell'opzione più frequente (min)",
+  "suggest.walk": "Cammino fino a una fermata (m)",
+  "suggest.run": "Suggerisci",
+  "suggest.close": "Chiudi",
+  "suggest.loadingDemand": "Lettura dell'ultima simulazione della domanda…",
+  "suggest.loadingPeople": "Caricamento di dove vivono le persone…",
+  "suggest.computing": "Abbozzo delle linee…",
+  "suggest.fromDemand":
+    "Dalla simulazione della domanda del {date}: spostamenti tra zone serviti male dal trasporto pubblico.",
+  "suggest.fromEstimate":
+    "Stima non calibrata: non c'è una simulazione della domanda conclusa con i centri delle zone, quindi gli spostamenti sono distribuiti da dove vivono le persone in {area}. Una simulazione della domanda (sezione Domanda) dà abbozzi migliori.",
+  "suggest.areaProject": "l'area del progetto",
+  "suggest.areaView": "la vista della mappa",
+  "suggest.noArea": "Non c'è un'area da esaminare: disegna l'area del progetto o sposta la mappa.",
+  "suggest.tooLarge":
+    "L'area è troppo grande per una stima (oltre {km} km di larghezza). Ingrandisci o disegna un'area di progetto più piccola.",
+  "suggest.popLoading":
+    "I dati di popolazione per {countries} si stanno ancora scaricando sul server. Riprova tra qualche minuto.",
+  "suggest.popUnavailable":
+    "Non ci sono dati di popolazione per quest'area: {reason}. Importa un livello di popolazione in GIS › Popolazione.",
+  "suggest.problem.noTrips":
+    "Non ci sono spostamenti da servire: la simulazione della domanda non elenca spostamenti serviti male dal trasporto pubblico, oppure nell'area non vive nessuno.",
+  "suggest.problem.noCandidates":
+    "Non si può disegnare alcuna linea: gli spostamenti più forti sono più corti di {km} km, oppure una linea lungo di essi sarebbe troppo tortuosa.",
+  "suggest.problem.fewBuses":
+    "Anche la linea abbozzata più corta richiede più autobus di quelli impostati. Consenti più autobus o una frequenza più lunga.",
+  "suggest.problem.weakLines":
+    "Domanda troppo bassa per una linea che valga la pena: alcune linee abbozzate servono meno di {min} spostamenti per ora-autobus e sono escluse.",
+  "suggest.served": "{trips} spostamenti per giorno feriale sono già serviti dalle tue linee e sono esclusi.",
+  "suggest.kind.frequent": "Linee frequenti",
+  "suggest.kind.balanced": "Bilanciata",
+  "suggest.kind.coverage": "Ampia copertura",
+  "suggest.optionLine": "{lines} linee · ogni {headway} min · {buses} autobus",
+  "suggest.trips":
+    "Spostamenti serviti per giorno feriale: {direct} diretti, {change} con un cambio ({share} % di tutti gli spostamenti)",
+  "suggest.people": "Persone a distanza a piedi da una fermata: {people}",
+  "suggest.productivity": "{rate} spostamenti per ora-autobus · {hours} ore-autobus per giorno feriale",
+  "suggest.cost": "Costo di esercizio di circa {cost} US$ l'anno (tariffa della libreria, PPA 2023)",
+  "suggest.show": "Mostra sulla mappa",
+  "suggest.shown": "Sulla mappa",
+  "suggest.addAll": "Aggiungi queste linee",
+  "suggest.add": "Aggiungi",
+  "suggest.lineRow": "{km} km · {stops} fermate · {buses} autobus · {trips} spostamenti",
+  "suggest.lineName": "Linea suggerita {n}",
+  "suggest.added":
+    "Aggiunte {n} linee, tracciate sulle strade. Apri una linea per spostare le fermate e modificarla come qualsiasi linea; il percorso viene ricalcolato con le tue configurazioni stradali.",
+  "suggest.estimateNote":
+    "Lunghezze e autobus sono stime con tratti rettilinei tra le fermate; vengono calcolati sulle strade quando la linea viene tracciata.",
+  "suggest.routing": "Tracciamento delle linee aggiunte sulle strade… {done} di {count}",
+  "suggest.notRouted":
+    "{name}: non è stato trovato un percorso completo sulle strade. Apri la linea e sposta le fermate rosse su strade che l'autobus può percorrere.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

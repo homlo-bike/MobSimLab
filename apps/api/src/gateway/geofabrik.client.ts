@@ -151,6 +151,23 @@ export function regionsCovering(
   return [...out.values()];
 }
 
+/** Codes of a connection that could not be made at all (refused, no route, no such host). */
+const UNREACHABLE = new Set(["ECONNREFUSED", "EHOSTUNREACH", "ENETUNREACH", "ENOTFOUND", "EAI_AGAIN"]);
+
+/** Purpose: the code of a connection that could not be made, from fetch's error or its causes; else null. */
+function unreachableCode(e: unknown): string | null {
+  for (let c: unknown = e, depth = 0; c && depth < 4; depth++) {
+    const o = c as { code?: unknown; errors?: unknown[]; cause?: unknown };
+    if (typeof o.code === "string" && UNREACHABLE.has(o.code)) return o.code;
+    for (const x of o.errors ?? []) {
+      const code = (x as { code?: unknown })?.code;
+      if (typeof code === "string" && UNREACHABLE.has(code)) return code;
+    }
+    c = o.cause;
+  }
+  return null;
+}
+
 /**
  * Purpose: why a request failed, with the network's own code: Node says only "fetch failed" and keeps the
  * cause (ECONNREFUSED, ENETUNREACH…) apart.
@@ -302,6 +319,16 @@ export class GeofabrikClient {
     } catch (e) {
       if (e instanceof GeofabrikError) throw e;
       if (signal?.aborted) throw new GeofabrikError("Download cancelled", 499);
+      // The connection could not be made at all: the server's network, not Geofabrik (Syria test: the app's
+      // container was refused while the host reached Geofabrik).
+      const code = ctrl.signal.aborted ? null : unreachableCode(e);
+      if (code)
+        throw new GeofabrikError(
+          `Geofabrik (${new URL(url).host}) cannot be reached from this server (${code}). Check the server's ` +
+            "network: a container may have no route to the internet although its host has one. An area of up to " +
+            "400 km² is read from Overpass instead.",
+          503,
+        );
       throw new GeofabrikError(
         ctrl.signal.aborted ? "Geofabrik did not answer in time" : `Geofabrik is unreachable: ${reason(e)}`,
         ctrl.signal.aborted ? 504 : 502,

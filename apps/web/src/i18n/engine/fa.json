@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 سوزن: صدای ضربه {db} dB از {extent} پیش تا {extent} پس از آن",
   "noise.check.switch_slow": "{count} سوزن: زیر {speed} km/h صدای ضربه نیست (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 سوزن: زیر {speed} km/h صدای ضربه نیست (CNOSSOS-EU)",
-  "noise.check.underground": "{length} زیرزمینی: در سطح زمین صدایی نیست؛ دهانه‌های تونل هنوز مدل نمی‌شوند",
+  "noise.check.underground": "{length} زیرزمینی: در سطح زمین صدایی نیست جز در دهانه‌های تونل، که از تراز صوتی برآوردشده درون تونل تابش می‌کنند (ISO 12354-4)",
   "osm.highway.bridleway": "مسیر سواره‌رو اسب",
   "osm.highway.busway": "خط ویژه اتوبوس",
   "osm.highway.cycleway": "مسیر دوچرخه",

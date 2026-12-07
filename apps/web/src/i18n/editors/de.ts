@@ -381,8 +381,6 @@ export const editorsDe = {
   "rail.crossingsWhereLoaded": "Bahnübergänge werden nur dort gefunden, wo Straßen geladen sind.",
   "rail.joinsWhereLoaded":
     "Neues Gleis wird nur dort an bestehende Bahnen angeschlossen, wo sie geladen sind.",
-  "rail.existingWhereLoaded":
-    "Die Prüfungen gegen bestehende Bahnstrecken umfassen nur die bisher geladenen Teile der Karte: Ihre Zahl ändert sich, wenn Sie die Karte verschieben.",
   "rail.moveMap": "Verschieben Sie die Karte, um es erneut zu versuchen.",
   "rail.pick.clickStation": "Klicken Sie auf eine Station, um sie der Linie hinzuzufügen.",
   "rail.pick.thisStation": "Diese Station",
@@ -1159,7 +1157,7 @@ export const editorsDe = {
   "jp.walkNote":
     "Die Straßen um A und B konnten nicht geladen werden, daher sind Fußwege Luftlinie × 1,3. Die Standardwerte stammen aus der Annahmenbibliothek.",
   "jp.walkStreets":
-    "Fußwege ab A und nach B folgen den Straßen, mit ihren Steigungen und den Wartezeiten an Ampelübergängen. Fußwege beim Umsteigen sind Luftlinie × 1,3. Die Standardwerte stammen aus der Annahmenbibliothek.",
+    "Fußwege ab A und nach B folgen den Straßen, mit ihren Steigungen und den Wartezeiten an Ampelübergängen. Auch Fußwege beim Umsteigen folgen den Straßen. Die Standardwerte stammen aus der Annahmenbibliothek.",
   "jp.walkStreetsLoading": "Straßen für die Fußwege werden geladen…",
   "jp.slopeNote":
     "Fußwege werden auf der Steigung zwischen ihren beiden Enden berechnet (Wanderfunktion nach Tobler mit den Geländehöhen): bergauf und steil bergab dauern sie länger.",
@@ -1583,6 +1581,9 @@ export const editorsDe = {
   "capacity.replay.none": "Es gibt nichts wiederzugeben: Im Zeitraum ist keine Linie gefahren.",
   "capacity.replay.stopped":
     "Der Lauf wurde vorzeitig angehalten, daher stehen die Züge ab dann still: {why}",
+  "capacity.planned.title": "Fahrzeuge nach Plan",
+  "capacity.planned.note":
+    "Es ist noch kein Test gelaufen. Jedes Fahrzeug ist dort, wo der Fahrplan es vorsieht: im Depot abgestellt, in der Wendezeit wartend oder auf seiner Strecke. Züge fahren ohne Verspätungen, Busse mit dem üblichen Verkehr.",
   "capacity.summary":
     "{period} · {trips} Fahrten mit Reserven geplant · {out} Züge im Einsatz, {reserve} in Reserve",
   "capacity.importNotes": "Import-Hinweise ({n})",
@@ -1731,4 +1732,64 @@ export const editorsDe = {
   "rail.landToBuy": "Grunderwerb nötig",
   "rail.landToBuyHint":
     "Das Gleis verläuft außerhalb öffentlicher Straßen: Die Kostentabellen addieren den Grund entlang des Gleises (nicht in Tunneln oder auf Brücken) und unter den oberirdischen Stationen, die es erreicht, samt Entschädigung für Gebäude.",
+  "suggest.open": "Linien vorschlagen",
+  "suggest.title": "Buslinien vorschlagen",
+  "suggest.intro":
+    "Entwirft Linien, wo viele Fahrten keinen guten öffentlichen Verkehr haben, für die Busse, die Sie einsetzen können. Ihre gezeichneten Linien bleiben, wie sie sind.",
+  "suggest.mode": "Verkehrsmittel",
+  "suggest.buses": "Busse im Einsatz",
+  "suggest.maxLines": "Höchstens so viele Linien (0: beliebig viele)",
+  "suggest.headway": "Takt der häufigsten Variante (min)",
+  "suggest.walk": "Fußweg zur Haltestelle (m)",
+  "suggest.run": "Vorschlagen",
+  "suggest.close": "Schließen",
+  "suggest.loadingDemand": "Letzten Nachfragelauf lesen…",
+  "suggest.loadingPeople": "Wohnorte laden…",
+  "suggest.computing": "Linien entwerfen…",
+  "suggest.fromDemand":
+    "Aus dem Nachfragelauf vom {date}: Fahrten zwischen Zonen, die der öffentliche Verkehr schlecht bedient.",
+  "suggest.fromEstimate":
+    "Schätzung, nicht kalibriert: Es gibt keinen fertigen Nachfragelauf mit Zonenmittelpunkten, daher werden die Fahrten aus den Wohnorten in {area} verteilt. Ein Nachfragelauf (Bereich Nachfrage) gibt bessere Entwürfe.",
+  "suggest.areaProject": "dem Projektgebiet",
+  "suggest.areaView": "der Kartenansicht",
+  "suggest.noArea":
+    "Es gibt kein Gebiet zum Betrachten: Zeichnen Sie das Projektgebiet oder bewegen Sie die Karte.",
+  "suggest.tooLarge":
+    "Das Gebiet ist für eine Schätzung zu groß (über {km} km breit). Zoomen Sie hinein oder zeichnen Sie ein kleineres Projektgebiet.",
+  "suggest.popLoading":
+    "Die Einwohnerzahlen für {countries} werden noch auf den Server geladen. Versuchen Sie es in einigen Minuten erneut.",
+  "suggest.popUnavailable":
+    "Für dieses Gebiet gibt es keine Bevölkerungsdaten: {reason}. Importieren Sie eine Bevölkerungsebene unter GIS › Bevölkerung.",
+  "suggest.problem.noTrips":
+    "Es gibt keine Fahrten zu bedienen: Der Nachfragelauf nennt keine Fahrten, die der öffentliche Verkehr schlecht bedient, oder im Gebiet wohnt niemand.",
+  "suggest.problem.noCandidates":
+    "Es lässt sich keine Linie zeichnen: Die stärksten Fahrten sind kürzer als {km} km, oder eine Linie entlang ihnen wäre zu umwegig.",
+  "suggest.problem.fewBuses":
+    "Selbst die kürzeste Entwurfslinie braucht mehr Busse als eingestellt. Erlauben Sie mehr Busse oder einen längeren Takt.",
+  "suggest.problem.weakLines":
+    "Zu wenig Nachfrage für eine lohnende Linie: Einige Entwurfslinien bedienen weniger als {min} Fahrten je Busstunde und bleiben weg.",
+  "suggest.served": "{trips} Fahrten je Werktag bedienen Ihre Linien schon; sie bleiben außen vor.",
+  "suggest.kind.frequent": "Häufige Linien",
+  "suggest.kind.balanced": "Ausgewogen",
+  "suggest.kind.coverage": "Breite Abdeckung",
+  "suggest.optionLine": "{lines} Linien · alle {headway} min · {buses} Busse",
+  "suggest.trips":
+    "Bediente Fahrten je Werktag: {direct} direkt, {change} mit einem Umstieg ({share} % aller Fahrten)",
+  "suggest.people": "Menschen in Gehweite einer Haltestelle: {people}",
+  "suggest.productivity": "{rate} Fahrten je Busstunde · {hours} Busstunden je Werktag",
+  "suggest.cost": "Betriebskosten etwa {cost} US$ im Jahr (Bibliothekssatz, KKP 2023)",
+  "suggest.show": "Auf der Karte zeigen",
+  "suggest.shown": "Auf der Karte",
+  "suggest.addAll": "Diese Linien hinzufügen",
+  "suggest.add": "Hinzufügen",
+  "suggest.lineRow": "{km} km · {stops} Haltestellen · {buses} Busse · {trips} Fahrten",
+  "suggest.lineName": "Vorgeschlagene Linie {n}",
+  "suggest.added":
+    "{n} Linien hinzugefügt und auf den Straßen geroutet. Öffnen Sie eine Linie, um Haltestellen zu verschieben und sie wie jede Linie zu ändern; ihre Route wird mit Ihren Straßeneinstellungen neu ermittelt.",
+  "suggest.estimateNote":
+    "Längen und Busse sind Schätzungen aus geraden Strecken zwischen den Haltestellen; sie werden auf den Straßen ermittelt, sobald eine Linie geroutet ist.",
+  "suggest.routing": "Hinzugefügte Linien auf den Straßen routen… {done} von {count}",
+  "suggest.notRouted":
+    "{name}: Auf den Straßen wurde keine vollständige Route gefunden. Öffnen Sie die Linie und verschieben Sie ihre roten Haltestellen auf Straßen, die der Bus befahren darf.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

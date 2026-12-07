@@ -83,15 +83,22 @@ fn high_speed_trains_get_the_one_terminal_platform_first() {
     assert!(trips(&p, 1) >= 8, "high-speed trips {}", trips(&p, 1));
     assert!(trips(&p, 0) > 0);
 
-    // Ranked alike, the trains are planned in order of departure as before: the regional trains,
-    // leaving first, take the platform.
+    // Ranked alike, no line is left without trains: in order of departure the regional trains,
+    // leaving first, took the platform from every high-speed train, and of the orders tried the
+    // plan that serves both lines is kept (Syria N1 retest, B092). The ranks still run more.
     let alike: Vec<LineSpec> = specs
         .iter()
         .cloned()
         .map(|s| LineSpec { priority: 2, ..s })
         .collect();
     let same = plan(&m, &alike, &PlanParams::default()).unwrap();
-    assert!(trips(&same, 1) < trips(&p, 1));
+    assert!(
+        trips(&same, 0) > 0 && trips(&same, 1) > 0,
+        "{} {}",
+        trips(&same, 0),
+        trips(&same, 1)
+    );
+    assert!(trips(&same, 0) + trips(&same, 1) <= trips(&p, 0) + trips(&p, 1));
 }
 
 #[test]

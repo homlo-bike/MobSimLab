@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Vervoerwijzekeuze: minuten om naar en van de auto te gaan en te parkeren, per autoverplaatsing",
     "demand.transit.access_factor": "Openbaar vervoer: langste looproute naar of van een halte, als veelvoud van het invloedsgebied van de modus",
     "demand.transit.transfer_max_m": "Openbaar vervoer: langste looproute tussen twee haltes om over te stappen",
+    "demand.transit.unserved_time_ratio": "Resultaten: een paar als slecht bediend tonen als het ov meer dan zoveel keer de autotijd nodig heeft",
     "demand.cycle.factor.track": "Invloedsgebied: een meter op een vrijliggend fietspad telt als dit deel van een meter op een gewone straat",
     "demand.cycle.factor.lane": "Invloedsgebied: een meter op een geschilderde fietsstrook telt als dit deel van een meter op een gewone straat",
     "demand.cycle.factor.busy_road": "Invloedsgebied: een meter op een hoofdweg zonder fietsstrook telt als dit deel van een meter op een gewone straat",
@@ -467,7 +468,13 @@
     "noise.tram_embedded_track_db": "Tram op ingegoten spoor in de straat: toegevoegd aan het spoordeel van het rolgeluid",
     "noise.cable_car_tower_lw_db": "Kabelbaanmast: geluidsvermogen als cabines over de rollenbatterijen gaan",
     "noise.cable_car_station_lw_db": "Kabelbaanstation: geluidsvermogen van aandrijving, aandrijfschijf en cabinebehandeling",
+    "noise.tunnel_diffusivity_db": "Tunnelmond: diffusiteitsterm van het geluid in de opening",
+    "noise.tunnel_wall_absorption": "Tunnelmond: gemiddelde geluidsabsorptiecoëfficiënt van tunnelwanden, spoor en voertuigen",
+    "noise.tunnel_opening_width_m": "Tunnelmond: breedte van de opening",
+    "noise.tunnel_opening_height_m": "Tunnelmond: hoogte van de opening",
     "noise.ferry_cruise_lw_db": "Veerboot op kruissnelheid: geluidsvermogen",
+    "noise.ferry_cruise_speed_slope_db": "Veerboot onderweg: stijging van het geluidvermogen met de snelheid (dB per tienvoudige snelheid)",
+    "noise.ferry_cruise_reference_speed_ms": "Veerboot onderweg: snelheid waarvoor het geluidvermogen geldt",
     "noise.ferry_berth_lw_db": "Veerboot aan de aanlegplaats: geluidsvermogen van motoren, hulpmotoren en klep",
     "noise.ferry_source_height_m": "Bronhoogte van de veerboot boven het water (schoorsteen, inlaten van de machinekamer, ventilatie)",
     "cost.civil.at_grade_per_km": "Civiele werken op straatniveau of op eigen baan, dubbelspoor",
@@ -679,7 +686,15 @@
     "benefit.ridership.frequency_elasticity": "Reizigers: frequentie-elasticiteit (verandering in de reizigers van een lijn bij een verandering in haar vertrekken)",
     "cost.land.width_double_m": "Aankoop van grond en vastgoed: breedte van de gekochte grond langs een dubbelspoor",
     "cost.land.width_single_m": "Aankoop van grond en vastgoed: breedte van de gekochte grond langs een enkelspoor",
-    "cost.land.compensation_share": "Aankoop van grond en vastgoed: gebouwen en andere vergoeding bovenop de grondwaarde"
+    "cost.land.compensation_share": "Aankoop van grond en vastgoed: gebouwen en andere vergoeding bovenop de grondwaarde",
+    "road.passenger_load_share": "Wegsimulatie: aandeel van de plaatsen van een voertuig dat gemiddeld bezet is, voor zijn rijmassa",
+    "road.passenger_mass_kg": "Wegsimulatie: massa van één reiziger",
+    "analysis.suggest_speed_kmh": "Lijnvoorstellen: snelheid van een ontwerpbus tussen haltes",
+    "analysis.suggest_detour": "Lijnvoorstellen: straatlengte van een ontwerplijn ten opzichte van haar rechte lengte",
+    "analysis.suggest_transfer_weight": "Lijnvoorstellen: hoeveel een verplaatsing met één overstap telt tegenover een directe",
+    "analysis.suggest_min_trips_per_bus_hour": "Lijnvoorstellen: minste verplaatsingen per busuur om een ontwerplijn te tekenen",
+    "analysis.suggest_trips_per_person": "Lijnvoorstellen zonder vraagberekening: gemotoriseerde verplaatsingen van een inwoner per werkdag",
+    "analysis.suggest_reach_m": "Lijnvoorstellen zonder vraagberekening: afstand waarover verplaatsingen tussen twee plaatsen tot ongeveer een derde dalen"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",
@@ -762,6 +777,7 @@
     "t CO2e per station": "t CO2e per station",
     "kg CO2e per vehicle-km": "kg CO2e per voertuig-km",
     "boardings per route-km a day": "instappen per lijnkm per dag",
-    "boardings per vehicle a day": "instappen per voertuig in dienst per dag"
+    "boardings per vehicle a day": "instappen per voertuig in dienst per dag",
+    "trips/bus-hour": "verplaatsingen/busuur"
   }
 }

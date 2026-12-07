@@ -133,6 +133,8 @@ export const roadDe = {
   "road.note.junctionSetup": "Knotenpunkte: {on} Knotenpunkte mit Ampel, {off} ohne",
   "road.note.gateOffStreet":
     "Betriebshof {depot}: Eine Zufahrt liegt nicht an einer Straße, die ein Bus befahren darf",
+  "road.note.flatGround":
+    "Die Geländehöhen wurden nicht geladen, daher sind die Straßen in diesem Lauf flach: Der Batterieverbrauch lässt Steigungen und Gefälle außer Acht.",
   "road.note.noOsmSignals":
     "OpenStreetMap verzeichnet auf diesen Straßen keine Ampeln, daher laufen alle Knotenpunkte ohne Ampel, und Nebenstraßen warten auf Lücken im Verkehr der Hauptstraßen. Geben Sie den wichtigsten Knotenpunkten Ampeln unter GIS › Straßen.",
   "road.note.lineCannotRun": "{line} kann nicht fahren: {why}",

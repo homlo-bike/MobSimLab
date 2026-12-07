@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Nhọrọ ụzọ njem: nkeji iji gaa, si na ịdọba ụgbọ ala, kwa njem ụgbọ ala",
     "demand.transit.access_factor": "Njem ọha: ije ụkwụ kacha ogologo gaa ma ọ bụ si n'ebe nkwụsị, dị ka mmụba nke mpaghara nnweta ụdị ahụ",
     "demand.transit.transfer_max_m": "Njem ọha: ije ụkwụ kacha ogologo n'etiti ebe nkwụsị abụọ maka mgbanwe",
+    "demand.transit.unserved_time_ratio": "Nsonaazụ: depụta ụzọ abụọ dị ka nke a na-anaghị arụ ọrụ nke ọma mgbe njem ọha were karịa ugboro a nke oge ụgbọ ala",
     "demand.cycle.factor.track": "Mpaghara nnweta: otu mita n'ụzọ igwe kwụ otu ebe e kewapụrụ na-agụ dị ka òkè a nke otu mita n'okporo ụzọ nkịtị",
     "demand.cycle.factor.lane": "Mpaghara nnweta: otu mita n'ụzọ igwe kwụ otu ebe e sere agba na-agụ dị ka òkè a nke otu mita n'okporo ụzọ nkịtị",
     "demand.cycle.factor.busy_road": "Mpaghara nnweta: otu mita n'okporo ụzọ jupụtara na-enweghị ụzọ igwe kwụ otu ebe na-agụ dị ka òkè a nke otu mita n'okporo ụzọ nkịtị",
@@ -467,7 +468,13 @@
     "noise.tram_embedded_track_db": "Tram n'ụzọ ígwè e liri n'okporo ụzọ: mgbakwunye n'akụkụ ụzọ ígwè nke mkpọtụ ntụgharị",
     "noise.cable_car_tower_lw_db": "Osisi ụgbọ eriri: ike ụda ka ụlọ ụgbọ na-agafe n'otu roller",
     "noise.cable_car_station_lw_db": "Ọdụ ụgbọ eriri: ike ụda ndọta, wiil ịnya na njikwa ụlọ ụgbọ",
+    "noise.tunnel_diffusivity_db": "Ọnụ ọwara: okwu mgbasa ụda n'ime oghere",
+    "noise.tunnel_wall_absorption": "Ọnụ ọwara: nkezi ọnụọgụ mmịkọ ụda nke mgbidi ọwara, ụzọ na ụgbọ",
+    "noise.tunnel_opening_width_m": "Ọnụ ọwara: obosara oghere",
+    "noise.tunnel_opening_height_m": "Ọnụ ọwara: ịdị elu oghere",
     "noise.ferry_cruise_lw_db": "Ụgbọ mmiri n'ọsọ njem: ike ụda",
+    "noise.ferry_cruise_speed_slope_db": "Ụgbọ mmiri na-aga: mmụba ike ụda ya na ọsọ (dB maka ọsọ ọ bụla mụbara ugboro iri)",
+    "noise.ferry_cruise_reference_speed_ms": "Ụgbọ mmiri na-aga: ọsọ e nyere ike ụda maka ya",
     "noise.ferry_berth_lw_db": "Ụgbọ mmiri n'ọdụ ụgbọ mmiri: ike ụda injin, ngwa enyemaka na ụzọ mbanye",
     "noise.ferry_source_height_m": "Ịdị elu isi iyi ụgbọ mmiri karịa mmiri (anwụrụ ọkụ, oghere ụlọ injin, ọnụ ikuku)",
     "cost.civil.at_grade_per_km": "Ọrụ owuwu n'ọkwa ala ma ọ bụ n'ụzọ nke ya, ụzọ ígwè abụọ",
@@ -679,7 +686,15 @@
     "benefit.ridership.frequency_elasticity": "Ọnụ ọgụgụ ndị njem: mgbanwe ugboro ọgbaghara (mgbanwe ndị njem nke ụzọ maka mgbanwe nrụọ ya)",
     "cost.land.width_double_m": "Ịzụta ala na ihe onwunwe: obosara ala a zụtara n'akụkụ ụzọ ígwè abụọ",
     "cost.land.width_single_m": "Ịzụta ala na ihe onwunwe: obosara ala a zụtara n'akụkụ otu ụzọ ígwè",
-    "cost.land.compensation_share": "Ịzụta ala na ihe onwunwe: ụlọ na ụgwọ mgbazi ndị ọzọ n'elu uru ala"
+    "cost.land.compensation_share": "Ịzụta ala na ihe onwunwe: ụlọ na ụgwọ mgbazi ndị ọzọ n'elu uru ala",
+    "road.passenger_load_share": "Ịme ihe atụ okporo ụzọ: òkè ebe ụgbọ dị n'ụzọ nkezi juputara, maka ịdị arọ ya mgbe ọ na-aga",
+    "road.passenger_mass_kg": "Ịme ihe atụ okporo ụzọ: ịdị arọ otu onye njem",
+    "analysis.suggest_speed_kmh": "Aro ụzọ: ọsọ ụgbọ ala nwa oge n'etiti ebe nkwụsị",
+    "analysis.suggest_detour": "Aro ụzọ: ogologo okporo ụzọ nke ụzọ nwa oge ma e jiri ya tụnyere ogologo ya kwụ ọtọ",
+    "analysis.suggest_transfer_weight": "Aro ụzọ: otú a na-agụ njem nwere otu mgbanwe ma e jiri ya tụnyere njem kpọmkwem",
+    "analysis.suggest_min_trips_per_bus_hour": "Aro ụzọ: njem kacha nta kwa elekere-ụgbọ ka e see ụzọ nwa oge",
+    "analysis.suggest_trips_per_person": "Aro ụzọ na-enweghị ọrụ ọchịchọ: njem moto otu onye bi n'ebe ahụ n'ụbọchị ọrụ",
+    "analysis.suggest_reach_m": "Aro ụzọ na-enweghị ọrụ ọchịchọ: anya ebe njem n'etiti ebe abụọ na-ebelata ruo ihe dị ka otu ụzọ n'ụzọ atọ"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",
@@ -762,6 +777,7 @@
     "t CO2e per station": "t CO2e kwa ọdụ",
     "kg CO2e per vehicle-km": "kg CO2e n'ụgbọ-km ọ bụla",
     "boardings per route-km a day": "ịrịgo n'otu km ahịrị n'ụbọchị",
-    "boardings per vehicle a day": "ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị"
+    "boardings per vehicle a day": "ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị",
+    "trips/bus-hour": "njem/elekere-ụgbọ"
   }
 }

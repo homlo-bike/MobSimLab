@@ -25,10 +25,12 @@ import type { Replay } from "../src/features/road-sim/types";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { pinnedFeatures } from "../src/workspace/PinnedLayers";
 import {
+  appearances,
   collisions,
   DEFAULT_LIMITS,
   describeProblems,
   jumpsAndSpeeds,
+  mapJumps,
   metres,
   offPath,
   PathIndex,
@@ -48,7 +50,9 @@ type Check =
   | "busesOnRoute"
   | "noJumps"
   | "speeds"
-  | "noCollisions";
+  | "noCollisions"
+  | "alwaysShown"
+  | "noJumpsOnMap";
 
 interface Project {
   name: string;
@@ -120,6 +124,8 @@ describe.each(PROJECTS)("$name", (project) => {
   let topology: string;
   let trains: TrainOfLine[];
   let replay: Replay;
+  /** The vehicles as planned (no test run yet): every street trip with the expected traffic. */
+  let planned: Replay;
   const isRail = (line: number) => line < rail.lines.length;
 
   beforeAll(async () => {
@@ -164,13 +170,20 @@ describe.each(PROJECTS)("$name", (project) => {
       streets.map((line, index) => ({ line, index, color: line.color ?? "#64748b" })),
       { ...STREET_RUN_DEFAULTS, ...params },
     )!;
+    planned = systemReplay(
+      { replay: rail, locate, colors },
+      streets.map((line, index) => ({ line, index, color: line.color ?? "#64748b" })),
+      { ...STREET_RUN_DEFAULTS, ...params },
+      { planned: true },
+    )!;
   }, 120_000);
 
   /** Purpose: run a check, as an expected failure while the project lists it as a known bug. */
   const check = (id: Check, title: string, body: () => void) => {
     const reason = project.known?.[id];
-    if (reason) it.fails(`${title} (known bug: ${reason})`, body);
-    else it(title, body);
+    // A check over a whole simulated run took 14 to 20 s on CI runners, at the 20 s limit.
+    if (reason) it.fails(`${title} (known bug: ${reason})`, body, 120_000);
+    else it(title, body, 120_000);
   };
 
   /** Purpose: a street line's route: its legs as routed, and the way from each stop's bay onto the road. */
@@ -190,7 +203,16 @@ describe.each(PROJECTS)("$name", (project) => {
       if (to && g.coords.length) ends.push([g.coords.at(-1)!, to.lonlat]);
       return ends;
     });
-    return new PathIndex([...v.legs.map((g) => g.coords), ...bays]);
+    // Its depot runs, and the way between where its vehicles park and the ends of those runs.
+    const depotRuns = (v.depot_trips ?? []).filter((d) => d.status !== "error").map((d) => d.coords);
+    const park = v.depot ? [v.depot] : [];
+    const yard = depotRuns.flatMap((c) =>
+      park.flatMap((p) => [
+        [p, c[0]!],
+        [c.at(-1)!, p],
+      ]),
+    );
+    return new PathIndex([...v.legs.map((g) => g.coords), ...bays, ...depotRuns, ...yard]);
   };
 
   it("has trains (and buses where the project has them) to check", () => {
@@ -288,6 +310,27 @@ describe.each(PROJECTS)("$name", (project) => {
     );
     expect(ps, describeProblems(ps)).toEqual([]);
   });
+
+  check("alwaysShown", "never lets a vehicle appear or vanish: each is on the map all along", () => {
+    for (const r of [replay, planned]) {
+      const ps = appearances(r);
+      expect(ps, describeProblems(ps)).toEqual([]);
+    }
+  });
+
+  check(
+    "noJumpsOnMap",
+    "never shows a vehicle jumping, also into and out of its depot or parking place",
+    () => {
+      const top = Math.max(...trains.map((t) => t.vehicle.top_speed_kmh));
+      const maxSpeedKmh: Record<string, number> = { rail: top };
+      for (const l of replay.lines) if (l.mode !== "rail") maxSpeedKmh[l.mode] = ROAD_TOP_KMH;
+      for (const r of [replay, planned]) {
+        const ps = mapJumps(r, { ...DEFAULT_LIMITS, maxSpeedKmh });
+        expect(ps, describeProblems(ps)).toEqual([]);
+      }
+    },
+  );
 
   check("noCollisions", "never shows two moving trains on top of each other", () => {
     const ps = collisions(replay, isRail);

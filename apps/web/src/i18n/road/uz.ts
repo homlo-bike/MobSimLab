@@ -133,6 +133,8 @@ export const roadUz = {
   "road.step.streets": "Koʻchalar yuklanmoqda: {of} ta xarita boʻlagidan {done} tasi…",
   "road.note.junctionSetup": "Chorrahalar: {on} ta chorrahaga svetofor berildi, {off} tasi svetoforsiz",
   "road.note.gateOffStreet": "Depo {depot}: kirish joylaridan biri avtobus yura oladigan koʻchaga yaqin emas",
+  "road.note.flatGround":
+    "Yer balandliklari yuklanmadi, shuning uchun bu ishga tushirishda ko'chalar tekis: batareya sarfi ko'tarilish va tushishlarni hisobga olmaydi.",
   "road.note.noOsmSignals":
     "OpenStreetMap bu koʻchalarda svetofor koʻrsatmaydi, shuning uchun har bir chorraha svetoforsiz ishlaydi, kichik koʻchalar esa asosiy yoʻllar oqimidagi boʻshliqlarni kutadi. Asosiy chorrahalarga GIS › Koʻchalar boʻlimida svetofor bering.",
   "road.note.lineCannotRun": "{line} harakatlana olmaydi: {why}",
