@@ -11368,9 +11368,9 @@
    "kind": "number",
    "values": {
     "*": [
-     90,
-     100,
-     110
+     111,
+     115,
+     125
     ]
    },
    "plugin": "org.mobsimlab.noise"
@@ -11383,8 +11383,8 @@
    "kind": "number",
    "values": {
     "*": [
-     3,
-     5,
+     10,
+     10,
      10
     ]
    },
