@@ -59,6 +59,8 @@ export interface GeodataStatus {
     bbox: Box;
     /** The box round the polygons, km² (what the imports cover). */
     areaKm2: number;
+    /** The largest polygon's area: what Overpass is used up to (the total before 2026-12). */
+    largestKm2?: number;
     /** The polygons the planner drew in the area window. */
     polygons: { id: string; name: string; ring: [number, number][] }[];
   } | null;
