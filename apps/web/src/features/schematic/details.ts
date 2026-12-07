@@ -292,7 +292,8 @@ export function withRailDetails(
       rep && rep.outbound_s !== null && rep.return_s !== null ? rep.outbound_s + rep.return_s : null;
     // Along the track, as the timetable planner measured the line (what Tables and the costs show).
     const km = rep?.stations?.map((s) => s.km) ?? [];
-    const alongKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : 0;
+    // A line without trips: the planner's length along the track between its stations (B078).
+    const alongKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : (rep?.length_km ?? 0);
     return {
       ...l,
       service: {
