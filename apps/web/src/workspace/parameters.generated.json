@@ -11173,6 +11173,36 @@
    "plugin": "org.mobsimlab.noise"
   },
   {
+   "id": "noise.ferry_cruise_speed_slope_db",
+   "label": "Ferry under way: rise of the sound power with speed (dB per tenfold speed)",
+   "group": "Noise",
+   "unit": "dB",
+   "kind": "number",
+   "values": {
+    "*": [
+     25.19,
+     30.97,
+     36.75
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
+   "id": "noise.ferry_cruise_reference_speed_ms",
+   "label": "Ferry under way: speed the sound power is given for",
+   "group": "Noise",
+   "unit": "m/s",
+   "kind": "number",
+   "values": {
+    "*": [
+     2.57,
+     2.57,
+     2.57
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
    "id": "noise.ferry_berth_lw_db",
    "label": "Ferry at the berth: sound power of engines, auxiliaries and ramp",
    "group": "Noise",

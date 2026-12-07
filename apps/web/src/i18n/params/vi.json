@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Trụ cáp treo: công suất âm khi cabin đi qua cụm puli",
     "noise.cable_car_station_lw_db": "Ga cáp treo: công suất âm của truyền động, bánh dẫn động và xử lý cabin",
     "noise.ferry_cruise_lw_db": "Phà ở tốc độ hành trình: công suất âm",
+    "noise.ferry_cruise_speed_slope_db": "Phà đang chạy: công suất âm tăng theo tốc độ (dB cho mỗi lần tốc độ tăng gấp mười)",
+    "noise.ferry_cruise_reference_speed_ms": "Phà đang chạy: tốc độ mà công suất âm được cho",
     "noise.ferry_berth_lw_db": "Phà tại bến: công suất âm của động cơ, máy phụ và cầu dẫn",
     "noise.ferry_source_height_m": "Chiều cao nguồn của phà trên mặt nước (ống khói, cửa hút buồng máy, thông gió)",
     "cost.civil.at_grade_per_km": "Công trình dân dụng ngang mặt đường hoặc trên nền riêng, đường đôi",

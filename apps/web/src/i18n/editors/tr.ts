@@ -1110,7 +1110,7 @@ export const editorsTr = {
   "jp.walkNote":
     "A ve B çevresindeki sokaklar yüklenemedi; bu yüzden yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
   "jp.walkStreets":
-    "A'dan ve B'ye yürüyüşler, eğimleri ve ışıklı geçitlerdeki beklemeleriyle sokakları izler. Aktarmadaki yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
+    "A'dan ve B'ye yürüyüşler, eğimleri ve ışıklı geçitlerdeki beklemeleriyle sokakları izler. Aktarmadaki yürüyüşler de sokakları izler. Varsayılanlar varsayım kütüphanesinden gelir.",
   "jp.walkStreetsLoading": "Yürüyüşler için sokaklar yükleniyor…",
   "jp.slopeNote":
     "Yürüme süresi iki ucu arasındaki eğime göre hesaplanır (arazi yükseklikleriyle Tobler yürüyüş fonksiyonu): yokuş yukarı ve dik yokuş aşağı daha uzun sürer.",

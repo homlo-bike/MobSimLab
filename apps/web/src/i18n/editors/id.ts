@@ -1133,7 +1133,7 @@ export const editorsId = {
   "jp.walkNote":
     "Jalan di sekitar A dan B tidak dapat dimuat, sehingga jalan kaki dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
   "jp.walkStreets":
-    "Jalan kaki dari A dan ke B mengikuti jalan, dengan kemiringannya dan waktu tunggu di penyeberangan berlampu. Jalan kaki saat berganti kendaraan dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
+    "Jalan kaki dari A dan ke B mengikuti jalan, dengan kemiringannya dan waktu tunggu di penyeberangan berlampu. Jalan kaki saat berganti kendaraan juga mengikuti jalan. Nilai bawaan berasal dari pustaka asumsi.",
   "jp.walkStreetsLoading": "Memuat jalan untuk jalan kaki…",
   "jp.slopeNote":
     "Waktu jalan kaki dihitung pada kemiringan antara kedua ujungnya (fungsi pendakian Tobler dengan ketinggian medan): jalan menanjak dan menurun curam lebih lama.",

@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Osisi ụgbọ eriri: ike ụda ka ụlọ ụgbọ na-agafe n'otu roller",
     "noise.cable_car_station_lw_db": "Ọdụ ụgbọ eriri: ike ụda ndọta, wiil ịnya na njikwa ụlọ ụgbọ",
     "noise.ferry_cruise_lw_db": "Ụgbọ mmiri n'ọsọ njem: ike ụda",
+    "noise.ferry_cruise_speed_slope_db": "Ụgbọ mmiri na-aga: mmụba ike ụda ya na ọsọ (dB maka ọsọ ọ bụla mụbara ugboro iri)",
+    "noise.ferry_cruise_reference_speed_ms": "Ụgbọ mmiri na-aga: ọsọ e nyere ike ụda maka ya",
     "noise.ferry_berth_lw_db": "Ụgbọ mmiri n'ọdụ ụgbọ mmiri: ike ụda injin, ngwa enyemaka na ụzọ mbanye",
     "noise.ferry_source_height_m": "Ịdị elu isi iyi ụgbọ mmiri karịa mmiri (anwụrụ ọkụ, oghere ụlọ injin, ọnụ ikuku)",
     "cost.civil.at_grade_per_km": "Ọrụ owuwu n'ọkwa ala ma ọ bụ n'ụzọ nke ya, ụzọ ígwè abụọ",

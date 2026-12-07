@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Pylône de téléphérique : puissance acoustique au passage des cabines sur les balanciers",
     "noise.cable_car_station_lw_db": "Gare de téléphérique : puissance acoustique de l'entraînement, de la poulie motrice et de la manutention des cabines",
     "noise.ferry_cruise_lw_db": "Bac à vitesse de croisière : puissance acoustique",
+    "noise.ferry_cruise_speed_slope_db": "Ferry en route : hausse de la puissance acoustique avec la vitesse (dB par décuplement)",
+    "noise.ferry_cruise_reference_speed_ms": "Ferry en route : vitesse à laquelle la puissance acoustique est donnée",
     "noise.ferry_berth_lw_db": "Bac à quai : puissance acoustique des moteurs, auxiliaires et rampe",
     "noise.ferry_source_height_m": "Hauteur de source du bac au-dessus de l'eau (cheminée, prises d'air de la salle des machines, ventilation)",
     "cost.civil.at_grade_per_km": "Génie civil au niveau de la rue ou en site propre, voie double",

@@ -44,6 +44,7 @@ import { drawJourney } from "../src/features/journey-planner/mapLayers";
 import type {
   Journey,
   Leg,
+  LonLat,
   PlannerEngine,
   PlannerLoader,
   RoutedWalks,
@@ -569,6 +570,72 @@ describe("JourneyPlanner panel", () => {
       const [, drawn, paths] = vi.mocked(drawJourney).mock.calls.at(-1)!;
       const first = drawn!.legs[0] as Extract<Leg, { type: "walk" }>;
       expect(paths?.walk?.({ ...first, to: { ...first.to, stop_id: stopId } })).toHaveLength(3);
+    });
+  });
+
+  it("routes the walks at a change along the streets once a plan uses them, and plans again", async () => {
+    const { loader, calls } = fakeLoader();
+    const withChange = (q: { time_s: number }) => {
+      const stops = calls.at(-1)!.timetable.stops;
+      const j = journey(q.time_s);
+      const legs = j.legs.map((l) =>
+        l.type === "walk" && l.kind === "transfer"
+          ? {
+              ...l,
+              from: { ...l.from, stop_id: stops[0]!.stop_id },
+              to: { ...l.to, stop_id: stops[1]!.stop_id },
+            }
+          : l,
+      );
+      return { query: q, journeys: [{ ...j, legs }] };
+    };
+    const planWithWalks = vi.fn<(q: { time_s: number }, walks: RoutedWalks) => unknown>(withChange);
+    const withWalks: PlannerLoader = async (tt, settings) => ({
+      ...(await loader(tt, settings)),
+      plan: withChange as unknown as PlannerEngine["plan"],
+      planWithWalks: planWithWalks as unknown as NonNullable<PlannerEngine["planWithWalks"]>,
+    });
+    const walk = {
+      addOsm: () => {},
+      setJunctions: () => {},
+      build: () => {},
+      ready: () => true,
+      heightCells: () => [],
+      setHeights: () => 0,
+      catchment: () => ({ type: "FeatureCollection", features: [] }),
+      walkPaths: (point: LonLat, others: LonLat[]) =>
+        others.map((o) => ({ distance_m: 140, duration_s: 118.6, path: [point, [point[0], o[1]], o] })),
+      dispose: () => {},
+    } as unknown as WalkEngine;
+    const map = fakeMap();
+    render(
+      <JourneyPlanner
+        map={map.map}
+        loadPlanner={withWalks}
+        railLines={exampleCity([10, 50])}
+        loadWalk={async () => walk}
+        fetchWalkTiles={async () => "<osm/>"}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^A: / }));
+    act(() => map.click(offset([10, 50], -2600, -300)));
+    act(() => map.click(offset([10, 50], 300, 1650)));
+    await waitFor(() => expect(planWithWalks.mock.calls.at(-1)?.[1].transfers?.length).toBe(1));
+    const stops = calls.at(-1)!.timetable.stops;
+    expect(planWithWalks.mock.calls.at(-1)![1].transfers![0]).toEqual({
+      from_stop_id: stops[0]!.stop_id,
+      to_stop_id: stops[1]!.stop_id,
+      distance_m: 140,
+      duration_s: 119,
+    });
+    // The walk at the change is drawn along its path.
+    await waitFor(() => {
+      const [, drawn, paths] = vi.mocked(drawJourney).mock.calls.at(-1)!;
+      const change = drawn!.legs.find((l) => l.type === "walk" && l.kind === "transfer") as Extract<
+        Leg,
+        { type: "walk" }
+      >;
+      expect(paths!.walk!(change)).toHaveLength(3);
     });
   });
 

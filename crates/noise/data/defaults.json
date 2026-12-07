@@ -482,6 +482,35 @@
     115
    ]
   },
+  "noise.ferry_cruise_speed_slope_db": {
+   "*": [
+    25.19,
+    30.97,
+    36.75
+   ],
+   "ferry/monohull": [
+    0,
+    0,
+    0
+   ],
+   "ferry/catamaran": [
+    0,
+    0,
+    0
+   ],
+   "ferry/hydrofoil": [
+    0,
+    0,
+    0
+   ]
+  },
+  "noise.ferry_cruise_reference_speed_ms": {
+   "*": [
+    2.57,
+    2.57,
+    2.57
+   ]
+  },
   "noise.ferry_berth_lw_db": {
    "*": [
     90,
