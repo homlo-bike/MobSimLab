@@ -304,7 +304,15 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
           if ("error" in e.data) w.reject(errorWithMsg(e.data.error, e.data.msg));
           else w.resolve(e.data.out);
         };
-        worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
+        // The engine stopped (the connection was lost, the server restarted, or it was idle too long): the next
+        // call starts another, told the settings and the build again, instead of waiting for an answer that
+        // never comes (B108).
+        const stopped = worker;
+        worker.onerror = (e) => {
+          if (worker === stopped) worker = null;
+          c.reset();
+          fail(new Error(e.message || "the rail engine stopped"));
+        };
       }
       const id = next++;
       waiting.set(id, { resolve, reject });

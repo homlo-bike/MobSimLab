@@ -157,6 +157,20 @@ describe("an engine in a worker", () => {
     expect(two.calls).toEqual([]);
   });
 
+  it("tells an engine started again the tiles and the build before the next call (B108)", async () => {
+    const one = away();
+    const two = away();
+    let engine = one;
+    const c = new CachedDesignerAway((call) => engine.run(call));
+    await buildAway(c);
+    // The first engine stopped; the next call goes to a new one that knows nothing yet.
+    engine = two;
+    c.reset();
+    const pub = JSON.parse(await c.publishLines("[2]", "saturday"));
+    expect(two.calls).toEqual(["tile 1/2", "build doc", "publish saturday"]);
+    expect(pub.on).toBe("1/2|doc|0");
+  });
+
   it("shares its answers with the page's own engine, both ways", async () => {
     const worker = away();
     const a = await buildAway(new CachedDesignerAway(worker.run));

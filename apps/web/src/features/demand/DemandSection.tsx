@@ -302,15 +302,30 @@ export function DemandSection({
     return { currency: costs.currency, gdp_per_capita: gdp, ppp_per_usd: (costs.ppp ?? 1) * rate };
   }, [country.gdpPerCapita, costs?.currency, costs?.ppp, rate]);
 
+  // Estimated zones where nobody lives in any of them: the people could not be loaded (WorldPop, or the
+  // buildings from OpenStreetMap); the model would only spread zeros (B106).
+  const nobody = (est: Estimated | null, d: ZoneData | null): string | null =>
+    est && d && est.zones.length && est.zones.every((z) => !(z.population > 0))
+      ? [
+          t("dem.note.noPeople", { count: est.zones.length }),
+          ...d.popReasons.map((r) => `WorldPop: ${r}`),
+          d.failed ? t("dem.data.failed", { count: d.failed }) : null,
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : null;
+  const noPeople = nobody(estimated, current);
   const blocker = !transit.lines.length
     ? t("dem.block.noLines")
     : !zones.length
       ? t("dem.block.noZones")
-      : !economy
-        ? indError
-          ? t("dem.block.noWorldBank", { error: indError })
-          : t("dem.block.waiting")
-        : null;
+      : noPeople
+        ? noPeople
+        : !economy
+          ? indError
+            ? t("dem.block.noWorldBank", { error: indError })
+            : t("dem.block.waiting")
+          : null;
 
   const start = async () => {
     if (!runs || blocker || !economy) return;
@@ -330,6 +345,11 @@ export function DemandSection({
         regions,
         prefs: preferences,
       });
+      const none = nobody(est, d);
+      if (none) {
+        setRunError(none);
+        return;
+      }
       const { bundle, summary } = makeBundle(est.zones, transit, economy, streetSetups);
       // The server loads the streets around the zones; it takes at most MAX_DEMAND_TILES tiles.
       const tiles = demandTiles(bundle.zones.map((z) => z.centroid));
@@ -720,8 +740,14 @@ function ValueCell({
     : source
       ? t("dem.from", { source: t(SOURCE_LABEL[source]) })
       : undefined;
+  // A value nothing was found for (the data could not be loaded) is left empty, not shown as 0 (B106).
+  const shown = source === "none" ? undefined : estimate;
   if (!editable)
-    return <span className={hasOwn ? "font-medium" : "text-slate-500"}>{fmt(hasOwn ? own : estimate)}</span>;
+    return (
+      <span className={hasOwn ? "font-medium" : "text-slate-500"} title={title}>
+        {hasOwn ? fmt(own) : shown === undefined ? "–" : fmt(shown)}
+      </span>
+    );
   return (
     <input
       key={`${zone.id}-${field}-${hasOwn ? own : "x"}`}
@@ -729,7 +755,7 @@ function ValueCell({
       className={`input min-h-9 w-24 text-right ${hasOwn ? "font-medium" : "text-slate-500"}`}
       aria-label={t("dem.valueIn", { value: t(`dem.zf.${field}`), zone: zone.name })}
       title={title}
-      placeholder={estimate === undefined ? "" : fmt(estimate)}
+      placeholder={shown === undefined ? "" : fmt(shown)}
       defaultValue={hasOwn ? String(own) : ""}
       onBlur={(ev) => {
         const raw = ev.target.value.trim().replace(",", ".");

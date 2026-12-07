@@ -44,7 +44,7 @@ export type TablesTabProps = {
   drawings: Drawings;
   editable: boolean;
   /** The railway as last calculated, and whether it has been read. */
-  calculated: { ready: boolean; doc: P<typeof NetworkTables>["railway"] };
+  calculated: { ready: boolean; pending: boolean; doc: P<typeof NetworkTables>["railway"] };
   /** The group of tables shown and the part shown of each group; kept by the Workspace across tab changes. */
   tablesView: string;
   tablesParts: Record<string, string>;
@@ -183,6 +183,7 @@ export function TablesTab({
                       riders={riders}
                       onEnergy={setEnergyEst}
                       countryGrid={appraisalFacts?.grid ?? null}
+                      notCalculated={calculated.pending}
                     />
                   </LoadingScreen>
                 </div>
@@ -213,6 +214,7 @@ export function TablesTab({
                   <LoadingScreen>
                     <CostTables
                       railway={calculated.doc}
+                      notCalculated={calculated.pending}
                       streetLines={calcStreetLines}
                       pluginLines={calcPluginSaved}
                       preferences={calcPreferences}

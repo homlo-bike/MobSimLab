@@ -35,6 +35,11 @@ import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   railway: Network | null;
+  /**
+   * Nothing was worked out from the drawings yet (the planner has not pressed Calculate): the notice above the
+   * tables says so, so the tables do not say there is nothing to measure (B105).
+   */
+  notCalculated?: boolean;
   streetLines: StreetLinesDoc | null;
   /** The plugin tools' lines by line key (the cable cars and ferries are listed). */
   pluginLines?: Readonly<Record<string, SavedPluginLine>>;
@@ -82,6 +87,7 @@ export function NetworkTables({
   loadRail,
   loadEnergy,
   fetchHeights,
+  notCalculated = false,
 }: Props) {
   const { t } = useI18n();
   const engineText = useEngineText();
@@ -133,7 +139,7 @@ export function NetworkTables({
         <p role="status" className="mt-6 text-slate-500">
           {t("net.measuring")}
         </p>
-      ) : empty ? (
+      ) : empty && notCalculated ? null : empty ? (
         <section aria-labelledby="summary-title" className="mt-6">
           <h2 id="summary-title" className="text-xl font-semibold tracking-tight">
             {t("net.summary")}

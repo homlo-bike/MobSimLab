@@ -13,6 +13,7 @@ import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { can } from "../iam/policy";
 import { type AppLogger, LOGGER } from "../logging/logger";
+import { type ComputeLimits, computeLimits } from "./compute.limits";
 import { type EngineThread, startEngineThread } from "./compute.threads";
 
 /** Where the browser connects: under /api, so reverse proxies that pass the API pass this too. */
@@ -42,12 +43,20 @@ const openBody = z.object({ id: z.string().min(1).max(100), worker: z.enum(ENGIN
 const msgBody = z.object({ id: z.string().min(1).max(100), data: z.unknown() });
 const closeBody = z.object({ id: z.string().min(1).max(100) });
 
-/** An engine under way for a page. */
+/** An engine of a page: running in a thread, or waiting for a free slot (`thread` null) with its messages. */
 interface Running {
-  thread: EngineThread;
+  thread: EngineThread | null;
   worker: string;
-  idle: ReturnType<typeof setTimeout>;
+  idle: ReturnType<typeof setTimeout> | null;
   started: number;
+  /** The page's messages while it waits for a slot, sent in order once it runs. */
+  waiting: unknown[];
+}
+
+/** An engine waiting for a slot. */
+interface Queued {
+  socket: Socket;
+  id: string;
 }
 
 /** What the server keeps on each connection. */
@@ -62,7 +71,9 @@ interface ComputeData {
  * The page's calculations on the server (Homlo, 2 Dec 2026): one WebSocket per page, over which the page starts
  * engines and talks to them as it talked to its Web Workers (apps/web/src/shell/serverWorker.ts). Each engine runs
  * in a thread of its own (./compute.threads.ts) and ends when the page ends it, the page goes away, or it is
- * idle for 30 minutes.
+ * idle for 30 minutes. Only so many engines run at once for all pages together, each with a heap that fits the
+ * server's memory (./compute.limits.ts); the others wait their turn, first come first served (B108: four
+ * railway publications and a train test had the API killed at its 8 GB limit).
  *
  * Access: the browser's session cookie and the instance's own origin, as the live connection; the session is
  * checked again every five minutes. Engines only calculate on what the page sends them: they read no project data.
@@ -77,6 +88,13 @@ interface ComputeData {
   maxHttpBufferSize: MAX_MESSAGE,
 })
 export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
+  /** Engine slots and heap per engine; tests set their own. */
+  limits: ComputeLimits = computeLimits();
+  /** Engine threads running now, for all pages. */
+  private running = 0;
+  /** Engines waiting for a slot, oldest first. */
+  private readonly queue: Queued[] = [];
+
   constructor(
     private readonly sessions: SessionService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
@@ -137,21 +155,52 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       });
       return;
     }
+    data.engines.set(id, { thread: null, worker, started: Date.now(), idle: null, waiting: [] });
+    if (this.running < this.limits.slots) this.start(socket, id);
+    else {
+      this.queue.push({ socket, id });
+      this.log.info(`engine ${worker} waits for a free slot (${this.running} of ${this.limits.slots} busy)`, {
+        module: "compute",
+        userId: data.userId,
+        channel: id,
+      });
+    }
+  }
+
+  /** Purpose: run a page's engine in a thread now, with the messages it got while it waited. */
+  private start(socket: Socket, id: string): void {
+    const data = socket.data as ComputeData;
+    const e = data.engines.get(id);
+    if (!e || e.thread) return;
     try {
-      const thread = startEngineThread(
-        worker,
+      e.thread = startEngineThread(
+        e.worker,
         (out) => socket.emit("msg", { id, data: out }),
         (why) => this.end(socket, id, why),
+        undefined,
+        this.limits.heapMb,
       );
-      data.engines.set(id, { thread, worker, started: Date.now(), idle: this.idle(socket, id) });
-      this.log.info(`engine ${worker} started`, { module: "compute", userId: data.userId, channel: id });
-    } catch (e) {
-      const message = e instanceof Error ? e.message : String(e);
-      this.log.error(`engine ${worker} could not start: ${message}`, {
+      this.running++;
+      e.started = Date.now();
+      e.idle = this.idle(socket, id);
+      for (const m of e.waiting.splice(0)) e.thread.send(m);
+      this.log.info(`engine ${e.worker} started`, { module: "compute", userId: data.userId, channel: id });
+    } catch (err) {
+      data.engines.delete(id);
+      const message = err instanceof Error ? err.message : String(err);
+      this.log.error(`engine ${e.worker} could not start: ${message}`, {
         module: "compute",
         userId: data.userId,
       });
       socket.emit("fail", { id, message });
+    }
+  }
+
+  /** Purpose: give a freed slot to the engines waiting, oldest first. */
+  private startWaiting(): void {
+    while (this.running < this.limits.slots && this.queue.length) {
+      const q = this.queue.shift()!;
+      if (q.socket.connected) this.start(q.socket, q.id);
     }
   }
 
@@ -165,7 +214,11 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       socket.emit("fail", { id: b.data.id, message: "the calculation was stopped on the server" });
       return;
     }
-    clearTimeout(e.idle);
+    if (!e.thread) {
+      e.waiting.push(b.data.data);
+      return;
+    }
+    if (e.idle) clearTimeout(e.idle);
     e.idle = this.idle(socket, b.data.id);
     e.thread.send(b.data.data);
   }
@@ -186,8 +239,15 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     const e = data.engines.get(id);
     if (!e) return;
     data.engines.delete(id);
-    clearTimeout(e.idle);
-    e.thread.end();
+    if (e.idle) clearTimeout(e.idle);
+    if (e.thread) {
+      e.thread.end();
+      this.running--;
+    } else {
+      const k = this.queue.findIndex((q) => q.socket === socket && q.id === id);
+      if (k >= 0) this.queue.splice(k, 1);
+    }
+    this.startWaiting();
     const ms = Date.now() - e.started;
     if (why) {
       this.log.warn(`engine ${e.worker} stopped after ${ms} ms: ${why}`, {

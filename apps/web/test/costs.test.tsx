@@ -784,4 +784,20 @@ describe("cost tables", () => {
     );
     expect(await screen.findByText(/Nothing to cost yet/)).toBeTruthy();
   });
+
+  it("does not say there is nothing to cost before the drawings were calculated (B105)", async () => {
+    render(
+      <CostTables
+        railway={null}
+        streetLines={null}
+        preferences={null}
+        costs={null}
+        loadRail={loadRail}
+        api={fakeApi()}
+        notCalculated
+      />,
+    );
+    await screen.findByText(/Construction and operating cost/i).catch(() => undefined);
+    expect(screen.queryByText(/Nothing to cost yet/)).toBeNull();
+  });
 });
