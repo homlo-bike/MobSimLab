@@ -344,7 +344,8 @@
     "f09e4e51": "iye àwọn arìnrìn-àjò ìṣiṣẹ́ ìbéèrè: àwọn ọ̀nà tí àkókò wọn ti yípadà láti ìgbà ìṣiṣẹ́ náà",
     "7cec7f07": "iye owó ìkọ́lé: rírà ilẹ̀ àti dúkìá",
     "812b3bb1": "Àbájáde: àwọn ìrìn-àjò tí ìrìnnà gbogbogbò ń sìn dáradára",
-    "cdd1449a": "àbá ọ̀nà"
+    "cdd1449a": "àbá ọ̀nà",
+    "292f4b43": "àfarawé ọ̀nà: ibi ìsọdá aláṣẹ"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1234,6 +1235,13 @@
     "18bc9b4c": "Àgbékalẹ̀ 4 ti ISO 12354-4:2017 fún ojú ihò ní agbára ohùn L_W = L_p,in + C_d + 10 lg S. C_d jẹ́ -6 dB fún pápá tí ó tànkálẹ̀ láàrin ògiri tí ń dá ohùn padà, ó sì wà láàrin 0 àti -6 dB ní ipò mìíràn (3.3.3), nítorí náà ààlà rẹ̀ dé 0 dB.",
     "e6b5f879": "Ó ń ṣètò ìwọ̀n ohùn nínú ihò nítòsí ẹnu rẹ̀, èyí tí ISO 12354-4 fi sílẹ̀ fún olùlò: a ka agbára ohùn ọ̀nà ní mítà kọ̀ọ̀kan sí èyí tí ògiri mítà kan náà fà mọ́, L_p,in = L_W' + 10 lg(4 / (alpha P)), P ni àyíká. Ìbòrí kọnkéré ń fa ìdá díẹ̀ nínú ọgọ́rùn-ún mọ́; òkúta ọ̀nà, ìbòrí tí ń fa ohùn mọ́ àti ọkọ̀ ń gbé àpapọ̀ sókè. Ìfàmọ́ púpọ̀ ń dín ariwo kù, nítorí náà àṣàyàn ariwo kékeré ń mú iye gíga. Fi iye tí a wọ̀n tàbí tí a tọ́ka sí rọ́pò rẹ̀.",
     "5f00446e": "Ihò ọ̀nà méjì fún tram, metro tàbí bọ́ọ̀sì fẹ̀ tó 8 sí 10 m; ihò ọ̀nà kan kéré jù, ti ọ̀nà pàtàkì sì fẹ̀ jù. Àyè ojú ihò S àti àyíká ògiri P wá láti fífẹ̀ àti gíga; orísun ojú-àmì ẹnu ihò dúró ní 2/3 gíga (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Ihò ọkọ̀ ojú irin fífúyẹ́ àti metro ga tó 5 sí 6 m láti irin dé òrùlé, ti ọ̀nà pàtàkì tí ó ní wáyà lókè dé bí 8 m."
+    "14f68c34": "Ihò ọkọ̀ ojú irin fífúyẹ́ àti metro ga tó 5 sí 6 m láti irin dé òrùlé, ti ọ̀nà pàtàkì tí ó ní wáyà lókè dé bí 8 m.",
+    "397d83ae": "Ibi ìsọdá zebra ní òpópónà ìlú máa ń rí láti ẹ̀wá díẹ̀ sí ọ̀rọ̀ọ̀rún ènìyàn ní wákàtí kan; 90 jẹ́ òpópónà ọjà tó dákẹ́. Mọ́tò àti bọ́ọ̀sì máa ń dúró fún ẹnì kọ̀ọ̀kan, nítorí náà kódà ọ̀rọ̀ọ̀rún díẹ̀ ní wákàtí kan máa ń fa ọ̀nà sẹ́yìn kedere. Olùṣètò lè ṣètò iye náà fún oríta kọ̀ọ̀kan.",
+    "d47d4769": "Ìdádúró dọ́gba ní iná gẹ́gẹ́ bí HCM: ìdajì ìyípo × ìlọ́po méjì ìpín pupa, pín sí (1 − ìwọ̀n kíkún × ìpín àwọ̀ ewé): ìyípo 90 s pẹ̀lú àwọ̀ ewé 45 % ní kíkún 70 % ń fún nǹkan bí 20 s. Ìyípo kúkúrú tàbí àwọ̀ ewé gígùn fún òpópónà bọ́ọ̀sì ń dúró díẹ̀, ìyípo gígùn ń dúró jù. Àtẹ àkókò ọ̀nà òpópónà ń fi kún un ní oríta oníná kọ̀ọ̀kan tí ọ̀nà náà ń kọjá.",
+    "852128a3": "Dídúró, wíwò àti bíbẹ̀rẹ̀ lẹ́ẹ̀kansi, pẹ̀lú ìdúró kúkúrú fún àlàfo nínú ìrìnnà òpópónà ńlá: ìdádúró HCM ní ìdúró ẹ̀gbẹ́ méjì tó 10 s ní ìpele iṣẹ́ A àti 10–15 s ní B. Bọ́ọ̀sì lórí òpópónà ńlá kì í dúró.",
+    "b46f880e": "Ọkọ̀ kọ̀ọ̀kan ń dúró ó sì ń kọjá ní ìtẹ̀léra: ìdádúró HCM ní ìdúró gbogbo ẹ̀gbẹ́ tó 10 s ní ìpele iṣẹ́ A; oríta tó kún ń dúró jù.",
+    "766a8e86": "Awakọ̀ ń dín eré kù láti rí bóyá ẹnì kan fẹ́ wọ ibi ìsọdá; àwọn tó wà lórí rẹ̀ ní tòótọ́ la ń kà lọ́tọ̀ (street.zebra_person_hold_s).",
+    "5c70a370": "Láti sọdá ọ̀nà kan tàbí méjì, nǹkan bí 7 m, ní nǹkan bí 1.2 m/s gba nǹkan bí 6 s. Bí àwọn ènìyàn bá ń dé láìsí ètò, bọ́ọ̀sì ń bá ibi ìsọdá tí wọ́n gbà ní ìpín ènìyàn × àkókò / 3600 ti àkókò, ó sì ń dúró ní ìpíndọ́gba ìdajì àkókò náà; ènìyàn ní wákàtí ni road.crossing_pedestrians_per_hour tàbí iye ti oríta náà fúnra rẹ̀.",
+    "1eb3202f": "Àtẹ àkókò ọ̀nà òpópónà ń ka ìdúró ní oríta oníná kọ̀ọ̀kan lọ́tọ̀ (street.junction_wait_signals_s), nítorí náà a yọ ìpín yìí ti street.mixed_traffic_delay_share kúrò nínú ìdádúró ìrìnnà wọn, a kò sì ka iná lẹ́ẹ̀mejì. TCQSM sọ pé apá ńlá nínú ìdádúró bọ́ọ̀sì nínú ìrìnnà àdàpọ̀ wá láti iná; 40 % jẹ́ iye ètò."
   }
 }

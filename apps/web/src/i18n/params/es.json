@@ -694,7 +694,14 @@
     "analysis.suggest_transfer_weight": "Sugerencias de líneas: cuánto cuenta un viaje con un transbordo frente a uno directo",
     "analysis.suggest_min_trips_per_bus_hour": "Sugerencias de líneas: mínimo de viajes por hora-autobús para dibujar una línea esbozada",
     "analysis.suggest_trips_per_person": "Sugerencias de líneas sin ejecución de demanda: viajes motorizados de un residente por día laborable",
-    "analysis.suggest_reach_m": "Sugerencias de líneas sin ejecución de demanda: distancia en la que los viajes entre dos lugares caen a un tercio"
+    "analysis.suggest_reach_m": "Sugerencias de líneas sin ejecución de demanda: distancia en la que los viajes entre dos lugares caen a un tercio",
+    "road.crossing_pedestrians_per_hour": "Simulación vial: personas por hora que cruzan los pasos de un cruce donde los peatones tienen prioridad",
+    "street.junction_wait_signals_s": "Espera prevista de un autobús en un semáforo, por cruce atravesado",
+    "street.junction_wait_stop_s": "Espera prevista de un autobús en una señal de STOP al venir de una calle secundaria de un cruce con stop",
+    "street.junction_wait_all_way_stop_s": "Espera prevista de un autobús en un stop en todas direcciones",
+    "street.junction_wait_zebra_s": "Tiempo que pierde un autobús al frenar ante un paso de cebra donde los peatones tienen prioridad",
+    "street.zebra_person_hold_s": "Cuánto tiempo retiene a un autobús una persona en un paso de cebra",
+    "street.mixed_traffic_signal_share": "Parte del retraso en el tráfico de una vía principal que es espera en semáforos"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",
@@ -778,6 +785,7 @@
     "kg CO2e per vehicle-km": "kg CO2e por vehículo-km",
     "boardings per route-km a day": "embarques por km de línea al día",
     "boardings per vehicle a day": "embarques por vehículo en servicio al día",
-    "trips/bus-hour": "viajes/hora-autobús"
+    "trips/bus-hour": "viajes/hora-autobús",
+    "people/h": "pers./h"
   }
 }

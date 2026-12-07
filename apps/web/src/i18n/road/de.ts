@@ -131,6 +131,10 @@ export const roadDe = {
     "Dieser Lauf wurde gespeichert, bevor Betriebszeiten erfasst wurden; seine Fahrzeuge behalten die Farbe ihrer Linie. Starten Sie ihn erneut, um sie nach Pünktlichkeit zu sehen.",
   "road.step.streets": "Straßen werden geladen: {done} von {of} Kartenkacheln…",
   "road.note.junctionSetup": "Knotenpunkte: {on} Knotenpunkte mit Ampel, {off} ohne",
+  "road.note.stopSigns":
+    "Stoppschilder: {planner} Kreuzungen als Zweiwege- oder allseitiger Stopp eingerichtet, {osm} wie in OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Vorrang-Übergänge: {junctions} Kreuzungen, an denen Pkw und Busse {people} Fußgängern pro Stunde Vorrang geben",
   "road.note.gateOffStreet":
     "Betriebshof {depot}: Eine Zufahrt liegt nicht an einer Straße, die ein Bus befahren darf",
   "road.note.flatGround":

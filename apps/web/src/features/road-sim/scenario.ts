@@ -254,7 +254,16 @@ export function buildScenario(input: {
         cars_morning_peak: s.cars_morning_peak ?? null,
         cars_evening_peak: s.cars_evening_peak ?? null,
       })),
-      junctions: (input.junctions ?? []).map((j) => ({ nodes: j.nodes, signals: j.signals })),
+      junctions: (input.junctions ?? []).map((j) => ({
+        nodes: j.nodes,
+        ...(typeof j.signals === "boolean" ? { signals: j.signals } : {}),
+        ...(j.control ? { control: j.control } : {}),
+        ...(j.main?.length ? { main: j.main } : {}),
+        ...(typeof j.priority_crossings === "boolean" ? { priority_crossings: j.priority_crossings } : {}),
+        ...(typeof j.pedestrians_per_hour === "number"
+          ? { pedestrians_per_hour: j.pedestrians_per_hour }
+          : {}),
+      })),
       traffic: {
         defaults: {
           trunk: central("street.peak_cars_trunk_vph", "*", prefs),
@@ -267,6 +276,7 @@ export function buildScenario(input: {
         peaks: projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]),
       },
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
+      crossing_pedestrians_per_hour: central("road.crossing_pedestrians_per_hour", "*", prefs),
       car_emission_class: carEmissionClass(input.choices),
       ...(input.conflicts
         ? {

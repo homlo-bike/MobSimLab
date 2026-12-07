@@ -344,7 +344,8 @@
     "f09e4e51": "idadi ya abiria ya uendeshaji wa mahitaji: njia ambazo ratiba yake imebadilika tangu uendeshaji",
     "7cec7f07": "gharama ya ujenzi: ununuzi wa ardhi na mali",
     "812b3bb1": "Matokeo: safari ambazo usafiri wa umma unazihudumia vibaya",
-    "cdd1449a": "mapendekezo ya njia"
+    "cdd1449a": "mapendekezo ya njia",
+    "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1234,6 +1235,13 @@
     "18bc9b4c": "Fomula 4 ya ISO 12354-4:2017 inaipa nafasi wazi nguvu ya sauti L_W = L_p,in + C_d + 10 lg S. C_d ni -6 dB kwa uga uliotawanyika kati ya kuta zinazoakisi, na iko kati ya 0 na -6 dB vinginevyo (3.3.3), kwa hivyo masafa yanafika 0 dB.",
     "e6b5f879": "Huweka kiwango cha sauti ndani ya handaki karibu na mlango wake, ambacho ISO 12354-4 humwachia mtumiaji: nguvu ya sauti ya mstari kwa kila mita huchukuliwa kufyonzwa na kuta katika mita hiyo hiyo, L_p,in = L_W' + 10 lg(4 / (alpha P)), P ikiwa mzingo. Mipako ya zege hufyonza asilimia chache; kokoto, mipako inayofyonza na magari huongeza wastani. Ufyonzaji zaidi ni kimya zaidi, kwa hivyo chaguo la kelele ndogo huchukua thamani ya juu. Badilisha kwa thamani iliyopimwa au iliyonukuliwa.",
     "5f00446e": "Handaki la njia mbili la tramu, metro au basi lina upana wa takriban m 8 hadi 10; mahandaki ya njia moja ni membamba zaidi na ya njia kuu ni mapana zaidi. Eneo la uwazi S na mzingo wa kuta P hutokana na upana na kimo; chanzo-nukta cha mlango husimama kwenye 2/3 ya kimo (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Mahandaki ya reli nyepesi na metro yana kimo cha takriban m 5 hadi 6 kutoka reli hadi dari, ya njia kuu yenye nyaya za juu hadi takriban m 8."
+    "14f68c34": "Mahandaki ya reli nyepesi na metro yana kimo cha takriban m 5 hadi 6 kutoka reli hadi dari, ya njia kuu yenye nyaya za juu hadi takriban m 8.",
+    "397d83ae": "Kivuko cha pundamilia katika barabara ya mjini hupitiwa na watu kuanzia makumi machache hadi mamia kadhaa kwa saa; 90 ni barabara tulivu ya maduka. Magari na mabasi husimama kwa kila mmoja, hivyo mamia machache kwa saa tayari hupunguza kasi ya barabara kwa wazi. Mpangaji anaweza kuweka idadi kwa kila makutano.",
+    "d47d4769": "Ucheleweshaji sawa kwenye taa kwa HCM: nusu ya mzunguko mara mraba wa sehemu ya nyekundu, gawanya kwa (1 − kiwango cha kujaa × sehemu ya kijani): mzunguko wa s 90 wenye 45 % kijani kwa kujaa 70 % hutoa takriban s 20. Mizunguko mifupi au kijani kirefu kwa barabara ya basi husubiri kidogo, mizunguko mirefu zaidi. Ratiba za njia za barabarani huiongeza kwenye kila makutano yenye taa ambayo njia hupita.",
+    "852128a3": "Kusimama, kuangalia na kuondoka, pamoja na kusubiri kidogo nafasi katika msongamano wa barabara kuu: ucheleweshaji wa HCM kwenye kusimama pande mbili ni hadi s 10 kwa kiwango cha huduma A na s 10–15 kwa B. Basi kwenye barabara kuu halisimami.",
+    "b46f880e": "Kila gari husimama na kupita kwa zamu: ucheleweshaji wa HCM kwenye kusimama pande zote ni hadi s 10 kwa kiwango cha huduma A; makutano yenye shughuli nyingi husubiri zaidi.",
+    "766a8e86": "Dereva hupunguza mwendo kuona kama mtu anakaribia kukanyaga kivuko; watu walio juu yake kweli huhesabiwa kando (street.zebra_person_hold_s).",
+    "5c70a370": "Kuvuka njia moja au mbili, takriban m 7, kwa takriban m/s 1.2 huchukua takriban s 6. Watu wakifika bila mpangilio, basi hukuta kivuko kimeshikwa kwa sehemu ya watu × muda / 3600 ya wakati na kisha husubiri wastani wa nusu ya muda huo; watu kwa saa ni road.crossing_pedestrians_per_hour au idadi ya makutano yenyewe.",
+    "1eb3202f": "Ratiba za njia za barabarani huhesabu kusubiri kwenye kila makutano yenye taa kando (street.junction_wait_signals_s), hivyo sehemu hii ya street.mixed_traffic_delay_share huondolewa katika ucheleweshaji wao wa msongamano na taa hazihesabiwi mara mbili. TCQSM huhusisha sehemu kubwa ya ucheleweshaji wa mabasi katika msongamano mchanganyiko na taa; 40 % ni thamani ya mipango."
   }
 }

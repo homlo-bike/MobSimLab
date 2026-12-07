@@ -67,14 +67,35 @@ export interface StreetSetup {
 }
 
 /**
- * One junction where the planner gives or takes traffic lights, overriding OpenStreetMap. A junction is
- * known by its OSM nodes (more than one where osm2streets joined a cluster); without a setup it keeps
- * what OSM maps. `name` and `lonlat` are for the list in the GIS tab.
+ * How traffic is controlled at a junction: traffic lights; a two-way stop (stop signs on the minor streets, the
+ * main road goes first); an all-way stop (every street stops, first come first served); or no control (give way
+ * by the road rules).
+ */
+export type JunctionControl = "signals" | "two_way_stop" | "all_way_stop" | "none";
+
+/**
+ * One junction the planner set up, overriding OpenStreetMap. A junction is known by its OSM nodes (more than one
+ * where osm2streets joined a cluster); without a setup it keeps what OSM maps. `name` and `lonlat` are for the
+ * list in the GIS tab.
  */
 export interface JunctionSetup {
   nodes: number[];
-  /** Traffic lights (`true`) or none (`false`). */
-  signals: boolean;
+  /**
+   * Traffic lights (`true`) or none (`false`), for the engines that only know lights. Set with `control`;
+   * a setup saved before controls had only this. Missing: the lights as OSM maps them.
+   */
+  signals?: boolean;
+  /** The control the planner set; missing: from `signals` where set, else as OSM maps it. */
+  control?: JunctionControl;
+  /** A two-way stop's main road: the OSM ways that go first. Missing: the biggest streets there. */
+  main?: number[];
+  /** Zebra crossings where people on foot go first (`true`), or none (`false`); missing: as OSM maps them. */
+  priority_crossings?: boolean;
+  /**
+   * People walking across its priority crossings per hour, all of them together, in the road simulation.
+   * Missing: the assumption library's typical number.
+   */
+  pedestrians_per_hour?: number;
   /** Where it is, to show it again. */
   lonlat: LonLat;
   /** Its streets' names when it was set up, for the list. */

@@ -1,4 +1,4 @@
-import type { DelayShares } from "../features/street-lines/types";
+import type { DelayShares, JunctionTiming } from "../features/street-lines/types";
 import { MIXED_DELAY, PAINTED_DELAY } from "../features/street-setup/model";
 import rulesData from "./design-rules.generated.json";
 import type { ServiceCalendar, SimulationYears } from "./calendar";
@@ -644,5 +644,32 @@ export function streetRulesFrom(doc: PreferencesDoc | null | undefined): {
     detour_warn_m: paramNumber("street.detour_warn_m", doc?.values),
     directness_warn_ratio: paramNumber("street.directness_warn_ratio", doc?.values),
     directness_min_m: paramNumber("street.directness_min_m", doc?.values),
+  };
+}
+
+/** Purpose: the central value of a library parameter for every mode, 0 when it is not a number. */
+function libraryCentral(id: string): number {
+  const p = LIBRARY_PARAMS.find((x) => x.id === id);
+  const v = p ? paramLibrary(p, "*") : undefined;
+  return Array.isArray(v) ? v[1] : 0;
+}
+
+/**
+ * Purpose: the expected waits of a bus at junctions the street line tool adds to running times, and the share
+ * of the main roads' traffic delay that is waiting at lights: the project's values where it set them, else
+ * the library's.
+ */
+export function junctionTimingFrom(doc: PreferencesDoc | null | undefined): JunctionTiming {
+  const v = (id: string) => Math.max(0, prefValue(doc, id) ?? libraryCentral(id));
+  return {
+    waits: {
+      signals_s: v("street.junction_wait_signals_s"),
+      stop_s: v("street.junction_wait_stop_s"),
+      all_way_stop_s: v("street.junction_wait_all_way_stop_s"),
+      zebra_s: v("street.junction_wait_zebra_s"),
+      zebra_person_s: v("street.zebra_person_hold_s"),
+      people_per_hour: v("road.crossing_pedestrians_per_hour"),
+    },
+    signal_share: Math.min(1, v("street.mixed_traffic_signal_share")),
   };
 }

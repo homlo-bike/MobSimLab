@@ -1,7 +1,19 @@
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
-import { LANE_MIN_ZOOM, type LaneGeometry, type Structure } from "../street-setup/lanes";
-import { effective, junctionSetupOf, priority } from "../street-setup/model";
-import type { JunctionSetup, StreetInfo, StreetSetup } from "../street-setup/types";
+import {
+  LANE_MIN_ZOOM,
+  type JunctionGeometry,
+  type LaneGeometry,
+  type Structure,
+} from "../street-setup/lanes";
+import {
+  controlOf,
+  defaultMain,
+  effective,
+  junctionSetupOf,
+  priority,
+  priorityCrossingsOf,
+} from "../street-setup/model";
+import type { JunctionControl, JunctionSetup, StreetInfo, StreetSetup } from "../street-setup/types";
 
 /**
  * The street layout every map tab draws the same way (Simulator, Create, GIS and the plugins' map tabs), read-only:
@@ -13,7 +25,11 @@ import type { JunctionSetup, StreetInfo, StreetSetup } from "../street-setup/typ
  *   planner's setups applied (set-up streets with a dark edge), bridges with a dark casing over the streets under
  *   them, tunnels dashed and faded;
  * - from LANE_MIN_ZOOM the lanes, junctions (traffic lights amber), road markings and tram rails, bridges outlined
- *   and tunnels faded. The lines fade out as the lanes fade in, over half a zoom level.
+ *   and tunnels faded. The lines fade out as the lanes fade in, over half a zoom level. Sidewalks carry on round
+ *   the junctions' corners, and each junction shows its control: signal heads, stop lines and painted crossings at
+ *   traffic lights; STOP signs and stop lines on the minor streets and give-way diamonds on the main road of a
+ *   two-way stop; STOP signs and stop lines on every street of an all-way stop; zebra stripes for crossings where
+ *   people on foot go first.
  *
  * Ids start `st-`. Each layer belongs to one row of the layer list (map/layerStack `STREET_LAYERS`).
  */
@@ -27,7 +43,8 @@ const LINES = "st-streets";
 const LANES = "st-lanes";
 const JUNCTIONS = "st-junctions";
 const MARKINGS = "st-markings";
-const SOURCES = [LINES, LANES, JUNCTIONS, MARKINGS] as const;
+const CONTROLS = "st-controls";
+const SOURCES = [LINES, LANES, JUNCTIONS, MARKINGS, CONTROLS] as const;
 
 /** Lane colours as on the ground (asphalt, red bus lanes, green bike lanes), shared with the legend. */
 export const LANE_COLOR = {
@@ -86,14 +103,22 @@ export const STREET_LAYER_IDS = {
     "st-markings-tunnel-rails",
   ],
   streets: ["st-streets-casing", "st-streets"],
-  junctions: ["st-junctions"],
+  junctions: ["st-junctions", "st-junctions-corners"],
   lanes: ["st-lanes"],
-  markings: ["st-markings-lane", "st-markings-centre", "st-markings-rails"],
+  markings: [
+    "st-markings-lane",
+    "st-markings-centre",
+    "st-markings-rails",
+    "st-markings-junction-zebra",
+    "st-markings-junction-lines",
+    "st-markings-junction-signs",
+  ],
   bridges: [
     "st-bridges-casing",
     "st-bridges",
     "st-bridge-outline",
     "st-junctions-bridge",
+    "st-junctions-bridge-corners",
     "st-lanes-bridge",
     "st-markings-bridge-lane",
     "st-markings-bridge-centre",
@@ -163,6 +188,8 @@ export function ensureStreetLayout(map: MapLibreMap): void {
     "fill-color": ["case", ["get", "signals"], SIGNAL_JUNCTION_COLOR, JUNCTION_COLOR],
     "fill-opacity": lanesOpacity(opacity),
   });
+  const isCorner: Expr = ["==", ["get", "part"], "corner"];
+  const cornerPaint = { "fill-color": LANE_COLOR.pavement, "fill-opacity": lanesOpacity(1) };
   const markingWidth = zoom([LANE_MIN_ZOOM, 0.5, 19, 2]);
   const markings = (prefix: string, filter: Expr, opacity: number) => {
     // Road markings stay white on a dark basemap too (map/darkLayers.ts).
@@ -265,8 +292,16 @@ export function ensureStreetLayout(map: MapLibreMap): void {
     type: "fill",
     source: JUNCTIONS,
     minzoom: LANE_MIN_ZOOM,
-    filter: ["!", isStructure("bridge")],
+    filter: ["all", ["!", isStructure("bridge")], ["!", isCorner]],
     paint: junctionPaint(1),
+  });
+  add({
+    id: "st-junctions-corners",
+    type: "fill",
+    source: JUNCTIONS,
+    minzoom: LANE_MIN_ZOOM,
+    filter: ["all", ["!", isStructure("bridge")], isCorner],
+    paint: cornerPaint,
   });
   add({
     id: "st-lanes",
@@ -278,6 +313,7 @@ export function ensureStreetLayout(map: MapLibreMap): void {
     paint: lanePaint(1),
   });
   markings("st-markings", isStructure("ground"), 1);
+  addControlLayers(map, add);
 
   // Bridges: over the streets they cross, with a dark casing.
   const bridge: Expr = ["get", "bridge"];
@@ -314,8 +350,16 @@ export function ensureStreetLayout(map: MapLibreMap): void {
     type: "fill",
     source: JUNCTIONS,
     minzoom: LANE_MIN_ZOOM,
-    filter: isStructure("bridge"),
+    filter: ["all", isStructure("bridge"), ["!", isCorner]],
     paint: junctionPaint(1),
+  });
+  add({
+    id: "st-junctions-bridge-corners",
+    type: "fill",
+    source: JUNCTIONS,
+    minzoom: LANE_MIN_ZOOM,
+    filter: ["all", isStructure("bridge"), isCorner],
+    paint: cornerPaint,
   });
   add({
     id: "st-lanes-bridge",
@@ -393,6 +437,7 @@ export function drawStreetLanes(
   map: MapLibreMap,
   g: LaneGeometry | null,
   junctions: readonly JunctionSetup[] = [],
+  classOf?: (way: number) => string | undefined,
 ): void {
   set(
     map,
@@ -403,7 +448,7 @@ export function drawStreetLanes(
       geometry: { type: "Polygon", coordinates: [positions(l.ring)] },
     })),
   );
-  drawStreetJunctions(map, g, junctions);
+  drawStreetJunctions(map, g, junctions, classOf);
   set(
     map,
     MARKINGS,
@@ -421,25 +466,259 @@ export function drawStreetLanes(
     }
 }
 
-/** Purpose: draw the junction shapes, those with traffic lights (OSM's, or the planner's where set) in amber. */
+/**
+ * Purpose: draw the junction shapes, those with traffic lights (OSM's, or the planner's where set) in amber, their
+ * sidewalk corners, and the markings and signs of each junction's control (the planner's where set, else OSM's).
+ * Inputs: the shapes; the planner's junction setups; the class of each street (OSM `highway`), for a two-way stop's
+ * main road where the setup names none.
+ */
 export function drawStreetJunctions(
   map: MapLibreMap,
   g: LaneGeometry | null,
   junctions: readonly JunctionSetup[],
+  classOf: (way: number) => string | undefined = () => undefined,
 ): void {
-  set(
-    map,
-    JUNCTIONS,
-    (g?.junctions ?? [])
-      .filter((j) => j.ring.length >= 6)
-      .map((j) => ({
-        type: "Feature",
-        properties: {
-          key: j.nodes.join(","),
-          signals: junctionSetupOf(junctions, j.nodes)?.signals ?? j.signals,
-          structure: j.structure ?? "ground",
-        },
-        geometry: { type: "Polygon", coordinates: [positions(j.ring)] },
-      })),
+  const shapes: unknown[] = [];
+  const controls: unknown[] = [];
+  for (const j of g?.junctions ?? []) {
+    if (j.ring.length < 6) continue;
+    const setup = junctionSetupOf(junctions, j.nodes);
+    const osm = j.osm_control ?? (j.signals ? "signals" : "none");
+    const control = j.crossing ? controlOf(setup, osm) : osm;
+    const structure = j.structure ?? "ground";
+    shapes.push({
+      type: "Feature",
+      properties: { key: j.nodes.join(","), signals: control === "signals", control, structure },
+      geometry: { type: "Polygon", coordinates: [positions(j.ring)] },
+    });
+    for (const c of j.corners ?? [])
+      if (c.length >= 8)
+        shapes.push({
+          type: "Feature",
+          properties: { part: "corner", structure },
+          geometry: { type: "Polygon", coordinates: [positions(c)] },
+        });
+    if (j.crossing) controls.push(...controlFeatures(j, setup, control, classOf));
+  }
+  set(map, JUNCTIONS, shapes);
+  set(map, CONTROLS, controls);
+}
+
+/** What a junction's control draws on one street end. */
+type Sign = "stop" | "give_way" | "signal";
+
+/**
+ * Purpose: the markings and signs of one junction's control, as GeoJSON features (`kind`: `stop_line`,
+ * `crossing_edge`, `zebra` or `sign` with its `icon`).
+ */
+export function controlFeatures(
+  j: JunctionGeometry,
+  setup: JunctionSetup | undefined,
+  control: JunctionControl,
+  classOf: (way: number) => string | undefined,
+): unknown[] {
+  const out: unknown[] = [];
+  const approaches = j.approaches ?? [];
+  const zebras = control !== "signals" && priorityCrossingsOf(setup, j.osm_zebra ?? false);
+  const main = new Set(
+    control === "two_way_stop" ? (setup?.main?.length ? setup.main : defaultMain(approaches, classOf)) : [],
   );
+  const line = (kind: string, path: readonly number[]) =>
+    out.push({
+      type: "Feature",
+      properties: { kind },
+      geometry: { type: "LineString", coordinates: positions(path) },
+    });
+  for (const a of approaches) {
+    const sign: Sign | null =
+      control === "signals"
+        ? "signal"
+        : control === "all_way_stop"
+          ? "stop"
+          : control === "two_way_stop"
+            ? main.has(a.way)
+              ? "give_way"
+              : "stop"
+            : null;
+    if (sign && sign !== "give_way" && a.stop_line.length >= 4) line("stop_line", a.stop_line);
+    if (sign && a.sign.length >= 2)
+      out.push({
+        type: "Feature",
+        properties: { kind: "sign", icon: SIGN_ICON[sign] },
+        geometry: { type: "Point", coordinates: [a.sign[0]!, a.sign[1]!] },
+      });
+    if (a.crossing.length >= 10) {
+      if (zebras)
+        for (const z of a.zebra)
+          out.push({
+            type: "Feature",
+            properties: { kind: "zebra" },
+            geometry: { type: "Polygon", coordinates: [positions(z)] },
+          });
+      else if (control === "signals") {
+        // The band's two long sides: from its first corner to the second, and from the fourth to the third.
+        const c = a.crossing;
+        line("crossing_edge", [c[0]!, c[1]!, c[2]!, c[3]!]);
+        line("crossing_edge", [c[6]!, c[7]!, c[4]!, c[5]!]);
+      }
+    }
+  }
+  return out;
+}
+
+/** The sign images, by what they show. */
+const SIGN_ICON: Record<Sign, string> = {
+  stop: "st-sign-stop",
+  give_way: "st-sign-give-way",
+  signal: "st-sign-signal",
+};
+
+/** Pixels per CSS pixel of the sign images. */
+const SIGN_RATIO = 2;
+/** Size of a sign image, CSS pixels. */
+const SIGN_PX = 18;
+
+/**
+ * Purpose: draw one sign image: a red octagon with STOP, a yellow diamond with a white rim (main road, the others
+ * give way) or a signal head (red, amber and green lights in a dark box). Null where the browser has no canvas.
+ */
+export function signImage(sign: Sign): ImageData | null {
+  if (typeof document === "undefined") return null;
+  const size = SIGN_PX * SIGN_RATIO;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext?.("2d");
+  if (!ctx) return null;
+  const c = size / 2;
+  ctx.lineJoin = "round";
+  if (sign === "stop") {
+    const r = size * 0.46;
+    ctx.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const a = Math.PI / 8 + (k * Math.PI) / 4;
+      ctx.lineTo(c + r * Math.cos(a), c + r * Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.fillStyle = "#dc2626";
+    ctx.fill();
+    ctx.lineWidth = size * 0.07;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `bold ${Math.round(size * 0.27)}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("STOP", c, c + size * 0.02, size * 0.7);
+  } else if (sign === "give_way") {
+    const r = size * 0.46;
+    ctx.beginPath();
+    ctx.moveTo(c, c - r);
+    ctx.lineTo(c + r, c);
+    ctx.lineTo(c, c + r);
+    ctx.lineTo(c - r, c);
+    ctx.closePath();
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.lineWidth = size * 0.05;
+    ctx.strokeStyle = "#334155";
+    ctx.stroke();
+    const q = r * 0.55;
+    ctx.beginPath();
+    ctx.moveTo(c, c - q);
+    ctx.lineTo(c + q, c);
+    ctx.lineTo(c, c + q);
+    ctx.lineTo(c - q, c);
+    ctx.closePath();
+    ctx.fillStyle = "#facc15";
+    ctx.fill();
+  } else {
+    const w = size * 0.42;
+    const h = size * 0.92;
+    ctx.fillStyle = "#1f2937";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = size * 0.05;
+    ctx.beginPath();
+    ctx.roundRect?.(c - w / 2, c - h / 2, w, h, size * 0.08);
+    ctx.fill();
+    ctx.stroke();
+    ["#ef4444", "#f59e0b", "#22c55e"].forEach((color, k) => {
+      ctx.beginPath();
+      ctx.arc(c, c - h / 3 + (k * h) / 3, w * 0.3, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    });
+  }
+  return ctx.getImageData(0, 0, size, size);
+}
+
+/** Purpose: add the sign images the map lacks (again after a basemap switch drops them). */
+function addSignImages(map: MapLibreMap): void {
+  for (const [sign, id] of Object.entries(SIGN_ICON) as [Sign, string][]) {
+    if (map.hasImage?.(id)) continue;
+    const img = signImage(sign);
+    if (img) map.addImage(id, img, { pixelRatio: SIGN_RATIO });
+  }
+}
+
+/** Maps whose sign images are watched for (once each). */
+const watched = new WeakSet<MapLibreMap>();
+
+/**
+ * Purpose: add the layers of the junctions' controls over the lane markings: zebra stripes, stop lines and the
+ * painted edges of crossings at lights, then the signs. Side effects: adds the layers and the sign images.
+ */
+function addControlLayers(map: MapLibreMap, add: (spec: Record<string, unknown>) => void): void {
+  addSignImages(map);
+  if (!watched.has(map) && typeof map.on === "function") {
+    watched.add(map);
+    map.on("styleimagemissing", (e: { id?: string }) => {
+      if (e.id?.startsWith("st-sign-")) addSignImages(map);
+    });
+  }
+  const kind = (k: string): Expr => ["==", ["get", "kind"], k];
+  add({
+    id: "st-markings-junction-zebra",
+    type: "fill",
+    source: CONTROLS,
+    minzoom: LANE_MIN_ZOOM,
+    filter: kind("zebra"),
+    paint: { "fill-color": "#ffffff", "fill-opacity": lanesOpacity(0.95) },
+  });
+  add({
+    id: "st-markings-junction-lines",
+    type: "line",
+    source: CONTROLS,
+    minzoom: LANE_MIN_ZOOM,
+    filter: ["any", kind("stop_line"), kind("crossing_edge")],
+    layout: { "line-cap": "butt" },
+    paint: {
+      "line-color": "#ffffff",
+      // About 0.4 m wide for a stop line and 0.2 m for a crossing's edge, as on the ground.
+      "line-width": [
+        "interpolate",
+        ["exponential", 2],
+        ["zoom"],
+        LANE_MIN_ZOOM,
+        ["case", kind("stop_line"), 0.8, 0.5],
+        22,
+        ["case", kind("stop_line"), 50, 25],
+      ],
+      "line-opacity": lanesOpacity(0.95),
+    },
+  });
+  add({
+    id: "st-markings-junction-signs",
+    type: "symbol",
+    source: CONTROLS,
+    minzoom: LANE_MIN_ZOOM,
+    filter: kind("sign"),
+    layout: {
+      "icon-image": ["get", "icon"],
+      "icon-size": zoom([LANE_MIN_ZOOM, 0.6, 18, 1, 20, 1.6]),
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
+    },
+    paint: { "icon-opacity": lanesOpacity(1) },
+  });
 }

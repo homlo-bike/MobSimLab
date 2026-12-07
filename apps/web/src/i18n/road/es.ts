@@ -129,6 +129,10 @@ export const roadEs = {
     "Esta simulación se guardó antes de registrar los horarios de servicio, así que sus vehículos mantienen el color de su línea. Vuelva a ejecutarla para verlos por puntualidad.",
   "road.step.streets": "Cargando las calles: {done} de {of} teselas del mapa…",
   "road.note.junctionSetup": "Intersecciones: {on} intersecciones con semáforo, {off} sin él",
+  "road.note.stopSigns":
+    "Señales de pare: {planner} cruces configurados con pare en dos o todas las vías, {osm} como en OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Pasos con prioridad: {junctions} cruces donde coches y autobuses ceden el paso a {people} peatones por hora",
   "road.note.gateOffStreet":
     "Cochera {depot}: una entrada no está junto a una calle que pueda usar un autobús",
   "road.note.flatGround":

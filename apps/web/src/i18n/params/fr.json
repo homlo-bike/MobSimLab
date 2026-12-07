@@ -694,7 +694,14 @@
     "analysis.suggest_transfer_weight": "Propositions de lignes : poids d'un déplacement avec une correspondance par rapport à un déplacement direct",
     "analysis.suggest_min_trips_per_bus_hour": "Propositions de lignes : nombre minimal de déplacements par heure-bus pour tracer une ligne esquissée",
     "analysis.suggest_trips_per_person": "Propositions de lignes sans calcul de demande : déplacements motorisés d'un habitant par jour ouvrable",
-    "analysis.suggest_reach_m": "Propositions de lignes sans calcul de demande : distance sur laquelle les déplacements entre deux lieux tombent à environ un tiers"
+    "analysis.suggest_reach_m": "Propositions de lignes sans calcul de demande : distance sur laquelle les déplacements entre deux lieux tombent à environ un tiers",
+    "road.crossing_pedestrians_per_hour": "Simulation routière : personnes par heure qui traversent les passages d’un carrefour où les piétons sont prioritaires",
+    "street.junction_wait_signals_s": "Attente prévue d’un bus aux feux, par carrefour franchi",
+    "street.junction_wait_stop_s": "Attente prévue d’un bus à un panneau STOP en venant d’une rue secondaire d’un carrefour à stop",
+    "street.junction_wait_all_way_stop_s": "Attente prévue d’un bus à un stop toutes directions",
+    "street.junction_wait_zebra_s": "Temps qu’un bus perd en ralentissant devant un passage piéton où les piétons sont prioritaires",
+    "street.zebra_person_hold_s": "Durée pendant laquelle une personne sur un passage piéton retient un bus",
+    "street.mixed_traffic_signal_share": "Part du retard dans la circulation d’un axe principal due à l’attente aux feux"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",
@@ -778,6 +785,7 @@
     "kg CO2e per vehicle-km": "kg CO2e par véhicule-km",
     "boardings per route-km a day": "montées par km de ligne et par jour",
     "boardings per vehicle a day": "montées par véhicule en service et par jour",
-    "trips/bus-hour": "déplacements/heure-bus"
+    "trips/bus-hour": "déplacements/heure-bus",
+    "people/h": "pers./h"
   }
 }

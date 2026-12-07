@@ -694,7 +694,14 @@
     "analysis.suggest_transfer_weight": "Mapendekezo ya njia: safari yenye kubadilisha mara moja inahesabiwa kiasi gani ikilinganishwa na ya moja kwa moja",
     "analysis.suggest_min_trips_per_bus_hour": "Mapendekezo ya njia: safari chache zaidi kwa saa-basi ili njia ya rasimu ichorwe",
     "analysis.suggest_trips_per_person": "Mapendekezo ya njia bila uendeshaji wa mahitaji: safari za magari za mkazi mmoja kwa siku ya kazi",
-    "analysis.suggest_reach_m": "Mapendekezo ya njia bila uendeshaji wa mahitaji: umbali ambao safari kati ya mahali pawili hushuka hadi karibu theluthi"
+    "analysis.suggest_reach_m": "Mapendekezo ya njia bila uendeshaji wa mahitaji: umbali ambao safari kati ya mahali pawili hushuka hadi karibu theluthi",
+    "road.crossing_pedestrians_per_hour": "Uigaji wa barabara: watu kwa saa wanaovuka kwenye makutano ambapo watembea kwa miguu wana kipaumbele",
+    "street.junction_wait_signals_s": "Muda unaotarajiwa wa basi kusubiri kwenye taa za barabarani, kwa kila makutano linalopita",
+    "street.junction_wait_stop_s": "Muda unaotarajiwa wa basi kusubiri kwenye alama ya SIMAMA likitoka barabara ya pembeni ya makutano ya kusimama pande mbili",
+    "street.junction_wait_all_way_stop_s": "Muda unaotarajiwa wa basi kusubiri kwenye makutano ya kusimama pande zote",
+    "street.junction_wait_zebra_s": "Muda ambao basi hupoteza likipunguza mwendo kwa kivuko cha pundamilia ambapo watembea kwa miguu hutangulia",
+    "street.zebra_person_hold_s": "Mtu mmoja kwenye kivuko cha pundamilia hulizuia basi kwa muda gani",
+    "street.mixed_traffic_signal_share": "Sehemu ya ucheleweshaji katika msongamano wa barabara kuu ambayo ni kusubiri kwenye taa"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",
@@ -778,6 +785,7 @@
     "kg CO2e per vehicle-km": "kg CO2e kwa gari-km",
     "boardings per route-km a day": "upandaji kwa km ya njia kwa siku",
     "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku",
-    "trips/bus-hour": "safari/saa-basi"
+    "trips/bus-hour": "safari/saa-basi",
+    "people/h": "watu/saa"
   }
 }

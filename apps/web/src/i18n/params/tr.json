@@ -694,7 +694,14 @@
     "analysis.suggest_transfer_weight": "Hat önerileri: tek aktarmalı bir yolculuğun aktarmasıza göre ne kadar sayıldığı",
     "analysis.suggest_min_trips_per_bus_hour": "Hat önerileri: taslak hattın çizilmesi için otobüs-saat başına en az yolculuk",
     "analysis.suggest_trips_per_person": "Talep çalıştırması olmadan hat önerileri: bir sakinin hafta içi motorlu yolculukları",
-    "analysis.suggest_reach_m": "Talep çalıştırması olmadan hat önerileri: iki yer arasındaki yolculukların yaklaşık üçte bire düştüğü mesafe"
+    "analysis.suggest_reach_m": "Talep çalıştırması olmadan hat önerileri: iki yer arasındaki yolculukların yaklaşık üçte bire düştüğü mesafe",
+    "road.crossing_pedestrians_per_hour": "Yol simülasyonu: yayaların öncelikli olduğu bir kavşakta geçitlerden saatte geçen kişi sayısı",
+    "street.junction_wait_signals_s": "Bir otobüsün trafik ışıklarında beklenen bekleme süresi, geçilen her kavşak için",
+    "street.junction_wait_stop_s": "Bir otobüsün, iki yönlü dur kavşağının yan sokağından gelirken DUR levhasında beklenen bekleme süresi",
+    "street.junction_wait_all_way_stop_s": "Bir otobüsün her yönden dur kavşağında beklenen bekleme süresi",
+    "street.junction_wait_zebra_s": "Bir otobüsün, yayaların öncelikli olduğu bir yaya geçidi için yavaşlarken kaybettiği süre",
+    "street.zebra_person_hold_s": "Yaya geçidindeki bir kişinin bir otobüsü ne kadar beklettiği",
+    "street.mixed_traffic_signal_share": "Ana yol trafiğindeki gecikmenin trafik ışıklarında beklemeye düşen payı"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",
@@ -778,6 +785,7 @@
     "kg CO2e per vehicle-km": "taşıt-km başına kg CO2e",
     "boardings per route-km a day": "günde hat-km başına biniş",
     "boardings per vehicle a day": "günde hizmetteki araç başına biniş",
-    "trips/bus-hour": "yolculuk/otobüs-saat"
+    "trips/bus-hour": "yolculuk/otobüs-saat",
+    "people/h": "kişi/sa"
   }
 }

@@ -14145,6 +14145,120 @@
     "*": 0
    }
   },
+  "street.junction_wait_signals_s": {
+   "used_by": [
+    "street line running times and reliability check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "hcm7",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "HCM uniform signal delay, half the cycle times the red share squared over (1 − flow ratio × green share): a 90 s cycle with 45 % green at 70 % saturation gives about 20 s. Short cycles or a long green for the bus's street wait less; long cycles more. Street line timetables add it at every junction with lights the line passes."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.junction_wait_stop_s": {
+   "used_by": [
+    "street line running times and reliability check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "hcm7",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Stopping, looking and pulling away, plus a short wait for a gap in the main road's traffic: HCM two-way stop control delay is up to 10 s at level of service A and 10–15 s at B. A bus on the main road does not stop."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.junction_wait_all_way_stop_s": {
+   "used_by": [
+    "street line running times and reliability check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "hcm7",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Every vehicle stops and goes in turn: HCM all-way stop control delay is up to 10 s at level of service A; busy junctions wait longer."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.junction_wait_zebra_s": {
+   "used_by": [
+    "street line running times and reliability check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A driver slows to see whether anyone is about to step onto the crossing; the people actually on it are counted separately (street.zebra_person_hold_s)."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.zebra_person_hold_s": {
+   "used_by": [
+    "street line running times and reliability check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "hcm7",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Crossing one or two lanes, about 7 m, at about 1.2 m/s takes about 6 s. With people arriving at random, a bus finds the crossing held a share people × hold / 3600 of the time and then waits half a hold; the people per hour are road.crossing_pedestrians_per_hour or the junction's own number."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.mixed_traffic_signal_share": {
+   "used_by": [
+    "street line running times and reliability check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3",
+      "hcm7",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Street line timetables count the wait at each junction with lights on its own (street.junction_wait_signals_s), so this share of street.mixed_traffic_delay_share is taken out of their traffic delay, and the lights are not counted twice. TCQSM attributes a large part of bus delay in mixed traffic to signals; 40 % is a planning value."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "street.bus_lane_delay_share": {
    "used_by": [
     "street line running times and reliability check",
@@ -14417,6 +14531,24 @@
       "mobsimlab-derivation"
      ],
      "rationale": "In-motion charging trolleybuses recharge their traction battery from the wires at roughly 50–200 kW on top of the power for driving; the road simulation gives this power to the battery on every street with a trolleybus wire (OSM trolley_wire)."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.crossing_pedestrians_per_hour": {
+   "used_by": [
+    "road simulation priority crossings"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A zebra crossing on a town street sees from a few dozen to several hundred people an hour; 90 is a quiet high street. Cars and buses stop for each of them, so a few hundred an hour slow the road noticeably. The planner can set the number per junction."
     }
    ],
    "modes": {

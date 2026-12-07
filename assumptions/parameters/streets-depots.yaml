@@ -209,6 +209,102 @@
       check: unverified
       rationale: "Buses and trams in the general traffic of a main road lose time in queues at signals and in jams; at peak, urban bus speeds in mixed traffic are commonly 20–50 % below those in a reserved lane (TCQSM bus running speed and lane type adjustments; HCM urban street speeds). The central 25 % is a planning value until the simulation measures it; set a bus or tram lane in the GIS tab to remove it."
 
+- key: street.junction_wait_signals_s
+  label: "Expected wait of a bus at traffic lights, per junction passed"
+  group: Depots and streets
+  unit: s
+  used_by: [street line running times and reliability check]
+  values:
+    - context:
+        mode: "*"
+      low: 10
+      central: 20
+      high: 35
+      basis: educated-guess
+      sources: [hcm7, mobsimlab-derivation]
+      check: unverified
+      rationale: "HCM uniform signal delay, half the cycle times the red share squared over (1 − flow ratio × green share): a 90 s cycle with 45 % green at 70 % saturation gives about 20 s. Short cycles or a long green for the bus's street wait less; long cycles more. Street line timetables add it at every junction with lights the line passes."
+
+- key: street.junction_wait_stop_s
+  label: "Expected wait of a bus at a STOP sign coming from a side street of a two-way stop"
+  group: Depots and streets
+  unit: s
+  used_by: [street line running times and reliability check]
+  values:
+    - context:
+        mode: "*"
+      low: 6
+      central: 10
+      high: 20
+      basis: educated-guess
+      sources: [hcm7, mobsimlab-derivation]
+      check: unverified
+      rationale: "Stopping, looking and pulling away, plus a short wait for a gap in the main road's traffic: HCM two-way stop control delay is up to 10 s at level of service A and 10–15 s at B. A bus on the main road does not stop."
+
+- key: street.junction_wait_all_way_stop_s
+  label: "Expected wait of a bus at an all-way stop"
+  group: Depots and streets
+  unit: s
+  used_by: [street line running times and reliability check]
+  values:
+    - context:
+        mode: "*"
+      low: 5
+      central: 8
+      high: 15
+      basis: educated-guess
+      sources: [hcm7, mobsimlab-derivation]
+      check: unverified
+      rationale: "Every vehicle stops and goes in turn: HCM all-way stop control delay is up to 10 s at level of service A; busy junctions wait longer."
+
+- key: street.junction_wait_zebra_s
+  label: "Time a bus loses slowing down for a zebra crossing where people on foot go first"
+  group: Depots and streets
+  unit: s
+  used_by: [street line running times and reliability check]
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 3
+      high: 6
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "A driver slows to see whether anyone is about to step onto the crossing; the people actually on it are counted separately (street.zebra_person_hold_s)."
+
+- key: street.zebra_person_hold_s
+  label: "How long one person on a zebra crossing holds up a bus"
+  group: Depots and streets
+  unit: s
+  used_by: [street line running times and reliability check]
+  values:
+    - context:
+        mode: "*"
+      low: 4
+      central: 6
+      high: 10
+      basis: educated-guess
+      sources: [hcm7, mobsimlab-derivation]
+      check: unverified
+      rationale: "Crossing one or two lanes, about 7 m, at about 1.2 m/s takes about 6 s. With people arriving at random, a bus finds the crossing held a share people × hold / 3600 of the time and then waits half a hold; the people per hour are road.crossing_pedestrians_per_hour or the junction's own number."
+
+- key: street.mixed_traffic_signal_share
+  label: "Share of the delay in a main road's traffic that is waiting at traffic lights"
+  group: Depots and streets
+  unit: share
+  used_by: [street line running times and reliability check]
+  values:
+    - context:
+        mode: "*"
+      low: 0.25
+      central: 0.4
+      high: 0.6
+      basis: educated-guess
+      sources: [tcqsm3, hcm7, mobsimlab-derivation]
+      check: unverified
+      rationale: "Street line timetables count the wait at each junction with lights on its own (street.junction_wait_signals_s), so this share of street.mixed_traffic_delay_share is taken out of their traffic delay, and the lights are not counted twice. TCQSM attributes a large part of bus delay in mixed traffic to signals; 40 % is a planning value."
+
 - key: street.bus_lane_delay_share
   label: "Extra running time in a painted (not separated) bus or tram lane (share of the free-flow time)"
   group: Depots and streets
@@ -433,6 +529,22 @@
       sources: [uitp-trolleybus-tco, mobsimlab-derivation]
       check: unverified
       rationale: "In-motion charging trolleybuses recharge their traction battery from the wires at roughly 50–200 kW on top of the power for driving; the road simulation gives this power to the battery on every street with a trolleybus wire (OSM trolley_wire)."
+
+- key: road.crossing_pedestrians_per_hour
+  label: "Road simulation: people walking across a priority crossing per hour, at each junction where people go first"
+  group: Depots and streets
+  unit: people/h
+  used_by: [road simulation priority crossings]
+  values:
+    - context:
+        mode: "*"
+      low: 30
+      central: 90
+      high: 300
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "A zebra crossing on a town street sees from a few dozen to several hundred people an hour; 90 is a quiet high street. Cars and buses stop for each of them, so a few hundred an hour slow the road noticeably. The planner can set the number per junction."
 
 - key: road.battery_capacity_kwh
   label: "Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires"

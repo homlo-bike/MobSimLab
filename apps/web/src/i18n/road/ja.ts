@@ -128,6 +128,10 @@ export const roadJa = {
     "この実行は運行時刻の記録前に保存されたため、車両は路線の色のままです。定時性で見るには再実行してください。",
   "road.step.streets": "道路を読み込み中: {of} 枚中 {done} 枚の地図タイル…",
   "road.note.junctionSetup": "交差点の設定: 信号ありの交差点 {on}、信号なし {off}",
+  "road.note.stopSigns":
+    "一時停止標識: {planner} 交差点を二方向または全方向一時停止に設定、{osm} は OpenStreetMap のとおり",
+  "road.note.priorityCrossings":
+    "優先横断歩道: 車とバスが1時間に {people} 人の歩行者に道を譲る交差点 {junctions} か所",
   "road.note.gateOffStreet": "車庫 {depot}: 出入口のひとつがバスの通れる道路の近くにありません",
   "road.note.flatGround":
     "地面の標高を読み込めなかったため、この実行では道路は平坦です。バッテリー消費に上り坂と下り坂は含まれません。",

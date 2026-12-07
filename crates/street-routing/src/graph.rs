@@ -22,6 +22,8 @@ pub struct Node {
     pub turn_round: bool,
     /// Barrier that stops buses (bollard, gate without bus access...).
     pub blocked: bool,
+    /// Traffic lights, stop signs and zebra crossings mapped here ([`crate::junctions`]).
+    pub control: crate::junctions::NodeControl,
 }
 
 /// Directed road arc between two consecutive way nodes.
@@ -52,6 +54,9 @@ pub struct Arc {
     /// Main road (trunk, primary, secondary): its traffic holds up buses outside a separated
     /// bus lane.
     pub main_road: bool,
+    /// Rank of the road class, biggest first (`crate::junctions::class_rank`): the main road of a
+    /// junction with stop signs where nothing says which streets stop.
+    pub rank: u8,
     /// Extra running time lost in traffic, as a share of the free-flow time
     /// ([`crate::setup::delay_share`]).
     pub delay_share: f64,
@@ -382,6 +387,7 @@ impl RoadGraph {
                                 Some("turning_circle" | "turning_loop" | "mini_roundabout")
                             ),
                             blocked: node_blocked(&n.tags),
+                            control: crate::junctions::NodeControl::from_tags(&n.tags),
                         });
                         (g.nodes.len() - 1) as u32
                     })
@@ -409,6 +415,7 @@ impl RoadGraph {
                         guideway: info.guideway,
                         bus_lane: info.bus_lane,
                         main_road: info.main_road,
+                        rank: crate::junctions::class_rank(&w.tags),
                         delay_share: info.delay_share,
                         wire,
                         max_height_m: mh,

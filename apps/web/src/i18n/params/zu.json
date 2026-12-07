@@ -694,7 +694,14 @@
     "analysis.suggest_transfer_weight": "Iziphakamiso zemizila: ukuthi uhambo olunokushintsha kanye lubalwa kangakanani uma luqhathaniswa noluqondile",
     "analysis.suggest_min_trips_per_bus_hour": "Iziphakamiso zemizila: uhambo oluncane kakhulu ngehora-lebhasi ukuze umzila osalungiswa udwetshwe",
     "analysis.suggest_trips_per_person": "Iziphakamiso zemizila ngaphandle kokusebenza kwesidingo: uhambo lwezimoto lomhlali oyedwa ngosuku lomsebenzi",
-    "analysis.suggest_reach_m": "Iziphakamiso zemizila ngaphandle kokusebenza kwesidingo: ibanga lapho uhambo phakathi kwezindawo ezimbili lwehla luye cishe kokukodwa kokuthathu"
+    "analysis.suggest_reach_m": "Iziphakamiso zemizila ngaphandle kokusebenza kwesidingo: ibanga lapho uhambo phakathi kwezindawo ezimbili lwehla luye cishe kokukodwa kokuthathu",
+    "road.crossing_pedestrians_per_hour": "Ukulingisa komgwaqo: abantu ngehora abawela ezindaweni zokuwela empambanweni lapho abahamba ngezinyawo beqala khona",
+    "street.junction_wait_signals_s": "Ukulinda okulindelekile kwebhasi emarobhothini, empambanweni ngayinye eyidlulayo",
+    "street.junction_wait_stop_s": "Ukulinda okulindelekile kwebhasi ophawini lwe-STOP lapho livela emgwaqweni oseceleni wempambano yokuma yezinhlangothi ezimbili",
+    "street.junction_wait_all_way_stop_s": "Ukulinda okulindelekile kwebhasi empambanweni yokuma kuzo zonke izinhlangothi",
+    "street.junction_wait_zebra_s": "Isikhathi ibhasi elisilahlekelwayo lapho lehlisa ijubane endaweni yokuwela lapho abahamba ngezinyawo beqala khona",
+    "street.zebra_person_hold_s": "Umuntu oyedwa endaweni yokuwela ulibamba isikhathi esingakanani ibhasi",
+    "street.mixed_traffic_signal_share": "Ingxenye yokubambezeleka ethrafikini yomgwaqo omkhulu okungukulinda emarobhothini"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",
@@ -778,6 +785,7 @@
     "kg CO2e per vehicle-km": "kg CO2e ngemoto-km ngayinye",
     "boardings per route-km a day": "ukugibela nge-km yomzila ngosuku",
     "boardings per vehicle a day": "ukugibela ngemoto ekusebenzeni ngosuku",
-    "trips/bus-hour": "uhambo/ihora-lebhasi"
+    "trips/bus-hour": "uhambo/ihora-lebhasi",
+    "people/h": "abantu/ihora"
   }
 }
