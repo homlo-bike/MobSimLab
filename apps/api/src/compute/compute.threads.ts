@@ -15,7 +15,7 @@ import { wasmDir } from "../agents/wasm";
 /** The bundle's entry. */
 const BUNDLE = "compute.mjs";
 
-/** Most memory one engine thread may use, MB (a city's walk network or railway takes a few hundred). */
+/** Most memory one engine thread may use by default, MB (a city's walk network or railway takes a few hundred). */
 export const THREAD_HEAP_MB = 4096;
 
 /**
@@ -75,7 +75,7 @@ export interface EngineThread {
 /**
  * Purpose: start one engine in a thread of its own.
  * Inputs: the engine's name (checked against the bundle's list in the thread), what to do with each of its
- * messages, and what to do when it fails or stops (with why).
+ * messages, what to do when it fails or stops (with why), and the most heap it may use (compute.limits.ts).
  * Output: the thread. Throws ComputeMissingError when the bundle was not built.
  */
 export function startEngineThread(
@@ -83,6 +83,7 @@ export function startEngineThread(
   onMessage: (data: unknown) => void,
   onFail: (message: string) => void,
   dir = computeDir(),
+  heapMb = THREAD_HEAP_MB,
 ): EngineThread {
   const bundle = join(dir, BUNDLE);
   if (!existsSync(bundle))
@@ -92,7 +93,7 @@ export function startEngineThread(
   const t = new Worker(THREAD, {
     eval: true,
     workerData: { bundle: pathToFileURL(bundle).href, worker },
-    resourceLimits: { maxOldGenerationSizeMb: THREAD_HEAP_MB },
+    resourceLimits: { maxOldGenerationSizeMb: heapMb },
     // An engine has no business with the API's secrets.
     env: {},
   });
@@ -109,7 +110,13 @@ export function startEngineThread(
       stop(String((m as { $engineFailed: unknown }).$engineFailed));
     else onMessage(m);
   });
-  t.on("error", (e) => stop(e.message));
+  t.on("error", (e) =>
+    stop(
+      /memory/i.test(e.message)
+        ? `the calculation needed more memory than the server gives one engine (${heapMb} MB)`
+        : e.message,
+    ),
+  );
   t.on("exit", (code) => stop(code === 0 ? "the engine stopped" : `the engine stopped (${code})`));
   return {
     send: (data) => {
