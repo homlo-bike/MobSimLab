@@ -133,9 +133,9 @@ pub struct LineReport {
     /// The stations of the first outbound trip with their distance from the first terminal along the
     /// track, for the time-distance graph. Empty when no outbound trip runs.
     pub stations: Vec<StationKm>,
-    /// Length of the line along the track from the first terminal to the last, km: the shortest way
-    /// through its calls, also when no trip runs (where `stations` is empty). None when no track
-    /// joins its calls.
+    /// Length of the line along the track from the first terminal to the last, km: the first
+    /// outbound trip's, or, when none runs (`stations` is empty), the shortest way through its
+    /// calls. None when no track joins them.
     pub length_km: Option<f64>,
     /// Trips moved from their clock-face departure to keep clear of other trains.
     pub shifted: Vec<ShiftedTrip>,
@@ -892,6 +892,21 @@ pub fn publish_service_with(
             let mut trains: Vec<usize> = service().map(|r| r.vehicle).collect();
             trains.sort_unstable();
             trains.dedup();
+            let stations = earliest(0)
+                .map(|parts| through_station_km(&m, parts))
+                .unwrap_or_default();
+            // The trips' own distance where one runs; else the way along the track, looked for
+            // only then (a path search per line slowed publishing a network by a third).
+            let length_km = match stations.last() {
+                Some(s) => Some(s.km),
+                None => plan_specs
+                    .iter()
+                    .zip(&part_of)
+                    .filter(|&(_, &of)| of == i)
+                    .map(|(part, _)| route_length_m(&m, part, params.max_routes))
+                    .sum::<Option<f64>>()
+                    .map(|x| x / 1000.0),
+            };
             LineReport {
                 id: l.id.clone(),
                 trips: whole.len(),
@@ -900,16 +915,8 @@ pub fn publish_service_with(
                 trains: trains.len(),
                 issues: Vec::new(),
                 issue_msgs: Vec::new(),
-                stations: earliest(0)
-                    .map(|parts| through_station_km(&m, parts))
-                    .unwrap_or_default(),
-                length_km: plan_specs
-                    .iter()
-                    .zip(&part_of)
-                    .filter(|&(_, &of)| of == i)
-                    .map(|(part, _)| route_length_m(&m, part, params.max_routes))
-                    .sum::<Option<f64>>()
-                    .map(|x| x / 1000.0),
+                stations,
+                length_km,
                 shifted: Vec::new(),
                 unplaced: Vec::new(),
             }
