@@ -24,6 +24,7 @@ import { OverpassClient, overpassEndpoint } from "../gateway/overpass.client";
 import {
   type AreaPolygon,
   boxMeetsPolygons,
+  largestPolygon,
   polygonsBox,
   polygonsCover,
   polygonsGeoJson,
@@ -228,14 +229,17 @@ export class GeodataService implements OnApplicationBootstrap {
     const dem = of("dem");
     const demUpload = of("dem_upload");
     const areaKm2 = area ? Math.round(polygonsKm2(area.polygons) * 10) / 10 : null;
+    const largest = area ? largestPolygon(area.polygons) : null;
+    const largestKm2 = largest ? Math.round(largest.km2 * 10) / 10 : null;
     return {
       canImport: role === "owner" || role === "editor",
-      area: area ? { ...area, areaKm2 } : null,
+      area: area ? { ...area, areaKm2, largestKm2 } : null,
       osm: { ...osm, coversDrawing: covers(osm.current), matchesDrawing: matches(osm.current) },
       dem: { ...dem, coversDrawing: covers(dem.current), matchesDrawing: matches(dem.current) },
       demUpload,
+      // Overpass reads each polygon's tiles: it is the size of the largest polygon that counts, not the total.
       suggestedMethod:
-        areaKm2 !== null && areaKm2 > this.settings.overpass.maxAreaKm2 ? "geofabrik" : "overpass",
+        largestKm2 !== null && largestKm2 > this.settings.overpass.maxAreaKm2 ? "geofabrik" : "overpass",
       limits: {
         overpassMaxKm2: this.settings.overpass.maxAreaKm2,
         osmMaxAreaKm2: this.settings.maxAreaKm2,
@@ -292,9 +296,12 @@ export class GeodataService implements OnApplicationBootstrap {
       throw new BadRequestException(
         `The project area is ${Math.round(km2)} km², more than the ${this.settings.maxAreaKm2} km² an import accepts`,
       );
-    if (o.method === "overpass" && km2 > this.settings.overpass.maxAreaKm2)
+    // Overpass is used for each polygon of up to the limit, however many there are (it reads the tiles each one
+    // touches).
+    const largest = largestPolygon(area.polygons);
+    if (o.method === "overpass" && largest && largest.km2 > this.settings.overpass.maxAreaKm2)
       throw new BadRequestException(
-        `The project area is ${Math.round(km2)} km²; Overpass is used up to ${this.settings.overpass.maxAreaKm2} km². Pick a Geofabrik region or upload an .osm.pbf file.`,
+        `The polygon ${largest.name} is ${Math.round(largest.km2)} km²; Overpass is used for polygons of up to ${this.settings.overpass.maxAreaKm2} km². Split it into smaller polygons, pick a Geofabrik region or upload an .osm.pbf file.`,
       );
     const regions = o.method === "geofabrik" ? await this.regionsFor(area.polygons) : [];
     const run = await this.insert(actor, projectId, "osm", o.method, area, {

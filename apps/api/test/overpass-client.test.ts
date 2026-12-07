@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { Logger } from "@nestjs/common";
 import type { Request, Response } from "express";
 import { OverpassClient, overpassEndpoints } from "../src/gateway/overpass.client";
 import { addToLogContext, requestLogContext } from "../src/logging/context";
@@ -227,6 +228,25 @@ describe("Overpass servers (B093)", () => {
     expect(asked).toEqual(["a.test", "b.test", "b.test"]);
   });
 
+  it("logs which server answered when another did not", async () => {
+    const logged = vi.spyOn(Logger.prototype, "log").mockImplementation(() => undefined);
+    const warned = vi.spyOn(Logger.prototype, "warn").mockImplementation(() => undefined);
+    const fetchImpl = (async (url: string) =>
+      url === A
+        ? new Response("busy", { status: 502 })
+        : new Response("ok", { status: 200 })) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A, B], fetchImpl, minIntervalMs: 0, backoffMs: [1] });
+    expect(await c.run("Q")).toBe("ok");
+    expect(warned.mock.calls.map((x) => String(x[0]))).toEqual([
+      expect.stringMatching(/^a\.test did not answer/),
+    ]);
+    expect(logged.mock.calls.map((x) => String(x[0]))).toEqual([
+      expect.stringMatching(/^b\.test answered after: a\.test: /),
+    ]);
+    logged.mockRestore();
+    warned.mockRestore();
+  });
+
   it("waits a short while for a server that does not answer when others are left", async () => {
     const fetchImpl = (async (url: string, init: { signal: AbortSignal }) => {
       if (url === B) return new Response("ok", { status: 200 });
@@ -272,5 +292,49 @@ describe("Overpass servers (B093)", () => {
     expect(overpassEndpoints({ MOBSIMLAB_OVERPASS_URL: `${A}, ${B}` })).toEqual([A, B]);
     expect(overpassEndpoints({}).length).toBeGreaterThan(1);
     expect(() => overpassEndpoints({ MOBSIMLAB_OVERPASS_URL: `${A},http://b.test/api` })).toThrow();
+  });
+});
+
+describe("an Overpass server that answers with an error page", () => {
+  const PAGE =
+    '<?xml version="1.0" encoding="UTF-8"?><html><body><p><strong style="color:#FF0000">Error</strong>: ' +
+    "runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7 </p></body></html>";
+
+  it("asks the next server instead of returning the page as data", async () => {
+    const asked: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      asked.push(url);
+      if (url === "https://a.example/api/interpreter")
+        return new Response(PAGE, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+      return new Response('{"elements":[]}', {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({
+      endpoints: ["https://a.example/api/interpreter", "https://b.example/api/interpreter"],
+      fetchImpl,
+      minIntervalMs: 0,
+      backoffMs: [],
+    });
+    expect(await c.run("[out:json];node(1);out;")).toBe('{"elements":[]}');
+    expect(asked).toEqual(["https://a.example/api/interpreter", "https://b.example/api/interpreter"]);
+  });
+
+  it("says what the page says when no server has the data", async () => {
+    const fetchImpl = (async () =>
+      new Response(PAGE, {
+        status: 200,
+        headers: { "content-type": "text/html" },
+      })) as unknown as typeof fetch;
+    const c = new OverpassClient({
+      endpoint: "https://a.example/api/interpreter",
+      fetchImpl,
+      minIntervalMs: 0,
+    });
+    await expect(c.run("[out:json];node(1);out;")).rejects.toMatchObject({
+      status: 502,
+      message: expect.stringContaining("runtime error: open64"),
+    });
   });
 });

@@ -260,6 +260,21 @@ export function polygonsKm2(polygons: readonly { ring: readonly LonLat[] }[]): n
   return ringsAreaKm2(polygons.map((p) => p.ring));
 }
 
+/**
+ * Purpose: the largest of the project area's polygons, with its area in km² (Overpass is used for each polygon of up
+ * to its limit, however many there are). Output: null when there are none.
+ */
+export function largestPolygon(
+  polygons: readonly { name: string; ring: readonly LonLat[] }[],
+): { name: string; km2: number } | null {
+  let best: { name: string; km2: number } | null = null;
+  for (const p of polygons) {
+    const km2 = polygonsKm2([p]);
+    if (!best || km2 > best.km2) best = { name: p.name, km2 };
+  }
+  return best;
+}
+
 /** Purpose: whether a box `[west, south, east, north]` overlaps any of the polygons. */
 export function boxMeetsPolygons(
   box: readonly number[],

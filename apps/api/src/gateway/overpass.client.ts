@@ -1,3 +1,4 @@
+import { Logger } from "@nestjs/common";
 import { z } from "zod";
 import { currentLogContext } from "../logging/context";
 import { USER_AGENT } from "./user-agent";
@@ -21,6 +22,8 @@ export const DEFAULT_OVERPASS_URLS = [
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
 ];
+
+const log = new Logger("Overpass");
 
 /** Longest one server is waited for while other servers are left to ask, ms. */
 const FAILOVER_AFTER_MS = 15_000;
@@ -133,12 +136,16 @@ export class OverpassClient {
       try {
         const body = await s.run(query, signal, { deadlineMs: deadline, retry: isLast });
         s.answered();
+        // Which server answered when another did not: the log shows the failover at work (B093).
+        if (tried.length) log.log(`${s.host} answered after: ${tried.join(" ")}`);
+        else log.debug(`${s.host} answered`);
         return body;
       } catch (e) {
         const err = e instanceof OverpassError ? e : new OverpassError(String(e), 502);
         // Cancelled, or the query itself is wrong: another server would say the same.
         if (err.status === 499 || err.status < 500 || err.rejected) throw err;
         s.failed();
+        log.warn(`${s.host} did not answer: ${err.message}`);
         last = err;
         tried.push(`${s.host}: ${err.message}`);
       }
@@ -181,6 +188,13 @@ function connectionCode(e: unknown): string | null {
     c = o.cause;
   }
   return null;
+}
+
+/** Purpose: the error an Overpass HTML error page states, in one short line, or "no data". */
+export function overpassPageError(html: string): string {
+  const m = /<strong[^>]*>\s*Error\s*<\/strong>\s*:?\s*([^<]*)/i.exec(html);
+  const text = (m?.[1] ?? "").replace(/\s+/g, " ").trim();
+  return text ? text.slice(0, 200) : "no data";
 }
 
 /** One Overpass server: its queue, retries, deadline and health. */
@@ -398,6 +412,10 @@ class OverpassServer {
       if (declared > this.o.maxBytes) throw new OverpassError("Overpass response too large", 502);
       const body = await res.text();
       if (body.length > this.o.maxBytes) throw new OverpassError("Overpass response too large", 502);
+      // A server whose database is broken answers 200 with an HTML error page instead of the data: another
+      // server is asked, and no caller tries to read the page as data (B105: every tile answered 500).
+      if (/text\/html/i.test(res.headers.get("content-type") ?? ""))
+        throw new OverpassError(`Overpass answered with an error page (${overpassPageError(body)})`, 502);
       this.lastAnswer = Date.now();
       return body;
     } catch (e) {
