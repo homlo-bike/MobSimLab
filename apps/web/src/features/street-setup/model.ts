@@ -169,10 +169,15 @@ export function setJunction(
 ): JunctionSetup[] {
   const old = junctionSetupOf(list, junction.nodes);
   const rest = list.filter((j) => !j.nodes.some((n) => junction.nodes.includes(n)));
-  const before = { control: old ? storedControl(old) : undefined, main: old?.main, crossings: old?.priority_crossings };
+  const before = {
+    control: old ? storedControl(old) : undefined,
+    main: old?.main,
+    crossings: old?.priority_crossings,
+  };
   const control = patch.control === undefined ? before.control : (patch.control ?? undefined);
   const main = patch.main === undefined ? before.main : (patch.main ?? undefined);
-  const crossings = patch.priority_crossings === undefined ? before.crossings : (patch.priority_crossings ?? undefined);
+  const crossings =
+    patch.priority_crossings === undefined ? before.crossings : (patch.priority_crossings ?? undefined);
   const next: JunctionSetup = { nodes: junction.nodes, lonlat: junction.lonlat };
   if (junction.name) next.name = junction.name;
   if (control) {
@@ -258,7 +263,10 @@ export function defaultMain(
   let pair: [number, number] = [top[0]!.way, top[1]!.way];
   let score = Infinity;
   for (const a of top) {
-    const b = straightest(a, top.filter((x) => x !== a));
+    const b = straightest(
+      a,
+      top.filter((x) => x !== a),
+    );
     if (!b) continue;
     const s = alignment(a, b);
     if (s < score) {

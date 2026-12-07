@@ -130,6 +130,8 @@ export const roadFr = {
     "Ce calcul a été enregistré avant l'enregistrement des horaires de service : ses véhicules gardent la couleur de leur ligne. Relancez-le pour les voir selon leur ponctualité.",
   "road.step.streets": "Chargement des rues : {done} tuiles de carte sur {of}…",
   "road.note.junctionSetup": "Carrefours : {on} carrefours équipés de feux, {off} sans",
+  "road.note.stopSigns":
+    "Panneaux stop : {planner} carrefours réglés en stop sur deux ou toutes les branches, {osm} comme dans OpenStreetMap",
   "road.note.gateOffStreet": "Dépôt {depot} : une entrée n’est pas près d’une rue qu’un bus peut emprunter",
   "road.note.flatGround":
     "Les altitudes du terrain n'ont pas été chargées, les rues sont donc plates dans ce calcul : la consommation de batterie ne tient pas compte des montées et descentes.",

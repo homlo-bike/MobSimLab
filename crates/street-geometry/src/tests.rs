@@ -507,7 +507,11 @@ fn sidewalks_join_round_every_corner_of_a_crossroads() {
     for a in &j.approaches {
         assert!(a.walk_left && a.walk_right);
         assert_eq!(a.across.len(), 4);
-        assert_eq!(a.stop_line.len(), 4, "two-way: traffic comes in on each street");
+        assert_eq!(
+            a.stop_line.len(),
+            4,
+            "two-way: traffic comes in on each street"
+        );
         assert_eq!(a.sign.len(), 2);
         assert!(!a.crossing.is_empty() && !a.zebra.is_empty());
     }
@@ -521,7 +525,11 @@ fn sidewalks_join_round_every_corner_of_a_crossroads() {
 fn a_sidewalk_on_one_side_turns_the_corner_and_ends() {
     // West-east has a sidewalk on its north side only (left looking along the way); south-north none.
     let g = build(
-        &plain_crossroads(r#"<tag k="sidewalk" v="left"/>"#, r#"<tag k="sidewalk" v="no"/>"#, ""),
+        &plain_crossroads(
+            r#"<tag k="sidewalk" v="left"/>"#,
+            r#"<tag k="sidewalk" v="no"/>"#,
+            "",
+        ),
         &[],
         None,
     )
@@ -532,7 +540,11 @@ fn a_sidewalk_on_one_side_turns_the_corner_and_ends() {
     // No street has sidewalks on both sides, so no crossing is drawn.
     assert!(j.approaches.iter().all(|a| a.crossing.is_empty()));
     let g = build(
-        &plain_crossroads(r#"<tag k="sidewalk" v="no"/>"#, r#"<tag k="sidewalk" v="no"/>"#, ""),
+        &plain_crossroads(
+            r#"<tag k="sidewalk" v="no"/>"#,
+            r#"<tag k="sidewalk" v="no"/>"#,
+            "",
+        ),
         &[],
         None,
     )
@@ -579,7 +591,11 @@ fn dump_sample_junctions() {
         .and_then(|p| std::fs::read_to_string(p).ok())
         .unwrap_or_else(|| xml.to_string());
     let g = build(&parse_osm_xml(&xml).unwrap(), &[], None).expect("builds");
-    std::fs::write("/tmp/sample-geometry.json", serde_json::to_string(&g).unwrap()).unwrap();
+    std::fs::write(
+        "/tmp/sample-geometry.json",
+        serde_json::to_string(&g).unwrap(),
+    )
+    .unwrap();
 }
 
 #[test]
@@ -596,8 +612,15 @@ fn the_sidewalk_along_the_straight_side_of_a_t_junction_carries_on() {
     let j = centre(&g);
     // Both corners by the side street (one with a sidewalk on one side only) and the straight south side.
     assert_eq!(j.corners.len(), 3);
-    let side = j.approaches.iter().find(|a| a.way == 200).expect("side street");
+    let side = j
+        .approaches
+        .iter()
+        .find(|a| a.way == 200)
+        .expect("side street");
     // Looking south into the junction its only sidewalk (east, right along the way) is on the left.
     assert!(side.walk_left && !side.walk_right);
-    assert!(side.crossing.is_empty(), "no crossing to a side without a sidewalk");
+    assert!(
+        side.crossing.is_empty(),
+        "no crossing to a side without a sidewalk"
+    );
 }

@@ -127,6 +127,8 @@ export const roadPt = {
     "Esta simulação foi salva antes de os horários de serviço serem registrados, então seus veículos mantêm a cor da linha. Execute-a de novo para vê-los por pontualidade.",
   "road.step.streets": "A carregar as ruas: {done} de {of} mosaicos do mapa…",
   "road.note.junctionSetup": "Cruzamentos: {on} cruzamentos com semáforos, {off} sem",
+  "road.note.stopSigns":
+    "Placas de pare: {planner} cruzamentos configurados com pare em duas ou todas as vias, {osm} como no OpenStreetMap",
   "road.note.gateOffStreet":
     "Garagem {depot}: uma entrada não fica junto a uma rua que um autocarro possa usar",
   "road.note.flatGround":

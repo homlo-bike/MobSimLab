@@ -20,6 +20,27 @@
       "signals": {
         "type": "boolean"
       },
+      "control": {
+        "type": "string",
+        "enum": [
+          "signals",
+          "two_way_stop",
+          "all_way_stop",
+          "none"
+        ]
+      },
+      "main": {
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "priority_crossings": {
+        "type": "boolean"
+      },
       "lonlat": {
         "type": "array",
         "prefixItems": [
@@ -45,7 +66,6 @@
     },
     "required": [
       "nodes",
-      "signals",
       "lonlat"
     ],
     "additionalProperties": false

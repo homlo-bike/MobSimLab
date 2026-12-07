@@ -382,8 +382,9 @@ def junction_controls(data: OsmData, setups: Sequence[dict[str, Any]]) -> Juncti
 
     OSM: a ``highway=stop`` node on a junction stops every street there; one on a street up to
     ``APPROACH_SIGNAL_M`` before a junction stops that street (the others are the main road). ``stop=all``,
-    or stop signs on every street of the junction, make an all-way stop. A junction the planner set a control
-    for (``control``) takes that control instead; a setup of lights alone (``signals``) keeps OSM's stop signs.
+    or stop signs on every street of the junction, make an all-way stop. A junction the planner set a
+    control for (``control``) takes that control instead; a setup of lights alone (``signals``) keeps OSM's
+    stop signs.
 
     Args:
         data: The merged OSM data (read only).

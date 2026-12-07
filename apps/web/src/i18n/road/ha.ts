@@ -129,6 +129,8 @@ export const roadHa = {
   "road.step.streets": "Ana loda tituna: tayil {done} cikin {of} na taswira…",
   "road.note.junctionSetup":
     "Tsarin mahadar hanya: mahadai {on} an ba su fitilun hanya, {off} ba tare da su ba",
+  "road.note.stopSigns":
+    "Alamun tsayawa: mahaɗai {planner} an saita su tsayawa ta ɓangare biyu ko kowane ɓangare, {osm} kamar yadda OpenStreetMap ya nuna",
   "road.note.gateOffStreet": "Tashar motoci {depot}: wata ƙofa ba ta kusa da titin da bas zai iya bi",
   "road.note.flatGround":
     "Tsayin ƙasa bai loda ba, don haka tituna sun yi lebur a wannan gudu: amfani da batir bai haɗa da hawa da gangara ba.",

@@ -128,6 +128,8 @@ export const roadPl = {
     "Ten przebieg zapisano, zanim rejestrowano czasy służby, więc pojazdy mają kolor swojej linii. Uruchom go ponownie, aby zobaczyć punktualność.",
   "road.step.streets": "Wczytywanie ulic: {done} z {of} kafelków mapy…",
   "road.note.junctionSetup": "Skrzyżowania: {on} z sygnalizacją, {off} bez",
+  "road.note.stopSigns":
+    "Znaki stop: {planner} skrzyżowań ustawionych jako stop na drogach podporządkowanych lub na wszystkich wlotach, {osm} jak w OpenStreetMap",
   "road.note.gateOffStreet": "Zajezdnia {depot}: wjazd nie leży przy ulicy, którą może jechać autobus",
   "road.note.flatGround":
     "Wysokości terenu się nie wczytały, więc w tym przebiegu ulice są płaskie: zużycie baterii pomija podjazdy i zjazdy.",

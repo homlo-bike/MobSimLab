@@ -128,6 +128,8 @@ export const roadEn = {
     "This run was saved before service times were recorded, so its vehicles keep their line's colour. Run it again to see them by punctuality.",
   "road.step.streets": "Loading the streets: {done} of {of} map tiles…",
   "road.note.junctionSetup": "Junction setup: {on} junctions given traffic lights, {off} without",
+  "road.note.stopSigns":
+    "Stop signs: {planner} junctions set up as two-way or all-way stops, {osm} as OpenStreetMap maps them",
   "road.note.gateOffStreet": "Depot {depot}: a gate is not near a street a bus may use",
   "road.note.flatGround":
     "The ground heights did not load, so the streets are flat in this run: battery use leaves out climbs and descents.",
