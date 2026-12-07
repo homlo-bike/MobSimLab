@@ -54,7 +54,8 @@ describe.skipIf(!drawnNetworkBuilt())("a project's drawn railway for a capacity 
       .service_lines;
     expect(lines.map((l) => l.name)).toEqual(["T1", "T2", "T3", "T4", "T5"]);
     expect(lines.every((l) => l.stations.every((s) => s.startsWith("st")))).toBe(true);
-  });
+    // Builds and plans the whole Damascus railway: 7 s here, 25 to 32 s on a busy CI runner.
+  }, 90_000);
 
   it("says what keeps a drawing from a test, and fails when the heights do not load", async () => {
     const flat = async (points: [number, number][]) => points.map(() => 0);
