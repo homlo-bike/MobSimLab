@@ -694,7 +694,8 @@
     "analysis.suggest_transfer_weight": "Mapendekezo ya njia: safari yenye kubadilisha mara moja inahesabiwa kiasi gani ikilinganishwa na ya moja kwa moja",
     "analysis.suggest_min_trips_per_bus_hour": "Mapendekezo ya njia: safari chache zaidi kwa saa-basi ili njia ya rasimu ichorwe",
     "analysis.suggest_trips_per_person": "Mapendekezo ya njia bila uendeshaji wa mahitaji: safari za magari za mkazi mmoja kwa siku ya kazi",
-    "analysis.suggest_reach_m": "Mapendekezo ya njia bila uendeshaji wa mahitaji: umbali ambao safari kati ya mahali pawili hushuka hadi karibu theluthi"
+    "analysis.suggest_reach_m": "Mapendekezo ya njia bila uendeshaji wa mahitaji: umbali ambao safari kati ya mahali pawili hushuka hadi karibu theluthi",
+    "road.crossing_pedestrians_per_hour": "Uigaji wa barabara: watu kwa saa wanaovuka kwenye makutano ambapo watembea kwa miguu wana kipaumbele"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",
@@ -778,6 +779,7 @@
     "kg CO2e per vehicle-km": "kg CO2e kwa gari-km",
     "boardings per route-km a day": "upandaji kwa km ya njia kwa siku",
     "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku",
-    "trips/bus-hour": "safari/saa-basi"
+    "trips/bus-hour": "safari/saa-basi",
+    "people/h": "watu/saa"
   }
 }

@@ -2596,6 +2596,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 60 | 120 | 200 | educated-guess | unverified | [uitp-trolleybus-tco](#src-uitp-trolleybus-tco), [mobsimlab-derivation](#src-mobsimlab-derivation) | In-motion charging trolleybuses recharge their traction battery from the wires at roughly 50–200 kW on top of the power for driving; the road simulation gives this power to the battery on every street with a trolleybus wire (OSM trolley_wire). |
 
+### Road simulation: people walking across a priority crossing per hour, at each junction where people go first
+
+`road.crossing_pedestrians_per_hour` · unit: people/h · used by: road simulation priority crossings
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 30 | 90 | 300 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A zebra crossing on a town street sees from a few dozen to several hundred people an hour; 90 is a quiet high street. Cars and buses stop for each of them, so a few hundred an hour slow the road noticeably. The planner can set the number per junction. |
+
 ### Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires
 
 `road.battery_capacity_kwh` · unit: kWh · used by: road simulation battery energy

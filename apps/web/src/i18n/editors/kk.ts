@@ -698,6 +698,10 @@ export const editorsKk = {
   "setup.junction.crossings.priority": "Алдымен жаяулар",
   "setup.junction.crossings.none": "Басымдықсыз",
   "setup.junction.crossings.lights": "Бағдаршамда жаяулар өз жасылында өтеді.",
+  "setup.junction.people": "Өтетін жаяу жүргіншілер",
+  "setup.junction.peoplePerHour": "адам/сағ",
+  "setup.junction.peopleNote":
+    "Қиылыстың барлық өткелдері бірге. Жол симуляциясында көліктер мен автобустар олар үшін тоқтайды. Бос: сағатына {count}, әдеттегі мән.",
   "setup.junction.note":
     "Жол симуляциясы автобустар мен көліктерді осы реттеу бойынша жүргізеді: қызылда күтеді, STOP белгісінде тоқтайды және басты жолға жол береді. Жаяу уақытқа бағдаршамды өткелдегі күту қосылады.",
   "setup.junction.selected": "Таңдалған қиылыстар: {count}",

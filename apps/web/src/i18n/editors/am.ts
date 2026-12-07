@@ -682,6 +682,10 @@ export const editorsAm = {
   "setup.junction.crossings.priority": "እግረኞች ቅድሚያ",
   "setup.junction.crossings.none": "ቅድሚያ የለም",
   "setup.junction.crossings.lights": "በትራፊክ መብራት እግረኞች በራሳቸው አረንጓዴ ይሻገራሉ።",
+  "setup.junction.people": "የሚሻገሩ እግረኞች",
+  "setup.junction.peoplePerHour": "ሰው/ሰዓት",
+  "setup.junction.peopleNote":
+    "የመገናኛው ሁሉም መሻገሪያዎች በአንድ ላይ። በመንገድ ማስመሰያው መኪኖችና አውቶቡሶች ለእነሱ ይቆማሉ። ባዶ፦ በሰዓት {count}፣ የተለመደ ቁጥር።",
   "setup.junction.note":
     "የመንገድ ማስመሰያው አውቶቡሶችንና መኪኖችን በዚህ ቁጥጥር ያንቀሳቅሳል፦ በቀይ ይጠብቃሉ፣ በSTOP ምልክት ይቆማሉ፣ ለዋናው መንገድ ያሳልፋሉ። የእግር ጉዞ ጊዜ መብራት ባላቸው መሻገሪያዎች ላይ ያለውን መጠበቅ ይጨምራል።",
   "setup.junction.selected": "የተመረጡ መገናኛዎች፦ {count}",

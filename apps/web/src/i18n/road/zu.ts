@@ -134,6 +134,8 @@ export const roadZu = {
     "Ukuhlelwa kwezimpambano: izimpambano ezingu-{on} zinamarobhothi, ezingu-{off} azinawo",
   "road.note.stopSigns":
     "Izimpawu zokuma: izimpambanomgwaqo ezingu-{planner} zisethwe njengokuma ezinhlangothini ezimbili noma zonke, ezingu-{osm} njengakwi-OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Izindawo zokuwela ezinokuqala: izimpambanomgwaqo ezingu-{junctions} lapho izimoto namabhasi zinikeza indlela abahamba ngezinyawo abangu-{people} ngehora",
   "road.note.gateOffStreet": "Idepho {depot}: elinye isango alikho eduze komgwaqo ibhasi elingawusebenzisa",
   "road.note.flatGround":
     "Ukuphakama komhlabathi akulayishekanga, ngakho imigwaqo iyisicaba kulokhu kusebenza: ukusetshenziswa kwebhethri akubali ukwenyuka nokwehla.",

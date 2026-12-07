@@ -155,16 +155,20 @@ export interface JunctionPatch {
   control?: JunctionControl | null;
   main?: number[] | null;
   priority_crossings?: boolean | null;
+  pedestrians_per_hour?: number | null;
 }
 
 /**
  * Purpose: the list with one junction's setup changed: its control (lights, two-way stop, all-way stop or none),
- * a two-way stop's main road, or its priority crossings. A part set to `null` goes back to what OSM maps; a setup
+ * a two-way stop's main road, its priority crossings or how many people walk across them an hour. A part set to `null` goes back to what OSM maps; a setup
  * left with nothing of its own is removed. `signals` follows the control, for the engines that only know lights.
  */
 export function setJunction(
   list: readonly JunctionSetup[],
-  junction: Omit<JunctionSetup, "signals" | "control" | "main" | "priority_crossings">,
+  junction: Omit<
+    JunctionSetup,
+    "signals" | "control" | "main" | "priority_crossings" | "pedestrians_per_hour"
+  >,
   patch: JunctionPatch,
 ): JunctionSetup[] {
   const old = junctionSetupOf(list, junction.nodes);
@@ -173,11 +177,14 @@ export function setJunction(
     control: old ? storedControl(old) : undefined,
     main: old?.main,
     crossings: old?.priority_crossings,
+    people: old?.pedestrians_per_hour,
   };
   const control = patch.control === undefined ? before.control : (patch.control ?? undefined);
   const main = patch.main === undefined ? before.main : (patch.main ?? undefined);
   const crossings =
     patch.priority_crossings === undefined ? before.crossings : (patch.priority_crossings ?? undefined);
+  const people =
+    patch.pedestrians_per_hour === undefined ? before.people : (patch.pedestrians_per_hour ?? undefined);
   const next: JunctionSetup = { nodes: junction.nodes, lonlat: junction.lonlat };
   if (junction.name) next.name = junction.name;
   if (control) {
@@ -186,7 +193,10 @@ export function setJunction(
   }
   if (control === "two_way_stop" && main?.length) next.main = main;
   if (crossings !== undefined) next.priority_crossings = crossings;
-  return next.control || next.priority_crossings !== undefined ? [...rest, next] : rest;
+  if (people !== undefined) next.pedestrians_per_hour = people;
+  return next.control || next.priority_crossings !== undefined || next.pedestrians_per_hour !== undefined
+    ? [...rest, next]
+    : rest;
 }
 
 /** Purpose: the control a setup sets, if any: its `control`, else what its lights alone said (older setups). */

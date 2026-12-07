@@ -434,6 +434,22 @@
       check: unverified
       rationale: "In-motion charging trolleybuses recharge their traction battery from the wires at roughly 50–200 kW on top of the power for driving; the road simulation gives this power to the battery on every street with a trolleybus wire (OSM trolley_wire)."
 
+- key: road.crossing_pedestrians_per_hour
+  label: "Road simulation: people walking across a priority crossing per hour, at each junction where people go first"
+  group: Depots and streets
+  unit: people/h
+  used_by: [road simulation priority crossings]
+  values:
+    - context:
+        mode: "*"
+      low: 30
+      central: 90
+      high: 300
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "A zebra crossing on a town street sees from a few dozen to several hundred people an hour; 90 is a quiet high street. Cars and buses stop for each of them, so a few hundred an hour slow the road noticeably. The planner can set the number per junction."
+
 - key: road.battery_capacity_kwh
   label: "Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires"
   group: Depots and streets

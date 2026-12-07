@@ -56,6 +56,7 @@ const junctionSetups = z
       control: z.enum(["signals", "two_way_stop", "all_way_stop", "none"]).optional(),
       main: z.array(z.number().int()).max(50).optional(),
       priority_crossings: z.boolean().optional(),
+      pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
       lonlat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
       /** Its streets' names, for the list (kept: an unknown key would be dropped). */
       name: z.string().max(300).optional(),

@@ -694,6 +694,10 @@ export const editorsBn = {
   "setup.junction.crossings.priority": "আগে পথচারী",
   "setup.junction.crossings.none": "অগ্রাধিকার নেই",
   "setup.junction.crossings.lights": "ট্রাফিক লাইটে পথচারীরা তাদের সবুজ সংকেতে পার হয়।",
+  "setup.junction.people": "রাস্তা পার হওয়া মানুষ",
+  "setup.junction.peoplePerHour": "জন/ঘণ্টা",
+  "setup.junction.peopleNote":
+    "এর সব ক্রসিং মিলিয়ে। সড়ক সিমুলেশনে গাড়ি ও বাস তাদের জন্য থামে। খালি: ঘণ্টায় {count}, একটি সাধারণ সংখ্যা।",
   "setup.junction.note":
     "সড়ক সিমুলেশন বাস ও গাড়ি এই নিয়ন্ত্রণ অনুযায়ী চালায়: লাল বাতিতে অপেক্ষা করে, STOP চিহ্নে থামে এবং প্রধান সড়ককে পথ ছেড়ে দেয়। হাঁটার সময়ে লাইটযুক্ত পারাপারের অপেক্ষা যোগ হয়।",
   "setup.junction.selected": "নির্বাচিত মোড়: {count}",

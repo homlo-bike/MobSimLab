@@ -669,6 +669,10 @@ export const editorsKo = {
   "setup.junction.crossings.priority": "보행자 우선",
   "setup.junction.crossings.none": "우선 없음",
   "setup.junction.crossings.lights": "신호등에서는 보행자가 자기 녹색 신호에 건넙니다.",
+  "setup.junction.people": "횡단하는 보행자",
+  "setup.junction.peoplePerHour": "명/시",
+  "setup.junction.peopleNote":
+    "교차로의 모든 횡단보도 합계. 도로 시뮬레이션에서 자동차와 버스가 보행자를 위해 멈춥니다. 비워 두면: 시간당 {count}명, 일반적인 값.",
   "setup.junction.note":
     "도로 시뮬레이션은 버스와 차량을 이 제어에 따라 운행합니다. 적색에서 기다리고, STOP 표지에서 멈추고, 주도로에 양보합니다. 도보 시간에는 신호 횡단보도의 대기가 더해집니다.",
   "setup.junction.selected": "선택한 교차로: {count}",

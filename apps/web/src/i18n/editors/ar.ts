@@ -731,6 +731,10 @@ export const editorsAr = {
   "setup.junction.crossings.priority": "المشاة أولًا",
   "setup.junction.crossings.none": "بلا أولوية",
   "setup.junction.crossings.lights": "عند الإشارات الضوئية يعبر المشاة عند أخضرهم.",
+  "setup.junction.people": "المشاة العابرون",
+  "setup.junction.peoplePerHour": "شخص/س",
+  "setup.junction.peopleNote":
+    "كل معابره معًا. في محاكاة الطرق تتوقف السيارات والحافلات لهم. فارغ: {count} في الساعة، قيمة نموذجية.",
   "setup.junction.note":
     "تسيّر محاكاة الطرق الحافلات والسيارات وفق هذا التنظيم: تنتظر عند الأحمر، وتتوقف عند إشارات قف، وتفسح للطريق الرئيسي. وتضيف أزمنة المشي الانتظار عند المعابر ذات الإشارات.",
   "setup.junction.selected": "التقاطعات المحددة: {count}",

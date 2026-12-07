@@ -129,6 +129,8 @@ export const roadHi = {
   "road.note.junctionSetup": "चौराहा सेटअप: {on} चौराहों को ट्रैफ़िक लाइटें दी गईं, {off} बिना",
   "road.note.stopSigns":
     "स्टॉप चिह्न: {planner} चौराहे दो-तरफ़ा या सभी तरफ़ स्टॉप के रूप में तय, {osm} OpenStreetMap के अनुसार",
+  "road.note.priorityCrossings":
+    "प्राथमिकता वाली क्रॉसिंग: {junctions} चौराहे जहाँ कारें और बसें प्रति घंटा {people} पैदल यात्रियों को रास्ता देती हैं",
   "road.note.gateOffStreet": "डिपो {depot}: एक गेट ऐसी सड़क के पास नहीं है जिस पर बस चल सके",
   "road.note.flatGround":
     "ज़मीन की ऊँचाइयाँ लोड नहीं हुईं, इसलिए इस रन में सड़कें समतल हैं: बैटरी खपत में चढ़ाई और ढलान शामिल नहीं हैं।",

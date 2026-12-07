@@ -678,6 +678,10 @@ export const editorsYo = {
   "setup.junction.crossings.priority": "Ẹlẹ́sẹ̀ kọ́kọ́",
   "setup.junction.crossings.none": "Kò sí àkọ́kọ́",
   "setup.junction.crossings.lights": "Ní iná ìrìnnà, àwọn ẹlẹ́sẹ̀ ń sọdá nígbà tí tiwọn bá jẹ́ àwọ̀ ewé.",
+  "setup.junction.people": "Àwọn tó ń sọdá",
+  "setup.junction.peoplePerHour": "ènìyàn/wákàtí",
+  "setup.junction.peopleNote":
+    "Gbogbo ibi ìsọdá rẹ̀ papọ̀. Nínú àfarawé ọ̀nà, mọ́tò àti bọ́ọ̀sì máa ń dúró fún wọn. Òfo: {count} ní wákàtí kan, iye tó wọ́pọ̀.",
   "setup.junction.note":
     "Àfarawé ọ̀nà ń darí bọ́ọ̀sì àti mọ́tò gẹ́gẹ́ bí ìṣàkóso yìí: wọ́n ń dúró ní iná pupa, ní àmì STOP, wọ́n sì ń fàyè gba òpópónà pàtàkì. Àkókò ìrìn-ẹsẹ̀ ń fi ìdúró ní ọ̀nà-ìsọdá oníná kún un.",
   "setup.junction.selected": "Àwọn oríta tí a yàn: {count}",

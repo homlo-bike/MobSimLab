@@ -673,6 +673,10 @@ export const editorsJa = {
   "setup.junction.crossings.priority": "歩行者優先",
   "setup.junction.crossings.none": "優先なし",
   "setup.junction.crossings.lights": "信号機では歩行者は自分の青で渡ります。",
+  "setup.junction.people": "横断する歩行者",
+  "setup.junction.peoplePerHour": "人/時",
+  "setup.junction.peopleNote":
+    "交差点の横断歩道すべての合計。道路シミュレーションでは車とバスが歩行者のために止まります。空欄: 1時間に {count} 人(標準的な値)。",
   "setup.junction.note":
     "道路シミュレーションはバスと車をこの制御で走らせます。赤信号で待ち、STOP 標識で停止し、主道路に道を譲ります。徒歩時間には信号付き横断歩道での待ちが加わります。",
   "setup.junction.selected": "選択した交差点：{count}",

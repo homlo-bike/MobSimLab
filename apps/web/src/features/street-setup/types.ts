@@ -91,6 +91,11 @@ export interface JunctionSetup {
   main?: number[];
   /** Zebra crossings where people on foot go first (`true`), or none (`false`); missing: as OSM maps them. */
   priority_crossings?: boolean;
+  /**
+   * People walking across its priority crossings per hour, all of them together, in the road simulation.
+   * Missing: the assumption library's typical number.
+   */
+  pedestrians_per_hour?: number;
   /** Where it is, to show it again. */
   lonlat: LonLat;
   /** Its streets' names when it was set up, for the list. */

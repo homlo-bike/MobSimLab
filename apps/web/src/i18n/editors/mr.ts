@@ -696,6 +696,10 @@ export const editorsMr = {
   "setup.junction.crossings.priority": "आधी पादचारी",
   "setup.junction.crossings.none": "प्राधान्य नाही",
   "setup.junction.crossings.lights": "सिग्नलवर पादचारी त्यांच्या हिरव्या दिव्यावर रस्ता ओलांडतात.",
+  "setup.junction.people": "रस्ता ओलांडणारे लोक",
+  "setup.junction.peoplePerHour": "लोक/तास",
+  "setup.junction.peopleNote":
+    "त्याच्या सर्व क्रॉसिंग मिळून. रस्ता सिम्युलेशनमध्ये कार आणि बस त्यांच्यासाठी थांबतात. रिकामे: दर तासाला {count}, एक सामान्य संख्या.",
   "setup.junction.note":
     "रस्ता सिम्युलेशन बस आणि गाड्या या नियंत्रणानुसार चालवते: त्या लाल दिव्याला थांबतात, STOP चिन्हाजवळ थांबतात आणि मुख्य रस्त्याला वाट देतात. चालण्याच्या वेळेत सिग्नल असलेल्या क्रॉसिंगवरील प्रतीक्षा जोडली जाते.",
   "setup.junction.selected": "निवडलेले चौक: {count}",

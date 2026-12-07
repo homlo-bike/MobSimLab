@@ -129,6 +129,8 @@ export const roadAr = {
   "road.note.junctionSetup": "إعداد التقاطعات: {on} تقاطعًا بإشارات مرور، و{off} بدونها",
   "road.note.stopSigns":
     "إشارات قف: {planner} تقاطعات مضبوطة كتوقف من اتجاهين أو من كل الاتجاهات، و{osm} كما في OpenStreetMap",
+  "road.note.priorityCrossings":
+    "معابر ذات أولوية: {junctions} تقاطعات تفسح فيها السيارات والحافلات الطريق لـ {people} من المشاة في الساعة",
   "road.note.gateOffStreet": "المرأب {depot}: إحدى البوابات ليست قرب شارع يُسمح للحافلة بسلوكه",
   "road.note.flatGround":
     "لم تُحمَّل ارتفاعات الأرض، لذا الشوارع مستوية في هذا التشغيل: استهلاك البطارية لا يحسب الصعود والنزول.",

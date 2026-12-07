@@ -344,7 +344,8 @@
     "f09e4e51": "iye àwọn arìnrìn-àjò ìṣiṣẹ́ ìbéèrè: àwọn ọ̀nà tí àkókò wọn ti yípadà láti ìgbà ìṣiṣẹ́ náà",
     "7cec7f07": "iye owó ìkọ́lé: rírà ilẹ̀ àti dúkìá",
     "812b3bb1": "Àbájáde: àwọn ìrìn-àjò tí ìrìnnà gbogbogbò ń sìn dáradára",
-    "cdd1449a": "àbá ọ̀nà"
+    "cdd1449a": "àbá ọ̀nà",
+    "292f4b43": "àfarawé ọ̀nà: ibi ìsọdá aláṣẹ"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "Àgbékalẹ̀ 4 ti ISO 12354-4:2017 fún ojú ihò ní agbára ohùn L_W = L_p,in + C_d + 10 lg S. C_d jẹ́ -6 dB fún pápá tí ó tànkálẹ̀ láàrin ògiri tí ń dá ohùn padà, ó sì wà láàrin 0 àti -6 dB ní ipò mìíràn (3.3.3), nítorí náà ààlà rẹ̀ dé 0 dB.",
     "e6b5f879": "Ó ń ṣètò ìwọ̀n ohùn nínú ihò nítòsí ẹnu rẹ̀, èyí tí ISO 12354-4 fi sílẹ̀ fún olùlò: a ka agbára ohùn ọ̀nà ní mítà kọ̀ọ̀kan sí èyí tí ògiri mítà kan náà fà mọ́, L_p,in = L_W' + 10 lg(4 / (alpha P)), P ni àyíká. Ìbòrí kọnkéré ń fa ìdá díẹ̀ nínú ọgọ́rùn-ún mọ́; òkúta ọ̀nà, ìbòrí tí ń fa ohùn mọ́ àti ọkọ̀ ń gbé àpapọ̀ sókè. Ìfàmọ́ púpọ̀ ń dín ariwo kù, nítorí náà àṣàyàn ariwo kékeré ń mú iye gíga. Fi iye tí a wọ̀n tàbí tí a tọ́ka sí rọ́pò rẹ̀.",
     "5f00446e": "Ihò ọ̀nà méjì fún tram, metro tàbí bọ́ọ̀sì fẹ̀ tó 8 sí 10 m; ihò ọ̀nà kan kéré jù, ti ọ̀nà pàtàkì sì fẹ̀ jù. Àyè ojú ihò S àti àyíká ògiri P wá láti fífẹ̀ àti gíga; orísun ojú-àmì ẹnu ihò dúró ní 2/3 gíga (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Ihò ọkọ̀ ojú irin fífúyẹ́ àti metro ga tó 5 sí 6 m láti irin dé òrùlé, ti ọ̀nà pàtàkì tí ó ní wáyà lókè dé bí 8 m."
+    "14f68c34": "Ihò ọkọ̀ ojú irin fífúyẹ́ àti metro ga tó 5 sí 6 m láti irin dé òrùlé, ti ọ̀nà pàtàkì tí ó ní wáyà lókè dé bí 8 m.",
+    "397d83ae": "Ibi ìsọdá zebra ní òpópónà ìlú máa ń rí láti ẹ̀wá díẹ̀ sí ọ̀rọ̀ọ̀rún ènìyàn ní wákàtí kan; 90 jẹ́ òpópónà ọjà tó dákẹ́. Mọ́tò àti bọ́ọ̀sì máa ń dúró fún ẹnì kọ̀ọ̀kan, nítorí náà kódà ọ̀rọ̀ọ̀rún díẹ̀ ní wákàtí kan máa ń fa ọ̀nà sẹ́yìn kedere. Olùṣètò lè ṣètò iye náà fún oríta kọ̀ọ̀kan."
   }
 }

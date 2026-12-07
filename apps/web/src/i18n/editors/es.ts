@@ -705,6 +705,10 @@ export const editorsEs = {
   "setup.junction.crossings.priority": "Primero los peatones",
   "setup.junction.crossings.none": "Sin prioridad",
   "setup.junction.crossings.lights": "En los semáforos, los peatones cruzan con su verde.",
+  "setup.junction.people": "Peatones que cruzan",
+  "setup.junction.peoplePerHour": "pers./h",
+  "setup.junction.peopleNote":
+    "Todos sus pasos juntos. En la simulación vial, coches y autobuses se detienen ante ellos. Vacío: {count} por hora, un valor típico.",
   "setup.junction.note":
     "La simulación vial hace circular autobuses y coches según este control: esperan en los semáforos en rojo, se detienen en las señales de PARE y ceden el paso a la vía principal. Los tiempos a pie suman la espera en los pasos con semáforo.",
   "setup.junction.selected": "Cruces seleccionados: {count}",

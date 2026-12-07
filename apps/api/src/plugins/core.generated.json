@@ -1508,6 +1508,7 @@
     "road.conflict_drac_mps2",
     "road.conflict_pet_s",
     "road.conflict_ttc_s",
+    "road.crossing_pedestrians_per_hour",
     "road.off_peak_traffic_share",
     "road.passenger_load_share",
     "road.passenger_mass_kg",

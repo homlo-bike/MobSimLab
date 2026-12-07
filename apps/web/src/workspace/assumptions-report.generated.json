@@ -14423,6 +14423,24 @@
     "*": 0
    }
   },
+  "road.crossing_pedestrians_per_hour": {
+   "used_by": [
+    "road simulation priority crossings"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A zebra crossing on a town street sees from a few dozen to several hundred people an hour; 90 is a quiet high street. Cars and buses stop for each of them, so a few hundred an hour slow the road noticeably. The planner can set the number per junction."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "road.battery_capacity_kwh": {
    "used_by": [
     "road simulation battery energy"

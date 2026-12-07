@@ -59,6 +59,7 @@ import type { JunctionControl, JunctionSetup, StreetInfo, StreetInfoLoader, Stre
 import { reroutedLines, type Reroute } from "./reroutes";
 import type { LineView, LonLat } from "../street-lines/types";
 import { useConsoleMessage } from "../../shell/messageConsole";
+import { central } from "../road-sim/params";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -612,6 +613,15 @@ interface JunctionRow {
   setup: JunctionSetup | undefined;
 }
 
+/** Most people an hour the panel takes for a junction's crossings (the API's limit). */
+const MAX_CROSSING_PEOPLE = 5000;
+
+/** Purpose: people an hour typed in the junction panel; empty or not a number gives `null` (the typical number). */
+function parseCrossingPeople(text: string): number | null {
+  const n = Math.round(Number(text));
+  return text.trim() === "" || !Number.isFinite(n) ? null : Math.min(MAX_CROSSING_PEOPLE, Math.max(0, n));
+}
+
 /** The controls in the order the panel offers them. */
 const CONTROLS: readonly JunctionControl[] = ["signals", "two_way_stop", "all_way_stop", "none"];
 
@@ -654,6 +664,9 @@ function JunctionForm({
     typeof j.setup?.priority_crossings === "boolean" ? j.setup.priority_crossings : "osm",
   );
   const lights = picked.every((j) => j.control === "signals");
+  const walkers = picked.every((j) => j.crossings && j.control !== "signals");
+  const people = same((j) => j.setup?.pedestrians_per_hour);
+  const typicalPeople = central("road.crossing_pedestrians_per_hour", "*", undefined);
   const counts = CONTROLS.map((c) => [c, picked.filter((j) => j.control === c).length] as const).filter(
     ([, n]) => n > 0,
   );
@@ -806,6 +819,29 @@ function JunctionForm({
         </div>
         {lights && <p className="text-xs text-slate-500">{t("setup.junction.crossings.lights")}</p>}
       </div>
+      {walkers && (
+        <label className="flex flex-col gap-1.5 text-sm">
+          <span className="caps">{t("setup.junction.people")}</span>
+          <span className="flex items-center gap-1.5">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={MAX_CROSSING_PEOPLE}
+              step={10}
+              disabled={!editable}
+              className="input min-h-11 w-full min-w-0 tabular-nums"
+              placeholder={people === null ? t("rail.multi.mixedShort") : String(typicalPeople)}
+              value={people ?? ""}
+              onChange={(ev) => onSet({ pedestrians_per_hour: parseCrossingPeople(ev.target.value) })}
+            />
+            <span className="shrink-0 text-xs text-slate-500">{t("setup.junction.peoplePerHour")}</span>
+          </span>
+          <span className="text-xs text-slate-500">
+            {t("setup.junction.peopleNote", { count: typicalPeople })}
+          </span>
+        </label>
+      )}
       {!one && (control === null || crossings === null) && (
         <p className="text-sm text-slate-700">{t("setup.junction.differ", { count: picked.length })}</p>
       )}

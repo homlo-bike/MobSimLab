@@ -680,6 +680,10 @@ export const editorsFa = {
   "setup.junction.crossings.priority": "اول عابران",
   "setup.junction.crossings.none": "بدون حق تقدم",
   "setup.junction.crossings.lights": "در چراغ راهنمایی، عابران با سبزِ خودشان عبور می‌کنند.",
+  "setup.junction.people": "عابران پیاده",
+  "setup.junction.peoplePerHour": "نفر/ساعت",
+  "setup.junction.peopleNote":
+    "همه گذرگاه‌های آن با هم. در شبیه‌سازی جاده، خودروها و اتوبوس‌ها برای آن‌ها می‌ایستند. خالی: {count} در ساعت، مقداری معمول.",
   "setup.junction.note":
     "شبیه‌سازی جاده اتوبوس‌ها و خودروها را با این کنترل می‌راند: پشت چراغ قرمز می‌مانند، پشت تابلوی ایست می‌ایستند و به راه اصلی راه می‌دهند. زمان‌های پیاده‌روی انتظار در گذرگاه‌های چراغ‌دار را می‌افزایند.",
   "setup.junction.selected": "تقاطع‌های انتخاب‌شده: {count}",

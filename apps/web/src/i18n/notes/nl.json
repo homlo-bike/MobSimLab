@@ -344,7 +344,8 @@
     "f09e4e51": "reizigers uit de vraagberekening: lijnen waarvan de dienstregeling sinds de berekening is veranderd",
     "7cec7f07": "bouwkosten: aankoop van grond en vastgoed",
     "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
-    "cdd1449a": "lijnvoorstellen"
+    "cdd1449a": "lijnvoorstellen",
+    "292f4b43": "wegsimulatie: zebrapaden met voorrang"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "ISO 12354-4:2017 formule 4 geeft een opening het geluidvermogen L_W = L_p,in + C_d + 10 lg S. C_d is -6 dB voor een diffuus veld tussen reflecterende wanden en ligt anders tussen 0 en -6 dB (3.3.3), dus het bereik loopt tot 0 dB.",
     "e6b5f879": "Bepaalt het geluidsniveau in de tunnel bij de tunnelmond, dat ISO 12354-4 aan de gebruiker laat: het geluidvermogen per meter van de lijn wordt geacht door de wanden over dezelfde meter te worden geabsorbeerd, L_p,in = L_W' + 10 lg(4 / (alpha P)), met P de omtrek. Betonnen bekledingen absorberen enkele procenten; ballast, absorberende bekleding en de voertuigen verhogen het gemiddelde. Meer absorptie is stiller, dus de stille variant neemt de hoge waarde. Vervangen door een gemeten of geciteerde waarde.",
     "5f00446e": "Een dubbelsporige tunnel voor tram, metro of bus is ongeveer 8 tot 10 m breed; enkelsporige buizen zijn smaller en hoofdspoortunnels breder. Het openingsoppervlak S en de wandomtrek P volgen uit breedte en hoogte; de puntbron van de tunnelmond staat op 2/3 van de hoogte (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Lightrail- en metrotunnels zijn van spoorstaaf tot dak ongeveer 5 tot 6 m hoog, hoofdspoortunnels met bovenleiding tot ongeveer 8 m."
+    "14f68c34": "Lightrail- en metrotunnels zijn van spoorstaaf tot dak ongeveer 5 tot 6 m hoog, hoofdspoortunnels met bovenleiding tot ongeveer 8 m.",
+    "397d83ae": "Een zebrapad in een stadsstraat ziet van enkele tientallen tot honderden mensen per uur; 90 is een rustige winkelstraat. Auto’s en bussen stoppen voor ieder van hen, dus een paar honderd per uur vertragen de straat al merkbaar. De planner kan het aantal per kruispunt instellen."
   }
 }

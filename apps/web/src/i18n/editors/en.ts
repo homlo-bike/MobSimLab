@@ -720,6 +720,10 @@ export const editorsEn = {
   "setup.junction.crossings.priority": "People go first",
   "setup.junction.crossings.none": "No priority",
   "setup.junction.crossings.lights": "At traffic lights, people cross on their green.",
+  "setup.junction.people": "People crossing",
+  "setup.junction.peoplePerHour": "people/h",
+  "setup.junction.peopleNote":
+    "All its crossings together. In the road simulation, cars and buses stop for them. Empty: {count} an hour, a typical number.",
   "setup.junction.selected": "Junctions selected: {count}",
   "setup.junction.differ": "They differ now, so no choice is marked. Your choice applies to all of them.",
   "setup.junction.unselect": "Take {name} out of the selection",

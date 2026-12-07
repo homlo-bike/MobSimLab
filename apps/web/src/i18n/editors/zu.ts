@@ -716,6 +716,10 @@ export const editorsZu = {
   "setup.junction.crossings.priority": "Abahamba ngezinyawo kuqala",
   "setup.junction.crossings.none": "Akukho kuqala",
   "setup.junction.crossings.lights": "Emarobhothini, abahamba ngezinyawo bawela uma kuluhlaza kwabo.",
+  "setup.junction.people": "Abantu abawelayo",
+  "setup.junction.peoplePerHour": "abantu/ihora",
+  "setup.junction.peopleNote":
+    "Zonke izindawo zokuwela ndawonye. Ekulingiseni komgwaqo, izimoto namabhasi ayama ngenxa yabo. Akunalutho: {count} ngehora, inani elijwayelekile.",
   "setup.junction.note":
     "Ukulingisa umgwaqo kuhambisa amabhasi nezimoto ngalokhu kulawula: zilinda ebomvu, zime ezimpawini ze-STOP futhi zinikeze umgwaqo omkhulu indlela. Izikhathi zokuhamba ngezinyawo zengeza ukulinda ezindaweni zokuwela ezinamarobhothi.",
   "setup.junction.selected": "Izimpambano ezikhethiwe: {count}",

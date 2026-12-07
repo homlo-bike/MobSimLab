@@ -132,6 +132,8 @@ export const roadSw = {
   "road.note.junctionSetup": "Mpangilio wa makutano: makutano {on} yamepewa taa za barabarani, {off} bila",
   "road.note.stopSigns":
     "Alama za simama: makutano {planner} yamewekwa simama pande mbili au pande zote, {osm} kama kwenye OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Vivuko vyenye kipaumbele: makutano {junctions} ambapo magari na mabasi huwapisha watembea kwa miguu {people} kwa saa",
   "road.note.gateOffStreet":
     "Bohari {depot}: lango moja haliko karibu na barabara ambayo basi linaweza kutumia",
   "road.note.flatGround":

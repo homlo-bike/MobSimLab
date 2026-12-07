@@ -127,6 +127,8 @@ export const roadAm = {
   "road.note.junctionSetup": "የመገናኛ ቅንብር፦ {on} መገናኛዎች የትራፊክ መብራት ተሰጥቷቸዋል፣ {off} ያለ መብራት",
   "road.note.stopSigns":
     "የቁም ምልክቶች፦ {planner} መገናኛዎች ባለሁለት ወይም በሁሉም አቅጣጫ ቁም ሆነው ተዘጋጅተዋል፣ {osm} በOpenStreetMap መሠረት",
+  "road.note.priorityCrossings":
+    "ቅድሚያ የሚሰጣቸው መሻገሪያዎች፦ መኪኖችና አውቶቡሶች በሰዓት ለ{people} እግረኞች መንገድ የሚለቁባቸው {junctions} መገናኛዎች",
   "road.note.gateOffStreet": "ዴፖ {depot}፦ አንዱ በር አውቶቡስ ሊጠቀምበት ከሚችል መንገድ አጠገብ አይደለም",
   "road.note.flatGround": "የመሬት ከፍታዎች አልተጫኑም፣ ስለዚህ በዚህ ሩጫ መንገዶቹ ጠፍጣፋ ናቸው፦ የባትሪ ፍጆታ ዳገትና ቁልቁለትን አያካትትም።",
   "road.note.noOsmSignals":

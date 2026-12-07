@@ -715,6 +715,10 @@ export const editorsDe = {
   "setup.junction.crossings.priority": "Fußgänger zuerst",
   "setup.junction.crossings.none": "Kein Vorrang",
   "setup.junction.crossings.lights": "An Ampeln gehen Fußgänger bei ihrem Grün.",
+  "setup.junction.people": "Querende Fußgänger",
+  "setup.junction.peoplePerHour": "Pers./h",
+  "setup.junction.peopleNote":
+    "Alle Übergänge der Kreuzung zusammen. In der Straßensimulation halten Pkw und Busse für sie an. Leer: {count} pro Stunde, ein typischer Wert.",
   "setup.junction.note":
     "Die Straßensimulation lässt Busse und Autos nach dieser Regelung fahren: Sie warten an roten Ampeln, halten an STOP-Schildern und lassen der Hauptstraße die Vorfahrt. Gehzeiten rechnen die Wartezeit an Überwegen mit Ampel ein.",
   "setup.junction.selected": "Ausgewählte Knotenpunkte: {count}",

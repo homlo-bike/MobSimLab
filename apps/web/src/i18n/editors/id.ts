@@ -699,6 +699,10 @@ export const editorsId = {
   "setup.junction.crossings.priority": "Pejalan kaki dulu",
   "setup.junction.crossings.none": "Tanpa prioritas",
   "setup.junction.crossings.lights": "Di lampu lalu lintas, pejalan kaki menyeberang saat hijau mereka.",
+  "setup.junction.people": "Pejalan kaki menyeberang",
+  "setup.junction.peoplePerHour": "orang/jam",
+  "setup.junction.peopleNote":
+    "Semua penyeberangannya digabung. Dalam simulasi jalan, mobil dan bus berhenti untuk mereka. Kosong: {count} per jam, angka yang umum.",
   "setup.junction.note":
     "Simulasi jalan menjalankan bus dan mobil menurut pengaturan ini: menunggu saat merah, berhenti di rambu STOP, dan memberi jalan kepada jalan utama. Waktu berjalan menambahkan tunggu di penyeberangan berlampu.",
   "setup.junction.selected": "Persimpangan terpilih: {count}",

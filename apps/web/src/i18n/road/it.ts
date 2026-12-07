@@ -133,6 +133,8 @@ export const roadIt = {
   "road.note.junctionSetup": "Incroci: {on} incroci con semaforo, {off} senza",
   "road.note.stopSigns":
     "Segnali di stop: {planner} incroci impostati con stop su due o tutti i rami, {osm} come in OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Attraversamenti con precedenza: {junctions} incroci dove auto e autobus danno precedenza a {people} pedoni all’ora",
   "road.note.gateOffStreet":
     "Deposito {depot}: un accesso non è vicino a una strada percorribile da un autobus",
   "road.note.flatGround":

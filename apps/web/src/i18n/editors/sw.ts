@@ -703,6 +703,10 @@ export const editorsSw = {
   "setup.junction.crossings.priority": "Watembea kwa miguu kwanza",
   "setup.junction.crossings.none": "Bila kipaumbele",
   "setup.junction.crossings.lights": "Kwenye taa, watembea kwa miguu huvuka kwa kijani chao.",
+  "setup.junction.people": "Watu wanaovuka",
+  "setup.junction.peoplePerHour": "watu/saa",
+  "setup.junction.peopleNote":
+    "Vivuko vyake vyote kwa pamoja. Katika uigaji wa barabara, magari na mabasi husimama kwa ajili yao. Tupu: {count} kwa saa, idadi ya kawaida.",
   "setup.junction.note":
     "Uigaji wa barabara huendesha mabasi na magari kwa udhibiti huu: husubiri kwenye taa nyekundu, husimama kwenye alama za STOP na huipisha barabara kuu. Muda wa kutembea huongeza kusubiri kwenye vivuko vyenye taa.",
   "setup.junction.selected": "Makutano yaliyochaguliwa: {count}",

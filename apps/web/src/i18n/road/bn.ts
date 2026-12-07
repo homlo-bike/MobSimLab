@@ -129,6 +129,8 @@ export const roadBn = {
   "road.note.junctionSetup": "মোড় বিন্যাস: {on}টি মোড়ে ট্রাফিক সিগন্যাল দেওয়া হয়েছে, {off}টিতে নেই",
   "road.note.stopSigns":
     "স্টপ চিহ্ন: {planner}টি মোড় দুই-দিকে বা সব দিকে স্টপ হিসেবে, {osm}টি OpenStreetMap অনুযায়ী",
+  "road.note.priorityCrossings":
+    "অগ্রাধিকার ক্রসিং: {junctions}টি মোড় যেখানে গাড়ি ও বাস ঘণ্টায় {people} জন পথচারীকে পথ ছেড়ে দেয়",
   "road.note.gateOffStreet": "ডিপো {depot}: একটি গেট এমন রাস্তার কাছে নয় যেখানে বাস চলতে পারে",
   "road.note.flatGround":
     "ভূমির উচ্চতা লোড হয়নি, তাই এই রানে রাস্তাগুলো সমতল: ব্যাটারি খরচে চড়াই ও উতরাই ধরা হয়নি।",

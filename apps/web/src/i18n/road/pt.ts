@@ -129,6 +129,8 @@ export const roadPt = {
   "road.note.junctionSetup": "Cruzamentos: {on} cruzamentos com semáforos, {off} sem",
   "road.note.stopSigns":
     "Placas de pare: {planner} cruzamentos configurados com pare em duas ou todas as vias, {osm} como no OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Passadeiras com prioridade: {junctions} cruzamentos onde carros e autocarros dão passagem a {people} peões por hora",
   "road.note.gateOffStreet":
     "Garagem {depot}: uma entrada não fica junto a uma rua que um autocarro possa usar",
   "road.note.flatGround":

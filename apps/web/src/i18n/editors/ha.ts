@@ -697,6 +697,10 @@ export const editorsHa = {
   "setup.junction.crossings.priority": "Masu tafiya a ƙafa da farko",
   "setup.junction.crossings.none": "Babu fifiko",
   "setup.junction.crossings.lights": "A fitilun hanya, masu tafiya a ƙafa suna ƙetare da korensu.",
+  "setup.junction.people": "Mutanen da ke tsallakawa",
+  "setup.junction.peoplePerHour": "mutane/awa",
+  "setup.junction.peopleNote":
+    "Duk mashigarsa tare. A kwaikwayon hanya, motoci da bas suna tsayawa saboda su. Babu komai: {count} a awa, adadi na yau da kullum.",
   "setup.junction.note":
     "Kwaikwayon hanya yana tafiyar da bas da motoci bisa wannan sarrafa: suna jira a ja, suna tsayawa a alamun STOP kuma suna ba babbar hanya hanya. Lokacin tafiya a ƙafa yana ƙara jira a mashigai masu fitila.",
   "setup.junction.selected": "Mahaɗun da aka zaɓa: {count}",

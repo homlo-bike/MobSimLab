@@ -695,6 +695,10 @@ export const editorsUr = {
   "setup.junction.crossings.priority": "پہلے پیدل چلنے والے",
   "setup.junction.crossings.none": "کوئی ترجیح نہیں",
   "setup.junction.crossings.lights": "ٹریفک لائٹس پر پیدل چلنے والے اپنی سبز بتی پر گزرتے ہیں۔",
+  "setup.junction.people": "سڑک پار کرنے والے لوگ",
+  "setup.junction.peoplePerHour": "افراد/گھنٹہ",
+  "setup.junction.peopleNote":
+    "اس کی تمام کراسنگز ملا کر۔ سڑک کی سمولیشن میں گاڑیاں اور بسیں ان کے لیے رکتی ہیں۔ خالی: {count} فی گھنٹہ، ایک عام تعداد۔",
   "setup.junction.note":
     "روڈ سمولیشن بسوں اور کاروں کو اسی کنٹرول کے مطابق چلاتی ہے: وہ سرخ بتی پر رکتی ہیں، STOP کے نشان پر ٹھہرتی ہیں اور مرکزی سڑک کو راستہ دیتی ہیں۔ پیدل وقت میں لائٹ والی کراسنگ پر انتظار شامل ہوتا ہے۔",
   "setup.junction.selected": "منتخب چوراہے: {count}",

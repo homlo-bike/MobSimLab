@@ -744,6 +744,10 @@ export const editorsPl = {
   "setup.junction.crossings.priority": "Piesi mają pierwszeństwo",
   "setup.junction.crossings.none": "Bez pierwszeństwa",
   "setup.junction.crossings.lights": "Na skrzyżowaniach z sygnalizacją piesi przechodzą na swoim zielonym.",
+  "setup.junction.people": "Piesi na przejściach",
+  "setup.junction.peoplePerHour": "os./h",
+  "setup.junction.peopleNote":
+    "Wszystkie przejścia razem. W symulacji drogowej samochody i autobusy zatrzymują się przed nimi. Puste: {count} na godzinę, typowa wartość.",
   "setup.junction.note":
     "Symulacja drogowa prowadzi autobusy i samochody według tego sterowania: czekają na czerwonym, zatrzymują się przy znakach STOP i ustępują drodze głównej. Czasy dojścia doliczają czekanie na przejściach z sygnalizacją.",
   "setup.junction.selected": "Wybrane skrzyżowania: {count}",

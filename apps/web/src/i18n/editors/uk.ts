@@ -744,6 +744,10 @@ export const editorsUk = {
   "setup.junction.crossings.priority": "Пішоходи першими",
   "setup.junction.crossings.none": "Без пріоритету",
   "setup.junction.crossings.lights": "На світлофорах пішоходи переходять на свій зелений.",
+  "setup.junction.people": "Пішоходи на переходах",
+  "setup.junction.peoplePerHour": "ос./год",
+  "setup.junction.peopleNote":
+    "Усі переходи перехрестя разом. У дорожній симуляції авто й автобуси зупиняються перед ними. Порожньо: {count} на годину, типове значення.",
   "setup.junction.note":
     "Дорожня симуляція веде автобуси й авто за цим регулюванням: вони чекають на червоний, зупиняються біля знаків STOP і поступаються головній дорозі. Час пішки враховує очікування на регульованих переходах.",
   "setup.junction.selected": "Вибрано перехресть: {count}",

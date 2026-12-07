@@ -694,7 +694,8 @@
     "analysis.suggest_transfer_weight": "Shawarwarin hanyoyi: nawa ake ƙirga tafiya mai canji ɗaya idan aka kwatanta da kai tsaye",
     "analysis.suggest_min_trips_per_bus_hour": "Shawarwarin hanyoyi: mafi ƙarancin tafiye-tafiye a kowace awa-bas don a zana hanyar zane",
     "analysis.suggest_trips_per_person": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: tafiye-tafiyen mota na mazauni ɗaya a ranar aiki",
-    "analysis.suggest_reach_m": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: nisan da tafiye-tafiye tsakanin wurare biyu ke raguwa zuwa kusan kashi ɗaya cikin uku"
+    "analysis.suggest_reach_m": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: nisan da tafiye-tafiye tsakanin wurare biyu ke raguwa zuwa kusan kashi ɗaya cikin uku",
+    "road.crossing_pedestrians_per_hour": "Kwaikwayon hanya: mutane a awa da ke tsallaka mashigai a mahadar da masu tafiya a ƙafa ke da fifiko"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",
@@ -778,6 +779,7 @@
     "kg CO2e per vehicle-km": "kg CO2e a kowace abin hawa-km",
     "boardings per route-km a day": "hawa a kowane km ta hanya a rana",
     "boardings per vehicle a day": "hawa a kowane abin hawa mai aiki a rana",
-    "trips/bus-hour": "tafiye-tafiye/awa-bas"
+    "trips/bus-hour": "tafiye-tafiye/awa-bas",
+    "people/h": "mutane/awa"
   }
 }

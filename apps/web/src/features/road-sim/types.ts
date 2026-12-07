@@ -82,6 +82,7 @@ export interface RoadScenario {
     control?: JunctionControl;
     main?: number[];
     priority_crossings?: boolean;
+    pedestrians_per_hour?: number;
   }[];
   traffic: {
     defaults: { trunk: number; primary: number; secondary: number; tertiary: number; local: number };
@@ -89,6 +90,8 @@ export interface RoadScenario {
     peaks: [number, number][];
   };
   trolley_charge_kw: number;
+  /** People walking across a priority crossing junction per hour, where its setup gives none. */
+  crossing_pedestrians_per_hour?: number;
   /** SUMO's emission class of the background cars, for example `HBEFA4/PC_petrol_Euro-4`. */
   car_emission_class?: string;
   /**

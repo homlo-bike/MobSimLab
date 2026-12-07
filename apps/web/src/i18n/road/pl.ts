@@ -130,6 +130,8 @@ export const roadPl = {
   "road.note.junctionSetup": "Skrzyżowania: {on} z sygnalizacją, {off} bez",
   "road.note.stopSigns":
     "Znaki stop: {planner} skrzyżowań ustawionych jako stop na drogach podporządkowanych lub na wszystkich wlotach, {osm} jak w OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Przejścia z pierwszeństwem: {junctions} skrzyżowań, na których samochody i autobusy ustępują {people} pieszym na godzinę",
   "road.note.gateOffStreet": "Zajezdnia {depot}: wjazd nie leży przy ulicy, którą może jechać autobus",
   "road.note.flatGround":
     "Wysokości terenu się nie wczytały, więc w tym przebiegu ulice są płaskie: zużycie baterii pomija podjazdy i zjazdy.",

@@ -129,6 +129,8 @@ export const roadIg = {
   "road.note.junctionSetup": "Nhazi njikọ ụzọ: e nyere njikọ {on} ọkụ okporo ụzọ, {off} enweghị",
   "road.note.stopSigns":
     "Akara nkwụsị: nkwụkọ {planner} ka edobere dịka nkwụsị ụzọ abụọ ma ọ bụ ụzọ niile, {osm} dịka OpenStreetMap si gosi",
+  "road.note.priorityCrossings":
+    "Ebe ngafe nwere ikike mbụ: nkwụsị {junctions} ebe ụgbọ ala na bọs na-ahapụ ụzọ maka ndị na-eji ụkwụ {people} kwa awa",
   "road.note.gateOffStreet": "Ụlọ ụgbọ {depot}: otu ọnụ ụzọ anọghị nso okporo ụzọ bọs nwere ike iji",
   "road.note.flatGround":
     "Ogo ala ebughị, ya mere okporo ụzọ dị larịị n'ọrụ a: ojiji batrị agụnyeghị ịrị elu na ịrịda.",

@@ -652,6 +652,10 @@ export const editorsZh = {
   "setup.junction.crossings.priority": "行人优先",
   "setup.junction.crossings.none": "无优先",
   "setup.junction.crossings.lights": "在信号灯处，行人在自己的绿灯时通过。",
+  "setup.junction.people": "过街行人",
+  "setup.junction.peoplePerHour": "人/小时",
+  "setup.junction.peopleNote":
+    "该路口所有人行横道合计。在道路模拟中,汽车和公交车会为他们停车。留空:每小时 {count} 人,典型值。",
   "setup.junction.note":
     "道路仿真按此管制运行公交和汽车：红灯等待、STOP 标志处停车并让行主路。步行时间计入有信号人行横道的等待。",
   "setup.junction.selected": "已选路口：{count}",

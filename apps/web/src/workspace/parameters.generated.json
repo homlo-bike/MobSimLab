@@ -5698,6 +5698,20 @@
    }
   },
   {
+   "id": "road.crossing_pedestrians_per_hour",
+   "label": "Road simulation: people walking across a priority crossing per hour, at each junction where people go first",
+   "group": "Depots and streets",
+   "unit": "people/h",
+   "kind": "number",
+   "values": {
+    "*": [
+     30,
+     90,
+     300
+    ]
+   }
+  },
+  {
    "id": "road.battery_capacity_kwh",
    "label": "Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires",
    "group": "Depots and streets",

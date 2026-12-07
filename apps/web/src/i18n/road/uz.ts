@@ -134,6 +134,8 @@ export const roadUz = {
   "road.note.junctionSetup": "Chorrahalar: {on} ta chorrahaga svetofor berildi, {off} tasi svetoforsiz",
   "road.note.stopSigns":
     "«To‘xtash» belgilari: {planner} chorraha ikki tomonlama yoki har tomondan to‘xtash sifatida, {osm} OpenStreetMap bo‘yicha",
+  "road.note.priorityCrossings":
+    "Ustuvor o‘tish joylari: avtomobillar va avtobuslar soatiga {people} piyodaga yo‘l beradigan {junctions} chorraha",
   "road.note.gateOffStreet": "Depo {depot}: kirish joylaridan biri avtobus yura oladigan koʻchaga yaqin emas",
   "road.note.flatGround":
     "Yer balandliklari yuklanmadi, shuning uchun bu ishga tushirishda ko'chalar tekis: batareya sarfi ko'tarilish va tushishlarni hisobga olmaydi.",

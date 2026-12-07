@@ -344,7 +344,8 @@
     "f09e4e51": "viajeros de la simulación de demanda: líneas cuyo horario cambió desde la simulación",
     "7cec7f07": "coste de construcción: compra de suelo y propiedades",
     "812b3bb1": "Resultados: viajes que el transporte público atiende mal",
-    "cdd1449a": "sugerencias de líneas"
+    "cdd1449a": "sugerencias de líneas",
+    "292f4b43": "simulación vial: pasos con prioridad"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "La fórmula 4 de ISO 12354-4:2017 da a una abertura la potencia sonora L_W = L_p,in + C_d + 10 lg S. C_d vale -6 dB para un campo difuso entre paredes reflectantes y está entre 0 y -6 dB en otros casos (3.3.3), por lo que el rango llega a 0 dB.",
     "e6b5f879": "Fija el nivel sonoro dentro del túnel cerca de la boca, que ISO 12354-4 deja al usuario: la potencia sonora por metro de la línea se toma como absorbida por las paredes en ese mismo metro, L_p,in = L_W' + 10 lg(4 / (alpha P)), siendo P el perímetro. Los revestimientos de hormigón absorben un pequeño porcentaje; el balasto, los revestimientos absorbentes y los vehículos elevan la media. Más absorción es más silencioso, así que la variante de ruido bajo toma el valor alto. Sustituir por un valor medido o citado.",
     "5f00446e": "Un túnel de doble vía para tranvía, metro o autobús mide unos 8 a 10 m de ancho; los túneles de una vía son más estrechos y los de líneas principales más anchos. El área de la abertura S y el perímetro de las paredes P se deducen de la anchura y la altura; la fuente puntual de la boca está a 2/3 de la altura (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Los túneles de metro ligero y metro miden unos 5 a 6 m de alto del carril al techo, y los de líneas principales con catenaria hasta unos 8 m."
+    "14f68c34": "Los túneles de metro ligero y metro miden unos 5 a 6 m de alto del carril al techo, y los de líneas principales con catenaria hasta unos 8 m.",
+    "397d83ae": "Un paso de cebra en una calle urbana ve pasar desde unas decenas hasta varios cientos de personas por hora; 90 es una calle comercial tranquila. Coches y autobuses se detienen ante cada una, así que unos cientos por hora ya frenan la calle de forma notable. El planificador puede fijar el número por cruce."
   }
 }

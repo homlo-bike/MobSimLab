@@ -836,3 +836,139 @@ def test_stop_controls_reach_the_network_and_the_planners_main_road_has_priority
     # Col 1 (the planner's main road) goes first; Row 1, of the same class, stops.
     assert "M" in states[True] and "s" not in states[True]
     assert states[False] == {"s"}
+
+
+def test_priority_crossings_come_from_the_planner_then_from_osm_zebras() -> None:
+    from road_fixture import lonlat, node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.osm import priority_crossings  # noqa: PLC0415
+
+    data = merge_tiles(tiles())
+    # A zebra 10 m south of junction (1, 3) on Col 1, and one on junction (3, 3) itself.
+    lon, lat = lonlat(1, 3)
+    data.nodes[1] = (lon, lat - 10 / 111_320.0, {"highway": "crossing", "crossing": "zebra"})
+    data.ways[_col_ways(1, 2)[0]].nodes.insert(1, 1)
+    data.nodes[node_id(3, 3)][2]["crossing_ref"] = "zebra"
+    # A footway crossing the street there does not make the zebra a junction of its own.
+    data.nodes[2] = (lon + 0.0001, lat - 10 / 111_320.0, {})
+    data.ways[9001] = Way(9001, [1, 2], {"highway": "footway"})
+    p = priority_crossings(
+        data,
+        [
+            {"nodes": [node_id(1, 1)], "priority_crossings": True, "pedestrians_per_hour": 200},
+            {"nodes": [node_id(3, 3)], "priority_crossings": False},
+            {"nodes": [node_id(1, 3)], "pedestrians_per_hour": 40},
+            {"nodes": [node_id(2, 1)], "priority_crossings": True},
+        ],
+        90.0,
+    )
+    assert p.junctions == [
+        ([node_id(1, 1)], 200.0),
+        ([node_id(2, 1)], 90.0),
+        ([node_id(1, 3)], 40.0),
+    ]
+    assert (p.planner, p.osm) == (2, 1)
+
+
+def test_cars_give_way_to_people_at_priority_crossings_but_not_at_lights(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road import osm  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import (  # noqa: PLC0415
+        RoadNet,
+        add_priority_crossings,
+        netconvert,
+        write_crossing_walks,
+    )
+
+    data = merge_tiles(tiles())
+    osm.write(data, str(tmp_path / "town.osm"))
+    net_file = str(tmp_path / "town.net.xml")
+    netconvert(str(tmp_path / "town.osm"), net_file, str(tmp_path), False)
+    before = RoadNet(net_file)
+    bus_lanes = {e.getID(): before.bus_lane(e).getID() for e in before.net.getEdges() if before.bus_lane(e)}
+    # (2, 2) has traffic lights: people cross there on their green, so it gets no priority crossing.
+    built_crossings = add_priority_crossings(
+        net_file, str(tmp_path), False, [([node_id(1, 1)], 120.0), ([node_id(2, 2)], 120.0)]
+    )
+    assert built_crossings.junctions == 1
+    walks = built_crossings.walks
+    net = RoadNet(net_file)
+    node = net.net.getNode(str(node_id(1, 1)))
+    states = {
+        str(x.getState())
+        for e in node.getIncoming()
+        if e.getFunction() == ""
+        for conns in e.getOutgoing().values()
+        for x in conns
+    }
+    assert states  # every street at it still connects
+    # Every link there now gives way to people on the crossing; among cars the main road still goes first.
+    assert states == {"m"}
+    net.vehicle_states = built_crossings.vehicle_states
+    among_cars = {
+        net.vehicle_state(x)
+        for e in node.getIncoming()
+        if e.getFunction() == ""
+        for conns in e.getOutgoing().values()
+        for x in conns
+    }
+    assert "M" in among_cars
+    import sumolib  # noqa: PLC0415
+
+    full = sumolib.net.readNet(net_file, withInternal=True, withPedestrianConnections=True)
+    built = [e for e in full.getEdges(withInternal=True) if e.getFunction() == "crossing"]
+    assert built and all(e.getID().startswith(f":{node_id(1, 1)}_c") for e in built)
+    # Two walks per two-way street, the 120 people an hour shared out among them.
+    assert walks and len(walks) % 2 == 0
+    assert sum(w.per_hour for w in walks) == pytest.approx(120.0)
+    # Buses keep their lanes: a sidewalk is added beside them, not in their place.
+    for eid, lane in bus_lanes.items():
+        moved = net.bus_lane(net.edge(eid))
+        assert moved is not None and moved.allows("bus")
+        assert lane.rsplit("_", 1)[0] == moved.getID().rsplit("_", 1)[0]
+    # The walks load and run in SUMO.
+    import libsumo  # noqa: PLC0415
+
+    rou = str(tmp_path / "walks.rou.xml")
+    write_crossing_walks(walks, 0.0, 600.0, rou)
+    libsumo.start(["sumo", "-n", net_file, "-r", rou, "--no-step-log", "--seed", "1", "--end", "600"])
+    try:
+        seen: set[str] = set()
+        crossed = False
+        while libsumo.simulation.getTime() < 600:
+            libsumo.simulationStep()
+            for pid in libsumo.person.getIDList():
+                seen.add(pid)
+                crossed |= libsumo.person.getRoadID(pid) in {e.getID() for e in built}
+        assert len(seen) > 5
+        assert crossed
+    finally:
+        libsumo.close()
+
+
+def test_a_line_runs_with_people_crossing_at_priority_crossings(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    junctions = [{"nodes": [node_id(i, 2)], "priority_crossings": True} for i in range(5)]
+    scenario = {
+        **SCENARIO,
+        "lines": [line(0, "battery")],
+        "depots": [depot()],
+        "junctions": junctions,
+        "crossing_pedestrians_per_hour": 300,
+    }
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    notes = [n for n in result["notes"] if n["msg"]["key"] == "road.note.priorityCrossings"]
+    # The middle junction has traffic lights, so it gets none.
+    assert len(notes) == 1 and 1 <= notes[0]["msg"]["args"]["junctions"] <= 4
+    assert "<personFlow" in (tmp_path / "crossings.rou.xml").read_text()
+    ln = result["lines"][0]
+    assert ln["problem"] is None and ln["trips_run"] == ln["trips"] > 0

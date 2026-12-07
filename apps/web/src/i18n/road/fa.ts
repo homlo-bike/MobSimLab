@@ -130,6 +130,8 @@ export const roadFa = {
   "road.note.junctionSetup": "تقاطع‌ها: {on} تقاطع با چراغ راهنمایی، {off} بدون آن",
   "road.note.stopSigns":
     "تابلوهای ایست: {planner} تقاطع به‌صورت ایست دوطرفه یا از همه طرف تنظیم شد، {osm} مطابق OpenStreetMap",
+  "road.note.priorityCrossings":
+    "گذرگاه‌های با حق تقدم: {junctions} تقاطع که خودروها و اتوبوس‌ها به {people} عابر پیاده در ساعت راه می‌دهند",
   "road.note.gateOffStreet": "پایانه {depot}: یکی از ورودی‌ها نزدیک خیابانی نیست که اتوبوس بتواند از آن برود",
   "road.note.flatGround":
     "ارتفاع زمین بارگیری نشد، پس خیابان‌ها در این اجرا هموارند: مصرف باتری سربالایی و سرپایینی را در نظر نمی‌گیرد.",

@@ -683,6 +683,10 @@ export const editorsTr = {
   "setup.junction.crossings.priority": "Önce yayalar",
   "setup.junction.crossings.none": "Öncelik yok",
   "setup.junction.crossings.lights": "Trafik ışıklarında yayalar kendi yeşillerinde geçer.",
+  "setup.junction.people": "Karşıya geçen yayalar",
+  "setup.junction.peoplePerHour": "kişi/sa",
+  "setup.junction.peopleNote":
+    "Tüm geçitleri birlikte. Yol simülasyonunda otomobiller ve otobüsler onlar için durur. Boş: saatte {count}, tipik bir değer.",
   "setup.junction.note":
     "Yol simülasyonu otobüsleri ve otomobilleri bu denetime göre yürütür: kırmızıda bekler, DUR levhalarında durur ve ana yola yol verirler. Yürüme süreleri ışıklı geçitlerdeki beklemeyi ekler.",
   "setup.junction.selected": "Seçili kavşaklar: {count}",

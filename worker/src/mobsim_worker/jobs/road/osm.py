@@ -465,6 +465,107 @@ def junction_controls(data: OsmData, setups: Sequence[dict[str, Any]]) -> Juncti
     return out
 
 
+#: Ways that are paths for people on foot or on bikes, not streets: their crossings are not junctions.
+PATH_HIGHWAYS = frozenset(
+    {"footway", "path", "cycleway", "steps", "pedestrian", "bridleway", "corridor", "elevator", "platform"}
+)
+
+
+def is_zebra(tags: dict[str, str]) -> bool:
+    """Whether a node is mapped as a zebra crossing, where people on foot go first."""
+    return (
+        tags.get("crossing") == "zebra"
+        or tags.get("crossing_ref") == "zebra"
+        or tags.get("crossing:markings") == "zebra"
+        or (tags.get("highway") == "crossing" and tags.get("crossing") == "uncontrolled")
+    )
+
+
+@dataclass
+class PriorityCrossings:
+    """The junctions where people on foot cross first, and how many an hour.
+
+    ``junctions``: per junction, its OSM nodes and the people per hour across all its crossings together.
+    ``planner``/``osm``: how many come from the planner's setup and from OSM's zebra crossings.
+    """
+
+    junctions: list[tuple[list[int], float]] = field(default_factory=list)
+    planner: int = 0
+    osm: int = 0
+
+
+def priority_crossings(
+    data: OsmData, setups: Sequence[dict[str, Any]], people_per_hour: float
+) -> PriorityCrossings:
+    """Find the junctions with priority crossings: the planner's, and the zebra crossings OSM maps.
+
+    OSM: a zebra crossing on a junction, or on a street up to ``APPROACH_SIGNAL_M`` before it, gives that
+    junction priority crossings. A setup with ``priority_crossings`` set decides instead; its
+    ``pedestrians_per_hour`` replaces the typical number. Junctions with traffic lights are left out later,
+    once netconvert has built them (``network.add_priority_crossings``).
+
+    Args:
+        data: The merged OSM data (read only).
+        setups: The planner's junction setups.
+        people_per_hour: People per hour across a junction's crossings where its setup gives none.
+
+    Returns:
+        The junctions by their OSM nodes, with people per hour.
+    """
+    streets = [w for w in data.ways.values() if w.tags.get("highway") not in PATH_HIGHWAYS]
+    uses: dict[int, int] = {}
+    for w in streets:
+        for n in set(w.nodes):
+            uses[n] = uses.get(n, 0) + 1
+    zebras: set[int] = set()
+    for w in streets:
+        for i, n in enumerate(w.nodes):
+            tags = data.nodes[n][2] if n in data.nodes else {}
+            if not is_zebra(tags):
+                continue
+            if uses.get(n, 0) > 1:
+                zebras.add(n)
+                continue
+            best: tuple[float, int] | None = None
+            for step in (-1, 1):
+                j, dist = i, 0.0
+                while 0 <= j + step < len(w.nodes):
+                    a, b = data.nodes.get(w.nodes[j]), data.nodes.get(w.nodes[j + step])
+                    if a is None or b is None:
+                        break
+                    dist += _metres((a[0], a[1]), (b[0], b[1]))
+                    j += step
+                    if dist > APPROACH_SIGNAL_M:
+                        break
+                    if uses.get(w.nodes[j], 0) > 1:
+                        if best is None or dist < best[0]:
+                            best = (dist, w.nodes[j])
+                        break
+            if best is not None:
+                zebras.add(best[1])
+    out = PriorityCrossings()
+    decided: set[int] = set()
+    rates: dict[int, float] = {}
+    for s in setups:
+        nodes = [int(n) for n in s.get("nodes", []) if int(n) in data.nodes]
+        if not nodes:
+            continue
+        rate = s.get("pedestrians_per_hour")
+        if isinstance(rate, (int, float)) and not isinstance(rate, bool) and rate >= 0:
+            rates.update(dict.fromkeys(nodes, float(rate)))
+        crossings = s.get("priority_crossings")
+        if not isinstance(crossings, bool):
+            continue
+        decided.update(nodes)
+        if crossings:
+            out.junctions.append((nodes, rates.get(nodes[0], people_per_hour)))
+            out.planner += 1
+    for n in sorted(zebras - decided):
+        out.junctions.append(([n], rates.get(n, people_per_hour)))
+        out.osm += 1
+    return out
+
+
 def _metres(a: LonLat, b: LonLat) -> float:
     k = 111_320.0
     dx = (b[0] - a[0]) * k * math.cos(math.radians((a[1] + b[1]) / 2))

@@ -715,6 +715,10 @@ export const editorsFr = {
   "setup.junction.crossings.priority": "Les piétons d’abord",
   "setup.junction.crossings.none": "Sans priorité",
   "setup.junction.crossings.lights": "Aux feux, les piétons traversent à leur vert.",
+  "setup.junction.people": "Piétons qui traversent",
+  "setup.junction.peoplePerHour": "pers./h",
+  "setup.junction.peopleNote":
+    "Tous ses passages ensemble. Dans la simulation routière, voitures et bus s’arrêtent pour eux. Vide : {count} par heure, une valeur typique.",
   "setup.junction.note":
     "La simulation routière fait rouler bus et voitures selon cette régulation : ils attendent aux feux rouges, s’arrêtent aux panneaux STOP et cèdent le passage à la route principale. Les temps de marche ajoutent l’attente aux passages avec feux.",
   "setup.junction.selected": "Carrefours sélectionnés : {count}",

@@ -344,7 +344,8 @@
     "f09e4e51": "ọnụ ọgụgụ ndị njem nke ọgụ ọchịchọ: ụzọ ndị oge ha gbanwere kemgbe ọgụ ahụ",
     "7cec7f07": "ọnụ ahịa iwu ụlọ: ịzụta ala na ihe onwunwe",
     "812b3bb1": "Nsonaazụ: njem ndị njem ọha anaghị arụ ọrụ nke ọma",
-    "cdd1449a": "aro ụzọ"
+    "cdd1449a": "aro ụzọ",
+    "292f4b43": "ihe ngosi okporo ụzọ: ebe ngafe nwere ikike mbụ"
   },
   "rationale": {
     "009596c6": "Ibu ntụaka EN 15663 maka ọrụ obodo/mpụga obodo; 6/m² dị ka mkpagide zuru oke.",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "Usoro 4 nke ISO 12354-4:2017 na-enye oghere ike ụda L_W = L_p,in + C_d + 10 lg S. C_d bụ -6 dB maka ubi gbasaa n'etiti mgbidi na-atụgharị ụda, ma ọ dị n'etiti 0 na -6 dB n'ọnọdụ ndị ọzọ (3.3.3), ya mere oke ya ruru 0 dB.",
     "e6b5f879": "Ọ na-edozi ọkwa ụda n'ime ọwara dị nso n'ọnụ ya, nke ISO 12354-4 hapụụrụ onye ọrụ: a na-ewere ike ụda ahịrị n'otu mita ka mgbidi dị n'otu mita ahụ mịkọrọ ya, L_p,in = L_W' + 10 lg(4 / (alpha P)), P bụ gburugburu. Mkpuchi kọnkịrị na-amịkọ pasent ole na ole; ballast, mkpuchi na-amịkọ ụda na ụgbọ na-ebuli nkezi. Mmịkọ karịa na-eme ka ọ dị jụụ, ya mere nhọrọ mkpọtụ dị ala na-ewe uru dị elu. Jiri uru e tụrụ ma ọ bụ nke e hotara dochie ya.",
     "5f00446e": "Ọwara nwere ụzọ abụọ maka tram, metro ma ọ bụ bọs dị ihe dị ka 8 ruo 10 m n'obosara; ọwara otu ụzọ dị warara, nke isi ahịrị buru ibu. Mpaghara oghere S na gburugburu mgbidi P si n'obosara na ịdị elu; isi iyi ntụpọ nke ọnụ ọwara na-eguzo na 2/3 nke ịdị elu (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Ọwara ụgbọ okporo ígwè dị mfe na metro dị ihe dị ka 5 ruo 6 m n'ịdị elu site n'okporo ígwè ruo n'elu ụlọ, nke isi ahịrị nwere waya n'elu ruo ihe dị ka 8 m."
+    "14f68c34": "Ọwara ụgbọ okporo ígwè dị mfe na metro dị ihe dị ka 5 ruo 6 m n'ịdị elu site n'okporo ígwè ruo n'elu ụlọ, nke isi ahịrị nwere waya n'elu ruo ihe dị ka 8 m.",
+    "397d83ae": "Ebe ngafe zebra n’okporo ụzọ obodo na-enwe site n’ọtụtụ iri ruo ọtụtụ narị mmadụ kwa awa; 90 bụ okporo ụzọ ahịa dị jụụ. Ụgbọ ala na bọs na-akwụsị maka onye ọ bụla, ya mere ọbụna narị ole na ole kwa awa na-eme ka ụzọ ahụ jiri nwayọọ nke ọma. Onye na-eme atụmatụ nwere ike ịtọ ọnụọgụ maka nkwụsị ọ bụla."
   }
 }

@@ -344,7 +344,8 @@
     "f09e4e51": "inani labagibeli bokuhamba kwesidingo: imizila ishejuli yayo eshintshe selokhu kwahamba",
     "7cec7f07": "izindleko zokwakha: ukuthenga umhlaba nempahla",
     "812b3bb1": "Imiphumela: uhambo izithuthi zomphakathi eziluphatha kabi",
-    "cdd1449a": "iziphakamiso zemizila"
+    "cdd1449a": "iziphakamiso zemizila",
+    "292f4b43": "ukulingisa komgwaqo: izindawo zokuwela ezinokuqala"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "Ifomula 4 ye-ISO 12354-4:2017 inika ukuvuleka amandla omsindo L_W = L_p,in + C_d + 10 lg S. I-C_d ingu -6 dB enkundleni esabalele phakathi kwezindonga ezibuyisela umsindo, futhi iphakathi kuka-0 no -6 dB kwezinye izimo (3.3.3), ngakho ububanzi bufinyelela ku-0 dB.",
     "e6b5f879": "Isetha izinga lomsindo ngaphakathi emhubheni eduze komnyango wawo, i-ISO 12354-4 elishiya kumsebenzisi: amandla omsindo omzila ngemitha ngayinye athathwa njengamunciwe yizindonga zemitha efanayo, L_p,in = L_W' + 10 lg(4 / (alpha P)), lapho u-P eyisiyingi. Izembozo zikakhonkolo zimunca amaphesenti ambalwa; amatshe, izembozo ezimuncayo nezimoto kukhuphula isilinganiso. Ukumunca okwengeziwe kuthula kakhulu, ngakho inguqulo yomsindo ophansi ithatha inani eliphezulu. Faka esikhundleni inani elilinganisiwe noma elicashuniwe.",
     "5f00446e": "Umhubhe wojantshi ababili wethilamu, imetro noma ibhasi ububanzi bawo bungaba ngu-8 kuya ku-10 m; imihubhe kajantshi oyedwa iyancipha, eyemizila emikhulu ibanzi kakhulu. Indawo yokuvuleka S nesiyingi sodonga P kuvela kububanzi nobude; umthombo-phuzu womnyango umi ku-2/3 wobude (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Imihubhe yesitimela esilula neyemetro iphakeme cishe ngu-5 kuya ku-6 m kusukela kujantshi kuya ophahleni, eyemizila emikhulu enezintambo phezulu ifika cishe ku-8 m."
+    "14f68c34": "Imihubhe yesitimela esilula neyemetro iphakeme cishe ngu-5 kuya ku-6 m kusukela kujantshi kuya ophahleni, eyemizila emikhulu enezintambo phezulu ifika cishe ku-8 m.",
+    "397d83ae": "Indawo yokuwela edolobheni iwelwa ngabantu abasukela emashumini ambalwa kuya emakhulwini ambalwa ngehora; abangu-90 bawumgwaqo wezitolo othule. Izimoto namabhasi ayama ngenxa yomuntu ngamunye, ngakho ngisho amakhulu ambalwa ngehora ehlisa umgwaqo ngokusobala. Umhleli angabeka inani empambanweni ngayinye."
   }
 }

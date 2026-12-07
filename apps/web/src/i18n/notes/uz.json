@@ -344,7 +344,8 @@
     "f09e4e51": "talab hisobining yo‘lovchilar soni: hisobdan keyin jadvali o‘zgargan liniyalar",
     "7cec7f07": "qurilish xarajati: yer va mulkni sotib olish",
     "812b3bb1": "Natijalar: jamoat transporti yomon xizmat koʻrsatadigan qatnovlar",
-    "cdd1449a": "yo'nalish takliflari"
+    "cdd1449a": "yo'nalish takliflari",
+    "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "ISO 12354-4:2017 ning 4-formulasi tirqishga L_W = L_p,in + C_d + 10 lg S tovush quvvatini beradi. C_d qaytaruvchi devorlar orasidagi tarqoq maydon uchun -6 dB, boshqa hollarda 0 va -6 dB oraligʻida (3.3.3), shu sababli oraliq 0 dB gacha boradi.",
     "e6b5f879": "ISO 12354-4 foydalanuvchiga qoldiradigan, portal yaqinidagi tunnel ichidagi tovush darajasini belgilaydi: liniyaning har metrdagi tovush quvvati shu metrdagi devorlarga yutiladi deb olinadi, L_p,in = L_W' + 10 lg(4 / (alpha P)), bu yerda P — perimetr. Beton qoplamalar bir necha foiz yutadi; shagʻal, yutuvchi qoplamalar va transport vositalari oʻrtachani oshiradi. Koʻproq yutish jimroq, shuning uchun past shovqinli variant yuqori qiymatni oladi. Oʻlchangan yoki manbali qiymat bilan almashtiring.",
     "5f00446e": "Tramvay, metro yoki avtobus uchun ikki yoʻlli tunnel taxminan 8–10 m keng; bir yoʻlli tunnellar torroq, magistral tunnellar kengroq. Tirqish yuzasi S va devor perimetri P kenglik va balandlikdan kelib chiqadi; portalning nuqtaviy manbasi balandlikning 2/3 qismida turadi (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Yengil relsli transport va metro tunnellari relsdan shiftgacha taxminan 5–6 m baland, havo tarmogʻi bor magistral tunnellar taxminan 8 m gacha."
+    "14f68c34": "Yengil relsli transport va metro tunnellari relsdan shiftgacha taxminan 5–6 m baland, havo tarmogʻi bor magistral tunnellar taxminan 8 m gacha.",
+    "397d83ae": "Shahar ko‘chasidagi piyodalar o‘tish joyidan soatiga bir necha o‘ndan bir necha yuz kishigacha o‘tadi; 90 — tinch savdo ko‘chasi. Avtomobillar va avtobuslar har biri uchun to‘xtaydi, shu bois soatiga bir necha yuz kishi ham yo‘lni sezilarli sekinlashtiradi. Rejalashtiruvchi sonni har bir chorraha uchun belgilashi mumkin."
   }
 }

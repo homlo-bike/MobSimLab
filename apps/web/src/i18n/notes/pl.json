@@ -344,7 +344,8 @@
     "f09e4e51": "liczba pasażerów z przebiegu modelu popytu: linie, których rozkład jazdy zmienił się od przebiegu",
     "7cec7f07": "koszt budowy: zakup gruntów i nieruchomości",
     "812b3bb1": "Wyniki: podróże źle obsługiwane przez transport publiczny",
-    "cdd1449a": "propozycje linii"
+    "cdd1449a": "propozycje linii",
+    "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "Wzór 4 normy ISO 12354-4:2017 daje otworowi moc akustyczną L_W = L_p,in + C_d + 10 lg S. C_d wynosi -6 dB dla pola rozproszonego między ścianami odbijającymi, a w innych przypadkach mieści się między 0 a -6 dB (3.3.3), więc zakres sięga 0 dB.",
     "e6b5f879": "Ustala poziom dźwięku w tunelu przy portalu, który ISO 12354-4 pozostawia użytkownikowi: moc akustyczna linii na metr jest przyjmowana jako pochłaniana przez ściany na tym samym metrze, L_p,in = L_W' + 10 lg(4 / (alpha P)), gdzie P to obwód. Okładziny betonowe pochłaniają kilka procent; podsypka, okładziny dźwiękochłonne i pojazdy podnoszą średnią. Większe pochłanianie oznacza ciszej, więc wariant niskiego hałasu bierze wartość wysoką. Zastąpić wartością zmierzoną lub cytowaną.",
     "5f00446e": "Dwutorowy tunel tramwajowy, metra lub autobusowy ma około 8 do 10 m szerokości; jednotorowe tuby są węższe, a tunele kolei magistralnych szersze. Pole otworu S i obwód ścian P wynikają z szerokości i wysokości; punktowe źródło portalu stoi na 2/3 wysokości (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Tunele szybkiego tramwaju i metra mają od szyny do stropu około 5 do 6 m, tunele kolei magistralnych z siecią trakcyjną do około 8 m."
+    "14f68c34": "Tunele szybkiego tramwaju i metra mają od szyny do stropu około 5 do 6 m, tunele kolei magistralnych z siecią trakcyjną do około 8 m.",
+    "397d83ae": "Przez przejście dla pieszych na miejskiej ulicy przechodzi od kilkudziesięciu do kilkuset osób na godzinę; 90 to spokojna ulica handlowa. Samochody i autobusy zatrzymują się przed każdą z nich, więc już kilkaset na godzinę wyraźnie spowalnia ruch. Planista może ustawić liczbę dla każdego skrzyżowania."
   }
 }

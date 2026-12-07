@@ -344,7 +344,8 @@
     "f09e4e51": "jumlah penumpang proses permintaan: jalur yang jadwalnya berubah sejak proses itu",
     "7cec7f07": "biaya pembangunan: pembelian tanah dan properti",
     "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum",
-    "cdd1449a": "saran trayek"
+    "cdd1449a": "saran trayek",
+    "292f4b43": "simulasi jalan: penyeberangan prioritas"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "Rumus 4 ISO 12354-4:2017 memberi bukaan daya bunyi L_W = L_p,in + C_d + 10 lg S. C_d bernilai -6 dB untuk medan difus di antara dinding pemantul dan berada di antara 0 dan -6 dB dalam keadaan lain (3.3.3), sehingga rentangnya mencapai 0 dB.",
     "e6b5f879": "Menetapkan tingkat bunyi di dalam terowongan dekat portalnya, yang diserahkan ISO 12354-4 kepada pengguna: daya bunyi lintasan per meter dianggap diserap dinding pada meter yang sama, L_p,in = L_W' + 10 lg(4 / (alpha P)), dengan P keliling. Lapisan beton menyerap beberapa persen; balas, lapisan penyerap, dan kendaraan menaikkan rata-ratanya. Serapan lebih besar lebih senyap, jadi varian kebisingan rendah mengambil nilai tinggi. Ganti dengan nilai terukur atau terkutip.",
     "5f00446e": "Terowongan jalur ganda untuk trem, metro, atau bus lebarnya sekitar 8 sampai 10 m; terowongan jalur tunggal lebih sempit dan terowongan jalur utama lebih lebar. Luas bukaan S dan keliling dinding P diperoleh dari lebar dan tinggi; sumber titik portal berada pada 2/3 tinggi (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Terowongan kereta ringan dan metro tingginya sekitar 5 sampai 6 m dari rel ke atap, terowongan jalur utama dengan kabel atas hingga sekitar 8 m."
+    "14f68c34": "Terowongan kereta ringan dan metro tingginya sekitar 5 sampai 6 m dari rel ke atap, terowongan jalur utama dengan kabel atas hingga sekitar 8 m.",
+    "397d83ae": "Zebra cross di jalan kota dilalui dari beberapa puluh hingga beberapa ratus orang per jam; 90 setara jalan pertokoan yang sepi. Mobil dan bus berhenti untuk setiap orang, jadi beberapa ratus orang per jam sudah memperlambat jalan dengan jelas. Perencana dapat menetapkan jumlahnya per persimpangan."
   }
 }

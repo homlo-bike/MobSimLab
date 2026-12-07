@@ -704,6 +704,10 @@ export const editorsNl = {
   "setup.junction.crossings.priority": "Voetgangers eerst",
   "setup.junction.crossings.none": "Geen voorrang",
   "setup.junction.crossings.lights": "Bij verkeerslichten steken voetgangers over bij hun groen.",
+  "setup.junction.people": "Overstekende voetgangers",
+  "setup.junction.peoplePerHour": "pers./u",
+  "setup.junction.peopleNote":
+    "Alle oversteekplaatsen samen. In de wegsimulatie stoppen auto’s en bussen voor hen. Leeg: {count} per uur, een gangbare waarde.",
   "setup.junction.note":
     "De wegsimulatie laat bussen en auto’s rijden volgens deze regeling: ze wachten voor rood, stoppen bij STOP-borden en geven de hoofdweg voorrang. Looptijden tellen de wachttijd bij oversteekplaatsen met lichten mee.",
   "setup.junction.selected": "Geselecteerde kruispunten: {count}",

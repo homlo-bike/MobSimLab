@@ -701,6 +701,10 @@ export const editorsTe = {
   "setup.junction.crossings.priority": "ముందుగా పాదచారులు",
   "setup.junction.crossings.none": "ప్రాధాన్యత లేదు",
   "setup.junction.crossings.lights": "ట్రాఫిక్ లైట్ల వద్ద పాదచారులు తమ ఆకుపచ్చపై దాటుతారు.",
+  "setup.junction.people": "రోడ్డు దాటే వ్యక్తులు",
+  "setup.junction.peoplePerHour": "మంది/గం",
+  "setup.junction.peopleNote":
+    "దీని అన్ని క్రాసింగ్‌లు కలిపి. రోడ్డు సిమ్యులేషన్‌లో కార్లు, బస్సులు వారి కోసం ఆగుతాయి. ఖాళీ: గంటకు {count}, ఒక సాధారణ సంఖ్య.",
   "setup.junction.note":
     "రోడ్ సిమ్యులేషన్ బస్సులు, కార్లను ఈ నియంత్రణ ప్రకారం నడుపుతుంది: ఎరుపులో ఆగుతాయి, STOP గుర్తుల వద్ద నిలుస్తాయి, ప్రధాన రహదారికి దారి ఇస్తాయి. నడక సమయాల్లో లైట్లున్న క్రాసింగ్‌ల వద్ద వేచి ఉండటం కలుస్తుంది.",
   "setup.junction.selected": "ఎంచుకున్న కూడళ్లు: {count}",

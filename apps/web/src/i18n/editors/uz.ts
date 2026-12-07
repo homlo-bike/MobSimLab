@@ -708,6 +708,10 @@ export const editorsUz = {
   "setup.junction.crossings.priority": "Avval piyodalar",
   "setup.junction.crossings.none": "Ustunliksiz",
   "setup.junction.crossings.lights": "Svetoforda piyodalar o‘z yashilida o‘tadi.",
+  "setup.junction.people": "Kesib o‘tuvchi piyodalar",
+  "setup.junction.peoplePerHour": "kishi/soat",
+  "setup.junction.peopleNote":
+    "Chorrahaning barcha o‘tish joylari birgalikda. Yo‘l simulyatsiyasida avtomobillar va avtobuslar ular uchun to‘xtaydi. Bo‘sh: soatiga {count}, odatiy qiymat.",
   "setup.junction.note":
     "Yo‘l simulyatsiyasi avtobus va avtomobillarni shu boshqaruv bo‘yicha yurgizadi: qizilda kutadi, STOP belgisida to‘xtaydi va asosiy yo‘lga yo‘l beradi. Piyoda vaqtiga svetoforli o‘tish joylaridagi kutish qo‘shiladi.",
   "setup.junction.selected": "Tanlangan chorrahalar: {count}",

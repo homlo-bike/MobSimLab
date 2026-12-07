@@ -694,7 +694,8 @@
     "analysis.suggest_transfer_weight": "Gợi ý tuyến: chuyến đi có một lần chuyển được tính bao nhiêu so với chuyến đi thẳng",
     "analysis.suggest_min_trips_per_bus_hour": "Gợi ý tuyến: số chuyến đi tối thiểu mỗi xe-giờ để vẽ một tuyến phác thảo",
     "analysis.suggest_trips_per_person": "Gợi ý tuyến khi không có lần chạy nhu cầu: số chuyến đi cơ giới của một cư dân mỗi ngày thường",
-    "analysis.suggest_reach_m": "Gợi ý tuyến khi không có lần chạy nhu cầu: khoảng cách mà chuyến đi giữa hai nơi giảm còn khoảng một phần ba"
+    "analysis.suggest_reach_m": "Gợi ý tuyến khi không có lần chạy nhu cầu: khoảng cách mà chuyến đi giữa hai nơi giảm còn khoảng một phần ba",
+    "road.crossing_pedestrians_per_hour": "Mô phỏng đường bộ: số người mỗi giờ đi qua lối qua đường tại nút giao ưu tiên người đi bộ"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",
@@ -778,6 +779,7 @@
     "kg CO2e per vehicle-km": "kg CO2e mỗi xe-km",
     "boardings per route-km a day": "lượt lên xe trên mỗi km tuyến mỗi ngày",
     "boardings per vehicle a day": "lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày",
-    "trips/bus-hour": "chuyến đi/xe-giờ"
+    "trips/bus-hour": "chuyến đi/xe-giờ",
+    "people/h": "người/giờ"
   }
 }

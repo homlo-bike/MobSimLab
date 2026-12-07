@@ -674,6 +674,10 @@ export const editorsIg = {
   "setup.junction.crossings.priority": "Ndị ji ụkwụ mbụ",
   "setup.junction.crossings.none": "Enweghị ụzọ mbụ",
   "setup.junction.crossings.lights": "N'ọkụ okporo ụzọ, ndị ji ụkwụ na-agafe mgbe akwụkwọ ndụ ha nọ.",
+  "setup.junction.people": "Ndị na-agafe ụzọ",
+  "setup.junction.peoplePerHour": "mmadụ/awa",
+  "setup.junction.peopleNote":
+    "Ebe ngafe ya niile ọnụ. N’ịme ihe ngosi okporo ụzọ, ụgbọ ala na bọs na-akwụsị maka ha. Efu: {count} kwa awa, ọnụọgụ a na-ahụkarị.",
   "setup.junction.note":
     "Ịṅomi okporo ụzọ na-agba ụgbọ ala na bọs dịka njikwa a si dị: ha na-echere n'ọkụ uhie, na-akwụsị n'akara STOP ma na-enye okporo ụzọ isi ohere. Oge ije ụkwụ na-agbakwunye nchere n'ebe ngafe nwere ọkụ.",
   "setup.junction.selected": "Nkwụkọ ụzọ ahọpụtara: {count}",

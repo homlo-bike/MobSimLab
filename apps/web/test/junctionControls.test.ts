@@ -93,6 +93,15 @@ describe("junction setups", () => {
     expect(setJunction(setJunction(c, j, { control: null }), j, { priority_crossings: null })).toEqual([]);
   });
 
+  it("keeps the people crossing an hour, and drops it when put back to the typical number", () => {
+    const j = { nodes: [1], lonlat: [0, 0] as [number, number] };
+    const a = setJunction([], j, { priority_crossings: true, pedestrians_per_hour: 250 });
+    expect(a).toEqual([{ ...j, priority_crossings: true, pedestrians_per_hour: 250 }]);
+    const b = setJunction(a, j, { priority_crossings: null });
+    expect(b).toEqual([{ ...j, pedestrians_per_hour: 250 }]);
+    expect(setJunction(b, j, { pedestrians_per_hour: null })).toEqual([]);
+  });
+
   it("takes the biggest street as a two-way stop's main road, else the one that goes through or in line", () => {
     const classes: Record<number, string> = { 100: "primary", 200: "residential", 300: "residential" };
     const ends = [end(100, 90), end(200, 0), end(100, 270), end(300, 180)];

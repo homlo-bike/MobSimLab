@@ -677,6 +677,10 @@ export const editorsVi = {
   "setup.junction.crossings.priority": "Người đi bộ trước",
   "setup.junction.crossings.none": "Không ưu tiên",
   "setup.junction.crossings.lights": "Ở đèn tín hiệu, người đi bộ qua đường khi đèn xanh của họ.",
+  "setup.junction.people": "Người đi bộ qua đường",
+  "setup.junction.peoplePerHour": "người/giờ",
+  "setup.junction.peopleNote":
+    "Tất cả lối qua đường của nút giao cộng lại. Trong mô phỏng đường bộ, ô tô và xe buýt dừng lại nhường họ. Để trống: {count} người mỗi giờ, một con số điển hình.",
   "setup.junction.note":
     "Mô phỏng đường cho xe buýt và ô tô chạy theo điều khiển này: chờ đèn đỏ, dừng ở biển STOP và nhường đường chính. Thời gian đi bộ cộng thêm thời gian chờ ở lối qua đường có đèn.",
   "setup.junction.selected": "Nút giao đã chọn: {count}",

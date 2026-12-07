@@ -704,6 +704,10 @@ export const editorsPt = {
   "setup.junction.crossings.priority": "Pedestres primeiro",
   "setup.junction.crossings.none": "Sem prioridade",
   "setup.junction.crossings.lights": "Nos semáforos, os pedestres atravessam no seu verde.",
+  "setup.junction.people": "Pessoas a atravessar",
+  "setup.junction.peoplePerHour": "pess./h",
+  "setup.junction.peopleNote":
+    "Todas as suas passadeiras juntas. Na simulação viária, carros e autocarros param para elas. Vazio: {count} por hora, um valor típico.",
   "setup.junction.note":
     "A simulação viária faz ônibus e carros circularem conforme este controle: esperam no sinal vermelho, param nas placas de PARE e dão a preferência à via principal. Os tempos a pé somam a espera nas travessias com semáforo.",
   "setup.junction.selected": "Cruzamentos selecionados: {count}",

@@ -694,7 +694,8 @@
     "analysis.suggest_transfer_weight": "Lijnvoorstellen: hoeveel een verplaatsing met één overstap telt tegenover een directe",
     "analysis.suggest_min_trips_per_bus_hour": "Lijnvoorstellen: minste verplaatsingen per busuur om een ontwerplijn te tekenen",
     "analysis.suggest_trips_per_person": "Lijnvoorstellen zonder vraagberekening: gemotoriseerde verplaatsingen van een inwoner per werkdag",
-    "analysis.suggest_reach_m": "Lijnvoorstellen zonder vraagberekening: afstand waarover verplaatsingen tussen twee plaatsen tot ongeveer een derde dalen"
+    "analysis.suggest_reach_m": "Lijnvoorstellen zonder vraagberekening: afstand waarover verplaatsingen tussen twee plaatsen tot ongeveer een derde dalen",
+    "road.crossing_pedestrians_per_hour": "Wegsimulatie: mensen per uur die oversteken bij een kruispunt waar voetgangers voorrang hebben"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",
@@ -778,6 +779,7 @@
     "kg CO2e per vehicle-km": "kg CO2e per voertuig-km",
     "boardings per route-km a day": "instappen per lijnkm per dag",
     "boardings per vehicle a day": "instappen per voertuig in dienst per dag",
-    "trips/bus-hour": "verplaatsingen/busuur"
+    "trips/bus-hour": "verplaatsingen/busuur",
+    "people/h": "pers./u"
   }
 }

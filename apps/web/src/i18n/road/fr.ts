@@ -132,6 +132,8 @@ export const roadFr = {
   "road.note.junctionSetup": "Carrefours : {on} carrefours équipés de feux, {off} sans",
   "road.note.stopSigns":
     "Panneaux stop : {planner} carrefours réglés en stop sur deux ou toutes les branches, {osm} comme dans OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Passages prioritaires : {junctions} carrefours où voitures et bus cèdent le passage à {people} piétons par heure",
   "road.note.gateOffStreet": "Dépôt {depot} : une entrée n’est pas près d’une rue qu’un bus peut emprunter",
   "road.note.flatGround":
     "Les altitudes du terrain n'ont pas été chargées, les rues sont donc plates dans ce calcul : la consommation de batterie ne tient pas compte des montées et descentes.",

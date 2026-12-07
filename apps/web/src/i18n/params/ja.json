@@ -694,7 +694,8 @@
     "analysis.suggest_transfer_weight": "路線提案：乗り換え1回の移動を直通の移動に対してどれだけ数えるか",
     "analysis.suggest_min_trips_per_bus_hour": "路線提案：路線案を描くためのバス1時間あたりの最少移動数",
     "analysis.suggest_trips_per_person": "需要計算なしの路線提案：住民1人の平日の動力付き移動回数",
-    "analysis.suggest_reach_m": "需要計算なしの路線提案：2地点間の移動が約3分の1に減る距離"
+    "analysis.suggest_reach_m": "需要計算なしの路線提案：2地点間の移動が約3分の1に減る距離",
+    "road.crossing_pedestrians_per_hour": "道路シミュレーション: 歩行者優先の交差点で横断歩道を渡る1時間あたりの人数"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",
@@ -778,6 +779,7 @@
     "kg CO2e per vehicle-km": "車両キロあたり kg CO2e",
     "boardings per route-km a day": "1日の路線km当たり乗車数",
     "boardings per vehicle a day": "1日の運行車両当たり乗車数",
-    "trips/bus-hour": "移動/バス時間"
+    "trips/bus-hour": "移動/バス時間",
+    "people/h": "人/時"
   }
 }

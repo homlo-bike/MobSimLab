@@ -131,6 +131,8 @@ export const roadMr = {
   "road.note.junctionSetup": "चौक रचना: {on} चौकांना सिग्नल दिले, {off} विना",
   "road.note.stopSigns":
     "स्टॉप चिन्हे: {planner} चौक दोन-बाजू किंवा सर्व बाजूंनी स्टॉप म्हणून, {osm} OpenStreetMap प्रमाणे",
+  "road.note.priorityCrossings":
+    "प्राधान्य क्रॉसिंग: {junctions} चौक जिथे कार आणि बस दर तासाला {people} पादचाऱ्यांना वाट देतात",
   "road.note.gateOffStreet": "डेपो {depot}: एक प्रवेशद्वार बस वापरू शकेल अशा रस्त्याजवळ नाही",
   "road.note.flatGround":
     "जमिनीच्या उंची लोड झाल्या नाहीत, म्हणून या रनमध्ये रस्ते सपाट आहेत: बॅटरी वापरात चढ आणि उतार धरलेले नाहीत.",

@@ -696,6 +696,10 @@ export const editorsHi = {
   "setup.junction.crossings.priority": "पहले पैदल यात्री",
   "setup.junction.crossings.none": "कोई प्राथमिकता नहीं",
   "setup.junction.crossings.lights": "ट्रैफ़िक लाइट पर पैदल यात्री अपनी हरी बत्ती पर पार करते हैं।",
+  "setup.junction.people": "सड़क पार करने वाले लोग",
+  "setup.junction.peoplePerHour": "लोग/घंटा",
+  "setup.junction.peopleNote":
+    "इसकी सभी क्रॉसिंग मिलाकर। सड़क सिमुलेशन में कारें और बसें उनके लिए रुकती हैं। खाली: {count} प्रति घंटा, एक सामान्य संख्या।",
   "setup.junction.note":
     "सड़क सिमुलेशन बसों और कारों को इसी नियंत्रण से चलाता है: वे लाल बत्ती पर रुकती हैं, STOP चिह्न पर ठहरती हैं और मुख्य सड़क को रास्ता देती हैं। पैदल समय में लाइट वाली क्रॉसिंग पर प्रतीक्षा जुड़ती है।",
   "setup.junction.selected": "चुने गए चौराहे: {count}",

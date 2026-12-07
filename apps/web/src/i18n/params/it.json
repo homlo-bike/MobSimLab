@@ -694,7 +694,8 @@
     "analysis.suggest_transfer_weight": "Suggerimenti di linee: quanto conta uno spostamento con un cambio rispetto a uno diretto",
     "analysis.suggest_min_trips_per_bus_hour": "Suggerimenti di linee: spostamenti minimi per ora-autobus perché una linea abbozzata sia disegnata",
     "analysis.suggest_trips_per_person": "Suggerimenti di linee senza simulazione della domanda: spostamenti motorizzati di un residente per giorno feriale",
-    "analysis.suggest_reach_m": "Suggerimenti di linee senza simulazione della domanda: distanza in cui gli spostamenti tra due luoghi scendono a circa un terzo"
+    "analysis.suggest_reach_m": "Suggerimenti di linee senza simulazione della domanda: distanza in cui gli spostamenti tra due luoghi scendono a circa un terzo",
+    "road.crossing_pedestrians_per_hour": "Simulazione stradale: persone all’ora che attraversano gli attraversamenti di un incrocio dove i pedoni hanno la precedenza"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",
@@ -778,6 +779,7 @@
     "kg CO2e per vehicle-km": "kg CO2e per veicolo-km",
     "boardings per route-km a day": "salite per km di linea al giorno",
     "boardings per vehicle a day": "salite per veicolo in servizio al giorno",
-    "trips/bus-hour": "spostamenti/ora-autobus"
+    "trips/bus-hour": "spostamenti/ora-autobus",
+    "people/h": "pers./h"
   }
 }

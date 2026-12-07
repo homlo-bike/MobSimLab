@@ -344,7 +344,8 @@
     "f09e4e51": "talep çalıştırması yolcu sayısı: çalıştırmadan beri tarifesi değişen hatlar",
     "7cec7f07": "inşaat maliyeti: arazi ve mülk satın alma",
     "812b3bb1": "Sonuçlar: toplu taşımanın kötü hizmet verdiği yolculuklar",
-    "cdd1449a": "hat önerileri"
+    "cdd1449a": "hat önerileri",
+    "292f4b43": "yol simülasyonu: öncelikli geçitler"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "ISO 12354-4:2017 formül 4 bir açıklığa ses gücü L_W = L_p,in + C_d + 10 lg S verir. C_d, yansıtıcı duvarlar arasındaki yayınık alan için -6 dB'dir, aksi hâlde 0 ile -6 dB arasındadır (3.3.3), bu yüzden aralık 0 dB'ye kadar uzanır.",
     "e6b5f879": "ISO 12354-4'ün kullanıcıya bıraktığı, portal yakınında tünel içindeki ses düzeyini belirler: hattın metre başına ses gücünün aynı metredeki duvarlarca yutulduğu kabul edilir, L_p,in = L_W' + 10 lg(4 / (alpha P)), P çevre uzunluğudur. Beton kaplamalar yüzde birkaç yutar; balast, yutucu kaplamalar ve araçlar ortalamayı yükseltir. Daha çok yutma daha sessizdir, bu yüzden düşük gürültü seçeneği yüksek değeri alır. Ölçülmüş ya da kaynaklı bir değerle değiştirin.",
     "5f00446e": "Tramvay, metro ya da otobüs için çift hatlı bir tünel yaklaşık 8 ila 10 m genişliktedir; tek hatlı tüpler daha dar, ana hat tünelleri daha geniştir. Açıklık alanı S ve duvar çevresi P genişlik ve yükseklikten çıkar; portalın nokta kaynağı yüksekliğin 2/3'ünde durur (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Hafif raylı sistem ve metro tünelleri raydan tavana yaklaşık 5 ila 6 m yüksekliktedir, katenerli ana hat tünelleri yaklaşık 8 m'ye kadar."
+    "14f68c34": "Hafif raylı sistem ve metro tünelleri raydan tavana yaklaşık 5 ila 6 m yüksekliktedir, katenerli ana hat tünelleri yaklaşık 8 m'ye kadar.",
+    "397d83ae": "Bir şehir sokağındaki yaya geçidini saatte birkaç düzineden birkaç yüz kişiye kadar insan kullanır; 90 sakin bir alışveriş caddesidir. Otomobiller ve otobüsler her biri için durur, bu yüzden saatte birkaç yüz kişi bile yolu belirgin biçimde yavaşlatır. Planlamacı sayıyı her kavşak için belirleyebilir."
   }
 }

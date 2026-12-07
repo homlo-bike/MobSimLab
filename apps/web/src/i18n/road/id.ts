@@ -131,6 +131,8 @@ export const roadId = {
     "Pengaturan persimpangan: {on} persimpangan diberi lampu lalu lintas, {off} tanpa",
   "road.note.stopSigns":
     "Rambu berhenti: {planner} persimpangan diatur berhenti dua arah atau semua arah, {osm} sesuai OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Penyeberangan prioritas: {junctions} persimpangan tempat mobil dan bus memberi jalan kepada {people} pejalan kaki per jam",
   "road.note.gateOffStreet": "Depo {depot}: sebuah gerbang tidak berada dekat jalan yang boleh dilalui bus",
   "road.note.flatGround":
     "Ketinggian tanah tidak termuat, jadi jalan datar dalam simulasi ini: pemakaian baterai tidak memperhitungkan tanjakan dan turunan.",

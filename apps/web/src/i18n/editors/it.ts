@@ -709,6 +709,10 @@ export const editorsIt = {
   "setup.junction.crossings.priority": "Prima i pedoni",
   "setup.junction.crossings.none": "Nessuna precedenza",
   "setup.junction.crossings.lights": "Ai semafori i pedoni attraversano con il loro verde.",
+  "setup.junction.people": "Pedoni che attraversano",
+  "setup.junction.peoplePerHour": "pers./h",
+  "setup.junction.peopleNote":
+    "Tutti i suoi attraversamenti insieme. Nella simulazione stradale auto e autobus si fermano per loro. Vuoto: {count} all’ora, un valore tipico.",
   "setup.junction.note":
     "La simulazione stradale fa circolare autobus e auto secondo questa regolazione: aspettano al rosso, si fermano allo STOP e danno precedenza alla strada principale. I tempi a piedi aggiungono l’attesa agli attraversamenti semaforizzati.",
   "setup.junction.selected": "Incroci selezionati: {count}",

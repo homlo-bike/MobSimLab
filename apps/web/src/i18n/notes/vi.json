@@ -344,7 +344,8 @@
     "f09e4e51": "lượng hành khách của lần chạy nhu cầu: các tuyến có lịch chạy thay đổi kể từ lần chạy",
     "7cec7f07": "chi phí xây dựng: mua đất và tài sản",
     "812b3bb1": "Kết quả: chuyến đi giao thông công cộng phục vụ kém",
-    "cdd1449a": "gợi ý tuyến"
+    "cdd1449a": "gợi ý tuyến",
+    "292f4b43": "mô phỏng đường bộ: lối qua đường ưu tiên"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "Công thức 4 của ISO 12354-4:2017 cho một lỗ mở công suất âm L_W = L_p,in + C_d + 10 lg S. C_d bằng -6 dB với trường khuếch tán giữa các tường phản xạ và nằm giữa 0 và -6 dB trong các trường hợp khác (3.3.3), nên khoảng giá trị kéo đến 0 dB.",
     "e6b5f879": "Xác định mức âm bên trong hầm gần cửa hầm, điều mà ISO 12354-4 để người dùng tự xác định: công suất âm trên mỗi mét của tuyến được coi là bị tường hấp thụ trên cùng mét đó, L_p,in = L_W' + 10 lg(4 / (alpha P)), với P là chu vi. Lớp vỏ bê tông hút vài phần trăm; đá ba-lát, lớp vỏ hút âm và phương tiện làm tăng giá trị trung bình. Hút âm nhiều hơn thì yên tĩnh hơn, nên phương án ồn thấp lấy giá trị cao. Thay bằng giá trị đo được hoặc có trích dẫn.",
     "5f00446e": "Hầm đường đôi cho tàu điện, metro hoặc xe buýt rộng khoảng 8 đến 10 m; hầm đường đơn hẹp hơn và hầm tuyến chính rộng hơn. Diện tích lỗ mở S và chu vi tường P suy ra từ chiều rộng và chiều cao; nguồn điểm của cửa hầm đặt ở 2/3 chiều cao (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Hầm đường sắt nhẹ và metro cao khoảng 5 đến 6 m từ ray đến trần, hầm tuyến chính có dây điện trên cao đến khoảng 8 m."
+    "14f68c34": "Hầm đường sắt nhẹ và metro cao khoảng 5 đến 6 m từ ray đến trần, hầm tuyến chính có dây điện trên cao đến khoảng 8 m.",
+    "397d83ae": "Một vạch kẻ qua đường trên phố đô thị có từ vài chục đến vài trăm người qua mỗi giờ; 90 là một phố mua sắm yên tĩnh. Ô tô và xe buýt dừng cho từng người, nên chỉ vài trăm người mỗi giờ đã làm đường chậm đi rõ rệt. Người lập kế hoạch có thể đặt con số cho từng nút giao."
   }
 }

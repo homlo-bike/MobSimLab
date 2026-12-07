@@ -694,7 +694,8 @@
     "analysis.suggest_transfer_weight": "线路建议：一次换乘的出行相对直达出行的计数权重",
     "analysis.suggest_min_trips_per_bus_hour": "线路建议：绘制草案线路所需的每车时最少出行数",
     "analysis.suggest_trips_per_person": "无需求计算时的线路建议：居民每个工作日的机动化出行次数",
-    "analysis.suggest_reach_m": "无需求计算时的线路建议：两地间出行降至约三分之一的距离"
+    "analysis.suggest_reach_m": "无需求计算时的线路建议：两地间出行降至约三分之一的距离",
+    "road.crossing_pedestrians_per_hour": "道路模拟:行人优先路口每小时通过人行横道的人数"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",
@@ -778,6 +779,7 @@
     "kg CO2e per vehicle-km": "每车公里 kg CO2e",
     "boardings per route-km a day": "每日每线路公里上车人次",
     "boardings per vehicle a day": "每日每辆在用车辆上车人次",
-    "trips/bus-hour": "出行/车时"
+    "trips/bus-hour": "出行/车时",
+    "people/h": "人/小时"
   }
 }

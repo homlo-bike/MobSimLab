@@ -344,7 +344,8 @@
     "f09e4e51": "yawan fasinjojin gwajin buƙata: layukan da jadawalinsu ya canza tun gwajin",
     "7cec7f07": "kuɗin gini: sayen ƙasa da kadarori",
     "812b3bb1": "Sakamako: tafiye-tafiyen da sufurin jama'a ke yi wa mummunan sabis",
-    "cdd1449a": "shawarwarin hanyoyi"
+    "cdd1449a": "shawarwarin hanyoyi",
+    "292f4b43": "kwaikwayon hanya: mashigai masu fifiko"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1234,6 +1235,7 @@
     "18bc9b4c": "Dabarar 4 ta ISO 12354-4:2017 tana ba buɗaɗɗen wuri ƙarfin sauti L_W = L_p,in + C_d + 10 lg S. C_d -6 dB ne ga fili mai yaɗuwa tsakanin bangon da ke mayar da sauti, kuma tsakanin 0 da -6 dB a wasu yanayi (3.3.3), don haka iyakar ta kai 0 dB.",
     "e6b5f879": "Yana saita matakin sauti a cikin rami kusa da bakinsa, wanda ISO 12354-4 ta bar wa mai amfani: ana ɗaukar ƙarfin sautin layin a kowace mita a matsayin wanda bangon da ke wannan mitar ya shanye, L_p,in = L_W' + 10 lg(4 / (alpha P)), P shi ne kewayen. Rufin siminti yana shanye 'yan kashi kaɗan; ballast, rufi masu shanye sauti da ababen hawa suna ɗaga matsakaicin. Ƙarin shanyewa yana rage hayaniya, don haka zaɓin ƙaramar hayaniya yana ɗaukar babbar ƙima. A maye gurbinsa da ƙimar da aka auna ko aka ambata.",
     "5f00446e": "Rami mai hanyoyi biyu na tram, metro ko bas yana da faɗin kusan 8 zuwa 10 m; ramukan hanya ɗaya sun fi ƙunci, na manyan layuka kuma sun fi faɗi. Fadin buɗaɗɗen wuri S da kewayen bango P suna fitowa daga faɗi da tsayi; tushen sautin bakin rami yana tsaye a 2/3 na tsayin (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Ramukan jirgin ƙasa mai sauƙi da metro suna da tsayin kusan 5 zuwa 6 m daga dogo zuwa rufi, na manyan layuka masu wayar sama har kusan 8 m."
+    "14f68c34": "Ramukan jirgin ƙasa mai sauƙi da metro suna da tsayin kusan 5 zuwa 6 m daga dogo zuwa rufi, na manyan layuka masu wayar sama har kusan 8 m.",
+    "397d83ae": "Mashigar zebra a titin birni na samun mutane daga 'yan dozin zuwa ɗaruruwa a awa; 90 titin kasuwa ne mai natsuwa. Motoci da bas suna tsayawa saboda kowannensu, don haka ko 'yan ɗaruruwa a awa suna rage gudun hanya a fili. Mai tsara shiri zai iya saita adadin ga kowace mahada."
   }
 }

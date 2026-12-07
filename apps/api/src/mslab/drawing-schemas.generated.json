@@ -209,6 +209,11 @@
           "priority_crossings": {
             "type": "boolean"
           },
+          "pedestrians_per_hour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
           "lonlat": {
             "type": "array",
             "prefixItems": [

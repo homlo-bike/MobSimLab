@@ -131,6 +131,8 @@ export const roadEs = {
   "road.note.junctionSetup": "Intersecciones: {on} intersecciones con semáforo, {off} sin él",
   "road.note.stopSigns":
     "Señales de pare: {planner} cruces configurados con pare en dos o todas las vías, {osm} como en OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Pasos con prioridad: {junctions} cruces donde coches y autobuses ceden el paso a {people} peatones por hora",
   "road.note.gateOffStreet":
     "Cochera {depot}: una entrada no está junto a una calle que pueda usar un autobús",
   "road.note.flatGround":

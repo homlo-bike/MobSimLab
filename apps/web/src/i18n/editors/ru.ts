@@ -744,6 +744,10 @@ export const editorsRu = {
   "setup.junction.crossings.priority": "Пешеходы первыми",
   "setup.junction.crossings.none": "Без приоритета",
   "setup.junction.crossings.lights": "На светофорах пешеходы переходят на свой зелёный.",
+  "setup.junction.people": "Пешеходы на переходах",
+  "setup.junction.peoplePerHour": "чел./ч",
+  "setup.junction.peopleNote":
+    "Все переходы перекрёстка вместе. В дорожной симуляции машины и автобусы останавливаются перед ними. Пусто: {count} в час, типичное значение.",
   "setup.junction.note":
     "Дорожная симуляция ведёт автобусы и машины по этому регулированию: они ждут на красный, останавливаются у знаков STOP и уступают главной дороге. Время пешком учитывает ожидание на регулируемых переходах.",
   "setup.junction.selected": "Выбрано перекрёстков: {count}",

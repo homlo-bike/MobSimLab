@@ -129,6 +129,8 @@ export const roadUr = {
   "road.note.junctionSetup": "چوراہوں کی ترتیب: {on} چوراہوں کو ٹریفک لائٹس دی گئیں، {off} کے بغیر",
   "road.note.stopSigns":
     "اسٹاپ کے نشان: {planner} چوراہے دو طرفہ یا ہر طرف سے اسٹاپ کے طور پر، {osm} OpenStreetMap کے مطابق",
+  "road.note.priorityCrossings":
+    "ترجیحی کراسنگز: {junctions} چوراہے جہاں گاڑیاں اور بسیں فی گھنٹہ {people} پیدل چلنے والوں کو راستہ دیتی ہیں",
   "road.note.gateOffStreet": "ڈپو {depot}: ایک دروازہ کسی ایسی سڑک کے قریب نہیں جس پر بس چل سکے",
   "road.note.flatGround":
     "زمین کی بلندیاں لوڈ نہیں ہوئیں، اس لیے اس رن میں سڑکیں ہموار ہیں: بیٹری کا خرچ چڑھائی اور اترائی شامل نہیں کرتا۔",
