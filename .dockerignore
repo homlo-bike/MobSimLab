@@ -10,3 +10,6 @@ deploy/secrets
 .env
 .git
 docs
+# The instance's own files (uploads, the database volume): never part of an image, and not always readable by the
+# builder (a manual build from the checkout stopped on data/app).
+/data
