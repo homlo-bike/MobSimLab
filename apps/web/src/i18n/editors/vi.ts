@@ -712,6 +712,8 @@ export const editorsVi = {
   "setup.class.road": "Đường",
   "setup.class.pedestrian": "Khu vực đi bộ",
   "setup.class.motorway_link": "Nhánh nối đường cao tốc",
+  "setup.class.motorway": "Đường cao tốc",
+  "setup.class.bus_guideway": "Đường xe buýt dẫn hướng",
   "setup.x.label": "Mặt cắt ngang: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "vỉa hè",

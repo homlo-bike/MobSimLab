@@ -739,6 +739,8 @@ export const editorsNl = {
   "setup.class.road": "Weg",
   "setup.class.pedestrian": "Voetgangersgebied",
   "setup.class.motorway_link": "Op- of afrit snelweg",
+  "setup.class.motorway": "Autosnelweg",
+  "setup.class.bus_guideway": "Geleide busbaan",
   "setup.x.label": "Dwarsdoorsnede: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "stoep",

@@ -731,6 +731,8 @@ export const editorsHa = {
   "setup.class.road": "Hanya",
   "setup.class.pedestrian": "Yankin masu tafiya a ƙafa",
   "setup.class.motorway_link": "Mahaɗin babbar hanya mai sauri",
+  "setup.class.motorway": "Babbar hanyar mota",
+  "setup.class.bus_guideway": "Hanyar bas mai jagora",
   "setup.x.label": "Yanke a tsallake: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "hanyar tafiya a ƙafa",

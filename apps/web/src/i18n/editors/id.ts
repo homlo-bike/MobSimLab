@@ -735,6 +735,8 @@ export const editorsId = {
   "setup.class.road": "Jalan",
   "setup.class.pedestrian": "Kawasan pejalan kaki",
   "setup.class.motorway_link": "Jalan penghubung tol",
+  "setup.class.motorway": "Jalan tol",
+  "setup.class.bus_guideway": "Jalur bus berpemandu",
   "setup.x.label": "Penampang melintang: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "trotoar",

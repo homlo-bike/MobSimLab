@@ -740,6 +740,8 @@ export const editorsEs = {
   "setup.class.road": "Carretera",
   "setup.class.pedestrian": "Zona peatonal",
   "setup.class.motorway_link": "Enlace de autopista",
+  "setup.class.motorway": "Autopista",
+  "setup.class.bus_guideway": "Vía de autobús guiado",
   "setup.x.label": "Sección transversal: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "acera",

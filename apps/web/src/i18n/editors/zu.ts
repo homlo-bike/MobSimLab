@@ -755,6 +755,8 @@ export const editorsZu = {
   "setup.class.road": "Umgwaqo",
   "setup.class.pedestrian": "Indawo yabahamba ngezinyawo",
   "setup.class.motorway_link": "Isixhumi somgwaqo omkhulu osheshayo",
+  "setup.class.motorway": "Umgwaqo omkhulu",
+  "setup.class.bus_guideway": "Umzila wamabhasi oqondisiwe",
   "setup.x.label": "Ukusika okuwelayo: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "indlela yabahamba ngezinyawo",

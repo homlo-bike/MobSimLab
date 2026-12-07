@@ -714,6 +714,8 @@ export const editorsYo = {
   "setup.class.road": "Ọ̀nà",
   "setup.class.pedestrian": "Agbègbè arìnrìn-àjò ẹsẹ̀",
   "setup.class.motorway_link": "Ìsopọ̀ òpópónà ayára",
+  "setup.class.motorway": "Òpópónà mọ́tò ńlá",
+  "setup.class.bus_guideway": "Ọ̀nà bọ́ọ̀sì tí a ń darí",
   "setup.x.label": "Ìgé ìbú: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "ọ̀nà ẹsẹ̀",
