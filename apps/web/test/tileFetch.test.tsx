@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { MAX_MAP_REQUESTS } from "../src/geodata/mapRequests";
 import { fetchTileWithRetry } from "../src/geodata/tileFetch";
 
 const answer = (status: number) => new Response("<osm/>", { status });
@@ -32,5 +33,22 @@ describe("fetching a tile from a busy OpenStreetMap", () => {
       503,
     );
     expect(down).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for only a few tiles at once, however many the page wants (B109)", async () => {
+    let now = 0;
+    let most = 0;
+    const slow = vi.fn(async () => {
+      most = Math.max(most, ++now);
+      await new Promise((r) => setTimeout(r, 5));
+      now--;
+      return answer(200);
+    });
+    const all = await Promise.all(
+      Array.from({ length: 30 }, (_, i) => fetchTileWithRetry(`/t${i}`, {}, slow as unknown as typeof fetch)),
+    );
+    expect(all.every((r) => r.status === 200)).toBe(true);
+    expect(slow).toHaveBeenCalledTimes(30);
+    expect(most).toBe(MAX_MAP_REQUESTS);
   });
 });
