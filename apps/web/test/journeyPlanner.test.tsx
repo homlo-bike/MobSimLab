@@ -562,11 +562,14 @@ describe("JourneyPlanner panel", () => {
     expect(tiles).toHaveBeenCalled();
     expect(added.length).toBe(tiles.mock.calls.length);
     expect(screen.getByText(/Walks from A and to B follow the streets/)).toBeTruthy();
-    // The map draws the walk to the first stop along its path.
-    const [, drawn, paths] = vi.mocked(drawJourney).mock.calls.at(-1)!;
-    const first = drawn!.legs[0] as Extract<Leg, { type: "walk" }>;
+    // The map draws the walk to the first stop along its path, once it is redrawn with the walks (a moment after the
+    // planner's answer with them, so on a slow machine the last drawing may not have them yet).
     const stopId = walks.access[0]!.stop_id;
-    expect(paths!.walk!({ ...first, to: { ...first.to, stop_id: stopId } })).toHaveLength(3);
+    await waitFor(() => {
+      const [, drawn, paths] = vi.mocked(drawJourney).mock.calls.at(-1)!;
+      const first = drawn!.legs[0] as Extract<Leg, { type: "walk" }>;
+      expect(paths?.walk?.({ ...first, to: { ...first.to, stop_id: stopId } })).toHaveLength(3);
+    });
   });
 
   it("says so when the streets do not load and keeps the straight-line walks", async () => {

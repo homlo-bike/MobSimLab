@@ -1510,6 +1510,9 @@ export const editorsVi = {
     "Mọi tuyến đã vẽ cùng chạy theo một đồng hồ. Tàu chạy theo kế hoạch, không có trễ ngẫu nhiên; xe của các tuyến đường phố gặp giao thông của lần chạy đầu tiên trong bài kiểm tra.",
   "capacity.replay.none": "Không có gì để phát lại: không tuyến nào chạy trong khoảng thời gian này.",
   "capacity.replay.stopped": "Lần chạy đã dừng sớm, nên từ đó các tàu đứng yên: {why}",
+  "capacity.planned.title": "Phương tiện theo kế hoạch",
+  "capacity.planned.note":
+    "Chưa chạy thử nghiệm nào. Mỗi phương tiện ở đúng nơi lịch trình đặt nó: đỗ trong bãi, chờ ở đầu bến hoặc đang trên tuyến. Tàu chạy không trễ, xe của các tuyến đường phố chạy với giao thông thông thường.",
   "capacity.summary": "{period} · {trips} chuyến được lập có dư · {out} tàu hoạt động, {reserve} dự phòng",
   "capacity.importNotes": "Ghi chú nhập ({n})",
   "capacity.plannerNotes": "Ghi chú của bộ lập biểu đồ ({n})",

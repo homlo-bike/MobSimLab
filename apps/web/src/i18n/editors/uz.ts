@@ -1567,6 +1567,9 @@ export const editorsUz = {
   "capacity.replay.none": "Qayta ijro etadigan narsa yo‘q: bu davrda hech bir liniya yurmadi.",
   "capacity.replay.stopped":
     "Yurish erta to‘xtadi, shuning uchun o‘shandan keyin poyezdlar turib qoladi: {why}",
+  "capacity.planned.title": "Reja boʻyicha transport",
+  "capacity.planned.note":
+    "Hali hech qanday sinov ishga tushirilmagan. Har bir transport vositasi jadval qoʻygan joyda: deposida turibdi, oxirgi bekatda kutmoqda yoki oʻz yoʻnalishida. Poyezdlar kechikishsiz, koʻcha liniyalari transporti odatiy harakatda yuradi.",
   "capacity.summary":
     "{period} · zaxira bilan {trips} ta qatnov rejalashtirildi · {out} ta poyezd xizmatda, {reserve} ta zaxirada",
   "capacity.importNotes": "Import izohlari ({n})",

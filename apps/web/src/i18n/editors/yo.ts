@@ -1515,6 +1515,9 @@ export const editorsYo = {
   "capacity.replay.none": "Kò sí nǹkan láti tún ṣe: kò sí ìlà tí ó rìn ní àkókò yìí.",
   "capacity.replay.stopped":
     "Ìṣiṣẹ́ náà dúró ní kùtùkùtù, nítorí náà àwọn ọkọ̀ ojú irin dúró jẹ́ẹ́ láti ìgbà náà: {why}",
+  "capacity.planned.title": "Àwọn ọkọ̀ gẹ́gẹ́ bí a ti ṣètò",
+  "capacity.planned.note":
+    "Kò tíì sí ìdánwò kankan tí a ṣe. Ọkọ̀ kọ̀ọ̀kan wà níbi tí ìtòlẹ́sẹẹsẹ àkókò fi sí: ó dúró sí ibùdó rẹ̀, ó ń dúró dè ní ibùdókọ̀ tó kẹ́yìn tàbí ó wà lójú ọ̀nà rẹ̀. Àwọn ọkọ̀ ojú irin ń lọ láìsí ìdádúró, àwọn ọkọ̀ ìlà ojú pópó pẹ̀lú ìrìnnà bí ó ti máa ń rí.",
   "capacity.summary":
     "{period} · ìrìn-àjò {trips} ní a ṣètò pẹ̀lú àlàfo · ọkọ̀ {out} ń ṣiṣẹ́, {reserve} wà ní ìpamọ́",
   "capacity.importNotes": "Àkíyèsí ìgbéwọlé ({n})",

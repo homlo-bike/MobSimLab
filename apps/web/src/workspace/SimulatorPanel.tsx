@@ -108,6 +108,7 @@ export function SimulatorPanel({
           <CapacityRun
             map={map}
             visuals={preferences?.visuals}
+            depots={depotsDoc?.depots}
             demandRidership={usedRidership}
             runs={runs}
             results={results}

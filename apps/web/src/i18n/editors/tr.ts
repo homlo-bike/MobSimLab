@@ -1527,6 +1527,9 @@ export const editorsTr = {
   "capacity.replay.none": "Oynatılacak bir şey yok: dönemde hiçbir hat çalışmadı.",
   "capacity.replay.stopped":
     "Çalıştırma erken durdu, bu yüzden trenler o andan sonra hareketsiz kalır: {why}",
+  "capacity.planned.title": "Plana göre araçlar",
+  "capacity.planned.note":
+    "Henüz test çalıştırılmadı. Her araç, tarifenin koyduğu yerde: garajında park halinde, son durakta bekliyor ya da güzergâhında. Trenler gecikmesiz, cadde hatlarının araçları olağan trafikle ilerler.",
   "capacity.summary": "{period} · paylarla planlanan {trips} sefer · hizmette {out} tren, yedekte {reserve}",
   "capacity.importNotes": "İçe aktarma notları ({n})",
   "capacity.plannerNotes": "Planlayıcı notları ({n})",

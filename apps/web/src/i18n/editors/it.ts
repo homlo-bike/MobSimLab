@@ -1569,6 +1569,9 @@ export const editorsIt = {
   "capacity.replay.none": "Non c’è nulla da riprodurre: nessuna linea ha circolato nel periodo.",
   "capacity.replay.stopped":
     "L’esecuzione si è fermata prima, quindi da quel momento i treni restano fermi: {why}",
+  "capacity.planned.title": "Veicoli come da programma",
+  "capacity.planned.note":
+    "Non è ancora stato eseguito alcun test. Ogni veicolo è dove lo mette l’orario: parcheggiato nel deposito, in sosta al capolinea o lungo il percorso. I treni viaggiano senza ritardi, i veicoli delle linee stradali con il traffico abituale.",
   "capacity.summary":
     "{period} · {trips} corse pianificate con margini · {out} treni in servizio, {reserve} di riserva",
   "capacity.importNotes": "Note di importazione ({n})",

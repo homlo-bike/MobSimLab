@@ -34,7 +34,8 @@ the new one and their difference side by side.
 
 ## Movement checks
 
-Whether lines and vehicles follow their tracks and streets, at their speed, without jumps or collisions, is
+Whether lines and vehicles follow their tracks and streets, at their speed, without jumps or collisions, and
+whether every vehicle stays on the map (no vehicle appears or disappears, also at a depot), is
 checked on the replay data rather than on screenshots: `test/movementChecks.test.ts` (rail and street lines, as
 the Simulator replays them) and `worker/tests/movement.py` (road runs). See `docs/testing/visual-review.md` for
 the review a person does after each update.

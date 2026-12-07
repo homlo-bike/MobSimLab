@@ -1562,6 +1562,9 @@ export const editorsEn = {
     "All drawn lines move together on one clock. Trains run as planned, without random delays; street line vehicles meet the traffic of the test’s first run.",
   "capacity.replay.none": "There is nothing to replay: no line ran in the period.",
   "capacity.replay.stopped": "The run stopped early, so the trains stand still from then on: {why}",
+  "capacity.planned.title": "Vehicles as planned",
+  "capacity.planned.note":
+    "No test has run yet. Every vehicle is where the timetable puts it: parked in its depot, waiting at its layover or out on its route. Trains run without delays, street line vehicles with the usual traffic.",
   "capacity.summary":
     "{period} · {trips} trips planned with margins · {out} trains in service, {reserve} in reserve",
   "capacity.importNotes": "Import notes ({n})",
