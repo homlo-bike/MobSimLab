@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "Ìyípadà 1: ariwo ìgbá {db} dB láti {extent} ṣáájú sí {extent} lẹ́yìn rẹ̀",
   "noise.check.switch_slow": "Ìyípadà {count}: kò sí ariwo ìgbá nísàlẹ̀ {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "Ìyípadà 1: kò sí ariwo ìgbá nísàlẹ̀ {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} abẹ́ ilẹ̀: kò sí ariwo lórí ilẹ̀; a kò tíì ṣe àwòṣe ẹnu ihò",
+  "noise.check.underground": "{length} abẹ́ ilẹ̀: kò sí ariwo lórí ilẹ̀ àyàfi ní ẹnu ihò, tí ó ń tú ohùn jáde láti ìwọ̀n ohùn tí a fojú díwọ̀n nínú ihò náà (ISO 12354-4)",
   "osm.highway.bridleway": "ọ̀nà ẹlẹ́ṣin",
   "osm.highway.busway": "ọ̀nà bọ́ọ̀sì",
   "osm.highway.cycleway": "ọ̀nà kẹ̀kẹ́",

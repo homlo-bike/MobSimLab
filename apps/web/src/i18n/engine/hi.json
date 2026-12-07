@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 स्विच: उससे {extent} पहले से {extent} बाद तक प्रभाव शोर {db} dB",
   "noise.check.switch_slow": "{count} स्विच: {speed} कि॰मी॰/घं॰ से कम पर कोई प्रभाव शोर नहीं (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 स्विच: {speed} कि॰मी॰/घं॰ से कम पर कोई प्रभाव शोर नहीं (CNOSSOS-EU)",
-  "noise.check.underground": "{length} भूमिगत: सतह पर कोई शोर नहीं; सुरंग के मुहाने अभी मॉडल नहीं किए जाते",
+  "noise.check.underground": "{length} भूमिगत: सुरंग के मुहानों को छोड़कर सतह पर कोई शोर नहीं; मुहाने सुरंग के भीतर के अनुमानित ध्वनि स्तर से शोर फैलाते हैं (ISO 12354-4)",
   "osm.highway.bridleway": "घुड़सवारी पथ",
   "osm.highway.busway": "बसवे",
   "osm.highway.cycleway": "साइकिल पथ",

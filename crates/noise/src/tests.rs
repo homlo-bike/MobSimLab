@@ -1151,3 +1151,75 @@ fn ferry_sound_power_rises_with_speed_within_the_measured_speeds() {
     let small = &["ferry/catamaran", "ferry"];
     assert!((at(small, Some(4.8)) - at(small, None)).abs() < 0.05);
 }
+
+#[test]
+fn a_tunnel_portal_radiates_out_of_the_tunnel_only() {
+    let est = |underground: (f64, f64), cd: Option<f64>| {
+        let mut l = line(Mode::Metro, straight(1000.0), F, 60.0, 100.0);
+        l.ranges.push(Range {
+            from_m: underground.0,
+            to_m: underground.1,
+            kind: RangeKind::Underground,
+            height_m: 0.0,
+        });
+        let mut inp = EstimateInput {
+            lines: vec![l],
+            grid: true,
+            grid_reach_m: Some(60.0),
+            ..Default::default()
+        };
+        inp.overrides.insert("noise.grid_spacing_m".into(), 5.0);
+        if let Some(cd) = cd {
+            inp.overrides
+                .insert("noise.tunnel_diffusivity_db".into(), cd);
+        }
+        estimate(&inp)
+    };
+    // The track runs on the surface for 400 m and then into a tunnel; the same with a silent portal.
+    let tunnel = est((400.0, 1000.0), None);
+    let silent = est((400.0, 1000.0), Some(-200.0));
+    let front = [372.5, 22.5];
+    let behind = [427.5, 17.5];
+    assert!(
+        grid_level(&tunnel, front) > grid_level(&silent, front) + 0.5,
+        "{} vs {}",
+        grid_level(&tunnel, front),
+        grid_level(&silent, front)
+    );
+    assert!(
+        (grid_level(&tunnel, behind) - grid_level(&silent, behind)).abs() < 0.01,
+        "{} vs {}",
+        grid_level(&tunnel, behind),
+        grid_level(&silent, behind)
+    );
+    // A track underground from end to end has no portal.
+    let all = est((0.0, 1000.0), None);
+    assert_eq!(all.lden.max_m, 0.0);
+}
+
+#[test]
+fn a_tunnel_portal_is_louder_with_less_absorption_and_a_larger_opening() {
+    let portal = |overrides: &[(&str, f64)]| {
+        let mut l = line(Mode::Metro, straight(1000.0), F, 60.0, 100.0);
+        l.ranges.push(Range {
+            from_m: 400.0,
+            to_m: 1000.0,
+            kind: RangeKind::Underground,
+            height_m: 0.0,
+        });
+        let mut inp = EstimateInput {
+            lines: vec![l],
+            grid: true,
+            ..Default::default()
+        };
+        inp.overrides.insert("noise.grid_spacing_m".into(), 5.0);
+        for (k, v) in overrides {
+            inp.overrides.insert((*k).into(), *v);
+        }
+        grid_level(&estimate(&inp), [392.5, 12.5])
+    };
+    let base = portal(&[]);
+    assert!(portal(&[("noise.tunnel_wall_absorption", 0.02)]) > base);
+    assert!(portal(&[("noise.tunnel_opening_width_m", 14.0)]) > base);
+    assert!(portal(&[("noise.tunnel_diffusivity_db", -12.0)]) < base);
+}

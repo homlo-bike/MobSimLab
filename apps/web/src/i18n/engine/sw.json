@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "Swichi 1: kelele ya mgongano {db} dB kutoka {extent} kabla hadi {extent} baada yake",
   "noise.check.switch_slow": "Swichi {count}: hakuna kelele ya mgongano chini ya {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "Swichi 1: hakuna kelele ya mgongano chini ya {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} chini ya ardhi: hakuna kelele juu ya ardhi; milango ya mahandaki bado haiigwi",
+  "noise.check.underground": "{length} chini ya ardhi: hakuna kelele juu ya ardhi isipokuwa kwenye milango ya mahandaki, inayotoa sauti kutoka kiwango cha sauti kinachokadiriwa ndani ya handaki (ISO 12354-4)",
   "osm.highway.bridleway": "njia ya farasi",
   "osm.highway.busway": "njia ya basi",
   "osm.highway.cycleway": "njia ya baiskeli",

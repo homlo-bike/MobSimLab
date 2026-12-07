@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 ta strelka: undan {extent} oldindan {extent} keyingacha zarba shovqini {db} dB",
   "noise.check.switch_slow": "{count} ta strelka: {speed} km/soatdan past tezlikda zarba shovqini yoʻq (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 ta strelka: {speed} km/soatdan past tezlikda zarba shovqini yoʻq (CNOSSOS-EU)",
-  "noise.check.underground": "{length} yer ostida: yer yuzasida shovqin yoʻq; tunnel portallari hozircha modellanmaydi",
+  "noise.check.underground": "{length} yer ostida: tunnel portallaridan tashqari yer yuzasida shovqin yoʻq; portallar tunnel ichidagi taxminiy tovush darajasidan tarqatadi (ISO 12354-4)",
   "osm.highway.bridleway": "ot yoʻli",
   "osm.highway.busway": "avtobus yoʻli",
   "osm.highway.cycleway": "velosiped yoʻlagi",
