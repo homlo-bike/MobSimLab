@@ -20,13 +20,14 @@ const sessions = {
 
 let http: HttpServer;
 let ioServer: Server;
+let gateway: ComputeGateway;
 let url: string;
 const clients: ClientSocket[] = [];
 
 beforeEach(async () => {
   http = createServer();
   ioServer = new Server(http, { path: COMPUTE_PATH });
-  const gateway = new ComputeGateway(
+  gateway = new ComputeGateway(
     sessions as never,
     { publicUrl: new URL(ORIGIN) } as never,
     createLogger({ level: "info", console: false }),
@@ -101,6 +102,32 @@ describe("calculations on the server", () => {
       for (let i = 0; i < MAX_ENGINES; i++) c.emit("open", { id: `e${i}`, worker: "engines" });
       c.emit("open", { id: "over", worker: "engines" });
       expect(await next<{ id: string; message: string }>(c, "fail")).toMatchObject({ id: "over" });
+    },
+    60_000,
+  );
+
+  it.skipIf(!built)(
+    "runs only so many engines at once for all pages, and starts the next when one ends (B108)",
+    async () => {
+      gateway.limits = { slots: 1, heapMb: 512 };
+      const a = page("ana");
+      const b = page("ana");
+      await Promise.all([next(a, "connect"), next(b, "connect")]);
+      a.emit("open", { id: "first", worker: "engines" });
+      a.emit("msg", { id: "first", data: { id: 1, method: "cargo.kits", args: [] } });
+      expect((await next<{ id: string }>(a, "msg")).id).toBe("first");
+      // The second page's engine waits for the slot, its message kept meanwhile.
+      const answered = next<{ id: string; data: { id: number } }>(b, "msg");
+      b.emit("open", { id: "second", worker: "engines" });
+      b.emit("msg", { id: "second", data: { id: 2, method: "cargo.kits", args: [] } });
+      const early = await Promise.race([
+        answered.then(() => "answered"),
+        new Promise((r) => setTimeout(() => r("waiting"), 1500)),
+      ]);
+      expect(early).toBe("waiting");
+      a.emit("close", { id: "first" });
+      const m = await answered;
+      expect(m).toMatchObject({ id: "second", data: { id: 2 } });
     },
     60_000,
   );
