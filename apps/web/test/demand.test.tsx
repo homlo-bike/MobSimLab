@@ -506,6 +506,48 @@ describe("Demand model section", () => {
     expect(screen.getByText("no path, car 9 min")).toBeTruthy();
   });
 
+  it("leaves zone values empty and does not run when the people could not be loaded (B106)", async () => {
+    const runs = fakeRuns();
+    const down = "OpenStreetMap's Overpass service did not answer within 40 s";
+    const api: BenefitsApi = {
+      ...fakeBenefits(),
+      population: async () => {
+        throw new Error(down);
+      },
+      buildingTile: async () => {
+        throw new Error(down);
+      },
+      placeTile: async () => {
+        throw new Error(down);
+      },
+    };
+    render(
+      <DemandSection
+        timetable={network()}
+        regions={[]}
+        preferences={{ values: { "demand.zone_max_count": 40 } }}
+        doc={null}
+        onDoc={vi.fn()}
+        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
+        runs={runs}
+        canRun
+        api={api}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
+    const run = screen.getByRole("button", { name: "Run the demand model" });
+    await waitFor(() =>
+      expect(
+        screen.getAllByText(/have nobody living in them\. WorldPop: .*did not answer/).length,
+      ).toBeGreaterThan(0),
+    );
+    expect((run as HTMLButtonElement).disabled).toBe(true);
+    // Nothing was found for the people of a zone: its cell stays empty instead of showing 0.
+    const cell = screen.getAllByRole("textbox", { name: /^People in zone / })[0] as HTMLInputElement;
+    expect(cell.placeholder).toBe("");
+    expect(runs.started).toHaveLength(0);
+  });
+
   it("asks for a published line before it can run, and lets the planner type a zone value", async () => {
     const onDoc = vi.fn();
     const { rerender } = render(
