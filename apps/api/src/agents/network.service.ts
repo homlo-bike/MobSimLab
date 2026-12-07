@@ -27,10 +27,13 @@ import {
   wasmGeneration,
 } from "./wasm";
 
-/** OSM tiles by kind. The street network service fetches them through the outbound gateway (ADR-0017). */
+/**
+ * OSM tiles by kind. The street network service reads them from the project's OpenStreetMap import when the
+ * project has one (ADR-0046), else fetches them through the outbound gateway (ADR-0017).
+ */
 export interface TileSource {
-  tile(x: number, y: number): Promise<string>;
-  walkTile(x: number, y: number): Promise<string>;
+  tile(x: number, y: number, projectId?: string): Promise<string>;
+  walkTile(x: number, y: number, projectId?: string): Promise<string>;
   /** JSON `{destinations: DestinationPoint[]}` for the 15-minute city preset. */
   destinationTile(x: number, y: number): Promise<string>;
 }
@@ -111,8 +114,9 @@ export class NetworkService {
   async walkGraph(
     bbox: [number, number, number, number],
     profile: "walk" | "cycle" = "walk",
+    projectId?: string,
   ): Promise<Remote<WalkAnalysisWasm>> {
-    return this.graphOf(this.tileList(bbox), profile);
+    return this.graphOf(this.tileList(bbox), profile, projectId);
   }
 
   /**
@@ -131,9 +135,11 @@ export class NetworkService {
     points: { lon: number; lat: number }[],
     reachM: number,
     profile: "walk" | "cycle" = "walk",
+    projectId?: string,
   ): Promise<{ graph: Remote<WalkAnalysisWasm>; nearStops: { loaded: number; of: number } | null }> {
     const all = tilesFor(bbox);
-    if (all.length <= MAX_TILES) return { graph: await this.graphOf(all, profile), nearStops: null };
+    if (all.length <= MAX_TILES)
+      return { graph: await this.graphOf(all, profile, projectId), nearStops: null };
     const inArea = new Set(all.map(([x, y]) => `${x}/${y}`));
     const near = new Map<string, [number, number]>();
     for (const p of points)
@@ -147,23 +153,35 @@ export class NetworkService {
       );
     if (near.size === 0) throw new NetworkError("No stop lies in the study area.");
     const tiles = [...near.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    return { graph: await this.graphOf(tiles, profile), nearStops: { loaded: tiles.length, of: all.length } };
+    return {
+      graph: await this.graphOf(tiles, profile, projectId),
+      nearStops: { loaded: tiles.length, of: all.length },
+    };
   }
 
-  private async graphOf(t: [number, number][], profile: "walk" | "cycle"): Promise<Remote<WalkAnalysisWasm>> {
+  /**
+   * Purpose: the walk graph of the tiles, from the linked project's OpenStreetMap import when there is one
+   * (Syria test M005: the agents' analyses read every tile from Overpass, though the project had imported its
+   * streets).
+   */
+  private async graphOf(
+    t: [number, number][],
+    profile: "walk" | "cycle",
+    projectId?: string,
+  ): Promise<Remote<WalkAnalysisWasm>> {
     // Graphs of a thread that was started again are gone with it.
     if (this.walkGeneration !== wasmGeneration()) {
       this.walk.clear();
       this.walkGeneration = wasmGeneration();
     }
-    const key = `${profile}:${t.map(([x, y]) => `${x}/${y}`).join(",")}`;
+    const key = `${profile}:${projectId ?? ""}:${t.map(([x, y]) => `${x}/${y}`).join(",")}`;
     const hit = this.walk.get(key);
     if (hit) {
       this.walk.delete(key);
       this.walk.set(key, hit);
       return hit;
     }
-    const xmls = await Promise.all(t.map(([x, y]) => this.tiles.walkTile(x, y)));
+    const xmls = await Promise.all(t.map(([x, y]) => this.tiles.walkTile(x, y, projectId)));
     const w = await newWalkAnalysis();
     try {
       await w.set_profile(profile);
@@ -219,7 +237,7 @@ export class NetworkService {
     const stops = l.stop_ids.map((id) => doc.stops.find((s) => s.id === id)!);
     if (!STREET_MODES.includes(l.mode)) return railLine(l, stops, input);
     const t = this.tileList(stopsBbox(stops, 600));
-    const xmls = await Promise.all(t.map(([x, y]) => this.tiles.tile(x, y)));
+    const xmls = await Promise.all(t.map(([x, y]) => this.tiles.tile(x, y, doc.project_id)));
     const ed = await newStreetLineEditor();
     try {
       for (const xml of xmls) await ed.add_osm(xml);

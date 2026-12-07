@@ -37,13 +37,7 @@ const PROJECT_ARG: Record<string, number> = {
  * Calls known to leave the project out today, with the reason. Each one is an open bug: when it is fixed the
  * test fails until the entry is removed, so the fix stays guarded.
  */
-const KNOWN_OPEN: Record<string, string> = {
-  "agents/network.service.ts tiles.walkTile":
-    "The AI agents' street analyses (coverage, walk catchment, stop spacing) read every tile from Overpass, " +
-    "never from the project's import (Syria test M005; TileSource has no project).",
-  "agents/network.service.ts tiles.tile":
-    "The AI agents' line routing reads every street tile from Overpass, never from the project's import.",
-};
+const KNOWN_OPEN: Record<string, string> = {};
 
 /** Purpose: every .ts/.tsx file under `dir`, without generated WebAssembly bindings. */
 function sources(dir: string): string[] {

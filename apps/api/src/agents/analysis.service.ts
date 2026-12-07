@@ -184,7 +184,13 @@ export class AnalysisService {
       ),
     );
     const area = this.studyArea(doc, reach);
-    const { graph: w, nearStops } = await this.network.walkGraphNear(area, doc.stops, reach);
+    const { graph: w, nearStops } = await this.network.walkGraphNear(
+      area,
+      doc.stops,
+      reach,
+      "walk",
+      doc.project_id,
+    );
     const raw = JSON.parse(
       await w.coverage(
         JSON.stringify({
@@ -260,7 +266,13 @@ export class AnalysisService {
     if (stops.length === 0) throw new NetworkError("No stops to measure from.");
     const settings = this.settings(o);
     const reach = (minutes / 60) * settings.walk_speed_kmh * 1000;
-    const { graph: w } = await this.network.walkGraphNear(this.studyArea(doc, reach), stops, reach);
+    const { graph: w } = await this.network.walkGraphNear(
+      this.studyArea(doc, reach),
+      stops,
+      reach,
+      "walk",
+      doc.project_id,
+    );
     const gj = JSON.parse(
       await w.catchment(
         JSON.stringify(stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat }))),
@@ -281,7 +293,7 @@ export class AnalysisService {
     if (onFoot && lines.length) {
       try {
         const stops = lines.flatMap((l) => l.stop_ids.map((id) => byId.get(id)!));
-        w = await this.network.walkGraph(stopsBbox(stops, 300));
+        w = await this.network.walkGraph(stopsBbox(stops, 300), "walk", doc.project_id);
       } catch (e) {
         if (!(e instanceof NetworkError)) throw e;
         walkNote = `on-foot distances left out: ${e.message}`;
@@ -361,7 +373,13 @@ export class AnalysisService {
     const reach = (minutes / 60) * settings.walk_speed_kmh * 1000;
     const area = this.studyArea(doc, reach);
     const cands = thin(candidates, 400);
-    const { graph: w, nearStops } = await this.network.walkGraphNear(area, [...doc.stops, ...cands], reach);
+    const { graph: w, nearStops } = await this.network.walkGraphNear(
+      area,
+      [...doc.stops, ...cands],
+      reach,
+      "walk",
+      doc.project_id,
+    );
     const r = JSON.parse(
       await w.suggest_stops(
         JSON.stringify({
