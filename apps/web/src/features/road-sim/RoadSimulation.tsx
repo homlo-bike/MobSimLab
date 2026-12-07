@@ -15,7 +15,7 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import type { RoadRun, RoadRunDetail, RoadRunsApi } from "./api";
 import { ReplayPlayer } from "./ReplayPlayer";
-import { buildScenario } from "./scenario";
+import { analysedDepots, buildScenario } from "./scenario";
 import { roadFindings } from "./advice";
 import { roadNoteText, roadProblemText } from "./notes";
 import { FindingsList } from "../advice/Findings";
@@ -203,7 +203,7 @@ export function RoadSimulation({
     setSending(true);
     setError(null);
     try {
-      const engine = await loadEngine();
+      const engine = await analysedDepots(await loadEngine(), depots, streetLines, prefs);
       const built = buildScenario({
         lines: streetLines,
         depots,

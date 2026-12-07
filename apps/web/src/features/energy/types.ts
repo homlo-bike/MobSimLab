@@ -44,7 +44,8 @@ export interface EnergyEstimate {
 
 /** The engine as the Tables tab uses it; tests can inject a fake. */
 export interface EnergyEngine {
-  estimate(lines: EnergyLineInput[]): EnergyEstimate;
+  /** The estimate: from the server later, or at once from an engine in the page (tests). */
+  estimate(lines: EnergyLineInput[]): EnergyEstimate | Promise<EnergyEstimate>;
 }
 
 export type EnergyEngineLoader = () => Promise<EnergyEngine>;

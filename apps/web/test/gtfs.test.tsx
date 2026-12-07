@@ -93,10 +93,10 @@ describe("GTFS plugin", () => {
 
   it("imports a feed and writes it back in WebAssembly", async () => {
     const engine = await loadWasmGtfs();
-    const got = engine.import(FEED, {});
+    const got = await engine.import(FEED, {});
     expect(got.summary).toMatchObject({ date: "20260107", routes: 1, stops: 2, trips: 2 });
     expect(got.summary.agencies).toEqual(["Harbour Buses"]);
-    const files = engine.export(got.timetable, {
+    const files = await engine.export(got.timetable, {
       agency_name: "Study",
       agency_url: "https://example.org",
       agency_timezone: "Europe/Berlin",
@@ -106,7 +106,7 @@ describe("GTFS plugin", () => {
       route_types: {},
       feed_version: "1",
     });
-    const back = engine.import(await readZip(writeZip(files)), { date: "20270106" });
+    const back = await engine.import(await readZip(writeZip(files)), { date: "20270106" });
     expect(back.summary.trips).toBe(2);
     expect(back.timetable.trips[0]!.stop_times[1]!.arrival_time).toBe(7 * 3600 + 360);
     expect(() => engine.import({}, {})).toThrow("stops.txt");

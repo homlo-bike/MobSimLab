@@ -1,3 +1,4 @@
+import { startEngine } from "../../shell/serverWorker";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { Indicator, NoiseEngine, NoiseEngineLoader, NoiseInput, NoiseView } from "./types";
 
@@ -88,7 +89,11 @@ export const workerRunner: NoiseRunner = (input, fromDb, signal) => {
   if (typeof Worker === "undefined") return engineRunner(loadWasmNoise)(input, fromDb, signal);
   return new Promise<NoiseRun>((resolve, reject) => {
     signal?.throwIfAborted();
-    const worker = new Worker(new URL("./noise.worker.ts", import.meta.url), { type: "module" });
+    // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+    const worker = startEngine(
+      "noise",
+      () => new Worker(new URL("./noise.worker.ts", import.meta.url), { type: "module" }),
+    );
     const stop = () => {
       worker.terminate();
       reject(signal!.reason);

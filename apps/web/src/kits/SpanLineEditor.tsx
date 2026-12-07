@@ -1,4 +1,5 @@
 import { STOP_RULES } from "../map/stopRules";
+import { useEngineValue } from "../shell/useEngineValue";
 import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -257,20 +258,23 @@ export function SpanLineEditor({
   }, [coordsKey, useTerrain, loadTerrain]);
   const current = useTerrain && terrain?.key === coordsKey ? terrain.data : null;
 
-  const view: SpanView | null = useMemo(() => {
-    if (!kits) return null;
-    try {
+  const view: SpanView | null = useEngineValue(
+    () => {
+      if (!kits) return null;
       const flat = { stations: doc.stations, system, towers: doc.towers };
       if (!current) return kits.buildSpanLine(flat);
       // Section lengths as the kit measures them, so terrain chainages line up with its own.
-      const lengths = kits.buildSpanLine(flat).sections.map((x) => x.length_m);
-      const { stations, ground } = withTerrain(doc.stations, current, lengths);
-      return kits.buildSpanLine({ stations, system, towers: doc.towers, ground });
-    } catch (e) {
-      setError(engineErrorText(e));
-      return null;
-    }
-  }, [kits, doc.stations, doc.towers, system, current]);
+      const withGround = (built: SpanView) => {
+        const lengths = built.sections.map((x) => x.length_m);
+        const { stations, ground } = withTerrain(doc.stations, current, lengths);
+        return kits.buildSpanLine({ stations, system, towers: doc.towers, ground });
+      };
+      const built = kits.buildSpanLine(flat);
+      return built instanceof Promise ? built.then(withGround) : withGround(built);
+    },
+    [kits, doc.stations, doc.towers, system, current],
+    (e) => setError(engineErrorText(e)),
+  );
   const heights = useMemo(
     () => withTerrain(doc.stations, current, []).stations.map((s) => s.elevation_m),
     [doc.stations, current],

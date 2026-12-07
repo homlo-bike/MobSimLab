@@ -19,6 +19,7 @@ import { CommentNoticesController, CommentsController } from "./comments/comment
 import { CommentsService } from "./comments/comments.service";
 import { LiveController } from "./collab/live.controller";
 import { LiveGateway } from "./collab/live.gateway";
+import { ComputeGateway } from "./compute/compute.gateway";
 import { LiveHub } from "./collab/live.hub";
 import { OidcService } from "./auth/oidc.service";
 import { PictureService } from "./auth/picture.service";
@@ -117,6 +118,7 @@ export class AppModule {
         CommentsService,
         LiveHub,
         LiveGateway,
+        ComputeGateway,
         OidcService,
         PictureService,
         ProjectsService,

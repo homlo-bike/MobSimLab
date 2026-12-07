@@ -1,5 +1,7 @@
 import type { HostReply, HostRequest } from "./host.worker";
 import { pagesOf } from "./wasmMemory";
+import { STATIC_VIEWER } from "../../static/mode";
+import { csrfHeader } from "../../session/csrf";
 
 /** Limits for plugin code, set by Admins (`GET /api/projects/:id/plugins`). */
 export interface PluginLimits {
@@ -84,6 +86,9 @@ export async function runPluginCode(
   c: PluginCall,
   createWorker: WorkerFactory = defaultWorker,
 ): Promise<PluginCallResult> {
+  // Calculations run on the server, in its sandbox; the page runs plugin code only in the static viewer (no
+  // server) and where a test brings its own worker.
+  if (createWorker === defaultWorker && !STATIC_VIEWER) return runOnServer(c);
   const mods = await modules(c);
   const worker = createWorker();
   return new Promise<PluginCallResult>((resolve) => {
@@ -134,4 +139,71 @@ export async function runPluginCode(
     };
     worker.postMessage(req, Object.values(copies));
   });
+}
+
+/** Purpose: base64 of bytes, for a JSON body. */
+function toBase64(data: Uint8Array): string {
+  let s = "";
+  for (let i = 0; i < data.length; i += 0x8000) s += String.fromCharCode(...data.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+/** Purpose: bytes of base64. */
+function fromBase64(text: string): Uint8Array {
+  const s = atob(text);
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+
+/**
+ * Purpose: run one call of a plugin's code on the server (`POST /api/projects/:id/plugins/:pluginId/run`), in its
+ * sandboxed tool-runner with the instance's limits. Output: as `runPluginCode`; the server does not report
+ * progress, so `onProgress` is not called.
+ */
+async function runOnServer(c: PluginCall): Promise<PluginCallResult> {
+  let res: Response;
+  try {
+    res = await fetch(
+      `/api/projects/${encodeURIComponent(c.projectId)}/plugins/${encodeURIComponent(c.pluginId)}/run`,
+      {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", ...csrfHeader() },
+        body: JSON.stringify({
+          world: c.world,
+          id: c.id,
+          ...(c.input !== undefined ? { input: c.input } : {}),
+          ...(c.files ? { files: c.files.map((f) => ({ name: f.name, data: toBase64(f.data) })) } : {}),
+          ...(c.options !== undefined ? { options: c.options } : {}),
+        }),
+      },
+    );
+  } catch (e) {
+    return { ok: false, crashed: true, error: `could not reach the server: ${String(e)}`, logs: [] };
+  }
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { message?: unknown } | null;
+    return {
+      ok: false,
+      crashed: true,
+      error:
+        typeof body?.message === "string"
+          ? body.message
+          : `the server refused the calculation (${res.status})`,
+      logs: [],
+    };
+  }
+  const r = (await res.json()) as
+    | { ok: true; value: string | { name: string; data: string }[]; logs: [string, string][] }
+    | { ok: false; error: string; crashed: boolean; logs: [string, string][] };
+  if (!r.ok) return r;
+  return {
+    ok: true,
+    value:
+      typeof r.value === "string"
+        ? r.value
+        : r.value.map((f) => ({ name: f.name, data: fromBase64(f.data) })),
+    logs: r.logs,
+  };
 }

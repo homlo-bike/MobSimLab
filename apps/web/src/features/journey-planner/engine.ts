@@ -1,3 +1,4 @@
+import { startEngine } from "../../shell/serverWorker";
 import type {
   PlannerEngine,
   PlannerLoader,
@@ -29,7 +30,11 @@ function initWasm() {
 export const loadWasmPlanner: PlannerLoader = async (timetable, settings) => {
   if (canRunAway()) {
     const away = awayCalls(
-      new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
+      // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+      startEngine(
+        "journey-planner",
+        () => new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
+      ),
       "the journey planner stopped",
     );
     const json = async <T>(method: string, ...args: unknown[]) =>
@@ -72,7 +77,11 @@ export const loadWasmPlanner: PlannerLoader = async (timetable, settings) => {
 export const loadWasmReach: ReachLoader = async (timetable, settings) => {
   if (canRunAway()) {
     const away = awayCalls(
-      new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
+      // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+      startEngine(
+        "journey-planner",
+        () => new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
+      ),
       "the journey planner stopped",
     );
     try {

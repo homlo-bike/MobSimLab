@@ -58,6 +58,7 @@ import { streetLineColor } from "../street-lines/saved";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import { REPLAY_FRAME_S, systemReplay } from "./systemReplay";
 import { depotParking } from "./parking";
+import { analysedDepots } from "../road-sim/scenario";
 import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import { ConsoleLine } from "../../shell/messageConsole";
@@ -771,7 +772,9 @@ export function CapacityRun({
   const parkingNow = async () => {
     if (!depots.some((d) => d.layout?.lanes.length)) return undefined;
     try {
-      return depotParking(depots, streetLines, prefs, await loadDepots());
+      // The depot layout engine answers on the server: each depot is checked first, then the slots are read.
+      const reports = await analysedDepots(await loadDepots(), depots, streetLines, prefs);
+      return depotParking(depots, streetLines, prefs, reports);
     } catch {
       return undefined;
     }

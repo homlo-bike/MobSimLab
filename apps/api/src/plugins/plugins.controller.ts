@@ -16,7 +16,7 @@ import type { Response } from "express";
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { Public, Requires } from "../iam/requires";
-import { PluginCodeService, safePath } from "./code/code.service";
+import { PluginCodeError, PluginCodeService, safePath } from "./code/code.service";
 import { type PluginActor, PluginsService } from "./plugins.service";
 import { parse } from "../http/parse";
 
@@ -60,6 +60,20 @@ const UI_HEADERS: Record<string, string> = {
   "Cache-Control": "private, max-age=3600",
   "X-Frame-Options": "SAMEORIGIN",
 };
+/** One call of a plugin's code on the server: a calculation, importer or exporter, and its data. */
+const runBody = z.strictObject({
+  world: z.enum(["calculation", "importer", "exporter"]),
+  id: z.string().min(1).max(200),
+  input: z
+    .string()
+    .max(32 * 1024 * 1024)
+    .optional(),
+  files: z
+    .array(z.strictObject({ name: z.string().min(1).max(200), data: z.base64() }))
+    .max(100)
+    .optional(),
+  options: z.unknown().optional(),
+});
 const projectBody = z.strictObject({ enabled: z.boolean(), version: version.optional() });
 
 /** Purpose: the uploaded package, sent as `application/octet-stream` (parsed in app.setup.ts). */
@@ -208,6 +222,51 @@ export class PluginsController {
     res.setHeader("ETag", `"${f.sha256}"`);
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.end(f.data);
+  }
+
+  /**
+   * Purpose: run one call of an enabled plugin's code on the server, in the sandboxed tool-runner with the
+   * instance's limits (calculations run on the server, Homlo 2 Dec 2026). Project members.
+   * Inputs: `{ world, id, input?, files? (base64), options? }`.
+   * Output: `{ ok: true, value, logs }` (value: the JSON text a calculation or importer returned, or the exporter's
+   * files in base64) or `{ ok: false, error, crashed, logs }`, as the page's plugin host answers.
+   */
+  @Post("projects/:id/plugins/:pluginId/run")
+  @HttpCode(200)
+  @Requires("projects.read")
+  async runCode(
+    @Param("id") id: string,
+    @Param("pluginId") plugin: string,
+    @Body() raw: unknown,
+    @Req() req: MslRequest,
+  ) {
+    const b = parse(runBody, raw);
+    try {
+      const r = await this.code.run(
+        this.actor(req),
+        parse(uuid, id),
+        parse(pluginId, plugin),
+        b.world,
+        b.id,
+        {
+          input: b.input,
+          files: b.files?.map((f) => ({ name: f.name, data: Buffer.from(f.data, "base64") })),
+          options: b.options,
+        },
+      );
+      if (r.error !== undefined) return { ok: false, error: r.error, crashed: false, logs: r.logs };
+      if (b.world === "exporter")
+        return {
+          ok: true,
+          value: (r.files ?? []).map((f) => ({ name: f.name, data: f.data.toString("base64") })),
+          logs: r.logs,
+        };
+      return { ok: true, value: JSON.stringify(r.output ?? null), logs: r.logs };
+    } catch (e) {
+      // The code crashed or ran over a limit: said as the page's host says it.
+      if (e instanceof PluginCodeError) return { ok: false, error: e.message, crashed: true, logs: [] };
+      throw e;
+    }
   }
 
   /** Purpose: a file of an installed plugin's tab page, by package hash (see PluginCodeService.uiFile). */

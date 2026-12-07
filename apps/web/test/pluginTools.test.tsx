@@ -100,7 +100,7 @@ describe("kits", () => {
   it("builds the research example: 10-place MGD cabins every 12 s carry 3,000 p/h/dir", async () => {
     const kits = await loadKits();
     const system = spanSystem("mgd", "continuous", centralValues("cable_car", "mgd"));
-    const v = kits.buildSpanLine({
+    const v = await kits.buildSpanLine({
       stations: [
         { name: "A", lonlat: east(0), kind: "terminal", boarding: false, elevation_m: 0 },
         { name: "B", lonlat: east(1800), kind: "terminal", boarding: false, elevation_m: 0 },
@@ -116,7 +116,7 @@ describe("kits", () => {
 
   it("finds a berth conflict on the segment engine", async () => {
     const kits = await loadKits();
-    const v = kits.buildWaterLine({
+    const v = await kits.buildWaterLine({
       piers: [
         { name: "North", lonlat: east(0), berths: 1, gangways: 1 },
         { name: "South", lonlat: east(600), berths: 1, gangways: 1 },

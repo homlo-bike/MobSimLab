@@ -1,4 +1,5 @@
 import { type EngineMsg, errorWithMsg } from "../i18n/engine";
+import type { WorkerLike } from "./serverWorker";
 
 /**
  * Calls to an engine that lives in a Web Worker, so the page keeps painting and answering input while it works.
@@ -30,7 +31,7 @@ export const canRunAway = () => typeof Worker !== "undefined";
  * Purpose: the calls of a worker. Inputs: the worker (already started) and what stopped means in words, for the
  * error of calls that were waiting. Side effects: takes over the worker's `onmessage` and `onerror`.
  */
-export function awayCalls(worker: Worker, stoppedText: string): AwayCalls {
+export function awayCalls(worker: WorkerLike, stoppedText: string): AwayCalls {
   let next = 0;
   let ended = false;
   const waiting = new Map<number, { resolve: (out: unknown) => void; reject: (e: Error) => void }>();

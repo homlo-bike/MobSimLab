@@ -1,3 +1,5 @@
+import { canRunAway } from "../../shell/awayCalls";
+import { serverJson } from "../../shell/serverEngines";
 import type { EnergyEngine, EnergyEngineLoader } from "./types";
 
 let wasmModule: Promise<typeof import("../../wasm/energy/energy_wasm.js")> | null = null;
@@ -17,6 +19,11 @@ function initWasm() {
  * Dependencies: apps/web/src/wasm/energy, built by tools/wasm/build-energy.sh.
  */
 export const loadWasmEnergy: EnergyEngineLoader = async () => {
+  // On the server (shell/serverEngines.ts); in the page only where there are no workers (tests).
+  if (canRunAway())
+    return {
+      estimate: (lines) => serverJson("energy.estimate", JSON.stringify({ lines })),
+    } satisfies EnergyEngine;
   const wasm = await initWasm();
   return {
     estimate: (lines) => JSON.parse(wasm.estimate_energy(JSON.stringify({ lines }))),

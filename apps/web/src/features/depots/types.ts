@@ -229,12 +229,20 @@ export interface Sizing {
 }
 
 /** The depot layout module as the depot tool uses it. */
+/** What the depot engine answers: from the server later, or at once from an engine in the page (tests). */
+type Answer<T> = T | Promise<T>;
+
 export interface DepotEngine {
-  generate(input: DepotInput): Generated;
-  analyse(input: DepotInput): Report;
-  size(input: DepotInput): Sizing;
+  generate(input: DepotInput): Answer<Generated>;
+  analyse(input: DepotInput): Answer<Report>;
+  size(input: DepotInput): Answer<Sizing>;
   /** Body outlines a vehicle sweeps driving into and out of a lane. */
-  envelope(input: DepotInput, lane: string): LonLat[][];
+  envelope(input: DepotInput, lane: string): Answer<LonLat[][]>;
+}
+
+/** The depot checks with their answers already at hand (see `analysedDepots` in road-sim/scenario.ts). */
+export interface DepotReports {
+  analyse(input: DepotInput): Report;
 }
 
 export type DepotEngineLoader = () => Promise<DepotEngine>;

@@ -27,6 +27,8 @@ import {
 import { withProject } from "../../geodata/projectData";
 import { fetchTileWithRetry } from "../../geodata/tileFetch";
 import { tNow } from "../../i18n/i18n";
+import { canRunAway } from "../../shell/awayCalls";
+import { serverCall, serverJson } from "../../shell/serverEngines";
 
 let wasmModule: Promise<typeof import("../../wasm/cargo-bike/cargo_bike_wasm.js")> | null = null;
 
@@ -103,23 +105,67 @@ function profileOf(p: TerrainProfiles, i: number): [number, number | null][] {
   return (p.lines[i]?.samples ?? []).map((s) => [s.distM, s.elevationM]);
 }
 
+/** The engine's calls, each answered with JSON text. */
+interface CargoCalls {
+  defaults(): Promise<string>;
+  kits(): Promise<string>;
+  trip(request: string): Promise<string>;
+  rangeMap(request: string): Promise<string>;
+  savings(request: string): Promise<string>;
+  /** The route there and back over the streets of the tiles; `built` 0 when they have no streets. */
+  route(xmls: string[], setups: string, request: string): Promise<{ built: number; route: unknown }>;
+}
+
+/**
+ * Purpose: the engine's calls: on the server (shell/serverEngines.ts), or in the page where there are no workers
+ * (tests).
+ */
+function cargoCalls(): CargoCalls {
+  if (canRunAway())
+    return {
+      defaults: () => serverCall("cargo.defaults"),
+      kits: () => serverCall("cargo.kits"),
+      trip: (r) => serverCall("cargo.trip", r),
+      rangeMap: (r) => serverCall("cargo.rangeMap", r),
+      savings: (r) => serverCall("cargo.savings", r),
+      route: (xmls, setups, r) => serverJson("cargo.route", xmls, setups, r),
+    };
+  return {
+    defaults: async () => (await initWasm()).defaults(),
+    kits: async () => (await initWasm()).kits(),
+    trip: async (r) => (await initWasm()).trip(r),
+    rangeMap: async (r) => (await initWasm()).range_map(r),
+    savings: async (r) => (await initWasm()).savings(r),
+    route: async (xmls, setups, r) => {
+      const wasm = await initWasm();
+      const router = new wasm.CargoBikeRouter();
+      try {
+        for (const xml of xmls) router.add_osm(xml);
+        router.set_street_setups(setups);
+        const built = router.build();
+        return { built, route: built === 0 ? null : (JSON.parse(router.route(r)) as unknown) };
+      } finally {
+        router.free();
+      }
+    },
+  };
+}
+
 /** Purpose: the engine over HTTP and WebAssembly. */
 export function cargoBikeEngine(): CargoBikeEngine {
   return {
     async defaults() {
-      const wasm = await initWasm();
-      return JSON.parse(wasm.defaults()) as Record<string, ParamDefault>;
+      return JSON.parse(await cargoCalls().defaults()) as Record<string, ParamDefault>;
     },
 
     async kits() {
-      const wasm = await initWasm();
-      return JSON.parse(wasm.kits()) as { default: string; kits: Kit[] };
+      return JSON.parse(await cargoCalls().kits()) as { default: string; kits: Kit[] };
     },
 
     async trip(start, destination, values, setups, onProgress, signal) {
       const tiles = corridorTiles(start, destination);
       if (tiles.length > MAX_TILES) throw new TripError("too_far");
-      const wasm = await initWasm();
+      const calls = cargoCalls();
       let done = 0;
       onProgress?.(0, tiles.length);
       const xmls = await pool(
@@ -132,38 +178,31 @@ export function cargoBikeEngine(): CargoBikeEngine {
         () => onProgress?.(++done, tiles.length),
       );
       signal?.throwIfAborted();
-      const router = new wasm.CargoBikeRouter();
-      try {
-        for (const xml of xmls) router.add_osm(xml);
-        router.set_street_setups(JSON.stringify(setups));
-        if (router.build() === 0) throw new TripError("no_streets");
-        const r = JSON.parse(router.route(JSON.stringify({ from: start, to: destination, values }))) as {
-          go: Route | null;
-          back: Route | null;
-          snap_m: [number, number];
-        };
-        if (!r.go || !r.back) throw new TripError("no_route");
-        // Heights every 25 m and at each vertex, within the terrain service's 20,000 samples.
-        const total = r.go.length_m + r.back.length_m;
-        const spacingM = Math.max(25, Math.ceil(total / 12_000));
-        const prof = await fetchProfiles([thin(r.go.coords, 3000), thin(r.back.coords, 3000)], { spacingM });
-        const trip = JSON.parse(
-          wasm.trip(
-            JSON.stringify({
-              go: { route: r.go, profile: profileOf(prof, 0) },
-              back: { route: r.back, profile: profileOf(prof, 1) },
-              values,
-            }),
-          ),
-        ) as Trip;
-        return { trip, go: r.go, back: r.back, snapM: r.snap_m };
-      } finally {
-        router.free();
-      }
+      const routed = await calls.route(
+        xmls,
+        JSON.stringify(setups),
+        JSON.stringify({ from: start, to: destination, values }),
+      );
+      if (routed.built === 0) throw new TripError("no_streets");
+      const r = routed.route as { go: Route | null; back: Route | null; snap_m: [number, number] };
+      if (!r.go || !r.back) throw new TripError("no_route");
+      // Heights every 25 m and at each vertex, within the terrain service's 20,000 samples.
+      const total = r.go.length_m + r.back.length_m;
+      const spacingM = Math.max(25, Math.ceil(total / 12_000));
+      const prof = await fetchProfiles([thin(r.go.coords, 3000), thin(r.back.coords, 3000)], { spacingM });
+      const trip = JSON.parse(
+        await calls.trip(
+          JSON.stringify({
+            go: { route: r.go, profile: profileOf(prof, 0) },
+            back: { route: r.back, profile: profileOf(prof, 1) },
+            values,
+          }),
+        ),
+      ) as Trip;
+      return { trip, go: r.go, back: r.back, snapM: r.snap_m };
     },
 
     async rangeMap(origin, values, radiusM = 60_000) {
-      const wasm = await initWasm();
       const ends = rayEnds(origin, radiusM, 24);
       // 24 lines within the terrain service's 20,000 samples.
       const spacingM = Math.max(50, Math.ceil((radiusM * ends.length) / 15_000));
@@ -172,7 +211,9 @@ export function cargoBikeEngine(): CargoBikeEngine {
         { spacingM },
       );
       const rays = ends.map((e, i) => ({ bearing_deg: e.bearing, end: e.end, profile: profileOf(prof, i) }));
-      return JSON.parse(wasm.range_map(JSON.stringify({ origin, rays, values }))) as { reach: Reach[] };
+      return JSON.parse(await cargoCalls().rangeMap(JSON.stringify({ origin, rays, values }))) as {
+        reach: Reach[];
+      };
     },
 
     async amenities(coords) {
@@ -194,9 +235,8 @@ export function cargoBikeEngine(): CargoBikeEngine {
     },
 
     async savings(trip, values, conv) {
-      const wasm = await initWasm();
       return JSON.parse(
-        wasm.savings(
+        await cargoCalls().savings(
           JSON.stringify({
             round_trip_km: trip.km,
             wh_per_km: trip.whPerKm,
