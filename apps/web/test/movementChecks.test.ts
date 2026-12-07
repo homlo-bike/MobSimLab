@@ -181,8 +181,9 @@ describe.each(PROJECTS)("$name", (project) => {
   /** Purpose: run a check, as an expected failure while the project lists it as a known bug. */
   const check = (id: Check, title: string, body: () => void) => {
     const reason = project.known?.[id];
-    if (reason) it.fails(`${title} (known bug: ${reason})`, body);
-    else it(title, body);
+    // A check over a whole simulated run took 14 to 20 s on CI runners, at the 20 s limit.
+    if (reason) it.fails(`${title} (known bug: ${reason})`, body, 120_000);
+    else it(title, body, 120_000);
   };
 
   /** Purpose: a street line's route: its legs as routed, and the way from each stop's bay onto the road. */
