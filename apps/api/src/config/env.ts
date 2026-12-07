@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { z } from "zod";
 import { LOG_LEVELS, type LoggingConfig } from "../logging/logger";
 
@@ -34,14 +34,24 @@ const SECRET_SOURCES: Record<ApiSecretName, (dir: string) => string[]> = {
  */
 const OPTIONAL_SECRETS = new Set<ApiSecretName>(["master_key", "session_secret"]);
 
-/** Purpose: the trimmed content of the first of `paths` that can be read and is not empty, or undefined. */
-function firstSecret(readFile: (path: string) => string, paths: string[]): string | undefined {
+/**
+ * Purpose: the trimmed content of the first of `paths` that exists and is not empty, or undefined.
+ * Only a missing file moves on to the next path. A file that exists but cannot be read (wrong owner or mode) is a
+ * problem: skipping it would start the app on the shared database password, or on a key made up on the spot that
+ * cannot read what the operator's key stored.
+ * Output: the value, or `{ unreadable }` naming the file and the error code.
+ */
+function firstSecret(
+  readFile: (path: string) => string,
+  paths: string[],
+): string | undefined | { unreadable: string } {
   for (const p of paths) {
     try {
       const v = readFile(p).trim();
       if (v) return v;
-    } catch {
-      // try the next one
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code && code !== "ENOENT") return { unreadable: `${basename(p)} is not readable (${code})` };
     }
   }
   return undefined;
@@ -194,6 +204,10 @@ export function loadConfig(
   const secrets: Partial<Record<ApiSecretName, string>> = {};
   for (const name of API_SECRETS) {
     const value = firstSecret(readFile, SECRET_SOURCES[name](dir));
+    if (typeof value === "object") {
+      problems.push(`${value.unreadable}: it must be readable by the container user (uid 10001)`);
+      continue;
+    }
     if (value === undefined) {
       if (!OPTIONAL_SECRETS.has(name))
         problems.push("secret db_password is missing (run deploy/scripts/init-secrets)");
