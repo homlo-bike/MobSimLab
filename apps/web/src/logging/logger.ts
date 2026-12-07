@@ -28,6 +28,12 @@ export const FLUSH_MS = 10_000;
 /** Most entries in one request (the API's limit). */
 const BATCH = 50;
 
+/**
+ * Most bytes in one request: under the API's 100 kB body limit for /api/logs, and under the 64 KiB a browser lets
+ * a keepalive request carry. One entry is at most about 25 kB (its message and context are cut to length).
+ */
+const MAX_BATCH_BYTES = 60_000;
+
 /** Most entries held; older ones are dropped first. */
 const MAX_BUFFER = 500;
 
@@ -90,7 +96,7 @@ export async function flushLogs(): Promise<void> {
   const token = csrfToken;
   const entries = buffer.splice(0);
   if (!token) return;
-  for (let i = 0; i < entries.length; i += BATCH) {
+  for (const batch of batches(entries)) {
     try {
       await fetch("/api/logs", {
         method: "POST",
@@ -98,12 +104,36 @@ export async function flushLogs(): Promise<void> {
         // keepalive lets the last batch go out while the page closes.
         keepalive: true,
         headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
-        body: JSON.stringify({ entries: entries.slice(i, i + BATCH) }),
+        body: JSON.stringify({ entries: batch }),
       });
     } catch {
       // Offline or the API is away: drop these entries.
     }
   }
+}
+
+/**
+ * Purpose: split entries into requests of at most BATCH entries and MAX_BATCH_BYTES bytes, in order. A burst of
+ * long warnings sent as one request of 50 went over the API's limit and was lost (413).
+ */
+function batches(entries: WebLogEntry[]): WebLogEntry[][] {
+  const out: WebLogEntry[][] = [];
+  const enc = new TextEncoder();
+  let cur: WebLogEntry[] = [];
+  // `{"entries":[` and `]}` round the entries, and a comma between each.
+  let bytes = 14;
+  for (const e of entries) {
+    const size = enc.encode(JSON.stringify(e)).length + 1;
+    if (cur.length && (cur.length >= BATCH || bytes + size > MAX_BATCH_BYTES)) {
+      out.push(cur);
+      cur = [];
+      bytes = 14;
+    }
+    cur.push(e);
+    bytes += size;
+  }
+  if (cur.length) out.push(cur);
+  return out;
 }
 
 /**

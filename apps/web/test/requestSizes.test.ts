@@ -119,11 +119,9 @@ describe("requests fit the API's body size limits", () => {
     expect(over(sent)).toEqual([]);
   });
 
-  // Known open bug, found by this check: the page sends up to 50 entries per request, each with a message of up to
-  // 2,000 characters and a context of up to 4,000, so a burst of long warnings makes a request of up to about
-  // 300 kB against the 100 kB limit of /api/logs, and those entries are lost (413). Runs as an expected failure;
-  // once it is fixed this fails, and `it.fails` must become `it` so the fix stays guarded.
-  it.fails("log entries the page sends", async () => {
+  // A burst of long warnings: 50 entries of up to 2,000 characters and a context of 4,000 each made a request of
+  // about 300 kB against the 100 kB limit of /api/logs, and those entries were lost (413).
+  it("log entries the page sends", async () => {
     const sent: Sent[] = [];
     vi.stubGlobal("fetch", recorder(sent));
     setLogSession("token");
