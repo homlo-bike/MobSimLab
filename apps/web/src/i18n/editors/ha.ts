@@ -1552,6 +1552,9 @@ export const editorsHa = {
   "capacity.replay.none": "Babu abin da za a sake kunnawa: babu layin da ya yi aiki a wannan lokaci.",
   "capacity.replay.stopped":
     "Zagayen ya tsaya da wuri, don haka jiragen ƙasa suna tsaye tun daga lokacin: {why}",
+  "capacity.planned.title": "Motoci kamar yadda aka tsara",
+  "capacity.planned.note":
+    "Har yanzu ba a gudanar da gwaji ba. Kowace mota tana inda jadawali ya sanya ta: a tsaye a ma'ajiyarta, tana jira a tasha ta ƙarshe ko a kan hanyarta. Jiragen ƙasa suna tafiya ba tare da jinkiri ba, motocin layukan titi tare da cunkoson da aka saba.",
   "capacity.summary":
     "{period} · an tsara tafiye-tafiye {trips} da rata · jirage {out} suna aiki, {reserve} a ajiye",
   "capacity.importNotes": "Bayanan shigo da ({n})",

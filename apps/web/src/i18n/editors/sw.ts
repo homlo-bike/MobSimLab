@@ -1560,6 +1560,9 @@ export const editorsSw = {
   "capacity.replay.none": "Hakuna cha kurudia: hakuna mstari ulioendeshwa katika kipindi hiki.",
   "capacity.replay.stopped":
     "Mzunguko ulisimama mapema, kwa hiyo treni zinabaki zimesimama tangu hapo: {why}",
+  "capacity.planned.title": "Magari kama ilivyopangwa",
+  "capacity.planned.note":
+    "Bado hakuna jaribio lililoendeshwa. Kila gari liko mahali ratiba inapoliweka: limeegeshwa kwenye bohari yake, linasubiri kituo cha mwisho au liko njiani. Treni zinaenda bila kuchelewa, magari ya njia za barabarani na msongamano wa kawaida.",
   "capacity.summary":
     "{period} · safari {trips} zimepangwa kwa nafasi · treni {out} zinafanya kazi, {reserve} za akiba",
   "capacity.importNotes": "Maelezo ya kuingiza ({n})",

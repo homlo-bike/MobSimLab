@@ -26,12 +26,15 @@ export function ReplayPlayer({
   map,
   visuals,
   title,
+  startAt,
   children,
 }: {
   load: () => Promise<Replay>;
   map: MapLibreMap | null;
   visuals: VehicleVisuals;
   title?: string;
+  /** The time shown first, s after midnight (within the replay); its first frame when absent. */
+  startAt?: number;
   children?: ReactNode;
 }) {
   const { t } = useI18n();
@@ -48,13 +51,16 @@ export function ReplayPlayer({
       (r) => {
         if (!live) return;
         setReplay(r);
-        setTime(replaySpan(r)[0]);
+        const [a, b] = replaySpan(r);
+        setTime(startAt === undefined ? a : Math.min(b, Math.max(a, startAt)));
       },
       (e: unknown) => live && setFailed(message(e)),
     );
     return () => {
       live = false;
     };
+    // The time shown first is taken with each replay loaded, not when it changes on its own.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- taken with each replay loaded
   }, [load]);
 
   useEffect(() => {

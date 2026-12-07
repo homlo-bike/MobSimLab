@@ -9,6 +9,10 @@
  * - **Teleporting**: a vehicle that moves further between two frames than its speed allows.
  * - **Too fast**: a speed shown above the fastest the vehicle may go.
  * - **Collisions**: two moving vehicles of rail lines shown at the same place.
+ * - **Appearing or vanishing**: a vehicle missing from the map at some moment of the replay; every vehicle is
+ *   shown all along, parked in its depot when it is not out.
+ * - **Jumping on the map**: a vehicle shown further from where it was a moment before than its speed carries it,
+ *   where the player puts it (also into and out of its depot slot).
  *
  * Each check returns the problems it found, with the vehicle, the time and what was wrong, so a failing test
  * says where to look.
@@ -18,7 +22,7 @@ import type { Replay } from "../../src/features/road-sim/types";
 
 type LonLat = [number, number];
 
-export type ProblemKind = "offPath" | "teleport" | "tooFast" | "collision";
+export type ProblemKind = "offPath" | "teleport" | "tooFast" | "collision" | "appears" | "vanishes";
 
 export interface MovementProblem {
   kind: ProblemKind;
@@ -510,5 +514,78 @@ export function railReplayProblems(
         }
       }
     }
+  return out;
+}
+
+/** Purpose: the moments the map is checked at: every frame and `substeps` between two frames. */
+function moments(r: Replay, substeps: number): number[] {
+  const step = r.frame_s / Math.max(1, substeps);
+  const end = r.begin + (r.frames - 1) * r.frame_s;
+  const out: number[] = [];
+  for (let t = r.begin; t <= end + 1e-9; t += step) out.push(t);
+  return out;
+}
+
+/**
+ * Purpose: vehicles that appear or vanish on the map: every vehicle of the replay must be shown at every moment,
+ * between frames too. Output: the first problem of each vehicle.
+ */
+export function appearances(r: Replay, limits: MovementLimits = DEFAULT_LIMITS): MovementProblem[] {
+  const out: MovementProblem[] = [];
+  const reported = new Set<string>();
+  const ever = new Set<string>();
+  for (const t of moments(r, limits.substeps)) {
+    const shown = new Set(vehiclesAt(r, t).map((v) => v.id));
+    for (const v of r.vehicles) {
+      if (shown.has(v.id)) {
+        ever.add(v.id);
+        continue;
+      }
+      if (reported.has(v.id)) continue;
+      reported.add(v.id);
+      const kind = ever.has(v.id) ? "vanishes" : "appears";
+      out.push({
+        kind,
+        vehicle: v.id,
+        t,
+        detail: kind === "vanishes" ? "gone from the map" : "not on the map yet",
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Purpose: vehicles that jump on the map: further between two moments than their mode's fastest speed (or the
+ * faster speed shown, where higher) carries them (with `jumpSlackM`), where the player puts them, so the way
+ * into and out of a depot slot counts.
+ * Inputs: the replay, the fastest speed of each mode (`maxSpeedKmh`; other modes are not checked).
+ * Output: the first problem of each vehicle.
+ */
+export function mapJumps(r: Replay, limits: MovementLimits = DEFAULT_LIMITS): MovementProblem[] {
+  const out: MovementProblem[] = [];
+  const reported = new Set<string>();
+  const before = new Map<string, { at: LonLat; t: number; speed: number }>();
+  for (const t of moments(r, limits.substeps)) {
+    for (const v of vehiclesAt(r, t)) {
+      const max = limits.maxSpeedKmh[r.lines[v.line]?.mode ?? ""];
+      const prev = before.get(v.id);
+      before.set(v.id, { at: v.lonlat, t, speed: v.speed_kmh });
+      if (!prev || max === undefined || reported.has(v.id)) continue;
+      const d = metres(prev.at, v.lonlat);
+      // A vehicle may go faster than the mode's usual top where its route lets it (a motorway leg), as shown.
+      const top = Math.max(max, prev.speed, v.speed_kmh);
+      const allowed = (top / 3.6) * (t - prev.t) * 1.2 + limits.jumpSlackM;
+      if (d > allowed) {
+        reported.add(v.id);
+        out.push({
+          kind: "teleport",
+          vehicle: v.id,
+          t,
+          detail: `shown ${d.toFixed(0)} m from where it was ${(t - prev.t).toFixed(1)} s before (at most ${allowed.toFixed(0)} m)`,
+        });
+      }
+    }
+  }
   return out;
 }

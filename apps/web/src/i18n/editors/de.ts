@@ -1583,6 +1583,9 @@ export const editorsDe = {
   "capacity.replay.none": "Es gibt nichts wiederzugeben: Im Zeitraum ist keine Linie gefahren.",
   "capacity.replay.stopped":
     "Der Lauf wurde vorzeitig angehalten, daher stehen die Züge ab dann still: {why}",
+  "capacity.planned.title": "Fahrzeuge nach Plan",
+  "capacity.planned.note":
+    "Es ist noch kein Test gelaufen. Jedes Fahrzeug ist dort, wo der Fahrplan es vorsieht: im Depot abgestellt, in der Wendezeit wartend oder auf seiner Strecke. Züge fahren ohne Verspätungen, Busse mit dem üblichen Verkehr.",
   "capacity.summary":
     "{period} · {trips} Fahrten mit Reserven geplant · {out} Züge im Einsatz, {reserve} in Reserve",
   "capacity.importNotes": "Import-Hinweise ({n})",

@@ -1622,6 +1622,9 @@ export const editorsPl = {
     "Wszystkie narysowane linie poruszają się razem według jednego zegara. Pociągi jadą zgodnie z planem, bez losowych opóźnień; pojazdy linii ulicznych napotykają ruch z pierwszego przebiegu testu.",
   "capacity.replay.none": "Nie ma czego odtworzyć: w tym okresie nie kursowała żadna linia.",
   "capacity.replay.stopped": "Przebieg zatrzymał się wcześniej, więc od tego momentu pociągi stoją: {why}",
+  "capacity.planned.title": "Pojazdy według planu",
+  "capacity.planned.note":
+    "Nie uruchomiono jeszcze żadnego testu. Każdy pojazd jest tam, gdzie umieszcza go rozkład: w zajezdni, na postoju na pętli lub na trasie. Pociągi jadą bez opóźnień, pojazdy linii ulicznych w zwykłym ruchu.",
   "capacity.summary":
     "{period} · zaplanowane kursy z zapasem: {trips} · pociągi w ruchu: {out}, w rezerwie: {reserve}",
   "capacity.importNotes": "Uwagi importu ({n})",
