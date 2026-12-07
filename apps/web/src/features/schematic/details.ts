@@ -22,6 +22,7 @@ import {
 } from "../tables/railBuild";
 import { project, type Pt } from "./layout";
 import { distanceM, type SchematicLine, type SchematicNetwork, type SectionLevel } from "./lines";
+import { roundTripS } from "../railways/tripTime";
 
 /**
  * The ground along a line, sampled every `PROFILE_STEP_M` along the way it runs: distance from the first stop,
@@ -288,8 +289,7 @@ export function withRailDetails(
     if (!l.id.startsWith("rail:")) return l;
     const id = l.id.slice(5);
     const rep = build.reports[id];
-    const roundS =
-      rep && rep.outbound_s !== null && rep.return_s !== null ? rep.outbound_s + rep.return_s : null;
+    const roundS = rep ? roundTripS(rep) : null;
     // Along the track, as the timetable planner measured the line (what Tables and the costs show).
     const km = rep?.stations?.map((s) => s.km) ?? [];
     // A line without trips: the planner's length along the track between its stations (B078).
