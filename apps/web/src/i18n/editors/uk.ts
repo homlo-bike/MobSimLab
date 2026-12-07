@@ -468,6 +468,12 @@ export const editorsUk = {
   "street.reliabilityFacts":
     "{mixed} у загальному потоці на головних вулицях · {lanes} на смузі для автобусів",
   "street.reliabilityDelay": "близько {min} хв затримки через затори в часі руху в пік",
+  "street.junctionWaits": "Перехрестя",
+  "street.junctionSignals": "світлофори: {count}",
+  "street.junctionStops": "знаки STOP: {count}",
+  "street.junctionAllWay": "зупинки з усіх напрямків: {count}",
+  "street.junctionZebras": "пішохідні переходи: {count}",
+  "street.junctionWaitMin": "близько {min} хв очікування в часі руху",
   "street.inTrafficOn": "У потоці на: {streets}.",
   "street.directness": "Прямолінійність",
   "street.giveBusLane": "Дайте цим вулицям відокремлену від потоку смугу для автобусів на вкладці ГІС.",

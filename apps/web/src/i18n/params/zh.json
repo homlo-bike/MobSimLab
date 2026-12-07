@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "线路建议：绘制草案线路所需的每车时最少出行数",
     "analysis.suggest_trips_per_person": "无需求计算时的线路建议：居民每个工作日的机动化出行次数",
     "analysis.suggest_reach_m": "无需求计算时的线路建议：两地间出行降至约三分之一的距离",
-    "road.crossing_pedestrians_per_hour": "道路模拟:行人优先路口每小时通过人行横道的人数"
+    "road.crossing_pedestrians_per_hour": "道路模拟:行人优先路口每小时通过人行横道的人数",
+    "street.junction_wait_signals_s": "公交车在红绿灯处的预期等待时间,每经过一个路口",
+    "street.junction_wait_stop_s": "公交车从双向停车路口的次要道路驶来时在停车让行标志处的预期等待时间",
+    "street.junction_wait_all_way_stop_s": "公交车在全向停车路口的预期等待时间",
+    "street.junction_wait_zebra_s": "公交车在行人优先的斑马线前减速所损失的时间",
+    "street.zebra_person_hold_s": "斑马线上一个人让公交车停多久",
+    "street.mixed_traffic_signal_share": "主干道交通延误中属于红绿灯等待的比例"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

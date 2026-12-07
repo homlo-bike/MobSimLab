@@ -409,6 +409,12 @@ export const editorsYo = {
   "street.reliability": "Ìgbẹ́kẹ̀lé",
   "street.reliabilityFacts": "{mixed} nínú súnkẹrẹ-fàkẹrẹ òpópónà ńlá · {lanes} lórí ọ̀nà bọ́ọ̀sì",
   "street.reliabilityDelay": "nǹkan bí ìṣẹ́jú {min} nínú àkókò ìrìn jẹ́ ìdádúró súnkẹrẹ-fàkẹrẹ ní àkókò ìkọ̀lù",
+  "street.junctionWaits": "Àwọn oríta",
+  "street.junctionSignals": "iná ìrìnnà: {count}",
+  "street.junctionStops": "àmì DÚRÓ: {count}",
+  "street.junctionAllWay": "ìdúró gbogbo ẹ̀gbẹ́: {count}",
+  "street.junctionZebras": "ibi ìsọdá zebra: {count}",
+  "street.junctionWaitMin": "nǹkan bí ìṣẹ́jú {min} ìdúró nínú àkókò ìrìn",
   "street.inTrafficOn": "Nínú súnkẹrẹ-fàkẹrẹ lórí {streets}.",
   "street.directness": "Ìtààrà",
   "street.giveBusLane":

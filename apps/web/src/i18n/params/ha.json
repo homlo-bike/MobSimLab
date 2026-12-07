@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "Shawarwarin hanyoyi: mafi ƙarancin tafiye-tafiye a kowace awa-bas don a zana hanyar zane",
     "analysis.suggest_trips_per_person": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: tafiye-tafiyen mota na mazauni ɗaya a ranar aiki",
     "analysis.suggest_reach_m": "Shawarwarin hanyoyi ba tare da aikin buƙata ba: nisan da tafiye-tafiye tsakanin wurare biyu ke raguwa zuwa kusan kashi ɗaya cikin uku",
-    "road.crossing_pedestrians_per_hour": "Kwaikwayon hanya: mutane a awa da ke tsallaka mashigai a mahadar da masu tafiya a ƙafa ke da fifiko"
+    "road.crossing_pedestrians_per_hour": "Kwaikwayon hanya: mutane a awa da ke tsallaka mashigai a mahadar da masu tafiya a ƙafa ke da fifiko",
+    "street.junction_wait_signals_s": "Jiran da ake tsammani na bas a fitilun hanya, a kowace mahadar da ta wuce",
+    "street.junction_wait_stop_s": "Jiran da ake tsammani na bas a alamar TSAYA idan ta fito daga titin gefe na mahadar tsayawa ta bangarori biyu",
+    "street.junction_wait_all_way_stop_s": "Jiran da ake tsammani na bas a mahadar tsayawa daga kowane bangare",
+    "street.junction_wait_zebra_s": "Lokacin da bas ke rasawa yayin rage gudu don mashigar zebra inda masu tafiya a ƙafa ke da fifiko",
+    "street.zebra_person_hold_s": "Tsawon lokacin da mutum ɗaya a kan mashigar zebra ke riƙe bas",
+    "street.mixed_traffic_signal_share": "Kason jinkiri a cunkoson babban titi da ke zama jira a fitilu"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

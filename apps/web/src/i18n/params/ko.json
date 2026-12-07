@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "노선 제안: 노선 초안을 그리기 위한 버스-시간당 최소 통행",
     "analysis.suggest_trips_per_person": "수요 분석이 없을 때 노선 제안: 주민 1명의 평일 동력 통행 수",
     "analysis.suggest_reach_m": "수요 분석이 없을 때 노선 제안: 두 곳 사이 통행이 약 3분의 1로 줄어드는 거리",
-    "road.crossing_pedestrians_per_hour": "도로 시뮬레이션: 보행자 우선 교차로에서 시간당 횡단보도를 건너는 사람 수"
+    "road.crossing_pedestrians_per_hour": "도로 시뮬레이션: 보행자 우선 교차로에서 시간당 횡단보도를 건너는 사람 수",
+    "street.junction_wait_signals_s": "신호등에서 버스의 예상 대기 시간(통과하는 교차로마다)",
+    "street.junction_wait_stop_s": "양방향 정지 교차로의 부도로에서 올 때 정지 표지에서 버스의 예상 대기 시간",
+    "street.junction_wait_all_way_stop_s": "전방향 정지 교차로에서 버스의 예상 대기 시간",
+    "street.junction_wait_zebra_s": "보행자 우선 횡단보도 앞에서 감속하며 버스가 잃는 시간",
+    "street.zebra_person_hold_s": "횡단보도 위 한 사람이 버스를 붙잡아 두는 시간",
+    "street.mixed_traffic_signal_share": "간선도로 교통 지체 중 신호 대기의 비율"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

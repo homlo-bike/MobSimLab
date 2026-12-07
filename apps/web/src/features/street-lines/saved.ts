@@ -62,6 +62,8 @@ export interface RouteSurroundings {
   gates: string;
   /** Fingerprint of the railway topology for level crossings; "" without one. */
   crossings: string;
+  /** The junction setups of the GIS tab and the expected waits at junctions; absent in fingerprints before them. */
+  junctions?: string;
 }
 
 /** Purpose: the fingerprint of everything a line's route is worked out from. */

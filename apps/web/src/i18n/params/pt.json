@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "Sugestões de linhas: mínimo de viagens por hora-autocarro para desenhar uma linha esboçada",
     "analysis.suggest_trips_per_person": "Sugestões de linhas sem simulação de procura: viagens motorizadas de um residente por dia útil",
     "analysis.suggest_reach_m": "Sugestões de linhas sem simulação de procura: distância em que as viagens entre dois lugares caem para cerca de um terço",
-    "road.crossing_pedestrians_per_hour": "Simulação viária: pessoas por hora que atravessam as passadeiras de um cruzamento onde os peões têm prioridade"
+    "road.crossing_pedestrians_per_hour": "Simulação viária: pessoas por hora que atravessam as passadeiras de um cruzamento onde os peões têm prioridade",
+    "street.junction_wait_signals_s": "Espera prevista de um autocarro num semáforo, por cruzamento atravessado",
+    "street.junction_wait_stop_s": "Espera prevista de um autocarro num sinal de STOP vindo de uma rua secundária de um cruzamento com stop",
+    "street.junction_wait_all_way_stop_s": "Espera prevista de um autocarro num stop em todas as direções",
+    "street.junction_wait_zebra_s": "Tempo que um autocarro perde a abrandar diante de uma passadeira onde os peões têm prioridade",
+    "street.zebra_person_hold_s": "Quanto tempo uma pessoa numa passadeira retém um autocarro",
+    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

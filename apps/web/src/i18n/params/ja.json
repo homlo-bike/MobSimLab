@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "路線提案：路線案を描くためのバス1時間あたりの最少移動数",
     "analysis.suggest_trips_per_person": "需要計算なしの路線提案：住民1人の平日の動力付き移動回数",
     "analysis.suggest_reach_m": "需要計算なしの路線提案：2地点間の移動が約3分の1に減る距離",
-    "road.crossing_pedestrians_per_hour": "道路シミュレーション: 歩行者優先の交差点で横断歩道を渡る1時間あたりの人数"
+    "road.crossing_pedestrians_per_hour": "道路シミュレーション: 歩行者優先の交差点で横断歩道を渡る1時間あたりの人数",
+    "street.junction_wait_signals_s": "信号でのバスの予想待ち時間(通過する交差点ごと)",
+    "street.junction_wait_stop_s": "二方向一時停止の交差点で従道路から来たバスの一時停止標識での予想待ち時間",
+    "street.junction_wait_all_way_stop_s": "全方向一時停止の交差点でのバスの予想待ち時間",
+    "street.junction_wait_zebra_s": "歩行者優先の横断歩道の手前で減速してバスが失う時間",
+    "street.zebra_person_hold_s": "横断歩道上の1人がバスを止める時間",
+    "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

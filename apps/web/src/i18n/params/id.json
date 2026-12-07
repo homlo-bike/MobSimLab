@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "Saran trayek: perjalanan paling sedikit per jam-bus agar trayek draf digambar",
     "analysis.suggest_trips_per_person": "Saran trayek tanpa simulasi permintaan: perjalanan bermotor seorang penduduk per hari kerja",
     "analysis.suggest_reach_m": "Saran trayek tanpa simulasi permintaan: jarak di mana perjalanan antara dua tempat turun menjadi sekitar sepertiga",
-    "road.crossing_pedestrians_per_hour": "Simulasi jalan: orang per jam yang menyeberang di persimpangan tempat pejalan kaki didahulukan"
+    "road.crossing_pedestrians_per_hour": "Simulasi jalan: orang per jam yang menyeberang di persimpangan tempat pejalan kaki didahulukan",
+    "street.junction_wait_signals_s": "Waktu tunggu yang diharapkan sebuah bus di lampu lalu lintas, per persimpangan yang dilewati",
+    "street.junction_wait_stop_s": "Waktu tunggu yang diharapkan sebuah bus di rambu STOP saat datang dari jalan samping persimpangan berhenti dua arah",
+    "street.junction_wait_all_way_stop_s": "Waktu tunggu yang diharapkan sebuah bus di persimpangan berhenti semua arah",
+    "street.junction_wait_zebra_s": "Waktu yang hilang saat bus melambat untuk zebra cross tempat pejalan kaki didahulukan",
+    "street.zebra_person_hold_s": "Berapa lama satu orang di zebra cross menahan sebuah bus",
+    "street.mixed_traffic_signal_share": "Bagian tundaan dalam lalu lintas jalan utama yang berupa menunggu di lampu"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

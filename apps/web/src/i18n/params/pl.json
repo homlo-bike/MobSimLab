@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "Propozycje linii: najmniej podróży na autobusogodzinę, by szkicowana linia została narysowana",
     "analysis.suggest_trips_per_person": "Propozycje linii bez przebiegu popytu: podróże zmotoryzowane mieszkańca w dzień roboczy",
     "analysis.suggest_reach_m": "Propozycje linii bez przebiegu popytu: odległość, na której podróże między dwoma miejscami spadają do około jednej trzeciej",
-    "road.crossing_pedestrians_per_hour": "Symulacja drogowa: osoby na godzinę przechodzące przez przejścia skrzyżowania, na którym piesi mają pierwszeństwo"
+    "road.crossing_pedestrians_per_hour": "Symulacja drogowa: osoby na godzinę przechodzące przez przejścia skrzyżowania, na którym piesi mają pierwszeństwo",
+    "street.junction_wait_signals_s": "Oczekiwany czas oczekiwania autobusu na sygnalizacji świetlnej, na każde mijane skrzyżowanie",
+    "street.junction_wait_stop_s": "Oczekiwany czas oczekiwania autobusu przy znaku STOP, gdy jedzie z bocznej ulicy skrzyżowania ze stopem",
+    "street.junction_wait_all_way_stop_s": "Oczekiwany czas oczekiwania autobusu na skrzyżowaniu ze stopem ze wszystkich kierunków",
+    "street.junction_wait_zebra_s": "Czas, który autobus traci, zwalniając przed przejściem dla pieszych z pierwszeństwem pieszych",
+    "street.zebra_person_hold_s": "Jak długo jedna osoba na przejściu dla pieszych zatrzymuje autobus",
+    "street.mixed_traffic_signal_share": "Część opóźnienia w ruchu na drodze głównej, która jest czekaniem na sygnalizacji"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "Gợi ý tuyến: số chuyến đi tối thiểu mỗi xe-giờ để vẽ một tuyến phác thảo",
     "analysis.suggest_trips_per_person": "Gợi ý tuyến khi không có lần chạy nhu cầu: số chuyến đi cơ giới của một cư dân mỗi ngày thường",
     "analysis.suggest_reach_m": "Gợi ý tuyến khi không có lần chạy nhu cầu: khoảng cách mà chuyến đi giữa hai nơi giảm còn khoảng một phần ba",
-    "road.crossing_pedestrians_per_hour": "Mô phỏng đường bộ: số người mỗi giờ đi qua lối qua đường tại nút giao ưu tiên người đi bộ"
+    "road.crossing_pedestrians_per_hour": "Mô phỏng đường bộ: số người mỗi giờ đi qua lối qua đường tại nút giao ưu tiên người đi bộ",
+    "street.junction_wait_signals_s": "Thời gian chờ dự kiến của xe buýt ở đèn tín hiệu, cho mỗi nút giao đi qua",
+    "street.junction_wait_stop_s": "Thời gian chờ dự kiến của xe buýt ở biển STOP khi đi từ đường phụ của nút giao dừng hai hướng",
+    "street.junction_wait_all_way_stop_s": "Thời gian chờ dự kiến của xe buýt ở nút giao dừng mọi hướng",
+    "street.junction_wait_zebra_s": "Thời gian xe buýt mất khi giảm tốc trước vạch qua đường nơi người đi bộ được ưu tiên",
+    "street.zebra_person_hold_s": "Một người trên vạch qua đường giữ xe buýt lại bao lâu",
+    "street.mixed_traffic_signal_share": "Phần trễ trong dòng xe của đường chính là chờ đèn tín hiệu"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

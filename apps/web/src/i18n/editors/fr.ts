@@ -442,6 +442,12 @@ export const editorsFr = {
   "street.reliabilityFacts": "{mixed} dans la circulation des axes principaux · {lanes} en couloir bus",
   "street.reliabilityDelay":
     "environ {min} min du temps de parcours sont du retard dû à la circulation en pointe",
+  "street.junctionWaits": "Carrefours",
+  "street.junctionSignals": "feux : {count}",
+  "street.junctionStops": "stops : {count}",
+  "street.junctionAllWay": "stops toutes directions : {count}",
+  "street.junctionZebras": "passages piétons : {count}",
+  "street.junctionWaitMin": "environ {min} min d’attente dans le temps de parcours",
   "street.directness": "Rectitude",
   "street.inTrafficOn": "Dans la circulation sur {streets}.",
   "street.giveBusLane": "Donnez à ces rues un couloir bus séparé de la circulation, dans l’onglet SIG.",

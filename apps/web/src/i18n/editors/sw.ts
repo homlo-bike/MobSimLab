@@ -429,6 +429,12 @@ export const editorsSw = {
   "street.reliabilityFacts": "{mixed} katika msongamano wa barabara kuu · {lanes} kwenye njia za basi",
   "street.reliabilityDelay":
     "takriban dakika {min} za muda wa safari ni ucheleweshaji wa msongamano wakati wa kilele",
+  "street.junctionWaits": "Makutano",
+  "street.junctionSignals": "taa za barabarani: {count}",
+  "street.junctionStops": "alama za SIMAMA: {count}",
+  "street.junctionAllWay": "vituo vya kusimama pande zote: {count}",
+  "street.junctionZebras": "vivuko vya pundamilia: {count}",
+  "street.junctionWaitMin": "takriban dakika {min} za kusubiri katika muda wa safari",
   "street.directness": "Unyoofu",
   "street.inTrafficOn": "Katika msongamano kwenye {streets}.",
   "street.giveBusLane":

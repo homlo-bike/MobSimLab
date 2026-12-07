@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "የመስመር ጥቆማዎች፦ የረቂቅ መስመር እንዲሳል በአውቶቡስ-ሰዓት ዝቅተኛ ጉዞዎች",
     "analysis.suggest_trips_per_person": "የፍላጎት ሩጫ ሳይኖር የመስመር ጥቆማዎች፦ የአንድ ነዋሪ በሥራ ቀን የሞተር ጉዞዎች",
     "analysis.suggest_reach_m": "የፍላጎት ሩጫ ሳይኖር የመስመር ጥቆማዎች፦ በሁለት ቦታዎች መካከል ያሉ ጉዞዎች ወደ ሲሶ ገደማ የሚቀንሱበት ርቀት",
-    "road.crossing_pedestrians_per_hour": "የመንገድ ማስመሰያ፦ እግረኞች ቅድሚያ ባላቸው መገናኛ መሻገሪያዎችን በሰዓት የሚሻገሩ ሰዎች"
+    "road.crossing_pedestrians_per_hour": "የመንገድ ማስመሰያ፦ እግረኞች ቅድሚያ ባላቸው መገናኛ መሻገሪያዎችን በሰዓት የሚሻገሩ ሰዎች",
+    "street.junction_wait_signals_s": "አውቶቡስ በትራፊክ መብራት የሚጠበቀው የመቆያ ጊዜ፣ በሚያልፈው በእያንዳንዱ መገናኛ",
+    "street.junction_wait_stop_s": "አውቶቡስ ባለሁለት አቅጣጫ ቁም መገናኛ ካለ የጎን መንገድ ሲመጣ በቁም ምልክት የሚጠበቀው የመቆያ ጊዜ",
+    "street.junction_wait_all_way_stop_s": "አውቶቡስ ከሁሉም አቅጣጫ ቁም ባለበት መገናኛ የሚጠበቀው የመቆያ ጊዜ",
+    "street.junction_wait_zebra_s": "እግረኞች ቅድሚያ ባላቸው መሻገሪያ ፊት ፍጥነት ሲቀንስ አውቶቡስ የሚያጣው ጊዜ",
+    "street.zebra_person_hold_s": "በመሻገሪያ ላይ ያለ አንድ ሰው አውቶቡስን ለምን ያህል ጊዜ ያቆማል",
+    "street.mixed_traffic_signal_share": "በዋና መንገድ ትራፊክ ውስጥ ካለው መዘግየት በመብራት ላይ መጠበቅ የሆነው ድርሻ"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

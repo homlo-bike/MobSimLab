@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "Aro ụzọ: njem kacha nta kwa elekere-ụgbọ ka e see ụzọ nwa oge",
     "analysis.suggest_trips_per_person": "Aro ụzọ na-enweghị ọrụ ọchịchọ: njem moto otu onye bi n'ebe ahụ n'ụbọchị ọrụ",
     "analysis.suggest_reach_m": "Aro ụzọ na-enweghị ọrụ ọchịchọ: anya ebe njem n'etiti ebe abụọ na-ebelata ruo ihe dị ka otu ụzọ n'ụzọ atọ",
-    "road.crossing_pedestrians_per_hour": "Ihe ngosi okporo ụzọ: mmadụ kwa awa na-agafe ebe ngafe n’nkwụsị ebe ndị na-eji ụkwụ nwere ikike mbụ"
+    "road.crossing_pedestrians_per_hour": "Ihe ngosi okporo ụzọ: mmadụ kwa awa na-agafe ebe ngafe n’nkwụsị ebe ndị na-eji ụkwụ nwere ikike mbụ",
+    "street.junction_wait_signals_s": "Nchere a tụrụ anya nke bọs n'ọkụ okporo ụzọ, n'nkwụsị ọ bụla ọ gafere",
+    "street.junction_wait_stop_s": "Nchere a tụrụ anya nke bọs n'akara KWỤSỊ mgbe o si n'okporo ụzọ dị n'akụkụ nke nkwụsị nwere nkwụsị abụọ",
+    "street.junction_wait_all_way_stop_s": "Nchere a tụrụ anya nke bọs n'nkwụsị ebe a na-akwụsị n'akụkụ niile",
+    "street.junction_wait_zebra_s": "Oge bọs na-efunahụ mgbe ọ na-ebelata ọsọ n'ihu ebe ngafe zebra ebe ndị na-eji ụkwụ na-ebu ụzọ",
+    "street.zebra_person_hold_s": "Ogologo oge otu onye nọ n'ebe ngafe zebra na-ejide bọs",
+    "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

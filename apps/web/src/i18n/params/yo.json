@@ -695,7 +695,13 @@
     "analysis.suggest_min_trips_per_bus_hour": "Àbá ọ̀nà: ìrìn-àjò tó kéré jù ní wákàtí-bọ́ọ̀sì kí a tó ya ọ̀nà àkọsílẹ̀",
     "analysis.suggest_trips_per_person": "Àbá ọ̀nà láìsí ìṣiṣẹ́ ìbéèrè: ìrìn-àjò ọkọ̀ olùgbé kan ní ọjọ́ iṣẹ́",
     "analysis.suggest_reach_m": "Àbá ọ̀nà láìsí ìṣiṣẹ́ ìbéèrè: ìjìnnà tí ìrìn-àjò láàárín ibi méjì fi dín kù sí bí ìdá mẹ́ta",
-    "road.crossing_pedestrians_per_hour": "Àfarawé ọ̀nà: ènìyàn ní wákàtí kan tó ń sọdá ní oríta tí àwọn arìnrìn-àjò ní àṣẹ"
+    "road.crossing_pedestrians_per_hour": "Àfarawé ọ̀nà: ènìyàn ní wákàtí kan tó ń sọdá ní oríta tí àwọn arìnrìn-àjò ní àṣẹ",
+    "street.junction_wait_signals_s": "Ìdúró tí a retí fún bọ́ọ̀sì ní iná ìrìnnà, ní oríta kọ̀ọ̀kan tó bá kọjá",
+    "street.junction_wait_stop_s": "Ìdúró tí a retí fún bọ́ọ̀sì ní àmì DÚRÓ nígbà tó ń bọ̀ láti òpópónà ẹ̀gbẹ́ ti oríta ìdúró ẹ̀gbẹ́ méjì",
+    "street.junction_wait_all_way_stop_s": "Ìdúró tí a retí fún bọ́ọ̀sì ní oríta ìdúró gbogbo ẹ̀gbẹ́",
+    "street.junction_wait_zebra_s": "Àkókò tí bọ́ọ̀sì ń pàdánù nígbà tó ń dín eré kù fún ibi ìsọdá zebra tí àwọn arìnrìn-àjò ti ń ṣáájú",
+    "street.zebra_person_hold_s": "Bí ẹnì kan lórí ibi ìsọdá zebra ṣe ń dá bọ́ọ̀sì dúró pẹ́ tó",
+    "street.mixed_traffic_signal_share": "Ìpín ìdádúró nínú ìrìnnà òpópónà ńlá tó jẹ́ ìdúró ní iná"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

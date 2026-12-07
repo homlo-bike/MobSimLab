@@ -49,7 +49,8 @@ import {
   lineVehicle,
 } from "../depots/model";
 import type { SavedDepot } from "../depots/types";
-import type { StreetSetup } from "../street-setup/types";
+import type { JunctionSetup, StreetSetup } from "../street-setup/types";
+import { DEFAULT_DELAYS } from "../street-setup/model";
 import { basemapLabels, featuresFromLabels, preferTransitKind } from "../naming/labels";
 import {
   describeChoice,
@@ -65,6 +66,8 @@ import type {
   DelayShares,
   DepotTripView,
   EngineLoader,
+  JunctionTiming,
+  JunctionWaits,
   LineView,
   LonLat,
   PointKind,
@@ -131,6 +134,7 @@ function stopPlaces(view: LineView): NamedPlace[] {
 }
 
 const NO_SETUPS: readonly StreetSetup[] = [];
+const NO_JUNCTIONS: readonly JunctionSetup[] = [];
 const NO_LINES: readonly SavedStreetLine[] = [];
 const NO_DEPOTS: readonly SavedDepot[] = [];
 /** The map layer of the project's depots (OtherModesLayer), which a click with the select or add tool picks from. */
@@ -164,6 +168,10 @@ interface Props {
   streetSetups?: readonly StreetSetup[];
   /** The project's delays in traffic (Project preferences); the library's when absent. */
   delays?: DelayShares | null;
+  /** The GIS tab's junction setups: lights, stop signs and priority crossings on the line add their waits. */
+  junctions?: readonly JunctionSetup[];
+  /** The expected waits at junctions (Project preferences, else the library's); absent: no junction waits. */
+  junctionTiming?: JunctionTiming | null;
   /**
    * The line saved with the project. Its saved route shows as it is and is routed again only when the planner
    * changes the line or recalculates an out-of-date route (a line saved before routes had a fingerprint is
@@ -215,6 +223,8 @@ export function StreetLineEditor({
   projectRules,
   streetSetups = NO_SETUPS,
   delays = null,
+  junctions = NO_JUNCTIONS,
+  junctionTiming = null,
   initial = null,
   onSave,
   defaultName,
@@ -305,7 +315,20 @@ export function StreetLineEditor({
   const sharedDepot = depotId ? (depots.find((d) => d.id === depotId) ?? null) : null;
   const gatesKey = depotId ? (sharedDepot ? JSON.stringify(depotGates(sharedDepot)) : "gone") : "";
   const setupsJson = JSON.stringify(streetSetups);
-  const delaysJson = delays ? JSON.stringify(delays) : "";
+  // Lights are counted per junction, so their share of the traffic delay comes out of the main roads' delay.
+  const lineDelays =
+    junctionTiming && (delays || junctionTiming.signal_share > 0)
+      ? {
+          ...(delays ?? DEFAULT_DELAYS),
+          mixed_traffic:
+            (delays ?? DEFAULT_DELAYS).mixed_traffic *
+            (1 - Math.min(1, Math.max(0, junctionTiming.signal_share))),
+        }
+      : delays;
+  const delaysJson = lineDelays ? JSON.stringify(lineDelays) : "";
+  const junctionsJson = JSON.stringify(junctions);
+  const waitsJson = junctionTiming ? JSON.stringify(junctionTiming.waits) : "";
+  const junctionsKey = waitsJson ? `${junctionsJson}|${waitsJson}` : "";
   const topologyText = railTopology ? JSON.stringify(railTopology) : "";
   const crossingsKey = useMemo(() => (topologyText ? hashText(topologyText) : ""), [topologyText]);
   const projectRulesKey = JSON.stringify(projectRules ?? {});
@@ -330,7 +353,13 @@ export function StreetLineEditor({
               ),
             },
           },
-          { setups: setupsJson, delays: delaysJson, gates: gatesKey, crossings: crossingsKey },
+          {
+            setups: setupsJson,
+            delays: delaysJson,
+            gates: gatesKey,
+            crossings: crossingsKey,
+            ...(junctionsKey ? { junctions: junctionsKey } : {}),
+          },
         ) !== savedRoute0.routedWith
       : false;
 
@@ -573,6 +602,17 @@ export function StreetLineEditor({
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
   }, [delaysJson, profile !== null, run]);
+
+  // Junctions from the GIS tab and the waits at them: lights, stop signs and zebras on the line add to its times.
+  useEffect(() => {
+    if (!profile || !junctionsKey) return;
+    applied.current.junctions = junctionsKey;
+    run((e) => {
+      if (e.setJunctionWaits) e.setJunctionWaits(JSON.parse(waitsJson) as JunctionWaits);
+      return e.setJunctions ? e.setJunctions(JSON.parse(junctionsJson) as JunctionSetup[]) : e.view();
+    }, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the profile first exists, not on each change of it
+  }, [junctionsKey, profile !== null, run]);
 
   // Streets: load the tiles on screen whenever the map stops moving, then rebuild once per batch.
   const tiles = useRef(new Set<string>());

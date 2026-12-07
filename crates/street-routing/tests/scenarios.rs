@@ -1223,3 +1223,95 @@ fn the_route_swings_to_the_kerb_at_a_curbside_stop_and_into_a_bay() {
     // The waiting area moves back behind the recess.
     assert!(half(&line) >= kerb + 2.9);
 }
+
+/// The grid with Row 0 a primary road, lights at its junction with Col 1 (node 2) and a STOP sign on its
+/// junction with Col 2 (node 3), and a bus line along Row 0 from x = 100 to x = 500 and back.
+fn junction_town(setups: &[street_routing::junctions::JunctionSetup]) -> (RoadGraph, StreetLine) {
+    let mut o = Osm::new();
+    for r in 0..4 {
+        for c in 0..4 {
+            let id = 10 * r + c + 1;
+            let tags: &[(&str, &str)] = match id {
+                2 => &[("highway", "traffic_signals")],
+                3 => &[("highway", "stop")],
+                _ => &[],
+            };
+            o.node(id, c as f64 * 200.0, r as f64 * 200.0, tags);
+        }
+    }
+    for r in 0..4 {
+        let ids: Vec<i64> = (0..4).map(|c| 10 * r + c + 1).collect();
+        let class = if r == 0 { "primary" } else { "residential" };
+        o.way(&ids, &[("highway", class)]);
+    }
+    for c in 0..4 {
+        let ids: Vec<i64> = (0..4).map(|r| 10 * r + c + 1).collect();
+        o.way(&ids, &[("highway", "residential")]);
+    }
+    let xml = format!(r#"<osm version="0.6">{}{}</osm>"#, o.nodes, o.ways);
+    let mut data = parse_osm_xml(&xml).unwrap();
+    street_routing::junctions::apply_junction_setups(&mut data, setups);
+    let g = RoadGraph::from_osm(&data).unwrap();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 100.0, -5.0, PointKind::Stop);
+    add(&mut line, &g, 500.0, -5.0, PointKind::Stop);
+    (g, line)
+}
+
+#[test]
+fn junctions_on_the_route_add_their_expected_wait_to_running_time() {
+    use street_routing::junctions::{JunctionSetup, JunctionWaits};
+    let w = JunctionWaits::default();
+    let (g, line) = junction_town(&[]);
+    let v = line.view(&g);
+    let leg = &v.legs[0];
+    // The lights wait; the main road goes through the STOP sign of the side streets.
+    assert_eq!(
+        (leg.junction_waits.signals, leg.junction_waits.stops),
+        (1, 0)
+    );
+    assert!((leg.junction_waits.wait_s - w.signals_s).abs() < 1e-9);
+    // Over the circuit, the waits are in the running time.
+    let n = v.junction_waits.signals as f64;
+    assert!(n >= 1.0);
+    let mut plain = line.clone();
+    plain.junction_waits = JunctionWaits {
+        signals_s: 0.0,
+        ..w
+    };
+    assert!((v.time_s - plain.view(&g).time_s - n * w.signals_s).abs() < 1e-6);
+
+    // The planner takes the lights away and gives that junction zebras with 300 people an hour, and makes
+    // the other an all-way stop.
+    let (g, line) = junction_town(&[
+        JunctionSetup {
+            nodes: vec![2],
+            control: Some("none".into()),
+            priority_crossings: Some(true),
+            pedestrians_per_hour: Some(300.0),
+            ..Default::default()
+        },
+        JunctionSetup {
+            nodes: vec![3],
+            control: Some("all_way_stop".into()),
+            ..Default::default()
+        },
+    ]);
+    let j = line.view(&g).legs[0].junction_waits;
+    assert_eq!(
+        (j.signals, j.zebras, j.all_way_stops, j.stops),
+        (0, 1, 1, 0)
+    );
+    let want = w.zebra_wait_s(300.0) + w.all_way_stop_s;
+    assert!((j.wait_s - want).abs() < 1e-9, "{j:?}");
+
+    // A two-way stop whose main road is Col 2 (way 1007): the bus on Row 0 stops there.
+    let (g, line) = junction_town(&[JunctionSetup {
+        nodes: vec![3],
+        control: Some("two_way_stop".into()),
+        main: Some(vec![1007]),
+        ..Default::default()
+    }]);
+    let j = line.view(&g).legs[0].junction_waits;
+    assert_eq!((j.signals, j.stops), (1, 1));
+}

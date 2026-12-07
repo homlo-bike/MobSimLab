@@ -443,6 +443,12 @@ export const editorsTa = {
   "street.reliability": "நம்பகத்தன்மை",
   "street.reliabilityFacts": "{mixed} முக்கியச் சாலை நெரிசலில் · {lanes} பேருந்துப் பாதைகளில்",
   "street.reliabilityDelay": "நெரிசல் நேரத்தில் பயண நேரத்தில் சுமார் {min} நிமிட நெரிசல் தாமதம்",
+  "street.junctionWaits": "சந்திப்புகள்",
+  "street.junctionSignals": "போக்குவரத்து விளக்குகள்: {count}",
+  "street.junctionStops": "STOP அடையாளங்கள்: {count}",
+  "street.junctionAllWay": "அனைத்து திசை நிறுத்தங்கள்: {count}",
+  "street.junctionZebras": "வரிக்குதிரைக் கடவைகள்: {count}",
+  "street.junctionWaitMin": "பயண நேரத்தில் சுமார் {min} நிமிடக் காத்திருப்பு",
   "street.inTrafficOn": "{streets} இல் நெரிசலில்.",
   "street.directness": "நேர்த்தன்மை",
   "street.giveBusLane":

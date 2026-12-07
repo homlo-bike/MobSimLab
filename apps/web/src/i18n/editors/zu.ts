@@ -440,6 +440,12 @@ export const editorsZu = {
   "street.reliabilityFacts": "{mixed} esiminyaminyeni somgwaqo omkhulu · {lanes} emizileni yamabhasi",
   "street.reliabilityDelay":
     "cishe imizuzu engu-{min} yesikhathi sohambo ukubambezeleka kwesiminyaminya ngesikhathi esiphezulu",
+  "street.junctionWaits": "Izimpambanomgwaqo",
+  "street.junctionSignals": "amarobhothi: {count}",
+  "street.junctionStops": "izimpawu ze-STOP: {count}",
+  "street.junctionAllWay": "ukuma kuzo zonke izinhlangothi: {count}",
+  "street.junctionZebras": "izindawo zokuwela: {count}",
+  "street.junctionWaitMin": "cishe imizuzu engu-{min} yokulinda esikhathini sohambo",
   "street.directness": "Ukuqonda",
   "street.inTrafficOn": "Esiminyaminyeni ku-{streets}.",
   "street.giveBusLane": "Nikeza le migwaqo umzila webhasi, ohlukaniswe nesiminyaminya, kuthebhu ye-GIS.",
