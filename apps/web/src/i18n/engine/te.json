@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 స్విచ్: దాని ముందు {extent} నుండి తర్వాత {extent} వరకు తాకిడి శబ్దం {db} dB",
   "noise.check.switch_slow": "{count} స్విచ్‌లు: {speed} కి.మీ/గం కంటే తక్కువ వేగంలో తాకిడి శబ్దం లేదు (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 స్విచ్: {speed} కి.మీ/గం కంటే తక్కువ వేగంలో తాకిడి శబ్దం లేదు (CNOSSOS-EU)",
-  "noise.check.underground": "{length} భూగర్భంలో: ఉపరితలం వద్ద శబ్దం లేదు; సొరంగ ద్వారాలు ఇంకా మోడల్ చేయబడలేదు",
+  "noise.check.underground": "{length} భూగర్భంలో: సొరంగ ద్వారాల వద్ద తప్ప ఉపరితలం వద్ద శబ్దం లేదు; ద్వారాలు సొరంగం లోపలి అంచనా శబ్ద స్థాయి నుండి శబ్దాన్ని వెదజల్లుతాయి (ISO 12354-4)",
   "osm.highway.bridleway": "గుర్రపు దారి",
   "osm.highway.busway": "బస్‌వే",
   "osm.highway.cycleway": "సైకిల్ దారి",

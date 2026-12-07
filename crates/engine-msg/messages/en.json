@@ -93,7 +93,7 @@
   "noise.check.switch_impact_one": "1 switch: impact noise {db} dB from {extent} before to {extent} after each",
   "noise.check.switch_slow": "{count} switches: no impact noise below {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 switch: no impact noise below {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} underground: no noise at the surface; tunnel portals are not modelled yet",
+  "noise.check.underground": "{length} underground: no noise at the surface except at the tunnel portals, which radiate from an estimated sound level inside the tunnel (ISO 12354-4)",
   "osm.highway.bridleway": "bridleway",
   "osm.highway.busway": "busway",
   "osm.highway.cycleway": "cycleway",

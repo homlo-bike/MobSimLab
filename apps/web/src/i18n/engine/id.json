@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 wesel: kebisingan benturan {db} dB dari {extent} sebelum hingga {extent} sesudahnya",
   "noise.check.switch_slow": "{count} wesel: tidak ada kebisingan benturan di bawah {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 wesel: tidak ada kebisingan benturan di bawah {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} bawah tanah: tidak ada kebisingan di permukaan; portal terowongan belum dimodelkan",
+  "noise.check.underground": "{length} bawah tanah: tidak ada kebisingan di permukaan kecuali di portal terowongan, yang memancarkan bunyi dari perkiraan tingkat bunyi di dalam terowongan (ISO 12354-4)",
   "osm.highway.bridleway": "jalur kuda",
   "osm.highway.busway": "jalur bus",
   "osm.highway.cycleway": "jalur sepeda",

@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 سوئچ: اس سے {extent} پہلے سے {extent} بعد تک ضربی شور {db} dB",
   "noise.check.switch_slow": "{count} سوئچ: {speed} km/h سے کم پر کوئی ضربی شور نہیں (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 سوئچ: {speed} km/h سے کم پر کوئی ضربی شور نہیں (CNOSSOS-EU)",
-  "noise.check.underground": "{length} زیر زمین: سطح پر کوئی شور نہیں؛ سرنگ کے دہانے ابھی ماڈل نہیں کیے جاتے",
+  "noise.check.underground": "{length} زیر زمین: سرنگ کے دہانوں کے سوا سطح پر کوئی شور نہیں؛ دہانے سرنگ کے اندر کی تخمینی آواز کی سطح سے شور پھیلاتے ہیں (ISO 12354-4)",
   "osm.highway.bridleway": "گھڑ سواری کا راستہ",
   "osm.highway.busway": "بس وے",
   "osm.highway.cycleway": "سائیکل راستہ",

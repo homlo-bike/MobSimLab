@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "분기기 1대: 앞 {extent}부터 뒤 {extent}까지 충격 소음 {db} dB",
   "noise.check.switch_slow": "분기기 {count}대: {speed} km/h 미만에서는 충격 소음 없음(CNOSSOS-EU)",
   "noise.check.switch_slow_one": "분기기 1대: {speed} km/h 미만에서는 충격 소음 없음(CNOSSOS-EU)",
-  "noise.check.underground": "지하 {length}: 지표 소음 없음. 터널 입구는 아직 모형화하지 않음",
+  "noise.check.underground": "지하 {length}: 터널 입구를 제외하면 지표 소음 없음. 입구는 터널 안의 추정 음압 레벨로 소음을 방사함 (ISO 12354-4)",
   "osm.highway.bridleway": "승마로",
   "osm.highway.busway": "버스 전용 도로",
   "osm.highway.cycleway": "자전거도로",

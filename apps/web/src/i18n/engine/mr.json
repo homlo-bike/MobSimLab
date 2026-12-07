@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 स्विच: त्याच्या {extent} आधीपासून {extent} नंतरपर्यंत आघात आवाज {db} dB",
   "noise.check.switch_slow": "{count} स्विच: {speed} किप्रता पेक्षा कमी वेगावर आघात आवाज नाही (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 स्विच: {speed} किप्रता पेक्षा कमी वेगावर आघात आवाज नाही (CNOSSOS-EU)",
-  "noise.check.underground": "{length} भूमिगत: पृष्ठभागावर आवाज नाही; बोगद्यांची तोंडे अजून मॉडेल केलेली नाहीत",
+  "noise.check.underground": "{length} भूमिगत: बोगद्यांच्या तोंडांखेरीज पृष्ठभागावर आवाज नाही; तोंडे बोगद्यातील अंदाजित ध्वनी पातळीवरून आवाज पसरवतात (ISO 12354-4)",
   "osm.highway.bridleway": "घोडेस्वार मार्ग",
   "osm.highway.busway": "बसवे",
   "osm.highway.cycleway": "सायकल मार्ग",

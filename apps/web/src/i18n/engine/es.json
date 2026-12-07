@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 desvío: ruido de impacto {db} dB desde {extent} antes hasta {extent} después",
   "noise.check.switch_slow": "{count} desvíos: sin ruido de impacto por debajo de {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 desvío: sin ruido de impacto por debajo de {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} subterráneos: sin ruido en superficie; las bocas de túnel aún no se modelan",
+  "noise.check.underground": "{length} subterráneos: sin ruido en superficie salvo en las bocas de túnel, que irradian a partir de un nivel sonoro estimado dentro del túnel (ISO 12354-4)",
   "osm.highway.bridleway": "camino de herradura",
   "osm.highway.busway": "plataforma de autobús",
   "osm.highway.cycleway": "carril bici",

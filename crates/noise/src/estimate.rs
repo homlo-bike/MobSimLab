@@ -26,6 +26,9 @@ const ELEMENT_M: f64 = 10.0;
 /// Ferry vessel types (`ferry/<vessel_type>`) whose sound power under way is still a placeholder: the Livorno
 /// value is for large seagoing ferries (plugins/noise/assumptions/parameters.yaml).
 const SMALL_FERRIES: [&str; 3] = ["ferry/monohull", "ferry/catamaran", "ferry/hydrofoil"];
+/// Height of a tunnel portal's substitute point source over the opening height: ISO 12354-4:2017
+/// 4.2 puts the point source of a vertical segment at half its width and 2/3 of its height.
+const PORTAL_SOURCE_HEIGHT: f64 = 2.0 / 3.0;
 /// Spacing of the band probes along a line, m.
 const PROBE_STEP_M: f64 = 20.0;
 /// Distance from which paired elements stand for their two halves on the screened map, m.
@@ -158,6 +161,24 @@ pub struct PointSourceInput {
 /// Speeds the Livorno ferry pass-bys covered, m/s (Nastasi et al. 2020, §2: 4.8–9.3 kn): the speed
 /// correction is not extrapolated beyond them.
 const FERRY_MEASURED_SPEED_MS: (f64, f64) = (2.5, 4.8);
+
+/// Purpose: how a tunnel portal's sound power follows from the sound power per metre of the line
+/// inside, per variant (low, central, high), and the height of its point source, m.
+/// The factor is 10^(C_d / 10) 4 S / (alpha P) for an opening of S = w h and walls of perimeter
+/// P = 2 (w + h) with mean absorption coefficient alpha (ISO 12354-4:2017 formula 4, with the
+/// diffuse-field level inside). More absorption is quieter, so the low variant takes the high alpha.
+fn portal_gain(lib: &Library, mode: Mode) -> ([f64; 3], f64) {
+    let m = Some(mode);
+    let w = lib.range("noise.tunnel_opening_width_m", m);
+    let h = lib.range("noise.tunnel_opening_height_m", m);
+    let alpha = lib.range("noise.tunnel_wall_absorption", m);
+    let cd = lib.range("noise.tunnel_diffusivity_db", m);
+    let gain = std::array::from_fn(|v| {
+        let (w, h, alpha) = (w[v].max(0.1), h[v].max(0.1), alpha[2 - v].clamp(0.01, 1.0));
+        pow10(cd[v]) * 4.0 * w * h / (alpha * 2.0 * (w + h))
+    });
+    (gain, PORTAL_SOURCE_HEIGHT * h[1].max(0.1))
+}
 
 /// Purpose: the change to a ferry's sound power under way at `speed_ms`, dB: the slope for its
 /// vessel type times log10 of the speed (clamped to the measured speeds) over the reference speed.
@@ -403,6 +424,9 @@ struct Element {
     /// Direction of travel (unit vector) for the horizontal dipole, or `None` for
     /// omnidirectional sources.
     dipole: Option<[f64; 2]>,
+    /// Outward normal (unit vector) of a source that radiates into the half space in front of it
+    /// (a tunnel portal), or `None`.
+    facing: Option<[f64; 2]>,
     /// Index into the transfer tables (source height and vertical directivity).
     table: usize,
     /// Source height above ground, m.
@@ -724,8 +748,20 @@ fn rail_state(q: &Piece, mode: Mode, lib: &Library, var: Variant) -> TrackState 
     }
 }
 
-/// Purpose: horizontal dipole factor of an element seen from receiver `p` (1 when omni).
+/// Purpose: horizontal dipole factor of an element seen from receiver `p` (1 when omni). A source
+/// facing a half space gives twice the omnidirectional intensity in front and none behind.
 fn dipole_at(e: &Element, p: [f64; 2], d: f64) -> f64 {
+    if let Some(f) = e.facing {
+        if d <= 1e-9 {
+            return 1.0;
+        }
+        let r = [(p[0] - e.p[0]) / d, (p[1] - e.p[1]) / d];
+        return if f[0] * r[0] + f[1] * r[1] > 0.0 {
+            2.0
+        } else {
+            0.0
+        };
+    }
     match e.dipole {
         None => 1.0,
         Some(u) if d > 1e-9 => {
@@ -809,35 +845,45 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
         let cat = RoadCategory::of(line.mode, len_v);
         let trains: Option<[RailSource; 3]> =
             (!road).then(|| VARIANTS.map(|var| RailSource::new(lib, line.mode, len_v, var)));
+        // Per vehicle per hour: sound power per metre is L_W + 10 lg(Q / 1000 v), formula 2.3.2.
+        let road_power = |q: &Piece| -> [[f64; NB]; 3] {
+            let k = q.len / (1000.0 * q.v);
+            VARIANTS.map(|var| {
+                let delta = if electric {
+                    line.electric_delta_db
+                        .filter(|d| d.is_finite())
+                        .unwrap_or_else(|| {
+                            lib.get(
+                                "noise.electric_road_propulsion_delta_db",
+                                Some(line.mode),
+                                var,
+                            )
+                        })
+                } else {
+                    0.0
+                };
+                let accel = (1.0 - q.stop_dist / zone).max(0.0);
+                let lw = road_vehicle_lw(cat, q.v, delta, accel);
+                lw.map(|b| pow10(b) * k)
+            })
+        };
+        let rail_power = |trains: &[RailSource; 3], q: &Piece| -> [TrainPower; 3] {
+            std::array::from_fn(|v| {
+                train_power(&trains[v], &rail_state(q, line.mode, lib, VARIANTS[v]))
+            })
+        };
         for q in &ps {
             if q.underground {
                 continue;
             }
-            // Per vehicle per hour: sound power per metre is L_W + 10 lg(Q / 1000 v), formula 2.3.2.
             let k = q.len / (1000.0 * q.v);
             let Some(trains) = &trains else {
-                let power: [[f64; NB]; 3] = VARIANTS.map(|var| {
-                    let delta = if electric {
-                        line.electric_delta_db
-                            .filter(|d| d.is_finite())
-                            .unwrap_or_else(|| {
-                                lib.get(
-                                    "noise.electric_road_propulsion_delta_db",
-                                    Some(line.mode),
-                                    var,
-                                )
-                            })
-                    } else {
-                        0.0
-                    };
-                    let accel = (1.0 - q.stop_dist / zone).max(0.0);
-                    let lw = road_vehicle_lw(cat, q.v, delta, accel);
-                    lw.map(|b| pow10(b) * k)
-                });
+                let power = road_power(q);
                 let hs = road_hs + q.height;
                 elements.push(Element {
                     p: q.p,
                     dipole: None,
+                    facing: None,
                     table: table_of(hs, Vertical::None),
                     h: hs,
                     z: hs,
@@ -846,10 +892,7 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
                 });
                 continue;
             };
-            let tp: [TrainPower; 3] = std::array::from_fn(|v| {
-                let var = VARIANTS[v];
-                train_power(&trains[v], &rail_state(q, line.mode, lib, var))
-            });
+            let tp = rail_power(trains, q);
             for (bands, hs, vert, dir) in [
                 (tp.map(|t| t.a), rail_ha, Vertical::RailA, Some(q.dir)),
                 (tp.map(|t| t.a_bridge), rail_ha, Vertical::None, None),
@@ -863,11 +906,46 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
                 elements.push(Element {
                     p: q.p,
                     dipole: dir,
+                    facing: None,
                     table: table_of(hs, vert),
                     h: hs,
                     z: hs,
                     owner: li,
                     power: bands.map(|b| b.map(|x| x * k)),
+                });
+            }
+        }
+        // Tunnel portals (ISO 12354-4:2017 4.3.3): an opening radiates L_W = L_p,in + C_d + 10 lg S.
+        // The level inside comes from the line's own sound power per metre W' at the portal, taken
+        // as absorbed by the tunnel walls along the same metre: L_p,in = L_W' + 10 lg(4 / (alpha P)).
+        for (a, b) in runs(&ps, |q| q.underground) {
+            for (i, out) in [(a, -1.0), (b, 1.0)] {
+                let next = if out < 0.0 {
+                    i.checked_sub(1)
+                } else {
+                    Some(i + 1)
+                };
+                if next.and_then(|j| ps.get(j)).is_none_or(|q| q.underground) {
+                    continue;
+                }
+                let q = &ps[i];
+                let bands: [[f64; NB]; 3] = match &trains {
+                    None => road_power(q),
+                    Some(trains) => rail_power(trains, q).map(|t| {
+                        std::array::from_fn(|k| t.a[k] + t.a_bridge[k] + t.b[k] + t.b_aero[k])
+                    }),
+                };
+                let (gain, height) = portal_gain(lib, line.mode);
+                let (p, _) = path.at(q.s + out * q.len / 2.0);
+                elements.push(Element {
+                    p,
+                    dipole: None,
+                    facing: Some([q.dir[0] * out, q.dir[1] * out]),
+                    table: table_of(height, Vertical::None),
+                    h: height,
+                    z: height,
+                    owner: li,
+                    power: std::array::from_fn(|v| bands[v].map(|x| x / q.len * gain[v])),
                 });
             }
         }
@@ -893,6 +971,7 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
         elements.push(Element {
             p: ps.p,
             dipole: None,
+            facing: None,
             table: table_of(h, Vertical::None),
             h,
             z: h,
@@ -1064,6 +1143,8 @@ fn estimate_with(input: &EstimateInput, lib: &Library, periods: Periods) -> Esti
                     if b.owner == a.owner
                         && b.table == a.table
                         && b.dipole.is_some() == a.dipole.is_some()
+                        && a.facing.is_none()
+                        && b.facing.is_none()
                         && dist(a.p, b.p) <= 1.5 * ELEMENT_M =>
                 {
                     let power = std::array::from_fn(|v| {

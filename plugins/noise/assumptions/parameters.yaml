@@ -955,6 +955,66 @@
       check: read
       rationale: "One study, so results using it are labelled indicative. The Placer County gondola EIR (2019, section 4.9) measured 69.6 dB(A) Leq and 73.5 dB(A) Lmax 54 ft (16.5 m) from the base terminal of a detachable chairlift (Far East Express, Ascent Environmental 2015) as the cabins enter over the guide rails and bullwheel. As a point source over hard ground (Lw = Lp + 20 log10 r + 8; MobSimLab's conversion) that is 102 dB(A) from the Leq (central) and 106 dB(A) from the Lmax (high). Low: the EIR's own prediction of 56.3 dB(A) Leq at 175 ft (53.3 m) gives 99 dB(A). The EIR says gondola machinery is generic, so the value is for every ropeway system until a source tells them apart."
 
+- key: noise.tunnel_diffusivity_db
+  label: "Tunnel portal: diffusivity term of the sound inside the opening"
+  group: Noise
+  unit: dB
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: -6
+      central: -6
+      high: 0
+      basis: cited
+      sources: [iso-12354-4-2017]
+      check: read
+      rationale: "ISO 12354-4:2017 formula 4 gives an opening the sound power L_W = L_p,in + C_d + 10 lg S. C_d is -6 dB for a diffuse field between reflecting walls and lies between 0 and -6 dB otherwise (3.3.3), so the range runs to 0 dB."
+
+- key: noise.tunnel_wall_absorption
+  label: "Tunnel portal: mean sound absorption coefficient of the tunnel walls, track and vehicles"
+  group: Noise
+  unit: ratio
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: 0.05
+      central: 0.1
+      high: 0.3
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Sets the sound level inside a tunnel near its portal, which ISO 12354-4 leaves to the user: the line's sound power per metre is taken as absorbed by the walls along the same metre, L_p,in = L_W' + 10 lg(4 / (alpha P)), P being the perimeter. Concrete linings absorb a few per cent; ballast, absorbent linings and the vehicles raise the mean. More absorption is quieter, so the low noise variant takes the high value. Replace with a measured or cited value."
+
+- key: noise.tunnel_opening_width_m
+  label: "Tunnel portal: width of the opening"
+  group: Noise
+  unit: m
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: 7
+      central: 9
+      high: 12
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "A double-track tunnel for trams, metros or buses is about 8 to 10 m wide; single-track bores are narrower and main-line tunnels wider. The opening area S and the wall perimeter P follow from the width and height; the portal's point source stands at 2/3 of the height (ISO 12354-4:2017 4.2)."
+
+- key: noise.tunnel_opening_height_m
+  label: "Tunnel portal: height of the opening"
+  group: Noise
+  unit: m
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: 5
+      central: 6
+      high: 8
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Light rail and metro tunnels are about 5 to 6 m high from rail to roof, main-line tunnels with overhead wires up to about 8 m."
+
 - key: noise.ferry_cruise_lw_db
   label: "Ferry at cruise speed: sound power"
   group: Noise

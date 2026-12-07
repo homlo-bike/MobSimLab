@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 AMV: ruído de impacto {db} dB desde {extent} antes até {extent} depois de cada um",
   "noise.check.switch_slow": "{count} AMVs: sem ruído de impacto abaixo de {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 AMV: sem ruído de impacto abaixo de {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} em subterrâneo: sem ruído na superfície; as bocas dos túneis ainda não são modeladas",
+  "noise.check.underground": "{length} em subterrâneo: sem ruído na superfície exceto nas bocas dos túneis, que irradiam a partir de um nível sonoro estimado dentro do túnel (ISO 12354-4)",
   "osm.highway.bridleway": "caminho equestre",
   "osm.highway.busway": "via de ônibus",
   "osm.highway.cycleway": "ciclovia",

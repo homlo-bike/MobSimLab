@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "Otu ihe ntụgharị: mkpọtụ nkukota {db} dB site na {extent} tupu ruo {extent} mgbe ya gasịrị",
   "noise.check.switch_slow": "Ihe ntụgharị {count}: enweghị mkpọtụ nkukota n'okpuru {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "Otu ihe ntụgharị: enweghị mkpọtụ nkukota n'okpuru {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} n'okpuru ala: enweghị mkpọtụ n'elu ala; a naghị eṅomi ọnụ ọwara ka ugbu a",
+  "noise.check.underground": "{length} n'okpuru ala: enweghị mkpọtụ n'elu ala ma e wezụga n'ọnụ ọwara, nke na-agbasa ụda site n'ọkwa ụda a tụrụ atụ n'ime ọwara ahụ (ISO 12354-4)",
   "osm.highway.bridleway": "ụzọ ịnyịnya",
   "osm.highway.busway": "ụzọ bọs",
   "osm.highway.cycleway": "ụzọ igwe kwụ otu ebe",

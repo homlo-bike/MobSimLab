@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 ghi: tiếng ồn va đập {db} dB từ {extent} trước đến {extent} sau ghi",
   "noise.check.switch_slow": "{count} ghi: không có tiếng ồn va đập dưới {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 ghi: không có tiếng ồn va đập dưới {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} đi ngầm: không có tiếng ồn trên mặt đất; cửa hầm chưa được mô hình hóa",
+  "noise.check.underground": "{length} đi ngầm: không có tiếng ồn trên mặt đất ngoại trừ ở cửa hầm, nơi phát ra âm từ mức âm ước tính bên trong hầm (ISO 12354-4)",
   "osm.highway.bridleway": "đường cưỡi ngựa",
   "osm.highway.busway": "đường dành riêng cho xe buýt",
   "osm.highway.cycleway": "đường xe đạp",

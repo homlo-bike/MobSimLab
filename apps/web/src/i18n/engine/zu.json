@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "Isishintshi esi-1: umsindo wokushaya {db} dB kusuka ku-{extent} ngaphambi kuya ku-{extent} ngemva kwaso",
   "noise.check.switch_slow": "Izishintshi ezingu-{count}: awukho umsindo wokushaya ngaphansi kuka-{speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "Isishintshi esi-1: awukho umsindo wokushaya ngaphansi kuka-{speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} ngaphansi komhlaba: awukho umsindo phezulu; iminyango yemihubhe ayikalingiswa",
+  "noise.check.underground": "{length} ngaphansi komhlaba: awukho umsindo phezulu ngaphandle kweminyango yemihubhe, ekhipha umsindo ngokwezinga lomsindo elilinganisiwe ngaphakathi emhubheni (ISO 12354-4)",
   "osm.highway.bridleway": "indlela yamahhashi",
   "osm.highway.busway": "umgwaqo wamabhasi",
   "osm.highway.cycleway": "indlela yamabhayisikili",

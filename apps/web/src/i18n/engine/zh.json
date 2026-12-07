@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 组道岔：冲击噪声 {db} dB，范围为道岔前 {extent} 至后 {extent}",
   "noise.check.switch_slow": "{count} 组道岔：速度低于 {speed} km/h 时无冲击噪声（CNOSSOS-EU）",
   "noise.check.switch_slow_one": "1 组道岔：速度低于 {speed} km/h 时无冲击噪声（CNOSSOS-EU）",
-  "noise.check.underground": "地下 {length}：地面无噪声；尚未对隧道洞口建模",
+  "noise.check.underground": "地下 {length}：除隧道洞口外地面无噪声；洞口按隧道内估算的声压级向外辐射 (ISO 12354-4)",
   "osm.highway.bridleway": "马道",
   "osm.highway.busway": "公交专用道",
   "osm.highway.cycleway": "自行车道",

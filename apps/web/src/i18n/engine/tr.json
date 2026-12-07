@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 makas: {extent} öncesinden {extent} sonrasına darbe gürültüsü {db} dB",
   "noise.check.switch_slow": "{count} makas: {speed} km/h altında darbe gürültüsü yok (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 makas: {speed} km/h altında darbe gürültüsü yok (CNOSSOS-EU)",
-  "noise.check.underground": "{length} yeraltında: yüzeyde gürültü yok; tünel portalları henüz modellenmiyor",
+  "noise.check.underground": "{length} yeraltında: tünel portalları dışında yüzeyde gürültü yok; portallar tünel içindeki tahmini ses düzeyinden yayılım yapar (ISO 12354-4)",
   "osm.highway.bridleway": "atlı yolu",
   "osm.highway.busway": "otobüs yolu",
   "osm.highway.cycleway": "bisiklet yolu",

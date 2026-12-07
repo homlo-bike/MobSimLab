@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 rozjazd: hałas uderzeniowy {db} dB od {extent} przed do {extent} za nim",
   "noise.check.switch_slow": "Rozjazdy ({count}): brak hałasu uderzeniowego poniżej {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 rozjazd: brak hałasu uderzeniowego poniżej {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} pod ziemią: brak hałasu na powierzchni; portale tuneli nie są jeszcze modelowane",
+  "noise.check.underground": "{length} pod ziemią: brak hałasu na powierzchni poza portalami tuneli, które promieniują z szacowanego poziomu dźwięku w tunelu (ISO 12354-4)",
   "osm.highway.bridleway": "droga dla koni",
   "osm.highway.busway": "busway",
   "osm.highway.cycleway": "droga rowerowa",

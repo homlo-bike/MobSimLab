@@ -9769,6 +9769,22 @@
           "label": "Cable car station: sound power of drive, bullwheel and cabin handling",
           "unit": "dB(A)"
         },
+        "noise.tunnel_diffusivity_db": {
+          "label": "Tunnel portal: diffusivity term of the sound inside the opening",
+          "unit": "dB"
+        },
+        "noise.tunnel_wall_absorption": {
+          "label": "Tunnel portal: mean sound absorption coefficient of the tunnel walls, track and vehicles",
+          "unit": "ratio"
+        },
+        "noise.tunnel_opening_width_m": {
+          "label": "Tunnel portal: width of the opening",
+          "unit": "m"
+        },
+        "noise.tunnel_opening_height_m": {
+          "label": "Tunnel portal: height of the opening",
+          "unit": "m"
+        },
         "noise.ferry_cruise_lw_db": {
           "label": "Ferry at cruise speed: sound power",
           "unit": "dB(A)"
@@ -10062,6 +10078,26 @@
               "low": 99,
               "central": 102,
               "high": 106
+            },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
             },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
@@ -10362,6 +10398,26 @@
               "central": 102,
               "high": 106
             },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
+            },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
               "central": 108,
@@ -10660,6 +10716,26 @@
               "low": 99,
               "central": 102,
               "high": 106
+            },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
             },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
@@ -10960,6 +11036,26 @@
               "central": 102,
               "high": 106
             },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
+            },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
               "central": 108,
@@ -11258,6 +11354,26 @@
               "low": 99,
               "central": 102,
               "high": 106
+            },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
             },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
@@ -11558,6 +11674,26 @@
               "central": 102,
               "high": 106
             },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
+            },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
               "central": 108,
@@ -11856,6 +11992,26 @@
               "low": 99,
               "central": 102,
               "high": 106
+            },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
             },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
@@ -12156,6 +12312,26 @@
               "central": 102,
               "high": 106
             },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
+            },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
               "central": 108,
@@ -12454,6 +12630,26 @@
               "low": 99,
               "central": 102,
               "high": 106
+            },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
             },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
@@ -12754,6 +12950,26 @@
               "central": 102,
               "high": 106
             },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
+            },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
               "central": 108,
@@ -13052,6 +13268,26 @@
               "low": 99,
               "central": 102,
               "high": 106
+            },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
             },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
@@ -13352,6 +13588,26 @@
               "central": 102,
               "high": 106
             },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
+            },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
               "central": 108,
@@ -13650,6 +13906,26 @@
               "low": 99,
               "central": 102,
               "high": 106
+            },
+            "noise.tunnel_diffusivity_db": {
+              "low": -6,
+              "central": -6,
+              "high": 0
+            },
+            "noise.tunnel_wall_absorption": {
+              "low": 0.05,
+              "central": 0.1,
+              "high": 0.3
+            },
+            "noise.tunnel_opening_width_m": {
+              "low": 7,
+              "central": 9,
+              "high": 12
+            },
+            "noise.tunnel_opening_height_m": {
+              "low": 5,
+              "central": 6,
+              "high": 8
             },
             "noise.ferry_cruise_lw_db": {
               "low": 105,
