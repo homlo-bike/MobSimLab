@@ -731,6 +731,8 @@ export const editorsMr = {
   "setup.class.road": "रस्ता",
   "setup.class.pedestrian": "पादचारी क्षेत्र",
   "setup.class.motorway_link": "द्रुतगती मार्ग जोडरस्ता",
+  "setup.class.motorway": "द्रुतगती महामार्ग",
+  "setup.class.bus_guideway": "मार्गदर्शित बस मार्ग",
   "setup.x.label": "आडवा छेद: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "पदपथ",

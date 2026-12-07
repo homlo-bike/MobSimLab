@@ -730,6 +730,8 @@ export const editorsUr = {
   "setup.class.road": "سڑک",
   "setup.class.pedestrian": "پیدل علاقہ",
   "setup.class.motorway_link": "موٹر وے کا رابطہ",
+  "setup.class.motorway": "موٹروے",
+  "setup.class.bus_guideway": "رہنمائی والی بس وے",
   "setup.x.label": "عرضی تراش: {list}",
   "setup.x.sep": "، ",
   "setup.x.walk": "فٹ پاتھ",

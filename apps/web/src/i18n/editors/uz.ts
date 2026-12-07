@@ -745,6 +745,8 @@ export const editorsUz = {
   "setup.class.road": "yoʻl",
   "setup.class.pedestrian": "piyodalar hududi",
   "setup.class.motorway_link": "avtomagistral ulanishi",
+  "setup.class.motorway": "Avtomagistral",
+  "setup.class.bus_guideway": "Yo‘naltiruvchi avtobus yo‘li",
   "setup.x.label": "Koʻndalang kesim: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "yoʻlak",

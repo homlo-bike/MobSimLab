@@ -332,7 +332,9 @@ export class GeodataReader {
   /**
    * Purpose: the streets of the project's import inside a box as OSM XML (`overviewXml`), for the street layout's
    * street lines from zoom 13 to 16: one quick database read for the whole view instead of a street tile cut from the
-   * extract for every zoom-14 tile. Null unless the import holds the whole box (the street tiles are read then).
+   * extract for every zoom-14 tile. Null unless the import holds the whole box (the street tiles are read then),
+   * and when the box holds more streets than one answer carries: an answer cut short would leave whole areas out
+   * (the rows come in the spatial index's order), so the street tiles are read then too.
    */
   async roadOverview(projectId: string, wanted: Box): Promise<string | null> {
     const hit = await this.osmFor(projectId, wanted);
@@ -343,7 +345,8 @@ export class GeodataReader {
       FROM geo.osm_way_road
       WHERE import_id = ${run.id} AND osm_type = 'W' AND highway IN (${sql.join(OVERVIEW_ROAD_CLASSES)})
         AND geom && ST_MakeEnvelope(${box[0]}, ${box[1]}, ${box[2]}, ${box[3]}, 4326)
-      LIMIT ${ROAD_WAYS_MAX}`.execute(this.db);
+      LIMIT ${ROAD_WAYS_MAX + 1}`.execute(this.db);
+    if (rows.length > ROAD_WAYS_MAX) return null;
     return overviewXml(
       rows.map((r) => ({
         id: Number(r.osm_id),

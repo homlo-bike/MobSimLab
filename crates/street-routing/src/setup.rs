@@ -433,7 +433,8 @@ pub struct StreetInfo {
 }
 
 /// Classes the GIS tab lets the planner set up: roads that buses, trams and cars share.
-const SETUP_CLASSES: [&str; 16] = [
+const SETUP_CLASSES: [&str; 18] = [
+    "motorway",
     "trunk",
     "trunk_link",
     "primary",
@@ -450,6 +451,7 @@ const SETUP_CLASSES: [&str; 16] = [
     "road",
     "pedestrian",
     "motorway_link",
+    "bus_guideway",
 ];
 
 fn number(v: Option<&String>) -> Option<f64> {
@@ -543,6 +545,19 @@ mod tests {
         assert!(by(10).bridge && !by(10).tunnel && by(10).layer == 2);
         assert!(by(11).tunnel && !by(11).bridge && by(11).layer == -1);
         assert!(!by(12).bridge && !by(12).tunnel && by(12).layer == 0);
+    }
+
+    #[test]
+    fn street_infos_include_motorways_and_guided_busways() {
+        let xml = r#"<osm>
+<node id="1" lat="0" lon="0"/><node id="2" lat="0" lon="0.001"/>
+<way id="20"><nd ref="1"/><nd ref="2"/><tag k="highway" v="motorway"/></way>
+<way id="21"><nd ref="1"/><nd ref="2"/><tag k="highway" v="bus_guideway"/></way>
+<way id="22"><nd ref="1"/><nd ref="2"/><tag k="highway" v="footway"/></way>
+</osm>"#;
+        let infos = street_infos(&crate::osm::parse_osm_xml(xml).unwrap());
+        let ways: Vec<i64> = infos.iter().map(|i| i.way).collect();
+        assert_eq!(ways, vec![20, 21]);
     }
 
     #[test]

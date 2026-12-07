@@ -684,6 +684,8 @@ export const editorsZh = {
   "setup.class.road": "道路",
   "setup.class.pedestrian": "步行区",
   "setup.class.motorway_link": "高速公路匝道",
+  "setup.class.motorway": "高速公路",
+  "setup.class.bus_guideway": "导轨巴士专道",
   "setup.x.label": "横断面：{list}",
   "setup.x.sep": "、",
   "setup.x.walk": "人行道",
