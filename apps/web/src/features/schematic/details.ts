@@ -290,9 +290,10 @@ export function withRailDetails(
     const rep = build.reports[id];
     const roundS =
       rep && rep.outbound_s !== null && rep.return_s !== null ? rep.outbound_s + rep.return_s : null;
-    // Along the track, as the timetable planner measured the line (what Tables and the costs show).
+    // Along the track, as the timetable planner measured the line's first trip (what Tables and the costs show).
     const km = rep?.stations?.map((s) => s.km) ?? [];
-    const alongKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : 0;
+    // A line with no trip: its way along the track, as the planner measured it (B078).
+    const alongKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : (rep?.length_km ?? 0);
     return {
       ...l,
       service: {
