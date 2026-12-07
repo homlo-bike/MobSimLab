@@ -7,6 +7,8 @@
 //! - [`network`]: the driving network inside the depot (aisles, lanes and drives to the gates) and
 //!   whether each lane can be reached from an entrance and left to an exit.
 //! - [`capacity`]: slots against the fleet of the lines that use the depot, and a slot for each vehicle.
+//! - [`fleet`]: a home depot and slot for every street vehicle across all depots (layered checks, nearest
+//!   depot that holds a whole line, splitting only when none has room).
 //! - [`sizing`]: dynamic sizing: the smallest area for a fleet, and the fleet an outline can hold.
 //! - [`report`]: all checks of a depot in one report.
 //!
@@ -16,6 +18,7 @@
 
 pub mod capacity;
 pub mod check;
+pub mod fleet;
 pub mod geom;
 pub mod layout;
 pub mod model;

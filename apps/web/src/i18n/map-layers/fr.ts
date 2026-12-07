@@ -66,4 +66,16 @@ export const mapLayersFr: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Bâtiments près des infrastructures désactivé : le résultat a été retiré.",
   "visuals.mapTitle": "Couches d'aide de la carte",
   "visuals.mapIntro": "Couleurs des couches d'aide dans Couches de la carte.",
+  "layers.element.vehicles": "Véhicules et dépôts",
+  "fleetHomes.checks": "Dépôts d’attache des véhicules",
+  "fleetHomes.noHome": "{name} : {count} véhicules n’ont pas de dépôt : {reason}.",
+  "fleetHomes.fixedFails": "{name} : le dépôt choisi ne passe pas une vérification : {reason}.",
+  "fleetHomes.split":
+    "{name} : aucun dépôt ne contient toute la ligne, ses véhicules sont répartis sur {count} dépôts.",
+  "fleetHomes.layer.no_depot": "le projet n’a pas de dépôt de bus",
+  "fleetHomes.layer.mode": "aucun dépôt n’accepte ce mode",
+  "fleetHomes.layer.size": "aucune place de dépôt n’est assez longue ou large",
+  "fleetHomes.layer.reach": "aucun dépôt adapté n’a de portail de sortie",
+  "fleetHomes.layer.energy": "aucun dépôt adapté n’a de place de recharge",
+  "fleetHomes.layer.capacity": "tous les dépôts adaptés sont pleins",
 };

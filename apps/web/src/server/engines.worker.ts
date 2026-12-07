@@ -34,11 +34,13 @@ async function run(method: string, a: unknown[]): Promise<unknown> {
     case "depot.generate":
     case "depot.analyse":
     case "depot.size":
-    case "depot.envelope": {
+    case "depot.envelope":
+    case "depot.assign_fleet": {
       const m = await (depot ??= started(() => import("../wasm/depot-layout/depot_layout_wasm.js")));
       if (method === "depot.generate") return m.generate_layout(str(a[0]));
       if (method === "depot.analyse") return m.analyse_depot(str(a[0]));
       if (method === "depot.size") return m.size_depot(str(a[0]));
+      if (method === "depot.assign_fleet") return m.assign_fleet(str(a[0]));
       return m.lane_envelope(str(a[0]), str(a[1]));
     }
     case "gtfs.import":

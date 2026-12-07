@@ -64,4 +64,16 @@ export const mapLayersMr: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "पायाभूत सुविधांजवळील इमारती बंद: निकाल काढला.",
   "visuals.mapTitle": "नकाशाचे सहायक स्तर",
   "visuals.mapIntro": "नकाशाच्या स्तरांतील सहायक स्तरांचे रंग.",
+  "layers.element.vehicles": "वाहने आणि आगार",
+  "fleetHomes.checks": "वाहनांचे मूळ आगार",
+  "fleetHomes.noHome": "{name}: {count} वाहनांना आगार नाही: {reason}.",
+  "fleetHomes.fixedFails": "{name}: निवडलेले आगार एका तपासणीत अपयशी: {reason}.",
+  "fleetHomes.split":
+    "{name}: कोणतेही आगार संपूर्ण मार्ग सामावत नाही, त्यामुळे वाहने {count} आगारांत विभागली आहेत.",
+  "fleetHomes.layer.no_depot": "प्रकल्पात बस आगार नाही",
+  "fleetHomes.layer.mode": "कोणतेही आगार हा प्रकार घेत नाही",
+  "fleetHomes.layer.size": "आगारातील कोणतीही जागा पुरेशी लांब किंवा रुंद नाही",
+  "fleetHomes.layer.reach": "कोणत्याही योग्य आगाराला बाहेर पडण्याचे दार नाही",
+  "fleetHomes.layer.energy": "कोणत्याही योग्य आगारात चार्जिंग जागा नाही",
+  "fleetHomes.layer.capacity": "प्रत्येक योग्य आगार भरलेले आहे",
 };
