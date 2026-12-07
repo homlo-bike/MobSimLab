@@ -103,7 +103,13 @@ export class AccessService {
     if (routes.length === 0)
       throw new NetworkError(`No line has a ${period.replace("_", "-")} headway; PTAL needs service.`);
     const area = this.analysis.studyArea(doc, 960);
-    const { graph: w, nearStops } = await this.network.walkGraphNear(area, doc.stops, 960);
+    const { graph: w, nearStops } = await this.network.walkGraphNear(
+      area,
+      doc.stops,
+      960,
+      "walk",
+      doc.project_id,
+    );
     const streets = nearStopsNote(nearStops, 960);
     const raw = JSON.parse(
       await w.ptal(
@@ -237,7 +243,7 @@ export class AccessService {
       step_free: false,
       max_snap_m: 250,
     };
-    const g = await this.network.walkGraph(area, o.mode === "cycle" ? "cycle" : "walk");
+    const g = await this.network.walkGraph(area, o.mode === "cycle" ? "cycle" : "walk", doc.project_id);
     const demandIn = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
     const raw = JSON.parse(
       await g.reach_counts(

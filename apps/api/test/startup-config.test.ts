@@ -38,17 +38,7 @@ const FILES: Record<string, string> = {
  * an open bug found by this check and runs as an expected failure; once it is fixed the test fails, and the entry
  * must be removed so the fix stays guarded.
  */
-const KNOWN_OPEN: Record<string, string> = {
-  db_app_password:
-    "An unreadable db_app_password is skipped and db_password is used instead, so the app connects with " +
-    "the shared password without a word.",
-  master_key:
-    "An unreadable master_key counts as not given: the API makes its own key, and API keys and passwords " +
-    "stored with the operator's key can no longer be read.",
-  session_secret:
-    "An unreadable session_secret counts as not given: a random key is made at each start, so CSRF tokens " +
-    "end at every restart.",
-};
+const KNOWN_OPEN: Record<string, string> = {};
 
 /** Purpose: the secret files the start-up reads with every file there. */
 function filesRead(): string[] {

@@ -376,8 +376,6 @@ export const editorsNl = {
   "rail.railsFailed": "Sommige bestaande spoorlijnen zijn niet geladen.",
   "rail.crossingsWhereLoaded": "Overwegen worden alleen gevonden waar straten geladen zijn.",
   "rail.joinsWhereLoaded": "Nieuw spoor sluit alleen aan op bestaande spoorlijnen waar die geladen zijn.",
-  "rail.existingWhereLoaded":
-    "De controles tegen bestaande spoorlijnen dekken alleen de tot nu toe geladen delen van de kaart: hun aantal verandert als u de kaart verschuift.",
   "rail.moveMap": "Verschuif de kaart om het opnieuw te proberen.",
   "rail.pick.clickStation": "Klik op een station om het aan de lijn toe te voegen.",
   "rail.pick.thisStation": "Dit station",

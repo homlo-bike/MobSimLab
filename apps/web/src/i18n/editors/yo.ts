@@ -353,8 +353,6 @@ export const editorsYo = {
   "rail.railsFailed": "Àwọn ọ̀nà ojú irin kan tó wà kò gbé wọlé.",
   "rail.crossingsWhereLoaded": "A ń rí àwọn ìkọjá níbi tí àwọn òpópónà ti gbé wọlé nìkan.",
   "rail.joinsWhereLoaded": "Ojú irin tuntun ń so mọ́ àwọn ọ̀nà ojú irin tó wà níbi tí wọ́n ti gbé wọlé nìkan.",
-  "rail.existingWhereLoaded":
-    "Àyẹ̀wò pẹ̀lú àwọn ojú irin tó wà tẹ́lẹ̀ kàn bo àwọn apá máàpù tí a ti gbé wọlé títí di báyìí: iye wọn ń yí padà bí o ṣe ń gbé máàpù náà.",
   "rail.moveMap": "Gbé máàpù láti gbìyànjú lẹ́ẹ̀kan sí i.",
   "rail.pick.clickStation": "Tẹ ibùdókọ̀ kan láti fi kún ìlà náà.",
   "rail.pick.thisStation": "Ibùdókọ̀ yìí",
