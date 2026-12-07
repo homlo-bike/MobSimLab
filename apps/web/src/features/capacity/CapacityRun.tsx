@@ -58,9 +58,9 @@ import { streetLineColor } from "../street-lines/saved";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import { REPLAY_FRAME_S, systemReplay } from "./systemReplay";
 import { depotParking } from "./parking";
-import { analysedDepots } from "../road-sim/scenario";
 import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
+import type { FleetDoc } from "../fleet/model";
 import { ConsoleLine } from "../../shell/messageConsole";
 
 export { explain, practicalMaximum, VERDICTS, verdictText } from "./capacityText";
@@ -123,6 +123,8 @@ interface Props {
   visuals?: PreferencesDoc["visuals"];
   /** The project's road depots: street line vehicles park in their slots on the map. */
   depots?: readonly SavedDepot[];
+  /** The project's Fleet: the vehicles that get a depot home, where it has vehicles of a line's type. */
+  fleet?: FleetDoc | null;
   /** Depot layout engine, for the vehicles' slots; tests inject a fake. */
   loadDepots?: DepotEngineLoader;
 }
@@ -155,6 +157,7 @@ export function CapacityRun({
   map = null,
   visuals,
   depots = NO_DEPOTS,
+  fleet = null,
   loadDepots = loadDepotEngine,
 }: Props) {
   const { t, language } = useI18n();
@@ -772,9 +775,7 @@ export function CapacityRun({
   const parkingNow = async () => {
     if (!depots.some((d) => d.layout?.lanes.length)) return undefined;
     try {
-      // The depot layout engine answers on the server: each depot is checked first, then the slots are read.
-      const reports = await analysedDepots(await loadDepots(), depots, streetLines, prefs);
-      return depotParking(depots, streetLines, prefs, reports);
+      return await depotParking(depots, streetLines, fleet, prefs, await loadDepots());
     } catch {
       return undefined;
     }
@@ -785,7 +786,7 @@ export function CapacityRun({
   const plannedWindow = periodWindow();
   const showPlanned = map !== null && !replayFor && !viewing && !busy && ready && plannedWindow !== null;
   const plannedKey = showPlanned
-    ? JSON.stringify([plannedWindow, settings, railway, streetLines, depots, prefs])
+    ? JSON.stringify([plannedWindow, settings, railway, streetLines, depots, fleet, prefs])
     : null;
   const loadPlanned = useCallback(async (): Promise<Replay> => {
     const w = periodWindow();

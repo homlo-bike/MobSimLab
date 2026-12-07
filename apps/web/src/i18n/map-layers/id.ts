@@ -66,4 +66,16 @@ export const mapLayersId: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Bangunan dekat infrastruktur dimatikan: hasilnya dihapus.",
   "visuals.mapTitle": "Lapisan bantu peta",
   "visuals.mapIntro": "Warna lapisan bantu di Lapisan peta.",
+  "layers.element.vehicles": "Kendaraan dan depo",
+  "fleetHomes.checks": "Depo asal kendaraan",
+  "fleetHomes.noHome": "{name}: {count} kendaraan tidak punya depo: {reason}.",
+  "fleetHomes.fixedFails": "{name}: depo yang dipilih gagal satu pemeriksaan: {reason}.",
+  "fleetHomes.split":
+    "{name}: tidak ada depo yang memuat seluruh trayek, jadi kendaraannya dibagi ke {count} depo.",
+  "fleetHomes.layer.no_depot": "proyek tidak punya depo bus",
+  "fleetHomes.layer.mode": "tidak ada depo yang menerima moda ini",
+  "fleetHomes.layer.size": "tidak ada tempat di depo yang cukup panjang atau lebar",
+  "fleetHomes.layer.reach": "tidak ada depo yang cocok dengan gerbang keluar",
+  "fleetHomes.layer.energy": "tidak ada depo yang cocok dengan tempat pengisian daya",
+  "fleetHomes.layer.capacity": "semua depo yang cocok sudah penuh",
 };

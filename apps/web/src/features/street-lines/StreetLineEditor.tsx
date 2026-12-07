@@ -184,6 +184,12 @@ interface Props {
   lineList?: React.ReactNode;
   /** The project's shared road depots; the line pulls out of and in to one of them through its gates. */
   depots?: readonly SavedDepot[];
+  /**
+   * The depot step's choice for this line with "Auto" (features/depots/fleetHomes.ts): the nearest depot that
+   * passes every check and holds the line, keeping the one it has while that still does. Without it, the
+   * closest depot the vehicle fits.
+   */
+  pickDepot?: (line: Omit<SavedStreetLine, "routedWith">) => Promise<string | null>;
   /** Opens the depot tool (Create tab), to draw a depot. */
   onOpenDepots?: () => void;
 }
@@ -220,6 +226,7 @@ export function StreetLineEditor({
   defaultName,
   defaultColor,
   otherLines = NO_LINES,
+  pickDepot,
   onPickLine,
   lineList = null,
   depots = NO_DEPOTS,
@@ -537,8 +544,9 @@ export function StreetLineEditor({
     }
   }, [gatesKey, ready, run]);
 
-  // "Auto": the closest depot the line's vehicle fits, to the line's first end stop (or first point).
-  const autoPick = useMemo(() => {
+  // "Auto": the depot step's choice (every check, room, the shortest dead run, keeping the line's depot while
+  // it has room); without the step, the closest depot the line's vehicle fits, to its first end stop.
+  const closest = useMemo(() => {
     if (!depotAuto || !profile) return null;
     const from = (view.points.find((p) => p.kind === "end_stop") ?? view.points[0])?.lonlat;
     if (!from) return null;
@@ -547,6 +555,50 @@ export function StreetLineEditor({
       from,
     );
   }, [depotAuto, profile, vehicle, depots, view.points]);
+  const [stepPick, setStepPick] = useState<{ key: string; id: string | null } | null>(null);
+  const pickInput =
+    depotAuto && profile && rules && pickDepot
+      ? {
+          name: lineName,
+          profile,
+          vehicle,
+          rules,
+          timing,
+          points: view.points.map((p) => ({ lonlat: p.lonlat, kind: p.kind, name: null })),
+          depot: null,
+          depotId,
+          depotAuto: true,
+          depotStops: {},
+          view,
+        }
+      : null;
+  // The step reads the line's vehicles (its timetable) and terminals, and the depots.
+  const pickKey = pickInput
+    ? JSON.stringify([
+        profile?.mode,
+        profile?.length_m,
+        vehicle,
+        timing,
+        view.points.filter((p) => p.kind === "end_stop").map((p) => p.lonlat),
+        view.points.length > 1,
+        depots,
+      ])
+    : null;
+  const pickNow = useRef(pickInput);
+  pickNow.current = pickInput;
+  useEffect(() => {
+    if (!pickKey || !pickDepot || !pickNow.current) return;
+    let live = true;
+    pickDepot(pickNow.current)
+      .then((id) => live && setStepPick({ key: pickKey, id }))
+      .catch(() => live && setStepPick({ key: pickKey, id: closest }));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the key holds what the step reads
+  }, [pickKey]);
+  // Until the step answers, the line keeps the depot it has (no back and forth with the closest one).
+  const autoPick = pickDepot ? (stepPick ? stepPick.id : depotId) : closest;
   useEffect(() => {
     if (!depotAuto || !profile || autoPick === depotId) return;
     if (autoPick === null && view.points.length === 0) return;

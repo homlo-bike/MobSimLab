@@ -66,4 +66,16 @@ export const mapLayersPt: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Edifícios perto da infraestrutura desligado: o resultado foi removido.",
   "visuals.mapTitle": "Camadas de ajuda do mapa",
   "visuals.mapIntro": "Cores das camadas de ajuda em Camadas do mapa.",
+  "layers.element.vehicles": "Veículos e garagens",
+  "fleetHomes.checks": "Garagens dos veículos",
+  "fleetHomes.noHome": "{name}: {count} veículos não têm garagem: {reason}.",
+  "fleetHomes.fixedFails": "{name}: a garagem escolhida falha uma verificação: {reason}.",
+  "fleetHomes.split":
+    "{name}: nenhuma garagem comporta a linha inteira, os seus veículos ficam divididos por {count} garagens.",
+  "fleetHomes.layer.no_depot": "o projeto não tem garagem de autocarros",
+  "fleetHomes.layer.mode": "nenhuma garagem aceita este modo",
+  "fleetHomes.layer.size": "nenhum lugar de garagem é suficientemente comprido ou largo",
+  "fleetHomes.layer.reach": "nenhuma garagem adequada tem portão de saída",
+  "fleetHomes.layer.energy": "nenhuma garagem adequada tem lugar de carregamento",
+  "fleetHomes.layer.capacity": "todas as garagens adequadas estão cheias",
 };

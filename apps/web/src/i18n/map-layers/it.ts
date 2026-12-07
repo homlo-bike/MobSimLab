@@ -66,4 +66,16 @@ export const mapLayersIt: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Edifici vicino all'infrastruttura disattivato: il risultato è stato rimosso.",
   "visuals.mapTitle": "Livelli di aiuto della mappa",
   "visuals.mapIntro": "Colori dei livelli di aiuto in Livelli mappa.",
+  "layers.element.vehicles": "Veicoli e depositi",
+  "fleetHomes.checks": "Depositi dei veicoli",
+  "fleetHomes.noHome": "{name}: {count} veicoli non hanno un deposito: {reason}.",
+  "fleetHomes.fixedFails": "{name}: il deposito scelto non supera un controllo: {reason}.",
+  "fleetHomes.split":
+    "{name}: nessun deposito contiene l’intera linea, i suoi veicoli sono divisi su {count} depositi.",
+  "fleetHomes.layer.no_depot": "il progetto non ha un deposito bus",
+  "fleetHomes.layer.mode": "nessun deposito accetta questo modo",
+  "fleetHomes.layer.size": "nessuno stallo di deposito è abbastanza lungo o largo",
+  "fleetHomes.layer.reach": "nessun deposito adatto ha un cancello di uscita",
+  "fleetHomes.layer.energy": "nessun deposito adatto ha uno stallo di ricarica",
+  "fleetHomes.layer.capacity": "tutti i depositi adatti sono pieni",
 };

@@ -1,6 +1,6 @@
 //! WebAssembly bindings of the road depot layouts (`crates/depot-layout`) for the Create tab's depot tool.
 //! Every function takes a depot (contracts/depot.schema.json with the vehicles, fleet and project values)
-//! as JSON text and returns JSON text.
+//! as JSON text and returns JSON text; `assign_fleet` takes all depots and the street fleet.
 
 use depot_layout::model::DepotInput;
 use wasm_bindgen::prelude::*;
@@ -40,4 +40,13 @@ pub fn lane_envelope(depot_json: &str, lane_id: &str) -> Result<String, JsError>
 #[wasm_bindgen]
 pub fn size_depot(depot_json: &str) -> Result<String, JsError> {
     out(&depot_layout::size(&input(depot_json)?))
+}
+
+/// Purpose: a home depot and slot for every street vehicle across all depots (`depot_layout::fleet`).
+/// Input: `{depots, vehicles, groups}`. Output: `{groups, slots, depots}`.
+#[wasm_bindgen]
+pub fn assign_fleet(input_json: &str) -> Result<String, JsError> {
+    let input: depot_layout::fleet::FleetInput =
+        serde_json::from_str(input_json).map_err(|e| JsError::new(&format!("fleet: {e}")))?;
+    out(&depot_layout::fleet::assign_fleet(&input))
 }

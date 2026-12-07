@@ -66,4 +66,16 @@ export const mapLayersIg: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Agbanyụrụ Ụlọ dị nso n'akụrụngwa: e wepụrụ nsonaazụ ya.",
   "visuals.mapTitle": "Ọkwa inyeaka nke maapụ",
   "visuals.mapIntro": "Agba ọkwa inyeaka na Ọkwa maapụ.",
+  "layers.element.vehicles": "Ụgbọala na ebe nchekwa",
+  "fleetHomes.checks": "Ebe nchekwa ụgbọala",
+  "fleetHomes.noHome": "{name}: ụgbọala {count} enweghị ebe nchekwa: {reason}.",
+  "fleetHomes.fixedFails": "{name}: ebe nchekwa ahọpụtara adaghị otu nlele: {reason}.",
+  "fleetHomes.split":
+    "{name}: ọ dịghị ebe nchekwa na-ebu ahịrị ahụ niile, ya mere e kewara ụgbọala ya n'ebe nchekwa {count}.",
+  "fleetHomes.layer.no_depot": "ọrụ a enweghị ebe nchekwa bọs",
+  "fleetHomes.layer.mode": "ọ dịghị ebe nchekwa na-anabata ụdị a",
+  "fleetHomes.layer.size": "ọ dịghị ebe n'ebe nchekwa toro ogologo ma ọ bụ sara mbara",
+  "fleetHomes.layer.reach": "ọ dịghị ebe nchekwa kwesịrị ekwesị nwere ọnụ ụzọ ọpụpụ",
+  "fleetHomes.layer.energy": "ọ dịghị ebe nchekwa kwesịrị ekwesị nwere ebe nchaji",
+  "fleetHomes.layer.capacity": "ebe nchekwa niile kwesịrị ekwesị ejupụtala",
 };

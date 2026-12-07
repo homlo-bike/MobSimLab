@@ -66,4 +66,16 @@ export const mapLayersEs: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Edificios cerca de la infraestructura desactivado: se quitó el resultado.",
   "visuals.mapTitle": "Capas de ayuda del mapa",
   "visuals.mapIntro": "Colores de las capas de ayuda en Capas del mapa.",
+  "layers.element.vehicles": "Vehículos y cocheras",
+  "fleetHomes.checks": "Cocheras de los vehículos",
+  "fleetHomes.noHome": "{name}: {count} vehículos no tienen cochera: {reason}.",
+  "fleetHomes.fixedFails": "{name}: la cochera elegida no supera una comprobación: {reason}.",
+  "fleetHomes.split":
+    "{name}: ninguna cochera admite toda la línea, sus vehículos se reparten entre {count} cocheras.",
+  "fleetHomes.layer.no_depot": "el proyecto no tiene cochera de autobuses",
+  "fleetHomes.layer.mode": "ninguna cochera admite este modo",
+  "fleetHomes.layer.size": "ninguna plaza de cochera es lo bastante larga o ancha",
+  "fleetHomes.layer.reach": "ninguna cochera adecuada tiene puerta de salida",
+  "fleetHomes.layer.energy": "ninguna cochera adecuada tiene plaza de carga",
+  "fleetHomes.layer.capacity": "todas las cocheras adecuadas están llenas",
 };

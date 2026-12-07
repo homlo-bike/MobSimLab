@@ -65,4 +65,16 @@ export const mapLayersYo: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "A ti pa Àwọn ilé nítòsí ohun amáyédẹrùn: a ti yọ àbájáde kúrò.",
   "visuals.mapTitle": "Àwọn ìpele olùrànlọ́wọ́ máàpù",
   "visuals.mapIntro": "Àwọ̀ àwọn ìpele olùrànlọ́wọ́ nínú Àwọn ìpele máàpù.",
+  "layers.element.vehicles": "Àwọn ọkọ̀ àti ibùdó ìpamọ́",
+  "fleetHomes.checks": "Ibùdó ìpamọ́ àwọn ọkọ̀",
+  "fleetHomes.noHome": "{name}: ọkọ̀ {count} kò ní ibùdó ìpamọ́: {reason}.",
+  "fleetHomes.fixedFails": "{name}: ibùdó tí a yàn kò yege àyẹ̀wò kan: {reason}.",
+  "fleetHomes.split":
+    "{name}: kò sí ibùdó tí ó gba gbogbo ìlà náà, nítorí náà a pín àwọn ọkọ̀ rẹ̀ sí ibùdó {count}.",
+  "fleetHomes.layer.no_depot": "iṣẹ́ náà kò ní ibùdó bọ́ọ̀sì",
+  "fleetHomes.layer.mode": "kò sí ibùdó tí ó gba irú èyí",
+  "fleetHomes.layer.size": "kò sí àyè ní ibùdó tí ó gùn tàbí fẹ̀ tó",
+  "fleetHomes.layer.reach": "kò sí ibùdó tó yẹ tí ó ní ẹnu ọ̀nà àbájáde",
+  "fleetHomes.layer.energy": "kò sí ibùdó tó yẹ tí ó ní àyè gbígba agbára",
+  "fleetHomes.layer.capacity": "gbogbo ibùdó tó yẹ ti kún",
 };

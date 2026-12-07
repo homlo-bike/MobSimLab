@@ -66,4 +66,16 @@ export const mapLayersSw: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Majengo karibu na miundombinu yamezimwa: matokeo yameondolewa.",
   "visuals.mapTitle": "Matabaka saidizi ya ramani",
   "visuals.mapIntro": "Rangi za matabaka saidizi katika Matabaka ya ramani.",
+  "layers.element.vehicles": "Magari na karakana",
+  "fleetHomes.checks": "Karakana za nyumbani za magari",
+  "fleetHomes.noHome": "{name}: magari {count} hayana karakana: {reason}.",
+  "fleetHomes.fixedFails": "{name}: karakana iliyochaguliwa haipiti ukaguzi: {reason}.",
+  "fleetHomes.split":
+    "{name}: hakuna karakana inayobeba njia yote, hivyo magari yake yamegawanywa katika karakana {count}.",
+  "fleetHomes.layer.no_depot": "mradi hauna karakana ya mabasi",
+  "fleetHomes.layer.mode": "hakuna karakana inayokubali aina hii",
+  "fleetHomes.layer.size": "hakuna nafasi ya karakana iliyo ndefu au pana vya kutosha",
+  "fleetHomes.layer.reach": "hakuna karakana inayofaa yenye lango la kutoka",
+  "fleetHomes.layer.energy": "hakuna karakana inayofaa yenye nafasi ya kuchaji",
+  "fleetHomes.layer.capacity": "kila karakana inayofaa imejaa",
 };
