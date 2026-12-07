@@ -5,8 +5,8 @@
  */
 import { hhmm, lineMode, trainById } from "../railways/serviceLines";
 import type { Level, LineReport, Network, RailMode, RailView, Track } from "../railways/types";
-import { lineInput, type SavedStreetLine } from "../street-lines/saved";
-import { streetBlocks } from "../timetables/blocks";
+import type { SavedStreetLine } from "../street-lines/saved";
+import { streetBlockCount } from "../street-lines/inService";
 import { fullTiming } from "../street-lines/modes";
 import { dayService } from "../street-lines/service";
 import { lineStats } from "../street-lines/summary";
@@ -314,20 +314,6 @@ export function lineTracks(railway: Network, view: RailView): Map<string, Set<nu
 }
 
 /**
- * Purpose: a street line's vehicles in service on a weekday: its vehicle blocks, chained as in the Timetables
- * tab (layover at each end, depot runs when the line has a depot).
- * Output: the number of blocks, or null when the line has no timetable (then the circuit time over the headway
- * stands in).
- */
-function streetVehicles(l: SavedStreetLine, layoverMin: number, maxWaitMin: number): number | null {
-  const input = lineInput(l);
-  // A route saved before directions were kept has no timetable to chain.
-  if (!input || !Array.isArray(l.view.directions)) return null;
-  const blocks = streetBlocks({ line: input, layoverMin, hasDepot: !!(l.depotId || l.depot), maxWaitMin });
-  return blocks.length ? blocks.length : null;
-}
-
-/**
  * Purpose: the hours each line's vehicles run on a weekday, worked out as the estimate does but without the
  * prices, so the calendar runs can count heating and air conditioning before the Tables tab has been opened.
  * Inputs: the railway (its service lines), their weekday publication reports, the street lines and the
@@ -352,7 +338,7 @@ export function weekdayServiceHours(
     const timing = fullTiming(l.timing);
     const stats = lineStats(l.view, timing);
     const vehicles =
-      streetVehicles(l, timing.layoverMin, paramValue("timetable.max_terminal_wait_min", "*", prefs)[1]) ??
+      streetBlockCount(l, timing.layoverMin, paramValue("timetable.max_terminal_wait_min", "*", prefs)[1]) ??
       stats.vehicles;
     if (vehicles > 0)
       out.push({ mode: l.profile.mode, hours: dayService(timing, stats.cycleMin).vehicleHours });
@@ -709,7 +695,7 @@ export function estimate(input: EstimateInput): Estimate {
     // Vehicles in service: one per vehicle block of the weekday timetable, as the Timetables tab counts them
     // (the circuit time over the headway leaves out the time a vehicle waits for its next departure).
     const vehicles =
-      streetVehicles(l, timing.layoverMin, v("timetable.max_terminal_wait_min", "*")[1]) ?? stats.vehicles;
+      streetBlockCount(l, timing.layoverMin, v("timetable.max_terminal_wait_min", "*")[1]) ?? stats.vehicles;
     // A small tolerance keeps 20 × 1.15 at 23, not 24 (as the vehicle blocks' fleet).
     const fleet = spare.map((s) => Math.ceil(vehicles * (1 + s) - 1e-9)) as Triple;
     // Vehicle-hours a weekday from the line's own service day: peak and off-peak headways, first to last.

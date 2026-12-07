@@ -23,7 +23,9 @@ import { readZip } from "../src/features/gtfs/zip";
 import type { PluginLineInput } from "../src/features/journey-planner/network";
 import { loadRailEngine } from "../src/features/railways/engine";
 import type { LineReport, Network, RailView } from "../src/features/railways/types";
+import { pluginVehicleFacts, withPluginVehicles, withRailDetails } from "../src/features/schematic/details";
 import { schematicNetwork } from "../src/features/schematic/lines";
+import { streetInService } from "../src/features/street-lines/inService";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { lineStats } from "../src/features/street-lines/summary";
 import { buildRailway } from "../src/features/tables/railBuild";
@@ -45,19 +47,7 @@ const close = (a: number, b: number, abs = 0.05) =>
  * Figures that differ today from the Tables figure, by `<kind of line> <figure> <place>`, with the reason. Each is
  * an open bug found by this check.
  */
-const KNOWN: Record<string, string> = {
-  "rail lengthKm strip map":
-    "The strip map's Length measures a rail line in straight lines between its stations (3 to 9 % short on " +
-    "the Damascus trams); Tables, costs and the railway editor measure along the track.",
-  "street inService editor":
-    "The street line editor's vehicle count is the circuit time over the headway; Tables and costs count the " +
-    "vehicles of the day's service (one more on five Damascus bus lines).",
-  "plugin inService strip map":
-    "The strip map counts a cable car's vehicles as its round trip over the headway (5 for C1); Tables and costs " +
-    "count the cabins on the rope (22).",
-  "street inService strip map":
-    "The strip map's \"Vehicles in service\" is the street line editor's count, not the Tables one.",
-};
+const KNOWN: Record<string, string> = {};
 
 let railway: Network;
 let view: RailView;
@@ -109,7 +99,15 @@ function figures(): Map<string, Figures> {
   const pluginInputs = Object.values(plugins)
     .map((p) => p.line)
     .filter((l): l is PluginLineInput => !!l);
-  const net = schematicNetwork(railway, { lines: streetLines }, pluginInputs, prefs);
+  // As the Schematic tab shows it: the rail engine's figures and the plugin tools' vehicles added.
+  const net = withPluginVehicles(
+    withRailDetails(schematicNetwork(railway, { lines: streetLines }, pluginInputs, prefs), railway, {
+      view,
+      reports,
+      terrain: "none",
+    }),
+    pluginVehicleFacts(plugins, prefs),
+  );
   const out = new Map<string, Figures>();
   const of = (id: string) => {
     let f = out.get(id);
@@ -134,7 +132,8 @@ function figures(): Map<string, Figures> {
     const st = lineStats(l.view, l.timing);
     of(`street:${i}`).lengthKm.editor = st.lengthM / 2000;
     of(`street:${i}`).stops.editor = st.stops;
-    of(`street:${i}`).inService.editor = st.vehicles;
+    // The street line editor shows no vehicle count; the depots count the line's fleet from the same figure.
+    of(`street:${i}`).inService.depots = streetInService(l, prefs);
   });
   for (const l of net.lines) {
     // The schematic names plugin lines by their key; the tables by "plugin:<key>".
