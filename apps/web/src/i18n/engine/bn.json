@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1টি সুইচ: এর {extent} আগে থেকে {extent} পর পর্যন্ত আঘাতজনিত শব্দ {db} dB",
   "noise.check.switch_slow": "{count}টি সুইচ: {speed} km/h-এর নিচে কোনো আঘাতজনিত শব্দ নেই (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1টি সুইচ: {speed} km/h-এর নিচে কোনো আঘাতজনিত শব্দ নেই (CNOSSOS-EU)",
-  "noise.check.underground": "{length} ভূগর্ভে: ভূপৃষ্ঠে কোনো শব্দ নেই; সুড়ঙ্গের মুখ এখনো মডেল করা হয় না",
+  "noise.check.underground": "{length} ভূগর্ভে: সুড়ঙ্গের মুখ ছাড়া ভূপৃষ্ঠে কোনো শব্দ নেই; মুখগুলো সুড়ঙ্গের ভেতরের আনুমানিক শব্দমাত্রা থেকে শব্দ ছড়ায় (ISO 12354-4)",
   "osm.highway.bridleway": "ঘোড়ায় চড়ার পথ",
   "osm.highway.busway": "বাসওয়ে",
   "osm.highway.cycleway": "সাইকেল পথ",

@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "分岐器 1 台：手前 {extent} から後 {extent} まで衝撃音 {db} dB",
   "noise.check.switch_slow": "分岐器 {count} 台：{speed} km/h 未満では衝撃音なし（CNOSSOS-EU）",
   "noise.check.switch_slow_one": "分岐器 1 台：{speed} km/h 未満では衝撃音なし（CNOSSOS-EU）",
-  "noise.check.underground": "{length} が地下：地表での騒音なし。トンネル坑口はまだモデル化していない",
+  "noise.check.underground": "{length} が地下：トンネル坑口を除き地表での騒音なし。坑口はトンネル内の推定音圧レベルから放射する (ISO 12354-4)",
   "osm.highway.bridleway": "乗馬道",
   "osm.highway.busway": "バス専用道",
   "osm.highway.cycleway": "自転車道",

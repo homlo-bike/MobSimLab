@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 aiguillage : bruit de choc {db} dB de {extent} avant à {extent} après",
   "noise.check.switch_slow": "{count} aiguillages : pas de bruit de choc en dessous de {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 aiguillage : pas de bruit de choc en dessous de {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} en souterrain : pas de bruit en surface ; les têtes de tunnel ne sont pas encore modélisées",
+  "noise.check.underground": "{length} en souterrain : pas de bruit en surface sauf aux têtes de tunnel, qui rayonnent à partir d'un niveau sonore estimé dans le tunnel (ISO 12354-4)",
   "osm.highway.bridleway": "chemin cavalier",
   "osm.highway.busway": "voie bus",
   "osm.highway.cycleway": "piste cyclable",
