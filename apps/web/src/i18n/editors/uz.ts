@@ -376,8 +376,6 @@ export const editorsUz = {
   "rail.railsFailed": "Baʼzi mavjud temir yoʻllar yuklanmadi.",
   "rail.crossingsWhereLoaded": "Kesishmalar faqat koʻchalar yuklangan joyda topiladi.",
   "rail.joinsWhereLoaded": "Yangi yoʻllar mavjud temir yoʻllarga faqat ular yuklangan joyda ulanadi.",
-  "rail.existingWhereLoaded":
-    "Mavjud temir yo‘llar bilan tekshiruvlar faqat hozirgacha yuklangan xarita qismlarini qamraydi: xaritani surganingizda ularning soni o‘zgaradi.",
   "rail.moveMap": "Qayta urinish uchun xaritani siljiting.",
   "rail.pick.clickStation": "Liniyaga qoʻshish uchun stansiyani bosing.",
   "rail.pick.thisStation": "Bu stansiya",
