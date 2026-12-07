@@ -24,6 +24,15 @@ export const MAX_ENGINES = 8;
 export const IDLE_MS = 30 * 60 * 1000;
 /** How often a connection's session is checked again, ms. */
 const RECHECK_MS = 5 * 60 * 1000;
+/**
+ * An engine counts as working, and holds one of the slots, while a message of its page has not been answered or
+ * it sent or got a message this recently, ms. An engine that keeps a railway built for its page and waits for the
+ * next question does not hold a slot (B110: two pages' railway builds and a third engine held the 3 slots, and
+ * the timetable planners the builds' pages waited for never started).
+ */
+export const ACTIVE_MS = 3_000;
+/** How often engines waiting for a slot are looked at again while some wait, ms. */
+const QUEUE_CHECK_MS = 1_000;
 /** Largest message, bytes: a large city's railway or a batch of street tiles. */
 const MAX_MESSAGE = 200 * 1024 * 1024;
 
@@ -51,6 +60,10 @@ interface Running {
   started: number;
   /** The page's messages while it waits for a slot, sent in order once it runs. */
   waiting: unknown[];
+  /** Messages of the page the engine has not answered yet (each message the engine sends answers one). */
+  pending: number;
+  /** When it last sent or got a message, ms. */
+  active: number;
 }
 
 /** An engine waiting for a slot. */
@@ -90,8 +103,12 @@ interface ComputeData {
 export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   /** Engine slots and heap per engine; tests set their own. */
   limits: ComputeLimits = computeLimits();
+  /** How long an engine counts as working after its last message, ms; tests set their own. */
+  activeMs = ACTIVE_MS;
   /** Engine threads running now, for all pages. */
-  private running = 0;
+  private readonly threads = new Set<Running>();
+  /** Looks at the waiting engines again while some wait (an engine stops working without a message). */
+  private queueTimer: ReturnType<typeof setInterval> | null = null;
   /** Engines waiting for a slot, oldest first. */
   private readonly queue: Queued[] = [];
 
@@ -155,11 +172,21 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
       });
       return;
     }
-    data.engines.set(id, { thread: null, worker, started: Date.now(), idle: null, waiting: [] });
-    if (this.running < this.limits.slots) this.start(socket, id);
+    data.engines.set(id, {
+      thread: null,
+      worker,
+      started: Date.now(),
+      idle: null,
+      waiting: [],
+      pending: 0,
+      active: Date.now(),
+    });
+    const busy = this.working();
+    if (busy < this.limits.slots && !this.queue.length) this.start(socket, id);
     else {
       this.queue.push({ socket, id });
-      this.log.info(`engine ${worker} waits for a free slot (${this.running} of ${this.limits.slots} busy)`, {
+      this.watchQueue();
+      this.log.info(`engine ${worker} waits for a free slot (${busy} of ${this.limits.slots} busy)`, {
         module: "compute",
         userId: data.userId,
         channel: id,
@@ -175,13 +202,21 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     try {
       e.thread = startEngineThread(
         e.worker,
-        (out) => socket.emit("msg", { id, data: out }),
+        (out) => {
+          e.pending = Math.max(0, e.pending - 1);
+          e.active = Date.now();
+          socket.emit("msg", { id, data: out });
+          // An answered question may free the slot for an engine that waits.
+          if (this.queue.length && e.pending === 0) this.startWaiting();
+        },
         (why) => this.end(socket, id, why),
         undefined,
         this.limits.heapMb,
       );
-      this.running++;
+      this.threads.add(e);
       e.started = Date.now();
+      e.active = Date.now();
+      e.pending = e.waiting.length;
       e.idle = this.idle(socket, id);
       for (const m of e.waiting.splice(0)) e.thread.send(m);
       this.log.info(`engine ${e.worker} started`, { module: "compute", userId: data.userId, channel: id });
@@ -196,12 +231,31 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     }
   }
 
+  /** Purpose: how many engines are working now: one has a question unanswered or a message this recently. */
+  private working(): number {
+    const now = Date.now();
+    let n = 0;
+    for (const e of this.threads) if (e.pending > 0 || now - e.active < this.activeMs) n++;
+    return n;
+  }
+
   /** Purpose: give a freed slot to the engines waiting, oldest first. */
   private startWaiting(): void {
-    while (this.running < this.limits.slots && this.queue.length) {
+    while (this.queue.length && this.working() < this.limits.slots) {
       const q = this.queue.shift()!;
       if (q.socket.connected) this.start(q.socket, q.id);
     }
+    if (!this.queue.length && this.queueTimer) {
+      clearInterval(this.queueTimer);
+      this.queueTimer = null;
+    }
+  }
+
+  /** Purpose: look at the waiting engines again every so often while some wait. */
+  private watchQueue(): void {
+    if (this.queueTimer) return;
+    this.queueTimer = setInterval(() => this.startWaiting(), QUEUE_CHECK_MS);
+    this.queueTimer.unref?.();
   }
 
   /** Purpose: pass a message of the page to its engine. */
@@ -220,6 +274,8 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     }
     if (e.idle) clearTimeout(e.idle);
     e.idle = this.idle(socket, b.data.id);
+    e.pending++;
+    e.active = Date.now();
     e.thread.send(b.data.data);
   }
 
@@ -242,7 +298,7 @@ export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGat
     if (e.idle) clearTimeout(e.idle);
     if (e.thread) {
       e.thread.end();
-      this.running--;
+      this.threads.delete(e);
     } else {
       const k = this.queue.findIndex((q) => q.socket === socket && q.id === id);
       if (k >= 0) this.queue.splice(k, 1);
