@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Podpora kolei linowej: moc akustyczna przy przejeździe kabin po zestawach rolek",
     "noise.cable_car_station_lw_db": "Stacja kolei linowej: moc akustyczna napędu, koła napędowego i obsługi kabin",
     "noise.ferry_cruise_lw_db": "Prom z prędkością przelotową: moc akustyczna",
+    "noise.ferry_cruise_speed_slope_db": "Prom w ruchu: wzrost mocy akustycznej z prędkością (dB na dziesięciokrotny wzrost prędkości)",
+    "noise.ferry_cruise_reference_speed_ms": "Prom w ruchu: prędkość, dla której podano moc akustyczną",
     "noise.ferry_berth_lw_db": "Prom przy nabrzeżu: moc akustyczna silników, urządzeń pomocniczych i rampy",
     "noise.ferry_source_height_m": "Wysokość źródła promu nad wodą (komin, wloty maszynowni, wentylacja)",
     "cost.civil.at_grade_per_km": "Roboty budowlane na poziomie ulicy lub na wydzielonym torowisku, dwutorowe",

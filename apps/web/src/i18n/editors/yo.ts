@@ -1106,7 +1106,7 @@ export const editorsYo = {
   "jp.walkNote":
     "A kò lè gbé àwọn òpópónà tó yí A àti B ká wọlé, nítorí náà ìrìn ẹsẹ̀ jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
   "jp.walkStreets":
-    "Ìrìn ẹsẹ̀ láti A àti dé B ń tẹ̀lé àwọn òpópónà, pẹ̀lú gẹ̀rẹ́gẹ̀rẹ́ wọn àti ìdúró ní àwọn ibi ìrékọjá tó ní iná. Ìrìn ẹsẹ̀ nígbà ìyípadà jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
+    "Ìrìn ẹsẹ̀ láti A àti dé B ń tẹ̀lé àwọn òpópónà, pẹ̀lú gẹ̀rẹ́gẹ̀rẹ́ wọn àti ìdúró ní àwọn ibi ìrékọjá tó ní iná. Ìrìn ẹsẹ̀ nígbà ìyípadà náà ń tẹ̀lé àwọn òpópónà. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
   "jp.walkStreetsLoading": "Ń gbé àwọn òpópónà wọlé fún ìrìn ẹsẹ̀…",
   "jp.slopeNote":
     "A ń ka àkókò ìrìn lórí ìtẹ̀ láàárín òpin méjèèjì rẹ̀ (ìlànà ìrìn Tobler pẹ̀lú gíga ilẹ̀): gígun òkè àti sísọ̀kalẹ̀ gíga máa ń pẹ́ jù.",

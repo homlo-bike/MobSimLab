@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Insika yemoto yekhebula: amandla omsindo njengoba amakamelo edlula phezu kweqoqo lamarola",
     "noise.cable_car_station_lw_db": "Isiteshi semoto yekhebula: amandla omsindo wokudonsa, isondo lokushayela nokuphathwa kwamakamelo",
     "noise.ferry_cruise_lw_db": "Isikebhe ngesivinini sohambo: amandla omsindo",
+    "noise.ferry_cruise_speed_slope_db": "Isikebhe sabagibeli esihambayo: ukwenyuka kwamandla omsindo nesivinini (dB ngesivinini esiphindwe kalishumi)",
+    "noise.ferry_cruise_reference_speed_ms": "Isikebhe sabagibeli esihambayo: isivinini amandla omsindo anikezwe ngaso",
     "noise.ferry_berth_lw_db": "Isikebhe ethekwini: amandla omsindo wezinjini, imishini esizayo nendlela yokugibela",
     "noise.ferry_source_height_m": "Ukuphakama komthombo wesikebhe ngaphezu kwamanzi (ushimula, izimbobo zegumbi lenjini, ukungena komoya)",
     "cost.civil.at_grade_per_km": "Imisebenzi yokwakha ezingeni lomhlaba noma emzileni wawo, ujantshi omubili",

@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Kanatli yoʻl tayanchi: kabinalar shkiv toʻplamlari ustidan oʻtganda tovush quvvati",
     "noise.cable_car_station_lw_db": "Kanatli yoʻl stansiyasi: tortish, yetaklovchi gʻildirak va kabinalarni boshqarish tovush quvvati",
     "noise.ferry_cruise_lw_db": "Yurish tezligidagi parom: tovush quvvati",
+    "noise.ferry_cruise_speed_slope_db": "Harakatdagi parom: tovush quvvatining tezlik bilan oshishi (tezlik oʻn baravar oshganda dB)",
+    "noise.ferry_cruise_reference_speed_ms": "Harakatdagi parom: tovush quvvati berilgan tezlik",
     "noise.ferry_berth_lw_db": "Pristandagi parom: dvigatellar, yordamchi uskunalar va trap tovush quvvati",
     "noise.ferry_source_height_m": "Suvdan parom manbasining balandligi (moʻri, mashina boʻlimi kirishlari, ventilyatsiya)",
     "cost.civil.at_grade_per_km": "Koʻcha sathida yoki alohida yoʻlakda qurilish ishlari, ikki rels yoʻlli",

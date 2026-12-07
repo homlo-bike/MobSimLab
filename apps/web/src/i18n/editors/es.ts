@@ -1143,7 +1143,7 @@ export const editorsEs = {
   "jp.walkNote":
     "No se pudieron cargar las calles alrededor de A y B, por lo que los tramos a pie son la distancia en línea recta × 1,3. Los valores por defecto proceden de la biblioteca de supuestos.",
   "jp.walkStreets":
-    "Los tramos a pie desde A y hasta B siguen las calles, con sus pendientes y las esperas en los cruces con semáforo. Los tramos a pie en un transbordo son la distancia en línea recta × 1,3. Los valores por defecto proceden de la biblioteca de supuestos.",
+    "Los tramos a pie desde A y hasta B siguen las calles, con sus pendientes y las esperas en los cruces con semáforo. Los tramos a pie en un transbordo también siguen las calles. Los valores por defecto proceden de la biblioteca de supuestos.",
   "jp.walkStreetsLoading": "Cargando las calles para los tramos a pie…",
   "jp.slopeNote":
     "Las caminatas se calculan con la pendiente entre sus dos extremos (función de senderismo de Tobler con las alturas del terreno): cuesta arriba y en bajadas pronunciadas tardan más.",

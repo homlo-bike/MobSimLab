@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { journeyToGeoJson } from "../src/features/journey-planner/mapLayers";
 import { ridePath, streetRidePath, trackPath } from "../src/features/journey-planner/rides";
 import {
+  changeKey,
+  changeWalks,
   questionTiles,
   routeWalks,
   walkKey,
@@ -217,6 +219,32 @@ describe("walks along the streets", () => {
     expect(close.length).toBeLessThanOrEqual(far.length);
   });
 
+  it("lists the walks at a change of the planned journeys, each pair of stops once", () => {
+    const place = (stop_id?: string) => ({
+      name: stop_id ?? "",
+      lon: 10,
+      lat: 50,
+      ...(stop_id && { stop_id }),
+    });
+    const walk = (kind: "access" | "transfer", from?: string, to?: string): Leg => ({
+      type: "walk",
+      kind,
+      from: place(from),
+      to: place(to),
+      start_s: 0,
+      end_s: 60,
+      distance_m: 80,
+    });
+    const one = { legs: [walk("access", undefined, "s1"), walk("transfer", "s2", "s3")] };
+    const two = {
+      legs: [walk("transfer", "s2", "s3"), walk("transfer", "s4", "s4"), walk("transfer", "s3", "s2")],
+    };
+    expect(changeWalks([one, two])).toEqual([
+      ["s2", "s3"],
+      ["s3", "s2"],
+    ]);
+  });
+
   it("draws walks along their paths and rides along theirs, and the rest as straight lines", () => {
     const place = (name: string, lon: number, stop_id?: string) => ({
       name,
@@ -245,6 +273,14 @@ describe("walks along the streets", () => {
         ],
       ],
       [
+        changeKey("s2", "s3"),
+        [
+          [10.05, 50],
+          [10.0505, 50.0005],
+          [10.051, 50],
+        ],
+      ],
+      [
         "egress:s3",
         [
           [10.051, 50],
@@ -262,7 +298,11 @@ describe("walks along the streets", () => {
       ],
     });
     const lengths = fc.features.map((f) => (f.geometry as { coordinates: LonLat[] }).coordinates.length);
-    expect(lengths).toEqual([3, 3, 2, 3]);
+    expect(lengths).toEqual([3, 3, 3, 3]);
+    // A walk at a change that was not routed is a straight line.
+    paths.delete(changeKey("s2", "s3"));
+    const plain = journeyToGeoJson({ legs } as Journey, { walk: (l) => walkLegPath(l, paths) });
+    expect((plain.features[2]!.geometry as { coordinates: LonLat[] }).coordinates).toHaveLength(2);
     expect(
       journeyToGeoJson({ legs } as Journey).features.every(
         (f) => (f.geometry as { coordinates: LonLat[] }).coordinates.length === 2,

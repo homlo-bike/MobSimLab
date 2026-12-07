@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "索道支架：车厢经过托压索轮组时的声功率",
     "noise.cable_car_station_lw_db": "索道站：驱动、驱动轮和车厢运转的声功率",
     "noise.ferry_cruise_lw_db": "巡航速度下的渡轮：声功率",
+    "noise.ferry_cruise_speed_slope_db": "航行中的渡轮：声功率随速度的增加（速度每增至十倍的 dB）",
+    "noise.ferry_cruise_reference_speed_ms": "航行中的渡轮：声功率所对应的速度",
     "noise.ferry_berth_lw_db": "靠泊中的渡轮：发动机、辅机和跳板的声功率",
     "noise.ferry_source_height_m": "渡轮声源高出水面（烟囱、机舱进气口、通风）",
     "cost.civil.at_grade_per_km": "地面或独立路基的土建工程，双线",

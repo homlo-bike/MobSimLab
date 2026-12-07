@@ -1099,7 +1099,7 @@ export const editorsIg = {
   "jp.walkNote":
     "Enweghị ike ibudata okporo ụzọ ndị gbara A na B gburugburu, ya mere ije ụkwụ bụ ogologo ahịrị kwụ ọtọ × 1.3. Ụkpụrụ ndabara si n'ọbá akwụkwọ echiche.",
   "jp.walkStreets":
-    "Ije ụkwụ site na A na ruo B na-eso okporo ụzọ, tinyere mkpọda ha na nchere n'ebe ngafe nwere ọkụ. Ije ụkwụ mgbe a na-agbanwe ụgbọ bụ ogologo ahịrị kwụ ọtọ × 1.3. Ụkpụrụ ndabara si n'ọbá akwụkwọ echiche.",
+    "Ije ụkwụ site na A na ruo B na-eso okporo ụzọ, tinyere mkpọda ha na nchere n'ebe ngafe nwere ọkụ. Ije ụkwụ mgbe a na-agbanwe ụgbọ na-esokwa okporo ụzọ. Ụkpụrụ ndabara si n'ọbá akwụkwọ echiche.",
   "jp.walkStreetsLoading": "Na-ebudata okporo ụzọ maka ije ụkwụ…",
   "jp.slopeNote":
     "A na-agụ oge ije n'ugwu dị n'etiti nsọtụ ya abụọ (ọrụ ije Tobler na ịdị elu ala): ịrị elu na ịrịda nke siri ike na-ewe ogologo oge.",

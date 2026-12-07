@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Sostegno di funivia: potenza sonora al passaggio delle cabine sulle rulliere",
     "noise.cable_car_station_lw_db": "Stazione di funivia: potenza sonora di azionamento, puleggia motrice e movimentazione cabine",
     "noise.ferry_cruise_lw_db": "Traghetto a velocità di crociera: potenza sonora",
+    "noise.ferry_cruise_speed_slope_db": "Traghetto in navigazione: aumento della potenza sonora con la velocità (dB per velocità decuplicata)",
+    "noise.ferry_cruise_reference_speed_ms": "Traghetto in navigazione: velocità a cui è data la potenza sonora",
     "noise.ferry_berth_lw_db": "Traghetto all'ormeggio: potenza sonora di motori, ausiliari e rampa",
     "noise.ferry_source_height_m": "Altezza della sorgente del traghetto sull'acqua (fumaiolo, prese d'aria della sala macchine, ventilazione)",
     "cost.civil.at_grade_per_km": "Opere civili a raso o in sede propria, doppio binario",

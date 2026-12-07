@@ -2,13 +2,14 @@
  * The walks of a journey along the streets: from A to the stops round it, from the stops round B to B, and
  * from A to B all the way, routed on the walk graph (the one walk coverage uses). The planner takes their
  * times and distances in place of the straight line times the detour factor, and the map draws their paths.
- * Walks between two stops at a change stay the planner's estimate and a straight line.
+ * Walks between two stops at a change are routed once a plan uses them: the streets round both stops are
+ * loaded, the walk is routed and the question is planned again with it.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { walkTiles } from "../walk/model";
 import type { WalkEngine, WalkEngineLoader, WalkPath, WalkTileFetcher } from "../walk/types";
 import type { HeightFetcher } from "./heights";
-import type { Leg, LonLat, RoutedWalks, Stop } from "./types";
+import type { Leg, LonLat, RoutedTransfer, RoutedWalks, Stop } from "./types";
 
 /** The streets are loaded this far beyond the walking distance, so a point snaps to a street past it, m. */
 const MARGIN_M = 250;
@@ -43,6 +44,8 @@ export interface StreetWalkInputs {
   loadWalk: WalkEngineLoader | null;
   fetchTile: WalkTileFetcher;
   fetchHeights: HeightFetcher;
+  /** Stop pairs `[from, to]` of the walks at a change in the journeys planned so far. */
+  changes?: readonly (readonly [string, string])[];
 }
 
 /** Purpose: the key a walk's path is kept under: the leg's kind and its stop. */
@@ -50,12 +53,33 @@ export function walkKey(kind: "access" | "egress" | "direct", stopId?: string): 
   return kind === "direct" ? "direct" : `${kind}:${stopId ?? ""}`;
 }
 
+/** Purpose: the key the walk at a change from one stop to another is kept under. */
+export function changeKey(fromStopId: string, toStopId: string): string {
+  return `transfer:${fromStopId}>${toStopId}`;
+}
+
+/** Purpose: the stop pairs of the walks at a change in some journeys, each pair once. */
+export function changeWalks(journeys: readonly { legs: readonly Leg[] }[]): [string, string][] {
+  const seen = new Map<string, [string, string]>();
+  for (const j of journeys)
+    for (const l of j.legs) {
+      const from = l.type === "walk" && l.kind === "transfer" ? l.from.stop_id : undefined;
+      const to = l.type === "walk" ? l.to.stop_id : undefined;
+      if (from && to && from !== to) seen.set(changeKey(from, to), [from, to]);
+    }
+  return [...seen.values()];
+}
+
 /** Purpose: the path of a journey's walk along the streets, when it was routed. */
 export function walkLegPath(
   leg: Extract<Leg, { type: "walk" }>,
   paths: ReadonlyMap<string, LonLat[]> | undefined,
 ): LonLat[] | null {
-  if (!paths || leg.kind === "transfer") return null;
+  if (!paths) return null;
+  if (leg.kind === "transfer")
+    return leg.from.stop_id && leg.to.stop_id
+      ? (paths.get(changeKey(leg.from.stop_id, leg.to.stop_id)) ?? null)
+      : null;
   const stop = leg.kind === "access" ? leg.to.stop_id : leg.kind === "egress" ? leg.from.stop_id : undefined;
   return paths.get(walkKey(leg.kind, stop)) ?? null;
 }
@@ -187,9 +211,72 @@ export async function routeWalks(engine: WalkEngine, q: StreetWalkInputs): Promi
   return paths.size ? { walks, paths } : null;
 }
 
+/** A walk at a change routed along the streets; `null` when the streets do not join the two stops. */
+type ChangeWalk = { walk: RoutedTransfer; path: LonLat[] } | null;
+
+/**
+ * Purpose: route walks at a change on the kept network, loading the streets round each pair first.
+ * Pairs whose streets would take the network past `MAX_TILES` are left to the planner's estimate (not kept,
+ * so a later question may route them). Output: the routed walks by `changeKey`.
+ */
+async function routeChanges(
+  kept: Kept,
+  pairs: readonly (readonly [string, string])[],
+  q: StreetWalkInputs,
+  alive: () => boolean,
+): Promise<Map<string, ChangeWalk>> {
+  const out = new Map<string, ChangeWalk>();
+  const engine = kept.engine;
+  if (!engine.walkPaths) return out;
+  const byId = new Map(q.stops.map((s) => [s.stop_id, s] as const));
+  const at = (s: Stop): LonLat => [s.stop_lon, s.stop_lat];
+  const ends = pairs.flatMap(([f, t]) => {
+    const from = byId.get(f);
+    const to = byId.get(t);
+    return from && to ? [{ key: changeKey(f, t), from: at(from), to: at(to) }] : [];
+  });
+  const tiles = new Set(kept.tiles);
+  const need: [number, number][] = [];
+  const fits = ends.filter((e) => {
+    const fresh = walkTiles(boxRound([e.from, e.to], MARGIN_M)).filter(([x, y]) => !tiles.has(`${x}/${y}`));
+    if (tiles.size + fresh.length > MAX_TILES) return false;
+    for (const [x, y] of fresh) {
+      tiles.add(`${x}/${y}`);
+      need.push([x, y]);
+    }
+    return true;
+  });
+  if (!fits.length) return out;
+  await loadStreets(kept, need, q, alive);
+  if (!alive()) return out;
+  const settings = { walk_speed_kmh: q.walkSpeedKmh, walk_slope_k: q.walkSlopeK };
+  const speed = Math.max(0.1, q.walkSpeedKmh / 3.6);
+  for (const e of fits) {
+    const limit = (metresBetween(e.from, e.to) * MAX_DETOUR + 2 * MARGIN_M) / speed;
+    const [w] = await engine.walkPaths(e.from, [e.to], true, limit, settings);
+    const [from_stop_id, to_stop_id] = e.key.slice("transfer:".length).split(">") as [string, string];
+    out.set(
+      e.key,
+      w
+        ? {
+            walk: {
+              from_stop_id,
+              to_stop_id,
+              distance_m: w.distance_m,
+              duration_s: Math.round(w.duration_s),
+            },
+            path: w.path,
+          }
+        : null,
+    );
+  }
+  return out;
+}
+
 /**
  * Purpose: the walks of the question from A to B along the streets, loaded as A and B are set. The streets
- * loaded so far are kept, so moving A or B within them asks for no more tiles.
+ * loaded so far are kept, so moving A or B within them asks for no more tiles. The walks at a change in
+ * `changes` are routed as they come and added to the answer, so the question is planned again with them.
  * Output: the state and, once ready, the routed walks; `null` walks mean the planner's own estimate applies.
  */
 export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; walks: StreetWalks | null } {
@@ -198,6 +285,10 @@ export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; w
     walks: null,
   });
   const kept = useRef<Kept | null>(null);
+  /** Walks at a change routed so far, for the walking settings in `changeFor`. */
+  const changed = useRef(new Map<string, ChangeWalk>());
+  const changeFor = useRef("");
+  const [changeVersion, setChangeVersion] = useState(0);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const latest = useRef(q);
   latest.current = q;
@@ -230,6 +321,35 @@ export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; w
       live = false;
     };
   }, [a, b, stops, maxAccessM, maxWalkOnlyM, walkSpeedKmh, walkSlopeK, loadWalk]);
+  const ready = answer.state === "ready";
+  const pairsKey = JSON.stringify(q.changes ?? []);
+  useEffect(() => {
+    const walking = JSON.stringify([stops.length, walkSpeedKmh, walkSlopeK]);
+    if (changeFor.current !== walking) {
+      changeFor.current = walking;
+      changed.current = new Map();
+    }
+    const pairs = (JSON.parse(pairsKey) as [string, string][]).filter(
+      ([f, t]) => !changed.current.has(changeKey(f, t)),
+    );
+    if (!ready || !pairs.length || !loadWalk) return;
+    let live = true;
+    const alive = () => live;
+    queue.current = queue.current.then(async () => {
+      if (!live || !kept.current) return;
+      try {
+        const found = await routeChanges(kept.current, pairs, latest.current, alive);
+        if (!live || !found.size) return;
+        for (const [k, w] of found) changed.current.set(k, w);
+        setChangeVersion((v) => v + 1);
+      } catch {
+        /* the planner's estimate stays */
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [ready, pairsKey, stops, walkSpeedKmh, walkSlopeK, loadWalk]);
   useEffect(
     () => () => {
       void queue.current.then(() => {
@@ -239,5 +359,16 @@ export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; w
     },
     [],
   );
-  return answer;
+  const base = answer.walks;
+  const walks = useMemo((): StreetWalks | null => {
+    const routed = [...changed.current.entries()].filter(
+      (e): e is [string, NonNullable<ChangeWalk>] => e[1] !== null,
+    );
+    if (!base || !routed.length) return base;
+    const paths = new Map(base.paths);
+    for (const [k, w] of routed) paths.set(k, w.path);
+    return { walks: { ...base.walks, transfers: routed.map(([, w]) => w.walk) }, paths };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `changeVersion` marks new walks at a change
+  }, [base, changeVersion]);
+  return { state: answer.state, walks };
 }

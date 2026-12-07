@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "케이블카 지주: 캐빈이 롤러 조립체를 지날 때 음향 파워",
     "noise.cable_car_station_lw_db": "케이블카 정류장: 구동, 구동 활차, 캐빈 취급 음향 파워",
     "noise.ferry_cruise_lw_db": "순항 속도 페리: 음향 파워",
+    "noise.ferry_cruise_speed_slope_db": "운항 중인 여객선: 속도에 따른 음향 파워 증가(속도 10배당 dB)",
+    "noise.ferry_cruise_reference_speed_ms": "운항 중인 여객선: 음향 파워가 주어진 속도",
     "noise.ferry_berth_lw_db": "접안 중인 페리: 엔진, 보조 기관, 램프 음향 파워",
     "noise.ferry_source_height_m": "수면 기준 페리 음원 높이(연돌, 기관실 흡기구, 환기)",
     "cost.civil.at_grade_per_km": "노면 또는 전용 궤도의 토목 공사, 복선",

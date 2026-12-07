@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "የኬብል መኪና ምሰሶ፡ ካቢኖች በሮለር ስብስብ ላይ ሲያልፉ የድምፅ ኃይል",
     "noise.cable_car_station_lw_db": "የኬብል መኪና ጣቢያ፡ የመጎተቻ፣ የመንጃ ጎማና የካቢን አያያዝ የድምፅ ኃይል",
     "noise.ferry_cruise_lw_db": "በጉዞ ፍጥነት ጀልባ፡ የድምፅ ኃይል",
+    "noise.ferry_cruise_speed_slope_db": "በጉዞ ላይ ያለ ጀልባ፦ የድምፅ ኃይል ከፍጥነት ጋር መጨመር (ፍጥነቱ አሥር እጥፍ ሲሆን dB)",
+    "noise.ferry_cruise_reference_speed_ms": "በጉዞ ላይ ያለ ጀልባ፦ የድምፅ ኃይሉ የተሰጠበት ፍጥነት",
     "noise.ferry_berth_lw_db": "በወደብ ጀልባ፡ የሞተሮች፣ ረዳት መሣሪያዎችና መወጣጫ የድምፅ ኃይል",
     "noise.ferry_source_height_m": "የጀልባ ምንጭ ቁመት ከውሃ በላይ (ጭስ ማውጫ፣ የሞተር ክፍል መተንፈሻዎች፣ የአየር መግቢያ)",
     "cost.civil.at_grade_per_km": "በመሬት ደረጃ ወይም በተለየ መስመር የሲቪል ሥራዎች፣ ድርብ ሐዲድ",

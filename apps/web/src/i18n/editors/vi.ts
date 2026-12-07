@@ -1102,7 +1102,7 @@ export const editorsVi = {
   "jp.walkNote":
     "Không tải được các đường phố quanh A và B, nên quãng đi bộ là khoảng cách đường thẳng × 1,3. Giá trị mặc định lấy từ thư viện giả định.",
   "jp.walkStreets":
-    "Quãng đi bộ từ A và đến B đi theo đường phố, có tính độ dốc và thời gian chờ ở lối qua đường có đèn tín hiệu. Quãng đi bộ khi đổi tuyến là khoảng cách đường thẳng × 1,3. Giá trị mặc định lấy từ thư viện giả định.",
+    "Quãng đi bộ từ A và đến B đi theo đường phố, có tính độ dốc và thời gian chờ ở lối qua đường có đèn tín hiệu. Quãng đi bộ khi đổi tuyến cũng đi theo đường phố. Giá trị mặc định lấy từ thư viện giả định.",
   "jp.walkStreetsLoading": "Đang tải đường phố cho các quãng đi bộ…",
   "jp.slopeNote":
     "Thời gian đi bộ được tính theo độ dốc giữa hai đầu (hàm đi bộ Tobler với độ cao địa hình): lên dốc và xuống dốc gắt mất nhiều thời gian hơn.",

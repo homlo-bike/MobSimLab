@@ -1142,7 +1142,7 @@ export const editorsSw = {
   "jp.walkNote":
     "Barabara zinazozunguka A na B hazikuweza kupakiwa, kwa hiyo matembezi ni umbali wa mstari ulionyooka × 1.3. Thamani chaguo-msingi zinatoka kwenye maktaba ya dhana.",
   "jp.walkStreets":
-    "Matembezi kutoka A na hadi B hufuata barabara, pamoja na miteremko yake na kusubiri kwenye vivuko vyenye taa. Matembezi wakati wa kubadilisha ni umbali wa mstari ulionyooka × 1.3. Thamani chaguo-msingi zinatoka kwenye maktaba ya dhana.",
+    "Matembezi kutoka A na hadi B hufuata barabara, pamoja na miteremko yake na kusubiri kwenye vivuko vyenye taa. Matembezi wakati wa kubadilisha pia hufuata barabara. Thamani chaguo-msingi zinatoka kwenye maktaba ya dhana.",
   "jp.walkStreetsLoading": "Inapakia barabara kwa ajili ya matembezi…",
   "jp.slopeNote":
     "Muda wa kutembea hukokotolewa kwenye mteremko kati ya ncha zake mbili (kanuni ya matembezi ya Tobler pamoja na miinuko ya ardhi): kupanda na kushuka kwa kasi huchukua muda zaidi.",

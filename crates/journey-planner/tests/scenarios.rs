@@ -7,8 +7,8 @@ use journey_planner::timetable::{
     FrequencyPattern, PatternStop, Period, PeriodKind, Route, Stop, StopTime, Transfer, Trip,
 };
 use journey_planner::{
-    Journey, Leg, Planner, ProfileQuery, Query, RoutedWalk, RoutedWalks, Settings, TimeMode,
-    Timetable, WaitKind, WalkKind,
+    Journey, Leg, Planner, ProfileQuery, Query, RoutedTransfer, RoutedWalk, RoutedWalks, Settings,
+    TimeMode, Timetable, WaitKind, WalkKind,
 };
 
 const H: u32 = 3600;
@@ -705,4 +705,96 @@ fn walks_routed_along_the_streets_replace_the_straight_line_estimate() {
     let j = p.plan_with_walks(&far, &direct).journeys.remove(0);
     assert_eq!(kinds(&j), ["walk"]);
     assert_eq!(walk(&j, 0), (1200, 1500.0));
+}
+
+#[test]
+fn walks_at_a_change_routed_along_the_streets_replace_the_estimate() {
+    let p = Planner::new(&network(), Settings::default());
+    let q = Query {
+        from: ll(0.0, -200.0),
+        to: ll(2000.0, 3200.0),
+        time_s: 10 * H + 2 * M,
+        mode: TimeMode::DepartAt,
+        from_elevation_m: None,
+        to_elevation_m: None,
+    };
+    let change = |j: &Journey| {
+        j.legs
+            .iter()
+            .find_map(|l| match l {
+                Leg::Walk {
+                    kind: journey_planner::WalkKind::Transfer,
+                    start_s,
+                    end_s,
+                    distance_m,
+                    ..
+                } => Some((*end_s - *start_s, *distance_m)),
+                _ => None,
+            })
+            .expect("a walk at a change")
+    };
+    let plain = p.plan(&q).journeys.remove(0);
+    // 50 m between the platforms at Central: 52 s walk + 60 s level change.
+    assert_eq!(change(&plain).0, 112);
+    // The streets make it 180 m and 150 s; the level change between platforms is still added.
+    let walks = RoutedWalks {
+        transfers: vec![RoutedTransfer {
+            from_stop_id: "c_m".into(),
+            to_stop_id: "c_t".into(),
+            distance_m: 180.0,
+            duration_s: 150,
+        }],
+        ..RoutedWalks::default()
+    };
+    let routed = p.plan_with_walks(&q, &walks).journeys.remove(0);
+    assert_consistent(&routed);
+    assert_eq!(change(&routed), (210, 180.0));
+    assert_eq!(routed.breakdown.transfer_walk_s, 210);
+    // The other direction is not listed and keeps the estimate.
+    let back = RoutedWalks {
+        transfers: vec![RoutedTransfer {
+            from_stop_id: "c_t".into(),
+            to_stop_id: "c_m".into(),
+            distance_m: 180.0,
+            duration_s: 150,
+        }],
+        ..RoutedWalks::default()
+    };
+    assert_eq!(
+        change(&p.plan_with_walks(&q, &back).journeys.remove(0)).0,
+        112
+    );
+}
+
+#[test]
+fn a_change_time_fixed_by_the_timetable_is_not_replaced_by_the_streets() {
+    let mut tt = network();
+    tt.transfers.push(Transfer {
+        from_stop_id: "c_m".into(),
+        to_stop_id: "c_t".into(),
+        transfer_type: 2,
+        min_transfer_time: Some(300),
+        max_wait_s: None,
+        estimated: false,
+    });
+    let p = Planner::new(&tt, Settings::default());
+    let q = Query {
+        from: ll(0.0, -200.0),
+        to: ll(2000.0, 3200.0),
+        time_s: 10 * H + 2 * M,
+        mode: TimeMode::DepartAt,
+        from_elevation_m: None,
+        to_elevation_m: None,
+    };
+    let walks = RoutedWalks {
+        transfers: vec![RoutedTransfer {
+            from_stop_id: "c_m".into(),
+            to_stop_id: "c_t".into(),
+            distance_m: 180.0,
+            duration_s: 150,
+        }],
+        ..RoutedWalks::default()
+    };
+    let j = p.plan_with_walks(&q, &walks).journeys.remove(0);
+    assert_eq!(j.breakdown.transfer_walk_s, 300);
 }

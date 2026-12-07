@@ -1157,7 +1157,7 @@ export const editorsFr = {
   "jp.walkNote":
     "Les rues autour de A et de B n'ont pas pu être chargées : les trajets à pied sont donc la distance à vol d'oiseau × 1,3. Les valeurs par défaut viennent de la bibliothèque d'hypothèses.",
   "jp.walkStreets":
-    "Les trajets à pied depuis A et vers B suivent les rues, avec leurs pentes et les attentes aux traversées à feux. Les trajets à pied lors d'une correspondance sont la distance à vol d'oiseau × 1,3. Les valeurs par défaut viennent de la bibliothèque d'hypothèses.",
+    "Les trajets à pied depuis A et vers B suivent les rues, avec leurs pentes et les attentes aux traversées à feux. Les trajets à pied lors d'une correspondance suivent aussi les rues. Les valeurs par défaut viennent de la bibliothèque d'hypothèses.",
   "jp.walkStreetsLoading": "Chargement des rues pour les trajets à pied…",
   "jp.slopeNote":
     "La marche est chronométrée sur la pente entre ses deux extrémités (fonction de randonnée de Tobler avec les altitudes du terrain) : en montée et en forte descente, elle prend plus de temps.",

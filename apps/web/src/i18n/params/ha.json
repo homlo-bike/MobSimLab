@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Sandar motar igiya: ƙarfin sauti yayin da ɗakuna ke wucewa a kan saitin kuraye",
     "noise.cable_car_station_lw_db": "Tashar motar igiya: ƙarfin sautin jan aiki, taya mai tuƙi da sarrafa ɗakuna",
     "noise.ferry_cruise_lw_db": "Jirgin ruwa a gudun tafiya: ƙarfin sauti",
+    "noise.ferry_cruise_speed_slope_db": "Jirgin fasinja a tafiya: ƙaruwar ƙarfin sauti da gudu (dB ga kowane gudu sau goma)",
+    "noise.ferry_cruise_reference_speed_ms": "Jirgin fasinja a tafiya: gudun da aka ba ƙarfin sauti don shi",
     "noise.ferry_berth_lw_db": "Jirgin ruwa a tashar jiragen ruwa: ƙarfin sautin injuna, kayan taimako da tsani",
     "noise.ferry_source_height_m": "Tsayin tushen jirgin ruwa sama da ruwa (bututun hayaƙi, mashigan ɗakin inji, iskar shiga)",
     "cost.civil.at_grade_per_km": "Ayyukan gine-gine a matakin ƙasa ko hanya ta musamman, dogo biyu",

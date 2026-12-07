@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Torre de teleférico: potencia sonora al pasar las cabinas por los balancines",
     "noise.cable_car_station_lw_db": "Estación de teleférico: potencia sonora del accionamiento, la polea motriz y el manejo de cabinas",
     "noise.ferry_cruise_lw_db": "Ferry a velocidad de crucero: potencia sonora",
+    "noise.ferry_cruise_speed_slope_db": "Ferry en navegación: aumento de la potencia sonora con la velocidad (dB por cada velocidad diez veces mayor)",
+    "noise.ferry_cruise_reference_speed_ms": "Ferry en navegación: velocidad para la que se da la potencia sonora",
     "noise.ferry_berth_lw_db": "Ferry atracado: potencia sonora de motores, auxiliares y rampa",
     "noise.ferry_source_height_m": "Altura de la fuente del ferry sobre el agua (chimenea, rejillas de la sala de máquinas, ventilación)",
     "cost.civil.at_grade_per_km": "Obra civil a nivel de calle o en plataforma propia, vía doble",

@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Òpó ọkọ̀ okùn: agbára ohùn bí àwọn yàrá ṣe ń kọjá lórí àkójọ rólà",
     "noise.cable_car_station_lw_db": "Ibùdó ọkọ̀ okùn: agbára ohùn fífà, kẹ̀kẹ́ awakọ̀ àti ìṣàkóso yàrá",
     "noise.ferry_cruise_lw_db": "Ọkọ̀ ojú omi ní ìyára ìrìn: agbára ohùn",
+    "noise.ferry_cruise_speed_slope_db": "Ọkọ̀ ojú omi tí ń rìn: ìgòkè agbára ohùn pẹ̀lú ìyára (dB fún ìyára tí ó pọ̀ sí i ní ìlọ́po mẹ́wàá)",
+    "noise.ferry_cruise_reference_speed_ms": "Ọkọ̀ ojú omi tí ń rìn: ìyára tí a fún agbára ohùn fún",
     "noise.ferry_berth_lw_db": "Ọkọ̀ ojú omi ní èbúté: agbára ohùn ẹ̀rọ, ohun èlò ìrànlọ́wọ́ àti àkàbà",
     "noise.ferry_source_height_m": "Gíga orísun ọkọ̀ ojú omi lórí omi (èéfín, ihò yàrá ẹ̀rọ, ẹnu afẹ́fẹ́)",
     "cost.civil.at_grade_per_km": "Iṣẹ́ ìkọ́lé ní ìpele ilẹ̀ tàbí ọ̀nà tirẹ̀, ojú irin méjì",

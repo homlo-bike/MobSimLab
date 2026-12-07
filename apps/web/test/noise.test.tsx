@@ -37,7 +37,7 @@ vi.mock("../src/features/noise/mapLayer", () => ({
 }));
 
 import { noiseCalculationIn } from "../src/features/noise/plugin";
-import { lineNoiseDelta, railSources, streetLineSources } from "../src/features/noise/sources";
+import { lineNoiseDelta, pluginSources, railSources, streetLineSources } from "../src/features/noise/sources";
 import { setOwnVehicles } from "../src/features/fleet/registry";
 import type { OwnVehicle } from "../src/features/fleet/model";
 import type { LineView, VehicleProfile } from "../src/features/street-lines/types";
@@ -107,6 +107,39 @@ describe("noise sources", () => {
     expect(trolley[0]!.electric_delta_db).toBe(null);
     const own = streetLineSources(lineView(), profile, lines[0]!.flows, true, -11);
     expect(own.every((l) => l.electric && l.electric_delta_db === -11)).toBe(true);
+  });
+
+  it("gives each stretch of a ferry route its leg's mean speed", () => {
+    const tools = {
+      ferry: {
+        kit: "water-route" as const,
+        doc: { name: "Harbour" },
+        line: null,
+        noise: {
+          kit: "water-route" as const,
+          mode: "ferry",
+          vessel: "monohull",
+          headway_s: 1800,
+          legs: [
+            {
+              path: [
+                [0, 0],
+                [0.01, 0],
+              ] as [number, number][],
+              length_m: 1000,
+              time_s: 250,
+            },
+          ],
+          berths: [{ lonlat: [0, 0] as [number, number], name: "A", docked_s: 600 }],
+        },
+      },
+    };
+    const src = pluginSources(tools);
+    const cruise = src.filter((p) => p.lw_key === "noise.ferry_cruise_lw_db");
+    expect(cruise.length).toBeGreaterThan(0);
+    expect(cruise.every((p) => p.speed_ms === 4)).toBe(true);
+    // A vessel lying at the pier does not move.
+    expect(src.find((p) => p.lw_key === "noise.ferry_berth_lw_db")?.speed_ms).toBeUndefined();
   });
 
   it("takes the propulsion noise value of the line's vehicle when it has one", () => {

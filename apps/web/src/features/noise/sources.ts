@@ -201,6 +201,8 @@ function ferrySources(id: string, name: string, x: WaterNoiseShape): NoisePointS
           lw_key: "noise.ferry_cruise_lw_db",
           context,
           active: scale(PLUGIN_SERVICE, (2 * (d / n) * sPerM) / x.headway_s),
+          // The leg's mean speed: the sound power under way rises with it (noise.ferry_cruise_speed_slope_db).
+          speed_ms: 1 / sPerM,
         });
       }
     }

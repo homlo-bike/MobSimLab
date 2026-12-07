@@ -469,6 +469,8 @@
     "noise.cable_car_tower_lw_db": "Nguzo ya gari la kamba: nguvu ya sauti vyumba vinapopita juu ya seti za magurudumu",
     "noise.cable_car_station_lw_db": "Kituo cha gari la kamba: nguvu ya sauti ya uvutaji, gurudumu la kuendesha na kushughulikia vyumba",
     "noise.ferry_cruise_lw_db": "Feri kwa kasi ya safari: nguvu ya sauti",
+    "noise.ferry_cruise_speed_slope_db": "Feri ikisafiri: ongezeko la nguvu ya sauti pamoja na kasi (dB kwa kila kasi mara kumi)",
+    "noise.ferry_cruise_reference_speed_ms": "Feri ikisafiri: kasi ambayo nguvu ya sauti imetolewa kwayo",
     "noise.ferry_berth_lw_db": "Feri gatini: nguvu ya sauti ya injini, vifaa saidizi na ngazi ya kupandia",
     "noise.ferry_source_height_m": "Urefu wa chanzo cha feri juu ya maji (bomba la moshi, viingilio vya chumba cha injini, uingizaji hewa)",
     "cost.civil.at_grade_per_km": "Kazi za kiraia za usawa wa barabara au njia maalum, reli mbili",

@@ -1141,7 +1141,7 @@ export const editorsNl = {
   "jp.walkNote":
     "De straten rond A en B konden niet worden geladen, dus looproutes zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
   "jp.walkStreets":
-    "Looproutes vanaf A en naar B volgen de straten, met hun hellingen en de wachttijden bij oversteekplaatsen met verkeerslichten. Looproutes bij een overstap zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
+    "Looproutes vanaf A en naar B volgen de straten, met hun hellingen en de wachttijden bij oversteekplaatsen met verkeerslichten. Ook looproutes bij een overstap volgen de straten. De standaardwaarden komen uit de aannamebibliotheek.",
   "jp.walkStreetsLoading": "Straten voor de looproutes laden…",
   "jp.slopeNote":
     "Looptijden worden berekend op de helling tussen beide uiteinden (Toblers wandelfunctie met de terreinhoogten): bergop en steil bergaf duurt langer.",
