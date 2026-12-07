@@ -30,7 +30,7 @@ import {
 } from "./network";
 import { ProfileChart } from "./ProfileChart";
 import { NO_RIDE_SOURCES, ridePath, type RideSources } from "./rides";
-import { useStreetWalks, walkLegPath } from "./walks";
+import { changeWalks, useStreetWalks, walkLegPath } from "./walks";
 import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
 import type { WalkEngineLoader, WalkTileFetcher } from "../walk/types";
 import { loadRailEngine } from "../railways/engine";
@@ -362,6 +362,8 @@ export function JourneyPlanner({
   }, [routed, settings, sameNameM, projectSettings, loadPlanner]);
 
   // The walks from A and to B along the streets; until they are loaded the planner's own estimate applies.
+  // The walks at a change in the planned journeys follow once the plan names them.
+  const [changes, setChanges] = useState<[string, string][]>([]);
   const effective = { ...projectSettings, ...settings };
   const streetWalks = useStreetWalks({
     a,
@@ -374,6 +376,7 @@ export function JourneyPlanner({
     loadWalk: engine?.planWithWalks ? loadWalk : null,
     fetchTile: fetchWalkTiles,
     fetchHeights,
+    changes,
   });
   const walks = streetWalks.walks?.walks ?? null;
   const time = parseClock(timeText);
@@ -395,6 +398,7 @@ export function JourneyPlanner({
     [engine, a, b, time, mode, aZ, bZ, walks],
   );
   const plan = planned.plan;
+  useEffect(() => setChanges(changeWalks(plan?.journeys ?? [])), [plan]);
   useEffect(() => setChosen(0), [plan]);
   const profile = useAnswer(
     (): ProfilePoint[] | Promise<ProfilePoint[]> => {

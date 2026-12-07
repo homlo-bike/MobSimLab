@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 wissel: slaggeluid {db} dB van {extent} vóór tot {extent} na de wissel",
   "noise.check.switch_slow": "{count} wissels: geen slaggeluid onder {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 wissel: geen slaggeluid onder {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} ondergronds: geen geluid aan het oppervlak; tunnelmonden worden nog niet gemodelleerd",
+  "noise.check.underground": "{length} ondergronds: geen geluid aan het oppervlak behalve bij de tunnelmonden, die uitstralen vanuit een geschat geluidsniveau in de tunnel (ISO 12354-4)",
   "osm.highway.bridleway": "ruiterpad",
   "osm.highway.busway": "busbaan",
   "osm.highway.cycleway": "fietspad",

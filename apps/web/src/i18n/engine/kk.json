@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 бағыттама: одан {extent} бұрын және {extent} кейін соққы шуы {db} dB",
   "noise.check.switch_slow": "{count} бағыттама: {speed} км/сағ-тан төмен соққы шуы жоқ (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 бағыттама: {speed} км/сағ-тан төмен соққы шуы жоқ (CNOSSOS-EU)",
-  "noise.check.underground": "{length} жер асты: жер бетінде шу жоқ; туннель порталдары әзірге модельденбейді",
+  "noise.check.underground": "{length} жер асты: туннель порталдарынан басқа жерде жер бетінде шу жоқ; порталдар туннель ішіндегі бағаланған дыбыс деңгейінен сәулелейді (ISO 12354-4)",
   "osm.highway.bridleway": "атпен жүретін жол",
   "osm.highway.busway": "автобус жолы",
   "osm.highway.cycleway": "велосипед жолы",

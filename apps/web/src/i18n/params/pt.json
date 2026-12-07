@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Escolha modal: minutos para ir e vir do automóvel e estacionar, por viagem de automóvel",
     "demand.transit.access_factor": "Transporte público: caminhada mais longa para ou de uma parada, como múltiplo da área de influência do modo",
     "demand.transit.transfer_max_m": "Transporte público: caminhada mais longa entre duas paradas para mudar de linha",
+    "demand.transit.unserved_time_ratio": "Resultados: listar um par como mal atendido quando o transporte público leva mais que este múltiplo do tempo de carro",
     "demand.cycle.factor.track": "Área de influência: um metro em uma ciclovia separada conta como esta parte de um metro em uma rua comum",
     "demand.cycle.factor.lane": "Área de influência: um metro em uma ciclofaixa pintada conta como esta parte de um metro em uma rua comum",
     "demand.cycle.factor.busy_road": "Área de influência: um metro em uma via principal sem ciclofaixa conta como esta parte de um metro em uma rua comum",
@@ -467,7 +468,13 @@
     "noise.tram_embedded_track_db": "Bondes em via embebida na rua: somado à parte da via do ruído de rolamento",
     "noise.cable_car_tower_lw_db": "Torre de teleférico: potência sonora quando as cabines passam nos balancins",
     "noise.cable_car_station_lw_db": "Estação de teleférico: potência sonora do acionamento, da roda motriz e do movimento das cabines",
+    "noise.tunnel_diffusivity_db": "Boca de túnel: termo de difusividade do som na abertura",
+    "noise.tunnel_wall_absorption": "Boca de túnel: coeficiente médio de absorção sonora das paredes, via e veículos",
+    "noise.tunnel_opening_width_m": "Boca de túnel: largura da abertura",
+    "noise.tunnel_opening_height_m": "Boca de túnel: altura da abertura",
     "noise.ferry_cruise_lw_db": "Ferry à velocidade de cruzeiro: potência sonora",
+    "noise.ferry_cruise_speed_slope_db": "Ferry em navegação: aumento da potência sonora com a velocidade (dB por velocidade dez vezes maior)",
+    "noise.ferry_cruise_reference_speed_ms": "Ferry em navegação: velocidade a que se refere a potência sonora",
     "noise.ferry_berth_lw_db": "Ferry atracado: potência sonora de motores, auxiliares e rampa",
     "noise.ferry_source_height_m": "Altura da fonte do ferry acima da água (chaminé, grelhas da casa das máquinas, ventilação)",
     "cost.civil.at_grade_per_km": "Obras civis no nível da rua ou em leito próprio, via dupla",
@@ -679,7 +686,15 @@
     "benefit.ridership.frequency_elasticity": "Passageiros: elasticidade da frequência (variação dos passageiros de uma linha para uma variação das suas partidas)",
     "cost.land.width_double_m": "Compra de terrenos e imóveis: largura do terreno comprado ao longo de uma via dupla",
     "cost.land.width_single_m": "Compra de terrenos e imóveis: largura do terreno comprado ao longo de uma via única",
-    "cost.land.compensation_share": "Compra de terrenos e imóveis: edificações e outras indenizações além do valor do terreno"
+    "cost.land.compensation_share": "Compra de terrenos e imóveis: edificações e outras indenizações além do valor do terreno",
+    "road.passenger_load_share": "Simulação viária: parcela dos lugares de um veículo ocupados em média, para a sua massa em marcha",
+    "road.passenger_mass_kg": "Simulação viária: massa de um passageiro",
+    "analysis.suggest_speed_kmh": "Sugestões de linhas: velocidade de um autocarro esboçado entre paragens",
+    "analysis.suggest_detour": "Sugestões de linhas: comprimento pelas ruas de uma linha esboçada face ao comprimento em linha reta",
+    "analysis.suggest_transfer_weight": "Sugestões de linhas: quanto conta uma viagem com um transbordo face a uma direta",
+    "analysis.suggest_min_trips_per_bus_hour": "Sugestões de linhas: mínimo de viagens por hora-autocarro para desenhar uma linha esboçada",
+    "analysis.suggest_trips_per_person": "Sugestões de linhas sem simulação de procura: viagens motorizadas de um residente por dia útil",
+    "analysis.suggest_reach_m": "Sugestões de linhas sem simulação de procura: distância em que as viagens entre dois lugares caem para cerca de um terço"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",
@@ -762,6 +777,7 @@
     "t CO2e per station": "t CO2e por estação",
     "kg CO2e per vehicle-km": "kg CO2e por veículo-km",
     "boardings per route-km a day": "embarques por km de linha por dia",
-    "boardings per vehicle a day": "embarques por veículo em serviço por dia"
+    "boardings per vehicle a day": "embarques por veículo em serviço por dia",
+    "trips/bus-hour": "viagens/hora-autocarro"
   }
 }

@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Lựa chọn phương thức: số phút đi đến, rời ô tô và đỗ xe, mỗi chuyến ô tô",
     "demand.transit.access_factor": "Vận tải công cộng: quãng đi bộ dài nhất đến hoặc từ điểm dừng, bội số vùng phục vụ của phương thức",
     "demand.transit.transfer_max_m": "Vận tải công cộng: quãng đi bộ dài nhất giữa hai điểm dừng để chuyển tuyến",
+    "demand.transit.unserved_time_ratio": "Kết quả: coi một cặp là phục vụ kém khi giao thông công cộng mất hơn bấy nhiêu lần thời gian ô tô",
     "demand.cycle.factor.track": "Vùng phục vụ: một mét trên đường xe đạp tách biệt tính bằng phần này của một mét trên phố thường",
     "demand.cycle.factor.lane": "Vùng phục vụ: một mét trên làn xe đạp sơn vạch tính bằng phần này của một mét trên phố thường",
     "demand.cycle.factor.busy_road": "Vùng phục vụ: một mét trên đường chính không có làn xe đạp tính bằng phần này của một mét trên phố thường",
@@ -467,7 +468,13 @@
     "noise.tram_embedded_track_db": "Tàu điện trên ray chôn trong phố: cộng vào phần đường ray của tiếng ồn lăn",
     "noise.cable_car_tower_lw_db": "Trụ cáp treo: công suất âm khi cabin đi qua cụm puli",
     "noise.cable_car_station_lw_db": "Ga cáp treo: công suất âm của truyền động, bánh dẫn động và xử lý cabin",
+    "noise.tunnel_diffusivity_db": "Cửa hầm: số hạng khuếch tán của âm trong lỗ mở",
+    "noise.tunnel_wall_absorption": "Cửa hầm: hệ số hút âm trung bình của tường hầm, đường ray và phương tiện",
+    "noise.tunnel_opening_width_m": "Cửa hầm: chiều rộng lỗ mở",
+    "noise.tunnel_opening_height_m": "Cửa hầm: chiều cao lỗ mở",
     "noise.ferry_cruise_lw_db": "Phà ở tốc độ hành trình: công suất âm",
+    "noise.ferry_cruise_speed_slope_db": "Phà đang chạy: công suất âm tăng theo tốc độ (dB cho mỗi lần tốc độ tăng gấp mười)",
+    "noise.ferry_cruise_reference_speed_ms": "Phà đang chạy: tốc độ mà công suất âm được cho",
     "noise.ferry_berth_lw_db": "Phà tại bến: công suất âm của động cơ, máy phụ và cầu dẫn",
     "noise.ferry_source_height_m": "Chiều cao nguồn của phà trên mặt nước (ống khói, cửa hút buồng máy, thông gió)",
     "cost.civil.at_grade_per_km": "Công trình dân dụng ngang mặt đường hoặc trên nền riêng, đường đôi",
@@ -679,7 +686,15 @@
     "benefit.ridership.frequency_elasticity": "Lượng hành khách: độ co giãn tần suất (thay đổi hành khách của một tuyến khi số chuyến của nó thay đổi)",
     "cost.land.width_double_m": "Mua đất và tài sản: bề rộng đất mua dọc theo đường ray đôi",
     "cost.land.width_single_m": "Mua đất và tài sản: bề rộng đất mua dọc theo đường ray đơn",
-    "cost.land.compensation_share": "Mua đất và tài sản: công trình và các khoản bồi thường khác cộng thêm vào giá trị đất"
+    "cost.land.compensation_share": "Mua đất và tài sản: công trình và các khoản bồi thường khác cộng thêm vào giá trị đất",
+    "road.passenger_load_share": "Mô phỏng đường bộ: tỷ lệ chỗ của xe có người trung bình, để tính khối lượng khi chạy",
+    "road.passenger_mass_kg": "Mô phỏng đường bộ: khối lượng một hành khách",
+    "analysis.suggest_speed_kmh": "Gợi ý tuyến: tốc độ xe buýt phác thảo giữa các trạm",
+    "analysis.suggest_detour": "Gợi ý tuyến: chiều dài theo đường phố của tuyến phác thảo so với chiều dài đường thẳng",
+    "analysis.suggest_transfer_weight": "Gợi ý tuyến: chuyến đi có một lần chuyển được tính bao nhiêu so với chuyến đi thẳng",
+    "analysis.suggest_min_trips_per_bus_hour": "Gợi ý tuyến: số chuyến đi tối thiểu mỗi xe-giờ để vẽ một tuyến phác thảo",
+    "analysis.suggest_trips_per_person": "Gợi ý tuyến khi không có lần chạy nhu cầu: số chuyến đi cơ giới của một cư dân mỗi ngày thường",
+    "analysis.suggest_reach_m": "Gợi ý tuyến khi không có lần chạy nhu cầu: khoảng cách mà chuyến đi giữa hai nơi giảm còn khoảng một phần ba"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",
@@ -762,6 +777,7 @@
     "t CO2e per station": "t CO2e mỗi nhà ga",
     "kg CO2e per vehicle-km": "kg CO2e mỗi xe-km",
     "boardings per route-km a day": "lượt lên xe trên mỗi km tuyến mỗi ngày",
-    "boardings per vehicle a day": "lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày"
+    "boardings per vehicle a day": "lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày",
+    "trips/bus-hour": "chuyến đi/xe-giờ"
   }
 }

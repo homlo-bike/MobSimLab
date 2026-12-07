@@ -1,0 +1,201 @@
+/**
+ * The replay's vehicles drawn with deck.gl (ADR-0024: deck.gl for vehicles and trajectories) on the MapLibre map:
+ * each vehicle where the player puts it (replay.ts `vehiclesAt`), as a dot zoomed out and to scale zoomed in, with
+ * its line and number close up, and a fading trail behind it along the way it came (deck.gl `TripsLayer`). The
+ * graphics card draws them, so a large fleet plays smoothly. Every vehicle of the replay is drawn at every moment:
+ * the trails only show where it came from, never decide whether it is there.
+ */
+import type { Map as MapLibreMap } from "maplibre-gl";
+import { MapboxOverlay } from "@deck.gl/mapbox";
+import { TripsLayer } from "@deck.gl/geo-layers";
+import { PolygonLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
+import type { LonLat } from "../street-lines/types";
+import type { VehicleVisuals } from "../../workspace/preferences";
+import { replaySize, TO_SCALE_ZOOM, vehicleRing, vehicleState, vehiclesAt } from "./replay";
+import type { Replay } from "./types";
+
+/** How long the trail behind a moving vehicle is, s of replay time. */
+export const TRAIL_S = 180;
+
+/** From this zoom each vehicle shows its line and number. */
+const LABEL_ZOOM = 15;
+
+/** One vehicle's way through the replay for its trail: points and when it was there, s after the replay's start. */
+export interface ReplayTrip {
+  id: string;
+  line: number;
+  path: LonLat[];
+  timestamps: number[];
+}
+
+/**
+ * Purpose: each vehicle's way through the replay as a trip for the trail: out of its slot, every frame and the
+ * points it passed between frames (`via`, timed by the share of the way between the two frames), back into its slot.
+ * Inputs: the replay. Output: one trip per vehicle that moves; timestamps in seconds after the replay's start (small
+ * numbers, as the graphics card keeps them in 32-bit floats).
+ */
+export function replayTrips(r: Replay): ReplayTrip[] {
+  const out: ReplayTrip[] = [];
+  for (const v of r.vehicles) {
+    const n = Math.floor(v.s.length / 5);
+    if (v.f0 < 0 || n === 0) continue;
+    const path: LonLat[] = [];
+    const timestamps: number[] = [];
+    const add = (p: LonLat, t: number) => {
+      path.push(p);
+      timestamps.push(t);
+    };
+    const at = (i: number): LonLat => [v.s[i * 5]! / 1e5, v.s[i * 5 + 1]! / 1e5];
+    const time = (frame: number) => frame * r.frame_s;
+    if (v.slot_out) add(v.slot_out, time(v.f0 - 1));
+    for (let i = 0; i < n; i++) {
+      const via = i > 0 ? v.via?.[i] : undefined;
+      if (via?.length) {
+        // The points passed since the frame before, timed by how far along they are.
+        const pts: LonLat[] = [at(i - 1)];
+        for (let j = 0; j + 1 < via.length; j += 2) pts.push([via[j]! / 1e5, via[j + 1]! / 1e5]);
+        pts.push(at(i));
+        const len = pts.slice(1).map((p, j) => Math.hypot(p[0] - pts[j]![0], p[1] - pts[j]![1]));
+        const total = len.reduce((a, b) => a + b, 0);
+        let done = 0;
+        for (let j = 1; j < pts.length - 1; j++) {
+          done += len[j - 1]!;
+          add(pts[j]!, time(v.f0 + i - 1) + (total > 0 ? (done / total) * r.frame_s : 0));
+        }
+      }
+      add(at(i), time(v.f0 + i));
+    }
+    if (v.slot_in) add(v.slot_in, time(v.f0 + n));
+    if (path.length >= 2) out.push({ id: v.id, line: v.line, path, timestamps });
+  }
+  return out;
+}
+
+/** Purpose: a colour as deck.gl takes it, from `#rrggbb`; grey when it cannot be read. */
+export function rgb(hex: string, alpha = 255): [number, number, number, number] {
+  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim());
+  return m ? [parseInt(m[1]!, 16), parseInt(m[2]!, 16), parseInt(m[3]!, 16), alpha] : [100, 116, 139, alpha];
+}
+
+/** One vehicle as drawn at a moment. */
+interface Drawn {
+  id: string;
+  lonlat: LonLat;
+  ring: LonLat[];
+  color: [number, number, number, number];
+  parked: boolean;
+  label: string;
+}
+
+/**
+ * The replay on a map: a deck.gl overlay over the map, made once per replay and moved to a moment with `setTime`.
+ * It draws on its own canvas above the map: deck.gl 9.4 cannot draw in between the layers of MapLibre 6 yet
+ * (`interleaved` reads map internals MapLibre 6 no longer has).
+ */
+export class ReplayDeck {
+  private readonly overlay = new MapboxOverlay({ interleaved: false, layers: [] });
+  private readonly trips: ReplayTrip[];
+  private readonly lineColor: Map<number, string>;
+  private last: { t: number; visuals: VehicleVisuals } | null = null;
+  private readonly onZoom = () => this.last && this.setTime(this.last.t, this.last.visuals);
+
+  constructor(
+    private readonly map: MapLibreMap,
+    private readonly replay: Replay,
+  ) {
+    this.trips = replayTrips(replay);
+    this.lineColor = new Map(replay.lines.map((l) => [l.index, l.color]));
+    map.addControl(this.overlay);
+    // Dots turn into shapes, and labels show, as the map zooms past their zoom.
+    map.on("zoomend", this.onZoom);
+  }
+
+  /** Purpose: draw the vehicles and their trails at time `t` (s after midnight), coloured by `visuals`. */
+  setTime(t: number, visuals: VehicleVisuals) {
+    this.last = { t, visuals };
+    const r = this.replay;
+    const zoom = this.map.getZoom();
+    const name = new Map(r.lines.map((l) => [l.index, l.name]));
+    const drawn: Drawn[] = vehiclesAt(r, t).map((v) => {
+      const state = vehicleState(v, visuals);
+      const hex = state ? visuals.colors[state] : (this.lineColor.get(v.line) ?? "#d2392c");
+      const [length, width] = replaySize(r, v.line);
+      return {
+        id: v.id,
+        lonlat: v.lonlat,
+        ring: vehicleRing(v.lonlat, v.heading, length, width),
+        // A parked vehicle without stop times keeps its line's colour, faded, as before.
+        color: rgb(hex, !state && v.parked ? 115 : 255),
+        parked: v.parked,
+        label: `${name.get(v.line) ?? ""} ${v.number}`.trim(),
+      };
+    });
+    const now = t - r.begin;
+    const toScale = zoom >= TO_SCALE_ZOOM;
+    this.overlay.setProps({
+      layers: [
+        new TripsLayer<ReplayTrip>({
+          id: "replay-trails",
+          data: this.trips,
+          getPath: (d) => d.path,
+          getTimestamps: (d) => d.timestamps,
+          getColor: (d) => rgb(this.lineColor.get(d.line) ?? "#64748b", 150),
+          currentTime: now,
+          trailLength: TRAIL_S,
+          fadeTrail: true,
+          capRounded: true,
+          jointRounded: true,
+          widthUnits: "pixels",
+          getWidth: 3,
+        }),
+        new ScatterplotLayer<Drawn>({
+          id: "replay-dots",
+          data: drawn,
+          visible: !toScale,
+          getPosition: (d) => d.lonlat,
+          getFillColor: (d) => d.color,
+          getLineColor: [255, 255, 255, 255],
+          stroked: true,
+          lineWidthUnits: "pixels",
+          getLineWidth: 1.5,
+          radiusUnits: "pixels",
+          // As the old dots: 3 px at zoom 12, 7 px at 16.
+          getRadius: Math.max(3, Math.min(12, 3 + (zoom - 12))),
+          updateTriggers: { getRadius: zoom },
+        }),
+        new PolygonLayer<Drawn>({
+          id: "replay-shapes",
+          data: drawn,
+          visible: toScale,
+          getPolygon: (d) => d.ring,
+          getFillColor: (d) => d.color,
+          getLineColor: [255, 255, 255, 255],
+          stroked: true,
+          lineWidthUnits: "pixels",
+          getLineWidth: 1,
+        }),
+        new TextLayer<Drawn>({
+          id: "replay-labels",
+          data: zoom >= LABEL_ZOOM ? drawn.filter((d) => !d.parked) : [],
+          getPosition: (d) => d.lonlat,
+          getText: (d) => d.label,
+          getSize: 11,
+          getColor: [15, 23, 42, 255],
+          getPixelOffset: [0, 14],
+          getTextAnchor: "middle",
+          getAlignmentBaseline: "top",
+          outlineWidth: 2,
+          outlineColor: [255, 255, 255, 255],
+          fontFamily: "system-ui, sans-serif",
+          fontSettings: { sdf: true },
+        }),
+      ],
+    });
+  }
+
+  /** Purpose: take the replay off the map. */
+  remove() {
+    this.map.off("zoomend", this.onZoom);
+    this.map.removeControl(this.overlay);
+  }
+}

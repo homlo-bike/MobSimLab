@@ -453,6 +453,15 @@ export const economicsYo = {
   "dem.col.busiest": "Apá tí ó kún jùlọ, ọjọ́",
   "dem.busiestStops": "Àwọn ibùdókọ̀ tí ó kún jùlọ",
   "dem.desire": "Àwọn ìlà ìfẹ́ ọkọ̀ ìrìnnà gbogbo ènìyàn tí ó tóbi jùlọ",
+  "dem.unserved": "Àwọn ìrìn-àjò tí ìrìnnà gbogbogbò ń sìn dáradára",
+  "dem.unservedIntro":
+    "Àwọn méjì agbègbè tí ìrìn-àjò mọ́tò àti ìrìnnà gbogbogbò pọ̀ jù, níbi tí ìrìnnà gbogbogbò ń gba ju ìlọ́po {ratio} àkókò mọ́tò lọ ní àkókò ìkọ̀lù àárọ̀, tàbí kò ní ọ̀nà rárá. Ọ̀nà tuntun tàbí tó tọ́ jù níbẹ̀ lè fa èrò mọ́ra.",
+  "dem.col.tripsWeekday": "Ìrìn-àjò ọjọ́ iṣẹ́",
+  "dem.col.ptVsCar": "Ìrìnnà gbogbogbò sí mọ́tò",
+  "dem.ptVsCarMin": "{pt} sí ìṣẹ́jú {car}",
+  "dem.noPath": "kò sí ọ̀nà, mọ́tò ìṣẹ́jú {car}",
+  "dem.unservedNone":
+    "Ìrìnnà gbogbogbò ń gba ìlọ́po {ratio} àkókò mọ́tò ní púpọ̀ jùlọ láàrin gbogbo méjì agbègbè tó ní ìrìn-àjò.",
   "dem.roads":
     "Àwọn ojú ọ̀nà: apá ojú ọ̀nà {links} ní ìrìnnà ọkọ̀ ayọ́kẹ́lẹ́, {crowded} dé 90% agbára wọn ní àkókò kan.",
   "dem.downloadOmx": "Ṣe ìgbàsílẹ̀ àwọn mátríìsì ìrìnàjò (OMX)",

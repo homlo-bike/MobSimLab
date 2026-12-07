@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "Makunni 1: hayaniyar bugu {db} dB daga {extent} kafin zuwa {extent} bayansa",
   "noise.check.switch_slow": "Makunnai {count}: babu hayaniyar bugu ƙasa da {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "Makunni 1: babu hayaniyar bugu ƙasa da {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} ƙarƙashin ƙasa: babu hayaniya a saman ƙasa; ba a yi samfurin bakunan rami ba tukuna",
+  "noise.check.underground": "{length} ƙarƙashin ƙasa: babu hayaniya a saman ƙasa sai a bakunan rami, waɗanda ke fitar da sauti daga ƙiyasin matakin sauti a cikin ramin (ISO 12354-4)",
   "osm.highway.bridleway": "hanyar dawakai",
   "osm.highway.busway": "hanyar bas",
   "osm.highway.cycleway": "hanyar keke",

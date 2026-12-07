@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 deviatoio: rumore d'impatto {db} dB da {extent} prima a {extent} dopo",
   "noise.check.switch_slow": "{count} deviatoi: nessun rumore d'impatto sotto {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 deviatoio: nessun rumore d'impatto sotto {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} in sotterraneo: nessun rumore in superficie; gli imbocchi delle gallerie non sono ancora modellati",
+  "noise.check.underground": "{length} in sotterraneo: nessun rumore in superficie tranne agli imbocchi delle gallerie, che irradiano a partire da un livello sonoro stimato all'interno della galleria (ISO 12354-4)",
   "osm.highway.bridleway": "ippovia",
   "osm.highway.busway": "corsia riservata agli autobus",
   "osm.highway.cycleway": "pista ciclabile",

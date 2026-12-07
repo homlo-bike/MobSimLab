@@ -372,8 +372,6 @@ export const editorsId = {
   "rail.railsFailed": "Sebagian jalur kereta yang ada tidak dapat dimuat.",
   "rail.crossingsWhereLoaded": "Perlintasan sebidang hanya ditemukan di tempat jalan sudah dimuat.",
   "rail.joinsWhereLoaded": "Rel baru hanya tersambung di tempat jalur kereta yang ada sudah dimuat.",
-  "rail.existingWhereLoaded":
-    "Pemeriksaan terhadap jalur kereta yang ada hanya mencakup bagian peta yang sudah dimuat: jumlahnya berubah saat Anda menggeser peta.",
   "rail.moveMap": "Geser peta untuk mencoba lagi.",
   "rail.pick.clickStation": "Klik stasiun untuk menambahkannya ke layanan.",
   "rail.pick.thisStation": "Stasiun ini",
@@ -1135,7 +1133,7 @@ export const editorsId = {
   "jp.walkNote":
     "Jalan di sekitar A dan B tidak dapat dimuat, sehingga jalan kaki dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
   "jp.walkStreets":
-    "Jalan kaki dari A dan ke B mengikuti jalan, dengan kemiringannya dan waktu tunggu di penyeberangan berlampu. Jalan kaki saat berganti kendaraan dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
+    "Jalan kaki dari A dan ke B mengikuti jalan, dengan kemiringannya dan waktu tunggu di penyeberangan berlampu. Jalan kaki saat berganti kendaraan juga mengikuti jalan. Nilai bawaan berasal dari pustaka asumsi.",
   "jp.walkStreetsLoading": "Memuat jalan untuk jalan kaki…",
   "jp.slopeNote":
     "Waktu jalan kaki dihitung pada kemiringan antara kedua ujungnya (fungsi pendakian Tobler dengan ketinggian medan): jalan menanjak dan menurun curam lebih lama.",
@@ -1553,6 +1551,9 @@ export const editorsId = {
   "capacity.replay.none":
     "Tidak ada yang bisa diputar ulang: tidak ada jalur yang berjalan pada periode ini.",
   "capacity.replay.stopped": "Putaran berhenti lebih awal, jadi kereta diam sejak saat itu: {why}",
+  "capacity.planned.title": "Kendaraan sesuai rencana",
+  "capacity.planned.note":
+    "Belum ada uji yang dijalankan. Setiap kendaraan berada di tempat yang ditetapkan jadwal: diparkir di depo, menunggu di terminal, atau di rutenya. Kereta berjalan tanpa keterlambatan, kendaraan jalur jalan dengan lalu lintas biasa.",
   "capacity.summary":
     "{period} · {trips} perjalanan direncanakan dengan cadangan · {out} kereta beroperasi, {reserve} cadangan",
   "capacity.importNotes": "Catatan impor ({n})",
@@ -1702,4 +1703,63 @@ export const editorsId = {
   "rail.landToBuy": "Perlu beli tanah",
   "rail.landToBuyHint":
     "Rel berjalan di luar jalan umum: tabel biaya menambahkan tanah di sepanjangnya (bukan di terowongan atau di jembatan) dan di bawah stasiun yang dicapainya di permukaan tanah, dengan kompensasi untuk bangunan.",
+  "suggest.open": "Sarankan trayek",
+  "suggest.title": "Sarankan trayek bus",
+  "suggest.intro":
+    "Membuat draf trayek di tempat banyak perjalanan tidak punya angkutan umum yang baik, untuk bus yang bisa Anda operasikan. Trayek yang Anda gambar tetap seperti adanya.",
+  "suggest.mode": "Moda",
+  "suggest.buses": "Bus beroperasi",
+  "suggest.maxLines": "Trayek paling banyak (0: tanpa batas)",
+  "suggest.headway": "Selang waktu opsi paling sering (menit)",
+  "suggest.walk": "Jalan kaki ke halte (m)",
+  "suggest.run": "Sarankan",
+  "suggest.close": "Tutup",
+  "suggest.loadingDemand": "Membaca simulasi permintaan terbaru…",
+  "suggest.loadingPeople": "Memuat tempat tinggal penduduk…",
+  "suggest.computing": "Membuat draf trayek…",
+  "suggest.fromDemand":
+    "Dari simulasi permintaan {date}: perjalanan antarzona yang dilayani buruk oleh angkutan umum.",
+  "suggest.fromEstimate":
+    "Perkiraan, belum dikalibrasi: tidak ada simulasi permintaan selesai yang memiliki pusat zona, jadi perjalanan disebar dari tempat tinggal penduduk di {area}. Simulasi permintaan (bagian Permintaan) memberi draf yang lebih baik.",
+  "suggest.areaProject": "area proyek",
+  "suggest.areaView": "tampilan peta",
+  "suggest.noArea": "Tidak ada area untuk dilihat: gambar area proyek atau geser peta.",
+  "suggest.tooLarge":
+    "Area terlalu luas untuk perkiraan (lebih dari {km} km). Perbesar atau gambar area proyek yang lebih kecil.",
+  "suggest.popLoading":
+    "Data penduduk untuk {countries} masih diunduh ke server. Coba lagi dalam beberapa menit.",
+  "suggest.popUnavailable":
+    "Tidak ada data penduduk untuk area ini: {reason}. Impor lapisan penduduk di GIS › Penduduk.",
+  "suggest.problem.noTrips":
+    "Tidak ada perjalanan untuk dilayani: simulasi permintaan tidak mencantumkan perjalanan yang dilayani buruk oleh angkutan umum, atau tidak ada yang tinggal di area ini.",
+  "suggest.problem.noCandidates":
+    "Tidak ada trayek yang bisa digambar: perjalanan terkuat lebih pendek dari {km} km, atau trayek di sepanjangnya terlalu berkelok.",
+  "suggest.problem.fewBuses":
+    "Bahkan draf trayek terpendek butuh lebih banyak bus daripada yang Anda tetapkan. Izinkan lebih banyak bus atau selang waktu lebih panjang.",
+  "suggest.problem.weakLines":
+    "Permintaan terlalu sedikit untuk trayek yang layak: beberapa draf trayek melayani kurang dari {min} perjalanan per jam-bus dan ditinggalkan.",
+  "suggest.served": "{trips} perjalanan per hari kerja sudah dilayani trayek Anda dan ditinggalkan.",
+  "suggest.kind.frequent": "Trayek sering",
+  "suggest.kind.balanced": "Seimbang",
+  "suggest.kind.coverage": "Cakupan luas",
+  "suggest.optionLine": "{lines} trayek · tiap {headway} menit · {buses} bus",
+  "suggest.trips":
+    "Perjalanan terlayani per hari kerja: {direct} langsung, {change} dengan satu kali pindah ({share} % dari semua perjalanan)",
+  "suggest.people": "Orang dalam jarak jalan kaki ke halte: {people}",
+  "suggest.productivity": "{rate} perjalanan per jam-bus · {hours} jam-bus per hari kerja",
+  "suggest.cost": "Biaya operasi sekitar US$ {cost} per tahun (tarif pustaka, PPP 2023)",
+  "suggest.show": "Tampilkan di peta",
+  "suggest.shown": "Di peta",
+  "suggest.addAll": "Tambahkan trayek ini",
+  "suggest.add": "Tambah",
+  "suggest.lineRow": "{km} km · {stops} halte · {buses} bus · {trips} perjalanan",
+  "suggest.lineName": "Trayek saran {n}",
+  "suggest.added":
+    "{n} trayek ditambahkan dan dirutekan di jalan. Buka trayek untuk memindahkan halte dan mengubahnya seperti trayek lain; rutenya dihitung ulang dengan pengaturan jalan Anda.",
+  "suggest.estimateNote":
+    "Panjang dan jumlah bus adalah perkiraan dari garis lurus antarhalte; dihitung di jalan setelah trayek dirutekan.",
+  "suggest.routing": "Merutekan trayek yang ditambahkan di jalan… {done} dari {count}",
+  "suggest.notRouted":
+    "{name}: rute lengkap di jalan tidak ditemukan. Buka trayek dan pindahkan halte merahnya ke jalan yang boleh dilalui bus.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

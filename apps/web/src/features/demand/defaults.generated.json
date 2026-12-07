@@ -2014,6 +2014,22 @@
    ]
   },
   {
+   "key": "demand.transit.unserved_time_ratio",
+   "step": "assignment",
+   "label": "Results: list a pair as badly served when public transport takes more than this many times the car time",
+   "unit": "×",
+   "values": [
+    1.5,
+    2,
+    2.5
+   ],
+   "basis": "educated-guess",
+   "sources": [
+    "tcqsm3",
+    "mobsimlab-derivation"
+   ]
+  },
+  {
    "key": "demand.calibration.max_iterations",
    "step": "calibration",
    "label": "Calibration: most runs of the whole model to fit the observed data",

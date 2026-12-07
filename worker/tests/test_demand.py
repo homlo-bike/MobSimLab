@@ -160,6 +160,29 @@ def test_loads_the_tram_and_the_roads(run: tuple[str, dict[str, Any], list[Any]]
     assert result["desire_lines"]
 
 
+def test_lists_the_trips_public_transport_serves_badly(run: tuple[str, dict[str, Any], list[Any]]) -> None:
+    _, result, _ = run
+    unserved = result["unserved_lines"]
+    assert unserved, "a single tram line leaves most pairs of the grid without a good public transport trip"
+    trips = [u["trips"] for u in unserved]
+    assert trips == sorted(trips, reverse=True)
+    limit = library_values()["demand.transit.unserved_time_ratio"]
+    for u in unserved:
+        assert u["from"] != u["to"] and u["car_min"] > 0
+        assert u["trips"] == pytest.approx(u["car"] + u["transit"], abs=0.2)
+        # Listed because there is no public transport path, or it takes too long against the car.
+        assert u["transit_min"] is None or u["transit_min"] > limit * u["car_min"] - 0.2
+
+
+def test_gives_each_zone_its_centre_and_people(run: tuple[str, dict[str, Any], list[Any]]) -> None:
+    _, result, _ = run
+    by_id = {z["id"]: z for z in result["zones"]}
+    middle = by_id["z11"]
+    assert middle["lonlat"] == pytest.approx([LON0 + 3 * DX, LAT0 + 3 * DY], abs=1e-6)
+    assert middle["people"] == 800
+    assert by_id["z00"]["people"] == 2000
+
+
 def test_saves_the_od_matrices_as_omx(run: tuple[str, dict[str, Any], list[Any]]) -> None:
     _, result, files = run
     import openmatrix as omx

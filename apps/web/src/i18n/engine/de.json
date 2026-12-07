@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "1 Weiche: Stoßgeräusch {db} dB von {extent} vor bis {extent} nach der Weiche",
   "noise.check.switch_slow": "{count} Weichen: kein Stoßgeräusch unter {speed} km/h (CNOSSOS-EU)",
   "noise.check.switch_slow_one": "1 Weiche: kein Stoßgeräusch unter {speed} km/h (CNOSSOS-EU)",
-  "noise.check.underground": "{length} im Tunnel: kein Lärm an der Oberfläche; Tunnelportale werden noch nicht modelliert",
+  "noise.check.underground": "{length} im Tunnel: kein Lärm an der Oberfläche außer an den Tunnelportalen, die aus einem geschätzten Schallpegel im Tunnel abstrahlen (ISO 12354-4)",
   "osm.highway.bridleway": "Reitweg",
   "osm.highway.busway": "Busfahrweg",
   "osm.highway.cycleway": "Radweg",
