@@ -324,6 +324,9 @@ export interface LineReport {
   issue_msgs?: EngineMsg[];
   /** Stations of the first outbound trip with their distance along the track, for the time-distance graph. */
   stations: StationKm[];
+  /** The line's length along the track, also without trips; null when no track joins its stops (absent from
+   * reports published before it). */
+  length_km?: number | null;
   /** Trips moved from their clock-face departure to keep clear of other trains. */
   shifted: { trip: string; by_s: number }[];
   /** Trips that could not run, with the reason and, for a conflict, the trip in the way. */

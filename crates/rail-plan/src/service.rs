@@ -15,7 +15,8 @@ use rail_model::{Model, TrackUse};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-use crate::path::{departure_routes, find_path, reached_stations, Place};
+use crate::line::resolve;
+use crate::path::{departure_routes, find_path, reached_stations, Candidate, Place};
 use crate::{
     journey_timetable, plan, Band, Call, Chain, Issue, LineSpec, Pick, PlanParams, RouteInfo,
     RunKind,
@@ -132,6 +133,10 @@ pub struct LineReport {
     /// The stations of the first outbound trip with their distance from the first terminal along the
     /// track, for the time-distance graph. Empty when no outbound trip runs.
     pub stations: Vec<StationKm>,
+    /// Length of the line along the track from the first terminal to the last, km: the first
+    /// outbound trip's, or, when none runs (`stations` is empty), the shortest way through its
+    /// calls. None when no track joins them.
+    pub length_km: Option<f64>,
     /// Trips moved from their clock-face departure to keep clear of other trains.
     pub shifted: Vec<ShiftedTrip>,
     /// Trips that could not run, with the reason and, for a conflict, the train in the way.
@@ -887,6 +892,21 @@ pub fn publish_service_with(
             let mut trains: Vec<usize> = service().map(|r| r.vehicle).collect();
             trains.sort_unstable();
             trains.dedup();
+            let stations = earliest(0)
+                .map(|parts| through_station_km(&m, parts))
+                .unwrap_or_default();
+            // The trips' own distance where one runs; else the way along the track, looked for
+            // only then (a path search per line slowed publishing a network by a third).
+            let length_km = match stations.last() {
+                Some(s) => Some(s.km),
+                None => plan_specs
+                    .iter()
+                    .zip(&part_of)
+                    .filter(|&(_, &of)| of == i)
+                    .map(|(part, _)| route_length_m(&m, part, params.max_routes))
+                    .sum::<Option<f64>>()
+                    .map(|x| x / 1000.0),
+            };
             LineReport {
                 id: l.id.clone(),
                 trips: whole.len(),
@@ -895,9 +915,8 @@ pub fn publish_service_with(
                 trains: trains.len(),
                 issues: Vec::new(),
                 issue_msgs: Vec::new(),
-                stations: earliest(0)
-                    .map(|parts| through_station_km(&m, parts))
-                    .unwrap_or_default(),
+                stations,
+                length_km,
                 shifted: Vec::new(),
                 unplaced: Vec::new(),
             }
@@ -1300,6 +1319,42 @@ fn station_km(m: &Model, r: &crate::PlannedRun) -> Vec<StationKm> {
         });
     }
     out
+}
+
+/// Purpose: the length of a line along the track: the shortest way from a platform of its first
+/// call through its other calls, as a train runs it (Syria test, B078: the cost table measured
+/// lines without trips in a straight line between their terminals, 13.7 km for a 19.1 km line).
+/// Inputs: the model, the line (one part of a line that reverses on the way), the routes a path
+/// may take at most. Output: metres from the exit signal of the first platform to the end of the
+/// route into the last, None when a call has no platform or no track joins them.
+fn route_length_m(m: &Model, spec: &LineSpec, max_routes: usize) -> Option<f64> {
+    let (first, rest) = spec.calls.split_first()?;
+    let calls: Vec<Vec<Candidate>> = rest
+        .iter()
+        .map(|c| {
+            resolve(m, &c.pick).map(|ps| {
+                ps.iter()
+                    .map(|&p| (Place::Platform(p), 0.0))
+                    .collect::<Vec<_>>()
+            })
+        })
+        .collect::<Result<_, _>>()
+        .ok()?;
+    let mut best: Option<f64> = None;
+    for &p in &resolve(m, &first.pick).ok()? {
+        for d in [rail_model::Dir::Up, rail_model::Dir::Down] {
+            let start = departure_routes(m, Place::Platform(p), d);
+            if let Some(f) = find_path(m, &start, &calls, max_routes) {
+                let len: f64 = f
+                    .routes
+                    .iter()
+                    .map(|&r| m.routes[r as usize].length_m)
+                    .sum();
+                best = Some(best.map_or(len, |b: f64| b.min(len)));
+            }
+        }
+    }
+    best
 }
 
 /// Whether a train can run from one station to the next of a line.
