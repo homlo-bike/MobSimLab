@@ -10115,13 +10115,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -10434,13 +10434,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -10753,13 +10753,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -11072,13 +11072,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -11391,13 +11391,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -11710,13 +11710,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -12029,13 +12029,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -12348,13 +12348,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -12667,13 +12667,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -12986,13 +12986,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -13305,13 +13305,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -13624,13 +13624,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }
@@ -13943,13 +13943,13 @@
               "high": 2.57
             },
             "noise.ferry_berth_lw_db": {
-              "low": 90,
-              "central": 100,
-              "high": 110
+              "low": 111,
+              "central": 115,
+              "high": 125
             },
             "noise.ferry_source_height_m": {
-              "low": 3,
-              "central": 5,
+              "low": 10,
+              "central": 10,
               "high": 10
             }
           }

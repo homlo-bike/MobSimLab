@@ -169,6 +169,12 @@
    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/706671/agglomeration-elasticities-existing-evidence-and-future-priorities.pdf",
    "access": "free"
   },
+  "dk-epa-ship-noise-2010": {
+   "title": "Lloyd's Register ODS (2010). Noise from ships in ports: possibilities for noise reduction. Danish Environmental Protection Agency, Environmental Project No. 1330",
+   "publisher": "Danish Environmental Protection Agency (Miljøstyrelsen)",
+   "url": "https://www2.mst.dk/udgiv/publications/2010/978-87-92668-34-9/pdf/978-87-92668-35-6.pdf",
+   "access": "free"
+  },
   "doppelmayr-urban-faq": {
    "title": "Doppelmayr, Urban ropeways FAQs (2020)",
    "publisher": "Doppelmayr Seilbahnen GmbH",
@@ -275,6 +281,12 @@
    "title": "Commission Recommendation 2001/290/EC on the basic parameters of the trans-European high-speed rail system",
    "publisher": "European Union",
    "url": "https://eur-lex.europa.eu/eli/reco/2001/290/oj",
+   "access": "free"
+  },
+  "euronoise-2018-477": {
+   "title": "Santander, A.; Aspuru, I.; Fernandez, P. (2018). OPS Master Plan for Spanish Ports Project. Study of potential acoustic benefits of on-shore power supply at berth. Euronoise 2018, Heraklion, paper 477, pp. 2887-2892",
+   "publisher": "European Acoustics Association",
+   "url": "https://www.euronoise2018.eu/docs/papers/477_Euronoise2018.pdf",
    "access": "free"
   },
   "fhwa-ssam": {
@@ -527,12 +539,6 @@
    "title": "NoiseModelling, open-source CNOSSOS-EU implementation (Université Gustave Eiffel and Cerema), documentation and defaults",
    "publisher": "Université Gustave Eiffel, Cerema",
    "url": "https://noisemodelling.readthedocs.io/",
-   "access": "free"
-  },
-  "nomeports": {
-   "title": "NoMEPorts, Good Practice Guide on Port Area Noise Mapping and Management (2008)",
-   "publisher": "NoMEPorts project (EU LIFE)",
-   "url": "https://www.ecoports.com/",
    "access": "free"
   },
   "nortrak-transit": {
@@ -15740,12 +15746,13 @@
    ],
    "entries": [
     {
-     "basis": "educated-guess",
-     "check": "unverified",
+     "basis": "documented",
+     "check": "read",
      "sources": [
-      "nomeports"
+      "euronoise-2018-477",
+      "dk-epa-ship-noise-2010"
      ],
-     "rationale": "PLACEHOLDER: the berth source (Euronoise 2018 paper 477, port of Bilbao) has not been read yet; its site could not be reached and the paper is not in the project."
+     "rationale": "One measured ferry, so results using it are labelled indicative. Santander et al. 2018 (Table III) measured moored ships in the port of Bilbao: a ro-ro passenger ferry (22,382 GT) gives 115 dB(A) from its auxiliary engines (109.3 dB(A)) and the ventilation of its decks (113.2 dB(A)) together, a ro-ro cargo ship 111 dB(A). The Danish EPA report (2010, section 3.4) gives 108 to 125 dB(A) for ro-ro ships at berth, so the high value is 125. These are large ferries, so water buses, catamarans and hydrofoils keep the placeholder below until a source covers them."
     }
    ],
    "modes": {
@@ -15759,12 +15766,13 @@
    ],
    "entries": [
     {
-     "basis": "educated-guess",
-     "check": "unverified",
+     "basis": "documented",
+     "check": "read",
      "sources": [
-      "nomeports"
+      "euronoise-2018-477",
+      "dk-epa-ship-noise-2010"
      ],
-     "rationale": "PLACEHOLDER until the ferry sound power sources are read: the main sources of a small or medium passenger ferry (exhaust, engine room and air conditioning vents) sit a few metres above the water. The Livorno pass-by papers name the ventilation near the funnel as the loudest source of large ferries but give no height."
+     "rationale": "Santander et al. 2018 (section 5) model a moored ship's noise with an average propagation height of 10 m above the ground. The Danish EPA report (2010, section 3.1) puts the generator exhaust, the main source at the berth, at the top of the funnel. The Livorno pass-by papers name the ventilation near the funnel as the loudest source of large ferries under way but give no height."
     }
    ],
    "modes": {

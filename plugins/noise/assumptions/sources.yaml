@@ -54,6 +54,24 @@
   retrieved: 2026-12-07
   checked_via: direct
 
+- id: euronoise-2018-477
+  title: "Santander, A.; Aspuru, I.; Fernandez, P. (2018). OPS Master Plan for Spanish Ports Project. Study of potential acoustic benefits of on-shore power supply at berth. Euronoise 2018, Heraklion, paper 477, pp. 2887-2892"
+  publisher: European Acoustics Association
+  url: https://www.euronoise2018.eu/docs/papers/477_Euronoise2018.pdf
+  licence: © the authors
+  access: free
+  retrieved: 2026-12-07
+  checked_via: direct
+
+- id: dk-epa-ship-noise-2010
+  title: "Lloyd's Register ODS (2010). Noise from ships in ports: possibilities for noise reduction. Danish Environmental Protection Agency, Environmental Project No. 1330"
+  publisher: Danish Environmental Protection Agency (Miljøstyrelsen)
+  url: https://www2.mst.dk/udgiv/publications/2010/978-87-92668-34-9/pdf/978-87-92668-35-6.pdf
+  licence: © Danish EPA
+  access: free
+  retrieved: 2026-12-07
+  checked_via: direct
+
 - id: iso-9613-2
   title: ISO 9613-2:1996, Acoustics — Attenuation of sound during propagation outdoors — Part 2, general method of calculation (ground effect, clause 7.3.1)
   publisher: International Organization for Standardization
