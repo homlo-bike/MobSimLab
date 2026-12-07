@@ -14,6 +14,7 @@ import {
   insertPoint,
   kindOf,
   pickElement,
+  type LeadRule,
   type LocalConnection,
   stationPlaces,
   update,
@@ -103,7 +104,7 @@ export function useMapEditing({
   connLocal: (a: Anchor) => LocalConnection | null;
   finishDraft: (end: Anchor | null) => void;
   startDraft: (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => void;
-  minLead: number;
+  minLead: number | LeadRule;
   pxToM: (px: number) => number;
   /** Opens what the clicked error and warning markers are about (indexes into the view's issues) at a point. */
   showIssues: (ns: number[], at: { x: number; y: number }) => void;

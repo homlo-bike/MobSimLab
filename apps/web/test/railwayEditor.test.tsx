@@ -426,6 +426,34 @@ describe("railway document edits", () => {
     // Far apart, the design's shortest lead still holds.
     expect(autoLeads(t, start, { ...end, p: [2000, 35] }, null, 80).lead_start_m).toBeGreaterThanOrEqual(80);
   });
+
+  it("gives a storage track out of a turnout the turnout's short straight, not the line's (B088)", () => {
+    // Regional rail: 120 m for the line's 1500 m radius; the 300 m turnout: 24 m.
+    const rule = { min: 120, atTurnout: (a: { type: string }) => (a.type === "switch" ? 24 : null) };
+    const start = { p: [0, 0] as [number, number], dir: [1, 0] as [number, number] };
+    const siding = (use: "storage" | "running") => ({
+      ...newTrack(
+        emptyNetwork("regional_rail", ORIGIN),
+        { type: "switch", switch: 7, leg: 1 },
+        { tracks: 1, level: "street", power: "auto", use },
+      ),
+      // A siding of about 446 m along an old yard lead, its first point 214 m on.
+      points: [
+        { x: 214, y: 9 },
+        { x: 446, y: 12 },
+      ],
+    });
+    expect(autoLeads(siding("storage"), start, null, null, rule).lead_start_m).toBe(24);
+    // A running track keeps the line's lead, and so does a storage track out of a station end.
+    expect(autoLeads(siding("running"), start, null, null, rule).lead_start_m).toBeCloseTo(120);
+    const fromStation = {
+      ...siding("storage"),
+      start: { type: "station" as const, station: 1, end: 1, tracks: [0] },
+    };
+    expect(autoLeads(fromStation, start, null, null, rule).lead_start_m).toBeCloseTo(120);
+    // A turnout the design does not know yet: the line's lead.
+    expect(autoLeads(siding("storage"), start, null, null, { min: 120 }).lead_start_m).toBeCloseTo(120);
+  });
 });
 
 describe("railway helpers", () => {
@@ -1132,6 +1160,38 @@ describe("Railway editor", () => {
     await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
     expect(screen.getAllByText(/Old Town/).length).toBeGreaterThan(0);
     expect(onDocChange).toHaveBeenLastCalledWith(saved);
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
+  });
+
+  it("does not save a drawing repaired as it opens until the next change (B102)", async () => {
+    const [sound] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    // A stabling yard that lists a deleted track: repaired as the drawing opens.
+    const saved: Network = {
+      ...sound,
+      yards: [{ id: 90, name: "Yard", tracks: [114], charging: false, cleaning: false }],
+    };
+    const onDocChange = vi.fn();
+    const { map } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
+    expect(screen.getAllByText(/Old Town/).length).toBeGreaterThan(0);
+    expect(onDocChange).not.toHaveBeenCalled();
+    // The next change is saved with the repair.
     fireEvent.click(screen.getByRole("button", { name: "Clear" }));
     expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
   });

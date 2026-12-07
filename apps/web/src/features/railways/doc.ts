@@ -253,16 +253,33 @@ export interface LocalConnection {
 }
 
 /**
+ * The shortest straight lead out of a connection: the design's (for the line's recommended radius), and, where
+ * known, the one out of a turnout for a storage track, which trains run at the turnout's speed.
+ */
+export interface LeadRule {
+  min: number;
+  /** The lead out of a turnout's leg for its radius; null when the turnout is not known. */
+  atTurnout?: (a: Anchor) => number | null;
+}
+
+/**
  * Purpose: straight lead lengths out of anchored ends while drawing (as in the mockup): about a
  * third of the way to the next point, at least enough for the transition and a short straight.
+ * A storage track out of a turnout gets only the turnout's short straight: the design's lead for the line's radius
+ * (120 m on regional rail) ran a siding drawn along a yard lead through the station area (Syria test, B088).
  */
 export function autoLeads(
   t: Track,
   start: LocalConnection | null,
   end: LocalConnection | null,
   cursor: [number, number] | null,
-  minLead: number,
+  rule: number | LeadRule,
 ): Track {
+  let minLead = typeof rule === "number" ? rule : rule.min;
+  const atTurnout = (a: Anchor | null): number | null =>
+    typeof rule !== "number" && t.use === "storage" && a?.type === "switch"
+      ? (rule.atTurnout?.(a) ?? null)
+      : null;
   const along = (c: LocalConnection, q: [number, number]) =>
     (q[0] - c.p[0]) * c.dir[0] + (q[1] - c.p[1]) * c.dir[1];
   const out = { ...t };
@@ -275,13 +292,15 @@ export function autoLeads(
   }
   const first: [number, number] | null = t.points[0] ? [t.points[0].x, t.points[0].y] : end ? end.p : cursor;
   if (start && first)
-    out.lead_start_m = Math.max(minLead, (t.points.length ? 0.5 : 0.3) * along(start, first));
+    out.lead_start_m =
+      atTurnout(t.start) ?? Math.max(minLead, (t.points.length ? 0.5 : 0.3) * along(start, first));
   const last: [number, number] | null = t.points.length
     ? [t.points[t.points.length - 1]!.x, t.points[t.points.length - 1]!.y]
     : start
       ? start.p
       : null;
-  if (end && last) out.lead_end_m = Math.max(minLead, (t.points.length ? 0.5 : 0.3) * along(end, last));
+  if (end && last)
+    out.lead_end_m = atTurnout(t.end) ?? Math.max(minLead, (t.points.length ? 0.5 : 0.3) * along(end, last));
   return out;
 }
 

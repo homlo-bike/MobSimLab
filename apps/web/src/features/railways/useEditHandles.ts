@@ -1,6 +1,6 @@
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect, useMemo, useRef } from "react";
-import { autoLeads, type LocalConnection, update } from "./doc";
+import { autoLeads, type LeadRule, type LocalConnection, update } from "./doc";
 import { handleElement } from "./editorDom";
 import { type DraggingRef, draftLevel, type LatestRef, type Selection } from "./editorState";
 import { showConnections } from "./mapLayers";
@@ -40,7 +40,7 @@ export function useEditHandles({
   connLocal: (a: Anchor) => LocalConnection | null;
   connectionAt: (pt: { x: number; y: number }, wantTracks: number | null) => ConnectionView | null;
   trackEndAt: (pt: { x: number; y: number }, wantTracks: number | null) => TrackEnd | null;
-  minLead: number;
+  minLead: number | LeadRule;
 }) {
   const handles = useMemo(
     () => (view?.handles ?? []).filter((h) => ("track" in h ? sel?.id === h.track : sel?.id === h.station)),
