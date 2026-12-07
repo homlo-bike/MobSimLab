@@ -1,5 +1,6 @@
 import type { LineView, LonLat, Status } from "./types";
 import { withUnit } from "../../i18n/units";
+import { sideBySide } from "../../map/sideBySide";
 
 /** Minimal GeoJSON types (RFC 7946) used by the editor. */
 export interface Geometry {
@@ -41,6 +42,29 @@ export function legsToGeoJson(view: LineView): FeatureCollection<LineString> {
       line(l.lane_coords?.length ? l.lane_coords : l.coords, { index: l.index, status: l.status }),
     ),
   };
+}
+
+/**
+ * Purpose: the legs of several lines, as `legsToGeoJson` draws them, with lines that share a lane put side by
+ * side (map/sideBySide): each feature has `off`, its slot across the lane in line widths. Output: per line id.
+ */
+export function sidedLegs(
+  lines: readonly { id: string; view: LineView }[],
+): Map<string, FeatureCollection<LineString>> {
+  const runs = sideBySide(
+    lines.flatMap((l) =>
+      legsToGeoJson(l.view).features.map((f) => ({
+        coords: f.geometry.coordinates,
+        group: l.id,
+        props: { line: l.id, leg: f.properties },
+      })),
+    ),
+  );
+  const out = new Map(
+    lines.map((l) => [l.id, { type: "FeatureCollection", features: [] } as FeatureCollection<LineString>]),
+  );
+  for (const r of runs) out.get(r.props.line)!.features.push(line(r.coords, { ...r.props.leg, off: r.off }));
+  return out;
 }
 
 /** Purpose: the routes as drawn along streets the street layouts close to buses, one per leg that goes round them. */

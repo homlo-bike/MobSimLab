@@ -14,7 +14,7 @@ export const editorsHa = {
   "rail.stations.one": "tasha {count}",
   "rail.stations.other": "tashoshi {count}",
   "rail.backToNetwork": "Koma zuwa hanyar sadarwa",
-  "street.allLines": "Duk layuka",
+  "street.finishEditing": "Kammala gyara",
   "street.pickLine": "Zaɓi layi a taswira ko a jeri don ganin saitunansa, ko fara sabo.",
   "rail.multi.mixed": "Ƙima daban-daban",
   "rail.multi.mixedShort": "gauraye",

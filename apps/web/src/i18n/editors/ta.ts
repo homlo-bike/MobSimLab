@@ -14,7 +14,7 @@ export const editorsTa = {
   "rail.stations.one": "{count} நிலையம்",
   "rail.stations.other": "{count} நிலையங்கள்",
   "rail.backToNetwork": "வலையமைப்புக்குத் திரும்பு",
-  "street.allLines": "எல்லா வழித்தடங்களும்",
+  "street.finishEditing": "திருத்துவதை முடி",
   "street.pickLine":
     "ஒரு வழித்தடத்தின் அமைப்புகளைக் காண அதை வரைபடத்தில் அல்லது பட்டியலில் தேர்ந்தெடுக்கவும், அல்லது புதியதைத் தொடங்கவும்.",
   "rail.multi.mixed": "வெவ்வேறு மதிப்புகள்",

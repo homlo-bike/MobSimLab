@@ -13,7 +13,7 @@ export const editorsVi = {
     "khổ đường {gauge} mm · khoảng cách tim đường {centres} m · bán kính tối thiểu {minRadius} m (khuyến nghị {radius} m) · độ dốc tối đa {gradient} ‰ · tốc độ thiết kế {speed} km/h · ke ga {platform} m, cao {height} mm · {power}",
   "rail.stations.other": "{count} ga",
   "rail.backToNetwork": "Quay lại mạng lưới",
-  "street.allLines": "Tất cả các tuyến",
+  "street.finishEditing": "Hoàn tất chỉnh sửa",
   "street.pickLine":
     "Chọn một tuyến trên bản đồ hoặc trong danh sách để xem cài đặt, hoặc bắt đầu tuyến mới.",
   "rail.multi.mixed": "Giá trị khác nhau",

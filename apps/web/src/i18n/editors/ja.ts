@@ -13,7 +13,7 @@ export const editorsJa = {
     "軌間 {gauge} mm · 線間 {centres} m · 最小曲線半径 {minRadius} m（推奨 {radius} m）· 最急勾配 {gradient} ‰ · 設計速度 {speed} km/h · ホーム {platform} m、高さ {height} mm · {power}",
   "rail.stations.other": "{count}駅",
   "rail.backToNetwork": "ネットワークに戻る",
-  "street.allLines": "すべての路線",
+  "street.finishEditing": "編集を終了",
   "street.pickLine": "設定を見るには地図か一覧で路線を選ぶか、新しい路線を始めてください。",
   "rail.multi.mixed": "異なる値",
   "rail.multi.mixedShort": "混在",

@@ -14,7 +14,7 @@ export const editorsBn = {
   "rail.stations.one": "{count}টি স্টেশন",
   "rail.stations.other": "{count}টি স্টেশন",
   "rail.backToNetwork": "নেটওয়ার্কে ফিরুন",
-  "street.allLines": "সব লাইন",
+  "street.finishEditing": "সম্পাদনা শেষ করুন",
   "street.pickLine":
     "কোনো লাইনের সেটিংস দেখতে মানচিত্রে বা তালিকায় সেটি বেছে নিন, অথবা নতুন একটি শুরু করুন।",
   "rail.multi.mixed": "ভিন্ন ভিন্ন মান",

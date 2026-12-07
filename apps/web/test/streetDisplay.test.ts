@@ -107,3 +107,54 @@ describe("stops built as bays", () => {
     expect(parts).toEqual(["1:recess", "1:wait", "2:wait"]);
   });
 });
+
+describe("saved stops on every map tab", () => {
+  it("draws each stop as a dot and, where it has one, its shape to scale, which takes over at street zoom", async () => {
+    const { streetLinesGeoJson } = await import("../src/workspace/OtherModesLayer");
+    const { STOP_RULES } = await import("../src/map/stopRules");
+    const ring: [number, number][] = [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 0],
+    ];
+    const view = {
+      points: [
+        { id: 1, kind: "end_stop", lonlat: [0, 0], bay: ring, recess: ring, design: "bay" },
+        { id: 2, kind: "via", lonlat: [1, 0], bay: null },
+        { id: 3, kind: "stop", lonlat: [2, 0], bay: null },
+      ],
+      legs: [
+        {
+          index: 0,
+          status: "ok",
+          coords: [
+            [0, 0],
+            [2, 0],
+          ],
+          lane_coords: [
+            [0, 0],
+            [2, 0],
+          ],
+        },
+      ],
+    } as unknown as LineView;
+    const line = { id: "a", name: "A", profile: { mode: "bus" }, view } as never;
+    const kinds = (stopsOnly: boolean) =>
+      streetLinesGeoJson([line], stopsOnly).map(
+        (f) =>
+          `${(f.geometry as { type: string }).type}:${f.properties.part ?? f.properties.shape ?? f.properties.off}`,
+      );
+    expect(kinds(false)).toEqual([
+      "LineString:0",
+      "Polygon:recess",
+      "Polygon:wait",
+      "Point:true",
+      "Point:false",
+    ]);
+    // In the street tool the routes are its own: only the stops are drawn.
+    expect(kinds(true)).toEqual(["Polygon:recess", "Polygon:wait", "Point:true", "Point:false"]);
+    // A bus stop's shape takes over from its dot at street zoom.
+    expect(STOP_RULES.bus.shape).toBe(17);
+  });
+});

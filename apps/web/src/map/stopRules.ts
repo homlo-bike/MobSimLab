@@ -16,7 +16,7 @@ export interface StopRule {
   dot: number;
   /** The dot becomes a symbol and the name appears from this zoom. */
   name: number;
-  /** The real shape (platforms) takes over from this zoom and the symbol goes; null when the map draws none. */
+  /** The real shape (platforms; a bus stop's waiting area) takes over from this zoom and the symbol goes; null when the map draws none. */
   shape: number | null;
   /** Diameters, px: the dot and the symbol. */
   dotPx: number;
@@ -32,7 +32,8 @@ export const STOP_RULES: Record<StopClass, StopRule> = {
   station: { dot: 11, name: 13, shape: 15, dotPx: 4, symbolPx: 8, textPx: 12, bold: true },
   tram: { dot: 13, name: 15, shape: 16, dotPx: 4, symbolPx: 7, textPx: 11, bold: false },
   kit: { dot: 12, name: 13, shape: null, dotPx: 4, symbolPx: 8, textPx: 11, bold: false },
-  bus: { dot: 14, name: 16, shape: null, dotPx: 4, symbolPx: 7, textPx: 11, bold: false },
+  // A bus stop's shape is its waiting area on the sidewalk (and a bay's recess), drawn to scale.
+  bus: { dot: 14, name: 16, shape: 17, dotPx: 4, symbolPx: 7, textPx: 11, bold: false },
 };
 
 /** Most important first: labels are placed in this order, so the first wins where two would overlap. */

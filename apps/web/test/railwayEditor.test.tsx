@@ -931,6 +931,8 @@ describe("Railway editor", () => {
     );
     await waitFor(() => expect(engine).not.toBeNull());
     if (mode) await screen.findByText(/0 errors/);
+    // The tool opens with Select and move; an empty drawing starts with a station.
+    else fireEvent.click(await screen.findByRole("button", { name: /^Station/ }));
     return { map, handlers, engine: () => engine! };
   }
 
@@ -951,7 +953,9 @@ describe("Railway editor", () => {
     await waitFor(() => expect(engine).not.toBeNull());
     const log = screen.getByRole("log");
     await waitFor(() => expect(within(log).getByText("Starting the railway engine…")).toBeTruthy());
-    const hint = "Click on the map to place a station. Then drag it into place and rotate it.";
+    // The tool opens with Select and move in hand.
+    const hint =
+      "Click a station, track, switch or signal to edit it. Drag stations and track points; drag a switch or signal along its track.";
     expect(within(log).getByText(hint)).toBeTruthy();
     // Nothing floats over the map.
     expect(screen.queryByRole("note")).toBeNull();
@@ -1023,6 +1027,7 @@ describe("Railway editor", () => {
     const mode = async () =>
       (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
     const { rerender } = render(editor(1, null));
+    fireEvent.click(await screen.findByRole("button", { name: /^Station/ }));
     expect((await mode()).value).toBe("tram");
     fireEvent.change(await mode(), { target: { value: "regional_rail" } });
     await waitFor(async () => expect((await mode()).value).toBe("regional_rail"));
@@ -1526,6 +1531,7 @@ describe("Railway editor", () => {
     });
     expect(onDocChange).not.toHaveBeenCalled();
     expect(map.fitBounds).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /^Station/ }));
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     await waitFor(() =>
       expect(onDocChange).toHaveBeenLastCalledWith(
@@ -1547,6 +1553,7 @@ describe("Railway editor", () => {
     );
     await waitFor(() => expect(screen.getByRole("button", { name: /Station/ })).toBeTruthy());
     // The planner pans to the project's city, then places a station there.
+    fireEvent.click(screen.getByRole("button", { name: /^Station/ }));
     center.lng = ORIGIN[0];
     center.lat = ORIGIN[1];
     act(() => handlers.get("moveend")!({}));
@@ -2573,7 +2580,27 @@ describe("Railway editor", () => {
     await new Promise((r) => setTimeout(r, 5));
     render(editor(3, saved));
     await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(2));
-    expect(screen.getByRole("button", { name: /Station/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /^Select and move/ }).getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+  });
+
+  it("keeps the map where it is when opened on a tab or tool switch", async () => {
+    const { map } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={lineAcross("tram")}
+        frame={false}
+      />,
+    );
+    await screen.findByText(/\d+ errors?/);
+    expect(map.fitBounds).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /^Select and move/ }).getAttribute("aria-pressed")).toBe(
+      "true",
+    );
   });
 });
 

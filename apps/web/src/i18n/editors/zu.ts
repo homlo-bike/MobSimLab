@@ -14,7 +14,7 @@ export const editorsZu = {
   "rail.stations.one": "isiteshi esingu-{count}",
   "rail.stations.other": "iziteshi ezingu-{count}",
   "rail.backToNetwork": "Buyela kunethiwekhi",
-  "street.allLines": "Yonke imigqa",
+  "street.finishEditing": "Qeda ukuhlela",
   "street.pickLine":
     "Khetha umugqa emephini noma ohlwini ukuze ubone izilungiselelo zawo, noma uqale omusha.",
   "rail.multi.mixed": "Amanani ahlukene",

@@ -13,7 +13,7 @@ export const editorsKo = {
     "궤간 {gauge} mm · 선로 중심 간격 {centres} m · 최소 곡선 반경 {minRadius} m(권장 {radius} m) · 최대 기울기 {gradient} ‰ · 설계 속도 {speed} km/h · 승강장 {platform} m, 높이 {height} mm · {power}",
   "rail.stations.other": "역 {count}개",
   "rail.backToNetwork": "네트워크로 돌아가기",
-  "street.allLines": "모든 노선",
+  "street.finishEditing": "편집 마치기",
   "street.pickLine": "설정을 보려면 지도나 목록에서 노선을 고르거나 새 노선을 시작하세요.",
   "rail.multi.mixed": "서로 다른 값",
   "rail.multi.mixedShort": "혼합",

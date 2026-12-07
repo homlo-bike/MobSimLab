@@ -14,7 +14,7 @@ export const editorsPt = {
   "rail.stations.one": "{count} estação",
   "rail.stations.other": "{count} estações",
   "rail.backToNetwork": "Voltar à rede",
-  "street.allLines": "Todas as linhas",
+  "street.finishEditing": "Concluir edição",
   "street.pickLine": "Escolha uma linha no mapa ou na lista para ver as definições, ou comece uma nova.",
   "rail.multi.mixed": "Valores diferentes",
   "rail.multi.mixedShort": "misto",

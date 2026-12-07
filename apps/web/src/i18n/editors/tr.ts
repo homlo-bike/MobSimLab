@@ -13,7 +13,7 @@ export const editorsTr = {
     "ray açıklığı {gauge} mm · hat eksen aralığı {centres} m · en küçük yarıçap {minRadius} m (önerilen {radius} m) · en büyük eğim {gradient} ‰ · proje hızı {speed} km/sa · peron {platform} m, yükseklik {height} mm · {power}",
   "rail.stations.other": "{count} istasyon",
   "rail.backToNetwork": "Ağa dön",
-  "street.allLines": "Tüm hatlar",
+  "street.finishEditing": "Düzenlemeyi bitir",
   "street.pickLine":
     "Ayarlarını görmek için haritada veya listede bir hat seçin ya da yeni bir hat başlatın.",
   "rail.multi.mixed": "Farklı değerler",

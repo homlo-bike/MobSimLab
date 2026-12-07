@@ -342,6 +342,8 @@ export function Workspace({
   // a count of switches so the tool opens afresh on the right line after a switch or a delete.
   const [streetIndex, setStreetIndex] = useState<number | null>(null);
   const [streetSwitch, setStreetSwitch] = useState(0);
+  // The switch whose line still has to bring the map onto it (-1: none).
+  const [framePick, setFramePick] = useState(-1);
   // On-demand zones from the service zone kit, for the journey planner.
   const [demandZones, setDemandZones] = useState<Record<string, DemandZone | null>>({});
   // The track topology last built in the railway tool, so street lines wait at its level crossings.
@@ -899,6 +901,9 @@ export function Workspace({
   const switchStreet = (i: number | null) => {
     setStreetIndex(i);
     setStreetSwitch((n) => n + 1);
+    // A line the planner opens brings the map onto it once; opened again on a tab or tool switch, it keeps
+    // the map where it is.
+    setFramePick(i === null ? -1 : streetSwitch + 1);
     setLine(null);
   };
   const saveStreet = (l: SavedStreetLine) => {
@@ -1396,7 +1401,12 @@ export function Workspace({
                     : null
                 }
                 railway={railway}
-                streetLines={savedStreet}
+                // The line open in the street tool draws its own stops (its handles).
+                streetLines={
+                  tab === "create" && editable && chosen === "street" && editedStreet !== null
+                    ? otherStreet
+                    : savedStreet
+                }
                 depots={depotsDoc?.depots ?? NO_DEPOTS}
                 pluginLines={pluginSaved}
               />
@@ -1426,6 +1436,8 @@ export function Workspace({
                 openSuggest={() => switchStreet(SUGGEST_LINES)}
                 editedStreet={editedStreet}
                 streetSwitch={streetSwitch}
+                frameStreet={framePick === streetSwitch}
+                onStreetFramed={() => setFramePick(-1)}
                 switchStreet={switchStreet}
                 setLine={setLine}
                 saveStreet={saveStreet}

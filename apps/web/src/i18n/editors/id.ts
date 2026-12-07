@@ -13,7 +13,7 @@ export const editorsId = {
     "lebar sepur {gauge} mm · jarak sumbu rel {centres} m · radius minimum {minRadius} m (disarankan {radius} m) · kelandaian maks. {gradient} ‰ · kecepatan rencana {speed} km/j · peron {platform} m, tinggi {height} mm · {power}",
   "rail.stations.other": "{count} stasiun",
   "rail.backToNetwork": "Kembali ke jaringan",
-  "street.allLines": "Semua jalur",
+  "street.finishEditing": "Selesai mengedit",
   "street.pickLine": "Pilih jalur di peta atau di daftar untuk melihat pengaturannya, atau mulai jalur baru.",
   "rail.multi.mixed": "Nilai berbeda",
   "rail.multi.mixedShort": "campuran",

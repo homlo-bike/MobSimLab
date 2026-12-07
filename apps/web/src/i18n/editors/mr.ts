@@ -14,7 +14,7 @@ export const editorsMr = {
   "rail.stations.one": "{count} स्थानक",
   "rail.stations.other": "{count} स्थानके",
   "rail.backToNetwork": "नेटवर्ककडे परत",
-  "street.allLines": "सर्व मार्ग",
+  "street.finishEditing": "संपादन पूर्ण करा",
   "street.pickLine": "मार्गाची सेटिंग्ज पाहण्यासाठी नकाशावर किंवा यादीत तो निवडा, किंवा नवीन सुरू करा.",
   "rail.multi.mixed": "वेगवेगळी मूल्ये",
   "rail.multi.mixedShort": "मिश्र",

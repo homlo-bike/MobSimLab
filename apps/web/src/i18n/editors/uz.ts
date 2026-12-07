@@ -14,7 +14,7 @@ export const editorsUz = {
   "rail.stations.one": "{count} ta stansiya",
   "rail.stations.other": "{count} ta stansiya",
   "rail.backToNetwork": "Tarmoqqa qaytish",
-  "street.allLines": "Barcha liniyalar",
+  "street.finishEditing": "Tahrirlashni yakunlash",
   "street.pickLine":
     "Sozlamalarini ko‘rish uchun xaritada yoki ro‘yxatda liniyani tanlang yoki yangisini boshlang.",
   "rail.multi.mixed": "Turli qiymatlar",

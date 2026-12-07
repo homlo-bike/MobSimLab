@@ -203,6 +203,8 @@ interface Props {
   onOpenArea?: () => void;
   /** The drawing saved with the project, or null to start a new one at the map centre. */
   initial?: Network | null;
+  /** Whether the map moves onto the saved drawing when the tool opens; false keeps the map where it is. */
+  frame?: boolean;
   /** Browser storage key under which the settings for new tracks, stations and switches are remembered. */
   optsKey?: string;
   /** Told about the drawing after every change, so the project can save it. */
@@ -296,6 +298,7 @@ export function RailwayEditor({
   area,
   onOpenArea,
   initial = null,
+  frame = true,
   optsKey,
   onDocChange,
   onPublish,
@@ -333,17 +336,15 @@ export function RailwayEditor({
     setDraftState(value);
   }, []);
   const [cursor, setCursor] = useState<Cursor | null>(null);
-  // A drawing with stations in it opens with Select in hand, so a stray click on the map does not place a
-  // station (Syria test, B075); an empty one opens with the station tool, the first thing to draw.
-  const [tool, setTool] = useState<RailTool>(
-    () => (optsKey && inHand.get(optsKey)?.tool) || (initial?.stations?.length ? "select" : "station"),
-  );
+  // The tool opens with Select and move in hand, as every Create tool does, so a stray click on the map places
+  // nothing (Syria test, B075).
+  const [tool, setTool] = useState<RailTool>(() => (optsKey && inHand.get(optsKey)?.tool) || "select");
   // Whether this editor takes over from one just closed by undo or redo (see `inHand`).
   const resumed = useRef(!!optsKey && inHand.has(optsKey));
   useEffect(() => {
     if (!optsKey) return;
     const kept: { tool: RailTool; open: number; mode?: RailMode } = inHand.get(optsKey) ?? {
-      tool: "station",
+      tool: "select",
       open: 0,
     };
     kept.open++;
@@ -594,8 +595,8 @@ export function RailwayEditor({
     [{ label: t("save.retry"), run: retryTerrain }],
   );
 
-  // A saved drawing opens with the map on it.
-  const framed = useRef(initial === null || resumed.current);
+  // A saved drawing opens with the map on it, unless the map is to stay where it is.
+  const framed = useRef(!frame || initial === null || resumed.current);
   useEffect(() => {
     if (framed.current || !map || !view) return;
     framed.current = true;

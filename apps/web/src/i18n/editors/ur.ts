@@ -14,7 +14,7 @@ export const editorsUr = {
   "rail.stations.one": "{count} اسٹیشن",
   "rail.stations.other": "{count} اسٹیشن",
   "rail.backToNetwork": "نیٹ ورک پر واپس",
-  "street.allLines": "تمام لائنیں",
+  "street.finishEditing": "ترمیم مکمل کریں",
   "street.pickLine": "کسی لائن کی ترتیبات دیکھنے کے لیے اسے نقشے یا فہرست میں چنیں، یا نئی لائن شروع کریں۔",
   "rail.multi.mixed": "مختلف قدریں",
   "rail.multi.mixedShort": "ملی جلی",
