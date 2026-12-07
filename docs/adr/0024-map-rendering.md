@@ -15,3 +15,5 @@ MapLibre GL JS for basemaps and vector layers (MVT from PostGIS). deck.gl in int
 ## Consequences
 
 Two rendering libraries to learn; both MIT/BSD; well-proven combination.
+
+Note (2026-12-06): the replay's vehicles and their trails are the first deck.gl layers (`apps/web/src/features/road-sim/replayDeck.ts`). deck.gl 9.4 cannot run interleaved with MapLibre 6 (its interleaved mode reads MapLibre internals that version no longer has), so the replay uses deck.gl's overlaid mode, a canvas above the map, until it can.
