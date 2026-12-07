@@ -77,4 +77,6 @@ export const mapLayersKk: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "сәйкес депоның ешқайсысында шығу қақпасы жоқ",
   "fleetHomes.layer.energy": "сәйкес депоның ешқайсысында зарядтау орны жоқ",
   "fleetHomes.layer.capacity": "сәйкес депоның бәрі толы",
+  "fleetHomes.railNoRoom": "{name}: {count} резервтік құрамға тұрақ жолында орын жоқ.",
+  "fleetHomes.layer.rail_capacity": "желі жететін тұрақ жолдарының ешқайсысында орын жоқ",
 };

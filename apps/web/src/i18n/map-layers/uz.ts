@@ -78,4 +78,6 @@ export const mapLayersUz: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "mos depolarning hech birida chiqish darvozasi yo‘q",
   "fleetHomes.layer.energy": "mos depolarning hech birida quvvatlash joyi yo‘q",
   "fleetHomes.layer.capacity": "barcha mos depolar to‘la",
+  "fleetHomes.railNoRoom": "{name}: {count} ta zaxira poyezdga saqlash yo‘lida joy yo‘q.",
+  "fleetHomes.layer.rail_capacity": "liniya yetadigan saqlash yo‘llarining hech birida joy yo‘q",
 };

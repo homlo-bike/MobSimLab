@@ -1355,6 +1355,7 @@ export function Workspace({
                 streetLines={savedStreet}
                 fleet={fleetRaw ? fleet : null}
                 prefs={preferences?.values}
+                railway={railway}
               />
             )}
             {project && drawings.loaded && pinned.size > 0 && (

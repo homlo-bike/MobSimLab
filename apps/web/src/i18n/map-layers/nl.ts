@@ -78,4 +78,6 @@ export const mapLayersNl: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "geen passende stalling heeft een uitrijpoort",
   "fleetHomes.layer.energy": "geen passende stalling heeft een laadplaats",
   "fleetHomes.layer.capacity": "elke passende stalling is vol",
+  "fleetHomes.railNoRoom": "{name}: {count} reservetreinen vinden geen plaats op een opstelspoor.",
+  "fleetHomes.layer.rail_capacity": "geen opstelspoor dat de lijn bereikt heeft plaats",
 };

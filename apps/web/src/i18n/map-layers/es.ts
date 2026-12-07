@@ -78,4 +78,6 @@ export const mapLayersEs: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "ninguna cochera adecuada tiene puerta de salida",
   "fleetHomes.layer.energy": "ninguna cochera adecuada tiene plaza de carga",
   "fleetHomes.layer.capacity": "todas las cocheras adecuadas están llenas",
+  "fleetHomes.railNoRoom": "{name}: {count} trenes de reserva no caben en ninguna vía de estacionamiento.",
+  "fleetHomes.layer.rail_capacity": "ninguna vía de estacionamiento a la que llega la línea tiene sitio",
 };

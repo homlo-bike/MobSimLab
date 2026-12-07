@@ -77,4 +77,6 @@ export const mapLayersFa: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "هیچ پارکینگ مناسبی دروازه خروج ندارد",
   "fleetHomes.layer.energy": "هیچ پارکینگ مناسبی جای شارژ ندارد",
   "fleetHomes.layer.capacity": "همه پارکینگ‌های مناسب پر هستند",
+  "fleetHomes.railNoRoom": "{name}: {count} قطار ذخیره روی هیچ خط توقفی جا نمی‌گیرند.",
+  "fleetHomes.layer.rail_capacity": "هیچ خط توقفی که خط به آن می‌رسد جا ندارد",
 };

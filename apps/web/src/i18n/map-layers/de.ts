@@ -78,4 +78,6 @@ export const mapLayersDe: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "kein passendes Depot hat ein Ausfahrtstor",
   "fleetHomes.layer.energy": "kein passendes Depot hat einen Ladeplatz",
   "fleetHomes.layer.capacity": "jedes passende Depot ist voll",
+  "fleetHomes.railNoRoom": "{name}: {count} Reservezüge finden keinen Platz auf einem Abstellgleis.",
+  "fleetHomes.layer.rail_capacity": "kein Abstellgleis, das die Linie erreicht, hat Platz",
 };

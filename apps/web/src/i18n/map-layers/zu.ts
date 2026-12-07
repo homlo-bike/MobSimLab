@@ -78,4 +78,7 @@ export const mapLayersZu: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "ayikho idepho efanele enesango lokuphuma",
   "fleetHomes.layer.energy": "ayikho idepho efanele enendawo yokushaja",
   "fleetHomes.layer.capacity": "yonke idepho efanele igcwele",
+  "fleetHomes.railNoRoom":
+    "{name}: izitimela ezilondoloziwe ezingu-{count} azitholi ndawo kujantshi wokugcina.",
+  "fleetHomes.layer.rail_capacity": "awukho ujantshi wokugcina ofinyelelwa umzila onendawo",
 };

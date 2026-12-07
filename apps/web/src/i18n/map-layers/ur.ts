@@ -76,4 +76,6 @@ export const mapLayersUr: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "کسی موزوں ڈپو کا باہر نکلنے کا دروازہ نہیں",
   "fleetHomes.layer.energy": "کسی موزوں ڈپو میں چارجنگ کی جگہ نہیں",
   "fleetHomes.layer.capacity": "ہر موزوں ڈپو بھرا ہوا ہے",
+  "fleetHomes.railNoRoom": "{name}: {count} اضافی ٹرینوں کو کسی اسٹوریج ٹریک پر جگہ نہیں ملتی۔",
+  "fleetHomes.layer.rail_capacity": "لائن جس اسٹوریج ٹریک تک پہنچتی ہے اس میں جگہ نہیں",
 };

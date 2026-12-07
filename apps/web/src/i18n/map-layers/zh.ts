@@ -73,4 +73,6 @@ export const mapLayersZh: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "合适的车场都没有出口门",
   "fleetHomes.layer.energy": "合适的车场都没有充电车位",
   "fleetHomes.layer.capacity": "合适的车场都已满",
+  "fleetHomes.railNoRoom": "{name}：{count} 列备用车在存车线上没有位置。",
+  "fleetHomes.layer.rail_capacity": "线路能到达的存车线都没有空位",
 };

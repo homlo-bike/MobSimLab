@@ -12,6 +12,8 @@ import {
 } from "../features/depots/fleetHomes";
 import type { DepotEngineLoader, SavedDepot } from "../features/depots/types";
 import type { FleetDoc } from "../features/fleet/model";
+import { loadRailHomes, type RailHome } from "../features/capacity/railHomes";
+import type { Network } from "../features/railways/types";
 import { type SavedStreetLine, withLineColors } from "../features/street-lines/saved";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
@@ -94,6 +96,21 @@ export function fleetFeatures(
   };
 }
 
+/** Purpose: the map points of the rail vehicles: each train and spare at its overnight place. */
+export function railFeatures(rail: readonly RailHome[]) {
+  return rail.map((h) => ({
+    type: "Feature" as const,
+    geometry: { type: "Point" as const, coordinates: h.at },
+    properties: {
+      group: `rail:${h.line}`,
+      vehicle: h.vehicle,
+      color: h.problem ? PROBLEM : h.color,
+      problem: h.problem ? "rail_capacity" : "",
+      label: `${shortName(h.name)} ${h.vehicle}`,
+    },
+  }));
+}
+
 /**
  * Purpose: the Vehicles and depots map layer (Homlo: every vehicle can always be found on the map): every street
  * vehicle at its home as the depot step gives it, and a check for each line whose vehicles have no home, saying
@@ -108,7 +125,9 @@ export function FleetLayer({
   streetLines,
   fleet,
   prefs,
+  railway = null,
   loadDepots = loadDepotEngine,
+  loadRail = loadRailHomes,
 }: {
   map: MapLibreMap | null;
   visible: boolean;
@@ -116,7 +135,10 @@ export function FleetLayer({
   streetLines: readonly SavedStreetLine[];
   fleet: FleetDoc | null;
   prefs: PreferencesDoc["values"] | undefined;
+  /** The railway: its trains where the planner stables them overnight, and their spares. */
+  railway?: Network | null;
   loadDepots?: DepotEngineLoader;
+  loadRail?: typeof loadRailHomes;
 }) {
   const { t } = useI18n();
   const input = useMemo(
@@ -142,6 +164,25 @@ export function FleetLayer({
     () => (answer ? vehicleHomes(answer.input, answer.homes, depots) : []),
     [answer, depots],
   );
+
+  // Rail: the whole day is planned (a few seconds), so only once the railway has stopped changing for a moment.
+  const [rail, setRail] = useState<RailHome[]>([]);
+  useEffect(() => {
+    if (!railway?.lines?.length) {
+      setRail([]);
+      return;
+    }
+    let live = true;
+    const timer = setTimeout(() => {
+      loadRail(railway, prefs ?? undefined)
+        .then((h) => live && setRail(h))
+        .catch(() => live && setRail([]));
+    }, 1500);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [railway, prefs, loadRail]);
 
   // Checks: lines whose vehicles have no home, fixed depots that fail a check, lines split over depots.
   const items: CheckItem[] = [];
@@ -173,10 +214,20 @@ export function FleetLayer({
         });
     });
   }
+  const railShort = new Map<string, RailHome[]>();
+  for (const h of rail) if (h.problem) railShort.set(h.line, [...(railShort.get(h.line) ?? []), h]);
+  for (const [, hs] of railShort) {
+    const first = hs[0]!;
+    items.push({
+      severity: "warning",
+      text: t("fleetHomes.railNoRoom", { name: first.name, count: hs.length }),
+      onShow: () => map?.flyTo({ center: first.at, zoom: Math.max(map.getZoom(), 16) }),
+    });
+  }
   usePublishChecks("fleet-homes", t("fleetHomes.checks"), items);
 
   // The map layers.
-  const data = useMemo(
+  const street = useMemo(
     () =>
       answer
         ? fleetFeatures(
@@ -190,10 +241,28 @@ export function FleetLayer({
         : null,
     [answer, vehicles, depots, streetLines],
   );
+  const data = useMemo(() => {
+    if (!street && !rail.length) return null;
+    const base = street ?? {
+      points: {
+        type: "FeatureCollection" as const,
+        features: [] as ReturnType<typeof fleetFeatures>["points"]["features"],
+      },
+      links: {
+        type: "FeatureCollection" as const,
+        features: [] as ReturnType<typeof fleetFeatures>["links"]["features"],
+      },
+    };
+    return {
+      points: { ...base.points, features: [...base.points.features, ...railFeatures(rail)] },
+      links: base.links,
+    };
+  }, [street, rail]);
   const reasons = useRef<Record<string, string>>({});
-  reasons.current = Object.fromEntries(
-    (Object.keys(LAYER_TEXT) as Layer[]).map((l) => [l, t(LAYER_TEXT[l])]),
-  );
+  reasons.current = {
+    ...Object.fromEntries((Object.keys(LAYER_TEXT) as Layer[]).map((l) => [l, t(LAYER_TEXT[l])])),
+    rail_capacity: t("fleetHomes.layer.rail_capacity"),
+  };
   useEffect(() => {
     if (!map || !visible || !data) return;
     const empty = { type: "FeatureCollection" as const, features: [] };

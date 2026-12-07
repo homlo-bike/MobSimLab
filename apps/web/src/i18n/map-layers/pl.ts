@@ -78,4 +78,6 @@ export const mapLayersPl: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "żadna pasująca zajezdnia nie ma bramy wyjazdowej",
   "fleetHomes.layer.energy": "żadna pasująca zajezdnia nie ma stanowiska ładowania",
   "fleetHomes.layer.capacity": "każda pasująca zajezdnia jest pełna",
+  "fleetHomes.railNoRoom": "{name}: {count} pociągów rezerwowych nie mieści się na torze postojowym.",
+  "fleetHomes.layer.rail_capacity": "żaden tor postojowy, do którego dociera linia, nie ma miejsca",
 };

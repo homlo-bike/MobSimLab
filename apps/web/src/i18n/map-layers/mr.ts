@@ -76,4 +76,6 @@ export const mapLayersMr: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "कोणत्याही योग्य आगाराला बाहेर पडण्याचे दार नाही",
   "fleetHomes.layer.energy": "कोणत्याही योग्य आगारात चार्जिंग जागा नाही",
   "fleetHomes.layer.capacity": "प्रत्येक योग्य आगार भरलेले आहे",
+  "fleetHomes.railNoRoom": "{name}: {count} राखीव गाड्यांना साठवण मार्गावर जागा मिळत नाही.",
+  "fleetHomes.layer.rail_capacity": "मार्ग पोहोचणाऱ्या कोणत्याही साठवण मार्गावर जागा नाही",
 };

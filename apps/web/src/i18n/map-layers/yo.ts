@@ -77,4 +77,6 @@ export const mapLayersYo: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "kò sí ibùdó tó yẹ tí ó ní ẹnu ọ̀nà àbájáde",
   "fleetHomes.layer.energy": "kò sí ibùdó tó yẹ tí ó ní àyè gbígba agbára",
   "fleetHomes.layer.capacity": "gbogbo ibùdó tó yẹ ti kún",
+  "fleetHomes.railNoRoom": "{name}: ọkọ̀ ojú irin àfipamọ́ {count} kò rí àyè lórí ìlà ìpamọ́.",
+  "fleetHomes.layer.rail_capacity": "kò sí ìlà ìpamọ́ tí ìlà náà dé tí ó ní àyè",
 };

@@ -78,4 +78,6 @@ export const mapLayersHa: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "babu tashar ajiya mai dacewa da ke da ƙofar fita",
   "fleetHomes.layer.energy": "babu tashar ajiya mai dacewa da ke da wurin caji",
   "fleetHomes.layer.capacity": "duk tashoshin ajiya masu dacewa sun cika",
+  "fleetHomes.railNoRoom": "{name}: jiragen ƙasa na ajiya {count} ba su sami wuri a kan layin ajiya ba.",
+  "fleetHomes.layer.rail_capacity": "babu layin ajiya da layin ke kaiwa da ke da wuri",
 };
