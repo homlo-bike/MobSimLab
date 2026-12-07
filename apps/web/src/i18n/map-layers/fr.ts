@@ -78,4 +78,7 @@ export const mapLayersFr: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "aucun dépôt adapté n’a de portail de sortie",
   "fleetHomes.layer.energy": "aucun dépôt adapté n’a de place de recharge",
   "fleetHomes.layer.capacity": "tous les dépôts adaptés sont pleins",
+  "fleetHomes.railNoRoom":
+    "{name} : {count} rames de réserve ne trouvent pas de place sur une voie de garage.",
+  "fleetHomes.layer.rail_capacity": "aucune voie de garage atteinte par la ligne n’a de place",
 };

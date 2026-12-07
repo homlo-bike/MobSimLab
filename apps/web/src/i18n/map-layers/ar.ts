@@ -74,4 +74,6 @@ export const mapLayersAr: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "لا يوجد لأي مرأب مناسب بوابة خروج",
   "fleetHomes.layer.energy": "لا يوجد في أي مرأب مناسب موقف شحن",
   "fleetHomes.layer.capacity": "كل المرائب المناسبة ممتلئة",
+  "fleetHomes.railNoRoom": "{name}: لا تجد {count} قطارات احتياطية مكانًا على سكة تخزين.",
+  "fleetHomes.layer.rail_capacity": "لا توجد سكة تخزين يصلها الخط فيها مكان",
 };

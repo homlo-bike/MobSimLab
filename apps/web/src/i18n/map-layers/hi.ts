@@ -76,4 +76,6 @@ export const mapLayersHi: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "किसी उपयुक्त डिपो में निकास द्वार नहीं",
   "fleetHomes.layer.energy": "किसी उपयुक्त डिपो में चार्जिंग स्थान नहीं",
   "fleetHomes.layer.capacity": "हर उपयुक्त डिपो भरा है",
+  "fleetHomes.railNoRoom": "{name}: {count} अतिरिक्त ट्रेनों को किसी भंडारण ट्रैक पर जगह नहीं मिलती।",
+  "fleetHomes.layer.rail_capacity": "लाइन जिन भंडारण ट्रैकों तक पहुँचती है उनमें जगह नहीं",
 };

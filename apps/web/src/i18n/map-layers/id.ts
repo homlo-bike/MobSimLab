@@ -78,4 +78,6 @@ export const mapLayersId: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "tidak ada depo yang cocok dengan gerbang keluar",
   "fleetHomes.layer.energy": "tidak ada depo yang cocok dengan tempat pengisian daya",
   "fleetHomes.layer.capacity": "semua depo yang cocok sudah penuh",
+  "fleetHomes.railNoRoom": "{name}: {count} kereta cadangan tidak mendapat tempat di jalur simpan.",
+  "fleetHomes.layer.rail_capacity": "tidak ada jalur simpan yang dicapai trayek ini yang masih punya tempat",
 };

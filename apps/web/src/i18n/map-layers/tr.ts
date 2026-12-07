@@ -77,4 +77,6 @@ export const mapLayersTr: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "uygun garajların hiçbirinde çıkış kapısı yok",
   "fleetHomes.layer.energy": "uygun garajların hiçbirinde şarj yeri yok",
   "fleetHomes.layer.capacity": "uygun garajların hepsi dolu",
+  "fleetHomes.railNoRoom": "{name}: {count} yedek tren bir park hattında yer bulamıyor.",
+  "fleetHomes.layer.rail_capacity": "hattın ulaştığı hiçbir park hattında yer yok",
 };

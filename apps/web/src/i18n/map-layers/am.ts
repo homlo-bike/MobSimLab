@@ -73,4 +73,6 @@ export const mapLayersAm: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "ተስማሚ መጋዘን የመውጫ በር የለውም",
   "fleetHomes.layer.energy": "ተስማሚ መጋዘን የኃይል መሙያ ቦታ የለውም",
   "fleetHomes.layer.capacity": "ሁሉም ተስማሚ መጋዘኖች ሞልተዋል",
+  "fleetHomes.railNoRoom": "{name}፦ {count} ተጠባባቂ ባቡሮች በማቆሚያ ሀዲድ ላይ ቦታ አያገኙም።",
+  "fleetHomes.layer.rail_capacity": "መስመሩ የሚደርስበት ማቆሚያ ሀዲድ ቦታ የለውም",
 };

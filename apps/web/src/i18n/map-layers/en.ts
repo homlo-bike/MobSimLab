@@ -78,4 +78,6 @@ export const mapLayersEn = {
   "fleetHomes.layer.reach": "no depot that fits has an exit gate",
   "fleetHomes.layer.energy": "no depot that fits has a charging slot",
   "fleetHomes.layer.capacity": "every depot that fits is full",
+  "fleetHomes.railNoRoom": "{name}: {count} spare trains find no room on a storage track.",
+  "fleetHomes.layer.rail_capacity": "no storage track the line reaches has room",
 };

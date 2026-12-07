@@ -74,4 +74,6 @@ export const mapLayersKo: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "맞는 차고지에 출구 게이트가 없습니다",
   "fleetHomes.layer.energy": "맞는 차고지에 충전 자리가 없습니다",
   "fleetHomes.layer.capacity": "맞는 차고지가 모두 찼습니다",
+  "fleetHomes.railNoRoom": "{name}: 예비 열차 {count}편이 유치선에 자리가 없습니다.",
+  "fleetHomes.layer.rail_capacity": "노선이 닿는 유치선에 자리가 없습니다",
 };

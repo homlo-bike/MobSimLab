@@ -75,4 +75,6 @@ export const mapLayersTe: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "సరిపడే ఏ డిపోకూ బయటకు వెళ్ళే గేటు లేదు",
   "fleetHomes.layer.energy": "సరిపడే ఏ డిపోలోనూ ఛార్జింగ్ స్థలం లేదు",
   "fleetHomes.layer.capacity": "సరిపడే ప్రతి డిపో నిండిపోయింది",
+  "fleetHomes.railNoRoom": "{name}: {count} అదనపు రైళ్లకు నిల్వ ట్రాక్‌పై చోటు లేదు.",
+  "fleetHomes.layer.rail_capacity": "లైన్ చేరే ఏ నిల్వ ట్రాక్‌లోనూ చోటు లేదు",
 };

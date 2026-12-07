@@ -78,4 +78,6 @@ export const mapLayersSw: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.layer.reach": "hakuna karakana inayofaa yenye lango la kutoka",
   "fleetHomes.layer.energy": "hakuna karakana inayofaa yenye nafasi ya kuchaji",
   "fleetHomes.layer.capacity": "kila karakana inayofaa imejaa",
+  "fleetHomes.railNoRoom": "{name}: treni za akiba {count} hazipati nafasi kwenye reli ya kuegesha.",
+  "fleetHomes.layer.rail_capacity": "hakuna reli ya kuegesha inayofikiwa na njia yenye nafasi",
 };
