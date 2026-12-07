@@ -1,7 +1,7 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { type MutableRefObject, useEffect, useRef, useState } from "react";
+import { type MutableRefObject, useCallback, useEffect, useRef, useState } from "react";
 import { tNow } from "../../i18n/i18n";
-import { MIN_LOAD_ZOOM, tilesFor } from "../street-lines/tiles";
+import { MAX_TILES_PER_VIEW, MIN_LOAD_ZOOM, tilesFor } from "../street-lines/tiles";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import type { RailEditorEngine } from "./editorEngine";
@@ -53,6 +53,14 @@ export function useRailTiles({
   const [streets, setStreets] = useState(0);
   const [streetNote, setStreetNote] = useState<string | null>(null);
   const tiles = useRef(new Set<string>());
+  // The tiles under the drawing (`loadUnder`), and the loader of the map shown now.
+  const under = useRef<string[]>([]);
+  const reload = useRef<(() => void) | null>(null);
+  const loadUnder = useCallback((keys: string[]) => {
+    if (keys.every((k) => under.current.includes(k))) return;
+    under.current = keys;
+    reload.current?.();
+  }, []);
   // Street setups from the GIS tab override OSM for street running; a change rebuilds.
   const setupsJson = JSON.stringify(streetSetups);
   useEffect(() => {
@@ -139,19 +147,26 @@ export function useRailTiles({
         again = true;
         return;
       }
-      if (map.getZoom() < MIN_LOAD_ZOOM) {
-        setStreetNote(
-          existingRailways
-            ? tNow("rail.zoomInRails", { zoom: MIN_LOAD_ZOOM })
-            : tNow("rail.zoomInStreets", { zoom: MIN_LOAD_ZOOM }),
-        );
-        return;
-      }
+      // The tiles under the drawing load whatever the map shows, a batch at a time, so the checks against
+      // existing railways and streets cover the whole drawing (Syria B082); then the tiles on screen.
+      const drawing = under.current.filter((k) => !tiles.current.has(k));
+      const zoomedOut = map.getZoom() < MIN_LOAD_ZOOM;
       const b = map.getBounds();
-      const want = tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()])
-        .map(([x, y]) => `${x}/${y}`)
-        .filter((k) => !tiles.current.has(k));
+      const onScreen = zoomedOut
+        ? []
+        : tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]).map(([x, y]) => `${x}/${y}`);
+      const want = [...new Set([...drawing.slice(0, MAX_TILES_PER_VIEW), ...onScreen])].filter(
+        (k) => !tiles.current.has(k),
+      );
+      const zoomNote = !zoomedOut
+        ? null
+        : existingRailways
+          ? tNow("rail.zoomInRails", { zoom: MIN_LOAD_ZOOM })
+          : tNow("rail.zoomInStreets", { zoom: MIN_LOAD_ZOOM });
+      if (zoomNote) setStreetNote(zoomNote);
       if (!want.length) return;
+      // More of the drawing's tiles wait for the next batch.
+      if (drawing.length > MAX_TILES_PER_VIEW) again = true;
       busy = true;
       want.forEach((k) => tiles.current.add(k));
       const fetchAll = (f: TileFetcher) =>
@@ -202,7 +217,7 @@ export function useRailTiles({
         reason && `${reason} ${tNow("rail.crossingsWhereLoaded")}`,
         railReason && `${railReason} ${tNow("rail.joinsWhereLoaded")}`,
       ].filter(Boolean);
-      setStreetNote(notes.length ? `${notes.join(" ")} ${tNow("rail.moveMap")}` : null);
+      setStreetNote(notes.length ? `${notes.join(" ")} ${tNow("rail.moveMap")}` : zoomNote);
       if (again) {
         again = false;
         void load();
@@ -210,12 +225,14 @@ export function useRailTiles({
     };
     const onMove = () => void load();
     map.on("moveend", onMove);
+    reload.current = onMove;
     void load();
     return () => {
       stopped = true;
+      reload.current = null;
       map.off("moveend", onMove);
       loaded.clear();
     };
   }, [engine, map, ready, fetchTile, fetchRails, fetchOverview, existingRailways]);
-  return { streets, setStreets, streetNote };
+  return { streets, setStreets, streetNote, loadUnder };
 }
