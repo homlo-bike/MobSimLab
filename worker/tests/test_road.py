@@ -972,3 +972,29 @@ def test_a_line_runs_with_people_crossing_at_priority_crossings(tmp_path: Path) 
     assert "<personFlow" in (tmp_path / "crossings.rou.xml").read_text()
     ln = result["lines"][0]
     assert ln["problem"] is None and ln["trips_run"] == ln["trips"] > 0
+
+
+def test_a_vehicle_without_a_slot_leaves_by_the_gate_without_a_lap_of_the_yard(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road import osm, service  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
+
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    data = osm.merge_tiles(tiles())
+    d = depot()
+    d["assignments"] = []
+    ways = {"d1": osm.add_depot(data, d["network"])}
+    keep = [str(i) for i in data.ways if i >= osm.ADDED_ID_BASE]
+    osm.write(data, str(tmp_path / "streets.osm"))
+    netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False, keep)
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    plan = service.plan_line(net, {**line(0), "depot": "d1"}, service.Depots(net, [d], ways))
+    assert any(n["msg"]["key"] == "road.note.noSlot" for n in plan.notes)
+    yard = {str(w) for w in ways["d1"].edge_way.values()}
+    gate = str(ways["d1"].edge_way["e0"])
+    for v in plan.vehicles:
+        # It starts just inside the gate facing out, and does not drive into the yard before its first trip.
+        assert v.route[0] == f"-{gate}"
+        first_street = next(i for i, e in enumerate(v.route) if e.lstrip("-") not in yard)
+        assert all(e.lstrip("-") not in yard for e in v.route[first_street : first_street + 5])
+        assert v.route[:first_street] == [f"-{gate}"]

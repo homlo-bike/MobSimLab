@@ -454,6 +454,11 @@ describe("network tables", () => {
     render(<NetworkTables railway={null} streetLines={null} preferences={null} />);
     expect(screen.getByText(/Nothing to measure yet/)).toBeTruthy();
   });
+
+  it("does not say there is nothing to measure before the drawings were calculated (B105)", () => {
+    render(<NetworkTables railway={null} streetLines={null} preferences={null} notCalculated />);
+    expect(screen.queryByText(/Nothing to measure yet/)).toBeNull();
+  });
 });
 
 describe("scenarios", () => {

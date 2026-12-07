@@ -108,6 +108,9 @@ export function projectElements(c: ProjectContent): Element[] {
     stations: (c.railway?.stations.length ?? 0) > 0,
     stops: c.streetLines.length > 0 || plugin,
     depots: (c.depots?.length ?? 0) > 0,
+    // Street vehicles with a home in a shared depot (the Vehicles and depots layer).
+    vehicles:
+      (c.depots?.length ?? 0) > 0 && c.streetLines.some((l) => !l.depot && (l.depotId || l.depotAuto)),
     streetSetups: c.setups.some((s) => s.at) || c.junctions.length > 0,
     regions: c.regions.length > 0,
   };

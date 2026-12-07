@@ -542,13 +542,24 @@ impl<'m> NetworkSim<'m> {
                 stack_pos.insert(v, j);
             }
         }
+        // Each train's length on a storage track with the gap to the next. Trains of different
+        // lengths share a track (the planner counts its room in metres): a train stands behind
+        // the trains in front of it, not a number of its own lengths from the front (Syria N1,
+        // train test at 04:41: a 71 m unit stood in a 179 m intercity train).
+        let slot = |v: &usize| params.get(v).map_or(0.0, |t| t.length_m) + p.stabling_gap_m;
         let mut trains = Vec::new();
         let mut names = Vec::new();
         for (v, runs) in infos {
             let tp = params[&v].clone();
-            let j = stack_pos.get(&v).copied().unwrap_or(0) as f64;
-            let mut s0 = -(p.stop_margin_m + j * (tp.length_m + p.stabling_gap_m));
+            let j = stack_pos.get(&v).copied().unwrap_or(0);
             let stack = plan.stabling_start.iter().find(|(_, vs)| vs.contains(&v));
+            let (ahead_m, behind_m) = stack.map_or((0.0, 0.0), |(_, vs)| {
+                (
+                    vs[..j].iter().map(slot).sum::<f64>(),
+                    vs[j + 1..].iter().map(slot).sum::<f64>(),
+                )
+            });
+            let mut s0 = -(p.stop_margin_m + ahead_m);
             let storage = stack.and_then(|(t, _)| m.track(t));
             let len = storage.map_or(0.0, |t| m.tracks[t].length_m);
             let back = (tp.length_m - s0 + 50.0).max(len + 50.0);
@@ -556,7 +567,7 @@ impl<'m> NetworkSim<'m> {
             // On a dead-end track the morning trains stand at the buffer end, front first as
             // planned: a train put away during the day then stands in front of them, as the
             // planner's last-in, first-out stack has it.
-            if let (Some(t), Some((_, vs))) = (storage, stack) {
+            if let (Some(t), Some(_)) = (storage, stack) {
                 let behind = path
                     .steps
                     .iter()
@@ -569,10 +580,8 @@ impl<'m> NetworkSim<'m> {
                 let dead_end = m.neighbours(ps[0], End::A).is_empty()
                     || m.neighbours(ps[ps.len() - 1], End::B).is_empty();
                 if dead_end && on_track && behind.count() > 0 {
-                    let n = vs.len() as f64;
                     let tail = path.start[0] + p.stop_margin_m;
-                    let head =
-                        tail + tp.length_m + (n - 1.0 - j) * (tp.length_m + p.stabling_gap_m);
+                    let head = tail + tp.length_m + behind_m;
                     s0 = s0.min(head);
                 }
             }

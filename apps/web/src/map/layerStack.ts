@@ -62,6 +62,7 @@ export const ELEMENTS = [
   "serviceLines",
   "tracks",
   "depots",
+  "vehicles",
   "streetSetups",
   "regions",
 ] as const;
@@ -116,6 +117,7 @@ export const ELEMENT_LAYERS: Record<Element, readonly string[]> = {
   serviceLines: ["om-lines", "pin-service-lines"],
   tracks: ["om-rail-tracks", "om-rails"],
   depots: ["om-depot-fill", "om-depot-line"],
+  vehicles: ["fv-links", "fv-homes", "fv-homes-label"],
   streetSetups: ["pin-street-setups"],
   regions: ["pin-regions-fill", "pin-regions-line"],
 };
@@ -128,6 +130,7 @@ const ELEMENT_TOOL_LAYERS: Record<Element, RegExp | null> = {
   tracks:
     /^rd-(z\d-(track-line|sleepers|rails|structures|third-rail|edges|wires|masts|cantilevers|crossing-deck)|corridors|tram-lanes)$/,
   depots: /^sl-depot$/,
+  vehicles: null,
   streetSetups: /^ss-/,
   regions: null,
 };

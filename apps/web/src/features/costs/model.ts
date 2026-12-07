@@ -19,6 +19,7 @@ import { activePlugins } from "../../plugins/registry";
 import type { FerryLine } from "../tables/ferries";
 import { ropewayParam, type RopewayLine } from "../tables/ropeways";
 import { stageContingency } from "../appraisal/model";
+import { oneWayS } from "../railways/tripTime";
 
 /** Kinds of construction cost; the first seven are the alignment by construction type. */
 export type Category =
@@ -330,7 +331,7 @@ export function weekdayServiceHours(
   for (const l of railway?.lines ?? []) {
     const r = byId.get(l.id);
     if (!r || !trainById(l.vehicle) || r.trains === 0) continue;
-    const runS = ((r.outbound_s ?? 0) + (r.return_s ?? r.outbound_s ?? 0)) / 2;
+    const runS = oneWayS(r);
     out.push({ mode: lineMode(railway!, l), hours: (r.trips * runS) / 3600 });
   }
   for (const l of streetLines) {
@@ -614,7 +615,7 @@ export function estimate(input: EstimateInput): Estimate {
         r.trains * (1 + spare[1]),
         r.trains * (1 + spare[2]),
       ].map(Math.ceil) as Triple;
-      const runS = ((r.outbound_s ?? 0) + (r.return_s ?? r.outbound_s ?? 0)) / 2;
+      const runS = oneWayS(r);
       const trainHours: Triple = mul(days, (r.trips * runS) / 3600);
       const trainKm: Triple = mul(days, r.trips * lengthKm);
       lines.push({

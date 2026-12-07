@@ -75,6 +75,11 @@ export type CreateToolsProps = {
   setRailTopology: P<typeof RailwayEditor>["onTopologyChange"];
   depotsDoc: P<typeof DepotEditor>["doc"] | undefined;
   depots: P<typeof StreetLineEditor>["depots"];
+  /** The depot step's "Auto" depot for the street line being edited (its index among the saved lines). */
+  pickDepot?: (
+    line: Parameters<NonNullable<P<typeof StreetLineEditor>["pickDepot"]>>[0],
+    index: number,
+  ) => Promise<string | null>;
   designValues: P<typeof RailwayEditor>["designValues"];
   designTexts: P<typeof RailwayEditor>["designTexts"];
   switchChoice: P<typeof RailwayEditor>["switchChoice"];
@@ -129,6 +134,7 @@ export function CreateTools({
   saveStreet,
   deleteStreet,
   otherStreet,
+  pickDepot,
   railTopology,
   setRailTopology,
   depotsDoc,
@@ -191,6 +197,7 @@ export function CreateTools({
               nextLineColor(savedStreet.map((l) => l.color))
             }
             otherLines={otherStreet}
+            pickDepot={pickDepot ? (l) => pickDepot(l, editedStreet) : undefined}
             onPickLine={(id) => {
               const i = savedStreet.findIndex((l) => l.id === id);
               if (i >= 0) switchStreet(i);

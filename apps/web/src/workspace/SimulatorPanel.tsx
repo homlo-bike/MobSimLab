@@ -59,6 +59,8 @@ export type SimulatorPanelProps = {
   benefitsDoc: NonNullable<P<typeof CapacityRun>["ridership"]>["doc"];
   roadRuns: P<typeof RoadSimulation>["api"];
   depotsDoc: { depots: NonNullable<P<typeof RoadSimulation>["depots"]> } | null;
+  /** The project's Fleet: the street vehicles that get a depot home. */
+  fleet: P<typeof CapacityRun>["fleet"];
   setups: P<typeof RoadSimulation>["setups"];
   junctionSetups: P<typeof RoadSimulation>["junctions"];
   calendarRuns: P<typeof CalendarRun>["api"];
@@ -93,6 +95,7 @@ export function SimulatorPanel({
   benefitsDoc,
   roadRuns,
   depotsDoc,
+  fleet,
   setups,
   junctionSetups,
   calendarRuns,
@@ -109,6 +112,7 @@ export function SimulatorPanel({
             map={map}
             visuals={preferences?.visuals}
             depots={depotsDoc?.depots}
+            fleet={fleet}
             demandRidership={usedRidership}
             runs={runs}
             results={results}

@@ -66,4 +66,16 @@ export const mapLayersPl: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Wyłączono Budynki przy infrastrukturze: wynik usunięto.",
   "visuals.mapTitle": "Warstwy pomocnicze mapy",
   "visuals.mapIntro": "Kolory warstw pomocniczych w Warstwach mapy.",
+  "layers.element.vehicles": "Pojazdy i zajezdnie",
+  "fleetHomes.checks": "Zajezdnie macierzyste pojazdów",
+  "fleetHomes.noHome": "{name}: {count} pojazdów nie ma zajezdni: {reason}.",
+  "fleetHomes.fixedFails": "{name}: wybrana zajezdnia nie przechodzi kontroli: {reason}.",
+  "fleetHomes.split":
+    "{name}: żadna zajezdnia nie mieści całej linii, jej pojazdy są podzielone między {count} zajezdnie.",
+  "fleetHomes.layer.no_depot": "projekt nie ma zajezdni autobusowej",
+  "fleetHomes.layer.mode": "żadna zajezdnia nie przyjmuje tego rodzaju transportu",
+  "fleetHomes.layer.size": "żadne stanowisko w zajezdni nie jest dość długie lub szerokie",
+  "fleetHomes.layer.reach": "żadna pasująca zajezdnia nie ma bramy wyjazdowej",
+  "fleetHomes.layer.energy": "żadna pasująca zajezdnia nie ma stanowiska ładowania",
+  "fleetHomes.layer.capacity": "każda pasująca zajezdnia jest pełna",
 };
