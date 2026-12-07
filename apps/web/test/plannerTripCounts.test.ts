@@ -65,7 +65,7 @@ const PROJECTS: Record<string, () => Promise<Project>> = {
 /** Weekday trips per line name, as published on the current planner. Update with a change that is meant to move them. */
 const PINNED: Record<string, Record<string, number>> = {
   "Damascus example": { T1: 130, T2: 1, T3: 2, T4: 14, T5: 30 },
-  "Syria N1": { IC1a: 0, R1: 10, R3: 26, S1: 56, IC1b: 3, IC1c: 5 },
+  "Syria N1": { IC1a: 14, R1: 19, R3: 29, S1: 57, IC1b: 2, IC1c: 3 },
 };
 
 /** A small edit: what it is, and the railway it gives. */
@@ -106,11 +106,7 @@ const EDITS: Record<string, Edit[]> = {
 };
 
 /** Lines that run no trip today on the pinned drawings, with why. Once one runs, the test fails until it is removed. */
-const KNOWN_NOT_RUNNING: Record<string, string> = {
-  "Syria N1: IC1a":
-    "B092 retest: IC1a Daraa – Damascus Qadam runs no trip on the N1 drawing; all 16 are refused, " +
-    "although PR 452 expected all six lines to run.",
-};
+const KNOWN_NOT_RUNNING: Record<string, string> = {};
 
 /**
  * Small edits known to swing the trips today, with why. Each must still swing them: once fixed, the test fails until
@@ -118,7 +114,7 @@ const KNOWN_NOT_RUNNING: Record<string, string> = {
  */
 const KNOWN_OPEN: Record<string, string> = {
   "Syria N1: Al Kiswah moved -25 m along its platforms":
-    "B092: the day goes from 100 to 73 trips, and R3 Homs – Aleppo, about 150 km from Al Kiswah, from 26 to 14.",
+    "B092: the day goes from 124 to 103 trips; R1 Damascus Qadam – Daraa from 19 to 8 and IC1a from 14 to 7.",
 };
 
 beforeAll(async () => {
