@@ -524,7 +524,11 @@ export function controlFeatures(
     control === "two_way_stop" ? (setup?.main?.length ? setup.main : defaultMain(approaches, classOf)) : [],
   );
   const line = (kind: string, path: readonly number[]) =>
-    out.push({ type: "Feature", properties: { kind }, geometry: { type: "LineString", coordinates: positions(path) } });
+    out.push({
+      type: "Feature",
+      properties: { kind },
+      geometry: { type: "LineString", coordinates: positions(path) },
+    });
   for (const a of approaches) {
     const sign: Sign | null =
       control === "signals"

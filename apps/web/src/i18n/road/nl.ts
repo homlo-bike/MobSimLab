@@ -129,6 +129,8 @@ export const roadNl = {
     "Deze run is opgeslagen voordat dienstijden werden vastgelegd; de voertuigen houden de kleur van hun lijn. Voer hem opnieuw uit om ze op stiptheid te zien.",
   "road.step.streets": "Straten laden: {done} van {of} kaarttegels…",
   "road.note.junctionSetup": "Kruispunten: {on} kruispunten met verkeerslichten, {off} zonder",
+  "road.note.stopSigns":
+    "Stopborden: {planner} kruispunten ingesteld met stop op de zijwegen of in alle richtingen, {osm} zoals in OpenStreetMap",
   "road.note.gateOffStreet": "Remise {depot}: een ingang ligt niet bij een straat die een bus mag gebruiken",
   "road.note.flatGround":
     "De terreinhoogten zijn niet geladen, dus de straten zijn in deze run vlak: het batterijverbruik laat stijgingen en dalingen buiten beschouwing.",

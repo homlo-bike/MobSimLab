@@ -596,7 +596,7 @@ describe("Street setup editor", () => {
     expect(engine.dispose).toHaveBeenCalled();
   });
 
-  it("shows traffic lights only for selected junctions, and sets several at once", async () => {
+  it("shows the traffic control only for selected junctions, and sets several at once", async () => {
     const { map, tap, tapJunction, setFilter } = fakeMap();
     const ring = (x: number) => [x, 43.731, x + 0.001, 43.731, x + 0.001, 43.732, x, 43.731];
     const shapes: LaneGeometry = {
@@ -625,10 +625,10 @@ describe("Street setup editor", () => {
     );
     await waitFor(() => expect(engine.build).toHaveBeenCalled());
     await waitFor(() => expect(screen.queryByText("Loading streets…")).toBeNull());
-    // Nothing selected: no traffic light settings.
-    expect(screen.queryByRole("group", { name: "Traffic lights" })).toBeNull();
+    // Nothing selected: no traffic control settings.
+    expect(screen.queryByRole("group", { name: "Traffic control" })).toBeNull();
 
-    // One junction: its name, what OSM maps, and the three choices.
+    // One junction: its name, what OSM maps, and the choices.
     tapJunction("1");
     expect(screen.getByRole("heading", { name: "High Street / Back Lane" })).toBeTruthy();
     expect(screen.getByText("OpenStreetMap: traffic lights")).toBeTruthy();
@@ -639,21 +639,26 @@ describe("Street setup editor", () => {
     ]);
     // A plain click on another junction selects only that one.
     tapJunction("2");
-    expect(screen.getByText("OpenStreetMap: no traffic lights")).toBeTruthy();
+    expect(screen.getByText("OpenStreetMap: no traffic lights or stop signs")).toBeTruthy();
 
     // Shift-click adds the first one again: one choice for both.
     tapJunction("1", true);
     const panel = screen.getByRole("region", { name: "Junctions selected: 2" });
-    expect(within(panel).getByText("Now with traffic lights: 1 · without: 1")).toBeTruthy();
-    const lights = within(panel).getByRole("group", { name: "Traffic lights" });
+    expect(within(panel).getByText("Traffic lights: 1 · No control: 1")).toBeTruthy();
+    const control = within(panel).getByRole("group", { name: "Traffic control" });
     // Both follow OpenStreetMap, so that choice is marked.
-    expect(within(lights).getByRole("button", { name: "As in OpenStreetMap", pressed: true })).toBeTruthy();
-    fireEvent.click(within(lights).getByRole("button", { name: "No traffic lights" }));
+    expect(within(control).getByRole("button", { name: "As in OpenStreetMap", pressed: true })).toBeTruthy();
+    fireEvent.click(within(control).getByRole("button", { name: "All-way stop" }));
     expect(onJunctionsChange).toHaveBeenLastCalledWith([
-      expect.objectContaining({ nodes: [2], signals: false }),
-      expect.objectContaining({ nodes: [1], signals: false, name: "High Street / Back Lane" }),
+      expect.objectContaining({ nodes: [2], control: "all_way_stop", signals: false }),
+      expect.objectContaining({
+        nodes: [1],
+        control: "all_way_stop",
+        signals: false,
+        name: "High Street / Back Lane",
+      }),
     ]);
-    expect(within(lights).getByRole("button", { name: "No traffic lights", pressed: true })).toBeTruthy();
+    expect(within(control).getByRole("button", { name: "All-way stop", pressed: true })).toBeTruthy();
     expect(screen.getByText("Junctions set up · 2")).toBeTruthy();
     // Different settings: no choice is marked until one is made for all.
     fireEvent.click(
@@ -664,22 +669,109 @@ describe("Street setup editor", () => {
     const mixed = screen.getByRole("region", { name: "Junctions selected: 2" });
     expect(within(mixed).getByText(/They differ now/)).toBeTruthy();
     expect(
-      within(within(mixed).getByRole("group", { name: "Traffic lights" })).queryByRole("button", {
+      within(within(mixed).getByRole("group", { name: "Traffic control" })).queryByRole("button", {
         pressed: true,
       }),
     ).toBeNull();
+    // At traffic lights people cross on their green: no priority crossings to set.
+    expect(
+      within(within(mixed).getByRole("group", { name: "Pedestrian crossings" })).getByRole("button", {
+        name: "People go first",
+      }),
+    ).toHaveProperty("disabled", false);
 
     // Take one out of the selection; back to the panel of one junction.
     fireEvent.click(
       within(mixed).getByRole("button", { name: "Take High Street / Back Lane out of the selection" }),
     );
     expect(screen.getByRole("region", { name: "Junction" })).toBeTruthy();
+    expect(
+      within(screen.getByRole("group", { name: "Pedestrian crossings" })).getByRole("button", {
+        name: "People go first",
+      }),
+    ).toHaveProperty("disabled", true);
     // As OSM maps it: its setup is removed.
-    fireEvent.click(screen.getByRole("button", { name: "As in OpenStreetMap" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Traffic control" })).getByRole("button", {
+        name: "As in OpenStreetMap",
+      }),
+    );
     expect(onJunctionsChange).toHaveBeenLastCalledWith([expect.objectContaining({ nodes: [1] })]);
     // A click on a street clears the junctions.
     tap(100);
-    expect(screen.queryByRole("group", { name: "Traffic lights" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Traffic control" })).toBeNull();
+  });
+
+  it("makes a two-way stop with the biggest street as its main road, which the planner can change", async () => {
+    const { map, tapJunction } = fakeMap();
+    const ring = [7.411, 43.731, 7.412, 43.731, 7.412, 43.732, 7.411, 43.731];
+    // High Street (100) runs west-east through the junction; Back Lane (200) comes in from the south.
+    const end = (way: number, across: number[]) => ({
+      way,
+      across,
+      stop_line: [],
+      crossing: [],
+      zebra: [],
+      sign: [],
+      walk_left: true,
+      walk_right: true,
+      osm_stop: false,
+    });
+    const shapes: LaneGeometry = {
+      lanes: [],
+      junctions: [
+        {
+          ring,
+          nodes: [1],
+          ways: [100, 200],
+          crossing: true,
+          signals: false,
+          approaches: [
+            end(100, [7.411, 43.7316, 7.411, 43.7314]),
+            end(100, [7.412, 43.7314, 7.412, 43.7316]),
+            end(200, [7.4114, 43.731, 7.4116, 43.731]),
+          ],
+          osm_control: "none",
+          osm_zebra: false,
+        },
+      ],
+      lines: [],
+      roads: [],
+      driving_side: "right",
+    };
+    const engine = {
+      addTile: vi.fn(),
+      build: vi.fn(async () => shapes),
+      dispose: vi.fn(),
+    } satisfies LaneEngine;
+    const onJunctionsChange = vi.fn();
+    render(
+      <Harness
+        map={map}
+        onChange={() => {}}
+        loadLanes={async () => engine}
+        onJunctionsChange={onJunctionsChange}
+      />,
+    );
+    await waitFor(() => expect(engine.build).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByText("Loading streets…")).toBeNull());
+    tapJunction("1");
+    fireEvent.click(screen.getByRole("button", { name: "Two-way stop" }));
+    expect(onJunctionsChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ nodes: [1], control: "two_way_stop", signals: false, main: [100] }),
+    ]);
+    const main = screen.getByRole("group", { name: "Main road" });
+    expect(within(main).getByRole("button", { name: "High Street", pressed: true })).toBeTruthy();
+    // Back Lane joins the main road.
+    fireEvent.click(within(main).getByRole("button", { name: "Back Lane", pressed: false }));
+    expect(onJunctionsChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ control: "two_way_stop", main: [100, 200] }),
+    ]);
+    // Zebra crossings where people on foot go first.
+    fireEvent.click(screen.getByRole("button", { name: "People go first" }));
+    expect(onJunctionsChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ control: "two_way_stop", main: [100, 200], priority_crossings: true }),
+    ]);
   });
 
   it("names a junction saved without its streets' names once its streets are drawn, and saves the name", async () => {
@@ -719,12 +811,12 @@ describe("Street setup editor", () => {
       ]),
     );
     expect(onJunctionsChange).toHaveBeenCalledTimes(1);
-    // The next change of lights stores the name with the junction.
+    // The next change of control stores the name with the junction.
     tapJunction("2");
-    fireEvent.click(screen.getByRole("button", { name: "No traffic lights" }));
+    fireEvent.click(screen.getByRole("button", { name: "No control" }));
     expect(onJunctionsChange).toHaveBeenLastCalledWith([
       expect.objectContaining({ nodes: [1], signals: true, name: "High Street / Back Lane" }),
-      expect.objectContaining({ nodes: [2], signals: false, name: "High Street" }),
+      expect.objectContaining({ nodes: [2], control: "none", signals: false, name: "High Street" }),
     ]);
   });
 

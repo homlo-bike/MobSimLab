@@ -127,6 +127,8 @@ export const roadKo = {
     "이 실행은 운행 시각이 기록되기 전에 저장되어 차량이 노선 색상으로 표시됩니다. 정시성으로 보려면 다시 실행하세요.",
   "road.step.streets": "도로를 불러오는 중: 지도 타일 {of}개 중 {done}개…",
   "road.note.junctionSetup": "교차로 설정: 신호등 있는 교차로 {on}개, 없는 교차로 {off}개",
+  "road.note.stopSigns":
+    "정지 표지: 교차로 {planner}곳은 양방향 또는 전방향 일시정지로 설정, {osm}곳은 OpenStreetMap 그대로",
   "road.note.gateOffStreet": "차고지 {depot}: 출입구 하나가 버스가 다닐 수 있는 도로 근처에 없습니다",
   "road.note.flatGround":
     "지면 고도를 불러오지 못해 이번 실행에서는 도로가 평탄합니다. 배터리 사용량에 오르막과 내리막이 빠져 있습니다.",

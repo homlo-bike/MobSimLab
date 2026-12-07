@@ -647,8 +647,12 @@ function JunctionForm({
     const v = new Set(picked.map(f));
     return v.size === 1 ? [...v][0]! : null;
   };
-  const control = same((j) => (j.setup?.control || typeof j.setup?.signals === "boolean" ? j.control : "osm"));
-  const crossings = same((j) => (typeof j.setup?.priority_crossings === "boolean" ? j.setup.priority_crossings : "osm"));
+  const control = same((j) =>
+    j.setup?.control || typeof j.setup?.signals === "boolean" ? j.control : "osm",
+  );
+  const crossings = same((j) =>
+    typeof j.setup?.priority_crossings === "boolean" ? j.setup.priority_crossings : "osm",
+  );
   const lights = picked.every((j) => j.control === "signals");
   const counts = CONTROLS.map((c) => [c, picked.filter((j) => j.control === c).length] as const).filter(
     ([, n]) => n > 0,
@@ -1190,7 +1194,12 @@ function Legend() {
       </li>
       <li className="col-span-2 flex items-center gap-1.5">
         <svg aria-hidden="true" viewBox="0 0 20 10" className="h-2.5 w-5">
-          <polygon points="8,1 12,1 14,3 14,7 12,9 8,9 6,7 6,3" fill="#dc2626" stroke="#fff" strokeWidth="0.8" />
+          <polygon
+            points="8,1 12,1 14,3 14,7 12,9 8,9 6,7 6,3"
+            fill="#dc2626"
+            stroke="#fff"
+            strokeWidth="0.8"
+          />
         </svg>
         {t("setup.legend.stop")}
       </li>
