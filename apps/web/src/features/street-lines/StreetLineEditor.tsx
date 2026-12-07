@@ -280,6 +280,10 @@ export function StreetLineEditor({
         : EMPTY_VIEW,
   );
   const [ready, setReady] = useState(false);
+  // Whether every street area under the line it opened with has loaded: before, a saved line is not routed
+  // again on opening (B100).
+  const allLineTiles = useRef<string[]>(initial ? lineTiles(initial) : []);
+  const [lineLoaded, setLineLoaded] = useState(allLineTiles.current.length === 0);
   const [profile, setProfile] = useState<VehicleProfile | null>(null);
   const [rules, setRules] = useState<RoutingRules | null>(null);
   const [timing, setTiming] = useState<Timing>(fullTiming(initial?.timing));
@@ -328,13 +332,22 @@ export function StreetLineEditor({
   const [routedAround, setRoutedAround] = useState<RouteSurroundings>(NO_SURROUNDINGS);
   const gatesNow = useRef(gatesKey);
   gatesNow.current = gatesKey;
-  // Whether the saved route shown no longer matches what it depends on.
+  // Whether the saved route shown no longer matches what it depends on. A project rule the line was saved
+  // before is not a change of the line: it opened as out of date, was routed again and saved without any
+  // edit (B100: the directness check, added after the line was saved).
   const savedStale =
     asSaved && savedRoute0
       ? routeKey(
           {
             ...savedRoute0,
-            rules: { ...savedRoute0.rules, ...(JSON.parse(projectRulesKey) as ProjectRules) },
+            rules: {
+              ...savedRoute0.rules,
+              ...Object.fromEntries(
+                Object.entries(JSON.parse(projectRulesKey) as ProjectRules).filter(
+                  ([k]) => k in savedRoute0.rules,
+                ),
+              ),
+            },
           },
           { setups: setupsJson, delays: delaysJson, gates: gatesKey, crossings: crossingsKey },
         ) !== savedRoute0.routedWith
@@ -471,9 +484,11 @@ export function StreetLineEditor({
   }, [map]);
 
   // Once streets have loaded, route the saved points again, in order, with their kinds, names and depot.
+  // Only once every street under the line has loaded: a point is placed on the nearest street there is, so with
+  // some areas not loaded it moved to another street, up to 140 m, and the line was saved so (B100).
   useEffect(() => {
     const saved = pending.current;
-    if (!ready || !saved || !engine.current) return;
+    if (!ready || !lineLoaded || !saved || !engine.current) return;
     pending.current = null;
     setWaiting(false);
     run((e) => {
@@ -497,7 +512,7 @@ export function StreetLineEditor({
       // A leg whose streets are still missing keeps the route it was saved with, not a dashed straight line.
       return keepRoutedLegs(v, saved.view);
     });
-  }, [ready, run]);
+  }, [ready, lineLoaded, run]);
 
   // A saved route out of date because the GIS tab's street layouts now close streets it drives along (the
   // planner chose "Save anyway" there), or closed them when it was saved: once its streets have loaded it is
@@ -506,7 +521,7 @@ export function StreetLineEditor({
   const closuresChecked = useRef(false);
   useEffect(() => {
     const e = engine.current;
-    if (!ready || !savedStale || hydrated.current || closuresChecked.current || !e) return;
+    if (!ready || !lineLoaded || !savedStale || hydrated.current || closuresChecked.current || !e) return;
     closuresChecked.current = true;
     try {
       if (!hydrate(e)) {
@@ -531,7 +546,7 @@ export function StreetLineEditor({
       setError(engineErrorText(err));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved line is the one the editor opened with
-  }, [ready, savedStale, hydrate]);
+  }, [ready, lineLoaded, savedStale, hydrate]);
 
   // A shared depot: the depot runs start at its exit gates and end at its entrance gates, again whenever
   // the depot's gates change. A depot deleted from the project leaves the line without depot runs.
@@ -677,6 +692,7 @@ export function StreetLineEditor({
       });
       if (added) run((eng) => keepRoutedLegs(eng.rebuild(), initial?.view), false);
       setReady(e.ready());
+      setLineLoaded(allLineTiles.current.every((k) => tiles.current.has(k)));
       setStatus(failed ? `${reason ?? tNow("rail.streetsFailed")} ${tNow("rail.moveMap")}` : null);
       setStatusFailed(failed > 0);
       if (again) {

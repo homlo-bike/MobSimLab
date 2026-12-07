@@ -212,8 +212,8 @@ export function drawServiceLines(
   stale: boolean,
 ): void {
   if (!map.getSource(PATH)) {
-    map.addSource(PATH, { type: "geojson", data: EMPTY });
-    map.addSource(STOPS, { type: "geojson", data: EMPTY });
+    map.addSource(PATH, { type: "geojson", data: EMPTY as never });
+    map.addSource(STOPS, { type: "geojson", data: EMPTY as never });
     // Under the stations' marks; the numbered stops over them, their numbers placed after the station names
     // (map/stopRules: a station keeps its name where a number would cover it).
     const marks = map.getLayer(LOWEST_STATION_MARK) ? LOWEST_STATION_MARK : undefined;

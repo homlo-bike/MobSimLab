@@ -63,7 +63,7 @@ export function effective(info: StreetInfo, setup: StreetSetup | undefined): Eff
     trafficLanes: s.traffic_lanes ?? osmTrafficLanes(info),
     busLane: s.bus_lane ?? info.bus_lane,
     bikeLane: s.bike_lane ?? info.bike_lane,
-    separated: s.separated ?? info.class === "busway",
+    separated: s.separated ?? (info.class === "busway" || info.class === "bus_guideway"),
     tram,
     hasTram: info.tram || tram !== null,
     carsMorningPeak: s.cars_morning_peak ?? peakCarsDefault(info.class),
@@ -105,9 +105,10 @@ export const MAX_PEAK_CARS = 8000;
 /** Purpose: the default cars per hour in each direction at peak for an OSM highway class. */
 export function peakCarsDefault(cls: string): number {
   switch (cls) {
+    case "motorway":
+    case "motorway_link":
     case "trunk":
     case "trunk_link":
-    case "motorway_link":
       return PEAK_CARS_DEFAULT.trunk;
     case "primary":
     case "primary_link":
@@ -120,6 +121,7 @@ export function peakCarsDefault(cls: string): number {
       return PEAK_CARS_DEFAULT.tertiary;
     // No general traffic: buses only, or people on foot.
     case "busway":
+    case "bus_guideway":
     case "pedestrian":
       return 0;
     default:
@@ -291,6 +293,7 @@ export function forgetSetups(projectId: string): void {
 
 /** Message keys of the labels of OSM highway classes. */
 export const CLASS_LABEL: Record<string, MessageKey> = {
+  motorway: "setup.class.motorway",
   trunk: "setup.class.trunk",
   trunk_link: "setup.class.trunk_link",
   primary: "setup.class.primary",
@@ -307,4 +310,5 @@ export const CLASS_LABEL: Record<string, MessageKey> = {
   road: "setup.class.road",
   pedestrian: "setup.class.pedestrian",
   motorway_link: "setup.class.motorway_link",
+  bus_guideway: "setup.class.bus_guideway",
 };

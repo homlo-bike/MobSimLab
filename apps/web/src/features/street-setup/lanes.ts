@@ -1,3 +1,4 @@
+import { startEngine } from "../../shell/serverWorker";
 import type { StreetSetup } from "./types";
 
 /** The side traffic drives on (Project preferences, `street.driving_side`). */
@@ -95,7 +96,11 @@ export type LaneWorkerReply = { id: number; json: string | null } | { id: number
  */
 export const loadLaneEngine: LaneEngineLoader = async () => {
   if (typeof Worker === "undefined") return null;
-  const worker = new Worker(new URL("./lanes.worker.ts", import.meta.url), { type: "module" });
+  // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+  const worker = startEngine(
+    "lanes",
+    () => new Worker(new URL("./lanes.worker.ts", import.meta.url), { type: "module" }),
+  );
   const waiting = new Map<
     number,
     { resolve: (g: LaneGeometry | null) => void; reject: (e: Error) => void }

@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Pemilihan moda: menit untuk berjalan ke dan dari mobil serta parkir, per perjalanan mobil",
     "demand.transit.access_factor": "Angkutan umum: jalan kaki terjauh ke atau dari halte, sebagai kelipatan area layanan moda",
     "demand.transit.transfer_max_m": "Angkutan umum: jalan kaki terjauh antara dua halte untuk berpindah",
+    "demand.transit.unserved_time_ratio": "Hasil: tandai pasangan sebagai dilayani buruk bila angkutan umum butuh lebih dari kelipatan waktu mobil ini",
     "demand.cycle.factor.track": "Area layanan: satu meter di jalur sepeda terpisah dihitung sebagai bagian ini dari satu meter di jalan biasa",
     "demand.cycle.factor.lane": "Area layanan: satu meter di lajur sepeda bercat dihitung sebagai bagian ini dari satu meter di jalan biasa",
     "demand.cycle.factor.busy_road": "Area layanan: satu meter di jalan utama tanpa lajur sepeda dihitung sebagai bagian ini dari satu meter di jalan biasa",
@@ -467,7 +468,13 @@
     "noise.tram_embedded_track_db": "Trem di rel tertanam di jalan: ditambahkan ke bagian rel kebisingan gelinding",
     "noise.cable_car_tower_lw_db": "Menara kereta gantung: daya suara saat kabin melewati rakitan roda",
     "noise.cable_car_station_lw_db": "Stasiun kereta gantung: daya suara penggerak, roda penggerak, dan penanganan kabin",
+    "noise.tunnel_diffusivity_db": "Portal terowongan: suku difusivitas bunyi di dalam bukaan",
+    "noise.tunnel_wall_absorption": "Portal terowongan: koefisien serap bunyi rata-rata dinding, jalur, dan kendaraan terowongan",
+    "noise.tunnel_opening_width_m": "Portal terowongan: lebar bukaan",
+    "noise.tunnel_opening_height_m": "Portal terowongan: tinggi bukaan",
     "noise.ferry_cruise_lw_db": "Feri pada kecepatan jelajah: daya suara",
+    "noise.ferry_cruise_speed_slope_db": "Feri berlayar: kenaikan daya bunyi dengan kecepatan (dB per kecepatan sepuluh kali lipat)",
+    "noise.ferry_cruise_reference_speed_ms": "Feri berlayar: kecepatan tempat daya bunyi diberikan",
     "noise.ferry_berth_lw_db": "Feri di dermaga: daya suara mesin, mesin bantu, dan rampa",
     "noise.ferry_source_height_m": "Tinggi sumber feri di atas air (cerobong, saluran masuk ruang mesin, ventilasi)",
     "cost.civil.at_grade_per_km": "Pekerjaan sipil sejajar jalan atau di badan jalan sendiri, jalur ganda",
@@ -679,7 +686,15 @@
     "benefit.ridership.frequency_elasticity": "Jumlah penumpang: elastisitas frekuensi (perubahan penumpang suatu jalur untuk perubahan keberangkatannya)",
     "cost.land.width_double_m": "Pembelian tanah dan properti: lebar tanah yang dibeli di sepanjang rel ganda",
     "cost.land.width_single_m": "Pembelian tanah dan properti: lebar tanah yang dibeli di sepanjang rel tunggal",
-    "cost.land.compensation_share": "Pembelian tanah dan properti: bangunan dan kompensasi lain di atas nilai tanah"
+    "cost.land.compensation_share": "Pembelian tanah dan properti: bangunan dan kompensasi lain di atas nilai tanah",
+    "road.passenger_load_share": "Simulasi jalan: bagian tempat kendaraan yang terisi rata-rata, untuk massa jalannya",
+    "road.passenger_mass_kg": "Simulasi jalan: massa satu penumpang",
+    "analysis.suggest_speed_kmh": "Saran trayek: kecepatan bus draf di antara halte",
+    "analysis.suggest_detour": "Saran trayek: panjang jalan trayek draf dibanding panjang garis lurusnya",
+    "analysis.suggest_transfer_weight": "Saran trayek: seberapa dihitung perjalanan dengan satu kali pindah dibanding perjalanan langsung",
+    "analysis.suggest_min_trips_per_bus_hour": "Saran trayek: perjalanan paling sedikit per jam-bus agar trayek draf digambar",
+    "analysis.suggest_trips_per_person": "Saran trayek tanpa simulasi permintaan: perjalanan bermotor seorang penduduk per hari kerja",
+    "analysis.suggest_reach_m": "Saran trayek tanpa simulasi permintaan: jarak di mana perjalanan antara dua tempat turun menjadi sekitar sepertiga"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",
@@ -762,6 +777,7 @@
     "t CO2e per station": "t CO2e per stasiun",
     "kg CO2e per vehicle-km": "kg CO2e per kendaraan-km",
     "boardings per route-km a day": "naik penumpang per km jalur per hari",
-    "boardings per vehicle a day": "naik penumpang per kendaraan yang beroperasi per hari"
+    "boardings per vehicle a day": "naik penumpang per kendaraan yang beroperasi per hari",
+    "trips/bus-hour": "perjalanan/jam-bus"
   }
 }

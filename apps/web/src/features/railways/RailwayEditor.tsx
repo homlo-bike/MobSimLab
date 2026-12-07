@@ -20,6 +20,7 @@ import {
   stationPlaces,
   resetSignals,
   kindOf,
+  type LeadRule,
   type LocalConnection,
 } from "./doc";
 import { fitShape, type Shape, useShareSelection } from "../../collab/live";
@@ -102,6 +103,7 @@ import { hintKey, trackHint, type TrackHint } from "./connectionHint";
 import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
+import { drawingTiles } from "./drawingTiles";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
@@ -407,7 +409,7 @@ export function RailwayEditor({
     };
   }, [loadEngine]);
 
-  const { streets, setStreets, streetNote } = useRailTiles({
+  const { streets, setStreets, streetNote, loadUnder } = useRailTiles({
     map,
     ready,
     engine,
@@ -431,7 +433,9 @@ export function RailwayEditor({
   // The mode chosen for new stations and tracks is the planner's, like the tool in hand: undo takes back what
   // was drawn, not that choice (the third station of a regional railway came out as a tram stop; Syria test,
   // bug 43). The drawing undo brought back is given the choice again, and saved with the next change.
-  const quiet = useRef<Network | null>(null);
+  // A drawing repaired as it opens is not saved for that alone: opening a project never saves it (B102, an old
+  // copy's railway was saved on opening the Create page). The repair goes with the next change.
+  const quiet = useRef<Network | null>(initial && doc !== initial ? doc : null);
   useEffect(() => {
     const chosen = optsKey ? inHand.get(optsKey)?.mode : undefined;
     const d = latestRef.current?.doc;
@@ -563,6 +567,10 @@ export function RailwayEditor({
     );
     // `streets` changes when new streets arrive; the engine holds them.
   }, [ready, shown, streets]);
+  // The streets and existing railways under the whole drawing load, not only where the map has been (B082).
+  useEffect(() => {
+    if (view) loadUnder(drawingTiles(view));
+  }, [view, loadUnder]);
   const lastView = useRef<RailView | null>(null);
   if (view) lastView.current = view;
   // The checks of the drawing as it stood before a track was started: while one is drawn, its
@@ -630,7 +638,20 @@ export function RailwayEditor({
     },
     [local],
   );
-  const minLead = view ? Math.max(8, view.params.recommended_radius_m * 0.08) : 20;
+  const leadMin = view ? Math.max(8, view.params.recommended_radius_m * 0.08) : 20;
+  // The same rule while the design stays (the map handles follow it): the turnouts are read from the latest view.
+  const minLead = useMemo<LeadRule>(
+    () => ({
+      min: leadMin,
+      // Out of a turnout, a storage track's straight is the turnout's: trains run there at its speed.
+      atTurnout: (a) => {
+        const sv =
+          a.type === "switch" ? lastView.current?.switches.find((x) => x.id === a.switch) : undefined;
+        return sv ? Math.max(8, sv.radius_m * 0.08) : null;
+      },
+    }),
+    [leadMin],
+  );
 
   // Layers.
   const lat = doc?.origin[1] ?? 50;

@@ -1,4 +1,5 @@
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
+import { useEngineValue } from "../shell/useEngineValue";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../i18n/i18n";
@@ -106,23 +107,22 @@ export function ZoneEditor({
   const values = useMemo(() => projectValues(doc.mode, "*", preferences), [doc.mode, preferences]);
   const system = useMemo(() => zoneSystem(values, prefix), [values, prefix]);
 
-  const view: ZoneView | null = useMemo(() => {
-    if (!kits) return null;
-    try {
-      return kits.estimateZone({
-        ring: doc.ring,
-        requests_per_hour: doc.requestsPerHour,
-        fleet: doc.fleet,
-        start_s: secs(doc.from),
-        end_s: secs(doc.to),
-        system,
-        parameter_prefix: prefix,
-      });
-    } catch (e) {
-      setError(engineErrorText(e));
-      return null;
-    }
-  }, [kits, doc.ring, doc.requestsPerHour, doc.fleet, doc.from, doc.to, system, prefix]);
+  const view: ZoneView | null = useEngineValue(
+    () =>
+      kits
+        ? kits.estimateZone({
+            ring: doc.ring,
+            requests_per_hour: doc.requestsPerHour,
+            fleet: doc.fleet,
+            start_s: secs(doc.from),
+            end_s: secs(doc.to),
+            system,
+            parameter_prefix: prefix,
+          })
+        : null,
+    [kits, doc.ring, doc.requestsPerHour, doc.fleet, doc.from, doc.to, system, prefix],
+    (e) => setError(engineErrorText(e)),
+  );
 
   // The trip-by-trip simulation (ADR-0042), run on request; it belongs to the inputs it ran with.
   const simInput = useMemo(
@@ -150,9 +150,9 @@ export function ZoneEditor({
     if (!kits || !simInput) return;
     setSimulating(true);
     // Let the status show before the run blocks the page for a moment.
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
-        setSim({ input: simInput, result: kits.simulateZone(simInput) });
+        setSim({ input: simInput, result: await kits.simulateZone(simInput) });
       } catch (e) {
         setError(engineErrorText(e));
       } finally {

@@ -6,8 +6,9 @@
 //! the earliest catchable trip can be found by binary search. Walking from the origin, between stops and to
 //! the destination uses straight-line distance times a detour factor, timed
 //! on the slope between the two ends when their ground heights are known (Tobler's hiking function).
-//! A question may bring the walks from the origin and to the destination routed along the streets
-//! ([`RoutedWalks`], [`Planner::plan_with_walks`]): their times and distances then replace the estimate.
+//! A question may bring the walks from the origin and to the destination, and walks between stops at a
+//! change, routed along the streets ([`RoutedWalks`], [`Planner::plan_with_walks`]): their times and
+//! distances then replace the estimate.
 //! Arrive-by queries search for the latest departure whose earliest arrival is not after the asked time:
 //! the earliest arrival never decreases with a later departure, so a binary search is exact.
 
@@ -57,9 +58,20 @@ pub struct RoutedWalk {
     pub duration_s: u32,
 }
 
+/// One walk at a change routed along the streets, from one stop to another.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RoutedTransfer {
+    pub from_stop_id: String,
+    pub to_stop_id: String,
+    /// Metres along the streets.
+    pub distance_m: f64,
+    /// Seconds, with slopes and waits at crossings.
+    pub duration_s: u32,
+}
+
 /// The walks of one question routed along the streets (the walk graph), which replace the planner's
-/// straight line times the detour factor. A stop that is not listed keeps the straight-line estimate
-/// (the streets around it are not loaded).
+/// straight line times the detour factor. A stop or pair of stops that is not listed keeps the
+/// straight-line estimate (the streets around it are not loaded).
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RoutedWalks {
@@ -71,6 +83,9 @@ pub struct RoutedWalks {
     pub direct_m: Option<f64>,
     /// From A to B all the way: seconds.
     pub direct_s: Option<u32>,
+    /// Walks at a change between two stops. A walk the timetable fixes (a GTFS transfer with a minimum
+    /// time) keeps that time; one between stops of a station adds the level change.
+    pub transfers: Vec<RoutedTransfer>,
 }
 
 /// [`RoutedWalks`] by stop index: `(seconds, metres)`.
@@ -79,6 +94,8 @@ struct Routed {
     access: Vec<Option<(u32, f64)>>,
     egress: Vec<Option<(u32, f64)>>,
     direct: Option<(u32, f64)>,
+    /// By `(from, to)` stop index.
+    transfers: HashMap<(usize, usize), (u32, f64)>,
 }
 
 /// The same question asked every `step_s` from `start_s` to `end_s` (inclusive).
@@ -170,6 +187,10 @@ struct Foot {
     dur: u32,
     straight_m: f64,
     guaranteed: bool,
+    /// Seconds added to the walk itself (the level change between stops of one station).
+    extra_s: u32,
+    /// The time comes from the timetable's transfer rules, not from the walk.
+    fixed: bool,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -599,6 +620,12 @@ impl Planner {
                 dur,
                 straight_m: d,
                 guaranteed: false,
+                extra_s: if same_station {
+                    settings.level_change_s
+                } else {
+                    0
+                },
+                fixed: false,
             }
         };
         for (n, &a) in order.iter().enumerate() {
@@ -661,6 +688,7 @@ impl Planner {
             let mut f = estimate(a, b, &stops);
             if let Some(m) = t.min_transfer_time {
                 f.dur = m;
+                f.fixed = true;
             }
             f.guaranteed = guaranteed;
             foot.insert((a, b), f);
@@ -737,7 +765,19 @@ impl Planner {
             }
             out
         };
+        let mut transfers = HashMap::new();
+        for t in &w.transfers {
+            if let (Some(&a), Some(&b)) = (
+                index.get(t.from_stop_id.as_str()),
+                index.get(t.to_stop_id.as_str()),
+            ) {
+                if a != b && t.distance_m.is_finite() && t.distance_m >= 0.0 {
+                    transfers.insert((a, b), (t.duration_s, t.distance_m));
+                }
+            }
+        }
         Routed {
+            transfers,
             access: by_stop(&w.access),
             egress: by_stop(&w.egress),
             direct: w
@@ -745,6 +785,18 @@ impl Planner {
                 .zip(w.direct_m)
                 .filter(|(_, m)| m.is_finite() && *m >= 0.0),
         }
+    }
+
+    /// Purpose: the time and the distance of a walk at a change from stop `from` along `f`: routed along
+    /// the streets when the question brings that walk and the timetable does not fix its time, else the
+    /// estimate. Output: `(seconds, metres)`.
+    fn foot_walk(&self, from: usize, f: &Foot, routed: Option<&Routed>) -> (u32, f64) {
+        if !f.fixed {
+            if let Some(&(dur, m)) = routed.and_then(|r| r.transfers.get(&(from, f.to))) {
+                return (dur.saturating_add(f.extra_s), m);
+            }
+        }
+        (f.dur, self.settings.walk_m(f.straight_m))
     }
 
     fn plan_routed(&self, q: &Query, routed: Option<&Routed>) -> Plan {
@@ -1054,7 +1106,7 @@ impl Planner {
             }
             if let Some((a, p)) = cand {
                 best_dest = a;
-                let mut legs = self.reconstruct(k, p, &tau_v, &lab_v, &lab_f, &origin);
+                let mut legs = self.reconstruct(k, p, &tau_v, &lab_v, &lab_f, &origin, routed);
                 let (w, d) = egress[p].unwrap();
                 let arr = tau_v[k][p];
                 legs.push(Leg::Walk {
@@ -1071,7 +1123,7 @@ impl Planner {
             for &p in &improved {
                 marked[p] = true;
                 for (fi, f) in self.footpaths[p].iter().enumerate() {
-                    let a = tau_v[k][p].saturating_add(f.dur);
+                    let a = tau_v[k][p].saturating_add(self.foot_walk(p, f, routed).0);
                     if a < best_f[f.to]
                         && a < best_v[f.to].saturating_add(self.stops[f.to].change_s)
                         && a < best_dest
@@ -1201,6 +1253,7 @@ impl Planner {
 
     /// Purpose: walk back from a vehicle arrival at `p` in round `k` to the origin.
     /// Output: legs without waits, in travel order (times of walks are filled by `timed`).
+    #[allow(clippy::too_many_arguments)]
     fn reconstruct(
         &self,
         mut k: usize,
@@ -1209,6 +1262,7 @@ impl Planner {
         lab_v: &[Vec<VLabel>],
         lab_f: &[Vec<FLabel>],
         origin: &Place,
+        routed: Option<&Routed>,
     ) -> Vec<Leg> {
         let mut legs = Vec::new();
         let mut on_foot = false;
@@ -1229,14 +1283,15 @@ impl Planner {
                     }
                     FLabel::Walk { from, foot } => {
                         let f = self.footpaths[from][foot];
+                        let (dur, walk_m) = self.foot_walk(from, &f, routed);
                         let start = tau_v[k][from];
                         legs.push(Leg::Walk {
                             kind: WalkKind::Transfer,
                             from: self.stops[from].place.clone(),
                             to: self.stops[p].place.clone(),
                             start_s: start,
-                            end_s: start + f.dur,
-                            distance_m: self.settings.walk_m(f.straight_m),
+                            end_s: start + dur,
+                            distance_m: walk_m,
                         });
                         guaranteed_next = f.guaranteed;
                         p = from;

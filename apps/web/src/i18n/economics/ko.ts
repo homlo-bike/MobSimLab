@@ -443,6 +443,14 @@ export const economicsKo = {
   "dem.col.busiest": "하루 최혼잡 구간",
   "dem.busiestStops": "가장 붐비는 정류장",
   "dem.desire": "주요 대중교통 희망선",
+  "dem.unserved": "대중교통이 잘 서비스하지 못하는 통행",
+  "dem.unservedIntro":
+    "승용차와 대중교통 통행이 가장 많은 존 쌍 가운데 오전 첨두에 대중교통이 승용차보다 {ratio}배 넘게 걸리거나 경로가 아예 없는 곳입니다. 그곳에 새 노선이나 더 곧은 노선을 두면 승객을 얻을 수 있습니다.",
+  "dem.col.tripsWeekday": "평일 통행",
+  "dem.col.ptVsCar": "대중교통 대 승용차",
+  "dem.ptVsCarMin": "{pt} 대 {car}분",
+  "dem.noPath": "경로 없음, 승용차 {car}분",
+  "dem.unservedNone": "통행이 있는 모든 존 쌍 사이에서 대중교통은 승용차 시간의 최대 {ratio}배가 걸립니다.",
   "dem.roads":
     "도로: 도로 구간 {links}개에 승용차 교통이 있고, {crowded}개는 어떤 시간대에 용량의 90%에 이릅니다.",
   "dem.downloadOmx": "통행 행렬 내려받기(OMX)",

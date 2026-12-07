@@ -232,7 +232,7 @@ export function PinnedLayers({
           !base?.has(l.id) && !l.id.startsWith("ogc-") && !l.id.startsWith("om-") && !l.id.startsWith("pin-"),
       )?.id;
       for (const id of shown) {
-        if (!map.getSource(SOURCE[id])) map.addSource(SOURCE[id], { type: "geojson", data: fc([]) });
+        if (!map.getSource(SOURCE[id])) map.addSource(SOURCE[id], { type: "geojson", data: fc([]) as never });
         for (const l of LAYERS[id]) if (!map.getLayer(l.id)) map.addLayer(l, before);
       }
     };

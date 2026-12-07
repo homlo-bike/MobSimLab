@@ -1,3 +1,5 @@
+import { canRunAway } from "../shell/awayCalls";
+import { serverJson } from "../shell/serverEngines";
 import type { DispatchRules, Kits, KitsLoader, SpanSystem, VesselType, ZoneSystem } from "./types";
 
 let wasmModule: Promise<typeof import("../wasm/mode-kits/mode_kits_wasm.js")> | null = null;
@@ -18,6 +20,14 @@ function initWasm() {
  * Dependencies: apps/web/src/wasm/mode-kits, built by tools/wasm/build-mode-kits.sh.
  */
 export const loadKits: KitsLoader = async () => {
+  // On the server (shell/serverEngines.ts); in the page only where there are no workers (tests).
+  if (canRunAway())
+    return {
+      buildSpanLine: (line) => serverJson("kits.buildSpanLine", JSON.stringify(line)),
+      buildWaterLine: (line) => serverJson("kits.buildWaterLine", JSON.stringify(line)),
+      estimateZone: (zone) => serverJson("kits.estimateZone", JSON.stringify(zone)),
+      simulateZone: (day) => serverJson("kits.simulateZone", JSON.stringify(day)),
+    } satisfies Kits;
   const wasm = await initWasm();
   return {
     buildSpanLine: (line) => JSON.parse(wasm.build_span_line(JSON.stringify(line))),

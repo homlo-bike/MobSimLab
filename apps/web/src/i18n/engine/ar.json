@@ -226,7 +226,7 @@
   "noise.check.switch_impact_one": "محوّل واحد: ضوضاء الصدم {db} dB من {extent} قبله إلى {extent} بعده",
   "noise.check.switch_slow": "محوّلات عددها {count}: لا ضوضاء صدم تحت {speed} كم/س ‏(CNOSSOS-EU)",
   "noise.check.switch_slow_one": "محوّل واحد: لا ضوضاء صدم تحت {speed} كم/س ‏(CNOSSOS-EU)",
-  "noise.check.underground": "{length} تحت الأرض: لا ضوضاء على السطح؛ لا تُنمذج مداخل الأنفاق بعد",
+  "noise.check.underground": "{length} تحت الأرض: لا ضوضاء على السطح إلا عند مداخل الأنفاق، التي تُشع انطلاقًا من مستوى صوت مقدَّر داخل النفق (ISO 12354-4)",
   "osm.highway.bridleway": "ممر خيول",
   "osm.highway.busway": "طريق حافلات",
   "osm.highway.cycleway": "ممر دراجات",

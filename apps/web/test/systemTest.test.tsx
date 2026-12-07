@@ -294,6 +294,68 @@ describe("replay of the system test", () => {
     expect(before.lonlat).toEqual([8.5, 47.37]);
   });
 
+  it("drives each vehicle out of its depot slot before its first trip and back in after its last", () => {
+    // The replay starts an hour before the first departure (5:00).
+    const begin = 4 * H;
+    const p = { ...params, warmup_s: 2 * H, recovery_s: 2 * H };
+    // Two hours after the last departures, so every vehicle is back in.
+    const frames = (p.to_s + p.recovery_s + 2 * H - begin) / REPLAY_FRAME_S + 1;
+    const line = bus();
+    // The depot 0.02° west of A: a straight depot run to A and back.
+    const depot: [number, number] = [8.48, 47.37];
+    const run = (kind: "pull_out" | "pull_in") => ({
+      kind,
+      stop: 10,
+      coords: (kind === "pull_out" ? [depot, [8.5, 47.37]] : [[8.5, 47.37], depot]) as [number, number][],
+      length_m: 1500,
+      time_s: 180,
+      crossing_wait_s: 0,
+      status: "ok" as const,
+      message: null,
+    });
+    const withDepot = { ...line, view: { ...line.view, depot_trips: [run("pull_out"), run("pull_in")] } };
+    const slot = (v: number) => ({ at: [8.479, 47.371 + v * 0.0001] as [number, number], heading: 90 });
+    const vs = streetVehicles(withDepot, 0, 0, p, begin, frames, { parking: slot });
+    const replay = {
+      version: 1 as const,
+      begin,
+      frame_s: REPLAY_FRAME_S,
+      frames,
+      lines: [{ index: 0, name: "Bus 1", color: "#d2392c", mode: "bus" }],
+      vehicles: vs,
+      events: [],
+    };
+    for (const v of vs) {
+      // Parked in its own slot at the start and at the end, facing the slot's way.
+      const first = vehiclesAt(replay, begin).find((x) => x.id === v.id)!;
+      const last = vehiclesAt(replay, begin + (frames - 1) * REPLAY_FRAME_S).find((x) => x.id === v.id)!;
+      expect(first).toMatchObject({ lonlat: slot(v.number - 1).at, parked: true, heading: 90 });
+      expect(last).toMatchObject({ lonlat: slot(v.number - 1).at, parked: true });
+    }
+    // Always on the map, and never further from where it was 2 s before than 60 km/h carries it.
+    let before = new Map<string, [number, number]>();
+    for (let t = begin; t <= begin + (frames - 1) * REPLAY_FRAME_S; t += 2) {
+      const at = vehiclesAt(replay, t);
+      expect(at.length).toBe(vs.length);
+      for (const v of at) {
+        const prev = before.get(v.id);
+        if (prev) expect(distanceM(prev, v.lonlat), `${v.id} at ${t}`).toBeLessThan((60 / 3.6) * 2 + 5);
+      }
+      before = new Map(at.map((v) => [v.id, v.lonlat]));
+    }
+  });
+
+  it("runs every trip with the expected traffic for the vehicles as planned", () => {
+    const begin = params.from_s - params.warmup_s;
+    const frames = (params.to_s + params.recovery_s - begin) / REPLAY_FRAME_S + 1;
+    const a = streetVehicles(bus(), 0, 0, params, begin, frames, { planned: true });
+    const b = streetVehicles(bus(), 0, 0, { ...params, seed: 99 }, begin, frames, { planned: true });
+    expect(a).toEqual(b);
+    // Every trip leaves the first stop on time.
+    const st = a.flatMap((v) => v.st ?? []);
+    for (let i = 0; i < st.length; i += 4) if (st[i + 3] === 1) expect(st[i + 1]).toBe(st[i]);
+  });
+
   it("puts the trains and the street line vehicles on one clock", () => {
     const rail: RailReplay = {
       begin: 6.5 * H,

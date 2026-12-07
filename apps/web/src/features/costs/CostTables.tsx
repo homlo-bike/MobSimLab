@@ -57,6 +57,11 @@ export interface CostsDoc {
 
 interface Props {
   railway: Network | null;
+  /**
+   * Nothing was worked out from the drawings yet (the planner has not pressed Calculate): the notice above the
+   * tables says so, so the tables do not say there is nothing to measure (B105).
+   */
+  notCalculated?: boolean;
   streetLines: StreetLinesDoc | null;
   /** The plugin tools' lines by line key (the cable cars and ferries are priced). */
   pluginLines?: Readonly<Record<string, SavedPluginLine>>;
@@ -169,6 +174,7 @@ export function CostTables({
   canSave = false,
   regions = NO_REGIONS,
   landApi = DEFAULT_LAND_API,
+  notCalculated = false,
 }: Props) {
   const { t, language } = useI18n();
   const modeLabel = useModeLabel();
@@ -352,7 +358,7 @@ export function CostTables({
           source={t("tab.tables")}
           text={railError ? t("tbl.railwayUnreadable", { error: railError }) : null}
         />
-        {empty ? (
+        {empty && notCalculated ? null : empty ? (
           <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
             {t("cost.nothing")}
           </p>

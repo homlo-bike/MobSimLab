@@ -55,6 +55,12 @@ export type CreateToolsProps = {
     traffic_side: TrafficSide;
   };
   savedStreet: P<typeof StreetLinePicker>["lines"];
+  /** "Suggest lines" in the street line tool; absent, it is not offered. */
+  suggestStreet?: P<typeof StreetLinePicker>["suggest"];
+  /** The list of lines was opened from "Suggest lines" (also in a project without lines). */
+  suggestFirst?: boolean;
+  /** Show the list of lines with "Suggest lines" open. */
+  openSuggest?: () => void;
   /** The street line being edited, or null while the list of lines shows. */
   editedStreet: number | null;
   /** Counts up when another street line is opened, so its editor starts anew. */
@@ -113,6 +119,9 @@ export function CreateTools({
   delays,
   streetRules,
   savedStreet,
+  suggestStreet,
+  suggestFirst,
+  openSuggest,
   editedStreet,
   streetSwitch,
   frameStreet,
@@ -158,6 +167,8 @@ export function CreateTools({
           lines={savedStreet}
           onPick={switchStreet}
           onNew={() => switchStreet(savedStreet.length)}
+          suggest={suggestStreet}
+          suggestFirst={suggestFirst}
         />
       )}
       {project && drawings.loaded && editable && chosen === "street" && editedStreet !== null && (
@@ -192,6 +203,7 @@ export function CreateTools({
                 onNew={() => switchStreet(savedStreet.length)}
                 onDelete={deleteStreet}
                 onClose={savedStreet.length > 0 ? () => switchStreet(null) : undefined}
+                onSuggest={suggestStreet ? openSuggest : undefined}
               />
             }
             railTopology={railTopology}

@@ -161,7 +161,9 @@ export function MapDataPanel({
   const accuracyValue = own.accuracy.trim() === "" ? null : Number(own.accuracy);
   const ownValid = accuracyValue === null || (Number.isFinite(accuracyValue) && accuracyValue >= 0);
 
-  const tooLarge = !!status?.area && status.area.areaKm2 > status.limits.overpassMaxKm2;
+  // Overpass is used for each polygon of up to its limit: the largest one decides, not the total.
+  const largestKm2 = status?.area ? (status.area.largestKm2 ?? status.area.areaKm2) : 0;
+  const tooLarge = !!status?.area && largestKm2 > status.limits.overpassMaxKm2;
   // Larger than any import accepts: said before the planner presses, with what to do about it.
   const overLimit = (max: number | undefined) =>
     !!status?.area &&
@@ -343,9 +345,7 @@ export function MapDataPanel({
                 text={chosen !== "geofabrik" && regionsError ? regionsError : null}
               />
               {chosen === "overpass" && tooLarge && (
-                <p className="text-sm text-amber-900">
-                  {t("data.tooLarge", { area: num(status.area.areaKm2) })}
-                </p>
+                <p className="text-sm text-amber-900">{t("data.tooLarge", { area: num(largestKm2) })}</p>
               )}
               {chosen === "geofabrik" && (
                 <div className="flex flex-col gap-1 text-sm">

@@ -1,0 +1,134 @@
+import { existsSync } from "node:fs";
+import { createServer, type Server as HttpServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import { join } from "node:path";
+import { Server } from "socket.io";
+import { io as connect, type Socket as ClientSocket } from "socket.io-client";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { COMPUTE_PATH, ComputeGateway, MAX_ENGINES } from "../src/compute/compute.gateway";
+import { computeDir } from "../src/compute/compute.threads";
+import { createLogger } from "../src/logging/logger";
+
+const ORIGIN = "https://plans.example.org";
+const built = existsSync(join(computeDir(), "compute.mjs"));
+
+const sessions = {
+  cookieName: "msl_session",
+  resolve: async (token: string) =>
+    token === "ana" ? { actor: { userId: "u1", role: "user", status: "active" }, displayName: "Ana" } : null,
+};
+
+let http: HttpServer;
+let ioServer: Server;
+let gateway: ComputeGateway;
+let url: string;
+const clients: ClientSocket[] = [];
+
+beforeEach(async () => {
+  http = createServer();
+  ioServer = new Server(http, { path: COMPUTE_PATH });
+  gateway = new ComputeGateway(
+    sessions as never,
+    { publicUrl: new URL(ORIGIN) } as never,
+    createLogger({ level: "info", console: false }),
+  );
+  gateway.afterInit(ioServer);
+  ioServer.on("connection", (s) => {
+    gateway.handleConnection(s);
+    s.on("disconnect", () => gateway.handleDisconnect(s));
+  });
+  await new Promise<void>((r) => http.listen(0, "127.0.0.1", r));
+  url = `http://127.0.0.1:${(http.address() as AddressInfo).port}`;
+});
+
+afterEach(async () => {
+  for (const c of clients.splice(0)) c.disconnect();
+  await ioServer.close();
+});
+
+/** Purpose: a page's connection, with a cookie and an origin. */
+function page(cookie: string | null, origin = ORIGIN): ClientSocket {
+  const c = connect(url, {
+    path: COMPUTE_PATH,
+    transports: ["websocket"],
+    extraHeaders: { origin, ...(cookie ? { cookie: `msl_session=${cookie}` } : {}) },
+    reconnection: false,
+  });
+  clients.push(c);
+  return c;
+}
+
+const next = <T>(c: ClientSocket, event: string) => new Promise<T>((r) => c.once(event, (m: T) => r(m)));
+
+describe("calculations on the server", () => {
+  it("refuses a page without a session or from another site", async () => {
+    const e1 = await next<Error>(page(null), "connect_error");
+    expect(e1.message).toBe("not signed in");
+    const e2 = await next<Error>(page("ana", "https://evil.example"), "connect_error");
+    expect(e2.message).toBe("not signed in");
+  });
+
+  it("refuses an engine that is not in the list", async () => {
+    const c = page("ana");
+    await next(c, "connect");
+    c.emit("open", { id: "a", worker: "nope" });
+    c.emit("msg", { id: "a", data: {} });
+    expect(await next(c, "fail")).toEqual({ id: "a", message: "the calculation was stopped on the server" });
+  });
+
+  it.skipIf(!built)(
+    "runs an engine for the page and answers its messages",
+    async () => {
+      const c = page("ana");
+      await next(c, "connect");
+      c.emit("open", { id: "e1", worker: "engines" });
+      c.emit("msg", { id: "e1", data: { id: 7, method: "cargo.kits", args: [] } });
+      const m = await next<{ id: string; data: { id: number; out: string } }>(c, "msg");
+      expect(m.id).toBe("e1");
+      expect(m.data.id).toBe(7);
+      expect((JSON.parse(m.data.out) as { kits: unknown[] }).kits.length).toBeGreaterThan(0);
+      c.emit("close", { id: "e1" });
+      c.emit("msg", { id: "e1", data: { id: 8, method: "cargo.kits", args: [] } });
+      expect(await next(c, "fail")).toMatchObject({ id: "e1" });
+    },
+    60_000,
+  );
+
+  it.skipIf(!built)(
+    "lets one page run only so many engines at once",
+    async () => {
+      const c = page("ana");
+      await next(c, "connect");
+      for (let i = 0; i < MAX_ENGINES; i++) c.emit("open", { id: `e${i}`, worker: "engines" });
+      c.emit("open", { id: "over", worker: "engines" });
+      expect(await next<{ id: string; message: string }>(c, "fail")).toMatchObject({ id: "over" });
+    },
+    60_000,
+  );
+
+  it.skipIf(!built)(
+    "runs only so many engines at once for all pages, and starts the next when one ends (B108)",
+    async () => {
+      gateway.limits = { slots: 1, heapMb: 512 };
+      const a = page("ana");
+      const b = page("ana");
+      await Promise.all([next(a, "connect"), next(b, "connect")]);
+      a.emit("open", { id: "first", worker: "engines" });
+      a.emit("msg", { id: "first", data: { id: 1, method: "cargo.kits", args: [] } });
+      expect((await next<{ id: string }>(a, "msg")).id).toBe("first");
+      // The second page's engine waits for the slot, its message kept meanwhile.
+      const answered = next<{ id: string; data: { id: number } }>(b, "msg");
+      b.emit("open", { id: "second", worker: "engines" });
+      b.emit("msg", { id: "second", data: { id: 2, method: "cargo.kits", args: [] } });
+      const early = await Promise.race([
+        answered.then(() => "answered"),
+        new Promise((r) => setTimeout(() => r("waiting"), 1500)),
+      ]);
+      expect(early).toBe("waiting");
+      a.emit("close", { id: "first" });
+      const m = await answered;
+      expect(m).toMatchObject({ id: "second", data: { id: 2 } });
+    },
+    60_000,
+  );
+});

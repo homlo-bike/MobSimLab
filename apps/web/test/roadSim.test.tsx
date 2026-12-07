@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DepotEngine, SavedDepot } from "../src/features/depots/types";
+import type { DepotReports, SavedDepot } from "../src/features/depots/types";
 import { projectRoadRuns, type RoadRunDetail, type RoadRunsApi } from "../src/features/road-sim/api";
 import {
   replayGeoJson,
@@ -11,8 +11,14 @@ import {
 } from "../src/features/road-sim/replay";
 import { DEFAULT_VEHICLE_VISUALS, vehicleVisualsFrom } from "../src/workspace/preferences";
 import { CarEmissionsTable, ConflictsTable, RoadSimulation } from "../src/features/road-sim/RoadSimulation";
-import { buildScenario, carEmissionClass, lineDepartures } from "../src/features/road-sim/scenario";
+import {
+  buildScenario,
+  carEmissionClass,
+  lineDepartures,
+  runningMass,
+} from "../src/features/road-sim/scenario";
 import type { Replay, RoadResult } from "../src/features/road-sim/types";
+import { paramValue } from "../src/features/costs/params";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { LegView, LineView, PointView } from "../src/features/street-lines/types";
@@ -146,7 +152,7 @@ function fakeEngine() {
     capacity: { assignments: [{ line: "street:0", vehicle: 0, lane: "L1", slot: "L1-s1", charger: false }] },
     issues: [],
   }));
-  return { analyse } as unknown as Pick<DepotEngine, "analyse"> & { analyse: typeof analyse };
+  return { analyse } as unknown as DepotReports & { analyse: typeof analyse };
 }
 
 describe("road scenario", () => {
@@ -172,6 +178,26 @@ describe("road scenario", () => {
     expect(l.departures.length).toBeGreaterThan(0);
     expect(scenario.driving_side).toBe("left");
     expect(scenario.traffic.off_peak_share).toBeGreaterThan(0);
+  });
+
+  it("runs a vehicle at its gross weight less the passengers it does not carry on average", () => {
+    const places = paramValue("mode.vehicle_capacity", "bus", undefined)[1];
+    expect(runningMass(bus(), undefined)).toBeCloseTo(19 - (0.75 * places * 75) / 1000, 1);
+    expect(runningMass(bus(), { "road.passenger_load_share": 1 })).toBe(19);
+    expect(
+      runningMass(bus({ vehicle: "solaris_urbino-12-electric-stoag" }), { "road.passenger_load_share": 0 }),
+    ).toBe(Math.round((19 - (70 * 75) / 1000) * 10) / 10);
+    const { scenario } = buildScenario({
+      lines: [bus()],
+      depots: [],
+      setups: [],
+      prefs: undefined,
+      from: 7 * H,
+      to: 9 * H,
+      warmup: 0,
+      engine: null,
+    });
+    expect(scenario.lines[0]!.vehicle.mass_t).toBe(runningMass(bus(), undefined));
   });
 
   it("leaves out lines that are not routed or have no service, and names lines without a depot", () => {
@@ -335,6 +361,28 @@ describe("road replay", () => {
   it("parks a vehicle at its slot before it leaves and after it is back", () => {
     expect(vehiclesAt(REPLAY, 7 * H)[0]).toMatchObject({ lonlat: [8.4, 47.3], parked: true });
     expect(vehiclesAt(REPLAY, 7 * H + 30)[0]).toMatchObject({ lonlat: [8.41, 47.31], parked: true });
+  });
+
+  it("drives out of its slot over the frame before its first and into it over the frame after its last", () => {
+    // Halfway through the frame before its first: halfway from the slot (8.4) to its first sample (8.5).
+    const out = vehiclesAt(REPLAY, 7 * H + 5)[0]!;
+    expect(out.parked).toBe(false);
+    expect(out.lonlat[0]).toBeCloseTo(8.45, 6);
+    // Halfway through the frame after its last: halfway from its last sample (8.501) to the slot (8.41).
+    const back = vehiclesAt(REPLAY, 7 * H + 25)[0]!;
+    expect(back.parked).toBe(false);
+    expect(back.lonlat[0]).toBeCloseTo((8.501 + 8.41) / 2, 6);
+  });
+
+  it("keeps a vehicle without a slot on the map: where its track starts before, where it ends after", () => {
+    const r: Replay = {
+      ...REPLAY,
+      frames: 6,
+      vehicles: [{ ...REPLAY.vehicles[0]!, slot_out: null, slot_in: null }],
+    };
+    for (let t = 7 * H; t <= 7 * H + 50; t += 5) expect(vehiclesAt(r, t).length).toBe(1);
+    expect(vehiclesAt(r, 7 * H)[0]).toMatchObject({ lonlat: [8.5, 47.37], parked: true, heading: 350 });
+    expect(vehiclesAt(r, 7 * H + 50)[0]).toMatchObject({ lonlat: [8.501, 47.37], speed_kmh: 0 });
   });
 
   it("interpolates between frames, the heading the short way round", () => {

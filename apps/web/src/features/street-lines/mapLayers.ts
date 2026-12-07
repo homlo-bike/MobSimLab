@@ -92,7 +92,7 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
   // The legs are drawn in their lane (geojson `legsToGeoJson`), so the few pixels that keep the two directions
   // apart when zoomed out fade away at street level, where the lanes themselves are apart.
   const laneOffset = ["interpolate", ["linear"], ["zoom"], 15, offset, 17, 0] as never;
-  for (const id of SOURCES) map.addSource(id, { type: "geojson", data: EMPTY });
+  for (const id of SOURCES) map.addSource(id, { type: "geojson", data: EMPTY as never });
   map.addLayer({
     id: "sl-others",
     type: "line",

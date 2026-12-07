@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "Uchaguzi wa njia ya usafiri: dakika za kwenda, kutoka na kuegesha gari, kwa kila safari ya gari",
     "demand.transit.access_factor": "Usafiri wa umma: kutembea kwa muda mrefu kabisa kwenda au kutoka kituoni, kama kizidisho cha eneo la huduma la njia",
     "demand.transit.transfer_max_m": "Usafiri wa umma: kutembea kwa muda mrefu kabisa kati ya vituo viwili kwa ubadilishaji",
+    "demand.transit.unserved_time_ratio": "Matokeo: orodhesha jozi kama inahudumiwa vibaya usafiri wa umma unapochukua zaidi ya mara hizi muda wa gari",
     "demand.cycle.factor.track": "Eneo la huduma: mita moja kwenye njia ya baiskeli iliyotenganishwa huhesabiwa kama sehemu hii ya mita moja kwenye mtaa wa kawaida",
     "demand.cycle.factor.lane": "Eneo la huduma: mita moja kwenye njia ya baiskeli iliyopakwa rangi huhesabiwa kama sehemu hii ya mita moja kwenye mtaa wa kawaida",
     "demand.cycle.factor.busy_road": "Eneo la huduma: mita moja kwenye barabara kubwa bila njia ya baiskeli huhesabiwa kama sehemu hii ya mita moja kwenye mtaa wa kawaida",
@@ -467,7 +468,13 @@
     "noise.tram_embedded_track_db": "Tramu kwenye reli iliyozamishwa mtaani: nyongeza kwa sehemu ya reli ya kelele ya kuviringika",
     "noise.cable_car_tower_lw_db": "Nguzo ya gari la kamba: nguvu ya sauti vyumba vinapopita juu ya seti za magurudumu",
     "noise.cable_car_station_lw_db": "Kituo cha gari la kamba: nguvu ya sauti ya uvutaji, gurudumu la kuendesha na kushughulikia vyumba",
+    "noise.tunnel_diffusivity_db": "Mlango wa handaki: kipengele cha usambaaji wa sauti ndani ya uwazi",
+    "noise.tunnel_wall_absorption": "Mlango wa handaki: wastani wa kigezo cha ufyonzaji sauti cha kuta, njia na magari",
+    "noise.tunnel_opening_width_m": "Mlango wa handaki: upana wa uwazi",
+    "noise.tunnel_opening_height_m": "Mlango wa handaki: kimo cha uwazi",
     "noise.ferry_cruise_lw_db": "Feri kwa kasi ya safari: nguvu ya sauti",
+    "noise.ferry_cruise_speed_slope_db": "Feri ikisafiri: ongezeko la nguvu ya sauti pamoja na kasi (dB kwa kila kasi mara kumi)",
+    "noise.ferry_cruise_reference_speed_ms": "Feri ikisafiri: kasi ambayo nguvu ya sauti imetolewa kwayo",
     "noise.ferry_berth_lw_db": "Feri gatini: nguvu ya sauti ya injini, vifaa saidizi na ngazi ya kupandia",
     "noise.ferry_source_height_m": "Urefu wa chanzo cha feri juu ya maji (bomba la moshi, viingilio vya chumba cha injini, uingizaji hewa)",
     "cost.civil.at_grade_per_km": "Kazi za kiraia za usawa wa barabara au njia maalum, reli mbili",
@@ -679,7 +686,15 @@
     "benefit.ridership.frequency_elasticity": "Idadi ya abiria: unyumbufu wa masafa (badiliko la abiria wa njia kwa badiliko la safari zake)",
     "cost.land.width_double_m": "Ununuzi wa ardhi na mali: upana wa ardhi inayonunuliwa kando ya reli mbili",
     "cost.land.width_single_m": "Ununuzi wa ardhi na mali: upana wa ardhi inayonunuliwa kando ya reli moja",
-    "cost.land.compensation_share": "Ununuzi wa ardhi na mali: majengo na fidia nyingine juu ya thamani ya ardhi"
+    "cost.land.compensation_share": "Ununuzi wa ardhi na mali: majengo na fidia nyingine juu ya thamani ya ardhi",
+    "road.passenger_load_share": "Uigaji wa barabara: sehemu ya nafasi za gari zinazojaa kwa wastani, kwa uzito wake wa kusafiri",
+    "road.passenger_mass_kg": "Uigaji wa barabara: uzito wa abiria mmoja",
+    "analysis.suggest_speed_kmh": "Mapendekezo ya njia: kasi ya basi la rasimu kati ya vituo",
+    "analysis.suggest_detour": "Mapendekezo ya njia: urefu wa barabarani wa njia ya rasimu ukilinganishwa na urefu wake wa mstari ulionyooka",
+    "analysis.suggest_transfer_weight": "Mapendekezo ya njia: safari yenye kubadilisha mara moja inahesabiwa kiasi gani ikilinganishwa na ya moja kwa moja",
+    "analysis.suggest_min_trips_per_bus_hour": "Mapendekezo ya njia: safari chache zaidi kwa saa-basi ili njia ya rasimu ichorwe",
+    "analysis.suggest_trips_per_person": "Mapendekezo ya njia bila uendeshaji wa mahitaji: safari za magari za mkazi mmoja kwa siku ya kazi",
+    "analysis.suggest_reach_m": "Mapendekezo ya njia bila uendeshaji wa mahitaji: umbali ambao safari kati ya mahali pawili hushuka hadi karibu theluthi"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",
@@ -762,6 +777,7 @@
     "t CO2e per station": "t CO2e kwa kila kituo",
     "kg CO2e per vehicle-km": "kg CO2e kwa gari-km",
     "boardings per route-km a day": "upandaji kwa km ya njia kwa siku",
-    "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku"
+    "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku",
+    "trips/bus-hour": "safari/saa-basi"
   }
 }

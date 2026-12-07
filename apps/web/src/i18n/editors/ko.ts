@@ -347,8 +347,6 @@ export const editorsKo = {
   "rail.railsFailed": "일부 기존 철도를 불러올 수 없습니다.",
   "rail.crossingsWhereLoaded": "건널목은 도로가 불러와진 곳에서만 찾습니다.",
   "rail.joinsWhereLoaded": "새 선로는 기존 철도가 불러와진 곳에서만 연결됩니다.",
-  "rail.existingWhereLoaded":
-    "기존 철도와의 검사는 지금까지 불러온 지도 부분만 다룹니다. 지도를 옮기면 그 수가 바뀝니다.",
   "rail.moveMap": "지도를 움직이면 다시 시도합니다.",
   "rail.pick.clickStation": "역을 클릭해 계통에 추가하세요.",
   "rail.pick.thisStation": "이 역",
@@ -704,6 +702,8 @@ export const editorsKo = {
   "setup.class.road": "도로",
   "setup.class.pedestrian": "보행자 구역",
   "setup.class.motorway_link": "고속도로 연결로",
+  "setup.class.motorway": "고속도로",
+  "setup.class.bus_guideway": "가이드웨이 버스 전용로",
   "setup.x.label": "횡단면: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "보도",
@@ -1086,7 +1086,7 @@ export const editorsKo = {
   "jp.walkNote":
     "A와 B 주변의 도로를 불러오지 못해 도보는 직선거리 × 1.3으로 계산합니다. 기본값은 가정 라이브러리에서 가져옵니다.",
   "jp.walkStreets":
-    "A에서 출발하는 도보와 B까지의 도보는 도로를 따라가며, 경사와 신호 횡단보도에서의 대기를 포함합니다. 환승 시 도보는 직선거리 × 1.3입니다. 기본값은 가정 라이브러리에서 가져옵니다.",
+    "A에서 출발하는 도보와 B까지의 도보는 도로를 따라가며, 경사와 신호 횡단보도에서의 대기를 포함합니다. 환승 시 도보도 도로를 따라갑니다. 기본값은 가정 라이브러리에서 가져옵니다.",
   "jp.walkStreetsLoading": "도보용 도로를 불러오는 중…",
   "jp.slopeNote":
     "도보 시간은 양 끝 사이의 경사로 계산합니다(지형 높이와 토블러 하이킹 함수). 오르막과 급한 내리막은 더 오래 걸립니다.",
@@ -1487,6 +1487,9 @@ export const editorsKo = {
     "그린 모든 노선이 하나의 시계에 맞춰 함께 움직입니다. 열차는 무작위 지연 없이 계획대로 운행하고, 도로 노선 차량은 테스트 첫 실행의 교통을 만납니다.",
   "capacity.replay.none": "재생할 내용이 없습니다: 이 시간대에 운행한 노선이 없습니다.",
   "capacity.replay.stopped": "실행이 일찍 멈춰서 그 이후로 열차가 멈춰 있습니다: {why}",
+  "capacity.planned.title": "계획대로의 차량",
+  "capacity.planned.note":
+    "아직 실행한 테스트가 없습니다. 모든 차량은 시간표가 정한 위치에 있습니다: 차고지에 주차 중, 종점에서 대기 중 또는 노선 위. 열차는 지연 없이, 도로 노선 차량은 평소 교통 속에서 운행합니다.",
   "capacity.summary":
     "{period} · 여유를 두고 계획한 운행 {trips}회 · 운행 열차 {out}편성, 예비 {reserve}편성",
   "capacity.importNotes": "가져오기 메모({n})",
@@ -1627,4 +1630,60 @@ export const editorsKo = {
   "rail.landToBuy": "토지 매입 필요",
   "rail.landToBuyHint":
     "이 선로는 공공 도로 밖을 지납니다. 비용 표는 선로를 따라 있는 토지(터널이나 교량 구간 제외)와 지상에서 닿는 역 아래의 토지를 건물 보상과 함께 더합니다.",
+  "suggest.open": "노선 제안",
+  "suggest.title": "버스 노선 제안",
+  "suggest.intro":
+    "많은 통행에 좋은 대중교통이 없는 곳에, 운행할 수 있는 버스 대수로 노선 초안을 그립니다. 그린 노선은 그대로 둡니다.",
+  "suggest.mode": "수단",
+  "suggest.buses": "운행 버스",
+  "suggest.maxLines": "최대 노선 수(0: 제한 없음)",
+  "suggest.headway": "가장 잦은 안의 배차 간격(분)",
+  "suggest.walk": "정류장까지 도보(m)",
+  "suggest.run": "제안",
+  "suggest.close": "닫기",
+  "suggest.loadingDemand": "최신 수요 분석을 읽는 중…",
+  "suggest.loadingPeople": "거주지를 불러오는 중…",
+  "suggest.computing": "노선 초안을 그리는 중…",
+  "suggest.fromDemand": "{date} 수요 분석에서: 대중교통 서비스가 나쁜 존 간 통행.",
+  "suggest.fromEstimate":
+    "추정, 보정 안 됨: 존 중심이 있는 완료된 수요 분석이 없어 {area}의 거주지에서 통행을 나눴습니다. 수요 분석(수요 섹션)을 하면 더 나은 초안이 나옵니다.",
+  "suggest.areaProject": "프로젝트 영역",
+  "suggest.areaView": "지도 화면",
+  "suggest.noArea": "볼 영역이 없습니다. 프로젝트 영역을 그리거나 지도를 옮기세요.",
+  "suggest.tooLarge":
+    "추정하기에 영역이 너무 큽니다(폭 {km} km 초과). 확대하거나 더 작은 프로젝트 영역을 그리세요.",
+  "suggest.popLoading": "{countries} 인구 데이터를 아직 서버로 내려받는 중입니다. 몇 분 뒤 다시 시도하세요.",
+  "suggest.popUnavailable":
+    "이 영역의 인구 데이터가 없습니다: {reason}. GIS › 인구에서 인구 레이어를 가져오세요.",
+  "suggest.problem.noTrips":
+    "서비스할 통행이 없습니다. 수요 분석에 대중교통 서비스가 나쁜 통행이 없거나 영역에 사는 사람이 없습니다.",
+  "suggest.problem.noCandidates":
+    "노선을 그릴 수 없습니다. 가장 강한 통행이 {km} km보다 짧거나, 그를 따라가는 노선이 너무 굽습니다.",
+  "suggest.problem.fewBuses":
+    "가장 짧은 노선 초안도 설정보다 많은 버스가 필요합니다. 버스를 늘리거나 배차 간격을 늘리세요.",
+  "suggest.problem.weakLines":
+    "운행할 만한 노선에 수요가 너무 적습니다. 일부 노선 초안은 버스-시간당 {min}회 미만의 통행을 맡아 제외했습니다.",
+  "suggest.served": "평일 {trips}회 통행은 이미 기존 노선이 맡고 있어 제외했습니다.",
+  "suggest.kind.frequent": "잦은 노선",
+  "suggest.kind.balanced": "균형",
+  "suggest.kind.coverage": "넓은 커버리지",
+  "suggest.optionLine": "노선 {lines}개 · {headway}분 간격 · 버스 {buses}대",
+  "suggest.trips": "평일 서비스 통행: 직통 {direct}, 1회 환승 {change}(전체 통행의 {share} %)",
+  "suggest.people": "정류장 도보권 인구: {people}",
+  "suggest.productivity": "버스-시간당 {rate}회 통행 · 평일 {hours} 버스-시간",
+  "suggest.cost": "운영비 연간 약 {cost} 미국 달러(라이브러리 단가, 2023 PPP)",
+  "suggest.show": "지도에 표시",
+  "suggest.shown": "지도에 표시됨",
+  "suggest.addAll": "이 노선들 추가",
+  "suggest.add": "추가",
+  "suggest.lineRow": "{km} km · 정류장 {stops}개 · 버스 {buses}대 · 통행 {trips}회",
+  "suggest.lineName": "제안 노선 {n}",
+  "suggest.added":
+    "노선 {n}개를 추가하고 도로 경로를 냈습니다. 노선을 열면 다른 노선처럼 정류장을 옮기고 바꿀 수 있으며, 경로는 도로 설정에 맞춰 다시 계산됩니다.",
+  "suggest.estimateNote":
+    "길이와 버스 대수는 정류장 사이 직선으로 추정한 값입니다. 노선 경로를 도로에 내면 다시 계산합니다.",
+  "suggest.routing": "추가한 노선의 도로 경로를 만드는 중… {count}개 중 {done}개",
+  "suggest.notRouted":
+    "{name}: 도로에서 온전한 경로를 찾지 못했습니다. 노선을 열고 빨간 정류장을 버스가 다닐 수 있는 도로로 옮기세요.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

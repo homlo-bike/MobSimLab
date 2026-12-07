@@ -17,6 +17,7 @@ import { lineStats } from "../street-lines/summary";
 import { type Translate, translate } from "../../i18n/i18n";
 import type { FerryLine } from "./ferries";
 import type { RopewayLine } from "./ropeways";
+import { oneWayS } from "../railways/tripTime";
 
 /** One line of the project, rail or street, with what it offers. */
 export interface LineFact {
@@ -114,7 +115,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
     const units = Math.max(1, Math.round(l.units));
     const stops = l.stations.filter((id) => railway!.stations.some((st) => st.id === id)).length;
     const running = !!r && r.trains > 0;
-    const tripS = running ? ((r.outbound_s ?? 0) + (r.return_s ?? r.outbound_s ?? 0)) / 2 : 0;
+    const tripS = running ? oneWayS(r) : 0;
     const tripMin = tripS > 0 ? tripS / 60 : null;
     const places = (train?.capacity ?? 0) * units;
     out.push({

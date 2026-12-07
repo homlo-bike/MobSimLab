@@ -57,11 +57,16 @@ import type { Replay } from "../road-sim/types";
 import { streetLineColor } from "../street-lines/saved";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import { REPLAY_FRAME_S, systemReplay } from "./systemReplay";
+import { depotParking } from "./parking";
+import { analysedDepots } from "../road-sim/scenario";
+import { loadDepotEngine } from "../depots/engine";
+import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import { ConsoleLine } from "../../shell/messageConsole";
 
 export { explain, practicalMaximum, VERDICTS, verdictText } from "./capacityText";
 
 const NO_STREETS: readonly SavedStreetLine[] = [];
+const NO_DEPOTS: readonly SavedDepot[] = [];
 
 /** The last test run in this browser, as the project keeps it, with the choices it was run with. */
 interface SavedTest {
@@ -116,6 +121,10 @@ interface Props {
   map?: MapLibreMap | null;
   /** The vehicle colours of the replay (Project preferences → Visuals). */
   visuals?: PreferencesDoc["visuals"];
+  /** The project's road depots: street line vehicles park in their slots on the map. */
+  depots?: readonly SavedDepot[];
+  /** Depot layout engine, for the vehicles' slots; tests inject a fake. */
+  loadDepots?: DepotEngineLoader;
 }
 
 /**
@@ -145,6 +154,8 @@ export function CapacityRun({
   results = null,
   map = null,
   visuals,
+  depots = NO_DEPOTS,
+  loadDepots = loadDepotEngine,
 }: Props) {
   const { t, language } = useI18n();
   const tx = useEngineText();
@@ -194,6 +205,13 @@ export function CapacityRun({
   const [loads, setLoads] = useState<Record<string, LineLoad>>({});
   const [zones, setZones] = useState<RidershipZones | null>(null);
   const engine = useRef<{ key: string; engine: CapacityEngine } | null>(null);
+  // The engine of the vehicles as planned, while no run has finished in this browser (its own, so a run that
+  // starts meanwhile does not share it), with where its topology is on the map.
+  const plannedEngine = useRef<{
+    key: string;
+    engine: CapacityEngine;
+    locate: ReturnType<typeof topologyLocator>;
+  } | null>(null);
   const zonesRun = useRef<{ key: string; zones: Promise<RidershipZones> } | null>(null);
   const generation = useRef(0);
   // Runs saved on the server: the project's list, and the one open in the panel (null: the browser's run).
@@ -244,6 +262,8 @@ export function CapacityRun({
     () => () => {
       generation.current++;
       engine.current?.engine.dispose();
+      plannedEngine.current?.engine.dispose();
+      plannedEngine.current = null;
     },
     [],
   );
@@ -740,12 +760,72 @@ export function CapacityRun({
       railReplay && locate ? { replay: railReplay, locate, colors } : null,
       streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
       { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w },
+      { parking: await parkingNow() },
     );
     if (!r) throw new Error(t("capacity.replay.none"));
     return r;
     // Made once per finished run: later edits to the settings do not change the run it replays.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- made once per finished run: later edits do not change the run it replays
   }, [replayFor]);
+
+  /** Purpose: the depot slot of each street line vehicle; none when the depot engine cannot load. */
+  const parkingNow = async () => {
+    if (!depots.some((d) => d.layout?.lanes.length)) return undefined;
+    try {
+      // The depot layout engine answers on the server: each depot is checked first, then the slots are read.
+      const reports = await analysedDepots(await loadDepots(), depots, streetLines, prefs);
+      return depotParking(depots, streetLines, prefs, reports);
+    } catch {
+      return undefined;
+    }
+  };
+
+  // Before a run has finished in this browser: every vehicle where the timetable has it in the chosen period,
+  // parked in its depot, waiting at its layover or out on its route, so the map shows the whole fleet.
+  const plannedWindow = periodWindow();
+  const showPlanned = map !== null && !replayFor && !viewing && !busy && ready && plannedWindow !== null;
+  const plannedKey = showPlanned
+    ? JSON.stringify([plannedWindow, settings, railway, streetLines, depots, prefs])
+    : null;
+  const loadPlanned = useCallback(async (): Promise<Replay> => {
+    const w = periodWindow();
+    if (!w) throw new Error(t("capacity.badPeriod"));
+    const params = { ...settings, ...w };
+    let rail: Parameters<typeof systemReplay>[0] = null;
+    if (drawn === null) {
+      const key = baseKey();
+      if (plannedEngine.current?.key !== key) {
+        plannedEngine.current?.engine.dispose();
+        plannedEngine.current = null;
+        // Where the ground heights cannot load (offline), the trains are placed as if on flat ground: this only
+        // shows where they are, it measures nothing.
+        const built = await buildDrawn(railway, undefined, undefined, prefs).catch(() =>
+          buildDrawn(railway, undefined, async (pts) => pts.map(() => 0), prefs),
+        );
+        if (typeof built !== "string") {
+          const e = await loadEngine({ topology: built.topology, lines: built.lines });
+          plannedEngine.current = { key, engine: e, locate: topologyLocator(built.topology) };
+        }
+      }
+      const pe = plannedEngine.current;
+      // No rail service in the period (or a network the engine cannot plan): the street lines only.
+      const replay = pe?.locate ? await pe.engine.replay(params, REPLAY_FRAME_S).catch(() => null) : null;
+      if (replay && pe?.locate) {
+        const colors = Object.fromEntries((railway?.lines ?? []).map((l) => [l.id, l.color]));
+        rail = { replay, locate: pe.locate, colors };
+      }
+    }
+    const r = systemReplay(
+      rail,
+      streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
+      { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w },
+      { parking: await parkingNow(), planned: true },
+    );
+    if (!r) throw new Error(t("capacity.replay.none"));
+    return r;
+    // Made again only when what it shows changes (the key holds the period, settings, network and depots).
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- made again only when what it shows changes
+  }, [plannedKey]);
 
   const body = (
     <section aria-label={t("capacity.title")} className="space-y-4 px-4 pb-6 md:px-5">
@@ -892,6 +972,17 @@ export function CapacityRun({
 
       <StreetResults results={streetResults} loads={loads} advanced={settings} prefs={prefs} />
 
+      {showPlanned && plannedWindow && (
+        <ReplayPlayer
+          load={loadPlanned}
+          map={map}
+          visuals={vehicleVisuals}
+          title={t("capacity.planned.title")}
+          startAt={plannedWindow.from_s}
+        >
+          <p className="text-xs text-slate-600">{t("capacity.planned.note")}</p>
+        </ReplayPlayer>
+      )}
       {replayFor && !viewing && !status && (
         <ReplayPlayer
           key={replayFor.id}

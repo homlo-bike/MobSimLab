@@ -373,8 +373,6 @@ export const editorsSw = {
   "rail.railsFailed": "Baadhi ya reli zilizopo hazikupakia.",
   "rail.crossingsWhereLoaded": "Vivuko hupatikana tu mahali barabara zilipopakia.",
   "rail.joinsWhereLoaded": "Reli mpya huungana na reli zilizopo tu mahali zilipopakia.",
-  "rail.existingWhereLoaded":
-    "Ukaguzi dhidi ya reli zilizopo unahusu tu sehemu za ramani zilizopakiwa hadi sasa: idadi yake hubadilika unaposogeza ramani.",
   "rail.moveMap": "Sogeza ramani kujaribu tena.",
   "rail.pick.clickStation": "Bofya stesheni kuiongeza kwenye njia.",
   "rail.pick.thisStation": "Stesheni hii",
@@ -742,6 +740,8 @@ export const editorsSw = {
   "setup.class.road": "Barabara",
   "setup.class.pedestrian": "Eneo la watembea kwa miguu",
   "setup.class.motorway_link": "Kiungo cha barabara kuu ya haraka",
+  "setup.class.motorway": "Barabara kuu ya mwendo kasi",
+  "setup.class.bus_guideway": "Njia ya basi inayoongozwa",
   "setup.x.label": "Kata mlalo: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "njia ya watembea",
@@ -1142,7 +1142,7 @@ export const editorsSw = {
   "jp.walkNote":
     "Barabara zinazozunguka A na B hazikuweza kupakiwa, kwa hiyo matembezi ni umbali wa mstari ulionyooka × 1.3. Thamani chaguo-msingi zinatoka kwenye maktaba ya dhana.",
   "jp.walkStreets":
-    "Matembezi kutoka A na hadi B hufuata barabara, pamoja na miteremko yake na kusubiri kwenye vivuko vyenye taa. Matembezi wakati wa kubadilisha ni umbali wa mstari ulionyooka × 1.3. Thamani chaguo-msingi zinatoka kwenye maktaba ya dhana.",
+    "Matembezi kutoka A na hadi B hufuata barabara, pamoja na miteremko yake na kusubiri kwenye vivuko vyenye taa. Matembezi wakati wa kubadilisha pia hufuata barabara. Thamani chaguo-msingi zinatoka kwenye maktaba ya dhana.",
   "jp.walkStreetsLoading": "Inapakia barabara kwa ajili ya matembezi…",
   "jp.slopeNote":
     "Muda wa kutembea hukokotolewa kwenye mteremko kati ya ncha zake mbili (kanuni ya matembezi ya Tobler pamoja na miinuko ya ardhi): kupanda na kushuka kwa kasi huchukua muda zaidi.",
@@ -1560,6 +1560,9 @@ export const editorsSw = {
   "capacity.replay.none": "Hakuna cha kurudia: hakuna mstari ulioendeshwa katika kipindi hiki.",
   "capacity.replay.stopped":
     "Mzunguko ulisimama mapema, kwa hiyo treni zinabaki zimesimama tangu hapo: {why}",
+  "capacity.planned.title": "Magari kama ilivyopangwa",
+  "capacity.planned.note":
+    "Bado hakuna jaribio lililoendeshwa. Kila gari liko mahali ratiba inapoliweka: limeegeshwa kwenye bohari yake, linasubiri kituo cha mwisho au liko njiani. Treni zinaenda bila kuchelewa, magari ya njia za barabarani na msongamano wa kawaida.",
   "capacity.summary":
     "{period} · safari {trips} zimepangwa kwa nafasi · treni {out} zinafanya kazi, {reserve} za akiba",
   "capacity.importNotes": "Maelezo ya kuingiza ({n})",
@@ -1709,4 +1712,63 @@ export const editorsSw = {
   "rail.landToBuy": "Inahitaji ardhi inunuliwe",
   "rail.landToBuyHint":
     "Reli inapita nje ya barabara za umma: majedwali ya gharama huongeza ardhi kando yake (si kwenye vichuguu wala madarajani) na chini ya stesheni inazofikia juu ya ardhi, pamoja na fidia kwa majengo.",
+  "suggest.open": "Pendekeza njia",
+  "suggest.title": "Pendekeza njia za basi",
+  "suggest.intro":
+    "Huchora rasimu za njia mahali ambapo safari nyingi hazina usafiri wa umma mzuri, kwa mabasi unayoweza kuendesha. Njia ulizochora hubaki kama zilivyo.",
+  "suggest.mode": "Aina ya usafiri",
+  "suggest.buses": "Mabasi yanayofanya kazi",
+  "suggest.maxLines": "Njia zisizozidi (0: bila kikomo)",
+  "suggest.headway": "Muda kati ya safari wa chaguo la mara nyingi zaidi (dak)",
+  "suggest.walk": "Kutembea hadi kituo (m)",
+  "suggest.run": "Pendekeza",
+  "suggest.close": "Funga",
+  "suggest.loadingDemand": "Inasoma uendeshaji wa mahitaji wa karibuni…",
+  "suggest.loadingPeople": "Inapakia mahali watu wanapoishi…",
+  "suggest.computing": "Inachora rasimu za njia…",
+  "suggest.fromDemand":
+    "Kutoka uendeshaji wa mahitaji wa {date}: safari kati ya kanda ambazo usafiri wa umma huhudumia vibaya.",
+  "suggest.fromEstimate":
+    "Makadirio, hayajasawazishwa: hakuna uendeshaji wa mahitaji uliokamilika wenye vituo vya kanda, hivyo safari zinasambazwa kutoka mahali watu wanapoishi katika {area}. Uendeshaji wa mahitaji (sehemu ya Mahitaji) hutoa rasimu bora zaidi.",
+  "suggest.areaProject": "eneo la mradi",
+  "suggest.areaView": "mwonekano wa ramani",
+  "suggest.noArea": "Hakuna eneo la kuangalia: chora eneo la mradi au sogeza ramani.",
+  "suggest.tooLarge":
+    "Eneo ni kubwa mno kwa makadirio (zaidi ya km {km} kwa upana). Kuza au chora eneo dogo la mradi.",
+  "suggest.popLoading":
+    "Takwimu za idadi ya watu za {countries} bado zinapakuliwa kwenye seva. Jaribu tena baada ya dakika chache.",
+  "suggest.popUnavailable":
+    "Hakuna takwimu za idadi ya watu kwa eneo hili: {reason}. Leta tabaka la idadi ya watu katika GIS › Idadi ya watu.",
+  "suggest.problem.noTrips":
+    "Hakuna safari za kuhudumia: uendeshaji wa mahitaji hauorodheshi safari ambazo usafiri wa umma huhudumia vibaya, au hakuna anayeishi katika eneo.",
+  "suggest.problem.noCandidates":
+    "Hakuna njia inayoweza kuchorwa: safari zenye nguvu zaidi ni fupi kuliko km {km}, au njia kando yake ingezunguka mno.",
+  "suggest.problem.fewBuses":
+    "Hata rasimu fupi zaidi ya njia inahitaji mabasi mengi kuliko uliyoweka. Ruhusu mabasi zaidi au muda mrefu zaidi kati ya safari.",
+  "suggest.problem.weakLines":
+    "Mahitaji ni machache mno kwa njia yenye faida: baadhi ya rasimu za njia huhudumia safari chini ya {min} kwa saa-basi na zimeachwa.",
+  "suggest.served": "Safari {trips} kwa siku ya kazi tayari zinahudumiwa na njia zako; zimeachwa.",
+  "suggest.kind.frequent": "Njia za mara kwa mara",
+  "suggest.kind.balanced": "Uwiano",
+  "suggest.kind.coverage": "Ufikiaji mpana",
+  "suggest.optionLine": "Njia {lines} · kila dak {headway} · mabasi {buses}",
+  "suggest.trips":
+    "Safari zinazohudumiwa kwa siku ya kazi: {direct} moja kwa moja, {change} kwa kubadilisha mara moja ({share} % ya safari zote)",
+  "suggest.people": "Watu walio umbali wa kutembea kutoka kituo: {people}",
+  "suggest.productivity": "Safari {rate} kwa saa-basi · saa-basi {hours} kwa siku ya kazi",
+  "suggest.cost": "Gharama ya uendeshaji karibu US$ {cost} kwa mwaka (kiwango cha maktaba, PPP 2023)",
+  "suggest.show": "Onyesha kwenye ramani",
+  "suggest.shown": "Kwenye ramani",
+  "suggest.addAll": "Ongeza njia hizi",
+  "suggest.add": "Ongeza",
+  "suggest.lineRow": "km {km} · vituo {stops} · mabasi {buses} · safari {trips}",
+  "suggest.lineName": "Njia iliyopendekezwa {n}",
+  "suggest.added":
+    "Njia {n} zimeongezwa na kupitishwa barabarani. Fungua njia ili kusogeza vituo na kuibadilisha kama njia yoyote; njia yake hukokotolewa upya kwa mipangilio yako ya barabara.",
+  "suggest.estimateNote":
+    "Urefu na mabasi ni makadirio kwa mistari iliyonyooka kati ya vituo; hukokotolewa barabarani njia ikishapitishwa.",
+  "suggest.routing": "Inapitisha njia zilizoongezwa barabarani… {done} kati ya {count}",
+  "suggest.notRouted":
+    "{name}: njia kamili haikupatikana barabarani. Fungua njia na usogeze vituo vyake vyekundu kwenye barabara ambazo basi linaweza kupita.",
+  "suggest.checkLine": "{name}: {check}",
 } satisfies EditorMessages;

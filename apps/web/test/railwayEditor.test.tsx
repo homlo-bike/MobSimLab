@@ -82,6 +82,8 @@ import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
 import { ChecksSection } from "../src/features/railways/RailNetworkSections";
+import { drawingTiles } from "../src/features/railways/drawingTiles";
+import { tilesFor } from "../src/features/street-lines/tiles";
 import { PlannedModesProvider } from "../src/projects/plannedModes";
 import {
   addLine,
@@ -425,6 +427,34 @@ describe("railway document edits", () => {
     expect(both.lead_end_m).toBeCloseTo(0.3 * Math.hypot(165, 35));
     // Far apart, the design's shortest lead still holds.
     expect(autoLeads(t, start, { ...end, p: [2000, 35] }, null, 80).lead_start_m).toBeGreaterThanOrEqual(80);
+  });
+
+  it("gives a storage track out of a turnout the turnout's short straight, not the line's (B088)", () => {
+    // Regional rail: 120 m for the line's 1500 m radius; the 300 m turnout: 24 m.
+    const rule = { min: 120, atTurnout: (a: { type: string }) => (a.type === "switch" ? 24 : null) };
+    const start = { p: [0, 0] as [number, number], dir: [1, 0] as [number, number] };
+    const siding = (use: "storage" | "running") => ({
+      ...newTrack(
+        emptyNetwork("regional_rail", ORIGIN),
+        { type: "switch", switch: 7, leg: 1 },
+        { tracks: 1, level: "street", power: "auto", use },
+      ),
+      // A siding of about 446 m along an old yard lead, its first point 214 m on.
+      points: [
+        { x: 214, y: 9 },
+        { x: 446, y: 12 },
+      ],
+    });
+    expect(autoLeads(siding("storage"), start, null, null, rule).lead_start_m).toBe(24);
+    // A running track keeps the line's lead, and so does a storage track out of a station end.
+    expect(autoLeads(siding("running"), start, null, null, rule).lead_start_m).toBeCloseTo(120);
+    const fromStation = {
+      ...siding("storage"),
+      start: { type: "station" as const, station: 1, end: 1, tracks: [0] },
+    };
+    expect(autoLeads(fromStation, start, null, null, rule).lead_start_m).toBeCloseTo(120);
+    // A turnout the design does not know yet: the line's lead.
+    expect(autoLeads(siding("storage"), start, null, null, { min: 120 }).lead_start_m).toBeCloseTo(120);
   });
 });
 
@@ -1137,6 +1167,38 @@ describe("Railway editor", () => {
     await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
     expect(screen.getAllByText(/Old Town/).length).toBeGreaterThan(0);
     expect(onDocChange).toHaveBeenLastCalledWith(saved);
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
+  });
+
+  it("does not save a drawing repaired as it opens until the next change (B102)", async () => {
+    const [sound] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    // A stabling yard that lists a deleted track: repaired as the drawing opens.
+    const saved: Network = {
+      ...sound,
+      yards: [{ id: 90, name: "Yard", tracks: [114], charging: false, cleaning: false }],
+    };
+    const onDocChange = vi.fn();
+    const { map } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        onDocChange={onDocChange}
+      />,
+    );
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
+    expect(screen.getAllByText(/Old Town/).length).toBeGreaterThan(0);
+    expect(onDocChange).not.toHaveBeenCalled();
+    // The next change is saved with the repair.
     fireEvent.click(screen.getByRole("button", { name: "Clear" }));
     expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
   });
@@ -1887,18 +1949,24 @@ describe("Railway editor", () => {
     expect(screen.getByText(/12 errors · 3 warnings$/)).toBeTruthy();
   });
 
-  it("says checks against existing railways cover only the map loaded so far (B082)", () => {
-    const view = { counts: { errors: 0, warnings: 1 } } as unknown as RailView;
-    const actions = {} as unknown as Parameters<typeof ChecksSection>[0]["actions"];
-    const onTop = {
-      severity: "warning",
-      text: "This track lies on top of the existing railway for 120 m.",
-      msg: { key: "rail.existing.on_top", args: { existing: "the existing railway", length: "120 m" } },
-    } as unknown as Parameters<typeof ChecksSection>[0]["issues"][number];
-    const { rerender } = render(<ChecksSection view={view} issues={[]} error={null} actions={actions} />);
-    expect(screen.queryByText(/parts of the map loaded so far/)).toBeNull();
-    rerender(<ChecksSection view={view} issues={[onTop]} error={null} actions={actions} />);
-    expect(screen.getByText(/parts of the map loaded so far/)).toBeTruthy();
+  it("loads the streets and existing railways under the whole drawing, not only on screen (B082)", async () => {
+    const asked = new Set<string>();
+    const fetchTile = vi.fn(async (x: number, y: number) => {
+      asked.add(`${x}/${y}`);
+      return streetTile(50.88, 50.92);
+    });
+    const fetchRails = vi.fn(async () => railTile());
+    const { engine } = await opened({ mode: "regional_rail", fetchTile, fetchRails, existingRailways: true });
+    const under = drawingTiles(engine().build(sample("regional_rail"), null));
+    const onScreen = new Set(
+      tilesFor([ORIGIN[0] - 0.01, ORIGIN[1] - 0.01, ORIGIN[0] + 0.01, ORIGIN[1] + 0.01]).map(
+        ([x, y]) => `${x}/${y}`,
+      ),
+    );
+    // The sample runs off the screen, so the check means something.
+    expect(under.some((k) => !onScreen.has(k))).toBe(true);
+    await waitFor(() => expect(under.filter((k) => !asked.has(k))).toEqual([]));
+    await waitFor(() => expect(fetchRails.mock.calls.length).toBeGreaterThanOrEqual(under.length));
   });
 
   it("switches tools from the keyboard and cancels a draft with Escape", async () => {
@@ -2369,9 +2437,19 @@ describe("Railway editor", () => {
     await waitFor(() => expect(doc().switches).toHaveLength(1));
     // The drawing says the branch comes next, and how to place another turnout instead.
     await waitFor(() => expect(consoleText()).toMatch(/draw the new turnout's branch/));
+    // The branch drawn so far follows the cursor to the click: the next turnout goes on track 10, not on
+    // the branch, which is not kept (Syria retest, B099: it went on a track 14 that did not exist).
+    const frame = () => act(async () => await new Promise((r) => requestAnimationFrame(() => r())));
+    const move = (ll: [number, number]) =>
+      act(() => handlers.get("mousemove")!({ lngLat: { lng: ll[0], lat: ll[1] }, point: project(ll) }));
+    move(north(700));
+    await frame();
+    move(north(800));
+    await frame();
     click(north(800));
     await waitFor(() => expect(doc().switches).toHaveLength(2));
     expect(doc().tracks).toHaveLength(1);
+    expect(doc().switches.map((x) => x.track)).toEqual([10, 10]);
     // Escape keeps the second turnout, without a branch, and the Turnout tool for the next one.
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() =>

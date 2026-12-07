@@ -378,6 +378,29 @@ describe("estimate", () => {
     expect(line.kmPerYear).toBeCloseTo(200 * 2.6 * days);
   });
 
+  it("measures a rail line without trips along the track too, not between its terminals (B078)", () => {
+    const e = estimate({
+      railway: railway(),
+      view: railView(),
+      reports: { M1: { ...REPORT, trips: 0, trains: 0, stations: [], length_km: 2.6 } },
+      streetLines: [],
+      prefs: {},
+      prices: UNIT,
+    });
+    const line = e.lines.find((l) => l.id === "rail:M1")!;
+    expect(line.lengthKm).toBeCloseTo(2.6);
+    // A report from before the planner measured it: the straight line between the stations, as before.
+    const old = estimate({
+      railway: railway(),
+      view: railView(),
+      reports: { M1: { ...REPORT, trips: 0, trains: 0, stations: [] } },
+      streetLines: [],
+      prefs: {},
+      prices: UNIT,
+    });
+    expect(old.lines.find((l) => l.id === "rail:M1")!.lengthKm).toBeLessThan(2.6);
+  });
+
   it("sizes the fleet, depot and service of a rail line", () => {
     const e = rail();
     const line = e.lines.find((l) => l.id === "rail:M1")!;
@@ -760,5 +783,21 @@ describe("cost tables", () => {
       />,
     );
     expect(await screen.findByText(/Nothing to cost yet/)).toBeTruthy();
+  });
+
+  it("does not say there is nothing to cost before the drawings were calculated (B105)", async () => {
+    render(
+      <CostTables
+        railway={null}
+        streetLines={null}
+        preferences={null}
+        costs={null}
+        loadRail={loadRail}
+        api={fakeApi()}
+        notCalculated
+      />,
+    );
+    await screen.findByText(/Construction and operating cost/i).catch(() => undefined);
+    expect(screen.queryByText(/Nothing to cost yet/)).toBeNull();
   });
 });

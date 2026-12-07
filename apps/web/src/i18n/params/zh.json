@@ -154,6 +154,7 @@
     "demand.mode.car_terminal_min": "方式选择：每次小汽车出行往返车辆及停车的分钟数",
     "demand.transit.access_factor": "公共交通：往返车站的最长步行，为该方式服务范围的倍数",
     "demand.transit.transfer_max_m": "公共交通：换乘时两站之间的最长步行",
+    "demand.transit.unserved_time_ratio": "结果：公共交通耗时超过小汽车时间的这一倍数时，将该分区对列为服务较差",
     "demand.cycle.factor.track": "服务范围：独立自行车道上一米折算为普通街道一米的比例",
     "demand.cycle.factor.lane": "服务范围：划线自行车道上一米折算为普通街道一米的比例",
     "demand.cycle.factor.busy_road": "服务范围：无自行车道的主干路上一米折算为普通街道一米的比例",
@@ -467,7 +468,13 @@
     "noise.tram_embedded_track_db": "街道嵌入式轨道上的有轨电车：加到滚动噪声的轨道部分",
     "noise.cable_car_tower_lw_db": "索道支架：车厢经过托压索轮组时的声功率",
     "noise.cable_car_station_lw_db": "索道站：驱动、驱动轮和车厢运转的声功率",
+    "noise.tunnel_diffusivity_db": "隧道洞口：开口内声音的扩散项",
+    "noise.tunnel_wall_absorption": "隧道洞口：隧道壁面、轨道和车辆的平均吸声系数",
+    "noise.tunnel_opening_width_m": "隧道洞口：开口宽度",
+    "noise.tunnel_opening_height_m": "隧道洞口：开口高度",
     "noise.ferry_cruise_lw_db": "巡航速度下的渡轮：声功率",
+    "noise.ferry_cruise_speed_slope_db": "航行中的渡轮：声功率随速度的增加（速度每增至十倍的 dB）",
+    "noise.ferry_cruise_reference_speed_ms": "航行中的渡轮：声功率所对应的速度",
     "noise.ferry_berth_lw_db": "靠泊中的渡轮：发动机、辅机和跳板的声功率",
     "noise.ferry_source_height_m": "渡轮声源高出水面（烟囱、机舱进气口、通风）",
     "cost.civil.at_grade_per_km": "地面或独立路基的土建工程，双线",
@@ -679,7 +686,15 @@
     "benefit.ridership.frequency_elasticity": "客流：频率弹性（线路发车次数变化引起的乘客变化）",
     "cost.land.width_double_m": "土地和房产购置：沿双线购买的土地宽度",
     "cost.land.width_single_m": "土地和房产购置：沿单线购买的土地宽度",
-    "cost.land.compensation_share": "土地和房产购置：在土地价值之上的建筑物及其他补偿"
+    "cost.land.compensation_share": "土地和房产购置：在土地价值之上的建筑物及其他补偿",
+    "road.passenger_load_share": "道路仿真：车辆平均被占用的座位和站位比例，用于计算其运行质量",
+    "road.passenger_mass_kg": "道路仿真：每名乘客的质量",
+    "analysis.suggest_speed_kmh": "线路建议：草案公交车在站间的速度",
+    "analysis.suggest_detour": "线路建议：草案线路沿街长度与直线长度之比",
+    "analysis.suggest_transfer_weight": "线路建议：一次换乘的出行相对直达出行的计数权重",
+    "analysis.suggest_min_trips_per_bus_hour": "线路建议：绘制草案线路所需的每车时最少出行数",
+    "analysis.suggest_trips_per_person": "无需求计算时的线路建议：居民每个工作日的机动化出行次数",
+    "analysis.suggest_reach_m": "无需求计算时的线路建议：两地间出行降至约三分之一的距离"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",
@@ -762,6 +777,7 @@
     "t CO2e per station": "t CO2e/车站",
     "kg CO2e per vehicle-km": "每车公里 kg CO2e",
     "boardings per route-km a day": "每日每线路公里上车人次",
-    "boardings per vehicle a day": "每日每辆在用车辆上车人次"
+    "boardings per vehicle a day": "每日每辆在用车辆上车人次",
+    "trips/bus-hour": "出行/车时"
   }
 }

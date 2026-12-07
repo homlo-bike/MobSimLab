@@ -1,3 +1,4 @@
+import { startEngine, type WorkerLike } from "../../shell/serverWorker";
 import { tNow } from "../../i18n/i18n";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { TileFetcher } from "../street-lines/types";
@@ -162,7 +163,11 @@ function publishInWorkerOnce(
   stops?: Set<() => void>,
 ): Promise<string> {
   return new Promise<string>((resolve, reject) => {
-    const worker = new Worker(new URL("./railPublish.worker.ts", import.meta.url), { type: "module" });
+    // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+    const worker = startEngine(
+      "rail-publish",
+      () => new Worker(new URL("./railPublish.worker.ts", import.meta.url), { type: "module" }),
+    );
     // The engine that asked may be closed meanwhile (a cancelled calculation): the planner ends with it.
     const stop = () => {
       worker.terminate();
@@ -275,7 +280,7 @@ export const canBuildAway = () => typeof Worker !== "undefined";
  */
 export async function loadRailEngineAway(): Promise<RailEngineAway> {
   const [wasm] = await Promise.all([initWasm(), answersReady()]);
-  let worker: Worker | null = null;
+  let worker: WorkerLike | null = null;
   let next = 0;
   const waiting = new Map<number, { resolve: (out: string) => void; reject: (e: Error) => void }>();
   const fail = (e: Error) => {
@@ -285,7 +290,11 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
   const run = (call: AwayCall) =>
     new Promise<string>((resolve, reject) => {
       if (!worker) {
-        worker = new Worker(new URL("./railBuild.worker.ts", import.meta.url), { type: "module" });
+        // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+        worker = startEngine(
+          "rail-build",
+          () => new Worker(new URL("./railBuild.worker.ts", import.meta.url), { type: "module" }),
+        );
         worker.onmessage = (
           e: MessageEvent<{ id: number } & ({ out: string } | { error: string; msg?: EngineMsg })>,
         ) => {
@@ -295,7 +304,15 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
           if ("error" in e.data) w.reject(errorWithMsg(e.data.error, e.data.msg));
           else w.resolve(e.data.out);
         };
-        worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
+        // The engine stopped (the connection was lost, the server restarted, or it was idle too long): the next
+        // call starts another, told the settings and the build again, instead of waiting for an answer that
+        // never comes (B108).
+        const stopped = worker;
+        worker.onerror = (e) => {
+          if (worker === stopped) worker = null;
+          c.reset();
+          fail(new Error(e.message || "the rail engine stopped"));
+        };
       }
       const id = next++;
       waiting.set(id, { resolve, reject });

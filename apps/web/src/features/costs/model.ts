@@ -5,8 +5,8 @@
  */
 import { hhmm, lineMode, trainById } from "../railways/serviceLines";
 import type { Level, LineReport, Network, RailMode, RailView, Track } from "../railways/types";
-import { lineInput, type SavedStreetLine } from "../street-lines/saved";
-import { streetBlocks } from "../timetables/blocks";
+import type { SavedStreetLine } from "../street-lines/saved";
+import { streetBlockCount } from "../street-lines/inService";
 import { fullTiming } from "../street-lines/modes";
 import { dayService } from "../street-lines/service";
 import { lineStats } from "../street-lines/summary";
@@ -19,6 +19,7 @@ import { activePlugins } from "../../plugins/registry";
 import type { FerryLine } from "../tables/ferries";
 import { ropewayParam, type RopewayLine } from "../tables/ropeways";
 import { stageContingency } from "../appraisal/model";
+import { oneWayS } from "../railways/tripTime";
 
 /** Kinds of construction cost; the first seven are the alignment by construction type. */
 export type Category =
@@ -314,20 +315,6 @@ export function lineTracks(railway: Network, view: RailView): Map<string, Set<nu
 }
 
 /**
- * Purpose: a street line's vehicles in service on a weekday: its vehicle blocks, chained as in the Timetables
- * tab (layover at each end, depot runs when the line has a depot).
- * Output: the number of blocks, or null when the line has no timetable (then the circuit time over the headway
- * stands in).
- */
-function streetVehicles(l: SavedStreetLine, layoverMin: number, maxWaitMin: number): number | null {
-  const input = lineInput(l);
-  // A route saved before directions were kept has no timetable to chain.
-  if (!input || !Array.isArray(l.view.directions)) return null;
-  const blocks = streetBlocks({ line: input, layoverMin, hasDepot: !!(l.depotId || l.depot), maxWaitMin });
-  return blocks.length ? blocks.length : null;
-}
-
-/**
  * Purpose: the hours each line's vehicles run on a weekday, worked out as the estimate does but without the
  * prices, so the calendar runs can count heating and air conditioning before the Tables tab has been opened.
  * Inputs: the railway (its service lines), their weekday publication reports, the street lines and the
@@ -344,7 +331,7 @@ export function weekdayServiceHours(
   for (const l of railway?.lines ?? []) {
     const r = byId.get(l.id);
     if (!r || !trainById(l.vehicle) || r.trains === 0) continue;
-    const runS = ((r.outbound_s ?? 0) + (r.return_s ?? r.outbound_s ?? 0)) / 2;
+    const runS = oneWayS(r);
     out.push({ mode: lineMode(railway!, l), hours: (r.trips * runS) / 3600 });
   }
   for (const l of streetLines) {
@@ -352,7 +339,7 @@ export function weekdayServiceHours(
     const timing = fullTiming(l.timing);
     const stats = lineStats(l.view, timing);
     const vehicles =
-      streetVehicles(l, timing.layoverMin, paramValue("timetable.max_terminal_wait_min", "*", prefs)[1]) ??
+      streetBlockCount(l, timing.layoverMin, paramValue("timetable.max_terminal_wait_min", "*", prefs)[1]) ??
       stats.vehicles;
     if (vehicles > 0)
       out.push({ mode: l.profile.mode, hours: dayService(timing, stats.cycleMin).vehicleHours });
@@ -594,10 +581,11 @@ export function estimate(input: EstimateInput): Estimate {
       const train = trainById(l.vehicle);
       const mode = lineMode(railway, l);
       const stops = l.stations.map((id) => pos.get(id)).filter((p): p is [number, number] => !!p);
-      // Along the track, as the timetable planner measured the line's first trip; in straight lines between
-      // the stations only for a line it has not run.
+      // Along the track, as the timetable planner measured the line's first trip, or its way along the track when
+      // no trip runs (a line listing only its terminals was measured in a straight line between them: B078); in
+      // straight lines between the stations only for a line it has not planned.
       const km = r?.stations.map((x) => x.km) ?? [];
-      let lengthKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : 0;
+      let lengthKm = km.length >= 2 ? Math.max(...km) - Math.min(...km) : (r?.length_km ?? 0);
       if (!(lengthKm > 0))
         for (let i = 1; i < stops.length; i++) lengthKm += distanceKm(stops[i - 1]!, stops[i]!);
       const id = `rail:${l.id}`;
@@ -627,7 +615,7 @@ export function estimate(input: EstimateInput): Estimate {
         r.trains * (1 + spare[1]),
         r.trains * (1 + spare[2]),
       ].map(Math.ceil) as Triple;
-      const runS = ((r.outbound_s ?? 0) + (r.return_s ?? r.outbound_s ?? 0)) / 2;
+      const runS = oneWayS(r);
       const trainHours: Triple = mul(days, (r.trips * runS) / 3600);
       const trainKm: Triple = mul(days, r.trips * lengthKm);
       lines.push({
@@ -709,7 +697,7 @@ export function estimate(input: EstimateInput): Estimate {
     // Vehicles in service: one per vehicle block of the weekday timetable, as the Timetables tab counts them
     // (the circuit time over the headway leaves out the time a vehicle waits for its next departure).
     const vehicles =
-      streetVehicles(l, timing.layoverMin, v("timetable.max_terminal_wait_min", "*")[1]) ?? stats.vehicles;
+      streetBlockCount(l, timing.layoverMin, v("timetable.max_terminal_wait_min", "*")[1]) ?? stats.vehicles;
     // A small tolerance keeps 20 × 1.15 at 23, not 24 (as the vehicle blocks' fleet).
     const fleet = spare.map((s) => Math.ceil(vehicles * (1 + s) - 1e-9)) as Triple;
     // Vehicle-hours a weekday from the line's own service day: peak and off-peak headways, first to last.

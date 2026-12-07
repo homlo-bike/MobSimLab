@@ -462,6 +462,15 @@ export const economicsEn = {
   "dem.col.busiest": "Busiest stretch a day",
   "dem.busiestStops": "Busiest stops",
   "dem.desire": "Strongest public transport desire lines",
+  "dem.unserved": "Trips public transport serves badly",
+  "dem.unservedIntro":
+    "Pairs of zones with the most car and public transport trips where public transport takes more than {ratio} times as long as the car in the morning peak, or has no path at all. A new or straighter line there could win riders.",
+  "dem.col.tripsWeekday": "Trips a weekday",
+  "dem.col.ptVsCar": "Public transport vs car",
+  "dem.ptVsCarMin": "{pt} vs {car} min",
+  "dem.noPath": "no path, car {car} min",
+  "dem.unservedNone":
+    "Public transport takes at most {ratio} times the car time between every pair of zones with trips.",
   "dem.roads":
     "Roads: {links} street links carry cars; {crowded} reach 90 % of their capacity in some period.",
   "dem.downloadOmx": "Download trip tables (OMX)",

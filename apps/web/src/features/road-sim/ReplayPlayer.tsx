@@ -1,6 +1,6 @@
 /**
  * The replay player on the map (FR-SIM-06): play, pause, reset, speed and a time slider over a replay of
- * vehicles (replay.ts), with the legend of their colours. Used by the road simulation and the system test.
+ * vehicles (replay.ts), drawn with deck.gl with a trail behind each (replayDeck.ts), with the legend of their colours. Used by the road simulation and the system test.
  */
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
@@ -9,7 +9,8 @@ import type { MessageKey } from "../../i18n/messages";
 import { engineErrorText } from "../../i18n/engine";
 import { clock } from "../journey-planner/format";
 import { VEHICLE_STATES, type VehicleState, type VehicleVisuals } from "../../workspace/preferences";
-import { ensureReplayLayers, hasServiceTimes, removeReplayLayers, replaySpan, setReplayTime } from "./replay";
+import { hasServiceTimes, replaySpan } from "./replay";
+import { ReplayDeck } from "./replayDeck";
 import type { Replay } from "./types";
 import { useConsoleMessage } from "../../shell/messageConsole";
 
@@ -26,12 +27,15 @@ export function ReplayPlayer({
   map,
   visuals,
   title,
+  startAt,
   children,
 }: {
   load: () => Promise<Replay>;
   map: MapLibreMap | null;
   visuals: VehicleVisuals;
   title?: string;
+  /** The time shown first, s after midnight (within the replay); its first frame when absent. */
+  startAt?: number;
   children?: ReactNode;
 }) {
   const { t } = useI18n();
@@ -48,24 +52,32 @@ export function ReplayPlayer({
       (r) => {
         if (!live) return;
         setReplay(r);
-        setTime(replaySpan(r)[0]);
+        const [a, b] = replaySpan(r);
+        setTime(startAt === undefined ? a : Math.min(b, Math.max(a, startAt)));
       },
       (e: unknown) => live && setFailed(message(e)),
     );
     return () => {
       live = false;
     };
+    // The time shown first is taken with each replay loaded, not when it changes on its own.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- taken with each replay loaded
   }, [load]);
 
+  const [deck, setDeck] = useState<ReplayDeck | null>(null);
   useEffect(() => {
     if (!map || !replay) return;
-    ensureReplayLayers(map);
-    return () => removeReplayLayers(map);
+    const d = new ReplayDeck(map, replay);
+    setDeck(d);
+    return () => {
+      setDeck(null);
+      d.remove();
+    };
   }, [map, replay]);
 
   useEffect(() => {
-    if (map && replay && map.getSource("road-replay")) setReplayTime(map, replay, time, visuals);
-  }, [map, replay, time, visuals]);
+    deck?.setTime(time, visuals);
+  }, [deck, time, visuals]);
 
   useEffect(() => {
     if (!playing || !replay) return;

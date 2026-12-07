@@ -241,6 +241,9 @@ const ECONOMY = economyApi();
  * Tables holds the network and cost tables; the other tabs are placeholders
  * until their tools exist.
  */
+/** The street line tool's list of lines, opened with "Suggest lines" (also in a project without lines). */
+const SUGGEST_LINES = -1;
+
 export function Workspace({
   api,
   projectId,
@@ -871,7 +874,13 @@ export function Workspace({
   }, [drawings.loaded, editable, streetLines]);
   // No line is open until one is picked, so its settings only show for it; a project without lines starts a new one.
   const editedStreet: number | null =
-    streetIndex === null ? (savedStreet.length === 0 ? 0 : null) : Math.min(streetIndex, savedStreet.length);
+    streetIndex === SUGGEST_LINES
+      ? null
+      : streetIndex === null
+        ? savedStreet.length === 0
+          ? 0
+          : null
+        : Math.min(streetIndex, savedStreet.length);
   const switchStreet = (i: number | null) => {
     setStreetIndex(i);
     setStreetSwitch((n) => n + 1);
@@ -901,6 +910,9 @@ export function Workspace({
     } else if (source === "rail" || source === "depots" || PLUGIN_TOOLS.some((x) => x.id === source))
       setBuild(source);
   };
+  // Lines accepted from "Suggest lines" join the project's lines; the list stays open on the suggestions.
+  const addStreetLines = (added: SavedStreetLine[]) =>
+    drawings.set("street-lines", { lines: [...savedStreet, ...added] } satisfies StreetLinesDoc);
   const deleteStreet = (i: number) => {
     drawings.set("street-lines", { lines: savedStreet.filter((_, k) => k !== i) } satisfies StreetLinesDoc);
     switchStreet(null);
@@ -1387,6 +1399,13 @@ export function Workspace({
                 delays={delays}
                 streetRules={streetRules}
                 savedStreet={savedStreet}
+                suggestStreet={
+                  editable
+                    ? { preferences, demandRuns, area: areaView?.polygons, onAdd: addStreetLines }
+                    : undefined
+                }
+                suggestFirst={streetIndex === SUGGEST_LINES}
+                openSuggest={() => switchStreet(SUGGEST_LINES)}
                 editedStreet={editedStreet}
                 streetSwitch={streetSwitch}
                 frameStreet={framePick === streetSwitch}
@@ -1537,6 +1556,7 @@ export function Workspace({
                         railway={calculated.doc}
                         streetLines={streetLines}
                         pluginLines={pluginLineList}
+                        pluginTools={pluginSaved}
                         prefs={preferences?.values}
                         doc={drawings.doc<SchematicDoc>("schematic")}
                         projectName={project.name}
@@ -1566,6 +1586,7 @@ export function Workspace({
                       railway={calculated.doc}
                       streetLines={calcStreetLines}
                       pluginLines={calcPluginLineList}
+                      pluginTools={calcPluginSaved}
                       prefs={calcPreferences?.values}
                       doc={drawings.doc<SchematicDoc>("schematic")}
                       onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}

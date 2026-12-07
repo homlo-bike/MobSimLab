@@ -243,6 +243,23 @@ describe("Map data panel", () => {
     await waitFor(() => expect(api.startOsm).toHaveBeenCalledWith({ method: "geofabrik", planned: false }));
   });
 
+  it("offers Overpass for polygons each within its limit, however large they are together", async () => {
+    // Corridors across a country: 900 km² together, none larger than 300 km² (Overpass: up to 400 km² each).
+    const api = fakeApi(
+      status({
+        area: { bbox: [6, 50, 8, 51], areaKm2: 900, largestKm2: 300, polygons: [] },
+        suggestedMethod: "overpass",
+      }),
+    );
+    render(<MapDataPanel api={api} />);
+    expect(((await screen.findByRole("option", { name: /Overpass/ })) as HTMLOptionElement).disabled).toBe(
+      false,
+    );
+    expect(screen.queryByText(/more than Overpass is used for/)).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "Import" })[0]!);
+    await waitFor(() => expect(api.startOsm).toHaveBeenCalledWith({ method: "overpass", planned: false }));
+  });
+
   it("says Geofabrik cannot be reached instead of that no region holds the area", async () => {
     const api = fakeApi(
       status({
