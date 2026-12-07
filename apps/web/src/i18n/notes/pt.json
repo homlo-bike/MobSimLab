@@ -344,7 +344,8 @@
     "f09e4e51": "passageiros da simulação da procura: linhas cujo horário mudou desde a simulação",
     "7cec7f07": "custo de construção: compra de terrenos e imóveis",
     "812b3bb1": "Resultados: viagens mal atendidas pelo transporte público",
-    "cdd1449a": "sugestões de linhas"
+    "cdd1449a": "sugestões de linhas",
+    "292f4b43": "simulação viária: passadeiras com prioridade"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1234,6 +1235,13 @@
     "18bc9b4c": "A fórmula 4 da ISO 12354-4:2017 dá a uma abertura a potência sonora L_W = L_p,in + C_d + 10 lg S. C_d vale -6 dB para um campo difuso entre paredes refletoras e fica entre 0 e -6 dB nos outros casos (3.3.3), pelo que o intervalo vai até 0 dB.",
     "e6b5f879": "Fixa o nível sonoro dentro do túnel junto à boca, que a ISO 12354-4 deixa ao utilizador: a potência sonora por metro da linha é tomada como absorvida pelas paredes nesse mesmo metro, L_p,in = L_W' + 10 lg(4 / (alpha P)), sendo P o perímetro. Os revestimentos de betão absorvem uma pequena percentagem; o balastro, os revestimentos absorventes e os veículos elevam a média. Mais absorção é mais silencioso, por isso a variante de ruído baixo toma o valor alto. Substituir por um valor medido ou citado.",
     "5f00446e": "Um túnel de via dupla para elétrico, metro ou autocarro tem cerca de 8 a 10 m de largura; os túneis de via única são mais estreitos e os das linhas principais mais largos. A área da abertura S e o perímetro das paredes P resultam da largura e da altura; a fonte pontual da boca fica a 2/3 da altura (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Os túneis de metro ligeiro e de metro têm cerca de 5 a 6 m de altura do carril ao teto, os das linhas principais com catenária até cerca de 8 m."
+    "14f68c34": "Os túneis de metro ligeiro e de metro têm cerca de 5 a 6 m de altura do carril ao teto, os das linhas principais com catenária até cerca de 8 m.",
+    "397d83ae": "Uma passadeira numa rua urbana vê de algumas dezenas a várias centenas de pessoas por hora; 90 é uma rua comercial calma. Carros e autocarros param para cada uma, por isso algumas centenas por hora já abrandam a rua de forma visível. O planeador pode definir o número por cruzamento.",
+    "d47d4769": "Atraso uniforme em semáforos segundo o HCM, metade do ciclo vezes a fração de vermelho ao quadrado, dividida por (1 − grau de saturação × fração de verde): um ciclo de 90 s com 45 % de verde a 70 % de saturação dá cerca de 20 s. Ciclos curtos ou um verde longo para a rua do autocarro esperam menos; ciclos longos, mais. Os horários das linhas rodoviárias somam-no em cada cruzamento com semáforo que a linha atravessa.",
+    "852128a3": "Parar, olhar e arrancar, mais uma curta espera por uma aberta no trânsito da via principal: o atraso HCM em cruzamentos com stop vai até 10 s no nível de serviço A e 10–15 s no B. Um autocarro na via principal não para.",
+    "b46f880e": "Cada veículo para e passa à vez: o atraso HCM em stops em todas as direções vai até 10 s no nível de serviço A; cruzamentos movimentados esperam mais.",
+    "766a8e86": "Um condutor abranda para ver se alguém vai entrar na passadeira; as pessoas que realmente lá estão contam-se à parte (street.zebra_person_hold_s).",
+    "5c70a370": "Atravessar uma ou duas vias, cerca de 7 m, a cerca de 1,2 m/s demora cerca de 6 s. Com chegadas aleatórias, um autocarro encontra a passadeira ocupada uma fração pessoas × tempo / 3600 do tempo e espera então em média meio tempo; as pessoas por hora são road.crossing_pedestrians_per_hour ou o número próprio do cruzamento.",
+    "1eb3202f": "Os horários das linhas rodoviárias contam à parte a espera em cada cruzamento com semáforo (street.junction_wait_signals_s), por isso esta parte de street.mixed_traffic_delay_share é retirada do seu atraso no trânsito e os semáforos não são contados duas vezes. O TCQSM atribui aos semáforos grande parte do atraso dos autocarros em trânsito misto; 40 % é um valor de planeamento."
   }
 }

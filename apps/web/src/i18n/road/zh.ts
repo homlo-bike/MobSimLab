@@ -124,6 +124,8 @@ export const roadZh = {
   "road.replay.noService": "此运行保存于记录运营时间之前，其车辆保持线路颜色。重新运行即可按准点情况查看。",
   "road.step.streets": "正在加载街道：{done} / {of} 个地图瓦片…",
   "road.note.junctionSetup": "路口设置：{on} 个路口设有信号灯，{off} 个没有",
+  "road.note.stopSigns": "停车标志：{planner} 个路口设为双向或全向停车让行，{osm} 个按 OpenStreetMap",
+  "road.note.priorityCrossings": "行人优先横道:{junctions} 个路口,汽车和公交车每小时为 {people} 名行人让行",
   "road.note.gateOffStreet": "车场 {depot}：有一个出入口不靠近公交车可通行的街道",
   "road.note.flatGround": "未能加载地面高程，因此本次运行中街道是平的：电池能耗未计入上坡和下坡。",
   "road.note.noOsmSignals":

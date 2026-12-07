@@ -344,7 +344,8 @@
     "f09e4e51": "Nachfragelauf-Fahrgastzahl: Linien, deren Fahrplan sich seit dem Lauf geändert hat",
     "7cec7f07": "Baukosten: Grund- und Immobilienerwerb",
     "812b3bb1": "Ergebnisse: Fahrten, die der ÖPNV schlecht bedient",
-    "cdd1449a": "Linienvorschläge"
+    "cdd1449a": "Linienvorschläge",
+    "292f4b43": "Straßensimulation: Vorrang-Übergänge"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1234,6 +1235,13 @@
     "18bc9b4c": "ISO 12354-4:2017 Formel 4 gibt einer Öffnung die Schallleistung L_W = L_p,in + C_d + 10 lg S. C_d ist -6 dB für ein diffuses Feld zwischen reflektierenden Wänden und liegt sonst zwischen 0 und -6 dB (3.3.3), daher reicht der Bereich bis 0 dB.",
     "e6b5f879": "Bestimmt den Schallpegel im Tunnel nahe dem Portal, den ISO 12354-4 dem Anwender überlässt: Die Schallleistung je Meter der Linie gilt als von den Wänden auf demselben Meter absorbiert, L_p,in = L_W' + 10 lg(4 / (alpha P)), mit P als Umfang. Betonauskleidungen absorbieren wenige Prozent; Schotter, absorbierende Verkleidungen und die Fahrzeuge erhöhen den Mittelwert. Mehr Absorption ist leiser, daher nimmt die leise Variante den hohen Wert. Durch einen gemessenen oder belegten Wert ersetzen.",
     "5f00446e": "Ein zweigleisiger Tunnel für Straßenbahn, Metro oder Bus ist etwa 8 bis 10 m breit; eingleisige Röhren sind schmaler, Fernbahntunnel breiter. Die Öffnungsfläche S und der Wandumfang P folgen aus Breite und Höhe; die Punktquelle des Portals steht auf 2/3 der Höhe (ISO 12354-4:2017 4.2).",
-    "14f68c34": "Stadtbahn- und Metrotunnel sind von Schiene bis Decke etwa 5 bis 6 m hoch, Fernbahntunnel mit Oberleitung bis etwa 8 m."
+    "14f68c34": "Stadtbahn- und Metrotunnel sind von Schiene bis Decke etwa 5 bis 6 m hoch, Fernbahntunnel mit Oberleitung bis etwa 8 m.",
+    "397d83ae": "Ein Zebrastreifen an einer städtischen Straße wird von einigen Dutzend bis mehreren Hundert Menschen pro Stunde genutzt; 90 entsprechen einer ruhigen Einkaufsstraße. Pkw und Busse halten für jeden an, daher bremsen schon einige Hundert pro Stunde die Straße spürbar. Die Planung kann die Zahl je Kreuzung festlegen.",
+    "d47d4769": "Gleichmäßige Wartezeit an Ampeln nach HCM, halbe Umlaufzeit mal Rotanteil zum Quadrat geteilt durch (1 − Auslastung × Grünanteil): Ein Umlauf von 90 s mit 45 % Grün bei 70 % Auslastung ergibt etwa 20 s. Kurze Umläufe oder langes Grün für die Straße des Busses warten weniger, lange Umläufe mehr. Fahrpläne von Straßenlinien rechnen sie an jeder Kreuzung mit Ampel auf der Linie hinzu.",
+    "852128a3": "Anhalten, Schauen und Anfahren, dazu kurzes Warten auf eine Lücke im Verkehr der Hauptstraße: Die HCM-Wartezeit an Zweiwege-Stopps beträgt bis 10 s bei Qualitätsstufe A und 10–15 s bei B. Ein Bus auf der Hauptstraße hält nicht.",
+    "b46f880e": "Jedes Fahrzeug hält und fährt der Reihe nach: Die HCM-Wartezeit an allseitigen Stopps beträgt bis 10 s bei Qualitätsstufe A; an belebten Kreuzungen wartet man länger.",
+    "766a8e86": "Ein Fahrer bremst ab, um zu sehen, ob jemand den Zebrastreifen betreten will; die Menschen, die tatsächlich darauf sind, werden getrennt gezählt (street.zebra_person_hold_s).",
+    "5c70a370": "Das Queren von ein oder zwei Fahrstreifen, etwa 7 m, mit etwa 1,2 m/s dauert etwa 6 s. Kommen die Menschen zufällig, findet ein Bus den Übergang zu einem Anteil Personen × Dauer / 3600 der Zeit belegt und wartet dann im Mittel eine halbe Dauer; die Personen pro Stunde sind road.crossing_pedestrians_per_hour oder die eigene Zahl der Kreuzung.",
+    "1eb3202f": "Fahrpläne von Straßenlinien rechnen die Wartezeit an jeder Kreuzung mit Ampel einzeln (street.junction_wait_signals_s), daher wird dieser Anteil von street.mixed_traffic_delay_share aus ihrer Verkehrsverzögerung herausgenommen und die Ampeln werden nicht doppelt gezählt. TCQSM schreibt einen großen Teil der Busverzögerung im Mischverkehr den Ampeln zu; 40 % sind ein Planungswert."
   }
 }

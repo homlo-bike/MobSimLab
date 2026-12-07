@@ -3,7 +3,7 @@
  * worker/src/mobsim_worker/jobs/road): the scenario the panel builds, the result and the replay.
  */
 import type { LonLat, Mode } from "../street-lines/types";
-import type { Section } from "../street-setup/types";
+import type { JunctionControl, Section } from "../street-setup/types";
 import type { RoadMsg, RoadNote } from "./notes";
 
 export type Energy = "battery" | "trolleybus" | "other";
@@ -72,14 +72,26 @@ export interface RoadScenario {
     cars_morning_peak?: number | null;
     cars_evening_peak?: number | null;
   }[];
-  /** Junctions with traffic lights given (`signals: true`) or taken away, by their OSM nodes (GIS tab). */
-  junctions?: { nodes: number[]; signals: boolean }[];
+  /**
+   * The GIS tab's junction setups by their OSM nodes: traffic lights given (`signals: true`) or taken away, the
+   * control and a two-way stop's main road (OSM ways). Unset: as OSM maps it.
+   */
+  junctions?: {
+    nodes: number[];
+    signals?: boolean;
+    control?: JunctionControl;
+    main?: number[];
+    priority_crossings?: boolean;
+    pedestrians_per_hour?: number;
+  }[];
   traffic: {
     defaults: { trunk: number; primary: number; secondary: number; tertiary: number; local: number };
     off_peak_share: number;
     peaks: [number, number][];
   };
   trolley_charge_kw: number;
+  /** People walking across a priority crossing junction per hour, where its setup gives none. */
+  crossing_pedestrians_per_hour?: number;
   /** SUMO's emission class of the background cars, for example `HBEFA4/PC_petrol_Euro-4`. */
   car_emission_class?: string;
   /**

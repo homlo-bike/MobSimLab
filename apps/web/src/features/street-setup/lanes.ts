@@ -40,6 +40,51 @@ export interface LaneProfile {
   rails: boolean;
 }
 
+/** The traffic control OSM maps at a junction (Rust `street_geometry::junction::Control`). */
+export type OsmControl = "none" | "signals" | "two_way_stop" | "all_way_stop";
+
+/**
+ * One street where it meets a junction, looking into it (Rust `street_geometry::junction::Approach`), with the
+ * shapes of every control type; paths and rings flat `[lon, lat, …]`, empty where the street has none.
+ */
+export interface JunctionApproach {
+  way: number;
+  /** Across the street at the junction's edge, left kerb to right kerb. */
+  across: number[];
+  /** Across the lanes coming in, behind the crossing. */
+  stop_line: number[];
+  /** The crossing band (where the street has a sidewalk on both sides). */
+  crossing: number[];
+  /** The stripes of a zebra crossing. */
+  zebra: number[][];
+  /** Where a sign or signal head stands, `[lon, lat]`. */
+  sign: number[];
+  walk_left: boolean;
+  walk_right: boolean;
+  /** OSM maps a stop sign on this street. */
+  osm_stop: boolean;
+}
+
+/**
+ * One junction shape with its OSM nodes and ways; `crossing` where at least three roads meet (the ones that may
+ * have traffic control), `signals` where OSM maps traffic lights. The fields after `structure` came later: an
+ * older engine leaves them out.
+ */
+export interface JunctionGeometry {
+  ring: number[];
+  nodes: number[];
+  ways: number[];
+  crossing: boolean;
+  signals: boolean;
+  structure?: Structure;
+  /** The sidewalk corners, drawn as pavement (rings). */
+  corners?: number[][];
+  approaches?: JunctionApproach[];
+  osm_control?: OsmControl;
+  /** OSM maps a zebra crossing here. */
+  osm_zebra?: boolean;
+}
+
 /** Lane and junction shapes (Rust `street_geometry::Geometry`); rings and paths are flat `[lon, lat, …]`. */
 export interface LaneGeometry {
   /** `structure` missing: ground. */
@@ -48,14 +93,7 @@ export interface LaneGeometry {
    * Junction shapes with their OSM nodes and ways; `crossing` where at least three roads meet (the ones
    * that may have traffic lights), `signals` where OSM maps traffic lights.
    */
-  junctions: {
-    ring: number[];
-    nodes: number[];
-    ways: number[];
-    crossing: boolean;
-    signals: boolean;
-    structure?: Structure;
-  }[];
+  junctions: JunctionGeometry[];
   lines: { kind: LineKind; layer: number; structure?: Structure; path: number[] }[];
   /** The lanes of each street way, left to right looking along the way. */
   roads: { way: number; lanes: LaneProfile[] }[];

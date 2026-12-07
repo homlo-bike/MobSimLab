@@ -157,6 +157,21 @@ function Reliability({ view }: { view: LineView }) {
   const lanes = view.bus_lane_m ?? 0;
   const delayMin = (view.traffic_delay_s ?? 0) / 60;
   const streets = (view.mixed_streets ?? []).filter((m) => m.name).slice(0, 4);
+  // Lights, stop signs and zebras on the circuit, and the wait they add to the running time.
+  const jw = view.junction_waits;
+  const junctionMin = (jw?.wait_s ?? 0) / 60;
+  const junctionParts = jw
+    ? (
+        [
+          ["street.junctionSignals", jw.signals],
+          ["street.junctionStops", jw.stops],
+          ["street.junctionAllWay", jw.all_way_stops],
+          ["street.junctionZebras", jw.zebras],
+        ] as const
+      )
+        .filter(([, n]) => n > 0)
+        .map(([key, n]) => t(key, { count: n }))
+    : [];
   // Route length over the straight distance between the end stops, per direction (circular and short lines have none).
   const stopName = (id: number | undefined) => view.points.find((p) => p.id === id)?.name ?? "";
   const directness = (view.directions ?? []).flatMap((d) =>
@@ -174,6 +189,12 @@ function Reliability({ view }: { view: LineView }) {
         {t("street.reliabilityFacts", { mixed: formatLength(mixed), lanes: formatLength(lanes) })}
         {delayMin >= 0.05 ? ` · ${t("street.reliabilityDelay", { min: delayMin.toFixed(1) })}` : ""}.
       </p>
+      {junctionParts.length > 0 && (
+        <p>
+          <b className="font-semibold">{t("street.junctionWaits")}:</b> {junctionParts.join(" · ")}
+          {junctionMin >= 0.05 ? ` · ${t("street.junctionWaitMin", { min: junctionMin.toFixed(1) })}` : ""}.
+        </p>
+      )}
       {mixed > 0 && (
         <p className="text-slate-600">
           {streets.length

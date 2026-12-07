@@ -128,6 +128,10 @@ export const roadTr = {
     "Bu çalıştırma sefer saatleri kaydedilmeden önce kaydedildi; araçlar hat rengini korur. Dakikliğe göre görmek için yeniden çalıştırın.",
   "road.step.streets": "Sokaklar yükleniyor: {of} harita karosundan {done} tanesi…",
   "road.note.junctionSetup": "Kavşaklar: {on} kavşağa trafik ışığı verildi, {off} kavşak ışıksız",
+  "road.note.stopSigns":
+    "Dur levhaları: {planner} kavşak iki yönlü veya her yönden dur olarak ayarlandı, {osm} OpenStreetMap’teki gibi",
+  "road.note.priorityCrossings":
+    "Öncelikli geçitler: otomobil ve otobüslerin saatte {people} yayaya yol verdiği {junctions} kavşak",
   "road.note.gateOffStreet": "Garaj {depot}: bir giriş, otobüsün kullanabileceği bir sokağın yakınında değil",
   "road.note.flatGround":
     "Zemin yükseklikleri yüklenmedi, bu yüzden bu çalıştırmada sokaklar düz: batarya tüketimi yokuşları ve inişleri hesaba katmıyor.",

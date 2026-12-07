@@ -694,7 +694,14 @@
     "analysis.suggest_transfer_weight": "Suggerimenti di linee: quanto conta uno spostamento con un cambio rispetto a uno diretto",
     "analysis.suggest_min_trips_per_bus_hour": "Suggerimenti di linee: spostamenti minimi per ora-autobus perché una linea abbozzata sia disegnata",
     "analysis.suggest_trips_per_person": "Suggerimenti di linee senza simulazione della domanda: spostamenti motorizzati di un residente per giorno feriale",
-    "analysis.suggest_reach_m": "Suggerimenti di linee senza simulazione della domanda: distanza in cui gli spostamenti tra due luoghi scendono a circa un terzo"
+    "analysis.suggest_reach_m": "Suggerimenti di linee senza simulazione della domanda: distanza in cui gli spostamenti tra due luoghi scendono a circa un terzo",
+    "road.crossing_pedestrians_per_hour": "Simulazione stradale: persone all’ora che attraversano gli attraversamenti di un incrocio dove i pedoni hanno la precedenza",
+    "street.junction_wait_signals_s": "Attesa prevista di un autobus a un semaforo, per incrocio attraversato",
+    "street.junction_wait_stop_s": "Attesa prevista di un autobus a un segnale di STOP arrivando da una strada secondaria di un incrocio con stop",
+    "street.junction_wait_all_way_stop_s": "Attesa prevista di un autobus a uno stop in tutte le direzioni",
+    "street.junction_wait_zebra_s": "Tempo che un autobus perde rallentando davanti a un attraversamento pedonale dove i pedoni hanno la precedenza",
+    "street.zebra_person_hold_s": "Per quanto tempo una persona sulle strisce trattiene un autobus",
+    "street.mixed_traffic_signal_share": "Quota del ritardo nel traffico di una strada principale dovuta all’attesa ai semafori"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",
@@ -778,6 +785,7 @@
     "kg CO2e per vehicle-km": "kg CO2e per veicolo-km",
     "boardings per route-km a day": "salite per km di linea al giorno",
     "boardings per vehicle a day": "salite per veicolo in servizio al giorno",
-    "trips/bus-hour": "spostamenti/ora-autobus"
+    "trips/bus-hour": "spostamenti/ora-autobus",
+    "people/h": "pers./h"
   }
 }

@@ -30,6 +30,8 @@
 //! Data © OpenStreetMap contributors, ODbL. Geometry: osm2streets (Apache-2.0).
 #![warn(missing_docs)]
 
+pub mod junction;
+
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fmt::Write as _;
 
@@ -154,6 +156,14 @@ pub struct JunctionShape {
     /// A bridge or tunnel when every road that meets here is one (the junction of two ramps on a
     /// flyover); else ground.
     pub structure: Structure,
+    /// The sidewalk corners, drawn as pavement over the junction (rings, `[lon, lat, …]`).
+    pub corners: Vec<Vec<f64>>,
+    /// The streets that meet here, with the shapes of every control type (stop lines, crossings, signs).
+    pub approaches: Vec<junction::Approach>,
+    /// The traffic control OpenStreetMap maps here.
+    pub osm_control: junction::Control,
+    /// Whether OpenStreetMap maps a zebra (pedestrian priority) crossing here.
+    pub osm_zebra: bool,
 }
 
 /// One marking line.
@@ -247,7 +257,7 @@ pub fn build(
         .collect();
     apply_setup_lanes(&mut net, &tags, &custom);
     net.apply_transformations(Transformation::standard_for_clipped_areas(), &mut timer);
-    Ok(shapes(&net, &tags, &custom))
+    Ok(shapes(&net, &tags, &custom, &junction::Index::new(&data)))
 }
 
 /// Purpose: a bus lane set up on a street keeps its traffic lanes, as the street setup panel counts them
@@ -645,6 +655,7 @@ fn shapes(
     net: &StreetNetwork,
     tags: &HashMap<i64, Tags>,
     custom: &HashMap<i64, Vec<CustomLane>>,
+    index: &junction::Index,
 ) -> Geometry {
     let mut out = Geometry {
         driving_side: match net.config.driving_side {
@@ -757,23 +768,45 @@ fn shapes(
             Some(&k) if kinds.iter().all(|&x| x == k) => k,
             _ => Structure::Ground,
         };
+        let nodes: Vec<i64> = i.osm_ids.iter().map(|n| n.0).collect();
+        let ways: Vec<i64> = {
+            let mut w: Vec<i64> = i
+                .roads
+                .iter()
+                .filter_map(|r| net.roads.get(r))
+                .flat_map(|r| r.osm_ids.iter().map(|id| id.0))
+                .collect();
+            w.sort_unstable();
+            w.dedup();
+            w
+        };
+        let signals = i.control == IntersectionControl::Signalled;
+        let mapped = junction::mapped(index, &nodes, &ways);
+        let approaches = junction::approaches(net, i, &mapped.stops, |p| flat(net, p));
+        let stopped = approaches.iter().filter(|a| a.osm_stop).count();
+        let osm_control = if signals {
+            junction::Control::Signals
+        } else if mapped.all_way || (stopped >= 3 && stopped == approaches.len()) {
+            junction::Control::AllWayStop
+        } else if stopped > 0 {
+            junction::Control::TwoWayStop
+        } else {
+            junction::Control::None
+        };
         out.junctions.push(JunctionShape {
             ring: flat(net, i.polygon.get_outer_ring().points()),
-            nodes: i.osm_ids.iter().map(|n| n.0).collect(),
-            ways: {
-                let mut w: Vec<i64> = i
-                    .roads
-                    .iter()
-                    .filter_map(|r| net.roads.get(r))
-                    .flat_map(|r| r.osm_ids.iter().map(|id| id.0))
-                    .collect();
-                w.sort_unstable();
-                w.dedup();
-                w
-            },
+            nodes,
+            ways,
             crossing: i.kind == IntersectionKind::Intersection,
-            signals: i.control == IntersectionControl::Signalled,
+            signals,
             structure,
+            corners: junction::sidewalk_corners(net, i)
+                .iter()
+                .map(|r| flat(net, r.points()))
+                .collect(),
+            approaches,
+            osm_control,
+            osm_zebra: mapped.zebra,
         });
     }
     out

@@ -161,9 +161,21 @@ export const roadScenario = z.object({
       }),
     )
     .max(100_000),
-  /** The GIS tab's junction setups: traffic lights given (`signals: true`) or taken away, by OSM nodes. */
+  /**
+   * The GIS tab's junction setups, by OSM nodes: traffic lights given (`signals: true`) or taken away, the control
+   * (lights, two-way stop, all-way stop, none; unset: as OSM maps it) and a two-way stop's main road (OSM ways).
+   */
   junctions: z
-    .array(z.object({ nodes: z.array(z.number().int()).min(1).max(50), signals: z.boolean() }))
+    .array(
+      z.object({
+        nodes: z.array(z.number().int()).min(1).max(50),
+        signals: z.boolean().optional(),
+        control: z.enum(["signals", "two_way_stop", "all_way_stop", "none"]).optional(),
+        main: z.array(z.number().int()).max(50).optional(),
+        priority_crossings: z.boolean().optional(),
+        pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
+      }),
+    )
     .max(50_000)
     .optional(),
   traffic: z.object({
@@ -182,6 +194,8 @@ export const roadScenario = z.object({
   }),
   /** Charging power of a trolleybus under its wires, kW (`street.trolley_wire_charge_kw`). */
   trolley_charge_kw: z.number().min(0).max(1000),
+  /** People per hour across a priority crossing junction without its own number (`road.crossing_pedestrians_per_hour`). */
+  crossing_pedestrians_per_hour: z.number().min(0).max(5000).optional(),
   /**
    * SUMO's emission class of the background cars (`street.car_emission_class`, with the model's prefix), for
    * the cars' fuel use and exhaust per street. Absent: the worker's default.

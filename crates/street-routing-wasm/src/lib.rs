@@ -18,8 +18,9 @@ use street_routing::walk::{
     SpacingRequest, StopPoint, SuggestRequest, WalkGraph, WalkSettings,
 };
 use street_routing::{
-    apply_setups, parse_osm_xml, DelayShares, Mode, RoadGraph, RoutingRules, StreetSetup,
-    VehicleProfile,
+    apply_setups,
+    junctions::{apply_junction_setups, JunctionSetup},
+    parse_osm_xml, DelayShares, Mode, RoadGraph, RoutingRules, StreetSetup, VehicleProfile,
 };
 use wasm_bindgen::prelude::*;
 
@@ -52,6 +53,8 @@ pub struct StreetLineEditor {
     line: StreetLine,
     setups: Vec<StreetSetup>,
     delays: DelayShares,
+    /// The planner's junction setups from the GIS tab: lights, stop signs, priority crossings.
+    junctions: Vec<JunctionSetup>,
     /// Language of the street names (`name:<lang>`); empty: the local `name`.
     language: String,
 }
@@ -75,6 +78,7 @@ impl StreetLineEditor {
             closed: HashMap::new(),
             setups: Vec::new(),
             delays: DelayShares::default(),
+            junctions: Vec::new(),
             language: String::new(),
             line: StreetLine::new(
                 VehicleProfile::default_for(Mode::Bus),
@@ -100,11 +104,12 @@ impl StreetLineEditor {
     /// Purpose: rebuild the road network from all streets added so far and re-route the line.
     /// Output: the view, or an error when no street usable by buses has been loaded yet.
     pub fn rebuild(&mut self) -> Result<String, JsValue> {
-        let g = if self.setups.is_empty() {
+        let g = if self.setups.is_empty() && self.junctions.is_empty() {
             RoadGraph::from_osm_with_delays(&self.data, self.proj, &self.delays)
         } else {
             let mut data = self.data.clone();
             apply_setups(&mut data, &self.setups);
+            apply_junction_setups(&mut data, &self.junctions);
             RoadGraph::from_osm_with_delays(&data, self.proj, &self.delays)
         }
         .map_err(|e| js_error(&e))?;
@@ -128,6 +133,26 @@ impl StreetLineEditor {
         if self.graph.is_some() {
             return self.rebuild();
         }
+        Ok(self.view())
+    }
+
+    /// Purpose: set the planner's junction setups from the GIS tab (JSON list of `JunctionSetup`):
+    /// traffic lights, stop signs and priority crossings, whose expected waits go into running times.
+    /// Output: the view, re-routed when a network is loaded. Side effects: every later rebuild applies them.
+    pub fn set_junctions(&mut self, json: &str) -> Result<String, JsValue> {
+        self.junctions = serde_json::from_str(json).map_err(|e| JsError::new(&e.to_string()))?;
+        if self.graph.is_some() {
+            return self.rebuild();
+        }
+        Ok(self.view())
+    }
+
+    /// Purpose: set the expected waits at junctions (JSON `JunctionWaits`: `signals_s`, `stop_s`,
+    /// `all_way_stop_s`, `zebra_s`, `zebra_person_s`, `people_per_hour`; missing values take the
+    /// library's). Output: the view with the running times worked out again.
+    pub fn set_junction_waits(&mut self, json: &str) -> Result<String, JsValue> {
+        self.line.junction_waits =
+            serde_json::from_str(json).map_err(|e| JsError::new(&e.to_string()))?;
         Ok(self.view())
     }
 
@@ -341,7 +366,7 @@ impl StreetLineEditor {
                 }
                 serde_json::to_string(&v).unwrap_or_default()
             }
-            None => r#"{"points":[],"legs":[],"directions":[],"station_groups":[],"depot":null,"depot_trips":[],"issues":[],"length_m":0,"time_s":0,"traffic_delay_s":0,"mixed_traffic_m":0,"bus_lane_m":0,"mixed_streets":[],"level_crossings":[],"crossing_wait_s":0}"#.to_string(),
+            None => r#"{"points":[],"legs":[],"directions":[],"station_groups":[],"depot":null,"depot_trips":[],"issues":[],"length_m":0,"time_s":0,"traffic_delay_s":0,"mixed_traffic_m":0,"bus_lane_m":0,"mixed_streets":[],"level_crossings":[],"crossing_wait_s":0,"junction_waits":{"signals":0,"stops":0,"all_way_stops":0,"zebras":0,"wait_s":0}}"#.to_string(),
         }
     }
 }

@@ -13,6 +13,8 @@
 //!   separation, tram share) as tag overrides, and the delay buses lose in main-road traffic.
 //! - [`closures`]: what the street setups close to buses, so the line tool can say where a line
 //!   goes round a street or a stop moved off one.
+//! - [`junctions`]: expected waits of a bus at traffic lights, stop signs and zebra crossings, added to
+//!   running times, with the planner's junction setups from the GIS tab.
 //! - [`walk`]: pedestrian graph, walk coverage (the 15-minute walk rule, SDG 11.2.1) and stop
 //!   spacing (ADR-0035).
 //!
@@ -25,6 +27,7 @@ pub mod closures;
 pub mod crossings;
 pub mod geo;
 pub mod graph;
+pub mod junctions;
 pub mod line;
 pub mod osm;
 pub mod profile;

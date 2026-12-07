@@ -18,9 +18,11 @@ import os
 import signal
 import subprocess  # noqa: S404 (runs SUMO's own netconvert with fixed arguments)
 import time
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
 from typing import Any
+from xml.etree import ElementTree  # noqa: S405 (SUMO's own network files)
+from xml.sax.saxutils import quoteattr
 
 from mobsim_worker.jobs.road.messages import Msg, msg
 
@@ -158,6 +160,7 @@ def netconvert(
     keep: Sequence[str] = (),
     should_stop: Callable[[], bool] | None = None,
     elevation: bool = False,
+    node_types: Mapping[int, str] | None = None,
 ) -> list[str]:
     """Build the SUMO network from the OSM file.
 
@@ -170,6 +173,8 @@ def netconvert(
         should_stop: Ends netconvert when it says yes (``Stopped``).
         elevation: Read the nodes' ``ele`` tags as ground heights, so streets have their slopes (battery
             and trolleybus energy climb and regenerate on them); every node must then have one.
+        node_types: SUMO junction type by OSM node (``priority_stop``, ``allway_stop``;
+            ``osm.junction_controls``). Joined junctions take the type their nodes share.
 
     Returns:
         netconvert's warnings (the first few, for the run's notes).
@@ -209,8 +214,279 @@ def netconvert(
         with open(keep_file, "w", encoding="utf-8") as f:
             f.write("\n".join(keep))
         args += ["--geometry.remove.keep-edges.input-file", keep_file]
+    if node_types:
+        nod_file = os.path.join(cwd, "controls.nod.xml")
+        with open(nod_file, "w", encoding="utf-8") as f:
+            f.write("<nodes>\n")
+            for n, t in sorted(node_types.items()):
+                f.write(f"    <node id={quoteattr(str(int(n)))} type={quoteattr(t)}/>\n")
+            f.write("</nodes>\n")
+        args += ["--node-files", nod_file]
     out = run_tool(args, cwd, should_stop=should_stop)
     return [ln for ln in out.splitlines() if ln.startswith("Warning")][:20]
+
+
+def set_main_roads(
+    net_file: str,
+    cwd: str,
+    left_hand: bool,
+    mains: Sequence[tuple[Sequence[int], Sequence[int]]],
+    should_stop: Callable[[], bool] | None = None,
+) -> int:
+    """Give the main road of each two-way stop priority over its minor streets, where netconvert did not.
+
+    netconvert ranks the streets at a junction by their class. The planner may make a smaller street the
+    main road (``JunctionSetup.main``), and OSM may map stop signs on the bigger one. Here the main road's
+    edges at the junction are raised one priority above every other edge there, and the network is built
+    again from itself (``netconvert -s``). Junctions already right are left alone.
+
+    Args:
+        net_file: The network, rewritten in place when anything changes.
+        cwd: Working folder.
+        left_hand: Traffic drives on the left.
+        mains: Per junction, its OSM nodes and the OSM ways of its main road.
+        should_stop: Ends netconvert when it says yes (``Stopped``).
+
+    Returns:
+        How many junctions got their main road changed.
+    """
+    if not mains:
+        return 0
+    import sumolib  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.osm import way_of_edge  # noqa: PLC0415
+
+    net = sumolib.net.readNet(net_file, withInternal=False)
+    by_osm = _nodes_by_osm(net)
+    priority: dict[str, int] = {}
+    changed = 0
+    for nodes, ways in mains:
+        node = next((by_osm[str(n)] for n in nodes if str(n) in by_osm), None)
+        if node is None:
+            continue
+        edges = list(node.getIncoming()) + list(node.getOutgoing())
+        main = [e for e in edges if way_of_edge(e.getID()) in set(ways)]
+        rest = [e for e in edges if e not in main]
+        if not main or not rest:
+            continue
+        prio = {e.getID(): priority.get(e.getID(), int(e.getPriority())) for e in edges}
+        if min(prio[e.getID()] for e in main) > max(prio[e.getID()] for e in rest):
+            continue
+        top = max(prio.values()) + 1
+        for e in main:
+            priority[e.getID()] = top
+        changed += 1
+    if not priority:
+        return 0
+    edg_file = os.path.join(cwd, "main-roads.edg.xml")
+    with open(edg_file, "w", encoding="utf-8") as f:
+        f.write("<edges>\n")
+        for eid, pr in sorted(priority.items()):
+            f.write(f"    <edge id={quoteattr(eid)} priority={quoteattr(str(pr))}/>\n")
+        f.write("</edges>\n")
+    out_file = os.path.join(cwd, "main-roads.net.xml")
+    args = [sumo_binary("netconvert"), "-s", net_file, "-e", edg_file, "-o", out_file]
+    if left_hand:
+        args.append("--lefthand")
+    run_tool(args, cwd, should_stop=should_stop)
+    os.replace(out_file, net_file)
+    return changed
+
+
+def _nodes_by_osm(net: Any) -> dict[str, Any]:
+    """The network's junctions by OSM node id (a joined ``cluster_a_b`` under each of its nodes)."""
+    by_osm: dict[str, Any] = {}
+    for node in net.getNodes():
+        nid = node.getID()
+        parts = nid[len("cluster_") :].split("_") if nid.startswith("cluster_") else [nid]
+        for p in parts:
+            by_osm[p] = node
+    return by_osm
+
+
+#: Width of the sidewalks given to the streets at a priority crossing, m.
+CROSSING_SIDEWALK_M = 2.0
+
+
+@dataclass
+class PriorityCrossingsBuilt:
+    """What ``add_priority_crossings`` built.
+
+    ``junctions``: how many junctions got crossings. ``walks``: the people to run across them.
+    ``vehicle_states``: the link state each link at those junctions had among vehicles alone, by
+    ``(from lane, to lane)``: a crossing where people go first makes every link there give way (``m``), but
+    between the cars the main road still goes first (for ``traffic.approach_capacity``).
+    """
+
+    junctions: int = 0
+    walks: list[CrossingWalk] = field(default_factory=list)
+    vehicle_states: dict[tuple[str, str], str] = field(default_factory=dict)
+
+
+def _vehicle_links(node: Any) -> dict[tuple[str, str, int], Any]:
+    """The links of vehicles through a junction, by from edge, to edge and their order between the two."""
+    out: dict[tuple[str, str, int], Any] = {}
+    for e in node.getIncoming():
+        if e.getFunction() != "":
+            continue
+        for to, conns in e.getOutgoing().items():
+            vehicle = [c for c in conns if c.getFromLane().getPermissions() != {"pedestrian"}]
+            vehicle.sort(key=lambda c: (c.getFromLane().getIndex(), c.getToLane().getIndex()))
+            for k, c in enumerate(vehicle):
+                out[(e.getID(), to.getID(), k)] = c
+    return out
+
+
+@dataclass
+class CrossingWalk:
+    """People walking across one street at a priority crossing: from one sidewalk to the other."""
+
+    id: str
+    from_edge: str
+    to_edge: str
+    depart_pos: float
+    arrival_pos: float
+    per_hour: float
+
+
+def add_priority_crossings(
+    net_file: str,
+    cwd: str,
+    left_hand: bool,
+    junctions: Sequence[tuple[Sequence[int], float]],
+    should_stop: Callable[[], bool] | None = None,
+) -> PriorityCrossingsBuilt:
+    """Give junctions crossings where people on foot go first, and the walks of the people using them.
+
+    Every street at such a junction gets a sidewalk and a priority crossing over it (``<crossing
+    priority="true">``), and the network is built again from itself (``netconvert -s``). Cars and buses then
+    give way to anyone on the crossing. Junctions with traffic lights are left out: people cross there on
+    their green. The people at a junction are shared out over its two-way streets; half walk each way.
+
+    Args:
+        net_file: The network, rewritten in place when anything changes.
+        cwd: Working folder.
+        left_hand: Traffic drives on the left.
+        junctions: Per junction, its OSM nodes and people per hour across all its crossings.
+        should_stop: Ends netconvert when it says yes (``Stopped``).
+
+    Returns:
+        How many junctions got crossings, the walks to run (``write_crossing_walks``) and the links' states
+        among vehicles.
+    """
+    if not junctions:
+        return PriorityCrossingsBuilt()
+    import sumolib  # noqa: PLC0415
+
+    net = sumolib.net.readNet(net_file, withInternal=False)
+    by_osm = _nodes_by_osm(net)
+    rates: dict[str, float] = {}
+    sidewalks: set[str] = set()
+    crossings: list[tuple[str, list[str]]] = []
+    for nodes, rate in junctions:
+        node = next((by_osm[str(n)] for n in nodes if str(n) in by_osm), None)
+        if node is None or node.getID() in rates or node.getType().startswith("traffic_light"):
+            continue
+        arms: dict[str, list[Any]] = {}
+        for e in list(node.getIncoming()) + list(node.getOutgoing()):
+            if e.getFunction() != "" or not (e.allows("passenger") or e.allows("bus")):
+                continue
+            other = e.getFromNode() if e.getToNode() is node else e.getToNode()
+            if other is node:
+                continue
+            arms.setdefault(other.getID(), []).append(e)
+        if len(arms) < 2:
+            continue
+        rates[node.getID()] = rate
+        for edges in arms.values():
+            for e in edges:
+                if not any(ln.getPermissions() == {"pedestrian"} for ln in e.getLanes()):
+                    sidewalks.add(e.getID())
+            crossings.append((node.getID(), sorted(e.getID() for e in edges)))
+    if not crossings:
+        return PriorityCrossingsBuilt()
+    before = {
+        (nid, *key): str(c.getState()) for nid in rates for key, c in _vehicle_links(net.getNode(nid)).items()
+    }
+    edg_file = os.path.join(cwd, "crossings.edg.xml")
+    with open(edg_file, "w", encoding="utf-8") as f:
+        f.write("<edges>\n")
+        for eid in sorted(sidewalks):
+            f.write(f"    <edge id={quoteattr(eid)} sidewalkWidth={quoteattr(str(CROSSING_SIDEWALK_M))}/>\n")
+        f.write("</edges>\n")
+    con_file = os.path.join(cwd, "crossings.con.xml")
+    with open(con_file, "w", encoding="utf-8") as f:
+        f.write("<connections>\n")
+        for nid, edges in crossings:
+            crossed = quoteattr(" ".join(edges))
+            f.write(f'    <crossing node={quoteattr(nid)} edges={crossed} priority="true"/>\n')
+        f.write("</connections>\n")
+    out_file = os.path.join(cwd, "crossings.net.xml")
+    args = [sumo_binary("netconvert"), "-s", net_file, "-e", edg_file, "-x", con_file, "-o", out_file]
+    if left_hand:
+        args.append("--lefthand")
+    run_tool(args, cwd, should_stop=should_stop)
+    os.replace(out_file, net_file)
+    built = sumolib.net.readNet(net_file, withInternal=False)
+    states: dict[tuple[str, str], str] = {}
+    for nid in rates:
+        for (frm, to, k), c in _vehicle_links(built.getNode(nid)).items():
+            state = before.get((nid, frm, to, k))
+            if state is not None:
+                states[(c.getFromLane().getID(), c.getToLane().getID())] = state
+    return PriorityCrossingsBuilt(len(rates), _crossing_walks(net_file, rates), states)
+
+
+def _crossing_walks(net_file: str, rates: Mapping[str, float]) -> list[CrossingWalk]:
+    """The walks across the priority crossings netconvert built at the given junctions (people per hour)."""
+    import sumolib  # noqa: PLC0415
+
+    net = sumolib.net.readNet(net_file, withInternal=False)
+    built: dict[str, list[set[str]]] = {}
+    for _, el in ElementTree.iterparse(net_file):  # noqa: S314 (the network netconvert wrote for this run)
+        if el.tag != "edge":
+            continue
+        eid = el.get("id", "")
+        if el.get("function") == "crossing" and eid.startswith(":"):
+            nid = eid[1 : eid.rfind("_c")]
+            if nid in rates:
+                built.setdefault(nid, []).append(set(el.get("crossingEdges", "").split()))
+        el.clear()
+    walks: list[CrossingWalk] = []
+    for nid, sets in sorted(built.items()):
+        node = net.getNode(nid)
+        pairs: list[tuple[Any, Any]] = []
+        for edges in sets:
+            ins = [e for e in node.getIncoming() if e.getID() in edges]
+            outs = [e for e in node.getOutgoing() if e.getID() in edges]
+            if ins and outs:
+                pairs.append((outs[0], ins[0]))
+        if not pairs or rates[nid] <= 0:
+            continue
+        each = rates[nid] / len(pairs) / 2.0
+        for k, (out, inc) in enumerate(pairs):
+            near_out = min(1.0, out.getLength() / 2.0)
+            near_in = max(0.0, inc.getLength() - min(1.0, inc.getLength() / 2.0))
+            walks.append(CrossingWalk(f"x{nid}_{k}a", out.getID(), inc.getID(), near_out, near_in, each))
+            walks.append(CrossingWalk(f"x{nid}_{k}b", inc.getID(), out.getID(), near_in, near_out, each))
+    return walks
+
+
+def write_crossing_walks(walks: Sequence[CrossingWalk], begin: float, end: float, path: str) -> None:
+    """Write the people crossing at priority crossings as SUMO person flows, arriving at random."""
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("<routes>\n")
+        for w in walks:
+            if w.per_hour <= 0:
+                continue
+            f.write(
+                f'    <personFlow id={quoteattr(w.id)} begin="{begin:.1f}" end="{end:.1f}" '
+                f'period="exp({w.per_hour / 3600.0:.6f})" departPos="{w.depart_pos:.2f}">\n'
+                f"        <walk from={quoteattr(w.from_edge)} to={quoteattr(w.to_edge)} "
+                f'arrivalPos="{w.arrival_pos:.2f}"/>\n'
+                "    </personFlow>\n"
+            )
+        f.write("</routes>\n")
 
 
 def densify(coords: Sequence[LonLat], step_m: float = DENSIFY_M) -> list[LonLat]:
@@ -291,7 +567,14 @@ class RoadNet:
         self._sumolib = sumolib
         self._paths: dict[tuple[str, str], tuple[str, ...] | None] = {}
         self._junctions: dict[tuple[int, int], list[Any]] | None = None
+        #: Link states among vehicles alone where they differ from the network's (priority crossings).
+        self.vehicle_states: dict[tuple[str, str], str] = {}
         _keep_allowed_outgoing(self.net)
+
+    def vehicle_state(self, c: Any) -> str:
+        """The state of a link among vehicles: who goes first between cars, leaving out people crossing."""
+        key = (c.getFromLane().getID(), c.getToLane().getID())
+        return self.vehicle_states.get(key) or str(c.getState())
 
     def xy(self, p: LonLat) -> tuple[float, float]:
         """Return network coordinates of a point."""

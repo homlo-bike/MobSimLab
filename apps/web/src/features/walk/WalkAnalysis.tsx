@@ -58,7 +58,7 @@ interface Props {
   streetLines: StreetLinesDoc | null;
   railway: Network | null;
   /** The planner's junction setup: signalised crossings add `walk.crossing_delay_s` where lights are set. */
-  junctions?: readonly JunctionSignals[];
+  junctions?: readonly { nodes: number[]; signals?: boolean }[];
   /** Project preferences: `analysis.walk_rule_minutes`, `demand.walk_speed_kmh`, `walk.crossing_delay_s`. */
   preferences?: Record<string, number>;
   /** The project's saved results: the coverage and the stop spacing show on opening, each new one replaces them. */
@@ -73,7 +73,7 @@ interface Props {
   fetchHeights?: HeightFetcher;
 }
 
-const NO_JUNCTIONS: readonly JunctionSignals[] = [];
+const NO_JUNCTIONS: readonly { nodes: number[]; signals?: boolean }[] = [];
 
 /** Gaps listed and drawn. */
 const GAPS = 10;
@@ -189,7 +189,10 @@ export function WalkAnalysis({
 
   // What the coverage and the spacing are worked out from: the lines and stations, the walk settings, the
   // walk rule and the lights set at junctions. Saved results worked out from other inputs are out of date.
-  const lights = junctions.map((j) => `${[...j.nodes].sort((a, b) => a - b).join(",")}:${j.signals}`).sort();
+  const lights = junctions
+    .filter((j) => typeof j.signals === "boolean")
+    .map((j) => `${[...j.nodes].sort((a, b) => a - b).join(",")}:${j.signals}`)
+    .sort();
   const linesKey = useMemo(() => hashText(`${streetKey}\n${railKey}`), [streetKey, railKey]);
   const limitNow = Math.min(MAX_MINUTES, Math.max(MIN_MINUTES, Math.round(minutes)));
   const coverageInputs = inputKey({
@@ -370,7 +373,11 @@ export function WalkAnalysis({
         await Promise.all(Array.from({ length: Math.min(TILE_FETCHES, tiles.length) }, worker));
         if (!alive()) return e.dispose();
         for (const xml of osm) await e.addOsm(xml);
-        await e.setJunctions(junctions.map((j) => ({ nodes: [...j.nodes], signals: j.signals })));
+        await e.setJunctions(
+          junctions.flatMap((j): JunctionSignals[] =>
+            typeof j.signals === "boolean" ? [{ nodes: [...j.nodes], signals: j.signals }] : [],
+          ),
+        );
         await e.build();
         if (!alive()) return e.dispose();
       } catch (err) {

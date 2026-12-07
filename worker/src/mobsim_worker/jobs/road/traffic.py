@@ -275,11 +275,11 @@ def approach_capacity(net: RoadNet, rates: Mapping[str, float]) -> dict[str, flo
                     )
                     total += share * min(SATURATION_VPH, gap_capacity(foes))
             return total
-        state = str(c.getState())
+        state = net.vehicle_state(c)
         if state in ("M", "O"):
             return SATURATION_VPH
         if state in ("m", "s", "o"):
-            major = sum(rates[o] for o in others if any(str(x.getState()) == "M" for _, x in links[o]))
+            major = sum(rates[o] for o in others if any(net.vehicle_state(x) == "M" for _, x in links[o]))
             return min(SATURATION_VPH, gap_capacity(major))
         return EQUAL_JUNCTION_VPH / max(1, len(by_node[node]))
 

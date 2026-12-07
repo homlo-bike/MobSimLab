@@ -2484,6 +2484,54 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.1 | 0.25 | 0.5 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Buses and trams in the general traffic of a main road lose time in queues at signals and in jams; at peak, urban bus speeds in mixed traffic are commonly 20–50 % below those in a reserved lane (TCQSM bus running speed and lane type adjustments; HCM urban street speeds). The central 25 % is a planning value until the simulation measures it; set a bus or tram lane in the GIS tab to remove it. |
 
+### Expected wait of a bus at traffic lights, per junction passed
+
+`street.junction_wait_signals_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 10 | 20 | 35 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | HCM uniform signal delay, half the cycle times the red share squared over (1 − flow ratio × green share): a 90 s cycle with 45 % green at 70 % saturation gives about 20 s. Short cycles or a long green for the bus's street wait less; long cycles more. Street line timetables add it at every junction with lights the line passes. |
+
+### Expected wait of a bus at a STOP sign coming from a side street of a two-way stop
+
+`street.junction_wait_stop_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 6 | 10 | 20 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Stopping, looking and pulling away, plus a short wait for a gap in the main road's traffic: HCM two-way stop control delay is up to 10 s at level of service A and 10–15 s at B. A bus on the main road does not stop. |
+
+### Expected wait of a bus at an all-way stop
+
+`street.junction_wait_all_way_stop_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 5 | 8 | 15 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Every vehicle stops and goes in turn: HCM all-way stop control delay is up to 10 s at level of service A; busy junctions wait longer. |
+
+### Time a bus loses slowing down for a zebra crossing where people on foot go first
+
+`street.junction_wait_zebra_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 3 | 6 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A driver slows to see whether anyone is about to step onto the crossing; the people actually on it are counted separately (street.zebra_person_hold_s). |
+
+### How long one person on a zebra crossing holds up a bus
+
+`street.zebra_person_hold_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 4 | 6 | 10 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Crossing one or two lanes, about 7 m, at about 1.2 m/s takes about 6 s. With people arriving at random, a bus finds the crossing held a share people × hold / 3600 of the time and then waits half a hold; the people per hour are road.crossing_pedestrians_per_hour or the junction's own number. |
+
+### Share of the delay in a main road's traffic that is waiting at traffic lights
+
+`street.mixed_traffic_signal_share` · unit: share · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.25 | 0.4 | 0.6 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Street line timetables count the wait at each junction with lights on its own (street.junction_wait_signals_s), so this share of street.mixed_traffic_delay_share is taken out of their traffic delay, and the lights are not counted twice. TCQSM attributes a large part of bus delay in mixed traffic to signals; 40 % is a planning value. |
+
 ### Extra running time in a painted (not separated) bus or tram lane (share of the free-flow time)
 
 `street.bus_lane_delay_share` · unit: share · used by: street line running times and reliability check, tram street running reliability, GIS tab street setup
@@ -2595,6 +2643,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 60 | 120 | 200 | educated-guess | unverified | [uitp-trolleybus-tco](#src-uitp-trolleybus-tco), [mobsimlab-derivation](#src-mobsimlab-derivation) | In-motion charging trolleybuses recharge their traction battery from the wires at roughly 50–200 kW on top of the power for driving; the road simulation gives this power to the battery on every street with a trolleybus wire (OSM trolley_wire). |
+
+### Road simulation: people walking across a priority crossing per hour, at each junction where people go first
+
+`road.crossing_pedestrians_per_hour` · unit: people/h · used by: road simulation priority crossings
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 30 | 90 | 300 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A zebra crossing on a town street sees from a few dozen to several hundred people an hour; 90 is a quiet high street. Cars and buses stop for each of them, so a few hundred an hour slow the road noticeably. The planner can set the number per junction. |
 
 ### Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires
 

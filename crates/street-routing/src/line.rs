@@ -7,6 +7,7 @@
 use crate::crossings::{passes, CrossingWait, LevelCrossing};
 use crate::geo::dist;
 use crate::graph::RoadGraph;
+use crate::junctions::{path_waits, JunctionWaitView, JunctionWaits};
 use crate::profile::{RoutingRules, TrafficSide, VehicleProfile};
 use crate::router::{route, Anchor, Path, SearchOptions};
 use engine_msg::{msg, Msg};
@@ -137,6 +138,8 @@ pub struct StreetLine {
     pub legs_routed: usize,
     /// Level crossings with railways, with the expected wait at each ([`crate::crossings`]).
     pub level_crossings: Vec<LevelCrossing>,
+    /// Expected waits at junctions by their control ([`crate::junctions`]).
+    pub junction_waits: JunctionWaits,
     /// Quickest time between two anchors, by (from arc, from t, to arc, to t). Valid for one road graph
     /// and vehicle: cleared when either changes.
     leg_costs: RefCell<HashMap<(u32, u64, u32, u64), f64>>,
@@ -196,6 +199,8 @@ pub struct LegView {
     pub crossing_wait_s: f64,
     /// Level crossings this leg passes.
     pub level_crossings: Vec<LegCrossingView>,
+    /// Waits at junctions on this leg (lights, stop signs, zebras); their `wait_s` is part of `time_s`.
+    pub junction_waits: JunctionWaitView,
     /// Of `time_s`, the expected delay in main-road traffic, s.
     pub traffic_delay_s: f64,
     /// Length on main roads in the general traffic (no bus lane), m.
@@ -303,10 +308,12 @@ pub struct DepotTripView {
     pub coords: Vec<[f64; 2]>,
     /// Length in metres.
     pub length_m: f64,
-    /// Running time in seconds, with the expected wait at level crossings.
+    /// Running time in seconds, with the expected wait at level crossings and junctions.
     pub time_s: f64,
     /// Expected wait at level crossings, s (part of `time_s`).
     pub crossing_wait_s: f64,
+    /// Waits at junctions; their `wait_s` is part of `time_s`.
+    pub junction_waits: JunctionWaitView,
     /// Problem level.
     pub status: Status,
     /// Explanation, in English.
@@ -342,6 +349,8 @@ pub struct LineView {
     pub level_crossings: Vec<LineCrossingView>,
     /// Expected wait at level crossings per circuit, s (part of `time_s`).
     pub crossing_wait_s: f64,
+    /// Waits at junctions per circuit (lights, stop signs, zebras); their `wait_s` is part of `time_s`.
+    pub junction_waits: JunctionWaitView,
     /// Of `time_s`, the expected delay in main-road traffic over the circuit, s.
     pub traffic_delay_s: f64,
     /// Circuit length on main roads in the general traffic, m.
@@ -379,6 +388,7 @@ impl StreetLine {
             next_id: 1,
             legs_routed: 0,
             level_crossings: Vec::new(),
+            junction_waits: JunctionWaits::default(),
             leg_costs: RefCell::new(HashMap::new()),
         }
     }
@@ -1117,6 +1127,7 @@ impl StreetLine {
             length_m: 0.0,
             time_s: 0.0,
             crossing_wait_s: 0.0,
+            junction_waits: JunctionWaitView::default(),
             status: Status::Error,
             message: Some(m.english()),
             message_msg: Some(m),
@@ -1163,13 +1174,15 @@ impl StreetLine {
                     .iter()
                     .map(|lc| passes(g, &p, lc) as f64 * lc.wait.wait_s)
                     .sum();
+                let junction_waits = path_waits(g, &p, &self.junction_waits);
                 DepotTripView {
                     kind,
                     stop: stop.id,
                     coords: to_lonlat(g, &p.xy),
                     length_m: p.length_m,
-                    time_s: p.time_s + wait,
+                    time_s: p.time_s + wait + junction_waits.wait_s,
                     crossing_wait_s: wait,
+                    junction_waits,
                     status: Status::Ok,
                     message: None,
                     message_msg: None,
@@ -1372,6 +1385,11 @@ impl StreetLine {
                             })
                             .collect();
                     let crossing_wait_s = level_crossings.iter().map(|c| c.wait_s).sum();
+                    let junction_waits = l
+                        .path
+                        .as_ref()
+                        .map(|p| path_waits(g, p, &self.junction_waits))
+                        .unwrap_or_default();
                     LegView {
                         index: i,
                         from: self.points[i].id,
@@ -1379,9 +1397,12 @@ impl StreetLine {
                         coords,
                         lane_coords,
                         length_m: l.path.as_ref().map_or(0.0, |p| p.length_m),
-                        time_s: l.path.as_ref().map_or(0.0, |p| p.time_s) + crossing_wait_s,
+                        time_s: l.path.as_ref().map_or(0.0, |p| p.time_s)
+                            + crossing_wait_s
+                            + junction_waits.wait_s,
                         crossing_wait_s,
                         level_crossings,
+                        junction_waits,
                         traffic_delay_s: l.path.as_ref().map_or(0.0, |p| p.traffic_delay_s),
                         mixed_traffic_m: l.path.as_ref().map_or(0.0, |p| p.mixed_traffic_m),
                         bus_lane_m: l.path.as_ref().map_or(0.0, |p| p.bus_lane_m),
@@ -1398,6 +1419,10 @@ impl StreetLine {
         let length_m = legs.iter().map(|l| l.length_m).sum();
         let time_s = legs.iter().map(|l| l.time_s).sum();
         let crossing_wait_s = legs.iter().map(|l| l.crossing_wait_s).sum();
+        let mut junction_waits = JunctionWaitView::default();
+        for l in &legs {
+            junction_waits.add(&l.junction_waits, 1);
+        }
         // Crossings the circuit passes, renumbered in order of first pass.
         let mut used: Vec<usize> = Vec::new();
         for l in &legs {
@@ -1608,6 +1633,7 @@ impl StreetLine {
             time_s,
             level_crossings,
             crossing_wait_s,
+            junction_waits,
             traffic_delay_s,
             mixed_traffic_m,
             bus_lane_m,

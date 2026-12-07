@@ -128,6 +128,10 @@ export const roadVi = {
     "Lần chạy này được lưu trước khi ghi lại giờ phục vụ, nên phương tiện giữ màu tuyến. Chạy lại để xem theo mức đúng giờ.",
   "road.step.streets": "Đang tải đường phố: {done} / {of} ô bản đồ…",
   "road.note.junctionSetup": "Thiết lập nút giao: {on} nút giao có đèn tín hiệu, {off} không có",
+  "road.note.stopSigns":
+    "Biển dừng: {planner} nút giao đặt dừng hai hướng hoặc mọi hướng, {osm} theo OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Lối qua đường ưu tiên: {junctions} nút giao nơi ô tô và xe buýt nhường đường cho {people} người đi bộ mỗi giờ",
   "road.note.gateOffStreet": "Bãi xe {depot}: một cổng không ở gần con đường xe buýt được đi",
   "road.note.flatGround":
     "Không tải được độ cao mặt đất, nên đường phố trong lần chạy này là bằng phẳng: mức dùng pin không tính dốc lên và dốc xuống.",

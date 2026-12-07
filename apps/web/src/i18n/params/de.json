@@ -694,7 +694,14 @@
     "analysis.suggest_transfer_weight": "Linienvorschläge: wie viel eine Fahrt mit einem Umstieg gegenüber einer ohne zählt",
     "analysis.suggest_min_trips_per_bus_hour": "Linienvorschläge: wenigste Fahrten je Busstunde, damit eine Entwurfslinie gezeichnet wird",
     "analysis.suggest_trips_per_person": "Linienvorschläge ohne Nachfragelauf: motorisierte Fahrten eines Einwohners je Werktag",
-    "analysis.suggest_reach_m": "Linienvorschläge ohne Nachfragelauf: Entfernung, über die die Fahrten zwischen zwei Orten auf etwa ein Drittel fallen"
+    "analysis.suggest_reach_m": "Linienvorschläge ohne Nachfragelauf: Entfernung, über die die Fahrten zwischen zwei Orten auf etwa ein Drittel fallen",
+    "road.crossing_pedestrians_per_hour": "Straßensimulation: Menschen pro Stunde, die an einer Kreuzung mit Vorrang für Fußgänger die Übergänge queren",
+    "street.junction_wait_signals_s": "Erwartete Wartezeit eines Busses an einer Ampel, je passierter Kreuzung",
+    "street.junction_wait_stop_s": "Erwartete Wartezeit eines Busses an einem Stoppschild, aus einer Nebenstraße eines Zweiwege-Stopps kommend",
+    "street.junction_wait_all_way_stop_s": "Erwartete Wartezeit eines Busses an einem allseitigen Stopp",
+    "street.junction_wait_zebra_s": "Zeit, die ein Bus beim Abbremsen vor einem Zebrastreifen mit Vorrang für Fußgänger verliert",
+    "street.zebra_person_hold_s": "Wie lange eine Person auf einem Zebrastreifen einen Bus aufhält",
+    "street.mixed_traffic_signal_share": "Anteil der Verzögerung im Verkehr einer Hauptstraße, der Warten an Ampeln ist"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",
@@ -778,6 +785,7 @@
     "kg CO2e per vehicle-km": "kg CO2e je Fahrzeug-km",
     "boardings per route-km a day": "Einstiege je Strecken-km und Tag",
     "boardings per vehicle a day": "Einstiege je Fahrzeug im Einsatz und Tag",
-    "trips/bus-hour": "Fahrten/Busstunde"
+    "trips/bus-hour": "Fahrten/Busstunde",
+    "people/h": "Pers./h"
   }
 }
