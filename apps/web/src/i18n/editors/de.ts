@@ -381,8 +381,6 @@ export const editorsDe = {
   "rail.crossingsWhereLoaded": "Bahnübergänge werden nur dort gefunden, wo Straßen geladen sind.",
   "rail.joinsWhereLoaded":
     "Neues Gleis wird nur dort an bestehende Bahnen angeschlossen, wo sie geladen sind.",
-  "rail.existingWhereLoaded":
-    "Die Prüfungen gegen bestehende Bahnstrecken umfassen nur die bisher geladenen Teile der Karte: Ihre Zahl ändert sich, wenn Sie die Karte verschieben.",
   "rail.moveMap": "Verschieben Sie die Karte, um es erneut zu versuchen.",
   "rail.pick.clickStation": "Klicken Sie auf eine Station, um sie der Linie hinzuzufügen.",
   "rail.pick.thisStation": "Diese Station",

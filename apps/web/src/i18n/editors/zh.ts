@@ -339,7 +339,6 @@ export const editorsZh = {
   "rail.railsFailed": "部分现有铁路未能加载。",
   "rail.crossingsWhereLoaded": "只有在街道已加载的地方才能找到平交道口。",
   "rail.joinsWhereLoaded": "新轨道只能与已加载的现有铁路接轨。",
-  "rail.existingWhereLoaded": "与现有铁路的检查只涵盖目前已加载的地图部分：移动地图时其数量会变化。",
   "rail.moveMap": "移动地图以重试。",
   "rail.pick.clickStation": "点击车站将其加入线路。",
   "rail.pick.thisStation": "该车站",

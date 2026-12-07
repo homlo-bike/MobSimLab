@@ -18,6 +18,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { readZip } from "../src/features/gtfs/zip";
 import { acceptFinding, emptyNetwork, newTrack } from "../src/features/railways/doc";
+import { drawingTiles } from "../src/features/railways/drawingTiles";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { RAIL_MODES } from "../src/features/railways/modes";
 import { ChecksSection } from "../src/features/railways/RailNetworkSections";
@@ -132,12 +133,22 @@ describe("the checks do not depend on how the map loaded the tiles", () => {
     expect(await findingsWith(doc, [...far, ...under])).toEqual(all);
   });
 
-  // Known open (Syria B082): the editor loads the tiles of the view on screen, so the findings for the same drawing
-  // depend on which parts of it the map has shown. The Checks section says so (rail.existingWhereLoaded). Once all
-  // the tiles under the drawing load, this passes and `it.fails` must become `it`.
-  it.fails("gives the same findings whichever part of the drawing the map has shown (B082)", async () => {
-    const westHalf = [...osmTiles(west, ORIGIN[0], { n: 1000 }).values()];
-    expect(await findingsWith(doc, westHalf)).toEqual(await findingsWith(doc, under));
+  // Syria B082: the editor loaded only the tiles of the view on screen, so the findings for the same drawing
+  // depended on which parts of it the map had shown. It now also loads every tile under the drawing.
+  it("gives the same findings whichever part of the drawing the map has shown (B082)", async () => {
+    const all = osmTiles(west, east, { n: 1000 });
+    // The map shows only the west end of the line: one of its tiles.
+    const onScreen = tilesFor([west, ORIGIN[1] - 0.001, west + 0.002, ORIGIN[1] + 0.001]).map(
+      ([x, y]) => `${x}/${y}`,
+    );
+    expect(onScreen.length).toBeLessThan(all.size);
+    // The tiles the editor loads: those on screen and those under the drawing.
+    const e = await loadRailEngine();
+    const view = e.build(doc, null);
+    e.dispose();
+    const keys = new Set([...onScreen, ...drawingTiles(view)]);
+    const loaded = [...all].filter(([k]) => keys.has(k)).map(([, t]) => t);
+    expect(await findingsWith(doc, loaded)).toEqual(await findingsWith(doc, [...all.values()]));
   });
 });
 

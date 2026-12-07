@@ -82,6 +82,8 @@ import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
 import { ChecksSection } from "../src/features/railways/RailNetworkSections";
+import { drawingTiles } from "../src/features/railways/drawingTiles";
+import { tilesFor } from "../src/features/street-lines/tiles";
 import { PlannedModesProvider } from "../src/projects/plannedModes";
 import {
   addLine,
@@ -1940,18 +1942,24 @@ describe("Railway editor", () => {
     expect(screen.getByText(/12 errors · 3 warnings$/)).toBeTruthy();
   });
 
-  it("says checks against existing railways cover only the map loaded so far (B082)", () => {
-    const view = { counts: { errors: 0, warnings: 1 } } as unknown as RailView;
-    const actions = {} as unknown as Parameters<typeof ChecksSection>[0]["actions"];
-    const onTop = {
-      severity: "warning",
-      text: "This track lies on top of the existing railway for 120 m.",
-      msg: { key: "rail.existing.on_top", args: { existing: "the existing railway", length: "120 m" } },
-    } as unknown as Parameters<typeof ChecksSection>[0]["issues"][number];
-    const { rerender } = render(<ChecksSection view={view} issues={[]} error={null} actions={actions} />);
-    expect(screen.queryByText(/parts of the map loaded so far/)).toBeNull();
-    rerender(<ChecksSection view={view} issues={[onTop]} error={null} actions={actions} />);
-    expect(screen.getByText(/parts of the map loaded so far/)).toBeTruthy();
+  it("loads the streets and existing railways under the whole drawing, not only on screen (B082)", async () => {
+    const asked = new Set<string>();
+    const fetchTile = vi.fn(async (x: number, y: number) => {
+      asked.add(`${x}/${y}`);
+      return streetTile(50.88, 50.92);
+    });
+    const fetchRails = vi.fn(async () => railTile());
+    const { engine } = await opened({ mode: "regional_rail", fetchTile, fetchRails, existingRailways: true });
+    const under = drawingTiles(engine().build(sample("regional_rail"), null));
+    const onScreen = new Set(
+      tilesFor([ORIGIN[0] - 0.01, ORIGIN[1] - 0.01, ORIGIN[0] + 0.01, ORIGIN[1] + 0.01]).map(
+        ([x, y]) => `${x}/${y}`,
+      ),
+    );
+    // The sample runs off the screen, so the check means something.
+    expect(under.some((k) => !onScreen.has(k))).toBe(true);
+    await waitFor(() => expect(under.filter((k) => !asked.has(k))).toEqual([]));
+    await waitFor(() => expect(fetchRails.mock.calls.length).toBeGreaterThanOrEqual(under.length));
   });
 
   it("switches tools from the keyboard and cancels a draft with Escape", async () => {

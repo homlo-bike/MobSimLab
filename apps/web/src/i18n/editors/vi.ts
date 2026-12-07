@@ -353,8 +353,6 @@ export const editorsVi = {
   "rail.railsFailed": "Không thể tải một số đường sắt hiện có.",
   "rail.crossingsWhereLoaded": "Giao cắt đồng mức chỉ được tìm ở nơi đã tải đường phố.",
   "rail.joinsWhereLoaded": "Đường ray mới chỉ nối được ở nơi đã tải đường sắt hiện có.",
-  "rail.existingWhereLoaded":
-    "Các kiểm tra so với đường sắt hiện có chỉ bao gồm những phần bản đồ đã tải: số lượng thay đổi khi bạn di chuyển bản đồ.",
   "rail.moveMap": "Di chuyển bản đồ để thử lại.",
   "rail.pick.clickStation": "Nhấp vào một ga để thêm vào tuyến.",
   "rail.pick.thisStation": "Ga này",

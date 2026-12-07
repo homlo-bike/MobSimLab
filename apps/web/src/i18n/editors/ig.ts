@@ -349,8 +349,6 @@ export const editorsIg = {
   "rail.railsFailed": "Ụfọdụ ụzọ ụgbọ oloko dị adị ebughị.",
   "rail.crossingsWhereLoaded": "A na-achọta ngafe naanị ebe okporo ụzọ bugoro.",
   "rail.joinsWhereLoaded": "Ụzọ ígwè ọhụrụ na-ejikọ ụzọ ụgbọ oloko dị adị naanị ebe ha bugoro.",
-  "rail.existingWhereLoaded":
-    "Nlele megide ụzọ ụgbọ oloko dị adị na-ekpuchi naanị akụkụ map ebutela ruo ugbu a: ọnụ ọgụgụ ha na-agbanwe ka ị na-ebugharị map.",
   "rail.moveMap": "Bugharịa maapụ iji nwaa ọzọ.",
   "rail.pick.clickStation": "Pịa ọdụ iji tinye ya n'ahịrị ahụ.",
   "rail.pick.thisStation": "Ọdụ a",

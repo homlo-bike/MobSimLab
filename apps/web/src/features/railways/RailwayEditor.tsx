@@ -103,6 +103,7 @@ import { hintKey, trackHint, type TrackHint } from "./connectionHint";
 import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
+import { drawingTiles } from "./drawingTiles";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
@@ -407,7 +408,7 @@ export function RailwayEditor({
     };
   }, [loadEngine]);
 
-  const { streets, setStreets, streetNote } = useRailTiles({
+  const { streets, setStreets, streetNote, loadUnder } = useRailTiles({
     map,
     ready,
     engine,
@@ -565,6 +566,10 @@ export function RailwayEditor({
     );
     // `streets` changes when new streets arrive; the engine holds them.
   }, [ready, shown, streets]);
+  // The streets and existing railways under the whole drawing load, not only where the map has been (B082).
+  useEffect(() => {
+    if (view) loadUnder(drawingTiles(view));
+  }, [view, loadUnder]);
   const lastView = useRef<RailView | null>(null);
   if (view) lastView.current = view;
   // The checks of the drawing as it stood before a track was started: while one is drawn, its

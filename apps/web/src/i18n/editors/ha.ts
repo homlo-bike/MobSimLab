@@ -371,8 +371,6 @@ export const editorsHa = {
   "rail.railsFailed": "Wasu dogon da ake da su ba su loda ba.",
   "rail.crossingsWhereLoaded": "Ana samun mahaɗa ne kawai inda tituna suka loda.",
   "rail.joinsWhereLoaded": "Sabon dogo yana haɗuwa da dogon da ake da su ne kawai inda suka loda.",
-  "rail.existingWhereLoaded":
-    "Binciken da ake yi da layukan dogo da ke akwai yana shafar sassan taswirar da aka loda zuwa yanzu kawai: adadinsu yana canzawa idan ka motsa taswirar.",
   "rail.moveMap": "Matsar da taswira don sake gwadawa.",
   "rail.pick.clickStation": "Danna tasha don ƙara ta a layin.",
   "rail.pick.thisStation": "Wannan tashar",
