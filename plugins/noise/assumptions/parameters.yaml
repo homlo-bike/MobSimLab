@@ -1083,13 +1083,21 @@
   used_by: [noise map (ferries, indicative)]
   values:
     - context: { mode: "*" }
+      low: 111
+      central: 115
+      high: 125
+      basis: documented
+      sources: [euronoise-2018-477, dk-epa-ship-noise-2010]
+      check: read
+      rationale: "One measured ferry, so results using it are labelled indicative. Santander et al. 2018 (Table III) measured moored ships in the port of Bilbao: a ro-ro passenger ferry (22,382 GT) gives 115 dB(A) from its auxiliary engines (109.3 dB(A)) and the ventilation of its decks (113.2 dB(A)) together, a ro-ro cargo ship 111 dB(A). The Danish EPA report (2010, section 3.4) gives 108 to 125 dB(A) for ro-ro ships at berth, so the high value is 125. These are large ferries, so water buses, catamarans and hydrofoils keep the placeholder below until a source covers them."
+    - context: { mode: ferry, vessel_type: [monohull, catamaran, hydrofoil] }
       low: 90
       central: 100
       high: 110
       basis: educated-guess
       sources: [nomeports]
       check: unverified
-      rationale: "PLACEHOLDER: the berth source (Euronoise 2018 paper 477, port of Bilbao) has not been read yet; its site could not be reached and the paper is not in the project."
+      rationale: "PLACEHOLDER for small craft: the Bilbao and Danish measurements are of large ro-ro ships, so water buses, fast catamarans and electric hydrofoils keep this order of magnitude until a source covers them."
 
 - key: noise.ferry_source_height_m
   label: "Ferry source height above the water (funnel, engine room vents, ventilation)"
@@ -1098,10 +1106,18 @@
   used_by: [noise map (ferries, indicative)]
   values:
     - context: { mode: "*" }
+      low: 10
+      central: 10
+      high: 10
+      basis: documented
+      sources: [euronoise-2018-477, dk-epa-ship-noise-2010]
+      check: read
+      rationale: "Santander et al. 2018 (section 5) model a moored ship's noise with an average propagation height of 10 m above the ground. The Danish EPA report (2010, section 3.1) puts the generator exhaust, the main source at the berth, at the top of the funnel. The Livorno pass-by papers name the ventilation near the funnel as the loudest source of large ferries under way but give no height."
+    - context: { mode: ferry, vessel_type: [monohull, catamaran, hydrofoil] }
       low: 3
       central: 5
       high: 10
       basis: educated-guess
       sources: [nomeports]
       check: unverified
-      rationale: "PLACEHOLDER until the ferry sound power sources are read: the main sources of a small or medium passenger ferry (exhaust, engine room and air conditioning vents) sit a few metres above the water. The Livorno pass-by papers name the ventilation near the funnel as the loudest source of large ferries but give no height."
+      rationale: "PLACEHOLDER for small craft: the main sources of a water bus, catamaran or hydrofoil (exhaust, engine room and air conditioning vents) sit a few metres above the water; the papers read so far cover large ferries only."

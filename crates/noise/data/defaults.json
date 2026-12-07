@@ -541,6 +541,21 @@
   },
   "noise.ferry_berth_lw_db": {
    "*": [
+    111,
+    115,
+    125
+   ],
+   "ferry/monohull": [
+    90,
+    100,
+    110
+   ],
+   "ferry/catamaran": [
+    90,
+    100,
+    110
+   ],
+   "ferry/hydrofoil": [
     90,
     100,
     110
@@ -548,6 +563,21 @@
   },
   "noise.ferry_source_height_m": {
    "*": [
+    10,
+    10,
+    10
+   ],
+   "ferry/monohull": [
+    3,
+    5,
+    10
+   ],
+   "ferry/catamaran": [
+    3,
+    5,
+    10
+   ],
+   "ferry/hydrofoil": [
     3,
     5,
     10
