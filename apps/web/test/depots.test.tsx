@@ -215,6 +215,7 @@ function fakeEngine(): DepotEngine {
   return {
     generate: vi.fn(() => ({ layout: { lanes: [lane()], aisles: [] }, issues: [] })),
     analyse: vi.fn(() => report),
+    assignFleet: vi.fn(() => ({ groups: [], slots: [], depots: [] })),
     size: vi.fn(() => ({
       vehicle: "mode:bus:12",
       area_m2: 2400,

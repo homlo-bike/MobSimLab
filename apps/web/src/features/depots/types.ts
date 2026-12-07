@@ -228,6 +228,8 @@ export interface Sizing {
   holds: { angle_deg: number; vehicles: number }[];
 }
 
+import type { FleetHomes, FleetInput } from "./fleetHomes";
+
 /** The depot layout module as the depot tool uses it. */
 export interface DepotEngine {
   generate(input: DepotInput): Generated;
@@ -235,6 +237,8 @@ export interface DepotEngine {
   size(input: DepotInput): Sizing;
   /** Body outlines a vehicle sweeps driving into and out of a lane. */
   envelope(input: DepotInput, lane: string): LonLat[][];
+  /** A home depot and slot for every street vehicle across all depots (features/depots/fleetHomes.ts). */
+  assignFleet(input: FleetInput): FleetHomes;
 }
 
 export type DepotEngineLoader = () => Promise<DepotEngine>;

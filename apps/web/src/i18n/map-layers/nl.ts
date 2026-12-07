@@ -66,4 +66,16 @@ export const mapLayersNl: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Gebouwen bij infrastructuur uitgeschakeld: het resultaat is verwijderd.",
   "visuals.mapTitle": "Hulplagen van de kaart",
   "visuals.mapIntro": "Kleuren van de hulplagen in Kaartlagen.",
+  "layers.element.vehicles": "Voertuigen en stallingen",
+  "fleetHomes.checks": "Thuisstallingen van voertuigen",
+  "fleetHomes.noHome": "{name}: {count} voertuigen hebben geen stalling: {reason}.",
+  "fleetHomes.fixedFails": "{name}: de gekozen stalling slaagt niet voor een controle: {reason}.",
+  "fleetHomes.split":
+    "{name}: geen stalling past de hele lijn, de voertuigen zijn verdeeld over {count} stallingen.",
+  "fleetHomes.layer.no_depot": "het project heeft geen busstalling",
+  "fleetHomes.layer.mode": "geen stalling neemt deze vervoerswijze op",
+  "fleetHomes.layer.size": "geen stallingsplaats is lang of breed genoeg",
+  "fleetHomes.layer.reach": "geen passende stalling heeft een uitrijpoort",
+  "fleetHomes.layer.energy": "geen passende stalling heeft een laadplaats",
+  "fleetHomes.layer.capacity": "elke passende stalling is vol",
 };

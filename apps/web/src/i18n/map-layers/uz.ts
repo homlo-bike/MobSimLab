@@ -66,4 +66,16 @@ export const mapLayersUz: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Infratuzilmaga yaqin binolar o'chirildi: natija olib tashlandi.",
   "visuals.mapTitle": "Xaritaning yordamchi qatlamlari",
   "visuals.mapIntro": "Xarita qatlamlaridagi yordamchi qatlamlar ranglari.",
+  "layers.element.vehicles": "Transport vositalari va depolar",
+  "fleetHomes.checks": "Transport vositalarining doimiy depolari",
+  "fleetHomes.noHome": "{name}: {count} ta transport vositasining deposi yo‘q: {reason}.",
+  "fleetHomes.fixedFails": "{name}: tanlangan depo tekshiruvdan o‘tmaydi: {reason}.",
+  "fleetHomes.split":
+    "{name}: butun liniyani sig‘diradigan depo yo‘q, shuning uchun vositalari {count} ta depoga bo‘lingan.",
+  "fleetHomes.layer.no_depot": "loyihada avtobus deposi yo‘q",
+  "fleetHomes.layer.mode": "bu turni qabul qiladigan depo yo‘q",
+  "fleetHomes.layer.size": "depoda yetarlicha uzun yoki keng joy yo‘q",
+  "fleetHomes.layer.reach": "mos depolarning hech birida chiqish darvozasi yo‘q",
+  "fleetHomes.layer.energy": "mos depolarning hech birida quvvatlash joyi yo‘q",
+  "fleetHomes.layer.capacity": "barcha mos depolar to‘la",
 };

@@ -66,4 +66,16 @@ export const mapLayersTa: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "கட்டமைப்புக்கு அருகிலுள்ள கட்டடங்கள் அணைக்கப்பட்டது: முடிவு நீக்கப்பட்டது.",
   "visuals.mapTitle": "வரைபட உதவி அடுக்குகள்",
   "visuals.mapIntro": "வரைபட அடுக்குகளில் உள்ள உதவி அடுக்குகளின் நிறங்கள்.",
+  "layers.element.vehicles": "வாகனங்களும் பணிமனைகளும்",
+  "fleetHomes.checks": "வாகனங்களின் தாய் பணிமனைகள்",
+  "fleetHomes.noHome": "{name}: {count} வாகனங்களுக்கு பணிமனை இல்லை: {reason}.",
+  "fleetHomes.fixedFails": "{name}: தேர்ந்த பணிமனை ஒரு சோதனையில் தோல்வி: {reason}.",
+  "fleetHomes.split":
+    "{name}: எந்தப் பணிமனையும் முழு வழித்தடத்தையும் கொள்ளவில்லை, அதன் வாகனங்கள் {count} பணிமனைகளில் பிரிக்கப்பட்டன.",
+  "fleetHomes.layer.no_depot": "திட்டத்தில் பேருந்து பணிமனை இல்லை",
+  "fleetHomes.layer.mode": "எந்தப் பணிமனையும் இந்த வகையை ஏற்கவில்லை",
+  "fleetHomes.layer.size": "பணிமனையின் எந்த இடமும் போதுமான நீளம் அல்லது அகலம் இல்லை",
+  "fleetHomes.layer.reach": "பொருத்தமான எந்தப் பணிமனைக்கும் வெளியேறும் வாயில் இல்லை",
+  "fleetHomes.layer.energy": "பொருத்தமான எந்தப் பணிமனையிலும் மின்னேற்ற இடம் இல்லை",
+  "fleetHomes.layer.capacity": "பொருத்தமான ஒவ்வொரு பணிமனையும் நிரம்பியுள்ளது",
 };

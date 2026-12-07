@@ -65,4 +65,16 @@ export const mapLayersFa: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "لایه ساختمان‌های نزدیک زیرساخت خاموش شد: نتیجه پاک شد.",
   "visuals.mapTitle": "لایه‌های کمکی نقشه",
   "visuals.mapIntro": "رنگ لایه‌های کمکی در لایه‌های نقشه.",
+  "layers.element.vehicles": "وسایل نقلیه و پارکینگ‌ها",
+  "fleetHomes.checks": "پارکینگ اصلی وسایل نقلیه",
+  "fleetHomes.noHome": "{name}: {count} وسیله پارکینگ ندارند: {reason}.",
+  "fleetHomes.fixedFails": "{name}: پارکینگ انتخاب‌شده یک بررسی را رد می‌کند: {reason}.",
+  "fleetHomes.split":
+    "{name}: هیچ پارکینگی کل خط را جا نمی‌دهد، وسایل آن میان {count} پارکینگ تقسیم شده‌اند.",
+  "fleetHomes.layer.no_depot": "پروژه پارکینگ اتوبوس ندارد",
+  "fleetHomes.layer.mode": "هیچ پارکینگی این نوع را نمی‌پذیرد",
+  "fleetHomes.layer.size": "هیچ جای پارکی به اندازه کافی بلند یا پهن نیست",
+  "fleetHomes.layer.reach": "هیچ پارکینگ مناسبی دروازه خروج ندارد",
+  "fleetHomes.layer.energy": "هیچ پارکینگ مناسبی جای شارژ ندارد",
+  "fleetHomes.layer.capacity": "همه پارکینگ‌های مناسب پر هستند",
 };

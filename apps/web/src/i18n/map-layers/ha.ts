@@ -66,4 +66,16 @@ export const mapLayersHa: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "An kashe Gine-gine kusa da ababen more rayuwa: an cire sakamakon.",
   "visuals.mapTitle": "Matakan taimako na taswira",
   "visuals.mapIntro": "Launukan matakan taimako a Matakan taswira.",
+  "layers.element.vehicles": "Motoci da tashoshin ajiya",
+  "fleetHomes.checks": "Tashoshin ajiyar motoci",
+  "fleetHomes.noHome": "{name}: motoci {count} ba su da tashar ajiya: {reason}.",
+  "fleetHomes.fixedFails": "{name}: tashar ajiyar da aka zaɓa ta kasa wani bincike: {reason}.",
+  "fleetHomes.split":
+    "{name}: babu tashar ajiyar da ke ɗaukar dukan layin, don haka an raba motocinsa zuwa tashoshi {count}.",
+  "fleetHomes.layer.no_depot": "aikin ba shi da tashar ajiyar bas",
+  "fleetHomes.layer.mode": "babu tashar ajiyar da ke karɓar wannan nau'i",
+  "fleetHomes.layer.size": "babu wurin ajiya mai tsayi ko faɗi isasshe",
+  "fleetHomes.layer.reach": "babu tashar ajiya mai dacewa da ke da ƙofar fita",
+  "fleetHomes.layer.energy": "babu tashar ajiya mai dacewa da ke da wurin caji",
+  "fleetHomes.layer.capacity": "duk tashoshin ajiya masu dacewa sun cika",
 };

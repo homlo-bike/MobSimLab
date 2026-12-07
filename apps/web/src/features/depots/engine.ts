@@ -22,5 +22,6 @@ export const loadDepotEngine: DepotEngineLoader = async () => {
     analyse: (input) => JSON.parse(wasm.analyse_depot(JSON.stringify(input))),
     size: (input) => JSON.parse(wasm.size_depot(JSON.stringify(input))),
     envelope: (input, lane) => JSON.parse(wasm.lane_envelope(JSON.stringify(input), lane)),
+    assignFleet: (input) => JSON.parse(wasm.assign_fleet(JSON.stringify(input))),
   } satisfies DepotEngine;
 };

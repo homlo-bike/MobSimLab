@@ -112,6 +112,7 @@ import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
 import { HelperLayers, helperLegends } from "./HelperLayers";
+import { FleetLayer } from "./FleetLayer";
 import type { CoreTab, Tab } from "../shell/route";
 import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
@@ -136,6 +137,8 @@ import {
 } from "./preferences";
 import { VehiclesOffContext } from "./projectVehicles";
 import { EMPTY_FLEET, fleetFrom, type FleetDoc } from "../features/fleet/model";
+import { pickLineDepot } from "../features/depots/fleetHomes";
+import { loadDepotEngine } from "../features/depots/engine";
 import { setOwnVehicles } from "../features/fleet/registry";
 import type { DelayShares } from "../features/street-lines/types";
 import { drawnBox } from "../features/area/drawnBox";
@@ -807,6 +810,20 @@ export function Workspace({
   // every tool: set them before the tools render, and leave the catalogue alone when the project closes.
   const fleetRaw = drawings.doc<FleetDoc>("fleet");
   const fleet = useMemo(() => (fleetRaw ? fleetFrom(fleetRaw) : EMPTY_FLEET), [fleetRaw]);
+  // The depot step for a street line with "Auto": every other line and the Fleet as saved.
+  const pickDepot = useCallback(
+    async (line: SavedStreetLine, index: number) =>
+      pickLineDepot(
+        { ...line, routedWith: "" } as SavedStreetLine,
+        index,
+        streetLines?.lines ?? [],
+        depotsDoc?.depots ?? NO_DEPOTS,
+        fleetRaw ? fleet : null,
+        preferences?.values,
+        (await loadDepotEngine()).assignFleet,
+      ),
+    [streetLines, depotsDoc, fleetRaw, fleet, preferences],
+  );
   setOwnVehicles(fleet.vehicles);
   useEffect(() => () => setOwnVehicles([]), []);
   const offList = useByValue((p) => [...vehiclesOffFrom(p)], preferences);
@@ -1330,6 +1347,16 @@ export function Workspace({
                 selected={tab === "create" ? selected : null}
               />
             )}
+            {project && drawings.loaded && onMap && (
+              <FleetLayer
+                map={map}
+                visible={isOn(stack, "element:vehicles") && tab !== "simulator"}
+                depots={depotsDoc?.depots ?? NO_DEPOTS}
+                streetLines={savedStreet}
+                fleet={fleetRaw ? fleet : null}
+                prefs={preferences?.values}
+              />
+            )}
             {project && drawings.loaded && pinned.size > 0 && (
               <PinnedLayers map={map} pinned={pinned} content={pinContent} />
             )}
@@ -1403,6 +1430,7 @@ export function Workspace({
                 saveStreet={saveStreet}
                 deleteStreet={deleteStreet}
                 otherStreet={otherStreet}
+                pickDepot={pickDepot}
                 railTopology={railTopology}
                 setRailTopology={setRailTopology}
                 depotsDoc={depotsDoc}
@@ -1715,6 +1743,7 @@ export function Workspace({
                   benefitsDoc={benefitsDoc}
                   roadRuns={roadRuns}
                   depotsDoc={depotsDoc}
+                  fleet={drawings.loaded ? fleet : null}
                   setups={setups}
                   junctionSetups={junctionSetups}
                   calendarRuns={calendarRuns}

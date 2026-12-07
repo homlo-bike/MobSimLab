@@ -66,4 +66,16 @@ export const mapLayersDe: Record<keyof typeof mapLayersEn, string> = {
   "layers.buildings.removed": "Gebäude nahe der Infrastruktur ausgeschaltet: Das Ergebnis wurde entfernt.",
   "visuals.mapTitle": "Hilfsebenen der Karte",
   "visuals.mapIntro": "Farben der Hilfsebenen unter Kartenebenen.",
+  "layers.element.vehicles": "Fahrzeuge und Depots",
+  "fleetHomes.checks": "Fahrzeug-Heimatdepots",
+  "fleetHomes.noHome": "{name}: {count} Fahrzeuge haben kein Depot: {reason}.",
+  "fleetHomes.fixedFails": "{name}: Das gewählte Depot besteht eine Prüfung nicht: {reason}.",
+  "fleetHomes.split":
+    "{name}: Kein Depot fasst die ganze Linie, ihre Fahrzeuge sind auf {count} Depots verteilt.",
+  "fleetHomes.layer.no_depot": "das Projekt hat kein Busdepot",
+  "fleetHomes.layer.mode": "kein Depot nimmt diese Verkehrsart auf",
+  "fleetHomes.layer.size": "kein Depotstellplatz ist lang oder breit genug",
+  "fleetHomes.layer.reach": "kein passendes Depot hat ein Ausfahrtstor",
+  "fleetHomes.layer.energy": "kein passendes Depot hat einen Ladeplatz",
+  "fleetHomes.layer.capacity": "jedes passende Depot ist voll",
 };
