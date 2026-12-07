@@ -171,6 +171,9 @@ class Depots:
         self.slot_of: dict[tuple[str, int], tuple[str, str, Mapping[str, Any]]] = {}
         self.lane_edge: dict[tuple[str, str], str] = {}
         self.gate_edges: dict[str, list[str]] = {}
+        #: Each depot's gate edges driven out of the depot (inside to the fence), first edge of a vehicle
+        #: that has no slot.
+        self.gate_out: dict[str, list[str]] = {}
         for d in depots:
             did = str(d["id"])
             w = ways.get(did)
@@ -185,6 +188,11 @@ class Depots:
                     self.lane_edge[(did, str(e["of"]))] = sumo_ids[0]
                 if e.get("kind") == "gate":
                     self.gate_edges.setdefault(did, []).extend(sumo_ids)
+                    # A gate edge runs from the fence inwards; SUMO names the way back out with a minus.
+                    out = [s for s in (f"-{wid}", f"-{wid}#0") if net.has_edge(s)]
+                    if e.get("from") != f"fence:{e.get('of')}" or e.get("one_way"):
+                        out = []
+                    self.gate_out.setdefault(did, []).extend(out)
             for a in d.get("assignments", []):
                 lane = lanes.get(str(a["lane"]))
                 if lane is None:
@@ -409,9 +417,15 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 place_out = None
                 rb = RouteBuilder(net)
         if place_out is None and depot_id:
-            gates = depots.gate_edges.get(depot_id, [])
-            if gates:
-                rb.add([gates[0]])
+            # Without a slot it starts just inside a gate, facing out: never on the way in, which would send
+            # it round the yard to turn back.
+            for gate in depots.gate_out.get(depot_id, []):
+                rb = RouteBuilder(net)
+                rb.add([gate])
+                if not out_edges or rb.add(out_edges) is not None:
+                    break
+            else:
+                rb = RouteBuilder(net)
         if out_edges and (not rb.edges or rb.edges[-1] != out_edges[-1]):
             rb.add(out_edges)
         # To the point it pulls out to, then out of service round to the first stop.
