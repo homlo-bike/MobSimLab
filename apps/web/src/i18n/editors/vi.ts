@@ -659,16 +659,10 @@ export const editorsVi = {
   "setup.legend.lanes": "Làn đường, từ mức thu phóng {zoom}",
   "setup.junction.title": "Nút giao",
   "setup.junction.unnamed": "Nút giao không tên",
-  "setup.junction.osmYes": "OpenStreetMap: có đèn giao thông",
-  "setup.junction.osmNo": "OpenStreetMap: không có đèn giao thông",
-  "setup.junction.lights": "Đèn giao thông",
   "setup.junction.asOsm": "Như trong OpenStreetMap",
-  "setup.junction.yes": "Có đèn giao thông",
-  "setup.junction.no": "Không có đèn giao thông",
   "setup.junction.note":
     "Mô phỏng đường bộ cho xe buýt và ô tô dừng đèn đỏ tại đây, và thời gian đi bộ cộng thêm thời gian chờ ở lối sang đường.",
   "setup.junction.selected": "Nút giao đã chọn: {count}",
-  "setup.junction.mix": "Có đèn: {on} · không đèn: {off}",
   "setup.junction.differ":
     "Hiện chúng khác nhau nên chưa có lựa chọn nào được đánh dấu. Lựa chọn của bạn áp dụng cho tất cả.",
   "setup.junction.unselect": "Bỏ {name} khỏi lựa chọn",

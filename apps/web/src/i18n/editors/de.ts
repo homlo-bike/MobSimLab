@@ -697,16 +697,10 @@ export const editorsDe = {
   "setup.legend.lanes": "Fahrstreifen, ab Zoomstufe {zoom}",
   "setup.junction.title": "Knotenpunkt",
   "setup.junction.unnamed": "Knotenpunkt ohne Namen",
-  "setup.junction.osmYes": "OpenStreetMap: Ampel",
-  "setup.junction.osmNo": "OpenStreetMap: keine Ampel",
-  "setup.junction.lights": "Ampel",
   "setup.junction.asOsm": "Wie in OpenStreetMap",
-  "setup.junction.yes": "Ampel",
-  "setup.junction.no": "Keine Ampel",
   "setup.junction.note":
     "Die Straßensimulation hält Busse und Autos hier bei Rot an, und Gehzeiten rechnen die Wartezeit an den Überwegen ein.",
   "setup.junction.selected": "Ausgewählte Knotenpunkte: {count}",
-  "setup.junction.mix": "Jetzt mit Ampel: {on} · ohne: {off}",
   "setup.junction.differ":
     "Sie unterscheiden sich gerade, darum ist nichts markiert. Ihre Wahl gilt für alle.",
   "setup.junction.unselect": "{name} aus der Auswahl nehmen",

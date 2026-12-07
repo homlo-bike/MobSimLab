@@ -686,16 +686,10 @@ export const editorsPt = {
   "setup.legend.lanes": "Faixas, a partir do zoom {zoom}",
   "setup.junction.title": "Cruzamento",
   "setup.junction.unnamed": "Cruzamento sem nome",
-  "setup.junction.osmYes": "OpenStreetMap: semáforos",
-  "setup.junction.osmNo": "OpenStreetMap: sem semáforos",
-  "setup.junction.lights": "Semáforos",
   "setup.junction.asOsm": "Como no OpenStreetMap",
-  "setup.junction.yes": "Semáforos",
-  "setup.junction.no": "Sem semáforos",
   "setup.junction.note":
     "A simulação viária para aqui ônibus e carros no vermelho, e os tempos a pé somam a espera nas travessias.",
   "setup.junction.selected": "Cruzamentos selecionados: {count}",
-  "setup.junction.mix": "Com semáforos: {on} · sem: {off}",
   "setup.junction.differ":
     "Agora diferem, por isso nenhuma opção está marcada. A sua escolha vale para todos.",
   "setup.junction.unselect": "Tirar {name} da seleção",

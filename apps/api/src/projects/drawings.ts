@@ -43,12 +43,19 @@ const gtfsNetwork = z.looseObject({
 
 const streetSetups = z.array(z.looseObject({ way: z.number().int() })).max(50000);
 
-/** GIS tab junction setups: traffic lights given to or taken from a junction (its OSM nodes). */
+/**
+ * GIS tab junction setups (by OSM nodes): traffic lights given or taken away (`signals`, also in setups saved
+ * before controls), the control (lights, two-way stop, all-way stop, none), a two-way stop's main road, and
+ * priority crossings.
+ */
 const junctionSetups = z
   .array(
     z.object({
       nodes: z.array(z.number().int()).min(1).max(50),
-      signals: z.boolean(),
+      signals: z.boolean().optional(),
+      control: z.enum(["signals", "two_way_stop", "all_way_stop", "none"]).optional(),
+      main: z.array(z.number().int()).max(50).optional(),
+      priority_crossings: z.boolean().optional(),
       lonlat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
       /** Its streets' names, for the list (kept: an unknown key would be dropped). */
       name: z.string().max(300).optional(),
@@ -378,7 +385,7 @@ export const DRAWING_KINDS = {
   railway: { schema: railway, schemaVersion: 1 },
   /** GIS tab street setups: lanes, bus and bike lanes, separation and tram share per OSM way. */
   "street-setups": { schema: streetSetups, schemaVersion: 1 },
-  /** GIS tab junction setups: traffic lights per junction, where the planner overrides OSM. */
+  /** GIS tab junction setups: traffic control per junction, where the planner overrides OSM. */
   "junction-setups": { schema: junctionSetups, schemaVersion: 1 },
   /** The trains of the railway tool's service lines as last published, for the journey planner. */
   "rail-timetable": { schema: railTimetable, schemaVersion: 1 },

@@ -18,9 +18,10 @@ import os
 import signal
 import subprocess  # noqa: S404 (runs SUMO's own netconvert with fixed arguments)
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
+from xml.sax.saxutils import quoteattr
 
 from mobsim_worker.jobs.road.messages import Msg, msg
 
@@ -158,6 +159,7 @@ def netconvert(
     keep: Sequence[str] = (),
     should_stop: Callable[[], bool] | None = None,
     elevation: bool = False,
+    node_types: Mapping[int, str] | None = None,
 ) -> list[str]:
     """Build the SUMO network from the OSM file.
 
@@ -170,6 +172,8 @@ def netconvert(
         should_stop: Ends netconvert when it says yes (``Stopped``).
         elevation: Read the nodes' ``ele`` tags as ground heights, so streets have their slopes (battery
             and trolleybus energy climb and regenerate on them); every node must then have one.
+        node_types: SUMO junction type by OSM node (``priority_stop``, ``allway_stop``;
+            ``osm.junction_controls``). Joined junctions take the type their nodes share.
 
     Returns:
         netconvert's warnings (the first few, for the run's notes).
@@ -209,8 +213,88 @@ def netconvert(
         with open(keep_file, "w", encoding="utf-8") as f:
             f.write("\n".join(keep))
         args += ["--geometry.remove.keep-edges.input-file", keep_file]
+    if node_types:
+        nod_file = os.path.join(cwd, "controls.nod.xml")
+        with open(nod_file, "w", encoding="utf-8") as f:
+            f.write("<nodes>\n")
+            for n, t in sorted(node_types.items()):
+                f.write(f"    <node id={quoteattr(str(int(n)))} type={quoteattr(t)}/>\n")
+            f.write("</nodes>\n")
+        args += ["--node-files", nod_file]
     out = run_tool(args, cwd, should_stop=should_stop)
     return [ln for ln in out.splitlines() if ln.startswith("Warning")][:20]
+
+
+def set_main_roads(
+    net_file: str,
+    cwd: str,
+    left_hand: bool,
+    mains: Sequence[tuple[Sequence[int], Sequence[int]]],
+    should_stop: Callable[[], bool] | None = None,
+) -> int:
+    """Give the main road of each two-way stop priority over its minor streets, where netconvert did not.
+
+    netconvert ranks the streets at a junction by their class. The planner may make a smaller street the
+    main road (``JunctionSetup.main``), and OSM may map stop signs on the bigger one. Here the main road's
+    edges at the junction are raised one priority above every other edge there, and the network is built
+    again from itself (``netconvert -s``). Junctions already right are left alone.
+
+    Args:
+        net_file: The network, rewritten in place when anything changes.
+        cwd: Working folder.
+        left_hand: Traffic drives on the left.
+        mains: Per junction, its OSM nodes and the OSM ways of its main road.
+        should_stop: Ends netconvert when it says yes (``Stopped``).
+
+    Returns:
+        How many junctions got their main road changed.
+    """
+    if not mains:
+        return 0
+    import sumolib  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.osm import way_of_edge  # noqa: PLC0415
+
+    net = sumolib.net.readNet(net_file, withInternal=False)
+    by_osm: dict[str, Any] = {}
+    for node in net.getNodes():
+        nid = node.getID()
+        parts = nid[len("cluster_") :].split("_") if nid.startswith("cluster_") else [nid]
+        for p in parts:
+            by_osm[p] = node
+    priority: dict[str, int] = {}
+    changed = 0
+    for nodes, ways in mains:
+        node = next((by_osm[str(n)] for n in nodes if str(n) in by_osm), None)
+        if node is None:
+            continue
+        edges = list(node.getIncoming()) + list(node.getOutgoing())
+        main = [e for e in edges if way_of_edge(e.getID()) in set(ways)]
+        rest = [e for e in edges if e not in main]
+        if not main or not rest:
+            continue
+        prio = {e.getID(): priority.get(e.getID(), int(e.getPriority())) for e in edges}
+        if min(prio[e.getID()] for e in main) > max(prio[e.getID()] for e in rest):
+            continue
+        top = max(prio.values()) + 1
+        for e in main:
+            priority[e.getID()] = top
+        changed += 1
+    if not priority:
+        return 0
+    edg_file = os.path.join(cwd, "main-roads.edg.xml")
+    with open(edg_file, "w", encoding="utf-8") as f:
+        f.write("<edges>\n")
+        for eid, pr in sorted(priority.items()):
+            f.write(f"    <edge id={quoteattr(eid)} priority={quoteattr(str(pr))}/>\n")
+        f.write("</edges>\n")
+    out_file = os.path.join(cwd, "main-roads.net.xml")
+    args = [sumo_binary("netconvert"), "-s", net_file, "-e", edg_file, "-o", out_file]
+    if left_hand:
+        args.append("--lefthand")
+    run_tool(args, cwd, should_stop=should_stop)
+    os.replace(out_file, net_file)
+    return changed
 
 
 def densify(coords: Sequence[LonLat], step_m: float = DENSIFY_M) -> list[LonLat]:

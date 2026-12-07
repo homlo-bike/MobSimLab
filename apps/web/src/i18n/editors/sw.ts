@@ -685,16 +685,10 @@ export const editorsSw = {
   "setup.legend.lanes": "Njia za barabara, kuanzia kukuza {zoom}",
   "setup.junction.title": "Makutano",
   "setup.junction.unnamed": "Makutano yasiyo na jina",
-  "setup.junction.osmYes": "OpenStreetMap: taa za barabarani",
-  "setup.junction.osmNo": "OpenStreetMap: hakuna taa za barabarani",
-  "setup.junction.lights": "Taa za barabarani",
   "setup.junction.asOsm": "Kama ilivyo kwenye OpenStreetMap",
-  "setup.junction.yes": "Taa za barabarani",
-  "setup.junction.no": "Hakuna taa za barabarani",
   "setup.junction.note":
     "Uigaji wa barabara husimamisha mabasi na magari hapa kwenye taa nyekundu, na muda wa kutembea huongeza kusubiri kwenye vivuko.",
   "setup.junction.selected": "Makutano yaliyochaguliwa: {count}",
-  "setup.junction.mix": "Yenye taa: {on} · bila taa: {off}",
   "setup.junction.differ":
     "Kwa sasa yanatofautiana, hivyo hakuna chaguo lililowekwa alama. Chaguo lako litatumika kwa yote.",
   "setup.junction.unselect": "Ondoa {name} kwenye uteuzi",

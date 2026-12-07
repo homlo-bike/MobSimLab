@@ -27,7 +27,7 @@ import structlog
 
 from mobsim_worker.jobs.road import osm, service, sim, traffic
 from mobsim_worker.jobs.road.messages import note
-from mobsim_worker.jobs.road.network import RoadNet, Stopped, ToolTimeout, netconvert
+from mobsim_worker.jobs.road.network import RoadNet, Stopped, ToolTimeout, netconvert, set_main_roads
 
 log = structlog.get_logger("mobsim_worker")
 
@@ -246,6 +246,7 @@ def run_road(
     osm.clip(data, *_bbox(scenario))
     osm.apply_street_setup(data, scenario.get("streets", []), left_hand=left)
     osm_signals = osm.mapped_signals(data)  # before the planner's junction setup adds or removes lights
+    controls = osm.junction_controls(data, scenario.get("junctions", []))  # before lights change the tags
     lights_on, lights_off = osm.apply_junction_setup(data, scenario.get("junctions", []))
     if lights_on or lights_off:
         result["notes"].append(
@@ -254,6 +255,16 @@ def run_road(
                 "road.note.junctionSetup",
                 on=lights_on,
                 off=lights_off,
+            )
+        )
+    if controls.planner_stops or controls.osm_stops:
+        result["notes"].append(
+            note(
+                f"Stop signs: {controls.planner_stops:,} junctions set up as two-way or all-way stops, "
+                f"{controls.osm_stops:,} as OpenStreetMap maps them",
+                "road.note.stopSigns",
+                planner=controls.planner_stops,
+                osm=controls.osm_stops,
             )
         )
     depot_ways: dict[str, osm.DepotWays] = {}
@@ -292,8 +303,16 @@ def run_road(
     keep = [str(i) for i in data.ways if i >= osm.ADDED_ID_BASE]
     try:
         warnings = netconvert(
-            osm_file, net_file, workdir, left, keep, reporter.should_stop, elevation=heights > 0
+            osm_file,
+            net_file,
+            workdir,
+            left,
+            keep,
+            reporter.should_stop,
+            elevation=heights > 0,
+            node_types=controls.types,
         )
+        set_main_roads(net_file, workdir, left, controls.main, reporter.should_stop)
     except Stopped:
         return "stopped", result, None
     net = RoadNet(net_file)

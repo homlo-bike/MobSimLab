@@ -161,9 +161,20 @@ export const roadScenario = z.object({
       }),
     )
     .max(100_000),
-  /** The GIS tab's junction setups: traffic lights given (`signals: true`) or taken away, by OSM nodes. */
+  /**
+   * The GIS tab's junction setups, by OSM nodes: traffic lights given (`signals: true`) or taken away, the control
+   * (lights, two-way stop, all-way stop, none; unset: as OSM maps it) and a two-way stop's main road (OSM ways).
+   */
   junctions: z
-    .array(z.object({ nodes: z.array(z.number().int()).min(1).max(50), signals: z.boolean() }))
+    .array(
+      z.object({
+        nodes: z.array(z.number().int()).min(1).max(50),
+        signals: z.boolean().optional(),
+        control: z.enum(["signals", "two_way_stop", "all_way_stop", "none"]).optional(),
+        main: z.array(z.number().int()).max(50).optional(),
+        priority_crossings: z.boolean().optional(),
+      }),
+    )
     .max(50_000)
     .optional(),
   traffic: z.object({
