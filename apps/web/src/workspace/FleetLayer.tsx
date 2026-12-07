@@ -131,7 +131,8 @@ export function FleetLayer({
     }
     let live = true;
     loadDepots()
-      .then((e) => live && setAnswer({ input, homes: e.assignFleet(input) }))
+      .then((e) => e.assignFleet(input))
+      .then((homes) => live && setAnswer({ input, homes }))
       .catch(() => live && setAnswer(null));
     return () => {
       live = false;

@@ -16,7 +16,7 @@ import {
 } from "../street-setup/lanes";
 import type { JunctionSetup, StreetInfo, StreetInfoLoader, StreetSetup } from "../street-setup/types";
 import { shared, sharedTile } from "./cache";
-import { fetchStreetOverview, type OverviewFetcher, snapBox } from "./overview";
+import { fetchStreetOverview, type OverviewFetcher, overviewCells } from "./overview";
 import {
   drawStreetJunctions,
   drawStreetLanes,
@@ -142,11 +142,12 @@ export function useStreetLayout(
     return () => removeStreetLayout(map);
   }, [map]);
 
-  // Streets on screen, loaded when the map stops moving: from zoom 13 to 16 the street lines of the whole view at
-  // once from the project's import (one database read), else and from zoom 16 tile by tile (the lanes need the
-  // tiles). Both are kept for every map tab (./cache).
+  // Streets on screen, loaded when the map stops moving: from zoom 13 to 16 the street lines of the view from the
+  // project's import, one 0.05° square at a time (a quick database read each), else and from zoom 16 tile by tile
+  // (the lanes need the tiles). Both are kept for every map tab (./cache).
   const tiles = useRef(new Set<string>());
-  const boxes = useRef<[number, number, number, number][]>([]);
+  // The overview grid squares read so far (./overview `overviewCells`).
+  const cells = useRef(new Set<string>());
   // Whether the overview answered "not held by the import" (or failed): the tiles are read from then on.
   const noOverview = useRef(false);
   useEffect(() => {
@@ -166,38 +167,50 @@ export function useStreetLayout(
           return next;
         });
     };
-    /** Loads the street lines of the view from the overview; false when the tiles must be read instead. */
+    /**
+     * Loads the street lines of the view from the overview, square by square (nearest to the centre first, each drawn
+     * as it arrives); false when the tiles must be read instead.
+     */
     const overview = async (): Promise<boolean> => {
       if (noOverview.current || map.getZoom() >= LANE_MIN_ZOOM) return false;
       const b = map.getBounds();
-      const view: [number, number, number, number] = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
-      const inside = (o: readonly number[]) =>
-        o[0]! <= view[0] && o[1]! <= view[1] && o[2]! >= view[2] && o[3]! >= view[3];
-      if (boxes.current.some(inside)) {
+      const todo = overviewCells([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]).filter(
+        (c) => !cells.current.has(c.join(",")),
+      );
+      if (!todo.length) {
         setNote(null);
         return true;
       }
-      const box = snapBox(view);
       setNote(tNow("street.loading"));
-      try {
-        const xml = await shared(fetchOverview, `overview/${box.join(",")}`, () => fetchOverview(box));
-        if (stopped) return true;
-        if (xml === null) {
-          noOverview.current = true;
-          return false;
-        }
-        merge(parse(xml));
-        boxes.current.push(box);
-        setNote(null);
-        return true;
-      } catch (err) {
-        log.info(
-          { error: engineErrorText(err) },
-          "the street overview did not load: reading the street tiles",
-        );
+      let missing = false;
+      await Promise.all(
+        todo.map(async (box) => {
+          const key = box.join(",");
+          try {
+            const xml = await shared(fetchOverview, `overview/${key}`, () => fetchOverview(box));
+            if (stopped) return;
+            if (xml === null) {
+              missing = true;
+              return;
+            }
+            merge(parse(xml));
+            cells.current.add(key);
+          } catch (err) {
+            log.info(
+              { error: engineErrorText(err) },
+              "the street overview did not load: reading the street tiles",
+            );
+            missing = true;
+          }
+        }),
+      );
+      if (stopped) return true;
+      if (missing) {
         noOverview.current = true;
         return false;
       }
+      setNote(null);
+      return true;
     };
     const load = async () => {
       if (stopped) return;

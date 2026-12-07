@@ -39,7 +39,7 @@ describe("energy plugin values", () => {
 
   it("estimates a diesel bus and a tram line in WebAssembly", async () => {
     const engine = await loadWasmEnergy();
-    const e = engine.estimate(
+    const e = await engine.estimate(
       energyInputs([fact("Bus 1", "bus", 1_000_000, 80), fact("T1", "tram", 500_000, 200)], {}),
     );
     const [bus, tram] = e.lines;

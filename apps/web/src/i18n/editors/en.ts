@@ -752,6 +752,8 @@ export const editorsEn = {
   "setup.class.road": "Road",
   "setup.class.pedestrian": "Pedestrian zone",
   "setup.class.motorway_link": "Motorway link",
+  "setup.class.motorway": "Motorway",
+  "setup.class.bus_guideway": "Guided busway",
   "setup.x.label": "Cross-section: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "pavement",

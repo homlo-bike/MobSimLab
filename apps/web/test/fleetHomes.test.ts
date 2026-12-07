@@ -10,7 +10,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/depot-layout/depot_layout_wasm.js";
 import { depotParking } from "../src/features/capacity/parking";
 import {
-  type AssignFleet,
+  type FleetHomes,
   fleetInput,
   type FleetInput,
   lineDepot,
@@ -18,7 +18,7 @@ import {
   vehicleHomes,
 } from "../src/features/depots/fleetHomes";
 import { lineFleet } from "../src/features/depots/model";
-import type { DepotEngine, SavedDepot } from "../src/features/depots/types";
+import type { DepotEngine, DepotReports, SavedDepot } from "../src/features/depots/types";
 import type { FleetDoc } from "../src/features/fleet/model";
 import { readZip } from "../src/features/gtfs/zip";
 import { fleetFeatures, shortName } from "../src/workspace/FleetLayer";
@@ -26,8 +26,8 @@ import { roadDepot } from "../src/features/road-sim/scenario";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { PreferencesDoc } from "../src/workspace/preferences";
 
-let assign: AssignFleet;
-let engine: Pick<DepotEngine, "analyse" | "assignFleet">;
+let assign: (input: FleetInput) => FleetHomes;
+let engine: DepotReports & Pick<DepotEngine, "assignFleet">;
 let depots: SavedDepot[];
 let lines: SavedStreetLine[];
 let prefs: PreferencesDoc["values"] | undefined;
@@ -101,8 +101,8 @@ describe("Damascus: every bus has a home", () => {
     }
   });
 
-  it("parks the replay's vehicles in the step's slots, numbering from the first vehicle", () => {
-    const park = depotParking(depots, lines, null, prefs, engine);
+  it("parks the replay's vehicles in the step's slots, numbering from the first vehicle", async () => {
+    const park = await depotParking(depots, lines, null, prefs, engine);
     const out = assign(fleetInput(depots, lines, null, prefs));
     const first = out.slots.find((s) => s.line === "street:0" && s.vehicle === 1)!;
     const slot = depots
@@ -136,10 +136,10 @@ describe("Auto: the step chooses the depot", () => {
     expect(fresh.every((f) => f.depotId)).toBe(true);
   });
 
-  it("chooses for the line being edited with the others as saved", () => {
+  it("chooses for the line being edited with the others as saved", async () => {
     const k = lines.findIndex((l) => l.name.startsWith("O4"));
     const line = { ...lines[k]!, depotId: null, depotAuto: true };
-    const id = pickLineDepot(line, k, lines, depots, null, prefs, assign);
+    const id = await pickLineDepot(line, k, lines, depots, null, prefs, assign);
     expect(depots.map((d) => d.id)).toContain(id);
   });
 

@@ -740,6 +740,8 @@ export const editorsPt = {
   "setup.class.road": "Via",
   "setup.class.pedestrian": "Calçadão",
   "setup.class.motorway_link": "Acesso a rodovia",
+  "setup.class.motorway": "Autoestrada",
+  "setup.class.bus_guideway": "Via de ônibus guiado",
   "setup.x.label": "Seção transversal: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "calçada",

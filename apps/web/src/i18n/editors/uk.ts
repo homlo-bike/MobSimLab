@@ -779,6 +779,8 @@ export const editorsUk = {
   "setup.class.road": "Дорога",
   "setup.class.pedestrian": "Пішохідна зона",
   "setup.class.motorway_link": "З'їзд з автомагістралі",
+  "setup.class.motorway": "Автомагістраль",
+  "setup.class.bus_guideway": "Напрямна автобусна дорога",
   "setup.x.label": "Поперечний профіль: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "тротуар",

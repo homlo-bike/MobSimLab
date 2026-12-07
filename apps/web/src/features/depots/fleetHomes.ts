@@ -75,8 +75,8 @@ export interface FleetHomes {
   depots: { depot: string; vehicles: number; slots: number | null }[];
 }
 
-/** The step as the app calls it. */
-export type AssignFleet = (input: FleetInput) => FleetHomes;
+/** The step as the app calls it (on the server, or in the page). */
+export type AssignFleet = (input: FleetInput) => FleetHomes | Promise<FleetHomes>;
 
 /** Purpose: a street line's terminals: its first and last end stop, else its first and last point. */
 export function lineEnds(line: Pick<SavedStreetLine, "view">): LonLat[] {
@@ -202,7 +202,7 @@ export function lineDepot(homes: FleetHomes, index: number): string | null {
  * Inputs: the line as drawn now and its index, the project's lines, depots, Fleet and values, and the step.
  * Output: the depot id, or null.
  */
-export function pickLineDepot(
+export async function pickLineDepot(
   line: SavedStreetLine,
   index: number,
   lines: readonly SavedStreetLine[],
@@ -210,10 +210,10 @@ export function pickLineDepot(
   fleet: FleetDoc | null,
   prefs: PreferencesDoc["values"] | undefined,
   assign: AssignFleet,
-): string | null {
+): Promise<string | null> {
   const all = [...lines];
   all[index] = line;
-  return lineDepot(assign(fleetInput(depots, all, fleet, prefs)), index);
+  return lineDepot(await assign(fleetInput(depots, all, fleet, prefs)), index);
 }
 
 /** One vehicle as the map layer shows it. */

@@ -736,6 +736,8 @@ export const editorsTe = {
   "setup.class.road": "రహదారి",
   "setup.class.pedestrian": "పాదచారుల ప్రాంతం",
   "setup.class.motorway_link": "ఎక్స్‌ప్రెస్‌వే అనుసంధానం",
+  "setup.class.motorway": "మోటర్‌వే",
+  "setup.class.bus_guideway": "మార్గదర్శక బస్‌వే",
   "setup.x.label": "అడ్డుకోత: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "కాలిబాట",

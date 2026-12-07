@@ -60,12 +60,16 @@ export interface GtfsExportOptions {
   weekend?: { rest: number; second?: number };
 }
 
+/** The engine's answers: from the server later, or at once from an engine in the page (tests). */
 export interface GtfsEngine {
   import(
     files: Record<string, string>,
     options: GtfsImportOptions,
-  ): { timetable: Timetable; summary: GtfsSummary };
-  export(timetable: Timetable, options: GtfsExportOptions): Record<string, string>;
+  ): { timetable: Timetable; summary: GtfsSummary } | Promise<{ timetable: Timetable; summary: GtfsSummary }>;
+  export(
+    timetable: Timetable,
+    options: GtfsExportOptions,
+  ): Record<string, string> | Promise<Record<string, string>>;
 }
 
 export type GtfsEngineLoader = () => Promise<GtfsEngine>;

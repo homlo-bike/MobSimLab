@@ -730,6 +730,8 @@ export const editorsHi = {
   "setup.class.road": "सड़क",
   "setup.class.pedestrian": "पैदल क्षेत्र",
   "setup.class.motorway_link": "एक्सप्रेसवे संपर्क",
+  "setup.class.motorway": "मोटरवे",
+  "setup.class.bus_guideway": "निर्देशित बसवे",
   "setup.x.label": "अनुप्रस्थ काट: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "फ़ुटपाथ",

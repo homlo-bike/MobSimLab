@@ -1,4 +1,5 @@
 import { STOP_RULES } from "../map/stopRules";
+import { useEngineValue } from "../shell/useEngineValue";
 import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -199,24 +200,23 @@ export function WaterRouteEditor({
   );
   const [depthsFailed, setDepthsFailed] = useState(false);
 
-  const view: WaterView | null = useMemo(() => {
-    if (!kits) return null;
-    try {
-      return kits.buildWaterLine({
-        piers: doc.piers,
-        calls: doc.calls,
-        vessel,
-        headway_s: doc.headwayMin * 60,
-        layover_s: layover,
-        pax_per_call: pax,
-        speed_zones: doc.zones,
-        surroundings: around ? { ...around, depths: [...depths.values()] } : null,
-      });
-    } catch (e) {
-      setError(engineErrorText(e));
-      return null;
-    }
-  }, [kits, doc.piers, doc.calls, doc.zones, doc.headwayMin, vessel, layover, pax, around, depths]);
+  const view: WaterView | null = useEngineValue(
+    () =>
+      kits
+        ? kits.buildWaterLine({
+            piers: doc.piers,
+            calls: doc.calls,
+            vessel,
+            headway_s: doc.headwayMin * 60,
+            layover_s: layover,
+            pax_per_call: pax,
+            speed_zones: doc.zones,
+            surroundings: around ? { ...around, depths: [...depths.values()] } : null,
+          })
+        : null,
+    [kits, doc.piers, doc.calls, doc.zones, doc.headwayMin, vessel, layover, pax, around, depths],
+    (e) => setError(engineErrorText(e)),
+  );
 
   // Depths the kit asks for that are not known yet.
   const asking = useRef(new Set<string>());

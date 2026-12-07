@@ -765,6 +765,8 @@ export const editorsAr = {
   "setup.class.road": "طريق",
   "setup.class.pedestrian": "منطقة مشاة",
   "setup.class.motorway_link": "وصلة طريق سريع رئيسي",
+  "setup.class.motorway": "طريق سريع رئيسي",
+  "setup.class.bus_guideway": "مسار حافلات موجّه",
   "setup.x.label": "المقطع العرضي: {list}",
   "setup.x.sep": "، ",
   "setup.x.walk": "رصيف المشاة",

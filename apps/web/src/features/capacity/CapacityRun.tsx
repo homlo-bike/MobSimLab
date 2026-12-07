@@ -775,7 +775,7 @@ export function CapacityRun({
   const parkingNow = async () => {
     if (!depots.some((d) => d.layout?.lanes.length)) return undefined;
     try {
-      return depotParking(depots, streetLines, fleet, prefs, await loadDepots());
+      return await depotParking(depots, streetLines, fleet, prefs, await loadDepots());
     } catch {
       return undefined;
     }

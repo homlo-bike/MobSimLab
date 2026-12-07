@@ -709,6 +709,8 @@ export const editorsIg = {
   "setup.class.road": "Okporo ụzọ",
   "setup.class.pedestrian": "Mpaghara ndị na-eji ụkwụ aga",
   "setup.class.motorway_link": "Njikọ okporo ụzọ ọsọ ọsọ",
+  "setup.class.motorway": "Okporo ụzọ awara awara",
+  "setup.class.bus_guideway": "Ụzọ bọs a na-eduzi",
   "setup.x.label": "Mbepụ obe: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "ụzọ ụkwụ",

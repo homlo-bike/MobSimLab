@@ -64,7 +64,7 @@ export async function saveFeed(
   const engine = await loadEngine();
   const today = new Date();
   const day = (d: Date) => d.toISOString().slice(0, 10).replaceAll("-", "");
-  const files = engine.export(timetable, {
+  const files = await engine.export(timetable, {
     agency_name: projectName || "MobSimLab",
     agency_url: window.location.origin,
     agency_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
@@ -146,7 +146,7 @@ export function GtfsSection({
       const files = await readZip(new Uint8Array(await file.arrayBuffer()));
       const engine = await loadEngine();
       const b = map?.getBounds();
-      const got = engine.import(files, {
+      const got = await engine.import(files, {
         ...(date ? { date: gtfsDate(date) } : {}),
         ...(inView && b ? { bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] } : {}),
       });
