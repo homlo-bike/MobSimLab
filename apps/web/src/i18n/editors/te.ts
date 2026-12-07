@@ -14,7 +14,7 @@ export const editorsTe = {
   "rail.stations.one": "{count} స్టేషన్",
   "rail.stations.other": "{count} స్టేషన్లు",
   "rail.backToNetwork": "నెట్‌వర్క్‌కు తిరిగి",
-  "street.allLines": "అన్ని లైన్లు",
+  "street.finishEditing": "సవరణ ముగించు",
   "street.pickLine":
     "ఒక లైన్ సెట్టింగ్‌లు చూడడానికి మ్యాప్‌లో లేదా జాబితాలో దాన్ని ఎంచుకోండి, లేదా కొత్తది ప్రారంభించండి.",
   "rail.multi.mixed": "వేర్వేరు విలువలు",

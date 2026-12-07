@@ -66,6 +66,9 @@ export type CreateToolsProps = {
   editedStreet: number | null;
   /** Counts up when another street line is opened, so its editor starts anew. */
   streetSwitch: number;
+  /** Whether the street line opening now brings the map onto it (the planner picked it). */
+  frameStreet: boolean;
+  onStreetFramed: () => void;
   switchStreet: (i: number | null) => void;
   setLine: P<typeof StreetLineEditor>["onLineChange"];
   saveStreet: P<typeof StreetLineEditor>["onSave"];
@@ -129,6 +132,8 @@ export function CreateTools({
   openSuggest,
   editedStreet,
   streetSwitch,
+  frameStreet,
+  onStreetFramed,
   switchStreet,
   setLine,
   saveStreet,
@@ -190,6 +195,8 @@ export function CreateTools({
             junctions={junctions}
             junctionTiming={junctionTiming}
             initial={savedStreet[editedStreet] ?? null}
+            frame={frameStreet}
+            onFramed={onStreetFramed}
             onSave={saveStreet}
             defaultName={t("street.lineN", { n: editedStreet + 1 })}
             defaultColor={
@@ -265,6 +272,8 @@ export function CreateTools({
             area={area}
             onOpenArea={onOpenArea}
             initial={railway}
+            // Switching tabs or tools keeps the map where it is.
+            frame={false}
             onDocChange={(d) => drawings.set("railway", d)}
             onTopologyChange={setRailTopology}
             onPublish={(tt, paths) =>

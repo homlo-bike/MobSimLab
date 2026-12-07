@@ -19,7 +19,7 @@ export const editorsAr = {
   "rail.stations.few": "{count} محطات",
   "rail.stations.other": "{count} محطة",
   "rail.backToNetwork": "العودة إلى الشبكة",
-  "street.allLines": "كل الخطوط",
+  "street.finishEditing": "إنهاء التعديل",
   "street.pickLine": "اختر خطًا على الخريطة أو من القائمة لرؤية إعداداته، أو ابدأ خطًا جديدًا.",
   "rail.multi.mixed": "قيم مختلفة",
   "rail.multi.mixedShort": "مختلط",

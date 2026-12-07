@@ -25,6 +25,7 @@ vi.mock("maplibre-gl", () => ({
 }));
 vi.mock("../src/features/street-lines/mapLayers", () => ({
   HIT_LAYER: "sl-legs-hit",
+  OTHERS_HIT_LAYER: "sl-others-hit",
   ensureLayers: vi.fn(),
   removeLayers: vi.fn(),
   setLineColor: vi.fn(),
@@ -44,6 +45,7 @@ import {
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import {
+  beforeLanes,
   closedBySetups,
   keepRoutedLegs,
   lineTiles,
@@ -78,6 +80,7 @@ function sampleView(kinds: PointKind[]): LineView {
     from: p.id,
     to: points[(i + 1) % points.length]!.id,
     coords: [p.lonlat, points[(i + 1) % points.length]!.lonlat],
+    lane_coords: [p.lonlat, points[(i + 1) % points.length]!.lonlat],
     length_m: 400,
     time_s: 60,
     direct_m: 400,
@@ -344,6 +347,7 @@ describe("Street line editor", () => {
   it("adds a point where the planner clicks", async () => {
     const { engine, handlers } = await opened();
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole("button", { name: /Add point/ }));
     act(() => handlers.get("click")!({ lngLat: { lng: 7.415, lat: 43.733 }, point: { x: 10, y: 10 } }));
     expect(engine.insertPoint).toHaveBeenCalledWith(3, [7.415, 43.733], "via");
     expect(screen.getByText("Via point 4")).toBeTruthy();
@@ -476,6 +480,9 @@ describe("Street line editor", () => {
   it("switches tools from the palette and the keyboard", async () => {
     await opened();
     const pressed = (name: RegExp) => screen.getByRole("button", { name }).getAttribute("aria-pressed");
+    // Select and move in hand on opening, as in every Create tool.
+    expect(pressed(/Select and move/)).toBe("true");
+    fireEvent.keyDown(window, { key: "p" });
     expect(pressed(/Add point/)).toBe("true");
     fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
@@ -524,6 +531,7 @@ describe("Street line editor", () => {
   it("shows the mode first, right under the tool choice, and no rules of its own", async () => {
     await opened();
     // With the Add point tool the line's level crossings, depot runs and service are not shown.
+    fireEvent.click(screen.getByRole("button", { name: /Add point/ }));
     expect(screen.queryByText("Service")).toBeNull();
     // The line's sections show with "Select and move".
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
@@ -605,6 +613,7 @@ describe("Street line saved with the project", () => {
     expect((onSave.mock.calls[0]![0] as SavedStreetLine).routedWith).toMatch(/^[0-9a-f]{16}$/);
 
     // The planner's next change is saved, with the names they gave and the route for the journey planner.
+    fireEvent.click(screen.getByRole("button", { name: /Add point/ }));
     act(() => handlers.get("click")!({ lngLat: { lng: 7.42, lat: 43.735 }, point: { x: 10, y: 10 } }));
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(2));
     const line = onSave.mock.calls[1]![0] as SavedStreetLine;
@@ -612,6 +621,38 @@ describe("Street line saved with the project", () => {
     expect(line.points[0]).toMatchObject({ name: "Harbour" });
     expect(line.points.at(-1)).toMatchObject({ kind: "via", name: null });
     expect(line.view.points).toHaveLength(line.points.length);
+  });
+
+  it("routes a line saved before routes were drawn in their lane again on opening, and saves it in its lane", async () => {
+    const engine = fakeEngine();
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    const fitBounds = vi.fn();
+    Object.assign(map, { fitBounds, jumpTo: vi.fn() });
+    const view = sampleView(["end_stop", "via", "stop"]);
+    const old = {
+      ...saved,
+      routedWith: routeKey(saved, AROUND),
+      view: { ...view, legs: view.legs.map((l) => ({ ...l, lane_coords: undefined })) },
+    };
+    expect(beforeLanes(old.view)).toBe(true);
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={old}
+          frame={false}
+          onSave={onSave}
+        />,
+      ),
+    );
+    await waitFor(() => expect(engine.insertPoint).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(beforeLanes((onSave.mock.calls[0]![0] as SavedStreetLine).view)).toBe(false);
+    // Opened again on a tab or tool switch, the map stays where it is.
+    expect(fitBounds).not.toHaveBeenCalled();
   });
 
   it("saves the route again when more streets complete it, but not a route with fewer legs found", async () => {
@@ -736,6 +777,7 @@ describe("Street line saved with the project", () => {
     expect(routesMore(saved.view, missing)).toBe(true);
 
     // The planner's first change gives the engine the line, applies the change and saves the new route.
+    fireEvent.click(screen.getByRole("button", { name: /Add point/ }));
     act(() => handlers.get("click")!({ lngLat: { lng: 7.42, lat: 43.735 }, point: { x: 10, y: 10 } }));
     expect(engine.insertPoint).toHaveBeenCalledTimes(4);
     expect(engine.insertPoint).toHaveBeenNthCalledWith(1, 0, [7.411, 43.731], "end_stop");
@@ -1261,6 +1303,22 @@ describe("Street line list", () => {
     confirm.mockRestore();
   });
 
+  it("finishes editing the line open and goes back to the list of lines", () => {
+    const onClose = vi.fn();
+    render(
+      <LineList
+        names={["Line 1"]}
+        current={0}
+        onSelect={vi.fn()}
+        onNew={vi.fn()}
+        onDelete={vi.fn()}
+        onClose={onClose}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Finish editing" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it("shows a new line not drawn yet and offers no delete for it", () => {
     render(<LineList names={["Line 1"]} current={1} onSelect={vi.fn()} onNew={vi.fn()} onDelete={vi.fn()} />);
     expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("1");
@@ -1518,8 +1576,8 @@ describe("a saved street route", () => {
       ).toBeTruthy(),
     );
     expect(within(log).getByText("Starting the routing engine…")).toBeTruthy();
-    expect(within(log).getByText(/Click on a street to add the next point/)).toBeTruthy();
+    expect(within(log).getByText(/Drag a point to move it/)).toBeTruthy();
     // The hint is not over the map as well.
-    expect(screen.getAllByText(/Click on a street to add the next point/)).toHaveLength(1);
+    expect(screen.getAllByText(/Drag a point to move it/)).toHaveLength(1);
   });
 });

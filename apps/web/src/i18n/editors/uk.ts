@@ -16,7 +16,7 @@ export const editorsUk = {
   "rail.stations.many": "{count} станцій",
   "rail.stations.other": "{count} станції",
   "rail.backToNetwork": "Назад до мережі",
-  "street.allLines": "Усі лінії",
+  "street.finishEditing": "Завершити редагування",
   "street.pickLine": "Виберіть лінію на карті або в списку, щоб побачити її налаштування, або почніть нову.",
   "rail.multi.mixed": "Різні значення",
   "rail.multi.mixedShort": "різні",

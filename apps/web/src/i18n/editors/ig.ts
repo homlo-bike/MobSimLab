@@ -13,7 +13,7 @@ export const editorsIg = {
     "Obosara ụzọ ígwè {gauge} mm · oghere etiti ụzọ ígwè {centres} m · radius kacha nta {minRadius} m (a tụrụ aro {radius} m) · mgbago kacha elu {gradient} ‰ · ọsọ nhazi {speed} km/h · ikpo okwu {platform} m na {height} mm · {power}",
   "rail.stations.other": "ọdụ {count}",
   "rail.backToNetwork": "Laghachi na netwọk",
-  "street.allLines": "Ahịrị niile",
+  "street.finishEditing": "Mechaa idezi",
   "street.pickLine": "Họrọ ahịrị na map ma ọ bụ na ndepụta ka ịhụ ntọala ya, ma ọ bụ malite ọhụrụ.",
   "rail.multi.mixed": "Ụkpụrụ dị iche iche",
   "rail.multi.mixedShort": "agwakọtara",

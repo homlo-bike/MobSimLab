@@ -14,7 +14,7 @@ export const editorsAm = {
   "rail.stations.one": "{count} ጣቢያ",
   "rail.stations.other": "{count} ጣቢያዎች",
   "rail.backToNetwork": "ወደ መረቡ ተመለስ",
-  "street.allLines": "ሁሉም መስመሮች",
+  "street.finishEditing": "ማስተካከል ጨርስ",
   "street.pickLine": "ቅንብሮቹን ለማየት በካርታው ወይም በዝርዝሩ ውስጥ መስመር ይምረጡ፣ ወይም አዲስ ይጀምሩ።",
   "rail.multi.mixed": "የተለያዩ እሴቶች",
   "rail.multi.mixedShort": "የተቀላቀለ",

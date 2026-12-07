@@ -112,7 +112,7 @@ export const MARKS = ["errors", "warnings"] as const;
  * (workspace/OtherModesLayer, ids `om-`) and the elements it does not draw (workspace/PinnedLayers, ids `pin-`).
  */
 export const ELEMENT_LAYERS: Record<Element, readonly string[]> = {
-  stops: ["om-stops", "om-kit-stops"],
+  stops: ["om-stop-shapes", "om-stop-shape-edges", "om-stops", "om-kit-stops"],
   stations: ["om-rail-platforms", "pin-stations"],
   serviceLines: ["om-lines", "pin-service-lines"],
   tracks: ["om-rail-tracks", "om-rails"],

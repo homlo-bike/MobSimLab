@@ -178,7 +178,8 @@ export function SpanLineEditor({
   const [doc, setDoc] = useState<SpanDoc>(() =>
     initial ? { ...emptyDoc(tool), ...initial } : loadLocal(storageKey, emptyDoc(tool)),
   );
-  const [mode, setMode] = useState<Tool>("add");
+  // Select and move in hand on opening, as in every Create tool.
+  const [mode, setMode] = useState<Tool>("select");
   const [selected, setSelected] = useState<number | null>(null);
 
   useEffect(() => {

@@ -228,6 +228,14 @@ export function unroutedParts(view: LineView): UnroutedParts | null {
   return legs || depotRuns ? { legs, depotRuns, straightM } : null;
 }
 
+/**
+ * Purpose: whether a saved route was worked out before routes were drawn in their lane: a leg found has no
+ * `lane_coords`, so it would be drawn along the middle of the street. Such a route is routed again on opening.
+ */
+export function beforeLanes(view: LineView): boolean {
+  return (view.legs ?? []).some((l) => l.status !== "error" && l.coords.length >= 2 && !l.lane_coords);
+}
+
 const same = (a: LonLat | undefined, b: LonLat | undefined) =>
   !!a && !!b && Math.abs(a[0] - b[0]) < 1e-7 && Math.abs(a[1] - b[1]) < 1e-7;
 

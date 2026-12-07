@@ -13,7 +13,7 @@ export const editorsYo = {
     "Fífẹ̀ ojú irin {gauge} mm · àlàfo àárín ojú irin {centres} m · rédíọ́sì tó kéré jù {minRadius} m (tí a dámọ̀ràn {radius} m) · ìtẹ̀sí tó ga jù {gradient} ‰ · ìyára àpẹrẹ {speed} km/h · pẹpẹ {platform} m ní {height} mm · {power}",
   "rail.stations.other": "ibùdókọ̀ {count}",
   "rail.backToNetwork": "Padà sí nẹ́tíwọ̀ọ̀kì",
-  "street.allLines": "Gbogbo ìlà",
+  "street.finishEditing": "Parí àtúnṣe",
   "street.pickLine": "Yan ìlà kan lórí máàpù tàbí nínú àkójọ láti rí ètò rẹ̀, tàbí bẹ̀rẹ̀ tuntun.",
   "rail.multi.mixed": "Ìye tó yàtọ̀",
   "rail.multi.mixedShort": "àdàlú",
