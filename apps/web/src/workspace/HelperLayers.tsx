@@ -237,7 +237,7 @@ export function HelperLayers({
     if (streets) add.push("streets");
     for (const k of add) {
       const src = `hl-${k}`;
-      if (!map.getSource(src)) map.addSource(src, { type: "geojson", data: fc([]) });
+      if (!map.getSource(src)) map.addSource(src, { type: "geojson", data: fc([]) as never });
       for (const l of spec[k]) if (!map.getLayer(l.id)) map.addLayer(l);
     }
     return () => {

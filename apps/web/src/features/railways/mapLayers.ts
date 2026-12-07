@@ -97,13 +97,13 @@ const atZ = (z: number, f?: FilterSpecification): FilterSpecification =>
  */
 export function ensureRailLayers(map: MapLibreMap, lat: number): void {
   if (map.getSource(`${P}tracks`)) return;
-  for (const n of LAYER_NAMES) map.addSource(`${P}${n}`, { type: "geojson", data: EMPTY });
-  map.addSource(`${P}issues`, { type: "geojson", data: EMPTY });
-  map.addSource(`${P}selection`, { type: "geojson", data: EMPTY });
-  map.addSource(TRACK_END_LAYER, { type: "geojson", data: EMPTY });
-  map.addSource(STORAGE_LABEL_LAYER, { type: "geojson", data: EMPTY });
-  map.addSource(OVERVIEW, { type: "geojson", data: EMPTY });
-  map.addSource(STATION_MARKS, { type: "geojson", data: EMPTY });
+  for (const n of LAYER_NAMES) map.addSource(`${P}${n}`, { type: "geojson", data: EMPTY as never });
+  map.addSource(`${P}issues`, { type: "geojson", data: EMPTY as never });
+  map.addSource(`${P}selection`, { type: "geojson", data: EMPTY as never });
+  map.addSource(TRACK_END_LAYER, { type: "geojson", data: EMPTY as never });
+  map.addSource(STORAGE_LABEL_LAYER, { type: "geojson", data: EMPTY as never });
+  map.addSource(OVERVIEW, { type: "geojson", data: EMPTY as never });
+  map.addSource(STATION_MARKS, { type: "geojson", data: EMPTY as never });
   const layers: LayerSpecification[] = [];
   // The overview of existing railways from the project's import, while the map is zoomed out past where the
   // railway tiles load; from there on the tiles' railways (below) take over.
@@ -585,7 +585,7 @@ export const LOWEST_STATION_NAME = stationNameLayer(CLASS_ORDER[CLASS_ORDER.leng
 
 /** Purpose: draw the stations (points with `id`, `name`, `cls` and `selected`). Side effects: replaces the data. */
 export function drawStationMarks(map: MapLibreMap, marks: FeatureCollection): void {
-  (map.getSource(STATION_MARKS) as GeoJSONSource | undefined)?.setData(marks);
+  (map.getSource(STATION_MARKS) as GeoJSONSource | undefined)?.setData(marks as never);
 }
 
 /** Purpose: remove every railway layer and source. Side effects: changes the map style. */
@@ -623,8 +623,8 @@ export function drawRail(
         >[0]);
     shown.set(source, layers.version(n));
   }
-  (map.getSource(`${P}issues`) as GeoJSONSource | undefined)?.setData(issuesToGeoJson(view.issues));
-  (map.getSource(`${P}selection`) as GeoJSONSource | undefined)?.setData(selection);
+  (map.getSource(`${P}issues`) as GeoJSONSource | undefined)?.setData(issuesToGeoJson(view.issues) as never);
+  (map.getSource(`${P}selection`) as GeoJSONSource | undefined)?.setData(selection as never);
 }
 
 /** Source and layer of the overview of existing railways (`drawRailOverview`). */
@@ -632,12 +632,12 @@ const OVERVIEW = `${P}existing-overview`;
 
 /** Purpose: show the overview of existing railways (GeoJSON lines with `service`), drawn below MIN_LOAD_ZOOM. */
 export function drawRailOverview(map: MapLibreMap, lines: FeatureCollection): void {
-  (map.getSource(OVERVIEW) as GeoJSONSource | undefined)?.setData(lines);
+  (map.getSource(OVERVIEW) as GeoJSONSource | undefined)?.setData(lines as never);
 }
 
 /** Purpose: label the storage tracks. Side effects: replaces the source's data. */
 export function drawStorageLabels(map: MapLibreMap, labels: FeatureCollection): void {
-  (map.getSource(STORAGE_LABEL_LAYER) as GeoJSONSource | undefined)?.setData(labels);
+  (map.getSource(STORAGE_LABEL_LAYER) as GeoJSONSource | undefined)?.setData(labels as never);
 }
 
 /** Purpose: show or hide the connection points (while drawing track). */

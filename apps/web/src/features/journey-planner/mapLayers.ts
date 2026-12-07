@@ -101,7 +101,7 @@ export function journeyToGeoJson(j: Journey | null, paths: LegPaths = {}): Featu
 /** Purpose: add the planner's sources and layers once (style loaded). */
 export function ensureLayers(map: MapLibreMap): void {
   if (map.getSource("jp-journey")) return;
-  for (const id of SOURCES) map.addSource(id, { type: "geojson", data: EMPTY });
+  for (const id of SOURCES) map.addSource(id, { type: "geojson", data: EMPTY as never });
   map.addLayer({
     id: "jp-zones-fill",
     type: "fill",

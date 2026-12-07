@@ -99,9 +99,9 @@ function draftFeatures(points: readonly LonLat[]) {
 
 /** Purpose: add the window's sources and layers to its map. */
 function addLayers(map: MapLibreMap) {
-  map.addSource(SRC, { type: "geojson", data: collection([]) });
-  map.addSource(HANDLES, { type: "geojson", data: collection([]) });
-  map.addSource(DRAFT, { type: "geojson", data: collection([]) });
+  map.addSource(SRC, { type: "geojson", data: collection([]) as never });
+  map.addSource(HANDLES, { type: "geojson", data: collection([]) as never });
+  map.addSource(DRAFT, { type: "geojson", data: collection([]) as never });
   map.addLayer({
     id: FILL,
     type: "fill",

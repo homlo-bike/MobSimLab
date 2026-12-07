@@ -208,7 +208,7 @@ export function OtherModesLayer({
   useEffect(() => {
     if (!map) return;
     for (const id of Object.values(SRC))
-      if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: EMPTY });
+      if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: EMPTY as never });
     // Under the tools' own layers, which are added after these.
     for (const l of LAYERS) if (!map.getLayer(l.id)) map.addLayer(l);
     return () => {

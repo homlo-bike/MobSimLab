@@ -65,7 +65,9 @@ Simulated drivers follow each other closely and never make mistakes, so the coun
 
 ## Replay
 
-A finished run shows **Replay**. **Play** moves the line vehicles on the map at the chosen **speed** (1× to 300× real time); **Pause** stops, **Reset** goes back to the start, and the **time** slider jumps to any moment. At closer zoom each vehicle shows its line and number.
+A finished run shows **Replay**. **Play** moves the line vehicles on the map at the chosen **speed** (1× to 300× real time); **Pause** stops, **Reset** goes back to the start, and the **time** slider jumps to any moment. At closer zoom each vehicle shows its line and number. A fading trail in its line's colour shows the way each vehicle came over the last 3 minutes.
+
+Every line vehicle is on the map for the whole replay: parked in its depot slot until it leaves, then driving out of the slot, and back into its slot after its last trip. A vehicle that starts or ends on the street (its line has no depot, or it could not get into or out of the depot) stands where it starts until it leaves, and where it stops after it is done, instead of appearing or disappearing.
 
 Every line vehicle is on the map for the whole replay: parked in its depot slot until it leaves, then driving out of the slot, and back into its slot after its last trip. A vehicle that starts or ends on the street (its line has no depot, or it could not get into or out of the depot) stands where it starts until it leaves, and where it stops after it is done, instead of appearing or disappearing.
 

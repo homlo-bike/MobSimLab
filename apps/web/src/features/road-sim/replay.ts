@@ -230,6 +230,13 @@ export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
   return out;
 }
 
+/** Purpose: a line's vehicle length and width in a replay, m; its mode's usual size in replays without them. */
+export function replaySize(r: Replay, line: number): [number, number] {
+  const l = r.lines.find((x) => x.index === line);
+  const d = DEFAULT_SIZE[l?.mode ?? "bus"] ?? DEFAULT_SIZE.bus!;
+  return [l?.length_m ?? d[0], l?.width_m ?? d[1]];
+}
+
 /** Purpose: whether the replay has the vehicles' stop times, so it can colour them by service and delay. */
 export function hasServiceTimes(r: Replay): boolean {
   return r.vehicles.some((v) => Array.isArray(v.st) && v.st.length > 0);
