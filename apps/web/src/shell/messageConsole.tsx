@@ -446,6 +446,17 @@ export const CONSOLE_HEIGHT = 208;
 const MIN_HEIGHT = 96;
 /** The most of the space above it the console can take: the map or the tab keeps the rest. */
 const MAX_SHARE = 0.85;
+/**
+ * The most on a phone (narrower than Tailwind's `sm`, 640 px): there the map shares its height with the bottom
+ * sheet, so the console keeps to the share it had before it could be resized and the map keeps most of the screen.
+ */
+const PHONE_MAX_SHARE = 0.4;
+const PHONE_WIDTH = 640;
+
+/** Purpose: the most of the space above it the console can take on this screen. */
+function maxShare(): number {
+  return typeof window !== "undefined" && window.innerWidth < PHONE_WIDTH ? PHONE_MAX_SHARE : MAX_SHARE;
+}
 /** How far one press of an arrow key moves the console's edge, px. */
 const HEIGHT_STEP = 24;
 
@@ -528,7 +539,7 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
   // The most the console can be: a share of the space it and what is above it have.
   const tallest = () => {
     const room = box.current?.parentElement?.clientHeight ?? 0;
-    return room > 0 ? Math.max(MIN_HEIGHT, Math.floor(room * MAX_SHARE)) : Number.POSITIVE_INFINITY;
+    return room > 0 ? Math.max(MIN_HEIGHT, Math.floor(room * maxShare())) : Number.POSITIVE_INFINITY;
   };
   const resize = (h: number) => {
     const next = Math.round(Math.min(tallest(), Math.max(MIN_HEIGHT, h)));
@@ -584,7 +595,7 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
       ref={box}
       aria-label={t("console.title")}
       data-testid="message-console"
-      className={`relative flex shrink-0 flex-col border-t border-slate-300 bg-white ${open ? "max-h-[85%]" : ""}`}
+      className={`relative flex shrink-0 flex-col border-t border-slate-300 bg-white ${open ? "max-h-[40%] sm:max-h-[85%]" : ""}`}
       style={open ? { height } : undefined}
     >
       {open && (
