@@ -6,6 +6,7 @@ import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
 import { AGENT_MAX_OPEN_RUNS, summariseResult } from "../src/agents/run.tools";
 import { capacityParams, MAX_SWEEP_VARIANTS, sweepDesign, variantCount } from "../src/simulation/params";
+import { roadScenario } from "../src/simulation/road";
 import type { RunDetail } from "../src/simulation/runs.service";
 
 // Tool answers are JSON; the tests read into them freely.
@@ -61,6 +62,7 @@ async function connect(
   scopes: AgentPrincipal["scopes"],
   runs: Record<string, unknown>,
   drawn: Record<string, unknown> = {},
+  more: Record<string, unknown> = {},
 ) {
   const principal: AgentPrincipal = {
     userId: "u1",
@@ -71,6 +73,7 @@ async function connect(
     scopes,
   };
   const projects = {
+    authorize: vi.fn(async () => "editor"),
     list: vi.fn(async () => [
       {
         id: PROJECT,
@@ -87,7 +90,7 @@ async function connect(
     scenarios: {},
     analysis: {},
     access: {},
-    simulation: { runs, projects, drawn },
+    simulation: { runs, projects, drawn, ...more },
     instanceName: "Test",
   } as unknown as ToolDeps;
   const server = buildMcpServer(principal, deps);
@@ -384,5 +387,68 @@ describe("run tools", () => {
     expect(s.json!.full_result).toBeUndefined();
     const f = await call("get_run_status", { project_id: PROJECT, run_id: RUN, detail: "full" });
     expect(f.json!.full_result.variants).toHaveLength(3);
+  });
+});
+
+describe("road runs", () => {
+  const built = (over: Record<string, unknown> = {}) => ({
+    params: { from_s: 25200, to_s: 32400, warmup_s: 1800, seed: 1 },
+    scenario: { lines: [], depots: [] },
+    skipped: [],
+    noDepot: [],
+    unknownLines: [],
+    dwellNote: null,
+    ...over,
+  });
+
+  it("are built from the project as the simulator tab builds them, then started", async () => {
+    const roadRun = vi.fn(async () => built({ noDepot: [{ index: 0, name: "B1" }] }));
+    const start = vi.fn(async () => detail({ kind: "road" }));
+    const parse = vi.spyOn(roadScenario, "safeParse").mockReturnValue({
+      success: true,
+      data: { lines: [] },
+    } as never);
+    const { call } = await connect(["simulation:run"], { start }, {}, { projectRuns: { roadRun } });
+    const r = await call("start_road_run", { project_id: PROJECT, period: "peaks", warmup_min: 15 });
+    parse.mockRestore();
+    expect(r.isError).toBe(false);
+    expect(roadRun).toHaveBeenCalledWith(expect.anything(), PROJECT, {
+      from_s: 25200,
+      to_s: 32400,
+      second: { from_s: 57600, to_s: 64800 },
+      warmup_s: 900,
+      seed: 1,
+      conflicts: false,
+    });
+    expect(start).toHaveBeenCalledWith(
+      expect.anything(),
+      PROJECT,
+      expect.objectContaining({ kind: "road" }),
+      expect.objectContaining({ tool: "start_road_run" }),
+    );
+    expect(r.json!.lines_without_a_depot).toEqual([{ index: 0, name: "B1" }]);
+  });
+
+  it("refuse a custom period without its times, and lines the project does not have", async () => {
+    const roadRun = vi.fn(async () => built({ unknownLines: ["X9"] }));
+    const start = vi.fn();
+    const { call } = await connect(["simulation:run"], { start }, {}, { projectRuns: { roadRun } });
+    const custom = await call("start_road_run", { project_id: PROJECT, period: "custom", from_s: 3600 });
+    expect(custom.isError).toBe(true);
+    expect(custom.text).toContain("from_s and to_s");
+    const unknown = await call("start_road_run", { project_id: PROJECT, lines: ["X9"] });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.text).toContain("no street line X9");
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it("say which lines cannot run when none can", async () => {
+    const roadRun = vi.fn(async () =>
+      built({ skipped: [{ index: 0, name: "B1", problem: "noRoute" }], scenario: { lines: [] } }),
+    );
+    const { call } = await connect(["simulation:run"], { start: vi.fn() }, {}, { projectRuns: { roadRun } });
+    const r = await call("start_road_run", { project_id: PROJECT });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("no street line can run: B1 (noRoute)");
   });
 });

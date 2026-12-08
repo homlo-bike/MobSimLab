@@ -14,7 +14,7 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
    - **project:read**: read your agent scenarios (stops, lines, service levels, validation) and the projects you are a member of: everything they have saved, their results, value history and assumptions report.
    - **analysis:run**: run analyses (stop spacing, walk coverage, catchments, journeys, benchmarks).
    - **scenario:write**: create agent scenarios and change them. Never the base network, sharing, users or settings.
-   - **simulation:run**: read your projects' saved simulation runs, and start, stop and rerun rail capacity runs and settings sweeps in projects where you are an Owner or Editor.
+   - **simulation:run**: read your projects' saved simulation runs, and start, stop and rerun rail capacity runs, settings sweeps and road runs in projects where you are an Owner or Editor.
      Untick what you do not want and click **Allow**.
 4. Ask Claude, for example: _"Create a scenario with a bus line from the station to the hospital every 10 minutes, then tell me what share of the area is within a 15-minute walk of a stop and where the gaps are."_
 
@@ -53,6 +53,7 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `list_runs`                             | A project's saved simulation runs                                                                                                                                                                                   | simulation:run |
 | `start_run`                             | The simulator tab's rail capacity run on the background worker, saved with the project                                                                                                                              | simulation:run |
 | `run_sweep`                             | The capacity run once per variant of its settings, in one job, with the Pareto front                                                                                                                                | simulation:run |
+| `start_road_run` | The simulator tab's road run (street lines, depots and background traffic in SUMO), built from the project as the Run button builds it | simulation:run |
 | `get_run_status`, `cancel_run`, `rerun` | Follow a run and read its result; stop it; run it again in place                                                                                                                                                    | simulation:run |
 | `design_line_network`                   | The Tables tab's Design lines: street lines and headways designed from a finished demand run, within a fleet or cost limit                                                                                          | simulation:run |
 | `save_line_design_options`              | Save options of a line design as Tables tab scenarios                                                                                                                                                               | simulation:run |
@@ -91,6 +92,10 @@ Agents run the simulator tab's **rail capacity run** on the background worker ([
 - **Latin hypercube** (McKay, Beckman & Conover, 1979): a set number of variants spread evenly over ranges, drawn with a seed so the same sweep gives the same variants.
 
 Each variant is measured (verdict, trains needed, trains out at peak, unplaced trips, highest capacity consumption, lowest punctuality with and without delays, largest knock-on and residual delay), and the result keeps the **Pareto front** over the objectives the agent picks: the variants no other variant beats on every objective. A sweep runs at most 200 variants and keeps the period fixed. Sweeps are in the project's runs list for agents and the API; the simulator tab lists capacity runs only.
+
+### Road runs
+
+`start_road_run` starts the simulator tab's **road run** ([simulator guide](simulator.md)) on the background worker: the project's street lines with their depots, among the background traffic of the GIS tab's street and junction setups, in SUMO, for one period (`am`, `midday`, `pm`, `evening`, or `custom` with `from_s` and `to_s`) or both peaks in one run (`peaks`). The server builds the run from the project as saved, with the web app's own code, so it is the run you get with the Run button: the depot layouts checked by the depot engine, the cars' emission class, and each line's dwells from passengers (the Tables tab's ridership estimate, the demand run picked for ridership, and your own boardings). `lines` runs only some street lines, by id. The answer lists the lines left out and why, and the lines that run without a depot. Follow the run with `get_run_status`.
 
 ### Reading a project
 

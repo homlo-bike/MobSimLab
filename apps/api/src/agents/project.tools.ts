@@ -1,12 +1,11 @@
 import { gunzipSync } from "node:zlib";
-import { BadRequestException } from "@nestjs/common";
 import { z } from "zod";
 import type { MslabContentsService } from "../mslab/contents";
 import type { PluginsService } from "../plugins/plugins.service";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
-import { Raw } from "./raw";
+import { AgentRefusal, Raw } from "./raw";
 import { assumptionsReport, type ReportLine } from "./report";
 import { MAX_FULL_RESULT_CHARS, type RunToolHost } from "./run.tools";
 
@@ -84,7 +83,7 @@ const path = z
   );
 
 /** A part of a document could not be found, or a value is too large: the agent sees the message as a tool error. */
-export class ProjectToolError extends BadRequestException {}
+export class ProjectToolError extends AgentRefusal {}
 
 /** Purpose: the part of `value` at `path` (keys of objects, positions of lists). */
 export function pick(value: unknown, at: readonly (string | number)[] = []): unknown {

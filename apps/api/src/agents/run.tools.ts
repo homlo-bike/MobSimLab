@@ -23,7 +23,10 @@ import {
   type LineDesignParams,
 } from "../simulation/line-design";
 import type { LineDesignService } from "../simulation/line-design.service";
+import type { ProjectRunsService } from "../simulation/project-runs";
+import { roadParams, roadScenario } from "../simulation/road";
 import type { Scope } from "./oauth";
+import { AgentRefusal } from "./raw";
 
 /**
  * Agent tools for simulation runs on the background worker (ADR-0035 §7, phase C): the rail capacity run of
@@ -43,6 +46,8 @@ export interface RunToolDeps {
   projects: ProjectsService;
   drawn: DrawnNetworkService;
   designs: LineDesignService;
+  /** The page's own run builders on the server (road runs; absent in tests that do not use them). */
+  projectRuns?: ProjectRunsService;
 }
 
 /** What the tools need from the MCP server: the agent, and the scope-checking wrapper of mcp.tools.ts. */
@@ -398,6 +403,128 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       },
     ),
   );
+
+  // The Simulator tab's road run's periods (features/road-sim/RoadSimulation.tsx).
+  const H = 3600;
+  const ROAD_PERIODS = {
+    am: { from_s: 7 * H, to_s: 9 * H },
+    midday: { from_s: 11 * H, to_s: 13 * H },
+    pm: { from_s: 16 * H, to_s: 18 * H },
+    evening: { from_s: 20 * H, to_s: 22 * H },
+    peaks: { from_s: 7 * H, to_s: 9 * H, second: { from_s: 16 * H, to_s: 18 * H } },
+  } as const;
+  if (d.projectRuns) {
+    const builder = d.projectRuns;
+    server.registerTool(
+      "start_road_run",
+      {
+        title: "Start a road run",
+        description:
+          "Runs the simulator tab's road run on the background worker and saves it with the project: the project's " +
+          "street lines with their depots, among the background traffic of the GIS tab's street and junction setups, " +
+          "in SUMO, for one period or both peaks. The run is built from the project as saved, exactly as the " +
+          "simulator tab's Run button builds it: depot layouts checked, the cars' emission class, and each line's " +
+          "dwells from passengers (the Tables tab's ridership estimate, the demand run picked for ridership, and the " +
+          "planner's own boardings). Returns at once with the lines left out and why; follow it with get_run_status " +
+          "(its result has each line's measures, the junction capacity report and, with count_conflicts, conflicts).",
+        inputSchema: {
+          project_id: projectId,
+          period: z
+            .enum(["am", "midday", "pm", "evening", "peaks", "custom"])
+            .default("am")
+            .describe(
+              "am 07–09, midday 11–13, pm 16–18, evening 20–22, peaks (07–09 and 16–18 in one run), or custom with from_s and to_s",
+            ),
+          from_s: z
+            .number()
+            .min(0)
+            .max(48 * H)
+            .optional()
+            .describe("custom period start, s after midnight"),
+          to_s: z
+            .number()
+            .min(0)
+            .max(48 * H)
+            .optional()
+            .describe("custom period end, s after midnight"),
+          warmup_min: z
+            .number()
+            .min(0)
+            .max(120)
+            .default(30)
+            .describe("service simulated before the period, so the lines are full when it starts"),
+          seed: z.number().int().min(0).max(2_147_483_647).default(1),
+          count_conflicts: z
+            .boolean()
+            .default(false)
+            .describe("also count the conflicts between vehicles (the run is slower)"),
+          lines: z
+            .array(z.string().min(1).max(200))
+            .max(500)
+            .optional()
+            .describe(
+              "only these street lines, by id (read_project_data kind street-lines; `#<index>` for a line saved without an id); without it, every line",
+            ),
+        },
+        annotations: write,
+      },
+      run(
+        "simulation:run",
+        async (a: {
+          project_id: string;
+          period: keyof typeof ROAD_PERIODS | "custom";
+          from_s?: number;
+          to_s?: number;
+          warmup_min: number;
+          seed: number;
+          count_conflicts: boolean;
+          lines?: string[];
+        }) => {
+          let window: { from_s: number; to_s: number; second?: { from_s: number; to_s: number } };
+          if (a.period === "custom") {
+            if (a.from_s === undefined || a.to_s === undefined)
+              throw new AgentRefusal("a custom period needs from_s and to_s");
+            window = { from_s: a.from_s, to_s: a.to_s };
+          } else window = ROAD_PERIODS[a.period];
+          // Started only where the user may: refused before the build for a Viewer.
+          await d.projects.authorize(actor, a.project_id, "edit");
+          const built = await builder.roadRun(actor, a.project_id, {
+            ...window,
+            warmup_s: Math.round(a.warmup_min * 60),
+            seed: a.seed,
+            conflicts: a.count_conflicts,
+            ...(a.lines ? { lines: a.lines } : {}),
+          });
+          if (a.lines && built.unknownLines.length)
+            throw new AgentRefusal(`the project has no street line ${built.unknownLines.join(", ")}`);
+          const params = roadParams.safeParse(built.params);
+          if (!params.success) throw new AgentRefusal(params.error.issues.map((i) => i.message).join("; "));
+          const scenario = roadScenario.safeParse(built.scenario);
+          if (!scenario.success)
+            throw new AgentRefusal(
+              built.skipped.length && !(built.scenario as { lines?: unknown[] }).lines?.length
+                ? `no street line can run: ${built.skipped.map((x) => `${x.name} (${x.problem})`).join("; ")}`
+                : `the road run is not valid: ${scenario.error.issues
+                    .slice(0, 5)
+                    .map((i) => `${i.path.join(".")}: ${i.message}`)
+                    .join("; ")}`,
+            );
+          const r = await d.runs.start(
+            actor,
+            a.project_id,
+            { kind: "road", params: params.data, scenario: scenario.data },
+            via("start_road_run"),
+          );
+          return {
+            ...started(r),
+            ...(built.skipped.length ? { lines_left_out: built.skipped } : {}),
+            ...(built.noDepot.length ? { lines_without_a_depot: built.noDepot } : {}),
+            ...(built.dwellNote ? { note: built.dwellNote } : {}),
+          };
+        },
+      ),
+    );
+  }
 
   server.registerTool(
     "run_sweep",
