@@ -22,6 +22,7 @@ import { consoleYo } from "./console/yo";
 import { pluginsYo } from "./plugins/yo";
 import { mapLayersYo } from "./map-layers/yo";
 import { otherProjectsYo } from "./other-projects/yo";
+import { storyYo } from "./story/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
 import type { Messages } from "./en";
@@ -614,5 +615,6 @@ export const yo: Messages = {
   ...streetPhotosYo,
   ...mapLayersYo,
   ...otherProjectsYo,
+  ...storyYo,
   ...pluginAdminYo,
 };

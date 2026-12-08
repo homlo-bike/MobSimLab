@@ -47,6 +47,7 @@ MobSimLab is an open-source, self-hosted web app for public transport planning, 
 
 **Share and extend it**
 
+- **Story map**: chapters that each set the map view, layers and a text, presented full screen. [Guide](docs/user/story-map.md)
 - **Projects**: share a project with others, make it public to everyone signed in to the instance, or save it as a `.mslab` file. [Project files](docs/user/project-files.md)
 - **Static viewer**: a website with no server that shows saved projects read-only, ready for Cloudflare Pages. [Guide](docs/user/static-viewer.md)
 - **Plugins**: bundled plugins add cable cars, ferries, on-demand buses, cargo bikes, energy and emissions, GTFS import and export and the noise map; Admins can install more, which run in a sandbox. [Bundled plugins](plugins/README.md), [writing plugins](docs/plugins/README.md)

@@ -141,6 +141,13 @@ export const SchematicIcon = (p: P) => (
     <circle cx="15" cy="7" r="2" />
   </Icon>
 );
+/** A folded map (the Story tab). */
+export const StoryIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z" />
+    <path d="M9 4v13.5M15 6.5V20" />
+  </Icon>
+);
 /** A drag handle: two columns of three dots. */
 export const GripIcon = (p: P) => (
   <Icon {...p}>

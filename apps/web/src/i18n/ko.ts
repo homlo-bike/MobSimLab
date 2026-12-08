@@ -22,6 +22,7 @@ import { consoleKo } from "./console/ko";
 import { pluginsKo } from "./plugins/ko";
 import { mapLayersKo } from "./map-layers/ko";
 import { otherProjectsKo } from "./other-projects/ko";
+import { storyKo } from "./story/ko";
 import { streetPhotosKo } from "./street-photos/ko";
 import { pluginAdminKo } from "./plugin-admin/ko";
 import type { Messages } from "./en";
@@ -606,5 +607,6 @@ export const ko: Messages = {
   ...streetPhotosKo,
   ...mapLayersKo,
   ...otherProjectsKo,
+  ...storyKo,
   ...pluginAdminKo,
 };

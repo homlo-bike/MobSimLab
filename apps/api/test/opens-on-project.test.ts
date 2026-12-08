@@ -83,6 +83,8 @@ const PLACE_FIELDS: Record<string, string> = {
     "another project's depots shown for reference; this project's own drawing frames it",
   "other-projects.layers[].snapshot.tracks[].geometry.coordinates":
     "another project's railway track shown for reference; this project's own drawing frames it",
+  "story.chapters[].view.center":
+    "where a chapter of the story map looks; the project's own drawing frames it",
 };
 
 const isLonLat = (v: unknown): v is [number, number] =>

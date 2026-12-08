@@ -22,6 +22,7 @@ import { consolePt } from "./console/pt";
 import { pluginsPt } from "./plugins/pt";
 import { mapLayersPt } from "./map-layers/pt";
 import { otherProjectsPt } from "./other-projects/pt";
+import { storyPt } from "./story/pt";
 import { streetPhotosPt } from "./street-photos/pt";
 import { pluginAdminPt } from "./plugin-admin/pt";
 import type { Messages } from "./en";
@@ -619,5 +620,6 @@ export const pt: Messages = {
   ...streetPhotosPt,
   ...mapLayersPt,
   ...otherProjectsPt,
+  ...storyPt,
   ...pluginAdminPt,
 };

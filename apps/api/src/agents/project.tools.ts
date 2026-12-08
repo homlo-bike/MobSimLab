@@ -55,6 +55,7 @@ export const DRAWING_TEXT: Record<DrawingKind, string> = {
   appraisal: "Tables tab, appraisal: the planner's own multi-criteria criteria, weights and scores",
   "other-projects":
     "GIS tab: other projects shown as read-only map layers, each with a snapshot of its network",
+  story: "Story tab: the story map's chapters, each with a title, a text, a map view and map layers",
 };
 
 /** What each saved result holds (apps/api/src/projects/results.ts). */
