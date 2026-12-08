@@ -4,13 +4,16 @@ import { defineConfig } from "vite";
 
 /**
  * The page's run builders and table calculations the API runs itself (apps/web/src/server/projectRuns.ts): one ES
- * module for Node, with the depot layout and rail design engines' WebAssembly files next to it, in
+ * module for Node, with the depot layout, rail design and journey planner engines' WebAssembly files next to it, in
  * apps/api/wasm/project-runs. The API loads it in a
  * worker thread (apps/api/src/simulation/project-runs.ts) for agents' runs, so they are the runs the page starts.
  */
 const out = fileURLToPath(new URL("../api/wasm/project-runs", import.meta.url));
 const depot = fileURLToPath(new URL("./src/wasm/depot-layout/depot_layout_wasm_bg.wasm", import.meta.url));
 const rail = fileURLToPath(new URL("./src/wasm/rail-design/rail_design_wasm_bg.wasm", import.meta.url));
+const planner = fileURLToPath(
+  new URL("./src/wasm/journey-planner/journey_planner_wasm_bg.wasm", import.meta.url),
+);
 
 export default defineConfig({
   resolve: { alias: { "@shared": fileURLToPath(new URL("../api/src/shared", import.meta.url)) } },
@@ -32,6 +35,7 @@ export default defineConfig({
         mkdirSync(out, { recursive: true });
         copyFileSync(depot, `${out}/depot_layout_wasm_bg.wasm`);
         copyFileSync(rail, `${out}/rail_design_wasm_bg.wasm`);
+        copyFileSync(planner, `${out}/journey_planner_wasm_bg.wasm`);
       },
     },
   ],
