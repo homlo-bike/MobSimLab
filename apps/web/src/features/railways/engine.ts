@@ -119,6 +119,8 @@ export const loadRailEngine: RailEngineLoader = async () => {
     signalAnchor: ([lon, lat], maxM) => JSON.parse(d().signal_anchor(lon, lat, maxM)),
     reachable: (from, to) => JSON.parse(d().reachable(from, to)),
     networkCheck: (lines) => JSON.parse(d().network_check(JSON.stringify(lines))),
+    exportAlignments: (format, project, fileName, stamp) =>
+      d().export_alignments(format, project, fileName, stamp),
     publishLines: (lines, serviceId, options) =>
       JSON.parse(
         c.publishLines(JSON.stringify(lines), serviceId, options ? JSON.stringify(options) : undefined),

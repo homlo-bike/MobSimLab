@@ -29,6 +29,7 @@ const SOURCES = [
   "sl-groups",
   "sl-bays",
   "sl-closed",
+  "sl-swept",
   "sl-legs",
   "sl-stop-names",
 ];
@@ -40,11 +41,14 @@ const LAYERS = [
   "sl-bays-fill",
   "sl-bays-line",
   "sl-closed",
+  "sl-swept-fill",
+  "sl-swept-trace",
   "sl-legs-warn",
   "sl-legs-casing",
   "sl-legs",
   "sl-legs-error",
   "sl-legs-arrows",
+  "sl-swept-conflict",
   HIT_LAYER,
   OTHERS_HIT_LAYER,
   "sl-stop-names",
@@ -158,6 +162,28 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
       "line-offset": offset,
     },
   });
+  // The swept path at the line's turns and stops (#292): the body's outlines as a faint grey fill, the paths of
+  // its outer corners as thin dark lines; red where they reach over a kerb or into another lane.
+  map.addLayer({
+    id: "sl-swept-fill",
+    type: "fill",
+    source: "sl-swept",
+    filter: ["==", ["get", "part"], "outline"],
+    paint: {
+      "fill-color": ["case", ["get", "conflict"], STATUS_COLOR.error, "#475569"],
+      "fill-opacity": 0.08,
+    },
+  });
+  map.addLayer({
+    id: "sl-swept-trace",
+    type: "line",
+    source: "sl-swept",
+    filter: ["==", ["get", "part"], "trace"],
+    paint: {
+      "line-color": ["case", ["get", "conflict"], STATUS_COLOR.error, "#334155"],
+      "line-width": 1.5,
+    },
+  });
   // As in the mockup: a leg with a warning keeps the line colour over a wide, faint amber band; every leg
   // has a white casing under a 4 px line in the mode colour.
   map.addLayer({
@@ -235,6 +261,18 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
       },
     });
   }
+  map.addLayer({
+    id: "sl-swept-conflict",
+    type: "circle",
+    source: "sl-swept",
+    filter: ["==", ["get", "part"], "conflict"],
+    paint: {
+      "circle-color": STATUS_COLOR.error,
+      "circle-radius": 5,
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 1.5,
+    },
+  });
   // Wide, invisible targets: 16 px with a mouse, 24 px on touch screens.
   const hitWidth =
     typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches ? 24 : 16;
@@ -323,6 +361,11 @@ export function removeLayers(map: MapLibreMap): void {
 
 function set(map: MapLibreMap, id: string, data: object): void {
   (map.getSource(id) as GeoJSONSource | undefined)?.setData(data as never);
+}
+
+/** Purpose: show the swept paths of the line's vehicle (./swept `sweptFeatures`), or hide them with `null`. */
+export function drawSwept(map: MapLibreMap, features: FeatureCollection | null): void {
+  set(map, "sl-swept", features ?? EMPTY);
 }
 
 /** Purpose: show the roads usable by the current vehicle, or hide them with `null`. */

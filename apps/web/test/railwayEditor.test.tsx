@@ -81,6 +81,8 @@ import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
+import { AlignmentExports } from "../src/features/railways/AlignmentExports";
+import { TrackImport } from "../src/features/railways/TrackImport";
 import { ChecksSection } from "../src/features/railways/RailNetworkSections";
 import { drawingTiles } from "../src/features/railways/drawingTiles";
 import { tilesFor } from "../src/features/street-lines/tiles";
@@ -1171,6 +1173,48 @@ describe("Railway editor", () => {
     expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
   });
 
+  it("downloads the tracks as LandXML and IFC for civil and BIM tools from Project preferences (#291)", async () => {
+    const [saved] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    const save = vi.fn();
+    render(
+      <AlignmentExports
+        railway={saved}
+        projectName="Tram plan"
+        loadRail={loadRailEngine}
+        fetchHeights={(pts) => Promise.resolve(pts.map(() => 50))}
+        save={save}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Export LandXML" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    const [blob, name] = save.mock.calls[0]! as [Blob, string];
+    expect(name).toBe("tram-plan-alignments.xml");
+    const xml = await blob.text();
+    expect(xml).toContain("<Alignment ");
+    // The ground heights loaded, so the tracks have their vertical profiles.
+    expect(xml).toContain("<ProfAlign");
+    await waitFor(() =>
+      expect((screen.getByRole("button", { name: "Export IFC 4.3" }) as HTMLButtonElement).disabled).toBe(
+        false,
+      ),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Export IFC 4.3" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
+    expect(save.mock.calls[1]![1]).toBe("tram-plan-alignments.ifc");
+    expect(await (save.mock.calls[1]![0] as Blob).text()).toContain("IFCALIGNMENT(");
+  });
+
+  it("offers no alignment export without tracks or stations", () => {
+    const { container } = render(<AlignmentExports railway={emptyNetwork("tram", ORIGIN)} projectName="" />);
+    expect(container.textContent).toBe("");
+  });
+
   it("does not save a drawing repaired as it opens until the next change (B102)", async () => {
     const [sound] = addStation(lineAcross("tram"), [0, 0], {
       level: "street",
@@ -2026,10 +2070,11 @@ describe("Railway editor", () => {
     expect(pts.filter((p) => Math.abs(p.x - pts[0]!.x) < 1 && Math.abs(p.y - pts[0]!.y) < 1)).toHaveLength(1);
   });
 
-  it("imports the lines of a GeoJSON file as tracks with the settings for new tracks (#324)", async () => {
-    let saved: Network | null = null;
-    const { map } = await opened({ onDocChange: (d) => (saved = d) });
-    fireEvent.keyDown(window, { key: "t" });
+  it("imports the lines of a GeoJSON file as tracks from Project preferences (#324)", async () => {
+    const onRailway = vi.fn();
+    render(withConsole(<TrackImport railway={null} onRailway={onRailway} />));
+    // The settings the tracks take, shown above the button.
+    fireEvent.click(screen.getByRole("radio", { name: "Single" }));
     const line = (name: string, dy: number) => ({
       type: "Feature",
       properties: { name },
@@ -2042,31 +2087,51 @@ describe("Railway editor", () => {
       [JSON.stringify({ type: "FeatureCollection", features: [line("Main line", 0), line("Branch", 0.02)] })],
       "network.geojson",
     );
-    // The panel shows once the first build is back, which can take a while on a busy machine.
-    fireEvent.change(await screen.findByLabelText("Import track geometry…"), { target: { files: [file] } });
-    await waitFor(() => expect(saved?.tracks).toHaveLength(2));
-    const [a, b] = saved!.tracks;
+    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    await waitFor(() => expect(onRailway).toHaveBeenCalledTimes(1));
+    const saved = onRailway.mock.calls[0]![0] as Network;
+    expect(saved.tracks).toHaveLength(2);
+    const [a, b] = saved.tracks;
     expect([a!.name, b!.name]).toEqual(["Main line", "Branch"]);
     expect(a!.start.type).toBe("free");
     expect(a!.end?.type).toBe("free");
     expect(a!.points).toHaveLength(2);
-    // The drawing was empty, so it now sits where the file is.
-    expect(saved!.origin[0]).toBeCloseTo(ORIGIN[0] + 0.215, 6);
+    expect(a!.tracks).toBe(1);
+    // Nothing was drawn, so the drawing sits where the file is.
+    expect(saved.origin[0]).toBeCloseTo(ORIGIN[0] + 0.215, 6);
     expect(await screen.findByText("Imported. Tracks: 2. Corner points: 8 of 8 in the file.")).toBeTruthy();
-    expect(map.fitBounds).toHaveBeenCalled();
-    // The tracks build: lengths of about 3 km each, and the Select tool is on to work on them.
-    expect(await screen.findByText(/0 errors/)).toBeTruthy();
+  });
+
+  it("adds imported tracks to a railway already drawn", async () => {
+    const onRailway = vi.fn();
+    const drawn = lineAcross("tram");
+    render(withConsole(<TrackImport railway={drawn} onRailway={onRailway} />));
+    const file = new File(
+      [
+        JSON.stringify({
+          type: "LineString",
+          coordinates: [
+            [ORIGIN[0], ORIGIN[1] + 0.01],
+            [ORIGIN[0] + 0.01, ORIGIN[1] + 0.01],
+          ],
+        }),
+      ],
+      "spur.geojson",
+    );
+    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
+    await waitFor(() => expect(onRailway).toHaveBeenCalledTimes(1));
+    const saved = onRailway.mock.calls[0]![0] as Network;
+    expect(saved.tracks).toHaveLength(2);
+    expect(saved.origin).toEqual(drawn.origin);
   });
 
   it("says why a file without lines is not imported", async () => {
-    let saved: Network | null = null;
-    await opened({ onDocChange: (d) => (saved = d) });
-    fireEvent.keyDown(window, { key: "t" });
+    const onRailway = vi.fn();
+    render(withConsole(<TrackImport railway={null} onRailway={onRailway} />));
     const file = new File([JSON.stringify({ type: "Point", coordinates: [1, 2] })], "stations.geojson");
-    // The panel shows once the first build is back, which can take a while on a busy machine.
-    fireEvent.change(await screen.findByLabelText("Import track geometry…"), { target: { files: [file] } });
+    fireEvent.change(screen.getByLabelText("Import track geometry…"), { target: { files: [file] } });
     await waitFor(() => expect(consoleText()).toContain("The file holds no lines."));
-    expect((saved as Network | null)?.tracks ?? []).toHaveLength(0);
+    expect(onRailway).not.toHaveBeenCalled();
   });
 
   it("creates a service line by clicking its stations in order, publishes it for the journey planner", async () => {

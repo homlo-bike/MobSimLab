@@ -14,6 +14,7 @@ import { NetworkMap } from "./NetworkMap";
 import { StripMap } from "./StripMap";
 import { loadWater, waterBox, type WaterLoader, type WaterShapes } from "./water";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { AlignmentExports } from "../railways/AlignmentExports";
 
 type Kind = "svg" | "png" | "print";
 
@@ -29,7 +30,7 @@ const READY_WAIT_MS = 20_000;
 /**
  * Purpose: the Export section of Project preferences: the schematic network map and every line's strip map, each
  * as SVG, PNG or the print dialog (print or save as PDF), drawn as the Schematic tab shows them (the planner's
- * layout, layers, tariff zones and landmarks).
+ * layout, layers, tariff zones and landmarks), and the railway's alignments for civil and BIM tools (#291).
  * Side effects: a map is only drawn (off screen) when it is exported, which loads the rail engine, the ground
  * heights and the water like the Schematic tab; then the download or print dialog starts.
  */
@@ -143,6 +144,12 @@ export function MapExports({
           }}
         />
       )}
+      <AlignmentExports
+        railway={railway}
+        projectName={projectName}
+        loadRail={loadRail}
+        fetchHeights={fetchHeights}
+      />
     </section>
   );
 }

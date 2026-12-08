@@ -792,8 +792,17 @@ export interface RailEngine {
    * of their direction, turning at the terminals, places for a faster line to pass. Absent from older engines.
    */
   networkCheck?(lines: EngineServiceLine[]): NetworkFinding[];
+  /**
+   * The last build's alignments as a file for civil and BIM tools (#291), in the UTM zone of the drawing's
+   * origin: LandXML 1.2 or IFC 4.3. `stamp` is the time written (`YYYY-MM-DDThh:mm:ss`). Throws before a
+   * build or with nothing drawn. Absent from older engines.
+   */
+  exportAlignments?(format: AlignmentFormat, project: string, fileName: string, stamp: string): string;
   dispose(): void;
 }
+
+/** The files alignments are exported as: LandXML 1.2 or IFC 4.3. */
+export type AlignmentFormat = "landxml" | "ifc";
 
 export type RailEngineLoader = () => Promise<RailEngine>;
 

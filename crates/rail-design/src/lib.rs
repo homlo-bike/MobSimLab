@@ -14,6 +14,7 @@
 //! - [`terrain`]: ground heights, the tracks' vertical profiles and gradients, level stations.
 //! - [`view`]: GeoJSON layers, handles and summaries for the map editor.
 //! - [`topology`]: the track graph for railway operations (`contracts/rail-topology.schema.json`).
+//! - [`exchange`]: alignments as LandXML 1.2 and IFC 4.3 for civil and BIM tools.
 //! - [`params`]: rail modes, design values and the switch catalogue from the assumption library.
 //!
 //! The same crate runs natively (simulation worker, rail kernel input) and, compiled to
@@ -22,6 +23,7 @@
 
 pub mod alignment;
 pub mod design;
+pub mod exchange;
 pub mod existing;
 pub mod geom;
 pub mod issue;

@@ -73,6 +73,23 @@ describe("the railway editor's engine in a worker", () => {
     inPage.dispose();
   });
 
+  it("exports the last build's alignments as LandXML and IFC 4.3 (#291)", async () => {
+    await e.build(sample, null);
+    const xml = await e.exportAlignments("landxml", "Köln & Bonn", "x.xml", "2026-12-08T10:00:00");
+    expect(xml).toContain('<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2"');
+    // 7° E 50.9° N is in UTM zone 32 north.
+    expect(xml).toContain('epsgCode="32632"');
+    expect(xml).toContain("Köln &amp; Bonn");
+    expect(xml.match(/<Alignment /g)!.length).toBeGreaterThanOrEqual(sample.tracks.length);
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    expect(doc.getElementsByTagName("parsererror")).toHaveLength(0);
+    const ifc = await e.exportAlignments("ifc", "Köln & Bonn", "x.ifc", "2026-12-08T10:00:00");
+    expect(ifc).toMatch(/^ISO-10303-21;/);
+    expect(ifc).toContain("FILE_SCHEMA(('IFC4X3_ADD2'));");
+    expect(ifc).toContain("IFCMAPCONVERSION(");
+    expect(ifc).toContain("'EPSG:32632'");
+  });
+
   it("gives the map only the features of the track that moved", async () => {
     await e.build(sample, null);
     const before = e.layers.version("tracks");

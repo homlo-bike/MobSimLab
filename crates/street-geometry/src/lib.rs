@@ -31,6 +31,7 @@
 #![warn(missing_docs)]
 
 pub mod junction;
+pub mod swept;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fmt::Write as _;
@@ -137,6 +138,11 @@ pub struct LaneShape {
     pub structure: Structure,
     /// Outer ring, `[lon, lat, …]`.
     pub ring: Vec<f64>,
+    /// The lane's centre line in the direction vehicles drive along it, `[lon, lat, …]`; empty for a
+    /// lane without one direction (pavement, parking, kerb, a centre turning lane). Used by the swept
+    /// path check ([`swept`]), not sent to the map.
+    #[serde(skip)]
+    pub travel: Vec<f64>,
 }
 
 /// One junction, as a polygon.
@@ -684,12 +690,29 @@ fn shapes(
         };
         for (i, (lane, pl)) in road.lane_specs_ltr.iter().zip(&centres).enumerate() {
             let poly = pl.make_polygons(lane.width);
+            let kind = drawn_kind(i, lane.lt);
+            let driven = matches!(
+                kind,
+                LaneKind::Traffic
+                    | LaneKind::Bus
+                    | LaneKind::Bike
+                    | LaneKind::Tram
+                    | LaneKind::TramSpace
+            );
+            let travel = if !driven {
+                vec![]
+            } else if lane.dir == Direction::Forward {
+                flat(net, pl.points())
+            } else {
+                flat(net, pl.reversed().points())
+            };
             out.lanes.push(LaneShape {
-                kind: drawn_kind(i, lane.lt),
+                kind,
                 way,
                 layer,
                 structure,
                 ring: flat(net, poly.get_outer_ring().points()),
+                travel,
             });
         }
         // Lines between neighbouring traffic or bus lanes, on their shared edge.

@@ -1,4 +1,5 @@
 import { startEngine } from "../../shell/serverWorker";
+import type { VehicleSpec } from "../depots/types";
 import type { StreetSetup } from "./types";
 
 /** The side traffic drives on (Project preferences, `street.driving_side`). */
@@ -113,7 +114,56 @@ export interface LaneEngine {
     setups: readonly StreetSetup[],
     side: TrafficSide,
   ): Promise<LaneGeometry | null>;
+  /**
+   * The swept path of a street line's vehicle at its turns and stops (#292), checked against the lanes of the
+   * given tiles with the setups applied; `input` is `street_geometry::swept::SweptInput`.
+   */
+  swept(
+    keys: readonly string[],
+    setups: readonly StreetSetup[],
+    side: TrafficSide,
+    input: SweptInput,
+  ): Promise<SweptOutput>;
   dispose(): void;
+}
+
+/** What the vehicle's body runs into (Rust `street_geometry::swept::ConflictKind`). */
+export type SweptConflictKind = "kerb" | "parked" | "oncoming" | "lane";
+
+/** The vehicle a swept path is drawn for (Rust `depot_layout::vehicle::VehicleSpec`). */
+export type SweptVehicle = VehicleSpec;
+
+/** A street line seen by the swept path check (Rust `street_geometry::swept::SweptInput`). */
+export interface SweptInput {
+  vehicle: SweptVehicle;
+  turning_circle_m: number;
+  clearance_m: number;
+  /** Each leg's route in its lane, `[lon, lat]`. */
+  legs: [number, number][][];
+  /** The stops; `recess`: the bay ring the vehicle pulls into, where it has one. */
+  stops: { id: number; lonlat: [number, number]; recess?: [number, number][] | null }[];
+}
+
+/** One turn or stop with the vehicle's swept path (Rust `street_geometry::swept::Place`). */
+export interface SweptPlace {
+  kind: "turn" | "stop";
+  /** The stop's id at a stop. */
+  stop: number | null;
+  leg: number;
+  at: [number, number];
+  turn_deg: number;
+  /** The body's outline every few metres (rings). */
+  outlines: [number, number][][];
+  /** The paths of the body's outer corners. */
+  traces: [number, number][][];
+  conflicts: { kind: SweptConflictKind; at: [number, number]; depth_m: number }[];
+}
+
+/** Rust `street_geometry::swept::SweptOutput`. */
+export interface SweptOutput {
+  places: SweptPlace[];
+  /** The tightest radius the front axle was given, m. */
+  min_radius_m: number;
 }
 
 /** Starts the lane engine; `null` where the browser cannot run it (no Web Workers). Tests inject a fake. */
@@ -122,7 +172,23 @@ export type LaneEngineLoader = () => Promise<LaneEngine | null>;
 /** Messages to the worker (lanes.worker.ts). */
 export type LaneWorkerRequest =
   | { kind: "tile"; key: string; xml: string }
-  | { kind: "build"; id: number; keys: string[]; setups: StreetSetup[]; side: TrafficSide };
+  | { kind: "build"; id: number; keys: string[]; setups: StreetSetup[]; side: TrafficSide }
+  | {
+      kind: "swept";
+      id: number;
+      keys: string[];
+      setups: StreetSetup[];
+      side: TrafficSide;
+      /** `SweptInput` as JSON. */
+      input: string;
+    };
+
+/** A request that gets an answer, before it is given its id. */
+type Question = LaneWorkerRequest extends infer R
+  ? R extends { id: number }
+    ? Omit<R, "id">
+    : never
+  : never;
 
 /** Answers from the worker. */
 export type LaneWorkerReply = { id: number; json: string | null } | { id: number; error: string };
@@ -139,36 +205,41 @@ export const loadLaneEngine: LaneEngineLoader = async () => {
     "lanes",
     () => new Worker(new URL("./lanes.worker.ts", import.meta.url), { type: "module" }),
   );
-  const waiting = new Map<
-    number,
-    { resolve: (g: LaneGeometry | null) => void; reject: (e: Error) => void }
-  >();
+  const waiting = new Map<number, { resolve: (json: string | null) => void; reject: (e: Error) => void }>();
   let next = 0;
   worker.onmessage = (e: MessageEvent<LaneWorkerReply>) => {
     const w = waiting.get(e.data.id);
     if (!w) return;
     waiting.delete(e.data.id);
     if ("error" in e.data) w.reject(new Error(e.data.error));
-    else w.resolve(e.data.json ? (JSON.parse(e.data.json) as LaneGeometry) : null);
+    else w.resolve(e.data.json);
   };
   worker.onerror = (e) => {
     for (const w of waiting.values()) w.reject(new Error(e.message || "the lane engine stopped"));
     waiting.clear();
   };
+  const ask = (req: Question) =>
+    new Promise<string | null>((resolve, reject) => {
+      const id = next++;
+      waiting.set(id, { resolve, reject });
+      worker.postMessage({ ...req, id } as LaneWorkerRequest);
+    });
   return {
     addTile: (key, xml) => worker.postMessage({ kind: "tile", key, xml } satisfies LaneWorkerRequest),
-    build: (keys, setups, side) =>
-      new Promise((resolve, reject) => {
-        const id = next++;
-        waiting.set(id, { resolve, reject });
-        worker.postMessage({
-          kind: "build",
-          id,
-          keys: [...keys],
-          setups: [...setups],
-          side,
-        } satisfies LaneWorkerRequest);
-      }),
+    build: async (keys, setups, side) => {
+      const json = await ask({ kind: "build", keys: [...keys], setups: [...setups], side });
+      return json ? (JSON.parse(json) as LaneGeometry) : null;
+    },
+    swept: async (keys, setups, side, input) => {
+      const json = await ask({
+        kind: "swept",
+        keys: [...keys],
+        setups: [...setups],
+        side,
+        input: JSON.stringify(input),
+      });
+      return json ? (JSON.parse(json) as SweptOutput) : { places: [], min_radius_m: 0 };
+    },
     dispose: () => worker.terminate(),
   };
 };

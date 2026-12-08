@@ -52,6 +52,14 @@ export const editorsZu = {
   "rail.import.noLines": "Ifayela alinayo imigqa.",
   "rail.import.tooLarge":
     "Ifayela likhulu kakhulu: okungenani kube ngu-50 MB, imigqa engu-2,000 namaphoyinti ekhona angu-20,000.",
+  "rail.export.title": "Ukushintshana namathuluzi obunjiniyela bezakhiwo ne-BIM",
+  "rail.export.landxml": "Thumela i-LandXML",
+  "rail.export.ifc": "Thumela i-IFC 4.3",
+  "rail.export.hint":
+    "Ithrekhi ngayinye nethrekhi yesiteshi njengomzila wemigqa eqondile, ama-clothoid nama-arc, kanye nephrofayela yayo eqondile evela ekuphakameni komhlaba, endaweni ye-UTM yomdwebo.",
+  "rail.export.failed": "Ifayela alikwazanga ukwenziwa: {error}",
+  "rail.export.noHeights":
+    "Kuthunyelwe ngaphandle kwamaphrofayela aqondile: ukuphakama komhlaba akulayishekanga ({reason}).",
   "rail.accept.title": "Okutholakele ongakwamukela",
   "rail.accept.button": "Yamukela ngesizathu",
   "rail.accept.reason": "Isizathu",
@@ -516,6 +524,19 @@ export const editorsZu = {
   "street.greenWire": "(okuluhlaza: intambo engenhla)",
   "street.rulesNote":
     "Amabhasi awalokothi aphenduke ngo-U noma ahambe ngemuva; azungeza ibhulokhi. Isiteshi sisetshenziswa kuphela izimoto ezinonqenqema lwaso ohlangothini lomnyango wazo. Idatha yomgwaqo © abanikeli be-OpenStreetMap.",
+  "street.swept.show": "Bonisa izindlela zokushanela ekujikeni nasezitobhini",
+  "street.swept.busy": "Kubalwa izindlela zokushanela…",
+  "street.swept.none": "Imoto iyadlula kukho konke ukujika nezitobhi.",
+  "street.swept.hint":
+    "Mpunga: isikhala esishanelwa umzimba wemoto. Amachashazi abomvu: lapho weqa khona ikherbhi, usondela kakhulu ezimotweni ezipakiwe noma ungena kwenye ilayini; abhalwe ekuhloleni.",
+  "street.swept.failed": "Izindlela zokushanela azikwazanga ukubalwa: {error}",
+  "street.swept.check": "Indlela yokushanela {place}: {problems}",
+  "street.swept.atStop": "esitobhini {name}",
+  "street.swept.atTurn": "ekujikeni kwe-{degrees}°",
+  "street.swept.kerb": "weqa ikherbhi nge-{depth}",
+  "street.swept.parked": "ungena esikhaleni sezimoto ezipakiwe nge-{depth}",
+  "street.swept.oncoming": "ungena kulayini ophikisayo nge-{depth}",
+  "street.swept.lane": "ungena kwenye ilayini nge-{depth}",
   "street.check.point": "Iphoyinti {n}: {message}",
   "street.check.after": "Ngemuva kwephoyinti {n}: {message}",
   "street.check.depot": "Idepho: {message}",

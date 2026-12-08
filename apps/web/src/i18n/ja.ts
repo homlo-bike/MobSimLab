@@ -394,6 +394,7 @@ export const ja: Messages = {
   "prefs.demandStep.calibration": "キャリブレーション",
   "prefs.demandAll": "すべての手順",
   "prefs.paramsTitle": "すべてのパラメータ",
+  "prefs.importTitle": "インポート",
   "prefs.paramsIntro":
     "前提値ライブラリのすべての値。全モード共通または特定モードの値を設定できます。特定モードの値が全モード共通の値より優先されます。ライブラリの値は横に表示されます。",
   "prefs.paramsElsewhere":

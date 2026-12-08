@@ -63,6 +63,7 @@ export function ProjectPreferences({
   country = null,
   place = null,
   climateLines,
+  imports = null,
   mapExports = null,
   onRecalculate = null,
   onTab,
@@ -92,6 +93,8 @@ export function ProjectPreferences({
   place?: readonly [number, number] | null;
   /** The network's drawn lines in degrees, for the share of each climate zone of a large area. */
   climateLines?: readonly (readonly [number, number])[][];
+  /** The Import section: files whose geometry is added to the project's drawings (the railway's tracks). */
+  imports?: ReactNode;
   /** The Export section: the project's schematic maps to download or print. */
   mapExports?: ReactNode;
   /** Set while worked-out results are out of date: works them out again from the project as it is now. */
@@ -456,6 +459,9 @@ export function ProjectPreferences({
         />
       ),
     },
+    ...(imports
+      ? [{ id: "import", group: "project", title: "prefs.importTitle", node: imports } as const]
+      : []),
     ...(mapExports
       ? [{ id: "export", group: "project", title: "schematic.exportTitle", node: mapExports } as const]
       : []),

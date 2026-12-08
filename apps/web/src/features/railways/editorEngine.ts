@@ -13,6 +13,7 @@ import { ENGINE_VERSION, initWasm, loadRailEngine, publishInWorker } from "./eng
 import type { BuildAnswer, EditAnswer, EditCall } from "./railEdit.worker";
 import {
   LAYER_NAMES,
+  type AlignmentFormat,
   type EngineServiceLine,
   type ExistingSnap,
   type LonLat,
@@ -53,6 +54,13 @@ export interface RailEditorEngine {
   topology(): Promise<unknown>;
   /** Terrain tiles the last build needs and that are not loaded yet, as [x, y]. */
   missingTerrainTiles(): Promise<[number, number][]>;
+  /** The last build's alignments as LandXML 1.2 or IFC 4.3 text (`RailEngine.exportAlignments`). */
+  exportAlignments(
+    format: AlignmentFormat,
+    project: string,
+    fileName: string,
+    stamp: string,
+  ): Promise<string>;
   /** Degrees to local metres around an origin (answered at once). */
   toLocal(origin: LonLat, at: LonLat): [number, number];
   /** The grid points of a terrain tile (answered at once). */
@@ -202,6 +210,8 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     topology: async () => JSON.parse(await call({ method: "topology", args: [] })) as unknown,
     missingTerrainTiles: async () =>
       JSON.parse(await call({ method: "missing_terrain_tiles", args: [] })) as [number, number][],
+    exportAlignments: (format, project, fileName, stamp) =>
+      call({ method: "export_alignments", args: [format, project, fileName, stamp] }),
     toLocal: ([olon, olat], [lon, lat]) => {
       const v = wasm.RailDesigner.to_local(olon, olat, lon, lat);
       return [v[0]!, v[1]!];
@@ -287,6 +297,11 @@ export function editorEngineInPage(e: RailEngine): RailEditorEngine {
     networkCheck: (lines) => soon(() => e.networkCheck?.(lines) ?? []),
     topology: () => soon(() => e.topology()),
     missingTerrainTiles: () => soon(() => e.missingTerrainTiles?.() ?? []),
+    exportAlignments: (format, project, fileName, stamp) =>
+      soon(() => {
+        if (!e.exportAlignments) throw new Error("this engine cannot export alignments");
+        return e.exportAlignments(format, project, fileName, stamp);
+      }),
     toLocal: (origin, at) => e.toLocal(origin, at),
     terrainTilePoints: (x, y) => e.terrainTilePoints?.(x, y) ?? [],
     addStreetTile: (xml) => soon(() => void e.addStreetTile(xml)),

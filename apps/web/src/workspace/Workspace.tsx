@@ -187,6 +187,7 @@ const StreetLayoutLayer = lazyNamed(
   "StreetLayoutLayer",
 );
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
+const TrackImport = lazyNamed(() => import("../features/railways/TrackImport"), "TrackImport");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
 
 type IconFn = (p: { size?: number }) => ReactNode;
@@ -1595,6 +1596,17 @@ export function Workspace({
                 climateLines={climateLines}
                 onTab={onTab}
                 onRecalculate={resultsStale ? startCalculation : null}
+                imports={
+                  drawings.loaded && editable ? (
+                    <Suspense fallback={null}>
+                      <TrackImport
+                        railway={railway}
+                        onRailway={(d) => drawings.set("railway", d)}
+                        optsKey={`msl.rail.new.${projectId}`}
+                      />
+                    </Suspense>
+                  ) : null
+                }
                 mapExports={
                   drawings.loaded && calculated.ready ? (
                     // Its own wait, so the rest of the preferences show while the export code loads.

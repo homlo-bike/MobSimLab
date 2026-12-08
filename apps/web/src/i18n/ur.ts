@@ -398,6 +398,7 @@ export const ur: Messages = {
   "prefs.demandStep.calibration": "انشانکن",
   "prefs.demandAll": "تمام قدم",
   "prefs.paramsTitle": "تمام پیرامیٹر",
+  "prefs.importTitle": "درآمد",
   "prefs.paramsIntro":
     "مفروضات کی لائبریری کی ہر قدر۔ تمام طریقوں یا ایک طریقے کے لیے اپنی قدر رکھیں؛ ایک طریقے کی قدر تمام طریقوں والی پر فوقیت رکھتی ہے۔ لائبریری کی قدر ساتھ رہتی ہے۔",
   "prefs.paramsElsewhere":

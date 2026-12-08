@@ -9,6 +9,8 @@ rust-version.workspace = true
 
 [dependencies]
 street-routing = { path = "../street-routing" }
+# The swept path check drives the depot tool's vehicle model (single-track, trailers on their hitch).
+depot-layout = { path = "../depot-layout" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # osm2streets is not on crates.io. Pinned to the commit checked in ADR-0047; its own git dependencies

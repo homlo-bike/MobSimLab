@@ -2127,6 +2127,7 @@ name = "street-geometry"
 version = "0.1.0"
 dependencies = [
  "abstutil",
+ "depot-layout",
  "geom",
  "osm2streets",
  "serde",

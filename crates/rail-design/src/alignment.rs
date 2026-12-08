@@ -62,6 +62,11 @@ pub struct Curve {
     pub s0: f64,
     /// Chainage where it ends, m.
     pub s1: f64,
+    /// Where the curve begins (the tangent-to-spiral point, or tangent-to-curve without
+    /// transitions).
+    pub start: P2,
+    /// Heading where the curve begins, rad.
+    pub heading: f64,
     /// Signed deflection, rad (positive left).
     pub deflection: f64,
     /// Permitted speed in the curve, km/h.
@@ -608,6 +613,8 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
             transition: tp.transition,
             s0,
             s1: s,
+            start: ts,
+            heading: ha,
             deflection: v.deflection,
             speed_kmh: cs.speed_kmh,
             cant_mm: cs.cant_mm,
