@@ -59,6 +59,8 @@ export const roadNl = {
   "road.kpi.energy": "Energie",
   "road.kpi.lowest": "Laagste batterijlading",
   "road.kpi.ranOut": "Zonder lading gevallen",
+  "road.kpi.dwell": "Halteertijd, van de lijn / gemiddeld",
+  "road.kpi.longestDwell": "Langste halteertijd",
   "road.events": "Gebeurtenissen",
   "road.event.gridlock": "{line}, voertuig {n}: om {time} 5 minuten vast",
   "road.event.energy_out": "{line}, voertuig {n}: om {time} zonder lading",

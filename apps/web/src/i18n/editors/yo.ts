@@ -474,6 +474,10 @@ export const editorsYo = {
   "street.service": "Iṣẹ́",
   "street.dwell": "Ìdúró ní ibùdókọ̀ kọ̀ọ̀kan",
   "street.layover": "Ìsinmi ní ibùdókọ̀ ìkẹyìn kọ̀ọ̀kan",
+  "street.doorChannels": "Ìṣàn ilẹ̀kùn (ilẹ̀kùn × ènìyàn ẹ̀gbẹ́ sí ẹ̀gbẹ́)",
+  "street.fareCollection": "Sísan owó ọkọ̀",
+  "street.fare.on_board": "Nínú ọkọ̀, ní ilẹ̀kùn iwájú",
+  "street.fare.off_board": "Lóde ọkọ̀, ní gbogbo ilẹ̀kùn",
   "street.showRoads": "Fi àwọn òpópónà tí ọkọ̀ yìí lè lò hàn",
   "street.greenWire": "(ewé: wáyà òkè)",
   "street.rulesNote":

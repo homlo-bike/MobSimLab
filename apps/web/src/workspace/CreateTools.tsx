@@ -194,6 +194,7 @@ export function CreateTools({
             delays={delays}
             junctions={junctions}
             junctionTiming={junctionTiming}
+            prefs={preferences?.values}
             initial={savedStreet[editedStreet] ?? null}
             frame={frameStreet}
             onFramed={onStreetFramed}

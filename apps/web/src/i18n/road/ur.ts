@@ -59,6 +59,8 @@ export const roadUr = {
   "road.kpi.energy": "توانائی",
   "road.kpi.lowest": "بیٹری کا کم ترین چارج",
   "road.kpi.ranOut": "چارج ختم ہو گیا",
+  "road.kpi.dwell": "اسٹاپ پر ٹھہراؤ، لائن کا / اوسط",
+  "road.kpi.longestDwell": "سب سے لمبا ٹھہراؤ",
   "road.events": "واقعات",
   "road.event.gridlock": "{line}، گاڑی {n}: {time} پر 5 منٹ پھنسی رہی",
   "road.event.energy_out": "{line}، گاڑی {n}: {time} پر چارج ختم",

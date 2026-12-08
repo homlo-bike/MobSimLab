@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Thời gian tối thiểu giữa một lượt đến và một lượt đi cắt nhau ở cổ ga đầu cuối",
     "dwell.door_open_close_s": "Thời gian mở và đóng cửa khi dừng",
     "dwell.board_s_per_pax": "Thời gian lên xe mỗi hành khách mỗi luồng cửa",
+    "dwell.board_s_per_pax_on_board_fare": "Thời gian lên xe mỗi hành khách trả tiền vé trên xe (cửa trước)",
     "dwell.alight_s_per_pax": "Thời gian xuống xe mỗi hành khách mỗi luồng cửa",
     "capacity.occupancy_limit_share": "Giới hạn khuyến nghị về mức sử dụng năng lực giờ cao điểm (UIC 406)",
     "stability.runs": "Số lần chạy với độ trễ sơ cấp ngẫu nhiên trong kiểm tra ổn định",

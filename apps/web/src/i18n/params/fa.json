@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "کمترین زمان میان ورود و خروج متقاطع در گلوگاه ایستگاه پایانه",
     "dwell.door_open_close_s": "زمان باز و بسته شدن درها هنگام توقف",
     "dwell.board_s_per_pax": "زمان سوار شدن هر مسافر در هر جریان در",
+    "dwell.board_s_per_pax_on_board_fare": "زمان سوار شدن هر مسافری که کرایه را داخل وسیله می‌پردازد (در جلو)",
     "dwell.alight_s_per_pax": "زمان پیاده شدن هر مسافر در هر جریان در",
     "capacity.occupancy_limit_share": "حد توصیه‌شده مصرف ظرفیت در ساعت اوج (UIC 406)",
     "stability.runs": "دفعات اجرا با تأخیرهای اولیه تصادفی در آزمون پایداری",

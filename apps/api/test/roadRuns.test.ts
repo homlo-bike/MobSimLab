@@ -95,6 +95,18 @@ describe("road scenario", () => {
     );
   });
 
+  it("takes each line's dwells from passengers with one per point", () => {
+    const ok = scenario();
+    const n = ok.lines[0]!.points.length;
+    (ok.lines[0] as Record<string, unknown>).stop_dwells = [
+      { hour_s: 7 * 3600, dwell_s: new Array(n).fill(30) },
+    ];
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    const bad = scenario();
+    (bad.lines[0] as Record<string, unknown>).stop_dwells = [{ hour_s: 7 * 3600, dwell_s: [30] }];
+    expect(roadScenario.safeParse(bad).success).toBe(false);
+  });
+
   it("needs a leg for every point and at least one line", () => {
     const bad = scenario();
     bad.lines[0]!.legs = [LEG];

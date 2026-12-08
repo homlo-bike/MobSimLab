@@ -151,6 +151,19 @@ export function SimulatorPanel({
             prefs={preferences?.values}
             prefChoices={preferences?.choices}
             visuals={preferences?.visuals}
+            demandRidership={usedRidership}
+            ridership={
+              project && drawings.loaded
+                ? {
+                    timetable: networkTimetable,
+                    regions,
+                    prefs: preferences?.values,
+                    doc: benefitsDoc,
+                    country: drawings.doc<{ country?: string | null }>("costs")?.country ?? null,
+                  }
+                : null
+            }
+            ownBoardings={benefitsDoc?.boardings}
           />
         </LoadingScreen>
       )}

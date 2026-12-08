@@ -22,7 +22,7 @@ import { depotElement, pointElement } from "./markers";
 import { sidedLegs } from "./geojson";
 import { STOP_RULES } from "../../map/stopRules";
 import { useZoomAtLeast } from "../../map/useZoomAtLeast";
-import { fullTiming, MODES, type Timing } from "./modes";
+import { defaultDoorChannels, fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
   beforeLanes,
@@ -176,6 +176,8 @@ interface Props {
   junctions?: readonly JunctionSetup[];
   /** The expected waits at junctions (Project preferences, else the library's); absent: no junction waits. */
   junctionTiming?: JunctionTiming | null;
+  /** The project's values (Project preferences), for the vehicle's default door channels; absent: the library's. */
+  prefs?: Record<string, number>;
   /**
    * The line saved with the project. Its saved route shows as it is and is routed again only when the planner
    * changes the line or recalculates an out-of-date route (a line saved before routes had a fingerprint is
@@ -242,6 +244,7 @@ export function StreetLineEditor({
   delays = null,
   junctions = NO_JUNCTIONS,
   junctionTiming = null,
+  prefs,
   initial = null,
   frame = true,
   onFramed,
@@ -1305,6 +1308,11 @@ export function StreetLineEditor({
       depotAuto={depotAuto}
       depots={depots.map((d) => ({ id: d.id, name: d.name, problem: depotFit(d, { profile, vehicle }) }))}
       vehicleLengthM={lineVehicle({ profile, vehicle }).length_m}
+      doorChannelsDefault={defaultDoorChannels(
+        profile.mode,
+        lineVehicle({ profile, vehicle }).length_m,
+        prefs,
+      )}
       showDepot={showDepot}
       showRoads={showRoads}
       crossingSource={railTopology ? t("street.drawingSource") : null}
