@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Muda mfupi kabisa kati ya kuwasili na kuondoka vinavyokinzana kwenye lango la kituo cha mwisho",
     "dwell.door_open_close_s": "Muda wa milango kufunguka na kufungwa kituoni",
     "dwell.board_s_per_pax": "Muda wa kupanda kwa kila abiria katika kila mkondo wa mlango",
+    "dwell.board_s_per_pax_on_board_fare": "Muda wa kupanda kwa kila abiria anayelipa nauli ndani ya gari (mlango wa mbele)",
     "dwell.alight_s_per_pax": "Muda wa kushuka kwa kila abiria katika kila mkondo wa mlango",
     "capacity.occupancy_limit_share": "Kikomo kinachopendekezwa cha matumizi ya uwezo katika saa ya msongamano (UIC 406)",
     "stability.runs": "Idadi ya mizunguko yenye ucheleweshaji wa awali wa nasibu katika jaribio la uthabiti",

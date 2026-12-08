@@ -58,6 +58,8 @@ export const roadZh = {
   "road.kpi.energy": "能耗",
   "road.kpi.lowest": "最低电池电量",
   "road.kpi.ranOut": "电量耗尽",
+  "road.kpi.dwell": "站点停靠时间，线路 / 平均",
+  "road.kpi.longestDwell": "最长停靠时间",
   "road.events": "事件",
   "road.event.gridlock": "{line}，车辆 {n}：{time} 时受阻 5 分钟",
   "road.event.energy_out": "{line}，车辆 {n}：{time} 时电量耗尽",

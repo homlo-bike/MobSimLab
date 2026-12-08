@@ -20,6 +20,7 @@ import { resultsJa } from "./results/ja";
 import { consoleJa } from "./console/ja";
 import { pluginsJa } from "./plugins/ja";
 import { mapLayersJa } from "./map-layers/ja";
+import { otherProjectsJa } from "./other-projects/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
 import type { Messages } from "./en";
@@ -603,5 +604,6 @@ export const ja: Messages = {
   ...pluginsJa,
   ...streetPhotosJa,
   ...mapLayersJa,
+  ...otherProjectsJa,
   ...pluginAdminJa,
 };

@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Son durağın makas bölgesinde kesişen bir varış ile kalkış arasındaki en kısa süre",
     "dwell.door_open_close_s": "Duruş sırasında kapıların açılıp kapanma süresi",
     "dwell.board_s_per_pax": "Kapı akışı başına yolcu başına biniş süresi",
+    "dwell.board_s_per_pax_on_board_fare": "Araçta ücret ödeyen yolcu başına biniş süresi (ön kapı)",
     "dwell.alight_s_per_pax": "Kapı akışı başına yolcu başına iniş süresi",
     "capacity.occupancy_limit_share": "Zirvede kapasite kullanımı için önerilen sınır (UIC 406)",
     "stability.runs": "Kararlılık testinde rastgele birincil gecikmeli koşular",

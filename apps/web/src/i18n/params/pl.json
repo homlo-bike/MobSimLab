@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Minimalny czas między krzyżującymi się przyjazdem i odjazdem w głowicy stacji końcowej",
     "dwell.door_open_close_s": "Czas otwierania i zamykania drzwi podczas postoju",
     "dwell.board_s_per_pax": "Czas wsiadania na pasażera na strumień drzwiowy",
+    "dwell.board_s_per_pax_on_board_fare": "Czas wsiadania na pasażera płacącego w pojeździe (przednie drzwi)",
     "dwell.alight_s_per_pax": "Czas wysiadania na pasażera na strumień drzwiowy",
     "capacity.occupancy_limit_share": "Zalecany limit wykorzystania przepustowości w szczycie (UIC 406)",
     "stability.runs": "Przebiegi z losowymi opóźnieniami pierwotnymi w teście stabilności",

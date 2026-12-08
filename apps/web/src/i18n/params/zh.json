@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "终点站咽喉区交叉的到达与出发之间的最短时间",
     "dwell.door_open_close_s": "停站时开关门时间",
     "dwell.board_s_per_pax": "每名乘客每股门流的上车时间",
+    "dwell.board_s_per_pax_on_board_fare": "车上付费乘客每人的上车时间（前门）",
     "dwell.alight_s_per_pax": "每名乘客每股门流的下车时间",
     "capacity.occupancy_limit_share": "高峰小时能力占用的推荐上限（UIC 406）",
     "stability.runs": "稳定性测试中带随机初始延误的运行次数",

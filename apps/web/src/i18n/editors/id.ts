@@ -492,6 +492,10 @@ export const editorsId = {
   "street.service": "Layanan",
   "street.dwell": "Waktu berhenti per halte",
   "street.layover": "Waktu putar balik per terminal",
+  "street.doorChannels": "Aliran pintu (pintu × orang berdampingan)",
+  "street.fareCollection": "Pembayaran tarif",
+  "street.fare.on_board": "Di dalam kendaraan, di pintu depan",
+  "street.fare.off_board": "Di luar kendaraan, di semua pintu",
   "street.showRoads": "Tampilkan jalan yang dapat dilalui kendaraan ini",
   "street.greenWire": " (hijau: kabel atas)",
   "street.rulesNote":

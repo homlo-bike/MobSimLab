@@ -590,6 +590,31 @@
       sources: [tcqsm3]
       check: unverified
       rationale: "TCQSM gives passenger service times for level, wide doors of about 1–2 s per passenger per channel; steps and fare payment raise them."
+    - context:
+        mode: [bus, trolleybus, intercity_bus]
+      low: 2.25
+      central: 2.5
+      high: 2.75
+      basis: documented
+      sources: [tcqsm3]
+      check: unverified
+      rationale: "TCQSM chapter 6: boarding a bus with the fare paid before boarding takes about 2.25–2.75 s per passenger per door channel. The road run uses it for street lines that collect fares off board."
+
+- key: dwell.board_s_per_pax_on_board_fare
+  label: Boarding time per passenger paying the fare on board (front door)
+  group: Operations
+  unit: s
+  used_by: [dwell model]
+  values:
+    - context:
+        mode: "*"
+      low: 3.0
+      central: 3.5
+      high: 4.5
+      basis: documented
+      sources: [tcqsm3]
+      check: unverified
+      rationale: "TCQSM chapter 6: boarding through the front door while paying the driver or validating a ticket takes about 3–4.5 s per passenger, depending on how people pay. The road run uses it for street lines that collect fares on board."
 
 - key: dwell.alight_s_per_pax
   label: Alighting time per passenger per door channel
@@ -649,6 +674,33 @@
       sources: [tcqsm3]
       check: unverified
       rationale: "Door channels on one side of the train, a door wide enough for two people abreast counting twice; the dwell model divides a train's passengers by them. Counted from typical car layouts, not from a source table: a 20 m metro car with four double doors gives 40 per 100 m, a 30 m tram with three or four double doors about 24, a 25 m regional car with two double doors 16, and a 25 m long-distance car with one or two single doors 8."
+    - context:
+        mode: [bus, trolleybus]
+      low: 25
+      central: 40
+      high: 50
+      basis: educated-guess
+      sources: [tcqsm3]
+      check: unverified
+      rationale: "Door channels of a city bus (a door two people wide counts twice), counted from typical layouts, not from a source table: a 12 m bus with a single front door and two double doors has 5 (about 40 per 100 m), an 18 m articulated bus with one single and three double doors 7 (about 39). The road run uses it unless a street line sets its own."
+    - context:
+        mode: [brt]
+      low: 40
+      central: 50
+      high: 60
+      basis: educated-guess
+      sources: [tcqsm3]
+      check: unverified
+      rationale: "Door channels of a BRT vehicle, counted from typical layouts, not from a source table: an 18 m articulated BRT bus with four or five double doors has 8 to 10 (about 45 to 55 per 100 m)."
+    - context:
+        mode: [intercity_bus]
+      low: 8
+      central: 16
+      high: 17
+      basis: educated-guess
+      sources: [tcqsm3]
+      check: unverified
+      rationale: "Door channels of an intercity bus, counted from typical layouts, not from a source table: one or two single doors on a 12 m coach give 1 or 2 (about 8 to 17 per 100 m)."
 
 - key: dwell.door_peaking
   label: Busiest door channel over an even spread of passengers across the doors

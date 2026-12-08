@@ -22,7 +22,7 @@ import { depotElement, pointElement } from "./markers";
 import { sidedLegs } from "./geojson";
 import { STOP_RULES } from "../../map/stopRules";
 import { useZoomAtLeast } from "../../map/useZoomAtLeast";
-import { fullTiming, MODES, type Timing } from "./modes";
+import { defaultDoorChannels, fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
   beforeLanes,
@@ -63,6 +63,7 @@ import {
 } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import { ToolPalette, type Tool } from "./ToolPalette";
+import { snappedOr } from "../other-projects/snap";
 import type {
   CorridorTiles,
   DelayShares,
@@ -176,6 +177,8 @@ interface Props {
   junctions?: readonly JunctionSetup[];
   /** The expected waits at junctions (Project preferences, else the library's); absent: no junction waits. */
   junctionTiming?: JunctionTiming | null;
+  /** The project's values (Project preferences), for the vehicle's default door channels; absent: the library's. */
+  prefs?: Record<string, number>;
   /**
    * The line saved with the project. Its saved route shows as it is and is routed again only when the planner
    * changes the line or recalculates an out-of-date route (a line saved before routes had a fingerprint is
@@ -242,6 +245,7 @@ export function StreetLineEditor({
   delays = null,
   junctions = NO_JUNCTIONS,
   junctionTiming = null,
+  prefs,
   initial = null,
   frame = true,
   onFramed,
@@ -955,7 +959,9 @@ export function StreetLineEditor({
         const hits = map.getLayer(HIT_LAYER) ? map.queryRenderedFeatures(box, { layers: [HIT_LAYER] }) : [];
         const hit = hits[0]?.properties?.index;
         const seq = hit === undefined ? v.points.length : Number(hit) + 1;
-        run((e) => e.insertPoint(seq, at, "via"));
+        // Close to a stop or station of another project shown on the map: onto it.
+        const placed = snappedOr(map, at);
+        run((e) => e.insertPoint(seq, placed, "via"));
       } else if (t === "select") {
         // Another line under the click: edit that one.
         const { x, y } = ev.point;
@@ -1061,7 +1067,9 @@ export function StreetLineEditor({
       const m = new Marker({ element: el, draggable }).setLngLat(p.lonlat).addTo(map);
       m.on("dragend", () => {
         const { lng, lat } = m.getLngLat();
-        run((e) => e.movePoint(p.id, [lng, lat]));
+        // A stop dropped close to a stop or station of another project shown on the map goes onto it.
+        const to: LonLat = p.kind === "via" ? [lng, lat] : snappedOr(map, [lng, lat]);
+        run((e) => e.movePoint(p.id, to));
         setSelected(p.id);
       });
       return m;
@@ -1305,6 +1313,11 @@ export function StreetLineEditor({
       depotAuto={depotAuto}
       depots={depots.map((d) => ({ id: d.id, name: d.name, problem: depotFit(d, { profile, vehicle }) }))}
       vehicleLengthM={lineVehicle({ profile, vehicle }).length_m}
+      doorChannelsDefault={defaultDoorChannels(
+        profile.mode,
+        lineVehicle({ profile, vehicle }).length_m,
+        prefs,
+      )}
       showDepot={showDepot}
       showRoads={showRoads}
       crossingSource={railTopology ? t("street.drawingSource") : null}

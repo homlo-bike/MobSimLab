@@ -508,6 +508,10 @@ export const editorsZu = {
   "street.service": "Inkonzo",
   "street.dwell": "Ukuma esiteshini ngasinye",
   "street.layover": "Ikhefu esiteshini ngasinye sokugcina",
+  "street.doorChannels": "Ukugeleza komnyango (iminyango × abantu abasondelene)",
+  "street.fareCollection": "Ukukhokha imali yokugibela",
+  "street.fare.on_board": "Ngaphakathi, emnyango wangaphambili",
+  "street.fare.off_board": "Ngaphandle, kuyo yonke iminyango",
   "street.showRoads": "Bonisa imigwaqo le moto engayisebenzisa",
   "street.greenWire": "(okuluhlaza: intambo engenhla)",
   "street.rulesNote":

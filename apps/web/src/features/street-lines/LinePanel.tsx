@@ -16,7 +16,7 @@ import type { MessageKey } from "../../i18n/messages";
 import { TimeInput } from "../railways/ServiceLinesPanel";
 import { formatLength } from "./geojson";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
-import { MODE_ORDER, MODES, type Timing } from "./modes";
+import { defaultFareCollection, type FareCollection, MODE_ORDER, MODES, type Timing } from "./modes";
 import { vehicleById, vehiclesFor } from "./service";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
@@ -127,6 +127,8 @@ interface Props {
   depots?: { id: string; name: string; problem: FitProblem }[];
   /** Length of the line's vehicle, m, named when no depot slot fits it. */
   vehicleLengthM?: number;
+  /** The vehicle's door channels when the line sets none (`defaultDoorChannels`). */
+  doorChannelsDefault?: number;
   showRoads: boolean;
   /** Where the level crossings come from ("railway tool drawing"), or null when there is no railway. */
   crossingSource?: string | null;
@@ -797,6 +799,28 @@ export function LinePanel(props: Props) {
                 unit="min"
                 onChange={(v) => a.setTiming({ ...timing, layoverMin: v })}
               />
+              <NumberField
+                label={t("street.doorChannels")}
+                value={timing.doorChannels ?? props.doorChannelsDefault ?? 1}
+                unit=""
+                onChange={(v) => a.setTiming({ ...timing, doorChannels: Math.max(1, Math.round(v)) })}
+              />
+              <label className="flex items-center justify-between gap-2">
+                <span>{t("street.fareCollection")}</span>
+                <select
+                  value={timing.fareCollection ?? defaultFareCollection(profile.mode)}
+                  onChange={(e) =>
+                    a.setTiming({ ...timing, fareCollection: e.target.value as FareCollection })
+                  }
+                  className="rounded border border-slate-300 bg-slate-50 p-1"
+                >
+                  {(["on_board", "off_board"] as const).map((f) => (
+                    <option key={f} value={f}>
+                      {t(`street.fare.${f}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </>
           )}
           <label className="flex items-center gap-2">
