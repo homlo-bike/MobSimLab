@@ -1299,6 +1299,9 @@
     "d90c7410": "Cicli più lunghi aggiungono poca capacità e fanno aspettare di più tutti; la maggior parte delle città limita il ciclo a 120 s, fino a 150 s agli incroci molto carichi. Il ciclo di Webster di un incrocio vicino alla capacità viene ridotto a questo valore.",
     "b138e0d3": "Il Signal Timing Manual indica un verde minimo di 5–10 s, sufficiente perché le auto in coda partano e i pedoni si avviino; 7 s vanno bene per la maggior parte delle strade urbane.",
     "6619c978": "A 50 km/h un giallo di 3–4 s e un tutto rosso di 1–2 s liberano l’incrocio prima della fase successiva: circa 5 s tra due verdi.",
-    "e48520c1": "Un’onda verde si calcola poco sotto il limite di velocità, così le auto che la seguono trovano verde: circa 45 km/h su una strada a 50 km/h. Un corridoio può fissare una velocità propria."
+    "e48520c1": "Un’onda verde si calcola poco sotto il limite di velocità, così le auto che la seguono trovano verde: circa 45 km/h su una strada a 50 km/h. Un corridoio può fissare una velocità propria.",
+    "298bcb1f": "I connettori di zona rappresentano le strade dove iniziano e finiscono gli spostamenti di una zona. Circa 300 m coprono alcuni isolati attorno al centro di una zona urbana; se nessuna strada con auto è così vicina, si prendono le tre più vicine. Usare di più per grandi zone rurali.",
+    "3cb72455": "Il dispositivo di reinstradamento di SUMO fa scegliere di nuovo a ogni auto il percorso in base ai tempi di viaggio osservati, così le auto lasciano una strada dove una corsia è passata agli autobus. Ogni 60 s è comune in città; 0 disattiva il reinstradamento durante la marcia.",
+    "7c8bf643": "TAG M3.1 chiede che oltre l’85% dei flussi contati abbia un GEH inferiore a 5 per accettare un modello dell’anno base. Il GEH confronta auto contate e simulate all’ora in modo che flussi piccoli e grandi siano giudicati allo stesso modo."
   }
 }

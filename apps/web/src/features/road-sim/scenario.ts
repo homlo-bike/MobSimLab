@@ -4,6 +4,8 @@
  * (the depot layout engine's `analyse`); the GIS tab's street setup and traffic peaks; the project values.
  */
 import { planOf } from "../signal-plan/compute";
+import type { ZoneCentre } from "../traffic-counts/csv";
+import type { TrafficCount } from "../traffic-counts/types";
 import type { SignalCorridor } from "../signal-plan/types";
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
@@ -205,6 +207,50 @@ export async function analysedDepots(
  * Purpose: the corridors used in road runs with their plans (`signal_plan`), or nothing when none is.
  * Each junction carries its OSM nodes, the corridor street's ways, its two greens and its offset.
  */
+/** Where a road run's background traffic comes from (#286). */
+export type Background =
+  | { source: "streets" }
+  /** The car trips of a finished demand run (the worker reads them), fitted to the counts. */
+  | { source: "demand"; runId: string; counts: readonly TrafficCount[] }
+  /** An uploaded matrix, by zone index, fitted to the counts. */
+  | {
+      source: "upload";
+      zones: ZoneCentre[];
+      trips: [number, number, number][];
+      counts: readonly TrafficCount[];
+    };
+
+/**
+ * Purpose: the background traffic part of the scenario for a car matrix: the matrix (a demand run by id, or the
+ * uploaded zones and trips), the counts it is fitted to, and the library's values; nothing for the streets'
+ * peak values.
+ */
+export function matrixTraffic(
+  b: Background | undefined,
+  prefs: PreferencesDoc["values"] | undefined,
+): Partial<RoadScenario["traffic"]> {
+  if (!b || b.source === "streets") return {};
+  if (b.source === "upload" && (b.zones.length < 2 || !b.trips.length)) return {};
+  return {
+    matrix: b.source === "demand" ? { demand_run_id: b.runId } : { zones: b.zones, trips: b.trips },
+    counts: b.counts.map((c) => ({
+      id: c.id,
+      ...(c.name ? { name: c.name } : {}),
+      kind: c.kind,
+      ...(c.way !== undefined ? { way: c.way } : {}),
+      ...(c.nodes?.length ? { nodes: c.nodes } : {}),
+      lonlat: c.lonlat,
+      towards_deg: c.towards_deg,
+      from_s: c.from_s,
+      to_s: c.to_s,
+      cars: c.cars,
+    })),
+    connector_m: central("road.matrix_connector_m", "*", prefs),
+    reroute_period_s: central("road.reroute_period_s", "*", prefs),
+    geh_ok: central("road.count_geh_ok", "*", prefs),
+  };
+}
+
 export function signalPlan(
   corridors: readonly SignalCorridor[],
   lines: readonly SavedStreetLine[],
@@ -246,6 +292,8 @@ export function buildScenario(input: {
   junctions?: readonly JunctionSetup[];
   /** The GIS tab's signal corridors; those used in road runs go with their plans. */
   corridors?: readonly SignalCorridor[];
+  /** Where the background traffic comes from: the streets' peak values (default) or a car matrix (#286). */
+  background?: Background;
   prefs: PreferencesDoc["values"] | undefined;
   /** The project's choices among the library's options (the cars' emission class); absent: the library's. */
   choices?: PreferencesDoc["choices"];
@@ -341,6 +389,7 @@ export function buildScenario(input: {
         },
         off_peak_share: central("road.off_peak_traffic_share", "*", prefs),
         peaks: projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]),
+        ...matrixTraffic(input.background, prefs),
       },
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
       crossing_pedestrians_per_hour: central("road.crossing_pedestrians_per_hour", "*", prefs),

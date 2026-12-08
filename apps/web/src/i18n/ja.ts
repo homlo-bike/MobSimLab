@@ -287,6 +287,7 @@ export const ja: Messages = {
   "drawing.street-setups": "道路設定",
   "drawing.junction-setups": "交差点の設定",
   "drawing.signal-corridors": "信号コリドー",
+  "drawing.traffic-counts": "交通量観測",
   "drawing.rail-timetable": "鉄道時刻表",
   "drawing.preferences": "プロジェクト設定",
   "drawing.costs": "費用の設定",

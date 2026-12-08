@@ -235,4 +235,32 @@ export const roadUr = {
   "road.step.withoutPlan": "کوریڈور پلان کے بغیر، موازنے کے لیے: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: وہ سگنل جو اپنا پروگرام رکھتے ہیں، کوریڈور کی سڑک کے لیے الگ سبز کے بغیر: {n}",
+  "road.bg": "پس منظر ٹریفک",
+  "road.bg.streets": "سڑکوں کے عروج",
+  "road.bg.demand": "طلب ماڈل",
+  "road.bg.upload": "اپ لوڈ شدہ میٹرکس",
+  "road.bg.streetsNote": "ہر سڑک کے عروج کے مطابق کاریں، بے ترتیب راستوں پر۔",
+  "road.bg.demandNote": "جدول ٹیب میں چنے گئے طلب رن کے کار سفر، دن کے ہر حصے کے لیے۔",
+  "road.bg.uploadNote": "GIS ٹیب سے کار میٹرکس {name}۔",
+  "road.bg.counts":
+    "راستے ٹریفک گنتیوں ({count}) کے مطابق بٹھائے جاتے ہیں، اور کاریں چلتے ہوئے نئے راستے ڈھونڈتی ہیں۔",
+  "road.bg.noCounts":
+    "GIS ٹیب میں ٹریفک گنتیاں نہیں، اس لیے میٹرکس جیسا ہے ویسا استعمال ہوتا ہے۔ کاریں چلتے ہوئے نئے راستے ڈھونڈتی ہیں۔",
+  "road.bg.noDemand": "طلب ماڈل استعمال کرنے کے لیے جدول ٹیب میں مکمل طلب رن چنیں۔",
+  "road.bg.unknownZones": "نامعلوم زون کی وجہ سے چھوڑے گئے زون جوڑے: {count}",
+  "road.bg.noZones": "میٹرکس میں معلوم زونز کے درمیان کوئی جوڑا نہیں۔",
+  "road.counts": "ٹریفک گنتیاں",
+  "road.counts.noneFound": "کوئی گنتی سمولیٹ کی گئی سڑکوں پر نہیں رکھی جا سکی۔",
+  "road.counts.summary": "{share}% گنتیاں پوری ہیں (GEH {geh} سے کم)۔",
+  "road.counts.cars": "میٹرکس سے کاریں: {matrix}؛ بٹھانے کے بعد: {cars}۔",
+  "road.counts.col.place": "جگہ",
+  "road.counts.col.window": "وقت",
+  "road.counts.col.counted": "گنی گئی، کار/گھنٹہ",
+  "road.counts.col.run": "رن، کار/گھنٹہ",
+  "road.counts.notFound": "نہیں ملی",
+  "road.counts.missing": "سمولیٹ کی گئی سڑکوں پر نہ ملنے والی گنتیاں: {count}",
+  "road.counts.note":
+    "GEH گنی اور سمولیٹ کی گئی فی گھنٹہ کاروں کا ایسے موازنہ کرتا ہے کہ چھوٹے اور بڑے بہاؤ ایک جیسے پرکھے جائیں۔ TAG M3.1 کہتا ہے کہ 85% سے زیادہ گنتیوں میں GEH 5 سے کم ہو۔",
+  "road.note.matrixCut": "میٹرکس {max} سے زیادہ کاریں مانگتا ہے، اس لیے اس کے {share}% سفر رکھے گئے۔",
+  "road.note.countsNotFound": "سمولیٹ کی گئی سڑکوں پر نہ ملنے والی ٹریفک گنتیاں: {n}",
 } satisfies RoadMessages;

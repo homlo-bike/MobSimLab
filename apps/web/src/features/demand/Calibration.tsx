@@ -32,7 +32,7 @@ function fmt(v: number | null | undefined, digits = 0): string {
 }
 
 /** Purpose: one CSV line as fields; double quotes enclose fields with commas, and "" is a quote. */
-function csvFields(line: string): string[] {
+export function csvFields(line: string): string[] {
   const out: string[] = [];
   let cur = "";
   let quoted = false;

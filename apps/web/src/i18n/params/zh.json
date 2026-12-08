@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "走廊信号配时：最长周期",
     "road.signal_min_green_s": "走廊信号配时：相位最短绿灯",
     "road.signal_intergreen_s": "走廊信号配时：两相位间的黄灯和全红",
-    "road.green_wave_speed_kmh": "走廊信号配时：汽车绿波速度"
+    "road.green_wave_speed_kmh": "走廊信号配时：汽车绿波速度",
+    "road.matrix_connector_m": "道路仿真，来自矩阵的背景交通：一个小区的汽车在距小区中心此距离内的道路上出发和到达",
+    "road.reroute_period_s": "道路仿真，来自矩阵的背景交通：每辆车行驶中寻找更快路线的间隔",
+    "road.count_geh_ok": "道路仿真，交通量观测：观测与仿真每小时车辆数之间的 GEH 低于此值即视为满足"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

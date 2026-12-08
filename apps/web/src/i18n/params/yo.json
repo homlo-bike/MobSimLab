@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Ètò iná ọ̀nà àkọ́kọ́: ìyípo tó gùn jù",
     "road.signal_min_green_s": "Ètò iná ọ̀nà àkọ́kọ́: àwọ̀ ewé tó kúrú jù ti ìpele kan",
     "road.signal_intergreen_s": "Ètò iná ọ̀nà àkọ́kọ́: òféèfé àti pupa gbogbo láàrin ìpele méjì",
-    "road.green_wave_speed_kmh": "Ètò iná ọ̀nà àkọ́kọ́: iyára ìgbì àwọ̀ ewé fún ọkọ̀"
+    "road.green_wave_speed_kmh": "Ètò iná ọ̀nà àkọ́kọ́: iyára ìgbì àwọ̀ ewé fún ọkọ̀",
+    "road.matrix_connector_m": "Àfarawé ọ̀nà, ìrìnnà ẹ̀yìn láti inú matrix: àwọn ọkọ̀ agbègbè kan ń bẹ̀rẹ̀ wọ́n sì ń parí ní òpópónà láàárín ìjìnnà yìí sí àárín agbègbè",
+    "road.reroute_period_s": "Àfarawé ọ̀nà, ìrìnnà ẹ̀yìn láti inú matrix: ìgbà mélòó ni ọkọ̀ kọ̀ọ̀kan ń wá ọ̀nà tó yára jù nígbà tó ń wakọ̀",
+    "road.count_geh_ok": "Àfarawé ọ̀nà, kíka ìrìnnà: kíka kan pé nígbà tí GEH láàárín ọkọ̀ tí a kà àti tí a fara wé ní wákàtí kéré sí iye yìí"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

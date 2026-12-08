@@ -23,6 +23,20 @@ Saved runs work as in [Run on the server and save](simulator.md#run-on-the-serve
 - **Background traffic.** Cars on every street. On a street with traffic peaks set in the GIS tab, the morning and evening values are the cars per hour per direction in those peaks; elsewhere the project values `street.peak_cars_*_vph` by road type apply. Outside the two peaks the traffic is a share of the peak value, 60 % by default; change it in **Project preferences → Road simulation** (`road.off_peak_traffic_share`). Where a street uses its road type's value, the run cuts it to 80 % of what the junction at its end lets through: a side street that gives way gets its cars only into the gaps of the main road's traffic, and a left turn without traffic lights waits for gaps in the oncoming traffic. A street's own peak values from the GIS tab are kept as you set them. Cars are not shown in the replay.
 - **Energy.** Battery buses and trolleybuses run with SUMO's battery model: driving, air drag, rolling, regenerative braking and the heating and air conditioning load (`energy.hvac_power_kw`). Batteries start full, with the size of `road.battery_capacity_kwh`. Trolleybuses charge under the overhead wire (streets tagged with a trolley wire in OpenStreetMap) at `road.trolley_wire_charge_kw`. A vehicle whose battery runs empty stops where it is. The streets climb and fall with the ground (the project's terrain heights, from the same source as the GIS terrain), so climbs use more energy and descents give some back. Each vehicle runs at its gross weight less the passengers it does not carry on average: `road.passenger_load_share` of its places full (a quarter by default), `road.passenger_mass_kg` each (75 kg). If the ground heights do not load, the run uses flat streets and its notes say so.
 
+### Background traffic from a matrix
+
+**Background traffic** chooses, for each run, where the cars come from:
+
+- **Street peaks** (the default): each street's peak values, as above.
+- **Demand model**: the car trips of the [demand model](demand-model.md) run picked in the Tables tab. Each period of that run (morning peak, midday, evening peak, evening, night) gives the trips in its hours: car person trips divided by `demand.car_occupancy`.
+- **Uploaded matrix**: the car matrix from the [GIS tab](gis-streets.md#traffic-counts-and-a-car-matrix), in cars an hour for the whole run. Rows with a zone the project does not know are left out, and the panel says how many.
+
+With a matrix, cars start and end on streets within `road.matrix_connector_m` (300 m) of their zone's centre, and SUMO finds each car's fastest route (`duarouter`). When the GIS tab has traffic counts in the run's hours, the cars' routes are then fitted to them with SUMO's `routeSampler`: it keeps the matrix's routes and adds or drops cars on them until the counted streets carry the counted cars. A junction count is shared among the streets entering it as the matrix's cars use them.
+
+During the run every car looks for a faster route every `road.reroute_period_s` (60 s), from the travel times it has seen. So when a lane goes to buses, cars move to other streets as they would in a few weeks. 0 turns this off.
+
+A matrix of more than 200,000 cars in the run is thinned evenly, and the run says what share it kept.
+
 ### Dwell at stops
 
 The run works out how long each vehicle stands at each stop from the people boarding and alighting there, with the dwell model of the rail side (TCQSM chapter 6, [07 §3.3](../architecture/07-simulation.md)):
@@ -101,6 +115,10 @@ A corridor with **Use this plan in road runs** (see [Green waves along a street]
 
 **Corridor** in the results then shows each line's time through the corridor each way, without → with the plan, and the time saved; each light's greens and offset, and the delay per car on the corridor street and on the cross streets, without → with the plan; and the time-space diagram with the plan's greens and the line vehicles' paths through the corridor in the run. Move the slider to see another part of the run.
 
+### Traffic counts
+
+With a matrix and counts, **Traffic counts** in the results compares each count with the run: the cars an hour counted and run at that place in that time, and the GEH, worst first (tap a place to see it on the map). GEH = √(2 (run − counted)² / (run + counted)) treats small and large flows alike; the summary gives the share of counts with a GEH below `road.count_geh_ok` (5). TAG unit M3.1 asks for more than 85 % for a base year model. A count that is not on a street of the run is marked **not found**. The summary also gives the cars from the matrix and after fitting.
+
 ### Both peaks in one run
 
 Pick **Morning and evening peaks** to run 07:00–09:00 and 16:00–18:00 in one run on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
@@ -160,6 +178,7 @@ A finished run has **Download results as Parquet**: a zip of Apache Parquet tabl
 | `priority_junctions` | approach of a light that gave priority (GeoParquet) | `junction_id`, `junction`, `calls`, `green_extended`, `green_extended_s`, `early_green`, `phases_inserted`, `junction_delay_s`, `without_junction_delay_s`, `approach`, `approach_from_deg`, `delay_s`, `without_delay_s`, `geometry` |
 | `corridor_lines` | line and direction through a corridor | `corridor`, `line_index`, `line`, `towards`, `passes`, `time_s`, `without_passes`, `without_time_s` |
 | `corridor_junctions` | light of a corridor (GeoParquet) | `corridor`, `cycle_s`, `order`, `junction`, `at_m`, `planned`, `offset_s`, `main_green_s`, `cross_green_s`, `main_delay_s`, `without_main_delay_s`, `cross_delay_s`, `without_cross_delay_s`, `geometry` |
+| `counts` | traffic count compared with the run (GeoParquet) | `count_id`, `name`, `kind` (`street`, `junction`), `towards_deg`, `from_s`, `to_s`, `counted_h`, `modelled_h`, `geh`, `geometry` |
 | `junctions` | lane group of a junction approach (GeoParquet) | `peak_from_s`, `peak_to_s`, `junction_id`, `junction`, `control` (`signal`, `give_way`, `stop`, `allway_stop`, `roundabout`), `junction_los`, `junction_delay_s`, `approach`, `approach_from_deg`, `turns` (`L`, `T`, `R`), `bus_lane`, `lanes`, `volume_pcph`, `capacity_pcph`, `vc`, `delay_s`, `queue_p95_m`, `los`, `geometry` |
 
 A run of both peaks has the junctions of both peaks in `junctions` (by `peak_from_s`), and the evening peak's other tables with `_peak2` after their name (`lines_peak2`, `events_peak2`, …).
@@ -169,7 +188,7 @@ A table with no rows is left out. Trajectories have one row per vehicle and repl
 ## Not yet
 
 - Every departure of an hour gets the same number of passengers at a stop: there is no random variation between trips, and a late vehicle does not pick up the people who waited longer for it.
-- Background traffic follows the peak values per street, not origin–destination demand or traffic counts.
+- Background traffic from a matrix uses one matrix for the whole run with **Uploaded matrix**, and the counts only adjust routes the matrix already uses: a count on a street no matrix route takes stays short.
 - There is no live view while a run goes; the replay comes when it is done.
 - The junction report takes the HCM's base values for cars: it does not adjust capacity for lane width, slopes, parking, people crossing or heavy vehicles other than the line vehicles, and permitted turns at traffic lights (that give way to oncoming traffic in their green) get the green share without the wait for gaps.
 - Signal priority works with the lights' fixed plans as the run builds them; it does not model a light that adapts to traffic, and a vehicle calls on reaching the call distance, without a check-out detector after the stop line.
