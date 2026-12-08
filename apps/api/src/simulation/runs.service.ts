@@ -9,6 +9,7 @@ import {
   Logger,
   Optional,
   NotFoundException,
+  type OnApplicationBootstrap,
   ServiceUnavailableException,
 } from "@nestjs/common";
 import { type Kysely, sql } from "kysely";
@@ -303,6 +304,10 @@ function keptGbfs(body: string | null | undefined): KeptGbfs | null {
   }
 }
 
+/** Why a run whose streets were loading when the server stopped did not run. */
+export const RESTARTED_WHILE_LOADING =
+  "the server restarted while the run's streets were loading; run it again";
+
 /**
  * Simulation runs saved with a project (ADR-0003, ADR-0023). Owners and Editors start, stop, run again and
  * delete runs; every
@@ -310,7 +315,7 @@ function keptGbfs(body: string | null | undefined): KeptGbfs | null {
  * does the work and writes progress and the result to the run.
  */
 @Injectable()
-export class RunsService {
+export class RunsService implements OnApplicationBootstrap {
   private readonly log = new Logger("RunsService");
 
   constructor(
@@ -325,6 +330,27 @@ export class RunsService {
     // Absent in some tests: road runs are then flat (the worker says so).
     @Optional() private readonly terrain?: TerrainService,
   ) {}
+
+  /**
+   * Purpose: settle the demand and road runs whose streets were still loading when the server stopped. Their
+   * streets load in this process before they are queued, so after a restart nothing would ever take them: they
+   * stayed "queued" in Saved runs for good (Webtop retest, a demand run whose Overpass request timed out).
+   */
+  async onApplicationBootstrap(): Promise<void> {
+    try {
+      await this.db
+        .updateTable("simulation.run")
+        .set({ status: "failed", error: RESTARTED_WHILE_LOADING, finished_at: new Date(), progress: null })
+        .where("status", "=", "queued")
+        .where("job_id", "is", null)
+        .where("kind", "in", ["demand", "road"])
+        .execute();
+    } catch (e) {
+      this.log.warn(
+        `could not settle runs left loading their streets: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
 
   /**
    * Purpose: a road run's street tile with the ground height of its nodes (the project's imported terrain, else

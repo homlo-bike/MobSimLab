@@ -1640,6 +1640,7 @@ export function Workspace({
                       onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
                       projectName={project.name}
                       onCreate={editable ? () => onTab("create") : undefined}
+                      notCalculated={calculated.pending}
                     />
                   </LoadingScreen>
                 </div>

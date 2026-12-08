@@ -2,7 +2,13 @@ import { gunzipSync } from "node:zlib";
 import { BadRequestException } from "@nestjs/common";
 import { describe, expect, it } from "vitest";
 import { tileOf } from "../src/simulation/road";
-import { demandTiles, gzipList, MAX_DEMAND_TILES } from "../src/simulation/runs.service";
+import {
+  demandTiles,
+  gzipList,
+  MAX_DEMAND_TILES,
+  RESTARTED_WHILE_LOADING,
+  RunsService,
+} from "../src/simulation/runs.service";
 
 const bundle = (centroids: unknown[]) =>
   JSON.stringify({ version: 1, zones: centroids.map((c, i) => ({ id: `z${i}`, centroid: c })) });
@@ -50,5 +56,33 @@ describe("demand run street tiles", () => {
     const tiles = demandTiles(bundle(many));
     expect(tiles.length).toBeGreaterThan(MAX_DEMAND_TILES);
     expect(tiles.length).toBeLessThanOrEqual(4 * MAX_DEMAND_TILES + 9);
+  });
+});
+
+describe("runs left loading their streets when the server stopped", () => {
+  it("are settled as failed on start, so Saved runs does not show them queued for good", async () => {
+    const calls: unknown[][] = [];
+    const chain = {
+      set: (v: unknown) => (calls.push(["set", v]), chain),
+      where: (...a: unknown[]) => (calls.push(["where", ...a]), chain),
+      execute: async () => [],
+    };
+    const db = { updateTable: (t: string) => (calls.push(["table", t]), chain) };
+    const runs = new RunsService(
+      db as never,
+      null as never,
+      null as never,
+      null as never,
+      null as never,
+      null as never,
+    );
+    await runs.onApplicationBootstrap();
+    expect(calls[0]).toEqual(["table", "simulation.run"]);
+    expect(calls).toContainEqual(["where", "status", "=", "queued"]);
+    expect(calls).toContainEqual(["where", "job_id", "is", null]);
+    expect(calls).toContainEqual(["where", "kind", "in", ["demand", "road"]]);
+    const set = calls.find((c) => c[0] === "set")![1] as { status: string; error: string };
+    expect(set.status).toBe("failed");
+    expect(set.error).toBe(RESTARTED_WHILE_LOADING);
   });
 });
