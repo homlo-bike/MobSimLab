@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "rels yoʻllari sxemasidan foydalanib boʻlmaydi: {errors}",
   "rail.plan.leaves_earlier": "{run} boshqa poyezdga xalaqit bermaslik uchun {by} oldinroq joʻnaydi.",
   "rail.plan.leaves_later": "{run} boshqa poyezdga xalaqit bermaslik uchun {by} kechroq joʻnaydi.",
+  "rail.plan.left_out_for_line": "{line} yura olishi uchun chiqarib tashlandi",
   "rail.plan.line_error": "liniya {line}: {error}",
   "rail.plan.next_train_late": "{track} dagi keyingi poyezd u yerga oʻz vaqtida qaytib kelmaydi",
   "rail.plan.no_free_train": "Baʼzi qatnovlarni boshlash uchun boʻsh poyezd topilmadi: poyezdlar yuqorida koʻrsatilgan oxirgi stansiyada qaytolmaydi yoki uning platformalari band. Poyezdlar joʻnash platformasiga yetishi uchun oxirgi stansiyadan oldin oʻtish yoʻli qoʻshing yoki unga ulangan turish yoʻlini qoʻshing; faqat kelish platformasiga yetadigan turish yoʻli yordam bermaydi.",

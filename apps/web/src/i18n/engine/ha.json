@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "ba za a iya amfani da tsarin dogaye ba: {errors}",
   "rail.plan.leaves_earlier": "{run} yana tashi da wuri da {by} don kada ya yi karo da wani jirgin ƙasa.",
   "rail.plan.leaves_later": "{run} yana tashi a makare da {by} don kada ya yi karo da wani jirgin ƙasa.",
+  "rail.plan.left_out_for_line": "an bar shi don {line} ya iya tafiya",
   "rail.plan.line_error": "layi {line}: {error}",
   "rail.plan.next_train_late": "jirgin ƙasa na gaba a {track} bai dawo can a kan lokaci ba",
   "rail.plan.no_free_train": "Babu jirgin ƙasa da ke da 'yanci don fara wasu tafiye-tafiye: jiragen ƙasa ba za su iya juyawa a tashar ƙarshe da aka ambata a sama ba, ko dandamalinta sun cika. Ƙara makunnin ketarewa (crossover) kafin tashar ƙarshe don jiragen ƙasa su isa dandamalin tashi, ko dogon ajiya da aka haɗa da shi; dogon ajiya da ke kaiwa dandamalin isowa kawai ba ya taimakawa.",

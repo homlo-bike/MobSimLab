@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "선로 배치를 사용할 수 없음: {errors}",
   "rail.plan.leaves_earlier": "{run}: 다른 열차를 피하려고 {by} 일찍 출발합니다.",
   "rail.plan.leaves_later": "{run}: 다른 열차를 피하려고 {by} 늦게 출발합니다.",
+  "rail.plan.left_out_for_line": "{line} 운행을 위해 제외됨",
   "rail.plan.line_error": "노선 {line}: {error}",
   "rail.plan.next_train_late": "{track}의 다음 열차가 제시간에 그곳으로 돌아오지 않음",
   "rail.plan.no_free_train": "일부 운행을 시작할 수 있는 빈 열차가 없었습니다. 위에 적힌 종착역에서 열차가 회차할 수 없거나 승강장이 가득 찼습니다. 열차가 출발 승강장에 닿도록 종착역 앞에 건넘선을 두거나, 출발 승강장에 접속하는 유치선을 두세요. 도착 승강장에만 닿는 유치선은 도움이 되지 않습니다.",

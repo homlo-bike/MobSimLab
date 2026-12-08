@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "le plan de voies ne peut pas être utilisé : {errors}",
   "rail.plan.leaves_earlier": "{run} part {by} plus tôt pour rester à l'écart d'un autre train.",
   "rail.plan.leaves_later": "{run} part {by} plus tard pour rester à l'écart d'un autre train.",
+  "rail.plan.left_out_for_line": "supprimé pour que {line} puisse circuler",
   "rail.plan.line_error": "ligne {line} : {error}",
   "rail.plan.next_train_late": "le train suivant sur {track} n'y est pas revenu à temps",
   "rail.plan.no_free_train": "Aucun train n'était disponible pour assurer certaines courses : les trains ne peuvent pas faire demi-tour au terminus indiqué ci-dessus, ou ses quais sont pleins. Ajoutez une communication avant le terminus pour que les trains atteignent le quai de départ, ou une voie de garage qui y est raccordée ; une voie de garage qui n'atteint que le quai d'arrivée ne sert à rien.",

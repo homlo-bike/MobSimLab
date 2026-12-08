@@ -65,7 +65,7 @@ const PROJECTS: Record<string, () => Promise<Project>> = {
 /** Weekday trips per line name, as published on the current planner. Update with a change that is meant to move them. */
 const PINNED: Record<string, Record<string, number>> = {
   "Damascus example": { T1: 130, T2: 1, T3: 2, T4: 14, T5: 30 },
-  "Syria N1": { IC1a: 14, R1: 19, R3: 29, S1: 57, IC1b: 2, IC1c: 3 },
+  "Syria N1": { IC1a: 14, R1: 19, R3: 20, S1: 57, IC1b: 2, IC1c: 11 },
 };
 
 /** A small edit: what it is, and the railway it gives. */

@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "የሐዲድ አቀማመጡ ጥቅም ላይ ሊውል አይችልም፦ {errors}",
   "rail.plan.leaves_earlier": "{run} ከሌላ ባቡር ጋር እንዳይጋጭ በ{by} ቀድሞ ይነሳል።",
   "rail.plan.leaves_later": "{run} ከሌላ ባቡር ጋር እንዳይጋጭ በ{by} ዘግይቶ ይነሳል።",
+  "rail.plan.left_out_for_line": "{line} እንዲሄድ ተትቷል",
   "rail.plan.line_error": "መስመር {line}፦ {error}",
   "rail.plan.next_train_late": "በ{track} ላይ ያለው ቀጣዩ ባቡር በጊዜው ወደዚያ አይመለስም",
   "rail.plan.no_free_train": "አንዳንድ ጉዞዎችን ለመጀመር ነፃ ባቡር አልነበረም፡ ባቡሮች ከላይ በተጠቀሰው መጨረሻ ጣቢያ መመለስ አይችሉም፣ ወይም መድረኮቹ ሞልተዋል። ባቡሮች ወደ መነሻ መድረኩ እንዲደርሱ ከመጨረሻ ጣቢያው በፊት መሻገሪያ (crossover)፣ ወይም ከእሱ ጋር የተገናኘ የማቆያ ሐዲድ ያክሉ፤ የመድረሻ መድረኩን ብቻ የሚደርስ የማቆያ ሐዲድ አይረዳም።",

@@ -240,6 +240,7 @@
   "rail.plan.layout_unusable": "the track layout cannot be used: {errors}",
   "rail.plan.leaves_earlier": "{run} leaves earlier by {by} to keep clear of another train.",
   "rail.plan.leaves_later": "{run} leaves later by {by} to keep clear of another train.",
+  "rail.plan.left_out_for_line": "left out so that {line} can run",
   "rail.plan.line_error": "line {line}: {error}",
   "rail.plan.next_train_late": "the next train on {track} is not back there in time",
   "rail.plan.no_free_train": "No train was free to start some trips: trains cannot turn at the terminal named above, or its platforms are full. Add a crossover before the terminal so trains reach the departure platform, or a storage track joined to it; a storage track that only reaches the arrival platform does not help.",

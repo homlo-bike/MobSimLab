@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "ukuhlelwa kukajantshi akukwazi ukusetshenziswa: {errors}",
   "rail.plan.leaves_earlier": "{run} isuka ngaphambi kwesikhathi ngo-{by} ukuze ingangqubuzani nesinye isitimela.",
   "rail.plan.leaves_later": "{run} isuka kamuva ngo-{by} ukuze ingangqubuzani nesinye isitimela.",
+  "rail.plan.left_out_for_line": "kushiywe ukuze i-{line} ikwazi ukuhamba",
   "rail.plan.line_error": "ulayini {line}: {error}",
   "rail.plan.next_train_late": "isitimela esilandelayo ku-{track} asibuyeli lapho ngesikhathi",
   "rail.plan.no_free_train": "Asikho isitimela esasikhululekile ukuqala olunye uhambo: izitimela azikwazi ukuphenduka esiteshini sokugcina esishiwo ngenhla, noma amapulatifomu aso agcwele. Engeza isiwela (crossover) ngaphambi kwesiteshi sokugcina ukuze izitimela zifinyelele epulatifomini yokusuka, noma ujantshi wokugcina izitimela oxhunywe kuso; ujantshi wokugcina ofinyelela kuphela epulatifomini yokufika awusizi.",

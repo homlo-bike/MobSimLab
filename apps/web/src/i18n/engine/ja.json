@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "配線を使用できない：{errors}",
   "rail.plan.leaves_earlier": "{run} は、ほかの列車を避けるため {by} 早く発車します。",
   "rail.plan.leaves_later": "{run} は、ほかの列車を避けるため {by} 遅く発車します。",
+  "rail.plan.left_out_for_line": "{line} を運行するために省略",
   "rail.plan.line_error": "系統 {line}：{error}",
   "rail.plan.next_train_late": "{track} の次の列車がそこへ間に合うように戻らない",
   "rail.plan.no_free_train": "一部の便で発車できる列車がありませんでした：上記の終端駅で列車が折り返せないか、そのホームが満線です。列車が発車ホームに入れるよう終端駅の手前に渡り線を設けるか、そこに接続する留置線を設けてください。到着ホームにしか入れない留置線では解決しません。",
