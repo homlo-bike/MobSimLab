@@ -2,8 +2,19 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
-import { BadRequestException, Injectable, Optional, ServiceUnavailableException } from "@nestjs/common";
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  Optional,
+  ServiceUnavailableException,
+} from "@nestjs/common";
 import { BenefitsService } from "../benefits/benefits.service";
+import { EconomyService, namesCountry } from "../economy/economy.service";
+import { AreaFactsService } from "../projects/area-facts";
+import { projectArea } from "../projects/project-area";
+import { TerrainService } from "../terrain/terrain.service";
+import { DATABASE, type Database } from "../db/database";
 import { AreaDetailService } from "../geodata/area-detail";
 import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
@@ -13,16 +24,22 @@ import { wasmDir } from "../agents/wasm";
 import { RunsService } from "./runs.service";
 
 /**
- * The Simulator tab's runs as the page builds them, built on the server for agents (MCP `start_road_run`): the
- * build is the web app's own code (apps/web/src/server/projectRuns.ts), bundled for Node with the depot layout
- * engine into `<wasm dir>/project-runs` by `vite build -c vite.runs.config.ts`. Each build runs in a worker thread
+ * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
+ * (MCP `start_road_run`, `get_cost_tables`): the code is the web app's own (apps/web/src/server/projectRuns.ts),
+ * bundled for Node with the depot layout and rail design engines into `<wasm dir>/project-runs` by
+ * `vite build -c vite.runs.config.ts`. Each build runs in a worker thread
  * of its own, so the seconds a large network takes do not hold other requests. The data the page asks the API
- * for over HTTP (country figures, population, the buildings and places of a tile) the thread asks this one for,
+ * for over HTTP (country figures, population, the buildings and places of a tile, terrain heights) the thread asks
+ * this one for,
  * answered by the same services with the same project-kept figures, so an agent's run reads what the page reads.
  */
 
 const BUNDLE = "project-runs.mjs";
 const DEPOT = "depot_layout_wasm_bg.wasm";
+const RAIL = "rail_design_wasm_bg.wasm";
+
+/** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
+const HEIGHTS_PER_CALL = 20_000;
 
 /** Longest one build may take, data included, before its thread is stopped. */
 const BUILD_TIMEOUT_MS = 5 * 60_000;
@@ -84,11 +101,14 @@ const api = {
   buildingTile: call("buildingTile"),
   placeTile: call("placeTile"),
   osmAreas: call("osmAreas"),
+  countryAt: call("countryAt"),
+  economy: call("economy"),
+  heights: call("heights"),
 };
 (async () => {
   try {
     const m = await import(workerData.bundle);
-    m.initEngines(readFileSync(workerData.depot));
+    m.initEngines(readFileSync(workerData.depot), readFileSync(workerData.rail));
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
   } catch (e) {
@@ -104,7 +124,7 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return existsSync(join(projectRunsDir(), BUNDLE)) && existsSync(join(projectRunsDir(), DEPOT));
+  return [BUNDLE, DEPOT, RAIL].every((f) => existsSync(join(projectRunsDir(), f)));
 }
 
 /**
@@ -121,7 +141,13 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
     );
   const t = new Worker(THREAD, {
     eval: true,
-    workerData: { bundle: pathToFileURL(bundle).href, depot: join(dir, DEPOT), fn, args },
+    workerData: {
+      bundle: pathToFileURL(bundle).href,
+      depot: join(dir, DEPOT),
+      rail: join(dir, RAIL),
+      fn,
+      args,
+    },
   });
   return new Promise<T>((resolve, reject) => {
     let settled = false;
@@ -166,7 +192,38 @@ const ROAD_DOCS = [
   "demand",
 ] as const;
 
-/** Builds the page's runs of a project on the server, for agents. */
+/** Drawing kinds the cost tables read. */
+const COST_DOCS = [
+  "railway",
+  "street-lines",
+  "plugin-lines",
+  "preferences",
+  "fleet",
+  "regions",
+  "costs",
+] as const;
+
+/** What the cost tables work out (apps/web/src/server/projectRuns.ts `CostTablesBuilt`). */
+export interface CostTablesBuilt {
+  estimate: {
+    items: { category: string; mode: string; line: string | null; amount: [number, number, number] }[];
+    lines: unknown[];
+    modes: string[];
+    notes: string[];
+  };
+  construction: [number, number, number];
+  operating: [number, number, number];
+  currency: string | null;
+  country: string | null;
+  income: string | null;
+  rate: number;
+  prices: Record<string, unknown>;
+  perIntl: number;
+  perUsd: number;
+  notes: string[];
+}
+
+/** Builds the page's runs and table calculations of a project on the server, for agents. */
 @Injectable()
 export class ProjectRunsService {
   constructor(
@@ -177,7 +234,29 @@ export class ProjectRunsService {
     private readonly plugins: PluginsService,
     @Optional() private readonly kept?: ProjectDataCache,
     @Optional() private readonly details?: AreaDetailService,
+    @Optional() private readonly economy?: EconomyService,
+    @Optional() private readonly terrain?: TerrainService,
+    @Optional() private readonly facts?: AreaFactsService,
+    @Optional() @Inject(DATABASE) private readonly db?: Database,
   ) {}
+
+  /** Purpose: a figure kept with the project as the page's route keeps it (live without the cache). */
+  private async keptFact<T>(
+    projectId: string,
+    key: string,
+    live: () => Promise<T>,
+    keep?: (body: string) => boolean,
+  ): Promise<T> {
+    if (!this.kept) return live();
+    const r = await this.kept.through(
+      projectId,
+      "facts",
+      key,
+      async () => JSON.stringify(await live()),
+      keep,
+    );
+    return JSON.parse(r.body) as T;
+  }
 
   /**
    * Purpose: the page's data calls for one project, answered as the API's routes answer the page: country
@@ -189,12 +268,35 @@ export class ProjectRunsService {
       switch (name) {
         case "indicators": {
           const code = String(args[0]);
-          const live = () => this.benefits.indicators(code);
-          if (!this.kept) return live();
-          const r = await this.kept.through(projectId, "facts", factKey.benefitIndicators(code), async () =>
-            JSON.stringify(await live()),
+          return this.keptFact(projectId, factKey.benefitIndicators(code), () =>
+            this.benefits.indicators(code),
           );
-          return JSON.parse(r.body);
+        }
+        case "countryAt": {
+          const economy = this.economy;
+          if (!economy) throw new Error("country look-up is not available");
+          const [lon, lat] = args[0] as [number, number];
+          return this.keptFact(
+            projectId,
+            factKey.countryAt(lon, lat),
+            () => economy.countryAt(lon, lat),
+            namesCountry,
+          );
+        }
+        case "economy": {
+          const economy = this.economy;
+          if (!economy) throw new Error("country figures are not available");
+          const [code, base] = [String(args[0]), Number(args[1])];
+          return this.keptFact(projectId, factKey.economy(code, base), () => economy.economy(code, base));
+        }
+        case "heights": {
+          const terrain = this.terrain;
+          if (!terrain) throw new Error("terrain heights are not available");
+          const points = args[0] as [number, number][];
+          const out: (number | null)[] = [];
+          for (let i = 0; i < points.length; i += HEIGHTS_PER_CALL)
+            out.push(...(await terrain.points(points.slice(i, i + HEIGHTS_PER_CALL), projectId)));
+          return out;
         }
         case "population":
           return this.benefits.population(args[0] as { id: string; ring: [number, number][] }[]);
@@ -211,12 +313,9 @@ export class ProjectRunsService {
         }
         case "osmAreas": {
           const [lon, lat] = args[0] as [number, number];
-          const live = () => this.benefits.areasAt(lon, lat, false);
-          if (!this.kept) return live();
-          const r = await this.kept.through(projectId, "facts", factKey.osmAreas(lon, lat, false), async () =>
-            JSON.stringify(await live()),
+          return this.keptFact(projectId, factKey.osmAreas(lon, lat, false), () =>
+            this.benefits.areasAt(lon, lat, false),
           );
-          return JSON.parse(r.body);
         }
         default:
           throw new Error(`no data call ${name}`);
@@ -251,6 +350,44 @@ export class ProjectRunsService {
       throw new BadRequestException(
         `the road run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's cost estimate of the project, worked out as the cost tables work it out from the
+   * project's saved drawing (as after Recalculate): the railway built with its terrain heights, the street and
+   * plugin lines, and the country's prices in the project's currency.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
+   */
+  async costTables(actor: ProjectActor, projectId: string): Promise<CostTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(COST_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const areaCountry = await this.areaCountry(projectId);
+    try {
+      return await buildInThread<CostTablesBuilt>(
+        "costTables",
+        [docs, plugins, areaCountry],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the cost estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /** Purpose: the main country of the project area (ISO alpha-2) as kept for it, or null. */
+  private async areaCountry(projectId: string): Promise<string | null> {
+    if (!this.facts || !this.db) return null;
+    try {
+      const area = await projectArea(this.db, projectId);
+      const c = await this.facts.countries(projectId, area?.bbox ?? null);
+      return c?.main?.iso2 ?? null;
+    } catch {
+      return null;
     }
   }
 }

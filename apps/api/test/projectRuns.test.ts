@@ -85,3 +85,71 @@ describe.skipIf(!projectRunsBuilt())(
     }, 120_000);
   },
 );
+
+/** A country's figures as the economy route gives them: 10 units a US$, 4 an international $, no price rise. */
+const ECONOMY = {
+  country: { iso3: "SYR", iso2: "SY", name: "Syria", income: "LIC" },
+  ppp: { value: 4, year: 2023 },
+  fx: { value: 10, year: 2023 },
+  usDeflator: { base: { value: 100, year: 2023 }, latest: { value: 100, year: 2023 } },
+  source: { name: "test", note: "", licence: "", url: "" },
+};
+
+/** Data calls of the cost tables answered without a network: flat ground, one country. */
+const costData = (calls: string[]) => async (name: string, args: unknown[]) => {
+  calls.push(name);
+  if (name === "heights") return (args[0] as unknown[]).map(() => 700);
+  if (name === "countryAt") return { iso3: "SYR", iso2: "SY", name: "Syria" };
+  if (name === "economy") return ECONOMY;
+  if (name === "indicators") return null;
+  throw new Error(`unexpected data call ${name}`);
+};
+
+type Costs = {
+  estimate: { items: { line: string | null; amount: number[] }[]; lines: { id: string }[]; modes: string[] };
+  construction: number[];
+  operating: number[];
+  currency: string | null;
+  country: string | null;
+  income: string | null;
+  notes: string[];
+};
+
+describe.skipIf(!projectRunsBuilt())(
+  "a project's cost tables worked out on the server, as the Tables tab does",
+  () => {
+    it("prices the railway (built with its heights) and the street lines at the country's prices", async () => {
+      const calls: string[] = [];
+      const docs = exampleDocs();
+      const r = await buildInThread<Costs>("costTables", [docs, [], null], costData(calls));
+      expect(r.notes).toEqual([]);
+      expect(r.country).toBe("SY");
+      expect(r.currency).toBe("SYP");
+      expect(r.income).toBe("LIC");
+      // The tram and the bus lines, each with its own items.
+      expect(r.estimate.modes).toContain("tram");
+      expect(r.estimate.modes).toContain("bus");
+      const street = (docs["street-lines"] as { lines: unknown[] }).lines.length;
+      expect(r.estimate.lines.length).toBeGreaterThan(street);
+      expect(r.construction[1]).toBeGreaterThan(0);
+      expect(r.operating[1]).toBeGreaterThan(0);
+      expect(r.construction[0]).toBeLessThanOrEqual(r.construction[1]!);
+      expect(r.construction[1]).toBeLessThanOrEqual(r.construction[2]!);
+      expect(calls).toContain("heights");
+      expect(calls).toContain("economy");
+    }, 120_000);
+
+    it("shows money in the project's currency, and the country of the area before the one at the drawing", async () => {
+      const calls: string[] = [];
+      const docs = exampleDocs();
+      const prefs = (docs.preferences ?? {}) as { values?: Record<string, number> };
+      docs.preferences = { ...prefs, currency: "EUR", values: { ...prefs.values, "currency.per_usd": 0.5 } };
+      const local = await buildInThread<Costs>("costTables", [exampleDocs(), [], "SY"], costData([]));
+      const r = await buildInThread<Costs>("costTables", [docs, [], "SY"], costData(calls));
+      expect(calls).not.toContain("countryAt");
+      expect(r.currency).toBe("EUR");
+      // 10 SYP a US$ and 0.5 EUR a US$: a twentieth.
+      expect(r.construction[1]).toBeCloseTo(local.construction[1]! / 20, 0);
+    }, 240_000);
+  },
+);

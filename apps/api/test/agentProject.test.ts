@@ -26,7 +26,10 @@ const RAILWAY = {
   tracks: [{ id: "t1", from: "s1", to: "s2" }],
 };
 
-async function connect(scopes: AgentPrincipal["scopes"], over: { bigDoc?: unknown; listing?: boolean } = {}) {
+async function connect(
+  scopes: AgentPrincipal["scopes"],
+  over: { bigDoc?: unknown; listing?: boolean; noTables?: boolean } = {},
+) {
   const principal: AgentPrincipal = {
     userId: "u1",
     role: "user",
@@ -142,11 +145,46 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { bigDoc?: unknow
       },
     ]),
   };
+  const projectRuns = {
+    costTables: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        estimate: {
+          items: [
+            {
+              category: "at_grade",
+              mode: "tram",
+              line: null,
+              label: "Track 1, double track",
+              quantity: 2,
+              unit: "km",
+              rate: [1, 2, 3],
+              amount: [2, 4, 6],
+              param: "cost.civil.at_grade_per_km",
+            },
+          ],
+          lines: [{ id: "rail:l1", name: "T1", mode: "tram", lengthKm: 2, fleet: 4 }],
+          modes: ["tram"],
+          notes: ["one note of the estimate"],
+        },
+        construction: [2, 4, 6],
+        operating: [1, 2, 3],
+        currency: "SYP",
+        country: "SY",
+        income: "LIC",
+        rate: 1,
+        prices: { currency: "SYP", ppp: 4, fx: 10, escalation: 1, year: 2023 },
+        perIntl: 4,
+        perUsd: 10,
+        notes: ["one note of the build"],
+      };
+    }),
+  };
   const deps = {
     scenarios: {},
     analysis: {},
     access: {},
-    project: { projects, results, contents, plugins },
+    project: { projects, results, contents, plugins, ...(over.noTables ? {} : { projectRuns }) },
     instanceName: "Test",
     listing: over.listing ?? false,
   } as unknown as ToolDeps;
@@ -182,6 +220,7 @@ describe("project tools", () => {
         "read_project_result",
         "get_value_history",
         "get_assumptions_report",
+        "get_cost_tables",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -257,6 +296,38 @@ describe("project tools", () => {
     const page = await call("get_value_history", { project_id: PROJECT, limit: 1 });
     expect(page.json!.changes).toHaveLength(1);
     expect(page.json!.next_before).toBe(9);
+  });
+});
+
+describe("Tables tab tools", () => {
+  it("give the cost estimate worked out now, whole or in part", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_cost_tables", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.value).toMatchObject({
+      country: "SY",
+      currency: "SYP",
+      income_group: "LIC",
+      construction: [2, 4, 6],
+      operating_per_year: [1, 2, 3],
+      per_intl: 4,
+      per_usd: 10,
+      modes: ["tram"],
+      notes: ["one note of the build", "one note of the estimate"],
+    });
+    expect(r.json!.value.items[0].param).toBe("cost.civil.at_grade_per_km");
+    const part = await call("get_cost_tables", { project_id: PROJECT, path: ["lines", 0, "fleet"] });
+    expect(part.json!.value).toBe(4);
+    const other = await call("get_cost_tables", { project_id: OTHER });
+    expect(other.isError).toBe(true);
+    expect(other.text).toContain("Project not found");
+  });
+
+  it("are not offered where the server cannot work them out", async () => {
+    const { client } = await connect(["project:read"], { noTables: true });
+    const names = (await client.listTools()).tools.map((t) => t.name);
+    expect(names).toContain("get_project");
+    expect(names).not.toContain("get_cost_tables");
   });
 });
 

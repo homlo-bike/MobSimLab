@@ -8,6 +8,9 @@ import { PluginsModule } from "../plugins/plugins.module";
 import { MslabContentsService } from "../mslab/contents";
 import { ProjectResultsService } from "../projects/results";
 import { BenefitsModule } from "../benefits/benefits.module";
+import { EconomyModule } from "../economy/economy.module";
+import { AreaFactsService } from "../projects/area-facts";
+import { TerrainModule } from "../terrain/terrain.module";
 import { ProjectRunsService } from "../simulation/project-runs";
 import { SimulationModule } from "../simulation/simulation.module";
 import { AccessService } from "./access.service";
@@ -24,7 +27,14 @@ import { ScenariosService } from "./scenarios.service";
  * the analyses agents run. MobSimLab never calls a model; agents connect from outside.
  */
 @Module({
-  imports: [StreetNetworkModule, SimulationModule, PluginsModule, BenefitsModule],
+  imports: [
+    StreetNetworkModule,
+    SimulationModule,
+    PluginsModule,
+    BenefitsModule,
+    EconomyModule,
+    TerrainModule,
+  ],
   controllers: [McpController, OAuthController, AgentsController],
   providers: [
     AuditService,
@@ -38,6 +48,7 @@ import { ScenariosService } from "./scenarios.service";
     ProjectResultsService,
     MslabContentsService,
     ProjectRunsService,
+    AreaFactsService,
     { provide: TILE_SOURCE, useExisting: StreetNetworkService },
   ],
 })
