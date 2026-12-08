@@ -30,7 +30,8 @@ export function ReplayPlayer({
   startAt,
   children,
 }: {
-  load: () => Promise<Replay>;
+  /** The replay; null when there is nothing to show, which is no error (a project with only railways, say). */
+  load: () => Promise<Replay | null>;
   map: MapLibreMap | null;
   visuals: VehicleVisuals;
   title?: string;
@@ -41,6 +42,7 @@ export function ReplayPlayer({
   const { t } = useI18n();
   const [replay, setReplay] = useState<Replay | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  const [empty, setEmpty] = useState(false);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(60);
@@ -51,6 +53,8 @@ export function ReplayPlayer({
     load().then(
       (r) => {
         if (!live) return;
+        setEmpty(r === null);
+        if (!r) return;
         setReplay(r);
         const [a, b] = replaySpan(r);
         setTime(startAt === undefined ? a : Math.min(b, Math.max(a, startAt)));
@@ -104,7 +108,7 @@ export function ReplayPlayer({
 
   // A line in the message console.
   useConsoleMessage("error", t("sim.road"), failed ? t("road.replay.failed", { error: failed }) : null);
-  if (failed) return null;
+  if (failed || empty) return null;
   if (!replay) return <p className="text-sm text-slate-600">{t("road.replay.loading")}</p>;
   const [a, b] = replaySpan(replay);
   return (
