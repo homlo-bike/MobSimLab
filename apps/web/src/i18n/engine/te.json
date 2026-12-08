@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "టెర్మినల్ స్టాప్ ఉపయోగించదగిన రోడ్డుపై లేదు.",
   "street.error.no_bus_roads": "ఈ ప్రాంతంలో బస్సులు ఉపయోగించగల రోడ్లు లేవు.",
   "street.error.no_cycle_paths": "ఈ ప్రాంతంలో సైకిళ్లకు తెరిచిన వీధులు లేదా దారులు లేవు.",
+  "street.error.no_drive_roads": "ఈ ప్రాంతంలో కార్లకు తెరిచి ఉన్న రోడ్లు లేవు.",
   "street.error.no_point": "id {id} ఉన్న బిందువు లేదు",
   "street.error.no_walk_network": "ఈ ప్రాంతానికి ఇంకా నడక నెట్‌వర్క్ లోడ్ కాలేదు.",
   "street.error.no_walk_paths": "ఈ ప్రాంతంలో నడవగలిగే వీధులు లేదా దారులు లేవు.",

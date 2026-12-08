@@ -23,6 +23,10 @@ pub struct Stop {
     /// Ground height in metres (not GTFS). Walks to and from the stop are timed on its slope when known.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub elevation_m: Option<f64>,
+    /// GTFS `wheelchair_boarding`: 1 step-free, 2 not, 0 or absent unknown. Step-free journeys
+    /// ([`crate::Settings::step_free`]) use only stops with 1.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wheelchair_boarding: Option<u8>,
 }
 
 /// A line as passengers know it.

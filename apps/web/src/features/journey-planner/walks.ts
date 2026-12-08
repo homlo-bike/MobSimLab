@@ -9,7 +9,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { walkTiles } from "../walk/model";
 import type { WalkEngine, WalkEngineLoader, WalkPath, WalkTileFetcher } from "../walk/types";
 import type { HeightFetcher } from "./heights";
-import type { Leg, LonLat, RoutedTransfer, RoutedWalks, Stop } from "./types";
+import type { ParkValues } from "./projectSettings";
+import type { Leg, LonLat, ParkMode, RoutedPark, RoutedTransfer, RoutedWalks, Stop } from "./types";
 
 /** The streets are loaded this far beyond the walking distance, so a point snaps to a street past it, m. */
 const MARGIN_M = 250;
@@ -41,6 +42,8 @@ export interface StreetWalkInputs {
   walkSpeedKmh: number;
   /** `journey.walk_slope_k`; 0 times walks as flat and asks for no heights. */
   walkSlopeK: number;
+  /** Walks avoid steps (step-free journeys). */
+  stepFree?: boolean;
   loadWalk: WalkEngineLoader | null;
   fetchTile: WalkTileFetcher;
   fetchHeights: HeightFetcher;
@@ -171,7 +174,7 @@ async function loadStreets(kept: Kept, tiles: [number, number][], q: StreetWalkI
 export async function routeWalks(engine: WalkEngine, q: StreetWalkInputs): Promise<StreetWalks | null> {
   const { a, b } = q;
   if (!a || !b || !engine.walkPaths) return null;
-  const settings = { walk_speed_kmh: q.walkSpeedKmh, walk_slope_k: q.walkSlopeK };
+  const settings = { walk_speed_kmh: q.walkSpeedKmh, walk_slope_k: q.walkSlopeK, step_free: !!q.stepFree };
   const speed = Math.max(0.1, q.walkSpeedKmh / 3.6);
   const limit = (m: number) => (m * MAX_DETOUR + 2 * MARGIN_M) / speed;
   const near = (p: LonLat) =>
@@ -249,7 +252,7 @@ async function routeChanges(
   if (!fits.length) return out;
   await loadStreets(kept, need, q, alive);
   if (!alive()) return out;
-  const settings = { walk_speed_kmh: q.walkSpeedKmh, walk_slope_k: q.walkSlopeK };
+  const settings = { walk_speed_kmh: q.walkSpeedKmh, walk_slope_k: q.walkSlopeK, step_free: !!q.stepFree };
   const speed = Math.max(0.1, q.walkSpeedKmh / 3.6);
   for (const e of fits) {
     const limit = (metresBetween(e.from, e.to) * MAX_DETOUR + 2 * MARGIN_M) / speed;
@@ -293,6 +296,7 @@ export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; w
   const latest = useRef(q);
   latest.current = q;
   const { a, b, stops, maxAccessM, maxWalkOnlyM, walkSpeedKmh, walkSlopeK, loadWalk } = q;
+  const stepFree = !!q.stepFree;
   useEffect(() => {
     if (!a || !b || !loadWalk) {
       setAnswer({ state: "idle", walks: null });
@@ -320,11 +324,11 @@ export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; w
     return () => {
       live = false;
     };
-  }, [a, b, stops, maxAccessM, maxWalkOnlyM, walkSpeedKmh, walkSlopeK, loadWalk]);
+  }, [a, b, stops, maxAccessM, maxWalkOnlyM, walkSpeedKmh, walkSlopeK, stepFree, loadWalk]);
   const ready = answer.state === "ready";
   const pairsKey = JSON.stringify(q.changes ?? []);
   useEffect(() => {
-    const walking = JSON.stringify([stops.length, walkSpeedKmh, walkSlopeK]);
+    const walking = JSON.stringify([stops.length, walkSpeedKmh, walkSlopeK, stepFree]);
     if (changeFor.current !== walking) {
       changeFor.current = walking;
       changed.current = new Map();
@@ -349,7 +353,7 @@ export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; w
     return () => {
       live = false;
     };
-  }, [ready, pairsKey, stops, walkSpeedKmh, walkSlopeK, loadWalk]);
+  }, [ready, pairsKey, stops, walkSpeedKmh, walkSlopeK, stepFree, loadWalk]);
   useEffect(
     () => () => {
       void queue.current.then(() => {
@@ -372,3 +376,179 @@ export function useStreetWalks(q: StreetWalkInputs): { state: StreetWalkState; w
   }, [base, changeVersion]);
   return { state: answer.state, walks };
 }
+
+/** Stations a journey may drive or cycle to: the nearest this many. */
+export const PARK_STATIONS = 8;
+/** Most street tiles loaded for the drives or rides of one question. */
+export const MAX_PARK_TILES = 64;
+
+export interface ParkInputs {
+  a: LonLat | null;
+  /** How the journey reaches its first station; null: on foot. */
+  mode: ParkMode | null;
+  /** Stops the car or bicycle may be parked at (park and ride stations, or stops with bike parking). */
+  stops: readonly Stop[];
+  values: ParkValues;
+  loadWalk: WalkEngineLoader | null;
+  fetchTile: WalkTileFetcher;
+}
+
+/** The drives or rides from A to the stations, with their paths by stop id. */
+export interface ParkRoutes {
+  park: RoutedPark[];
+  paths: ReadonlyMap<string, LonLat[]>;
+}
+
+/**
+ * Purpose: the stops to route to from A, nearest first, and the street tiles along the way to each: the
+ * nearest `PARK_STATIONS` within the longest trip, as long as their tiles stay within `MAX_PARK_TILES`.
+ */
+export function parkTargets(
+  a: LonLat,
+  stops: readonly Stop[],
+  maxM: number,
+): { stops: Stop[]; tiles: [number, number][] } {
+  const near = stops
+    .map((s) => ({ s, m: metresBetween(a, [s.stop_lon, s.stop_lat]) }))
+    .filter((x) => x.m <= maxM)
+    .sort((x, y) => x.m - y.m)
+    .slice(0, PARK_STATIONS);
+  const seen = new Set<string>();
+  const tiles: [number, number][] = [];
+  const out: Stop[] = [];
+  for (const { s } of near) {
+    const fresh = walkTiles(boxRound([a, [s.stop_lon, s.stop_lat]], MARGIN_M)).filter(
+      ([x, y]) => !seen.has(`${x}/${y}`),
+    );
+    if (seen.size + fresh.length > MAX_PARK_TILES) continue;
+    for (const [x, y] of fresh) {
+      seen.add(`${x}/${y}`);
+      tiles.push([x, y]);
+    }
+    out.push(s);
+  }
+  return { stops: out, tiles };
+}
+
+/**
+ * Purpose: drive or cycle from A to each target along the streets open to cars or bicycles, at one speed,
+ * then park. Trips longer than the longest allowed are left out.
+ */
+export async function routePark(
+  engine: WalkEngine,
+  a: LonLat,
+  mode: ParkMode,
+  stops: readonly Stop[],
+  v: ParkValues,
+): Promise<ParkRoutes> {
+  const paths = new Map<string, LonLat[]>();
+  const park: RoutedPark[] = [];
+  if (!engine.walkPaths || !stops.length) return { park, paths };
+  const speed = Math.max(0.1, v.speedKmh / 3.6);
+  const found = await engine.walkPaths(
+    a,
+    stops.map((s) => [s.stop_lon, s.stop_lat] as LonLat),
+    true,
+    v.maxM / speed,
+    { walk_speed_kmh: v.speedKmh, walk_slope_k: 0, step_free: false, crossing_delay_s: 0 },
+  );
+  stops.forEach((s, i) => {
+    const w = found[i];
+    if (!w || w.distance_m > v.maxM) return;
+    park.push({
+      stop_id: s.stop_id,
+      mode,
+      distance_m: w.distance_m,
+      // Driving or cycling, then parking and walking to the platform.
+      duration_s: Math.round(w.duration_s + v.parkS),
+      park_s: Math.round(v.parkS),
+    });
+    paths.set(s.stop_id, w.path);
+  });
+  return { park, paths };
+}
+
+/** Whether the drives or rides are not asked, being loaded, loaded, or not available. */
+export type ParkState = StreetWalkState;
+
+/**
+ * Purpose: the drives or rides from A to the stations where the car or bicycle may be parked, routed along
+ * the streets as A, the way of getting there or the stations change. One street network per mode is kept
+ * between questions (cars and bicycles use different streets).
+ * Output: the state and, once ready, the routes (none when no station is within reach).
+ */
+export function useParkRoutes(q: ParkInputs): { state: ParkState; routes: ParkRoutes | null } {
+  const [answer, setAnswer] = useState<{ state: ParkState; routes: ParkRoutes | null }>({
+    state: "idle",
+    routes: null,
+  });
+  const kept = useRef<Partial<Record<ParkMode, Kept>>>({});
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const { a, mode, stops, values, loadWalk, fetchTile } = q;
+  const { speedKmh, maxM, parkS } = values;
+  useEffect(() => {
+    if (!a || !mode || !loadWalk) {
+      setAnswer({ state: "idle", routes: null });
+      return;
+    }
+    let live = true;
+    const alive = () => live;
+    setAnswer({ state: "loading", routes: null });
+    queue.current = queue.current.then(async () => {
+      if (!live) return;
+      try {
+        const v = { speedKmh, maxM, parkS };
+        const target = parkTargets(a, stops, maxM);
+        if (!target.stops.length) {
+          if (live) setAnswer({ state: "ready", routes: { park: [], paths: new Map() } });
+          return;
+        }
+        let k = kept.current[mode];
+        if (!k) {
+          const engine = await loadWalk();
+          await engine.setProfile?.(mode === "car" ? "drive" : "cycle");
+          k = kept.current[mode] = { engine, tiles: new Set(), heights: true };
+        }
+        // Flat: no heights are asked for (`walkSlopeK` 0).
+        await loadStreets(
+          k,
+          target.tiles,
+          { ...NO_WALK_INPUTS, fetchTile, walkSlopeK: 0, fetchHeights: NO_HEIGHTS },
+          alive,
+        );
+        if (!live) return;
+        const routes = await routePark(k.engine, a, mode, target.stops, v);
+        if (live) setAnswer({ state: "ready", routes });
+      } catch {
+        if (live) setAnswer({ state: "failed", routes: null });
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [a, mode, stops, speedKmh, maxM, parkS, loadWalk, fetchTile]);
+  useEffect(
+    () => () => {
+      void queue.current.then(() => {
+        for (const k of Object.values(kept.current)) k?.engine.dispose();
+        kept.current = {};
+      });
+    },
+    [],
+  );
+  return answer;
+}
+
+const NO_HEIGHTS: HeightFetcher = () => Promise.resolve([]);
+const NO_WALK_INPUTS: StreetWalkInputs = {
+  a: null,
+  b: null,
+  stops: [],
+  maxAccessM: 0,
+  maxWalkOnlyM: 0,
+  walkSpeedKmh: 4.5,
+  walkSlopeK: 0,
+  loadWalk: null,
+  fetchTile: () => Promise.resolve(""),
+  fetchHeights: NO_HEIGHTS,
+};

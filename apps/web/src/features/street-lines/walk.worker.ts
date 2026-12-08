@@ -13,6 +13,8 @@ answerCalls(self, async (method, args) => {
   analysis ??= init().then(() => new WalkAnalysis());
   const w = await analysis;
   switch (method) {
+    case "set_profile":
+      return w.set_profile(args[0] as string);
     case "add_osm":
       return w.add_osm(args[0] as string);
     case "set_junctions":

@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "ایستگاه پایانی روی راه قابل‌استفاده‌ای نیست.",
   "street.error.no_bus_roads": "در این محدوده راهی که اتوبوس‌ها بتوانند از آن استفاده کنند نیست.",
   "street.error.no_cycle_paths": "در این محدوده خیابان یا مسیری باز برای دوچرخه نیست.",
+  "street.error.no_drive_roads": "در این منطقه هیچ جاده‌ای برای خودرو باز نیست.",
   "street.error.no_point": "نقطه‌ای با شناسه {id} نیست",
   "street.error.no_walk_network": "هنوز شبکه پیاده‌ای برای این محدوده بارگذاری نشده است.",
   "street.error.no_walk_paths": "در این محدوده خیابان یا مسیر قابل پیاده‌روی نیست.",

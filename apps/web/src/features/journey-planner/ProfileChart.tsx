@@ -1,6 +1,6 @@
 import { useI18n } from "../../i18n/i18n";
 import { useState } from "react";
-import { clock, duration, PARTS } from "./format";
+import { clock, duration, part, PARTS } from "./format";
 import type { ProfilePoint } from "./types";
 
 interface Props {
@@ -176,11 +176,13 @@ export function ProfileChart({ points, selected, peaks, onSelect }: Props) {
             {clock(hp.time_s)} · {hp.journey ? duration(hp.journey.total_s) : t("jp.noJourney")}
           </div>
           {hp.journey &&
-            PARTS.filter((p) => hp.journey!.breakdown[p.key] > 0).map((p) => (
+            PARTS.filter((p) => part(hp.journey!.breakdown, p.key) > 0).map((p) => (
               <div key={p.key} className="flex items-center gap-1.5">
                 <span className="inline-block h-2 w-2 rounded-sm" style={{ background: p.color }} />
                 <span className="text-slate-600">{t(p.short)}</span>
-                <span className="ms-auto ps-2 tabular-nums">{duration(hp.journey!.breakdown[p.key])}</span>
+                <span className="ms-auto ps-2 tabular-nums">
+                  {duration(part(hp.journey!.breakdown, p.key))}
+                </span>
               </div>
             ))}
         </div>

@@ -15,7 +15,7 @@ import {
   missingStopPoints,
   withStopHeights,
 } from "./heights";
-import { clock, duration, minutes, PARTS, parseClock } from "./format";
+import { clock, duration, minutes, part, PARTS, parseClock } from "./format";
 import type { DemandZone } from "../../kits/ZoneEditor";
 import { drawJourney, drawNetwork, drawZones, ensureLayers, removeLayers } from "./mapLayers";
 import {
@@ -30,7 +30,13 @@ import {
 } from "./network";
 import { ProfileChart } from "./ProfileChart";
 import { NO_RIDE_SOURCES, ridePath, type RideSources } from "./rides";
-import { changeWalks, useStreetWalks, walkLegPath } from "./walks";
+import { changeWalks, useParkRoutes, useStreetWalks, walkLegPath } from "./walks";
+import { drawnStops, journeyFare, withStopFacts } from "./stations";
+import { parkValuesFrom, type ParkValues } from "./projectSettings";
+import type { SchematicNetwork } from "../schematic/lines";
+import type { SchematicDoc } from "../schematic/common";
+import type { FaresDoc } from "../fares/model";
+import { fmtFare } from "../fares/FareTables";
 import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
 import type { WalkEngineLoader, WalkTileFetcher } from "../walk/types";
 import { loadRailEngine } from "../railways/engine";
@@ -41,6 +47,7 @@ import type {
   Leg,
   LonLat,
   NetworkSummary,
+  ParkMode,
   Plan,
   PlannerEngine,
   PlannerLoader,
@@ -96,7 +103,19 @@ interface Props {
   fetchWalkTiles?: WalkTileFetcher;
   /** The project's own lines on every day type, for the GTFS download (weekday only when absent). */
   allDayFeed?: AllDayFeed;
+  /** The drawn stations (Schematic tab network): their step-free access, bike parking and tariff zones. */
+  stationNet?: SchematicNetwork | null;
+  /** The Schematic tab's settings: park and ride stations and tariff zones. */
+  schematic?: SchematicDoc | null;
+  /** The project's fare structure and fares (Tables tab). */
+  fares?: FaresDoc | null;
+  /** The project's currency and its value of one international dollar, once the cost tables ran. */
+  farePrices?: { currency: string | null; perIntl: number } | null;
+  /** Driving to a park and ride station and cycling to a station (Project preferences, else the library). */
+  parkValues?: Record<ParkMode, ParkValues>;
 }
+
+const LIBRARY_PARK = parkValuesFrom(undefined);
 
 const PROFILE_START = 4 * 3600;
 const PROFILE_END = 25 * 3600;
@@ -132,6 +151,7 @@ const EMPTY_TT: Timetable = { stops: [], routes: [], trips: [], transfers: [], f
 /** One line of the itinerary: a walk, a ride, or a change (walk and wait between two rides). */
 type Step =
   | { kind: "walk"; at: number; text: string }
+  | { kind: "park"; at: number; text: string }
   | { kind: "ride"; at: number; leg: Extract<Leg, { type: "ride" }> }
   | { kind: "change"; at: number; text: string };
 
@@ -143,6 +163,17 @@ function steps(j: Journey): Step[] {
     const l = legs[i]!;
     if (l.type === "ride") {
       out.push({ kind: "ride", at: l.start_s, leg: l });
+    } else if (l.type === "park_ride") {
+      out.push({
+        kind: "park",
+        at: l.start_s,
+        text: tNow(l.mode === "car" ? "jp.driveTo" : "jp.cycleTo", {
+          km: (l.distance_m / 1000).toFixed(1),
+          to: l.to.name,
+          time: duration(l.end_s - l.start_s - l.park_s),
+          park: duration(l.park_s),
+        }),
+      });
     } else if (l.type === "walk" && l.kind !== "transfer") {
       const to = l.kind === "access" ? l.to.name : "B";
       const what =
@@ -243,6 +274,11 @@ export function JourneyPlanner({
   loadRail = loadRailEngine,
   loadWalk = loadWalkEngine,
   fetchWalkTiles = fetchWalkTile,
+  stationNet = null,
+  schematic = null,
+  fares = null,
+  farePrices = null,
+  parkValues = LIBRARY_PARK,
 }: Props) {
   const { t, tn } = useI18n();
   const engineText = useEngineText();
@@ -260,6 +296,8 @@ export function JourneyPlanner({
   const [chosen, setChosen] = useState(0);
   const [showTable, setShowTable] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [stepFree, setStepFree] = useState(false);
+  const [access, setAccess] = useState<"walk" | ParkMode>("walk");
 
   // Each street line with its own ids, so two lines of the same name cannot collide.
   const street = useMemo(() => {
@@ -321,10 +359,18 @@ export function JourneyPlanner({
       alive = false;
     };
   }, [timetable, fetchHeights]);
-  const routed = useMemo(
-    () => (timetable ? withStopHeights(timetable, stopHeights) : null),
-    [timetable, stopHeights],
+  // What the drawings record about the stops: step-free access, bike parking, park and ride, tariff zones.
+  const fareStructure = fares?.structure ?? "flat";
+  const drawn = useMemo(
+    () => (stationNet ? drawnStops(stationNet, schematic, fareStructure === "zonal") : []),
+    [stationNet, schematic, fareStructure],
   );
+  const annotated = useMemo(
+    () => (timetable ? withStopFacts(withStopHeights(timetable, stopHeights), drawn) : null),
+    [timetable, stopHeights, drawn],
+  );
+  const routed = annotated?.timetable ?? null;
+  const facts = annotated?.facts;
   const aZ = usePointHeight(a, fetchHeights);
   const bZ = usePointHeight(b, fetchHeights);
   const toggle = (id: string, use: boolean) =>
@@ -344,7 +390,12 @@ export function JourneyPlanner({
     }
     let alive = true;
     let made: PlannerEngine | null = null;
-    loadPlanner(routed, { same_name_station_m: sameNameM, ...projectSettings, ...settings })
+    loadPlanner(routed, {
+      same_name_station_m: sameNameM,
+      ...projectSettings,
+      ...settings,
+      ...(stepFree ? { step_free: true } : {}),
+    })
       .then(async (e) => {
         made = e;
         if (!alive) return e.dispose();
@@ -359,7 +410,7 @@ export function JourneyPlanner({
       alive = false;
       made?.dispose();
     };
-  }, [routed, settings, sameNameM, projectSettings, loadPlanner]);
+  }, [routed, settings, sameNameM, projectSettings, stepFree, loadPlanner]);
 
   // The walks from A and to B along the streets; until they are loaded the planner's own estimate applies.
   // The walks at a change in the planned journeys follow once the plan names them.
@@ -373,12 +424,40 @@ export function JourneyPlanner({
     maxWalkOnlyM: effective.max_walk_only_m ?? 3000,
     walkSpeedKmh: effective.walk_speed_kmh ?? 4.5,
     walkSlopeK: effective.walk_slope_k ?? 3.5,
+    stepFree,
     loadWalk: engine?.planWithWalks ? loadWalk : null,
     fetchTile: fetchWalkTiles,
     fetchHeights,
     changes,
   });
-  const walks = streetWalks.walks?.walks ?? null;
+  // The drives or rides from A to the stations the car or bicycle may be parked at.
+  const parkStops = useMemo(
+    () =>
+      access === "walk" || !routed || !facts
+        ? NO_STOPS
+        : routed.stops.filter((s) =>
+            access === "car" ? facts.get(s.stop_id)?.parkRide : facts.get(s.stop_id)?.bike,
+          ),
+    [access, routed, facts],
+  );
+  const parkFor = access === "walk" ? null : parkValues[access];
+  const park = useParkRoutes({
+    a,
+    mode: access === "walk" ? null : access,
+    stops: parkStops,
+    values: parkFor ?? parkValues.car,
+    loadWalk: engine?.planWithWalks ? loadWalk : null,
+    fetchTile: fetchWalkTiles,
+  });
+  const parkRoutes = park.routes;
+  const baseWalks = streetWalks.walks?.walks ?? null;
+  const walks = useMemo(
+    () =>
+      parkRoutes?.park.length
+        ? { ...(baseWalks ?? { access: [], egress: [] }), park: parkRoutes.park }
+        : baseWalks,
+    [baseWalks, parkRoutes],
+  );
   const time = parseClock(timeText);
   const planned = useAnswer(
     (): Planned | Promise<Planned> => {
@@ -463,13 +542,23 @@ export function JourneyPlanner({
     return lines.size || tracks.length ? { street: lines, tracks } : NO_RIDE_SOURCES;
   }, [streetLines, tracks]);
   const walkPaths = streetWalks.walks?.paths;
+  const parkPaths = parkRoutes?.paths;
   useEffect(() => {
     if (map)
       drawJourney(map, journey, {
         walk: (l) => walkLegPath(l, walkPaths),
         ride: (l) => ridePath(l, rideSources),
+        park: (l) => (l.to.stop_id ? parkPaths?.get(l.to.stop_id) : null),
       });
-  }, [map, journey, walkPaths, rideSources]);
+  }, [map, journey, walkPaths, parkPaths, rideSources]);
+  // One ticket for the whole journey under the project's fare structure, changes free.
+  const fare = useMemo(
+    () =>
+      journey && routed
+        ? journeyFare(journey, routed, facts ?? new Map(), fareStructure, fares?.values)
+        : null,
+    [journey, routed, facts, fareStructure, fares?.values],
+  );
   const shownZones = useMemo(
     () => demandZones.filter((z) => !skipped.has(`zone:${z.id}`)),
     [demandZones, skipped],
@@ -563,7 +652,13 @@ export function JourneyPlanner({
 
   const totals = profile.flatMap((p) => (p.journey ? [p.journey.total_s] : []));
   const arriveBy = mode === "arrive_by";
-  const parts = journey ? PARTS.filter((p) => p.key !== "early_arrival_s" || arriveBy) : [];
+  const parts = journey
+    ? PARTS.filter(
+        (p) =>
+          (p.key !== "early_arrival_s" || arriveBy) &&
+          (p.key !== "park_ride_s" || part(journey.breakdown, p.key) > 0),
+      )
+    : [];
 
   const networkControls = (
     <div className="space-y-2">
@@ -749,6 +844,38 @@ export function JourneyPlanner({
           </label>
           <span className="text-xs text-slate-600">{t("jp.weekday")}</span>
         </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={stepFree} onChange={(e) => setStepFree(e.target.checked)} />
+            {t("jp.stepFree")}
+          </label>
+          <label className="flex items-center gap-1.5">
+            <span className="text-slate-600">{t("jp.access")}</span>
+            <select
+              value={access}
+              onChange={(e) => setAccess(e.target.value as "walk" | ParkMode)}
+              className="rounded border border-slate-300 px-1 py-0.5"
+            >
+              <option value="walk">{t("jp.access.walk")}</option>
+              <option value="bike">{t("jp.access.bike")}</option>
+              <option value="car">{t("jp.access.car")}</option>
+            </select>
+          </label>
+        </div>
+        {stepFree && <p className="text-xs text-slate-600">{t("jp.stepFreeNote")}</p>}
+        {access !== "walk" && a && (
+          <p className="text-xs text-slate-600" role="status" data-testid="park-status">
+            {park.state === "loading"
+              ? t("jp.park.loading")
+              : park.state === "failed"
+                ? t("jp.park.failed")
+                : park.state === "ready" && !parkRoutes?.park.length
+                  ? t(access === "car" ? "jp.park.noneCar" : "jp.park.noneBike", {
+                      km: Math.round((parkFor?.maxM ?? 0) / 100) / 10,
+                    })
+                  : null}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-3.5 px-5 py-4">
@@ -800,13 +927,16 @@ export function JourneyPlanner({
               aria-label={t("jp.timeSplit")}
             >
               {parts
-                .filter((p) => journey.breakdown[p.key] > 0)
+                .filter((p) => part(journey.breakdown, p.key) > 0)
                 .map((p) => (
                   <div
                     key={p.key}
-                    title={t("jp.partTitle", { label: t(p.label), time: duration(journey.breakdown[p.key]) })}
+                    title={t("jp.partTitle", {
+                      label: t(p.label),
+                      time: duration(part(journey.breakdown, p.key)),
+                    })}
                     style={{
-                      width: `${(journey.breakdown[p.key] / journey.total_s) * 100}%`,
+                      width: `${(part(journey.breakdown, p.key) / journey.total_s) * 100}%`,
                       background: p.color,
                     }}
                   />
@@ -825,7 +955,7 @@ export function JourneyPlanner({
                       style={{ background: p.color }}
                       aria-hidden="true"
                     />
-                    {minutes(journey.breakdown[p.key])}
+                    {minutes(part(journey.breakdown, p.key))}
                   </dd>
                 </div>
               ))}
@@ -833,6 +963,18 @@ export function JourneyPlanner({
             {journey.rides > 0 && journey.leave_s > journey.depart_s && (
               <p className="rounded-lg bg-blue-50 px-3 py-2.5 text-[13px] text-blue-900">
                 {t("jp.leaveAt", { time: clock(journey.leave_s), total: duration(journey.door_to_door_s) })}
+              </p>
+            )}
+            {fare && (
+              <p className="text-[13px]" data-testid="fare">
+                {t(`jp.fare.${fare.structure}`, {
+                  fare: farePrices
+                    ? fmtFare(fare.intl * farePrices.perIntl, farePrices.currency)
+                    : t("jp.fareIntl", { v: fare.intl.toFixed(2) }),
+                  zones: fare.zones,
+                  km: fare.km.toFixed(1),
+                })}
+                {!farePrices && <span className="block text-xs text-slate-600">{t("jp.fareIntlNote")}</span>}
               </p>
             )}
             {plan!.journeys.length > 1 && (

@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "Oxirgi bekat foydalanish mumkin boʻlgan yoʻlda emas.",
   "street.error.no_bus_roads": "Bu hududda avtobuslar foydalanishi mumkin boʻlgan yoʻllar yoʻq.",
   "street.error.no_cycle_paths": "Bu hududda velosipedlar uchun ochiq koʻcha yoki yoʻlaklar yoʻq.",
+  "street.error.no_drive_roads": "Bu hududda avtomobillar uchun ochiq yoʻllar yoʻq.",
   "street.error.no_point": "{id} id li nuqta yoʻq",
   "street.error.no_walk_network": "Bu hudud uchun hali piyoda tarmogʻi yuklanmagan.",
   "street.error.no_walk_paths": "Bu hududda piyoda yurish mumkin boʻlgan koʻcha yoki yoʻlaklar yoʻq.",

@@ -36,6 +36,16 @@ pub enum WaitKind {
     Transfer,
 }
 
+/// How a traveller gets to the first station before boarding, when not on foot.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ParkMode {
+    /// Drive to a park and ride station and park there.
+    Car,
+    /// Cycle to a station with bike parking and park there.
+    Bike,
+}
+
 /// One part of a journey.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -53,6 +63,17 @@ pub enum Leg {
         at: Place,
         start_s: u32,
         end_s: u32,
+    },
+    /// From the origin to a station by car or bike, then parking there (park and ride, bike and ride).
+    ParkRide {
+        mode: ParkMode,
+        from: Place,
+        to: Place,
+        start_s: u32,
+        end_s: u32,
+        distance_m: f64,
+        /// Seconds of `end_s - start_s` spent parking and walking from the parking to the platform.
+        park_s: u32,
     },
     Ride {
         route_id: String,
@@ -75,14 +96,18 @@ pub enum Leg {
 impl Leg {
     pub fn start_s(&self) -> u32 {
         match self {
-            Leg::Walk { start_s, .. } | Leg::Wait { start_s, .. } | Leg::Ride { start_s, .. } => {
-                *start_s
-            }
+            Leg::Walk { start_s, .. }
+            | Leg::Wait { start_s, .. }
+            | Leg::Ride { start_s, .. }
+            | Leg::ParkRide { start_s, .. } => *start_s,
         }
     }
     pub fn end_s(&self) -> u32 {
         match self {
-            Leg::Walk { end_s, .. } | Leg::Wait { end_s, .. } | Leg::Ride { end_s, .. } => *end_s,
+            Leg::Walk { end_s, .. }
+            | Leg::Wait { end_s, .. }
+            | Leg::Ride { end_s, .. }
+            | Leg::ParkRide { end_s, .. } => *end_s,
         }
     }
 }
@@ -102,6 +127,9 @@ pub struct Breakdown {
     pub transfer_wait_s: u32,
     /// Arrive-by only: time between arriving and the asked arrival time.
     pub early_arrival_s: u32,
+    /// By car or bike to the first station, with parking (park and ride, bike and ride).
+    #[serde(default)]
+    pub park_ride_s: u32,
 }
 
 impl Breakdown {
@@ -112,6 +140,7 @@ impl Breakdown {
             + self.transfer_walk_s
             + self.transfer_wait_s
             + self.early_arrival_s
+            + self.park_ride_s
     }
 }
 
@@ -166,6 +195,7 @@ impl Journey {
                     b.in_vehicle_s += d;
                     rides += 1;
                 }
+                Leg::ParkRide { .. } => b.park_ride_s += d,
             }
         }
         let arrive_s = legs.last().map_or(depart_s, Leg::end_s);
@@ -173,7 +203,7 @@ impl Journey {
             Some(i) => {
                 let walked: u32 = legs[..i]
                     .iter()
-                    .filter(|l| matches!(l, Leg::Walk { .. }))
+                    .filter(|l| matches!(l, Leg::Walk { .. } | Leg::ParkRide { .. }))
                     .map(|l| l.end_s() - l.start_s())
                     .sum();
                 legs[i].start_s() - walked

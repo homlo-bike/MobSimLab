@@ -345,7 +345,9 @@
     "7cec7f07": "custo de construção: compra de terrenos e imóveis",
     "812b3bb1": "Resultados: viagens mal atendidas pelo transporte público",
     "cdd1449a": "sugestões de linhas",
-    "292f4b43": "simulação viária: passadeiras com prioridade"
+    "292f4b43": "simulação viária: passadeiras com prioridade",
+    "d44bd526": "planejador de viagens: estacionamento de integração",
+    "352f88c9": "planejador de viagens: bicicleta e transporte público"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1247,6 +1249,9 @@
     "3dfd82c4": "Canais de porta de um veículo BRT, contados em disposições típicas, não retirados de uma tabela de fonte: um autocarro BRT articulado de 18 m com quatro ou cinco portas duplas tem 8 a 10 (cerca de 45 a 55 por 100 m).",
     "a3f17a59": "Canais de porta de um autocarro interurbano, contados em disposições típicas, não retirados de uma tabela de fonte: uma ou duas portas simples num autocarro de 12 m dão 1 ou 2 (cerca de 8 a 17 por 100 m).",
     "186a5c8f": "TCQSM, capítulo 6: embarcar num autocarro com a tarifa paga antes do embarque leva cerca de 2,25–2,75 s por passageiro e canal de porta. A simulação rodoviária usa-o nas linhas de rua com pagamento fora do veículo.",
-    "47d931eb": "TCQSM, capítulo 6: embarcar pela porta da frente pagando ao motorista ou validando um bilhete leva cerca de 3–4,5 s por passageiro, conforme o meio de pagamento. A simulação rodoviária usa-o nas linhas de rua com pagamento a bordo."
+    "47d931eb": "TCQSM, capítulo 6: embarcar pela porta da frente pagando ao motorista ou validando um bilhete leva cerca de 3–4,5 s por passageiro, conforme o meio de pagamento. A simulação rodoviária usa-o nas linhas de rua com pagamento a bordo.",
+    "6be53286": "Uma velocidade em cada rua aberta a carros, com cruzamentos e trânsito incluídos: cerca de 20 km/h num centro urbano movimentado, 30 km/h em ruas urbanas, 45 km/h em vias principais saindo da cidade.",
+    "b17a559e": "Achar uma vaga, estacionar e caminhar até a plataforma: alguns minutos num estacionamento pequeno ao lado da estação, dez ou mais num grande.",
+    "97771411": "A maioria dos usuários de estacionamentos de integração dirige de alguns quilômetros a cerca de 10 km até a estação; poucos vão mais longe quando uma estação mais próxima tem estacionamento."
   }
 }

@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "Ebe nkwụsị ikpeazụ anọghị n'okporo ụzọ a pụrụ iji.",
   "street.error.no_bus_roads": "Enweghị okporo ụzọ bọs nwere ike iji na mpaghara a.",
   "street.error.no_cycle_paths": "Enweghị okporo ụzọ ma ọ bụ ụzọ mepere emepe maka igwe kwụ otu ebe na mpaghara a.",
+  "street.error.no_drive_roads": "Enweghị okporo ụzọ meghere ụgbọ ala n'ebe a.",
   "street.error.no_point": "Enweghị ntụpọ nwere id {id}",
   "street.error.no_walk_network": "E bubatabeghị netwọk ije ụkwụ maka mpaghara a.",
   "street.error.no_walk_paths": "Enweghị okporo ụzọ ma ọ bụ ụzọ a pụrụ iji ụkwụ gaa na mpaghara a.",

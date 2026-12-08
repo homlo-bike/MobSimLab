@@ -273,7 +273,18 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
         }
     };
 
-    // Stops.
+    // Stops. A stop whose `wheelchair_boarding` is empty or 0 takes its station's (GTFS).
+    let wheelchair = |r| match stops_t.get(r, "wheelchair_boarding") {
+        "1" => Some(1u8),
+        "2" => Some(2u8),
+        _ => None,
+    };
+    let station_wheelchair: HashMap<String, u8> = stops_t
+        .rows
+        .iter()
+        .filter(|r| stops_t.get(r, "location_type") == "1")
+        .filter_map(|r| wheelchair(r).map(|w| (stops_t.get(r, "stop_id").to_string(), w)))
+        .collect();
     let mut stop_xy: HashMap<String, (f64, f64)> = HashMap::new();
     let mut stop_rows: HashMap<String, Stop> = HashMap::new();
     for r in &stops_t.rows {
@@ -301,6 +312,8 @@ pub fn import(input: &ImportInput) -> Result<Imported, Msg> {
                 parent_station: (!parent.is_empty()).then(|| parent.to_string()),
                 platform_code: (!platform.is_empty()).then(|| platform.to_string()),
                 elevation_m: None,
+                wheelchair_boarding: wheelchair(r)
+                    .or_else(|| station_wheelchair.get(parent).copied()),
             },
         );
     }

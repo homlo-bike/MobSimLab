@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "終点停留所が通行可能な道路上にありません。",
   "street.error.no_bus_roads": "この地域にはバスが通れる道路がありません。",
   "street.error.no_cycle_paths": "この地域には自転車が通れる道路や通路がありません。",
+  "street.error.no_drive_roads": "この地域には車が通れる道路がありません。",
   "street.error.no_point": "ID {id} の点がありません",
   "street.error.no_walk_network": "この地域の歩行ネットワークはまだ読み込まれていません。",
   "street.error.no_walk_paths": "この地域には歩ける道路や通路がありません。",

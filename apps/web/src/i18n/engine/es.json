@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "La parada de cabecera no está en una vía utilizable.",
   "street.error.no_bus_roads": "No hay vías que puedan usar los autobuses en esta zona.",
   "street.error.no_cycle_paths": "No hay calles ni caminos abiertos a las bicicletas en esta zona.",
+  "street.error.no_drive_roads": "No hay calles abiertas a los coches en esta zona.",
   "street.error.no_point": "No hay ningún punto con id {id}",
   "street.error.no_walk_network": "Todavía no se ha cargado ninguna red peatonal para esta zona.",
   "street.error.no_walk_paths": "No hay calles ni caminos transitables a pie en esta zona.",

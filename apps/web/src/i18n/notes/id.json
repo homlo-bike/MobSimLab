@@ -345,7 +345,9 @@
     "7cec7f07": "biaya pembangunan: pembelian tanah dan properti",
     "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum",
     "cdd1449a": "saran trayek",
-    "292f4b43": "simulasi jalan: penyeberangan prioritas"
+    "292f4b43": "simulasi jalan: penyeberangan prioritas",
+    "d44bd526": "perencana perjalanan: park and ride",
+    "352f88c9": "perencana perjalanan: bike and ride"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1247,6 +1249,9 @@
     "3dfd82c4": "Aliran pintu kendaraan BRT, dihitung dari tata letak umum, bukan dari tabel sumber: bus BRT gandeng 18 m dengan empat atau lima pintu ganda memiliki 8 sampai 10 (sekitar 45 sampai 55 per 100 m).",
     "a3f17a59": "Aliran pintu bus antarkota, dihitung dari tata letak umum, bukan dari tabel sumber: satu atau dua pintu tunggal pada bus 12 m memberi 1 atau 2 (sekitar 8 sampai 17 per 100 m).",
     "186a5c8f": "TCQSM bab 6: naik bus dengan tarif dibayar sebelum naik memakan sekitar 2,25–2,75 s per penumpang per aliran pintu. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di luar kendaraan.",
-    "47d931eb": "TCQSM bab 6: naik lewat pintu depan sambil membayar pengemudi atau memvalidasi tiket memakan sekitar 3–4,5 s per penumpang, tergantung cara membayar. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di dalam kendaraan."
+    "47d931eb": "TCQSM bab 6: naik lewat pintu depan sambil membayar pengemudi atau memvalidasi tiket memakan sekitar 3–4,5 s per penumpang, tergantung cara membayar. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di dalam kendaraan.",
+    "6be53286": "Satu kecepatan di setiap jalan yang terbuka untuk mobil, termasuk persimpangan dan lalu lintas: sekitar 20 km/jam di pusat kota yang ramai, 30 km/jam di jalan perkotaan, 45 km/jam di jalan utama keluar kota.",
+    "b17a559e": "Mencari tempat, parkir, dan berjalan ke peron: beberapa menit di parkiran kecil di samping stasiun, sepuluh menit atau lebih di parkiran besar.",
+    "97771411": "Sebagian besar pengguna park and ride menyetir beberapa kilometer hingga sekitar 10 km ke stasiun; sedikit yang menyetir lebih jauh bila stasiun yang lebih dekat punya parkir."
   }
 }

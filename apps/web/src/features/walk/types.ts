@@ -80,6 +80,9 @@ export interface SpacingResult {
   long: number;
 }
 
+/** Which ways a street graph is built from (`walk::NetworkProfile`). */
+export type NetworkProfile = "walk" | "cycle" | "drive";
+
 /** The walk analysis engine: walk tiles go in with `addOsm`, then `build`. */
 /** A junction's traffic lights as the planner set them: its OSM nodes, and whether it has lights. */
 export interface JunctionSignals {
@@ -92,6 +95,11 @@ export interface JunctionSignals {
  * may answer with a promise (also those without an answer): callers `await` each.
  */
 export interface WalkEngine {
+  /**
+   * Which ways the next `build` uses: walkable ways (the default), ways open to bicycles, or roads open to cars
+   * (the journey planner's ride or drive to a station). Absent: walkable ways only.
+   */
+  setProfile?(profile: NetworkProfile): unknown;
   addOsm(xml: string): unknown;
   /** The planner's junction setup (GIS tab): junctions given traffic lights or without them. Before `build`. */
   setJunctions(junctions: JunctionSignals[]): unknown;

@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "L'arrêt terminus n'est pas sur une route utilisable.",
   "street.error.no_bus_roads": "Aucune route que les bus peuvent emprunter dans cette zone.",
   "street.error.no_cycle_paths": "Aucune rue ni aucun chemin ouvert aux vélos dans cette zone.",
+  "street.error.no_drive_roads": "Aucune route ouverte aux voitures dans cette zone.",
   "street.error.no_point": "Aucun point avec l'identifiant {id}",
   "street.error.no_walk_network": "Aucun réseau piéton n'est encore chargé pour cette zone.",
   "street.error.no_walk_paths": "Aucune rue ni aucun chemin praticable à pied dans cette zone.",

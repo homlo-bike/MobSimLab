@@ -39,6 +39,30 @@ Under **Walking and changing** you can set the walking speed, the longest walk t
 
 When no journey by public transport exists (A or B is farther from every stop than the longest walk to a stop, or nothing runs at that time), the planner shows the walk all the way instead, however long, and says why.
 
+## Step-free journeys
+
+Tick **Step-free journeys only** under the time to plan journeys that board and leave vehicles only at step-free stops. A stop is step-free when the stop or platform drawn beside it (within 50 m) has **step-free access**, a **lift** or a **ramp** recorded in the Create tab, or, for a stop of an imported GTFS feed with no drawn stop beside it, when the feed says a wheelchair user can board there (`wheelchair_boarding` 1, or its station's). A stop with nothing recorded counts as **not** step-free, so record the facilities of your stops first. Walks from A, to B and at changes then avoid steps.
+
+## Getting to the first station by bicycle or car
+
+**To the first station** chooses how the journey starts:
+
+- **On foot**: walks, as above.
+- **By bicycle**: rides along the streets and paths open to bicycles to a stop with **bike parking** recorded in the Create tab, at 15 km/h, at most 3 km, plus 2 minutes to park and lock the bicycle (`analysis.cycle_speed_kmh`, `demand.bike_ride.max_m`, `demand.bike_ride.parking_min`).
+- **By car**: drives along the streets open to cars to a station marked **Park and ride** in the Schematic tab (click a station there and add the status), at 30 km/h with junctions included, at most 8 km, plus 5 minutes to park and walk to the platform (`journey.park_ride.car_speed_kmh`, `journey.park_ride.max_m`, `journey.park_ride.parking_min`).
+
+All six values can be changed in **Project preferences → All parameters**. The planner routes to the nearest 8 such stations within reach and starts the journey with whichever drive or ride gets to B soonest; walking from A stays possible when it is quicker. The itinerary shows the drive or ride, then parking, and the map draws it along the streets. A note says when no station of that kind is within reach, and the journey then starts on foot.
+
+## Fare
+
+Under the split, the journey's fare is one ticket under the project's fare structure from the Fares table (Tables tab), with changes free:
+
+- **flat**: the flat fare;
+- **zonal**: the fare of the first zone plus each further tariff zone the rides pass, from the zones drawn on the Schematic tab's network map (a stop outside every zone counts as a zone of its own; without zones, one zone);
+- **distance**: the base fare plus the kilometres on board, measured from stop to stop, up to the maximum fare.
+
+The fares are the project's own where it set them, else the assumption library's. They show in the project's currency once the cost tables have run, and in 2023 international dollars until then.
+
 ## Limits
 
-Delays, fares, step-free routing, crowding and staying seated when a vehicle continues as another line are not modelled yet. On the map, the walks from A and to B are drawn along the streets, rides on a street line along the streets it runs on, and rides on the railway along its tracks. Walks at a change, rides on imported GTFS lines, cable cars and ferries are drawn as straight lines between stops, and so are the lines of the network behind the journey. The journey times in the benefit tables and those the AI agent tools give still use the straight-line estimate for every walk.
+Delays, crowding and staying seated when a vehicle continues as another line are not modelled yet. Fares are single tickets: passes, discount groups and fares that differ by mode are not used. The drive to a park and ride station takes one speed on every street, and one-way streets are driven both ways; the streets it uses are those of the walk tiles, which hold no motorways. Stations whose streets would take more than 64 map tiles are left out. On the map, the walks from A and to B are drawn along the streets, rides on a street line along the streets it runs on, and rides on the railway along its tracks. Walks at a change, rides on imported GTFS lines, cable cars and ferries are drawn as straight lines between stops, and so are the lines of the network behind the journey. The journey times in the benefit tables and those the AI agent tools give still use the straight-line estimate for every walk.

@@ -6,7 +6,7 @@ use street_routing::access::{
 };
 use street_routing::osm::parse_osm_xml;
 use street_routing::walk::{
-    cycle_way, DemandPoint, Metric, NetworkProfile, StopPoint, WalkGraph, WalkSettings,
+    cycle_way, drive_way, DemandPoint, Metric, NetworkProfile, StopPoint, WalkGraph, WalkSettings,
 };
 
 const LON0: f64 = 7.0;
@@ -204,6 +204,63 @@ fn cycle_graph_leaves_out_footways_and_steps() {
         &parse_osm_xml(&xml).unwrap(),
         None,
         NetworkProfile::Cycle
+    )
+    .is_err());
+}
+
+#[test]
+fn drive_profile_keeps_roads_open_to_cars() {
+    let tags = |kv: &[(&str, &str)]| {
+        kv.iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect()
+    };
+    assert_eq!(drive_way(&tags(&[("highway", "residential")])), Some(false));
+    assert_eq!(drive_way(&tags(&[("highway", "primary")])), Some(false));
+    assert_eq!(drive_way(&tags(&[("highway", "footway")])), None);
+    assert_eq!(drive_way(&tags(&[("highway", "cycleway")])), None);
+    assert_eq!(drive_way(&tags(&[("highway", "steps")])), None);
+    assert_eq!(
+        drive_way(&tags(&[
+            ("highway", "residential"),
+            ("motor_vehicle", "no")
+        ])),
+        None
+    );
+    assert_eq!(
+        drive_way(&tags(&[("highway", "service"), ("access", "private")])),
+        None
+    );
+    assert_eq!(
+        drive_way(&tags(&[
+            ("highway", "service"),
+            ("access", "no"),
+            ("motorcar", "yes")
+        ])),
+        Some(false)
+    );
+    // The street of the test network can be driven; a footway alone cannot.
+    let g = graph(&street(""), NetworkProfile::Drive);
+    let s = WalkSettings {
+        walk_speed_kmh: 36.0,
+        walk_slope_k: 0.0,
+        ..WalkSettings::default()
+    };
+    let to = ll(1000.0, 0.0);
+    let from = ll(0.0, 0.0);
+    let found = g.walk_paths([from.0, from.1], &[[to.0, to.1]], true, 3600.0, &s);
+    let w = found[0].as_ref().expect("a drive along the street");
+    assert!((w.distance_m - 1000.0).abs() < 20.0, "{}", w.distance_m);
+    assert!((w.duration_s - 100.0).abs() < 15.0, "{}", w.duration_s);
+    let (a, b) = (ll(0.0, 0.0), ll(100.0, 0.0));
+    let xml = format!(
+        r#"<osm><node id="1" lat="{}" lon="{}"/><node id="2" lat="{}" lon="{}"/><way id="1"><nd ref="1"/><nd ref="2"/><tag k="highway" v="footway"/></way></osm>"#,
+        a.1, a.0, b.1, b.0
+    );
+    assert!(WalkGraph::from_osm_profile(
+        &parse_osm_xml(&xml).unwrap(),
+        None,
+        NetworkProfile::Drive
     )
     .is_err());
 }

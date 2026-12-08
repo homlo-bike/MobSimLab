@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "종점 정류장이 이용할 수 있는 도로 위에 있지 않습니다.",
   "street.error.no_bus_roads": "이 지역에는 버스가 다닐 수 있는 도로가 없습니다.",
   "street.error.no_cycle_paths": "이 지역에는 자전거가 다닐 수 있는 도로나 길이 없습니다.",
+  "street.error.no_drive_roads": "이 지역에는 자동차가 다닐 수 있는 도로가 없습니다.",
   "street.error.no_point": "ID가 {id}인 점이 없습니다",
   "street.error.no_walk_network": "이 지역의 보행 네트워크를 아직 불러오지 않았습니다.",
   "street.error.no_walk_paths": "이 지역에는 걸을 수 있는 도로나 길이 없습니다.",
