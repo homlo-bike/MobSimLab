@@ -183,16 +183,16 @@ def place_counts(net: RoadNet, counts: Sequence[Count]) -> Placed:
             if not c.nodes:
                 # A count from a file: the junction nearest to its place.
                 x, y = net.net.convertLonLat2XY(*c.lonlat)
-                near = min(
+                closest = min(
                     net.net.getNodes(),
                     key=lambda n: math.hypot(n.getCoord()[0] - x, n.getCoord()[1] - y),
                     default=None,
                 )
                 if (
-                    near is not None
-                    and math.hypot(near.getCoord()[0] - x, near.getCoord()[1] - y) <= COUNT_REACH_M
+                    closest is not None
+                    and math.hypot(closest.getCoord()[0] - x, closest.getCoord()[1] - y) <= COUNT_REACH_M
                 ):
-                    nodes = {near.getID(): near}
+                    nodes = {closest.getID(): closest}
             for node in nodes.values():
                 found += [
                     e.getID()
