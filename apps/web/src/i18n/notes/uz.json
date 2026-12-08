@@ -345,7 +345,9 @@
     "7cec7f07": "qurilish xarajati: yer va mulkni sotib olish",
     "812b3bb1": "Natijalar: jamoat transporti yomon xizmat koʻrsatadigan qatnovlar",
     "cdd1449a": "yo'nalish takliflari",
-    "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari"
+    "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari",
+    "d44bd526": "sayohat rejalashtiruvchi: «Qoldir va yur»",
+    "352f88c9": "sayohat rejalashtiruvchi: velosipedni qoldir va yur"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Har bir transport to‘xtaydi va navbat bilan o‘tadi: HCM bo‘yicha hamma tomondan to‘xtashdagi kechikish A xizmat darajasida 10 s gacha; gavjum chorrahalarda ko‘proq kutiladi.",
     "766a8e86": "Haydovchi kimdir o‘tish joyiga qadam qo‘ymoqchimi, ko‘rish uchun sekinlaydi; haqiqatan ustida turganlar alohida hisoblanadi (street.zebra_person_hold_s).",
     "5c70a370": "Bir yoki ikki yo‘lakni, taxminan 7 m, taxminan 1,2 m/s tezlikda kesib o‘tish taxminan 6 s oladi. Odamlar tasodifiy kelsa, avtobus vaqtning odamlar × davomiylik / 3600 ulushida o‘tish joyini band topadi va shunda o‘rtacha yarim davomiylik kutadi; soatiga odamlar — road.crossing_pedestrians_per_hour yoki chorrahaning o‘z soni.",
-    "1eb3202f": "Yo‘l liniyalarining jadvallari har bir svetoforli chorrahadagi kutishni alohida hisoblaydi (street.junction_wait_signals_s), shuning uchun street.mixed_traffic_delay_share ning bu ulushi ularning oqimdagi kechikishidan chiqariladi va svetoforlar ikki marta hisoblanmaydi. TCQSM aralash oqimdagi avtobus kechikishining katta qismini svetoforlarga bog‘laydi; 40 % — rejalash qiymati."
+    "1eb3202f": "Yo‘l liniyalarining jadvallari har bir svetoforli chorrahadagi kutishni alohida hisoblaydi (street.junction_wait_signals_s), shuning uchun street.mixed_traffic_delay_share ning bu ulushi ularning oqimdagi kechikishidan chiqariladi va svetoforlar ikki marta hisoblanmaydi. TCQSM aralash oqimdagi avtobus kechikishining katta qismini svetoforlarga bog‘laydi; 40 % — rejalash qiymati.",
+    "6be53286": "Avtomobillar uchun ochiq har bir koʻchada bitta tezlik, chorrahalar va harakat hisobga olingan: gavjum shahar markazida taxminan 20 km/soat, shahar koʻchalarida 30 km/soat, shahardan chiquvchi asosiy yoʻllarda 45 km/soat.",
+    "b17a559e": "Joy topish, avtomobilni qoʻyish va platformagacha yurish: bekat yonidagi kichik turargohda bir necha daqiqa, kattasida oʻn yoki undan koʻp.",
+    "97771411": "«Qoldir va yur» foydalanuvchilarining aksariyati bekatgacha bir necha kilometrdan taxminan 10 km gacha haydaydi; yaqinroq bekatda turargoh boʻlsa, uzoqroqqa boradiganlar kam."
   }
 }

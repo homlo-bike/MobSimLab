@@ -345,7 +345,9 @@
     "7cec7f07": "iye owó ìkọ́lé: rírà ilẹ̀ àti dúkìá",
     "812b3bb1": "Àbájáde: àwọn ìrìn-àjò tí ìrìnnà gbogbogbò ń sìn dáradára",
     "cdd1449a": "àbá ọ̀nà",
-    "292f4b43": "àfarawé ọ̀nà: ibi ìsọdá aláṣẹ"
+    "292f4b43": "àfarawé ọ̀nà: ibi ìsọdá aláṣẹ",
+    "d44bd526": "olùṣètò ìrìn-àjò: ìgbọ́kọ̀sí-kí-o-wọ̀",
+    "352f88c9": "olùṣètò ìrìn-àjò: ìgbékẹ̀kẹ́sí-kí-o-wọ̀"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Ọkọ̀ kọ̀ọ̀kan ń dúró ó sì ń kọjá ní ìtẹ̀léra: ìdádúró HCM ní ìdúró gbogbo ẹ̀gbẹ́ tó 10 s ní ìpele iṣẹ́ A; oríta tó kún ń dúró jù.",
     "766a8e86": "Awakọ̀ ń dín eré kù láti rí bóyá ẹnì kan fẹ́ wọ ibi ìsọdá; àwọn tó wà lórí rẹ̀ ní tòótọ́ la ń kà lọ́tọ̀ (street.zebra_person_hold_s).",
     "5c70a370": "Láti sọdá ọ̀nà kan tàbí méjì, nǹkan bí 7 m, ní nǹkan bí 1.2 m/s gba nǹkan bí 6 s. Bí àwọn ènìyàn bá ń dé láìsí ètò, bọ́ọ̀sì ń bá ibi ìsọdá tí wọ́n gbà ní ìpín ènìyàn × àkókò / 3600 ti àkókò, ó sì ń dúró ní ìpíndọ́gba ìdajì àkókò náà; ènìyàn ní wákàtí ni road.crossing_pedestrians_per_hour tàbí iye ti oríta náà fúnra rẹ̀.",
-    "1eb3202f": "Àtẹ àkókò ọ̀nà òpópónà ń ka ìdúró ní oríta oníná kọ̀ọ̀kan lọ́tọ̀ (street.junction_wait_signals_s), nítorí náà a yọ ìpín yìí ti street.mixed_traffic_delay_share kúrò nínú ìdádúró ìrìnnà wọn, a kò sì ka iná lẹ́ẹ̀mejì. TCQSM sọ pé apá ńlá nínú ìdádúró bọ́ọ̀sì nínú ìrìnnà àdàpọ̀ wá láti iná; 40 % jẹ́ iye ètò."
+    "1eb3202f": "Àtẹ àkókò ọ̀nà òpópónà ń ka ìdúró ní oríta oníná kọ̀ọ̀kan lọ́tọ̀ (street.junction_wait_signals_s), nítorí náà a yọ ìpín yìí ti street.mixed_traffic_delay_share kúrò nínú ìdádúró ìrìnnà wọn, a kò sì ka iná lẹ́ẹ̀mejì. TCQSM sọ pé apá ńlá nínú ìdádúró bọ́ọ̀sì nínú ìrìnnà àdàpọ̀ wá láti iná; 40 % jẹ́ iye ètò.",
+    "6be53286": "Ìyára kan ní gbogbo òpópónà tí ó ṣí sílẹ̀ fún ọkọ̀, pẹ̀lú oríta àti súnkẹrẹ-fàkẹrẹ: nǹkan bí 20 km/wákàtí ní àárín ìlú tí ó kún, 30 km/wákàtí ní òpópónà ìlú, 45 km/wákàtí ní ojú ọ̀nà ńlá tí ó jáde ní ìlú.",
+    "b17a559e": "Wíwá àyè, gbígbé ọkọ̀ sí àti rírìn dé pèpéle: ìṣẹ́jú díẹ̀ ní ibùdó ọkọ̀ kékeré lẹ́gbẹ̀ẹ́ ibùdó, mẹ́wàá tàbí jù bẹ́ẹ̀ lọ ní èyí tó tóbi.",
+    "97771411": "Ọ̀pọ̀ àwọn tí ń lo ìgbọ́kọ̀sí-kí-o-wọ̀ ń wakọ̀ láti kìlómítà díẹ̀ dé nǹkan bí 10 km sí ibùdó; díẹ̀ ló ń lọ jìnnà jù bẹ́ẹ̀ lọ nígbà tí ibùdó tó súnmọ́ ní ibi ìgbọ́kọ̀sí."
   }
 }

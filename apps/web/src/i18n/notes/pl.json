@@ -345,7 +345,9 @@
     "7cec7f07": "koszt budowy: zakup gruntów i nieruchomości",
     "812b3bb1": "Wyniki: podróże źle obsługiwane przez transport publiczny",
     "cdd1449a": "propozycje linii",
-    "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem"
+    "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem",
+    "d44bd526": "planer podróży: parkuj i jedź",
+    "352f88c9": "planer podróży: rower i jedź"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Każdy pojazd zatrzymuje się i jedzie po kolei: opóźnienie HCM przy stopie ze wszystkich kierunków wynosi do 10 s przy poziomie swobody A; na ruchliwych skrzyżowaniach czeka się dłużej.",
     "766a8e86": "Kierowca zwalnia, by zobaczyć, czy ktoś zaraz wejdzie na przejście; osoby rzeczywiście na nim liczone są osobno (street.zebra_person_hold_s).",
     "5c70a370": "Przejście przez jeden lub dwa pasy, około 7 m, z prędkością około 1,2 m/s trwa około 6 s. Przy losowych przyjściach autobus zastaje przejście zajęte przez część osoby × czas / 3600 czasu i czeka wtedy średnio pół tego czasu; osoby na godzinę to road.crossing_pedestrians_per_hour lub własna liczba skrzyżowania.",
-    "1eb3202f": "Rozkłady linii drogowych liczą osobno czekanie na każdym skrzyżowaniu z sygnalizacją (street.junction_wait_signals_s), więc ta część street.mixed_traffic_delay_share jest odejmowana od ich opóźnienia w ruchu i sygnalizacja nie jest liczona podwójnie. TCQSM przypisuje sygnalizacji dużą część opóźnienia autobusów w ruchu mieszanym; 40 % to wartość planistyczna."
+    "1eb3202f": "Rozkłady linii drogowych liczą osobno czekanie na każdym skrzyżowaniu z sygnalizacją (street.junction_wait_signals_s), więc ta część street.mixed_traffic_delay_share jest odejmowana od ich opóźnienia w ruchu i sygnalizacja nie jest liczona podwójnie. TCQSM przypisuje sygnalizacji dużą część opóźnienia autobusów w ruchu mieszanym; 40 % to wartość planistyczna.",
+    "6be53286": "Jedna prędkość na każdej ulicy dostępnej dla samochodów, z uwzględnieniem skrzyżowań i ruchu: około 20 km/h w zatłoczonym centrum, 30 km/h na ulicach miejskich, 45 km/h na głównych drogach wylotowych.",
+    "b17a559e": "Szukanie miejsca, parkowanie i dojście na peron: kilka minut na małym parkingu przy stacji, dziesięć lub więcej na dużym.",
+    "97771411": "Większość użytkowników parkingów parkuj i jedź dojeżdża do stacji od kilku kilometrów do około 10 km; niewielu jedzie dalej, gdy bliższa stacja ma parking."
   }
 }

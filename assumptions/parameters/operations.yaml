@@ -338,6 +338,54 @@
       check: unverified
       rationale: "A bus or tram stop named like the railway station beside it is an interchange even when it is farther than an ordinary change walk: station names are shared within the 150 m grouping distance of the platform line, so a long platform's middle can be a few hundred metres from the stop. Lower it where unrelated stops share a name nearby; raise it for large stations with spread-out stops."
 
+- key: journey.park_ride.max_m
+  label: "Journey planner: longest drive along the streets to a park and ride station"
+  group: Demand
+  unit: m
+  used_by: [journey planner park and ride]
+  values:
+    - context:
+        mode: "*"
+      low: 5000
+      central: 8000
+      high: 15000
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Most park and ride users drive a few kilometres to about 10 km to the station; few drive further when a nearer station has parking."
+
+- key: journey.park_ride.car_speed_kmh
+  label: "Journey planner: average driving speed to a park and ride station, junctions included"
+  group: Demand
+  unit: km/h
+  used_by: [journey planner park and ride]
+  values:
+    - context:
+        mode: "*"
+      low: 20
+      central: 30
+      high: 45
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "One speed on every street open to cars, with junctions and traffic included: about 20 km/h in a busy city centre, 30 km/h on urban streets, 45 km/h on main roads out of town."
+
+- key: journey.park_ride.parking_min
+  label: "Journey planner: minutes to park the car and walk to the platform at a park and ride station"
+  group: Demand
+  unit: min
+  used_by: [journey planner park and ride]
+  values:
+    - context:
+        mode: "*"
+      low: 2
+      central: 5
+      high: 10
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Finding a space, parking and walking to the platform: a few minutes at a small car park beside the station, ten or more at a large one."
+
 - key: operations.energy_reserve_share
   label: Energy reserve kept in the battery or tank, share of its capacity (energy planning)
   group: Operations

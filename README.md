@@ -35,7 +35,7 @@ MobSimLab is an open-source, self-hosted web app for public transport planning, 
 - **Simulator**: do the rail lines fit the tracks, do the trains and buses run on time, do small delays die out, and does everyone fit in the vehicles. [Guide](docs/user/simulator.md)
 - **Road simulation**: street lines run in traffic with Eclipse SUMO, from their depots and back, with a replay. [Guide](docs/user/road-simulation.md)
 - **Multi-year runs**: every simulation year (10 by default, up to 60) runs by day type (weekday, Saturday, Sunday, public holiday) with the project's calendar and climate. [ADR-0020](docs/adr/0020-multi-year-day-types.md)
-- **Journey planner**: door-to-door times from A to B through the day. [Guide](docs/user/journey-planner.md)
+- **Journey planner**: door-to-door times from A to B through the day, step-free if asked, by bicycle or car to the first station, with the fare. [Guide](docs/user/journey-planner.md)
 
 **Analyse it**
 

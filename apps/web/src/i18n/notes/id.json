@@ -345,7 +345,9 @@
     "7cec7f07": "biaya pembangunan: pembelian tanah dan properti",
     "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum",
     "cdd1449a": "saran trayek",
-    "292f4b43": "simulasi jalan: penyeberangan prioritas"
+    "292f4b43": "simulasi jalan: penyeberangan prioritas",
+    "d44bd526": "perencana perjalanan: park and ride",
+    "352f88c9": "perencana perjalanan: bike and ride"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Setiap kendaraan berhenti dan jalan bergiliran: tundaan HCM di berhenti semua arah hingga 10 s pada tingkat pelayanan A; persimpangan ramai menunggu lebih lama.",
     "766a8e86": "Pengemudi melambat untuk melihat apakah ada yang akan melangkah ke penyeberangan; orang yang benar-benar di atasnya dihitung terpisah (street.zebra_person_hold_s).",
     "5c70a370": "Menyeberangi satu atau dua lajur, sekitar 7 m, dengan sekitar 1,2 m/s butuh sekitar 6 s. Bila orang datang acak, bus mendapati penyeberangan terisi selama porsi orang × durasi / 3600 dari waktu dan lalu menunggu rata-rata setengah durasi; orang per jam adalah road.crossing_pedestrians_per_hour atau angka persimpangan itu sendiri.",
-    "1eb3202f": "Jadwal trayek jalan menghitung tunggu di setiap persimpangan berlampu secara terpisah (street.junction_wait_signals_s), sehingga porsi street.mixed_traffic_delay_share ini dikeluarkan dari tundaan lalu lintasnya dan lampu tidak dihitung dua kali. TCQSM mengaitkan sebagian besar tundaan bus di lalu lintas campuran dengan lampu; 40 % adalah nilai perencanaan."
+    "1eb3202f": "Jadwal trayek jalan menghitung tunggu di setiap persimpangan berlampu secara terpisah (street.junction_wait_signals_s), sehingga porsi street.mixed_traffic_delay_share ini dikeluarkan dari tundaan lalu lintasnya dan lampu tidak dihitung dua kali. TCQSM mengaitkan sebagian besar tundaan bus di lalu lintas campuran dengan lampu; 40 % adalah nilai perencanaan.",
+    "6be53286": "Satu kecepatan di setiap jalan yang terbuka untuk mobil, termasuk persimpangan dan lalu lintas: sekitar 20 km/jam di pusat kota yang ramai, 30 km/jam di jalan perkotaan, 45 km/jam di jalan utama keluar kota.",
+    "b17a559e": "Mencari tempat, parkir, dan berjalan ke peron: beberapa menit di parkiran kecil di samping stasiun, sepuluh menit atau lebih di parkiran besar.",
+    "97771411": "Sebagian besar pengguna park and ride menyetir beberapa kilometer hingga sekitar 10 km ke stasiun; sedikit yang menyetir lebih jauh bila stasiun yang lebih dekat punya parkir."
   }
 }

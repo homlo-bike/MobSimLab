@@ -345,7 +345,9 @@
     "7cec7f07": "Baukosten: Grund- und Immobilienerwerb",
     "812b3bb1": "Ergebnisse: Fahrten, die der ÖPNV schlecht bedient",
     "cdd1449a": "Linienvorschläge",
-    "292f4b43": "Straßensimulation: Vorrang-Übergänge"
+    "292f4b43": "Straßensimulation: Vorrang-Übergänge",
+    "d44bd526": "Reiseplaner: Park and Ride",
+    "352f88c9": "Reiseplaner: Bike and Ride"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Jedes Fahrzeug hält und fährt der Reihe nach: Die HCM-Wartezeit an allseitigen Stopps beträgt bis 10 s bei Qualitätsstufe A; an belebten Kreuzungen wartet man länger.",
     "766a8e86": "Ein Fahrer bremst ab, um zu sehen, ob jemand den Zebrastreifen betreten will; die Menschen, die tatsächlich darauf sind, werden getrennt gezählt (street.zebra_person_hold_s).",
     "5c70a370": "Das Queren von ein oder zwei Fahrstreifen, etwa 7 m, mit etwa 1,2 m/s dauert etwa 6 s. Kommen die Menschen zufällig, findet ein Bus den Übergang zu einem Anteil Personen × Dauer / 3600 der Zeit belegt und wartet dann im Mittel eine halbe Dauer; die Personen pro Stunde sind road.crossing_pedestrians_per_hour oder die eigene Zahl der Kreuzung.",
-    "1eb3202f": "Fahrpläne von Straßenlinien rechnen die Wartezeit an jeder Kreuzung mit Ampel einzeln (street.junction_wait_signals_s), daher wird dieser Anteil von street.mixed_traffic_delay_share aus ihrer Verkehrsverzögerung herausgenommen und die Ampeln werden nicht doppelt gezählt. TCQSM schreibt einen großen Teil der Busverzögerung im Mischverkehr den Ampeln zu; 40 % sind ein Planungswert."
+    "1eb3202f": "Fahrpläne von Straßenlinien rechnen die Wartezeit an jeder Kreuzung mit Ampel einzeln (street.junction_wait_signals_s), daher wird dieser Anteil von street.mixed_traffic_delay_share aus ihrer Verkehrsverzögerung herausgenommen und die Ampeln werden nicht doppelt gezählt. TCQSM schreibt einen großen Teil der Busverzögerung im Mischverkehr den Ampeln zu; 40 % sind ein Planungswert.",
+    "6be53286": "Eine Geschwindigkeit auf jeder für Autos befahrbaren Straße, Knoten und Verkehr eingerechnet: etwa 20 km/h in einer belebten Innenstadt, 30 km/h auf städtischen Straßen, 45 km/h auf Hauptstraßen aus der Stadt hinaus.",
+    "b17a559e": "Platz suchen, parken und zum Bahnsteig gehen: wenige Minuten an einem kleinen Parkplatz neben der Station, zehn oder mehr an einem großen.",
+    "97771411": "Die meisten Park-and-Ride-Nutzer fahren einige Kilometer bis etwa 10 km zur Station; nur wenige fahren weiter, wenn eine nähere Station Parkplätze hat."
   }
 }

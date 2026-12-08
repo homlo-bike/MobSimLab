@@ -345,7 +345,9 @@
     "7cec7f07": "costo di costruzione: acquisto di terreni e immobili",
     "812b3bb1": "Risultati: spostamenti serviti male dal trasporto pubblico",
     "cdd1449a": "suggerimenti di linee",
-    "292f4b43": "simulazione stradale: attraversamenti con precedenza"
+    "292f4b43": "simulazione stradale: attraversamenti con precedenza",
+    "d44bd526": "pianificatore di viaggio: parcheggio di interscambio",
+    "352f88c9": "pianificatore di viaggio: bici più trasporto pubblico"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Ogni veicolo si ferma e passa a turno: il ritardo HCM agli stop in tutte le direzioni arriva a 10 s al livello di servizio A; gli incroci trafficati attendono di più.",
     "766a8e86": "Il conducente rallenta per vedere se qualcuno sta per salire sulle strisce; le persone che ci sono davvero si contano a parte (street.zebra_person_hold_s).",
     "5c70a370": "Attraversare una o due corsie, circa 7 m, a circa 1,2 m/s richiede circa 6 s. Con arrivi casuali, un autobus trova l’attraversamento occupato per una quota persone × durata / 3600 del tempo e attende allora in media mezza durata; le persone all’ora sono road.crossing_pedestrians_per_hour o il numero proprio dell’incrocio.",
-    "1eb3202f": "Gli orari delle linee stradali contano a parte l’attesa a ogni incrocio semaforizzato (street.junction_wait_signals_s), quindi questa quota di street.mixed_traffic_delay_share viene tolta dal loro ritardo nel traffico e i semafori non sono contati due volte. Il TCQSM attribuisce ai semafori gran parte del ritardo degli autobus nel traffico misto; il 40 % è un valore di pianificazione."
+    "1eb3202f": "Gli orari delle linee stradali contano a parte l’attesa a ogni incrocio semaforizzato (street.junction_wait_signals_s), quindi questa quota di street.mixed_traffic_delay_share viene tolta dal loro ritardo nel traffico e i semafori non sono contati due volte. Il TCQSM attribuisce ai semafori gran parte del ritardo degli autobus nel traffico misto; il 40 % è un valore di pianificazione.",
+    "6be53286": "Una sola velocità su ogni strada aperta alle auto, incroci e traffico compresi: circa 20 km/h in un centro città trafficato, 30 km/h sulle strade urbane, 45 km/h sulle strade principali fuori città.",
+    "b17a559e": "Trovare un posto, parcheggiare e raggiungere il binario a piedi: pochi minuti in un piccolo parcheggio accanto alla stazione, dieci o più in uno grande.",
+    "97771411": "La maggior parte di chi usa i parcheggi di interscambio guida da pochi chilometri a circa 10 km fino alla stazione; pochi vanno oltre quando una stazione più vicina ha un parcheggio."
   }
 }

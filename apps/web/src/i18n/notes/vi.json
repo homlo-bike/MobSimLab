@@ -345,7 +345,9 @@
     "7cec7f07": "chi phí xây dựng: mua đất và tài sản",
     "812b3bb1": "Kết quả: chuyến đi giao thông công cộng phục vụ kém",
     "cdd1449a": "gợi ý tuyến",
-    "292f4b43": "mô phỏng đường bộ: lối qua đường ưu tiên"
+    "292f4b43": "mô phỏng đường bộ: lối qua đường ưu tiên",
+    "d44bd526": "lập kế hoạch hành trình: gửi xe và đi tiếp",
+    "352f88c9": "lập kế hoạch hành trình: gửi xe đạp và đi tiếp"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Mọi xe đều dừng và đi lần lượt: trễ HCM ở nút dừng mọi hướng tới 10 s ở mức phục vụ A; nút đông xe chờ lâu hơn.",
     "766a8e86": "Tài xế giảm tốc để xem có ai sắp bước xuống vạch không; những người thực sự đang ở trên vạch được tính riêng (street.zebra_person_hold_s).",
     "5c70a370": "Băng qua một hoặc hai làn, khoảng 7 m, với khoảng 1,2 m/s mất khoảng 6 s. Khi người đến ngẫu nhiên, xe buýt gặp vạch bị chiếm trong tỉ lệ số người × thời lượng / 3600 của thời gian và khi đó chờ trung bình nửa thời lượng; số người mỗi giờ là road.crossing_pedestrians_per_hour hoặc số riêng của nút giao.",
-    "1eb3202f": "Biểu đồ chạy xe của tuyến đường bộ tính riêng thời gian chờ ở mỗi nút giao có đèn (street.junction_wait_signals_s), nên phần này của street.mixed_traffic_delay_share được trừ khỏi trễ giao thông của chúng và đèn không bị tính hai lần. TCQSM quy phần lớn trễ của xe buýt trong dòng xe hỗn hợp cho đèn tín hiệu; 40 % là giá trị quy hoạch."
+    "1eb3202f": "Biểu đồ chạy xe của tuyến đường bộ tính riêng thời gian chờ ở mỗi nút giao có đèn (street.junction_wait_signals_s), nên phần này của street.mixed_traffic_delay_share được trừ khỏi trễ giao thông của chúng và đèn không bị tính hai lần. TCQSM quy phần lớn trễ của xe buýt trong dòng xe hỗn hợp cho đèn tín hiệu; 40 % là giá trị quy hoạch.",
+    "6be53286": "Một tốc độ trên mọi đường cho ô tô đi, đã tính nút giao và giao thông: khoảng 20 km/h ở trung tâm đông đúc, 30 km/h trên đường đô thị, 45 km/h trên đường chính ra khỏi thành phố.",
+    "b17a559e": "Tìm chỗ, đỗ xe và đi bộ đến sân ga: vài phút ở bãi nhỏ cạnh ga, mười phút trở lên ở bãi lớn.",
+    "97771411": "Phần lớn người dùng gửi xe và đi tiếp lái xe từ vài km đến khoảng 10 km tới ga; ít người đi xa hơn khi ga gần hơn có chỗ đỗ."
   }
 }

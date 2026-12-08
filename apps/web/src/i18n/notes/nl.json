@@ -345,7 +345,9 @@
     "7cec7f07": "bouwkosten: aankoop van grond en vastgoed",
     "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
     "cdd1449a": "lijnvoorstellen",
-    "292f4b43": "wegsimulatie: zebrapaden met voorrang"
+    "292f4b43": "wegsimulatie: zebrapaden met voorrang",
+    "d44bd526": "reisplanner: P+R",
+    "352f88c9": "reisplanner: fiets en ov"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Elk voertuig stopt en rijdt om de beurt: de HCM-vertraging bij alle-richtingen-stops is tot 10 s bij kwaliteitsniveau A; drukke kruispunten wachten langer.",
     "766a8e86": "Een bestuurder remt af om te zien of iemand het zebrapad op wil; de mensen die er echt op lopen worden apart geteld (street.zebra_person_hold_s).",
     "5c70a370": "Eén of twee rijstroken oversteken, ongeveer 7 m, met ongeveer 1,2 m/s duurt ongeveer 6 s. Bij willekeurige aankomsten vindt een bus het zebrapad bezet gedurende een deel personen × duur / 3600 van de tijd en wacht dan gemiddeld een halve duur; de personen per uur zijn road.crossing_pedestrians_per_hour of het eigen getal van het kruispunt.",
-    "1eb3202f": "Dienstregelingen van straatlijnen tellen de wachttijd bij elk kruispunt met verkeerslichten apart (street.junction_wait_signals_s), dus dit deel van street.mixed_traffic_delay_share gaat uit hun vertraging in het verkeer en de lichten worden niet dubbel geteld. Het TCQSM schrijft een groot deel van de busvertraging in gemengd verkeer toe aan verkeerslichten; 40 % is een planningswaarde."
+    "1eb3202f": "Dienstregelingen van straatlijnen tellen de wachttijd bij elk kruispunt met verkeerslichten apart (street.junction_wait_signals_s), dus dit deel van street.mixed_traffic_delay_share gaat uit hun vertraging in het verkeer en de lichten worden niet dubbel geteld. Het TCQSM schrijft een groot deel van de busvertraging in gemengd verkeer toe aan verkeerslichten; 40 % is een planningswaarde.",
+    "6be53286": "Eén snelheid op elke straat die open is voor auto’s, kruispunten en verkeer inbegrepen: ongeveer 20 km/h in een druk stadscentrum, 30 km/h op stadsstraten, 45 km/h op hoofdwegen de stad uit.",
+    "b17a559e": "Een plek zoeken, parkeren en naar het perron lopen: een paar minuten bij een kleine parkeerplaats naast het station, tien of meer bij een grote.",
+    "97771411": "De meeste P+R-gebruikers rijden een paar kilometer tot ongeveer 10 km naar het station; weinigen rijden verder als een dichterbij station parkeerplaatsen heeft."
   }
 }

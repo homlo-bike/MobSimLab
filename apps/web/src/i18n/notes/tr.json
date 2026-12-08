@@ -345,7 +345,9 @@
     "7cec7f07": "inşaat maliyeti: arazi ve mülk satın alma",
     "812b3bb1": "Sonuçlar: toplu taşımanın kötü hizmet verdiği yolculuklar",
     "cdd1449a": "hat önerileri",
-    "292f4b43": "yol simülasyonu: öncelikli geçitler"
+    "292f4b43": "yol simülasyonu: öncelikli geçitler",
+    "d44bd526": "yolculuk planlayıcı: park et devam et",
+    "352f88c9": "yolculuk planlayıcı: bisiklet ve toplu taşıma"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Her araç durur ve sırayla geçer: HCM’ye göre her yönden dur kavşaklarında gecikme hizmet düzeyi A’da 10 s’ye kadardır; yoğun kavşaklarda daha uzun beklenir.",
     "766a8e86": "Sürücü, birinin geçide adım atıp atmayacağını görmek için yavaşlar; gerçekten geçitte olan kişiler ayrıca sayılır (street.zebra_person_hold_s).",
     "5c70a370": "Bir veya iki şeridi, yaklaşık 7 m’yi, yaklaşık 1,2 m/s ile geçmek yaklaşık 6 s sürer. İnsanlar rastgele gelirse otobüs geçidi zamanın kişi × süre / 3600 payında dolu bulur ve o zaman ortalama yarım süre bekler; saatteki kişi sayısı road.crossing_pedestrians_per_hour ya da kavşağın kendi sayısıdır.",
-    "1eb3202f": "Karayolu hatlarının tarifeleri her ışıklı kavşaktaki beklemeyi ayrıca sayar (street.junction_wait_signals_s); bu yüzden street.mixed_traffic_delay_share’in bu payı trafik gecikmelerinden çıkarılır ve ışıklar iki kez sayılmaz. TCQSM karma trafikteki otobüs gecikmesinin büyük bölümünü ışıklara bağlar; %40 bir planlama değeridir."
+    "1eb3202f": "Karayolu hatlarının tarifeleri her ışıklı kavşaktaki beklemeyi ayrıca sayar (street.junction_wait_signals_s); bu yüzden street.mixed_traffic_delay_share’in bu payı trafik gecikmelerinden çıkarılır ve ışıklar iki kez sayılmaz. TCQSM karma trafikteki otobüs gecikmesinin büyük bölümünü ışıklara bağlar; %40 bir planlama değeridir.",
+    "6be53286": "Otomobillere açık her sokakta tek hız, kavşaklar ve trafik dahil: kalabalık şehir merkezinde yaklaşık 20 km/sa, şehir sokaklarında 30 km/sa, şehir dışına çıkan ana yollarda 45 km/sa.",
+    "b17a559e": "Yer bulmak, park etmek ve perona yürümek: istasyon yanındaki küçük otoparkta birkaç dakika, büyük otoparkta on veya daha fazla.",
+    "97771411": "Park et devam et kullanıcılarının çoğu istasyona birkaç kilometreden yaklaşık 10 km'ye kadar araç sürer; daha yakın bir istasyonda otopark varsa daha uzağa gidenler azdır."
   }
 }

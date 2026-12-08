@@ -345,7 +345,9 @@
     "7cec7f07": "coût de construction : acquisition de terrains et de biens",
     "812b3bb1": "Résultats : déplacements mal desservis par les transports publics",
     "cdd1449a": "propositions de lignes",
-    "292f4b43": "simulation routière : passages prioritaires"
+    "292f4b43": "simulation routière : passages prioritaires",
+    "d44bd526": "planificateur d’itinéraires : parc relais",
+    "352f88c9": "planificateur d’itinéraires : vélo et transports en commun"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Chaque véhicule s’arrête et passe à son tour : le retard HCM aux stops toutes directions va jusqu’à 10 s au niveau de service A ; les carrefours chargés attendent plus.",
     "766a8e86": "Un conducteur ralentit pour voir si quelqu’un va s’engager sur le passage ; les personnes réellement dessus sont comptées à part (street.zebra_person_hold_s).",
     "5c70a370": "Traverser une ou deux voies, environ 7 m, à environ 1,2 m/s prend environ 6 s. Avec des arrivées aléatoires, un bus trouve le passage occupé une part personnes × durée / 3600 du temps et attend alors en moyenne une demi-durée ; les personnes par heure sont road.crossing_pedestrians_per_hour ou le nombre propre du carrefour.",
-    "1eb3202f": "Les horaires des lignes routières comptent à part l’attente à chaque carrefour à feux (street.junction_wait_signals_s) ; cette part de street.mixed_traffic_delay_share est donc retirée de leur retard dans la circulation et les feux ne sont pas comptés deux fois. Le TCQSM attribue une grande partie du retard des bus en circulation mixte aux feux ; 40 % est une valeur de planification."
+    "1eb3202f": "Les horaires des lignes routières comptent à part l’attente à chaque carrefour à feux (street.junction_wait_signals_s) ; cette part de street.mixed_traffic_delay_share est donc retirée de leur retard dans la circulation et les feux ne sont pas comptés deux fois. Le TCQSM attribue une grande partie du retard des bus en circulation mixte aux feux ; 40 % est une valeur de planification.",
+    "6be53286": "Une seule vitesse sur toute rue ouverte aux voitures, carrefours et trafic compris : environ 20 km/h dans un centre-ville animé, 30 km/h en rue urbaine, 45 km/h sur les grands axes sortant de la ville.",
+    "b17a559e": "Trouver une place, se garer et marcher jusqu’au quai : quelques minutes dans un petit parking à côté de la gare, dix ou plus dans un grand.",
+    "97771411": "La plupart des usagers des parcs relais roulent de quelques kilomètres à environ 10 km jusqu’à la gare ; peu vont plus loin quand une gare plus proche a un parking."
   }
 }

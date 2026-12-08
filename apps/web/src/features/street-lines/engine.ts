@@ -140,6 +140,7 @@ export const loadWalkEngine: WalkEngineLoader = async () => {
     const json = async <T>(method: string, ...args: unknown[]) =>
       JSON.parse(await away.call<string>(method, ...args)) as T;
     return {
+      setProfile: (profile) => away.call<void>("set_profile", profile),
       addOsm: (xml) => away.call<void>("add_osm", xml),
       setJunctions: (j) => away.call<void>("set_junctions", JSON.stringify(j)),
       build: () => away.call<void>("build"),
@@ -166,6 +167,7 @@ export const loadWalkEngine: WalkEngineLoader = async () => {
   const wasm = await initWasm();
   const w = new wasm.WalkAnalysis();
   return {
+    setProfile: (profile) => w.set_profile(profile),
     addOsm: (xml) => w.add_osm(xml),
     setJunctions: (j) => w.set_junctions(JSON.stringify(j)),
     build: () => w.build(),

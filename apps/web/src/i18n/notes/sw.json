@@ -345,7 +345,9 @@
     "7cec7f07": "gharama ya ujenzi: ununuzi wa ardhi na mali",
     "812b3bb1": "Matokeo: safari ambazo usafiri wa umma unazihudumia vibaya",
     "cdd1449a": "mapendekezo ya njia",
-    "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele"
+    "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele",
+    "d44bd526": "mpangaji wa safari: egesha na usafiri",
+    "352f88c9": "mpangaji wa safari: baiskeli na usafiri"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1242,6 +1244,9 @@
     "b46f880e": "Kila gari husimama na kupita kwa zamu: ucheleweshaji wa HCM kwenye kusimama pande zote ni hadi s 10 kwa kiwango cha huduma A; makutano yenye shughuli nyingi husubiri zaidi.",
     "766a8e86": "Dereva hupunguza mwendo kuona kama mtu anakaribia kukanyaga kivuko; watu walio juu yake kweli huhesabiwa kando (street.zebra_person_hold_s).",
     "5c70a370": "Kuvuka njia moja au mbili, takriban m 7, kwa takriban m/s 1.2 huchukua takriban s 6. Watu wakifika bila mpangilio, basi hukuta kivuko kimeshikwa kwa sehemu ya watu × muda / 3600 ya wakati na kisha husubiri wastani wa nusu ya muda huo; watu kwa saa ni road.crossing_pedestrians_per_hour au idadi ya makutano yenyewe.",
-    "1eb3202f": "Ratiba za njia za barabarani huhesabu kusubiri kwenye kila makutano yenye taa kando (street.junction_wait_signals_s), hivyo sehemu hii ya street.mixed_traffic_delay_share huondolewa katika ucheleweshaji wao wa msongamano na taa hazihesabiwi mara mbili. TCQSM huhusisha sehemu kubwa ya ucheleweshaji wa mabasi katika msongamano mchanganyiko na taa; 40 % ni thamani ya mipango."
+    "1eb3202f": "Ratiba za njia za barabarani huhesabu kusubiri kwenye kila makutano yenye taa kando (street.junction_wait_signals_s), hivyo sehemu hii ya street.mixed_traffic_delay_share huondolewa katika ucheleweshaji wao wa msongamano na taa hazihesabiwi mara mbili. TCQSM huhusisha sehemu kubwa ya ucheleweshaji wa mabasi katika msongamano mchanganyiko na taa; 40 % ni thamani ya mipango.",
+    "6be53286": "Kasi moja kwenye kila barabara iliyo wazi kwa magari, makutano na msongamano yakijumuishwa: karibu km 20/saa katikati ya mji yenye shughuli nyingi, km 30/saa kwenye mitaa ya mjini, km 45/saa kwenye barabara kuu za kutoka mjini.",
+    "b17a559e": "Kutafuta nafasi, kuegesha na kutembea hadi jukwaa: dakika chache kwenye maegesho madogo kando ya kituo, kumi au zaidi kwenye makubwa.",
+    "97771411": "Watumiaji wengi wa egesha na usafiri huendesha kilomita chache hadi karibu km 10 hadi kituoni; wachache huenda mbali zaidi kituo cha karibu kikiwa na maegesho."
   }
 }

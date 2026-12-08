@@ -3918,6 +3918,48 @@
    }
   },
   {
+   "id": "journey.park_ride.max_m",
+   "label": "Journey planner: longest drive along the streets to a park and ride station",
+   "group": "Demand",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     5000,
+     8000,
+     15000
+    ]
+   }
+  },
+  {
+   "id": "journey.park_ride.car_speed_kmh",
+   "label": "Journey planner: average driving speed to a park and ride station, junctions included",
+   "group": "Demand",
+   "unit": "km/h",
+   "kind": "number",
+   "values": {
+    "*": [
+     20,
+     30,
+     45
+    ]
+   }
+  },
+  {
+   "id": "journey.park_ride.parking_min",
+   "label": "Journey planner: minutes to park the car and walk to the platform at a park and ride station",
+   "group": "Demand",
+   "unit": "min",
+   "kind": "number",
+   "values": {
+    "*": [
+     2,
+     5,
+     10
+    ]
+   }
+  },
+  {
    "id": "drt.riders_per_request",
    "label": "Riders per booking",
    "group": "Demand",
