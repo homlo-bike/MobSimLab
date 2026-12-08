@@ -1,0 +1,124 @@
+import type { Guide } from "./types";
+
+/** The guide to the whole app in Dutch (see `en.ts`). */
+export const guideNl: Guide = [
+  {
+    id: "start",
+    title: "Aan de slag",
+    body: [
+      "Met MobSimLab plan je openbaar vervoer op een echte kaart: teken bus-, tram-, metro- en spoorlijnen, test of ze op tijd rijden en schat in wat ze kosten en wat ze opleveren.",
+      "De **projectenpagina** toont de projecten die je kunt openen. **Nieuw project** vraagt om een naam, het gebied, waarmee je begint (een leeg netwerk of een kopie van een ander project) en de vervoerwijzen die je wilt gebruiken; daarna opent het project op **Maken**. Open het menu van een project (de knop ⋯, een rechtsklik of lang indrukken op een telefoon) om het een andere naam te geven, te delen, de toegang te beheren, te dupliceren, te archiveren of te verwijderen, of om **Opslaan als .mslab-bestand** te kiezen: dat bevat het hele project, zodat je een kopie kunt bewaren of het naar een andere MobSimLab kunt verhuizen.",
+      "Eigenaren en bewerkers wijzigen een project; commentatoren voegen opmerkingen toe; kijkers kijken alleen. Je rol in elk project staat op de kaart van het project.",
+    ],
+  },
+  {
+    id: "top-bar",
+    title: "De bovenbalk",
+    body: [
+      "**MSL** brengt je terug naar de projectenpagina (op een telefoon doet de terugpijl dat). Ernaast staat de naam van het project: mag je het project wijzigen, klik dan op de naam om die te wijzigen, druk op Enter of klik elders om de nieuwe naam te bewaren, of op Escape om hem te laten zoals hij was.",
+      "Het symbool na de naam zegt of je werk is opgeslagen. Alles wordt kort na elke wijziging opgeslagen; er is geen knop Opslaan. Een **groen vinkje** betekent opgeslagen, **grijze pijlen** betekenen bezig met opslaan, een **gele waarschuwing** betekent dat de verbinding is weggevallen en je wijzigingen op dit apparaat blijven staan terwijl MobSimLab het blijft proberen, en een **rode fout** betekent dat de server de wijziging heeft geweigerd: klik erop om het opnieuw te proberen. Wijs het symbool aan om de details te lezen.",
+      "Dan volgen de tabbladen: **Simulator**, **Maken**, **Schema**, **GIS**, **Tabellen** en **Voorkeuren**, plus een tabblad voor elke plug-in die het project gebruikt. Op een telefoon staan ze onderaan het scherm.",
+      "Rechts staan **Ongedaan maken** en **Opnieuw** (ook ⌘Z of Ctrl+Z, en ⌘⇧Z of Ctrl+Y), de **bel** met de controles van elke vervoerwijze en je afbeelding, die je menu opent.",
+    ],
+  },
+  {
+    id: "menu",
+    title: "Je menu",
+    body: [
+      "Klik rechtsboven op je afbeelding. Je afbeelding komt uit de aanmelding van je organisatie (bijvoorbeeld Authentik); als je die daar wijzigt, toont MobSimLab de nieuwe binnen een uur of bij je volgende aanmelding. Zonder afbeelding zie je je initialen.",
+      "**Gebruikersinstellingen** toont je naam, e-mailadres en rol uit je aanmelding, en je taal. Het tabblad **App-instellingen** daarin bevat het thema (licht, donker of dat van het apparaat), grotere aanraakdoelen, minder beweging en bestaande spoorwegen op de kaart. Instellingen worden in je account opgeslagen en volgen je dus naar andere apparaten.",
+      "**Verbonden agents** toont de AI-apps die je hebt gekoppeld. Eigenaren en beheerders zien ook **Beheerinstellingen**: gebruikers, aanmeldregels en het auditlogboek.",
+      "**Handleiding** opent deze tekst, **Rondleiding volgen** (in een project) wijst om de beurt elk deel van het scherm aan, en **Over MobSimLab** toont de versie, de licentie en links naar de broncode en de documentatie.",
+    ],
+  },
+  {
+    id: "map",
+    title: "De kaart",
+    body: [
+      "Sleep om te verschuiven, scrol of knijp om te zoomen, en sleep met rechts of met twee vingers om te draaien en te kantelen. Het **zoekvak** vindt een plaats, straat, station of adres.",
+      "De knop **Lagen** toont elke laag die de kaart kan tonen: de sporen, stations, lijnen, bushaltes, depots, straatopstellingen en regio’s van het project, de lagen van het geopende gereedschap, hulplagen (gebouwen bij het netwerk, straten die door lijnen worden gebruikt) en beeldmateriaal. De bovenste laag wordt bovenaan getekend: sleep een laag aan zijn handvat om de volgorde te wijzigen, zet hem aan of uit en open zijn instellingen voor de dekking (en bij beeldmateriaal een mengmodus zoals vermenigvuldigen voor een reliëfschaduw). Daaronder werkt de groep basiskaarten op dezelfde manier, altijd onder de lagen: de OpenFreeMap-kaart (de stijl kies je in de instellingen), de plaats- en straatnamen en elk luchtfoto- of satellietbeeld. Zet er zoveel aan als je nodig hebt en sorteer ze, bijvoorbeeld luchtfoto’s onder de kaart met de namen bovenop.",
+    ],
+  },
+  {
+    id: "street-lines",
+    title: "Maken: wegroutes",
+    body: [
+      "Kies in **Maken** de **Wegroute** om bus-, BRT-, trolleybus- en intercitybuslijnen op de straten te tekenen. Zoom in tot straatniveau; de straten laden vanzelf als je de kaart verschuift.",
+      "Kies de vervoerwijze en geef de lijn een naam, klik dan op de kaart om haltes te plaatsen: de route volgt de straten die het voertuig mag gebruiken, van halte naar halte. Sleep een halte om hem te verplaatsen. Het paneel toont de lengte, rijtijd, frequentie, dienstregeling en stalling van de lijn en somt problemen op.",
+      "**Stallingen** hoort bij het gereedschap Wegroute: plaats een stalling en leg de parkeerplaatsen en gebouwen aan; lijnen beginnen en eindigen hun dag daar.",
+    ],
+  },
+  {
+    id: "railways",
+    title: "Maken: spoorwegen",
+    body: [
+      "Kies **Spoorroute** om tram-, lightrail-, metro-, voorstads-, regionale, intercity- en hogesnelheidsspoorlijnen op schaal te ontwerpen: stations, sporen, wissels en kruisingen.",
+      "Kies eerst de vervoerwijze: spoorwijdte, spoorafstand, boogstralen, hellingen, snelheden en perrons volgen daaruit. Teken stations, dan sporen ertussen, en voeg wissels toe waar lijnen samenkomen. De editor toetst de tekening tijdens het werken aan de ontwerpregels van de vervoerwijze en toont hoogtes en hellingen langs het spoor.",
+      "Dienstlijnen rijden over de sporen: geef elk zijn haltes, trein en frequentie, en kies dan **Dienstregeling publiceren**. Gepubliceerde lijnen zijn wat de Simulator, het Schema en de Tabellen lezen.",
+      "Andere gereedschappen van de plug-ins van het project, zoals kabelbanen, veerboten of bakfietsen, verschijnen naast Wegroute en Spoorroute.",
+    ],
+  },
+  {
+    id: "simulator",
+    title: "Simulator",
+    body: [
+      "**Systeem testen** laat de lijnen van het project rijden voor een periode naar keuze (ochtendspits, middag, avondspits, avond of andere tijden) en vertelt je of de spoorlijnen op de sporen passen, of treinen en bussen op tijd rijden, of kleine vertragingen uitdoven, hoeveel treinen elke lijn zou kunnen vervoeren en of iedereen past. Bekijk de herhaling op de kaart.",
+      "**Reistijd A → B** plant deur-tot-deurreizen over je netwerk: klik op A, dan op B, en kies **Vertrek om** of **Aankomst voor**.",
+      "De **Wegsimulatie** laat je wegroutes in het verkeer rijden, met auto's en verkeerslichten, vanuit hun stallingen en terug, op de server. **Jaren** draait één typische dag van elk dagtype en telt ze op over de gekozen jaren of data.",
+      "Runs worden met het project opgeslagen, zodat anderen ze kunnen openen.",
+    ],
+  },
+  {
+    id: "schematic",
+    title: "Schema",
+    body: [
+      "Het tabblad **Schema** tekent alle lijnen van het project als een vervoerkaart, met rechte stukken en stukken van 45° en gedeelde stations als overstappunten, en elke lijn apart als stripkaart. Haltes van verschillende lijnen met dezelfde naam dicht bij elkaar zijn één station. Exporteer de kaarten als afbeeldingen en teken tariefzones op de netwerkkaart voor zonale tarieven.",
+    ],
+  },
+  {
+    id: "gis",
+    title: "GIS",
+    body: [
+      "**Straten**: tik op een straat om die zelf in te richten, stuk voor stuk (busbanen, tramsporen, afgesloten voor auto's), waar OpenStreetMap het mis heeft of om een wijziging te testen. Je inrichting wordt gebruikt door de lijngereedschappen en de wegsimulatie. Dezelfde weergave meet het **loopbereik** rond de haltes, de **halteafstand** langs elke lijn en de **geluidskaart**.",
+      "**Gebieden**: teken of importeer gebieden en voer in wat je ervan weet (bevolking, banen, grondwaarde); dat gaat voor op open gegevens. **Vraagzones** zijn de zones van het vraagmodel.",
+      "**Bevolking** importeert WorldPop of GHSL, of je eigen bestanden, en kiest de laag die het project gebruikt. **Kaartgegevens** bewaart een kopie van OpenStreetMap en van de terreinhoogtes bij het project, zodat de gereedschappen sneller zijn en iedereen dezelfde gegevens ziet.",
+    ],
+  },
+  {
+    id: "tables",
+    title: "Tabellen",
+    body: [
+      "Het tabblad **Tabellen** opent met de samenvatting van het netwerk, de hoeveelheden infrastructuur, en dienst en vloot. Daarna komen de **kostentabellen** (bouwkosten en jaarlijkse exploitatiekosten, laag, midden en hoog), de **batentabellen** (reizigers, bbp, grondwaarde, belastinginkomsten en toegang tot banen en voorzieningen), het **vraagmodel**, de **reizigersopbrengsten** en de **beoordeling**, die kosten en baten jaar na jaar afweegt, met gevoeligheidstests en een multicriteria-analyse.",
+      "De cijfers zijn beredeneerde schattingen om het project in perspectief te zetten, geen begroting of voorspelling. Elke waarde erachter kan voor het project worden gewijzigd, met de bron ernaast.",
+    ],
+  },
+  {
+    id: "preferences",
+    title: "Voorkeuren",
+    body: [
+      "Het tabblad **Voorkeuren** bevat wat voor het hele project geldt: beschrijving en gebied, de valuta, de rijtijd in het verkeer, ontwerpregels per vervoerwijze, voertuigen (de cataloguvoertuigen die het project gebruikt, je eigen voertuigen en de vloot), de kalender en de jaren, de waarden van het vraagmodel en de plug-ins die het project gebruikt. Wijzigingen daar gelden overal waar de waarde wordt gebruikt; **Waarde van de bibliotheek gebruiken** zet een waarde terug.",
+    ],
+  },
+  {
+    id: "checks",
+    title: "Controles en opmerkingen",
+    body: [
+      "De **bel** toont de controles van elke vervoerwijze, fouten eerst, met de lijnen, spoorwegen en stallingen waar ze over gaan. Kies er een om ernaartoe te gaan.",
+      "Commentatoren, bewerkers en eigenaren kunnen opmerkingen achterlaten op de kaart en bij tekeningen; de bel meldt ook nieuwe opmerkingen in je projecten.",
+    ],
+  },
+  {
+    id: "agents",
+    title: "AI-agents",
+    body: [
+      "Koppel Claude of een andere app die het Model Context Protocol (MCP) spreekt via **Verbonden agents** in je menu, en vraag om scenario's voor haltes en lijnen te bouwen, ze te toetsen aan de loopregel, te verbeteren en te vergelijken. De agent gebruikt je eigen AI-account; MobSimLab draait of betaalt nooit een AI-model. Je kunt zien wat een agent heeft gedaan en hem op elk moment loskoppelen.",
+    ],
+  },
+  {
+    id: "more",
+    title: "Meer hulp",
+    body: [
+      "De volledige documentatie, met elke waarde en methode, is gekoppeld vanuit **Over MobSimLab** in je menu. Werkt iets niet zoals beschreven, dan vind je daar ook **Probleem melden**.",
+    ],
+  },
+];
