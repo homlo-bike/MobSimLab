@@ -5264,198 +5264,6 @@ impl<'a> Planner<'a> {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_storage_track_holds_trains_by_their_length() {
-        // A 400 m track (395 m less the stop margin, one 10 m gap more): one 179 m intercity train
-        // and two 71 m units, or five units, not one train of whichever line came first (Syria N1).
-        let st = Stack {
-            track: 0,
-            room_m: 405.0,
-            max_trains: usize::MAX,
-            now: Vec::new(),
-            morning: Vec::new(),
-            layover: false,
-            stays: Vec::new(),
-            dead_end: false,
-        };
-        let len = |v: usize| if v == 0 { 189.0 } else { 81.0 };
-        assert!(st.fits(&[0], &len, 81.0));
-        assert!(st.fits(&[0, 1], &len, 81.0));
-        assert!(!st.fits(&[0, 1, 2], &len, 81.0));
-        assert!(!st.fits(&[0, 1], &len, 189.0));
-        assert!(st.fits(&[1, 2, 3, 4], &len, 81.0));
-        // A track other trains run over holds one train.
-        let shared = Stack {
-            max_trains: 1,
-            ..st.clone()
-        };
-        assert!(shared.fits(&[], &len, 81.0));
-        assert!(!shared.fits(&[1], &len, 81.0));
-        // In time: room once the long train has left.
-        let mut busy = st.clone();
-        busy.stays = vec![
-            (0, 0.0, 3600.0),
-            (1, 0.0, f64::INFINITY),
-            (2, 0.0, f64::INFINITY),
-        ];
-        assert!(!busy.room_during(0.0, 7200.0, &len, 189.0));
-        assert!(busy.room_during(3600.0, 7200.0, &len, 189.0));
-    }
-
-    #[test]
-    fn a_trip_that_reverses_on_the_way_is_split_into_its_parts_in_running_order() {
-        let trip = |dir: u8, dep: f64, pred: Option<usize>, succ: Option<usize>| Trip {
-            line: 4,
-            dir,
-            extra_s: 30.0,
-            dep,
-            arr: dep + 1000.0,
-            name: format!("L-{dir}"),
-            pred,
-            succ,
-            turn_s: None,
-        };
-        // Out at 0, back at 2000; parts of 600 s and 340 s out, 610 s and 330 s back, 60 s to reverse.
-        let whole = [
-            trip(0, 0.0, None, Some(11)),
-            trip(1, 2000.0, Some(10), None),
-        ];
-        let t_part = [[600.0, 610.0], [340.0, 330.0]];
-        let start = [[0.0, 390.0], [660.0, 0.0]];
-        let parts = split_into_parts(&whole, 10, 4, &t_part, &start, 60.0);
-        let got: Vec<_> = parts
-            .iter()
-            .map(|t| {
-                (
-                    t.name.as_str(),
-                    t.line,
-                    t.dep,
-                    t.arr,
-                    t.pred,
-                    t.succ,
-                    t.turn_s,
-                )
-            })
-            .collect();
-        assert_eq!(
-            got,
-            [
-                ("L-0~1", 4, 0.0, 600.0, None, Some(11), None),
-                ("L-0~2", 5, 660.0, 1030.0, Some(10), Some(12), Some(60.0)),
-                ("L-1~1", 5, 2000.0, 2330.0, Some(11), Some(13), None),
-                ("L-1~2", 4, 2390.0, 3030.0, Some(12), None, Some(60.0)),
-            ]
-        );
-        assert_eq!(parts[0].extra_s, 0.0);
-        assert_eq!(parts[1].extra_s, 30.0);
-    }
-
-    #[test]
-    fn the_pattern_keeps_the_two_directions_apart_where_they_share_track() {
-        // Without the check, the best offset puts the two directions in the junction together.
-        let free = periodic_pattern(
-            600.0,
-            &[0.0],
-            0.0,
-            1500.0,
-            1500.0,
-            240.0,
-            120.0,
-            [false; 2],
-            &|_, _| false,
-        );
-        let meets = move |off: f64, _e: f64| (off - free.offset_s).rem_euclid(600.0) < 120.0;
-        let p = periodic_pattern(
-            600.0,
-            &[0.0],
-            0.0,
-            1500.0,
-            1500.0,
-            240.0,
-            120.0,
-            [false; 2],
-            &meets,
-        );
-        assert!(!meets(p.offset_s, p.extra_s), "{p:?}");
-    }
-
-    #[test]
-    fn a_kept_profile_moved_on_by_longer_dwells_matches_one_worked_out_for_them() {
-        // Profiles are kept once per path and stops; a wait at a stop only moves the times on.
-        let train = crate::examples::metro_train();
-        let segs = [rail_dynamics::Segment {
-            length_m: 6000.0,
-            speed_mps: 22.0,
-            gradient: 0.0,
-        }];
-        let opt = rail_dynamics::RunOptions {
-            start_speed_mps: 0.0,
-            stop_at_end: true,
-            step_m: 1.0,
-        };
-        let stops = |a: f64, b: f64| {
-            [
-                Stop {
-                    position_m: 2000.4,
-                    dwell_s: a,
-                },
-                Stop {
-                    position_m: 4000.6,
-                    dwell_s: b,
-                },
-            ]
-        };
-        let had = rail_dynamics::run(&train, &segs, &stops(30.0, 30.0), &opt).unwrap();
-        let want = rail_dynamics::run(&train, &segs, &stops(150.0, 60.0), &opt).unwrap();
-        let got = with_dwells(had, &[30.0, 30.0], 0.0, &stops(150.0, 60.0));
-        for (g, w) in got.stops.iter().zip(&want.stops) {
-            assert!(
-                (g.0 - w.0).abs() < 1e-6 && (g.1 - w.1).abs() < 1e-6,
-                "{g:?} {w:?}"
-            );
-        }
-        for k in 0..want.arrive_s.len() {
-            assert!(
-                (got.arrive_s[k] - want.arrive_s[k]).abs() < 1e-6,
-                "arrive at {k}"
-            );
-            assert!(
-                (got.depart_s[k] - want.depart_s[k]).abs() < 1e-6,
-                "depart at {k}"
-            );
-        }
-    }
-
-    #[test]
-    fn at_a_one_platform_terminal_a_train_leaves_before_the_next_comes_in() {
-        // Headway 420 s, turn-back 180 s: with two platforms the fewest trains can leave a train
-        // waiting almost a whole headway; with one, it must be gone 90 s before the next arrives.
-        let run = |one: [bool; 2]| {
-            periodic_pattern(
-                420.0,
-                &[],
-                0.0,
-                4229.0,
-                4233.0,
-                180.0,
-                90.0,
-                one,
-                &|_, _| false,
-            )
-        };
-        let layover = |a: f64| (-(a + 180.0)).rem_euclid(420.0) + 180.0;
-        let far = |p: Pattern| 4229.0 + p.extra_s / 2.0 - p.offset_s;
-        let home = |p: Pattern| p.offset_s + 4233.0 + p.extra_s / 2.0;
-        let p = run([true, true]);
-        assert!(layover(far(p)) <= 420.0 - 90.0 + 1e-6, "{p:?}");
-        assert!(layover(home(p)) <= 420.0 - 90.0 + 1e-6, "{p:?}");
-    }
-}
-
 /// Most plans the repair step tries (each is a whole day's placing).
 const REPAIR_TRIES: usize = 3;
 
@@ -5646,4 +5454,196 @@ fn without_trips(
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_storage_track_holds_trains_by_their_length() {
+        // A 400 m track (395 m less the stop margin, one 10 m gap more): one 179 m intercity train
+        // and two 71 m units, or five units, not one train of whichever line came first (Syria N1).
+        let st = Stack {
+            track: 0,
+            room_m: 405.0,
+            max_trains: usize::MAX,
+            now: Vec::new(),
+            morning: Vec::new(),
+            layover: false,
+            stays: Vec::new(),
+            dead_end: false,
+        };
+        let len = |v: usize| if v == 0 { 189.0 } else { 81.0 };
+        assert!(st.fits(&[0], &len, 81.0));
+        assert!(st.fits(&[0, 1], &len, 81.0));
+        assert!(!st.fits(&[0, 1, 2], &len, 81.0));
+        assert!(!st.fits(&[0, 1], &len, 189.0));
+        assert!(st.fits(&[1, 2, 3, 4], &len, 81.0));
+        // A track other trains run over holds one train.
+        let shared = Stack {
+            max_trains: 1,
+            ..st.clone()
+        };
+        assert!(shared.fits(&[], &len, 81.0));
+        assert!(!shared.fits(&[1], &len, 81.0));
+        // In time: room once the long train has left.
+        let mut busy = st.clone();
+        busy.stays = vec![
+            (0, 0.0, 3600.0),
+            (1, 0.0, f64::INFINITY),
+            (2, 0.0, f64::INFINITY),
+        ];
+        assert!(!busy.room_during(0.0, 7200.0, &len, 189.0));
+        assert!(busy.room_during(3600.0, 7200.0, &len, 189.0));
+    }
+
+    #[test]
+    fn a_trip_that_reverses_on_the_way_is_split_into_its_parts_in_running_order() {
+        let trip = |dir: u8, dep: f64, pred: Option<usize>, succ: Option<usize>| Trip {
+            line: 4,
+            dir,
+            extra_s: 30.0,
+            dep,
+            arr: dep + 1000.0,
+            name: format!("L-{dir}"),
+            pred,
+            succ,
+            turn_s: None,
+        };
+        // Out at 0, back at 2000; parts of 600 s and 340 s out, 610 s and 330 s back, 60 s to reverse.
+        let whole = [
+            trip(0, 0.0, None, Some(11)),
+            trip(1, 2000.0, Some(10), None),
+        ];
+        let t_part = [[600.0, 610.0], [340.0, 330.0]];
+        let start = [[0.0, 390.0], [660.0, 0.0]];
+        let parts = split_into_parts(&whole, 10, 4, &t_part, &start, 60.0);
+        let got: Vec<_> = parts
+            .iter()
+            .map(|t| {
+                (
+                    t.name.as_str(),
+                    t.line,
+                    t.dep,
+                    t.arr,
+                    t.pred,
+                    t.succ,
+                    t.turn_s,
+                )
+            })
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("L-0~1", 4, 0.0, 600.0, None, Some(11), None),
+                ("L-0~2", 5, 660.0, 1030.0, Some(10), Some(12), Some(60.0)),
+                ("L-1~1", 5, 2000.0, 2330.0, Some(11), Some(13), None),
+                ("L-1~2", 4, 2390.0, 3030.0, Some(12), None, Some(60.0)),
+            ]
+        );
+        assert_eq!(parts[0].extra_s, 0.0);
+        assert_eq!(parts[1].extra_s, 30.0);
+    }
+
+    #[test]
+    fn the_pattern_keeps_the_two_directions_apart_where_they_share_track() {
+        // Without the check, the best offset puts the two directions in the junction together.
+        let free = periodic_pattern(
+            600.0,
+            &[0.0],
+            0.0,
+            1500.0,
+            1500.0,
+            240.0,
+            120.0,
+            [false; 2],
+            &|_, _| false,
+        );
+        let meets = move |off: f64, _e: f64| (off - free.offset_s).rem_euclid(600.0) < 120.0;
+        let p = periodic_pattern(
+            600.0,
+            &[0.0],
+            0.0,
+            1500.0,
+            1500.0,
+            240.0,
+            120.0,
+            [false; 2],
+            &meets,
+        );
+        assert!(!meets(p.offset_s, p.extra_s), "{p:?}");
+    }
+
+    #[test]
+    fn a_kept_profile_moved_on_by_longer_dwells_matches_one_worked_out_for_them() {
+        // Profiles are kept once per path and stops; a wait at a stop only moves the times on.
+        let train = crate::examples::metro_train();
+        let segs = [rail_dynamics::Segment {
+            length_m: 6000.0,
+            speed_mps: 22.0,
+            gradient: 0.0,
+        }];
+        let opt = rail_dynamics::RunOptions {
+            start_speed_mps: 0.0,
+            stop_at_end: true,
+            step_m: 1.0,
+        };
+        let stops = |a: f64, b: f64| {
+            [
+                Stop {
+                    position_m: 2000.4,
+                    dwell_s: a,
+                },
+                Stop {
+                    position_m: 4000.6,
+                    dwell_s: b,
+                },
+            ]
+        };
+        let had = rail_dynamics::run(&train, &segs, &stops(30.0, 30.0), &opt).unwrap();
+        let want = rail_dynamics::run(&train, &segs, &stops(150.0, 60.0), &opt).unwrap();
+        let got = with_dwells(had, &[30.0, 30.0], 0.0, &stops(150.0, 60.0));
+        for (g, w) in got.stops.iter().zip(&want.stops) {
+            assert!(
+                (g.0 - w.0).abs() < 1e-6 && (g.1 - w.1).abs() < 1e-6,
+                "{g:?} {w:?}"
+            );
+        }
+        for k in 0..want.arrive_s.len() {
+            assert!(
+                (got.arrive_s[k] - want.arrive_s[k]).abs() < 1e-6,
+                "arrive at {k}"
+            );
+            assert!(
+                (got.depart_s[k] - want.depart_s[k]).abs() < 1e-6,
+                "depart at {k}"
+            );
+        }
+    }
+
+    #[test]
+    fn at_a_one_platform_terminal_a_train_leaves_before_the_next_comes_in() {
+        // Headway 420 s, turn-back 180 s: with two platforms the fewest trains can leave a train
+        // waiting almost a whole headway; with one, it must be gone 90 s before the next arrives.
+        let run = |one: [bool; 2]| {
+            periodic_pattern(
+                420.0,
+                &[],
+                0.0,
+                4229.0,
+                4233.0,
+                180.0,
+                90.0,
+                one,
+                &|_, _| false,
+            )
+        };
+        let layover = |a: f64| (-(a + 180.0)).rem_euclid(420.0) + 180.0;
+        let far = |p: Pattern| 4229.0 + p.extra_s / 2.0 - p.offset_s;
+        let home = |p: Pattern| p.offset_s + 4233.0 + p.extra_s / 2.0;
+        let p = run([true, true]);
+        assert!(layover(far(p)) <= 420.0 - 90.0 + 1e-6, "{p:?}");
+        assert!(layover(home(p)) <= 420.0 - 90.0 + 1e-6, "{p:?}");
+    }
 }
