@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildInThread, projectRunsBuilt } from "../src/simulation/project-runs";
+import { calendarParams, calendarPlan } from "../src/simulation/calendar";
 import { roadScenario, roadParams } from "../src/simulation/road";
 /** Purpose: the files of a .mslab project (a zip), by name. */
 function unzip(file: string): Map<string, Buffer> {
@@ -231,5 +232,54 @@ describe.skipIf(!projectRunsBuilt())(
       const heights = (xs: string[]) => xs.filter((c) => c === "heights").length;
       expect(heights(calls)).toBe(heights(once));
     }, 240_000);
+  },
+);
+
+type Calendar = {
+  network: { kind: string; topology: string; lines: string } | null;
+  params: unknown;
+  plan: { mode: string; periods: { label: string }[] };
+  cannotRun: string[];
+  missing: string[];
+  problem: string | null;
+};
+
+describe.skipIf(!projectRunsBuilt())(
+  "a project's calendar run built on the server, as the Simulator tab builds it",
+  () => {
+    const data = (calls: string[]) => async (name: string, args: unknown[]) =>
+      name === "appraisal" ? { grid: null } : benefitData(calls)(name, args);
+
+    it("runs the drawn railway and counts the Tables tab's day figures over the simulation years", async () => {
+      const r = await buildInThread<Calendar>(
+        "calendarRun",
+        [exampleDocs(), [], null, null, { mode: "years" }],
+        data([]),
+      );
+      expect(r.problem).toBeNull();
+      expect(r.network?.kind).toBe("files");
+      expect(JSON.parse(r.network!.lines).service_lines.length).toBeGreaterThan(0);
+      expect(r.missing).toEqual([]);
+      expect(r.plan.mode).toBe("years");
+      expect(r.plan.periods.length).toBeGreaterThan(0);
+      expect(calendarPlan.safeParse(r.plan).success).toBe(true);
+      expect(calendarParams.safeParse(r.params).success).toBe(true);
+    }, 300_000);
+
+    it("runs one date, and refuses a row of more dates than the page takes", async () => {
+      const one = await buildInThread<Calendar>(
+        "calendarRun",
+        [exampleDocs(), [], null, null, { mode: "date", date: "2027-03-15" }],
+        data([]),
+      );
+      expect(one.plan.periods).toHaveLength(1);
+      expect(calendarPlan.safeParse(one.plan).success).toBe(true);
+      const many = await buildInThread<Calendar>(
+        "calendarRun",
+        [exampleDocs(), [], null, null, { mode: "days", from: "2027-01-01", to: "2028-12-31" }],
+        data([]),
+      );
+      expect(many.problem).toContain("at most 366 dates");
+    }, 300_000);
   },
 );

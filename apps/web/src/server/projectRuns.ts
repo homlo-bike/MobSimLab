@@ -14,6 +14,33 @@ import { initSync as initDepot, analyse_depot } from "../wasm/depot-layout/depot
 import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
 import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
 import { initSync as initEnergy } from "../wasm/energy/energy_wasm.js";
+import { buildDrawnNetwork, type DrawnNetwork, drawnProblem } from "../features/capacity/drawn";
+import { projectRunSettings } from "../features/capacity/projectSettings";
+import {
+  buildPlan,
+  type CalendarPlan,
+  dayFigures,
+  FIGURES,
+  MAX_DAYS,
+  periodsFor,
+  type RunMode,
+  weatherPeriods,
+} from "../features/calendar-run/model";
+import {
+  hvacFullKwhFromService,
+  hvacFullKwhPerDay,
+  libValue,
+  switchKwhPerFrostDay,
+  weatherPlan,
+  weatherSettings,
+} from "../features/calendar-run/weather";
+import { weekdayServiceHours } from "../features/costs/model";
+import { buildWithTerrain } from "../features/railways/terrainTiles";
+import { dayShares } from "../features/timetables/feed";
+import { dayEngineLines, type DayPublications, publishOptionsFrom } from "../features/timetables/railPublish";
+import { DAY_TYPES, simulationYearsFrom } from "../workspace/calendar";
+import { climateFrom } from "../workspace/climate";
+import { networkPolylines, weightedClimates } from "../workspace/climateZones";
 import type { AppraisalFacts } from "../features/appraisal/inputs";
 import { energyInputs } from "../features/energy/EnergySection";
 import { loadWasmEnergy } from "../features/energy/engine";
@@ -725,4 +752,184 @@ export async function networkTables(
     } else notes.push("the energy plugin is off for the project: no energy section");
     return { facts, quantities: q, riders: benefits.riders, energy, grid, benefits, notes };
   });
+}
+
+/** What a calendar run asks for, as the Simulator tab's calendar run form has it. */
+export interface CalendarRunAsk {
+  /** Many years (the simulation years of Project preferences), one date, or every date from `from` to `to`. */
+  mode: RunMode;
+  /** The date of a one-date run (YYYY-MM-DD). */
+  date?: string;
+  /** The first and last date of a row of dates. */
+  from?: string;
+  to?: string;
+}
+
+/** What the build gives back: the run as the Simulator tab starts it, and what it could not include. */
+export interface CalendarRunBuilt {
+  /** The drawn railway and its service lines, or null when the project has no rail service to run. */
+  network: { kind: "files"; topology: string; topologyName: string; lines: string; linesName: string } | null;
+  params: Record<string, unknown>;
+  plan: CalendarPlan;
+  /** Railway lines the timetable planner cannot run on a weekday, each with why. */
+  cannotRun: string[];
+  /** Day figures the Tables tab could not work out (they stay empty in the run). */
+  missing: string[];
+  /** Why the run cannot start, when it cannot (no periods, too many dates, a railway drawing with errors). */
+  problem: string | null;
+  /** What the Tables tab's figures left out. */
+  notes: string[];
+}
+
+/**
+ * Purpose: a calendar run of the project as the Simulator tab's calendar run starts it: the Tables tab's figures
+ * (cost estimate, riders, energy) worked out from the saved data, each day type's rail service published, the
+ * day counts of the project calendar with the climate's weather variants, and the drawn railway with its terrain
+ * heights for the worker's rail runs.
+ * Inputs: as `networkTables`, with what to run. Output: the run's network, settings and plan, ready for the API.
+ * Throws when the engines were not loaded.
+ */
+export async function calendarRun(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  demandRun: DemandRunIn | null,
+  ask: CalendarRunAsk,
+  api: CostApi & BenefitsApi,
+): Promise<CalendarRunBuilt> {
+  const tables = await networkTables(docs, plugins, areaCountry, demandRun, api);
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const values = prefs?.values;
+  const railway = (docs.railway ?? null) as Network | null;
+  const streetLines = streetLinesOf(docs);
+  const notes = [...tables.notes, ...tables.benefits.notes, ...tables.benefits.costs.notes];
+  const today = new Date();
+  setProjectRailRules({
+    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
+    switchChoice: switchChoiceFrom(prefs),
+  });
+  try {
+    return await inProject(prefs, docs.fleet, plugins, async () => {
+      const cal = calendarFrom(prefs);
+      const heights = (points: LonLat[]) => api.heights(points);
+
+      // Each day type's rail service, as the panel publishes it for the day shares and the heating and cooling.
+      const publications: DayPublications = {};
+      const lines = railway
+        ? DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const)
+        : [];
+      if (railway?.tracks.length && lines.some(([, l]) => l.length)) {
+        const engine = await loadRailEngine();
+        try {
+          await buildWithTerrain(engine, railway, heights);
+          const options = publishOptionsFrom(values);
+          for (const [day, dayLines] of lines)
+            if (dayLines.length) publications[day] = engine.publishLines(dayLines, day, options);
+        } catch (e) {
+          notes.push(`the railway's day types could not be planned (${errorText(e)})`);
+        } finally {
+          engine.dispose();
+        }
+      }
+      const shares = dayShares(railway, streetLines, cal, publications);
+      const figures = dayFigures(
+        { estimate: tables.benefits.costs.estimate, riders: tables.riders, energy: tables.energy },
+        values,
+        shares,
+      );
+      const missing = FIGURES.filter((f) => figures.days.weekday[f] === null);
+
+      // The periods with the weather of the project's climate, as the panel works them out.
+      const climates = weightedClimates(climateFrom(prefs), networkPolylines(railway, streetLines));
+      const months = climates?.[0]?.months ?? null;
+      const weather = weatherSettings(prefs);
+      const hvacFull =
+        hvacFullKwhPerDay(tables.benefits.costs.estimate, values) ??
+        hvacFullKwhFromService(
+          weekdayServiceHours(railway, publications.weekday?.lines ?? [], streetLines, values),
+          values,
+        );
+      const span = {
+        years: simulationYearsFrom(prefs, today),
+        date: ask.date ?? today.toISOString().slice(0, 10),
+        from: ask.from ?? today.toISOString().slice(0, 10),
+        to: ask.to ?? new Date(today.getTime() + 6 * 86_400_000).toISOString().slice(0, 10),
+      };
+      const periodsWith = (switches: number) =>
+        months
+          ? weatherPeriods(ask.mode, cal, span, {
+              months,
+              climates: climates ?? undefined,
+              settings: weather,
+              hvacFullKwhPerDay: hvacFull,
+              switchKwhPerFrostDay: switchKwhPerFrostDay(switches, weather),
+            })
+          : periodsFor(ask.mode, cal, span);
+      const first = periodsWith(0);
+      const base = {
+        delayed_share: libValue("stability.delayed_share", "*", values),
+        primary_delay_mean_s: libValue("stability.primary_delay_mean_s", "*", values),
+        primary_delay_max_s: libValue("stability.primary_delay_max_s", "*", values),
+      };
+      const out = (problem: string | null, built?: Partial<CalendarRunBuilt>): CalendarRunBuilt => ({
+        network: null,
+        params: { ...projectRunSettings(values), ...base },
+        plan: buildPlan(ask.mode, cal, first, figures, tables.benefits.costs.currency, undefined),
+        cannotRun: [],
+        missing,
+        problem,
+        notes,
+        ...built,
+      });
+      if (!first.length)
+        return out("no dates to run: check the dates, or the simulation years in Project preferences");
+      if (ask.mode === "days" && first.length > MAX_DAYS)
+        return out(`at most ${MAX_DAYS} dates in a row (${first.length} asked)`);
+
+      // The drawn railway for the worker's rail runs, with each day type's own service lines.
+      let network: CalendarRunBuilt["network"] = null;
+      let dayLines: DrawnNetwork["dayLines"];
+      let switches = 0;
+      let cannotRun: string[] = [];
+      if (drawnProblem(railway) === null) {
+        const built = await buildDrawnNetwork(railway, loadRailEngine, heights, values, cal);
+        if (built === "errors")
+          return out("the railway drawing has errors: fix them in the Create tab first");
+        if (typeof built !== "string") {
+          cannotRun = built.cannotRun;
+          switches = switchesIn(built.topology);
+          network = {
+            kind: "files",
+            topology: built.topology,
+            topologyName: "railway.json",
+            lines: built.lines,
+            linesName: "service-lines.json",
+          };
+          dayLines = built.dayLines;
+        }
+      }
+      const plan = buildPlan(
+        ask.mode,
+        cal,
+        periodsWith(switches),
+        figures,
+        tables.benefits.costs.currency,
+        months ? weatherPlan(weather, base) : undefined,
+        dayLines,
+      );
+      return out(null, { network, plan, cannotRun });
+    });
+  } finally {
+    setProjectRailRules(null);
+  }
+}
+
+/** Purpose: the number of switches in the railway editor's topology export (0 when it cannot be read). */
+function switchesIn(topology: string): number {
+  try {
+    const doc = JSON.parse(topology) as { switches?: unknown[] };
+    return Array.isArray(doc.switches) ? doc.switches.length : 0;
+  } catch {
+    return 0;
+  }
 }
