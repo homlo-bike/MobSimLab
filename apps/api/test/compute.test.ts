@@ -131,4 +131,29 @@ describe("calculations on the server", () => {
     },
     60_000,
   );
+
+  it.skipIf(!built)(
+    "an engine that answered and waits for its page leaves its slot to an engine that waits (B110)",
+    async () => {
+      gateway.limits = { slots: 1, heapMb: 512 };
+      gateway.activeMs = 200;
+      const a = page("ana");
+      const b = page("ana");
+      await Promise.all([next(a, "connect"), next(b, "connect")]);
+      // The first page's engine answers and then keeps what it built for its page, open but idle.
+      a.emit("open", { id: "build", worker: "engines" });
+      a.emit("msg", { id: "build", data: { id: 1, method: "cargo.kits", args: [] } });
+      expect((await next<{ id: string }>(a, "msg")).id).toBe("build");
+      await new Promise((r) => setTimeout(r, 400));
+      // The other page's engine runs without the first ending.
+      b.emit("open", { id: "plan", worker: "engines" });
+      b.emit("msg", { id: "plan", data: { id: 2, method: "cargo.kits", args: [] } });
+      const m = await Promise.race([
+        next<{ id: string; data: { id: number } }>(b, "msg"),
+        new Promise((r) => setTimeout(() => r("still waiting"), 10_000)),
+      ]);
+      expect(m).toMatchObject({ id: "plan", data: { id: 2 } });
+    },
+    60_000,
+  );
 });

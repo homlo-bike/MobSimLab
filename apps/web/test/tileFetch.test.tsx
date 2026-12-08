@@ -27,6 +27,23 @@ describe("fetching a tile from a busy OpenStreetMap", () => {
     expect(bad).toHaveBeenCalledTimes(1);
   });
 
+  it("waits longer when the API says the person has too many map requests waiting (B109)", async () => {
+    const f = vi.fn();
+    for (let i = 0; i < 5; i++) f.mockResolvedValueOnce(answer(429));
+    f.mockResolvedValueOnce(answer(200));
+    const waits: number[] = [];
+    const res = await fetchTileWithRetry("/t", {}, f as unknown as typeof fetch, async (ms) => {
+      waits.push(ms);
+    });
+    expect(res.status).toBe(200);
+    // Well over a minute of waiting in all, where three short tries gave up after 12 s.
+    expect(waits.reduce((a, b) => a + b, 0)).toBeGreaterThan(60_000);
+    const refused = vi.fn(async () => answer(429));
+    expect(
+      (await fetchTileWithRetry("/t", {}, refused as unknown as typeof fetch, async () => {})).status,
+    ).toBe(429);
+  });
+
   it("does not try again when the server cannot reach OpenStreetMap at all (503)", async () => {
     const down = vi.fn(async () => answer(503));
     expect((await fetchTileWithRetry("/t", {}, down as unknown as typeof fetch, async () => {})).status).toBe(

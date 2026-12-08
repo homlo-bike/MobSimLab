@@ -302,18 +302,24 @@ export function DemandSection({
     return { currency: costs.currency, gdp_per_capita: gdp, ppp_per_usd: (costs.ppp ?? 1) * rate };
   }, [country.gdpPerCapita, costs?.currency, costs?.ppp, rate]);
 
-  // Estimated zones where nobody lives in any of them: the people could not be loaded (WorldPop, or the
-  // buildings from OpenStreetMap); the model would only spread zeros (B106).
-  const nobody = (est: Estimated | null, d: ZoneData | null): string | null =>
-    est && d && est.zones.length && est.zones.every((z) => !(z.population > 0))
+  // Estimated zones where nobody lives: in all of them, or in some while part of the people could not be loaded
+  // (WorldPop, or the buildings from OpenStreetMap). The model would spread zeros where people do live (B106; the
+  // retest had 224 of 596 zones empty after 34 tiles failed, and Run stayed on). Empty zones with every source
+  // loaded are taken as they are (a park, an industrial area).
+  const nobody = (est: Estimated | null, d: ZoneData | null): string | null => {
+    if (!est || !d || !est.zones.length) return null;
+    const empty = est.zones.filter((z) => !(z.population > 0)).length;
+    const incomplete = d.failed > 0 || d.popReasons.length > 0;
+    return empty && (empty === est.zones.length || incomplete)
       ? [
-          t("dem.note.noPeople", { count: est.zones.length }),
+          t("dem.note.noPeople", { count: empty }),
           ...d.popReasons.map((r) => `WorldPop: ${r}`),
           d.failed ? t("dem.data.failed", { count: d.failed }) : null,
         ]
           .filter(Boolean)
           .join(" ")
       : null;
+  };
   const noPeople = nobody(estimated, current);
   const blocker = !transit.lines.length
     ? t("dem.block.noLines")
