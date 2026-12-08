@@ -1525,6 +1525,38 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 1.5 | 2 | 2.5 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door in the morning peak, public transport walk, wait and ride time against the car's free-flow time. Transit is commonly called competitive within about 1.5 times the car time and poor beyond about 2 times; pairs with no public transport path at all are always listed. |
 
+### Public transport assignment: load factor at which crowding starts to weigh on the ride
+
+`demand.transit.crowding.start_load_factor` · unit: share · used by: transit assignment: crowding
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.3 | 0.5 | 0.8 | educated-guess | unverified | [wardman-whelan-2011](#src-wardman-whelan-2011), [mobsimlab-derivation](#src-mobsimlab-derivation) | Load factor is riders over places (seats and standing). Riders mind the crowd once most seats are taken, about a third to a half of the places on buses and metro. |
+
+### Public transport assignment: weight of a minute on board when every place is taken
+
+`demand.transit.crowding.full_multiplier` · unit: × · used by: transit assignment: crowding
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.4 | 1.6 | 2.0 | documented | unverified | [wardman-whelan-2011](#src-wardman-whelan-2011) | Wardman and Whelan's review puts a standing minute at about 1.5 to 2 uncrowded minutes. The weight rises in a straight line from 1 at the start load factor to this value at a load factor of 1. |
+
+### Public transport assignment: highest weight of a minute on board in an overfull vehicle
+
+`demand.transit.crowding.max_multiplier` · unit: × · used by: transit assignment: crowding
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 2.0 | 2.5 | 3.0 | educated-guess | unverified | [wardman-whelan-2011](#src-wardman-whelan-2011), [mobsimlab-derivation](#src-mobsimlab-derivation) | Beyond a load factor of 1 people are left behind rather than squeezed in, so the weight stops here and an overloaded line still carries riders with no other way. |
+
+### Public transport assignment: rounds of assignment with crowding (0 for none)
+
+`demand.transit.crowding.rounds` · unit: iterations · used by: transit assignment: crowding
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3 | 5 | 10 | educated-guess | unverified | [spiess-florian-1989](#src-spiess-florian-1989), [mobsimlab-derivation](#src-mobsimlab-derivation) | Each round weighs every section by its crowding and assigns again; the loads are averaged over the rounds, which settle in a few. 0 assigns once without crowding. |
+
 ### Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street
 
 `demand.cycle.factor.track` · unit: × · used by: cycling skims: perceived distance, bike-and-ride and shared-bike access
@@ -2519,6 +2551,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 0.1 | 0.25 | 0.5 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Buses and trams in the general traffic of a main road lose time in queues at signals and in jams; at peak, urban bus speeds in mixed traffic are commonly 20–50 % below those in a reserved lane (TCQSM bus running speed and lane type adjustments; HCM urban street speeds). The central 25 % is a planning value until the simulation measures it; set a bus or tram lane in the GIS tab to remove it. |
+
+### Loading areas of a bus stop where the planner gave none (buses that can board at the same time)
+
+`street.stop_loading_areas` · unit: count · used by: system test: street lines meeting at shared stops
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1 | 3 | documented | unverified | [tcqsm3](#src-tcqsm3) | A loading area is the kerb space for one bus to board (TCQSM chapter 6). Most stops have one; busy shared stops often two or three. A stop's own number in the street line tool wins. |
 
 ### Expected wait of a bus at traffic lights, per junction passed
 
@@ -5442,6 +5482,8 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-ite-trip-generation"></a>`ite-trip-generation` | [ITE Trip Generation Manual, 11th edition: hospital and medical office trip rates](https://www.ite.org/technical-resources/topics/trip-and-parking-generation/) | paywalled | © ITE; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-ortuzar-willumsen-2011"></a>`ortuzar-willumsen-2011` | [Ortúzar, J. de D. and Willumsen, L. G.: Modelling Transport, 4th edition (Wiley, 2011): intrazonal costs, gravity models, nested logit](https://doi.org/10.1002/9781119993308) | paywalled | © Wiley; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-wardman-2004"></a>`wardman-2004` | [Wardman, M.: Public transport values of time, Transport Policy 11(4), 363–377 (2004): walk, wait and interchange weights](https://doi.org/10.1016/j.tranpol.2004.05.001) | paywalled | © Elsevier; numbers cited as facts | 2026-11-16 | none |
+| <a id="src-wardman-whelan-2011"></a>`wardman-whelan-2011` | [Wardman, M. and Whelan, G.: Twenty years of rail crowding valuation studies, Transport Reviews 31(3), 379–398 (2011): crowding multipliers of in-vehicle time](https://doi.org/10.1080/01441647.2010.519127) | paywalled | © Taylor & Francis; numbers cited as facts | 2026-12-08 | none |
+| <a id="src-spiess-florian-1989"></a>`spiess-florian-1989` | [Spiess, H. and Florian, M.: Optimal strategies: a new assignment model for transit networks, Transportation Research B 23(2), 83–102 (1989)](https://doi.org/10.1016/0191-2615(89)90034-9) | paywalled | © Elsevier; method cited | 2026-12-08 | none |
 | <a id="src-tag-m2"></a>`tag-m2` | [TAG unit M2.1: Variable Demand Modelling, illustrative nest scale parameters](https://www.gov.uk/government/publications/tag-unit-m2-1-variable-demand-modelling) | free | Open Government Licence v3.0 | 2026-11-16 | none |
 | <a id="src-tag-m3-1"></a>`tag-m3-1` | [TAG unit M3.1: Highway Assignment Modelling, convergence criteria (relative gap)](https://www.gov.uk/government/publications/tag-unit-m3-1-highway-assignment-modelling) | free | Open Government Licence v3.0 | 2026-11-16 | none |
 | <a id="src-usdot-vot-2016"></a>`usdot-vot-2016` | [US DOT: Revised Departmental Guidance on Valuation of Travel Time in Economic Analysis (2016)](https://www.transportation.gov/office-policy/transportation-policy/revised-departmental-guidance-valuation-travel-time-economic) | free | US government work, public domain | 2026-11-16 | none |

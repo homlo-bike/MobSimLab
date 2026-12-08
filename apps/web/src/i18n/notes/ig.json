@@ -350,7 +350,9 @@
     "352f88c9": "onye nhazi njem: dọba ịnyịnya ígwè ma bata",
     "645d7843": "ntụle: uru ahụike",
     "02807b7f": "ntụle: ụtụ mmanụ furu efu",
-    "26f0b2fe": "ntụle: onye na-erite uru"
+    "26f0b2fe": "ntụle: onye na-erite uru",
+    "29dab964": "nkesa njem ọha: ịjụ ọnụ",
+    "08129c5c": "nnwale usoro: ụzọ okporo ámá na-ezute n'ọdụ a na-ekerịta"
   },
   "rationale": {
     "009596c6": "Ibu ntụaka EN 15663 maka ọrụ obodo/mpụga obodo; 6/m² dị ka mkpagide zuru oke.",
@@ -1266,6 +1268,11 @@
     "3b9e5ce2": "Ụgbọala nkịtị na-ewepụta kg 0.167 CO2e kwa kilomita site na ọkpọkọ anwụrụ (DESNZ 2024), otu lita petrol ma ọ bụ diesel dịkwa ihe dịka kg 2.1 ruo 2.5, ya bụ ihe dịka lita 0.07 kwa kilomita. Ụgbọala ochie na okporo ụzọ jupụtara na-ere karịa.",
     "eede947a": "Otu ego ahụ dị oke ọnụ ahịa karịa nye ezinụlọ dara ogbenye. Green Book na-ekwe ka e tụọ uru dịka ego mbata nke ndị natara ya, ma na-achọ ka e gosi nsonaazụ e tụrụ n'akụkụ ndị a na-atụghị, ọ bụghị n'ọnọdụ ha. Agbanyụrụ ya na mbụ; ọ bụ nhọrọ gị — ọ naghị agbanwe na ngụkọ Monte Carlo.",
     "86649419": "Green Book (2026) na-atụ uru otu site na (ego mbata etiti mba ÷ nke otu ahụ) n'ike 1.25. Nyocha ọnụego mbelata ya na-atụ aro 1.25: echiche ndị ọkachamara dị nso 1, ihe akaebe nnwale Britain dịkwa nso 1.5, ndị bụ uru dị ala na nke dị elu.",
+    "0d28cc0c": "Ọkwa ibu bụ ndị njem e kewara site n'ohere (ịnọdụ ala na iguzo). Ịjụ ọnụ na-enye nsogbu mgbe ọtụtụ oche juru, ihe dị ka otu ụzọ n'ụzọ atọ ruo ọkara ohere na bọs na metro.",
+    "11dc3649": "Nyocha Wardman na Whelan na-agụ otu nkeji eguzoro ka ihe dị ka nkeji 1.5 ruo 2 na-enweghị ịjụ ọnụ. Ịdị arọ na-arị elu n'ahịrị kwụ ọtọ site na 1 n'ọkwa mbido ruo uru a n'ọkwa ibu 1.",
+    "575cd455": "Karịa ọkwa ibu 1 ndị njem na-afọdụ kama ịkpakọ onwe ha, ya mere ịdị arọ na-akwụsị ebe a, ụzọ jupụtara ka na-ebu ndị na-enweghị ụzọ ọzọ.",
+    "207c6728": "Okirikiri ọ bụla na-atụ akụkụ ọ bụla site n'ịjụ ọnụ ya ma kesaa ọzọ; ibu bụ nkezi okirikiri ma na-akwụsi ike mgbe ole na ole gasịrị. 0 na-ekesa otu ugboro na-enweghị ịjụ ọnụ.",
+    "e830cdc5": "Ebe ibuli bụ oghere n'akụkụ ụzọ ebe otu bọs na-ebuli ndị njem (TCQSM isi 6). Ọtụtụ ọdụ nwere otu, ọdụ a na-ekerịta nke jupụtara na-enwekarị abụọ ma ọ bụ atọ. Ọnụ ọgụgụ ọdụ n'onwe ya na ngwá ọrụ ụzọ okporo ámá na-ebute ụzọ.",
     "d8ad0b09": "Ọsọ njupụta ntọala HCM: ụgbọ ala 1,900 kwa awa n'otu ụzọ n'obodo nwere mmadụ 250,000 ma ọ bụ karịa, 1,750 n'ndị pere mpe; ụzọ dị warara, ugwu na ịdọba ụgbọ na-ebelata ya. Ike n'ọkụ okporo ụzọ bụ uru a mụbaa òkè oge akwụkwọ ndụ.",
     "8daa0a8f": "Mgbanwe HCM nke ọsọ njupụta maka ntụgharị aka ekpe echekwara: 0.95 maka ụzọ naanị ntụgharị aka ekpe. Ntụgharị na-enye okporo ụzọ ihu ụzọ na-efunahụ karịa; akụkọ na-agụ ya site na ihe a.",
     "b3d7f23f": "Mgbanwe HCM nke ọsọ njupụta maka ntụgharị aka nri: 0.85 maka ụzọ naanị ntụgharị aka nri, obere karịa ebe ọtụtụ ndị na-aga ụkwụ na-agafe. Ụzọ a na-ekerịta na-enweta ike nke ngwakọta ntụgharị ha.",

@@ -8,7 +8,7 @@ import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { partStepFree, schematicNetwork } from "../features/schematic/lines";
-import { periodWindows, transitOf } from "../features/demand/bundle";
+import { lineCapacities, periodWindows, transitOf } from "../features/demand/bundle";
 import {
   type DemandRidership,
   demandRidership,
@@ -624,6 +624,12 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // Places per vehicle of each drawn line, so the demand model weighs crowding in its assignment (#288).
+  const demandCapacities = useMemo(
+    () => lineCapacities(railway, streetLines?.lines ?? [], preferences?.values),
+    [railway, streetLines, preferences?.values],
+  );
+
   // The drawn stations as the network map has them, for the journey planner's step-free stops, bike and car
   // parking and tariff zones.
   const pluginLinesKey = JSON.stringify(Object.values(pluginLines).filter((l) => l !== null));
@@ -1721,6 +1727,7 @@ export function Workspace({
             demandRuns={demandRuns}
             setups={setups}
             stopAccess={stopAccess}
+            lineCapacities={demandCapacities}
             benefitEst={benefitEst}
             calcPluginLineList={calcPluginLineList}
             farePrices={farePrices}

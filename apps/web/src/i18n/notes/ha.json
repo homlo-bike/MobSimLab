@@ -350,7 +350,9 @@
     "352f88c9": "mai tsara tafiya: ajiye keke ka hau",
     "645d7843": "kimantawa: fa'idar lafiya",
     "02807b7f": "kimantawa: harajin mai da aka rasa",
-    "26f0b2fe": "kimantawa: wa ke amfana"
+    "26f0b2fe": "kimantawa: wa ke amfana",
+    "29dab964": "rarraba sufurin jama'a: cunkoso",
+    "08129c5c": "gwajin tsari: layukan titi suna haɗuwa a tashoshin da aka raba"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1266,6 +1268,11 @@
     "3b9e5ce2": "Matsakaiciyar mota tana fitar da kg 0.167 na CO2e a kowace kilomita daga bututun hayaƙi (DESNZ 2024), lita ɗaya ta fetur ko dizal kuma kusan kg 2.1 zuwa 2.5, don haka kusan lita 0.07 a kowace kilomita. Tsofaffin motoci da tituna masu cunkoso suna ƙona fiye da haka.",
     "eede947a": "Kuɗi ɗaya yana da ƙima fiye ga gidan da ya fi talauci. Green Book tana ba da damar auna fa'idodi bisa kuɗin shigar waɗanda suka samu, kuma tana buƙatar a nuna sakamakon da aka auna kusa da wanda ba a auna ba, ba a madadinsa ba. A kashe ta tsohuwa; zaɓinku ne — ba ya canjawa a lissafin Monte Carlo.",
     "86649419": "Green Book (2026) tana auna fa'idar rukuni da (tsakiyar kuɗin shigar ƙasa ÷ na rukunin) zuwa ƙarfin 1.25. Bitar ƙimar ragi ta ba da shawarar 1.25: ra'ayoyin masana suna kusa da 1, shaidun gwaji na Birtaniya kuma kusa da 1.5, waɗanda su ne ƙima mafi ƙasa da mafi sama.",
+    "0d28cc0c": "Matsayin cika shi ne fasinjoji a raba da wurare (zama da tsaye). Cunkoso yana damuwa idan yawancin kujeru sun cika, kusan sulusi zuwa rabin wurare a bas da metro.",
+    "11dc3649": "Binciken Wardman da Whelan ya ɗauki minti ɗaya a tsaye kamar minti 1.5 zuwa 2 ba tare da cunkoso ba. Nauyi yana hawa kai tsaye daga 1 a matsayin farko zuwa wannan ƙima a matsayin cika 1.",
+    "575cd455": "Sama da matsayin cika 1 fasinjoji suna tsayawa maimakon matsewa, don haka nauyi yana tsayawa a nan kuma layin da ya cika yana ci gaba da ɗaukar waɗanda ba su da wata hanya.",
+    "207c6728": "Kowane zagaye yana auna kowane sashe da cunkosonsa kuma ya sake rarrabawa; nauyin kaya matsakaicin zagaye ne kuma yana daidaita bayan 'yan kaɗan. 0 yana rarrabawa sau ɗaya ba tare da cunkoso ba.",
+    "e830cdc5": "Wurin ɗauka shi ne gefen hanya inda bas ɗaya ke ɗaukar fasinjoji (TCQSM babi na 6). Yawancin tashoshi suna da ɗaya, tashoshin da aka raba masu yawan jama'a sau da yawa biyu ko uku. Lambar tasha da kanta a kayan aikin layin titi ce ke aiki.",
     "d8ad0b09": "Gudun cikawa na tushe na HCM: motoci 1,900 a awa a kowane layi a birane masu mutane 250,000 ko fiye, 1,750 a ƙanana; ƙananan layuka, gangare da ajiye mota suna rage shi. Ƙarfin fitila shine wannan ƙima sau kason lokacin kore.",
     "8daa0a8f": "Gyaran HCM na gudun cikawa don juyawa hagu mai kariya: 0.95 ga layin juyawa hagu kaɗai. Juyawar da ke ba da hanya ga zirga-zirgar gaba tana rasa fiye; rahoton yana ƙirga ta da wannan ma'auni.",
     "b3d7f23f": "Gyaran HCM na gudun cikawa don juyawa dama: 0.85 ga layin juyawa dama kaɗai, ƙasa da haka inda masu tafiya da ƙafa da yawa ke ƙetarewa. Layukan haɗin gwiwa suna samun ƙarfin haɗin juyawarsu.",

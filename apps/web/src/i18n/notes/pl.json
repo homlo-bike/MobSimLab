@@ -350,7 +350,9 @@
     "352f88c9": "planer podróży: rower i jedź",
     "645d7843": "ocena: korzyść zdrowotna",
     "02807b7f": "ocena: utracona akcyza paliwowa",
-    "26f0b2fe": "ocena: kto zyskuje"
+    "26f0b2fe": "ocena: kto zyskuje",
+    "29dab964": "rozkład potoków: tłok",
+    "08129c5c": "test systemu: linie uliczne spotykające się na wspólnych przystankach"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1266,6 +1268,11 @@
     "3b9e5ce2": "Przeciętny samochód emituje 0,167 kg CO2e na km z rury wydechowej (DESNZ 2024), a litr benzyny lub oleju napędowego około 2,1–2,5 kg, czyli około 0,07 litra na km. Starsze auta i zakorkowane ulice spalają więcej.",
     "eede947a": "Ta sama kwota jest więcej warta dla uboższego gospodarstwa domowego. Green Book pozwala ważyć korzyści dochodem tych, którzy je otrzymują, i wymaga pokazywania wyników ważonych obok nieważonych, nigdy zamiast nich. Domyślnie wyłączone; Twój wybór — stały w obliczeniu Monte Carlo.",
     "86649419": "Green Book (2026) waży korzyść grupy przez (mediana dochodu w kraju ÷ mediana grupy) do potęgi 1,25. Jego przegląd stopy dyskontowej zaleca 1,25: opinie ekspertów skupiają się wokół 1, a brytyjskie dane empiryczne wokół 1,5, co daje wartość niską i wysoką.",
+    "0d28cc0c": "Napełnienie to pasażerowie podzieleni przez miejsca (siedzące i stojące). Tłok przeszkadza, gdy zajęta jest większość siedzeń, w autobusie i metrze od jednej trzeciej do połowy miejsc.",
+    "11dc3649": "Przegląd Wardmana i Whelana wycenia minutę na stojąco na około 1,5–2 minuty bez tłoku. Waga rośnie liniowo od 1 przy napełnieniu początkowym do tej wartości przy napełnieniu 1.",
+    "575cd455": "Powyżej napełnienia 1 pasażerowie zostają na przystanku zamiast się wciskać, więc waga kończy się tutaj, a przeciążona linia wciąż wiezie tych, którzy nie mają wyboru.",
+    "207c6728": "Każda runda waży odcinki według tłoku i rozkłada ponownie; obciążenia są średnią z rund, która ustala się po kilku. 0 rozkłada raz bez tłoku.",
+    "e830cdc5": "Stanowisko to miejsce przy krawężniku, gdzie jeden autobus przyjmuje pasażerów (TCQSM, rozdział 6). Większość przystanków ma jedno, ruchliwe wspólne często dwa lub trzy. Pierwszeństwo ma liczba podana dla przystanku w narzędziu linii ulicznych.",
     "d8ad0b09": "Bazowe natężenie nasycenia wg HCM: 1900 samochodów na godzinę na pas w miastach od 250 000 mieszkańców i 1750 w mniejszych; wąskie pasy, pochylenia i parkowanie je obniżają. Przepustowość na sygnalizacji to ta wartość razy udział czasu zielonego.",
     "8daa0a8f": "Korekta HCM natężenia nasycenia dla chronionego skrętu w lewo: 0,95 dla pasa tylko do skrętu w lewo. Skręt ustępujący pierwszeństwa ruchowi z naprzeciwka traci więcej; raport liczy go z tym współczynnikiem.",
     "b3d7f23f": "Korekta HCM natężenia nasycenia dla skrętu w prawo: 0,85 dla pasa tylko do skrętu w prawo, mniej tam, gdzie przechodzi wielu pieszych. Pasy wspólne dostają przepustowość swojej mieszanki relacji.",

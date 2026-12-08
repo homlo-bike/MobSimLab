@@ -1,12 +1,26 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CapacityRun } from "../src/features/capacity/CapacityRun";
-import { hourShare, lineLoad, linkRiders, type LoadLine } from "../src/features/capacity/loads";
+import {
+  demandHourLinks,
+  demandLineLoad,
+  hourShare,
+  lineLoad,
+  linkRiders,
+  type LoadLine,
+  type DemandLoads,
+} from "../src/features/capacity/loads";
+import { lineCapacities, transitOf } from "../src/features/demand/bundle";
+import { demandRidership } from "../src/features/demand/ridership";
+import type { DemandResult } from "../src/features/demand/api";
+import { projectTimetable } from "../src/features/benefits/timetable";
 import { estimatedBoardings, lineBoardings } from "../src/features/capacity/ridership";
 import {
   circuit,
   departures,
+  networkTrips,
   runStreetLine,
+  runStreetNetwork,
   STREET_RUN_DEFAULTS,
   streetStops,
   triangular,
@@ -167,6 +181,165 @@ describe("street line run", () => {
       ],
       loop: false,
     });
+  });
+});
+
+/** Purpose: a copy of a line under another name, its stops moved east by `eastM` metres. */
+function another(name: string, eastM = 0, areas: Record<string, number> = {}): SavedStreetLine {
+  const b = bus(60, name);
+  const dx = eastM / (111_320 * Math.cos((47.37 * Math.PI) / 180));
+  const move = (p: [number, number]): [number, number] => [p[0] + dx, p[1]];
+  return {
+    ...b,
+    points: b.points.map((p) => ({
+      ...p,
+      lonlat: move(p.lonlat),
+      ...(p.name && areas[p.name] ? { loading_areas: areas[p.name] } : {}),
+    })),
+    view: { ...b.view, points: b.view.points.map((p) => ({ ...p, lonlat: move(p.lonlat) })) },
+  };
+}
+
+describe("street lines together", () => {
+  const four = (areas: Record<string, number> = {}) =>
+    ["Bus 1", "Bus 2", "Bus 3", "Bus 4"].map((n, index) => ({ line: another(n, 0, areas), index }));
+
+  it("shares a stop between the lines that call at it under one name", () => {
+    const r = runStreetNetwork(four(), params);
+    expect(r.lines).toHaveLength(4);
+    expect(r.stops.map((s) => s.name).sort()).toEqual(["A", "B", "C", "D"]);
+    const b = r.stops.find((s) => s.name === "B")!;
+    expect(b.lines).toEqual(["Bus 1", "Bus 2", "Bus 3", "Bus 4"]);
+    expect(b.loading_areas).toBe(1);
+    // Four lines every 5 minutes in the peak (the busiest hour by arrival, so a bus more or less).
+    expect(Math.abs(b.per_hour - 48)).toBeLessThanOrEqual(1);
+  });
+
+  it("keeps stops of one name far apart as two stops", () => {
+    const r = runStreetNetwork(
+      [
+        { line: another("Bus 1"), index: 0 },
+        { line: another("Bus 2", 2000), index: 1 },
+      ],
+      params,
+    );
+    expect(r.stops).toHaveLength(8);
+    expect(r.stops.every((s) => s.lines.length === 1)).toBe(true);
+  });
+
+  it("queues buses behind a stop whose loading areas are taken, and less with more of them", () => {
+    const one = runStreetNetwork(four(), params).stops.find((s) => s.name === "B")!;
+    // Four buses leave together and arrive close together: many wait behind the first.
+    expect(one.queued_share).toBeGreaterThan(0.3);
+    expect(one.longest_queue).toBeGreaterThanOrEqual(3);
+    expect(one.mean_wait_s).toBeGreaterThan(5);
+    // The largest number a line gives the stop counts for all.
+    const lines = four();
+    lines[2] = { line: another("Bus 3", 0, { B: 4 }), index: 2 };
+    const many = runStreetNetwork(lines, params).stops.find((s) => s.name === "B")!;
+    expect(many.loading_areas).toBe(4);
+    expect(many.queued_share).toBeLessThan(one.queued_share / 4);
+  });
+
+  it("makes the buses late when they wait at a shared stop", () => {
+    const alone = runStreetLine(another("Bus 1"), 0, params)!;
+    const together = runStreetNetwork(four(), params).lines[0]!;
+    expect(together.mean_delay_s).toBeGreaterThan(alone.mean_delay_s);
+    expect(runStreetNetwork(four({ A: 4, B: 4, C: 4, D: 4 }), params).lines[0]!.mean_delay_s).toBeLessThan(
+      together.mean_delay_s,
+    );
+  });
+
+  it("is the same with the same seed, and gives the replay the first run's trips", () => {
+    expect(runStreetNetwork(four(), params)).toEqual(runStreetNetwork(four(), params));
+    const trips = networkTrips(four(), params);
+    expect([...trips.keys()]).toEqual([0, 1, 2, 3]);
+    expect(trips.get(0)!.length).toBe(departures(bus(), 6.5 * H, 9.5 * H).length);
+  });
+});
+
+describe("passenger loads from the demand model", () => {
+  const d: DemandLoads = {
+    patterns: [
+      { stops: ["A", "B", "C"], load: { am: [600, 300], md: [100, 100], day: [1000, 600] } },
+      { stops: ["C", "B", "A"], load: { am: [200, 400], day: [300, 500] } },
+    ],
+    hours: { am: 2, md: 6, pm: 3, ev: 4, nt: 9 },
+    windows: {
+      am: [7 * H, 9 * H],
+      md: [9 * H, 15 * H],
+      pm: [15 * H, 18 * H],
+      ev: [18 * H, 22 * H],
+    },
+    factor: 1,
+  };
+
+  it("takes each section's riders in an hour from its period", () => {
+    expect(demandHourLinks(d, 7 * H)).toEqual([
+      { from: "A", to: "B", riders: 300 },
+      { from: "B", to: "C", riders: 150 },
+      { from: "C", to: "B", riders: 100 },
+      { from: "B", to: "A", riders: 200 },
+    ]);
+    // Outside the four periods: what the weekday has beyond them, over the night's hours.
+    expect(demandHourLinks(d, 23 * H)[0]).toEqual({ from: "A", to: "B", riders: 300 / 9 });
+  });
+
+  it("gives the load per vehicle and the load factor of every section", () => {
+    const load = demandLineLoad(
+      { id: "street:0", name: "Bus 1", capacity: 20, perHour: () => 10 },
+      1300,
+      d,
+      7 * H,
+      9 * H,
+    );
+    expect(load.source).toBe("demand");
+    expect(load.busiest).toMatchObject({ from: "A", to: "B", riders: 300, places: 200, occupancy: 1.5 });
+    expect(load.left_behind).toBeCloseTo(200);
+    const ab = load.links!.find((l) => l.from === "A" && l.to === "B")!;
+    expect(ab.per_trip).toBe(30);
+    expect(load.links).toHaveLength(4);
+  });
+
+  it("reads each line's sections with the stop names from a demand run", () => {
+    const result = {
+      transit: {
+        lines: [
+          {
+            id: "street:0",
+            name: "Bus 1",
+            mode: "bus",
+            capacity: 75,
+            patterns: [
+              {
+                stops: ["s1", "s2"],
+                boardings: { day: [10, 0] },
+                alightings: { day: [0, 10] },
+                load: { am: [4], day: [10] },
+              },
+            ],
+          },
+        ],
+        stops: {
+          s1: { name: "A", boardings: 10, alightings: 0 },
+          s2: { name: "B", boardings: 0, alightings: 10 },
+        },
+      },
+      zones: [],
+      period_hours: { am: 2, md: 6, pm: 3, ev: 4, nt: 9 },
+      uncalibrated: true,
+    } as unknown as DemandResult;
+    const r = demandRidership("run", null, result);
+    expect(r.sections!["street:0"]).toEqual([{ stops: ["A", "B"], load: { am: [4], day: [10] } }]);
+    expect(r.periodHours!.am).toBe(2);
+  });
+
+  it("sends each line's places to the demand model", () => {
+    const caps = lineCapacities(null, [bus()], undefined);
+    expect(caps["street:0"]).toBeGreaterThan(0);
+    const t = transitOf(projectTimetable([bus()], null, []), null, caps);
+    expect(t.lines[0]!.capacity).toBe(caps["street:0"]);
+    expect(transitOf(projectTimetable([bus()], null, []), null).lines[0]!.capacity).toBeUndefined();
   });
 });
 

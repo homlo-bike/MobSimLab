@@ -350,7 +350,9 @@
     "352f88c9": "yolculuk planlayıcı: bisiklet ve toplu taşıma",
     "645d7843": "değerlendirme: sağlık faydası",
     "02807b7f": "değerlendirme: kaybedilen akaryakıt vergisi",
-    "26f0b2fe": "değerlendirme: kim kazanıyor"
+    "26f0b2fe": "değerlendirme: kim kazanıyor",
+    "29dab964": "toplu taşıma ataması: kalabalık",
+    "08129c5c": "sistem testi: ortak duraklarda buluşan cadde hatları"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1266,6 +1268,11 @@
     "3b9e5ce2": "Ortalama bir otomobil egzozdan km başına 0,167 kg CO2e salar (DESNZ 2024), bir litre benzin veya dizel yaklaşık 2,1–2,5 kg; yani km başına yaklaşık 0,07 litre. Daha eski arabalar ve sıkışık sokaklar daha fazla yakar.",
     "eede947a": "Aynı para daha yoksul bir hane için daha değerlidir. Green Book, faydaların onları alanların gelirine göre ağırlıklandırılmasına izin verir ve ağırlıklı sonuçların ağırlıksız sonuçların yerine değil yanında gösterilmesini ister. Varsayılan olarak kapalı; sizin seçiminiz — Monte Carlo hesabında sabit tutulur.",
     "86649419": "Green Book (2026) bir grubun faydasını (ülkenin medyan geliri ÷ grubunki) üssü 1,25 ile ağırlıklandırır. İskonto oranı incelemesi 1,25 önerir: uzman görüşleri 1 civarında, İngiltere'nin ampirik kanıtı 1,5 civarındadır; bunlar düşük ve yüksek değeri verir.",
+    "0d28cc0c": "Doluluk oranı yolcuların yerlere (oturma ve ayakta) bölümüdür. Koltukların çoğu dolunca kalabalık rahatsız eder; otobüs ve metroda yerlerin üçte biri ile yarısı kadar.",
+    "11dc3649": "Wardman ve Whelan'ın derlemesi ayakta bir dakikayı kalabalıksız yaklaşık 1,5–2 dakika sayar. Ağırlık başlangıç doluluğunda 1'den doluluk 1'de bu değere doğrusal yükselir.",
+    "575cd455": "Doluluk 1'in üstünde yolcular sıkışmak yerine geride kalır; ağırlık burada durur ve aşırı yüklü hat başka yolu olmayanları taşımaya devam eder.",
+    "207c6728": "Her tur her kesimi kalabalığına göre ağırlıklandırır ve yeniden atar; yükler turların ortalamasıdır ve birkaç turda oturur. 0 kalabalıksız tek atama yapar.",
+    "e830cdc5": "Yükleme yeri bir otobüsün yolcu aldığı kaldırım kenarıdır (TCQSM bölüm 6). Çoğu durakta bir tane, yoğun ortak duraklarda çoğunlukla iki veya üç vardır. Cadde hattı aracında durağa verilen sayı önceliklidir.",
     "d8ad0b09": "HCM temel doygun akımı: 250.000 ve üzeri nüfuslu şehirlerde şerit başına saatte 1.900, daha küçüklerde 1.750 otomobil; dar şeritler, eğimler ve parklanma bunu düşürür. Işıklı kavşak kapasitesi bu değer çarpı yeşil süre payıdır.",
     "8daa0a8f": "Korumalı sola dönüş için HCM doygun akım düzeltmesi: yalnız sola dönüş şeridi için 0,95. Karşı trafiğe yol veren dönüş daha fazla kaybeder; rapor bunu bu katsayıyla sayar.",
     "b3d7f23f": "Sağa dönüş için HCM doygun akım düzeltmesi: yalnız sağa dönüş şeridi için 0,85, çok yaya geçen yerlerde daha düşük. Ortak şeritler dönüş karışımlarının kapasitesini alır.",

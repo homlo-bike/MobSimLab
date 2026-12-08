@@ -350,7 +350,9 @@
     "352f88c9": "sayohat rejalashtiruvchi: velosipedni qoldir va yur",
     "645d7843": "baholash: salomatlik foydasi",
     "02807b7f": "baholash: yo'qotilgan yoqilg'i aksizi",
-    "26f0b2fe": "baholash: kim yutadi"
+    "26f0b2fe": "baholash: kim yutadi",
+    "29dab964": "jamoat transportini taqsimlash: tiqilinch",
+    "08129c5c": "tizim sinovi: ko‘cha yo‘nalishlari umumiy bekatlarda uchrashadi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1266,6 +1268,11 @@
     "3b9e5ce2": "O'rtacha avtomobil chiqindi quvuridan km ga 0,167 kg CO2e chiqaradi (DESNZ 2024), bir litr benzin yoki dizel esa taxminan 2,1–2,5 kg, ya'ni km ga taxminan 0,07 litr. Eski mashinalar va tirband ko'chalar ko'proq yoqadi.",
     "eede947a": "Bir xil pul kambag‘alroq uy xo‘jaligi uchun qimmatroq. Green Book foydalarni ularni oluvchilarning daromadi bo‘yicha vaznlashga ruxsat beradi va vaznlangan natijalarni vaznsizlar o‘rniga emas, yonida ko‘rsatishni talab qiladi. Odatda o‘chiq; sizning tanlovingiz — Monte-Karlo hisobida o‘zgarmaydi.",
     "86649419": "Green Book (2026) guruh foydasini (mamlakat median daromadi ÷ guruhniki) 1,25 darajasi bilan vaznlaydi. Uning diskont stavkasi sharhi 1,25 ni tavsiya qiladi: mutaxassislar fikri 1 atrofida, Buyuk Britaniya empirik dalillari 1,5 atrofida; bular past va yuqori qiymatni beradi.",
+    "0d28cc0c": "To‘lish darajasi – yo‘lovchilar sonining joylarga (o‘tirish va tik turish) nisbati. O‘rindiqlarning ko‘pi band bo‘lganda tiqilinch bezovta qiladi: avtobus va metroda joylarning uchdan biridan yarmigacha.",
+    "11dc3649": "Wardman va Whelan sharhi tik turib o‘tgan bir daqiqani tiqilinchsiz taxminan 1,5–2 daqiqaga tenglaydi. Og‘irlik boshlang‘ich to‘lishdagi 1 dan to‘lish 1 bo‘lgandagi shu qiymatgacha to‘g‘ri chiziq bo‘ylab oshadi.",
+    "575cd455": "To‘lish darajasi 1 dan oshganda yo‘lovchilar siqilish o‘rniga qolib ketadi, shuning uchun og‘irlik shu yerda to‘xtaydi va haddan ortiq to‘lgan yo‘nalish boshqa yo‘li yo‘qlarni tashishda davom etadi.",
+    "207c6728": "Har bir bosqich har bir oraliqni tiqilinchiga qarab tortib, qayta taqsimlaydi; yuklamalar bosqichlarning o‘rtachasi va bir nechtasidan so‘ng barqarorlashadi. 0 – tiqilinchsiz bir marta taqsimlash.",
+    "e830cdc5": "Chiqish-tushish joyi – bitta avtobus yo‘lovchi oladigan yo‘l cheti (TCQSM, 6-bob). Ko‘p bekatlarda bitta, gavjum umumiy bekatlarda ko‘pincha ikki yoki uchta. Ko‘cha yo‘nalishi vositasida bekatga berilgan son ustun.",
     "d8ad0b09": "HCM asosiy toʻyinish oqimi: aholisi 250 000 va undan koʻp shaharlarda bir yoʻlakka soatiga 1 900 avtomobil, kichiklarida 1 750; tor yoʻlaklar, qiyaliklar va toʻxtab turish uni kamaytiradi. Svetofordagi oʻtkazish qobiliyati shu qiymat yashil vaqt ulushiga koʻpaytirilganiga teng.",
     "8daa0a8f": "Himoyalangan chapga burilish uchun HCM toʻyinish oqimi tuzatmasi: faqat chapga burilish yoʻlagi uchun 0,95. Qarama-qarshi oqimga yoʻl beradigan burilish koʻproq yoʻqotadi; hisobot uni shu koeffitsiyent bilan hisoblaydi.",
     "b3d7f23f": "Oʻngga burilish uchun HCM toʻyinish oqimi tuzatmasi: faqat oʻngga burilish yoʻlagi uchun 0,85, piyodalar koʻp oʻtadigan joyda kamroq. Umumiy yoʻlaklar burilishlar aralashmasining oʻtkazish qobiliyatini oladi.",

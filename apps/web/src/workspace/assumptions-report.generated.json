@@ -721,6 +721,12 @@
    "url": "https://www.sida.se/",
    "access": "free"
   },
+  "spiess-florian-1989": {
+   "title": "Spiess, H. and Florian, M.: Optimal strategies: a new assignment model for transit networks, Transportation Research B 23(2), 83–102 (1989)",
+   "publisher": "Elsevier",
+   "url": "https://doi.org/10.1016/0191-2615(89)90034-9",
+   "access": "paywalled"
+  },
   "stvo": {
    "title": "Straßenverkehrs-Ordnung (StVO), Germany",
    "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
@@ -1001,6 +1007,12 @@
    "title": "Wardman, M.: Public transport values of time, Transport Policy 11(4), 363–377 (2004): walk, wait and interchange weights",
    "publisher": "Elsevier",
    "url": "https://doi.org/10.1016/j.tranpol.2004.05.001",
+   "access": "paywalled"
+  },
+  "wardman-whelan-2011": {
+   "title": "Wardman, M. and Whelan, G.: Twenty years of rail crowding valuation studies, Transport Reviews 31(3), 379–398 (2011): crowding multipliers of in-vehicle time",
+   "publisher": "Taylor & Francis",
+   "url": "https://doi.org/10.1080/01441647.2010.519127",
    "access": "paywalled"
   },
   "weta-kvichak-contract": {
@@ -8763,6 +8775,81 @@
     "*": 0
    }
   },
+  "demand.transit.crowding.start_load_factor": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "wardman-whelan-2011",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Load factor is riders over places (seats and standing). Riders mind the crowd once most seats are taken, about a third to a half of the places on buses and metro."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "demand.transit.crowding.full_multiplier": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "wardman-whelan-2011"
+     ],
+     "rationale": "Wardman and Whelan's review puts a standing minute at about 1.5 to 2 uncrowded minutes. The weight rises in a straight line from 1 at the start load factor to this value at a load factor of 1."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "demand.transit.crowding.max_multiplier": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "wardman-whelan-2011",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Beyond a load factor of 1 people are left behind rather than squeezed in, so the weight stops here and an overloaded line still carries riders with no other way."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "demand.transit.crowding.rounds": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "spiess-florian-1989",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Each round weighs every section by its crowding and assigns again; the loads are averaged over the rounds, which settle in a few. 0 assigns once without crowding."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "demand.cycle.factor.track": {
    "used_by": [
     "cycling skims: perceived distance",
@@ -14481,6 +14568,24 @@
       "mobsimlab-derivation"
      ],
      "rationale": "Buses and trams in the general traffic of a main road lose time in queues at signals and in jams; at peak, urban bus speeds in mixed traffic are commonly 20–50 % below those in a reserved lane (TCQSM bus running speed and lane type adjustments; HCM urban street speeds). The central 25 % is a planning value until the simulation measures it; set a bus or tram lane in the GIS tab to remove it."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.stop_loading_areas": {
+   "used_by": [
+    "system test: street lines meeting at shared stops"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3"
+     ],
+     "rationale": "A loading area is the kerb space for one bus to board (TCQSM chapter 6). Most stops have one; busy shared stops often two or three. A stop's own number in the street line tool wins."
     }
    ],
    "modes": {

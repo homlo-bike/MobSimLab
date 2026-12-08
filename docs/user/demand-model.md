@@ -33,10 +33,14 @@ The model counts what makes walking, cycling and reaching a stop easier or harde
 
 The results show what the model area has of each and what it did: trips on a shared bike, riders who cycle to a stop and park, and shared-bike rides to and from stops.
 
+## Crowding in the assignment
+
+Riders avoid full vehicles. When a line's places per vehicle are known (a train's places times its units, a street line's `mode.vehicle_capacity`), the public transport assignment runs in rounds (`demand.transit.crowding.rounds`, 5): each round weighs a minute on board each section by how full it was, and assigns again; the loads are the average of the rounds (Spiess and Florian's optimal strategies, method of successive averages). A minute weighs 1 up to the load factor `demand.transit.crowding.start_load_factor` (0.5, riders over places), rises in a straight line to `demand.transit.crowding.full_multiplier` (1.6) when every place is taken, and stops at `demand.transit.crowding.max_multiplier` (2.5), after Wardman and Whelan's review of crowding values. Cable car and ferry lines have no places and are not weighed. The values are in **Project preferences → Demand model → Assignment**. Set the rounds to 0 to assign once without crowding.
+
 ## Results
 
 - Trips by mode and period, and by purpose.
-- For each line: boardings, the peak load an hour and the busiest stretch.
+- For each line: boardings, the peak load an hour and the busiest stretch. The run also keeps each section's load factor by period (riders over places) for the system test.
 - The busiest stops, and the strongest public transport desire lines between zones.
 - **Trips public transport serves badly:** the pairs of zones with the most car and public transport trips where, in the morning peak, public transport takes more than twice as long as the car door to door (`demand.transit.unserved_time_ratio`), or has no path at all. These are the places where a new or straighter line could win riders. [Suggest lines](street-line-tool.md#suggest-lines) in the street line tool drafts bus lines for them; each zone in the result carries its centre and people for that.
 - How many street links come near their capacity.
@@ -49,7 +53,7 @@ Under a finished run, **Use this run for ridership** makes its boardings the pro
 - the benefit tables' **Riders a weekday** and **Boardings a year**, per line, per mode and in total (the model's number is the medium value; low and high keep the formula's spread);
 - the service table's **Riders a day** column;
 - the fare revenue table, which spreads each line's trips over its stations with the model's boardings;
-- the system test's passenger loads, by stop.
+- the system test's passenger loads: each line the run has takes its riders on each section from the run, with changes between lines and crowding ([Simulator](simulator.md#passenger-loads)).
 
 If you change the timetable after the run, a line that now runs more or fewer departures a weekday keeps the run's ridership moved by the **frequency elasticity** (+0.5 by default, from Levinson and colleagues' Fundamentals of Transportation; Project preferences → All parameters → Benefits): twice the departures gives about 1.41 times the boardings (2 ^ 0.5). The benefit tables then say the ridership is adjusted for frequency, not a full demand run, and the appraisal moves the line's users' benefit and vehicle-km saved with it. Run the demand model again for its full result. Runs made before this was added are not adjusted.
 

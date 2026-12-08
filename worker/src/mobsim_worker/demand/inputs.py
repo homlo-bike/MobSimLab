@@ -136,6 +136,8 @@ class Line:
     name: str
     mode: str
     patterns: list[Pattern]
+    #: Places in one vehicle (seats and standing at the planning density); None: crowding is not weighed.
+    capacity: float | None = None
 
 
 @dataclass
@@ -405,8 +407,16 @@ def parse_transit(raw: Any) -> Transit:
                 v = hw_raw.get(per)
                 hw[per] = None if v is None else _num(v, f"{where} headway ({per})", minimum=30.0)
             pats.append(Pattern(stops=si, run_s=rs, headway_s=hw))
+        cap_raw = ln.get("capacity")
+        cap = None if cap_raw is None else _num(cap_raw, f"line {lid} places per vehicle", minimum=1.0)
         lines.append(
-            Line(id=lid, name=str(ln.get("name") or lid), mode=str(ln.get("mode") or "bus"), patterns=pats)
+            Line(
+                id=lid,
+                name=str(ln.get("name") or lid),
+                mode=str(ln.get("mode") or "bus"),
+                patterns=pats,
+                capacity=cap,
+            )
         )
     catch_raw = raw.get("catchment_m") or {}
     catch = {str(k): _num(v, f"catchment of {k}", minimum=50.0) for k, v in catch_raw.items()}

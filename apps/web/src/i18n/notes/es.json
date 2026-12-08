@@ -350,7 +350,9 @@
     "352f88c9": "planificador de viajes: bicicleta y transporte público",
     "645d7843": "evaluación: beneficio de salud",
     "02807b7f": "evaluación: impuesto sobre el combustible perdido",
-    "26f0b2fe": "evaluación: quién gana"
+    "26f0b2fe": "evaluación: quién gana",
+    "29dab964": "asignación de transporte público: aglomeración",
+    "08129c5c": "prueba del sistema: líneas de calle que coinciden en paradas compartidas"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1266,6 +1268,11 @@
     "3b9e5ce2": "Un coche medio emite 0,167 kg de CO2e por km en el escape (DESNZ 2024) y un litro de gasolina o diésel unos 2,1 a 2,5 kg, es decir, unos 0,07 litros por km. Los coches más viejos y las calles congestionadas consumen más.",
     "eede947a": "Una misma cantidad de dinero vale más para un hogar más pobre. El Green Book permite ponderar los beneficios por el ingreso de quien los recibe y pide mostrar los resultados ponderados junto a los no ponderados, nunca en su lugar. Desactivado por defecto; su decisión — fija en el cálculo de Monte Carlo.",
     "86649419": "El Green Book (2026) pondera el beneficio de un grupo por (ingreso mediano del país ÷ el del grupo) elevado a 1,25. Su revisión de la tasa de descuento recomienda 1,25: la opinión de expertos se sitúa cerca de 1 y la evidencia empírica británica cerca de 1,5, que dan el valor bajo y el alto.",
+    "0d28cc0c": "La ocupación es viajeros entre plazas (sentados y de pie). La aglomeración molesta cuando la mayoría de los asientos están ocupados, entre un tercio y la mitad de las plazas en autobús y metro.",
+    "11dc3649": "La revisión de Wardman y Whelan valora un minuto de pie en unos 1,5 a 2 minutos sin aglomeración. El peso sube en línea recta desde 1 en la ocupación de inicio hasta este valor con ocupación 1.",
+    "575cd455": "Por encima de una ocupación de 1 los viajeros se quedan en tierra en vez de apretarse, así que el peso se detiene aquí y una línea saturada sigue llevando a quien no tiene otra opción.",
+    "207c6728": "Cada ronda pondera cada tramo por su aglomeración y vuelve a asignar; las cargas se promedian entre rondas, que se estabilizan en pocas. 0 asigna una vez sin aglomeración.",
+    "e830cdc5": "Una plaza de parada es el espacio del bordillo donde un autobús carga viajeros (TCQSM, capítulo 6). La mayoría de las paradas tiene una; las compartidas con mucho uso, a menudo dos o tres. Manda el número propio de la parada en la herramienta de líneas de calle.",
     "d8ad0b09": "Flujo de saturación base del HCM: 1.900 coches por hora y carril en ciudades de 250.000 habitantes o más y 1.750 en las menores; carriles estrechos, pendientes y estacionamiento lo reducen. La capacidad en semáforos es este valor por la fracción de tiempo en verde.",
     "8daa0a8f": "Ajuste del HCM del flujo de saturación para un giro a la izquierda protegido: 0,95 para un carril exclusivo. Un giro que cede el paso al tráfico opuesto pierde más; el informe lo cuenta con este factor.",
     "b3d7f23f": "Ajuste del HCM del flujo de saturación para un giro a la derecha: 0,85 para un carril exclusivo, menos donde cruzan muchos peatones. Los carriles compartidos reciben la capacidad de su mezcla de giros.",

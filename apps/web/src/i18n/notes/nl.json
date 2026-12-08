@@ -350,7 +350,9 @@
     "352f88c9": "reisplanner: fiets en ov",
     "645d7843": "beoordeling: gezondheidsbaat",
     "02807b7f": "beoordeling: gederfde brandstofaccijns",
-    "26f0b2fe": "beoordeling: wie wint er"
+    "26f0b2fe": "beoordeling: wie wint er",
+    "29dab964": "OV-toedeling: drukte",
+    "08129c5c": "systeemtest: straatlijnen die elkaar treffen bij gedeelde haltes"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1266,6 +1268,11 @@
     "3b9e5ce2": "Een gemiddelde auto stoot 0,167 kg CO2e per km uit bij de uitlaat (DESNZ 2024) en een liter benzine of diesel ongeveer 2,1 tot 2,5 kg, dus ongeveer 0,07 liter per km. Oudere auto's en drukke straten verbruiken meer.",
     "eede947a": "Een bedrag is meer waard voor een armer huishouden. Het Green Book staat toe voordelen te wegen naar het inkomen van wie ze krijgt, en vraagt de gewogen resultaten naast de ongewogen te tonen, nooit in hun plaats. Standaard uit; uw keuze — vast in de Monte-Carloberekening.",
     "86649419": "Het Green Book (2026) weegt het voordeel van een groep met (mediaan inkomen van het land ÷ dat van de groep) tot de macht 1,25. De herziening van de discontovoet beveelt 1,25 aan: deskundigen zitten rond 1 en het Britse empirische bewijs rond 1,5, wat de lage en hoge waarde geeft.",
+    "0d28cc0c": "Bezettingsgraad is reizigers gedeeld door plaatsen (zit en sta). Drukte stoort zodra de meeste zitplaatsen bezet zijn, in bus en metro een derde tot de helft van de plaatsen.",
+    "11dc3649": "Het overzicht van Wardman en Whelan stelt een staande minuut op zo'n 1,5 tot 2 minuten zonder drukte. Het gewicht stijgt rechtlijnig van 1 bij de beginbezetting tot deze waarde bij bezetting 1.",
+    "575cd455": "Boven bezetting 1 blijven reizigers achter in plaats van zich erin te persen; het gewicht stopt hier en een overvolle lijn vervoert nog wie geen andere keuze heeft.",
+    "207c6728": "Elke ronde weegt elk baanvak naar zijn drukte en deelt opnieuw toe; de belastingen zijn het gemiddelde van de rondes, dat na enkele vaststaat. 0 deelt eenmaal toe zonder drukte.",
+    "e830cdc5": "Een halteplaats is de ruimte langs de stoeprand waar één bus reizigers laat instappen (TCQSM hoofdstuk 6). De meeste haltes hebben er één, drukke gedeelde haltes vaak twee of drie. Het eigen getal van een halte in de straatlijntool gaat voor.",
     "d8ad0b09": "Basisverzadigingsintensiteit volgens het HCM: 1.900 auto's per uur per rijstrook in steden vanaf 250.000 inwoners, 1.750 in kleinere; smalle stroken, hellingen en parkeren verlagen haar. De capaciteit bij verkeerslichten is deze waarde maal het aandeel groen.",
     "8daa0a8f": "HCM-correctie van de verzadigingsintensiteit voor beschermd linksaf: 0,95 voor een strook alleen voor linksaf. Linksaf dat voorrang geeft aan tegenverkeer verliest meer; het rapport rekent met deze factor.",
     "b3d7f23f": "HCM-correctie van de verzadigingsintensiteit voor rechtsaf: 0,85 voor een strook alleen voor rechtsaf, lager waar veel voetgangers oversteken. Gedeelde stroken krijgen de capaciteit van hun mix van richtingen.",
