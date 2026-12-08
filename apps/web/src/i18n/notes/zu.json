@@ -352,7 +352,8 @@
     "02807b7f": "ukuhlolwa: intela kaphethiloli elahlekile",
     "26f0b2fe": "ukuhlolwa: ubani ozuzayo",
     "29dab964": "ukwabiwa kwezokuthutha zomphakathi: isixuku",
-    "08129c5c": "ukuhlolwa kohlelo: imigqa yemigwaqo ihlangana eziteshini ezabelwanayo"
+    "08129c5c": "ukuhlolwa kohlelo: imigqa yemigwaqo ihlangana eziteshini ezabelwanayo",
+    "04549c99": "ukuhlola: amazinga okwethemba"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1278,6 +1279,8 @@
     "b3d7f23f": "Ukulungiswa kwe-HCM kokugeleza okugcwele kokujikela kwesokudla: 0.85 komzila wokujikela kwesokudla kuphela, ngaphansi lapho abahamba ngezinyawo abaningi beqa khona. Imizila eyabelwanayo ithola umthamo wenhlanganisela yokujika kwayo.",
     "740800b9": "HCM: cishe imizuzwana engu-2 ilahleka lapho izimoto zokuqala ziqala nemizuzwana engu-2 ephuzi engasetshenziswa, engu-4 esigabeni ngasinye. Okuluhlaza okusebenzayo yikho okuluhlaza nokuphuzi okulinganiswe ekulingiseni, kususwe leli nani njalo uma kuba luhlaza.",
     "02bc3802": "I-HCM ibala imoto esindayo njengezimoto ezi-2 (1 kanye nokulungiswa okungu-1.0) ngomthamo; amabhasi amade ahlanganisiwe athatha indawo eyengeziwe. Amanani nokuthi v/c kubala imoto ngayinye yomzila ngaleli nani.",
-    "a9ad6629": "HCM ukuma nxazonke: izikhala zokuhamba ezicishe zibe imizuzwana engu-4 lapho zonke izindlela zingena ziminyene, engu-3.2 lapho ingekho ithrafikhi engquzulayo. Umbiko uthatha imoto eyodwa ngalesi sikhathi emzileni ngamunye, ukwenziwa lula kwesahluko 21."
+    "a9ad6629": "HCM ukuma nxazonke: izikhala zokuhamba ezicishe zibe imizuzwana engu-4 lapho zonke izindlela zingena ziminyene, engu-3.2 lapho ingekho ithrafikhi engquzulayo. Umbiko uthatha imoto eyodwa ngalesi sikhathi emzileni ngamunye, ukwenziwa lula kwesahluko 21.",
+    "b26f1abe": "Ayikho imihlahlandlela ebeka umkhawulo. Umphumela ongaphansi kwengxenye eyodwa kwezintathu yokungaqiniseki kwawo encike kumanani okungekho muntu owawahlolayo umi kakhulu kudatha yakho nemithombo efundiwe; shintsha isabelo ukuze sihambisane nokubuyekeza kwakho.",
+    "7f9beb2c": "Ayikho imihlahlandlela ebeka umkhawulo. Uma ingxenye enkulu yokungaqiniseki komphumela incike kumanani azenzakalelayo angahlolwanga, umphumela usho okuningi ngalawo manani kunangephrojekthi; shintsha isabelo ukuze sihambisane nokubuyekeza kwakho."
   }
 }

@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "የመገናኛ ሪፖርት፦ የቀኝ መታጠፊያ መስመር የሙሌት ፍሰት ድርሻ",
     "road.junction_lost_time_s": "የመገናኛ ሪፖርት፦ መብራቱ አረንጓዴ በሆነ ቁጥር የሚጠፋ የአረንጓዴ ጊዜ",
     "road.junction_bus_pce": "የመገናኛ ሪፖርት፦ አንድ አውቶቡስ ወይም ትራም ስንት መኪኖችን ይተካል",
-    "road.junction_allway_headway_s": "የመገናኛ ሪፖርት፦ በሁሉም አቅጣጫ ማቆሚያ መገናኛ ከአንድ መስመር በሚወጡ ሁለት መኪኖች መካከል ያለው ጊዜ"
+    "road.junction_allway_headway_s": "የመገናኛ ሪፖርት፦ በሁሉም አቅጣጫ ማቆሚያ መገናኛ ከአንድ መስመር በሚወጡ ሁለት መኪኖች መካከል ያለው ጊዜ",
+    "appraisal.confidence.high_below": "የእምነት ደረጃ፦ ከውጤቱ ከዚህ ድርሻ ያነሰው ባልተፈተሹ እሴቶች ላይ ሲመሠረት ከፍተኛ",
+    "appraisal.confidence.low_from": "የእምነት ደረጃ፦ ከውጤቱ ቢያንስ ይህ ድርሻ ባልተፈተሹ እሴቶች ላይ ሲመሠረት ዝቅተኛ"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

@@ -857,6 +857,23 @@ export const economicsNl = {
   "apr.group.equity": "Wie wint er",
   "apr.choice.equity.0": "Niet meegeteld",
   "apr.choice.equity.1": "Naast de resultaten getoond",
+  "apr.group.confidence": "Betrouwbaarheidsniveaus",
+  "apr.units.title": "In herkenbare eenheden",
+  "apr.units.perKm":
+    "aanleg {value} per km lijn ({km} km), tegenover {low} tot {high} voor dezelfde werken in de kostenbibliotheek (uit het Transit Costs Project)",
+  "apr.units.perTrip": "economische kosten {value} per rit",
+  "apr.units.perResident": "baten {value} per inwoner van het projectgebied per jaar",
+  "apr.units.tonnes": "{value} t CO2e bespaard per jaar",
+  "apr.conf.title": "Hoeveel vertrouwen de resultaten verdienen",
+  "apr.conf.note":
+    "Elk invoergegeven van het tornadodiagram gaat van zijn lage naar zijn hoge waarde; het niveau zegt hoeveel van de beweging van het resultaat komt van waarden die niemand heeft gecontroleerd, tegenover waarden die u invoerde of waarvan de bron is gelezen. Waarden uit de kostentabellen, de vraagberekening en de batentabellen tellen naar het aandeel gecontroleerde of eigen waarden van elke tabel.",
+  "apr.conf.col.result": "Resultaat",
+  "apr.conf.col.level": "Betrouwbaarheid",
+  "apr.conf.col.why": "Waarom",
+  "apr.conf.level.high": "Hoog",
+  "apr.conf.level.medium": "Middel",
+  "apr.conf.level.low": "Laag",
+  "apr.conf.why": "{share} rust op ongecontroleerde waarden, vooral: {inputs}",
   "apr.gains.access.title": "Bereikbaarheid binnen 45 minuten met het ov, per inkomensgroep",
   "apr.gains.access.note":
     "Gemiddeld bereik van de bewoners van elke groep, voor → na het scenario, uit Bereikbaarheid van bestemmingen op het GIS-tabblad.",

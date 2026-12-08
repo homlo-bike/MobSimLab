@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Relatório de cruzamentos: fração do fluxo de saturação de uma faixa de conversão à direita",
     "road.junction_lost_time_s": "Relatório de cruzamentos: tempo de verde perdido cada vez que o sinal abre",
     "road.junction_bus_pce": "Relatório de cruzamentos: carros equivalentes a um ônibus ou bonde",
-    "road.junction_allway_headway_s": "Relatório de cruzamentos: intervalo entre dois carros saindo de uma parada obrigatória em todas as direções por uma faixa"
+    "road.junction_allway_headway_s": "Relatório de cruzamentos: intervalo entre dois carros saindo de uma parada obrigatória em todas as direções por uma faixa",
+    "appraisal.confidence.high_below": "Nível de confiança: alto quando menos que esta parcela de um resultado se apoia em valores não verificados",
+    "appraisal.confidence.low_from": "Nível de confiança: baixo quando pelo menos esta parcela de um resultado se apoia em valores não verificados"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

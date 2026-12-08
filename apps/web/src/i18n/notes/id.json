@@ -352,7 +352,8 @@
     "02807b7f": "penilaian: pajak bahan bakar yang hilang",
     "26f0b2fe": "penilaian: siapa yang diuntungkan",
     "29dab964": "pembebanan angkutan umum: kepadatan",
-    "08129c5c": "uji sistem: layanan jalan bertemu di halte bersama"
+    "08129c5c": "uji sistem: layanan jalan bertemu di halte bersama",
+    "04549c99": "penilaian: tingkat keyakinan"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1278,6 +1279,8 @@
     "b3d7f23f": "Penyesuaian arus jenuh HCM untuk belok kanan: 0,85 untuk lajur khusus belok kanan, lebih rendah di tempat banyak pejalan kaki menyeberang. Lajur bersama mendapat kapasitas campuran gerakannya.",
     "740800b9": "HCM: sekitar 2 dtk hilang saat mobil pertama berangkat dan 2 dtk kuning tidak terpakai, 4 dtk per fase. Hijau efektif adalah hijau dan kuning yang diukur dalam simulasi dikurangi nilai ini setiap kali menjadi hijau.",
     "02bc3802": "HCM menghitung kendaraan berat sebagai 2 mobil (1 ditambah penyesuaian 1,0) untuk kapasitas; bus gandeng panjang memakan lebih banyak ruang. Volume dan v/c menghitung setiap kendaraan trayek dengan nilai ini.",
-    "a9ad6629": "HCM berhenti semua arah: selang keberangkatan sekitar 4 dtk saat semua kaki simpang ramai, 3,2 dtk tanpa arus konflik. Laporan mengambil satu mobil per waktu ini per lajur, penyederhanaan bab 21."
+    "a9ad6629": "HCM berhenti semua arah: selang keberangkatan sekitar 4 dtk saat semua kaki simpang ramai, 3,2 dtk tanpa arus konflik. Laporan mengambil satu mobil per waktu ini per lajur, penyederhanaan bab 21.",
+    "b26f1abe": "Tidak ada pedoman yang menetapkan ambang. Hasil yang ketidakpastiannya kurang dari sepertiga bertumpu pada nilai yang belum diperiksa siapa pun sebagian besar didukung data Anda sendiri dan sumber yang sudah dibaca; sesuaikan porsinya dengan tinjauan Anda.",
+    "7f9beb2c": "Tidak ada pedoman yang menetapkan ambang. Bila sebagian besar ketidakpastian suatu hasil bertumpu pada nilai bawaan yang belum diperiksa, hasil itu lebih banyak bercerita tentang nilai bawaan daripada tentang proyek; sesuaikan porsinya dengan tinjauan Anda."
   }
 }

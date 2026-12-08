@@ -352,7 +352,8 @@
     "02807b7f": "beoordeling: gederfde brandstofaccijns",
     "26f0b2fe": "beoordeling: wie wint er",
     "29dab964": "OV-toedeling: drukte",
-    "08129c5c": "systeemtest: straatlijnen die elkaar treffen bij gedeelde haltes"
+    "08129c5c": "systeemtest: straatlijnen die elkaar treffen bij gedeelde haltes",
+    "04549c99": "beoordeling: betrouwbaarheidsniveaus"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1278,6 +1279,8 @@
     "b3d7f23f": "HCM-correctie van de verzadigingsintensiteit voor rechtsaf: 0,85 voor een strook alleen voor rechtsaf, lager waar veel voetgangers oversteken. Gedeelde stroken krijgen de capaciteit van hun mix van richtingen.",
     "740800b9": "HCM: ongeveer 2 s verlies bij het optrekken van de eerste auto's en 2 s ongebruikt geel, 4 s per fase. Effectief groen is het in de run gemeten groen en geel min deze waarde bij elke keer groen.",
     "02bc3802": "Het HCM telt een zwaar voertuig als 2 auto's (1 plus correctie 1,0) voor de capaciteit; lange gelede bussen nemen meer ruimte. Intensiteiten en v/c tellen elk lijnvoertuig met deze waarde.",
-    "a9ad6629": "HCM, alzijdige stop: vertrekintervallen van ongeveer 4 s als alle takken druk zijn, 3,2 s zonder conflicterend verkeer. Het rapport rekent één auto per deze tijd per strook, een vereenvoudiging van hoofdstuk 21."
+    "a9ad6629": "HCM, alzijdige stop: vertrekintervallen van ongeveer 4 s als alle takken druk zijn, 3,2 s zonder conflicterend verkeer. Het rapport rekent één auto per deze tijd per strook, een vereenvoudiging van hoofdstuk 21.",
+    "b26f1abe": "Geen richtlijn legt een drempel vast. Een resultaat waarvan de onzekerheid voor minder dan een derde op ongecontroleerde waarden rust, steunt vooral op uw eigen gegevens en gelezen bronnen; pas het aandeel aan uw beoordeling aan.",
+    "7f9beb2c": "Geen richtlijn legt een drempel vast. Rust het grootste deel van de onzekerheid van een resultaat op ongecontroleerde standaardwaarden, dan zegt het resultaat meer over die waarden dan over het project; pas het aandeel aan uw beoordeling aan."
   }
 }

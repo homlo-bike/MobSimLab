@@ -829,6 +829,23 @@ export const economicsJa = {
   "apr.group.equity": "誰が得をするか",
   "apr.choice.equity.0": "含めない",
   "apr.choice.equity.1": "結果と並べて表示",
+  "apr.group.confidence": "信頼度",
+  "apr.units.title": "身近な単位で",
+  "apr.units.perKm":
+    "建設費 路線1kmあたり {value}（{km} km）、費用ライブラリの同種工事では {low}～{high}（Transit Costs Project による）",
+  "apr.units.perTrip": "1トリップあたりの経済費用 {value}",
+  "apr.units.perResident": "事業区域の住民1人あたり年間便益 {value}",
+  "apr.units.tonnes": "年間 {value} t CO2e の削減",
+  "apr.conf.title": "結果をどこまで信頼できるか",
+  "apr.conf.note":
+    "トルネード図の各入力を低い値から高い値へ動かし、結果の動きのうち誰も確認していない値によるものが、ご自身で入力した値や出典が読まれた値によるものに比べてどれだけかを示します。費用表、需要計算、便益表の値は、各表で確認済みまたはご自身で入力した値の割合で数えます。",
+  "apr.conf.col.result": "結果",
+  "apr.conf.col.level": "信頼度",
+  "apr.conf.col.why": "理由",
+  "apr.conf.level.high": "高",
+  "apr.conf.level.medium": "中",
+  "apr.conf.level.low": "低",
+  "apr.conf.why": "{share} が未確認の値に依存しています。主な値：{inputs}",
   "apr.gains.access.title": "公共交通で 45 分以内のアクセス（所得区分別）",
   "apr.gains.access.note":
     "各区分の住民の平均到達数（シナリオ前 → 後）。GIS タブの「機会へのアクセス」から。",

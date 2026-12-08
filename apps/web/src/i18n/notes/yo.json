@@ -352,7 +352,8 @@
     "02807b7f": "ìgbéléwọ̀n: owó-orí epo tí ó sọnù",
     "26f0b2fe": "ìgbéléwọ̀n: ta ni ó jàǹfààní",
     "29dab964": "ìpín ọkọ̀ ìrìnnà gbogbogbò: ìkún èrò",
-    "08129c5c": "àyẹ̀wò ètò: àwọn ọ̀nà òpópónà ń pàdé ní ibùdókọ̀ tí wọ́n pín"
+    "08129c5c": "àyẹ̀wò ètò: àwọn ọ̀nà òpópónà ń pàdé ní ibùdókọ̀ tí wọ́n pín",
+    "04549c99": "ìdíyelé: ìpele ìgbẹ́kẹ̀lé"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1278,6 +1279,8 @@
     "b3d7f23f": "Àtúnṣe HCM ti ìṣàn kíkún fún yíyí sí ọ̀tún: 0.85 fún ọ̀nà yíyí sí ọ̀tún nìkan, kéré sí i níbi tí ọ̀pọ̀ arìnrìn-àjò ń sọdá. Àwọn ọ̀nà àjọlò ń gba agbára àdàpọ̀ yíyí wọn.",
     "740800b9": "HCM: nǹkan bí ìṣẹ́jú-àáyá 2 ń sọnù bí ọkọ̀ àkọ́kọ́ ṣe ń bẹ̀rẹ̀ àti 2 ti iná ofeefee tí a kò lò, 4 ní ìpele kọ̀ọ̀kan. Ewé gidi ni ewé àti ofeefee tí a wọ̀n nínú ìṣàfarawé, ní yíyọ iye yìí kúrò ní gbogbo ìgbà tí ó bá di ewé.",
     "02bc3802": "HCM ń ka ọkọ̀ wúwo sí ọkọ̀ ayọ́kẹ́lẹ́ 2 (1 pẹ̀lú àtúnṣe 1.0) fún agbára; bọ́ọ̀sì gígùn onísopọ̀ ń gba àyè púpọ̀. Iye ọkọ̀ àti v/c ń ka ọkọ̀ ìlà kọ̀ọ̀kan pẹ̀lú iye yìí.",
-    "a9ad6629": "HCM ìdúró gbogbo ẹ̀gbẹ́: àlàfo ìlọ nǹkan bí ìṣẹ́jú-àáyá 4 nígbà tí gbogbo ẹnu ọ̀nà kún, 3.2 láìsí ọkọ̀ tí ó ń kọlu. Ìròyìn ń mú ọkọ̀ kan fún àkókò yìí ní ọ̀nà kọ̀ọ̀kan, ìrọ̀rùn orí 21."
+    "a9ad6629": "HCM ìdúró gbogbo ẹ̀gbẹ́: àlàfo ìlọ nǹkan bí ìṣẹ́jú-àáyá 4 nígbà tí gbogbo ẹnu ọ̀nà kún, 3.2 láìsí ọkọ̀ tí ó ń kọlu. Ìròyìn ń mú ọkọ̀ kan fún àkókò yìí ní ọ̀nà kọ̀ọ̀kan, ìrọ̀rùn orí 21.",
+    "b26f1abe": "Kò sí ìtọ́sọ́nà tí ó fi ààlà lélẹ̀. Àbájáde tí ó kéré sí ìdá mẹ́ta àìdánilójú rẹ̀ gbára lé iye tí ẹnikẹ́ni kò ṣàyẹ̀wò dúró jù lọ lórí dátà tìrẹ àti orísun tí a ti kà; yí ìpín náà padà láti bá àyẹ̀wò rẹ mu.",
+    "7f9beb2c": "Kò sí ìtọ́sọ́nà tí ó fi ààlà lélẹ̀. Nígbà tí èyí tó pọ̀ jù nínú àìdánilójú àbájáde gbára lé iye àtilẹ̀wá tí a kò ṣàyẹ̀wò, àbájáde náà ń sọ nípa àwọn iye wọ̀nyẹn ju nípa iṣẹ́ náà lọ; yí ìpín náà padà láti bá àyẹ̀wò rẹ mu."
   }
 }

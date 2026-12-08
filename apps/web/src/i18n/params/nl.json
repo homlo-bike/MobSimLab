@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Kruispuntrapport: deel van de verzadigingsintensiteit bij een rechtsafstrook",
     "road.junction_lost_time_s": "Kruispuntrapport: groentijd verloren bij elke keer groen",
     "road.junction_bus_pce": "Kruispuntrapport: aantal auto's waarvoor een bus of tram telt",
-    "road.junction_allway_headway_s": "Kruispuntrapport: tijd tussen twee auto's die een alzijdige stopkruising vanaf één rijstrook verlaten"
+    "road.junction_allway_headway_s": "Kruispuntrapport: tijd tussen twee auto's die een alzijdige stopkruising vanaf één rijstrook verlaten",
+    "appraisal.confidence.high_below": "Betrouwbaarheid: hoog als minder dan dit aandeel van een resultaat op ongecontroleerde waarden rust",
+    "appraisal.confidence.low_from": "Betrouwbaarheid: laag als ten minste dit aandeel van een resultaat op ongecontroleerde waarden rust"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

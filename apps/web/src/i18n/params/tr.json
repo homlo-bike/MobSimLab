@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Kavşak raporu: sağa dönüş şeridinde doygun akımın payı",
     "road.junction_lost_time_s": "Kavşak raporu: her yeşil yanışında kaybedilen yeşil süre",
     "road.junction_bus_pce": "Kavşak raporu: bir otobüs veya tramvayın otomobil eşdeğeri",
-    "road.junction_allway_headway_s": "Kavşak raporu: her yönden dur kavşağında bir şeritten çıkan iki otomobil arasındaki süre"
+    "road.junction_allway_headway_s": "Kavşak raporu: her yönden dur kavşağında bir şeritten çıkan iki otomobil arasındaki süre",
+    "appraisal.confidence.high_below": "Güven düzeyi: bir sonucun bu paydan azı kontrol edilmemiş değerlere dayandığında yüksek",
+    "appraisal.confidence.low_from": "Güven düzeyi: bir sonucun en az bu payı kontrol edilmemiş değerlere dayandığında düşük"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

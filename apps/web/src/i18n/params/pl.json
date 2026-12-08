@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Raport skrzyżowań: część natężenia nasycenia pasa do skrętu w prawo",
     "road.junction_lost_time_s": "Raport skrzyżowań: czas zielonego tracony przy każdym zapaleniu zielonego",
     "road.junction_bus_pce": "Raport skrzyżowań: ile samochodów liczy autobus lub tramwaj",
-    "road.junction_allway_headway_s": "Raport skrzyżowań: odstęp między dwoma samochodami odjeżdżającymi z jednego pasa skrzyżowania ze stopem na wszystkich wlotach"
+    "road.junction_allway_headway_s": "Raport skrzyżowań: odstęp między dwoma samochodami odjeżdżającymi z jednego pasa skrzyżowania ze stopem na wszystkich wlotach",
+    "appraisal.confidence.high_below": "Wiarygodność: wysoka, gdy mniej niż ten udział wyniku opiera się na niesprawdzonych wartościach",
+    "appraisal.confidence.low_from": "Wiarygodność: niska, gdy co najmniej ten udział wyniku opiera się na niesprawdzonych wartościach"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",
