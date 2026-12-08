@@ -873,6 +873,23 @@ export const economicsFr = {
   "apr.group.equity": "Qui y gagne",
   "apr.choice.equity.0": "Non comptées",
   "apr.choice.equity.1": "Affichées à côté des résultats",
+  "apr.group.confidence": "Niveaux de confiance",
+  "apr.units.title": "En unités parlantes",
+  "apr.units.perKm":
+    "construction {value} par km de ligne ({km} km), contre {low} à {high} pour les mêmes travaux dans la bibliothèque de coûts (issue du Transit Costs Project)",
+  "apr.units.perTrip": "coût économique {value} par déplacement",
+  "apr.units.perResident": "bénéfices {value} par habitant de la zone du projet et par an",
+  "apr.units.tonnes": "{value} t CO2e évitées par an",
+  "apr.conf.title": "Quelle confiance accorder aux résultats",
+  "apr.conf.note":
+    "Chaque donnée du diagramme en tornade passe de sa valeur basse à sa valeur haute ; le niveau indique quelle part du mouvement du résultat vient de valeurs que personne n'a vérifiées, face aux valeurs que vous avez saisies ou dont la source a été lue. Les valeurs des tables de coûts, du calcul de la demande et des tables de bénéfices comptent selon la part des valeurs de chaque table vérifiées ou saisies par vous.",
+  "apr.conf.col.result": "Résultat",
+  "apr.conf.col.level": "Confiance",
+  "apr.conf.col.why": "Pourquoi",
+  "apr.conf.level.high": "Élevée",
+  "apr.conf.level.medium": "Moyenne",
+  "apr.conf.level.low": "Faible",
+  "apr.conf.why": "{share} repose sur des valeurs non vérifiées, surtout : {inputs}",
   "apr.gains.access.title": "Accès en 45 minutes en transport public, par tranche de revenu",
   "apr.gains.access.note":
     "Accès moyen des habitants de chaque tranche, avant → après le scénario, issu de l'accès aux opportunités dans l'onglet SIG.",

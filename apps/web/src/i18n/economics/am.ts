@@ -813,6 +813,23 @@ export const economicsAm = {
   "apr.group.equity": "ማን ይጠቀማል",
   "apr.choice.equity.0": "አልተቆጠረም",
   "apr.choice.equity.1": "ከውጤቶቹ ጎን ይታያል",
+  "apr.group.confidence": "የእምነት ደረጃዎች",
+  "apr.units.title": "በሚገባ አሃዶች",
+  "apr.units.perKm":
+    "ግንባታ በመስመሩ በእያንዳንዱ ኪ.ሜ {value} ({km} ኪ.ሜ)፣ በወጪ ቤተ መጻሕፍቱ ውስጥ ለተመሳሳይ ሥራዎች ከ{low}–{high} ጋር ሲነጻጸር (ከ Transit Costs Project)",
+  "apr.units.perTrip": "በእያንዳንዱ ጉዞ ኢኮኖሚያዊ ወጪ {value}",
+  "apr.units.perResident": "ለፕሮጀክቱ አካባቢ ነዋሪ በዓመት ጥቅም {value}",
+  "apr.units.tonnes": "በዓመት {value} t CO2e ይቆጠባል",
+  "apr.conf.title": "ውጤቶቹን ምን ያህል ማመን ይቻላል",
+  "apr.conf.note":
+    "የቶርናዶ ገበታው እያንዳንዱ ግብዓት ከዝቅተኛ እሴቱ ወደ ከፍተኛ እሴቱ ይንቀሳቀሳል፤ ደረጃው የውጤቱ ለውጥ ምን ያህሉ ማንም ካልፈተሻቸው እሴቶች እንደሚመጣ፣ ምን ያህሉ ደግሞ እርስዎ ካስገቧቸው ወይም ምንጫቸው ከተነበበ እሴቶች እንደሚመጣ ያሳያል። ከወጪ ሰንጠረዦች፣ ከፍላጎት ስሌት እና ከጥቅም ሰንጠረዦች የሚመጡ እሴቶች በእያንዳንዱ ሰንጠረዥ በተፈተሹ ወይም በራስዎ እሴቶች ድርሻ ይቆጠራሉ።",
+  "apr.conf.col.result": "ውጤት",
+  "apr.conf.col.level": "እምነት",
+  "apr.conf.col.why": "ለምን",
+  "apr.conf.level.high": "ከፍተኛ",
+  "apr.conf.level.medium": "መካከለኛ",
+  "apr.conf.level.low": "ዝቅተኛ",
+  "apr.conf.why": "{share} ባልተፈተሹ እሴቶች ላይ ይመሠረታል፣ በተለይ፦ {inputs}",
   "apr.gains.access.title": "በሕዝብ ትራንስፖርት በ45 ደቂቃ ውስጥ ተደራሽነት፣ በገቢ ቡድን",
   "apr.gains.access.note": "የእያንዳንዱ ቡድን ነዋሪዎች አማካይ ተደራሽነት፣ ከሁኔታው በፊት → በኋላ፣ በGIS ትር ካለው የዕድሎች ተደራሽነት።",
   "apr.gains.access.none":

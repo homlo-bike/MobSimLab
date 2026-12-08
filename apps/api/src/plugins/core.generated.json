@@ -1037,6 +1037,8 @@
     "appraisal.carbon.uk_growth",
     "appraisal.carbon.worldbank",
     "appraisal.carbon.worldbank_growth",
+    "appraisal.confidence.high_below",
+    "appraisal.confidence.low_from",
     "appraisal.contingency.by_stage",
     "appraisal.contingency.p50.concept",
     "appraisal.contingency.p50.pre_tender",

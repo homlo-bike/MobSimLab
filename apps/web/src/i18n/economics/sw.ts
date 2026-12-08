@@ -856,6 +856,23 @@ export const economicsSw = {
   "apr.group.equity": "Nani ananufaika",
   "apr.choice.equity.0": "Haihesabiwi",
   "apr.choice.equity.1": "Inaonyeshwa kando ya matokeo",
+  "apr.group.confidence": "Viwango vya uhakika",
+  "apr.units.title": "Kwa vipimo vinavyoeleweka",
+  "apr.units.perKm":
+    "ujenzi {value} kwa kila km ya njia ({km} km), ikilinganishwa na {low}–{high} kwa kazi hizo hizo katika maktaba ya gharama (kutoka Transit Costs Project)",
+  "apr.units.perTrip": "gharama ya kiuchumi {value} kwa kila safari",
+  "apr.units.perResident": "manufaa {value} kwa kila mkazi wa eneo la mradi kwa mwaka",
+  "apr.units.tonnes": "t {value} CO2e zinazookolewa kwa mwaka",
+  "apr.conf.title": "Matokeo yanaaminika kwa kiasi gani",
+  "apr.conf.note":
+    "Kila ingizo la chati ya kimbunga husogezwa kutoka thamani yake ya chini hadi ya juu; kiwango kinaonyesha sehemu ngapi ya mabadiliko ya matokeo inatokana na thamani ambazo hakuna aliyezikagua, ikilinganishwa na thamani ulizoingiza au ambazo chanzo chake kimesomwa. Thamani za majedwali ya gharama, hesabu ya mahitaji na majedwali ya manufaa huhesabiwa kwa sehemu ya thamani zilizokaguliwa au zako katika kila jedwali.",
+  "apr.conf.col.result": "Matokeo",
+  "apr.conf.col.level": "Uhakika",
+  "apr.conf.col.why": "Kwa nini",
+  "apr.conf.level.high": "Juu",
+  "apr.conf.level.medium": "Wastani",
+  "apr.conf.level.low": "Chini",
+  "apr.conf.why": "{share} inategemea thamani ambazo hazijakaguliwa, hasa: {inputs}",
   "apr.gains.access.title": "Ufikiaji ndani ya dakika 45 kwa usafiri wa umma, kwa kundi la kipato",
   "apr.gains.access.note":
     "Wastani wa ufikiaji wa wakazi wa kila kundi, kabla → baada ya hali, kutoka ufikiaji wa fursa kwenye kichupo cha GIS.",

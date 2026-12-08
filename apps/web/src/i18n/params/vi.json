@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Báo cáo nút giao: tỷ lệ lưu lượng bão hòa của làn rẽ phải",
     "road.junction_lost_time_s": "Báo cáo nút giao: thời gian xanh mất mỗi lần đèn chuyển xanh",
     "road.junction_bus_pce": "Báo cáo nút giao: số ô tô tương đương một xe buýt hoặc tàu điện",
-    "road.junction_allway_headway_s": "Báo cáo nút giao: khoảng cách giữa hai ô tô rời một làn tại nút dừng mọi hướng"
+    "road.junction_allway_headway_s": "Báo cáo nút giao: khoảng cách giữa hai ô tô rời một làn tại nút dừng mọi hướng",
+    "appraisal.confidence.high_below": "Mức tin cậy: cao khi ít hơn tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
+    "appraisal.confidence.low_from": "Mức tin cậy: thấp khi ít nhất tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

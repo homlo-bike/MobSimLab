@@ -864,6 +864,23 @@ export const economicsIt = {
   "apr.group.equity": "Chi ci guadagna",
   "apr.choice.equity.0": "Non contati",
   "apr.choice.equity.1": "Mostrati accanto ai risultati",
+  "apr.group.confidence": "Livelli di affidabilità",
+  "apr.units.title": "In unità concrete",
+  "apr.units.perKm":
+    "costruzione {value} per km di linea ({km} km), rispetto a {low}–{high} per le stesse opere nella libreria dei costi (dal Transit Costs Project)",
+  "apr.units.perTrip": "costo economico {value} per spostamento",
+  "apr.units.perResident": "benefici {value} per residente dell'area del progetto all'anno",
+  "apr.units.tonnes": "{value} t CO2e risparmiate all'anno",
+  "apr.conf.title": "Quanto fidarsi dei risultati",
+  "apr.conf.note":
+    "Ogni dato del grafico a tornado passa dal suo valore basso al suo valore alto; il livello dice quanta parte del movimento del risultato viene da valori che nessuno ha verificato, rispetto a valori inseriti da voi o la cui fonte è stata letta. I valori delle tabelle dei costi, del calcolo della domanda e delle tabelle dei benefici contano secondo la quota di valori verificati o vostri di ciascuna tabella.",
+  "apr.conf.col.result": "Risultato",
+  "apr.conf.col.level": "Affidabilità",
+  "apr.conf.col.why": "Perché",
+  "apr.conf.level.high": "Alta",
+  "apr.conf.level.medium": "Media",
+  "apr.conf.level.low": "Bassa",
+  "apr.conf.why": "Il {share} poggia su valori non verificati, soprattutto: {inputs}",
   "apr.gains.access.title": "Accessibilità in 45 minuti con il trasporto pubblico, per fascia di reddito",
   "apr.gains.access.note":
     "Raggiungibilità media dei residenti di ogni fascia, prima → dopo lo scenario, dall'accesso alle opportunità nella scheda GIS.",

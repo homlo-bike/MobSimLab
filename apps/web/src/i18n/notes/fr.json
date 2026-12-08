@@ -352,7 +352,8 @@
     "02807b7f": "évaluation : taxe sur les carburants perdue",
     "26f0b2fe": "évaluation : qui y gagne",
     "29dab964": "affectation TC : affluence",
-    "08129c5c": "test du système : lignes routières se rencontrant aux arrêts communs"
+    "08129c5c": "test du système : lignes routières se rencontrant aux arrêts communs",
+    "04549c99": "évaluation : niveaux de confiance"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1278,6 +1279,8 @@
     "b3d7f23f": "Ajustement HCM du débit de saturation pour un tourne-à-droite : 0,85 pour une voie réservée, moins là où beaucoup de piétons traversent. Les voies partagées reçoivent la capacité de leur mélange de mouvements.",
     "740800b9": "HCM : environ 2 s perdues au démarrage des premières voitures et 2 s de jaune non utilisées, 4 s par phase. Le vert effectif est le vert et le jaune mesurés dans la simulation moins cette valeur à chaque passage au vert.",
     "02bc3802": "Le HCM compte un véhicule lourd comme 2 voitures (1 plus son ajustement de 1,0) pour la capacité ; les bus articulés longs prennent plus de place. Les débits et le v/c comptent chaque véhicule de ligne à cette valeur.",
-    "a9ad6629": "HCM, arrêts toutes directions : intervalles de départ d'environ 4 s quand toutes les approches sont chargées, 3,2 s sans trafic en conflit. Le rapport prend une voiture par cet intervalle et par voie, une simplification du chapitre 21."
+    "a9ad6629": "HCM, arrêts toutes directions : intervalles de départ d'environ 4 s quand toutes les approches sont chargées, 3,2 s sans trafic en conflit. Le rapport prend une voiture par cet intervalle et par voie, une simplification du chapitre 21.",
+    "b26f1abe": "Aucun guide ne fixe de seuil. Un résultat dont l'incertitude repose pour moins d'un tiers sur des valeurs que personne n'a vérifiées s'appuie surtout sur vos propres données et des sources lues ; adaptez la part à votre revue.",
+    "7f9beb2c": "Aucun guide ne fixe de seuil. Quand l'essentiel de l'incertitude d'un résultat repose sur des valeurs par défaut non vérifiées, le résultat en dit plus sur ces valeurs que sur le projet ; adaptez la part à votre revue."
   }
 }

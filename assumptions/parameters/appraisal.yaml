@@ -3643,3 +3643,41 @@
         The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power
         1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical
         evidence near 1.5, which give the low and high.
+- key: appraisal.confidence.high_below
+  label: "Confidence label: high when less than this share of a result rests on unchecked values"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: confidence labels"
+  values:
+    - context:
+        mode: "*"
+      low: 0.2
+      central: 0.3
+      high: 0.4
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        No guide sets a threshold. A result whose uncertainty rests less than a third on values nobody has
+        checked is mostly backed by your own data and read sources; change the share to suit your review.
+- key: appraisal.confidence.low_from
+  label: "Confidence label: low when at least this share of a result rests on unchecked values"
+  group: Appraisal
+  unit: share
+  used_by:
+    - "appraisal: confidence labels"
+  values:
+    - context:
+        mode: "*"
+      low: 0.5
+      central: 0.6
+      high: 0.7
+      basis: educated-guess
+      sources:
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        No guide sets a threshold. When most of a result's uncertainty rests on unchecked defaults, the result
+        says more about the defaults than about the project; change the share to suit your review.

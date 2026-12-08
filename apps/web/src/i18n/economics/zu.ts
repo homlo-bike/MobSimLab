@@ -863,6 +863,23 @@ export const economicsZu = {
   "apr.group.equity": "Ubani ozuzayo",
   "apr.choice.equity.0": "Akubalwa",
   "apr.choice.equity.1": "Kuboniswa eduze kwemiphumela",
+  "apr.group.confidence": "Amazinga okwethemba",
+  "apr.units.title": "Ngamayunithi aqondakalayo",
+  "apr.units.perKm":
+    "ukwakha {value} ngekhilomitha ngayinye yomzila ({km} km), uma kuqhathaniswa no-{low}–{high} wemisebenzi efanayo kumtapo wezindleko (kusuka ku-Transit Costs Project)",
+  "apr.units.perTrip": "izindleko zomnotho {value} ohambweni ngalunye",
+  "apr.units.perResident": "izinzuzo {value} ngomhlali ngamunye wendawo yephrojekthi ngonyaka",
+  "apr.units.tonnes": "kongiwa u-t {value} CO2e ngonyaka",
+  "apr.conf.title": "Imiphumela ingathenjwa kangakanani",
+  "apr.conf.note":
+    "Okufakwayo ngakunye kweshadi lesiphepho kususwa enanini laso eliphansi kuya kwelinani eliphezulu; izinga likhombisa ukuthi ingakanani yokushintsha komphumela evela kumanani okungekho muntu owawahlolayo, uma kuqhathaniswa namanani owafakile noma imithombo yawo efundiwe. Amanani avela ematafuleni ezindleko, ekubaleni isidingo nasematafuleni ezinzuzo abalwa ngesabelo samanani ahloliwe noma akho kuthebula ngalinye.",
+  "apr.conf.col.result": "Umphumela",
+  "apr.conf.col.level": "Ukwethemba",
+  "apr.conf.col.why": "Kungani",
+  "apr.conf.level.high": "Phezulu",
+  "apr.conf.level.medium": "Maphakathi",
+  "apr.conf.level.low": "Phansi",
+  "apr.conf.why": "{share} kuncike kumanani angahlolwanga, ikakhulukazi: {inputs}",
   "apr.gains.access.title": "Ukufinyelela emizuzwini engu-45 ngezithuthi zomphakathi, ngeqembu leholo",
   "apr.gains.access.note":
     "Isilinganiso sokufinyelela kwabahlali beqembu ngalinye, ngaphambi → ngemuva kwesimo, kusuka ekufinyeleleni emathubeni kuthebhu ye-GIS.",

@@ -218,6 +218,21 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    of time together, up or down (`appraisal.test.growth_ridership`, `appraisal.test.growth_vot`, 0.5 percentage
    points a year each). The value of time figure follows the TAG uncertainty toolkit; the ridership figure is
    an estimate and is marked so in the library.
+   **Confidence labels and relatable units (issue #314).** Each headline result (ENPV, BCR) and each benefit and
+   cost row gets a label, high, medium or low, from the tornado's one-at-a-time swings: the share of the
+   result's swing that comes from inputs nobody checked. An input counts as checked when the planner entered
+   its value or its library entry is `check: read` or `secondary`; an input standing for a whole table (cost
+   tables, the demand run, the benefit tables) counts as that table's checked share, which
+   `tools/appraisal/export_defaults.py` works out from the library. Below `appraisal.confidence.high_below`
+   (0.3) unchecked the label is high, from `appraisal.confidence.low_from` (0.6) it is low. No guide sets these
+   thresholds; they are marked as estimates. The line under each label names the three inputs that weigh most
+   and links to where their values are. Next to the totals, the results show construction cost per km against
+   the cost library's low to high range for the same works (from the Transit Costs Project), the economic cost
+   per trip, the benefit per resident of the project area a year (the present value turned into an equal
+   yearly amount over the operating years) and the tonnes CO2e saved a year. The issue also asked for a size
+   below which GDP growth is off by default (ITF round table 140); the product owner decided on 2026-12-08 to
+   keep it on for every project, so there is no size rule. A back-check of the construction cost against three
+   finished UK schemes is in [R3](../research/r3-appraisal-back-check.md).
 5. **Uncertainty.** Low, medium and high are the 10th, 50th and 90th percentile of 200 seeded draws: construction
    and operating cost from the cost tables' range, ridership from the benefit tables' range (the same draw as the
    fare revenue model, so fares and benefits move together), GDP growth, asset lives, value-of-time growth and

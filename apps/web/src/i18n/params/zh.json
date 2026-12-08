@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "路口报告：右转车道的饱和流率比例",
     "road.junction_lost_time_s": "路口报告：每次转绿时损失的绿灯时间",
     "road.junction_bus_pce": "路口报告：一辆公交车或有轨电车折算的小汽车数",
-    "road.junction_allway_headway_s": "路口报告：全向停车路口同一车道两辆车驶离的间隔"
+    "road.junction_allway_headway_s": "路口报告：全向停车路口同一车道两辆车驶离的间隔",
+    "appraisal.confidence.high_below": "可信度等级：结果依赖未核查数值的比例低于此值时为高",
+    "appraisal.confidence.low_from": "可信度等级：结果依赖未核查数值的比例达到此值时为低"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

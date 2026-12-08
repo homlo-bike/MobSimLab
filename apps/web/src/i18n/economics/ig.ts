@@ -842,6 +842,23 @@ export const economicsIg = {
   "apr.group.equity": "Onye na-erite uru",
   "apr.choice.equity.0": "Agụghị ya",
   "apr.choice.equity.1": "Egosiri n'akụkụ nsonaazụ",
+  "apr.group.confidence": "Ọkwa ntụkwasị obi",
+  "apr.units.title": "N'otu a na-aghọta",
+  "apr.units.perKm":
+    "iwu ụzọ {value} kwa km nke ahịrị ({km} km), ma e jiri ya tụnyere {low}–{high} maka otu ọrụ ahụ n'ọbá akwụkwọ ego (site na Transit Costs Project)",
+  "apr.units.perTrip": "ego akụ na ụba {value} kwa njem",
+  "apr.units.perResident": "uru {value} kwa onye bi n'ógbè ọrụ ahụ kwa afọ",
+  "apr.units.tonnes": "t {value} CO2e echekwara kwa afọ",
+  "apr.conf.title": "Ole a ga-atụkwasị nsonaazụ obi",
+  "apr.conf.note":
+    "A na-ebugharị ntinye ọ bụla nke eserese oke ifufe site na uru ya dị ala gaa na nke dị elu; ọkwa ahụ na-egosi ole n'ime mgbanwe nsonaazụ si n'uru ndị ọ dịghị onye lere anya, ma e jiri ya tụnyere uru ndị i tinyere ma ọ bụ ndị a gụrụ isi mmalite ha. Uru ndị si na tebụl ego, ngụkọ ọchịchọ na tebụl uru ka a na-agụ dịka òkè uru a lechara anya ma ọ bụ nke gị dị na tebụl ọ bụla.",
+  "apr.conf.col.result": "Nsonaazụ",
+  "apr.conf.col.level": "Ntụkwasị obi",
+  "apr.conf.col.why": "Gịnị kpatara",
+  "apr.conf.level.high": "Elu",
+  "apr.conf.level.medium": "Etiti",
+  "apr.conf.level.low": "Ala",
+  "apr.conf.why": "{share} dabere n'uru a na-elebabeghị anya, karịsịa: {inputs}",
   "apr.gains.access.title": "Ịnweta n'ime nkeji 45 site n'ụgbọ njem ọha, dịka otu ego mbata",
   "apr.gains.access.note":
     "Nkezi ihe ndị bi n'otu ọ bụla na-eru, tupu → mgbe ọnọdụ ahụ gasịrị, site na ịnweta ohere na taabụ GIS.",

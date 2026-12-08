@@ -854,6 +854,23 @@ export const economicsHa = {
   "apr.group.equity": "Wa ke amfana",
   "apr.choice.equity.0": "Ba a ƙidaya ba",
   "apr.choice.equity.1": "Ana nunawa kusa da sakamako",
+  "apr.group.confidence": "Matakan amincewa",
+  "apr.units.title": "A raka'o'in da ake fahimta",
+  "apr.units.perKm":
+    "gini {value} a kowane km na layi ({km} km), idan aka kwatanta da {low}–{high} na ayyuka iri ɗaya a ɗakin karatun kuɗi (daga Transit Costs Project)",
+  "apr.units.perTrip": "kuɗin tattalin arziki {value} a kowace tafiya",
+  "apr.units.perResident": "fa'ida {value} ga kowane mazaunin yankin aikin a shekara",
+  "apr.units.tonnes": "ana tara t {value} na CO2e a shekara",
+  "apr.conf.title": "Yaya za a amince da sakamakon",
+  "apr.conf.note":
+    "Ana motsa kowace shigarwa ta zanen guguwa daga ƙaramar ƙimarta zuwa babbar ƙimarta; matakin yana nuna nawa daga cikin sauyin sakamakon ke fitowa daga ƙimomin da babu wanda ya duba, idan aka kwatanta da ƙimomin da ka shigar ko waɗanda aka karanta tushensu. Ƙimomin teburan kuɗi, lissafin buƙata da teburan fa'ida ana ƙirga su gwargwadon rabon ƙimomin da aka duba ko naka a kowane tebur.",
+  "apr.conf.col.result": "Sakamako",
+  "apr.conf.col.level": "Amincewa",
+  "apr.conf.col.why": "Dalili",
+  "apr.conf.level.high": "Babba",
+  "apr.conf.level.medium": "Matsakaici",
+  "apr.conf.level.low": "Ƙasa",
+  "apr.conf.why": "{share} ya dogara ne kan ƙimomin da ba a duba ba, musamman: {inputs}",
   "apr.gains.access.title": "Isa cikin minti 45 ta sufuri na jama'a, bisa rukunin kuɗin shiga",
   "apr.gains.access.note":
     "Matsakaicin isar mazaunan kowane rukuni, kafin → bayan yanayin, daga isa ga damammaki a shafin GIS.",

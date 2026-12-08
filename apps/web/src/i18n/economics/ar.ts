@@ -863,6 +863,23 @@ export const economicsAr = {
   "apr.group.equity": "من المستفيد",
   "apr.choice.equity.0": "غير محتسبة",
   "apr.choice.equity.1": "معروضة بجانب النتائج",
+  "apr.group.confidence": "مستويات الثقة",
+  "apr.units.title": "بوحدات مفهومة",
+  "apr.units.perKm":
+    "البناء {value} لكل كم من الخط ({km} كم)، مقابل {low}–{high} للأعمال نفسها في مكتبة التكاليف (من Transit Costs Project)",
+  "apr.units.perTrip": "التكلفة الاقتصادية {value} لكل رحلة",
+  "apr.units.perResident": "المنافع {value} لكل ساكن في منطقة المشروع سنويًا",
+  "apr.units.tonnes": "توفير {value} طن CO2e سنويًا",
+  "apr.conf.title": "إلى أي حد يمكن الوثوق بالنتائج",
+  "apr.conf.note":
+    "يُحرَّك كل مُدخل في مخطط الإعصار من قيمته الدنيا إلى قيمته العليا؛ ويبيّن المستوى كم من تغيّر النتيجة يأتي من قيم لم يتحقق منها أحد، مقارنةً بالقيم التي أدخلتها أنت أو التي قُرئ مصدرها. تُحسب القيم الآتية من جداول التكاليف وحساب الطلب وجداول المنافع بحسب حصة القيم المتحقق منها أو التي أدخلتها في كل جدول.",
+  "apr.conf.col.result": "النتيجة",
+  "apr.conf.col.level": "الثقة",
+  "apr.conf.col.why": "السبب",
+  "apr.conf.level.high": "عالية",
+  "apr.conf.level.medium": "متوسطة",
+  "apr.conf.level.low": "منخفضة",
+  "apr.conf.why": "{share} يعتمد على قيم غير متحقق منها، أهمها: {inputs}",
   "apr.gains.access.title": "الوصول خلال 45 دقيقة بالنقل العام، حسب فئة الدخل",
   "apr.gains.access.note":
     "متوسط ما يصل إليه سكان كل فئة، قبل ← بعد السيناريو، من الوصول إلى الفرص في تبويب GIS.",

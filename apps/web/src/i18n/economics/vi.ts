@@ -846,6 +846,23 @@ export const economicsVi = {
   "apr.group.equity": "Ai được lợi",
   "apr.choice.equity.0": "Không tính",
   "apr.choice.equity.1": "Hiển thị bên cạnh kết quả",
+  "apr.group.confidence": "Mức độ tin cậy",
+  "apr.units.title": "Theo đơn vị dễ hiểu",
+  "apr.units.perKm":
+    "xây dựng {value} mỗi km tuyến ({km} km), so với {low}–{high} cho cùng loại công trình trong thư viện chi phí (từ Transit Costs Project)",
+  "apr.units.perTrip": "chi phí kinh tế {value} mỗi chuyến đi",
+  "apr.units.perResident": "lợi ích {value} mỗi cư dân khu vực dự án mỗi năm",
+  "apr.units.tonnes": "tiết kiệm {value} t CO2e mỗi năm",
+  "apr.conf.title": "Có thể tin kết quả đến đâu",
+  "apr.conf.note":
+    "Mỗi đầu vào của biểu đồ lốc xoáy được chuyển từ giá trị thấp sang giá trị cao; mức độ cho biết bao nhiêu phần thay đổi của kết quả đến từ các giá trị chưa ai kiểm tra, so với các giá trị bạn nhập hoặc có nguồn đã được đọc. Giá trị từ bảng chi phí, lượt tính nhu cầu và bảng lợi ích được tính theo tỷ lệ giá trị đã kiểm tra hoặc do bạn nhập của từng bảng.",
+  "apr.conf.col.result": "Kết quả",
+  "apr.conf.col.level": "Độ tin cậy",
+  "apr.conf.col.why": "Lý do",
+  "apr.conf.level.high": "Cao",
+  "apr.conf.level.medium": "Trung bình",
+  "apr.conf.level.low": "Thấp",
+  "apr.conf.why": "{share} dựa trên giá trị chưa kiểm tra, chủ yếu: {inputs}",
   "apr.gains.access.title": "Tiếp cận trong 45 phút bằng giao thông công cộng, theo nhóm thu nhập",
   "apr.gains.access.note":
     "Mức tiếp cận trung bình của cư dân mỗi nhóm, trước → sau kịch bản, từ khả năng tiếp cận cơ hội trong thẻ GIS.",

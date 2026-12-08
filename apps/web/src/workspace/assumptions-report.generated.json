@@ -4796,6 +4796,42 @@
     "*": 0
    }
   },
+  "appraisal.confidence.high_below": {
+   "used_by": [
+    "appraisal: confidence labels"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No guide sets a threshold. A result whose uncertainty rests less than a third on values nobody has checked is mostly backed by your own data and read sources; change the share to suit your review."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.confidence.low_from": {
+   "used_by": [
+    "appraisal: confidence labels"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No guide sets a threshold. When most of a result's uncertainty rests on unchecked defaults, the result says more about the defaults than about the project; change the share to suit your review."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "benefit.uplift_inner_share": {
    "used_by": [
     "land value uplift: distance decay"

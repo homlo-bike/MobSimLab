@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Knotenbericht: Anteil der Sättigungsverkehrsstärke bei einem Rechtsabbiegestreifen",
     "road.junction_lost_time_s": "Knotenbericht: verlorene Grünzeit bei jedem Grünbeginn",
     "road.junction_bus_pce": "Knotenbericht: Pkw-Einheiten je Bus oder Tram",
-    "road.junction_allway_headway_s": "Knotenbericht: Zeitabstand zweier Pkw, die eine Allweg-Stoppkreuzung aus einem Fahrstreifen verlassen"
+    "road.junction_allway_headway_s": "Knotenbericht: Zeitabstand zweier Pkw, die eine Allweg-Stoppkreuzung aus einem Fahrstreifen verlassen",
+    "appraisal.confidence.high_below": "Vertrauensstufe: hoch, wenn weniger als dieser Anteil eines Ergebnisses auf ungeprüften Werten beruht",
+    "appraisal.confidence.low_from": "Vertrauensstufe: niedrig, wenn mindestens dieser Anteil eines Ergebnisses auf ungeprüften Werten beruht"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

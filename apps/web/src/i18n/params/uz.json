@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Chorrahalar hisoboti: oʻngga burilish yoʻlagining toʻyinish oqimi ulushi",
     "road.junction_lost_time_s": "Chorrahalar hisoboti: har safar yashil yonganda yoʻqotiladigan yashil vaqt",
     "road.junction_bus_pce": "Chorrahalar hisoboti: bitta avtobus yoki tramvay necha avtomobilga teng",
-    "road.junction_allway_headway_s": "Chorrahalar hisoboti: hamma tomondan toʻxtash chorrahasida bir yoʻlakdan chiqadigan ikki avtomobil orasidagi vaqt"
+    "road.junction_allway_headway_s": "Chorrahalar hisoboti: hamma tomondan toʻxtash chorrahasida bir yoʻlakdan chiqadigan ikki avtomobil orasidagi vaqt",
+    "appraisal.confidence.high_below": "Ishonch darajasi: natijaning shu ulushidan kami tekshirilmagan qiymatlarga tayansa, yuqori",
+    "appraisal.confidence.low_from": "Ishonch darajasi: natijaning kamida shu ulushi tekshirilmagan qiymatlarga tayansa, past"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

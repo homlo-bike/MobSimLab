@@ -1405,6 +1405,11 @@ export interface Appraisal {
   /** All lines, the medium case, year by year. */
   years: CashYear[];
   tornado: TornadoBar[];
+  /**
+   * All lines' medium case with each tornado input at its low and at its high, the others at their central,
+   * for the confidence labels (#314).
+   */
+  sensitivity: { name: string; low: Present; high: Present }[];
   switching: Switching[];
   tests: Scenario[];
   draws: number;
@@ -1521,8 +1526,8 @@ function tornadoNames(
     // The health benefit needs a demand run; the fuel tax is a transfer and does not move the ENPV.
     if (key.startsWith("appraisal.health.") && !withDemand) continue;
     if (key.startsWith("appraisal.fuel_tax.")) continue;
-    // The equity weights are shown beside the ENPV, never in it (#306).
-    if (key.startsWith("appraisal.equity.")) continue;
+    // The equity weights are shown beside the ENPV, never in it (#306); the confidence thresholds label it.
+    if (key.startsWith("appraisal.equity.") || key.startsWith("appraisal.confidence.")) continue;
     // The previous modes count with riders and a region: only that region's shares, and the speeds only for the
     // time saving from them. Fares saved are shown, not counted.
     if (key.startsWith("appraisal.prev.")) {
@@ -1646,13 +1651,17 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     notes.push({ key: "apr.note.noWalk" });
   // Tornado: each value at its low and its high, the others at their central.
   const tornado: TornadoBar[] = [];
+  const sensitivity: Appraisal["sensitivity"] = [];
   for (const name of tornadoNames(all, input.income, withDemand, input.prefs, input.country)) {
     const at =
       (i: 0 | 2): Pick =>
       (nm, t) =>
         nm === name ? t[i] : t[1];
-    const lo = run(all, at(0), centralFares(at(0))).result.enpv;
-    const hi = run(all, at(2), centralFares(at(2))).result.enpv;
+    const low = run(all, at(0), centralFares(at(0))).result;
+    const high = run(all, at(2), centralFares(at(2))).result;
+    sensitivity.push({ name, low, high });
+    const lo = low.enpv;
+    const hi = high.enpv;
     if (Math.abs(hi - lo) < 1e-9 * Math.max(1, Math.abs(base.result.enpv))) continue;
     const p = PARAMS[name];
     const tri = p ? paramValue(name, "*", input.prefs) : null;
@@ -1757,7 +1766,7 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
       };
     }),
   ];
-  return { rows, years: base.years, tornado, switching, tests, draws: n, notes };
+  return { rows, years: base.years, tornado, sensitivity, switching, tests, draws: n, notes };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -1993,6 +2002,10 @@ export function appraisalSettingGroups(
     {
       title: "apr.group.health",
       keys: [HEALTH_COUNT, ...Object.values(HEALTH), FUEL_DUTY, FUEL_PER_KM],
+    },
+    {
+      title: "apr.group.confidence",
+      keys: ["appraisal.confidence.high_below", "appraisal.confidence.low_from"],
     },
     {
       title: "apr.group.equity",

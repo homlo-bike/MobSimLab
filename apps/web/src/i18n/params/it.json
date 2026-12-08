@@ -726,7 +726,9 @@
     "road.junction_right_turn_factor": "Rapporto incroci: quota del flusso di saturazione di una corsia di svolta a destra",
     "road.junction_lost_time_s": "Rapporto incroci: verde perso a ogni accensione del verde",
     "road.junction_bus_pce": "Rapporto incroci: auto equivalenti a un autobus o tram",
-    "road.junction_allway_headway_s": "Rapporto incroci: intervallo tra due auto che lasciano uno stop in tutte le direzioni da una corsia"
+    "road.junction_allway_headway_s": "Rapporto incroci: intervallo tra due auto che lasciano uno stop in tutte le direzioni da una corsia",
+    "appraisal.confidence.high_below": "Livello di affidabilità: alto quando meno di questa quota di un risultato poggia su valori non verificati",
+    "appraisal.confidence.low_from": "Livello di affidabilità: basso quando almeno questa quota di un risultato poggia su valori non verificati"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",

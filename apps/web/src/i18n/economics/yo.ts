@@ -840,6 +840,23 @@ export const economicsYo = {
   "apr.group.equity": "Ta ni ó jàǹfààní",
   "apr.choice.equity.0": "A kò kà á",
   "apr.choice.equity.1": "A fi hàn lẹ́gbẹ̀ẹ́ àbájáde",
+  "apr.group.confidence": "Ìpele ìgbẹ́kẹ̀lé",
+  "apr.units.title": "Ní ẹ̀yà tí ó yéni",
+  "apr.units.perKm":
+    "ìkọ́lé {value} fún kìlómítà kọ̀ọ̀kan ti ọ̀nà ({km} km), ní ìfiwéra pẹ̀lú {low}–{high} fún iṣẹ́ kan náà nínú ibi-ìkówèésí iye-owó (láti Transit Costs Project)",
+  "apr.units.perTrip": "iye-owó ọrọ̀-ajé {value} fún ìrìn-àjò kọ̀ọ̀kan",
+  "apr.units.perResident": "àǹfààní {value} fún olùgbé kọ̀ọ̀kan agbègbè iṣẹ́ náà lọ́dún",
+  "apr.units.tonnes": "t {value} CO2e tí a fipamọ́ lọ́dún",
+  "apr.conf.title": "Báwo ni a ṣe lè gbẹ́kẹ̀lé àbájáde tó",
+  "apr.conf.note":
+    "A máa ń gbé ìwọlé kọ̀ọ̀kan ti àwòrán ìjì láti iye rẹ̀ tó kéré sí iye rẹ̀ tó ga; ìpele náà ń sọ iye tí ìyípadà àbájáde ń wá láti inú iye tí ẹnikẹ́ni kò ṣàyẹ̀wò, ní ìfiwéra pẹ̀lú iye tí o tẹ̀ sí i tàbí tí a ti ka orísun wọn. Àwọn iye láti inú tábìlì iye-owó, ìṣirò ìbéèrè àti tábìlì àǹfààní ni a ń kà gẹ́gẹ́ bí ìpín iye tí a ti ṣàyẹ̀wò tàbí tìrẹ nínú tábìlì kọ̀ọ̀kan.",
+  "apr.conf.col.result": "Àbájáde",
+  "apr.conf.col.level": "Ìgbẹ́kẹ̀lé",
+  "apr.conf.col.why": "Ìdí",
+  "apr.conf.level.high": "Gíga",
+  "apr.conf.level.medium": "Àárín",
+  "apr.conf.level.low": "Kékeré",
+  "apr.conf.why": "{share} gbára lé iye tí a kò ṣàyẹ̀wò, pàápàá: {inputs}",
   "apr.gains.access.title": "Ìráyè láàrin ìṣẹ́jú 45 pẹ̀lú ọkọ̀ ìrìnnà gbogbogbò, gẹ́gẹ́ bí ẹgbẹ́ owó-wíwọlé",
   "apr.gains.access.note":
     "Àròpín ohun tí àwọn olùgbé ẹgbẹ́ kọ̀ọ̀kan ń dé, ṣáájú → lẹ́yìn àbá náà, láti ìráyè sí àǹfààní nínú táàbù GIS.",
