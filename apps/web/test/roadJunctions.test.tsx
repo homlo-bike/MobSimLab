@@ -134,7 +134,7 @@ describe("junction report", () => {
     const result = {
       ...base,
       second: { ...base, run: { from_s: 16 * H, to_s: 18 * H }, junctions: [junction("b", "E", 70)] },
-    } as RoadResult;
+    } as unknown as RoadResult;
     const tables = roadTables(result, null);
     const t = tables.find((x) => x.name === "junctions")!;
     const col = (name: string) => t.columns.find((c) => c.name === name)!.values;
