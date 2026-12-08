@@ -824,7 +824,7 @@ export function CapacityRun({
   const plannedKey = showPlanned
     ? JSON.stringify([plannedWindow, settings, railway, streetLines, depots, fleet, prefs])
     : null;
-  const loadPlanned = useCallback(async (): Promise<Replay> => {
+  const loadPlanned = useCallback(async (): Promise<Replay | null> => {
     const w = periodWindow();
     if (!w) throw new Error(t("capacity.badPeriod"));
     const params = { ...settings, ...w };
@@ -858,7 +858,8 @@ export function CapacityRun({
       { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w },
       { parking: await parkingNow(), planned: true },
     );
-    if (!r) throw new Error(t("capacity.replay.none"));
+    // Nothing runs in the period (a project with only railways and no train then, say): nothing to show, which
+    // is no error (Webtop retest: a red "nothing to replay" error on opening a project).
     return r;
     // Made again only when what it shows changes (the key holds the period, settings, network and depots).
     // eslint-disable-next-line react-hooks/exhaustive-deps -- made again only when what it shows changes

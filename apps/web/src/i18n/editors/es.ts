@@ -50,6 +50,14 @@ export const editorsEs = {
   "rail.import.noLines": "El archivo no contiene líneas.",
   "rail.import.tooLarge":
     "El archivo es demasiado grande: como máximo 50 MB, 2.000 líneas y 20.000 vértices.",
+  "rail.export.title": "Intercambio con herramientas de obra civil y BIM",
+  "rail.export.landxml": "Exportar LandXML",
+  "rail.export.ifc": "Exportar IFC 4.3",
+  "rail.export.hint":
+    "Cada vía y vía de estación como un eje de rectas, clotoides y arcos, con su perfil longitudinal según las alturas del terreno, en la zona UTM del dibujo.",
+  "rail.export.failed": "No se pudo crear el archivo: {error}",
+  "rail.export.noHeights":
+    "Exportado sin perfiles longitudinales: no se cargaron las alturas del terreno ({reason}).",
   "rail.accept.title": "Hallazgos que puede aceptar",
   "rail.accept.button": "Aceptar con un motivo",
   "rail.accept.reason": "Motivo",
@@ -506,6 +514,19 @@ export const editorsEs = {
   "street.greenWire": "(verde: línea aérea)",
   "street.rulesNote":
     "Los autobuses nunca giran en U ni dan marcha atrás; rodean la manzana. Una parada solo la atienden vehículos con la acera del lado de las puertas. Datos de calles © colaboradores de OpenStreetMap.",
+  "street.swept.show": "Mostrar las trayectorias barridas en giros y paradas",
+  "street.swept.busy": "Calculando las trayectorias barridas…",
+  "street.swept.none": "El vehículo pasa en cada giro y parada.",
+  "street.swept.hint":
+    "Gris: el espacio que barre la carrocería. Puntos rojos: donde invade un bordillo, se acerca demasiado a coches aparcados o entra en otro carril; se listan en las comprobaciones.",
+  "street.swept.failed": "No se pudieron calcular las trayectorias barridas: {error}",
+  "street.swept.check": "Trayectoria barrida {place}: {problems}",
+  "street.swept.atStop": "en la parada {name}",
+  "street.swept.atTurn": "en el giro de {degrees}°",
+  "street.swept.kerb": "sobre el bordillo {depth}",
+  "street.swept.parked": "dentro del margen de los coches aparcados {depth}",
+  "street.swept.oncoming": "en el carril contrario {depth}",
+  "street.swept.lane": "en otro carril {depth}",
   "street.check.point": "Punto {n}: {message}",
   "street.check.after": "Después del punto {n}: {message}",
   "street.check.depot": "Cochera: {message}",

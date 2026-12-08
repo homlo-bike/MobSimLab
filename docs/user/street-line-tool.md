@@ -84,6 +84,18 @@ The rules are the project's, for every street line: **Project preferences → Pa
 - **Red dashed leg:** no legal path. A one-way street, turn ban, vehicle limit, or a dead end without a turning circle blocks it.
 - **Red point:** no usable road nearby, or a stop on the wrong side of a one-way street.
 
+### Swept paths at turns and stops
+
+Tick **Show swept paths at turns and stops** (under _Service_) to see the space the line's vehicle needs where it turns by 25° or more and where it pulls in to a stop. Each place is driven from a vehicle length before it to 10 m past it: the front axle follows the route in its lane, with the corners rounded no tighter than the vehicle can steer (its catalogue turning circle, else `depot.turning_circle_m`, 24 m) and no wider than the straights beside the corner allow, and the rear axle and any trailer follow behind. The body is drawn as a grey band with the paths of its outer corners.
+
+The band is checked against the street layout, with the GIS tab's street setups applied. A red dot and a warning in the checks mark where the body:
+
+- reaches over a kerb, a sidewalk, an island or a green strip, or over a junction's sidewalk corner (a bus bay's recess is part of the road);
+- comes closer to a parking lane than the clearance `depot.swept_clearance_m` (0.3 m);
+- reaches more than 0.3 m into the oncoming lane or into another lane the line does not use.
+
+Click a warning to move the map to the spot. The check needs the street tiles under the route, so it works out the paths a moment after the line changes. Inside a junction there are no lanes, so only the kerbs count there.
+
 ## Level crossings
 
 Where the line crosses a railway on the level, buses wait while the barriers or tram signals close the street. The expected wait is added to the running time of every leg that crosses, so the cycle time, the vehicles needed and the journey planner include it. The panel's **Level crossings** section lists each crossing with its wait per pass, closures an hour and how long the street is closed.

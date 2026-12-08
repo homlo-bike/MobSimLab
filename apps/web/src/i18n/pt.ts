@@ -399,6 +399,7 @@ export const pt: Messages = {
   "prefs.demandStep.calibration": "Calibração",
   "prefs.demandAll": "Todos os passos",
   "prefs.paramsTitle": "Todos os parâmetros",
+  "prefs.importTitle": "Importar",
   "prefs.paramsIntro":
     "Cada valor da biblioteca de pressupostos. Defina o seu para todos os modos ou para um modo; o valor de um modo prevalece sobre o de todos os modos. O valor da biblioteca fica ao lado.",
   "prefs.paramsElsewhere":
