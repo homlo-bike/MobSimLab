@@ -156,12 +156,19 @@ export function depotInput(
   };
 }
 
-/** Purpose: whether a vehicle fits a slot: long enough, and wide enough with 0.3 m to spare. */
+/**
+ * How much longer than its slot a vehicle may be, m (Rust depot-layout `SLOT_LENGTH_SLACK_M`): slots are as long
+ * as the vehicle they were laid out for, with the longitudinal gap between them, so a 12.135 m eCitaro parks in a
+ * 12 m bus's slot (retest 2026-12-08).
+ */
+export const SLOT_LENGTH_SLACK_M = 0.25;
+
+/** Purpose: whether a vehicle fits a slot: up to `SLOT_LENGTH_SLACK_M` longer, and wide enough with 0.3 m to spare. */
 export function fits(
   v: Pick<VehicleSpec, "length_m" | "width_m">,
   s: Pick<Slot, "length_m" | "width_m">,
 ): boolean {
-  return v.length_m <= s.length_m + 0.05 && v.width_m <= s.width_m - 0.3 + 1e-9;
+  return v.length_m <= s.length_m + SLOT_LENGTH_SLACK_M + 1e-9 && v.width_m <= s.width_m - 0.3 + 1e-9;
 }
 
 /** Why a line cannot use a depot, or null when it can. */

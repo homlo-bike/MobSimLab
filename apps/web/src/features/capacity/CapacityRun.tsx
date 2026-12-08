@@ -49,7 +49,9 @@ import type {
 import { engineErrorText, type EngineMsg, type EngineNote, useEngineText } from "../../i18n/engine";
 import { FindingsList } from "../advice/Findings";
 import { capacityFindings } from "./advice";
-import { crowdLinks, drawCrowding, removeCrowding, stopPlaces } from "./crowdMap";
+import { crowdLinks, drawCrowding, linkPaths, removeCrowding, stopPlaces } from "./crowdMap";
+import { loadRailEngine } from "../railways/engine";
+import type { LonLat } from "../street-lines/types";
 import { topologyLocator } from "./place";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { ReplayPlayer } from "../road-sim/ReplayPlayer";
@@ -736,7 +738,34 @@ export function CapacityRun({
       ),
     [railway, loads, streets],
   );
-  const crowd = useMemo(() => crowdLinks(loads, places), [loads, places]);
+  // The tracks' centre lines, for drawing the rail links along the tracks: built (without terrain or
+  // service) only while the crowding shows on a map.
+  const [tracks, setTracks] = useState<LonLat[][]>([]);
+  const railKey =
+    map && crowdOnMap && railway?.tracks?.length && Object.keys(loads).some((k) => k.startsWith("rail:"))
+      ? JSON.stringify(railway)
+      : "";
+  useEffect(() => {
+    if (!railKey) return;
+    let live = true;
+    void loadRailEngine()
+      .then((e) => {
+        try {
+          const view = e.build(JSON.parse(railKey) as Network, null);
+          if (live) setTracks(view.tracks.map((t) => t.centre).filter((c) => c.length >= 2));
+        } finally {
+          e.dispose();
+        }
+      })
+      .catch(() => live && setTracks([]));
+    return () => {
+      live = false;
+    };
+  }, [railKey]);
+  const crowd = useMemo(
+    () => crowdLinks(loads, places, linkPaths(streets, tracks, places)),
+    [loads, places, streets, tracks],
+  );
   useEffect(() => {
     if (!map) return;
     if (crowdOnMap && crowd.length > 0) drawCrowding(map, crowd);

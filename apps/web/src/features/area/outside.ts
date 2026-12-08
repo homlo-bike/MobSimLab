@@ -46,19 +46,79 @@ function pluginPoints(doc: unknown): (LonLat | undefined)[] {
   return pts;
 }
 
-const R = 6_378_137;
 const RAD = Math.PI / 180;
+
+// Transverse Mercator on the WGS 84 ellipsoid, as crates/rail-design/src/proj.rs (Krüger series to fourth
+// order in n, Karney 2011). A sphere put Damascus Qadam's trains 200–300 m east of their tracks, 167 km
+// from the Syria test's origin (retest 2026-12-08).
+const A = 6_378_137;
+const F = 1 / 298.257_223_563;
+const N = F / (2 - F);
+const N2 = N * N;
+const N3 = N2 * N;
+const N4 = N3 * N;
+const A_HAT = (A / (1 + N)) * (1 + N2 / 4 + (N2 * N2) / 64);
+const ALPHA = [
+  N / 2 - (2 * N2) / 3 + (5 * N3) / 16 + (41 * N4) / 180,
+  (13 * N2) / 48 - (3 * N3) / 5 + (557 * N4) / 1440,
+  (61 * N3) / 240 - (103 * N4) / 140,
+  (49561 * N4) / 161280,
+];
+const BETA = [
+  N / 2 - (2 * N2) / 3 + (37 * N3) / 96 - N4 / 360,
+  N2 / 48 + N3 / 15 - (437 * N4) / 1440,
+  (17 * N3) / 480 - (37 * N4) / 840,
+  (4397 * N4) / 161280,
+];
+const DELTA = [
+  2 * N - (2 * N2) / 3 - 2 * N3 + (116 * N4) / 45,
+  (7 * N2) / 3 - (8 * N3) / 5 - (227 * N4) / 45,
+  (56 * N3) / 15 - (136 * N4) / 35,
+  (4279 * N4) / 630,
+];
+const E2N = (2 * Math.sqrt(N)) / (1 + N);
+
+/** Purpose: the northing of a latitude on the central meridian, m (the origin's, for local y). */
+function northing(lat: number): number {
+  const phi = lat * RAD;
+  const t = Math.sinh(Math.atanh(Math.sin(phi)) - E2N * Math.atanh(E2N * Math.sin(phi)));
+  const xi = Math.atan2(t, 1);
+  let n = xi;
+  ALPHA.forEach((a, j) => {
+    n += a * Math.sin(2 * (j + 1) * xi);
+  });
+  return A_HAT * n;
+}
+
+/** The origins' northings, worked out once each. */
+const northings = new Map<number, number>();
 
 /**
  * Purpose: a point of the railway design (metres east and north on a transverse Mercator round its origin, as
- * crates/rail-design/src/proj.rs) back in degrees, on a sphere: within a few hundred metres over 300 km, enough
- * to tell whether it lies in the project area.
+ * crates/rail-design/src/proj.rs) back in degrees, the way the rail engine does it.
  */
 export function railLonLat(origin: LonLat, x: number, y: number): LonLat {
-  const d = y / R + origin[1] * RAD;
-  const lat = Math.asin(Math.sin(d) / Math.cosh(x / R));
-  const lon = origin[0] * RAD + Math.atan2(Math.sinh(x / R), Math.cos(d));
-  return [lon / RAD, lat / RAD];
+  let n0 = northings.get(origin[1]);
+  if (n0 === undefined) {
+    n0 = northing(origin[1]);
+    northings.set(origin[1], n0);
+  }
+  const xi = (y + n0) / A_HAT;
+  const eta = x / A_HAT;
+  let xi1 = xi;
+  let eta1 = eta;
+  BETA.forEach((b, j) => {
+    const k = 2 * (j + 1);
+    xi1 -= b * Math.sin(k * xi) * Math.cosh(k * eta);
+    eta1 -= b * Math.cos(k * xi) * Math.sinh(k * eta);
+  });
+  const chi = Math.asin(Math.sin(xi1) / Math.cosh(eta1));
+  let phi = chi;
+  DELTA.forEach((d, j) => {
+    phi += d * Math.sin(2 * (j + 1) * chi);
+  });
+  const lam = Math.atan2(Math.sinh(eta1), Math.cos(xi1));
+  return [origin[0] + lam / RAD, phi / RAD];
 }
 
 /**

@@ -5,7 +5,7 @@
 //! stops. Editing a point re-routes only its two adjacent legs.
 
 use crate::crossings::{passes, CrossingWait, LevelCrossing};
-use crate::geo::dist;
+use crate::geo::{dist, SegmentProjection};
 use crate::graph::RoadGraph;
 use crate::junctions::{path_waits, JunctionWaitView, JunctionWaits};
 use crate::profile::{RoutingRules, TrafficSide, VehicleProfile};
@@ -47,6 +47,20 @@ pub enum StopDesign {
     /// A bay cut into the sidewalk: the vehicle pulls out of the lane into it, so traffic can pass.
     Bay,
 }
+
+/// Purpose: whether the segments p–q and a–b cross (touching counts).
+fn segments_cross(p: (f64, f64), q: (f64, f64), a: (f64, f64), b: (f64, f64)) -> bool {
+    let side = |o: (f64, f64), u: (f64, f64), v: (f64, f64)| {
+        (u.0 - o.0) * (v.1 - o.1) - (u.1 - o.1) * (v.0 - o.0)
+    };
+    let (d1, d2) = (side(a, b, p), side(a, b, q));
+    let (d3, d4) = (side(p, q, a), side(p, q, b));
+    d1 * d2 <= 0.0 && d3 * d4 <= 0.0
+}
+
+/// How much further than the nearest road a stop may snap to another road that can serve its
+/// sidewalk, m: across a divided avenue's median or a junction at the end of the line, not a block away.
+const OTHER_ROAD_M: f64 = 20.0;
 
 /// Depth of a bus bay, from the kerb line into the sidewalk, m.
 pub const BAY_DEPTH_M: f64 = 3.0;
@@ -747,6 +761,9 @@ impl StreetLine {
     }
 
     /// Snap a click to the road. Stops keep only the arc that has the click on its door side.
+    /// A stop whose nearest road cannot be served from that sidewalk (a one-way carriageway of a
+    /// divided avenue, a turning loop or a cross street at the end of the line) snaps to the
+    /// nearest road close by that can, before it is reported on the wrong sidewalk.
     fn snap(
         &self,
         g: &RoadGraph,
@@ -761,6 +778,37 @@ impl StreetLine {
                     distance = format!("{} m", self.rules.max_snap_m)
                 )
             })?;
+        if let Some(found) = self.anchors_on(g, seg_id, &pr, stop) {
+            return Ok(found);
+        }
+        if stop {
+            let reach = (pr.dist + OTHER_ROAD_M).min(self.rules.max_snap_m);
+            let near = &g.segments[seg_id as usize];
+            let (a, b) = (g.nodes[near.a as usize].xy, g.nodes[near.b as usize].xy);
+            // Not across the nearest road: the far carriageway of a divided road would put the
+            // stop's passengers on the other side of the street from the vehicle.
+            if let Some((s, p)) = g.nearest_segment_where(click, &self.profile, reach, |s, p| {
+                s != seg_id
+                    && !segments_cross(click, p.q, a, b)
+                    && self.anchors_on(g, s, p, true).is_some()
+            }) {
+                if let Some(found) = self.anchors_on(g, s, &p, true) {
+                    return Ok(found);
+                }
+            }
+        }
+        Err(msg!("street.line.wrong_sidewalk"))
+    }
+
+    /// Purpose: the arcs of a segment a point may anchor to (for a stop, those with the point on
+    /// their door side) and the side of the segment it is on; None when there are none.
+    fn anchors_on(
+        &self,
+        g: &RoadGraph,
+        seg_id: u32,
+        pr: &SegmentProjection,
+        stop: bool,
+    ) -> Option<(Vec<Anchor>, f64)> {
         let seg = &g.segments[seg_id as usize];
         // cross > 0: click is left of a → b. For the reverse arc the sides swap.
         let mut out = Vec::new();
@@ -782,10 +830,10 @@ impl StreetLine {
             }
         }
         if out.is_empty() {
-            return Err(msg!("street.line.wrong_sidewalk"));
+            return None;
         }
         let side = if pr.cross > 0.0 { 1.0 } else { -1.0 };
-        Ok((out, side))
+        Some((out, side))
     }
 
     fn resnap(&mut self, g: &RoadGraph, i: usize) {

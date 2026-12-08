@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { type Finding, FindingsList, rankFindings } from "../src/features/advice/Findings";
 import { capacityFindings, sectionAdvice } from "../src/features/capacity/advice";
 import type { LineState } from "../src/features/capacity/CapacityResults";
-import { crowdLinks, type StopPlaces } from "../src/features/capacity/crowdMap";
+import { crowdLinks, linkPaths, type StopPlaces } from "../src/features/capacity/crowdMap";
+import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { lineLoad, type LineLoad, type LoadLine } from "../src/features/capacity/loads";
 import { topologyLocator } from "../src/features/capacity/place";
 import type { BottleneckSection, Point } from "../src/features/capacity/types";
@@ -214,6 +215,66 @@ describe("crowding map", () => {
     expect(links.find((x) => x.to[0] + x.from[0] === 1)!.occupancy).toBe(
       Math.max(...ab.map((x) => x.occupancy)),
     );
+  });
+
+  it("draws a link along the tracks and along the routed street, not straight (retest 2026-12-08)", () => {
+    const places: StopPlaces = {
+      "rail:M1": new Map<string, [number, number]>([
+        ["A", [0, 0]],
+        ["B", [0.01, 0]],
+      ]),
+      "street:0": new Map<string, [number, number]>([
+        ["S1", [0, 1]],
+        ["S2", [0.01, 1]],
+      ]),
+    };
+    // A track bending north between the two stations.
+    const tracks: [number, number][][] = [
+      [
+        [0, 0],
+        [0.005, 0.004],
+        [0.01, 0],
+      ],
+    ];
+    const street = {
+      view: {
+        points: [
+          { id: 1, kind: "stop", name: "S1", seq: 0, lonlat: [0, 1] },
+          { id: 2, kind: "via", name: "", seq: 1, lonlat: [0.005, 1.002] },
+          { id: 3, kind: "stop", name: "S2", seq: 2, lonlat: [0.01, 1] },
+        ],
+        legs: [
+          {
+            index: 0,
+            from: 1,
+            to: 2,
+            coords: [
+              [0, 1],
+              [0.005, 1.002],
+            ],
+            length_m: 1,
+          },
+          {
+            index: 1,
+            from: 2,
+            to: 3,
+            coords: [
+              [0.005, 1.002],
+              [0.01, 1],
+            ],
+            length_m: 1,
+          },
+        ],
+      },
+    } as unknown as SavedStreetLine;
+    const paths = linkPaths([{ line: street, index: 0 }], tracks, places);
+    expect(paths("rail:M1", "A", "B")!.some(([, lat]) => lat > 0.003)).toBe(true);
+    expect(paths("street:0", "S1", "S2")!.some(([, lat]) => lat > 1.001)).toBe(true);
+    // The other way round runs the same way backwards.
+    expect(paths("street:0", "S2", "S1")![0]).toEqual([0.01, 1]);
+    // Unknown: none, so the link is drawn straight.
+    expect(paths("street:0", "S1", "X")).toBeNull();
+    expect(linkPaths([], [], places)("rail:M1", "A", "B")).toBeNull();
   });
 
   it("places a chainage of a topology section on the map", () => {

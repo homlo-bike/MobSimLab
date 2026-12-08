@@ -1,11 +1,13 @@
 /**
  * Crowding by link on the map (Simulator → Test the system): each link between two stops of a line in its
  * busiest hour, coloured by how full the vehicles are (riders over places), green up to 80 %, amber up to
- * 100 %, red above (the same tones as the line card's passengers). Links are drawn straight between the
- * stops; both directions of a link show the fuller one.
+ * 100 %, red above (the same tones as the line card's passengers). Links are drawn along the tracks or the
+ * routed street where that is known, else straight between the stops; both directions of a link show the
+ * fuller one.
  */
 import type { GeoJSONSource, GeoJSONSourceSpecification, Map as MapLibreMap } from "maplibre-gl";
 import { railLonLat } from "../area/outside";
+import { trackPath } from "../journey-planner/rides";
 import type { Network } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
@@ -20,6 +22,8 @@ export interface CrowdLink {
   line: string;
   from: LonLat;
   to: LonLat;
+  /** The way between the two stops, `from` first; absent: straight. */
+  path?: LonLat[];
   /** riders / places in the line's busiest hour (Infinity: riders but no vehicle). */
   occupancy: number;
 }
@@ -49,11 +53,82 @@ export function stopPlaces(
   return out;
 }
 
+/** The way a line runs between two of its stops (by stop name, `from` first); null when not known. */
+export type LinkPath = (key: string, from: string, to: string) => LonLat[] | null;
+
+/** Purpose: a key for a pair of stops, the same in both directions. */
+const pairKey = (a: string, b: string) => [a, b].sort().join("\u0000");
+
 /**
- * Purpose: the links to draw from the loads: each stop pair once per line, the fuller direction.
- * Links whose stops have no place are left out.
+ * Purpose: the routed way between each two consecutive stops of the street lines (through their via
+ * points), by stop pair, for the links' paths. Lines whose legs were not routed give none.
  */
-export function crowdLinks(loads: Record<string, LineLoad>, places: StopPlaces): CrowdLink[] {
+export function streetLinkPaths(
+  streets: readonly { line: SavedStreetLine; index: number }[],
+): Map<string, Map<string, { from: string; path: LonLat[] }>> {
+  const out = new Map<string, Map<string, { from: string; path: LonLat[] }>>();
+  for (const { line, index } of streets) {
+    const pts = line.view.points;
+    const into = new Map<number, LonLat[]>();
+    for (const leg of [...(line.view.legs ?? [])].sort((a, b) => a.index - b.index))
+      if (!into.has(leg.to) && leg.coords.length >= 2) into.set(leg.to, leg.coords);
+    const m = new Map<string, { from: string; path: LonLat[] }>();
+    let last: string | null = null;
+    let path: LonLat[] | null = [];
+    pts.forEach((p, k) => {
+      if (k > 0) {
+        const c = into.get(p.id);
+        path = path && c ? [...path, ...c] : null;
+      }
+      if (p.kind === "via") return;
+      const name = stopName(p);
+      if (last !== null && path && path.length >= 2 && !m.has(pairKey(last, name)))
+        m.set(pairKey(last, name), { from: last, path });
+      last = name;
+      path = [];
+    });
+    out.set(`street:${index}`, m);
+  }
+  return out;
+}
+
+/**
+ * Purpose: the way of each link: along the street line's routed legs, or along the railway's tracks
+ * (their centre lines from the rail engine). Inputs: the street lines, the tracks' centre lines and
+ * the stop places (for the stations). Output: a `LinkPath`.
+ */
+export function linkPaths(
+  streets: readonly { line: SavedStreetLine; index: number }[],
+  tracks: readonly (readonly LonLat[])[],
+  places: StopPlaces,
+): LinkPath {
+  const street = streetLinkPaths(streets);
+  const rail = new Map<string, LonLat[] | null>();
+  return (key, from, to) => {
+    if (key.startsWith("street:")) {
+      const found = street.get(key)?.get(pairKey(from, to));
+      if (!found) return null;
+      return found.from === from ? found.path : [...found.path].reverse();
+    }
+    if (!key.startsWith("rail:") || !tracks.length) return null;
+    const a = places[key]?.get(from);
+    const b = places[key]?.get(to);
+    if (!a || !b) return null;
+    const pk = `${from}\u0000${to}`;
+    if (!rail.has(pk)) rail.set(pk, trackPath(tracks, a, b));
+    return rail.get(pk) ?? null;
+  };
+}
+
+/**
+ * Purpose: the links to draw from the loads: each stop pair once per line, the fuller direction, along
+ * `paths` where known. Links whose stops have no place are left out.
+ */
+export function crowdLinks(
+  loads: Record<string, LineLoad>,
+  places: StopPlaces,
+  paths?: LinkPath,
+): CrowdLink[] {
   const out: CrowdLink[] = [];
   for (const [key, load] of Object.entries(loads)) {
     const at = places[key];
@@ -63,10 +138,18 @@ export function crowdLinks(loads: Record<string, LineLoad>, places: StopPlaces):
       const a = at.get(l.from);
       const b = at.get(l.to);
       if (!a || !b || l.riders <= 0) continue;
-      const pair = [l.from, l.to].sort().join("\u0000");
+      const pair = pairKey(l.from, l.to);
       const was = best.get(pair);
-      if (!was || l.occupancy > was.occupancy)
-        best.set(pair, { line: load.name, from: a, to: b, occupancy: l.occupancy });
+      if (!was || l.occupancy > was.occupancy) {
+        const path = paths?.(key, l.from, l.to);
+        best.set(pair, {
+          line: load.name,
+          from: a,
+          to: b,
+          occupancy: l.occupancy,
+          ...(path ? { path } : {}),
+        });
+      }
     }
     out.push(...best.values());
   }
@@ -84,7 +167,7 @@ export function drawCrowding(map: MapLibreMap, links: readonly CrowdLink[]): voi
       return {
         type: "Feature",
         properties: { full, label: `${Math.round(full * 100)} %` },
-        geometry: { type: "LineString", coordinates: [l.from, l.to] },
+        geometry: { type: "LineString", coordinates: l.path ?? [l.from, l.to] },
       };
     }),
   } as Data;
