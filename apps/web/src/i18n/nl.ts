@@ -20,6 +20,7 @@ import { resultsNl } from "./results/nl";
 import { consoleNl } from "./console/nl";
 import { pluginsNl } from "./plugins/nl";
 import { mapLayersNl } from "./map-layers/nl";
+import { otherProjectsNl } from "./other-projects/nl";
 import { streetPhotosNl } from "./street-photos/nl";
 import { pluginAdminNl } from "./plugin-admin/nl";
 import type { Messages } from "./en";
@@ -615,5 +616,6 @@ export const nl: Messages = {
   ...pluginsNl,
   ...streetPhotosNl,
   ...mapLayersNl,
+  ...otherProjectsNl,
   ...pluginAdminNl,
 };

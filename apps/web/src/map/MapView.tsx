@@ -170,6 +170,8 @@ export function MapView({ onReady, legends }: Props) {
     [activeNow, serverVersion],
   );
   const imageryIds = imagery.map((b) => b.id).join("\n");
+  // Other projects shown as layers, a row each.
+  const projectIds = (project?.projects?.rows ?? []).map((r) => r.id).join("\n");
   const { rows, marks, base } = useMemo(
     () =>
       layerRows(
@@ -179,10 +181,11 @@ export function MapView({ onReady, legends }: Props) {
         overlayIds ? overlayIds.split("\n") : [],
         stack,
         imageryIds ? imageryIds.split("\n") : [],
+        projectIds ? projectIds.split("\n") : [],
       ),
     // `styleVersion` stands for the map's layers.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `styleVersion` stands for the map's layers
-    [map, elements, project, overlayIds, imageryIds, stack, styleVersion],
+    [map, elements, project, overlayIds, imageryIds, projectIds, stack, styleVersion],
   );
   const applyNow = useRef<() => void>(() => {});
   applyNow.current = () => {
@@ -313,6 +316,7 @@ export function MapView({ onReady, legends }: Props) {
               overlays,
               onOverlays: pickOverlays,
               legends,
+              projects: project?.projects,
             }}
           />,
           host,

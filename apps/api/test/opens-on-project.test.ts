@@ -73,6 +73,14 @@ const PLACE_FIELDS: Record<string, string> = {
   "depots.depots[].gates[].lonlat": "read",
   "depots.depots[].zones[].ring": "read",
   "demand.zones[].ring": "demand zones are made round the drawn lines, or drawn over them",
+  "other-projects.layers[].snapshot.lines[].geometry.coordinates":
+    "another project's network shown for reference; this project's own drawing frames it",
+  "other-projects.layers[].snapshot.stops[].geometry.coordinates":
+    "another project's stops and stations shown for reference; this project's own drawing frames it",
+  "other-projects.layers[].snapshot.depots[].geometry.coordinates":
+    "another project's depots shown for reference; this project's own drawing frames it",
+  "other-projects.layers[].snapshot.tracks[].geometry.coordinates":
+    "another project's railway track shown for reference; this project's own drawing frames it",
 };
 
 const isLonLat = (v: unknown): v is [number, number] =>

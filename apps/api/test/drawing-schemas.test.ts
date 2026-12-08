@@ -75,3 +75,32 @@ describe("drawings come back as they were saved", () => {
     expect(webKinds).toEqual(Object.keys(DRAWING_KINDS).sort());
   });
 });
+
+describe("other projects shown as layers (#319)", () => {
+  const schema = DRAWING_KINDS["other-projects"].schema;
+  const feature = (type: string, coordinates: unknown[]) => ({
+    type: "Feature",
+    properties: { kind: "station", name: "Kadam" },
+    geometry: { type, coordinates },
+  });
+  const layer = {
+    projectId: "11111111-1111-4111-8111-111111111111",
+    name: "Syria rail",
+    show: { lines: true, stops: true, depots: false, tracks: true },
+    takenAt: "2026-12-08T09:00:00.000Z",
+    snapshot: { lines: [], stops: [feature("Point", [36.28, 33.48])], depots: [], tracks: [] },
+  };
+
+  it("keeps a layer with its snapshot as it was saved", () => {
+    const r = schema.safeParse({ layers: [layer] });
+    expect(r.success).toBe(true);
+    expect(r.data).toEqual({ layers: [layer] });
+  });
+
+  it("refuses a layer without a project id, an unknown geometry, or more than ten projects", () => {
+    expect(schema.safeParse({ layers: [{ ...layer, projectId: "syria" }] }).success).toBe(false);
+    const odd = { ...layer, snapshot: { ...layer.snapshot, stops: [feature("GeometryCollection", [])] } };
+    expect(schema.safeParse({ layers: [odd] }).success).toBe(false);
+    expect(schema.safeParse({ layers: Array.from({ length: 11 }, () => layer) }).success).toBe(false);
+  });
+});

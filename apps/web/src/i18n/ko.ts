@@ -20,6 +20,7 @@ import { resultsKo } from "./results/ko";
 import { consoleKo } from "./console/ko";
 import { pluginsKo } from "./plugins/ko";
 import { mapLayersKo } from "./map-layers/ko";
+import { otherProjectsKo } from "./other-projects/ko";
 import { streetPhotosKo } from "./street-photos/ko";
 import { pluginAdminKo } from "./plugin-admin/ko";
 import type { Messages } from "./en";
@@ -600,5 +601,6 @@ export const ko: Messages = {
   ...pluginsKo,
   ...streetPhotosKo,
   ...mapLayersKo,
+  ...otherProjectsKo,
   ...pluginAdminKo,
 };

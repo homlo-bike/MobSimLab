@@ -12,6 +12,7 @@ import { groupsOnMap, OVERLAY_GROUPS, type OverlayGroup } from "./mapLayers";
  * - `helper:*` the helper layers (buildings near infrastructure, streets used by lines);
  * - `street:*` the street layout every map tab draws (features/street-layout, ids `st-`): street lines, lanes,
  *   junctions, road markings, bridges and tunnels, each shown or hidden on its own;
+ * - `project:<id>` another project shown as a read-only layer (workspace/OtherProjectLayers, ids `xp-<id>~…`);
  * - `overlay:<id>` an Admin's WMS, WMTS or XYZ imagery drawn over the basemap.
  * The basemap is a group of rows of its own, always drawn under the rows above, and sorted on its own:
  * - `base:map` the OpenFreeMap map (its style picked in the row), `base:labels` its place and street names and
@@ -230,6 +231,8 @@ export function ownerOf(layerId: string): string | null {
   if (street) return `street:${street}`;
   if (layerId.startsWith(IMAGERY_PREFIX))
     return `base:${layerId.slice(IMAGERY_PREFIX.length).replace(/[~@].*$/, "")}`;
+  // Another project's layers (`xp-<project id>~<part>`).
+  if (layerId.startsWith("xp-")) return `project:${layerId.slice(3).replace(/~.*$/, "")}`;
   // A blended overlay's credit layer (`~credit`) is its overlay's.
   if (layerId.startsWith("ogc-")) return `overlay:${layerId.replace(/~.*$/, "")}`;
   const g = OVERLAY_GROUPS.find((x) => (x.prefixes as readonly string[]).some((p) => layerId.startsWith(p)));
@@ -317,9 +320,24 @@ export function rememberStack(stack: LayerStack): void {
 }
 
 /**
+ * Purpose: the default order with the other projects' rows (`project:<id>`) just under the project's own
+ * elements, so another project's network is drawn under this one's until the person moves it.
+ */
+export function defaultOrderWith(projectIds: readonly string[]): readonly string[] {
+  if (!projectIds.length) return DEFAULT_ORDER;
+  const at = DEFAULT_ORDER.indexOf(`element:${ELEMENTS[ELEMENTS.length - 1]}`) + 1;
+  return [
+    ...DEFAULT_ORDER.slice(0, at),
+    ...projectIds.map((id) => `project:${id}`),
+    ...DEFAULT_ORDER.slice(at),
+  ];
+}
+
+/**
  * Purpose: the rows of the layer list for what is on the map now, top first: the open tools' groups, the project's
- * elements and helper layers (in a project), and the overlays offered; plus the error and warning marks drawn,
- * and the basemap group's rows (the map, its names, and the imagery basemaps offered).
+ * elements, the other projects shown as layers and helper layers (in a project), and the overlays offered; plus
+ * the error and warning marks drawn, and the basemap group's rows (the map, its names, and the imagery basemaps
+ * offered).
  */
 export function layerRows(
   map: MapLibreMap | null,
@@ -328,18 +346,20 @@ export function layerRows(
   overlayIds: readonly string[],
   stack: LayerStack,
   imageryIds: readonly string[] = [],
+  projectIds: readonly string[] = [],
 ): { rows: string[]; marks: (typeof MARKS)[number][]; base: string[] } {
   const groups = map ? groupsOnMap(map) : [];
   const present = [
     ...groups.filter((g) => g !== "errors" && g !== "warnings").map((g) => `tool:${g}`),
     ...elements.map((e) => `element:${e}`),
+    ...projectIds.map((id) => `project:${id}`),
     // The street layout is drawn on every map tab of a project.
     ...(helpers ? STREET_ROWS.map((r) => `street:${r}`) : []),
     ...(helpers ? HELPERS.map((h) => `helper:${h}`) : []),
     ...overlayIds.map((id) => `overlay:${id}`),
   ];
   return {
-    rows: orderRows(present, stack.order),
+    rows: orderRows(present, stack.order, defaultOrderWith(projectIds)),
     marks: MARKS.filter((m) => groups.includes(m)),
     base: orderRows(baseDefaults(imageryIds), stack.order, baseDefaults(imageryIds)),
   };

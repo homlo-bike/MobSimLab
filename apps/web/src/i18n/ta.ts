@@ -20,6 +20,7 @@ import { resultsTa } from "./results/ta";
 import { consoleTa } from "./console/ta";
 import { pluginsTa } from "./plugins/ta";
 import { mapLayersTa } from "./map-layers/ta";
+import { otherProjectsTa } from "./other-projects/ta";
 import { streetPhotosTa } from "./street-photos/ta";
 import { pluginAdminTa } from "./plugin-admin/ta";
 import type { Messages } from "./en";
@@ -618,5 +619,6 @@ export const ta: Messages = {
   ...pluginsTa,
   ...streetPhotosTa,
   ...mapLayersTa,
+  ...otherProjectsTa,
   ...pluginAdminTa,
 };

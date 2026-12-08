@@ -32,6 +32,7 @@ import {
   opacityOf,
   withRow,
 } from "./layerStack";
+import type { ProjectLayerRows } from "./layerStackContext";
 
 /** One entry of the legend under a helper layer: its colour and what it means. */
 export interface LegendEntry {
@@ -154,6 +155,7 @@ export function LayerList({
   shownOverlays,
   onOverlays,
   legends = {},
+  projects,
 }: {
   /** Row ids shown, top first (layerStack.ts). */
   rows: readonly string[];
@@ -168,8 +170,11 @@ export function LayerList({
   onOverlays: (ids: ReadonlySet<string>) => void;
   /** Legends of the helper layers, by row id. */
   legends?: Record<string, readonly LegendEntry[]>;
+  /** Other projects shown as read-only layers (in a project): their rows' names and settings, and adding one. */
+  projects?: ProjectLayerRows;
 }) {
   const { t } = useI18n();
+  const projectNames = new Map((projects?.rows ?? []).map((r) => [r.id, r.name]));
   const toggle = (row: string, on: boolean) => {
     if (row.startsWith("overlay:")) {
       const id = row.slice("overlay:".length);
@@ -180,7 +185,7 @@ export function LayerList({
     } else onStack(withRow(stack, row, { on }));
   };
   const view = (row: string): RowView => ({
-    name: rowLabel(row, t, overlays),
+    name: rowLabel(row, t, overlays, projectNames),
     tag: rowTag(row, t),
     on: row.startsWith("overlay:") ? shownOverlays.has(row.slice("overlay:".length)) : isOn(stack, row),
     onToggle: (v) => toggle(row, v),
@@ -189,6 +194,7 @@ export function LayerList({
     blend: row.startsWith("overlay:") ? blendOf(stack, row) : null,
     onBlend: (b) => onStack(withRow(stack, row, { blend: b })),
     legend: legends[row],
+    extra: row.startsWith("project:") ? projects?.settings(row.slice("project:".length)) : undefined,
   });
 
   return (
@@ -218,6 +224,7 @@ export function LayerList({
           ))}
         </div>
       )}
+      {projects?.footer}
     </div>
   );
 }
@@ -345,9 +352,11 @@ export function rowLabel(
   row: string,
   t: (k: MessageKey, v?: Record<string, string | number>) => string,
   overlays: readonly ServiceLayer[],
+  projectNames: ReadonlyMap<string, string> = new Map(),
 ): string {
   const [kind, name] = [row.slice(0, row.indexOf(":")), row.slice(row.indexOf(":") + 1)];
   if (kind === "overlay") return overlays.find((l) => l.id === name)?.label ?? name;
+  if (kind === "project") return projectNames.get(name) ?? t("otherProjects.unnamed");
   if (kind === "element") return t(`layers.element.${name}` as MessageKey);
   if (kind === "helper") return t(`layers.helper.${name}` as MessageKey);
   if (kind === "street") return t(`layers.street.${name}` as MessageKey);
@@ -365,6 +374,8 @@ function rowTag(row: string, t: (k: MessageKey) => string): { text: string; clas
     return { text: t("layers.tag.street"), className: "bg-slate-200 text-slate-800" };
   if (row.startsWith("overlay:"))
     return { text: t("layers.tag.imagery"), className: "bg-sky-100 text-sky-900" };
+  if (row.startsWith("project:"))
+    return { text: t("otherProjects.tag"), className: "bg-teal-100 text-teal-900" };
   return null;
 }
 

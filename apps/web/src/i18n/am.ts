@@ -20,6 +20,7 @@ import { resultsAm } from "./results/am";
 import { consoleAm } from "./console/am";
 import { pluginsAm } from "./plugins/am";
 import { mapLayersAm } from "./map-layers/am";
+import { otherProjectsAm } from "./other-projects/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
 import type { Messages } from "./en";
@@ -593,5 +594,6 @@ export const am: Messages = {
   ...pluginsAm,
   ...streetPhotosAm,
   ...mapLayersAm,
+  ...otherProjectsAm,
   ...pluginAdminAm,
 };

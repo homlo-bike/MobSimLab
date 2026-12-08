@@ -5,6 +5,7 @@ import { CameraIcon, CloseIcon, LayersIcon, SearchIcon } from "../shell/icons";
 import { availableOverlays, type Basemap } from "./basemaps";
 import type { LayerStack, MARKS } from "./layerStack";
 import { BaseList, LayerList, type LegendEntry } from "./LayerPanel";
+import type { ProjectLayerRows } from "./layerStackContext";
 import { type Place, searchPlaces } from "./places";
 import { StreetPhotoPanel } from "./StreetPhotoPanel";
 import { onStreetPhotoSources, refreshStreetPhotoSources, streetPhotoSources } from "./streetPhotos";
@@ -27,6 +28,8 @@ export interface LayerProps {
   overlays: ReadonlySet<string>;
   onOverlays: (ids: ReadonlySet<string>) => void;
   legends?: Record<string, readonly LegendEntry[]>;
+  /** Other projects shown as read-only layers, in a project. */
+  projects?: ProjectLayerRows;
 }
 
 const NO_LAYERS: LayerProps = {
@@ -301,6 +304,7 @@ function LayerPanel({
         shownOverlays={layers.overlays}
         onOverlays={layers.onOverlays}
         legends={layers.legends}
+        projects={layers.projects}
       />
       <BaseList
         rows={layers.base}

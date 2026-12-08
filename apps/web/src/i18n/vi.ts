@@ -20,6 +20,7 @@ import { resultsVi } from "./results/vi";
 import { consoleVi } from "./console/vi";
 import { pluginsVi } from "./plugins/vi";
 import { mapLayersVi } from "./map-layers/vi";
+import { otherProjectsVi } from "./other-projects/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
 import type { Messages } from "./en";
@@ -605,5 +606,6 @@ export const vi: Messages = {
   ...pluginsVi,
   ...streetPhotosVi,
   ...mapLayersVi,
+  ...otherProjectsVi,
   ...pluginAdminVi,
 };

@@ -1,4 +1,5 @@
 import { STOP_RULES } from "../map/stopRules";
+import { snappedOr } from "../features/other-projects/snap";
 import { useEngineValue } from "../shell/useEngineValue";
 import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
@@ -399,7 +400,8 @@ export function SpanLineEditor({
       const at: LonLat = [e.lngLat.lng, e.lngLat.lat];
       // On a station of another line: the same station, so the journey planner changes there.
       const shared = sharedStop(at, latest.current.otherStops);
-      const lonlat = shared ? shared.lonlat : at;
+      // Else close to a stop or station of another project shown on the map: onto it.
+      const lonlat = shared ? shared.lonlat : snappedOr(map, at);
       setDoc((d) => ({
         ...d,
         stations: [

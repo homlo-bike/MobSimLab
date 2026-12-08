@@ -20,6 +20,7 @@ import { resultsFr } from "./results/fr";
 import { consoleFr } from "./console/fr";
 import { pluginsFr } from "./plugins/fr";
 import { mapLayersFr } from "./map-layers/fr";
+import { otherProjectsFr } from "./other-projects/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
 import type { Messages } from "./en";
@@ -618,5 +619,6 @@ export const fr: Messages = {
   ...pluginsFr,
   ...streetPhotosFr,
   ...mapLayersFr,
+  ...otherProjectsFr,
   ...pluginAdminFr,
 };
