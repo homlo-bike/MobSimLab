@@ -64,6 +64,8 @@ const PLACE_FIELDS: Record<string, string> = {
   "junction-setups[].lonlat": "a junction of the OpenStreetMap streets, set up where the project's lines run",
   "signal-corridors.corridors[].junctions[].lonlat":
     "a junction of the OpenStreetMap streets with traffic lights, picked along a corridor of the project",
+  "traffic-counts.counts[].lonlat":
+    "a place where the planner counted cars, on the streets the project's lines use",
   "schematic.origin": "the network diagram's own drawing, not a place on the map",
   "scenarios.scenarios[].railway.origin": "saved copies of the design; the design itself frames the project",
   "scenarios.scenarios[].streetLines.lines[].points[].lonlat":

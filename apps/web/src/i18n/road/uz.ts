@@ -240,4 +240,36 @@ export const roadUz = {
   "road.step.withoutPlan": "Koridor rejasisiz, solishtirish uchun: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: koridor koʻchasi uchun alohida yashili yoʻq, oʻz dasturini saqlaydigan svetoforlar: {n}",
+  "road.bg": "Fon harakati",
+  "road.bg.streets": "Koʻcha choʻqqilari",
+  "road.bg.demand": "Talab modeli",
+  "road.bg.upload": "Yuklangan matritsa",
+  "road.bg.streetsNote":
+    "Har bir koʻchaning choʻqqi harakati boʻyicha avtomobillar, tasodifiy yoʻnalishlarda.",
+  "road.bg.demandNote":
+    "Jadvallar yorligʻida tanlangan talab hisobining avtomobil safarlari, kunning har bir davri uchun.",
+  "road.bg.uploadNote": "GIS yorligʻidagi {name} avtomobil matritsasi.",
+  "road.bg.counts":
+    "Yoʻnalishlar harakat sanoqlariga ({count}) moslashtiriladi, avtomobillar esa yoʻlda yangi yoʻnalish izlaydi.",
+  "road.bg.noCounts":
+    "GIS yorligʻida harakat sanoqlari yoʻq, shuning uchun matritsa oʻz holicha ishlatiladi. Avtomobillar yoʻlda yangi yoʻnalish izlaydi.",
+  "road.bg.noDemand":
+    "Talab modelidan foydalanish uchun Jadvallar yorligʻida tugallangan talab hisobini tanlang.",
+  "road.bg.unknownZones": "Nomaʼlum zona sababli tashlab ketilgan zona juftlari: {count}",
+  "road.bg.noZones": "Matritsada maʼlum zonalar orasida juft yoʻq.",
+  "road.counts": "Harakat sanoqlari",
+  "road.counts.noneFound": "Birorta sanoqni ham simulyatsiya qilingan koʻchalarga joylab boʻlmadi.",
+  "road.counts.summary": "Sanoqlarning {share}% bajarildi (GEH {geh} dan past).",
+  "road.counts.cars": "Matritsadan avtomobillar: {matrix}; moslashtirilgandan keyin: {cars}.",
+  "road.counts.col.place": "Joy",
+  "road.counts.col.window": "Vaqt",
+  "road.counts.col.counted": "Sanalgan, avto/soat",
+  "road.counts.col.run": "Hisob, avto/soat",
+  "road.counts.notFound": "topilmadi",
+  "road.counts.missing": "Simulyatsiya qilingan koʻchalarda topilmagan sanoqlar: {count}",
+  "road.counts.note":
+    "GEH sanalgan va simulyatsiya qilingan soatlik avtomobillarni kichik va katta oqimlar bir xil baholanadigan qilib solishtiradi. TAG M3.1 sanoqlarning 85% dan ortigʻida GEH 5 dan past boʻlishini talab qiladi.",
+  "road.note.matrixCut":
+    "Matritsa {max} dan ortiq avtomobil talab qiladi, shuning uchun uning safarlarining {share}% saqlandi.",
+  "road.note.countsNotFound": "Simulyatsiya qilingan koʻchalarda topilmagan harakat sanoqlari: {n}",
 } satisfies RoadMessages;

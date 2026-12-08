@@ -1299,6 +1299,9 @@
     "d90c7410": "Längere Umläufe bringen kaum mehr Leistung und lassen alle länger warten; die meisten Städte begrenzen den Umlauf auf 120 s, an sehr belasteten Knoten auf 150 s. Websters Umlauf für einen Knoten nahe der Kapazität wird darauf gekürzt.",
     "b138e0d3": "Das Signal Timing Manual nennt ein Mindestgrün von 5 bis 10 s, genug zum Anfahren der wartenden Autos und zum Losgehen der Fußgänger; 7 s passen zu den meisten Stadtstraßen.",
     "6619c978": "Bei 50 km/h räumen 3 bis 4 s Gelb und 1 bis 2 s Alles-Rot den Knoten vor der nächsten Phase: etwa 5 s zwischen zwei Grün.",
-    "e48520c1": "Eine Grüne Welle wird etwas unter der zulässigen Geschwindigkeit geplant, damit Autos, die sie halten, Grün bekommen: etwa 45 km/h auf einer Straße mit 50 km/h. Ein Korridor kann eine eigene Geschwindigkeit setzen."
+    "e48520c1": "Eine Grüne Welle wird etwas unter der zulässigen Geschwindigkeit geplant, damit Autos, die sie halten, Grün bekommen: etwa 45 km/h auf einer Straße mit 50 km/h. Ein Korridor kann eine eigene Geschwindigkeit setzen.",
+    "298bcb1f": "Zonenanbindungen stehen für die Straßen, auf denen die Wege einer Zone beginnen und enden. Etwa 300 m decken einige Blöcke um die Mitte einer städtischen Zone ab; liegt keine Straße mit Autos so nah, werden die drei nächsten genommen. Für große ländliche Zonen mehr wählen.",
+    "3cb72455": "SUMOs Rerouting-Gerät lässt jedes Auto seine Route nach den erlebten Reisezeiten neu wählen, sodass Autos einer Straße ausweichen, auf der ein Fahrstreifen an Busse ging. Alle 60 s ist für Stadtstraßen üblich; 0 schaltet das Umleiten während der Fahrt aus.",
+    "7c8bf643": "TAG M3.1 verlangt, dass mehr als 85 % der gezählten Ströme einen GEH unter 5 haben, damit ein Basisjahrmodell angenommen wird. GEH vergleicht gezählte und simulierte Autos pro Stunde so, dass kleine und große Ströme gleich beurteilt werden."
   }
 }

@@ -84,6 +84,8 @@ export const API_MESSAGES: Record<string, string> = {
   "api.simulation.no_such_demand_run": "no such demand run in this project",
   "api.simulation.demand_run_not_finished_design":
     "the demand run has not finished; lines are designed from its trips",
+  "api.simulation.demand_run_not_finished_matrix":
+    "the demand run has not finished; the car matrix comes from its trips",
   "api.simulation.demand_model_input_no_zones": "the demand model input has no zones",
   "api.simulation.run_take_network_from_not":
     "the run to take the network from was not found in this project",

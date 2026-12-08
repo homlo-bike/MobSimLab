@@ -1299,6 +1299,9 @@
     "d90c7410": "Daha uzun devreler kapasiteye az ekler ve herkesi daha uzun bekletir; çoğu şehir devreyi 120 s, çok yoğun kavşaklarda 150 s ile sınırlar. Kapasitesine yakın bir kavşağın Webster devresi bu değere kısaltılır.",
     "b138e0d3": "Signal Timing Manual 5–10 s en az yeşil verir; bekleyen otomobillerin kalkmasına ve yayaların yola çıkmasına yeter. Çoğu şehir sokağına 7 s uyar.",
     "6619c978": "50 km/sa hızda 3–4 s sarı ve 1–2 s tüm kırmızı, sonraki fazdan önce kavşağı boşaltır: iki yeşil arasında yaklaşık 5 s.",
-    "e48520c1": "Yeşil dalga hız sınırının biraz altında kurulur; ona uyan otomobiller yeşile denk gelir: 50 km/sa sokakta yaklaşık 45 km/sa. Bir koridor kendi hızını belirleyebilir."
+    "e48520c1": "Yeşil dalga hız sınırının biraz altında kurulur; ona uyan otomobiller yeşile denk gelir: 50 km/sa sokakta yaklaşık 45 km/sa. Bir koridor kendi hızını belirleyebilir.",
+    "298bcb1f": "Bölge bağlantıları bir bölgenin yolculuklarının başladığı ve bittiği sokakları temsil eder. Yaklaşık 300 m kentsel bir bölgenin merkezi çevresinde birkaç bloğu kapsar; bu kadar yakında otomobil sokağı yoksa en yakın üçü alınır. Büyük kırsal bölgeler için daha fazlasını seçin.",
+    "3cb72455": "SUMO'nun yeniden rotalama cihazı her otomobilin gördüğü yolculuk sürelerine göre rotasını yeniden seçmesini sağlar; böylece otomobiller bir şeridi otobüslere verilen sokaktan uzaklaşır. Şehir sokakları için her 60 s yaygındır; 0 yolda yeniden rotalamayı kapatır.",
+    "7c8bf643": "TAG M3.1, bir baz yıl modelinin kabulü için sayılan akımların %85'inden fazlasının GEH değerinin 5'in altında olmasını ister. GEH, küçük ve büyük akımlar aynı biçimde değerlendirilsin diye sayılan ve simüle edilen saatlik otomobilleri karşılaştırır."
   }
 }

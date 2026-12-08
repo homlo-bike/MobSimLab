@@ -293,6 +293,7 @@ export const zu: Messages = {
   "drawing.street-setups": "ukusethwa kwemigwaqo",
   "drawing.junction-setups": "izilungiselelo zezimpambano",
   "drawing.signal-corridors": "amakhoridi amarobhothi",
+  "drawing.traffic-counts": "ukubalwa kwethrafikhi",
   "drawing.rail-timetable": "uhlelo lwezikhathi lwesitimela",
   "drawing.preferences": "okuthandwayo kwephrojekthi",
   "drawing.costs": "izilungiselelo zezindleko",

@@ -45,6 +45,27 @@ How it is worked out (HCM 7th edition chapter 19; Webster 1958): each junction g
 
 On the map, streets are coloured by how well buses and trams are protected from traffic: green for a separated bus or tram lane, blue for a painted one, orange for a main road where they run in traffic, grey for other streets. Streets you set up have a dark outline and are listed under **Streets set up**; tap one in the list to go to it.
 
+## Traffic counts and a car matrix
+
+Traffic counts and a car matrix give the [road simulation](road-simulation.md#background-traffic-from-a-matrix) real background traffic. They are saved with the project.
+
+**Count on the map.** Tap one street, or one junction from zoom 16. Under **Traffic counts here**, pick the **Direction** (towards the compass point the cars drive, or **Both ways**; a one-way street has one), type **From** and **To** (HH:MM) and the **Cars counted** in that time, and click **Add count**. A street count is every car passing in that direction; a junction count is every car entering the junction. A place can have several counts, for different times or directions.
+
+**Counts from a file.** **Upload counts (CSV)** under **Traffic counts** reads one count per row, with commas, semicolons or tabs between the fields and an optional header row:
+
+| Column | Example | Meaning |
+| --- | --- | --- |
+| name | Main Street | Shown in the lists and results |
+| kind | street | `street` or `junction` |
+| longitude, latitude | 13.405, 52.520 | Where the count was taken (WGS 84) |
+| direction | NE | Degrees from north, or N, NE, E, SE, S, SW, W, NW; empty for both ways or a junction |
+| from, to | 07:00, 09:00 | The time counted |
+| cars | 1240 | Cars counted in that time |
+
+A count from a file goes on the nearest street within 60 m that cars may use, in the given direction; a junction count on the nearest junction. Rows that cannot be read are listed by number; at most 5,000 counts are kept.
+
+**Car matrix.** **Upload car matrix (CSV)** reads the columns from zone, to zone and cars an hour (an optional header row). The zones are the ids of the project's demand zones: the zones drawn for the [demand model](demand-model.md), or those of the demand run picked in the Tables tab. One matrix is kept; a new upload replaces it, and **Remove car matrix** takes it away.
+
 ## The street layout on every map tab
 
 The **Simulator**, **Create** and **GIS** tabs, and the map tabs of plugins, draw the streets the same way, with your setups applied. Only the GIS tab's street setup changes them; the other tabs only show them.

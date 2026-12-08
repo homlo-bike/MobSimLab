@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import type { DemandDoc } from "../features/demand/zones";
+import type { ZoneCentre } from "../features/traffic-counts/csv";
+import type { TrafficCountsDoc } from "../features/traffic-counts/types";
 import { type ComponentProps, type ElementType, useEffect } from "react";
 import type { PreferencesDoc } from "./preferences";
 import type { Tab } from "../shell/route";
@@ -71,6 +74,26 @@ export type SimulatorPanelProps = {
   /** The currency of the cost tables, for the calendar run's money. */
   costCurrency: P<typeof CalendarRun>["currency"];
 };
+
+/**
+ * Purpose: the project's zones with their centres, for an uploaded car matrix (#286): the own zones of the
+ * demand model (the middle of each ring) and the zones of the demand run picked in the Tables tab.
+ */
+export function zoneCentres(
+  demand: DemandDoc | null | undefined,
+  run: { zones?: { id?: string; lonlat: [number, number] }[] } | null | undefined,
+): ZoneCentre[] {
+  const out = new Map<string, ZoneCentre>();
+  for (const z of run?.zones ?? []) if (z.id) out.set(z.id, { id: z.id, lonlat: z.lonlat });
+  for (const z of demand?.zones ?? []) {
+    const ring = z.ring.slice(0, -1);
+    if (!ring.length) continue;
+    const lon = ring.reduce((a, p) => a + p[0], 0) / ring.length;
+    const lat = ring.reduce((a, p) => a + p[1], 0) / ring.length;
+    out.set(z.id, { id: z.id, lonlat: [lon, lat] });
+  }
+  return [...out.values()];
+}
 
 /**
  * Purpose: the side panel of the Simulator tab's test run, road run and calendar run (the journey planner
@@ -168,6 +191,8 @@ export function SimulatorPanel({
                 : null
             }
             ownBoardings={benefitsDoc?.boardings}
+            trafficCounts={drawings.doc<TrafficCountsDoc>("traffic-counts")}
+            matrixZones={zoneCentres(drawings.doc<DemandDoc>("demand"), usedRidership)}
           />
         </LoadingScreen>
       )}

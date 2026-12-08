@@ -292,6 +292,7 @@ export const nl: Messages = {
   "drawing.street-setups": "de straatinstellingen",
   "drawing.junction-setups": "de kruispuntinstellingen",
   "drawing.signal-corridors": "de verkeerslichtcorridors",
+  "drawing.traffic-counts": "de verkeerstellingen",
   "drawing.rail-timetable": "de dienstregeling van de spoorlijnen",
   "drawing.preferences": "de projectvoorkeuren",
   "drawing.costs": "de kosteninstellingen",

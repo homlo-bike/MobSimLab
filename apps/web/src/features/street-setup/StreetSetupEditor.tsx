@@ -72,6 +72,10 @@ import type { SavedStreetLine } from "../street-lines/saved";
 import { CorridorForm, CorridorList } from "../signal-plan/CorridorPanel";
 import { approachesOf } from "../signal-plan/inputs";
 import type { SignalCorridor } from "../signal-plan/types";
+import { bearingOf, CountForm, CountList } from "../traffic-counts/CountPanel";
+import type { TrafficCountsDoc } from "../traffic-counts/types";
+
+const NO_COUNTS: TrafficCountsDoc = { counts: [] };
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -108,6 +112,10 @@ interface Props {
   corridorLines?: readonly Pick<SavedStreetLine, "id" | "name" | "view" | "timing">[];
   /** The project's own values (Project preferences), for the corridors' plans. */
   prefs?: PreferencesDoc["values"];
+  /** The project's traffic counts and uploaded car matrix (#286). */
+  counts?: TrafficCountsDoc;
+  /** Told about every change of the counts; absent: read only. */
+  onCountsChange?: (doc: TrafficCountsDoc) => void;
 }
 
 const NO_LINES: readonly { name: string; view: LineView }[] = [];
@@ -189,6 +197,8 @@ export function StreetSetupEditor({
   onCorridorsChange,
   corridorLines = NO_CORRIDOR_LINES,
   prefs,
+  counts = NO_COUNTS,
+  onCountsChange,
 }: Props) {
   // Streets selected on the map (Shift, Ctrl or Cmd adds one), in the order they were tapped; one shows its own
   // panel, several the settings they share.
@@ -623,6 +633,41 @@ export function StreetSetupEditor({
         </p>
       )}
 
+      {!corridor && info && streets.length === 1 && (
+        <CountForm
+          key={`way-${info.way}`}
+          target={{
+            kind: "street",
+            name: info.name,
+            way: info.way,
+            lonlat: info.coords[Math.floor(info.coords.length / 2)] ?? info.coords[0]!,
+            directions: (() => {
+              const c = info.coords;
+              const fwd = Math.round(bearingOf(c[0]!, c[c.length - 1]!));
+              return info.oneway ? [fwd] : [fwd, (fwd + 180) % 360];
+            })(),
+          }}
+          counts={counts.counts}
+          editable={editable && !!onCountsChange}
+          onChange={(next) => onCountsChange?.({ ...counts, counts: next })}
+        />
+      )}
+      {!corridor && picked.length === 1 && (
+        <CountForm
+          key={`junction-${picked[0]!.key}`}
+          target={{
+            kind: "junction",
+            name: nameOf(picked[0]!),
+            nodes: picked[0]!.nodes,
+            lonlat: picked[0]!.lonlat,
+            directions: [],
+          }}
+          counts={counts.counts}
+          editable={editable && !!onCountsChange}
+          onChange={(next) => onCountsChange?.({ ...counts, counts: next })}
+        />
+      )}
+
       {streets.length <= 1 && picked.length === 0 && (
         <p className="text-xs text-slate-500">{t("setup.multi.shiftHint")}</p>
       )}
@@ -714,6 +759,13 @@ export function StreetSetupEditor({
             );
           }
         }}
+      />
+
+      <CountList
+        doc={counts}
+        editable={editable && !!onCountsChange}
+        onChange={(d) => onCountsChange?.(d)}
+        onShow={(at) => map?.flyTo({ center: at, zoom: Math.max(map.getZoom(), LANE_MIN_ZOOM) })}
       />
     </div>
   );

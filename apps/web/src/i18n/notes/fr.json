@@ -1299,6 +1299,9 @@
     "d90c7410": "Des cycles plus longs ajoutent peu de capacité et font attendre tout le monde plus longtemps ; la plupart des villes plafonnent le cycle à 120 s, jusqu’à 150 s aux carrefours très chargés. Le cycle de Webster d’un carrefour proche de sa capacité est réduit à cette valeur.",
     "b138e0d3": "Le Signal Timing Manual donne un vert minimal de 5 à 10 s, assez pour que les voitures en attente démarrent et que les piétons s’engagent ; 7 s conviennent à la plupart des rues en ville.",
     "6619c978": "À 50 km/h, un jaune de 3 à 4 s et un rouge intégral de 1 à 2 s dégagent le carrefour avant la phase suivante : environ 5 s entre deux verts.",
-    "e48520c1": "Une onde verte est calée un peu sous la vitesse limite, pour que les voitures qui la suivent aient le vert : environ 45 km/h dans une rue à 50 km/h. Un corridor peut fixer sa propre vitesse."
+    "e48520c1": "Une onde verte est calée un peu sous la vitesse limite, pour que les voitures qui la suivent aient le vert : environ 45 km/h dans une rue à 50 km/h. Un corridor peut fixer sa propre vitesse.",
+    "298bcb1f": "Les connecteurs de zone représentent les rues où commencent et finissent les déplacements d’une zone. Environ 300 m couvrent quelques îlots autour du centre d’une zone urbaine ; si aucune rue ouverte aux voitures n’est aussi proche, les trois plus proches sont prises. Prendre plus pour de grandes zones rurales.",
+    "3cb72455": "Le dispositif de réacheminement de SUMO permet à chaque voiture de choisir à nouveau son itinéraire d’après les temps de parcours observés, si bien que les voitures quittent une rue dont une voie a été donnée aux bus. Toutes les 60 s est courant en ville ; 0 désactive le réacheminement en roulant.",
+    "7c8bf643": "TAG M3.1 demande que plus de 85 % des flux comptés aient un GEH inférieur à 5 pour accepter un modèle de l’année de base. Le GEH compare voitures comptées et simulées par heure de sorte que petits et grands flux soient jugés de la même façon."
   }
 }

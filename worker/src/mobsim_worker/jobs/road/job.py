@@ -27,7 +27,7 @@ from typing import Any, Literal, Protocol
 
 import structlog
 
-from mobsim_worker.jobs.road import corridor, junctions, osm, priority, service, sim, traffic
+from mobsim_worker.jobs.road import corridor, junctions, matrix, osm, priority, service, sim, traffic
 from mobsim_worker.jobs.road.messages import note
 from mobsim_worker.jobs.road.network import (
     RoadNet,
@@ -535,21 +535,41 @@ def _run_period(
         return "stopped", None
     bg_file = os.path.join(workdir, "background.rou.xml")
     car_class = str(scenario.get("car_emission_class") or sim.CAR_EMISSION_CLASS)
+    tv = scenario.get("traffic", {})
+    fitted = tv.get("matrix") if isinstance(tv.get("matrix"), Mapping) else None
+    counts = [matrix.Count.of(c) for c in tv.get("counts", [])] if fitted is not None else []
     try:
-        tr = traffic.write_background(
-            net,
-            net_file,
-            workdir,
-            data.ways,
-            scenario.get("streets", []),
-            scenario.get("traffic", {}),
-            begin,
-            max(to_s, last_planned),
-            seed,
-            bg_file,
-            reporter.should_stop,
-            car_class,
-        )
+        if fitted is not None:
+            tr: traffic.Traffic = matrix.write_matrix_background(
+                net,
+                net_file,
+                workdir,
+                matrix.Matrix.of(fitted),
+                counts,
+                begin,
+                max(to_s, last_planned),
+                seed,
+                bg_file,
+                connector_m=float(tv.get("connector_m", 300.0)),
+                reroute_period_s=float(tv.get("reroute_period_s", 60.0)),
+                should_stop=reporter.should_stop,
+                emission_class=car_class,
+            )
+        else:
+            tr = traffic.write_background(
+                net,
+                net_file,
+                workdir,
+                data.ways,
+                scenario.get("streets", []),
+                tv,
+                begin,
+                max(to_s, last_planned),
+                seed,
+                bg_file,
+                reporter.should_stop,
+                car_class,
+            )
     except Stopped:
         return "stopped", None
     except ToolTimeout as e:
@@ -564,6 +584,32 @@ def _run_period(
         "target_car_km": tr.target_car_km,
         "sampled_car_km": tr.sampled_car_km,
     }
+    count_measures = ""
+    if isinstance(tr, matrix.MatrixTraffic):
+        result["traffic"].update(source="matrix", matrix_cars=tr.matrix_cars, kept_share=tr.kept_share)
+        if tr.kept_share < 1.0:
+            result["notes"].append(
+                note(
+                    f"The car matrix asks for more than {matrix.MAX_CARS} cars; every trip was cut to "
+                    f"{tr.kept_share:.0%}",
+                    "road.note.matrixCut",
+                    max=matrix.MAX_CARS,
+                    share=round(tr.kept_share * 100),
+                )
+            )
+        if tr.placed.missing:
+            result["notes"].append(
+                note(
+                    f"{len(tr.placed.missing)} traffic counts are not on a street of the run's network",
+                    "road.note.countsNotFound",
+                    n=len(tr.placed.missing),
+                )
+            )
+        count_measures = os.path.join(workdir, "counts.add.xml")
+        if not matrix.write_count_measures(
+            count_measures, os.path.join(workdir, "counted.xml"), counts, tr.placed
+        ):
+            count_measures = ""
 
     def progress(t: float, until: float) -> None:
         extra = {"period": period} if period > 1 else {}
@@ -643,7 +689,7 @@ def _run_period(
     files = {
         "net": net_file,
         "routes": routes,
-        "additional": ",".join(f for f in (additional, plan_file, measures, lane_data) if f),
+        "additional": ",".join(f for f in (additional, plan_file, measures, lane_data, count_measures) if f),
         "stops": os.path.join(workdir, "stops.xml"),
         "tripinfo": os.path.join(workdir, "tripinfo.xml"),
     }
@@ -681,6 +727,13 @@ def _run_period(
     result["lines"] = [line_results(pl, by_index[pl.index], stops, out, from_s, to_s) for pl in plans]
     result["events"] = out.events[:500]
     result["hotspots"] = sim.hotspot_list(out.hotspots)
+    if isinstance(tr, matrix.MatrixTraffic) and counts:
+        result["counts"] = matrix.count_report(
+            counts,
+            tr.placed,
+            matrix.read_counted(os.path.join(workdir, "counted.xml")),
+            float(tv.get("geh_ok", 5.0)),
+        )
     full_report: list[dict[str, Any]] | None = None
     if report_junctions:
         full_report = junctions.report(

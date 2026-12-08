@@ -291,6 +291,7 @@ export const uk: Messages = {
   "drawing.street-setups": "налаштування вулиць",
   "drawing.junction-setups": "налаштування перехресть",
   "drawing.signal-corridors": "світлофорні коридори",
+  "drawing.traffic-counts": "підрахунки руху",
   "drawing.rail-timetable": "розклад залізниці",
   "drawing.preferences": "параметри проєкту",
   "drawing.costs": "налаштування витрат",

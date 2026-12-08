@@ -240,4 +240,35 @@ export const roadDe = {
   "road.step.withoutPlan": "Ohne Korridorplan, zum Vergleich: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: Ampeln, die ihr eigenes Programm behalten, ohne eigenes Grün für die Korridorstraße: {n}",
+  "road.bg": "Hintergrundverkehr",
+  "road.bg.streets": "Spitzen der Straßen",
+  "road.bg.demand": "Nachfragemodell",
+  "road.bg.upload": "Hochgeladene Matrix",
+  "road.bg.streetsNote": "Autos aus der Spitzenbelastung jeder Straße, auf zufälligen Routen.",
+  "road.bg.demandNote":
+    "Die Autowege des im Tab Tabellen gewählten Nachfragelaufs, für jeden Abschnitt des Tages.",
+  "road.bg.uploadNote": "Die Automatrix {name} aus dem GIS-Tab.",
+  "road.bg.counts":
+    "Die Routen werden an die Verkehrszählungen ({count}) angepasst, und Autos suchen während der Fahrt neue Routen.",
+  "road.bg.noCounts":
+    "Im GIS-Tab gibt es keine Verkehrszählungen, daher wird die Matrix unverändert genutzt. Autos suchen während der Fahrt neue Routen.",
+  "road.bg.noDemand":
+    "Wählen Sie im Tab Tabellen einen fertigen Nachfragelauf, um das Nachfragemodell zu nutzen.",
+  "road.bg.unknownZones": "Ausgelassene Zonenpaare mit unbekannter Zone: {count}",
+  "road.bg.noZones": "Die Matrix hat keine Zonenpaare zwischen bekannten Zonen.",
+  "road.counts": "Verkehrszählungen",
+  "road.counts.noneFound": "Keine Zählung ließ sich auf die simulierten Straßen legen.",
+  "road.counts.summary": "{share} % der Zählungen sind erreicht (GEH unter {geh}).",
+  "road.counts.cars": "Autos aus der Matrix: {matrix}; nach der Anpassung: {cars}.",
+  "road.counts.col.place": "Ort",
+  "road.counts.col.window": "Zeit",
+  "road.counts.col.counted": "Gezählt, Autos/h",
+  "road.counts.col.run": "Lauf, Autos/h",
+  "road.counts.notFound": "nicht gefunden",
+  "road.counts.missing": "Auf den simulierten Straßen nicht gefundene Zählungen: {count}",
+  "road.counts.note":
+    "GEH vergleicht gezählte und simulierte Autos pro Stunde so, dass kleine und große Ströme gleich beurteilt werden. TAG M3.1 verlangt einen GEH unter 5 bei mehr als 85 % der Zählungen.",
+  "road.note.matrixCut":
+    "Die Matrix verlangt mehr als {max} Autos, daher wurden {share} % ihrer Wege behalten.",
+  "road.note.countsNotFound": "Auf den simulierten Straßen nicht gefundene Verkehrszählungen: {n}",
 } satisfies RoadMessages;

@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Enweghị ụzọ ígwè na-ejikọ ebe nkwụsị n'ụzọ nlaghachi: {gap}.",
   "rail.track.storage_unreached": "Ọ dịghị ụgbọ oloko nwere ike iru ụzọ nchekwa a: ọ jikọrọ na {station} n'ụzọ ọdụ {tracks}, nke ọ dịghị ụzọ ọgba na-eduba na ya. Jikọọ ya n'ụzọ ọdụ nke ụzọ ahụ na-eji, ma ọ bụ n'ụzọ ahụ site na ngbanwe.",
   "api.simulation.demand_run_not_finished_design": "ọrụ ihe achọrọ emechabeghị; a na-ahazi ụzọ site na njem ya",
+  "api.simulation.demand_run_not_finished_matrix": "ọrụ ọchịchọ agwụbeghị; matrix ụgbọ ala si na njem ya",
   "api.simulation.line_design_no_options": "nhazi ụzọ a enweghị nhọrọ a ga-echekwa",
   "api.simulation.no_such_demand_run": "enweghị ọrụ ihe achọrọ dị otú ahụ n'ọrụ a",
   "api.simulation.no_such_line_design": "enweghị nhazi ụzọ dị otú ahụ n'ọrụ a"

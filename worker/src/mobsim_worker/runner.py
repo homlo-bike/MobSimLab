@@ -24,6 +24,7 @@ from mobsim_worker.queue import Connection, Job, Queue
 
 if TYPE_CHECKING:
     from mobsim_worker.jobs.line_design import DemandLoader
+    from mobsim_worker.jobs.road.demand_matrix import Loader as RoadMatrixLoader
 
 #: Runs the road simulation: settings, scenario, street tiles, reporter (``jobs/road/job.py`` ``run_road``).
 RoadRunner = Callable[[Any, Any, list[str], Any], tuple[str, dict[str, Any], bytes | None]]
@@ -181,6 +182,7 @@ def process(
     loader: KernelLoader = load_kernel,
     road: RoadRunner = _run_road,
     demand_runs: DemandLoader | None = None,
+    road_matrices: RoadMatrixLoader | None = None,
 ) -> str:
     """Run the job's simulation run and settle the run and the job.
 
@@ -192,6 +194,7 @@ def process(
         loader: Loads the kernel for a network and its lines.
         road: Runs a road simulation.
         demand_runs: Reads the demand run a line design is based on; the database by default.
+        road_matrices: Reads the demand run a road run's car matrix comes from; the database by default.
 
     Returns:
         How the run ended: ``done``, ``cancelled``, ``failed``, ``stopped`` or ``skipped``.
@@ -232,7 +235,13 @@ def process(
                     dict(settings.get("lineDesign") or {}), reporter, demand_runs or db_loader(conn)
                 )
             elif kind == "road":
-                outcome, result, replay = road(settings, json.loads(lines), street_tiles(network), reporter)
+                from mobsim_worker.jobs.road import demand_matrix  # noqa: PLC0415
+
+                # A car matrix from a demand run is read here, where the database is (#286).
+                scenario = demand_matrix.resolve(
+                    json.loads(lines), road_matrices or demand_matrix.db_loader(conn)
+                )
+                outcome, result, replay = road(settings, scenario, street_tiles(network), reporter)
                 if replay is not None and outcome == "done":
                     conn.execute(REPLAY, {"id": run_id, "data": replay})
             elif kind == "calendar":

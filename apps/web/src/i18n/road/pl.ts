@@ -236,4 +236,32 @@ export const roadPl = {
   "road.step.withoutPlan": "Bez planu korytarza, do porównania: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: sygnalizacje, które zachowują własny program, bez osobnego zielonego dla ulicy korytarza: {n}",
+  "road.bg": "Ruch tła",
+  "road.bg.streets": "Szczyty ulic",
+  "road.bg.demand": "Model popytu",
+  "road.bg.upload": "Wgrana macierz",
+  "road.bg.streetsNote": "Auta według szczytu każdej ulicy, na losowych trasach.",
+  "road.bg.demandNote": "Podróże autem z obliczenia popytu wybranego w karcie Tabele, dla każdej pory dnia.",
+  "road.bg.uploadNote": "Macierz aut {name} z karty GIS.",
+  "road.bg.counts":
+    "Trasy są dopasowane do pomiarów ruchu ({count}), a auta szukają nowych tras w czasie jazdy.",
+  "road.bg.noCounts":
+    "Karta GIS nie ma pomiarów ruchu, więc macierz jest użyta bez zmian. Auta szukają nowych tras w czasie jazdy.",
+  "road.bg.noDemand": "Wybierz ukończone obliczenie popytu w karcie Tabele, aby użyć modelu popytu.",
+  "road.bg.unknownZones": "Pominięte pary stref z nieznaną strefą: {count}",
+  "road.bg.noZones": "Macierz nie ma par między znanymi strefami.",
+  "road.counts": "Pomiary ruchu",
+  "road.counts.noneFound": "Żadnego pomiaru nie dało się umieścić na symulowanych ulicach.",
+  "road.counts.summary": "Spełniono {share}% pomiarów (GEH poniżej {geh}).",
+  "road.counts.cars": "Auta z macierzy: {matrix}; po dopasowaniu: {cars}.",
+  "road.counts.col.place": "Miejsce",
+  "road.counts.col.window": "Czas",
+  "road.counts.col.counted": "Policzone, aut/h",
+  "road.counts.col.run": "Obliczenie, aut/h",
+  "road.counts.notFound": "nie znaleziono",
+  "road.counts.missing": "Pomiary nieznalezione na symulowanych ulicach: {count}",
+  "road.counts.note":
+    "GEH porównuje policzone i symulowane auta na godzinę tak, by małe i duże potoki oceniać jednakowo. TAG M3.1 wymaga GEH poniżej 5 dla ponad 85% pomiarów.",
+  "road.note.matrixCut": "Macierz wymaga ponad {max} aut, więc zachowano {share}% jej podróży.",
+  "road.note.countsNotFound": "Pomiary ruchu nieznalezione na symulowanych ulicach: {n}",
 } satisfies RoadMessages;

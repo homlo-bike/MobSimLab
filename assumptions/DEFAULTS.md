@@ -2938,6 +2938,30 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | – | PC_petrol_Euro-4 | – | documented | unverified | [sumo-emissions-hbefa4](#src-sumo-emissions-hbefa4) | Every background car gets one HBEFA 4.2 class, so the result is that of a fleet of that class, not of the real mix. Petrol Euro 4 is the largest class of HBEFA's average 2022 fleet. Choose an older class for an older fleet, or a diesel class where diesel cars dominate. |
 
+### Road simulation background traffic from a matrix: cars of a zone start and end on streets within this distance of the zone's centre
+
+`road.matrix_connector_m` · unit: m · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 150 | 300 | 800 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Zone connectors stand for the streets where a zone's trips begin and end. About 300 m covers a few blocks around the centre of an urban zone; where no street with cars lies that close, the three nearest are used. Use more for large rural zones. |
+
+### Road simulation background traffic from a matrix: how often each car looks for a faster route while driving
+
+`road.reroute_period_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 30 | 60 | 300 | documented | unverified | [sumo-rerouting-device](#src-sumo-rerouting-device) | SUMO's rerouting device lets each car choose its route again from the travel times it has seen, so cars move away from a street where a lane was given to buses. Every 60 s is often used for city streets; 0 turns rerouting while driving off. |
+
+### Road simulation traffic counts: a count is met when the GEH between counted and simulated cars an hour is below this value
+
+`road.count_geh_ok` · unit: – · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3 | 5 | 10 | documented | unverified | [tag-m3-1](#src-tag-m3-1), [sumo-routesampler](#src-sumo-routesampler) | TAG M3.1 asks that more than 85% of counted flows have a GEH below 5 for a base year model to be accepted. GEH compares counted and simulated cars an hour so that small and large flows are judged alike. |
+
 ## Energy and climate
 
 ### Rail temperature above air temperature in sunlight (climate note)
@@ -5540,6 +5564,8 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-sumo-vtype"></a>`sumo-vtype` | [Eclipse SUMO documentation, Definition of Vehicles, Vehicle Types, and Routes (default minGap 2.5 m, tau 1.0 s)](https://sumo.dlr.de/docs/Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.html) | free | EPL-2.0 | 2026-10-27 | search-snippet |
 | <a id="src-sumo-emissions-hbefa4"></a>`sumo-emissions-hbefa4` | [Eclipse SUMO documentation, Emission models: HBEFA4-based (HBEFA 4.2 classes, average 2022 fleet shares; CO2, CO, HC, NOx, PMx as PM10 from exhaust and non-exhaust, fuel in mg)](https://sumo.dlr.de/docs/Models/Emissions/HBEFA4-based.html) | free | EPL-2.0 | 2026-12-01 | direct |
 | <a id="src-sumo-ssm-device"></a>`sumo-ssm-device` | [Eclipse SUMO documentation, SSM Device (surrogate safety measures: defaults TTC < 3.0 s, DRAC > 3.0 m/s², PET < 2.0 s, MDRAC > 3.4 m/s²; encounter types)](https://sumo.dlr.de/docs/Simulation/Output/SSM_Device.html) | free | EPL-2.0 | 2026-12-01 | direct |
+| <a id="src-sumo-routesampler"></a>`sumo-routesampler` | [Eclipse SUMO documentation, Tools/Turns: routeSampler.py (picks routes so that edge counts are met; GEH reported per count)](https://sumo.dlr.de/docs/Tools/Turns.html#routesamplerpy) | free | EPL-2.0 | 2026-12-08 | none |
+| <a id="src-sumo-rerouting-device"></a>`sumo-rerouting-device` | [Eclipse SUMO documentation, Automatic Routing / Routing Device (device.rerouting.period, default adaptation of travel times while driving)](https://sumo.dlr.de/docs/Demand/Automatic_Routing.html) | free | EPL-2.0 | 2026-12-08 | none |
 | <a id="src-fhwa-ssam"></a>`fhwa-ssam` | [Surrogate Safety Assessment Model and Validation: Final Report, FHWA-HRT-08-051 (SSAM; conflicts from simulated trajectories with time to collision of at most 1.5 s and post-encroachment time of at most 5 s)](https://www.fhwa.dot.gov/publications/research/safety/08051/) | free | public domain (US government work) | 2026-12-01 | none |
 | <a id="src-mutcd-2009"></a>`mutcd-2009` | [Manual on Uniform Traffic Control Devices, 2009 edition, § 4E.06 (pedestrian clearance walking speed 3.5 ft/s ≈ 1.07 m/s)](https://mutcd.fhwa.dot.gov/) | free | US Government work, public domain | 2026-10-27 | none |
 | <a id="src-mutcd-2009-part8"></a>`mutcd-2009-part8` | [Manual on Uniform Traffic Control Devices, 2009 edition, Part 8 (Traffic Control for Railroad and Light Rail Transit Grade Crossings), § 8C.04 gate arms ascend to upright in not more than 12 s](https://mutcd.fhwa.dot.gov/htm/2009/part8/part8c.htm) | free | US Government work, public domain | 2026-11-02 | search-snippet |

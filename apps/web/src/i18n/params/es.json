@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Plan semafórico del corredor: ciclo más largo",
     "road.signal_min_green_s": "Plan semafórico del corredor: verde mínimo de una fase",
     "road.signal_intergreen_s": "Plan semafórico del corredor: ámbar y todo rojo entre dos fases",
-    "road.green_wave_speed_kmh": "Plan semafórico del corredor: velocidad de la onda verde para coches"
+    "road.green_wave_speed_kmh": "Plan semafórico del corredor: velocidad de la onda verde para coches",
+    "road.matrix_connector_m": "Simulación vial, tráfico de fondo desde una matriz: los coches de una zona salen y llegan en calles a esta distancia del centro de la zona",
+    "road.reroute_period_s": "Simulación vial, tráfico de fondo desde una matriz: cada cuánto busca cada coche una ruta más rápida mientras circula",
+    "road.count_geh_ok": "Simulación vial, aforos: un aforo se cumple cuando el GEH entre coches contados y simulados por hora queda por debajo de este valor"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

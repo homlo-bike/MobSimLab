@@ -96,6 +96,26 @@ export interface RoadScenario {
     defaults: { trunk: number; primary: number; secondary: number; tertiary: number; local: number };
     off_peak_share: number;
     peaks: [number, number][];
+    /** A car matrix instead of the streets' peak values (#286): a demand run's, or uploaded by zone index. */
+    matrix?:
+      | { demand_run_id: string }
+      | { zones: { id: string; lonlat: LonLat }[]; trips: [number, number, number][] };
+    /** Traffic counts the matrix's cars are fitted to. */
+    counts?: {
+      id: string;
+      name?: string;
+      kind: "street" | "junction";
+      way?: number;
+      nodes?: number[];
+      lonlat: LonLat;
+      towards_deg: number | null;
+      from_s: number;
+      to_s: number;
+      cars: number;
+    }[];
+    connector_m?: number;
+    reroute_period_s?: number;
+    geh_ok?: number;
   };
   trolley_charge_kw: number;
   /** People walking across a priority crossing junction per hour, where its setup gives none. */
@@ -138,6 +158,37 @@ export interface SignalPlan {
 }
 
 /** A corridor of a road run's results: its plan as run, with and without (worker `corridor.summary`). */
+/** The background cars of a run. */
+export interface RoadTraffic {
+  cars: number;
+  target_car_km: number;
+  sampled_car_km: number;
+  /** `matrix`: the cars came from a car matrix (#286); absent: from the streets' peak values. */
+  source?: "matrix";
+  /** The matrix's cars before they were fitted to the counts. */
+  matrix_cars?: number;
+  kept_share?: number;
+}
+
+/** How well a run met the traffic counts: each count's hourly flows and GEH, and the share under `geh_ok`. */
+export interface CountFit {
+  geh_ok: number;
+  share_ok: number | null;
+  counts: {
+    id: string;
+    name: string;
+    kind: "street" | "junction";
+    lonlat: LonLat;
+    towards_deg: number | null;
+    from_s: number;
+    to_s: number;
+    counted_h: number;
+    /** Null: the count is not on a street of the run's network. */
+    modelled_h: number | null;
+    geh: number | null;
+  }[];
+}
+
 export interface CorridorResult {
   name: string;
   cycle_s: number;
@@ -397,7 +448,9 @@ export interface PeakResult {
   lines: RoadLineResult[];
   events: RoadEvent[];
   hotspots?: RoadHotspot[];
-  traffic: { cars: number; target_car_km: number; sampled_car_km: number } | null;
+  traffic: RoadTraffic | null;
+  /** Each traffic count against the run, when the cars came from a matrix fitted to counts (#286). */
+  counts?: CountFit;
   emissions?: RoadEmissions;
   conflicts?: RoadConflicts;
   junctions?: JunctionReport[];
@@ -432,7 +485,9 @@ export interface RoadResult {
     osm_signals?: number;
     warnings: number;
   } | null;
-  traffic: { cars: number; target_car_km: number; sampled_car_km: number } | null;
+  traffic: RoadTraffic | null;
+  /** Each traffic count against the run, when the cars came from a matrix fitted to counts (#286). */
+  counts?: CountFit;
   /** Fuel use and exhaust of the background cars (runs from before it was measured: absent). */
   emissions?: RoadEmissions;
   /** Conflicts between vehicles (only runs that were asked to count them). */

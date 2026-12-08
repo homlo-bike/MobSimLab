@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "کوئی پٹری اسٹاپوں کو واپسی کی سمت میں نہیں جوڑتی: {gap}۔",
   "rail.track.storage_unreached": "کوئی ٹرین اس اسٹوریج ٹریک تک نہیں پہنچ سکتی: یہ {station} پر اسٹیشن ٹریک {tracks} سے جڑا ہے، جس تک کوئی چلتا ٹریک نہیں پہنچتا۔ اسے لائن کے استعمال کردہ اسٹیشن ٹریک سے، یا سوئچ کے ذریعے لائن سے جوڑیں۔",
   "api.simulation.demand_run_not_finished_design": "طلب رن ابھی مکمل نہیں ہوا؛ لائنیں اس کے سفروں سے ڈیزائن ہوتی ہیں",
+  "api.simulation.demand_run_not_finished_matrix": "طلب رن ابھی مکمل نہیں ہوا؛ کار میٹرکس اس کے سفروں سے آتا ہے",
   "api.simulation.line_design_no_options": "اس لائن ڈیزائن میں محفوظ کرنے کے لیے کوئی آپشن نہیں",
   "api.simulation.no_such_demand_run": "اس پروجیکٹ میں ایسا کوئی طلب رن نہیں",
   "api.simulation.no_such_line_design": "اس پروجیکٹ میں ایسا کوئی لائن ڈیزائن نہیں"

@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Babu dogo da ke haɗa tashoshin a alƙiblar dawowa: {gap}.",
   "rail.track.storage_unreached": "Babu jirgin da zai iya kaiwa wannan layin ajiya: yana haɗe a {station} da layin tasha {tracks}, wanda babu layin gudu da ke kaiwa gare shi. Haɗa shi da layin tasha da layin ke amfani da shi, ko da layin ta hanyar makunnin juyawa.",
   "api.simulation.demand_run_not_finished_design": "aikin buƙata bai kammala ba tukuna; ana tsara hanyoyi daga tafiye-tafiyensa",
+  "api.simulation.demand_run_not_finished_matrix": "lissafin buƙata bai kammala ba tukuna; matrix na motoci yana fitowa daga tafiye-tafiyensa",
   "api.simulation.line_design_no_options": "wannan tsarin hanya ba shi da zaɓuɓɓukan da za a ajiye",
   "api.simulation.no_such_demand_run": "babu irin wannan aikin buƙata a wannan aikin",
   "api.simulation.no_such_line_design": "babu irin wannan tsarin hanya a wannan aikin"

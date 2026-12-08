@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Hakuna reli inayounganisha vituo katika mwelekeo wa kurudi: {gap}.",
   "rail.track.storage_unreached": "Hakuna treni inayoweza kufika njia hii ya kuegesha: inaungana {station} kwenye njia ya kituo {tracks}, ambayo hakuna njia kuu inayoelekea. Iunganishe na njia ya kituo inayotumiwa na laini, au na laini kwa swichi.",
   "api.simulation.demand_run_not_finished_design": "uendeshaji wa mahitaji haujakamilika; njia hubuniwa kutokana na safari zake",
+  "api.simulation.demand_run_not_finished_matrix": "uendeshaji wa mahitaji haujakamilika; matriki ya magari hutoka kwenye safari zake",
   "api.simulation.line_design_no_options": "ubunifu huu wa njia hauna chaguo za kuhifadhi",
   "api.simulation.no_such_demand_run": "hakuna uendeshaji wa mahitaji kama huo katika mradi huu",
   "api.simulation.no_such_line_design": "hakuna ubunifu wa njia kama huo katika mradi huu"

@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Tsarin fitilu na hanya: mafi tsawon zagaye",
     "road.signal_min_green_s": "Tsarin fitilu na hanya: mafi gajeren kore na wani lokaci",
     "road.signal_intergreen_s": "Tsarin fitilu na hanya: rawaya da ja duka tsakanin lokuta biyu",
-    "road.green_wave_speed_kmh": "Tsarin fitilu na hanya: saurin raƙuman kore ga motoci"
+    "road.green_wave_speed_kmh": "Tsarin fitilu na hanya: saurin raƙuman kore ga motoci",
+    "road.matrix_connector_m": "Kwaikwayon titi, zirga-zirgar baya daga matrix: motocin yanki suna farawa suna ƙarewa a titunan da ke cikin wannan nisa daga tsakiyar yankin",
+    "road.reroute_period_s": "Kwaikwayon titi, zirga-zirgar baya daga matrix: sau nawa kowace mota ke neman hanya mafi sauri yayin tuƙi",
+    "road.count_geh_ok": "Kwaikwayon titi, ƙidayar zirga-zirga: ƙidaya ta cika idan GEH tsakanin motocin da aka ƙidaya da na kwaikwayo a awa ya gaza wannan ƙima"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Piano semaforico del corridoio: ciclo più lungo",
     "road.signal_min_green_s": "Piano semaforico del corridoio: verde minimo di una fase",
     "road.signal_intergreen_s": "Piano semaforico del corridoio: giallo e tutto rosso tra due fasi",
-    "road.green_wave_speed_kmh": "Piano semaforico del corridoio: velocità dell’onda verde per le auto"
+    "road.green_wave_speed_kmh": "Piano semaforico del corridoio: velocità dell’onda verde per le auto",
+    "road.matrix_connector_m": "Simulazione stradale, traffico di fondo da una matrice: le auto di una zona partono e arrivano su strade entro questa distanza dal centro della zona",
+    "road.reroute_period_s": "Simulazione stradale, traffico di fondo da una matrice: ogni quanto ogni auto cerca un percorso più rapido durante la marcia",
+    "road.count_geh_ok": "Simulazione stradale, conteggi: un conteggio è rispettato quando il GEH tra auto contate e simulate all’ora è sotto questo valore"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",

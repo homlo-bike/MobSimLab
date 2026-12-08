@@ -1299,6 +1299,9 @@
     "d90c7410": "Uzunroq sikllar oʻtkazish qobiliyatini kam oshiradi va hammani koʻproq kuttiradi; aksariyat shaharlar siklni 120 s, juda gavjum chorrahalarda 150 s gacha cheklaydi. Oʻtkazish chegarasiga yaqin chorrahaning Vebster sikli shu qiymatgacha qisqartiriladi.",
     "b138e0d3": "Signal Timing Manual eng kam yashilni 5–10 s deb beradi, kutayotgan avtomobillar joyidan qoʻzgʻalishi va piyodalar oʻtishni boshlashi uchun yetarli; aksariyat shahar koʻchalariga 7 s mos.",
     "6619c978": "50 km/soat tezlikda 3–4 s sariq va 1–2 s umumiy qizil keyingi fazadan oldin chorrahani boʻshatadi: ikki yashil orasida taxminan 5 s.",
-    "e48520c1": "Yashil toʻlqin tezlik chegarasidan biroz pastroq belgilanadi, unga amal qilgan avtomobillar yashilga duch keladi: 50 km/soatli koʻchada taxminan 45 km/soat. Har bir koridor oʻz tezligini belgilashi mumkin."
+    "e48520c1": "Yashil toʻlqin tezlik chegarasidan biroz pastroq belgilanadi, unga amal qilgan avtomobillar yashilga duch keladi: 50 km/soatli koʻchada taxminan 45 km/soat. Har bir koridor oʻz tezligini belgilashi mumkin.",
+    "298bcb1f": "Zona ulagichlari zona safarlari boshlanadigan va tugaydigan koʻchalarni bildiradi. Taxminan 300 m shahar zonasi markazi atrofidagi bir necha kvartalni qamraydi; shunchalik yaqinda avtomobil koʻchasi boʻlmasa, eng yaqin uchtasi olinadi. Katta qishloq zonalari uchun koʻproq oling.",
+    "3cb72455": "SUMO ning qayta yoʻnaltirish qurilmasi har bir avtomobilga koʻrgan yoʻl vaqtlariga qarab yoʻnalishini qayta tanlash imkonini beradi, shuning uchun bir yoʻlagi avtobuslarga berilgan koʻchadan avtomobillar ketadi. Shahar koʻchalari uchun har 60 s keng tarqalgan; 0 yoʻlda qayta yoʻnaltirishni oʻchiradi.",
+    "7c8bf643": "TAG M3.1 bazaviy yil modelini qabul qilish uchun sanalgan oqimlarning 85% dan ortigʻida GEH 5 dan past boʻlishini talab qiladi. GEH sanalgan va simulyatsiya qilingan soatlik avtomobillarni kichik va katta oqimlar bir xil baholanadigan qilib solishtiradi."
   }
 }

@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Nessun binario collega le fermate nella direzione di ritorno: {gap}.",
   "rail.track.storage_unreached": "Nessun treno può raggiungere questo binario di ricovero: si collega a {station} sul binario di stazione {tracks}, a cui non porta nessun binario di corsa. Collegalo a un binario di stazione usato dalla linea, o alla linea con uno scambio.",
   "api.simulation.demand_run_not_finished_design": "il calcolo della domanda non è concluso; le linee si progettano dai suoi spostamenti",
+  "api.simulation.demand_run_not_finished_matrix": "il calcolo di domanda non è finito; la matrice auto viene dai suoi spostamenti",
   "api.simulation.line_design_no_options": "questo progetto di linee non ha opzioni da salvare",
   "api.simulation.no_such_demand_run": "nessun calcolo della domanda di questo tipo in questo progetto",
   "api.simulation.no_such_line_design": "nessun progetto di linee di questo tipo in questo progetto"

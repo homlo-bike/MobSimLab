@@ -7,6 +7,7 @@ import { MapDataPanel } from "../features/geodata/MapDataPanel";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { lazyNamed } from "../shell/lazy";
 import type { Drawings } from "./useDrawings";
+import type { TrafficCountsDoc } from "../features/traffic-counts/types";
 import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 
 const DemandZoneEditor = lazyNamed(() => import("../features/demand/ZoneEditor"), "DemandZoneEditor");
@@ -147,6 +148,8 @@ export function GisTools({
                 ? (corridors) => drawings.set("signal-corridors", { corridors } satisfies SignalCorridorsDoc)
                 : undefined
             }
+            counts={drawings.doc<TrafficCountsDoc>("traffic-counts") ?? undefined}
+            onCountsChange={editable ? (doc) => drawings.set("traffic-counts", doc) : undefined}
             corridorLines={savedStreet as P<typeof StreetSetupEditor>["corridorLines"]}
             prefs={preferences?.values}
           />

@@ -236,6 +236,55 @@ export const roadScenario = z.object({
     off_peak_share: z.number().min(0).max(1),
     /** The morning and evening peak windows, s after midnight. */
     peaks: z.array(z.tuple([z.number().min(0).max(DAY), z.number().min(0).max(DAY)])).max(4),
+    /**
+     * Background traffic from a car matrix instead of the streets' peak values (#286): a finished demand run's
+     * car trips (the worker reads its `od.omx`), or a matrix the planner uploaded, in cars an hour between zones.
+     */
+    matrix: z
+      .union([
+        z.strictObject({ demand_run_id: z.uuid() }),
+        z.strictObject({
+          zones: z
+            .array(z.strictObject({ id: z.string().min(1).max(64), lonlat }))
+            .min(2)
+            .max(3000),
+          trips: z
+            .array(
+              z.tuple([
+                z.number().int().min(0),
+                z.number().int().min(0),
+                z.number().finite().min(0).max(20_000),
+              ]),
+            )
+            .max(500_000),
+        }),
+      ])
+      .optional(),
+    /** Traffic counts the matrix's cars are fitted to: cars in a time window on a street or into a junction. */
+    counts: z
+      .array(
+        z.strictObject({
+          id: z.string().min(1).max(64),
+          name: text(200).optional(),
+          kind: z.enum(["street", "junction"]),
+          way: z.number().int().optional(),
+          nodes: z.array(z.number().int()).max(50).optional(),
+          lonlat,
+          /** Direction the counted cars drive, degrees from north; absent or null: both directions. */
+          towards_deg: z.number().finite().min(0).max(360).nullable().optional(),
+          from_s: z.number().finite().min(0).max(DAY),
+          to_s: z.number().finite().min(0).max(DAY),
+          cars: z.number().finite().min(0).max(100_000),
+        }),
+      )
+      .max(5000)
+      .optional(),
+    /** How far round a zone's centre its cars start and end, m (`road.matrix_connector_m`). */
+    connector_m: z.number().finite().min(50).max(5000).optional(),
+    /** How often a background car looks for a faster route while it drives, s (`road.reroute_period_s`). */
+    reroute_period_s: z.number().finite().min(0).max(3600).optional(),
+    /** GEH under which a count counts as met (`road.count_geh_ok`). */
+    geh_ok: z.number().finite().min(1).max(20).optional(),
   }),
   /** Charging power of a trolleybus under its wires, kW (`street.trolley_wire_charge_kw`). */
   trolley_charge_kw: z.number().min(0).max(1000),

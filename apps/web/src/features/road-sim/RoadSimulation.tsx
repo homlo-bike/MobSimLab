@@ -15,7 +15,7 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
 import type { RoadRun, RoadRunDetail, RoadRunsApi } from "./api";
 import { ReplayPlayer } from "./ReplayPlayer";
-import { analysedDepots, buildScenario } from "./scenario";
+import { analysedDepots, type Background, buildScenario } from "./scenario";
 import { passengerDwells } from "./dwells";
 import { paramValue } from "../benefits/params";
 import { type Boardings, loadZones, type RidershipInput, type RidershipZones } from "../capacity/ridership";
@@ -37,6 +37,9 @@ import type {
 import { JunctionTable } from "./JunctionReport";
 import { PriorityReport } from "./PriorityReport";
 import { CorridorReport } from "./CorridorReport";
+import { CountReport } from "./CountReport";
+import { matrixForRun, type ZoneCentre } from "../traffic-counts/csv";
+import type { TrafficCount, TrafficCountsDoc } from "../traffic-counts/types";
 import type { SignalCorridor } from "../signal-plan/types";
 import { roadTables } from "./export";
 import { parquetFile } from "./parquet";
@@ -61,6 +64,8 @@ const NO_DEPOTS: readonly SavedDepot[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
 const NO_CORRIDORS: readonly SignalCorridor[] = [];
+const NO_ZONES: readonly ZoneCentre[] = [];
+const NO_COUNTS: readonly TrafficCount[] = [];
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 const mins = (s: number) => (s < 90 ? withUnit(Math.round(s), "s") : withUnit((s / 60).toFixed(1), "min"));
@@ -93,6 +98,10 @@ interface Props {
   ownBoardings?: Boardings;
   /** Loads the estimate's zones; tests inject a fake. */
   loadRidership?: (input: RidershipInput) => Promise<RidershipZones>;
+  /** The GIS tab's traffic counts and uploaded car matrix (#286). */
+  trafficCounts?: TrafficCountsDoc | null;
+  /** The project's zones with their centres, for an uploaded matrix's zone ids. */
+  matrixZones?: readonly ZoneCentre[];
 }
 
 /** Purpose: the road simulation panel. */
@@ -114,6 +123,8 @@ export function RoadSimulation({
   demandRidership = null,
   ownBoardings,
   loadRidership = loadZones,
+  trafficCounts = null,
+  matrixZones = NO_ZONES,
 }: Props) {
   const { t, language } = useI18n();
   const vehicleVisuals = useMemo(() => vehicleVisualsFrom({ values: {}, visuals }), [visuals]);
@@ -124,6 +135,19 @@ export function RoadSimulation({
   const [seed, setSeed] = useState("1");
   // Counting the conflicts between vehicles makes the run slower, so the planner asks for it.
   const [conflicts, setConflicts] = useState(false);
+  // Where the background traffic comes from: the streets' peak values, or a car matrix fitted to the counts.
+  const [bgSource, setBgSource] = useState<"streets" | "demand" | "upload">("streets");
+  const uploaded = useMemo(
+    () => (trafficCounts?.matrix ? matrixForRun(trafficCounts.matrix, matrixZones) : null),
+    [trafficCounts, matrixZones],
+  );
+  const counts = trafficCounts?.counts ?? NO_COUNTS;
+  const background: Background =
+    bgSource === "demand" && demandRidership
+      ? { source: "demand", runId: demandRidership.runId, counts }
+      : bgSource === "upload" && uploaded && uploaded.zones.length >= 2
+        ? { source: "upload", zones: uploaded.zones, trips: uploaded.trips, counts }
+        : { source: "streets" };
   const [saved, setSaved] = useState<RoadRun[]>([]);
   const [viewing, setViewing] = useState<RoadRunDetail | null>(null);
   const [sending, setSending] = useState(false);
@@ -280,6 +304,7 @@ export function RoadSimulation({
         prefs,
         choices: prefChoices,
         conflicts,
+        background,
         from: window.from,
         to: window.to,
         second,
@@ -396,6 +421,14 @@ export function RoadSimulation({
           <input type="checkbox" checked={conflicts} onChange={(e) => setConflicts(e.target.checked)} />
           {t("road.conflicts.count")}
         </label>
+        <BackgroundChoice
+          value={background.source}
+          onChange={setBgSource}
+          demand={demandRidership ? demandRidership.finishedAt : undefined}
+          upload={uploaded}
+          matrixName={trafficCounts?.matrix?.name ?? null}
+          counts={counts.length}
+        />
       </fieldset>
 
       {choices.length > 0 && (
@@ -796,6 +829,7 @@ function Results({
       {result.corridors?.map((c, i) => (
         <CorridorReport key={i} corridor={c} lines={result.lines} onShow={show} />
       ))}
+      {result.counts && <CountReport fit={result.counts} traffic={result.traffic} onShow={show} />}
       {result.conflicts && <ConflictsTable conflicts={result.conflicts} names={names} onShow={show} />}
       {result.emissions && result.emissions.total.car_km > 0 && (
         <CarEmissionsTable emissions={result.emissions} />
@@ -1016,5 +1050,71 @@ function LineCard({ line }: { line: RoadLineResult }) {
         </p>
       ))}
     </section>
+  );
+}
+
+/**
+ * Purpose: where a run's background traffic comes from: the streets' peak values, the demand model's car trips
+ * (the run picked in the Tables tab) or the uploaded car matrix, both fitted to the GIS tab's traffic counts.
+ */
+function BackgroundChoice({
+  value,
+  onChange,
+  demand,
+  upload,
+  matrixName,
+  counts,
+}: {
+  value: Background["source"];
+  onChange: (v: Background["source"]) => void;
+  /** When the picked demand run finished; undefined: no demand run is picked. */
+  demand: string | null | undefined;
+  upload: { zones: unknown[]; trips: unknown[]; unknown: number } | null;
+  matrixName: string | null;
+  counts: number;
+}) {
+  const { t } = useI18n();
+  const uploadOk = !!upload && upload.zones.length >= 2 && upload.trips.length > 0;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="caps">{t("road.bg")}</span>
+      <div
+        role="group"
+        aria-label={t("road.bg")}
+        className="seg [&>button]:min-h-11 [&>button]:min-w-0 [&>button]:py-1 [&>button]:leading-tight [&>button]:whitespace-normal"
+      >
+        <button type="button" aria-pressed={value === "streets"} onClick={() => onChange("streets")}>
+          {t("road.bg.streets")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={value === "demand"}
+          disabled={demand === undefined}
+          onClick={() => onChange("demand")}
+        >
+          {t("road.bg.demand")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={value === "upload"}
+          disabled={!uploadOk}
+          onClick={() => onChange("upload")}
+        >
+          {t("road.bg.upload")}
+        </button>
+      </div>
+      <p className="text-xs text-slate-600">
+        {value === "streets"
+          ? t("road.bg.streetsNote")
+          : `${t(value === "demand" ? "road.bg.demandNote" : "road.bg.uploadNote", { name: matrixName ?? "" })} ${
+              counts > 0 ? t("road.bg.counts", { count: counts }) : t("road.bg.noCounts")
+            }`}
+      </p>
+      {demand === undefined && <p className="text-xs text-slate-500">{t("road.bg.noDemand")}</p>}
+      {matrixName && upload && upload.unknown > 0 && (
+        <p className="text-xs text-amber-800">{t("road.bg.unknownZones", { count: upload.unknown })}</p>
+      )}
+      {matrixName && !uploadOk && <p className="text-xs text-amber-800">{t("road.bg.noZones")}</p>}
+    </div>
   );
 }

@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Tidak ada rel yang menghubungkan halte-halte pada arah balik: {gap}.",
   "rail.track.storage_unreached": "Tidak ada kereta yang dapat mencapai jalur simpan ini: jalur ini tersambung di {station} pada jalur stasiun {tracks}, yang tidak dicapai jalur utama mana pun. Sambungkan ke jalur stasiun yang dipakai lin, atau ke lin dengan wesel.",
   "api.simulation.demand_run_not_finished_design": "proses permintaan belum selesai; trayek dirancang dari perjalanannya",
+  "api.simulation.demand_run_not_finished_matrix": "hitungan permintaan belum selesai; matriks mobil berasal dari perjalanannya",
   "api.simulation.line_design_no_options": "rancangan trayek ini tidak punya opsi untuk disimpan",
   "api.simulation.no_such_demand_run": "tidak ada proses permintaan seperti itu di proyek ini",
   "api.simulation.no_such_line_design": "tidak ada rancangan trayek seperti itu di proyek ini"

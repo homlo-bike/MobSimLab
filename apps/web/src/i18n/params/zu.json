@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Uhlelo lwamarobhothi lomzila: umjikelezo omude kakhulu",
     "road.signal_min_green_s": "Uhlelo lwamarobhothi lomzila: okuluhlaza okufushane kakhulu kwesigaba",
     "road.signal_intergreen_s": "Uhlelo lwamarobhothi lomzila: okuphuzi nokubomvu konke phakathi kwezigaba ezimbili",
-    "road.green_wave_speed_kmh": "Uhlelo lwamarobhothi lomzila: isivinini segagasi eliluhlaza lezimoto"
+    "road.green_wave_speed_kmh": "Uhlelo lwamarobhothi lomzila: isivinini segagasi eliluhlaza lezimoto",
+    "road.matrix_connector_m": "Ukulingisa umgwaqo, ithrafikhi yangemuva evela kumatrix: izimoto zendawo ziqala futhi ziphele emigwaqweni engaphakathi kwaleli banga ukusuka maphakathi nendawo",
+    "road.reroute_period_s": "Ukulingisa umgwaqo, ithrafikhi yangemuva evela kumatrix: ukuthi imoto ngayinye ifuna kangaki umzila osheshayo ngesikhathi ihamba",
+    "road.count_geh_ok": "Ukulingisa umgwaqo, ukubalwa kwethrafikhi: ukubala kufinyelelwe uma i-GEH phakathi kwezimoto ezibaliwe nezilingisiwe ngehora ingaphansi kwalesi sibalo"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

@@ -240,4 +240,35 @@ export const roadZu = {
   "road.step.withoutPlan": "Ngaphandle kohlelo lwekhoridi, ukuze kuqhathaniswe: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: amarobhothi agcina uhlelo lwawo, angenakho okuluhlaza okuhlukile komgwaqo wekhoridi: {n}",
+  "road.bg": "Ithrafikhi yangemuva",
+  "road.bg.streets": "Iziqongo zemigwaqo",
+  "road.bg.demand": "Imodeli yesidingo",
+  "road.bg.upload": "Imatrix elayishiwe",
+  "road.bg.streetsNote": "Izimoto ngokwesiqongo somgwaqo ngamunye, emizileni engahleliwe.",
+  "road.bg.demandNote":
+    "Uhambo lwezimoto lokusebenza kwesidingo olukhethwe kuthebhu Amathebula, esikhathini ngasinye sosuku.",
+  "road.bg.uploadNote": "Imatrix yezimoto {name} evela kuthebhu ye-GIS.",
+  "road.bg.counts":
+    "Imizila ilungiswa ngokubalwa kwethrafikhi ({count}), futhi izimoto zifuna imizila emisha zisahamba.",
+  "road.bg.noCounts":
+    "Ithebhu ye-GIS ayinakho ukubalwa kwethrafikhi, ngakho imatrix isetshenziswa njengoba injalo. Izimoto zifuna imizila emisha zisahamba.",
+  "road.bg.noDemand":
+    "Khetha ukusebenza kwesidingo okuqediwe kuthebhu Amathebula ukuze usebenzise imodeli yesidingo.",
+  "road.bg.unknownZones": "Amapheya ezindawo ashiywe ngenxa yendawo engaziwa: {count}",
+  "road.bg.noZones": "Imatrix ayinawo amapheya phakathi kwezindawo ezaziwayo.",
+  "road.counts": "Ukubalwa kwethrafikhi",
+  "road.counts.noneFound": "Akukho ukubala okukwazile ukubekwa emigwaqweni elingisiwe.",
+  "road.counts.summary": "{share}% wokubala kufinyelelwe (GEH ngaphansi kuka-{geh}).",
+  "road.counts.cars": "Izimoto ezivela kumatrix: {matrix}; ngemva kokulungisa: {cars}.",
+  "road.counts.col.place": "Indawo",
+  "road.counts.col.window": "Isikhathi",
+  "road.counts.col.counted": "Kubaliwe, izimoto/ihora",
+  "road.counts.col.run": "Ukusebenza, izimoto/ihora",
+  "road.counts.notFound": "akutholakalanga",
+  "road.counts.missing": "Ukubala okungatholakalanga emigwaqweni elingisiwe: {count}",
+  "road.counts.note":
+    "I-GEH iqhathanisa izimoto ezibaliwe nezilingisiwe ngehora ukuze ukugeleza okuncane nokukhulu kwahlulelwe ngokufanayo. I-TAG M3.1 ifuna i-GEH engaphansi kuka-5 ngaphezu kuka-85% wokubala.",
+  "road.note.matrixCut":
+    "Imatrix ifuna izimoto ezingaphezu kuka-{max}, ngakho kugcinwe u-{share}% wohambo lwayo.",
+  "road.note.countsNotFound": "Ukubalwa kwethrafikhi okungatholakalanga emigwaqweni elingisiwe: {n}",
 } satisfies RoadMessages;

@@ -1299,6 +1299,9 @@
     "d90c7410": "Siklus yang lebih panjang hanya sedikit menambah kapasitas dan membuat semua orang menunggu lebih lama; sebagian besar kota membatasi siklus 120 s, hingga 150 s di simpang yang sangat padat. Siklus Webster untuk simpang mendekati kapasitas dipotong ke nilai ini.",
     "b138e0d3": "Signal Timing Manual memberi hijau minimum 5 sampai 10 s, cukup bagi mobil yang menunggu untuk berangkat dan pejalan kaki untuk mulai menyeberang; 7 s cocok untuk sebagian besar jalan kota.",
     "6619c978": "Pada 50 km/jam, kuning 3 sampai 4 s dan semua merah 1 sampai 2 s mengosongkan simpang sebelum fase berikutnya: sekitar 5 s antara dua hijau.",
-    "e48520c1": "Gelombang hijau diatur sedikit di bawah batas kecepatan agar mobil yang mengikutinya mendapat hijau: sekitar 45 km/jam di jalan 50 km/jam. Koridor dapat menetapkan kecepatannya sendiri."
+    "e48520c1": "Gelombang hijau diatur sedikit di bawah batas kecepatan agar mobil yang mengikutinya mendapat hijau: sekitar 45 km/jam di jalan 50 km/jam. Koridor dapat menetapkan kecepatannya sendiri.",
+    "298bcb1f": "Penghubung zona mewakili jalan tempat perjalanan suatu zona dimulai dan berakhir. Sekitar 300 m mencakup beberapa blok di sekitar pusat zona perkotaan; bila tidak ada jalan mobil sedekat itu, tiga terdekat dipakai. Pakai lebih besar untuk zona pedesaan yang luas.",
+    "3cb72455": "Perangkat rerouting SUMO membuat tiap mobil memilih rutenya lagi dari waktu tempuh yang dilihatnya, sehingga mobil menjauhi jalan yang satu lajurnya diberikan ke bus. Tiap 60 dtk lazim untuk jalan kota; 0 mematikan rerouting saat berkendara.",
+    "7c8bf643": "TAG M3.1 meminta lebih dari 85% arus terhitung memiliki GEH di bawah 5 agar model tahun dasar diterima. GEH membandingkan mobil terhitung dan tersimulasi per jam sehingga arus kecil dan besar dinilai sama."
   }
 }

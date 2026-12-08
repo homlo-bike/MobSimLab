@@ -1299,6 +1299,9 @@
     "d90c7410": "Ciclos mais longos acrescentam pouca capacidade e fazem todos esperar mais; a maioria das cidades limita o ciclo a 120 s, até 150 s em cruzamentos muito carregados. O ciclo de Webster de um cruzamento perto da capacidade é reduzido a este valor.",
     "b138e0d3": "O Signal Timing Manual dá um verde mínimo de 5 a 10 s, suficiente para os carros parados arrancarem e os pedestres começarem a atravessar; 7 s servem à maioria das ruas urbanas.",
     "6619c978": "A 50 km/h, um amarelo de 3 a 4 s e um vermelho geral de 1 a 2 s liberam o cruzamento antes da fase seguinte: cerca de 5 s entre dois verdes.",
-    "e48520c1": "Uma onda verde é calculada um pouco abaixo do limite de velocidade, para os carros que a seguem encontrarem verde: cerca de 45 km/h numa rua de 50 km/h. Um corredor pode definir a sua própria velocidade."
+    "e48520c1": "Uma onda verde é calculada um pouco abaixo do limite de velocidade, para os carros que a seguem encontrarem verde: cerca de 45 km/h numa rua de 50 km/h. Um corredor pode definir a sua própria velocidade.",
+    "298bcb1f": "Os conectores de zona representam as ruas onde começam e terminam as viagens de uma zona. Cerca de 300 m cobrem alguns quarteirões em torno do centro de uma zona urbana; se nenhuma rua com carros estiver tão perto, usam-se as três mais próximas. Use mais para zonas rurais grandes.",
+    "3cb72455": "O dispositivo de reencaminhamento do SUMO deixa cada carro escolher de novo a rota pelos tempos de viagem que viu, de modo que os carros deixam uma rua onde uma faixa passou para os ônibus. A cada 60 s é comum em ruas urbanas; 0 desliga o reencaminhamento em movimento.",
+    "7c8bf643": "A TAG M3.1 pede que mais de 85% dos fluxos contados tenham GEH abaixo de 5 para aceitar um modelo do ano-base. O GEH compara carros contados e simulados por hora de modo que fluxos pequenos e grandes sejam julgados por igual."
   }
 }

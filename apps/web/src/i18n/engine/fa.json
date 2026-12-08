@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "هیچ ریلی ایستگاه‌ها را در جهت برگشت به هم وصل نمی‌کند: {gap}.",
   "rail.track.storage_unreached": "هیچ قطاری به این خط توقفگاه نمی‌رسد: در {station} به خط ایستگاهی {tracks} وصل است که هیچ خط اصلی به آن نمی‌رسد. آن را به خط ایستگاهی‌ای که مسیر از آن استفاده می‌کند یا با یک سوزن به مسیر وصل کنید.",
   "api.simulation.demand_run_not_finished_design": "اجرای تقاضا هنوز تمام نشده است؛ خطوط از سفرهای آن طراحی می‌شوند",
+  "api.simulation.demand_run_not_finished_matrix": "اجرای تقاضا هنوز تمام نشده؛ ماتریس خودرو از سفرهای آن می‌آید",
   "api.simulation.line_design_no_options": "این طراحی خط گزینه‌ای برای ذخیره ندارد",
   "api.simulation.no_such_demand_run": "چنین اجرای تقاضایی در این پروژه نیست",
   "api.simulation.no_such_line_design": "چنین طراحی خطی در این پروژه نیست"

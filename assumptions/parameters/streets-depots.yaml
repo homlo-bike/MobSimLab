@@ -1004,3 +1004,51 @@
       sources: [sumo-emissions-hbefa4]
       check: unverified
       rationale: "Every background car gets one HBEFA 4.2 class, so the result is that of a fleet of that class, not of the real mix. Petrol Euro 4 is the largest class of HBEFA's average 2022 fleet. Choose an older class for an older fleet, or a diesel class where diesel cars dominate."
+
+- key: road.matrix_connector_m
+  label: "Road simulation background traffic from a matrix: cars of a zone start and end on streets within this distance of the zone's centre"
+  group: Depots and streets
+  unit: m
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 150
+      central: 300
+      high: 800
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Zone connectors stand for the streets where a zone's trips begin and end. About 300 m covers a few blocks around the centre of an urban zone; where no street with cars lies that close, the three nearest are used. Use more for large rural zones."
+
+- key: road.reroute_period_s
+  label: "Road simulation background traffic from a matrix: how often each car looks for a faster route while driving"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 30
+      central: 60
+      high: 300
+      basis: documented
+      sources: [sumo-rerouting-device]
+      check: unverified
+      rationale: "SUMO's rerouting device lets each car choose its route again from the travel times it has seen, so cars move away from a street where a lane was given to buses. Every 60 s is often used for city streets; 0 turns rerouting while driving off."
+
+- key: road.count_geh_ok
+  label: "Road simulation traffic counts: a count is met when the GEH between counted and simulated cars an hour is below this value"
+  group: Depots and streets
+  unit: –
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 3
+      central: 5
+      high: 10
+      basis: documented
+      sources: [tag-m3-1, sumo-routesampler]
+      check: unverified
+      rationale: "TAG M3.1 asks that more than 85% of counted flows have a GEH below 5 for a base year model to be accepted. GEH compares counted and simulated cars an hour so that small and large flows are judged alike."

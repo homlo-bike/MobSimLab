@@ -6340,6 +6340,48 @@
    ]
   },
   {
+   "id": "road.matrix_connector_m",
+   "label": "Road simulation background traffic from a matrix: cars of a zone start and end on streets within this distance of the zone's centre",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     150,
+     300,
+     800
+    ]
+   }
+  },
+  {
+   "id": "road.reroute_period_s",
+   "label": "Road simulation background traffic from a matrix: how often each car looks for a faster route while driving",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     30,
+     60,
+     300
+    ]
+   }
+  },
+  {
+   "id": "road.count_geh_ok",
+   "label": "Road simulation traffic counts: a count is met when the GEH between counted and simulated cars an hour is below this value",
+   "group": "Depots and streets",
+   "unit": "–",
+   "kind": "number",
+   "values": {
+    "*": [
+     3,
+     5,
+     10
+    ]
+   }
+  },
+  {
    "id": "climate.rail_temp_above_air_c",
    "label": "Rail temperature above air temperature in sunlight (climate note)",
    "group": "Energy and climate",

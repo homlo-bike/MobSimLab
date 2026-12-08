@@ -1299,6 +1299,9 @@
     "d90c7410": "Langere cycli voegen weinig capaciteit toe en laten iedereen langer wachten; de meeste steden begrenzen de cyclus op 120 s, tot 150 s op zeer drukke kruispunten. Websters cyclus voor een kruispunt bij zijn capaciteit wordt hierheen verkort.",
     "b138e0d3": "Het Signal Timing Manual geeft een minimaal groen van 5 tot 10 s, genoeg om de wachtende auto’s te laten wegrijden en voetgangers te laten vertrekken; 7 s past bij de meeste stadsstraten.",
     "6619c978": "Bij 50 km/h maken 3 tot 4 s geel en 1 tot 2 s alrood het kruispunt vrij voor de volgende fase: ongeveer 5 s tussen twee keer groen.",
-    "e48520c1": "Een groene golf wordt iets onder de maximumsnelheid gepland, zodat auto’s die hem volgen groen krijgen: ongeveer 45 km/h op een straat van 50 km/h. Een corridor kan een eigen snelheid instellen."
+    "e48520c1": "Een groene golf wordt iets onder de maximumsnelheid gepland, zodat auto’s die hem volgen groen krijgen: ongeveer 45 km/h op een straat van 50 km/h. Een corridor kan een eigen snelheid instellen.",
+    "298bcb1f": "Zonekoppelingen staan voor de straten waar de verplaatsingen van een zone beginnen en eindigen. Ongeveer 300 m dekt enkele blokken rond het midden van een stedelijke zone; ligt er geen straat met auto’s zo dichtbij, dan worden de drie dichtstbijzijnde genomen. Neem meer voor grote landelijke zones.",
+    "3cb72455": "Het rerouting-apparaat van SUMO laat elke auto zijn route opnieuw kiezen op basis van de reistijden die hij zag, zodat auto’s een straat mijden waar een rijstrook naar de bussen ging. Elke 60 s is gangbaar voor stadsstraten; 0 zet omrijden onderweg uit.",
+    "7c8bf643": "TAG M3.1 vraagt dat meer dan 85% van de getelde stromen een GEH onder 5 heeft om een basisjaarmodel te aanvaarden. GEH vergelijkt getelde en gesimuleerde auto’s per uur zodat kleine en grote stromen gelijk worden beoordeeld."
   }
 }

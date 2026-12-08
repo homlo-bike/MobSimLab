@@ -237,4 +237,33 @@ export const roadId = {
   "road.step.withoutPlan": "Tanpa rencana koridor, sebagai pembanding: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: lampu yang tetap memakai programnya sendiri, tanpa hijau terpisah untuk jalan koridor: {n}",
+  "road.bg": "Lalu lintas latar",
+  "road.bg.streets": "Puncak jalan",
+  "road.bg.demand": "Model permintaan",
+  "road.bg.upload": "Matriks unggahan",
+  "road.bg.streetsNote": "Mobil menurut puncak tiap jalan, pada rute acak.",
+  "road.bg.demandNote":
+    "Perjalanan mobil dari hitungan permintaan yang dipilih di tab Tabel, untuk tiap periode hari.",
+  "road.bg.uploadNote": "Matriks mobil {name} dari tab GIS.",
+  "road.bg.counts":
+    "Rute disesuaikan dengan hitungan lalu lintas ({count}), dan mobil mencari rute baru saat berkendara.",
+  "road.bg.noCounts":
+    "Tab GIS tidak punya hitungan lalu lintas, jadi matriks dipakai apa adanya. Mobil mencari rute baru saat berkendara.",
+  "road.bg.noDemand": "Pilih hitungan permintaan yang selesai di tab Tabel untuk memakai model permintaan.",
+  "road.bg.unknownZones": "Pasangan zona dilewati karena zona tak dikenal: {count}",
+  "road.bg.noZones": "Matriks tidak punya pasangan antar zona yang dikenal.",
+  "road.counts": "Hitungan lalu lintas",
+  "road.counts.noneFound": "Tidak ada hitungan yang bisa ditempatkan di jalan simulasi.",
+  "road.counts.summary": "{share}% hitungan terpenuhi (GEH di bawah {geh}).",
+  "road.counts.cars": "Mobil dari matriks: {matrix}; setelah penyesuaian: {cars}.",
+  "road.counts.col.place": "Tempat",
+  "road.counts.col.window": "Waktu",
+  "road.counts.col.counted": "Terhitung, mobil/j",
+  "road.counts.col.run": "Simulasi, mobil/j",
+  "road.counts.notFound": "tidak ditemukan",
+  "road.counts.missing": "Hitungan tidak ditemukan di jalan simulasi: {count}",
+  "road.counts.note":
+    "GEH membandingkan mobil terhitung dan tersimulasi per jam sehingga arus kecil dan besar dinilai sama. TAG M3.1 meminta GEH di bawah 5 pada lebih dari 85% hitungan.",
+  "road.note.matrixCut": "Matriks meminta lebih dari {max} mobil, jadi {share}% perjalanannya disimpan.",
+  "road.note.countsNotFound": "Hitungan lalu lintas tidak ditemukan di jalan simulasi: {n}",
 } satisfies RoadMessages;

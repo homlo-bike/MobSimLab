@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Signalplan im Korridor: längster Umlauf",
     "road.signal_min_green_s": "Signalplan im Korridor: kürzestes Grün einer Phase",
     "road.signal_intergreen_s": "Signalplan im Korridor: Gelb und Alles-Rot zwischen zwei Phasen",
-    "road.green_wave_speed_kmh": "Signalplan im Korridor: Geschwindigkeit der Grünen Welle für Autos"
+    "road.green_wave_speed_kmh": "Signalplan im Korridor: Geschwindigkeit der Grünen Welle für Autos",
+    "road.matrix_connector_m": "Straßensimulation, Hintergrundverkehr aus einer Matrix: Autos einer Zone starten und enden auf Straßen in dieser Entfernung vom Zonenmittelpunkt",
+    "road.reroute_period_s": "Straßensimulation, Hintergrundverkehr aus einer Matrix: wie oft jedes Auto während der Fahrt eine schnellere Route sucht",
+    "road.count_geh_ok": "Straßensimulation, Verkehrszählungen: eine Zählung ist erreicht, wenn der GEH zwischen gezählten und simulierten Autos pro Stunde unter diesem Wert liegt"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

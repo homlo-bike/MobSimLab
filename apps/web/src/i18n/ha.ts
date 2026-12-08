@@ -290,6 +290,7 @@ export const ha: Messages = {
   "drawing.street-setups": "tsarin tituna",
   "drawing.junction-setups": "saitunan mahaɗu",
   "drawing.signal-corridors": "hanyoyin wucewa na fitilu",
+  "drawing.traffic-counts": "ƙidayar zirga-zirga",
   "drawing.rail-timetable": "jadawalin jirgin ƙasa",
   "drawing.preferences": "zaɓuɓɓukan aiki",
   "drawing.costs": "saitunan kuɗi",
