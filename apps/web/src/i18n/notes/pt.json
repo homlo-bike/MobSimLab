@@ -350,7 +350,9 @@
     "352f88c9": "planejador de viagens: bicicleta e transporte público",
     "645d7843": "avaliação: benefício de saúde",
     "02807b7f": "avaliação: imposto sobre combustível perdido",
-    "26f0b2fe": "avaliação: quem ganha"
+    "26f0b2fe": "avaliação: quem ganha",
+    "29dab964": "alocação de transporte público: lotação",
+    "08129c5c": "teste do sistema: linhas de rua que se encontram em paradas compartilhadas"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1265,6 +1267,11 @@
     "fb0130d6": "Nenhuma fonte aberta dá o imposto sobre combustível de cada país, por isso ele é 0 até que você informe o do seu país por litro. É uma transferência, não uma perda para a sociedade: não muda o VPLE e conta como custo para o orçamento público na razão dos benefícios ao custo líquido para o governo.",
     "3b9e5ce2": "Um carro médio emite 0,167 kg de CO2e por km no escapamento (DESNZ 2024) e um litro de gasolina ou diesel cerca de 2,1 a 2,5 kg, ou seja, cerca de 0,07 litro por km. Carros mais velhos e ruas congestionadas consomem mais.",
     "eede947a": "O mesmo valor em dinheiro vale mais para uma família mais pobre. O Green Book permite pesar os benefícios pela renda de quem os recebe e pede que os resultados ponderados sejam mostrados ao lado dos não ponderados, nunca no lugar deles. Desligado por padrão; sua escolha — fixa no cálculo de Monte Carlo.",
-    "86649419": "O Green Book (2026) pesa o benefício de um grupo por (renda mediana nacional ÷ a do grupo) elevada a 1,25. Sua revisão da taxa de desconto recomenda 1,25: as opiniões de especialistas ficam perto de 1 e a evidência empírica britânica perto de 1,5, o que dá os valores baixo e alto."
+    "86649419": "O Green Book (2026) pesa o benefício de um grupo por (renda mediana nacional ÷ a do grupo) elevada a 1,25. Sua revisão da taxa de desconto recomenda 1,25: as opiniões de especialistas ficam perto de 1 e a evidência empírica britânica perto de 1,5, o que dá os valores baixo e alto.",
+    "0d28cc0c": "A taxa de ocupação é passageiros por lugares (sentados e em pé). A lotação incomoda quando a maioria dos assentos está ocupada, entre um terço e metade dos lugares em ônibus e metrô.",
+    "11dc3649": "A revisão de Wardman e Whelan avalia um minuto em pé em cerca de 1,5 a 2 minutos sem lotação. O peso sobe em linha reta de 1 na ocupação inicial até este valor com ocupação 1.",
+    "575cd455": "Acima de ocupação 1 os passageiros ficam para trás em vez de se espremer; o peso para aqui e uma linha sobrecarregada ainda leva quem não tem outra opção.",
+    "207c6728": "Cada rodada pondera cada trecho pela lotação e aloca de novo; as cargas são a média das rodadas, que se estabilizam em poucas. 0 aloca uma vez sem lotação.",
+    "e830cdc5": "Uma vaga de embarque é o espaço junto ao meio-fio onde um ônibus embarca passageiros (TCQSM, capítulo 6). A maioria das paradas tem uma; paradas compartilhadas movimentadas, muitas vezes duas ou três. Vale o número próprio da parada na ferramenta de linhas de rua."
   }
 }

@@ -350,7 +350,9 @@
     "352f88c9": "pianificatore di viaggio: bici più trasporto pubblico",
     "645d7843": "valutazione: beneficio per la salute",
     "02807b7f": "valutazione: accisa sui carburanti persa",
-    "26f0b2fe": "valutazione: chi ci guadagna"
+    "26f0b2fe": "valutazione: chi ci guadagna",
+    "29dab964": "assegnazione TPL: affollamento",
+    "08129c5c": "test del sistema: linee stradali che si incontrano alle fermate condivise"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1265,6 +1267,11 @@
     "fb0130d6": "Nessuna fonte aperta dà l'accisa sui carburanti di ogni paese, quindi è 0 finché non inserisci quella del tuo paese al litro. È un trasferimento, non una perdita per la società: non cambia il VANE e conta come costo per il bilancio pubblico nel rapporto tra benefici e costo netto per lo Stato.",
     "3b9e5ce2": "Un'auto media emette 0,167 kg di CO2e per km allo scarico (DESNZ 2024) e un litro di benzina o gasolio circa 2,1–2,5 kg, quindi circa 0,07 litri per km. Le auto più vecchie e le strade congestionate consumano di più.",
     "eede947a": "Una stessa somma vale di più per una famiglia più povera. Il Green Book consente di pesare i benefici secondo il reddito di chi li riceve e chiede di mostrare i risultati pesati accanto a quelli non pesati, mai al loro posto. Disattivato per impostazione predefinita; vostra scelta — fissa nel calcolo Monte Carlo.",
-    "86649419": "Il Green Book (2026) pesa il beneficio di un gruppo con (reddito mediano nazionale ÷ quello del gruppo) elevato a 1,25. La sua revisione del tasso di sconto raccomanda 1,25: i pareri degli esperti si collocano vicino a 1 e l'evidenza empirica britannica vicino a 1,5, che danno il valore basso e quello alto."
+    "86649419": "Il Green Book (2026) pesa il beneficio di un gruppo con (reddito mediano nazionale ÷ quello del gruppo) elevato a 1,25. La sua revisione del tasso di sconto raccomanda 1,25: i pareri degli esperti si collocano vicino a 1 e l'evidenza empirica britannica vicino a 1,5, che danno il valore basso e quello alto.",
+    "0d28cc0c": "Il coefficiente di carico è passeggeri su posti (seduti e in piedi). L’affollamento pesa quando quasi tutti i sedili sono occupati, da un terzo a metà dei posti su bus e metro.",
+    "11dc3649": "La rassegna di Wardman e Whelan stima un minuto in piedi pari a circa 1,5–2 minuti senza affollamento. Il peso cresce in linea retta da 1 al coefficiente iniziale fino a questo valore con coefficiente 1.",
+    "575cd455": "Oltre un coefficiente di 1 i passeggeri restano a terra invece di stringersi; il peso si ferma qui e una linea sovraccarica porta ancora chi non ha alternative.",
+    "207c6728": "Ogni ciclo pesa ogni tratta per il suo affollamento e riassegna; i carichi sono la media dei cicli, che si stabilizzano in pochi. 0 assegna una volta senza affollamento.",
+    "e830cdc5": "Uno stallo è lo spazio lungo il marciapiede dove un autobus carica i passeggeri (TCQSM, capitolo 6). Quasi tutte le fermate ne hanno uno; le fermate condivise affollate spesso due o tre. Vale il numero proprio della fermata nello strumento delle linee stradali."
   }
 }

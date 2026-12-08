@@ -1863,6 +1863,27 @@ export const editorsAr = {
   "suggest.notRouted":
     "{name}: لم يُعثر على مسار كامل على الشوارع. افتح الخط وانقل محطاته الحمراء إلى شوارع يمكن للحافلة سلوكها.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand": "الركاب على كل مقطع من تشغيل نموذج الطلب، مع التحويل بين الخطوط والازدحام.",
+  "capacity.loads.sections": "معامل الإشغال لكل مقطع، {time}",
+  "capacity.loads.section": "المقطع",
+  "capacity.loads.perTrip": "الركاب لكل مركبة",
+  "capacity.loads.factor": "معامل الإشغال",
+  "capacity.stops.title": "الحافلات عند المحطات",
+  "capacity.stops.queued": "في {n} من {total} محطة تنتظر الحافلات خلف المحطة حتى يفرغ موقف تحميل.",
+  "capacity.stops.none": "لا تنتظر أي حافلة موقف تحميل: في كل محطة متسع للحافلات التي تقف فيها.",
+  "capacity.stops.table": "الطوابير عند كل محطة",
+  "capacity.stops.stop": "المحطة والخطوط",
+  "capacity.stops.areas": "مواقف التحميل",
+  "capacity.stops.perHour": "حافلات في الساعة",
+  "capacity.stops.share": "حافلات تنتظر",
+  "capacity.stops.wait": "الانتظار، دقيقة (المتوسط، الأطول)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "أطول طابور",
+  "street.loadingAreas": "مواقف التحميل",
+  "street.loadingAreasHelp":
+    "عدد الحافلات التي يمكنها تحميل الركاب في هذه المحطة في الوقت نفسه. فارغ: قيمة المكتبة. إذا تشاركت خطوط المحطة يُحسب أكبر عدد.",
+  "capacity.street.together":
+    "سارت كل خطوط الشوارع معًا: تلتقي حافلات الخطوط المختلفة في المحطات المشتركة وتصطف عندما تكون كل مواقف التحميل مشغولة.",
   "acc.title": "الوصول إلى الوجهات",
   "acc.intro":
     "كم وظيفة ومدرسة وجامعة ومستشفى وعيادة يصل إليها سكان كل منطقة طلب بالنقل العام ومشيًا خلال 30 و45 و60 دقيقة، قبل خطوط المشروع وبعدها. الأوقات من الباب إلى الباب من مركز المنطقة، بمتوسط الانطلاقات كل 10 دقائق من 07:00 إلى 09:00.",

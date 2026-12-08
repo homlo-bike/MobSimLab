@@ -1842,6 +1842,30 @@ export const editorsSw = {
   "suggest.notRouted":
     "{name}: njia kamili haikupatikana barabarani. Fungua njia na usogeze vituo vyake vyekundu kwenye barabara ambazo basi linaweza kupita.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Abiria kwa kila sehemu kutoka kwa uendeshaji wa modeli ya mahitaji, pamoja na kubadilisha njia na msongamano.",
+  "capacity.loads.sections": "Kiwango cha mzigo kwa sehemu, {time}",
+  "capacity.loads.section": "Sehemu",
+  "capacity.loads.perTrip": "Abiria kwa gari",
+  "capacity.loads.factor": "Kiwango cha mzigo",
+  "capacity.stops.title": "Mabasi vituoni",
+  "capacity.stops.queued":
+    "Katika vituo {n} kati ya {total}, mabasi husubiri nyuma ya kituo hadi nafasi ya kupakia iwe wazi.",
+  "capacity.stops.none":
+    "Hakuna basi linalosubiri nafasi ya kupakia: kila kituo kina nafasi kwa mabasi yanayosimama.",
+  "capacity.stops.table": "Foleni kila kituo",
+  "capacity.stops.stop": "Kituo na njia",
+  "capacity.stops.areas": "Nafasi za kupakia",
+  "capacity.stops.perHour": "Mabasi kwa saa",
+  "capacity.stops.share": "Mabasi yanayosubiri",
+  "capacity.stops.wait": "Kusubiri, dak (wastani, mrefu zaidi)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Foleni ndefu zaidi",
+  "street.loadingAreas": "Nafasi za kupakia",
+  "street.loadingAreasHelp":
+    "Mabasi yanayoweza kupakia abiria kituoni hapa kwa wakati mmoja. Tupu: thamani ya maktaba. Njia zikishiriki kituo, idadi kubwa zaidi ndiyo hutumika.",
+  "capacity.street.together":
+    "Njia zote za barabarani ziliendeshwa pamoja: mabasi ya njia tofauti hukutana kwenye vituo vya pamoja na hupanga foleni nafasi zote za kupakia zikijaa.",
   "acc.title": "Kufikia maeneo",
   "acc.intro":
     "Ni kazi, shule, vyuo vikuu, hospitali na zahanati ngapi watu wa kila eneo la mahitaji wanaweza kufikia kwa usafiri wa umma na kwa miguu ndani ya dakika 30, 45 na 60, kabla na baada ya laini za mradi. Muda ni wa mlango hadi mlango kutoka katikati ya eneo, wastani wa safari zinazoondoka kila dakika 10 kuanzia 07:00 hadi 09:00.",

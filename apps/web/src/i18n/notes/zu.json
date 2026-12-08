@@ -350,7 +350,9 @@
     "352f88c9": "umhleli wohambo: paka ibhayisikili ugibele",
     "645d7843": "ukuhlolwa: inzuzo yezempilo",
     "02807b7f": "ukuhlolwa: intela kaphethiloli elahlekile",
-    "26f0b2fe": "ukuhlolwa: ubani ozuzayo"
+    "26f0b2fe": "ukuhlolwa: ubani ozuzayo",
+    "29dab964": "ukwabiwa kwezokuthutha zomphakathi: isixuku",
+    "08129c5c": "ukuhlolwa kohlelo: imigqa yemigwaqo ihlangana eziteshini ezabelwanayo"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1265,6 +1267,11 @@
     "fb0130d6": "Awukho umthombo ovulekile onikeza intela kaphethiloli yawo wonke amazwe, ngakho ingu-0 uze ufake intela yezwe lakho ngelitha. Ukudluliselwa kwemali, hhayi ukulahlekelwa komphakathi: ayishintshi i-ENPV, futhi ibalwa njengezindleko kusabelomali sikahulumeni esilinganisweni sezinzuzo nezindleko eziphelele zikahulumeni.",
     "3b9e5ce2": "Imoto evamile ikhipha u-0.167 kg CO2e ngekhilomitha epayipini lomusi (DESNZ 2024), ilitha likaphethiloli noma udizili cishe ngu-2.1 kuya ku-2.5 kg, ngakho cishe amalitha angu-0.07 ngekhilomitha. Izimoto ezindala nemigwaqo eminyene kushisa okwengeziwe.",
     "eede947a": "Imali efanayo ibaluleke kakhulu emndenini ompofu kakhudlwana. I-Green Book ivumela ukuthi izinzuzo zinikezwe isisindo ngokweholo lalabo abazitholayo, futhi icela ukuthi imiphumela enesisindo iboniswe eduze kwengenasisindo, hhayi esikhundleni sayo. Ivaliwe ngokuzenzakalelayo; isinqumo sakho — ihlala ingaguquki ekubaleni kwe-Monte Carlo.",
-    "86649419": "I-Green Book (2026) inikeza inzuzo yeqembu isisindo ngo-(iholo eliphakathi lezwe ÷ elweqembu) kumandla angu-1.25. Ukubuyekezwa kwayo kwezinga lesaphulelo kuncoma u-1.25: imibono yochwepheshe iseduze no-1, kanti ubufakazi bokuhlola baseBrithani buseduze no-1.5, okuyizinani eliphansi neliphezulu."
+    "86649419": "I-Green Book (2026) inikeza inzuzo yeqembu isisindo ngo-(iholo eliphakathi lezwe ÷ elweqembu) kumandla angu-1.25. Ukubuyekezwa kwayo kwezinga lesaphulelo kuncoma u-1.25: imibono yochwepheshe iseduze no-1, kanti ubufakazi bokuhlola baseBrithani buseduze no-1.5, okuyizinani eliphansi neliphezulu.",
+    "0d28cc0c": "Izinga lomthwalo ngabagibeli behlukaniswe ngezindawo (zokuhlala nezokuma). Isixuku siqala ukuphazamisa lapho izihlalo eziningi zigcwele, cishe ingxenye yesithathu kuya kwengxenye yezindawo emabhasini nase-metro.",
+    "11dc3649": "Ukubuyekeza kuka-Wardman no-Whelan kubala umzuzu wokuma njengemizuzu engu-1.5 kuya ku-2 ngaphandle kwesixuku. Isisindo sikhuphuka ngomugqa oqondile sisuka ku-1 ezingeni lokuqala siye kuleli nani lapho izinga lomthwalo lingu-1.",
+    "575cd455": "Ngaphezu kwezinga lomthwalo elingu-1 abagibeli basala kunokuba bacindezelane, ngakho isisindo sima lapha futhi umugqa ogcwele usathwala labo abangenayo enye indlela.",
+    "207c6728": "Umjikelezo ngamunye ukala ingxenye ngayinye ngesixuku sayo bese wabela kabusha; imithwalo iyisilinganiso semijikelezo futhi izinza ngemva kwemibalwa. U-0 wabela kanye ngaphandle kwesixuku.",
+    "e830cdc5": "Indawo yokulayisha iyindawo yasemaphethelweni lapho ibhasi elilodwa lilayisha khona abagibeli (TCQSM isahluko 6). Iziteshi eziningi zinenye, eziteshini ezabelwanayo ezimatasa kuvame ukuba nezimbili noma ezintathu. Inombolo yesiteshi uqobo ethuluzini lemigqa yemigwaqo iyona ehamba phambili."
   }
 }

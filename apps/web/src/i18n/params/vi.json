@@ -715,7 +715,12 @@
     "appraisal.fuel_tax.duty": "Thuế nhiên liệu mỗi lít mà chính phủ mất khi các chuyến ô tô chuyển đổi (0: không tính)",
     "appraisal.fuel_tax.litres_per_km": "Nhiên liệu ô tô đốt mỗi km, cho thuế mất đi",
     "appraisal.equity.count": "Trọng số công bằng trên lợi ích người sử dụng: 1 hiển thị bên cạnh kết quả không trọng số, 0 không tính",
-    "appraisal.equity.elasticity": "Độ co giãn của độ thỏa dụng biên của thu nhập trong trọng số công bằng"
+    "appraisal.equity.elasticity": "Độ co giãn của độ thỏa dụng biên của thu nhập trong trọng số công bằng",
+    "demand.transit.crowding.start_load_factor": "Phân bổ giao thông công cộng: hệ số tải từ đó sự đông đúc bắt đầu đè lên chuyến đi",
+    "demand.transit.crowding.full_multiplier": "Phân bổ giao thông công cộng: trọng số một phút trên xe khi mọi chỗ đã kín",
+    "demand.transit.crowding.max_multiplier": "Phân bổ giao thông công cộng: trọng số cao nhất của một phút trên xe quá tải",
+    "demand.transit.crowding.rounds": "Phân bổ giao thông công cộng: số vòng phân bổ có tính đông đúc (0 là không)",
+    "street.stop_loading_areas": "Chỗ đón khách của điểm dừng xe buýt chưa đặt giá trị (số xe đón khách cùng lúc)"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

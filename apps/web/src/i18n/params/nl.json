@@ -715,7 +715,12 @@
     "appraisal.fuel_tax.duty": "Brandstofaccijns per liter die de overheid misloopt als autoritten overstappen (0: niet meegeteld)",
     "appraisal.fuel_tax.litres_per_km": "Brandstof die een auto per km verbruikt, voor de gederfde accijns",
     "appraisal.equity.count": "Verdelingsgewichten op het reizigersvoordeel: 1 naast de ongewogen resultaten getoond, 0 niet meegeteld",
-    "appraisal.equity.elasticity": "Elasticiteit van het marginale nut van inkomen in de verdelingsgewichten"
+    "appraisal.equity.elasticity": "Elasticiteit van het marginale nut van inkomen in de verdelingsgewichten",
+    "demand.transit.crowding.start_load_factor": "OV-toedeling: bezettingsgraad vanaf waar drukte de rit zwaarder maakt",
+    "demand.transit.crowding.full_multiplier": "OV-toedeling: gewicht van een minuut aan boord als elke plaats bezet is",
+    "demand.transit.crowding.max_multiplier": "OV-toedeling: hoogste gewicht van een minuut aan boord in een overvol voertuig",
+    "demand.transit.crowding.rounds": "OV-toedeling: rondes toedeling met drukte (0 voor geen)",
+    "street.stop_loading_areas": "Halteplaatsen van een bushalte zonder eigen waarde (bussen die tegelijk reizigers laten instappen)"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

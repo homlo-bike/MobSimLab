@@ -715,7 +715,12 @@
     "appraisal.fuel_tax.duty": "Imposto sobre combustível por litro que o governo perde quando as viagens de carro mudam (0: não contado)",
     "appraisal.fuel_tax.litres_per_km": "Combustível que um carro consome por km, para o imposto perdido",
     "appraisal.equity.count": "Pesos de equidade no benefício dos usuários: 1 mostrados ao lado dos resultados sem peso, 0 não contados",
-    "appraisal.equity.elasticity": "Elasticidade da utilidade marginal da renda nos pesos de equidade"
+    "appraisal.equity.elasticity": "Elasticidade da utilidade marginal da renda nos pesos de equidade",
+    "demand.transit.crowding.start_load_factor": "Alocação de transporte público: ocupação a partir da qual a lotação pesa na viagem",
+    "demand.transit.crowding.full_multiplier": "Alocação de transporte público: peso de um minuto a bordo com todos os lugares ocupados",
+    "demand.transit.crowding.max_multiplier": "Alocação de transporte público: maior peso de um minuto a bordo num veículo superlotado",
+    "demand.transit.crowding.rounds": "Alocação de transporte público: rodadas de alocação com lotação (0 para nenhuma)",
+    "street.stop_loading_areas": "Vagas de embarque de uma parada sem valor próprio (ônibus que podem embarcar ao mesmo tempo)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

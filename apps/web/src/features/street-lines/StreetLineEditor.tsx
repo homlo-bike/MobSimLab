@@ -181,6 +181,8 @@ interface Props {
   projectRules?: ProjectRules;
   /** The planner's street setups from the GIS tab (bus lanes, separation…), over OSM. */
   streetSetups?: readonly StreetSetup[];
+  /** Loading areas of a stop the planner gave none (Project preferences `street.stop_loading_areas`). */
+  defaultAreas?: number;
   /** The project's delays in traffic (Project preferences); the library's when absent. */
   delays?: DelayShares | null;
   /** The GIS tab's junction setups: lights, stop signs and priority crossings on the line add their waits. */
@@ -273,6 +275,7 @@ export function StreetLineEditor({
   lineList = null,
   depots = NO_DEPOTS,
   onOpenDepots,
+  defaultAreas = 1,
   loadLanes = loadLaneEngine,
 }: Props) {
   const { t } = useI18n();
@@ -304,6 +307,12 @@ export function StreetLineEditor({
   const [stopFeatures, setStopFeatures] = useState<Record<number, string[]>>(() =>
     Object.fromEntries(
       (savedRoute0?.points ?? []).flatMap((p, i) => (p.features?.length ? [[i + 1, p.features]] : [])),
+    ),
+  );
+  // Loading areas the planner gave the stops, by point id, saved with the points.
+  const [stopAreas, setStopAreas] = useState<Record<number, number>>(() =>
+    Object.fromEntries(
+      (savedRoute0?.points ?? []).flatMap((p, i) => (p.loading_areas ? [[i + 1, p.loading_areas]] : [])),
     ),
   );
   // A saved line still to be routed again shows as saved until its streets have loaded, and cannot be changed
@@ -565,6 +574,10 @@ export function StreetLineEditor({
         if (id !== undefined && p.features?.length) {
           const f = p.features;
           setStopFeatures((m) => ({ ...m, [id]: f }));
+        }
+        if (id !== undefined && p.loading_areas) {
+          const n = p.loading_areas;
+          setStopAreas((m) => ({ ...m, [id]: n }));
         }
         if (id !== undefined && p.design && p.design !== "curbside") v = e.setDesign(id, p.design);
       });
@@ -1235,6 +1248,7 @@ export function StreetLineEditor({
             name: named.current.get(p.id) ?? null,
             ...(p.kind !== "via" && stopFeatures[p.id]?.length ? { features: stopFeatures[p.id] } : {}),
             ...(p.kind !== "via" && p.design === "bay" ? { design: p.design } : {}),
+            ...(p.kind !== "via" && stopAreas[p.id] ? { loading_areas: stopAreas[p.id] } : {}),
           })),
           depot: depotId ? null : view.depot,
           ...(depotId ? { depotId } : {}),
@@ -1337,6 +1351,12 @@ export function StreetLineEditor({
     setName: setLineName,
     setColor: setOwnColor,
     setPointFeatures: (id, f) => setStopFeatures((m) => ({ ...m, [id]: f })),
+    setPointAreas: (id, n) =>
+      setStopAreas((m) => {
+        const rest = { ...m };
+        delete rest[id];
+        return n === null ? rest : { ...rest, [id]: n };
+      }),
     setMode: (m) => {
       if (!engine.current || !rules) return;
       setVehicle(null);
@@ -1421,6 +1441,8 @@ export function StreetLineEditor({
       }
       actions={actions}
       stopFeatures={stopFeatures}
+      stopAreas={stopAreas}
+      defaultAreas={defaultAreas}
     />
   );
 

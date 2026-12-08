@@ -1903,6 +1903,30 @@ export const editorsPl = {
   "suggest.notRouted":
     "{name}: nie znaleziono pełnej trasy po ulicach. Otwórz linię i przesuń jej czerwone przystanki na ulice, po których może jechać autobus.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Pasażerowie na odcinkach z przebiegu modelu popytu, z przesiadkami między liniami i tłokiem.",
+  "capacity.loads.sections": "Wskaźnik napełnienia na odcinkach, {time}",
+  "capacity.loads.section": "Odcinek",
+  "capacity.loads.perTrip": "Pasażerowie na pojazd",
+  "capacity.loads.factor": "Wskaźnik napełnienia",
+  "capacity.stops.title": "Autobusy na przystankach",
+  "capacity.stops.queued":
+    "Na {n} z {total} przystanków autobusy czekają za przystankiem na wolne stanowisko.",
+  "capacity.stops.none":
+    "Żaden autobus nie czeka na stanowisko: każdy przystanek ma miejsce dla zatrzymujących się autobusów.",
+  "capacity.stops.table": "Kolejki na każdym przystanku",
+  "capacity.stops.stop": "Przystanek i linie",
+  "capacity.stops.areas": "Stanowiska",
+  "capacity.stops.perHour": "Autobusy na godzinę",
+  "capacity.stops.share": "Autobusy, które czekają",
+  "capacity.stops.wait": "Czekanie, min (średnio, najdłużej)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Najdłuższa kolejka",
+  "street.loadingAreas": "Stanowiska",
+  "street.loadingAreasHelp":
+    "Autobusy, które mogą jednocześnie przyjmować pasażerów na tym przystanku. Puste: wartość z biblioteki. Gdy linie dzielą przystanek, liczy się największa liczba.",
+  "capacity.street.together":
+    "Wszystkie linie uliczne jechały razem: autobusy różnych linii spotykają się na wspólnych przystankach i stoją w kolejce, gdy wszystkie stanowiska są zajęte.",
   "acc.title": "Dostępność celów podróży",
   "acc.intro":
     "Ile miejsc pracy, szkół, uczelni, szpitali i przychodni mieszkańcy każdej strefy popytu osiągają transportem publicznym i pieszo w 30, 45 i 60 minut, przed i po liniach projektu. Czasy są od drzwi do drzwi ze środka strefy, uśrednione po odjazdach co 10 minut od 07:00 do 09:00.",

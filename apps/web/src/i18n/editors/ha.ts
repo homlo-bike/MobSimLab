@@ -1836,6 +1836,29 @@ export const editorsHa = {
   "suggest.notRouted":
     "{name}: ba a sami cikakkiyar hanya a tituna ba. Buɗe hanyar ka matsar da jajayen tashoshinta zuwa titunan da bas zai iya bi.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Fasinjoji a kowane sashe daga aikin tsarin bukata, tare da canza layi da cunkoso.",
+  "capacity.loads.sections": "Matsayin cika a kowane sashe, {time}",
+  "capacity.loads.section": "Sashe",
+  "capacity.loads.perTrip": "Fasinjoji a kowace mota",
+  "capacity.loads.factor": "Matsayin cika",
+  "capacity.stops.title": "Bas a tashoshi",
+  "capacity.stops.queued":
+    "A tashoshi {n} cikin {total}, bas suna jira a bayan tasha har wurin ɗauka ya zama fanko.",
+  "capacity.stops.none": "Babu bas da ke jiran wurin ɗauka: kowace tasha tana da wuri ga bas da ke tsayawa.",
+  "capacity.stops.table": "Layukan jira a kowace tasha",
+  "capacity.stops.stop": "Tasha da layuka",
+  "capacity.stops.areas": "Wuraren ɗauka",
+  "capacity.stops.perHour": "Bas a awa",
+  "capacity.stops.share": "Bas da ke jira",
+  "capacity.stops.wait": "Jira, minti (matsakaici, mafi tsawo)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Layin jira mafi tsawo",
+  "street.loadingAreas": "Wuraren ɗauka",
+  "street.loadingAreasHelp":
+    "Bas nawa za su iya ɗaukar fasinjoji a wannan tasha a lokaci ɗaya. Fanko: ƙimar ɗakin karatu. Idan layuka sun raba tasha, babbar lamba ake ɗauka.",
+  "capacity.street.together":
+    "Duk layukan titi sun yi aiki tare: bas na layuka daban-daban suna haɗuwa a tashoshin da aka raba kuma suna jira a layi idan duk wuraren ɗauka sun cika.",
   "acc.title": "Isa ga wurare",
   "acc.intro":
     "Ayyuka, makarantu, jami'o, asibitoci da asibitocin shan magani nawa ne mutanen kowane yankin bukata za su iya isa da sufurin jama'a da ƙafa cikin minti 30, 45 da 60, kafin da bayan layukan aikin. Lokaci daga ƙofa zuwa ƙofa ne daga tsakiyar yanki, matsakaicin tashi kowane minti 10 daga 07:00 zuwa 09:00.",
