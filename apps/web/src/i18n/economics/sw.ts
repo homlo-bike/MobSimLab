@@ -815,6 +815,47 @@ export const economicsSw = {
   "apr.group.health": "Afya kutokana na kutembea na kodi ya mafuta inayopotea",
   "apr.choice.health.0": "Haihesabiwi",
   "apr.choice.health.1": "Inahesabiwa",
+  "apr.gains.title": "Nani ananufaika",
+  "apr.gains.note":
+    "Faida ya watumiaji kutoka hesabu ya mahitaji kwa kipato cha eneo ambako safari zinaanzia (nyumbani, kwa safari kutoka nyumbani). Kipato cha eneo ni Pato la Taifa kwa kila mtu la mkoa unaolizunguka, lililowekwa kwenye kichupo cha GIS, likilinganishwa na la nchi: wastani wa uzalishaji wa kila mtu, si kipato cha kaya kutoka tafiti.",
+  "apr.gains.national":
+    "Makundi ni sehemu tano za kipato za nchi (Benki ya Dunia): kila eneo linaingia sehemu ambayo kipato chake cha wastani kiko karibu zaidi na chake.",
+  "apr.gains.area":
+    "Sehemu tano za kipato za nchi hazijulikani, kwa hiyo makundi ni sehemu tano za watu wa eneo la mradi, kuanzia kipato cha chini kabisa.",
+  "apr.gains.none":
+    "Hakuna eneo lililo katika mkoa wenye Pato la Taifa kwa kila mtu. Weka Pato la Taifa kwa kila mtu kwa mikoa kwenye kichupo cha GIS ili kugawa faida ya watumiaji kwa kipato.",
+  "apr.gains.noZones":
+    "Hesabu hii ya mahitaji haigawi faida ya watumiaji kwa eneo. Endesha tena modeli ya mahitaji kuona nani ananufaika.",
+  "apr.gains.lowestTwo":
+    "{share} ya faida ya watumiaji inakwenda kwa makundi mawili ya kipato cha chini kabisa, yenye {people} ya watu.",
+  "apr.gains.col.band": "Kundi la kipato",
+  "apr.gains.col.income": "Pato la Taifa kwa kila mtu ukilinganisha na la nchi",
+  "apr.gains.col.people": "Sehemu ya watu",
+  "apr.gains.col.benefit": "Faida ya watumiaji kwa siku ya kazi",
+  "apr.gains.col.benefitShare": "Sehemu ya faida",
+  "apr.gains.col.score": "Sehemu ya faida ÷ sehemu ya watu",
+  "apr.gains.col.grade": "Daraja la TAG",
+  "apr.gains.col.weight": "Uzito wa usawa",
+  "apr.gains.unknown": "Hakuna kipato kilichowekwa",
+  "apr.gains.band.1": "Chini kabisa",
+  "apr.gains.band.2": "Pili",
+  "apr.gains.band.3": "Kati",
+  "apr.gains.band.4": "Nne",
+  "apr.gains.band.5": "Juu kabisa",
+  "apr.gains.grade.3": "Manufaa makubwa",
+  "apr.gains.grade.2": "Manufaa ya wastani",
+  "apr.gains.grade.1": "Manufaa kidogo",
+  "apr.gains.grade.0": "Hakuna upande",
+  "apr.gains.grade.-1": "Hasara kidogo",
+  "apr.gains.grade.-2": "Hasara ya wastani",
+  "apr.gains.grade.-3": "Hasara kubwa",
+  "apr.gains.gradeNote":
+    "Daraja la TAG A4.2: sehemu ya kundi katika faida dhidi ya sehemu yake ya watu; tofauti hadi pointi 5 inahesabiwa kuwa sawa.",
+  "apr.gains.weighted":
+    "Pamoja na uzito wa usawa (Green Book, unyumbufu {e}): ENPV {weighted}, kando ya {enpv} bila huo. Uzito unazidisha faida ya watumiaji kwa {factor}; maeneo yasiyo na kipato yanabaki na uzito 1.",
+  "apr.group.equity": "Nani ananufaika",
+  "apr.choice.equity.0": "Haihesabiwi",
+  "apr.choice.equity.1": "Inaonyeshwa kando ya matokeo",
   "apr.perLitreUnit": "{currency} kwa lita",
   "apr.healthOff": "haitumiki: faida ya afya haihesabiwi",
   "apr.mortalityFactor": "× {factor} kwa vifo vya watu wazima nchini ukilinganisha na Uingereza",

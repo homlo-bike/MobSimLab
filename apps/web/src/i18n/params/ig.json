@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Njem kwa ụbọchị maka onye ọ bụla na-aga ije (abụọ maka ịga na ịlọta)",
     "appraisal.health.vsl": "Uru ndụ mgbakọ na EU, maka uru ahụike",
     "appraisal.fuel_tax.duty": "Ụtụ mmanụ kwa lita gọọmentị na-efu mgbe njem ụgbọala gbanwere (0: agụghị)",
-    "appraisal.fuel_tax.litres_per_km": "Mmanụ ụgbọala na-ere kwa kilomita, maka ụtụ furu efu"
+    "appraisal.fuel_tax.litres_per_km": "Mmanụ ụgbọala na-ere kwa kilomita, maka ụtụ furu efu",
+    "appraisal.equity.count": "Ibu nha anya n'uru ndị ọrụ: 1 egosiri n'akụkụ nsonaazụ na-enweghị ibu, 0 agụghị ya",
+    "appraisal.equity.elasticity": "Mgbanwe nke uru mgbakwunye nke ego mbata n'ibu nha anya"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

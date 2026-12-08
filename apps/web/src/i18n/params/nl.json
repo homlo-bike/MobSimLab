@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Verplaatsingen per dag per loper (twee voor heen en terug)",
     "appraisal.health.vsl": "Waarde van een statistisch leven in de EU, voor de gezondheidsbaat",
     "appraisal.fuel_tax.duty": "Brandstofaccijns per liter die de overheid misloopt als autoritten overstappen (0: niet meegeteld)",
-    "appraisal.fuel_tax.litres_per_km": "Brandstof die een auto per km verbruikt, voor de gederfde accijns"
+    "appraisal.fuel_tax.litres_per_km": "Brandstof die een auto per km verbruikt, voor de gederfde accijns",
+    "appraisal.equity.count": "Verdelingsgewichten op het reizigersvoordeel: 1 naast de ongewogen resultaten getoond, 0 niet meegeteld",
+    "appraisal.equity.elasticity": "Elasticiteit van het marginale nut van inkomen in de verdelingsgewichten"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

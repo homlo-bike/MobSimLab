@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Tafiye-tafiye a rana ga kowane mai tafiya a ƙafa (biyu don zuwa da dawowa)",
     "appraisal.health.vsl": "Darajar rayuwa ta ƙididdiga a EU, don fa'idar lafiya",
     "appraisal.fuel_tax.duty": "Harajin mai kan kowace lita da gwamnati ke rasawa idan tafiye-tafiyen mota suka sauya (0: ba a ƙirga ba)",
-    "appraisal.fuel_tax.litres_per_km": "Man da mota ke ƙonawa a kowace kilomita, don harajin da aka rasa"
+    "appraisal.fuel_tax.litres_per_km": "Man da mota ke ƙonawa a kowace kilomita, don harajin da aka rasa",
+    "appraisal.equity.count": "Nauyin adalci kan fa'idar masu amfani: 1 ana nunawa kusa da sakamakon da ba shi da nauyi, 0 ba a ƙidaya ba",
+    "appraisal.equity.elasticity": "Sassaucin ƙarin amfanin kuɗin shiga a cikin nauyin adalci"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

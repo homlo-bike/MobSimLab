@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "فی پیدل چلنے والا روزانہ سفر (آنے جانے کے لیے دو)",
     "appraisal.health.vsl": "EU میں شماریاتی زندگی کی قدر، صحت فائدے کے لیے",
     "appraisal.fuel_tax.duty": "کار کے سفر بدلنے پر حکومت کا فی لیٹر ضائع ایندھن ٹیکس (0: شمار نہیں)",
-    "appraisal.fuel_tax.litres_per_km": "کار فی کلومیٹر جو ایندھن جلاتی ہے، ضائع ٹیکس کے لیے"
+    "appraisal.fuel_tax.litres_per_km": "کار فی کلومیٹر جو ایندھن جلاتی ہے، ضائع ٹیکس کے لیے",
+    "appraisal.equity.count": "صارفین کے فائدے پر انصاف کے وزن: 1 بغیر وزن والے نتائج کے ساتھ دکھائے جاتے ہیں، 0 شمار نہیں",
+    "appraisal.equity.elasticity": "انصاف کے وزن میں آمدنی کی حاشیائی افادیت کی لچک"
   },
   "units": {
     "US$ million each (2023, PPP)": "ملین US$ فی عدد (2023، PPP)",

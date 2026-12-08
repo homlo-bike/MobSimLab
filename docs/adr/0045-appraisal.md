@@ -165,6 +165,26 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    × `appraisal.fuel_tax.duty` (0 by default, since no open source covers every country). It is a transfer: it
    does not enter the ENPV, and in the ratio to the net cost to government it is added to the costs, as TAG A1.3
    counts indirect tax revenue in the public accounts.
+
+   **Who gains (issue #306).** The demand run also returns each zone's users' benefit of the weekday by the
+   zone where the trips are produced (the home for home-based trips): the logsum change of each
+   production–attraction pair, summed by production zone, so the zones add up to `user_benefit`. A zone's
+   income is the GDP per person of the planner's region that contains its centroid (GIS tab) over the country's
+   GDP per person in the project's currency (the benefit tables' World Bank figure). The product owner chose
+   planner regions as the only source (2026-12-08): no open gridded GDP per person is read, so zones outside
+   every region with a GDP per person keep no income and are shown apart. GDP per person stands in for
+   household income, which the model does not have. With the country's World Bank income shares by fifth, a
+   zone goes to the fifth whose mean income (share × 5 against the country's mean) is nearest its own on a log
+   scale, so the bands are national as in TAG unit A4.2; without them, the zones with an income are cut into
+   fifths of the project area's people, poorest first. Each band shows its share of the people and of the
+   benefit, their ratio, and TAG A4.2 table 5's grade (within 5 percentage points: moderate; above: large;
+   below: slight; adverse for a loss); the headline is the share of the users' benefit produced in the two
+   lowest bands. **Equity weights** (`appraisal.equity.count`, off by default) follow the Green Book (2026):
+   a band's weight is (1 ÷ its GDP per person against the country's) ^ `appraisal.equity.elasticity` (1.25, the
+   Green Book discount rate review's μ; 1 and 1.5 as low and high), zones without an income keep 1, and the
+   weighted ENPV is the ENPV plus the present value of the users' benefit × (weighted ÷ unweighted − 1). It is
+   shown beside the unweighted ENPV, never in its place, and stays out of the Monte Carlo run and the tornado
+   chart. Access to jobs, schools and hospitals by band waits for the accessibility work (issue #287).
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on

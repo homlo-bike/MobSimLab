@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Số chuyến mỗi ngày trên mỗi người đi bộ (hai cho chuyến đi và về)",
     "appraisal.health.vsl": "Giá trị sinh mạng thống kê ở EU, cho lợi ích sức khỏe",
     "appraisal.fuel_tax.duty": "Thuế nhiên liệu mỗi lít mà chính phủ mất khi các chuyến ô tô chuyển đổi (0: không tính)",
-    "appraisal.fuel_tax.litres_per_km": "Nhiên liệu ô tô đốt mỗi km, cho thuế mất đi"
+    "appraisal.fuel_tax.litres_per_km": "Nhiên liệu ô tô đốt mỗi km, cho thuế mất đi",
+    "appraisal.equity.count": "Trọng số công bằng trên lợi ích người sử dụng: 1 hiển thị bên cạnh kết quả không trọng số, 0 không tính",
+    "appraisal.equity.elasticity": "Độ co giãn của độ thỏa dụng biên của thu nhập trong trọng số công bằng"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

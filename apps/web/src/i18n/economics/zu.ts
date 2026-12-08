@@ -822,6 +822,47 @@ export const economicsZu = {
   "apr.group.health": "Impilo ngokuhamba ngezinyawo nentela kaphethiloli elahlekile",
   "apr.choice.health.0": "Ayibalwa",
   "apr.choice.health.1": "Iyabalwa",
+  "apr.gains.title": "Ubani ozuzayo",
+  "apr.gains.note":
+    "Inzuzo yabasebenzisi evela ekubaleni kwesidingo ngokweholo lendawo lapho uhambo luqala khona (ekhaya, kuhambo olusuka ekhaya). Iholo lendawo yi-GDP ngomuntu ngamunye wesifunda esiyizungezile, esibekwe kuthebhu ye-GIS, uma kuqhathaniswa neyezwe: isilinganiso sokukhiqizwa kwabo bonke, hhayi iholo lomndeni elivela ezinhlolovweni.",
+  "apr.gains.national":
+    "Amaqembu ayizingxenye ezinhlanu zeholo lezwe (iBhange Lomhlaba): indawo ngayinye ingena engxenyeni enholo layo elimaphakathi eliseduze kakhulu nelayo.",
+  "apr.gains.area":
+    "Izingxenye ezinhlanu zeholo lezwe azaziwa, ngakho amaqembu ayizingxenye ezinhlanu zabantu bendawo yephrojekthi, kusukela eholweni eliphansi kakhulu.",
+  "apr.gains.none":
+    "Ayikho indawo esesifundeni esine-GDP ngomuntu ngamunye. Beka i-GDP ngomuntu ngamunye ezifundeni kuthebhu ye-GIS ukuze uhlukanise inzuzo yabasebenzisi ngeholo.",
+  "apr.gains.noZones":
+    "Lokhu kubala kwesidingo akuyihlukanisi inzuzo yabasebenzisi ngendawo. Phinda usebenzise imodeli yesidingo ukuze ubone ubani ozuzayo.",
+  "apr.gains.lowestTwo":
+    "U-{share} wenzuzo yabasebenzisi uya emaqenjini amabili eholo aphansi kakhulu, lapho kuhlala khona u-{people} wabantu.",
+  "apr.gains.col.band": "Iqembu leholo",
+  "apr.gains.col.income": "I-GDP ngomuntu ngamunye uma iqhathaniswa neyezwe",
+  "apr.gains.col.people": "Ingxenye yabantu",
+  "apr.gains.col.benefit": "Inzuzo yabasebenzisi ngosuku lomsebenzi",
+  "apr.gains.col.benefitShare": "Ingxenye yenzuzo",
+  "apr.gains.col.score": "Ingxenye yenzuzo ÷ ingxenye yabantu",
+  "apr.gains.col.grade": "Izinga le-TAG",
+  "apr.gains.col.weight": "Isisindo sobulungiswa",
+  "apr.gains.unknown": "Alikho iholo elibekiwe",
+  "apr.gains.band.1": "Eliphansi kakhulu",
+  "apr.gains.band.2": "Elesibili",
+  "apr.gains.band.3": "Eliphakathi",
+  "apr.gains.band.4": "Elesine",
+  "apr.gains.band.5": "Eliphezulu kakhulu",
+  "apr.gains.grade.3": "Inzuzo enkulu",
+  "apr.gains.grade.2": "Inzuzo ephakathi",
+  "apr.gains.grade.1": "Inzuzo encane",
+  "apr.gains.grade.0": "Akuchemile",
+  "apr.gains.grade.-1": "Umonakalo omncane",
+  "apr.gains.grade.-2": "Umonakalo ophakathi",
+  "apr.gains.grade.-3": "Umonakalo omkhulu",
+  "apr.gains.gradeNote":
+    "Izinga le-TAG A4.2: ingxenye yeqembu enzuzweni iqhathaniswa nengxenye yalo yabantu; umehluko ofika kumaphuzu angu-5 ubalwa njengolinganayo.",
+  "apr.gains.weighted":
+    "Ngezisindo zobulungiswa (Green Book, ukuguquguquka {e}): i-ENPV {weighted}, eduze kuka-{enpv} ngaphandle kwazo. Izisindo ziphindaphinda inzuzo yabasebenzisi ngo-{factor}; izindawo ezingenalo iholo zigcina isisindo esingu-1.",
+  "apr.group.equity": "Ubani ozuzayo",
+  "apr.choice.equity.0": "Akubalwa",
+  "apr.choice.equity.1": "Kuboniswa eduze kwemiphumela",
   "apr.perLitreUnit": "{currency} ngelitha",
   "apr.healthOff": "ayisetshenziswa: inzuzo yezempilo ayibalwa",
   "apr.mortalityFactor": "× {factor} ngokufa kwabantu abadala ezweni uma kuqhathaniswa ne-United Kingdom",

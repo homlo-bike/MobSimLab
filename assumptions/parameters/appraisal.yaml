@@ -3602,3 +3602,44 @@
       rationale: >-
         An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel
         about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more.
+- key: appraisal.equity.count
+  label: "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: who gains"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 1
+      basis: documented
+      sources:
+        - uk-green-book-2026
+        - uk-tag-a4-2-2024
+      check: read
+      rationale: >-
+        A unit of money is worth more to a poorer household. The Green Book lets an appraisal weight benefits by
+        the income of who gets them, and asks for the weighted results to be shown beside the unweighted ones,
+        never in their place. Off by default; your choice — kept fixed in the Monte Carlo run.
+- key: appraisal.equity.elasticity
+  label: "Elasticity of marginal utility of income in the equity weights"
+  group: Appraisal
+  unit: ratio
+  used_by:
+    - "appraisal: who gains"
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 1.25
+      high: 1.5
+      basis: documented
+      sources:
+        - uk-green-book-2026
+      check: read
+      rationale: >-
+        The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power
+        1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical
+        evidence near 1.5, which give the low and high.

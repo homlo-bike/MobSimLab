@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "보행자 1인당 하루 통행(왕복이면 2)",
     "appraisal.health.vsl": "EU 통계적 생명가치, 건강 편익용",
     "appraisal.fuel_tax.duty": "승용차 통행이 전환될 때 정부가 잃는 리터당 유류세(0: 제외)",
-    "appraisal.fuel_tax.litres_per_km": "승용차가 km당 쓰는 연료, 잃는 유류세용"
+    "appraisal.fuel_tax.litres_per_km": "승용차가 km당 쓰는 연료, 잃는 유류세용",
+    "appraisal.equity.count": "이용자 편익의 형평성 가중치: 1 가중치 없는 결과 옆에 표시, 0 포함하지 않음",
+    "appraisal.equity.elasticity": "형평성 가중치에서 소득의 한계효용 탄력성"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

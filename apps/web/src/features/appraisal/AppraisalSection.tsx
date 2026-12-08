@@ -24,6 +24,8 @@ import type { EnergyEstimate } from "../energy/types";
 import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
 import { TablePart } from "../tables/sections";
 import { type BackCheckRow, type BackCheckValue, ridershipBackCheck } from "./backcheck";
+import { EQUITY_COUNT, EQUITY_ELASTICITY, whoGains, type WhoGains, zoneIncomes } from "./equity";
+import type { Region } from "../benefits/regions";
 import {
   type Appraisal,
   type AppraisalDoc,
@@ -97,6 +99,8 @@ interface Props {
   fares: FareInput | null;
   /** The demand run picked for ridership, with its users' benefit and car-km saved. */
   demand: DemandRidership | null;
+  /** The planner's regions (GIS tab), for each zone's GDP per person in who gains (#306). */
+  regions?: Region[];
   preferences: PreferencesDoc | null;
   onPreferences?: (doc: PreferencesDoc) => void;
   doc: AppraisalDoc | null;
@@ -140,6 +144,7 @@ export function AppraisalSection({
   energy = null,
   facts = null,
   demand,
+  regions,
   preferences,
   onPreferences,
   doc,
@@ -178,6 +183,18 @@ export function AppraisalSection({
     [lines, fares, prefs, perIntl, perUsd, income, country],
   );
   const prev = useMemo(() => (result ? previousModes(input, lines) : null), [result, input, lines]);
+  const elasticity = paramValue(EQUITY_ELASTICITY, "*", prefs)[1];
+  const gains = useMemo(
+    () =>
+      demand?.zones
+        ? whoGains(
+            zoneIncomes(demand.zones, regions ?? [], benefits?.gdpPerCapita),
+            country.quintiles,
+            elasticity,
+          )
+        : null,
+    [demand?.zones, regions, benefits?.gdpPerCapita, country.quintiles, elasticity],
+  );
   const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
   const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
   const mcaResult = useMemo(() => {
@@ -293,6 +310,16 @@ export function AppraisalSection({
                 rows={prev}
                 shares={prevShares(central, { country, prefs })!}
                 region={regionOf(country)!}
+                money={money}
+              />
+            )}
+            {demand?.appraisal && (
+              <WhoGainsTable
+                g={gains}
+                old={!demand.zones}
+                total={total.central}
+                weights={paramValue(EQUITY_COUNT, "*", prefs)[1] >= 0.5}
+                elasticity={elasticity}
                 money={money}
               />
             )}
@@ -1300,6 +1327,7 @@ const CHOICES: Record<string, { values: number[]; of: (v: number) => number; tex
   },
   [BUILD_CARBON]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.buildCarbon" },
   [HEALTH_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.health" },
+  [EQUITY_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.equity" },
   [TIME_METHOD]: { values: [1, 2], of: (v) => (v >= 1.5 ? 2 : 1), text: "apr.timeMethod" },
 };
 
@@ -1530,6 +1558,116 @@ function AffordabilityLine({ a, money }: { a: Affordability; money: (v: number) 
         )
         .join(" · ")}
     </p>
+  );
+}
+
+/**
+ * Purpose: who gains (#306): the users' benefit by the income band of the zone where the trips start, with
+ * each band's share of the people and of the benefit, TAG A4.2's grade, the share reaching the two lowest
+ * bands, and, when the project shows them, the equity weights and the weighted ENPV beside the unweighted one.
+ */
+function WhoGainsTable({
+  g,
+  old,
+  total,
+  weights,
+  elasticity,
+  money,
+}: {
+  g: WhoGains | null;
+  old: boolean;
+  total: { enpv: number; user: number };
+  weights: boolean;
+  elasticity: number;
+  money: (v: number) => string;
+}) {
+  const { t } = useI18n();
+  const share = (v: number) => `${(v * 100).toFixed(0)} %`;
+  const notes = old
+    ? [t("apr.gains.noZones")]
+    : !g
+      ? []
+      : [
+          t("apr.gains.note"),
+          g.method === "none"
+            ? t("apr.gains.none")
+            : t(g.method === "national" ? "apr.gains.national" : "apr.gains.area"),
+        ];
+  const banded = g && g.method !== "none";
+  return (
+    <section className={card} aria-labelledby="appraisal-gains">
+      <h3 id="appraisal-gains" className="caps m-0">
+        {t("apr.gains.title")}
+      </h3>
+      {notes.map((n) => (
+        <p key={n} className="mt-1 text-xs text-slate-500">
+          {n}
+        </p>
+      ))}
+      {banded && g.lowestTwo !== null && (
+        <p className="mt-2 text-sm text-slate-800">
+          {t("apr.gains.lowestTwo", {
+            share: share(g.lowestTwo),
+            people: share(g.bands[0]!.peopleShare + g.bands[1]!.peopleShare),
+          })}
+        </p>
+      )}
+      {banded && (
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-sm">
+            <thead>
+              <tr className="border-b border-slate-200">
+                <th className={th}>{t("apr.gains.col.band")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.income")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.people")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.benefit")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.benefitShare")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.score")}</th>
+                <th className={th}>{t("apr.gains.col.grade")}</th>
+                {weights && <th className={`${th} text-right`}>{t("apr.gains.col.weight")}</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {g.bands.map((b) => (
+                <tr key={b.band} className="border-b border-slate-100">
+                  <td className={td}>{t(`apr.gains.band.${b.band}` as MessageKey)}</td>
+                  <td className={num}>{b.ratio === null ? "–" : `× ${b.ratio.toFixed(2)}`}</td>
+                  <td className={num}>{share(b.peopleShare)}</td>
+                  <td className={num}>{money(b.benefit)}</td>
+                  <td className={num}>{share(b.benefitShare)}</td>
+                  <td className={num}>{Number.isFinite(b.score) ? b.score.toFixed(2) : "–"}</td>
+                  <td className={td}>{t(`apr.gains.grade.${b.grade}` as MessageKey)}</td>
+                  {weights && <td className={num}>{b.ratio === null ? "–" : b.weight.toFixed(2)}</td>}
+                </tr>
+              ))}
+              {(g.unknown.people > 0 || Math.abs(g.unknown.benefit) > 0) && (
+                <tr className="border-b border-slate-100 text-slate-500">
+                  <td className={td}>{t("apr.gains.unknown")}</td>
+                  <td className={num}>–</td>
+                  <td className={num}>{share(g.unknown.peopleShare)}</td>
+                  <td className={num}>{money(g.unknown.benefit)}</td>
+                  <td className={num}>{share(g.unknown.benefitShare)}</td>
+                  <td className={num}>–</td>
+                  <td className={td}>–</td>
+                  {weights && <td className={num}>1.00</td>}
+                </tr>
+              )}
+            </tbody>
+          </table>
+          <p className="mt-2 text-xs text-slate-500">{t("apr.gains.gradeNote")}</p>
+        </div>
+      )}
+      {weights && g && (
+        <p className="mt-2 text-sm text-slate-800">
+          {t("apr.gains.weighted", {
+            e: elasticity.toFixed(2),
+            weighted: money(total.enpv + total.user * (g.weightFactor - 1)),
+            enpv: money(total.enpv),
+            factor: g.weightFactor.toFixed(2),
+          })}
+        </p>
+      )}
+    </section>
   );
 }
 

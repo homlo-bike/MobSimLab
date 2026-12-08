@@ -282,7 +282,10 @@ class DemandModel:
             def od_of(share: Floats, p: str = p, pa: Floats = pa) -> Floats:
                 return to_od(b, p, per, pa * share)
 
-            gains[p] = steps.gain(p, sk, money, b.values, ch, od_of)
+            def home_of(share: Floats, pa: Floats = pa) -> Floats:
+                return (pa * share).sum(axis=1)
+
+            gains[p] = steps.gain(p, sk, money, b.values, ch, od_of, home_of)
             by_purpose[p] = {}
             for m in MODES:
                 trips = to_od(b, p, per, pa * ch.shares[m])
@@ -365,6 +368,12 @@ class DemandModel:
             pu: {m: round(sum(res[p].by_purpose[pu][m] for p in ALL_PERIODS), 1) for m in MODES}
             for pu in PURPOSES
         }
+        # Users' benefit of the weekday by the zone where the trips are produced (the home), #306.
+        benefit = np.zeros(len(z))
+        for per in ALL_PERIODS:
+            for g in res[per].gains.values():
+                if g.money_by_home is not None:
+                    benefit += g.money_by_home
         zones = []
         for i, zid in enumerate(z.ids):
             zones.append(
@@ -377,6 +386,7 @@ class DemandModel:
                     "attractions": {p: r1(ends.attractions[p][i]) for p in PURPOSES},
                     "origins": {m: r1(day[m][i, :].sum()) for m in MODES},
                     "destinations": {m: r1(day[m][:, i].sum()) for m in MODES},
+                    "user_benefit": round(float(benefit[i]), 2),
                 }
             )
         # Busiest public transport pairs between different zones (desire lines).

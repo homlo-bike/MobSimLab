@@ -347,7 +347,8 @@
     "cdd1449a": "suggerimenti di linee",
     "292f4b43": "simulazione stradale: attraversamenti con precedenza",
     "645d7843": "valutazione: beneficio per la salute",
-    "02807b7f": "valutazione: accisa sui carburanti persa"
+    "02807b7f": "valutazione: accisa sui carburanti persa",
+    "26f0b2fe": "valutazione: chi ci guadagna"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) assume che il 90 % degli spostamenti a piedi faccia parte di un andata e ritorno, quindi 100 spostamenti sono fatti da 45 + 10 = 55 persone, 1,82 ciascuna. Meno spostamenti per persona distribuiscono lo stesso cammino su più persone, ciascuna più lontana dal tetto.",
     "ea59db24": "Il Manuale dei costi esterni dei trasporti (2019, allegato A) usa il valore OCSE (2012) per l'UE27: 3,6 milioni di US$ a prezzi 2005, intervallo da 1,8 a 5,4 milioni, usato anche da HEAT. Portato al 2023 con il deflatore del PIL USA (116,1 ÷ 77,4). La valutazione lo trasferisce al paese del progetto con l'elasticità al reddito del costo degli incidenti; un tuo valore sostituisce entrambi.",
     "fb0130d6": "Nessuna fonte aperta dà l'accisa sui carburanti di ogni paese, quindi è 0 finché non inserisci quella del tuo paese al litro. È un trasferimento, non una perdita per la società: non cambia il VANE e conta come costo per il bilancio pubblico nel rapporto tra benefici e costo netto per lo Stato.",
-    "3b9e5ce2": "Un'auto media emette 0,167 kg di CO2e per km allo scarico (DESNZ 2024) e un litro di benzina o gasolio circa 2,1–2,5 kg, quindi circa 0,07 litri per km. Le auto più vecchie e le strade congestionate consumano di più."
+    "3b9e5ce2": "Un'auto media emette 0,167 kg di CO2e per km allo scarico (DESNZ 2024) e un litro di benzina o gasolio circa 2,1–2,5 kg, quindi circa 0,07 litri per km. Le auto più vecchie e le strade congestionate consumano di più.",
+    "eede947a": "Una stessa somma vale di più per una famiglia più povera. Il Green Book consente di pesare i benefici secondo il reddito di chi li riceve e chiede di mostrare i risultati pesati accanto a quelli non pesati, mai al loro posto. Disattivato per impostazione predefinita; vostra scelta — fissa nel calcolo Monte Carlo.",
+    "86649419": "Il Green Book (2026) pesa il beneficio di un gruppo con (reddito mediano nazionale ÷ quello del gruppo) elevato a 1,25. La sua revisione del tasso di sconto raccomanda 1,25: i pareri degli esperti si collocano vicino a 1 e l'evidenza empirica britannica vicino a 1,5, che danno il valore basso e quello alto."
   }
 }

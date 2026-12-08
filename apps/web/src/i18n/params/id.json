@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Perjalanan per hari per pejalan kaki (dua untuk pulang pergi)",
     "appraisal.health.vsl": "Nilai statistik kehidupan di UE, untuk manfaat kesehatan",
     "appraisal.fuel_tax.duty": "Pajak bahan bakar per liter yang hilang bagi pemerintah saat perjalanan mobil beralih (0: tidak dihitung)",
-    "appraisal.fuel_tax.litres_per_km": "Bahan bakar yang dipakai mobil per km, untuk pajak yang hilang"
+    "appraisal.fuel_tax.litres_per_km": "Bahan bakar yang dipakai mobil per km, untuk pajak yang hilang",
+    "appraisal.equity.count": "Bobot keadilan pada manfaat pengguna: 1 ditampilkan di samping hasil tanpa bobot, 0 tidak dihitung",
+    "appraisal.equity.elasticity": "Elastisitas utilitas marginal pendapatan dalam bobot keadilan"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

@@ -58,6 +58,8 @@ export interface DemandResult {
     attractions: Record<Purpose, number>;
     origins: Record<Mode, number>;
     destinations: Record<Mode, number>;
+    /** Users' benefit of the weekday by the zone where the trips are produced (#306); missing in older runs. */
+    user_benefit?: number;
   }[];
   desire_lines: ({ from: string; to: string } & Record<Mode, number>)[];
   /**

@@ -807,6 +807,47 @@ export const economicsId = {
   "apr.group.health": "Kesehatan dari berjalan kaki dan pajak bahan bakar yang hilang",
   "apr.choice.health.0": "Tidak dihitung",
   "apr.choice.health.1": "Dihitung",
+  "apr.gains.title": "Siapa yang diuntungkan",
+  "apr.gains.note":
+    "Manfaat pengguna dari perhitungan permintaan menurut pendapatan zona tempat perjalanan dimulai (rumah, untuk perjalanan dari rumah). Pendapatan zona adalah PDB per kapita wilayah di sekitarnya, yang ditetapkan di tab GIS, dibandingkan dengan negara: rata-rata produksi semua orang, bukan pendapatan rumah tangga dari survei.",
+  "apr.gains.national":
+    "Kelompoknya adalah kuintil pendapatan negara (Bank Dunia): setiap zona masuk ke kuintil yang pendapatan rata-ratanya paling dekat dengan pendapatannya sendiri.",
+  "apr.gains.area":
+    "Kuintil pendapatan negara tidak diketahui, jadi kelompoknya adalah seperlima penduduk area proyek, mulai dari pendapatan terendah.",
+  "apr.gains.none":
+    "Tidak ada zona di wilayah yang memiliki PDB per kapita. Tetapkan PDB per kapita wilayah di tab GIS untuk membagi manfaat pengguna menurut pendapatan.",
+  "apr.gains.noZones":
+    "Perhitungan permintaan ini tidak membagi manfaat pengguna per zona. Jalankan lagi model permintaan untuk melihat siapa yang diuntungkan.",
+  "apr.gains.lowestTwo":
+    "{share} manfaat pengguna jatuh ke dua kelompok berpendapatan terendah, tempat tinggal {people} penduduk.",
+  "apr.gains.col.band": "Kelompok pendapatan",
+  "apr.gains.col.income": "PDB per kapita dibandingkan negara",
+  "apr.gains.col.people": "Bagian penduduk",
+  "apr.gains.col.benefit": "Manfaat pengguna per hari kerja",
+  "apr.gains.col.benefitShare": "Bagian manfaat",
+  "apr.gains.col.score": "Bagian manfaat ÷ bagian penduduk",
+  "apr.gains.col.grade": "Nilai TAG",
+  "apr.gains.col.weight": "Bobot keadilan",
+  "apr.gains.unknown": "Pendapatan belum ditetapkan",
+  "apr.gains.band.1": "Terendah",
+  "apr.gains.band.2": "Kedua",
+  "apr.gains.band.3": "Tengah",
+  "apr.gains.band.4": "Keempat",
+  "apr.gains.band.5": "Tertinggi",
+  "apr.gains.grade.3": "Sangat menguntungkan",
+  "apr.gains.grade.2": "Cukup menguntungkan",
+  "apr.gains.grade.1": "Sedikit menguntungkan",
+  "apr.gains.grade.0": "Netral",
+  "apr.gains.grade.-1": "Sedikit merugikan",
+  "apr.gains.grade.-2": "Cukup merugikan",
+  "apr.gains.grade.-3": "Sangat merugikan",
+  "apr.gains.gradeNote":
+    "Nilai TAG A4.2: bagian kelompok dalam manfaat dibandingkan bagiannya dalam penduduk; selisih hingga 5 poin dianggap sebanding.",
+  "apr.gains.weighted":
+    "Dengan bobot keadilan (Green Book, elastisitas {e}): ENPV {weighted}, di samping {enpv} tanpa bobot. Bobot mengalikan manfaat pengguna dengan {factor}; zona tanpa pendapatan tetap berbobot 1.",
+  "apr.group.equity": "Siapa yang diuntungkan",
+  "apr.choice.equity.0": "Tidak dihitung",
+  "apr.choice.equity.1": "Ditampilkan di samping hasil",
   "apr.perLitreUnit": "{currency} per liter",
   "apr.healthOff": "tidak dipakai: manfaat kesehatan tidak dihitung",
   "apr.mortalityFactor": "× {factor} untuk kematian dewasa negara dibanding Inggris Raya",

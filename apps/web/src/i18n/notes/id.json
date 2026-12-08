@@ -347,7 +347,8 @@
     "cdd1449a": "saran trayek",
     "292f4b43": "simulasi jalan: penyeberangan prioritas",
     "645d7843": "penilaian: manfaat kesehatan",
-    "02807b7f": "penilaian: pajak bahan bakar yang hilang"
+    "02807b7f": "penilaian: pajak bahan bakar yang hilang",
+    "26f0b2fe": "penilaian: siapa yang diuntungkan"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) mengasumsikan 90 % perjalanan jalan kaki adalah bagian dari perjalanan pulang pergi, jadi 100 perjalanan dilakukan oleh 45 + 10 = 55 orang, masing-masing 1,82. Lebih sedikit perjalanan per orang membagi jalan kaki yang sama ke lebih banyak orang, masing-masing lebih jauh dari batas.",
     "ea59db24": "Buku Panduan biaya eksternal transportasi (2019, lampiran A) memakai nilai OECD (2012) untuk UE27: US$ 3,6 juta pada harga 2005, rentang 1,8 sampai 5,4 juta, yang juga dipakai HEAT. Dinaikkan ke 2023 dengan deflator PDB AS (116,1 ÷ 77,4). Penilaian memindahkannya ke negara proyek dengan elastisitas pendapatan biaya kecelakaan; nilai Anda sendiri menggantikan keduanya.",
     "fb0130d6": "Tidak ada sumber terbuka yang memberi pajak bahan bakar setiap negara, jadi nilainya 0 sampai Anda memasukkan pajak per liter negara Anda. Ini transfer, bukan kerugian bagi masyarakat: tidak mengubah ENPV, dan dihitung sebagai biaya anggaran publik dalam rasio manfaat terhadap biaya bersih pemerintah.",
-    "3b9e5ce2": "Mobil rata-rata mengeluarkan 0,167 kg CO2e per km dari knalpot (DESNZ 2024) dan satu liter bensin atau solar sekitar 2,1 sampai 2,5 kg, jadi sekitar 0,07 liter per km. Mobil yang lebih tua dan jalan yang macet memakai lebih banyak."
+    "3b9e5ce2": "Mobil rata-rata mengeluarkan 0,167 kg CO2e per km dari knalpot (DESNZ 2024) dan satu liter bensin atau solar sekitar 2,1 sampai 2,5 kg, jadi sekitar 0,07 liter per km. Mobil yang lebih tua dan jalan yang macet memakai lebih banyak.",
+    "eede947a": "Jumlah uang yang sama lebih berharga bagi rumah tangga yang lebih miskin. Green Book mengizinkan manfaat diberi bobot menurut pendapatan penerimanya, dan meminta hasil berbobot ditampilkan di samping hasil tanpa bobot, tidak pernah menggantikannya. Mati secara bawaan; pilihan Anda — tetap dalam perhitungan Monte Carlo.",
+    "86649419": "Green Book (2026) membobot manfaat suatu kelompok dengan (pendapatan median nasional ÷ pendapatan kelompok) pangkat 1,25. Tinjauan tingkat diskontonya merekomendasikan 1,25: pendapat ahli berkisar 1 dan bukti empiris Inggris berkisar 1,5, yang menjadi nilai rendah dan tinggi."
   }
 }

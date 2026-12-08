@@ -347,7 +347,8 @@
     "cdd1449a": "sugestões de linhas",
     "292f4b43": "simulação viária: passadeiras com prioridade",
     "645d7843": "avaliação: benefício de saúde",
-    "02807b7f": "avaliação: imposto sobre combustível perdido"
+    "02807b7f": "avaliação: imposto sobre combustível perdido",
+    "26f0b2fe": "avaliação: quem ganha"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1257,6 +1258,8 @@
     "78762836": "A TAG A4.1 (3.2.7) supõe que 90 % das viagens a pé fazem parte de uma ida e volta, de modo que 100 viagens são feitas por 45 + 10 = 55 pessoas, 1,82 viagem cada. Menos viagens por pessoa distribuem a mesma caminhada entre mais pessoas, cada uma mais longe do teto.",
     "ea59db24": "O Manual de custos externos dos transportes (2019, anexo A) usa o valor da OCDE (2012) para a UE27: 3,6 milhões de US$ a preços de 2005, faixa de 1,8 a 5,4 milhões, que o HEAT também usa. Levado a 2023 com o deflator do PIB dos EUA (116,1 ÷ 77,4). A avaliação o transfere para o país do projeto com a elasticidade-renda do custo dos acidentes; um valor seu substitui ambos.",
     "fb0130d6": "Nenhuma fonte aberta dá o imposto sobre combustível de cada país, por isso ele é 0 até que você informe o do seu país por litro. É uma transferência, não uma perda para a sociedade: não muda o VPLE e conta como custo para o orçamento público na razão dos benefícios ao custo líquido para o governo.",
-    "3b9e5ce2": "Um carro médio emite 0,167 kg de CO2e por km no escapamento (DESNZ 2024) e um litro de gasolina ou diesel cerca de 2,1 a 2,5 kg, ou seja, cerca de 0,07 litro por km. Carros mais velhos e ruas congestionadas consomem mais."
+    "3b9e5ce2": "Um carro médio emite 0,167 kg de CO2e por km no escapamento (DESNZ 2024) e um litro de gasolina ou diesel cerca de 2,1 a 2,5 kg, ou seja, cerca de 0,07 litro por km. Carros mais velhos e ruas congestionadas consomem mais.",
+    "eede947a": "O mesmo valor em dinheiro vale mais para uma família mais pobre. O Green Book permite pesar os benefícios pela renda de quem os recebe e pede que os resultados ponderados sejam mostrados ao lado dos não ponderados, nunca no lugar deles. Desligado por padrão; sua escolha — fixa no cálculo de Monte Carlo.",
+    "86649419": "O Green Book (2026) pesa o benefício de um grupo por (renda mediana nacional ÷ a do grupo) elevada a 1,25. Sua revisão da taxa de desconto recomenda 1,25: as opiniões de especialistas ficam perto de 1 e a evidência empírica britânica perto de 1,5, o que dá os valores baixo e alto."
   }
 }

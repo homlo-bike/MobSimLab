@@ -805,6 +805,47 @@ export const economicsVi = {
   "apr.group.health": "Sức khỏe nhờ đi bộ và thuế nhiên liệu mất đi",
   "apr.choice.health.0": "Không tính",
   "apr.choice.health.1": "Có tính",
+  "apr.gains.title": "Ai được lợi",
+  "apr.gains.note":
+    "Lợi ích người sử dụng từ tính toán nhu cầu theo thu nhập của vùng nơi chuyến đi bắt đầu (nhà, với chuyến đi từ nhà). Thu nhập của một vùng là GDP bình quân đầu người của khu vực bao quanh nó, đặt trong thẻ GIS, so với của cả nước: mức trung bình sản lượng của mọi người, không phải thu nhập hộ gia đình từ khảo sát.",
+  "apr.gains.national":
+    "Các nhóm là ngũ phân vị thu nhập của cả nước (Ngân hàng Thế giới): mỗi vùng vào nhóm có thu nhập trung bình gần với thu nhập của nó nhất.",
+  "apr.gains.area":
+    "Chưa biết ngũ phân vị thu nhập của cả nước, nên các nhóm là năm phần dân số của khu vực dự án, từ thu nhập thấp nhất.",
+  "apr.gains.none":
+    "Không vùng nào nằm trong khu vực có GDP bình quân đầu người. Hãy đặt GDP bình quân đầu người cho các khu vực trong thẻ GIS để chia lợi ích người sử dụng theo thu nhập.",
+  "apr.gains.noZones":
+    "Lần tính nhu cầu này không chia lợi ích người sử dụng theo vùng. Hãy chạy lại mô hình nhu cầu để xem ai được lợi.",
+  "apr.gains.lowestTwo":
+    "{share} lợi ích người sử dụng đến với hai nhóm thu nhập thấp nhất, nơi có {people} dân số sinh sống.",
+  "apr.gains.col.band": "Nhóm thu nhập",
+  "apr.gains.col.income": "GDP bình quân đầu người so với cả nước",
+  "apr.gains.col.people": "Tỷ lệ dân số",
+  "apr.gains.col.benefit": "Lợi ích người sử dụng mỗi ngày làm việc",
+  "apr.gains.col.benefitShare": "Tỷ lệ lợi ích",
+  "apr.gains.col.score": "Tỷ lệ lợi ích ÷ tỷ lệ dân số",
+  "apr.gains.col.grade": "Xếp loại TAG",
+  "apr.gains.col.weight": "Trọng số công bằng",
+  "apr.gains.unknown": "Chưa đặt thu nhập",
+  "apr.gains.band.1": "Thấp nhất",
+  "apr.gains.band.2": "Thứ hai",
+  "apr.gains.band.3": "Giữa",
+  "apr.gains.band.4": "Thứ tư",
+  "apr.gains.band.5": "Cao nhất",
+  "apr.gains.grade.3": "Có lợi lớn",
+  "apr.gains.grade.2": "Có lợi vừa",
+  "apr.gains.grade.1": "Có lợi nhẹ",
+  "apr.gains.grade.0": "Trung tính",
+  "apr.gains.grade.-1": "Bất lợi nhẹ",
+  "apr.gains.grade.-2": "Bất lợi vừa",
+  "apr.gains.grade.-3": "Bất lợi lớn",
+  "apr.gains.gradeNote":
+    "Xếp loại TAG A4.2: tỷ lệ lợi ích của một nhóm so với tỷ lệ dân số của nhóm; chênh lệch tới 5 điểm được coi là tương đương.",
+  "apr.gains.weighted":
+    "Với trọng số công bằng (Green Book, độ co giãn {e}): ENPV {weighted}, bên cạnh {enpv} khi không dùng. Trọng số nhân lợi ích người sử dụng với {factor}; vùng không có thu nhập giữ trọng số 1.",
+  "apr.group.equity": "Ai được lợi",
+  "apr.choice.equity.0": "Không tính",
+  "apr.choice.equity.1": "Hiển thị bên cạnh kết quả",
   "apr.perLitreUnit": "{currency} mỗi lít",
   "apr.healthOff": "không dùng: lợi ích sức khỏe không được tính",
   "apr.mortalityFactor": "× {factor} cho tỷ lệ tử vong người trưởng thành của quốc gia so với Vương quốc Anh",

@@ -801,6 +801,47 @@ export const economicsIg = {
   "apr.group.health": "Ahụike site n'ịga ije na ụtụ mmanụ furu efu",
   "apr.choice.health.0": "Agụghị ya",
   "apr.choice.health.1": "Agụrụ ya",
+  "apr.gains.title": "Onye na-erite uru",
+  "apr.gains.note":
+    "Uru ndị ọrụ sitere na ngụkọ achọrọ dịka ego mbata nke mpaghara ebe njem na-amalite (ụlọ, maka njem si n'ụlọ). Ego mbata nke mpaghara bụ GDP kwa mmadụ nke ógbè gbara ya gburugburu, nke edobere na taabụ GIS, ma e jiri ya tụnyere nke mba: nkezi ihe onye ọ bụla na-emepụta, ọ bụghị ego mbata ezinụlọ si na nyocha.",
+  "apr.gains.national":
+    "Otu ndị a bụ otu ụzọ n'ụzọ ise nke ego mbata mba (Bank Ụwa): mpaghara ọ bụla na-aga n'otu nke nkezi ego mbata ya kacha nso nke ya.",
+  "apr.gains.area":
+    "A maghị otu ụzọ n'ụzọ ise nke ego mbata mba, ya mere otu ndị a bụ otu ụzọ n'ụzọ ise nke ndị bi n'ógbè ọrụ ahụ, site na ego mbata kacha ala.",
+  "apr.gains.none":
+    "Ọ dịghị mpaghara dị n'ógbè nwere GDP kwa mmadụ. Dobe GDP kwa mmadụ maka ógbè na taabụ GIS iji kewaa uru ndị ọrụ dịka ego mbata.",
+  "apr.gains.noZones":
+    "Ngụkọ achọrọ a anaghị ekewa uru ndị ọrụ dịka mpaghara. Mee ụdị achọrọ ọzọ iji hụ onye na-erite uru.",
+  "apr.gains.lowestTwo":
+    "{share} nke uru ndị ọrụ na-aga n'otu ego mbata abụọ kacha ala, ebe {people} nke ndị mmadụ bi.",
+  "apr.gains.col.band": "Otu ego mbata",
+  "apr.gains.col.income": "GDP kwa mmadụ ma e jiri ya tụnyere nke mba",
+  "apr.gains.col.people": "Òkè ndị mmadụ",
+  "apr.gains.col.benefit": "Uru ndị ọrụ n'ụbọchị ọrụ",
+  "apr.gains.col.benefitShare": "Òkè n'uru",
+  "apr.gains.col.score": "Òkè uru ÷ òkè ndị mmadụ",
+  "apr.gains.col.grade": "Ọkwa TAG",
+  "apr.gains.col.weight": "Ibu nha anya",
+  "apr.gains.unknown": "Edobeghị ego mbata",
+  "apr.gains.band.1": "Kacha ala",
+  "apr.gains.band.2": "Nke abụọ",
+  "apr.gains.band.3": "Etiti",
+  "apr.gains.band.4": "Nke anọ",
+  "apr.gains.band.5": "Kacha elu",
+  "apr.gains.grade.3": "Uru buru ibu",
+  "apr.gains.grade.2": "Uru nkezi",
+  "apr.gains.grade.1": "Uru nta",
+  "apr.gains.grade.0": "Nọ n'etiti",
+  "apr.gains.grade.-1": "Mmebi nta",
+  "apr.gains.grade.-2": "Mmebi nkezi",
+  "apr.gains.grade.-3": "Mmebi buru ibu",
+  "apr.gains.gradeNote":
+    "Ọkwa TAG A4.2: òkè otu n'uru ma e jiri ya tụnyere òkè ya na ndị mmadụ; ọdịiche ruo akara 5 ka a na-agụ dị ka otu.",
+  "apr.gains.weighted":
+    "Na ibu nha anya (Green Book, mgbanwe {e}): ENPV {weighted}, n'akụkụ {enpv} na-enweghị ha. Ibu ndị a na-amụba uru ndị ọrụ ugboro {factor}; mpaghara na-enweghị ego mbata na-ejide ibu 1.",
+  "apr.group.equity": "Onye na-erite uru",
+  "apr.choice.equity.0": "Agụghị ya",
+  "apr.choice.equity.1": "Egosiri n'akụkụ nsonaazụ",
   "apr.perLitreUnit": "{currency} kwa lita",
   "apr.healthOff": "ejighi ya: agụghị uru ahụike",
   "apr.mortalityFactor": "× {factor} maka ọnwụ ndị okenye na mba ahụ ma e jiri ya tụnyere United Kingdom",

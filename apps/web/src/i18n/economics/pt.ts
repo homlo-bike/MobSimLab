@@ -823,6 +823,47 @@ export const economicsPt = {
   "apr.group.health": "Saúde pela caminhada e imposto sobre combustível perdido",
   "apr.choice.health.0": "Não contado",
   "apr.choice.health.1": "Contado",
+  "apr.gains.title": "Quem ganha",
+  "apr.gains.note":
+    "O benefício dos usuários do cálculo de demanda segundo a renda da zona onde as viagens começam (a casa, nas viagens a partir de casa). A renda de uma zona é o PIB per capita da região em volta dela, definido na aba SIG, em relação ao do país: uma média da produção de todos, não a renda das famílias de pesquisas.",
+  "apr.gains.national":
+    "As faixas são os quintis de renda do país (Banco Mundial): cada zona vai para o quintil cuja renda média está mais próxima da sua.",
+  "apr.gains.area":
+    "Os quintis de renda do país não são conhecidos, então as faixas são quintos da população da área do projeto, da menor renda para a maior.",
+  "apr.gains.none":
+    "Nenhuma zona fica em uma região com PIB per capita. Defina o PIB per capita das regiões na aba SIG para dividir o benefício dos usuários por renda.",
+  "apr.gains.noZones":
+    "Este cálculo de demanda não divide o benefício dos usuários por zona. Execute o modelo de demanda novamente para ver quem ganha.",
+  "apr.gains.lowestTwo":
+    "{share} do benefício dos usuários vai para as duas faixas de renda mais baixas, onde vivem {people} das pessoas.",
+  "apr.gains.col.band": "Faixa de renda",
+  "apr.gains.col.income": "PIB per capita em relação ao do país",
+  "apr.gains.col.people": "Parcela das pessoas",
+  "apr.gains.col.benefit": "Benefício dos usuários por dia útil",
+  "apr.gains.col.benefitShare": "Parcela do benefício",
+  "apr.gains.col.score": "Parcela do benefício ÷ parcela das pessoas",
+  "apr.gains.col.grade": "Classificação TAG",
+  "apr.gains.col.weight": "Peso de equidade",
+  "apr.gains.unknown": "Sem renda definida",
+  "apr.gains.band.1": "Mais baixa",
+  "apr.gains.band.2": "Segunda",
+  "apr.gains.band.3": "Do meio",
+  "apr.gains.band.4": "Quarta",
+  "apr.gains.band.5": "Mais alta",
+  "apr.gains.grade.3": "Muito favorável",
+  "apr.gains.grade.2": "Moderadamente favorável",
+  "apr.gains.grade.1": "Ligeiramente favorável",
+  "apr.gains.grade.0": "Neutro",
+  "apr.gains.grade.-1": "Ligeiramente desfavorável",
+  "apr.gains.grade.-2": "Moderadamente desfavorável",
+  "apr.gains.grade.-3": "Muito desfavorável",
+  "apr.gains.gradeNote":
+    "Classificação TAG A4.2: a parcela de uma faixa no benefício contra sua parcela das pessoas; até 5 pontos de diferença conta como em linha.",
+  "apr.gains.weighted":
+    "Com pesos de equidade (Green Book, elasticidade {e}): VPLE {weighted}, ao lado de {enpv} sem eles. Os pesos multiplicam o benefício dos usuários por {factor}; zonas sem renda mantêm peso 1.",
+  "apr.group.equity": "Quem ganha",
+  "apr.choice.equity.0": "Não contados",
+  "apr.choice.equity.1": "Mostrados ao lado dos resultados",
   "apr.perLitreUnit": "{currency} por litro",
   "apr.healthOff": "não usado: o benefício de saúde não é contado",
   "apr.mortalityFactor": "× {factor} pela mortalidade adulta do país em relação à do Reino Unido",

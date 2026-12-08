@@ -347,7 +347,8 @@
     "cdd1449a": "sugerencias de líneas",
     "292f4b43": "simulación vial: pasos con prioridad",
     "645d7843": "evaluación: beneficio de salud",
-    "02807b7f": "evaluación: impuesto sobre el combustible perdido"
+    "02807b7f": "evaluación: impuesto sobre el combustible perdido",
+    "26f0b2fe": "evaluación: quién gana"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) supone que el 90 % de los viajes a pie forman parte de un viaje de ida y vuelta, así que 100 viajes los hacen 45 + 10 = 55 personas, 1,82 viajes cada una. Menos viajes por persona reparten la misma caminata entre más personas, cada una más lejos del límite.",
     "ea59db24": "El Manual de costes externos del transporte (2019, anexo A) usa el valor de la OCDE (2012) para la UE27: 3,6 millones de US$ a precios de 2005, rango de 1,8 a 5,4 millones, que también usa HEAT. Llevado a 2023 con el deflactor del PIB de EE. UU. (116,1 ÷ 77,4). La evaluación lo transfiere al país del proyecto con la elasticidad renta del coste de los accidentes; un valor propio sustituye a ambos.",
     "fb0130d6": "Ninguna fuente abierta da el impuesto sobre el combustible de cada país, así que es 0 hasta que introduzca el de su país por litro. Es una transferencia, no una pérdida para la sociedad: no cambia el VANE y cuenta como coste para el presupuesto público en la razón de beneficios al coste neto para el Estado.",
-    "3b9e5ce2": "Un coche medio emite 0,167 kg de CO2e por km en el escape (DESNZ 2024) y un litro de gasolina o diésel unos 2,1 a 2,5 kg, es decir, unos 0,07 litros por km. Los coches más viejos y las calles congestionadas consumen más."
+    "3b9e5ce2": "Un coche medio emite 0,167 kg de CO2e por km en el escape (DESNZ 2024) y un litro de gasolina o diésel unos 2,1 a 2,5 kg, es decir, unos 0,07 litros por km. Los coches más viejos y las calles congestionadas consumen más.",
+    "eede947a": "Una misma cantidad de dinero vale más para un hogar más pobre. El Green Book permite ponderar los beneficios por el ingreso de quien los recibe y pide mostrar los resultados ponderados junto a los no ponderados, nunca en su lugar. Desactivado por defecto; su decisión — fija en el cálculo de Monte Carlo.",
+    "86649419": "El Green Book (2026) pondera el beneficio de un grupo por (ingreso mediano del país ÷ el del grupo) elevado a 1,25. Su revisión de la tasa de descuento recomienda 1,25: la opinión de expertos se sitúa cerca de 1 y la evidencia empírica británica cerca de 1,5, que dan el valor bajo y el alto."
   }
 }

@@ -799,6 +799,47 @@ export const economicsYo = {
   "apr.group.health": "Ìlera láti inú rírìn àti owó-orí epo tí ó sọnù",
   "apr.choice.health.0": "A kò kà á",
   "apr.choice.health.1": "A kà á",
+  "apr.gains.title": "Ta ni ó jàǹfààní",
+  "apr.gains.note":
+    "Àǹfààní àwọn olùlò láti ìṣirò ìbéèrè gẹ́gẹ́ bí owó-wíwọlé agbègbè tí ìrìn-àjò ti bẹ̀rẹ̀ (ilé, fún ìrìn-àjò láti ilé). Owó-wíwọlé agbègbè ni GDP fún ẹnìkọ̀ọ̀kan ti ẹkùn tó yí i ká, tí a ṣètò nínú táàbù GIS, ní ìfiwéra pẹ̀lú ti orílẹ̀-èdè: àròpín ohun tí gbogbo ènìyàn ń ṣe, kì í ṣe owó-wíwọlé ìdílé láti inú ìwádìí.",
+  "apr.gains.national":
+    "Àwọn ẹgbẹ́ ni ìdá-karùn-ún owó-wíwọlé orílẹ̀-èdè (Báńkì Àgbáyé): agbègbè kọ̀ọ̀kan ń lọ sí ìdá tí àròpín owó-wíwọlé rẹ̀ súnmọ́ tirẹ̀ jùlọ.",
+  "apr.gains.area":
+    "A kò mọ ìdá-karùn-ún owó-wíwọlé orílẹ̀-èdè, nítorí náà àwọn ẹgbẹ́ ni ìdá-karùn-ún àwọn ènìyàn agbègbè iṣẹ́ náà, láti owó-wíwọlé tó kéré jùlọ.",
+  "apr.gains.none":
+    "Kò sí agbègbè kankan nínú ẹkùn tí ó ní GDP fún ẹnìkọ̀ọ̀kan. Ṣètò GDP fún ẹnìkọ̀ọ̀kan fún àwọn ẹkùn nínú táàbù GIS láti pín àǹfààní àwọn olùlò gẹ́gẹ́ bí owó-wíwọlé.",
+  "apr.gains.noZones":
+    "Ìṣirò ìbéèrè yìí kò pín àǹfààní àwọn olùlò sí agbègbè. Tún ṣe àwòṣe ìbéèrè láti rí ta ni ó jàǹfààní.",
+  "apr.gains.lowestTwo":
+    "{share} nínú àǹfààní àwọn olùlò ń lọ sí ẹgbẹ́ owó-wíwọlé méjì tó kéré jùlọ, níbi tí {people} àwọn ènìyàn ń gbé.",
+  "apr.gains.col.band": "Ẹgbẹ́ owó-wíwọlé",
+  "apr.gains.col.income": "GDP fún ẹnìkọ̀ọ̀kan ní ìfiwéra pẹ̀lú ti orílẹ̀-èdè",
+  "apr.gains.col.people": "Ìpín àwọn ènìyàn",
+  "apr.gains.col.benefit": "Àǹfààní àwọn olùlò ní ọjọ́ iṣẹ́ kan",
+  "apr.gains.col.benefitShare": "Ìpín nínú àǹfààní",
+  "apr.gains.col.score": "Ìpín àǹfààní ÷ ìpín ènìyàn",
+  "apr.gains.col.grade": "Ìpele TAG",
+  "apr.gains.col.weight": "Ìwọ̀n òdodo",
+  "apr.gains.unknown": "A kò ṣètò owó-wíwọlé",
+  "apr.gains.band.1": "Tó kéré jùlọ",
+  "apr.gains.band.2": "Èkejì",
+  "apr.gains.band.3": "Àárín",
+  "apr.gains.band.4": "Ẹ̀kẹrin",
+  "apr.gains.band.5": "Tó ga jùlọ",
+  "apr.gains.grade.3": "Àǹfààní ńlá",
+  "apr.gains.grade.2": "Àǹfààní àárín",
+  "apr.gains.grade.1": "Àǹfààní díẹ̀",
+  "apr.gains.grade.0": "Àìdásí",
+  "apr.gains.grade.-1": "Ìpalára díẹ̀",
+  "apr.gains.grade.-2": "Ìpalára àárín",
+  "apr.gains.grade.-3": "Ìpalára ńlá",
+  "apr.gains.gradeNote":
+    "Ìpele TAG A4.2: ìpín ẹgbẹ́ kan nínú àǹfààní ní ìfiwéra pẹ̀lú ìpín rẹ̀ nínú àwọn ènìyàn; ìyàtọ̀ tó tó ààyè 5 ni a kà sí dọ́gba.",
+  "apr.gains.weighted":
+    "Pẹ̀lú ìwọ̀n òdodo (Green Book, ìrọ̀rùn {e}): ENPV {weighted}, lẹ́gbẹ̀ẹ́ {enpv} láìsí wọn. Àwọn ìwọ̀n ń sọ àǹfààní àwọn olùlò di ìlọ́po {factor}; àwọn agbègbè tí kò ní owó-wíwọlé ń pa ìwọ̀n 1 mọ́.",
+  "apr.group.equity": "Ta ni ó jàǹfààní",
+  "apr.choice.equity.0": "A kò kà á",
+  "apr.choice.equity.1": "A fi hàn lẹ́gbẹ̀ẹ́ àbájáde",
   "apr.perLitreUnit": "{currency} fún lítà kan",
   "apr.healthOff": "a kò lò ó: a kò ka àǹfààní ìlera",
   "apr.mortalityFactor": "× {factor} fún ikú àwọn àgbàlagbà orílẹ̀-èdè ní ìfiwéra pẹ̀lú ti United Kingdom",

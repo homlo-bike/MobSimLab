@@ -347,7 +347,8 @@
     "cdd1449a": "gợi ý tuyến",
     "292f4b43": "mô phỏng đường bộ: lối qua đường ưu tiên",
     "645d7843": "đánh giá: lợi ích sức khỏe",
-    "02807b7f": "đánh giá: thuế nhiên liệu mất đi"
+    "02807b7f": "đánh giá: thuế nhiên liệu mất đi",
+    "26f0b2fe": "đánh giá: ai được lợi"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) giả định 90 % chuyến đi bộ là một phần của chuyến đi và về, nên 100 chuyến do 45 + 10 = 55 người thực hiện, mỗi người 1,82 chuyến. Ít chuyến hơn mỗi người sẽ chia cùng lượng đi bộ cho nhiều người hơn, mỗi người xa mức trần hơn.",
     "ea59db24": "Sổ tay chi phí ngoại biên của giao thông (2019, phụ lục A) dùng giá trị của OECD (2012) cho EU27: 3,6 triệu US$ theo giá năm 2005, khoảng 1,8 đến 5,4 triệu, cũng được HEAT dùng. Quy đổi sang 2023 bằng chỉ số giảm phát GDP của Mỹ (116,1 ÷ 77,4). Đánh giá chuyển nó sang quốc gia của dự án bằng độ co giãn theo thu nhập của chi phí tai nạn; giá trị riêng của bạn thay thế cả hai.",
     "fb0130d6": "Không có nguồn mở nào cho thuế nhiên liệu của mọi quốc gia, nên nó bằng 0 cho đến khi bạn nhập thuế mỗi lít của nước mình. Đây là khoản chuyển giao, không phải tổn thất cho xã hội: nó không thay đổi ENPV và được tính là chi phí cho ngân sách công trong tỷ số lợi ích trên chi phí ròng của chính phủ.",
-    "3b9e5ce2": "Một ô tô trung bình thải 0,167 kg CO2e mỗi km từ ống xả (DESNZ 2024) và một lít xăng hoặc dầu diesel khoảng 2,1 đến 2,5 kg, tức khoảng 0,07 lít mỗi km. Xe cũ hơn và đường tắc nghẽn đốt nhiều hơn."
+    "3b9e5ce2": "Một ô tô trung bình thải 0,167 kg CO2e mỗi km từ ống xả (DESNZ 2024) và một lít xăng hoặc dầu diesel khoảng 2,1 đến 2,5 kg, tức khoảng 0,07 lít mỗi km. Xe cũ hơn và đường tắc nghẽn đốt nhiều hơn.",
+    "eede947a": "Cùng một số tiền có giá trị hơn với hộ nghèo hơn. Green Book cho phép gán trọng số cho lợi ích theo thu nhập của người nhận, và yêu cầu hiển thị kết quả có trọng số bên cạnh kết quả không trọng số, không bao giờ thay thế. Mặc định tắt; do bạn chọn — giữ cố định trong tính toán Monte Carlo.",
+    "86649419": "Green Book (2026) gán trọng số cho lợi ích của một nhóm bằng (thu nhập trung vị cả nước ÷ của nhóm) mũ 1,25. Bản rà soát tỷ lệ chiết khấu khuyến nghị 1,25: ý kiến chuyên gia quanh 1 và bằng chứng thực nghiệm của Anh quanh 1,5, là giá trị thấp và cao."
   }
 }

@@ -883,6 +883,12 @@
    "url": "https://www.gov.uk/government/publications/dft-value-for-money-framework",
    "access": "free"
   },
+  "uk-green-book-2026": {
+   "title": "The Green Book (2026), HM Treasury: distributional analysis, distributional weighting: welfare weight of a group = (median equivalised income of the national population ÷ that of the group) ^ 1.25, weighted estimates shown alongside unweighted ones; Green Book Discount Rate Review: Technical Annexes, 8.5.28–8.5.29 (μ = 1.25, the UK empirical synthesis favours about 1.5, expert recommendations centre closer to 1)",
+   "publisher": "HM Treasury",
+   "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+   "access": "free"
+  },
   "uk-green-book-discount-review-2026": {
    "title": "Green Book Discount Rate Review: HM Treasury response (updated 28 October 2026): 3.00 % for years 1 to 30, 2.50 % for years 31 to 75, 2.25 % for years 76 to 125",
    "publisher": "HM Treasury",
@@ -905,6 +911,12 @@
    "title": "TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70",
    "publisher": "Department for Transport",
    "url": "https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal",
+   "access": "free"
+  },
+  "uk-tag-a4-2-2024": {
+   "title": "TAG unit A4.2 Distributional Impact Appraisal (May 2024): table 5, grading of distributional impacts by a group's share of the impact against its share of the population; 3.4.9, 5 % as a guide to a significant difference; analysis by income quintile",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-unit-a4-2-distributional-impact-appraisal",
    "access": "free"
   },
   "uk-tag-discount-change-2026": {
@@ -4722,6 +4734,43 @@
       "desnz-ghg-conversion-factors-2024-cars"
      ],
      "rationale": "An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.equity.count": {
+   "used_by": [
+    "appraisal: who gains"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-green-book-2026",
+      "uk-tag-a4-2-2024"
+     ],
+     "rationale": "A unit of money is worth more to a poorer household. The Green Book lets an appraisal weight benefits by the income of who gets them, and asks for the weighted results to be shown beside the unweighted ones, never in their place. Off by default; your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.equity.elasticity": {
+   "used_by": [
+    "appraisal: who gains"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-green-book-2026"
+     ],
+     "rationale": "The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power 1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical evidence near 1.5, which give the low and high."
     }
    ],
    "modes": {

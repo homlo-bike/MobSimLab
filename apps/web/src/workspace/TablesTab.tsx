@@ -317,6 +317,7 @@ export function TablesTab({
                       energy={energyEst}
                       facts={appraisalFacts}
                       demand={usedRidership}
+                      regions={regions}
                       preferences={calcPreferences}
                       onPreferences={setPreferencesInTab}
                       doc={drawings.doc<AppraisalDoc>("appraisal")}

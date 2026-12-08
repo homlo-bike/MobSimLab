@@ -52,6 +52,15 @@ import {
   HEALTH_COUNT,
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
+import {
+  EQUITY_COUNT,
+  EQUITY_ELASTICITY,
+  type GainZone,
+  grade,
+  whoGains,
+  zoneIncomes,
+} from "../src/features/appraisal/equity";
+import type { Region } from "../src/features/benefits/regions";
 
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
@@ -1758,5 +1767,140 @@ describe("appraisal section", () => {
       weight: 1,
       higher: true,
     });
+  });
+});
+
+describe("who gains, by income band (#306)", () => {
+  // National GDP per person 10,000. Three zones lie in regions with their own GDP per person, one in none.
+  const square = (x: number): [number, number][] => [
+    [x, 0],
+    [x + 1, 0],
+    [x + 1, 1],
+    [x, 1],
+    [x, 0],
+  ];
+  const region = (id: string, x: number, gdp: number): Region => ({
+    id,
+    name: id,
+    ring: square(x),
+    source: "drawn",
+    values: { gdpPerCapita: gdp },
+  });
+  const REGIONS = [region("a", 0, 4000), region("b", 1, 6000), region("c", 2, 15_000)];
+  const ZONES: GainZone[] = [
+    { lonlat: [0.5, 0.5], people: 1000, benefit: 100 },
+    { lonlat: [1.5, 0.5], people: 1000, benefit: 300 },
+    { lonlat: [2.5, 0.5], people: 2000, benefit: 200 },
+    { lonlat: [9.5, 0.5], people: 1000, benefit: 400 },
+  ];
+  // World Bank shares by fifth (%): mean incomes 0.3, 0.5, 0.75, 1.1 and 2.35 times the country's.
+  const FIFTHS = [6, 10, 15, 22, 47];
+
+  it("gives each zone the GDP per person of its region against the country's", () => {
+    const z = zoneIncomes(ZONES, REGIONS, 10_000);
+    expect(z.map((x) => x.ratio)).toEqual([0.4, 0.6, 1.5, null]);
+    // Without the country's GDP no zone has an income.
+    expect(zoneIncomes(ZONES, REGIONS, null).every((x) => x.ratio === null)).toBe(true);
+  });
+
+  it("splits the users' benefit by the country's income fifths, by hand", () => {
+    const g = whoGains(zoneIncomes(ZONES, REGIONS, 10_000), FIFTHS, 1.25)!;
+    expect(g.method).toBe("national");
+    // 0.4 and 0.6 are nearest 0.5 on a log scale (fifth 2), 1.5 is nearest 1.1 (fifth 4).
+    const [b1, b2, b3, b4, b5] = g.bands;
+    for (const b of [b1!, b3!, b5!])
+      expect([b.people, b.benefit, b.grade, b.ratio, b.weight]).toEqual([0, 0, 0, null, 1]);
+    expect([b2!.people, b2!.benefit, b2!.peopleShare, b2!.benefitShare]).toEqual([2000, 400, 0.4, 0.4]);
+    expect(b2!.score).toBeCloseTo(1, 9);
+    expect(b2!.grade).toBe(2);
+    expect(b2!.ratio).toBeCloseTo(0.5, 9);
+    expect(b2!.weight).toBeCloseTo(Math.pow(2, 1.25), 9);
+    expect([b4!.people, b4!.benefit, b4!.peopleShare, b4!.benefitShare]).toEqual([2000, 200, 0.4, 0.2]);
+    // 20 % of the benefit for 40 % of the people: more than 5 points less, slight beneficial.
+    expect(b4!.grade).toBe(1);
+    expect(b4!.weight).toBeCloseTo(0.60242, 4);
+    expect(g.unknown).toEqual({ people: 1000, benefit: 400, peopleShare: 0.2, benefitShare: 0.4 });
+    expect(g.lowestTwo).toBeCloseTo(0.4, 9);
+    // 400 × 2.3784 + 200 × 0.6024 + 400 × 1 = 1,471.85 over 1,000.
+    expect(g.weightFactor).toBeCloseTo(1.47185, 4);
+  });
+
+  it("cuts the project area's people into fifths without the country's", () => {
+    const g = whoGains(zoneIncomes(ZONES, REGIONS, 10_000), null, 1.25)!;
+    expect(g.method).toBe("area");
+    // 4,000 people with an income: midpoints at 12.5 %, 37.5 % and 75 %.
+    expect(g.bands.map((b) => b.benefit)).toEqual([100, 300, 0, 200, 0]);
+  });
+
+  it("shows no bands when no zone has an income, and nothing without people or benefit", () => {
+    const g = whoGains(zoneIncomes(ZONES, [], 10_000), FIFTHS, 1.25)!;
+    expect(g.method).toBe("none");
+    expect(g.bands).toEqual([]);
+    expect(g.lowestTwo).toBeNull();
+    expect(g.weightFactor).toBe(1);
+    expect(whoGains([], FIFTHS, 1.25)).toBeNull();
+  });
+
+  it("grades a share of the benefit against the share of the people as TAG A4.2 does", () => {
+    expect(grade(100, 0.3, 0.2)).toBe(3);
+    expect(grade(100, 0.22, 0.2)).toBe(2);
+    expect(grade(100, 0.1, 0.2)).toBe(1);
+    expect(grade(0, 0.3, 0.2)).toBe(0);
+    expect(grade(-100, 0.3, 0.2)).toBe(-3);
+    expect(grade(-100, 0.1, 0.2)).toBe(-1);
+  });
+
+  it("keeps the equity weights out of the ENPV and the tornado, and off by default", () => {
+    expect(POLICY.has(EQUITY_COUNT)).toBe(true);
+    expect(libraryValue(EQUITY_COUNT)).toEqual([0, 0, 1]);
+    expect(libraryValue(EQUITY_ELASTICITY)).toEqual([1, 1.25, 1.5]);
+    const l = line({ userDay: 1000 });
+    const off = appraise(input([l]), 20);
+    const on = appraise(input([l], { ...PREFS, [EQUITY_COUNT]: 1, [EQUITY_ELASTICITY]: 1.5 }), 20);
+    const total = (a: typeof off) => a.rows.find((r) => r.id === "total")!;
+    expect(total(on).central.enpv).toBe(total(off).central.enpv);
+    expect(on.tornado.some((t) => t.name.startsWith("appraisal.equity."))).toBe(false);
+  });
+
+  it("shows the table, the lowest two bands and, when asked, the weighted ENPV beside the unweighted one", () => {
+    const costs = { estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8, perUsd: 0.9 };
+    const facts = { gdpPpp: null, gdpPppEu: null, grid: null, quintiles: { year: 2022, shares: FIFTHS } };
+    const props = {
+      costs,
+      benefits: { ...BENEFITS, gdpPerCapita: 10_000 },
+      fares: null,
+      facts,
+      demand: { ...DEMAND, zones: ZONES },
+      regions: REGIONS,
+      doc: null,
+      draws: 20,
+    };
+    const { unmount } = render(<AppraisalSection {...props} preferences={null} />);
+    const card = screen.getByRole("region", { name: "Who gains" });
+    expect(
+      within(card).getByText(/40 % of the users' benefit goes to the two lowest income bands/),
+    ).toBeTruthy();
+    expect(within(card).getByText("No income set")).toBeTruthy();
+    expect(within(card).queryByText("Equity weight")).toBeNull();
+    unmount();
+    render(<AppraisalSection {...props} preferences={{ values: { [EQUITY_COUNT]: 1 } }} />);
+    const on = screen.getByRole("region", { name: "Who gains" });
+    expect(within(on).getByText("Equity weight")).toBeTruthy();
+    expect(within(on).getByText(/^With equity weights \(Green Book, elasticity 1\.25\)/)).toBeTruthy();
+  });
+
+  it("asks for a new demand run when the run does not split the benefit by zone", () => {
+    render(
+      <AppraisalSection
+        costs={{ estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8 }}
+        benefits={BENEFITS}
+        fares={null}
+        demand={DEMAND}
+        preferences={null}
+        doc={null}
+        draws={20}
+      />,
+    );
+    expect(screen.getByText(/Run the demand model again to see who gains/)).toBeTruthy();
   });
 });

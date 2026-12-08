@@ -784,6 +784,47 @@ export const economicsKo = {
   "apr.group.health": "걷기의 건강 편익과 잃는 유류세",
   "apr.choice.health.0": "제외",
   "apr.choice.health.1": "포함",
+  "apr.gains.title": "누가 이득을 보는가",
+  "apr.gains.note":
+    "수요 계산의 이용자 편익을 통행이 시작되는 존(집에서 출발하는 통행은 집)의 소득별로 나눕니다. 존의 소득은 GIS 탭에서 설정한, 그 존을 둘러싼 지역의 1인당 GDP를 국가 값과 비교한 것입니다. 조사로 얻은 가구 소득이 아니라 모두의 생산의 평균입니다.",
+  "apr.gains.national":
+    "구간은 국가 소득 5분위(세계은행)입니다. 각 존은 평균 소득이 자기 소득에 가장 가까운 분위에 들어갑니다.",
+  "apr.gains.area":
+    "국가 소득 5분위를 알 수 없으므로, 구간은 사업 지역 인구의 5분위이며 소득이 낮은 순입니다.",
+  "apr.gains.none":
+    "1인당 GDP가 설정된 지역에 있는 존이 없습니다. 이용자 편익을 소득별로 나누려면 GIS 탭에서 지역의 1인당 GDP를 설정하세요.",
+  "apr.gains.noZones":
+    "이 수요 계산은 이용자 편익을 존별로 나누지 않습니다. 누가 이득을 보는지 보려면 수요 모형을 다시 실행하세요.",
+  "apr.gains.lowestTwo":
+    "이용자 편익의 {share}가 소득이 가장 낮은 두 구간으로 가며, 이 구간에 인구의 {people}가 삽니다.",
+  "apr.gains.col.band": "소득 구간",
+  "apr.gains.col.income": "국가 대비 1인당 GDP",
+  "apr.gains.col.people": "인구 비중",
+  "apr.gains.col.benefit": "평일 하루 이용자 편익",
+  "apr.gains.col.benefitShare": "편익 비중",
+  "apr.gains.col.score": "편익 비중 ÷ 인구 비중",
+  "apr.gains.col.grade": "TAG 등급",
+  "apr.gains.col.weight": "형평성 가중치",
+  "apr.gains.unknown": "소득 미설정",
+  "apr.gains.band.1": "최저",
+  "apr.gains.band.2": "둘째",
+  "apr.gains.band.3": "중간",
+  "apr.gains.band.4": "넷째",
+  "apr.gains.band.5": "최고",
+  "apr.gains.grade.3": "크게 유리",
+  "apr.gains.grade.2": "보통 유리",
+  "apr.gains.grade.1": "약간 유리",
+  "apr.gains.grade.0": "중립",
+  "apr.gains.grade.-1": "약간 불리",
+  "apr.gains.grade.-2": "보통 불리",
+  "apr.gains.grade.-3": "크게 불리",
+  "apr.gains.gradeNote":
+    "TAG A4.2 등급: 구간의 편익 비중을 인구 비중과 비교합니다. 차이가 5%p 이내면 비슷한 것으로 봅니다.",
+  "apr.gains.weighted":
+    "형평성 가중치 적용 시(Green Book, 탄력성 {e}): ENPV {weighted}, 가중치 없는 {enpv}와 나란히 표시. 가중치는 이용자 편익에 {factor}를 곱합니다. 소득이 없는 존은 가중치 1을 유지합니다.",
+  "apr.group.equity": "누가 이득을 보는가",
+  "apr.choice.equity.0": "포함하지 않음",
+  "apr.choice.equity.1": "결과 옆에 표시",
   "apr.perLitreUnit": "리터당 {currency}",
   "apr.healthOff": "사용 안 함: 건강 편익을 제외함",
   "apr.mortalityFactor": "× {factor}(국가의 성인 사망률을 영국과 비교)",

@@ -26,6 +26,7 @@ export const PARAMS = (data as unknown as { params: Record<string, AppraisalPara
 
 /** Values the project decides: the Monte Carlo run keeps them at the project's value. */
 export const POLICY = new Set([
+  "appraisal.equity.count",
   "appraisal.build_years",
   "appraisal.period_years",
   "appraisal.discount.financial",
@@ -1520,6 +1521,8 @@ function tornadoNames(
     // The health benefit needs a demand run; the fuel tax is a transfer and does not move the ENPV.
     if (key.startsWith("appraisal.health.") && !withDemand) continue;
     if (key.startsWith("appraisal.fuel_tax.")) continue;
+    // The equity weights are shown beside the ENPV, never in it (#306).
+    if (key.startsWith("appraisal.equity.")) continue;
     // The previous modes count with riders and a region: only that region's shares, and the speeds only for the
     // time saving from them. Fares saved are shown, not counted.
     if (key.startsWith("appraisal.prev.")) {
@@ -1990,6 +1993,10 @@ export function appraisalSettingGroups(
     {
       title: "apr.group.health",
       keys: [HEALTH_COUNT, ...Object.values(HEALTH), FUEL_DUTY, FUEL_PER_KM],
+    },
+    {
+      title: "apr.group.equity",
+      keys: ["appraisal.equity.count", "appraisal.equity.elasticity"],
     },
     {
       title: "apr.group.transfer",

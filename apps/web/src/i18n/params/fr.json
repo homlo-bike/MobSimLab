@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Déplacements par jour par marcheur (deux pour un aller-retour)",
     "appraisal.health.vsl": "Valeur d'une vie statistique dans l'UE, pour le bénéfice santé",
     "appraisal.fuel_tax.duty": "Taxe sur les carburants par litre que l'État perd quand les trajets en voiture changent de mode (0 : non comptée)",
-    "appraisal.fuel_tax.litres_per_km": "Carburant consommé par une voiture par km, pour la taxe sur les carburants perdue"
+    "appraisal.fuel_tax.litres_per_km": "Carburant consommé par une voiture par km, pour la taxe sur les carburants perdue",
+    "appraisal.equity.count": "Pondérations d'équité du bénéfice des usagers : 1 affichées à côté des résultats non pondérés, 0 non comptées",
+    "appraisal.equity.elasticity": "Élasticité de l'utilité marginale du revenu dans les pondérations d'équité"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

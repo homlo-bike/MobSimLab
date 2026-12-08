@@ -832,6 +832,47 @@ export const economicsFr = {
   "apr.group.health": "Santé par la marche et taxe sur les carburants perdue",
   "apr.choice.health.0": "Non compté",
   "apr.choice.health.1": "Compté",
+  "apr.gains.title": "Qui y gagne",
+  "apr.gains.note":
+    "Le bénéfice des usagers du calcul de la demande selon le revenu de la zone où commencent les déplacements (le domicile, pour les déplacements depuis le domicile). Le revenu d'une zone est le PIB par habitant de la région qui l'entoure, saisi dans l'onglet SIG, rapporté à celui du pays : une moyenne de la production de tous, pas un revenu des ménages issu d'enquêtes.",
+  "apr.gains.national":
+    "Les tranches sont les quintiles de revenu du pays (Banque mondiale) : chaque zone va au quintile dont le revenu moyen est le plus proche du sien.",
+  "apr.gains.area":
+    "Les quintiles de revenu du pays ne sont pas connus : les tranches sont donc des cinquièmes de la population de la zone du projet, du revenu le plus bas au plus haut.",
+  "apr.gains.none":
+    "Aucune zone ne se trouve dans une région avec un PIB par habitant. Saisissez le PIB par habitant des régions dans l'onglet SIG pour répartir le bénéfice des usagers par revenu.",
+  "apr.gains.noZones":
+    "Ce calcul de la demande ne répartit pas le bénéfice des usagers par zone. Relancez le modèle de demande pour voir qui y gagne.",
+  "apr.gains.lowestTwo":
+    "{share} du bénéfice des usagers va aux deux tranches de revenu les plus basses, qui comptent {people} de la population.",
+  "apr.gains.col.band": "Tranche de revenu",
+  "apr.gains.col.income": "PIB par habitant rapporté à celui du pays",
+  "apr.gains.col.people": "Part de la population",
+  "apr.gains.col.benefit": "Bénéfice des usagers par jour ouvré",
+  "apr.gains.col.benefitShare": "Part du bénéfice",
+  "apr.gains.col.score": "Part du bénéfice ÷ part de la population",
+  "apr.gains.col.grade": "Note TAG",
+  "apr.gains.col.weight": "Pondération d'équité",
+  "apr.gains.unknown": "Aucun revenu saisi",
+  "apr.gains.band.1": "La plus basse",
+  "apr.gains.band.2": "Deuxième",
+  "apr.gains.band.3": "Médiane",
+  "apr.gains.band.4": "Quatrième",
+  "apr.gains.band.5": "La plus haute",
+  "apr.gains.grade.3": "Fortement favorable",
+  "apr.gains.grade.2": "Modérément favorable",
+  "apr.gains.grade.1": "Légèrement favorable",
+  "apr.gains.grade.0": "Neutre",
+  "apr.gains.grade.-1": "Légèrement défavorable",
+  "apr.gains.grade.-2": "Modérément défavorable",
+  "apr.gains.grade.-3": "Fortement défavorable",
+  "apr.gains.gradeNote":
+    "Note TAG A4.2 : la part d'une tranche dans le bénéfice face à sa part de la population ; un écart de 5 points au plus compte comme équivalent.",
+  "apr.gains.weighted":
+    "Avec pondérations d'équité (Green Book, élasticité {e}) : VANE {weighted}, à côté de {enpv} sans elles. Les pondérations multiplient le bénéfice des usagers par {factor} ; les zones sans revenu gardent un poids de 1.",
+  "apr.group.equity": "Qui y gagne",
+  "apr.choice.equity.0": "Non comptées",
+  "apr.choice.equity.1": "Affichées à côté des résultats",
   "apr.perLitreUnit": "{currency} par litre",
   "apr.healthOff": "non utilisé : le bénéfice santé n'est pas compté",
   "apr.mortalityFactor": "× {factor} pour la mortalité adulte du pays par rapport à celle du Royaume-Uni",

@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Podróże dziennie na osobę chodzącą (dwie dla tam i z powrotem)",
     "appraisal.health.vsl": "Wartość życia statystycznego w UE, dla korzyści zdrowotnej",
     "appraisal.fuel_tax.duty": "Akcyza paliwowa za litr tracona przez państwo, gdy podróże autem się przenoszą (0: nieliczona)",
-    "appraisal.fuel_tax.litres_per_km": "Paliwo zużywane przez samochód na km, dla utraconej akcyzy"
+    "appraisal.fuel_tax.litres_per_km": "Paliwo zużywane przez samochód na km, dla utraconej akcyzy",
+    "appraisal.equity.count": "Wagi sprawiedliwości dla korzyści użytkowników: 1 pokazane obok wyników bez wag, 0 pominięte",
+    "appraisal.equity.elasticity": "Elastyczność krańcowej użyteczności dochodu w wagach sprawiedliwości"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

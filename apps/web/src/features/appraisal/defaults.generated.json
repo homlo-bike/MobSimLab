@@ -2035,6 +2035,28 @@
      0.1
     ]
    }
+  },
+  "appraisal.equity.count": {
+   "label": "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out",
+   "unit": "category",
+   "values": {
+    "*": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "appraisal.equity.elasticity": {
+   "label": "Elasticity of marginal utility of income in the equity weights",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     1,
+     1.25,
+     1.5
+    ]
+   }
   }
  }
 }

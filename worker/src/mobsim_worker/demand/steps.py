@@ -306,7 +306,8 @@ class Gain:
     ``transit_money`` that time at the purpose's value of time, for the time saving by previous mode.
     ``transit_walk_min`` is the minutes the public transport trips walk to, between and from the stops, and
     ``car_walk_min`` the part of it walked by the trips that would go by car without public transport, for
-    the health benefit of walking (#305).
+    the health benefit of walking (#305). ``money_by_home`` is ``money`` split by the zone where the trips
+    are produced (the home for home-based trips), for who gains (#306); None when not asked for.
     """
 
     money: float
@@ -320,12 +321,22 @@ class Gain:
     transit_money: float = 0.0
     transit_walk_min: float = 0.0
     car_walk_min: float = 0.0
+    money_by_home: Floats | None = None
 
 
-def gain(purpose: str, sk: Skims, m: Money, v: Values, ch: Choice, trips: Callable[[Floats], Floats]) -> Gain:
+def gain(
+    purpose: str,
+    sk: Skims,
+    m: Money,
+    v: Values,
+    ch: Choice,
+    trips: Callable[[Floats], Floats],
+    home: Callable[[Floats], Floats] | None = None,
+) -> Gain:
     """The appraisal's user benefit of one purpose: the same trips chosen again without public transport.
 
-    ``trips`` turns a share of the purpose's production–attraction matrix into origin–destination trips.
+    ``trips`` turns a share of the purpose's production–attraction matrix into origin–destination trips, and
+    ``home``, given, into the trips produced in each zone.
     """
     b = v[f"demand.mode.ivt.{purpose}"]
     zero = Gain(0.0, 0.0, 0.0, 0.0, 0.0)
@@ -361,6 +372,7 @@ def gain(purpose: str, sk: Skims, m: Money, v: Values, ch: Choice, trips: Callab
         transit_money=transit_min * m.vot_per_min[purpose],
         transit_walk_min=float((transit * walk).sum()),
         car_walk_min=float((np.maximum(car_without - car_with, 0.0) * walk).sum()),
+        money_by_home=None if home is None else home(per_trip_min) * m.vot_per_min[purpose],
     )
 
 

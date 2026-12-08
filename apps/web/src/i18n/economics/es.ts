@@ -826,6 +826,47 @@ export const economicsEs = {
   "apr.group.health": "Salud por caminar e impuesto sobre el combustible perdido",
   "apr.choice.health.0": "No se cuenta",
   "apr.choice.health.1": "Se cuenta",
+  "apr.gains.title": "Quién gana",
+  "apr.gains.note":
+    "El beneficio de los usuarios del cálculo de demanda según el ingreso de la zona donde empiezan los viajes (el hogar, en los viajes desde casa). El ingreso de una zona es el PIB por habitante de la región que la rodea, fijado en la pestaña SIG, frente al del país: un promedio de la producción de todos, no el ingreso de los hogares según encuestas.",
+  "apr.gains.national":
+    "Los tramos son los quintiles de ingreso del país (Banco Mundial): cada zona va al quintil cuyo ingreso medio está más cerca del suyo.",
+  "apr.gains.area":
+    "No se conocen los quintiles de ingreso del país, así que los tramos son quintos de la población del área del proyecto, de menor a mayor ingreso.",
+  "apr.gains.none":
+    "Ninguna zona está en una región con PIB por habitante. Fije el PIB por habitante de las regiones en la pestaña SIG para repartir el beneficio de los usuarios por ingreso.",
+  "apr.gains.noZones":
+    "Este cálculo de demanda no reparte el beneficio de los usuarios por zona. Vuelva a ejecutar el modelo de demanda para ver quién gana.",
+  "apr.gains.lowestTwo":
+    "El {share} del beneficio de los usuarios va a los dos tramos de ingreso más bajos, donde vive el {people} de la población.",
+  "apr.gains.col.band": "Tramo de ingreso",
+  "apr.gains.col.income": "PIB por habitante frente al del país",
+  "apr.gains.col.people": "Parte de la población",
+  "apr.gains.col.benefit": "Beneficio de los usuarios por día laborable",
+  "apr.gains.col.benefitShare": "Parte del beneficio",
+  "apr.gains.col.score": "Parte del beneficio ÷ parte de la población",
+  "apr.gains.col.grade": "Calificación TAG",
+  "apr.gains.col.weight": "Ponderación de equidad",
+  "apr.gains.unknown": "Sin ingreso fijado",
+  "apr.gains.band.1": "Más bajo",
+  "apr.gains.band.2": "Segundo",
+  "apr.gains.band.3": "Medio",
+  "apr.gains.band.4": "Cuarto",
+  "apr.gains.band.5": "Más alto",
+  "apr.gains.grade.3": "Muy favorable",
+  "apr.gains.grade.2": "Moderadamente favorable",
+  "apr.gains.grade.1": "Ligeramente favorable",
+  "apr.gains.grade.0": "Neutral",
+  "apr.gains.grade.-1": "Ligeramente desfavorable",
+  "apr.gains.grade.-2": "Moderadamente desfavorable",
+  "apr.gains.grade.-3": "Muy desfavorable",
+  "apr.gains.gradeNote":
+    "Calificación TAG A4.2: la parte de un tramo en el beneficio frente a su parte de la población; hasta 5 puntos de diferencia cuenta como en línea.",
+  "apr.gains.weighted":
+    "Con ponderaciones de equidad (Green Book, elasticidad {e}): VANE {weighted}, junto a {enpv} sin ellas. Las ponderaciones multiplican el beneficio de los usuarios por {factor}; las zonas sin ingreso mantienen un peso de 1.",
+  "apr.group.equity": "Quién gana",
+  "apr.choice.equity.0": "No se cuentan",
+  "apr.choice.equity.1": "Junto a los resultados",
   "apr.perLitreUnit": "{currency} por litro",
   "apr.healthOff": "no se usa: el beneficio de salud no se cuenta",
   "apr.mortalityFactor": "× {factor} por la mortalidad adulta del país frente a la del Reino Unido",

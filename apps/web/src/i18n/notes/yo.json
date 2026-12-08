@@ -347,7 +347,8 @@
     "cdd1449a": "àbá ọ̀nà",
     "292f4b43": "àfarawé ọ̀nà: ibi ìsọdá aláṣẹ",
     "645d7843": "ìgbéléwọ̀n: àǹfààní ìlera",
-    "02807b7f": "ìgbéléwọ̀n: owó-orí epo tí ó sọnù"
+    "02807b7f": "ìgbéléwọ̀n: owó-orí epo tí ó sọnù",
+    "26f0b2fe": "ìgbéléwọ̀n: ta ni ó jàǹfààní"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) rò pé 90 % ìrìn-àjò ẹsẹ̀ jẹ́ apá kan ìrìn-àjò lílọ àti bíbọ̀, nítorí náà ènìyàn 45 + 10 = 55 ni ó ń ṣe ìrìn-àjò 100, 1.82 fún ẹnìkọ̀ọ̀kan. Ìrìn-àjò díẹ̀ fún ènìyàn kan ń pín rírìn kan náà sí ènìyàn púpọ̀ sí i, ẹnìkọ̀ọ̀kan jìnnà sí òkè.",
     "ea59db24": "Ìwé ìtọ́sọ́nà owó òde ìrìnnà (2019, àfikún A) lo iye OECD (2012) fún EU27: US$ mílíọ̀nù 3.6 ní iye owó 2005, láàrin mílíọ̀nù 1.8 sí 5.4, èyí tí HEAT náà ń lò. A gbé e dé 2023 pẹ̀lú adínkù GDP ti Amẹ́ríkà (116.1 ÷ 77.4). Ìgbéléwọ̀n gbé e lọ sí orílẹ̀-èdè iṣẹ́ akanṣe pẹ̀lú ìrọ̀rùn owó-wíwọlé ti iye owó jàǹbá; iye tiyín fúnra yín rọ́pò méjèèjì.",
     "fb0130d6": "Kò sí orísun ṣíṣí kankan tí ó fún ni ní owó-orí epo ti gbogbo orílẹ̀-èdè, nítorí náà ó jẹ́ 0 títí tí ẹ ó fi tẹ owó-orí orílẹ̀-èdè yín fún lítà kan sí. Ìyípadà owó ni, kì í ṣe àdánù fún àwùjọ: kò yí ENPV padà, a sì ń kà á sí iye owó fún ìnáwó ìjọba nínú ìpín àǹfààní sí iye owó àpapọ̀ ìjọba.",
-    "3b9e5ce2": "Ọkọ̀ àpapọ̀ ń tú kg 0.167 CO2e jáde fún kìlómítà kan láti inú páìpù èéfín (DESNZ 2024), lítà kan pẹtiróòlù tàbí díẹ́sẹ̀lì sì tó kg 2.1 sí 2.5, nítorí náà nǹkan bí lítà 0.07 fún kìlómítà kan. Àwọn ọkọ̀ àtijọ́ àti ojú-ọ̀nà tí ó kún ń jó jù bẹ́ẹ̀ lọ."
+    "3b9e5ce2": "Ọkọ̀ àpapọ̀ ń tú kg 0.167 CO2e jáde fún kìlómítà kan láti inú páìpù èéfín (DESNZ 2024), lítà kan pẹtiróòlù tàbí díẹ́sẹ̀lì sì tó kg 2.1 sí 2.5, nítorí náà nǹkan bí lítà 0.07 fún kìlómítà kan. Àwọn ọkọ̀ àtijọ́ àti ojú-ọ̀nà tí ó kún ń jó jù bẹ́ẹ̀ lọ.",
+    "eede947a": "Owó kan náà níye lórí jù fún ìdílé tí ó tòṣì jù. Green Book gbà láti wọn àǹfààní gẹ́gẹ́ bí owó-wíwọlé àwọn tí ó gbà á, ó sì ní kí a fi àbájáde oníwọ̀n hàn lẹ́gbẹ̀ẹ́ àwọn aláìní ìwọ̀n, kì í ṣe ní ipò wọn. Ó wà ní pípa ní àìyípadà; ìpinnu yín ni — kò yí padà nínú ìṣirò Monte Carlo.",
+    "86649419": "Green Book (2026) ń wọn àǹfààní ẹgbẹ́ kan pẹ̀lú (owó-wíwọlé àárín orílẹ̀-èdè ÷ ti ẹgbẹ́ náà) sí agbára 1.25. Àtúnyẹ̀wò ìwọ̀n ẹ̀dínwó rẹ̀ dámọ̀ràn 1.25: èrò àwọn amòye súnmọ́ 1, ẹ̀rí ìwádìí Britain sì súnmọ́ 1.5, èyí tí ó jẹ́ iye kékeré àti gíga."
   }
 }

@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "ለእያንዳንዱ እግረኛ በቀን ጉዞዎች (ለመሄድና ለመመለስ ሁለት)",
     "appraisal.health.vsl": "በአውሮፓ ኅብረት የስታቲስቲክስ ሕይወት ዋጋ፣ ለጤና ጥቅም",
     "appraisal.fuel_tax.duty": "የመኪና ጉዞዎች ሲቀየሩ መንግሥት በሊትር የሚያጣው የነዳጅ ታክስ (0፦ አልተቆጠረም)",
-    "appraisal.fuel_tax.litres_per_km": "መኪና በኪሎ ሜትር የሚያቃጥለው ነዳጅ፣ ለጠፋው ታክስ"
+    "appraisal.fuel_tax.litres_per_km": "መኪና በኪሎ ሜትር የሚያቃጥለው ነዳጅ፣ ለጠፋው ታክስ",
+    "appraisal.equity.count": "በተጠቃሚዎች ጥቅም ላይ የፍትሐዊነት ክብደቶች፦ 1 ክብደት ከሌላቸው ውጤቶች ጎን ይታያል፣ 0 አልተቆጠረም",
+    "appraisal.equity.elasticity": "በፍትሐዊነት ክብደቶች ውስጥ የገቢ ኅዳግ ጠቀሜታ ተለዋዋጭነት"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

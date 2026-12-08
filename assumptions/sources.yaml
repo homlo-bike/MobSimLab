@@ -1316,6 +1316,24 @@
   retrieved: 2026-11-30
   checked_via: direct
 
+- id: uk-green-book-2026
+  title: "The Green Book (2026), HM Treasury: distributional analysis, distributional weighting: welfare weight of a group = (median equivalised income of the national population ÷ that of the group) ^ 1.25, weighted estimates shown alongside unweighted ones; Green Book Discount Rate Review: Technical Annexes, 8.5.28–8.5.29 (μ = 1.25, the UK empirical synthesis favours about 1.5, expert recommendations centre closer to 1)"
+  publisher: HM Treasury
+  url: https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: uk-tag-a4-2-2024
+  title: "TAG unit A4.2 Distributional Impact Appraisal (May 2024): table 5, grading of distributional impacts by a group's share of the impact against its share of the population; 3.4.9, 5 % as a guide to a significant difference; analysis by income quintile"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/tag-unit-a4-2-distributional-impact-appraisal
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
 - id: uk-tag-a1-1-2025
   title: "TAG unit A1.1 Cost-Benefit Analysis (May 2025): section 2.3, appraisal period ending 60 years after scheme opening"
   publisher: Department for Transport

@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Safari kwa siku kwa kila mtembeaji (mbili kwa kwenda na kurudi)",
     "appraisal.health.vsl": "Thamani ya maisha ya kitakwimu katika EU, kwa faida ya afya",
     "appraisal.fuel_tax.duty": "Kodi ya mafuta kwa lita ambayo serikali inapoteza safari za magari zinapohama (0: haihesabiwi)",
-    "appraisal.fuel_tax.litres_per_km": "Mafuta ambayo gari hutumia kwa kilomita, kwa kodi inayopotea"
+    "appraisal.fuel_tax.litres_per_km": "Mafuta ambayo gari hutumia kwa kilomita, kwa kodi inayopotea",
+    "appraisal.equity.count": "Uzito wa usawa kwenye faida ya watumiaji: 1 inaonyeshwa kando ya matokeo yasiyo na uzito, 0 haihesabiwi",
+    "appraisal.equity.elasticity": "Unyumbufu wa manufaa ya ziada ya kipato katika uzito wa usawa"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

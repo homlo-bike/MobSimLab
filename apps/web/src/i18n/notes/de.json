@@ -347,7 +347,8 @@
     "cdd1449a": "Linienvorschläge",
     "292f4b43": "Straßensimulation: Vorrang-Übergänge",
     "645d7843": "Bewertung: Gesundheitsnutzen",
-    "02807b7f": "Bewertung: entgangene Mineralölsteuer"
+    "02807b7f": "Bewertung: entgangene Mineralölsteuer",
+    "26f0b2fe": "Bewertung: wer profitiert"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) nimmt an, dass 90 % der Fußwege Teil eines Hin- und Rückwegs sind; 100 Wege werden also von 45 + 10 = 55 Personen gemacht, 1,82 Wege je Person. Weniger Wege je Person verteilen dasselbe Gehen auf mehr Personen, jede weiter von der Obergrenze entfernt.",
     "ea59db24": "Das Handbuch der externen Kosten des Verkehrs (2019, Anhang A) nutzt den OECD-Wert (2012) für die EU27: 3,6 Mio. US$ in Preisen von 2005, Spanne 1,8 bis 5,4 Mio., den auch HEAT verwendet. Mit dem US-BIP-Deflator auf 2023 hochgerechnet (116,1 ÷ 77,4). Die Bewertung überträgt ihn mit der Einkommenselastizität der Unfallkosten auf das Land des Projekts; ein eigener Wert ersetzt beides.",
     "fb0130d6": "Keine offene Quelle nennt die Mineralölsteuer für jedes Land, daher ist sie 0, bis Sie die Steuer Ihres Landes je Liter eingeben. Sie ist eine Umverteilung, kein Verlust für die Gesellschaft: Sie ändert den ENPV nicht und zählt als Kosten für den öffentlichen Haushalt im Verhältnis des Nutzens zu den Nettokosten für den Staat.",
-    "3b9e5ce2": "Ein durchschnittlicher Pkw stößt am Auspuff 0,167 kg CO2e je km aus (DESNZ 2024), ein Liter Benzin oder Diesel etwa 2,1 bis 2,5 kg, also etwa 0,07 Liter je km. Ältere Autos und verstopfte Straßen verbrauchen mehr."
+    "3b9e5ce2": "Ein durchschnittlicher Pkw stößt am Auspuff 0,167 kg CO2e je km aus (DESNZ 2024), ein Liter Benzin oder Diesel etwa 2,1 bis 2,5 kg, also etwa 0,07 Liter je km. Ältere Autos und verstopfte Straßen verbrauchen mehr.",
+    "eede947a": "Ein Geldbetrag ist einem ärmeren Haushalt mehr wert. Das Green Book erlaubt, Nutzen nach dem Einkommen der Empfänger zu gewichten, und verlangt, die gewichteten Ergebnisse neben den ungewichteten zu zeigen, nie an ihrer Stelle. Standardmäßig aus; Ihre Entscheidung — im Monte-Carlo-Lauf festgehalten.",
+    "86649419": "Das Green Book (2026) gewichtet den Nutzen einer Gruppe mit (Medianeinkommen des Landes ÷ dem der Gruppe) hoch 1,25. Seine Überprüfung des Diskontsatzes empfiehlt 1,25: Fachleute liegen um 1, die britische Empirie um 1,5; das ergibt den niedrigen und den hohen Wert."
   }
 }

@@ -347,7 +347,8 @@
     "cdd1449a": "propositions de lignes",
     "292f4b43": "simulation routière : passages prioritaires",
     "645d7843": "évaluation : bénéfice santé",
-    "02807b7f": "évaluation : taxe sur les carburants perdue"
+    "02807b7f": "évaluation : taxe sur les carburants perdue",
+    "26f0b2fe": "évaluation : qui y gagne"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) suppose que 90 % des trajets à pied font partie d'un aller-retour : 100 trajets sont faits par 45 + 10 = 55 personnes, soit 1,82 trajet chacune. Moins de trajets par personne répartissent la même marche sur plus de personnes, chacune plus loin du plafond.",
     "ea59db24": "Le Manuel des coûts externes des transports (2019, annexe A) utilise la valeur de l'OCDE (2012) pour l'UE27 : 3,6 millions US$ aux prix de 2005, fourchette de 1,8 à 5,4 millions, que HEAT utilise aussi. Portée à 2023 avec le déflateur du PIB américain (116,1 ÷ 77,4). L'évaluation la transfère au pays du projet avec l'élasticité-revenu du coût des accidents ; une valeur à vous remplace les deux.",
     "fb0130d6": "Aucune source ouverte ne donne la taxe sur les carburants de chaque pays ; elle vaut donc 0 tant que vous n'entrez pas celle de votre pays par litre. C'est un transfert, pas une perte pour la société : elle ne change pas la VANE et compte comme un coût pour le budget public dans le ratio des bénéfices au coût net pour l'État.",
-    "3b9e5ce2": "Une voiture moyenne émet 0,167 kg CO2e par km à l'échappement (DESNZ 2024) et un litre d'essence ou de gazole environ 2,1 à 2,5 kg, soit environ 0,07 litre par km. Les voitures plus anciennes et les rues encombrées consomment davantage."
+    "3b9e5ce2": "Une voiture moyenne émet 0,167 kg CO2e par km à l'échappement (DESNZ 2024) et un litre d'essence ou de gazole environ 2,1 à 2,5 kg, soit environ 0,07 litre par km. Les voitures plus anciennes et les rues encombrées consomment davantage.",
+    "eede947a": "Une même somme vaut davantage pour un ménage plus pauvre. Le Green Book permet de pondérer les bénéfices selon le revenu de ceux qui les reçoivent, et demande d'afficher les résultats pondérés à côté des résultats non pondérés, jamais à leur place. Désactivé par défaut ; votre choix — fixe dans le calcul de Monte-Carlo.",
+    "86649419": "Le Green Book (2026) pondère le bénéfice d'un groupe par (revenu médian national ÷ celui du groupe) à la puissance 1,25. Sa révision du taux d'actualisation recommande 1,25 : les avis d'experts se situent vers 1 et les données empiriques britanniques vers 1,5, ce qui donne les valeurs basse et haute."
   }
 }

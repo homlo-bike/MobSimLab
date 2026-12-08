@@ -347,7 +347,8 @@
     "cdd1449a": "yo'nalish takliflari",
     "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari",
     "645d7843": "baholash: salomatlik foydasi",
-    "02807b7f": "baholash: yo'qotilgan yoqilg'i aksizi"
+    "02807b7f": "baholash: yo'qotilgan yoqilg'i aksizi",
+    "26f0b2fe": "baholash: kim yutadi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1257,6 +1258,8 @@
     "78762836": "TAG A4.1 (3.2.7) piyoda safarlarning 90 % i borib-kelishning bir qismi deb hisoblaydi, shuning uchun 100 safarni 45 + 10 = 55 kishi qiladi, har biri 1,82 tadan. Kishiga kamroq safar o'sha piyoda yurishni ko'proq odamga taqsimlaydi, har biri chegaradan uzoqroq.",
     "ea59db24": "Transportning tashqi xarajatlari qo'llanmasi (2019, A ilova) YeI27 uchun OECD (2012) qiymatini qo'llaydi: 2005 yil narxlarida 3,6 mln US$, oraliq 1,8–5,4 mln, uni HEAT ham qo'llaydi. AQSh YaIM deflyatori bilan (116,1 ÷ 77,4) 2023 yilga keltirildi. Baholash uni baxtsiz hodisalar xarajatining daromad elastikligi bilan loyiha mamlakatiga o'tkazadi; o'z qiymatingiz ikkalasining o'rnini bosadi.",
     "fb0130d6": "Hech bir ochiq manba har bir mamlakatning yoqilg'i aksizini bermaydi, shuning uchun mamlakatingizning litriga aksizini kiritmaguningizcha u 0. Bu transfert, jamiyat uchun yo'qotish emas: ENPV ni o'zgartirmaydi va foydaning davlat sof xarajatiga nisbatida davlat byudjeti xarajati sifatida hisoblanadi.",
-    "3b9e5ce2": "O'rtacha avtomobil chiqindi quvuridan km ga 0,167 kg CO2e chiqaradi (DESNZ 2024), bir litr benzin yoki dizel esa taxminan 2,1–2,5 kg, ya'ni km ga taxminan 0,07 litr. Eski mashinalar va tirband ko'chalar ko'proq yoqadi."
+    "3b9e5ce2": "O'rtacha avtomobil chiqindi quvuridan km ga 0,167 kg CO2e chiqaradi (DESNZ 2024), bir litr benzin yoki dizel esa taxminan 2,1–2,5 kg, ya'ni km ga taxminan 0,07 litr. Eski mashinalar va tirband ko'chalar ko'proq yoqadi.",
+    "eede947a": "Bir xil pul kambag‘alroq uy xo‘jaligi uchun qimmatroq. Green Book foydalarni ularni oluvchilarning daromadi bo‘yicha vaznlashga ruxsat beradi va vaznlangan natijalarni vaznsizlar o‘rniga emas, yonida ko‘rsatishni talab qiladi. Odatda o‘chiq; sizning tanlovingiz — Monte-Karlo hisobida o‘zgarmaydi.",
+    "86649419": "Green Book (2026) guruh foydasini (mamlakat median daromadi ÷ guruhniki) 1,25 darajasi bilan vaznlaydi. Uning diskont stavkasi sharhi 1,25 ni tavsiya qiladi: mutaxassislar fikri 1 atrofida, Buyuk Britaniya empirik dalillari 1,5 atrofida; bular past va yuqori qiymatni beradi."
   }
 }

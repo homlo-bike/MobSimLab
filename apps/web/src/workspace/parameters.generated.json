@@ -10582,6 +10582,34 @@
    }
   },
   {
+   "id": "appraisal.equity.count",
+   "label": "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.equity.elasticity",
+   "label": "Elasticity of marginal utility of income in the equity weights",
+   "group": "Appraisal",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     1.25,
+     1.5
+    ]
+   }
+  },
+  {
    "id": "noise.receiver_height_m",
    "label": "Receiver height above ground",
    "group": "Noise",

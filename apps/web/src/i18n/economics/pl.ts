@@ -830,6 +830,47 @@ export const economicsPl = {
   "apr.group.health": "Zdrowie dzięki chodzeniu i utracona akcyza paliwowa",
   "apr.choice.health.0": "Pominięte",
   "apr.choice.health.1": "Liczone",
+  "apr.gains.title": "Kto zyskuje",
+  "apr.gains.note":
+    "Korzyść użytkowników z obliczenia popytu według dochodu strefy, w której zaczynają się podróże (dom, przy podróżach z domu). Dochód strefy to PKB na mieszkańca regionu, który ją obejmuje, ustawiony w karcie GIS, w porównaniu z krajowym: średnia produkcji wszystkich, nie dochód gospodarstw domowych z badań.",
+  "apr.gains.national":
+    "Grupy to kwintyle dochodowe kraju (Bank Światowy): każda strefa trafia do kwintyla, którego średni dochód jest najbliższy jej własnemu.",
+  "apr.gains.area":
+    "Kwintyle dochodowe kraju nie są znane, więc grupy to piąte części ludności obszaru projektu, od najniższego dochodu.",
+  "apr.gains.none":
+    "Żadna strefa nie leży w regionie z PKB na mieszkańca. Ustaw PKB na mieszkańca dla regionów w karcie GIS, aby podzielić korzyść użytkowników według dochodu.",
+  "apr.gains.noZones":
+    "To obliczenie popytu nie dzieli korzyści użytkowników na strefy. Uruchom model popytu ponownie, aby zobaczyć, kto zyskuje.",
+  "apr.gains.lowestTwo":
+    "{share} korzyści użytkowników trafia do dwóch najniższych grup dochodowych, w których mieszka {people} ludzi.",
+  "apr.gains.col.band": "Grupa dochodowa",
+  "apr.gains.col.income": "PKB na mieszkańca wobec krajowego",
+  "apr.gains.col.people": "Udział ludzi",
+  "apr.gains.col.benefit": "Korzyść użytkowników na dzień roboczy",
+  "apr.gains.col.benefitShare": "Udział w korzyści",
+  "apr.gains.col.score": "Udział w korzyści ÷ udział ludzi",
+  "apr.gains.col.grade": "Ocena TAG",
+  "apr.gains.col.weight": "Waga sprawiedliwości",
+  "apr.gains.unknown": "Bez ustawionego dochodu",
+  "apr.gains.band.1": "Najniższa",
+  "apr.gains.band.2": "Druga",
+  "apr.gains.band.3": "Środkowa",
+  "apr.gains.band.4": "Czwarta",
+  "apr.gains.band.5": "Najwyższa",
+  "apr.gains.grade.3": "Duży korzystny",
+  "apr.gains.grade.2": "Umiarkowany korzystny",
+  "apr.gains.grade.1": "Niewielki korzystny",
+  "apr.gains.grade.0": "Neutralny",
+  "apr.gains.grade.-1": "Niewielki niekorzystny",
+  "apr.gains.grade.-2": "Umiarkowany niekorzystny",
+  "apr.gains.grade.-3": "Duży niekorzystny",
+  "apr.gains.gradeNote":
+    "Ocena TAG A4.2: udział grupy w korzyści wobec jej udziału w ludności; różnica do 5 punktów liczy się jako zgodna.",
+  "apr.gains.weighted":
+    "Z wagami sprawiedliwości (Green Book, elastyczność {e}): ENPV {weighted}, obok {enpv} bez nich. Wagi mnożą korzyść użytkowników przez {factor}; strefy bez dochodu zachowują wagę 1.",
+  "apr.group.equity": "Kto zyskuje",
+  "apr.choice.equity.0": "Pominięte",
+  "apr.choice.equity.1": "Pokazane obok wyników",
   "apr.perLitreUnit": "{currency} za litr",
   "apr.healthOff": "nieużywane: korzyść zdrowotna jest pominięta",
   "apr.mortalityFactor": "× {factor} za umieralność dorosłych w kraju względem Wielkiej Brytanii",

@@ -5160,6 +5160,22 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.05 | 0.07 | 0.1 | educated-guess | unverified | [desnz-ghg-conversion-factors-2024-cars](#src-desnz-ghg-conversion-factors-2024-cars) | An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more. |
 
+### Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out
+
+`appraisal.equity.count` · unit: category · used by: appraisal: who gains
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 1 | documented | read | [uk-green-book-2026](#src-uk-green-book-2026), [uk-tag-a4-2-2024](#src-uk-tag-a4-2-2024) | A unit of money is worth more to a poorer household. The Green Book lets an appraisal weight benefits by the income of who gets them, and asks for the weighted results to be shown beside the unweighted ones, never in their place. Off by default; your choice — kept fixed in the Monte Carlo run. |
+
+### Elasticity of marginal utility of income in the equity weights
+
+`appraisal.equity.elasticity` · unit: ratio · used by: appraisal: who gains
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1.25 | 1.5 | documented | read | [uk-green-book-2026](#src-uk-green-book-2026) | The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power 1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical evidence near 1.5, which give the low and high. |
+
 ## Energy supply systems
 
 Vehicles list the supply systems they support (`supplySystems`); a section can only be run by a vehicle
@@ -5374,6 +5390,8 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-worldbank-sdr-2016"></a>`worldbank-sdr-2016` | [Discounting Costs and Benefits in Economic Analysis of World Bank Projects (OPSPQ technical note, 9 May 2016): a social discount rate of 6 % for client countries from 3 % growth per person, range 2–10 %](https://documents1.worldbank.org/curated/en/099610503022315638/pdf/IDU02e978a2a023f704c140bb1b082595e67e593.pdf) | free | © World Bank; not World Bank policy | 2026-11-16 | search-snippet |
 | <a id="src-adb-economic-analysis-2017"></a>`adb-economic-analysis-2017` | [Guidelines for the Economic Analysis of Projects (2017): a minimum economic internal rate of return of 9 %, 6 % for social sector projects](https://www.adb.org/documents/guidelines-economic-analysis-projects) | free | © Asian Development Bank, CC BY 3.0 IGO | 2026-11-30 | direct |
 | <a id="src-uk-green-book-discount-review-2026"></a>`uk-green-book-discount-review-2026` | [Green Book Discount Rate Review: HM Treasury response (updated 28 October 2026): 3.00 % for years 1 to 30, 2.50 % for years 31 to 75, 2.25 % for years 76 to 125](https://www.gov.uk/government/publications/green-book-discount-rate-review-2026/green-book-discount-rate-review-hm-treasury-response) | free | Open Government Licence v3.0 | 2026-11-30 | direct |
+| <a id="src-uk-green-book-2026"></a>`uk-green-book-2026` | [The Green Book (2026), HM Treasury: distributional analysis, distributional weighting: welfare weight of a group = (median equivalised income of the national population ÷ that of the group) ^ 1.25, weighted estimates shown alongside unweighted ones; Green Book Discount Rate Review: Technical Annexes, 8.5.28–8.5.29 (μ = 1.25, the UK empirical synthesis favours about 1.5, expert recommendations centre closer to 1)](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026) | free | Open Government Licence v3.0 | 2026-12-08 | direct |
+| <a id="src-uk-tag-a4-2-2024"></a>`uk-tag-a4-2-2024` | [TAG unit A4.2 Distributional Impact Appraisal (May 2024): table 5, grading of distributional impacts by a group's share of the impact against its share of the population; 3.4.9, 5 % as a guide to a significant difference; analysis by income quintile](https://www.gov.uk/government/publications/tag-unit-a4-2-distributional-impact-appraisal) | free | Open Government Licence v3.0 | 2026-12-08 | direct |
 | <a id="src-uk-tag-a1-1-2025"></a>`uk-tag-a1-1-2025` | [TAG unit A1.1 Cost-Benefit Analysis (May 2025): section 2.3, appraisal period ending 60 years after scheme opening](https://www.gov.uk/government/publications/webtag-tag-unit-a1-1-cost-benefit-analysis-may-2018) | free | Open Government Licence v3.0 | 2026-11-30 | direct |
 | <a id="src-uk-tag-a1-2-2025"></a>`uk-tag-a1-2-2025` | [TAG unit A1.2 Scheme Costs (May 2025): table 6, stages of scheme development; table 7, recommended optimism bias uplifts (rail 56 %, 33 %, 30 %; roads 46 %, 23 %, 20 %); section 3.2, uplifts for the economic case only](https://www.gov.uk/government/publications/webtag-tag-unit-a1-2-scheme-costs) | free | Open Government Licence v3.0 | 2026-11-30 | direct |
 | <a id="src-uk-dft-vfm-framework-2025"></a>`uk-dft-vfm-framework-2025` | [Value for Money Framework (May 2025): table 5.1, value for money categories by benefit-cost ratio](https://www.gov.uk/government/publications/dft-value-for-money-framework) | free | Open Government Licence v3.0 | 2026-11-30 | direct |

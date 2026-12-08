@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Ìrìn-àjò lójúmọ́ fún arìnrìn kọ̀ọ̀kan (méjì fún lílọ àti bíbọ̀)",
     "appraisal.health.vsl": "Iye ìgbésí ayé oníṣirò ní EU, fún àǹfààní ìlera",
     "appraisal.fuel_tax.duty": "Owó-orí epo fún lítà kan tí ìjọba pàdánù nígbà tí ìrìn-àjò ọkọ̀ bá yí padà (0: a kò kà á)",
-    "appraisal.fuel_tax.litres_per_km": "Epo tí ọkọ̀ ń jó fún kìlómítà kan, fún owó-orí tí ó sọnù"
+    "appraisal.fuel_tax.litres_per_km": "Epo tí ọkọ̀ ń jó fún kìlómítà kan, fún owó-orí tí ó sọnù",
+    "appraisal.equity.count": "Ìwọ̀n òdodo lórí àǹfààní àwọn olùlò: 1 a fi hàn lẹ́gbẹ̀ẹ́ àbájáde aláìní ìwọ̀n, 0 a kò kà á",
+    "appraisal.equity.elasticity": "Ìrọ̀rùn ìwúlò àfikún owó-wíwọlé nínú ìwọ̀n òdodo"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

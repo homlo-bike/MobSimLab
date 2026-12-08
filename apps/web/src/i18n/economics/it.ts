@@ -823,6 +823,47 @@ export const economicsIt = {
   "apr.group.health": "Salute dal camminare e accisa sui carburanti persa",
   "apr.choice.health.0": "Non contato",
   "apr.choice.health.1": "Contato",
+  "apr.gains.title": "Chi ci guadagna",
+  "apr.gains.note":
+    "Il beneficio degli utenti del calcolo della domanda secondo il reddito della zona in cui iniziano gli spostamenti (la casa, per gli spostamenti da casa). Il reddito di una zona è il PIL pro capite della regione che la contiene, impostato nella scheda GIS, rispetto a quello del paese: una media della produzione di tutti, non il reddito delle famiglie da indagini.",
+  "apr.gains.national":
+    "Le fasce sono i quinti di reddito del paese (Banca Mondiale): ogni zona va al quinto il cui reddito medio è più vicino al suo.",
+  "apr.gains.area":
+    "I quinti di reddito del paese non sono noti, quindi le fasce sono quinti della popolazione dell'area del progetto, dal reddito più basso.",
+  "apr.gains.none":
+    "Nessuna zona si trova in una regione con un PIL pro capite. Impostate il PIL pro capite delle regioni nella scheda GIS per ripartire il beneficio degli utenti per reddito.",
+  "apr.gains.noZones":
+    "Questo calcolo della domanda non ripartisce il beneficio degli utenti per zona. Eseguite di nuovo il modello di domanda per vedere chi ci guadagna.",
+  "apr.gains.lowestTwo":
+    "Il {share} del beneficio degli utenti va alle due fasce di reddito più basse, in cui vive il {people} della popolazione.",
+  "apr.gains.col.band": "Fascia di reddito",
+  "apr.gains.col.income": "PIL pro capite rispetto a quello del paese",
+  "apr.gains.col.people": "Quota della popolazione",
+  "apr.gains.col.benefit": "Beneficio degli utenti per giorno feriale",
+  "apr.gains.col.benefitShare": "Quota del beneficio",
+  "apr.gains.col.score": "Quota del beneficio ÷ quota della popolazione",
+  "apr.gains.col.grade": "Giudizio TAG",
+  "apr.gains.col.weight": "Peso di equità",
+  "apr.gains.unknown": "Nessun reddito impostato",
+  "apr.gains.band.1": "La più bassa",
+  "apr.gains.band.2": "Seconda",
+  "apr.gains.band.3": "Centrale",
+  "apr.gains.band.4": "Quarta",
+  "apr.gains.band.5": "La più alta",
+  "apr.gains.grade.3": "Molto favorevole",
+  "apr.gains.grade.2": "Moderatamente favorevole",
+  "apr.gains.grade.1": "Lievemente favorevole",
+  "apr.gains.grade.0": "Neutro",
+  "apr.gains.grade.-1": "Lievemente sfavorevole",
+  "apr.gains.grade.-2": "Moderatamente sfavorevole",
+  "apr.gains.grade.-3": "Molto sfavorevole",
+  "apr.gains.gradeNote":
+    "Giudizio TAG A4.2: la quota di una fascia nel beneficio rispetto alla sua quota della popolazione; fino a 5 punti di scarto conta come in linea.",
+  "apr.gains.weighted":
+    "Con pesi di equità (Green Book, elasticità {e}): VANE {weighted}, accanto a {enpv} senza. I pesi moltiplicano il beneficio degli utenti per {factor}; le zone senza reddito mantengono peso 1.",
+  "apr.group.equity": "Chi ci guadagna",
+  "apr.choice.equity.0": "Non contati",
+  "apr.choice.equity.1": "Mostrati accanto ai risultati",
   "apr.perLitreUnit": "{currency} al litro",
   "apr.healthOff": "non usato: il beneficio per la salute non è contato",
   "apr.mortalityFactor": "× {factor} per la mortalità adulta del paese rispetto a quella del Regno Unito",

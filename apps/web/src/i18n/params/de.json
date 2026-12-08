@@ -710,7 +710,9 @@
     "appraisal.health.trips_per_walker": "Wege pro Tag je gehender Person (zwei für Hin- und Rückweg)",
     "appraisal.health.vsl": "Wert eines statistischen Lebens in der EU, für den Gesundheitsnutzen",
     "appraisal.fuel_tax.duty": "Mineralölsteuer je Liter, die dem Staat entgeht, wenn Autofahrten wechseln (0: nicht gezählt)",
-    "appraisal.fuel_tax.litres_per_km": "Kraftstoff, den ein Pkw je km verbraucht, für die entgangene Mineralölsteuer"
+    "appraisal.fuel_tax.litres_per_km": "Kraftstoff, den ein Pkw je km verbraucht, für die entgangene Mineralölsteuer",
+    "appraisal.equity.count": "Verteilungsgewichte auf den Nutzen für die Fahrgäste: 1 neben den ungewichteten Ergebnissen gezeigt, 0 nicht berücksichtigt",
+    "appraisal.equity.elasticity": "Elastizität des Grenznutzens des Einkommens in den Verteilungsgewichten"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",
