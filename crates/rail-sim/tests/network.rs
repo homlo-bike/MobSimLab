@@ -291,3 +291,35 @@ proptest! {
         prop_assert!(r.is_ok(), "{:?}", r);
     }
 }
+
+#[test]
+fn trains_of_different_lengths_start_the_day_on_one_storage_track_without_overlapping() {
+    // Syria N1, train test at 04:41: since storage tracks hold trains by their length, 179 m
+    // intercity trains and 71 m units stand on one siding. The kernel placed each morning train
+    // a number of its own lengths from the front, so a short train behind a long one stood in it.
+    let spec = examples::metro_line();
+    let m = Model::compile(&spec).unwrap();
+    let mut l = common::metro_m1();
+    for b in &mut l.bands {
+        b.headway_s = b.headway_s.min(180.0);
+    }
+    let mut p = plan(&m, &[l], &PlanParams::default()).unwrap();
+    let stack = p
+        .stabling_start
+        .values()
+        .find(|vs| vs.len() >= 2)
+        .expect("a storage track with two morning trains")
+        .clone();
+    // The trains in front of the last one are 40 m shorter: they still fit.
+    for r in &mut p.runs {
+        if stack[..stack.len() - 1].contains(&r.vehicle) {
+            r.run.train.length_m -= 40.0;
+        }
+    }
+    let np = NetParams {
+        check_invariants: true,
+        ..NetParams::default()
+    };
+    let sim = NetworkSim::new(&m, &p, np).unwrap();
+    assert!(sim.check().is_ok(), "{:?}", sim.check());
+}

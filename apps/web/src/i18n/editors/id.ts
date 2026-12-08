@@ -13,7 +13,7 @@ export const editorsId = {
     "lebar sepur {gauge} mm · jarak sumbu rel {centres} m · radius minimum {minRadius} m (disarankan {radius} m) · kelandaian maks. {gradient} ‰ · kecepatan rencana {speed} km/j · peron {platform} m, tinggi {height} mm · {power}",
   "rail.stations.other": "{count} stasiun",
   "rail.backToNetwork": "Kembali ke jaringan",
-  "street.allLines": "Semua jalur",
+  "street.finishEditing": "Selesai mengedit",
   "street.pickLine": "Pilih jalur di peta atau di daftar untuk melihat pengaturannya, atau mulai jalur baru.",
   "rail.multi.mixed": "Nilai berbeda",
   "rail.multi.mixedShort": "campuran",
@@ -351,6 +351,15 @@ export const editorsId = {
     "Klik sambungan atau peta untuk mulai, klik untuk menambah titik, klik sambungan atau klik dua kali untuk selesai. + / − mengubah tingkat.",
   "rail.hint.turnout":
     "Klik rel untuk menempatkan percabangan (atau percabangan jalur ganda) dan gambar cabangnya.",
+  "rail.hint.branch":
+    "Sekarang gambar cabang wesel baru: klik ke mana cabang itu pergi, klik dua kali untuk selesai. Klik lagi jalur yang sama untuk memasang wesel berikutnya; Esc mempertahankan wesel tanpa cabang.",
+  "rail.single.title": "Petak jalur tunggal",
+  "rail.single.add": "Tambah petak jalur tunggal",
+  "rail.single.from": "dari (m)",
+  "rail.single.to": "sampai (m)",
+  "rail.single.remove": "Hapus petak ini",
+  "rail.single.hint":
+    "Bagian jalur ganda yang dibangun sebagai satu jalur yang dipakai kereta dua arah, misalnya jembatan sempit. Wesel silang di tiap ujung menghubungkan kedua jalur; petak ini berjarak sepanjang satu wesel silang dari ujung jalur.",
   "rail.hint.crossover": "Klik jalur ganda untuk menempatkan penyeberangan rel.",
   "rail.hint.signal": "Klik rel untuk menempatkan sinyal. F membalik arah sinyal yang dipilih.",
   "rail.hint.pan": "Seret untuk menggeser peta.",
@@ -363,8 +372,6 @@ export const editorsId = {
   "rail.railsFailed": "Sebagian jalur kereta yang ada tidak dapat dimuat.",
   "rail.crossingsWhereLoaded": "Perlintasan sebidang hanya ditemukan di tempat jalan sudah dimuat.",
   "rail.joinsWhereLoaded": "Rel baru hanya tersambung di tempat jalur kereta yang ada sudah dimuat.",
-  "rail.existingWhereLoaded":
-    "Pemeriksaan terhadap jalur kereta yang ada hanya mencakup bagian peta yang sudah dimuat: jumlahnya berubah saat Anda menggeser peta.",
   "rail.moveMap": "Geser peta untuk mencoba lagi.",
   "rail.pick.clickStation": "Klik stasiun untuk menambahkannya ke layanan.",
   "rail.pick.thisStation": "Stasiun ini",
@@ -421,7 +428,14 @@ export const editorsId = {
   "street.reliability": "Ketepatan waktu",
   "street.reliabilityFacts": "{mixed} dalam lalu lintas umum di jalan utama · {lanes} di lajur bus",
   "street.reliabilityDelay": "sekitar {min} menit keterlambatan lalu lintas pada waktu tempuh jam sibuk",
+  "street.junctionWaits": "Persimpangan",
+  "street.junctionSignals": "lampu lalu lintas: {count}",
+  "street.junctionStops": "rambu STOP: {count}",
+  "street.junctionAllWay": "berhenti semua arah: {count}",
+  "street.junctionZebras": "zebra cross: {count}",
+  "street.junctionWaitMin": "sekitar {min} menit menunggu dalam waktu tempuh",
   "street.inTrafficOn": "Dalam lalu lintas di {streets}.",
+  "street.directness": "Kelurusan rute",
   "street.giveBusLane": "Beri jalan-jalan ini lajur bus yang terpisah dari lalu lintas di tab GIS.",
   "street.untitled": "Jalur tanpa judul",
   "street.mode": "Moda",
@@ -443,6 +457,9 @@ export const editorsId = {
   "street.deletePoint": "Hapus titik {n}",
   "street.delete": "Hapus",
   "street.sideSwitch": "Pindah sisi",
+  "street.stopDesign": "Desain halte",
+  "street.stopDesign.curbside": "Di tepi jalan",
+  "street.stopDesign.bay": "Teluk bus",
   "street.sideAdds": "Melayani halte ini dari trotoar seberang menambah {length}.",
   "street.sideSaves": "Melayani halte ini dari trotoar seberang menghemat {length}.",
   "street.backTo1": "kembali ke titik 1",
@@ -475,6 +492,10 @@ export const editorsId = {
   "street.service": "Layanan",
   "street.dwell": "Waktu berhenti per halte",
   "street.layover": "Waktu putar balik per terminal",
+  "street.doorChannels": "Aliran pintu (pintu × orang berdampingan)",
+  "street.fareCollection": "Pembayaran tarif",
+  "street.fare.on_board": "Di dalam kendaraan, di pintu depan",
+  "street.fare.off_board": "Di luar kendaraan, di semua pintu",
   "street.showRoads": "Tampilkan jalan yang dapat dilalui kendaraan ini",
   "street.greenWire": " (hijau: kabel atas)",
   "street.rulesNote":
@@ -670,16 +691,31 @@ export const editorsId = {
   "setup.legend.lanes": "Lajur, mulai zoom {zoom}",
   "setup.junction.title": "Persimpangan",
   "setup.junction.unnamed": "Persimpangan tanpa nama",
-  "setup.junction.osmYes": "OpenStreetMap: lampu lalu lintas",
-  "setup.junction.osmNo": "OpenStreetMap: tanpa lampu lalu lintas",
-  "setup.junction.lights": "Lampu lalu lintas",
   "setup.junction.asOsm": "Seperti di OpenStreetMap",
-  "setup.junction.yes": "Lampu lalu lintas",
-  "setup.junction.no": "Tanpa lampu lalu lintas",
+  "setup.junction.controlLabel": "Pengaturan lalu lintas",
+  "setup.junction.control.signals": "Lampu lalu lintas",
+  "setup.junction.control.two_way_stop": "Berhenti dua arah",
+  "setup.junction.control.all_way_stop": "Berhenti semua arah",
+  "setup.junction.control.none": "Tanpa pengaturan",
+  "setup.junction.osm.signals": "OpenStreetMap: lampu lalu lintas",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: rambu berhenti di jalan samping",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: berhenti semua arah",
+  "setup.junction.osm.none": "OpenStreetMap: tanpa lampu maupun rambu berhenti",
+  "setup.junction.osmZebra": "zebra cross",
+  "setup.junction.mainRoad": "Jalan utama",
+  "setup.junction.mainNote":
+    "Jalan utama jalan lebih dulu; jalan lain berhenti di rambu STOP. Ketuk sebuah jalan untuk menambahkannya ke jalan utama atau mengeluarkannya.",
+  "setup.junction.crossings": "Penyeberangan pejalan kaki",
+  "setup.junction.crossings.priority": "Pejalan kaki dulu",
+  "setup.junction.crossings.none": "Tanpa prioritas",
+  "setup.junction.crossings.lights": "Di lampu lalu lintas, pejalan kaki menyeberang saat hijau mereka.",
+  "setup.junction.people": "Pejalan kaki menyeberang",
+  "setup.junction.peoplePerHour": "orang/jam",
+  "setup.junction.peopleNote":
+    "Semua penyeberangannya digabung. Dalam simulasi jalan, mobil dan bus berhenti untuk mereka. Kosong: {count} per jam, angka yang umum.",
   "setup.junction.note":
-    "Simulasi jalan menghentikan bus dan mobil di sini saat lampu merah, dan waktu berjalan menambah waktu tunggu di penyeberangan.",
+    "Simulasi jalan menjalankan bus dan mobil menurut pengaturan ini: menunggu saat merah, berhenti di rambu STOP, dan memberi jalan kepada jalan utama. Waktu berjalan menambahkan tunggu di penyeberangan berlampu.",
   "setup.junction.selected": "Persimpangan terpilih: {count}",
-  "setup.junction.mix": "Dengan lampu: {on} · tanpa: {off}",
   "setup.junction.differ":
     "Saat ini berbeda, jadi tidak ada pilihan yang ditandai. Pilihan Anda berlaku untuk semuanya.",
   "setup.junction.unselect": "Keluarkan {name} dari pilihan",
@@ -687,8 +723,11 @@ export const editorsId = {
   "setup.junction.more": "Shift-klik persimpangan lain untuk mengatur beberapa sekaligus.",
   "setup.junction.listTitle": "Persimpangan yang diatur · {count}",
   "setup.junction.listEmpty":
-    "Belum ada. Mulai zoom {zoom}, ketuk persimpangan untuk memberi atau mencabut lampu lalu lintas.",
+    "Belum ada. Dari zoom {zoom}, ketuk persimpangan untuk mengatur lampu, rambu berhenti, atau penyeberangannya.",
   "setup.legend.signals": "Persimpangan berlampu lalu lintas",
+  "setup.legend.stop": "Rambu STOP dan garis berhenti",
+  "setup.legend.mainRoad": "Jalan utama pada berhenti dua arah",
+  "setup.legend.zebra": "Penyeberangan tempat pejalan kaki didahulukan",
   "setup.v.busNoDelay":
     "Tidak ada keterlambatan lalu lintas yang dihitung untuk jenis jalan ini; hanya untuk jalan utama.",
   "setup.v.busSeparated": "Lajur bus terpisah: kemacetan tidak memperlambat bus.",
@@ -724,6 +763,8 @@ export const editorsId = {
   "setup.class.road": "Jalan",
   "setup.class.pedestrian": "Kawasan pejalan kaki",
   "setup.class.motorway_link": "Jalan penghubung tol",
+  "setup.class.motorway": "Jalan tol",
+  "setup.class.bus_guideway": "Jalur bus berpemandu",
   "setup.x.label": "Penampang melintang: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "trotoar",
@@ -1120,7 +1161,7 @@ export const editorsId = {
   "jp.walkNote":
     "Jalan di sekitar A dan B tidak dapat dimuat, sehingga jalan kaki dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
   "jp.walkStreets":
-    "Jalan kaki dari A dan ke B mengikuti jalan, dengan kemiringannya dan waktu tunggu di penyeberangan berlampu. Jalan kaki saat berganti kendaraan dihitung sebagai jarak garis lurus × 1,3. Nilai bawaan berasal dari pustaka asumsi.",
+    "Jalan kaki dari A dan ke B mengikuti jalan, dengan kemiringannya dan waktu tunggu di penyeberangan berlampu. Jalan kaki saat berganti kendaraan juga mengikuti jalan. Nilai bawaan berasal dari pustaka asumsi.",
   "jp.walkStreetsLoading": "Memuat jalan untuk jalan kaki…",
   "jp.slopeNote":
     "Waktu jalan kaki dihitung pada kemiringan antara kedua ujungnya (fungsi pendakian Tobler dengan ketinggian medan): jalan menanjak dan menurun curam lebih lama.",
@@ -1538,6 +1579,9 @@ export const editorsId = {
   "capacity.replay.none":
     "Tidak ada yang bisa diputar ulang: tidak ada jalur yang berjalan pada periode ini.",
   "capacity.replay.stopped": "Putaran berhenti lebih awal, jadi kereta diam sejak saat itu: {why}",
+  "capacity.planned.title": "Kendaraan sesuai rencana",
+  "capacity.planned.note":
+    "Belum ada uji yang dijalankan. Setiap kendaraan berada di tempat yang ditetapkan jadwal: diparkir di depo, menunggu di terminal, atau di rutenya. Kereta berjalan tanpa keterlambatan, kendaraan jalur jalan dengan lalu lintas biasa.",
   "capacity.summary":
     "{period} · {trips} perjalanan direncanakan dengan cadangan · {out} kereta beroperasi, {reserve} cadangan",
   "capacity.importNotes": "Catatan impor ({n})",
@@ -1635,6 +1679,12 @@ export const editorsId = {
     "{share} % jalan yang dapat dilalui pejalan kaki di sekitar jalur berada dalam {minutes} menit berjalan kaki dari halte atau stasiun.",
   "walk.crowFlies":
     "Dalam garis lurus akan menjadi {share} %: jalan dan jalur membuat perjalanan lebih panjang.",
+  "walk.frequentPeople":
+    "Dekat layanan sering: {share} % tinggal paling jauh {minutes} menit jalan kaki dari halte yang trayeknya lewat setiap {headway} menit atau lebih sering sepanjang hari.",
+  "walk.frequentStreets":
+    "Dekat layanan sering: {share} % jalan yang bisa dilalui pejalan kaki berada paling jauh {minutes} menit jalan kaki dari halte yang trayeknya lewat setiap {headway} menit atau lebih sering sepanjang hari.",
+  "walk.frequentNone":
+    "Tidak ada trayek yang lewat setiap {headway} menit atau lebih sering sepanjang hari, jadi tidak ada halte yang dihitung sebagai layanan sering.",
   "walk.bands": "Berjalan ke halte terdekat",
   "walk.band": "{from}–{to} mnt",
   "walk.bandOver": "{from} mnt atau lebih",
@@ -1681,4 +1731,125 @@ export const editorsId = {
   "rail.landToBuy": "Perlu beli tanah",
   "rail.landToBuyHint":
     "Rel berjalan di luar jalan umum: tabel biaya menambahkan tanah di sepanjangnya (bukan di terowongan atau di jembatan) dan di bawah stasiun yang dicapainya di permukaan tanah, dengan kompensasi untuk bangunan.",
+  "suggest.open": "Sarankan trayek",
+  "suggest.title": "Sarankan trayek bus",
+  "suggest.intro":
+    "Membuat draf trayek di tempat banyak perjalanan tidak punya angkutan umum yang baik, untuk bus yang bisa Anda operasikan. Trayek yang Anda gambar tetap seperti adanya.",
+  "suggest.mode": "Moda",
+  "suggest.buses": "Bus beroperasi",
+  "suggest.maxLines": "Trayek paling banyak (0: tanpa batas)",
+  "suggest.headway": "Selang waktu opsi paling sering (menit)",
+  "suggest.walk": "Jalan kaki ke halte (m)",
+  "suggest.run": "Sarankan",
+  "suggest.close": "Tutup",
+  "suggest.loadingDemand": "Membaca simulasi permintaan terbaru…",
+  "suggest.loadingPeople": "Memuat tempat tinggal penduduk…",
+  "suggest.computing": "Membuat draf trayek…",
+  "suggest.fromDemand":
+    "Dari simulasi permintaan {date}: perjalanan antarzona yang dilayani buruk oleh angkutan umum.",
+  "suggest.fromEstimate":
+    "Perkiraan, belum dikalibrasi: tidak ada simulasi permintaan selesai yang memiliki pusat zona, jadi perjalanan disebar dari tempat tinggal penduduk di {area}. Simulasi permintaan (bagian Permintaan) memberi draf yang lebih baik.",
+  "suggest.areaProject": "area proyek",
+  "suggest.areaView": "tampilan peta",
+  "suggest.noArea": "Tidak ada area untuk dilihat: gambar area proyek atau geser peta.",
+  "suggest.tooLarge":
+    "Area terlalu luas untuk perkiraan (lebih dari {km} km). Perbesar atau gambar area proyek yang lebih kecil.",
+  "suggest.popLoading":
+    "Data penduduk untuk {countries} masih diunduh ke server. Coba lagi dalam beberapa menit.",
+  "suggest.popUnavailable":
+    "Tidak ada data penduduk untuk area ini: {reason}. Impor lapisan penduduk di GIS › Penduduk.",
+  "suggest.problem.noTrips":
+    "Tidak ada perjalanan untuk dilayani: simulasi permintaan tidak mencantumkan perjalanan yang dilayani buruk oleh angkutan umum, atau tidak ada yang tinggal di area ini.",
+  "suggest.problem.noCandidates":
+    "Tidak ada trayek yang bisa digambar: perjalanan terkuat lebih pendek dari {km} km, atau trayek di sepanjangnya terlalu berkelok.",
+  "suggest.problem.fewBuses":
+    "Bahkan draf trayek terpendek butuh lebih banyak bus daripada yang Anda tetapkan. Izinkan lebih banyak bus atau selang waktu lebih panjang.",
+  "suggest.problem.weakLines":
+    "Permintaan terlalu sedikit untuk trayek yang layak: beberapa draf trayek melayani kurang dari {min} perjalanan per jam-bus dan ditinggalkan.",
+  "suggest.served": "{trips} perjalanan per hari kerja sudah dilayani trayek Anda dan ditinggalkan.",
+  "suggest.kind.frequent": "Trayek sering",
+  "suggest.kind.balanced": "Seimbang",
+  "suggest.kind.coverage": "Cakupan luas",
+  "suggest.optionLine": "{lines} trayek · tiap {headway} menit · {buses} bus",
+  "suggest.trips":
+    "Perjalanan terlayani per hari kerja: {direct} langsung, {change} dengan satu kali pindah ({share} % dari semua perjalanan)",
+  "suggest.people": "Orang dalam jarak jalan kaki ke halte: {people}",
+  "suggest.productivity": "{rate} perjalanan per jam-bus · {hours} jam-bus per hari kerja",
+  "suggest.cost": "Biaya operasi sekitar US$ {cost} per tahun (tarif pustaka, PPP 2023)",
+  "suggest.show": "Tampilkan di peta",
+  "suggest.shown": "Di peta",
+  "suggest.addAll": "Tambahkan trayek ini",
+  "suggest.add": "Tambah",
+  "suggest.lineRow": "{km} km · {stops} halte · {buses} bus · {trips} perjalanan",
+  "suggest.lineName": "Trayek saran {n}",
+  "suggest.added":
+    "{n} trayek ditambahkan dan dirutekan di jalan. Buka trayek untuk memindahkan halte dan mengubahnya seperti trayek lain; rutenya dihitung ulang dengan pengaturan jalan Anda.",
+  "suggest.estimateNote":
+    "Panjang dan jumlah bus adalah perkiraan dari garis lurus antarhalte; dihitung di jalan setelah trayek dirutekan.",
+  "suggest.routing": "Merutekan trayek yang ditambahkan di jalan… {done} dari {count}",
+  "suggest.notRouted":
+    "{name}: rute lengkap di jalan tidak ditemukan. Buka trayek dan pindahkan halte merahnya ke jalan yang boleh dilalui bus.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Akses ke tujuan",
+  "acc.intro":
+    "Berapa banyak pekerjaan, sekolah, perguruan tinggi, rumah sakit, dan klinik yang dapat dicapai penduduk setiap zona permintaan dengan angkutan umum dan berjalan kaki dalam 30, 45, dan 60 menit, sebelum dan sesudah jalur proyek. Waktu dihitung dari pintu ke pintu dari pusat zona, dirata-ratakan atas keberangkatan setiap 10 menit dari 07:00 sampai 09:00.",
+  "acc.beforeGtfs":
+    "Sebelum: jaringan yang ada, diimpor dari GTFS ({count} feed). Sesudah: jalur proyek dan jaringan yang ada.",
+  "acc.beforeWalk":
+    "Sebelum: hanya berjalan kaki, karena tidak ada jaringan yang diimpor dari GTFS. Sesudah: jalur proyek.",
+  "acc.drawFirst": "Gambar jalur jalan atau terbitkan jalur kereta terlebih dahulu.",
+  "acc.compute": "Hitung akses",
+  "acc.computeAgain": "Hitung lagi",
+  "acc.step.zones": "Memuat penduduk, pekerjaan, dan tempat di zona…",
+  "acc.step.before": "Waktu perjalanan sebelum…",
+  "acc.step.after": "Waktu perjalanan sesudah…",
+  "acc.stale": "Jalur, zona, atau tujuan berubah sejak perhitungan ini. Hitung lagi untuk memperbaruinya.",
+  "acc.what": "Tujuan",
+  "acc.within": "Dalam",
+  "acc.minutes": "{minutes} mnt",
+  "acc.kind.jobs": "Pekerjaan",
+  "acc.kind.schools": "Sekolah",
+  "acc.kind.universities": "Universitas dan akademi",
+  "acc.kind.hospitals": "Rumah sakit",
+  "acc.kind.clinics": "Klinik dan dokter",
+  "acc.headline":
+    "Seorang penduduk rata-rata mencapai {after} {what} dalam {minutes} mnt, dibanding {before} sebelumnya.",
+  "acc.gaining":
+    "{people} dari {total} penduduk mencapai lebih banyak dari sebelumnya; {newly} mencapai untuk pertama kali.",
+  "acc.showOnMap": "Tampilkan di peta",
+  "acc.mapShows": "Peta menampilkan",
+  "acc.show.after": "Sesudah",
+  "acc.show.before": "Sebelum",
+  "acc.show.gain": "Tambahan",
+  "acc.legend.none": "tidak ada",
+  "acc.legend.noGain": "tidak bertambah",
+  "acc.selected":
+    "{name}: {people} penduduk mencapai {after} {what} dalam {minutes} mnt ({before} sebelumnya).",
+  "acc.table": "Akses per zona",
+  "acc.tableCaption":
+    "{what} dalam {minutes} mnt, tambahan terbesar lebih dulu. Ketuk zona untuk menuju ke sana.",
+  "acc.col.zone": "Zona",
+  "acc.col.people": "Penduduk",
+  "acc.col.before": "Sebelum",
+  "acc.col.after": "Sesudah",
+  "acc.col.gain": "Tambahan",
+  "acc.prev": "Sebelumnya",
+  "acc.next": "Berikutnya",
+  "acc.page": "Halaman {page} dari {pages}",
+  "acc.note":
+    "Ukuran peluang kumulatif (Geurs dan van Wee 2004). Pekerjaan, sekolah, rumah sakit, dan tempat lain berasal dari zona permintaan: nilai milik proyek, jika tidak dari WorldPop dan OpenStreetMap. Jalan kaki ke dan dari halte adalah garis lurus dikali faktor memutar, dengan kecepatan jalan kaki perencana perjalanan.",
+  "acc.note.capped": "{count} petak peta bangunan dan tempat dilewati: zona mencakup area yang terlalu luas.",
+  "acc.note.outside": "{count} tujuan yang diunggah berada di luar semua zona dan tidak dihitung.",
+  "acc.note.noCountry": "Proporsi pekerja negara tidak dapat dimuat, jadi digunakan proporsi yang lazim.",
+  "acc.upload.title": "Tujuan Anda sendiri",
+  "acc.upload.hint":
+    "Unggah berkas GeoJSON berisi titik. Kategori diambil dari properti category, kind, type, atau amenity, jumlah dari count, jobs, capacity, weight, atau value (1 jika tidak ada).",
+  "acc.upload.button": "Unggah tujuan",
+  "acc.upload.replace": "Ganti",
+  "acc.upload.remove": "Hapus",
+  "acc.upload.loaded": "{name}: {count} titik ({kinds})",
+  "acc.upload.notGeoJson": "Ini bukan berkas GeoJSON dengan fitur.",
+  "acc.upload.noPoints": "Berkas tidak berisi titik.",
+  "acc.upload.skipped":
+    "{count} fitur dilewati: tanpa posisi, lebih dari 10.000 titik, atau lebih dari 12 kategori.",
 } satisfies EditorMessages;

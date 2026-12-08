@@ -7,10 +7,9 @@ import data from "./defaults.generated.json";
 import { paramValue } from "../costs/params";
 import type { MessageKey } from "../../i18n/messages";
 import type { PreferencesDoc } from "../../workspace/preferences";
-import { fullTiming } from "../street-lines/modes";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { vehicleById } from "../street-lines/service";
-import { lineStats } from "../street-lines/summary";
+import { streetInService } from "../street-lines/inService";
 import type { LonLat, Mode } from "../street-lines/types";
 import type {
   DepotInput,
@@ -91,9 +90,9 @@ export function lineVehicle(line: Pick<SavedStreetLine, "profile" | "vehicle">):
 /** Purpose: a line's vehicles with spares, as the cost estimate counts them (0 without a service yet). */
 export function lineFleet(line: SavedStreetLine, prefs: PreferencesDoc["values"] | undefined): number {
   if (line.view.points.length < 2) return 0;
-  const stats = lineStats(line.view, fullTiming(line.timing));
   const spare = paramValue("mode.spare_share", line.profile.mode, prefs)[1];
-  return Math.ceil(stats.vehicles * (1 + spare));
+  // A small tolerance keeps 20 × 1.15 at 23, not 24, as the cost estimate does.
+  return Math.ceil(streetInService(line, prefs) * (1 + spare) - 1e-9);
 }
 
 /** Purpose: the lines that park in a depot, with their index in the project's list. */
@@ -180,6 +179,36 @@ export function depotFit(depot: SavedDepot, line: Pick<SavedStreetLine, "profile
   const v = lineVehicle(line);
   const ok = lanes.some((l) => l.kind !== "maintenance" && l.slots.some((s) => fits(v, s)));
   return ok ? null : "depot.fit.size";
+}
+
+/** The depot choice "Auto (closest depot)" of a street line. */
+export const AUTO_DEPOT = "auto";
+
+/**
+ * Purpose: of `depots`, the id of the one closest to `from` (by its nearest gate, else the middle of its outline),
+ * or null when none has a gate or an outline.
+ */
+export function closestDepot(depots: readonly SavedDepot[], from: LonLat): string | null {
+  const k = Math.cos((from[1] * Math.PI) / 180);
+  const d2 = (p: LonLat) => ((p[0] - from[0]) * k) ** 2 + (p[1] - from[1]) ** 2;
+  let best: { id: string; d: number } | null = null;
+  for (const dp of depots) {
+    const pts: LonLat[] = dp.gates.length
+      ? dp.gates.map((g) => g.lonlat)
+      : dp.boundary.length
+        ? [
+            [
+              dp.boundary.reduce((a, p) => a + p[0], 0) / dp.boundary.length,
+              dp.boundary.reduce((a, p) => a + p[1], 0) / dp.boundary.length,
+            ],
+          ]
+        : [];
+    for (const p of pts) {
+      const d = d2(p);
+      if (!best || d < best.d) best = { id: dp.id, d };
+    }
+  }
+  return best?.id ?? null;
 }
 
 /** Purpose: a depot's gates for the street line tool's depot runs: exits for pull-out, entrances for pull-in. */

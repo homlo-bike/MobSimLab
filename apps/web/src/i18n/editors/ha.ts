@@ -14,7 +14,7 @@ export const editorsHa = {
   "rail.stations.one": "tasha {count}",
   "rail.stations.other": "tashoshi {count}",
   "rail.backToNetwork": "Koma zuwa hanyar sadarwa",
-  "street.allLines": "Duk layuka",
+  "street.finishEditing": "Kammala gyara",
   "street.pickLine": "Zaɓi layi a taswira ko a jeri don ganin saitunansa, ko fara sabo.",
   "rail.multi.mixed": "Ƙima daban-daban",
   "rail.multi.mixedShort": "gauraye",
@@ -351,6 +351,15 @@ export const editorsHa = {
   "rail.hint.track":
     "Danna wurin haɗi ko taswira don farawa, danna don ƙara wurare, danna wurin haɗi ko danna sau biyu don gamawa. + / − yana canza mataki.",
   "rail.hint.turnout": "Danna dogo don sanya makunni (mahaɗa biyu a kan dogo biyu), sannan zana reshe.",
+  "rail.hint.branch":
+    "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka wani mai sauya hanya; Esc yana barin mai sauya hanya ba tare da reshe ba.",
+  "rail.single.title": "Sassan layin dogo guda",
+  "rail.single.add": "Ƙara sashen layin dogo guda",
+  "rail.single.from": "daga (m)",
+  "rail.single.to": "zuwa (m)",
+  "rail.single.remove": "Cire wannan sashe",
+  "rail.single.hint":
+    "Wani ɓangare na layin dogo biyu da aka gina a matsayin layi ɗaya da jiragen ƙasa ke amfani da shi a hanyoyi biyu, kamar ƙunƙuntar gada. Mahaɗin ketarewa a kowane ƙarshe yana haɗa layukan biyu; sashen yana nisa da ƙarshen layin da tsawon mahaɗin ketarewa ɗaya.",
   "rail.hint.crossover": "Danna dogo biyu don sanya mahaɗar dogo.",
   "rail.hint.signal": "Danna dogo don sanya alama. F yana juya alamar da aka zaɓa.",
   "rail.hint.pan": "Ja don matsar da taswira.",
@@ -362,8 +371,6 @@ export const editorsHa = {
   "rail.railsFailed": "Wasu dogon da ake da su ba su loda ba.",
   "rail.crossingsWhereLoaded": "Ana samun mahaɗa ne kawai inda tituna suka loda.",
   "rail.joinsWhereLoaded": "Sabon dogo yana haɗuwa da dogon da ake da su ne kawai inda suka loda.",
-  "rail.existingWhereLoaded":
-    "Binciken da ake yi da layukan dogo da ke akwai yana shafar sassan taswirar da aka loda zuwa yanzu kawai: adadinsu yana canzawa idan ka motsa taswirar.",
   "rail.moveMap": "Matsar da taswira don sake gwadawa.",
   "rail.pick.clickStation": "Danna tasha don ƙara ta a layin.",
   "rail.pick.thisStation": "Wannan tashar",
@@ -420,7 +427,14 @@ export const editorsHa = {
   "street.reliability": "Dogaro",
   "street.reliabilityFacts": "{mixed} cikin cunkoson babban titi · {lanes} a hanyoyin bas",
   "street.reliabilityDelay": "kusan minti {min} na lokacin tafiya jinkirin cunkoso ne a lokacin cunkoso",
+  "street.junctionWaits": "Mahadai",
+  "street.junctionSignals": "fitilun hanya: {count}",
+  "street.junctionStops": "alamomin TSAYA: {count}",
+  "street.junctionAllWay": "tsayawa daga kowane bangare: {count}",
+  "street.junctionZebras": "mashigan zebra: {count}",
+  "street.junctionWaitMin": "kusan minti {min} na jira a lokacin tafiya",
   "street.inTrafficOn": "Cikin cunkoso a {streets}.",
+  "street.directness": "Kai tsaye",
   "street.giveBusLane": "Ba wa waɗannan tituna hanyar bas, ware daga cunkoso, a shafin GIS.",
   "street.untitled": "Layi mara suna",
   "street.mode": "Nau'i",
@@ -443,6 +457,9 @@ export const editorsHa = {
   "street.deletePoint": "Share wuri {n}",
   "street.delete": "Share",
   "street.sideSwitch": "Sauya gefe",
+  "street.stopDesign": "Tsarin tasha",
+  "street.stopDesign.curbside": "A gefen hanya",
+  "street.stopDesign.bay": "Wurin ajiye bas",
   "street.sideAdds": "Yi wa wannan tasha hidima daga ɗayan gefen hanya yana ƙara {length}.",
   "street.sideSaves": "Yi wa wannan tasha hidima daga ɗayan gefen hanya yana rage {length}.",
   "street.backTo1": "komawa wuri 1",
@@ -475,6 +492,10 @@ export const editorsHa = {
   "street.service": "Sabis",
   "street.dwell": "Tsayawa a kowace tasha",
   "street.layover": "Hutu a kowace tasha ta ƙarshe",
+  "street.doorChannels": "Kwararar ƙofa (ƙofofi × mutane gefe da gefe)",
+  "street.fareCollection": "Biyan kuɗin mota",
+  "street.fare.on_board": "A cikin mota, a ƙofar gaba",
+  "street.fare.off_board": "A wajen mota, a kowace ƙofa",
   "street.showRoads": "Nuna titunan da wannan abar hawa za ta iya amfani da su",
   "street.greenWire": "(kore: wayar sama)",
   "street.rulesNote":
@@ -668,24 +689,43 @@ export const editorsHa = {
   "setup.legend.lanes": "Hanyoyin mota, daga zuƙowa {zoom}",
   "setup.junction.title": "Mahaɗa",
   "setup.junction.unnamed": "Mahaɗa mara suna",
-  "setup.junction.osmYes": "OpenStreetMap: akwai fitilun hanya",
-  "setup.junction.osmNo": "OpenStreetMap: babu fitilun hanya",
-  "setup.junction.lights": "Fitilun hanya",
   "setup.junction.asOsm": "Kamar yadda yake a OpenStreetMap",
-  "setup.junction.yes": "Akwai fitilun hanya",
-  "setup.junction.no": "Babu fitilun hanya",
+  "setup.junction.controlLabel": "Sarrafa zirga-zirga",
+  "setup.junction.control.signals": "Fitilun hanya",
+  "setup.junction.control.two_way_stop": "Tsayawa ta ɓangare biyu",
+  "setup.junction.control.all_way_stop": "Tsayawa ta kowane ɓangare",
+  "setup.junction.control.none": "Babu sarrafa",
+  "setup.junction.osm.signals": "OpenStreetMap: fitilun hanya",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: alamun tsayawa a kan ƙananan tituna",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: tsayawa ta kowane ɓangare",
+  "setup.junction.osm.none": "OpenStreetMap: babu fitila ko alamun tsayawa",
+  "setup.junction.osmZebra": "mashigar zebra",
+  "setup.junction.mainRoad": "Babbar hanya",
+  "setup.junction.mainNote":
+    "Babbar hanya ce ke wucewa da farko; sauran tituna suna tsayawa a alamar STOP. Taɓa titi don ƙara shi ga babbar hanya ko cire shi.",
+  "setup.junction.crossings": "Mashigar masu tafiya a ƙafa",
+  "setup.junction.crossings.priority": "Masu tafiya a ƙafa da farko",
+  "setup.junction.crossings.none": "Babu fifiko",
+  "setup.junction.crossings.lights": "A fitilun hanya, masu tafiya a ƙafa suna ƙetare da korensu.",
+  "setup.junction.people": "Mutanen da ke tsallakawa",
+  "setup.junction.peoplePerHour": "mutane/awa",
+  "setup.junction.peopleNote":
+    "Duk mashigarsa tare. A kwaikwayon hanya, motoci da bas suna tsayawa saboda su. Babu komai: {count} a awa, adadi na yau da kullum.",
   "setup.junction.note":
-    "Kwaikwayon hanya yana tsayar da bas da motoci a nan idan fitila ta yi ja, kuma lokacin tafiya da ƙafa yana ƙara jira a mashigar.",
+    "Kwaikwayon hanya yana tafiyar da bas da motoci bisa wannan sarrafa: suna jira a ja, suna tsayawa a alamun STOP kuma suna ba babbar hanya hanya. Lokacin tafiya a ƙafa yana ƙara jira a mashigai masu fitila.",
   "setup.junction.selected": "Mahaɗun da aka zaɓa: {count}",
-  "setup.junction.mix": "Da fitila: {on} · babu: {off}",
   "setup.junction.differ":
     "Sun bambanta yanzu, don haka ba a yi wa kowane zaɓi alama ba. Zaɓinka zai shafi duka.",
   "setup.junction.unselect": "Cire {name} daga zaɓi",
   "setup.junction.clear": "Share zaɓi",
   "setup.junction.more": "Danna ƙarin mahaɗu tare da Shift don saita da yawa a lokaci ɗaya.",
   "setup.junction.listTitle": "Mahaɗun da aka saita · {count}",
-  "setup.junction.listEmpty": "Babu tukuna. Daga zuƙowa {zoom}, taɓa mahaɗa don ƙara ko cire fitilun hanya.",
+  "setup.junction.listEmpty":
+    "Babu tukuna. Daga zuƙowa {zoom}, taɓa mahaɗa don saita fitilunta, alamun tsayawa ko mashigai.",
   "setup.legend.signals": "Mahaɗa mai fitilun hanya",
+  "setup.legend.stop": "Alamar STOP da layin tsayawa",
+  "setup.legend.mainRoad": "Babbar hanya a tsayawa ta ɓangare biyu",
+  "setup.legend.zebra": "Mashiga inda masu tafiya a ƙafa ke da fifiko",
   "setup.v.busNoDelay": "Ba a zaton jinkirin cunkoso ga wannan nau'in titi; ana lissafa shi a manyan tituna.",
   "setup.v.busSeparated": "Hanyar bas da aka ware: cunkoso ba ya jinkirtar da bas-bas.",
   "setup.v.busPainted":
@@ -720,6 +760,8 @@ export const editorsHa = {
   "setup.class.road": "Hanya",
   "setup.class.pedestrian": "Yankin masu tafiya a ƙafa",
   "setup.class.motorway_link": "Mahaɗin babbar hanya mai sauri",
+  "setup.class.motorway": "Babbar hanyar mota",
+  "setup.class.bus_guideway": "Hanyar bas mai jagora",
   "setup.x.label": "Yanke a tsallake: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "hanyar tafiya a ƙafa",
@@ -1119,7 +1161,7 @@ export const editorsHa = {
   "jp.walkNote":
     "Ba a iya loda titunan da ke kewaye da A da B ba, don haka tafiyar ƙafa ita ce nisan layi madaidaici × 1.3. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
   "jp.walkStreets":
-    "Tafiyar ƙafa daga A da zuwa B tana bin tituna, tare da gangarensu da jira a mashigan da ke da fitilun zirga-zirga. Tafiyar ƙafa wajen sauya abin hawa ita ce nisan layi madaidaici × 1.3. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
+    "Tafiyar ƙafa daga A da zuwa B tana bin tituna, tare da gangarensu da jira a mashigan da ke da fitilun zirga-zirga. Tafiyar ƙafa wajen sauya abin hawa ma tana bin tituna. Ƙimomin tsoho suna zuwa daga ɗakin karatun zato.",
   "jp.walkStreetsLoading": "Ana loda tituna don tafiyar ƙafa…",
   "jp.slopeNote":
     "Ana lissafa lokacin tafiya a kan gangaren da ke tsakanin ƙarshensa biyu (tsarin tafiyar Tobler tare da tsawon ƙasa): hawa da sauka mai tsauri suna ɗaukar lokaci fiye.",
@@ -1539,6 +1581,9 @@ export const editorsHa = {
   "capacity.replay.none": "Babu abin da za a sake kunnawa: babu layin da ya yi aiki a wannan lokaci.",
   "capacity.replay.stopped":
     "Zagayen ya tsaya da wuri, don haka jiragen ƙasa suna tsaye tun daga lokacin: {why}",
+  "capacity.planned.title": "Motoci kamar yadda aka tsara",
+  "capacity.planned.note":
+    "Har yanzu ba a gudanar da gwaji ba. Kowace mota tana inda jadawali ya sanya ta: a tsaye a ma'ajiyarta, tana jira a tasha ta ƙarshe ko a kan hanyarta. Jiragen ƙasa suna tafiya ba tare da jinkiri ba, motocin layukan titi tare da cunkoson da aka saba.",
   "capacity.summary":
     "{period} · an tsara tafiye-tafiye {trips} da rata · jirage {out} suna aiki, {reserve} a ajiye",
   "capacity.importNotes": "Bayanan shigo da ({n})",
@@ -1638,6 +1683,12 @@ export const editorsHa = {
     "{share} % na titunan da ake iya tafiya a kai kewaye da layukan suna cikin tafiyar minti {minutes} daga tasha.",
   "walk.crowFlies": "A layi madaidaici zai zama {share} %: tituna da hanyoyi suna tsawaita tafiya.",
   "walk.bands": "Tafiya zuwa tasha mafi kusa",
+  "walk.frequentPeople":
+    "Kusa da sabis mai yawan zuwa: {share} % suna zaune cikin tafiyar ƙafa ta minti {minutes} daga tasha wadda layukanta ke zuwa kowane minti {headway} ko ƙasa da haka duk yini.",
+  "walk.frequentStreets":
+    "Kusa da sabis mai yawan zuwa: {share} % na titunan da ake iya tafiya a ƙafa suna cikin tafiyar minti {minutes} daga tasha wadda layukanta ke zuwa kowane minti {headway} ko ƙasa da haka duk yini.",
+  "walk.frequentNone":
+    "Babu layin da ke zuwa kowane minti {headway} ko ƙasa da haka duk yini, don haka babu tasha da ake ƙidaya a matsayin sabis mai yawan zuwa.",
   "walk.band": "minti {from}–{to}",
   "walk.bandOver": "minti {from} ko fiye",
   "walk.residents": "Mazauna",
@@ -1683,4 +1734,125 @@ export const editorsHa = {
   "rail.landToBuy": "Yana buƙatar sayen ƙasa",
   "rail.landToBuyHint":
     "Dogon yana wucewa a wajen hanyoyin jama'a: teburan kuɗi suna ƙara ƙasar da ke gefensa (ba a cikin rami ko kan gada ba) da ƙarƙashin tashoshin da yake kaiwa a saman ƙasa, tare da diyya ga gine-gine.",
+  "suggest.open": "Ba da shawarar hanyoyi",
+  "suggest.title": "Ba da shawarar hanyoyin bas",
+  "suggest.intro":
+    "Yana zana zanen hanyoyi inda tafiye-tafiye da yawa ba su da kyakkyawan sufurin jama'a, gwargwadon motocin bas da za ka iya gudanarwa. Hanyoyin da ka zana suna nan yadda suke.",
+  "suggest.mode": "Nau'in sufuri",
+  "suggest.buses": "Motocin bas da ke aiki",
+  "suggest.maxLines": "Mafi yawan hanyoyi (0: babu iyaka)",
+  "suggest.headway": "Tazarar zabin da ya fi yawan zuwa (minti)",
+  "suggest.walk": "Tafiya zuwa tasha (m)",
+  "suggest.run": "Ba da shawara",
+  "suggest.close": "Rufe",
+  "suggest.loadingDemand": "Ana karanta sabon aikin buƙata…",
+  "suggest.loadingPeople": "Ana loda inda mutane ke zaune…",
+  "suggest.computing": "Ana zana zanen hanyoyi…",
+  "suggest.fromDemand":
+    "Daga aikin buƙata na {date}: tafiye-tafiye tsakanin yankuna da sufurin jama'a ke yi musu mummunan hidima.",
+  "suggest.fromEstimate":
+    "Kiyasi, ba a daidaita ba: babu kammalallen aikin buƙata mai cibiyoyin yankuna, don haka ana rarraba tafiye-tafiye daga inda mutane ke zaune a {area}. Aikin buƙata (sashen Buƙata) yana ba da kyawawan zane.",
+  "suggest.areaProject": "yankin aikin",
+  "suggest.areaView": "kallon taswira",
+  "suggest.noArea": "Babu yankin da za a duba: zana yankin aikin ko matsar da taswira.",
+  "suggest.tooLarge":
+    "Yankin ya yi girma da yawa don kiyasi (fadinsa ya wuce km {km}). Kusanta ko zana ƙaramin yankin aiki.",
+  "suggest.popLoading":
+    "Bayanan yawan jama'a na {countries} har yanzu ana saukewa zuwa sabar. Sake gwadawa bayan 'yan mintoci.",
+  "suggest.popUnavailable":
+    "Babu bayanan yawan jama'a ga wannan yankin: {reason}. Shigo da layin yawan jama'a a GIS › Yawan jama'a.",
+  "suggest.problem.noTrips":
+    "Babu tafiye-tafiyen da za a yi wa hidima: aikin buƙata bai lissafa tafiye-tafiyen da sufurin jama'a ke yi musu mummunan hidima ba, ko babu wanda ke zaune a yankin.",
+  "suggest.problem.noCandidates":
+    "Ba za a iya zana kowace hanya ba: tafiye-tafiye mafi ƙarfi sun gajarta da km {km}, ko hanya a gefensu za ta yi karkata da yawa.",
+  "suggest.problem.fewBuses":
+    "Ko da mafi gajeren zanen hanya yana bukatar motoci fiye da yadda ka saita. Ba da izinin ƙarin motoci ko tazara mafi tsawo.",
+  "suggest.problem.weakLines":
+    "Buƙata ta yi kaɗan ga hanyar da ta cancanta: wasu zanen hanyoyi suna yi wa ƙasa da tafiye-tafiye {min} a kowace awa-bas hidima, an bar su.",
+  "suggest.served": "Hanyoyinka sun riga sun yi wa tafiye-tafiye {trips} a ranar aiki hidima; an bar su.",
+  "suggest.kind.frequent": "Hanyoyi masu yawan zuwa",
+  "suggest.kind.balanced": "Daidaitacce",
+  "suggest.kind.coverage": "Faɗin isa",
+  "suggest.optionLine": "Hanyoyi {lines} · kowane minti {headway} · motoci {buses}",
+  "suggest.trips":
+    "Tafiye-tafiyen da aka yi wa hidima a ranar aiki: {direct} kai tsaye, {change} da canji ɗaya ({share} % na duk tafiye-tafiye)",
+  "suggest.people": "Mutane a nisan tafiya da ƙafa daga tasha: {people}",
+  "suggest.productivity": "Tafiye-tafiye {rate} a kowace awa-bas · awa-bas {hours} a ranar aiki",
+  "suggest.cost": "Kuɗin gudanarwa kusan US$ {cost} a shekara (farashin ɗakin karatu, PPP 2023)",
+  "suggest.show": "Nuna a taswira",
+  "suggest.shown": "A taswira",
+  "suggest.addAll": "Ƙara waɗannan hanyoyin",
+  "suggest.add": "Ƙara",
+  "suggest.lineRow": "km {km} · tashoshi {stops} · motoci {buses} · tafiye-tafiye {trips}",
+  "suggest.lineName": "Hanyar da aka ba da shawara {n}",
+  "suggest.added":
+    "An ƙara hanyoyi {n} kuma an bi da su a tituna. Buɗe hanya don matsar da tashoshi ka canza ta kamar kowace hanya; ana sake lissafa hanyarta da saitunan titunanka.",
+  "suggest.estimateNote":
+    "Tsawo da motoci kiyasi ne da layukan miƙe tsakanin tashoshi; ana lissafa su a tituna da zarar an bi da hanya.",
+  "suggest.routing": "Ana bi da hanyoyin da aka ƙara a tituna… {done} cikin {count}",
+  "suggest.notRouted":
+    "{name}: ba a sami cikakkiyar hanya a tituna ba. Buɗe hanyar ka matsar da jajayen tashoshinta zuwa titunan da bas zai iya bi.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Isa ga wurare",
+  "acc.intro":
+    "Ayyuka, makarantu, jami'o, asibitoci da asibitocin shan magani nawa ne mutanen kowane yankin bukata za su iya isa da sufurin jama'a da ƙafa cikin minti 30, 45 da 60, kafin da bayan layukan aikin. Lokaci daga ƙofa zuwa ƙofa ne daga tsakiyar yanki, matsakaicin tashi kowane minti 10 daga 07:00 zuwa 09:00.",
+  "acc.beforeGtfs":
+    "Kafin: hanyar sadarwa da ke akwai da aka shigo da ita daga GTFS (ciyarwa {count}). Bayan: layukan aikin da hanyar sadarwa da ke akwai.",
+  "acc.beforeWalk":
+    "Kafin: tafiya da ƙafa kawai, domin ba a shigo da hanyar sadarwa daga GTFS ba. Bayan: layukan aikin.",
+  "acc.drawFirst": "Zana layin titi ko wallafa layukan jirgin ƙasa tukuna.",
+  "acc.compute": "Ƙididdige isa",
+  "acc.computeAgain": "Sake ƙididdigewa",
+  "acc.step.zones": "Ana loda mutane, ayyuka da wuraren yankuna…",
+  "acc.step.before": "Lokutan tafiya kafin…",
+  "acc.step.after": "Lokutan tafiya bayan…",
+  "acc.stale": "Layuka, yankuna ko wurare sun canza tun wannan ƙididdiga. Sake ƙididdigewa don sabuntawa.",
+  "acc.what": "Wurare",
+  "acc.within": "Cikin",
+  "acc.minutes": "minti {minutes}",
+  "acc.kind.jobs": "Ayyuka",
+  "acc.kind.schools": "Makarantu",
+  "acc.kind.universities": "Jami'o'i da kwalejoji",
+  "acc.kind.hospitals": "Asibitoci",
+  "acc.kind.clinics": "Asibitocin shan magani da likitoci",
+  "acc.headline":
+    "Mazauni yana isa a matsakaici {after} ({what}) cikin minti {minutes}, idan aka kwatanta da {before} a da.",
+  "acc.gaining":
+    "Mazauna {people} cikin {total} suna isa fiye da da; {newly} suna isa wani wuri a karon farko.",
+  "acc.showOnMap": "Nuna a taswira",
+  "acc.mapShows": "Taswira tana nuna",
+  "acc.show.after": "Bayan",
+  "acc.show.before": "Kafin",
+  "acc.show.gain": "Ƙari",
+  "acc.legend.none": "babu",
+  "acc.legend.noGain": "babu ƙari",
+  "acc.selected": "{name}: mazauna {people} suna isa {after} ({what}) cikin minti {minutes} ({before} a da).",
+  "acc.table": "Isa ga kowane yanki",
+  "acc.tableCaption":
+    "{what} cikin minti {minutes}, mafi girman ƙari da farko. Taɓa yanki don zuwa gare shi.",
+  "acc.col.zone": "Yanki",
+  "acc.col.people": "Mazauna",
+  "acc.col.before": "Kafin",
+  "acc.col.after": "Bayan",
+  "acc.col.gain": "Ƙari",
+  "acc.prev": "Na baya",
+  "acc.next": "Na gaba",
+  "acc.page": "Shafi {page} na {pages}",
+  "acc.note":
+    "Ma'aunin damar tarawa (Geurs da van Wee 2004). Ayyuka, makarantu, asibitoci da sauran wurare suna fitowa daga yankunan bukata: ƙimar aikin da kansa, in ba haka ba WorldPop da OpenStreetMap. Tafiya zuwa da daga tasha layi madaidaici ne sau ma'aunin zagayawa, a saurin tafiya na mai tsara tafiya.",
+  "acc.note.capped":
+    "An bar tayal ɗin taswira {count} na gine-gine da wurare: yankunan sun rufe fili mai girma sosai.",
+  "acc.note.outside": "Wurare {count} da aka ɗora suna wajen dukkan yankuna kuma ba a ƙirga su ba.",
+  "acc.note.noCountry":
+    "Ba a loda kason ma'aikata na ƙasar ba, don haka ana amfani da kaso na yau da kullum.",
+  "acc.upload.title": "Wuraren ku",
+  "acc.upload.hint":
+    "Ɗora fayil ɗin GeoJSON na maki. Rukuni yana fitowa daga kadarar category, kind, type ko amenity, adadi daga count, jobs, capacity, weight ko value (1 idan babu).",
+  "acc.upload.button": "Ɗora wurare",
+  "acc.upload.replace": "Maye gurbi",
+  "acc.upload.remove": "Cire",
+  "acc.upload.loaded": "{name}: maki {count} ({kinds})",
+  "acc.upload.notGeoJson": "Wannan ba fayil ɗin GeoJSON mai abubuwa ba ne.",
+  "acc.upload.noPoints": "Fayil ɗin ba shi da maki.",
+  "acc.upload.skipped": "An bar abubuwa {count}: babu wuri, fiye da maki 10,000 ko fiye da rukuni 12.",
 } satisfies EditorMessages;

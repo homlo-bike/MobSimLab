@@ -6,12 +6,22 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.json --noEmit && vite build && vite build -c vite.server.config.ts",
+    "build": "tsc -p tsconfig.json --noEmit && vite build && vite build -c vite.server.config.ts && vite build -c vite.compute.config.ts",
     "build:server": "vite build -c vite.server.config.ts",
+    "build:compute": "vite build -c vite.compute.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:visual": "node e2e/build-site.mjs",
+    "test:visual": "playwright test"
   },
   "dependencies": {
+    "@deck.gl/core": "9.4.2",
+    "@deck.gl/geo-layers": "9.4.2",
+    "@deck.gl/layers": "9.4.2",
+    "@deck.gl/mapbox": "9.4.2",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
     "maplibre-gl": "^6.16.0",
     "pino": "^10.4.0",
     "react": "^19.3.1",
@@ -19,6 +29,7 @@
     "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",

@@ -17,6 +17,7 @@ import { lineStats } from "../street-lines/summary";
 import { type Translate, translate } from "../../i18n/i18n";
 import type { FerryLine } from "./ferries";
 import type { RopewayLine } from "./ropeways";
+import { oneWayS } from "../railways/tripTime";
 
 /** One line of the project, rail or street, with what it offers. */
 export interface LineFact {
@@ -60,6 +61,8 @@ export interface LineFact {
   /** Vehicle- or train-hours and km a year, as in the cost estimate. */
   hoursPerYear: number;
   kmPerYear: number;
+  /** Vehicle- or train-hours on a weekday, as in the cost estimate (0 without service). */
+  hoursPerWeekday: number;
   /** Why the line has no service figures, when it has none. */
   problem: string | null;
 }
@@ -112,7 +115,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
     const units = Math.max(1, Math.round(l.units));
     const stops = l.stations.filter((id) => railway!.stations.some((st) => st.id === id)).length;
     const running = !!r && r.trains > 0;
-    const tripS = running ? ((r.outbound_s ?? 0) + (r.return_s ?? r.outbound_s ?? 0)) / 2 : 0;
+    const tripS = running ? oneWayS(r) : 0;
     const tripMin = tripS > 0 ? tripS / 60 : null;
     const places = (train?.capacity ?? 0) * units;
     out.push({
@@ -140,6 +143,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: running && l.peak_headway_min > 0 ? (60 / l.peak_headway_min) * places : 0,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: running
         ? null
         : ((r?.issues[0] !== undefined
@@ -186,6 +190,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: headway ? (60 / headway) * places : 0,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: s.inService > 0 ? null : t("net.problem.noService"),
     });
   });
@@ -219,6 +224,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: (3600 / r.headwayS) * r.placesPerCabin,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: null,
     });
   }
@@ -252,6 +258,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
       capacityPerHour: (3600 / f.headwayS) * f.placesPerVessel,
       hoursPerYear: s.hoursPerYear,
       kmPerYear: s.kmPerYear,
+      hoursPerWeekday: s.hoursPerWeekday ?? 0,
       problem: null,
     });
   }

@@ -1,8 +1,19 @@
 import { tNow } from "../../i18n/i18n";
+import { vehicleById } from "../street-lines/service";
+import type { SavedStreetLine } from "../street-lines/saved";
 import type { LineView, VehicleProfile } from "../street-lines/types";
 import type { Network, RailView, TrackView } from "../railways/types";
 import type { SavedPluginLine, SpanNoiseShape, WaterNoiseShape } from "../../kits/saved";
 import type { Flows, LonLat, NoiseLine, NoisePointSource, NoiseRange } from "./types";
+
+/**
+ * Purpose: the propulsion noise change of a street line's vehicle (catalogue or own), dB, or null when the
+ * vehicle has none and the project's `noise.electric_road_propulsion_delta_db` applies.
+ */
+export function lineNoiseDelta(line: Pick<SavedStreetLine, "vehicle">): number | null {
+  const d = vehicleById(line.vehicle)?.noise_delta_db;
+  return typeof d === "number" && Number.isFinite(d) ? d : null;
+}
 
 /**
  * Purpose: a street line as noise sources, one per routed leg (both directions of the circuit, so a
@@ -14,6 +25,7 @@ export function streetLineSources(
   profile: VehicleProfile,
   flows: Flows,
   electric: boolean,
+  electricDeltaDb: number | null = null,
 ): NoiseLine[] {
   const n = view.points.length;
   return view.legs
@@ -30,6 +42,7 @@ export function streetLineSources(
         label: tNow("noise.afterPoint", { n: l.index + 1 }),
         mode: profile.mode,
         electric: electric || profile.mode === "trolleybus",
+        electric_delta_db: electricDeltaDb,
         vehicle_length_m: profile.length_m,
         flows,
         points: l.coords,
@@ -188,6 +201,8 @@ function ferrySources(id: string, name: string, x: WaterNoiseShape): NoisePointS
           lw_key: "noise.ferry_cruise_lw_db",
           context,
           active: scale(PLUGIN_SERVICE, (2 * (d / n) * sPerM) / x.headway_s),
+          // The leg's mean speed: the sound power under way rises with it (noise.ferry_cruise_speed_slope_db).
+          speed_ms: 1 / sPerM,
         });
       }
     }

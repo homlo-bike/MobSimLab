@@ -17,7 +17,10 @@ import { workspaceUiTe } from "./workspace-ui/te";
 import { pluginCodeTe } from "./plugin-code/te";
 import { populationTe } from "./population/te";
 import { resultsTe } from "./results/te";
+import { consoleTe } from "./console/te";
 import { pluginsTe } from "./plugins/te";
+import { mapLayersTe } from "./map-layers/te";
+import { otherProjectsTe } from "./other-projects/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
 import type { Messages } from "./en";
@@ -130,6 +133,12 @@ export const te: Messages = {
   "console.agent.changed": "{client} “{name}” సన్నివేశాన్ని మార్చింది.",
   "console.agent.deleted": "{client} “{name}” సన్నివేశాన్ని తొలగించింది.",
   "console.agent.unnamed": "ఒక AI ఏజెంట్",
+  "console.source.results": "ఫలితాలు",
+  "console.comments": "వ్యాఖ్యలు",
+  "console.noComments": "కొత్త వ్యాఖ్యలు లేవు.",
+  "console.job.done": "{job} పూర్తయింది.",
+  "console.job.failed": "{job} విఫలమైంది: {error}",
+  "console.job.calculation": "లెక్కింపు",
   "settings.savedToAccount": "మీ ఖాతాలో సేవ్ అవుతాయి, కాబట్టి ఇతర పరికరాల్లోనూ మీతో ఉంటాయి.",
 
   "language.title": "భాష",
@@ -507,22 +516,12 @@ export const te: Messages = {
   "map.places": "దొరికిన స్థలాలు",
   "map.searchCredit": "స్థలాల పేర్లు © OpenStreetMap సహకారులు, Photon తో వెతికినవి",
   "map.layers": "మ్యాప్ పొరలు",
-  "map.alwaysShow": "ఎప్పుడూ చూపించు",
-  "map.alwaysShowHint":
-    "ఏ సాధనం తెరిచి ఉన్నా ప్రతి మ్యాప్ ట్యాబ్‌లో కనిపిస్తుంది. ఈ ప్రాజెక్ట్ కోసం మీ ఖాతాలో సేవ్ అవుతుంది.",
-  "map.pin.serviceLines": "సర్వీస్ లైన్లు",
-  "map.pin.tracks": "పట్టాలు",
-  "map.pin.stations": "స్టేషన్లు",
-  "map.pin.stops": "స్టాప్‌లు",
-  "map.pin.streetSetups": "వీధి సెటప్‌లు",
-  "map.pin.regions": "ప్రాంతాలు",
   "map.basemap": "ఆధార మ్యాప్",
   "map.streetMap": "మ్యాప్",
   "map.aerial": "వైమానిక",
   "map.aerialNote":
     "పిక్సెల్‌కు సుమారు 10 మీ ఉపగ్రహ చిత్రాలు: భూ వినియోగం చూడటానికి బాగుంటాయి, పట్టాలు లేదా అంచులు గీయడానికి చాలా ముతకగా ఉంటాయి.",
   "map.imageryDate": "చిత్రం తేదీ",
-  "map.projectLayers": "ప్రాజెక్ట్ పొరలు",
   "map.cvd": "రంగు దృష్టి ప్రివ్యూ",
   "map.cvd.none": "సాధారణ రంగు దృష్టి",
   "map.cvd.protanopia": "ప్రొటానోపియా (ఎరుపు కోన్‌లు లేవు)",
@@ -531,7 +530,6 @@ export const te: Messages = {
   "map.cvd.achromatopsia": "అక్రోమాటోప్సియా (రంగులు లేవు)",
   "map.cvd.hint":
     "ఈ రంగు దృష్టి ఉన్నవారికి మ్యాప్ ఎలా కనిపిస్తుందో చూపిస్తుంది; లైన్ రంగులు, బ్యాండ్‌లు వేరుగా గుర్తించగలమో తనిఖీ చేయడానికి. ఈ బ్రౌజర్ ట్యాబ్‌లో మాత్రమే ప్రివ్యూ; ఎగుమతులు తమ రంగులను ఉంచుకుంటాయి.",
-  "map.noLayers": "మీరు గీసిన లైన్లు, ఫలితాలు ఇక్కడ కనిపిస్తాయి.",
   "map.group.streetLines": "వీధి లైన్లు",
   "map.group.railways": "రైల్వేలు",
   "map.group.cableFerry": "కేబుల్ కార్లు, ఫెర్రీలు",
@@ -603,10 +601,13 @@ export const te: Messages = {
   ...pluginCodeTe,
   ...populationTe,
   ...resultsTe,
+  ...consoleTe,
   ...roadTe,
   ...adviceTe,
   ...calendarTe,
   ...pluginsTe,
   ...streetPhotosTe,
+  ...mapLayersTe,
+  ...otherProjectsTe,
   ...pluginAdminTe,
 };

@@ -17,7 +17,10 @@ import { workspaceUiTr } from "./workspace-ui/tr";
 import { pluginCodeTr } from "./plugin-code/tr";
 import { populationTr } from "./population/tr";
 import { resultsTr } from "./results/tr";
+import { consoleTr } from "./console/tr";
 import { pluginsTr } from "./plugins/tr";
+import { mapLayersTr } from "./map-layers/tr";
+import { otherProjectsTr } from "./other-projects/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
 import type { Messages } from "./en";
@@ -130,6 +133,12 @@ export const tr: Messages = {
   "console.agent.changed": "{client} “{name}” senaryosunu değiştirdi.",
   "console.agent.deleted": "{client} “{name}” senaryosunu sildi.",
   "console.agent.unnamed": "Bir YZ ajanı",
+  "console.source.results": "Sonuçlar",
+  "console.comments": "Yorumlar",
+  "console.noComments": "Yeni yorum yok.",
+  "console.job.done": "{job} tamamlandı.",
+  "console.job.failed": "{job} başarısız: {error}",
+  "console.job.calculation": "Hesaplama",
   "settings.savedToAccount": "Hesabınıza kaydedilir, böylece diğer cihazlarınızda da geçerli olur.",
 
   "language.title": "Dil",
@@ -507,22 +516,12 @@ export const tr: Messages = {
   "map.places": "Bulunan yerler",
   "map.searchCredit": "Yer adları © OpenStreetMap katkıcıları, Photon ile bulundu",
   "map.layers": "Harita katmanları",
-  "map.alwaysShow": "Her zaman göster",
-  "map.alwaysShowHint":
-    "Hangi araç açık olursa olsun her harita sekmesinde görünür. Bu proje için hesabınızda saklanır.",
-  "map.pin.serviceLines": "Hatlar",
-  "map.pin.tracks": "Raylar",
-  "map.pin.stations": "İstasyonlar",
-  "map.pin.stops": "Duraklar",
-  "map.pin.streetSetups": "Sokak ayarları",
-  "map.pin.regions": "Bölgeler",
   "map.basemap": "Altlık harita",
   "map.streetMap": "Harita",
   "map.aerial": "Hava",
   "map.aerialNote":
     "Piksel başına yaklaşık 10 m uydu görüntüsü: arazi kullanımını görmek için iyi, ray veya bordür çizmek için fazla kaba.",
   "map.imageryDate": "Görüntü tarihi",
-  "map.projectLayers": "Proje katmanları",
   "map.cvd": "Renk görme önizlemesi",
   "map.cvd.none": "Normal renk görme",
   "map.cvd.protanopia": "Protanopi (kırmızı koni yok)",
@@ -531,7 +530,6 @@ export const tr: Messages = {
   "map.cvd.achromatopsia": "Akromatopsi (renk yok)",
   "map.cvd.hint":
     "Haritayı bu renk görmeye sahip kişilerin gördüğü gibi gösterir; hat renklerinin ve bantların ayırt edilebildiğini denetlemek içindir. Yalnızca bu tarayıcı sekmesinde bir önizlemedir; dışa aktarımlar renklerini korur.",
-  "map.noLayers": "Çizdiğiniz hatlar ve sonuçlar burada görünür.",
   "map.group.streetLines": "Cadde hatları",
   "map.group.railways": "Demiryolları",
   "map.group.cableFerry": "Teleferikler ve feribotlar",
@@ -606,10 +604,13 @@ export const tr: Messages = {
   ...pluginCodeTr,
   ...populationTr,
   ...resultsTr,
+  ...consoleTr,
   ...roadTr,
   ...adviceTr,
   ...calendarTr,
   ...pluginsTr,
   ...streetPhotosTr,
+  ...mapLayersTr,
+  ...otherProjectsTr,
   ...pluginAdminTr,
 };

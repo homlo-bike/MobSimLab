@@ -1,7 +1,12 @@
+import { STOP_RULES } from "../map/stopRules";
+import { snappedOr } from "../features/other-projects/snap";
+import { useEngineValue } from "../shell/useEngineValue";
+import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../i18n/i18n";
+import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
 import { loadKits, spanSystem } from "./engine";
@@ -174,7 +179,8 @@ export function SpanLineEditor({
   const [doc, setDoc] = useState<SpanDoc>(() =>
     initial ? { ...emptyDoc(tool), ...initial } : loadLocal(storageKey, emptyDoc(tool)),
   );
-  const [mode, setMode] = useState<Tool>("add");
+  // Select and move in hand on opening, as in every Create tool.
+  const [mode, setMode] = useState<Tool>("select");
   const [selected, setSelected] = useState<number | null>(null);
 
   useEffect(() => {
@@ -254,20 +260,23 @@ export function SpanLineEditor({
   }, [coordsKey, useTerrain, loadTerrain]);
   const current = useTerrain && terrain?.key === coordsKey ? terrain.data : null;
 
-  const view: SpanView | null = useMemo(() => {
-    if (!kits) return null;
-    try {
+  const view: SpanView | null = useEngineValue(
+    () => {
+      if (!kits) return null;
       const flat = { stations: doc.stations, system, towers: doc.towers };
       if (!current) return kits.buildSpanLine(flat);
       // Section lengths as the kit measures them, so terrain chainages line up with its own.
-      const lengths = kits.buildSpanLine(flat).sections.map((x) => x.length_m);
-      const { stations, ground } = withTerrain(doc.stations, current, lengths);
-      return kits.buildSpanLine({ stations, system, towers: doc.towers, ground });
-    } catch (e) {
-      setError(engineErrorText(e));
-      return null;
-    }
-  }, [kits, doc.stations, doc.towers, system, current]);
+      const withGround = (built: SpanView) => {
+        const lengths = built.sections.map((x) => x.length_m);
+        const { stations, ground } = withTerrain(doc.stations, current, lengths);
+        return kits.buildSpanLine({ stations, system, towers: doc.towers, ground });
+      };
+      const built = kits.buildSpanLine(flat);
+      return built instanceof Promise ? built.then(withGround) : withGround(built);
+    },
+    [kits, doc.stations, doc.towers, system, current],
+    (e) => setError(engineErrorText(e)),
+  );
   const heights = useMemo(
     () => withTerrain(doc.stations, current, []).stations.map((s) => s.elevation_m),
     [doc.stations, current],
@@ -354,11 +363,19 @@ export function SpanLineEditor({
     });
   }, [map, doc.stations, view]);
 
+  // Markers are small squares until the cable car and ferry stop zoom (map/stopRules).
+  const full = useZoomAtLeast(map, STOP_RULES.kit.name);
   // Station markers.
   useEffect(() => {
     if (!map) return;
     const markers = doc.stations.map((s, i) => {
-      const el = stationElement(i + 1, s.name || tNow("cable.station", { n: i + 1 }), color, selected === i);
+      const el = stationElement(
+        i + 1,
+        s.name || tNow("cable.station", { n: i + 1 }),
+        color,
+        selected === i,
+        !full && selected !== i,
+      );
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         setSelected(i);
@@ -371,7 +388,7 @@ export function SpanLineEditor({
       return mk;
     });
     return () => markers.forEach((mk) => mk.remove());
-  }, [map, doc.stations, color, selected]);
+  }, [map, doc.stations, color, selected, full]);
 
   // Clicks add stations.
   const latest = useRef({ mode, otherStops });
@@ -383,7 +400,8 @@ export function SpanLineEditor({
       const at: LonLat = [e.lngLat.lng, e.lngLat.lat];
       // On a station of another line: the same station, so the journey planner changes there.
       const shared = sharedStop(at, latest.current.otherStops);
-      const lonlat = shared ? shared.lonlat : at;
+      // Else close to a stop or station of another project shown on the map: onto it.
+      const lonlat = shared ? shared.lonlat : snappedOr(map, at);
       setDoc((d) => ({
         ...d,
         stations: [
@@ -424,6 +442,10 @@ export function SpanLineEditor({
 
   const modes = tool.modes.map((id) => findMode(id)?.mode).filter((x) => x !== undefined);
   const reversible = system.operation === "reversible";
+  // With the message console on (App settings), the hint, start-up and errors are lines there instead.
+  useConsoleMessage("tool", tool.label, mode === "add" ? t("cable.hint.add") : t("cable.hint.select"));
+  useConsoleMessage("system", tool.label, !kits && !error ? t("cable.starting") : null);
+  useConsoleMessage("error", tool.label, error);
   const body = (
     <div className="flex flex-col gap-3 px-4 pt-1 pb-5 text-sm md:px-5">
       <LinePicker
@@ -453,9 +475,6 @@ export function SpanLineEditor({
           </button>
         </div>
       </div>
-      <p className="text-xs text-slate-500">
-        {mode === "add" ? t("cable.hint.add") : t("cable.hint.select")}
-      </p>
       <label className="flex flex-col gap-1">
         <span className="text-xs font-medium text-slate-600">{t("cable.modeSystem")}</span>
         <select
@@ -521,12 +540,6 @@ export function SpanLineEditor({
           />
         </label>
       </div>
-      {error && (
-        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 text-red-900">
-          {error}
-        </p>
-      )}
-      {!kits && !error && <p className="text-slate-500">{t("cable.starting")}</p>}
       {view && doc.stations.length >= 2 && (
         <div className="grid grid-cols-2 gap-2" aria-label={t("kit.summary")}>
           <Stat label={t("kit.length")} value={fmtLen(view.length_m)} />

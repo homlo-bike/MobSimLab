@@ -207,6 +207,9 @@ export class CachedDesignerAway {
   private caught: Promise<void> = Promise.resolve();
   /** The topology of a build, asked for once. */
   private topo: { built: string; value: Promise<string> } | null = null;
+  /** Every setting and terrain tile sent, in order, and the last build: what a new engine is told again. */
+  private history: AwayCall[] = [];
+  private lastBuild: AwayCall | null = null;
 
   constructor(
     private readonly run: (call: AwayCall) => Promise<string>,
@@ -230,17 +233,32 @@ export class CachedDesignerAway {
   change(token: string, call: AwayCall) {
     this.inputs = hashText(`${this.inputs}\u0000${token}`);
     this.behind.push(call);
+    this.history.push(call);
   }
 
   /** Purpose: add a terrain tile (heights as JSON text); the next build has its gradients. */
   addTerrainTile(x: number, y: number, heights: string) {
     this.inputs = hashText(`${this.inputs}\u0000${terrainToken(x, y, heights)}`);
-    this.behind.push({ method: "add_terrain_tile", args: [x, y, heights] });
+    const call: AwayCall = { method: "add_terrain_tile", args: [x, y, heights] };
+    this.behind.push(call);
+    this.history.push(call);
+  }
+
+  /**
+   * Purpose: the engine was started again (the one before stopped: the connection to the server was lost, the
+   * server restarted, or it was idle too long). The new one knows nothing yet: the settings, terrain tiles and
+   * last build are sent again before the next call, instead of that call running on an empty engine (B108).
+   */
+  reset() {
+    this.behind = [...this.history, ...(this.lastBuild ? [this.lastBuild] : [])];
+    this.caught = Promise.resolve();
+    this.topo = null;
   }
 
   async build(doc: string, draft: number): Promise<string> {
     const key = hashText(`${this.inputs}\u0000build\u0000${draft}\u0000${doc}`);
     const call: AwayCall = { method: "build", args: [doc, draft] };
+    this.lastBuild = call;
     const v = recall(key);
     if (v !== undefined) {
       this.behind.push(call);

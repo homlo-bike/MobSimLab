@@ -5,6 +5,7 @@
 import data from "./defaults.generated.json";
 import { paramNumber } from "../../workspace/preferences";
 import type { Network, RailView } from "../railways/types";
+import { fullTiming } from "../street-lines/modes";
 import { streetLineColor, type StreetLinesDoc } from "../street-lines/saved";
 import type { DemandPoint, LonLat, StopPoint, WalkSettings } from "./types";
 
@@ -32,6 +33,14 @@ export const PREF = {
 
 /** The walk rule's minutes from the library (`analysis.walk_rule_minutes`, central 15). */
 export const LIBRARY_MINUTES = LIB.walk_rule_minutes;
+
+/**
+ * Purpose: the longest headway a line may have for its stops to count as frequent (`analysis.frequent_headway_min`,
+ * central 15, ITDP People Near Frequent Transit): the project's value where set, else the library's.
+ */
+export function frequentHeadwayMin(prefs?: Record<string, number>): number {
+  return paramNumber("analysis.frequent_headway_min", prefs);
+}
 
 /** Shortest and longest walk limit the panel accepts, minutes. */
 export const MIN_MINUTES = 1;
@@ -109,6 +118,11 @@ export interface ProjectLine {
   color: string;
   kind: "street" | "rail";
   directions: LineDirection[];
+  /**
+   * Minutes between departures all day: the longer of the peak and off-peak headway, so a line counts as
+   * frequent only when it is frequent outside the peaks too; null when the line has no headway.
+   */
+  headwayMin: number | null;
 }
 
 export interface ProjectNetwork {
@@ -139,6 +153,8 @@ export function streetNetwork(doc: StreetLinesDoc | null): ProjectNetwork {
           }),
         }))
       : [{ stops: own.map((p) => id(p.id)), route: null }];
+    const timing = fullTiming(l.timing);
+    const allDay = Math.max(timing.headwayMin, timing.offPeakHeadwayMin);
     lines.push({
       id: `street-${i}`,
       name: l.name || `${i + 1}`,
@@ -146,6 +162,7 @@ export function streetNetwork(doc: StreetLinesDoc | null): ProjectNetwork {
       color: streetLineColor(l),
       kind: "street",
       directions: directions.map((d) => ({ ...d, route: d.route && d.route.length >= 2 ? d.route : null })),
+      headwayMin: timing.headwayMin > 0 && allDay > 0 ? allDay : null,
     });
   }
   return { stops, lines };
@@ -171,6 +188,10 @@ export function railNetwork(net: Network | null, view: RailView | null): Project
         color: l.color,
         kind: "rail",
         directions: [{ stops: st.map(id), route: null }],
+        headwayMin:
+          l.peak_headway_min > 0
+            ? Math.max(l.peak_headway_min, l.offpeak_headway_min > 0 ? l.offpeak_headway_min : 0)
+            : null,
       },
     ];
   });
@@ -182,6 +203,19 @@ export function mergeNetworks(...nets: ProjectNetwork[]): ProjectNetwork {
   const seen = new Set<string>();
   const stops = nets.flatMap((n) => n.stops).filter((s) => !seen.has(s.id) && seen.add(s.id));
   return { stops, lines: nets.flatMap((n) => n.lines) };
+}
+
+/**
+ * Purpose: the stops served by a frequent line: one whose all-day headway is at most `maxHeadwayMin`.
+ * Output: their ids, in the order of `net.stops`.
+ */
+export function frequentStops(net: ProjectNetwork, maxHeadwayMin: number): string[] {
+  const served = new Set(
+    net.lines
+      .filter((l) => l.headwayMin !== null && l.headwayMin <= maxHeadwayMin + 1e-9)
+      .flatMap((l) => l.directions.flatMap((d) => d.stops)),
+  );
+  return net.stops.filter((s) => served.has(s.id)).map((s) => s.id);
 }
 
 /** Purpose: the stops as the engine takes them. */

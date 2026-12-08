@@ -321,7 +321,12 @@ type KeptProfile = (Arc<SpeedProfile>, Vec<f64>);
 #[derive(Clone, Debug)]
 struct Stack {
     track: usize,
-    capacity: usize,
+    /// Length trains may stand on, m: the track less the stop margin, with one gap more (each train
+    /// counts its length and a gap). Trains of different lengths share it (Syria N1: 179 m intercity
+    /// trains and 71 m units; counted in trains of the first line, the units got a train a siding).
+    room_m: f64,
+    /// Most trains at once: one on a track other trains run over.
+    max_trains: usize,
     now: Vec<usize>,
     morning: Vec<usize>,
     /// An end-station siding where trains only wait between trips: none stays overnight.
@@ -344,8 +349,22 @@ impl Stack {
                 .any(|&(_, a, d)| a < arrive_s && d.is_finite() && d > arrive_s)
     }
 
-    /// Purpose: most trains on the track at once from `from_s` until `to_s`.
-    fn peak(&self, from_s: f64, to_s: f64) -> usize {
+    /// Purpose: whether trains `on` (each `len(v)` long with its gap) leave room for one more of
+    /// `extra_m`.
+    fn fits(&self, on: &[usize], len: &dyn Fn(usize) -> f64, extra_m: f64) -> bool {
+        on.len() < self.max_trains
+            && on.iter().map(|&v| len(v)).sum::<f64>() + extra_m <= self.room_m + 1e-6
+    }
+
+    /// Purpose: whether the track has room for one more train of `extra_m` all the time from
+    /// `from_s` until `to_s`, with the trains it holds then.
+    fn room_during(
+        &self,
+        from_s: f64,
+        to_s: f64,
+        len: &dyn Fn(usize) -> f64,
+        extra_m: f64,
+    ) -> bool {
         std::iter::once(from_s)
             .chain(
                 self.stays
@@ -353,9 +372,31 @@ impl Stack {
                     .map(|x| x.1)
                     .filter(|&a| a > from_s && a < to_s),
             )
-            .map(|x| self.stays.iter().filter(|s| s.1 <= x && x < s.2).count())
-            .max()
-            .unwrap_or(0)
+            .all(|x| {
+                let on: Vec<usize> = self
+                    .stays
+                    .iter()
+                    .filter(|s| s.1 <= x && x < s.2)
+                    .map(|s| s.0)
+                    .collect();
+                self.fits(&on, len, extra_m)
+            })
+    }
+
+    /// Purpose: whether the trains on the track all the time from `from_s` on fit on it.
+    fn holds_from(&self, from_s: f64, len: &dyn Fn(usize) -> f64) -> bool {
+        std::iter::once(from_s)
+            .chain(self.stays.iter().map(|x| x.1).filter(|&a| a > from_s))
+            .all(|x| {
+                let on: Vec<usize> = self
+                    .stays
+                    .iter()
+                    .filter(|s| s.1 <= x && x < s.2)
+                    .map(|s| s.0)
+                    .collect();
+                on.len() <= self.max_trains
+                    && on.iter().map(|&v| len(v)).sum::<f64>() <= self.room_m + 1e-6
+            })
     }
 
     /// Purpose: note when train `v` leaves (a morning train: it was there from the start).
@@ -381,6 +422,7 @@ type Blocker = Option<(usize, TdsId)>;
 /// [`Blocking::follow`]).
 type Placed = (usize, f64, f64, Option<(Dir, f64)>);
 
+#[derive(Clone)]
 struct Planner<'a> {
     m: &'a Model,
     lines: &'a [LineSpec],
@@ -397,6 +439,8 @@ struct Planner<'a> {
     /// The track pieces each line direction's usual run passes, with the direction it runs them in.
     heads: HashMap<(usize, u8), HashSet<(PieceId, Dir)>>,
     vehicles: Vec<Vehicle>,
+    /// Each train's length with the gap to the next on a storage track, m, by vehicle.
+    train_len: HashMap<usize, f64>,
     stacks: Vec<Stack>,
     /// Whether a pull-out may bring a train from stabling farther than [`MAX_EMPTY_RUN_M`] away:
     /// only once neither a nearer one nor a train starting the day in the trip's own platform can.
@@ -421,6 +465,11 @@ struct Planner<'a> {
     /// Where each placed pull-out took its train from, by run index: the stack, the train's
     /// place in it (None for a train of the morning stabling), and the train as it stood there.
     pulled_from: HashMap<usize, (usize, Option<usize>, Vehicle)>,
+    /// The hold of a first run off a shared track its train stood on since the start of the day,
+    /// by run: kept when the run's blocking is worked out again (sample metro, Northgate: a
+    /// train's pull-out was lengthened for its next trip, lost that hold, and another train was
+    /// planned into the platform it still stood in; the kernel stopped there).
+    stood: HashMap<usize, Vec<Blocking>>,
     /// The stack each pull-in placed by [`Planner::pull_in`] took its train to, by run index.
     pulled_in: HashMap<usize, usize>,
     /// The stack of the terminal platform each train placed by [`Planner::start_in_platform`]
@@ -503,19 +552,16 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
             if stacks.iter().any(|x: &Stack| x.track == t) {
                 continue;
             }
-            let train = l.train.length_m + p.stabling_gap_m;
-            let cap = ((m.tracks[t].length_m - p.stop_margin_m + p.stabling_gap_m) / train)
-                .floor()
-                .max(0.0) as usize;
+            let room_m = (m.tracks[t].length_m - p.stop_margin_m + p.stabling_gap_m).max(0.0);
             // On a track other trains run over (a terminal platform), one train: a route into
             // the track needs it free, so a second train could not get in behind the first
             // (Damascus test: the kernel stopped with a train waiting to enter such a platform).
             let shared =
                 m.tracks[t].usage == TrackUse::Running || m.platforms.iter().any(|p| p.track == t);
-            let cap = if shared { cap.min(1) } else { cap };
             stacks.push(Stack {
                 track: t,
-                capacity: cap,
+                room_m,
+                max_trains: if shared { 1 } else { usize::MAX },
                 now: Vec::new(),
                 morning: Vec::new(),
                 layover: lines.iter().any(|x| x.layover.contains(s)),
@@ -532,8 +578,11 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
     // again with the higher ranks first, and that plan kept if it runs more trains of the higher
     // ranks (fast trains first where they cannot all fit, as at a terminal with one platform the
     // trains come into: Syria test line, 2 of 22 high-speed trips with regional trains every 20 min).
-    let mut pl = planner(m, lines, p, cands.clone(), stacks.clone());
-    let trips = pl.trips();
+    // The trips and their paths are worked out once; each order of placing them starts from there
+    // (working out the trips was most of the time a plan took: Syria test, B092).
+    let mut base = planner(m, lines, p, cands, stacks);
+    let trips = base.trips();
+    let mut pl = base.clone();
     pl.construct(trips.clone(), false);
     let lowest = lines.iter().map(|l| l.priority).min().unwrap_or(0);
     let wanted = ranked_counts(lines, trips.iter().map(|t| t.line));
@@ -552,12 +601,47 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
         .zip(&wanted)
         .any(|(g, w)| g.0 > lowest && g.1 < w.1)
     {
-        let mut first = planner(m, lines, p, cands, stacks);
-        let trips = first.trips();
-        first.construct(trips, true);
+        let mut first = base.clone();
+        first.construct(trips.clone(), true);
         if placed(&first) > got {
             pl = first;
         }
+    }
+    // Where trips are still left out, the lines are also placed one after another, each for the
+    // whole day, in a few orders (within each rank), and the plan that serves the lines best is
+    // kept (`line_service`). Which line got a platform or a path first decided how many trips
+    // ran, so a small edit could swing the count (Syria test: 15 to 56 trips of the same lines,
+    // B092). Not simply the most trips: a line of many short trips placed first ran 2 trips more
+    // in all while both intercity lines lost every trip (Syria N1 retest, B092).
+    let nl = lines.len();
+    let service = |pl: &Planner| line_service(lines, &trips, pl);
+    let total = |x: &[(u8, usize)]| x.iter().map(|y| y.1).sum::<usize>();
+    if nl > 1 && total(&placed(&pl)) < trips.len() {
+        let count = |l: usize| trips.iter().filter(|t| t.line == l).count();
+        let mut most: Vec<usize> = (0..nl).collect();
+        most.sort_by_key(|&l| (std::cmp::Reverse(count(l)), l));
+        let mut orders: Vec<Vec<usize>> = vec![
+            (0..nl).collect(),
+            (0..nl).rev().collect(),
+            most.clone(),
+            most.iter().rev().copied().collect(),
+        ];
+        orders.dedup();
+        for order in orders {
+            // Higher ranks first all the same; the order decides within a rank.
+            let mut key = vec![0u32; nl];
+            for (i, &l) in order.iter().enumerate() {
+                key[l] = u32::from(lines[l].priority) * nl as u32 + (nl - i) as u32;
+            }
+            let mut alt = base.clone();
+            alt.construct_by(trips.clone(), Some(&key));
+            if better_service(&service(&alt), &service(&pl)) {
+                pl = alt;
+            }
+        }
+    }
+    if nl > 1 {
+        pl = repair(lines, &trips, &base, pl, p.max_idle_s);
     }
     pl.clear_layovers();
     // Drop pull-outs that were taken back, renumbering the blocking intervals.
@@ -633,6 +717,7 @@ fn planner<'a>(
         ends: HashMap::new(),
         heads: HashMap::new(),
         vehicles: Vec::new(),
+        train_len: HashMap::new(),
         stacks,
         far_ok: true,
         reserved: BTreeMap::new(),
@@ -642,6 +727,7 @@ fn planner<'a>(
         depot_paths: RefCell::new(HashMap::new()),
         trip_of_run: HashMap::new(),
         pulled_from: HashMap::new(),
+        stood: HashMap::new(),
         pulled_in: HashMap::new(),
         started_in: HashMap::new(),
         left_standing: HashMap::new(),
@@ -698,6 +784,49 @@ fn split_into_parts(
 
 /// Purpose: trips per line rank, highest rank first, to compare plans by the trains of the higher
 /// ranks they run. Inputs: the lines and the line of each trip. Output: (rank, trips) pairs.
+/// Purpose: how well a plan serves each rank, highest first: the sum over the rank's lines of the
+/// square root of the share of the line's trips that run. The root makes the first trips of a line
+/// count most, so a line left with none weighs more than a few trips more on a busy line, while
+/// one or two trips of a line do not outweigh many more of the others.
+fn line_service(lines: &[LineSpec], trips: &[Trip], pl: &Planner) -> Vec<(u8, f64)> {
+    let mut wanted = vec![0usize; lines.len()];
+    for t in trips {
+        wanted[t.line] += 1;
+    }
+    let mut got = vec![0usize; lines.len()];
+    for r in &pl.runs {
+        if r.kind == RunKind::Service && !r.calls.is_empty() {
+            got[r.line] += 1;
+        }
+    }
+    let mut out: Vec<(u8, f64)> = ranked_counts(lines, std::iter::empty())
+        .into_iter()
+        .map(|(r, _)| (r, 0.0))
+        .collect();
+    for (l, line) in lines.iter().enumerate() {
+        if wanted[l] == 0 {
+            continue;
+        }
+        if let Some(x) = out.iter_mut().find(|x| x.0 == line.priority) {
+            x.1 += (got[l] as f64 / wanted[l] as f64).sqrt();
+        }
+    }
+    out
+}
+
+/// Purpose: whether the service `a` beats `b`, rank by rank from the highest; a near tie is no gain.
+fn better_service(a: &[(u8, f64)], b: &[(u8, f64)]) -> bool {
+    for (x, y) in a.iter().zip(b) {
+        if x.1 > y.1 + 1e-9 {
+            return true;
+        }
+        if x.1 < y.1 - 1e-9 {
+            return false;
+        }
+    }
+    false
+}
+
 fn ranked_counts(lines: &[LineSpec], trip_lines: impl Iterator<Item = usize>) -> Vec<(u8, usize)> {
     let mut ranks: Vec<u8> = lines.iter().map(|l| l.priority).collect();
     ranks.sort_unstable_by(|a, b| b.cmp(a));
@@ -1288,6 +1417,12 @@ impl<'a> Planner<'a> {
             let lines = self.lines;
             let l = &lines[li];
             let first = trips.len();
+            // A line with no service in the day has no trips: its headway pattern would be
+            // searched over an infinite headway (a first departure equal to the last one crashed
+            // the planner).
+            if l.bands.is_empty() {
+                continue;
+            }
             let mut k = [0usize; 2];
             // The pattern of the shortest headway; longer headways that are a
             // multiple of it run a subset of its slots, so the change between
@@ -2445,7 +2580,7 @@ impl<'a> Planner<'a> {
             if let Some(last) = self.runs[p].calls.last_mut() {
                 last.depart_s = Some(until);
             }
-            self.runs[p].blocking = pt.blocking;
+            self.set_blocking(p, pt.blocking);
             self.add_index(p);
         }
         self.add_index(idx);
@@ -2469,7 +2604,13 @@ impl<'a> Planner<'a> {
     }
 
     /// Purpose: place every trip, with pull-outs and pull-ins.
-    fn construct(&mut self, mut trips: Vec<Trip>, rank_first: bool) {
+    fn construct(&mut self, trips: Vec<Trip>, rank_first: bool) {
+        let keys: Option<Vec<u32>> =
+            rank_first.then(|| self.lines.iter().map(|l| u32::from(l.priority)).collect());
+        self.construct_by(trips, keys.as_deref());
+    }
+
+    fn construct_by(&mut self, mut trips: Vec<Trip>, rank_key: Option<&[u32]>) {
         let mut queue = BinaryHeap::new();
         let mut seq = 0u64;
         let mut trip_vehicle: Vec<Option<usize>> = vec![None; trips.len()];
@@ -2478,22 +2619,24 @@ impl<'a> Planner<'a> {
         // stabling for them, by trip.
         let mut takeover: HashMap<usize, usize> = HashMap::new();
         let mut pull_in_tries: HashMap<usize, u32> = HashMap::new();
+        // Trains standing in a platform take back the runs in their way, which can leave other
+        // trains standing that take back runs in turn: a bound on all of them, so two trains
+        // cannot take each other's runs back for ever (sample metro: publishing never finished).
+        let mut take_backs_left = 20 * trips.len() + 100;
         // With `rank_first`, the lines of the highest rank are planned for the whole day first, then
         // each lower rank around them: a train of a higher rank gets its path and its terminal
         // platform first, and a lower-ranked train waits for it, leaves later or does not run.
         // Otherwise all lines in one order of departure.
-        let mut ranks: Vec<Option<u8>> = if rank_first {
-            trips
-                .iter()
-                .map(|t| Some(self.lines[t.line].priority))
-                .collect()
+        let mut ranks: Vec<Option<u32>> = if let Some(k) = rank_key {
+            trips.iter().map(|t| Some(k[t.line])).collect()
         } else {
             vec![None]
         };
         ranks.sort_unstable_by(|a, b| b.cmp(a));
         ranks.dedup();
         let lines = self.lines;
-        let in_pass = |t: &Trip, rank: Option<u8>| rank.is_none_or(|r| lines[t.line].priority == r);
+        let key = |l: usize| rank_key.map_or(u32::from(lines[l].priority), |k| k[l]);
+        let in_pass = |t: &Trip, rank: Option<u32>| rank.is_none_or(|r| key(t.line) == r);
         for rank in ranks {
             for (i, t) in trips.iter().enumerate() {
                 if !in_pass(t, rank) {
@@ -2675,6 +2818,7 @@ impl<'a> Planner<'a> {
                                 // The first is taken back all the same: a train left in a platform with
                                 // another planned into it stopped the kernel (Damascus test, T4).
                                 if taken >= MAX_TAKEN_BACK
+                                    || take_backs_left == 0
                                     || taken > 0
                                         && self.left_standing.get(&v).is_some_and(
                                             |&(run, since)| {
@@ -2693,6 +2837,7 @@ impl<'a> Planner<'a> {
                                 else {
                                     break;
                                 };
+                                take_backs_left -= 1;
                                 taken += 1;
                                 let since = self.vehicles[w].ready_s;
                                 self.left_standing
@@ -2730,7 +2875,39 @@ impl<'a> Planner<'a> {
         // train left where its last run ended holds that place, and runs in its way are taken back
         // (Damascus test: trains that could not be stabled stood in terminal platforms with others
         // planned into them, and the kernel stopped there). The reservations were for placing.
+        // Taking back the runs of the trains in the way leaves those trains standing earlier, which
+        // on a line between two one-platform terminals ran back through the whole day (Damascus
+        // retest, T5: 21 of 219 trips). Taking back the standing train's own last runs instead can
+        // keep more: both are tried, and the plan that runs more trips is kept.
         self.reserved.clear();
+        let mut own = self.clone();
+        let (mut own_trips, mut own_tv) = (trips.clone(), trip_vehicle.clone());
+        self.settle_day(&mut trips, &mut trip_vehicle, false);
+        own.settle_day(&mut own_trips, &mut own_tv, true);
+        if own.service_count() > self.service_count() {
+            *self = own;
+        }
+    }
+
+    /// Purpose: the number of passenger trips placed.
+    fn service_count(&self) -> usize {
+        self.runs
+            .iter()
+            .filter(|r| r.kind == RunKind::Service && !r.calls.is_empty())
+            .count()
+    }
+
+    /// Purpose: leave no train planned into a place where another stands for the rest of the day.
+    /// Every train not put away on a track of its own holds where its last run ended; a run in its
+    /// way is taken back with the rest of its train's day, or, with `own_first`, the standing
+    /// train's own last run is taken back first, so it stands where its run before ended.
+    /// Inputs: the trips and the train of each placed trip (both updated as runs are taken back).
+    fn settle_day(
+        &mut self,
+        trips: &mut [Trip],
+        trip_vehicle: &mut [Option<usize>],
+        own_first: bool,
+    ) {
         let mut work: Vec<usize> = (0..self.vehicles.len()).rev().collect();
         let mut budget = 20 * self.vehicles.len() + 100;
         let mut sent = HashSet::new();
@@ -2752,18 +2929,28 @@ impl<'a> Planner<'a> {
                 budget -= 1;
                 match self.hold_last_place(v, END_OF_DAY_S) {
                     Err(Some((r, _))) if r < self.runs.len() => {
-                        match self.take_back(r, v, &mut trips, &mut trip_vehicle) {
-                            Some(w) => {
-                                // The train taken back is sent to stabling from where it now
-                                // stands, if it can be.
-                                if !matches!(self.vehicles[w].at, Place::Storage(_))
-                                    && sent.insert(w)
-                                {
-                                    let _ = self.pull_in(w, false);
-                                }
-                                work.push(w);
-                            }
-                            None => break,
+                        let other = self.runs[r].vehicle;
+                        let taken = if own_first && other != v {
+                            self.take_back(lr, other, trips, trip_vehicle)
+                        } else {
+                            None
+                        };
+                        let taken = match taken {
+                            Some(w) => Some(w),
+                            None => self.take_back(r, v, trips, trip_vehicle),
+                        };
+                        let Some(w) = taken else {
+                            break;
+                        };
+                        // The train taken back is sent to stabling from where it now stands, if
+                        // it can be.
+                        if !matches!(self.vehicles[w].at, Place::Storage(_)) && sent.insert(w) {
+                            let _ = self.pull_in(w, false);
+                        }
+                        work.push(w);
+                        if w == v {
+                            // It stands somewhere else now: looked at again from there.
+                            break;
                         }
                     }
                     _ => break,
@@ -3614,7 +3801,7 @@ impl<'a> Planner<'a> {
         self.remove_index(r);
         self.runs[r].run = run;
         self.runs[r].calls = calls;
-        self.runs[r].blocking = tm.blocking;
+        self.set_blocking(r, tm.blocking);
         self.add_index(r);
         self.vehicles[v].ready_s = self.runs[r].arrive_s();
         true
@@ -3692,7 +3879,17 @@ impl<'a> Planner<'a> {
         }
     }
 
+    /// Purpose: set a run's blocking worked out again, with the hold it keeps from the start of
+    /// the day where it is a pull-out off a shared track (see `stood`).
+    fn set_blocking(&mut self, run: usize, mut blocking: Vec<Blocking>) {
+        if let Some(h) = self.stood.get(&run) {
+            blocking.extend(h.iter().cloned());
+        }
+        self.runs[run].blocking = blocking;
+    }
+
     fn unplace_pull_out(&mut self, run: usize, vehicle: usize) {
+        self.stood.remove(&run);
         self.remove_index(run);
         // Push the train back onto its track.
         let track = match self.runs[run].calls.first().map(|c| c.place) {
@@ -3791,6 +3988,16 @@ impl<'a> Planner<'a> {
         Ok(PulledOut::Run(po, v))
     }
 
+    /// Purpose: a line's train on a storage track: its length and the gap to the next, m.
+    fn line_len(&self, line: usize) -> f64 {
+        self.lines[line].train.length_m + self.p.stabling_gap_m
+    }
+
+    /// Purpose: a train's length on a storage track with its gap, m (see `train_len`).
+    fn len_of(&self, v: usize) -> f64 {
+        self.train_len.get(&v).copied().unwrap_or(0.0)
+    }
+
     /// Purpose: place a trip with a new train that stood overnight in the trip's first platform,
     /// a terminal platform the line may stable in: the platform is held from the start of the day
     /// until the train leaves. Output: the train, or None when no such platform is free.
@@ -3832,10 +4039,12 @@ impl<'a> Planner<'a> {
             };
             let latest = trip.dep + self.p.max_shift_s;
             let st = &self.stacks[si];
+            let len = |v: usize| self.len_of(v);
+            let need = self.line_len(trip.line);
             if st.layover
                 || !st.now.is_empty()
-                || st.morning.len() >= st.capacity
-                || st.peak(0.0, latest) >= st.capacity
+                || !st.fits(&st.morning, &len, need)
+                || !st.room_during(0.0, latest, &len, need)
             {
                 continue;
             }
@@ -3859,6 +4068,7 @@ impl<'a> Planner<'a> {
                     ready_s: 0.0,
                     last_run: usize::MAX,
                 });
+                self.train_len.insert(v, self.line_len(trip.line));
                 if self
                     .try_trip(trip, dwells, cand.0, d, trip.dep, v, None, hold_until)
                     .is_err()
@@ -3874,6 +4084,7 @@ impl<'a> Planner<'a> {
                     h.train = i;
                 }
                 self.remove_index(i);
+                self.stood.insert(i, hold.clone());
                 self.runs[i].blocking.extend(hold);
                 self.add_index(i);
                 let s = &mut self.stacks[si];
@@ -3911,7 +4122,10 @@ impl<'a> Planner<'a> {
                 .any(|&v| self.vehicles[v].ready_s <= trip.dep - self.p.pull_out_margin_s);
             // A train comes out of the morning stabling, or, on an end-station siding, from an
             // overnight track first (see `stage`).
-            if !has && (s.morning.len() >= s.capacity || s.layover && s.now.len() >= s.capacity) {
+            let len = |v: usize| self.len_of(v);
+            let need = self.line_len(trip.line);
+            if !has && (!s.fits(&s.morning, &len, need) || s.layover && !s.fits(&s.now, &len, need))
+            {
                 continue;
             }
             for d in [Dir::Up, Dir::Down] {
@@ -3960,14 +4174,24 @@ impl<'a> Planner<'a> {
                 .filter(|s| l.stabling.contains(&self.m.tracks[s.track].id))
                 .filter(|s| !self.m.platforms.iter().any(|p| p.track == s.track))
                 .collect();
+            let len = |v: usize| self.len_of(v);
+            let need = self.line_len(trip.line);
             let full = !mine.is_empty()
                 && mine
                     .iter()
-                    .all(|s| s.now.is_empty() && s.morning.len() >= s.capacity);
+                    .all(|s| s.now.is_empty() && !s.fits(&s.morning, &len, need));
             if full {
+                // How many of the line's trains each track holds.
                 let names: Vec<String> = mine
                     .iter()
-                    .map(|s| format!("{} ({} trains)", self.m.tracks[s.track].id, s.capacity))
+                    .map(|s| {
+                        let n = ((s.room_m + 1e-6) / need).floor().max(0.0) as usize;
+                        format!(
+                            "{} ({} trains)",
+                            self.m.tracks[s.track].id,
+                            n.min(s.max_trains)
+                        )
+                    })
                     .collect();
                 return Err((
                     match at {
@@ -4092,7 +4316,8 @@ impl<'a> Planner<'a> {
                     .now
                     .iter()
                     .rposition(|&v| self.vehicles[v].ready_s <= ideal);
-                let fresh = s.morning.len() < s.capacity && !s.layover;
+                let need = self.line_len(trip.line);
+                let fresh = s.fits(&s.morning, &|v| self.len_of(v), need) && !s.layover;
                 let (slot, vehicle) = match there {
                     Some(j) => (Some(j), s.now[j]),
                     None if s.now.is_empty() || fresh => (None, self.vehicles.len()),
@@ -4140,7 +4365,7 @@ impl<'a> Planner<'a> {
                         // A train of the morning stabling stood there from the start of the day:
                         // the track must have had room for it with the trains put away since.
                         if slot.is_none()
-                            && self.stacks[si].peak(0.0, t) >= self.stacks[si].capacity
+                            && !self.stacks[si].room_during(0.0, t, &|v| self.len_of(v), need)
                         {
                             last = (msg!("rail.plan.no_stabling_room"), None);
                             continue;
@@ -4157,6 +4382,7 @@ impl<'a> Planner<'a> {
                                 last = (msg!("rail.plan.cannot_wait"), Some(who));
                                 continue;
                             }
+                            self.stood.insert(idx, hold.clone());
                             timing.blocking.extend(hold);
                         }
                         let s = &mut self.stacks[si];
@@ -4177,6 +4403,7 @@ impl<'a> Planner<'a> {
                                 ready_s: 0.0,
                                 last_run: 0,
                             });
+                            self.train_len.insert(vehicle, need);
                         }
                         let calls = self.call_list(&[Place::Storage(track), origin], &[None, None]);
                         let pr = PlannedRun {
@@ -4388,6 +4615,7 @@ impl<'a> Planner<'a> {
                 self.remove_index(i);
             }
             self.runs.truncate(n0);
+            self.stood.retain(|&r, _| r < n0);
             if let (Some(p), Some(r)) = (prev, saved_prev) {
                 self.remove_index(p);
                 self.runs[p] = r;
@@ -4423,7 +4651,8 @@ impl<'a> Planner<'a> {
                     && !o.layover
                     && l.stabling.contains(&self.m.tracks[o.track].id)
                     && !self.m.platforms.iter().any(|p| p.track == o.track)
-                    && (!o.now.is_empty() || o.morning.len() < o.capacity)
+                    && (!o.now.is_empty()
+                        || o.fits(&o.morning, &|v| self.len_of(v), self.line_len(line)))
             })
             .collect();
         srcs.sort_by_key(|&oi| self.stacks[oi].now.is_empty());
@@ -4438,6 +4667,8 @@ impl<'a> Planner<'a> {
                         ready_s: 0.0,
                         last_run: 0,
                     });
+                    self.train_len
+                        .insert(self.vehicles.len() - 1, self.line_len(line));
                     (self.vehicles.len() - 1, true)
                 }
             };
@@ -4507,7 +4738,7 @@ impl<'a> Planner<'a> {
                 for oi in 0..self.stacks.len() {
                     let o = &self.stacks[oi];
                     if o.layover
-                        || o.now.len() >= o.capacity
+                        || !o.fits(&o.now, &|w| self.len_of(w), self.len_of(v))
                         || !l.stabling.contains(&self.m.tracks[o.track].id)
                     {
                         continue;
@@ -4566,7 +4797,7 @@ impl<'a> Planner<'a> {
         }
         self.remove_index(pr);
         self.runs[pr].run.occupy_until_s = Some(until);
-        self.runs[pr].blocking = pt.blocking;
+        self.set_blocking(pr, pt.blocking);
         self.add_index(pr);
         Ok(())
     }
@@ -4666,6 +4897,11 @@ impl<'a> Planner<'a> {
                 }
             }
         }
+        // Only the first run decides where the train ends up: a pull-out after a pull-in of its
+        // day finds the train gone from that track as well.
+        if !self.room_to_put_back(run) {
+            return None;
+        }
         let blocked_by = self.runs[self.vehicles[standing].last_run].name.clone();
         // The latest first, so each train goes back onto its track as it stood.
         for &i in later.iter().rev() {
@@ -4696,6 +4932,7 @@ impl<'a> Planner<'a> {
                 blocked_by: Some(blocked_by.clone()),
                 section: None,
             });
+            self.stood.remove(&i);
             self.runs[i].blocking.clear();
             self.runs[i].calls.clear();
             self.runs[i].name = format!("{name} (cancelled)");
@@ -4739,9 +4976,31 @@ impl<'a> Planner<'a> {
         }
     }
 
+    /// Purpose: whether a train whose pull-out is taken back (with the rest of its day) still
+    /// finds room on its storage track: other trains may have been put away there since it left
+    /// (Damascus test: a third train pulled into a two-train siding after one had left, that
+    /// train's pull-out was taken back, and the kernel stopped there).
+    /// Inputs: a placed run's index. Output: true for any run other than such a pull-out.
+    fn room_to_put_back(&self, run: usize) -> bool {
+        let Some(&(si, _, _)) = self.pulled_from.get(&run) else {
+            return true;
+        };
+        let w = self.runs[run].vehicle;
+        let dep = self.runs[run].run.depart_s;
+        let st = &self.stacks[si];
+        let mut after = st.clone();
+        // Its later stays on the track go with the rest of its day; it stays from then on.
+        after.stays.retain(|x| !(x.0 == w && x.1 > dep));
+        if let Some(x) = after.stays.iter_mut().find(|x| x.0 == w && x.2 == dep) {
+            x.2 = f64::INFINITY;
+        }
+        after.holds_from(dep, &|v| self.len_of(v))
+    }
+
     /// Purpose: take back a placed pull-out: its train goes back onto its storage track where it
     /// stood. Inputs: the pull-out's run index (one in `pulled_from`).
     fn cancel_pull_out(&mut self, run: usize) {
+        self.stood.remove(&run);
         let Some((si, slot, was)) = self.pulled_from.remove(&run) else {
             return;
         };
@@ -4820,6 +5079,9 @@ impl<'a> Planner<'a> {
         {
             return None;
         }
+        if !self.room_to_put_back(run) {
+            return None;
+        }
         // Try: without the pull-out, and with the trips its own, the standing train waits for the
         // first one.
         self.remove_index(run);
@@ -4884,7 +5146,9 @@ impl<'a> Planner<'a> {
             .collect();
         let mut opts: Vec<(f64, usize, FoundPath, Dir)> = Vec::new();
         for (si, s) in self.stacks.iter().enumerate() {
-            if !l.stabling.contains(&self.m.tracks[s.track].id) || s.now.len() >= s.capacity {
+            if !l.stabling.contains(&self.m.tracks[s.track].id)
+                || !s.fits(&s.now, &|w| self.len_of(w), self.len_of(v))
+            {
                 continue;
             }
             let e = 1 - self.runs[ve.last_run].direction;
@@ -4951,7 +5215,12 @@ impl<'a> Planner<'a> {
                         let arrive = t + timing.profile.total_time_s();
                         let st = &self.stacks[si];
                         if st.blocks_one_leaving(arrive)
-                            || st.peak(arrive, f64::INFINITY) >= st.capacity
+                            || !st.room_during(
+                                arrive,
+                                f64::INFINITY,
+                                &|w| self.len_of(w),
+                                self.len_of(v),
+                            )
                         {
                             why = msg!("rail.plan.no_stabling_room");
                             continue;
@@ -4995,9 +5264,239 @@ impl<'a> Planner<'a> {
     }
 }
 
+/// Most plans the repair step tries (each is a whole day's placing).
+const REPAIR_TRIES: usize = 3;
+
+/// Most blocking trips the repair step leaves out at a time.
+const REPAIR_DROP: usize = 12;
+
+/// Purpose: the trip a run belongs to, by name (a pull-out `-po`, a pull-in `-pi`, a run taken
+/// back `(cancelled)`).
+fn trip_of_run(name: &str) -> &str {
+    let mut n = name.trim_end_matches(" (cancelled)");
+    loop {
+        match n.strip_suffix("-po").or_else(|| n.strip_suffix("-pi")) {
+            Some(x) => n = x,
+            None => return n,
+        }
+    }
+}
+
+/// Purpose: share the day fairly between lines whose trips cannot all run (B092). The line served
+/// least often has its trips left out because a line served better took their track, platform or
+/// train first (Syria N1: 2 of 17 IC1b trips and 3 of 16 IC1c trips ran, 57 of 96 S1 trips). The
+/// trips of better-served lines of the same or a lower rank that blocked it are left out, the
+/// earliest first, and the day placed again; the new plan is kept only when it serves the lines
+/// better (`line_service`), and the trips left out say for which line.
+/// Inputs: the lines, all trips, the planner with nothing placed, the best plan so far and the
+/// longest a train waits in a terminal. Output: the plan kept.
+fn repair<'a>(
+    lines: &[LineSpec],
+    trips: &[Trip],
+    base: &Planner<'a>,
+    mut pl: Planner<'a>,
+    max_idle_s: f64,
+) -> Planner<'a> {
+    let by_name: HashMap<&str, usize> = trips
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t.name.as_str(), i))
+        .collect();
+    // Trips left out, with the line each was left out for.
+    let mut left_out: BTreeMap<usize, usize> = BTreeMap::new();
+    // Lines a repair did not serve better are not tried again.
+    let mut done = vec![false; lines.len()];
+    let mut tries = 0;
+    while tries < REPAIR_TRIES {
+        let share = line_shares(lines, trips, &pl);
+        let Some(s) = (0..lines.len())
+            .filter(|&l| !done[l] && share[l] < 1.0)
+            .min_by(|&a, &b| share[a].total_cmp(&share[b]).then(a.cmp(&b)))
+        else {
+            break;
+        };
+        let mut drop: Vec<usize> = Vec::new();
+        for x in &pl.issues {
+            let Issue::Unplaced {
+                trip,
+                blocked_by: Some(b),
+                ..
+            } = x
+            else {
+                continue;
+            };
+            let (Some(&ti), Some(&bi)) =
+                (by_name.get(trip_of_run(trip)), by_name.get(trip_of_run(b)))
+            else {
+                continue;
+            };
+            let bl = trips[bi].line;
+            if trips[ti].line == s
+                && bl != s
+                && lines[bl].priority <= lines[s].priority
+                && lines[bl].chain.is_none()
+                && share[bl] > share[s] + REPAIR_MIN_GAP
+                && !drop.contains(&bi)
+            {
+                drop.push(bi);
+            }
+        }
+        if drop.is_empty() {
+            done[s] = true;
+            continue;
+        }
+        // A few at a time, the earliest first: leaving out every blocker at once left the line
+        // served best with almost nothing (Damascus test: T1 from 130 trips to 28).
+        drop.sort_by(|&a, &b| trips[a].dep.total_cmp(&trips[b].dep).then(a.cmp(&b)));
+        drop.truncate(REPAIR_DROP);
+        tries += 1;
+        let mut more = left_out.clone();
+        more.extend(drop.iter().map(|&i| (i, s)));
+        let gone: HashSet<usize> = more.keys().copied().collect();
+        let mut alt = base.clone();
+        alt.construct(without_trips(trips, &gone, max_idle_s, lines), false);
+        if better_service(
+            &line_service(lines, trips, &alt),
+            &line_service(lines, trips, &pl),
+        ) {
+            pl = alt;
+            left_out = more;
+        } else {
+            done[s] = true;
+        }
+    }
+    for (&i, &s) in &left_out {
+        pl.issues.push(Issue::Unplaced {
+            trip: trips[i].name.clone(),
+            reason: msg!("rail.plan.left_out_for_line", line = &lines[s].name),
+            blocked_by: None,
+            section: None,
+        });
+    }
+    pl
+}
+
+/// How much better a line must be served than the line served least for its trips to be left out
+/// for it (a share of the trips).
+const REPAIR_MIN_GAP: f64 = 0.1;
+
+/// Purpose: the share of each line's trips that a plan runs (1 for a line with no trips).
+fn line_shares(lines: &[LineSpec], trips: &[Trip], pl: &Planner) -> Vec<f64> {
+    let mut wanted = vec![0usize; lines.len()];
+    for t in trips {
+        wanted[t.line] += 1;
+    }
+    let mut got = vec![0usize; lines.len()];
+    for r in &pl.runs {
+        if r.kind == RunKind::Service && !r.calls.is_empty() {
+            got[r.line] += 1;
+        }
+    }
+    (0..lines.len())
+        .map(|l| {
+            if wanted[l] == 0 {
+                1.0
+            } else {
+                got[l] as f64 / wanted[l] as f64
+            }
+        })
+        .collect()
+}
+
+/// Purpose: the trips without those in `drop`, the trips of each line left linked again at its
+/// terminals (the latest arrival within `max_idle_s` before each departure, after the turnback).
+fn without_trips(
+    trips: &[Trip],
+    drop: &HashSet<usize>,
+    max_idle_s: f64,
+    lines: &[LineSpec],
+) -> Vec<Trip> {
+    let mut new_ix = vec![usize::MAX; trips.len()];
+    let mut out: Vec<Trip> = Vec::new();
+    for (i, t) in trips.iter().enumerate() {
+        if !drop.contains(&i) {
+            new_ix[i] = out.len();
+            out.push(t.clone());
+        }
+    }
+    let map = |x: Option<usize>| x.and_then(|j| (new_ix[j] != usize::MAX).then_some(new_ix[j]));
+    for t in out.iter_mut() {
+        t.pred = map(t.pred);
+        t.succ = map(t.succ);
+    }
+    let touched: HashSet<usize> = drop.iter().map(|&i| trips[i].line).collect();
+    for l in touched {
+        let tb = lines[l].turnback_s;
+        for term_dir in 0..2u8 {
+            let mut arr: Vec<usize> = (0..out.len())
+                .filter(|&i| out[i].line == l && out[i].dir == term_dir && out[i].succ.is_none())
+                .collect();
+            arr.sort_by(|&a, &b| out[a].arr.total_cmp(&out[b].arr));
+            let dep: Vec<usize> = (0..out.len())
+                .filter(|&i| out[i].line == l && out[i].dir != term_dir && out[i].pred.is_none())
+                .collect();
+            for d in dep {
+                let td = out[d].dep;
+                let pick = arr
+                    .iter()
+                    .copied()
+                    .filter(|&a| {
+                        out[a].succ.is_none()
+                            && out[a].arr + tb <= td + 1e-6
+                            && td - out[a].arr <= max_idle_s
+                    })
+                    .max_by(|&a, &b| out[a].arr.total_cmp(&out[b].arr));
+                if let Some(a) = pick {
+                    out[a].succ = Some(d);
+                    out[d].pred = Some(a);
+                }
+            }
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_storage_track_holds_trains_by_their_length() {
+        // A 400 m track (395 m less the stop margin, one 10 m gap more): one 179 m intercity train
+        // and two 71 m units, or five units, not one train of whichever line came first (Syria N1).
+        let st = Stack {
+            track: 0,
+            room_m: 405.0,
+            max_trains: usize::MAX,
+            now: Vec::new(),
+            morning: Vec::new(),
+            layover: false,
+            stays: Vec::new(),
+            dead_end: false,
+        };
+        let len = |v: usize| if v == 0 { 189.0 } else { 81.0 };
+        assert!(st.fits(&[0], &len, 81.0));
+        assert!(st.fits(&[0, 1], &len, 81.0));
+        assert!(!st.fits(&[0, 1, 2], &len, 81.0));
+        assert!(!st.fits(&[0, 1], &len, 189.0));
+        assert!(st.fits(&[1, 2, 3, 4], &len, 81.0));
+        // A track other trains run over holds one train.
+        let shared = Stack {
+            max_trains: 1,
+            ..st.clone()
+        };
+        assert!(shared.fits(&[], &len, 81.0));
+        assert!(!shared.fits(&[1], &len, 81.0));
+        // In time: room once the long train has left.
+        let mut busy = st.clone();
+        busy.stays = vec![
+            (0, 0.0, 3600.0),
+            (1, 0.0, f64::INFINITY),
+            (2, 0.0, f64::INFINITY),
+        ];
+        assert!(!busy.room_during(0.0, 7200.0, &len, 189.0));
+        assert!(busy.room_during(3600.0, 7200.0, &len, 189.0));
+    }
 
     #[test]
     fn a_trip_that_reverses_on_the_way_is_split_into_its_parts_in_running_order() {

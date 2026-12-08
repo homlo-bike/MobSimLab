@@ -48,6 +48,7 @@ export const fleetDe = {
   "fleet.field.cars": "Wagen",
   "fleet.field.articulations": "Gelenke",
   "fleet.field.turning_circle_m": "Wendekreis (m)",
+  "fleet.field.noise_delta_db": "Antriebsgeräusch im Vergleich zu Diesel (dB, negativ ist leiser)",
   "fleet.field.sources": "Quellen (Webadressen, eine pro Zeile)",
   "fleet.field.notes": "Notizen",
   "fleet.energy.diesel": "Diesel",

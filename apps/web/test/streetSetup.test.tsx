@@ -14,7 +14,8 @@ import {
 } from "../src/features/street-setup/model";
 import type { LaneEngine, LaneEngineLoader, LaneGeometry } from "../src/features/street-setup/lanes";
 import { StreetSetupEditor } from "../src/features/street-setup/StreetSetupEditor";
-import { LanesBackdrop } from "../src/features/street-setup/LanesBackdrop";
+import { overviewCells } from "../src/features/street-layout/overview";
+import { StreetLayoutLayer } from "../src/features/street-layout/StreetLayoutLayer";
 import {
   layoutOf,
   newSection,
@@ -27,6 +28,7 @@ import type { JunctionSetup, StreetInfo, StreetSetup } from "../src/features/str
 import { addsToSelection, toggleSelection } from "../src/features/street-setup/selection";
 import { busDirections, drivenDirections, reroutedLines } from "../src/features/street-setup/reroutes";
 import type { LegView, LineView } from "../src/features/street-lines/types";
+import { withConsole } from "./console";
 
 afterEach(cleanup);
 
@@ -277,6 +279,7 @@ function fakeMap(zoom = 16) {
     moveLayer: vi.fn(),
     setFilter: vi.fn(),
     setLayerZoomRange: vi.fn(),
+    setPaintProperty: vi.fn(),
     easeTo: vi.fn(),
     boxZoom: { disable: vi.fn(), enable: vi.fn() },
     queryRenderedFeatures: (_at: unknown, o?: { layers?: string[] }) =>
@@ -532,8 +535,8 @@ describe("Street setup editor", () => {
     expect(engine.addTile).toHaveBeenCalledWith(keys[0], "<osm/>");
     // Traffic keeps to the project's side (Project preferences).
     expect(engine.build).toHaveBeenLastCalledWith(keys, [], "left");
-    await waitFor(() => expect(sources.get("ss-lanes")!.setData).toHaveBeenCalled());
-    const drawn = sources.get("ss-lanes")!.setData.mock.lastCall![0];
+    await waitFor(() => expect(sources.get("st-lanes")!.setData).toHaveBeenCalled());
+    const drawn = sources.get("st-lanes")!.setData.mock.lastCall![0];
     expect(drawn.features[0]).toMatchObject({
       properties: { kind: "bus", way: 100 },
       geometry: {
@@ -548,12 +551,12 @@ describe("Street setup editor", () => {
         ],
       },
     });
+    // The street layout draws the junctions; the tool keeps them to tap.
+    expect(sources.get("st-junctions")!.setData.mock.lastCall![0].features).toHaveLength(1);
     expect(sources.get("ss-junctions")!.setData.mock.lastCall![0].features).toHaveLength(1);
-    expect(sources.get("ss-lane-markings")!.setData.mock.lastCall![0].features[0].properties.kind).toBe(
-      "centre",
-    );
-    // The street lines make way for the lanes from zoom 16.
-    expect(setLayerZoomRange).toHaveBeenCalledWith("ss-streets", 0, 16);
+    expect(sources.get("st-markings")!.setData.mock.lastCall![0].features[0].properties.kind).toBe("centre");
+    // The street lines make way for the lanes from zoom 16, fading out over half a zoom level.
+    expect(setLayerZoomRange).toHaveBeenCalledWith("st-streets", 13, 16.5);
     expect(screen.getByText("Lanes, from zoom 16")).toBeTruthy();
 
     // The cross-section shows the street's own lanes, at their widths.
@@ -593,7 +596,7 @@ describe("Street setup editor", () => {
     expect(engine.dispose).toHaveBeenCalled();
   });
 
-  it("shows traffic lights only for selected junctions, and sets several at once", async () => {
+  it("shows the traffic control only for selected junctions, and sets several at once", async () => {
     const { map, tap, tapJunction, setFilter } = fakeMap();
     const ring = (x: number) => [x, 43.731, x + 0.001, 43.731, x + 0.001, 43.732, x, 43.731];
     const shapes: LaneGeometry = {
@@ -622,10 +625,10 @@ describe("Street setup editor", () => {
     );
     await waitFor(() => expect(engine.build).toHaveBeenCalled());
     await waitFor(() => expect(screen.queryByText("Loading streets…")).toBeNull());
-    // Nothing selected: no traffic light settings.
-    expect(screen.queryByRole("group", { name: "Traffic lights" })).toBeNull();
+    // Nothing selected: no traffic control settings.
+    expect(screen.queryByRole("group", { name: "Traffic control" })).toBeNull();
 
-    // One junction: its name, what OSM maps, and the three choices.
+    // One junction: its name, what OSM maps, and the choices.
     tapJunction("1");
     expect(screen.getByRole("heading", { name: "High Street / Back Lane" })).toBeTruthy();
     expect(screen.getByText("OpenStreetMap: traffic lights")).toBeTruthy();
@@ -636,21 +639,26 @@ describe("Street setup editor", () => {
     ]);
     // A plain click on another junction selects only that one.
     tapJunction("2");
-    expect(screen.getByText("OpenStreetMap: no traffic lights")).toBeTruthy();
+    expect(screen.getByText("OpenStreetMap: no traffic lights or stop signs")).toBeTruthy();
 
     // Shift-click adds the first one again: one choice for both.
     tapJunction("1", true);
     const panel = screen.getByRole("region", { name: "Junctions selected: 2" });
-    expect(within(panel).getByText("Now with traffic lights: 1 · without: 1")).toBeTruthy();
-    const lights = within(panel).getByRole("group", { name: "Traffic lights" });
+    expect(within(panel).getByText("Traffic lights: 1 · No control: 1")).toBeTruthy();
+    const control = within(panel).getByRole("group", { name: "Traffic control" });
     // Both follow OpenStreetMap, so that choice is marked.
-    expect(within(lights).getByRole("button", { name: "As in OpenStreetMap", pressed: true })).toBeTruthy();
-    fireEvent.click(within(lights).getByRole("button", { name: "No traffic lights" }));
+    expect(within(control).getByRole("button", { name: "As in OpenStreetMap", pressed: true })).toBeTruthy();
+    fireEvent.click(within(control).getByRole("button", { name: "All-way stop" }));
     expect(onJunctionsChange).toHaveBeenLastCalledWith([
-      expect.objectContaining({ nodes: [2], signals: false }),
-      expect.objectContaining({ nodes: [1], signals: false, name: "High Street / Back Lane" }),
+      expect.objectContaining({ nodes: [2], control: "all_way_stop", signals: false }),
+      expect.objectContaining({
+        nodes: [1],
+        control: "all_way_stop",
+        signals: false,
+        name: "High Street / Back Lane",
+      }),
     ]);
-    expect(within(lights).getByRole("button", { name: "No traffic lights", pressed: true })).toBeTruthy();
+    expect(within(control).getByRole("button", { name: "All-way stop", pressed: true })).toBeTruthy();
     expect(screen.getByText("Junctions set up · 2")).toBeTruthy();
     // Different settings: no choice is marked until one is made for all.
     fireEvent.click(
@@ -661,22 +669,109 @@ describe("Street setup editor", () => {
     const mixed = screen.getByRole("region", { name: "Junctions selected: 2" });
     expect(within(mixed).getByText(/They differ now/)).toBeTruthy();
     expect(
-      within(within(mixed).getByRole("group", { name: "Traffic lights" })).queryByRole("button", {
+      within(within(mixed).getByRole("group", { name: "Traffic control" })).queryByRole("button", {
         pressed: true,
       }),
     ).toBeNull();
+    // At traffic lights people cross on their green: no priority crossings to set.
+    expect(
+      within(within(mixed).getByRole("group", { name: "Pedestrian crossings" })).getByRole("button", {
+        name: "People go first",
+      }),
+    ).toHaveProperty("disabled", false);
 
     // Take one out of the selection; back to the panel of one junction.
     fireEvent.click(
       within(mixed).getByRole("button", { name: "Take High Street / Back Lane out of the selection" }),
     );
     expect(screen.getByRole("region", { name: "Junction" })).toBeTruthy();
+    expect(
+      within(screen.getByRole("group", { name: "Pedestrian crossings" })).getByRole("button", {
+        name: "People go first",
+      }),
+    ).toHaveProperty("disabled", true);
     // As OSM maps it: its setup is removed.
-    fireEvent.click(screen.getByRole("button", { name: "As in OpenStreetMap" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Traffic control" })).getByRole("button", {
+        name: "As in OpenStreetMap",
+      }),
+    );
     expect(onJunctionsChange).toHaveBeenLastCalledWith([expect.objectContaining({ nodes: [1] })]);
     // A click on a street clears the junctions.
     tap(100);
-    expect(screen.queryByRole("group", { name: "Traffic lights" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Traffic control" })).toBeNull();
+  });
+
+  it("makes a two-way stop with the biggest street as its main road, which the planner can change", async () => {
+    const { map, tapJunction } = fakeMap();
+    const ring = [7.411, 43.731, 7.412, 43.731, 7.412, 43.732, 7.411, 43.731];
+    // High Street (100) runs west-east through the junction; Back Lane (200) comes in from the south.
+    const end = (way: number, across: number[]) => ({
+      way,
+      across,
+      stop_line: [],
+      crossing: [],
+      zebra: [],
+      sign: [],
+      walk_left: true,
+      walk_right: true,
+      osm_stop: false,
+    });
+    const shapes: LaneGeometry = {
+      lanes: [],
+      junctions: [
+        {
+          ring,
+          nodes: [1],
+          ways: [100, 200],
+          crossing: true,
+          signals: false,
+          approaches: [
+            end(100, [7.411, 43.7316, 7.411, 43.7314]),
+            end(100, [7.412, 43.7314, 7.412, 43.7316]),
+            end(200, [7.4114, 43.731, 7.4116, 43.731]),
+          ],
+          osm_control: "none",
+          osm_zebra: false,
+        },
+      ],
+      lines: [],
+      roads: [],
+      driving_side: "right",
+    };
+    const engine = {
+      addTile: vi.fn(),
+      build: vi.fn(async () => shapes),
+      dispose: vi.fn(),
+    } satisfies LaneEngine;
+    const onJunctionsChange = vi.fn();
+    render(
+      <Harness
+        map={map}
+        onChange={() => {}}
+        loadLanes={async () => engine}
+        onJunctionsChange={onJunctionsChange}
+      />,
+    );
+    await waitFor(() => expect(engine.build).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByText("Loading streets…")).toBeNull());
+    tapJunction("1");
+    fireEvent.click(screen.getByRole("button", { name: "Two-way stop" }));
+    expect(onJunctionsChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ nodes: [1], control: "two_way_stop", signals: false, main: [100] }),
+    ]);
+    const main = screen.getByRole("group", { name: "Main road" });
+    expect(within(main).getByRole("button", { name: "High Street", pressed: true })).toBeTruthy();
+    // Back Lane joins the main road.
+    fireEvent.click(within(main).getByRole("button", { name: "Back Lane", pressed: false }));
+    expect(onJunctionsChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ control: "two_way_stop", main: [100, 200] }),
+    ]);
+    // Zebra crossings where people on foot go first.
+    fireEvent.click(screen.getByRole("button", { name: "People go first" }));
+    expect(onJunctionsChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ control: "two_way_stop", main: [100, 200], priority_crossings: true }),
+    ]);
   });
 
   it("names a junction saved without its streets' names once its streets are drawn, and saves the name", async () => {
@@ -716,12 +811,12 @@ describe("Street setup editor", () => {
       ]),
     );
     expect(onJunctionsChange).toHaveBeenCalledTimes(1);
-    // The next change of lights stores the name with the junction.
+    // The next change of control stores the name with the junction.
     tapJunction("2");
-    fireEvent.click(screen.getByRole("button", { name: "No traffic lights" }));
+    fireEvent.click(screen.getByRole("button", { name: "No control" }));
     expect(onJunctionsChange).toHaveBeenLastCalledWith([
       expect.objectContaining({ nodes: [1], signals: true, name: "High Street / Back Lane" }),
-      expect.objectContaining({ nodes: [2], signals: false, name: "High Street" }),
+      expect.objectContaining({ nodes: [2], control: "none", signals: false, name: "High Street" }),
     ]);
   });
 
@@ -779,14 +874,15 @@ describe("Street setup editor", () => {
       },
       dispose: () => {},
     };
-    render(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />);
+    render(withConsole(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />));
     expect(await screen.findByText(/The lanes could not be drawn/)).toBeTruthy();
-    expect(setLayerZoomRange).toHaveBeenLastCalledWith("ss-streets", 0, 24);
+    // The street lines stay at every zoom.
+    expect(setLayerZoomRange).toHaveBeenCalledWith("st-streets", 13, 24);
   });
 
   it("asks to zoom in before loading streets", async () => {
     const { map } = fakeMap(11);
-    render(<Harness map={map} onChange={() => {}} />);
+    render(withConsole(<Harness map={map} onChange={() => {}} />));
     expect(await screen.findByText(/Zoom in to street level/)).toBeTruthy();
   });
 });
@@ -868,8 +964,8 @@ describe("Street setup changes that re-route saved bus lines", () => {
   });
 });
 
-describe("Street lanes under the Create tab's tools", () => {
-  it("draws the streets lane by lane, faded, with the street setups, and a tram lane without track as an empty strip", async () => {
+describe("The street layout on every map tab", () => {
+  it("draws the streets lane by lane, with the street setups, and a tram lane without track as an empty strip", async () => {
     const { map, sources } = fakeMap(17);
     const added: string[] = [];
     const build = vi.fn(async (): Promise<LaneGeometry> => ({
@@ -883,7 +979,8 @@ describe("Street lanes under the Create tab's tools", () => {
         {
           kind: "tram_space",
           way: 100,
-          layer: 0,
+          layer: 1,
+          structure: "bridge",
           ring: [7.414, 43.7331, 7.416, 43.7331, 7.416, 43.7332, 7.414, 43.7331],
         },
       ],
@@ -898,22 +995,105 @@ describe("Street lanes under the Create tab's tools", () => {
       dispose: vi.fn(),
     } as unknown as LaneEngine;
     const setups: StreetSetup[] = [{ way: 100, tram: "own_lane" }];
+    const fetchTile = async () => "<osm/>";
     const { unmount } = render(
-      <LanesBackdrop
+      <StreetLayoutLayer
         map={map}
         setups={setups}
-        fetchTile={async () => "<osm/>"}
+        fetchTile={fetchTile}
+        loadInfos={async () => () => [HIGH, BACK]}
         loadLanes={async () => engine}
       />,
     );
-    await waitFor(() => expect(sources.get("om-lanes")!.setData).toHaveBeenCalled());
+    await waitFor(() => expect(sources.get("st-lanes")!.setData).toHaveBeenCalled());
     expect(added.length).toBeGreaterThan(0);
     expect(build).toHaveBeenLastCalledWith(expect.any(Array), setups, "right");
-    const data = sources.get("om-lanes")!.setData.mock.lastCall![0] as {
-      features: { properties: { kind: string } }[];
+    const data = sources.get("st-lanes")!.setData.mock.lastCall![0] as {
+      features: { properties: { kind: string; structure: string } }[];
     };
-    expect(data.features.map((f) => f.properties.kind)).toEqual(["traffic", "tram_space"]);
+    expect(data.features.map((f) => [f.properties.kind, f.properties.structure])).toEqual([
+      ["traffic", "ground"],
+      ["tram_space", "bridge"],
+    ]);
+    // Street lines coloured by transit priority with the setups applied: High Street's own tram lane is painted.
+    const lines = sources.get("st-streets")!.setData.mock.lastCall![0] as {
+      features: { properties: { way: number; priority: string; setup: boolean } }[];
+    };
+    expect(lines.features.find((f) => f.properties.way === 100)!.properties).toMatchObject({
+      priority: "painted",
+      setup: true,
+    });
     unmount();
-    expect(sources.has("om-lanes")).toBe(false);
+    expect(sources.has("st-lanes")).toBe(false);
+  });
+
+  it("reads the street lines of the whole view from the project's import when zoomed out, with bridges and tunnels", async () => {
+    const { map, sources } = fakeMap(14);
+    const fetchTile = vi.fn(async () => "<osm/>");
+    const fetchOverview = vi.fn(async () => "<osm overview/>");
+    const parse = vi.fn((xml: string) =>
+      xml.includes("overview")
+        ? [
+            { ...HIGH, bridge: true, layer: 1 },
+            { ...BACK, tunnel: true, layer: -1 },
+          ]
+        : [],
+    );
+    render(
+      <StreetLayoutLayer
+        map={map}
+        setups={[]}
+        fetchTile={fetchTile}
+        fetchOverview={fetchOverview}
+        loadInfos={async () => parse}
+        loadLanes={NO_LANES}
+      />,
+    );
+    await waitFor(() =>
+      expect(sources.get("st-streets")!.setData.mock.lastCall![0].features).toHaveLength(2),
+    );
+    // One read for the view, snapped outwards to the 0.05° grid; no street tiles.
+    expect(fetchOverview).toHaveBeenCalledWith([7.4, 43.7, 7.45, 43.75]);
+    expect(fetchTile).not.toHaveBeenCalled();
+    const props = (
+      sources.get("st-streets")!.setData.mock.lastCall![0] as {
+        features: { properties: { way: number; bridge: boolean; tunnel: boolean; layer: number } }[];
+      }
+    ).features.map((f) => f.properties);
+    expect(props).toEqual([
+      expect.objectContaining({ way: 100, bridge: true, tunnel: false, layer: 1 }),
+      expect.objectContaining({ way: 200, bridge: false, tunnel: true, layer: -1 }),
+    ]);
+  });
+
+  it("splits a wide view into 0.05° squares, nearest to the centre first", () => {
+    const cells = overviewCells([36.21, 33.46, 36.34, 33.54]);
+    expect(cells).toHaveLength(3 * 2);
+    expect(cells[0]).toEqual([36.25, 33.45, 36.3, 33.5]);
+    for (const [w, s, e, n] of cells) {
+      expect(e - w).toBeCloseTo(0.05);
+      expect(n - s).toBeCloseTo(0.05);
+    }
+    // A view inside one square reads that square only.
+    expect(overviewCells([7.41, 43.71, 7.44, 43.74])).toEqual([[7.4, 43.7, 7.45, 43.75]]);
+  });
+
+  it("reads the street tiles when the project's import does not hold the view", async () => {
+    const { map, sources } = fakeMap(14);
+    const fetchTile = vi.fn(async () => "<osm/>");
+    render(
+      <StreetLayoutLayer
+        map={map}
+        setups={[]}
+        fetchTile={fetchTile}
+        fetchOverview={async () => null}
+        loadInfos={async () => () => [HIGH]}
+        loadLanes={NO_LANES}
+      />,
+    );
+    await waitFor(() => expect(fetchTile).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(sources.get("st-streets")!.setData.mock.lastCall![0].features).toHaveLength(1),
+    );
   });
 });

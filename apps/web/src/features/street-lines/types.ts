@@ -1,7 +1,7 @@
 import type { EngineMsg } from "../../i18n/engine";
 /** Types of the JSON returned by the street-routing WebAssembly module (Rust `LineView`). */
 
-import type { StreetSetup } from "../street-setup/types";
+import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 
 export type Mode = "bus" | "brt" | "trolleybus" | "intercity_bus";
 export type PointKind = "via" | "stop" | "end_stop";
@@ -41,6 +41,11 @@ export interface CatalogueVehicle {
   turning_circle_m: number | null;
   /** Energy source (`battery`, `diesel`, `overhead-dc`, `dual`…); null when unknown. */
   energy: string | null;
+  /**
+   * Electric vehicles: change to the propulsion noise term against a diesel vehicle, dB (negative is
+   * quieter). Absent or null: the project's `noise.electric_road_propulsion_delta_db` applies.
+   */
+  noise_delta_db?: number | null;
 }
 
 export interface RoutingRules {
@@ -49,6 +54,10 @@ export interface RoutingRules {
   detour_warn_ratio: number;
   grouping_distance_m: number;
   max_snap_m: number;
+  /** Warn when a direction is longer than this many times the straight distance between its end stops. */
+  directness_warn_ratio?: number;
+  /** Directions whose end stops are closer than this (m, straight) are not checked for directness. */
+  directness_min_m?: number;
 }
 
 export interface PointView {
@@ -62,14 +71,27 @@ export interface PointView {
   /** The same as an engine message, for the app language. */
   message_msg?: EngineMsg | null;
   bearing_deg: number | null;
+  /** Stops: the waiting area on the sidewalk beside the kerb. */
   bay: LonLat[] | null;
+  /** Stops: how the stop is built (absent in lines saved before stop designs). */
+  design?: StopDesign;
+  /** Stops built as a bay: the recess in the sidewalk where the vehicle stands. */
+  recess?: LonLat[] | null;
 }
+
+/** How a stop is built: the vehicle stops in the kerb lane, or pulls into a bay cut into the sidewalk. */
+export type StopDesign = "curbside" | "bay";
 
 export interface LegView {
   index: number;
   from: number;
   to: number;
   coords: LonLat[];
+  /**
+   * The same route in the kerb-side lane of the direction driven, for drawing at street level; empty when the
+   * leg failed, and missing in lines saved before it existed (`coords` is drawn then).
+   */
+  lane_coords?: LonLat[];
   length_m: number;
   time_s: number;
   direct_m: number | null;
@@ -81,6 +103,8 @@ export interface LegView {
   /** Expected wait at level crossings on this leg, s (included in `time_s`). */
   crossing_wait_s: number;
   level_crossings: { crossing: number; passes: number; wait_s: number }[];
+  /** Waits at junctions on this leg; `wait_s` is included in `time_s` (absent in lines saved before). */
+  junction_waits?: JunctionWaitView;
   /** Of `time_s`, the expected delay in main-road traffic, s. */
   traffic_delay_s?: number;
   /** Metres on main roads in the general traffic. */
@@ -138,6 +162,10 @@ export interface DirectionView {
   legs: number[];
   length_m: number;
   time_s: number;
+  /** Straight distance between the first and last stop, m (0 on a circular line; absent in lines saved before). */
+  straight_m?: number;
+  /** Route directness, length over straight distance; null on a circular line or a short one. */
+  directness?: number | null;
 }
 
 export interface StationGroupView {
@@ -174,6 +202,8 @@ export interface LineView {
   level_crossings: LineCrossingView[];
   /** Expected wait at level crossings per circuit, s (included in `time_s`). */
   crossing_wait_s: number;
+  /** Waits at junctions per circuit; `wait_s` is included in `time_s` (absent in lines saved before). */
+  junction_waits?: JunctionWaitView;
   /** Of `time_s`, the expected delay in main-road traffic over the circuit, s. */
   traffic_delay_s?: number;
   /** Circuit metres on main roads in the general traffic. */
@@ -204,6 +234,8 @@ export interface StreetEngine {
   /** Metres the circuit gains (positive) or saves (negative) with the stop on the other sidewalk; NaN when unknown. */
   sideCost(id: number): number;
   setName(id: number, name: string): LineView;
+  /** Sets how a stop is built. */
+  setDesign(id: number, design: StopDesign): LineView;
   setDepot(lonlat: LonLat): LineView;
   clearDepot(): LineView;
   /** Depot runs start at the nearest of `exits` and end at the nearest of `entrances` (a shared depot's gates). */
@@ -219,6 +251,10 @@ export interface StreetEngine {
   setStreetSetups(setups: readonly StreetSetup[]): LineView;
   /** Uses the project's delays in traffic (shares of the free-flow running time) and re-routes. */
   setDelayShares?(delays: DelayShares): LineView;
+  /** Applies the planner's junction setups from the GIS tab (lights, stop signs, priority crossings). */
+  setJunctions?(junctions: readonly JunctionSetup[]): LineView;
+  /** Uses the expected waits at junctions by their control. */
+  setJunctionWaits?(waits: JunctionWaits): LineView;
   /** Roads the current vehicle may use, as GeoJSON with `oneway`, `wire` and `bus_lane` properties. */
   usableRoads(): object;
   defaultProfile(mode: Mode): VehicleProfile;
@@ -227,6 +263,45 @@ export interface StreetEngine {
 }
 
 /** Expected delay in traffic as shares of the free-flow running time (Project preferences). */
+/** Expected waits of a bus at junctions by their control (Rust `junctions::JunctionWaits`), s. */
+export interface JunctionWaits {
+  /** At traffic lights (`street.junction_wait_signals_s`). */
+  signals_s: number;
+  /** At a STOP sign from a side street of a two-way stop (`street.junction_wait_stop_s`). */
+  stop_s: number;
+  /** At an all-way stop (`street.junction_wait_all_way_stop_s`). */
+  all_way_stop_s: number;
+  /** Slowing down for a zebra crossing where people go first (`street.junction_wait_zebra_s`). */
+  zebra_s: number;
+  /** How long one person on the crossing holds a bus up (`street.zebra_person_hold_s`). */
+  zebra_person_s: number;
+  /** People per hour across a junction's crossings without its own number (`road.crossing_pedestrians_per_hour`). */
+  people_per_hour: number;
+}
+
+/** The waits at junctions the street line tool uses, and the share of the traffic delay they replace. */
+export interface JunctionTiming {
+  waits: JunctionWaits;
+  /**
+   * Share of the delay in a main road's traffic that is waiting at lights (`street.mixed_traffic_signal_share`):
+   * taken out of the traffic delay, as the lights are counted per junction.
+   */
+  signal_share: number;
+}
+
+/** The waits at junctions on a route (Rust `junctions::JunctionWaitView`). */
+export interface JunctionWaitView {
+  /** Traffic lights passed. */
+  signals: number;
+  /** STOP signs of two-way stops the bus stops at. */
+  stops: number;
+  all_way_stops: number;
+  /** Zebra crossings where people go first. */
+  zebras: number;
+  /** Expected wait at all of them, s (part of the running time). */
+  wait_s: number;
+}
+
 export interface DelayShares {
   /** In a main road's general traffic (`street.mixed_traffic_delay_share`). */
   mixed_traffic: number;

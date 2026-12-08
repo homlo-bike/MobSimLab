@@ -8,8 +8,9 @@ Steps, each reported as progress and each a point where a cancelled run stops:
    trolleybus energy (trolleybus wires charge while driving).
 4. **Run.** SUMO through libsumo (``sim.py``), with a replay of the street line vehicles.
 5. **Results.** Per line: punctuality, delays, bunching, circuit times and speed, time lost in traffic and at
-   signals, energy; for the run: events (gridlock, out of charge, not back in the depot), teleports (0) and
-   the places where the street line vehicles lost the most time (red lights, streets, junctions).
+   signals, energy, dwells from passengers; for the run: events (gridlock, out of charge, not back in the
+   depot), teleports (0) and the places where the street line vehicles lost the most time (red lights,
+   streets, junctions).
 
 Same inputs, seed and SUMO version give the same result (NFR-ACC-02): every random choice is seeded.
 """
@@ -27,7 +28,15 @@ import structlog
 
 from mobsim_worker.jobs.road import osm, service, sim, traffic
 from mobsim_worker.jobs.road.messages import note
-from mobsim_worker.jobs.road.network import RoadNet, Stopped, ToolTimeout, netconvert
+from mobsim_worker.jobs.road.network import (
+    RoadNet,
+    Stopped,
+    ToolTimeout,
+    add_priority_crossings,
+    netconvert,
+    set_main_roads,
+    write_crossing_walks,
+)
 
 log = structlog.get_logger("mobsim_worker")
 
@@ -41,6 +50,10 @@ LATE_S = 120.0
 
 #: Simulated time allowed after the last planned arrival for vehicles to get back to their depot, s.
 RETURN_S = 3600.0
+
+#: People per hour across a priority crossing junction when the scenario gives no number
+#: (``road.crossing_pedestrians_per_hour``).
+DEFAULT_CROSSING_PEOPLE = 90.0
 
 
 class Reporter(Protocol):
@@ -84,6 +97,29 @@ def _pct(xs: list[float], q: float) -> float:
         return 0.0
     s = sorted(xs)
     return s[min(len(s) - 1, int(len(s) * q))]
+
+
+def dwell_summary(plan: service.LinePlan, usual: float, from_s: float, to_s: float) -> dict[str, Any]:
+    """The line's dwells from passengers: its own dwell, the average at its stops and its longest stop.
+
+    Over the stops planned to be left in the period (not the first stop of a trip, where the vehicle waits for
+    its departure anyway).
+    """
+    calls = [
+        s
+        for v in plan.vehicles
+        for s in v.stops
+        if not s.first and s.kind != "last" and from_s <= s.planned_dep < to_s
+    ]
+    if not calls:
+        return {"usual_s": usual, "mean_s": usual, "longest_s": usual, "stop": ""}
+    top = max(calls, key=lambda s: s.dwell)
+    return {
+        "usual_s": usual,
+        "mean_s": sum(s.dwell for s in calls) / len(calls),
+        "longest_s": top.dwell,
+        "stop": top.name,
+    }
 
 
 def line_results(
@@ -173,6 +209,8 @@ def line_results(
             ),
         }
     )
+    if line.get("stop_dwells"):
+        r["dwell"] = dwell_summary(plan, dwell, from_s, to_s)
     if plan.energy in ("battery", "trolleybus"):
         used = sum(w.consumed_wh - w.regenerated_wh for w in ws) / 1000.0
         km = sum(w.distance_m for w in ws) / 1000.0
@@ -246,6 +284,12 @@ def run_road(
     osm.clip(data, *_bbox(scenario))
     osm.apply_street_setup(data, scenario.get("streets", []), left_hand=left)
     osm_signals = osm.mapped_signals(data)  # before the planner's junction setup adds or removes lights
+    controls = osm.junction_controls(data, scenario.get("junctions", []))  # before lights change the tags
+    zebras = osm.priority_crossings(
+        data,
+        scenario.get("junctions", []),
+        float(scenario.get("crossing_pedestrians_per_hour", DEFAULT_CROSSING_PEOPLE)),
+    )
     lights_on, lights_off = osm.apply_junction_setup(data, scenario.get("junctions", []))
     if lights_on or lights_off:
         result["notes"].append(
@@ -254,6 +298,16 @@ def run_road(
                 "road.note.junctionSetup",
                 on=lights_on,
                 off=lights_off,
+            )
+        )
+    if controls.planner_stops or controls.osm_stops:
+        result["notes"].append(
+            note(
+                f"Stop signs: {controls.planner_stops:,} junctions set up as two-way or all-way stops, "
+                f"{controls.osm_stops:,} as OpenStreetMap maps them",
+                "road.note.stopSigns",
+                planner=controls.planner_stops,
+                osm=controls.osm_stops,
             )
         )
     depot_ways: dict[str, osm.DepotWays] = {}
@@ -275,15 +329,49 @@ def run_road(
         for w in data.ways.values()
         if "yes" in (w.tags.get("trolley_wire:forward"), w.tags.get("trolley_wire:backward"))
     }
+    # Ground heights (the API's `ele` tags), so battery and trolleybus energy climb and regenerate on slopes.
+    heights = osm.fill_heights(data)
+    energy_lines = scenario.get("lines", [])
+    if heights == 0 and any(ln["vehicle"].get("energy") in ("battery", "trolleybus") for ln in energy_lines):
+        result["notes"].append(
+            note(
+                "The ground heights did not load, so the streets are flat in this run: battery use leaves "
+                "out climbs and descents.",
+                "road.note.flatGround",
+            )
+        )
     osm_file = os.path.join(workdir, "streets.osm")
     net_file = os.path.join(workdir, "net.net.xml")
     osm.write(data, osm_file)
     keep = [str(i) for i in data.ways if i >= osm.ADDED_ID_BASE]
     try:
-        warnings = netconvert(osm_file, net_file, workdir, left, keep, reporter.should_stop)
+        warnings = netconvert(
+            osm_file,
+            net_file,
+            workdir,
+            left,
+            keep,
+            reporter.should_stop,
+            elevation=heights > 0,
+            node_types=controls.types,
+        )
+        set_main_roads(net_file, workdir, left, controls.main, reporter.should_stop)
+        crossings = add_priority_crossings(net_file, workdir, left, zebras.junctions, reporter.should_stop)
     except Stopped:
         return "stopped", result, None
+    if crossings.junctions:
+        people = round(sum(w.per_hour for w in crossings.walks))
+        result["notes"].append(
+            note(
+                f"Priority crossings: {crossings.junctions:,} junctions where cars and buses give way to "
+                f"{people:,} people an hour walking across",
+                "road.note.priorityCrossings",
+                junctions=crossings.junctions,
+                people=people,
+            )
+        )
     net = RoadNet(net_file)
+    net.vehicle_states = crossings.vehicle_states
     edges = [e for e in net.net.getEdges() if e.getFunction() == ""]
     result["network"] = {
         "edges": len(edges),
@@ -388,9 +476,14 @@ def run_road(
     measures = os.path.join(workdir, "measures.add.xml")
     emissions_file = os.path.join(workdir, "emissions.xml")
     sim.write_measures(measures, emissions_file)
+    routes = f"{bg_file},{transit_file}"
+    if crossings.walks:
+        walks_file = os.path.join(workdir, "crossings.rou.xml")
+        write_crossing_walks(crossings.walks, begin, end, walks_file)
+        routes += f",{walks_file}"
     files = {
         "net": net_file,
-        "routes": f"{bg_file},{transit_file}",
+        "routes": routes,
         "additional": f"{additional},{measures}" if additional else measures,
         "stops": os.path.join(workdir, "stops.xml"),
         "tripinfo": os.path.join(workdir, "tripinfo.xml"),
@@ -477,5 +570,5 @@ def run_road(
                 min=round(sim.CAR_STUCK_S / 60),
             )
         )
-    replay = sim.pack_replay(runnable, out, stops)
+    replay = sim.pack_replay(runnable, out, stops, sizes=sim.vehicle_sizes(lines))
     return ("stopped" if out.stopped else "done"), result, replay

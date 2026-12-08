@@ -17,7 +17,10 @@ import { workspaceUiFa } from "./workspace-ui/fa";
 import { pluginCodeFa } from "./plugin-code/fa";
 import { populationFa } from "./population/fa";
 import { resultsFa } from "./results/fa";
+import { consoleFa } from "./console/fa";
 import { pluginsFa } from "./plugins/fa";
+import { mapLayersFa } from "./map-layers/fa";
+import { otherProjectsFa } from "./other-projects/fa";
 import { streetPhotosFa } from "./street-photos/fa";
 import { pluginAdminFa } from "./plugin-admin/fa";
 import type { Messages } from "./en";
@@ -127,6 +130,12 @@ export const fa: Messages = {
   "console.agent.changed": "{client} سناریوی «{name}» را تغییر داد.",
   "console.agent.deleted": "{client} سناریوی «{name}» را حذف کرد.",
   "console.agent.unnamed": "یک عامل هوش مصنوعی",
+  "console.source.results": "نتایج",
+  "console.comments": "نظرها",
+  "console.noComments": "نظر تازه‌ای نیست.",
+  "console.job.done": "{job} تمام شد.",
+  "console.job.failed": "{job} ناموفق بود: {error}",
+  "console.job.calculation": "محاسبه",
   "settings.savedToAccount": "در حساب شما ذخیره می‌شود و در دستگاه‌های دیگر هم اعمال می‌شود.",
 
   "language.title": "زبان",
@@ -505,22 +514,12 @@ export const fa: Messages = {
   "map.places": "مکان‌های پیدا شده",
   "map.searchCredit": "نام مکان‌ها © مشارکت‌کنندگان OpenStreetMap، یافته با Photon",
   "map.layers": "لایه‌های نقشه",
-  "map.alwaysShow": "همیشه نمایش بده",
-  "map.alwaysShowHint":
-    "در هر زبانهٔ نقشه، هر ابزاری که باز باشد، دیده می‌شود. برای این پروژه در حساب شما ذخیره می‌شود.",
-  "map.pin.serviceLines": "خطوط سرویس",
-  "map.pin.tracks": "ریل‌ها",
-  "map.pin.stations": "ایستگاه‌ها",
-  "map.pin.stops": "ایستگاه‌های اتوبوس",
-  "map.pin.streetSetups": "تنظیمات خیابان",
-  "map.pin.regions": "مناطق",
   "map.basemap": "نقشهٔ پایه",
   "map.streetMap": "نقشه",
   "map.aerial": "هوایی",
   "map.aerialNote":
     "تصاویر ماهواره‌ای با حدود ۱۰ متر در هر پیکسل: برای دیدن کاربری زمین خوب است، برای کشیدن ریل یا جدول خیابان بیش از حد درشت است.",
   "map.imageryDate": "تاریخ تصویر",
-  "map.projectLayers": "لایه‌های پروژه",
   "map.cvd": "پیش‌نمایش دید رنگی",
   "map.cvd.none": "دید رنگی عادی",
   "map.cvd.protanopia": "سرخ‌کوری (بدون مخروط‌های قرمز)",
@@ -529,7 +528,6 @@ export const fa: Messages = {
   "map.cvd.achromatopsia": "کوررنگی کامل (بدون رنگ)",
   "map.cvd.hint":
     "نقشه را همان‌گونه نشان می‌دهد که افراد با این دید رنگی می‌بینند، تا بررسی شود رنگ خط‌ها و نوارها از هم تشخیص داده می‌شوند. فقط پیش‌نمایشی در همین زبانهٔ مرورگر است؛ خروجی‌ها رنگ خود را نگه می‌دارند.",
-  "map.noLayers": "خطوط و نتایجی که می‌کشید اینجا نشان داده می‌شوند.",
   "map.group.streetLines": "خطوط خیابانی",
   "map.group.railways": "راه‌آهن‌ها",
   "map.group.cableFerry": "تله‌کابین‌ها و کشتی‌ها",
@@ -601,10 +599,13 @@ export const fa: Messages = {
   ...pluginCodeFa,
   ...populationFa,
   ...resultsFa,
+  ...consoleFa,
   ...roadFa,
   ...adviceFa,
   ...calendarFa,
   ...pluginsFa,
   ...streetPhotosFa,
+  ...mapLayersFa,
+  ...otherProjectsFa,
   ...pluginAdminFa,
 };

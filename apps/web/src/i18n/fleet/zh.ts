@@ -45,6 +45,7 @@ export const fleetZh = {
   "fleet.field.cars": "节数",
   "fleet.field.articulations": "铰接数",
   "fleet.field.turning_circle_m": "转弯直径 (m)",
+  "fleet.field.noise_delta_db": "相对柴油车的驱动噪声（dB，负值表示更安静）",
   "fleet.field.sources": "来源（网址，每行一个）",
   "fleet.field.notes": "备注",
   "fleet.energy.diesel": "柴油",

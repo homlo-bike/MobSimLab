@@ -1,13 +1,39 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { ComponentProps, ElementType } from "react";
+import { type ComponentProps, type ElementType, useEffect } from "react";
 import type { PreferencesDoc } from "./preferences";
 import type { Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import type { Drawings } from "./useDrawings";
 
-const CapacityRun = lazyNamed(() => import("../features/capacity/CapacityRun"), "CapacityRun");
-const RoadSimulation = lazyNamed(() => import("../features/road-sim/RoadSimulation"), "RoadSimulation");
-const CalendarRun = lazyNamed(() => import("../features/calendar-run/CalendarRun"), "CalendarRun");
+const loadCapacity = () => import("../features/capacity/CapacityRun");
+const loadRoad = () => import("../features/road-sim/RoadSimulation");
+const loadCalendar = () => import("../features/calendar-run/CalendarRun");
+const loadJourney = () => import("../features/journey-planner/JourneyPlanner");
+const CapacityRun = lazyNamed(loadCapacity, "CapacityRun");
+const RoadSimulation = lazyNamed(loadRoad, "RoadSimulation");
+const CalendarRun = lazyNamed(loadCalendar, "CalendarRun");
+
+/**
+ * Purpose: download the code of every Simulator view in the background once the tab is open, so the first click
+ * on another view does not wait for its download (the browser caches the modules; a later import is instant).
+ */
+function usePrefetchViews() {
+  useEffect(() => {
+    const go = () => {
+      for (const load of [loadCapacity, loadRoad, loadCalendar, loadJourney]) load().catch(() => undefined);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(go, { timeout: 2_000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = setTimeout(go, 500);
+    return () => clearTimeout(id);
+  }, []);
+}
 
 /** The views of the Simulator tab. */
 export type SimView = "test" | "journey" | "road" | "calendar";
@@ -33,6 +59,8 @@ export type SimulatorPanelProps = {
   benefitsDoc: NonNullable<P<typeof CapacityRun>["ridership"]>["doc"];
   roadRuns: P<typeof RoadSimulation>["api"];
   depotsDoc: { depots: NonNullable<P<typeof RoadSimulation>["depots"]> } | null;
+  /** The project's Fleet: the street vehicles that get a depot home. */
+  fleet: P<typeof CapacityRun>["fleet"];
   setups: P<typeof RoadSimulation>["setups"];
   junctionSetups: P<typeof RoadSimulation>["junctions"];
   calendarRuns: P<typeof CalendarRun>["api"];
@@ -67,6 +95,7 @@ export function SimulatorPanel({
   benefitsDoc,
   roadRuns,
   depotsDoc,
+  fleet,
   setups,
   junctionSetups,
   calendarRuns,
@@ -74,6 +103,7 @@ export function SimulatorPanel({
   tableFigures,
   costCurrency,
 }: SimulatorPanelProps) {
+  usePrefetchViews();
   return (
     <>
       {sim === "test" && (
@@ -81,6 +111,8 @@ export function SimulatorPanel({
           <CapacityRun
             map={map}
             visuals={preferences?.visuals}
+            depots={depotsDoc?.depots}
+            fleet={fleet}
             demandRidership={usedRidership}
             runs={runs}
             results={results}
@@ -119,6 +151,19 @@ export function SimulatorPanel({
             prefs={preferences?.values}
             prefChoices={preferences?.choices}
             visuals={preferences?.visuals}
+            demandRidership={usedRidership}
+            ridership={
+              project && drawings.loaded
+                ? {
+                    timetable: networkTimetable,
+                    regions,
+                    prefs: preferences?.values,
+                    doc: benefitsDoc,
+                    country: drawings.doc<{ country?: string | null }>("costs")?.country ?? null,
+                  }
+                : null
+            }
+            ownBoardings={benefitsDoc?.boardings}
           />
         </LoadingScreen>
       )}

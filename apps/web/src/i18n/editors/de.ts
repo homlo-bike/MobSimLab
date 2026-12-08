@@ -14,7 +14,7 @@ export const editorsDe = {
   "rail.stations.one": "{count} Station",
   "rail.stations.other": "{count} Stationen",
   "rail.backToNetwork": "Zurück zum Netz",
-  "street.allLines": "Alle Linien",
+  "street.finishEditing": "Bearbeitung beenden",
   "street.pickLine":
     "Wähle eine Linie auf der Karte oder in der Liste, um ihre Einstellungen zu sehen, oder beginne eine neue.",
   "rail.multi.mixed": "Unterschiedliche Werte",
@@ -358,6 +358,15 @@ export const editorsDe = {
     "Klicken Sie auf einen Anschlusspunkt oder die Karte, um zu beginnen, klicken Sie, um Punkte hinzuzufügen, und klicken Sie auf einen Anschlusspunkt oder doppelklicken Sie, um zu beenden. + / − ändern die Ebene.",
   "rail.hint.turnout":
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
+  "rail.hint.branch":
+    "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
+  "rail.single.title": "Eingleisige Abschnitte",
+  "rail.single.add": "Eingleisigen Abschnitt hinzufügen",
+  "rail.single.from": "von (m)",
+  "rail.single.to": "bis (m)",
+  "rail.single.remove": "Diesen Abschnitt entfernen",
+  "rail.single.hint":
+    "Teil der zweigleisigen Strecke, der als ein Gleis gebaut wird, das Züge in beide Richtungen nutzen, etwa eine schmale Brücke. Ein Gleiswechsel an jedem Ende verbindet die beiden Gleise; der Abschnitt hält eine Gleiswechsellänge Abstand zu den Enden des Gleises.",
   "rail.hint.crossover": "Klicken Sie auf eine zweigleisige Strecke, um einen Gleiswechsel zu setzen.",
   "rail.hint.signal": "Klicken Sie auf ein Gleis, um ein Signal zu setzen. F dreht das gewählte Signal um.",
   "rail.hint.pan": "Ziehe, um die Karte zu verschieben.",
@@ -372,8 +381,6 @@ export const editorsDe = {
   "rail.crossingsWhereLoaded": "Bahnübergänge werden nur dort gefunden, wo Straßen geladen sind.",
   "rail.joinsWhereLoaded":
     "Neues Gleis wird nur dort an bestehende Bahnen angeschlossen, wo sie geladen sind.",
-  "rail.existingWhereLoaded":
-    "Die Prüfungen gegen bestehende Bahnstrecken umfassen nur die bisher geladenen Teile der Karte: Ihre Zahl ändert sich, wenn Sie die Karte verschieben.",
   "rail.moveMap": "Verschieben Sie die Karte, um es erneut zu versuchen.",
   "rail.pick.clickStation": "Klicken Sie auf eine Station, um sie der Linie hinzuzufügen.",
   "rail.pick.thisStation": "Diese Station",
@@ -435,7 +442,14 @@ export const editorsDe = {
   "street.reliability": "Zuverlässigkeit",
   "street.reliabilityFacts": "{mixed} im Verkehr auf Hauptstraßen · {lanes} auf Busspuren",
   "street.reliabilityDelay": "etwa {min} min der Fahrzeit sind Verzögerung im Verkehr zur Hauptverkehrszeit",
+  "street.junctionWaits": "Kreuzungen",
+  "street.junctionSignals": "Ampeln: {count}",
+  "street.junctionStops": "Stoppschilder: {count}",
+  "street.junctionAllWay": "Allseitige Stopps: {count}",
+  "street.junctionZebras": "Zebrastreifen: {count}",
+  "street.junctionWaitMin": "etwa {min} min Warten in der Fahrzeit",
   "street.inTrafficOn": "Im Verkehr auf {streets}.",
+  "street.directness": "Direktheit",
   "street.giveBusLane": "Geben Sie diesen Straßen im GIS-Tab eine vom Verkehr getrennte Busspur.",
   "street.untitled": "Unbenannte Linie",
   "street.mode": "Verkehrsmittel",
@@ -458,6 +472,9 @@ export const editorsDe = {
   "street.deletePoint": "Punkt {n} löschen",
   "street.delete": "Löschen",
   "street.sideSwitch": "Seite wechseln",
+  "street.stopDesign": "Haltestellenform",
+  "street.stopDesign.curbside": "Am Fahrbahnrand",
+  "street.stopDesign.bay": "Busbucht",
   "street.sideAdds":
     "Diese Haltestelle von der anderen Straßenseite zu bedienen verlängert die Linie um {length}.",
   "street.sideSaves": "Diese Haltestelle von der anderen Straßenseite zu bedienen spart {length}.",
@@ -491,6 +508,10 @@ export const editorsDe = {
   "street.service": "Betrieb",
   "street.dwell": "Haltezeit je Halt",
   "street.layover": "Wendezeit je Endhalt",
+  "street.doorChannels": "Türkanäle (Türen × Personen nebeneinander)",
+  "street.fareCollection": "Fahrgeld bezahlt",
+  "street.fare.on_board": "Im Fahrzeug, an der Vordertür",
+  "street.fare.off_board": "Vor dem Einsteigen, an allen Türen",
   "street.showRoads": "Straßen zeigen, die dieses Fahrzeug nutzen darf",
   "street.greenWire": "(grün: Oberleitung)",
   "street.rulesNote":
@@ -686,16 +707,31 @@ export const editorsDe = {
   "setup.legend.lanes": "Fahrstreifen, ab Zoomstufe {zoom}",
   "setup.junction.title": "Knotenpunkt",
   "setup.junction.unnamed": "Knotenpunkt ohne Namen",
-  "setup.junction.osmYes": "OpenStreetMap: Ampel",
-  "setup.junction.osmNo": "OpenStreetMap: keine Ampel",
-  "setup.junction.lights": "Ampel",
   "setup.junction.asOsm": "Wie in OpenStreetMap",
-  "setup.junction.yes": "Ampel",
-  "setup.junction.no": "Keine Ampel",
+  "setup.junction.controlLabel": "Verkehrsregelung",
+  "setup.junction.control.signals": "Ampel",
+  "setup.junction.control.two_way_stop": "Zweiwege-Stopp",
+  "setup.junction.control.all_way_stop": "Allseitiger Stopp",
+  "setup.junction.control.none": "Keine Regelung",
+  "setup.junction.osm.signals": "OpenStreetMap: Ampel",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: Stoppschilder an den Nebenstraßen",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: allseitiger Stopp",
+  "setup.junction.osm.none": "OpenStreetMap: keine Ampel und keine Stoppschilder",
+  "setup.junction.osmZebra": "Zebrastreifen",
+  "setup.junction.mainRoad": "Hauptstraße",
+  "setup.junction.mainNote":
+    "Die Hauptstraße hat Vorfahrt; die anderen Straßen halten an ihren STOP-Schildern. Tippe auf eine Straße, um sie zur Hauptstraße hinzuzufügen oder herauszunehmen.",
+  "setup.junction.crossings": "Fußgängerüberwege",
+  "setup.junction.crossings.priority": "Fußgänger zuerst",
+  "setup.junction.crossings.none": "Kein Vorrang",
+  "setup.junction.crossings.lights": "An Ampeln gehen Fußgänger bei ihrem Grün.",
+  "setup.junction.people": "Querende Fußgänger",
+  "setup.junction.peoplePerHour": "Pers./h",
+  "setup.junction.peopleNote":
+    "Alle Übergänge der Kreuzung zusammen. In der Straßensimulation halten Pkw und Busse für sie an. Leer: {count} pro Stunde, ein typischer Wert.",
   "setup.junction.note":
-    "Die Straßensimulation hält Busse und Autos hier bei Rot an, und Gehzeiten rechnen die Wartezeit an den Überwegen ein.",
+    "Die Straßensimulation lässt Busse und Autos nach dieser Regelung fahren: Sie warten an roten Ampeln, halten an STOP-Schildern und lassen der Hauptstraße die Vorfahrt. Gehzeiten rechnen die Wartezeit an Überwegen mit Ampel ein.",
   "setup.junction.selected": "Ausgewählte Knotenpunkte: {count}",
-  "setup.junction.mix": "Jetzt mit Ampel: {on} · ohne: {off}",
   "setup.junction.differ":
     "Sie unterscheiden sich gerade, darum ist nichts markiert. Ihre Wahl gilt für alle.",
   "setup.junction.unselect": "{name} aus der Auswahl nehmen",
@@ -704,8 +740,11 @@ export const editorsDe = {
     "Mit Umschalt-Klick weitere Knotenpunkte wählen, um mehrere auf einmal einzustellen.",
   "setup.junction.listTitle": "Eingestellte Knotenpunkte · {count}",
   "setup.junction.listEmpty":
-    "Noch keine. Ab Zoomstufe {zoom} einen Knotenpunkt antippen, um ihm eine Ampel zu geben oder sie wegzunehmen.",
+    "Noch keine. Ab Zoom {zoom} tippe auf eine Kreuzung, um ihre Ampel, Stoppschilder oder Überwege festzulegen.",
   "setup.legend.signals": "Knotenpunkt mit Ampel",
+  "setup.legend.stop": "STOP-Schild und Haltelinie",
+  "setup.legend.mainRoad": "Hauptstraße an einem Zweiwege-Stopp",
+  "setup.legend.zebra": "Überweg, an dem Fußgänger Vorrang haben",
   "setup.v.busNoDelay":
     "Auf dieser Art von Straße wird keine Verspätung im Verkehr angenommen; sie zählt auf Hauptstraßen.",
   "setup.v.busSeparated": "Getrennte Busspur: Staus halten die Busse nicht auf.",
@@ -741,6 +780,8 @@ export const editorsDe = {
   "setup.class.road": "Straße",
   "setup.class.pedestrian": "Fußgängerzone",
   "setup.class.motorway_link": "Autobahnanschluss",
+  "setup.class.motorway": "Autobahn",
+  "setup.class.bus_guideway": "Spurbus-Strecke",
   "setup.x.label": "Querschnitt: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "Gehweg",
@@ -1146,7 +1187,7 @@ export const editorsDe = {
   "jp.walkNote":
     "Die Straßen um A und B konnten nicht geladen werden, daher sind Fußwege Luftlinie × 1,3. Die Standardwerte stammen aus der Annahmenbibliothek.",
   "jp.walkStreets":
-    "Fußwege ab A und nach B folgen den Straßen, mit ihren Steigungen und den Wartezeiten an Ampelübergängen. Fußwege beim Umsteigen sind Luftlinie × 1,3. Die Standardwerte stammen aus der Annahmenbibliothek.",
+    "Fußwege ab A und nach B folgen den Straßen, mit ihren Steigungen und den Wartezeiten an Ampelübergängen. Auch Fußwege beim Umsteigen folgen den Straßen. Die Standardwerte stammen aus der Annahmenbibliothek.",
   "jp.walkStreetsLoading": "Straßen für die Fußwege werden geladen…",
   "jp.slopeNote":
     "Fußwege werden auf der Steigung zwischen ihren beiden Enden berechnet (Wanderfunktion nach Tobler mit den Geländehöhen): bergauf und steil bergab dauern sie länger.",
@@ -1570,6 +1611,9 @@ export const editorsDe = {
   "capacity.replay.none": "Es gibt nichts wiederzugeben: Im Zeitraum ist keine Linie gefahren.",
   "capacity.replay.stopped":
     "Der Lauf wurde vorzeitig angehalten, daher stehen die Züge ab dann still: {why}",
+  "capacity.planned.title": "Fahrzeuge nach Plan",
+  "capacity.planned.note":
+    "Es ist noch kein Test gelaufen. Jedes Fahrzeug ist dort, wo der Fahrplan es vorsieht: im Depot abgestellt, in der Wendezeit wartend oder auf seiner Strecke. Züge fahren ohne Verspätungen, Busse mit dem üblichen Verkehr.",
   "capacity.summary":
     "{period} · {trips} Fahrten mit Reserven geplant · {out} Züge im Einsatz, {reserve} in Reserve",
   "capacity.importNotes": "Import-Hinweise ({n})",
@@ -1666,6 +1710,12 @@ export const editorsDe = {
     "{share} % der begehbaren Straßen rund um die Linien liegen höchstens {minutes} Gehminuten von einer Haltestelle oder einem Bahnhof entfernt.",
   "walk.crowFlies": "Luftlinie wären es {share} %: Straßen und Fußwege machen die Wege länger.",
   "walk.bands": "Fußweg zur nächsten Haltestelle",
+  "walk.frequentPeople":
+    "Nahe an dichtem Takt: {share} % wohnen höchstens {minutes} Gehminuten von einer Haltestelle, deren Linien den ganzen Tag mindestens alle {headway} min fahren.",
+  "walk.frequentStreets":
+    "Nahe an dichtem Takt: {share} % der begehbaren Straßen liegen höchstens {minutes} Gehminuten von einer Haltestelle, deren Linien den ganzen Tag mindestens alle {headway} min fahren.",
+  "walk.frequentNone":
+    "Keine Linie fährt den ganzen Tag mindestens alle {headway} min, daher zählt keine Haltestelle als dichter Takt.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min oder mehr",
   "walk.residents": "Einwohner",
@@ -1712,4 +1762,128 @@ export const editorsDe = {
   "rail.landToBuy": "Grunderwerb nötig",
   "rail.landToBuyHint":
     "Das Gleis verläuft außerhalb öffentlicher Straßen: Die Kostentabellen addieren den Grund entlang des Gleises (nicht in Tunneln oder auf Brücken) und unter den oberirdischen Stationen, die es erreicht, samt Entschädigung für Gebäude.",
+  "suggest.open": "Linien vorschlagen",
+  "suggest.title": "Buslinien vorschlagen",
+  "suggest.intro":
+    "Entwirft Linien, wo viele Fahrten keinen guten öffentlichen Verkehr haben, für die Busse, die Sie einsetzen können. Ihre gezeichneten Linien bleiben, wie sie sind.",
+  "suggest.mode": "Verkehrsmittel",
+  "suggest.buses": "Busse im Einsatz",
+  "suggest.maxLines": "Höchstens so viele Linien (0: beliebig viele)",
+  "suggest.headway": "Takt der häufigsten Variante (min)",
+  "suggest.walk": "Fußweg zur Haltestelle (m)",
+  "suggest.run": "Vorschlagen",
+  "suggest.close": "Schließen",
+  "suggest.loadingDemand": "Letzten Nachfragelauf lesen…",
+  "suggest.loadingPeople": "Wohnorte laden…",
+  "suggest.computing": "Linien entwerfen…",
+  "suggest.fromDemand":
+    "Aus dem Nachfragelauf vom {date}: Fahrten zwischen Zonen, die der öffentliche Verkehr schlecht bedient.",
+  "suggest.fromEstimate":
+    "Schätzung, nicht kalibriert: Es gibt keinen fertigen Nachfragelauf mit Zonenmittelpunkten, daher werden die Fahrten aus den Wohnorten in {area} verteilt. Ein Nachfragelauf (Bereich Nachfrage) gibt bessere Entwürfe.",
+  "suggest.areaProject": "dem Projektgebiet",
+  "suggest.areaView": "der Kartenansicht",
+  "suggest.noArea":
+    "Es gibt kein Gebiet zum Betrachten: Zeichnen Sie das Projektgebiet oder bewegen Sie die Karte.",
+  "suggest.tooLarge":
+    "Das Gebiet ist für eine Schätzung zu groß (über {km} km breit). Zoomen Sie hinein oder zeichnen Sie ein kleineres Projektgebiet.",
+  "suggest.popLoading":
+    "Die Einwohnerzahlen für {countries} werden noch auf den Server geladen. Versuchen Sie es in einigen Minuten erneut.",
+  "suggest.popUnavailable":
+    "Für dieses Gebiet gibt es keine Bevölkerungsdaten: {reason}. Importieren Sie eine Bevölkerungsebene unter GIS › Bevölkerung.",
+  "suggest.problem.noTrips":
+    "Es gibt keine Fahrten zu bedienen: Der Nachfragelauf nennt keine Fahrten, die der öffentliche Verkehr schlecht bedient, oder im Gebiet wohnt niemand.",
+  "suggest.problem.noCandidates":
+    "Es lässt sich keine Linie zeichnen: Die stärksten Fahrten sind kürzer als {km} km, oder eine Linie entlang ihnen wäre zu umwegig.",
+  "suggest.problem.fewBuses":
+    "Selbst die kürzeste Entwurfslinie braucht mehr Busse als eingestellt. Erlauben Sie mehr Busse oder einen längeren Takt.",
+  "suggest.problem.weakLines":
+    "Zu wenig Nachfrage für eine lohnende Linie: Einige Entwurfslinien bedienen weniger als {min} Fahrten je Busstunde und bleiben weg.",
+  "suggest.served": "{trips} Fahrten je Werktag bedienen Ihre Linien schon; sie bleiben außen vor.",
+  "suggest.kind.frequent": "Häufige Linien",
+  "suggest.kind.balanced": "Ausgewogen",
+  "suggest.kind.coverage": "Breite Abdeckung",
+  "suggest.optionLine": "{lines} Linien · alle {headway} min · {buses} Busse",
+  "suggest.trips":
+    "Bediente Fahrten je Werktag: {direct} direkt, {change} mit einem Umstieg ({share} % aller Fahrten)",
+  "suggest.people": "Menschen in Gehweite einer Haltestelle: {people}",
+  "suggest.productivity": "{rate} Fahrten je Busstunde · {hours} Busstunden je Werktag",
+  "suggest.cost": "Betriebskosten etwa {cost} US$ im Jahr (Bibliothekssatz, KKP 2023)",
+  "suggest.show": "Auf der Karte zeigen",
+  "suggest.shown": "Auf der Karte",
+  "suggest.addAll": "Diese Linien hinzufügen",
+  "suggest.add": "Hinzufügen",
+  "suggest.lineRow": "{km} km · {stops} Haltestellen · {buses} Busse · {trips} Fahrten",
+  "suggest.lineName": "Vorgeschlagene Linie {n}",
+  "suggest.added":
+    "{n} Linien hinzugefügt und auf den Straßen geroutet. Öffnen Sie eine Linie, um Haltestellen zu verschieben und sie wie jede Linie zu ändern; ihre Route wird mit Ihren Straßeneinstellungen neu ermittelt.",
+  "suggest.estimateNote":
+    "Längen und Busse sind Schätzungen aus geraden Strecken zwischen den Haltestellen; sie werden auf den Straßen ermittelt, sobald eine Linie geroutet ist.",
+  "suggest.routing": "Hinzugefügte Linien auf den Straßen routen… {done} von {count}",
+  "suggest.notRouted":
+    "{name}: Auf den Straßen wurde keine vollständige Route gefunden. Öffnen Sie die Linie und verschieben Sie ihre roten Haltestellen auf Straßen, die der Bus befahren darf.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Erreichbarkeit von Zielen",
+  "acc.intro":
+    "Wie viele Arbeitsplätze, Schulen, Hochschulen, Krankenhäuser und Arztpraxen die Menschen jeder Nachfragezone mit dem ÖPNV und zu Fuß in 30, 45 und 60 Minuten erreichen, vor und nach den Linien des Projekts. Die Zeiten gelten von Tür zu Tür ab der Zonenmitte, gemittelt über Abfahrten alle 10 Minuten von 07:00 bis 09:00.",
+  "acc.beforeGtfs":
+    "Vorher: das aus GTFS importierte bestehende Netz ({count} Feeds). Nachher: die Linien des Projekts und das bestehende Netz.",
+  "acc.beforeWalk":
+    "Vorher: nur zu Fuß, da kein bestehendes Netz aus GTFS importiert ist. Nachher: die Linien des Projekts.",
+  "acc.drawFirst": "Zeichnen Sie zuerst eine Straßenlinie oder veröffentlichen Sie Bahnlinien.",
+  "acc.compute": "Erreichbarkeit berechnen",
+  "acc.computeAgain": "Erneut berechnen",
+  "acc.step.zones": "Einwohner, Arbeitsplätze und Orte der Zonen werden geladen…",
+  "acc.step.before": "Reisezeiten vorher…",
+  "acc.step.after": "Reisezeiten nachher…",
+  "acc.stale":
+    "Linien, Zonen oder Ziele haben sich seit der Berechnung geändert. Berechnen Sie erneut, um sie zu aktualisieren.",
+  "acc.what": "Ziele",
+  "acc.within": "Innerhalb von",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Arbeitsplätze",
+  "acc.kind.schools": "Schulen",
+  "acc.kind.universities": "Hochschulen",
+  "acc.kind.hospitals": "Krankenhäuser",
+  "acc.kind.clinics": "Arztpraxen und Kliniken",
+  "acc.headline":
+    "Ein Einwohner erreicht im Mittel {after} {what} in {minutes} min, gegenüber {before} vorher.",
+  "acc.gaining":
+    "{people} von {total} Einwohnern erreichen mehr als vorher; {newly} erreichen erstmals überhaupt welche.",
+  "acc.showOnMap": "Auf der Karte zeigen",
+  "acc.mapShows": "Die Karte zeigt",
+  "acc.show.after": "Nachher",
+  "acc.show.before": "Vorher",
+  "acc.show.gain": "Zugewinn",
+  "acc.legend.none": "keine",
+  "acc.legend.noGain": "kein Zugewinn",
+  "acc.selected": "{name}: {people} Einwohner erreichen {after} {what} in {minutes} min ({before} vorher).",
+  "acc.table": "Erreichbarkeit je Zone",
+  "acc.tableCaption":
+    "{what} in {minutes} min, größter Zugewinn zuerst. Tippen Sie auf eine Zone, um zu ihr zu gehen.",
+  "acc.col.zone": "Zone",
+  "acc.col.people": "Einwohner",
+  "acc.col.before": "Vorher",
+  "acc.col.after": "Nachher",
+  "acc.col.gain": "Zugewinn",
+  "acc.prev": "Zurück",
+  "acc.next": "Weiter",
+  "acc.page": "Seite {page} von {pages}",
+  "acc.note":
+    "Maß der kumulierten Gelegenheiten (Geurs und van Wee 2004). Arbeitsplätze, Schulen, Krankenhäuser und die anderen Orte stammen aus den Nachfragezonen: die eigenen Werte der Planung, sonst WorldPop und OpenStreetMap. Fußwege zu und von Haltestellen sind Luftlinien mal Umwegfaktor, bei der Gehgeschwindigkeit des Reiseplaners.",
+  "acc.note.capped":
+    "{count} Kartenkacheln mit Gebäuden und Orten wurden ausgelassen: die Zonen decken eine zu große Fläche ab.",
+  "acc.note.outside": "{count} hochgeladene Ziele liegen außerhalb aller Zonen und werden nicht gezählt.",
+  "acc.note.noCountry":
+    "Der Erwerbstätigenanteil des Landes wurde nicht geladen, daher wird ein üblicher Anteil verwendet.",
+  "acc.upload.title": "Eigene Ziele",
+  "acc.upload.hint":
+    "Laden Sie eine GeoJSON-Datei mit Punkten hoch. Die Kategorie kommt aus einer Eigenschaft category, kind, type oder amenity, die Anzahl aus count, jobs, capacity, weight oder value (1, wenn keine).",
+  "acc.upload.button": "Ziele hochladen",
+  "acc.upload.replace": "Ersetzen",
+  "acc.upload.remove": "Entfernen",
+  "acc.upload.loaded": "{name}: {count} Punkte ({kinds})",
+  "acc.upload.notGeoJson": "Dies ist keine GeoJSON-Datei mit Features.",
+  "acc.upload.noPoints": "Die Datei enthält keine Punkte.",
+  "acc.upload.skipped":
+    "{count} Features wurden ausgelassen: ohne Position, mehr als 10.000 Punkte oder mehr als 12 Kategorien.",
 } satisfies EditorMessages;

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GeodataApi, GeodataStatus, ImportRun } from "../src/features/geodata/api";
 import { MapDataPanel } from "../src/features/geodata/MapDataPanel";
 import { dataProject, setDataProject, withProject } from "../src/geodata/projectData";
+import { consoleText, withConsole } from "./console";
 
 afterEach(() => {
   cleanup();
@@ -189,20 +190,19 @@ describe("Map data panel", () => {
     vi.mocked(api.startOsm).mockRejectedValue(
       new Error("The project area is 26000 km², more than the 20000 km² an import accepts"),
     );
-    render(<MapDataPanel api={api} />);
+    render(withConsole(<MapDataPanel api={api} />));
     // Said before the planner presses, with what to do.
     expect((await screen.findAllByText(/Imports cover at most 20,000 km²/)).length).toBe(2);
     // Import stays disabled until Geofabrik's region list has arrived, so wait for it before pressing.
     const importButton = await screen.findByRole("button", { name: "Import" });
     await waitFor(() => expect((importButton as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(importButton);
-    const alert = await screen.findByRole("alert");
-    expect(alert.textContent).toMatch(/more than the 20000 km² an import accepts/);
+    await waitFor(() => expect(consoleText()).toMatch(/more than the 20000 km² an import accepts/));
     const reads = vi.mocked(api.status).mock.calls.length;
     await waitFor(() => expect(vi.mocked(api.status).mock.calls.length).toBeGreaterThan(reads), {
       timeout: 4000,
     });
-    expect(screen.getByRole("alert").textContent).toMatch(/more than the 20000 km²/);
+    expect(consoleText()).toMatch(/more than the 20000 km²/);
   });
 
   it("shows how far an import is with a progress bar", async () => {
@@ -243,6 +243,23 @@ describe("Map data panel", () => {
     await waitFor(() => expect(api.startOsm).toHaveBeenCalledWith({ method: "geofabrik", planned: false }));
   });
 
+  it("offers Overpass for polygons each within its limit, however large they are together", async () => {
+    // Corridors across a country: 900 km² together, none larger than 300 km² (Overpass: up to 400 km² each).
+    const api = fakeApi(
+      status({
+        area: { bbox: [6, 50, 8, 51], areaKm2: 900, largestKm2: 300, polygons: [] },
+        suggestedMethod: "overpass",
+      }),
+    );
+    render(<MapDataPanel api={api} />);
+    expect(((await screen.findByRole("option", { name: /Overpass/ })) as HTMLOptionElement).disabled).toBe(
+      false,
+    );
+    expect(screen.queryByText(/more than Overpass is used for/)).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "Import" })[0]!);
+    await waitFor(() => expect(api.startOsm).toHaveBeenCalledWith({ method: "overpass", planned: false }));
+  });
+
   it("says Geofabrik cannot be reached instead of that no region holds the area", async () => {
     const api = fakeApi(
       status({
@@ -253,8 +270,8 @@ describe("Map data panel", () => {
     api.regions = vi.fn(async () => {
       throw new Error("Geofabrik is unreachable: connect ETIMEDOUT");
     });
-    render(<MapDataPanel api={api} />);
-    expect((await screen.findByRole("alert")).textContent).toMatch(/Geofabrik is unreachable/);
+    render(withConsole(<MapDataPanel api={api} />));
+    await waitFor(() => expect(consoleText()).toMatch(/Geofabrik is unreachable/));
     expect(screen.queryByText("No Geofabrik region holds the whole area.")).toBeNull();
     // The method no longer stays on Geofabrik: the area is too large for Overpass, so it is the file upload.
     expect((screen.getByLabelText("Get the data from") as HTMLSelectElement).value).toBe("upload");

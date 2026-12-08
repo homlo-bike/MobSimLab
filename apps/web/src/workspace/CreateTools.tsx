@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { type ComponentProps, type Dispatch, type ElementType, type SetStateAction, Suspense } from "react";
+import type { TrafficSide } from "../features/street-setup/lanes";
+import {
+  type ComponentProps,
+  type Dispatch,
+  type ElementType,
+  type SetStateAction,
+  Suspense,
+  useMemo,
+} from "react";
 import { useI18n } from "../i18n/i18n";
 import { LineList } from "../features/street-lines/LineList";
 import { StreetLinePicker } from "../features/street-lines/StreetLinePicker";
@@ -11,7 +19,8 @@ import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { WaterDoc } from "../kits/WaterRouteEditor";
 import { lazyNamed } from "../shell/lazy";
 import { calendarFrom } from "./calendar";
-import { paramNumber, type PreferencesDoc, trackHintFrom } from "./preferences";
+import { junctionTimingFrom, paramNumber, type PreferencesDoc, trackHintFrom } from "./preferences";
+import type { JunctionSetup } from "../features/street-setup/types";
 import type { Drawings } from "./useDrawings";
 
 const RailwayEditor = lazyNamed(() => import("../features/railways/RailwayEditor"), "RailwayEditor");
@@ -19,7 +28,6 @@ const StreetLineEditor = lazyNamed(
   () => import("../features/street-lines/StreetLineEditor"),
   "StreetLineEditor",
 );
-const LanesBackdrop = lazyNamed(() => import("../features/street-setup/LanesBackdrop"), "LanesBackdrop");
 const SpanLineEditor = lazyNamed(() => import("../kits/SpanLineEditor"), "SpanLineEditor");
 const WaterRouteEditor = lazyNamed(() => import("../kits/WaterRouteEditor"), "WaterRouteEditor");
 const ZoneEditor = lazyNamed(() => import("../kits/ZoneEditor"), "ZoneEditor");
@@ -42,16 +50,25 @@ export type CreateToolsProps = {
   map: P<typeof StreetLineEditor>["map"];
   panel: P<typeof StreetLinePicker>["panel"];
   preferences: PreferencesDoc | null;
-  setups: P<typeof LanesBackdrop>["setups"];
+  setups: NonNullable<P<typeof StreetLineEditor>["streetSetups"]>;
   delays: P<typeof StreetLineEditor>["delays"];
   streetRules: NonNullable<P<typeof StreetLineEditor>["projectRules"]> & {
-    traffic_side: P<typeof LanesBackdrop>["trafficSide"];
+    traffic_side: TrafficSide;
   };
   savedStreet: P<typeof StreetLinePicker>["lines"];
+  /** "Suggest lines" in the street line tool; absent, it is not offered. */
+  suggestStreet?: P<typeof StreetLinePicker>["suggest"];
+  /** The list of lines was opened from "Suggest lines" (also in a project without lines). */
+  suggestFirst?: boolean;
+  /** Show the list of lines with "Suggest lines" open. */
+  openSuggest?: () => void;
   /** The street line being edited, or null while the list of lines shows. */
   editedStreet: number | null;
   /** Counts up when another street line is opened, so its editor starts anew. */
   streetSwitch: number;
+  /** Whether the street line opening now brings the map onto it (the planner picked it). */
+  frameStreet: boolean;
+  onStreetFramed: () => void;
   switchStreet: (i: number | null) => void;
   setLine: P<typeof StreetLineEditor>["onLineChange"];
   saveStreet: P<typeof StreetLineEditor>["onSave"];
@@ -61,6 +78,11 @@ export type CreateToolsProps = {
   setRailTopology: P<typeof RailwayEditor>["onTopologyChange"];
   depotsDoc: P<typeof DepotEditor>["doc"] | undefined;
   depots: P<typeof StreetLineEditor>["depots"];
+  /** The depot step's "Auto" depot for the street line being edited (its index among the saved lines). */
+  pickDepot?: (
+    line: Parameters<NonNullable<P<typeof StreetLineEditor>["pickDepot"]>>[0],
+    index: number,
+  ) => Promise<string | null>;
   designValues: P<typeof RailwayEditor>["designValues"];
   designTexts: P<typeof RailwayEditor>["designTexts"];
   switchChoice: P<typeof RailwayEditor>["switchChoice"];
@@ -72,7 +94,7 @@ export type CreateToolsProps = {
   lineKey: string | null;
   /** The keys of the chosen plugin tool's lines. */
   toolKeys: readonly string[];
-  pluginSaved: Record<string, { doc?: unknown } | undefined>;
+  pluginSaved: Record<string, SavedPluginLine | undefined>;
   savePluginLine: (id: string, saved: SavedPluginLine) => void;
   lineList: (tool: PluginTool, key: string) => KitLineList;
   setDemandZones: Dispatch<
@@ -88,6 +110,8 @@ export type CreateToolsProps = {
  * Outputs: the backdrop and the chosen tool.
  * Side effects: the tools save what is drawn through `drawings` and the callbacks given.
  */
+const NO_JUNCTIONS: JunctionSetup[] = [];
+
 export function CreateTools({
   project,
   drawings,
@@ -103,13 +127,19 @@ export function CreateTools({
   delays,
   streetRules,
   savedStreet,
+  suggestStreet,
+  suggestFirst,
+  openSuggest,
   editedStreet,
   streetSwitch,
+  frameStreet,
+  onStreetFramed,
   switchStreet,
   setLine,
   saveStreet,
   deleteStreet,
   otherStreet,
+  pickDepot,
   railTopology,
   setRailTopology,
   depotsDoc,
@@ -129,14 +159,19 @@ export function CreateTools({
   setDemandZones,
 }: CreateToolsProps) {
   const { t } = useI18n();
+  // Stops of the street lines and plugin lines: a railway station beside one is an interchange (map/stopRules).
+  const otherStops = useMemo(() => {
+    const out: [number, number][] = [];
+    for (const l of savedStreet) for (const p of l.view.points) if (p.kind !== "via") out.push(p.lonlat);
+    for (const saved of Object.values(pluginSaved))
+      for (const s of saved?.line?.stops ?? []) out.push(s.lonlat);
+    return out;
+  }, [savedStreet, pluginSaved]);
+  // Junction setups of the GIS tab and the waits at junctions: the street line tool adds them to running times.
+  const junctions = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
+  const junctionTiming = useMemo(() => junctionTimingFrom(preferences), [preferences]);
   return (
     <>
-      {/* The streets lane by lane, with the GIS tab's setups, faded under the tools from zoom 16. */}
-      {project && drawings.loaded && (
-        <Suspense fallback={null}>
-          <LanesBackdrop map={map} setups={setups} trafficSide={streetRules.traffic_side} />
-        </Suspense>
-      )}
       {project && drawings.loaded && editable && chosen === "street" && editedStreet === null && (
         <StreetLinePicker
           map={map}
@@ -144,6 +179,8 @@ export function CreateTools({
           lines={savedStreet}
           onPick={switchStreet}
           onNew={() => switchStreet(savedStreet.length)}
+          suggest={suggestStreet}
+          suggestFirst={suggestFirst}
         />
       )}
       {project && drawings.loaded && editable && chosen === "street" && editedStreet !== null && (
@@ -155,7 +192,12 @@ export function CreateTools({
             onLineChange={setLine}
             streetSetups={setups}
             delays={delays}
+            junctions={junctions}
+            junctionTiming={junctionTiming}
+            prefs={preferences?.values}
             initial={savedStreet[editedStreet] ?? null}
+            frame={frameStreet}
+            onFramed={onStreetFramed}
             onSave={saveStreet}
             defaultName={t("street.lineN", { n: editedStreet + 1 })}
             defaultColor={
@@ -163,6 +205,7 @@ export function CreateTools({
               nextLineColor(savedStreet.map((l) => l.color))
             }
             otherLines={otherStreet}
+            pickDepot={pickDepot ? (l) => pickDepot(l, editedStreet) : undefined}
             onPickLine={(id) => {
               const i = savedStreet.findIndex((l) => l.id === id);
               if (i >= 0) switchStreet(i);
@@ -176,6 +219,7 @@ export function CreateTools({
                 onNew={() => switchStreet(savedStreet.length)}
                 onDelete={deleteStreet}
                 onClose={savedStreet.length > 0 ? () => switchStreet(null) : undefined}
+                onSuggest={suggestStreet ? openSuggest : undefined}
               />
             }
             railTopology={railTopology}
@@ -224,10 +268,13 @@ export function CreateTools({
             switchChoice={switchChoice}
             trackHint={trackHintFrom(preferences)}
             stationGroupingM={paramNumber("analysis.station_grouping_m", preferences?.values)}
+            otherStops={otherStops}
             existingRailways={existingRailways}
             area={area}
             onOpenArea={onOpenArea}
             initial={railway}
+            // Switching tabs or tools keeps the map where it is.
+            frame={false}
             onDocChange={(d) => drawings.set("railway", d)}
             onTopologyChange={setRailTopology}
             onPublish={(tt, paths) =>

@@ -525,6 +525,16 @@ fn running_of(s: &Seg, doc: Option<&crate::model::Track>) -> &'static str {
         return "both";
     };
     let li = s.source.index;
+    // A single-track stretch of a double track is run both ways (B091).
+    if t.tracks == 2
+        && s.span.is_some_and(|[a, b]| {
+            t.single
+                .iter()
+                .any(|x| a >= x[0].min(x[1]) - 0.5 && b <= x[0].max(x[1]) + 0.5)
+        })
+    {
+        return "both";
+    }
     let d = match t.directions.get(li) {
         Some(d) => *d,
         // Right-hand running: the right line (1) runs along the drawing, the left (0) against it.
@@ -763,6 +773,14 @@ pub fn topology(dz: &Design) -> Topology {
             cuts.sort_by(|a, b| a.0.total_cmp(&b.0));
             cuts.dedup_by(|b, a| (b.0 - a.0).abs() < 0.05);
             for (k, w) in cuts.windows(2).enumerate() {
+                // The right line is not built along a single-track stretch (B091).
+                if li == 1
+                    && g.dropped
+                        .iter()
+                        .any(|d| w[0].0 >= d[0] - 0.5 && w[1].0 <= d[1] + 0.5)
+                {
+                    continue;
+                }
                 let pts = slice(line, w[0].0, w[1].0);
                 if pts.len() < 2 {
                     continue;
@@ -2539,6 +2557,94 @@ mod tests {
             assert_eq!(t.depot_groups.len(), 1, "{m:?}");
             assert_eq!(t.depot_groups[0].tracks, vec![6]);
             assert_eq!(t.depot_groups[0].kind, "siding");
+        }
+    }
+
+    #[test]
+    fn a_single_track_stretch_joins_both_lines_onto_one_run_both_ways() {
+        let mut net = sample(RailMode::RegionalRail, 7.0, 50.9);
+        let main = net
+            .tracks
+            .iter()
+            .filter(|t| t.tracks == 2 && t.usage == TrackUse::Running)
+            .max_by(|a, b| {
+                let d = build(&net, None);
+                let len = |id| d.track(id).map_or(0.0, |g| g.length);
+                len(a.id).total_cmp(&len(b.id))
+            })
+            .unwrap()
+            .id;
+        // In the longest stretch clear of the drawn switches, with room for the crossovers.
+        let d0 = build(&net, None);
+        let len = d0.track(main).unwrap().length;
+        let mut ends: Vec<f64> = vec![0.0];
+        let mut used: Vec<[f64; 2]> = d0
+            .switches
+            .iter()
+            .filter(|x| x.track == main)
+            .map(|x| [x.s0, x.s1])
+            .collect();
+        used.sort_by(|x, y| x[0].total_cmp(&y[0]));
+        for u in &used {
+            ends.push(u[0]);
+            ends.push(u[1]);
+        }
+        ends.push(len);
+        let (lo, hi) = ends
+            .chunks(2)
+            .map(|c| (c[0], c[1]))
+            .max_by(|x, y| (x.1 - x.0).total_cmp(&(y.1 - y.0)))
+            .unwrap();
+        let (a, b) = (lo + 0.35 * (hi - lo), lo + 0.65 * (hi - lo));
+        net.tracks.iter_mut().find(|t| t.id == main).unwrap().single = vec![[a, b]];
+        let dz = build(&net, None);
+        let t = topology(&dz);
+        assert!(t.valid, "{:?}", t.errors);
+        let g = dz.track(main).unwrap();
+        assert_eq!(g.dropped.len(), 1, "{:?}", dz.issues);
+        // No right line along the stretch; the left line there runs both ways.
+        let on = |s: &Section, li: usize| {
+            s.source.kind == "track" && s.source.id == main && s.source.index == li
+        };
+        let mid = (a + b) / 2.0;
+        let covers = |s: &Section| {
+            s.source
+                .chainage_m
+                .is_some_and(|[x, y]| x <= mid && mid <= y)
+        };
+        assert!(!t.sections.iter().any(|s| on(s, 1) && covers(s)));
+        let single: Vec<_> = t
+            .sections
+            .iter()
+            .filter(|s| on(s, 0) && covers(s))
+            .collect();
+        assert_eq!(single.len(), 1);
+        assert_eq!(single[0].running, "both");
+        // Both station tracks of each end still reach the other station.
+        let find = |id: &str| t.sections.iter().position(|s| s.id == id).unwrap();
+        let reach = |from: &str| {
+            let mut seen = vec![false; t.sections.len()];
+            let mut stack = vec![find(from)];
+            while let Some(i) = stack.pop() {
+                if std::mem::replace(&mut seen[i], true) {
+                    continue;
+                }
+                let id = &t.sections[i].id;
+                for l in &t.links {
+                    if &l.a.section == id {
+                        stack.push(find(&l.b.section));
+                    } else if &l.b.section == id {
+                        stack.push(find(&l.a.section));
+                    }
+                }
+            }
+            seen
+        };
+        for from in ["s1.0", "s1.1"] {
+            let seen = reach(from);
+            for to in ["s2.0", "s2.1"] {
+                assert!(seen[find(to)], "{to} not reachable from {from}");
+            }
         }
     }
 

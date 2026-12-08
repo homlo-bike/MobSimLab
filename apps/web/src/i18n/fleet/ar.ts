@@ -46,6 +46,7 @@ export const fleetAr = {
   "fleet.field.cars": "العربات",
   "fleet.field.articulations": "المفاصل",
   "fleet.field.turning_circle_m": "قطر الدوران (م)",
+  "fleet.field.noise_delta_db": "ضجيج الدفع مقارنةً بالديزل (dB، القيمة السالبة أهدأ)",
   "fleet.field.sources": "المصادر (عناوين ويب، عنوان في كل سطر)",
   "fleet.field.notes": "ملاحظات",
   "fleet.energy.diesel": "ديزل",

@@ -6,6 +6,7 @@ import { componentConverters, type Plugin, type PluginConverter } from "../regis
 import { pluginRuntime } from "./context";
 import { runPluginCode, type WorkerFactory } from "./runtime";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 type Converter = PluginConverter & { plugin: Plugin };
 
@@ -196,11 +197,7 @@ export function PluginConverters({
             {t("pcode.export", { label: c.label, plugin: c.plugin.name })}
           </button>
         ))}
-      {error && (
-        <p role="alert" className="text-xs text-red-700">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.simulator")} text={error} />
     </div>
   );
 }

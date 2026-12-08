@@ -59,6 +59,8 @@ export const roadUr = {
   "road.kpi.energy": "توانائی",
   "road.kpi.lowest": "بیٹری کا کم ترین چارج",
   "road.kpi.ranOut": "چارج ختم ہو گیا",
+  "road.kpi.dwell": "اسٹاپ پر ٹھہراؤ، لائن کا / اوسط",
+  "road.kpi.longestDwell": "سب سے لمبا ٹھہراؤ",
   "road.events": "واقعات",
   "road.event.gridlock": "{line}، گاڑی {n}: {time} پر 5 منٹ پھنسی رہی",
   "road.event.energy_out": "{line}، گاڑی {n}: {time} پر چارج ختم",
@@ -127,7 +129,13 @@ export const roadUr = {
     "یہ رن سروس اوقات ریکارڈ ہونے سے پہلے محفوظ ہوا، اس لیے گاڑیاں اپنی لائن کے رنگ میں ہیں۔ پابندیِ وقت کے مطابق دیکھنے کے لیے اسے دوبارہ چلائیں۔",
   "road.step.streets": "سڑکیں لوڈ ہو رہی ہیں: {of} میں سے {done} نقشہ ٹائلیں…",
   "road.note.junctionSetup": "چوراہوں کی ترتیب: {on} چوراہوں کو ٹریفک لائٹس دی گئیں، {off} کے بغیر",
+  "road.note.stopSigns":
+    "اسٹاپ کے نشان: {planner} چوراہے دو طرفہ یا ہر طرف سے اسٹاپ کے طور پر، {osm} OpenStreetMap کے مطابق",
+  "road.note.priorityCrossings":
+    "ترجیحی کراسنگز: {junctions} چوراہے جہاں گاڑیاں اور بسیں فی گھنٹہ {people} پیدل چلنے والوں کو راستہ دیتی ہیں",
   "road.note.gateOffStreet": "ڈپو {depot}: ایک دروازہ کسی ایسی سڑک کے قریب نہیں جس پر بس چل سکے",
+  "road.note.flatGround":
+    "زمین کی بلندیاں لوڈ نہیں ہوئیں، اس لیے اس رن میں سڑکیں ہموار ہیں: بیٹری کا خرچ چڑھائی اور اترائی شامل نہیں کرتا۔",
   "road.note.noOsmSignals":
     "OpenStreetMap ان سڑکوں پر کوئی ٹریفک لائٹ نہیں دکھاتا، اس لیے ہر چوراہا بغیر لائٹس کے چلتا ہے اور ذیلی سڑکیں بڑی سڑکوں کی ٹریفک میں وقفوں کا انتظار کرتی ہیں۔ GIS › سڑکیں میں بڑے چوراہوں کو ٹریفک لائٹس دیں۔",
   "road.note.lineCannotRun": "{line} نہیں چل سکتی: {why}",

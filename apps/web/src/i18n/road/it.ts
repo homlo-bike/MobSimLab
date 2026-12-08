@@ -60,6 +60,8 @@ export const roadIt = {
   "road.kpi.energy": "Energia",
   "road.kpi.lowest": "Carica minima della batteria",
   "road.kpi.ranOut": "Rimasto senza carica",
+  "road.kpi.dwell": "Sosta alle fermate, della linea / media",
+  "road.kpi.longestDwell": "Sosta più lunga",
   "road.events": "Eventi",
   "road.event.gridlock": "{line}, veicolo {n}: bloccato per 5 minuti alle {time}",
   "road.event.energy_out": "{line}, veicolo {n}: senza carica alle {time}",
@@ -131,8 +133,14 @@ export const roadIt = {
     "Questa simulazione è stata salvata prima che si registrassero gli orari di servizio: i suoi veicoli mantengono il colore della linea. Eseguila di nuovo per vederli per puntualità.",
   "road.step.streets": "Caricamento delle strade: {done} di {of} riquadri della mappa…",
   "road.note.junctionSetup": "Incroci: {on} incroci con semaforo, {off} senza",
+  "road.note.stopSigns":
+    "Segnali di stop: {planner} incroci impostati con stop su due o tutti i rami, {osm} come in OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Attraversamenti con precedenza: {junctions} incroci dove auto e autobus danno precedenza a {people} pedoni all’ora",
   "road.note.gateOffStreet":
     "Deposito {depot}: un accesso non è vicino a una strada percorribile da un autobus",
+  "road.note.flatGround":
+    "Le quote del terreno non sono state caricate, quindi in questa simulazione le strade sono piane: il consumo della batteria non considera salite e discese.",
   "road.note.noOsmSignals":
     "OpenStreetMap non riporta semafori su queste strade, quindi tutti gli incroci funzionano senza semafori e le strade secondarie attendono varchi nel traffico delle strade principali. Assegna semafori agli incroci principali in GIS › Strade.",
   "road.note.lineCannotRun": "{line} non può circolare: {why}",

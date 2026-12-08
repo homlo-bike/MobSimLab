@@ -848,7 +848,7 @@
       basis: educated-guess
       sources: [nzta-rr703]
       check: secondary
-      rationale: "PLACEHOLDER awaiting the product owner's value (asked 2026-11-03). NZTA RR 703 found electric buses about 8 dB quieter at 10 km/h and no different at 30 km/h; applying the change to the CNOSSOS propulsion term only reproduces that fade-out because rolling noise dominates with speed. CNOSSOS-EU has no electric category yet."
+      rationale: "NZTA RR 703 found electric buses about 8 dB quieter at 10 km/h and no different at 30 km/h; applying the change to the CNOSSOS propulsion term only reproduces that fade-out because rolling noise dominates with speed. CNOSSOS-EU has no electric category yet. This is the default for every electric bus and trolleybus (product owner, 2026-12-02) until a specific vehicle is chosen: a vehicle in the catalogue or among the project's own vehicles can carry its own value (electricPropulsionNoiseDelta, for example from the manufacturer), which then replaces this one on the lines it runs."
 
 - key: noise.rail_squeal_r300_db
   label: "Curve squeal, railways, radius up to 300 m"
@@ -955,6 +955,66 @@
       check: read
       rationale: "One study, so results using it are labelled indicative. The Placer County gondola EIR (2019, section 4.9) measured 69.6 dB(A) Leq and 73.5 dB(A) Lmax 54 ft (16.5 m) from the base terminal of a detachable chairlift (Far East Express, Ascent Environmental 2015) as the cabins enter over the guide rails and bullwheel. As a point source over hard ground (Lw = Lp + 20 log10 r + 8; MobSimLab's conversion) that is 102 dB(A) from the Leq (central) and 106 dB(A) from the Lmax (high). Low: the EIR's own prediction of 56.3 dB(A) Leq at 175 ft (53.3 m) gives 99 dB(A). The EIR says gondola machinery is generic, so the value is for every ropeway system until a source tells them apart."
 
+- key: noise.tunnel_diffusivity_db
+  label: "Tunnel portal: diffusivity term of the sound inside the opening"
+  group: Noise
+  unit: dB
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: -6
+      central: -6
+      high: 0
+      basis: cited
+      sources: [iso-12354-4-2017]
+      check: read
+      rationale: "ISO 12354-4:2017 formula 4 gives an opening the sound power L_W = L_p,in + C_d + 10 lg S. C_d is -6 dB for a diffuse field between reflecting walls and lies between 0 and -6 dB otherwise (3.3.3), so the range runs to 0 dB."
+
+- key: noise.tunnel_wall_absorption
+  label: "Tunnel portal: mean sound absorption coefficient of the tunnel walls, track and vehicles"
+  group: Noise
+  unit: ratio
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: 0.05
+      central: 0.1
+      high: 0.3
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Sets the sound level inside a tunnel near its portal, which ISO 12354-4 leaves to the user: the line's sound power per metre is taken as absorbed by the walls along the same metre, L_p,in = L_W' + 10 lg(4 / (alpha P)), P being the perimeter. Concrete linings absorb a few per cent; ballast, absorbent linings and the vehicles raise the mean. More absorption is quieter, so the low noise variant takes the high value. Replace with a measured or cited value."
+
+- key: noise.tunnel_opening_width_m
+  label: "Tunnel portal: width of the opening"
+  group: Noise
+  unit: m
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: 7
+      central: 9
+      high: 12
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "A double-track tunnel for trams, metros or buses is about 8 to 10 m wide; single-track bores are narrower and main-line tunnels wider. The opening area S and the wall perimeter P follow from the width and height; the portal's point source stands at 2/3 of the height (ISO 12354-4:2017 4.2)."
+
+- key: noise.tunnel_opening_height_m
+  label: "Tunnel portal: height of the opening"
+  group: Noise
+  unit: m
+  used_by: [noise corridor in the editors, noise map]
+  values:
+    - context: { mode: "*" }
+      low: 5
+      central: 6
+      high: 8
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "Light rail and metro tunnels are about 5 to 6 m high from rail to roof, main-line tunnels with overhead wires up to about 8 m."
+
 - key: noise.ferry_cruise_lw_db
   label: "Ferry at cruise speed: sound power"
   group: Noise
@@ -968,7 +1028,7 @@
       basis: documented
       sources: [livorno-ship-passby-2020, livorno-ship-parameters-2020]
       check: read
-      rationale: "One study, so results using it are labelled indicative. Pass-by measurements of large seagoing ferries (ro-pax, 4.8–9.3 kn) in the port of Livorno. The papers give a sound power per metre of line source, LW/m: 84.3 dB(A) (Fredianelli et al. 2020, Figure 8) and 83.1 dB(A) once corrected for distance and speed (Nastasi et al. 2020, Figure 6), which they say is 'not to be confused with the sound power level of the moving ship'. The engine takes a ship's own sound power, so MobSimLab converts with Lw = LW/m + 10 log10(v T), the same sound exposure from a point source at speed v as from the line over the averaging time T: at the 5 kn (2.57 m/s) the first paper assumes and its 109 ± 38 s mean ferry pass-by, v T = 280 (182–378) m, giving 108 dB(A) (105–112 with the LW/m uncertainty). These are large ferries, so the product owner chose (2026-11-16) to keep the placeholder below for the water bus, catamaran and hydrofoil until a source covers small vessels. Nastasi et al. find the level rises with speed as 20.97 log10(v / 3.9 m/s); the engine does not apply that yet."
+      rationale: "One study, so results using it are labelled indicative. Pass-by measurements of large seagoing ferries (ro-pax, 4.8–9.3 kn) in the port of Livorno. The papers give a sound power per metre of line source, LW/m: 84.3 dB(A) (Fredianelli et al. 2020, Figure 8) and 83.1 dB(A) once corrected for distance and speed (Nastasi et al. 2020, Figure 6), which they say is 'not to be confused with the sound power level of the moving ship'. The engine takes a ship's own sound power, so MobSimLab converts with Lw = LW/m + 10 log10(v T), the same sound exposure from a point source at speed v as from the line over the averaging time T: at the 5 kn (2.57 m/s) the first paper assumes and its 109 ± 38 s mean ferry pass-by, v T = 280 (182–378) m, giving 108 dB(A) (105–112 with the LW/m uncertainty). These are large ferries, so the product owner chose (2026-11-16) to keep the placeholder below for the water bus, catamaran and hydrofoil until a source covers small vessels. The sound power then rises with speed as noise.ferry_cruise_speed_slope_db gives (Nastasi et al. 2020)."
     - context: { mode: ferry, vessel_type: [monohull, catamaran, hydrofoil] }
       low: 95
       central: 105
@@ -978,6 +1038,44 @@
       check: unverified
       rationale: "PLACEHOLDER for small craft (product owner, 2026-11-16): the Livorno value is for large seagoing ferries, so water buses, fast catamarans and electric hydrofoils keep this order of magnitude from port noise mapping practice until a source covers them."
 
+- key: noise.ferry_cruise_speed_slope_db
+  label: "Ferry under way: rise of the sound power with speed (dB per tenfold speed)"
+  group: Noise
+  unit: dB
+  used_by: [noise map (ferries, indicative)]
+  values:
+    - context: { mode: "*" }
+      low: 25.19
+      central: 30.97
+      high: 36.75
+      basis: documented
+      sources: [livorno-ship-parameters-2020]
+      check: read
+      rationale: "Nastasi et al. 2020 (Table 2, Equation 2) fit the sound exposure level of each ferry pass-by against speed: +20.97 log10(v / 3.9 m/s) dB (standard error 5.78 dB), from ferries passing at 2.5 to 4.8 m/s. A point source moving at speed v gives a sound exposure of its sound power minus 10 log10 v, so the vessel's own sound power rises with 20.97 + 10 = 30.97 log10 v. Low and high are the coefficient plus or minus its standard error. The engine clamps the speed to the measured 2.5 to 4.8 m/s instead of extrapolating."
+    - context: { mode: ferry, vessel_type: [monohull, catamaran, hydrofoil] }
+      low: 0
+      central: 0
+      high: 0
+      basis: educated-guess
+      sources: [livorno-ship-parameters-2020]
+      check: read
+      rationale: "No rise with speed for small craft: the Livorno fit covers large seagoing ferries only, and their placeholder sound power has no reference speed."
+
+- key: noise.ferry_cruise_reference_speed_ms
+  label: "Ferry under way: speed the sound power is given for"
+  group: Noise
+  unit: m/s
+  used_by: [noise map (ferries, indicative)]
+  values:
+    - context: { mode: "*" }
+      low: 2.57
+      central: 2.57
+      high: 2.57
+      basis: documented
+      sources: [livorno-ship-passby-2020]
+      check: read
+      rationale: "The ferry sound power under way is converted from the Livorno line source at 5 kn (2.57 m/s), the port speed limit the first paper assumes, so the speed correction is zero at that speed."
+
 - key: noise.ferry_berth_lw_db
   label: "Ferry at the berth: sound power of engines, auxiliaries and ramp"
   group: Noise
@@ -985,13 +1083,21 @@
   used_by: [noise map (ferries, indicative)]
   values:
     - context: { mode: "*" }
+      low: 111
+      central: 115
+      high: 125
+      basis: documented
+      sources: [euronoise-2018-477, dk-epa-ship-noise-2010]
+      check: read
+      rationale: "One measured ferry, so results using it are labelled indicative. Santander et al. 2018 (Table III) measured moored ships in the port of Bilbao: a ro-ro passenger ferry (22,382 GT) gives 115 dB(A) from its auxiliary engines (109.3 dB(A)) and the ventilation of its decks (113.2 dB(A)) together, a ro-ro cargo ship 111 dB(A). The Danish EPA report (2010, section 3.4) gives 108 to 125 dB(A) for ro-ro ships at berth, so the high value is 125. These are large ferries, so water buses, catamarans and hydrofoils keep the placeholder below until a source covers them."
+    - context: { mode: ferry, vessel_type: [monohull, catamaran, hydrofoil] }
       low: 90
       central: 100
       high: 110
       basis: educated-guess
       sources: [nomeports]
       check: unverified
-      rationale: "PLACEHOLDER: the berth source (Euronoise 2018 paper 477, port of Bilbao) has not been read yet; its site could not be reached and the paper is not in the project."
+      rationale: "PLACEHOLDER for small craft: the Bilbao and Danish measurements are of large ro-ro ships, so water buses, fast catamarans and electric hydrofoils keep this order of magnitude until a source covers them."
 
 - key: noise.ferry_source_height_m
   label: "Ferry source height above the water (funnel, engine room vents, ventilation)"
@@ -1000,10 +1106,18 @@
   used_by: [noise map (ferries, indicative)]
   values:
     - context: { mode: "*" }
+      low: 10
+      central: 10
+      high: 10
+      basis: documented
+      sources: [euronoise-2018-477, dk-epa-ship-noise-2010]
+      check: read
+      rationale: "Santander et al. 2018 (section 5) model a moored ship's noise with an average propagation height of 10 m above the ground. The Danish EPA report (2010, section 3.1) puts the generator exhaust, the main source at the berth, at the top of the funnel. The Livorno pass-by papers name the ventilation near the funnel as the loudest source of large ferries under way but give no height."
+    - context: { mode: ferry, vessel_type: [monohull, catamaran, hydrofoil] }
       low: 3
       central: 5
       high: 10
       basis: educated-guess
       sources: [nomeports]
       check: unverified
-      rationale: "PLACEHOLDER until the ferry sound power sources are read: the main sources of a small or medium passenger ferry (exhaust, engine room and air conditioning vents) sit a few metres above the water. The Livorno pass-by papers name the ventilation near the funnel as the loudest source of large ferries but give no height."
+      rationale: "PLACEHOLDER for small craft: the main sources of a water bus, catamaran or hydrofoil (exhaust, engine room and air conditioning vents) sit a few metres above the water; the papers read so far cover large ferries only."

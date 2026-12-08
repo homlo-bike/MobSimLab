@@ -10,6 +10,7 @@ import { convertibleRoutes } from "./toLines";
 import type { GtfsEngineLoader, GtfsFeed, GtfsNetworkDoc } from "./types";
 import { readZip, writeZip } from "./zip";
 import type { Weekend } from "../../workspace/calendar";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 /** At most this many feeds, and this much JSON, fit in the project (the drawing's limits in the API). */
 export const MAX_FEEDS = 5;
@@ -63,7 +64,7 @@ export async function saveFeed(
   const engine = await loadEngine();
   const today = new Date();
   const day = (d: Date) => d.toISOString().slice(0, 10).replaceAll("-", "");
-  const files = engine.export(timetable, {
+  const files = await engine.export(timetable, {
     agency_name: projectName || "MobSimLab",
     agency_url: window.location.origin,
     agency_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
@@ -145,7 +146,7 @@ export function GtfsSection({
       const files = await readZip(new Uint8Array(await file.arrayBuffer()));
       const engine = await loadEngine();
       const b = map?.getBounds();
-      const got = engine.import(files, {
+      const got = await engine.import(files, {
         ...(date ? { date: gtfsDate(date) } : {}),
         ...(inView && b ? { bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] } : {}),
       });
@@ -272,16 +273,8 @@ export function GtfsSection({
           </label>
         </div>
       )}
-      {busy && (
-        <p role="status" className="text-xs text-slate-600">
-          {busy}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="text-xs text-red-700">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="system" source={t("tab.tables")} text={busy} />
+      <ConsoleLine kind="error" source={t("tab.tables")} text={error} />
       {exporter && ownLines && (
         <button
           type="button"

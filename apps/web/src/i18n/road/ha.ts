@@ -59,6 +59,8 @@ export const roadHa = {
   "road.kpi.energy": "Makamashi",
   "road.kpi.lowest": "Mafi ƙarancin cajin batir",
   "road.kpi.ranOut": "Caji ya ƙare",
+  "road.kpi.dwell": "Tsayawa a tashoshi, na layi / matsakaici",
+  "road.kpi.longestDwell": "Tsayawa mafi tsawo",
   "road.events": "Abubuwan da suka faru",
   "road.event.gridlock": "{line}, mota {n}: ta makale minti 5 a {time}",
   "road.event.energy_out": "{line}, mota {n}: caji ya ƙare a {time}",
@@ -129,7 +131,13 @@ export const roadHa = {
   "road.step.streets": "Ana loda tituna: tayil {done} cikin {of} na taswira…",
   "road.note.junctionSetup":
     "Tsarin mahadar hanya: mahadai {on} an ba su fitilun hanya, {off} ba tare da su ba",
+  "road.note.stopSigns":
+    "Alamun tsayawa: mahaɗai {planner} an saita su tsayawa ta ɓangare biyu ko kowane ɓangare, {osm} kamar yadda OpenStreetMap ya nuna",
+  "road.note.priorityCrossings":
+    "Mashigai masu fifiko: mahadai {junctions} inda motoci da bas ke ba mutane {people} masu tafiya a ƙafa hanya a awa",
   "road.note.gateOffStreet": "Tashar motoci {depot}: wata ƙofa ba ta kusa da titin da bas zai iya bi",
+  "road.note.flatGround":
+    "Tsayin ƙasa bai loda ba, don haka tituna sun yi lebur a wannan gudu: amfani da batir bai haɗa da hawa da gangara ba.",
   "road.note.noOsmSignals":
     "OpenStreetMap ba ta nuna fitilun hanya a waɗannan tituna, don haka kowace mahada tana aiki ba tare da fitila ba, ƙananan tituna kuma suna jiran gibi a cunkoson manyan hanyoyi. Ba manyan mahadai fitilun hanya a GIS › Tituna.",
   "road.note.lineCannotRun": "{line} ba za ta iya gudana ba: {why}",

@@ -518,6 +518,15 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 1.0 | 1.5 | 2.5 | documented | unverified | [tcqsm3](#src-tcqsm3) | TCQSM gives passenger service times for level, wide doors of about 1–2 s per passenger per channel; steps and fare payment raise them. |
+| bus, trolleybus, intercity_bus | 2.25 | 2.5 | 2.75 | documented | unverified | [tcqsm3](#src-tcqsm3) | TCQSM chapter 6: boarding a bus with the fare paid before boarding takes about 2.25–2.75 s per passenger per door channel. The road run uses it for street lines that collect fares off board. |
+
+### Boarding time per passenger paying the fare on board (front door)
+
+`dwell.board_s_per_pax_on_board_fare` · unit: s · used by: dwell model
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3.0 | 3.5 | 4.5 | documented | unverified | [tcqsm3](#src-tcqsm3) | TCQSM chapter 6: boarding through the front door while paying the driver or validating a ticket takes about 3–4.5 s per passenger, depending on how people pay. The road run uses it for street lines that collect fares on board. |
 
 ### Alighting time per passenger per door channel
 
@@ -537,6 +546,9 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | metro | 32 | 40 | 48 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels on one side of the train, a door wide enough for two people abreast counting twice; the dwell model divides a train's passengers by them. Counted from typical car layouts, not from a source table: a 20 m metro car with four double doors gives 40 per 100 m, a 30 m tram with three or four double doors about 24, a 25 m regional car with two double doors 16, and a 25 m long-distance car with one or two single doors 8. |
 | tram, light_rail | 16 | 24 | 32 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels on one side of the train, a door wide enough for two people abreast counting twice; the dwell model divides a train's passengers by them. Counted from typical car layouts, not from a source table: a 20 m metro car with four double doors gives 40 per 100 m, a 30 m tram with three or four double doors about 24, a 25 m regional car with two double doors 16, and a 25 m long-distance car with one or two single doors 8. |
 | long_distance_rail, high_speed_rail | 4 | 8 | 12 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels on one side of the train, a door wide enough for two people abreast counting twice; the dwell model divides a train's passengers by them. Counted from typical car layouts, not from a source table: a 20 m metro car with four double doors gives 40 per 100 m, a 30 m tram with three or four double doors about 24, a 25 m regional car with two double doors 16, and a 25 m long-distance car with one or two single doors 8. |
+| bus, trolleybus | 25 | 40 | 50 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels of a city bus (a door two people wide counts twice), counted from typical layouts, not from a source table: a 12 m bus with a single front door and two double doors has 5 (about 40 per 100 m), an 18 m articulated bus with one single and three double doors 7 (about 39). The road run uses it unless a street line sets its own. |
+| brt | 40 | 50 | 60 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels of a BRT vehicle, counted from typical layouts, not from a source table: an 18 m articulated BRT bus with four or five double doors has 8 to 10 (about 45 to 55 per 100 m). |
+| intercity_bus | 8 | 16 | 17 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels of an intercity bus, counted from typical layouts, not from a source table: one or two single doors on a 12 m coach give 1 or 2 (about 8 to 17 per 100 m). |
 
 ### Busiest door channel over an even spread of passengers across the doors
 
@@ -1505,6 +1517,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 200 | 400 | 800 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Changes at one stop or station need no walk; between nearby stops riders accept a few minutes on foot, about 400 m. The walk is weighed with demand.mode.walk_weight and every change with demand.mode.transfer_penalty_min. |
 
+### Results: list a pair as badly served when public transport takes more than this many times the car time
+
+`demand.transit.unserved_time_ratio` · unit: × · used by: results: trips public transport serves badly
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.5 | 2 | 2.5 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | Door to door in the morning peak, public transport walk, wait and ride time against the car's free-flow time. Transit is commonly called competitive within about 1.5 times the car time and poor beyond about 2 times; pairs with no public transport path at all are always listed. |
+
 ### Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street
 
 `demand.cycle.factor.track` · unit: × · used by: cycling skims: perceived distance, bike-and-ride and shared-bike access
@@ -1754,6 +1774,54 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 100 | 200 | 400 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | The population grid is 100 m; gathering it in 200 m cells keeps the walk request small and makes each gap a block rather than a single grid cell. Smaller cells show gaps in more detail and take longer; 100 m is the grid itself. |
+
+### Line suggestions: speed of a draft bus between stops
+
+`analysis.suggest_speed_kmh` · unit: km/h · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 18 | 22 | 28 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | City buses run at about 20–25 km/h between stops in mixed traffic (about 15 km/h with stops); the dwell at each stop is added on top. Drafts use it until a line is routed on the streets, which gives each street's own speed. |
+
+### Line suggestions: street length of a draft line over its straight length
+
+`analysis.suggest_detour` · unit: ratio · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.15 | 1.25 | 1.4 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Street networks make trips about 1.2–1.3 times the straight distance in grid-like cities and more where streets wind or rivers and railways cut them. Drafts are straight from stop to stop, so their running time uses this factor. |
+
+### Line suggestions: how much a trip with one change counts against a trip without
+
+`analysis.suggest_transfer_weight` · unit: share · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.4 | 0.6 | 0.8 | educated-guess | unverified | [ceder-2016](#src-ceder-2016), [mobsimlab-derivation](#src-mobsimlab-derivation) | Riders weigh a change like 10–15 extra minutes of travel, so fewer of the trips between two places are made by bus when they need a change. Counting such a trip as 0.6 of a direct one favours direct lines without ignoring networks with good connections. |
+
+### Line suggestions: fewest trips per bus-hour for a draft line to be drawn
+
+`analysis.suggest_min_trips_per_bus_hour` · unit: trips/bus-hour · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 10 | 20 | 40 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Agencies review bus lines below about 15–25 boardings per vehicle-hour. A draft counts every car and public transport trip between the places it serves, of which only part would take the bus, so the bar is set at the low end. |
+
+### Line suggestions without a demand run: motorised trips a resident makes on a weekday
+
+`analysis.suggest_trips_per_person` · unit: trips/person · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 1.5 | 2.2 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | People make about 3 trips a weekday, of which roughly half go by car or public transport in cities; walking and cycling trips are too short for a bus line. Only used when no demand run gives the trips. |
+
+### Line suggestions without a demand run: distance over which trips between two places fall to about a third
+
+`analysis.suggest_reach_m` · unit: m · used by: line suggestions
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 2000 | 3000 | 5000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A gravity model spreads each place's trips over the others by their people and exp(−distance / reach). Urban motorised trips average about 5–8 km; a 3 km reach puts most trips within 10 km. Only used when no demand run gives the trips. |
 
 ## Simulation
 
@@ -2428,6 +2496,54 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.1 | 0.25 | 0.5 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Buses and trams in the general traffic of a main road lose time in queues at signals and in jams; at peak, urban bus speeds in mixed traffic are commonly 20–50 % below those in a reserved lane (TCQSM bus running speed and lane type adjustments; HCM urban street speeds). The central 25 % is a planning value until the simulation measures it; set a bus or tram lane in the GIS tab to remove it. |
 
+### Expected wait of a bus at traffic lights, per junction passed
+
+`street.junction_wait_signals_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 10 | 20 | 35 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | HCM uniform signal delay, half the cycle times the red share squared over (1 − flow ratio × green share): a 90 s cycle with 45 % green at 70 % saturation gives about 20 s. Short cycles or a long green for the bus's street wait less; long cycles more. Street line timetables add it at every junction with lights the line passes. |
+
+### Expected wait of a bus at a STOP sign coming from a side street of a two-way stop
+
+`street.junction_wait_stop_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 6 | 10 | 20 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Stopping, looking and pulling away, plus a short wait for a gap in the main road's traffic: HCM two-way stop control delay is up to 10 s at level of service A and 10–15 s at B. A bus on the main road does not stop. |
+
+### Expected wait of a bus at an all-way stop
+
+`street.junction_wait_all_way_stop_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 5 | 8 | 15 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Every vehicle stops and goes in turn: HCM all-way stop control delay is up to 10 s at level of service A; busy junctions wait longer. |
+
+### Time a bus loses slowing down for a zebra crossing where people on foot go first
+
+`street.junction_wait_zebra_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 3 | 6 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A driver slows to see whether anyone is about to step onto the crossing; the people actually on it are counted separately (street.zebra_person_hold_s). |
+
+### How long one person on a zebra crossing holds up a bus
+
+`street.zebra_person_hold_s` · unit: s · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 4 | 6 | 10 | educated-guess | unverified | [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Crossing one or two lanes, about 7 m, at about 1.2 m/s takes about 6 s. With people arriving at random, a bus finds the crossing held a share people × hold / 3600 of the time and then waits half a hold; the people per hour are road.crossing_pedestrians_per_hour or the junction's own number. |
+
+### Share of the delay in a main road's traffic that is waiting at traffic lights
+
+`street.mixed_traffic_signal_share` · unit: share · used by: street line running times and reliability check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.25 | 0.4 | 0.6 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [hcm7](#src-hcm7), [mobsimlab-derivation](#src-mobsimlab-derivation) | Street line timetables count the wait at each junction with lights on its own (street.junction_wait_signals_s), so this share of street.mixed_traffic_delay_share is taken out of their traffic delay, and the lights are not counted twice. TCQSM attributes a large part of bus delay in mixed traffic to signals; 40 % is a planning value. |
+
 ### Extra running time in a painted (not separated) bus or tram lane (share of the free-flow time)
 
 `street.bus_lane_delay_share` · unit: share · used by: street line running times and reliability check, tram street running reliability, GIS tab street setup
@@ -2459,6 +2575,22 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 300 | 500 | 1000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Buses never U-turn or reverse, so a point reached in the wrong direction makes the line go round the block. A detour of a few hundred metres is one urban block; more than about 500 m usually means a point is on the wrong street or the wrong side, so the street line tool warns about that leg. |
+
+### Street lines: warn when a direction is longer than this many times the straight distance
+
+`street.directness_warn_ratio` · unit: ratio · used by: street line checks
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.25 | 1.4 | 1.6 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | Route directness: the length of a direction between its end stops over the straight distance between them. Bus network guidance commonly keeps routes within about 1.3 to 1.4 times the straight distance; the street grid alone adds about 1.2. Circular lines are not checked. |
+
+### Street lines: check directness only when the end stops are at least this far apart
+
+`street.directness_min_m` · unit: m · used by: street line checks
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 500 | 1000 | 2000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | On short lines one block is a large share of the straight distance, so the ratio says little; the check leaves out end stops closer than about 1 km. |
 
 ### Running side for new double track
 
@@ -2524,6 +2656,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 60 | 120 | 200 | educated-guess | unverified | [uitp-trolleybus-tco](#src-uitp-trolleybus-tco), [mobsimlab-derivation](#src-mobsimlab-derivation) | In-motion charging trolleybuses recharge their traction battery from the wires at roughly 50–200 kW on top of the power for driving; the road simulation gives this power to the battery on every street with a trolleybus wire (OSM trolley_wire). |
 
+### Road simulation: people walking across a priority crossing per hour, at each junction where people go first
+
+`road.crossing_pedestrians_per_hour` · unit: people/h · used by: road simulation priority crossings
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 30 | 90 | 300 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A zebra crossing on a town street sees from a few dozen to several hundred people an hour; 90 is a quiet high street. Cars and buses stop for each of them, so a few hundred an hour slow the road noticeably. The planner can set the number per junction. |
+
 ### Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires
 
 `road.battery_capacity_kwh` · unit: kWh · used by: road simulation battery energy
@@ -2533,6 +2673,22 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | all | 250 | 350 | 450 | educated-guess | unverified | [vde-ebus-fleet](#src-vde-ebus-fleet), [mobsimlab-derivation](#src-mobsimlab-derivation) | 12 m battery buses for overnight depot charging carry about 300–500 kWh installed, of which roughly 80 % is usable. |
 | brt | 350 | 500 | 650 | educated-guess | unverified | [vde-ebus-fleet](#src-vde-ebus-fleet), [mobsimlab-derivation](#src-mobsimlab-derivation) | 18 m articulated battery buses carry about 450–800 kWh installed. |
 | trolleybus | 30 | 60 | 120 | educated-guess | unverified | [uitp-trolleybus-tco](#src-uitp-trolleybus-tco), [mobsimlab-derivation](#src-mobsimlab-derivation) | In-motion charging trolleybuses carry a smaller battery for sections without wires, typically 30–120 kWh. |
+
+### Road simulation: share of a vehicle's places that are full on average, for its running mass
+
+`road.passenger_load_share` · unit: share · used by: road simulation battery energy
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.15 | 0.25 | 0.4 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Urban buses run at about a quarter of their places full over a whole day: near full at peak in the busy direction, nearly empty off-peak and at the ends of the line. |
+
+### Road simulation: mass of one passenger
+
+`road.passenger_mass_kg` · unit: kg · used by: road simulation battery energy
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 70 | 75 | 80 | documented | unverified | [en-15663](#src-en-15663) | EN 15663 counts 75 kg for a standing passenger in reference masses for loaded vehicles. |
 
 ### Road simulation advice: a street line with a smaller share of departures on time gets advice
 

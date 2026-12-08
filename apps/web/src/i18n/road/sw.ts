@@ -59,6 +59,8 @@ export const roadSw = {
   "road.kpi.energy": "Nishati",
   "road.kpi.lowest": "Chaji ya chini kabisa ya betri",
   "road.kpi.ranOut": "Chaji iliisha",
+  "road.kpi.dwell": "Kusimama vituoni, ya njia / wastani",
+  "road.kpi.longestDwell": "Kusimama kwa muda mrefu zaidi",
   "road.events": "Matukio",
   "road.event.gridlock": "{line}, gari {n}: lilikwama dakika 5 saa {time}",
   "road.event.energy_out": "{line}, gari {n}: chaji iliisha saa {time}",
@@ -130,8 +132,14 @@ export const roadSw = {
     "Uendeshaji huu ulihifadhiwa kabla nyakati za huduma kurekodiwa, kwa hivyo magari yana rangi ya laini yao. Uendeshe tena kuyaona kwa ushikaji wakati.",
   "road.step.streets": "Inapakia barabara: vigae {done} kati ya {of} vya ramani…",
   "road.note.junctionSetup": "Mpangilio wa makutano: makutano {on} yamepewa taa za barabarani, {off} bila",
+  "road.note.stopSigns":
+    "Alama za simama: makutano {planner} yamewekwa simama pande mbili au pande zote, {osm} kama kwenye OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Vivuko vyenye kipaumbele: makutano {junctions} ambapo magari na mabasi huwapisha watembea kwa miguu {people} kwa saa",
   "road.note.gateOffStreet":
     "Bohari {depot}: lango moja haliko karibu na barabara ambayo basi linaweza kutumia",
+  "road.note.flatGround":
+    "Miinuko ya ardhi haikupakiwa, kwa hiyo barabara ni tambarare katika uendeshaji huu: matumizi ya betri hayajumuishi miinuko na miteremko.",
   "road.note.noOsmSignals":
     "OpenStreetMap haionyeshi taa za barabarani kwenye barabara hizi, kwa hiyo kila makutano huendeshwa bila taa na barabara ndogo husubiri nafasi katika msongamano wa barabara kuu. Wape makutano makuu taa za barabarani katika GIS › Barabara.",
   "road.note.lineCannotRun": "{line} haiwezi kuendeshwa: {why}",

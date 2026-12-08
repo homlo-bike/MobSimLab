@@ -1,7 +1,12 @@
+import { STOP_RULES } from "../map/stopRules";
+import { snappedOr } from "../features/other-projects/snap";
+import { useEngineValue } from "../shell/useEngineValue";
+import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../i18n/i18n";
+import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
 import { loadKits, vesselType } from "./engine";
@@ -196,24 +201,23 @@ export function WaterRouteEditor({
   );
   const [depthsFailed, setDepthsFailed] = useState(false);
 
-  const view: WaterView | null = useMemo(() => {
-    if (!kits) return null;
-    try {
-      return kits.buildWaterLine({
-        piers: doc.piers,
-        calls: doc.calls,
-        vessel,
-        headway_s: doc.headwayMin * 60,
-        layover_s: layover,
-        pax_per_call: pax,
-        speed_zones: doc.zones,
-        surroundings: around ? { ...around, depths: [...depths.values()] } : null,
-      });
-    } catch (e) {
-      setError(engineErrorText(e));
-      return null;
-    }
-  }, [kits, doc.piers, doc.calls, doc.zones, doc.headwayMin, vessel, layover, pax, around, depths]);
+  const view: WaterView | null = useEngineValue(
+    () =>
+      kits
+        ? kits.buildWaterLine({
+            piers: doc.piers,
+            calls: doc.calls,
+            vessel,
+            headway_s: doc.headwayMin * 60,
+            layover_s: layover,
+            pax_per_call: pax,
+            speed_zones: doc.zones,
+            surroundings: around ? { ...around, depths: [...depths.values()] } : null,
+          })
+        : null,
+    [kits, doc.piers, doc.calls, doc.zones, doc.headwayMin, vessel, layover, pax, around, depths],
+    (e) => setError(engineErrorText(e)),
+  );
 
   // Depths the kit asks for that are not known yet.
   const asking = useRef(new Set<string>());
@@ -330,10 +334,18 @@ export function WaterRouteEditor({
     });
   }, [map, view, doc.calls, doc.zones, draft]);
 
+  // Markers are small squares until the cable car and ferry stop zoom (map/stopRules).
+  const full = useZoomAtLeast(map, STOP_RULES.kit.name);
   useEffect(() => {
     if (!map) return;
     const markers = doc.piers.map((p, i) => {
-      const el = stationElement(i + 1, p.name || tNow("ferry.pier", { n: i + 1 }), color, pier === i);
+      const el = stationElement(
+        i + 1,
+        p.name || tNow("ferry.pier", { n: i + 1 }),
+        color,
+        pier === i,
+        !full && pier !== i,
+      );
       el.addEventListener("click", (e) => {
         e.stopPropagation();
         setPierShown(i);
@@ -352,7 +364,7 @@ export function WaterRouteEditor({
       return mk;
     });
     return () => markers.forEach((mk) => mk.remove());
-  }, [map, doc.piers, color, pier]);
+  }, [map, doc.piers, color, pier, full]);
 
   const latest = useRef({ mode, leg, otherStops });
   latest.current = { mode, leg, otherStops };
@@ -371,7 +383,13 @@ export function WaterRouteEditor({
               ...d.piers,
               shared
                 ? { name: shared.name, lonlat: shared.lonlat, berths: 1, gangways: 1 }
-                : { name: tNow("ferry.pier", { n: d.piers.length + 1 }), lonlat: p, berths: 1, gangways: 1 },
+                : {
+                    name: tNow("ferry.pier", { n: d.piers.length + 1 }),
+                    // Close to a stop or station of another project shown on the map: onto it.
+                    lonlat: snappedOr(map, p),
+                    berths: 1,
+                    gangways: 1,
+                  },
             ],
             calls: [...d.calls, { pier: d.piers.length, via: [] }],
           };
@@ -405,6 +423,10 @@ export function WaterRouteEditor({
     via: t("ferry.hint.via", { n: (leg ?? doc.calls.length - 2) + 1 }),
     zone: t("ferry.hint.zone"),
   };
+  // With the message console on (App settings), the hint, start-up and errors are lines there instead.
+  useConsoleMessage("tool", tool.label, hints[mode]);
+  useConsoleMessage("system", tool.label, !kits && !error ? t("ferry.starting") : null);
+  useConsoleMessage("error", tool.label, error);
   const num = (v: string, min = 0) => Math.max(min, Number(v) || 0);
 
   const body = (
@@ -432,7 +454,6 @@ export function WaterRouteEditor({
           {t("ferry.zone")}
         </button>
       </div>
-      <p className="text-xs text-slate-500">{hints[mode]}</p>
       {mode === "zone" && (
         <div className="flex gap-2">
           <button
@@ -524,12 +545,6 @@ export function WaterRouteEditor({
           />
         </label>
       </div>
-      {error && (
-        <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 text-red-900">
-          {error}
-        </p>
-      )}
-      {!kits && !error && <p className="text-slate-500">{t("ferry.starting")}</p>}
       {view && view.legs.length > 0 && (
         <div className="grid grid-cols-2 gap-2" aria-label={t("kit.summary")}>
           <Stat label={t("kit.length")} value={fmtLen(view.length_m)} />

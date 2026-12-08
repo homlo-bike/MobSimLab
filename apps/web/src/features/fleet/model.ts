@@ -94,6 +94,11 @@ export interface OwnVehicle {
   /** Axle positions from the front, m. */
   axles_m: number[] | null;
   turning_circle_m: number | null;
+  /**
+   * Electric street vehicles: change to the propulsion noise term against a diesel vehicle, dB (negative is
+   * quieter), for example from the manufacturer. Null: the project's default applies.
+   */
+  noise_delta_db: number | null;
   /** Web addresses of the sources the values come from. */
   sources: string[];
   notes: string | null;
@@ -143,6 +148,8 @@ export const LIMITS = {
   articulations: 10,
   turning_circle_m: 100,
 } as const;
+/** Range accepted for an own vehicle's propulsion noise change, dB. */
+export const NOISE_DELTA_DB = { min: -30, max: 10 } as const;
 /** Most own vehicles and fleet vehicles a project keeps. */
 export const MAX_OWN_VEHICLES = 500;
 export const MAX_UNITS = 5000;
@@ -159,7 +166,8 @@ export type OptionalField =
   | "power_kw"
   | "cars"
   | "articulations"
-  | "turning_circle_m";
+  | "turning_circle_m"
+  | "noise_delta_db";
 export type CheckedField = CoreField | OptionalField;
 
 /** Why a vehicle was rejected: the core values missing and the values out of range. */
@@ -201,6 +209,7 @@ export function toStreetVehicle(v: OwnVehicle): CatalogueVehicle {
     axles_m: v.axles_m,
     turning_circle_m: v.turning_circle_m,
     energy: v.energy,
+    noise_delta_db: v.noise_delta_db,
   };
 }
 
@@ -269,7 +278,7 @@ export function checkVehicle(d: VehicleDraft): { vehicle: OwnVehicle } | { rejec
   const energy = str(d.energy);
   if (!energy || energy === "unknown") missing.push("energy");
   else if (!(ENERGY_SOURCES as readonly string[]).includes(energy)) invalid.push("energy");
-  const optional = (key: Exclude<OptionalField, "articulations">): number | null => {
+  const optional = (key: Exclude<OptionalField, "articulations" | "noise_delta_db">): number | null => {
     const raw = d[key as keyof VehicleDraft];
     if (raw === null || raw === undefined || raw === "") return null;
     const v = num(raw);
@@ -293,6 +302,12 @@ export function checkVehicle(d: VehicleDraft): { vehicle: OwnVehicle } | { rejec
     if (a === null || a < 0 || a > LIMITS.articulations || !Number.isInteger(a))
       invalid.push("articulations");
     else articulations = a;
+  }
+  let noise_delta_db: number | null = null;
+  if (d.noise_delta_db !== null && d.noise_delta_db !== undefined && d.noise_delta_db !== "") {
+    const n = num(d.noise_delta_db);
+    if (n === null || n < NOISE_DELTA_DB.min || n > NOISE_DELTA_DB.max) invalid.push("noise_delta_db");
+    else noise_delta_db = n;
   }
   if (cars !== null && !Number.isInteger(cars)) invalid.push("cars");
   const axles = Array.isArray(d.axles_m) ? d.axles_m.map(num) : null;
@@ -326,6 +341,7 @@ export function checkVehicle(d: VehicleDraft): { vehicle: OwnVehicle } | { rejec
       articulations,
       axles_m,
       turning_circle_m,
+      noise_delta_db,
       sources,
       notes: str(d.notes)?.slice(0, 4000) ?? null,
       origin: d.origin === "created" ? "created" : "upload",
@@ -428,6 +444,7 @@ export function fromCatalogue(c: Record<string, unknown>): VehicleDraft {
     articulations: n(consist, "articulations"),
     axles_m: q(consist, "axlePositions"),
     turning_circle_m: n(c, "turningCircle"),
+    noise_delta_db: n(c, "electricPropulsionNoiseDelta"),
     sources: [],
     notes: str(c.notes),
   };

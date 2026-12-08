@@ -59,6 +59,8 @@ export const roadNl = {
   "road.kpi.energy": "Energie",
   "road.kpi.lowest": "Laagste batterijlading",
   "road.kpi.ranOut": "Zonder lading gevallen",
+  "road.kpi.dwell": "Halteertijd, van de lijn / gemiddeld",
+  "road.kpi.longestDwell": "Langste halteertijd",
   "road.events": "Gebeurtenissen",
   "road.event.gridlock": "{line}, voertuig {n}: om {time} 5 minuten vast",
   "road.event.energy_out": "{line}, voertuig {n}: om {time} zonder lading",
@@ -129,7 +131,13 @@ export const roadNl = {
     "Deze run is opgeslagen voordat dienstijden werden vastgelegd; de voertuigen houden de kleur van hun lijn. Voer hem opnieuw uit om ze op stiptheid te zien.",
   "road.step.streets": "Straten laden: {done} van {of} kaarttegels…",
   "road.note.junctionSetup": "Kruispunten: {on} kruispunten met verkeerslichten, {off} zonder",
+  "road.note.stopSigns":
+    "Stopborden: {planner} kruispunten ingesteld met stop op de zijwegen of in alle richtingen, {osm} zoals in OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Zebrapaden met voorrang: {junctions} kruispunten waar auto’s en bussen voorrang geven aan {people} voetgangers per uur",
   "road.note.gateOffStreet": "Remise {depot}: een ingang ligt niet bij een straat die een bus mag gebruiken",
+  "road.note.flatGround":
+    "De terreinhoogten zijn niet geladen, dus de straten zijn in deze run vlak: het batterijverbruik laat stijgingen en dalingen buiten beschouwing.",
   "road.note.noOsmSignals":
     "OpenStreetMap kent op deze straten geen verkeerslichten, dus alle kruispunten werken zonder lichten en zijstraten wachten op gaten in het verkeer van de hoofdwegen. Geef de belangrijkste kruispunten verkeerslichten in GIS › Straten.",
   "road.note.lineCannotRun": "{line} kan niet rijden: {why}",

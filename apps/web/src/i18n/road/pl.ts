@@ -59,6 +59,8 @@ export const roadPl = {
   "road.kpi.energy": "Energia",
   "road.kpi.lowest": "Najniższe naładowanie baterii",
   "road.kpi.ranOut": "Rozładowany",
+  "road.kpi.dwell": "Postój na przystankach, linii / średni",
+  "road.kpi.longestDwell": "Najdłuższy postój",
   "road.events": "Zdarzenia",
   "road.event.gridlock": "{line}, pojazd {n}: utknął na 5 minut o {time}",
   "road.event.energy_out": "{line}, pojazd {n}: rozładowany o {time}",
@@ -128,7 +130,13 @@ export const roadPl = {
     "Ten przebieg zapisano, zanim rejestrowano czasy służby, więc pojazdy mają kolor swojej linii. Uruchom go ponownie, aby zobaczyć punktualność.",
   "road.step.streets": "Wczytywanie ulic: {done} z {of} kafelków mapy…",
   "road.note.junctionSetup": "Skrzyżowania: {on} z sygnalizacją, {off} bez",
+  "road.note.stopSigns":
+    "Znaki stop: {planner} skrzyżowań ustawionych jako stop na drogach podporządkowanych lub na wszystkich wlotach, {osm} jak w OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Przejścia z pierwszeństwem: {junctions} skrzyżowań, na których samochody i autobusy ustępują {people} pieszym na godzinę",
   "road.note.gateOffStreet": "Zajezdnia {depot}: wjazd nie leży przy ulicy, którą może jechać autobus",
+  "road.note.flatGround":
+    "Wysokości terenu się nie wczytały, więc w tym przebiegu ulice są płaskie: zużycie baterii pomija podjazdy i zjazdy.",
   "road.note.noOsmSignals":
     "OpenStreetMap nie podaje sygnalizacji świetlnej na tych ulicach, więc wszystkie skrzyżowania działają bez świateł, a ulice boczne czekają na luki w ruchu dróg głównych. Dodaj sygnalizację na głównych skrzyżowaniach w GIS › Ulice.",
   "road.note.lineCannotRun": "{line} nie może kursować: {why}",

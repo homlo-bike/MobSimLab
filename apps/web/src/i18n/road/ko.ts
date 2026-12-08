@@ -59,6 +59,8 @@ export const roadKo = {
   "road.kpi.energy": "에너지",
   "road.kpi.lowest": "최저 배터리 충전량",
   "road.kpi.ranOut": "충전 소진",
+  "road.kpi.dwell": "정류장 정차 시간, 노선 / 평균",
+  "road.kpi.longestDwell": "가장 긴 정차 시간",
   "road.events": "이벤트",
   "road.event.gridlock": "{line}, 차량 {n}: {time}에 5분간 정체",
   "road.event.energy_out": "{line}, 차량 {n}: {time}에 충전 소진",
@@ -127,7 +129,13 @@ export const roadKo = {
     "이 실행은 운행 시각이 기록되기 전에 저장되어 차량이 노선 색상으로 표시됩니다. 정시성으로 보려면 다시 실행하세요.",
   "road.step.streets": "도로를 불러오는 중: 지도 타일 {of}개 중 {done}개…",
   "road.note.junctionSetup": "교차로 설정: 신호등 있는 교차로 {on}개, 없는 교차로 {off}개",
+  "road.note.stopSigns":
+    "정지 표지: 교차로 {planner}곳은 양방향 또는 전방향 일시정지로 설정, {osm}곳은 OpenStreetMap 그대로",
+  "road.note.priorityCrossings":
+    "보행자 우선 횡단보도: 자동차와 버스가 시간당 {people}명의 보행자에게 양보하는 교차로 {junctions}곳",
   "road.note.gateOffStreet": "차고지 {depot}: 출입구 하나가 버스가 다닐 수 있는 도로 근처에 없습니다",
+  "road.note.flatGround":
+    "지면 고도를 불러오지 못해 이번 실행에서는 도로가 평탄합니다. 배터리 사용량에 오르막과 내리막이 빠져 있습니다.",
   "road.note.noOsmSignals":
     "OpenStreetMap에는 이 도로들에 신호등이 없어서 모든 교차로가 신호 없이 운영되고, 이면도로는 간선도로 교통의 틈을 기다립니다. GIS › 도로에서 주요 교차로에 신호등을 지정하세요.",
   "road.note.lineCannotRun": "{line} 운행 불가: {why}",

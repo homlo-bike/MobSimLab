@@ -17,7 +17,10 @@ import { workspaceUiPl } from "./workspace-ui/pl";
 import { pluginCodePl } from "./plugin-code/pl";
 import { populationPl } from "./population/pl";
 import { resultsPl } from "./results/pl";
+import { consolePl } from "./console/pl";
 import { pluginsPl } from "./plugins/pl";
+import { mapLayersPl } from "./map-layers/pl";
+import { otherProjectsPl } from "./other-projects/pl";
 import { streetPhotosPl } from "./street-photos/pl";
 import { pluginAdminPl } from "./plugin-admin/pl";
 import type { Messages } from "./en";
@@ -130,6 +133,12 @@ export const pl: Messages = {
   "console.agent.changed": "{client} zmienił scenariusz „{name}”.",
   "console.agent.deleted": "{client} usunął scenariusz „{name}”.",
   "console.agent.unnamed": "Agent AI",
+  "console.source.results": "Wyniki",
+  "console.comments": "Komentarze",
+  "console.noComments": "Brak nowych komentarzy.",
+  "console.job.done": "{job}: zakończono.",
+  "console.job.failed": "{job}: niepowodzenie: {error}",
+  "console.job.calculation": "Obliczenia",
   "settings.savedToAccount": "Zapisane na koncie, więc obowiązuje też na innych urządzeniach.",
 
   "language.title": "Język",
@@ -510,22 +519,12 @@ export const pl: Messages = {
   "map.places": "Znalezione miejsca",
   "map.searchCredit": "Nazwy miejsc © współtwórcy OpenStreetMap, znalezione za pomocą Photon",
   "map.layers": "Warstwy mapy",
-  "map.alwaysShow": "Zawsze pokazuj",
-  "map.alwaysShowHint":
-    "Widoczne na każdej karcie z mapą, niezależnie od otwartego narzędzia. Zapisane na Twoim koncie dla tego projektu.",
-  "map.pin.serviceLines": "Linie",
-  "map.pin.tracks": "Tory",
-  "map.pin.stations": "Stacje",
-  "map.pin.stops": "Przystanki",
-  "map.pin.streetSetups": "Ustawienia ulic",
-  "map.pin.regions": "Regiony",
   "map.basemap": "Mapa podkładowa",
   "map.streetMap": "Mapa",
   "map.aerial": "Lotnicza",
   "map.aerialNote":
     "Zdjęcia satelitarne o rozdzielczości około 10 m na piksel: dobre do oceny zagospodarowania terenu, zbyt zgrubne do rysowania torów lub krawężników.",
   "map.imageryDate": "Data zdjęcia",
-  "map.projectLayers": "Warstwy projektu",
   "map.cvd": "Podgląd widzenia barw",
   "map.cvd.none": "Prawidłowe widzenie barw",
   "map.cvd.protanopia": "Protanopia (brak czopków czerwonych)",
@@ -534,7 +533,6 @@ export const pl: Messages = {
   "map.cvd.achromatopsia": "Achromatopsja (brak barw)",
   "map.cvd.hint":
     "Pokazuje mapę tak, jak widzą ją osoby z takim widzeniem barw, aby sprawdzić, czy kolory linii i pasm da się odróżnić. Tylko podgląd w tej karcie przeglądarki; eksporty zachowują swoje kolory.",
-  "map.noLayers": "Tutaj pojawiają się narysowane linie i wyniki.",
   "map.group.streetLines": "Linie uliczne",
   "map.group.railways": "Linie kolejowe",
   "map.group.cableFerry": "Koleje linowe i promy",
@@ -607,10 +605,13 @@ export const pl: Messages = {
   ...pluginCodePl,
   ...populationPl,
   ...resultsPl,
+  ...consolePl,
   ...roadPl,
   ...advicePl,
   ...calendarPl,
   ...pluginsPl,
   ...streetPhotosPl,
+  ...mapLayersPl,
+  ...otherProjectsPl,
   ...pluginAdminPl,
 };

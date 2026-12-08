@@ -61,6 +61,8 @@ export const roadDe = {
   "road.kpi.energy": "Energie",
   "road.kpi.lowest": "Niedrigster Batteriestand",
   "road.kpi.ranOut": "Ohne Ladung liegen geblieben",
+  "road.kpi.dwell": "Haltezeit an Halten, Linie / Mittel",
+  "road.kpi.longestDwell": "Längste Haltezeit",
   "road.events": "Ereignisse",
   "road.event.gridlock": "{line}, Fahrzeug {n}: steckte um {time} 5 Minuten fest",
   "road.event.energy_out": "{line}, Fahrzeug {n}: um {time} ohne Ladung",
@@ -131,8 +133,14 @@ export const roadDe = {
     "Dieser Lauf wurde gespeichert, bevor Betriebszeiten erfasst wurden; seine Fahrzeuge behalten die Farbe ihrer Linie. Starten Sie ihn erneut, um sie nach Pünktlichkeit zu sehen.",
   "road.step.streets": "Straßen werden geladen: {done} von {of} Kartenkacheln…",
   "road.note.junctionSetup": "Knotenpunkte: {on} Knotenpunkte mit Ampel, {off} ohne",
+  "road.note.stopSigns":
+    "Stoppschilder: {planner} Kreuzungen als Zweiwege- oder allseitiger Stopp eingerichtet, {osm} wie in OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Vorrang-Übergänge: {junctions} Kreuzungen, an denen Pkw und Busse {people} Fußgängern pro Stunde Vorrang geben",
   "road.note.gateOffStreet":
     "Betriebshof {depot}: Eine Zufahrt liegt nicht an einer Straße, die ein Bus befahren darf",
+  "road.note.flatGround":
+    "Die Geländehöhen wurden nicht geladen, daher sind die Straßen in diesem Lauf flach: Der Batterieverbrauch lässt Steigungen und Gefälle außer Acht.",
   "road.note.noOsmSignals":
     "OpenStreetMap verzeichnet auf diesen Straßen keine Ampeln, daher laufen alle Knotenpunkte ohne Ampel, und Nebenstraßen warten auf Lücken im Verkehr der Hauptstraßen. Geben Sie den wichtigsten Knotenpunkten Ampeln unter GIS › Straßen.",
   "road.note.lineCannotRun": "{line} kann nicht fahren: {why}",

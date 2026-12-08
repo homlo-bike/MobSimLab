@@ -6,12 +6,14 @@ import type { Network, RailEngineLoader } from "../railways/types";
 import type { StreetLinesDoc } from "../street-lines/saved";
 import { type HeightsFetcher, useRailBuild } from "../tables/railBuild";
 import { EMPTY_SCHEMATIC, LABEL_SIZE, labelSizeOf, type SchematicDoc, useModeLabel } from "./common";
-import { useLineProfile, withRailDetails } from "./details";
+import { pluginVehicleFacts, useLineProfile, withPluginVehicles, withRailDetails } from "./details";
+import type { SavedPluginLine } from "../../kits/saved";
 import { download, fileName, MIN_NAME_PT, MIN_NAME_PX, pngImage, printSvg, svgText } from "./export";
 import { schematicNetwork } from "./lines";
 import { NetworkMap } from "./NetworkMap";
 import { StripMap } from "./StripMap";
 import { loadWater, waterBox, type WaterLoader, type WaterShapes } from "./water";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 type Kind = "svg" | "png" | "print";
 
@@ -35,6 +37,7 @@ export function MapExports({
   railway,
   streetLines,
   pluginLines = [],
+  pluginTools,
   prefs,
   doc,
   projectName,
@@ -45,6 +48,8 @@ export function MapExports({
   railway: Network | null | undefined;
   streetLines: StreetLinesDoc | null | undefined;
   pluginLines?: readonly PluginLineInput[];
+  /** The saved plugin tools: their cable cars and ferries count vehicles as the Tables tab does. */
+  pluginTools?: Readonly<Record<string, SavedPluginLine>>;
   prefs?: Record<string, number>;
   doc: SchematicDoc | null | undefined;
   projectName: string;
@@ -57,8 +62,12 @@ export function MapExports({
   const modeLabel = useModeLabel();
   const pluginJson = JSON.stringify(pluginLines);
   const net = useMemo(
-    () => schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
-    [railway, streetLines, pluginJson, prefs],
+    () =>
+      withPluginVehicles(
+        schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
+        pluginVehicleFacts(pluginTools, prefs),
+      ),
+    [railway, streetLines, pluginJson, prefs, pluginTools],
   );
   const [job, setJob] = useState<Job | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -112,21 +121,9 @@ export function MapExports({
           ))}
         </ul>
       )}
-      {job && (
-        <p role="status" className="mt-3 text-sm text-slate-600">
-          {t("schematic.exporting")}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
-          {error}
-        </p>
-      )}
-      {note && !job && (
-        <p role="status" className="mt-3 text-sm text-slate-600">
-          {note}
-        </p>
-      )}
+      <ConsoleLine kind="system" source={t("tab.schematic")} text={job ? t("schematic.exporting") : null} />
+      <ConsoleLine kind="error" source={t("tab.schematic")} text={error} />
+      <ConsoleLine kind="system" source={t("tab.schematic")} text={note && !job ? note : null} />
       {job && (
         <ExportRun
           key={`${job.line ?? ""}:${job.kind}`}

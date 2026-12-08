@@ -59,6 +59,8 @@ export const roadVi = {
   "road.kpi.energy": "Năng lượng",
   "road.kpi.lowest": "Mức pin thấp nhất",
   "road.kpi.ranOut": "Hết pin",
+  "road.kpi.dwell": "Thời gian dừng ở trạm, của tuyến / trung bình",
+  "road.kpi.longestDwell": "Thời gian dừng lâu nhất",
   "road.events": "Sự kiện",
   "road.event.gridlock": "{line}, xe {n}: kẹt 5 phút lúc {time}",
   "road.event.energy_out": "{line}, xe {n}: hết pin lúc {time}",
@@ -128,7 +130,13 @@ export const roadVi = {
     "Lần chạy này được lưu trước khi ghi lại giờ phục vụ, nên phương tiện giữ màu tuyến. Chạy lại để xem theo mức đúng giờ.",
   "road.step.streets": "Đang tải đường phố: {done} / {of} ô bản đồ…",
   "road.note.junctionSetup": "Thiết lập nút giao: {on} nút giao có đèn tín hiệu, {off} không có",
+  "road.note.stopSigns":
+    "Biển dừng: {planner} nút giao đặt dừng hai hướng hoặc mọi hướng, {osm} theo OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Lối qua đường ưu tiên: {junctions} nút giao nơi ô tô và xe buýt nhường đường cho {people} người đi bộ mỗi giờ",
   "road.note.gateOffStreet": "Bãi xe {depot}: một cổng không ở gần con đường xe buýt được đi",
+  "road.note.flatGround":
+    "Không tải được độ cao mặt đất, nên đường phố trong lần chạy này là bằng phẳng: mức dùng pin không tính dốc lên và dốc xuống.",
   "road.note.noOsmSignals":
     "OpenStreetMap không ghi đèn tín hiệu nào trên các đường này, nên mọi nút giao đều chạy không có đèn và đường nhánh phải chờ khoảng trống trong dòng xe của đường chính. Hãy đặt đèn tín hiệu cho các nút giao chính trong GIS › Đường phố.",
   "road.note.lineCannotRun": "{line} không thể chạy: {why}",

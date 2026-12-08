@@ -71,8 +71,45 @@ jobs:
       - run: pnpm typecheck
       - name: The web app's railway build the API runs (start_run on a project's drawing; the API's tests use it)
         run: pnpm --filter @mobsimlab/web build:server
+      - name: The web app's engines the API runs for the page's calculations (the API's tests use them)
+        run: pnpm --filter @mobsimlab/web build:compute
       - run: pnpm test
       - run: pnpm build
+
+  screens:
+    name: Screenshots of the main tabs (Playwright)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with: { toolchain: stable, targets: wasm32-unknown-unknown }
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2
+        with: { tool: wasm-bindgen@0.2.129 }
+      - name: The WebAssembly modules the web app uses
+        run: tools/wasm/build-street-routing.sh && tools/wasm/build-street-geometry.sh && tools/wasm/build-rail-design.sh && tools/wasm/build-rail-sim.sh && tools/wasm/build-journey-planner.sh && tools/wasm/build-mode-kits.sh && tools/wasm/build-noise.sh && tools/wasm/build-energy.sh && tools/wasm/build-gtfs.sh && tools/wasm/build-cargo-bike.sh && tools/wasm/build-depot-layout.sh
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: The static viewer with every tab and the example projects (apps/web/e2e/build-site.mjs)
+        run: pnpm --filter @mobsimlab/web build:visual
+      # In the Playwright image of the version in apps/web/package.json: the kept screenshots were taken there,
+      # so fonts and drawing match.
+      - name: Screenshot tests
+        run: |
+          docker run --rm --ipc=host -e CI=true -v "$PWD:/work" -w /work/apps/web \
+            mcr.microsoft.com/playwright:v1.63.0-noble npx playwright test
+      - name: Differences, and screenshots taken where none was kept
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: screenshots
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+            apps/web/e2e/__screenshots__/
+          retention-days: 14
 
   python:
     name: Worker (ruff, mypy, pytest)
@@ -215,12 +252,18 @@ jobs:
     needs: [node, python, rust]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { fetch-depth: 0 }
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      # The version the image reports: the build stops without it (deploy/Dockerfile).
+      - name: Version
+        run: echo "MOBSIMLAB_BUILD=$(git describe --tags --always --match 'v*')" >> "$GITHUB_ENV"
       - name: Build image
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
           file: deploy/Dockerfile
+          build-args: |
+            MOBSIMLAB_BUILD=${{ env.MOBSIMLAB_BUILD }}
           tags: mobsimlab:ci
           load: true
           cache-from: type=gha
@@ -260,6 +303,7 @@ jobs:
           test "$code" = 401 || { echo "expected 401 from /mcp without a token, got $code"; exit 1; }
           docker exec -w /app/api mobsimlab node -e "require('./wasm/street-routing/street_routing_wasm.js')"
           docker exec -w /app/api mobsimlab node -e "import('./wasm/drawn-network/drawn-network.mjs').then((m) => { if (typeof m.projectNetwork !== 'function') process.exit(1) })"
+          docker exec -w /app/api mobsimlab node -e "import('./wasm/compute/compute.mjs').then((m) => { if (typeof m.loadWorker !== 'function') process.exit(1) })"
       - name: Logs on failure
         if: failure()
         run: docker compose logs --no-color

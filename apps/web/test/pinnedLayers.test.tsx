@@ -1,24 +1,20 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("maplibre-gl", () => ({ Marker: undefined }));
 
-import { DEFAULT_BASEMAP } from "../src/map/basemaps";
-import { MapControls } from "../src/map/MapControls";
-import { type PinnedLayer, PinnedLayersContext } from "../src/map/pinnedLayers";
 import { trackLayoutKey } from "../src/features/railways/linePaths";
 import type { Network } from "../src/features/railways/types";
-import { pinnableLayers, pinnedFeatures, type ProjectContent } from "../src/workspace/PinnedLayers";
+import { layerRows } from "../src/map/layerStack";
+import { pinnedFeatures, projectElements, type ProjectContent } from "../src/workspace/PinnedLayers";
 
 afterEach(cleanup);
 
 const map = {
-  getStyle: () => ({ layers: [] }),
+  getStyle: () => ({ layers: [{ id: "rd-tracks" }, { id: "rd-issues-warn" }] }),
   on: () => {},
   off: () => {},
-  getCenter: () => ({ lng: 8.5, lat: 47.4 }),
-  getZoom: () => 12,
 } as unknown as MapLibreMap;
 
 const empty: ProjectContent = {
@@ -30,50 +26,42 @@ const empty: ProjectContent = {
   regions: [],
 };
 
-describe("project layers kept shown on every map tab", () => {
-  it("offers the layers the project has, and ticks one to keep it shown", () => {
-    const onChange = vi.fn();
-    render(
-      <PinnedLayersContext.Provider
-        value={{
-          available: ["tracks", "stations", "regions"],
-          pinned: new Set<PinnedLayer>(["regions"]),
-          onChange,
-        }}
-      >
-        <MapControls
-          map={map}
-          basemap={DEFAULT_BASEMAP}
-          onBasemap={vi.fn()}
-          hidden={new Set()}
-          onHidden={vi.fn()}
-        />
-      </PinnedLayersContext.Provider>,
+describe("the project's elements on every map tab", () => {
+  it("lists the open tool, the project's elements, the helper layers and overlays as rows", () => {
+    const { rows, marks } = layerRows(map, ["tracks", "stops"], true, ["ogc-1-0"], {});
+    const street = ["bridges", "markings", "lanes", "junctions", "streets", "tunnels"].map(
+      (r) => `street:${r}`,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
-    expect(screen.getByText("Always show")).toBeTruthy();
-    expect((screen.getByRole("checkbox", { name: "Regions" }) as HTMLInputElement).checked).toBe(true);
-    expect(screen.queryByRole("checkbox", { name: "Stops" })).toBeNull();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Tracks" }));
-    expect([...onChange.mock.calls[0]![0]].sort()).toEqual(["regions", "tracks"]);
-  });
-
-  it("has no Always show outside a project", () => {
-    render(
-      <MapControls
-        map={map}
-        basemap={DEFAULT_BASEMAP}
-        onBasemap={vi.fn()}
-        hidden={new Set()}
-        onHidden={vi.fn()}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
-    expect(screen.queryByText("Always show")).toBeNull();
+    expect(rows).toEqual([
+      "tool:railways",
+      "element:stops",
+      "element:tracks",
+      // The street layout, its parts each a row of their own: bridges over the streets, tunnels under them.
+      ...street,
+      "helper:streets",
+      "helper:buildings",
+      "overlay:ogc-1-0",
+    ]);
+    expect(marks).toEqual(["warnings"]);
+    // Outside a project: the open tool's layers and the overlays only.
+    expect(layerRows(map, [], false, [], {}).rows).toEqual(["tool:railways"]);
+    // The person's order is kept; a row they never moved goes under the row above it by default, else on top.
+    expect(
+      layerRows(map, ["tracks", "stops"], true, ["ogc-1-0"], { order: ["overlay:ogc-1-0", "element:tracks"] })
+        .rows,
+    ).toEqual([
+      "tool:railways",
+      "element:stops",
+      "overlay:ogc-1-0",
+      "element:tracks",
+      ...street,
+      "helper:streets",
+      "helper:buildings",
+    ]);
   });
 
   it("lists only what the project holds, and draws regions, street setups and rail service lines", () => {
-    expect(pinnableLayers(empty)).toEqual([]);
+    expect(projectElements(empty)).toEqual([]);
     const railway = {
       tracks: [{ id: 1 }],
       stations: [{ id: 1 }, { id: 2 }],
@@ -97,10 +85,11 @@ describe("project layers kept shown on every map tab", () => {
         },
       ],
     };
-    expect(pinnableLayers(content)).toEqual([
+    expect(projectElements({ ...content, depots: [{}] })).toEqual([
+      "stations",
       "serviceLines",
       "tracks",
-      "stations",
+      "depots",
       "streetSetups",
       "regions",
     ]);
@@ -168,9 +157,12 @@ describe("project layers kept shown on every map tab", () => {
       ],
       layers: { tracks: { features: [] }, platforms: { features: [] } },
     } as never;
-    const f = pinnedFeatures({ ...empty, railway }, view);
-    const coords = (i: number) =>
-      (f.serviceLines[i]!.geometry as { coordinates: number[][][] }).coordinates[0]!;
+    // A line's parts, wherever it is drawn beside another line on a shared track.
+    const partsOf = (c: ProjectContent, line: string) =>
+      pinnedFeatures(c, view)
+        .serviceLines.filter((x) => x.properties.line === line)
+        .flatMap((x) => (x.geometry as { coordinates: number[][][] }).coordinates);
+    const coords = (i: number) => partsOf({ ...empty, railway }, i === 0 ? "l1" : "l2").flat();
     // A to C: east along track 1 to the switch at its corner, then track 2.
     expect(coords(0)[0]).toEqual([8, 47]);
     expect(coords(0)).toContainEqual([8.01, 47]);
@@ -191,8 +183,7 @@ describe("project layers kept shown on every map tab", () => {
         ] as [number, number, number][],
       },
     };
-    const parts = (c: ProjectContent) =>
-      (pinnedFeatures(c, view).serviceLines[1]!.geometry as { coordinates: number[][][] }).coordinates;
+    const parts = (c: ProjectContent) => partsOf(c, "l2");
     const published = parts({ ...empty, railway, railPaths });
     expect(published).toHaveLength(2);
     expect(published[0]![0]).toEqual([8, 47]);
@@ -200,6 +191,17 @@ describe("project layers kept shown on every map tab", () => {
     expect(published[1]![published[1]!.length - 1]).toEqual([8.02, 47.005]);
     // A track moved since: the shortest way again.
     const moved = { ...railway, switches: [{ id: 10, track: 1, s: 400 }] } as unknown as Network;
-    expect(parts({ ...empty, railway: moved, railPaths })).toHaveLength(1);
+    const again = parts({ ...empty, railway: moved, railPaths }).flat();
+    expect(again[again.length - 1]).toEqual([8.01, 47.01]);
+    // The two lines share track 1 from A to the switch: drawn side by side there, each alone beyond it.
+    const lines = pinnedFeatures({ ...empty, railway }, view).serviceLines;
+    const at = (line: string, off: number) =>
+      lines
+        .filter((x) => x.properties.line === line && x.properties.off === off)
+        .flatMap((x) => (x.geometry as { coordinates: number[][][] }).coordinates.flat());
+    expect(at("l1", -0.5)).toContainEqual([8.01, 47]);
+    expect(at("l2", 0.5)).toContainEqual([8.01, 47]);
+    expect(at("l1", 0)).toContainEqual([8.02, 47.005]);
+    expect(at("l2", 0)).toContainEqual([8.01, 47.01]);
   });
 });

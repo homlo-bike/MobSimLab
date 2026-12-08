@@ -53,11 +53,6 @@ export interface RailPanelActions {
 
 /** What the railway side panel and its inspectors are given. */
 export interface RailPanelProps {
-  /** Why streets (and so level crossings) are missing, if they are. */
-  streetNote?: string | null;
-  /** Why terrain heights did not load (a 403, a timeout…); shown with a retry, apart from the street note. */
-  terrainError?: string | null;
-  onRetryTerrain?: () => void;
   /** Existing railways from OpenStreetMap are loaded (app setting). */
   existingRailways?: boolean;
   doc: Network;
@@ -72,6 +67,11 @@ export interface RailPanelProps {
   actions: RailPanelActions;
   /** Checks added after the design's own: the network check's findings. */
   extraIssues?: IssueView[];
+  /**
+   * The design's own checks of the drawing without the track being drawn, for the checks button in the
+   * top bar (left out: the view's).
+   */
+  drawnIssues?: IssueView[];
   /** A build of a newer drawing is under way: the checks shown are of the drawing as it was a moment ago. */
   checking?: boolean;
   /** Service lines: the last publication, publishing, and picking stops on the map. */

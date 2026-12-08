@@ -17,6 +17,7 @@ import {
 } from "../features/fleet/model";
 import { modeLabel } from "./OwnVehicles";
 import { type PreferencesDoc, vehiclesOffFrom } from "./preferences";
+import { ConsoleLine } from "../shell/messageConsole";
 
 /** Fleet vehicles shown at once; the type filter narrows a longer list. */
 const SHOWN = 300;
@@ -323,11 +324,7 @@ function AddUnits({
           </div>
         </div>
       </div>
-      {error && (
-        <p role="alert" className="mt-3 text-sm text-red-800">
-          {t(error)}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.preferences")} text={error ? t(error) : null} />
       <button type="submit" className="btn btn-pri mt-3 min-h-10">
         {t("fleet.add")}
       </button>

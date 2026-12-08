@@ -18,6 +18,7 @@ import {
 import { zoneShares } from "./climateZones";
 import type { PreferencesDoc } from "./preferences";
 import { engineErrorText } from "../i18n/engine";
+import { ConsoleLine, ConsoleNotice } from "../shell/messageConsole";
 
 const FIELD_LABEL = {
   mean_c: "climate.mean",
@@ -151,22 +152,19 @@ export function ClimateSection({
           </p>
         </div>
       )}
-      {state === "loading" && (
-        <p role="status" className="mt-2 text-sm text-slate-600">
-          {t("climate.loading")}
-        </p>
-      )}
+      <ConsoleLine
+        kind="system"
+        source={t("tab.preferences")}
+        text={state === "loading" ? t("climate.loading") : null}
+      />
       {typeof state === "object" && (
-        <p role="alert" className="mt-2 text-sm text-red-800">
-          {t("climate.failed", { error: state.error })}{" "}
-          <button
-            type="button"
-            className="min-h-10 text-blue-700 underline"
-            onClick={() => setAttempt((a) => a + 1)}
-          >
-            {t("cal.retry")}
-          </button>
-        </p>
+        <ConsoleNotice
+          id="ClimateSection.fetch"
+          kind="error"
+          source={t("tab.preferences")}
+          text={t("climate.failed", { error: state.error })}
+          actions={[{ label: t("cal.retry"), run: () => setAttempt((a) => a + 1) }]}
+        />
       )}
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[44rem] text-sm">

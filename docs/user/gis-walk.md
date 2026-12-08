@@ -10,6 +10,8 @@ The GIS tab measures how well the project's stops serve the people round them: h
 
 The result says what share of the residents round the lines live within the walk limit of a stop or station, along streets and footpaths, with a wait at each signalised crossing (`walk.crossing_delay_s`, 20 s) at the project's walking speed (`demand.walk_speed_kmh`, 4.5 km/h). Next to it is the share in a straight line, for comparison: real walks are longer. The table splits everyone by the walk to the nearest stop in 5-minute bands.
 
+Under it is the same share for **frequent service** only (ITDP's *People Near Frequent Transit*): stops served by a line that runs every 15 minutes or better all day, so both the peak and the off-peak headway must be within `analysis.frequent_headway_min` (15 min; set it in Project preferences → Parameters). When no line is that frequent, it says so.
+
 **Largest gaps** lists the ten places, in blocks of about 200 m, with the most people beyond the walk limit, with the walk to the nearest stop. Tap one to go to it on the map, where it is a numbered red circle.
 
 On the map, a soft shaded area shows the minutes on foot to the nearest stop: green within 5, yellow within 10, orange within 15. Where there is no shading, the walk is longer than the limit. **Show on the map** turns the layer off and on.
@@ -25,3 +27,7 @@ Under the walk coverage, each line has a card with the median, shortest and long
 Street lines are measured along their route, each direction on its own. Rail service lines are measured in a straight line between stations for now. After the walk coverage is calculated, each marked pair also shows the distance on foot between the two stops.
 
 Cable car and ferry lines from the plugin tools are not saved with the project yet, so they are not counted.
+
+## Access to opportunities
+
+Under **Walk to a stop**, **Access to opportunities** counts the jobs, schools, hospitals and other places each demand zone reaches by public transport within 30, 45 and 60 minutes, before and after the project's lines. See [access to opportunities](gis-access.md).

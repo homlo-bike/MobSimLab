@@ -3,12 +3,21 @@ import { useEffect, useState } from "react";
 import type { SavedDepot } from "../features/depots/types";
 import { loadRailEngine } from "../features/railways/engine";
 import type { Network, RailEngineLoader } from "../features/railways/types";
-import { legsToGeoJson } from "../features/street-lines/geojson";
+import { baysToGeoJson, sidedLegs } from "../features/street-lines/geojson";
 import { type SavedStreetLine, streetLineColor } from "../features/street-lines/saved";
 import type { SavedPluginLine } from "../kits/saved";
+import { sideOffset } from "../map/sideBySide";
+import { STOP_RULES } from "../map/stopRules";
 
-/** Ids of the read-only layers: no tool's prefix, so no tool removes them and no click reaches them. */
+/** Ids of the read-only layers: no tool's prefix, so no tool removes them; only the street line tool reads a click on a depot. */
 const SRC = { lines: "om-lines", rail: "om-rail", rails: "om-rails", depots: "om-depots" } as const;
+/**
+ * From this zoom (the bus stop's shape zoom, map/stopRules) a saved stop is drawn to scale, as the street tool
+ * draws it; a stop without a shape is drawn as a solid marker in its line colour.
+ */
+const STREET_ZOOM = STOP_RULES.bus.shape!;
+/** The colour of a bus bay's recess: road surface, as the street tool draws it (street-lines/mapLayers). */
+const RECESS_COLOR = "#9ca3af";
 /** From this zoom the tracks are drawn rail by rail, as they lie in the street. */
 const RAILS_MIN_ZOOM = 16;
 const LAYERS: LayerSpecification[] = [
@@ -30,7 +39,9 @@ const LAYERS: LayerSpecification[] = [
     source: SRC.rail,
     filter: ["==", ["geometry-type"], "Polygon"],
     minzoom: 14,
-    paint: { "fill-color": "#94a3b8", "fill-opacity": 0.45 },
+    // Solid, so a platform over the street layout covers the lanes under it, as the layer list orders them
+    // (see-through, the lanes showed through it and it looked drawn under them); light, as the other modes are faded.
+    paint: { "fill-color": "#d5dbe4", "fill-outline-color": "#94a3b8" },
   },
   {
     id: "om-rail-tracks",
@@ -60,45 +71,122 @@ const LAYERS: LayerSpecification[] = [
     source: SRC.lines,
     filter: ["==", ["geometry-type"], "LineString"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": ["get", "color"], "line-width": 3.5, "line-opacity": 0.45 },
-  },
-  {
-    id: "om-stops",
-    type: "circle",
-    source: SRC.lines,
-    filter: ["==", ["geometry-type"], "Point"],
-    minzoom: 13,
     paint: {
-      "circle-radius": 3.5,
-      "circle-color": "#ffffff",
-      "circle-stroke-color": ["get", "color"],
-      "circle-stroke-width": 2,
-      "circle-opacity": 0.8,
-      "circle-stroke-opacity": 0.6,
+      "line-color": ["get", "color"],
+      "line-width": 3.5,
+      "line-opacity": 0.45,
+      // Lines that share a lane or track side by side (map/sideBySide).
+      "line-offset": sideOffset(4),
     },
   },
+  // Stops to scale, as the street tool draws them: the waiting area on the sidewalk in the line colour and, at a
+  // bus bay, the recess in road colour. They take over from the dot at the bus stop's shape zoom (map/stopRules).
+  {
+    id: "om-stop-shapes",
+    type: "fill",
+    source: SRC.lines,
+    filter: ["==", ["geometry-type"], "Polygon"],
+    minzoom: STOP_RULES.bus.shape!,
+    paint: {
+      "fill-color": ["match", ["get", "part"], "recess", RECESS_COLOR, ["get", "color"]] as never,
+      "fill-opacity": ["match", ["get", "part"], "recess", 0.8, 0.45] as never,
+    },
+  },
+  {
+    id: "om-stop-shape-edges",
+    type: "line",
+    source: SRC.lines,
+    filter: ["==", ["geometry-type"], "Polygon"],
+    minzoom: STOP_RULES.bus.shape!,
+    paint: { "line-color": ["get", "color"], "line-width": 1 },
+  },
+  // Stops as the rulebook has them (map/stopRules): a dot from the class's zoom that grows into a symbol and,
+  // where the stop has a shape, goes once the shape shows. A stop without one (a line not routed again since
+  // stops had shapes, or a cable car or ferry stop) stays a marker in its line colour at street level.
+  ...(
+    [
+      ["om-stops", STOP_RULES.bus, ["!", ["has", "kit"]]],
+      ["om-kit-stops", STOP_RULES.kit, ["has", "kit"]],
+    ] as const
+  ).map(([id, rule, kind]): LayerSpecification => {
+    // Seen until the stop's shape takes over; a stop without a shape stays.
+    const shown = (v: number) => [
+      "step",
+      ["zoom"],
+      v,
+      STREET_ZOOM,
+      ["case", ["to-boolean", ["get", "shape"]], 0, 1],
+    ];
+    return {
+      id,
+      type: "circle",
+      source: SRC.lines,
+      filter: ["all", ["==", ["geometry-type"], "Point"], kind] as never,
+      minzoom: rule.dot,
+      paint: {
+        "circle-radius": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          rule.dot,
+          rule.dotPx / 2,
+          rule.name,
+          rule.symbolPx / 2,
+          STREET_ZOOM,
+          7,
+          20,
+          10,
+        ] as never,
+        "circle-color": ["step", ["zoom"], "#ffffff", STREET_ZOOM, ["get", "color"]] as never,
+        "circle-stroke-color": ["step", ["zoom"], ["get", "color"], STREET_ZOOM, "#ffffff"] as never,
+        "circle-stroke-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          rule.dot,
+          1.5,
+          rule.name,
+          2,
+          STREET_ZOOM,
+          2,
+        ] as never,
+        "circle-opacity": shown(0.8) as never,
+        "circle-stroke-opacity": shown(0.6) as never,
+      },
+    };
+  }),
 ];
 
 type Feature = { type: "Feature"; properties: Record<string, unknown>; geometry: object };
 const fc = (features: Feature[]) => ({ type: "FeatureCollection" as const, features });
 const EMPTY = fc([]);
 
-/** Purpose: the saved street lines as routed lines and stops, in their mode colours. */
-export function streetLinesGeoJson(lines: readonly SavedStreetLine[]) {
+/**
+ * Purpose: the saved street lines as routed lines and stops, in their mode colours: each stop as a point (with
+ * `shape` when it has one) and its shape to scale (polygons with `part`: "recess" for a bay's, "wait" for the
+ * waiting area). `stopsOnly` leaves the routes out (the street tool draws them itself).
+ */
+export function streetLinesGeoJson(lines: readonly SavedStreetLine[], stopsOnly = false) {
   const out: Feature[] = [];
-  for (const l of lines) {
+  // Lines that share a lane side by side (`off`, map/sideBySide).
+  const key = (l: SavedStreetLine, i: number) => l.id ?? `line-${i}`;
+  const sided = stopsOnly ? null : sidedLegs(lines.map((l, i) => ({ id: key(l, i), view: l.view })));
+  lines.forEach((l, i) => {
     const color = streetLineColor(l);
     // The line's id lets the street tool pick a line by clicking it while none is open.
-    for (const f of legsToGeoJson(l.view).features)
-      out.push({ ...f, properties: { color, line: l.id ?? null } } as Feature);
+    for (const f of sided?.get(key(l, i))?.features ?? [])
+      out.push({ ...f, properties: { color, line: l.id ?? null, off: f.properties.off } } as Feature);
+    // The recesses first, so the waiting areas are drawn over their edges.
+    for (const f of baysToGeoJson(l.view).features)
+      out.push({ ...f, properties: { color, part: f.properties.part } } as Feature);
     for (const p of l.view.points)
       if (p.kind !== "via")
         out.push({
           type: "Feature",
-          properties: { color },
+          properties: { color, shape: Boolean(p.bay?.length) },
           geometry: { type: "Point", coordinates: p.lonlat },
         });
-  }
+  });
   return out;
 }
 
@@ -122,7 +210,7 @@ export function pluginLinesGeoJson(lines: Record<string, SavedPluginLine>, skip:
     for (const s of saved.line.stops)
       out.push({
         type: "Feature",
-        properties: { color },
+        properties: { color, kit: true },
         geometry: { type: "Point", coordinates: s.lonlat },
       });
   }
@@ -136,7 +224,7 @@ export function depotOutlinesGeoJson(depots: readonly SavedDepot[]) {
       .filter((d) => d.boundary.length >= 3)
       .map((d) => ({
         type: "Feature" as const,
-        properties: { name: d.name },
+        properties: { name: d.name, depot: d.id },
         geometry: { type: "Polygon", coordinates: [[...d.boundary, d.boundary[0]!]] },
       })),
   );
@@ -149,7 +237,7 @@ const set = (map: MapLibreMap, id: string, data: object) =>
  * Purpose: on the map tabs, draw what the other modes hold (street lines, railway, depots, plugin lines) faded
  * under the tool in use (or everything on GIS and Simulator), so the network stays in view. Only the tool in use edits: these layers answer no clicks.
  * Inputs: the tool in use ("street", "rail", "depots" or a plugin tool's id; null draws everything) and the saved
- * drawings. Side effects: adds `om-` sources and layers to the map, and removes them on close.
+ * drawings (in the street tool, the street lines other than the one open: only their stops are drawn). Side effects: adds `om-` sources and layers to the map, and removes them on close.
  */
 export function OtherModesLayer({
   map,
@@ -175,7 +263,7 @@ export function OtherModesLayer({
   useEffect(() => {
     if (!map) return;
     for (const id of Object.values(SRC))
-      if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: EMPTY });
+      if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: EMPTY as never });
     // Under the tools' own layers, which are added after these.
     for (const l of LAYERS) if (!map.getLayer(l.id)) map.addLayer(l);
     return () => {
@@ -234,8 +322,8 @@ export function OtherModesLayer({
       map,
       SRC.lines,
       fc([
-        // The street tool draws the other street lines itself.
-        ...(active === "street" ? [] : streetLinesGeoJson(streetLines)),
+        // The street tool draws the routes of the other street lines itself; their stops are drawn here.
+        ...streetLinesGeoJson(streetLines, active === "street"),
         ...pluginLinesGeoJson(pluginLines, active),
       ]),
     );

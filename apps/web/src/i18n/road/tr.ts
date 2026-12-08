@@ -59,6 +59,8 @@ export const roadTr = {
   "road.kpi.energy": "Enerji",
   "road.kpi.lowest": "En düşük batarya şarjı",
   "road.kpi.ranOut": "Şarjı bitti",
+  "road.kpi.dwell": "Duraklarda bekleme, hattın / ortalama",
+  "road.kpi.longestDwell": "En uzun bekleme",
   "road.events": "Olaylar",
   "road.event.gridlock": "{line}, araç {n}: {time} saatinde 5 dakika takıldı",
   "road.event.energy_out": "{line}, araç {n}: {time} saatinde şarjı bitti",
@@ -128,7 +130,13 @@ export const roadTr = {
     "Bu çalıştırma sefer saatleri kaydedilmeden önce kaydedildi; araçlar hat rengini korur. Dakikliğe göre görmek için yeniden çalıştırın.",
   "road.step.streets": "Sokaklar yükleniyor: {of} harita karosundan {done} tanesi…",
   "road.note.junctionSetup": "Kavşaklar: {on} kavşağa trafik ışığı verildi, {off} kavşak ışıksız",
+  "road.note.stopSigns":
+    "Dur levhaları: {planner} kavşak iki yönlü veya her yönden dur olarak ayarlandı, {osm} OpenStreetMap’teki gibi",
+  "road.note.priorityCrossings":
+    "Öncelikli geçitler: otomobil ve otobüslerin saatte {people} yayaya yol verdiği {junctions} kavşak",
   "road.note.gateOffStreet": "Garaj {depot}: bir giriş, otobüsün kullanabileceği bir sokağın yakınında değil",
+  "road.note.flatGround":
+    "Zemin yükseklikleri yüklenmedi, bu yüzden bu çalıştırmada sokaklar düz: batarya tüketimi yokuşları ve inişleri hesaba katmıyor.",
   "road.note.noOsmSignals":
     "OpenStreetMap bu sokaklarda trafik ışığı göstermiyor; bu yüzden tüm kavşaklar ışıksız çalışır ve yan sokaklar ana yolların trafiğindeki boşlukları bekler. Ana kavşaklara CBS › Sokaklar bölümünde trafik ışığı verin.",
   "road.note.lineCannotRun": "{line} çalışamaz: {why}",

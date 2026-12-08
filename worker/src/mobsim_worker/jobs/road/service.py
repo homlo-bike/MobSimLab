@@ -8,9 +8,11 @@ planned departures from that stop in the run's window, its dwell and layover, an
 - **Routes.** A vehicle's route is: its depot slot, out of the depot (gate), the pull-out run, its circuits,
   the rest of the circuit to the pull-in stop, the pull-in run, in through the depot gate, to a slot. Drawn
   routes are matched to the SUMO edges; gaps are closed with the shortest bus path.
-- **Stops.** Every stop of every trip is a SUMO stop with the line's dwell. At the first stop the vehicle
-  waits for its departure (``until``); at other end stops it waits for its planned departure (the layover
-  takes up delay). Dwell is fixed per line for now; passenger-based dwell comes with the demand model.
+- **Stops.** Every stop of every trip is a SUMO stop. It lasts the line's dwell or, when the app sends
+  ``stop_dwells``, the dwell of that stop in the hour of its planned departure, worked out from the people
+  boarding and alighting there (never less than the line's dwell; the timetable keeps the line's dwell, so
+  busy stops make vehicles late). At the first stop the vehicle waits for its departure (``until``); at other
+  end stops it waits for its planned departure (the layover takes up delay).
 - **Depots.** A vehicle enters the network at its slot (``departPos``) at its pull-out time and leaves it at a
   slot of the same depot (``arrivalPos``), so it is never inserted or removed mid-route. Lines without a
   depot start and end on the street at their depot point, or at their first stop; the run notes this.
@@ -52,6 +54,10 @@ class PlannedStop:
     first: bool  # the first stop of a trip (the vehicle waits for its departure)
     lane: str
     pos: float
+    #: Pulls into a bus bay off the lane (SUMO ``parking``), so traffic behind it can pass.
+    bay: bool = False
+    #: How long the vehicle stands there, s (``stop_dwell``).
+    dwell: float = 0.0
 
 
 @dataclass
@@ -132,6 +138,27 @@ def planned_offsets(line: Mapping[str, Any]) -> tuple[list[float], float]:
     return offs, t
 
 
+def stop_dwell(line: Mapping[str, Any], point: int, planned_dep: float) -> float:
+    """How long a vehicle of the line stands at a circuit point with this planned departure, s.
+
+    The dwell the app worked out from the people boarding and alighting (``stop_dwells``) in the hour of the
+    planned departure, or in the nearest hour it gave; the line's dwell where it gave none, and at least that.
+    """
+    usual = float(line["dwell_s"])
+    hours = line.get("stop_dwells") or []
+    if not hours:
+        return usual
+
+    def off(x: Mapping[str, Any]) -> float:
+        # How far the departure is from the hour: 0 inside it, else from the hour's middle.
+        d = planned_dep - float(x["hour_s"])
+        return 0.0 if 0 <= d < 3600 else abs(d - 1800)
+
+    h = min(hours, key=off)
+    ds = h["dwell_s"]
+    return max(usual, float(ds[point])) if 0 <= point < len(ds) else usual
+
+
 def blocks(departures: Sequence[float], cycle_s: float) -> list[list[float]]:
     """Give each departure to a vehicle: the one planned back first, else a new one."""
     free: list[float] = []
@@ -169,6 +196,9 @@ class Depots:
         self.slot_of: dict[tuple[str, int], tuple[str, str, Mapping[str, Any]]] = {}
         self.lane_edge: dict[tuple[str, str], str] = {}
         self.gate_edges: dict[str, list[str]] = {}
+        #: Each depot's gate edges driven out of the depot (inside to the fence), first edge of a vehicle
+        #: that has no slot.
+        self.gate_out: dict[str, list[str]] = {}
         for d in depots:
             did = str(d["id"])
             w = ways.get(did)
@@ -183,6 +213,11 @@ class Depots:
                     self.lane_edge[(did, str(e["of"]))] = sumo_ids[0]
                 if e.get("kind") == "gate":
                     self.gate_edges.setdefault(did, []).extend(sumo_ids)
+                    # A gate edge runs from the fence inwards; SUMO names the way back out with a minus.
+                    out = [s for s in (f"-{wid}", f"-{wid}#0") if net.has_edge(s)]
+                    if e.get("from") != f"fence:{e.get('of')}" or e.get("one_way"):
+                        out = []
+                    self.gate_out.setdefault(did, []).extend(out)
             for a in d.get("assignments", []):
                 lane = lanes.get(str(a["lane"]))
                 if lane is None:
@@ -318,6 +353,7 @@ def _stop(
         first=False,
         lane=lane,
         pos=pos,
+        bay=p.get("design") == "bay",
     )
 
 
@@ -406,9 +442,15 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 place_out = None
                 rb = RouteBuilder(net)
         if place_out is None and depot_id:
-            gates = depots.gate_edges.get(depot_id, [])
-            if gates:
-                rb.add([gates[0]])
+            # Without a slot it starts just inside a gate, facing out: never on the way in, which would send
+            # it round the yard to turn back.
+            for gate in depots.gate_out.get(depot_id, []):
+                rb = RouteBuilder(net)
+                rb.add([gate])
+                if not out_edges or rb.add(out_edges) is not None:
+                    break
+            else:
+                rb = RouteBuilder(net)
         if out_edges and (not rb.edges or rb.edges[-1] != out_edges[-1]):
             rb.add(out_edges)
         # To the point it pulls out to, then out of service round to the first stop.
@@ -430,11 +472,13 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 ei, lane, pos = m.at[p_i]
                 st = _stop(points, p_i, t_i, dep + (offs[p_i] if p_i < len(offs) else 0.0), lane, pos)
                 st.first = p_i == 0
+                st.dwell = stop_dwell(line, p_i, st.planned_dep)
                 stops.append(st)
         # Back at the first stop for the last time: passengers get off.
         _, lane, pos = m.end_at
         last = _stop(points, 0, len(trips) - 1, trips[-1] + cycle, lane, pos)
         last.kind = "last"
+        last.dwell = stop_dwell(line, 0, last.planned_dep)
         stops.append(last)
         # On to the pull-in point (out of service), the pull-in run and the depot.
         if in_at and in_at in m.at:
@@ -521,7 +565,8 @@ def vtype(root: ET.Element, line: Mapping[str, Any]) -> str:
     }
     if energy in ("battery", "trolleybus"):
         attrs["emissionClass"] = "Energy/unknown"
-        attrs["mass"] = f"{float(v.get('weight_t', 18.0)) * 1000:.0f}"
+        # The running mass with the average passenger load (the panel's `mass_t`), else the vehicle's weight.
+        attrs["mass"] = f"{float(v.get('mass_t') or v.get('weight_t', 18.0)) * 1000:.0f}"
     t = ET.SubElement(root, "vType", attrs)
     if energy in ("battery", "trolleybus"):
         cap_wh = max(1.0, float(v.get("battery_kwh") or 0.0) * 1000.0)
@@ -544,7 +589,6 @@ def write_transit(
     root = ET.Element("routes")
     types = {int(ln["index"]): vtype(root, ln) for ln in lines}
     lengths = {int(ln["index"]): float(ln["vehicle"].get("length_m", 12.0)) for ln in lines}
-    dwell = {int(ln["index"]): float(ln["dwell_s"]) for ln in lines}
     vehicles = sorted((v for p in plans for v in p.vehicles), key=lambda v: (v.depart, v.id))
     for v in vehicles:
         attrs = {
@@ -566,12 +610,15 @@ def write_transit(
                 "lane": s.lane,
                 "startPos": f"{a:.2f}",
                 "endPos": f"{b:.2f}",
-                "duration": f"{dwell[v.line]:.1f}",
+                "duration": f"{s.dwell:.1f}",
                 "friendlyPos": "true",
                 "tripId": f"{v.line}:{s.trip}:{'end' if s.kind == 'last' else s.point}",
             }
             if s.first or s.kind == "end_stop":
                 st["until"] = f"{s.planned_dep:.1f}"
+            if s.bay:
+                # Off the lane while it stands, so the traffic behind passes the bay.
+                st["parking"] = "true"
             ET.SubElement(el, "stop", st)
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 

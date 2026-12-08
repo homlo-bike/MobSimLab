@@ -14,7 +14,7 @@ export const editorsZu = {
   "rail.stations.one": "isiteshi esingu-{count}",
   "rail.stations.other": "iziteshi ezingu-{count}",
   "rail.backToNetwork": "Buyela kunethiwekhi",
-  "street.allLines": "Yonke imigqa",
+  "street.finishEditing": "Qeda ukuhlela",
   "street.pickLine":
     "Khetha umugqa emephini noma ohlwini ukuze ubone izilungiselelo zawo, noma uqale omusha.",
   "rail.multi.mixed": "Amanani ahlukene",
@@ -360,6 +360,15 @@ export const editorsZu = {
     "Chofoza iphoyinti lokuxhuma noma imephu ukuze uqale, chofoza ukuze wengeze amaphoyinti, chofoza iphoyinti lokuxhuma noma uchofoze kabili ukuze uqede. + / − kushintsha izinga.",
   "rail.hint.turnout":
     "Chofoza ujantshi ukuze ubeke isishintshi (ukuhlangana okuphindwe kabili kujantshi ophindwe kabili), bese udweba igatsha.",
+  "rail.hint.branch":
+    "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke esinye isishintshi; u-Esc ugcina isishintshi singenalo igatsha.",
+  "rail.single.title": "Izingxenye zomzila owodwa",
+  "rail.single.add": "Engeza ingxenye yomzila owodwa",
+  "rail.single.from": "kusuka (m)",
+  "rail.single.to": "kuya (m)",
+  "rail.single.remove": "Susa le ngxenye",
+  "rail.single.hint":
+    "Ingxenye yomzila ophindiwe eyakhiwa njengomzila owodwa izitimela ezisebenzisa ezinhlangothini zombili, njengebhuloho elincane. Isiwela ekugcineni ngakunye sixhuma imizila emibili; ingxenye ihlala ibanga lobude besiwela elilodwa ukusuka emaphethelweni omzila.",
   "rail.hint.crossover": "Chofoza ujantshi ophindwe kabili ukuze ubeke isiwela.",
   "rail.hint.signal": "Chofoza ujantshi ukuze ubeke isiginali. U-F uphendula isiginali ekhethiwe.",
   "rail.hint.pan": "Donsa ukuze uhambise imephu.",
@@ -372,8 +381,6 @@ export const editorsZu = {
   "rail.railsFailed": "Abanye ojantshi abakhona abalayishanga.",
   "rail.crossingsWhereLoaded": "Iziwela zitholakala kuphela lapho imigwaqo ilayishiwe khona.",
   "rail.joinsWhereLoaded": "Ujantshi omusha uxhumana nojantshi abakhona kuphela lapho belayishiwe khona.",
-  "rail.existingWhereLoaded":
-    "Ukuhlolwa okuqhathaniswa nojantshi abakhona kumboza kuphela izingxenye zebalazwe ezilayishiwe kuze kube manje: inani lakho liyashintsha uma uhambisa ibalazwe.",
   "rail.moveMap": "Hambisa imephu ukuze uzame futhi.",
   "rail.pick.clickStation": "Chofoza isiteshi ukuze usengeze emugqeni.",
   "rail.pick.thisStation": "Lesi siteshi",
@@ -433,6 +440,13 @@ export const editorsZu = {
   "street.reliabilityFacts": "{mixed} esiminyaminyeni somgwaqo omkhulu · {lanes} emizileni yamabhasi",
   "street.reliabilityDelay":
     "cishe imizuzu engu-{min} yesikhathi sohambo ukubambezeleka kwesiminyaminya ngesikhathi esiphezulu",
+  "street.junctionWaits": "Izimpambanomgwaqo",
+  "street.junctionSignals": "amarobhothi: {count}",
+  "street.junctionStops": "izimpawu ze-STOP: {count}",
+  "street.junctionAllWay": "ukuma kuzo zonke izinhlangothi: {count}",
+  "street.junctionZebras": "izindawo zokuwela: {count}",
+  "street.junctionWaitMin": "cishe imizuzu engu-{min} yokulinda esikhathini sohambo",
+  "street.directness": "Ukuqonda",
   "street.inTrafficOn": "Esiminyaminyeni ku-{streets}.",
   "street.giveBusLane": "Nikeza le migwaqo umzila webhasi, ohlukaniswe nesiminyaminya, kuthebhu ye-GIS.",
   "street.untitled": "Umugqa ongenasihloko",
@@ -458,6 +472,9 @@ export const editorsZu = {
   "street.deletePoint": "Susa iphoyinti {n}",
   "street.delete": "Susa",
   "street.sideSwitch": "Shintsha uhlangothi",
+  "street.stopDesign": "Uhlobo lwesitobhi",
+  "street.stopDesign.curbside": "Eceleni komgwaqo",
+  "street.stopDesign.bay": "Isikhala sebhasi",
   "street.sideAdds": "Ukusebenzela lesi siteshi usuka kolunye uhlangothi lwendlela kwengeza {length}.",
   "street.sideSaves": "Ukusebenzela lesi siteshi usuka kolunye uhlangothi lwendlela konga {length}.",
   "street.backTo1": "buyela ephoyintini 1",
@@ -491,6 +508,10 @@ export const editorsZu = {
   "street.service": "Inkonzo",
   "street.dwell": "Ukuma esiteshini ngasinye",
   "street.layover": "Ikhefu esiteshini ngasinye sokugcina",
+  "street.doorChannels": "Ukugeleza komnyango (iminyango × abantu abasondelene)",
+  "street.fareCollection": "Ukukhokha imali yokugibela",
+  "street.fare.on_board": "Ngaphakathi, emnyango wangaphambili",
+  "street.fare.off_board": "Ngaphandle, kuyo yonke iminyango",
   "street.showRoads": "Bonisa imigwaqo le moto engayisebenzisa",
   "street.greenWire": "(okuluhlaza: intambo engenhla)",
   "street.rulesNote":
@@ -687,16 +708,31 @@ export const editorsZu = {
   "setup.legend.lanes": "Imizila, kusukela ku-zoom {zoom}",
   "setup.junction.title": "Impambanomgwaqo",
   "setup.junction.unnamed": "Impambanomgwaqo engenagama",
-  "setup.junction.osmYes": "OpenStreetMap: kunamarobhothi",
-  "setup.junction.osmNo": "OpenStreetMap: awekho amarobhothi",
-  "setup.junction.lights": "Amarobhothi",
   "setup.junction.asOsm": "Njengaku-OpenStreetMap",
-  "setup.junction.yes": "Kunamarobhothi",
-  "setup.junction.no": "Awekho amarobhothi",
+  "setup.junction.controlLabel": "Ukulawulwa kwethrafikhi",
+  "setup.junction.control.signals": "Amarobhothi",
+  "setup.junction.control.two_way_stop": "Ukuma ezinhlangothini ezimbili",
+  "setup.junction.control.all_way_stop": "Ukuma ezinhlangothini zonke",
+  "setup.junction.control.none": "Akukho kulawula",
+  "setup.junction.osm.signals": "OpenStreetMap: amarobhothi",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: izimpawu zokuma emigwaqweni emincane",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: ukuma ezinhlangothini zonke",
+  "setup.junction.osm.none": "OpenStreetMap: awekho amarobhothi noma izimpawu zokuma",
+  "setup.junction.osmZebra": "indawo yokuwela edwetshiwe",
+  "setup.junction.mainRoad": "Umgwaqo omkhulu",
+  "setup.junction.mainNote":
+    "Umgwaqo omkhulu udlula kuqala; eminye imigwaqo ima ophawini lwe-STOP. Thepha umgwaqo ukuze uwufake emgwaqweni omkhulu noma uwukhiphe.",
+  "setup.junction.crossings": "Izindawo zokuwela zabahamba ngezinyawo",
+  "setup.junction.crossings.priority": "Abahamba ngezinyawo kuqala",
+  "setup.junction.crossings.none": "Akukho kuqala",
+  "setup.junction.crossings.lights": "Emarobhothini, abahamba ngezinyawo bawela uma kuluhlaza kwabo.",
+  "setup.junction.people": "Abantu abawelayo",
+  "setup.junction.peoplePerHour": "abantu/ihora",
+  "setup.junction.peopleNote":
+    "Zonke izindawo zokuwela ndawonye. Ekulingiseni komgwaqo, izimoto namabhasi ayama ngenxa yabo. Akunalutho: {count} ngehora, inani elijwayelekile.",
   "setup.junction.note":
-    "Ukulingisa umgwaqo kumisa amabhasi nezimoto lapha uma irobhothi libomvu, futhi isikhathi sokuhamba ngezinyawo sengeza ukulinda ezindaweni zokuwela.",
+    "Ukulingisa umgwaqo kuhambisa amabhasi nezimoto ngalokhu kulawula: zilinda ebomvu, zime ezimpawini ze-STOP futhi zinikeze umgwaqo omkhulu indlela. Izikhathi zokuhamba ngezinyawo zengeza ukulinda ezindaweni zokuwela ezinamarobhothi.",
   "setup.junction.selected": "Izimpambano ezikhethiwe: {count}",
-  "setup.junction.mix": "Ezinamarobhothi: {on} · ezingenawo: {off}",
   "setup.junction.differ":
     "Okwamanje ziyahlukahluka, ngakho akukho okukhethwe kumakiwe. Ukukhetha kwakho kuzosebenza kuzo zonke.",
   "setup.junction.unselect": "Khipha i-{name} ekukhetheni",
@@ -705,8 +741,11 @@ export const editorsZu = {
     "Cindezela u-Shift bese uchofoza ezinye izimpambano ukuze ulungise eziningi ngesikhathi esisodwa.",
   "setup.junction.listTitle": "Izimpambano ezilungisiwe · {count}",
   "setup.junction.listEmpty":
-    "Azikabikho. Kusukela ku-zoom {zoom}, thepha impambano ukuze ufake noma ususe amarobhothi.",
+    "Akukabi khona. Kusukela ku-zoom {zoom}, thepha impambanomgwaqo ukuze usethe amarobhothi ayo, izimpawu zokuma noma izindawo zokuwela.",
   "setup.legend.signals": "Impambano enamarobhothi",
+  "setup.legend.stop": "Uphawu lwe-STOP nomugqa wokuma",
+  "setup.legend.mainRoad": "Umgwaqo omkhulu lapho kumiwa ezinhlangothini ezimbili",
+  "setup.legend.zebra": "Indawo yokuwela lapho abahamba ngezinyawo beqala khona",
   "setup.v.busNoDelay":
     "Akukho ukubambezeleka kwesiminyaminya okucatshangwayo kulolu hlobo lomgwaqo; kubalwa emigwaqweni emikhulu.",
   "setup.v.busSeparated": "Umzila webhasi ohlukanisiwe: isiminyaminya asiwabambezeli amabhasi.",
@@ -744,6 +783,8 @@ export const editorsZu = {
   "setup.class.road": "Umgwaqo",
   "setup.class.pedestrian": "Indawo yabahamba ngezinyawo",
   "setup.class.motorway_link": "Isixhumi somgwaqo omkhulu osheshayo",
+  "setup.class.motorway": "Umgwaqo omkhulu",
+  "setup.class.bus_guideway": "Umzila wamabhasi oqondisiwe",
   "setup.x.label": "Ukusika okuwelayo: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "indlela yabahamba ngezinyawo",
@@ -1149,7 +1190,7 @@ export const editorsZu = {
   "jp.walkNote":
     "Imigwaqo ezungeze u-A no-B ayikwazanga ukulayishwa, ngakho ukuhamba ngezinyawo kuyibanga lomugqa oqondile × 1.3. Amanani azenzakalelayo avela kumtapo wokucabangela.",
   "jp.walkStreets":
-    "Ukuhamba ngezinyawo ukusuka ku-A nokuya ku-B kulandela imigwaqo, kanye nemithambeka yayo nokulinda ezindaweni zokuwela ezinamarobhothi. Ukuhamba ngezinyawo lapho kushintshwa kuyibanga lomugqa oqondile × 1.3. Amanani azenzakalelayo avela kumtapo wokucabangela.",
+    "Ukuhamba ngezinyawo ukusuka ku-A nokuya ku-B kulandela imigwaqo, kanye nemithambeka yayo nokulinda ezindaweni zokuwela ezinamarobhothi. Ukuhamba ngezinyawo lapho kushintshwa nakho kulandela imigwaqo. Amanani azenzakalelayo avela kumtapo wokucabangela.",
   "jp.walkStreetsLoading": "Kulayishwa imigwaqo yokuhamba ngezinyawo…",
   "jp.slopeNote":
     "Isikhathi sokuhamba sibalwa emthambekeni ophakathi kweziphetho zakho ezimbili (umsebenzi wokuhamba kaTobler nobude bomhlaba): ukwenyuka nokwehla okuqinile kuthatha isikhathi eside.",
@@ -1575,6 +1616,9 @@ export const editorsZu = {
   "capacity.replay.none": "Akukho okungadlalwa futhi: awukho umugqa owahamba kulesi sikhathi.",
   "capacity.replay.stopped":
     "Ukugijima kwama ngaphambi kwesikhathi, ngakho izitimela zimile kusukela lapho: {why}",
+  "capacity.planned.title": "Izimoto njengoba kuhleliwe",
+  "capacity.planned.note":
+    "Akukabi khona ukuhlolwa okusebenzile. Imoto ngayinye ikuleyo ndawo isheduli eyibeka kuyo: imile edepho yayo, ilinde esitobhini sokugcina noma isendleleni yayo. Izitimela zihamba ngaphandle kokubambezeleka, izimoto zemizila yemigwaqo nethrafikhi evamile.",
   "capacity.summary":
     "{period} · uhambo olungu-{trips} luhlelwe ngezikhala · izitimela ezingu-{out} ziyasebenza, ezingu-{reserve} zigciniwe",
   "capacity.importNotes": "Amanothi okungenisa ({n})",
@@ -1676,6 +1720,12 @@ export const editorsZu = {
     "U-{share} % wemigwaqo ehambeka ngezinyawo ezungeze imigqa ungaphakathi kwemizuzu engu-{minutes} yokuhamba ukusuka esitobhini noma esiteshini.",
   "walk.crowFlies":
     "Ngomugqa oqondile bekungaba ngu-{share} %: imigwaqo nezindlela zenza ukuhamba kube kude.",
+  "walk.frequentPeople":
+    "Eduze nensizakalo evamile: u-{share} % uhlala ngaphakathi kwemizuzu engu-{minutes} yokuhamba ngezinyawo ukuya esitobhini esinemizila edlula njalo emizuzwini engu-{headway} noma ngaphansi usuku lonke.",
+  "walk.frequentStreets":
+    "Eduze nensizakalo evamile: u-{share} % wemigwaqo ehambeka ngezinyawo ungaphakathi kwemizuzu engu-{minutes} yokuhamba ukuya esitobhini esinemizila edlula njalo emizuzwini engu-{headway} noma ngaphansi usuku lonke.",
+  "walk.frequentNone":
+    "Awukho umzila odlula njalo emizuzwini engu-{headway} noma ngaphansi usuku lonke, ngakho asikho isitobhi esibalwa njengensizakalo evamile.",
   "walk.bands": "Ukuhamba uye esitobhini esiseduze",
   "walk.band": "imiz {from}–{to}",
   "walk.bandOver": "imiz {from} noma ngaphezulu",
@@ -1723,4 +1773,127 @@ export const editorsZu = {
   "rail.landToBuy": "Udinga umhlaba othengiwe",
   "rail.landToBuyHint":
     "Ujantshi uhamba ngaphandle kwemigwaqo yomphakathi: amathebula ezindleko engeza umhlaba eduze kwawo (hhayi emihubheni noma emabhulohweni) nangaphansi kweziteshi ofinyelela kuzo phezu komhlaba, kanye nesinxephezelo sezakhiwo.",
+  "suggest.open": "Phakamisa imizila",
+  "suggest.title": "Phakamisa imizila yamabhasi",
+  "suggest.intro":
+    "Idweba imizila esalungiswa lapho uhambo oluningi lungenazo izithuthi zomphakathi ezinhle, ngamabhasi ongawasebenzisa. Imizila oyidwebile ihlala injalo.",
+  "suggest.mode": "Uhlobo lwezokuthutha",
+  "suggest.buses": "Amabhasi asebenzayo",
+  "suggest.maxLines": "Imizila eminingi kakhulu (0: akukho mkhawulo)",
+  "suggest.headway": "Isikhathi phakathi kwamabhasi senketho evame kakhulu (imiz)",
+  "suggest.walk": "Ukuhamba uye esitobhini (m)",
+  "suggest.run": "Phakamisa",
+  "suggest.close": "Vala",
+  "suggest.loadingDemand": "Kufundwa ukusebenza kwesidingo kwakamuva…",
+  "suggest.loadingPeople": "Kulayishwa lapho abantu behlala khona…",
+  "suggest.computing": "Kudwetshwa imizila esalungiswa…",
+  "suggest.fromDemand":
+    "Kusukela ekusebenzeni kwesidingo kuka-{date}: uhambo phakathi kwezindawo izithuthi zomphakathi ezilusebenzela kabi.",
+  "suggest.fromEstimate":
+    "Isilinganiso, esingalungiswanga: akukho ukusebenza kwesidingo okuqediwe okunezikhungo zezindawo, ngakho uhambo lusatshalaliswa kusukela lapho abantu behlala khona ku-{area}. Ukusebenza kwesidingo (isigaba Sesidingo) kunikeza imizila esalungiswa engcono.",
+  "suggest.areaProject": "indawo yephrojekthi",
+  "suggest.areaView": "umbono webalazwe",
+  "suggest.noArea": "Ayikho indawo yokubuka: dweba indawo yephrojekthi noma uhambise ibalazwe.",
+  "suggest.tooLarge":
+    "Indawo inkulu kakhulu ukuba ilinganiswe (ibanzi ngaphezu kwe-km {km}). Sondeza noma udwebe indawo encane yephrojekthi.",
+  "suggest.popLoading": "Idatha yabantu ye-{countries} isalandwa kuseva. Zama futhi emizuzwini embalwa.",
+  "suggest.popUnavailable":
+    "Ayikho idatha yabantu yale ndawo: {reason}. Ngenisa isendlalelo sabantu ku-GIS › Abantu.",
+  "suggest.problem.noTrips":
+    "Alukho uhambo okufanele lusetshenzelwe: ukusebenza kwesidingo akubhali uhambo izithuthi zomphakathi ezilusebenzela kabi, noma akekho ohlala endaweni.",
+  "suggest.problem.noCandidates":
+    "Awukho umzila ongadwetshwa: uhambo olunamandla kakhulu lufushane kune-km {km}, noma umzila oluzilandelayo ungajikajika kakhulu.",
+  "suggest.problem.fewBuses":
+    "Ngisho nomzila omfushane kakhulu osalungiswa udinga amabhasi amaningi kunalawo owabekile. Vumela amabhasi amaningi noma isikhathi eside phakathi kwamabhasi.",
+  "suggest.problem.weakLines":
+    "Isidingo sincane kakhulu ukuba kube nomzila ofanele: eminye imizila esalungiswa isebenzela uhambo olungaphansi kuka-{min} ngehora-lebhasi, ishiywe ngaphandle.",
+  "suggest.served":
+    "Imizila yakho isivele isebenzela uhambo olu-{trips} ngosuku lomsebenzi; lushiywe ngaphandle.",
+  "suggest.kind.frequent": "Imizila evamile",
+  "suggest.kind.balanced": "Ilinganisiwe",
+  "suggest.kind.coverage": "Ukufinyelela okubanzi",
+  "suggest.optionLine": "Imizila engu-{lines} · njalo ngemizuzu engu-{headway} · amabhasi angu-{buses}",
+  "suggest.trips":
+    "Uhambo olusetshenzelwe ngosuku lomsebenzi: {direct} ngqo, {change} ngokushintsha kanye ({share} % yalo lonke uhambo)",
+  "suggest.people": "Abantu abasebangeni lokuhamba ngezinyawo besuka esitobhini: {people}",
+  "suggest.productivity":
+    "Uhambo olu-{rate} ngehora-lebhasi · amahora-ebhasi angu-{hours} ngosuku lomsebenzi",
+  "suggest.cost": "Izindleko zokusebenza cishe zingu-US$ {cost} ngonyaka (inani lomtapo, PPP 2023)",
+  "suggest.show": "Bonisa ebalazweni",
+  "suggest.shown": "Ebalazweni",
+  "suggest.addAll": "Engeza le mizila",
+  "suggest.add": "Engeza",
+  "suggest.lineRow": "km {km} · izitobhi ezingu-{stops} · amabhasi angu-{buses} · uhambo olu-{trips}",
+  "suggest.lineName": "Umzila ophakanyisiwe {n}",
+  "suggest.added":
+    "Kwengezwe imizila engu-{n} futhi yahanjiswa emigwaqweni. Vula umzila ukuze uhambise izitobhi futhi uwushintshe njengomzila nanoma yimuphi; umzila wawo ubalwa kabusha ngezilungiselelo zakho zemigwaqo.",
+  "suggest.estimateNote":
+    "Ubude namabhasi yizilinganiso ngemigqa eqondile phakathi kwezitobhi; kubalwa emigwaqweni uma umzila usuhanjisiwe.",
+  "suggest.routing": "Kuhanjiswa imizila eyengeziwe emigwaqweni… {done} kokungu-{count}",
+  "suggest.notRouted":
+    "{name}: awutholakalanga umzila ophelele emigwaqweni. Vula umzila bese uhambisa izitobhi zawo ezibomvu uziyise emigwaqweni ibhasi elingasebenzisa yona.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Ukufinyelela ezindaweni",
+  "acc.intro":
+    "Mangaki imisebenzi, izikole, amanyuvesi, izibhedlela nemitholampilo abantu besigodi ngasinye sesidingo abangafinyelela kuyo ngezokuthutha zomphakathi nangezinyawo phakathi kwemizuzu engu-30, 45 no-60, ngaphambi nangemva kwemizila yephrojekthi. Isikhathi sisuka emnyango kuya emnyango kusukela maphakathi nesigodi, isilinganiso sokuhamba njalo ngemizuzu engu-10 kusukela ku-07:00 kuya ku-09:00.",
+  "acc.beforeGtfs":
+    "Ngaphambi: inethiwekhi ekhona elethwe ku-GTFS (okondla abangu-{count}). Ngemva: imizila yephrojekthi nenethiwekhi ekhona.",
+  "acc.beforeWalk":
+    "Ngaphambi: ukuhamba ngezinyawo kuphela, ngoba ayikho inethiwekhi elethwe ku-GTFS. Ngemva: imizila yephrojekthi.",
+  "acc.drawFirst": "Qala udwebe umzila womgwaqo noma ushicilele imizila yesitimela.",
+  "acc.compute": "Bala ukufinyelela",
+  "acc.computeAgain": "Bala futhi",
+  "acc.step.zones": "Kulayishwa abantu, imisebenzi nezindawo zezigodi…",
+  "acc.step.before": "Izikhathi zohambo ngaphambi…",
+  "acc.step.after": "Izikhathi zohambo ngemva…",
+  "acc.stale":
+    "Imizila, izigodi noma izindawo kushintshile kusukela kulesi sibalo. Bala futhi ukuze kubuyekezwe.",
+  "acc.what": "Izindawo",
+  "acc.within": "Phakathi kwe",
+  "acc.minutes": "imiz {minutes}",
+  "acc.kind.jobs": "Imisebenzi",
+  "acc.kind.schools": "Izikole",
+  "acc.kind.universities": "Amanyuvesi namakolishi",
+  "acc.kind.hospitals": "Izibhedlela",
+  "acc.kind.clinics": "Imitholampilo nodokotela",
+  "acc.headline":
+    "Isakhamuzi sifinyelela ngokwesilinganiso ku-{after} ({what}) phakathi kwemiz {minutes}, uma kuqhathaniswa no-{before} ngaphambili.",
+  "acc.gaining":
+    "Izakhamuzi ezingu-{people} kwezingu-{total} zifinyelela kokuningi kunangaphambili; ezingu-{newly} zifinyelela okuthile okokuqala.",
+  "acc.showOnMap": "Bonisa emephini",
+  "acc.mapShows": "Imephu ibonisa",
+  "acc.show.after": "Ngemva",
+  "acc.show.before": "Ngaphambi",
+  "acc.show.gain": "Inzuzo",
+  "acc.legend.none": "lutho",
+  "acc.legend.noGain": "ayikho inzuzo",
+  "acc.selected":
+    "{name}: izakhamuzi ezingu-{people} zifinyelela ku-{after} ({what}) phakathi kwemiz {minutes} ({before} ngaphambili).",
+  "acc.table": "Ukufinyelela ngesigodi",
+  "acc.tableCaption": "{what} phakathi kwemiz {minutes}, inzuzo enkulu kuqala. Thepha isigodi ukuya kuso.",
+  "acc.col.zone": "Isigodi",
+  "acc.col.people": "Izakhamuzi",
+  "acc.col.before": "Ngaphambi",
+  "acc.col.after": "Ngemva",
+  "acc.col.gain": "Inzuzo",
+  "acc.prev": "Edlule",
+  "acc.next": "Elandelayo",
+  "acc.page": "Ikhasi {page} kwangu-{pages}",
+  "acc.note":
+    "Isilinganiso samathuba aqoqiwe (Geurs no-van Wee 2004). Imisebenzi, izikole, izibhedlela nezinye izindawo zivela ezigodini zesidingo: amanani ephrojekthi uqobo, uma kungenjalo i-WorldPop ne-OpenStreetMap. Ukuhamba uya futhi usuka eziteshini kungumugqa oqondile uphindwe ngesici sokujikeleza, ngesivinini sokuhamba somhleli wohambo.",
+  "acc.note.capped":
+    "Amathayela emephu angu-{count} ezakhiwo nezindawo ashiywe ngaphandle: izigodi zimboza indawo enkulu kakhulu.",
+  "acc.note.outside": "Izindawo ezilayishiwe ezingu-{count} zingaphandle kwazo zonke izigodi futhi azibalwa.",
+  "acc.note.noCountry": "Isabelo sabasebenzi bezwe asilayishekanga, ngakho kusetshenziswa isabelo esivamile.",
+  "acc.upload.title": "Izindawo zakho",
+  "acc.upload.hint":
+    "Layisha ifayela le-GeoJSON lamaphoyinti. Uhlobo luvela kusici esithi category, kind, type noma amenity, inani lisuka ku-count, jobs, capacity, weight noma value (1 uma kungekho).",
+  "acc.upload.button": "Layisha izindawo",
+  "acc.upload.replace": "Faka esikhundleni",
+  "acc.upload.remove": "Susa",
+  "acc.upload.loaded": "{name}: amaphoyinti angu-{count} ({kinds})",
+  "acc.upload.notGeoJson": "Leli akulona ifayela le-GeoJSON elinezici.",
+  "acc.upload.noPoints": "Ifayela alinawo amaphoyinti.",
+  "acc.upload.skipped":
+    "Izici ezingu-{count} zishiywe ngaphandle: azinandawo, amaphoyinti angaphezu kuka-10,000 noma izinhlobo ezingaphezu kweziyi-12.",
 } satisfies EditorMessages;

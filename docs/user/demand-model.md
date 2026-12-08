@@ -38,6 +38,7 @@ The results show what the model area has of each and what it did: trips on a sha
 - Trips by mode and period, and by purpose.
 - For each line: boardings, the peak load an hour and the busiest stretch.
 - The busiest stops, and the strongest public transport desire lines between zones.
+- **Trips public transport serves badly:** the pairs of zones with the most car and public transport trips where, in the morning peak, public transport takes more than twice as long as the car door to door (`demand.transit.unserved_time_ratio`), or has no path at all. These are the places where a new or straighter line could win riders. [Suggest lines](street-line-tool.md#suggest-lines) in the street line tool drafts bus lines for them; each zone in the result carries its centre and people for that.
 - How many street links come near their capacity.
 - **Download trip tables (OMX)**: the origin–destination matrices per mode and period, and for the weekday, in the open OMX format.
 

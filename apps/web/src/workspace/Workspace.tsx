@@ -24,13 +24,7 @@ import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { closeAnswers, keepAnswersFor } from "../projects/keptAnswers";
 import { useCalculatedDoc } from "../projects/calculatedDoc";
 import { SavedResultNotice } from "../projects/SavedResultNotice";
-import {
-  CalcProgressBar,
-  NotCalculatedNotice,
-  OutOfDateBar,
-  useCalcBusy,
-  CalcJob,
-} from "../projects/CalcProgress";
+import { CalcProgressBar, NotCalculatedNotice, useCalcBusy, CalcJob } from "../projects/CalcProgress";
 import { cancelCalculations } from "../projects/calcProgress";
 import { calculateInBackground } from "../features/timetables/railPublish";
 import { projectTimetable } from "../features/benefits/timetable";
@@ -88,7 +82,7 @@ import type { LonLat, Pier } from "../kits/types";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
 import { pluginTabs, type PluginTool } from "../plugins/registry";
-import { can, type Project, type ProjectsApi } from "../projects/api";
+import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
   BackIcon,
   CargoBikeIcon,
@@ -108,13 +102,20 @@ import {
 import { ProjectName } from "./ProjectName";
 import { ChecksProvider } from "../shell/checks";
 import { JobsBar, JobsProvider } from "../shell/jobs";
-import { MessageConsole } from "../shell/messageConsole";
-import { PINNED_LAYERS, type PinnedLayer, PinnedLayersContext } from "../map/pinnedLayers";
-import { PinnedLayers, pinnableLayers, type ProjectContent } from "./PinnedLayers";
+import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
+import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
+import { LayerStackContext } from "../map/layerStackContext";
+import { PinnedLayers, PINNABLE, projectElements, type ProjectContent } from "./PinnedLayers";
 import { ImportsWatcher } from "../features/geodata/ImportsWatcher";
-import { COMMENT_KIND, ChecksMenu } from "../shell/ChecksMenu";
+import { RunsWatcher } from "../projects/RunsWatcher";
+import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
+import { OtherProjectLayers } from "./OtherProjectLayers";
+import { useOtherProjectRows } from "./OtherProjectsPanel";
+import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
+import { HelperLayers, helperLegends } from "./HelperLayers";
+import { FleetLayer } from "./FleetLayer";
 import type { CoreTab, Tab } from "../shell/route";
 import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
@@ -135,9 +136,12 @@ import {
   withCountryDrivingSide,
   switchChoiceFrom,
   vehiclesOffFrom,
+  helperColorsFrom,
 } from "./preferences";
 import { VehiclesOffContext } from "./projectVehicles";
 import { EMPTY_FLEET, fleetFrom, type FleetDoc } from "../features/fleet/model";
+import { pickLineDepot } from "../features/depots/fleetHomes";
+import { loadDepotEngine } from "../features/depots/engine";
 import { setOwnVehicles } from "../features/fleet/registry";
 import type { DelayShares } from "../features/street-lines/types";
 import { drawnBox } from "../features/area/drawnBox";
@@ -178,6 +182,10 @@ const JourneyPlanner = lazyNamed(
   "JourneyPlanner",
 );
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
+const StreetLayoutLayer = lazyNamed(
+  () => import("../features/street-layout/StreetLayoutLayer"),
+  "StreetLayoutLayer",
+);
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
 
@@ -197,7 +205,6 @@ const tabIcon = (x: Tab): IconFn =>
   TAB_ICONS[x as CoreTab] ?? VIEW_ICONS[PLUGIN_TABS.find((p) => p.id === x)?.view ?? ""] ?? LayersIcon;
 /** Tabs drawn over the map; the others are full pages. The plugins' tabs all use the map. */
 const MAP_TABS: readonly Tab[] = ["simulator", "create", "gis", ...PLUGIN_TABS.map((x) => x.id)];
-const NO_PINS: readonly PinnedLayer[] = [];
 const NO_SETUPS: StreetSetup[] = [];
 const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
@@ -240,6 +247,9 @@ const ECONOMY = economyApi();
  * Tables holds the network and cost tables; the other tabs are placeholders
  * until their tools exist.
  */
+/** The street line tool's list of lines, opened with "Suggest lines" (also in a project without lines). */
+const SUGGEST_LINES = -1;
+
 export function Workspace({
   api,
   projectId,
@@ -255,8 +265,8 @@ export function Workspace({
   existingRailways = false,
   userId = null,
   onRefreshSession,
-  pinnedLayers = NO_PINS,
-  onPinnedLayers,
+  layerStack,
+  onLayerStack,
 }: {
   api: ProjectsApi;
   projectId: string;
@@ -277,9 +287,9 @@ export function Workspace({
   userId?: string | null;
   /** Load the session again (a fresh CSRF token), before saving again after a refused save. */
   onRefreshSession?: () => void;
-  /** The project layers this person keeps shown on every map tab (saved in their account). */
-  pinnedLayers?: readonly PinnedLayer[];
-  onPinnedLayers?: (layers: PinnedLayer[]) => void;
+  /** This person's map layer list for the project (saved in their account; older accounts may hold a name list). */
+  layerStack?: LayerStack | string[];
+  onLayerStack?: (stack: LayerStack) => void;
 }) {
   const { t, language } = useI18n();
   const [project, setProject] = useState<Project | null>(null);
@@ -335,6 +345,8 @@ export function Workspace({
   // a count of switches so the tool opens afresh on the right line after a switch or a delete.
   const [streetIndex, setStreetIndex] = useState<number | null>(null);
   const [streetSwitch, setStreetSwitch] = useState(0);
+  // The switch whose line still has to bring the map onto it (-1: none).
+  const [framePick, setFramePick] = useState(-1);
   // On-demand zones from the service zone kit, for the journey planner.
   const [demandZones, setDemandZones] = useState<Record<string, DemandZone | null>>({});
   // The track topology last built in the railway tool, so street lines wait at its level crossings.
@@ -665,6 +677,8 @@ export function Workspace({
         }
       : undefined;
   const resultsStale = calculated.stale || others.stale;
+  // The render before the effect above adopts the change made while nothing is drawn: no warning in the console.
+  const othersAdopting = others.ready && others.stale && nothingDrawn && othersFresh.current;
   const inputsAtOpen = useRef<{ project: string; railway: Network | null; others: CalculatedOthers } | null>(
     null,
   );
@@ -739,6 +753,10 @@ export function Workspace({
     },
     [projectId, onOpenProject],
   );
+  // The new comments for the console's Comments tab (App settings), where comments can be followed.
+  const consoleComments = noticesApi
+    ? { notices, onOpenNotice: openNotice, objectLabel: noticeLabel }
+    : undefined;
   // While an object's comments are open, its new comments count as read.
   const { comments: noticeList, markRead } = notices;
   useEffect(() => {
@@ -797,6 +815,20 @@ export function Workspace({
   // every tool: set them before the tools render, and leave the catalogue alone when the project closes.
   const fleetRaw = drawings.doc<FleetDoc>("fleet");
   const fleet = useMemo(() => (fleetRaw ? fleetFrom(fleetRaw) : EMPTY_FLEET), [fleetRaw]);
+  // The depot step for a street line with "Auto": every other line and the Fleet as saved.
+  const pickDepot = useCallback(
+    async (line: SavedStreetLine, index: number) =>
+      pickLineDepot(
+        { ...line, routedWith: "" } as SavedStreetLine,
+        index,
+        streetLines?.lines ?? [],
+        depotsDoc?.depots ?? NO_DEPOTS,
+        fleetRaw ? fleet : null,
+        preferences?.values,
+        (await loadDepotEngine()).assignFleet,
+      ),
+    [streetLines, depotsDoc, fleetRaw, fleet, preferences],
+  );
   setOwnVehicles(fleet.vehicles);
   useEffect(() => () => setOwnVehicles([]), []);
   const offList = useByValue((p) => [...vehiclesOffFrom(p)], preferences);
@@ -817,7 +849,7 @@ export function Workspace({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- moved once, when the drawings have loaded
   }, [drawings.loaded, editable, projectId]);
   const savedStreet = streetLines?.lines ?? NO_STREET_LINES;
-  // The project layers kept shown on every map tab (Map layers → Always show), from the person's account.
+  // The project's things drawn on every map tab, as the person's map layer list (Map layers) switches them.
   const pinContent = useMemo<ProjectContent>(
     () => ({
       railway,
@@ -827,26 +859,36 @@ export function Workspace({
       setups,
       junctions: junctionSetups,
       regions,
+      depots: depotsDoc?.depots ?? NO_DEPOTS,
     }),
-    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions],
+    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc],
   );
-  const pinKey = pinnedLayers.join();
+  const stack = useMemo(() => asLayerStack(layerStack), [layerStack]);
+  const elements = useMemo(() => projectElements(pinContent), [pinContent]);
   const pinned = useMemo(
-    () => new Set<PinnedLayer>(pinKey ? (pinKey.split(",") as PinnedLayer[]) : []),
-    [pinKey],
+    () => new Set(PINNABLE.filter((e) => elements.includes(e) && isOn(stack, `element:${e}`))),
+    [elements, stack],
   );
-  const pinAvailable = useMemo(() => pinnableLayers(pinContent), [pinContent]);
-  const pinState = useMemo(
+  const helperColors = useMemo(() => helperColorsFrom(preferences), [preferences]);
+  const legends = useMemo(() => helperLegends(t, helperColors), [t, helperColors]);
+  const checkBuildings = useMemo(
     () =>
-      project && onPinnedLayers
-        ? {
-            available: pinAvailable,
-            pinned,
-            onChange: (next: ReadonlySet<PinnedLayer>) =>
-              onPinnedLayers(PINNED_LAYERS.filter((x) => next.has(x))),
-          }
+      typeof api.buildingClashes === "function"
+        ? (body: { items: ClashItem[] }) => api.buildingClashes(projectId, body)
         : null,
-    [project, onPinnedLayers, pinAvailable, pinned],
+    [api, projectId],
+  );
+  // Other projects shown as read-only layers (#319), saved with the project for all its members.
+  const otherProjects = drawings.doc<OtherProjectsDoc>("other-projects");
+  const otherRows = useOtherProjectRows({
+    api,
+    projectId,
+    doc: otherProjects,
+    onDoc: editable && drawings.loaded ? (d) => drawings.set("other-projects", d) : undefined,
+  });
+  const stackState = useMemo(
+    () => (project && onLayerStack ? { stack, onStack: onLayerStack, elements, projects: otherRows } : null),
+    [project, onLayerStack, stack, elements, otherRows],
   );
   // Street lines saved before lines had ids get one, so their comments stay with them, and before lines had
   // colours a colour of their own, so lines of one mode can be told apart (Owners and Editors save).
@@ -860,10 +902,19 @@ export function Workspace({
   }, [drawings.loaded, editable, streetLines]);
   // No line is open until one is picked, so its settings only show for it; a project without lines starts a new one.
   const editedStreet: number | null =
-    streetIndex === null ? (savedStreet.length === 0 ? 0 : null) : Math.min(streetIndex, savedStreet.length);
+    streetIndex === SUGGEST_LINES
+      ? null
+      : streetIndex === null
+        ? savedStreet.length === 0
+          ? 0
+          : null
+        : Math.min(streetIndex, savedStreet.length);
   const switchStreet = (i: number | null) => {
     setStreetIndex(i);
     setStreetSwitch((n) => n + 1);
+    // A line the planner opens brings the map onto it once; opened again on a tab or tool switch, it keeps
+    // the map where it is.
+    setFramePick(i === null ? -1 : streetSwitch + 1);
     setLine(null);
   };
   const saveStreet = (l: SavedStreetLine) => {
@@ -887,6 +938,9 @@ export function Workspace({
     } else if (source === "rail" || source === "depots" || PLUGIN_TOOLS.some((x) => x.id === source))
       setBuild(source);
   };
+  // Lines accepted from "Suggest lines" join the project's lines; the list stays open on the suggestions.
+  const addStreetLines = (added: SavedStreetLine[]) =>
+    drawings.set("street-lines", { lines: [...savedStreet, ...added] } satisfies StreetLinesDoc);
   const deleteStreet = (i: number) => {
     drawings.set("street-lines", { lines: savedStreet.filter((_, k) => k !== i) } satisfies StreetLinesDoc);
     switchStreet(null);
@@ -1068,7 +1122,6 @@ export function Workspace({
               </>
             )}
             <PeopleBar people={people} projectId={projectId} place={peerPlace} />
-            <ChecksMenu notices={notices} onOpenNotice={openNotice} objectLabel={noticeLabel} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
           </>
@@ -1238,63 +1291,59 @@ export function Workspace({
   const body = (
     <div className="flex h-full flex-col overflow-clip">
       {top}
+      {/* These notices are lines in the message console, with their buttons. */}
       {drawings.clash && (
-        <div
-          role="alert"
-          className="flex flex-wrap items-center gap-3 border-b border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-950"
-        >
-          <p className="min-w-48 flex-1">
-            {t("save.conflict", {
-              who: drawings.clash.by ?? t("save.someone"),
-              drawing: t(`drawing.${drawings.clash.kind}` as MessageKey),
-            })}
-          </p>
-          <button type="button" className="btn min-h-10" onClick={drawings.keepMine}>
-            {t("save.keepMine")}
-          </button>
-          <button type="button" className="btn btn-pri min-h-10" onClick={drawings.takeTheirs}>
-            {t("save.takeTheirs")}
-          </button>
-        </div>
+        <ConsoleNotice
+          id="project.clash"
+          kind="warning"
+          source={t("tab.label")}
+          text={t("save.conflict", {
+            who: drawings.clash.by ?? t("save.someone"),
+            drawing: t(`drawing.${drawings.clash.kind}` as MessageKey),
+          })}
+          actions={[
+            { label: t("save.keepMine"), run: drawings.keepMine },
+            { label: t("save.takeTheirs"), run: drawings.takeTheirs, primary: true },
+          ]}
+        />
       )}
       {drawings.loadError && (
-        <div
-          role="alert"
-          className="flex flex-wrap items-center gap-3 border-b border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-900"
-        >
-          <p className="min-w-48 flex-1">{t("save.loadFailed", { error: drawings.loadError })}</p>
-          <button type="button" className="btn min-h-10" onClick={drawings.reload}>
-            {t("save.retry")}
-          </button>
-        </div>
+        <ConsoleNotice
+          id="project.loadError"
+          kind="error"
+          source={t("tab.label")}
+          text={t("save.loadFailed", { error: drawings.loadError })}
+          actions={[{ label: t("save.retry"), run: drawings.reload }]}
+        />
       )}
       {liveNote && (
-        <div
-          role="status"
-          className="flex flex-wrap items-center gap-3 border-b border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-950"
-        >
-          <p className="min-w-48 flex-1">
-            {t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
-              tiles: liveData.tiles,
-              heights: liveData.heights,
-            })}
-          </p>
-          {tab !== "gis" && (
-            <button type="button" className="btn min-h-10" onClick={() => onTab("gis")}>
-              {t(liveData.noImport ? "data.startImport" : "data.extendImport")}
-            </button>
-          )}
-          <button type="button" className="btn btn-ghost min-h-10" onClick={hideLiveNote}>
-            {t("data.hideLive")}
-          </button>
-        </div>
+        <ConsoleNotice
+          id="project.liveData"
+          kind="suggestion"
+          source={t("tab.gis")}
+          text={t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
+            tiles: liveData.tiles,
+            heights: liveData.heights,
+          })}
+          actions={[
+            ...(tab !== "gis"
+              ? [
+                  {
+                    label: t(liveData.noImport ? "data.startImport" : "data.extendImport"),
+                    run: () => onTab("gis"),
+                  },
+                ]
+              : []),
+            { label: t("data.hideLive"), run: hideLiveNote },
+          ]}
+        />
       )}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
         <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${onMap ? "" : "hidden"}`}>
           <div className="relative min-h-0 flex-1">
-            <PinnedLayersContext.Provider value={pinState}>
-              <MapView onReady={setMap} />
-            </PinnedLayersContext.Provider>
+            <LayerStackContext.Provider value={stackState}>
+              <MapView onReady={setMap} legends={legends} />
+            </LayerStackContext.Provider>
             {project && live.connected && <PeerOutlines map={map} peers={live.peers} nameOf={peerName} />}
             {project && live.connected && (
               <ShareWhere
@@ -1314,12 +1363,55 @@ export function Workspace({
                 selected={tab === "create" ? selected : null}
               />
             )}
+            {project && drawings.loaded && onMap && (
+              <FleetLayer
+                map={map}
+                visible={isOn(stack, "element:vehicles") && tab !== "simulator"}
+                depots={depotsDoc?.depots ?? NO_DEPOTS}
+                streetLines={savedStreet}
+                fleet={fleetRaw ? fleet : null}
+                prefs={preferences?.values}
+                railway={railway}
+              />
+            )}
             {project && drawings.loaded && pinned.size > 0 && (
               <PinnedLayers map={map} pinned={pinned} content={pinContent} />
             )}
+            {project && drawings.loaded && onMap && (
+              <HelperLayers
+                map={map}
+                buildings={isOn(stack, "helper:buildings")}
+                streets={isOn(stack, "helper:streets")}
+                railway={railway}
+                streetLines={savedStreet}
+                colors={helperColors}
+                checkBuildings={checkBuildings}
+              />
+            )}
+            {/* The street layout (streets, lanes, junctions, bridges, tunnels), the same on every map tab and
+              read-only: the GIS tab's street setup tool draws it itself, with its editing tools on top. */}
+            {project && drawings.loaded && onMap && !(tab === "gis" && gis === "streets") && (
+              <Suspense fallback={null}>
+                <StreetLayoutLayer
+                  map={map}
+                  setups={setups}
+                  junctions={junctionSetups}
+                  trafficSide={streetRules.traffic_side}
+                />
+              </Suspense>
+            )}
+            {/* Other projects picked in Map layers, read-only, from the snapshot saved with this project. */}
+            {project && drawings.loaded && onMap && (otherProjects?.layers.length ?? 0) > 0 && (
+              <OtherProjectLayers
+                map={map}
+                layers={otherProjects!.layers}
+                isOn={(id) => isOn(stack, `project:${id}`)}
+              />
+            )}
             {/* The drawn network (track, stations, platforms, street lines and stops, depots) stays in view on
-              every map tab: faded under the tool in use on Create, and as the backdrop on GIS and Simulator. */}
-            {project && drawings.loaded && (tab === "create" || tab === "gis" || tab === "simulator") && (
+              every map tab: faded under the tool in use on Create, and as the backdrop elsewhere. Each kind of
+              thing is switched on or off in Map layers. */}
+            {project && drawings.loaded && onMap && (
               <OtherModesLayer
                 map={map}
                 active={
@@ -1328,7 +1420,12 @@ export function Workspace({
                     : null
                 }
                 railway={railway}
-                streetLines={savedStreet}
+                // The line open in the street tool draws its own stops (its handles).
+                streetLines={
+                  tab === "create" && editable && chosen === "street" && editedStreet !== null
+                    ? otherStreet
+                    : savedStreet
+                }
                 depots={depotsDoc?.depots ?? NO_DEPOTS}
                 pluginLines={pluginSaved}
               />
@@ -1349,13 +1446,23 @@ export function Workspace({
                 delays={delays}
                 streetRules={streetRules}
                 savedStreet={savedStreet}
+                suggestStreet={
+                  editable
+                    ? { preferences, demandRuns, area: areaView?.polygons, onAdd: addStreetLines }
+                    : undefined
+                }
+                suggestFirst={streetIndex === SUGGEST_LINES}
+                openSuggest={() => switchStreet(SUGGEST_LINES)}
                 editedStreet={editedStreet}
                 streetSwitch={streetSwitch}
+                frameStreet={framePick === streetSwitch}
+                onStreetFramed={() => setFramePick(-1)}
                 switchStreet={switchStreet}
                 setLine={setLine}
                 saveStreet={saveStreet}
                 deleteStreet={deleteStreet}
                 otherStreet={otherStreet}
+                pickDepot={pickDepot}
                 railTopology={railTopology}
                 setRailTopology={setRailTopology}
                 depotsDoc={depotsDoc}
@@ -1454,17 +1561,17 @@ export function Workspace({
                 />
               </Suspense>
             )}
-            {convertError && tab === "simulator" && (
-              <p
-                role="alert"
-                className="absolute top-2 left-1/2 z-30 -translate-x-1/2 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-sm text-red-900"
-              >
-                {convertError}
-              </p>
+            {convertError && (
+              <ConsoleNotice
+                id="project.convertError"
+                kind="error"
+                source={t("tab.simulator")}
+                text={convertError}
+              />
             )}
           </div>
           {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
-          <MessageConsole />
+          {onMap && <MessageConsole comments={consoleComments} />}
         </div>
 
         {!onMap && project && tab === "preferences" && (
@@ -1497,6 +1604,7 @@ export function Workspace({
                         railway={calculated.doc}
                         streetLines={streetLines}
                         pluginLines={pluginLineList}
+                        pluginTools={pluginSaved}
                         prefs={preferences?.values}
                         doc={drawings.doc<SchematicDoc>("schematic")}
                         projectName={project.name}
@@ -1526,6 +1634,7 @@ export function Workspace({
                       railway={calculated.doc}
                       streetLines={calcStreetLines}
                       pluginLines={calcPluginLineList}
+                      pluginTools={calcPluginSaved}
                       prefs={calcPreferences?.values}
                       doc={drawings.doc<SchematicDoc>("schematic")}
                       onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
@@ -1666,6 +1775,7 @@ export function Workspace({
                   benefitsDoc={benefitsDoc}
                   roadRuns={roadRuns}
                   depotsDoc={depotsDoc}
+                  fleet={drawings.loaded ? fleet : null}
                   setups={setups}
                   junctionSetups={junctionSetups}
                   calendarRuns={calendarRuns}
@@ -1721,15 +1831,25 @@ export function Workspace({
                   results={results}
                   pluginSaved={pluginSaved}
                   roadRuns={roadRuns}
+                  networkTimetable={networkTimetable}
+                  benefitsApi={benefitsApiOfProject}
                 />
               )}
             </div>
           </aside>
         )}
       </main>
-      {resultsStale && !calcBusy && tab !== "schematic" && tab !== "tables" && (
-        <OutOfDateBar onRecalculate={startCalculation} />
+      {(calculated.stale || (others.stale && !othersAdopting)) && !calcBusy && (
+        <ConsoleNotice
+          id="project.resultsStale"
+          kind="warning"
+          source={t("console.source.results")}
+          text={t("results.staleBar")}
+          actions={[{ label: t("results.recalculate"), run: startCalculation, primary: true }]}
+        />
       )}
+      {/* On the tabs without a map, the message console sits at the bottom of the page. */}
+      {!onMap && <MessageConsole comments={consoleComments} />}
       <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}
@@ -1764,6 +1884,7 @@ export function Workspace({
                 {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
                 <CalcJob projectId={projectId} />
                 {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
+                {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
                 {project && !STATIC_VIEWER && (
                   <ClimateKeeper
                     place={climateAt}

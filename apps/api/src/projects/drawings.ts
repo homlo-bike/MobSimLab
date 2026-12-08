@@ -43,12 +43,20 @@ const gtfsNetwork = z.looseObject({
 
 const streetSetups = z.array(z.looseObject({ way: z.number().int() })).max(50000);
 
-/** GIS tab junction setups: traffic lights given to or taken from a junction (its OSM nodes). */
+/**
+ * GIS tab junction setups (by OSM nodes): traffic lights given or taken away (`signals`, also in setups saved
+ * before controls), the control (lights, two-way stop, all-way stop, none), a two-way stop's main road, and
+ * priority crossings.
+ */
 const junctionSetups = z
   .array(
     z.object({
       nodes: z.array(z.number().int()).min(1).max(50),
-      signals: z.boolean(),
+      signals: z.boolean().optional(),
+      control: z.enum(["signals", "two_way_stop", "all_way_stop", "none"]).optional(),
+      main: z.array(z.number().int()).max(50).optional(),
+      priority_crossings: z.boolean().optional(),
+      pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
       lonlat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
       /** Its streets' names, for the list (kept: an unknown key would be dropped). */
       name: z.string().max(300).optional(),
@@ -240,6 +248,23 @@ const demand = z.looseObject({
     .record(z.string().max(64), zoneValues)
     .refine((v) => Object.keys(v).length <= 3000, "at most 3000 zones")
     .optional(),
+  /** Destinations uploaded for access to opportunities (#287): categories and `[lon, lat, category, count]`. */
+  destinations: z
+    .looseObject({
+      name: z.string().max(200),
+      kinds: z.array(z.string().max(60)).max(12),
+      points: z
+        .array(
+          z.tuple([
+            z.number().finite(),
+            z.number().finite(),
+            z.number().int().min(0).max(11),
+            z.number().finite().min(0),
+          ]),
+        )
+        .max(10000),
+    })
+    .optional(),
 });
 
 /** Cargo bike tab (plugins/cargo-bike): start point, destination and the values the project changed. */
@@ -370,6 +395,45 @@ const appraisal = z.looseObject({
     .optional(),
 });
 
+/**
+ * Other projects shown as read-only map layers (#319): each layer names the project it was taken from, which
+ * of its elements show, and a snapshot of them as GeoJSON features, taken by a member who could view that
+ * project and kept until someone refreshes it.
+ */
+const SNAPSHOT_GEOMETRIES = ["Point", "LineString", "MultiLineString", "Polygon"] as const;
+const snapshotFeatures = z
+  .array(
+    z.looseObject({
+      type: z.literal("Feature"),
+      properties: z.looseObject({}),
+      geometry: z.looseObject({ type: z.enum(SNAPSHOT_GEOMETRIES), coordinates: z.array(z.unknown()) }),
+    }),
+  )
+  .max(50000);
+const otherProjects = z.looseObject({
+  layers: z
+    .array(
+      z.looseObject({
+        projectId: z.uuid(),
+        name: z.string().max(200),
+        show: z.looseObject({
+          lines: z.boolean(),
+          stops: z.boolean(),
+          depots: z.boolean(),
+          tracks: z.boolean(),
+        }),
+        takenAt: z.string().max(40),
+        snapshot: z.looseObject({
+          lines: snapshotFeatures,
+          stops: snapshotFeatures,
+          depots: snapshotFeatures,
+          tracks: snapshotFeatures,
+        }),
+      }),
+    )
+    .max(10),
+});
+
 /** Drawing kinds with their document outline and current schema version. */
 export const DRAWING_KINDS = {
   /** The street line tool (ADR-0029): bus, BRT, trolleybus and intercity bus lines. */
@@ -378,7 +442,7 @@ export const DRAWING_KINDS = {
   railway: { schema: railway, schemaVersion: 1 },
   /** GIS tab street setups: lanes, bus and bike lanes, separation and tram share per OSM way. */
   "street-setups": { schema: streetSetups, schemaVersion: 1 },
-  /** GIS tab junction setups: traffic lights per junction, where the planner overrides OSM. */
+  /** GIS tab junction setups: traffic control per junction, where the planner overrides OSM. */
   "junction-setups": { schema: junctionSetups, schemaVersion: 1 },
   /** The trains of the railway tool's service lines as last published, for the journey planner. */
   "rail-timetable": { schema: railTimetable, schemaVersion: 1 },
@@ -410,6 +474,8 @@ export const DRAWING_KINDS = {
   fares: { schema: fares, schemaVersion: 1 },
   /** Appraisal (ADR-0045): the planner's own multi-criteria criteria, weights and scores. */
   appraisal: { schema: appraisal, schemaVersion: 1 },
+  /** Other projects shown as read-only map layers, each with a snapshot of its network (#319). */
+  "other-projects": { schema: otherProjects, schemaVersion: 1 },
 } as const satisfies Record<string, { schema: z.ZodType; schemaVersion: number }>;
 
 export type DrawingKind = keyof typeof DRAWING_KINDS;

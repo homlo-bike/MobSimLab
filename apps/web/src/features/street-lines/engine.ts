@@ -1,3 +1,4 @@
+import { startEngine } from "../../shell/serverWorker";
 import { tNow } from "../../i18n/i18n";
 import type { StreetInfo, StreetInfoLoader } from "../street-setup/types";
 import type {
@@ -60,6 +61,7 @@ export const loadWasmEngine: EngineLoader = async () => {
     switchSide: (id) => v(ed.switch_side(id)),
     sideCost: (id) => ed.side_cost(id),
     setName: (id, name) => v(ed.set_name(id, name)),
+    setDesign: (id, design) => v(ed.set_design(id, design)),
     setDepot: ([lon, lat]) => v(ed.set_depot(lon, lat)),
     clearDepot: () => v(ed.clear_depot()),
     setDepotGates: (exits, entrances) =>
@@ -69,6 +71,8 @@ export const loadWasmEngine: EngineLoader = async () => {
     setLevelCrossings: (topology, closures) => v(ed.set_level_crossings(topology, closures)),
     setStreetSetups: (s) => v(ed.set_street_setups(JSON.stringify(s))),
     setDelayShares: (d) => v(ed.set_delay_shares(JSON.stringify(d))),
+    setJunctions: (j) => v(ed.set_junctions(JSON.stringify(j))),
+    setJunctionWaits: (w) => v(ed.set_junction_waits(JSON.stringify(w))),
     usableRoads: () => JSON.parse(ed.usable_roads()),
     defaultProfile: (mode: Mode) => JSON.parse(wasm.StreetLineEditor.default_profile(mode)) as VehicleProfile,
     defaultRules: () => JSON.parse(wasm.StreetLineEditor.default_rules()) as RoutingRules,
@@ -129,7 +133,8 @@ export async function fetchMainTiles(): Promise<CorridorTiles> {
 export const loadWalkEngine: WalkEngineLoader = async () => {
   if (canRunAway()) {
     const away = awayCalls(
-      new Worker(new URL("./walk.worker.ts", import.meta.url), { type: "module" }),
+      // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+      startEngine("walk", () => new Worker(new URL("./walk.worker.ts", import.meta.url), { type: "module" })),
       "the walk analysis stopped",
     );
     const json = async <T>(method: string, ...args: unknown[]) =>

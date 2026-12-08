@@ -624,6 +624,21 @@ export class StreetNetworkService {
   }
 
   /**
+   * Purpose: the streets of the project's import inside a box as OSM XML, for the street layout's street lines from
+   * zoom 13 to 16 on every map tab; null when the import does not hold the whole box (the street tiles are read).
+   * Inputs: `[west, south, east, north]`, already checked by the controller.
+   */
+  async streetOverview(b: Bbox, projectId?: string): Promise<string | null> {
+    if (!projectId || !this.imported) return null;
+    const key = `${projectId}:street-overview/${b.join(",")}`;
+    const hit = this.cache.get(key);
+    if (hit !== undefined) return hit;
+    const xml = await this.imported.roadOverview(projectId, b);
+    if (xml !== null) this.remember(key, xml);
+    return xml;
+  }
+
+  /**
    * Purpose: the bridges and locks inside a box as JSON `WaterCrossings` (water-crossings.ts), for the ferry
    * route checks. Inputs: `[west, south, east, north]`, already checked and rounded by the controller.
    * Side effects: may call Overpass.

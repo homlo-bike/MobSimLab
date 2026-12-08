@@ -110,6 +110,7 @@ export const depotsBn = {
   "depot.fit.size": "এই গাড়ির জন্য কোনো স্লট মানানসই নয়",
   "depot.line.depot": "ডিপো",
   "depot.line.none": "কোনো ডিপো নেই",
+  "depot.line.auto": "স্বয়ংক্রিয় (নিকটতম ডিপো)",
   "depot.line.gone": "এই লাইনের ডিপো মুছে ফেলা হয়েছে।",
   "depot.line.noDepots": "এখনো কোনো ডিপো নেই। ডিপো টুলে একটি আঁকুন।",
 } satisfies DepotsMessages;

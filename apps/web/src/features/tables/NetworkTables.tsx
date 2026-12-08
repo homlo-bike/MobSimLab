@@ -31,9 +31,15 @@ import {
 } from "./quantities";
 import { type HeightsFetcher, useRailBuild } from "./railBuild";
 import { TablePart } from "./sections";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   railway: Network | null;
+  /**
+   * Nothing was worked out from the drawings yet (the planner has not pressed Calculate): the notice above the
+   * tables says so, so the tables do not say there is nothing to measure (B105).
+   */
+  notCalculated?: boolean;
   streetLines: StreetLinesDoc | null;
   /** The plugin tools' lines by line key (the cable cars and ferries are listed). */
   pluginLines?: Readonly<Record<string, SavedPluginLine>>;
@@ -81,6 +87,7 @@ export function NetworkTables({
   loadRail,
   loadEnergy,
   fetchHeights,
+  notCalculated = false,
 }: Props) {
   const { t } = useI18n();
   const engineText = useEngineText();
@@ -123,16 +130,16 @@ export function NetworkTables({
 
   return (
     <div>
-      {error && (
-        <p role="alert" className="mt-3 text-sm text-red-700">
-          {t("tbl.railwayUnreadable", { error })}
-        </p>
-      )}
+      <ConsoleLine
+        kind="error"
+        source={t("tab.tables")}
+        text={error ? t("tbl.railwayUnreadable", { error }) : null}
+      />
       {waiting ? (
         <p role="status" className="mt-6 text-slate-500">
           {t("net.measuring")}
         </p>
-      ) : empty ? (
+      ) : empty && notCalculated ? null : empty ? (
         <section aria-labelledby="summary-title" className="mt-6">
           <h2 id="summary-title" className="text-xl font-semibold tracking-tight">
             {t("net.summary")}
@@ -483,7 +490,8 @@ type FactKey =
   | "fleet"
   | "places"
   | "capacity"
-  | "riders";
+  | "riders"
+  | "productivity";
 
 /** Purpose: the service and fleet of each line, sortable by any column. */
 function ServiceAndFleet({ facts, riders }: { facts: LineFact[]; riders: Record<string, Triple> | null }) {
@@ -492,6 +500,11 @@ function ServiceAndFleet({ facts, riders }: { facts: LineFact[]; riders: Record<
   const km = kmIn(t);
   const min = (v: number) => t("tbl.u.min", { v: fmtQty(v) });
   const [sort, setSort] = useState<Sort<FactKey>>(null);
+  // Riders per vehicle-hour: medium weekday riders over the weekday vehicle- or train-hours (null without either).
+  const perHour = (f: LineFact) => {
+    const r = riders?.[f.id]?.[1];
+    return r !== undefined && f.hoursPerWeekday > 0 ? r / f.hoursPerWeekday : null;
+  };
   const rows = sorted(facts, sort, (f, k) => {
     switch (k) {
       case "name":
@@ -516,6 +529,8 @@ function ServiceAndFleet({ facts, riders }: { facts: LineFact[]; riders: Record<
         return f.capacityPerHour;
       case "riders":
         return riders?.[f.id]?.[1] ?? -1;
+      case "productivity":
+        return perHour(f) ?? -1;
     }
   });
   const H = (label: string, k: FactKey, right = true) => (
@@ -537,7 +552,7 @@ function ServiceAndFleet({ facts, riders }: { facts: LineFact[]; riders: Record<
       ) : (
         <section className={card} aria-label={t("net.serviceAria")}>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[55rem] text-sm">
+            <table className="w-full min-w-[60rem] text-sm">
               <thead>
                 <tr className="border-b border-slate-200">
                   {H(t("tbl.line"), "name", false)}
@@ -551,6 +566,7 @@ function ServiceAndFleet({ facts, riders }: { facts: LineFact[]; riders: Record<
                   {H(t("net.places"), "places")}
                   {H(t("net.capacity"), "capacity")}
                   {H(t("net.ridersDay"), "riders")}
+                  {H(t("net.ridersPerVehicleHour"), "productivity")}
                 </tr>
               </thead>
               <tbody>
@@ -636,10 +652,11 @@ function ServiceAndFleet({ facts, riders }: { facts: LineFact[]; riders: Record<
                           dash
                         )}
                       </td>
+                      <td className={num}>{perHour(f) === null ? dash : fmtQty(perHour(f)!)}</td>
                     </tr>
                     {f.problem && (
                       <tr className="border-b border-slate-100">
-                        <td colSpan={11} className="px-2 pb-2 text-xs text-amber-800">
+                        <td colSpan={12} className="px-2 pb-2 text-xs text-amber-800">
                           {t("net.noFigures", { problem: f.problem })}
                         </td>
                       </tr>
@@ -656,6 +673,7 @@ function ServiceAndFleet({ facts, riders }: { facts: LineFact[]; riders: Record<
               {t("net.note.riders")}
               {riders ? "" : ` ${t("net.note.ridersWaiting")}`}
             </li>
+            <li>{t("net.note.productivity")}</li>
             {assumedPlaces && <li>{t("net.note.places")}</li>}
           </ul>
         </section>

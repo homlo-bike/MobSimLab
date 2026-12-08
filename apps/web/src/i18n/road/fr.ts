@@ -60,6 +60,8 @@ export const roadFr = {
   "road.kpi.energy": "Énergie",
   "road.kpi.lowest": "Charge de batterie la plus basse",
   "road.kpi.ranOut": "Batterie épuisée",
+  "road.kpi.dwell": "Arrêt aux stations, de la ligne / moyen",
+  "road.kpi.longestDwell": "Arrêt le plus long",
   "road.events": "Événements",
   "road.event.gridlock": "{line}, véhicule {n} : bloqué 5 minutes à {time}",
   "road.event.energy_out": "{line}, véhicule {n} : batterie épuisée à {time}",
@@ -130,7 +132,13 @@ export const roadFr = {
     "Ce calcul a été enregistré avant l'enregistrement des horaires de service : ses véhicules gardent la couleur de leur ligne. Relancez-le pour les voir selon leur ponctualité.",
   "road.step.streets": "Chargement des rues : {done} tuiles de carte sur {of}…",
   "road.note.junctionSetup": "Carrefours : {on} carrefours équipés de feux, {off} sans",
+  "road.note.stopSigns":
+    "Panneaux stop : {planner} carrefours réglés en stop sur deux ou toutes les branches, {osm} comme dans OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Passages prioritaires : {junctions} carrefours où voitures et bus cèdent le passage à {people} piétons par heure",
   "road.note.gateOffStreet": "Dépôt {depot} : une entrée n’est pas près d’une rue qu’un bus peut emprunter",
+  "road.note.flatGround":
+    "Les altitudes du terrain n'ont pas été chargées, les rues sont donc plates dans ce calcul : la consommation de batterie ne tient pas compte des montées et descentes.",
   "road.note.noOsmSignals":
     "OpenStreetMap n’indique aucun feu sur ces rues ; tous les carrefours fonctionnent donc sans feux et les rues secondaires attendent des créneaux dans le trafic des axes principaux. Équipez les principaux carrefours de feux dans SIG › Rues.",
   "road.note.lineCannotRun": "{line} ne peut pas circuler : {why}",

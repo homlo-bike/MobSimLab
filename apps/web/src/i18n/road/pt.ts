@@ -59,6 +59,8 @@ export const roadPt = {
   "road.kpi.energy": "Energia",
   "road.kpi.lowest": "Carga mínima da bateria",
   "road.kpi.ranOut": "Ficou sem carga",
+  "road.kpi.dwell": "Paragem nas estações, da linha / média",
+  "road.kpi.longestDwell": "Paragem mais longa",
   "road.events": "Eventos",
   "road.event.gridlock": "{line}, veículo {n}: parado 5 minutos às {time}",
   "road.event.energy_out": "{line}, veículo {n}: sem carga às {time}",
@@ -127,8 +129,14 @@ export const roadPt = {
     "Esta simulação foi salva antes de os horários de serviço serem registrados, então seus veículos mantêm a cor da linha. Execute-a de novo para vê-los por pontualidade.",
   "road.step.streets": "A carregar as ruas: {done} de {of} mosaicos do mapa…",
   "road.note.junctionSetup": "Cruzamentos: {on} cruzamentos com semáforos, {off} sem",
+  "road.note.stopSigns":
+    "Placas de pare: {planner} cruzamentos configurados com pare em duas ou todas as vias, {osm} como no OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Passadeiras com prioridade: {junctions} cruzamentos onde carros e autocarros dão passagem a {people} peões por hora",
   "road.note.gateOffStreet":
     "Garagem {depot}: uma entrada não fica junto a uma rua que um autocarro possa usar",
+  "road.note.flatGround":
+    "As alturas do terreno não foram carregadas, por isso as ruas são planas nesta simulação: o consumo de bateria não inclui subidas e descidas.",
   "road.note.noOsmSignals":
     "O OpenStreetMap não regista semáforos nestas ruas, por isso todos os cruzamentos funcionam sem semáforos e as ruas secundárias esperam por intervalos no trânsito das vias principais. Coloque semáforos nos principais cruzamentos em SIG › Ruas.",
   "road.note.lineCannotRun": "{line} não pode circular: {why}",

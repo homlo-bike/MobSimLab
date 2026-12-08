@@ -58,6 +58,8 @@ export const roadAm = {
   "road.kpi.energy": "ኃይል",
   "road.kpi.lowest": "ዝቅተኛው የባትሪ ቻርጅ",
   "road.kpi.ranOut": "ቻርጅ አልቋል",
+  "road.kpi.dwell": "በፌርማታዎች ቆይታ፣ የመስመሩ / አማካይ",
+  "road.kpi.longestDwell": "ረጅሙ ቆይታ",
   "road.events": "ክስተቶች",
   "road.event.gridlock": "{line}፣ ተሽከርካሪ {n}፦ በ{time} ለ5 ደቂቃ ተጣብቋል",
   "road.event.energy_out": "{line}፣ ተሽከርካሪ {n}፦ በ{time} ቻርጅ አልቋል",
@@ -125,7 +127,12 @@ export const roadAm = {
     "ይህ ሩጫ የአገልግሎት ሰዓቶች ከመመዝገባቸው በፊት ተቀምጧል፤ ተሽከርካሪዎቹ የመስመራቸውን ቀለም ይዘዋል። በሰዓት አክባሪነት ለማየት እንደገና ያሂዱት።",
   "road.step.streets": "መንገዶች በመጫን ላይ፦ ከ{of} የካርታ ሰቆች {done}…",
   "road.note.junctionSetup": "የመገናኛ ቅንብር፦ {on} መገናኛዎች የትራፊክ መብራት ተሰጥቷቸዋል፣ {off} ያለ መብራት",
+  "road.note.stopSigns":
+    "የቁም ምልክቶች፦ {planner} መገናኛዎች ባለሁለት ወይም በሁሉም አቅጣጫ ቁም ሆነው ተዘጋጅተዋል፣ {osm} በOpenStreetMap መሠረት",
+  "road.note.priorityCrossings":
+    "ቅድሚያ የሚሰጣቸው መሻገሪያዎች፦ መኪኖችና አውቶቡሶች በሰዓት ለ{people} እግረኞች መንገድ የሚለቁባቸው {junctions} መገናኛዎች",
   "road.note.gateOffStreet": "ዴፖ {depot}፦ አንዱ በር አውቶቡስ ሊጠቀምበት ከሚችል መንገድ አጠገብ አይደለም",
+  "road.note.flatGround": "የመሬት ከፍታዎች አልተጫኑም፣ ስለዚህ በዚህ ሩጫ መንገዶቹ ጠፍጣፋ ናቸው፦ የባትሪ ፍጆታ ዳገትና ቁልቁለትን አያካትትም።",
   "road.note.noOsmSignals":
     "OpenStreetMap በእነዚህ መንገዶች ላይ ምንም የትራፊክ መብራት አያሳይም፤ ስለዚህ ሁሉም መገናኛዎች ያለ መብራት ይሠራሉ፣ ትናንሽ መንገዶችም በዋና መንገዶች ትራፊክ ውስጥ ክፍተት ይጠብቃሉ። በGIS › መንገዶች ለዋና መገናኛዎች የትራፊክ መብራት ይስጡ።",
   "road.note.lineCannotRun": "{line} ሊሠራ አይችልም፦ {why}",

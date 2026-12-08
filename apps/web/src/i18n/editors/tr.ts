@@ -13,7 +13,7 @@ export const editorsTr = {
     "ray açıklığı {gauge} mm · hat eksen aralığı {centres} m · en küçük yarıçap {minRadius} m (önerilen {radius} m) · en büyük eğim {gradient} ‰ · proje hızı {speed} km/sa · peron {platform} m, yükseklik {height} mm · {power}",
   "rail.stations.other": "{count} istasyon",
   "rail.backToNetwork": "Ağa dön",
-  "street.allLines": "Tüm hatlar",
+  "street.finishEditing": "Düzenlemeyi bitir",
   "street.pickLine":
     "Ayarlarını görmek için haritada veya listede bir hat seçin ya da yeni bir hat başlatın.",
   "rail.multi.mixed": "Farklı değerler",
@@ -335,6 +335,15 @@ export const editorsTr = {
     "Başlamak için bir bağlantıya veya haritaya tıklayın, nokta eklemek için tıklayın, bitirmek için bir bağlantıya tıklayın veya çift tıklayın. + / − seviyeyi değiştirir.",
   "rail.hint.turnout":
     "Ayrılma (veya çift hat ayrılması) yerleştirmek ve kolunu çizmek için bir raya tıklayın.",
+  "rail.hint.branch":
+    "Şimdi yeni makasın kolunu çizin: gittiği yere tıklayın, bitirmek için çift tıklayın. Başka bir makas koymak için aynı hatta yeniden tıklayın; Esc makası kolsuz bırakır.",
+  "rail.single.title": "Tek hatlı kesimler",
+  "rail.single.add": "Tek hatlı kesim ekle",
+  "rail.single.from": "başlangıç (m)",
+  "rail.single.to": "bitiş (m)",
+  "rail.single.remove": "Bu kesimi kaldır",
+  "rail.single.hint":
+    "Çift hattın, trenlerin iki yönde kullandığı tek hat olarak yapılan kısmı; örneğin dar bir köprü. Her uçtaki bir makas bağlantısı iki hattı birleştirir; kesim hattın uçlarından bir makas bağlantısı uzunluğu uzak durur.",
   "rail.hint.crossover": "Geçiş makası yerleştirmek için çift hatta tıklayın.",
   "rail.hint.signal": "Sinyal yerleştirmek için bir raya tıklayın. F seçili sinyalin yönünü çevirir.",
   "rail.hint.pan": "Haritayı kaydırmak için sürükleyin.",
@@ -348,8 +357,6 @@ export const editorsTr = {
   "rail.railsFailed": "Bazı mevcut demiryolları yüklenemedi.",
   "rail.crossingsWhereLoaded": "Hemzemin geçitler yalnızca sokakların yüklendiği yerlerde bulunur.",
   "rail.joinsWhereLoaded": "Yeni raylar yalnızca mevcut demiryollarının yüklendiği yerlerde bağlanır.",
-  "rail.existingWhereLoaded":
-    "Mevcut demiryollarına karşı denetimler yalnızca haritanın şimdiye kadar yüklenen kısımlarını kapsar: haritayı kaydırdıkça sayıları değişir.",
   "rail.moveMap": "Yeniden denemek için haritayı kaydırın.",
   "rail.pick.clickStation": "Sefere eklemek için bir istasyona tıklayın.",
   "rail.pick.thisStation": "Bu istasyon",
@@ -406,7 +413,14 @@ export const editorsTr = {
   "street.reliability": "Dakiklik",
   "street.reliabilityFacts": "{mixed} ana caddelerde genel trafikte · {lanes} otobüs şeridinde",
   "street.reliabilityDelay": "zirve seyir süresinde yaklaşık {min} dk trafik gecikmesi",
+  "street.junctionWaits": "Kavşaklar",
+  "street.junctionSignals": "trafik ışıkları: {count}",
+  "street.junctionStops": "DUR levhaları: {count}",
+  "street.junctionAllWay": "her yönden dur kavşakları: {count}",
+  "street.junctionZebras": "yaya geçitleri: {count}",
+  "street.junctionWaitMin": "seyir süresinde yaklaşık {min} dk bekleme",
   "street.inTrafficOn": "{streets} üzerinde trafikte.",
+  "street.directness": "Doğrusallık",
   "street.giveBusLane": "CBS sekmesinde bu caddelere trafikten ayrılmış otobüs şeridi verin.",
   "street.untitled": "Adsız hat",
   "street.mode": "Tür",
@@ -428,6 +442,9 @@ export const editorsTr = {
   "street.deletePoint": "{n}. noktayı sil",
   "street.delete": "Sil",
   "street.sideSwitch": "Tarafı değiştir",
+  "street.stopDesign": "Durak tipi",
+  "street.stopDesign.curbside": "Yol kenarında",
+  "street.stopDesign.bay": "Otobüs cebi",
   "street.sideAdds": "Bu durağa diğer kaldırımdan hizmet vermek {length} ekler.",
   "street.sideSaves": "Bu durağa diğer kaldırımdan hizmet vermek {length} kazandırır.",
   "street.backTo1": "1. noktaya dönüş",
@@ -460,6 +477,10 @@ export const editorsTr = {
   "street.service": "Sefer",
   "street.dwell": "Durak başına bekleme",
   "street.layover": "Son durak başına dönüş",
+  "street.doorChannels": "Kapı akışları (kapılar × yan yana kişi)",
+  "street.fareCollection": "Ücret ödemesi",
+  "street.fare.on_board": "Araçta, ön kapıda",
+  "street.fare.off_board": "Araç dışında, tüm kapılarda",
   "street.showRoads": "Bu aracın kullanabileceği yolları göster",
   "street.greenWire": " (yeşil: havai hat)",
   "street.rulesNote":
@@ -654,16 +675,31 @@ export const editorsTr = {
   "setup.legend.lanes": "Şeritler, {zoom} yakınlaştırmasından itibaren",
   "setup.junction.title": "Kavşak",
   "setup.junction.unnamed": "Adsız kavşak",
-  "setup.junction.osmYes": "OpenStreetMap: trafik ışıkları",
-  "setup.junction.osmNo": "OpenStreetMap: trafik ışığı yok",
-  "setup.junction.lights": "Trafik ışıkları",
   "setup.junction.asOsm": "OpenStreetMap’teki gibi",
-  "setup.junction.yes": "Trafik ışıkları",
-  "setup.junction.no": "Trafik ışığı yok",
+  "setup.junction.controlLabel": "Trafik denetimi",
+  "setup.junction.control.signals": "Trafik ışıkları",
+  "setup.junction.control.two_way_stop": "İki yönlü dur",
+  "setup.junction.control.all_way_stop": "Her yönden dur",
+  "setup.junction.control.none": "Denetim yok",
+  "setup.junction.osm.signals": "OpenStreetMap: trafik ışıkları",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: yan sokaklarda dur levhaları",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: her yönden dur",
+  "setup.junction.osm.none": "OpenStreetMap: trafik ışığı veya dur levhası yok",
+  "setup.junction.osmZebra": "yaya geçidi (zebra)",
+  "setup.junction.mainRoad": "Ana yol",
+  "setup.junction.mainNote":
+    "Ana yol önce geçer; diğer sokaklar DUR levhasında durur. Ana yola eklemek ya da çıkarmak için bir sokağa dokunun.",
+  "setup.junction.crossings": "Yaya geçitleri",
+  "setup.junction.crossings.priority": "Önce yayalar",
+  "setup.junction.crossings.none": "Öncelik yok",
+  "setup.junction.crossings.lights": "Trafik ışıklarında yayalar kendi yeşillerinde geçer.",
+  "setup.junction.people": "Karşıya geçen yayalar",
+  "setup.junction.peoplePerHour": "kişi/sa",
+  "setup.junction.peopleNote":
+    "Tüm geçitleri birlikte. Yol simülasyonunda otomobiller ve otobüsler onlar için durur. Boş: saatte {count}, tipik bir değer.",
   "setup.junction.note":
-    "Yol simülasyonu burada otobüsleri ve arabaları kırmızıda durdurur, yürüme süreleri de geçitlerdeki bekleme süresini ekler.",
+    "Yol simülasyonu otobüsleri ve otomobilleri bu denetime göre yürütür: kırmızıda bekler, DUR levhalarında durur ve ana yola yol verirler. Yürüme süreleri ışıklı geçitlerdeki beklemeyi ekler.",
   "setup.junction.selected": "Seçili kavşaklar: {count}",
-  "setup.junction.mix": "Trafik ışıklı: {on} · ışıksız: {off}",
   "setup.junction.differ":
     "Şu an farklılar, bu yüzden hiçbir seçenek işaretli değil. Seçiminiz hepsine uygulanır.",
   "setup.junction.unselect": "{name} seçimden çıkar",
@@ -671,8 +707,11 @@ export const editorsTr = {
   "setup.junction.more": "Birkaçını birden ayarlamak için Shift ile başka kavşaklara tıklayın.",
   "setup.junction.listTitle": "Ayarlanan kavşaklar · {count}",
   "setup.junction.listEmpty":
-    "Henüz yok. {zoom} yakınlaştırmasından itibaren bir kavşağa dokunarak trafik ışığı ekleyin veya kaldırın.",
+    "Henüz yok. {zoom} yakınlaştırmasından itibaren bir kavşağa dokunarak trafik ışıklarını, dur levhalarını veya geçitlerini ayarlayın.",
   "setup.legend.signals": "Trafik ışıklı kavşak",
+  "setup.legend.stop": "DUR levhası ve durma çizgisi",
+  "setup.legend.mainRoad": "İki yönlü durda ana yol",
+  "setup.legend.zebra": "Yayaların öncelikli olduğu geçit",
   "setup.v.busNoDelay": "Bu tür sokak için trafik gecikmesi hesaplanmaz; yalnızca ana caddeler için.",
   "setup.v.busSeparated": "Ayrılmış otobüs şeridi: trafik otobüsleri yavaşlatmaz.",
   "setup.v.busPainted":
@@ -707,6 +746,8 @@ export const editorsTr = {
   "setup.class.road": "Yol",
   "setup.class.pedestrian": "Yaya bölgesi",
   "setup.class.motorway_link": "Otoyol bağlantısı",
+  "setup.class.motorway": "Otoyol",
+  "setup.class.bus_guideway": "Kılavuzlu otobüs yolu",
   "setup.x.label": "Enkesit: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "kaldırım",
@@ -1097,7 +1138,7 @@ export const editorsTr = {
   "jp.walkNote":
     "A ve B çevresindeki sokaklar yüklenemedi; bu yüzden yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
   "jp.walkStreets":
-    "A'dan ve B'ye yürüyüşler, eğimleri ve ışıklı geçitlerdeki beklemeleriyle sokakları izler. Aktarmadaki yürüyüşler kuş uçuşu mesafe × 1,3 olarak alınır. Varsayılanlar varsayım kütüphanesinden gelir.",
+    "A'dan ve B'ye yürüyüşler, eğimleri ve ışıklı geçitlerdeki beklemeleriyle sokakları izler. Aktarmadaki yürüyüşler de sokakları izler. Varsayılanlar varsayım kütüphanesinden gelir.",
   "jp.walkStreetsLoading": "Yürüyüşler için sokaklar yükleniyor…",
   "jp.slopeNote":
     "Yürüme süresi iki ucu arasındaki eğime göre hesaplanır (arazi yükseklikleriyle Tobler yürüyüş fonksiyonu): yokuş yukarı ve dik yokuş aşağı daha uzun sürer.",
@@ -1514,6 +1555,9 @@ export const editorsTr = {
   "capacity.replay.none": "Oynatılacak bir şey yok: dönemde hiçbir hat çalışmadı.",
   "capacity.replay.stopped":
     "Çalıştırma erken durdu, bu yüzden trenler o andan sonra hareketsiz kalır: {why}",
+  "capacity.planned.title": "Plana göre araçlar",
+  "capacity.planned.note":
+    "Henüz test çalıştırılmadı. Her araç, tarifenin koyduğu yerde: garajında park halinde, son durakta bekliyor ya da güzergâhında. Trenler gecikmesiz, cadde hatlarının araçları olağan trafikle ilerler.",
   "capacity.summary": "{period} · paylarla planlanan {trips} sefer · hizmette {out} tren, yedekte {reserve}",
   "capacity.importNotes": "İçe aktarma notları ({n})",
   "capacity.plannerNotes": "Planlayıcı notları ({n})",
@@ -1609,6 +1653,12 @@ export const editorsTr = {
     "Hatların çevresindeki yürünebilir sokakların %{share} kadarı bir durağa veya istasyona en fazla {minutes} dakika yürüme mesafesinde.",
   "walk.crowFlies": "Kuş uçuşu %{share} olurdu: sokaklar ve yollar yürüyüşü uzatır.",
   "walk.bands": "En yakın durağa yürüme",
+  "walk.frequentPeople":
+    "Sık seferlere yakın: %{share} kişi, hatları gün boyu {headway} dk'da bir ya da daha sık geçen bir durağa en çok {minutes} dakika yürüme mesafesinde oturuyor.",
+  "walk.frequentStreets":
+    "Sık seferlere yakın: yürünebilir sokakların %{share} kadarı, hatları gün boyu {headway} dk'da bir ya da daha sık geçen bir durağa en çok {minutes} dakika yürüme mesafesinde.",
+  "walk.frequentNone":
+    "Hiçbir hat gün boyu {headway} dk'da bir ya da daha sık geçmiyor; bu yüzden hiçbir durak sık sefer sayılmıyor.",
   "walk.band": "{from}–{to} dk",
   "walk.bandOver": "{from} dk veya daha fazla",
   "walk.residents": "Sakinler",
@@ -1654,4 +1704,127 @@ export const editorsTr = {
   "rail.landToBuy": "Arazi satın alınmalı",
   "rail.landToBuyHint":
     "Hat, kamuya açık yolların dışından geçer: maliyet tabloları hat boyunca araziyi (tünellerde ve köprülerde değil) ve hattın yer üstünde ulaştığı istasyonların altındaki araziyi, binalar için tazminatla birlikte ekler.",
+  "suggest.open": "Hat öner",
+  "suggest.title": "Otobüs hattı öner",
+  "suggest.intro":
+    "Çalıştırabileceğiniz otobüslerle, pek çok yolculuğun iyi toplu taşıması olmadığı yerlerde hat taslakları çizer. Çizdiğiniz hatlar olduğu gibi kalır.",
+  "suggest.mode": "Ulaşım türü",
+  "suggest.buses": "Hizmetteki otobüs",
+  "suggest.maxLines": "En çok hat (0: sınırsız)",
+  "suggest.headway": "En sık seçeneğin sefer aralığı (dk)",
+  "suggest.walk": "Durağa yürüme (m)",
+  "suggest.run": "Öner",
+  "suggest.close": "Kapat",
+  "suggest.loadingDemand": "Son talep çalıştırması okunuyor…",
+  "suggest.loadingPeople": "İnsanların yaşadığı yerler yükleniyor…",
+  "suggest.computing": "Hatlar çiziliyor…",
+  "suggest.fromDemand":
+    "{date} tarihli talep çalıştırmasından: toplu taşımanın kötü hizmet verdiği bölgeler arası yolculuklar.",
+  "suggest.fromEstimate":
+    "Tahmin, kalibre edilmemiş: bölge merkezli tamamlanmış bir talep çalıştırması yok, bu yüzden yolculuklar {area} içinde insanların yaşadığı yerlerden dağıtılıyor. Bir talep çalıştırması (Talep bölümü) daha iyi taslaklar verir.",
+  "suggest.areaProject": "proje alanı",
+  "suggest.areaView": "harita görünümü",
+  "suggest.noArea": "Bakılacak alan yok: proje alanını çizin ya da haritayı kaydırın.",
+  "suggest.tooLarge":
+    "Alan bir tahmin için çok büyük ({km} km'den geniş). Yakınlaştırın ya da daha küçük bir proje alanı çizin.",
+  "suggest.popLoading":
+    "{countries} için nüfus verileri hâlâ sunucuya indiriliyor. Birkaç dakika sonra yeniden deneyin.",
+  "suggest.popUnavailable":
+    "Bu alan için nüfus verisi yok: {reason}. CBS › Nüfus bölümünden bir nüfus katmanı içe aktarın.",
+  "suggest.problem.noTrips":
+    "Hizmet verilecek yolculuk yok: talep çalıştırması toplu taşımanın kötü hizmet verdiği bir yolculuk listelemiyor ya da alanda kimse yaşamıyor.",
+  "suggest.problem.noCandidates":
+    "Hiç hat çizilemiyor: en güçlü yolculuklar {km} km'den kısa ya da onlar boyunca bir hat çok dolambaçlı olur.",
+  "suggest.problem.fewBuses":
+    "En kısa taslak hat bile ayarladığınızdan fazla otobüs istiyor. Daha çok otobüse ya da daha uzun sefer aralığına izin verin.",
+  "suggest.problem.weakLines":
+    "Değecek bir hat için talep çok az: bazı taslak hatlar otobüs-saat başına {min} yolculuktan azına hizmet veriyor ve dışarıda bırakıldı.",
+  "suggest.served": "Hafta içi {trips} yolculuğa hatlarınız zaten hizmet veriyor; bunlar dışarıda bırakıldı.",
+  "suggest.kind.frequent": "Sık hatlar",
+  "suggest.kind.balanced": "Dengeli",
+  "suggest.kind.coverage": "Geniş kapsama",
+  "suggest.optionLine": "{lines} hat · her {headway} dk · {buses} otobüs",
+  "suggest.trips":
+    "Hafta içi hizmet verilen yolculuk: {direct} aktarmasız, {change} tek aktarmalı (tüm yolculukların % {share}'i)",
+  "suggest.people": "Bir durağa yürüme mesafesindeki kişi: {people}",
+  "suggest.productivity": "Otobüs-saat başına {rate} yolculuk · hafta içi {hours} otobüs-saat",
+  "suggest.cost": "İşletme maliyeti yılda yaklaşık {cost} ABD$ (kütüphane oranı, 2023 SAGP)",
+  "suggest.show": "Haritada göster",
+  "suggest.shown": "Haritada",
+  "suggest.addAll": "Bu hatları ekle",
+  "suggest.add": "Ekle",
+  "suggest.lineRow": "{km} km · {stops} durak · {buses} otobüs · {trips} yolculuk",
+  "suggest.lineName": "Önerilen hat {n}",
+  "suggest.added":
+    "{n} hat eklendi ve sokaklarda güzergâhlandırıldı. Durakları taşımak ve her hat gibi değiştirmek için bir hattı açın; güzergâhı sokak ayarlarınızla yeniden hesaplanır.",
+  "suggest.estimateNote":
+    "Uzunluklar ve otobüsler, duraklar arası düz çizgilerle yapılmış tahminlerdir; hattın güzergâhı çıkarılınca sokaklar üzerinden hesaplanır.",
+  "suggest.routing": "Eklenen hatlar sokaklarda güzergâhlandırılıyor… {done} / {count}",
+  "suggest.notRouted":
+    "{name}: sokaklarda tam bir güzergâh bulunamadı. Hattı açıp kırmızı duraklarını otobüsün kullanabileceği sokaklara taşıyın.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Fırsatlara erişim",
+  "acc.intro":
+    "Her talep bölgesindeki insanların toplu taşımayla ve yürüyerek 30, 45 ve 60 dakikada kaç işe, okula, üniversiteye, hastaneye ve sağlık ocağına ulaşabildiği, projenin hatlarından önce ve sonra. Süreler bölge merkezinden kapıdan kapıya olup 07:00 ile 09:00 arasında her 10 dakikada bir kalkışların ortalamasıdır.",
+  "acc.beforeGtfs":
+    "Önce: GTFS'ten içe aktarılan mevcut ağ ({count} besleme). Sonra: projenin hatları ve mevcut ağ.",
+  "acc.beforeWalk":
+    "Önce: yalnızca yürüyüş, çünkü GTFS'ten içe aktarılmış mevcut ağ yok. Sonra: projenin hatları.",
+  "acc.drawFirst": "Önce bir cadde hattı çizin veya demiryolu hatlarını yayımlayın.",
+  "acc.compute": "Erişimi hesapla",
+  "acc.computeAgain": "Yeniden hesapla",
+  "acc.step.zones": "Bölgelerin nüfusu, işleri ve yerleri yükleniyor…",
+  "acc.step.before": "Önceki yolculuk süreleri…",
+  "acc.step.after": "Sonraki yolculuk süreleri…",
+  "acc.stale":
+    "Bu hesaplamadan sonra hatlar, bölgeler veya hedefler değişti. Güncellemek için yeniden hesaplayın.",
+  "acc.what": "Hedefler",
+  "acc.within": "İçinde",
+  "acc.minutes": "{minutes} dk",
+  "acc.kind.jobs": "İşler",
+  "acc.kind.schools": "Okullar",
+  "acc.kind.universities": "Üniversiteler ve yüksekokullar",
+  "acc.kind.hospitals": "Hastaneler",
+  "acc.kind.clinics": "Klinikler ve doktorlar",
+  "acc.headline":
+    "Bir sakin {minutes} dk içinde ortalama {after} {what} hedefine ulaşıyor, önceden {before}.",
+  "acc.gaining":
+    "{total} sakinden {people} kişi öncekinden fazlasına ulaşıyor; {newly} kişi ilk kez bir yere ulaşıyor.",
+  "acc.showOnMap": "Haritada göster",
+  "acc.mapShows": "Harita gösteriyor",
+  "acc.show.after": "Sonra",
+  "acc.show.before": "Önce",
+  "acc.show.gain": "Kazanç",
+  "acc.legend.none": "yok",
+  "acc.legend.noGain": "kazanç yok",
+  "acc.selected":
+    "{name}: {people} sakin {minutes} dk içinde {after} {what} hedefine ulaşıyor (önceden {before}).",
+  "acc.table": "Bölgeye göre erişim",
+  "acc.tableCaption":
+    "{minutes} dk içinde {what}, en büyük kazanç önce. Bir bölgeye gitmek için ona dokunun.",
+  "acc.col.zone": "Bölge",
+  "acc.col.people": "Sakinler",
+  "acc.col.before": "Önce",
+  "acc.col.after": "Sonra",
+  "acc.col.gain": "Kazanç",
+  "acc.prev": "Önceki",
+  "acc.next": "Sonraki",
+  "acc.page": "Sayfa {page} / {pages}",
+  "acc.note":
+    "Kümülatif fırsatlar ölçüsü (Geurs ve van Wee 2004). İşler, okullar, hastaneler ve diğer yerler talep bölgelerinden gelir: projenin kendi değerleri, yoksa WorldPop ve OpenStreetMap. Duraklara yürüyüşler düz çizgi çarpı dolanma katsayısıdır, yolculuk planlayıcısının yürüme hızıyla.",
+  "acc.note.capped":
+    "Binaların ve yerlerin {count} harita karesi dışarıda bırakıldı: bölgeler çok büyük bir alanı kapsıyor.",
+  "acc.note.outside": "Yüklenen {count} hedef hiçbir bölgenin içinde değil ve sayılmıyor.",
+  "acc.note.noCountry": "Ülkenin çalışan payı yüklenemedi, bu yüzden olağan bir pay kullanılıyor.",
+  "acc.upload.title": "Kendi hedefleriniz",
+  "acc.upload.hint":
+    "Noktalardan oluşan bir GeoJSON dosyası yükleyin. Kategori category, kind, type veya amenity özelliğinden, sayı count, jobs, capacity, weight veya value özelliğinden gelir (yoksa 1).",
+  "acc.upload.button": "Hedefleri yükle",
+  "acc.upload.replace": "Değiştir",
+  "acc.upload.remove": "Kaldır",
+  "acc.upload.loaded": "{name}: {count} nokta ({kinds})",
+  "acc.upload.notGeoJson": "Bu, öğeler içeren bir GeoJSON dosyası değil.",
+  "acc.upload.noPoints": "Dosyada nokta yok.",
+  "acc.upload.skipped":
+    "{count} öğe dışarıda bırakıldı: konumsuz, 10.000'den fazla nokta veya 12'den fazla kategori.",
 } satisfies EditorMessages;

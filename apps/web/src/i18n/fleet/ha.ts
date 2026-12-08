@@ -47,6 +47,8 @@ export const fleetHa = {
   "fleet.field.cars": "Taragu",
   "fleet.field.articulations": "Haɗe-haɗe",
   "fleet.field.turning_circle_m": "Faɗin juyawa (m)",
+  "fleet.field.noise_delta_db":
+    "Hayaniyar jan aiki idan aka kwatanta da dizal (dB, ƙasa da sifili ya fi shiru)",
   "fleet.field.sources": "Tushe (adireshin yanar gizo, ɗaya a kowane layi)",
   "fleet.field.notes": "Bayanai",
   "fleet.energy.diesel": "Dizal",

@@ -8,6 +8,7 @@ import { answer, PluginFrame } from "../src/plugins/code/PluginFrame";
 import { clearPluginCode, codeUrl, runPluginCode, type WorkerFactory } from "../src/plugins/code/runtime";
 import { pagesOf } from "../src/plugins/code/wasmMemory";
 import { componentCalculations, PLUGINS, type Plugin, setActivePlugins } from "../src/plugins/registry";
+import { consoleText, withConsole } from "./console";
 
 const P = "11111111-2222-3333-4444-555555555555";
 
@@ -197,11 +198,9 @@ describe("plugin code in the browser (ADR-0036 Phase 2)", () => {
     mockCode();
     setActivePlugins([...PLUGINS, csvPlugin]);
     const w = fakeWorker(() => [{ type: "done", ok: false, error: "no trips", crashed: false, logs: [] }]);
-    render(<PluginCalculations data={data} createWorker={w.factory} />);
+    render(withConsole(<PluginCalculations data={data} createWorker={w.factory} />));
     fireEvent.click(screen.getByRole("button", { name: "Calculate" }));
-    await waitFor(() =>
-      expect(screen.getByRole("alert").textContent).toBe("CSV timetables could not calculate: no trips"),
-    );
+    await waitFor(() => expect(consoleText()).toContain("CSV timetables could not calculate: no trips"));
   });
 
   it("answers a tab page only within the tab's calculations and the plugin's permissions", async () => {

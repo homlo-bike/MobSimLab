@@ -61,6 +61,8 @@ export const roadUz = {
   "road.kpi.energy": "Energiya",
   "road.kpi.lowest": "Batareyaning eng past zaryadi",
   "road.kpi.ranOut": "Zaryadi tugadi",
+  "road.kpi.dwell": "Bekatlarda turish, yoʻnalishniki / oʻrtacha",
+  "road.kpi.longestDwell": "Eng uzoq turish",
   "road.events": "Hodisalar",
   "road.event.gridlock": "{line}, transport {n}: {time} da 5 daqiqa tiqilib qoldi",
   "road.event.energy_out": "{line}, transport {n}: {time} da zaryadi tugadi",
@@ -132,7 +134,13 @@ export const roadUz = {
     "Bu ishga tushirish xizmat vaqtlari yozilishidan oldin saqlangan, shuning uchun transport o‘z liniyasi rangida. Aniqlik bo‘yicha ko‘rish uchun qayta ishga tushiring.",
   "road.step.streets": "Koʻchalar yuklanmoqda: {of} ta xarita boʻlagidan {done} tasi…",
   "road.note.junctionSetup": "Chorrahalar: {on} ta chorrahaga svetofor berildi, {off} tasi svetoforsiz",
+  "road.note.stopSigns":
+    "«To‘xtash» belgilari: {planner} chorraha ikki tomonlama yoki har tomondan to‘xtash sifatida, {osm} OpenStreetMap bo‘yicha",
+  "road.note.priorityCrossings":
+    "Ustuvor o‘tish joylari: avtomobillar va avtobuslar soatiga {people} piyodaga yo‘l beradigan {junctions} chorraha",
   "road.note.gateOffStreet": "Depo {depot}: kirish joylaridan biri avtobus yura oladigan koʻchaga yaqin emas",
+  "road.note.flatGround":
+    "Yer balandliklari yuklanmadi, shuning uchun bu ishga tushirishda ko'chalar tekis: batareya sarfi ko'tarilish va tushishlarni hisobga olmaydi.",
   "road.note.noOsmSignals":
     "OpenStreetMap bu koʻchalarda svetofor koʻrsatmaydi, shuning uchun har bir chorraha svetoforsiz ishlaydi, kichik koʻchalar esa asosiy yoʻllar oqimidagi boʻshliqlarni kutadi. Asosiy chorrahalarga GIS › Koʻchalar boʻlimida svetofor bering.",
   "road.note.lineCannotRun": "{line} harakatlana olmaydi: {why}",

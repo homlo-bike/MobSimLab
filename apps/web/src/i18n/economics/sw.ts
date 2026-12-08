@@ -466,6 +466,15 @@ export const economicsSw = {
   "dem.col.busiest": "Sehemu yenye shughuli nyingi zaidi, siku",
   "dem.busiestStops": "Vituo vyenye shughuli nyingi zaidi",
   "dem.desire": "Mistari mikubwa zaidi ya matamanio ya usafiri wa umma",
+  "dem.unserved": "Safari ambazo usafiri wa umma unazihudumia vibaya",
+  "dem.unservedIntro":
+    "Jozi za kanda zenye safari nyingi zaidi za gari na usafiri wa umma, ambapo asubuhi wakati wa msongamano usafiri wa umma huchukua zaidi ya mara {ratio} ya muda wa gari, au hauna njia kabisa. Njia mpya au iliyonyooka zaidi pale inaweza kupata abiria.",
+  "dem.col.tripsWeekday": "Safari kwa siku ya kazi",
+  "dem.col.ptVsCar": "Usafiri wa umma dhidi ya gari",
+  "dem.ptVsCarMin": "{pt} dhidi ya dakika {car}",
+  "dem.noPath": "hakuna njia, gari dakika {car}",
+  "dem.unservedNone":
+    "Usafiri wa umma huchukua kwa zaidi mara {ratio} ya muda wa gari kati ya jozi zote za kanda zenye safari.",
   "dem.roads":
     "Barabara: sehemu {links} za barabara zina trafiki ya magari, {crowded} zinafikia 90% ya uwezo wake katika kipindi fulani.",
   "dem.downloadOmx": "Pakua matriki za safari (OMX)",

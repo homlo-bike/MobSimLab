@@ -267,11 +267,14 @@ export interface DispatchResult {
   hours: DispatchHour[];
 }
 
+/** The kits' answers: from the server later, or at once from kits in the page (tests). */
+type Answer<T> = T | Promise<T>;
+
 export interface Kits {
-  buildSpanLine(line: SpanLine): SpanView;
-  buildWaterLine(line: WaterLine): WaterView;
-  estimateZone(zone: ZoneInput): ZoneView;
-  simulateZone(day: { zone: ZoneInput; rules: DispatchRules }): DispatchResult;
+  buildSpanLine(line: SpanLine): Answer<SpanView>;
+  buildWaterLine(line: WaterLine): Answer<WaterView>;
+  estimateZone(zone: ZoneInput): Answer<ZoneView>;
+  simulateZone(day: { zone: ZoneInput; rules: DispatchRules }): Answer<DispatchResult>;
 }
 
 export type KitsLoader = () => Promise<Kits>;

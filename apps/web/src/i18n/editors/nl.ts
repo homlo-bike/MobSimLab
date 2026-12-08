@@ -14,7 +14,7 @@ export const editorsNl = {
   "rail.stations.one": "{count} station",
   "rail.stations.other": "{count} stations",
   "rail.backToNetwork": "Terug naar het netwerk",
-  "street.allLines": "Alle lijnen",
+  "street.finishEditing": "Bewerken afronden",
   "street.pickLine":
     "Kies een lijn op de kaart of in de lijst om de instellingen te zien, of begin een nieuwe.",
   "rail.multi.mixed": "Verschillende waarden",
@@ -355,6 +355,15 @@ export const editorsNl = {
     "Klik op een aansluitpunt of op de kaart om te beginnen, klik om punten toe te voegen, en klik op een aansluitpunt of dubbelklik om af te ronden. + / − wijzigen het niveau.",
   "rail.hint.turnout":
     "Klik op een spoor om een wissel te plaatsen (dubbele aftakking op dubbelspoor) en teken dan de aftakking.",
+  "rail.hint.branch":
+    "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor voor nog een wissel; Esc houdt de wissel zonder aftakking.",
+  "rail.single.title": "Enkelsporige stukken",
+  "rail.single.add": "Enkelsporig stuk toevoegen",
+  "rail.single.from": "van (m)",
+  "rail.single.to": "tot (m)",
+  "rail.single.remove": "Dit stuk verwijderen",
+  "rail.single.hint":
+    "Deel van het dubbelspoor dat als één spoor wordt gebouwd dat treinen in beide richtingen gebruiken, zoals een smalle brug. Een overloopwissel aan elk einde verbindt de twee sporen; het stuk blijft een overlooplengte van de einden van het spoor.",
   "rail.hint.crossover": "Klik op dubbelspoor om een overloopwissel te plaatsen.",
   "rail.hint.signal": "Klik op een spoor om een sein te plaatsen. F draait het gekozen sein om.",
   "rail.hint.pan": "Sleep om de kaart te verschuiven.",
@@ -367,8 +376,6 @@ export const editorsNl = {
   "rail.railsFailed": "Sommige bestaande spoorlijnen zijn niet geladen.",
   "rail.crossingsWhereLoaded": "Overwegen worden alleen gevonden waar straten geladen zijn.",
   "rail.joinsWhereLoaded": "Nieuw spoor sluit alleen aan op bestaande spoorlijnen waar die geladen zijn.",
-  "rail.existingWhereLoaded":
-    "De controles tegen bestaande spoorlijnen dekken alleen de tot nu toe geladen delen van de kaart: hun aantal verandert als u de kaart verschuift.",
   "rail.moveMap": "Verschuif de kaart om het opnieuw te proberen.",
   "rail.pick.clickStation": "Klik op een station om het aan de lijn toe te voegen.",
   "rail.pick.thisStation": "Dit station",
@@ -426,7 +433,14 @@ export const editorsNl = {
   "street.reliability": "Betrouwbaarheid",
   "street.reliabilityFacts": "{mixed} in het verkeer op hoofdwegen · {lanes} op busbanen",
   "street.reliabilityDelay": "ongeveer {min} min van de rijtijd is vertraging in het verkeer in de spits",
+  "street.junctionWaits": "Kruispunten",
+  "street.junctionSignals": "verkeerslichten: {count}",
+  "street.junctionStops": "stopborden: {count}",
+  "street.junctionAllWay": "alle-richtingen-stops: {count}",
+  "street.junctionZebras": "zebrapaden: {count}",
+  "street.junctionWaitMin": "ongeveer {min} min wachten in de rijtijd",
   "street.inTrafficOn": "In het verkeer op {streets}.",
+  "street.directness": "Directheid",
   "street.giveBusLane": "Geef deze straten in het GIS-tabblad een busbaan, gescheiden van het verkeer.",
   "street.untitled": "Naamloze lijn",
   "street.mode": "Vervoerwijze",
@@ -448,6 +462,9 @@ export const editorsNl = {
   "street.deletePoint": "Punt {n} verwijderen",
   "street.delete": "Verwijderen",
   "street.sideSwitch": "Andere kant",
+  "street.stopDesign": "Halte-uitvoering",
+  "street.stopDesign.curbside": "Aan de stoeprand",
+  "street.stopDesign.bay": "Busbaai",
   "street.sideAdds": "Deze halte vanaf het andere trottoir bedienen kost {length} extra.",
   "street.sideSaves": "Deze halte vanaf het andere trottoir bedienen bespaart {length}.",
   "street.backTo1": "terug naar punt 1",
@@ -480,6 +497,10 @@ export const editorsNl = {
   "street.service": "Dienst",
   "street.dwell": "Halteertijd per halte",
   "street.layover": "Keertijd per eindhalte",
+  "street.doorChannels": "Deurstromen (deuren × personen naast elkaar)",
+  "street.fareCollection": "Betaling",
+  "street.fare.on_board": "In het voertuig, bij de voordeur",
+  "street.fare.off_board": "Buiten het voertuig, bij alle deuren",
   "street.showRoads": "Wegen tonen die dit voertuig mag gebruiken",
   "street.greenWire": "(groen: bovenleiding)",
   "street.rulesNote":
@@ -675,24 +696,42 @@ export const editorsNl = {
   "setup.legend.lanes": "Rijstroken, vanaf zoom {zoom}",
   "setup.junction.title": "Kruispunt",
   "setup.junction.unnamed": "Kruispunt zonder naam",
-  "setup.junction.osmYes": "OpenStreetMap: verkeerslichten",
-  "setup.junction.osmNo": "OpenStreetMap: geen verkeerslichten",
-  "setup.junction.lights": "Verkeerslichten",
   "setup.junction.asOsm": "Zoals in OpenStreetMap",
-  "setup.junction.yes": "Verkeerslichten",
-  "setup.junction.no": "Geen verkeerslichten",
+  "setup.junction.controlLabel": "Verkeersregeling",
+  "setup.junction.control.signals": "Verkeerslichten",
+  "setup.junction.control.two_way_stop": "Stop op de zijwegen",
+  "setup.junction.control.all_way_stop": "Stop in alle richtingen",
+  "setup.junction.control.none": "Geen regeling",
+  "setup.junction.osm.signals": "OpenStreetMap: verkeerslichten",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: stopborden op de zijwegen",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: stop in alle richtingen",
+  "setup.junction.osm.none": "OpenStreetMap: geen verkeerslichten of stopborden",
+  "setup.junction.osmZebra": "zebrapad",
+  "setup.junction.mainRoad": "Hoofdweg",
+  "setup.junction.mainNote":
+    "De hoofdweg gaat voor; de andere straten stoppen bij hun STOP-bord. Tik op een straat om haar aan de hoofdweg toe te voegen of eraf te halen.",
+  "setup.junction.crossings": "Oversteekplaatsen",
+  "setup.junction.crossings.priority": "Voetgangers eerst",
+  "setup.junction.crossings.none": "Geen voorrang",
+  "setup.junction.crossings.lights": "Bij verkeerslichten steken voetgangers over bij hun groen.",
+  "setup.junction.people": "Overstekende voetgangers",
+  "setup.junction.peoplePerHour": "pers./u",
+  "setup.junction.peopleNote":
+    "Alle oversteekplaatsen samen. In de wegsimulatie stoppen auto’s en bussen voor hen. Leeg: {count} per uur, een gangbare waarde.",
   "setup.junction.note":
-    "De wegsimulatie laat bussen en auto’s hier stoppen voor rood, en looptijden tellen de wachttijd bij de oversteekplaatsen mee.",
+    "De wegsimulatie laat bussen en auto’s rijden volgens deze regeling: ze wachten voor rood, stoppen bij STOP-borden en geven de hoofdweg voorrang. Looptijden tellen de wachttijd bij oversteekplaatsen met lichten mee.",
   "setup.junction.selected": "Geselecteerde kruispunten: {count}",
-  "setup.junction.mix": "Met verkeerslichten: {on} · zonder: {off}",
   "setup.junction.differ": "Ze verschillen nu, dus er is niets gemarkeerd. Uw keuze geldt voor allemaal.",
   "setup.junction.unselect": "{name} uit de selectie halen",
   "setup.junction.clear": "Selectie wissen",
   "setup.junction.more": "Shift-klik op meer kruispunten om er meerdere tegelijk in te stellen.",
   "setup.junction.listTitle": "Ingestelde kruispunten · {count}",
   "setup.junction.listEmpty":
-    "Nog geen. Tik vanaf zoom {zoom} op een kruispunt om het verkeerslichten te geven of ze weg te halen.",
+    "Nog geen. Tik vanaf zoom {zoom} op een kruispunt om de verkeerslichten, stopborden of oversteekplaatsen in te stellen.",
   "setup.legend.signals": "Kruispunt met verkeerslichten",
+  "setup.legend.stop": "STOP-bord en stopstreep",
+  "setup.legend.mainRoad": "Hoofdweg bij een stop op de zijwegen",
+  "setup.legend.zebra": "Oversteekplaats waar voetgangers voorrang hebben",
   "setup.v.busNoDelay":
     "Op dit soort straat wordt geen vertraging in het verkeer aangenomen; die telt op hoofdwegen.",
   "setup.v.busSeparated": "Gescheiden busbaan: files houden de bussen niet op.",
@@ -728,6 +767,8 @@ export const editorsNl = {
   "setup.class.road": "Weg",
   "setup.class.pedestrian": "Voetgangersgebied",
   "setup.class.motorway_link": "Op- of afrit snelweg",
+  "setup.class.motorway": "Autosnelweg",
+  "setup.class.bus_guideway": "Geleide busbaan",
   "setup.x.label": "Dwarsdoorsnede: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "stoep",
@@ -1128,7 +1169,7 @@ export const editorsNl = {
   "jp.walkNote":
     "De straten rond A en B konden niet worden geladen, dus looproutes zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
   "jp.walkStreets":
-    "Looproutes vanaf A en naar B volgen de straten, met hun hellingen en de wachttijden bij oversteekplaatsen met verkeerslichten. Looproutes bij een overstap zijn de afstand in rechte lijn × 1,3. De standaardwaarden komen uit de aannamebibliotheek.",
+    "Looproutes vanaf A en naar B volgen de straten, met hun hellingen en de wachttijden bij oversteekplaatsen met verkeerslichten. Ook looproutes bij een overstap volgen de straten. De standaardwaarden komen uit de aannamebibliotheek.",
   "jp.walkStreetsLoading": "Straten voor de looproutes laden…",
   "jp.slopeNote":
     "Looptijden worden berekend op de helling tussen beide uiteinden (Toblers wandelfunctie met de terreinhoogten): bergop en steil bergaf duurt langer.",
@@ -1547,6 +1588,9 @@ export const editorsNl = {
     "Alle getekende lijnen rijden samen op één klok. Treinen rijden volgens plan, zonder willekeurige vertragingen; voertuigen van straatlijnen hebben het verkeer van de eerste testrun.",
   "capacity.replay.none": "Er is niets af te spelen: in de periode reed geen enkele lijn.",
   "capacity.replay.stopped": "De run stopte vroegtijdig, dus de treinen staan vanaf dan stil: {why}",
+  "capacity.planned.title": "Voertuigen volgens plan",
+  "capacity.planned.note":
+    "Er is nog geen test gedraaid. Elk voertuig staat waar de dienstregeling het zet: geparkeerd in de stalling, wachtend bij het eindpunt of onderweg op de route. Treinen rijden zonder vertraging, voertuigen van straatlijnen met het gebruikelijke verkeer.",
   "capacity.summary":
     "{period} · {trips} ritten met marges gepland · {out} treinen in dienst, {reserve} in reserve",
   "capacity.importNotes": "Importnotities ({n})",
@@ -1643,6 +1687,12 @@ export const editorsNl = {
     "{share} % van de beloopbare straten rond de lijnen ligt binnen {minutes} minuten lopen van een halte of station.",
   "walk.crowFlies":
     "In een rechte lijn zou het {share} % zijn: straten en voetpaden maken looproutes langer.",
+  "walk.frequentPeople":
+    "Dicht bij frequente dienst: {share} % woont binnen {minutes} minuten lopen van een halte waarvan de lijnen de hele dag elke {headway} min of vaker rijden.",
+  "walk.frequentStreets":
+    "Dicht bij frequente dienst: {share} % van de beloopbare straten ligt binnen {minutes} minuten lopen van een halte waarvan de lijnen de hele dag elke {headway} min of vaker rijden.",
+  "walk.frequentNone":
+    "Geen lijn rijdt de hele dag elke {headway} min of vaker, dus geen halte telt als frequente dienst.",
   "walk.bands": "Lopen naar de dichtstbijzijnde halte",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min of meer",
@@ -1689,4 +1739,126 @@ export const editorsNl = {
   "rail.landToBuy": "Grond moet worden gekocht",
   "rail.landToBuyHint":
     "Het spoor loopt buiten openbare wegen: de kostentabellen tellen de grond langs het spoor erbij (niet in tunnels of op bruggen) en onder de stations die het bovengronds bereikt, met vergoeding voor gebouwen.",
+  "suggest.open": "Lijnen voorstellen",
+  "suggest.title": "Buslijnen voorstellen",
+  "suggest.intro":
+    "Ontwerpt lijnen waar veel verplaatsingen geen goed openbaar vervoer hebben, voor de bussen die u kunt inzetten. Uw getekende lijnen blijven zoals ze zijn.",
+  "suggest.mode": "Vervoerwijze",
+  "suggest.buses": "Bussen in dienst",
+  "suggest.maxLines": "Hoogstens zoveel lijnen (0: onbeperkt)",
+  "suggest.headway": "Interval van de meest frequente variant (min)",
+  "suggest.walk": "Lopen naar een halte (m)",
+  "suggest.run": "Voorstellen",
+  "suggest.close": "Sluiten",
+  "suggest.loadingDemand": "Laatste vraagberekening lezen…",
+  "suggest.loadingPeople": "Woonplaatsen laden…",
+  "suggest.computing": "Lijnen ontwerpen…",
+  "suggest.fromDemand":
+    "Uit de vraagberekening van {date}: verplaatsingen tussen zones die het openbaar vervoer slecht bedient.",
+  "suggest.fromEstimate":
+    "Schatting, niet gekalibreerd: er is geen afgeronde vraagberekening met zonemiddelpunten, dus de verplaatsingen worden verdeeld vanuit waar mensen wonen in {area}. Een vraagberekening (onderdeel Vraag) geeft betere ontwerpen.",
+  "suggest.areaProject": "het projectgebied",
+  "suggest.areaView": "de kaartweergave",
+  "suggest.noArea": "Er is geen gebied om te bekijken: teken het projectgebied of verschuif de kaart.",
+  "suggest.tooLarge":
+    "Het gebied is te groot voor een schatting (meer dan {km} km breed). Zoom in of teken een kleiner projectgebied.",
+  "suggest.popLoading":
+    "De inwonersaantallen voor {countries} worden nog naar de server gedownload. Probeer het over een paar minuten opnieuw.",
+  "suggest.popUnavailable":
+    "Er zijn geen bevolkingsgegevens voor dit gebied: {reason}. Importeer een bevolkingslaag in GIS › Bevolking.",
+  "suggest.problem.noTrips":
+    "Er zijn geen verplaatsingen te bedienen: de vraagberekening noemt geen verplaatsingen die het openbaar vervoer slecht bedient, of er woont niemand in het gebied.",
+  "suggest.problem.noCandidates":
+    "Er kan geen lijn getekend worden: de sterkste verplaatsingen zijn korter dan {km} km, of een lijn erlangs zou te veel omrijden.",
+  "suggest.problem.fewBuses":
+    "Zelfs de kortste ontwerplijn vraagt meer bussen dan ingesteld. Sta meer bussen of een langer interval toe.",
+  "suggest.problem.weakLines":
+    "Te weinig vraag voor een lijn die de moeite waard is: sommige ontwerplijnen bedienen minder dan {min} verplaatsingen per busuur en vallen af.",
+  "suggest.served": "{trips} verplaatsingen per werkdag bedienen uw lijnen al; die vallen af.",
+  "suggest.kind.frequent": "Frequente lijnen",
+  "suggest.kind.balanced": "Evenwichtig",
+  "suggest.kind.coverage": "Brede dekking",
+  "suggest.optionLine": "{lines} lijnen · elke {headway} min · {buses} bussen",
+  "suggest.trips":
+    "Bediende verplaatsingen per werkdag: {direct} direct, {change} met één overstap ({share} % van alle verplaatsingen)",
+  "suggest.people": "Mensen op loopafstand van een halte: {people}",
+  "suggest.productivity": "{rate} verplaatsingen per busuur · {hours} busuren per werkdag",
+  "suggest.cost": "Exploitatiekosten ongeveer {cost} US$ per jaar (bibliotheektarief, KKP 2023)",
+  "suggest.show": "Op de kaart tonen",
+  "suggest.shown": "Op de kaart",
+  "suggest.addAll": "Deze lijnen toevoegen",
+  "suggest.add": "Toevoegen",
+  "suggest.lineRow": "{km} km · {stops} haltes · {buses} bussen · {trips} verplaatsingen",
+  "suggest.lineName": "Voorgestelde lijn {n}",
+  "suggest.added":
+    "{n} lijnen toegevoegd en over de straten gerouteerd. Open een lijn om haltes te verplaatsen en haar te wijzigen zoals elke lijn; de route wordt opnieuw berekend met uw straatinstellingen.",
+  "suggest.estimateNote":
+    "Lengtes en bussen zijn schattingen met rechte stukken tussen haltes; ze worden over de straten berekend zodra een lijn gerouteerd is.",
+  "suggest.routing": "Toegevoegde lijnen over de straten routeren… {done} van {count}",
+  "suggest.notRouted":
+    "{name}: er is geen volledige route over de straten gevonden. Open de lijn en verplaats de rode haltes naar straten die de bus mag gebruiken.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Bereikbaarheid van bestemmingen",
+  "acc.intro":
+    "Hoeveel banen, scholen, hogescholen, ziekenhuizen en huisartsen mensen in elke vraagzone met het openbaar vervoer en te voet binnen 30, 45 en 60 minuten bereiken, voor en na de lijnen van het project. Tijden zijn van deur tot deur vanaf het midden van de zone, gemiddeld over vertrekken elke 10 minuten van 07:00 tot 09:00.",
+  "acc.beforeGtfs":
+    "Voor: het bestaande netwerk uit GTFS ({count} feeds). Na: de lijnen van het project en het bestaande netwerk.",
+  "acc.beforeWalk":
+    "Voor: alleen lopen, omdat er geen bestaand netwerk uit GTFS is geïmporteerd. Na: de lijnen van het project.",
+  "acc.drawFirst": "Teken eerst een straatlijn of publiceer spoorlijnen.",
+  "acc.compute": "Bereikbaarheid berekenen",
+  "acc.computeAgain": "Opnieuw berekenen",
+  "acc.step.zones": "Inwoners, banen en plaatsen van de zones laden…",
+  "acc.step.before": "Reistijden voor…",
+  "acc.step.after": "Reistijden na…",
+  "acc.stale":
+    "De lijnen, zones of bestemmingen zijn veranderd sinds deze berekening. Bereken opnieuw om bij te werken.",
+  "acc.what": "Bestemmingen",
+  "acc.within": "Binnen",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Banen",
+  "acc.kind.schools": "Scholen",
+  "acc.kind.universities": "Universiteiten en hogescholen",
+  "acc.kind.hospitals": "Ziekenhuizen",
+  "acc.kind.clinics": "Klinieken en artsen",
+  "acc.headline": "Een inwoner bereikt gemiddeld {after} {what} binnen {minutes} min, tegen {before} ervoor.",
+  "acc.gaining":
+    "{people} van {total} inwoners bereiken meer dan voorheen; {newly} bereiken er voor het eerst een.",
+  "acc.showOnMap": "Op de kaart tonen",
+  "acc.mapShows": "De kaart toont",
+  "acc.show.after": "Na",
+  "acc.show.before": "Voor",
+  "acc.show.gain": "Winst",
+  "acc.legend.none": "geen",
+  "acc.legend.noGain": "geen winst",
+  "acc.selected": "{name}: {people} inwoners bereiken {after} {what} binnen {minutes} min ({before} ervoor).",
+  "acc.table": "Bereikbaarheid per zone",
+  "acc.tableCaption":
+    "{what} binnen {minutes} min, grootste winst eerst. Tik op een zone om ernaartoe te gaan.",
+  "acc.col.zone": "Zone",
+  "acc.col.people": "Inwoners",
+  "acc.col.before": "Voor",
+  "acc.col.after": "Na",
+  "acc.col.gain": "Winst",
+  "acc.prev": "Vorige",
+  "acc.next": "Volgende",
+  "acc.page": "Pagina {page} van {pages}",
+  "acc.note":
+    "Maat van cumulatieve gelegenheden (Geurs en van Wee 2004). Banen, scholen, ziekenhuizen en de andere plaatsen komen uit de vraagzones: de eigen waarden van het project, anders WorldPop en OpenStreetMap. Looproutes van en naar haltes zijn rechte lijnen maal de omrijfactor, op de loopsnelheid van de reisplanner.",
+  "acc.note.capped":
+    "{count} kaarttegels met gebouwen en plaatsen zijn weggelaten: de zones beslaan een te groot gebied.",
+  "acc.note.outside": "{count} geüploade bestemmingen liggen buiten elke zone en tellen niet mee.",
+  "acc.note.noCountry":
+    "Het aandeel werkenden van het land is niet geladen, dus een gebruikelijk aandeel wordt gebruikt.",
+  "acc.upload.title": "Uw eigen bestemmingen",
+  "acc.upload.hint":
+    "Upload een GeoJSON-bestand met punten. De categorie komt uit een eigenschap category, kind, type of amenity, het aantal uit count, jobs, capacity, weight of value (1 als die ontbreekt).",
+  "acc.upload.button": "Bestemmingen uploaden",
+  "acc.upload.replace": "Vervangen",
+  "acc.upload.remove": "Verwijderen",
+  "acc.upload.loaded": "{name}: {count} punten ({kinds})",
+  "acc.upload.notGeoJson": "Dit is geen GeoJSON-bestand met features.",
+  "acc.upload.noPoints": "Het bestand bevat geen punten.",
+  "acc.upload.skipped":
+    "{count} features zijn weggelaten: zonder positie, meer dan 10.000 punten of meer dan 12 categorieën.",
 } satisfies EditorMessages;

@@ -59,6 +59,8 @@ export const roadAr = {
   "road.kpi.energy": "الطاقة",
   "road.kpi.lowest": "أدنى شحن للبطارية",
   "road.kpi.ranOut": "نفد الشحن",
+  "road.kpi.dwell": "التوقف عند المواقف، للخط / المتوسط",
+  "road.kpi.longestDwell": "أطول توقف",
   "road.events": "الأحداث",
   "road.event.gridlock": "{line}، المركبة {n}: عالقة 5 دقائق عند {time}",
   "road.event.energy_out": "{line}، المركبة {n}: نفد شحنها عند {time}",
@@ -127,7 +129,13 @@ export const roadAr = {
     "حُفظ هذا التشغيل قبل تسجيل أوقات الخدمة، لذا تحتفظ مركباته بلون خطها. شغّله مجددًا لرؤيتها حسب الانضباط.",
   "road.step.streets": "جارٍ تحميل الشوارع: {done} من {of} من مربعات الخريطة…",
   "road.note.junctionSetup": "إعداد التقاطعات: {on} تقاطعًا بإشارات مرور، و{off} بدونها",
+  "road.note.stopSigns":
+    "إشارات قف: {planner} تقاطعات مضبوطة كتوقف من اتجاهين أو من كل الاتجاهات، و{osm} كما في OpenStreetMap",
+  "road.note.priorityCrossings":
+    "معابر ذات أولوية: {junctions} تقاطعات تفسح فيها السيارات والحافلات الطريق لـ {people} من المشاة في الساعة",
   "road.note.gateOffStreet": "المرأب {depot}: إحدى البوابات ليست قرب شارع يُسمح للحافلة بسلوكه",
+  "road.note.flatGround":
+    "لم تُحمَّل ارتفاعات الأرض، لذا الشوارع مستوية في هذا التشغيل: استهلاك البطارية لا يحسب الصعود والنزول.",
   "road.note.noOsmSignals":
     "لا تُظهر OpenStreetMap أي إشارات مرور في هذه الشوارع، لذلك تعمل كل التقاطعات بلا إشارات، وتنتظر الشوارع الفرعية فجوات في حركة الطرق الرئيسية. أضف إشارات مرور إلى التقاطعات الرئيسية في GIS › الشوارع.",
   "road.note.lineCannotRun": "لا يمكن تشغيل {line}: {why}",

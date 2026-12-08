@@ -98,6 +98,7 @@ export const tablesVi = {
   "net.places": "Chỗ",
   "net.capacity": "Năng lực",
   "net.ridersDay": "Khách mỗi ngày",
+  "net.ridersPerVehicleHour": "Hành khách mỗi giờ-xe",
   "net.spacing": "cách {m} m",
   "net.offPeak": "ngoài cao điểm {min} phút",
   "net.assumed": "giả định",
@@ -117,6 +118,8 @@ export const tablesVi = {
   "net.note.riders":
     "Khách là lượt lên xe dự kiến trong một ngày thường theo ước tính lợi ích bên dưới, mức trung bình với mức thấp và cao bên dưới, rồi mức trung bình tính theo tỷ lệ số chỗ tuyến cung cấp mỗi ngày (chỗ mỗi xe hoặc đoàn tàu × chuyến). Tỷ lệ trên 100% nghĩa là chỗ được dùng nhiều hơn một lần trong một chuyến.",
   "net.note.ridersWaiting": "Số liệu sẽ hiện khi ước tính đó sẵn sàng.",
+  "net.note.productivity":
+    "Hành khách mỗi giờ-xe là số hành khách trung bình ngày thường chia cho số giờ-xe hoặc giờ-tàu ngày thường của tuyến trong ước tính chi phí. Các đơn vị vận tải dùng chỉ số này để tìm tuyến yếu: ít khách so với dịch vụ chạy.",
   "net.note.places":
     "Các tuyến đường phố chưa có xe trong danh mục dùng số chỗ mỗi xe của thư viện (mode.vehicle_capacity); hãy chọn xe cho chúng trong công cụ tuyến đường phố. Các tuyến khác dùng chỗ ngồi cộng chỗ đứng của xe đã chọn.",
   "net.problem.unpublished": "Không công bố được tuyến.",

@@ -81,7 +81,7 @@ describe("on-demand bus plugin", () => {
 
   it("estimates a zone in WebAssembly", async () => {
     const kits = await loadKits();
-    const v = kits.estimateZone({
+    const v = await kits.estimateZone({
       ring: square(4000),
       requests_per_hour: 60,
       fleet: 8,
@@ -93,7 +93,7 @@ describe("on-demand bus plugin", () => {
     expect(v.vehicles_needed).toBeGreaterThan(3);
     expect(v.wait_s).toBeGreaterThan(60);
     expect(v.requests_per_day).toBe(960);
-    const short = kits.estimateZone({
+    const short = await kits.estimateZone({
       ring: square(4000),
       requests_per_hour: 400,
       fleet: 2,
@@ -118,13 +118,13 @@ describe("on-demand bus plugin", () => {
       end_s: 22 * 3600,
       system: zoneSystem(values),
     };
-    const day = kits.simulateZone({ zone, rules });
+    const day = await kits.simulateZone({ zone, rules });
     expect(day.served + day.rejected).toBe(day.requests);
     expect(day.served).toBeGreaterThan(0.9 * day.requests);
     expect(day.p90_wait_s).toBeLessThanOrEqual(900);
     expect(day.hours).toHaveLength(16);
     // Too few vehicles: bookings are turned away.
-    const small = kits.simulateZone({ zone: { ...zone, requests_per_hour: 200, fleet: 3 }, rules });
+    const small = await kits.simulateZone({ zone: { ...zone, requests_per_hour: 200, fleet: 3 }, rules });
     expect(small.rejected).toBeGreaterThan(0.3 * small.requests);
   });
 
@@ -170,7 +170,7 @@ describe("on-demand zones in the journey planner", () => {
   it("shows the zone and an on-demand trip when A and B are inside", async () => {
     const kits = await loadKits();
     const ring = square(3000);
-    const view = kits.estimateZone({
+    const view = await kits.estimateZone({
       ring,
       requests_per_hour: 40,
       fleet: 6,

@@ -1,6 +1,6 @@
 # Simulator: road simulation
 
-See how your street lines run in traffic: every bus, BRT vehicle and trolleybus leaves its depot slot, drives its trips through the street network with the cars and the traffic lights, stops at each stop for the line's dwell time, and goes back to its depot. The run uses [Eclipse SUMO](https://eclipse.dev/sumo/) on the server's background worker and is saved with the project, with a replay you can play on the map. This is Phase 5 of the [implementation plan](../architecture/12-implementation-plan.md).
+See how your street lines run in traffic: every bus, BRT vehicle and trolleybus leaves its depot slot, drives its trips through the street network with the cars and the traffic lights, stops at each stop for as long as its passengers take to get off and on, and goes back to its depot. The run uses [Eclipse SUMO](https://eclipse.dev/sumo/) on the server's background worker and is saved with the project, with a replay you can play on the map. This is Phase 5 of the [implementation plan](../architecture/12-implementation-plan.md).
 
 ## Start
 
@@ -19,9 +19,20 @@ Saved runs work as in [Run on the server and save](simulator.md#run-on-the-serve
 - **Streets.** The OpenStreetMap streets around the lines and depots, with 600 m of room, as the GIS tab loads them. The street setup of the GIS tab is applied first: one-way or two-way, the number of traffic lanes, and a bus lane on the kerb side of each direction; or a custom layout, with its own lanes in each direction, its bus lanes where they are, and no cars where it has no lane for them. Traffic lights come from OpenStreetMap; SUMO times them (actuated signals).
 - **Depots.** The depot layout of each depot the lines use: its gates, aisles and lanes, joined to the nearest street. Each vehicle leaves from the slot the depot tool gives it and parks back in it.
 - **Vehicles.** Each line's vehicle (length, width, top speed, weight) from the street line tool. The line's departures in the period (and the service before it) go to the fewest vehicles that can run them, each taking the next trip it is back in time for. A vehicle drives its pull-out run from the depot, its trips round the line's circuit from the first end stop, and its pull-in run back.
-- **Stops.** At every stop the vehicle stands for the line's **dwell** time (street line tool, timing). At the end stops it also waits for its planned departure. Dwell does not depend on passengers yet.
+- **Stops.** At every stop the vehicle stands for as long as its passengers take to get off and on (see [Dwell at stops](#dwell-at-stops)), and at least the line's **dwell** time (street line tool, service). At the end stops it also waits for its planned departure.
 - **Background traffic.** Cars on every street. On a street with traffic peaks set in the GIS tab, the morning and evening values are the cars per hour per direction in those peaks; elsewhere the project values `street.peak_cars_*_vph` by road type apply. Outside the two peaks the traffic is a share of the peak value, 60 % by default; change it in **Project preferences → Road simulation** (`road.off_peak_traffic_share`). Where a street uses its road type's value, the run cuts it to 80 % of what the junction at its end lets through: a side street that gives way gets its cars only into the gaps of the main road's traffic, and a left turn without traffic lights waits for gaps in the oncoming traffic. A street's own peak values from the GIS tab are kept as you set them. Cars are not shown in the replay.
-- **Energy.** Battery buses and trolleybuses run with SUMO's battery model: driving, air drag, rolling, regenerative braking and the heating and air conditioning load (`energy.hvac_power_kw`). Batteries start full, with the size of `road.battery_capacity_kwh`. Trolleybuses charge under the overhead wire (streets tagged with a trolley wire in OpenStreetMap) at `road.trolley_wire_charge_kw`. A vehicle whose battery runs empty stops where it is.
+- **Energy.** Battery buses and trolleybuses run with SUMO's battery model: driving, air drag, rolling, regenerative braking and the heating and air conditioning load (`energy.hvac_power_kw`). Batteries start full, with the size of `road.battery_capacity_kwh`. Trolleybuses charge under the overhead wire (streets tagged with a trolley wire in OpenStreetMap) at `road.trolley_wire_charge_kw`. A vehicle whose battery runs empty stops where it is. The streets climb and fall with the ground (the project's terrain heights, from the same source as the GIS terrain), so climbs use more energy and descents give some back. Each vehicle runs at its gross weight less the passengers it does not carry on average: `road.passenger_load_share` of its places full (a quarter by default), `road.passenger_mass_kg` each (75 kg). If the ground heights do not load, the run uses flat streets and its notes say so.
+
+### Dwell at stops
+
+The run works out how long each vehicle stands at each stop from the people boarding and alighting there, with the dwell model of the rail side (TCQSM chapter 6, [07 §3.3](../architecture/07-simulation.md)):
+
+- **Passengers.** A stop's weekday boardings are the ones the system test uses for its passenger loads: your own number for the stop (shared among the run's lines that call there), else the [demand model](demand-model.md) run picked for ridership, else the Tables tab's ridership estimate. Each hour of the run carries its share of the day (`benefit.ridership.peak_hour_share` in a peak hour), the busier direction carries `benefit.ridership.peak_direction_share` of it in a peak hour, and the people who board at a stop ride to the line's other stops in proportion to their boardings. Each departure of the hour gets the same number of people at a stop: the hour's riders divided by the hour's departures.
+- **Doors.** Each street line sets its **Door channels** in the street line tool (service): the doors on one side, a door wide enough for two people abreast counting twice. Unset, it is `dwell.door_channels_per_100m` of the mode over the vehicle's length (40 per 100 m for a city bus, so 5 for a 12 m bus; 50 for BRT; 16 for an intercity bus).
+- **Fares.** Each street line sets how **fares are paid**. *On board, at the front door* (the default for buses, trolleybuses and intercity buses): everyone boards through the front door, `dwell.board_s_per_pax_on_board_fare` each (3.5 s), while the others get off through the other doors. *Off board, at every door* (the default for BRT): everyone uses every door, `dwell.board_s_per_pax` each (2.5 s for a bus).
+- **Dwell.** Door opening and closing (`dwell.door_open_close_s`) plus the time the busiest door takes: with fares off board, `dwell.door_peaking` × (boarders × boarding time + alighters × `dwell.alight_s_per_pax`) / door channels; with fares on board, the longer of boarders × the on-board boarding time and `dwell.door_peaking` × alighters × alighting time / (door channels − 1). A vehicle with a single door channel lets people off, then on.
+
+The line's own dwell is the least a stop takes, and the timetable keeps it, so busy stops make vehicles late: it shows in the punctuality, delays and bunching. A line keeps its own dwell at every stop when the project has no boardings for it, or when its stops do not follow its two directions (or its loop) in order.
 
 Vehicles never jump ahead: a vehicle stuck in a jam stays stuck (no SUMO teleports), and a vehicle standing still for 5 minutes away from a stop and not at a red light is reported as a gridlock.
 
@@ -41,6 +52,8 @@ Each line shows, for the period:
 | Bunched                          | Share of following departures from the same stop less than half the planned gap apart.                     |
 | Lost in traffic, per trip        | Time standing (under 0.5 m/s) away from stops and red lights.                                              |
 | Lost at traffic lights, per trip | Time standing at a light that is not green.                                                                |
+| Dwell at stops, line's / average | With dwells from passengers: the line's dwell and the average dwell at its stops (not the first stop of a trip). |
+| Longest dwell                    | With dwells from passengers: the longest planned dwell of the period, and its stop.                        |
 | Energy                           | Battery and trolleybus lines: kWh per km and in all, the lowest battery charge, and vehicles that ran out. |
 
 **Events** lists gridlocks, vehicles that ran out of charge and vehicles not back in the depot by the end, with the time.
@@ -65,7 +78,11 @@ Simulated drivers follow each other closely and never make mistakes, so the coun
 
 ## Replay
 
-A finished run shows **Replay**. **Play** moves the line vehicles on the map at the chosen **speed** (1× to 300× real time); **Pause** stops, **Reset** goes back to the start, and the **time** slider jumps to any moment. At closer zoom each vehicle shows its line and number.
+A finished run shows **Replay**. **Play** moves the line vehicles on the map at the chosen **speed** (1× to 300× real time); **Pause** stops, **Reset** goes back to the start, and the **time** slider jumps to any moment. At closer zoom each vehicle shows its line and number. A fading trail in its line's colour shows the way each vehicle came over the last 3 minutes.
+
+Every line vehicle is on the map for the whole replay: parked in its depot slot until it leaves, then driving out of the slot, and back into its slot after its last trip. A vehicle that starts or ends on the street (its line has no depot, or it could not get into or out of the depot) stands where it starts until it leaves, and where it stops after it is done, instead of appearing or disappearing.
+
+Every line vehicle is on the map for the whole replay: parked in its depot slot until it leaves, then driving out of the slot, and back into its slot after its last trip. A vehicle that starts or ends on the street (its line has no depot, or it could not get into or out of the depot) stands where it starts until it leaves, and where it stops after it is done, instead of appearing or disappearing.
 
 Each vehicle is coloured by what it is doing, with a legend under the slider:
 
@@ -85,7 +102,7 @@ A finished run has **Download results as Parquet**: a zip of Apache Parquet tabl
 
 | Table          | One row per                         | Columns                                                                                                                                                       |
 | -------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lines`        | line                                | the measures of the results: vehicles, trips planned and run, circuit, cycle, speed, punctuality, mean and 95 % delay, bunching, time lost in traffic and at signals, energy |
+| `lines`        | line                                | the measures of the results: vehicles, trips planned and run, circuit, cycle, speed, punctuality, mean and 95 % delay, bunching, time lost in traffic and at signals, dwells (`dwell_usual_s`, `dwell_mean_s`, `dwell_longest_s`, `dwell_longest_stop`), energy |
 | `trajectories` | vehicle and replay frame (GeoParquet) | `vehicle`, `line`, `t_s`, `speed_kmh`, `heading_deg`, `charge_pct` (empty without a battery), `geometry`                                                      |
 | `stop_times`   | vehicle and planned stop            | `stop_seq`, `kind` (first stop of a trip, along it, back at the first stop), `planned_departure_s`, `arrival_s`, `departure_s`, `delay_s`                     |
 | `events`       | event (GeoParquet)                  | `kind` (`gridlock`, `energy_out`, `not_back`), `t_s`, `vehicle`, `line`, `geometry`                                                                           |
@@ -97,7 +114,7 @@ A table with no rows is left out. Trajectories have one row per vehicle and repl
 
 ## Not yet
 
-- Dwell is fixed per line; it does not depend on how many people board and alight.
+- Every departure of an hour gets the same number of passengers at a stop: there is no random variation between trips, and a late vehicle does not pick up the people who waited longer for it.
 - Background traffic follows the peak values per street, not origin–destination demand or traffic counts.
 - There is no live view while a run goes; the replay comes when it is done.
 - The run time target of NFR-PERF-04 has not been measured on a city-sized network yet.

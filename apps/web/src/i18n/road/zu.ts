@@ -59,6 +59,8 @@ export const roadZu = {
   "road.kpi.energy": "Amandla",
   "road.kpi.lowest": "Ishaja yebhethri ephansi kakhulu",
   "road.kpi.ranOut": "Ishaja iphelile",
+  "road.kpi.dwell": "Ukuma eziteshini, okomzila / isilinganiso",
+  "road.kpi.longestDwell": "Ukuma okude kakhulu",
   "road.events": "Izehlakalo",
   "road.event.gridlock": "{line}, imoto {n}: ibambeke imizuzu emi-5 ngo-{time}",
   "road.event.energy_out": "{line}, imoto {n}: ishaja iphele ngo-{time}",
@@ -132,7 +134,13 @@ export const roadZu = {
   "road.step.streets": "Ilayisha imigwaqo: amathayela angu-{done} kwangu-{of} webalazwe…",
   "road.note.junctionSetup":
     "Ukuhlelwa kwezimpambano: izimpambano ezingu-{on} zinamarobhothi, ezingu-{off} azinawo",
+  "road.note.stopSigns":
+    "Izimpawu zokuma: izimpambanomgwaqo ezingu-{planner} zisethwe njengokuma ezinhlangothini ezimbili noma zonke, ezingu-{osm} njengakwi-OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Izindawo zokuwela ezinokuqala: izimpambanomgwaqo ezingu-{junctions} lapho izimoto namabhasi zinikeza indlela abahamba ngezinyawo abangu-{people} ngehora",
   "road.note.gateOffStreet": "Idepho {depot}: elinye isango alikho eduze komgwaqo ibhasi elingawusebenzisa",
+  "road.note.flatGround":
+    "Ukuphakama komhlabathi akulayishekanga, ngakho imigwaqo iyisicaba kulokhu kusebenza: ukusetshenziswa kwebhethri akubali ukwenyuka nokwehla.",
   "road.note.noOsmSignals":
     "I-OpenStreetMap ayibonisi marobhothi kule migwaqo, ngakho yonke impambano isebenza ngaphandle kwamarobhothi futhi imigwaqo emincane ilinda izikhala ethrafikini yemigwaqo emikhulu. Nika izimpambano ezinkulu amarobhothi ku-GIS › Imigwaqo.",
   "road.note.lineCannotRun": "I-{line} ayikwazi ukuqhuba: {why}",

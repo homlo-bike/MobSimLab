@@ -660,10 +660,11 @@ describe("project workspace", () => {
     );
     window.history.replaceState(null, "", `/projects/${P1}/schematic`);
     render(<App />);
-    const alert = await screen.findByRole("alert", {}, { timeout: 3000 });
-    expect(alert.textContent).toMatch(/Ana Kovač saved the street setups while you were changing it/);
-    fireEvent.click(within(alert).getByRole("button", { name: "Use theirs" }));
-    expect(screen.queryByRole("alert")).toBeNull();
+    fireEvent.click(await screen.findByRole("button", { name: "Use theirs" }, { timeout: 3000 }));
+    expect(screen.getByRole("log").textContent).toMatch(
+      /Ana Kovač saved the street setups while you were changing it/,
+    );
+    expect(screen.queryByRole("button", { name: "Use theirs" })).toBeNull();
     expect(screen.getByText("Saved")).toBeTruthy();
   });
 
@@ -716,10 +717,13 @@ describe("project workspace", () => {
     try {
       window.history.replaceState(null, "", `/projects/${P1}/schematic`);
       render(<App />);
-      const recalculate = await screen.findByRole("button", { name: "Recalculate" });
-      expect(screen.getByText(/^Out of date:/)).toBeTruthy();
-      fireEvent.click(recalculate);
-      await waitFor(() => expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull());
+      // The whole workspace loads first, which can take more than a second on a busy CI runner.
+      const recalculate = await screen.findAllByRole("button", { name: "Recalculate" }, { timeout: 5000 });
+      expect(screen.getByRole("log").textContent).toMatch(/Out of date:/);
+      fireEvent.click(recalculate[0]!);
+      await waitFor(() => expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull(), {
+        timeout: 3000,
+      });
     } finally {
       forgetAnswers();
     }
@@ -1156,19 +1160,14 @@ describe("user menu and settings", () => {
     );
   });
 
-  it("switches the message console on and chooses the kinds of message it shows", async () => {
+  it("has the message console on by default, chooses the kinds of message it shows and switches it off", async () => {
     const calls = stubApi(owner);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Account and settings" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /User settings/ }));
     fireEvent.click(screen.getByRole("tab", { name: "App settings" }));
     const toggle = screen.getByRole("switch", { name: "Message console under the map" });
-    expect(toggle.getAttribute("aria-checked")).toBe("false");
-    expect(screen.queryByRole("switch", { name: "System messages" })).toBeNull();
-    fireEvent.click(toggle);
-    await waitFor(() =>
-      expect(calls.find((c) => c.url === "/api/auth/preferences")?.body).toEqual({ messageConsole: true }),
-    );
+    expect(toggle.getAttribute("aria-checked")).toBe("true");
     // Every kind is shown until the planner turns one off.
     const system = screen.getByRole("switch", { name: "System messages" });
     expect(system.getAttribute("aria-checked")).toBe("true");
@@ -1179,6 +1178,13 @@ describe("user menu and settings", () => {
         consoleKinds: ["tool", "suggestion", "warning", "error", "agent"],
       }),
     );
+    fireEvent.click(toggle);
+    await waitFor(() =>
+      expect(calls.filter((c) => c.url === "/api/auth/preferences").at(-1)?.body).toEqual({
+        messageConsole: false,
+      }),
+    );
+    expect(screen.queryByRole("switch", { name: "System messages" })).toBeNull();
   });
 
   it("shows the setup wizard to the Owner and sends the CSRF token", async () => {

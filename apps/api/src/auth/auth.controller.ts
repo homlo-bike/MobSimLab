@@ -28,8 +28,9 @@ import { AuthService } from "./auth.service";
 import { describeOidcError, OidcNotConfiguredError, OidcService } from "./oidc.service";
 import { PictureService, pictureUrl } from "./picture.service";
 import { ABSOLUTE_MS, hashToken, type MslRequest, SessionService } from "./session.service";
+import { LOG_LEVELS } from "../logging/logger";
 
-/** The project layers a person can keep shown on every map tab (web `PINNED_LAYERS`). */
+/** The project layers a person could keep shown on every map tab before the layer list (still read, then ignored). */
 export const PINNED_LAYERS = [
   "serviceLines",
   "tracks",
@@ -38,6 +39,31 @@ export const PINNED_LAYERS = [
   "streetSetups",
   "regions",
 ] as const;
+
+/** A layer of the map's layer list: `kind:name`, such as `element:tracks`, `tool:railways` or `overlay:ogc-…`. */
+const layerId = z.string().regex(/^[a-z]+:[A-Za-z0-9_.-]{1,80}$/);
+const BLEND_MODES = ["normal", "multiply", "screen", "darken", "lighten", "add"] as const;
+/** One project's map layer list (web `map/layerStack.ts`). */
+export const layerStack = z.strictObject({
+  order: z.array(layerId).max(200).optional(),
+  visible: z
+    .record(layerId, z.boolean())
+    .refine((r) => Object.keys(r).length <= 200)
+    .optional(),
+  opacity: z
+    .record(layerId, z.number().min(0).max(1))
+    .refine((r) => Object.keys(r).length <= 200)
+    .optional(),
+  blend: z
+    .record(layerId, z.enum(BLEND_MODES))
+    .refine((r) => Object.keys(r).length <= 200)
+    .optional(),
+  /** The day shown by daily imagery basemaps, YYYY-MM-DD. */
+  day: z
+    .record(layerId, z.string().regex(/^\d{4}-\d{2}-\d{2}$/))
+    .refine((r) => Object.keys(r).length <= 200)
+    .optional(),
+});
 
 /**
  * Per-user preferences that follow the person to other devices. `language` is "system" (follow the browser)
@@ -60,9 +86,17 @@ export const preferencesBody = z.strictObject({
     .array(z.enum(["tool", "suggestion", "warning", "system", "error", "agent"]))
     .max(6)
     .optional(),
-  /** Per project (by id), the project layers the person keeps shown on every map tab. Sent whole when changed. */
+  /** Show the server's and the browser's log lines in the console (off when absent), and the browser's level. */
+  consoleLogs: z.boolean().optional(),
+  webLogLevel: z.enum(LOG_LEVELS).optional(),
+  /**
+   * Per project (by id), the person's map layer list (web `map/layerStack.ts`): the layers' order top first, which
+   * are switched on or off, their opacity, the imagery's blend mode and the day of daily imagery. Sent whole when
+   * changed. Before the layer list it was the project layers kept shown on every map tab, which is still read (and
+   * then ignored).
+   */
   mapLayers: z
-    .record(z.uuid(), z.array(z.enum(PINNED_LAYERS)).max(PINNED_LAYERS.length))
+    .record(z.uuid(), z.union([z.array(z.enum(PINNED_LAYERS)).max(PINNED_LAYERS.length), layerStack]))
     .refine((r) => Object.keys(r).length <= 2000, "too many projects")
     .optional(),
 });

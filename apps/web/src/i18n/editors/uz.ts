@@ -14,7 +14,7 @@ export const editorsUz = {
   "rail.stations.one": "{count} ta stansiya",
   "rail.stations.other": "{count} ta stansiya",
   "rail.backToNetwork": "Tarmoqqa qaytish",
-  "street.allLines": "Barcha liniyalar",
+  "street.finishEditing": "Tahrirlashni yakunlash",
   "street.pickLine":
     "Sozlamalarini ko‘rish uchun xaritada yoki ro‘yxatda liniyani tanlang yoki yangisini boshlang.",
   "rail.multi.mixed": "Turli qiymatlar",
@@ -354,6 +354,15 @@ export const editorsUz = {
     "Boshlash uchun ulanish nuqtasi yoki xaritani bosing, nuqtalar qoʻshish uchun bosing, tugatish uchun ulanish nuqtasini bosing yoki ikki marta bosing. + / − sathni oʻzgartiradi.",
   "rail.hint.turnout":
     "Strelkali oʻtkazgich (ikki yoʻlli liniyada ikki tomonlama tutashma) qoʻyish uchun yoʻlni bosing, keyin tarmoqni chizing.",
+  "rail.hint.branch":
+    "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Yana bir strelka qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani tarmoqsiz qoldiradi.",
+  "rail.single.title": "Bir yo'lli uchastkalar",
+  "rail.single.add": "Bir yo'lli uchastka qo'shish",
+  "rail.single.from": "dan (m)",
+  "rail.single.to": "gacha (m)",
+  "rail.single.remove": "Bu uchastkani olib tashlash",
+  "rail.single.hint":
+    "Ikki yo'lli liniyaning poyezdlar ikki yo'nalishda foydalanadigan bitta yo'l sifatida quriladigan qismi, masalan, tor ko'prik. Har bir uchidagi o'tish strelkasi ikki yo'lni bog'laydi; uchastka yo'l uchlaridan bitta o'tish uzunligicha uzoqda turadi.",
   "rail.hint.crossover": "Oʻtish yoʻlini qoʻyish uchun ikki yoʻlli liniyani bosing.",
   "rail.hint.signal": "Svetofor qoʻyish uchun yoʻlni bosing. F tanlangan svetoforni buradi.",
   "rail.hint.pan": "Xaritani siljitish uchun torting.",
@@ -367,8 +376,6 @@ export const editorsUz = {
   "rail.railsFailed": "Baʼzi mavjud temir yoʻllar yuklanmadi.",
   "rail.crossingsWhereLoaded": "Kesishmalar faqat koʻchalar yuklangan joyda topiladi.",
   "rail.joinsWhereLoaded": "Yangi yoʻllar mavjud temir yoʻllarga faqat ular yuklangan joyda ulanadi.",
-  "rail.existingWhereLoaded":
-    "Mavjud temir yo‘llar bilan tekshiruvlar faqat hozirgacha yuklangan xarita qismlarini qamraydi: xaritani surganingizda ularning soni o‘zgaradi.",
   "rail.moveMap": "Qayta urinish uchun xaritani siljiting.",
   "rail.pick.clickStation": "Liniyaga qoʻshish uchun stansiyani bosing.",
   "rail.pick.thisStation": "Bu stansiya",
@@ -425,7 +432,14 @@ export const editorsUz = {
   "street.reliability": "Ishonchlilik",
   "street.reliabilityFacts": "{mixed} asosiy yoʻl oqimida · {lanes} avtobus yoʻlaklarida",
   "street.reliabilityDelay": "Tigʻiz soatlarda safar vaqtiga taxminan {min} daqiqa tirbandlik kechikishi",
+  "street.junctionWaits": "Chorrahalar",
+  "street.junctionSignals": "svetoforlar: {count}",
+  "street.junctionStops": "STOP belgilari: {count}",
+  "street.junctionAllWay": "hamma tomondan to‘xtash: {count}",
+  "street.junctionZebras": "piyodalar o‘tish joylari: {count}",
+  "street.junctionWaitMin": "yurish vaqtida taxminan {min} daq kutish",
   "street.inTrafficOn": "{streets} da tirbandlikda.",
+  "street.directness": "Toʻgʻrilik",
   "street.giveBusLane": "GIS yorligʻida bu koʻchalarga tirbandlikdan ajratilgan avtobus yoʻlagi bering.",
   "street.untitled": "Nomsiz liniya",
   "street.mode": "Tur",
@@ -450,6 +464,9 @@ export const editorsUz = {
   "street.deletePoint": "{n} nuqtani oʻchirish",
   "street.delete": "Oʻchirish",
   "street.sideSwitch": "Tomonni almashtirish",
+  "street.stopDesign": "Bekat turi",
+  "street.stopDesign.curbside": "Yo‘l chetida",
+  "street.stopDesign.bay": "Avtobus cho‘ntagi",
   "street.sideAdds": "Bu bekatga qarshi yo‘lakdan xizmat ko‘rsatish {length} qo‘shadi.",
   "street.sideSaves": "Bu bekatga qarshi yo‘lakdan xizmat ko‘rsatish {length} tejaydi.",
   "street.backTo1": "1 nuqtaga qaytish",
@@ -482,6 +499,10 @@ export const editorsUz = {
   "street.service": "Qatnov",
   "street.dwell": "Har bir bekatda turish",
   "street.layover": "Har bir oxirgi bekatda dam olish",
+  "street.doorChannels": "Eshik oqimlari (eshiklar × yonma-yon odamlar)",
+  "street.fareCollection": "Yoʻl haqini toʻlash",
+  "street.fare.on_board": "Transportda, old eshikda",
+  "street.fare.off_board": "Transportdan tashqarida, barcha eshiklarda",
   "street.showRoads": "Bu transport foydalana oladigan koʻchalarni koʻrsatish",
   "street.greenWire": "(yashil: kontakt tarmogʻi)",
   "street.rulesNote":
@@ -679,16 +700,31 @@ export const editorsUz = {
   "setup.legend.lanes": "Yoʻlaklar, {zoom} masshtabdan",
   "setup.junction.title": "Chorraha",
   "setup.junction.unnamed": "Nomsiz chorraha",
-  "setup.junction.osmYes": "OpenStreetMap: svetofor bor",
-  "setup.junction.osmNo": "OpenStreetMap: svetofor yoʻq",
-  "setup.junction.lights": "Svetofor",
   "setup.junction.asOsm": "OpenStreetMap’dagidek",
-  "setup.junction.yes": "Svetofor bor",
-  "setup.junction.no": "Svetofor yoʻq",
+  "setup.junction.controlLabel": "Harakatni boshqarish",
+  "setup.junction.control.signals": "Svetofor",
+  "setup.junction.control.two_way_stop": "Ikki tomonlama to‘xtash",
+  "setup.junction.control.all_way_stop": "Har tomondan to‘xtash",
+  "setup.junction.control.none": "Boshqaruvsiz",
+  "setup.junction.osm.signals": "OpenStreetMap: svetofor",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: ikkinchi darajali ko‘chalarda «To‘xtash» belgilari",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: har tomondan to‘xtash",
+  "setup.junction.osm.none": "OpenStreetMap: svetofor ham, «To‘xtash» belgisi ham yo‘q",
+  "setup.junction.osmZebra": "«zebra» o‘tish joyi",
+  "setup.junction.mainRoad": "Asosiy yo‘l",
+  "setup.junction.mainNote":
+    "Asosiy yo‘l birinchi o‘tadi; boshqa ko‘chalar STOP belgisida to‘xtaydi. Ko‘chani asosiy yo‘lga qo‘shish yoki olib tashlash uchun ustiga bosing.",
+  "setup.junction.crossings": "Piyodalar o‘tish joylari",
+  "setup.junction.crossings.priority": "Avval piyodalar",
+  "setup.junction.crossings.none": "Ustunliksiz",
+  "setup.junction.crossings.lights": "Svetoforda piyodalar o‘z yashilida o‘tadi.",
+  "setup.junction.people": "Kesib o‘tuvchi piyodalar",
+  "setup.junction.peoplePerHour": "kishi/soat",
+  "setup.junction.peopleNote":
+    "Chorrahaning barcha o‘tish joylari birgalikda. Yo‘l simulyatsiyasida avtomobillar va avtobuslar ular uchun to‘xtaydi. Bo‘sh: soatiga {count}, odatiy qiymat.",
   "setup.junction.note":
-    "Yoʻl simulyatsiyasi bu yerda avtobus va mashinalarni qizil chiroqda toʻxtatadi, piyoda vaqtiga esa oʻtish joylaridagi kutish qoʻshiladi.",
+    "Yo‘l simulyatsiyasi avtobus va avtomobillarni shu boshqaruv bo‘yicha yurgizadi: qizilda kutadi, STOP belgisida to‘xtaydi va asosiy yo‘lga yo‘l beradi. Piyoda vaqtiga svetoforli o‘tish joylaridagi kutish qo‘shiladi.",
   "setup.junction.selected": "Tanlangan chorrahalar: {count}",
-  "setup.junction.mix": "Svetoforli: {on} · svetoforsiz: {off}",
   "setup.junction.differ":
     "Hozir ular har xil, shuning uchun hech narsa belgilanmagan. Tanlovingiz hammasiga qoʻllanadi.",
   "setup.junction.unselect": "{name}ni tanlovdan chiqarish",
@@ -696,8 +732,11 @@ export const editorsUz = {
   "setup.junction.more": "Bir nechtasini birga sozlash uchun Shift bilan boshqa chorrahalarni bosing.",
   "setup.junction.listTitle": "Sozlangan chorrahalar · {count}",
   "setup.junction.listEmpty":
-    "Hali yoʻq. {zoom} masshtabdan chorrahaga bosib, svetofor qoʻying yoki olib tashlang.",
+    "Hozircha yo‘q. {zoom} masshtabidan chorrahaga bosib, uning svetofori, «To‘xtash» belgilari yoki o‘tish joylarini belgilang.",
   "setup.legend.signals": "Svetoforli chorraha",
+  "setup.legend.stop": "STOP belgisi va to‘xtash chizig‘i",
+  "setup.legend.mainRoad": "Ikki tomonlama to‘xtashdagi asosiy yo‘l",
+  "setup.legend.zebra": "Piyodalar birinchi o‘tadigan o‘tish joyi",
   "setup.v.busNoDelay":
     "Bu turdagi koʻchada tirbandlik kechikishi hisoblanmaydi; u asosiy yoʻllarda hisoblanadi.",
   "setup.v.busSeparated": "Ajratilgan avtobus yoʻlagi: tirbandlik avtobuslarni kechiktirmaydi.",
@@ -734,6 +773,8 @@ export const editorsUz = {
   "setup.class.road": "yoʻl",
   "setup.class.pedestrian": "piyodalar hududi",
   "setup.class.motorway_link": "avtomagistral ulanishi",
+  "setup.class.motorway": "Avtomagistral",
+  "setup.class.bus_guideway": "Yo‘naltiruvchi avtobus yo‘li",
   "setup.x.label": "Koʻndalang kesim: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "yoʻlak",
@@ -1134,7 +1175,7 @@ export const editorsUz = {
   "jp.walkNote":
     "A va B atrofidagi ko'chalarni yuklab bo'lmadi, shuning uchun piyoda yurish to'g'ri chiziq masofasi × 1,3 deb olinadi. Standart qiymatlar farazlar kutubxonasidan olingan.",
   "jp.walkStreets":
-    "A dan va B gacha piyoda yurish ko'chalar bo'ylab o'tadi, ularning qiyaligi va svetoforli o'tish joylaridagi kutish hisobga olinadi. O'tish paytidagi piyoda yurish to'g'ri chiziq masofasi × 1,3 deb olinadi. Standart qiymatlar farazlar kutubxonasidan olingan.",
+    "A dan va B gacha piyoda yurish ko'chalar bo'ylab o'tadi, ularning qiyaligi va svetoforli o'tish joylaridagi kutish hisobga olinadi. O'tish paytidagi piyoda yurish ham ko'chalar bo'ylab o'tadi. Standart qiymatlar farazlar kutubxonasidan olingan.",
   "jp.walkStreetsLoading": "Piyoda yurish uchun ko'chalar yuklanmoqda…",
   "jp.slopeNote":
     "Piyoda yurish vaqti ikki uchi orasidagi qiyalik bo‘yicha hisoblanadi (yer balandliklari bilan Tobler funksiyasi): tepaga va tik pastga yurish ko‘proq vaqt oladi.",
@@ -1554,6 +1595,9 @@ export const editorsUz = {
   "capacity.replay.none": "Qayta ijro etadigan narsa yo‘q: bu davrda hech bir liniya yurmadi.",
   "capacity.replay.stopped":
     "Yurish erta to‘xtadi, shuning uchun o‘shandan keyin poyezdlar turib qoladi: {why}",
+  "capacity.planned.title": "Reja boʻyicha transport",
+  "capacity.planned.note":
+    "Hali hech qanday sinov ishga tushirilmagan. Har bir transport vositasi jadval qoʻygan joyda: deposida turibdi, oxirgi bekatda kutmoqda yoki oʻz yoʻnalishida. Poyezdlar kechikishsiz, koʻcha liniyalari transporti odatiy harakatda yuradi.",
   "capacity.summary":
     "{period} · zaxira bilan {trips} ta qatnov rejalashtirildi · {out} ta poyezd xizmatda, {reserve} ta zaxirada",
   "capacity.importNotes": "Import izohlari ({n})",
@@ -1652,6 +1696,12 @@ export const editorsUz = {
     "Liniyalar atrofidagi piyoda yuriladigan ko'chalarning {share} % bekat yoki stansiyadan {minutes} daqiqalik piyoda masofada.",
   "walk.crowFlies": "To'g'ri chiziqda {share} % bo'lardi: ko'chalar va yo'llar yurishni uzaytiradi.",
   "walk.bands": "Eng yaqin bekatgacha piyoda",
+  "walk.frequentPeople":
+    "Tez-tez qatnovga yaqin: {share} % liniyalari kun boʻyi har {headway} daqiqada yoki tezroq yuradigan bekatdan koʻpi bilan {minutes} daqiqa piyoda masofada yashaydi.",
+  "walk.frequentStreets":
+    "Tez-tez qatnovga yaqin: piyoda yuriladigan koʻchalarning {share} % liniyalari kun boʻyi har {headway} daqiqada yoki tezroq yuradigan bekatdan koʻpi bilan {minutes} daqiqa piyoda masofada.",
+  "walk.frequentNone":
+    "Hech bir liniya kun boʻyi har {headway} daqiqada yoki tezroq yurmaydi, shuning uchun hech bir bekat tez-tez qatnov hisoblanmaydi.",
   "walk.band": "{from}–{to} daq",
   "walk.bandOver": "{from} daq yoki ko'proq",
   "walk.residents": "Aholi",
@@ -1697,4 +1747,126 @@ export const editorsUz = {
   "rail.landToBuy": "Yer sotib olish kerak",
   "rail.landToBuyHint":
     "Yoʻl jamoat yoʻllaridan tashqarida oʻtadi: xarajat jadvallari uning boʻyidagi yerni (tunnel va koʻpriklarda emas) hamda u yer yuzida yetib boradigan stansiyalar ostidagi yerni, binolar uchun kompensatsiya bilan qoʻshadi.",
+  "suggest.open": "Yo'nalishlar taklif qilish",
+  "suggest.title": "Avtobus yo'nalishlarini taklif qilish",
+  "suggest.intro":
+    "Ko'p safarlarda yaxshi jamoat transporti yo'q joylarda, siz yurgiza oladigan avtobuslar soniga qarab yo'nalish loyihalarini chizadi. Siz chizgan yo'nalishlar o'zgarishsiz qoladi.",
+  "suggest.mode": "Transport turi",
+  "suggest.buses": "Ishlayotgan avtobuslar",
+  "suggest.maxLines": "Eng ko'p yo'nalish (0: cheklovsiz)",
+  "suggest.headway": "Eng tez-tez variantning oralig'i (daq)",
+  "suggest.walk": "Bekatgacha piyoda (m)",
+  "suggest.run": "Taklif qilish",
+  "suggest.close": "Yopish",
+  "suggest.loadingDemand": "So'nggi talab hisobi o'qilmoqda…",
+  "suggest.loadingPeople": "Odamlar yashaydigan joylar yuklanmoqda…",
+  "suggest.computing": "Yo'nalish loyihalari chizilmoqda…",
+  "suggest.fromDemand":
+    "{date} talab hisobidan: jamoat transporti yomon xizmat ko'rsatadigan hududlar orasidagi safarlar.",
+  "suggest.fromEstimate":
+    "Taxmin, kalibrlanmagan: hudud markazlari bor tugallangan talab hisobi yo'q, shuning uchun safarlar {area} ichida odamlar yashaydigan joylardan taqsimlanadi. Talab hisobi (Talab bo'limi) yaxshiroq loyihalar beradi.",
+  "suggest.areaProject": "loyiha hududi",
+  "suggest.areaView": "xarita ko'rinishi",
+  "suggest.noArea": "Ko'riladigan hudud yo'q: loyiha hududini chizing yoki xaritani suring.",
+  "suggest.tooLarge":
+    "Hudud taxmin uchun juda katta ({km} km dan keng). Yaqinlashtiring yoki kichikroq loyiha hududini chizing.",
+  "suggest.popLoading":
+    "{countries} aholi ma'lumotlari hali serverga yuklanmoqda. Bir necha daqiqadan keyin qayta urinib ko'ring.",
+  "suggest.popUnavailable":
+    "Bu hudud uchun aholi ma'lumotlari yo'q: {reason}. GAT › Aholi bo'limida aholi qatlamini import qiling.",
+  "suggest.problem.noTrips":
+    "Xizmat ko'rsatiladigan safar yo'q: talab hisobida jamoat transporti yomon xizmat ko'rsatadigan safarlar yo'q yoki hududda hech kim yashamaydi.",
+  "suggest.problem.noCandidates":
+    "Hech qanday yo'nalish chizib bo'lmaydi: eng kuchli safarlar {km} km dan qisqa yoki ular bo'ylab yo'nalish juda egri bo'lardi.",
+  "suggest.problem.fewBuses":
+    "Eng qisqa yo'nalish loyihasiga ham siz belgilagandan ko'p avtobus kerak. Ko'proq avtobus yoki uzunroq oraliqqa ruxsat bering.",
+  "suggest.problem.weakLines":
+    "Arziydigan yo'nalish uchun talab juda kam: ba'zi yo'nalish loyihalari avtobus-soatiga {min} dan kam safarga xizmat ko'rsatadi va chiqarib tashlandi.",
+  "suggest.served":
+    "Ish kunidagi {trips} safarga yo'nalishlaringiz allaqachon xizmat ko'rsatadi; ular chiqarib tashlandi.",
+  "suggest.kind.frequent": "Tez-tez yo'nalishlar",
+  "suggest.kind.balanced": "Muvozanatli",
+  "suggest.kind.coverage": "Keng qamrov",
+  "suggest.optionLine": "{lines} yo'nalish · har {headway} daq · {buses} avtobus",
+  "suggest.trips":
+    "Ish kuni xizmat ko'rsatilgan safarlar: {direct} to'g'ridan-to'g'ri, {change} bir almashuv bilan (barcha safarlarning {share} %)",
+  "suggest.people": "Bekatdan piyoda masofadagi odamlar: {people}",
+  "suggest.productivity": "Avtobus-soatiga {rate} safar · ish kuni {hours} avtobus-soat",
+  "suggest.cost": "Ishlatish xarajati yiliga taxminan {cost} AQSh dollari (kutubxona stavkasi, 2023 XQP)",
+  "suggest.show": "Xaritada ko'rsatish",
+  "suggest.shown": "Xaritada",
+  "suggest.addAll": "Bu yo'nalishlarni qo'shish",
+  "suggest.add": "Qo'shish",
+  "suggest.lineRow": "{km} km · {stops} bekat · {buses} avtobus · {trips} safar",
+  "suggest.lineName": "Taklif qilingan yo'nalish {n}",
+  "suggest.added":
+    "{n} yo'nalish qo'shildi va ko'chalar bo'ylab yo'naltirildi. Bekatlarni surish va har qanday yo'nalish kabi o'zgartirish uchun yo'nalishni oching; uning yo'li ko'cha sozlamalaringiz bilan qayta hisoblanadi.",
+  "suggest.estimateNote":
+    "Uzunliklar va avtobuslar bekatlar orasidagi to'g'ri chiziqlar bo'yicha taxmin; yo'nalish ko'chalar bo'ylab yo'naltirilgach hisoblanadi.",
+  "suggest.routing": "Qo'shilgan yo'nalishlar ko'chalar bo'ylab yo'naltirilmoqda… {count} tadan {done}",
+  "suggest.notRouted":
+    "{name}: ko'chalarda to'liq yo'l topilmadi. Yo'nalishni oching va qizil bekatlarini avtobus yura oladigan ko'chalarga suring.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Manzillarga yetib borish imkoni",
+  "acc.intro":
+    "Har bir talab hududi aholisi jamoat transporti va piyoda 30, 45 va 60 daqiqada nechta ish o'rni, maktab, oliygoh, kasalxona va poliklinikaga yeta oladi, loyiha yo'nalishlaridan oldin va keyin. Vaqt hudud markazidan eshikdan eshikkacha, 07:00 dan 09:00 gacha har 10 daqiqadagi jo'nashlarning o'rtachasi.",
+  "acc.beforeGtfs":
+    "Oldin: GTFS dan import qilingan mavjud tarmoq ({count} manba). Keyin: loyiha yo'nalishlari va mavjud tarmoq.",
+  "acc.beforeWalk":
+    "Oldin: faqat piyoda, chunki GTFS dan mavjud tarmoq import qilinmagan. Keyin: loyiha yo'nalishlari.",
+  "acc.drawFirst": "Avval ko'cha yo'nalishini chizing yoki temir yo'l yo'nalishlarini e'lon qiling.",
+  "acc.compute": "Yetib borishni hisoblash",
+  "acc.computeAgain": "Qayta hisoblash",
+  "acc.step.zones": "Hududlarning aholisi, ish o'rinlari va joylari yuklanmoqda…",
+  "acc.step.before": "Oldingi yo'l vaqtlari…",
+  "acc.step.after": "Keyingi yo'l vaqtlari…",
+  "acc.stale":
+    "Hisoblashdan keyin yo'nalishlar, hududlar yoki manzillar o'zgardi. Yangilash uchun qayta hisoblang.",
+  "acc.what": "Manzillar",
+  "acc.within": "Ichida",
+  "acc.minutes": "{minutes} daq",
+  "acc.kind.jobs": "Ish o'rinlari",
+  "acc.kind.schools": "Maktablar",
+  "acc.kind.universities": "Universitetlar va kollejlar",
+  "acc.kind.hospitals": "Kasalxonalar",
+  "acc.kind.clinics": "Poliklinikalar va shifokorlar",
+  "acc.headline": "Bir aholi o'rtacha {minutes} daqiqada {after} ({what}) ga yetadi, oldin {before}.",
+  "acc.gaining":
+    "{total} aholidan {people} kishi avvalgidan ko'proqqa yetadi; {newly} kishi ilk bor biror joyga yetadi.",
+  "acc.showOnMap": "Xaritada ko'rsatish",
+  "acc.mapShows": "Xarita ko'rsatadi",
+  "acc.show.after": "Keyin",
+  "acc.show.before": "Oldin",
+  "acc.show.gain": "O'sish",
+  "acc.legend.none": "yo'q",
+  "acc.legend.noGain": "o'sish yo'q",
+  "acc.selected": "{name}: {people} aholi {minutes} daqiqada {after} ({what}) ga yetadi (oldin {before}).",
+  "acc.table": "Hududlar bo'yicha yetib borish",
+  "acc.tableCaption":
+    "{minutes} daqiqadagi {what}, eng katta o'sish birinchi. Hududga o'tish uchun unga teging.",
+  "acc.col.zone": "Hudud",
+  "acc.col.people": "Aholi",
+  "acc.col.before": "Oldin",
+  "acc.col.after": "Keyin",
+  "acc.col.gain": "O'sish",
+  "acc.prev": "Oldingi",
+  "acc.next": "Keyingi",
+  "acc.page": "{page} / {pages} sahifa",
+  "acc.note":
+    "Jamlangan imkoniyatlar o'lchovi (Geurs va van Wee 2004). Ish o'rinlari, maktablar, kasalxonalar va boshqa joylar talab hududlaridan olinadi: loyihaning o'z qiymatlari, aks holda WorldPop va OpenStreetMap. Bekatlarga piyoda yurish to'g'ri chiziqni aylanma koeffitsiyentiga ko'paytirilgani, sayohat rejalashtiruvchining piyoda tezligida.",
+  "acc.note.capped":
+    "Binolar va joylarning {count} ta xarita plitkasi chiqarib tashlandi: hududlar juda katta maydonni qamraydi.",
+  "acc.note.outside": "Yuklangan {count} ta manzil hech bir hudud ichida emas va hisoblanmaydi.",
+  "acc.note.noCountry": "Mamlakatdagi bandlar ulushi yuklanmadi, shuning uchun odatiy ulush ishlatiladi.",
+  "acc.upload.title": "O'z manzillaringiz",
+  "acc.upload.hint":
+    "Nuqtalardan iborat GeoJSON faylini yuklang. Toifa category, kind, type yoki amenity xossasidan, soni count, jobs, capacity, weight yoki value dan olinadi (bo'lmasa 1).",
+  "acc.upload.button": "Manzillarni yuklash",
+  "acc.upload.replace": "Almashtirish",
+  "acc.upload.remove": "O'chirish",
+  "acc.upload.loaded": "{name}: {count} nuqta ({kinds})",
+  "acc.upload.notGeoJson": "Bu obyektli GeoJSON fayli emas.",
+  "acc.upload.noPoints": "Faylda nuqta yo'q.",
+  "acc.upload.skipped":
+    "{count} obyekt chiqarib tashlandi: joylashuvsiz, 10 000 dan ortiq nuqta yoki 12 dan ortiq toifa.",
 } satisfies EditorMessages;

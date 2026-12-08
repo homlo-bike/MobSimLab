@@ -48,6 +48,7 @@ import { activePlugins } from "../../plugins/registry";
 import { ferryLines } from "../tables/ferries";
 import { ropewayLines } from "../tables/ropeways";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 /** Cost tables settings (drawing kind `costs`): the country the planner chose for prices. */
 export interface CostsDoc {
@@ -56,6 +57,11 @@ export interface CostsDoc {
 
 interface Props {
   railway: Network | null;
+  /**
+   * Nothing was worked out from the drawings yet (the planner has not pressed Calculate): the notice above the
+   * tables says so, so the tables do not say there is nothing to measure (B105).
+   */
+  notCalculated?: boolean;
   streetLines: StreetLinesDoc | null;
   /** The plugin tools' lines by line key (the cable cars and ferries are priced). */
   pluginLines?: Readonly<Record<string, SavedPluginLine>>;
@@ -168,6 +174,7 @@ export function CostTables({
   canSave = false,
   regions = NO_REGIONS,
   landApi = DEFAULT_LAND_API,
+  notCalculated = false,
 }: Props) {
   const { t, language } = useI18n();
   const modeLabel = useModeLabel();
@@ -346,12 +353,12 @@ export function CostTables({
                 })}
           </span>
         </div>
-        {railError && (
-          <p role="alert" className="mt-3 text-sm text-red-700">
-            {t("tbl.railwayUnreadable", { error: railError })}
-          </p>
-        )}
-        {empty ? (
+        <ConsoleLine
+          kind="error"
+          source={t("tab.tables")}
+          text={railError ? t("tbl.railwayUnreadable", { error: railError }) : null}
+        />
+        {empty && notCalculated ? null : empty ? (
           <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
             {t("cost.nothing")}
           </p>
@@ -992,11 +999,11 @@ function PricesSection({
         </select>
         {!chosen && econ && <span className="text-xs text-slate-500">{t("cost.foundAtLocation")}</span>}
       </div>
-      {error && (
-        <p role="alert" className="mt-2 text-sm text-amber-800">
-          {t("cost.wbError", { error, year: BASE_YEAR })}
-        </p>
-      )}
+      <ConsoleLine
+        kind="warning"
+        source={t("tab.tables")}
+        text={error ? t("cost.wbError", { error, year: BASE_YEAR }) : null}
+      />
       {!econ && !error && !code && (
         <p className="mt-2 text-sm text-slate-600">{t("cost.noPlace", { year: BASE_YEAR })}</p>
       )}

@@ -47,6 +47,7 @@ import {
   zonesToGeoJson,
 } from "./zones";
 import { engineErrorText } from "../../i18n/engine";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 interface Props {
   /** The published network: street lines, rail service lines and plugin lines. */
@@ -301,15 +302,36 @@ export function DemandSection({
     return { currency: costs.currency, gdp_per_capita: gdp, ppp_per_usd: (costs.ppp ?? 1) * rate };
   }, [country.gdpPerCapita, costs?.currency, costs?.ppp, rate]);
 
+  // Estimated zones where nobody lives: in all of them, or in some while part of the people could not be loaded
+  // (WorldPop, or the buildings from OpenStreetMap). The model would spread zeros where people do live (B106; the
+  // retest had 224 of 596 zones empty after 34 tiles failed, and Run stayed on). Empty zones with every source
+  // loaded are taken as they are (a park, an industrial area).
+  const nobody = (est: Estimated | null, d: ZoneData | null): string | null => {
+    if (!est || !d || !est.zones.length) return null;
+    const empty = est.zones.filter((z) => !(z.population > 0)).length;
+    const incomplete = d.failed > 0 || d.popReasons.length > 0;
+    return empty && (empty === est.zones.length || incomplete)
+      ? [
+          t("dem.note.noPeople", { count: empty }),
+          ...d.popReasons.map((r) => `WorldPop: ${r}`),
+          d.failed ? t("dem.data.failed", { count: d.failed }) : null,
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : null;
+  };
+  const noPeople = nobody(estimated, current);
   const blocker = !transit.lines.length
     ? t("dem.block.noLines")
     : !zones.length
       ? t("dem.block.noZones")
-      : !economy
-        ? indError
-          ? t("dem.block.noWorldBank", { error: indError })
-          : t("dem.block.waiting")
-        : null;
+      : noPeople
+        ? noPeople
+        : !economy
+          ? indError
+            ? t("dem.block.noWorldBank", { error: indError })
+            : t("dem.block.waiting")
+          : null;
 
   const start = async () => {
     if (!runs || blocker || !economy) return;
@@ -329,6 +351,11 @@ export function DemandSection({
         regions,
         prefs: preferences,
       });
+      const none = nobody(est, d);
+      if (none) {
+        setRunError(none);
+        return;
+      }
       const { bundle, summary } = makeBundle(est.zones, transit, economy, streetSetups);
       // The server loads the streets around the zones; it takes at most MAX_DEMAND_TILES tiles.
       const tiles = demandTiles(bundle.zones.map((z) => z.centroid));
@@ -468,11 +495,7 @@ export function DemandSection({
           <p className="mt-2 text-sm text-slate-500">
             {doc?.source === "own" ? t("dem.ownHint") : t("dem.autoHint", { max: fmt(maxZones) })}
           </p>
-          {uploadError && (
-            <p role="alert" className="mt-2 text-sm text-red-700">
-              {uploadError}
-            </p>
-          )}
+          <ConsoleLine kind="error" source={t("tab.tables")} text={uploadError} />
           {uploadNotes.length > 0 && (
             <ul className="mt-2 list-disc pl-5 text-sm text-slate-600">
               {uploadNotes.map((n) => (
@@ -495,11 +518,7 @@ export function DemandSection({
                   {t("dem.loading", { pct: fmt(loading * 100) })}
                 </span>
               )}
-              {loadError && (
-                <span role="alert" className="text-red-700">
-                  {loadError}
-                </span>
-              )}
+              <ConsoleLine kind="error" source={t("tab.tables")} text={loadError} />
             </div>
           )}
           {current && <DataNotes data={current} estimated={estimated} />}
@@ -543,11 +562,7 @@ export function DemandSection({
               </button>
             )}
           </div>
-          {runError && (
-            <p role="alert" className="mt-2 text-sm text-red-700">
-              {runError}
-            </p>
-          )}
+          <ConsoleLine kind="error" source={t("tab.tables")} text={runError} />
           {viewing && <RunStatusLine run={viewing} />}
           {saved.length > 0 && (
             <SavedRuns
@@ -731,8 +746,14 @@ function ValueCell({
     : source
       ? t("dem.from", { source: t(SOURCE_LABEL[source]) })
       : undefined;
+  // A value nothing was found for (the data could not be loaded) is left empty, not shown as 0 (B106).
+  const shown = source === "none" ? undefined : estimate;
   if (!editable)
-    return <span className={hasOwn ? "font-medium" : "text-slate-500"}>{fmt(hasOwn ? own : estimate)}</span>;
+    return (
+      <span className={hasOwn ? "font-medium" : "text-slate-500"} title={title}>
+        {hasOwn ? fmt(own) : shown === undefined ? "–" : fmt(shown)}
+      </span>
+    );
   return (
     <input
       key={`${zone.id}-${field}-${hasOwn ? own : "x"}`}
@@ -740,7 +761,7 @@ function ValueCell({
       className={`input min-h-9 w-24 text-right ${hasOwn ? "font-medium" : "text-slate-500"}`}
       aria-label={t("dem.valueIn", { value: t(`dem.zf.${field}`), zone: zone.name })}
       title={title}
-      placeholder={estimate === undefined ? "" : fmt(estimate)}
+      placeholder={shown === undefined ? "" : fmt(shown)}
       defaultValue={hasOwn ? String(own) : ""}
       onBlur={(ev) => {
         const raw = ev.target.value.trim().replace(",", ".");
@@ -1046,6 +1067,46 @@ function Results({
           </table>
         </div>
       </div>
+      {result.unserved_lines && (
+        <div className="mt-4">
+          <h4 className="font-medium">{t("dem.unserved")}</h4>
+          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+            {result.unserved_lines.length
+              ? t("dem.unservedIntro", {
+                  ratio: demandValue("demand.transit.unserved_time_ratio", preferences),
+                })
+              : t("dem.unservedNone", {
+                  ratio: demandValue("demand.transit.unserved_time_ratio", preferences),
+                })}
+          </p>
+          {result.unserved_lines.length > 0 && (
+            <table className="mt-1 min-w-full text-sm">
+              <thead>
+                <tr className="border-b border-slate-200">
+                  <th className={th}>{t("dem.col.from")}</th>
+                  <th className={th}>{t("dem.col.to")}</th>
+                  <th className={`${th} text-right`}>{t("dem.col.tripsWeekday")}</th>
+                  <th className={`${th} text-right`}>{t("dem.col.ptVsCar")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.unserved_lines.slice(0, 15).map((u) => (
+                  <tr key={`${u.from}-${u.to}`} className="border-b border-slate-100">
+                    <td className={td}>{zoneName.get(u.from) ?? u.from}</td>
+                    <td className={td}>{zoneName.get(u.to) ?? u.to}</td>
+                    <td className={num}>{fmt(u.trips)}</td>
+                    <td className={num}>
+                      {u.transit_min === null
+                        ? t("dem.noPath", { car: fmt(u.car_min) })
+                        : t("dem.ptVsCarMin", { pt: fmt(u.transit_min), car: fmt(u.car_min) })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
       <p className="mt-4 text-sm text-slate-600">
         {t("dem.roads", { links: fmt(result.road.links.length), crowded: fmt(crowded) })}
       </p>
@@ -1107,11 +1168,7 @@ function GbfsField({ doc, onDoc }: { doc: DemandDoc | null; onDoc?: (doc: Demand
         />
       </label>
       <p className="mt-1 text-slate-500">{t("dem.gbfsHint")}</p>
-      {error && (
-        <p role="alert" className="mt-1 text-red-700">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="error" source={t("tab.tables")} text={error} />
     </div>
   );
 }

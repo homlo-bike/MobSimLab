@@ -8,6 +8,7 @@ import {
   BYTES_PER_TILE,
   closeRing,
   estimateArea,
+  largestPolygon,
   pointInRing,
   polygonsCover,
   polygonsKm2,
@@ -53,6 +54,16 @@ describe("project area polygons (large-area projects, step 1)", () => {
     expect(ringAreaKm2(square(36.25, 33.45, 0.1))).toBeCloseTo(103.3, 0);
     // The direction of the ring does not matter.
     expect(ringAreaKm2([...square(36.25, 33.45, 0.1)].reverse())).toBeCloseTo(103.3, 0);
+  });
+
+  it("finds the largest polygon, which decides whether Overpass is used (each polygon up to the limit)", () => {
+    // Three corridors of about 103 km² each: 310 km² together, the largest 103 km².
+    const corridors = [0, 1, 2].map((i) => ({ name: `C${i}`, ring: square(36.25 + i * 0.2, 33.45, 0.1) }));
+    const big = { name: "Big", ring: square(36.25, 34, 0.2) };
+    expect(largestPolygon(corridors)!.km2).toBeCloseTo(103.3, 0);
+    expect(largestPolygon([...corridors, big])).toMatchObject({ name: "Big" });
+    expect(largestPolygon([...corridors, big])!.km2).toBeGreaterThan(400);
+    expect(largestPolygon([])).toBeNull();
   });
 
   it("accepts polygons as the area window sends them and refuses broken ones", () => {

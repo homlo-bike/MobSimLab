@@ -3,7 +3,7 @@
  * worker/src/mobsim_worker/jobs/road): the scenario the panel builds, the result and the replay.
  */
 import type { LonLat, Mode } from "../street-lines/types";
-import type { Section } from "../street-setup/types";
+import type { JunctionControl, Section } from "../street-setup/types";
 import type { RoadMsg, RoadNote } from "./notes";
 
 export type Energy = "battery" | "trolleybus" | "other";
@@ -19,13 +19,21 @@ export interface RoadLine {
     width_m: number;
     max_speed_kmh: number;
     weight_t: number;
+    /** Mass it runs at, with its average passenger load (t). */
+    mass_t: number;
     energy: Energy;
     battery_kwh: number | null;
     hvac_kw: number;
   };
   dwell_s: number;
+  /**
+   * The dwell at each point of the circuit (index as `points`, a via point 0) in each hour from `hour_s`, from
+   * the people boarding and alighting (`dwells.ts`); absent: every stop takes `dwell_s`.
+   */
+  stop_dwells?: { hour_s: number; dwell_s: number[] }[];
   layover_s: number;
-  points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat }[];
+  /** The route points; `design: "bay"` on a stop built as a bus bay (the vehicle pulls off the lane there). */
+  points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat; design?: "bay" }[];
   legs: { coords: LonLat[]; time_s: number }[];
   departures: number[];
   pull_out: { coords: LonLat[]; time_s: number; at: number } | null;
@@ -69,14 +77,26 @@ export interface RoadScenario {
     cars_morning_peak?: number | null;
     cars_evening_peak?: number | null;
   }[];
-  /** Junctions with traffic lights given (`signals: true`) or taken away, by their OSM nodes (GIS tab). */
-  junctions?: { nodes: number[]; signals: boolean }[];
+  /**
+   * The GIS tab's junction setups by their OSM nodes: traffic lights given (`signals: true`) or taken away, the
+   * control and a two-way stop's main road (OSM ways). Unset: as OSM maps it.
+   */
+  junctions?: {
+    nodes: number[];
+    signals?: boolean;
+    control?: JunctionControl;
+    main?: number[];
+    priority_crossings?: boolean;
+    pedestrians_per_hour?: number;
+  }[];
   traffic: {
     defaults: { trunk: number; primary: number; secondary: number; tertiary: number; local: number };
     off_peak_share: number;
     peaks: [number, number][];
   };
   trolley_charge_kw: number;
+  /** People walking across a priority crossing junction per hour, where its setup gives none. */
+  crossing_pedestrians_per_hour?: number;
   /** SUMO's emission class of the background cars, for example `HBEFA4/PC_petrol_Euro-4`. */
   car_emission_class?: string;
   /**
@@ -121,6 +141,11 @@ export interface RoadLineResult {
   lost_traffic_s?: number;
   lost_signals_s?: number;
   back_in_depot?: number;
+  /**
+   * With dwells from passengers: the line's dwell, the average planned dwell at its stops in the period, and
+   * its longest stop. Absent when every stop took the line's dwell.
+   */
+  dwell?: { usual_s: number; mean_s: number; longest_s: number; stop: string };
   energy_use?: {
     kwh: number;
     km: number;
@@ -258,7 +283,8 @@ export interface Replay {
   begin: number;
   frame_s: number;
   frames: number;
-  lines: { index: number; name: string; color: string; mode: string }[];
+  /** The lines, with their vehicle's length and width, m (absent in replays made before they were recorded). */
+  lines: { index: number; name: string; color: string; mode: string; length_m?: number; width_m?: number }[];
   vehicles: {
     id: string;
     line: number;

@@ -460,6 +460,34 @@
     106
    ]
   },
+  "noise.tunnel_diffusivity_db": {
+   "*": [
+    -6,
+    -6,
+    0
+   ]
+  },
+  "noise.tunnel_wall_absorption": {
+   "*": [
+    0.05,
+    0.1,
+    0.3
+   ]
+  },
+  "noise.tunnel_opening_width_m": {
+   "*": [
+    7,
+    9,
+    12
+   ]
+  },
+  "noise.tunnel_opening_height_m": {
+   "*": [
+    5,
+    6,
+    8
+   ]
+  },
   "noise.ferry_cruise_lw_db": {
    "*": [
     105,
@@ -482,8 +510,52 @@
     115
    ]
   },
+  "noise.ferry_cruise_speed_slope_db": {
+   "*": [
+    25.19,
+    30.97,
+    36.75
+   ],
+   "ferry/monohull": [
+    0,
+    0,
+    0
+   ],
+   "ferry/catamaran": [
+    0,
+    0,
+    0
+   ],
+   "ferry/hydrofoil": [
+    0,
+    0,
+    0
+   ]
+  },
+  "noise.ferry_cruise_reference_speed_ms": {
+   "*": [
+    2.57,
+    2.57,
+    2.57
+   ]
+  },
   "noise.ferry_berth_lw_db": {
    "*": [
+    111,
+    115,
+    125
+   ],
+   "ferry/monohull": [
+    90,
+    100,
+    110
+   ],
+   "ferry/catamaran": [
+    90,
+    100,
+    110
+   ],
+   "ferry/hydrofoil": [
     90,
     100,
     110
@@ -491,6 +563,21 @@
   },
   "noise.ferry_source_height_m": {
    "*": [
+    10,
+    10,
+    10
+   ],
+   "ferry/monohull": [
+    3,
+    5,
+    10
+   ],
+   "ferry/catamaran": [
+    3,
+    5,
+    10
+   ],
+   "ferry/hydrofoil": [
     3,
     5,
     10

@@ -60,6 +60,8 @@ export const roadEn = {
   "road.kpi.energy": "Energy",
   "road.kpi.lowest": "Lowest battery charge",
   "road.kpi.ranOut": "Ran out of charge",
+  "road.kpi.dwell": "Dwell at stops, line's / average",
+  "road.kpi.longestDwell": "Longest dwell",
   "road.events": "Events",
   "road.event.gridlock": "{line}, vehicle {n}: stuck for 5 minutes at {time}",
   "road.event.energy_out": "{line}, vehicle {n}: out of charge at {time}",
@@ -128,7 +130,13 @@ export const roadEn = {
     "This run was saved before service times were recorded, so its vehicles keep their line's colour. Run it again to see them by punctuality.",
   "road.step.streets": "Loading the streets: {done} of {of} map tiles…",
   "road.note.junctionSetup": "Junction setup: {on} junctions given traffic lights, {off} without",
+  "road.note.stopSigns":
+    "Stop signs: {planner} junctions set up as two-way or all-way stops, {osm} as OpenStreetMap maps them",
+  "road.note.priorityCrossings":
+    "Priority crossings: {junctions} junctions where cars and buses give way to {people} people an hour walking across",
   "road.note.gateOffStreet": "Depot {depot}: a gate is not near a street a bus may use",
+  "road.note.flatGround":
+    "The ground heights did not load, so the streets are flat in this run: battery use leaves out climbs and descents.",
   "road.note.noOsmSignals":
     "OpenStreetMap maps no traffic lights on these streets, so every junction runs without lights and side streets wait for gaps in the main roads' traffic. Give the main junctions traffic lights in GIS › Streets.",
   "road.note.lineCannotRun": "{line} cannot run: {why}",

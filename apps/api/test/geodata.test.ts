@@ -139,8 +139,9 @@ describe("Geofabrik regions", () => {
         throw refused;
       }) as unknown as typeof fetch,
     });
+    // The server's own network, not Geofabrik: the message says so (Syria test, a container without a route).
     await expect(client.regions([6.9, 50.8, 7.1, 50.9])).rejects.toThrow(
-      "Geofabrik is unreachable: fetch failed (ECONNREFUSED)",
+      /download\.geofabrik\.de\) cannot be reached from this server \(ECONNREFUSED\)\. Check the server's network/,
     );
   });
 });

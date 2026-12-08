@@ -1611,6 +1611,35 @@
      1.0,
      1.5,
      2.5
+    ],
+    "bus": [
+     2.25,
+     2.5,
+     2.75
+    ],
+    "trolleybus": [
+     2.25,
+     2.5,
+     2.75
+    ],
+    "intercity_bus": [
+     2.25,
+     2.5,
+     2.75
+    ]
+   }
+  },
+  {
+   "id": "dwell.board_s_per_pax_on_board_fare",
+   "label": "Boarding time per passenger paying the fare on board (front door)",
+   "group": "Operations",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3.0,
+     3.5,
+     4.5
     ]
    }
   },
@@ -1639,6 +1668,26 @@
      12,
      16,
      24
+    ],
+    "bus": [
+     25,
+     40,
+     50
+    ],
+    "brt": [
+     40,
+     50,
+     60
+    ],
+    "trolleybus": [
+     25,
+     40,
+     50
+    ],
+    "intercity_bus": [
+     8,
+     16,
+     17
     ],
     "tram": [
      16,
@@ -3568,6 +3617,20 @@
    }
   },
   {
+   "id": "demand.transit.unserved_time_ratio",
+   "label": "Results: list a pair as badly served when public transport takes more than this many times the car time",
+   "group": "Demand",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     2,
+     2.5
+    ]
+   }
+  },
+  {
    "id": "demand.cycle.factor.track",
    "label": "Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street",
    "group": "Demand",
@@ -4013,6 +4076,90 @@
      100,
      200,
      400
+    ]
+   }
+  },
+  {
+   "id": "analysis.suggest_speed_kmh",
+   "label": "Line suggestions: speed of a draft bus between stops",
+   "group": "Analysis",
+   "unit": "km/h",
+   "kind": "number",
+   "values": {
+    "*": [
+     18,
+     22,
+     28
+    ]
+   }
+  },
+  {
+   "id": "analysis.suggest_detour",
+   "label": "Line suggestions: street length of a draft line over its straight length",
+   "group": "Analysis",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.15,
+     1.25,
+     1.4
+    ]
+   }
+  },
+  {
+   "id": "analysis.suggest_transfer_weight",
+   "label": "Line suggestions: how much a trip with one change counts against a trip without",
+   "group": "Analysis",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.4,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "analysis.suggest_min_trips_per_bus_hour",
+   "label": "Line suggestions: fewest trips per bus-hour for a draft line to be drawn",
+   "group": "Analysis",
+   "unit": "trips/bus-hour",
+   "kind": "number",
+   "values": {
+    "*": [
+     10,
+     20,
+     40
+    ]
+   }
+  },
+  {
+   "id": "analysis.suggest_trips_per_person",
+   "label": "Line suggestions without a demand run: motorised trips a resident makes on a weekday",
+   "group": "Analysis",
+   "unit": "trips/person",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     1.5,
+     2.2
+    ]
+   }
+  },
+  {
+   "id": "analysis.suggest_reach_m",
+   "label": "Line suggestions without a demand run: distance over which trips between two places fall to about a third",
+   "group": "Analysis",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     2000,
+     3000,
+     5000
     ]
    }
   },
@@ -5404,6 +5551,90 @@
    }
   },
   {
+   "id": "street.junction_wait_signals_s",
+   "label": "Expected wait of a bus at traffic lights, per junction passed",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     10,
+     20,
+     35
+    ]
+   }
+  },
+  {
+   "id": "street.junction_wait_stop_s",
+   "label": "Expected wait of a bus at a STOP sign coming from a side street of a two-way stop",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     6,
+     10,
+     20
+    ]
+   }
+  },
+  {
+   "id": "street.junction_wait_all_way_stop_s",
+   "label": "Expected wait of a bus at an all-way stop",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     5,
+     8,
+     15
+    ]
+   }
+  },
+  {
+   "id": "street.junction_wait_zebra_s",
+   "label": "Time a bus loses slowing down for a zebra crossing where people on foot go first",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "id": "street.zebra_person_hold_s",
+   "label": "How long one person on a zebra crossing holds up a bus",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     4,
+     6,
+     10
+    ]
+   }
+  },
+  {
+   "id": "street.mixed_traffic_signal_share",
+   "label": "Share of the delay in a main road's traffic that is waiting at traffic lights",
+   "group": "Depots and streets",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.25,
+     0.4,
+     0.6
+    ]
+   }
+  },
+  {
    "id": "street.bus_lane_delay_share",
    "label": "Extra running time in a painted (not separated) bus or tram lane (share of the free-flow time)",
    "group": "Depots and streets",
@@ -5456,6 +5687,34 @@
      300,
      500,
      1000
+    ]
+   }
+  },
+  {
+   "id": "street.directness_warn_ratio",
+   "label": "Street lines: warn when a direction is longer than this many times the straight distance",
+   "group": "Depots and streets",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.25,
+     1.4,
+     1.6
+    ]
+   }
+  },
+  {
+   "id": "street.directness_min_m",
+   "label": "Street lines: check directness only when the end stops are at least this far apart",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     500,
+     1000,
+     2000
     ]
    }
   },
@@ -5572,6 +5831,20 @@
    }
   },
   {
+   "id": "road.crossing_pedestrians_per_hour",
+   "label": "Road simulation: people walking across a priority crossing per hour, at each junction where people go first",
+   "group": "Depots and streets",
+   "unit": "people/h",
+   "kind": "number",
+   "values": {
+    "*": [
+     30,
+     90,
+     300
+    ]
+   }
+  },
+  {
    "id": "road.battery_capacity_kwh",
    "label": "Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires",
    "group": "Depots and streets",
@@ -5592,6 +5865,34 @@
      30,
      60,
      120
+    ]
+   }
+  },
+  {
+   "id": "road.passenger_load_share",
+   "label": "Road simulation: share of a vehicle's places that are full on average, for its running mass",
+   "group": "Depots and streets",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.15,
+     0.25,
+     0.4
+    ]
+   }
+  },
+  {
+   "id": "road.passenger_mass_kg",
+   "label": "Road simulation: mass of one passenger",
+   "group": "Depots and streets",
+   "unit": "kg",
+   "kind": "number",
+   "values": {
+    "*": [
+     70,
+     75,
+     80
     ]
    }
   },
@@ -11004,6 +11305,66 @@
    "plugin": "org.mobsimlab.noise"
   },
   {
+   "id": "noise.tunnel_diffusivity_db",
+   "label": "Tunnel portal: diffusivity term of the sound inside the opening",
+   "group": "Noise",
+   "unit": "dB",
+   "kind": "number",
+   "values": {
+    "*": [
+     -6,
+     -6,
+     0
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
+   "id": "noise.tunnel_wall_absorption",
+   "label": "Tunnel portal: mean sound absorption coefficient of the tunnel walls, track and vehicles",
+   "group": "Noise",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.05,
+     0.1,
+     0.3
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
+   "id": "noise.tunnel_opening_width_m",
+   "label": "Tunnel portal: width of the opening",
+   "group": "Noise",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     7,
+     9,
+     12
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
+   "id": "noise.tunnel_opening_height_m",
+   "label": "Tunnel portal: height of the opening",
+   "group": "Noise",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     5,
+     6,
+     8
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
    "id": "noise.ferry_cruise_lw_db",
    "label": "Ferry at cruise speed: sound power",
    "group": "Noise",
@@ -11019,6 +11380,36 @@
    "plugin": "org.mobsimlab.noise"
   },
   {
+   "id": "noise.ferry_cruise_speed_slope_db",
+   "label": "Ferry under way: rise of the sound power with speed (dB per tenfold speed)",
+   "group": "Noise",
+   "unit": "dB",
+   "kind": "number",
+   "values": {
+    "*": [
+     25.19,
+     30.97,
+     36.75
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
+   "id": "noise.ferry_cruise_reference_speed_ms",
+   "label": "Ferry under way: speed the sound power is given for",
+   "group": "Noise",
+   "unit": "m/s",
+   "kind": "number",
+   "values": {
+    "*": [
+     2.57,
+     2.57,
+     2.57
+    ]
+   },
+   "plugin": "org.mobsimlab.noise"
+  },
+  {
    "id": "noise.ferry_berth_lw_db",
    "label": "Ferry at the berth: sound power of engines, auxiliaries and ramp",
    "group": "Noise",
@@ -11026,9 +11417,9 @@
    "kind": "number",
    "values": {
     "*": [
-     90,
-     100,
-     110
+     111,
+     115,
+     125
     ]
    },
    "plugin": "org.mobsimlab.noise"
@@ -11041,8 +11432,8 @@
    "kind": "number",
    "values": {
     "*": [
-     3,
-     5,
+     10,
+     10,
      10
     ]
    },

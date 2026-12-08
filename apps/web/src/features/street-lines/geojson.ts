@@ -1,5 +1,6 @@
 import type { LineView, LonLat, Status } from "./types";
 import { withUnit } from "../../i18n/units";
+import { sideBySide } from "../../map/sideBySide";
 
 /** Minimal GeoJSON types (RFC 7946) used by the editor. */
 export interface Geometry {
@@ -33,12 +34,37 @@ const line = (coordinates: LonLat[], properties: Record<string, unknown>): Featu
   geometry: { type: "LineString", coordinates },
 });
 
-/** Purpose: leg polylines with `index` and `status` properties. */
+/** Purpose: leg polylines (in the lane driven, where the engine gives it) with `index` and `status` properties. */
 export function legsToGeoJson(view: LineView): FeatureCollection<LineString> {
   return {
     type: "FeatureCollection",
-    features: view.legs.map((l) => line(l.coords, { index: l.index, status: l.status })),
+    features: view.legs.map((l) =>
+      line(l.lane_coords?.length ? l.lane_coords : l.coords, { index: l.index, status: l.status }),
+    ),
   };
+}
+
+/**
+ * Purpose: the legs of several lines, as `legsToGeoJson` draws them, with lines that share a lane put side by
+ * side (map/sideBySide): each feature has `off`, its slot across the lane in line widths. Output: per line id.
+ */
+export function sidedLegs(
+  lines: readonly { id: string; view: LineView }[],
+): Map<string, FeatureCollection<LineString>> {
+  const runs = sideBySide(
+    lines.flatMap((l) =>
+      legsToGeoJson(l.view).features.map((f) => ({
+        coords: f.geometry.coordinates,
+        group: l.id,
+        props: { line: l.id, leg: f.properties },
+      })),
+    ),
+  );
+  const out = new Map(
+    lines.map((l) => [l.id, { type: "FeatureCollection", features: [] } as FeatureCollection<LineString>]),
+  );
+  for (const r of runs) out.get(r.props.line)!.features.push(line(r.coords, { ...r.props.leg, off: r.off }));
+  return out;
 }
 
 /** Purpose: the routes as drawn along streets the street layouts close to buses, one per leg that goes round them. */
@@ -69,17 +95,23 @@ export function depotTripsToGeoJson(
   };
 }
 
-/** Purpose: bus bays of the stops, to scale. */
+/**
+ * Purpose: the stops to scale: each stop's waiting area on the sidewalk (`part: "wait"`) and, for a stop built as
+ * a bay, the recess cut into the sidewalk where the vehicle stands (`part: "recess"`, listed first so the
+ * waiting area is drawn over its edge).
+ */
 export function baysToGeoJson(view: LineView): FeatureCollection<Polygon> {
+  const poly = (ring: LonLat[], p: { id: number; kind: string }, part: string): Feature<Polygon> => ({
+    type: "Feature",
+    properties: { id: p.id, kind: p.kind, part },
+    geometry: { type: "Polygon", coordinates: [ring] },
+  });
   return {
     type: "FeatureCollection",
-    features: view.points
-      .filter((p) => p.bay)
-      .map((p) => ({
-        type: "Feature",
-        properties: { id: p.id, kind: p.kind },
-        geometry: { type: "Polygon", coordinates: [p.bay!] },
-      })),
+    features: [
+      ...view.points.filter((p) => p.recess).map((p) => poly(p.recess!, p, "recess")),
+      ...view.points.filter((p) => p.bay).map((p) => poly(p.bay!, p, "wait")),
+    ],
   };
 }
 

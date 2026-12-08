@@ -20,12 +20,14 @@ import {
   stationPlaces,
   resetSignals,
   kindOf,
+  type LeadRule,
   type LocalConnection,
 } from "./doc";
 import { fitShape, type Shape, useShareSelection } from "../../collab/live";
 import { addImportedLines, boundsOf, centreOf, ImportError, readGeometryFile } from "./importGeometry";
 import { useKeptOpts } from "./keptOpts";
 import { labelElement } from "./editorDom";
+import { shapeZooms, stationMarks } from "./stationMarks";
 import {
   drawServiceLines,
   type LinePaths,
@@ -42,6 +44,8 @@ import {
   sameAnchor,
   type Selection,
   sigs,
+  type Branch,
+  branching,
 } from "./editorState";
 import { fetchRailOverview, fetchRailTile } from "./engine";
 import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
@@ -51,13 +55,15 @@ import {
   drawRail,
   drawStorageLabels,
   drawTrackEnds,
+  drawStationMarks,
   ensureRailLayers,
+  STATION_MARKS,
   removeRailLayers,
   showConnections,
 } from "./mapLayers";
 import { storageLabels } from "./storage";
 import { freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
-import { COLORS, RAIL_MODES } from "./modes";
+import { RAIL_MODES } from "./modes";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
   RailPanel,
@@ -97,10 +103,16 @@ import { hintKey, trackHint, type TrackHint } from "./connectionHint";
 import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
+import { drawingTiles } from "./drawingTiles";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
-import { type ConsoleKind, useConsoleMessage, useMessageConsole } from "../../shell/messageConsole";
+import {
+  type ConsoleKind,
+  useConsoleMessage,
+  useConsoleNotice,
+  useMessageConsole,
+} from "../../shell/messageConsole";
 
 const HINTS: Record<RailTool, MessageKey> = {
   select: "rail.hint.select",
@@ -113,6 +125,7 @@ const HINTS: Record<RailTool, MessageKey> = {
   line: "rail.hint.line",
 };
 
+const NO_STOPS: readonly LonLat[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 
 /** Purpose: what a publication depends on: the drawing without its view-only parts. */
@@ -182,12 +195,16 @@ interface Props {
   trackHint?: boolean;
   /** Stations closer than this share a name, m (`analysis.station_grouping_m`); the library's when absent. */
   stationGroupingM?: number;
+  /** Stops of the project's other modes (street lines, cable cars, ferries): a station beside one is a hub. */
+  otherStops?: readonly LonLat[];
   /** The polygons of the project area: a station or track placed outside them is said on the map. */
   area?: readonly { ring: readonly LonLat[] }[];
   /** Opens the project area's settings, from the notice about a drawing outside it. */
   onOpenArea?: () => void;
   /** The drawing saved with the project, or null to start a new one at the map centre. */
   initial?: Network | null;
+  /** Whether the map moves onto the saved drawing when the tool opens; false keeps the map where it is. */
+  frame?: boolean;
   /** Browser storage key under which the settings for new tracks, stations and switches are remembered. */
   optsKey?: string;
   /** Told about the drawing after every change, so the project can save it. */
@@ -245,9 +262,6 @@ function likeLastTrack(doc: Network | null): NewTrackOpts {
   return last ? { ...NEW_TRACK, power: last.power } : NEW_TRACK;
 }
 
-/** How long a note about what just happened stays on the map, ms. */
-const NOTE_MS = 8000;
-
 const NEW_TRACK: NewTrackOpts = { tracks: 2, level: "street", power: "auto", use: "running" };
 const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
 // One turnout by default, also on double track: the double junction is a tick away (Damascus test: the first
@@ -280,9 +294,11 @@ export function RailwayEditor({
   switchChoice = null,
   trackHint: trackHintOn = true,
   stationGroupingM = STATION_GROUPING_M,
+  otherStops = NO_STOPS,
   area,
   onOpenArea,
   initial = null,
+  frame = true,
   optsKey,
   onDocChange,
   onPublish,
@@ -320,17 +336,15 @@ export function RailwayEditor({
     setDraftState(value);
   }, []);
   const [cursor, setCursor] = useState<Cursor | null>(null);
-  // A drawing with stations in it opens with Select in hand, so a stray click on the map does not place a
-  // station (Syria test, B075); an empty one opens with the station tool, the first thing to draw.
-  const [tool, setTool] = useState<RailTool>(
-    () => (optsKey && inHand.get(optsKey)?.tool) || (initial?.stations?.length ? "select" : "station"),
-  );
+  // The tool opens with Select and move in hand, as every Create tool does, so a stray click on the map places
+  // nothing (Syria test, B075).
+  const [tool, setTool] = useState<RailTool>(() => (optsKey && inHand.get(optsKey)?.tool) || "select");
   // Whether this editor takes over from one just closed by undo or redo (see `inHand`).
   const resumed = useRef(!!optsKey && inHand.has(optsKey));
   useEffect(() => {
     if (!optsKey) return;
     const kept: { tool: RailTool; open: number; mode?: RailMode } = inHand.get(optsKey) ?? {
-      tool: "station",
+      tool: "select",
       open: 0,
     };
     kept.open++;
@@ -360,33 +374,20 @@ export function RailwayEditor({
     NEW_STATION,
   );
   const [switchOpts, setSwitchOpts] = useKeptOpts<NewSwitchOpts>(optsKey && `${optsKey}.switch`, NEW_SWITCH);
-  const [flash, setFlash] = useState<string | null>(null);
   // The errors and warnings whose marker was clicked, and where.
   const [issuesAt, setIssuesAt] = useState<{ issues: IssueView[]; at: { x: number; y: number } } | null>(
     null,
   );
   const [error, setError] = useState<string | null>(null);
-  const [note, setNoteState] = useState<string | null>(null);
-  // A note about what just happened (how a station was named) goes away by itself; one that says what to do next
-  // (pick a line's stops) stays while it applies. Notes left over the map for minutes covered what was drawn
-  // under them (Syria test, bug 44).
-  const noteTimer = useRef(0);
-  // With the message console on (App settings), notes and flashes go there and keep, not over the map.
-  const { on: consoleOn, post } = useMessageConsole();
+  // What the tool says (how a station was named, what to do next) goes to the message console.
+  const { post } = useMessageConsole();
   const source = t("create.rail");
   const setNote = useCallback(
-    (text: string | null, stays = false, kind: ConsoleKind = "system") => {
-      window.clearTimeout(noteTimer.current);
-      setNoteState(text);
+    (text: string | null, kind: ConsoleKind = "system") => {
       if (text) post(kind, source, text);
-      if (text && !stays) noteTimer.current = window.setTimeout(() => setNoteState(null), NOTE_MS);
     },
     [post, source],
   );
-  useEffect(() => () => window.clearTimeout(noteTimer.current), []);
-  // The notice that the railway leaves the project area can be put away; it comes back when the railway leaves
-  // the area anew.
-  const [outsideSeen, setOutsideSeen] = useState(false);
   const [published, setPublished] = useState<Published | null>(null);
   // The last network check of the service lines on the track, for the drawing it was made on.
   const [netCheck, setNetCheck] = useState<NetCheck | null>(null);
@@ -408,7 +409,7 @@ export function RailwayEditor({
     };
   }, [loadEngine]);
 
-  const { streets, setStreets, streetNote } = useRailTiles({
+  const { streets, setStreets, streetNote, loadUnder } = useRailTiles({
     map,
     ready,
     engine,
@@ -432,7 +433,9 @@ export function RailwayEditor({
   // The mode chosen for new stations and tracks is the planner's, like the tool in hand: undo takes back what
   // was drawn, not that choice (the third station of a regional railway came out as a tram stop; Syria test,
   // bug 43). The drawing undo brought back is given the choice again, and saved with the next change.
-  const quiet = useRef<Network | null>(null);
+  // A drawing repaired as it opens is not saved for that alone: opening a project never saves it (B102, an old
+  // copy's railway was saved on opening the Create page). The repair goes with the next change.
+  const quiet = useRef<Network | null>(initial && doc !== initial ? doc : null);
   useEffect(() => {
     const chosen = optsKey ? inHand.get(optsKey)?.mode : undefined;
     const d = latestRef.current?.doc;
@@ -513,9 +516,6 @@ export function RailwayEditor({
     () => !!doc && !!area?.length && outsideDrawings({ railway: doc }, area).length > 0,
     [doc, area],
   );
-  useEffect(() => {
-    if (!outsideArea) setOutsideSeen(false);
-  }, [outsideArea]);
   const docRef = useRef(doc);
   docRef.current = doc;
   const local = useCallback((ll: LonLat): [number, number] => {
@@ -567,8 +567,17 @@ export function RailwayEditor({
     );
     // `streets` changes when new streets arrive; the engine holds them.
   }, [ready, shown, streets]);
+  // The streets and existing railways under the whole drawing load, not only where the map has been (B082).
+  useEffect(() => {
+    if (view) loadUnder(drawingTiles(view));
+  }, [view, loadUnder]);
   const lastView = useRef<RailView | null>(null);
   if (view) lastView.current = view;
+  // The checks of the drawing as it stood before a track was started: while one is drawn, its
+  // loose end and the turnout it leaves were counted as errors in the top bar for a few seconds,
+  // and gone again when it was finished (Damascus test, B098).
+  const drawnView = useRef<RailView | null>(null);
+  if (view && !draft && !checking) drawnView.current = view;
 
   const { terrainError, retryTerrain, loadAllTerrain } = useTerrainHeights({
     engine,
@@ -577,9 +586,17 @@ export function RailwayEditor({
     fetchHeights,
     setStreets,
   });
+  // Terrain that did not load, with its Retry button, as a console line.
+  useConsoleNotice(
+    "rail.terrain",
+    "warning",
+    source,
+    terrainError ? t("rail.terrainFailed", { reason: terrainError }) : null,
+    [{ label: t("save.retry"), run: retryTerrain }],
+  );
 
-  // A saved drawing opens with the map on it.
-  const framed = useRef(initial === null || resumed.current);
+  // A saved drawing opens with the map on it, unless the map is to stay where it is.
+  const framed = useRef(!frame || initial === null || resumed.current);
   useEffect(() => {
     if (framed.current || !map || !view) return;
     framed.current = true;
@@ -621,7 +638,20 @@ export function RailwayEditor({
     },
     [local],
   );
-  const minLead = view ? Math.max(8, view.params.recommended_radius_m * 0.08) : 20;
+  const leadMin = view ? Math.max(8, view.params.recommended_radius_m * 0.08) : 20;
+  // The same rule while the design stays (the map handles follow it): the turnouts are read from the latest view.
+  const minLead = useMemo<LeadRule>(
+    () => ({
+      min: leadMin,
+      // Out of a turnout, a storage track's straight is the turnout's: trains run there at its speed.
+      atTurnout: (a) => {
+        const sv =
+          a.type === "switch" ? lastView.current?.switches.find((x) => x.id === a.switch) : undefined;
+        return sv ? Math.max(8, sv.radius_m * 0.08) : null;
+      },
+    }),
+    [leadMin],
+  );
 
   // Layers.
   const lat = doc?.origin[1] ?? 50;
@@ -683,9 +713,19 @@ export function RailwayEditor({
         : null,
     [doc, view, published],
   );
+  const marks = useMemo(
+    () =>
+      view && doc
+        ? stationMarks(view.stations, doc.lines ?? [], otherStops, stationGroupingM, sel?.id ?? null)
+        : null,
+    [view, doc, otherStops, stationGroupingM, sel],
+  );
   const lineStops = useMemo(
-    () => (doc && view ? serviceLineStops(doc, view) : { type: "FeatureCollection" as const, features: [] }),
-    [doc, view],
+    () =>
+      doc && view
+        ? serviceLineStops(doc, view, shapeZooms(marks))
+        : { type: "FeatureCollection" as const, features: [] },
+    [doc, view, marks],
   );
   const linesStale = !!doc && !!published && published.key !== publishKey(doc);
   useEffect(() => {
@@ -715,8 +755,6 @@ export function RailwayEditor({
   const say = useCallback(
     (m: string, kind: "warning" | "error" = "warning") => {
       post(kind, source, m);
-      setFlash(m);
-      window.setTimeout(() => setFlash((f) => (f === m ? null : f)), 4000);
     },
     [post, source],
   );
@@ -883,6 +921,8 @@ export function RailwayEditor({
   };
   latestRef.current = latest.current;
   const dragging = useRef<Dragging>(null);
+  // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
+  const branchOf = useRef<Branch | null>(null);
 
   const startDraft = useCallback(
     (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => {
@@ -968,6 +1008,7 @@ export function RailwayEditor({
     minLead,
     pxToM,
     showIssues,
+    branchOf,
   });
 
   useEditHandles({
@@ -987,41 +1028,11 @@ export function RailwayEditor({
     minLead,
   });
 
-  // Station names: one marker per station, moved rather than made again while a station is dragged.
-  const nameMarkers = useRef(new Map<string, Marker>());
-  const stationKey = view?.stations.map((s) => `${s.id}:${s.name}@${s.lonlat.join()}`).join("|");
+  // Stations as dots, symbols and markers with their names, by class (map/stopRules): names are map labels
+  // that appear by zoom and never overlap.
   useEffect(() => {
-    if (!map || !view) return;
-    const ms = nameMarkers.current;
-    const keep = new Set<string>();
-    for (const st of view.stations) {
-      const key = `${st.id}:${st.name}`;
-      keep.add(key);
-      const m = ms.get(key);
-      if (m) m.setLngLat(st.lonlat);
-      else
-        ms.set(
-          key,
-          new Marker({ element: labelElement(st.name), anchor: "bottom", offset: [0, -14] })
-            .setLngLat(st.lonlat)
-            .addTo(map),
-        );
-    }
-    for (const [key, m] of ms)
-      if (!keep.has(key)) {
-        m.remove();
-        ms.delete(key);
-      }
-    // `view` is read for the stations behind `stationKey`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `stationKey` stands for the stations of `view`
-  }, [map, stationKey]);
-  useEffect(() => {
-    const ms = nameMarkers.current;
-    return () => {
-      ms.forEach((m) => m.remove());
-      ms.clear();
-    };
-  }, [map]);
+    if (map && marks && map.getSource(STATION_MARKS)) drawStationMarks(map, marks);
+  }, [map, marks]);
 
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
@@ -1053,7 +1064,7 @@ export function RailwayEditor({
     setCursor(null);
     setPicking(id);
     setSel(null);
-    setNote(tNow("rail.pick.start"), true, "tool");
+    setNote(tNow("rail.pick.start"), "tool");
     setTool("line");
   };
   /** Purpose: stop picking; a line left without stops is removed again. */
@@ -1091,6 +1102,7 @@ export function RailwayEditor({
     finishLine,
     anchorAt,
     toolChange,
+    branchOf,
   });
 
   // Publishing: plan the service lines on the drawn track (timetable planner) for the journey planner. It runs
@@ -1272,7 +1284,7 @@ export function RailwayEditor({
       const members = new Set(r.members.filter((m) => m.startsWith("rail:")).map((m) => Number(m.slice(5))));
       members.add(id);
       setDoc({ ...doc, stations: doc.stations.map((s) => (members.has(s.id) ? { ...s, name: r.name } : s)) });
-      setNote(describeClash(r, stationGroupingM), false, "warning");
+      setNote(describeClash(r, stationGroupingM), "warning");
     },
     showIssue: (at: LonLat | null, ref: number | null) => {
       if (ref) setSel({ id: ref });
@@ -1340,12 +1352,10 @@ export function RailwayEditor({
       stationOpts={stationOpts}
       switchOpts={switchOpts}
       error={error}
-      streetNote={streetNote}
-      terrainError={terrainError}
-      onRetryTerrain={retryTerrain}
       existingRailways={existingRailways}
       actions={panelActions}
       extraIssues={networkIssues}
+      drawnIssues={draft ? drawnView.current?.issues : undefined}
       checking={checking}
       service={{
         publication,
@@ -1365,96 +1375,56 @@ export function RailwayEditor({
     />
   );
 
+  // The notice that the railway leaves the project area, with its button, as a console line.
+  useConsoleNotice(
+    "rail.outsideArea",
+    "warning",
+    source,
+    outsideArea ? t("aw.outside.railway") : null,
+    onOpenArea ? [{ label: t("map.group.projectArea"), run: onOpenArea }] : [],
+  );
+
+  // Drawing a new turnout's branch says so, with the way out (Damascus test, B097).
+  const hintKeyNow: MessageKey =
+    tool === "track" && branching(draft, branchOf.current) ? "rail.hint.branch" : HINTS[tool];
+
   return (
     <>
       <RailToolPalette tool={tool} onTool={changeTool} />
       <RailConsoleMessages
         source={source}
-        hint={t(HINTS[tool])}
+        hint={t(hintKeyNow)}
         starting={!ready && !error ? t("rail.starting") : null}
         error={error}
-        outside={outsideArea ? t("aw.outside.railway") : null}
+        streetNote={streetNote ?? null}
       />
-      {/* On phones the hints sit beside the tool palette, not over its lower tools; centred from md up. */}
-      <div className="pointer-events-none absolute right-3 bottom-8 left-[14.25rem] z-10 flex flex-col items-end gap-1 text-sm md:right-auto md:left-1/2 md:max-w-[90%] md:-translate-x-1/2 md:items-center">
-        {!consoleOn && (flash || (!ready && !error)) && (
-          <p
-            className="rounded-full px-3 py-1 text-white"
-            style={{ background: flash ? COLORS.error : "#0f172ad9" }}
-            role={flash ? "alert" : undefined}
-          >
-            {flash ?? t("rail.starting")}
-          </p>
-        )}
-        {!consoleOn && note && (
-          <p className="rounded-full bg-blue-700 px-3 py-1 text-white" role="status">
-            {note}
-          </p>
-        )}
-        {outsideArea && !outsideSeen && (
-          // Only the buttons take clicks: a click on the text goes to the map under it.
-          <p className="rounded-2xl bg-amber-100 px-3 py-1 text-amber-950 shadow" role="status">
-            {t("aw.outside.railway")}{" "}
-            {onOpenArea ? (
-              <button
-                type="button"
-                className="pointer-events-auto min-h-10 font-medium underline"
-                onClick={onOpenArea}
-              >
-                {t("map.group.projectArea")}
-              </button>
-            ) : (
-              t("aw.outside.fix")
-            )}
-            <button
-              type="button"
-              className="pointer-events-auto ml-2 min-h-10 min-w-10 font-medium"
-              aria-label={t("common.dismiss")}
-              title={t("common.dismiss")}
-              onClick={() => setOutsideSeen(true)}
-            >
-              ×
-            </button>
-          </p>
-        )}
-        {!consoleOn && (
-          <p className="rounded-2xl bg-white/95 px-3 py-1 text-slate-700 shadow md:rounded-full" role="note">
-            {t(HINTS[tool])}
-          </p>
-        )}
-      </div>
       {issuesAt && <IssuePopover issues={issuesAt.issues} at={issuesAt.at} onClose={closeIssues} />}
       {panel ? sidePanel && createPortal(sidePanel, panel) : sidePanel}
-      {!consoleOn && error && !view && (
-        <p className="absolute top-3 right-14 z-10 rounded bg-red-50 px-2 py-1 text-sm text-red-700">
-          {error}
-        </p>
-      )}
     </>
   );
 }
 
 /**
- * Purpose: send what the railway tool shows while it holds (the hint for the tool, the engine starting, an error,
- * the railway leaving the project area) to the message console when it changes. The notice about the project
- * area stays on the map too, for its buttons.
+ * Purpose: send what the railway tool shows while it holds (the hint for the tool, the engine starting, an error)
+ * to the message console when it changes.
  */
 function RailConsoleMessages({
   source,
   hint,
   starting,
   error,
-  outside,
+  streetNote,
 }: {
   source: string;
   hint: string;
   starting: string | null;
   error: string | null;
-  outside: string | null;
+  /** Why the streets around did not load, or where they are missing. */
+  streetNote: string | null;
 }) {
   useConsoleMessage("tool", source, hint);
   useConsoleMessage("system", source, starting);
   useConsoleMessage("error", source, error);
-  useConsoleMessage("warning", source, outside);
+  useConsoleMessage("warning", source, streetNote);
   return null;
 }

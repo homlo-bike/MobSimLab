@@ -1,10 +1,12 @@
 /**
  * The replay of a road run on the map (FR-SIM-06: play, pause, reset, speed; read-only): where each street
- * line vehicle is at a moment, from the worker's tracks (`pack_replay`), drawn as a dot coloured by what it is
+ * line vehicle is at a moment, from the worker's tracks (`pack_replay`), drawn as a dot zoomed out and to scale
+ * zoomed in (its line's vehicle length and width, turned to its heading), coloured by what it is
  * doing (Project preferences → Visuals): in service on time, late or very late, out of service on the street,
  * or parked in its depot. Between two frames the position is interpolated, through the points it passed (`via`)
  * where the replay has them; a vehicle not yet out stands at its
- * depot slot, and one back in the depot at the slot it parked in. Background cars are not in the replay.
+ * depot slot, and one back in the depot at the slot it parked in, and it drives between the slot and its track,
+ * so no vehicle appears or disappears on the map. Background cars are not in the replay.
  * Replays of runs made before the stops were recorded have no service times: their vehicles keep their line's
  * colour.
  */
@@ -14,7 +16,45 @@ import type { VehicleState, VehicleVisuals } from "../../workspace/preferences";
 import type { Replay } from "./types";
 
 const SRC = "road-replay";
-export const REPLAY_LAYERS = { body: "road-replay-body", label: "road-replay-label" } as const;
+export const REPLAY_LAYERS = {
+  body: "road-replay-body",
+  shape: "road-replay-shape",
+  outline: "road-replay-outline",
+  label: "road-replay-label",
+} as const;
+
+/** From this zoom each vehicle is drawn to scale (its length and width, turned to its heading), not as a dot. */
+export const TO_SCALE_ZOOM = 15.5;
+
+/** Size of a vehicle whose line gives none (a replay made before sizes were recorded), m, by mode. */
+const DEFAULT_SIZE: Record<string, [number, number]> = {
+  bus: [12, 2.55],
+  trolleybus: [12, 2.55],
+  brt: [18, 2.55],
+  intercity: [12.5, 2.55],
+  tram: [30, 2.65],
+};
+
+/**
+ * Purpose: the outline of a vehicle of `length` × `width` m whose front is at `front` and which heads `heading`
+ * degrees (compass: 0 north, clockwise), as a closed ring of [lon, lat]. SUMO places a vehicle by its front.
+ */
+export function vehicleRing(front: LonLat, heading: number, length: number, width: number): LonLat[] {
+  const h = (heading * Math.PI) / 180;
+  // Unit vectors along the vehicle (forward) and across it (to its right), east and north in metres.
+  const [fx, fy] = [Math.sin(h), Math.cos(h)];
+  const [rx, ry] = [fy, -fx];
+  const mLat = 1 / 111_320;
+  const mLon = mLat / Math.max(0.01, Math.cos((front[1] * Math.PI) / 180));
+  const at = (along: number, across: number): LonLat => [
+    front[0] + (fx * along + rx * across) * mLon,
+    front[1] + (fy * along + ry * across) * mLat,
+  ];
+  const w = width / 2;
+  // A slightly narrowed nose shows which way the vehicle faces.
+  const ring = [at(0, -w * 0.8), at(0, w * 0.8), at(-0.4, w), at(-length, w), at(-length, -w), at(-0.4, -w)];
+  return [...ring, ring[0]!];
+}
 
 /** Where one vehicle is at a moment. */
 export interface VehicleAt {
@@ -110,40 +150,70 @@ export function replaySpan(r: Replay): [number, number] {
   return [r.begin, r.begin + Math.max(0, r.frames - 1) * r.frame_s];
 }
 
-/** Purpose: every vehicle's place at time `t` (s after midnight); vehicles with nowhere to be are left out. */
+/**
+ * Purpose: every vehicle's place at time `t` (s after midnight). Vehicles never appear or disappear: before
+ * its first frame a vehicle stands at its depot slot, or where its track starts when it has none, and after its
+ * last frame at the slot it parked in, or where its track ends. Over the frame before the first and the frame
+ * after the last it moves between the slot and its track, so it does not jump either. Only a vehicle with no
+ * track and no slot is left out.
+ */
 export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
   const out: VehicleAt[] = [];
   const f = (t - r.begin) / r.frame_s;
   for (const v of r.vehicles) {
     const n = Math.floor(v.s.length / 5);
     const base = { id: v.id, line: v.line, number: v.number, service: serviceAt(v.st, t) };
-    if (v.f0 < 0 || n === 0 || f < v.f0) {
-      if (v.slot_out)
-        out.push({ ...base, lonlat: v.slot_out, heading: 0, speed_kmh: 0, charge: null, parked: true });
+    const s = v.s;
+    /** The vehicle's place at sample i (from its first frame), standing. */
+    const still = (i: number, parked: boolean): VehicleAt => ({
+      ...base,
+      lonlat: [s[i * 5]! / 1e5, s[i * 5 + 1]! / 1e5],
+      heading: s[i * 5 + 2]!,
+      speed_kmh: 0,
+      charge: s[i * 5 + 4]! >= 0 ? s[i * 5 + 4]! : null,
+      parked,
+    });
+    /** Standing at a slot, facing the way the track starts or ends there (index i), else north. */
+    const atSlot = (slot: LonLat, i: number | null): VehicleAt => ({
+      ...base,
+      lonlat: slot,
+      heading: i === null ? 0 : s[i * 5 + 2]!,
+      speed_kmh: 0,
+      charge: i === null || s[i * 5 + 4]! < 0 ? null : s[i * 5 + 4]!,
+      parked: true,
+    });
+    /** On the way between a slot and the track's end sample i, a share w (0: at the slot) of the way. */
+    const fromSlot = (slot: LonLat, i: number, w: number): VehicleAt => {
+      const p = still(i, false);
+      return {
+        ...p,
+        lonlat: [slot[0] + (p.lonlat[0] - slot[0]) * w, slot[1] + (p.lonlat[1] - slot[1]) * w],
+      };
+    };
+    if (v.f0 < 0 || n === 0) {
+      if (v.slot_out) out.push(atSlot(v.slot_out, null));
+      continue;
+    }
+    if (f < v.f0) {
+      // Not out yet: parked at its slot, and out of it over the frame before its first.
+      if (!v.slot_out) out.push(still(0, true));
+      else if (f <= v.f0 - 1) out.push(atSlot(v.slot_out, 0));
+      else out.push(fromSlot(v.slot_out, 0, f - (v.f0 - 1)));
       continue;
     }
     const k = f - v.f0;
     if (k > n - 1) {
+      // Back: into the slot it parks in over the frame after its last, then parked there.
       const at = v.slot_in ?? null;
-      if (at) out.push({ ...base, lonlat: at, heading: 0, speed_kmh: 0, charge: null, parked: true });
-      else if (v.slot_in === null && f - v.f0 <= n) {
-        const i = (n - 1) * 5;
-        out.push({
-          ...base,
-          lonlat: [v.s[i]! / 1e5, v.s[i + 1]! / 1e5],
-          heading: v.s[i + 2]!,
-          speed_kmh: 0,
-          charge: v.s[i + 4]! >= 0 ? v.s[i + 4]! : null,
-          parked: false,
-        });
-      }
+      if (!at) out.push(still(n - 1, false));
+      else if (k >= n) out.push(atSlot(at, n - 1));
+      else out.push(fromSlot(at, n - 1, 1 - (k - (n - 1))));
       continue;
     }
     const i = Math.floor(k);
     const w = k - i;
     const a = i * 5;
     const b = Math.min(n - 1, i + 1) * 5;
-    const s = v.s;
     const via = w > 0 ? v.via?.[i + 1] : undefined;
     const on = via?.length ? alongCorners([s[a]!, s[a + 1]!, ...via, s[b]!, s[b + 1]!], w) : null;
     out.push({
@@ -160,6 +230,13 @@ export function vehiclesAt(r: Replay, t: number): VehicleAt[] {
   return out;
 }
 
+/** Purpose: a line's vehicle length and width in a replay, m; its mode's usual size in replays without them. */
+export function replaySize(r: Replay, line: number): [number, number] {
+  const l = r.lines.find((x) => x.index === line);
+  const d = DEFAULT_SIZE[l?.mode ?? "bus"] ?? DEFAULT_SIZE.bus!;
+  return [l?.length_m ?? d[0], l?.width_m ?? d[1]];
+}
+
 /** Purpose: whether the replay has the vehicles' stop times, so it can colour them by service and delay. */
 export function hasServiceTimes(r: Replay): boolean {
   return r.vehicles.some((v) => Array.isArray(v.st) && v.st.length > 0);
@@ -172,22 +249,36 @@ export function hasServiceTimes(r: Replay): boolean {
 export function replayGeoJson(r: Replay, t: number, visuals: VehicleVisuals) {
   const color = new Map(r.lines.map((l) => [l.index, l.color]));
   const name = new Map(r.lines.map((l) => [l.index, l.name]));
+  const size = new Map(
+    r.lines.map((l) => {
+      const d = DEFAULT_SIZE[l.mode] ?? DEFAULT_SIZE.bus!;
+      return [l.index, [l.length_m ?? d[0], l.width_m ?? d[1]] as const];
+    }),
+  );
   return {
     type: "FeatureCollection" as const,
-    features: vehiclesAt(r, t).map((v) => {
+    features: vehiclesAt(r, t).flatMap((v) => {
       const state = vehicleState(v, visuals);
-      return {
-        type: "Feature" as const,
-        properties: {
-          id: v.id,
-          color: state ? visuals.colors[state] : (color.get(v.line) ?? "#d2392c"),
-          state: state ?? "line",
-          heading: v.heading,
-          parked: v.parked,
-          label: `${name.get(v.line) ?? ""} ${v.number}`.trim(),
-        },
-        geometry: { type: "Point" as const, coordinates: v.lonlat },
+      const properties = {
+        id: v.id,
+        color: state ? visuals.colors[state] : (color.get(v.line) ?? "#d2392c"),
+        state: state ?? "line",
+        heading: v.heading,
+        parked: v.parked,
+        label: `${name.get(v.line) ?? ""} ${v.number}`.trim(),
       };
+      const [length, width] = size.get(v.line) ?? DEFAULT_SIZE.bus!;
+      return [
+        { type: "Feature" as const, properties, geometry: { type: "Point" as const, coordinates: v.lonlat } },
+        {
+          type: "Feature" as const,
+          properties,
+          geometry: {
+            type: "Polygon" as const,
+            coordinates: [vehicleRing(v.lonlat, v.heading, length, width)],
+          },
+        },
+      ];
     }),
   };
 }
@@ -196,11 +287,35 @@ export function replayGeoJson(r: Replay, t: number, visuals: VehicleVisuals) {
 export function ensureReplayLayers(map: MapLibreMap) {
   if (!map.getSource(SRC))
     map.addSource(SRC, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  if (!map.getLayer(REPLAY_LAYERS.shape))
+    map.addLayer({
+      id: REPLAY_LAYERS.shape,
+      type: "fill",
+      source: SRC,
+      minzoom: TO_SCALE_ZOOM,
+      filter: ["==", ["geometry-type"], "Polygon"],
+      paint: {
+        "fill-color": ["get", "color"],
+        "fill-opacity": ["match", ["get", "state"], "line", ["case", ["get", "parked"], 0.45, 1], 1],
+      },
+    });
+  if (!map.getLayer(REPLAY_LAYERS.outline))
+    map.addLayer({
+      id: REPLAY_LAYERS.outline,
+      type: "line",
+      source: SRC,
+      minzoom: TO_SCALE_ZOOM,
+      filter: ["==", ["geometry-type"], "Polygon"],
+      paint: { "line-color": "#ffffff", "line-width": 1 },
+    });
   if (!map.getLayer(REPLAY_LAYERS.body))
     map.addLayer({
       id: REPLAY_LAYERS.body,
       type: "circle",
       source: SRC,
+      // A dot while zoomed out; to scale (above) from TO_SCALE_ZOOM.
+      maxzoom: TO_SCALE_ZOOM,
+      filter: ["==", ["geometry-type"], "Point"],
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 3, 16, 7, 19, 12],
         "circle-color": ["get", "color"],
@@ -215,7 +330,7 @@ export function ensureReplayLayers(map: MapLibreMap) {
       type: "symbol",
       source: SRC,
       minzoom: 15,
-      filter: ["!", ["get", "parked"]],
+      filter: ["all", ["==", ["geometry-type"], "Point"], ["!", ["get", "parked"]]],
       layout: {
         "text-field": ["get", "label"],
         "text-size": 11,

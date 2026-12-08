@@ -9,6 +9,12 @@ import {
   type FeatureCollection,
 } from "./geojson";
 import type { LineView } from "./types";
+import { NAME_PAINT, nameLayout, STOP_RULES } from "../../map/stopRules";
+import { sideOffset } from "../../map/sideBySide";
+
+/** Px between lines that share a lane (geojson `sidedLegs`): the line being edited, with its casing; the others. */
+const EDITED_SPACING = 7;
+const OTHERS_SPACING = 4;
 
 /** Layer that receives clicks on the route (to insert a point into a leg). */
 export const HIT_LAYER = "sl-legs-hit";
@@ -16,7 +22,16 @@ export const HIT_LAYER = "sl-legs-hit";
 export const OTHERS_HIT_LAYER = "sl-others-hit";
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
-const SOURCES = ["sl-others", "sl-roads", "sl-depot", "sl-groups", "sl-bays", "sl-closed", "sl-legs"];
+const SOURCES = [
+  "sl-others",
+  "sl-roads",
+  "sl-depot",
+  "sl-groups",
+  "sl-bays",
+  "sl-closed",
+  "sl-legs",
+  "sl-stop-names",
+];
 const LAYERS = [
   "sl-others",
   "sl-roads",
@@ -32,6 +47,8 @@ const LAYERS = [
   "sl-legs-arrows",
   HIT_LAYER,
   OTHERS_HIT_LAYER,
+  "sl-stop-names",
+  "sl-stop-name-selected",
 ];
 const DEPOT_COLOR = "#6b7280";
 /** The mockup's warning colour, for the band under a leg with a warning. */
@@ -72,13 +89,21 @@ function arrowImage(): ImageData | null {
 export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "right" | "left"): void {
   if (map.getSource("sl-legs")) return;
   const offset = trafficSide === "right" ? 3 : -3;
-  for (const id of SOURCES) map.addSource(id, { type: "geojson", data: EMPTY });
+  // The legs are drawn in their lane (geojson `legsToGeoJson`), so the few pixels that keep the two directions
+  // apart when zoomed out fade away at street level, where the lanes themselves are apart.
+  const laneOffset = ["interpolate", ["linear"], ["zoom"], 15, offset, 17, 0] as never;
+  for (const id of SOURCES) map.addSource(id, { type: "geojson", data: EMPTY as never });
   map.addLayer({
     id: "sl-others",
     type: "line",
     source: "sl-others",
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": ["get", "color"], "line-width": 3, "line-opacity": 0.4 },
+    paint: {
+      "line-color": ["get", "color"],
+      "line-width": 3,
+      "line-opacity": 0.4,
+      "line-offset": sideOffset(OTHERS_SPACING),
+    },
   });
   map.addLayer({
     id: "sl-roads",
@@ -112,7 +137,7 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     id: "sl-bays-fill",
     type: "fill",
     source: "sl-bays",
-    paint: { "fill-color": color, "fill-opacity": 0.3 },
+    paint: { "fill-color": bayFill(color), "fill-opacity": ["match", ["get", "part"], "recess", 0.8, 0.3] },
   });
   map.addLayer({
     id: "sl-bays-line",
@@ -141,7 +166,12 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     source: "sl-legs",
     filter: ["==", ["get", "status"], "warning"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": WARN_BAND, "line-opacity": 0.45, "line-width": 10, "line-offset": offset },
+    paint: {
+      "line-color": WARN_BAND,
+      "line-opacity": 0.45,
+      "line-width": 10,
+      "line-offset": sideOffset(EDITED_SPACING, laneOffset),
+    },
   });
   map.addLayer({
     id: "sl-legs-casing",
@@ -149,7 +179,11 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     source: "sl-legs",
     filter: ["!=", ["get", "status"], "error"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": "#ffffff", "line-width": 6.5, "line-offset": offset },
+    paint: {
+      "line-color": "#ffffff",
+      "line-width": 6.5,
+      "line-offset": sideOffset(EDITED_SPACING, laneOffset),
+    },
   });
   map.addLayer({
     id: "sl-legs",
@@ -157,14 +191,19 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     source: "sl-legs",
     filter: ["!=", ["get", "status"], "error"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": color, "line-width": 4, "line-offset": offset },
+    paint: { "line-color": color, "line-width": 4, "line-offset": sideOffset(EDITED_SPACING, laneOffset) },
   });
   map.addLayer({
     id: "sl-legs-error",
     type: "line",
     source: "sl-legs",
     filter: ["==", ["get", "status"], "error"],
-    paint: { "line-color": STATUS_COLOR.error, "line-width": 3, "line-dasharray": [2, 2] },
+    paint: {
+      "line-color": STATUS_COLOR.error,
+      "line-width": 3,
+      "line-dasharray": [2, 2],
+      "line-offset": sideOffset(EDITED_SPACING),
+    },
   });
   const arrow = arrowImage();
   if (arrow) {
@@ -173,7 +212,8 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
       id: "sl-legs-arrows",
       type: "symbol",
       source: "sl-legs",
-      filter: ["!=", ["get", "status"], "error"],
+      // Not on a stretch shared with another line: the chevron would sit beside the line moved aside.
+      filter: ["all", ["!=", ["get", "status"], "error"], ["==", ["coalesce", ["get", "off"], 0], 0]],
       layout: {
         "symbol-placement": "line",
         "symbol-spacing": 110,
@@ -183,7 +223,15 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
         "icon-rotation-alignment": "map",
         // The chevron turns with the line (pointing along it), so its offset is across the line in its own
         // frame: the same pixels as the leg's line-offset puts it on the middle of the drawn line.
-        "icon-offset": [0, offset],
+        "icon-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          15,
+          ["literal", [0, offset]],
+          17,
+          ["literal", [0, 0]],
+        ],
       },
     });
   }
@@ -194,21 +242,75 @@ export function ensureLayers(map: MapLibreMap, color: string, trafficSide: "righ
     id: OTHERS_HIT_LAYER,
     type: "line",
     source: "sl-others",
-    paint: { "line-color": "#000000", "line-opacity": 0, "line-width": hitWidth },
+    paint: {
+      "line-color": "#000000",
+      "line-opacity": 0,
+      "line-width": hitWidth,
+      "line-offset": sideOffset(OTHERS_SPACING),
+    },
   });
   map.addLayer({
     id: HIT_LAYER,
     type: "line",
     source: "sl-legs",
-    paint: { "line-color": "#000000", "line-opacity": 0, "line-width": hitWidth },
+    paint: {
+      "line-color": "#000000",
+      "line-opacity": 0,
+      "line-width": hitWidth,
+      "line-offset": sideOffset(EDITED_SPACING, laneOffset),
+    },
   });
+  // Stop names as map labels, from the bus stop zoom of the rulebook (map/stopRules), never overlapping; the
+  // selected stop's name always shows. Beside the stop marker (an HTML element of up to 21 px).
+  const bus = STOP_RULES.bus;
+  const beside = { ...STOP_RULES.bus, symbolPx: 24 };
+  map.addLayer({
+    id: "sl-stop-names",
+    type: "symbol",
+    source: "sl-stop-names",
+    minzoom: bus.name,
+    filter: ["!", ["get", "selected"]],
+    layout: nameLayout(beside) as never,
+    paint: NAME_PAINT,
+  });
+  map.addLayer({
+    id: "sl-stop-name-selected",
+    type: "symbol",
+    source: "sl-stop-names",
+    filter: ["==", ["get", "selected"], true],
+    layout: { ...(nameLayout({ ...beside, bold: true }) as object), "text-allow-overlap": true } as never,
+    paint: NAME_PAINT,
+  });
+}
+
+/** Purpose: name the stops (points with `name` and `selected`). Side effects: replaces the source's data. */
+export function drawStopNames(
+  map: MapLibreMap,
+  stops: { lonlat: [number, number]; name: string; selected: boolean }[],
+): void {
+  set(map, "sl-stop-names", {
+    type: "FeatureCollection",
+    features: stops.map((s) => ({
+      type: "Feature",
+      properties: { name: s.name, selected: s.selected },
+      geometry: { type: "Point", coordinates: s.lonlat },
+    })),
+  });
+}
+
+/** The colour of a bus bay's recess: road surface, as the carriageway in the lanes backdrop. */
+const RECESS_COLOR = "#9ca3af";
+
+/** Purpose: the fill of the stops to scale: road surface for a bay's recess, the line colour for a waiting area. */
+function bayFill(color: string) {
+  return ["match", ["get", "part"], "recess", RECESS_COLOR, color] as never;
 }
 
 /** Purpose: recolour the route and stop bays for another mode. */
 export function setLineColor(map: MapLibreMap, color: string): void {
   if (!map.getLayer("sl-legs")) return;
   map.setPaintProperty("sl-legs", "line-color", color);
-  map.setPaintProperty("sl-bays-fill", "fill-color", color);
+  map.setPaintProperty("sl-bays-fill", "fill-color", bayFill(color));
   map.setPaintProperty("sl-bays-line", "line-color", color);
 }
 
@@ -228,29 +330,36 @@ export function drawRoads(map: MapLibreMap, roads: object | null): void {
   set(map, "sl-roads", roads ?? EMPTY);
 }
 
-/** Purpose: draw the project's other street lines faded, from their saved routes, in their mode colours. */
+/**
+ * Purpose: draw the project's other street lines faded, from their saved routes, in their mode colours; `legs`
+ * the legs as drawn side by side with the lines sharing their lane (geojson `sidedLegs`), else as routed.
+ */
 export function drawOtherLines(
   map: MapLibreMap,
-  lines: { view: LineView; color: string; id?: string }[],
+  lines: { view: LineView; color: string; id?: string; legs?: FeatureCollection }[],
 ): void {
   set(map, "sl-others", {
     type: "FeatureCollection",
     features: lines.flatMap((l) =>
-      legsToGeoJson(l.view).features.map((f) => ({
+      (l.legs ?? legsToGeoJson(l.view)).features.map((f) => ({
         ...f,
-        properties: { color: l.color, line: l.id ?? null },
+        properties: { color: l.color, line: l.id ?? null, off: f.properties.off ?? 0 },
       })),
     ),
   });
 }
 
-/** Purpose: push the line view to the map; `depot` picks which depot runs to show (`null` hides them). */
+/**
+ * Purpose: push the line view to the map; `depot` picks which depot runs to show (`null` hides them); `legs`
+ * the legs as drawn side by side with the lines sharing their lane (geojson `sidedLegs`), else as routed.
+ */
 export function drawLine(
   map: MapLibreMap,
   view: LineView,
   depot: { out?: number; in?: number } | null,
+  legs?: FeatureCollection,
 ): void {
-  set(map, "sl-legs", legsToGeoJson(view));
+  set(map, "sl-legs", legs ?? legsToGeoJson(view));
   set(map, "sl-closed", setupDetoursToGeoJson(view));
   set(map, "sl-bays", baysToGeoJson(view));
   set(map, "sl-groups", groupLinksToGeoJson(view));

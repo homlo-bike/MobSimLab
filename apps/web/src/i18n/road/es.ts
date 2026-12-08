@@ -59,6 +59,8 @@ export const roadEs = {
   "road.kpi.energy": "Energía",
   "road.kpi.lowest": "Carga mínima de batería",
   "road.kpi.ranOut": "Se quedó sin carga",
+  "road.kpi.dwell": "Parada en estaciones, de la línea / media",
+  "road.kpi.longestDwell": "Parada más larga",
   "road.events": "Eventos",
   "road.event.gridlock": "{line}, vehículo {n}: detenido 5 minutos a las {time}",
   "road.event.energy_out": "{line}, vehículo {n}: sin carga a las {time}",
@@ -129,8 +131,14 @@ export const roadEs = {
     "Esta simulación se guardó antes de registrar los horarios de servicio, así que sus vehículos mantienen el color de su línea. Vuelva a ejecutarla para verlos por puntualidad.",
   "road.step.streets": "Cargando las calles: {done} de {of} teselas del mapa…",
   "road.note.junctionSetup": "Intersecciones: {on} intersecciones con semáforo, {off} sin él",
+  "road.note.stopSigns":
+    "Señales de pare: {planner} cruces configurados con pare en dos o todas las vías, {osm} como en OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Pasos con prioridad: {junctions} cruces donde coches y autobuses ceden el paso a {people} peatones por hora",
   "road.note.gateOffStreet":
     "Cochera {depot}: una entrada no está junto a una calle que pueda usar un autobús",
+  "road.note.flatGround":
+    "No se cargaron las alturas del terreno, así que las calles son planas en esta ejecución: el consumo de batería no incluye subidas ni bajadas.",
   "road.note.noOsmSignals":
     "OpenStreetMap no registra semáforos en estas calles, así que todas las intersecciones funcionan sin semáforos y las calles secundarias esperan huecos en el tráfico de las vías principales. Ponga semáforos en las intersecciones principales en SIG › Calles.",
   "road.note.lineCannotRun": "{line} no puede circular: {why}",

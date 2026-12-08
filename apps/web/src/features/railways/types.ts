@@ -120,6 +120,11 @@ export interface Track {
   storage_role?: StorageRole | null;
   /** The track renews an existing railway on the same alignment: no warning that it lies on top of it. */
   renews_existing?: boolean;
+  /**
+   * Double track: stretches built as one track that trains use both ways (a single-track bridge), by their
+   * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).
+   */
+  single?: [number, number][];
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }
@@ -319,6 +324,9 @@ export interface LineReport {
   issue_msgs?: EngineMsg[];
   /** Stations of the first outbound trip with their distance along the track, for the time-distance graph. */
   stations: StationKm[];
+  /** The line's length along the track, also without trips; null when no track joins its stops (absent from
+   * reports published before it). */
+  length_km?: number | null;
   /** Trips moved from their clock-face departure to keep clear of other trains. */
   shifted: { trip: string; by_s: number }[];
   /** Trips that could not run, with the reason and, for a conflict, the trip in the way. */
@@ -490,6 +498,11 @@ export interface TrackView {
   mode: RailMode;
   speed: { max_kmh: number; time_s: number; profile: [number, number, number][] } | null;
   centre: LonLat[];
+  /**
+   * Each line of a double track (left, then right, as the topology numbers them) as
+   * `[lon, lat, chainage on the centre line m]`; empty or absent for a single track.
+   */
+  lines?: [number, number, number][][];
   /** Tram track embedded in paving (the noise estimate adds the embedded-track correction). */
   embedded?: boolean;
   /** Vertical profile from the terrain heights; absent or null until they have loaded. */

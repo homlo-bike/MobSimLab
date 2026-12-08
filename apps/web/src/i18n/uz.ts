@@ -17,7 +17,10 @@ import { workspaceUiUz } from "./workspace-ui/uz";
 import { pluginCodeUz } from "./plugin-code/uz";
 import { populationUz } from "./population/uz";
 import { resultsUz } from "./results/uz";
+import { consoleUz } from "./console/uz";
 import { pluginsUz } from "./plugins/uz";
+import { mapLayersUz } from "./map-layers/uz";
+import { otherProjectsUz } from "./other-projects/uz";
 import { streetPhotosUz } from "./street-photos/uz";
 import { pluginAdminUz } from "./plugin-admin/uz";
 import type { Messages } from "./en";
@@ -130,6 +133,12 @@ export const uz: Messages = {
   "console.agent.changed": "{client} “{name}” ssenariysini o‘zgartirdi.",
   "console.agent.deleted": "{client} “{name}” ssenariysini o‘chirdi.",
   "console.agent.unnamed": "AI agenti",
+  "console.source.results": "Natijalar",
+  "console.comments": "Izohlar",
+  "console.noComments": "Yangi izoh yo‘q.",
+  "console.job.done": "{job} tugadi.",
+  "console.job.failed": "{job} bajarilmadi: {error}",
+  "console.job.calculation": "Hisob-kitob",
   "settings.savedToAccount":
     "Hisobingizda saqlanadi, shuning uchun boshqa qurilmalarda ham siz bilan boʻladi.",
 
@@ -512,22 +521,12 @@ export const uz: Messages = {
   "map.places": "Topilgan joylar",
   "map.searchCredit": "Joy nomlari © OpenStreetMap hissadorlari, Photon orqali topildi",
   "map.layers": "Xarita qatlamlari",
-  "map.alwaysShow": "Doim ko‘rsatish",
-  "map.alwaysShowHint":
-    "Qaysi vosita ochiq bo‘lishidan qat’i nazar har bir xarita varag‘ida ko‘rinadi. Bu loyiha uchun hisobingizda saqlanadi.",
-  "map.pin.serviceLines": "Xizmat yo‘nalishlari",
-  "map.pin.tracks": "Relslar",
-  "map.pin.stations": "Stansiyalar",
-  "map.pin.stops": "Bekatlar",
-  "map.pin.streetSetups": "Ko‘cha sozlamalari",
-  "map.pin.regions": "Hududlar",
   "map.basemap": "Asosiy xarita",
   "map.streetMap": "Xarita",
   "map.aerial": "Aerofoto",
   "map.aerialNote":
     "Har piksel taxminan 10 m bo‘lgan sun’iy yo‘ldosh suratlari: yerdan foydalanishni ko‘rish uchun yaxshi, rels yoki bordyur chizish uchun juda qo‘pol.",
   "map.imageryDate": "Tasvir sanasi",
-  "map.projectLayers": "Loyiha qatlamlari",
   "map.cvd": "Rang ko‘rish ko‘rinishi",
   "map.cvd.none": "Oddiy rang ko‘rish",
   "map.cvd.protanopia": "Protanopiya (qizil kolbachalar yo‘q)",
@@ -536,7 +535,6 @@ export const uz: Messages = {
   "map.cvd.achromatopsia": "Axromatopsiya (ranglar yo‘q)",
   "map.cvd.hint":
     "Xaritani shunday rang ko‘radigan odamlar ko‘rganidek ko‘rsatadi, liniya ranglari va tasmalarni ajratish mumkinligini tekshirish uchun. Faqat shu brauzer varag‘idagi ko‘rinish; eksportlar o‘z ranglarini saqlaydi.",
-  "map.noLayers": "Siz chizgan liniyalar va natijalar shu yerda ko‘rinadi.",
   "map.group.streetLines": "Ko‘cha liniyalari",
   "map.group.railways": "Temir yo‘llar",
   "map.group.cableFerry": "Kanat yo‘llari va paromlar",
@@ -612,10 +610,13 @@ export const uz: Messages = {
   ...pluginCodeUz,
   ...populationUz,
   ...resultsUz,
+  ...consoleUz,
   ...roadUz,
   ...adviceUz,
   ...calendarUz,
   ...pluginsUz,
   ...streetPhotosUz,
+  ...mapLayersUz,
+  ...otherProjectsUz,
   ...pluginAdminUz,
 };

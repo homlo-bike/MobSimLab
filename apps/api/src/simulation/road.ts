@@ -35,6 +35,8 @@ const vehicle = z.object({
   width_m: z.number().finite().min(1.5).max(3.5),
   max_speed_kmh: z.number().finite().min(10).max(150),
   weight_t: z.number().finite().min(1).max(60),
+  /** Running mass with the average passenger load, t (the energy model's mass); `weight_t` when absent. */
+  mass_t: z.number().finite().min(1).max(60).optional(),
   /** `battery` and `trolleybus` run with SUMO's battery model; `other` (diesel and the rest) without. */
   energy: z.enum(["battery", "trolleybus", "other"]),
   battery_kwh: z.number().finite().min(0).max(2000).nullable(),
@@ -56,10 +58,28 @@ const line = z
     color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
     vehicle,
     dwell_s: z.number().finite().min(0).max(3600),
+    /** Per hour from `hour_s`, the dwell at each point of the circuit from the people boarding and alighting. */
+    stop_dwells: z
+      .array(
+        z.object({
+          hour_s: z.number().finite().min(0).max(DAY),
+          dwell_s: z.array(z.number().finite().min(0).max(3600)).max(1000),
+        }),
+      )
+      .max(48)
+      .optional(),
     layover_s: z.number().finite().min(0).max(7200),
     /** The circuit's points from its first end stop; leg k runs from point k to point k + 1 (the last back to 0). */
     points: z
-      .array(z.object({ name: text(200), kind: z.enum(["via", "stop", "end_stop"]), lonlat }))
+      .array(
+        z.object({
+          name: text(200),
+          kind: z.enum(["via", "stop", "end_stop"]),
+          lonlat,
+          /** A stop built as a bus bay: the vehicle pulls off the lane there. */
+          design: z.literal("bay").optional(),
+        }),
+      )
       .min(2)
       .max(1000),
     legs: z.array(z.object({ coords, time_s: z.number().finite().min(0).max(DAY) })).max(1000),
@@ -70,7 +90,11 @@ const line = z
     /** The shared depot the line's vehicles park in. */
     depot: id.nullable(),
   })
-  .refine((l) => l.legs.length === l.points.length, "every point of a street line needs its leg");
+  .refine((l) => l.legs.length === l.points.length, "every point of a street line needs its leg")
+  .refine(
+    (l) => (l.stop_dwells ?? []).every((h) => h.dwell_s.length === l.points.length),
+    "every point of a street line needs its dwell",
+  );
 
 const depot = z.object({
   id,
@@ -151,9 +175,21 @@ export const roadScenario = z.object({
       }),
     )
     .max(100_000),
-  /** The GIS tab's junction setups: traffic lights given (`signals: true`) or taken away, by OSM nodes. */
+  /**
+   * The GIS tab's junction setups, by OSM nodes: traffic lights given (`signals: true`) or taken away, the control
+   * (lights, two-way stop, all-way stop, none; unset: as OSM maps it) and a two-way stop's main road (OSM ways).
+   */
   junctions: z
-    .array(z.object({ nodes: z.array(z.number().int()).min(1).max(50), signals: z.boolean() }))
+    .array(
+      z.object({
+        nodes: z.array(z.number().int()).min(1).max(50),
+        signals: z.boolean().optional(),
+        control: z.enum(["signals", "two_way_stop", "all_way_stop", "none"]).optional(),
+        main: z.array(z.number().int()).max(50).optional(),
+        priority_crossings: z.boolean().optional(),
+        pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
+      }),
+    )
     .max(50_000)
     .optional(),
   traffic: z.object({
@@ -172,6 +208,8 @@ export const roadScenario = z.object({
   }),
   /** Charging power of a trolleybus under its wires, kW (`street.trolley_wire_charge_kw`). */
   trolley_charge_kw: z.number().min(0).max(1000),
+  /** People per hour across a priority crossing junction without its own number (`road.crossing_pedestrians_per_hour`). */
+  crossing_pedestrians_per_hour: z.number().min(0).max(5000).optional(),
   /**
    * SUMO's emission class of the background cars (`street.car_emission_class`, with the model's prefix), for
    * the cars' fuel use and exhaust per street. Absent: the worker's default.
@@ -251,4 +289,37 @@ export function roadTiles(s: RoadScenario): [number, number][] {
     });
   }
   return [...seen.values()].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+}
+
+/**
+ * Purpose: an OSM XML street tile with a ground height (`ele`, m) on every node the terrain has one for, so the
+ * road run's streets have their slopes (the worker passes `--osm.elevation` to netconvert).
+ * Inputs: the tile; a function giving the heights of points in order (null where there is no data).
+ * Output: the tile with the heights added; the tile as it was when it has no nodes.
+ */
+export async function withHeights(
+  xml: string,
+  heightsOf: (points: [number, number][]) => Promise<Array<number | null>>,
+): Promise<string> {
+  const NODE = /<node\b([^>]*?)(\/?)>/g;
+  const attr = (attrs: string, name: string) => {
+    const m = new RegExp(`\\b${name}="([^"]*)"`).exec(attrs);
+    return m ? Number(m[1]) : NaN;
+  };
+  const points: [number, number][] = [];
+  for (const m of xml.matchAll(NODE)) points.push([attr(m[1]!, "lon"), attr(m[1]!, "lat")]);
+  if (!points.length) return xml;
+  const ok = points.map(([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat));
+  const asked = points.filter((_, i) => ok[i]);
+  const got = asked.length ? await heightsOf(asked) : [];
+  const heights: Array<number | null> = [];
+  let k = 0;
+  for (let i = 0; i < points.length; i++) heights.push(ok[i] ? (got[k++] ?? null) : null);
+  let i = 0;
+  return xml.replace(NODE, (whole, attrs: string, closed: string) => {
+    const h = heights[i++];
+    if (h === null || h === undefined || !Number.isFinite(h)) return whole;
+    const tag = `<tag k="ele" v="${h.toFixed(1)}"/>`;
+    return closed ? `<node${attrs}>${tag}</node>` : `<node${attrs}>${tag}`;
+  });
 }

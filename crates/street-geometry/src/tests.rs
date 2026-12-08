@@ -425,3 +425,202 @@ fn junctions_name_their_osm_nodes_and_mapped_traffic_lights() {
         .expect("the crossroads is drawn");
     assert!(j.signals, "highway=traffic_signals on the junction node");
 }
+
+#[test]
+fn bridges_and_tunnels_are_marked_on_lanes_lines_and_junctions() {
+    let xml = r#"<?xml version="1.0"?>
+<osm version="0.6">
+  <node id="1" lat="33.5130" lon="36.2880"/>
+  <node id="2" lat="33.5130" lon="36.2896"/>
+  <node id="3" lat="33.5130" lon="36.2912"/>
+  <node id="4" lat="33.5116" lon="36.2896"/>
+  <node id="5" lat="33.5144" lon="36.2896"/>
+  <way id="100">
+    <nd ref="1"/><nd ref="2"/><nd ref="3"/>
+    <tag k="highway" v="primary"/><tag k="lanes" v="2"/><tag k="bridge" v="yes"/><tag k="layer" v="1"/>
+  </way>
+  <way id="200">
+    <nd ref="4"/><nd ref="5"/>
+    <tag k="highway" v="secondary"/><tag k="lanes" v="2"/><tag k="tunnel" v="yes"/><tag k="layer" v="-1"/>
+  </way>
+</osm>"#;
+    let g = build(&parse_osm_xml(xml).unwrap(), &[], None).expect("builds");
+    let of = |way: i64| {
+        g.lanes
+            .iter()
+            .filter(|l| l.way == way)
+            .map(|l| (l.structure, l.layer))
+            .collect::<Vec<_>>()
+    };
+    assert!(
+        of(100).iter().all(|&s| s == (Structure::Bridge, 1)),
+        "{:?}",
+        of(100)
+    );
+    assert!(
+        of(200).iter().all(|&s| s == (Structure::Tunnel, -1)),
+        "{:?}",
+        of(200)
+    );
+    // Tunnel lanes first: lanes are sorted lowest layer first.
+    assert_eq!(
+        g.lanes.first().map(|l| l.structure),
+        Some(Structure::Tunnel)
+    );
+    assert!(g.lines.iter().any(|l| l.structure == Structure::Bridge));
+    // The two ways do not meet (no shared node): each end is a dead end of its own structure.
+    assert!(g.junctions.iter().any(|j| j.structure == Structure::Bridge));
+    assert!(g.junctions.iter().all(|j| j.structure != Structure::Ground));
+}
+
+/// A crossroads of two two-way residential streets, with optional tags on the ways and the junction node.
+fn plain_crossroads(we: &str, sn: &str, centre: &str) -> OsmData {
+    let xml = format!(
+        r#"<?xml version="1.0"?><osm version="0.6">
+  <node id="1" lat="33.5130" lon="36.2880"/>
+  <node id="2" lat="33.5130" lon="36.2896">{centre}</node>
+  <node id="3" lat="33.5130" lon="36.2912"/>
+  <node id="4" lat="33.5116" lon="36.2896"/>
+  <node id="5" lat="33.5144" lon="36.2896"/>
+  <node id="6" lat="33.51312" lon="36.2896"><tag k="highway" v="stop"/></node>
+  <way id="100"><nd ref="1"/><nd ref="2"/><nd ref="3"/><tag k="highway" v="residential"/>{we}</way>
+  <way id="200"><nd ref="4"/><nd ref="2"/><nd ref="6"/><nd ref="5"/><tag k="highway" v="residential"/>{sn}</way>
+</osm>"#
+    );
+    parse_osm_xml(&xml).expect("fixture parses")
+}
+
+fn centre(g: &Geometry) -> &JunctionShape {
+    g.junctions
+        .iter()
+        .find(|j| j.nodes.contains(&2))
+        .expect("the crossroads is drawn")
+}
+
+#[test]
+fn sidewalks_join_round_every_corner_of_a_crossroads() {
+    let both = r#"<tag k="sidewalk" v="both"/>"#;
+    let g = build(&plain_crossroads(both, both, ""), &[], None).expect("builds");
+    let j = centre(&g);
+    assert_eq!(j.corners.len(), 4, "four corners");
+    assert_eq!(j.approaches.len(), 4);
+    for a in &j.approaches {
+        assert!(a.walk_left && a.walk_right);
+        assert_eq!(a.across.len(), 4);
+        assert_eq!(
+            a.stop_line.len(),
+            4,
+            "two-way: traffic comes in on each street"
+        );
+        assert_eq!(a.sign.len(), 2);
+        assert!(!a.crossing.is_empty() && !a.zebra.is_empty());
+    }
+    // The stop sign 2 m north of the junction belongs to its north approach: a two-way stop.
+    assert_eq!(j.osm_control, junction::Control::TwoWayStop);
+    assert!(j.approaches.iter().any(|a| a.way == 200 && a.osm_stop));
+    assert!(j.approaches.iter().all(|a| a.way == 200 || !a.osm_stop));
+}
+
+#[test]
+fn a_sidewalk_on_one_side_turns_the_corner_and_ends() {
+    // West-east has a sidewalk on its north side only (left looking along the way); south-north none.
+    let g = build(
+        &plain_crossroads(
+            r#"<tag k="sidewalk" v="left"/>"#,
+            r#"<tag k="sidewalk" v="no"/>"#,
+            "",
+        ),
+        &[],
+        None,
+    )
+    .expect("builds");
+    let j = centre(&g);
+    // Each half of the west-east street brings its north sidewalk to one corner.
+    assert_eq!(j.corners.len(), 2, "{:?}", j.corners.len());
+    // No street has sidewalks on both sides, so no crossing is drawn.
+    assert!(j.approaches.iter().all(|a| a.crossing.is_empty()));
+    let g = build(
+        &plain_crossroads(
+            r#"<tag k="sidewalk" v="no"/>"#,
+            r#"<tag k="sidewalk" v="no"/>"#,
+            "",
+        ),
+        &[],
+        None,
+    )
+    .expect("builds");
+    assert!(centre(&g).corners.is_empty());
+}
+
+#[test]
+fn osm_all_way_stops_and_zebras_are_read() {
+    let g = build(
+        &plain_crossroads(
+            "",
+            "",
+            r#"<tag k="highway" v="stop"/><tag k="stop" v="all"/><tag k="crossing" v="zebra"/>"#,
+        ),
+        &[],
+        None,
+    )
+    .expect("builds");
+    let j = centre(&g);
+    assert_eq!(j.osm_control, junction::Control::AllWayStop);
+    assert!(j.osm_zebra);
+    let g = build(&plain_crossroads("", "", ""), &[], None).expect("builds");
+    assert!(!centre(&g).osm_zebra);
+}
+
+#[test]
+#[ignore = "writes the shapes of a sample junction for a look at them"]
+fn dump_sample_junctions() {
+    let xml = r#"<?xml version="1.0"?><osm version="0.6">
+  <node id="1" lat="33.5130" lon="36.2880"/>
+  <node id="2" lat="33.5130" lon="36.2896"/>
+  <node id="3" lat="33.5130" lon="36.2912"/>
+  <node id="4" lat="33.5116" lon="36.2890"/>
+  <node id="5" lat="33.5144" lon="36.2896"/>
+  <node id="7" lat="33.5130" lon="36.2930"/>
+  <node id="8" lat="33.5145" lon="36.2934"/>
+  <way id="100"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="7"/><tag k="highway" v="secondary"/><tag k="lanes" v="2"/><tag k="sidewalk" v="both"/></way>
+  <way id="200"><nd ref="4"/><nd ref="2"/><nd ref="5"/><tag k="highway" v="residential"/><tag k="sidewalk" v="both"/></way>
+  <way id="300"><nd ref="7"/><nd ref="8"/><tag k="highway" v="residential"/><tag k="sidewalk" v="no"/></way>
+</osm>"#;
+    let xml = std::env::var("SAMPLE_OSM")
+        .ok()
+        .and_then(|p| std::fs::read_to_string(p).ok())
+        .unwrap_or_else(|| xml.to_string());
+    let g = build(&parse_osm_xml(&xml).unwrap(), &[], None).expect("builds");
+    std::fs::write(
+        "/tmp/sample-geometry.json",
+        serde_json::to_string(&g).unwrap(),
+    )
+    .unwrap();
+}
+
+#[test]
+fn the_sidewalk_along_the_straight_side_of_a_t_junction_carries_on() {
+    let xml = r#"<?xml version="1.0"?><osm version="0.6">
+  <node id="1" lat="33.5130" lon="36.2880"/>
+  <node id="2" lat="33.5130" lon="36.2896"/>
+  <node id="3" lat="33.5130" lon="36.2912"/>
+  <node id="5" lat="33.5144" lon="36.2896"/>
+  <way id="100"><nd ref="1"/><nd ref="2"/><nd ref="3"/><tag k="highway" v="secondary"/><tag k="sidewalk" v="both"/></way>
+  <way id="200"><nd ref="2"/><nd ref="5"/><tag k="highway" v="residential"/><tag k="sidewalk" v="right"/></way>
+</osm>"#;
+    let g = build(&parse_osm_xml(xml).unwrap(), &[], None).expect("builds");
+    let j = centre(&g);
+    // Both corners by the side street (one with a sidewalk on one side only) and the straight south side.
+    assert_eq!(j.corners.len(), 3);
+    let side = j
+        .approaches
+        .iter()
+        .find(|a| a.way == 200)
+        .expect("side street");
+    // Looking south into the junction its only sidewalk (east, right along the way) is on the left.
+    assert!(side.walk_left && !side.walk_right);
+    assert!(
+        side.crossing.is_empty(),
+        "no crossing to a side without a sidewalk"
+    );
+}

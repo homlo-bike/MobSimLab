@@ -546,23 +546,31 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 props(json!({"kind": "track", "underground": underground, "use": if storage {"storage"} else {"running"}})),
             );
             for (li, line) in g.lines.iter().enumerate() {
-                let pts = slice(line, z.s0, z.s1);
-                // Third rail on the outer side, away from the other track.
-                let third_side = if g.ntracks == 2 {
-                    if li == 0 {
-                        1.0
+                // The right line is not built along a single-track stretch (B091).
+                let parts = if li == 1 {
+                    built_parts(z.s0, z.s1, &g.dropped)
+                } else {
+                    vec![[z.s0, z.s1]]
+                };
+                for [s0, s1] in parts {
+                    let pts = slice(line, s0, s1);
+                    // Third rail on the outer side, away from the other track.
+                    let third_side = if g.ntracks == 2 {
+                        if li == 0 {
+                            1.0
+                        } else {
+                            -1.0
+                        }
                     } else {
                         -1.0
-                    }
-                } else {
-                    -1.0
-                };
-                pieces.push((
+                    };
+                    pieces.push((
                     pts,
                     props(json!({"kind": "track", "line": li, "bed": if lvl == Some(Level::Street) && embedded {"embedded"} else {"ballast"},
                                  "use": if storage {"storage"} else {"running"}, "third": third, "third_side": third_side,
                                  "overhead": overhead, "underground": underground, "gauge": gauge})),
                 ));
+                }
             }
         }
         // Buffer stops at free ends.
@@ -1045,6 +1053,20 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                     })
                 }),
                 "centre": slice(&g.centre, 0.0, g.length).iter().step_by((g.centre.len() / 400).max(1)).map(|q| ly.ll(q.p)).collect::<Vec<_>>(),
+                // Each line of a double track as [lon, lat, chainage on the centre line m], so a map can draw a
+                // service line on the side it runs on; empty for a single track.
+                "lines": if g.ntracks == 2 { g.lines.iter().map(|l| {
+                    let step = (l.len() / 400).max(1);
+                    let mut pts: Vec<Value> = l.iter().step_by(step).map(|q| {
+                        let ll = ly.ll(q.p);
+                        json!([ll[0], ll[1], (q.s * 10.0).round() / 10.0])
+                    }).collect();
+                    if let Some(q) = l.last().filter(|_| (l.len() - 1) % step != 0) {
+                        let ll = ly.ll(q.p);
+                        pts.push(json!([ll[0], ll[1], (q.s * 10.0).round() / 10.0]));
+                    }
+                    pts
+                }).collect::<Vec<_>>() } else { vec![] },
             })
         })
         .collect();
@@ -1096,7 +1118,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
     let counts = json!({
         "errors": dz.issues.iter().filter(|i| i.severity == Severity::Error).count(),
         "warnings": dz.issues.iter().filter(|i| i.severity == Severity::Warning).count(),
-        "track_km": dz.tracks.iter().map(|g| g.length * g.ntracks as f64).sum::<f64>() / 1000.0,
+        "track_km": dz.tracks.iter().map(|g| g.length * g.ntracks as f64 - g.dropped.iter().map(|d| d[1] - d[0]).sum::<f64>()).sum::<f64>() / 1000.0,
         "route_km": dz.tracks.iter().filter(|g| dz.doc_track(g.id).is_some_and(|t| t.usage == TrackUse::Running)).map(|g| g.length).sum::<f64>() / 1000.0,
     });
 
@@ -1294,6 +1316,22 @@ fn level_profile(g: &crate::alignment::TrackGeo, p: &crate::params::ModeParams) 
             out.push([r2(z.s0), r2(h0)]);
         }
         out.push([r2(z.s1), r2(h1)]);
+    }
+    out
+}
+
+/// Purpose: the parts of a range of chainage outside the given ranges (where a line is built).
+fn built_parts(s0: f64, s1: f64, dropped: &[[f64; 2]]) -> Vec<[f64; 2]> {
+    let mut out = vec![[s0, s1]];
+    for d in dropped {
+        out = out
+            .into_iter()
+            .flat_map(|[a, b]| {
+                [[a, b.min(d[0])], [a.max(d[1]), b]]
+                    .into_iter()
+                    .filter(|r| r[1] - r[0] > 0.01)
+            })
+            .collect();
     }
     out
 }

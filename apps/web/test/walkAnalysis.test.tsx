@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -15,6 +15,8 @@ import type { RailEngineLoader } from "../src/features/railways/types";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import type { LineView } from "../src/features/street-lines/types";
 import {
+  frequentHeadwayMin,
+  frequentStops,
   LIBRARY_MINUTES,
   peopleDemand,
   ruleMinutes,
@@ -28,6 +30,7 @@ import {
 import type { CoverageRequest, SpacingRequest, WalkEngine } from "../src/features/walk/types";
 import { WalkAnalysis } from "../src/features/walk/WalkAnalysis";
 import type { ResultsApi } from "../src/projects/results";
+import { consoleText, withConsole } from "./console";
 
 /** A two-way line of three stops (one via point) at 50° N, 300 m apart, with one direction. */
 function view(): LineView {
@@ -119,7 +122,11 @@ function fakeEngine(log: Log) {
         covered: 1500,
         share: 0.75,
         buffer_share: 0.9,
-        groups: [{ label: "15 min", covered: 1500, share: 0.75 }],
+        groups: req.groups.map((g, i) => ({
+          label: g.label,
+          covered: i ? 1000 : 1500,
+          share: i ? 0.5 : 0.75,
+        })),
         minutes_bands: [
           { from_min: 0, to_min: 5, demand: 600 },
           { from_min: 5, to_min: 10, demand: 500 },
@@ -195,6 +202,40 @@ describe("walk model", () => {
     // Three legs joined without repeating the shared points.
     expect(d.route).toHaveLength(4);
     expect(streetNetwork(null).stops).toEqual([]);
+  });
+
+  it("counts a line as frequent only when it runs often enough all day", () => {
+    const doc = (headwayMin: number, offPeakHeadwayMin: number) =>
+      ({
+        lines: [{ ...DOC.lines[0]!, timing: { headwayMin, offPeakHeadwayMin, dwellS: 20 } }],
+      }) as unknown as StreetLinesDoc;
+    expect(streetNetwork(doc(10, 15)).lines[0]!.headwayMin).toBe(15);
+    expect(frequentStops(streetNetwork(doc(10, 15)), 15)).toEqual(["s0:1", "s0:3", "s0:4"]);
+    expect(frequentStops(streetNetwork(doc(10, 20)), 15)).toEqual([]);
+    expect(frequentStops(streetNetwork(doc(10, 20)), 20)).toHaveLength(3);
+    expect(frequentHeadwayMin({})).toBe(15);
+    expect(frequentHeadwayMin({ "analysis.frequent_headway_min": 10 })).toBe(10);
+  });
+
+  it("measures the frequent-only coverage as a second group", async () => {
+    const log: Log = { spacing: [], xml: [] };
+    const doc = {
+      lines: [{ ...DOC.lines[0]!, timing: { headwayMin: 10, offPeakHeadwayMin: 12, dwellS: 20 } }],
+    } as unknown as StreetLinesDoc;
+    render(
+      <WalkAnalysis
+        map={null}
+        streetLines={doc}
+        railway={null}
+        loadWalk={fakeEngine(log)}
+        loadRail={noRail}
+        fetchTile={async (x, y) => `<osm tile="${x}/${y}"/>`}
+        fetchPeople={async () => GRID}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Calculate walk coverage" }));
+    expect(await screen.findByText(/Near frequent service: 50 % live within a 15-minute walk/)).toBeTruthy();
+    expect(log.coverage!.groups[1]).toMatchObject({ metric: "time", limit: 900, stops: [0, 1, 2] });
   });
 
   it("uses the project's walk rule and walking speed, within bounds", () => {
@@ -297,6 +338,9 @@ describe("WalkAnalysis", () => {
     expect(log.xml.length).toBe(fetchTile.mock.calls.length);
     const req = log.coverage!;
     expect(req.groups[0]).toMatchObject({ metric: "time", limit: 900, stops: [0, 1, 2] });
+    // Every 10 min at the peak but 20 min off peak: not frequent all day, so no frequent-only group.
+    expect(req.groups).toHaveLength(1);
+    expect(screen.getByText(/No line runs every 15 min or better all day/)).toBeTruthy();
     expect(req.demand!.length).toBeGreaterThan(0);
     expect(req.street_cells_m).toBeNull();
     // On-foot distances join the flagged pairs once the walk network is loaded.
@@ -338,17 +382,19 @@ describe("WalkAnalysis", () => {
     const again: Log = { spacing: [], xml: [] };
     const tiles = vi.fn(async () => "<osm/>");
     render(
-      <WalkAnalysis
-        map={null}
-        streetLines={DOC}
-        railway={null}
-        loadWalk={fakeEngine(again)}
-        loadRail={noRail}
-        fetchTile={tiles}
-        fetchPeople={async () => GRID}
-        results={results}
-        canSave
-      />,
+      withConsole(
+        <WalkAnalysis
+          map={null}
+          streetLines={DOC}
+          railway={null}
+          loadWalk={fakeEngine(again)}
+          loadRail={noRail}
+          fetchTile={tiles}
+          fetchPeople={async () => GRID}
+          results={results}
+          canSave
+        />,
+      ),
     );
     expect(await screen.findByText(/75 % of the 2,000 residents/)).toBeTruthy();
     expect(screen.getByText(/Saved with the project, worked out/)).toBeTruthy();
@@ -359,7 +405,7 @@ describe("WalkAnalysis", () => {
 
     // A changed walk rule dates the saved coverage.
     fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "10" } });
-    expect(await screen.findByText(/Out of date/)).toBeTruthy();
+    await waitFor(() => expect(consoleText()).toMatch(/Out of date/));
   });
 
   it("shows how far the calculation is, and cancels it", async () => {

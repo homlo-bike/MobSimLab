@@ -13,7 +13,7 @@ export const editorsYo = {
     "Fífẹ̀ ojú irin {gauge} mm · àlàfo àárín ojú irin {centres} m · rédíọ́sì tó kéré jù {minRadius} m (tí a dámọ̀ràn {radius} m) · ìtẹ̀sí tó ga jù {gradient} ‰ · ìyára àpẹrẹ {speed} km/h · pẹpẹ {platform} m ní {height} mm · {power}",
   "rail.stations.other": "ibùdókọ̀ {count}",
   "rail.backToNetwork": "Padà sí nẹ́tíwọ̀ọ̀kì",
-  "street.allLines": "Gbogbo ìlà",
+  "street.finishEditing": "Parí àtúnṣe",
   "street.pickLine": "Yan ìlà kan lórí máàpù tàbí nínú àkójọ láti rí ètò rẹ̀, tàbí bẹ̀rẹ̀ tuntun.",
   "rail.multi.mixed": "Ìye tó yàtọ̀",
   "rail.multi.mixedShort": "àdàlú",
@@ -333,6 +333,15 @@ export const editorsYo = {
     "Tẹ ojúàmì ìsopọ̀ tàbí máàpù láti bẹ̀rẹ̀, tẹ̀ láti fi ojúàmì kún un, tẹ ojúàmì ìsopọ̀ tàbí tẹ̀ lẹ́ẹ̀mejì láti parí. + / − ń yí ìpele padà.",
   "rail.hint.turnout":
     "Tẹ ojú irin láti gbé ìyípadà sí (ìsopọ̀ méjì lórí ojú irin méjì), lẹ́yìn náà ya ẹ̀ka náà.",
+  "rail.hint.branch":
+    "Ní báyìí ya ẹ̀ka ìyípadà ọ̀nà tuntun náà: tẹ ibi tí ó ń lọ, tẹ ẹ̀ẹ̀mejì láti parí. Tún tẹ ọ̀nà ojú irin kan náà láti gbé ìyípadà mìíràn; Esc máa ń pa ìyípadà náà mọ́ láìsí ẹ̀ka.",
+  "rail.single.title": "Àwọn apá ọ̀nà ojú irin kan",
+  "rail.single.add": "Ṣàfikún apá ọ̀nà ojú irin kan",
+  "rail.single.from": "láti (m)",
+  "rail.single.to": "dé (m)",
+  "rail.single.remove": "Yọ apá yìí kúrò",
+  "rail.single.hint":
+    "Apá kan nínú ọ̀nà ojú irin méjì tí a kọ́ bí ọ̀nà kan tí ọkọ̀ ojú irin ń lò ní ọ̀nà méjèèjì, bí afárá tóóró. Ìsopọ̀ ìkọjá ní òpin kọ̀ọ̀kan so àwọn ọ̀nà méjèèjì pọ̀; apá náà jìnnà sí òpin ọ̀nà ní gígùn ìsopọ̀ ìkọjá kan.",
   "rail.hint.crossover": "Tẹ ojú irin méjì láti gbé ìkọjá sí.",
   "rail.hint.signal": "Tẹ ojú irin láti gbé àmì sí. F ń yí àmì tí a yàn padà.",
   "rail.hint.pan": "Fà á láti gbé máàpù.",
@@ -344,8 +353,6 @@ export const editorsYo = {
   "rail.railsFailed": "Àwọn ọ̀nà ojú irin kan tó wà kò gbé wọlé.",
   "rail.crossingsWhereLoaded": "A ń rí àwọn ìkọjá níbi tí àwọn òpópónà ti gbé wọlé nìkan.",
   "rail.joinsWhereLoaded": "Ojú irin tuntun ń so mọ́ àwọn ọ̀nà ojú irin tó wà níbi tí wọ́n ti gbé wọlé nìkan.",
-  "rail.existingWhereLoaded":
-    "Àyẹ̀wò pẹ̀lú àwọn ojú irin tó wà tẹ́lẹ̀ kàn bo àwọn apá máàpù tí a ti gbé wọlé títí di báyìí: iye wọn ń yí padà bí o ṣe ń gbé máàpù náà.",
   "rail.moveMap": "Gbé máàpù láti gbìyànjú lẹ́ẹ̀kan sí i.",
   "rail.pick.clickStation": "Tẹ ibùdókọ̀ kan láti fi kún ìlà náà.",
   "rail.pick.thisStation": "Ibùdókọ̀ yìí",
@@ -402,7 +409,14 @@ export const editorsYo = {
   "street.reliability": "Ìgbẹ́kẹ̀lé",
   "street.reliabilityFacts": "{mixed} nínú súnkẹrẹ-fàkẹrẹ òpópónà ńlá · {lanes} lórí ọ̀nà bọ́ọ̀sì",
   "street.reliabilityDelay": "nǹkan bí ìṣẹ́jú {min} nínú àkókò ìrìn jẹ́ ìdádúró súnkẹrẹ-fàkẹrẹ ní àkókò ìkọ̀lù",
+  "street.junctionWaits": "Àwọn oríta",
+  "street.junctionSignals": "iná ìrìnnà: {count}",
+  "street.junctionStops": "àmì DÚRÓ: {count}",
+  "street.junctionAllWay": "ìdúró gbogbo ẹ̀gbẹ́: {count}",
+  "street.junctionZebras": "ibi ìsọdá zebra: {count}",
+  "street.junctionWaitMin": "nǹkan bí ìṣẹ́jú {min} ìdúró nínú àkókò ìrìn",
   "street.inTrafficOn": "Nínú súnkẹrẹ-fàkẹrẹ lórí {streets}.",
+  "street.directness": "Ìtààrà",
   "street.giveBusLane":
     "Fún àwọn òpópónà wọ̀nyí ní ọ̀nà bọ́ọ̀sì, tí a yà sọ́tọ̀ kúrò nínú súnkẹrẹ-fàkẹrẹ, nínú táàbù GIS.",
   "street.untitled": "Ìlà aláìlórúkọ",
@@ -425,6 +439,9 @@ export const editorsYo = {
   "street.deletePoint": "Pa ojúàmì {n} rẹ́",
   "street.delete": "Pa rẹ́",
   "street.sideSwitch": "Yí ẹ̀gbẹ́ padà",
+  "street.stopDesign": "Ìrísí ibùdókọ̀",
+  "street.stopDesign.curbside": "Ní ẹ̀gbẹ́ ọ̀nà",
+  "street.stopDesign.bay": "Ibi ìdúró bọ́ọ̀sì",
   "street.sideAdds": "Síṣe iṣẹ́ ibùdókọ̀ yìí láti ẹ̀gbẹ́ ọ̀nà kejì ń fi {length} kún un.",
   "street.sideSaves": "Síṣe iṣẹ́ ibùdókọ̀ yìí láti ẹ̀gbẹ́ ọ̀nà kejì ń dín {length} kù.",
   "street.backTo1": "padà sí ojúàmì 1",
@@ -457,6 +474,10 @@ export const editorsYo = {
   "street.service": "Iṣẹ́",
   "street.dwell": "Ìdúró ní ibùdókọ̀ kọ̀ọ̀kan",
   "street.layover": "Ìsinmi ní ibùdókọ̀ ìkẹyìn kọ̀ọ̀kan",
+  "street.doorChannels": "Ìṣàn ilẹ̀kùn (ilẹ̀kùn × ènìyàn ẹ̀gbẹ́ sí ẹ̀gbẹ́)",
+  "street.fareCollection": "Sísan owó ọkọ̀",
+  "street.fare.on_board": "Nínú ọkọ̀, ní ilẹ̀kùn iwájú",
+  "street.fare.off_board": "Lóde ọkọ̀, ní gbogbo ilẹ̀kùn",
   "street.showRoads": "Fi àwọn òpópónà tí ọkọ̀ yìí lè lò hàn",
   "street.greenWire": "(ewé: wáyà òkè)",
   "street.rulesNote":
@@ -649,16 +670,31 @@ export const editorsYo = {
   "setup.legend.lanes": "Ọ̀nà ọkọ̀, láti ìsúnmọ́ {zoom}",
   "setup.junction.title": "Oríta",
   "setup.junction.unnamed": "Oríta láìní orúkọ",
-  "setup.junction.osmYes": "OpenStreetMap: iná ìrìnnà wà",
-  "setup.junction.osmNo": "OpenStreetMap: kò sí iná ìrìnnà",
-  "setup.junction.lights": "Iná ìrìnnà",
   "setup.junction.asOsm": "Bí ó ti wà ní OpenStreetMap",
-  "setup.junction.yes": "Iná ìrìnnà wà",
-  "setup.junction.no": "Kò sí iná ìrìnnà",
+  "setup.junction.controlLabel": "Ìṣàkóso ọkọ̀",
+  "setup.junction.control.signals": "Iná ìrìnnà",
+  "setup.junction.control.two_way_stop": "Ìdúró ọ̀nà méjì",
+  "setup.junction.control.all_way_stop": "Ìdúró gbogbo ọ̀nà",
+  "setup.junction.control.none": "Kò sí ìṣàkóso",
+  "setup.junction.osm.signals": "OpenStreetMap: iná ìrìnnà",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: àmì ìdúró lórí àwọn òpópónà kékeré",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: ìdúró gbogbo ọ̀nà",
+  "setup.junction.osm.none": "OpenStreetMap: kò sí iná tàbí àmì ìdúró",
+  "setup.junction.osmZebra": "ọ̀nà-ìsọdá zebra",
+  "setup.junction.mainRoad": "Òpópónà pàtàkì",
+  "setup.junction.mainNote":
+    "Òpópónà pàtàkì ló ń kọjá kọ́kọ́; àwọn òpópónà yòókù dúró ní àmì STOP. Tẹ òpópónà kan láti fi kún òpópónà pàtàkì tàbí yọ ọ́ kúrò.",
+  "setup.junction.crossings": "Ọ̀nà-ìsọdá ẹlẹ́sẹ̀",
+  "setup.junction.crossings.priority": "Ẹlẹ́sẹ̀ kọ́kọ́",
+  "setup.junction.crossings.none": "Kò sí àkọ́kọ́",
+  "setup.junction.crossings.lights": "Ní iná ìrìnnà, àwọn ẹlẹ́sẹ̀ ń sọdá nígbà tí tiwọn bá jẹ́ àwọ̀ ewé.",
+  "setup.junction.people": "Àwọn tó ń sọdá",
+  "setup.junction.peoplePerHour": "ènìyàn/wákàtí",
+  "setup.junction.peopleNote":
+    "Gbogbo ibi ìsọdá rẹ̀ papọ̀. Nínú àfarawé ọ̀nà, mọ́tò àti bọ́ọ̀sì máa ń dúró fún wọn. Òfo: {count} ní wákàtí kan, iye tó wọ́pọ̀.",
   "setup.junction.note":
-    "Ìṣàfarawé ọ̀nà ń dá bọ́ọ̀sì àti ọkọ̀ dúró níbí nígbà tí iná bá pupa, àkókò ìrìn ẹsẹ̀ sì ń fi ìdúró ní ibi ìsọdá kún un.",
+    "Àfarawé ọ̀nà ń darí bọ́ọ̀sì àti mọ́tò gẹ́gẹ́ bí ìṣàkóso yìí: wọ́n ń dúró ní iná pupa, ní àmì STOP, wọ́n sì ń fàyè gba òpópónà pàtàkì. Àkókò ìrìn-ẹsẹ̀ ń fi ìdúró ní ọ̀nà-ìsọdá oníná kún un.",
   "setup.junction.selected": "Àwọn oríta tí a yàn: {count}",
-  "setup.junction.mix": "Pẹ̀lú iná: {on} · láìsí: {off}",
   "setup.junction.differ":
     "Wọ́n yàtọ̀ síra báyìí, nítorí náà kò sí àṣàyàn tí a sàmì sí. Àṣàyàn rẹ yóò kan gbogbo wọn.",
   "setup.junction.unselect": "Yọ {name} kúrò nínú àṣàyàn",
@@ -666,8 +702,11 @@ export const editorsYo = {
   "setup.junction.more": "Tẹ Shift kí o sì tẹ àwọn oríta mìíràn láti ṣètò ọ̀pọ̀ lẹ́ẹ̀kan náà.",
   "setup.junction.listTitle": "Àwọn oríta tí a ṣètò · {count}",
   "setup.junction.listEmpty":
-    "Kò sí síbẹ̀. Láti ìsúnmọ́ {zoom}, tẹ oríta kan láti fi iná ìrìnnà sí i tàbí yọ ọ́ kúrò.",
+    "Kò sí síbẹ̀. Láti ìsúnmọ́ {zoom}, tẹ oríta kan láti ṣètò iná, àmì ìdúró tàbí ọ̀nà-ìsọdá rẹ̀.",
   "setup.legend.signals": "Oríta tí ó ní iná ìrìnnà",
+  "setup.legend.stop": "Àmì STOP àti ìlà ìdúró",
+  "setup.legend.mainRoad": "Òpópónà pàtàkì ní ìdúró ọ̀nà méjì",
+  "setup.legend.zebra": "Ọ̀nà-ìsọdá tí ẹlẹ́sẹ̀ ti ń kọ́kọ́ lọ",
   "setup.v.busNoDelay":
     "A kò rò pé súnkẹrẹ-fàkẹrẹ máa fa ìdádúró fún irú òpópónà yìí; a ń kà á lórí àwọn òpópónà ńlá.",
   "setup.v.busSeparated": "Ọ̀nà bọ́ọ̀sì tí a yà sọ́tọ̀: súnkẹrẹ-fàkẹrẹ kò dá àwọn bọ́ọ̀sì dúró.",
@@ -703,6 +742,8 @@ export const editorsYo = {
   "setup.class.road": "Ọ̀nà",
   "setup.class.pedestrian": "Agbègbè arìnrìn-àjò ẹsẹ̀",
   "setup.class.motorway_link": "Ìsopọ̀ òpópónà ayára",
+  "setup.class.motorway": "Òpópónà mọ́tò ńlá",
+  "setup.class.bus_guideway": "Ọ̀nà bọ́ọ̀sì tí a ń darí",
   "setup.x.label": "Ìgé ìbú: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "ọ̀nà ẹsẹ̀",
@@ -1093,7 +1134,7 @@ export const editorsYo = {
   "jp.walkNote":
     "A kò lè gbé àwọn òpópónà tó yí A àti B ká wọlé, nítorí náà ìrìn ẹsẹ̀ jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
   "jp.walkStreets":
-    "Ìrìn ẹsẹ̀ láti A àti dé B ń tẹ̀lé àwọn òpópónà, pẹ̀lú gẹ̀rẹ́gẹ̀rẹ́ wọn àti ìdúró ní àwọn ibi ìrékọjá tó ní iná. Ìrìn ẹsẹ̀ nígbà ìyípadà jẹ́ ìjìnnà ìlà tààrà × 1.3. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
+    "Ìrìn ẹsẹ̀ láti A àti dé B ń tẹ̀lé àwọn òpópónà, pẹ̀lú gẹ̀rẹ́gẹ̀rẹ́ wọn àti ìdúró ní àwọn ibi ìrékọjá tó ní iná. Ìrìn ẹsẹ̀ nígbà ìyípadà náà ń tẹ̀lé àwọn òpópónà. Àwọn iye àkọ́kọ́ wá láti ibi ìkójọ àwọn àròsọ.",
   "jp.walkStreetsLoading": "Ń gbé àwọn òpópónà wọlé fún ìrìn ẹsẹ̀…",
   "jp.slopeNote":
     "A ń ka àkókò ìrìn lórí ìtẹ̀ láàárín òpin méjèèjì rẹ̀ (ìlànà ìrìn Tobler pẹ̀lú gíga ilẹ̀): gígun òkè àti sísọ̀kalẹ̀ gíga máa ń pẹ́ jù.",
@@ -1502,6 +1543,9 @@ export const editorsYo = {
   "capacity.replay.none": "Kò sí nǹkan láti tún ṣe: kò sí ìlà tí ó rìn ní àkókò yìí.",
   "capacity.replay.stopped":
     "Ìṣiṣẹ́ náà dúró ní kùtùkùtù, nítorí náà àwọn ọkọ̀ ojú irin dúró jẹ́ẹ́ láti ìgbà náà: {why}",
+  "capacity.planned.title": "Àwọn ọkọ̀ gẹ́gẹ́ bí a ti ṣètò",
+  "capacity.planned.note":
+    "Kò tíì sí ìdánwò kankan tí a ṣe. Ọkọ̀ kọ̀ọ̀kan wà níbi tí ìtòlẹ́sẹẹsẹ àkókò fi sí: ó dúró sí ibùdó rẹ̀, ó ń dúró dè ní ibùdókọ̀ tó kẹ́yìn tàbí ó wà lójú ọ̀nà rẹ̀. Àwọn ọkọ̀ ojú irin ń lọ láìsí ìdádúró, àwọn ọkọ̀ ìlà ojú pópó pẹ̀lú ìrìnnà bí ó ti máa ń rí.",
   "capacity.summary":
     "{period} · ìrìn-àjò {trips} ní a ṣètò pẹ̀lú àlàfo · ọkọ̀ {out} ń ṣiṣẹ́, {reserve} wà ní ìpamọ́",
   "capacity.importNotes": "Àkíyèsí ìgbéwọlé ({n})",
@@ -1595,6 +1639,12 @@ export const editorsYo = {
     "{share} % nínú òpópónà tí a lè rìn yíká àwọn ìlà wà láàrin ìrìn ìṣẹ́jú {minutes} sí ibùdókọ̀ tàbí ibùdó.",
   "walk.crowFlies": "Ní ìlà títọ́ yóò jẹ́ {share} %: òpópónà àti ọ̀nà ń mú ìrìn gùn sí i.",
   "walk.bands": "Rírìn dé ibùdókọ̀ tó súnmọ́ jù",
+  "walk.frequentPeople":
+    "Nítòsí iṣẹ́ tó ń wá léraléra: {share} % ń gbé láàrin ìṣẹ́jú {minutes} ìrìn ẹsẹ̀ sí ibùdó tí àwọn ọ̀nà rẹ̀ ń wá ní gbogbo ìṣẹ́jú {headway} tàbí kíákíá ju bẹ́ẹ̀ lọ ní gbogbo ọjọ́.",
+  "walk.frequentStreets":
+    "Nítòsí iṣẹ́ tó ń wá léraléra: {share} % àwọn òpópónà tí a lè rìn wà láàrin ìṣẹ́jú {minutes} ìrìn ẹsẹ̀ sí ibùdó tí àwọn ọ̀nà rẹ̀ ń wá ní gbogbo ìṣẹ́jú {headway} tàbí kíákíá ju bẹ́ẹ̀ lọ ní gbogbo ọjọ́.",
+  "walk.frequentNone":
+    "Kò sí ọ̀nà tó ń wá ní gbogbo ìṣẹ́jú {headway} tàbí kíákíá ju bẹ́ẹ̀ lọ ní gbogbo ọjọ́, nítorí náà kò sí ibùdó tí a kà sí iṣẹ́ tó ń wá léraléra.",
   "walk.band": "ìṣẹ́jú {from}–{to}",
   "walk.bandOver": "ìṣẹ́jú {from} tàbí jù bẹ́ẹ̀ lọ",
   "walk.residents": "Olùgbé",
@@ -1639,4 +1689,122 @@ export const editorsYo = {
   "rail.landToBuy": "Ó nílò kí a ra ilẹ̀",
   "rail.landToBuyHint":
     "Ojú irin náà kọjá lẹ́yìn àwọn òpópónà gbogbo ènìyàn: àwọn tábìlì iye owó fi ilẹ̀ lẹ́gbẹ̀ẹ́ rẹ̀ kún (kì í ṣe nínú ihò abẹ́lẹ̀ tàbí lórí afárá) àti lábẹ́ àwọn ibùdókọ̀ tí ó dé lórí ilẹ̀, pẹ̀lú ìdáràn fún àwọn ilé.",
+  "suggest.open": "Dábàá ọ̀nà",
+  "suggest.title": "Dábàá ọ̀nà bọ́ọ̀sì",
+  "suggest.intro":
+    "Ó ń ya àkọsílẹ̀ ọ̀nà níbi tí ọ̀pọ̀ ìrìn-àjò kò ti ní ìrìnnà gbogbogbò tó dára, fún àwọn bọ́ọ̀sì tí o lè ṣiṣẹ́. Àwọn ọ̀nà tí o yà wà bí wọ́n ṣe wà.",
+  "suggest.mode": "Ọ̀nà ìrìnnà",
+  "suggest.buses": "Bọ́ọ̀sì tó ń ṣiṣẹ́",
+  "suggest.maxLines": "Ọ̀nà tó pọ̀ jù (0: kò sí òpin)",
+  "suggest.headway": "Àlàfo àṣàyàn tó ń wá jù (ìṣẹ́jú)",
+  "suggest.walk": "Rírìn dé ibùdókọ̀ (m)",
+  "suggest.run": "Dábàá",
+  "suggest.close": "Pa á",
+  "suggest.loadingDemand": "À ń ka ìṣiṣẹ́ ìbéèrè tuntun jù…",
+  "suggest.loadingPeople": "À ń gbé ibi tí àwọn ènìyàn ń gbé…",
+  "suggest.computing": "À ń ya àkọsílẹ̀ ọ̀nà…",
+  "suggest.fromDemand":
+    "Láti ìṣiṣẹ́ ìbéèrè ti {date}: ìrìn-àjò láàárín àwọn agbègbè tí ìrìnnà gbogbogbò kò sìn dáadáa.",
+  "suggest.fromEstimate":
+    "Àròjinlẹ̀, a kò ṣàtúnṣe rẹ̀: kò sí ìṣiṣẹ́ ìbéèrè tó parí tó ní àárín agbègbè, nítorí náà a pín ìrìn-àjò láti ibi tí àwọn ènìyàn ń gbé ní {area}. Ìṣiṣẹ́ ìbéèrè (apá Ìbéèrè) ń fún ní àkọsílẹ̀ tó dára jù.",
+  "suggest.areaProject": "agbègbè iṣẹ́ náà",
+  "suggest.areaView": "ìwò máàpù",
+  "suggest.noArea": "Kò sí agbègbè láti wò: ya agbègbè iṣẹ́ náà tàbí gbé máàpù.",
+  "suggest.tooLarge":
+    "Agbègbè náà tóbi jù fún àròjinlẹ̀ (fífẹ̀ ju km {km} lọ). Sún mọ́ tàbí ya agbègbè iṣẹ́ tó kéré.",
+  "suggest.popLoading":
+    "Dátà iye ènìyàn fún {countries} ṣì ń wọlé sí olupin. Gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn ìṣẹ́jú díẹ̀.",
+  "suggest.popUnavailable":
+    "Kò sí dátà iye ènìyàn fún agbègbè yìí: {reason}. Gbé ìpele iye ènìyàn wọlé ní GIS › Iye ènìyàn.",
+  "suggest.problem.noTrips":
+    "Kò sí ìrìn-àjò láti sìn: ìṣiṣẹ́ ìbéèrè kò ka ìrìn-àjò tí ìrìnnà gbogbogbò kò sìn dáadáa, tàbí kò sí ẹni tó ń gbé agbègbè náà.",
+  "suggest.problem.noCandidates":
+    "A kò lè ya ọ̀nà kankan: ìrìn-àjò tó lágbára jù kúrú ju km {km} lọ, tàbí ọ̀nà tó tẹ̀lé wọn yóò yí ká jù.",
+  "suggest.problem.fewBuses":
+    "Kódà àkọsílẹ̀ ọ̀nà tó kúrú jù nílò bọ́ọ̀sì ju iye tí o ṣètò lọ. Fàyè gba bọ́ọ̀sì púpọ̀ sí i tàbí àlàfo tó gùn jù.",
+  "suggest.problem.weakLines":
+    "Ìbéèrè kéré jù fún ọ̀nà tó yẹ: àwọn àkọsílẹ̀ ọ̀nà kan ń sìn ìrìn-àjò tí kò tó {min} ní wákàtí-bọ́ọ̀sì kọ̀ọ̀kan, a sì fi wọ́n sílẹ̀.",
+  "suggest.served": "Àwọn ọ̀nà rẹ ti ń sìn ìrìn-àjò {trips} ní ọjọ́ iṣẹ́; a fi wọ́n sílẹ̀.",
+  "suggest.kind.frequent": "Ọ̀nà tó ń wá déédéé",
+  "suggest.kind.balanced": "Ìwọ́ntúnwọ̀nsì",
+  "suggest.kind.coverage": "Ìbòrí gbígbòòrò",
+  "suggest.optionLine": "Ọ̀nà {lines} · ní gbogbo ìṣẹ́jú {headway} · bọ́ọ̀sì {buses}",
+  "suggest.trips":
+    "Ìrìn-àjò tí a sìn ní ọjọ́ iṣẹ́: {direct} tààrà, {change} pẹ̀lú àyípadà kan ({share} % gbogbo ìrìn-àjò)",
+  "suggest.people": "Àwọn ènìyàn tó wà ní ìjìnnà rírìn sí ibùdókọ̀: {people}",
+  "suggest.productivity": "Ìrìn-àjò {rate} ní wákàtí-bọ́ọ̀sì · wákàtí-bọ́ọ̀sì {hours} ní ọjọ́ iṣẹ́",
+  "suggest.cost": "Iye owó ìṣiṣẹ́ tó tó US$ {cost} lọ́dún (ìwọ̀n ilé-ìkàwé, PPP 2023)",
+  "suggest.show": "Fihàn lórí máàpù",
+  "suggest.shown": "Lórí máàpù",
+  "suggest.addAll": "Fi àwọn ọ̀nà wọ̀nyí kún",
+  "suggest.add": "Fi kún",
+  "suggest.lineRow": "km {km} · ibùdókọ̀ {stops} · bọ́ọ̀sì {buses} · ìrìn-àjò {trips}",
+  "suggest.lineName": "Ọ̀nà tí a dábàá {n}",
+  "suggest.added":
+    "A ti fi ọ̀nà {n} kún, a sì ti tọ̀ wọ́n lórí òpópónà. Ṣí ọ̀nà kan láti gbé ibùdókọ̀ kí o sì yí i padà bí ọ̀nà èyíkéyìí; a ó tún ọ̀nà rẹ̀ ṣírò pẹ̀lú ètò òpópónà rẹ.",
+  "suggest.estimateNote":
+    "Gígùn àti bọ́ọ̀sì jẹ́ àròjinlẹ̀ pẹ̀lú ìlà tààrà láàárín ibùdókọ̀; a ń ṣírò wọn lórí òpópónà nígbà tí a bá tọ ọ̀nà náà.",
+  "suggest.routing": "À ń tọ àwọn ọ̀nà tí a fi kún lórí òpópónà… {done} nínú {count}",
+  "suggest.notRouted":
+    "{name}: a kò rí ọ̀nà pípé lórí òpópónà. Ṣí ọ̀nà náà kí o sì gbé àwọn ibùdókọ̀ pupa rẹ̀ sí òpópónà tí bọ́ọ̀sì lè gbà.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Ìráyè sí àwọn ibi",
+  "acc.intro":
+    "Iye iṣẹ́, ilé-ìwé, yunifásítì, ilé-ìwòsàn àti ilé-ìtọ́jú tí àwọn ènìyàn agbègbè ìbéèrè kọ̀ọ̀kan lè dé pẹ̀lú ọkọ̀ ìrìnnà gbogbogbò àti ẹsẹ̀ láàrín ìṣẹ́jú 30, 45 àti 60, ṣáájú àti lẹ́yìn àwọn ìlà iṣẹ́ akanṣe. Àkókò jẹ́ láti ilẹ̀kùn dé ilẹ̀kùn láti àárín agbègbè, àròpín àwọn ìlọ ní gbogbo ìṣẹ́jú 10 láti 07:00 sí 09:00.",
+  "acc.beforeGtfs":
+    "Ṣáájú: nẹ́tíwọ̀kì tó wà tí a kó wọlé láti GTFS (oúnjẹ dátà {count}). Lẹ́yìn: àwọn ìlà iṣẹ́ akanṣe àti nẹ́tíwọ̀kì tó wà.",
+  "acc.beforeWalk":
+    "Ṣáájú: rírìn nìkan, nítorí kò sí nẹ́tíwọ̀kì tí a kó wọlé láti GTFS. Lẹ́yìn: àwọn ìlà iṣẹ́ akanṣe.",
+  "acc.drawFirst": "Kọ́kọ́ ya ìlà òpópónà tàbí tẹ àwọn ìlà ọkọ̀ ojú-irin jáde.",
+  "acc.compute": "Ṣírò ìráyè",
+  "acc.computeAgain": "Ṣírò lẹ́ẹ̀kansi",
+  "acc.step.zones": "Ń gbé àwọn ènìyàn, iṣẹ́ àti ibi ti àwọn agbègbè wọlé…",
+  "acc.step.before": "Àkókò ìrìn-àjò ṣáájú…",
+  "acc.step.after": "Àkókò ìrìn-àjò lẹ́yìn…",
+  "acc.stale": "Àwọn ìlà, agbègbè tàbí ibi ti yípadà láti ìṣírò yìí. Ṣírò lẹ́ẹ̀kansi láti ṣe ìmúdójúìwọ̀n.",
+  "acc.what": "Àwọn ibi",
+  "acc.within": "Láàrín",
+  "acc.minutes": "ìṣẹ́jú {minutes}",
+  "acc.kind.jobs": "Iṣẹ́",
+  "acc.kind.schools": "Ilé-ìwé",
+  "acc.kind.universities": "Yunifásítì àti kọ́lẹ́ẹ̀jì",
+  "acc.kind.hospitals": "Ilé-ìwòsàn",
+  "acc.kind.clinics": "Ilé-ìtọ́jú àti dókítà",
+  "acc.headline":
+    "Olùgbé kan ń dé àròpín {after} ({what}) láàrín ìṣẹ́jú {minutes}, ní ìfiwéra pẹ̀lú {before} ṣáájú.",
+  "acc.gaining": "Olùgbé {people} nínú {total} ń dé ju ti tẹ́lẹ̀ lọ; {newly} ń dé ibì kan fún ìgbà àkọ́kọ́.",
+  "acc.showOnMap": "Fihàn lórí máàpù",
+  "acc.mapShows": "Máàpù ń fihàn",
+  "acc.show.after": "Lẹ́yìn",
+  "acc.show.before": "Ṣáájú",
+  "acc.show.gain": "Àfikún",
+  "acc.legend.none": "kò sí",
+  "acc.legend.noGain": "kò sí àfikún",
+  "acc.selected": "{name}: olùgbé {people} ń dé {after} ({what}) láàrín ìṣẹ́jú {minutes} ({before} ṣáájú).",
+  "acc.table": "Ìráyè fún agbègbè kọ̀ọ̀kan",
+  "acc.tableCaption":
+    "{what} láàrín ìṣẹ́jú {minutes}, àfikún tó tóbi jù lọ ṣáájú. Tẹ agbègbè kan láti lọ síbẹ̀.",
+  "acc.col.zone": "Agbègbè",
+  "acc.col.people": "Olùgbé",
+  "acc.col.before": "Ṣáájú",
+  "acc.col.after": "Lẹ́yìn",
+  "acc.col.gain": "Àfikún",
+  "acc.prev": "Ti tẹ́lẹ̀",
+  "acc.next": "Tó kàn",
+  "acc.page": "Ojú-ìwé {page} nínú {pages}",
+  "acc.note":
+    "Ìwọ̀n àǹfààní àkójọpọ̀ (Geurs àti van Wee 2004). Iṣẹ́, ilé-ìwé, ilé-ìwòsàn àti àwọn ibi míràn wá láti àwọn agbègbè ìbéèrè: iye ti iṣẹ́ akanṣe fúnra rẹ̀, bí bẹ́ẹ̀ kọ́ WorldPop àti OpenStreetMap. Rírìn sí àti láti ibùdókọ̀ jẹ́ ìlà tààrà ní ìlọ́po ìfọ̀rọ̀ yíyípo, ní ìyára rírìn olùṣètò ìrìn-àjò.",
+  "acc.note.capped": "A fi àwọn àwo máàpù {count} ti ilé àti ibi sílẹ̀: àwọn agbègbè bo ilẹ̀ tó tóbi jù.",
+  "acc.note.outside": "Àwọn ibi {count} tí a gbé sókè wà lẹ́yìn gbogbo agbègbè, a kò kà wọ́n.",
+  "acc.note.noCountry": "Ìpín àwọn òṣìṣẹ́ orílẹ̀-èdè kò wọlé, nítorí náà a lo ìpín tó wọ́pọ̀.",
+  "acc.upload.title": "Àwọn ibi tìrẹ",
+  "acc.upload.hint":
+    "Gbé fáìlì GeoJSON ti àwọn àmì sókè. Ẹ̀ka wá láti ohun-ìní category, kind, type tàbí amenity, iye láti count, jobs, capacity, weight tàbí value (1 bí kò bá sí).",
+  "acc.upload.button": "Gbé àwọn ibi sókè",
+  "acc.upload.replace": "Rọ́pò",
+  "acc.upload.remove": "Yọ kúrò",
+  "acc.upload.loaded": "{name}: àmì {count} ({kinds})",
+  "acc.upload.notGeoJson": "Èyí kì í ṣe fáìlì GeoJSON tó ní àwọn ẹ̀yà.",
+  "acc.upload.noPoints": "Fáìlì náà kò ní àmì kankan.",
+  "acc.upload.skipped": "A fi àwọn ẹ̀yà {count} sílẹ̀: láìsí ipò, ju àmì 10,000 lọ tàbí ju ẹ̀ka 12 lọ.",
 } satisfies EditorMessages;

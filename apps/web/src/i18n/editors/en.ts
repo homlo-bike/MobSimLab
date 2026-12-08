@@ -17,7 +17,7 @@ export const editorsEn = {
   "rail.stations.one": "{count} station",
   "rail.stations.other": "{count} stations",
   "rail.backToNetwork": "Back to the network",
-  "street.allLines": "All lines",
+  "street.finishEditing": "Finish editing",
   "street.pickLine": "Pick a line on the map or in the list to see its settings, or start a new one.",
   "rail.multi.mixed": "Different values",
   "rail.multi.mixedShort": "mixed",
@@ -369,6 +369,15 @@ export const editorsEn = {
     "Click a connection point or the map to start, click to add points, click a connection point or double-click to finish. + / − change the level.",
   "rail.hint.turnout":
     "Click on a track to place a turnout (double junction on double track), then draw the branch.",
+  "rail.hint.branch":
+    "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to place another turnout; Esc keeps the turnout without a branch.",
+  "rail.single.title": "Single-track stretches",
+  "rail.single.add": "Add a single-track stretch",
+  "rail.single.from": "from (m)",
+  "rail.single.to": "to (m)",
+  "rail.single.remove": "Remove this stretch",
+  "rail.single.hint":
+    "Part of the double track built as one track that trains use both ways, such as a narrow bridge. A crossover at each end joins the two tracks; the stretch keeps a crossover's length clear of the track's ends.",
   "rail.hint.crossover": "Click on a double track to place a crossover.",
   "rail.hint.signal": "Click on a track to place a signal. F turns the selected signal round.",
   "rail.hint.pan": "Drag to move the map.",
@@ -381,8 +390,6 @@ export const editorsEn = {
   "rail.railsFailed": "Some existing railways did not load.",
   "rail.crossingsWhereLoaded": "Level crossings are only found where streets have loaded.",
   "rail.joinsWhereLoaded": "New track only joins existing railways where they have loaded.",
-  "rail.existingWhereLoaded":
-    "Checks against existing railways cover only the parts of the map loaded so far: their number changes as you move the map.",
   "rail.moveMap": "Move the map to try again.",
   "rail.pick.clickStation": "Click a station to add it to the line.",
   "rail.pick.thisStation": "This station",
@@ -440,6 +447,13 @@ export const editorsEn = {
   "street.reliability": "Reliability",
   "street.reliabilityFacts": "{mixed} in main-road traffic · {lanes} in bus lanes",
   "street.reliabilityDelay": "about {min} min of the running time is delay in traffic at peak",
+  "street.junctionWaits": "Junctions",
+  "street.junctionSignals": "traffic lights: {count}",
+  "street.junctionStops": "STOP signs: {count}",
+  "street.junctionAllWay": "all-way stops: {count}",
+  "street.junctionZebras": "zebra crossings: {count}",
+  "street.junctionWaitMin": "about {min} min of waiting in the running time",
+  "street.directness": "Directness",
   "street.inTrafficOn": "In traffic on {streets}.",
   "street.giveBusLane": "Give these streets a bus lane, separated from the traffic, in the GIS tab.",
   "street.untitled": "Untitled line",
@@ -462,6 +476,9 @@ export const editorsEn = {
   "street.deletePoint": "Delete point {n}",
   "street.delete": "Delete",
   "street.sideSwitch": "Switch side",
+  "street.stopDesign": "Stop design",
+  "street.stopDesign.curbside": "Curbside",
+  "street.stopDesign.bay": "Bus bay",
   "street.sideAdds": "Serving this stop from the other sidewalk adds {length}.",
   "street.sideSaves": "Serving this stop from the other sidewalk saves {length}.",
   "street.backTo1": "back to point 1",
@@ -494,6 +511,10 @@ export const editorsEn = {
   "street.service": "Service",
   "street.dwell": "Dwell per stop",
   "street.layover": "Layover per end stop",
+  "street.doorChannels": "Door channels (doors × people abreast)",
+  "street.fareCollection": "Fares paid",
+  "street.fare.on_board": "On board, at the front door",
+  "street.fare.off_board": "Off board, at every door",
   "street.showRoads": "Show roads this vehicle may use",
   "street.greenWire": "(green: overhead wire)",
   "street.rulesNote":
@@ -689,24 +710,42 @@ export const editorsEn = {
   "setup.legend.lanes": "Lanes, from zoom {zoom}",
   "setup.junction.title": "Junction",
   "setup.junction.unnamed": "Unnamed junction",
-  "setup.junction.osmYes": "OpenStreetMap: traffic lights",
-  "setup.junction.osmNo": "OpenStreetMap: no traffic lights",
-  "setup.junction.lights": "Traffic lights",
   "setup.junction.asOsm": "As in OpenStreetMap",
-  "setup.junction.yes": "Traffic lights",
-  "setup.junction.no": "No traffic lights",
   "setup.junction.note":
-    "The road simulation stops buses and cars at red lights here, and walk times add the wait at its crossings.",
+    "The road simulation runs buses and cars by this control: they wait at red lights, stop at STOP signs and give way to the main road. Walk times add the wait at crossings with lights.",
+  "setup.junction.controlLabel": "Traffic control",
+  "setup.junction.control.signals": "Traffic lights",
+  "setup.junction.control.two_way_stop": "Two-way stop",
+  "setup.junction.control.all_way_stop": "All-way stop",
+  "setup.junction.control.none": "No control",
+  "setup.junction.osm.signals": "OpenStreetMap: traffic lights",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: stop signs on the side streets",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: all-way stop",
+  "setup.junction.osm.none": "OpenStreetMap: no traffic lights or stop signs",
+  "setup.junction.osmZebra": "zebra crossing",
+  "setup.junction.mainRoad": "Main road",
+  "setup.junction.mainNote":
+    "The main road goes first; the other streets stop at their STOP signs. Tap a street to add it to the main road or take it off.",
+  "setup.junction.crossings": "Pedestrian crossings",
+  "setup.junction.crossings.priority": "People go first",
+  "setup.junction.crossings.none": "No priority",
+  "setup.junction.crossings.lights": "At traffic lights, people cross on their green.",
+  "setup.junction.people": "People crossing",
+  "setup.junction.peoplePerHour": "people/h",
+  "setup.junction.peopleNote":
+    "All its crossings together. In the road simulation, cars and buses stop for them. Empty: {count} an hour, a typical number.",
   "setup.junction.selected": "Junctions selected: {count}",
-  "setup.junction.mix": "Now with traffic lights: {on} · without: {off}",
   "setup.junction.differ": "They differ now, so no choice is marked. Your choice applies to all of them.",
   "setup.junction.unselect": "Take {name} out of the selection",
   "setup.junction.clear": "Clear the selection",
   "setup.junction.more": "Shift-click more junctions to set several at once.",
   "setup.junction.listTitle": "Junctions set up · {count}",
   "setup.junction.listEmpty":
-    "None yet. From zoom {zoom}, tap a junction to give it traffic lights or take them away.",
+    "None yet. From zoom {zoom}, tap a junction to set its traffic lights, stop signs or crossings.",
   "setup.legend.signals": "Junction with traffic lights",
+  "setup.legend.stop": "STOP sign and stop line",
+  "setup.legend.mainRoad": "Main road at a two-way stop",
+  "setup.legend.zebra": "Crossing where people go first",
   "setup.v.busNoDelay": "No delay in traffic is assumed on this kind of street; it counts on main roads.",
   "setup.v.busSeparated": "Separated bus lane: traffic jams do not hold buses up.",
   "setup.v.busPainted":
@@ -741,6 +780,8 @@ export const editorsEn = {
   "setup.class.road": "Road",
   "setup.class.pedestrian": "Pedestrian zone",
   "setup.class.motorway_link": "Motorway link",
+  "setup.class.motorway": "Motorway",
+  "setup.class.bus_guideway": "Guided busway",
   "setup.x.label": "Cross-section: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "pavement",
@@ -1138,7 +1179,7 @@ export const editorsEn = {
   "jp.walkNote":
     "The streets round A and B could not be loaded, so walks are straight-line distance × 1.3. Defaults come from the assumption library.",
   "jp.walkStreets":
-    "Walks from A and to B follow the streets, with their slopes and the waits at signalised crossings. Walks at a change are straight-line distance × 1.3. Defaults come from the assumption library.",
+    "Walks from A and to B follow the streets, with their slopes and the waits at signalised crossings. Walks at a change follow the streets too. Defaults come from the assumption library.",
   "jp.walkStreetsLoading": "Loading the streets for the walks…",
   "jp.slopeNote":
     "Walks are timed on the slope between their two ends (Tobler's hiking function, with the terrain heights): uphill and steep downhill walks take longer.",
@@ -1549,6 +1590,9 @@ export const editorsEn = {
     "All drawn lines move together on one clock. Trains run as planned, without random delays; street line vehicles meet the traffic of the test’s first run.",
   "capacity.replay.none": "There is nothing to replay: no line ran in the period.",
   "capacity.replay.stopped": "The run stopped early, so the trains stand still from then on: {why}",
+  "capacity.planned.title": "Vehicles as planned",
+  "capacity.planned.note":
+    "No test has run yet. Every vehicle is where the timetable puts it: parked in its depot, waiting at its layover or out on its route. Trains run without delays, street line vehicles with the usual traffic.",
   "capacity.summary":
     "{period} · {trips} trips planned with margins · {out} trains in service, {reserve} in reserve",
   "capacity.importNotes": "Import notes ({n})",
@@ -1635,6 +1679,12 @@ export const editorsEn = {
     "{share} % of the walkable streets round the lines are within a {minutes}-minute walk of a stop or station.",
   "walk.crowFlies": "In a straight line it would be {share} %: streets and footpaths make walks longer.",
   "walk.bands": "Walk to the nearest stop",
+  "walk.frequentPeople":
+    "Near frequent service: {share} % live within a {minutes}-minute walk of a stop whose lines run every {headway} min or better all day.",
+  "walk.frequentStreets":
+    "Near frequent service: {share} % of the walkable streets are within a {minutes}-minute walk of a stop whose lines run every {headway} min or better all day.",
+  "walk.frequentNone":
+    "No line runs every {headway} min or better all day, so no stop counts as frequent service.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min or more",
   "walk.residents": "Residents",
@@ -1676,6 +1726,127 @@ export const editorsEn = {
   "spacing.onFootHint":
     "Calculate the walk coverage above to add the distance on foot between flagged stops.",
   "kit.savedWithProject": "The drawing is saved with the project.",
+  "suggest.open": "Suggest lines",
+  "suggest.title": "Suggest bus lines",
+  "suggest.intro":
+    "Drafts lines where many trips have no good public transport, for the buses you can run. The lines you drew stay as they are.",
+  "suggest.mode": "Mode",
+  "suggest.buses": "Buses in service",
+  "suggest.maxLines": "Most lines (0: any number)",
+  "suggest.headway": "Headway of the most frequent option (min)",
+  "suggest.walk": "Walk to a stop (m)",
+  "suggest.run": "Suggest",
+  "suggest.close": "Close",
+  "suggest.loadingDemand": "Reading the latest demand run…",
+  "suggest.loadingPeople": "Loading where people live…",
+  "suggest.computing": "Drafting lines…",
+  "suggest.fromDemand":
+    "From the demand run of {date}: trips between zones that public transport serves badly.",
+  "suggest.fromEstimate":
+    "Estimate, uncalibrated: there is no finished demand run with zone centres, so trips are spread from where people live in {area}. A demand run (Demand section) gives better drafts.",
+  "suggest.areaProject": "the project area",
+  "suggest.areaView": "the map view",
+  "suggest.noArea": "There is no area to look at: draw the project area or move the map.",
+  "suggest.tooLarge":
+    "The area is too large for an estimate (over {km} km across). Zoom in, or draw a smaller project area.",
+  "suggest.popLoading":
+    "People counts for {countries} are still downloading to the server. Try again in a few minutes.",
+  "suggest.popUnavailable":
+    "There is no population data for this area: {reason}. Import a population layer in GIS › Population.",
+  "suggest.problem.noTrips":
+    "There are no trips to serve: the demand run lists no trips that public transport serves badly, or nobody lives in the area.",
+  "suggest.problem.noCandidates":
+    "No line can be drawn: the strongest trips are shorter than {km} km, or a line along them would wind too much.",
+  "suggest.problem.fewBuses":
+    "Even the shortest draft line needs more buses than you set. Allow more buses or a longer headway.",
+  "suggest.problem.weakLines":
+    "Too little demand for a line worth running: some draft lines serve fewer than {min} trips per bus-hour and are left out.",
+  "suggest.served": "{trips} trips a weekday are already served by your lines and are left out.",
+  "suggest.kind.frequent": "Frequent lines",
+  "suggest.kind.balanced": "Balanced",
+  "suggest.kind.coverage": "Wide coverage",
+  "suggest.optionLine": "{lines} lines · every {headway} min · {buses} buses",
+  "suggest.trips":
+    "Trips served a weekday: {direct} direct, {change} with one change ({share} % of all trips)",
+  "suggest.people": "People within the walk of a stop: {people}",
+  "suggest.productivity": "{rate} trips per bus-hour · {hours} bus-hours a weekday",
+  "suggest.cost": "Operating cost about US$ {cost} a year (library rate, 2023 PPP)",
+  "suggest.show": "Show on map",
+  "suggest.shown": "On the map",
+  "suggest.addAll": "Add these lines",
+  "suggest.add": "Add",
+  "suggest.lineRow": "{km} km · {stops} stops · {buses} buses · {trips} trips",
+  "suggest.lineName": "Suggested line {n}",
+  "suggest.added":
+    "Added {n} lines, routed on the streets. Open a line to move stops and change it like any line; its route is worked out again with your street setups.",
+  "suggest.estimateNote":
+    "Lengths and buses are estimates from straight lines between stops; they are worked out on the streets once a line is routed.",
+  "suggest.routing": "Routing the added lines on the streets… {done} of {count}",
+  "suggest.notRouted":
+    "{name}: no full route was found on the streets. Open the line and move its red stops onto streets the bus may use.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Access to opportunities",
+  "acc.intro":
+    "How many jobs, schools, universities, hospitals and clinics people in each demand zone can reach by public transport and on foot within 30, 45 and 60 minutes, before and after the project's lines. Times are door to door from the zone's centre, averaged over departures every 10 minutes from 07:00 to 09:00.",
+  "acc.beforeGtfs":
+    "Before: the existing network imported from GTFS ({count} feeds). After: the project's lines and the existing network.",
+  "acc.beforeWalk":
+    "Before: walking only, as no existing network is imported from GTFS. After: the project's lines.",
+  "acc.drawFirst": "Draw a street line or publish rail lines first.",
+  "acc.compute": "Calculate access",
+  "acc.computeAgain": "Calculate again",
+  "acc.step.zones": "Loading people, jobs and places of the zones…",
+  "acc.step.before": "Travel times before…",
+  "acc.step.after": "Travel times after…",
+  "acc.stale":
+    "The lines, zones or destinations changed since this was calculated. Calculate again to update it.",
+  "acc.what": "Destinations",
+  "acc.within": "Within",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Jobs",
+  "acc.kind.schools": "Schools",
+  "acc.kind.universities": "Universities and colleges",
+  "acc.kind.hospitals": "Hospitals",
+  "acc.kind.clinics": "Clinics and doctors",
+  "acc.headline":
+    "A resident reaches on average {after} {what} within {minutes} min, against {before} before.",
+  "acc.gaining":
+    "{people} of {total} residents reach more than before; {newly} reach some for the first time.",
+  "acc.showOnMap": "Show on the map",
+  "acc.mapShows": "The map shows",
+  "acc.show.after": "After",
+  "acc.show.before": "Before",
+  "acc.show.gain": "Gain",
+  "acc.legend.none": "none",
+  "acc.legend.noGain": "no gain",
+  "acc.selected": "{name}: {people} residents reach {after} {what} within {minutes} min ({before} before).",
+  "acc.table": "Access per zone",
+  "acc.tableCaption": "{what} within {minutes} min, largest gain first. Tap a zone to go to it.",
+  "acc.col.zone": "Zone",
+  "acc.col.people": "Residents",
+  "acc.col.before": "Before",
+  "acc.col.after": "After",
+  "acc.col.gain": "Gain",
+  "acc.prev": "Previous",
+  "acc.next": "Next",
+  "acc.page": "Page {page} of {pages}",
+  "acc.note":
+    "Cumulative opportunities measure (Geurs and van Wee 2004). Jobs, schools, hospitals and the other places come from the demand zones: the planner's own values, else WorldPop and OpenStreetMap. Walks to and from stops are straight lines times the detour factor, at the journey planner's walking speed.",
+  "acc.note.capped":
+    "{count} map tiles of buildings and places were left out: the zones cover too large an area.",
+  "acc.note.outside": "{count} uploaded destinations lie outside every zone and are not counted.",
+  "acc.note.noCountry": "The country's share of workers did not load, so a usual share is used.",
+  "acc.upload.title": "Your own destinations",
+  "acc.upload.hint":
+    "Upload a GeoJSON file of points. The category comes from a category, kind, type or amenity property, the number from count, jobs, capacity, weight or value (1 when none).",
+  "acc.upload.button": "Upload destinations",
+  "acc.upload.replace": "Replace",
+  "acc.upload.remove": "Remove",
+  "acc.upload.loaded": "{name}: {count} points ({kinds})",
+  "acc.upload.notGeoJson": "This is not a GeoJSON file with features.",
+  "acc.upload.noPoints": "The file has no points.",
+  "acc.upload.skipped":
+    "{count} features were left out: no position, more than 10,000 points or more than 12 categories.",
 } as const;
 
 /** Keys of the editor messages. */

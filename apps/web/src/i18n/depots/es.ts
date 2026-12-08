@@ -113,6 +113,7 @@ export const depotsEs = {
   "depot.fit.size": "ninguna plaza sirve para este vehículo",
   "depot.line.depot": "Cochera",
   "depot.line.none": "Sin cochera",
+  "depot.line.auto": "Automático (cochera más cercana)",
   "depot.line.gone": "La cochera que usaba esta línea se eliminó.",
   "depot.line.noDepots": "Aún no hay cocheras. Dibuje una en la herramienta de cocheras.",
 } satisfies DepotsMessages;

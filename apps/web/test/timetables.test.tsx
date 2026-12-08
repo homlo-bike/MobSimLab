@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import { allDays, TimetableTables } from "../src/features/timetables/TimetableTables";
@@ -38,6 +38,7 @@ import {
 
 import { errorWithMsg } from "../src/i18n/engine";
 import type { Network } from "../src/features/railways/types";
+import { consoleText, withConsole } from "./console";
 
 const H = 3600;
 
@@ -396,22 +397,18 @@ describe("timetables in the Tables tab", () => {
         }),
       );
     render(
-      <TimetableTables
-        railway={railway}
-        streetLines={null}
-        preferences={{ values: {} }}
-        loadRail={loadRail as never}
-      />,
+      withConsole(
+        <TimetableTables
+          railway={railway}
+          streetLines={null}
+          preferences={{ values: {} }}
+          loadRail={loadRail as never}
+        />,
+      ),
     );
-    const alert = await screen.findByRole("alert");
-    expect(alert.textContent).toMatch(/The railway drawing has errors/);
-    expect(alert.textContent).not.toMatch(/could not be planned/);
-    fireEvent.click(within(alert).getByText("Show the errors (2)"));
-    expect(
-      within(alert)
-        .getAllByRole("listitem")
-        .map((li) => li.textContent),
-    ).toEqual(["track 3: radius below the minimum", "switch 4: overlaps track 7"]);
+    await waitFor(() => expect(consoleText()).toMatch(/The railway drawing has errors/));
+    expect(consoleText()).not.toMatch(/could not be planned/);
+    expect(consoleText()).toContain("track 3: radius below the minimum · switch 4: overlaps track 7");
   });
 });
 

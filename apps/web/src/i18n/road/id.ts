@@ -59,6 +59,8 @@ export const roadId = {
   "road.kpi.energy": "Energi",
   "road.kpi.lowest": "Muatan baterai terendah",
   "road.kpi.ranOut": "Kehabisan daya",
+  "road.kpi.dwell": "Waktu berhenti di halte, jalur / rata-rata",
+  "road.kpi.longestDwell": "Waktu berhenti terlama",
   "road.events": "Peristiwa",
   "road.event.gridlock": "{line}, kendaraan {n}: tertahan 5 menit pada {time}",
   "road.event.energy_out": "{line}, kendaraan {n}: kehabisan daya pada {time}",
@@ -129,7 +131,13 @@ export const roadId = {
   "road.step.streets": "Memuat jalan: {done} dari {of} ubin peta…",
   "road.note.junctionSetup":
     "Pengaturan persimpangan: {on} persimpangan diberi lampu lalu lintas, {off} tanpa",
+  "road.note.stopSigns":
+    "Rambu berhenti: {planner} persimpangan diatur berhenti dua arah atau semua arah, {osm} sesuai OpenStreetMap",
+  "road.note.priorityCrossings":
+    "Penyeberangan prioritas: {junctions} persimpangan tempat mobil dan bus memberi jalan kepada {people} pejalan kaki per jam",
   "road.note.gateOffStreet": "Depo {depot}: sebuah gerbang tidak berada dekat jalan yang boleh dilalui bus",
+  "road.note.flatGround":
+    "Ketinggian tanah tidak termuat, jadi jalan datar dalam simulasi ini: pemakaian baterai tidak memperhitungkan tanjakan dan turunan.",
   "road.note.noOsmSignals":
     "OpenStreetMap tidak mencatat lampu lalu lintas di jalan-jalan ini, jadi setiap persimpangan berjalan tanpa lampu dan jalan samping menunggu celah di lalu lintas jalan utama. Beri persimpangan utama lampu lalu lintas di GIS › Jalan.",
   "road.note.lineCannotRun": "{line} tidak dapat berjalan: {why}",

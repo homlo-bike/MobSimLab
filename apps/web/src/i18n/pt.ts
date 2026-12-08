@@ -17,7 +17,10 @@ import { workspaceUiPt } from "./workspace-ui/pt";
 import { pluginCodePt } from "./plugin-code/pt";
 import { populationPt } from "./population/pt";
 import { resultsPt } from "./results/pt";
+import { consolePt } from "./console/pt";
 import { pluginsPt } from "./plugins/pt";
+import { mapLayersPt } from "./map-layers/pt";
+import { otherProjectsPt } from "./other-projects/pt";
 import { streetPhotosPt } from "./street-photos/pt";
 import { pluginAdminPt } from "./plugin-admin/pt";
 import type { Messages } from "./en";
@@ -130,6 +133,12 @@ export const pt: Messages = {
   "console.agent.changed": "{client} alterou o cenário «{name}».",
   "console.agent.deleted": "{client} apagou o cenário «{name}».",
   "console.agent.unnamed": "Um agente de IA",
+  "console.source.results": "Resultados",
+  "console.comments": "Comentários",
+  "console.noComments": "Sem comentários novos.",
+  "console.job.done": "{job}: concluído.",
+  "console.job.failed": "{job}: falhou: {error}",
+  "console.job.calculation": "Cálculo",
   "settings.savedToAccount": "Salvas na sua conta, então acompanham você em outros dispositivos.",
 
   "language.title": "Idioma",
@@ -510,22 +519,12 @@ export const pt: Messages = {
   "map.places": "Locais encontrados",
   "map.searchCredit": "Nomes de locais © colaboradores do OpenStreetMap, encontrados com o Photon",
   "map.layers": "Camadas do mapa",
-  "map.alwaysShow": "Mostrar sempre",
-  "map.alwaysShowHint":
-    "Visível em todos os separadores com mapa, seja qual for a ferramenta aberta. Guardado na sua conta para este projeto.",
-  "map.pin.serviceLines": "Linhas",
-  "map.pin.tracks": "Vias",
-  "map.pin.stations": "Estações",
-  "map.pin.stops": "Paragens",
-  "map.pin.streetSetups": "Configuração das ruas",
-  "map.pin.regions": "Regiões",
   "map.basemap": "Mapa base",
   "map.streetMap": "Mapa",
   "map.aerial": "Aérea",
   "map.aerialNote":
     "Imagens de satélite com cerca de 10 m por píxel: boas para ver o uso do solo, grosseiras demais para desenhar vias ou lancis.",
   "map.imageryDate": "Data da imagem",
-  "map.projectLayers": "Camadas do projeto",
   "map.cvd": "Pré-visualização da visão das cores",
   "map.cvd.none": "Visão normal das cores",
   "map.cvd.protanopia": "Protanopia (sem cones vermelhos)",
@@ -534,7 +533,6 @@ export const pt: Messages = {
   "map.cvd.achromatopsia": "Acromatopsia (sem cores)",
   "map.cvd.hint":
     "Mostra o mapa como o veem as pessoas com esta visão das cores, para verificar se as cores das linhas e das faixas se distinguem. Apenas uma pré-visualização neste separador; as exportações mantêm as suas cores.",
-  "map.noLayers": "As linhas e os resultados que desenhar aparecem aqui.",
   "map.group.streetLines": "Linhas rodoviárias",
   "map.group.railways": "Ferrovias",
   "map.group.cableFerry": "Teleféricos e ferries",
@@ -609,10 +607,13 @@ export const pt: Messages = {
   ...pluginCodePt,
   ...populationPt,
   ...resultsPt,
+  ...consolePt,
   ...roadPt,
   ...advicePt,
   ...calendarPt,
   ...pluginsPt,
   ...streetPhotosPt,
+  ...mapLayersPt,
+  ...otherProjectsPt,
   ...pluginAdminPt,
 };

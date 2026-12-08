@@ -17,7 +17,10 @@ import { workspaceUiNl } from "./workspace-ui/nl";
 import { pluginCodeNl } from "./plugin-code/nl";
 import { populationNl } from "./population/nl";
 import { resultsNl } from "./results/nl";
+import { consoleNl } from "./console/nl";
 import { pluginsNl } from "./plugins/nl";
+import { mapLayersNl } from "./map-layers/nl";
+import { otherProjectsNl } from "./other-projects/nl";
 import { streetPhotosNl } from "./street-photos/nl";
 import { pluginAdminNl } from "./plugin-admin/nl";
 import type { Messages } from "./en";
@@ -130,6 +133,12 @@ export const nl: Messages = {
   "console.agent.changed": "{client} heeft het scenario ‘{name}’ gewijzigd.",
   "console.agent.deleted": "{client} heeft het scenario ‘{name}’ verwijderd.",
   "console.agent.unnamed": "Een AI-agent",
+  "console.source.results": "Resultaten",
+  "console.comments": "Opmerkingen",
+  "console.noComments": "Geen nieuwe opmerkingen.",
+  "console.job.done": "{job} klaar.",
+  "console.job.failed": "{job} mislukt: {error}",
+  "console.job.calculation": "Berekening",
   "settings.savedToAccount": "Opgeslagen in je account, dus ze gelden ook op je andere apparaten.",
 
   "language.title": "Taal",
@@ -512,22 +521,12 @@ export const nl: Messages = {
   "map.places": "Gevonden plaatsen",
   "map.searchCredit": "Plaatsnamen © OpenStreetMap-bijdragers, gevonden met Photon",
   "map.layers": "Kaartlagen",
-  "map.alwaysShow": "Altijd tonen",
-  "map.alwaysShowHint":
-    "Zichtbaar op elk tabblad met kaart, welk gereedschap ook open is. Voor dit project in uw account bewaard.",
-  "map.pin.serviceLines": "Lijnen",
-  "map.pin.tracks": "Sporen",
-  "map.pin.stations": "Stations",
-  "map.pin.stops": "Haltes",
-  "map.pin.streetSetups": "Straatinstellingen",
-  "map.pin.regions": "Regio's",
   "map.basemap": "Basiskaart",
   "map.streetMap": "Kaart",
   "map.aerial": "Luchtfoto",
   "map.aerialNote":
     "Satellietbeelden van ongeveer 10 m per pixel: goed om het grondgebruik te zien, te grof om spoor of stoepranden te tekenen.",
   "map.imageryDate": "Opnamedatum",
-  "map.projectLayers": "Projectlagen",
   "map.cvd": "Voorbeeld van kleurenzien",
   "map.cvd.none": "Normaal kleurenzien",
   "map.cvd.protanopia": "Protanopie (geen rode kegeltjes)",
@@ -536,7 +535,6 @@ export const nl: Messages = {
   "map.cvd.achromatopsia": "Achromatopsie (geen kleuren)",
   "map.cvd.hint":
     "Toont de kaart zoals mensen met dit kleurenzien haar zien, om te controleren of lijnkleuren en banden te onderscheiden zijn. Alleen een voorbeeld in dit browsertabblad; exports behouden hun kleuren.",
-  "map.noLayers": "De lijnen en resultaten die je tekent verschijnen hier.",
   "map.group.streetLines": "Straatlijnen",
   "map.group.railways": "Spoorlijnen",
   "map.group.cableFerry": "Kabelbanen en veerboten",
@@ -611,10 +609,13 @@ export const nl: Messages = {
   ...pluginCodeNl,
   ...populationNl,
   ...resultsNl,
+  ...consoleNl,
   ...roadNl,
   ...adviceNl,
   ...calendarNl,
   ...pluginsNl,
   ...streetPhotosNl,
+  ...mapLayersNl,
+  ...otherProjectsNl,
   ...pluginAdminNl,
 };

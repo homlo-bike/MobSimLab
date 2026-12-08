@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
+import { useEngineValue } from "../../shell/useEngineValue";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useEngineText, engineErrorText } from "../../i18n/engine";
@@ -57,6 +58,10 @@ import type {
 } from "./types";
 import { withUnit } from "../../i18n/units";
 import { typingKey } from "../../shell/typing";
+import { useConsoleMessage } from "../../shell/messageConsole";
+
+/** No swept path: one value, so the map is not redrawn on each render. */
+const NO_PATH: never[] = [];
 
 type Tool =
   | { kind: "idle" }
@@ -156,27 +161,33 @@ export function DepotEditor({
     if (!engine || !inputKey) return;
     const parsed = JSON.parse(inputKey) as NonNullable<typeof input>;
     if (parsed.boundary.length < 3) return;
+    let live = true;
     const timer = setTimeout(() => {
-      try {
-        setReport(engine.analyse(parsed));
-        setError(null);
-      } catch (err) {
-        setError(engineErrorText(err));
-      }
+      Promise.resolve()
+        .then(() => engine.analyse(parsed))
+        .then(
+          (r) => {
+            if (!live) return;
+            setReport(r);
+            setError(null);
+          },
+          (err: unknown) => live && setError(engineErrorText(err)),
+        );
     }, 250);
-    return () => clearTimeout(timer);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
   }, [engine, inputKey]);
 
   // The picked lane's swept path in and out.
-  const swept = useMemo(() => {
-    if (!engine || !input || !lane) return [];
-    try {
-      return engine.envelope(input, lane.id);
-    } catch {
-      return [];
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `inputKey` stands for the input, and the lane is read by its id
-  }, [engine, inputKey, lane?.id]);
+  const swept =
+    useEngineValue(
+      () => (engine && input && lane ? engine.envelope(input, lane.id) : []),
+      // `inputKey` stands for the input, and the lane is read by its id.
+      [engine, inputKey, lane?.id],
+      () => undefined,
+    ) ?? NO_PATH;
 
   // Map layers.
   useEffect(() => {
@@ -318,9 +329,9 @@ export function DepotEditor({
     if (!engine || !input || !selected) return;
     setBusy("depot.busy.layout");
     // Let the panel show the note before the layout runs.
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
-        const g = engine.generate({ ...input, layout: null });
+        const g = await engine.generate({ ...input, layout: null });
         save(selected.id, { ...selected, layout: g.layout });
         setLayoutIssues(g.issues);
         setLaneId(null);
@@ -335,9 +346,9 @@ export function DepotEditor({
   const size = () => {
     if (!engine || !input) return;
     setBusy("depot.busy.size");
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
-        setSizing(engine.size(input));
+        setSizing(await engine.size(input));
         setError(null);
       } catch (err) {
         setError(engineErrorText(err));
@@ -350,14 +361,14 @@ export function DepotEditor({
   const shrink = (area_m2: number) => {
     if (!engine || !selected) return;
     setBusy("depot.busy.layout");
-    setTimeout(() => {
+    setTimeout(async () => {
       try {
         const next = withOutline(selected, scaledOutline(selected.boundary, area_m2));
         const nextInput = depotInput(next, lines, prefs);
-        const g = engine.generate({ ...nextInput, layout: null });
+        const g = await engine.generate({ ...nextInput, layout: null });
         save(selected.id, { ...next, layout: g.layout });
         setLayoutIssues(g.issues);
-        setSizing(engine.size({ ...nextInput, layout: g.layout }));
+        setSizing(await engine.size({ ...nextInput, layout: g.layout }));
         setLaneId(null);
         setError(null);
       } catch (err) {
@@ -408,6 +419,22 @@ export function DepotEditor({
         }))
       : [],
   );
+  // With the message console on (App settings), the hint, the work in progress and failures are lines there.
+  const source = t("depot.title");
+  const hint = !selected
+    ? null
+    : drawing
+      ? t(tool.kind === "outline" ? "depot.hint.outline" : "depot.hint.zone")
+      : tool.kind === "gate"
+        ? t("depot.hint.gate")
+        : lane && (tool.kind === "move" || tool.kind === "copy")
+          ? t("depot.hint.place")
+          : !lane && selected.layout
+            ? t("depot.hint.pick")
+            : null;
+  useConsoleMessage("tool", source, hint);
+  useConsoleMessage("system", source, busy ? t(busy) : null);
+  useConsoleMessage("error", source, error ? t("depot.failed", { error }) : null);
   const laneCheck = lane && report?.lanes.find((c) => c.lane === lane.id);
   const laneReach = lane && report?.reach.find((r) => r.lane === lane.id);
 
@@ -417,16 +444,6 @@ export function DepotEditor({
         <h2 className="text-lg font-semibold">{t("depot.title")}</h2>
         <p className="mt-1 text-slate-600">{t("depot.intro")}</p>
       </div>
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 p-2 text-red-800">
-          {t("depot.failed", { error })}
-        </p>
-      )}
-      {busy && (
-        <p role="status" className="text-slate-600">
-          {t(busy)}
-        </p>
-      )}
 
       <section>
         <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">{t("depot.list")}</h3>
@@ -518,9 +535,6 @@ export function DepotEditor({
             </p>
             {drawing ? (
               <div className="mt-1 flex flex-wrap items-center gap-2">
-                <span className="text-amber-800">
-                  {t(tool.kind === "outline" ? "depot.hint.outline" : "depot.hint.zone")}
-                </span>
                 <button
                   type="button"
                   className="btn btn-pri min-h-10"
@@ -581,9 +595,7 @@ export function DepotEditor({
                 </li>
               ))}
             </ul>
-            {tool.kind === "gate" ? (
-              <p className="mt-1 text-amber-800">{t("depot.hint.gate")}</p>
-            ) : (
+            {tool.kind === "gate" ? null : (
               <div className="mt-1 flex flex-wrap gap-2">
                 {(Object.keys(GATE_LABEL) as GateKind[]).map((k) => (
                   <button
@@ -715,9 +727,7 @@ export function DepotEditor({
                     {t("depot.chargers")}
                   </label>
                 </div>
-                {tool.kind === "move" || tool.kind === "copy" ? (
-                  <p className="mt-1 text-amber-800">{t("depot.hint.place")}</p>
-                ) : (
+                {tool.kind === "move" || tool.kind === "copy" ? null : (
                   <div className="mt-1 flex flex-wrap gap-2">
                     <button type="button" className="btn min-h-10" onClick={() => setTool({ kind: "move" })}>
                       {t("depot.move")}
@@ -734,9 +744,7 @@ export function DepotEditor({
                   </div>
                 )}
               </div>
-            ) : (
-              selected.layout && <p className="mt-1 text-xs text-slate-600">{t("depot.hint.pick")}</p>
-            )}
+            ) : null}
           </div>
 
           {/* Capacity */}

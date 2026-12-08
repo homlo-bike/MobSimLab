@@ -14,7 +14,7 @@ export const editorsIt = {
   "rail.stations.one": "{count} stazione",
   "rail.stations.other": "{count} stazioni",
   "rail.backToNetwork": "Torna alla rete",
-  "street.allLines": "Tutte le linee",
+  "street.finishEditing": "Termina la modifica",
   "street.pickLine":
     "Scegli una linea sulla mappa o nell’elenco per vederne le impostazioni, oppure iniziane una nuova.",
   "rail.multi.mixed": "Valori diversi",
@@ -356,6 +356,15 @@ export const editorsIt = {
     "Fai clic su un collegamento o sulla mappa per iniziare, fai clic per aggiungere punti, fai clic su un collegamento o doppio clic per terminare. + / − cambia livello.",
   "rail.hint.turnout":
     "Fai clic su un binario per posizionare una diramazione (o un bivio a doppio binario) e disegnane il ramo.",
+  "rail.hint.branch":
+    "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per collocare un altro deviatoio; Esc tiene il deviatoio senza diramazione.",
+  "rail.single.title": "Tratti a binario unico",
+  "rail.single.add": "Aggiungi un tratto a binario unico",
+  "rail.single.from": "da (m)",
+  "rail.single.to": "a (m)",
+  "rail.single.remove": "Rimuovi questo tratto",
+  "rail.single.hint":
+    "Parte del doppio binario costruita come un solo binario che i treni usano in entrambi i sensi, come un ponte stretto. Una comunicazione a ogni estremità collega i due binari; il tratto resta a una lunghezza di comunicazione dalle estremità del binario.",
   "rail.hint.crossover": "Fai clic su un doppio binario per posizionare una comunicazione.",
   "rail.hint.signal": "Fai clic su un binario per posizionare un segnale. F inverte il segnale selezionato.",
   "rail.hint.pan": "Trascina per spostare la mappa.",
@@ -369,8 +378,6 @@ export const editorsIt = {
   "rail.railsFailed": "Alcune ferrovie esistenti non sono state caricate.",
   "rail.crossingsWhereLoaded": "I passaggi a livello si trovano solo dove le strade sono caricate.",
   "rail.joinsWhereLoaded": "I nuovi binari si collegano solo dove le ferrovie esistenti sono caricate.",
-  "rail.existingWhereLoaded":
-    "I controlli rispetto alle ferrovie esistenti coprono solo le parti della mappa caricate finora: il loro numero cambia quando sposti la mappa.",
   "rail.moveMap": "Sposta la mappa per riprovare.",
   "rail.pick.clickStation": "Fai clic su una stazione per aggiungerla al servizio.",
   "rail.pick.thisStation": "Questa stazione",
@@ -431,7 +438,14 @@ export const editorsIt = {
   "street.reliability": "Regolarità",
   "street.reliabilityFacts": "{mixed} nel traffico generale su strade principali · {lanes} in corsia bus",
   "street.reliabilityDelay": "circa {min} min di ritardo da traffico sul tempo di punta",
+  "street.junctionWaits": "Incroci",
+  "street.junctionSignals": "semafori: {count}",
+  "street.junctionStops": "segnali di STOP: {count}",
+  "street.junctionAllWay": "stop in tutte le direzioni: {count}",
+  "street.junctionZebras": "strisce pedonali: {count}",
+  "street.junctionWaitMin": "circa {min} min di attesa nel tempo di percorrenza",
   "street.inTrafficOn": "Nel traffico su {streets}.",
+  "street.directness": "Linearità",
   "street.giveBusLane": "Assegna a queste strade una corsia bus separata dal traffico nella scheda GIS.",
   "street.untitled": "Linea senza titolo",
   "street.mode": "Modo",
@@ -453,6 +467,9 @@ export const editorsIt = {
   "street.deletePoint": "Elimina il punto {n}",
   "street.delete": "Elimina",
   "street.sideSwitch": "Cambia lato",
+  "street.stopDesign": "Tipo di fermata",
+  "street.stopDesign.curbside": "In linea",
+  "street.stopDesign.bay": "Golfo di fermata",
   "street.sideAdds": "Servire questa fermata dall’altro marciapiede aggiunge {length}.",
   "street.sideSaves": "Servire questa fermata dall’altro marciapiede fa risparmiare {length}.",
   "street.backTo1": "ritorno al punto 1",
@@ -485,6 +502,10 @@ export const editorsIt = {
   "street.service": "Servizio",
   "street.dwell": "Sosta per fermata",
   "street.layover": "Inversione per capolinea",
+  "street.doorChannels": "Varchi porta (porte × persone affiancate)",
+  "street.fareCollection": "Pagamento del biglietto",
+  "street.fare.on_board": "A bordo, alla porta anteriore",
+  "street.fare.off_board": "Fuori dal veicolo, a tutte le porte",
   "street.showRoads": "Mostra le strade che questo veicolo può usare",
   "street.greenWire": " (verde: linea aerea)",
   "street.rulesNote":
@@ -680,24 +701,42 @@ export const editorsIt = {
   "setup.legend.lanes": "Corsie, dallo zoom {zoom}",
   "setup.junction.title": "Incrocio",
   "setup.junction.unnamed": "Incrocio senza nome",
-  "setup.junction.osmYes": "OpenStreetMap: semaforo",
-  "setup.junction.osmNo": "OpenStreetMap: nessun semaforo",
-  "setup.junction.lights": "Semaforo",
   "setup.junction.asOsm": "Come in OpenStreetMap",
-  "setup.junction.yes": "Semaforo",
-  "setup.junction.no": "Nessun semaforo",
+  "setup.junction.controlLabel": "Regolazione del traffico",
+  "setup.junction.control.signals": "Semafori",
+  "setup.junction.control.two_way_stop": "Stop su due rami",
+  "setup.junction.control.all_way_stop": "Stop su tutti i rami",
+  "setup.junction.control.none": "Nessuna regolazione",
+  "setup.junction.osm.signals": "OpenStreetMap: semafori",
+  "setup.junction.osm.two_way_stop": "OpenStreetMap: segnali di stop sulle strade secondarie",
+  "setup.junction.osm.all_way_stop": "OpenStreetMap: stop su tutti i rami",
+  "setup.junction.osm.none": "OpenStreetMap: né semafori né segnali di stop",
+  "setup.junction.osmZebra": "strisce pedonali",
+  "setup.junction.mainRoad": "Strada principale",
+  "setup.junction.mainNote":
+    "La strada principale passa per prima; le altre strade si fermano allo STOP. Tocca una strada per aggiungerla alla strada principale o toglierla.",
+  "setup.junction.crossings": "Attraversamenti pedonali",
+  "setup.junction.crossings.priority": "Prima i pedoni",
+  "setup.junction.crossings.none": "Nessuna precedenza",
+  "setup.junction.crossings.lights": "Ai semafori i pedoni attraversano con il loro verde.",
+  "setup.junction.people": "Pedoni che attraversano",
+  "setup.junction.peoplePerHour": "pers./h",
+  "setup.junction.peopleNote":
+    "Tutti i suoi attraversamenti insieme. Nella simulazione stradale auto e autobus si fermano per loro. Vuoto: {count} all’ora, un valore tipico.",
   "setup.junction.note":
-    "La simulazione stradale ferma qui autobus e auto con il rosso, e i tempi a piedi aggiungono l’attesa agli attraversamenti.",
+    "La simulazione stradale fa circolare autobus e auto secondo questa regolazione: aspettano al rosso, si fermano allo STOP e danno precedenza alla strada principale. I tempi a piedi aggiungono l’attesa agli attraversamenti semaforizzati.",
   "setup.junction.selected": "Incroci selezionati: {count}",
-  "setup.junction.mix": "Con semaforo: {on} · senza: {off}",
   "setup.junction.differ": "Ora sono diversi, quindi nessuna scelta è segnata. La scelta vale per tutti.",
   "setup.junction.unselect": "Togli {name} dalla selezione",
   "setup.junction.clear": "Svuota la selezione",
   "setup.junction.more": "Maiusc-clic su altri incroci per impostarne diversi insieme.",
   "setup.junction.listTitle": "Incroci impostati · {count}",
   "setup.junction.listEmpty":
-    "Ancora nessuno. Dallo zoom {zoom}, tocca un incrocio per dargli un semaforo o toglierlo.",
+    "Ancora nessuno. Dallo zoom {zoom}, tocca un incrocio per impostarne semafori, segnali di stop o attraversamenti.",
   "setup.legend.signals": "Incrocio con semaforo",
+  "setup.legend.stop": "Segnale di STOP e linea di arresto",
+  "setup.legend.mainRoad": "Strada principale in uno stop su due rami",
+  "setup.legend.zebra": "Attraversamento dove i pedoni hanno la precedenza",
   "setup.v.busNoDelay":
     "Per questo tipo di strada non si calcola ritardo da traffico; solo per le strade principali.",
   "setup.v.busSeparated": "Corsia bus separata: il traffico non rallenta gli autobus.",
@@ -734,6 +773,8 @@ export const editorsIt = {
   "setup.class.road": "Strada",
   "setup.class.pedestrian": "Zona pedonale",
   "setup.class.motorway_link": "Svincolo autostradale",
+  "setup.class.motorway": "Autostrada",
+  "setup.class.bus_guideway": "Corsia per bus guidato",
   "setup.x.label": "Sezione trasversale: {list}",
   "setup.x.sep": ", ",
   "setup.x.walk": "marciapiede",
@@ -1133,7 +1174,7 @@ export const editorsIt = {
   "jp.walkNote":
     "Non è stato possibile caricare le strade intorno ad A e B, quindi i tratti a piedi sono la distanza in linea d'aria × 1,3. I valori predefiniti provengono dalla libreria delle ipotesi.",
   "jp.walkStreets":
-    "I tratti a piedi da A e verso B seguono le strade, con le loro pendenze e le attese agli attraversamenti semaforizzati. I tratti a piedi a un cambio sono la distanza in linea d'aria × 1,3. I valori predefiniti provengono dalla libreria delle ipotesi.",
+    "I tratti a piedi da A e verso B seguono le strade, con le loro pendenze e le attese agli attraversamenti semaforizzati. Anche i tratti a piedi a un cambio seguono le strade. I valori predefiniti provengono dalla libreria delle ipotesi.",
   "jp.walkStreetsLoading": "Caricamento delle strade per i tratti a piedi…",
   "jp.slopeNote":
     "I tratti a piedi sono calcolati sulla pendenza tra i due estremi (funzione escursionistica di Tobler con le quote del terreno): in salita e in forte discesa richiedono più tempo.",
@@ -1556,6 +1597,9 @@ export const editorsIt = {
   "capacity.replay.none": "Non c’è nulla da riprodurre: nessuna linea ha circolato nel periodo.",
   "capacity.replay.stopped":
     "L’esecuzione si è fermata prima, quindi da quel momento i treni restano fermi: {why}",
+  "capacity.planned.title": "Veicoli come da programma",
+  "capacity.planned.note":
+    "Non è ancora stato eseguito alcun test. Ogni veicolo è dove lo mette l’orario: parcheggiato nel deposito, in sosta al capolinea o lungo il percorso. I treni viaggiano senza ritardi, i veicoli delle linee stradali con il traffico abituale.",
   "capacity.summary":
     "{period} · {trips} corse pianificate con margini · {out} treni in servizio, {reserve} di riserva",
   "capacity.importNotes": "Note di importazione ({n})",
@@ -1653,6 +1697,12 @@ export const editorsIt = {
     "Il {share} % delle strade percorribili a piedi intorno alle linee è entro {minutes} minuti a piedi da una fermata o stazione.",
   "walk.crowFlies": "In linea d'aria sarebbe il {share} %: strade e percorsi allungano i tragitti.",
   "walk.bands": "A piedi fino alla fermata più vicina",
+  "walk.frequentPeople":
+    "Vicino a un servizio frequente: il {share} % vive entro {minutes} minuti a piedi da una fermata le cui linee passano ogni {headway} min o meno tutto il giorno.",
+  "walk.frequentStreets":
+    "Vicino a un servizio frequente: il {share} % delle strade percorribili è entro {minutes} minuti a piedi da una fermata le cui linee passano ogni {headway} min o meno tutto il giorno.",
+  "walk.frequentNone":
+    "Nessuna linea passa ogni {headway} min o meno tutto il giorno, quindi nessuna fermata conta come servizio frequente.",
   "walk.band": "{from}–{to} min",
   "walk.bandOver": "{from} min o più",
   "walk.residents": "Residenti",
@@ -1699,4 +1749,125 @@ export const editorsIt = {
   "rail.landToBuy": "Richiede acquisto di terreno",
   "rail.landToBuyHint":
     "Il binario corre fuori dalle strade pubbliche: le tabelle dei costi aggiungono il terreno lungo di esso (non in galleria né sui ponti) e sotto le stazioni che raggiunge in superficie, con l’indennizzo per i fabbricati.",
+  "suggest.open": "Suggerisci linee",
+  "suggest.title": "Suggerisci linee di autobus",
+  "suggest.intro":
+    "Abbozza linee dove molti spostamenti non hanno un buon trasporto pubblico, per gli autobus che puoi impiegare. Le linee che hai disegnato restano come sono.",
+  "suggest.mode": "Modo",
+  "suggest.buses": "Autobus in servizio",
+  "suggest.maxLines": "Linee al massimo (0: senza limite)",
+  "suggest.headway": "Frequenza dell'opzione più frequente (min)",
+  "suggest.walk": "Cammino fino a una fermata (m)",
+  "suggest.run": "Suggerisci",
+  "suggest.close": "Chiudi",
+  "suggest.loadingDemand": "Lettura dell'ultima simulazione della domanda…",
+  "suggest.loadingPeople": "Caricamento di dove vivono le persone…",
+  "suggest.computing": "Abbozzo delle linee…",
+  "suggest.fromDemand":
+    "Dalla simulazione della domanda del {date}: spostamenti tra zone serviti male dal trasporto pubblico.",
+  "suggest.fromEstimate":
+    "Stima non calibrata: non c'è una simulazione della domanda conclusa con i centri delle zone, quindi gli spostamenti sono distribuiti da dove vivono le persone in {area}. Una simulazione della domanda (sezione Domanda) dà abbozzi migliori.",
+  "suggest.areaProject": "l'area del progetto",
+  "suggest.areaView": "la vista della mappa",
+  "suggest.noArea": "Non c'è un'area da esaminare: disegna l'area del progetto o sposta la mappa.",
+  "suggest.tooLarge":
+    "L'area è troppo grande per una stima (oltre {km} km di larghezza). Ingrandisci o disegna un'area di progetto più piccola.",
+  "suggest.popLoading":
+    "I dati di popolazione per {countries} si stanno ancora scaricando sul server. Riprova tra qualche minuto.",
+  "suggest.popUnavailable":
+    "Non ci sono dati di popolazione per quest'area: {reason}. Importa un livello di popolazione in GIS › Popolazione.",
+  "suggest.problem.noTrips":
+    "Non ci sono spostamenti da servire: la simulazione della domanda non elenca spostamenti serviti male dal trasporto pubblico, oppure nell'area non vive nessuno.",
+  "suggest.problem.noCandidates":
+    "Non si può disegnare alcuna linea: gli spostamenti più forti sono più corti di {km} km, oppure una linea lungo di essi sarebbe troppo tortuosa.",
+  "suggest.problem.fewBuses":
+    "Anche la linea abbozzata più corta richiede più autobus di quelli impostati. Consenti più autobus o una frequenza più lunga.",
+  "suggest.problem.weakLines":
+    "Domanda troppo bassa per una linea che valga la pena: alcune linee abbozzate servono meno di {min} spostamenti per ora-autobus e sono escluse.",
+  "suggest.served": "{trips} spostamenti per giorno feriale sono già serviti dalle tue linee e sono esclusi.",
+  "suggest.kind.frequent": "Linee frequenti",
+  "suggest.kind.balanced": "Bilanciata",
+  "suggest.kind.coverage": "Ampia copertura",
+  "suggest.optionLine": "{lines} linee · ogni {headway} min · {buses} autobus",
+  "suggest.trips":
+    "Spostamenti serviti per giorno feriale: {direct} diretti, {change} con un cambio ({share} % di tutti gli spostamenti)",
+  "suggest.people": "Persone a distanza a piedi da una fermata: {people}",
+  "suggest.productivity": "{rate} spostamenti per ora-autobus · {hours} ore-autobus per giorno feriale",
+  "suggest.cost": "Costo di esercizio di circa {cost} US$ l'anno (tariffa della libreria, PPA 2023)",
+  "suggest.show": "Mostra sulla mappa",
+  "suggest.shown": "Sulla mappa",
+  "suggest.addAll": "Aggiungi queste linee",
+  "suggest.add": "Aggiungi",
+  "suggest.lineRow": "{km} km · {stops} fermate · {buses} autobus · {trips} spostamenti",
+  "suggest.lineName": "Linea suggerita {n}",
+  "suggest.added":
+    "Aggiunte {n} linee, tracciate sulle strade. Apri una linea per spostare le fermate e modificarla come qualsiasi linea; il percorso viene ricalcolato con le tue configurazioni stradali.",
+  "suggest.estimateNote":
+    "Lunghezze e autobus sono stime con tratti rettilinei tra le fermate; vengono calcolati sulle strade quando la linea viene tracciata.",
+  "suggest.routing": "Tracciamento delle linee aggiunte sulle strade… {done} di {count}",
+  "suggest.notRouted":
+    "{name}: non è stato trovato un percorso completo sulle strade. Apri la linea e sposta le fermate rosse su strade che l'autobus può percorrere.",
+  "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Accesso alle opportunità",
+  "acc.intro":
+    "Quanti posti di lavoro, scuole, università, ospedali e ambulatori le persone di ogni zona di domanda raggiungono con il trasporto pubblico e a piedi in 30, 45 e 60 minuti, prima e dopo le linee del progetto. I tempi sono porta a porta dal centro della zona, in media sulle partenze ogni 10 minuti dalle 07:00 alle 09:00.",
+  "acc.beforeGtfs":
+    "Prima: la rete esistente importata da GTFS ({count} feed). Dopo: le linee del progetto e la rete esistente.",
+  "acc.beforeWalk":
+    "Prima: solo a piedi, perché nessuna rete esistente è importata da GTFS. Dopo: le linee del progetto.",
+  "acc.drawFirst": "Disegna prima una linea stradale o pubblica linee ferroviarie.",
+  "acc.compute": "Calcola l'accesso",
+  "acc.computeAgain": "Calcola di nuovo",
+  "acc.step.zones": "Caricamento di abitanti, posti di lavoro e luoghi delle zone…",
+  "acc.step.before": "Tempi di viaggio prima…",
+  "acc.step.after": "Tempi di viaggio dopo…",
+  "acc.stale":
+    "Linee, zone o destinazioni sono cambiate da questo calcolo. Calcola di nuovo per aggiornarlo.",
+  "acc.what": "Destinazioni",
+  "acc.within": "Entro",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Posti di lavoro",
+  "acc.kind.schools": "Scuole",
+  "acc.kind.universities": "Università e istituti superiori",
+  "acc.kind.hospitals": "Ospedali",
+  "acc.kind.clinics": "Cliniche e medici",
+  "acc.headline": "Un residente raggiunge in media {after} {what} in {minutes} min, contro {before} prima.",
+  "acc.gaining":
+    "{people} di {total} residenti raggiungono più di prima; {newly} ne raggiungono per la prima volta.",
+  "acc.showOnMap": "Mostra sulla mappa",
+  "acc.mapShows": "La mappa mostra",
+  "acc.show.after": "Dopo",
+  "acc.show.before": "Prima",
+  "acc.show.gain": "Guadagno",
+  "acc.legend.none": "nessuno",
+  "acc.legend.noGain": "nessun guadagno",
+  "acc.selected": "{name}: {people} residenti raggiungono {after} {what} in {minutes} min ({before} prima).",
+  "acc.table": "Accesso per zona",
+  "acc.tableCaption": "{what} entro {minutes} min, guadagno maggiore per primo. Tocca una zona per andarci.",
+  "acc.col.zone": "Zona",
+  "acc.col.people": "Residenti",
+  "acc.col.before": "Prima",
+  "acc.col.after": "Dopo",
+  "acc.col.gain": "Guadagno",
+  "acc.prev": "Precedente",
+  "acc.next": "Successiva",
+  "acc.page": "Pagina {page} di {pages}",
+  "acc.note":
+    "Misura delle opportunità cumulative (Geurs e van Wee 2004). Posti di lavoro, scuole, ospedali e gli altri luoghi provengono dalle zone di domanda: i valori propri del progetto, altrimenti WorldPop e OpenStreetMap. I tratti a piedi da e verso le fermate sono linee rette per il fattore di deviazione, alla velocità a piedi del pianificatore di viaggio.",
+  "acc.note.capped":
+    "{count} riquadri di edifici e luoghi sono stati esclusi: le zone coprono un'area troppo grande.",
+  "acc.note.outside": "{count} destinazioni caricate sono fuori da ogni zona e non vengono contate.",
+  "acc.note.noCountry":
+    "La quota di occupati del paese non è stata caricata, quindi si usa una quota consueta.",
+  "acc.upload.title": "Le tue destinazioni",
+  "acc.upload.hint":
+    "Carica un file GeoJSON di punti. La categoria viene da una proprietà category, kind, type o amenity, il numero da count, jobs, capacity, weight o value (1 se assente).",
+  "acc.upload.button": "Carica destinazioni",
+  "acc.upload.replace": "Sostituisci",
+  "acc.upload.remove": "Rimuovi",
+  "acc.upload.loaded": "{name}: {count} punti ({kinds})",
+  "acc.upload.notGeoJson": "Questo non è un file GeoJSON con elementi.",
+  "acc.upload.noPoints": "Il file non contiene punti.",
+  "acc.upload.skipped":
+    "{count} elementi sono stati esclusi: senza posizione, più di 10.000 punti o più di 12 categorie.",
 } satisfies EditorMessages;

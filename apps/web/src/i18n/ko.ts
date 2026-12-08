@@ -17,7 +17,10 @@ import { workspaceUiKo } from "./workspace-ui/ko";
 import { pluginCodeKo } from "./plugin-code/ko";
 import { populationKo } from "./population/ko";
 import { resultsKo } from "./results/ko";
+import { consoleKo } from "./console/ko";
 import { pluginsKo } from "./plugins/ko";
+import { mapLayersKo } from "./map-layers/ko";
+import { otherProjectsKo } from "./other-projects/ko";
 import { streetPhotosKo } from "./street-photos/ko";
 import { pluginAdminKo } from "./plugin-admin/ko";
 import type { Messages } from "./en";
@@ -128,6 +131,12 @@ export const ko: Messages = {
   "console.agent.changed": "{client}이(가) 시나리오 “{name}”을(를) 변경했습니다.",
   "console.agent.deleted": "{client}이(가) 시나리오 “{name}”을(를) 삭제했습니다.",
   "console.agent.unnamed": "AI 에이전트",
+  "console.source.results": "결과",
+  "console.comments": "댓글",
+  "console.noComments": "새 댓글이 없습니다.",
+  "console.job.done": "{job} 완료.",
+  "console.job.failed": "{job} 실패: {error}",
+  "console.job.calculation": "계산",
   "settings.savedToAccount": "계정에 저장되어 다른 기기에서도 유지됩니다.",
 
   "language.title": "언어",
@@ -503,22 +512,12 @@ export const ko: Messages = {
   "map.places": "찾은 장소",
   "map.searchCredit": "장소 이름 © OpenStreetMap 기여자, Photon으로 검색",
   "map.layers": "지도 레이어",
-  "map.alwaysShow": "항상 표시",
-  "map.alwaysShowHint":
-    "어떤 도구가 열려 있어도 모든 지도 탭에 표시됩니다. 이 프로젝트에 대해 계정에 저장됩니다.",
-  "map.pin.serviceLines": "운행 노선",
-  "map.pin.tracks": "선로",
-  "map.pin.stations": "역",
-  "map.pin.stops": "정류장",
-  "map.pin.streetSetups": "도로 설정",
-  "map.pin.regions": "지역",
   "map.basemap": "배경 지도",
   "map.streetMap": "지도",
   "map.aerial": "항공",
   "map.aerialNote":
     "픽셀당 약 10 m의 위성 영상: 토지 이용을 보기에는 좋지만 선로나 연석을 그리기에는 너무 거칩니다.",
   "map.imageryDate": "영상 날짜",
-  "map.projectLayers": "프로젝트 레이어",
   "map.cvd": "색각 미리 보기",
   "map.cvd.none": "정상 색각",
   "map.cvd.protanopia": "적색맹(적추체 없음)",
@@ -527,7 +526,6 @@ export const ko: Messages = {
   "map.cvd.achromatopsia": "전색맹(색 없음)",
   "map.cvd.hint":
     "이 색각을 가진 사람이 보는 대로 지도를 표시하여 노선 색과 띠를 구별할 수 있는지 확인합니다. 이 브라우저 탭에서만 보이는 미리 보기이며, 내보내기는 원래 색을 유지합니다.",
-  "map.noLayers": "그린 노선과 결과가 여기에 표시됩니다.",
   "map.group.streetLines": "도로 노선",
   "map.group.railways": "철도",
   "map.group.cableFerry": "케이블카와 페리",
@@ -596,10 +594,13 @@ export const ko: Messages = {
   ...pluginCodeKo,
   ...populationKo,
   ...resultsKo,
+  ...consoleKo,
   ...roadKo,
   ...adviceKo,
   ...calendarKo,
   ...pluginsKo,
   ...streetPhotosKo,
+  ...mapLayersKo,
+  ...otherProjectsKo,
   ...pluginAdminKo,
 };

@@ -55,6 +55,7 @@ const box = ([x, y]: [number, number], d: number): [number, number][] => [
   [x - d, y - d],
 ];
 import { type Note, translate } from "../src/i18n/i18n";
+import { consoleText, withConsole } from "./console";
 
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
@@ -365,6 +366,10 @@ function result(): DemandResult {
     convergence: {},
     zones: [],
     desire_lines: [{ from: "a", to: "b", car: 10, transit: 42, walk: 1, cycle: 0 }],
+    unserved_lines: [
+      { from: "a", to: "c", trips: 310, car: 300, transit: 10, car_min: 12, transit_min: 41 },
+      { from: "c", to: "b", trips: 120, car: 120, transit: 0, car_min: 9, transit_min: null },
+    ],
     road: { columns: [], links: [[0, 0, 100, 0.95]], rgap: {} },
     transit: {
       lines: [
@@ -494,6 +499,90 @@ describe("Demand model section", () => {
       "/files/r1/od.omx",
     );
     expect(screen.getByText(/1 reach 90 %/)).toBeTruthy();
+    // The trips public transport serves badly: slower than twice the car, or no path at all.
+    expect(screen.getByText("Trips public transport serves badly")).toBeTruthy();
+    expect(screen.getByText(/more than 2 times as long as the car/)).toBeTruthy();
+    expect(screen.getByText("41 vs 12 min")).toBeTruthy();
+    expect(screen.getByText("no path, car 9 min")).toBeTruthy();
+  });
+
+  it("leaves zone values empty and does not run when the people could not be loaded (B106)", async () => {
+    const runs = fakeRuns();
+    const down = "OpenStreetMap's Overpass service did not answer within 40 s";
+    const api: BenefitsApi = {
+      ...fakeBenefits(),
+      population: async () => {
+        throw new Error(down);
+      },
+      buildingTile: async () => {
+        throw new Error(down);
+      },
+      placeTile: async () => {
+        throw new Error(down);
+      },
+    };
+    render(
+      <DemandSection
+        timetable={network()}
+        regions={[]}
+        preferences={{ values: { "demand.zone_max_count": 40 } }}
+        doc={null}
+        onDoc={vi.fn()}
+        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
+        runs={runs}
+        canRun
+        api={api}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
+    const run = screen.getByRole("button", { name: "Run the demand model" });
+    await waitFor(() =>
+      expect(
+        screen.getAllByText(/have nobody living in them\. WorldPop: .*did not answer/).length,
+      ).toBeGreaterThan(0),
+    );
+    expect((run as HTMLButtonElement).disabled).toBe(true);
+    // Nothing was found for the people of a zone: its cell stays empty instead of showing 0.
+    const cell = screen.getAllByRole("textbox", { name: /^People in zone / })[0] as HTMLInputElement;
+    expect(cell.placeholder).toBe("");
+    expect(runs.started).toHaveLength(0);
+  });
+
+  it("does not run while part of the people could not be loaded and some zones are empty (B106 retest)", async () => {
+    const runs = fakeRuns();
+    const api: BenefitsApi = {
+      ...fakeBenefits(),
+      // WorldPop answered for half the zones; the other half timed out.
+      population: async (areas) => ({
+        year: 2020,
+        populations: Object.fromEntries(areas.filter((_, i) => i % 2 === 0).map((a) => [a.id, 100])),
+        failed: Math.floor(areas.length / 2),
+        reasons: ["timed out"],
+        source: { name: "WorldPop", licence: "CC BY 4.0", url: "" },
+      }),
+    };
+    render(
+      <DemandSection
+        timetable={network()}
+        regions={[]}
+        preferences={{ values: { "demand.zone_max_count": 40 } }}
+        doc={null}
+        onDoc={vi.fn()}
+        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
+        runs={runs}
+        canRun
+        api={api}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
+    const run = screen.getByRole("button", { name: "Run the demand model" });
+    await waitFor(() =>
+      expect(screen.getAllByText(/have nobody living in them\. WorldPop: timed out/).length).toBeGreaterThan(
+        0,
+      ),
+    );
+    expect((run as HTMLButtonElement).disabled).toBe(true);
+    expect(runs.started).toHaveLength(0);
   });
 
   it("asks for a published line before it can run, and lets the planner type a zone value", async () => {
@@ -690,38 +779,28 @@ describe("catchment effects in the demand run input", () => {
     const runs = fakeRuns();
     const onDoc = vi.fn();
     const doc: DemandDoc = { source: "auto", gbfsUrl: "https://bikes.example/gbfs.json" };
-    const { rerender } = render(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={null}
-        onDoc={onDoc}
-        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-        runs={runs}
-        canRun
-        api={fakeBenefits()}
-      />,
-    );
+    const at = (d: DemandDoc | null) =>
+      withConsole(
+        <DemandSection
+          timetable={network()}
+          regions={[]}
+          preferences={{ values: { "demand.zone_max_count": 40 } }}
+          doc={d}
+          onDoc={onDoc}
+          costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
+          runs={runs}
+          canRun
+          api={fakeBenefits()}
+        />,
+      );
+    const { rerender } = render(at(null));
     const field = screen.getByLabelText("Shared-bike feed (GBFS)");
     fireEvent.blur(field, { target: { value: "http://insecure.example/gbfs.json" } });
-    expect(screen.getByRole("alert").textContent).toMatch(/https address/);
+    expect(consoleText()).toMatch(/https address/);
     expect(onDoc).not.toHaveBeenCalled();
     fireEvent.blur(field, { target: { value: " https://bikes.example/gbfs.json " } });
     expect(onDoc).toHaveBeenCalledWith(doc);
-    rerender(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={doc}
-        onDoc={onDoc}
-        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-        runs={runs}
-        canRun
-        api={fakeBenefits()}
-      />,
-    );
+    rerender(at(doc));
     fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
     const run = screen.getByRole("button", { name: "Run the demand model" });
     await waitFor(() => expect((run as HTMLButtonElement).disabled).toBe(false));

@@ -17,7 +17,10 @@ import { workspaceUiJa } from "./workspace-ui/ja";
 import { pluginCodeJa } from "./plugin-code/ja";
 import { populationJa } from "./population/ja";
 import { resultsJa } from "./results/ja";
+import { consoleJa } from "./console/ja";
 import { pluginsJa } from "./plugins/ja";
+import { mapLayersJa } from "./map-layers/ja";
+import { otherProjectsJa } from "./other-projects/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
 import type { Messages } from "./en";
@@ -131,6 +134,12 @@ export const ja: Messages = {
   "console.agent.changed": "{client} がシナリオ「{name}」を変更しました。",
   "console.agent.deleted": "{client} がシナリオ「{name}」を削除しました。",
   "console.agent.unnamed": "AI エージェント",
+  "console.source.results": "結果",
+  "console.comments": "コメント",
+  "console.noComments": "新しいコメントはありません。",
+  "console.job.done": "{job}が完了しました。",
+  "console.job.failed": "{job}に失敗しました: {error}",
+  "console.job.calculation": "計算",
   "settings.savedToAccount": "アカウントに保存されるため、他のデバイスでも引き継がれます。",
 
   "language.title": "言語",
@@ -505,22 +514,12 @@ export const ja: Messages = {
   "map.places": "見つかった場所",
   "map.searchCredit": "地名 © OpenStreetMap 貢献者、Photon で検索",
   "map.layers": "地図レイヤー",
-  "map.alwaysShow": "常に表示",
-  "map.alwaysShowHint":
-    "どのツールを開いていても、地図のあるすべてのタブに表示されます。このプロジェクト用にアカウントに保存されます。",
-  "map.pin.serviceLines": "運行系統",
-  "map.pin.tracks": "線路",
-  "map.pin.stations": "駅",
-  "map.pin.stops": "停留所",
-  "map.pin.streetSetups": "道路設定",
-  "map.pin.regions": "地域",
   "map.basemap": "背景地図",
   "map.streetMap": "地図",
   "map.aerial": "航空写真",
   "map.aerialNote":
     "1 ピクセル約 10 m の衛星画像：土地利用の把握には適していますが、線路や縁石を描くには粗すぎます。",
   "map.imageryDate": "画像の日付",
-  "map.projectLayers": "プロジェクトのレイヤー",
   "map.cvd": "色覚プレビュー",
   "map.cvd.none": "通常の色覚",
   "map.cvd.protanopia": "1型2色覚（赤錐体なし）",
@@ -529,7 +528,6 @@ export const ja: Messages = {
   "map.cvd.achromatopsia": "1色覚（色なし）",
   "map.cvd.hint":
     "この色覚の人に見える地図を表示し、路線の色や帯が見分けられるかを確認できます。このブラウザータブだけのプレビューで、書き出しの色は変わりません。",
-  "map.noLayers": "描いた路線や結果がここに表示されます。",
   "map.group.streetLines": "道路路線",
   "map.group.railways": "鉄道",
   "map.group.cableFerry": "ロープウェイとフェリー",
@@ -599,10 +597,13 @@ export const ja: Messages = {
   ...pluginCodeJa,
   ...populationJa,
   ...resultsJa,
+  ...consoleJa,
   ...roadJa,
   ...adviceJa,
   ...calendarJa,
   ...pluginsJa,
   ...streetPhotosJa,
+  ...mapLayersJa,
+  ...otherProjectsJa,
   ...pluginAdminJa,
 };

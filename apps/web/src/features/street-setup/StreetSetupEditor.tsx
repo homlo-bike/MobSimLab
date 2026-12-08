@@ -2,11 +2,11 @@ import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { MessageKey } from "../../i18n/en";
-import { type Translate, type TranslatePlural, tNow, useI18n } from "../../i18n/i18n";
+import { type Translate, type TranslatePlural, useI18n } from "../../i18n/i18n";
 import { fetchStreetTile, loadStreetInfos } from "../street-lines/engine";
-import { MIN_LOAD_ZOOM, tilesFor } from "../street-lines/tiles";
 import type { TileFetcher } from "../street-lines/types";
 import { DEFAULT_SERVICE_DAY, projectServiceDay } from "../journey-planner/network";
+import { useStreetLayout } from "../street-layout/useStreetLayout";
 import { CrossSection } from "./CrossSection";
 import { SectionEditor } from "./SectionEditor";
 import { sectionsFromInfo, sectionsFromLanes } from "./sections";
@@ -14,17 +14,15 @@ import { addsToSelection, toggleSelection } from "./selection";
 import { useShiftClickSelect } from "../../map/shiftClick";
 import {
   LANE_MIN_ZOOM,
-  type LaneEngine,
   type LaneEngineLoader,
-  type LaneGeometry,
   type LaneKind,
   type LaneProfile,
+  type JunctionGeometry,
   loadLaneEngine,
   type TrafficSide,
 } from "./lanes";
 import {
   drawJunctions,
-  drawLanes,
   drawStreets,
   ensureLayers,
   JUNCTION_LAYER,
@@ -40,22 +38,28 @@ import {
 import type { DelayShares } from "../street-lines/types";
 import {
   CLASS_LABEL,
+  controlOf,
   DEFAULT_DELAYS,
+  defaultMain,
   effective,
+  type JunctionPatch,
   junctionSetupOf,
   MAX_PEAK_CARS,
   osmTrafficLanes,
   parsePeakCars,
   peakCarsDefault,
+  priorityCrossingsOf,
   setJunction,
+  storedControl,
   upsert,
   type Verdict,
   verdicts,
 } from "./model";
-import type { JunctionSetup, StreetInfo, StreetInfoLoader, StreetSetup } from "./types";
+import type { JunctionControl, JunctionSetup, StreetInfo, StreetInfoLoader, StreetSetup } from "./types";
 import { reroutedLines, type Reroute } from "./reroutes";
 import type { LineView, LonLat } from "../street-lines/types";
-import { engineErrorText } from "../../i18n/engine";
+import { useConsoleMessage } from "../../shell/messageConsole";
+import { central } from "../road-sim/params";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -160,8 +164,6 @@ export function StreetSetupEditor({
   trafficSide = "right",
   streetLines = NO_LINES,
 }: Props) {
-  const [parse, setParse] = useState<((xml: string) => StreetInfo[]) | null>(null);
-  const [infos, setInfos] = useState<Map<number, StreetInfo>>(new Map());
   // Streets selected on the map (Shift, Ctrl or Cmd adds one), in the order they were tapped; one shows its own
   // panel, several the settings they share.
   const [streets, setStreets] = useState<number[]>([]);
@@ -170,121 +172,17 @@ export function StreetSetupEditor({
   // Junctions selected on the map (one or more), in the order they were tapped.
   const [picked, setPicked] = useState<PickedJunction[]>([]);
   const { t, tn } = useI18n();
-  const [note, setNote] = useState<string | null>(() => tNow("street.loading"));
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let alive = true;
-    loadInfos()
-      .then((p) => alive && setParse(() => p))
-      .catch((err) => setError(tNow("setup.engineFailed", { error: engineErrorText(err) })));
-    return () => {
-      alive = false;
-    };
-  }, [loadInfos]);
-
-  // The lane engine. Tiles that arrive before it has started are handed over when it does.
-  const xmls = useRef(new Map<string, string>());
-  const laneRef = useRef<LaneEngine | null>(null);
-  const [lanes, setLanes] = useState<LaneEngine | null>(null);
-  const [tileCount, setTileCount] = useState(0);
-  const [laneError, setLaneError] = useState<string | null>(null);
-  // The shapes drawn last and the setups they were built with: the cross-section uses their lanes.
-  const [drawn, setDrawn] = useState<{ g: LaneGeometry | null; setups: readonly StreetSetup[] } | null>(null);
-  useEffect(() => {
-    let alive = true;
-    let engine: LaneEngine | null = null;
-    loadLanes()
-      .then((e) => {
-        if (!alive) return e?.dispose();
-        if (!e) return;
-        engine = e;
-        for (const [k, xml] of xmls.current) e.addTile(k, xml);
-        laneRef.current = e;
-        setLanes(e);
-      })
-      .catch((err) => alive && setLaneError(tNow("setup.lanesFailed", { error: engineErrorText(err) })));
-    return () => {
-      alive = false;
-      laneRef.current = null;
-      engine?.dispose();
-    };
-  }, [loadLanes]);
-
-  // Streets on screen, loaded tile by tile when the map stops moving (the street line tool's tiles).
-  const tiles = useRef(new Set<string>());
-  useEffect(() => {
-    if (!map || !parse) return;
-    let busy = false;
-    let again = false;
-    let stopped = false;
-    const load = async () => {
-      if (stopped) return;
-      if (busy) {
-        again = true;
-        return;
-      }
-      if (map.getZoom() < MIN_LOAD_ZOOM) {
-        setNote(tNow("setup.zoomIn", { zoom: MIN_LOAD_ZOOM }));
-        return;
-      }
-      const b = map.getBounds();
-      const want = tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()])
-        .map(([x, y]) => `${x}/${y}`)
-        .filter((k) => !tiles.current.has(k));
-      if (!want.length) {
-        setNote(null);
-        return;
-      }
-      busy = true;
-      want.forEach((k) => tiles.current.add(k));
-      setNote(tNow("street.loading"));
-      const got = await Promise.allSettled(
-        want.map((k) => {
-          const [x, y] = k.split("/").map(Number);
-          return fetchTile(x!, y!);
-        }),
-      );
-      busy = false;
-      if (stopped) return;
-      const found: StreetInfo[] = [];
-      let reason: string | null = null;
-      got.forEach((r, i) => {
-        try {
-          if (r.status === "rejected") throw r.reason;
-          found.push(...parse(r.value));
-          xmls.current.set(want[i]!, r.value);
-          laneRef.current?.addTile(want[i]!, r.value);
-        } catch (err) {
-          tiles.current.delete(want[i]!);
-          reason ??= err instanceof Error ? err.message : tNow("setup.someFailed");
-        }
-      });
-      setTileCount(xmls.current.size);
-      if (found.length)
-        setInfos((old) => {
-          const next = new Map(old);
-          // A way cut at a tile edge: keep the longer shape.
-          for (const s of found) {
-            const prev = next.get(s.way);
-            if (!prev || prev.coords.length < s.coords.length) next.set(s.way, s);
-          }
-          return next;
-        });
-      setNote(reason ? tNow("setup.tryAgain", { reason }) : null);
-      if (again) {
-        again = false;
-        void load();
-      }
-    };
-    const onMove = () => void load();
-    map.on("moveend", onMove);
-    void load();
-    return () => {
-      stopped = true;
-      map.off("moveend", onMove);
-    };
-  }, [map, parse, fetchTile]);
+  // The streets on screen, drawn as every map tab draws them (features/street-layout), with the setups as they
+  // are edited here; the lanes drawn last give the cross-section and the junctions to tap.
+  const { infos, drawn, note, error, laneError } = useStreetLayout(map, {
+    setups,
+    junctions,
+    trafficSide,
+    fetchTile,
+    loadInfos,
+    loadLanes,
+  });
 
   useEffect(() => {
     if (!map) return;
@@ -292,65 +190,18 @@ export function StreetSetupEditor({
     return () => removeLayers(map);
   }, [map]);
 
+  // The streets and junctions drawn, to tap and highlight.
   useEffect(() => {
-    if (map) drawStreets(map, infos.values(), setups);
-  }, [map, infos, setups]);
-
-  // Lanes of the loaded tiles on screen, rebuilt shortly after the map stops or a setup changes.
-  const built = useRef<{ keys: string; setups: readonly StreetSetup[]; side: TrafficSide } | null>(null);
+    if (map) drawStreets(map, infos.values());
+  }, [map, infos]);
   useEffect(() => {
-    if (!map || !lanes) return;
-    let stopped = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let seq = 0;
-    const run = () => {
-      clearTimeout(timer);
-      timer = setTimeout(async () => {
-        if (stopped || map.getZoom() < LANE_MIN_ZOOM) return;
-        const b = map.getBounds();
-        const keys = tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()])
-          .map(([x, y]) => `${x}/${y}`)
-          .filter((k) => xmls.current.has(k));
-        const sig = keys.join(",");
-        const same =
-          built.current?.keys === sig &&
-          built.current.setups === setups &&
-          built.current.side === trafficSide;
-        if (!keys.length || same) return;
-        const mine = ++seq;
-        try {
-          const g = await lanes.build(keys, setups, trafficSide);
-          if (stopped || mine !== seq) return;
-          built.current = { keys: sig, setups, side: trafficSide };
-          drawLanes(map, g);
-          setDrawn({ g, setups });
-          setLaneError(null);
-        } catch (err) {
-          if (stopped || mine !== seq) return;
-          built.current = null;
-          drawLanes(map, null);
-          setDrawn(null);
-          setLaneError(tNow("setup.lanesFailed", { error: engineErrorText(err) }));
-        }
-      }, 250);
-    };
-    map.on("moveend", run);
-    run();
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-      map.off("moveend", run);
-    };
-  }, [map, lanes, setups, tileCount, trafficSide]);
+    if (map) drawJunctions(map, drawn?.g ?? null);
+  }, [map, drawn]);
 
   useEffect(() => {
     if (map) selectStreet(map, streets);
   }, [map, streets, infos]);
 
-  // Junctions coloured by their traffic lights: OSM's, or the planner's where set.
-  useEffect(() => {
-    if (map) drawJunctions(map, drawn?.g ?? null, junctions);
-  }, [map, drawn, junctions]);
   useEffect(() => {
     if (map)
       selectJunction(
@@ -481,8 +332,15 @@ export function StreetSetupEditor({
     if (found) onJunctionsChange(next);
   }, [editable, onJunctionsChange, drawn, infos, junctions]);
 
-  /** Lights on, off or as OSM maps them, for every selected junction at once. */
-  const changeJunctions = (signals: boolean | null) => {
+  /** The drawn shape of a selected junction (its streets, OSM's control and the street ends), once drawn. */
+  const shapeOf = (j: { nodes: readonly number[] }): JunctionGeometry | undefined =>
+    drawn?.g?.junctions.find((x) => x.nodes.some((n) => j.nodes.includes(n)));
+  const classOf = (way: number) => infos.get(way)?.class;
+  /**
+   * The control, main road or crossings of every selected junction at once. A two-way stop set without a main road
+   * gets the biggest streets there, so the map and the road simulation agree on it.
+   */
+  const changeJunctions = (patch: JunctionPatch) => {
     if (!picked.length || !onJunctionsChange) return;
     // Names found since the junctions were saved go along with the change.
     let list: JunctionSetup[] = junctions.map((j) => {
@@ -491,7 +349,13 @@ export function StreetSetupEditor({
     });
     for (const j of picked) {
       const name = nameOf(j);
-      list = setJunction(list, { nodes: j.nodes, lonlat: j.lonlat, ...(name ? { name } : {}) }, signals);
+      let own = patch;
+      if (patch.control === "two_way_stop" && patch.main === undefined) {
+        const had = junctionSetupOf(list, j.nodes)?.main;
+        const ends = shapeOf(j)?.approaches ?? [];
+        own = { ...patch, main: had?.length ? had : ends.length ? defaultMain(ends, classOf) : null };
+      }
+      list = setJunction(list, { nodes: j.nodes, lonlat: j.lonlat, ...(name ? { name } : {}) }, own);
     }
     onJunctionsChange(list);
   };
@@ -534,27 +398,16 @@ export function StreetSetupEditor({
     [setups],
   );
 
+  // With the message console on (App settings), these are lines there instead of notes in the panel.
+  useConsoleMessage("error", t("setup.title"), error);
+  useConsoleMessage("warning", t("setup.title"), error ? null : laneError);
+  useConsoleMessage("system", t("setup.title"), error ? null : note);
   const body = (
     <div className="flex flex-col gap-4 px-4 pt-1 pb-6 md:px-5">
       <div>
         <h2 className="text-lg font-semibold">{t("setup.title")}</h2>
         <p className={`mt-1 text-sm text-slate-600 ${info ? "hidden md:block" : ""}`}>{t("setup.intro")}</p>
       </div>
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
-          {error}
-        </p>
-      )}
-      {laneError && !error && (
-        <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {laneError}
-        </p>
-      )}
-      {note && !error && (
-        <p role="status" className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">
-          {note}
-        </p>
-      )}
 
       {pending && (
         <div
@@ -590,13 +443,37 @@ export function StreetSetupEditor({
 
       {picked.length > 0 ? (
         <JunctionForm
-          picked={picked.map((j) => ({
-            key: j.key,
-            name: nameOf(j),
-            osmSignals: j.osmSignals,
-            known: j.ways.length > 0,
-            setup: junctionSetupOf(junctions, j.nodes),
-          }))}
+          picked={picked.map((j) => {
+            const shape = shapeOf(j);
+            const setup = junctionSetupOf(junctions, j.nodes);
+            const osmControl = shape?.osm_control ?? (j.osmSignals ? "signals" : "none");
+            const control = controlOf(setup, osmControl);
+            const ends = shape?.approaches ?? [];
+            const streets = new Map<string, number[]>();
+            for (const a of ends) {
+              const label = infos.get(a.way)?.name || t("setup.streetNum", { way: a.way });
+              const ways = streets.get(label) ?? [];
+              if (!ways.includes(a.way)) ways.push(a.way);
+              streets.set(label, ways);
+            }
+            return {
+              key: j.key,
+              name: nameOf(j),
+              osmControl,
+              osmZebra: shape?.osm_zebra ?? false,
+              control,
+              crossings: priorityCrossingsOf(setup, shape?.osm_zebra ?? false),
+              main:
+                control === "two_way_stop"
+                  ? setup?.main?.length
+                    ? setup.main
+                    : defaultMain(ends, classOf)
+                  : [],
+              streets: [...streets].map(([label, ways]) => ({ label, ways })),
+              known: j.ways.length > 0,
+              setup,
+            };
+          })}
           editable={editable && !!onJunctionsChange}
           onSet={changeJunctions}
           onUnselect={(key) => setPicked((p) => p.filter((j) => j.key !== key))}
@@ -695,7 +572,13 @@ export function StreetSetupEditor({
                     {savedName(j) || t("setup.junction.unnamed")}
                   </span>
                   <span className="shrink-0 text-xs text-slate-500">
-                    {t(j.signals ? "setup.junction.yes" : "setup.junction.no")}
+                    {[
+                      storedControl(j) && t(`setup.junction.control.${storedControl(j)!}`),
+                      j.priority_crossings === true && t("setup.junction.crossings.priority"),
+                      j.priority_crossings === false && t("setup.junction.crossings.none"),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </span>
                 </button>
               </li>
@@ -713,19 +596,47 @@ export function StreetSetupEditor({
 interface JunctionRow {
   key: string;
   name: string;
-  /** Whether OSM maps traffic lights here. */
-  osmSignals: boolean;
+  /** The control OSM maps here. */
+  osmControl: JunctionControl;
+  /** Whether OSM maps a zebra crossing here. */
+  osmZebra: boolean;
+  /** Its control now: the planner's, else OSM's. */
+  control: JunctionControl;
+  /** Whether people on foot go first at its crossings now. */
+  crossings: boolean;
+  /** A two-way stop's main road now (OSM ways). */
+  main: number[];
+  /** Its streets by name, with their OSM ways (for the main road). */
+  streets: { label: string; ways: number[] }[];
   /** Whether its shape is drawn (so what OSM maps is known). */
   known: boolean;
   setup: JunctionSetup | undefined;
 }
 
-/** How a junction's lights are set: as OSM maps them, or given or taken away by the planner. */
-const lightState = (j: JunctionRow) => (j.setup ? (j.setup.signals ? "yes" : "no") : "osm");
+/** Most people an hour the panel takes for a junction's crossings (the API's limit). */
+const MAX_CROSSING_PEOPLE = 5000;
+
+/** Purpose: people an hour typed in the junction panel; empty or not a number gives `null` (the typical number). */
+function parseCrossingPeople(text: string): number | null {
+  const n = Math.round(Number(text));
+  return text.trim() === "" || !Number.isFinite(n) ? null : Math.min(MAX_CROSSING_PEOPLE, Math.max(0, n));
+}
+
+/** The controls in the order the panel offers them. */
+const CONTROLS: readonly JunctionControl[] = ["signals", "two_way_stop", "all_way_stop", "none"];
+
+/** The swatch of a junction's control in the list of several. */
+const CONTROL_SWATCH: Record<JunctionControl, string> = {
+  signals: SIGNAL_JUNCTION_COLOR,
+  two_way_stop: "#dc2626",
+  all_way_stop: "#7f1d1d",
+  none: "#a8adb6",
+};
 
 /**
- * Purpose: the panel of the selected junctions: traffic lights as OSM maps them, or set by the planner.
- * One choice applies to every selected junction; while they differ, no choice is marked.
+ * Purpose: the panel of the selected junctions: their control (as OSM maps it, traffic lights, two-way stop,
+ * all-way stop or none), a two-way stop's main road, and whether people on foot go first at the crossings. One
+ * choice applies to every selected junction; while they differ, no choice is marked.
  */
 function JunctionForm({
   picked,
@@ -736,15 +647,33 @@ function JunctionForm({
 }: {
   picked: JunctionRow[];
   editable: boolean;
-  onSet: (signals: boolean | null) => void;
+  onSet: (patch: JunctionPatch) => void;
   onUnselect: (key: string) => void;
   onClose: () => void;
 }) {
   const { t } = useI18n();
   const one = picked.length === 1 ? picked[0]! : null;
-  const states = new Set(picked.map(lightState));
-  const state = states.size === 1 ? [...states][0] : null;
-  const lit = picked.filter((j) => (j.setup ? j.setup.signals : j.osmSignals)).length;
+  const same = <T,>(f: (j: JunctionRow) => T): T | null => {
+    const v = new Set(picked.map(f));
+    return v.size === 1 ? [...v][0]! : null;
+  };
+  const control = same((j) =>
+    j.setup?.control || typeof j.setup?.signals === "boolean" ? j.control : "osm",
+  );
+  const crossings = same((j) =>
+    typeof j.setup?.priority_crossings === "boolean" ? j.setup.priority_crossings : "osm",
+  );
+  const lights = picked.every((j) => j.control === "signals");
+  const walkers = picked.every((j) => j.crossings && j.control !== "signals");
+  const people = same((j) => j.setup?.pedestrians_per_hour);
+  const typicalPeople = central("road.crossing_pedestrians_per_hour", "*", undefined);
+  const counts = CONTROLS.map((c) => [c, picked.filter((j) => j.control === c).length] as const).filter(
+    ([, n]) => n > 0,
+  );
+  const osmText = (j: JunctionRow) =>
+    [t(`setup.junction.osm.${j.osmControl}`), j.osmZebra ? t("setup.junction.osmZebra") : ""]
+      .filter(Boolean)
+      .join(" · ");
   return (
     <section
       aria-label={one ? t("setup.junction.title") : t("setup.junction.selected", { count: picked.length })}
@@ -758,14 +687,10 @@ function JunctionForm({
               : t("setup.junction.selected", { count: picked.length })}
           </h3>
           {one ? (
-            one.known && (
-              <p className="text-xs text-slate-500">
-                {t(one.osmSignals ? "setup.junction.osmYes" : "setup.junction.osmNo")}
-              </p>
-            )
+            one.known && <p className="text-xs text-slate-500">{osmText(one)}</p>
           ) : (
             <p className="text-xs text-slate-500">
-              {t("setup.junction.mix", { on: lit, off: picked.length - lit })}
+              {counts.map(([c, n]) => `${t(`setup.junction.control.${c}`)}: ${n}`).join(" · ")}
             </p>
           )}
         </div>
@@ -786,9 +711,7 @@ function JunctionForm({
               <span
                 aria-hidden="true"
                 className="h-3 w-3 shrink-0 rounded-[3px]"
-                style={{
-                  background: (j.setup ? j.setup.signals : j.osmSignals) ? SIGNAL_JUNCTION_COLOR : "#a8adb6",
-                }}
+                style={{ background: CONTROL_SWATCH[j.control] }}
               />
               <span className="min-w-0 flex-1 truncate font-medium">
                 {j.name || t("setup.junction.unnamed")}
@@ -805,22 +728,121 @@ function JunctionForm({
           ))}
         </ul>
       )}
-      <div
-        role="group"
-        aria-label={t("setup.junction.lights")}
-        className="seg [&>button]:min-h-11 [&>button]:min-w-0 [&>button]:py-1 [&>button]:leading-tight [&>button]:whitespace-normal"
-      >
-        <button type="button" aria-pressed={state === "osm"} disabled={!editable} onClick={() => onSet(null)}>
-          {t("setup.junction.asOsm")}
-        </button>
-        <button type="button" aria-pressed={state === "yes"} disabled={!editable} onClick={() => onSet(true)}>
-          {t("setup.junction.yes")}
-        </button>
-        <button type="button" aria-pressed={state === "no"} disabled={!editable} onClick={() => onSet(false)}>
-          {t("setup.junction.no")}
-        </button>
+      <div className="flex flex-col gap-1.5">
+        <span className="caps">{t("setup.junction.controlLabel")}</span>
+        <div
+          role="group"
+          aria-label={t("setup.junction.controlLabel")}
+          className="seg grid grid-cols-2 [&>button]:min-h-11 [&>button]:min-w-0 [&>button]:py-1 [&>button]:leading-tight [&>button]:whitespace-normal"
+        >
+          <button
+            type="button"
+            className="col-span-2"
+            aria-pressed={control === "osm"}
+            disabled={!editable}
+            onClick={() => onSet({ control: null, main: null })}
+          >
+            {t("setup.junction.asOsm")}
+          </button>
+          {CONTROLS.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={control === c}
+              disabled={!editable}
+              onClick={() => onSet({ control: c })}
+            >
+              {t(`setup.junction.control.${c}`)}
+            </button>
+          ))}
+        </div>
       </div>
-      {!one && state === null && (
+      {one && one.control === "two_way_stop" && one.streets.length > 1 && (
+        <div className="flex flex-col gap-1.5">
+          <span className="caps">{t("setup.junction.mainRoad")}</span>
+          <div role="group" aria-label={t("setup.junction.mainRoad")} className="flex flex-wrap gap-1.5">
+            {one.streets.map((st) => {
+              const on = st.ways.some((w) => one.main.includes(w));
+              return (
+                <button
+                  key={st.label}
+                  type="button"
+                  className="chip"
+                  aria-pressed={on}
+                  disabled={!editable}
+                  onClick={() => {
+                    const next = on
+                      ? one.main.filter((w) => !st.ways.includes(w))
+                      : [...new Set([...one.main, ...st.ways])];
+                    onSet({ control: "two_way_stop", main: next.sort((a, b) => a - b) });
+                  }}
+                >
+                  {st.label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs text-slate-500">{t("setup.junction.mainNote")}</p>
+        </div>
+      )}
+      <div className="flex flex-col gap-1.5">
+        <span className="caps">{t("setup.junction.crossings")}</span>
+        <div
+          role="group"
+          aria-label={t("setup.junction.crossings")}
+          className="seg [&>button]:min-h-11 [&>button]:min-w-0 [&>button]:py-1 [&>button]:leading-tight [&>button]:whitespace-normal"
+        >
+          <button
+            type="button"
+            aria-pressed={!lights && crossings === "osm"}
+            disabled={!editable || lights}
+            onClick={() => onSet({ priority_crossings: null })}
+          >
+            {t("setup.junction.asOsm")}
+          </button>
+          <button
+            type="button"
+            aria-pressed={!lights && crossings === true}
+            disabled={!editable || lights}
+            onClick={() => onSet({ priority_crossings: true })}
+          >
+            {t("setup.junction.crossings.priority")}
+          </button>
+          <button
+            type="button"
+            aria-pressed={!lights && crossings === false}
+            disabled={!editable || lights}
+            onClick={() => onSet({ priority_crossings: false })}
+          >
+            {t("setup.junction.crossings.none")}
+          </button>
+        </div>
+        {lights && <p className="text-xs text-slate-500">{t("setup.junction.crossings.lights")}</p>}
+      </div>
+      {walkers && (
+        <label className="flex flex-col gap-1.5 text-sm">
+          <span className="caps">{t("setup.junction.people")}</span>
+          <span className="flex items-center gap-1.5">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={MAX_CROSSING_PEOPLE}
+              step={10}
+              disabled={!editable}
+              className="input min-h-11 w-full min-w-0 tabular-nums"
+              placeholder={people === null ? t("rail.multi.mixedShort") : String(typicalPeople)}
+              value={people ?? ""}
+              onChange={(ev) => onSet({ pedestrians_per_hour: parseCrossingPeople(ev.target.value) })}
+            />
+            <span className="shrink-0 text-xs text-slate-500">{t("setup.junction.peoplePerHour")}</span>
+          </span>
+          <span className="text-xs text-slate-500">
+            {t("setup.junction.peopleNote", { count: typicalPeople })}
+          </span>
+        </label>
+      )}
+      {!one && (control === null || crossings === null) && (
         <p className="text-sm text-slate-700">{t("setup.junction.differ", { count: picked.length })}</p>
       )}
       <p className="text-sm text-slate-700">{t("setup.junction.note")}</p>
@@ -1205,6 +1227,32 @@ function Legend() {
           style={{ background: SIGNAL_JUNCTION_COLOR }}
         />
         {t("setup.legend.signals")}
+      </li>
+      <li className="col-span-2 flex items-center gap-1.5">
+        <svg aria-hidden="true" viewBox="0 0 20 10" className="h-2.5 w-5">
+          <polygon
+            points="8,1 12,1 14,3 14,7 12,9 8,9 6,7 6,3"
+            fill="#dc2626"
+            stroke="#fff"
+            strokeWidth="0.8"
+          />
+        </svg>
+        {t("setup.legend.stop")}
+      </li>
+      <li className="col-span-2 flex items-center gap-1.5">
+        <svg aria-hidden="true" viewBox="0 0 20 10" className="h-2.5 w-5">
+          <polygon points="10,0.5 14.5,5 10,9.5 5.5,5" fill="#fff" stroke="#334155" strokeWidth="0.6" />
+          <polygon points="10,2.5 12.5,5 10,7.5 7.5,5" fill="#facc15" />
+        </svg>
+        {t("setup.legend.mainRoad")}
+      </li>
+      <li className="col-span-2 flex items-center gap-1.5">
+        <span
+          aria-hidden="true"
+          className="inline-block h-2.5 w-5 rounded-sm border border-slate-400"
+          style={{ background: "repeating-linear-gradient(90deg, #fff 0 2px, #9ca3af 2px 4px)" }}
+        />
+        {t("setup.legend.zebra")}
       </li>
       {lanes.map(([k, l]) => (
         <li key={k} className="flex items-center gap-1.5">

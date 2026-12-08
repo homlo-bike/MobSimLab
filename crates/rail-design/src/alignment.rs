@@ -162,6 +162,9 @@ pub struct TrackGeo {
     pub end: Option<ResolvedAnchor>,
     /// Findings of the fitting.
     pub issues: Vec<Issue>,
+    /// Chainage ranges where the right line (line 1) is not built: the single-track stretches
+    /// with their crossovers (set once those are placed; B091).
+    pub dropped: Vec<[f64; 2]>,
 }
 
 /// Purpose: the levels of a track's two ends when its level comes from them: both ends at a
@@ -874,6 +877,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         start: a,
         end: e_anchor,
         issues,
+        dropped: Vec::new(),
     };
     geo.lines = if ntracks == 2 {
         [1.0, -1.0]
@@ -930,6 +934,7 @@ mod tests {
             mode: None,
             storage_role: None,
             renews_existing: false,
+            single: Vec::new(),
         }
     }
 

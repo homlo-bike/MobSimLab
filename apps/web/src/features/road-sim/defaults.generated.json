@@ -249,6 +249,37 @@
     ]
    }
   },
+  "road.crossing_pedestrians_per_hour": {
+   "label": "Road simulation: people walking across a priority crossing per hour, at each junction where people go first",
+   "unit": "people/h",
+   "values": {
+    "*": [
+     30,
+     90,
+     300
+    ],
+    "bus": [
+     30,
+     90,
+     300
+    ],
+    "brt": [
+     30,
+     90,
+     300
+    ],
+    "trolleybus": [
+     30,
+     90,
+     300
+    ],
+    "intercity_bus": [
+     30,
+     90,
+     300
+    ]
+   }
+  },
   "road.battery_capacity_kwh": {
    "label": "Road simulation: usable battery of a battery bus, or of a trolleybus for running off the wires",
    "unit": "kWh",
@@ -277,6 +308,68 @@
      250,
      350,
      450
+    ]
+   }
+  },
+  "road.passenger_load_share": {
+   "label": "Road simulation: share of a vehicle's places that are full on average, for its running mass",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.15,
+     0.25,
+     0.4
+    ],
+    "bus": [
+     0.15,
+     0.25,
+     0.4
+    ],
+    "brt": [
+     0.15,
+     0.25,
+     0.4
+    ],
+    "trolleybus": [
+     0.15,
+     0.25,
+     0.4
+    ],
+    "intercity_bus": [
+     0.15,
+     0.25,
+     0.4
+    ]
+   }
+  },
+  "road.passenger_mass_kg": {
+   "label": "Road simulation: mass of one passenger",
+   "unit": "kg",
+   "values": {
+    "*": [
+     70,
+     75,
+     80
+    ],
+    "bus": [
+     70,
+     75,
+     80
+    ],
+    "brt": [
+     70,
+     75,
+     80
+    ],
+    "trolleybus": [
+     70,
+     75,
+     80
+    ],
+    "intercity_bus": [
+     70,
+     75,
+     80
     ]
    }
   },

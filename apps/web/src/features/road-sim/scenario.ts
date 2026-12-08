@@ -5,13 +5,15 @@
  */
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
-import type { DepotEngine, SavedDepot } from "../depots/types";
+import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
 import { projectServiceDay, servicePeriods } from "../journey-planner/network";
+import { paramValue } from "../costs/params";
 import { fullTiming } from "../street-lines/modes";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
-import { lineServiceDay } from "../street-lines/service";
+import { lineServiceDay, vehicleById } from "../street-lines/service";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
+import type { StopDwellHours } from "./dwells";
 import { central } from "./params";
 import type { Energy, RoadDepot, RoadLine, RoadScenario } from "./types";
 
@@ -88,6 +90,7 @@ export function roadLine(
       width_m: veh.width_m,
       max_speed_kmh: line.profile.max_speed_kmh,
       weight_t: line.profile.weight_t,
+      mass_t: runningMass(line, prefs),
       energy,
       battery_kwh: energy === "other" ? null : central("road.battery_capacity_kwh", mode, prefs),
       hvac_kw: central("energy.hvac_power_kw", mode, prefs),
@@ -96,7 +99,13 @@ export function roadLine(
     layover_s: t.layoverMin * 60,
     points: order.map((i) => {
       const p = v.points[i]!;
-      return { name: stopName(p), kind: p.kind, lonlat: p.lonlat };
+      return {
+        name: stopName(p),
+        kind: p.kind,
+        lonlat: p.lonlat,
+        // A stop built as a bay: the vehicle pulls off the lane there.
+        ...(p.kind !== "via" && p.design === "bay" ? { design: "bay" as const } : {}),
+      };
     }),
     legs: order.map((i) => ({ coords: v.legs[i]!.coords, time_s: v.legs[i]!.time_s })),
     departures,
@@ -106,12 +115,25 @@ export function roadLine(
   };
 }
 
+/**
+ * Purpose: the mass a line's vehicle runs at: its gross weight less the passengers it does not carry on average
+ * (`road.passenger_load_share` of its places full, `road.passenger_mass_kg` each). Places come from the catalogue
+ * vehicle, else the library's (`mode.vehicle_capacity`).
+ */
+export function runningMass(line: SavedStreetLine, prefs: PreferencesDoc["values"] | undefined): number {
+  const mode = line.profile.mode;
+  const places = vehicleById(line.vehicle)?.capacity ?? paramValue("mode.vehicle_capacity", mode, prefs)[1];
+  const empty = (1 - Math.min(1, central("road.passenger_load_share", mode, prefs))) * places;
+  const mass = line.profile.weight_t - (empty * central("road.passenger_mass_kg", mode, prefs)) / 1000;
+  return Math.max(1, Math.round(mass * 10) / 10);
+}
+
 /** Purpose: a depot for the road run: its driving network and a slot for each vehicle of its lines. */
 export function roadDepot(
   depot: SavedDepot,
   lines: readonly SavedStreetLine[],
   prefs: PreferencesDoc["values"] | undefined,
-  engine: Pick<DepotEngine, "analyse">,
+  engine: DepotReports,
 ): RoadDepot {
   const report = engine.analyse(depotInput(depot, lines, prefs));
   return {
@@ -148,9 +170,36 @@ export function carEmissionClass(choices: PreferencesDoc["choices"] | undefined)
 }
 
 /**
+ * Purpose: the depot checks of the laid-out depots, worked out on the server before a road run is built, so
+ * `buildScenario` has their driving networks at hand.
+ * Inputs: the depot engine, the depots, the street lines and the project's values. Output: the checks by input.
+ */
+export async function analysedDepots(
+  engine: Pick<DepotEngine, "analyse">,
+  depots: readonly SavedDepot[],
+  lines: readonly SavedStreetLine[],
+  prefs: PreferencesDoc["values"] | undefined,
+): Promise<DepotReports> {
+  const reports = new Map<string, Report>();
+  for (const d of depots) {
+    if ((d.layout?.lanes.length ?? 0) === 0) continue;
+    const input = depotInput(d, lines, prefs);
+    reports.set(JSON.stringify(input), await engine.analyse(input));
+  }
+  return {
+    analyse: (input) => {
+      const r = reports.get(JSON.stringify(input));
+      if (!r) throw new Error("the depot was not checked");
+      return r;
+    },
+  };
+}
+
+/**
  * Purpose: the whole scenario of a road run for the period `[from, to)` with `warmup` seconds of service
- * before it. Lines the planner did not tick are left out without a message, and so are the depots only they
- * use. Depots without a layout are left out (their lines start and end on the street).
+ * before it, with each line's dwells from passengers when `stopDwells` gives them. Lines the planner did not
+ * tick are left out without a message, and so are the depots only they use. Depots without a layout are left
+ * out (their lines start and end on the street).
  */
 export function buildScenario(input: {
   lines: readonly SavedStreetLine[];
@@ -169,7 +218,18 @@ export function buildScenario(input: {
   /** The lines the planner ticked, by their index in `lines`; left out, every line runs. */
   picked?: (index: number) => boolean;
   /** Null for a preview: which lines run and which depots they use, without the depots' networks. */
-  engine: Pick<DepotEngine, "analyse"> | null;
+  engine: DepotReports | null;
+  /**
+   * The dwell at each stop of a line in each hour of the run from the people boarding and alighting
+   * (`dwells.ts`), or null to keep the line's dwell; absent: every line keeps its dwell.
+   */
+  stopDwells?: (
+    line: SavedStreetLine,
+    index: number,
+    road: RoadLine,
+    fromS: number,
+    toS: number,
+  ) => StopDwellHours | null;
 }): BuiltScenario {
   const { lines, prefs } = input;
   const laidOut = input.depots.filter((d) => (d.layout?.lanes.length ?? 0) > 0);
@@ -183,6 +243,8 @@ export function buildScenario(input: {
     const name = line.name || `Street line ${index + 1}`;
     if (typeof r === "string") skipped.push({ index, name, problem: r });
     else {
+      const dwells = input.stopDwells?.(line, index, r, input.from - input.warmup, input.to) ?? null;
+      if (dwells) r.stop_dwells = dwells;
       out.push(r);
       if (!r.depot) noDepot.push({ index, name });
     }
@@ -207,7 +269,16 @@ export function buildScenario(input: {
         cars_morning_peak: s.cars_morning_peak ?? null,
         cars_evening_peak: s.cars_evening_peak ?? null,
       })),
-      junctions: (input.junctions ?? []).map((j) => ({ nodes: j.nodes, signals: j.signals })),
+      junctions: (input.junctions ?? []).map((j) => ({
+        nodes: j.nodes,
+        ...(typeof j.signals === "boolean" ? { signals: j.signals } : {}),
+        ...(j.control ? { control: j.control } : {}),
+        ...(j.main?.length ? { main: j.main } : {}),
+        ...(typeof j.priority_crossings === "boolean" ? { priority_crossings: j.priority_crossings } : {}),
+        ...(typeof j.pedestrians_per_hour === "number"
+          ? { pedestrians_per_hour: j.pedestrians_per_hour }
+          : {}),
+      })),
       traffic: {
         defaults: {
           trunk: central("street.peak_cars_trunk_vph", "*", prefs),
@@ -220,6 +291,7 @@ export function buildScenario(input: {
         peaks: projectServiceDay().peaks.map(([a, b]) => [a, b] as [number, number]),
       },
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
+      crossing_pedestrians_per_hour: central("road.crossing_pedestrians_per_hour", "*", prefs),
       car_emission_class: carEmissionClass(input.choices),
       ...(input.conflicts
         ? {

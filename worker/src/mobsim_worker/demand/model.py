@@ -204,7 +204,11 @@ class DemandModel:
         night.transit_edges = self._assign(graphs["ev"], bike_graphs.get("ev"), night)
         results["nt"] = night
         result = self._result(
-            results, ends, car_net, graphs, sk_by={"ff_km": ff_km, "walk": walk_min, "cycle": cycle_min}
+            results,
+            ends,
+            car_net,
+            graphs,
+            sk_by={"ff_km": ff_km, "ff_min": ff_min, "walk": walk_min, "cycle": cycle_min},
         )
         files = [self._omx(results)]
         return "done", result, files
@@ -365,6 +369,8 @@ class DemandModel:
             zones.append(
                 {
                     "id": zid,
+                    "lonlat": [round(float(z.lonlat[i, 0]), 6), round(float(z.lonlat[i, 1]), 6)],
+                    "people": r1(z.population[i]),
                     "centre": bool(ends.cbd[i]),
                     "productions": {p: r1(ends.productions[p][i]) for p in PURPOSES},
                     "attractions": {p: r1(ends.attractions[p][i]) for p in PURPOSES},
@@ -382,6 +388,7 @@ class DemandModel:
             if tr[i, j] < 1:
                 break
             desire.append({"from": z.ids[i], "to": z.ids[j], **{m: r1(day[m][i, j]) for m in MODES}})
+        unserved = self._unserved(day, sk_by["ff_min"])
 
         # Mean trip lengths: road distance for car, walk and cycle network times.
         def mean(m: Floats, w: Floats) -> float | None:
@@ -408,12 +415,51 @@ class DemandModel:
             "convergence": {p: res[p].rounds for p in PERIODS},
             "zones": zones,
             "desire_lines": desire,
+            "unserved_lines": unserved,
             "road": self._road(res, car_net),
             "transit": self._transit(res),
             "catchment": self._catchment(res),
             "appraisal": self._appraisal(res),
             "files": ["od.omx"],
         }
+
+    def _unserved(self, day: dict[str, Floats], car_min: Floats) -> list[dict[str, Any]]:
+        """Pairs of zones with many motorised trips that public transport serves badly, most trips first.
+
+        Badly served: no public transport path in the morning peak, or its door-to-door time (walk, wait and
+        ride, unweighted) is more than ``demand.transit.unserved_time_ratio`` times the car's free-flow time.
+        Ranked by the weekday's car and public transport trips between the two zones, both directions apart.
+        """
+        z = self.b.zones
+        ts = self.tsk.get("am")
+        if ts is None:
+            return []
+        ratio_max = self.b.values["demand.transit.unserved_time_ratio"]
+        trips = day["car"] + day["transit"]
+        pt_min = ts.ivt_min + ts.walk_min + ts.wait_min
+        ok_car = (car_min > 0) & (car_min < network.UNREACHABLE)
+        ratio = np.where(ts.available & ok_car, pt_min / np.where(ok_car, car_min, 1.0), np.inf)
+        bad = (~ts.available | (ratio > ratio_max)) & ok_car
+        weight = np.where(bad, trips, 0.0)
+        np.fill_diagonal(weight, 0.0)
+        out: list[dict[str, Any]] = []
+        for f in np.argsort(weight, axis=None)[::-1][:300]:
+            i, j = divmod(int(f), len(z))
+            if weight[i, j] < 1:
+                break
+            served = bool(ts.available[i, j])
+            out.append(
+                {
+                    "from": z.ids[i],
+                    "to": z.ids[j],
+                    "trips": r1(trips[i, j]),
+                    "car": r1(day["car"][i, j]),
+                    "transit": r1(day["transit"][i, j]),
+                    "car_min": round(float(car_min[i, j]), 1),
+                    "transit_min": round(float(pt_min[i, j]), 1) if served else None,
+                }
+            )
+        return out
 
     def _appraisal(self, res: dict[str, PeriodResult]) -> dict[str, Any]:
         """What public transport is worth to the weekday's trips, against the same trips without it.

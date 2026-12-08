@@ -59,6 +59,8 @@ export const roadIg = {
   "road.kpi.energy": "Ike",
   "road.kpi.lowest": "Chaji batrị kacha ala",
   "road.kpi.ranOut": "Chaji gwụrụ",
+  "road.kpi.dwell": "Nkwụsị n'ọdụ, nke ahịrị / nkezi",
+  "road.kpi.longestDwell": "Nkwụsị kachasị ogologo",
   "road.events": "Ihe mere",
   "road.event.gridlock": "{line}, ụgbọ {n}: rapaara nkeji 5 na {time}",
   "road.event.energy_out": "{line}, ụgbọ {n}: chaji gwụrụ na {time}",
@@ -127,7 +129,13 @@ export const roadIg = {
     "Edebere ọsọ a tupu e dekọọ oge ọrụ, ya mere ụgbọala ya nwere agba ahịrị ha. Megharịa ya ka ị hụ ha site n'idebe oge.",
   "road.step.streets": "Na-ebugo okporo ụzọ: taịlị {done} n'ime {of} nke maapụ…",
   "road.note.junctionSetup": "Nhazi njikọ ụzọ: e nyere njikọ {on} ọkụ okporo ụzọ, {off} enweghị",
+  "road.note.stopSigns":
+    "Akara nkwụsị: nkwụkọ {planner} ka edobere dịka nkwụsị ụzọ abụọ ma ọ bụ ụzọ niile, {osm} dịka OpenStreetMap si gosi",
+  "road.note.priorityCrossings":
+    "Ebe ngafe nwere ikike mbụ: nkwụsị {junctions} ebe ụgbọ ala na bọs na-ahapụ ụzọ maka ndị na-eji ụkwụ {people} kwa awa",
   "road.note.gateOffStreet": "Ụlọ ụgbọ {depot}: otu ọnụ ụzọ anọghị nso okporo ụzọ bọs nwere ike iji",
+  "road.note.flatGround":
+    "Ogo ala ebughị, ya mere okporo ụzọ dị larịị n'ọrụ a: ojiji batrị agụnyeghị ịrị elu na ịrịda.",
   "road.note.noOsmSignals":
     "OpenStreetMap egosighị ọkụ okporo ụzọ ọ bụla n'okporo ụzọ ndị a, ya mere njikọ ọ bụla na-arụ ọrụ na-enweghị ọkụ, okporo ụzọ ndị dị n'akụkụ na-echere oghere n'ụgbọ nke okporo ụzọ ndị bụ isi. Nye njikọ ndị bụ isi ọkụ okporo ụzọ na GIS › Okporo ụzọ.",
   "road.note.lineCannotRun": "{line} enweghị ike ịgba: {why}",

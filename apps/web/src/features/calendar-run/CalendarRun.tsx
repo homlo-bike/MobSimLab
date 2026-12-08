@@ -6,6 +6,7 @@ import { weekdayServiceHours } from "../costs/model";
 import { dayShares } from "../timetables/feed";
 import { publishOptionsFrom, useRailPublications } from "../timetables/railPublish";
 import { loadWasmEnergy } from "../energy/engine";
+import { useEngineValue } from "../../shell/useEngineValue";
 import { energyInputs } from "../energy/EnergySection";
 import { energyInTables } from "../energy/params";
 import type { EnergyEngine, EnergyEngineLoader } from "../energy/types";
@@ -47,6 +48,7 @@ import {
 } from "./weather";
 import { engineErrorText, noteFinding, useEngineText } from "../../i18n/engine";
 import { RUN_STATUS_TONE as STATUS_TONE, SavedRunItems } from "../../shell/SavedRunItems";
+import { ConsoleLine } from "../../shell/messageConsole";
 
 const FIGURE_LABEL = {
   vehicle_km: "calrun.fig.vehicle_km",
@@ -175,24 +177,28 @@ export function CalendarRun({
       live = false;
     };
   }, [ownEnergyWanted, energyEngine, loadEnergy]);
-  const ownEnergy = useMemo(() => {
-    if (!ownEnergyWanted || !energyEngine) return null;
-    // Rail lines need the built design (station positions) and their weekday timetables.
-    if (railway?.lines?.length && (!view || !publications.weekday)) return null;
-    const facts = lineFacts({
-      railway,
-      view,
-      reports: Object.fromEntries((publications.weekday?.lines ?? []).map((r) => [r.id, r])),
-      streetLines: [...streetLines],
-      prefs,
-    }).filter((f) => f.kmPerYear > 0);
-    if (!facts.length) return null;
-    try {
-      return { energy: energyEngine.estimate(energyInputs(facts, prefs)), energyLines: facts };
-    } catch {
-      return null;
-    }
-  }, [ownEnergyWanted, energyEngine, railway, view, publications, streetLines, prefs]);
+  const ownEnergy = useEngineValue(
+    () => {
+      if (!ownEnergyWanted || !energyEngine) return null;
+      // Rail lines need the built design (station positions) and their weekday timetables.
+      if (railway?.lines?.length && (!view || !publications.weekday)) return null;
+      const facts = lineFacts({
+        railway,
+        view,
+        reports: Object.fromEntries((publications.weekday?.lines ?? []).map((r) => [r.id, r])),
+        streetLines: [...streetLines],
+        prefs,
+      }).filter((f) => f.kmPerYear > 0);
+      if (!facts.length) return null;
+      const energy = energyEngine.estimate(energyInputs(facts, prefs));
+      return energy instanceof Promise
+        ? energy.then((e) => ({ energy: e, energyLines: facts }))
+        : { energy, energyLines: facts };
+    },
+    [ownEnergyWanted, energyEngine, railway, view, publications, streetLines, prefs],
+    // Without the estimate the column stays "–".
+    () => undefined,
+  );
   const withEnergy = useMemo(() => (ownEnergy ? { ...tables, ...ownEnergy } : tables), [tables, ownEnergy]);
   const figures = useMemo(() => dayFigures(withEnergy, prefs, shares), [withEnergy, prefs, shares]);
   // Heating and air conditioning from the Tables tab's estimate, or else from the weekday timetables, so it is
@@ -454,16 +460,8 @@ export function CalendarRun({
         </button>
       )}
       {api && !canRun && <p className="text-sm text-slate-600">{t("calrun.viewer")}</p>}
-      {status && (
-        <p role="status" className="text-sm text-slate-600">
-          {status}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="text-sm text-red-800">
-          {error}
-        </p>
-      )}
+      <ConsoleLine kind="system" source={t("tab.simulator")} text={status} />
+      <ConsoleLine kind="error" source={t("tab.simulator")} text={error} />
       {cannotRun.length > 0 && (
         <ul data-testid="cannot-run" className="list-disc ps-5 text-sm text-amber-900">
           {cannotRun.map((n, i) => (
@@ -657,12 +655,7 @@ function RunView({ run }: { run: CalendarRunDetail }) {
       </td>
     );
   };
-  if (run.error)
-    return (
-      <p role="alert" className="text-sm text-red-800">
-        {run.error}
-      </p>
-    );
+  if (run.error) return <ConsoleLine kind="error" source={t("tab.simulator")} text={run.error} />;
   if (!r)
     return (
       <p role="status" className="text-sm text-slate-600">
