@@ -36,7 +36,7 @@ export const guideFr: Guide = [
     title: "La carte",
     body: [
       "Faites glisser pour déplacer, faites défiler ou pincez pour zoomer, et glissez avec le clic droit ou à deux doigts pour tourner et incliner. La zone de **recherche** trouve une ville, une rue, une station ou une adresse.",
-      "Le bouton **Couches** bascule entre les cartes de rues et l’imagerie aérienne, et affiche ou masque les couches du projet. Sous **Toujours afficher**, vous pouvez garder les lignes, les voies, les gares, les arrêts, les aménagements de rues et les régions du projet sur chaque onglet de carte.",
+      "Le bouton **Couches** liste toutes les couches que la carte peut afficher : les voies, gares, lignes de service, arrêts de bus, dépôts, configurations de rues et régions du projet, les couches de l’outil ouvert, les couches d’aide (bâtiments proches du réseau, rues utilisées par les lignes) et l’imagerie. La couche du haut est dessinée au-dessus : faites glisser une couche par sa poignée pour changer l’ordre, activez-la ou désactivez-la, et ouvrez ses réglages pour son opacité (et, pour l’imagerie, un mode de fusion comme Produit pour l’ombrage du relief). En dessous, le groupe des fonds de carte fonctionne de la même façon, toujours sous les couches : la carte OpenFreeMap (son style se choisit dans ses réglages), ses noms de lieux et de rues, et chaque imagerie aérienne ou satellite. Activez-en autant que nécessaire et triez-les, par exemple l’imagerie aérienne sous la carte avec les noms par-dessus.",
     ],
   },
   {

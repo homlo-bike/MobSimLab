@@ -36,7 +36,7 @@ export const guidePt: Guide = [
     title: "O mapa",
     body: [
       "Arraste para mover, role ou faça o gesto de pinça para aproximar, e arraste com o botão direito ou com dois dedos para girar e inclinar. A caixa de **busca** encontra uma cidade, rua, estação ou endereço.",
-      "O botão **Camadas** alterna entre mapas de ruas e imagens aéreas e mostra ou oculta as camadas do projeto. Em **Mostrar sempre** você pode manter as linhas, vias, estações, paradas, arranjos de ruas e regiões do projeto em todas as abas com mapa.",
+      "O botão **Camadas** lista todas as camadas que o mapa pode mostrar: as vias, estações, linhas de serviço, paragens de autocarro, depósitos, configurações de ruas e regiões do projeto, as camadas da ferramenta aberta, camadas auxiliares (edifícios perto da rede, ruas usadas pelas linhas) e imagens. A camada de cima é desenhada por cima: arraste uma camada pela pega para mudar a ordem, ligue-a ou desligue-a e abra as suas definições para a opacidade (e, nas imagens, um modo de mistura como multiplicar para o relevo sombreado). Abaixo, o grupo dos mapas base funciona da mesma forma, sempre por baixo das camadas: o mapa OpenFreeMap (o seu estilo escolhe-se nas definições), os seus nomes de locais e ruas, e cada imagem aérea ou de satélite. Ligue as que precisar e ordene-as, por exemplo imagens aéreas sobre o mapa com os nomes por cima.",
     ],
   },
   {

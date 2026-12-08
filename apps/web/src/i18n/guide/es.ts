@@ -36,7 +36,7 @@ export const guideEs: Guide = [
     title: "El mapa",
     body: [
       "Arrastra para mover, desplázate o pellizca para acercar, y arrastra con el botón derecho o con dos dedos para girar e inclinar. El cuadro de **búsqueda** encuentra una ciudad, calle, estación o dirección.",
-      "El botón **Capas** cambia entre mapas de calles e imágenes aéreas y muestra u oculta las capas del proyecto. En **Mostrar siempre** puedes mantener las líneas, vías, estaciones, paradas, disposiciones de calles y regiones del proyecto en todas las pestañas con mapa.",
+      "El botón **Capas** enumera todas las capas que el mapa puede mostrar: las vías, estaciones, líneas de servicio, paradas de autobús, cocheras, configuraciones de calles y regiones del proyecto, las capas de la herramienta abierta, capas de ayuda (edificios cerca de la red, calles usadas por las líneas) e imágenes. La capa superior se dibuja encima: arrastre una capa por su asa para cambiar el orden, actívela o desactívela y abra sus ajustes para su opacidad (y, en las imágenes, un modo de fusión como multiplicar para el sombreado del relieve). Debajo, el grupo de mapas base funciona igual, siempre por debajo de las capas: el mapa de OpenFreeMap (su estilo se elige en sus ajustes), sus nombres de lugares y calles, y cada imagen aérea o de satélite. Active las que necesite y ordénelas, por ejemplo imágenes aéreas sobre el mapa con los nombres encima.",
     ],
   },
   {

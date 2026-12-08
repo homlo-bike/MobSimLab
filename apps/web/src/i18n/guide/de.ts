@@ -36,7 +36,7 @@ export const guideDe: Guide = [
     title: "Die Karte",
     body: [
       "Ziehen verschiebt die Karte, Scrollen oder Zusammenziehen zoomt, und Ziehen mit der rechten Maustaste oder mit zwei Fingern dreht und neigt sie. Das **Suchfeld** findet eine Stadt, Straße, Station oder Adresse.",
-      "Die Schaltfläche **Ebenen** wechselt zwischen Straßenkarten und Luftbildern und blendet die Ebenen des Projekts ein oder aus. Unter **Immer zeigen** können Sie die Linien, Gleise, Stationen, Haltestellen, Straßenaufteilungen und Gebiete des Projekts auf jedem Karten-Tab sichtbar halten.",
+      "Die Schaltfläche **Ebenen** listet jede Ebene auf, die die Karte zeigen kann: Gleise, Stationen, Linien, Haltestellen, Depots, Straßenaufteilungen und Gebiete des Projekts, die Ebenen des geöffneten Werkzeugs, Hilfsebenen (Gebäude in der Nähe des Netzes, von Linien genutzte Straßen) und Bilder. Die oberste Ebene wird zuoberst gezeichnet: Ziehen Sie eine Ebene am Griff, um die Reihenfolge zu ändern, schalten Sie sie ein oder aus und öffnen Sie ihre Einstellungen für die Deckkraft (und bei Bildern einen Mischmodus wie Multiplizieren für die Geländeschummerung). Darunter funktioniert die Gruppe der Grundkarten genauso, immer unter den Ebenen: die OpenFreeMap-Karte (ihr Stil wird in den Einstellungen gewählt), ihre Orts- und Straßennamen sowie jedes Luft- oder Satellitenbild. Schalten Sie so viele ein, wie Sie brauchen, und sortieren Sie sie, zum Beispiel Luftbilder über der Karte mit den Namen darüber.",
     ],
   },
   {
