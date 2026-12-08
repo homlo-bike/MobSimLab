@@ -279,6 +279,7 @@ mod tests {
             width_m: 3.55,
             aisle_in: None,
             aisle_out: None,
+            dead_end: None,
             slots: (0..n)
                 .map(|k| Slot {
                     id: format!("{id}-s{}", k + 1),

@@ -112,7 +112,7 @@
     },
     "lane": {
       "type": "object",
-      "description": "A drive-through lane: vehicles come in at `entry` and leave at `exit`, first in first out. `slots` are listed from the exit end.",
+      "description": "A lane of slots; parked vehicles face from `entry` to `exit`. A drive-through lane is entered at `entry` and left at `exit`, first in first out; a dead-end lane (`dead_end`) is open at one end only, where vehicles reverse. `slots` are listed from the exit end.",
       "required": ["id", "zone", "kind", "entry", "exit", "width_m", "slots"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
@@ -129,7 +129,11 @@
           "type": ["string", "null"],
           "description": "Aisle the lane is left into; null: the nearest."
         },
-        "slots": { "type": "array", "items": { "$ref": "#/$defs/slot" }, "minItems": 1 }
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/slot" }, "minItems": 1 },
+        "dead_end": {
+          "enum": ["back_in", "back_out", null],
+          "description": "Closed at one end: back_in is open at the exit (vehicles back in from aisle_out and drive out forwards), back_out at the entry (vehicles drive in from aisle_in and back out); absent or null: drive-through."
+        }
       }
     },
     "aisle": {

@@ -24,7 +24,10 @@ paths inside, nothing the simulation could park a vehicle in. The product owner 
    (centreline, width, one or two way). The layout is generated, then edited by the planner (move, copy, resize,
    chargers, remove), and saved as it is.
 2. **Lanes are drive-through** (first in, first out): a vehicle enters at the back and leaves at the front, never
-   reversing. Straight (90°) bays have two-way aisles; angled bays (60°, 45°) have one-way aisles. Each zone
+   reversing. Amended for #292: a lane can instead be a **dead end**, open at one end only, where each lane
+   says whether vehicles back in and drive out, or drive in and back out. The swept-path check sweeps the
+   reverse move as the forward drive through the same poses at the open end. The auto layout closes a lane at
+   the end where no aisle fits, and keeps such lanes only where they block no drive from the gates. Straight (90°) bays have two-way aisles; angled bays (60°, 45°) have one-way aisles. Each zone
    has its own angle, vehicles per lane (automatic: the project value `depot.vehicles_per_lane` or fewer,
    whichever holds most) and design vehicle (default: the longest of the lines using the depot).
 3. **Layout engine in Rust** (`crates/depot-layout`, WebAssembly `depot-layout-wasm`, Python

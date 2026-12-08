@@ -157,7 +157,8 @@ Generated layout is a set of persistent objects (slots, aisles) that users can e
 
 Built (ADR-0043): a depot is shared by every street line whose mode it takes and whose vehicle fits a slot;
 road depots take bus, BRT, trolleybus and intercity bus (trams use track depots, §4.6). Lanes are
-drive-through (first in, first out); straight bays have two-way aisles, angled bays (60°, 45°) one-way aisles.
+drive-through (first in, first out), or dead ends where vehicles back in or back out (#292), which the network
+gives as a two-way lane edge to the closed end; straight bays have two-way aisles, angled bays (60°, 45°) one-way aisles.
 The Create tab's depot tool draws the depot and saves it as the drawing kind `depots`
 (`contracts/depot.schema.json`); `crates/depot-layout` lays it out, checks the swept path into and out of each
 lane, builds the driving network from the entrances to the exits, gives every vehicle of the lines a slot and

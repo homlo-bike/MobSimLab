@@ -43,6 +43,7 @@ fn depot(
             width_m: 3.5,
             aisle_in: None,
             aisle_out: None,
+            dead_end: None,
             slots: (0..per_lane)
                 .map(|s| Slot {
                     id: format!("{id}-l{l}-s{s}"),
