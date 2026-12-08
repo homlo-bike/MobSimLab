@@ -1,4 +1,5 @@
 import { STOP_RULES } from "../map/stopRules";
+import { snappedOr } from "../features/other-projects/snap";
 import { useEngineValue } from "../shell/useEngineValue";
 import { useZoomAtLeast } from "../map/useZoomAtLeast";
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
@@ -382,7 +383,13 @@ export function WaterRouteEditor({
               ...d.piers,
               shared
                 ? { name: shared.name, lonlat: shared.lonlat, berths: 1, gangways: 1 }
-                : { name: tNow("ferry.pier", { n: d.piers.length + 1 }), lonlat: p, berths: 1, gangways: 1 },
+                : {
+                    name: tNow("ferry.pier", { n: d.piers.length + 1 }),
+                    // Close to a stop or station of another project shown on the map: onto it.
+                    lonlat: snappedOr(map, p),
+                    berths: 1,
+                    gangways: 1,
+                  },
             ],
             calls: [...d.calls, { pier: d.piers.length, via: [] }],
           };

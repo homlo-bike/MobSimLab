@@ -20,6 +20,7 @@ import { resultsBn } from "./results/bn";
 import { consoleBn } from "./console/bn";
 import { pluginsBn } from "./plugins/bn";
 import { mapLayersBn } from "./map-layers/bn";
+import { otherProjectsBn } from "./other-projects/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
 import type { Messages } from "./en";
@@ -604,5 +605,6 @@ export const bn: Messages = {
   ...pluginsBn,
   ...streetPhotosBn,
   ...mapLayersBn,
+  ...otherProjectsBn,
   ...pluginAdminBn,
 };
