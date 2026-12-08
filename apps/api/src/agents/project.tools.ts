@@ -70,6 +70,8 @@ export const RESULT_TEXT: Record<ResultKind, string> = {
   "capacity-test": "the last capacity test run in the browser (Simulator tab)",
   "kept-answers":
     "the answers of the page's long calculations (railway built, timetables planned, schematic laid out)",
+  "test-archive":
+    "a summary of the system test of each network (lateness per line, planned trip times), for the appraisal's crowding and reliability against a base scenario",
 };
 
 /** Largest saved result unpacked for an agent, bytes of JSON text. */
