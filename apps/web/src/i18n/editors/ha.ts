@@ -51,6 +51,13 @@ export const editorsHa = {
   "rail.import.noLines": "Fayil ɗin ba shi da layi.",
   "rail.import.tooLarge":
     "Fayil ɗin ya yi girma sosai: a mafi yawa MB 50, layi 2,000 da wuraren kusurwa 20,000.",
+  "rail.export.title": "Musayar bayanai da kayan aikin injiniyan gine-gine da BIM",
+  "rail.export.landxml": "Fitar da LandXML",
+  "rail.export.ifc": "Fitar da IFC 4.3",
+  "rail.export.hint":
+    "Kowace hanyar dogo da hanyar tasha a matsayin tsari na madaidaitan layuka, clothoid da baka, tare da bayanin tsayinta daga tsawon ƙasa, a cikin yankin UTM na zanen.",
+  "rail.export.failed": "Ba a iya ƙirƙirar fayil ɗin ba: {error}",
+  "rail.export.noHeights": "An fitar ba tare da bayanin tsayi ba: tsawon ƙasa bai loda ba ({reason}).",
   "rail.accept.title": "Abubuwan da aka gano da za ku iya karɓa",
   "rail.accept.button": "Karɓa tare da dalili",
   "rail.accept.reason": "Dalili",
@@ -500,6 +507,19 @@ export const editorsHa = {
   "street.greenWire": "(kore: wayar sama)",
   "street.rulesNote":
     "Bas-bas ba sa juyawa U kuma ba sa ja baya; suna zagaya unguwa. Ana yi wa tasha hidima ne kawai daga ababen hawan da gefenta ke gefen ƙofarsu. Bayanan tituna © masu ba da gudummawa ga OpenStreetMap.",
+  "street.swept.show": "Nuna hanyoyin sharewa a kwanakwanai da tashoshi",
+  "street.swept.busy": "Ana lissafa hanyoyin sharewa…",
+  "street.swept.none": "Abin hawan yana wucewa ta kowace kwana da tasha.",
+  "street.swept.hint":
+    "Toka: wurin da jikin abin hawa ke sharewa. Ɗigogi ja: inda ya haye gefen titi, ya kusanci motocin da aka ajiye sosai ko ya shiga wani layi; an jera su a cikin bincike.",
+  "street.swept.failed": "Ba a iya lissafa hanyoyin sharewa ba: {error}",
+  "street.swept.check": "Hanyar sharewa {place}: {problems}",
+  "street.swept.atStop": "a tasha {name}",
+  "street.swept.atTurn": "a kwanar {degrees}°",
+  "street.swept.kerb": "ya haye gefen titi da {depth}",
+  "street.swept.parked": "ya shiga tazarar motocin da aka ajiye da {depth}",
+  "street.swept.oncoming": "ya shiga layin da ke zuwa da {depth}",
+  "street.swept.lane": "ya shiga wani layi da {depth}",
   "street.check.point": "Wuri {n}: {message}",
   "street.check.after": "Bayan wuri {n}: {message}",
   "street.check.depot": "Gareji: {message}",

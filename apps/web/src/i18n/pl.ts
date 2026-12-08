@@ -398,6 +398,7 @@ export const pl: Messages = {
   "prefs.demandStep.calibration": "Kalibracja",
   "prefs.demandAll": "Wszystkie kroki",
   "prefs.paramsTitle": "Wszystkie parametry",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Każda wartość z biblioteki założeń. Ustaw własną dla wszystkich środków transportu lub dla jednego; wartość dla jednego ma pierwszeństwo przed wartością dla wszystkich. Wartość biblioteki widać obok.",
   "prefs.paramsElsewhere":

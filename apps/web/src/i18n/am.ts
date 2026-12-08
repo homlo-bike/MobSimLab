@@ -387,6 +387,7 @@ export const am: Messages = {
   "prefs.demandStep.calibration": "ማስተካከያ",
   "prefs.demandAll": "ሁሉም ደረጃዎች",
   "prefs.paramsTitle": "ሁሉም መለኪያዎች",
+  "prefs.importTitle": "አስገባ",
   "prefs.paramsIntro":
     "የግምት ቤተ-መጻሕፍት እያንዳንዱ እሴት። ለሁሉም ዘዴዎች ወይም ለአንድ ዘዴ የራስዎን እሴት ያስቀምጡ፤ የአንድ ዘዴ እሴት ከሁሉም ዘዴዎች እሴት ይቀድማል። የቤተ-መጻሕፍቱ እሴት ከጎኑ ይቆያል።",
   "prefs.paramsElsewhere":

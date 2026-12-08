@@ -24,7 +24,8 @@ export type EditCall =
   | { method: "topology" | "missing_terrain_tiles" | "clear_streets" | "clear_rails"; args: [] }
   | { method: "add_street_tile" | "add_rail_tile"; args: [xml: string] }
   | { method: "set_street_setups" | "set_values" | "set_switch_choice"; args: [json: string] }
-  | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] };
+  | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
+  | { method: "export_alignments"; args: [format: string, project: string, fileName: string, stamp: string] };
 
 /** A build's answer: the view's JSON text without its layers, and what changed in the layers. */
 export interface BuildAnswer {
@@ -94,6 +95,9 @@ function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" }>): str
     case "add_terrain_tile":
       d.add_terrain_tile(...call.args);
       return "";
+    case "export_alignments":
+      // The file's text, not JSON.
+      return d.export_alignments(...call.args);
   }
 }
 

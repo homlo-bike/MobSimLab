@@ -52,4 +52,30 @@ impl StreetGeometry {
         let g = street_geometry::build(&self.data, &setups, side).map_err(|e| JsError::new(&e))?;
         serde_json::to_string(&g).map_err(|e| JsError::new(&e.to_string()))
     }
+
+    /// Purpose: the swept path of a street line's vehicle at its turns and stops, checked against the
+    /// lanes of the streets loaded (#292).
+    /// Inputs: the street setups and driving side as for [`StreetGeometry::build`]; the line as JSON
+    /// (`street_geometry::swept::SweptInput`: vehicle, turning circle and clearance to use, each leg's
+    /// route in its lane, the stops).
+    /// Output: `street_geometry::swept::SweptOutput` as JSON.
+    pub fn swept_paths(
+        &self,
+        setups_json: &str,
+        driving_side: &str,
+        input_json: &str,
+    ) -> Result<String, JsError> {
+        let setups: Vec<StreetSetup> =
+            serde_json::from_str(setups_json).map_err(|e| JsError::new(&e.to_string()))?;
+        let input: street_geometry::swept::SweptInput =
+            serde_json::from_str(input_json).map_err(|e| JsError::new(&e.to_string()))?;
+        let side = match driving_side {
+            "right" => Some(DrivingSide::Right),
+            "left" => Some(DrivingSide::Left),
+            _ => None,
+        };
+        let g = street_geometry::build(&self.data, &setups, side).map_err(|e| JsError::new(&e))?;
+        let out = street_geometry::swept::swept_paths(&g, &input);
+        serde_json::to_string(&out).map_err(|e| JsError::new(&e.to_string()))
+    }
 }
