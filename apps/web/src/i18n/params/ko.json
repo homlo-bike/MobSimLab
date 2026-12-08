@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "교차로 보고서: 버스 또는 트램 한 대의 승용차 환산",
     "road.junction_allway_headway_s": "교차로 보고서: 전방향 정지 교차로에서 한 차로를 떠나는 두 차량의 간격",
     "appraisal.confidence.high_below": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값보다 작으면 높음",
-    "appraisal.confidence.low_from": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값 이상이면 낮음"
+    "appraisal.confidence.low_from": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값 이상이면 낮음",
+    "appraisal.crowding.count": "기준 시나리오 대비 혼잡 편익: 1 포함, 0 제외",
+    "appraisal.reliability.count": "기준 시나리오 대비 정시성 편익: 1 포함, 0 제외",
+    "appraisal.reliability.ratio": "신뢰성 비율: 지연 표준편차의 가치를 평균 지연의 가치로 나눈 값",
+    "appraisal.reliability.lateness_factor": "평균 지연 1분의 가치(차내 시간 분 단위)"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

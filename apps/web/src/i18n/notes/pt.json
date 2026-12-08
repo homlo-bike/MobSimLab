@@ -353,7 +353,9 @@
     "26f0b2fe": "avaliação: quem ganha",
     "29dab964": "alocação de transporte público: lotação",
     "08129c5c": "teste do sistema: linhas de rua que se encontram em paradas compartilhadas",
-    "04549c99": "avaliação: níveis de confiança"
+    "04549c99": "avaliação: níveis de confiança",
+    "d70e623e": "avaliação: benefício de lotação",
+    "8947db2d": "avaliação: benefício de confiabilidade"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1281,6 +1283,11 @@
     "02bc3802": "O HCM conta um veículo pesado como 2 carros (1 mais o ajuste de 1,0) para a capacidade; ônibus articulados longos ocupam mais. Volumes e v/c contam cada veículo de linha com este valor.",
     "a9ad6629": "HCM, parada obrigatória em todas as direções: intervalos de saída de cerca de 4 s com todas as aproximações carregadas, 3,2 s sem tráfego em conflito. O relatório considera um carro por este intervalo e faixa, uma simplificação do capítulo 21.",
     "b26f1abe": "Nenhum guia fixa um limite. Um resultado cuja incerteza se apoia em menos de um terço em valores que ninguém verificou se baseia sobretudo nos seus dados e em fontes lidas; ajuste a parcela à sua revisão.",
-    "7f9beb2c": "Nenhum guia fixa um limite. Quando a maior parte da incerteza de um resultado se apoia em valores padrão não verificados, o resultado diz mais sobre esses valores do que sobre o projeto; ajuste a parcela à sua revisão."
+    "7f9beb2c": "Nenhum guia fixa um limite. Quando a maior parte da incerteza de um resultado se apoia em valores padrão não verificados, o resultado diz mais sobre esses valores do que sobre o projeto; ajuste a parcela à sua revisão.",
+    "e46c67bd": "Um minuto a bordo pesa mais quando o veículo está lotado. A unidade TAG A5.3 (3.2.3, 3.2.4 e tabela 5) conta o alívio da lotação como benefício de qualidade da viagem, com a regra da metade. Os pesos por fator de carga são os do modelo de demanda (valores demand.transit.crowding), para que avaliação e alocação concordem. Contado só em relação a um cenário base com teste do sistema; sua escolha – fixa na simulação de Monte Carlo.",
+    "badc1fdb": "Os passageiros valorizam um serviço com que podem contar. A unidade TAG A1.3 (seção 6.5) valoriza a dispersão dos atrasos no transporte público. Contado só em relação a um cenário base com teste do sistema; sua escolha – fixa na simulação de Monte Carlo.",
+    "9187430c": "A unidade TAG A1.3 (6.5.3) recomenda 1,4 para todos os motivos e todos os modos de transporte público. O TAG não dá intervalo; o baixo e o alto são a margem do MobSimLab, cerca de um terço para cada lado.",
+    "b753537e": "Unidade TAG A1.3 (6.5.5): para transporte público que não seja trem, sem dados melhores, o valor do tempo de espera (2,0) com acréscimo de 20 %, 2,4. O baixo é só o valor do tempo de espera e o alto o 2,5 do transporte público (6.5.3); o intervalo é do MobSimLab.",
+    "d05ece7d": "Unidade TAG A1.3 (6.5.3), segundo o Passenger Demand Forecasting Handbook: o atraso médio vale 2,5 vezes o tempo a bordo. Os fatores próprios do manual por tipo de fluxo não são públicos; o baixo e o alto são a margem do MobSimLab, meio minuto para cada lado."
   }
 }

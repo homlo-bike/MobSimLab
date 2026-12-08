@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "የመገናኛ ሪፖርት፦ አንድ አውቶቡስ ወይም ትራም ስንት መኪኖችን ይተካል",
     "road.junction_allway_headway_s": "የመገናኛ ሪፖርት፦ በሁሉም አቅጣጫ ማቆሚያ መገናኛ ከአንድ መስመር በሚወጡ ሁለት መኪኖች መካከል ያለው ጊዜ",
     "appraisal.confidence.high_below": "የእምነት ደረጃ፦ ከውጤቱ ከዚህ ድርሻ ያነሰው ባልተፈተሹ እሴቶች ላይ ሲመሠረት ከፍተኛ",
-    "appraisal.confidence.low_from": "የእምነት ደረጃ፦ ከውጤቱ ቢያንስ ይህ ድርሻ ባልተፈተሹ እሴቶች ላይ ሲመሠረት ዝቅተኛ"
+    "appraisal.confidence.low_from": "የእምነት ደረጃ፦ ከውጤቱ ቢያንስ ይህ ድርሻ ባልተፈተሹ እሴቶች ላይ ሲመሠረት ዝቅተኛ",
+    "appraisal.crowding.count": "ከመነሻ ሁኔታ ጋር ሲነጻጸር የመጨናነቅ ጥቅም፦ 1 ይቆጠራል፣ 0 አይቆጠርም",
+    "appraisal.reliability.count": "ከመነሻ ሁኔታ ጋር ሲነጻጸር የአስተማማኝነት ጥቅም፦ 1 ይቆጠራል፣ 0 አይቆጠርም",
+    "appraisal.reliability.ratio": "የአስተማማኝነት ጥምርታ፦ የመዘግየት መደበኛ ልዩነት ዋጋ ለአማካይ መዘግየት ዋጋ",
+    "appraisal.reliability.lateness_factor": "የአንድ ደቂቃ አማካይ መዘግየት ዋጋ፣ በጉዞ ጊዜ ደቂቃዎች"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

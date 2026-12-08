@@ -76,6 +76,14 @@ export interface Point {
   knock_on_s: number;
   disturbed_punctuality: number;
   residual_delay_s: number;
+  /**
+   * Mean and standard deviation of lateness in the stability test, s (early counts as on time), for the
+   * reliability benefit (#304). Absent in runs saved before they were kept.
+   */
+  mean_lateness_s?: number;
+  sd_lateness_s?: number;
+  /** Mean planned time of a trip in the period, first departure to last arrival, s (crowding, #304). */
+  run_s?: number;
   stable: boolean;
   problems: string[];
   /** The same as messages, to show in the app language (runs saved earlier have none). */

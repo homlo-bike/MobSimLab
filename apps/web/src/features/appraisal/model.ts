@@ -69,6 +69,8 @@ export const POLICY = new Set([
   "appraisal.contingency.p50.pre_tender",
   "appraisal.contingency.p90.pre_tender",
   "appraisal.health.count",
+  "appraisal.crowding.count",
+  "appraisal.reliability.count",
 ]);
 
 /**
@@ -235,6 +237,56 @@ export const HEAT_MINUTES_WEEK = 168;
 /** Fuel duty per litre and a car's fuel per km, for the fuel tax the government loses (#305). */
 export const FUEL_DUTY = "appraisal.fuel_tax.duty";
 export const FUEL_PER_KM = "appraisal.fuel_tax.litres_per_km";
+
+/** The project settings for the crowding and reliability benefits against the base scenario (#304). */
+export const CROWDING_COUNT = "appraisal.crowding.count";
+export const RELIABILITY_COUNT = "appraisal.reliability.count";
+
+/** The values of the reliability benefit (TAG A1.3, 6.5). */
+export const RELIABILITY = {
+  ratio: "appraisal.reliability.ratio",
+  lateness: "appraisal.reliability.lateness_factor",
+} as const;
+
+/** The demand model's weight of a minute on board by load factor, which the crowding benefit shares. */
+export const CROWDING_CURVE = {
+  start: "demand.transit.crowding.start_load_factor",
+  full: "demand.transit.crowding.full_multiplier",
+  max: "demand.transit.crowding.max_multiplier",
+} as const;
+
+/**
+ * Purpose: the weight of a minute on board at a load factor (riders over places), as the demand model weighs
+ * it (worker `demand/transit.py` `crowding_weight`): 1 up to the start load factor, a straight line to the
+ * full weight at a load factor of 1, at most the highest weight.
+ */
+export function crowdingWeight(loadFactor: number, start: number, full: number, max: number): number {
+  const s = Math.min(start, 0.99);
+  const top = Math.max(1, max);
+  if (!(loadFactor > s)) return 1;
+  return Math.min(top, Math.max(1, 1 + ((full - 1) * (loadFactor - s)) / (1 - s)));
+}
+
+/** A line's system test in one design, as the crowding and reliability benefits see it (#304). */
+export interface LineTest {
+  /** Boardings in the tested period. */
+  boardings: number;
+  /** Standard deviation of lateness in the tested period, s (TAG A1.3, 6.5). */
+  sdLateS: number;
+  /** For each link and hour of the period: the riders' hours on board, and riders over places. */
+  links: [number, number][];
+}
+
+/**
+ * Purpose: the extra hours on board a rider feels from crowding in a test, on average: the riders' hours on
+ * each link and hour times the weight above 1, over the boardings. 0 without boardings.
+ */
+export function crowdHoursPerRider(t: LineTest, start: number, full: number, max: number): number {
+  if (!(t.boardings > 0)) return 0;
+  let extra = 0;
+  for (const [hours, lf] of t.links) extra += hours * (crowdingWeight(lf, start, full, max) - 1);
+  return extra / t.boardings;
+}
 
 /** US GDP deflator, 2023 over 2021 (BEA, 2017 = 100: 122.4 and 110.2): 2021 international $ to 2023. */
 export const PPP_2021_TO_2023 = 1.111;
@@ -482,6 +534,11 @@ export interface AppraisalLine {
    * and from the stops (#305); absent or null: a run from before the health benefit.
    */
   carWalk?: { trips: number; minutes: number } | null;
+  /**
+   * The line's system test in this design and in the base scenario, and the value of time an hour (#304), for
+   * the crowding and reliability benefits; absent or null: no base scenario, or the line is not in both tests.
+   */
+  vsBase?: { scheme: LineTest; base: LineTest; votHour: number } | null;
   /** Weekday equivalents a year. */
   days: number;
   /** Yearly change in ridership (fare revenue table). */
@@ -505,6 +562,12 @@ export interface AppraisalInput {
   perUsd?: number;
   /** The country's income and grid (absent: European values unscaled, the library's grid). */
   country?: CountryFacts | null;
+  /**
+   * Why no line has a comparison with the base scenario for crowding and reliability (#304): `none` no base
+   * scenario picked, `noTest` no system test of it or of this design, `period` the two tests cover different
+   * periods, `noLines` no line in both, `noVot` no value of time (no demand run); absent: compared.
+   */
+  base?: "none" | "noTest" | "period" | "noLines" | "noVot" | null;
 }
 
 /**
@@ -746,6 +809,9 @@ export interface Present {
   carbonCar: number;
   /** The health benefit of walking to public transport (#305): 0 when it is left out. */
   health: number;
+  /** Less crowding and a more reliable service than in the base scenario (#304): 0 without one or left out. */
+  crowding: number;
+  reliability: number;
   /**
    * The fuel tax the government loses on the car-km saved (#305): a transfer, so not in the ENPV; a cost to
    * the public budget in the ratio to the net cost to government.
@@ -835,6 +901,9 @@ export interface CashYear {
   /** Health benefit of walking to public transport (#305) and fuel tax lost on the car-km saved (a transfer). */
   health: number;
   fuelTax: number;
+  /** Crowding and reliability against the base scenario (#304). */
+  crowding: number;
+  reliability: number;
   /** Climate value of the vehicle-km saved, cost of the service's and of construction's emissions (positive). */
   carbonCar: number;
   carbonService: number;
@@ -948,6 +1017,8 @@ export function cashFlow(
       external: 0,
       health: 0,
       fuelTax: 0,
+      crowding: 0,
+      reliability: 0,
       carbonCar: 0,
       carbonService: 0,
       carbonBuild: 0,
@@ -1030,6 +1101,18 @@ export function cashFlow(
   const countHealth = pick(HEALTH_COUNT, paramValue(HEALTH_COUNT, "*", prefs)) >= 0.5;
   const vsl = countHealth
     ? Math.max(0, pick(HEALTH.vsl, paramValue(HEALTH.vsl, "*", prefs))) * vslFactor(pick, input)
+    : 0;
+  // Crowding and reliability against the base scenario (#304): the demand model's crowding weights, and the
+  // spread of lateness at the reliability ratio times the lateness factor (TAG A1.3, 6.5).
+  const countCrowd = pick(CROWDING_COUNT, paramValue(CROWDING_COUNT, "*", prefs)) >= 0.5;
+  const countRel = pick(RELIABILITY_COUNT, paramValue(RELIABILITY_COUNT, "*", prefs)) >= 0.5;
+  const curve = countCrowd
+    ? ([CROWDING_CURVE.start, CROWDING_CURVE.full, CROWDING_CURVE.max].map((k) =>
+        pick(k, paramValue(k, "*", prefs)),
+      ) as [number, number, number])
+    : null;
+  const ratio = countRel
+    ? Math.max(0, pick(RELIABILITY.ratio, paramValue(RELIABILITY.ratio, "*", prefs)))
     : 0;
   // Fuel tax lost a car-km (a transfer): duty per litre × litres per km, in the project's currency.
   const dutyPerKm =
@@ -1140,6 +1223,26 @@ export function cashFlow(
       vsl > 0 && walk
         ? (deathsPrevented(walk.trips, walk.minutes, l.days, pick, input) * vsl * input.perIntl) / l.days
         : 0;
+    // Crowding and reliability a weekday, by the rule of a half (TAG A5.3, 3.2.4): the change a rider feels
+    // times the mean of the riders in the two designs, at the value of time.
+    let crowdDay = 0;
+    let relDay = 0;
+    const vb = l.vsBase;
+    if (vb) {
+      const riders = (vb.base.boardings + vb.scheme.boardings) / 2;
+      if (curve)
+        crowdDay =
+          (crowdHoursPerRider(vb.base, ...curve) - crowdHoursPerRider(vb.scheme, ...curve)) *
+          riders *
+          vb.votHour;
+      if (ratio > 0) {
+        const factor = Math.max(
+          0,
+          pick(RELIABILITY.lateness, paramValue(RELIABILITY.lateness, l.mode, prefs)),
+        );
+        relDay = ((ratio * factor * (vb.base.sdLateS - vb.scheme.sdLateS)) / 3600) * riders * vb.votHour;
+      }
+    }
     for (let k = 1; k <= tl.period; k++) {
       const y = years[build + k - 1]!;
       const grow = (1 + l.growth + more) ** (k - 1);
@@ -1155,6 +1258,8 @@ export function cashFlow(
         y.user += saved * riders.votHour * scale * (1 + vot) ** (k - 1);
       } else if (l.userDay !== null) y.user += l.userDay * scale * (1 + vot) ** (k - 1);
       y.health += healthDay * scale;
+      y.crowding += crowdDay * scale * (1 + vot) ** (k - 1);
+      y.reliability += relDay * scale * (1 + vot) ** (k - 1);
       if (riders) {
         const personKm = riders.personKm * scale;
         y.external += personKm * perPersonKm!.ext * input.perIntl;
@@ -1224,6 +1329,8 @@ export function present(
   const carbonBuild = pv((y) => y.carbonBuild, rs);
   const carbon = carbonCar - carbonService - carbonBuild;
   const health = pv((y) => y.health, rs);
+  const crowding = pv((y) => y.crowding, rs);
+  const reliability = pv((y) => y.reliability, rs);
   const fuelTax = pv((y) => y.fuelTax, rs);
   const gdp = pv((y) => y.gdp, rs);
   const labCap = dw ? pv((y) => y.labourCapital, rs) : 0;
@@ -1235,7 +1342,7 @@ export function present(
   const shadow = cf * pv((y) => y.shadow, rs);
   const capitalFin = pv((y) => y.construction + y.renewals - y.residual - y.uplift, rs);
   const operatingFin = pv((y) => y.operating, rs);
-  const benefits = user + fares + external + health + carbon + gdp;
+  const benefits = user + fares + external + health + crowding + reliability + carbon + gdp;
   const costs = capital + operating + shadow;
   const econ = years.map(
     (y) =>
@@ -1243,6 +1350,8 @@ export function present(
       y.fares +
       y.external +
       y.health +
+      y.crowding +
+      y.reliability +
       y.carbonCar -
       y.carbonService -
       y.carbonBuild +
@@ -1264,6 +1373,8 @@ export function present(
     fares,
     external,
     health,
+    crowding,
+    reliability,
     fuelTax,
     carbonCar,
     carbonService,
@@ -1524,7 +1635,24 @@ function tornadoNames(
     if ((key.startsWith("appraisal.external.") || key === "appraisal.vot_growth") && !withDemand) continue;
     // Only the carbon value set the project uses enters the result; the settings are not estimates.
     if (key.startsWith("appraisal.carbon.") && !carbonKeys.has(key)) continue;
-    if (key === BUILD_CARBON || key === CARBON_SET || key === TIME_METHOD || key === HEALTH_COUNT) continue;
+    if (
+      key === BUILD_CARBON ||
+      key === CARBON_SET ||
+      key === TIME_METHOD ||
+      key === HEALTH_COUNT ||
+      key === CROWDING_COUNT ||
+      key === RELIABILITY_COUNT
+    )
+      continue;
+    // Crowding and reliability need a base scenario with a system test (#304), and their switch on.
+    const vsBase = lines.some((l) => l.vsBase);
+    if (
+      (key.startsWith("demand.transit.crowding.") &&
+        (!vsBase || paramValue(CROWDING_COUNT, "*", prefs)[1] < 0.5)) ||
+      (key.startsWith("appraisal.reliability.") &&
+        (!vsBase || paramValue(RELIABILITY_COUNT, "*", prefs)[1] < 0.5))
+    )
+      continue;
     // The health benefit needs a demand run; the fuel tax is a transfer and does not move the ENPV.
     if (key.startsWith("appraisal.health.") && !withDemand) continue;
     if (key.startsWith("appraisal.fuel_tax.")) continue;
@@ -1710,8 +1838,8 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     sw("opex", "Operating cost", r.operating, true),
     sw(
       "demand",
-      "Ridership: users' benefit, fares, health and vehicle-km saved",
-      r.user + r.fares + r.external + r.health + r.carbonCar,
+      "Ridership: users' benefit, fares, health, crowding, reliability and vehicle-km saved",
+      r.user + r.fares + r.external + r.health + r.crowding + r.reliability + r.carbonCar,
       false,
     ),
     ...(withDemand ? [sw("user", "Users' benefit (value of time)", r.user, false)] : []),
@@ -1788,6 +1916,8 @@ export interface OwnCriterion {
 /** The appraisal's saved settings (drawing kind `appraisal`); the values are in Project preferences. */
 export interface AppraisalDoc {
   criteria?: OwnCriterion[];
+  /** The saved scenario the crowding and reliability benefits compare this design with (#304). */
+  base?: string | null;
 }
 
 /** The built-in criteria, scored from the model outputs. */
@@ -2005,6 +2135,16 @@ export function appraisalSettingGroups(
     {
       title: "apr.group.health",
       keys: [HEALTH_COUNT, ...Object.values(HEALTH), FUEL_DUTY, FUEL_PER_KM],
+    },
+    {
+      title: "apr.group.crowdRel",
+      keys: [
+        CROWDING_COUNT,
+        ...Object.values(CROWDING_CURVE),
+        RELIABILITY_COUNT,
+        RELIABILITY.ratio,
+        RELIABILITY.lateness,
+      ],
     },
     {
       title: "apr.group.confidence",

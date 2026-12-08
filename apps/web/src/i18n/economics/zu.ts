@@ -822,6 +822,32 @@ export const economicsZu = {
   "apr.group.health": "Impilo ngokuhamba ngezinyawo nentela kaphethiloli elahlekile",
   "apr.choice.health.0": "Ayibalwa",
   "apr.choice.health.1": "Iyabalwa",
+  "apr.item.crowding": "Ukuminyana okuncane",
+  "apr.item.reliability": "Ukuthembeka",
+  "apr.bd.crowding":
+    "Ukuminyana: isikhathi ngaphakathi emotweni esilinganiswe ngokugcwala kwezimoto, uma kuqhathaniswa nesimo sesisekelo",
+  "apr.bd.crowdingOff": "Ukuminyana: akubalwa (okuncamelayo kwephrojekthi)",
+  "apr.bd.reliability":
+    "Ukuthembeka: ukusabalala kokubambezeleka, uma kuqhathaniswa nesimo sesisekelo (TAG A1.3)",
+  "apr.bd.reliabilityOff": "Ukuthembeka: akubalwa (okuncamelayo kwephrojekthi)",
+  "apr.col.crowding": "Ukuminyana",
+  "apr.col.reliability": "Ukuthembeka",
+  "apr.group.crowdRel": "Ukuminyana nokuthembeka uma kuqhathaniswa nesimo sesisekelo",
+  "apr.base.pick": "Isimo sesisekelo:",
+  "apr.base.noneOption": "Lutho",
+  "apr.base.none": "akunalutho: asikhethwanga isimo sesisekelo",
+  "apr.base.noTest": "akunalutho: qhuba ukuhlolwa kwesistimu esimweni sesisekelo nakulo mklamo",
+  "apr.base.period": "akunalutho: ukuhlolwa kwesistimu okubili kuhlanganisa izikhathi ezahlukene",
+  "apr.base.noLines": "akunalutho: awukho umzila osekuhlolweni kwesistimu kokubili",
+  "apr.base.noVot":
+    "akunalutho: kudingeka ukuqhutshwa kwemodeli yesidingo ukuze kutholakale inani lesikhathi",
+  "apr.base.compared": "Kuqhathaniswe nokuhlolwa kwesistimu kokugcina kwesimo sesisekelo.",
+  "apr.base.how":
+    "Umzila ngamunye uqhathaniswa nomzila ofanayo esimweni esigciniwe, esikhathini esihlanganiswa ukuhlolwa kwesistimu, ngomthetho wengxenye. Ukuhlolwa kwesistimu kugcina imiphumela yako kumklamo ngamunye okuqhutshwe kuwo.",
+  "apr.choice.crowding.0": "Ayibalwa",
+  "apr.choice.crowding.1": "Iyabalwa",
+  "apr.choice.reliability.0": "Ayibalwa",
+  "apr.choice.reliability.1": "Iyabalwa",
   "apr.gains.title": "Ubani ozuzayo",
   "apr.gains.note":
     "Inzuzo yabasebenzisi evela ekubaleni kwesidingo ngokweholo lendawo lapho uhambo luqala khona (ekhaya, kuhambo olusuka ekhaya). Iholo lendawo yi-GDP ngomuntu ngamunye wesifunda esiyizungezile, esibekwe kuthebhu ye-GIS, uma kuqhathaniswa neyezwe: isilinganiso sokukhiqizwa kwabo bonke, hhayi iholo lomndeni elivela ezinhlolovweni.",

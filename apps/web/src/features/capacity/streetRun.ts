@@ -71,6 +71,13 @@ export interface StreetLineResult {
   mean_delay_s: number;
   /** 95th percentile of the delay of stop departures in the period, s. */
   p95_delay_s: number;
+  /**
+   * Mean and standard deviation of the lateness of stop departures in the period over every run, s: the delay
+   * with early departures as on time (TAG unit A1.3, 6.5.6), for the reliability benefit (#304). Absent in
+   * results saved before they were kept.
+   */
+  mean_lateness_s?: number;
+  sd_lateness_s?: number;
   /** Average circuit time as run, s (with traffic, without waiting at the first stop). */
   run_cycle_s: number;
   /** Share of gaps between following vehicles shorter than half the planned gap (bunching). */
@@ -639,6 +646,9 @@ function lineResult(L: Prepared, runs: StreetTrip[][], p: StreetRunParams): Stre
   const sorted = [...delays].sort((a, b) => a - b);
   const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
   const res = mean(residual);
+  const late = delays.map((d) => Math.max(0, d));
+  const lateMean = mean(late);
+  const lateSd = Math.sqrt(Math.max(0, mean(late.map((x) => x * x)) - lateMean * lateMean));
   return {
     index,
     name: line.name,
@@ -652,6 +662,8 @@ function lineResult(L: Prepared, runs: StreetTrip[][], p: StreetRunParams): Stre
     punctuality: delays.length ? delays.filter((d) => d <= p.late_threshold_s).length / delays.length : 1,
     mean_delay_s: Math.max(0, mean(delays)),
     p95_delay_s: Math.max(0, sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] ?? 0),
+    mean_lateness_s: lateMean,
+    sd_lateness_s: lateSd,
     run_cycle_s: cycles ? cycleSum / cycles : cycle - firstStop,
     bunched_share: gaps ? bunched / gaps : 0,
     residual_delay_s: res,

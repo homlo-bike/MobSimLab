@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Raport skrzyżowań: ile samochodów liczy autobus lub tramwaj",
     "road.junction_allway_headway_s": "Raport skrzyżowań: odstęp między dwoma samochodami odjeżdżającymi z jednego pasa skrzyżowania ze stopem na wszystkich wlotach",
     "appraisal.confidence.high_below": "Wiarygodność: wysoka, gdy mniej niż ten udział wyniku opiera się na niesprawdzonych wartościach",
-    "appraisal.confidence.low_from": "Wiarygodność: niska, gdy co najmniej ten udział wyniku opiera się na niesprawdzonych wartościach"
+    "appraisal.confidence.low_from": "Wiarygodność: niska, gdy co najmniej ten udział wyniku opiera się na niesprawdzonych wartościach",
+    "appraisal.crowding.count": "Korzyść z mniejszego tłoku względem scenariusza bazowego: 1 liczona, 0 pominięta",
+    "appraisal.reliability.count": "Korzyść z niezawodności względem scenariusza bazowego: 1 liczona, 0 pominięta",
+    "appraisal.reliability.ratio": "Wskaźnik niezawodności: wartość odchylenia standardowego opóźnienia do wartości średniego opóźnienia",
+    "appraisal.reliability.lateness_factor": "Wartość minuty średniego opóźnienia, w minutach czasu w pojeździe"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

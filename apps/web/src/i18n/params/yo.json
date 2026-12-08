@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Ìròyìn oríta: iye ọkọ̀ ayọ́kẹ́lẹ́ tí bọ́ọ̀sì tàbí tram kan dọ́gba sí",
     "road.junction_allway_headway_s": "Ìròyìn oríta: àkókò láàrin ọkọ̀ méjì tí ń kúrò ní ọ̀nà kan ní oríta ìdúró gbogbo ẹ̀gbẹ́",
     "appraisal.confidence.high_below": "Ìpele ìgbẹ́kẹ̀lé: gíga nígbà tí ó kéré sí ìpín yìí ti àbájáde gbára lé iye tí a kò ṣàyẹ̀wò",
-    "appraisal.confidence.low_from": "Ìpele ìgbẹ́kẹ̀lé: kékeré nígbà tí ó kéré tán ìpín yìí ti àbájáde gbára lé iye tí a kò ṣàyẹ̀wò"
+    "appraisal.confidence.low_from": "Ìpele ìgbẹ́kẹ̀lé: kékeré nígbà tí ó kéré tán ìpín yìí ti àbájáde gbára lé iye tí a kò ṣàyẹ̀wò",
+    "appraisal.crowding.count": "Àǹfààní èrò tí ó dínkù ní ìfiwéra pẹ̀lú ìṣẹ̀lẹ̀ ìpìlẹ̀: 1 a kà á, 0 a kò kà á",
+    "appraisal.reliability.count": "Àǹfààní ìgbẹ́kẹ̀lé ní ìfiwéra pẹ̀lú ìṣẹ̀lẹ̀ ìpìlẹ̀: 1 a kà á, 0 a kò kà á",
+    "appraisal.reliability.ratio": "Ìpín ìgbẹ́kẹ̀lé: iye ìyàtọ̀ ìwọ̀n ìpẹ́ lórí iye ìpẹ́ àròpín",
+    "appraisal.reliability.lateness_factor": "Iye ìṣẹ́jú kan ti ìpẹ́ àròpín, ní ìṣẹ́jú àkókò nínú ọkọ̀"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

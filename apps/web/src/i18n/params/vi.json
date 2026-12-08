@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Báo cáo nút giao: số ô tô tương đương một xe buýt hoặc tàu điện",
     "road.junction_allway_headway_s": "Báo cáo nút giao: khoảng cách giữa hai ô tô rời một làn tại nút dừng mọi hướng",
     "appraisal.confidence.high_below": "Mức tin cậy: cao khi ít hơn tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
-    "appraisal.confidence.low_from": "Mức tin cậy: thấp khi ít nhất tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra"
+    "appraisal.confidence.low_from": "Mức tin cậy: thấp khi ít nhất tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
+    "appraisal.crowding.count": "Lợi ích bớt đông đúc so với kịch bản cơ sở: 1 tính, 0 không tính",
+    "appraisal.reliability.count": "Lợi ích độ tin cậy so với kịch bản cơ sở: 1 tính, 0 không tính",
+    "appraisal.reliability.ratio": "Tỷ số độ tin cậy: giá trị độ lệch chuẩn của trễ giờ chia cho giá trị trễ giờ trung bình",
+    "appraisal.reliability.lateness_factor": "Giá trị một phút trễ giờ trung bình, tính bằng phút thời gian trên xe"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

@@ -353,7 +353,9 @@
     "26f0b2fe": "beoordeling: wie wint er",
     "29dab964": "OV-toedeling: drukte",
     "08129c5c": "systeemtest: straatlijnen die elkaar treffen bij gedeelde haltes",
-    "04549c99": "beoordeling: betrouwbaarheidsniveaus"
+    "04549c99": "beoordeling: betrouwbaarheidsniveaus",
+    "d70e623e": "beoordeling: baat van minder drukte",
+    "8947db2d": "beoordeling: baat van betrouwbaarheid"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1281,6 +1283,11 @@
     "02bc3802": "Het HCM telt een zwaar voertuig als 2 auto's (1 plus correctie 1,0) voor de capaciteit; lange gelede bussen nemen meer ruimte. Intensiteiten en v/c tellen elk lijnvoertuig met deze waarde.",
     "a9ad6629": "HCM, alzijdige stop: vertrekintervallen van ongeveer 4 s als alle takken druk zijn, 3,2 s zonder conflicterend verkeer. Het rapport rekent één auto per deze tijd per strook, een vereenvoudiging van hoofdstuk 21.",
     "b26f1abe": "Geen richtlijn legt een drempel vast. Een resultaat waarvan de onzekerheid voor minder dan een derde op ongecontroleerde waarden rust, steunt vooral op uw eigen gegevens en gelezen bronnen; pas het aandeel aan uw beoordeling aan.",
-    "7f9beb2c": "Geen richtlijn legt een drempel vast. Rust het grootste deel van de onzekerheid van een resultaat op ongecontroleerde standaardwaarden, dan zegt het resultaat meer over die waarden dan over het project; pas het aandeel aan uw beoordeling aan."
+    "7f9beb2c": "Geen richtlijn legt een drempel vast. Rust het grootste deel van de onzekerheid van een resultaat op ongecontroleerde standaardwaarden, dan zegt het resultaat meer over die waarden dan over het project; pas het aandeel aan uw beoordeling aan.",
+    "e46c67bd": "Een minuut aan boord weegt zwaarder als het voertuig vol is. TAG-eenheid A5.3 (3.2.3, 3.2.4 en tabel 5) telt minder drukte als baat voor de reiskwaliteit, met de halveringsregel. De gewichten naar bezettingsgraad zijn die van het vraagmodel (waarden demand.transit.crowding), zodat beoordeling en toedeling overeenkomen. Alleen meegeteld ten opzichte van een basisscenario met systeemtest; uw keuze – vast in de Monte-Carlo-berekening.",
+    "badc1fdb": "Reizigers waarderen een dienst waar ze op kunnen rekenen. TAG-eenheid A1.3 (paragraaf 6.5) waardeert de spreiding van de vertraging in het openbaar vervoer. Alleen meegeteld ten opzichte van een basisscenario met systeemtest; uw keuze – vast in de Monte-Carlo-berekening.",
+    "9187430c": "TAG-eenheid A1.3 (6.5.3) beveelt 1,4 aan voor alle motieven en alle vormen van openbaar vervoer. TAG geeft geen bandbreedte; laag en hoog zijn de bandbreedte van MobSimLab, ongeveer een derde naar beide kanten.",
+    "b753537e": "TAG-eenheid A1.3 (6.5.5): voor openbaar vervoer anders dan de trein, bij gebrek aan beter bewijs, de waarde van wachttijd (2,0) met 20 % opslag, 2,4. Laag is alleen de waarde van wachttijd en hoog de 2,5 voor openbaar vervoer (6.5.3); de bandbreedte is die van MobSimLab.",
+    "d05ece7d": "TAG-eenheid A1.3 (6.5.3), uit het Passenger Demand Forecasting Handbook: gemiddelde vertraging is 2,5 keer zoveel waard als reistijd aan boord. De eigen factoren van het handboek per stroom zijn niet openbaar; laag en hoog zijn de bandbreedte van MobSimLab, een halve minuut naar beide kanten."
   }
 }

@@ -919,6 +919,12 @@
    "url": "https://www.gov.uk/government/publications/webtag-tag-unit-a1-2-scheme-costs",
    "access": "free"
   },
+  "uk-tag-a1-3-2026": {
+   "title": "TAG unit A1.3 User and Provider Impacts (May 2026): section 6.5, public transport reliability; 6.5.2, reliability ratio as value of standard deviation of lateness over value of average lateness; 6.5.3, average lateness 2.5 times in-vehicle time and a ratio of 1.4 for all public transport; 6.5.5, lateness factor 2.4 for public transport other than rail; 6.5.6, early arrivals as on time",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-unit-a1-3-user-and-provider-impacts",
+   "access": "free"
+  },
   "uk-tag-a4-1-2022": {
    "title": "TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70",
    "publisher": "Department for Transport",
@@ -929,6 +935,12 @@
    "title": "TAG unit A4.2 Distributional Impact Appraisal (May 2024): table 5, grading of distributional impacts by a group's share of the impact against its share of the population; 3.4.9, 5 % as a guide to a significant difference; analysis by income quintile",
    "publisher": "Department for Transport",
    "url": "https://www.gov.uk/government/publications/tag-unit-a4-2-distributional-impact-appraisal",
+   "access": "free"
+  },
+  "uk-tag-a5-3-2025": {
+   "title": "TAG unit A5.3 Rail Appraisal (November 2025): 3.2.2, PDFH values are the rail industry's and not endorsed; 3.2.3, crowding relief reported as journey quality, a sliding scale with sensitivity tests where evidence is limited; 3.2.4, rule of a half; table 5, value of crowding from PDFH v6.0 section B6 (not public)",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/webtag-tag-unit-a5-3-rail-appraisal-may-2018",
    "access": "free"
   },
   "uk-tag-discount-change-2026": {
@@ -4757,6 +4769,96 @@
    ],
    "modes": {
     "*": 0
+   }
+  },
+  "appraisal.crowding.count": {
+   "used_by": [
+    "appraisal: crowding benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a5-3-2025"
+     ],
+     "rationale": "A minute on board weighs more when the vehicle is crowded. TAG unit A5.3 (3.2.3, 3.2.4 and table 5) counts crowding relief as a journey quality benefit, with the rule of a half. The weights by load factor are the demand model's (demand.transit.crowding values), so the appraisal and the assignment agree. Counted only against a base scenario with a system test; your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.reliability.count": {
+   "used_by": [
+    "appraisal: reliability benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026"
+     ],
+     "rationale": "Riders value a service they can count on. TAG unit A1.3 (section 6.5) values the spread of lateness on public transport. Counted only against a base scenario with a system test; your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.reliability.ratio": {
+   "used_by": [
+    "appraisal: reliability benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "TAG unit A1.3 (6.5.3) recommends 1.4 for all purposes and all public transport modes. TAG gives no range; the low and high are MobSimLab's spread of about a third either side."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.reliability.lateness_factor": {
+   "used_by": [
+    "appraisal: reliability benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "TAG unit A1.3 (6.5.5): for public transport other than rail, without better evidence, the value of wait time (2.0) with a 20 % uplift, 2.4. The low is the value of wait time alone and the high the 2.5 for public transport (6.5.3); the range is MobSimLab's."
+    },
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "TAG unit A1.3 (6.5.3), from the Passenger Demand Forecasting Handbook: average lateness is worth 2.5 times in-vehicle time. The handbook's own factors by flow are not public; the low and high are MobSimLab's spread of half a minute either side."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "tram": 1,
+    "light_rail": 1,
+    "metro": 1,
+    "commuter_rail": 1,
+    "regional_rail": 1,
+    "long_distance_rail": 1,
+    "high_speed_rail": 1
    }
   },
   "appraisal.equity.count": {

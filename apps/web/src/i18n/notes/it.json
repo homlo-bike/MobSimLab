@@ -353,7 +353,9 @@
     "26f0b2fe": "valutazione: chi ci guadagna",
     "29dab964": "assegnazione TPL: affollamento",
     "08129c5c": "test del sistema: linee stradali che si incontrano alle fermate condivise",
-    "04549c99": "valutazione: livelli di affidabilità"
+    "04549c99": "valutazione: livelli di affidabilità",
+    "d70e623e": "valutazione: beneficio di affollamento",
+    "8947db2d": "valutazione: beneficio di affidabilità"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1281,6 +1283,11 @@
     "02bc3802": "L'HCM conta un veicolo pesante come 2 auto (1 più la correzione di 1,0) per la capacità; gli autobus articolati lunghi occupano di più. Volumi e v/c contano ogni veicolo di linea con questo valore.",
     "a9ad6629": "HCM, stop in tutte le direzioni: intervalli di partenza di circa 4 s quando tutti gli accessi sono carichi, 3,2 s senza traffico in conflitto. Il rapporto prende un'auto per questo intervallo e corsia, una semplificazione del capitolo 21.",
     "b26f1abe": "Nessuna guida fissa una soglia. Un risultato la cui incertezza poggia per meno di un terzo su valori che nessuno ha verificato si basa soprattutto sui vostri dati e su fonti lette; adattate la quota alla vostra revisione.",
-    "7f9beb2c": "Nessuna guida fissa una soglia. Quando la maggior parte dell'incertezza di un risultato poggia su valori predefiniti non verificati, il risultato dice più di quei valori che del progetto; adattate la quota alla vostra revisione."
+    "7f9beb2c": "Nessuna guida fissa una soglia. Quando la maggior parte dell'incertezza di un risultato poggia su valori predefiniti non verificati, il risultato dice più di quei valori che del progetto; adattate la quota alla vostra revisione.",
+    "e46c67bd": "Un minuto a bordo pesa di più quando il veicolo è affollato. L'unità TAG A5.3 (3.2.3, 3.2.4 e tabella 5) conta la riduzione dell'affollamento come beneficio di qualità del viaggio, con la regola della metà. I pesi per coefficiente di carico sono quelli del modello di domanda (valori demand.transit.crowding), così valutazione e assegnazione concordano. Contato solo rispetto a uno scenario di base con test di sistema; a tua scelta – fisso nel calcolo Monte Carlo.",
+    "badc1fdb": "I passeggeri apprezzano un servizio su cui possono contare. L'unità TAG A1.3 (sezione 6.5) valuta la dispersione dei ritardi nel trasporto pubblico. Contato solo rispetto a uno scenario di base con test di sistema; a tua scelta – fisso nel calcolo Monte Carlo.",
+    "9187430c": "L'unità TAG A1.3 (6.5.3) raccomanda 1,4 per tutti i motivi e tutti i modi di trasporto pubblico. TAG non dà un intervallo; il basso e l'alto sono l'intervallo di MobSimLab, circa un terzo per parte.",
+    "b753537e": "Unità TAG A1.3 (6.5.5): per il trasporto pubblico diverso dal treno, in mancanza di dati migliori, il valore del tempo di attesa (2,0) maggiorato del 20 %, 2,4. Il basso è il solo valore del tempo di attesa e l'alto il 2,5 del trasporto pubblico (6.5.3); l'intervallo è di MobSimLab.",
+    "d05ece7d": "Unità TAG A1.3 (6.5.3), dal Passenger Demand Forecasting Handbook: il ritardo medio vale 2,5 volte il tempo a bordo. I fattori del manuale per tipo di flusso non sono pubblici; il basso e l'alto sono l'intervallo di MobSimLab, mezzo minuto per parte."
   }
 }

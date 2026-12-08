@@ -353,7 +353,9 @@
     "26f0b2fe": "Bewertung: wer profitiert",
     "29dab964": "ÖPNV-Umlegung: Gedränge",
     "08129c5c": "Systemtest: Straßenlinien treffen sich an gemeinsamen Haltestellen",
-    "04549c99": "Bewertung: Vertrauensstufen"
+    "04549c99": "Bewertung: Vertrauensstufen",
+    "d70e623e": "Bewertung: Gedrängenutzen",
+    "8947db2d": "Bewertung: Zuverlässigkeitsnutzen"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1281,6 +1283,11 @@
     "02bc3802": "Das HCM zählt ein Schwerfahrzeug für die Kapazität als 2 Pkw (1 plus Anpassung 1,0); lange Gelenkbusse brauchen mehr Platz. Verkehrsstärken und v/c zählen jedes Linienfahrzeug mit diesem Wert.",
     "a9ad6629": "HCM Allweg-Stopp: Abfahrtsabstände von etwa 4 s, wenn alle Zufahrten belastet sind, 3,2 s ohne Konfliktverkehr. Der Bericht nimmt einen Pkw je dieser Zeit und Fahrstreifen an, eine Vereinfachung von Kapitel 21.",
     "b26f1abe": "Kein Leitfaden legt eine Schwelle fest. Ein Ergebnis, dessen Unsicherheit zu weniger als einem Drittel auf Werten beruht, die niemand geprüft hat, stützt sich vor allem auf Ihre eigenen Daten und gelesene Quellen; passen Sie den Anteil an Ihre Prüfung an.",
-    "7f9beb2c": "Kein Leitfaden legt eine Schwelle fest. Beruht der größte Teil der Unsicherheit eines Ergebnisses auf ungeprüften Standardwerten, sagt das Ergebnis mehr über die Standardwerte als über das Projekt; passen Sie den Anteil an Ihre Prüfung an."
+    "7f9beb2c": "Kein Leitfaden legt eine Schwelle fest. Beruht der größte Teil der Unsicherheit eines Ergebnisses auf ungeprüften Standardwerten, sagt das Ergebnis mehr über die Standardwerte als über das Projekt; passen Sie den Anteil an Ihre Prüfung an.",
+    "e46c67bd": "Eine Minute an Bord wiegt schwerer, wenn das Fahrzeug voll ist. TAG-Einheit A5.3 (3.2.3, 3.2.4 und Tabelle 5) zählt weniger Gedränge als Nutzen der Reisequalität, mit der Halbierungsregel. Die Gewichte nach Auslastung sind die des Nachfragemodells (Werte demand.transit.crowding), sodass Bewertung und Umlegung übereinstimmen. Nur gegenüber einem Basisszenario mit Systemtest gezählt; Ihre Wahl – im Monte-Carlo-Lauf fest.",
+    "badc1fdb": "Fahrgäste schätzen einen Verkehr, auf den sie sich verlassen können. TAG-Einheit A1.3 (Abschnitt 6.5) bewertet die Streuung der Verspätung im öffentlichen Verkehr. Nur gegenüber einem Basisszenario mit Systemtest gezählt; Ihre Wahl – im Monte-Carlo-Lauf fest.",
+    "9187430c": "TAG-Einheit A1.3 (6.5.3) empfiehlt 1,4 für alle Zwecke und alle Verkehrsmittel des öffentlichen Verkehrs. TAG gibt keine Spanne an; niedrig und hoch sind die Spanne von MobSimLab, etwa ein Drittel nach beiden Seiten.",
+    "b753537e": "TAG-Einheit A1.3 (6.5.5): für öffentlichen Verkehr außer der Bahn, ohne bessere Belege, der Wert der Wartezeit (2,0) mit 20 % Aufschlag, 2,4. Niedrig ist der Wert der Wartezeit allein, hoch die 2,5 für den öffentlichen Verkehr (6.5.3); die Spanne ist die von MobSimLab.",
+    "d05ece7d": "TAG-Einheit A1.3 (6.5.3), nach dem Passenger Demand Forecasting Handbook: mittlere Verspätung ist 2,5-mal so viel wert wie Fahrzeit an Bord. Die eigenen Faktoren des Handbuchs nach Relation sind nicht öffentlich; niedrig und hoch sind die Spanne von MobSimLab, eine halbe Minute nach beiden Seiten."
   }
 }

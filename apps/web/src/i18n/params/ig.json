@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Akụkọ nkwụsị ụzọ: ụgbọ ala ole ka otu bọs ma ọ bụ tram ruru",
     "road.junction_allway_headway_s": "Akụkọ nkwụsị ụzọ: oge n'etiti ụgbọ ala abụọ na-ahapụ otu ụzọ na nkwụsị n'akụkụ niile",
     "appraisal.confidence.high_below": "Ọkwa ntụkwasị obi: elu mgbe ihe na-erughị òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya",
-    "appraisal.confidence.low_from": "Ọkwa ntụkwasị obi: ala mgbe ọ dịkarịa ala òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya"
+    "appraisal.confidence.low_from": "Ọkwa ntụkwasị obi: ala mgbe ọ dịkarịa ala òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya",
+    "appraisal.crowding.count": "Uru mkpagide dị ala ma e jiri ya tụnyere ọnọdụ ntọala: 1 a gụrụ ya, 0 agụghị ya",
+    "appraisal.reliability.count": "Uru ntụkwasị obi ma e jiri ya tụnyere ọnọdụ ntọala: 1 a gụrụ ya, 0 agụghị ya",
+    "appraisal.reliability.ratio": "Ọnụ ọgụgụ ntụkwasị obi: uru nke ndịiche ọkọlọtọ nke igbu oge ma e kewaa ya n'uru igbu oge nkezi",
+    "appraisal.reliability.lateness_factor": "Uru otu nkeji igbu oge nkezi, na nkeji oge n'ime ụgbọ"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

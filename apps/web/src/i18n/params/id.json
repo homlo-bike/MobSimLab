@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Laporan simpang: jumlah mobil yang setara satu bus atau trem",
     "road.junction_allway_headway_s": "Laporan simpang: selang dua mobil keluar dari satu lajur simpang berhenti semua arah",
     "appraisal.confidence.high_below": "Tingkat keyakinan: tinggi bila kurang dari porsi ini dari suatu hasil bertumpu pada nilai yang belum diperiksa",
-    "appraisal.confidence.low_from": "Tingkat keyakinan: rendah bila setidaknya porsi ini dari suatu hasil bertumpu pada nilai yang belum diperiksa"
+    "appraisal.confidence.low_from": "Tingkat keyakinan: rendah bila setidaknya porsi ini dari suatu hasil bertumpu pada nilai yang belum diperiksa",
+    "appraisal.crowding.count": "Manfaat kepadatan dibanding skenario dasar: 1 dihitung, 0 tidak dihitung",
+    "appraisal.reliability.count": "Manfaat keandalan dibanding skenario dasar: 1 dihitung, 0 tidak dihitung",
+    "appraisal.reliability.ratio": "Rasio keandalan: nilai simpangan baku keterlambatan dibagi nilai keterlambatan rata-rata",
+    "appraisal.reliability.lateness_factor": "Nilai satu menit keterlambatan rata-rata, dalam menit waktu di dalam kendaraan"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

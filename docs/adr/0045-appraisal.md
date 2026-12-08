@@ -242,6 +242,32 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    split. The appraisal hands this to the workspace when it runs, so the map follows the demand run and the
    draws the appraisal used. Zones are matched by id to the zones as drawn now; zones no longer drawn are left
    out. Classes are fifths of the zones with a gain, with losses and no change shown apart.
+   **Crowding and reliability against a base scenario (issue #304).** Both need a comparison with the same lines
+   in another design, since "no public transport" has no crowding or lateness. The product owner chose on
+   2026-12-08 to compare with a saved scenario picked in the appraisal settings (`AppraisalDoc.base`), and to
+   have the simulation report the spread of lateness. The rail capacity run now gives each line the mean and
+   standard deviation of lateness over the calls of its stability runs (arrival delay, early counted as on time,
+   TAG A1.3 6.5.6) and the planned time of a trip; the street run gives the same from its stop departures. Each
+   finished system test with passenger loads keeps a summary by network (`test-archive`, keyed by the hash of
+   the railway and the street lines, at most 21 networks): per line, its boardings in the tested period (the
+   weekday's at each hour's share), the standard deviation of lateness, and for every link and hour the riders'
+   hours on board (riders × the trip's time over its links) with riders over places. The appraisal finds this
+   design's and the base scenario's summaries, which must cover the same period, and compares lines with the
+   same id. Crowding uses the demand model's weight of a minute on board by load factor
+   (`demand.transit.crowding.*`, Wardman and Whelan), as the product owner chose on 2026-12-08, so the
+   assignment and the appraisal agree: the extra hours a rider feels is the sum of rider-hours × (weight − 1)
+   over the boardings. TAG A5.3 (table 5) takes its crowding values from PDFH, which is not public; its 3.2.3
+   allows a judged scale. Reliability values the change in the standard deviation of lateness at
+   `appraisal.reliability.ratio` (1.4, TAG A1.3 6.5.3) × `appraisal.reliability.lateness_factor` (2.5 for rail
+   modes, 6.5.3; 2.4 for other public transport, 6.5.5) × the demand run's value of time. Both use the rule of a
+   half (TAG A5.3 3.2.4): the change per rider × the mean of the two designs' boardings. A weekday's benefit is
+   for the tested period only, turned into a year with the line's days and grown and ramped like the users'
+   benefit. Each is its own row in the present values, the cash flow and the chart, has its own switch
+   (`appraisal.crowding.count`, `appraisal.reliability.count`, counted by default) and, when there is a
+   comparison, tornado bars for its values. Without a base scenario, a test of both designs, the same period,
+   a common line or a value of time, the rows say which and stay empty, so existing projects keep their
+   results. TAG also values the mean lateness (6.5.4); the issue asked for the spread only, so the mean is
+   reported by the simulation but not valued.
 5. **Uncertainty.** Low, medium and high are the 10th, 50th and 90th percentile of 200 seeded draws: construction
    and operating cost from the cost tables' range, ridership from the benefit tables' range (the same draw as the
    fare revenue model, so fares and benefits move together), GDP growth, asset lives, value-of-time growth and

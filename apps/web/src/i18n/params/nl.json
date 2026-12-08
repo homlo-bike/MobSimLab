@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Kruispuntrapport: aantal auto's waarvoor een bus of tram telt",
     "road.junction_allway_headway_s": "Kruispuntrapport: tijd tussen twee auto's die een alzijdige stopkruising vanaf één rijstrook verlaten",
     "appraisal.confidence.high_below": "Betrouwbaarheid: hoog als minder dan dit aandeel van een resultaat op ongecontroleerde waarden rust",
-    "appraisal.confidence.low_from": "Betrouwbaarheid: laag als ten minste dit aandeel van een resultaat op ongecontroleerde waarden rust"
+    "appraisal.confidence.low_from": "Betrouwbaarheid: laag als ten minste dit aandeel van een resultaat op ongecontroleerde waarden rust",
+    "appraisal.crowding.count": "Baat van minder drukte ten opzichte van het basisscenario: 1 meegeteld, 0 niet meegeteld",
+    "appraisal.reliability.count": "Baat van betrouwbaarheid ten opzichte van het basisscenario: 1 meegeteld, 0 niet meegeteld",
+    "appraisal.reliability.ratio": "Betrouwbaarheidsratio: waarde van de standaardafwijking van de vertraging gedeeld door de waarde van de gemiddelde vertraging",
+    "appraisal.reliability.lateness_factor": "Waarde van een minuut gemiddelde vertraging, in minuten reistijd aan boord"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

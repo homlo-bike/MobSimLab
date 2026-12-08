@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Kavşak raporu: bir otobüs veya tramvayın otomobil eşdeğeri",
     "road.junction_allway_headway_s": "Kavşak raporu: her yönden dur kavşağında bir şeritten çıkan iki otomobil arasındaki süre",
     "appraisal.confidence.high_below": "Güven düzeyi: bir sonucun bu paydan azı kontrol edilmemiş değerlere dayandığında yüksek",
-    "appraisal.confidence.low_from": "Güven düzeyi: bir sonucun en az bu payı kontrol edilmemiş değerlere dayandığında düşük"
+    "appraisal.confidence.low_from": "Güven düzeyi: bir sonucun en az bu payı kontrol edilmemiş değerlere dayandığında düşük",
+    "appraisal.crowding.count": "Temel senaryoya göre kalabalık faydası: 1 sayılır, 0 sayılmaz",
+    "appraisal.reliability.count": "Temel senaryoya göre güvenilirlik faydası: 1 sayılır, 0 sayılmaz",
+    "appraisal.reliability.ratio": "Güvenilirlik oranı: gecikmenin standart sapmasının değeri bölü ortalama gecikmenin değeri",
+    "appraisal.reliability.lateness_factor": "Bir dakikalık ortalama gecikmenin değeri, araç içi süre dakikası cinsinden"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

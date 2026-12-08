@@ -353,7 +353,9 @@
     "26f0b2fe": "baholash: kim yutadi",
     "29dab964": "jamoat transportini taqsimlash: tiqilinch",
     "08129c5c": "tizim sinovi: ko‘cha yo‘nalishlari umumiy bekatlarda uchrashadi",
-    "04549c99": "baholash: ishonch darajalari"
+    "04549c99": "baholash: ishonch darajalari",
+    "d70e623e": "baholash: kamroq tirbandlik foydasi",
+    "8947db2d": "baholash: ishonchlilik foydasi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1281,6 +1283,11 @@
     "02bc3802": "HCM oʻtkazish qobiliyati uchun ogʻir transportni 2 avtomobil (1 qoʻshuv 1,0 tuzatma) deb hisoblaydi; uzun boʻgʻinli avtobuslar koʻproq joy egallaydi. Hajmlar va v/c har bir yoʻnalish transportini shu qiymat bilan hisoblaydi.",
     "a9ad6629": "HCM hamma tomondan toʻxtash: barcha kirishlar band boʻlganda taxminan 4 s, toʻqnashuvchi oqim boʻlmaganda 3,2 s joʻnash oraligʻi. Hisobot har bir yoʻlakka shu vaqtda bitta avtomobil oladi, 21-bobning soddalashtirilishi.",
     "b26f1abe": "Hech bir qoʻllanma chegara belgilamaydi. Noaniqligining uchdan biridan kami hech kim tekshirmagan qiymatlarga tayanadigan natija asosan sizning maʼlumotlaringiz va oʻqilgan manbalarga tayanadi; ulushni oʻz tekshiruvingizga moslang.",
-    "7f9beb2c": "Hech bir qoʻllanma chegara belgilamaydi. Natija noaniqligining katta qismi tekshirilmagan standart qiymatlarga tayansa, natija loyihadan koʻra oʻsha qiymatlar haqida koʻproq aytadi; ulushni oʻz tekshiruvingizga moslang."
+    "7f9beb2c": "Hech bir qoʻllanma chegara belgilamaydi. Natija noaniqligining katta qismi tekshirilmagan standart qiymatlarga tayansa, natija loyihadan koʻra oʻsha qiymatlar haqida koʻproq aytadi; ulushni oʻz tekshiruvingizga moslang.",
+    "e46c67bd": "Transport tirband bo'lganda yo'ldagi bir daqiqa og'irroq tuyuladi. TAG A5.3 birligi (3.2.3, 3.2.4 va 5-jadval) tirbandlik kamayishini safar sifati foydasi sifatida yarim qoidasi bilan hisoblaydi. To'lish koeffitsienti bo'yicha vaznlar talab modelidan olingan (demand.transit.crowding qiymatlari), shuning uchun baholash va taqsimlash mos keladi. Faqat tizim sinovi bor asosiy ssenariyga nisbatan hisoblanadi; sizning tanlovingiz – Monte-Karlo hisobida o'zgarmas.",
+    "badc1fdb": "Yo'lovchilar ishonsa bo'ladigan xizmatni qadrlaydi. TAG A1.3 birligi (6.5-bo'lim) jamoat transportidagi kechikishlar tarqoqligini baholaydi. Faqat tizim sinovi bor asosiy ssenariyga nisbatan hisoblanadi; sizning tanlovingiz – Monte-Karlo hisobida o'zgarmas.",
+    "9187430c": "TAG A1.3 birligi (6.5.3) barcha maqsadlar va jamoat transportining barcha turlari uchun 1,4 ni tavsiya qiladi. TAG oraliq bermaydi; past va yuqori qiymatlar MobSimLab oralig'i, har ikki tomonga taxminan uchdan bir.",
+    "b753537e": "TAG A1.3 birligi (6.5.5): temir yo'ldan boshqa jamoat transporti uchun, yaxshiroq dalil bo'lmasa, kutish vaqti qiymati (2,0) 20 % ustama bilan, ya'ni 2,4. Past – faqat kutish vaqti qiymati, yuqori – jamoat transportining 2,5 qiymati (6.5.3); oraliq MobSimLab niki.",
+    "d05ece7d": "TAG A1.3 birligi (6.5.3), Passenger Demand Forecasting Handbook bo'yicha: o'rtacha kechikish yo'ldagi vaqtdan 2,5 baravar qimmat. Qo'llanmaning oqim turi bo'yicha o'z koeffitsientlari ochiq emas; past va yuqori qiymatlar MobSimLab oralig'i, har ikki tomonga yarim daqiqa."
   }
 }

@@ -353,7 +353,9 @@
     "26f0b2fe": "đánh giá: ai được lợi",
     "29dab964": "phân bổ giao thông công cộng: đông đúc",
     "08129c5c": "kiểm tra hệ thống: các tuyến đường phố gặp nhau tại điểm dừng chung",
-    "04549c99": "thẩm định: mức độ tin cậy"
+    "04549c99": "thẩm định: mức độ tin cậy",
+    "d70e623e": "thẩm định: lợi ích bớt đông đúc",
+    "8947db2d": "thẩm định: lợi ích độ tin cậy"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1281,6 +1283,11 @@
     "02bc3802": "HCM tính một xe nặng bằng 2 ô tô (1 cộng hiệu chỉnh 1,0) cho năng lực; xe buýt nối toa dài chiếm nhiều chỗ hơn. Lưu lượng và v/c tính mỗi xe tuyến bằng giá trị này.",
     "a9ad6629": "HCM dừng mọi hướng: khoảng cách xuất phát khoảng 4 giây khi mọi nhánh đều đông, 3,2 giây khi không có dòng xung đột. Báo cáo lấy một ô tô cho mỗi khoảng thời gian này trên mỗi làn, đơn giản hóa chương 21.",
     "b26f1abe": "Không hướng dẫn nào đặt ngưỡng. Một kết quả có độ bất định dựa dưới một phần ba vào các giá trị chưa ai kiểm tra thì chủ yếu dựa trên dữ liệu của bạn và các nguồn đã đọc; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
-    "7f9beb2c": "Không hướng dẫn nào đặt ngưỡng. Khi phần lớn độ bất định của một kết quả dựa vào các giá trị mặc định chưa kiểm tra, kết quả nói về các giá trị đó nhiều hơn là về dự án; hãy chỉnh tỷ lệ theo việc rà soát của bạn."
+    "7f9beb2c": "Không hướng dẫn nào đặt ngưỡng. Khi phần lớn độ bất định của một kết quả dựa vào các giá trị mặc định chưa kiểm tra, kết quả nói về các giá trị đó nhiều hơn là về dự án; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
+    "e46c67bd": "Một phút trên xe nặng nề hơn khi xe đông đúc. Đơn vị TAG A5.3 (3.2.3, 3.2.4 và bảng 5) tính việc giảm đông đúc là lợi ích chất lượng chuyến đi, theo quy tắc một nửa. Trọng số theo hệ số tải là của mô hình nhu cầu (các giá trị demand.transit.crowding), để thẩm định và phân bổ khớp nhau. Chỉ tính so với kịch bản cơ sở có kiểm tra hệ thống; do bạn chọn – cố định trong phép tính Monte Carlo.",
+    "badc1fdb": "Hành khách coi trọng dịch vụ mà họ có thể tin cậy. Đơn vị TAG A1.3 (mục 6.5) định giá độ phân tán của trễ giờ trong giao thông công cộng. Chỉ tính so với kịch bản cơ sở có kiểm tra hệ thống; do bạn chọn – cố định trong phép tính Monte Carlo.",
+    "9187430c": "Đơn vị TAG A1.3 (6.5.3) khuyến nghị 1,4 cho mọi mục đích và mọi phương thức giao thông công cộng. TAG không nêu khoảng; thấp và cao là khoảng của MobSimLab, khoảng một phần ba mỗi bên.",
+    "b753537e": "Đơn vị TAG A1.3 (6.5.5): với giao thông công cộng không phải đường sắt, khi chưa có bằng chứng tốt hơn, giá trị thời gian chờ (2,0) cộng thêm 20 %, là 2,4. Thấp là riêng giá trị thời gian chờ và cao là 2,5 cho giao thông công cộng (6.5.3); khoảng là của MobSimLab.",
+    "d05ece7d": "Đơn vị TAG A1.3 (6.5.3), theo Passenger Demand Forecasting Handbook: trễ giờ trung bình có giá trị gấp 2,5 lần thời gian trên xe. Hệ số riêng của sổ tay theo loại luồng không công khai; thấp và cao là khoảng của MobSimLab, nửa phút mỗi bên."
   }
 }

@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Ripoti ya makutano: magari ambayo basi au tramu moja inalingana nayo",
     "road.junction_allway_headway_s": "Ripoti ya makutano: muda kati ya magari mawili yanayoondoka njia moja kwenye makutano ya kusimama pande zote",
     "appraisal.confidence.high_below": "Kiwango cha uhakika: juu wakati chini ya sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa",
-    "appraisal.confidence.low_from": "Kiwango cha uhakika: chini wakati angalau sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa"
+    "appraisal.confidence.low_from": "Kiwango cha uhakika: chini wakati angalau sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa",
+    "appraisal.crowding.count": "Faida ya msongamano mdogo ukilinganisha na hali ya msingi: 1 inahesabiwa, 0 haihesabiwi",
+    "appraisal.reliability.count": "Faida ya kutegemewa ukilinganisha na hali ya msingi: 1 inahesabiwa, 0 haihesabiwi",
+    "appraisal.reliability.ratio": "Uwiano wa kutegemewa: thamani ya mkengeuko sanifu wa kuchelewa kwa thamani ya kuchelewa kwa wastani",
+    "appraisal.reliability.lateness_factor": "Thamani ya dakika moja ya kuchelewa kwa wastani, kwa dakika za muda ndani ya chombo"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

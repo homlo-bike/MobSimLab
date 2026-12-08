@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "交差点レポート：バスまたは路面電車1台の乗用車換算",
     "road.junction_allway_headway_s": "交差点レポート：全方向一時停止交差点で1車線から出る2台の間隔",
     "appraisal.confidence.high_below": "信頼度：結果のうち未確認の値に依存する割合がこの値未満なら高",
-    "appraisal.confidence.low_from": "信頼度：結果のうち未確認の値に依存する割合がこの値以上なら低"
+    "appraisal.confidence.low_from": "信頼度：結果のうち未確認の値に依存する割合がこの値以上なら低",
+    "appraisal.crowding.count": "基準シナリオに対する混雑便益：1 計上、0 計上しない",
+    "appraisal.reliability.count": "基準シナリオに対する定時性便益：1 計上、0 計上しない",
+    "appraisal.reliability.ratio": "信頼性比：遅れの標準偏差の価値を平均遅れの価値で割った値",
+    "appraisal.reliability.lateness_factor": "平均遅れ1分の価値（乗車時間の分数換算）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

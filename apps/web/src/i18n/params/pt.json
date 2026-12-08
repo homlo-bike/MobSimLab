@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Relatório de cruzamentos: carros equivalentes a um ônibus ou bonde",
     "road.junction_allway_headway_s": "Relatório de cruzamentos: intervalo entre dois carros saindo de uma parada obrigatória em todas as direções por uma faixa",
     "appraisal.confidence.high_below": "Nível de confiança: alto quando menos que esta parcela de um resultado se apoia em valores não verificados",
-    "appraisal.confidence.low_from": "Nível de confiança: baixo quando pelo menos esta parcela de um resultado se apoia em valores não verificados"
+    "appraisal.confidence.low_from": "Nível de confiança: baixo quando pelo menos esta parcela de um resultado se apoia em valores não verificados",
+    "appraisal.crowding.count": "Benefício de lotação em relação ao cenário base: 1 contado, 0 não contado",
+    "appraisal.reliability.count": "Benefício de confiabilidade em relação ao cenário base: 1 contado, 0 não contado",
+    "appraisal.reliability.ratio": "Razão de confiabilidade: valor do desvio padrão do atraso sobre o valor do atraso médio",
+    "appraisal.reliability.lateness_factor": "Valor de um minuto de atraso médio, em minutos de tempo a bordo"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

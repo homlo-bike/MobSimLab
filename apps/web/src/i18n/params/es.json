@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Informe de intersecciones: coches equivalentes a un autobús o tranvía",
     "road.junction_allway_headway_s": "Informe de intersecciones: intervalo entre dos coches que salen de un pare en todos los sentidos desde un carril",
     "appraisal.confidence.high_below": "Nivel de confianza: alto cuando menos de esta parte de un resultado se apoya en valores sin comprobar",
-    "appraisal.confidence.low_from": "Nivel de confianza: bajo cuando al menos esta parte de un resultado se apoya en valores sin comprobar"
+    "appraisal.confidence.low_from": "Nivel de confianza: bajo cuando al menos esta parte de un resultado se apoya en valores sin comprobar",
+    "appraisal.crowding.count": "Beneficio de aglomeración frente al escenario base: 1 se cuenta, 0 no se cuenta",
+    "appraisal.reliability.count": "Beneficio de fiabilidad frente al escenario base: 1 se cuenta, 0 no se cuenta",
+    "appraisal.reliability.ratio": "Razón de fiabilidad: valor de la desviación típica del retraso sobre el valor del retraso medio",
+    "appraisal.reliability.lateness_factor": "Valor de un minuto de retraso medio, en minutos de tiempo a bordo"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

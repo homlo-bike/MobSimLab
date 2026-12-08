@@ -353,7 +353,9 @@
     "26f0b2fe": "ìgbéléwọ̀n: ta ni ó jàǹfààní",
     "29dab964": "ìpín ọkọ̀ ìrìnnà gbogbogbò: ìkún èrò",
     "08129c5c": "àyẹ̀wò ètò: àwọn ọ̀nà òpópónà ń pàdé ní ibùdókọ̀ tí wọ́n pín",
-    "04549c99": "ìdíyelé: ìpele ìgbẹ́kẹ̀lé"
+    "04549c99": "ìdíyelé: ìpele ìgbẹ́kẹ̀lé",
+    "d70e623e": "ìgbéléwọ̀n: àǹfààní èrò tí ó dínkù",
+    "8947db2d": "ìgbéléwọ̀n: àǹfààní ìgbẹ́kẹ̀lé"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1281,6 +1283,11 @@
     "02bc3802": "HCM ń ka ọkọ̀ wúwo sí ọkọ̀ ayọ́kẹ́lẹ́ 2 (1 pẹ̀lú àtúnṣe 1.0) fún agbára; bọ́ọ̀sì gígùn onísopọ̀ ń gba àyè púpọ̀. Iye ọkọ̀ àti v/c ń ka ọkọ̀ ìlà kọ̀ọ̀kan pẹ̀lú iye yìí.",
     "a9ad6629": "HCM ìdúró gbogbo ẹ̀gbẹ́: àlàfo ìlọ nǹkan bí ìṣẹ́jú-àáyá 4 nígbà tí gbogbo ẹnu ọ̀nà kún, 3.2 láìsí ọkọ̀ tí ó ń kọlu. Ìròyìn ń mú ọkọ̀ kan fún àkókò yìí ní ọ̀nà kọ̀ọ̀kan, ìrọ̀rùn orí 21.",
     "b26f1abe": "Kò sí ìtọ́sọ́nà tí ó fi ààlà lélẹ̀. Àbájáde tí ó kéré sí ìdá mẹ́ta àìdánilójú rẹ̀ gbára lé iye tí ẹnikẹ́ni kò ṣàyẹ̀wò dúró jù lọ lórí dátà tìrẹ àti orísun tí a ti kà; yí ìpín náà padà láti bá àyẹ̀wò rẹ mu.",
-    "7f9beb2c": "Kò sí ìtọ́sọ́nà tí ó fi ààlà lélẹ̀. Nígbà tí èyí tó pọ̀ jù nínú àìdánilójú àbájáde gbára lé iye àtilẹ̀wá tí a kò ṣàyẹ̀wò, àbájáde náà ń sọ nípa àwọn iye wọ̀nyẹn ju nípa iṣẹ́ náà lọ; yí ìpín náà padà láti bá àyẹ̀wò rẹ mu."
+    "7f9beb2c": "Kò sí ìtọ́sọ́nà tí ó fi ààlà lélẹ̀. Nígbà tí èyí tó pọ̀ jù nínú àìdánilójú àbájáde gbára lé iye àtilẹ̀wá tí a kò ṣàyẹ̀wò, àbájáde náà ń sọ nípa àwọn iye wọ̀nyẹn ju nípa iṣẹ́ náà lọ; yí ìpín náà padà láti bá àyẹ̀wò rẹ mu.",
+    "e46c67bd": "Ìṣẹ́jú kan nínú ọkọ̀ máa ń wúwo jù nígbà tí ọkọ̀ bá kún. Ẹ̀ka TAG A5.3 (3.2.3, 3.2.4 àti tábìlì 5) ka ìdínkù èrò sí àǹfààní dídára ìrìn-àjò, pẹ̀lú òfin ìdajì. Ìwọ̀n gẹ́gẹ́ bí ìkúnwọ́ ọkọ̀ jẹ́ ti àwòṣe ìbéèrè (àwọn iye demand.transit.crowding), kí ìgbéléwọ̀n àti ìpínkiri lè bára mu. A kà á nìkan ní ìfiwéra pẹ̀lú ìṣẹ̀lẹ̀ ìpìlẹ̀ tí ó ní ìdánwò ètò; yíyàn rẹ – kò yí padà nínú ìṣirò Monte Carlo.",
+    "badc1fdb": "Àwọn arìnrìn-àjò mọyì iṣẹ́ tí wọ́n lè gbẹ́kẹ̀lé. Ẹ̀ka TAG A1.3 (apá 6.5) ń díye lé bí ìpẹ́ ṣe tàn kálẹ̀ nínú ìrìnnà gbogbogbò. A kà á nìkan ní ìfiwéra pẹ̀lú ìṣẹ̀lẹ̀ ìpìlẹ̀ tí ó ní ìdánwò ètò; yíyàn rẹ – kò yí padà nínú ìṣirò Monte Carlo.",
+    "9187430c": "Ẹ̀ka TAG A1.3 (6.5.3) dámọ̀ràn 1.4 fún gbogbo èrèdí àti gbogbo ọ̀nà ìrìnnà gbogbogbò. TAG kò fún ní ààlà; ìsàlẹ̀ àti òkè jẹ́ ààlà MobSimLab, nǹkan bí ìdámẹ́ta ní ẹ̀gbẹ́ kọ̀ọ̀kan.",
+    "b753537e": "Ẹ̀ka TAG A1.3 (6.5.5): fún ìrìnnà gbogbogbò tí kì í ṣe ọkọ̀ ojú irin, láìsí ẹ̀rí tó dára jù, iye àkókò ìdúró (2.0) pẹ̀lú àfikún 20 %, ìyẹn 2.4. Ìsàlẹ̀ ni iye àkókò ìdúró nìkan, òkè sì ni 2.5 ti ìrìnnà gbogbogbò (6.5.3); ààlà náà jẹ́ ti MobSimLab.",
+    "d05ece7d": "Ẹ̀ka TAG A1.3 (6.5.3), láti Passenger Demand Forecasting Handbook: ìpẹ́ àròpín níye tó ìlọ́po 2.5 àkókò nínú ọkọ̀. Àwọn ìfidípò ìwé náà fúnra rẹ̀ gẹ́gẹ́ bí irú ìṣàn kò sí ní gbangba; ìsàlẹ̀ àti òkè jẹ́ ààlà MobSimLab, ààbọ̀ ìṣẹ́jú ní ẹ̀gbẹ́ kọ̀ọ̀kan."
   }
 }

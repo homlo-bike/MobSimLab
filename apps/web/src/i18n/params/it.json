@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Rapporto incroci: auto equivalenti a un autobus o tram",
     "road.junction_allway_headway_s": "Rapporto incroci: intervallo tra due auto che lasciano uno stop in tutte le direzioni da una corsia",
     "appraisal.confidence.high_below": "Livello di affidabilità: alto quando meno di questa quota di un risultato poggia su valori non verificati",
-    "appraisal.confidence.low_from": "Livello di affidabilità: basso quando almeno questa quota di un risultato poggia su valori non verificati"
+    "appraisal.confidence.low_from": "Livello di affidabilità: basso quando almeno questa quota di un risultato poggia su valori non verificati",
+    "appraisal.crowding.count": "Beneficio di affollamento rispetto allo scenario di base: 1 contato, 0 non contato",
+    "appraisal.reliability.count": "Beneficio di affidabilità rispetto allo scenario di base: 1 contato, 0 non contato",
+    "appraisal.reliability.ratio": "Rapporto di affidabilità: valore della deviazione standard del ritardo sul valore del ritardo medio",
+    "appraisal.reliability.lateness_factor": "Valore di un minuto di ritardo medio, in minuti di tempo a bordo"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",

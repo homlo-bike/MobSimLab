@@ -353,7 +353,9 @@
     "26f0b2fe": "évaluation : qui y gagne",
     "29dab964": "affectation TC : affluence",
     "08129c5c": "test du système : lignes routières se rencontrant aux arrêts communs",
-    "04549c99": "évaluation : niveaux de confiance"
+    "04549c99": "évaluation : niveaux de confiance",
+    "d70e623e": "évaluation : gain d'affluence",
+    "8947db2d": "évaluation : gain de fiabilité"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1281,6 +1283,11 @@
     "02bc3802": "Le HCM compte un véhicule lourd comme 2 voitures (1 plus son ajustement de 1,0) pour la capacité ; les bus articulés longs prennent plus de place. Les débits et le v/c comptent chaque véhicule de ligne à cette valeur.",
     "a9ad6629": "HCM, arrêts toutes directions : intervalles de départ d'environ 4 s quand toutes les approches sont chargées, 3,2 s sans trafic en conflit. Le rapport prend une voiture par cet intervalle et par voie, une simplification du chapitre 21.",
     "b26f1abe": "Aucun guide ne fixe de seuil. Un résultat dont l'incertitude repose pour moins d'un tiers sur des valeurs que personne n'a vérifiées s'appuie surtout sur vos propres données et des sources lues ; adaptez la part à votre revue.",
-    "7f9beb2c": "Aucun guide ne fixe de seuil. Quand l'essentiel de l'incertitude d'un résultat repose sur des valeurs par défaut non vérifiées, le résultat en dit plus sur ces valeurs que sur le projet ; adaptez la part à votre revue."
+    "7f9beb2c": "Aucun guide ne fixe de seuil. Quand l'essentiel de l'incertitude d'un résultat repose sur des valeurs par défaut non vérifiées, le résultat en dit plus sur ces valeurs que sur le projet ; adaptez la part à votre revue.",
+    "e46c67bd": "Une minute à bord pèse plus quand le véhicule est bondé. L'unité TAG A5.3 (3.2.3, 3.2.4 et tableau 5) compte la baisse de l'affluence comme un gain de qualité du trajet, avec la règle de la moitié. Les poids selon le taux de charge sont ceux du modèle de demande (valeurs demand.transit.crowding), pour que l'évaluation et l'affectation concordent. Compté seulement par rapport à un scénario de base avec un test du système ; votre choix – fixe dans le calcul de Monte-Carlo.",
+    "badc1fdb": "Les voyageurs apprécient un service sur lequel ils peuvent compter. L'unité TAG A1.3 (section 6.5) valorise la dispersion des retards dans les transports publics. Compté seulement par rapport à un scénario de base avec un test du système ; votre choix – fixe dans le calcul de Monte-Carlo.",
+    "9187430c": "L'unité TAG A1.3 (6.5.3) recommande 1,4 pour tous les motifs et tous les modes de transport public. TAG ne donne pas de fourchette ; le bas et le haut sont la fourchette de MobSimLab, environ un tiers de part et d'autre.",
+    "b753537e": "Unité TAG A1.3 (6.5.5) : pour les transports publics autres que le train, faute de meilleures données, la valeur du temps d'attente (2,0) majorée de 20 %, soit 2,4. Le bas est la valeur du temps d'attente seule et le haut le 2,5 des transports publics (6.5.3) ; la fourchette est celle de MobSimLab.",
+    "d05ece7d": "Unité TAG A1.3 (6.5.3), d'après le Passenger Demand Forecasting Handbook : le retard moyen vaut 2,5 fois le temps à bord. Les facteurs du manuel par type de flux ne sont pas publics ; le bas et le haut sont la fourchette de MobSimLab, une demi-minute de part et d'autre."
   }
 }

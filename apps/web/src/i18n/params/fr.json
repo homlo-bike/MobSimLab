@@ -728,7 +728,11 @@
     "road.junction_bus_pce": "Rapport des carrefours : équivalent en voitures d'un bus ou d'un tram",
     "road.junction_allway_headway_s": "Rapport des carrefours : intervalle entre deux voitures quittant un arrêt toutes directions par une voie",
     "appraisal.confidence.high_below": "Niveau de confiance : élevé quand moins de cette part d'un résultat repose sur des valeurs non vérifiées",
-    "appraisal.confidence.low_from": "Niveau de confiance : faible quand au moins cette part d'un résultat repose sur des valeurs non vérifiées"
+    "appraisal.confidence.low_from": "Niveau de confiance : faible quand au moins cette part d'un résultat repose sur des valeurs non vérifiées",
+    "appraisal.crowding.count": "Gain d'affluence par rapport au scénario de base : 1 compté, 0 non compté",
+    "appraisal.reliability.count": "Gain de fiabilité par rapport au scénario de base : 1 compté, 0 non compté",
+    "appraisal.reliability.ratio": "Ratio de fiabilité : valeur de l'écart type des retards sur la valeur du retard moyen",
+    "appraisal.reliability.lateness_factor": "Valeur d'une minute de retard moyen, en minutes de temps à bord"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",
