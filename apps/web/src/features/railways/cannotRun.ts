@@ -25,17 +25,23 @@ export function cannotRunNotes(railway: Network, reports: readonly LineReport[])
 
 /**
  * Purpose: the notes of {@link cannotRunNotes} for lines planned on the engine's last build (a weekday).
+ * Planned away from the page where the engine can (on the server): planned in the page, the Syria N1 network
+ * held it for over a minute, the page missed the server's heartbeats and every calculation on the server
+ * stopped and started again, so the project never finished opening.
  * Output: none when the planner cannot publish the lines at all (the run says why itself).
  * Side effects: publishes the lines with the engine.
  */
-export function lineCannotRunNotes(
-  engine: Pick<RailEngine, "publishLines">,
+export async function lineCannotRunNotes(
+  engine: Pick<RailEngine, "publishLines" | "publishLinesInWorker">,
   railway: Network,
   lines: EngineServiceLine[],
-): string[] {
+): Promise<string[]> {
   if (!lines.length || !engine.publishLines) return [];
   try {
-    return cannotRunNotes(railway, engine.publishLines(lines, "weekday").lines);
+    const pub = engine.publishLinesInWorker
+      ? await engine.publishLinesInWorker(lines, "weekday")
+      : engine.publishLines(lines, "weekday");
+    return cannotRunNotes(railway, pub.lines);
   } catch {
     return [];
   }

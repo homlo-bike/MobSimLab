@@ -180,6 +180,25 @@ describe("drawn railway for the test", () => {
     expect(engine.dispose).toHaveBeenCalled();
   });
 
+  it("plans the lines away from the page to say which cannot run, so a large network leaves the page free", async () => {
+    // Planned in the page, the Syria N1 network held it for over a minute: the page missed the server's heartbeats,
+    // every calculation on the server stopped and started again, and the project never finished opening.
+    const { loadRail, engine } = fakeRail();
+    const inPage = vi.fn(() => {
+      throw new Error("planned in the page");
+    });
+    const away = vi.fn(async () => ({
+      lines: [{ id: "M1", trips: 0, issues: ["the train stalls on a gradient too steep for it"] }],
+    }));
+    Object.assign(engine, { publishLines: inPage, publishLinesInWorker: away });
+    const net = await buildDrawnNetwork(drawn(), loadRail);
+    if (typeof net === "string") throw new Error(net);
+    expect(away).toHaveBeenCalledTimes(1);
+    expect(inPage).not.toHaveBeenCalled();
+    expect(net.cannotRun).toHaveLength(1);
+    expect(net.cannotRun[0]).toContain("M1");
+  });
+
   it("says what is missing", async () => {
     expect(await buildDrawnNetwork(null)).toBe("noTrack");
     expect(await buildDrawnNetwork({ ...drawn(), lines: [] })).toBe("noLines");
