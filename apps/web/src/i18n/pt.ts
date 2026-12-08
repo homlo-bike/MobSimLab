@@ -6,6 +6,7 @@ import { cargoBikePt } from "./cargo-bike/pt";
 import { commentsPt } from "./comments/pt";
 import { livePt } from "./live/pt";
 import { depotsPt } from "./depots/pt";
+import { lineDesignPt } from "./line-design/pt";
 import { geodataPt } from "./geodata/pt";
 import { tablesPt } from "./tables/pt";
 import { economicsPt } from "./economics/pt";
@@ -595,6 +596,7 @@ export const pt: Messages = {
   ...editorsPt,
   ...cargoBikePt,
   ...depotsPt,
+  ...lineDesignPt,
   ...geodataPt,
   ...tablesPt,
   ...economicsPt,

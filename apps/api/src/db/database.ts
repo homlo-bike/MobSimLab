@@ -43,7 +43,7 @@ export type PopulationConfidence = "high" | "medium" | "low";
  * simulation (0009_road_runs.sql), the demand model (0012_demand_runs.sql) and calendar runs
  * (0015_calendar_runs.sql).
  */
-export type RunKind = "capacity" | "sweep" | "road" | "demand" | "calendar";
+export type RunKind = "capacity" | "sweep" | "road" | "demand" | "calendar" | "line_design";
 
 type Timestamp = ColumnType<Date, Date | string | undefined, Date | string>;
 

@@ -622,5 +622,9 @@
   "rail.plan.gap_no_track": "لا توجد سكة من {from} إلى {to}",
   "rail.plan.no_track_outbound_at": "لا توجد سكة تربط المحطات في اتجاه الخط: {gap}.",
   "rail.plan.no_track_return_at": "لا توجد سكة تربط المحطات في اتجاه العودة: {gap}.",
-  "rail.track.storage_unreached": "لا يمكن لأي قطار الوصول إلى خط التخزين هذا: فهو يتصل في {station} بخط المحطة {tracks} الذي لا يؤدي إليه أي خط تشغيل. صِله بخط محطة يستخدمه الخط، أو بالخط عبر تحويلة."
+  "rail.track.storage_unreached": "لا يمكن لأي قطار الوصول إلى خط التخزين هذا: فهو يتصل في {station} بخط المحطة {tracks} الذي لا يؤدي إليه أي خط تشغيل. صِله بخط محطة يستخدمه الخط، أو بالخط عبر تحويلة.",
+  "api.simulation.demand_run_not_finished_design": "لم ينته تشغيل الطلب بعد؛ تُصمَّم الخطوط من رحلاته",
+  "api.simulation.line_design_no_options": "لا يحتوي تصميم الخطوط هذا على خيارات للحفظ",
+  "api.simulation.no_such_demand_run": "لا يوجد تشغيل طلب كهذا في هذا المشروع",
+  "api.simulation.no_such_line_design": "لا يوجد تصميم خطوط كهذا في هذا المشروع"
 }

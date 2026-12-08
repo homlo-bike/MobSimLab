@@ -6,6 +6,7 @@ import { cargoBikeHi } from "./cargo-bike/hi";
 import { commentsHi } from "./comments/hi";
 import { liveHi } from "./live/hi";
 import { depotsHi } from "./depots/hi";
+import { lineDesignHi } from "./line-design/hi";
 import { geodataHi } from "./geodata/hi";
 import { tablesHi } from "./tables/hi";
 import { economicsHi } from "./economics/hi";
@@ -590,6 +591,7 @@ export const hi: Messages = {
   ...editorsHi,
   ...cargoBikeHi,
   ...depotsHi,
+  ...lineDesignHi,
   ...geodataHi,
   ...tablesHi,
   ...economicsHi,

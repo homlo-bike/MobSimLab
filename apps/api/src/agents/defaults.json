@@ -11,6 +11,7 @@
   "layover_min": "timetable.layover_min",
   "spare_share": "mode.spare_share",
   "colour": "mode.colour",
+  "opex_vehicle_hour": "cost.opex.vehicle_hour",
   "walk_speed_kmh": "demand.walk_speed_kmh",
   "crossing_delay_s": "walk.crossing_delay_s",
   "walk_rule_minutes": "analysis.walk_rule_minutes",
@@ -18,7 +19,10 @@
   "frequent_headway_min": "analysis.frequent_headway_min",
   "min_change_s": "journey.min_change_s",
   "same_name_station_m": "journey.same_name_station_m",
-  "walk_slope_k": "journey.walk_slope_k"
+  "walk_slope_k": "journey.walk_slope_k",
+  "directness_warn_ratio": "street.directness_warn_ratio",
+  "opex_overhead_share": "cost.opex.overhead_share",
+  "days_per_year": "cost.days_per_year"
  },
  "modes": {
   "bus": {
@@ -35,7 +39,8 @@
    "recovery_share": 0.15,
    "layover_min": 5,
    "spare_share": 0.15,
-   "colour": "#8E3A8C"
+   "colour": "#8E3A8C",
+   "opex_vehicle_hour": 90
   },
   "brt": {
    "max_speed_kmh": 70,
@@ -51,7 +56,8 @@
    "recovery_share": 0.15,
    "layover_min": 5,
    "spare_share": 0.15,
-   "colour": "#C2185B"
+   "colour": "#C2185B",
+   "opex_vehicle_hour": 100
   },
   "trolleybus": {
    "max_speed_kmh": 60,
@@ -67,7 +73,8 @@
    "recovery_share": 0.15,
    "layover_min": 5,
    "spare_share": 0.15,
-   "colour": "#6A8E23"
+   "colour": "#6A8E23",
+   "opex_vehicle_hour": 100
   },
   "intercity_bus": {
    "max_speed_kmh": 100,
@@ -83,7 +90,8 @@
    "recovery_share": 0.15,
    "layover_min": 15,
    "spare_share": 0.15,
-   "colour": "#7B5E3B"
+   "colour": "#7B5E3B",
+   "opex_vehicle_hour": 75
   },
   "tram": {
    "max_speed_kmh": 60,
@@ -99,7 +107,8 @@
    "recovery_share": 0.12,
    "layover_min": 5,
    "spare_share": 0.15,
-   "colour": "#D32F2F"
+   "colour": "#D32F2F",
+   "opex_vehicle_hour": 90
   },
   "light_rail": {
    "max_speed_kmh": 80,
@@ -115,7 +124,8 @@
    "recovery_share": 0.12,
    "layover_min": 5,
    "spare_share": 0.15,
-   "colour": "#E65100"
+   "colour": "#E65100",
+   "opex_vehicle_hour": 90
   },
   "metro": {
    "max_speed_kmh": 80,
@@ -131,7 +141,8 @@
    "recovery_share": 0.05,
    "layover_min": 3,
    "spare_share": 0.12,
-   "colour": "#1565C0"
+   "colour": "#1565C0",
+   "opex_vehicle_hour": 90
   },
   "commuter_rail": {
    "max_speed_kmh": 120,
@@ -147,7 +158,8 @@
    "recovery_share": 0.05,
    "layover_min": 5,
    "spare_share": 0.12,
-   "colour": "#2E7D32"
+   "colour": "#2E7D32",
+   "opex_vehicle_hour": 90
   },
   "regional_rail": {
    "max_speed_kmh": 160,
@@ -163,7 +175,8 @@
    "recovery_share": 0.05,
    "layover_min": 10,
    "spare_share": 0.12,
-   "colour": "#546E7A"
+   "colour": "#546E7A",
+   "opex_vehicle_hour": 90
   },
   "long_distance_rail": {
    "max_speed_kmh": 200,
@@ -179,7 +192,8 @@
    "recovery_share": 0.05,
    "layover_min": 25,
    "spare_share": 0.1,
-   "colour": "#37474F"
+   "colour": "#37474F",
+   "opex_vehicle_hour": 90
   },
   "high_speed_rail": {
    "max_speed_kmh": 300,
@@ -195,7 +209,8 @@
    "recovery_share": 0.05,
    "layover_min": 25,
    "spare_share": 0.1,
-   "colour": "#212121"
+   "colour": "#212121",
+   "opex_vehicle_hour": 90
   }
  },
  "walk_speed_kmh": 4.5,
@@ -205,5 +220,8 @@
  "frequent_headway_min": 15,
  "min_change_s": 60,
  "same_name_station_m": 600,
- "walk_slope_k": 3.5
+ "walk_slope_k": 3.5,
+ "directness_warn_ratio": 1.4,
+ "opex_overhead_share": 0.15,
+ "days_per_year": 300
 }

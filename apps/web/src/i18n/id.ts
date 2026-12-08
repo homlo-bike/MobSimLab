@@ -6,6 +6,7 @@ import { cargoBikeId } from "./cargo-bike/id";
 import { commentsId } from "./comments/id";
 import { liveId } from "./live/id";
 import { depotsId } from "./depots/id";
+import { lineDesignId } from "./line-design/id";
 import { geodataId } from "./geodata/id";
 import { tablesId } from "./tables/id";
 import { economicsId } from "./economics/id";
@@ -594,6 +595,7 @@ export const id: Messages = {
   ...editorsId,
   ...cargoBikeId,
   ...depotsId,
+  ...lineDesignId,
   ...geodataId,
   ...tablesId,
   ...economicsId,
