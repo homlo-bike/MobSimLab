@@ -1814,4 +1814,66 @@ export const editorsId = {
     "Jumlah bus yang dapat menaikkan penumpang bersamaan di halte ini. Kosong: nilai pustaka. Jika beberapa layanan berbagi halte, angka terbesar yang dipakai.",
   "capacity.street.together":
     "Semua layanan jalan berjalan bersama: bus dari layanan berbeda bertemu di halte bersama dan mengantre saat semua tempat naik turun terisi.",
+  "acc.title": "Akses ke tujuan",
+  "acc.intro":
+    "Berapa banyak pekerjaan, sekolah, perguruan tinggi, rumah sakit, dan klinik yang dapat dicapai penduduk setiap zona permintaan dengan angkutan umum dan berjalan kaki dalam 30, 45, dan 60 menit, sebelum dan sesudah jalur proyek. Waktu dihitung dari pintu ke pintu dari pusat zona, dirata-ratakan atas keberangkatan setiap 10 menit dari 07:00 sampai 09:00.",
+  "acc.beforeGtfs":
+    "Sebelum: jaringan yang ada, diimpor dari GTFS ({count} feed). Sesudah: jalur proyek dan jaringan yang ada.",
+  "acc.beforeWalk":
+    "Sebelum: hanya berjalan kaki, karena tidak ada jaringan yang diimpor dari GTFS. Sesudah: jalur proyek.",
+  "acc.drawFirst": "Gambar jalur jalan atau terbitkan jalur kereta terlebih dahulu.",
+  "acc.compute": "Hitung akses",
+  "acc.computeAgain": "Hitung lagi",
+  "acc.step.zones": "Memuat penduduk, pekerjaan, dan tempat di zona…",
+  "acc.step.before": "Waktu perjalanan sebelum…",
+  "acc.step.after": "Waktu perjalanan sesudah…",
+  "acc.stale": "Jalur, zona, atau tujuan berubah sejak perhitungan ini. Hitung lagi untuk memperbaruinya.",
+  "acc.what": "Tujuan",
+  "acc.within": "Dalam",
+  "acc.minutes": "{minutes} mnt",
+  "acc.kind.jobs": "Pekerjaan",
+  "acc.kind.schools": "Sekolah",
+  "acc.kind.universities": "Universitas dan akademi",
+  "acc.kind.hospitals": "Rumah sakit",
+  "acc.kind.clinics": "Klinik dan dokter",
+  "acc.headline":
+    "Seorang penduduk rata-rata mencapai {after} {what} dalam {minutes} mnt, dibanding {before} sebelumnya.",
+  "acc.gaining":
+    "{people} dari {total} penduduk mencapai lebih banyak dari sebelumnya; {newly} mencapai untuk pertama kali.",
+  "acc.showOnMap": "Tampilkan di peta",
+  "acc.mapShows": "Peta menampilkan",
+  "acc.show.after": "Sesudah",
+  "acc.show.before": "Sebelum",
+  "acc.show.gain": "Tambahan",
+  "acc.legend.none": "tidak ada",
+  "acc.legend.noGain": "tidak bertambah",
+  "acc.selected":
+    "{name}: {people} penduduk mencapai {after} {what} dalam {minutes} mnt ({before} sebelumnya).",
+  "acc.table": "Akses per zona",
+  "acc.tableCaption":
+    "{what} dalam {minutes} mnt, tambahan terbesar lebih dulu. Ketuk zona untuk menuju ke sana.",
+  "acc.col.zone": "Zona",
+  "acc.col.people": "Penduduk",
+  "acc.col.before": "Sebelum",
+  "acc.col.after": "Sesudah",
+  "acc.col.gain": "Tambahan",
+  "acc.prev": "Sebelumnya",
+  "acc.next": "Berikutnya",
+  "acc.page": "Halaman {page} dari {pages}",
+  "acc.note":
+    "Ukuran peluang kumulatif (Geurs dan van Wee 2004). Pekerjaan, sekolah, rumah sakit, dan tempat lain berasal dari zona permintaan: nilai milik proyek, jika tidak dari WorldPop dan OpenStreetMap. Jalan kaki ke dan dari halte adalah garis lurus dikali faktor memutar, dengan kecepatan jalan kaki perencana perjalanan.",
+  "acc.note.capped": "{count} petak peta bangunan dan tempat dilewati: zona mencakup area yang terlalu luas.",
+  "acc.note.outside": "{count} tujuan yang diunggah berada di luar semua zona dan tidak dihitung.",
+  "acc.note.noCountry": "Proporsi pekerja negara tidak dapat dimuat, jadi digunakan proporsi yang lazim.",
+  "acc.upload.title": "Tujuan Anda sendiri",
+  "acc.upload.hint":
+    "Unggah berkas GeoJSON berisi titik. Kategori diambil dari properti category, kind, type, atau amenity, jumlah dari count, jobs, capacity, weight, atau value (1 jika tidak ada).",
+  "acc.upload.button": "Unggah tujuan",
+  "acc.upload.replace": "Ganti",
+  "acc.upload.remove": "Hapus",
+  "acc.upload.loaded": "{name}: {count} titik ({kinds})",
+  "acc.upload.notGeoJson": "Ini bukan berkas GeoJSON dengan fitur.",
+  "acc.upload.noPoints": "Berkas tidak berisi titik.",
+  "acc.upload.skipped":
+    "{count} fitur dilewati: tanpa posisi, lebih dari 10.000 titik, atau lebih dari 12 kategori.",
 } satisfies EditorMessages;

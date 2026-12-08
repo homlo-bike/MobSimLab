@@ -1831,4 +1831,66 @@ export const editorsUz = {
     "Bu bekatda bir vaqtda yo‘lovchi oladigan avtobuslar soni. Bo‘sh: kutubxona qiymati. Yo‘nalishlar bekatni bo‘lishsa, eng katta son olinadi.",
   "capacity.street.together":
     "Barcha ko‘cha yo‘nalishlari birga yurdi: turli yo‘nalish avtobuslari umumiy bekatlarda uchrashadi va barcha joylar band bo‘lsa navbatga turadi.",
+  "acc.title": "Manzillarga yetib borish imkoni",
+  "acc.intro":
+    "Har bir talab hududi aholisi jamoat transporti va piyoda 30, 45 va 60 daqiqada nechta ish o'rni, maktab, oliygoh, kasalxona va poliklinikaga yeta oladi, loyiha yo'nalishlaridan oldin va keyin. Vaqt hudud markazidan eshikdan eshikkacha, 07:00 dan 09:00 gacha har 10 daqiqadagi jo'nashlarning o'rtachasi.",
+  "acc.beforeGtfs":
+    "Oldin: GTFS dan import qilingan mavjud tarmoq ({count} manba). Keyin: loyiha yo'nalishlari va mavjud tarmoq.",
+  "acc.beforeWalk":
+    "Oldin: faqat piyoda, chunki GTFS dan mavjud tarmoq import qilinmagan. Keyin: loyiha yo'nalishlari.",
+  "acc.drawFirst": "Avval ko'cha yo'nalishini chizing yoki temir yo'l yo'nalishlarini e'lon qiling.",
+  "acc.compute": "Yetib borishni hisoblash",
+  "acc.computeAgain": "Qayta hisoblash",
+  "acc.step.zones": "Hududlarning aholisi, ish o'rinlari va joylari yuklanmoqda…",
+  "acc.step.before": "Oldingi yo'l vaqtlari…",
+  "acc.step.after": "Keyingi yo'l vaqtlari…",
+  "acc.stale":
+    "Hisoblashdan keyin yo'nalishlar, hududlar yoki manzillar o'zgardi. Yangilash uchun qayta hisoblang.",
+  "acc.what": "Manzillar",
+  "acc.within": "Ichida",
+  "acc.minutes": "{minutes} daq",
+  "acc.kind.jobs": "Ish o'rinlari",
+  "acc.kind.schools": "Maktablar",
+  "acc.kind.universities": "Universitetlar va kollejlar",
+  "acc.kind.hospitals": "Kasalxonalar",
+  "acc.kind.clinics": "Poliklinikalar va shifokorlar",
+  "acc.headline": "Bir aholi o'rtacha {minutes} daqiqada {after} ({what}) ga yetadi, oldin {before}.",
+  "acc.gaining":
+    "{total} aholidan {people} kishi avvalgidan ko'proqqa yetadi; {newly} kishi ilk bor biror joyga yetadi.",
+  "acc.showOnMap": "Xaritada ko'rsatish",
+  "acc.mapShows": "Xarita ko'rsatadi",
+  "acc.show.after": "Keyin",
+  "acc.show.before": "Oldin",
+  "acc.show.gain": "O'sish",
+  "acc.legend.none": "yo'q",
+  "acc.legend.noGain": "o'sish yo'q",
+  "acc.selected": "{name}: {people} aholi {minutes} daqiqada {after} ({what}) ga yetadi (oldin {before}).",
+  "acc.table": "Hududlar bo'yicha yetib borish",
+  "acc.tableCaption":
+    "{minutes} daqiqadagi {what}, eng katta o'sish birinchi. Hududga o'tish uchun unga teging.",
+  "acc.col.zone": "Hudud",
+  "acc.col.people": "Aholi",
+  "acc.col.before": "Oldin",
+  "acc.col.after": "Keyin",
+  "acc.col.gain": "O'sish",
+  "acc.prev": "Oldingi",
+  "acc.next": "Keyingi",
+  "acc.page": "{page} / {pages} sahifa",
+  "acc.note":
+    "Jamlangan imkoniyatlar o'lchovi (Geurs va van Wee 2004). Ish o'rinlari, maktablar, kasalxonalar va boshqa joylar talab hududlaridan olinadi: loyihaning o'z qiymatlari, aks holda WorldPop va OpenStreetMap. Bekatlarga piyoda yurish to'g'ri chiziqni aylanma koeffitsiyentiga ko'paytirilgani, sayohat rejalashtiruvchining piyoda tezligida.",
+  "acc.note.capped":
+    "Binolar va joylarning {count} ta xarita plitkasi chiqarib tashlandi: hududlar juda katta maydonni qamraydi.",
+  "acc.note.outside": "Yuklangan {count} ta manzil hech bir hudud ichida emas va hisoblanmaydi.",
+  "acc.note.noCountry": "Mamlakatdagi bandlar ulushi yuklanmadi, shuning uchun odatiy ulush ishlatiladi.",
+  "acc.upload.title": "O'z manzillaringiz",
+  "acc.upload.hint":
+    "Nuqtalardan iborat GeoJSON faylini yuklang. Toifa category, kind, type yoki amenity xossasidan, soni count, jobs, capacity, weight yoki value dan olinadi (bo'lmasa 1).",
+  "acc.upload.button": "Manzillarni yuklash",
+  "acc.upload.replace": "Almashtirish",
+  "acc.upload.remove": "O'chirish",
+  "acc.upload.loaded": "{name}: {count} nuqta ({kinds})",
+  "acc.upload.notGeoJson": "Bu obyektli GeoJSON fayli emas.",
+  "acc.upload.noPoints": "Faylda nuqta yo'q.",
+  "acc.upload.skipped":
+    "{count} obyekt chiqarib tashlandi: joylashuvsiz, 10 000 dan ortiq nuqta yoki 12 dan ortiq toifa.",
 } satisfies EditorMessages;

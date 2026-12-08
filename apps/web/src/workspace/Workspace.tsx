@@ -1837,6 +1837,8 @@ export function Workspace({
                   results={results}
                   pluginSaved={pluginSaved}
                   roadRuns={roadRuns}
+                  networkTimetable={networkTimetable}
+                  benefitsApi={benefitsApiOfProject}
                 />
               )}
             </div>

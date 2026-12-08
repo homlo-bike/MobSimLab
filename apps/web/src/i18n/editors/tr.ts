@@ -1786,4 +1786,68 @@ export const editorsTr = {
     "Bu durakta aynı anda yolcu alabilen otobüs sayısı. Boş: kütüphanedeki değer. Hatlar durağı paylaşıyorsa en büyük sayı geçerlidir.",
   "capacity.street.together":
     "Tüm cadde hatları birlikte çalıştı: farklı hatların otobüsleri ortak duraklarda karşılaşır ve tüm yükleme yerleri doluyken kuyruğa girer.",
+  "acc.title": "Fırsatlara erişim",
+  "acc.intro":
+    "Her talep bölgesindeki insanların toplu taşımayla ve yürüyerek 30, 45 ve 60 dakikada kaç işe, okula, üniversiteye, hastaneye ve sağlık ocağına ulaşabildiği, projenin hatlarından önce ve sonra. Süreler bölge merkezinden kapıdan kapıya olup 07:00 ile 09:00 arasında her 10 dakikada bir kalkışların ortalamasıdır.",
+  "acc.beforeGtfs":
+    "Önce: GTFS'ten içe aktarılan mevcut ağ ({count} besleme). Sonra: projenin hatları ve mevcut ağ.",
+  "acc.beforeWalk":
+    "Önce: yalnızca yürüyüş, çünkü GTFS'ten içe aktarılmış mevcut ağ yok. Sonra: projenin hatları.",
+  "acc.drawFirst": "Önce bir cadde hattı çizin veya demiryolu hatlarını yayımlayın.",
+  "acc.compute": "Erişimi hesapla",
+  "acc.computeAgain": "Yeniden hesapla",
+  "acc.step.zones": "Bölgelerin nüfusu, işleri ve yerleri yükleniyor…",
+  "acc.step.before": "Önceki yolculuk süreleri…",
+  "acc.step.after": "Sonraki yolculuk süreleri…",
+  "acc.stale":
+    "Bu hesaplamadan sonra hatlar, bölgeler veya hedefler değişti. Güncellemek için yeniden hesaplayın.",
+  "acc.what": "Hedefler",
+  "acc.within": "İçinde",
+  "acc.minutes": "{minutes} dk",
+  "acc.kind.jobs": "İşler",
+  "acc.kind.schools": "Okullar",
+  "acc.kind.universities": "Üniversiteler ve yüksekokullar",
+  "acc.kind.hospitals": "Hastaneler",
+  "acc.kind.clinics": "Klinikler ve doktorlar",
+  "acc.headline":
+    "Bir sakin {minutes} dk içinde ortalama {after} {what} hedefine ulaşıyor, önceden {before}.",
+  "acc.gaining":
+    "{total} sakinden {people} kişi öncekinden fazlasına ulaşıyor; {newly} kişi ilk kez bir yere ulaşıyor.",
+  "acc.showOnMap": "Haritada göster",
+  "acc.mapShows": "Harita gösteriyor",
+  "acc.show.after": "Sonra",
+  "acc.show.before": "Önce",
+  "acc.show.gain": "Kazanç",
+  "acc.legend.none": "yok",
+  "acc.legend.noGain": "kazanç yok",
+  "acc.selected":
+    "{name}: {people} sakin {minutes} dk içinde {after} {what} hedefine ulaşıyor (önceden {before}).",
+  "acc.table": "Bölgeye göre erişim",
+  "acc.tableCaption":
+    "{minutes} dk içinde {what}, en büyük kazanç önce. Bir bölgeye gitmek için ona dokunun.",
+  "acc.col.zone": "Bölge",
+  "acc.col.people": "Sakinler",
+  "acc.col.before": "Önce",
+  "acc.col.after": "Sonra",
+  "acc.col.gain": "Kazanç",
+  "acc.prev": "Önceki",
+  "acc.next": "Sonraki",
+  "acc.page": "Sayfa {page} / {pages}",
+  "acc.note":
+    "Kümülatif fırsatlar ölçüsü (Geurs ve van Wee 2004). İşler, okullar, hastaneler ve diğer yerler talep bölgelerinden gelir: projenin kendi değerleri, yoksa WorldPop ve OpenStreetMap. Duraklara yürüyüşler düz çizgi çarpı dolanma katsayısıdır, yolculuk planlayıcısının yürüme hızıyla.",
+  "acc.note.capped":
+    "Binaların ve yerlerin {count} harita karesi dışarıda bırakıldı: bölgeler çok büyük bir alanı kapsıyor.",
+  "acc.note.outside": "Yüklenen {count} hedef hiçbir bölgenin içinde değil ve sayılmıyor.",
+  "acc.note.noCountry": "Ülkenin çalışan payı yüklenemedi, bu yüzden olağan bir pay kullanılıyor.",
+  "acc.upload.title": "Kendi hedefleriniz",
+  "acc.upload.hint":
+    "Noktalardan oluşan bir GeoJSON dosyası yükleyin. Kategori category, kind, type veya amenity özelliğinden, sayı count, jobs, capacity, weight veya value özelliğinden gelir (yoksa 1).",
+  "acc.upload.button": "Hedefleri yükle",
+  "acc.upload.replace": "Değiştir",
+  "acc.upload.remove": "Kaldır",
+  "acc.upload.loaded": "{name}: {count} nokta ({kinds})",
+  "acc.upload.notGeoJson": "Bu, öğeler içeren bir GeoJSON dosyası değil.",
+  "acc.upload.noPoints": "Dosyada nokta yok.",
+  "acc.upload.skipped":
+    "{count} öğe dışarıda bırakıldı: konumsuz, 10.000'den fazla nokta veya 12'den fazla kategori.",
 } satisfies EditorMessages;
