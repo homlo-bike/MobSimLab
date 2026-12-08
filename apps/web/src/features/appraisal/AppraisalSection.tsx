@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { Fragment, useContext, useMemo } from "react";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -22,7 +22,7 @@ import {
 } from "./inputs";
 import type { EnergyEstimate } from "../energy/types";
 import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
-import { TablePart } from "../tables/sections";
+import { TablePart, TablesGo } from "../tables/sections";
 import { type BackCheckRow, type BackCheckValue, ridershipBackCheck } from "./backcheck";
 import {
   ACCESS_BY_BAND,
@@ -342,7 +342,7 @@ export function AppraisalSection({
             </p>
             {units && <UnitsLine u={units} money={money} />}
             {afford && <AffordabilityLine a={afford} money={money} />}
-            {conf && <ConfidenceTable c={conf} />}
+            {conf && <ConfidenceTable c={conf} demand={!!demand?.appraisal} />}
             <Breakdown
               p={total.central}
               row={total}
@@ -1439,7 +1439,7 @@ function SettingRow({
   const modeName = mode === "*" ? "" : ` (${modeLabel(mode)})`;
   const choices = CHOICES[k];
   return (
-    <tr className="border-b border-slate-100">
+    <tr id={mode === "*" ? settingAnchor(k) : undefined} className="border-b border-slate-100">
       <td className={td}>
         {label}
         {modeName}
@@ -1585,16 +1585,45 @@ function Carbon({ p }: { p: Present }) {
   );
 }
 
+/** The name of each result in the confidence table: the labels the results already use. */
+const CONF_LABEL: Record<ConfidenceOf, MessageKey> = {
+  enpv: "apr.tile.enpv",
+  bcr: "apr.tile.bcr",
+  user: "apr.item.user",
+  external: "apr.item.external",
+  health: "apr.item.health",
+  carbon: "apr.item.carbon",
+  gdp: "apr.item.gdp",
+  fares: "apr.item.fares",
+  costs: "apr.costs",
+};
+
 /**
  * Purpose: the confidence label of each headline result and benefit (#314): high, medium or low by the share
  * of its uncertainty that rests on unchecked values, with the unchecked inputs that weigh most on it.
  */
-function ConfidenceTable({ c }: { c: Record<ConfidenceOf, Confidence | null> }) {
+function ConfidenceTable({ c, demand }: { c: Record<ConfidenceOf, Confidence | null>; demand: boolean }) {
   const { t, language } = useI18n();
+  const go = useContext(TablesGo);
   const label = (i: { name: string; label: string }) =>
     hasMessage(`apr.in.${i.name}`)
       ? t(`apr.in.${i.name}` as MessageKey)
       : paramLabel(language, i.name, i.label);
+  // Each input links to where its values are (in the Tables tab only).
+  const input = (i: { name: string; label: string }) => {
+    if (!go) return label(i);
+    const [section, anchor] = confidenceTarget(i.name, demand);
+    return (
+      <button
+        type="button"
+        className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+        onClick={() => go(section, anchor)}
+      >
+        {label(i)}
+      </button>
+    );
+  };
+  const MARK = "\u0000";
   const rows = CONFIDENCE_OF.filter((k) => c[k]);
   if (!rows.length) return null;
   return (
@@ -1617,7 +1646,7 @@ function ConfidenceTable({ c }: { c: Record<ConfidenceOf, Confidence | null> }) 
               const x = c[k]!;
               return (
                 <tr key={k} className="border-b border-slate-100">
-                  <td className={td}>{t(`apr.conf.of.${k}` as MessageKey)}</td>
+                  <td className={td}>{t(CONF_LABEL[k])}</td>
                   <td className={td}>
                     <span
                       className={
@@ -1632,10 +1661,26 @@ function ConfidenceTable({ c }: { c: Record<ConfidenceOf, Confidence | null> }) 
                     </span>
                   </td>
                   <td className={td}>
-                    {t("apr.conf.why", {
-                      share: `${Math.round(x.unchecked * 100)} %`,
-                      inputs: x.inputs.map(label).join(", ") || "–",
-                    })}
+                    {(() => {
+                      const [before, after = ""] = t("apr.conf.why", {
+                        share: `${Math.round(x.unchecked * 100)} %`,
+                        inputs: MARK,
+                      }).split(MARK);
+                      return (
+                        <>
+                          {before}
+                          {x.inputs.length
+                            ? x.inputs.map((i, n) => (
+                                <Fragment key={i.name}>
+                                  {n ? ", " : null}
+                                  {input(i)}
+                                </Fragment>
+                              ))
+                            : "–"}
+                          {after}
+                        </>
+                      );
+                    })()}
                   </td>
                 </tr>
               );
@@ -1645,6 +1690,21 @@ function ConfidenceTable({ c }: { c: Record<ConfidenceOf, Confidence | null> }) 
       </div>
     </section>
   );
+}
+
+/** Anchor of a value's row in the appraisal settings (the confidence labels link to it). */
+const settingAnchor = (k: string) => `apr-set-${k}`;
+
+/**
+ * Purpose: where the values of a confidence label's input are: a section of the Tables tab and, for an appraisal
+ * value, its row in the settings.
+ */
+export function confidenceTarget(name: string, demand: boolean): [string, string | undefined] {
+  if (name === "input.opex") return ["costs.operating", undefined];
+  if (name.startsWith("input.") && name !== "input.gdp") return ["costs.construction", undefined];
+  if (name === "ridership") return [demand ? "demand.results" : "benefits.settings", undefined];
+  if (name === "input.gdp") return ["benefits.settings", undefined];
+  return ["appraisal.settings", settingAnchor(name)];
 }
 
 /**

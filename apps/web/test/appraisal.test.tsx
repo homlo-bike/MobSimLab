@@ -1985,3 +1985,18 @@ describe("confidence labels and relatable units (#314)", () => {
     expect(c.health).toBeNull();
   });
 });
+
+describe("confidence label links (#314)", () => {
+  it("sends each input to where its values are", async () => {
+    const { confidenceTarget } = await import("../src/features/appraisal/AppraisalSection");
+    expect(confidenceTarget("input.capex", false)).toEqual(["costs.construction", undefined]);
+    expect(confidenceTarget("input.opex", false)).toEqual(["costs.operating", undefined]);
+    expect(confidenceTarget("ridership", true)).toEqual(["demand.results", undefined]);
+    expect(confidenceTarget("ridership", false)).toEqual(["benefits.settings", undefined]);
+    expect(confidenceTarget("input.gdp", false)).toEqual(["benefits.settings", undefined]);
+    expect(confidenceTarget("appraisal.vot.commute", false)).toEqual([
+      "appraisal.settings",
+      "apr-set-appraisal.vot.commute",
+    ]);
+  });
+});
