@@ -161,6 +161,10 @@ describe("street line run", () => {
     const calm = runStreetLine(bus(10), 0, { ...params, stability_runs: 4 })!;
     expect(r.mean_delay_s).toBeGreaterThan(calm.mean_delay_s);
     expect(r.punctuality).toBeLessThan(calm.punctuality);
+    // Lateness for the reliability benefit (#304): early counts as on time, so the mean is at least the
+    // mean delay, and heavier traffic spreads it more.
+    expect(r.mean_lateness_s!).toBeGreaterThanOrEqual(r.mean_delay_s);
+    expect(r.sd_lateness_s!).toBeGreaterThan(calm.sd_lateness_s!);
   });
 
   it("is the same with the same seed", () => {

@@ -2036,6 +2036,85 @@
     ]
    }
   },
+  "appraisal.crowding.count": {
+   "label": "Crowding benefit against the base scenario: 1 counted, 0 left out",
+   "unit": "category",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.reliability.count": {
+   "label": "Reliability benefit against the base scenario: 1 counted, 0 left out",
+   "unit": "category",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.reliability.ratio": {
+   "label": "Reliability ratio: value of the standard deviation of lateness over the value of average lateness",
+   "unit": "ratio",
+   "values": {
+    "*": [
+     1.0,
+     1.4,
+     1.8
+    ]
+   }
+  },
+  "appraisal.reliability.lateness_factor": {
+   "label": "Value of a minute of average lateness, in minutes of in-vehicle time",
+   "unit": "×",
+   "values": {
+    "*": [
+     2.0,
+     2.4,
+     2.5
+    ],
+    "tram": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "light_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "metro": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "commuter_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "regional_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "long_distance_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "high_speed_rail": [
+     2.0,
+     2.5,
+     3.0
+    ]
+   }
+  },
   "appraisal.equity.count": {
    "label": "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out",
    "unit": "category",
@@ -2079,6 +2158,39 @@
      0.7
     ]
    }
+  },
+  "demand.transit.crowding.start_load_factor": {
+   "label": "Public transport assignment: load factor at which crowding starts to weigh on the ride",
+   "unit": "share",
+   "values": {
+    "*": [
+     0.3,
+     0.5,
+     0.8
+    ]
+   }
+  },
+  "demand.transit.crowding.full_multiplier": {
+   "label": "Public transport assignment: weight of a minute on board when every place is taken",
+   "unit": "×",
+   "values": {
+    "*": [
+     1.4,
+     1.6,
+     2.0
+    ]
+   }
+  },
+  "demand.transit.crowding.max_multiplier": {
+   "label": "Public transport assignment: highest weight of a minute on board in an overfull vehicle",
+   "unit": "×",
+   "values": {
+    "*": [
+     2.0,
+     2.5,
+     3.0
+    ]
+   }
   }
  },
  "checked": {
@@ -2113,6 +2225,7 @@
   "appraisal.contingency.p90.pre_tender": 1.0,
   "appraisal.contingency.p90.strategic": 1.0,
   "appraisal.conversion_factor": 0.0,
+  "appraisal.crowding.count": 1.0,
   "appraisal.design_stage": 1.0,
   "appraisal.discount.after_30": 1.0,
   "appraisal.discount.after_75": 1.0,
@@ -2235,6 +2348,9 @@
   "appraisal.ramp_up.year1": 0.0,
   "appraisal.ramp_up.year2": 0.0,
   "appraisal.ramp_up.year3": 0.0,
+  "appraisal.reliability.count": 1.0,
+  "appraisal.reliability.lateness_factor": 1.0,
+  "appraisal.reliability.ratio": 1.0,
   "appraisal.road_deaths.elasticity": 0.0,
   "appraisal.shadow_exchange_rate_factor": 1.0,
   "appraisal.shadow_wage_factor": 1.0,

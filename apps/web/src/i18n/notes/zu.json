@@ -353,7 +353,9 @@
     "26f0b2fe": "ukuhlolwa: ubani ozuzayo",
     "29dab964": "ukwabiwa kwezokuthutha zomphakathi: isixuku",
     "08129c5c": "ukuhlolwa kohlelo: imigqa yemigwaqo ihlangana eziteshini ezabelwanayo",
-    "04549c99": "ukuhlola: amazinga okwethemba"
+    "04549c99": "ukuhlola: amazinga okwethemba",
+    "d70e623e": "ukuhlola: inzuzo yokuminyana okuncane",
+    "8947db2d": "ukuhlola: inzuzo yokuthembeka"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1287,6 +1289,11 @@
     "497b4ecb": "Okuluhlaza kusenesikhathi akukwazi ukufushanisa okuluhlaza kokunye ukunyakaza ngaphansi kobuncane: cishe imizuzwana engu-7 emadolobheni (5 emigwaqweni emincane, 10 lapho abahamba ngezinyawo abaningi bewela), ukuze kungabikho othola okuluhlaza okufushane kakhulu.",
     "264ba0f6": "Isigaba esifakiwe sidinga kuphela ukudlulisa ibhasi noma ithilamu elilindile: imizuzwana engu-6 kuya ku-12 yokuluhlaza, bese umjikelezo uqhubeka lapho ubukhona.",
     "a13373ec": "Okuphuzi kuthatha imizuzwana engu-3 emadolobheni amaningi ku-50 km/h, kuze kufike ku-4 emigwaqweni esheshayo; isigaba esifakiwe sithola okuphuzi okufanayo nhlangothi zombili.",
-    "e85e5217": "Ukubekwa phambili okunemibandela kuvame ukunikezwa izimoto eziphuze imizuzu engu-1 kuya ku-3 noma ngaphezulu, ukuze lezo ezisesikhathini zingathathi okuluhlaza kwethrafikhi ewelayo; imizuzu engu-2 ifana nomkhawulo wokuphuza wemiphumela."
+    "e85e5217": "Ukubekwa phambili okunemibandela kuvame ukunikezwa izimoto eziphuze imizuzu engu-1 kuya ku-3 noma ngaphezulu, ukuze lezo ezisesikhathini zingathathi okuluhlaza kwethrafikhi ewelayo; imizuzu engu-2 ifana nomkhawulo wokuphuza wemiphumela.",
+    "e46c67bd": "Umzuzu owodwa emotweni uba nzima kakhulu uma imoto igcwele. Iyunithi ye-TAG A5.3 (3.2.3, 3.2.4 nethebula 5) ibala ukwehla kokuminyana njengenzuzo yekhwalithi yohambo, ngomthetho wengxenye. Izisindo ngokwezinga lokugcwala zingezemodeli yesidingo (amanani e-demand.transit.crowding), ukuze ukuhlola nokwabiwa kuvumelane. Kubalwa kuphela uma kuqhathaniswa nesimo sesisekelo esinokuhlolwa kwesistimu; ukukhetha kwakho – akushintshi ekubaleni kwe-Monte Carlo.",
+    "badc1fdb": "Abagibeli bayayazisa insizakalo abangayethemba. Iyunithi ye-TAG A1.3 (isigaba 6.5) ilinganisa inani lokusabalala kokubambezeleka kwezokuthutha zomphakathi. Kubalwa kuphela uma kuqhathaniswa nesimo sesisekelo esinokuhlolwa kwesistimu; ukukhetha kwakho – akushintshi ekubaleni kwe-Monte Carlo.",
+    "9187430c": "Iyunithi ye-TAG A1.3 (6.5.3) incoma u-1.4 kuzo zonke izinhloso nazo zonke izindlela zokuthutha zomphakathi. I-TAG ayinikezi uhla; okuphansi nokuphezulu wuhla lwe-MobSimLab, cishe ingxenye eyodwa kwezintathu ohlangothini ngalunye.",
+    "b753537e": "Iyunithi ye-TAG A1.3 (6.5.5): kwezokuthutha zomphakathi ngaphandle kwesitimela, uma kungekho bufakazi obungcono, inani lesikhathi sokulinda (2.0) kanye nokwengeza okungu-20 %, okungu-2.4. Okuphansi yinani lesikhathi sokulinda kuphela, okuphezulu ngu-2.5 wezokuthutha zomphakathi (6.5.3); uhla olwe-MobSimLab.",
+    "d05ece7d": "Iyunithi ye-TAG A1.3 (6.5.3), kusuka ku-Passenger Demand Forecasting Handbook: ukubambezeleka okumaphakathi kubiza izikhathi ezingu-2.5 zesikhathi ngaphakathi emotweni. Izici zencwadi uqobo ngohlobo lokugeleza azishicilelwe; okuphansi nokuphezulu wuhla lwe-MobSimLab, uhhafu womzuzu ohlangothini ngalunye."
   }
 }

@@ -37,6 +37,20 @@ Each count is the average over the 13 departures, so one lucky connection does n
 
 When the lines, the zones, the uploaded destinations or the walking settings change, a note asks you to calculate again.
 
+## Where the benefits land
+
+Under Access to opportunities, **Where the benefits land** maps the appraisal by demand zone. Unfold it as you would the others. It follows the appraisal: the demand run picked for ridership, and the low, medium and high cases of the appraisal's draws. Open the appraisal in the Tables tab once after a run, and the map keeps what it last showed until it runs again.
+
+- **Show** picks what the zones are coloured by:
+  - **Users' benefit a year**: the run's weekday benefit counted at the zone where the trips start (the home, for trips from home), times the days a year of the lines that carry it.
+  - **Users' benefit per resident a year**: the same, divided by the zone's residents.
+  - **Gain in jobs**, **in schools** or **in hospitals** reachable within 45 minutes. These come from the last Access to opportunities result.
+- **Low**, **Medium** and **High** move the benefit with the appraisal's range: the 10th and 90th percentile of the users' benefit in its draws, against the 50th.
+- **Outline each zone's income band** draws the zone's band from **Who gains** around it, lowest to highest, or grey where no income is set.
+- The legend gives the classes in the measure's units. Gains are split into five classes, each holding about as many zones. Losses are red and zones with no change are grey.
+
+The map shows the zones as they are drawn now. If you changed the zones after the run, run the demand model again to map them.
+
 ## Limits
 
 Walks to and from stops are straight lines times the detour factor, not routed on the streets as in the journey planner and walk coverage. Each zone is timed from its centre only, so a large zone counts all its residents as living at its middle. Fares, crowding and step-free access are not part of the measure. The result is not saved with the project yet, so it is calculated again after the page is reloaded.

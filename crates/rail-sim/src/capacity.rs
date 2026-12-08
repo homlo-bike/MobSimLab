@@ -355,6 +355,14 @@ pub struct Point {
     pub disturbed_punctuality: f64,
     /// Mean arrival delay at the end of the recovery time in the stability test, s.
     pub residual_delay_s: f64,
+    /// Mean lateness of the line's calls in the stability test, s: arrival delay with early arrivals as on
+    /// time (TAG unit A1.3, 6.5.6), over the calls of every run; 0 without stability runs.
+    pub mean_lateness_s: f64,
+    /// Standard deviation of that lateness, s: the measure of reliability that TAG A1.3 values (#304).
+    pub sd_lateness_s: f64,
+    /// Mean planned time of a trip in the period from its first departure to its last arrival, s: how long
+    /// riders spend on board, for the crowding benefit (#304); 0 without trips in the period.
+    pub run_s: f64,
     /// Whether delays die out (mean residual delay of the stability runs under the limit, no deadlock).
     pub stable: bool,
     /// Kernel events or errors (deadlocks, overspeed braking), as text in English.
@@ -540,6 +548,28 @@ struct RunStats {
     trips: usize,
     residual_sum: f64,
     residual_n: usize,
+    /// Sum and sum of squares of the lateness of the calls in the period (early counts as 0), s and s².
+    late_sum: f64,
+    late_sq: f64,
+    /// Sum of the planned times from first departure to last arrival of the trips in the period, s.
+    run_sum: f64,
+    run_n: usize,
+}
+
+/// Purpose: the mean and standard deviation of lateness over the calls of several runs, pooled (each call of
+/// each run counts once). Output: (0, 0) without calls.
+fn lateness<'a>(runs: impl Iterator<Item = &'a RunStats>) -> (f64, f64) {
+    let (mut n, mut sum, mut sq) = (0usize, 0.0, 0.0);
+    for s in runs {
+        n += s.calls;
+        sum += s.late_sum;
+        sq += s.late_sq;
+    }
+    if n == 0 {
+        return (0.0, 0.0);
+    }
+    let mean = sum / n as f64;
+    (mean, (sq / n as f64 - mean * mean).max(0.0).sqrt())
 }
 
 /// Purpose: run the plan through the kernel, optionally with primary delays.
@@ -637,6 +667,9 @@ fn run_kernel(
             if delay < p.late_threshold_s {
                 s.on_time += 1;
             }
+            let late = delay.max(0.0);
+            s.late_sum += late;
+            s.late_sq += late * late;
             s.max_delay = s.max_delay.max(delay);
         }
         if pa >= t_end - 900.0 && pa < t_end {
@@ -648,7 +681,7 @@ fn run_kernel(
             *e = (pa, delay);
         }
     }
-    for (run, (_, delay)) in last_arrival {
+    for (run, (pa, delay)) in last_arrival {
         let r = &pl.runs[run];
         if r.depart_s() < p.from_s || r.depart_s() >= p.to_s {
             continue;
@@ -656,6 +689,10 @@ fn run_kernel(
         let own = primary.get(&run).copied().unwrap_or(0.0);
         let s = &mut stats[r.line];
         s.trips += 1;
+        if r.kind == RunKind::Service {
+            s.run_sum += (pa - r.depart_s()).max(0.0);
+            s.run_n += 1;
+        }
         s.knock_on_sum += (delay - own).max(0.0);
     }
     for pr in &mut problems {
@@ -797,6 +834,7 @@ fn evaluate(
             dp = 1.0;
         }
         let (knock, dp, residual) = (knock / n, dp / n, residual / n);
+        let (mean_lateness, sd_lateness) = lateness(disturbed.iter().map(|d| &d[li]));
         let deadlocked = disturbed_problems[li]
             .iter()
             .any(|e| e.english().contains("deadlock"));
@@ -840,6 +878,13 @@ fn evaluate(
             knock_on_s: knock,
             disturbed_punctuality: dp,
             residual_delay_s: residual,
+            mean_lateness_s: mean_lateness,
+            sd_lateness_s: sd_lateness,
+            run_s: if c.run_n > 0 {
+                c.run_sum / c.run_n as f64
+            } else {
+                0.0
+            },
             stable,
             problems,
             problem_msgs,

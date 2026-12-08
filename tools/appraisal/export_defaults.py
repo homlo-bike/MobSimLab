@@ -23,7 +23,12 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = (
     ROOT / "apps" / "web" / "src" / "features" / "appraisal" / "defaults.generated.json"
 )
-EXTRA: set[str] = set()
+# The demand model's crowding weights, which the crowding benefit shares (#304).
+EXTRA: set[str] = {
+    "demand.transit.crowding.start_load_factor",
+    "demand.transit.crowding.full_multiplier",
+    "demand.transit.crowding.max_multiplier",
+}
 # The tables whose values the confidence labels weigh (#314): the appraisal's own, the cost tables', the
 # demand model's and the benefit tables'.
 CHECKED_PREFIXES = ("appraisal.", "cost.", "demand.", "benefit.")

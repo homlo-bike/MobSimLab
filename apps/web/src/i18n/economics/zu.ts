@@ -822,6 +822,32 @@ export const economicsZu = {
   "apr.group.health": "Impilo ngokuhamba ngezinyawo nentela kaphethiloli elahlekile",
   "apr.choice.health.0": "Ayibalwa",
   "apr.choice.health.1": "Iyabalwa",
+  "apr.item.crowding": "Ukuminyana okuncane",
+  "apr.item.reliability": "Ukuthembeka",
+  "apr.bd.crowding":
+    "Ukuminyana: isikhathi ngaphakathi emotweni esilinganiswe ngokugcwala kwezimoto, uma kuqhathaniswa nesimo sesisekelo",
+  "apr.bd.crowdingOff": "Ukuminyana: akubalwa (okuncamelayo kwephrojekthi)",
+  "apr.bd.reliability":
+    "Ukuthembeka: ukusabalala kokubambezeleka, uma kuqhathaniswa nesimo sesisekelo (TAG A1.3)",
+  "apr.bd.reliabilityOff": "Ukuthembeka: akubalwa (okuncamelayo kwephrojekthi)",
+  "apr.col.crowding": "Ukuminyana",
+  "apr.col.reliability": "Ukuthembeka",
+  "apr.group.crowdRel": "Ukuminyana nokuthembeka uma kuqhathaniswa nesimo sesisekelo",
+  "apr.base.pick": "Isimo sesisekelo:",
+  "apr.base.noneOption": "Lutho",
+  "apr.base.none": "akunalutho: asikhethwanga isimo sesisekelo",
+  "apr.base.noTest": "akunalutho: qhuba ukuhlolwa kwesistimu esimweni sesisekelo nakulo mklamo",
+  "apr.base.period": "akunalutho: ukuhlolwa kwesistimu okubili kuhlanganisa izikhathi ezahlukene",
+  "apr.base.noLines": "akunalutho: awukho umzila osekuhlolweni kwesistimu kokubili",
+  "apr.base.noVot":
+    "akunalutho: kudingeka ukuqhutshwa kwemodeli yesidingo ukuze kutholakale inani lesikhathi",
+  "apr.base.compared": "Kuqhathaniswe nokuhlolwa kwesistimu kokugcina kwesimo sesisekelo.",
+  "apr.base.how":
+    "Umzila ngamunye uqhathaniswa nomzila ofanayo esimweni esigciniwe, esikhathini esihlanganiswa ukuhlolwa kwesistimu, ngomthetho wengxenye. Ukuhlolwa kwesistimu kugcina imiphumela yako kumklamo ngamunye okuqhutshwe kuwo.",
+  "apr.choice.crowding.0": "Ayibalwa",
+  "apr.choice.crowding.1": "Iyabalwa",
+  "apr.choice.reliability.0": "Ayibalwa",
+  "apr.choice.reliability.1": "Iyabalwa",
   "apr.gains.title": "Ubani ozuzayo",
   "apr.gains.note":
     "Inzuzo yabasebenzisi evela ekubaleni kwesidingo ngokweholo lendawo lapho uhambo luqala khona (ekhaya, kuhambo olusuka ekhaya). Iholo lendawo yi-GDP ngomuntu ngamunye wesifunda esiyizungezile, esibekwe kuthebhu ye-GIS, uma kuqhathaniswa neyezwe: isilinganiso sokukhiqizwa kwabo bonke, hhayi iholo lomndeni elivela ezinhlolovweni.",
@@ -880,6 +906,30 @@ export const economicsZu = {
   "apr.conf.level.medium": "Maphakathi",
   "apr.conf.level.low": "Phansi",
   "apr.conf.why": "{share} kuncike kumanani angahlolwanga, ikakhulukazi: {inputs}",
+  "zmap.title": "Lapho izinzuzo zifika khona",
+  "zmap.note":
+    "Izindawo zesidingo zokubala kwesidingo okukhethwe inani labagibeli, njengoba ukuhlola kukusebenzisa. Inzuzo yabasebenzisi ibalwa endaweni lapho uhambo luqala khona (ekhaya, ohambweni oluqala ekhaya); okuphansi nokuphezulu kuvela ezinhlolweni zokuhlola. Ukwengezeka kokufinyelela yimisebenzi, izikole nezibhedlela ezengeziwe ezifinyeleleka phakathi nemizuzu engu-45 ngezokuthutha zomphakathi.",
+  "zmap.measure": "Bonisa",
+  "zmap.m.benefit": "Inzuzo yabasebenzisi ngonyaka",
+  "zmap.m.perResident": "Inzuzo yabasebenzisi ngomhlali ngamunye ngonyaka",
+  "zmap.m.jobs": "Ukwengezeka kwemisebenzi efinyelelekayo",
+  "zmap.m.schools": "Ukwengezeka kwezikole ezifinyelelekayo",
+  "zmap.m.hospitals": "Ukwengezeka kwezibhedlela ezifinyelelekayo",
+  "zmap.case": "Isimo",
+  "zmap.bands": "Dweba umugqa weqembu lemali engenayo lendawo ngayinye",
+  "zmap.needAppraisal":
+    "Vula ukuhlola kuthebhu Amathebula nokubala kwesidingo okukhethelwe abagibeli; le mephu iyakulandela.",
+  "zmap.needAccess":
+    "Qalisa Ukufinyelela emathubeni ngenhla ukuze ubonise ukwengezeka kwemisebenzi, izikole nezibhedlela emephini.",
+  "zmap.noZones":
+    "Izindawo zokubala kwesidingo akuzona izindawo zamanje; phinda uqalise imodeli yesidingo ukuze uzibonise emephini.",
+  "zmap.legend": "Inkhomba",
+  "zmap.legend.loss": "Ukulahlekelwa",
+  "zmap.legend.none": "Akukho ushintsho",
+  "zmap.legend.upTo": "kuze kufike ku-{value}",
+  "zmap.unit.year": "Inzuzo yabasebenzisi ngonyaka, ngesidingo sokubala",
+  "zmap.unit.resident": "Inzuzo yabasebenzisi ngomhlali ngamunye ngonyaka",
+  "zmap.unit.reach": "Okwengeziwe okufinyelelekayo phakathi nemizuzu engu-45",
   "apr.gains.access.title": "Ukufinyelela emizuzwini engu-45 ngezithuthi zomphakathi, ngeqembu leholo",
   "apr.gains.access.note":
     "Isilinganiso sokufinyelela kwabahlali beqembu ngalinye, ngaphambi → ngemuva kwesimo, kusuka ekufinyeleleni emathubeni kuthebhu ye-GIS.",

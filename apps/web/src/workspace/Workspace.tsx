@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
+import type { ZoneMapInput } from "../features/appraisal/zoneMap";
 import type { AccessResult } from "../features/accessibility/AccessibilityAnalysis";
 import { railValues, setProjectRailRules } from "../features/railways/projectRules";
 import { useByValue } from "../shell/useByValue";
@@ -1209,6 +1210,8 @@ export function Workspace({
   // The run's ridership, moved with the frequency elasticity on lines whose timetable changed since (#336).
   // The last finished access-to-opportunities result of the GIS tab, for who gains in the appraisal (#306).
   const [accessResult, setAccessResult] = useState<AccessResult | null>(null);
+  // What the appraisal last handed the GIS tab's map of where the benefits land (#315).
+  const [zoneMap, setZoneMap] = useState<ZoneMapInput | null>(null);
   const usedRidership = useMemo(() => {
     if (!runRidership?.departures) return runRidership;
     const w = periodWindows(preferences);
@@ -1728,6 +1731,7 @@ export function Workspace({
             onBenefitEstimate={onBenefitEstimate}
             usedRidership={usedRidership}
             accessResult={accessResult}
+            onZoneMap={setZoneMap}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
             setups={setups}
@@ -1883,6 +1887,8 @@ export function Workspace({
                   networkTimetable={networkTimetable}
                   benefitsApi={benefitsApiOfProject}
                   onAccess={setAccessResult}
+                  accessResult={accessResult}
+                  zoneMap={zoneMap}
                 />
               )}
             </div>

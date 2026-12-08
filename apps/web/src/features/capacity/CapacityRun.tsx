@@ -29,6 +29,7 @@ import {
 import { type DemandRidership, demandStopBoardings } from "../demand/ridership";
 import { SavedRunBar, SavedRunsList } from "./SavedRuns";
 import { hashText, inputKey } from "../../projects/inputKey";
+import { networkKey, testSummary, type TestArchive, withTest } from "./testSummary";
 import { type ResultsApi, useSavedResult } from "../../projects/results";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import {
@@ -459,7 +460,7 @@ export function CapacityRun({
   const capInputs = inputKey({
     // Kept in the key so runs saved before the test always used the drawn network still match.
     source: "drawn",
-    network: hashText(JSON.stringify([railway, streetLines])),
+    network: networkKey(railway, streetLines),
     period,
     from,
     to,
@@ -486,6 +487,23 @@ export function CapacityRun({
       },
       finished,
     );
+    // The archive of tests by network, for crowding and reliability against a saved scenario (#304).
+    const w = periodWindow();
+    if (results && w && Object.keys(loads).length) {
+      const summary = testSummary(
+        lines.map((l) => ({ id: l.info.id, name: l.info.name, planned: l.planned })),
+        streetResults,
+        loads,
+        w.from_s,
+        w.to_s,
+        loadShares(),
+      );
+      const key = networkKey(railway, streetLines);
+      void results
+        .load<TestArchive>("test-archive")
+        .then((a) => results.save("test-archive", withTest(a?.value ?? null, key, summary), ""))
+        .catch(() => undefined);
+    }
     setFinished(null);
     // Saved once, with the state the finished run left.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- saved once, with the state the finished run left

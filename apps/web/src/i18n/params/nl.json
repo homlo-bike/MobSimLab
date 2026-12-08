@@ -734,7 +734,11 @@
     "road.tsp_min_green_s": "Prioriteit bij verkeerslichten: kortste groen dat de andere richtingen houden als rood wordt ingekort",
     "road.tsp_insert_green_s": "Prioriteit bij verkeerslichten: groen van een ingevoegde fase",
     "road.tsp_yellow_s": "Prioriteit bij verkeerslichten: geel voor en na een ingevoegde fase",
-    "road.tsp_late_min": "Prioriteit bij verkeerslichten: minuten vertraging vanaf wanneer een voertuig te laat is"
+    "road.tsp_late_min": "Prioriteit bij verkeerslichten: minuten vertraging vanaf wanneer een voertuig te laat is",
+    "appraisal.crowding.count": "Baat van minder drukte ten opzichte van het basisscenario: 1 meegeteld, 0 niet meegeteld",
+    "appraisal.reliability.count": "Baat van betrouwbaarheid ten opzichte van het basisscenario: 1 meegeteld, 0 niet meegeteld",
+    "appraisal.reliability.ratio": "Betrouwbaarheidsratio: waarde van de standaardafwijking van de vertraging gedeeld door de waarde van de gemiddelde vertraging",
+    "appraisal.reliability.lateness_factor": "Waarde van een minuut gemiddelde vertraging, in minuten reistijd aan boord"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

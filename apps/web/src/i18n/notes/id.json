@@ -353,7 +353,9 @@
     "26f0b2fe": "penilaian: siapa yang diuntungkan",
     "29dab964": "pembebanan angkutan umum: kepadatan",
     "08129c5c": "uji sistem: layanan jalan bertemu di halte bersama",
-    "04549c99": "penilaian: tingkat keyakinan"
+    "04549c99": "penilaian: tingkat keyakinan",
+    "d70e623e": "penilaian: manfaat kepadatan",
+    "8947db2d": "penilaian: manfaat keandalan"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1287,6 +1289,11 @@
     "497b4ecb": "Hijau awal tidak boleh memangkas hijau gerakan lain di bawah minimumnya: sekitar 7 dtk di kota (5 dtk di jalan kecil, 10 dtk di tempat banyak pejalan kaki), agar tidak ada yang mendapat hijau terlalu pendek.",
     "264ba0f6": "Fase sisipan hanya perlu meloloskan bus atau trem yang menunggu: 6–12 dtk hijau, lalu siklus berlanjut dari tempat semula.",
     "a13373ec": "Kuning berlangsung 3 dtk di kebanyakan kota pada 50 km/jam, hingga 4 dtk di jalan lebih cepat; fase sisipan mendapat kuning yang sama di kedua sisi.",
-    "e85e5217": "Prioritas bersyarat biasanya untuk kendaraan yang terlambat 1–3 menit atau lebih, agar kendaraan tepat waktu tidak mengambil hijau lalu lintas silang; 2 menit sama dengan batas keterlambatan hasil."
+    "e85e5217": "Prioritas bersyarat biasanya untuk kendaraan yang terlambat 1–3 menit atau lebih, agar kendaraan tepat waktu tidak mengambil hijau lalu lintas silang; 2 menit sama dengan batas keterlambatan hasil.",
+    "e46c67bd": "Satu menit di dalam kendaraan terasa lebih berat saat kendaraan penuh sesak. Unit TAG A5.3 (3.2.3, 3.2.4 dan tabel 5) menghitung berkurangnya kepadatan sebagai manfaat kualitas perjalanan, dengan aturan setengah. Bobot menurut faktor muat adalah bobot model permintaan (nilai demand.transit.crowding), sehingga penilaian dan pembebanan sejalan. Dihitung hanya dibanding skenario dasar yang memiliki uji sistem; pilihan Anda – tetap dalam perhitungan Monte Carlo.",
+    "badc1fdb": "Penumpang menghargai layanan yang dapat diandalkan. Unit TAG A1.3 (bagian 6.5) menilai sebaran keterlambatan pada angkutan umum. Dihitung hanya dibanding skenario dasar yang memiliki uji sistem; pilihan Anda – tetap dalam perhitungan Monte Carlo.",
+    "9187430c": "Unit TAG A1.3 (6.5.3) menganjurkan 1,4 untuk semua tujuan dan semua moda angkutan umum. TAG tidak memberi rentang; rendah dan tinggi adalah rentang MobSimLab, sekitar sepertiga ke masing-masing sisi.",
+    "b753537e": "Unit TAG A1.3 (6.5.5): untuk angkutan umum selain kereta, tanpa bukti yang lebih baik, nilai waktu tunggu (2,0) ditambah 20 %, 2,4. Rendah adalah nilai waktu tunggu saja dan tinggi 2,5 untuk angkutan umum (6.5.3); rentangnya dari MobSimLab.",
+    "d05ece7d": "Unit TAG A1.3 (6.5.3), dari Passenger Demand Forecasting Handbook: keterlambatan rata-rata bernilai 2,5 kali waktu di dalam kendaraan. Faktor buku pegangan itu sendiri menurut jenis arus tidak terbuka untuk umum; rendah dan tinggi adalah rentang MobSimLab, setengah menit ke masing-masing sisi."
   }
 }

@@ -108,6 +108,34 @@ fn the_capacity_run_is_deterministic_for_a_seed() {
 }
 
 #[test]
+fn the_stability_test_gives_the_mean_and_spread_of_lateness() {
+    let m = model();
+    let p = CapacityParams::default();
+    let a = capacity_run(&m, &[metro_m1()], &p).unwrap();
+    let l = &a.lines[0].planned;
+    // Primary delays make some calls late: a mean and a spread above 0, the spread at most
+    // what a call as late as the worst knock-on could give.
+    assert!(l.mean_lateness_s > 0.0, "{}", l.mean_lateness_s);
+    assert!(l.sd_lateness_s > 0.0, "{}", l.sd_lateness_s);
+    assert!(l.sd_lateness_s < p.primary_delay_max_s * 3.0);
+    // A trip's planned time on board end to end: minutes, not seconds or hours.
+    assert!(l.run_s > 300.0 && l.run_s < 7200.0, "{}", l.run_s);
+    // Without stability runs there is nothing to measure.
+    let quiet = CapacityParams {
+        stability_runs: 0,
+        ..CapacityParams::default()
+    };
+    let q = capacity_run(&m, &[metro_m1()], &quiet).unwrap();
+    assert_eq!(
+        (
+            q.lines[0].planned.mean_lateness_s,
+            q.lines[0].planned.sd_lateness_s
+        ),
+        (0.0, 0.0)
+    );
+}
+
+#[test]
 fn the_sweep_finds_the_practical_maximum() {
     let m = model();
     let lines = [metro_m1()];

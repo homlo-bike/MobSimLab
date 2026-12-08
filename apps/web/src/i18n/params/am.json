@@ -734,7 +734,11 @@
     "road.tsp_min_green_s": "የምልክት ቅድሚያ፦ ቀይ ሲያጥር ለሌሎች እንቅስቃሴዎች የሚቀር አጭሩ አረንጓዴ",
     "road.tsp_insert_green_s": "የምልክት ቅድሚያ፦ የገባው ደረጃ አረንጓዴ",
     "road.tsp_yellow_s": "የምልክት ቅድሚያ፦ ከገባው ደረጃ በፊትና በኋላ ቢጫ",
-    "road.tsp_late_min": "የምልክት ቅድሚያ፦ ተሽከርካሪ እንደዘገየ የሚቆጠርባቸው የዘገየ ደቂቃዎች"
+    "road.tsp_late_min": "የምልክት ቅድሚያ፦ ተሽከርካሪ እንደዘገየ የሚቆጠርባቸው የዘገየ ደቂቃዎች",
+    "appraisal.crowding.count": "ከመነሻ ሁኔታ ጋር ሲነጻጸር የመጨናነቅ ጥቅም፦ 1 ይቆጠራል፣ 0 አይቆጠርም",
+    "appraisal.reliability.count": "ከመነሻ ሁኔታ ጋር ሲነጻጸር የአስተማማኝነት ጥቅም፦ 1 ይቆጠራል፣ 0 አይቆጠርም",
+    "appraisal.reliability.ratio": "የአስተማማኝነት ጥምርታ፦ የመዘግየት መደበኛ ልዩነት ዋጋ ለአማካይ መዘግየት ዋጋ",
+    "appraisal.reliability.lateness_factor": "የአንድ ደቂቃ አማካይ መዘግየት ዋጋ፣ በጉዞ ጊዜ ደቂቃዎች"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

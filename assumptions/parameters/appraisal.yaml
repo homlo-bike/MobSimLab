@@ -3602,6 +3602,103 @@
       rationale: >-
         An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel
         about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more.
+- key: appraisal.crowding.count
+  label: "Crowding benefit against the base scenario: 1 counted, 0 left out"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: crowding benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 1
+      high: 1
+      basis: documented
+      sources:
+        - uk-tag-a5-3-2025
+      check: read
+      rationale: >-
+        A minute on board weighs more when the vehicle is crowded. TAG unit A5.3 (3.2.3, 3.2.4 and table 5)
+        counts crowding relief as a journey quality benefit, with the rule of a half. The weights by load
+        factor are the demand model's (demand.transit.crowding values), so the appraisal and the assignment
+        agree. Counted only against a base scenario with a system test; your
+        choice — kept fixed in the Monte Carlo run.
+- key: appraisal.reliability.count
+  label: "Reliability benefit against the base scenario: 1 counted, 0 left out"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: reliability benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 1
+      high: 1
+      basis: documented
+      sources:
+        - uk-tag-a1-3-2026
+      check: read
+      rationale: >-
+        Riders value a service they can count on. TAG unit A1.3 (section 6.5) values the spread of lateness on
+        public transport. Counted only against a base scenario with a system test; your choice — kept fixed in
+        the Monte Carlo run.
+- key: appraisal.reliability.ratio
+  label: "Reliability ratio: value of the standard deviation of lateness over the value of average lateness"
+  group: Appraisal
+  unit: ratio
+  used_by:
+    - "appraisal: reliability benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 1.0
+      central: 1.4
+      high: 1.8
+      basis: documented
+      sources:
+        - uk-tag-a1-3-2026
+        - mobsimlab-derivation
+      check: read
+      rationale: >-
+        TAG unit A1.3 (6.5.3) recommends 1.4 for all purposes and all public transport modes. TAG gives no
+        range; the low and high are MobSimLab's spread of about a third either side.
+- key: appraisal.reliability.lateness_factor
+  label: "Value of a minute of average lateness, in minutes of in-vehicle time"
+  group: Appraisal
+  unit: ×
+  used_by:
+    - "appraisal: reliability benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 2.0
+      central: 2.4
+      high: 2.5
+      basis: documented
+      sources:
+        - uk-tag-a1-3-2026
+        - mobsimlab-derivation
+      check: read
+      rationale: >-
+        TAG unit A1.3 (6.5.5): for public transport other than rail, without better evidence, the value of wait
+        time (2.0) with a 20 % uplift, 2.4. The low is the value of wait time alone and the high the 2.5 for
+        public transport (6.5.3); the range is MobSimLab's.
+    - context:
+        mode: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+      low: 2.0
+      central: 2.5
+      high: 3.0
+      basis: documented
+      sources:
+        - uk-tag-a1-3-2026
+        - mobsimlab-derivation
+      check: read
+      rationale: >-
+        TAG unit A1.3 (6.5.3), from the Passenger Demand Forecasting Handbook: average lateness is worth 2.5
+        times in-vehicle time. The handbook's own factors by flow are not public; the low and high are
+        MobSimLab's spread of half a minute either side.
 - key: appraisal.equity.count
   label: "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out"
   group: Appraisal

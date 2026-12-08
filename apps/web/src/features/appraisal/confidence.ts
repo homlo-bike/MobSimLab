@@ -23,6 +23,8 @@ export const CONFIDENCE_OF = [
   "user",
   "external",
   "health",
+  "crowding",
+  "reliability",
   "carbon",
   "gdp",
   "fares",

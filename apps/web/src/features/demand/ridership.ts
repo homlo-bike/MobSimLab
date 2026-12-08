@@ -22,7 +22,7 @@ export interface DemandRidership {
    * Each zone's place, people and users' benefit of the weekday (by where the trips are produced), for who
    * gains (#306); absent for runs made before the run split the benefit by zone.
    */
-  zones?: { lonlat: [number, number]; people: number; benefit: number }[];
+  zones?: { id?: string; lonlat: [number, number]; people: number; benefit: number }[];
   /** Weekday departures per line id in the run (null for runs made before the run kept its headways). */
   departures?: Record<string, number> | null;
   /**
@@ -154,6 +154,7 @@ export function demandRidership(
               ? []
               : [
                   {
+                    id: z.id,
                     lonlat: z.lonlat,
                     people: z.people ?? 0,
                     benefit: z.user_benefit ?? 0,

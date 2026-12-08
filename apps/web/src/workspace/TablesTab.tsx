@@ -5,8 +5,14 @@ import {
   type ElementType,
   type ReactNode,
   type SetStateAction,
+  useEffect,
+  useMemo,
   useRef,
+  useState,
 } from "react";
+import { networkKey, type TestArchive } from "../features/capacity/testSummary";
+import type { StreetLinesDoc } from "../features/street-lines/saved";
+import type { Network } from "../features/railways/types";
 import type { DemandDoc } from "../features/demand/zones";
 import { countryCurrency } from "../features/costs/currency";
 import type { CostsDoc } from "../features/costs/CostTables";
@@ -74,6 +80,8 @@ export type TablesTabProps = {
   onBenefitEstimate: P<typeof BenefitTables>["onEstimate"];
   usedRidership: P<typeof AppraisalSection>["demand"];
   accessResult: P<typeof AppraisalSection>["access"];
+  /** Told what the GIS tab's map of where the benefits land needs (#315). */
+  onZoneMap?: P<typeof AppraisalSection>["onZoneMap"];
   demandRuns: P<typeof DemandSection>["runs"];
   lineDesigns: P<typeof LineDesign>["designs"];
   setups: P<typeof DemandSection>["streetSetups"];
@@ -128,6 +136,7 @@ export function TablesTab({
   onBenefitEstimate,
   usedRidership,
   accessResult,
+  onZoneMap,
   demandRuns,
   lineDesigns,
   setups,
@@ -145,6 +154,31 @@ export function TablesTab({
 }: TablesTabProps) {
   const { t } = useI18n();
   const scroll = useRef<HTMLDivElement>(null);
+  // The system tests by network, read again whenever the tables are shown, for crowding and reliability
+  // against a saved scenario (#304).
+  const [archive, setArchive] = useState<TestArchive | null>(null);
+  useEffect(() => {
+    if (!results) return;
+    let alive = true;
+    results
+      .load<TestArchive>("test-archive")
+      .then((a) => alive && setArchive(a?.value ?? null))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [results, tablesView]);
+  const drawnRailway = drawings.doc<Network>("railway");
+  const drawnStreet = drawings.doc<StreetLinesDoc>("street-lines");
+  const scenariosDoc = drawings.doc<ScenariosDoc>("scenarios");
+  const tests = useMemo(
+    () => ({
+      scenarios: scenariosDoc?.scenarios ?? [],
+      archive,
+      now: networkKey(drawnRailway, drawnStreet?.lines),
+    }),
+    [scenariosDoc, archive, drawnRailway, drawnStreet],
+  );
   const go = (section: string, anchor?: string) => {
     const g = section.split(".")[0]!;
     setTablesView(g);
@@ -350,10 +384,12 @@ export function TablesTab({
                         demand={usedRidership}
                         regions={regions}
                         access={accessResult}
+                        onZoneMap={onZoneMap}
                         preferences={calcPreferences}
                         onPreferences={setPreferencesInTab}
                         doc={drawings.doc<AppraisalDoc>("appraisal")}
                         onDoc={editable ? (d) => drawings.set("appraisal", d) : undefined}
+                        tests={tests}
                       />
                     </LoadingScreen>
                   </div>

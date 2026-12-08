@@ -10862,6 +10862,97 @@
    }
   },
   {
+   "id": "appraisal.crowding.count",
+   "label": "Crowding benefit against the base scenario: 1 counted, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.reliability.count",
+   "label": "Reliability benefit against the base scenario: 1 counted, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.reliability.ratio",
+   "label": "Reliability ratio: value of the standard deviation of lateness over the value of average lateness",
+   "group": "Appraisal",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.0,
+     1.4,
+     1.8
+    ]
+   }
+  },
+  {
+   "id": "appraisal.reliability.lateness_factor",
+   "label": "Value of a minute of average lateness, in minutes of in-vehicle time",
+   "group": "Appraisal",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     2.0,
+     2.4,
+     2.5
+    ],
+    "tram": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "light_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "metro": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "commuter_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "regional_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "long_distance_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "high_speed_rail": [
+     2.0,
+     2.5,
+     3.0
+    ]
+   }
+  },
+  {
    "id": "appraisal.equity.count",
    "label": "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out",
    "group": "Appraisal",

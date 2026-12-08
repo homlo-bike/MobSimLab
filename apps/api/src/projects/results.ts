@@ -72,6 +72,7 @@ export const RESULT_KINDS = [
   "scenario-measures",
   "capacity-test",
   "kept-answers",
+  "test-archive",
 ] as const;
 export type ResultKind = (typeof RESULT_KINDS)[number];
 
