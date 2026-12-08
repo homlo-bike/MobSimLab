@@ -99,6 +99,16 @@ const line = z
     pull_in: depotRun.nullable(),
     /** The shared depot the line's vehicles park in. */
     depot: id.nullable(),
+    /** Signal priority at the lights on the route: for every vehicle or only late ones, and the lights' actions. */
+    signal_priority: z
+      .strictObject({
+        when: z.enum(["always", "late"]),
+        actions: z
+          .array(z.enum(["extend", "early", "insert"]))
+          .min(1)
+          .max(3),
+      })
+      .optional(),
   })
   .refine((l) => l.legs.length === l.points.length, "every point of a street line needs its leg")
   .refine(
@@ -198,6 +208,17 @@ export const roadScenario = z.object({
         main: z.array(z.number().int()).max(50).optional(),
         priority_crossings: z.boolean().optional(),
         pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
+        /** Signal priority here: off, or its own actions and call distance; absent: as the lines set it. */
+        signal_priority: z
+          .strictObject({
+            mode: z.enum(["off", "own"]),
+            actions: z
+              .array(z.enum(["extend", "early", "insert"]))
+              .max(3)
+              .optional(),
+            detect_m: z.number().min(10).max(500).optional(),
+          })
+          .optional(),
       }),
     )
     .max(50_000)
@@ -248,6 +269,17 @@ export const roadScenario = z.object({
       lost_s: z.number().min(0).max(15),
       bus_pce: z.number().min(1).max(5),
       allway_headway_s: z.number().min(1).max(10),
+    })
+    .optional(),
+  /** Signal priority values (`road.tsp_*`), s and m; absent: the worker's defaults. */
+  signal_priority: z
+    .strictObject({
+      detect_m: z.number().min(10).max(500),
+      max_extension_s: z.number().min(0).max(60),
+      min_green_s: z.number().min(0).max(60),
+      insert_green_s: z.number().min(1).max(60),
+      yellow_s: z.number().min(0).max(10),
+      late_s: z.number().min(0).max(1800),
     })
     .optional(),
   /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */

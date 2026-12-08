@@ -1900,4 +1900,19 @@ export const editorsTr = {
   "acc.upload.noPoints": "Dosyada nokta yok.",
   "acc.upload.skipped":
     "{count} öğe dışarıda bırakıldı: konumsuz, 10.000'den fazla nokta veya 12'den fazla kategori.",
+  "street.priority": "Sinyal önceliği",
+  "street.priority.off": "Kapalı",
+  "street.priority.always": "Her araç için",
+  "street.priority.late": "Yalnızca gecikince",
+  "street.priority.actions": "Işıkların yapabilecekleri",
+  "street.priority.action.extend": "Yeşili uzat",
+  "street.priority.action.early": "Erken yeşil",
+  "street.priority.action.insert": "Ek yeşil faz",
+  "setup.junction.priority": "Sokak hatları için sinyal önceliği",
+  "setup.junction.priority.lines": "Hatların ayarladığı gibi",
+  "setup.junction.priority.own": "Kendi ayarı",
+  "setup.junction.priority.off": "Burada kapalı",
+  "setup.junction.priority.detect": "Durma çizgisinden önce çağrı mesafesi",
+  "setup.junction.priority.note":
+    "Sinyal önceliği olan hatların otobüs ve tramvayları bu ışıkları durma çizgisinden belirli bir mesafe önce çağırır. Boş mesafe: kütüphanedeki değer.",
 } satisfies EditorMessages;

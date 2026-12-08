@@ -1111,3 +1111,37 @@ def test_the_junction_report_covers_both_peaks_of_one_run(tmp_path: Path) -> Non
                 assert set(g["turns"]) <= set("LTR") and g["turns"]
         assert any(g["volume_pcph"] > 0 for j in js for a in j["approaches"] for g in a["groups"])
     assert result["second"]["run"]["from_s"] == 7 * H
+
+
+def test_a_line_with_signal_priority_is_also_run_without_it_and_the_lights_count_what_they_gave(
+    tmp_path: Path,
+) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    ln = line(0, "battery")
+    ln["signal_priority"] = {"actions": ["extend", "early", "insert"], "when": "always"}
+    scenario = {**SCENARIO, "lines": [ln], "depots": [depot()], "signal_priority": {"detect_m": 120}}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, replay = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done" and replay
+    assert (tmp_path / "without" / "stops.xml").exists()
+    pr = result["priority"]
+    row = pr["lines"][0]
+    assert row["index"] == 0 and row["when"] == "always"
+    assert row["run_cycle_s"] > 0 and row["without_run_cycle_s"] > 0
+    assert pr["junctions"], "the line passes a traffic light"
+    j = pr["junctions"][0]
+    assert j["calls"] > 0 and j["extended"] + j["early"] + j["inserted"] > 0
+    assert all(a["without_delay_s"] is not None for a in j["approaches"])
+    # Without a line asking for priority there is no second run.
+    (tmp_path / "b").mkdir()
+    _, plain, _ = run_road(
+        settings,
+        {**SCENARIO, "lines": [line(0, "battery")], "depots": [depot()]},
+        tiles(),
+        Recorder(),
+        str(tmp_path / "b"),
+    )
+    assert "priority" not in plain

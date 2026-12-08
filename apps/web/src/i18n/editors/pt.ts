@@ -1932,4 +1932,19 @@ export const editorsPt = {
   "acc.upload.noPoints": "O ficheiro não tem pontos.",
   "acc.upload.skipped":
     "{count} elementos foram deixados de fora: sem posição, mais de 10 000 pontos ou mais de 12 categorias.",
+  "street.priority": "Prioridade semafórica",
+  "street.priority.off": "Desligada",
+  "street.priority.always": "Para cada veículo",
+  "street.priority.late": "Só quando atrasado",
+  "street.priority.actions": "O que o semáforo pode fazer",
+  "street.priority.action.extend": "Prolongar o verde",
+  "street.priority.action.early": "Verde mais cedo",
+  "street.priority.action.insert": "Fase verde extra",
+  "setup.junction.priority": "Prioridade semafórica para linhas de rua",
+  "setup.junction.priority.lines": "Como as linhas definem",
+  "setup.junction.priority.own": "Ajuste próprio",
+  "setup.junction.priority.off": "Desligada aqui",
+  "setup.junction.priority.detect": "Distância de chamada antes da linha de paragem",
+  "setup.junction.priority.note":
+    "Ônibus e bondes das linhas com prioridade semafórica chamam este semáforo a uma distância fixa antes da linha de paragem. Distância vazia: o valor da biblioteca.",
 } satisfies EditorMessages;

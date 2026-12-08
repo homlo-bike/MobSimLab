@@ -1056,6 +1056,15 @@
   retrieved: 2026-11-16
   checked_via: none
 
+- id: tcrp-118
+  title: TCRP Report 118, Bus Rapid Transit Practitioner's Guide (2007), transit signal priority
+  publisher: Transportation Research Board
+  url: https://www.trb.org/Publications/Blurbs/160002.aspx
+  licence: © National Academy of Sciences; numbers cited as facts
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none
+
 - id: tcrp-94
   title: "TCRP Report 94: Fare Policies, Structures and Technologies: Update (Transportation Research Board, 2003)"
   publisher: Transportation Research Board

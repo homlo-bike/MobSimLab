@@ -1965,4 +1965,19 @@ export const editorsTa = {
   "acc.upload.noPoints": "கோப்பில் புள்ளிகள் இல்லை.",
   "acc.upload.skipped":
     "{count} அம்சங்கள் விடப்பட்டன: இடம் இல்லை, 10,000 புள்ளிகளுக்கு மேல் அல்லது 12 வகைகளுக்கு மேல்.",
+  "street.priority": "சிக்னல் முன்னுரிமை",
+  "street.priority.off": "அணை",
+  "street.priority.always": "ஒவ்வொரு வாகனத்துக்கும்",
+  "street.priority.late": "தாமதமானால் மட்டும்",
+  "street.priority.actions": "சிக்னல் என்ன செய்யலாம்",
+  "street.priority.action.extend": "பச்சையை நீட்டு",
+  "street.priority.action.early": "முன்னதாகப் பச்சை",
+  "street.priority.action.insert": "கூடுதல் பச்சைக் கட்டம்",
+  "setup.junction.priority": "தெரு வழித்தடங்களுக்கு சிக்னல் முன்னுரிமை",
+  "setup.junction.priority.lines": "வழித்தடங்கள் அமைத்தபடி",
+  "setup.junction.priority.own": "தனி அமைப்பு",
+  "setup.junction.priority.off": "இங்கே அணை",
+  "setup.junction.priority.detect": "நிறுத்தக் கோட்டுக்கு முன் அழைப்பு தூரம்",
+  "setup.junction.priority.note":
+    "சிக்னல் முன்னுரிமை உள்ள வழித்தடங்களின் பேருந்துகளும் டிராம்களும் நிறுத்தக் கோட்டுக்கு முன் நிர்ணயித்த தூரத்தில் இந்த சிக்னலை அழைக்கின்றன. வெற்று தூரம்: நூலக மதிப்பு.",
 } satisfies EditorMessages;

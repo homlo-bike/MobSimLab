@@ -1893,4 +1893,19 @@ export const editorsBn = {
   "acc.upload.noPoints": "ফাইলে কোনো বিন্দু নেই।",
   "acc.upload.skipped":
     "{count}টি ফিচার বাদ দেওয়া হয়েছে: অবস্থান নেই, 10,000-এর বেশি বিন্দু বা 12-এর বেশি শ্রেণি।",
+  "street.priority": "সিগন্যাল অগ্রাধিকার",
+  "street.priority.off": "বন্ধ",
+  "street.priority.always": "প্রতিটি যানের জন্য",
+  "street.priority.late": "শুধু দেরি হলে",
+  "street.priority.actions": "সিগন্যাল কী করতে পারে",
+  "street.priority.action.extend": "সবুজ ধরে রাখা",
+  "street.priority.action.early": "আগে সবুজ",
+  "street.priority.action.insert": "অতিরিক্ত সবুজ পর্ব",
+  "setup.junction.priority": "রাস্তার লাইনের জন্য সিগন্যাল অগ্রাধিকার",
+  "setup.junction.priority.lines": "লাইনগুলো যেমন ঠিক করে",
+  "setup.junction.priority.own": "নিজস্ব সেটিং",
+  "setup.junction.priority.off": "এখানে বন্ধ",
+  "setup.junction.priority.detect": "স্টপ লাইনের আগে কল দূরত্ব",
+  "setup.junction.priority.note":
+    "সিগন্যাল অগ্রাধিকারসহ লাইনের বাস ও ট্রাম স্টপ লাইনের নির্দিষ্ট দূরত্ব আগে এই সিগন্যালকে কল করে। খালি দূরত্ব: লাইব্রেরির মান।",
 } satisfies EditorMessages;

@@ -137,6 +137,30 @@ describe("road scenario", () => {
     expect(roadScenario.safeParse(bad).success).toBe(false);
   });
 
+  it("takes signal priority for lines and junctions with its values, and refuses unknown actions", () => {
+    const values = {
+      detect_m: 100,
+      max_extension_s: 15,
+      min_green_s: 7,
+      insert_green_s: 8,
+      yellow_s: 3,
+      late_s: 120,
+    };
+    const ok = { ...scenario(), signal_priority: values };
+    (ok.lines[0] as Record<string, unknown>).signal_priority = { when: "late", actions: ["extend", "early"] };
+    (ok as Record<string, unknown>).junctions = [
+      { nodes: [1], signal_priority: { mode: "own", actions: ["insert"], detect_m: 80 } },
+      { nodes: [2], signal_priority: { mode: "off" } },
+    ];
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    const bad = structuredClone(ok);
+    (bad.lines[0] as Record<string, unknown>).signal_priority = { when: "late", actions: ["skip"] };
+    expect(roadScenario.safeParse(bad).success).toBe(false);
+    expect(roadScenario.safeParse({ ...ok, signal_priority: { ...values, detect_m: 5 } }).success).toBe(
+      false,
+    );
+  });
+
   it("needs a leg for every point and at least one line", () => {
     const bad = scenario();
     bad.lines[0]!.legs = [LEG];

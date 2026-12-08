@@ -6121,6 +6121,90 @@
    }
   },
   {
+   "id": "road.tsp_detect_m",
+   "label": "Signal priority: distance before the light at which a bus or tram calls",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     50,
+     100,
+     150
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_max_extension_s",
+   "label": "Signal priority: longest green extension for one green",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_min_green_s",
+   "label": "Signal priority: shortest green left to the other movements when a red is cut short",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_insert_green_s",
+   "label": "Signal priority: green of an inserted phase",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     6,
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_yellow_s",
+   "label": "Signal priority: yellow before and after an inserted phase",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_late_min",
+   "label": "Signal priority: minutes late from which a vehicle counts as late",
+   "group": "Depots and streets",
+   "unit": "min",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
    "id": "road.conflict_ttc_s",
    "label": "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict",
    "group": "Depots and streets",

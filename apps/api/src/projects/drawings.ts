@@ -57,6 +57,17 @@ const junctionSetups = z
       main: z.array(z.number().int()).max(50).optional(),
       priority_crossings: z.boolean().optional(),
       pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
+      /** Signal priority for street lines here: off, or its own actions and call distance. */
+      signal_priority: z
+        .strictObject({
+          mode: z.enum(["off", "own"]),
+          actions: z
+            .array(z.enum(["extend", "early", "insert"]))
+            .max(3)
+            .optional(),
+          detect_m: z.number().min(10).max(500).optional(),
+        })
+        .optional(),
       lonlat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
       /** Its streets' names, for the list (kept: an unknown key would be dropped). */
       name: z.string().max(300).optional(),

@@ -1964,4 +1964,19 @@ export const editorsFr = {
   "acc.upload.noPoints": "Le fichier ne contient aucun point.",
   "acc.upload.skipped":
     "{count} entités ont été laissées de côté : sans position, plus de 10 000 points ou plus de 12 catégories.",
+  "street.priority": "Priorité aux feux",
+  "street.priority.off": "Désactivée",
+  "street.priority.always": "Pour chaque véhicule",
+  "street.priority.late": "Seulement en retard",
+  "street.priority.actions": "Ce que les feux peuvent faire",
+  "street.priority.action.extend": "Prolonger le vert",
+  "street.priority.action.early": "Vert plus tôt",
+  "street.priority.action.insert": "Phase verte supplémentaire",
+  "setup.junction.priority": "Priorité aux feux pour les lignes de surface",
+  "setup.junction.priority.lines": "Comme les lignes le fixent",
+  "setup.junction.priority.own": "Réglage propre",
+  "setup.junction.priority.off": "Désactivée ici",
+  "setup.junction.priority.detect": "Distance d’appel avant la ligne d’arrêt",
+  "setup.junction.priority.note":
+    "Les bus et trams des lignes avec priorité appellent ces feux à une distance fixe avant la ligne d’arrêt. Distance vide : la valeur de la bibliothèque.",
 } satisfies EditorMessages;

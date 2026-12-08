@@ -1281,6 +1281,12 @@
     "02bc3802": "HCM liczy pojazd ciężki jako 2 samochody (1 plus korekta 1,0) dla przepustowości; długie autobusy przegubowe zajmują więcej. Natężenia i v/c liczą każdy pojazd linii z tą wartością.",
     "a9ad6629": "HCM, stop na wszystkich wlotach: odstępy odjazdów około 4 s przy obciążonych wszystkich wlotach, 3,2 s bez ruchu kolizyjnego. Raport przyjmuje jeden samochód na ten czas na pas, uproszczenie rozdziału 21.",
     "b26f1abe": "Żaden poradnik nie ustala progu. Wynik, którego niepewność w mniej niż jednej trzeciej opiera się na wartościach, których nikt nie sprawdził, stoi głównie na Twoich danych i przeczytanych źródłach; dostosuj udział do swojego przeglądu.",
-    "7f9beb2c": "Żaden poradnik nie ustala progu. Gdy większość niepewności wyniku opiera się na niesprawdzonych wartościach domyślnych, wynik mówi więcej o tych wartościach niż o projekcie; dostosuj udział do swojego przeglądu."
+    "7f9beb2c": "Żaden poradnik nie ustala progu. Gdy większość niepewności wyniku opiera się na niesprawdzonych wartościach domyślnych, wynik mówi więcej o tych wartościach niż o projekcie; dostosuj udział do swojego przeglądu.",
+    "93c020cd": "Detektory priorytetu dla autobusów leżą na tyle przed linią zatrzymania, by sygnalizacja zdążyła zareagować, zwykle 8–15 s jazdy: około 100 m w mieście. Skrzyżowanie może ustalić własną odległość.",
+    "8932ae81": "TCRP Report 118 i większość systemów ograniczają wydłużenie zielonego do 10–20 s, aby ruch poprzeczny czekał najwyżej tyle dłużej; 15 s to częste ustawienie.",
+    "497b4ecb": "Wcześniejsze zielone nie może skrócić zielonego innej relacji poniżej minimum: około 7 s w mieście (5 s na ulicach podrzędnych, 10 s przy wielu pieszych), by nikt nie dostał zbyt krótkiego zielonego.",
+    "264ba0f6": "Wstawiona faza musi tylko przepuścić czekający autobus lub tramwaj: 6–12 s zielonego, potem cykl toczy się dalej od miejsca, w którym był.",
+    "a13373ec": "Żółte trwa 3 s w większości miast przy 50 km/h, do 4 s na szybszych ulicach; wstawiona faza ma to samo żółte z obu stron.",
+    "e85e5217": "Priorytet warunkowy obsługuje zwykle pojazdy spóźnione o 1–3 minuty lub więcej, by punktualne nie zabierały zielonego ruchowi poprzecznemu; 2 minuty odpowiadają granicy spóźnienia w wynikach."
   }
 }

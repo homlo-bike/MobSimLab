@@ -55,7 +55,14 @@ import {
   type Verdict,
   verdicts,
 } from "./model";
-import type { JunctionControl, JunctionSetup, StreetInfo, StreetInfoLoader, StreetSetup } from "./types";
+import type {
+  JunctionControl,
+  JunctionPriority,
+  JunctionSetup,
+  StreetInfo,
+  StreetInfoLoader,
+  StreetSetup,
+} from "./types";
 import { reroutedLines, type Reroute } from "./reroutes";
 import type { LineView, LonLat } from "../street-lines/types";
 import { useConsoleMessage } from "../../shell/messageConsole";
@@ -842,12 +849,127 @@ function JunctionForm({
           </span>
         </label>
       )}
+      {lights && (
+        <JunctionPriorityForm
+          value={same((j) => JSON.stringify(j.setup?.signal_priority ?? null))}
+          editable={editable}
+          onSet={(p) => onSet({ signal_priority: p })}
+        />
+      )}
       {!one && (control === null || crossings === null) && (
         <p className="text-sm text-slate-700">{t("setup.junction.differ", { count: picked.length })}</p>
       )}
       <p className="text-sm text-slate-700">{t("setup.junction.note")}</p>
       {editable && <p className="text-xs text-slate-500">{t("setup.junction.more")}</p>}
     </section>
+  );
+}
+
+const PRIORITY_ACTIONS = ["extend", "early", "insert"] as const;
+
+/**
+ * Purpose: the signal priority of the selected junctions' lights for street lines in the road run: as each line
+ * sets it, off, or their own actions and detection distance. `value` is the setups' priority as JSON (null
+ * while they differ).
+ */
+function JunctionPriorityForm({
+  value,
+  editable,
+  onSet,
+}: {
+  value: string | null;
+  editable: boolean;
+  onSet: (p: JunctionPriority | null) => void;
+}) {
+  const { t } = useI18n();
+  const p = value === null ? undefined : (JSON.parse(value) as JunctionPriority | null);
+  const mode = p === undefined ? null : (p?.mode ?? "lines");
+  const typical = central("road.tsp_detect_m", "*", undefined);
+  const own = p?.mode === "own" ? p : null;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="caps">{t("setup.junction.priority")}</span>
+      <div
+        role="group"
+        aria-label={t("setup.junction.priority")}
+        className="seg [&>button]:min-h-11 [&>button]:min-w-0 [&>button]:py-1 [&>button]:leading-tight [&>button]:whitespace-normal"
+      >
+        <button
+          type="button"
+          aria-pressed={mode === "lines"}
+          disabled={!editable}
+          onClick={() => onSet(null)}
+        >
+          {t("setup.junction.priority.lines")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === "own"}
+          disabled={!editable}
+          onClick={() => onSet({ mode: "own", actions: [...PRIORITY_ACTIONS] })}
+        >
+          {t("setup.junction.priority.own")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === "off"}
+          disabled={!editable}
+          onClick={() => onSet({ mode: "off" })}
+        >
+          {t("setup.junction.priority.off")}
+        </button>
+      </div>
+      {own && (
+        <>
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+            {PRIORITY_ACTIONS.map((a) => (
+              <label key={a} className="flex min-h-11 items-center gap-1.5">
+                <input
+                  type="checkbox"
+                  disabled={!editable}
+                  checked={own.actions?.includes(a) ?? false}
+                  onChange={(ev) => {
+                    const actions = ev.target.checked
+                      ? PRIORITY_ACTIONS.filter((x) => x === a || own.actions?.includes(x))
+                      : (own.actions ?? []).filter((x) => x !== a);
+                    onSet({ ...own, actions });
+                  }}
+                />
+                {t(`street.priority.action.${a}`)}
+              </label>
+            ))}
+          </div>
+          <label className="flex items-center gap-1.5 text-sm">
+            <span className="min-w-0 flex-1">{t("setup.junction.priority.detect")}</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={10}
+              max={500}
+              step={10}
+              disabled={!editable}
+              className="input min-h-11 w-24 tabular-nums"
+              placeholder={String(typical)}
+              value={own.detect_m ?? ""}
+              onChange={(ev) => {
+                const n = Number(ev.target.value);
+                const rest: JunctionPriority = {
+                  mode: "own",
+                  ...(own.actions ? { actions: own.actions } : {}),
+                };
+                onSet(
+                  ev.target.value === "" || !Number.isFinite(n)
+                    ? rest
+                    : { ...rest, detect_m: Math.min(500, Math.max(10, n)) },
+                );
+              }}
+            />
+            <span className="shrink-0 text-xs text-slate-500">m</span>
+          </label>
+        </>
+      )}
+      <p className="text-xs text-slate-500">{t("setup.junction.priority.note")}</p>
+    </div>
   );
 }
 

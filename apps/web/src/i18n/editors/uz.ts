@@ -1942,4 +1942,19 @@ export const editorsUz = {
   "acc.upload.noPoints": "Faylda nuqta yo'q.",
   "acc.upload.skipped":
     "{count} obyekt chiqarib tashlandi: joylashuvsiz, 10 000 dan ortiq nuqta yoki 12 dan ortiq toifa.",
+  "street.priority": "Svetofor ustuvorligi",
+  "street.priority.off": "Oʻchiq",
+  "street.priority.always": "Har bir transport uchun",
+  "street.priority.late": "Faqat kechikkanda",
+  "street.priority.actions": "Svetofor nima qila oladi",
+  "street.priority.action.extend": "Yashilni uzaytirish",
+  "street.priority.action.early": "Yashil ertaroq",
+  "street.priority.action.insert": "Qoʻshimcha yashil faza",
+  "setup.junction.priority": "Koʻcha yoʻnalishlari uchun svetofor ustuvorligi",
+  "setup.junction.priority.lines": "Yoʻnalishlar belgilaganidek",
+  "setup.junction.priority.own": "Oʻz sozlamasi",
+  "setup.junction.priority.off": "Bu yerda oʻchiq",
+  "setup.junction.priority.detect": "Toʻxtash chizigʻigacha chaqiruv masofasi",
+  "setup.junction.priority.note":
+    "Svetofor ustuvorligi bor yoʻnalishlarning avtobus va tramvaylari toʻxtash chizigʻidan belgilangan masofada bu svetoforni chaqiradi. Boʻsh masofa: kutubxona qiymati.",
 } satisfies EditorMessages;

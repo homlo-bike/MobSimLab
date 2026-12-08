@@ -1922,4 +1922,19 @@ export const editorsKk = {
   "acc.upload.noPoints": "Файлда нүкте жоқ.",
   "acc.upload.skipped":
     "{count} нысан алынып тасталды: орны жоқ, 10 000-нан көп нүкте немесе 12-ден көп санат.",
+  "street.priority": "Бағдаршам басымдығы",
+  "street.priority.off": "Өшірулі",
+  "street.priority.always": "Әр көлік үшін",
+  "street.priority.late": "Кешіккенде ғана",
+  "street.priority.actions": "Бағдаршам не істей алады",
+  "street.priority.action.extend": "Жасылды ұзарту",
+  "street.priority.action.early": "Ерте жасыл",
+  "street.priority.action.insert": "Қосымша жасыл фаза",
+  "setup.junction.priority": "Көше желілері үшін бағдаршам басымдығы",
+  "setup.junction.priority.lines": "Желілер қойғандай",
+  "setup.junction.priority.own": "Өз баптауы",
+  "setup.junction.priority.off": "Мұнда өшірулі",
+  "setup.junction.priority.detect": "Тоқтау сызығына дейінгі шақыру қашықтығы",
+  "setup.junction.priority.note":
+    "Бағдаршам басымдығы бар желілердің автобустары мен трамвайлары тоқтау сызығына дейін белгілі қашықтықта осы бағдаршамды шақырады. Бос қашықтық: кітапхана мәні.",
 } satisfies EditorMessages;

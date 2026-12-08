@@ -1994,4 +1994,19 @@ export const editorsPl = {
   "acc.upload.noPoints": "Plik nie zawiera punktów.",
   "acc.upload.skipped":
     "Pominięto obiekty: {count} — bez położenia, ponad 10 000 punktów lub ponad 12 kategorii.",
+  "street.priority": "Priorytet na sygnalizacji",
+  "street.priority.off": "Wyłączony",
+  "street.priority.always": "Dla każdego pojazdu",
+  "street.priority.late": "Tylko przy opóźnieniu",
+  "street.priority.actions": "Co może zrobić sygnalizacja",
+  "street.priority.action.extend": "Przedłużyć zielone",
+  "street.priority.action.early": "Wcześniej zielone",
+  "street.priority.action.insert": "Dodatkowa faza zielona",
+  "setup.junction.priority": "Priorytet na sygnalizacji dla linii ulicznych",
+  "setup.junction.priority.lines": "Jak ustawiają linie",
+  "setup.junction.priority.own": "Własne ustawienie",
+  "setup.junction.priority.off": "Tu wyłączony",
+  "setup.junction.priority.detect": "Odległość zgłoszenia przed linią zatrzymania",
+  "setup.junction.priority.note":
+    "Autobusy i tramwaje linii z priorytetem zgłaszają się do tej sygnalizacji w stałej odległości przed linią zatrzymania. Puste pole: wartość z biblioteki.",
 } satisfies EditorMessages;

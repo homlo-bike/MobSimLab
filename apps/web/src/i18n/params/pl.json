@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "Raport skrzyżowań: ile samochodów liczy autobus lub tramwaj",
     "road.junction_allway_headway_s": "Raport skrzyżowań: odstęp między dwoma samochodami odjeżdżającymi z jednego pasa skrzyżowania ze stopem na wszystkich wlotach",
     "appraisal.confidence.high_below": "Wiarygodność: wysoka, gdy mniej niż ten udział wyniku opiera się na niesprawdzonych wartościach",
-    "appraisal.confidence.low_from": "Wiarygodność: niska, gdy co najmniej ten udział wyniku opiera się na niesprawdzonych wartościach"
+    "appraisal.confidence.low_from": "Wiarygodność: niska, gdy co najmniej ten udział wyniku opiera się na niesprawdzonych wartościach",
+    "road.tsp_detect_m": "Priorytet w sygnalizacji: odległość przed sygnalizatorem, z której autobus lub tramwaj się zgłasza",
+    "road.tsp_max_extension_s": "Priorytet w sygnalizacji: najdłuższe wydłużenie zielonego",
+    "road.tsp_min_green_s": "Priorytet w sygnalizacji: najkrótsze zielone zostawiane innym relacjom przy skracaniu czerwonego",
+    "road.tsp_insert_green_s": "Priorytet w sygnalizacji: zielone wstawionej fazy",
+    "road.tsp_yellow_s": "Priorytet w sygnalizacji: żółte przed i po wstawionej fazie",
+    "road.tsp_late_min": "Priorytet w sygnalizacji: minuty opóźnienia, od których pojazd jest spóźniony"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

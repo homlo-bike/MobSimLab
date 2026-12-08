@@ -1281,6 +1281,12 @@
     "02bc3802": "HCM menghitung kendaraan berat sebagai 2 mobil (1 ditambah penyesuaian 1,0) untuk kapasitas; bus gandeng panjang memakan lebih banyak ruang. Volume dan v/c menghitung setiap kendaraan trayek dengan nilai ini.",
     "a9ad6629": "HCM berhenti semua arah: selang keberangkatan sekitar 4 dtk saat semua kaki simpang ramai, 3,2 dtk tanpa arus konflik. Laporan mengambil satu mobil per waktu ini per lajur, penyederhanaan bab 21.",
     "b26f1abe": "Tidak ada pedoman yang menetapkan ambang. Hasil yang ketidakpastiannya kurang dari sepertiga bertumpu pada nilai yang belum diperiksa siapa pun sebagian besar didukung data Anda sendiri dan sumber yang sudah dibaca; sesuaikan porsinya dengan tinjauan Anda.",
-    "7f9beb2c": "Tidak ada pedoman yang menetapkan ambang. Bila sebagian besar ketidakpastian suatu hasil bertumpu pada nilai bawaan yang belum diperiksa, hasil itu lebih banyak bercerita tentang nilai bawaan daripada tentang proyek; sesuaikan porsinya dengan tinjauan Anda."
+    "7f9beb2c": "Tidak ada pedoman yang menetapkan ambang. Bila sebagian besar ketidakpastian suatu hasil bertumpu pada nilai bawaan yang belum diperiksa, hasil itu lebih banyak bercerita tentang nilai bawaan daripada tentang proyek; sesuaikan porsinya dengan tinjauan Anda.",
+    "93c020cd": "Detektor prioritas bus dipasang cukup jauh sebelum garis henti agar lampu sempat bereaksi, biasanya 8–15 dtk perjalanan: sekitar 100 m di kota. Simpang dapat menetapkan jaraknya sendiri.",
+    "8932ae81": "TCRP Report 118 dan sebagian besar sistem membatasi perpanjangan hijau 10–20 dtk, sehingga lalu lintas silang menunggu paling lama sebanyak itu; 15 dtk adalah setelan umum.",
+    "497b4ecb": "Hijau awal tidak boleh memangkas hijau gerakan lain di bawah minimumnya: sekitar 7 dtk di kota (5 dtk di jalan kecil, 10 dtk di tempat banyak pejalan kaki), agar tidak ada yang mendapat hijau terlalu pendek.",
+    "264ba0f6": "Fase sisipan hanya perlu meloloskan bus atau trem yang menunggu: 6–12 dtk hijau, lalu siklus berlanjut dari tempat semula.",
+    "a13373ec": "Kuning berlangsung 3 dtk di kebanyakan kota pada 50 km/jam, hingga 4 dtk di jalan lebih cepat; fase sisipan mendapat kuning yang sama di kedua sisi.",
+    "e85e5217": "Prioritas bersyarat biasanya untuk kendaraan yang terlambat 1–3 menit atau lebih, agar kendaraan tepat waktu tidak mengambil hijau lalu lintas silang; 2 menit sama dengan batas keterlambatan hasil."
   }
 }

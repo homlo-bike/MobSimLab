@@ -214,6 +214,39 @@
             "minimum": 0,
             "maximum": 5000
           },
+          "signal_priority": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "own"
+                ]
+              },
+              "actions": {
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "extend",
+                    "early",
+                    "insert"
+                  ]
+                }
+              },
+              "detect_m": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 500
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false
+          },
           "lonlat": {
             "type": "array",
             "prefixItems": [

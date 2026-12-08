@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "Laporan simpang: jumlah mobil yang setara satu bus atau trem",
     "road.junction_allway_headway_s": "Laporan simpang: selang dua mobil keluar dari satu lajur simpang berhenti semua arah",
     "appraisal.confidence.high_below": "Tingkat keyakinan: tinggi bila kurang dari porsi ini dari suatu hasil bertumpu pada nilai yang belum diperiksa",
-    "appraisal.confidence.low_from": "Tingkat keyakinan: rendah bila setidaknya porsi ini dari suatu hasil bertumpu pada nilai yang belum diperiksa"
+    "appraisal.confidence.low_from": "Tingkat keyakinan: rendah bila setidaknya porsi ini dari suatu hasil bertumpu pada nilai yang belum diperiksa",
+    "road.tsp_detect_m": "Prioritas sinyal: jarak sebelum lampu tempat bus atau trem memanggil",
+    "road.tsp_max_extension_s": "Prioritas sinyal: perpanjangan terlama satu hijau",
+    "road.tsp_min_green_s": "Prioritas sinyal: hijau terpendek yang tersisa bagi gerakan lain saat merah dipersingkat",
+    "road.tsp_insert_green_s": "Prioritas sinyal: hijau fase sisipan",
+    "road.tsp_yellow_s": "Prioritas sinyal: kuning sebelum dan sesudah fase sisipan",
+    "road.tsp_late_min": "Prioritas sinyal: menit keterlambatan yang membuat kendaraan dianggap terlambat"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

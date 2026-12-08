@@ -67,6 +67,10 @@ The road run reports every junction the transit vehicles drive through that is s
 
 A run may carry `params.second` and `scenario.second.lines`: after the first period the worker runs the second on the same network (`_run_period`, own planning, background traffic, SUMO run and results in `result.second`, no replay).
 
+### 3.3b Transit signal priority
+
+`worker/.../jobs/road/priority.py` gives street line vehicles priority at fixed-time SUMO lights (TCRP Report 118 practice), as a step hook beside the junction sampler. Rules come from each line (`signal_priority {when: always|late, actions}`) with per-junction overrides from the GIS setups (`mode off|own`, own actions and call distance, OSM nodes mapped to tls ids). Each step, every active line vehicle's next light (`getNextTLS`) within the call distance calls once per approach; a late-only line calls only when its last passed stop departed more than `late_s` after the plan. The light answers with the first allowed action: green extension (`setPhaseDuration`, capped per green), early green (cut the current phase to the remaining minimum green, when the vehicle's green phase is next) or phase insertion (yellow, the vehicle's link green for `insert_green_s`, yellow, then the interrupted phase resumes with its remaining time; once per cycle) via `setRedYellowGreenState`. When any line has priority, `_run_period` runs the period again without it in `without/` (own laneData and tripinfo) and `priority.summary` compares lines (circuit, lost at signals, punctuality) and signalised junctions (calls, actions, volume-weighted car-lane delay per approach). Result `priority`; Parquet `priority_lines`, `priority_junctions`.
+
 ### 3.4 Trolleybuses and battery buses
 
 Trolleybus edges carry wire availability; off-wire sections use battery. SUMO's battery device (`device.battery`) with our vehicle energy parameters; charging stations at depots and terminals (`chargingStation`). Running out of energy is a run event and the vehicle stops (no magic recharge).

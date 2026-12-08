@@ -1918,6 +1918,21 @@ export const editorsEn = {
   "acc.upload.noPoints": "The file has no points.",
   "acc.upload.skipped":
     "{count} features were left out: no position, more than 10,000 points or more than 12 categories.",
+  "street.priority": "Signal priority",
+  "street.priority.off": "Off",
+  "street.priority.always": "For every vehicle",
+  "street.priority.late": "Only when late",
+  "street.priority.actions": "What the lights may do",
+  "street.priority.action.extend": "Hold the green",
+  "street.priority.action.early": "Green sooner",
+  "street.priority.action.insert": "Extra green phase",
+  "setup.junction.priority": "Signal priority for street lines",
+  "setup.junction.priority.lines": "As the lines set it",
+  "setup.junction.priority.own": "Own setting",
+  "setup.junction.priority.off": "Off here",
+  "setup.junction.priority.detect": "Call distance before the stop line",
+  "setup.junction.priority.note":
+    "Buses and trams of lines with signal priority call these lights from a set distance before the stop line. Empty distance: the library value.",
 } as const;
 
 /** Keys of the editor messages. */

@@ -112,6 +112,10 @@ export function roadLine(
     pull_out: trip("pull_out"),
     pull_in: trip("pull_in"),
     depot: line.depotId && depotIds.has(line.depotId) ? line.depotId : null,
+    // Signal priority at the lights on the route, when the line asks for it with at least one action.
+    ...(t.signalPriority?.actions.length
+      ? { signal_priority: { when: t.signalPriority.when, actions: [...t.signalPriority.actions] } }
+      : {}),
   };
 }
 
@@ -290,6 +294,7 @@ export function buildScenario(input: {
         ...(typeof j.pedestrians_per_hour === "number"
           ? { pedestrians_per_hour: j.pedestrians_per_hour }
           : {}),
+        ...(j.signal_priority ? { signal_priority: j.signal_priority } : {}),
       })),
       traffic: {
         defaults: {
@@ -312,6 +317,14 @@ export function buildScenario(input: {
         lost_s: central("road.junction_lost_time_s", "*", prefs),
         bus_pce: central("road.junction_bus_pce", "*", prefs),
         allway_headway_s: central("road.junction_allway_headway_s", "*", prefs),
+      },
+      signal_priority: {
+        detect_m: central("road.tsp_detect_m", "*", prefs),
+        max_extension_s: central("road.tsp_max_extension_s", "*", prefs),
+        min_green_s: central("road.tsp_min_green_s", "*", prefs),
+        insert_green_s: central("road.tsp_insert_green_s", "*", prefs),
+        yellow_s: central("road.tsp_yellow_s", "*", prefs),
+        late_s: central("road.tsp_late_min", "*", prefs) * 60,
       },
       ...(second.length ? { second: { lines: second } } : {}),
       ...(input.conflicts

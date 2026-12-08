@@ -35,6 +35,7 @@ import type {
   RoadStep,
 } from "./types";
 import { JunctionTable } from "./JunctionReport";
+import { PriorityReport } from "./PriorityReport";
 import { roadTables } from "./export";
 import { parquetFile } from "./parquet";
 import { zipFiles } from "../gis-export/formats";
@@ -697,6 +698,8 @@ function Progress({ step }: { step: RoadStep | null }) {
     text = t("road.step.simulating", { time: clock(step.t), share: pct(Math.min(1, share)) });
   } else if (step?.step === "streets") text = t("road.step.streets", { done: step.done, of: step.of });
   else if (step) text = t(`road.step.${step.step}`);
+  if (step?.step === "simulating" && step.without_priority)
+    text = t("road.step.withoutPriority", { step: text });
   if (step && "period" in step && step.period === 2) text = t("road.step.secondPeak", { step: text });
   return (
     <p role="status" className="flex items-center gap-2 text-sm text-slate-700">
@@ -781,6 +784,7 @@ function Results({
       {result.junctions && result.junctions.length > 0 && (
         <JunctionTable junctions={result.junctions} map={map} onShow={show} />
       )}
+      {result.priority && <PriorityReport priority={result.priority} onShow={show} />}
       {result.conflicts && <ConflictsTable conflicts={result.conflicts} names={names} onShow={show} />}
       {result.emissions && result.emissions.total.car_km > 0 && (
         <CarEmissionsTable emissions={result.emissions} />

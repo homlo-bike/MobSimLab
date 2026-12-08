@@ -1909,4 +1909,19 @@ export const editorsTe = {
   "acc.upload.noPoints": "ఫైల్‌లో బిందువులు లేవు.",
   "acc.upload.skipped":
     "{count} ఫీచర్లు వదిలివేయబడ్డాయి: స్థానం లేదు, 10,000 కంటే ఎక్కువ బిందువులు లేదా 12 కంటే ఎక్కువ వర్గాలు.",
+  "street.priority": "సిగ్నల్ ప్రాధాన్యం",
+  "street.priority.off": "ఆఫ్",
+  "street.priority.always": "ప్రతి వాహనానికి",
+  "street.priority.late": "ఆలస్యమైనప్పుడు మాత్రమే",
+  "street.priority.actions": "సిగ్నల్ ఏమి చేయగలదు",
+  "street.priority.action.extend": "ఆకుపచ్చను కొనసాగించు",
+  "street.priority.action.early": "ముందే ఆకుపచ్చ",
+  "street.priority.action.insert": "అదనపు ఆకుపచ్చ దశ",
+  "setup.junction.priority": "వీధి లైన్లకు సిగ్నల్ ప్రాధాన్యం",
+  "setup.junction.priority.lines": "లైన్లు నిర్ణయించినట్లు",
+  "setup.junction.priority.own": "సొంత సెట్టింగ్",
+  "setup.junction.priority.off": "ఇక్కడ ఆఫ్",
+  "setup.junction.priority.detect": "స్టాప్ లైన్‌కు ముందు కాల్ దూరం",
+  "setup.junction.priority.note":
+    "సిగ్నల్ ప్రాధాన్యం ఉన్న లైన్ల బస్సులు, ట్రామ్‌లు స్టాప్ లైన్‌కు నిర్ణీత దూరం ముందే ఈ సిగ్నల్‌ను పిలుస్తాయి. ఖాళీ దూరం: లైబ్రరీ విలువ.",
 } satisfies EditorMessages;

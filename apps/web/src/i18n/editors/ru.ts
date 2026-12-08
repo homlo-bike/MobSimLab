@@ -1988,4 +1988,19 @@ export const editorsRu = {
   "acc.upload.noPoints": "В файле нет точек.",
   "acc.upload.skipped":
     "Пропущено объектов: {count} — без координат, более 10 000 точек или более 12 категорий.",
+  "street.priority": "Приоритет на светофорах",
+  "street.priority.off": "Выкл.",
+  "street.priority.always": "Для каждой машины",
+  "street.priority.late": "Только при опоздании",
+  "street.priority.actions": "Что может делать светофор",
+  "street.priority.action.extend": "Продлить зелёный",
+  "street.priority.action.early": "Зелёный раньше",
+  "street.priority.action.insert": "Дополнительная зелёная фаза",
+  "setup.junction.priority": "Приоритет на светофорах для уличных линий",
+  "setup.junction.priority.lines": "Как задают линии",
+  "setup.junction.priority.own": "Своя настройка",
+  "setup.junction.priority.off": "Здесь выкл.",
+  "setup.junction.priority.detect": "Расстояние вызова до стоп-линии",
+  "setup.junction.priority.note":
+    "Автобусы и трамваи линий с приоритетом вызывают этот светофор на заданном расстоянии до стоп-линии. Пустое поле: значение из библиотеки.",
 } satisfies EditorMessages;

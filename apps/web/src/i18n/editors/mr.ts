@@ -1901,4 +1901,19 @@ export const editorsMr = {
   "acc.upload.noPoints": "फाइलमध्ये एकही बिंदू नाही.",
   "acc.upload.skipped":
     "{count} वैशिष्ट्ये वगळली: स्थानाशिवाय, 10,000 पेक्षा जास्त बिंदू किंवा 12 पेक्षा जास्त वर्ग.",
+  "street.priority": "सिग्नल प्राधान्य",
+  "street.priority.off": "बंद",
+  "street.priority.always": "प्रत्येक वाहनासाठी",
+  "street.priority.late": "फक्त उशीर झाल्यास",
+  "street.priority.actions": "सिग्नल काय करू शकतो",
+  "street.priority.action.extend": "हिरवा टिकवा",
+  "street.priority.action.early": "लवकर हिरवा",
+  "street.priority.action.insert": "अतिरिक्त हिरवा टप्पा",
+  "setup.junction.priority": "रस्त्यावरील मार्गांसाठी सिग्नल प्राधान्य",
+  "setup.junction.priority.lines": "मार्ग ठरवतील तसे",
+  "setup.junction.priority.own": "स्वतःची सेटिंग",
+  "setup.junction.priority.off": "येथे बंद",
+  "setup.junction.priority.detect": "थांबा रेषेपूर्वी कॉल अंतर",
+  "setup.junction.priority.note":
+    "सिग्नल प्राधान्य असलेल्या मार्गांच्या बस आणि ट्राम थांबा रेषेपूर्वी ठरावीक अंतरावर या सिग्नलला कॉल करतात. रिकामे अंतर: लायब्ररीचे मूल्य.",
 } satisfies EditorMessages;

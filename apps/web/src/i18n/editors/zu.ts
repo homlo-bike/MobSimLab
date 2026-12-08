@@ -1972,4 +1972,19 @@ export const editorsZu = {
   "acc.upload.noPoints": "Ifayela alinawo amaphoyinti.",
   "acc.upload.skipped":
     "Izici ezingu-{count} zishiywe ngaphandle: azinandawo, amaphoyinti angaphezu kuka-10,000 noma izinhlobo ezingaphezu kweziyi-12.",
+  "street.priority": "Ukuphambili emarobhothini",
+  "street.priority.off": "Kuvaliwe",
+  "street.priority.always": "Kuzo zonke izimoto",
+  "street.priority.late": "Uma kuphuzile kuphela",
+  "street.priority.actions": "Okungenziwa amarobhothi",
+  "street.priority.action.extend": "Bamba okuluhlaza",
+  "street.priority.action.early": "Okuluhlaza ngaphambili",
+  "street.priority.action.insert": "Isigaba esiluhlaza esengeziwe",
+  "setup.junction.priority": "Ukuphambili emarobhothini emizileni yasemgwaqweni",
+  "setup.junction.priority.lines": "Njengoba imizila isetha",
+  "setup.junction.priority.own": "Isilungiselelo salo",
+  "setup.junction.priority.off": "Kuvaliwe lapha",
+  "setup.junction.priority.detect": "Ibanga lokubiza ngaphambi komugqa wokuma",
+  "setup.junction.priority.note":
+    "Amabhasi namathilamu emizila enokuphambili emarobhothini abiza la marobhothi ebangeni elinqunyiwe ngaphambi komugqa wokuma. Ibanga elingenalutho: inani lomtapo.",
 } satisfies EditorMessages;

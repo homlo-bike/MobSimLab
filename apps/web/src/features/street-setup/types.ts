@@ -96,10 +96,24 @@ export interface JunctionSetup {
    * Missing: the assumption library's typical number.
    */
   pedestrians_per_hour?: number;
+  /**
+   * Signal priority for street lines at its traffic lights in the road run: off, or its own actions and
+   * detection distance (m). Missing: as each line sets it, from the library's distance.
+   */
+  signal_priority?: JunctionPriority;
   /** Where it is, to show it again. */
   lonlat: LonLat;
   /** Its streets' names when it was set up, for the list. */
   name?: string;
+}
+
+/** A junction's own signal priority (`JunctionSetup.signal_priority`). */
+export interface JunctionPriority {
+  mode: "off" | "own";
+  /** With `own`: the actions its lights may take ("extend", "early", "insert"). */
+  actions?: ("extend" | "early" | "insert")[];
+  /** Detection distance before the stop line, m; missing: the library's (`road.tsp_detect_m`). */
+  detect_m?: number;
 }
 
 /** A street as OpenStreetMap describes it (Rust `StreetInfo`). */
