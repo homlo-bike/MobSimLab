@@ -61,6 +61,8 @@ export const roadUz = {
   "road.kpi.energy": "Energiya",
   "road.kpi.lowest": "Batareyaning eng past zaryadi",
   "road.kpi.ranOut": "Zaryadi tugadi",
+  "road.kpi.dwell": "Bekatlarda turish, yoʻnalishniki / oʻrtacha",
+  "road.kpi.longestDwell": "Eng uzoq turish",
   "road.events": "Hodisalar",
   "road.event.gridlock": "{line}, transport {n}: {time} da 5 daqiqa tiqilib qoldi",
   "road.event.energy_out": "{line}, transport {n}: {time} da zaryadi tugadi",

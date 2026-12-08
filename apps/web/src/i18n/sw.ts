@@ -21,6 +21,7 @@ import { resultsSw } from "./results/sw";
 import { consoleSw } from "./console/sw";
 import { pluginsSw } from "./plugins/sw";
 import { mapLayersSw } from "./map-layers/sw";
+import { otherProjectsSw } from "./other-projects/sw";
 import { streetPhotosSw } from "./street-photos/sw";
 import { pluginAdminSw } from "./plugin-admin/sw";
 import type { Messages } from "./en";
@@ -398,6 +399,7 @@ export const sw: Messages = {
   "prefs.demandStep.calibration": "Urekebishaji",
   "prefs.demandAll": "Hatua zote",
   "prefs.paramsTitle": "Vigezo vyote",
+  "prefs.importTitle": "Leta",
   "prefs.paramsIntro":
     "Kila thamani ya maktaba ya dhana. Weka yako kwa njia zote au kwa njia moja; thamani ya njia moja inatangulia ile ya njia zote. Thamani ya maktaba hubaki kando.",
   "prefs.paramsElsewhere":
@@ -612,5 +614,6 @@ export const sw: Messages = {
   ...pluginsSw,
   ...streetPhotosSw,
   ...mapLayersSw,
+  ...otherProjectsSw,
   ...pluginAdminSw,
 };

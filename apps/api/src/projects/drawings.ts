@@ -248,6 +248,23 @@ const demand = z.looseObject({
     .record(z.string().max(64), zoneValues)
     .refine((v) => Object.keys(v).length <= 3000, "at most 3000 zones")
     .optional(),
+  /** Destinations uploaded for access to opportunities (#287): categories and `[lon, lat, category, count]`. */
+  destinations: z
+    .looseObject({
+      name: z.string().max(200),
+      kinds: z.array(z.string().max(60)).max(12),
+      points: z
+        .array(
+          z.tuple([
+            z.number().finite(),
+            z.number().finite(),
+            z.number().int().min(0).max(11),
+            z.number().finite().min(0),
+          ]),
+        )
+        .max(10000),
+    })
+    .optional(),
 });
 
 /** Cargo bike tab (plugins/cargo-bike): start point, destination and the values the project changed. */
@@ -378,6 +395,45 @@ const appraisal = z.looseObject({
     .optional(),
 });
 
+/**
+ * Other projects shown as read-only map layers (#319): each layer names the project it was taken from, which
+ * of its elements show, and a snapshot of them as GeoJSON features, taken by a member who could view that
+ * project and kept until someone refreshes it.
+ */
+const SNAPSHOT_GEOMETRIES = ["Point", "LineString", "MultiLineString", "Polygon"] as const;
+const snapshotFeatures = z
+  .array(
+    z.looseObject({
+      type: z.literal("Feature"),
+      properties: z.looseObject({}),
+      geometry: z.looseObject({ type: z.enum(SNAPSHOT_GEOMETRIES), coordinates: z.array(z.unknown()) }),
+    }),
+  )
+  .max(50000);
+const otherProjects = z.looseObject({
+  layers: z
+    .array(
+      z.looseObject({
+        projectId: z.uuid(),
+        name: z.string().max(200),
+        show: z.looseObject({
+          lines: z.boolean(),
+          stops: z.boolean(),
+          depots: z.boolean(),
+          tracks: z.boolean(),
+        }),
+        takenAt: z.string().max(40),
+        snapshot: z.looseObject({
+          lines: snapshotFeatures,
+          stops: snapshotFeatures,
+          depots: snapshotFeatures,
+          tracks: snapshotFeatures,
+        }),
+      }),
+    )
+    .max(10),
+});
+
 /** Drawing kinds with their document outline and current schema version. */
 export const DRAWING_KINDS = {
   /** The street line tool (ADR-0029): bus, BRT, trolleybus and intercity bus lines. */
@@ -418,6 +474,8 @@ export const DRAWING_KINDS = {
   fares: { schema: fares, schemaVersion: 1 },
   /** Appraisal (ADR-0045): the planner's own multi-criteria criteria, weights and scores. */
   appraisal: { schema: appraisal, schemaVersion: 1 },
+  /** Other projects shown as read-only map layers, each with a snapshot of its network (#319). */
+  "other-projects": { schema: otherProjects, schemaVersion: 1 },
 } as const satisfies Record<string, { schema: z.ZodType; schemaVersion: number }>;
 
 export type DrawingKind = keyof typeof DRAWING_KINDS;

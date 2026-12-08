@@ -21,6 +21,7 @@ import { resultsUr } from "./results/ur";
 import { consoleUr } from "./console/ur";
 import { pluginsUr } from "./plugins/ur";
 import { mapLayersUr } from "./map-layers/ur";
+import { otherProjectsUr } from "./other-projects/ur";
 import { streetPhotosUr } from "./street-photos/ur";
 import { pluginAdminUr } from "./plugin-admin/ur";
 import type { Messages } from "./en";
@@ -398,6 +399,7 @@ export const ur: Messages = {
   "prefs.demandStep.calibration": "انشانکن",
   "prefs.demandAll": "تمام قدم",
   "prefs.paramsTitle": "تمام پیرامیٹر",
+  "prefs.importTitle": "درآمد",
   "prefs.paramsIntro":
     "مفروضات کی لائبریری کی ہر قدر۔ تمام طریقوں یا ایک طریقے کے لیے اپنی قدر رکھیں؛ ایک طریقے کی قدر تمام طریقوں والی پر فوقیت رکھتی ہے۔ لائبریری کی قدر ساتھ رہتی ہے۔",
   "prefs.paramsElsewhere":
@@ -613,5 +615,6 @@ export const ur: Messages = {
   ...pluginsUr,
   ...streetPhotosUr,
   ...mapLayersUr,
+  ...otherProjectsUr,
   ...pluginAdminUr,
 };

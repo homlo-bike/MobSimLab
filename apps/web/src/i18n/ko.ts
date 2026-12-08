@@ -21,6 +21,7 @@ import { resultsKo } from "./results/ko";
 import { consoleKo } from "./console/ko";
 import { pluginsKo } from "./plugins/ko";
 import { mapLayersKo } from "./map-layers/ko";
+import { otherProjectsKo } from "./other-projects/ko";
 import { streetPhotosKo } from "./street-photos/ko";
 import { pluginAdminKo } from "./plugin-admin/ko";
 import type { Messages } from "./en";
@@ -393,6 +394,7 @@ export const ko: Messages = {
   "prefs.demandStep.calibration": "보정",
   "prefs.demandAll": "모든 단계",
   "prefs.paramsTitle": "모든 매개변수",
+  "prefs.importTitle": "가져오기",
   "prefs.paramsIntro":
     "가정 라이브러리의 모든 값입니다. 모든 수단 또는 한 수단에 대해 직접 값을 정하세요. 한 수단의 값이 모든 수단의 값보다 우선합니다. 라이브러리 값은 옆에 표시됩니다.",
   "prefs.paramsElsewhere":
@@ -602,5 +604,6 @@ export const ko: Messages = {
   ...pluginsKo,
   ...streetPhotosKo,
   ...mapLayersKo,
+  ...otherProjectsKo,
   ...pluginAdminKo,
 };

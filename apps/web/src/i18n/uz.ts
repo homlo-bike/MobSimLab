@@ -21,6 +21,7 @@ import { resultsUz } from "./results/uz";
 import { consoleUz } from "./console/uz";
 import { pluginsUz } from "./plugins/uz";
 import { mapLayersUz } from "./map-layers/uz";
+import { otherProjectsUz } from "./other-projects/uz";
 import { streetPhotosUz } from "./street-photos/uz";
 import { pluginAdminUz } from "./plugin-admin/uz";
 import type { Messages } from "./en";
@@ -401,6 +402,7 @@ export const uz: Messages = {
   "prefs.demandStep.calibration": "Kalibrlash",
   "prefs.demandAll": "Barcha bosqichlar",
   "prefs.paramsTitle": "Barcha parametrlar",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Farazlar kutubxonasining har bir qiymati. Barcha transport turlari yoki bittasi uchun o'z qiymatingizni bering; bitta turning qiymati barchasinikidan ustun. Kutubxona qiymati yonida turadi.",
   "prefs.paramsElsewhere":
@@ -618,5 +620,6 @@ export const uz: Messages = {
   ...pluginsUz,
   ...streetPhotosUz,
   ...mapLayersUz,
+  ...otherProjectsUz,
   ...pluginAdminUz,
 };

@@ -21,6 +21,7 @@ import { resultsIt } from "./results/it";
 import { consoleIt } from "./console/it";
 import { pluginsIt } from "./plugins/it";
 import { mapLayersIt } from "./map-layers/it";
+import { otherProjectsIt } from "./other-projects/it";
 import { streetPhotosIt } from "./street-photos/it";
 import { pluginAdminIt } from "./plugin-admin/it";
 import type { Messages } from "./en";
@@ -398,6 +399,7 @@ export const it: Messages = {
   "prefs.demandStep.calibration": "Calibrazione",
   "prefs.demandAll": "Tutti i passi",
   "prefs.paramsTitle": "Tutti i parametri",
+  "prefs.importTitle": "Importa",
   "prefs.paramsIntro":
     "Ogni valore della libreria delle ipotesi. Imposta il tuo per tutti i modi o per un modo; il valore di un modo prevale su quello per tutti i modi. Il valore della libreria resta accanto.",
   "prefs.paramsElsewhere":
@@ -612,5 +614,6 @@ export const it: Messages = {
   ...pluginsIt,
   ...streetPhotosIt,
   ...mapLayersIt,
+  ...otherProjectsIt,
   ...pluginAdminIt,
 };

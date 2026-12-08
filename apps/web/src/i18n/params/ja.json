@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "終端駅の分岐部で交差する到着と発車の間の最短時間",
     "dwell.door_open_close_s": "停車中のドア開閉時間",
     "dwell.board_s_per_pax": "ドア流 1 本あたり乗客 1 人の乗車時間",
+    "dwell.board_s_per_pax_on_board_fare": "車内で運賃を支払う乗客 1 人の乗車時間（前扉）",
     "dwell.alight_s_per_pax": "ドア流 1 本あたり乗客 1 人の降車時間",
     "capacity.occupancy_limit_share": "ピーク時の線路容量使用率の推奨上限（UIC 406）",
     "stability.runs": "安定性テストでランダムな一次遅延を与える実行回数",

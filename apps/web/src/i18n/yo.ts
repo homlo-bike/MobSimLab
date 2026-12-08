@@ -21,6 +21,7 @@ import { resultsYo } from "./results/yo";
 import { consoleYo } from "./console/yo";
 import { pluginsYo } from "./plugins/yo";
 import { mapLayersYo } from "./map-layers/yo";
+import { otherProjectsYo } from "./other-projects/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
 import type { Messages } from "./en";
@@ -396,6 +397,7 @@ export const yo: Messages = {
   "prefs.demandStep.calibration": "Ìṣàtúnṣe",
   "prefs.demandAll": "Gbogbo ìgbésẹ̀",
   "prefs.paramsTitle": "Gbogbo àwọn pàrámítà",
+  "prefs.importTitle": "Gbé wọlé",
   "prefs.paramsIntro":
     "Gbogbo iye inú ibi-ìkàwé àròsọ. Ṣètò tìrẹ fún gbogbo ọ̀nà tàbí fún ọ̀nà kan; iye ọ̀nà kan ló borí ti gbogbo ọ̀nà. Iye ibi-ìkàwé wà lẹ́gbẹ̀ẹ́.",
   "prefs.paramsElsewhere":
@@ -610,5 +612,6 @@ export const yo: Messages = {
   ...pluginsYo,
   ...streetPhotosYo,
   ...mapLayersYo,
+  ...otherProjectsYo,
   ...pluginAdminYo,
 };

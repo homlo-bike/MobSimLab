@@ -21,6 +21,7 @@ import { resultsZu } from "./results/zu";
 import { consoleZu } from "./console/zu";
 import { pluginsZu } from "./plugins/zu";
 import { mapLayersZu } from "./map-layers/zu";
+import { otherProjectsZu } from "./other-projects/zu";
 import { streetPhotosZu } from "./street-photos/zu";
 import { pluginAdminZu } from "./plugin-admin/zu";
 import type { Messages } from "./en";
@@ -404,6 +405,7 @@ export const zu: Messages = {
   "prefs.demandStep.calibration": "Ukulinganisa",
   "prefs.demandAll": "Zonke izinyathelo",
   "prefs.paramsTitle": "Wonke amapharamitha",
+  "prefs.importTitle": "Ngenisa",
   "prefs.paramsIntro":
     "Yonke inani lomtapo wemibono. Setha elakho lazo zonke izindlela noma indlela eyodwa; inani lendlela eyodwa liphambili kunelazo zonke. Inani lomtapo lihlala eceleni.",
   "prefs.paramsElsewhere":
@@ -620,5 +622,6 @@ export const zu: Messages = {
   ...pluginsZu,
   ...streetPhotosZu,
   ...mapLayersZu,
+  ...otherProjectsZu,
   ...pluginAdminZu,
 };

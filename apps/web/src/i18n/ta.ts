@@ -21,6 +21,7 @@ import { resultsTa } from "./results/ta";
 import { consoleTa } from "./console/ta";
 import { pluginsTa } from "./plugins/ta";
 import { mapLayersTa } from "./map-layers/ta";
+import { otherProjectsTa } from "./other-projects/ta";
 import { streetPhotosTa } from "./street-photos/ta";
 import { pluginAdminTa } from "./plugin-admin/ta";
 import type { Messages } from "./en";
@@ -402,6 +403,7 @@ export const ta: Messages = {
   "prefs.demandStep.calibration": "அளவுத்திருத்தம்",
   "prefs.demandAll": "எல்லாப் படிகளும்",
   "prefs.paramsTitle": "அனைத்து அளவுருக்கள்",
+  "prefs.importTitle": "இறக்குமதி",
   "prefs.paramsIntro":
     "அனுமான நூலகத்தின் ஒவ்வொரு மதிப்பும். அனைத்து முறைகளுக்கும் அல்லது ஒரு முறைக்கும் உங்கள் மதிப்பை அமைக்கவும்; ஒரு முறையின் மதிப்பு அனைத்துக்குமான மதிப்பை விட முன்னுரிமை பெறும். நூலக மதிப்பு அருகில் இருக்கும்.",
   "prefs.paramsElsewhere":
@@ -620,5 +622,6 @@ export const ta: Messages = {
   ...pluginsTa,
   ...streetPhotosTa,
   ...mapLayersTa,
+  ...otherProjectsTa,
   ...pluginAdminTa,
 };

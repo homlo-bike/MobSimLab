@@ -523,6 +523,7 @@ describe("Street setup editor", () => {
     const engine = {
       addTile: vi.fn(),
       build: vi.fn(async () => shapes),
+      swept: vi.fn(async () => ({ places: [], min_radius_m: 0 })),
       dispose: vi.fn(),
     } satisfies LaneEngine;
     const { unmount } = render(
@@ -612,6 +613,7 @@ describe("Street setup editor", () => {
     const engine = {
       addTile: vi.fn(),
       build: vi.fn(async () => shapes),
+      swept: vi.fn(async () => ({ places: [], min_radius_m: 0 })),
       dispose: vi.fn(),
     } satisfies LaneEngine;
     const onJunctionsChange = vi.fn();
@@ -742,6 +744,7 @@ describe("Street setup editor", () => {
     const engine = {
       addTile: vi.fn(),
       build: vi.fn(async () => shapes),
+      swept: vi.fn(async () => ({ places: [], min_radius_m: 0 })),
       dispose: vi.fn(),
     } satisfies LaneEngine;
     const onJunctionsChange = vi.fn();
@@ -790,6 +793,7 @@ describe("Street setup editor", () => {
     const engine = {
       addTile: vi.fn(),
       build: vi.fn(async () => shapes),
+      swept: vi.fn(async () => ({ places: [], min_radius_m: 0 })),
       dispose: vi.fn(),
     } satisfies LaneEngine;
     const onJunctionsChange = vi.fn();
@@ -872,6 +876,7 @@ describe("Street setup editor", () => {
       build: async () => {
         throw new Error("no junctions");
       },
+      swept: async () => ({ places: [], min_radius_m: 0 }),
       dispose: () => {},
     };
     render(withConsole(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />));

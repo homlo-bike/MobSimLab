@@ -21,6 +21,7 @@ import { resultsPl } from "./results/pl";
 import { consolePl } from "./console/pl";
 import { pluginsPl } from "./plugins/pl";
 import { mapLayersPl } from "./map-layers/pl";
+import { otherProjectsPl } from "./other-projects/pl";
 import { streetPhotosPl } from "./street-photos/pl";
 import { pluginAdminPl } from "./plugin-admin/pl";
 import type { Messages } from "./en";
@@ -398,6 +399,7 @@ export const pl: Messages = {
   "prefs.demandStep.calibration": "Kalibracja",
   "prefs.demandAll": "Wszystkie kroki",
   "prefs.paramsTitle": "Wszystkie parametry",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Każda wartość z biblioteki założeń. Ustaw własną dla wszystkich środków transportu lub dla jednego; wartość dla jednego ma pierwszeństwo przed wartością dla wszystkich. Wartość biblioteki widać obok.",
   "prefs.paramsElsewhere":
@@ -613,5 +615,6 @@ export const pl: Messages = {
   ...pluginsPl,
   ...streetPhotosPl,
   ...mapLayersPl,
+  ...otherProjectsPl,
   ...pluginAdminPl,
 };

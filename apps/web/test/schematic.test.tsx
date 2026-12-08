@@ -691,6 +691,20 @@ describe("Schematic tab", () => {
     fireEvent.click(screen.getByRole("button", { name: "Go to Create" }));
     expect(onCreate).toHaveBeenCalled();
   });
+
+  it("does not say there are no lines while the railway is not calculated (Webtop retest 2026-12-08)", () => {
+    const { container } = render(
+      <Schematic railway={null} streetLines={null} doc={null} projectName="Empty" notCalculated />,
+    );
+    expect(container.textContent).toBe("");
+    // Lines that need no calculation still show.
+    cleanup();
+    render(
+      <Schematic railway={null} streetLines={STREET_LINES} doc={null} projectName="Bus" notCalculated />,
+    );
+    expect(screen.queryByText(/no lines to draw/)).toBeNull();
+    expect(screen.getAllByText("Network map").length).toBeGreaterThan(0);
+  });
 });
 
 describe("schematic details", () => {

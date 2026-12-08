@@ -12,6 +12,7 @@ import {
   drawOtherLines,
   drawRoads,
   drawStopNames,
+  drawSwept,
   ensureLayers,
   HIT_LAYER,
   OTHERS_HIT_LAYER,
@@ -22,7 +23,7 @@ import { depotElement, pointElement } from "./markers";
 import { sidedLegs } from "./geojson";
 import { STOP_RULES } from "../../map/stopRules";
 import { useZoomAtLeast } from "../../map/useZoomAtLeast";
-import { fullTiming, MODES, type Timing } from "./modes";
+import { defaultDoorChannels, fullTiming, MODES, type Timing } from "./modes";
 import { profileWith, vehicleById } from "./service";
 import {
   beforeLanes,
@@ -38,6 +39,14 @@ import {
   unroutedParts,
 } from "./saved";
 import { MIN_LOAD_ZOOM, tilesFor } from "./tiles";
+import { sweptChecks, sweptFeatures, sweptInput, sweptTiles } from "./swept";
+import {
+  type LaneEngine,
+  type LaneEngineLoader,
+  loadLaneEngine,
+  type SweptOutput,
+} from "../street-setup/lanes";
+import { sharedTile } from "../street-layout/cache";
 
 /** Corridor tiles ("Main roads and railways only") loaded per round, after the tiles on screen. */
 const MAIN_BATCH = 24;
@@ -47,6 +56,7 @@ import {
   closestDepot,
   depotFit,
   depotGates,
+  depotRules,
   type FitProblem,
   lineVehicle,
 } from "../depots/model";
@@ -63,6 +73,7 @@ import {
 } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import { ToolPalette, type Tool } from "./ToolPalette";
+import { snappedOr } from "../other-projects/snap";
 import type {
   CorridorTiles,
   DelayShares,
@@ -177,6 +188,11 @@ interface Props {
   /** The expected waits at junctions (Project preferences, else the library's); absent: no junction waits. */
   junctionTiming?: JunctionTiming | null;
   /**
+   * The project's values (Project preferences), for the vehicle's default door channels and the turning circle and
+   * clearance of the swept path check (#292); absent: the library's.
+   */
+  prefs?: Record<string, number>;
+  /**
    * The line saved with the project. Its saved route shows as it is and is routed again only when the planner
    * changes the line or recalculates an out-of-date route (a line saved before routes had a fingerprint is
    * routed again once the streets around it have loaded, and saved with one).
@@ -211,6 +227,8 @@ interface Props {
   pickDepot?: (line: Omit<SavedStreetLine, "routedWith">) => Promise<string | null>;
   /** Opens the depot tool (Create tab), to draw a depot. */
   onOpenDepots?: () => void;
+  /** Lane engine for the swept path check; tests inject a fake. */
+  loadLanes?: LaneEngineLoader;
 }
 
 /** The street rules a project sets in its preferences; a missing one keeps the line's own. */
@@ -242,6 +260,7 @@ export function StreetLineEditor({
   delays = null,
   junctions = NO_JUNCTIONS,
   junctionTiming = null,
+  prefs,
   initial = null,
   frame = true,
   onFramed,
@@ -254,6 +273,7 @@ export function StreetLineEditor({
   lineList = null,
   depots = NO_DEPOTS,
   onOpenDepots,
+  loadLanes = loadLaneEngine,
 }: Props) {
   const { t } = useI18n();
   const engine = useRef<StreetEngine | null>(null);
@@ -323,6 +343,7 @@ export function StreetLineEditor({
   const [depotAuto, setDepotAuto] = useState<boolean>(initial ? !!initial.depotAuto : true);
   const [showDepot, setShowDepot] = useState(true);
   const [showRoads, setShowRoads] = useState(false);
+  const [showSwept, setShowSwept] = useState(false);
   const [status, setStatus] = useState<string | null>(tNow("street.starting"));
   const [error, setError] = useState<string | null>(null);
   // What the tool says (how a stop was named, a clash) goes to the message console.
@@ -365,29 +386,34 @@ export function StreetLineEditor({
   // Whether the saved route shown no longer matches what it depends on. A project rule the line was saved
   // before is not a change of the line: it opened as out of date, was routed again and saved without any
   // edit (B100: the directness check, added after the line was saved).
-  const savedStale =
-    asSaved && savedRoute0
-      ? routeKey(
-          {
-            ...savedRoute0,
-            rules: {
-              ...savedRoute0.rules,
-              ...Object.fromEntries(
-                Object.entries(JSON.parse(projectRulesKey) as ProjectRules).filter(
-                  ([k]) => k in savedRoute0.rules,
-                ),
+  const savedStale = (() => {
+    if (!asSaved || !savedRoute0) return false;
+    const key = (withJunctions: boolean) =>
+      routeKey(
+        {
+          ...savedRoute0,
+          rules: {
+            ...savedRoute0.rules,
+            ...Object.fromEntries(
+              Object.entries(JSON.parse(projectRulesKey) as ProjectRules).filter(
+                ([k]) => k in savedRoute0.rules,
               ),
-            },
+            ),
           },
-          {
-            setups: setupsJson,
-            delays: delaysJson,
-            gates: gatesKey,
-            crossings: crossingsKey,
-            ...(junctionsKey ? { junctions: junctionsKey } : {}),
-          },
-        ) !== savedRoute0.routedWith
-      : false;
+        },
+        {
+          setups: setupsJson,
+          // Lights at junctions take their share out of the main roads' delay.
+          delays: withJunctions ? delaysJson : delays ? JSON.stringify(delays) : "",
+          gates: gatesKey,
+          crossings: crossingsKey,
+          ...(withJunctions && junctionsKey ? { junctions: junctionsKey } : {}),
+        },
+      );
+    // A line saved before junction waits were part of the route is not out of date for them either: it was
+    // routed again and saved on opening (Webtop retest, B100 again: Line 2 from v1 to v2 without an edit).
+    return key(true) !== savedRoute0.routedWith && key(false) !== savedRoute0.routedWith;
+  })();
 
   // The project's rules as the engine loads; later changes are applied by the effect below.
   const projectRulesNow = useRef(projectRules);
@@ -897,6 +923,72 @@ export function StreetLineEditor({
       drawRoads(map, showRoads && engine.current ? engine.current.usableRoads() : null);
   }, [map, profile, ready, showRoads, rules?.traffic_side]);
 
+  // The swept path of the line's vehicle at its turns and stops (#292), worked out by the lane engine on the street
+  // tiles under the route when the planner turns it on, and again shortly after the line changes.
+  const [swept, setSwept] = useState<{ out: SweptOutput | null; busy: boolean; error: string | null }>({
+    out: null,
+    busy: false,
+    error: null,
+  });
+  const lanes = useRef<Promise<LaneEngine | null> | null>(null);
+  const laneTiles = useRef(new Set<string>());
+  useEffect(
+    () => () => {
+      void lanes.current?.then((e) => e?.dispose()).catch(() => {});
+    },
+    [],
+  );
+  const sweptJob = useMemo(() => {
+    if (!showSwept || !profile || view.legs.length === 0) return null;
+    const input = sweptInput(view, lineVehicle({ profile, vehicle }), depotRules(prefs));
+    return { input, tiles: sweptTiles(view), key: JSON.stringify(input) };
+  }, [showSwept, profile, vehicle, view, prefs]);
+  const sweptKey = sweptJob?.key ?? null;
+  const side = rules?.traffic_side ?? "right";
+  useEffect(() => {
+    if (!sweptJob) {
+      setSwept({ out: null, busy: false, error: null });
+      return;
+    }
+    let alive = true;
+    setSwept((s) => ({ ...s, busy: true, error: null }));
+    const timer = setTimeout(() => {
+      void (async () => {
+        try {
+          lanes.current ??= loadLanes();
+          const e = await lanes.current;
+          if (!e) throw new Error("this browser cannot run the lane engine");
+          await Promise.all(
+            sweptJob.tiles
+              .filter((k) => !laneTiles.current.has(k))
+              .map(async (k) => {
+                const [x, y] = k.split("/").map(Number);
+                e.addTile(k, await sharedTile(fetchTile, x!, y!));
+                laneTiles.current.add(k);
+              }),
+          );
+          const out = await e.swept(sweptJob.tiles, streetSetups, side, sweptJob.input);
+          if (alive) setSwept({ out, busy: false, error: null });
+        } catch (err) {
+          if (alive) setSwept({ out: null, busy: false, error: engineErrorText(err) });
+        }
+      })();
+    }, 300);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `sweptKey` stands for the job; the setups by their JSON
+  }, [sweptKey, setupsJson, side, fetchTile, loadLanes]);
+  const sweptList = useMemo(
+    () => (swept.out ? sweptChecks(swept.out, view, t) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the stop names of the view
+    [swept.out, view.points, t],
+  );
+  useEffect(() => {
+    if (map && map.getSource("sl-swept")) drawSwept(map, swept.out ? sweptFeatures(swept.out) : null);
+  }, [map, swept.out, ready, rules?.traffic_side]);
+
   // The depots and whether the line's vehicle fits each, for map clicks handled by a listener registered once.
   const latestDepots = useRef({
     find: (id: string) => depots.find((d) => d.id === id),
@@ -955,7 +1047,9 @@ export function StreetLineEditor({
         const hits = map.getLayer(HIT_LAYER) ? map.queryRenderedFeatures(box, { layers: [HIT_LAYER] }) : [];
         const hit = hits[0]?.properties?.index;
         const seq = hit === undefined ? v.points.length : Number(hit) + 1;
-        run((e) => e.insertPoint(seq, at, "via"));
+        // Close to a stop or station of another project shown on the map: onto it.
+        const placed = snappedOr(map, at);
+        run((e) => e.insertPoint(seq, placed, "via"));
       } else if (t === "select") {
         // Another line under the click: edit that one.
         const { x, y } = ev.point;
@@ -1061,7 +1155,9 @@ export function StreetLineEditor({
       const m = new Marker({ element: el, draggable }).setLngLat(p.lonlat).addTo(map);
       m.on("dragend", () => {
         const { lng, lat } = m.getLngLat();
-        run((e) => e.movePoint(p.id, [lng, lat]));
+        // A stop dropped close to a stop or station of another project shown on the map goes onto it.
+        const to: LonLat = p.kind === "via" ? [lng, lat] : snappedOr(map, [lng, lat]);
+        run((e) => e.movePoint(p.id, to));
         setSelected(p.id);
       });
       return m;
@@ -1285,6 +1381,8 @@ export function StreetLineEditor({
     setDepotStops,
     setShowDepot,
     setShowRoads,
+    setShowSwept,
+    showAt: (at) => map?.easeTo({ center: at, zoom: Math.max(map.getZoom(), 18) }),
   };
 
   const zoomNotice = zoomedOut && !ready ? t("street.zoomStreet") : zoomedOut ? t("street.zoomArea") : null;
@@ -1305,8 +1403,14 @@ export function StreetLineEditor({
       depotAuto={depotAuto}
       depots={depots.map((d) => ({ id: d.id, name: d.name, problem: depotFit(d, { profile, vehicle }) }))}
       vehicleLengthM={lineVehicle({ profile, vehicle }).length_m}
+      doorChannelsDefault={defaultDoorChannels(
+        profile.mode,
+        lineVehicle({ profile, vehicle }).length_m,
+        prefs,
+      )}
       showDepot={showDepot}
       showRoads={showRoads}
+      swept={{ show: showSwept, busy: swept.busy, error: swept.error, checks: sweptList }}
       crossingSource={railTopology ? t("street.drawingSource") : null}
       routeNotice={
         waiting ? (

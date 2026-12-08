@@ -21,6 +21,7 @@ import { resultsJa } from "./results/ja";
 import { consoleJa } from "./console/ja";
 import { pluginsJa } from "./plugins/ja";
 import { mapLayersJa } from "./map-layers/ja";
+import { otherProjectsJa } from "./other-projects/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
 import type { Messages } from "./en";
@@ -394,6 +395,7 @@ export const ja: Messages = {
   "prefs.demandStep.calibration": "キャリブレーション",
   "prefs.demandAll": "すべての手順",
   "prefs.paramsTitle": "すべてのパラメータ",
+  "prefs.importTitle": "インポート",
   "prefs.paramsIntro":
     "前提値ライブラリのすべての値。全モード共通または特定モードの値を設定できます。特定モードの値が全モード共通の値より優先されます。ライブラリの値は横に表示されます。",
   "prefs.paramsElsewhere":
@@ -605,5 +607,6 @@ export const ja: Messages = {
   ...pluginsJa,
   ...streetPhotosJa,
   ...mapLayersJa,
+  ...otherProjectsJa,
   ...pluginAdminJa,
 };

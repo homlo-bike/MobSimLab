@@ -21,6 +21,7 @@ import { resultsBn } from "./results/bn";
 import { consoleBn } from "./console/bn";
 import { pluginsBn } from "./plugins/bn";
 import { mapLayersBn } from "./map-layers/bn";
+import { otherProjectsBn } from "./other-projects/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
 import type { Messages } from "./en";
@@ -396,6 +397,7 @@ export const bn: Messages = {
   "prefs.demandStep.calibration": "ক্রমাঙ্কন",
   "prefs.demandAll": "সব ধাপ",
   "prefs.paramsTitle": "সব প্যারামিটার",
+  "prefs.importTitle": "আমদানি",
   "prefs.paramsIntro":
     "অনুমান লাইব্রেরির প্রতিটি মান। সব মাধ্যম বা একটি মাধ্যমের জন্য নিজের মান দিন; একটি মাধ্যমের মান সব মাধ্যমের মানের চেয়ে অগ্রাধিকার পায়। লাইব্রেরির মান পাশে থাকে।",
   "prefs.paramsElsewhere":
@@ -606,5 +608,6 @@ export const bn: Messages = {
   ...pluginsBn,
   ...streetPhotosBn,
   ...mapLayersBn,
+  ...otherProjectsBn,
   ...pluginAdminBn,
 };

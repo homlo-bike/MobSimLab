@@ -21,6 +21,7 @@ import { resultsHi } from "./results/hi";
 import { consoleHi } from "./console/hi";
 import { pluginsHi } from "./plugins/hi";
 import { mapLayersHi } from "./map-layers/hi";
+import { otherProjectsHi } from "./other-projects/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
 import type { Messages } from "./en";
@@ -397,6 +398,7 @@ export const hi: Messages = {
   "prefs.demandStep.calibration": "अंशांकन",
   "prefs.demandAll": "सभी चरण",
   "prefs.paramsTitle": "सभी पैरामीटर",
+  "prefs.importTitle": "आयात",
   "prefs.paramsIntro":
     "मान्यता लाइब्रेरी का हर मान। सभी साधनों या एक साधन के लिए अपना मान रखें; एक साधन का मान सभी साधनों वाले मान से ऊपर है। लाइब्रेरी का मान साथ में दिखता है।",
   "prefs.paramsElsewhere":
@@ -610,5 +612,6 @@ export const hi: Messages = {
   ...pluginsHi,
   ...streetPhotosHi,
   ...mapLayersHi,
+  ...otherProjectsHi,
   ...pluginAdminHi,
 };

@@ -1,5 +1,6 @@
 import type { MessageKey } from "../../i18n/messages";
 import type { DayServices } from "../timetables/dayTypes";
+import { paramNumber } from "../../workspace/preferences";
 import type { Mode } from "./types";
 
 /** Display settings per street mode (colours as in the line and track drawing mockup). */
@@ -25,6 +26,32 @@ export interface Timing {
   lastMin: number;
   /** Its own first and last departure and headways on Saturdays, Sundays and holidays; absent: as on a weekday. */
   days?: DayServices;
+  /**
+   * Door channels of the vehicle for the road run's dwell (doors on one side, a door two people wide counting
+   * twice); absent: from the vehicle's length (`dwell.door_channels_per_100m`).
+   */
+  doorChannels?: number;
+  /** How fares are paid, for the road run's dwell; absent: the mode's usual way (`defaultFareCollection`). */
+  fareCollection?: FareCollection;
+}
+
+/**
+ * How a street line collects fares: on board (everyone boards through the front door and pays or shows a
+ * ticket there) or off board (tickets bought and checked before boarding, so people board at every door).
+ */
+export type FareCollection = "on_board" | "off_board";
+
+/**
+ * Purpose: the door channels a vehicle of a street mode has by default: the project's (else the library's)
+ * `dwell.door_channels_per_100m` of the mode over the vehicle's length, at least one.
+ */
+export function defaultDoorChannels(mode: Mode, lengthM: number, prefs: Record<string, number> | undefined) {
+  return Math.max(1, Math.round((paramNumber("dwell.door_channels_per_100m", prefs, mode) * lengthM) / 100));
+}
+
+/** Purpose: the usual way a mode collects fares: off board for BRT, on board for the other street modes. */
+export function defaultFareCollection(mode: Mode): FareCollection {
+  return mode === "brt" ? "off_board" : "on_board";
 }
 
 export const DEFAULT_TIMING: Timing = {

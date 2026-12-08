@@ -21,6 +21,7 @@ import { resultsHa } from "./results/ha";
 import { consoleHa } from "./console/ha";
 import { pluginsHa } from "./plugins/ha";
 import { mapLayersHa } from "./map-layers/ha";
+import { otherProjectsHa } from "./other-projects/ha";
 import { streetPhotosHa } from "./street-photos/ha";
 import { pluginAdminHa } from "./plugin-admin/ha";
 import type { Messages } from "./en";
@@ -399,6 +400,7 @@ export const ha: Messages = {
   "prefs.demandStep.calibration": "Daidaitawa",
   "prefs.demandAll": "Duk matakai",
   "prefs.paramsTitle": "Duk sigogi",
+  "prefs.importTitle": "Shigo da",
   "prefs.paramsIntro":
     "Kowace ƙima ta ɗakin zato. Saka naka don duk hanyoyi ko don hanya ɗaya; ƙimar hanya ɗaya ta fi ta duk hanyoyi. Ƙimar ɗakin tana gefe.",
   "prefs.paramsElsewhere":
@@ -613,5 +615,6 @@ export const ha: Messages = {
   ...pluginsHa,
   ...streetPhotosHa,
   ...mapLayersHa,
+  ...otherProjectsHa,
   ...pluginAdminHa,
 };

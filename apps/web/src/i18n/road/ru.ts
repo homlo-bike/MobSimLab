@@ -59,6 +59,8 @@ export const roadRu = {
   "road.kpi.energy": "Энергия",
   "road.kpi.lowest": "Минимальный заряд батареи",
   "road.kpi.ranOut": "Заряд закончился",
+  "road.kpi.dwell": "Стоянка на остановках, линии / средняя",
+  "road.kpi.longestDwell": "Самая долгая стоянка",
   "road.events": "События",
   "road.event.gridlock": "{line}, машина {n}: стояла 5 минут в {time}",
   "road.event.energy_out": "{line}, машина {n}: разрядилась в {time}",

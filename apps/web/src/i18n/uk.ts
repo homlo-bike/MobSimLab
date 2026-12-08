@@ -21,6 +21,7 @@ import { resultsUk } from "./results/uk";
 import { consoleUk } from "./console/uk";
 import { pluginsUk } from "./plugins/uk";
 import { mapLayersUk } from "./map-layers/uk";
+import { otherProjectsUk } from "./other-projects/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
 import type { Messages } from "./en";
@@ -400,6 +401,7 @@ export const uk: Messages = {
   "prefs.demandStep.calibration": "Калібрування",
   "prefs.demandAll": "Усі кроки",
   "prefs.paramsTitle": "Усі параметри",
+  "prefs.importTitle": "Імпорт",
   "prefs.paramsIntro":
     "Кожне значення бібліотеки припущень. Задайте своє для всіх видів транспорту або для одного; значення для виду транспорту важливіше за значення для всіх. Значення бібліотеки показано поруч.",
   "prefs.paramsElsewhere":
@@ -615,5 +617,6 @@ export const uk: Messages = {
   ...pluginsUk,
   ...streetPhotosUk,
   ...mapLayersUk,
+  ...otherProjectsUk,
   ...pluginAdminUk,
 };

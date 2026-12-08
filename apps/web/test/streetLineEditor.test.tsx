@@ -33,6 +33,7 @@ vi.mock("../src/features/street-lines/mapLayers", () => ({
   drawRoads: vi.fn(),
   drawOtherLines: vi.fn(),
   drawStopNames: vi.fn(),
+  drawSwept: vi.fn(),
 }));
 
 import {
@@ -61,6 +62,7 @@ import { StreetLineEditor } from "../src/features/street-lines/StreetLineEditor"
 import { lineChecks, lineStats, nearestTerminal } from "../src/features/street-lines/summary";
 import { tilesFor, tileX, tileY } from "../src/features/street-lines/tiles";
 import type { LineView, PointKind, StreetEngine, VehicleProfile } from "../src/features/street-lines/types";
+import type { SweptInput } from "../src/features/street-setup/lanes";
 import { consoleText, withConsole } from "./console";
 
 function sampleView(kinds: PointKind[]): LineView {
@@ -528,6 +530,65 @@ describe("Street line editor", () => {
     expect(engine.setDepot).not.toHaveBeenCalled();
   });
 
+  it("draws the vehicle's swept path at turns and stops and lists where it hits a kerb (#292)", async () => {
+    const engine = fakeEngine();
+    const { map } = fakeMap(15);
+    const easeTo = vi.fn();
+    (map as unknown as { easeTo: typeof easeTo }).easeTo = easeTo;
+    const fetchTile = vi.fn(async (x: number, y: number) => `<osm tile="${x}/${y}"/>`);
+    const swept = vi.fn(
+      async (_keys: readonly string[], _setups: unknown, _side: string, input: SweptInput) => ({
+        places: [
+          {
+            kind: "stop" as const,
+            stop: input.stops[input.stops.length - 1]!.id,
+            leg: 1,
+            at: [7.002, 50] as [number, number],
+            turn_deg: 0,
+            outlines: [],
+            traces: [],
+            conflicts: [
+              { kind: "kerb" as const, at: [7.0021, 50.0001] as [number, number], depth_m: 0.42 },
+              { kind: "kerb" as const, at: [7.0022, 50.0001] as [number, number], depth_m: 0.2 },
+            ],
+          },
+        ],
+        min_radius_m: 9,
+      }),
+    );
+    const lanes = { addTile: vi.fn(), build: vi.fn(async () => null), swept, dispose: vi.fn() };
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={fetchTile}
+          loadLanes={async () => lanes}
+          prefs={{ "depot.swept_clearance_m": 0.5 }}
+        />,
+      ),
+    );
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Show swept paths at turns and stops" }));
+    await waitFor(() => expect(swept).toHaveBeenCalledTimes(1));
+    const [keys, , side, input] = swept.mock.calls[0]!;
+    // The lanes of the tiles under the route, handed over once each.
+    expect(keys).toContain(`${tileX(7)}/${tileY(50)}`);
+    expect(lanes.addTile).toHaveBeenCalledTimes(keys.length);
+    expect(side).toBe("right");
+    expect(input.vehicle.length_m).toBe(12);
+    expect(input.turning_circle_m).toBe(24);
+    expect(input.clearance_m).toBe(0.5);
+    expect(input.legs).toHaveLength(3);
+    expect(input.stops.map((s) => s.id)).toEqual([1, 3]);
+    const check = await screen.findByText("Swept path at stop 3 · Street 3: over the kerb by 0.4 m");
+    fireEvent.click(check);
+    expect(easeTo).toHaveBeenCalledWith(expect.objectContaining({ center: [7.0021, 50.0001] }));
+    // Off again: nothing more is worked out and the warning goes.
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show swept paths at turns and stops" }));
+    await waitFor(() => expect(screen.queryByText(/Swept path at stop 3/)).toBeNull());
+  });
+
   it("shows the mode first, right under the tool choice, and no rules of its own", async () => {
     await opened();
     // With the Add point tool the line's level crossings, depot runs and service are not shown.
@@ -576,6 +637,38 @@ describe("Street line saved with the project", () => {
     depotStops: { out: 0, in: 0 },
     view: sampleView(["end_stop", "via", "stop"]),
   };
+
+  it("shows the vehicle's door channels and the mode's fares, and saves the planner's own", async () => {
+    const engine = fakeEngine();
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={saved}
+          onSave={onSave}
+        />,
+      ),
+    );
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    const field = screen
+      .getByText("Door channels (doors × people abreast)")
+      .parentElement!.querySelector("input")!;
+    expect(field.value).toBe(String(Math.round((40 * saved.profile.length_m) / 100)));
+    const fares = screen.getByRole("combobox", { name: "Fares paid" }) as HTMLSelectElement;
+    expect(fares.value).toBe("on_board");
+    fireEvent.change(field, { target: { value: "7" } });
+    fireEvent.change(fares, { target: { value: "off_board" } });
+    await waitFor(() =>
+      expect(onSave.mock.calls.at(-1)![0]).toMatchObject({
+        timing: { doorChannels: 7, fareCollection: "off_board" },
+      }),
+    );
+  });
 
   it("routes a line saved before routes had a fingerprint again once, and saves it with one", async () => {
     const engine = fakeEngine();
@@ -850,6 +943,46 @@ describe("Street line saved with the project", () => {
           initial={fresh}
           onSave={onSave}
           projectRules={projectRules}
+        />,
+      ),
+    );
+    expect(await screen.findByText("Street 1")).toBeTruthy();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByText(/Out of date/)).toBeNull();
+    expect(engine.insertPoint).not.toHaveBeenCalled();
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
+  it("opens a line saved before junction waits were routed as saved, without saving it (B100 again)", async () => {
+    const engine = fakeEngine();
+    const build = engine.rebuild;
+    engine.rebuild = vi.fn(() => (build(), engine.clear()));
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const fresh = { ...saved, routedWith: routeKey(saved, AROUND) };
+    const junctionTiming = {
+      waits: {
+        signals_s: 25,
+        stop_s: 8,
+        all_way_stop_s: 10,
+        zebra_s: 3,
+        zebra_person_s: 2,
+        people_per_hour: 300,
+      },
+      signal_share: 0.4,
+    };
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+          onSave={onSave}
+          junctions={[]}
+          junctionTiming={junctionTiming}
         />,
       ),
     );

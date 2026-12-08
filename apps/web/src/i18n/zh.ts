@@ -21,6 +21,7 @@ import { resultsZh } from "./results/zh";
 import { consoleZh } from "./console/zh";
 import { pluginsZh } from "./plugins/zh";
 import { mapLayersZh } from "./map-layers/zh";
+import { otherProjectsZh } from "./other-projects/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
 import type { Messages } from "./en";
@@ -383,6 +384,7 @@ export const zh: Messages = {
   "prefs.demandStep.calibration": "校准",
   "prefs.demandAll": "全部步骤",
   "prefs.paramsTitle": "全部参数",
+  "prefs.importTitle": "导入",
   "prefs.paramsIntro":
     "假设库中的每个值。可为所有方式或单一方式设置自己的值；单一方式的值优先于所有方式的值。库中的值显示在旁边。",
   "prefs.paramsElsewhere":
@@ -587,5 +589,6 @@ export const zh: Messages = {
   ...pluginsZh,
   ...streetPhotosZh,
   ...mapLayersZh,
+  ...otherProjectsZh,
   ...pluginAdminZh,
 };

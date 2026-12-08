@@ -21,6 +21,7 @@ import { resultsTe } from "./results/te";
 import { consoleTe } from "./console/te";
 import { pluginsTe } from "./plugins/te";
 import { mapLayersTe } from "./map-layers/te";
+import { otherProjectsTe } from "./other-projects/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
 import type { Messages } from "./en";
@@ -397,6 +398,7 @@ export const te: Messages = {
   "prefs.demandStep.calibration": "క్రమాంకనం",
   "prefs.demandAll": "అన్ని దశలు",
   "prefs.paramsTitle": "అన్ని పరామితులు",
+  "prefs.importTitle": "దిగుమతి",
   "prefs.paramsIntro":
     "అంచనాల లైబ్రరీలోని ప్రతి విలువ. అన్ని రవాణా విధానాలకు లేదా ఒక విధానానికి మీ విలువ ఇవ్వండి; ఒక విధానపు విలువ అన్నింటి విలువ కంటే ముందుంటుంది. లైబ్రరీ విలువ పక్కనే ఉంటుంది.",
   "prefs.paramsElsewhere":
@@ -609,5 +611,6 @@ export const te: Messages = {
   ...pluginsTe,
   ...streetPhotosTe,
   ...mapLayersTe,
+  ...otherProjectsTe,
   ...pluginAdminTe,
 };

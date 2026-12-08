@@ -21,6 +21,7 @@ import { resultsRu } from "./results/ru";
 import { consoleRu } from "./console/ru";
 import { pluginsRu } from "./plugins/ru";
 import { mapLayersRu } from "./map-layers/ru";
+import { otherProjectsRu } from "./other-projects/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
 import type { Messages } from "./en";
@@ -400,6 +401,7 @@ export const ru: Messages = {
   "prefs.demandStep.calibration": "Калибровка",
   "prefs.demandAll": "Все шаги",
   "prefs.paramsTitle": "Все параметры",
+  "prefs.importTitle": "Импорт",
   "prefs.paramsIntro":
     "Каждое значение библиотеки допущений. Задайте своё для всех видов транспорта или для одного; значение для вида транспорта важнее значения для всех. Значение библиотеки показано рядом.",
   "prefs.paramsElsewhere":
@@ -615,5 +617,6 @@ export const ru: Messages = {
   ...pluginsRu,
   ...streetPhotosRu,
   ...mapLayersRu,
+  ...otherProjectsRu,
   ...pluginAdminRu,
 };

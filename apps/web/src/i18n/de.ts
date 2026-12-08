@@ -21,6 +21,7 @@ import { resultsDe } from "./results/de";
 import { consoleDe } from "./console/de";
 import { pluginsDe } from "./plugins/de";
 import { mapLayersDe } from "./map-layers/de";
+import { otherProjectsDe } from "./other-projects/de";
 import { streetPhotosDe } from "./street-photos/de";
 import { pluginAdminDe } from "./plugin-admin/de";
 import type { Messages } from "./en";
@@ -404,6 +405,7 @@ export const de: Messages = {
   "prefs.demandStep.calibration": "Kalibrierung",
   "prefs.demandAll": "Alle Schritte",
   "prefs.paramsTitle": "Alle Parameter",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Jeder Wert der Annahmenbibliothek. Lege eigene Werte für alle Verkehrsmittel oder für ein Verkehrsmittel fest; ein Wert für ein Verkehrsmittel hat Vorrang vor dem für alle. Der Wert der Bibliothek steht jeweils daneben.",
   "prefs.paramsElsewhere":
@@ -623,5 +625,6 @@ export const de: Messages = {
   ...pluginsDe,
   ...streetPhotosDe,
   ...mapLayersDe,
+  ...otherProjectsDe,
   ...pluginAdminDe,
 };

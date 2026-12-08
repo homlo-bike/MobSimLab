@@ -21,6 +21,7 @@ import { resultsAm } from "./results/am";
 import { consoleAm } from "./console/am";
 import { pluginsAm } from "./plugins/am";
 import { mapLayersAm } from "./map-layers/am";
+import { otherProjectsAm } from "./other-projects/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
 import type { Messages } from "./en";
@@ -387,6 +388,7 @@ export const am: Messages = {
   "prefs.demandStep.calibration": "ማስተካከያ",
   "prefs.demandAll": "ሁሉም ደረጃዎች",
   "prefs.paramsTitle": "ሁሉም መለኪያዎች",
+  "prefs.importTitle": "አስገባ",
   "prefs.paramsIntro":
     "የግምት ቤተ-መጻሕፍት እያንዳንዱ እሴት። ለሁሉም ዘዴዎች ወይም ለአንድ ዘዴ የራስዎን እሴት ያስቀምጡ፤ የአንድ ዘዴ እሴት ከሁሉም ዘዴዎች እሴት ይቀድማል። የቤተ-መጻሕፍቱ እሴት ከጎኑ ይቆያል።",
   "prefs.paramsElsewhere":
@@ -595,5 +597,6 @@ export const am: Messages = {
   ...pluginsAm,
   ...streetPhotosAm,
   ...mapLayersAm,
+  ...otherProjectsAm,
   ...pluginAdminAm,
 };

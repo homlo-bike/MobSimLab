@@ -59,6 +59,8 @@ export const roadVi = {
   "road.kpi.energy": "Năng lượng",
   "road.kpi.lowest": "Mức pin thấp nhất",
   "road.kpi.ranOut": "Hết pin",
+  "road.kpi.dwell": "Thời gian dừng ở trạm, của tuyến / trung bình",
+  "road.kpi.longestDwell": "Thời gian dừng lâu nhất",
   "road.events": "Sự kiện",
   "road.event.gridlock": "{line}, xe {n}: kẹt 5 phút lúc {time}",
   "road.event.energy_out": "{line}, xe {n}: hết pin lúc {time}",

@@ -54,7 +54,7 @@ A point sits where you click, on the nearest street the vehicle may use. Each ti
 
 ## The panel
 
-- **Stat tiles:** circuit length; stops and end stops; cycle time (running time + dwell at every stop + layover at every end stop); vehicles needed for the headway. Headway, dwell and layover are under _Service_.
+- **Stat tiles:** circuit length; stops and end stops; cycle time (running time + dwell at every stop + layover at every end stop); vehicles needed for the headway. Headway, dwell and layover are under _Service_, with the vehicle's **door channels** and how **fares are paid** (on board at the front door, or off board at every door); the [road simulation](road-simulation.md#dwell-at-stops) uses these two for how long the vehicle stands at busy stops.
 - **Route points:** the circuit in order with the length of each leg. The arrow back to point 1 is the closing leg.
 - **Checks:** problems first, then advice. Click a check to select the point it is about.
 - **Directness** (under _Reliability_): for a line with two end stops, each direction's length over the straight distance between its end stops, such as `1.18× Hamra → Antelias`. Above 1.4 the checks warn that riders going end to end take a long way round; straighten the route or split it into two lines. Circular lines and lines whose end stops are less than 1 km apart are not checked.
@@ -82,6 +82,18 @@ The rules are the project's, for every street line: **Project preferences → Pa
 - **Orange leg:** turning round costs more than the detour limit (500 m by default) or 25 % of the direct distance, whichever is larger. Consider putting the end stop where the vehicle can turn: a bus station, turning loop, roundabout or a block it can drive round.
 - **Red dashed leg:** no legal path. A one-way street, turn ban, vehicle limit, or a dead end without a turning circle blocks it.
 - **Red point:** no usable road nearby, or a stop on the wrong side of a one-way street.
+
+### Swept paths at turns and stops
+
+Tick **Show swept paths at turns and stops** (under _Service_) to see the space the line's vehicle needs where it turns by 25° or more and where it pulls in to a stop. Each place is driven from a vehicle length before it to 10 m past it: the front axle follows the route in its lane, with the corners rounded no tighter than the vehicle can steer (its catalogue turning circle, else `depot.turning_circle_m`, 24 m) and no wider than the straights beside the corner allow, and the rear axle and any trailer follow behind. The body is drawn as a grey band with the paths of its outer corners.
+
+The band is checked against the street layout, with the GIS tab's street setups applied. A red dot and a warning in the checks mark where the body:
+
+- reaches over a kerb, a sidewalk, an island or a green strip, or over a junction's sidewalk corner (a bus bay's recess is part of the road);
+- comes closer to a parking lane than the clearance `depot.swept_clearance_m` (0.3 m);
+- reaches more than 0.3 m into the oncoming lane or into another lane the line does not use.
+
+Click a warning to move the map to the spot. The check needs the street tiles under the route, so it works out the paths a moment after the line changes. Inside a junction there are no lanes, so only the kerbs count there.
 
 ## Level crossings
 

@@ -16,13 +16,13 @@ import type { MessageKey } from "../../i18n/messages";
 import { TimeInput } from "../railways/ServiceLinesPanel";
 import { formatLength } from "./geojson";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
-import { MODE_ORDER, MODES, type Timing } from "./modes";
+import { defaultFareCollection, type FareCollection, MODE_ORDER, MODES, type Timing } from "./modes";
 import { vehicleById, vehiclesFor } from "./service";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
-import type { LineView, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
+import type { LineView, LonLat, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
 import { AUTO_DEPOT, type FitProblem } from "../depots/model";
 import { withUnit } from "../../i18n/units";
 
@@ -68,6 +68,10 @@ export interface PanelActions {
   setDepotStops: (s: { out?: number; in?: number }) => void;
   setShowDepot: (v: boolean) => void;
   setShowRoads: (v: boolean) => void;
+  /** Draw the vehicle's swept path at the line's turns and stops, and list where it hits something (#292). */
+  setShowSwept: (v: boolean) => void;
+  /** Moves the map onto a spot (a problem that is not at one of the line's points). */
+  showAt: (at: LonLat) => void;
 }
 
 const RAIL_MODE: Record<string, MessageKey> = {
@@ -127,7 +131,14 @@ interface Props {
   depots?: { id: string; name: string; problem: FitProblem }[];
   /** Length of the line's vehicle, m, named when no depot slot fits it. */
   vehicleLengthM?: number;
+  /** The vehicle's door channels when the line sets none (`defaultDoorChannels`). */
+  doorChannelsDefault?: number;
   showRoads: boolean;
+  /**
+   * The swept path check (#292): shown or not, still working out, what went wrong (or null), and the turns
+   * and stops where the body reaches over a kerb or into another lane.
+   */
+  swept?: { show: boolean; busy: boolean; error: string | null; checks: Check[] };
   /** Where the level crossings come from ("railway tool drawing"), or null when there is no railway. */
   crossingSource?: string | null;
   /** Whether the saved route shown is out of date, with Recalculate; null when it is not. */
@@ -283,7 +294,9 @@ export function LinePanel(props: Props) {
       ? [{ sev: "error" as const, text: t("rail.line.headwayMin") }]
       : []),
   ];
-  const checks = [...serviceChecks, ...lineChecks(view)].sort((x, y) => rank[x.sev] - rank[y.sev]);
+  const checks = [...serviceChecks, ...lineChecks(view), ...(props.swept?.checks ?? [])].sort(
+    (x, y) => rank[x.sev] - rank[y.sev],
+  );
   // In a project the checks go to the notifications button in the top bar; on its own the panel lists them.
   // A line with no points yet is not a problem of the project (the tab was only opened), so it reports nothing.
   const checksElsewhere = usePublishChecks(
@@ -292,7 +305,11 @@ export function LinePanel(props: Props) {
     (view.points.length === 0 ? [] : checks).map((c) => ({
       severity: c.sev === "warn" ? "warning" : c.sev,
       text: c.text,
-      ...(c.point !== undefined ? { onShow: () => a.select(c.point!) } : {}),
+      ...(c.at
+        ? { onShow: () => a.showAt(c.at!) }
+        : c.point !== undefined
+          ? { onShow: () => a.select(c.point!) }
+          : {}),
     })),
   );
   // "No slot fits" names the vehicle's length, so the planner sees why (a 13 m coach in 12 m slots).
@@ -572,8 +589,11 @@ export function LinePanel(props: Props) {
             {checks.map((c) => (
               <li
                 key={c.text}
-                className={`flex gap-2 ${c.point !== undefined ? "cursor-pointer" : ""}`}
-                onClick={() => c.point !== undefined && a.select(c.point)}
+                className={`flex gap-2 ${c.point !== undefined || c.at ? "cursor-pointer" : ""}`}
+                onClick={() => {
+                  if (c.at) a.showAt(c.at);
+                  else if (c.point !== undefined) a.select(c.point);
+                }}
               >
                 <span className={`h-fit rounded px-1 text-[10px] font-bold uppercase ${CHIP[c.sev]}`}>
                   {sevLabel(t, c.sev)}
@@ -797,6 +817,28 @@ export function LinePanel(props: Props) {
                 unit="min"
                 onChange={(v) => a.setTiming({ ...timing, layoverMin: v })}
               />
+              <NumberField
+                label={t("street.doorChannels")}
+                value={timing.doorChannels ?? props.doorChannelsDefault ?? 1}
+                unit=""
+                onChange={(v) => a.setTiming({ ...timing, doorChannels: Math.max(1, Math.round(v)) })}
+              />
+              <label className="flex items-center justify-between gap-2">
+                <span>{t("street.fareCollection")}</span>
+                <select
+                  value={timing.fareCollection ?? defaultFareCollection(profile.mode)}
+                  onChange={(e) =>
+                    a.setTiming({ ...timing, fareCollection: e.target.value as FareCollection })
+                  }
+                  className="rounded border border-slate-300 bg-slate-50 p-1"
+                >
+                  {(["on_board", "off_board"] as const).map((f) => (
+                    <option key={f} value={f}>
+                      {t(`street.fare.${f}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </>
           )}
           <label className="flex items-center gap-2">
@@ -808,6 +850,29 @@ export function LinePanel(props: Props) {
             {t("street.showRoads")}
             {profile.mode === "trolleybus" ? ` ${t("street.greenWire")}` : ""}
           </label>
+          {props.swept && (
+            <div className="flex flex-col gap-1">
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={props.swept.show}
+                  onChange={(e) => a.setShowSwept(e.target.checked)}
+                />
+                {t("street.swept.show")}
+              </label>
+              {props.swept.show && (
+                <p className="text-xs text-slate-500" role="status">
+                  {props.swept.busy
+                    ? t("street.swept.busy")
+                    : props.swept.error
+                      ? t("street.swept.failed", { error: props.swept.error })
+                      : props.swept.checks.length === 0
+                        ? t("street.swept.none")
+                        : t("street.swept.hint")}
+                </p>
+              )}
+            </div>
+          )}
           <p className="text-xs text-slate-500">{t("street.rulesNote")}</p>
         </Section>
       )}

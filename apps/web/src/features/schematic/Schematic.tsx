@@ -70,6 +70,7 @@ export function Schematic({
   onDoc,
   projectName,
   onCreate,
+  notCalculated = false,
   loadRail,
   fetchHeights,
   waterLoader = loadWater,
@@ -86,6 +87,11 @@ export function Schematic({
   projectName: string;
   /** Opens the Create tab (shown when there are no lines yet). */
   onCreate?: () => void;
+  /**
+   * The project's railway is not calculated yet (or its first calculation was cancelled): without lines the
+   * notice above says so, and the schematic does not also say there are no lines (Webtop retest 2026-12-08).
+   */
+  notCalculated?: boolean;
   /** Tests inject the rail engine, the terrain heights and the water. */
   loadRail?: RailEngineLoader;
   fetchHeights?: HeightsFetcher;
@@ -249,6 +255,7 @@ export function Schematic({
     setAreaId(id);
   };
 
+  if (!net.lines.length && notCalculated) return null;
   if (!net.lines.length)
     return (
       <div className="h-full overflow-y-auto bg-slate-50">

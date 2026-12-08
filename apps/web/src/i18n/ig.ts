@@ -21,6 +21,7 @@ import { resultsIg } from "./results/ig";
 import { consoleIg } from "./console/ig";
 import { pluginsIg } from "./plugins/ig";
 import { mapLayersIg } from "./map-layers/ig";
+import { otherProjectsIg } from "./other-projects/ig";
 import { streetPhotosIg } from "./street-photos/ig";
 import { pluginAdminIg } from "./plugin-admin/ig";
 import type { Messages } from "./en";
@@ -399,6 +400,7 @@ export const ig: Messages = {
   "prefs.demandStep.calibration": "Nhazi",
   "prefs.demandAll": "Nzọụkwụ niile",
   "prefs.paramsTitle": "Paramita niile",
+  "prefs.importTitle": "Bubata",
   "prefs.paramsIntro":
     "Uru ọ bụla nke ọbá echiche. Tọọ nke gị maka ụzọ niile ma ọ bụ otu ụzọ; uru otu ụzọ na-akarị nke ụzọ niile. Uru ọbá ahụ na-anọ n'akụkụ.",
   "prefs.paramsElsewhere":
@@ -613,5 +615,6 @@ export const ig: Messages = {
   ...pluginsIg,
   ...streetPhotosIg,
   ...mapLayersIg,
+  ...otherProjectsIg,
   ...pluginAdminIg,
 };

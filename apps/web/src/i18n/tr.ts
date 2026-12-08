@@ -21,6 +21,7 @@ import { resultsTr } from "./results/tr";
 import { consoleTr } from "./console/tr";
 import { pluginsTr } from "./plugins/tr";
 import { mapLayersTr } from "./map-layers/tr";
+import { otherProjectsTr } from "./other-projects/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
 import type { Messages } from "./en";
@@ -397,6 +398,7 @@ export const tr: Messages = {
   "prefs.demandStep.calibration": "Kalibrasyon",
   "prefs.demandAll": "Tüm adımlar",
   "prefs.paramsTitle": "Tüm parametreler",
+  "prefs.importTitle": "İçe aktar",
   "prefs.paramsIntro":
     "Varsayım kütüphanesinin her değeri. Tüm türler veya tek bir tür için kendi değerinizi girin; bir türün değeri tüm türler için olandan önce gelir. Kütüphanenin değeri yanında kalır.",
   "prefs.paramsElsewhere":
@@ -612,5 +614,6 @@ export const tr: Messages = {
   ...pluginsTr,
   ...streetPhotosTr,
   ...mapLayersTr,
+  ...otherProjectsTr,
   ...pluginAdminTr,
 };

@@ -8,9 +8,11 @@ planned departures from that stop in the run's window, its dwell and layover, an
 - **Routes.** A vehicle's route is: its depot slot, out of the depot (gate), the pull-out run, its circuits,
   the rest of the circuit to the pull-in stop, the pull-in run, in through the depot gate, to a slot. Drawn
   routes are matched to the SUMO edges; gaps are closed with the shortest bus path.
-- **Stops.** Every stop of every trip is a SUMO stop with the line's dwell. At the first stop the vehicle
-  waits for its departure (``until``); at other end stops it waits for its planned departure (the layover
-  takes up delay). Dwell is fixed per line for now; passenger-based dwell comes with the demand model.
+- **Stops.** Every stop of every trip is a SUMO stop. It lasts the line's dwell or, when the app sends
+  ``stop_dwells``, the dwell of that stop in the hour of its planned departure, worked out from the people
+  boarding and alighting there (never less than the line's dwell; the timetable keeps the line's dwell, so
+  busy stops make vehicles late). At the first stop the vehicle waits for its departure (``until``); at other
+  end stops it waits for its planned departure (the layover takes up delay).
 - **Depots.** A vehicle enters the network at its slot (``departPos``) at its pull-out time and leaves it at a
   slot of the same depot (``arrivalPos``), so it is never inserted or removed mid-route. Lines without a
   depot start and end on the street at their depot point, or at their first stop; the run notes this.
@@ -54,6 +56,8 @@ class PlannedStop:
     pos: float
     #: Pulls into a bus bay off the lane (SUMO ``parking``), so traffic behind it can pass.
     bay: bool = False
+    #: How long the vehicle stands there, s (``stop_dwell``).
+    dwell: float = 0.0
 
 
 @dataclass
@@ -132,6 +136,27 @@ def planned_offsets(line: Mapping[str, Any]) -> tuple[list[float], float]:
         t += (dwell if stop else 0.0) + (layover if p["kind"] == "end_stop" else 0.0)
         offs.append(t)
     return offs, t
+
+
+def stop_dwell(line: Mapping[str, Any], point: int, planned_dep: float) -> float:
+    """How long a vehicle of the line stands at a circuit point with this planned departure, s.
+
+    The dwell the app worked out from the people boarding and alighting (``stop_dwells``) in the hour of the
+    planned departure, or in the nearest hour it gave; the line's dwell where it gave none, and at least that.
+    """
+    usual = float(line["dwell_s"])
+    hours = line.get("stop_dwells") or []
+    if not hours:
+        return usual
+
+    def off(x: Mapping[str, Any]) -> float:
+        # How far the departure is from the hour: 0 inside it, else from the hour's middle.
+        d = planned_dep - float(x["hour_s"])
+        return 0.0 if 0 <= d < 3600 else abs(d - 1800)
+
+    h = min(hours, key=off)
+    ds = h["dwell_s"]
+    return max(usual, float(ds[point])) if 0 <= point < len(ds) else usual
 
 
 def blocks(departures: Sequence[float], cycle_s: float) -> list[list[float]]:
@@ -447,11 +472,13 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 ei, lane, pos = m.at[p_i]
                 st = _stop(points, p_i, t_i, dep + (offs[p_i] if p_i < len(offs) else 0.0), lane, pos)
                 st.first = p_i == 0
+                st.dwell = stop_dwell(line, p_i, st.planned_dep)
                 stops.append(st)
         # Back at the first stop for the last time: passengers get off.
         _, lane, pos = m.end_at
         last = _stop(points, 0, len(trips) - 1, trips[-1] + cycle, lane, pos)
         last.kind = "last"
+        last.dwell = stop_dwell(line, 0, last.planned_dep)
         stops.append(last)
         # On to the pull-in point (out of service), the pull-in run and the depot.
         if in_at and in_at in m.at:
@@ -562,7 +589,6 @@ def write_transit(
     root = ET.Element("routes")
     types = {int(ln["index"]): vtype(root, ln) for ln in lines}
     lengths = {int(ln["index"]): float(ln["vehicle"].get("length_m", 12.0)) for ln in lines}
-    dwell = {int(ln["index"]): float(ln["dwell_s"]) for ln in lines}
     vehicles = sorted((v for p in plans for v in p.vehicles), key=lambda v: (v.depart, v.id))
     for v in vehicles:
         attrs = {
@@ -584,7 +610,7 @@ def write_transit(
                 "lane": s.lane,
                 "startPos": f"{a:.2f}",
                 "endPos": f"{b:.2f}",
-                "duration": f"{dwell[v.line]:.1f}",
+                "duration": f"{s.dwell:.1f}",
                 "friendlyPos": "true",
                 "tripId": f"{v.line}:{s.trip}:{'end' if s.kind == 'last' else s.point}",
             }

@@ -21,6 +21,7 @@ import { resultsEn } from "./results/en";
 import { consoleEn } from "./console/en";
 import { pluginsEn } from "./plugins";
 import { mapLayersEn } from "./map-layers/en";
+import { otherProjectsEn } from "./other-projects/en";
 import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
 
@@ -393,6 +394,7 @@ export const en = {
   "prefs.demandStep.calibration": "Calibration",
   "prefs.demandAll": "All steps",
   "prefs.paramsTitle": "All parameters",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Every value of the assumption library. Set your own for all modes or for one mode; a value for one mode wins over the one for all modes. The library's value stays beside each.",
   "prefs.paramsElsewhere":
@@ -605,6 +607,7 @@ export const en = {
   ...pluginsEn,
   ...streetPhotosEn,
   ...mapLayersEn,
+  ...otherProjectsEn,
   ...pluginAdminEn,
 } as const;
 

@@ -21,6 +21,7 @@ import { resultsPt } from "./results/pt";
 import { consolePt } from "./console/pt";
 import { pluginsPt } from "./plugins/pt";
 import { mapLayersPt } from "./map-layers/pt";
+import { otherProjectsPt } from "./other-projects/pt";
 import { streetPhotosPt } from "./street-photos/pt";
 import { pluginAdminPt } from "./plugin-admin/pt";
 import type { Messages } from "./en";
@@ -399,6 +400,7 @@ export const pt: Messages = {
   "prefs.demandStep.calibration": "Calibração",
   "prefs.demandAll": "Todos os passos",
   "prefs.paramsTitle": "Todos os parâmetros",
+  "prefs.importTitle": "Importar",
   "prefs.paramsIntro":
     "Cada valor da biblioteca de pressupostos. Defina o seu para todos os modos ou para um modo; o valor de um modo prevalece sobre o de todos os modos. O valor da biblioteca fica ao lado.",
   "prefs.paramsElsewhere":
@@ -615,5 +617,6 @@ export const pt: Messages = {
   ...pluginsPt,
   ...streetPhotosPt,
   ...mapLayersPt,
+  ...otherProjectsPt,
   ...pluginAdminPt,
 };

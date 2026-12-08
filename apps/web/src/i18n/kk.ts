@@ -21,6 +21,7 @@ import { resultsKk } from "./results/kk";
 import { consoleKk } from "./console/kk";
 import { pluginsKk } from "./plugins/kk";
 import { mapLayersKk } from "./map-layers/kk";
+import { otherProjectsKk } from "./other-projects/kk";
 import { streetPhotosKk } from "./street-photos/kk";
 import { pluginAdminKk } from "./plugin-admin/kk";
 import type { Messages } from "./en";
@@ -396,6 +397,7 @@ export const kk: Messages = {
   "prefs.demandStep.calibration": "Калибрлеу",
   "prefs.demandAll": "Барлық қадамдар",
   "prefs.paramsTitle": "Барлық параметрлер",
+  "prefs.importTitle": "Импорттау",
   "prefs.paramsIntro":
     "Болжамдар кітапханасының әр мәні. Барлық көлік түрлеріне немесе біреуіне өз мәніңізді қойыңыз; бір түрдің мәні барлығына арналған мәннен басым. Кітапхана мәні қасында тұрады.",
   "prefs.paramsElsewhere":
@@ -612,5 +614,6 @@ export const kk: Messages = {
   ...pluginsKk,
   ...streetPhotosKk,
   ...mapLayersKk,
+  ...otherProjectsKk,
   ...pluginAdminKk,
 };

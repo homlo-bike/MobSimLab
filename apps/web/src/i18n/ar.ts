@@ -21,6 +21,7 @@ import { resultsAr } from "./results/ar";
 import { consoleAr } from "./console/ar";
 import { pluginsAr } from "./plugins/ar";
 import { mapLayersAr } from "./map-layers/ar";
+import { otherProjectsAr } from "./other-projects/ar";
 import { streetPhotosAr } from "./street-photos/ar";
 import { pluginAdminAr } from "./plugin-admin/ar";
 import type { Messages } from "./en";
@@ -389,6 +390,7 @@ export const ar: Messages = {
   "prefs.demandStep.calibration": "المعايرة",
   "prefs.demandAll": "كل الخطوات",
   "prefs.paramsTitle": "كل المعاملات",
+  "prefs.importTitle": "استيراد",
   "prefs.paramsIntro":
     "كل قيمة في مكتبة الافتراضات. حدّد قيمتك لكل الأنماط أو لنمط واحد؛ قيمة النمط الواحد تتقدّم على قيمة كل الأنماط. تبقى قيمة المكتبة بجانب كل منها.",
   "prefs.paramsElsewhere":
@@ -599,5 +601,6 @@ export const ar: Messages = {
   ...pluginsAr,
   ...streetPhotosAr,
   ...mapLayersAr,
+  ...otherProjectsAr,
   ...pluginAdminAr,
 };

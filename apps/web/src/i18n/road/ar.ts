@@ -59,6 +59,8 @@ export const roadAr = {
   "road.kpi.energy": "الطاقة",
   "road.kpi.lowest": "أدنى شحن للبطارية",
   "road.kpi.ranOut": "نفد الشحن",
+  "road.kpi.dwell": "التوقف عند المواقف، للخط / المتوسط",
+  "road.kpi.longestDwell": "أطول توقف",
   "road.events": "الأحداث",
   "road.event.gridlock": "{line}، المركبة {n}: عالقة 5 دقائق عند {time}",
   "road.event.energy_out": "{line}، المركبة {n}: نفد شحنها عند {time}",
