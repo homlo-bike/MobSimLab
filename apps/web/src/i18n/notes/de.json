@@ -346,6 +346,8 @@
     "812b3bb1": "Ergebnisse: Fahrten, die der ÖPNV schlecht bedient",
     "cdd1449a": "Linienvorschläge",
     "292f4b43": "Straßensimulation: Vorrang-Übergänge",
+    "d44bd526": "Reiseplaner: Park and Ride",
+    "352f88c9": "Reiseplaner: Bike and Ride",
     "645d7843": "Bewertung: Gesundheitsnutzen",
     "02807b7f": "Bewertung: entgangene Mineralölsteuer",
     "26f0b2fe": "Bewertung: wer profitiert"
@@ -1251,6 +1253,9 @@
     "a3f17a59": "Türkanäle eines Überlandbusses, aus typischen Grundrissen gezählt, nicht aus einer Quellentabelle: eine oder zwei einfache Türen an einem 12-m-Reisebus ergeben 1 oder 2 (etwa 8 bis 17 je 100 m).",
     "186a5c8f": "TCQSM Kapitel 6: Das Einsteigen in einen Bus mit vorher bezahltem Fahrgeld dauert etwa 2,25–2,75 s je Fahrgast und Türkanal. Die Straßensimulation nutzt den Wert für Straßenlinien, deren Fahrgeld vor dem Einsteigen bezahlt wird.",
     "47d931eb": "TCQSM Kapitel 6: Das Einsteigen durch die Vordertür mit Bezahlen beim Fahrer oder Entwerten eines Fahrscheins dauert etwa 3–4,5 s je Fahrgast, je nach Zahlungsart. Die Straßensimulation nutzt den Wert für Straßenlinien, deren Fahrgeld im Fahrzeug bezahlt wird.",
+    "6be53286": "Eine Geschwindigkeit auf jeder für Autos befahrbaren Straße, Knoten und Verkehr eingerechnet: etwa 20 km/h in einer belebten Innenstadt, 30 km/h auf städtischen Straßen, 45 km/h auf Hauptstraßen aus der Stadt hinaus.",
+    "b17a559e": "Platz suchen, parken und zum Bahnsteig gehen: wenige Minuten an einem kleinen Parkplatz neben der Station, zehn oder mehr an einem großen.",
+    "97771411": "Die meisten Park-and-Ride-Nutzer fahren einige Kilometer bis etwa 10 km zur Station; nur wenige fahren weiter, wenn eine nähere Station Parkplätze hat.",
     "0a61b81b": "Fahrgäste, die früher Auto fuhren, gehen zu ihren Haltestellen und von ihnen weg; regelmäßiges Gehen senkt das Risiko, früh zu sterben. TAG-Einheit A4.1 (Abschnitt 3) und die WHO-HEAT-Methode zählen dies als Nutzen von Verkehrsprojekten. Ihre Wahl – im Monte-Carlo-Lauf fest.",
     "708c1f24": "HEAT übernimmt das Ergebnis der Metaanalyse von Kelly et al. (2014) für das Gehen: 168 Minuten Gehen pro Woche senken das Risiko, an irgendeiner Ursache zu sterben, um 11 % (relatives Risiko 0,89, 95-%-Konfidenzintervall 0,83 bis 0,96), und die Senkung wächst proportional zu den Minuten. TAG A4.1 (3.2.11) nutzt dieselbe Studie. Die Zahlen sind wie vielfach zitiert; die Studie selbst war nicht abrufbar.",
     "ddd643fd": "TAG A4.1 (3.2.11) begrenzt den Nutzen des Gehens nach HEAT auf ein relatives Risiko von 0,70, damit ein langer Weg nicht über das hinaus zählt, was die Evidenz stützt. Angewendet auf die durchschnittliche gehende Person.",

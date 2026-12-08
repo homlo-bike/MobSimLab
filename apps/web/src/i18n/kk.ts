@@ -396,6 +396,7 @@ export const kk: Messages = {
   "prefs.demandStep.calibration": "Калибрлеу",
   "prefs.demandAll": "Барлық қадамдар",
   "prefs.paramsTitle": "Барлық параметрлер",
+  "prefs.importTitle": "Импорттау",
   "prefs.paramsIntro":
     "Болжамдар кітапханасының әр мәні. Барлық көлік түрлеріне немесе біреуіне өз мәніңізді қойыңыз; бір түрдің мәні барлығына арналған мәннен басым. Кітапхана мәні қасында тұрады.",
   "prefs.paramsElsewhere":

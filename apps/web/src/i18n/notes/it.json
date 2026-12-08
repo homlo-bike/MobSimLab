@@ -346,6 +346,8 @@
     "812b3bb1": "Risultati: spostamenti serviti male dal trasporto pubblico",
     "cdd1449a": "suggerimenti di linee",
     "292f4b43": "simulazione stradale: attraversamenti con precedenza",
+    "d44bd526": "pianificatore di viaggio: parcheggio di interscambio",
+    "352f88c9": "pianificatore di viaggio: bici più trasporto pubblico",
     "645d7843": "valutazione: beneficio per la salute",
     "02807b7f": "valutazione: accisa sui carburanti persa",
     "26f0b2fe": "valutazione: chi ci guadagna"
@@ -1251,6 +1253,9 @@
     "a3f17a59": "Varchi porta di un autobus interurbano, contati su allestimenti tipici, non presi da una tabella di fonte: una o due porte singole su un pullman da 12 m danno 1 o 2 (circa 8–17 ogni 100 m).",
     "186a5c8f": "TCQSM, capitolo 6: salire su un autobus con il biglietto pagato prima della salita richiede circa 2,25–2,75 s per passeggero e varco porta. La simulazione stradale lo usa per le linee stradali con pagamento fuori dal veicolo.",
     "47d931eb": "TCQSM, capitolo 6: salire dalla porta anteriore pagando l'autista o convalidando un biglietto richiede circa 3–4,5 s per passeggero, secondo il mezzo di pagamento. La simulazione stradale lo usa per le linee stradali con pagamento a bordo.",
+    "6be53286": "Una sola velocità su ogni strada aperta alle auto, incroci e traffico compresi: circa 20 km/h in un centro città trafficato, 30 km/h sulle strade urbane, 45 km/h sulle strade principali fuori città.",
+    "b17a559e": "Trovare un posto, parcheggiare e raggiungere il binario a piedi: pochi minuti in un piccolo parcheggio accanto alla stazione, dieci o più in uno grande.",
+    "97771411": "La maggior parte di chi usa i parcheggi di interscambio guida da pochi chilometri a circa 10 km fino alla stazione; pochi vanno oltre quando una stazione più vicina ha un parcheggio.",
     "0a61b81b": "I passeggeri che prima guidavano camminano da e verso le fermate; camminare regolarmente riduce il rischio di morte prematura. L'unità TAG A4.1 (sezione 3) e il metodo HEAT dell'OMS lo contano come beneficio dei progetti di trasporto. Tua scelta — fissa nella simulazione Monte Carlo.",
     "708c1f24": "HEAT adotta il risultato della meta-analisi di Kelly et al. (2014) per il cammino: 168 minuti di cammino a settimana riducono il rischio di morte per qualsiasi causa dell'11 % (rischio relativo 0,89, intervallo di confidenza al 95 % da 0,83 a 0,96) e la riduzione cresce in proporzione ai minuti. TAG A4.1 (3.2.11) usa lo stesso studio. I valori sono quelli citati comunemente; l'articolo non era consultabile.",
     "ddd643fd": "TAG A4.1 (3.2.11) limita il beneficio del cammino a un rischio relativo di 0,70, seguendo HEAT, così che una lunga camminata non conti oltre quanto le prove sostengono. Applicato al camminatore medio.",

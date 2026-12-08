@@ -394,6 +394,7 @@ export const fa: Messages = {
   "prefs.demandStep.calibration": "واسنجی",
   "prefs.demandAll": "همهٔ گام‌ها",
   "prefs.paramsTitle": "همه پارامترها",
+  "prefs.importTitle": "وارد کردن",
   "prefs.paramsIntro":
     "هر مقدار کتابخانهٔ فرض‌ها. مقدار خودتان را برای همهٔ شیوه‌ها یا یک شیوه بگذارید؛ مقدار یک شیوه بر مقدار همهٔ شیوه‌ها مقدم است. مقدار کتابخانه کنار هر یک می‌ماند.",
   "prefs.paramsElsewhere":

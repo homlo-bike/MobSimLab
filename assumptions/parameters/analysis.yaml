@@ -52,7 +52,7 @@
   label: "Cycling speed for the 15-minute city by bicycle, including stops at junctions"
   group: Analysis
   unit: km/h
-  used_by: [15-minute city destination counts, agent tools]
+  used_by: [15-minute city destination counts, agent tools, journey planner bike and ride]
   values:
     - context:
         mode: "*"

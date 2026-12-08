@@ -346,6 +346,8 @@
     "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
     "cdd1449a": "lijnvoorstellen",
     "292f4b43": "wegsimulatie: zebrapaden met voorrang",
+    "d44bd526": "reisplanner: P+R",
+    "352f88c9": "reisplanner: fiets en ov",
     "645d7843": "beoordeling: gezondheidsbaat",
     "02807b7f": "beoordeling: gederfde brandstofaccijns",
     "26f0b2fe": "beoordeling: wie wint er"
@@ -1251,6 +1253,9 @@
     "a3f17a59": "Deurstromen van een streekbus, geteld uit gangbare indelingen, niet uit een brontabel: een of twee enkele deuren op een touringcar van 12 m geven 1 of 2 (ongeveer 8 tot 17 per 100 m).",
     "186a5c8f": "TCQSM hoofdstuk 6: instappen in een bus met vooraf betaald vervoerbewijs duurt ongeveer 2,25–2,75 s per reiziger per deurstroom. De wegsimulatie gebruikt dit voor straatlijnen waar buiten het voertuig wordt betaald.",
     "47d931eb": "TCQSM hoofdstuk 6: instappen via de voordeur terwijl men de chauffeur betaalt of een kaartje valideert duurt ongeveer 3–4,5 s per reiziger, afhankelijk van de betaalwijze. De wegsimulatie gebruikt dit voor straatlijnen waar in het voertuig wordt betaald.",
+    "6be53286": "Eén snelheid op elke straat die open is voor auto’s, kruispunten en verkeer inbegrepen: ongeveer 20 km/h in een druk stadscentrum, 30 km/h op stadsstraten, 45 km/h op hoofdwegen de stad uit.",
+    "b17a559e": "Een plek zoeken, parkeren en naar het perron lopen: een paar minuten bij een kleine parkeerplaats naast het station, tien of meer bij een grote.",
+    "97771411": "De meeste P+R-gebruikers rijden een paar kilometer tot ongeveer 10 km naar het station; weinigen rijden verder als een dichterbij station parkeerplaatsen heeft.",
     "0a61b81b": "Reizigers die vroeger autoreden lopen naar en van hun haltes; regelmatig lopen verlaagt het risico om vroegtijdig te overlijden. TAG-eenheid A4.1 (paragraaf 3) en de WHO-HEAT-methode tellen dit als baat van vervoersprojecten. Uw keuze — vast in de Monte-Carlo-berekening.",
     "708c1f24": "HEAT neemt het loopresultaat van de meta-analyse van Kelly e.a. (2014) over: 168 minuten lopen per week verlaagt het risico om aan een willekeurige oorzaak te overlijden met 11 % (relatief risico 0,89, 95 %-betrouwbaarheidsinterval 0,83 tot 0,96), en de daling groeit evenredig met de minuten. TAG A4.1 (3.2.11) gebruikt dezelfde studie. De cijfers zijn zoals ze vaak worden aangehaald; het artikel kon niet worden gelezen.",
     "ddd643fd": "TAG A4.1 (3.2.11) begrenst de baat van lopen op een relatief risico van 0,70, naar HEAT, zodat een lange wandeling niet meer telt dan het bewijs ondersteunt. Toegepast op de gemiddelde loper.",

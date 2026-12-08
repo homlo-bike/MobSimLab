@@ -31,6 +31,11 @@
         "elevation_m": {
           "type": "number",
           "description": "Ground height in metres (not GTFS). The journey planner times walks to and from the stop on its slope."
+        },
+        "wheelchair_boarding": {
+          "type": "integer",
+          "enum": [1, 2],
+          "description": "GTFS: 1 step-free (a wheelchair user can board here), 2 not. Absent: unknown. Step-free journeys use only stops with 1."
         }
       },
       "additionalProperties": false

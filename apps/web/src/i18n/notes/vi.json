@@ -346,6 +346,8 @@
     "812b3bb1": "Kết quả: chuyến đi giao thông công cộng phục vụ kém",
     "cdd1449a": "gợi ý tuyến",
     "292f4b43": "mô phỏng đường bộ: lối qua đường ưu tiên",
+    "d44bd526": "lập kế hoạch hành trình: gửi xe và đi tiếp",
+    "352f88c9": "lập kế hoạch hành trình: gửi xe đạp và đi tiếp",
     "645d7843": "đánh giá: lợi ích sức khỏe",
     "02807b7f": "đánh giá: thuế nhiên liệu mất đi",
     "26f0b2fe": "đánh giá: ai được lợi"
@@ -1251,6 +1253,9 @@
     "a3f17a59": "Luồng cửa của xe buýt liên tỉnh, đếm từ bố trí điển hình, không lấy từ bảng nguồn: một hoặc hai cửa đơn trên xe khách 12 m cho 1 hoặc 2 (khoảng 8 đến 17 trên 100 m).",
     "186a5c8f": "TCQSM chương 6: lên xe buýt khi đã trả tiền vé trước khi lên mất khoảng 2,25–2,75 s mỗi hành khách mỗi luồng cửa. Mô phỏng đường bộ dùng giá trị này cho các tuyến đường phố thu vé ngoài xe.",
     "47d931eb": "TCQSM chương 6: lên bằng cửa trước trong khi trả tiền cho tài xế hoặc xác nhận vé mất khoảng 3–4,5 s mỗi hành khách, tùy cách trả tiền. Mô phỏng đường bộ dùng giá trị này cho các tuyến đường phố thu vé trên xe.",
+    "6be53286": "Một tốc độ trên mọi đường cho ô tô đi, đã tính nút giao và giao thông: khoảng 20 km/h ở trung tâm đông đúc, 30 km/h trên đường đô thị, 45 km/h trên đường chính ra khỏi thành phố.",
+    "b17a559e": "Tìm chỗ, đỗ xe và đi bộ đến sân ga: vài phút ở bãi nhỏ cạnh ga, mười phút trở lên ở bãi lớn.",
+    "97771411": "Phần lớn người dùng gửi xe và đi tiếp lái xe từ vài km đến khoảng 10 km tới ga; ít người đi xa hơn khi ga gần hơn có chỗ đỗ.",
     "0a61b81b": "Hành khách trước đây lái xe nay đi bộ đến và rời trạm; đi bộ đều đặn làm giảm nguy cơ tử vong sớm. Đơn vị TAG A4.1 (mục 3) và phương pháp WHO HEAT tính điều này là lợi ích của dự án giao thông. Do bạn chọn — giữ cố định trong lần chạy Monte Carlo.",
     "708c1f24": "HEAT lấy kết quả đi bộ từ phân tích gộp của Kelly và cộng sự (2014): 168 phút đi bộ mỗi tuần làm giảm 11 % nguy cơ tử vong do mọi nguyên nhân (nguy cơ tương đối 0,89, khoảng tin cậy 95 % từ 0,83 đến 0,96), và mức giảm tăng tỷ lệ với số phút. TAG A4.1 (3.2.11) dùng cùng nghiên cứu. Các con số như được trích dẫn rộng rãi; không thể đọc được bài báo.",
     "ddd643fd": "TAG A4.1 (3.2.11) giới hạn lợi ích đi bộ ở nguy cơ tương đối 0,70, theo HEAT, để quãng đi bộ dài không được tính vượt quá những gì bằng chứng ủng hộ. Áp dụng cho người đi bộ trung bình.",

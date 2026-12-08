@@ -401,6 +401,7 @@ export const uz: Messages = {
   "prefs.demandStep.calibration": "Kalibrlash",
   "prefs.demandAll": "Barcha bosqichlar",
   "prefs.paramsTitle": "Barcha parametrlar",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Farazlar kutubxonasining har bir qiymati. Barcha transport turlari yoki bittasi uchun o'z qiymatingizni bering; bitta turning qiymati barchasinikidan ustun. Kutubxona qiymati yonida turadi.",
   "prefs.paramsElsewhere":

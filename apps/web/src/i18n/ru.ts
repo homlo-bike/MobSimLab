@@ -400,6 +400,7 @@ export const ru: Messages = {
   "prefs.demandStep.calibration": "Калибровка",
   "prefs.demandAll": "Все шаги",
   "prefs.paramsTitle": "Все параметры",
+  "prefs.importTitle": "Импорт",
   "prefs.paramsIntro":
     "Каждое значение библиотеки допущений. Задайте своё для всех видов транспорта или для одного; значение для вида транспорта важнее значения для всех. Значение библиотеки показано рядом.",
   "prefs.paramsElsewhere":

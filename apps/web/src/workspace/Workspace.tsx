@@ -33,7 +33,8 @@ import type { CargoBikeDoc } from "../features/cargo-bike/model";
 import { AreaChecks } from "../features/area/AreaChecks";
 import { economyApi } from "../features/costs/economy";
 import { useProjectCurrency } from "../features/costs/currency";
-import { journeySettingsFrom } from "../features/journey-planner/projectSettings";
+import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
+import type { FaresDoc } from "../features/fares/model";
 import { feedHolidays, projectFeed } from "../features/timetables/feed";
 import { publishOptionsFrom } from "../features/timetables/railPublish";
 import {
@@ -188,6 +189,7 @@ const StreetLayoutLayer = lazyNamed(
   "StreetLayoutLayer",
 );
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
+const TrackImport = lazyNamed(() => import("../features/railways/TrackImport"), "TrackImport");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
 
 type IconFn = (p: { size?: number }) => ReactNode;
@@ -622,6 +624,19 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // The drawn stations as the network map has them, for the journey planner's step-free stops, bike and car
+  // parking and tariff zones.
+  const pluginLinesKey = JSON.stringify(Object.values(pluginLines).filter((l) => l !== null));
+  const stationNet = useMemo(
+    () =>
+      schematicNetwork(
+        railway,
+        streetLines,
+        JSON.parse(pluginLinesKey) as PluginLineInput[],
+        preferences?.values,
+      ),
+    [railway, streetLines, pluginLinesKey, preferences?.values],
+  );
   // What the same tabs read besides the railway: the street lines, the cable car and ferry lines and the
   // preferences (not how the map looks). They too stay as last calculated after a change made elsewhere, until
   // the planner recalculates; a project that kept none yet takes them as they are.
@@ -726,6 +741,7 @@ export function Workspace({
   }, [calcBusy]);
   // Kept by value, so editing another value (a unit cost) does not re-run what reads them.
   const journeySettings = useByValue((p) => journeySettingsFrom(p?.values), preferences);
+  const parkValues = useByValue((p) => parkValuesFrom(p?.values), preferences);
   // The street rules every street line follows (Project preferences).
   const streetRules = useByValue(streetRulesFrom, preferences);
   // Road depots shared by the street lines (depot tool).
@@ -1536,6 +1552,11 @@ export function Workspace({
                   demandZones={demandZoneList}
                   sameNameM={sameNameStationM(preferences?.values)}
                   projectSettings={journeySettings}
+                  stationNet={stationNet}
+                  schematic={drawings.doc<SchematicDoc>("schematic")}
+                  fares={drawings.doc<FaresDoc>("fares")}
+                  farePrices={farePrices}
+                  parkValues={parkValues}
                   gtfsFeeds={gtfsFeeds}
                   {...(editable
                     ? { onGtfsFeeds: (d: GtfsNetworkDoc) => drawings.set("gtfs-network", d) }
@@ -1598,6 +1619,17 @@ export function Workspace({
                 climateLines={climateLines}
                 onTab={onTab}
                 onRecalculate={resultsStale ? startCalculation : null}
+                imports={
+                  drawings.loaded && editable ? (
+                    <Suspense fallback={null}>
+                      <TrackImport
+                        railway={railway}
+                        onRailway={(d) => drawings.set("railway", d)}
+                        optsKey={`msl.rail.new.${projectId}`}
+                      />
+                    </Suspense>
+                  ) : null
+                }
                 mapExports={
                   drawings.loaded && calculated.ready ? (
                     // Its own wait, so the rest of the preferences show while the export code loads.
@@ -1643,6 +1675,7 @@ export function Workspace({
                       onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
                       projectName={project.name}
                       onCreate={editable ? () => onTab("create") : undefined}
+                      notCalculated={calculated.pending}
                     />
                   </LoadingScreen>
                 </div>

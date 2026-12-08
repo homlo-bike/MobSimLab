@@ -1567,7 +1567,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 ### Catchment: longest ride on one's own bicycle to a stop (bike and ride)
 
-`demand.bike_ride.max_m` · unit: m · used by: skims and transit assignment: bike-and-ride access for people with a bicycle
+`demand.bike_ride.max_m` · unit: m · used by: journey planner bike and ride, skims and transit assignment: bike-and-ride access for people with a bicycle
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
@@ -1583,7 +1583,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 ### Catchment: minutes to park and lock the bicycle at the stop
 
-`demand.bike_ride.parking_min` · unit: min · used by: skims and transit assignment: bike-and-ride access
+`demand.bike_ride.parking_min` · unit: min · used by: journey planner bike and ride, skims and transit assignment: bike-and-ride access
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
@@ -1717,6 +1717,30 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 200 | 600 | 1000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A bus or tram stop named like the railway station beside it is an interchange even when it is farther than an ordinary change walk: station names are shared within the 150 m grouping distance of the platform line, so a long platform's middle can be a few hundred metres from the stop. Lower it where unrelated stops share a name nearby; raise it for large stations with spread-out stops. |
 
+### Journey planner: longest drive along the streets to a park and ride station
+
+`journey.park_ride.max_m` · unit: m · used by: journey planner park and ride
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 5000 | 8000 | 15000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Most park and ride users drive a few kilometres to about 10 km to the station; few drive further when a nearer station has parking. |
+
+### Journey planner: average driving speed to a park and ride station, junctions included
+
+`journey.park_ride.car_speed_kmh` · unit: km/h · used by: journey planner park and ride
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 20 | 30 | 45 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | One speed on every street open to cars, with junctions and traffic included: about 20 km/h in a busy city centre, 30 km/h on urban streets, 45 km/h on main roads out of town. |
+
+### Journey planner: minutes to park the car and walk to the platform at a park and ride station
+
+`journey.park_ride.parking_min` · unit: min · used by: journey planner park and ride
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 2 | 5 | 10 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Finding a space, parking and walking to the platform: a few minutes at a small car park beside the station, ten or more at a large one. |
+
 ## Analysis
 
 ### Walk rule: largest walk to the nearest stop or station, in minutes (headline coverage figure)
@@ -1745,7 +1769,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 ### Cycling speed for the 15-minute city by bicycle, including stops at junctions
 
-`analysis.cycle_speed_kmh` · unit: km/h · used by: 15-minute city destination counts, agent tools
+`analysis.cycle_speed_kmh` · unit: km/h · used by: 15-minute city destination counts, agent tools, journey planner bike and ride
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|

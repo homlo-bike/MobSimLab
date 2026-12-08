@@ -396,6 +396,7 @@ export const vi: Messages = {
   "prefs.demandStep.calibration": "Hiệu chỉnh",
   "prefs.demandAll": "Tất cả các bước",
   "prefs.paramsTitle": "Tất cả tham số",
+  "prefs.importTitle": "Nhập",
   "prefs.paramsIntro":
     "Mọi giá trị trong thư viện giả định. Đặt giá trị của bạn cho mọi phương thức hoặc cho một phương thức; giá trị của một phương thức được ưu tiên hơn giá trị cho mọi phương thức. Giá trị thư viện hiển thị bên cạnh.",
   "prefs.paramsElsewhere":

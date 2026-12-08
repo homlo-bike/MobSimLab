@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "A parada terminal não está em uma via utilizável.",
   "street.error.no_bus_roads": "Não há vias que os ônibus possam usar nesta área.",
   "street.error.no_cycle_paths": "Não há ruas nem caminhos abertos a bicicletas nesta área.",
+  "street.error.no_drive_roads": "Não há vias abertas a carros nesta área.",
   "street.error.no_point": "Não há ponto com o id {id}",
   "street.error.no_walk_network": "Ainda não há rede de pedestres carregada para esta área.",
   "street.error.no_walk_paths": "Não há ruas nem caminhos transitáveis a pé nesta área.",

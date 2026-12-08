@@ -129,6 +129,7 @@ pub fn journey_timetable(
                         parent_station: Some(format!("group:{}", g.key)),
                         platform_code: pf.label.clone(),
                         elevation_m: None,
+                        wheelchair_boarding: None,
                     },
                 );
             }
