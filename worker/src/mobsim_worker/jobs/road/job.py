@@ -27,12 +27,13 @@ from typing import Any, Literal, Protocol
 
 import structlog
 
-from mobsim_worker.jobs.road import junctions, osm, service, sim, traffic
+from mobsim_worker.jobs.road import junctions, osm, priority, service, sim, traffic
 from mobsim_worker.jobs.road.messages import note
 from mobsim_worker.jobs.road.network import (
     RoadNet,
     Stopped,
     ToolTimeout,
+    _nodes_by_osm,
     add_priority_crossings,
     netconvert,
     set_main_roads,
@@ -568,6 +569,20 @@ def _run_period(
             to_s,
             [f"line{pl.index}" for pl in runnable],
         )
+    # Signal priority for the lines that ask for it, with the junctions' own settings.
+    rules = {int(ln["index"]): r for ln in lines if (r := priority.line_rule(ln)) is not None}
+    prio = priority.Priority(
+        runnable,
+        rules,
+        priority.overrides_of(net, scenario.get("junctions", []), _nodes_by_osm(net.net)),
+        priority.PriorityValues.of(scenario.get("signal_priority")),
+    )
+    hooks = [h for h, on in ((sampler.step, bool(report_junctions)), (prio.step, prio.on)) if on]
+
+    def each_step(libsumo: Any, t: float, s: float) -> None:
+        for h in hooks:
+            h(libsumo, t, s)
+
     routes = f"{bg_file},{transit_file}"
     if crossings.walks:
         walks_file = os.path.join(workdir, "crossings.rou.xml")
@@ -607,7 +622,7 @@ def _run_period(
         report=progress,
         should_stop=reporter.should_stop,
         conflicts=limits,
-        each_step=sampler.step if report_junctions else None,
+        each_step=each_step if hooks else None,
     )
     stops = sim.read_stops(files["stops"])
     by_index = {int(ln["index"]): ln for ln in lines}
@@ -670,6 +685,71 @@ def _run_period(
                 n=out.background_removed,
                 min=round(sim.CAR_STUCK_S / 60),
             )
+        )
+    if prio.on and not out.stopped:
+        # The same run without priority, for the time it saves the lines and costs the cross traffic.
+        base_dir = os.path.join(workdir, "without")
+        os.makedirs(base_dir, exist_ok=True)
+        base_sampler = junctions.Sampler(report_junctions, from_s, to_s)
+        base_lane = ""
+        if report_junctions:
+            base_lane = os.path.join(base_dir, "junctions.add.xml")
+            junctions.write_lane_data(
+                base_lane,
+                os.path.join(base_dir, "junctions_all.xml"),
+                os.path.join(base_dir, "junctions_bus.xml"),
+                from_s,
+                to_s,
+                [f"line{pl.index}" for pl in runnable],
+            )
+        base_files = {
+            "net": net_file,
+            "routes": routes,
+            "additional": ",".join(f for f in (additional, base_lane) if f),
+            "stops": os.path.join(base_dir, "stops.xml"),
+            "tripinfo": os.path.join(base_dir, "tripinfo.xml"),
+        }
+
+        def progress_without(t: float, until: float) -> None:
+            extra = {"period": period} if period > 1 else {}
+            step = {
+                "step": "simulating",
+                **extra,
+                "without_priority": True,
+                "t": t,
+                "begin": begin,
+                "end": until,
+            }
+            reporter.report(step, shown)
+
+        base = sim.run_sumo(
+            files=base_files,
+            plans=runnable,
+            begin=begin,
+            end=end,
+            step_s=step_s,
+            seed=seed,
+            report=progress_without,
+            should_stop=reporter.should_stop,
+            each_step=base_sampler.step if report_junctions else None,
+        )
+        if base.stopped:
+            return "stopped", None
+        base_stops = sim.read_stops(base_files["stops"])
+        without = [line_results(pl, by_index[pl.index], base_stops, base, from_s, to_s) for pl in runnable]
+        base_report = (
+            junctions.report(
+                report_junctions,
+                junctions.read_lane_data(os.path.join(base_dir, "junctions_all.xml")),
+                junctions.read_lane_data(os.path.join(base_dir, "junctions_bus.xml")),
+                base_sampler,
+                junctions.JunctionValues.of(scenario.get("junction_report")),
+            )
+            if report_junctions
+            else None
+        )
+        result["priority"] = priority.summary(
+            rules, result["lines"], without, result.get("junctions"), base_report, prio.stats(), net
         )
     replay = sim.pack_replay(runnable, out, stops, sizes=sim.vehicle_sizes(lines))
     return ("stopped" if out.stopped else "done"), replay
