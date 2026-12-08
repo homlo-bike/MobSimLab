@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Dogon matakin titi yana tafiya har zuwa {height} sama da ƙasa a tsawon {length} don haɗuwa da tasha a daidaice ko makunni a ƙarshensa (jurewa {tolerance}). Dole a sake daidaita titin a nan; matsar da tashar ko canza matakin.",
   "rail.terrain.street_track_below": "Dogon matakin titi yana tafiya har zuwa {height} ƙasa da ƙasa a tsawon {length} don haɗuwa da tasha a daidaice ko makunni a ƙarshensa (jurewa {tolerance}). Dole a sake daidaita titin a nan; matsar da tashar ko canza matakin.",
   "rail.terrain.track_climbs": "Dogon yana hawa a gangare har zuwa {gradient} a tsawon {length} (km {from}–{to}); mafi girma shine {max}. {why}",
+  "rail.terrain.design_steep": "Zanen da aka shigo da shi yana hawa ko sauka har {gradient} (km {at}); iyakar ita ce {max}.",
   "rail.terrain.track_falls": "Dogon yana sauka a gangare har zuwa {gradient} a tsawon {length} (km {from}–{to}); mafi girma shine {max}. {why}",
   "rail.track.clearance": "Dogayen hanyoyi biyu suna da nisa {distance} kawai; suna buƙatar aƙalla {needed} tsakanin tsakiyoyin dogo (alamar sarari).",
   "rail.track.joins_other_gauge": "{joins} Faɗin dogayen ya bambanta ({gauge} da {other_gauge} mm).",

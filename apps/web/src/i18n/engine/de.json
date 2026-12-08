@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Straßenbündiges Gleis liegt auf {length} bis zu {height} über dem Gelände, um die ebene Station oder Weiche an seinem Ende zu erreichen (Toleranz {tolerance}). Die Straße muss hier angepasst werden; verlegen Sie die Station oder ändern Sie die Ebene.",
   "rail.terrain.street_track_below": "Straßenbündiges Gleis liegt auf {length} bis zu {height} unter dem Gelände, um die ebene Station oder Weiche an seinem Ende zu erreichen (Toleranz {tolerance}). Die Straße muss hier angepasst werden; verlegen Sie die Station oder ändern Sie die Ebene.",
   "rail.terrain.track_climbs": "Das Gleis steigt auf {length} (km {from}–{to}) mit bis zu {gradient}; das Maximum ist {max}. {why}",
+  "rail.terrain.design_steep": "Der importierte Entwurf steigt oder fällt mit bis zu {gradient} (km {at}); das Maximum ist {max}.",
   "rail.terrain.track_falls": "Das Gleis fällt auf {length} (km {from}–{to}) mit bis zu {gradient}; das Maximum ist {max}. {why}",
   "rail.track.clearance": "Gleise zweier Trassen liegen nur {distance} auseinander; sie brauchen mindestens {needed} zwischen den Gleisachsen (Grenzzeichen).",
   "rail.track.joins_other_gauge": "{joins} Die Spurweiten unterscheiden sich ({gauge} und {other_gauge} mm).",

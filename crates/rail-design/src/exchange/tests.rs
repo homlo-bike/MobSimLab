@@ -29,6 +29,7 @@ fn track(id: u32, start: Anchor, end: Anchor, points: Vec<Pi>, ntracks: u8) -> T
         storage_role: None,
         renews_existing: false,
         single: Vec::new(),
+        design_profile: None,
     }
 }
 

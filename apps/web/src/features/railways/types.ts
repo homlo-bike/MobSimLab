@@ -127,6 +127,11 @@ export interface Track {
    * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).
    */
   single?: [number, number][];
+  /**
+   * Rail top heights fixed by an imported design (#291): points of intersection by chainage, with the length of the
+   * parabolic vertical curve on each; used instead of the profile worked out from the ground.
+   */
+  design_profile?: { length_m: number; pvis: { s_m: number; z_m: number; curve_m: number }[] } | null;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }

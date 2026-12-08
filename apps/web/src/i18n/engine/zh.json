@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "地面轨道为衔接其端部的平坡车站或道岔，在 {length} 范围内最多高出地面 {height}（容差 {tolerance}）。此处街道需要调整竖向标高；请移动车站或改变层面。",
   "rail.terrain.street_track_below": "地面轨道为衔接其端部的平坡车站或道岔，在 {length} 范围内最多低于地面 {height}（容差 {tolerance}）。此处街道需要调整竖向标高；请移动车站或改变层面。",
   "rail.terrain.track_climbs": "轨道在 {length} 范围内（km {from}–{to}）上坡坡度最高达 {gradient}；最大值为 {max}。{why}",
+  "rail.terrain.design_steep": "导入的设计坡度最大达 {gradient}（{at} 公里处）；上限为 {max}。",
   "rail.terrain.track_falls": "轨道在 {length} 范围内（km {from}–{to}）下坡坡度最高达 {gradient}；最大值为 {max}。{why}",
   "rail.track.clearance": "两条线形的轨道仅相距 {distance}；线间距至少需要 {needed}（警冲标）。",
   "rail.track.joins_other_gauge": "{joins}轨距不同（{gauge} 与 {other_gauge}毫米）。",

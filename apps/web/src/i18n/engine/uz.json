@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Koʻcha sathidagi yoʻl oxiridagi gorizontal stansiya yoki strelkaga ulanish uchun {length} davomida yerdan {height} gacha baland oʻtadi (ruxsat etilgan chetlanish {tolerance}). Bu yerda koʻchani qayta tekislash kerak; stansiyani koʻchiring yoki sathni oʻzgartiring.",
   "rail.terrain.street_track_below": "Koʻcha sathidagi yoʻl oxiridagi gorizontal stansiya yoki strelkaga ulanish uchun {length} davomida yerdan {height} gacha past oʻtadi (ruxsat etilgan chetlanish {tolerance}). Bu yerda koʻchani qayta tekislash kerak; stansiyani koʻchiring yoki sathni oʻzgartiring.",
   "rail.terrain.track_climbs": "Yoʻl {length} davomida (km {from}–{to}) {gradient} gacha koʻtariladi; eng katta qiymat {max}. {why}",
+  "rail.terrain.design_steep": "Import qilingan loyiha {gradient} gacha ko'tariladi yoki tushadi (km {at}); eng ko'pi {max}.",
   "rail.terrain.track_falls": "Yoʻl {length} davomida (km {from}–{to}) {gradient} gacha pasayadi; eng katta qiymat {max}. {why}",
   "rail.track.clearance": "Ikki trassa yoʻllari bir-biridan atigi {distance} uzoqlikda; yoʻl oʻqlari orasida kamida {needed} kerak (gabarit belgisi).",
   "rail.track.joins_other_gauge": "{joins} Yoʻl kengliklari farq qiladi ({gauge} va {other_gauge} mm).",

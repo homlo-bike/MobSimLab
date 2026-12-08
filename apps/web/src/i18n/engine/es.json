@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "La vía a nivel de calle queda hasta {height} por encima del terreno a lo largo de {length} para unirse a la estación horizontal o al desvío de su extremo (tolerancia {tolerance}). Aquí hay que rasantear la calle; mueve la estación o cambia el nivel.",
   "rail.terrain.street_track_below": "La vía a nivel de calle queda hasta {height} por debajo del terreno a lo largo de {length} para unirse a la estación horizontal o al desvío de su extremo (tolerancia {tolerance}). Aquí hay que rasantear la calle; mueve la estación o cambia el nivel.",
   "rail.terrain.track_climbs": "La vía sube con hasta {gradient} a lo largo de {length} (km {from}–{to}); el máximo es {max}. {why}",
+  "rail.terrain.design_steep": "El diseño importado sube o baja hasta {gradient} (km {at}); el máximo es {max}.",
   "rail.terrain.track_falls": "La vía baja con hasta {gradient} a lo largo de {length} (km {from}–{to}); el máximo es {max}. {why}",
   "rail.track.clearance": "Vías de dos trazados a solo {distance} entre sí; necesitan al menos {needed} de entreeje (piquete de libramiento).",
   "rail.track.joins_other_gauge": "{joins} Los anchos son distintos ({gauge} y {other_gauge} mm).",

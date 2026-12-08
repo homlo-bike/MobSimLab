@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Ojú irin ìpele òpópónà ga tó {height} lókè ilẹ̀ lórí {length} láti pàdé ibùdó tó tẹ́jú tàbí ìyípadà ojú irin ní òpin rẹ̀ (ìfaradà {tolerance}). A gbọ́dọ̀ tún ìtẹ́jú títì ṣe níbí; sún ibùdó náà tàbí yí ìpele padà.",
   "rail.terrain.street_track_below": "Ojú irin ìpele òpópónà jìn tó {height} nísàlẹ̀ ilẹ̀ lórí {length} láti pàdé ibùdó tó tẹ́jú tàbí ìyípadà ojú irin ní òpin rẹ̀ (ìfaradà {tolerance}). A gbọ́dọ̀ tún ìtẹ́jú títì ṣe níbí; sún ibùdó náà tàbí yí ìpele padà.",
   "rail.terrain.track_climbs": "Ojú irin náà ń gòkè ní tó {gradient} lórí {length} (km {from}–{to}); èyí tó ga jù ni {max}. {why}",
+  "rail.terrain.design_steep": "Àwòrán tí a gbé wọlé ń gòkè tàbí sọ̀kalẹ̀ dé {gradient} (km {at}); òpin ni {max}.",
   "rail.terrain.track_falls": "Ojú irin náà ń sọ̀kalẹ̀ ní tó {gradient} lórí {length} (km {from}–{to}); èyí tó ga jù ni {max}. {why}",
   "rail.track.clearance": "Àwọn ojú irin ti ìlà méjì jìnnà sí ara wọn ní {distance} nìkan; wọ́n nílò ó kéré tán {needed} láàrin àárín àwọn ojú irin (àmì ààlà ìkọjá).",
   "rail.track.joins_other_gauge": "{joins} Fífẹ̀ ojú irin yàtọ̀ ({gauge} àti {other_gauge} mm).",

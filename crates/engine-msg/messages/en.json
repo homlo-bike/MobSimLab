@@ -426,6 +426,7 @@
   "rail.terrain.street_track_above": "Street-level track runs up to {height} above the ground over {length} to meet the level station or switch at its end (tolerance {tolerance}). The street has to be regraded here; move the station or change the level.",
   "rail.terrain.street_track_below": "Street-level track runs up to {height} below the ground over {length} to meet the level station or switch at its end (tolerance {tolerance}). The street has to be regraded here; move the station or change the level.",
   "rail.terrain.track_climbs": "The track climbs at up to {gradient} over {length} (km {from}–{to}); the maximum is {max}. {why}",
+  "rail.terrain.design_steep": "The imported design climbs or falls at up to {gradient} (km {at}); the maximum is {max}.",
   "rail.terrain.track_falls": "The track falls at up to {gradient} over {length} (km {from}–{to}); the maximum is {max}. {why}",
   "rail.track.clearance": "Tracks of two alignments only {distance} apart; they need at least {needed} between track centres (clearance marker).",
   "rail.track.joins_other_gauge": "{joins} The gauges differ ({gauge} and {other_gauge} mm).",

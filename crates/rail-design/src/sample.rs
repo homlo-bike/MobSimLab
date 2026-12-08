@@ -46,6 +46,7 @@ fn track(id: u32, start: Anchor, end: Option<Anchor>, level: Level) -> Track {
         storage_role: None,
         renews_existing: false,
         single: Vec::new(),
+        design_profile: None,
     }
 }
 

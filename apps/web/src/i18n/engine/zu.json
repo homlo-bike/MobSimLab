@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Ujantshi wezinga lomgwaqo uhamba kuze kufike ku-{height} ngaphezu komhlaba ebangeni elingu-{length} ukuze uhlangane nesiteshi esisezingeni noma isishintshi ekugcineni kwawo (ukubekezelela {tolerance}). Umgwaqo kumele ulinganiswe kabusha lapha; hambisa isiteshi noma ushintshe izinga.",
   "rail.terrain.street_track_below": "Ujantshi wezinga lomgwaqo uhamba kuze kufike ku-{height} ngaphansi komhlaba ebangeni elingu-{length} ukuze uhlangane nesiteshi esisezingeni noma isishintshi ekugcineni kwawo (ukubekezelela {tolerance}). Umgwaqo kumele ulinganiswe kabusha lapha; hambisa isiteshi noma ushintshe izinga.",
   "rail.terrain.track_climbs": "Ujantshi ukhuphuka ngomthambeko ofinyelela ku-{gradient} ebangeni elingu-{length} (km {from}–{to}); okuphezulu ngu-{max}. {why}",
+  "rail.terrain.design_steep": "Idizayini engenisiwe ikhuphuka noma yehla kuze kufike ku-{gradient} (km {at}); okuphezulu ngu-{max}.",
   "rail.terrain.track_falls": "Ujantshi wehla ngomthambeko ofinyelela ku-{gradient} ebangeni elingu-{length} (km {from}–{to}); okuphezulu ngu-{max}. {why}",
   "rail.track.clearance": "Ujantshi wemizila emibili uqhelelene ngo-{distance} kuphela; udinga okungenani u-{needed} phakathi kwamaphakathi kajantshi (uphawu lwesikhala).",
   "rail.track.joins_other_gauge": "{joins} Ububanzi bukajantshi buyahluka ({gauge} no-{other_gauge} mm).",

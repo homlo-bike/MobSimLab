@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "ترتفع السكة على مستوى الشارع حتى {height} فوق الأرض على امتداد {length} للالتقاء بالمحطة المستوية أو المحوّل عند نهايتها (التسامح {tolerance}). يجب إعادة تسوية الشارع هنا؛ انقل المحطة أو غيّر المستوى.",
   "rail.terrain.street_track_below": "تنخفض السكة على مستوى الشارع حتى {height} تحت الأرض على امتداد {length} للالتقاء بالمحطة المستوية أو المحوّل عند نهايتها (التسامح {tolerance}). يجب إعادة تسوية الشارع هنا؛ انقل المحطة أو غيّر المستوى.",
   "rail.terrain.track_climbs": "تصعد السكة بانحدار يصل إلى {gradient} على امتداد {length} (km {from}–{to})؛ والحد الأقصى {max}. {why}",
+  "rail.terrain.design_steep": "يصعد التصميم المستورد أو يهبط بميل يصل إلى {gradient} (كم {at})؛ الحد الأقصى {max}.",
   "rail.terrain.track_falls": "تنحدر السكة بانحدار يصل إلى {gradient} على امتداد {length} (km {from}–{to})؛ والحد الأقصى {max}. {why}",
   "rail.track.clearance": "سكتا تخطيطين متباعدتان {distance} فقط؛ وتحتاجان إلى {needed} على الأقل بين محوري السكتين (علامة الخلوص).",
   "rail.track.joins_other_gauge": "{joins} عرضا السكة مختلفان ({gauge} و{other_gauge} مم).",

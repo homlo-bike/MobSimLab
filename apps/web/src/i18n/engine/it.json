@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Il binario a raso corre fino a {height} sopra il terreno per {length} per raccordarsi alla stazione in piano o al deviatoio alla sua estremità (tolleranza {tolerance}). Qui la strada va rimodellata; sposta la stazione o cambia il livello.",
   "rail.terrain.street_track_below": "Il binario a raso corre fino a {height} sotto il terreno per {length} per raccordarsi alla stazione in piano o al deviatoio alla sua estremità (tolleranza {tolerance}). Qui la strada va rimodellata; sposta la stazione o cambia il livello.",
   "rail.terrain.track_climbs": "Il binario sale con una pendenza fino a {gradient} per {length} (km {from}–{to}); il massimo è {max}. {why}",
+  "rail.terrain.design_steep": "Il progetto importato sale o scende fino a {gradient} (km {at}); il massimo è {max}.",
   "rail.terrain.track_falls": "Il binario scende con una pendenza fino a {gradient} per {length} (km {from}–{to}); il massimo è {max}. {why}",
   "rail.track.clearance": "Binari di due tracciati distanti solo {distance}; richiedono almeno {needed} di interasse (traversa limite).",
   "rail.track.joins_other_gauge": "{joins} Gli scartamenti sono diversi ({gauge} e {other_gauge} mm).",

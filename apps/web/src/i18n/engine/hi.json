@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "सड़क स्तर की पटरी अपने अंत के समतल स्टेशन या स्विच से मिलने के लिए {length} तक ज़मीन से {height} तक ऊपर चलती है (सहनशीलता {tolerance})। यहाँ सड़क को फिर से ढाल देनी होगी; स्टेशन हटाएँ या स्तर बदलें।",
   "rail.terrain.street_track_below": "सड़क स्तर की पटरी अपने अंत के समतल स्टेशन या स्विच से मिलने के लिए {length} तक ज़मीन से {height} तक नीचे चलती है (सहनशीलता {tolerance})। यहाँ सड़क को फिर से ढाल देनी होगी; स्टेशन हटाएँ या स्तर बदलें।",
   "rail.terrain.track_climbs": "पटरी {length} तक {gradient} तक की ढाल पर चढ़ती है (km {from}–{to}); अधिकतम {max} है। {why}",
+  "rail.terrain.design_steep": "आयातित डिज़ाइन {gradient} तक की ढलान से चढ़ता या उतरता है (किमी {at}); अधिकतम {max} है।",
   "rail.terrain.track_falls": "पटरी {length} तक {gradient} तक की ढाल पर उतरती है (km {from}–{to}); अधिकतम {max} है। {why}",
   "rail.track.clearance": "दो संरेखणों की पटरियाँ केवल {distance} दूर हैं; पटरी केंद्रों के बीच कम से कम {needed} चाहिए (क्लीयरेंस मार्कर)।",
   "rail.track.joins_other_gauge": "{joins} गेज अलग हैं ({gauge} और {other_gauge} मि॰मी॰)।",

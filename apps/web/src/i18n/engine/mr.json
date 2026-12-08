@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "रस्ता-पातळी रूळ त्याच्या टोकावरील समतल स्थानक किंवा स्विचला मिळण्यासाठी {length} मध्ये जमिनीपासून {height} पर्यंत वर जातो (सहनशीलता {tolerance}). येथे रस्त्याची पातळी बदलावी लागते; स्थानक हलवा किंवा पातळी बदला.",
   "rail.terrain.street_track_below": "रस्ता-पातळी रूळ त्याच्या टोकावरील समतल स्थानक किंवा स्विचला मिळण्यासाठी {length} मध्ये जमिनीखाली {height} पर्यंत जातो (सहनशीलता {tolerance}). येथे रस्त्याची पातळी बदलावी लागते; स्थानक हलवा किंवा पातळी बदला.",
   "rail.terrain.track_climbs": "रूळ {length} मध्ये {gradient} पर्यंत चढतो (km {from}–{to}); कमाल {max} आहे. {why}",
+  "rail.terrain.design_steep": "आयात केलेले डिझाइन {gradient} पर्यंतच्या उताराने चढते किंवा उतरते (किमी {at}); कमाल {max} आहे.",
   "rail.terrain.track_falls": "रूळ {length} मध्ये {gradient} पर्यंत उतरतो (km {from}–{to}); कमाल {max} आहे. {why}",
   "rail.track.clearance": "दोन संरेखनांचे रूळ फक्त {distance} अंतरावर आहेत; त्यांच्या केंद्रांमध्ये किमान {needed} लागतात (क्लिअरन्स खूण).",
   "rail.track.joins_other_gauge": "{joins} गेज वेगळे आहेत ({gauge} आणि {other_gauge} मिमी).",

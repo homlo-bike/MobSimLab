@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "በመንገድ ደረጃ ያለው ሐዲድ በመጨረሻው ያለውን የደረጃ ጣቢያ ወይም መቀየሪያ ለመገናኘት በ{length} ላይ ከመሬት እስከ {height} በላይ ይሄዳል (መቻቻል {tolerance})። መንገዱ እዚህ እንደገና መስተካከል አለበት፤ ጣቢያውን ያንቀሳቅሱ ወይም ደረጃውን ይቀይሩ።",
   "rail.terrain.street_track_below": "በመንገድ ደረጃ ያለው ሐዲድ በመጨረሻው ያለውን የደረጃ ጣቢያ ወይም መቀየሪያ ለመገናኘት በ{length} ላይ ከመሬት እስከ {height} በታች ይሄዳል (መቻቻል {tolerance})። መንገዱ እዚህ እንደገና መስተካከል አለበት፤ ጣቢያውን ያንቀሳቅሱ ወይም ደረጃውን ይቀይሩ።",
   "rail.terrain.track_climbs": "ሐዲዱ በ{length} ላይ እስከ {gradient} ይወጣል (ኪ.ሜ {from}–{to})፤ ከፍተኛው {max} ነው። {why}",
+  "rail.terrain.design_steep": "የገባው ንድፍ እስከ {gradient} ድረስ ይወጣል ወይም ይወርዳል (ኪሜ {at})፤ ከፍተኛው {max} ነው።",
   "rail.terrain.track_falls": "ሐዲዱ በ{length} ላይ እስከ {gradient} ይወርዳል (ኪ.ሜ {from}–{to})፤ ከፍተኛው {max} ነው። {why}",
   "rail.track.clearance": "የሁለት መስመር አቀማመጦች ሐዲዶች {distance} ብቻ ይራራቃሉ፤ በሐዲድ ማዕከሎች መካከል ቢያንስ {needed} ይፈልጋሉ (የክፍተት ምልክት)።",
   "rail.track.joins_other_gauge": "{joins} የሐዲድ ስፋቶቹ ይለያያሉ ({gauge} እና {other_gauge} ሚሜ)።",

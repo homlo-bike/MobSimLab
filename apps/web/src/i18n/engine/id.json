@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Rel sebidang jalan berada hingga {height} di atas tanah sepanjang {length} untuk bertemu stasiun datar atau wesel di ujungnya (toleransi {tolerance}). Jalan harus diratakan ulang di sini; pindahkan stasiun atau ubah level.",
   "rail.terrain.street_track_below": "Rel sebidang jalan berada hingga {height} di bawah tanah sepanjang {length} untuk bertemu stasiun datar atau wesel di ujungnya (toleransi {tolerance}). Jalan harus diratakan ulang di sini; pindahkan stasiun atau ubah level.",
   "rail.terrain.track_climbs": "Rel menanjak dengan kelandaian hingga {gradient} sepanjang {length} (km {from}–{to}); maksimumnya {max}. {why}",
+  "rail.terrain.design_steep": "Desain yang diimpor naik atau turun hingga {gradient} (km {at}); maksimumnya {max}.",
   "rail.terrain.track_falls": "Rel menurun dengan kelandaian hingga {gradient} sepanjang {length} (km {from}–{to}); maksimumnya {max}. {why}",
   "rail.track.clearance": "Rel dari dua alinyemen hanya berjarak {distance}; keduanya memerlukan setidaknya {needed} antarsumbu rel (patok batas ruang bebas).",
   "rail.track.joins_other_gauge": "{joins} Lebar sepurnya berbeda ({gauge} dan {other_gauge} mm).",

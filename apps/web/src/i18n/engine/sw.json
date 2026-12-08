@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Reli ya usawa wa barabara inapanda hadi {height} juu ya ardhi katika {length} ili kukutana na stesheni tambarare au swichi mwishoni mwake (uvumilivu {tolerance}). Mtaa unapaswa kusawazishwa upya hapa; sogeza stesheni au badilisha kiwango.",
   "rail.terrain.street_track_below": "Reli ya usawa wa barabara inashuka hadi {height} chini ya ardhi katika {length} ili kukutana na stesheni tambarare au swichi mwishoni mwake (uvumilivu {tolerance}). Mtaa unapaswa kusawazishwa upya hapa; sogeza stesheni au badilisha kiwango.",
   "rail.terrain.track_climbs": "Reli inapanda kwa mteremko hadi {gradient} katika {length} (km {from}–{to}); kiwango cha juu kabisa ni {max}. {why}",
+  "rail.terrain.design_steep": "Muundo ulioletwa unapanda au kushuka hadi {gradient} (km {at}); upeo ni {max}.",
   "rail.terrain.track_falls": "Reli inashuka kwa mteremko hadi {gradient} katika {length} (km {from}–{to}); kiwango cha juu kabisa ni {max}. {why}",
   "rail.track.clearance": "Reli za mipangilio miwili ziko umbali wa {distance} tu; zinahitaji angalau {needed} kati ya vitovu vya reli (alama ya nafasi).",
   "rail.track.joins_other_gauge": "{joins} Upana wa reli unatofautiana ({gauge} na {other_gauge} mm).",

@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Tor w poziomie ulicy biegnie do {height} nad terenem na odcinku {length}, by dojść do poziomej stacji lub rozjazdu na swoim końcu (tolerancja {tolerance}). Ulicę trzeba tu przeprofilować; przesuń stację lub zmień poziom.",
   "rail.terrain.street_track_below": "Tor w poziomie ulicy biegnie do {height} poniżej terenu na odcinku {length}, by dojść do poziomej stacji lub rozjazdu na swoim końcu (tolerancja {tolerance}). Ulicę trzeba tu przeprofilować; przesuń stację lub zmień poziom.",
   "rail.terrain.track_climbs": "Tor wznosi się z pochyleniem do {gradient} na odcinku {length} (km {from}–{to}); maksimum to {max}. {why}",
+  "rail.terrain.design_steep": "Zaimportowany projekt wznosi się lub opada do {gradient} (km {at}); maksimum to {max}.",
   "rail.terrain.track_falls": "Tor opada z pochyleniem do {gradient} na odcinku {length} (km {from}–{to}); maksimum to {max}. {why}",
   "rail.track.clearance": "Tory dwóch tras są oddalone tylko o {distance}; potrzebują co najmniej {needed} między osiami torów (wskaźnik ukresu).",
   "rail.track.joins_other_gauge": "{joins} Rozstawy szyn się różnią ({gauge} i {other_gauge} mm).",

@@ -553,6 +553,7 @@
   "rail.terrain.street_track_above": "Spoor op straatniveau ligt over {length} tot {height} boven het terrein om aan te sluiten op het vlakke station of wissel aan het einde (tolerantie {tolerance}). De straat moet hier opnieuw worden geprofileerd; verplaats het station of wijzig het niveau.",
   "rail.terrain.street_track_below": "Spoor op straatniveau ligt over {length} tot {height} onder het terrein om aan te sluiten op het vlakke station of wissel aan het einde (tolerantie {tolerance}). De straat moet hier opnieuw worden geprofileerd; verplaats het station of wijzig het niveau.",
   "rail.terrain.track_climbs": "Het spoor stijgt met maximaal {gradient} over {length} (km {from}–{to}); het maximum is {max}. {why}",
+  "rail.terrain.design_steep": "Het geïmporteerde ontwerp stijgt of daalt met tot {gradient} (km {at}); het maximum is {max}.",
   "rail.terrain.track_falls": "Het spoor daalt met maximaal {gradient} over {length} (km {from}–{to}); het maximum is {max}. {why}",
   "rail.track.clearance": "Sporen van twee tracés liggen maar {distance} uit elkaar; ze hebben minstens {needed} tussen de sporen hart op hart nodig (vrijbaken).",
   "rail.track.joins_other_gauge": "{joins} De spoorwijdtes verschillen ({gauge} en {other_gauge} mm).",
