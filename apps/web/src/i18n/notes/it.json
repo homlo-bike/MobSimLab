@@ -345,7 +345,9 @@
     "7cec7f07": "costo di costruzione: acquisto di terreni e immobili",
     "812b3bb1": "Risultati: spostamenti serviti male dal trasporto pubblico",
     "cdd1449a": "suggerimenti di linee",
-    "292f4b43": "simulazione stradale: attraversamenti con precedenza"
+    "292f4b43": "simulazione stradale: attraversamenti con precedenza",
+    "29dab964": "assegnazione TPL: affollamento",
+    "08129c5c": "test del sistema: linee stradali che si incontrano alle fermate condivise"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Varchi porta di un veicolo BRT, contati su allestimenti tipici, non presi da una tabella di fonte: un autobus BRT snodato da 18 m con quattro o cinque porte doppie ne ha da 8 a 10 (circa 45–55 ogni 100 m).",
     "a3f17a59": "Varchi porta di un autobus interurbano, contati su allestimenti tipici, non presi da una tabella di fonte: una o due porte singole su un pullman da 12 m danno 1 o 2 (circa 8–17 ogni 100 m).",
     "186a5c8f": "TCQSM, capitolo 6: salire su un autobus con il biglietto pagato prima della salita richiede circa 2,25–2,75 s per passeggero e varco porta. La simulazione stradale lo usa per le linee stradali con pagamento fuori dal veicolo.",
-    "47d931eb": "TCQSM, capitolo 6: salire dalla porta anteriore pagando l'autista o convalidando un biglietto richiede circa 3–4,5 s per passeggero, secondo il mezzo di pagamento. La simulazione stradale lo usa per le linee stradali con pagamento a bordo."
+    "47d931eb": "TCQSM, capitolo 6: salire dalla porta anteriore pagando l'autista o convalidando un biglietto richiede circa 3–4,5 s per passeggero, secondo il mezzo di pagamento. La simulazione stradale lo usa per le linee stradali con pagamento a bordo.",
+    "0d28cc0c": "Il coefficiente di carico è passeggeri su posti (seduti e in piedi). L’affollamento pesa quando quasi tutti i sedili sono occupati, da un terzo a metà dei posti su bus e metro.",
+    "11dc3649": "La rassegna di Wardman e Whelan stima un minuto in piedi pari a circa 1,5–2 minuti senza affollamento. Il peso cresce in linea retta da 1 al coefficiente iniziale fino a questo valore con coefficiente 1.",
+    "575cd455": "Oltre un coefficiente di 1 i passeggeri restano a terra invece di stringersi; il peso si ferma qui e una linea sovraccarica porta ancora chi non ha alternative.",
+    "207c6728": "Ogni ciclo pesa ogni tratta per il suo affollamento e riassegna; i carichi sono la media dei cicli, che si stabilizzano in pochi. 0 assegna una volta senza affollamento.",
+    "e830cdc5": "Uno stallo è lo spazio lungo il marciapiede dove un autobus carica i passeggeri (TCQSM, capitolo 6). Quasi tutte le fermate ne hanno uno; le fermate condivise affollate spesso due o tre. Vale il numero proprio della fermata nello strumento delle linee stradali."
   }
 }

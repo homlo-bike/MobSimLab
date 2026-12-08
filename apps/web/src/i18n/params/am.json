@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "አውቶቡስ ከሁሉም አቅጣጫ ቁም ባለበት መገናኛ የሚጠበቀው የመቆያ ጊዜ",
     "street.junction_wait_zebra_s": "እግረኞች ቅድሚያ ባላቸው መሻገሪያ ፊት ፍጥነት ሲቀንስ አውቶቡስ የሚያጣው ጊዜ",
     "street.zebra_person_hold_s": "በመሻገሪያ ላይ ያለ አንድ ሰው አውቶቡስን ለምን ያህል ጊዜ ያቆማል",
-    "street.mixed_traffic_signal_share": "በዋና መንገድ ትራፊክ ውስጥ ካለው መዘግየት በመብራት ላይ መጠበቅ የሆነው ድርሻ"
+    "street.mixed_traffic_signal_share": "በዋና መንገድ ትራፊክ ውስጥ ካለው መዘግየት በመብራት ላይ መጠበቅ የሆነው ድርሻ",
+    "demand.transit.crowding.start_load_factor": "የሕዝብ ትራንስፖርት ድልድል፦ መጨናነቅ በጉዞ ላይ መክበድ የሚጀምርበት የጭነት መጠን",
+    "demand.transit.crowding.full_multiplier": "የሕዝብ ትራንስፖርት ድልድል፦ ሁሉም ቦታ ሲሞላ በተሽከርካሪ ውስጥ የአንድ ደቂቃ ክብደት",
+    "demand.transit.crowding.max_multiplier": "የሕዝብ ትራንስፖርት ድልድል፦ ከአቅም በላይ በተጫነ ተሽከርካሪ የአንድ ደቂቃ ከፍተኛ ክብደት",
+    "demand.transit.crowding.rounds": "የሕዝብ ትራንስፖርት ድልድል፦ መጨናነቅን ያካተቱ የድልድል ዙሮች (0 ምንም)",
+    "street.stop_loading_areas": "እሴት ያልተሰጠው የአውቶቡስ ፌርማታ የመጫኛ ቦታዎች (በአንድ ጊዜ የሚጭኑ አውቶቡሶች)"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

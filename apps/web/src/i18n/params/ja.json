@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "全方向一時停止の交差点でのバスの予想待ち時間",
     "street.junction_wait_zebra_s": "歩行者優先の横断歩道の手前で減速してバスが失う時間",
     "street.zebra_person_hold_s": "横断歩道上の1人がバスを止める時間",
-    "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合"
+    "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合",
+    "demand.transit.crowding.start_load_factor": "公共交通配分：混雑が乗車に効き始める乗車率",
+    "demand.transit.crowding.full_multiplier": "公共交通配分：満員時の車内1分の重み",
+    "demand.transit.crowding.max_multiplier": "公共交通配分：定員超過の車両での車内1分の最大の重み",
+    "demand.transit.crowding.rounds": "公共交通配分：混雑を考慮した配分の回数（0で考慮しない）",
+    "street.stop_loading_areas": "値を指定していないバス停留所の乗降場所（同時に乗降できるバスの台数）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

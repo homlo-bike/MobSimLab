@@ -345,7 +345,9 @@
     "7cec7f07": "kuɗin gini: sayen ƙasa da kadarori",
     "812b3bb1": "Sakamako: tafiye-tafiyen da sufurin jama'a ke yi wa mummunan sabis",
     "cdd1449a": "shawarwarin hanyoyi",
-    "292f4b43": "kwaikwayon hanya: mashigai masu fifiko"
+    "292f4b43": "kwaikwayon hanya: mashigai masu fifiko",
+    "29dab964": "rarraba sufurin jama'a: cunkoso",
+    "08129c5c": "gwajin tsari: layukan titi suna haɗuwa a tashoshin da aka raba"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Kwararar ƙofa ta motar BRT, an ƙirga daga tsare-tsaren da aka saba, ba daga teburin tushe ba: bas ɗin BRT mai haɗi mai tsawon 18 m mai ƙofofi huɗu ko biyar masu fuska biyu tana da 8 zuwa 10 (kusan 45 zuwa 55 a kowace 100 m).",
     "a3f17a59": "Kwararar ƙofa ta bas tsakanin birane, an ƙirga daga tsare-tsaren da aka saba, ba daga teburin tushe ba: ƙofa guda ɗaya ko biyu a kan bas mai tsawon 12 m suna ba da 1 ko 2 (kusan 8 zuwa 17 a kowace 100 m).",
     "186a5c8f": "TCQSM babi na 6: hawa bas da aka biya kuɗin mota kafin hawa yana ɗaukar kusan 2.25–2.75 s ga kowane fasinja a kowace kwararar ƙofa. Kwaikwayon hanya yana amfani da shi ga layukan titi masu karɓar kuɗi a wajen mota.",
-    "47d931eb": "TCQSM babi na 6: hawa ta ƙofar gaba yayin biyan direba ko tabbatar da tikiti yana ɗaukar kusan 3–4.5 s ga kowane fasinja, gwargwadon yadda ake biya. Kwaikwayon hanya yana amfani da shi ga layukan titi masu karɓar kuɗi a cikin mota."
+    "47d931eb": "TCQSM babi na 6: hawa ta ƙofar gaba yayin biyan direba ko tabbatar da tikiti yana ɗaukar kusan 3–4.5 s ga kowane fasinja, gwargwadon yadda ake biya. Kwaikwayon hanya yana amfani da shi ga layukan titi masu karɓar kuɗi a cikin mota.",
+    "0d28cc0c": "Matsayin cika shi ne fasinjoji a raba da wurare (zama da tsaye). Cunkoso yana damuwa idan yawancin kujeru sun cika, kusan sulusi zuwa rabin wurare a bas da metro.",
+    "11dc3649": "Binciken Wardman da Whelan ya ɗauki minti ɗaya a tsaye kamar minti 1.5 zuwa 2 ba tare da cunkoso ba. Nauyi yana hawa kai tsaye daga 1 a matsayin farko zuwa wannan ƙima a matsayin cika 1.",
+    "575cd455": "Sama da matsayin cika 1 fasinjoji suna tsayawa maimakon matsewa, don haka nauyi yana tsayawa a nan kuma layin da ya cika yana ci gaba da ɗaukar waɗanda ba su da wata hanya.",
+    "207c6728": "Kowane zagaye yana auna kowane sashe da cunkosonsa kuma ya sake rarrabawa; nauyin kaya matsakaicin zagaye ne kuma yana daidaita bayan 'yan kaɗan. 0 yana rarrabawa sau ɗaya ba tare da cunkoso ba.",
+    "e830cdc5": "Wurin ɗauka shi ne gefen hanya inda bas ɗaya ke ɗaukar fasinjoji (TCQSM babi na 6). Yawancin tashoshi suna da ɗaya, tashoshin da aka raba masu yawan jama'a sau da yawa biyu ko uku. Lambar tasha da kanta a kayan aikin layin titi ce ke aiki."
   }
 }

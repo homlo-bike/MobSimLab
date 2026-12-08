@@ -1762,4 +1762,26 @@ export const editorsBn = {
   "suggest.notRouted":
     "{name}: রাস্তায় পুরো পথ পাওয়া যায়নি। লাইনটি খুলুন এবং এর লাল স্টপগুলো বাস চলতে পারে এমন রাস্তায় সরান।",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand": "চাহিদা মডেলের রান থেকে প্রতিটি অংশে যাত্রী, লাইন বদল ও ভিড়সহ।",
+  "capacity.loads.sections": "প্রতিটি অংশের লোড ফ্যাক্টর, {time}",
+  "capacity.loads.section": "অংশ",
+  "capacity.loads.perTrip": "প্রতি যানে যাত্রী",
+  "capacity.loads.factor": "লোড ফ্যাক্টর",
+  "capacity.stops.title": "স্টপে বাস",
+  "capacity.stops.queued":
+    "{total}টির মধ্যে {n}টি স্টপে বাস খালি লোডিং জায়গার জন্য স্টপের পেছনে অপেক্ষা করে।",
+  "capacity.stops.none": "কোনো বাস লোডিং জায়গার জন্য অপেক্ষা করে না: প্রতিটি স্টপে আসা বাসের জায়গা আছে।",
+  "capacity.stops.table": "প্রতিটি স্টপে সারি",
+  "capacity.stops.stop": "স্টপ ও লাইন",
+  "capacity.stops.areas": "লোডিং জায়গা",
+  "capacity.stops.perHour": "ঘণ্টায় বাস",
+  "capacity.stops.share": "অপেক্ষারত বাস",
+  "capacity.stops.wait": "অপেক্ষা, মিনিট (গড়, সবচেয়ে দীর্ঘ)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "দীর্ঘতম সারি",
+  "street.loadingAreas": "লোডিং জায়গা",
+  "street.loadingAreasHelp":
+    "এই স্টপে একসাথে যাত্রী তুলতে পারে এমন বাসের সংখ্যা। খালি: লাইব্রেরির মান। লাইনগুলো স্টপ ভাগ করলে সবচেয়ে বড় সংখ্যা ধরা হয়।",
+  "capacity.street.together":
+    "সব রাস্তার লাইন একসাথে চলেছে: ভিন্ন লাইনের বাস ভাগ করা স্টপে মেলে এবং সব লোডিং জায়গা ভর্তি থাকলে সারিতে দাঁড়ায়।",
 } satisfies EditorMessages;

@@ -345,7 +345,9 @@
     "7cec7f07": "izindleko zokwakha: ukuthenga umhlaba nempahla",
     "812b3bb1": "Imiphumela: uhambo izithuthi zomphakathi eziluphatha kabi",
     "cdd1449a": "iziphakamiso zemizila",
-    "292f4b43": "ukulingisa komgwaqo: izindawo zokuwela ezinokuqala"
+    "292f4b43": "ukulingisa komgwaqo: izindawo zokuwela ezinokuqala",
+    "29dab964": "ukwabiwa kwezokuthutha zomphakathi: isixuku",
+    "08129c5c": "ukuhlolwa kohlelo: imigqa yemigwaqo ihlangana eziteshini ezabelwanayo"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Ukugeleza komnyango kwemoto ye-BRT, kubalwe ezakhiweni ezijwayelekile, hhayi ethebuleni lomthombo: ibhasi le-BRT elixhunyiwe lika-18 m elineminyango emine noma emihlanu ephindiwe linama-8 kuya kwayi-10 (cishe angama-45 kuya kwangama-55 kumamitha ayi-100).",
     "a3f17a59": "Ukugeleza komnyango kwebhasi eliphakathi kwamadolobha, kubalwe ezakhiweni ezijwayelekile, hhayi ethebuleni lomthombo: umnyango owodwa noma emibili ejwayelekile ebhasini lika-12 m inika u-1 noma u-2 (cishe angama-8 kuya kwangu-17 kumamitha ayi-100).",
     "186a5c8f": "TCQSM isahluko 6: ukugibela ibhasi imali yokugibela isikhokhiwe ngaphambi kokugibela kuthatha cishe u-2.25–2.75 s umgibeli ngamunye ngokugeleza komnyango ngakunye. Ukulingisa komgwaqo kukusebenzisela imizila yomgwaqo eqoqa imali ngaphandle kwemoto.",
-    "47d931eb": "TCQSM isahluko 6: ukugibela ngomnyango wangaphambili ukhokhela umshayeli noma uqinisekisa ithikithi kuthatha cishe u-3–4.5 s umgibeli ngamunye, kuya ngokuthi bakhokha kanjani. Ukulingisa komgwaqo kukusebenzisela imizila yomgwaqo eqoqa imali ngaphakathi kwemoto."
+    "47d931eb": "TCQSM isahluko 6: ukugibela ngomnyango wangaphambili ukhokhela umshayeli noma uqinisekisa ithikithi kuthatha cishe u-3–4.5 s umgibeli ngamunye, kuya ngokuthi bakhokha kanjani. Ukulingisa komgwaqo kukusebenzisela imizila yomgwaqo eqoqa imali ngaphakathi kwemoto.",
+    "0d28cc0c": "Izinga lomthwalo ngabagibeli behlukaniswe ngezindawo (zokuhlala nezokuma). Isixuku siqala ukuphazamisa lapho izihlalo eziningi zigcwele, cishe ingxenye yesithathu kuya kwengxenye yezindawo emabhasini nase-metro.",
+    "11dc3649": "Ukubuyekeza kuka-Wardman no-Whelan kubala umzuzu wokuma njengemizuzu engu-1.5 kuya ku-2 ngaphandle kwesixuku. Isisindo sikhuphuka ngomugqa oqondile sisuka ku-1 ezingeni lokuqala siye kuleli nani lapho izinga lomthwalo lingu-1.",
+    "575cd455": "Ngaphezu kwezinga lomthwalo elingu-1 abagibeli basala kunokuba bacindezelane, ngakho isisindo sima lapha futhi umugqa ogcwele usathwala labo abangenayo enye indlela.",
+    "207c6728": "Umjikelezo ngamunye ukala ingxenye ngayinye ngesixuku sayo bese wabela kabusha; imithwalo iyisilinganiso semijikelezo futhi izinza ngemva kwemibalwa. U-0 wabela kanye ngaphandle kwesixuku.",
+    "e830cdc5": "Indawo yokulayisha iyindawo yasemaphethelweni lapho ibhasi elilodwa lilayisha khona abagibeli (TCQSM isahluko 6). Iziteshi eziningi zinenye, eziteshini ezabelwanayo ezimatasa kuvame ukuba nezimbili noma ezintathu. Inombolo yesiteshi uqobo ethuluzini lemigqa yemigwaqo iyona ehamba phambili."
   }
 }

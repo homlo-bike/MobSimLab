@@ -1798,4 +1798,27 @@ export const editorsPt = {
   "suggest.notRouted":
     "{name}: não foi encontrado um percurso completo pelas ruas. Abra a linha e mova as paragens vermelhas para ruas que o autocarro possa usar.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Passageiros por trecho a partir da execução do modelo de demanda, com transbordos entre linhas e lotação.",
+  "capacity.loads.sections": "Taxa de ocupação por trecho, {time}",
+  "capacity.loads.section": "Trecho",
+  "capacity.loads.perTrip": "Passageiros por veículo",
+  "capacity.loads.factor": "Taxa de ocupação",
+  "capacity.stops.title": "Ônibus nas paradas",
+  "capacity.stops.queued":
+    "Em {n} de {total} paradas, ônibus esperam atrás da parada por uma vaga de embarque livre.",
+  "capacity.stops.none": "Nenhum ônibus espera vaga: cada parada tem espaço para os ônibus que param nela.",
+  "capacity.stops.table": "Filas em cada parada",
+  "capacity.stops.stop": "Parada e linhas",
+  "capacity.stops.areas": "Vagas de embarque",
+  "capacity.stops.perHour": "Ônibus por hora",
+  "capacity.stops.share": "Ônibus que esperam",
+  "capacity.stops.wait": "Espera, min (média, a mais longa)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Maior fila",
+  "street.loadingAreas": "Vagas de embarque",
+  "street.loadingAreasHelp":
+    "Ônibus que podem embarcar passageiros nesta parada ao mesmo tempo. Vazio: o valor da biblioteca. Onde linhas compartilham a parada, vale o maior número.",
+  "capacity.street.together":
+    "Todas as linhas de rua rodaram juntas: ônibus de linhas diferentes se encontram nas paradas compartilhadas e fazem fila quando todas as vagas estão ocupadas.",
 } satisfies EditorMessages;

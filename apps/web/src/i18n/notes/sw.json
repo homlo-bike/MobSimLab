@@ -345,7 +345,9 @@
     "7cec7f07": "gharama ya ujenzi: ununuzi wa ardhi na mali",
     "812b3bb1": "Matokeo: safari ambazo usafiri wa umma unazihudumia vibaya",
     "cdd1449a": "mapendekezo ya njia",
-    "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele"
+    "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele",
+    "29dab964": "ugawaji wa usafiri wa umma: msongamano",
+    "08129c5c": "jaribio la mfumo: njia za barabarani hukutana kwenye vituo vya pamoja"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Mikondo ya mlango ya gari la BRT, imehesabiwa kutoka mipangilio ya kawaida, si kutoka jedwali la chanzo: basi la BRT lenye viungo la m 18 lenye milango minne au mitano ya pande mbili lina 8 hadi 10 (takriban 45 hadi 55 kwa kila m 100).",
     "a3f17a59": "Mikondo ya mlango ya basi la kati ya miji, imehesabiwa kutoka mipangilio ya kawaida, si kutoka jedwali la chanzo: mlango mmoja au miwili ya kawaida kwenye basi la m 12 hutoa 1 au 2 (takriban 8 hadi 17 kwa kila m 100).",
     "186a5c8f": "TCQSM sura ya 6: kupanda basi ambalo nauli yake imelipwa kabla ya kupanda huchukua takriban s 2.25–2.75 kwa kila abiria katika kila mkondo wa mlango. Uigaji wa barabara huitumia kwa njia za barabara zinazokusanya nauli nje ya gari.",
-    "47d931eb": "TCQSM sura ya 6: kupanda kupitia mlango wa mbele huku ukimlipa dereva au kuthibitisha tiketi huchukua takriban s 3–4.5 kwa kila abiria, kulingana na njia ya kulipa. Uigaji wa barabara huitumia kwa njia za barabara zinazokusanya nauli ndani ya gari."
+    "47d931eb": "TCQSM sura ya 6: kupanda kupitia mlango wa mbele huku ukimlipa dereva au kuthibitisha tiketi huchukua takriban s 3–4.5 kwa kila abiria, kulingana na njia ya kulipa. Uigaji wa barabara huitumia kwa njia za barabara zinazokusanya nauli ndani ya gari.",
+    "0d28cc0c": "Kiwango cha mzigo ni abiria kugawanywa kwa nafasi (za kukaa na kusimama). Msongamano huanza kusumbua viti vingi vikijaa, karibu theluthi hadi nusu ya nafasi kwenye basi na metro.",
+    "11dc3649": "Mapitio ya Wardman na Whelan yanahesabu dakika moja ya kusimama kama dakika 1.5 hadi 2 bila msongamano. Uzito hupanda kwa mstari ulionyooka kutoka 1 kwenye kiwango cha kuanzia hadi thamani hii kiwango kikiwa 1.",
+    "575cd455": "Juu ya kiwango cha mzigo 1 abiria hubaki badala ya kubanana, hivyo uzito husimama hapa na njia iliyojaa bado hubeba wasio na njia nyingine.",
+    "207c6728": "Kila mzunguko hupima kila sehemu kwa msongamano wake na kugawa upya; mizigo ni wastani wa mizunguko na hutulia baada ya michache. 0 hugawa mara moja bila msongamano.",
+    "e830cdc5": "Nafasi ya kupakia ni eneo la ukingo ambapo basi moja hupakia abiria (TCQSM sura ya 6). Vituo vingi vina moja, vituo vya pamoja vyenye shughuli nyingi mara nyingi mbili au tatu. Idadi ya kituo yenyewe katika zana ya njia za barabarani ndiyo hutumika."
   }
 }

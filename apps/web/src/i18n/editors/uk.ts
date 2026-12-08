@@ -1852,4 +1852,26 @@ export const editorsUk = {
   "suggest.notRouted":
     "{name}: повного маршруту вулицями не знайдено. Відкрийте лінію й перенесіть її червоні зупинки на вулиці, якими може їхати автобус.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Пасажири на перегонах за розрахунком моделі попиту, з пересадками між лініями та тиснявою.",
+  "capacity.loads.sections": "Наповненість за перегонами, {time}",
+  "capacity.loads.section": "Перегін",
+  "capacity.loads.perTrip": "Пасажирів на машину",
+  "capacity.loads.factor": "Наповненість",
+  "capacity.stops.title": "Автобуси на зупинках",
+  "capacity.stops.queued": "На {n} з {total} зупинок автобуси чекають за зупинкою на вільне місце посадки.",
+  "capacity.stops.none": "Жоден автобус не чекає місця посадки: кожна зупинка має місце для автобусів.",
+  "capacity.stops.table": "Черги на кожній зупинці",
+  "capacity.stops.stop": "Зупинка й лінії",
+  "capacity.stops.areas": "Місця посадки",
+  "capacity.stops.perHour": "Автобусів за годину",
+  "capacity.stops.share": "Автобуси, що чекають",
+  "capacity.stops.wait": "Очікування, хв (середнє, найдовше)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Найдовша черга",
+  "street.loadingAreas": "Місця посадки",
+  "street.loadingAreasHelp":
+    "Скільки автобусів можуть одночасно брати пасажирів на цій зупинці. Порожньо: значення з бібліотеки. Якщо зупинку ділять лінії, рахується найбільше число.",
+  "capacity.street.together":
+    "Усі вуличні лінії їхали разом: автобуси різних ліній зустрічаються на спільних зупинках і стоять у черзі, коли всі місця посадки зайняті.",
 } satisfies EditorMessages;

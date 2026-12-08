@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "公交车在全向停车路口的预期等待时间",
     "street.junction_wait_zebra_s": "公交车在行人优先的斑马线前减速所损失的时间",
     "street.zebra_person_hold_s": "斑马线上一个人让公交车停多久",
-    "street.mixed_traffic_signal_share": "主干道交通延误中属于红绿灯等待的比例"
+    "street.mixed_traffic_signal_share": "主干道交通延误中属于红绿灯等待的比例",
+    "demand.transit.crowding.start_load_factor": "公共交通分配：拥挤开始影响出行的满载率",
+    "demand.transit.crowding.full_multiplier": "公共交通分配：座位和站位全部占满时车内一分钟的权重",
+    "demand.transit.crowding.max_multiplier": "公共交通分配：超载车辆中车内一分钟的最高权重",
+    "demand.transit.crowding.rounds": "公共交通分配：考虑拥挤的分配轮数（0 为不考虑）",
+    "street.stop_loading_areas": "未单独设置的公交车站停靠位（可同时上下客的车辆数）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

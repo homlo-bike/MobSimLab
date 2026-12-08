@@ -1763,4 +1763,27 @@ export const editorsTr = {
   "suggest.notRouted":
     "{name}: sokaklarda tam bir güzergâh bulunamadı. Hattı açıp kırmızı duraklarını otobüsün kullanabileceği sokaklara taşıyın.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Hat arası aktarmalar ve kalabalık dahil, talep modeli çalışmasından her kesimdeki yolcular.",
+  "capacity.loads.sections": "Kesim başına doluluk oranı, {time}",
+  "capacity.loads.section": "Kesim",
+  "capacity.loads.perTrip": "Araç başına yolcu",
+  "capacity.loads.factor": "Doluluk oranı",
+  "capacity.stops.title": "Duraklardaki otobüsler",
+  "capacity.stops.queued":
+    "{total} duraktan {n} tanesinde otobüsler boş bir yükleme yeri için durağın arkasında bekliyor.",
+  "capacity.stops.none": "Hiçbir otobüs yükleme yeri beklemiyor: her durakta uğrayan otobüslere yer var.",
+  "capacity.stops.table": "Her duraktaki kuyruklar",
+  "capacity.stops.stop": "Durak ve hatlar",
+  "capacity.stops.areas": "Yükleme yerleri",
+  "capacity.stops.perHour": "Saatte otobüs",
+  "capacity.stops.share": "Bekleyen otobüsler",
+  "capacity.stops.wait": "Bekleme, dk (ortalama, en uzun)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "En uzun kuyruk",
+  "street.loadingAreas": "Yükleme yerleri",
+  "street.loadingAreasHelp":
+    "Bu durakta aynı anda yolcu alabilen otobüs sayısı. Boş: kütüphanedeki değer. Hatlar durağı paylaşıyorsa en büyük sayı geçerlidir.",
+  "capacity.street.together":
+    "Tüm cadde hatları birlikte çalıştı: farklı hatların otobüsleri ortak duraklarda karşılaşır ve tüm yükleme yerleri doluyken kuyruğa girer.",
 } satisfies EditorMessages;

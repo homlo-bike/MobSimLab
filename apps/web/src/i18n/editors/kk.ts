@@ -1790,4 +1790,28 @@ export const editorsKk = {
   "suggest.notRouted":
     "{name}: көшелерде толық бағыт табылмады. Бағытты ашып, қызыл аялдамаларын автобус жүре алатын көшелерге жылжытыңыз.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Сұраныс моделінің есебі бойынша әр аралықтағы жолаушылар, желілер арасындағы ауысу мен тығыздықты қоса.",
+  "capacity.loads.sections": "Аралықтар бойынша толуы, {time}",
+  "capacity.loads.section": "Аралық",
+  "capacity.loads.perTrip": "Бір көлікке жолаушы",
+  "capacity.loads.factor": "Толуы",
+  "capacity.stops.title": "Аялдамалардағы автобустар",
+  "capacity.stops.queued":
+    "{total} аялдаманың {n}-інде автобустар бос отырғызу орнын аялдаманың артында күтеді.",
+  "capacity.stops.none":
+    "Ешбір автобус отырғызу орнын күтпейді: әр аялдамада тоқтайтын автобустарға орын бар.",
+  "capacity.stops.table": "Әр аялдамадағы кезектер",
+  "capacity.stops.stop": "Аялдама және желілер",
+  "capacity.stops.areas": "Отырғызу орындары",
+  "capacity.stops.perHour": "Сағатына автобус",
+  "capacity.stops.share": "Күтетін автобустар",
+  "capacity.stops.wait": "Күту, мин (орташа, ең ұзақ)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Ең ұзын кезек",
+  "street.loadingAreas": "Отырғызу орындары",
+  "street.loadingAreasHelp":
+    "Осы аялдамада бір уақытта жолаушы отырғыза алатын автобустар саны. Бос: кітапхана мәні. Желілер аялдаманы бөліссе, ең үлкен сан алынады.",
+  "capacity.street.together":
+    "Барлық көше желілері бірге жүрді: әртүрлі желілердің автобустары ортақ аялдамаларда кездесіп, барлық отырғызу орындары бос болмаса кезекке тұрады.",
 } satisfies EditorMessages;

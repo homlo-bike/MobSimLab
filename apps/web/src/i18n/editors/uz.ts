@@ -1807,4 +1807,28 @@ export const editorsUz = {
   "suggest.notRouted":
     "{name}: ko'chalarda to'liq yo'l topilmadi. Yo'nalishni oching va qizil bekatlarini avtobus yura oladigan ko'chalarga suring.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Talab modeli hisobidan har bir oraliqdagi yo‘lovchilar, yo‘nalishlar orasidagi almashuv va tiqilinch bilan.",
+  "capacity.loads.sections": "Oraliqlar bo‘yicha to‘lish darajasi, {time}",
+  "capacity.loads.section": "Oraliq",
+  "capacity.loads.perTrip": "Bir transportga yo‘lovchi",
+  "capacity.loads.factor": "To‘lish darajasi",
+  "capacity.stops.title": "Bekatlardagi avtobuslar",
+  "capacity.stops.queued":
+    "{total} bekatdan {n} tasida avtobuslar bo‘sh chiqish-tushish joyini bekat orqasida kutadi.",
+  "capacity.stops.none":
+    "Hech bir avtobus chiqish-tushish joyini kutmaydi: har bir bekatda to‘xtaydigan avtobuslar uchun joy bor.",
+  "capacity.stops.table": "Har bir bekatdagi navbatlar",
+  "capacity.stops.stop": "Bekat va yo‘nalishlar",
+  "capacity.stops.areas": "Chiqish-tushish joylari",
+  "capacity.stops.perHour": "Soatiga avtobus",
+  "capacity.stops.share": "Kutayotgan avtobuslar",
+  "capacity.stops.wait": "Kutish, daq (o‘rtacha, eng uzun)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Eng uzun navbat",
+  "street.loadingAreas": "Chiqish-tushish joylari",
+  "street.loadingAreasHelp":
+    "Bu bekatda bir vaqtda yo‘lovchi oladigan avtobuslar soni. Bo‘sh: kutubxona qiymati. Yo‘nalishlar bekatni bo‘lishsa, eng katta son olinadi.",
+  "capacity.street.together":
+    "Barcha ko‘cha yo‘nalishlari birga yurdi: turli yo‘nalish avtobuslari umumiy bekatlarda uchrashadi va barcha joylar band bo‘lsa navbatga turadi.",
 } satisfies EditorMessages;

@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Jiran da ake tsammani na bas a mahadar tsayawa daga kowane bangare",
     "street.junction_wait_zebra_s": "Lokacin da bas ke rasawa yayin rage gudu don mashigar zebra inda masu tafiya a ƙafa ke da fifiko",
     "street.zebra_person_hold_s": "Tsawon lokacin da mutum ɗaya a kan mashigar zebra ke riƙe bas",
-    "street.mixed_traffic_signal_share": "Kason jinkiri a cunkoson babban titi da ke zama jira a fitilu"
+    "street.mixed_traffic_signal_share": "Kason jinkiri a cunkoson babban titi da ke zama jira a fitilu",
+    "demand.transit.crowding.start_load_factor": "Rarraba sufurin jama'a: matsayin cika da cunkoso ke fara nauyaya tafiya",
+    "demand.transit.crowding.full_multiplier": "Rarraba sufurin jama'a: nauyin minti ɗaya a mota idan duk wurare sun cika",
+    "demand.transit.crowding.max_multiplier": "Rarraba sufurin jama'a: mafi girman nauyin minti ɗaya a motar da ta cika fiye da kima",
+    "demand.transit.crowding.rounds": "Rarraba sufurin jama'a: zagayen rarrabawa tare da cunkoso (0 babu)",
+    "street.stop_loading_areas": "Wuraren ɗauka na tashar bas da ba a ba ta ƙima ba (bas da ke ɗaukar fasinjoji lokaci ɗaya)"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

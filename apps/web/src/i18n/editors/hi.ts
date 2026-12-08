@@ -1774,4 +1774,25 @@ export const editorsHi = {
   "suggest.notRouted":
     "{name}: सड़कों पर पूरा मार्ग नहीं मिला। लाइन खोलें और उसके लाल स्टॉप उन सड़कों पर ले जाएँ जिन पर बस चल सकती है।",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand": "माँग मॉडल के रन से हर खंड पर यात्री, लाइनों के बीच बदलाव और भीड़ सहित।",
+  "capacity.loads.sections": "हर खंड का लोड फ़ैक्टर, {time}",
+  "capacity.loads.section": "खंड",
+  "capacity.loads.perTrip": "प्रति वाहन यात्री",
+  "capacity.loads.factor": "लोड फ़ैक्टर",
+  "capacity.stops.title": "स्टॉप पर बसें",
+  "capacity.stops.queued": "{total} में से {n} स्टॉप पर बसें खाली लोडिंग जगह के लिए स्टॉप के पीछे रुकती हैं।",
+  "capacity.stops.none": "कोई बस लोडिंग जगह का इंतज़ार नहीं करती: हर स्टॉप पर आने वाली बसों के लिए जगह है।",
+  "capacity.stops.table": "हर स्टॉप पर कतारें",
+  "capacity.stops.stop": "स्टॉप और लाइनें",
+  "capacity.stops.areas": "लोडिंग जगहें",
+  "capacity.stops.perHour": "प्रति घंटा बसें",
+  "capacity.stops.share": "इंतज़ार करती बसें",
+  "capacity.stops.wait": "इंतज़ार, मिनट (औसत, सबसे लंबा)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "सबसे लंबी कतार",
+  "street.loadingAreas": "लोडिंग जगहें",
+  "street.loadingAreasHelp":
+    "इस स्टॉप पर एक साथ यात्री चढ़ा सकने वाली बसें। खाली: लाइब्रेरी का मान। जहाँ लाइनें स्टॉप साझा करती हैं, सबसे बड़ी संख्या गिनी जाती है।",
+  "capacity.street.together":
+    "सभी सड़क लाइनें एक साथ चलीं: अलग-अलग लाइनों की बसें साझा स्टॉप पर मिलती हैं और सभी लोडिंग जगहें भरी होने पर कतार में लगती हैं।",
 } satisfies EditorMessages;

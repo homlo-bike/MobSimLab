@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "الانتظار المتوقع لحافلة عند تقاطع توقف من كل الاتجاهات",
     "street.junction_wait_zebra_s": "الوقت الذي تخسره حافلة في التباطؤ أمام ممر مشاة للمشاة فيه الأولوية",
     "street.zebra_person_hold_s": "المدة التي يؤخر فيها شخص واحد على ممر المشاة حافلةً",
-    "street.mixed_traffic_signal_share": "حصة التأخير في حركة طريق رئيسي التي هي انتظار عند إشارات المرور"
+    "street.mixed_traffic_signal_share": "حصة التأخير في حركة طريق رئيسي التي هي انتظار عند إشارات المرور",
+    "demand.transit.crowding.start_load_factor": "تخصيص النقل العام: معامل الإشغال الذي يبدأ عنده الازدحام بالتأثير في الرحلة",
+    "demand.transit.crowding.full_multiplier": "تخصيص النقل العام: وزن دقيقة على المتن حين تُشغل كل الأماكن",
+    "demand.transit.crowding.max_multiplier": "تخصيص النقل العام: أعلى وزن لدقيقة على المتن في مركبة مكتظة",
+    "demand.transit.crowding.rounds": "تخصيص النقل العام: جولات التخصيص مع الازدحام (0 لا شيء)",
+    "street.stop_loading_areas": "مواقف التحميل لمحطة حافلات بلا قيمة خاصة (حافلات تحمّل الركاب في الوقت نفسه)"
   },
   "units": {
     "US$ million each (2023, PPP)": "مليون دولار للوحدة (2023، تعادل القوة الشرائية)",

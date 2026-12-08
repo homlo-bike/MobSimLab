@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Muda unaotarajiwa wa basi kusubiri kwenye makutano ya kusimama pande zote",
     "street.junction_wait_zebra_s": "Muda ambao basi hupoteza likipunguza mwendo kwa kivuko cha pundamilia ambapo watembea kwa miguu hutangulia",
     "street.zebra_person_hold_s": "Mtu mmoja kwenye kivuko cha pundamilia hulizuia basi kwa muda gani",
-    "street.mixed_traffic_signal_share": "Sehemu ya ucheleweshaji katika msongamano wa barabara kuu ambayo ni kusubiri kwenye taa"
+    "street.mixed_traffic_signal_share": "Sehemu ya ucheleweshaji katika msongamano wa barabara kuu ambayo ni kusubiri kwenye taa",
+    "demand.transit.crowding.start_load_factor": "Ugawaji wa usafiri wa umma: kiwango cha mzigo ambapo msongamano huanza kulemea safari",
+    "demand.transit.crowding.full_multiplier": "Ugawaji wa usafiri wa umma: uzito wa dakika moja garini nafasi zote zikijaa",
+    "demand.transit.crowding.max_multiplier": "Ugawaji wa usafiri wa umma: uzito wa juu wa dakika moja garini lililojaa kupita kiasi",
+    "demand.transit.crowding.rounds": "Ugawaji wa usafiri wa umma: mizunguko ya ugawaji yenye msongamano (0 hakuna)",
+    "street.stop_loading_areas": "Nafasi za kupakia za kituo cha basi kisicho na thamani yake (mabasi yanayopakia kwa wakati mmoja)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

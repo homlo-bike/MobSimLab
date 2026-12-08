@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Ukulinda okulindelekile kwebhasi empambanweni yokuma kuzo zonke izinhlangothi",
     "street.junction_wait_zebra_s": "Isikhathi ibhasi elisilahlekelwayo lapho lehlisa ijubane endaweni yokuwela lapho abahamba ngezinyawo beqala khona",
     "street.zebra_person_hold_s": "Umuntu oyedwa endaweni yokuwela ulibamba isikhathi esingakanani ibhasi",
-    "street.mixed_traffic_signal_share": "Ingxenye yokubambezeleka ethrafikini yomgwaqo omkhulu okungukulinda emarobhothini"
+    "street.mixed_traffic_signal_share": "Ingxenye yokubambezeleka ethrafikini yomgwaqo omkhulu okungukulinda emarobhothini",
+    "demand.transit.crowding.start_load_factor": "Ukwabiwa kwezokuthutha zomphakathi: izinga lomthwalo lapho isixuku siqala ukusinda ohambweni",
+    "demand.transit.crowding.full_multiplier": "Ukwabiwa kwezokuthutha zomphakathi: isisindo somzuzu emotweni lapho zonke izindawo zigcwele",
+    "demand.transit.crowding.max_multiplier": "Ukwabiwa kwezokuthutha zomphakathi: isisindo esiphezulu somzuzu emotweni egcwele ngokweqile",
+    "demand.transit.crowding.rounds": "Ukwabiwa kwezokuthutha zomphakathi: imijikelezo yokwaba enesixuku (0 ayikho)",
+    "street.stop_loading_areas": "Izindawo zokulayisha zesiteshi samabhasi esingenalo inani laso (amabhasi alayisha ngesikhathi esisodwa)"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

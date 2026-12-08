@@ -13,10 +13,11 @@ import { every, serverStatus, VERDICTS } from "./capacityText";
 import { buildDrawnNetwork, type DrawnProblem, drawnProblem } from "./drawn";
 import { loadWorkerEngine } from "./engine";
 import { PERIODS, pickStreetParams, railLoadPlans, streetLoadPlans } from "./loadPlans";
-import { type LineLoad, type LoadLine, lineLoad } from "./loads";
+import { demandLineLoad, type LineLoad, type LoadLine, lineLoad } from "./loads";
+import { periodWindows } from "../demand/bundle";
 import { dwellModel, stopDwells, type StopDwells, trainsPerHour, withStopDwells } from "./dwells";
 import { engineLines } from "../railways/serviceLines";
-import { paramNumber } from "../../workspace/preferences";
+import { paramNumber, sameNameStationM } from "../../workspace/preferences";
 import {
   type Boardings,
   estimatedBoardings,
@@ -32,8 +33,11 @@ import { type ResultsApi, useSavedResult } from "../../projects/results";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import {
   circuit,
-  runStreetLine,
+  networkTrips,
+  runStreetNetwork,
   STREET_RUN_DEFAULTS,
+  type StopResult,
+  type StopSettings,
   type StreetLineResult,
   type StreetRunParams,
 } from "./streetRun";
@@ -74,6 +78,8 @@ interface SavedTest {
   lines: LineState[];
   notes: EngineNote[];
   streetResults: StreetLineResult[];
+  /** Bus queues at the stops the street lines call at (absent in runs saved before the lines ran together). */
+  streetStops?: StopResult[];
   loads: Record<string, LineLoad>;
   choices: {
     period: string;
@@ -205,6 +211,7 @@ export function CapacityRun({
   const [lines, setLines] = useState<LineState[]>([]);
   const [notes, setNotes] = useState<EngineNote[]>([]);
   const [streetResults, setStreetResults] = useState<StreetLineResult[]>([]);
+  const [streetStopResults, setStreetStopResults] = useState<StopResult[]>([]);
   const [loads, setLoads] = useState<Record<string, LineLoad>>({});
   const [zones, setZones] = useState<RidershipZones | null>(null);
   const engine = useRef<{ key: string; engine: CapacityEngine } | null>(null);
@@ -329,6 +336,12 @@ export function CapacityRun({
     return zonesRun.current.zones;
   };
 
+  /** Purpose: the shared stops' settings from the project's values (else the library's). */
+  const stopSettings = (): StopSettings => ({
+    loading_areas: paramNumber("street.stop_loading_areas", prefs),
+    same_name_m: sameNameStationM(prefs),
+  });
+
   const loadShares = () => ({
     peakHour: paramValue("benefit.ridership.peak_hour_share", "*", prefs)[1],
     peakDirection: paramValue("benefit.ridership.peak_direction_share", "*", prefs)[1],
@@ -392,12 +405,10 @@ export function CapacityRun({
     dwells: { zones: RidershipZones; byLine: Record<string, StopDwells> } | null = null,
   ) => {
     const params: StreetRunParams = { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w };
-    setStreetResults(
-      streets.flatMap(({ line, index }) => {
-        const r = runStreetLine(line, index, params);
-        return r ? [r] : [];
-      }),
-    );
+    // All street lines run together, so their buses meet at the stops they share.
+    const together = runStreetNetwork(streets, params, stopSettings());
+    setStreetResults(together.lines);
+    setStreetStopResults(together.stops);
     if (!withLoads || !ridership) return;
     let z = dwells?.zones;
     if (!z) {
@@ -412,7 +423,27 @@ export function CapacityRun({
       ...streetLoadPlans(streets, prefs),
     ];
     const out: Record<string, LineLoad> = {};
+    const windows = periodWindows({ values: prefs ?? {} });
     for (const p of all) {
+      // A line the demand run assigned takes its riders on each section from there (transfers and crowding).
+      const sections = demandRidership?.sections?.[p.key];
+      if (sections?.length && demandRidership?.periodHours) {
+        out[p.key] = demandLineLoad(
+          p,
+          demandRidership.lines[p.key] ?? 0,
+          {
+            patterns: sections,
+            hours: demandRidership.periodHours,
+            windows,
+            factor: demandRidership.frequency?.[p.key] ?? 1,
+          },
+          w.from_s,
+          w.to_s,
+        );
+        const longest = p.key.startsWith("rail:") ? dwells?.byLine[p.id]?.longest : null;
+        if (longest) out[p.key]!.dwell = longest;
+        continue;
+      }
       const line: LoadLine = { ...p, boardings: boardingsOf(p, z) };
       out[p.key] = lineLoad(line, w.from_s, w.to_s, shares);
       const longest = p.key.startsWith("rail:") ? dwells?.byLine[p.id]?.longest : null;
@@ -447,6 +478,7 @@ export function CapacityRun({
         lines,
         notes,
         streetResults,
+        streetStops: streetStopResults,
         loads,
         choices: { period, from, to, sweep, withLoads },
       },
@@ -472,6 +504,7 @@ export function CapacityRun({
     setLines(s.value.lines);
     setNotes(s.value.notes);
     setStreetResults(s.value.streetResults);
+    setStreetStopResults(s.value.streetStops ?? []);
     setLoads(s.value.loads);
     // Restored once, when the saved run has loaded.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- restored once, when the saved run has loaded
@@ -496,6 +529,7 @@ export function CapacityRun({
     setRun(null);
     setLines([]);
     setStreetResults([]);
+    setStreetStopResults([]);
     setLoads({});
     const railOn = drawn === null;
     // With loads, the drawn trains' dwells come from them first: they are part of the network the engine loads.
@@ -759,11 +793,13 @@ export function CapacityRun({
     const railReplay = e && locate ? await e.replay({ ...settings, ...w }, REPLAY_FRAME_S) : null;
     setReplayStopped(railReplay?.stopped ? { text: railReplay.stopped, msg: railReplay.stopped_msg } : null);
     const colors = Object.fromEntries((railway?.lines ?? []).map((l) => [l.id, l.color]));
+    const streetParams = { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w };
     const r = systemReplay(
       railReplay && locate ? { replay: railReplay, locate, colors } : null,
       streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
-      { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w },
-      { parking: await parkingNow() },
+      streetParams,
+      // The first run of the street lines together, as the test ran it: buses queue at the stops they share.
+      { parking: await parkingNow(), trips: networkTrips(streets, streetParams, stopSettings()) },
     );
     if (!r) throw new Error(t("capacity.replay.none"));
     return r;
@@ -971,7 +1007,13 @@ export function CapacityRun({
       )}
       {shownRun && <RunResults run={shownRun} lines={shownLines} notes={shownNotes} loads={loads} />}
 
-      <StreetResults results={streetResults} loads={loads} advanced={settings} prefs={prefs} />
+      <StreetResults
+        results={streetResults}
+        stops={streetStopResults}
+        loads={loads}
+        advanced={settings}
+        prefs={prefs}
+      />
 
       {showPlanned && plannedWindow && (
         <ReplayPlayer

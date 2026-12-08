@@ -192,6 +192,7 @@ export function CreateTools({
             onLineChange={setLine}
             streetSetups={setups}
             delays={delays}
+            defaultAreas={paramNumber("street.stop_loading_areas", preferences?.values)}
             junctions={junctions}
             junctionTiming={junctionTiming}
             prefs={preferences?.values}

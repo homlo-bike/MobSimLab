@@ -58,6 +58,8 @@ export interface PanelActions {
   setPointName: (id: number, name: string) => void;
   /** Facilities of a stop (step-free access, elevators and so on). */
   setPointFeatures: (id: number, features: string[]) => void;
+  /** Buses that can board at a stop at the same time; null for the library's number. */
+  setPointAreas: (id: number, areas: number | null) => void;
   deletePoint: (id: number) => void;
   optimise: () => void;
   clear: () => void;
@@ -137,6 +139,10 @@ interface Props {
   actions: PanelActions;
   /** Facilities of the stops by point id. */
   stopFeatures?: Record<number, string[]>;
+  /** Loading areas the planner gave the stops, by point id. */
+  stopAreas?: Record<number, number>;
+  /** Loading areas of a stop the planner gave none (`street.stop_loading_areas`). */
+  defaultAreas?: number;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -510,6 +516,26 @@ export function LinePanel(props: Props) {
                           <option value="curbside">{t("street.stopDesign.curbside")}</option>
                           <option value="bay">{t("street.stopDesign.bay")}</option>
                         </select>
+                      </label>
+                    )}
+                    {p.kind !== "via" && (
+                      <label className="flex items-center gap-2 text-xs text-slate-600">
+                        {t("street.loadingAreas")}
+                        <input
+                          type="number"
+                          min={1}
+                          max={9}
+                          step={1}
+                          className="w-14 rounded border border-slate-300 px-1 py-0.5"
+                          placeholder={String(props.defaultAreas ?? 1)}
+                          title={t("street.loadingAreasHelp")}
+                          defaultValue={props.stopAreas?.[p.id] ?? ""}
+                          key={`${p.id}:${props.stopAreas?.[p.id] ?? ""}`}
+                          onBlur={(e) => {
+                            const n = Math.round(Number(e.target.value));
+                            a.setPointAreas(p.id, e.target.value !== "" && n >= 1 ? Math.min(9, n) : null);
+                          }}
+                        />
                       </label>
                     )}
                     <div className="flex items-center gap-1">

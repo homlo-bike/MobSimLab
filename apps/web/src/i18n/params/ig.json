@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Nchere a tụrụ anya nke bọs n'nkwụsị ebe a na-akwụsị n'akụkụ niile",
     "street.junction_wait_zebra_s": "Oge bọs na-efunahụ mgbe ọ na-ebelata ọsọ n'ihu ebe ngafe zebra ebe ndị na-eji ụkwụ na-ebu ụzọ",
     "street.zebra_person_hold_s": "Ogologo oge otu onye nọ n'ebe ngafe zebra na-ejide bọs",
-    "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ"
+    "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ",
+    "demand.transit.crowding.start_load_factor": "Nkesa njem ọha: ọkwa ibu ebe ịjụ ọnụ na-amalite ịdị arọ n'njem",
+    "demand.transit.crowding.full_multiplier": "Nkesa njem ọha: ịdị arọ nke otu nkeji n'ụgbọ mgbe oche niile juru",
+    "demand.transit.crowding.max_multiplier": "Nkesa njem ọha: ịdị arọ kachasị elu nke otu nkeji n'ụgbọ jupụtara",
+    "demand.transit.crowding.rounds": "Nkesa njem ọha: okirikiri nkesa nwere ịjụ ọnụ (0 maka ọ dịghị)",
+    "street.stop_loading_areas": "Ebe ibuli nke ọdụ bọs na-enweghị uru nke ya (bọs nwere ike ibuli n'otu oge)"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

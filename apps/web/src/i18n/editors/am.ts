@@ -1714,4 +1714,25 @@ export const editorsAm = {
   "suggest.notRouted":
     "{name}፦ በመንገዶች ላይ ሙሉ መንገድ አልተገኘም። መስመሩን ይክፈቱና ቀይ ፌርማታዎቹን አውቶቡስ ሊሄድባቸው ወደሚችል መንገዶች ያንቀሳቅሱ።",
   "suggest.checkLine": "{name}፦ {check}",
+  "capacity.loads.fromDemand": "ከፍላጎት ሞዴል ሩጫ በእያንዳንዱ ክፍል ያሉ ተሳፋሪዎች፣ የመስመር ለውጥና መጨናነቅን ጨምሮ።",
+  "capacity.loads.sections": "የጭነት መጠን በክፍል፣ {time}",
+  "capacity.loads.section": "ክፍል",
+  "capacity.loads.perTrip": "ተሳፋሪ በአንድ ተሽከርካሪ",
+  "capacity.loads.factor": "የጭነት መጠን",
+  "capacity.stops.title": "አውቶቡሶች በፌርማታዎች",
+  "capacity.stops.queued": "ከ{total} ፌርማታዎች በ{n}ዱ አውቶቡሶች ነፃ የመጫኛ ቦታ እስኪገኝ ከፌርማታው ጀርባ ይጠብቃሉ።",
+  "capacity.stops.none": "የመጫኛ ቦታ የሚጠብቅ አውቶቡስ የለም፤ እያንዳንዱ ፌርማታ ለሚቆሙ አውቶቡሶች ቦታ አለው።",
+  "capacity.stops.table": "በእያንዳንዱ ፌርማታ ያሉ ሰልፎች",
+  "capacity.stops.stop": "ፌርማታና መስመሮች",
+  "capacity.stops.areas": "የመጫኛ ቦታዎች",
+  "capacity.stops.perHour": "አውቶቡሶች በሰዓት",
+  "capacity.stops.share": "የሚጠብቁ አውቶቡሶች",
+  "capacity.stops.wait": "ጥበቃ፣ ደቂቃ (አማካይ፣ ረጅሙ)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "ረጅሙ ሰልፍ",
+  "street.loadingAreas": "የመጫኛ ቦታዎች",
+  "street.loadingAreasHelp":
+    "በዚህ ፌርማታ በአንድ ጊዜ ተሳፋሪ መጫን የሚችሉ አውቶቡሶች። ባዶ፦ የቤተ መጻሕፍቱ እሴት። መስመሮች ፌርማታውን ቢጋሩ ትልቁ ቁጥር ይቆጠራል።",
+  "capacity.street.together":
+    "ሁሉም የመንገድ መስመሮች አብረው ሮጡ፤ የተለያዩ መስመሮች አውቶቡሶች በጋራ ፌርማታዎች ይገናኛሉ፣ ሁሉም የመጫኛ ቦታዎች ሲሞሉ ይሰለፋሉ።",
 } satisfies EditorMessages;

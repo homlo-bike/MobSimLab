@@ -345,7 +345,9 @@
     "7cec7f07": "coste de construcción: compra de suelo y propiedades",
     "812b3bb1": "Resultados: viajes que el transporte público atiende mal",
     "cdd1449a": "sugerencias de líneas",
-    "292f4b43": "simulación vial: pasos con prioridad"
+    "292f4b43": "simulación vial: pasos con prioridad",
+    "29dab964": "asignación de transporte público: aglomeración",
+    "08129c5c": "prueba del sistema: líneas de calle que coinciden en paradas compartidas"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Canales de puerta de un vehículo BRT, contados en disposiciones típicas, no tomados de una tabla de fuente: un autobús BRT articulado de 18 m con cuatro o cinco puertas dobles tiene de 8 a 10 (unos 45 a 55 por cada 100 m).",
     "a3f17a59": "Canales de puerta de un autobús interurbano, contados en disposiciones típicas, no tomados de una tabla de fuente: una o dos puertas sencillas en un autocar de 12 m dan 1 o 2 (unos 8 a 17 por cada 100 m).",
     "186a5c8f": "TCQSM, capítulo 6: subir a un autobús con el billete pagado antes de subir lleva unos 2,25–2,75 s por pasajero y canal de puerta. La simulación vial lo usa para las líneas de calle que cobran fuera del vehículo.",
-    "47d931eb": "TCQSM, capítulo 6: subir por la puerta delantera pagando al conductor o validando un billete lleva unos 3–4,5 s por pasajero, según el medio de pago. La simulación vial lo usa para las líneas de calle que cobran a bordo."
+    "47d931eb": "TCQSM, capítulo 6: subir por la puerta delantera pagando al conductor o validando un billete lleva unos 3–4,5 s por pasajero, según el medio de pago. La simulación vial lo usa para las líneas de calle que cobran a bordo.",
+    "0d28cc0c": "La ocupación es viajeros entre plazas (sentados y de pie). La aglomeración molesta cuando la mayoría de los asientos están ocupados, entre un tercio y la mitad de las plazas en autobús y metro.",
+    "11dc3649": "La revisión de Wardman y Whelan valora un minuto de pie en unos 1,5 a 2 minutos sin aglomeración. El peso sube en línea recta desde 1 en la ocupación de inicio hasta este valor con ocupación 1.",
+    "575cd455": "Por encima de una ocupación de 1 los viajeros se quedan en tierra en vez de apretarse, así que el peso se detiene aquí y una línea saturada sigue llevando a quien no tiene otra opción.",
+    "207c6728": "Cada ronda pondera cada tramo por su aglomeración y vuelve a asignar; las cargas se promedian entre rondas, que se estabilizan en pocas. 0 asigna una vez sin aglomeración.",
+    "e830cdc5": "Una plaza de parada es el espacio del bordillo donde un autobús carga viajeros (TCQSM, capítulo 6). La mayoría de las paradas tiene una; las compartidas con mucho uso, a menudo dos o tres. Manda el número propio de la parada en la herramienta de líneas de calle."
   }
 }

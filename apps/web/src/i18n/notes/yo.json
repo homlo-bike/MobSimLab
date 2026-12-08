@@ -345,7 +345,9 @@
     "7cec7f07": "iye owó ìkọ́lé: rírà ilẹ̀ àti dúkìá",
     "812b3bb1": "Àbájáde: àwọn ìrìn-àjò tí ìrìnnà gbogbogbò ń sìn dáradára",
     "cdd1449a": "àbá ọ̀nà",
-    "292f4b43": "àfarawé ọ̀nà: ibi ìsọdá aláṣẹ"
+    "292f4b43": "àfarawé ọ̀nà: ibi ìsọdá aláṣẹ",
+    "29dab964": "ìpín ọkọ̀ ìrìnnà gbogbogbò: ìkún èrò",
+    "08129c5c": "àyẹ̀wò ètò: àwọn ọ̀nà òpópónà ń pàdé ní ibùdókọ̀ tí wọ́n pín"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Ìṣàn ilẹ̀kùn ọkọ̀ BRT, a kà á láti inú ètò tí ó wọ́pọ̀, kì í ṣe láti inú tábìlì orísun: bọ́ọ̀sì BRT aláṣopọ̀ 18 m tí ó ní ilẹ̀kùn ìlọ́po méjì mẹ́rin tàbí márùn-ún ní 8 sí 10 (nǹkan bí 45 sí 55 fún 100 m).",
     "a3f17a59": "Ìṣàn ilẹ̀kùn bọ́ọ̀sì láàárín ìlú, a kà á láti inú ètò tí ó wọ́pọ̀, kì í ṣe láti inú tábìlì orísun: ilẹ̀kùn kan ṣoṣo kan tàbí méjì lórí bọ́ọ̀sì 12 m ń fún ní 1 tàbí 2 (nǹkan bí 8 sí 17 fún 100 m).",
     "186a5c8f": "TCQSM orí 6: wíwọ bọ́ọ̀sì tí a ti san owó ọkọ̀ rẹ̀ ṣáájú wíwọ̀ ń gba nǹkan bí 2.25–2.75 s fún èrò kọ̀ọ̀kan fún ìṣàn ilẹ̀kùn kọ̀ọ̀kan. Ìṣàfihàn ọ̀nà ń lò ó fún àwọn ọ̀nà òpópónà tí ń gba owó ọkọ̀ lóde ọkọ̀.",
-    "47d931eb": "TCQSM orí 6: wíwọ̀ láti ilẹ̀kùn iwájú nígbà tí a ń san owó fún awakọ̀ tàbí ń fìdí tíkẹ́ẹ̀tì múlẹ̀ ń gba nǹkan bí 3–4.5 s fún èrò kọ̀ọ̀kan, ní ìbámu pẹ̀lú bí a ṣe ń sanwó. Ìṣàfihàn ọ̀nà ń lò ó fún àwọn ọ̀nà òpópónà tí ń gba owó ọkọ̀ nínú ọkọ̀."
+    "47d931eb": "TCQSM orí 6: wíwọ̀ láti ilẹ̀kùn iwájú nígbà tí a ń san owó fún awakọ̀ tàbí ń fìdí tíkẹ́ẹ̀tì múlẹ̀ ń gba nǹkan bí 3–4.5 s fún èrò kọ̀ọ̀kan, ní ìbámu pẹ̀lú bí a ṣe ń sanwó. Ìṣàfihàn ọ̀nà ń lò ó fún àwọn ọ̀nà òpópónà tí ń gba owó ọkọ̀ nínú ọkọ̀.",
+    "0d28cc0c": "Ìwọ̀n ìkún ni iye èrò pín sí iye àyè (ìjókòó àti ìdúró). Ìkún máa ń dààmú nígbà tí ọ̀pọ̀ ìjókòó bá kún, ìdá mẹ́ta sí ìdajì àyè nínú bọ́ọ̀sì àti metro.",
+    "11dc3649": "Àtúnyẹ̀wò Wardman àti Whelan ka ìṣẹ́jú kan ní ìdúró sí bí ìṣẹ́jú 1.5 sí 2 láìsí ìkún. Ìwúwo ń gòkè ní ìlà títọ́ láti 1 ní ìwọ̀n ìbẹ̀rẹ̀ sí iye yìí ní ìwọ̀n ìkún 1.",
+    "575cd455": "Lókè ìwọ̀n ìkún 1 àwọn èrò ń dúró sílẹ̀ dípò kí wọ́n fún ara wọn wọlé, nítorí náà ìwúwo dúró síbí, ọ̀nà tó kún sì ń gbé àwọn tí kò ní ọ̀nà mìíràn.",
+    "207c6728": "Ìyípo kọ̀ọ̀kan ń wọn apá kọ̀ọ̀kan pẹ̀lú ìkún rẹ̀ ó sì tún pín; ẹrù jẹ́ àpapọ̀ àwọn ìyípo, ó sì ń dúró lẹ́yìn díẹ̀. 0 ń pín lẹ́ẹ̀kan láìsí ìkún.",
+    "e830cdc5": "Àyè ìgbéèrò ni ẹ̀gbẹ́ ọ̀nà tí bọ́ọ̀sì kan ti ń gbé èrò (TCQSM orí 6). Ọ̀pọ̀ ibùdókọ̀ ní ọ̀kan, àwọn ibùdókọ̀ tí a pín tí ọwọ́ wọn dí sábà máa ń ní méjì tàbí mẹ́ta. Iye tí ibùdókọ̀ fúnra rẹ̀ ní nínú irinṣẹ́ ọ̀nà òpópónà ló ń borí."
   }
 }

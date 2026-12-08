@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Waktu tunggu yang diharapkan sebuah bus di persimpangan berhenti semua arah",
     "street.junction_wait_zebra_s": "Waktu yang hilang saat bus melambat untuk zebra cross tempat pejalan kaki didahulukan",
     "street.zebra_person_hold_s": "Berapa lama satu orang di zebra cross menahan sebuah bus",
-    "street.mixed_traffic_signal_share": "Bagian tundaan dalam lalu lintas jalan utama yang berupa menunggu di lampu"
+    "street.mixed_traffic_signal_share": "Bagian tundaan dalam lalu lintas jalan utama yang berupa menunggu di lampu",
+    "demand.transit.crowding.start_load_factor": "Pembebanan angkutan umum: faktor muat saat kepadatan mulai membebani perjalanan",
+    "demand.transit.crowding.full_multiplier": "Pembebanan angkutan umum: bobot satu menit di kendaraan saat semua tempat terisi",
+    "demand.transit.crowding.max_multiplier": "Pembebanan angkutan umum: bobot tertinggi satu menit di kendaraan yang kelebihan muatan",
+    "demand.transit.crowding.rounds": "Pembebanan angkutan umum: putaran pembebanan dengan kepadatan (0 berarti tidak ada)",
+    "street.stop_loading_areas": "Tempat naik turun halte bus tanpa nilai sendiri (bus yang dapat menaikkan penumpang bersamaan)"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

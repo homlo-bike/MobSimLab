@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Erwartete Wartezeit eines Busses an einem allseitigen Stopp",
     "street.junction_wait_zebra_s": "Zeit, die ein Bus beim Abbremsen vor einem Zebrastreifen mit Vorrang für Fußgänger verliert",
     "street.zebra_person_hold_s": "Wie lange eine Person auf einem Zebrastreifen einen Bus aufhält",
-    "street.mixed_traffic_signal_share": "Anteil der Verzögerung im Verkehr einer Hauptstraße, der Warten an Ampeln ist"
+    "street.mixed_traffic_signal_share": "Anteil der Verzögerung im Verkehr einer Hauptstraße, der Warten an Ampeln ist",
+    "demand.transit.crowding.start_load_factor": "ÖPNV-Umlegung: Auslastung, ab der das Gedränge die Fahrt belastet",
+    "demand.transit.crowding.full_multiplier": "ÖPNV-Umlegung: Gewicht einer Fahrminute, wenn jeder Platz besetzt ist",
+    "demand.transit.crowding.max_multiplier": "ÖPNV-Umlegung: höchstes Gewicht einer Fahrminute in einem überfüllten Fahrzeug",
+    "demand.transit.crowding.rounds": "ÖPNV-Umlegung: Runden der Umlegung mit Gedränge (0 für keine)",
+    "street.stop_loading_areas": "Halteplätze einer Bushaltestelle ohne eigene Angabe (Busse, die gleichzeitig Fahrgäste aufnehmen können)"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

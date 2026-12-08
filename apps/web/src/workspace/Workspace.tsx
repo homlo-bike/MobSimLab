@@ -7,7 +7,7 @@ import { useTableEstimates } from "./useTableEstimates";
 import { BottomTabs, TopTabs, ViewSwitch } from "./WorkspaceTabs";
 import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { partStepFree, schematicNetwork } from "../features/schematic/lines";
-import { periodWindows, transitOf } from "../features/demand/bundle";
+import { lineCapacities, periodWindows, transitOf } from "../features/demand/bundle";
 import {
   type DemandRidership,
   demandRidership,
@@ -621,6 +621,11 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // Places per vehicle of each drawn line, so the demand model weighs crowding in its assignment (#288).
+  const demandCapacities = useMemo(
+    () => lineCapacities(railway, streetLines?.lines ?? [], preferences?.values),
+    [railway, streetLines, preferences?.values],
+  );
   // What the same tabs read besides the railway: the street lines, the cable car and ferry lines and the
   // preferences (not how the map looks). They too stay as last calculated after a change made elsewhere, until
   // the planner recalculates; a project that kept none yet takes them as they are.
@@ -1684,6 +1689,7 @@ export function Workspace({
             demandRuns={demandRuns}
             setups={setups}
             stopAccess={stopAccess}
+            lineCapacities={demandCapacities}
             benefitEst={benefitEst}
             calcPluginLineList={calcPluginLineList}
             farePrices={farePrices}

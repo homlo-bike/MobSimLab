@@ -27,6 +27,11 @@ export interface PatternLoads {
   load: Record<string, number[]>;
   /** The headway in each period the run used, s (null without service); absent in runs made before it. */
   headway_s?: Record<string, number | null>;
+  /**
+   * Riders over places on each section, by period, for a line whose places the run was given; absent in runs
+   * made before crowding was weighed.
+   */
+  load_factor?: Record<string, number[]>;
 }
 
 /** The result of a demand run (worker `DemandModel._result`). */
@@ -78,7 +83,14 @@ export interface DemandResult {
   }[];
   road: { columns: string[]; links: [number, number, number, number][]; rgap: Record<string, number> };
   transit: {
-    lines: { id: string; name: string; mode: string; patterns: PatternLoads[] }[];
+    lines: {
+      id: string;
+      name: string;
+      mode: string;
+      /** Places per vehicle the run weighed crowding with (null or absent: none). */
+      capacity?: number | null;
+      patterns: PatternLoads[];
+    }[];
     stops: Record<string, { name: string; boardings: number; alightings: number }>;
   };
   /** What the catchment effects did over the weekday (cycle lanes, bike and ride, shared bikes, steps). */

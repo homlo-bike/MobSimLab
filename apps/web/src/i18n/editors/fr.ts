@@ -1827,4 +1827,28 @@ export const editorsFr = {
   "suggest.notRouted":
     "{name} : aucun itinéraire complet n'a été trouvé sur les rues. Ouvrez la ligne et déplacez ses arrêts rouges sur des rues que le bus peut emprunter.",
   "suggest.checkLine": "{name} : {check}",
+  "capacity.loads.fromDemand":
+    "Voyageurs par tronçon issus du calcul du modèle de demande, avec correspondances entre lignes et affluence.",
+  "capacity.loads.sections": "Taux de charge par tronçon, {time}",
+  "capacity.loads.section": "Tronçon",
+  "capacity.loads.perTrip": "Voyageurs par véhicule",
+  "capacity.loads.factor": "Taux de charge",
+  "capacity.stops.title": "Bus aux arrêts",
+  "capacity.stops.queued":
+    "À {n} arrêts sur {total}, des bus attendent derrière l’arrêt qu’un poste à quai se libère.",
+  "capacity.stops.none":
+    "Aucun bus n’attend de poste à quai : chaque arrêt a la place pour les bus qui le desservent.",
+  "capacity.stops.table": "Files à chaque arrêt",
+  "capacity.stops.stop": "Arrêt et lignes",
+  "capacity.stops.areas": "Postes à quai",
+  "capacity.stops.perHour": "Bus par heure",
+  "capacity.stops.share": "Bus qui attendent",
+  "capacity.stops.wait": "Attente, min (moyenne, la plus longue)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "File la plus longue",
+  "street.loadingAreas": "Postes à quai",
+  "street.loadingAreasHelp":
+    "Bus pouvant prendre des voyageurs à cet arrêt en même temps. Vide : la valeur de la bibliothèque. Si des lignes partagent l’arrêt, le plus grand nombre compte.",
+  "capacity.street.together":
+    "Toutes les lignes routières ont roulé ensemble : les bus de lignes différentes se croisent aux arrêts communs et font la queue quand tous les postes à quai sont pris.",
 } satisfies EditorMessages;

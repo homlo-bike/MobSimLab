@@ -1776,4 +1776,27 @@ export const editorsTe = {
   "suggest.notRouted":
     "{name}: వీధులపై పూర్తి దారి దొరకలేదు. మార్గాన్ని తెరిచి దాని ఎరుపు స్టాప్‌లను బస్సు వెళ్లగల వీధులపైకి జరపండి.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "డిమాండ్ మోడల్ రన్ నుంచి ప్రతి విభాగంలో ప్రయాణికులు, లైన్ల మధ్య మార్పులు మరియు రద్దీతో.",
+  "capacity.loads.sections": "ప్రతి విభాగం లోడ్ ఫ్యాక్టర్, {time}",
+  "capacity.loads.section": "విభాగం",
+  "capacity.loads.perTrip": "వాహనానికి ప్రయాణికులు",
+  "capacity.loads.factor": "లోడ్ ఫ్యాక్టర్",
+  "capacity.stops.title": "స్టాప్‌ల వద్ద బస్సులు",
+  "capacity.stops.queued":
+    "{total} స్టాప్‌లలో {n} వద్ద బస్సులు ఖాళీ లోడింగ్ స్థలం కోసం స్టాప్ వెనుక వేచి ఉంటాయి.",
+  "capacity.stops.none": "ఏ బస్సూ లోడింగ్ స్థలం కోసం వేచి ఉండదు: ప్రతి స్టాప్‌లో వచ్చే బస్సులకు చోటు ఉంది.",
+  "capacity.stops.table": "ప్రతి స్టాప్ వద్ద వరుసలు",
+  "capacity.stops.stop": "స్టాప్ మరియు లైన్లు",
+  "capacity.stops.areas": "లోడింగ్ స్థలాలు",
+  "capacity.stops.perHour": "గంటకు బస్సులు",
+  "capacity.stops.share": "వేచి ఉండే బస్సులు",
+  "capacity.stops.wait": "నిరీక్షణ, నిమి (సగటు, ఎక్కువ)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "పొడవైన వరుస",
+  "street.loadingAreas": "లోడింగ్ స్థలాలు",
+  "street.loadingAreasHelp":
+    "ఈ స్టాప్‌లో ఒకేసారి ప్రయాణికులను ఎక్కించగల బస్సులు. ఖాళీ: లైబ్రరీ విలువ. లైన్లు స్టాప్‌ను పంచుకుంటే పెద్ద సంఖ్య లెక్కలోకి వస్తుంది.",
+  "capacity.street.together":
+    "అన్ని వీధి లైన్లు కలిసి నడిచాయి: వేర్వేరు లైన్ల బస్సులు పంచుకున్న స్టాప్‌లలో కలుస్తాయి, అన్ని లోడింగ్ స్థలాలు నిండితే వరుసలో నిలుస్తాయి.",
 } satisfies EditorMessages;

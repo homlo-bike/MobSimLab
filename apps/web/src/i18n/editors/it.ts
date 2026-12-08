@@ -1808,4 +1808,28 @@ export const editorsIt = {
   "suggest.notRouted":
     "{name}: non è stato trovato un percorso completo sulle strade. Apri la linea e sposta le fermate rosse su strade che l'autobus può percorrere.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Passeggeri per tratta dal calcolo del modello di domanda, con cambi tra linee e affollamento.",
+  "capacity.loads.sections": "Coefficiente di carico per tratta, {time}",
+  "capacity.loads.section": "Tratta",
+  "capacity.loads.perTrip": "Passeggeri per veicolo",
+  "capacity.loads.factor": "Coefficiente di carico",
+  "capacity.stops.title": "Autobus alle fermate",
+  "capacity.stops.queued":
+    "In {n} fermate su {total} gli autobus aspettano dietro la fermata che si liberi uno stallo.",
+  "capacity.stops.none":
+    "Nessun autobus aspetta uno stallo: ogni fermata ha posto per gli autobus che la servono.",
+  "capacity.stops.table": "Code a ogni fermata",
+  "capacity.stops.stop": "Fermata e linee",
+  "capacity.stops.areas": "Stalli di fermata",
+  "capacity.stops.perHour": "Autobus all’ora",
+  "capacity.stops.share": "Autobus che aspettano",
+  "capacity.stops.wait": "Attesa, min (media, la più lunga)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Coda più lunga",
+  "street.loadingAreas": "Stalli di fermata",
+  "street.loadingAreasHelp":
+    "Autobus che possono caricare passeggeri a questa fermata contemporaneamente. Vuoto: il valore della libreria. Se più linee condividono la fermata, conta il numero più alto.",
+  "capacity.street.together":
+    "Tutte le linee stradali hanno viaggiato insieme: gli autobus di linee diverse si incontrano alle fermate condivise e si accodano quando tutti gli stalli sono occupati.",
 } satisfies EditorMessages;

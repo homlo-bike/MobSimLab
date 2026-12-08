@@ -1742,4 +1742,27 @@ export const editorsVi = {
   "suggest.notRouted":
     "{name}: không tìm được lộ trình đầy đủ trên đường phố. Hãy mở tuyến và dời các trạm màu đỏ sang đường xe buýt được đi.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Hành khách trên từng đoạn theo lần chạy mô hình nhu cầu, có chuyển tuyến và đông đúc.",
+  "capacity.loads.sections": "Hệ số tải theo đoạn, {time}",
+  "capacity.loads.section": "Đoạn",
+  "capacity.loads.perTrip": "Hành khách mỗi xe",
+  "capacity.loads.factor": "Hệ số tải",
+  "capacity.stops.title": "Xe buýt tại các điểm dừng",
+  "capacity.stops.queued":
+    "Tại {n} trong {total} điểm dừng, xe buýt chờ phía sau điểm dừng để có chỗ đón khách trống.",
+  "capacity.stops.none": "Không xe buýt nào phải chờ chỗ đón khách: mọi điểm dừng đều đủ chỗ cho xe ghé.",
+  "capacity.stops.table": "Hàng chờ tại từng điểm dừng",
+  "capacity.stops.stop": "Điểm dừng và tuyến",
+  "capacity.stops.areas": "Chỗ đón khách",
+  "capacity.stops.perHour": "Xe buýt mỗi giờ",
+  "capacity.stops.share": "Xe phải chờ",
+  "capacity.stops.wait": "Chờ, phút (trung bình, lâu nhất)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Hàng chờ dài nhất",
+  "street.loadingAreas": "Chỗ đón khách",
+  "street.loadingAreasHelp":
+    "Số xe buýt có thể đón khách cùng lúc tại điểm dừng này. Để trống: giá trị của thư viện. Khi nhiều tuyến dùng chung điểm dừng, lấy số lớn nhất.",
+  "capacity.street.together":
+    "Mọi tuyến đường phố chạy cùng nhau: xe buýt của các tuyến khác nhau gặp nhau tại điểm dừng chung và xếp hàng khi mọi chỗ đón khách đều đã có xe.",
 } satisfies EditorMessages;

@@ -3631,6 +3631,62 @@
    }
   },
   {
+   "id": "demand.transit.crowding.start_load_factor",
+   "label": "Public transport assignment: load factor at which crowding starts to weigh on the ride",
+   "group": "Demand",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.3,
+     0.5,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "demand.transit.crowding.full_multiplier",
+   "label": "Public transport assignment: weight of a minute on board when every place is taken",
+   "group": "Demand",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.4,
+     1.6,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "demand.transit.crowding.max_multiplier",
+   "label": "Public transport assignment: highest weight of a minute on board in an overfull vehicle",
+   "group": "Demand",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     2.0,
+     2.5,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "demand.transit.crowding.rounds",
+   "label": "Public transport assignment: rounds of assignment with crowding (0 for none)",
+   "group": "Demand",
+   "unit": "iterations",
+   "kind": "number",
+   "values": {
+    "*": [
+     3,
+     5,
+     10
+    ]
+   }
+  },
+  {
    "id": "demand.cycle.factor.track",
    "label": "Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street",
    "group": "Demand",
@@ -5547,6 +5603,20 @@
      0.1,
      0.25,
      0.5
+    ]
+   }
+  },
+  {
+   "id": "street.stop_loading_areas",
+   "label": "Loading areas of a bus stop where the planner gave none (buses that can board at the same time)",
+   "group": "Depots and streets",
+   "unit": "count",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     1,
+     3
     ]
    }
   },

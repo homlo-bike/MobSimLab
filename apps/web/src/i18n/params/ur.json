@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "ہر طرف سے اسٹاپ والے چوراہے پر بس کا متوقع انتظار",
     "street.junction_wait_zebra_s": "وہ وقت جو بس ایسی زیبرا کراسنگ کے لیے رفتار کم کرنے میں کھوتی ہے جہاں پیدل چلنے والوں کو ترجیح ہو",
     "street.zebra_person_hold_s": "زیبرا کراسنگ پر ایک شخص بس کو کتنی دیر روکتا ہے",
-    "street.mixed_traffic_signal_share": "مرکزی سڑک کی ٹریفک میں تاخیر کا وہ حصہ جو ٹریفک لائٹس پر انتظار ہے"
+    "street.mixed_traffic_signal_share": "مرکزی سڑک کی ٹریفک میں تاخیر کا وہ حصہ جو ٹریفک لائٹس پر انتظار ہے",
+    "demand.transit.crowding.start_load_factor": "پبلک ٹرانسپورٹ تفویض: لوڈ فیکٹر جہاں سے ہجوم سفر پر اثر ڈالتا ہے",
+    "demand.transit.crowding.full_multiplier": "پبلک ٹرانسپورٹ تفویض: سب جگہیں بھری ہوں تو گاڑی میں ایک منٹ کا وزن",
+    "demand.transit.crowding.max_multiplier": "پبلک ٹرانسپورٹ تفویض: حد سے زیادہ بھری گاڑی میں ایک منٹ کا سب سے زیادہ وزن",
+    "demand.transit.crowding.rounds": "پبلک ٹرانسپورٹ تفویض: ہجوم کے ساتھ تفویض کے دور (0 کوئی نہیں)",
+    "street.stop_loading_areas": "بس اسٹاپ کی لوڈنگ جگہیں جہاں کوئی قدر نہ دی گئی ہو (ایک ساتھ مسافر چڑھانے والی بسیں)"
   },
   "units": {
     "US$ million each (2023, PPP)": "ملین US$ فی عدد (2023، PPP)",

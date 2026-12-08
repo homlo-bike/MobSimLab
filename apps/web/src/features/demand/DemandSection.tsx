@@ -22,6 +22,7 @@ import {
   type BundleStreetSetup,
   type Estimated,
   estimateZones,
+  type LineCapacities,
   makeBundle,
   type StopAccess,
   transitOf,
@@ -66,6 +67,8 @@ interface Props {
   streetSetups?: readonly BundleStreetSetup[];
   /** The drawn stops and platforms with their recorded step-free access. */
   stopAccess?: readonly StopAccess[];
+  /** Places per vehicle of each published line (`lineCapacities`), so the assignment weighs crowding. */
+  capacities?: LineCapacities;
   /** Saves Project preferences (the calibrated values); absent for people who may not edit the project. */
   onPreferences?: (doc: PreferencesDoc) => void;
   /** Tests inject these. */
@@ -76,6 +79,7 @@ interface Props {
 const DEFAULT_API = benefitsApi();
 const NO_SETUPS: readonly BundleStreetSetup[] = [];
 const NO_ACCESS: readonly StopAccess[] = [];
+const NO_CAPACITIES: LineCapacities = {};
 const card = "mt-4 rounded-2xl border border-slate-200 bg-white p-4 md:p-6";
 const th = "px-2 py-1.5 text-left font-medium text-slate-600";
 const td = "px-2 py-1.5 align-top";
@@ -172,6 +176,7 @@ export function DemandSection({
   canRun,
   streetSetups = NO_SETUPS,
   stopAccess = NO_ACCESS,
+  capacities = NO_CAPACITIES,
   onPreferences,
   api = DEFAULT_API,
   pollMs = 3000,
@@ -184,8 +189,8 @@ export function DemandSection({
   const auto = useMemo(() => hexZones(points, buffer, maxZones), [points, buffer, maxZones]);
   const zones = useMemo(() => activeZones(doc, auto.zones), [doc, auto.zones]);
   const transit = useMemo(
-    () => withStepFree(transitOf(timetable, preferences), stopAccess),
-    [timetable, preferences, stopAccess],
+    () => withStepFree(transitOf(timetable, preferences, capacities), stopAccess),
+    [timetable, preferences, stopAccess, capacities],
   );
   const zonesKey = useMemo(
     () => zones.map((z) => `${z.id}:${z.ring.length}:${z.ring[0]?.join(",")}`).join("|"),

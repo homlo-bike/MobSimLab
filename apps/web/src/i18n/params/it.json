@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Attesa prevista di un autobus a uno stop in tutte le direzioni",
     "street.junction_wait_zebra_s": "Tempo che un autobus perde rallentando davanti a un attraversamento pedonale dove i pedoni hanno la precedenza",
     "street.zebra_person_hold_s": "Per quanto tempo una persona sulle strisce trattiene un autobus",
-    "street.mixed_traffic_signal_share": "Quota del ritardo nel traffico di una strada principale dovuta all’attesa ai semafori"
+    "street.mixed_traffic_signal_share": "Quota del ritardo nel traffico di una strada principale dovuta all’attesa ai semafori",
+    "demand.transit.crowding.start_load_factor": "Assegnazione TPL: coefficiente di carico da cui l’affollamento pesa sul viaggio",
+    "demand.transit.crowding.full_multiplier": "Assegnazione TPL: peso di un minuto a bordo con tutti i posti occupati",
+    "demand.transit.crowding.max_multiplier": "Assegnazione TPL: peso massimo di un minuto a bordo in un veicolo sovraffollato",
+    "demand.transit.crowding.rounds": "Assegnazione TPL: cicli di assegnazione con affollamento (0 per nessuno)",
+    "street.stop_loading_areas": "Stalli di una fermata bus senza valore proprio (autobus che caricano passeggeri insieme)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",

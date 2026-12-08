@@ -42,6 +42,8 @@ For the period, with half an hour of service before it (so the line is full when
 
 Each street line runs the timetable the journey planner rides: a departure from its first end stop every headway (half the headway in the project's weekday peaks from Project preferences → Calendar and years, by default 07:00–09:00 and 16:00–19:00), the routed running time of each leg, the line's dwell at every stop and its layover at every end stop. One vehicle runs the whole circuit and takes the next departure once it is back; at an end stop it waits for its scheduled departure, so the layover soaks up delay.
 
+All street lines run together, so buses of different lines meet at the stops they share. Stops of the same name (the name you gave the stop, or its street's) within the same-name distance of Project preferences (`journey.same_name_station_m`) are one stop. A stop has **Loading areas**: how many buses can board there at the same time. Set it for a stop in the [street line tool](street-line-tool.md) (the stop's **Loading areas** field); left empty, it takes the library's `street.stop_loading_areas` (1). Where lines share a stop, the largest number given at it counts. A bus that finds every loading area taken waits behind the stop, first come first served, and boards when one is free (TCQSM, 3rd edition, chapter 6); a line's own buses queue behind each other the same way. At an end stop a bus waits for its departure off the stop and comes in to board for its dwell before it.
+
 Every trip meets its own traffic. The routed running time already holds the expected delay in main-road traffic (Project preferences: `street.mixed_traffic_delay_share` and `street.bus_lane_delay_share`); each trip gets between 0.4 and 2 times that delay (the assumption's low and high ends, most often the central value). The period runs as many times as the rail test (**Test settings**: runs, seed, late threshold), with half an hour of service before and after it.
 
 Each street line card shows:
@@ -52,14 +54,18 @@ Each street line card shows:
 - **Bunching**: the share of gaps between following vehicles shorter than half the planned gap, and the delay left at the end;
 - **Keeps to time** when less than 30 s of delay is left on average at the end of the half hour after the period, else **Delays pile up**.
 
+**Buses at the stops** lists every stop the street lines call at, those where buses queue first: the stop and its lines, its loading areas, the buses that call in the period's busiest hour, the share of buses that waited for a loading area, their average and longest wait, and the most buses waiting behind the stop at once (over all runs).
+
 ## Passenger loads
 
 With **Passenger loads** on, each drawn line (rail and street) gets a **Passengers** block: the busiest point in the period, the load there against the places in the vehicles, and how many people are left behind for the next vehicle.
 
+- **From the demand model.** When a demand model run is picked in the Demand section of the Tables tab, every line the run assigned takes its riders on each section from that run: the public transport assignment of the published lines, with changes between lines and crowding (ADR-0019). A section's riders in an hour are its riders over the run's period (morning peak, midday, evening peak, evening) divided by the period's hours; outside the four periods, what the weekday has beyond them over the night's hours. Where a line runs more or less often than in the run, its riders move with the frequency elasticity, as in the Tables tab. The line card says so. Lines the run does not have use the estimate below.
 - **Boardings** per station or stop are a weekday's, from the [Tables tab's ridership estimate](benefit-tables.md) (the `ridership_daily` formula over the people, jobs and students near the station, shared among the lines that call there). The Tables tab estimates the stations of the published network, so publish the rail timetable first. Under **Boardings per station or stop** you can type your own weekday number for any station or stop (all lines together); it replaces the estimate and is saved with the project. Leave the field empty to go back to the estimate.
 - **Hours.** Each hour of the project's weekday peaks (Project preferences → Calendar and years; by default 07:00–09:00 and 16:00–19:00) carries `benefit.ridership.peak_hour_share` of the day (10 %); the rest of the day is spread evenly over the other service hours of the weekday (by default 05:00–00:30).
 - **Where people go.** People who board at a stop ride to the line's other stops in proportion to those stops' boardings. In a peak hour the busier direction carries `benefit.ridership.peak_direction_share` of the riders (60 %); off the peak, and on a loop line, both are the same. Both shares are in the Tables tab's parameters.
 - **Places.** A train has its catalogue places times the units coupled; a bus has `mode.vehicle_capacity` (75, BRT 120, intercity coach 50).
+- **Load factor by section**: under each line's passengers, every section of the busiest hour with its riders per vehicle and its load factor (riders over places).
 - **Left behind**: on the busiest link of each hour, the riders above the places of the vehicles that pass in that hour, added over the period.
 - **Dwell at busy stations.** Drawn trains stand longer where many people board and alight, and the capacity test runs with those longer stops. A train stands for its doors to open and close (`dwell.door_open_close_s`) plus the time its busiest door channel takes: the people boarding and alighting each train, spread over the train's door channels (`dwell.door_channels_per_100m` over its length) and weighted by `dwell.door_peaking` for the doors nearest the platform entrances, times `dwell.board_s_per_pax` and `dwell.alight_s_per_pax`. A station never gets less than the line's usual dwell; the busiest hour of the period sets it. The train's card names the longest stop. Without passenger loads every stop keeps the line's dwell. Street lines keep their dwell.
 
@@ -111,5 +117,5 @@ A lines file can also hold the railway tool's service lines, `{"service_lines": 
 
 ## Not yet
 
-- Passenger loads use the line-by-line estimate above, not a full demand model with transfers between lines (ADR-0019).
-- Street lines run one after the other: buses of different lines do not meet each other at stops or junctions.
+- Without a demand model run, passenger loads use the line-by-line estimate above, without transfers between lines.
+- Buses of different lines meet at the stops they share, not at junctions: traffic at junctions is in each trip's routed delay. The [road simulation](road-simulation.md) runs the lines in traffic at junctions.

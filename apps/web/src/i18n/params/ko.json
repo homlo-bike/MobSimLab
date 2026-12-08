@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "전방향 정지 교차로에서 버스의 예상 대기 시간",
     "street.junction_wait_zebra_s": "보행자 우선 횡단보도 앞에서 감속하며 버스가 잃는 시간",
     "street.zebra_person_hold_s": "횡단보도 위 한 사람이 버스를 붙잡아 두는 시간",
-    "street.mixed_traffic_signal_share": "간선도로 교통 지체 중 신호 대기의 비율"
+    "street.mixed_traffic_signal_share": "간선도로 교통 지체 중 신호 대기의 비율",
+    "demand.transit.crowding.start_load_factor": "대중교통 배정: 혼잡이 통행에 부담을 주기 시작하는 재차율",
+    "demand.transit.crowding.full_multiplier": "대중교통 배정: 모든 자리가 찼을 때 차내 1분의 가중치",
+    "demand.transit.crowding.max_multiplier": "대중교통 배정: 초과 승차 차량에서 차내 1분의 최대 가중치",
+    "demand.transit.crowding.rounds": "대중교통 배정: 혼잡을 반영한 배정 횟수(0이면 없음)",
+    "street.stop_loading_areas": "값을 지정하지 않은 버스 정류장의 승하차 자리(동시에 승객을 태울 수 있는 버스 수)"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

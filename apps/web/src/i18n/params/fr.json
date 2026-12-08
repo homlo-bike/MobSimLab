@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Attente prévue d’un bus à un stop toutes directions",
     "street.junction_wait_zebra_s": "Temps qu’un bus perd en ralentissant devant un passage piéton où les piétons sont prioritaires",
     "street.zebra_person_hold_s": "Durée pendant laquelle une personne sur un passage piéton retient un bus",
-    "street.mixed_traffic_signal_share": "Part du retard dans la circulation d’un axe principal due à l’attente aux feux"
+    "street.mixed_traffic_signal_share": "Part du retard dans la circulation d’un axe principal due à l’attente aux feux",
+    "demand.transit.crowding.start_load_factor": "Affectation TC : taux de charge à partir duquel l’affluence pèse sur le trajet",
+    "demand.transit.crowding.full_multiplier": "Affectation TC : poids d’une minute à bord quand toutes les places sont prises",
+    "demand.transit.crowding.max_multiplier": "Affectation TC : poids maximal d’une minute à bord dans un véhicule bondé",
+    "demand.transit.crowding.rounds": "Affectation TC : tours d’affectation avec affluence (0 pour aucun)",
+    "street.stop_loading_areas": "Postes à quai d’un arrêt de bus sans valeur propre (bus pouvant prendre des voyageurs en même temps)"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

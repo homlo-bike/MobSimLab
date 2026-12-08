@@ -345,7 +345,9 @@
     "7cec7f07": "koszt budowy: zakup gruntów i nieruchomości",
     "812b3bb1": "Wyniki: podróże źle obsługiwane przez transport publiczny",
     "cdd1449a": "propozycje linii",
-    "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem"
+    "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem",
+    "29dab964": "rozkład potoków: tłok",
+    "08129c5c": "test systemu: linie uliczne spotykające się na wspólnych przystankach"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Strumienie drzwiowe pojazdu BRT, policzone z typowych układów, nie z tabeli źródłowej: przegubowy autobus BRT 18 m z czworgiem lub pięciorgiem podwójnych drzwi ma od 8 do 10 (ok. 45–55 na 100 m).",
     "a3f17a59": "Strumienie drzwiowe autobusu międzymiastowego, policzone z typowych układów, nie z tabeli źródłowej: jedne lub dwoje pojedynczych drzwi w autokarze 12 m dają 1 lub 2 (ok. 8–17 na 100 m).",
     "186a5c8f": "TCQSM, rozdział 6: wsiadanie do autobusu z opłatą uiszczoną przed wejściem trwa ok. 2,25–2,75 s na pasażera na strumień drzwiowy. Symulacja drogowa używa tej wartości dla linii ulicznych z opłatą poza pojazdem.",
-    "47d931eb": "TCQSM, rozdział 6: wsiadanie przednimi drzwiami z płaceniem kierowcy lub kasowaniem biletu trwa ok. 3–4,5 s na pasażera, zależnie od sposobu płatności. Symulacja drogowa używa tej wartości dla linii ulicznych z opłatą w pojeździe."
+    "47d931eb": "TCQSM, rozdział 6: wsiadanie przednimi drzwiami z płaceniem kierowcy lub kasowaniem biletu trwa ok. 3–4,5 s na pasażera, zależnie od sposobu płatności. Symulacja drogowa używa tej wartości dla linii ulicznych z opłatą w pojeździe.",
+    "0d28cc0c": "Napełnienie to pasażerowie podzieleni przez miejsca (siedzące i stojące). Tłok przeszkadza, gdy zajęta jest większość siedzeń, w autobusie i metrze od jednej trzeciej do połowy miejsc.",
+    "11dc3649": "Przegląd Wardmana i Whelana wycenia minutę na stojąco na około 1,5–2 minuty bez tłoku. Waga rośnie liniowo od 1 przy napełnieniu początkowym do tej wartości przy napełnieniu 1.",
+    "575cd455": "Powyżej napełnienia 1 pasażerowie zostają na przystanku zamiast się wciskać, więc waga kończy się tutaj, a przeciążona linia wciąż wiezie tych, którzy nie mają wyboru.",
+    "207c6728": "Każda runda waży odcinki według tłoku i rozkłada ponownie; obciążenia są średnią z rund, która ustala się po kilku. 0 rozkłada raz bez tłoku.",
+    "e830cdc5": "Stanowisko to miejsce przy krawężniku, gdzie jeden autobus przyjmuje pasażerów (TCQSM, rozdział 6). Większość przystanków ma jedno, ruchliwe wspólne często dwa lub trzy. Pierwszeństwo ma liczba podana dla przystanku w narzędziu linii ulicznych."
   }
 }

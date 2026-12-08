@@ -345,7 +345,9 @@
     "7cec7f07": "bouwkosten: aankoop van grond en vastgoed",
     "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
     "cdd1449a": "lijnvoorstellen",
-    "292f4b43": "wegsimulatie: zebrapaden met voorrang"
+    "292f4b43": "wegsimulatie: zebrapaden met voorrang",
+    "29dab964": "OV-toedeling: drukte",
+    "08129c5c": "systeemtest: straatlijnen die elkaar treffen bij gedeelde haltes"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Deurstromen van een BRT-voertuig, geteld uit gangbare indelingen, niet uit een brontabel: een geleede BRT-bus van 18 m met vier of vijf dubbele deuren heeft er 8 tot 10 (ongeveer 45 tot 55 per 100 m).",
     "a3f17a59": "Deurstromen van een streekbus, geteld uit gangbare indelingen, niet uit een brontabel: een of twee enkele deuren op een touringcar van 12 m geven 1 of 2 (ongeveer 8 tot 17 per 100 m).",
     "186a5c8f": "TCQSM hoofdstuk 6: instappen in een bus met vooraf betaald vervoerbewijs duurt ongeveer 2,25–2,75 s per reiziger per deurstroom. De wegsimulatie gebruikt dit voor straatlijnen waar buiten het voertuig wordt betaald.",
-    "47d931eb": "TCQSM hoofdstuk 6: instappen via de voordeur terwijl men de chauffeur betaalt of een kaartje valideert duurt ongeveer 3–4,5 s per reiziger, afhankelijk van de betaalwijze. De wegsimulatie gebruikt dit voor straatlijnen waar in het voertuig wordt betaald."
+    "47d931eb": "TCQSM hoofdstuk 6: instappen via de voordeur terwijl men de chauffeur betaalt of een kaartje valideert duurt ongeveer 3–4,5 s per reiziger, afhankelijk van de betaalwijze. De wegsimulatie gebruikt dit voor straatlijnen waar in het voertuig wordt betaald.",
+    "0d28cc0c": "Bezettingsgraad is reizigers gedeeld door plaatsen (zit en sta). Drukte stoort zodra de meeste zitplaatsen bezet zijn, in bus en metro een derde tot de helft van de plaatsen.",
+    "11dc3649": "Het overzicht van Wardman en Whelan stelt een staande minuut op zo'n 1,5 tot 2 minuten zonder drukte. Het gewicht stijgt rechtlijnig van 1 bij de beginbezetting tot deze waarde bij bezetting 1.",
+    "575cd455": "Boven bezetting 1 blijven reizigers achter in plaats van zich erin te persen; het gewicht stopt hier en een overvolle lijn vervoert nog wie geen andere keuze heeft.",
+    "207c6728": "Elke ronde weegt elk baanvak naar zijn drukte en deelt opnieuw toe; de belastingen zijn het gemiddelde van de rondes, dat na enkele vaststaat. 0 deelt eenmaal toe zonder drukte.",
+    "e830cdc5": "Een halteplaats is de ruimte langs de stoeprand waar één bus reizigers laat instappen (TCQSM hoofdstuk 6). De meeste haltes hebben er één, drukke gedeelde haltes vaak twee of drie. Het eigen getal van een halte in de straatlijntool gaat voor."
   }
 }

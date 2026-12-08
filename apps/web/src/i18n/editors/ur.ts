@@ -1772,4 +1772,26 @@ export const editorsUr = {
   "suggest.notRouted":
     "{name}: سڑکوں پر مکمل راستہ نہیں ملا۔ لائن کھولیں اور اس کے سرخ اسٹاپ ان سڑکوں پر لے جائیں جن پر بس چل سکتی ہے۔",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand": "طلب ماڈل کے رن سے ہر حصے پر مسافر، لائنوں کے درمیان تبدیلی اور ہجوم کے ساتھ۔",
+  "capacity.loads.sections": "ہر حصے کا لوڈ فیکٹر، {time}",
+  "capacity.loads.section": "حصہ",
+  "capacity.loads.perTrip": "فی گاڑی مسافر",
+  "capacity.loads.factor": "لوڈ فیکٹر",
+  "capacity.stops.title": "اسٹاپوں پر بسیں",
+  "capacity.stops.queued":
+    "{total} میں سے {n} اسٹاپوں پر بسیں خالی لوڈنگ جگہ کے لیے اسٹاپ کے پیچھے انتظار کرتی ہیں۔",
+  "capacity.stops.none": "کوئی بس لوڈنگ جگہ کا انتظار نہیں کرتی: ہر اسٹاپ پر رکنے والی بسوں کے لیے جگہ ہے۔",
+  "capacity.stops.table": "ہر اسٹاپ پر قطاریں",
+  "capacity.stops.stop": "اسٹاپ اور لائنیں",
+  "capacity.stops.areas": "لوڈنگ جگہیں",
+  "capacity.stops.perHour": "فی گھنٹہ بسیں",
+  "capacity.stops.share": "انتظار کرنے والی بسیں",
+  "capacity.stops.wait": "انتظار، منٹ (اوسط، سب سے لمبا)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "سب سے لمبی قطار",
+  "street.loadingAreas": "لوڈنگ جگہیں",
+  "street.loadingAreasHelp":
+    "اس اسٹاپ پر ایک ساتھ مسافر چڑھانے والی بسوں کی تعداد۔ خالی: لائبریری کی قدر۔ جہاں لائنیں اسٹاپ بانٹتی ہیں وہاں سب سے بڑی تعداد گنی جاتی ہے۔",
+  "capacity.street.together":
+    "سڑک کی تمام لائنیں ایک ساتھ چلیں: مختلف لائنوں کی بسیں مشترکہ اسٹاپوں پر ملتی ہیں اور تمام لوڈنگ جگہیں بھری ہوں تو قطار میں لگتی ہیں۔",
 } satisfies EditorMessages;

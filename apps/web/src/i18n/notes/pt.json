@@ -345,7 +345,9 @@
     "7cec7f07": "custo de construção: compra de terrenos e imóveis",
     "812b3bb1": "Resultados: viagens mal atendidas pelo transporte público",
     "cdd1449a": "sugestões de linhas",
-    "292f4b43": "simulação viária: passadeiras com prioridade"
+    "292f4b43": "simulação viária: passadeiras com prioridade",
+    "29dab964": "alocação de transporte público: lotação",
+    "08129c5c": "teste do sistema: linhas de rua que se encontram em paradas compartilhadas"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Canais de porta de um veículo BRT, contados em disposições típicas, não retirados de uma tabela de fonte: um autocarro BRT articulado de 18 m com quatro ou cinco portas duplas tem 8 a 10 (cerca de 45 a 55 por 100 m).",
     "a3f17a59": "Canais de porta de um autocarro interurbano, contados em disposições típicas, não retirados de uma tabela de fonte: uma ou duas portas simples num autocarro de 12 m dão 1 ou 2 (cerca de 8 a 17 por 100 m).",
     "186a5c8f": "TCQSM, capítulo 6: embarcar num autocarro com a tarifa paga antes do embarque leva cerca de 2,25–2,75 s por passageiro e canal de porta. A simulação rodoviária usa-o nas linhas de rua com pagamento fora do veículo.",
-    "47d931eb": "TCQSM, capítulo 6: embarcar pela porta da frente pagando ao motorista ou validando um bilhete leva cerca de 3–4,5 s por passageiro, conforme o meio de pagamento. A simulação rodoviária usa-o nas linhas de rua com pagamento a bordo."
+    "47d931eb": "TCQSM, capítulo 6: embarcar pela porta da frente pagando ao motorista ou validando um bilhete leva cerca de 3–4,5 s por passageiro, conforme o meio de pagamento. A simulação rodoviária usa-o nas linhas de rua com pagamento a bordo.",
+    "0d28cc0c": "A taxa de ocupação é passageiros por lugares (sentados e em pé). A lotação incomoda quando a maioria dos assentos está ocupada, entre um terço e metade dos lugares em ônibus e metrô.",
+    "11dc3649": "A revisão de Wardman e Whelan avalia um minuto em pé em cerca de 1,5 a 2 minutos sem lotação. O peso sobe em linha reta de 1 na ocupação inicial até este valor com ocupação 1.",
+    "575cd455": "Acima de ocupação 1 os passageiros ficam para trás em vez de se espremer; o peso para aqui e uma linha sobrecarregada ainda leva quem não tem outra opção.",
+    "207c6728": "Cada rodada pondera cada trecho pela lotação e aloca de novo; as cargas são a média das rodadas, que se estabilizam em poucas. 0 aloca uma vez sem lotação.",
+    "e830cdc5": "Uma vaga de embarque é o espaço junto ao meio-fio onde um ônibus embarca passageiros (TCQSM, capítulo 6). A maioria das paradas tem uma; paradas compartilhadas movimentadas, muitas vezes duas ou três. Vale o número próprio da parada na ferramenta de linhas de rua."
   }
 }

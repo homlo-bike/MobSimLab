@@ -1853,4 +1853,28 @@ export const editorsRu = {
   "suggest.notRouted":
     "{name}: полный маршрут по улицам не найден. Откройте линию и перенесите её красные остановки на улицы, по которым может ехать автобус.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Пассажиры на перегонах по расчёту модели спроса, с пересадками между линиями и давкой.",
+  "capacity.loads.sections": "Наполняемость по перегонам, {time}",
+  "capacity.loads.section": "Перегон",
+  "capacity.loads.perTrip": "Пассажиров на машину",
+  "capacity.loads.factor": "Наполняемость",
+  "capacity.stops.title": "Автобусы на остановках",
+  "capacity.stops.queued":
+    "На {n} из {total} остановок автобусы ждут за остановкой свободного места посадки.",
+  "capacity.stops.none":
+    "Ни один автобус не ждёт места посадки: на каждой остановке хватает места для автобусов.",
+  "capacity.stops.table": "Очереди на каждой остановке",
+  "capacity.stops.stop": "Остановка и линии",
+  "capacity.stops.areas": "Места посадки",
+  "capacity.stops.perHour": "Автобусов в час",
+  "capacity.stops.share": "Ждущие автобусы",
+  "capacity.stops.wait": "Ожидание, мин (среднее, наибольшее)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Самая длинная очередь",
+  "street.loadingAreas": "Места посадки",
+  "street.loadingAreasHelp":
+    "Сколько автобусов могут одновременно принимать пассажиров на этой остановке. Пусто: значение из библиотеки. Если остановку делят линии, берётся наибольшее число.",
+  "capacity.street.together":
+    "Все уличные линии шли вместе: автобусы разных линий встречаются на общих остановках и стоят в очереди, когда все места посадки заняты.",
 } satisfies EditorMessages;

@@ -19,6 +19,7 @@ added. Boarding at a stop recorded without step-free access costs ``demand.step_
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -369,6 +370,55 @@ def skims(bundle: Bundle, g: TransitGraph) -> TransitSkims:
         boardings=board,
         available=available,
     )
+
+
+def crowding_weight(load_factor: Floats, v: Any) -> Floats:
+    """Weight of a minute on board at each load factor (riders over places), Wardman and Whelan (2011).
+
+    1 up to ``demand.transit.crowding.start_load_factor``, then a straight line through
+    ``demand.transit.crowding.full_multiplier`` at a load factor of 1, at most
+    ``demand.transit.crowding.max_multiplier``.
+    """
+    start = min(v["demand.transit.crowding.start_load_factor"], 0.99)
+    full = v["demand.transit.crowding.full_multiplier"]
+    top = max(1.0, v["demand.transit.crowding.max_multiplier"])
+    w = 1.0 + (full - 1.0) * np.maximum(0.0, load_factor - start) / (1.0 - start)
+    out: Floats = np.minimum(w, top)
+    return out
+
+
+def section_places(bundle: Bundle, edges: pd.DataFrame, period: str, hours: float) -> Floats:
+    """Places offered over the period on each row of ``edges``.
+
+    On board rows: the vehicles of the period times the line's places; 0 elsewhere and on lines without places
+    or service.
+    """
+    t = bundle.transit
+    out = np.zeros(len(edges))
+    if hours <= 0:
+        return out
+    on = (edges["link_type"] == "on-board").to_numpy()
+    li = edges["line"].to_numpy()
+    pi = edges["pattern"].to_numpy()
+    for k in np.flatnonzero(on):
+        line = t.lines[int(li[k])]
+        hw = line.patterns[int(pi[k])].headway_s.get(period)
+        if line.capacity and hw:
+            out[k] = hours * 3600.0 / hw * line.capacity
+    return out
+
+
+def crowded(g: TransitGraph, weight: Floats) -> TransitGraph:
+    """``g`` with the ride of its first rows weighed by ``weight``; any rows beyond keep theirs."""
+    edges = g.edges.copy()
+    n = min(len(weight), len(edges))
+    tt = edges["trav_time"].to_numpy(dtype=np.float64).copy()
+    ivt = edges["ivt_s"].to_numpy(dtype=np.float64)
+    on = (edges["link_type"] == "on-board").to_numpy()
+    rows = np.flatnonzero(on[:n])
+    tt[rows] = ivt[rows] * weight[rows]
+    edges["trav_time"] = tt
+    return TransitGraph(edges=edges, n_zones=g.n_zones, n_vertices=g.n_vertices, n_base=g.n_base)
 
 
 def assign(g: TransitGraph, od: Floats) -> pd.DataFrame:

@@ -345,7 +345,9 @@
     "7cec7f07": "qurilish xarajati: yer va mulkni sotib olish",
     "812b3bb1": "Natijalar: jamoat transporti yomon xizmat koʻrsatadigan qatnovlar",
     "cdd1449a": "yo'nalish takliflari",
-    "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari"
+    "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari",
+    "29dab964": "jamoat transportini taqsimlash: tiqilinch",
+    "08129c5c": "tizim sinovi: ko‘cha yo‘nalishlari umumiy bekatlarda uchrashadi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "BRT transportining eshik oqimlari, manba jadvalidan emas, odatiy joylashuvlardan sanalgan: toʻrt yoki besh qoʻsh eshikli 18 m boʻgʻimli BRT avtobusida 8 tadan 10 tagacha (100 m ga taxminan 45–55).",
     "a3f17a59": "Shaharlararo avtobusning eshik oqimlari, manba jadvalidan emas, odatiy joylashuvlardan sanalgan: 12 m avtobusdagi bitta yoki ikkita yakka eshik 1 yoki 2 beradi (100 m ga taxminan 8–17).",
     "186a5c8f": "TCQSM, 6-bob: yoʻl haqi chiqishdan oldin toʻlangan avtobusga chiqish har bir eshik oqimida bir yoʻlovchiga taxminan 2,25–2,75 s oladi. Yoʻl simulyatsiyasi buni yoʻl haqini transportdan tashqarida oladigan koʻcha yoʻnalishlari uchun ishlatadi.",
-    "47d931eb": "TCQSM, 6-bob: haydovchiga toʻlab yoki chiptani tasdiqlab old eshikdan chiqish toʻlov usuliga qarab bir yoʻlovchiga taxminan 3–4,5 s oladi. Yoʻl simulyatsiyasi buni yoʻl haqini transport ichida oladigan koʻcha yoʻnalishlari uchun ishlatadi."
+    "47d931eb": "TCQSM, 6-bob: haydovchiga toʻlab yoki chiptani tasdiqlab old eshikdan chiqish toʻlov usuliga qarab bir yoʻlovchiga taxminan 3–4,5 s oladi. Yoʻl simulyatsiyasi buni yoʻl haqini transport ichida oladigan koʻcha yoʻnalishlari uchun ishlatadi.",
+    "0d28cc0c": "To‘lish darajasi – yo‘lovchilar sonining joylarga (o‘tirish va tik turish) nisbati. O‘rindiqlarning ko‘pi band bo‘lganda tiqilinch bezovta qiladi: avtobus va metroda joylarning uchdan biridan yarmigacha.",
+    "11dc3649": "Wardman va Whelan sharhi tik turib o‘tgan bir daqiqani tiqilinchsiz taxminan 1,5–2 daqiqaga tenglaydi. Og‘irlik boshlang‘ich to‘lishdagi 1 dan to‘lish 1 bo‘lgandagi shu qiymatgacha to‘g‘ri chiziq bo‘ylab oshadi.",
+    "575cd455": "To‘lish darajasi 1 dan oshganda yo‘lovchilar siqilish o‘rniga qolib ketadi, shuning uchun og‘irlik shu yerda to‘xtaydi va haddan ortiq to‘lgan yo‘nalish boshqa yo‘li yo‘qlarni tashishda davom etadi.",
+    "207c6728": "Har bir bosqich har bir oraliqni tiqilinchiga qarab tortib, qayta taqsimlaydi; yuklamalar bosqichlarning o‘rtachasi va bir nechtasidan so‘ng barqarorlashadi. 0 – tiqilinchsiz bir marta taqsimlash.",
+    "e830cdc5": "Chiqish-tushish joyi – bitta avtobus yo‘lovchi oladigan yo‘l cheti (TCQSM, 6-bob). Ko‘p bekatlarda bitta, gavjum umumiy bekatlarda ko‘pincha ikki yoki uchta. Ko‘cha yo‘nalishi vositasida bekatga berilgan son ustun."
   }
 }

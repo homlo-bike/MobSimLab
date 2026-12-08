@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Espera prevista de un autobús en un stop en todas direcciones",
     "street.junction_wait_zebra_s": "Tiempo que pierde un autobús al frenar ante un paso de cebra donde los peatones tienen prioridad",
     "street.zebra_person_hold_s": "Cuánto tiempo retiene a un autobús una persona en un paso de cebra",
-    "street.mixed_traffic_signal_share": "Parte del retraso en el tráfico de una vía principal que es espera en semáforos"
+    "street.mixed_traffic_signal_share": "Parte del retraso en el tráfico de una vía principal que es espera en semáforos",
+    "demand.transit.crowding.start_load_factor": "Asignación de transporte público: ocupación a partir de la cual la aglomeración pesa en el viaje",
+    "demand.transit.crowding.full_multiplier": "Asignación de transporte público: peso de un minuto a bordo con todas las plazas ocupadas",
+    "demand.transit.crowding.max_multiplier": "Asignación de transporte público: peso máximo de un minuto a bordo en un vehículo abarrotado",
+    "demand.transit.crowding.rounds": "Asignación de transporte público: rondas de asignación con aglomeración (0 para ninguna)",
+    "street.stop_loading_areas": "Plazas de una parada de autobús sin valor propio (autobuses que pueden cargar viajeros a la vez)"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

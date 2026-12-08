@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Bir otobüsün her yönden dur kavşağında beklenen bekleme süresi",
     "street.junction_wait_zebra_s": "Bir otobüsün, yayaların öncelikli olduğu bir yaya geçidi için yavaşlarken kaybettiği süre",
     "street.zebra_person_hold_s": "Yaya geçidindeki bir kişinin bir otobüsü ne kadar beklettiği",
-    "street.mixed_traffic_signal_share": "Ana yol trafiğindeki gecikmenin trafik ışıklarında beklemeye düşen payı"
+    "street.mixed_traffic_signal_share": "Ana yol trafiğindeki gecikmenin trafik ışıklarında beklemeye düşen payı",
+    "demand.transit.crowding.start_load_factor": "Toplu taşıma ataması: kalabalığın yolculuğu ağırlaştırmaya başladığı doluluk oranı",
+    "demand.transit.crowding.full_multiplier": "Toplu taşıma ataması: tüm yerler doluyken araçta bir dakikanın ağırlığı",
+    "demand.transit.crowding.max_multiplier": "Toplu taşıma ataması: aşırı dolu araçta bir dakikanın en yüksek ağırlığı",
+    "demand.transit.crowding.rounds": "Toplu taşıma ataması: kalabalıklı atama turları (0: yok)",
+    "street.stop_loading_areas": "Kendi değeri verilmemiş otobüs durağının yükleme yerleri (aynı anda yolcu alabilen otobüsler)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

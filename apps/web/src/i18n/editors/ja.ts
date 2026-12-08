@@ -1719,4 +1719,26 @@ export const editorsJa = {
   "suggest.notRouted":
     "{name}：道路上に完全なルートが見つかりませんでした。路線を開き、赤い停留所をバスが通れる道路に移してください。",
   "suggest.checkLine": "{name}：{check}",
+  "capacity.loads.fromDemand": "需要モデルの実行結果による区間ごとの乗客数（路線間の乗換と混雑を含む）。",
+  "capacity.loads.sections": "区間ごとの乗車率、{time}",
+  "capacity.loads.section": "区間",
+  "capacity.loads.perTrip": "1台あたりの乗客",
+  "capacity.loads.factor": "乗車率",
+  "capacity.stops.title": "停留所のバス",
+  "capacity.stops.queued":
+    "{total} 停留所のうち {n} 停留所で、バスが空いた乗降場所を停留所の後ろで待っています。",
+  "capacity.stops.none": "乗降場所を待つバスはありません。どの停留所にも停車するバスの余裕があります。",
+  "capacity.stops.table": "停留所ごとの待ち行列",
+  "capacity.stops.stop": "停留所と路線",
+  "capacity.stops.areas": "乗降場所",
+  "capacity.stops.perHour": "1時間あたりのバス",
+  "capacity.stops.share": "待つバス",
+  "capacity.stops.wait": "待ち時間、分（平均、最長）",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "最長の待ち行列",
+  "street.loadingAreas": "乗降場所",
+  "street.loadingAreasHelp":
+    "この停留所で同時に乗降できるバスの台数。空欄：ライブラリの値。路線が停留所を共有する場合は最大の数を使います。",
+  "capacity.street.together":
+    "すべての道路路線が一緒に運行しました。異なる路線のバスが共有停留所で出会い、乗降場所がすべて埋まると列に並びます。",
 } satisfies EditorMessages;

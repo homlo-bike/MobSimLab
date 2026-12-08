@@ -1798,4 +1798,28 @@ export const editorsNl = {
   "suggest.notRouted":
     "{name}: er is geen volledige route over de straten gevonden. Open de lijn en verplaats de rode haltes naar straten die de bus mag gebruiken.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Reizigers per baanvak uit de run van het vraagmodel, met overstappen tussen lijnen en drukte.",
+  "capacity.loads.sections": "Bezettingsgraad per baanvak, {time}",
+  "capacity.loads.section": "Baanvak",
+  "capacity.loads.perTrip": "Reizigers per voertuig",
+  "capacity.loads.factor": "Bezettingsgraad",
+  "capacity.stops.title": "Bussen bij de haltes",
+  "capacity.stops.queued":
+    "Bij {n} van {total} haltes wachten bussen achter de halte op een vrije halteplaats.",
+  "capacity.stops.none":
+    "Geen bus wacht op een halteplaats: elke halte heeft ruimte voor de bussen die er stoppen.",
+  "capacity.stops.table": "Wachtrijen per halte",
+  "capacity.stops.stop": "Halte en lijnen",
+  "capacity.stops.areas": "Halteplaatsen",
+  "capacity.stops.perHour": "Bussen per uur",
+  "capacity.stops.share": "Bussen die wachten",
+  "capacity.stops.wait": "Wachttijd, min (gemiddeld, langste)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Langste wachtrij",
+  "street.loadingAreas": "Halteplaatsen",
+  "street.loadingAreasHelp":
+    "Bussen die tegelijk reizigers kunnen laten instappen bij deze halte. Leeg: de waarde uit de bibliotheek. Delen lijnen de halte, dan telt het grootste getal.",
+  "capacity.street.together":
+    "Alle straatlijnen reden samen: bussen van verschillende lijnen ontmoeten elkaar bij gedeelde haltes en staan in de rij als alle halteplaatsen bezet zijn.",
 } satisfies EditorMessages;

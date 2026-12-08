@@ -345,7 +345,9 @@
     "7cec7f07": "biaya pembangunan: pembelian tanah dan properti",
     "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum",
     "cdd1449a": "saran trayek",
-    "292f4b43": "simulasi jalan: penyeberangan prioritas"
+    "292f4b43": "simulasi jalan: penyeberangan prioritas",
+    "29dab964": "pembebanan angkutan umum: kepadatan",
+    "08129c5c": "uji sistem: layanan jalan bertemu di halte bersama"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1247,6 +1249,11 @@
     "3dfd82c4": "Aliran pintu kendaraan BRT, dihitung dari tata letak umum, bukan dari tabel sumber: bus BRT gandeng 18 m dengan empat atau lima pintu ganda memiliki 8 sampai 10 (sekitar 45 sampai 55 per 100 m).",
     "a3f17a59": "Aliran pintu bus antarkota, dihitung dari tata letak umum, bukan dari tabel sumber: satu atau dua pintu tunggal pada bus 12 m memberi 1 atau 2 (sekitar 8 sampai 17 per 100 m).",
     "186a5c8f": "TCQSM bab 6: naik bus dengan tarif dibayar sebelum naik memakan sekitar 2,25–2,75 s per penumpang per aliran pintu. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di luar kendaraan.",
-    "47d931eb": "TCQSM bab 6: naik lewat pintu depan sambil membayar pengemudi atau memvalidasi tiket memakan sekitar 3–4,5 s per penumpang, tergantung cara membayar. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di dalam kendaraan."
+    "47d931eb": "TCQSM bab 6: naik lewat pintu depan sambil membayar pengemudi atau memvalidasi tiket memakan sekitar 3–4,5 s per penumpang, tergantung cara membayar. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di dalam kendaraan.",
+    "0d28cc0c": "Faktor muat adalah penumpang dibagi tempat (duduk dan berdiri). Kepadatan mulai terasa saat sebagian besar kursi terisi, sekitar sepertiga hingga separuh tempat di bus dan metro.",
+    "11dc3649": "Tinjauan Wardman dan Whelan menilai satu menit berdiri setara sekitar 1,5 hingga 2 menit tanpa kepadatan. Bobot naik lurus dari 1 pada faktor muat awal hingga nilai ini pada faktor muat 1.",
+    "575cd455": "Di atas faktor muat 1 penumpang tertinggal alih-alih berdesakan, jadi bobot berhenti di sini dan layanan yang kelebihan muatan tetap mengangkut yang tidak punya pilihan.",
+    "207c6728": "Tiap putaran membobot setiap ruas menurut kepadatannya lalu membebani ulang; beban adalah rata-rata putaran dan stabil setelah beberapa. 0 membebani sekali tanpa kepadatan.",
+    "e830cdc5": "Tempat naik turun adalah ruang tepi trotoar untuk satu bus menaikkan penumpang (TCQSM bab 6). Kebanyakan halte punya satu, halte bersama yang ramai sering dua atau tiga. Angka halte sendiri di alat layanan jalan yang berlaku."
   }
 }

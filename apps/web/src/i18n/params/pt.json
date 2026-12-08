@@ -702,7 +702,12 @@
     "street.junction_wait_all_way_stop_s": "Espera prevista de um autocarro num stop em todas as direções",
     "street.junction_wait_zebra_s": "Tempo que um autocarro perde a abrandar diante de uma passadeira onde os peões têm prioridade",
     "street.zebra_person_hold_s": "Quanto tempo uma pessoa numa passadeira retém um autocarro",
-    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos"
+    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos",
+    "demand.transit.crowding.start_load_factor": "Alocação de transporte público: ocupação a partir da qual a lotação pesa na viagem",
+    "demand.transit.crowding.full_multiplier": "Alocação de transporte público: peso de um minuto a bordo com todos os lugares ocupados",
+    "demand.transit.crowding.max_multiplier": "Alocação de transporte público: maior peso de um minuto a bordo num veículo superlotado",
+    "demand.transit.crowding.rounds": "Alocação de transporte público: rodadas de alocação com lotação (0 para nenhuma)",
+    "street.stop_loading_areas": "Vagas de embarque de uma parada sem valor próprio (ônibus que podem embarcar ao mesmo tempo)"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",
