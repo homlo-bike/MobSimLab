@@ -353,7 +353,9 @@
     "26f0b2fe": "évaluation : qui y gagne",
     "29dab964": "affectation TC : affluence",
     "08129c5c": "test du système : lignes routières se rencontrant aux arrêts communs",
-    "04549c99": "évaluation : niveaux de confiance"
+    "04549c99": "évaluation : niveaux de confiance",
+    "d70e623e": "évaluation : gain d'affluence",
+    "8947db2d": "évaluation : gain de fiabilité"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1287,6 +1289,11 @@
     "497b4ecb": "Un vert anticipé ne peut pas réduire le vert d'un autre mouvement sous son minimum : environ 7 s en ville (5 s sur les rues secondaires, 10 s là où beaucoup de piétons traversent), pour que personne n'ait un vert trop court.",
     "264ba0f6": "Une phase insérée doit seulement laisser passer le bus ou le tram en attente : 6 à 12 s de vert, puis le cycle reprend où il en était.",
     "a13373ec": "Le jaune dure 3 s dans la plupart des villes à 50 km/h, jusqu'à 4 s sur les rues plus rapides ; une phase insérée reçoit le même jaune de part et d'autre.",
-    "e85e5217": "La priorité conditionnelle sert surtout les véhicules en retard de 1 à 3 minutes ou plus, pour que les véhicules à l'heure ne prennent pas de vert au trafic transversal ; 2 minutes correspondent à la limite de retard des résultats."
+    "e85e5217": "La priorité conditionnelle sert surtout les véhicules en retard de 1 à 3 minutes ou plus, pour que les véhicules à l'heure ne prennent pas de vert au trafic transversal ; 2 minutes correspondent à la limite de retard des résultats.",
+    "e46c67bd": "Une minute à bord pèse plus quand le véhicule est bondé. L'unité TAG A5.3 (3.2.3, 3.2.4 et tableau 5) compte la baisse de l'affluence comme un gain de qualité du trajet, avec la règle de la moitié. Les poids selon le taux de charge sont ceux du modèle de demande (valeurs demand.transit.crowding), pour que l'évaluation et l'affectation concordent. Compté seulement par rapport à un scénario de base avec un test du système ; votre choix – fixe dans le calcul de Monte-Carlo.",
+    "badc1fdb": "Les voyageurs apprécient un service sur lequel ils peuvent compter. L'unité TAG A1.3 (section 6.5) valorise la dispersion des retards dans les transports publics. Compté seulement par rapport à un scénario de base avec un test du système ; votre choix – fixe dans le calcul de Monte-Carlo.",
+    "9187430c": "L'unité TAG A1.3 (6.5.3) recommande 1,4 pour tous les motifs et tous les modes de transport public. TAG ne donne pas de fourchette ; le bas et le haut sont la fourchette de MobSimLab, environ un tiers de part et d'autre.",
+    "b753537e": "Unité TAG A1.3 (6.5.5) : pour les transports publics autres que le train, faute de meilleures données, la valeur du temps d'attente (2,0) majorée de 20 %, soit 2,4. Le bas est la valeur du temps d'attente seule et le haut le 2,5 des transports publics (6.5.3) ; la fourchette est celle de MobSimLab.",
+    "d05ece7d": "Unité TAG A1.3 (6.5.3), d'après le Passenger Demand Forecasting Handbook : le retard moyen vaut 2,5 fois le temps à bord. Les facteurs du manuel par type de flux ne sont pas publics ; le bas et le haut sont la fourchette de MobSimLab, une demi-minute de part et d'autre."
   }
 }

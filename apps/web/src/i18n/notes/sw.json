@@ -353,7 +353,9 @@
     "26f0b2fe": "tathmini: nani ananufaika",
     "29dab964": "ugawaji wa usafiri wa umma: msongamano",
     "08129c5c": "jaribio la mfumo: njia za barabarani hukutana kwenye vituo vya pamoja",
-    "04549c99": "tathmini: viwango vya uhakika"
+    "04549c99": "tathmini: viwango vya uhakika",
+    "d70e623e": "tathmini: faida ya msongamano mdogo",
+    "8947db2d": "tathmini: faida ya kutegemewa"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1287,6 +1289,11 @@
     "497b4ecb": "Kijani cha mapema hakiwezi kufupisha kijani cha mwenendo mwingine chini ya kiwango cha chini: karibu sekunde 7 mjini (5 kwenye mitaa midogo, 10 penye watembea kwa miguu wengi), ili mtu asipate kijani kifupi mno.",
     "264ba0f6": "Awamu iliyoingizwa inahitaji tu kupitisha basi au tramu inayosubiri: sekunde 6 hadi 12 za kijani, kisha mzunguko unaendelea pale ulipokuwa.",
     "a13373ec": "Njano hudumu sekunde 3 katika miji mingi kwa km 50/saa, hadi sekunde 4 kwenye barabara za kasi zaidi; awamu iliyoingizwa hupata njano ile ile pande zote mbili.",
-    "e85e5217": "Kipaumbele cha masharti kwa kawaida hutolewa kwa magari yaliyochelewa dakika 1 hadi 3 au zaidi, ili yaliyo kwa wakati yasichukue kijani cha trafiki ya kukatiza; dakika 2 zinalingana na kikomo cha kuchelewa cha matokeo."
+    "e85e5217": "Kipaumbele cha masharti kwa kawaida hutolewa kwa magari yaliyochelewa dakika 1 hadi 3 au zaidi, ili yaliyo kwa wakati yasichukue kijani cha trafiki ya kukatiza; dakika 2 zinalingana na kikomo cha kuchelewa cha matokeo.",
+    "e46c67bd": "Dakika moja ndani ya chombo huwa nzito zaidi chombo kikiwa kimejaa. Kitengo cha TAG A5.3 (3.2.3, 3.2.4 na jedwali 5) kinahesabu kupungua kwa msongamano kama faida ya ubora wa safari, kwa kanuni ya nusu. Uzito kwa kipengele cha mzigo ni wa modeli ya mahitaji (thamani za demand.transit.crowding), ili tathmini na ugawaji vilingane. Inahesabiwa tu ukilinganisha na hali ya msingi yenye jaribio la mfumo; chaguo lako – haibadiliki katika hesabu ya Monte Carlo.",
+    "badc1fdb": "Abiria huthamini huduma wanayoweza kuitegemea. Kitengo cha TAG A1.3 (sehemu 6.5) kinathaminisha mtawanyiko wa kuchelewa katika usafiri wa umma. Inahesabiwa tu ukilinganisha na hali ya msingi yenye jaribio la mfumo; chaguo lako – haibadiliki katika hesabu ya Monte Carlo.",
+    "9187430c": "Kitengo cha TAG A1.3 (6.5.3) kinapendekeza 1.4 kwa madhumuni yote na njia zote za usafiri wa umma. TAG haitoi kiwango; chini na juu ni kiwango cha MobSimLab, karibu theluthi moja kila upande.",
+    "b753537e": "Kitengo cha TAG A1.3 (6.5.5): kwa usafiri wa umma usio wa reli, bila ushahidi bora, thamani ya muda wa kusubiri (2.0) pamoja na nyongeza ya 20 %, yaani 2.4. Chini ni thamani ya muda wa kusubiri pekee na juu ni 2.5 ya usafiri wa umma (6.5.3); kiwango ni cha MobSimLab.",
+    "d05ece7d": "Kitengo cha TAG A1.3 (6.5.3), kutoka Passenger Demand Forecasting Handbook: kuchelewa kwa wastani kuna thamani mara 2.5 ya muda ndani ya chombo. Vipengele vya kitabu hicho kwa aina ya mtiririko havijachapishwa; chini na juu ni kiwango cha MobSimLab, nusu dakika kila upande."
   }
 }

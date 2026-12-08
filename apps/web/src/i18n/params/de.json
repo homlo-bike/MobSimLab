@@ -734,7 +734,11 @@
     "road.tsp_min_green_s": "Signalpriorisierung: kürzestes Grün, das den anderen Strömen beim Verkürzen von Rot bleibt",
     "road.tsp_insert_green_s": "Signalpriorisierung: Grünzeit einer eingefügten Phase",
     "road.tsp_yellow_s": "Signalpriorisierung: Gelb vor und nach einer eingefügten Phase",
-    "road.tsp_late_min": "Signalpriorisierung: Minuten Verspätung, ab denen ein Fahrzeug als verspätet gilt"
+    "road.tsp_late_min": "Signalpriorisierung: Minuten Verspätung, ab denen ein Fahrzeug als verspätet gilt",
+    "appraisal.crowding.count": "Gedrängenutzen gegenüber dem Basisszenario: 1 gezählt, 0 nicht gezählt",
+    "appraisal.reliability.count": "Zuverlässigkeitsnutzen gegenüber dem Basisszenario: 1 gezählt, 0 nicht gezählt",
+    "appraisal.reliability.ratio": "Zuverlässigkeitsverhältnis: Wert der Standardabweichung der Verspätung zum Wert der mittleren Verspätung",
+    "appraisal.reliability.lateness_factor": "Wert einer Minute mittlerer Verspätung, in Minuten Fahrzeit an Bord"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

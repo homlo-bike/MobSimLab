@@ -734,7 +734,11 @@
     "road.tsp_min_green_s": "Sinyal önceliği: kırmızı kısaltılırken diğer akımlara kalan en kısa yeşil",
     "road.tsp_insert_green_s": "Sinyal önceliği: eklenen fazın yeşili",
     "road.tsp_yellow_s": "Sinyal önceliği: eklenen fazdan önce ve sonra sarı",
-    "road.tsp_late_min": "Sinyal önceliği: bir aracın gecikmiş sayıldığı dakika"
+    "road.tsp_late_min": "Sinyal önceliği: bir aracın gecikmiş sayıldığı dakika",
+    "appraisal.crowding.count": "Temel senaryoya göre kalabalık faydası: 1 sayılır, 0 sayılmaz",
+    "appraisal.reliability.count": "Temel senaryoya göre güvenilirlik faydası: 1 sayılır, 0 sayılmaz",
+    "appraisal.reliability.ratio": "Güvenilirlik oranı: gecikmenin standart sapmasının değeri bölü ortalama gecikmenin değeri",
+    "appraisal.reliability.lateness_factor": "Bir dakikalık ortalama gecikmenin değeri, araç içi süre dakikası cinsinden"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

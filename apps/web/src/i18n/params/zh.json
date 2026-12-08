@@ -734,7 +734,11 @@
     "road.tsp_min_green_s": "信号优先：缩短红灯时留给其他流向的最短绿灯",
     "road.tsp_insert_green_s": "信号优先：插入相位的绿灯时长",
     "road.tsp_yellow_s": "信号优先：插入相位前后的黄灯",
-    "road.tsp_late_min": "信号优先：车辆被视为晚点的分钟数"
+    "road.tsp_late_min": "信号优先：车辆被视为晚点的分钟数",
+    "appraisal.crowding.count": "相对于基准情景的拥挤效益：1 计入，0 不计入",
+    "appraisal.reliability.count": "相对于基准情景的可靠性效益：1 计入，0 不计入",
+    "appraisal.reliability.ratio": "可靠性比：晚点标准差的价值与平均晚点价值之比",
+    "appraisal.reliability.lateness_factor": "一分钟平均晚点的价值，以车内时间分钟计"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",
