@@ -290,6 +290,47 @@ describe.skipIf(!projectRunsBuilt())(
   },
 );
 
+type AppraisalOut = {
+  currency: string | null;
+  rows: { id: string; scope: string; enpv: number[]; bcr: number[]; enpvDraws?: unknown }[] | null;
+  years: unknown[] | null;
+  tornado: unknown[] | null;
+  mca: { lines: { id: string; rank: number }[] } | null;
+  base: string | null;
+  notes: string[];
+};
+
+describe.skipIf(!projectRunsBuilt())(
+  "a project's appraisal worked out on the server, as the Tables tab does",
+  () => {
+    it("gives each line's ENPV and BCR, the cash flow, the tornado and the lines' ranking", async () => {
+      const calls: string[] = [];
+      const data = async (name: string, args: unknown[]) =>
+        name === "appraisal" ? { grid: { kgPerKwh: 0.6, year: 2022 } } : benefitData(calls)(name, args);
+      const r = await buildInThread<AppraisalOut>(
+        "appraisalTables",
+        [exampleDocs(), [], null, null, null],
+        data,
+      );
+      const rows = r.rows!;
+      const lines = rows.filter((x) => x.scope === "line");
+      expect(lines.length).toBeGreaterThan(8);
+      const total = rows.find((x) => x.id === "total")!;
+      expect(total.enpv.every(Number.isFinite)).toBe(true);
+      expect(total.enpv[0]).toBeLessThanOrEqual(total.enpv[2]!);
+      // The draws are left out of the answer.
+      expect(total.enpvDraws).toBeUndefined();
+      expect(r.years!.length).toBeGreaterThan(20);
+      expect(r.tornado!.length).toBeGreaterThan(0);
+      expect(r.mca!.lines.map((l) => l.rank).sort((a, b) => a - b)[0]).toBe(1);
+      // No base scenario picked; access by band is not saved with the project.
+      expect(r.base).toBe("none");
+      expect(r.notes.some((n) => n.includes("access by income band"))).toBe(true);
+      expect(calls).toContain("indicators");
+    }, 240_000);
+  },
+);
+
 type Calendar = {
   network: { kind: string; topology: string; lines: string } | null;
   params: unknown;

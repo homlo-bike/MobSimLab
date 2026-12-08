@@ -179,6 +179,27 @@ async function connect(
     };
   };
   const projectRuns = {
+    appraisalTables: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        currency: "SYP",
+        rows: [{ id: "total", scope: "total", enpv: [-5, 10, 25], bcr: [0.9, 1.2, 1.5] }],
+        years: [{ year: 1 }],
+        tornado: [{ name: "input.capex", low: 1, high: 2 }],
+        switching: [],
+        tests: [],
+        draws: 200,
+        mca: { criteria: [], lines: [] },
+        whoGains: null,
+        affordability: null,
+        confidence: null,
+        units: null,
+        previousModes: null,
+        base: "none",
+        uncosted: [],
+        notes: ["one note of the appraisal"],
+      };
+    }),
     fareTables: vi.fn(async (_a: unknown, id: string) => {
       known(id);
       return {
@@ -284,6 +305,7 @@ describe("project tools", () => {
         "get_benefit_tables",
         "get_network_tables",
         "get_fare_tables",
+        "get_appraisal",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -441,6 +463,22 @@ describe("Tables tab tools", () => {
     expect(part.json!.value).toBe(20);
   });
 
+  it("give the appraisal per line with the cash flow and the tornado", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_appraisal", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.value).toMatchObject({
+      currency: "SYP",
+      rows: [{ id: "total", enpv: [-5, 10, 25] }],
+      cash_flow_by_year: [{ year: 1 }],
+      tornado: [{ name: "input.capex" }],
+      base_scenario_not_used_because: "none",
+      notes: ["one note of the appraisal"],
+    });
+    const part = await call("get_appraisal", { project_id: PROJECT, path: ["rows", 0, "bcr", 1] });
+    expect(part.json!.value).toBe(1.2);
+  });
+
   it("are not offered where the server cannot work them out", async () => {
     const { client } = await connect(["project:read"], { noTables: true });
     const names = (await client.listTools()).tools.map((t) => t.name);
@@ -449,6 +487,7 @@ describe("Tables tab tools", () => {
     expect(names).not.toContain("get_benefit_tables");
     expect(names).not.toContain("get_network_tables");
     expect(names).not.toContain("get_fare_tables");
+    expect(names).not.toContain("get_appraisal");
   });
 });
 
