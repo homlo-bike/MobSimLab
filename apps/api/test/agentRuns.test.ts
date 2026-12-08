@@ -452,3 +452,54 @@ describe("road runs", () => {
     expect(r.text).toContain("no street line can run: B1 (noRoute)");
   });
 });
+
+describe("run files", () => {
+  it("are listed with the replay and the road scenario", async () => {
+    const fileList = vi.fn(async () => ({
+      files: [{ name: "od.omx", mediaType: "application/x-hdf5", bytes: 2048 }],
+      replayBytes: 900,
+      scenarioBytes: 120,
+    }));
+    const { call } = await connect(["simulation:run"], { fileList });
+    const r = await call("list_run_files", { project_id: PROJECT, run_id: RUN });
+    expect(r.json!.files[0]).toEqual({ name: "od.omx", media_type: "application/x-hdf5", bytes: 2048 });
+    expect(r.json!.replay).toEqual({ name: "replay", bytes_compressed: 900 });
+    expect(r.json!.scenario.bytes).toBe(120);
+  });
+
+  it("are attached as files; the scenario as JSON, whole or in part", async () => {
+    const file = vi.fn(async () => ({
+      name: "od.omx",
+      mediaType: "application/x-hdf5",
+      content: Buffer.from("omx"),
+    }));
+    const replay = vi.fn(async () => Buffer.from([0x1f, 0x8b, 1]));
+    const roadScenario = vi.fn(async () => JSON.stringify({ lines: [{ name: "B1" }] }));
+    const { client, call } = await connect(["simulation:run"], { file, replay, roadScenario });
+    const raw = async (name: string) =>
+      (await client.callTool({
+        name: "read_run_file",
+        arguments: { project_id: PROJECT, run_id: RUN, name },
+      })) as {
+        content: Loose[];
+      };
+    const omx = await raw("od.omx");
+    expect(omx.content[1].resource.blob).toBe(Buffer.from("omx").toString("base64"));
+    const rp = await raw("replay");
+    expect(rp.content[1].resource.mimeType).toBe("application/gzip");
+    const sc = await call("read_run_file", {
+      project_id: PROJECT,
+      run_id: RUN,
+      name: "scenario",
+      path: ["lines", 0],
+    });
+    expect(sc.json!.value).toEqual({ name: "B1" });
+    const bad = await call("read_run_file", {
+      project_id: PROJECT,
+      run_id: RUN,
+      name: "scenario",
+      path: ["x"],
+    });
+    expect(bad.isError).toBe(true);
+  });
+});
