@@ -345,7 +345,9 @@
     "7cec7f07": "gharama ya ujenzi: ununuzi wa ardhi na mali",
     "812b3bb1": "Matokeo: safari ambazo usafiri wa umma unazihudumia vibaya",
     "cdd1449a": "mapendekezo ya njia",
-    "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele"
+    "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele",
+    "d44bd526": "mpangaji wa safari: egesha na usafiri",
+    "352f88c9": "mpangaji wa safari: baiskeli na usafiri"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1247,6 +1249,9 @@
     "3dfd82c4": "Mikondo ya mlango ya gari la BRT, imehesabiwa kutoka mipangilio ya kawaida, si kutoka jedwali la chanzo: basi la BRT lenye viungo la m 18 lenye milango minne au mitano ya pande mbili lina 8 hadi 10 (takriban 45 hadi 55 kwa kila m 100).",
     "a3f17a59": "Mikondo ya mlango ya basi la kati ya miji, imehesabiwa kutoka mipangilio ya kawaida, si kutoka jedwali la chanzo: mlango mmoja au miwili ya kawaida kwenye basi la m 12 hutoa 1 au 2 (takriban 8 hadi 17 kwa kila m 100).",
     "186a5c8f": "TCQSM sura ya 6: kupanda basi ambalo nauli yake imelipwa kabla ya kupanda huchukua takriban s 2.25–2.75 kwa kila abiria katika kila mkondo wa mlango. Uigaji wa barabara huitumia kwa njia za barabara zinazokusanya nauli nje ya gari.",
-    "47d931eb": "TCQSM sura ya 6: kupanda kupitia mlango wa mbele huku ukimlipa dereva au kuthibitisha tiketi huchukua takriban s 3–4.5 kwa kila abiria, kulingana na njia ya kulipa. Uigaji wa barabara huitumia kwa njia za barabara zinazokusanya nauli ndani ya gari."
+    "47d931eb": "TCQSM sura ya 6: kupanda kupitia mlango wa mbele huku ukimlipa dereva au kuthibitisha tiketi huchukua takriban s 3–4.5 kwa kila abiria, kulingana na njia ya kulipa. Uigaji wa barabara huitumia kwa njia za barabara zinazokusanya nauli ndani ya gari.",
+    "6be53286": "Kasi moja kwenye kila barabara iliyo wazi kwa magari, makutano na msongamano yakijumuishwa: karibu km 20/saa katikati ya mji yenye shughuli nyingi, km 30/saa kwenye mitaa ya mjini, km 45/saa kwenye barabara kuu za kutoka mjini.",
+    "b17a559e": "Kutafuta nafasi, kuegesha na kutembea hadi jukwaa: dakika chache kwenye maegesho madogo kando ya kituo, kumi au zaidi kwenye makubwa.",
+    "97771411": "Watumiaji wengi wa egesha na usafiri huendesha kilomita chache hadi karibu km 10 hadi kituoni; wachache huenda mbali zaidi kituo cha karibu kikiwa na maegesho."
   }
 }

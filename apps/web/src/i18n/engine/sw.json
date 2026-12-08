@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "Kituo cha mwisho hakiko kwenye barabara inayotumika.",
   "street.error.no_bus_roads": "Hakuna barabara ambazo mabasi yanaruhusiwa kutumia katika eneo hili.",
   "street.error.no_cycle_paths": "Hakuna mitaa wala njia zilizo wazi kwa baiskeli katika eneo hili.",
+  "street.error.no_drive_roads": "Hakuna barabara zilizo wazi kwa magari katika eneo hili.",
   "street.error.no_point": "Hakuna nukta yenye kitambulisho {id}",
   "street.error.no_walk_network": "Bado hakuna mtandao wa kutembea uliopakiwa kwa eneo hili.",
   "street.error.no_walk_paths": "Hakuna mitaa wala njia zinazoweza kutembewa katika eneo hili.",

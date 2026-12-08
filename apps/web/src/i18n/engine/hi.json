@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "टर्मिनल स्टॉप किसी उपयोगी सड़क पर नहीं है।",
   "street.error.no_bus_roads": "इस क्षेत्र में ऐसी कोई सड़क नहीं जिसका बसें उपयोग कर सकें।",
   "street.error.no_cycle_paths": "इस क्षेत्र में साइकिलों के लिए खुली कोई सड़क या पथ नहीं।",
+  "street.error.no_drive_roads": "इस क्षेत्र में कारों के लिए खुली कोई सड़क नहीं है।",
   "street.error.no_point": "id {id} वाला कोई बिंदु नहीं",
   "street.error.no_walk_network": "इस क्षेत्र के लिए अभी कोई पैदल नेटवर्क लोड नहीं है।",
   "street.error.no_walk_paths": "इस क्षेत्र में पैदल चलने योग्य कोई सड़क या पथ नहीं।",

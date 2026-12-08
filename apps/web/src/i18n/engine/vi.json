@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "Bến cuối không nằm trên đường mà xe đi được.",
   "street.error.no_bus_roads": "Không có đường nào xe buýt được phép dùng trong khu vực này.",
   "street.error.no_cycle_paths": "Không có đường phố hay lối đi nào cho xe đạp trong khu vực này.",
+  "street.error.no_drive_roads": "Không có đường nào cho ô tô đi trong khu vực này.",
   "street.error.no_point": "Không có điểm có mã {id}",
   "street.error.no_walk_network": "Chưa tải mạng lưới đi bộ cho khu vực này.",
   "street.error.no_walk_paths": "Không có đường phố hay lối đi nào đi bộ được trong khu vực này.",

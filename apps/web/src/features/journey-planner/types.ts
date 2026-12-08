@@ -15,6 +15,8 @@ export interface Stop {
   platform_code?: string;
   /** Ground height in metres (not GTFS); walks to and from the stop are timed on its slope. */
   elevation_m?: number;
+  /** GTFS: 1 step-free, 2 not; absent: unknown. Step-free journeys use only stops with 1. */
+  wheelchair_boarding?: 1 | 2;
 }
 
 export interface Route {
@@ -100,6 +102,8 @@ export interface Settings {
   max_rides: number;
   service_id: string | null;
   arrive_by_window_s: number;
+  /** Journeys only board and alight at step-free stops (`wheelchair_boarding` 1). */
+  step_free: boolean;
 }
 
 export type TimeMode = "depart_at" | "arrive_by";
@@ -133,6 +137,20 @@ export interface RoutedWalk {
   duration_s: number;
 }
 
+/** How a journey reaches its first station: by car to a park and ride station, or by bicycle. */
+export type ParkMode = "car" | "bike";
+
+/** A drive or ride along the streets from A to a station where the car or bicycle is parked. */
+export interface RoutedPark {
+  stop_id: string;
+  mode: ParkMode;
+  distance_m: number;
+  /** Driving or cycling, then parking and walking to the platform, s (`park_s` included). */
+  duration_s: number;
+  /** Time to park and walk to the platform, s. */
+  park_s: number;
+}
+
 /** A walk at a change from one stop to another routed along the streets. */
 export interface RoutedTransfer {
   from_stop_id: string;
@@ -152,6 +170,8 @@ export interface RoutedWalks {
   transfers?: RoutedTransfer[];
   direct_m?: number;
   direct_s?: number;
+  /** Drives or rides from A to stations to park at; the journey may start with one instead of a walk. */
+  park?: RoutedPark[];
 }
 
 export interface Place {
@@ -174,6 +194,17 @@ export type Leg =
     }
   | { type: "wait"; kind: "initial" | "transfer"; at: Place; start_s: number; end_s: number }
   | {
+      type: "park_ride";
+      mode: ParkMode;
+      from: Place;
+      to: Place;
+      start_s: number;
+      end_s: number;
+      distance_m: number;
+      /** Of `end_s - start_s`: time to park and walk to the platform. */
+      park_s: number;
+    }
+  | {
       type: "ride";
       route_id: string;
       route_short_name: string;
@@ -195,6 +226,8 @@ export interface Breakdown {
   transfer_walk_s: number;
   transfer_wait_s: number;
   early_arrival_s: number;
+  /** Driving or cycling to the station and parking (park and ride, bike and ride). */
+  park_ride_s?: number;
 }
 
 export interface Journey {

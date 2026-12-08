@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "የመጨረሻ ማቆሚያው ጥቅም ላይ ሊውል በሚችል መንገድ ላይ አይደለም።",
   "street.error.no_bus_roads": "በዚህ አካባቢ አውቶቡሶች ሊጠቀሙባቸው የሚችሉ መንገዶች የሉም።",
   "street.error.no_cycle_paths": "በዚህ አካባቢ ለብስክሌቶች ክፍት የሆኑ መንገዶች ወይም ጎዳናዎች የሉም።",
+  "street.error.no_drive_roads": "በዚህ አካባቢ ለመኪናዎች ክፍት የሆኑ መንገዶች የሉም።",
   "street.error.no_point": "መለያ {id} ያለው ነጥብ የለም",
   "street.error.no_walk_network": "ለዚህ አካባቢ የእግር መንገድ አውታር ገና አልተጫነም።",
   "street.error.no_walk_paths": "በዚህ አካባቢ በእግር የሚሄድባቸው መንገዶች ወይም ጎዳናዎች የሉም።",
