@@ -457,6 +457,47 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
     );
   }
 
+  if (d.projectRuns) {
+    const tables = d.projectRuns;
+    server.registerTool(
+      "get_network_tables",
+      {
+        title: "Get network tables",
+        description:
+          "The Tables tab's network tables of the project, worked out now from its saved data as the page works them " +
+          "out after Recalculate: each line's facts (length, stops, spacing, trip time, speed, peak and off-peak " +
+          "headways, first and last departure, service hours, trips a day, vehicles in service and fleet, vehicle, " +
+          "places, capacity an hour, vehicle-hours and km a year), the infrastructure quantities per rail mode and " +
+          "per street line, each line's weekday riders from the benefit tables (low, medium, high), and the energy " +
+          "plugin's electricity, diesel and greenhouse gas emissions a year per line, per mode and in total with the " +
+          "country's grid. Takes up to a few minutes on a large network. Large answers come back as an attached JSON " +
+          "file; read a part with path.",
+        inputSchema: { project_id: projectId, path },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; path?: (string | number)[] }) => {
+        const n = await tables.networkTables(actor, a.project_id);
+        const value = {
+          lines: n.facts,
+          infrastructure: n.quantities,
+          riders_per_weekday: n.riders,
+          energy: n.energy,
+          grid_kg_co2e_per_kwh: n.grid,
+          notes: n.notes,
+        };
+        return deliver(
+          `mobsimlab://projects/${a.project_id}/tables/network.json`,
+          {
+            holds:
+              "Tables tab, network tables (summary, infrastructure, service and fleet, energy), worked out from the saved data now",
+            ...(a.path?.length ? { path: a.path } : {}),
+          },
+          pick(value, a.path),
+        );
+      }),
+    );
+  }
+
   server.registerTool(
     "get_assumptions_report",
     {
