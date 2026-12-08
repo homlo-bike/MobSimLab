@@ -171,6 +171,18 @@ impl RailDesigner {
         serde_json::to_string(&Terrain::tile_points(x, y)).unwrap_or_else(|_| "[]".into())
     }
 
+    /// Purpose: the alignments of a LandXML 1.2 file as tracks to add (#291), in the local metres
+    /// of `origin_json` (JSON `[lon, lat]`, the drawing's origin) or, with "null", of the middle of
+    /// the file's alignments. The file must name its grid: UTM or one of the national grids of
+    /// `rail_design::exchange::grids`.
+    /// Output: JSON `rail_design::exchange::landxml_read::Imported`; Err (engine message) for a
+    /// file that is not LandXML, has no known grid or no alignments.
+    pub fn read_landxml(xml: &str, origin_json: &str) -> Result<String, JsValue> {
+        let origin: Option<[f64; 2]> = serde_json::from_str(origin_json).map_err(js)?;
+        let r = rail_design::exchange::landxml_read::read(xml, origin).map_err(|e| js_error(&e))?;
+        serde_json::to_string(&r).map_err(js).map_err(JsValue::from)
+    }
+
     /// Purpose: add a terrain tile's heights (JSON list of metres or null, in the order of
     /// [`RailDesigner::terrain_tile_points`]). Side effects: the next build gives the tracks
     /// vertical profiles over it.
