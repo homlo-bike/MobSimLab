@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Żaden tor nie łączy przystanków w kierunku powrotnym: {gap}.",
   "rail.track.storage_unreached": "Żaden pociąg nie dojedzie do tego toru postojowego: łączy się w {station} z torem stacyjnym {tracks}, do którego nie prowadzi żaden tor szlakowy. Połącz go z torem stacyjnym używanym przez linię albo rozjazdem z linią.",
   "api.simulation.demand_run_not_finished_design": "obliczenie popytu jeszcze się nie zakończyło; linie projektuje się z jego podróży",
+  "api.simulation.demand_run_not_finished_matrix": "obliczenie popytu jeszcze się nie skończyło; macierz aut pochodzi z jego podróży",
   "api.simulation.line_design_no_options": "ten projekt linii nie ma opcji do zapisania",
   "api.simulation.no_such_demand_run": "nie ma takiego obliczenia popytu w tym projekcie",
   "api.simulation.no_such_line_design": "nie ma takiego projektu linii w tym projekcie"
