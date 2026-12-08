@@ -13,6 +13,13 @@ import type { Estimate as CostEstimate } from "../src/features/costs/model";
 import type { DemandRidership } from "../src/features/demand/ridership";
 import { AppraisalSection } from "../src/features/appraisal/AppraisalSection";
 import {
+  classOf,
+  gainClasses,
+  type ZoneMapInput,
+  zoneMapValues,
+  zoneScale,
+} from "../src/features/appraisal/zoneMap";
+import {
   appraisalLines,
   buildQuantities,
   countryFacts,
@@ -52,6 +59,15 @@ import {
   HEALTH_COUNT,
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
+import {
+  CROWDING_COUNT,
+  crowdHoursPerRider,
+  crowdingWeight,
+  type LineTest,
+  RELIABILITY_COUNT,
+} from "../src/features/appraisal/model";
+import { withBase } from "../src/features/appraisal/vsBase";
+import { lineTest, networkKey, testSummary, withTest } from "../src/features/capacity/testSummary";
 import {
   accessByBand,
   EQUITY_COUNT,
@@ -1998,5 +2014,341 @@ describe("confidence label links (#314)", () => {
       "appraisal.settings",
       "apr-set-appraisal.vot.commute",
     ]);
+  });
+});
+
+describe("where the benefits land (#315)", () => {
+  const ring = (x: number): [number, number][] => [
+    [x, 0],
+    [x + 1, 0],
+    [x + 1, 1],
+    [x, 1],
+    [x, 0],
+  ];
+  const RINGS = new Map([
+    ["a", ring(0)],
+    ["b", ring(1)],
+    ["c", ring(2)],
+  ]);
+  const INPUT: ZoneMapInput = {
+    zones: [
+      { id: "a", lonlat: [0.5, 0.5], people: 1000, benefit: 100 },
+      { id: "b", lonlat: [1.5, 0.5], people: 0, benefit: -10 },
+      { id: "c", lonlat: [2.5, 0.5], people: 2000, benefit: 0 },
+      // A zone of the run that is no longer drawn has no outline and is left out.
+      { id: "gone", lonlat: [9.5, 0.5], people: 500, benefit: 50 },
+    ],
+    days: 300,
+    k: [0.5, 1, 2],
+    currency: "EUR",
+    bands: { a: 2, b: null, c: 4 },
+  };
+
+  it("scales a weekday's benefit to a year with the lines' days and the appraisal's draws", () => {
+    // 1,000 of 1,500 a weekday on 300 days, 500 on 360 days: 320 days.
+    const s = zoneScale(
+      [
+        { userDay: 1000, days: 300 },
+        { userDay: 500, days: 360 },
+        { userDay: null, days: 365 },
+      ],
+      [80, 100, 150],
+    )!;
+    expect(s.days).toBeCloseTo(320, 9);
+    expect(s.k).toEqual([0.8, 1, 1.5]);
+    expect(zoneScale([{ userDay: 0, days: 300 }], [0, 0, 0])).toBeNull();
+  });
+
+  it("maps the users' benefit a year, total and per resident, at the low, medium and high case", () => {
+    const med = zoneMapValues(INPUT, RINGS, null, "benefit", 1);
+    expect(med.map((z) => [z.id, z.value, z.band])).toEqual([
+      ["a", 30_000, 2],
+      ["b", -3000, null],
+      ["c", 0, 4],
+    ]);
+    expect(zoneMapValues(INPUT, RINGS, null, "benefit", 0)[0]!.value).toBe(15_000);
+    expect(zoneMapValues(INPUT, RINGS, null, "benefit", 2)[0]!.value).toBe(60_000);
+    // Per resident: 30,000 over 1,000 people; a zone without residents has none.
+    expect(zoneMapValues(INPUT, RINGS, null, "perResident", 1).map((z) => z.value)).toEqual([30, null, 0]);
+  });
+
+  it("maps the gain in jobs reachable within 45 minutes from the access result", () => {
+    const r = (jobs: number) => ({ jobs: [0, jobs, 0], schools: [0, 2, 0], hospitals: [0, 1, 0] });
+    const access = {
+      zones: [
+        { id: "a", ring: ring(0) },
+        { id: "c", ring: ring(2) },
+      ],
+      before: [r(100), r(500)],
+      after: [r(350), r(500)],
+    };
+    expect(zoneMapValues(INPUT, RINGS, access, "jobs", 1).map((z) => z.value)).toEqual([250, null, 0]);
+    expect(zoneMapValues(INPUT, RINGS, null, "jobs", 1).every((z) => z.value === null)).toBe(true);
+  });
+
+  it("classes the gains in fifths, with losses and no change apart", () => {
+    const b = gainClasses([null, -5, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(b).toEqual([2, 4, 6, 8, 10]);
+    expect([-5, 0, 1, 2, 3, 10, 99].map((v) => classOf(v, b))).toEqual([-1, 0, 1, 1, 2, 5, 5]);
+    expect(classOf(null, b)).toBeNull();
+    // Equal values share one class.
+    expect(gainClasses([5, 5, 5])).toEqual([5]);
+    expect(gainClasses([0, -1])).toEqual([]);
+  });
+
+  it("hands the GIS tab the demand run's zones with their income bands and the draws' range", () => {
+    const onZoneMap = vi.fn();
+    render(
+      <AppraisalSection
+        costs={{ estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8, perUsd: 0.9 }}
+        benefits={{ ...BENEFITS, gdpPerCapita: 10_000 }}
+        fares={null}
+        demand={{
+          ...DEMAND,
+          zones: [
+            { id: "a", lonlat: [0.5, 0.5], people: 1000, benefit: 100 },
+            { id: "b", lonlat: [9.5, 0.5], people: 1000, benefit: 300 },
+          ],
+        }}
+        regions={[{ id: "r", name: "r", ring: ring(0), source: "drawn", values: { gdpPerCapita: 4000 } }]}
+        onZoneMap={onZoneMap}
+        preferences={null}
+        doc={null}
+        draws={20}
+      />,
+    );
+    const m = onZoneMap.mock.calls.at(-1)![0] as ZoneMapInput;
+    expect(m.zones).toHaveLength(2);
+    expect(m.k[1]).toBe(1);
+    expect(m.k[0]).toBeLessThanOrEqual(1);
+    expect(m.k[2]).toBeGreaterThanOrEqual(1);
+    expect(m.days).toBeGreaterThan(0);
+    // Zone a is in a region at 0.4 of the country's GDP per person; zone b is in none.
+    expect(m.bands.b).toBeNull();
+    expect(m.bands.a).not.toBeNull();
+  });
+});
+
+describe("map of where the benefits land in the GIS tab (#315)", () => {
+  it("asks for the appraisal first, then shows the measure's legend and the income bands", async () => {
+    const { ZoneBenefitMap } = await import("../src/features/appraisal/ZoneBenefitMap");
+    const props = { map: null, access: null, timetable: null, preferences: null, doc: null };
+    const { rerender } = render(<ZoneBenefitMap {...props} input={null} />);
+    expect(screen.getByText(/Open the appraisal in the Tables tab/)).toBeTruthy();
+    const ring: [number, number][] = [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+      [0, 0],
+    ];
+    const input: ZoneMapInput = {
+      zones: [{ id: "z1", lonlat: [0.5, 0.5], people: 100, benefit: 10 }],
+      days: 300,
+      k: [0.5, 1, 2],
+      currency: "EUR",
+      bands: { z1: 1 },
+    };
+    rerender(
+      <ZoneBenefitMap
+        {...props}
+        input={input}
+        doc={{ source: "own", zones: [{ id: "z1", name: "Z1", ring, values: {} }] }}
+      />,
+    );
+    expect(screen.getByText("Users' benefit a year, at the demand of the run")).toBeTruthy();
+    expect(screen.getByText("up to €3.0K")).toBeTruthy();
+    fireEvent.click(screen.getByLabelText("Outline each zone's income band"));
+    expect(screen.getByText("Lowest")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Show"), { target: { value: "jobs" } });
+    expect(screen.getByText(/Run Access to opportunities above/)).toBeTruthy();
+  });
+});
+
+describe("crowding and reliability against the base scenario (#304)", () => {
+  // The base scenario: 1,000 boardings in the tested period, lateness spread 4 minutes; 100 rider-hours on
+  // board on full links and 50 on links at 40 % of the places. The design: 1,200 boardings, spread 2 minutes,
+  // 100 rider-hours at 75 % of the places.
+  const base: LineTest = {
+    boardings: 1000,
+    sdLateS: 240,
+    links: [
+      [100, 1],
+      [50, 0.4],
+    ],
+  };
+  const scheme: LineTest = { boardings: 1200, sdLateS: 120, links: [[100, 0.75]] };
+  const vs = line({ userDay: 0, carKmDay: 0, vsBase: { scheme, base, votHour: 10 } });
+
+  it("weighs a minute on board as the demand model does", () => {
+    // Central: 1 up to 0.5 of the places, 1.6 when full, at most 2.5.
+    expect(crowdingWeight(0.4, 0.5, 1.6, 2.5)).toBe(1);
+    expect(crowdingWeight(0.75, 0.5, 1.6, 2.5)).toBeCloseTo(1.3, 9);
+    expect(crowdingWeight(1, 0.5, 1.6, 2.5)).toBeCloseTo(1.6, 9);
+    expect(crowdingWeight(2, 0.5, 1.6, 2.5)).toBe(2.5);
+    // Base: 100 h × 0.6 extra over 1,000 riders; design: 100 h × 0.3 over 1,200.
+    expect(crowdHoursPerRider(base, 0.5, 1.6, 2.5)).toBeCloseTo(0.06, 9);
+    expect(crowdHoursPerRider(scheme, 0.5, 1.6, 2.5)).toBeCloseTo(0.025, 9);
+  });
+
+  it("values both by the rule of a half, as rows of their own, by hand", () => {
+    const years = cashFlow(input([vs]), [vs], central, null, { build: 1, period: 10 });
+    // Crowding: (0.06 − 0.025) h × (1,000 + 1,200) ÷ 2 riders × 10 an hour = 385 a weekday, 300 weekdays.
+    expect(years[1]!.crowding).toBeCloseTo(385 * 300, 6);
+    // Reliability (tram, a rail mode): 1.4 × 2.5 × (240 − 120) s ÷ 3,600 × 1,100 × 10 = 1,283.33 a weekday.
+    expect(years[1]!.reliability).toBeCloseTo(((1.4 * 2.5 * 120) / 3600) * 1100 * 10 * 300, 6);
+    // A bus line takes TAG's 2.4 for public transport other than rail.
+    const bus = { ...vs, mode: "bus" };
+    expect(
+      cashFlow(input([bus]), [bus], central, null, { build: 1, period: 10 })[1]!.reliability,
+    ).toBeCloseTo(((1.4 * 2.4 * 120) / 3600) * 1100 * 10 * 300, 6);
+    const r = present(years, central, input([vs]), [vs]);
+    expect(r.crowding).toBeCloseTo(
+      npv(
+        years.map((y) => y.crowding),
+        0.1,
+      ),
+      3,
+    );
+    expect(r.benefits).toBeCloseTo(
+      r.user + r.fares + r.external + r.health + r.crowding + r.reliability + r.carbon + r.gdp,
+      3,
+    );
+    // Each can be switched off on its own.
+    const off = cashFlow(
+      input([vs], { ...PREFS, [CROWDING_COUNT]: 0, [RELIABILITY_COUNT]: 0 }),
+      [vs],
+      central,
+      null,
+      { build: 1, period: 10 },
+    );
+    expect(off.every((y) => y.crowding === 0 && y.reliability === 0)).toBe(true);
+    // Without a base scenario both are empty.
+    const none = cashFlow(input([line()]), [line()], central, null, { build: 1, period: 10 });
+    expect(none.every((y) => y.crowding === 0 && y.reliability === 0)).toBe(true);
+  });
+
+  it("gets a tornado bar for the reliability ratio and the crowding weights", () => {
+    const a = appraise(input([vs]), 20);
+    const names = a.tornado.map((b) => b.name);
+    expect(names).toContain("appraisal.reliability.ratio");
+    expect(names).toContain("demand.transit.crowding.full_multiplier");
+    // Without a base scenario they move nothing and are not shown.
+    expect(appraise(input([line()]), 20).tornado.map((b) => b.name)).not.toContain(
+      "appraisal.reliability.ratio",
+    );
+  });
+
+  it("summarises a system test by line and keeps one per network", () => {
+    const load = {
+      id: "m1",
+      name: "M1",
+      daily: 10_000,
+      busiest: null,
+      left_behind: 0,
+      missing: [],
+      // Two links each way: one hour, riders and riders over places.
+      period_links: [
+        [600, 0.8],
+        [300, 0.4],
+        [500, 0.7],
+        [200, 0.3],
+      ] as [number, number][],
+      circuit_links: 4,
+    };
+    const shares = { peakHour: 0.1, peakDirection: 0.6 };
+    // 08:00–09:00 is a peak hour: 10 % of the weekday's boardings. A 20-minute trip each way: 10 min a link.
+    const t = lineTest(load, 90, 2 * 1200, 8 * 3600, 9 * 3600, shares)!;
+    expect(t.boardings).toBeCloseTo(1000, 9);
+    expect(t.sdLateS).toBe(90);
+    expect(t.links[0]![0]).toBeCloseTo(600 / 6, 9);
+    expect(t.links[0]![1]).toBe(0.8);
+    const planned = { sd_lateness_s: 90, run_s: 1200 } as Parameters<typeof testSummary>[0][0]["planned"];
+    const s = testSummary(
+      [{ id: "m1", name: "M1", planned }],
+      [],
+      { "rail:m1": load },
+      8 * 3600,
+      9 * 3600,
+      shares,
+    );
+    expect(s.lines["rail:m1"]).toEqual({ name: "M1", ...t });
+    // A run saved before the lateness was kept has none: no summary.
+    const old = { ...planned, sd_lateness_s: undefined };
+    expect(
+      testSummary([{ id: "m1", name: "M1", planned: old }], [], { "rail:m1": load }, 0, 1, shares).lines,
+    ).toEqual({});
+    let a = withTest(null, "n1", s);
+    a = withTest(a, "n2", s);
+    a = withTest(a, "n1", s);
+    expect(Object.keys(a.tests)).toEqual(["n2", "n1"]);
+    for (let i = 0; i < 30; i++) a = withTest(a, `x${i}`, s);
+    expect(Object.keys(a.tests)).toHaveLength(21);
+  });
+
+  it("finds the base scenario's test by its network and says why there is none", () => {
+    const railway = { stations: [], tracks: [] };
+    const scenario = { id: "s1", name: "Today", savedAt: "", railway, streetLines: null } as never;
+    const test = (lines: Record<string, LineTest>) => ({
+      savedAt: "",
+      from_s: 0,
+      to_s: 3600,
+      lines: lines as never,
+    });
+    const archive = {
+      tests: {
+        [networkKey(railway, undefined)]: test({ "rail:a": base }),
+        now: test({ "rail:a": scheme }),
+      },
+    };
+    const b = { base: "s1", scenarios: [scenario], archive, now: "now", votHour: 10 };
+    const out = withBase([line()], b);
+    expect(out.reason).toBeNull();
+    expect(out.lines[0]!.vsBase).toEqual({ scheme, base, votHour: 10 });
+    expect(withBase([line()], { ...b, base: null }).reason).toBe("none");
+    expect(withBase([line()], { ...b, now: "other" }).reason).toBe("noTest");
+    expect(withBase([line()], { ...b, votHour: null }).reason).toBe("noVot");
+    expect(withBase([line({ id: "rail:b" })], b).reason).toBe("noLines");
+    const later = { tests: { ...archive.tests, now: { ...archive.tests.now, from_s: 1800 } } };
+    expect(withBase([line()], { ...b, archive: later }).reason).toBe("period");
+  });
+
+  it("shows the rows in the appraisal, empty with the reason until a base scenario is picked", () => {
+    const railway = { stations: [], tracks: [] };
+    const scenario = { id: "s1", name: "Today", savedAt: "", railway, streetLines: null } as never;
+    const lt = (t: LineTest) => ({ name: "M1", ...t });
+    const archive = {
+      tests: {
+        [networkKey(railway, undefined)]: {
+          savedAt: "",
+          from_s: 0,
+          to_s: 3600,
+          lines: { "rail:m1": lt(base) },
+        },
+        now: { savedAt: "", from_s: 0, to_s: 3600, lines: { "rail:m1": lt(scheme) } },
+      },
+    };
+    const demand = { ...DEMAND, appraisal: { ...DEMAND.appraisal!, value_of_time_per_hour: 10 } };
+    const props = {
+      costs: { estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8 },
+      benefits: BENEFITS,
+      fares: null,
+      demand,
+      preferences: null,
+      draws: 20,
+      tests: { scenarios: [scenario], archive, now: "now" },
+    };
+    const onDoc = vi.fn();
+    const { unmount } = render(<AppraisalSection {...props} doc={null} onDoc={onDoc} />);
+    expect(screen.getAllByText(/Crowding: .*\(empty: no base scenario picked\)/).length).toBeGreaterThan(0);
+    fireEvent.change(screen.getByLabelText(/Base scenario/), { target: { value: "s1" } });
+    expect(onDoc).toHaveBeenCalledWith({ base: "s1" });
+    unmount();
+    render(<AppraisalSection {...props} doc={{ base: "s1" }} />);
+    expect(screen.queryByText(/empty: no base scenario picked/)).toBeNull();
+    expect(
+      screen.getAllByText("Compared with the base scenario's last system test.", { exact: false }).length,
+    ).toBe(1);
+    expect(screen.getAllByText("Crowding").length).toBeGreaterThan(0);
   });
 });

@@ -1,4 +1,4 @@
-import { Fragment, useContext, useMemo } from "react";
+import { Fragment, useContext, useEffect, useMemo } from "react";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -28,6 +28,7 @@ import {
   ACCESS_BY_BAND,
   type AccessBand,
   accessByBand,
+  bandsOf,
   EQUITY_COUNT,
   EQUITY_ELASTICITY,
   whoGains,
@@ -36,8 +37,11 @@ import {
 } from "./equity";
 import type { AccessResult } from "../accessibility/AccessibilityAnalysis";
 import { type Relatable, relatable } from "./units";
+import { type ZoneMapInput, zoneScale } from "./zoneMap";
+import { type BaseInput, withBase } from "./vsBase";
 import { type Confidence, confidence, CONFIDENCE_OF, type ConfidenceOf } from "./confidence";
 import type { Region } from "../benefits/regions";
+import type { Scenario } from "../tables/scenarioModel";
 import {
   type Appraisal,
   type AppraisalDoc,
@@ -84,6 +88,9 @@ import {
   valueSource,
   HEALTH,
   HEALTH_COUNT,
+  CROWDING_COUNT,
+  RELIABILITY_COUNT,
+  type AppraisalInput,
   mortalityFactor,
   vslFactor,
 } from "./model";
@@ -115,10 +122,17 @@ interface Props {
   regions?: Region[];
   /** The last access-to-opportunities result of the GIS tab (#287), for access by income band. */
   access?: AccessResult | null;
+  /** Told what the GIS tab's map of where the benefits land needs (#315), null when there is nothing to map. */
+  onZoneMap?: (m: ZoneMapInput | null) => void;
   preferences: PreferencesDoc | null;
   onPreferences?: (doc: PreferencesDoc) => void;
   doc: AppraisalDoc | null;
   onDoc?: (doc: AppraisalDoc) => void;
+  /**
+   * The saved scenarios, the archive of system tests and the design's network, for crowding and reliability
+   * against the base scenario picked in the settings (#304); null: not known.
+   */
+  tests?: Pick<BaseInput, "scenarios" | "archive" | "now"> | null;
   draws?: number;
 }
 
@@ -160,23 +174,36 @@ export function AppraisalSection({
   demand,
   regions,
   access = null,
+  onZoneMap,
   preferences,
   onPreferences,
   doc,
   onDoc,
+  tests = null,
   draws,
 }: Props) {
   const { t } = useI18n();
   const prefs = preferences?.values;
   const faresOwn = fares?.own;
-  const lines = useMemo(
+  const votHour = demand?.appraisal?.value_of_time_per_hour ?? null;
+  const baseId = doc?.base ?? null;
+  const { lines, reason: baseReason } = useMemo(
     () =>
-      withEnergyAndBuild(
-        appraisalLines(costs?.estimate ?? null, benefits, demand, prefs, faresOwn),
-        energy,
-        costs?.estimate ?? null,
+      withBase(
+        withEnergyAndBuild(
+          appraisalLines(costs?.estimate ?? null, benefits, demand, prefs, faresOwn),
+          energy,
+          costs?.estimate ?? null,
+        ),
+        {
+          base: baseId,
+          scenarios: tests?.scenarios ?? [],
+          archive: tests?.archive ?? null,
+          now: tests?.now ?? "",
+          votHour,
+        },
       ),
-    [costs?.estimate, benefits, demand, prefs, faresOwn, energy],
+    [costs?.estimate, benefits, demand, prefs, faresOwn, energy, baseId, tests, votHour],
   );
   const perIntl = costs?.perIntl ?? 1;
   const perUsd = costs?.perUsd ?? perIntl;
@@ -210,6 +237,21 @@ export function AppraisalSection({
         : null,
     [demand?.zones, regions, benefits?.gdpPerCapita, country.quintiles, elasticity],
   );
+  // The map of where the benefits land (#315) follows this appraisal: its demand run, its draws and its bands.
+  const zoneMap = useMemo((): ZoneMapInput | null => {
+    const total = result?.rows.find((r) => r.id === "total");
+    const zs = demand?.zones;
+    if (!total || !zs?.length) return null;
+    const scale = zoneScale(lines, total.user);
+    if (!scale) return null;
+    const of = bandsOf(zoneIncomes(zs, regions ?? [], benefits?.gdpPerCapita), country.quintiles);
+    const bands: Record<string, number | null> = {};
+    zs.forEach((z, i) => {
+      if (z.id) bands[z.id] = of[i] ?? null;
+    });
+    return { zones: zs, ...scale, currency: demand?.appraisal?.currency ?? null, bands };
+  }, [result, demand, lines, regions, benefits?.gdpPerCapita, country.quintiles]);
+  useEffect(() => onZoneMap?.(zoneMap), [onZoneMap, zoneMap]);
   const accessBands = useMemo(
     () =>
       access
@@ -349,6 +391,7 @@ export function AppraisalSection({
               money={money}
               prefs={prefs}
               timeFromShares={timeFromShares}
+              baseReason={baseReason}
             />
             {prev && (
               <PreviousModes
@@ -411,7 +454,11 @@ export function AppraisalSection({
           income={income}
           editable={editable}
           setValue={setValue}
-          votHour={demand?.appraisal?.value_of_time_per_hour ?? null}
+          votHour={votHour}
+          scenarios={tests?.scenarios ?? []}
+          base={baseId}
+          onBase={onDoc ? (id) => onDoc({ ...(doc ?? {}), base: id }) : undefined}
+          baseReason={baseReason}
         />
       </TablePart>
     </section>
@@ -587,20 +634,34 @@ function Breakdown({
   money,
   prefs,
   timeFromShares = false,
+  baseReason = null,
 }: {
   p: Present;
   row: AppraisalRow;
   money: (v: number) => string;
   prefs: Record<string, number> | undefined;
   timeFromShares?: boolean;
+  /** Why crowding and reliability have no comparison with the base scenario (#304); null: compared. */
+  baseReason?: AppraisalInput["base"];
 }) {
   const { t } = useI18n();
   const healthOn = paramValue(HEALTH_COUNT, "*", prefs)[1] >= 0.5;
-  const items: [string, number][] = [
+  // Crowding and reliability (#304): left out, or empty with the reason when there is nothing to compare.
+  const vsRow = (key: "crowding" | "reliability", on: boolean): [string, number | null] => [
+    !on
+      ? t(`apr.bd.${key}Off`)
+      : baseReason
+        ? `${t(`apr.bd.${key}`)} (${t(`apr.base.${baseReason}`)})`
+        : t(`apr.bd.${key}`),
+    on && !baseReason ? p[key] : null,
+  ];
+  const items: [string, number | null][] = [
     [t(timeFromShares ? "apr.bd.userPrev" : "apr.bd.user"), p.user],
     [t("apr.item.fares"), p.fares],
     [t("apr.bd.external"), p.external],
     [t(healthOn ? "apr.bd.health" : "apr.bd.healthOff"), p.health],
+    vsRow("crowding", paramValue(CROWDING_COUNT, "*", prefs)[1] >= 0.5),
+    vsRow("reliability", paramValue(RELIABILITY_COUNT, "*", prefs)[1] >= 0.5),
     [t("apr.bd.carbonCar"), p.carbonCar],
     [t("apr.bd.carbonService"), -p.carbonService],
     ...(p.carbonBuild ? ([[t("apr.bd.carbonBuild"), -p.carbonBuild]] as [string, number][]) : []),
@@ -616,11 +677,11 @@ function Breakdown({
     ...(p.shadow ? ([[t("apr.item.shadow"), p.shadow, 0]] as [string, number, number][]) : []),
   ];
   const finTotal = costs.reduce((s, c) => s + (c[2] ?? 0), 0);
-  const line = ([label, v, fin]: [string, number, (number | null)?], bold = false) => (
+  const line = ([label, v, fin]: [string, number | null, (number | null)?], bold = false) => (
     <tr key={label} className={`border-b border-slate-100 ${bold ? "bg-slate-50 font-medium" : ""}`}>
       <td className={td}>{label}</td>
       <td className={num}>{fin === undefined ? "" : fin === null ? "–" : money(fin)}</td>
-      <td className={num}>{money(v)}</td>
+      <td className={num}>{v === null ? "–" : money(v)}</td>
     </tr>
   );
   return (
@@ -716,7 +777,7 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer text-slate-700">{t("apr.asTable")}</summary>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[66rem] text-sm">
+          <table className="w-full min-w-[74rem] text-sm">
             <thead>
               <tr className="border-b border-slate-200">
                 <th className={th}>{t("apr.col.year")}</th>
@@ -728,6 +789,8 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                 <th className={`${th} text-right`}>{t("apr.col.fares")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.external")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.health")}</th>
+                <th className={`${th} text-right`}>{t("apr.col.crowding")}</th>
+                <th className={`${th} text-right`}>{t("apr.col.reliability")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.carbon")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.gdp")}</th>
               </tr>
@@ -752,6 +815,8 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                       y.fares,
                       y.external,
                       y.health,
+                      y.crowding,
+                      y.reliability,
                       y.carbonCar - y.carbonService - y.carbonBuild,
                       y.gdp,
                     ].map((v, i) => (
@@ -1251,6 +1316,10 @@ function Settings({
   editable,
   setValue,
   votHour = null,
+  scenarios = [],
+  base = null,
+  onBase,
+  baseReason = null,
 }: {
   prefs: Record<string, number> | undefined;
   perIntl: number;
@@ -1262,6 +1331,11 @@ function Settings({
   setValue: (id: string, v: number | null) => void;
   /** The demand run's one national value of time an hour (null without a run). */
   votHour?: number | null;
+  /** The saved scenarios, the one picked as the base for crowding and reliability (#304), and picking one. */
+  scenarios?: readonly Scenario[];
+  base?: string | null;
+  onBase?: (id: string | null) => void;
+  baseReason?: AppraisalInput["base"];
 }) {
   const { t } = useI18n();
   const used = socialRateKey(income);
@@ -1307,6 +1381,26 @@ function Settings({
               {g.title === "apr.group.discounting" ? (
                 <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-slate-500">
                   {t("apr.ratesByGuide")}
+                </span>
+              ) : g.title === "apr.group.crowdRel" ? (
+                <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-slate-500">
+                  <label>
+                    {t("apr.base.pick")}{" "}
+                    <select
+                      className="rounded border border-slate-300 bg-white px-1 py-0.5 text-xs text-slate-800"
+                      value={base ?? ""}
+                      disabled={!onBase}
+                      onChange={(e) => onBase?.(e.target.value || null)}
+                    >
+                      <option value="">{t("apr.base.noneOption")}</option>
+                      {scenarios.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>{" "}
+                  {baseReason ? t(`apr.base.${baseReason}`) : t("apr.base.compared")} {t("apr.base.how")}
                 </span>
               ) : null}
             </caption>
@@ -1373,6 +1467,8 @@ const CHOICES: Record<string, { values: number[]; of: (v: number) => number; tex
   },
   [BUILD_CARBON]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.buildCarbon" },
   [HEALTH_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.health" },
+  [CROWDING_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.crowding" },
+  [RELIABILITY_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.reliability" },
   [EQUITY_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.equity" },
   [TIME_METHOD]: { values: [1, 2], of: (v) => (v >= 1.5 ? 2 : 1), text: "apr.timeMethod" },
 };
@@ -1592,6 +1688,8 @@ const CONF_LABEL: Record<ConfidenceOf, MessageKey> = {
   user: "apr.item.user",
   external: "apr.item.external",
   health: "apr.item.health",
+  crowding: "apr.item.crowding",
+  reliability: "apr.item.reliability",
   carbon: "apr.item.carbon",
   gdp: "apr.item.gdp",
   fares: "apr.item.fares",

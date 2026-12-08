@@ -353,7 +353,9 @@
     "26f0b2fe": "değerlendirme: kim kazanıyor",
     "29dab964": "toplu taşıma ataması: kalabalık",
     "08129c5c": "sistem testi: ortak duraklarda buluşan cadde hatları",
-    "04549c99": "değerlendirme: güven düzeyleri"
+    "04549c99": "değerlendirme: güven düzeyleri",
+    "d70e623e": "değerlendirme: kalabalık faydası",
+    "8947db2d": "değerlendirme: güvenilirlik faydası"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1287,6 +1289,11 @@
     "497b4ecb": "Erken yeşil başka bir akımın yeşilini asgarinin altına düşüremez: şehirde yaklaşık 7 s (ara sokaklarda 5 s, çok yaya geçen yerlerde 10 s), böylece kimse kullanılamayacak kadar kısa yeşil almaz.",
     "264ba0f6": "Eklenen faz yalnızca bekleyen otobüs veya tramvayı geçirmelidir: 6–12 s yeşil, sonra döngü kaldığı yerden sürer.",
     "a13373ec": "Sarı çoğu şehirde 50 km/sa'te 3 s, daha hızlı yollarda 4 s'ye kadar sürer; eklenen faz her iki tarafta aynı sarıyı alır.",
-    "e85e5217": "Koşullu öncelik genellikle 1–3 dakika veya daha fazla gecikmiş araçlara verilir, böylece zamanında olanlar çapraz trafiğin yeşilini almaz; 2 dakika sonuçlardaki gecikme sınırına denk gelir."
+    "e85e5217": "Koşullu öncelik genellikle 1–3 dakika veya daha fazla gecikmiş araçlara verilir, böylece zamanında olanlar çapraz trafiğin yeşilini almaz; 2 dakika sonuçlardaki gecikme sınırına denk gelir.",
+    "e46c67bd": "Araç kalabalıkken araçta geçen bir dakika daha ağır gelir. TAG birimi A5.3 (3.2.3, 3.2.4 ve tablo 5) kalabalığın azalmasını yolculuk kalitesi faydası olarak, yarı kuralıyla sayar. Doluluk oranına göre ağırlıklar talep modelininkilerdir (demand.transit.crowding değerleri), böylece değerlendirme ve atama örtüşür. Yalnızca sistem testi olan bir temel senaryoya göre sayılır; sizin seçiminiz – Monte Carlo hesabında sabit.",
+    "badc1fdb": "Yolcular güvenebilecekleri bir hizmete değer verir. TAG birimi A1.3 (bölüm 6.5) toplu taşımada gecikmelerin dağılımını değerlendirir. Yalnızca sistem testi olan bir temel senaryoya göre sayılır; sizin seçiminiz – Monte Carlo hesabında sabit.",
+    "9187430c": "TAG birimi A1.3 (6.5.3) tüm amaçlar ve tüm toplu taşıma türleri için 1,4 önerir. TAG bir aralık vermez; düşük ve yüksek değerler MobSimLab'ın her iki yana yaklaşık üçte birlik aralığıdır.",
+    "b753537e": "TAG birimi A1.3 (6.5.5): demiryolu dışındaki toplu taşıma için, daha iyi kanıt yoksa, bekleme süresinin değeri (2,0) ve %20 ek, 2,4. Düşük değer yalnızca bekleme süresinin değeri, yüksek değer toplu taşıma için 2,5'tir (6.5.3); aralık MobSimLab'ındır.",
+    "d05ece7d": "TAG birimi A1.3 (6.5.3), Passenger Demand Forecasting Handbook'a göre: ortalama gecikme araç içi sürenin 2,5 katı değerdedir. El kitabının akış türüne göre kendi katsayıları kamuya açık değildir; düşük ve yüksek değerler MobSimLab'ın her iki yana yarım dakikalık aralığıdır."
   }
 }

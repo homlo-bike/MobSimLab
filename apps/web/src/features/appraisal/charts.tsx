@@ -19,6 +19,9 @@ export const SLOT: [string, string, string, string, string, string] = [
 const CARBON = "#7a5cc7";
 /** The health benefit of walking in the benefit-cost chart. */
 const HEALTH = "#0e7490";
+/** Crowding and reliability against the base scenario in the benefit-cost chart (#304). */
+const CROWDING = "#b45309";
+const RELIABILITY = "#4d7c0f";
 /** The shadow exchange rate's extra cost of imports in the benefit-cost chart. */
 const SHADOW = "#64748b";
 /** Benefits above the axis and costs below it, in the cash flow chart. */
@@ -85,6 +88,8 @@ export function BenefitCostChart({ p, money }: { p: Present; money: (v: number) 
     { label: t("apr.item.fares"), v: p.fares, color: SLOT[1] },
     { label: t("apr.item.external"), v: p.external, color: SLOT[2] },
     { label: t("apr.item.health"), v: p.health, color: HEALTH },
+    { label: t("apr.item.crowding"), v: p.crowding, color: CROWDING },
+    { label: t("apr.item.reliability"), v: p.reliability, color: RELIABILITY },
     { label: t("apr.item.carbon"), v: p.carbon, color: CARBON },
     { label: t("apr.item.gdp"), v: p.gdp, color: SLOT[3] },
   ];
@@ -164,7 +169,16 @@ export function CashFlowChart({
   const { show, hide, bubble } = useTip();
   const rows = years.map((y) => {
     const benefits =
-      y.user + y.fares + y.external + y.health + y.carbonCar - y.carbonService - y.carbonBuild + y.gdp;
+      y.user +
+      y.fares +
+      y.external +
+      y.health +
+      y.crowding +
+      y.reliability +
+      y.carbonCar -
+      y.carbonService -
+      y.carbonBuild +
+      y.gdp;
     const costs = cf * (y.construction + y.renewals + y.operating - y.residual + y.shadow);
     return { y, benefits, costs };
   });
