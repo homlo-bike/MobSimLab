@@ -511,6 +511,18 @@ impl RoadGraph {
         v: &VehicleProfile,
         max_m: f64,
     ) -> Option<(u32, SegmentProjection)> {
+        self.nearest_segment_where(p, v, max_m, |_, _| true)
+    }
+
+    /// Purpose: as `nearest_segment`, among the segments `keep` accepts (given the segment and the
+    /// point's projection on it).
+    pub fn nearest_segment_where(
+        &self,
+        p: (f64, f64),
+        v: &VehicleProfile,
+        max_m: f64,
+        keep: impl Fn(u32, &SegmentProjection) -> bool,
+    ) -> Option<(u32, SegmentProjection)> {
         let c = cell(p.0, p.1);
         let reach = (max_m / CELL_M).ceil() as i32;
         let mut best: Option<(u32, SegmentProjection, f64)> = None;
@@ -532,7 +544,8 @@ impl RoadGraph {
                         self.nodes[seg.b as usize].xy,
                     );
                     let score = pr.dist + if seg.minor { MINOR_SNAP_PENALTY_M } else { 0.0 };
-                    if pr.dist <= max_m && best.as_ref().is_none_or(|b| score < b.2) {
+                    if pr.dist <= max_m && best.as_ref().is_none_or(|b| score < b.2) && keep(s, &pr)
+                    {
                         best = Some((s, pr, score));
                     }
                 }
