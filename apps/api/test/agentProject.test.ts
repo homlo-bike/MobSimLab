@@ -1,0 +1,296 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { NotFoundException } from "@nestjs/common";
+import { describe, expect, it, vi } from "vitest";
+import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
+import type { AgentPrincipal } from "../src/agents/oauth.service";
+import { outline, pick } from "../src/agents/project.tools";
+import { MAX_FULL_RESULT_CHARS } from "../src/agents/run.tools";
+import { wasmDir } from "../src/agents/wasm";
+
+// Tool answers are JSON; the tests read into them freely.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Loose = any;
+
+const PROJECT = "11111111-1111-4111-8111-111111111111";
+const OTHER = "33333333-3333-4333-8333-333333333333";
+
+const RAILWAY = {
+  stations: [
+    { id: "s1", name: "Central" },
+    { id: "s2", name: "Harbour" },
+  ],
+  tracks: [{ id: "t1", from: "s1", to: "s2" }],
+};
+
+async function connect(scopes: AgentPrincipal["scopes"], over: { bigDoc?: unknown; listing?: boolean } = {}) {
+  const principal: AgentPrincipal = {
+    userId: "u1",
+    role: "user",
+    connectionId: "c1",
+    clientName: "Claude",
+    clientId: "client",
+    scopes,
+  };
+  const known = (id: string) => {
+    if (id !== PROJECT) throw new NotFoundException("Project not found");
+  };
+  const projects = {
+    list: vi.fn(async () => []),
+    get: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        id,
+        name: "Metro",
+        description: "",
+        areaName: "Damascus",
+        modes: ["metro", "bus"],
+        myRole: "editor",
+        visibility: "private",
+        owner: { id: "u1", displayName: "Ana" },
+        memberCount: 2,
+        createdAt: "2026-12-01T00:00:00.000Z",
+        updatedAt: "2026-12-02T00:00:00.000Z",
+        archivedAt: null,
+      };
+    }),
+    drawingList: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return [
+        {
+          kind: "railway",
+          schemaVersion: 1,
+          version: 7,
+          updatedAt: "2026-12-02T00:00:00.000Z",
+          updatedBy: { id: "u1", displayName: "Ana" },
+          bytes: 120,
+        },
+      ];
+    }),
+    drawings: vi.fn(async (_a: unknown, id: string, kind: string) => {
+      known(id);
+      if (kind !== "railway" && kind !== "preferences") return {};
+      const doc = kind === "preferences" ? { values: {} } : (over.bigDoc ?? RAILWAY);
+      return {
+        [kind]: {
+          kind,
+          schemaVersion: 1,
+          doc,
+          version: 7,
+          updatedAt: "2026-12-02T00:00:00.000Z",
+          updatedBy: { id: "u1", displayName: "Ana" },
+        },
+      };
+    }),
+    valueHistory: vi.fn(async () => [
+      {
+        seq: 9,
+        id: "mode.dwell_s",
+        kind: "changed",
+        before: { value: 20, reason: null },
+        after: { value: 25, reason: "busy stations" },
+        reason: "busy stations",
+        at: "2026-12-02T00:00:00.000Z",
+        by: { id: "u1", displayName: "Ana" },
+      },
+    ]),
+    fileValueHistory: vi.fn(async () => [
+      {
+        n: 0,
+        id: "mode.speed",
+        kind: "changed",
+        before: null,
+        after: null,
+        reason: null,
+        at: "2026-11-01T00:00:00.000Z",
+        byName: "Omar",
+        fromFile: true,
+      },
+    ]),
+  };
+  const results = {
+    list: vi.fn(async () => [
+      { kind: "noise", inputs: "k1", computedAt: "2026-12-02T00:00:00.000Z", bytes: 50 },
+    ]),
+    get: vi.fn(async (_a: unknown, _id: string, kind: string) =>
+      kind === "noise"
+        ? {
+            body: gzipSync(Buffer.from(JSON.stringify({ cells: [1, 2, 3], unit: "dB" }))),
+            inputs: "k1",
+            computedAt: new Date("2026-12-02T00:00:00.000Z"),
+          }
+        : kind === "stop-spacing"
+          ? { body: gzipSync(Buffer.from("not json")), inputs: "", computedAt: new Date(0) }
+          : null,
+    ),
+  };
+  const contents = {
+    contents: vi.fn(async () => [{ id: "design", bytes: 120, items: 1, at: null, sources: [] }]),
+  };
+  const plugins = {
+    forProject: vi.fn(async () => [
+      {
+        id: "ferries",
+        name: "Ferries",
+        version: "1.0.0",
+        enabled: false,
+        bundled: true,
+        contributes: { modes: ["ferry"], tools: [], parameters: 3, calculations: [], mapLayers: [] },
+      },
+    ]),
+  };
+  const deps = {
+    scenarios: {},
+    analysis: {},
+    access: {},
+    project: { projects, results, contents, plugins },
+    instanceName: "Test",
+    listing: over.listing ?? false,
+  } as unknown as ToolDeps;
+  const server = buildMcpServer(principal, deps);
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  await server.connect(a);
+  const client = new Client({ name: "test", version: "1" });
+  await client.connect(b);
+  const call = async (name: string, args: Record<string, unknown> = {}) => {
+    const r = (await client.callTool({ name, arguments: args })) as {
+      content: Loose[];
+      isError?: boolean;
+    };
+    const text = r.content[0]?.text ?? "";
+    return {
+      isError: r.isError ?? false,
+      content: r.content,
+      text,
+      json: r.isError ? null : (JSON.parse(text) as Record<string, Loose>),
+    };
+  };
+  return { client, call, projects };
+}
+
+describe("project tools", () => {
+  it("are listed only with the project:read permission", async () => {
+    const { client } = await connect(["project:read"]);
+    const names = (await client.listTools()).tools.map((t) => t.name);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        "get_project",
+        "read_project_data",
+        "read_project_result",
+        "get_value_history",
+        "get_assumptions_report",
+      ]),
+    );
+    const listing = await connect(["analysis:run"], { listing: true });
+    const hidden = (await listing.client.listTools()).tools.map((t) => t.name);
+    expect(hidden).not.toContain("get_project");
+    const other = await connect(["analysis:run"]);
+    expect((await other.call("get_project", { project_id: PROJECT })).text).toContain("project:read");
+  });
+
+  it("say what a project has saved", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_project", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.project.name).toBe("Metro");
+    expect(r.json!.saved_parts[0]).toMatchObject({ kind: "railway", version: 7, updated_by: "Ana" });
+    expect(r.json!.parts_never_saved).toContain("street-lines");
+    expect(r.json!.results[0].kind).toBe("noise");
+    expect(r.json!.plugins[0]).toMatchObject({ id: "ferries", enabled: false });
+  });
+
+  it("refuse a project the user cannot read", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_project", { project_id: OTHER });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("Project not found");
+  });
+
+  it("read a saved part, whole or in part", async () => {
+    const { call } = await connect(["project:read"]);
+    const whole = await call("read_project_data", { project_id: PROJECT, kind: "railway" });
+    expect(whole.json!.value).toEqual(RAILWAY);
+    expect(whole.json!.version).toBe(7);
+    const part = await call("read_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      path: ["stations", 1, "name"],
+    });
+    expect(part.json!.value).toBe("Harbour");
+    const missing = await call("read_project_data", { project_id: PROJECT, kind: "railway", path: ["nope"] });
+    expect(missing.isError).toBe(true);
+    expect(missing.text).toContain('nothing at ["nope"]');
+    const never = await call("read_project_data", { project_id: PROJECT, kind: "depots" });
+    expect(never.json!.saved).toBe(false);
+  });
+
+  it("attach a large part as a file with its outline", async () => {
+    const stations = Array.from({ length: 20_000 }, (_, i) => ({ id: `s${i}`, name: `Station number ${i}` }));
+    const { call } = await connect(["project:read"], { bigDoc: { stations, tracks: [] } });
+    const r = await call("read_project_data", { project_id: PROJECT, kind: "railway" });
+    expect(r.json!.outline.stations.list_length).toBe(20_000);
+    expect(r.content[1].type).toBe("resource");
+    expect(r.content[1].resource.mimeType).toBe("application/json");
+    expect(r.content[1].resource.text.length).toBeGreaterThan(MAX_FULL_RESULT_CHARS);
+    expect(JSON.parse(r.content[1].resource.text).stations).toHaveLength(20_000);
+  });
+
+  it("read a saved result", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("read_project_result", { project_id: PROJECT, kind: "noise" });
+    expect(r.json!.value).toEqual({ cells: [1, 2, 3], unit: "dB" });
+    expect(r.json!.inputs).toBe("k1");
+    const none = await call("read_project_result", { project_id: PROJECT, kind: "walk-coverage" });
+    expect(none.json!.saved).toBe(false);
+    const bad = await call("read_project_result", { project_id: PROJECT, kind: "stop-spacing" });
+    expect(bad.isError).toBe(true);
+  });
+
+  it("give the value history, with the file's history after the project's own", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_value_history", { project_id: PROJECT });
+    expect(r.json!.changes.map((c: Loose) => c.value_id)).toEqual(["mode.dwell_s", "mode.speed"]);
+    expect(r.json!.changes[1]).toMatchObject({ from_file: true, by: "Omar" });
+    const page = await call("get_value_history", { project_id: PROJECT, limit: 1 });
+    expect(page.json!.changes).toHaveLength(1);
+    expect(page.json!.next_before).toBe(9);
+  });
+});
+
+describe("pick and outline", () => {
+  it("walk keys and positions", () => {
+    expect(pick({ a: [{ b: 1 }] }, ["a", 0, "b"])).toBe(1);
+    expect(() => pick({ a: [] }, ["a", 0])).toThrow('nothing at ["a",0]');
+    expect(() => pick({ a: 1 }, ["toString"])).toThrow();
+  });
+
+  it("size each key", () => {
+    expect(outline({ a: [1, 2], b: "xy" })).toEqual({ a: { list_length: 2, chars: 5 }, b: { chars: 4 } });
+  });
+});
+
+const reportBuilt = () => existsSync(join(wasmDir(), "assumptions-report", "assumptions-report.mjs"));
+
+// The bundle is built by `pnpm --filter @mobsimlab/web build:report` (CI builds it before the tests).
+describe.skipIf(!reportBuilt())("the assumptions report for agents", () => {
+  it("is the Preferences tab's report, filtered and paged", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_assumptions_report", { project_id: PROJECT, mode: "metro", limit: 5 });
+    expect(r.isError).toBe(false);
+    expect(r.json!.total_lines).toBeGreaterThan(100);
+    expect(r.json!.lines).toHaveLength(5);
+    expect(r.json!.lines.every((l: Loose) => l.mode === "metro")).toBe(true);
+    expect(r.json!.next_offset).toBe(5);
+    expect(r.json!.changed).toBe(0);
+    expect(r.json!.groups).toContain("Modes");
+    const line = r.json!.lines[0];
+    expect(line).toMatchObject({ changed: false, reason: "" });
+    expect(["cited", "documented", "educated-guess"]).toContain(line.basis);
+    expect(r.json!.other_choices.default_turnouts[0].mode).toBe("metro");
+    const changed = await call("get_assumptions_report", { project_id: PROJECT, changed_only: true });
+    expect(changed.json!.lines).toEqual([]);
+  });
+});

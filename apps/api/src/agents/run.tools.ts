@@ -53,7 +53,10 @@ export interface RunToolHost {
   connectionId: string;
   clientName: string;
   requestId: string | null;
-  run: <A>(scope: Scope, fn: (args: A) => Promise<unknown>) => (args: A) => Promise<CallToolResult>;
+  run: <A>(
+    scope: Scope | readonly Scope[],
+    fn: (args: A) => Promise<unknown>,
+  ) => (args: A) => Promise<CallToolResult>;
 }
 
 const projectId = z.uuid().describe("project id from list_projects");
@@ -326,10 +329,10 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     {
       title: "List projects",
       description:
-        "The projects the user is a member of, with the user's role. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
+        "The projects the user is a member of, with the user's role. Read a project's saved data with get_project and read_project_data. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
       annotations: read,
     },
-    run("simulation:run", async () => ({
+    run(["project:read", "simulation:run"], async () => ({
       projects: (await d.projects.list(actor, false)).map((x) => ({
         id: x.id,
         name: x.name,

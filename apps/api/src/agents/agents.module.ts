@@ -5,6 +5,8 @@ import { RateLimitService } from "../iam/rate-limit.service";
 import { StreetNetworkModule } from "../street-network/street-network.module";
 import { StreetNetworkService } from "../street-network/street-network.service";
 import { PluginsModule } from "../plugins/plugins.module";
+import { MslabContentsService } from "../mslab/contents";
+import { ProjectResultsService } from "../projects/results";
 import { SimulationModule } from "../simulation/simulation.module";
 import { AccessService } from "./access.service";
 import { AgentsController } from "./agents.controller";
@@ -31,6 +33,8 @@ import { ScenariosService } from "./scenarios.service";
     AnalysisService,
     AccessService,
     NetworkService,
+    ProjectResultsService,
+    MslabContentsService,
     { provide: TILE_SOURCE, useExisting: StreetNetworkService },
   ],
 })

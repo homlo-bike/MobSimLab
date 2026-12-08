@@ -257,14 +257,19 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "export_gtfs",
         "find_coverage_gaps",
         "get_assumptions",
+        "get_assumptions_report",
+        "get_project",
         "get_run_status",
         "get_scenario",
+        "get_value_history",
         "list_plugin_calculations",
         "list_projects",
         "list_runs",
         "list_scenarios",
         "measure_stop_spacing",
         "plan_journey",
+        "read_project_data",
+        "read_project_result",
         "rerun",
         "run_plugin_calculation",
         "run_sweep",
@@ -422,6 +427,38 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     await tool(tokens.access_token, "delete_agent_scenario", { scenario_id: c.json.id });
   });
 
+  it("reads a project's saved parts and value history as its members see them", async () => {
+    const proj = await as("alice").post("/api/projects", { name: "Agent reads", modes: ["metro"] });
+    const pid = proj.body.project.id as string;
+    const saved = await as("alice").put(`/api/projects/${pid}/drawings/preferences`, {
+      doc: { values: { "mode.dwell_s": 25 }, reasons: { "mode.dwell_s": "busy stations" } },
+      baseVersion: null,
+    });
+    expect(saved.status).toBe(200);
+    const p = await tool(tokens.access_token, "get_project", { project_id: pid });
+    expect(p.error).toBe(false);
+    expect(p.json.project.name).toBe("Agent reads");
+    const prefs = p.json.saved_parts.find((x: { kind: string }) => x.kind === "preferences");
+    expect(prefs.version).toBe(1);
+    expect(prefs.bytes).toBeGreaterThan(10);
+    expect(p.json.parts_never_saved).toContain("railway");
+    const doc = await tool(tokens.access_token, "read_project_data", {
+      project_id: pid,
+      kind: "preferences",
+      path: ["values", "mode.dwell_s"],
+    });
+    expect(doc.json.value).toBe(25);
+    const h = await tool(tokens.access_token, "get_value_history", { project_id: pid });
+    expect(h.json.changes[0]).toMatchObject({ value_id: "mode.dwell_s" });
+    const none = await tool(tokens.access_token, "read_project_result", { project_id: pid, kind: "noise" });
+    expect(none.json.saved).toBe(false);
+    // A project the user cannot read is refused.
+    const no = await tool(tokens.access_token, "get_project", {
+      project_id: "00000000-0000-4000-8000-000000000000",
+    });
+    expect(no.error).toBe(true);
+  });
+
   it("refuses a bad batch as a whole", async () => {
     const r = await tool(tokens.access_token, "apply_changes", {
       scenario_id: scenario,
@@ -555,7 +592,10 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     );
     expect(listed).toContain("get_scenario");
     expect(listed).not.toContain("create_scenario");
-    expect(listed).not.toContain("list_projects");
+    expect(listed).not.toContain("start_run");
+    // Reading projects is part of project:read.
+    expect(listed).toContain("list_projects");
+    expect(listed).toContain("get_project");
     // Re-consent narrowed the one connection of this client, so restore the full grant for later tests.
     const full = await connect("alice");
     tokens = (await exchange(new URL(full.decision.body.redirect).searchParams.get("code")!, full.verifier))
