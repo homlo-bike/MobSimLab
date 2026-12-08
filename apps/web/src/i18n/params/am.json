@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "መኪና በኪሎ ሜትር የሚያቃጥለው ነዳጅ፣ ለጠፋው ታክስ",
     "appraisal.equity.count": "በተጠቃሚዎች ጥቅም ላይ የፍትሐዊነት ክብደቶች፦ 1 ክብደት ከሌላቸው ውጤቶች ጎን ይታያል፣ 0 አልተቆጠረም",
     "appraisal.equity.elasticity": "በፍትሐዊነት ክብደቶች ውስጥ የገቢ ኅዳግ ጠቀሜታ ተለዋዋጭነት",
+    "demand.transit.crowding.start_load_factor": "የሕዝብ ትራንስፖርት ድልድል፦ መጨናነቅ በጉዞ ላይ መክበድ የሚጀምርበት የጭነት መጠን",
+    "demand.transit.crowding.full_multiplier": "የሕዝብ ትራንስፖርት ድልድል፦ ሁሉም ቦታ ሲሞላ በተሽከርካሪ ውስጥ የአንድ ደቂቃ ክብደት",
+    "demand.transit.crowding.max_multiplier": "የሕዝብ ትራንስፖርት ድልድል፦ ከአቅም በላይ በተጫነ ተሽከርካሪ የአንድ ደቂቃ ከፍተኛ ክብደት",
+    "demand.transit.crowding.rounds": "የሕዝብ ትራንስፖርት ድልድል፦ መጨናነቅን ያካተቱ የድልድል ዙሮች (0 ምንም)",
+    "street.stop_loading_areas": "እሴት ያልተሰጠው የአውቶቡስ ፌርማታ የመጫኛ ቦታዎች (በአንድ ጊዜ የሚጭኑ አውቶቡሶች)",
     "appraisal.confidence.high_below": "የእምነት ደረጃ፦ ከውጤቱ ከዚህ ድርሻ ያነሰው ባልተፈተሹ እሴቶች ላይ ሲመሠረት ከፍተኛ",
     "appraisal.confidence.low_from": "የእምነት ደረጃ፦ ከውጤቱ ቢያንስ ይህ ድርሻ ባልተፈተሹ እሴቶች ላይ ሲመሠረት ዝቅተኛ"
   },

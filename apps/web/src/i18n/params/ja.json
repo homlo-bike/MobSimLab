@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "乗用車が 1 km に使う燃料（失われる燃料税用）",
     "appraisal.equity.count": "利用者便益の公平性ウェイト：1 はウェイトなしの結果と並べて表示、0 は含めない",
     "appraisal.equity.elasticity": "公平性ウェイトにおける所得の限界効用の弾力性",
+    "demand.transit.crowding.start_load_factor": "公共交通配分：混雑が乗車に効き始める乗車率",
+    "demand.transit.crowding.full_multiplier": "公共交通配分：満員時の車内1分の重み",
+    "demand.transit.crowding.max_multiplier": "公共交通配分：定員超過の車両での車内1分の最大の重み",
+    "demand.transit.crowding.rounds": "公共交通配分：混雑を考慮した配分の回数（0で考慮しない）",
+    "street.stop_loading_areas": "値を指定していないバス停留所の乗降場所（同時に乗降できるバスの台数）",
     "appraisal.confidence.high_below": "信頼度：結果のうち未確認の値に依存する割合がこの値未満なら高",
     "appraisal.confidence.low_from": "信頼度：結果のうち未確認の値に依存する割合がこの値以上なら低"
   },

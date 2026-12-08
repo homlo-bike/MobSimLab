@@ -351,6 +351,8 @@
     "645d7843": "tathmini: faida ya afya",
     "02807b7f": "tathmini: kodi ya mafuta inayopotea",
     "26f0b2fe": "tathmini: nani ananufaika",
+    "29dab964": "ugawaji wa usafiri wa umma: msongamano",
+    "08129c5c": "jaribio la mfumo: njia za barabarani hukutana kwenye vituo vya pamoja",
     "04549c99": "tathmini: viwango vya uhakika"
   },
   "rationale": {
@@ -1267,6 +1269,11 @@
     "3b9e5ce2": "Gari la wastani hutoa kilo 0.167 za CO2e kwa kilomita kwenye ekzosi (DESNZ 2024) na lita moja ya petroli au dizeli takriban kilo 2.1 hadi 2.5, hivyo takriban lita 0.07 kwa kilomita. Magari ya zamani na barabara zenye msongamano hutumia zaidi.",
     "eede947a": "Kiasi kilekile cha pesa kina thamani zaidi kwa kaya maskini zaidi. Green Book inaruhusu kupima faida kwa kipato cha wanaozipata, na inataka matokeo yenye uzito yaonyeshwe kando ya yasiyo na uzito, kamwe si badala yake. Imezimwa kwa chaguo-msingi; ni uamuzi wako — haibadiliki katika hesabu ya Monte Carlo.",
     "86649419": "Green Book (2026) inapima faida ya kundi kwa (kipato cha kati cha nchi ÷ cha kundi) kwa kipeo 1.25. Mapitio yake ya kiwango cha punguzo yanapendekeza 1.25: maoni ya wataalamu yako karibu na 1 na ushahidi wa kitakwimu wa Uingereza karibu na 1.5, ambavyo ni thamani ya chini na ya juu.",
+    "0d28cc0c": "Kiwango cha mzigo ni abiria kugawanywa kwa nafasi (za kukaa na kusimama). Msongamano huanza kusumbua viti vingi vikijaa, karibu theluthi hadi nusu ya nafasi kwenye basi na metro.",
+    "11dc3649": "Mapitio ya Wardman na Whelan yanahesabu dakika moja ya kusimama kama dakika 1.5 hadi 2 bila msongamano. Uzito hupanda kwa mstari ulionyooka kutoka 1 kwenye kiwango cha kuanzia hadi thamani hii kiwango kikiwa 1.",
+    "575cd455": "Juu ya kiwango cha mzigo 1 abiria hubaki badala ya kubanana, hivyo uzito husimama hapa na njia iliyojaa bado hubeba wasio na njia nyingine.",
+    "207c6728": "Kila mzunguko hupima kila sehemu kwa msongamano wake na kugawa upya; mizigo ni wastani wa mizunguko na hutulia baada ya michache. 0 hugawa mara moja bila msongamano.",
+    "e830cdc5": "Nafasi ya kupakia ni eneo la ukingo ambapo basi moja hupakia abiria (TCQSM sura ya 6). Vituo vingi vina moja, vituo vya pamoja vyenye shughuli nyingi mara nyingi mbili au tatu. Idadi ya kituo yenyewe katika zana ya njia za barabarani ndiyo hutumika.",
     "b26f1abe": "Hakuna mwongozo unaoweka kizingiti. Matokeo ambayo kutokuwa na uhakika kwake kunategemea chini ya theluthi moja thamani ambazo hakuna aliyezikagua yanasimama hasa juu ya data yako na vyanzo vilivyosomwa; badilisha sehemu kulingana na mapitio yako.",
     "7f9beb2c": "Hakuna mwongozo unaoweka kizingiti. Wakati sehemu kubwa ya kutokuwa na uhakika kwa matokeo inategemea thamani chaguo-msingi ambazo hazijakaguliwa, matokeo yanasema zaidi kuhusu thamani hizo kuliko kuhusu mradi; badilisha sehemu kulingana na mapitio yako."
   }

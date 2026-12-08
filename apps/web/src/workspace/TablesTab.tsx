@@ -76,6 +76,7 @@ export type TablesTabProps = {
   demandRuns: P<typeof DemandSection>["runs"];
   setups: P<typeof DemandSection>["streetSetups"];
   stopAccess: P<typeof DemandSection>["stopAccess"];
+  lineCapacities: P<typeof DemandSection>["capacities"];
   benefitEst: P<typeof FareTables>["benefits"];
   calcPluginLineList: P<typeof FareTables>["pluginLines"];
   farePrices: P<typeof FareTables>["prices"];
@@ -128,6 +129,7 @@ export function TablesTab({
   demandRuns,
   setups,
   stopAccess,
+  lineCapacities,
   benefitEst,
   calcPluginLineList,
   farePrices,
@@ -285,6 +287,7 @@ export function TablesTab({
                         canRun={editable}
                         streetSetups={setups}
                         stopAccess={stopAccess}
+                        capacities={lineCapacities}
                         onPreferences={setPreferencesInTab}
                         api={benefitsApiOfProject}
                       />

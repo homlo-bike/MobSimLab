@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "Man da mota ke ƙonawa a kowace kilomita, don harajin da aka rasa",
     "appraisal.equity.count": "Nauyin adalci kan fa'idar masu amfani: 1 ana nunawa kusa da sakamakon da ba shi da nauyi, 0 ba a ƙidaya ba",
     "appraisal.equity.elasticity": "Sassaucin ƙarin amfanin kuɗin shiga a cikin nauyin adalci",
+    "demand.transit.crowding.start_load_factor": "Rarraba sufurin jama'a: matsayin cika da cunkoso ke fara nauyaya tafiya",
+    "demand.transit.crowding.full_multiplier": "Rarraba sufurin jama'a: nauyin minti ɗaya a mota idan duk wurare sun cika",
+    "demand.transit.crowding.max_multiplier": "Rarraba sufurin jama'a: mafi girman nauyin minti ɗaya a motar da ta cika fiye da kima",
+    "demand.transit.crowding.rounds": "Rarraba sufurin jama'a: zagayen rarrabawa tare da cunkoso (0 babu)",
+    "street.stop_loading_areas": "Wuraren ɗauka na tashar bas da ba a ba ta ƙima ba (bas da ke ɗaukar fasinjoji lokaci ɗaya)",
     "appraisal.confidence.high_below": "Matakin amincewa: babba idan ƙasa da wannan rabo na sakamako ya dogara kan ƙimomin da ba a duba ba",
     "appraisal.confidence.low_from": "Matakin amincewa: ƙasa idan aƙalla wannan rabo na sakamako ya dogara kan ƙimomin da ba a duba ba"
   },

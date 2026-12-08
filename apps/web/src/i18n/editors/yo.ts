@@ -1792,6 +1792,29 @@ export const editorsYo = {
   "suggest.notRouted":
     "{name}: a kò rí ọ̀nà pípé lórí òpópónà. Ṣí ọ̀nà náà kí o sì gbé àwọn ibùdókọ̀ pupa rẹ̀ sí òpópónà tí bọ́ọ̀sì lè gbà.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Àwọn èrò lórí apá kọ̀ọ̀kan láti inú ìṣiṣẹ́ àwòṣe ìbéèrè, pẹ̀lú yíyí ọ̀nà padà àti ìkún.",
+  "capacity.loads.sections": "Ìwọ̀n ìkún fún apá kọ̀ọ̀kan, {time}",
+  "capacity.loads.section": "Apá",
+  "capacity.loads.perTrip": "Èrò fún ọkọ̀ kan",
+  "capacity.loads.factor": "Ìwọ̀n ìkún",
+  "capacity.stops.title": "Bọ́ọ̀sì ní àwọn ibùdókọ̀",
+  "capacity.stops.queued":
+    "Ní ibùdókọ̀ {n} nínú {total}, bọ́ọ̀sì ń dúró lẹ́yìn ibùdókọ̀ títí àyè ìgbéèrò yóò fi ṣófo.",
+  "capacity.stops.none": "Kò sí bọ́ọ̀sì tí ń dúró de àyè ìgbéèrò: gbogbo ibùdókọ̀ ní àyè fún bọ́ọ̀sì tí ń dúró.",
+  "capacity.stops.table": "Ìlà ìdúró ní ibùdókọ̀ kọ̀ọ̀kan",
+  "capacity.stops.stop": "Ibùdókọ̀ àti ọ̀nà",
+  "capacity.stops.areas": "Àyè ìgbéèrò",
+  "capacity.stops.perHour": "Bọ́ọ̀sì ní wákàtí kan",
+  "capacity.stops.share": "Bọ́ọ̀sì tí ń dúró",
+  "capacity.stops.wait": "Ìdúró, ìṣẹ́jú (àpapọ̀, tó gùn jù)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Ìlà tó gùn jù",
+  "street.loadingAreas": "Àyè ìgbéèrò",
+  "street.loadingAreasHelp":
+    "Iye bọ́ọ̀sì tí ó lè gbé èrò ní ibùdókọ̀ yìí ní àkókò kan náà. Òfo: iye ilé-ìkàwé. Bí àwọn ọ̀nà bá pín ibùdókọ̀, iye tó tóbi jù ni a ń kà.",
+  "capacity.street.together":
+    "Gbogbo ọ̀nà òpópónà ṣiṣẹ́ pọ̀: bọ́ọ̀sì ọ̀nà ọ̀tọ̀ọ̀tọ̀ ń pàdé ní ibùdókọ̀ tí wọ́n pín, wọ́n sì ń tò sí ìlà nígbà tí gbogbo àyè ìgbéèrò bá kún.",
   "acc.title": "Ìráyè sí àwọn ibi",
   "acc.intro":
     "Iye iṣẹ́, ilé-ìwé, yunifásítì, ilé-ìwòsàn àti ilé-ìtọ́jú tí àwọn ènìyàn agbègbè ìbéèrè kọ̀ọ̀kan lè dé pẹ̀lú ọkọ̀ ìrìnnà gbogbogbò àti ẹsẹ̀ láàrín ìṣẹ́jú 30, 45 àti 60, ṣáájú àti lẹ́yìn àwọn ìlà iṣẹ́ akanṣe. Àkókò jẹ́ láti ilẹ̀kùn dé ilẹ̀kùn láti àárín agbègbè, àròpín àwọn ìlọ ní gbogbo ìṣẹ́jú 10 láti 07:00 sí 09:00.",

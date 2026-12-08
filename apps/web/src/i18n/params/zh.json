@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "小汽车每公里油耗，用于损失的燃油税",
     "appraisal.equity.count": "使用者效益的公平权重：1 与不加权结果并列显示，0 不计入",
     "appraisal.equity.elasticity": "公平权重中收入边际效用的弹性",
+    "demand.transit.crowding.start_load_factor": "公共交通分配：拥挤开始影响出行的满载率",
+    "demand.transit.crowding.full_multiplier": "公共交通分配：座位和站位全部占满时车内一分钟的权重",
+    "demand.transit.crowding.max_multiplier": "公共交通分配：超载车辆中车内一分钟的最高权重",
+    "demand.transit.crowding.rounds": "公共交通分配：考虑拥挤的分配轮数（0 为不考虑）",
+    "street.stop_loading_areas": "未单独设置的公交车站停靠位（可同时上下客的车辆数）",
     "appraisal.confidence.high_below": "可信度等级：结果依赖未核查数值的比例低于此值时为高",
     "appraisal.confidence.low_from": "可信度等级：结果依赖未核查数值的比例达到此值时为低"
   },

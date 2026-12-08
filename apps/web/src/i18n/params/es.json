@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "Combustible que consume un coche por km, para el impuesto perdido",
     "appraisal.equity.count": "Ponderaciones de equidad del beneficio de los usuarios: 1 junto a los resultados sin ponderar, 0 no se cuentan",
     "appraisal.equity.elasticity": "Elasticidad de la utilidad marginal del ingreso en las ponderaciones de equidad",
+    "demand.transit.crowding.start_load_factor": "Asignación de transporte público: ocupación a partir de la cual la aglomeración pesa en el viaje",
+    "demand.transit.crowding.full_multiplier": "Asignación de transporte público: peso de un minuto a bordo con todas las plazas ocupadas",
+    "demand.transit.crowding.max_multiplier": "Asignación de transporte público: peso máximo de un minuto a bordo en un vehículo abarrotado",
+    "demand.transit.crowding.rounds": "Asignación de transporte público: rondas de asignación con aglomeración (0 para ninguna)",
+    "street.stop_loading_areas": "Plazas de una parada de autobús sin valor propio (autobuses que pueden cargar viajeros a la vez)",
     "appraisal.confidence.high_below": "Nivel de confianza: alto cuando menos de esta parte de un resultado se apoya en valores sin comprobar",
     "appraisal.confidence.low_from": "Nivel de confianza: bajo cuando al menos esta parte de un resultado se apoya en valores sin comprobar"
   },

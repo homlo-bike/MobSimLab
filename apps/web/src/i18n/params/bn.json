@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "একটি গাড়ি প্রতি কিমিতে যে জ্বালানি পোড়ায়, হারানো করের জন্য",
     "appraisal.equity.count": "ব্যবহারকারীদের সুফলে সমতা ভার: 1 ভারহীন ফলাফলের পাশে দেখানো, 0 গণনা করা হয়নি",
     "appraisal.equity.elasticity": "সমতা ভারে আয়ের প্রান্তিক উপযোগের স্থিতিস্থাপকতা",
+    "demand.transit.crowding.start_load_factor": "গণপরিবহন বরাদ্দ: যে লোড ফ্যাক্টর থেকে ভিড় যাত্রায় ভার ফেলে",
+    "demand.transit.crowding.full_multiplier": "গণপরিবহন বরাদ্দ: সব জায়গা ভর্তি থাকলে যানে এক মিনিটের ওজন",
+    "demand.transit.crowding.max_multiplier": "গণপরিবহন বরাদ্দ: উপচে পড়া যানে এক মিনিটের সর্বোচ্চ ওজন",
+    "demand.transit.crowding.rounds": "গণপরিবহন বরাদ্দ: ভিড়সহ বরাদ্দের ধাপ (0 হলে নেই)",
+    "street.stop_loading_areas": "মান না দেওয়া বাস স্টপের লোডিং জায়গা (একসাথে যাত্রী তুলতে পারে এমন বাস)",
     "appraisal.confidence.high_below": "আস্থার স্তর: ফলাফলের এই অংশের কম অযাচাইকৃত মানের ওপর নির্ভর করলে উচ্চ",
     "appraisal.confidence.low_from": "আস্থার স্তর: ফলাফলের অন্তত এই অংশ অযাচাইকৃত মানের ওপর নির্ভর করলে নিম্ন"
   },

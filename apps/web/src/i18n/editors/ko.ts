@@ -1757,6 +1757,29 @@ export const editorsKo = {
   "suggest.notRouted":
     "{name}: 도로에서 온전한 경로를 찾지 못했습니다. 노선을 열고 빨간 정류장을 버스가 다닐 수 있는 도로로 옮기세요.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand": "수요 모형 실행 결과의 구간별 승객(노선 간 환승과 혼잡 포함).",
+  "capacity.loads.sections": "구간별 재차율, {time}",
+  "capacity.loads.section": "구간",
+  "capacity.loads.perTrip": "차량당 승객",
+  "capacity.loads.factor": "재차율",
+  "capacity.stops.title": "정류장의 버스",
+  "capacity.stops.queued":
+    "{total}개 정류장 중 {n}개에서 버스가 빈 승하차 자리를 기다리며 정류장 뒤에 대기합니다.",
+  "capacity.stops.none":
+    "승하차 자리를 기다리는 버스가 없습니다. 모든 정류장에 정차하는 버스를 위한 자리가 있습니다.",
+  "capacity.stops.table": "정류장별 대기열",
+  "capacity.stops.stop": "정류장과 노선",
+  "capacity.stops.areas": "승하차 자리",
+  "capacity.stops.perHour": "시간당 버스",
+  "capacity.stops.share": "대기하는 버스",
+  "capacity.stops.wait": "대기, 분(평균, 최장)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "최장 대기열",
+  "street.loadingAreas": "승하차 자리",
+  "street.loadingAreasHelp":
+    "이 정류장에서 동시에 승객을 태울 수 있는 버스 수. 비우면 라이브러리 값. 여러 노선이 정류장을 함께 쓰면 가장 큰 수를 씁니다.",
+  "capacity.street.together":
+    "모든 도로 노선이 함께 운행했습니다. 다른 노선의 버스가 공유 정류장에서 만나고 승하차 자리가 모두 차면 줄을 섭니다.",
   "acc.title": "목적지 접근성",
   "acc.intro":
     "각 수요 구역 주민이 대중교통과 도보로 30, 45, 60분 안에 도달할 수 있는 일자리, 학교, 대학, 병원, 의원의 수를 프로젝트 노선 전후로 비교합니다. 시간은 구역 중심에서의 문전 간 시간이며 07:00~09:00 사이 10분마다 출발한 평균입니다.",

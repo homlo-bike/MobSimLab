@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "Mafuta ambayo gari hutumia kwa kilomita, kwa kodi inayopotea",
     "appraisal.equity.count": "Uzito wa usawa kwenye faida ya watumiaji: 1 inaonyeshwa kando ya matokeo yasiyo na uzito, 0 haihesabiwi",
     "appraisal.equity.elasticity": "Unyumbufu wa manufaa ya ziada ya kipato katika uzito wa usawa",
+    "demand.transit.crowding.start_load_factor": "Ugawaji wa usafiri wa umma: kiwango cha mzigo ambapo msongamano huanza kulemea safari",
+    "demand.transit.crowding.full_multiplier": "Ugawaji wa usafiri wa umma: uzito wa dakika moja garini nafasi zote zikijaa",
+    "demand.transit.crowding.max_multiplier": "Ugawaji wa usafiri wa umma: uzito wa juu wa dakika moja garini lililojaa kupita kiasi",
+    "demand.transit.crowding.rounds": "Ugawaji wa usafiri wa umma: mizunguko ya ugawaji yenye msongamano (0 hakuna)",
+    "street.stop_loading_areas": "Nafasi za kupakia za kituo cha basi kisicho na thamani yake (mabasi yanayopakia kwa wakati mmoja)",
     "appraisal.confidence.high_below": "Kiwango cha uhakika: juu wakati chini ya sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa",
     "appraisal.confidence.low_from": "Kiwango cha uhakika: chini wakati angalau sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa"
   },

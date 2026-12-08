@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "Paliwo zużywane przez samochód na km, dla utraconej akcyzy",
     "appraisal.equity.count": "Wagi sprawiedliwości dla korzyści użytkowników: 1 pokazane obok wyników bez wag, 0 pominięte",
     "appraisal.equity.elasticity": "Elastyczność krańcowej użyteczności dochodu w wagach sprawiedliwości",
+    "demand.transit.crowding.start_load_factor": "Rozkład potoków w transporcie zbiorowym: napełnienie, od którego tłok obciąża podróż",
+    "demand.transit.crowding.full_multiplier": "Rozkład potoków: waga minuty jazdy, gdy wszystkie miejsca są zajęte",
+    "demand.transit.crowding.max_multiplier": "Rozkład potoków: największa waga minuty jazdy w przepełnionym pojeździe",
+    "demand.transit.crowding.rounds": "Rozkład potoków: rundy rozkładu z tłokiem (0 – bez)",
+    "street.stop_loading_areas": "Stanowiska przystanku autobusowego bez własnej wartości (autobusy przyjmujące pasażerów naraz)",
     "appraisal.confidence.high_below": "Wiarygodność: wysoka, gdy mniej niż ten udział wyniku opiera się na niesprawdzonych wartościach",
     "appraisal.confidence.low_from": "Wiarygodność: niska, gdy co najmniej ten udział wyniku opiera się na niesprawdzonych wartościach"
   },

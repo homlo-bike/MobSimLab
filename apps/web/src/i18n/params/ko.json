@@ -716,6 +716,11 @@
     "appraisal.fuel_tax.litres_per_km": "승용차가 km당 쓰는 연료, 잃는 유류세용",
     "appraisal.equity.count": "이용자 편익의 형평성 가중치: 1 가중치 없는 결과 옆에 표시, 0 포함하지 않음",
     "appraisal.equity.elasticity": "형평성 가중치에서 소득의 한계효용 탄력성",
+    "demand.transit.crowding.start_load_factor": "대중교통 배정: 혼잡이 통행에 부담을 주기 시작하는 재차율",
+    "demand.transit.crowding.full_multiplier": "대중교통 배정: 모든 자리가 찼을 때 차내 1분의 가중치",
+    "demand.transit.crowding.max_multiplier": "대중교통 배정: 초과 승차 차량에서 차내 1분의 최대 가중치",
+    "demand.transit.crowding.rounds": "대중교통 배정: 혼잡을 반영한 배정 횟수(0이면 없음)",
+    "street.stop_loading_areas": "값을 지정하지 않은 버스 정류장의 승하차 자리(동시에 승객을 태울 수 있는 버스 수)",
     "appraisal.confidence.high_below": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값보다 작으면 높음",
     "appraisal.confidence.low_from": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값 이상이면 낮음"
   },
