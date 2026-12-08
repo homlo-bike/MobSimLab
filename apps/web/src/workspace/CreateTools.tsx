@@ -226,7 +226,6 @@ export function CreateTools({
             projectRules={streetRules}
             depots={depots}
             onOpenDepots={() => setBuild("depots")}
-            prefs={preferences?.values}
           />
         </Suspense>
       )}

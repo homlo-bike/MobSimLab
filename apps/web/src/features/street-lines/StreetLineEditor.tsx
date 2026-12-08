@@ -47,7 +47,6 @@ import {
   type SweptOutput,
 } from "../street-setup/lanes";
 import { sharedTile } from "../street-layout/cache";
-import type { PreferencesDoc } from "../../workspace/preferences";
 
 /** Corridor tiles ("Main roads and railways only") loaded per round, after the tiles on screen. */
 const MAIN_BATCH = 24;
@@ -188,7 +187,10 @@ interface Props {
   junctions?: readonly JunctionSetup[];
   /** The expected waits at junctions (Project preferences, else the library's); absent: no junction waits. */
   junctionTiming?: JunctionTiming | null;
-  /** The project's values (Project preferences), for the vehicle's default door channels; absent: the library's. */
+  /**
+   * The project's values (Project preferences), for the vehicle's default door channels and the turning circle and
+   * clearance of the swept path check (#292); absent: the library's.
+   */
   prefs?: Record<string, number>;
   /**
    * The line saved with the project. Its saved route shows as it is and is routed again only when the planner
@@ -225,11 +227,6 @@ interface Props {
   pickDepot?: (line: Omit<SavedStreetLine, "routedWith">) => Promise<string | null>;
   /** Opens the depot tool (Create tab), to draw a depot. */
   onOpenDepots?: () => void;
-  /**
-   * The project's preferences: the swept path check (#292) takes the turning circle and the clearance from the
-   * depot rules there (the library's where absent).
-   */
-  prefs?: PreferencesDoc["values"];
   /** Lane engine for the swept path check; tests inject a fake. */
   loadLanes?: LaneEngineLoader;
 }
@@ -276,7 +273,6 @@ export function StreetLineEditor({
   lineList = null,
   depots = NO_DEPOTS,
   onOpenDepots,
-  prefs,
   loadLanes = loadLaneEngine,
 }: Props) {
   const { t } = useI18n();
