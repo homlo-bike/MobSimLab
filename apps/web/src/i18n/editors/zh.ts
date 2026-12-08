@@ -47,6 +47,10 @@ export const editorsZh = {
   "rail.import.unreadable": "无法将文件读取为 GeoJSON、KML 或 KMZ。",
   "rail.import.noLines": "文件中没有线。",
   "rail.import.tooLarge": "文件过大：最多 50 MB、2000 条线和 20000 个折点。",
+  "rail.landxml.button": "导入 LandXML…",
+  "rail.landxml.hint":
+    "UTM 或常见国家坐标系中的 LandXML 1.2。每条路线成为一条轨道，保留其曲线、缓和曲线长度，纵断面作为固定设计高程；层级、供电和用途取自上面的设置。",
+  "rail.landxml.done": "已从 {crs} 导入。轨道：{tracks}。未导入（站线、无平面线形的路线）：{skipped}。",
   "rail.export.title": "与土木和 BIM 工具交换",
   "rail.export.landxml": "导出 LandXML",
   "rail.export.ifc": "导出 IFC 4.3",
@@ -202,6 +206,7 @@ export const editorsZh = {
   "rail.pointN": "点 {n}",
   "rail.pointLevel": "该点的层",
   "rail.radiusEmpty": "半径（留空 = 可容纳的最大半径）",
+  "rail.transitionEmpty": "缓和曲线（留空 = 按速度和超高计算）",
   "rail.curveRadius": "曲线半径",
   "rail.removePoint": "删除该点",
   "rail.curve": "曲线",

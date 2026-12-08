@@ -49,6 +49,11 @@ export const editorsHi = {
   "rail.import.unreadable": "फ़ाइल को GeoJSON, KML या KMZ के रूप में पढ़ा नहीं जा सका।",
   "rail.import.noLines": "फ़ाइल में कोई रेखा नहीं है।",
   "rail.import.tooLarge": "फ़ाइल बहुत बड़ी है: अधिकतम 50 MB, 2000 रेखाएँ और 20000 कोने के बिंदु।",
+  "rail.landxml.button": "LandXML आयात करें…",
+  "rail.landxml.hint":
+    "UTM या किसी सामान्य राष्ट्रीय ग्रिड में LandXML 1.2। हर संरेखण अपने वक्रों, संक्रमण लंबाइयों और अनुदैर्ध्य प्रोफ़ाइल को स्थिर डिज़ाइन ऊँचाइयों के रूप में लेकर एक ट्रैक बनता है; स्तर, बिजली और उपयोग ऊपर की सेटिंग से आते हैं।",
+  "rail.landxml.done":
+    "{crs} से आयात हुआ। ट्रैक: {tracks}। छोड़े गए (स्टेशन ट्रैक, क्षैतिज ज्यामिति रहित संरेखण): {skipped}।",
   "rail.export.title": "सिविल और BIM टूल के साथ आदान-प्रदान",
   "rail.export.landxml": "LandXML निर्यात करें",
   "rail.export.ifc": "IFC 4.3 निर्यात करें",
@@ -225,6 +230,7 @@ export const editorsHi = {
   "rail.pointN": "बिंदु {n}",
   "rail.pointLevel": "बिंदु का स्तर",
   "rail.radiusEmpty": "त्रिज्या (खाली = जितनी बड़ी समा सके)",
+  "rail.transitionEmpty": "संक्रमण वक्र (खाली = गति और कैंट से)",
   "rail.curveRadius": "वक्र त्रिज्या",
   "rail.removePoint": "बिंदु हटाएँ",
   "rail.curve": "वक्र",

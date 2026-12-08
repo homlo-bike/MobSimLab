@@ -54,6 +54,11 @@ export const editorsAr = {
   "rail.import.unreadable": "تعذّرت قراءة الملف بصيغة GeoJSON أو KML أو KMZ.",
   "rail.import.noLines": "لا يحتوي الملف على خطوط.",
   "rail.import.tooLarge": "الملف كبير جدًا: 50 ميغابايت و2000 خط و20000 نقطة زاوية على الأكثر.",
+  "rail.landxml.button": "استيراد LandXML…",
+  "rail.landxml.hint":
+    "ملف LandXML 1.2 بنظام UTM أو بنظام وطني شائع. يصبح كل محور مسارًا بمنحنياته وأطوال منحنياته الانتقالية ومقطعه الطولي كمناسيب تصميم ثابتة؛ يؤخذ المستوى والكهرباء والاستخدام من الإعدادات أعلاه.",
+  "rail.landxml.done":
+    "استُورد من {crs}. المسارات: {tracks}. المستبعد (مسارات المحطات، محاور بلا هندسة أفقية): {skipped}.",
   "rail.export.title": "التبادل مع أدوات الهندسة المدنية وBIM",
   "rail.export.landxml": "تصدير LandXML",
   "rail.export.ifc": "تصدير IFC 4.3",
@@ -256,6 +261,7 @@ export const editorsAr = {
   "rail.pointN": "النقطة {n}",
   "rail.pointLevel": "مستوى النقطة",
   "rail.radiusEmpty": "نصف القطر (فارغ = أكبر ما يتسع)",
+  "rail.transitionEmpty": "منحنى الانتقال (فارغ = حسب السرعة والميل الجانبي)",
   "rail.curveRadius": "نصف قطر المنحنى",
   "rail.removePoint": "إزالة النقطة",
   "rail.curve": "المنحنى",

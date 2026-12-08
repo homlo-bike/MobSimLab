@@ -2102,6 +2102,64 @@ describe("Railway editor", () => {
     expect(await screen.findByText("Imported. Tracks: 2. Corner points: 8 of 8 in the file.")).toBeTruthy();
   });
 
+  it("imports a LandXML alignment with its curve and profile as a track (#291)", async () => {
+    const onRailway = vi.fn();
+    render(withConsole(<TrackImport railway={null} onRailway={onRailway} />));
+    // A straight, a 300 m arc turning 30° left and a straight, in UTM zone 32 north ("northing easting").
+    const [e0, n0] = [374000, 5641000];
+    const at = (x: number, y: number) => `${(n0 + y).toFixed(3)} ${(e0 + x).toFixed(3)}`;
+    const th = Math.PI / 6;
+    const end: [number, number] = [200 + 300 * Math.sin(th), 300 * (1 - Math.cos(th))];
+    const far: [number, number] = [end[0] + 200 * Math.cos(th), end[1] + 200 * Math.sin(th)];
+    const xml = `<?xml version="1.0"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2">
+  <Units><Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter"/></Units>
+  <CoordinateSystem epsgCode="32632"/>
+  <Alignments>
+    <Alignment name="Hill line" length="${(400 + 300 * th).toFixed(3)}" staStart="0">
+      <CoordGeom>
+        <Line><Start>${at(0, 0)}</Start><End>${at(200, 0)}</End></Line>
+        <Curve rot="ccw" radius="300"><Start>${at(200, 0)}</Start><Center>${at(200, 300)}</Center><End>${at(...end)}</End></Curve>
+        <Line><Start>${at(...end)}</Start><End>${at(...far)}</End></Line>
+      </CoordGeom>
+      <Profile><ProfAlign name="Design">
+        <PVI>0 50</PVI><ParaCurve length="100">300 53</ParaCurve><PVI>${(400 + 300 * th).toFixed(3)} 50</PVI>
+      </ProfAlign></Profile>
+    </Alignment>
+  </Alignments>
+</LandXML>`;
+    fireEvent.change(screen.getByLabelText("Import LandXML…"), {
+      target: { files: [new File([xml], "line.xml")] },
+    });
+    await waitFor(() => expect(onRailway).toHaveBeenCalledTimes(1));
+    const saved = onRailway.mock.calls[0]![0] as Network;
+    expect(saved.tracks).toHaveLength(1);
+    const tr = saved.tracks[0]!;
+    expect(tr.name).toBe("Hill line");
+    expect(tr.start.type).toBe("free");
+    expect(tr.points).toHaveLength(1);
+    expect(tr.points[0]!.radius_m).toBeCloseTo(300, 0);
+    expect(tr.points[0]!.transition_m).toBe(0);
+    expect(tr.design_profile?.pvis.map((p) => p.z_m)).toEqual([50, 53, 50]);
+    expect(tr.design_profile?.pvis[1]!.curve_m).toBeCloseTo(100, 0);
+    expect(
+      await screen.findByText(
+        "Imported from EPSG:32632. Tracks: 1. Left out (station tracks, alignments without plan geometry): 0.",
+      ),
+    ).toBeTruthy();
+  });
+
+  it("says why a LandXML file without a grid is not imported (#291)", async () => {
+    const onRailway = vi.fn();
+    render(withConsole(<TrackImport railway={null} onRailway={onRailway} />));
+    const xml = `<LandXML version="1.2"><Alignments><Alignment name="A"/></Alignments></LandXML>`;
+    fireEvent.change(screen.getByLabelText("Import LandXML…"), {
+      target: { files: [new File([xml], "a.xml")] },
+    });
+    expect(await screen.findByText(/does not say which coordinate system/)).toBeTruthy();
+    expect(onRailway).not.toHaveBeenCalled();
+  });
+
   it("adds imported tracks to a railway already drawn", async () => {
     const onRailway = vi.fn();
     const drawn = lineAcross("tram");

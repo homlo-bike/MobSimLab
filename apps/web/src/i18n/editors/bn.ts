@@ -50,6 +50,11 @@ export const editorsBn = {
   "rail.import.unreadable": "ফাইলটি GeoJSON, KML বা KMZ হিসেবে পড়া যায়নি।",
   "rail.import.noLines": "ফাইলে কোনো রেখা নেই।",
   "rail.import.tooLarge": "ফাইলটি খুব বড়: সর্বোচ্চ 50 MB, 2000 রেখা ও 20000 কোণার বিন্দু।",
+  "rail.landxml.button": "LandXML আমদানি করুন…",
+  "rail.landxml.hint":
+    "UTM বা প্রচলিত কোনো জাতীয় গ্রিডে LandXML 1.2। প্রতিটি অ্যালাইনমেন্ট তার বাঁক, ট্রানজিশন দৈর্ঘ্য এবং অনুদৈর্ঘ্য প্রোফাইলকে স্থির নকশা উচ্চতা হিসেবে নিয়ে একটি ট্র্যাক হয়; স্তর, বিদ্যুৎ ও ব্যবহার উপরের সেটিংস থেকে আসে।",
+  "rail.landxml.done":
+    "{crs} থেকে আমদানি হয়েছে। ট্র্যাক: {tracks}। বাদ দেওয়া (স্টেশন ট্র্যাক, অনুভূমিক জ্যামিতিহীন অ্যালাইনমেন্ট): {skipped}।",
   "rail.export.title": "সিভিল ও BIM টুলের সঙ্গে আদান-প্রদান",
   "rail.export.landxml": "LandXML রপ্তানি করুন",
   "rail.export.ifc": "IFC 4.3 রপ্তানি করুন",
@@ -224,6 +229,7 @@ export const editorsBn = {
   "rail.pointN": "বিন্দু {n}",
   "rail.pointLevel": "বিন্দুর স্তর",
   "rail.radiusEmpty": "ব্যাসার্ধ (খালি = যত বড় সম্ভব)",
+  "rail.transitionEmpty": "ট্রানজিশন বক্ররেখা (খালি = গতি ও ক্যান্ট থেকে)",
   "rail.curveRadius": "বাঁকের ব্যাসার্ধ",
   "rail.removePoint": "বিন্দু সরান",
   "rail.curve": "বাঁক",

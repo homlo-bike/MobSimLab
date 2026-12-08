@@ -49,6 +49,11 @@ export const editorsYo = {
   "rail.import.unreadable": "A kò lè ka fáìlì náà gẹ́gẹ́ bí GeoJSON, KML tàbí KMZ.",
   "rail.import.noLines": "Fáìlì náà kò ní ìlà kankan.",
   "rail.import.tooLarge": "Fáìlì náà tóbi jù: kò ju 50 MB, ìlà 2,000 àti ojú igun 20,000 lọ.",
+  "rail.landxml.button": "Gbé LandXML wọlé…",
+  "rail.landxml.hint":
+    "LandXML 1.2 ní UTM tàbí grid orílẹ̀-èdè tí a sábà ń lò. Ọ̀nà kọ̀ọ̀kan di ọ̀nà ọkọ̀ ojú-irin pẹ̀lú àwọn ìtẹ̀ rẹ̀, gígùn ìtẹ̀ ìyípadà àti àwòrán gígùn rẹ̀ bí gíga àgbékalẹ̀ tí kò yí padà; ipele, iná àti ìlò wá láti inú ètò lókè.",
+  "rail.landxml.done":
+    "A gbé e wọlé láti {crs}. Ọ̀nà ọkọ̀: {tracks}. Tí a fi sílẹ̀ (ọ̀nà ibùdókọ̀, ọ̀nà láìsí ìrísí ìbú): {skipped}.",
   "rail.export.title": "Pàṣípààrọ̀ pẹ̀lú àwọn irinṣẹ́ ìmọ̀-ẹ̀rọ ìkọ́lé àti BIM",
   "rail.export.landxml": "Gbé LandXML jáde",
   "rail.export.ifc": "Gbé IFC 4.3 jáde",
@@ -210,6 +215,7 @@ export const editorsYo = {
   "rail.pointN": "Ojúàmì {n}",
   "rail.pointLevel": "Ìpele ojúàmì",
   "rail.radiusEmpty": "Rédíọ́sì (òfo = èyí tó tóbi jù tó bá a mu)",
+  "rail.transitionEmpty": "Ìyípadà (òfo = láti ìyára àti ìtẹ̀)",
   "rail.curveRadius": "Rédíọ́sì ìtẹ̀",
   "rail.removePoint": "Yọ ojúàmì kúrò",
   "rail.curve": "Ìtẹ̀",
