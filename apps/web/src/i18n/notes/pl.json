@@ -1299,6 +1299,9 @@
     "d90c7410": "Dłuższe cykle niewiele zwiększają przepustowość, a wszyscy czekają dłużej; większość miast ogranicza cykl do 120 s, do 150 s na bardzo obciążonych skrzyżowaniach. Cykl Webstera dla skrzyżowania bliskiego przepustowości jest skracany do tej wartości.",
     "b138e0d3": "Signal Timing Manual podaje minimalne zielone 5–10 s, wystarczające, by ruszyły czekające auta i weszli piesi; 7 s pasuje do większości ulic miejskich.",
     "6619c978": "Przy 50 km/h żółte 3–4 s i wszystkie czerwone 1–2 s opróżniają skrzyżowanie przed następną fazą: około 5 s między dwoma zielonymi.",
-    "e48520c1": "Zieloną falę wyznacza się nieco poniżej dozwolonej prędkości, by auta, które jej się trzymają, miały zielone: około 45 km/h na ulicy z limitem 50 km/h. Korytarz może ustalić własną prędkość."
+    "e48520c1": "Zieloną falę wyznacza się nieco poniżej dozwolonej prędkości, by auta, które jej się trzymają, miały zielone: około 45 km/h na ulicy z limitem 50 km/h. Korytarz może ustalić własną prędkość.",
+    "298bcb1f": "Łączniki stref oznaczają ulice, na których zaczynają się i kończą podróże strefy. Około 300 m obejmuje kilka kwartałów wokół środka strefy miejskiej; jeśli żadna ulica dla aut nie leży tak blisko, brane są trzy najbliższe. Dla dużych stref wiejskich wybierz więcej.",
+    "3cb72455": "Urządzenie zmiany trasy w SUMO pozwala każdemu autu ponownie wybrać trasę według zaobserwowanych czasów przejazdu, więc auta omijają ulicę, na której pas oddano autobusom. Co 60 s to częsty wybór na ulicach miejskich; 0 wyłącza zmianę trasy w czasie jazdy.",
+    "7c8bf643": "TAG M3.1 wymaga, by ponad 85% policzonych potoków miało GEH poniżej 5, aby przyjąć model roku bazowego. GEH porównuje policzone i symulowane auta na godzinę tak, by małe i duże potoki oceniać jednakowo."
   }
 }

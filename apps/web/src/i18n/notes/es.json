@@ -1299,6 +1299,9 @@
     "d90c7410": "Los ciclos más largos añaden poca capacidad y hacen esperar más a todos; la mayoría de las ciudades limitan el ciclo a 120 s, hasta 150 s en cruces muy cargados. El ciclo de Webster de un cruce cerca de su capacidad se recorta a este valor.",
     "b138e0d3": "El Signal Timing Manual da un verde mínimo de 5 a 10 s, suficiente para que arranquen los coches en espera y los peatones empiecen a cruzar; 7 s sirven en la mayoría de las calles urbanas.",
     "6619c978": "A 50 km/h, un ámbar de 3 a 4 s y un todo rojo de 1 a 2 s despejan el cruce antes de la fase siguiente: unos 5 s entre dos verdes.",
-    "e48520c1": "Una onda verde se calcula algo por debajo del límite de velocidad, para que los coches que la siguen encuentren verde: unos 45 km/h en una calle de 50 km/h. Un corredor puede fijar su propia velocidad."
+    "e48520c1": "Una onda verde se calcula algo por debajo del límite de velocidad, para que los coches que la siguen encuentren verde: unos 45 km/h en una calle de 50 km/h. Un corredor puede fijar su propia velocidad.",
+    "298bcb1f": "Los conectores de zona representan las calles donde empiezan y terminan los viajes de una zona. Unos 300 m cubren algunas manzanas alrededor del centro de una zona urbana; si ninguna calle con coches está tan cerca, se toman las tres más próximas. Use más para zonas rurales grandes.",
+    "3cb72455": "El dispositivo de reencaminamiento de SUMO deja que cada coche vuelva a elegir su ruta según los tiempos de viaje que ha visto, de modo que los coches dejan una calle donde un carril pasó a los autobuses. Cada 60 s es habitual en calles urbanas; 0 desactiva el reencaminamiento en marcha.",
+    "7c8bf643": "TAG M3.1 pide que más del 85 % de los flujos aforados tengan un GEH menor que 5 para aceptar un modelo del año base. El GEH compara coches contados y simulados por hora de forma que flujos pequeños y grandes se juzguen igual."
   }
 }

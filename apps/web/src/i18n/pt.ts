@@ -291,6 +291,7 @@ export const pt: Messages = {
   "drawing.street-setups": "as configurações de rua",
   "drawing.junction-setups": "as configurações dos cruzamentos",
   "drawing.signal-corridors": "os corredores semafóricos",
+  "drawing.traffic-counts": "as contagens",
   "drawing.rail-timetable": "o horário ferroviário",
   "drawing.preferences": "as preferências do projeto",
   "drawing.costs": "as definições de custos",

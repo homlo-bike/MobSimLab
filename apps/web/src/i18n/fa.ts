@@ -286,6 +286,7 @@ export const fa: Messages = {
   "drawing.street-setups": "پیکربندی خیابان‌ها",
   "drawing.junction-setups": "تنظیمات تقاطع‌ها",
   "drawing.signal-corridors": "کریدورهای چراغ",
+  "drawing.traffic-counts": "شمارش‌های ترافیک",
   "drawing.rail-timetable": "جدول زمانی ریلی",
   "drawing.preferences": "ترجیحات پروژه",
   "drawing.costs": "تنظیمات هزینه",

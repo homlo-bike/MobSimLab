@@ -291,6 +291,7 @@ export const ta: Messages = {
   "drawing.street-setups": "தெரு அமைப்புகள்",
   "drawing.junction-setups": "சந்திப்பு அமைப்புகள்",
   "drawing.signal-corridors": "சிக்னல் தாழ்வாரங்கள்",
+  "drawing.traffic-counts": "போக்குவரத்து எண்ணிக்கைகள்",
   "drawing.rail-timetable": "ரயில் கால அட்டவணை",
   "drawing.preferences": "திட்ட விருப்பங்கள்",
   "drawing.costs": "செலவு அமைப்புகள்",

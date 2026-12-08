@@ -288,6 +288,7 @@ export const mr: Messages = {
   "drawing.street-setups": "रस्त्यांची रचना",
   "drawing.junction-setups": "चौकांची सेटिंग",
   "drawing.signal-corridors": "सिग्नल कॉरिडॉर",
+  "drawing.traffic-counts": "वाहतूक मोजण्या",
   "drawing.rail-timetable": "रेल्वे वेळापत्रक",
   "drawing.preferences": "प्रकल्पाची प्राधान्ये",
   "drawing.costs": "खर्च सेटिंग्ज",

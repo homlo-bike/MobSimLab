@@ -8,6 +8,7 @@ export type DrawingKind =
   | "street-setups"
   | "junction-setups"
   | "signal-corridors"
+  | "traffic-counts"
   | "preferences"
   | "rail-timetable"
   | "gtfs-network"
@@ -32,6 +33,7 @@ export const DRAWING_KINDS: ReadonlySet<string> = new Set<DrawingKind>([
   "street-setups",
   "junction-setups",
   "signal-corridors",
+  "traffic-counts",
   "preferences",
   "rail-timetable",
   "gtfs-network",

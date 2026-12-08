@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Plan sygnalizacji korytarza: najdłuższy cykl",
     "road.signal_min_green_s": "Plan sygnalizacji korytarza: najkrótsze zielone fazy",
     "road.signal_intergreen_s": "Plan sygnalizacji korytarza: żółte i wszystkie czerwone między fazami",
-    "road.green_wave_speed_kmh": "Plan sygnalizacji korytarza: prędkość zielonej fali dla aut"
+    "road.green_wave_speed_kmh": "Plan sygnalizacji korytarza: prędkość zielonej fali dla aut",
+    "road.matrix_connector_m": "Symulacja drogowa, ruch tła z macierzy: auta strefy ruszają i kończą na ulicach w tej odległości od środka strefy",
+    "road.reroute_period_s": "Symulacja drogowa, ruch tła z macierzy: jak często każde auto szuka w czasie jazdy szybszej trasy",
+    "road.count_geh_ok": "Symulacja drogowa, pomiary ruchu: pomiar jest spełniony, gdy GEH między policzonymi a symulowanymi autami na godzinę jest poniżej tej wartości"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

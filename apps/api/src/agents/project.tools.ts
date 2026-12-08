@@ -34,6 +34,8 @@ export const DRAWING_TEXT: Record<DrawingKind, string> = {
     "GIS tab, street setups: lanes, bus and bike lanes, separation and tram share per OpenStreetMap way",
   "junction-setups":
     "GIS tab, junction setups: traffic control per junction where the planner overrides OpenStreetMap",
+  "traffic-counts":
+    "GIS tab, traffic counts per street or junction, and an uploaded car matrix, for road runs' background traffic",
   "signal-corridors":
     "GIS tab, signal corridors: traffic lights along a street on one common cycle with offsets for a green wave",
   "rail-timetable":

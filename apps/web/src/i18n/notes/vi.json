@@ -1299,6 +1299,9 @@
     "d90c7410": "Chu kỳ dài hơn tăng ít năng lực mà khiến mọi người chờ lâu hơn; hầu hết thành phố giới hạn chu kỳ ở 120 s, tới 150 s ở nút rất đông. Chu kỳ Webster của nút gần năng lực được cắt xuống giá trị này.",
     "b138e0d3": "Signal Timing Manual cho thời gian xanh tối thiểu 5 đến 10 s, đủ để ô tô đang chờ khởi hành và người đi bộ bắt đầu sang đường; 7 s hợp với phần lớn đường phố.",
     "6619c978": "Ở 50 km/h, vàng 3 đến 4 s và đỏ toàn bộ 1 đến 2 s giải phóng nút trước pha kế tiếp: khoảng 5 s giữa hai lần xanh.",
-    "e48520c1": "Làn sóng xanh đặt thấp hơn tốc độ giới hạn một chút để ô tô đi theo nó gặp đèn xanh: khoảng 45 km/h trên đường 50 km/h. Mỗi hành lang có thể đặt tốc độ riêng."
+    "e48520c1": "Làn sóng xanh đặt thấp hơn tốc độ giới hạn một chút để ô tô đi theo nó gặp đèn xanh: khoảng 45 km/h trên đường 50 km/h. Mỗi hành lang có thể đặt tốc độ riêng.",
+    "298bcb1f": "Đầu nối vùng đại diện cho các đường nơi chuyến đi của một vùng bắt đầu và kết thúc. Khoảng 300 m bao vài khối nhà quanh tâm một vùng đô thị; nếu không có đường cho ô tô gần như vậy thì lấy ba đường gần nhất. Dùng giá trị lớn hơn cho vùng nông thôn rộng.",
+    "3cb72455": "Thiết bị định tuyến lại của SUMO cho mỗi ô tô chọn lại tuyến theo thời gian đi đã thấy, nên ô tô rời khỏi con đường có một làn đã giao cho xe buýt. Mỗi 60 giây là phổ biến cho đường đô thị; 0 tắt định tuyến lại khi đang chạy.",
+    "7c8bf643": "TAG M3.1 yêu cầu hơn 85% lưu lượng đếm được có GEH dưới 5 để chấp nhận mô hình năm cơ sở. GEH so sánh ô tô đếm được và mô phỏng mỗi giờ sao cho lưu lượng nhỏ và lớn được đánh giá như nhau."
   }
 }

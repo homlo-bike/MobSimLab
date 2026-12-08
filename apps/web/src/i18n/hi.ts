@@ -289,6 +289,7 @@ export const hi: Messages = {
   "drawing.street-setups": "सड़क सेटअप",
   "drawing.junction-setups": "चौराहों की सेटिंग",
   "drawing.signal-corridors": "सिग्नल कॉरिडोर",
+  "drawing.traffic-counts": "ट्रैफ़िक गिनतियाँ",
   "drawing.rail-timetable": "रेल समय-सारणी",
   "drawing.preferences": "प्रोजेक्ट प्राथमिकताएँ",
   "drawing.costs": "लागत सेटिंग्स",

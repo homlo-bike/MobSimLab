@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Mpango wa taa wa korido: mzunguko mrefu zaidi",
     "road.signal_min_green_s": "Mpango wa taa wa korido: kijani kifupi zaidi cha awamu",
     "road.signal_intergreen_s": "Mpango wa taa wa korido: njano na nyekundu zote kati ya awamu mbili",
-    "road.green_wave_speed_kmh": "Mpango wa taa wa korido: kasi ya wimbi la kijani kwa magari"
+    "road.green_wave_speed_kmh": "Mpango wa taa wa korido: kasi ya wimbi la kijani kwa magari",
+    "road.matrix_connector_m": "Uigaji wa barabara, msongamano wa nyuma kutoka matriki: magari ya eneo huanza na kumalizia kwenye mitaa ndani ya umbali huu kutoka katikati ya eneo",
+    "road.reroute_period_s": "Uigaji wa barabara, msongamano wa nyuma kutoka matriki: kila gari hutafuta njia ya haraka zaidi likiendesha mara ngapi",
+    "road.count_geh_ok": "Uigaji wa barabara, hesabu za magari: hesabu imefikiwa GEH kati ya magari yaliyohesabiwa na yaliyoigwa kwa saa ikiwa chini ya thamani hii"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

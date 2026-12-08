@@ -289,6 +289,7 @@ export const it: Messages = {
   "drawing.street-setups": "le configurazioni stradali",
   "drawing.junction-setups": "le impostazioni degli incroci",
   "drawing.signal-corridors": "i corridoi semaforici",
+  "drawing.traffic-counts": "i conteggi",
   "drawing.rail-timetable": "l'orario ferroviario",
   "drawing.preferences": "le preferenze del progetto",
   "drawing.costs": "le impostazioni dei costi",

@@ -290,6 +290,7 @@ export const ru: Messages = {
   "drawing.street-setups": "профили улиц",
   "drawing.junction-setups": "настройки перекрёстков",
   "drawing.signal-corridors": "светофорные коридоры",
+  "drawing.traffic-counts": "подсчёты движения",
   "drawing.rail-timetable": "расписание поездов",
   "drawing.preferences": "параметры проекта",
   "drawing.costs": "настройки затрат",

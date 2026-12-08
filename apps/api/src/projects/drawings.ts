@@ -80,6 +80,40 @@ const junctionSetups = z
  * (OSM way, direction, lanes for cars coming in, cars an hour) for the plan, and how the green wave is timed:
  * for cars at a speed or for a street line's vehicles, weighted between the two directions.
  */
+/** Traffic counts and an uploaded car matrix, for a road run's background traffic (#286). */
+const trafficCounts = z.looseObject({
+  counts: z
+    .array(
+      z.looseObject({
+        id: z.string().min(1).max(64),
+        name: z.string().max(200),
+        kind: z.enum(["street", "junction"]),
+        way: z.number().int().optional(),
+        nodes: z.array(z.number().int()).max(50).optional(),
+        lonlat: point,
+        towards_deg: z.number().finite().min(0).max(360).nullable(),
+        from_s: z.number().finite().min(0).max(86_400),
+        to_s: z.number().finite().min(0).max(86_400),
+        cars: z.number().finite().min(0).max(100_000),
+      }),
+    )
+    .max(5000),
+  matrix: z
+    .looseObject({
+      name: z.string().max(200),
+      rows: z
+        .array(
+          z.tuple([
+            z.string().min(1).max(64),
+            z.string().min(1).max(64),
+            z.number().finite().min(0).max(20_000),
+          ]),
+        )
+        .max(200_000),
+    })
+    .optional(),
+});
+
 const signalCorridors = z.looseObject({
   corridors: z
     .array(
@@ -500,6 +534,8 @@ export const DRAWING_KINDS = {
   "junction-setups": { schema: junctionSetups, schemaVersion: 1 },
   /** GIS tab signal corridors (#282): coordinated traffic lights along a street, with their green wave. */
   "signal-corridors": { schema: signalCorridors, schemaVersion: 1 },
+  /** Traffic counts and an uploaded car matrix for the road run's background traffic (#286). */
+  "traffic-counts": { schema: trafficCounts, schemaVersion: 1 },
   /** The trains of the railway tool's service lines as last published, for the journey planner. */
   "rail-timetable": { schema: railTimetable, schemaVersion: 1 },
   /** Existing networks imported from GTFS feeds (GTFS plugin), for the journey planner. */

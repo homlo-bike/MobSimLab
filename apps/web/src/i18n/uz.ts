@@ -291,6 +291,7 @@ export const uz: Messages = {
   "drawing.street-setups": "koʻchalar sozlamasi",
   "drawing.junction-setups": "chorraha sozlamalari",
   "drawing.signal-corridors": "svetofor koridorlari",
+  "drawing.traffic-counts": "harakat sanoqlari",
   "drawing.rail-timetable": "poyezdlar jadvali",
   "drawing.preferences": "loyiha sozlamalari",
   "drawing.costs": "xarajat sozlamalari",

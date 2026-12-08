@@ -78,7 +78,8 @@ function table<R>(
  * Purpose: the tables of a road run.
  * Inputs: the run's result; its replay (the vehicles' tracks and stop times), or null when it has none.
  * Output: `lines`, `events`, `hotspots`, `junctions`, `priority_lines` and `priority_junctions` (runs with
- * signal priority), `corridor_lines` and `corridor_junctions` (runs with corridor signal plans), and with a replay `trajectories` and `stop_times`. A run
+ * signal priority), `corridor_lines` and `corridor_junctions` (runs with corridor signal plans), `counts` (runs with a car matrix
+ * fitted to traffic counts), and with a replay `trajectories` and `stop_times`. A run
  * of both peaks adds the second peak's tables with `_peak2` after their name; its junctions are in `junctions`
  * with their peak. Times are seconds after midnight. Tables with no rows are left out.
  */
@@ -199,6 +200,24 @@ export function roadTables(result: RoadResult, replay: Replay | null): RoadTable
         without_mean_delay_s: ["double", (l) => l.without_mean_delay_s],
         trips_run: ["int", (l) => l.trips_run],
         without_trips_run: ["int", (l) => l.without_trips_run],
+      }),
+    );
+  }
+  const fit = result.counts?.counts ?? [];
+  if (fit.length) {
+    // Traffic counts against a run whose cars came from a car matrix fitted to them (#286).
+    tables.push(
+      table("counts", fit, {
+        count_id: ["text", (r) => r.id],
+        name: ["text", (r) => r.name || null],
+        kind: ["text", (r) => r.kind],
+        towards_deg: ["double", (r) => r.towards_deg],
+        from_s: ["double", (r) => r.from_s],
+        to_s: ["double", (r) => r.to_s],
+        counted_h: ["double", (r) => r.counted_h],
+        modelled_h: ["double", (r) => r.modelled_h],
+        geh: ["double", (r) => r.geh],
+        geometry: ["point", (r) => r.lonlat],
       }),
     );
   }
