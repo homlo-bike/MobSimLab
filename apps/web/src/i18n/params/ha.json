@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Amfanin ƙarancin cunkoso idan aka kwatanta da yanayin tushe: 1 an ƙirga, 0 ba a ƙirga ba",
     "appraisal.reliability.count": "Amfanin amincewa idan aka kwatanta da yanayin tushe: 1 an ƙirga, 0 ba a ƙirga ba",
     "appraisal.reliability.ratio": "Ma'aunin amincewa: ƙimar daidaitaccen karkacewar jinkiri bisa ƙimar matsakaicin jinkiri",
-    "appraisal.reliability.lateness_factor": "Ƙimar minti ɗaya na matsakaicin jinkiri, a mintunan lokacin cikin abin hawa"
+    "appraisal.reliability.lateness_factor": "Ƙimar minti ɗaya na matsakaicin jinkiri, a mintunan lokacin cikin abin hawa",
+    "road.signal_cycle_min_s": "Tsarin fitilu na hanya: mafi gajeren zagaye",
+    "road.signal_cycle_max_s": "Tsarin fitilu na hanya: mafi tsawon zagaye",
+    "road.signal_min_green_s": "Tsarin fitilu na hanya: mafi gajeren kore na wani lokaci",
+    "road.signal_intergreen_s": "Tsarin fitilu na hanya: rawaya da ja duka tsakanin lokuta biyu",
+    "road.green_wave_speed_kmh": "Tsarin fitilu na hanya: saurin raƙuman kore ga motoci"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

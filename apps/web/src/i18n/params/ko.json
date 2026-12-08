@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "기준 시나리오 대비 혼잡 편익: 1 포함, 0 제외",
     "appraisal.reliability.count": "기준 시나리오 대비 정시성 편익: 1 포함, 0 제외",
     "appraisal.reliability.ratio": "신뢰성 비율: 지연 표준편차의 가치를 평균 지연의 가치로 나눈 값",
-    "appraisal.reliability.lateness_factor": "평균 지연 1분의 가치(차내 시간 분 단위)"
+    "appraisal.reliability.lateness_factor": "평균 지연 1분의 가치(차내 시간 분 단위)",
+    "road.signal_cycle_min_s": "코리도 신호 계획: 최단 주기",
+    "road.signal_cycle_max_s": "코리도 신호 계획: 최장 주기",
+    "road.signal_min_green_s": "코리도 신호 계획: 현시의 최단 녹색",
+    "road.signal_intergreen_s": "코리도 신호 계획: 두 현시 사이의 황색과 전적색",
+    "road.green_wave_speed_kmh": "코리도 신호 계획: 승용차 녹색 물결 속도"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

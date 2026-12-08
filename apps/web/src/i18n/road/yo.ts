@@ -216,4 +216,21 @@ export const roadYo = {
   "road.priority.note":
     "A tún ṣe ìṣiṣẹ́ kan náà, pẹ̀lú ìrìnnà kan náà, láìsí àkọ́kọ́ níná iná. Àkókò tí a fi pamọ́: ìyípo láìsí àkọ́kọ́ yọ èyí tó ní i. Ìdádúró àfikún: bí ọkọ̀ ṣe dúró pẹ́ sí i ní ọ̀nà àbáwọlé náà pẹ̀lú àkọ́kọ́, àròpín àwọn ọ̀nà ọkọ̀.",
   "road.step.withoutPriority": "Láìsí àkọ́kọ́ níná iná, fún àfiwé: {step}",
+  "road.corridor": "Kọ́rídọ̀ {name}",
+  "road.corridor.summary": "Ìyípo àpapọ̀ kan ti {cycle}, gígùn {km} km.",
+  "road.corridor.lines": "Àwọn ìlà tí ó gba kọ́rídọ̀ kọjá",
+  "road.corridor.col.towards": "Sí",
+  "road.corridor.col.time": "Àkókò ìkọjá, láìsí → pẹ̀lú",
+  "road.corridor.junctions": "Àwọn iná ọ̀nà",
+  "road.corridor.col.greens": "Aláwọ̀ ewé, àkọ́kọ́ / ìgékọjá",
+  "road.corridor.col.offset": "Ìyàsípò",
+  "road.corridor.col.main": "Ìdádúró lórí òpópónà kọ́rídọ̀, láìsí → pẹ̀lú",
+  "road.corridor.col.cross": "Ìdádúró lórí àwọn òpópónà ìgékọjá, láìsí → pẹ̀lú",
+  "road.corridor.kept": "Ó ń lo ètò tirẹ̀",
+  "road.corridor.from": "Láti {time}",
+  "road.corridor.note":
+    "A tún ṣe ìṣàfarawé kan náà, pẹ̀lú ọkọ̀ kan náà, láìsí ètò kọ́rídọ̀. Àkókò ìkọjá: àròpín àkókò àwọn ọkọ̀ ìlà kan láti iná àkọ́kọ́ dé tó kẹ́yìn, tàbí padà. Ìdádúró: àròpín ìṣẹ́jú-àáyá fún mọ́tò kọ̀ọ̀kan ní ọ̀nà àbáwọlé iná náà.",
+  "road.step.withoutPlan": "Láìsí ètò kọ́rídọ̀, fún ìfiwéra: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: àwọn iná tí ń lo ètò tiwọn, láìsí aláwọ̀ ewé ọ̀tọ̀ fún òpópónà kọ́rídọ̀: {n}",
 } satisfies RoadMessages;

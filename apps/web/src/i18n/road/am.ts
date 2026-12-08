@@ -213,4 +213,20 @@ export const roadAm = {
   "road.priority.note":
     "ያው ሩጫ በያው ትራፊክ ያለ ምልክት ቅድሚያ እንደገና ተካሂዷል። የተቆጠበ ጊዜ፦ ያለ ቅድሚያ ዙር ሲቀነስ ከቅድሚያ ጋር። ተጨማሪ መዘግየት፦ በቅድሚያ መኪና በዚያ መግቢያ ምን ያህል ተጨማሪ ይጠብቃል፣ የመኪና መስመሮች አማካይ።",
   "road.step.withoutPriority": "ለማነጻጸር ያለ ምልክት ቅድሚያ፦ {step}",
+  "road.corridor": "ኮሪደር {name}",
+  "road.corridor.summary": "አንድ የጋራ ዑደት {cycle}፣ ርዝመት {km} ኪ.ሜ።",
+  "road.corridor.lines": "በኮሪደሩ የሚያልፉ መስመሮች",
+  "road.corridor.col.towards": "ወደ",
+  "road.corridor.col.time": "የማለፊያ ጊዜ፣ ያለ → ጋር",
+  "road.corridor.junctions": "የትራፊክ መብራቶች",
+  "road.corridor.col.greens": "አረንጓዴ፣ ዋና / መስቀለኛ",
+  "road.corridor.col.offset": "ማካካሻ",
+  "road.corridor.col.main": "በኮሪደሩ መንገድ መዘግየት፣ ያለ → ጋር",
+  "road.corridor.col.cross": "በመስቀለኛ መንገዶች መዘግየት፣ ያለ → ጋር",
+  "road.corridor.kept": "የራሱን ፕሮግራም ይይዛል",
+  "road.corridor.from": "ከ{time} ጀምሮ",
+  "road.corridor.note":
+    "ተመሳሳይ ማስመሰያ በተመሳሳይ ትራፊክ ያለ ኮሪደር ዕቅድ እንደገና ተካሂዷል። የማለፊያ ጊዜ: የመስመሩ ተሽከርካሪዎች ከመጀመሪያው እስከ መጨረሻው መብራት ወይም በመመለስ አማካይ ጊዜ። መዘግየት: በዚያ መብራት መግቢያዎች ላይ በአንድ መኪና አማካይ ሰከንድ።",
+  "road.step.withoutPlan": "ያለ ኮሪደር ዕቅድ፣ ለማነጻጸር: {step}",
+  "road.note.corridorLightsKept": "{corridor}: ለኮሪደሩ መንገድ የተለየ አረንጓዴ የሌላቸው፣ የራሳቸውን ፕሮግራም የሚይዙ መብራቶች: {n}",
 } satisfies RoadMessages;

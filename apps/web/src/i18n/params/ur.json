@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "بنیادی منظرنامے کے مقابلے میں کم بھیڑ کا فائدہ: 1 شمار، 0 شمار نہیں",
     "appraisal.reliability.count": "بنیادی منظرنامے کے مقابلے میں قابلِ اعتمادی کا فائدہ: 1 شمار، 0 شمار نہیں",
     "appraisal.reliability.ratio": "قابلِ اعتمادی کا تناسب: تاخیر کے معیاری انحراف کی قدر بمقابلہ اوسط تاخیر کی قدر",
-    "appraisal.reliability.lateness_factor": "اوسط تاخیر کے ایک منٹ کی قدر، گاڑی میں گزرے وقت کے منٹوں میں"
+    "appraisal.reliability.lateness_factor": "اوسط تاخیر کے ایک منٹ کی قدر، گاڑی میں گزرے وقت کے منٹوں میں",
+    "road.signal_cycle_min_s": "راہداری سگنل پلان: سب سے چھوٹا سائیکل",
+    "road.signal_cycle_max_s": "راہداری سگنل پلان: سب سے لمبا سائیکل",
+    "road.signal_min_green_s": "راہداری سگنل پلان: کسی مرحلے کا سب سے کم سبز",
+    "road.signal_intergreen_s": "راہداری سگنل پلان: دو مراحل کے درمیان پیلا اور مکمل سرخ",
+    "road.green_wave_speed_kmh": "راہداری سگنل پلان: کاروں کے لیے سبز لہر کی رفتار"
   },
   "units": {
     "US$ million each (2023, PPP)": "ملین US$ فی عدد (2023، PPP)",

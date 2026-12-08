@@ -219,4 +219,21 @@ export const roadPt = {
   "road.priority.note":
     "A mesma simulação, com o mesmo tráfego, foi feita outra vez sem prioridade semafórica. Tempo poupado: a volta sem prioridade menos com ela. Atraso extra: quanto mais um carro espera nessa aproximação com prioridade, em média nas suas faixas de carros.",
   "road.step.withoutPriority": "Sem prioridade semafórica, para comparar: {step}",
+  "road.corridor": "Corredor {name}",
+  "road.corridor.summary": "Um ciclo comum de {cycle}, {km} km de extensão.",
+  "road.corridor.lines": "Linhas pelo corredor",
+  "road.corridor.col.towards": "Para",
+  "road.corridor.col.time": "Tempo de travessia, sem → com",
+  "road.corridor.junctions": "Semáforos",
+  "road.corridor.col.greens": "Verde, principal / transversal",
+  "road.corridor.col.offset": "Defasagem",
+  "road.corridor.col.main": "Atraso na rua do corredor, sem → com",
+  "road.corridor.col.cross": "Atraso nas ruas transversais, sem → com",
+  "road.corridor.kept": "Mantém o próprio programa",
+  "road.corridor.from": "A partir de {time}",
+  "road.corridor.note":
+    "A mesma simulação, com o mesmo tráfego, foi feita de novo sem o plano do corredor. Tempo de travessia: o tempo médio dos veículos de uma linha do primeiro ao último semáforo, ou de volta. Atraso: segundos médios por carro nas aproximações desse semáforo.",
+  "road.step.withoutPlan": "Sem o plano do corredor, para comparação: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: semáforos que mantêm o próprio programa, sem verde próprio para a rua do corredor: {n}",
 } satisfies RoadMessages;

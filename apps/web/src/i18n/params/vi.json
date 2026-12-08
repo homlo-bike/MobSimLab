@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Lợi ích bớt đông đúc so với kịch bản cơ sở: 1 tính, 0 không tính",
     "appraisal.reliability.count": "Lợi ích độ tin cậy so với kịch bản cơ sở: 1 tính, 0 không tính",
     "appraisal.reliability.ratio": "Tỷ số độ tin cậy: giá trị độ lệch chuẩn của trễ giờ chia cho giá trị trễ giờ trung bình",
-    "appraisal.reliability.lateness_factor": "Giá trị một phút trễ giờ trung bình, tính bằng phút thời gian trên xe"
+    "appraisal.reliability.lateness_factor": "Giá trị một phút trễ giờ trung bình, tính bằng phút thời gian trên xe",
+    "road.signal_cycle_min_s": "Kế hoạch đèn của hành lang: chu kỳ ngắn nhất",
+    "road.signal_cycle_max_s": "Kế hoạch đèn của hành lang: chu kỳ dài nhất",
+    "road.signal_min_green_s": "Kế hoạch đèn của hành lang: thời gian xanh ngắn nhất của một pha",
+    "road.signal_intergreen_s": "Kế hoạch đèn của hành lang: vàng và đỏ toàn bộ giữa hai pha",
+    "road.green_wave_speed_kmh": "Kế hoạch đèn của hành lang: tốc độ làn sóng xanh cho ô tô"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

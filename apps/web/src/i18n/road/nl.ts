@@ -219,4 +219,21 @@ export const roadNl = {
   "road.priority.note":
     "Dezelfde run, met hetzelfde verkeer, is nog eens gedaan zonder verkeerslichtprioriteit. Tijdwinst: de omloop zonder prioriteit min met. Extra vertraging: hoeveel langer een auto op die toerit wacht met prioriteit, gemiddeld over de autostroken.",
   "road.step.withoutPriority": "Zonder verkeerslichtprioriteit, ter vergelijking: {step}",
+  "road.corridor": "Corridor {name}",
+  "road.corridor.summary": "Eén gemeenschappelijke cyclus van {cycle}, {km} km lang.",
+  "road.corridor.lines": "Lijnen door de corridor",
+  "road.corridor.col.towards": "Richting",
+  "road.corridor.col.time": "Doorlooptijd, zonder → met",
+  "road.corridor.junctions": "Verkeerslichten",
+  "road.corridor.col.greens": "Groen, hoofd / dwars",
+  "road.corridor.col.offset": "Offset",
+  "road.corridor.col.main": "Vertraging op de corridorstraat, zonder → met",
+  "road.corridor.col.cross": "Vertraging op de dwarsstraten, zonder → met",
+  "road.corridor.kept": "Houdt zijn eigen programma",
+  "road.corridor.from": "Vanaf {time}",
+  "road.corridor.note":
+    "Dezelfde run, met hetzelfde verkeer, is nog eens gedaan zonder het corridorplan. Doorlooptijd: de gemiddelde tijd van de voertuigen van een lijn van het eerste tot het laatste verkeerslicht, of terug. Vertraging: gemiddelde seconden per auto op de toeritten van dat verkeerslicht.",
+  "road.step.withoutPlan": "Zonder corridorplan, ter vergelijking: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: verkeerslichten die hun eigen programma houden, zonder apart groen voor de corridorstraat: {n}",
 } satisfies RoadMessages;

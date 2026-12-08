@@ -217,4 +217,21 @@ export const roadBn = {
   "road.priority.note":
     "একই ট্রাফিকে একই রান সিগন্যাল অগ্রাধিকার ছাড়া আরেকবার চালানো হয়েছে। বাঁচানো সময়: অগ্রাধিকার ছাড়া চক্কর বিয়োগ অগ্রাধিকারসহ। অতিরিক্ত বিলম্ব: অগ্রাধিকারসহ সেই প্রবেশপথে একটি গাড়ি কত বেশি অপেক্ষা করে, গাড়ির লেনের গড়।",
   "road.step.withoutPriority": "তুলনার জন্য সিগন্যাল অগ্রাধিকার ছাড়া: {step}",
+  "road.corridor": "করিডর {name}",
+  "road.corridor.summary": "একটি সাধারণ চক্র {cycle}, দৈর্ঘ্য {km} কিমি।",
+  "road.corridor.lines": "করিডর দিয়ে যাওয়া লাইন",
+  "road.corridor.col.towards": "দিকে",
+  "road.corridor.col.time": "পার হওয়ার সময়, ছাড়া → সহ",
+  "road.corridor.junctions": "সিগন্যাল",
+  "road.corridor.col.greens": "সবুজ, প্রধান / আড়াআড়ি",
+  "road.corridor.col.offset": "অফসেট",
+  "road.corridor.col.main": "করিডরের রাস্তায় বিলম্ব, ছাড়া → সহ",
+  "road.corridor.col.cross": "আড়াআড়ি রাস্তায় বিলম্ব, ছাড়া → সহ",
+  "road.corridor.kept": "নিজস্ব প্রোগ্রাম রাখে",
+  "road.corridor.from": "{time} থেকে",
+  "road.corridor.note":
+    "একই সিমুলেশন একই যান চলাচলে করিডর পরিকল্পনা ছাড়া আবার চালানো হয়েছে। পার হওয়ার সময়: লাইনের যানের প্রথম থেকে শেষ সিগন্যাল পর্যন্ত বা ফিরতি গড় সময়। বিলম্ব: সেই সিগন্যালের প্রবেশপথে প্রতি গাড়ির গড় সেকেন্ড।",
+  "road.step.withoutPlan": "করিডর পরিকল্পনা ছাড়া, তুলনার জন্য: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: যে সিগন্যাল নিজস্ব প্রোগ্রাম রাখে, করিডরের রাস্তার আলাদা সবুজ ছাড়া: {n}",
 } satisfies RoadMessages;

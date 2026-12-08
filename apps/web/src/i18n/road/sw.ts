@@ -222,4 +222,21 @@ export const roadSw = {
   "road.priority.note":
     "Uigaji uleule, kwa msongamano uleule, ulifanywa tena bila kipaumbele cha taa. Muda uliookolewa: mzunguko bila kipaumbele toa ule wenye kipaumbele. Ucheleweshaji wa ziada: gari husubiri kiasi gani zaidi kwenye mlango huo kukiwa na kipaumbele, wastani wa njia za magari.",
   "road.step.withoutPriority": "Bila kipaumbele cha taa, kwa kulinganisha: {step}",
+  "road.corridor": "Korido {name}",
+  "road.corridor.summary": "Mzunguko mmoja wa pamoja wa {cycle}, urefu wa km {km}.",
+  "road.corridor.lines": "Laini zinazopita korido",
+  "road.corridor.col.towards": "Kuelekea",
+  "road.corridor.col.time": "Muda wa kupita, bila → na",
+  "road.corridor.junctions": "Taa za barabarani",
+  "road.corridor.col.greens": "Kijani, kikuu / cha kukatiza",
+  "road.corridor.col.offset": "Mpishano",
+  "road.corridor.col.main": "Ucheleweshaji barabara ya korido, bila → na",
+  "road.corridor.col.cross": "Ucheleweshaji barabara za kukatiza, bila → na",
+  "road.corridor.kept": "Inabaki na programu yake",
+  "road.corridor.from": "Kuanzia {time}",
+  "road.corridor.note":
+    "Uigaji uleule, wenye msongamano uleule, ulifanywa tena bila mpango wa korido. Muda wa kupita: wastani wa muda wa magari ya laini kutoka taa ya kwanza hadi ya mwisho, au kurudi. Ucheleweshaji: wastani wa sekunde kwa gari katika njia za kuingilia taa hiyo.",
+  "road.step.withoutPlan": "Bila mpango wa korido, kwa kulinganisha: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: taa zinazobaki na programu zao, bila kijani tofauti kwa barabara ya korido: {n}",
 } satisfies RoadMessages;

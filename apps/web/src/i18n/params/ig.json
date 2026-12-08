@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Uru mkpagide dị ala ma e jiri ya tụnyere ọnọdụ ntọala: 1 a gụrụ ya, 0 agụghị ya",
     "appraisal.reliability.count": "Uru ntụkwasị obi ma e jiri ya tụnyere ọnọdụ ntọala: 1 a gụrụ ya, 0 agụghị ya",
     "appraisal.reliability.ratio": "Ọnụ ọgụgụ ntụkwasị obi: uru nke ndịiche ọkọlọtọ nke igbu oge ma e kewaa ya n'uru igbu oge nkezi",
-    "appraisal.reliability.lateness_factor": "Uru otu nkeji igbu oge nkezi, na nkeji oge n'ime ụgbọ"
+    "appraisal.reliability.lateness_factor": "Uru otu nkeji igbu oge nkezi, na nkeji oge n'ime ụgbọ",
+    "road.signal_cycle_min_s": "Atụmatụ ọkụ nke okporo ụzọ: okirikiri kacha nso",
+    "road.signal_cycle_max_s": "Atụmatụ ọkụ nke okporo ụzọ: okirikiri kacha ogologo",
+    "road.signal_min_green_s": "Atụmatụ ọkụ nke okporo ụzọ: akwụkwọ ndụ kacha nso nke oge",
+    "road.signal_intergreen_s": "Atụmatụ ọkụ nke okporo ụzọ: odo na uhie niile n'etiti oge abụọ",
+    "road.green_wave_speed_kmh": "Atụmatụ ọkụ nke okporo ụzọ: ọsọ ebili mmiri akwụkwọ ndụ maka ụgbọ ala"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

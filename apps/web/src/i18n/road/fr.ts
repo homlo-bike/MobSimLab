@@ -221,4 +221,21 @@ export const roadFr = {
   "road.priority.note":
     "La même simulation, avec le même trafic, a été refaite sans priorité aux feux. Temps gagné : la rotation sans priorité moins avec. Retard en plus : combien de temps de plus une voiture attend sur cette branche avec la priorité, en moyenne sur ses voies pour voitures.",
   "road.step.withoutPriority": "Sans priorité aux feux, pour comparer : {step}",
+  "road.corridor": "Corridor {name}",
+  "road.corridor.summary": "Un cycle commun de {cycle}, {km} km de long.",
+  "road.corridor.lines": "Lignes dans le corridor",
+  "road.corridor.col.towards": "Vers",
+  "road.corridor.col.time": "Temps de traversée, sans → avec",
+  "road.corridor.junctions": "Feux",
+  "road.corridor.col.greens": "Vert, principal / transversal",
+  "road.corridor.col.offset": "Décalage",
+  "road.corridor.col.main": "Retard sur la rue du corridor, sans → avec",
+  "road.corridor.col.cross": "Retard sur les rues transversales, sans → avec",
+  "road.corridor.kept": "Garde son propre programme",
+  "road.corridor.from": "À partir de {time}",
+  "road.corridor.note":
+    "La même simulation, avec le même trafic, a été refaite sans le plan du corridor. Temps de traversée : le temps moyen des véhicules d’une ligne du premier au dernier feu, ou retour. Retard : secondes moyennes par voiture sur les accès de ce feu.",
+  "road.step.withoutPlan": "Sans le plan du corridor, pour comparer : {step}",
+  "road.note.corridorLightsKept":
+    "{corridor} : feux qui gardent leur propre programme, sans vert distinct pour la rue du corridor : {n}",
 } satisfies RoadMessages;

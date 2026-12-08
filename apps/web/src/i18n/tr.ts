@@ -288,6 +288,7 @@ export const tr: Messages = {
   "drawing.railway": "demiryolu",
   "drawing.street-setups": "sokak düzenleri",
   "drawing.junction-setups": "kavşak ayarları",
+  "drawing.signal-corridors": "sinyal koridorları",
   "drawing.rail-timetable": "tren tarifesi",
   "drawing.preferences": "proje tercihleri",
   "drawing.costs": "maliyet ayarları",

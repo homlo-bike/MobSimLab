@@ -1294,6 +1294,11 @@
     "badc1fdb": "Reizigers waarderen een dienst waar ze op kunnen rekenen. TAG-eenheid A1.3 (paragraaf 6.5) waardeert de spreiding van de vertraging in het openbaar vervoer. Alleen meegeteld ten opzichte van een basisscenario met systeemtest; uw keuze – vast in de Monte-Carlo-berekening.",
     "9187430c": "TAG-eenheid A1.3 (6.5.3) beveelt 1,4 aan voor alle motieven en alle vormen van openbaar vervoer. TAG geeft geen bandbreedte; laag en hoog zijn de bandbreedte van MobSimLab, ongeveer een derde naar beide kanten.",
     "b753537e": "TAG-eenheid A1.3 (6.5.5): voor openbaar vervoer anders dan de trein, bij gebrek aan beter bewijs, de waarde van wachttijd (2,0) met 20 % opslag, 2,4. Laag is alleen de waarde van wachttijd en hoog de 2,5 voor openbaar vervoer (6.5.3); de bandbreedte is die van MobSimLab.",
-    "d05ece7d": "TAG-eenheid A1.3 (6.5.3), uit het Passenger Demand Forecasting Handbook: gemiddelde vertraging is 2,5 keer zoveel waard als reistijd aan boord. De eigen factoren van het handboek per stroom zijn niet openbaar; laag en hoog zijn de bandbreedte van MobSimLab, een halve minuut naar beide kanten."
+    "d05ece7d": "TAG-eenheid A1.3 (6.5.3), uit het Passenger Demand Forecasting Handbook: gemiddelde vertraging is 2,5 keer zoveel waard als reistijd aan boord. De eigen factoren van het handboek per stroom zijn niet openbaar; laag en hoog zijn de bandbreedte van MobSimLab, een halve minuut naar beide kanten.",
+    "8f302a64": "Cycli in de stad zijn zelden korter dan 30 tot 60 s, zodat elke fase haar minimale groen krijgt en voetgangers kunnen oversteken; Websters cyclus voor weinig verkeer wordt hierheen verhoogd.",
+    "d90c7410": "Langere cycli voegen weinig capaciteit toe en laten iedereen langer wachten; de meeste steden begrenzen de cyclus op 120 s, tot 150 s op zeer drukke kruispunten. Websters cyclus voor een kruispunt bij zijn capaciteit wordt hierheen verkort.",
+    "b138e0d3": "Het Signal Timing Manual geeft een minimaal groen van 5 tot 10 s, genoeg om de wachtende auto’s te laten wegrijden en voetgangers te laten vertrekken; 7 s past bij de meeste stadsstraten.",
+    "6619c978": "Bij 50 km/h maken 3 tot 4 s geel en 1 tot 2 s alrood het kruispunt vrij voor de volgende fase: ongeveer 5 s tussen twee keer groen.",
+    "e48520c1": "Een groene golf wordt iets onder de maximumsnelheid gepland, zodat auto’s die hem volgen groen krijgen: ongeveer 45 km/h op een straat van 50 km/h. Een corridor kan een eigen snelheid instellen."
   }
 }

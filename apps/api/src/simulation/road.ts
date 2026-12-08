@@ -282,6 +282,36 @@ export const roadScenario = z.object({
       late_s: z.number().min(0).max(1800),
     })
     .optional(),
+  /**
+   * The GIS tab's signal corridors used in this run, with their plans (#282): per junction its OSM nodes, the
+   * corridor street's OSM ways, its two greens and its offset in the common cycle, s.
+   */
+  signal_plan: z
+    .strictObject({
+      corridors: z
+        .array(
+          z.strictObject({
+            name: text(200),
+            cycle_s: z.number().min(10).max(300),
+            weight_a: z.number().min(0).max(1),
+            junctions: z
+              .array(
+                z.strictObject({
+                  nodes: z.array(z.number().int()).min(1).max(50),
+                  name: text(300).optional(),
+                  main: z.array(z.number().int()).max(12),
+                  main_green_s: z.number().min(0).max(300),
+                  cross_green_s: z.number().min(0).max(300),
+                  offset_s: z.number().min(0).max(300),
+                }),
+              )
+              .min(2)
+              .max(40),
+          }),
+        )
+        .max(50),
+    })
+    .optional(),
   /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */
   second: z.object({ lines: z.array(line).max(200) }).optional(),
 });
