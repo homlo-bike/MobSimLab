@@ -179,6 +179,21 @@ async function connect(
     };
   };
   const projectRuns = {
+    fareTables: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        structure: "flat",
+        currency: "SYP",
+        perIntl: 4,
+        zones: 0,
+        estimate: {
+          rows: [{ id: "total", scope: "total", gross: [10, 20, 30], net: [8, 16, 24] }],
+          years: [{ year: 1, net: [8, 16, 24] }],
+          draws: 200,
+        },
+        notes: ["one note of the fares"],
+      };
+    }),
     costTables: vi.fn(async (_a: unknown, id: string) => costs(id)),
     networkTables: vi.fn(async (_a: unknown, id: string) => {
       known(id);
@@ -268,6 +283,7 @@ describe("project tools", () => {
         "get_cost_tables",
         "get_benefit_tables",
         "get_network_tables",
+        "get_fare_tables",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -407,6 +423,24 @@ describe("Tables tab tools", () => {
     expect(part.json!.value).toBe(5000);
   });
 
+  it("give the fare revenue table per line and year by year", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_fare_tables", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.value).toMatchObject({
+      structure: "flat",
+      currency: "SYP",
+      currency_per_2023_international_dollar: 4,
+      tariff_zones: 0,
+      rows: [{ id: "total", net: [8, 16, 24] }],
+      years: [{ year: 1 }],
+      draws: 200,
+      notes: ["one note of the fares"],
+    });
+    const part = await call("get_fare_tables", { project_id: PROJECT, path: ["rows", 0, "gross", 1] });
+    expect(part.json!.value).toBe(20);
+  });
+
   it("are not offered where the server cannot work them out", async () => {
     const { client } = await connect(["project:read"], { noTables: true });
     const names = (await client.listTools()).tools.map((t) => t.name);
@@ -414,6 +448,7 @@ describe("Tables tab tools", () => {
     expect(names).not.toContain("get_cost_tables");
     expect(names).not.toContain("get_benefit_tables");
     expect(names).not.toContain("get_network_tables");
+    expect(names).not.toContain("get_fare_tables");
   });
 });
 
