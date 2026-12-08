@@ -1294,6 +1294,11 @@
     "badc1fdb": "Penumpang menghargai layanan yang dapat diandalkan. Unit TAG A1.3 (bagian 6.5) menilai sebaran keterlambatan pada angkutan umum. Dihitung hanya dibanding skenario dasar yang memiliki uji sistem; pilihan Anda – tetap dalam perhitungan Monte Carlo.",
     "9187430c": "Unit TAG A1.3 (6.5.3) menganjurkan 1,4 untuk semua tujuan dan semua moda angkutan umum. TAG tidak memberi rentang; rendah dan tinggi adalah rentang MobSimLab, sekitar sepertiga ke masing-masing sisi.",
     "b753537e": "Unit TAG A1.3 (6.5.5): untuk angkutan umum selain kereta, tanpa bukti yang lebih baik, nilai waktu tunggu (2,0) ditambah 20 %, 2,4. Rendah adalah nilai waktu tunggu saja dan tinggi 2,5 untuk angkutan umum (6.5.3); rentangnya dari MobSimLab.",
-    "d05ece7d": "Unit TAG A1.3 (6.5.3), dari Passenger Demand Forecasting Handbook: keterlambatan rata-rata bernilai 2,5 kali waktu di dalam kendaraan. Faktor buku pegangan itu sendiri menurut jenis arus tidak terbuka untuk umum; rendah dan tinggi adalah rentang MobSimLab, setengah menit ke masing-masing sisi."
+    "d05ece7d": "Unit TAG A1.3 (6.5.3), dari Passenger Demand Forecasting Handbook: keterlambatan rata-rata bernilai 2,5 kali waktu di dalam kendaraan. Faktor buku pegangan itu sendiri menurut jenis arus tidak terbuka untuk umum; rendah dan tinggi adalah rentang MobSimLab, setengah menit ke masing-masing sisi.",
+    "8f302a64": "Siklus lampu di kota jarang di bawah 30 sampai 60 s, agar setiap fase mendapat hijau minimumnya dan pejalan kaki bisa menyeberang; siklus Webster untuk lalu lintas sepi dinaikkan ke nilai ini.",
+    "d90c7410": "Siklus yang lebih panjang hanya sedikit menambah kapasitas dan membuat semua orang menunggu lebih lama; sebagian besar kota membatasi siklus 120 s, hingga 150 s di simpang yang sangat padat. Siklus Webster untuk simpang mendekati kapasitas dipotong ke nilai ini.",
+    "b138e0d3": "Signal Timing Manual memberi hijau minimum 5 sampai 10 s, cukup bagi mobil yang menunggu untuk berangkat dan pejalan kaki untuk mulai menyeberang; 7 s cocok untuk sebagian besar jalan kota.",
+    "6619c978": "Pada 50 km/jam, kuning 3 sampai 4 s dan semua merah 1 sampai 2 s mengosongkan simpang sebelum fase berikutnya: sekitar 5 s antara dua hijau.",
+    "e48520c1": "Gelombang hijau diatur sedikit di bawah batas kecepatan agar mobil yang mengikutinya mendapat hijau: sekitar 45 km/jam di jalan 50 km/jam. Koridor dapat menetapkan kecepatannya sendiri."
   }
 }

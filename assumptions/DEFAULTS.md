@@ -2866,6 +2866,46 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 1 | 2 | 3 | documented | unverified | [tcrp-118](#src-tcrp-118) | Conditional priority usually serves vehicles running 1 to 3 minutes or more behind schedule, so on-time vehicles do not take green time from the cross traffic; 2 minutes matches the late limit of the results. |
 
+### Corridor signal plan: shortest cycle
+
+`road.signal_cycle_min_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 30 | 40 | 60 | documented | unverified | [nchrp-812](#src-nchrp-812) | City signal cycles rarely run below 30 to 60 s, so every phase gets its minimum green and people on foot can cross; Webster's cycle for light traffic is raised to this. |
+
+### Corridor signal plan: longest cycle
+
+`road.signal_cycle_max_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 90 | 120 | 150 | documented | unverified | [nchrp-812](#src-nchrp-812), [webster-1958](#src-webster-1958) | Longer cycles add little capacity and make everyone wait longer; most cities cap the cycle at 120 s, up to 150 s at very busy junctions. Webster's cycle for a junction near capacity is cut to this. |
+
+### Corridor signal plan: shortest green of a phase
+
+`road.signal_min_green_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 5 | 7 | 10 | documented | unverified | [nchrp-812](#src-nchrp-812) | The Signal Timing Manual gives a minimum green of 5 to 10 s, enough for the queued cars to start and for people on foot to step off; 7 s fits most city streets. |
+
+### Corridor signal plan: yellow and all-red between two phases
+
+`road.signal_intergreen_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 4 | 5 | 6 | documented | unverified | [nchrp-812](#src-nchrp-812) | At 50 km/h a yellow of 3 to 4 s and an all-red of 1 to 2 s clear the junction before the next phase starts: about 5 s between two greens. |
+
+### Corridor signal plan: speed of the green wave for cars
+
+`road.green_wave_speed_kmh` · unit: km/h · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 35 | 45 | 50 | documented | unverified | [nchrp-812](#src-nchrp-812) | A green wave is timed a little below the speed limit, so cars that keep to it meet green: about 45 km/h on a 50 km/h street. A corridor can set its own speed. |
+
 ### Road simulation conflicts: two vehicles closer than this time to a collision are in conflict
 
 `road.conflict_ttc_s` · unit: s · used by: road simulation results
@@ -5628,3 +5668,5 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-uk-tag-a4-1-2022"></a>`uk-tag-a4-1-2022` | [TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70](https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal) | free | Open Government Licence v3.0 | 2026-12-08 | direct |
 | <a id="src-who-heat-2024"></a>`who-heat-2024` | [WHO Regional Office for Europe: Health economic assessment tool (HEAT) for walking and for cycling. Methods and user guide on physical activity, air pollution, road fatalities and carbon impact assessments: 2024 update; Kelly et al. (2014), Systematic review and meta-analysis of reduction in all-cause mortality from walking and cycling, IJBNPA 11:132](https://www.who.int/europe/publications/i/item/9789289058377) | free | CC BY-NC-SA 3.0 IGO | 2026-12-08 | none |
 | <a id="src-worldbank-adult-mortality"></a>`worldbank-adult-mortality` | [World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)](https://data.worldbank.org/indicator/SP.DYN.AMRT.MA) | free | CC BY 4.0 | 2026-12-08 | direct |
+| <a id="src-webster-1958"></a>`webster-1958` | [Webster, F. V. (1958): Traffic Signal Settings. Road Research Technical Paper No. 39, HMSO, London](https://trid.trb.org/view/113579) | paywalled | numbers cited as facts | 2026-12-08 | none |
+| <a id="src-nchrp-812"></a>`nchrp-812` | [NCHRP Report 812: Signal Timing Manual, Second Edition (Transportation Research Board, 2015)](https://doi.org/10.17226/22097) | free | © National Academy of Sciences; numbers cited as facts | 2026-12-08 | none |

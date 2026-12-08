@@ -216,4 +216,21 @@ export const roadKo = {
   "road.priority.note":
     "같은 교통으로 신호 우선 없이 한 번 더 실행했습니다. 절약 시간: 우선 없는 순환에서 우선 있는 순환을 뺀 값. 추가 지체: 우선이 있을 때 그 접근로에서 차가 얼마나 더 기다리는지 (차량 차로 평균).",
   "road.step.withoutPriority": "비교용 신호 우선 없음: {step}",
+  "road.corridor": "코리도 {name}",
+  "road.corridor.summary": "공통 주기 {cycle}, 길이 {km} km.",
+  "road.corridor.lines": "코리도를 지나는 노선",
+  "road.corridor.col.towards": "방향",
+  "road.corridor.col.time": "통과 시간, 없음 → 있음",
+  "road.corridor.junctions": "신호",
+  "road.corridor.col.greens": "녹색, 주 / 교차",
+  "road.corridor.col.offset": "옵셋",
+  "road.corridor.col.main": "코리도 도로 지체, 없음 → 있음",
+  "road.corridor.col.cross": "교차 도로 지체, 없음 → 있음",
+  "road.corridor.kept": "자체 프로그램 유지",
+  "road.corridor.from": "{time}부터",
+  "road.corridor.note":
+    "같은 교통으로 같은 시뮬레이션을 코리도 계획 없이 한 번 더 실행했습니다. 통과 시간: 노선 차량이 첫 신호에서 마지막 신호까지(또는 반대로) 걸린 평균 시간. 지체: 그 신호 접근로의 차량당 평균 초.",
+  "road.step.withoutPlan": "비교용 코리도 계획 없음: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: 코리도 도로에 별도 녹색이 없어 자체 프로그램을 유지하는 신호: {n}",
 } satisfies RoadMessages;

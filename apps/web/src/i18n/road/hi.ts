@@ -218,4 +218,21 @@ export const roadHi = {
   "road.priority.note":
     "वही रन, उसी ट्रैफ़िक के साथ, सिग्नल प्राथमिकता के बिना एक बार फिर चलाया गया। बचा समय: बिना प्राथमिकता का चक्कर घटा प्राथमिकता वाला। अतिरिक्त देरी: प्राथमिकता के साथ उस पहुँच मार्ग पर कार कितनी देर ज़्यादा रुकती है, कार लेनों का औसत।",
   "road.step.withoutPriority": "तुलना के लिए सिग्नल प्राथमिकता के बिना: {step}",
+  "road.corridor": "कॉरिडोर {name}",
+  "road.corridor.summary": "एक साझा चक्र {cycle}, लंबाई {km} किमी।",
+  "road.corridor.lines": "कॉरिडोर से गुज़रने वाली लाइनें",
+  "road.corridor.col.towards": "की ओर",
+  "road.corridor.col.time": "गुज़रने का समय, बिना → साथ",
+  "road.corridor.junctions": "सिग्नल",
+  "road.corridor.col.greens": "हरा, मुख्य / आड़ा",
+  "road.corridor.col.offset": "ऑफ़सेट",
+  "road.corridor.col.main": "कॉरिडोर की सड़क पर देरी, बिना → साथ",
+  "road.corridor.col.cross": "आड़ी सड़कों पर देरी, बिना → साथ",
+  "road.corridor.kept": "अपना प्रोग्राम रखता है",
+  "road.corridor.from": "{time} से",
+  "road.corridor.note":
+    "वही सिमुलेशन उसी ट्रैफ़िक के साथ कॉरिडोर योजना के बिना फिर चलाया गया। गुज़रने का समय: लाइन के वाहनों का पहले से आख़िरी सिग्नल तक या वापस औसत समय। देरी: उस सिग्नल के पहुँच मार्गों पर प्रति कार औसत सेकंड।",
+  "road.step.withoutPlan": "कॉरिडोर योजना के बिना, तुलना के लिए: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: अपना प्रोग्राम रखने वाले सिग्नल, जिनमें कॉरिडोर की सड़क के लिए अलग हरा नहीं: {n}",
 } satisfies RoadMessages;

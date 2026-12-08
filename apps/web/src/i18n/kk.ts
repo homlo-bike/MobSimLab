@@ -287,6 +287,7 @@ export const kk: Messages = {
   "drawing.railway": "теміржол",
   "drawing.street-setups": "көше баптаулары",
   "drawing.junction-setups": "қиылыс баптаулары",
+  "drawing.signal-corridors": "бағдаршам дәліздері",
   "drawing.rail-timetable": "пойыз кестесі",
   "drawing.preferences": "жоба параметрлері",
   "drawing.costs": "шығын баптаулары",

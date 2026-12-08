@@ -219,4 +219,21 @@ export const roadPl = {
   "road.priority.note":
     "Ta sama symulacja, z tym samym ruchem, została powtórzona bez priorytetu. Zaoszczędzony czas: obieg bez priorytetu minus z nim. Dodatkowe opóźnienie: o ile dłużej auto czeka na tym wlocie z priorytetem, średnio na jego pasach dla aut.",
   "road.step.withoutPriority": "Bez priorytetu na sygnalizacji, dla porównania: {step}",
+  "road.corridor": "Korytarz {name}",
+  "road.corridor.summary": "Wspólny cykl {cycle}, długość {km} km.",
+  "road.corridor.lines": "Linie przez korytarz",
+  "road.corridor.col.towards": "W stronę",
+  "road.corridor.col.time": "Czas przejazdu, bez → z",
+  "road.corridor.junctions": "Sygnalizacje",
+  "road.corridor.col.greens": "Zielone, główne / poprzeczne",
+  "road.corridor.col.offset": "Przesunięcie",
+  "road.corridor.col.main": "Strata na ulicy korytarza, bez → z",
+  "road.corridor.col.cross": "Strata na ulicach poprzecznych, bez → z",
+  "road.corridor.kept": "Zachowuje własny program",
+  "road.corridor.from": "Od {time}",
+  "road.corridor.note":
+    "Ta sama symulacja, z tym samym ruchem, została powtórzona bez planu korytarza. Czas przejazdu: średni czas pojazdów linii od pierwszej do ostatniej sygnalizacji lub z powrotem. Strata: średnie sekundy na samochód na wlotach tej sygnalizacji.",
+  "road.step.withoutPlan": "Bez planu korytarza, do porównania: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: sygnalizacje, które zachowują własny program, bez osobnego zielonego dla ulicy korytarza: {n}",
 } satisfies RoadMessages;

@@ -1294,6 +1294,11 @@
     "badc1fdb": "Os passageiros valorizam um serviço com que podem contar. A unidade TAG A1.3 (seção 6.5) valoriza a dispersão dos atrasos no transporte público. Contado só em relação a um cenário base com teste do sistema; sua escolha – fixa na simulação de Monte Carlo.",
     "9187430c": "A unidade TAG A1.3 (6.5.3) recomenda 1,4 para todos os motivos e todos os modos de transporte público. O TAG não dá intervalo; o baixo e o alto são a margem do MobSimLab, cerca de um terço para cada lado.",
     "b753537e": "Unidade TAG A1.3 (6.5.5): para transporte público que não seja trem, sem dados melhores, o valor do tempo de espera (2,0) com acréscimo de 20 %, 2,4. O baixo é só o valor do tempo de espera e o alto o 2,5 do transporte público (6.5.3); o intervalo é do MobSimLab.",
-    "d05ece7d": "Unidade TAG A1.3 (6.5.3), segundo o Passenger Demand Forecasting Handbook: o atraso médio vale 2,5 vezes o tempo a bordo. Os fatores próprios do manual por tipo de fluxo não são públicos; o baixo e o alto são a margem do MobSimLab, meio minuto para cada lado."
+    "d05ece7d": "Unidade TAG A1.3 (6.5.3), segundo o Passenger Demand Forecasting Handbook: o atraso médio vale 2,5 vezes o tempo a bordo. Os fatores próprios do manual por tipo de fluxo não são públicos; o baixo e o alto são a margem do MobSimLab, meio minuto para cada lado.",
+    "8f302a64": "Na cidade os ciclos raramente ficam abaixo de 30 a 60 s, para cada fase ter o seu verde mínimo e os pedestres poderem atravessar; o ciclo de Webster para pouco tráfego é elevado a este valor.",
+    "d90c7410": "Ciclos mais longos acrescentam pouca capacidade e fazem todos esperar mais; a maioria das cidades limita o ciclo a 120 s, até 150 s em cruzamentos muito carregados. O ciclo de Webster de um cruzamento perto da capacidade é reduzido a este valor.",
+    "b138e0d3": "O Signal Timing Manual dá um verde mínimo de 5 a 10 s, suficiente para os carros parados arrancarem e os pedestres começarem a atravessar; 7 s servem à maioria das ruas urbanas.",
+    "6619c978": "A 50 km/h, um amarelo de 3 a 4 s e um vermelho geral de 1 a 2 s liberam o cruzamento antes da fase seguinte: cerca de 5 s entre dois verdes.",
+    "e48520c1": "Uma onda verde é calculada um pouco abaixo do limite de velocidade, para os carros que a seguem encontrarem verde: cerca de 45 km/h numa rua de 50 km/h. Um corredor pode definir a sua própria velocidade."
   }
 }

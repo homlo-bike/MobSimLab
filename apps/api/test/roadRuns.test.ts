@@ -161,6 +161,28 @@ describe("road scenario", () => {
     );
   });
 
+  it("takes the corridors' signal plans, and refuses a corridor of one junction or an unknown field", () => {
+    const junction = (n: number, offset: number) => ({
+      nodes: [n],
+      main: [10, 11],
+      main_green_s: 40,
+      cross_green_s: 24,
+      offset_s: offset,
+    });
+    const corridor = {
+      name: "Main",
+      cycle_s: 74,
+      weight_a: 0.5,
+      junctions: [junction(1, 0), junction(2, 18)],
+    };
+    const ok = { ...scenario(), signal_plan: { corridors: [corridor] } };
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    const one = { ...corridor, junctions: [junction(1, 0)] };
+    expect(roadScenario.safeParse({ ...ok, signal_plan: { corridors: [one] } }).success).toBe(false);
+    const extra = { ...corridor, colour: "red" };
+    expect(roadScenario.safeParse({ ...ok, signal_plan: { corridors: [extra] } }).success).toBe(false);
+  });
+
   it("needs a leg for every point and at least one line", () => {
     const bad = scenario();
     bad.lines[0]!.legs = [LEG];

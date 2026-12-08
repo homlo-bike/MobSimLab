@@ -3,6 +3,8 @@
  * window, depot runs and vehicle; the depots the lines use with their driving network and a slot per vehicle
  * (the depot layout engine's `analyse`); the GIS tab's street setup and traffic peaks; the project values.
  */
+import { planOf } from "../signal-plan/compute";
+import type { SignalCorridor } from "../signal-plan/types";
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
 import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
@@ -15,7 +17,7 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
 import type { StopDwellHours } from "./dwells";
 import { central } from "./params";
-import type { Energy, RoadDepot, RoadLine, RoadScenario } from "./types";
+import type { Energy, RoadDepot, RoadLine, RoadScenario, SignalPlan } from "./types";
 
 /** Why a street line is left out of the road run. */
 export type LineProblem = "notRouted" | "noService";
@@ -200,6 +202,37 @@ export async function analysedDepots(
 }
 
 /**
+ * Purpose: the corridors used in road runs with their plans (`signal_plan`), or nothing when none is.
+ * Each junction carries its OSM nodes, the corridor street's ways, its two greens and its offset.
+ */
+export function signalPlan(
+  corridors: readonly SignalCorridor[],
+  lines: readonly SavedStreetLine[],
+  prefs: PreferencesDoc["values"] | undefined,
+): { signal_plan?: SignalPlan } {
+  const out: SignalPlan["corridors"] = [];
+  for (const c of corridors) {
+    if (!c.on) continue;
+    const plan = planOf(c, lines, prefs);
+    if (!plan) continue;
+    out.push({
+      name: c.name,
+      cycle_s: plan.cycle_s,
+      weight_a: c.weight_a,
+      junctions: plan.junctions.map((j, i) => ({
+        nodes: c.junctions[i]!.nodes,
+        ...(c.junctions[i]!.name ? { name: c.junctions[i]!.name } : {}),
+        main: j.main,
+        main_green_s: j.main_green_s,
+        cross_green_s: j.cross_green_s,
+        offset_s: j.offset_s,
+      })),
+    });
+  }
+  return out.length ? { signal_plan: { corridors: out } } : {};
+}
+
+/**
  * Purpose: the whole scenario of a road run for the period `[from, to)` with `warmup` seconds of service
  * before it, with each line's dwells from passengers when `stopDwells` gives them. Lines the planner did not
  * tick are left out without a message, and so are the depots only they use. Depots without a layout are left
@@ -211,6 +244,8 @@ export function buildScenario(input: {
   setups: readonly StreetSetup[];
   /** The GIS tab's junction setups: traffic lights given to or taken from junctions. */
   junctions?: readonly JunctionSetup[];
+  /** The GIS tab's signal corridors; those used in road runs go with their plans. */
+  corridors?: readonly SignalCorridor[];
   prefs: PreferencesDoc["values"] | undefined;
   /** The project's choices among the library's options (the cars' emission class); absent: the library's. */
   choices?: PreferencesDoc["choices"];
@@ -326,6 +361,7 @@ export function buildScenario(input: {
         yellow_s: central("road.tsp_yellow_s", "*", prefs),
         late_s: central("road.tsp_late_min", "*", prefs) * 60,
       },
+      ...signalPlan(input.corridors ?? [], input.lines, prefs),
       ...(second.length ? { second: { lines: second } } : {}),
       ...(input.conflicts
         ? {

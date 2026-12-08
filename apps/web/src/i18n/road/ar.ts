@@ -216,4 +216,20 @@ export const roadAr = {
   "road.priority.note":
     "أُعيدت المحاكاة نفسها بالحركة نفسها مرة أخرى بدون أولوية الإشارة. الوقت الموفَّر: الدورة بدون أولوية ناقص الدورة معها. التأخير الإضافي: كم تنتظر السيارة أطول على ذلك المدخل مع الأولوية، بمتوسط حارات السيارات.",
   "road.step.withoutPriority": "بدون أولوية الإشارة، للمقارنة: {step}",
+  "road.corridor": "الممر {name}",
+  "road.corridor.summary": "دورة مشتركة واحدة {cycle}، بطول {km} كم.",
+  "road.corridor.lines": "الخطوط عبر الممر",
+  "road.corridor.col.towards": "نحو",
+  "road.corridor.col.time": "زمن العبور، بدون ← مع",
+  "road.corridor.junctions": "الإشارات",
+  "road.corridor.col.greens": "الأخضر، رئيسي / عرضي",
+  "road.corridor.col.offset": "الإزاحة",
+  "road.corridor.col.main": "التأخير على شارع الممر، بدون ← مع",
+  "road.corridor.col.cross": "التأخير على الشوارع العرضية، بدون ← مع",
+  "road.corridor.kept": "تحتفظ ببرنامجها الخاص",
+  "road.corridor.from": "من {time}",
+  "road.corridor.note":
+    "أُعيدت المحاكاة نفسها بالحركة نفسها مرة أخرى بدون خطة الممر. زمن العبور: متوسط زمن مركبات الخط من أول إشارة إلى آخرها أو العكس. التأخير: متوسط الثواني لكل سيارة على مداخل تلك الإشارة.",
+  "road.step.withoutPlan": "بدون خطة الممر، للمقارنة: {step}",
+  "road.note.corridorLightsKept": "{corridor}: إشارات تحتفظ ببرنامجها الخاص، بلا أخضر منفصل لشارع الممر: {n}",
 } satisfies RoadMessages;

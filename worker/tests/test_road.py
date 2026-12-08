@@ -1145,3 +1145,118 @@ def test_a_line_with_signal_priority_is_also_run_without_it_and_the_lights_count
         str(tmp_path / "b"),
     )
     assert "priority" not in plain
+
+
+def test_a_corridor_plan_runs_its_lights_on_one_cycle_and_is_also_run_without_it(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    # Lights at the middle crossing of Main Street (OSM) and at the next one east (set up in the GIS tab).
+    junctions = [{"nodes": [node_id(3, 2)], "signals": True, "control": "signals"}]
+    plan = {
+        "corridors": [
+            {
+                "name": "Main Street",
+                "cycle_s": 70,
+                "weight_a": 0.5,
+                "junctions": [
+                    {
+                        "nodes": [node_id(2, 2)],
+                        "main": [110, 111],
+                        "main_green_s": 40,
+                        "cross_green_s": 20,
+                        "offset_s": 0,
+                    },
+                    {
+                        "nodes": [node_id(3, 2)],
+                        "main": [111, 112],
+                        "main_green_s": 40,
+                        "cross_green_s": 20,
+                        "offset_s": 16,
+                    },
+                ],
+            }
+        ]
+    }
+    scenario = {
+        **SCENARIO,
+        "lines": [line(0, "battery")],
+        "depots": [depot()],
+        "junctions": junctions,
+        "signal_plan": plan,
+    }
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    assert (tmp_path / "corridors.add.xml").exists()
+    assert (tmp_path / "without_plan" / "stops.xml").exists()
+    (c,) = result["corridors"]
+    assert c["name"] == "Main Street" and c["cycle_s"] == 70
+    assert [j["offset_s"] for j in c["junctions"]] == [0, 16]
+    assert all(j["planned"] for j in c["junctions"])
+    for j in c["junctions"]:
+        green = sum(b - a for a, b in j["windows"])
+        # The yellows keep their time; the greens share what the cycle has over the plan's.
+        assert green == pytest.approx(j["main_green_s"], abs=4)
+        assert j["main_delay_s"] is not None and j["without_main_delay_s"] is not None
+    assert c["paths"], "the line drives along the corridor"
+    assert {p["dir"] for p in c["paths"]} == {"a", "b"}
+    assert c["lines"] and c["lines"][0]["time_s"] > 0 and c["lines"][0]["without_time_s"] is not None
+
+
+def test_a_corridor_light_starts_its_streets_green_at_its_offset_in_every_cycle(tmp_path: Path) -> None:
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road import corridor  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import _nodes_by_osm, sumo_binary  # noqa: PLC0415
+
+    _, net = _town_with_setup(tmp_path)
+    by_osm = _nodes_by_osm(net.net)
+    light = {
+        "nodes": [node_id(2, 2)],
+        "main": [110, 111],
+        "main_green_s": 30,
+        "cross_green_s": 20,
+        "offset_s": 17,
+    }
+    # A corridor needs two lights: a junction without lights, or the same light twice, leaves one.
+    for second in ({"nodes": [node_id(1, 1)]}, light):
+        plan = {"corridors": [{"name": "C", "cycle_s": 60, "junctions": [light, second]}]}
+        assert corridor.corridors_of(net, plan, by_osm) == []
+    import libsumo  # noqa: PLC0415
+
+    t0 = corridor.Timing("", "", "", (0, 0), (0, 0), frozenset({110, 111}), 30, 20, 17)
+    node = by_osm[str(node_id(2, 2))]
+    t0.tls = next(x.getTLSID() for x in node.getConnections() if x.getTLSID())
+    corr = corridor.Corridor("C", 60, 0.5, [t0])
+    assert corridor.build(net, [corr]) == []
+    assert t0.phases[0][1] != t0.phases[1][1] and sum(d for d, _ in t0.phases) == pytest.approx(60)
+    add = tmp_path / "c.add.xml"
+    assert corridor.write_programs([corr], str(add)) == 1
+    libsumo.start(
+        [
+            sumo_binary("sumo"),
+            "-n",
+            str(tmp_path / "town.net.xml"),
+            "-a",
+            str(add),
+            "--begin",
+            "1000",
+            "--no-step-log",
+        ]
+    )
+    try:
+        assert libsumo.trafficlight.getProgram(t0.tls) == corridor.PROGRAM
+        starts = []
+        last = None
+        for _ in range(150):
+            libsumo.simulationStep()
+            ph = libsumo.trafficlight.getPhase(t0.tls)
+            if ph == 0 and last not in (None, 0):
+                starts.append(libsumo.simulation.getTime() - 1)
+            last = ph
+        assert starts and all(s % 60 == 17 for s in starts)
+    finally:
+        libsumo.close()

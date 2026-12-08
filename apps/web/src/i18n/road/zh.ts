@@ -210,4 +210,20 @@ export const roadZh = {
   "road.priority.note":
     "在相同交通下，不带信号优先再运行了一次。节省时间：无优先的周转减去有优先的周转。增加延误：有优先时该进口道上汽车多等待多久，按其机动车道平均。",
   "road.step.withoutPriority": "不带信号优先，用于比较：{step}",
+  "road.corridor": "走廊 {name}",
+  "road.corridor.summary": "公共周期 {cycle}，长 {km} 公里。",
+  "road.corridor.lines": "经过走廊的线路",
+  "road.corridor.col.towards": "方向",
+  "road.corridor.col.time": "通过时间，无 → 有",
+  "road.corridor.junctions": "信号灯",
+  "road.corridor.col.greens": "绿灯，主向 / 横向",
+  "road.corridor.col.offset": "相位差",
+  "road.corridor.col.main": "走廊街道延误，无 → 有",
+  "road.corridor.col.cross": "横向街道延误，无 → 有",
+  "road.corridor.kept": "保留自身方案",
+  "road.corridor.from": "自 {time}",
+  "road.corridor.note":
+    "以相同交通在没有走廊方案的情况下再运行了一次。通过时间：线路车辆从第一个到最后一个信号灯（或反向）的平均时间。延误：该信号灯各进口道每辆车的平均秒数。",
+  "road.step.withoutPlan": "无走廊方案，用于比较：{step}",
+  "road.note.corridorLightsKept": "{corridor}：没有单独走廊街道绿灯、保留自身方案的信号灯：{n}",
 } satisfies RoadMessages;

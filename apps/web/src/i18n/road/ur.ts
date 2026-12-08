@@ -218,4 +218,21 @@ export const roadUr = {
   "road.priority.note":
     "وہی رن اسی ٹریفک کے ساتھ ایک بار پھر سگنل ترجیح کے بغیر کیا گیا۔ بچایا گیا وقت: ترجیح کے بغیر چکر منفی ترجیح کے ساتھ۔ اضافی تاخیر: ترجیح کے ساتھ اس داخلے پر کار کتنا زیادہ انتظار کرتی ہے، کار لینوں کی اوسط۔",
   "road.step.withoutPriority": "موازنے کے لیے سگنل ترجیح کے بغیر: {step}",
+  "road.corridor": "کوریڈور {name}",
+  "road.corridor.summary": "ایک مشترکہ سائیکل {cycle}، لمبائی {km} کلومیٹر۔",
+  "road.corridor.lines": "کوریڈور سے گزرنے والی لائنیں",
+  "road.corridor.col.towards": "کی طرف",
+  "road.corridor.col.time": "گزرنے کا وقت، بغیر ← ساتھ",
+  "road.corridor.junctions": "سگنل",
+  "road.corridor.col.greens": "سبز، مرکزی / آڑا",
+  "road.corridor.col.offset": "آفسیٹ",
+  "road.corridor.col.main": "کوریڈور کی سڑک پر تاخیر، بغیر ← ساتھ",
+  "road.corridor.col.cross": "آڑی سڑکوں پر تاخیر، بغیر ← ساتھ",
+  "road.corridor.kept": "اپنا پروگرام رکھتا ہے",
+  "road.corridor.from": "{time} سے",
+  "road.corridor.note":
+    "وہی سمولیشن اسی ٹریفک کے ساتھ کوریڈور پلان کے بغیر دوبارہ چلائی گئی۔ گزرنے کا وقت: لائن کی گاڑیوں کا پہلے سے آخری سگنل تک یا واپس اوسط وقت۔ تاخیر: اس سگنل کے راستوں پر فی کار اوسط سیکنڈ۔",
+  "road.step.withoutPlan": "کوریڈور پلان کے بغیر، موازنے کے لیے: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: وہ سگنل جو اپنا پروگرام رکھتے ہیں، کوریڈور کی سڑک کے لیے الگ سبز کے بغیر: {n}",
 } satisfies RoadMessages;

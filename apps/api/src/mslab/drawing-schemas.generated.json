@@ -278,6 +278,155 @@
       }
     }
   },
+  "signal-corridors": {
+    "schemaVersion": 1,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://github.com/homlo-bike/MobSimLab/blob/main/contracts/mslab/drawings/signal-corridors.schema.json",
+      "title": "Document of a \"signal-corridors\" drawing (data/signal-corridors.json, field doc)",
+      "type": "object",
+      "properties": {
+        "corridors": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "junctions": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "nodes": {
+                      "minItems": 1,
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "lonlat": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        {
+                          "type": "number",
+                          "minimum": -90,
+                          "maximum": 90
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "approaches": {
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "way": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "bearing": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 360
+                          },
+                          "lanes": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 12
+                          },
+                          "cars_h": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 8000
+                          }
+                        },
+                        "required": [
+                          "way",
+                          "bearing",
+                          "lanes",
+                          "cars_h"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    }
+                  },
+                  "required": [
+                    "nodes",
+                    "lonlat",
+                    "approaches"
+                  ],
+                  "additionalProperties": {}
+                }
+              },
+              "wave": {
+                "type": "string",
+                "enum": [
+                  "cars",
+                  "line"
+                ]
+              },
+              "speed_kmh": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 90
+              },
+              "line": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "weight_a": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "on": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "junctions",
+              "wave",
+              "weight_a",
+              "on"
+            ],
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": [
+        "corridors"
+      ],
+      "additionalProperties": {}
+    }
+  },
   "rail-timetable": {
     "schemaVersion": 1,
     "schema": {

@@ -1294,6 +1294,11 @@
     "badc1fdb": "Les voyageurs apprécient un service sur lequel ils peuvent compter. L'unité TAG A1.3 (section 6.5) valorise la dispersion des retards dans les transports publics. Compté seulement par rapport à un scénario de base avec un test du système ; votre choix – fixe dans le calcul de Monte-Carlo.",
     "9187430c": "L'unité TAG A1.3 (6.5.3) recommande 1,4 pour tous les motifs et tous les modes de transport public. TAG ne donne pas de fourchette ; le bas et le haut sont la fourchette de MobSimLab, environ un tiers de part et d'autre.",
     "b753537e": "Unité TAG A1.3 (6.5.5) : pour les transports publics autres que le train, faute de meilleures données, la valeur du temps d'attente (2,0) majorée de 20 %, soit 2,4. Le bas est la valeur du temps d'attente seule et le haut le 2,5 des transports publics (6.5.3) ; la fourchette est celle de MobSimLab.",
-    "d05ece7d": "Unité TAG A1.3 (6.5.3), d'après le Passenger Demand Forecasting Handbook : le retard moyen vaut 2,5 fois le temps à bord. Les facteurs du manuel par type de flux ne sont pas publics ; le bas et le haut sont la fourchette de MobSimLab, une demi-minute de part et d'autre."
+    "d05ece7d": "Unité TAG A1.3 (6.5.3), d'après le Passenger Demand Forecasting Handbook : le retard moyen vaut 2,5 fois le temps à bord. Les facteurs du manuel par type de flux ne sont pas publics ; le bas et le haut sont la fourchette de MobSimLab, une demi-minute de part et d'autre.",
+    "8f302a64": "En ville, les cycles descendent rarement sous 30 à 60 s, pour que chaque phase ait son vert minimal et que les piétons puissent traverser ; le cycle de Webster pour un trafic faible est relevé à cette valeur.",
+    "d90c7410": "Des cycles plus longs ajoutent peu de capacité et font attendre tout le monde plus longtemps ; la plupart des villes plafonnent le cycle à 120 s, jusqu’à 150 s aux carrefours très chargés. Le cycle de Webster d’un carrefour proche de sa capacité est réduit à cette valeur.",
+    "b138e0d3": "Le Signal Timing Manual donne un vert minimal de 5 à 10 s, assez pour que les voitures en attente démarrent et que les piétons s’engagent ; 7 s conviennent à la plupart des rues en ville.",
+    "6619c978": "À 50 km/h, un jaune de 3 à 4 s et un rouge intégral de 1 à 2 s dégagent le carrefour avant la phase suivante : environ 5 s entre deux verts.",
+    "e48520c1": "Une onde verte est calée un peu sous la vitesse limite, pour que les voitures qui la suivent aient le vert : environ 45 km/h dans une rue à 50 km/h. Un corridor peut fixer sa propre vitesse."
   }
 }

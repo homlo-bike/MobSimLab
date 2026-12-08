@@ -218,4 +218,21 @@ export const roadIg = {
   "road.priority.note":
     "E meghachiri otu ọsọ ahụ, ya na otu okporo ụzọ ahụ, na-enweghị ihe mbụ n'ọkụ. Oge e chekwara: gburugburu na-enweghị ihe mbụ wepụ nke nwere ya. Igbu oge ọzọ: ogologo oge ụgbọ ala na-echekwu n'ụzọ mbata ahụ mgbe ihe mbụ dị, nkezi n'ụzọ ụgbọ ala ya.",
   "road.step.withoutPriority": "Na-enweghị ihe mbụ n'ọkụ, maka ntụnyere: {step}",
+  "road.corridor": "Kọridọ {name}",
+  "road.corridor.summary": "Otu okirikiri a na-ekerịta nke {cycle}, ogologo km {km}.",
+  "road.corridor.lines": "Ahịrị na-agafe kọridọ",
+  "road.corridor.col.towards": "Gaa",
+  "road.corridor.col.time": "Oge ngafe, na-enweghị → nwere",
+  "road.corridor.junctions": "Ọkụ okporo ụzọ",
+  "road.corridor.col.greens": "Akwụkwọ ndụ, isi / ngafe",
+  "road.corridor.col.offset": "Ndọghachi",
+  "road.corridor.col.main": "Igbu oge n'okporo ụzọ kọridọ, na-enweghị → nwere",
+  "road.corridor.col.cross": "Igbu oge n'okporo ụzọ ngafe, na-enweghị → nwere",
+  "road.corridor.kept": "Na-edebe usoro nke ya",
+  "road.corridor.from": "Site na {time}",
+  "road.corridor.note":
+    "Emere otu ihe atụ ahụ ọzọ, ya na otu okporo ụzọ, na-enweghị atụmatụ kọridọ. Oge ngafe: oge nkezi nke ụgbọ ahịrị site n'ọkụ mbụ ruo n'ikpeazụ, ma ọ bụ laghachi. Igbu oge: sekọnd nkezi maka ụgbọ ala ọ bụla n'ụzọ mbata ọkụ ahụ.",
+  "road.step.withoutPlan": "Na-enweghị atụmatụ kọridọ, maka ntụnyere: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: ọkụ na-edebe usoro nke ha, na-enweghị akwụkwọ ndụ dị iche maka okporo ụzọ kọridọ: {n}",
 } satisfies RoadMessages;

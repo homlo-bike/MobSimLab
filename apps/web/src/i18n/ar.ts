@@ -281,6 +281,7 @@ export const ar: Messages = {
   "drawing.railway": "السكة الحديدية",
   "drawing.street-setups": "إعدادات الشوارع",
   "drawing.junction-setups": "إعدادات التقاطعات",
+  "drawing.signal-corridors": "ممرات الإشارات",
   "drawing.rail-timetable": "جدول مواعيد القطارات",
   "drawing.preferences": "تفضيلات المشروع",
   "drawing.costs": "إعدادات التكاليف",

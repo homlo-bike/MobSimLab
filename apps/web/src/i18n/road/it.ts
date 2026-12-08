@@ -223,4 +223,21 @@ export const roadIt = {
   "road.priority.note":
     "La stessa simulazione, con lo stesso traffico, è stata rifatta senza priorità semaforica. Tempo risparmiato: il giro senza priorità meno con. Ritardo in più: quanto più a lungo aspetta un’auto su quell’accesso con la priorità, in media sulle sue corsie per auto.",
   "road.step.withoutPriority": "Senza priorità semaforica, per confronto: {step}",
+  "road.corridor": "Corridoio {name}",
+  "road.corridor.summary": "Un ciclo comune di {cycle}, lungo {km} km.",
+  "road.corridor.lines": "Linee nel corridoio",
+  "road.corridor.col.towards": "Verso",
+  "road.corridor.col.time": "Tempo di attraversamento, senza → con",
+  "road.corridor.junctions": "Semafori",
+  "road.corridor.col.greens": "Verde, principale / trasversale",
+  "road.corridor.col.offset": "Sfasamento",
+  "road.corridor.col.main": "Ritardo sulla strada del corridoio, senza → con",
+  "road.corridor.col.cross": "Ritardo sulle strade trasversali, senza → con",
+  "road.corridor.kept": "Mantiene il proprio programma",
+  "road.corridor.from": "Da {time}",
+  "road.corridor.note":
+    "La stessa simulazione, con lo stesso traffico, è stata ripetuta senza il piano del corridoio. Tempo di attraversamento: il tempo medio dei veicoli di una linea dal primo all’ultimo semaforo, o ritorno. Ritardo: secondi medi per auto sugli accessi del semaforo.",
+  "road.step.withoutPlan": "Senza il piano del corridoio, per confronto: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: semafori che mantengono il proprio programma, senza verde distinto per la strada del corridoio: {n}",
 } satisfies RoadMessages;

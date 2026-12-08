@@ -1294,6 +1294,11 @@
     "badc1fdb": "Yolcular güvenebilecekleri bir hizmete değer verir. TAG birimi A1.3 (bölüm 6.5) toplu taşımada gecikmelerin dağılımını değerlendirir. Yalnızca sistem testi olan bir temel senaryoya göre sayılır; sizin seçiminiz – Monte Carlo hesabında sabit.",
     "9187430c": "TAG birimi A1.3 (6.5.3) tüm amaçlar ve tüm toplu taşıma türleri için 1,4 önerir. TAG bir aralık vermez; düşük ve yüksek değerler MobSimLab'ın her iki yana yaklaşık üçte birlik aralığıdır.",
     "b753537e": "TAG birimi A1.3 (6.5.5): demiryolu dışındaki toplu taşıma için, daha iyi kanıt yoksa, bekleme süresinin değeri (2,0) ve %20 ek, 2,4. Düşük değer yalnızca bekleme süresinin değeri, yüksek değer toplu taşıma için 2,5'tir (6.5.3); aralık MobSimLab'ındır.",
-    "d05ece7d": "TAG birimi A1.3 (6.5.3), Passenger Demand Forecasting Handbook'a göre: ortalama gecikme araç içi sürenin 2,5 katı değerdedir. El kitabının akış türüne göre kendi katsayıları kamuya açık değildir; düşük ve yüksek değerler MobSimLab'ın her iki yana yarım dakikalık aralığıdır."
+    "d05ece7d": "TAG birimi A1.3 (6.5.3), Passenger Demand Forecasting Handbook'a göre: ortalama gecikme araç içi sürenin 2,5 katı değerdedir. El kitabının akış türüne göre kendi katsayıları kamuya açık değildir; düşük ve yüksek değerler MobSimLab'ın her iki yana yarım dakikalık aralığıdır.",
+    "8f302a64": "Şehirde devreler nadiren 30–60 s altına iner; böylece her faz en az yeşilini alır ve yayalar karşıya geçebilir. Az trafikte Webster devresi bu değere yükseltilir.",
+    "d90c7410": "Daha uzun devreler kapasiteye az ekler ve herkesi daha uzun bekletir; çoğu şehir devreyi 120 s, çok yoğun kavşaklarda 150 s ile sınırlar. Kapasitesine yakın bir kavşağın Webster devresi bu değere kısaltılır.",
+    "b138e0d3": "Signal Timing Manual 5–10 s en az yeşil verir; bekleyen otomobillerin kalkmasına ve yayaların yola çıkmasına yeter. Çoğu şehir sokağına 7 s uyar.",
+    "6619c978": "50 km/sa hızda 3–4 s sarı ve 1–2 s tüm kırmızı, sonraki fazdan önce kavşağı boşaltır: iki yeşil arasında yaklaşık 5 s.",
+    "e48520c1": "Yeşil dalga hız sınırının biraz altında kurulur; ona uyan otomobiller yeşile denk gelir: 50 km/sa sokakta yaklaşık 45 km/sa. Bir koridor kendi hızını belirleyebilir."
   }
 }

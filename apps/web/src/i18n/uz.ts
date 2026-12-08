@@ -290,6 +290,7 @@ export const uz: Messages = {
   "drawing.railway": "temir yoʻl",
   "drawing.street-setups": "koʻchalar sozlamasi",
   "drawing.junction-setups": "chorraha sozlamalari",
+  "drawing.signal-corridors": "svetofor koridorlari",
   "drawing.rail-timetable": "poyezdlar jadvali",
   "drawing.preferences": "loyiha sozlamalari",
   "drawing.costs": "xarajat sozlamalari",

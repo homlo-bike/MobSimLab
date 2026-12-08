@@ -28,6 +28,21 @@ From zoom 16 the map draws each street lane by lane, with its junctions, as Open
 
 Tap a junction with traffic lights (from zoom 16). Under **Signal priority for street lines**, **As the lines set it** gives the street lines that have signal priority turned on their priority at these lights. **Own setting** picks for this junction what the lights may do (**Hold the green**, **Green sooner**, **Extra green phase**) and the **call distance before the stop line**; leave it empty for the library value (`road.tsp_detect_m`, 100 m). **Off here** gives no priority at this junction. See [Signal priority](road-simulation.md#signal-priority).
 
+## Green waves along a street
+
+A corridor gives the traffic lights along a street one common cycle and offsets, so that vehicles meet green from light to light.
+
+1. From zoom 16, tap the first junction with traffic lights, then hold Shift (Ctrl or ⌘ also work) and tap the next ones along the street, in order.
+2. **Make a corridor from these junctions** opens the new corridor. All the junctions need traffic lights. The corridors are listed under **Corridors**; tap one to open it, and the map marks its junctions.
+3. Change the **Name**, the order of the junctions (↑ ↓) or remove one (✕).
+4. **Green wave for:** **Cars** at the wave speed (`road.green_wave_speed_kmh`, 45 km/h, or your own); or **A street line**: the wave follows that line's running times and dwells between the junctions, and takes the speed where the line does not drive.
+5. **Weight of each direction** shares the wave between the two directions: 100 % gives the widest band towards the last junction, 50 % shares it equally.
+6. **Use this plan in road runs** sends the plan to the [road simulation](road-simulation.md#corridor-signal-plans).
+
+The plan shows at once, before any run: the **common cycle**, the green band each way, and per junction its own cycle, the green of the corridor street and of the cross streets, and the offset; and a **time-space diagram** with each light's green and red and the two bands.
+
+How it is worked out (HCM 7th edition chapter 19; Webster 1958): each junction gets two stages, the corridor street and the cross streets. Its traffic is the busier of the morning and evening peaks of the street setups (or the street class's typical value), over the lanes coming in. Each junction's own cycle is Webster's, between `road.signal_cycle_min_s` (40 s) and `road.signal_cycle_max_s` (120 s); the corridor takes the longest of them. The green is split by the two stages' traffic, each at least `road.signal_min_green_s` (7 s), with `road.signal_intergreen_s` (5 s) between them. The offsets are searched second by second for the widest bands, weighted by direction. All values are in **Project preferences → Parameters**.
+
 On the map, streets are coloured by how well buses and trams are protected from traffic: green for a separated bus or tram lane, blue for a painted one, orange for a main road where they run in traffic, grey for other streets. Streets you set up have a dark outline and are listed under **Streets set up**; tap one in the list to go to it.
 
 ## The street layout on every map tab

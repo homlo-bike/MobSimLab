@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "ከመነሻ ሁኔታ ጋር ሲነጻጸር የመጨናነቅ ጥቅም፦ 1 ይቆጠራል፣ 0 አይቆጠርም",
     "appraisal.reliability.count": "ከመነሻ ሁኔታ ጋር ሲነጻጸር የአስተማማኝነት ጥቅም፦ 1 ይቆጠራል፣ 0 አይቆጠርም",
     "appraisal.reliability.ratio": "የአስተማማኝነት ጥምርታ፦ የመዘግየት መደበኛ ልዩነት ዋጋ ለአማካይ መዘግየት ዋጋ",
-    "appraisal.reliability.lateness_factor": "የአንድ ደቂቃ አማካይ መዘግየት ዋጋ፣ በጉዞ ጊዜ ደቂቃዎች"
+    "appraisal.reliability.lateness_factor": "የአንድ ደቂቃ አማካይ መዘግየት ዋጋ፣ በጉዞ ጊዜ ደቂቃዎች",
+    "road.signal_cycle_min_s": "የኮሪደር የምልክት እቅድ፦ አጭሩ ዑደት",
+    "road.signal_cycle_max_s": "የኮሪደር የምልክት እቅድ፦ ረጅሙ ዑደት",
+    "road.signal_min_green_s": "የኮሪደር የምልክት እቅድ፦ የደረጃ አጭሩ አረንጓዴ",
+    "road.signal_intergreen_s": "የኮሪደር የምልክት እቅድ፦ በሁለት ደረጃዎች መካከል ቢጫ እና ሙሉ ቀይ",
+    "road.green_wave_speed_kmh": "የኮሪደር የምልክት እቅድ፦ ለመኪኖች የአረንጓዴ ማዕበል ፍጥነት"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

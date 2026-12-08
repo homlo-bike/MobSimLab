@@ -219,4 +219,21 @@ export const roadFa = {
   "road.priority.note":
     "همان شبیه‌سازی با همان ترافیک یک بار دیگر بدون اولویت چراغ انجام شد. زمان صرفه‌جویی‌شده: دور بدون اولویت منهای دور با اولویت. تأخیر اضافه: خودرو با اولویت چقدر بیشتر در آن ورودی منتظر می‌ماند، میانگین خطوط خودرو.",
   "road.step.withoutPriority": "بدون اولویت چراغ، برای مقایسه: {step}",
+  "road.corridor": "کریدور {name}",
+  "road.corridor.summary": "یک چرخهٔ مشترک {cycle}، به طول {km} کیلومتر.",
+  "road.corridor.lines": "خطوط گذرنده از کریدور",
+  "road.corridor.col.towards": "به سوی",
+  "road.corridor.col.time": "زمان عبور، بدون ← با",
+  "road.corridor.junctions": "چراغ‌ها",
+  "road.corridor.col.greens": "سبز، اصلی / عرضی",
+  "road.corridor.col.offset": "آفست",
+  "road.corridor.col.main": "تأخیر در خیابان کریدور، بدون ← با",
+  "road.corridor.col.cross": "تأخیر در خیابان‌های عرضی، بدون ← با",
+  "road.corridor.kept": "برنامهٔ خود را نگه می‌دارد",
+  "road.corridor.from": "از {time}",
+  "road.corridor.note":
+    "همان شبیه‌سازی با همان ترافیک یک بار دیگر بدون برنامهٔ کریدور اجرا شد. زمان عبور: میانگین زمان وسایل یک خط از نخستین تا آخرین چراغ یا برعکس. تأخیر: میانگین ثانیه برای هر خودرو در ورودی‌های آن چراغ.",
+  "road.step.withoutPlan": "بدون برنامهٔ کریدور، برای مقایسه: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: چراغ‌هایی که برنامهٔ خود را نگه می‌دارند و سبز جداگانه برای خیابان کریدور ندارند: {n}",
 } satisfies RoadMessages;

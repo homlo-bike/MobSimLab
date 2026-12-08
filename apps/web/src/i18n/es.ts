@@ -290,6 +290,7 @@ export const es: Messages = {
   "drawing.railway": "el ferrocarril",
   "drawing.street-setups": "la configuración de calles",
   "drawing.junction-setups": "los ajustes de los cruces",
+  "drawing.signal-corridors": "los corredores semafóricos",
   "drawing.rail-timetable": "el horario ferroviario",
   "drawing.preferences": "las preferencias del proyecto",
   "drawing.costs": "los ajustes de costes",

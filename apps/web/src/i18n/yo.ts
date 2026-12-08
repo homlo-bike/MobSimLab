@@ -286,6 +286,7 @@ export const yo: Messages = {
   "drawing.railway": "ọ̀nà ojú irin",
   "drawing.street-setups": "ètò òpópónà",
   "drawing.junction-setups": "ètò àwọn oríta",
+  "drawing.signal-corridors": "Àwọn kọ́rídọ̀ iná",
   "drawing.rail-timetable": "àkókò ìrìn ọkọ̀ ojú irin",
   "drawing.preferences": "àwọn àyànfẹ́ iṣẹ́ àkànṣe",
   "drawing.costs": "ètò iye owó",

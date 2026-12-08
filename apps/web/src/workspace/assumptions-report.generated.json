@@ -535,6 +535,12 @@
    "url": "https://nap.nationalacademies.org/catalog/14665/travel-demand-forecasting-parameters-and-techniques",
    "access": "free"
   },
+  "nchrp-812": {
+   "title": "NCHRP Report 812: Signal Timing Manual, Second Edition (Transportation Research Board, 2015)",
+   "publisher": "Transportation Research Board",
+   "url": "https://doi.org/10.17226/22097",
+   "access": "free"
+  },
   "nhts-2017": {
    "title": "2017 National Household Travel Survey (US): summary of travel trends, trips per person, purposes, vehicle occupancy",
    "publisher": "US Federal Highway Administration",
@@ -1031,6 +1037,12 @@
    "title": "Wardman, M. and Whelan, G.: Twenty years of rail crowding valuation studies, Transport Reviews 31(3), 379–398 (2011): crowding multipliers of in-vehicle time",
    "publisher": "Taylor & Francis",
    "url": "https://doi.org/10.1080/01441647.2010.519127",
+   "access": "paywalled"
+  },
+  "webster-1958": {
+   "title": "Webster, F. V. (1958): Traffic Signal Settings. Road Research Technical Paper No. 39, HMSO, London",
+   "publisher": "Road Research Laboratory",
+   "url": "https://trid.trb.org/view/113579",
    "access": "paywalled"
   },
   "weta-kvichak-contract": {
@@ -15469,6 +15481,97 @@
       "tcrp-118"
      ],
      "rationale": "Conditional priority usually serves vehicles running 1 to 3 minutes or more behind schedule, so on-time vehicles do not take green time from the cross traffic; 2 minutes matches the late limit of the results."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_cycle_min_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "City signal cycles rarely run below 30 to 60 s, so every phase gets its minimum green and people on foot can cross; Webster's cycle for light traffic is raised to this."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_cycle_max_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812",
+      "webster-1958"
+     ],
+     "rationale": "Longer cycles add little capacity and make everyone wait longer; most cities cap the cycle at 120 s, up to 150 s at very busy junctions. Webster's cycle for a junction near capacity is cut to this."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_min_green_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "The Signal Timing Manual gives a minimum green of 5 to 10 s, enough for the queued cars to start and for people on foot to step off; 7 s fits most city streets."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_intergreen_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "At 50 km/h a yellow of 3 to 4 s and an all-red of 1 to 2 s clear the junction before the next phase starts: about 5 s between two greens."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.green_wave_speed_kmh": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "A green wave is timed a little below the speed limit, so cars that keep to it meet green: about 45 km/h on a 50 km/h street. A corridor can set its own speed."
     }
    ],
    "modes": {

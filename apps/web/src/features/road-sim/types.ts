@@ -110,10 +110,66 @@ export interface RoadScenario {
   conflicts?: ConflictLimits;
   /** The signal priority values (`road.tsp_*`), s and m. */
   signal_priority?: PriorityValues;
+  /** The corridors' signal plans (#282). */
+  signal_plan?: SignalPlan;
   /** The junction report's HCM values (`road.junction_*`). */
   junction_report?: JunctionValues;
   /** The second peak of a run of both peaks: its lines with their departures in that peak. */
   second?: { lines: RoadLine[] };
+}
+
+/** The corridors' signal plans a road run uses (#282). */
+export interface SignalPlan {
+  corridors: {
+    name: string;
+    cycle_s: number;
+    weight_a: number;
+    junctions: {
+      nodes: number[];
+      name?: string;
+      /** The corridor street's OSM ways. */
+      main: number[];
+      main_green_s: number;
+      cross_green_s: number;
+      /** When in the cycle the corridor street's green starts, s. */
+      offset_s: number;
+    }[];
+  }[];
+}
+
+/** A corridor of a road run's results: its plan as run, with and without (worker `corridor.summary`). */
+export interface CorridorResult {
+  name: string;
+  cycle_s: number;
+  length_m: number;
+  junctions: {
+    name: string;
+    lonlat: LonLat;
+    at_m: number;
+    offset_s: number;
+    main_green_s: number;
+    cross_green_s: number;
+    /** When the corridor street had green, s from its offset: (start, end). */
+    windows: [number, number][];
+    /** False: the light kept its own program (no green of its own for each street). */
+    planned: boolean;
+    main_delay_s: number | null;
+    without_main_delay_s: number | null;
+    cross_delay_s: number | null;
+    without_cross_delay_s: number | null;
+  }[];
+  /** Each line's average time through the whole corridor, each way, with and without the plan. */
+  lines: {
+    index: number;
+    name: string;
+    dir: "a" | "b";
+    passes: number;
+    time_s: number;
+    without_passes: number;
+    without_time_s: number | null;
+  }[];
+  /** The line vehicles' passes along the corridor with the plan: `[t, m]` points. */
+  paths: { line: number; dir: "a" | "b"; points: [number, number][] }[];
 }
 
 /** The signal priority values from the assumption library. */
@@ -346,6 +402,7 @@ export interface PeakResult {
   conflicts?: RoadConflicts;
   junctions?: JunctionReport[];
   priority?: PriorityResult;
+  corridors?: CorridorResult[];
   run: RoadResult["run"];
 }
 
@@ -384,6 +441,8 @@ export interface RoadResult {
   junctions?: JunctionReport[];
   /** Signal priority with and without (only runs where a line asked for it). */
   priority?: PriorityResult;
+  /** The corridors' signal plans with and without (only runs with a corridor plan). */
+  corridors?: CorridorResult[];
   /** The second peak of a run of both peaks. */
   second?: PeakResult;
   run: {
@@ -418,6 +477,8 @@ export type RoadStep =
       period?: 2;
       /** The same run without signal priority, for comparison. */
       without_priority?: boolean;
+      /** The same run without the corridors' signal plans, for comparison. */
+      without_plan?: boolean;
     };
 
 /** The replay (worker `pack_replay`): a track per vehicle, one sample per frame while it is out. */

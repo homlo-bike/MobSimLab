@@ -219,6 +219,23 @@ export const roadEn = {
   "road.priority.note":
     "The same run, with the same traffic, was done once more without signal priority. Time saved: the circuit without priority minus with it. Extra delay: how much longer a car waits on that approach with priority, averaged over its car lanes.",
   "road.step.withoutPriority": "Without signal priority, for comparison: {step}",
+  "road.corridor": "Corridor {name}",
+  "road.corridor.summary": "One common cycle of {cycle}, {km} km long.",
+  "road.corridor.lines": "Lines through the corridor",
+  "road.corridor.col.towards": "Towards",
+  "road.corridor.col.time": "Time through, without → with",
+  "road.corridor.junctions": "Traffic lights",
+  "road.corridor.col.greens": "Green, main / cross",
+  "road.corridor.col.offset": "Offset",
+  "road.corridor.col.main": "Delay on the corridor street, without → with",
+  "road.corridor.col.cross": "Delay on the cross streets, without → with",
+  "road.corridor.kept": "Keeps its own program",
+  "road.corridor.from": "From {time}",
+  "road.corridor.note":
+    "The same run, with the same traffic, was done once more without the corridor plan. Time through: the mean time of a line's vehicles from the first to the last light, or back. Delay: mean seconds per car on that light's approaches.",
+  "road.step.withoutPlan": "Without the corridor plan, for comparison: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: traffic lights that keep their own program, with no separate green for the corridor street: {n}",
 };
 
 /** A language's road simulation messages: every key of the English ones. */

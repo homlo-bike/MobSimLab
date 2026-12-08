@@ -1294,6 +1294,11 @@
     "badc1fdb": "Yo'lovchilar ishonsa bo'ladigan xizmatni qadrlaydi. TAG A1.3 birligi (6.5-bo'lim) jamoat transportidagi kechikishlar tarqoqligini baholaydi. Faqat tizim sinovi bor asosiy ssenariyga nisbatan hisoblanadi; sizning tanlovingiz – Monte-Karlo hisobida o'zgarmas.",
     "9187430c": "TAG A1.3 birligi (6.5.3) barcha maqsadlar va jamoat transportining barcha turlari uchun 1,4 ni tavsiya qiladi. TAG oraliq bermaydi; past va yuqori qiymatlar MobSimLab oralig'i, har ikki tomonga taxminan uchdan bir.",
     "b753537e": "TAG A1.3 birligi (6.5.5): temir yo'ldan boshqa jamoat transporti uchun, yaxshiroq dalil bo'lmasa, kutish vaqti qiymati (2,0) 20 % ustama bilan, ya'ni 2,4. Past – faqat kutish vaqti qiymati, yuqori – jamoat transportining 2,5 qiymati (6.5.3); oraliq MobSimLab niki.",
-    "d05ece7d": "TAG A1.3 birligi (6.5.3), Passenger Demand Forecasting Handbook bo'yicha: o'rtacha kechikish yo'ldagi vaqtdan 2,5 baravar qimmat. Qo'llanmaning oqim turi bo'yicha o'z koeffitsientlari ochiq emas; past va yuqori qiymatlar MobSimLab oralig'i, har ikki tomonga yarim daqiqa."
+    "d05ece7d": "TAG A1.3 birligi (6.5.3), Passenger Demand Forecasting Handbook bo'yicha: o'rtacha kechikish yo'ldagi vaqtdan 2,5 baravar qimmat. Qo'llanmaning oqim turi bo'yicha o'z koeffitsientlari ochiq emas; past va yuqori qiymatlar MobSimLab oralig'i, har ikki tomonga yarim daqiqa.",
+    "8f302a64": "Shaharda svetofor sikli kamdan-kam 30–60 s dan qisqa boʻladi, shunda har bir faza eng kam yashilini oladi va piyodalar oʻta oladi; kam harakatda Vebster sikli shu qiymatgacha koʻtariladi.",
+    "d90c7410": "Uzunroq sikllar oʻtkazish qobiliyatini kam oshiradi va hammani koʻproq kuttiradi; aksariyat shaharlar siklni 120 s, juda gavjum chorrahalarda 150 s gacha cheklaydi. Oʻtkazish chegarasiga yaqin chorrahaning Vebster sikli shu qiymatgacha qisqartiriladi.",
+    "b138e0d3": "Signal Timing Manual eng kam yashilni 5–10 s deb beradi, kutayotgan avtomobillar joyidan qoʻzgʻalishi va piyodalar oʻtishni boshlashi uchun yetarli; aksariyat shahar koʻchalariga 7 s mos.",
+    "6619c978": "50 km/soat tezlikda 3–4 s sariq va 1–2 s umumiy qizil keyingi fazadan oldin chorrahani boʻshatadi: ikki yashil orasida taxminan 5 s.",
+    "e48520c1": "Yashil toʻlqin tezlik chegarasidan biroz pastroq belgilanadi, unga amal qilgan avtomobillar yashilga duch keladi: 50 km/soatli koʻchada taxminan 45 km/soat. Har bir koridor oʻz tezligini belgilashi mumkin."
   }
 }

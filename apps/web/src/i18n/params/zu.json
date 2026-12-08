@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Inzuzo yokuminyana okuncane uma kuqhathaniswa nesimo sesisekelo: 1 iyabalwa, 0 ayibalwa",
     "appraisal.reliability.count": "Inzuzo yokuthembeka uma kuqhathaniswa nesimo sesisekelo: 1 iyabalwa, 0 ayibalwa",
     "appraisal.reliability.ratio": "Isilinganiso sokuthembeka: inani lokuchezuka okujwayelekile kokubambezeleka uma lihlukaniswa ngenani lokubambezeleka okumaphakathi",
-    "appraisal.reliability.lateness_factor": "Inani lomzuzu owodwa wokubambezeleka okumaphakathi, ngemizuzu yesikhathi ngaphakathi emotweni"
+    "appraisal.reliability.lateness_factor": "Inani lomzuzu owodwa wokubambezeleka okumaphakathi, ngemizuzu yesikhathi ngaphakathi emotweni",
+    "road.signal_cycle_min_s": "Uhlelo lwamarobhothi lomzila: umjikelezo omfushane kakhulu",
+    "road.signal_cycle_max_s": "Uhlelo lwamarobhothi lomzila: umjikelezo omude kakhulu",
+    "road.signal_min_green_s": "Uhlelo lwamarobhothi lomzila: okuluhlaza okufushane kakhulu kwesigaba",
+    "road.signal_intergreen_s": "Uhlelo lwamarobhothi lomzila: okuphuzi nokubomvu konke phakathi kwezigaba ezimbili",
+    "road.green_wave_speed_kmh": "Uhlelo lwamarobhothi lomzila: isivinini segagasi eliluhlaza lezimoto"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

@@ -78,7 +78,7 @@ function table<R>(
  * Purpose: the tables of a road run.
  * Inputs: the run's result; its replay (the vehicles' tracks and stop times), or null when it has none.
  * Output: `lines`, `events`, `hotspots`, `junctions`, `priority_lines` and `priority_junctions` (runs with
- * signal priority), and with a replay `trajectories` and `stop_times`. A run
+ * signal priority), `corridor_lines` and `corridor_junctions` (runs with corridor signal plans), and with a replay `trajectories` and `stop_times`. A run
  * of both peaks adds the second peak's tables with `_peak2` after their name; its junctions are in `junctions`
  * with their peak. Times are seconds after midnight. Tables with no rows are left out.
  */
@@ -199,6 +199,47 @@ export function roadTables(result: RoadResult, replay: Replay | null): RoadTable
         without_mean_delay_s: ["double", (l) => l.without_mean_delay_s],
         trips_run: ["int", (l) => l.trips_run],
         without_trips_run: ["int", (l) => l.without_trips_run],
+      }),
+    );
+  }
+  const corridors = result.corridors ?? [];
+  const corridorLines = corridors.flatMap((c) => c.lines.map((l) => ({ c, l })));
+  if (corridorLines.length) {
+    // Corridor signal plans: each line's time through each corridor, each way, with and without the plan.
+    tables.push(
+      table("corridor_lines", corridorLines, {
+        corridor: ["text", (r) => r.c.name],
+        line_index: ["int", (r) => r.l.index],
+        line: ["text", (r) => r.l.name],
+        towards: [
+          "text",
+          (r) => (r.l.dir === "a" ? r.c.junctions.at(-1)?.name : r.c.junctions[0]?.name) || null,
+        ],
+        passes: ["int", (r) => r.l.passes],
+        time_s: ["double", (r) => r.l.time_s],
+        without_passes: ["int", (r) => r.l.without_passes],
+        without_time_s: ["double", (r) => r.l.without_time_s],
+      }),
+    );
+  }
+  const corridorJunctions = corridors.flatMap((c) => c.junctions.map((j, i) => ({ c, j, i })));
+  if (corridorJunctions.length) {
+    tables.push(
+      table("corridor_junctions", corridorJunctions, {
+        corridor: ["text", (r) => r.c.name],
+        cycle_s: ["double", (r) => r.c.cycle_s],
+        order: ["int", (r) => r.i + 1],
+        junction: ["text", (r) => r.j.name || null],
+        at_m: ["double", (r) => r.j.at_m],
+        planned: ["text", (r) => (r.j.planned ? "yes" : "no")],
+        offset_s: ["double", (r) => r.j.offset_s],
+        main_green_s: ["double", (r) => r.j.main_green_s],
+        cross_green_s: ["double", (r) => r.j.cross_green_s],
+        main_delay_s: ["double", (r) => r.j.main_delay_s],
+        without_main_delay_s: ["double", (r) => r.j.without_main_delay_s],
+        cross_delay_s: ["double", (r) => r.j.cross_delay_s],
+        without_cross_delay_s: ["double", (r) => r.j.without_cross_delay_s],
+        geometry: ["point", (r) => r.j.lonlat],
       }),
     );
   }

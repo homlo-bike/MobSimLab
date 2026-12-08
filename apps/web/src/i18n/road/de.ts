@@ -223,4 +223,21 @@ export const roadDe = {
   "road.priority.note":
     "Derselbe Lauf mit demselben Verkehr wurde noch einmal ohne Ampelvorrang gerechnet. Zeitgewinn: der Umlauf ohne Vorrang minus mit Vorrang. Mehr Wartezeit: wie viel länger ein Auto an dieser Zufahrt mit Vorrang wartet, gemittelt über ihre Autospuren.",
   "road.step.withoutPriority": "Ohne Ampelvorrang, zum Vergleich: {step}",
+  "road.corridor": "Korridor {name}",
+  "road.corridor.summary": "Ein gemeinsamer Umlauf von {cycle}, {km} km lang.",
+  "road.corridor.lines": "Linien durch den Korridor",
+  "road.corridor.col.towards": "Richtung",
+  "road.corridor.col.time": "Fahrzeit durch, ohne → mit",
+  "road.corridor.junctions": "Ampeln",
+  "road.corridor.col.greens": "Grün, Haupt- / Querrichtung",
+  "road.corridor.col.offset": "Versatz",
+  "road.corridor.col.main": "Verlust auf der Korridorstraße, ohne → mit",
+  "road.corridor.col.cross": "Verlust auf den Querstraßen, ohne → mit",
+  "road.corridor.kept": "Behält ihr eigenes Programm",
+  "road.corridor.from": "Ab {time}",
+  "road.corridor.note":
+    "Derselbe Lauf mit demselben Verkehr wurde noch einmal ohne den Korridorplan gerechnet. Fahrzeit durch: die mittlere Zeit der Fahrzeuge einer Linie von der ersten bis zur letzten Ampel oder zurück. Verlust: mittlere Sekunden je Auto an den Zufahrten der Ampel.",
+  "road.step.withoutPlan": "Ohne Korridorplan, zum Vergleich: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: Ampeln, die ihr eigenes Programm behalten, ohne eigenes Grün für die Korridorstraße: {n}",
 } satisfies RoadMessages;

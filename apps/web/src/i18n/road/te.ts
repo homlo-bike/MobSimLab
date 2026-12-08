@@ -219,4 +219,21 @@ export const roadTe = {
   "road.priority.note":
     "అదే ట్రాఫిక్‌తో అదే రన్ సిగ్నల్ ప్రాధాన్యం లేకుండా మరోసారి చేశాం. ఆదా అయిన సమయం: ప్రాధాన్యం లేని రౌండ్ నుంచి ఉన్నదాన్ని తీసివేయగా. అదనపు ఆలస్యం: ప్రాధాన్యంతో ఆ ప్రవేశ మార్గంలో కారు ఎంత ఎక్కువ వేచి ఉంటుంది, కారు లేన్ల సగటు.",
   "road.step.withoutPriority": "పోలిక కోసం సిగ్నల్ ప్రాధాన్యం లేకుండా: {step}",
+  "road.corridor": "కారిడార్ {name}",
+  "road.corridor.summary": "ఒక సామాన్య చక్రం {cycle}, పొడవు {km} కి.మీ.",
+  "road.corridor.lines": "కారిడార్ గుండా వెళ్ళే లైన్లు",
+  "road.corridor.col.towards": "వైపు",
+  "road.corridor.col.time": "దాటే సమయం, లేకుండా → తో",
+  "road.corridor.junctions": "సిగ్నల్స్",
+  "road.corridor.col.greens": "ఆకుపచ్చ, ప్రధాన / అడ్డ",
+  "road.corridor.col.offset": "ఆఫ్‌సెట్",
+  "road.corridor.col.main": "కారిడార్ వీధిలో ఆలస్యం, లేకుండా → తో",
+  "road.corridor.col.cross": "అడ్డ వీధుల్లో ఆలస్యం, లేకుండా → తో",
+  "road.corridor.kept": "తన సొంత ప్రోగ్రామ్ ఉంచుకుంటుంది",
+  "road.corridor.from": "{time} నుండి",
+  "road.corridor.note":
+    "అదే ట్రాఫిక్‌తో అదే సిమ్యులేషన్ కారిడార్ ప్రణాళిక లేకుండా మళ్లీ నడిపారు. దాటే సమయం: లైన్ వాహనాలు మొదటి నుండి చివరి సిగ్నల్ వరకు లేదా తిరిగి పట్టిన సగటు సమయం. ఆలస్యం: ఆ సిగ్నల్ సమీప మార్గాల్లో ఒక్కో కారుకు సగటు సెకన్లు.",
+  "road.step.withoutPlan": "కారిడార్ ప్రణాళిక లేకుండా, పోలిక కోసం: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: కారిడార్ వీధికి వేరే ఆకుపచ్చ లేక సొంత ప్రోగ్రామ్ ఉంచుకునే సిగ్నల్స్: {n}",
 } satisfies RoadMessages;

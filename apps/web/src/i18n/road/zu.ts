@@ -223,4 +223,21 @@ export const roadZu = {
   "road.priority.note":
     "Ukugijima okufanayo, nethrafikhi efanayo, kwenziwa futhi ngaphandle kokuphambili emarobhothini. Isikhathi esongiwe: ukujikeleza ngaphandle kokuphambili kususwe okunakho. Ukubambezeleka okwengeziwe: imoto ilinda isikhathi esingakanani ngaphezulu kuleyo ndlela engenayo uma kunokuphambili, isilinganiso semizila yezimoto.",
   "road.step.withoutPriority": "Ngaphandle kokuphambili emarobhothini, ukuze kuqhathaniswe: {step}",
+  "road.corridor": "Ikhoridi {name}",
+  "road.corridor.summary": "Umjikelezo owodwa ofanayo we-{cycle}, ubude obungu-{km} km.",
+  "road.corridor.lines": "Imizila edlula ekhoridini",
+  "road.corridor.col.towards": "Ubheke ku-",
+  "road.corridor.col.time": "Isikhathi sokudlula, ngaphandle → nalo",
+  "road.corridor.junctions": "Amarobhothi",
+  "road.corridor.col.greens": "Okuluhlaza, okuyinhloko / okunqamulayo",
+  "road.corridor.col.offset": "I-offset",
+  "road.corridor.col.main": "Ukubambezeleka emgwaqweni wekhoridi, ngaphandle → nalo",
+  "road.corridor.col.cross": "Ukubambezeleka emigwaqweni enqamulayo, ngaphandle → nalo",
+  "road.corridor.kept": "Igcina uhlelo lwayo",
+  "road.corridor.from": "Kusukela ku-{time}",
+  "road.corridor.note":
+    "Ukulingisa okufanayo, nethrafikhi efanayo, kwenziwa futhi ngaphandle kohlelo lwekhoridi. Isikhathi sokudlula: isikhathi esimaphakathi sezimoto zomzila kusuka erobhothini lokuqala kuya kwelokugcina, noma ukubuya. Ukubambezeleka: imizuzwana emaphakathi ngemoto ngayinye ezindleleni zokungena zalelo robhothi.",
+  "road.step.withoutPlan": "Ngaphandle kohlelo lwekhoridi, ukuze kuqhathaniswe: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: amarobhothi agcina uhlelo lwawo, angenakho okuluhlaza okuhlukile komgwaqo wekhoridi: {n}",
 } satisfies RoadMessages;

@@ -288,6 +288,7 @@ export const pl: Messages = {
   "drawing.railway": "kolej",
   "drawing.street-setups": "konfigurację ulic",
   "drawing.junction-setups": "ustawienia skrzyżowań",
+  "drawing.signal-corridors": "korytarze sygnalizacji",
   "drawing.rail-timetable": "rozkład kolejowy",
   "drawing.preferences": "preferencje projektu",
   "drawing.costs": "ustawienia kosztów",

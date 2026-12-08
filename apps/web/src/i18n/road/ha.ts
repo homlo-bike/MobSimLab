@@ -220,4 +220,21 @@ export const roadHa = {
   "road.priority.note":
     "An sake yin gudu iri ɗaya, da cunkoso iri ɗaya, ba tare da fifiko a fitila ba. Lokacin da aka ceta: zagaye ba tare da fifiko ba a cire na tare da shi. Ƙarin jinkiri: tsawon da mota take ƙara jira a wannan hanyar shiga idan akwai fifiko, matsakaicin layukan mota.",
   "road.step.withoutPriority": "Ba tare da fifiko a fitila ba, don kwatanta: {step}",
+  "road.corridor": "Hanyar wucewa {name}",
+  "road.corridor.summary": "Zagaye ɗaya na gama-gari na {cycle}, tsawon km {km}.",
+  "road.corridor.lines": "Layukan da ke bi ta hanyar wucewa",
+  "road.corridor.col.towards": "Zuwa",
+  "road.corridor.col.time": "Lokacin wucewa, ba tare → tare",
+  "road.corridor.junctions": "Fitilun hanya",
+  "road.corridor.col.greens": "Kore, babba / ratsawa",
+  "road.corridor.col.offset": "Jinkirin farawa",
+  "road.corridor.col.main": "Jinkiri a titin hanyar wucewa, ba tare → tare",
+  "road.corridor.col.cross": "Jinkiri a titunan da suka ratsa, ba tare → tare",
+  "road.corridor.kept": "Tana riƙe shirinta",
+  "road.corridor.from": "Daga {time}",
+  "road.corridor.note":
+    "An sake yin kwaikwayon iri ɗaya, da zirga-zirga iri ɗaya, ba tare da tsarin hanyar wucewa ba. Lokacin wucewa: matsakaicin lokacin motocin layi daga fitila ta farko zuwa ta ƙarshe, ko dawowa. Jinkiri: matsakaicin daƙiƙa ga kowace mota a hanyoyin shiga wannan fitila.",
+  "road.step.withoutPlan": "Ba tare da tsarin hanyar wucewa ba, don kwatanta: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: fitilun da ke riƙe shirinsu, ba tare da kore na daban don titin hanyar wucewa ba: {n}",
 } satisfies RoadMessages;
