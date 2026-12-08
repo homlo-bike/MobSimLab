@@ -1278,6 +1278,12 @@
     "b3d7f23f": "HCM-Anpassung der Sättigungsverkehrsstärke für Rechtsabbiegen: 0,85 für einen reinen Rechtsabbiegestreifen, weniger bei vielen querenden Fußgängern. Gemischte Fahrstreifen erhalten die Kapazität ihrer Abbiegemischung.",
     "740800b9": "HCM: etwa 2 s Verlust beim Anfahren der ersten Pkw und 2 s ungenutztes Gelb, 4 s je Phase. Die effektive Grünzeit ist das im Lauf gemessene Grün und Gelb, abzüglich dieses Werts bei jedem Grünbeginn.",
     "02bc3802": "Das HCM zählt ein Schwerfahrzeug für die Kapazität als 2 Pkw (1 plus Anpassung 1,0); lange Gelenkbusse brauchen mehr Platz. Verkehrsstärken und v/c zählen jedes Linienfahrzeug mit diesem Wert.",
-    "a9ad6629": "HCM Allweg-Stopp: Abfahrtsabstände von etwa 4 s, wenn alle Zufahrten belastet sind, 3,2 s ohne Konfliktverkehr. Der Bericht nimmt einen Pkw je dieser Zeit und Fahrstreifen an, eine Vereinfachung von Kapitel 21."
+    "a9ad6629": "HCM Allweg-Stopp: Abfahrtsabstände von etwa 4 s, wenn alle Zufahrten belastet sind, 3,2 s ohne Konfliktverkehr. Der Bericht nimmt einen Pkw je dieser Zeit und Fahrstreifen an, eine Vereinfachung von Kapitel 21.",
+    "93c020cd": "Detektoren für die Buspriorisierung liegen so weit vor der Haltlinie, dass die Ampel Zeit zum Reagieren hat, meist 8 bis 15 s Fahrzeit: etwa 100 m im Stadtverkehr. Ein Knotenpunkt kann einen eigenen Abstand festlegen.",
+    "8932ae81": "TCRP Report 118 und die meisten Priorisierungssysteme begrenzen eine Grünzeitverlängerung auf 10 bis 20 s, damit der Querverkehr höchstens so viel länger wartet; 15 s ist eine übliche Einstellung.",
+    "497b4ecb": "Ein vorgezogenes Grün darf das Grün eines anderen Stroms nicht unter sein Minimum kürzen: etwa 7 s in Städten (5 s an Nebenstraßen, 10 s bei vielen Fußgängern), damit niemand ein zu kurzes Grün bekommt.",
+    "264ba0f6": "Eine eingefügte Phase muss nur den wartenden Bus oder die Tram durchlassen: 6 bis 12 s Grün, danach läuft der Umlauf dort weiter, wo er war.",
+    "a13373ec": "Gelb dauert in den meisten Städten bei 50 km/h 3 s, auf schnelleren Straßen bis 4 s; eine eingefügte Phase erhält auf beiden Seiten dasselbe Gelb.",
+    "e85e5217": "Bedingte Priorisierung bedient meist Fahrzeuge mit 1 bis 3 Minuten oder mehr Verspätung, damit pünktliche Fahrzeuge dem Querverkehr keine Grünzeit nehmen; 2 Minuten entsprechen der Verspätungsgrenze der Ergebnisse."
   }
 }

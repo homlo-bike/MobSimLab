@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "Relatório de cruzamentos: fração do fluxo de saturação de uma faixa de conversão à direita",
     "road.junction_lost_time_s": "Relatório de cruzamentos: tempo de verde perdido cada vez que o sinal abre",
     "road.junction_bus_pce": "Relatório de cruzamentos: carros equivalentes a um ônibus ou bonde",
-    "road.junction_allway_headway_s": "Relatório de cruzamentos: intervalo entre dois carros saindo de uma parada obrigatória em todas as direções por uma faixa"
+    "road.junction_allway_headway_s": "Relatório de cruzamentos: intervalo entre dois carros saindo de uma parada obrigatória em todas as direções por uma faixa",
+    "road.tsp_detect_m": "Prioridade semafórica: distância antes do semáforo em que um ônibus ou bonde chama",
+    "road.tsp_max_extension_s": "Prioridade semafórica: maior extensão de um verde",
+    "road.tsp_min_green_s": "Prioridade semafórica: verde mínimo deixado aos outros movimentos ao encurtar um vermelho",
+    "road.tsp_insert_green_s": "Prioridade semafórica: verde de uma fase inserida",
+    "road.tsp_yellow_s": "Prioridade semafórica: amarelo antes e depois de uma fase inserida",
+    "road.tsp_late_min": "Prioridade semafórica: minutos de atraso a partir dos quais um veículo está atrasado"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

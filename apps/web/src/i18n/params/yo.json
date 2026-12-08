@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "Ìròyìn oríta: ìpín ìṣàn kíkún ti ọ̀nà yíyí sí ọ̀tún",
     "road.junction_lost_time_s": "Ìròyìn oríta: àkókò ewé tí ó sọnù ní gbogbo ìgbà tí iná bá di ewé",
     "road.junction_bus_pce": "Ìròyìn oríta: iye ọkọ̀ ayọ́kẹ́lẹ́ tí bọ́ọ̀sì tàbí tram kan dọ́gba sí",
-    "road.junction_allway_headway_s": "Ìròyìn oríta: àkókò láàrin ọkọ̀ méjì tí ń kúrò ní ọ̀nà kan ní oríta ìdúró gbogbo ẹ̀gbẹ́"
+    "road.junction_allway_headway_s": "Ìròyìn oríta: àkókò láàrin ọkọ̀ méjì tí ń kúrò ní ọ̀nà kan ní oríta ìdúró gbogbo ẹ̀gbẹ́",
+    "road.tsp_detect_m": "Àyànfẹ́ iná: ìjìnnà ṣáájú iná tí bọ́ọ̀sì tàbí tram ti ń béèrè",
+    "road.tsp_max_extension_s": "Àyànfẹ́ iná: àfikún ewé tó gùn jù",
+    "road.tsp_min_green_s": "Àyànfẹ́ iná: ewé tó kúrú jù tí ó kù fún àwọn ìrìn mìíràn nígbà tí a dín pupa kù",
+    "road.tsp_insert_green_s": "Àyànfẹ́ iná: ewé ìpele tí a fi sí i",
+    "road.tsp_yellow_s": "Àyànfẹ́ iná: ofeefee ṣáájú àti lẹ́yìn ìpele tí a fi sí i",
+    "road.tsp_late_min": "Àyànfẹ́ iná: ìṣẹ́jú ìpẹ́ láti ìgbà tí a ka ọkọ̀ sí ẹni tó pẹ́"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

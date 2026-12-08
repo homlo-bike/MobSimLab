@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "交差点レポート：右折車線の飽和交通流率の割合",
     "road.junction_lost_time_s": "交差点レポート：青になるたびに失われる青時間",
     "road.junction_bus_pce": "交差点レポート：バスまたは路面電車1台の乗用車換算",
-    "road.junction_allway_headway_s": "交差点レポート：全方向一時停止交差点で1車線から出る2台の間隔"
+    "road.junction_allway_headway_s": "交差点レポート：全方向一時停止交差点で1車線から出る2台の間隔",
+    "road.tsp_detect_m": "信号優先：バスや路面電車が信号に要求を出す手前の距離",
+    "road.tsp_max_extension_s": "信号優先：1回の青の最長延長",
+    "road.tsp_min_green_s": "信号優先：赤を短縮するとき他の流れに残す最短の青",
+    "road.tsp_insert_green_s": "信号優先：挿入する現示の青",
+    "road.tsp_yellow_s": "信号優先：挿入する現示の前後の黄",
+    "road.tsp_late_min": "信号優先：遅れとみなす遅延（分）"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

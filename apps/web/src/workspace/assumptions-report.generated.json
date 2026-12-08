@@ -775,6 +775,12 @@
    "url": "https://nap.nationalacademies.org/catalog/24766",
    "access": "free"
   },
+  "tcrp-118": {
+   "title": "TCRP Report 118, Bus Rapid Transit Practitioner's Guide (2007), transit signal priority",
+   "publisher": "Transportation Research Board",
+   "url": "https://www.trb.org/Publications/Blurbs/160002.aspx",
+   "access": "free"
+  },
   "tcrp-238": {
    "title": "TCRP Research Report 238, Quantitative Procedures for Designing and Operating Ferry Services (2023)",
    "publisher": "Transportation Research Board / National Academies Press",
@@ -15217,6 +15223,114 @@
       "hcm7-junctions"
      ],
      "rationale": "HCM all-way stops: departure headways of about 4 s when every approach is busy, 3.2 s with no conflicting traffic. The report takes one car per this time per lane, a simplification of chapter 21."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_detect_m": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "Detectors for bus priority sit far enough before the stop line to give the light time to act, usually 8 to 15 s of travel: about 100 m in city traffic. A junction can set its own distance."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_max_extension_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "TCRP Report 118 and most signal priority systems limit a green extension to 10 to 20 s, so the cross traffic waits at most that much longer; 15 s is a common setting."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_min_green_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "An early green may not cut another movement's green below its minimum: about 7 s in cities (5 s on minor streets, 10 s where many people cross), so no one gets a green too short to use."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_insert_green_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "An inserted phase only has to let the waiting bus or tram through: 6 to 12 s of green, then the cycle goes on where it was."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_yellow_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "Yellow lasts 3 s in most cities at 50 km/h, up to 4 s on faster streets; an inserted phase gets the same yellow on both sides."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_late_min": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "Conditional priority usually serves vehicles running 1 to 3 minutes or more behind schedule, so on-time vehicles do not take green time from the cross traffic; 2 minutes matches the late limit of the results."
     }
    ],
    "modes": {

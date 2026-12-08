@@ -1278,6 +1278,12 @@
     "b3d7f23f": "Oʻngga burilish uchun HCM toʻyinish oqimi tuzatmasi: faqat oʻngga burilish yoʻlagi uchun 0,85, piyodalar koʻp oʻtadigan joyda kamroq. Umumiy yoʻlaklar burilishlar aralashmasining oʻtkazish qobiliyatini oladi.",
     "740800b9": "HCM: birinchi avtomobillar joyidan qoʻzgʻalganda taxminan 2 s va ishlatilmagan sariqning 2 s, har fazada 4 s yoʻqoladi. Samarali yashil — modellashtirishda oʻlchangan yashil va sariq, har safar yashil yonganda shu qiymat ayirilgan.",
     "02bc3802": "HCM oʻtkazish qobiliyati uchun ogʻir transportni 2 avtomobil (1 qoʻshuv 1,0 tuzatma) deb hisoblaydi; uzun boʻgʻinli avtobuslar koʻproq joy egallaydi. Hajmlar va v/c har bir yoʻnalish transportini shu qiymat bilan hisoblaydi.",
-    "a9ad6629": "HCM hamma tomondan toʻxtash: barcha kirishlar band boʻlganda taxminan 4 s, toʻqnashuvchi oqim boʻlmaganda 3,2 s joʻnash oraligʻi. Hisobot har bir yoʻlakka shu vaqtda bitta avtomobil oladi, 21-bobning soddalashtirilishi."
+    "a9ad6629": "HCM hamma tomondan toʻxtash: barcha kirishlar band boʻlganda taxminan 4 s, toʻqnashuvchi oqim boʻlmaganda 3,2 s joʻnash oraligʻi. Hisobot har bir yoʻlakka shu vaqtda bitta avtomobil oladi, 21-bobning soddalashtirilishi.",
+    "93c020cd": "Avtobus ustuvorligi detektorlari svetofor javob berishga ulgurishi uchun to'xtash chizig'idan yetarlicha oldin qo'yiladi, odatda 8–15 s yo'l: shaharda taxminan 100 m. Chorraha o'z masofasini belgilashi mumkin.",
+    "8932ae81": "TCRP Report 118 va ko'p tizimlar yashilni uzaytirishni 10–20 s bilan cheklaydi, kesib o'tuvchi oqim bundan ortiq kutmasligi uchun; 15 s keng tarqalgan sozlama.",
+    "497b4ecb": "Erta yashil boshqa oqimning yashilini eng kamidan past qisqartira olmaydi: shaharda taxminan 7 s (kichik ko'chalarda 5, piyodalar ko'p joyda 10), hech kim foydalanib bo'lmaydigan darajada qisqa yashil olmasligi uchun.",
+    "264ba0f6": "Qo'shilgan faza faqat kutib turgan avtobus yoki tramvayni o'tkazadi: 6–12 s yashil, so'ng sikl to'xtagan joyidan davom etadi.",
+    "a13373ec": "Sariq ko'p shaharlarda 50 km/soatda 3 s, tezroq ko'chalarda 4 s gacha; qo'shilgan fazaning ikki tomonida ham xuddi shu sariq.",
+    "e85e5217": "Shartli ustuvorlik odatda 1–3 daqiqa yoki undan ko'p kechikkan transportga beriladi, jadval bo'yicha yurganlar kesib o'tuvchi oqim yashilini olmasligi uchun; 2 daqiqa natijalardagi kechikish chegarasiga mos."
   }
 }

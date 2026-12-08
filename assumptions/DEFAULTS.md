@@ -2818,6 +2818,54 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 3.5 | 4.0 | 5.0 | documented | unverified | [hcm7-junctions](#src-hcm7-junctions) | HCM all-way stops: departure headways of about 4 s when every approach is busy, 3.2 s with no conflicting traffic. The report takes one car per this time per lane, a simplification of chapter 21. |
 
+### Signal priority: distance before the light at which a bus or tram calls
+
+`road.tsp_detect_m` · unit: m · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 50 | 100 | 150 | documented | unverified | [tcrp-118](#src-tcrp-118) | Detectors for bus priority sit far enough before the stop line to give the light time to act, usually 8 to 15 s of travel: about 100 m in city traffic. A junction can set its own distance. |
+
+### Signal priority: longest green extension for one green
+
+`road.tsp_max_extension_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 10 | 15 | 20 | documented | unverified | [tcrp-118](#src-tcrp-118) | TCRP Report 118 and most signal priority systems limit a green extension to 10 to 20 s, so the cross traffic waits at most that much longer; 15 s is a common setting. |
+
+### Signal priority: shortest green left to the other movements when a red is cut short
+
+`road.tsp_min_green_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 5 | 7 | 10 | documented | unverified | [tcrp-118](#src-tcrp-118) | An early green may not cut another movement's green below its minimum: about 7 s in cities (5 s on minor streets, 10 s where many people cross), so no one gets a green too short to use. |
+
+### Signal priority: green of an inserted phase
+
+`road.tsp_insert_green_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 6 | 8 | 12 | documented | unverified | [tcrp-118](#src-tcrp-118) | An inserted phase only has to let the waiting bus or tram through: 6 to 12 s of green, then the cycle goes on where it was. |
+
+### Signal priority: yellow before and after an inserted phase
+
+`road.tsp_yellow_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3 | 3 | 4 | documented | unverified | [tcrp-118](#src-tcrp-118) | Yellow lasts 3 s in most cities at 50 km/h, up to 4 s on faster streets; an inserted phase gets the same yellow on both sides. |
+
+### Signal priority: minutes late from which a vehicle counts as late
+
+`road.tsp_late_min` · unit: min · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1 | 2 | 3 | documented | unverified | [tcrp-118](#src-tcrp-118) | Conditional priority usually serves vehicles running 1 to 3 minutes or more behind schedule, so on-time vehicles do not take green time from the cross traffic; 2 minutes matches the late limit of the results. |
+
 ### Road simulation conflicts: two vehicles closer than this time to a collision are in conflict
 
 `road.conflict_ttc_s` · unit: s · used by: road simulation results
@@ -5474,6 +5522,7 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-worldbank-benefit-wdi"></a>`worldbank-benefit-wdi` | [World Bank World Development Indicators API: NY.GDP.PCAP.CN (GDP per capita, local currency), SL.EMP.TOTL.SP.ZS (employment to population ratio 15+), SP.POP.0014.TO.ZS (population 0–14), SP.POP.TOTL (population)](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) | free | CC BY 4.0 | 2026-11-09 | none |
 | <a id="src-paulley-2006"></a>`paulley-2006` | [Paulley, Balcombe, Mackett, Titheridge, Preston, Wardman, Shires, White: The demand for public transport: The effects of fares, quality of service, income and car ownership (Transport Policy 13(4), 295–306, 2006)](https://doi.org/10.1016/j.tranpol.2005.12.004) | paywalled | © Elsevier; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-litman-transit-elasticities"></a>`litman-transit-elasticities` | [Litman: Transit Price Elasticities and Cross-Elasticities (Victoria Transport Policy Institute, updated regularly)](https://www.vtpi.org/tranelas.pdf) | free | © VTPI; numbers cited as facts | 2026-11-16 | none |
+| <a id="src-tcrp-118"></a>`tcrp-118` | [TCRP Report 118, Bus Rapid Transit Practitioner's Guide (2007), transit signal priority](https://www.trb.org/Publications/Blurbs/160002.aspx) | free | © National Academy of Sciences; numbers cited as facts | 2026-12-08 | none |
 | <a id="src-tcrp-94"></a>`tcrp-94` | [TCRP Report 94: Fare Policies, Structures and Technologies: Update (Transportation Research Board, 2003)](https://doi.org/10.17226/21948) | free | © National Academy of Sciences; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-nchrp-716"></a>`nchrp-716` | [NCHRP Report 716: Travel Demand Forecasting: Parameters and Techniques (2012): trip rates, friction factors, mode choice coefficients, time-of-day factors](https://nap.nationalacademies.org/catalog/14665/travel-demand-forecasting-parameters-and-techniques) | free | © National Academy of Sciences; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-mid-2017"></a>`mid-2017` | [Mobilität in Deutschland 2017 (MiD): results report, trips per person and day, purposes, times of day](https://www.mobilitaet-in-deutschland.de/archive/publikationen2017.html) | free | © BMVI; numbers cited as facts | 2026-11-16 | none |

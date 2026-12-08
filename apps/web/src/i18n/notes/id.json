@@ -1278,6 +1278,12 @@
     "b3d7f23f": "Penyesuaian arus jenuh HCM untuk belok kanan: 0,85 untuk lajur khusus belok kanan, lebih rendah di tempat banyak pejalan kaki menyeberang. Lajur bersama mendapat kapasitas campuran gerakannya.",
     "740800b9": "HCM: sekitar 2 dtk hilang saat mobil pertama berangkat dan 2 dtk kuning tidak terpakai, 4 dtk per fase. Hijau efektif adalah hijau dan kuning yang diukur dalam simulasi dikurangi nilai ini setiap kali menjadi hijau.",
     "02bc3802": "HCM menghitung kendaraan berat sebagai 2 mobil (1 ditambah penyesuaian 1,0) untuk kapasitas; bus gandeng panjang memakan lebih banyak ruang. Volume dan v/c menghitung setiap kendaraan trayek dengan nilai ini.",
-    "a9ad6629": "HCM berhenti semua arah: selang keberangkatan sekitar 4 dtk saat semua kaki simpang ramai, 3,2 dtk tanpa arus konflik. Laporan mengambil satu mobil per waktu ini per lajur, penyederhanaan bab 21."
+    "a9ad6629": "HCM berhenti semua arah: selang keberangkatan sekitar 4 dtk saat semua kaki simpang ramai, 3,2 dtk tanpa arus konflik. Laporan mengambil satu mobil per waktu ini per lajur, penyederhanaan bab 21.",
+    "93c020cd": "Detektor prioritas bus dipasang cukup jauh sebelum garis henti agar lampu sempat bereaksi, biasanya 8–15 dtk perjalanan: sekitar 100 m di kota. Simpang dapat menetapkan jaraknya sendiri.",
+    "8932ae81": "TCRP Report 118 dan sebagian besar sistem membatasi perpanjangan hijau 10–20 dtk, sehingga lalu lintas silang menunggu paling lama sebanyak itu; 15 dtk adalah setelan umum.",
+    "497b4ecb": "Hijau awal tidak boleh memangkas hijau gerakan lain di bawah minimumnya: sekitar 7 dtk di kota (5 dtk di jalan kecil, 10 dtk di tempat banyak pejalan kaki), agar tidak ada yang mendapat hijau terlalu pendek.",
+    "264ba0f6": "Fase sisipan hanya perlu meloloskan bus atau trem yang menunggu: 6–12 dtk hijau, lalu siklus berlanjut dari tempat semula.",
+    "a13373ec": "Kuning berlangsung 3 dtk di kebanyakan kota pada 50 km/jam, hingga 4 dtk di jalan lebih cepat; fase sisipan mendapat kuning yang sama di kedua sisi.",
+    "e85e5217": "Prioritas bersyarat biasanya untuk kendaraan yang terlambat 1–3 menit atau lebih, agar kendaraan tepat waktu tidak mengambil hijau lalu lintas silang; 2 menit sama dengan batas keterlambatan hasil."
   }
 }

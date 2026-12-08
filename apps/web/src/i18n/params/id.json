@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "Laporan simpang: bagian arus jenuh pada lajur belok kanan",
     "road.junction_lost_time_s": "Laporan simpang: waktu hijau yang hilang setiap kali lampu menjadi hijau",
     "road.junction_bus_pce": "Laporan simpang: jumlah mobil yang setara satu bus atau trem",
-    "road.junction_allway_headway_s": "Laporan simpang: selang dua mobil keluar dari satu lajur simpang berhenti semua arah"
+    "road.junction_allway_headway_s": "Laporan simpang: selang dua mobil keluar dari satu lajur simpang berhenti semua arah",
+    "road.tsp_detect_m": "Prioritas sinyal: jarak sebelum lampu tempat bus atau trem memanggil",
+    "road.tsp_max_extension_s": "Prioritas sinyal: perpanjangan terlama satu hijau",
+    "road.tsp_min_green_s": "Prioritas sinyal: hijau terpendek yang tersisa bagi gerakan lain saat merah dipersingkat",
+    "road.tsp_insert_green_s": "Prioritas sinyal: hijau fase sisipan",
+    "road.tsp_yellow_s": "Prioritas sinyal: kuning sebelum dan sesudah fase sisipan",
+    "road.tsp_late_min": "Prioritas sinyal: menit keterlambatan yang membuat kendaraan dianggap terlambat"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

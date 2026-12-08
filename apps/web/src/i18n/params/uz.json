@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "Chorrahalar hisoboti: oʻngga burilish yoʻlagining toʻyinish oqimi ulushi",
     "road.junction_lost_time_s": "Chorrahalar hisoboti: har safar yashil yonganda yoʻqotiladigan yashil vaqt",
     "road.junction_bus_pce": "Chorrahalar hisoboti: bitta avtobus yoki tramvay necha avtomobilga teng",
-    "road.junction_allway_headway_s": "Chorrahalar hisoboti: hamma tomondan toʻxtash chorrahasida bir yoʻlakdan chiqadigan ikki avtomobil orasidagi vaqt"
+    "road.junction_allway_headway_s": "Chorrahalar hisoboti: hamma tomondan toʻxtash chorrahasida bir yoʻlakdan chiqadigan ikki avtomobil orasidagi vaqt",
+    "road.tsp_detect_m": "Svetofor ustuvorligi: avtobus yoki tramvay so'rov beradigan svetofordan oldingi masofa",
+    "road.tsp_max_extension_s": "Svetofor ustuvorligi: bitta yashilni eng uzoq uzaytirish",
+    "road.tsp_min_green_s": "Svetofor ustuvorligi: qizil qisqartirilganda boshqa oqimlarga qoladigan eng qisqa yashil",
+    "road.tsp_insert_green_s": "Svetofor ustuvorligi: qo'shilgan fazaning yashili",
+    "road.tsp_yellow_s": "Svetofor ustuvorligi: qo'shilgan fazadan oldin va keyin sariq",
+    "road.tsp_late_min": "Svetofor ustuvorligi: transport kechikkan hisoblanadigan kechikish daqiqalari"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

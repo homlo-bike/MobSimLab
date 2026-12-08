@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "Knotenbericht: Anteil der Sättigungsverkehrsstärke bei einem Rechtsabbiegestreifen",
     "road.junction_lost_time_s": "Knotenbericht: verlorene Grünzeit bei jedem Grünbeginn",
     "road.junction_bus_pce": "Knotenbericht: Pkw-Einheiten je Bus oder Tram",
-    "road.junction_allway_headway_s": "Knotenbericht: Zeitabstand zweier Pkw, die eine Allweg-Stoppkreuzung aus einem Fahrstreifen verlassen"
+    "road.junction_allway_headway_s": "Knotenbericht: Zeitabstand zweier Pkw, die eine Allweg-Stoppkreuzung aus einem Fahrstreifen verlassen",
+    "road.tsp_detect_m": "Signalpriorisierung: Abstand vor der Ampel, ab dem sich ein Bus oder eine Tram anmeldet",
+    "road.tsp_max_extension_s": "Signalpriorisierung: längste Grünzeitverlängerung je Grün",
+    "road.tsp_min_green_s": "Signalpriorisierung: kürzestes Grün, das den anderen Strömen beim Verkürzen von Rot bleibt",
+    "road.tsp_insert_green_s": "Signalpriorisierung: Grünzeit einer eingefügten Phase",
+    "road.tsp_yellow_s": "Signalpriorisierung: Gelb vor und nach einer eingefügten Phase",
+    "road.tsp_late_min": "Signalpriorisierung: Minuten Verspätung, ab denen ein Fahrzeug als verspätet gilt"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

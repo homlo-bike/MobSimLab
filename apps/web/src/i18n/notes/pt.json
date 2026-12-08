@@ -1278,6 +1278,12 @@
     "b3d7f23f": "Ajuste do HCM do fluxo de saturação para conversão à direita: 0,85 para uma faixa exclusiva, menos onde muitos pedestres atravessam. Faixas compartilhadas recebem a capacidade da sua mistura de movimentos.",
     "740800b9": "HCM: cerca de 2 s perdidos na partida dos primeiros carros e 2 s de amarelo não usados, 4 s por fase. O verde efetivo é o verde e o amarelo medidos na simulação menos este valor cada vez que o sinal abre.",
     "02bc3802": "O HCM conta um veículo pesado como 2 carros (1 mais o ajuste de 1,0) para a capacidade; ônibus articulados longos ocupam mais. Volumes e v/c contam cada veículo de linha com este valor.",
-    "a9ad6629": "HCM, parada obrigatória em todas as direções: intervalos de saída de cerca de 4 s com todas as aproximações carregadas, 3,2 s sem tráfego em conflito. O relatório considera um carro por este intervalo e faixa, uma simplificação do capítulo 21."
+    "a9ad6629": "HCM, parada obrigatória em todas as direções: intervalos de saída de cerca de 4 s com todas as aproximações carregadas, 3,2 s sem tráfego em conflito. O relatório considera um carro por este intervalo e faixa, uma simplificação do capítulo 21.",
+    "93c020cd": "Os detectores de prioridade para ônibus ficam antes da linha de retenção o suficiente para o semáforo reagir, em geral 8 a 15 s de percurso: cerca de 100 m na cidade. Um cruzamento pode definir a própria distância.",
+    "8932ae81": "O TCRP Report 118 e a maioria dos sistemas limitam uma extensão de verde a 10–20 s, para que o tráfego transversal espere no máximo isso; 15 s é um ajuste comum.",
+    "497b4ecb": "Um verde antecipado não pode reduzir o verde de outro movimento abaixo do mínimo: cerca de 7 s na cidade (5 s em ruas secundárias, 10 s onde muitos pedestres atravessam), para que ninguém tenha um verde curto demais.",
+    "264ba0f6": "Uma fase inserida só precisa deixar passar o ônibus ou bonde que espera: 6 a 12 s de verde, e o ciclo segue de onde estava.",
+    "a13373ec": "O amarelo dura 3 s na maioria das cidades a 50 km/h, até 4 s em vias mais rápidas; uma fase inserida recebe o mesmo amarelo dos dois lados.",
+    "e85e5217": "A prioridade condicional costuma atender veículos com 1 a 3 minutos ou mais de atraso, para que os pontuais não tirem verde do tráfego transversal; 2 minutos coincidem com o limite de atraso dos resultados."
   }
 }

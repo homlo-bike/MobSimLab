@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "Rapport des carrefours : part du débit de saturation d'une voie de tourne-à-droite",
     "road.junction_lost_time_s": "Rapport des carrefours : temps de vert perdu à chaque passage au vert",
     "road.junction_bus_pce": "Rapport des carrefours : équivalent en voitures d'un bus ou d'un tram",
-    "road.junction_allway_headway_s": "Rapport des carrefours : intervalle entre deux voitures quittant un arrêt toutes directions par une voie"
+    "road.junction_allway_headway_s": "Rapport des carrefours : intervalle entre deux voitures quittant un arrêt toutes directions par une voie",
+    "road.tsp_detect_m": "Priorité aux feux : distance avant le feu à laquelle un bus ou un tram s'annonce",
+    "road.tsp_max_extension_s": "Priorité aux feux : plus longue prolongation d'un vert",
+    "road.tsp_min_green_s": "Priorité aux feux : vert minimal laissé aux autres mouvements quand un rouge est raccourci",
+    "road.tsp_insert_green_s": "Priorité aux feux : vert d'une phase insérée",
+    "road.tsp_yellow_s": "Priorité aux feux : jaune avant et après une phase insérée",
+    "road.tsp_late_min": "Priorité aux feux : minutes de retard à partir desquelles un véhicule est en retard"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

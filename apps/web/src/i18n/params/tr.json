@@ -726,7 +726,13 @@
     "road.junction_right_turn_factor": "Kavşak raporu: sağa dönüş şeridinde doygun akımın payı",
     "road.junction_lost_time_s": "Kavşak raporu: her yeşil yanışında kaybedilen yeşil süre",
     "road.junction_bus_pce": "Kavşak raporu: bir otobüs veya tramvayın otomobil eşdeğeri",
-    "road.junction_allway_headway_s": "Kavşak raporu: her yönden dur kavşağında bir şeritten çıkan iki otomobil arasındaki süre"
+    "road.junction_allway_headway_s": "Kavşak raporu: her yönden dur kavşağında bir şeritten çıkan iki otomobil arasındaki süre",
+    "road.tsp_detect_m": "Sinyal önceliği: otobüs veya tramvayın çağrı yaptığı ışıktan önceki mesafe",
+    "road.tsp_max_extension_s": "Sinyal önceliği: bir yeşilin en uzun uzatılması",
+    "road.tsp_min_green_s": "Sinyal önceliği: kırmızı kısaltılırken diğer akımlara kalan en kısa yeşil",
+    "road.tsp_insert_green_s": "Sinyal önceliği: eklenen fazın yeşili",
+    "road.tsp_yellow_s": "Sinyal önceliği: eklenen fazdan önce ve sonra sarı",
+    "road.tsp_late_min": "Sinyal önceliği: bir aracın gecikmiş sayıldığı dakika"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

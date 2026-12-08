@@ -1278,6 +1278,12 @@
     "b3d7f23f": "HCM-correctie van de verzadigingsintensiteit voor rechtsaf: 0,85 voor een strook alleen voor rechtsaf, lager waar veel voetgangers oversteken. Gedeelde stroken krijgen de capaciteit van hun mix van richtingen.",
     "740800b9": "HCM: ongeveer 2 s verlies bij het optrekken van de eerste auto's en 2 s ongebruikt geel, 4 s per fase. Effectief groen is het in de run gemeten groen en geel min deze waarde bij elke keer groen.",
     "02bc3802": "Het HCM telt een zwaar voertuig als 2 auto's (1 plus correctie 1,0) voor de capaciteit; lange gelede bussen nemen meer ruimte. Intensiteiten en v/c tellen elk lijnvoertuig met deze waarde.",
-    "a9ad6629": "HCM, alzijdige stop: vertrekintervallen van ongeveer 4 s als alle takken druk zijn, 3,2 s zonder conflicterend verkeer. Het rapport rekent één auto per deze tijd per strook, een vereenvoudiging van hoofdstuk 21."
+    "a9ad6629": "HCM, alzijdige stop: vertrekintervallen van ongeveer 4 s als alle takken druk zijn, 3,2 s zonder conflicterend verkeer. Het rapport rekent één auto per deze tijd per strook, een vereenvoudiging van hoofdstuk 21.",
+    "93c020cd": "Detectoren voor busprioriteit liggen ver genoeg voor de stopstreep om het licht tijd te geven, meestal 8 tot 15 s rijden: ongeveer 100 m in de stad. Een kruispunt kan een eigen afstand instellen.",
+    "8932ae81": "TCRP Report 118 en de meeste systemen beperken een groenverlenging tot 10 à 20 s, zodat het kruisende verkeer hooguit zo veel langer wacht; 15 s is een gangbare instelling.",
+    "497b4ecb": "Vervroegd groen mag het groen van een andere richting niet onder het minimum inkorten: ongeveer 7 s in de stad (5 s op zijstraten, 10 s waar veel voetgangers oversteken), zodat niemand te kort groen krijgt.",
+    "264ba0f6": "Een ingevoegde fase hoeft alleen de wachtende bus of tram door te laten: 6 tot 12 s groen, daarna gaat de cyclus verder waar hij was.",
+    "a13373ec": "Geel duurt in de meeste steden bij 50 km/u 3 s, op snellere wegen tot 4 s; een ingevoegde fase krijgt aan beide kanten hetzelfde geel.",
+    "e85e5217": "Voorwaardelijke prioriteit bedient meestal voertuigen die 1 tot 3 minuten of meer te laat zijn, zodat voertuigen op tijd geen groen van het kruisende verkeer nemen; 2 minuten past bij de vertragingsgrens van de resultaten."
   }
 }
