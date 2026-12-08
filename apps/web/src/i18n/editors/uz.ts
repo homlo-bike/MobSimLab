@@ -51,6 +51,13 @@ export const editorsUz = {
   "rail.import.unreadable": "Faylni GeoJSON, KML yoki KMZ sifatida o‘qib bo‘lmadi.",
   "rail.import.noLines": "Faylda chiziq yo‘q.",
   "rail.import.tooLarge": "Fayl juda katta: ko‘pi bilan 50 MB, 2000 chiziq va 20 000 burchak nuqtasi.",
+  "rail.export.title": "Qurilish va BIM vositalari bilan almashish",
+  "rail.export.landxml": "LandXML eksport qilish",
+  "rail.export.ifc": "IFC 4.3 eksport qilish",
+  "rail.export.hint":
+    "Har bir yo‘l va stansiya yo‘li to‘g‘ri chiziqlar, klotoidlar va yoylardan iborat trassa sifatida, yer balandliklaridan olingan bo‘ylama profili bilan, chizmaning UTM zonasida.",
+  "rail.export.failed": "Faylni yaratib bo‘lmadi: {error}",
+  "rail.export.noHeights": "Bo‘ylama profillarsiz eksport qilindi: yer balandliklari yuklanmadi ({reason}).",
   "rail.accept.title": "Qabul qilishingiz mumkin bo‘lgan topilmalar",
   "rail.accept.button": "Sabab bilan qabul qilish",
   "rail.accept.reason": "Sabab",

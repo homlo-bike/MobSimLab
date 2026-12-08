@@ -49,6 +49,13 @@ export const editorsSw = {
   "rail.import.unreadable": "Faili halikuweza kusomwa kama GeoJSON, KML au KMZ.",
   "rail.import.noLines": "Faili halina mistari.",
   "rail.import.tooLarge": "Faili ni kubwa mno: isizidi MB 50, mistari 2,000 na nukta za kona 20,000.",
+  "rail.export.title": "Kubadilishana na zana za uhandisi wa ujenzi na BIM",
+  "rail.export.landxml": "Hamisha LandXML",
+  "rail.export.ifc": "Hamisha IFC 4.3",
+  "rail.export.hint":
+    "Kila njia ya reli na njia ya stesheni kama mpangilio wa mistari iliyonyooka, klothoidi na tao, pamoja na wasifu wake wa wima kutoka kwa miinuko ya ardhi, katika ukanda wa UTM wa mchoro.",
+  "rail.export.failed": "Faili haikuweza kutengenezwa: {error}",
+  "rail.export.noHeights": "Imehamishwa bila wasifu wa wima: miinuko ya ardhi haikupakiwa ({reason}).",
   "rail.accept.title": "Matokeo unayoweza kuyakubali",
   "rail.accept.button": "Kubali kwa sababu",
   "rail.accept.reason": "Sababu",

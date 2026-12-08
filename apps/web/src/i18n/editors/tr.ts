@@ -49,6 +49,14 @@ export const editorsTr = {
   "rail.import.unreadable": "Dosya GeoJSON, KML veya KMZ olarak okunamadı.",
   "rail.import.noLines": "Dosyada çizgi yok.",
   "rail.import.tooLarge": "Dosya çok büyük: en fazla 50 MB, 2.000 çizgi ve 20.000 köşe noktası.",
+  "rail.export.title": "İnşaat ve BIM araçlarıyla veri alışverişi",
+  "rail.export.landxml": "LandXML olarak dışa aktar",
+  "rail.export.ifc": "IFC 4.3 olarak dışa aktar",
+  "rail.export.hint":
+    "Her hat ve istasyon hattı; doğrular, klotoidler ve yaylardan oluşan bir güzergâh olarak, arazi yüksekliklerinden boyuna profiliyle birlikte, çizimin UTM diliminde.",
+  "rail.export.failed": "Dosya oluşturulamadı: {error}",
+  "rail.export.noHeights":
+    "Boyuna profiller olmadan dışa aktarıldı: arazi yükseklikleri yüklenmedi ({reason}).",
   "rail.accept.title": "Kabul edebileceğiniz bulgular",
   "rail.accept.button": "Gerekçeyle kabul et",
   "rail.accept.reason": "Gerekçe",

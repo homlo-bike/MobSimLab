@@ -52,6 +52,14 @@ export const editorsUk = {
   "rail.import.unreadable": "Файл не вдалося прочитати як GeoJSON, KML або KMZ.",
   "rail.import.noLines": "У файлі немає ліній.",
   "rail.import.tooLarge": "Файл завеликий: щонайбільше 50 МБ, 2000 ліній і 20 000 вершин.",
+  "rail.export.title": "Обмін із програмами для проєктування та BIM",
+  "rail.export.landxml": "Експорт у LandXML",
+  "rail.export.ifc": "Експорт у IFC 4.3",
+  "rail.export.hint":
+    "Кожна колія та станційна колія як траса з прямих, клотоїд і кривих із поздовжнім профілем за висотами рельєфу, у зоні UTM креслення.",
+  "rail.export.failed": "Не вдалося створити файл: {error}",
+  "rail.export.noHeights":
+    "Експортовано без поздовжніх профілів: висоти рельєфу не завантажилися ({reason}).",
   "rail.accept.title": "Зауваження, які можна прийняти",
   "rail.accept.button": "Прийняти з обґрунтуванням",
   "rail.accept.reason": "Обґрунтування",

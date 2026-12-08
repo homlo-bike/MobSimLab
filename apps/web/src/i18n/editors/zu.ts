@@ -52,6 +52,14 @@ export const editorsZu = {
   "rail.import.noLines": "Ifayela alinayo imigqa.",
   "rail.import.tooLarge":
     "Ifayela likhulu kakhulu: okungenani kube ngu-50 MB, imigqa engu-2,000 namaphoyinti ekhona angu-20,000.",
+  "rail.export.title": "Ukushintshana namathuluzi obunjiniyela bezakhiwo ne-BIM",
+  "rail.export.landxml": "Thumela i-LandXML",
+  "rail.export.ifc": "Thumela i-IFC 4.3",
+  "rail.export.hint":
+    "Ithrekhi ngayinye nethrekhi yesiteshi njengomzila wemigqa eqondile, ama-clothoid nama-arc, kanye nephrofayela yayo eqondile evela ekuphakameni komhlaba, endaweni ye-UTM yomdwebo.",
+  "rail.export.failed": "Ifayela alikwazanga ukwenziwa: {error}",
+  "rail.export.noHeights":
+    "Kuthunyelwe ngaphandle kwamaphrofayela aqondile: ukuphakama komhlaba akulayishekanga ({reason}).",
   "rail.accept.title": "Okutholakele ongakwamukela",
   "rail.accept.button": "Yamukela ngesizathu",
   "rail.accept.reason": "Isizathu",

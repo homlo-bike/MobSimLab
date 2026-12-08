@@ -51,6 +51,13 @@ export const editorsHa = {
   "rail.import.noLines": "Fayil ɗin ba shi da layi.",
   "rail.import.tooLarge":
     "Fayil ɗin ya yi girma sosai: a mafi yawa MB 50, layi 2,000 da wuraren kusurwa 20,000.",
+  "rail.export.title": "Musayar bayanai da kayan aikin injiniyan gine-gine da BIM",
+  "rail.export.landxml": "Fitar da LandXML",
+  "rail.export.ifc": "Fitar da IFC 4.3",
+  "rail.export.hint":
+    "Kowace hanyar dogo da hanyar tasha a matsayin tsari na madaidaitan layuka, clothoid da baka, tare da bayanin tsayinta daga tsawon ƙasa, a cikin yankin UTM na zanen.",
+  "rail.export.failed": "Ba a iya ƙirƙirar fayil ɗin ba: {error}",
+  "rail.export.noHeights": "An fitar ba tare da bayanin tsayi ba: tsawon ƙasa bai loda ba ({reason}).",
   "rail.accept.title": "Abubuwan da aka gano da za ku iya karɓa",
   "rail.accept.button": "Karɓa tare da dalili",
   "rail.accept.reason": "Dalili",

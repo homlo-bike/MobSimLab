@@ -52,6 +52,13 @@ export const editorsDe = {
   "rail.import.unreadable": "Die Datei ließ sich nicht als GeoJSON, KML oder KMZ lesen.",
   "rail.import.noLines": "Die Datei enthält keine Linien.",
   "rail.import.tooLarge": "Die Datei ist zu groß: höchstens 50 MB, 2.000 Linien und 20.000 Eckpunkte.",
+  "rail.export.title": "Austausch mit Tiefbau- und BIM-Programmen",
+  "rail.export.landxml": "LandXML exportieren",
+  "rail.export.ifc": "IFC 4.3 exportieren",
+  "rail.export.hint":
+    "Jedes Gleis und Stationsgleis als Trasse aus Geraden, Klothoiden und Bögen, mit seiner Gradiente aus den Geländehöhen, in der UTM-Zone der Zeichnung.",
+  "rail.export.failed": "Die Datei konnte nicht erstellt werden: {error}",
+  "rail.export.noHeights": "Ohne Gradienten exportiert: Die Geländehöhen wurden nicht geladen ({reason}).",
   "rail.accept.title": "Befunde, die Sie akzeptieren können",
   "rail.accept.button": "Mit Begründung akzeptieren",
   "rail.accept.reason": "Begründung",

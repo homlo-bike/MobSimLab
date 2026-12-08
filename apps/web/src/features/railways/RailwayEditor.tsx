@@ -80,6 +80,7 @@ import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
 import type { ServiceCalendar } from "../../workspace/calendar";
 import type { Publication } from "./ServiceLinesPanel";
 import type {
+  AlignmentFormat,
   Anchor,
   ConnectionView,
   EngineServiceLine,
@@ -107,6 +108,7 @@ import { drawingTiles } from "./drawingTiles";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
+import { download, fileName } from "../schematic/export";
 import {
   type ConsoleKind,
   useConsoleMessage,
@@ -207,6 +209,10 @@ interface Props {
   frame?: boolean;
   /** Browser storage key under which the settings for new tracks, stations and switches are remembered. */
   optsKey?: string;
+  /** The project's name, for the files the drawing is exported as. */
+  projectName?: string;
+  /** Hands an exported file to the browser; tests inject one. */
+  save?: (blob: Blob, name: string) => void;
   /** Told about the drawing after every change, so the project can save it. */
   onDocChange?: (doc: Network) => void;
   /**
@@ -268,6 +274,12 @@ const NEW_STATION: NewStationOpts = { level: "street", sides: 0, islands: 1 };
 // click on a double track gave a double junction where a siding was wanted).
 const NEW_SWITCH: NewSwitchOpts = { junction: false, scissors: false, element: null };
 
+/** Purpose: the local time as ISO 8601 without zone (`YYYY-MM-DDThh:mm:ss`), for the files' time stamps. */
+export function localStamp(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
 /**
  * Purpose: railway design tool (ADR-0030, ADR-0033), laid out like the railways tab of the line
  * and track drawing mockup. The planner places stations, draws tracks between their connection
@@ -300,6 +312,8 @@ export function RailwayEditor({
   initial = null,
   frame = true,
   optsKey,
+  projectName = "",
+  save = download,
   onDocChange,
   onPublish,
   onBusy,
@@ -543,6 +557,8 @@ export function RailwayEditor({
   // Whether the last build asked for has not come back: the counts of errors and warnings are then of the
   // drawing before the last edit, and say so instead of a few seconds of wrong numbers (Syria test).
   const [checking, setChecking] = useState(false);
+  /** The alignment file being made for download (#291). */
+  const [exporting, setExporting] = useState<AlignmentFormat | null>(null);
   const builds = useRef(0);
   useEffect(() => {
     const e = engine.current;
@@ -1322,6 +1338,32 @@ export function RailwayEditor({
         }
       })();
     },
+    exportAlignments: (format: AlignmentFormat) => {
+      const e = engine.current;
+      const d = latest.current.doc;
+      if (!e || !d || exporting) return;
+      setExporting(format);
+      void (async () => {
+        try {
+          // The file is of the drawing without a draft, with every ground height it needs for the profiles.
+          await e.build(d, null, true);
+          const terrainFailed = await loadAllTerrain(e, () => e.build(d, null, true));
+          const name = fileName(`${projectName || "railway"}-alignments`, format === "ifc" ? "ifc" : "xml");
+          const text = await e.exportAlignments(
+            format,
+            projectName || "MobSimLab",
+            name,
+            localStamp(new Date()),
+          );
+          save(new Blob([text], { type: format === "ifc" ? "application/x-step" : "application/xml" }), name);
+          if (terrainFailed) say(tNow("rail.export.noHeights", { reason: terrainFailed }));
+        } catch (err) {
+          say(tNow("rail.export.failed", { error: engineErrorText(err) }), "error");
+        } finally {
+          setExporting(null);
+        }
+      })();
+    },
     resetSignals: () => {
       if (!doc) return;
       setDoc(resetSignals(doc));
@@ -1357,6 +1399,7 @@ export function RailwayEditor({
       extraIssues={networkIssues}
       drawnIssues={draft ? drawnView.current?.issues : undefined}
       checking={checking}
+      exporting={exporting}
       service={{
         publication,
         publish: () => void publish(),

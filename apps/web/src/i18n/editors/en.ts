@@ -53,6 +53,13 @@ export const editorsEn = {
   "rail.import.unreadable": "The file could not be read as GeoJSON, KML or KMZ.",
   "rail.import.noLines": "The file holds no lines.",
   "rail.import.tooLarge": "The file is too large: at most 50 MB, 2,000 lines and 20,000 corner points.",
+  "rail.export.title": "Exchange with civil and BIM tools",
+  "rail.export.landxml": "Export LandXML",
+  "rail.export.ifc": "Export IFC 4.3",
+  "rail.export.hint":
+    "Every track and station track as an alignment of straights, clothoids and arcs, with its vertical profile from the ground heights, in the UTM zone of the drawing.",
+  "rail.export.failed": "The file could not be made: {error}",
+  "rail.export.noHeights": "Exported without vertical profiles: the ground heights did not load ({reason}).",
   "rail.accept.title": "Findings you can accept",
   "rail.accept.button": "Accept with a reason",
   "rail.accept.reason": "Reason",

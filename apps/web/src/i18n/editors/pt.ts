@@ -50,6 +50,14 @@ export const editorsPt = {
   "rail.import.unreadable": "Não foi possível ler o ficheiro como GeoJSON, KML ou KMZ.",
   "rail.import.noLines": "O ficheiro não contém linhas.",
   "rail.import.tooLarge": "O ficheiro é demasiado grande: no máximo 50 MB, 2000 linhas e 20 000 vértices.",
+  "rail.export.title": "Troca com ferramentas de engenharia civil e BIM",
+  "rail.export.landxml": "Exportar LandXML",
+  "rail.export.ifc": "Exportar IFC 4.3",
+  "rail.export.hint":
+    "Cada via e via de estação como um traçado de retas, clotoides e arcos, com o seu perfil longitudinal a partir das cotas do terreno, na zona UTM do desenho.",
+  "rail.export.failed": "Não foi possível criar o arquivo: {error}",
+  "rail.export.noHeights":
+    "Exportado sem perfis longitudinais: as cotas do terreno não foram carregadas ({reason}).",
   "rail.accept.title": "Constatações que pode aceitar",
   "rail.accept.button": "Aceitar com um motivo",
   "rail.accept.reason": "Motivo",

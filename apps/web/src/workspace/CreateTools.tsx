@@ -258,6 +258,7 @@ export function CreateTools({
             map={map}
             panel={panel}
             optsKey={`msl.rail.new.${projectId}`}
+            projectName={(project as { name?: string }).name ?? ""}
             streetSetups={setups}
             delays={delays}
             designValues={designValues}

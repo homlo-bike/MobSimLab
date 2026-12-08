@@ -50,6 +50,13 @@ export const editorsBn = {
   "rail.import.unreadable": "ফাইলটি GeoJSON, KML বা KMZ হিসেবে পড়া যায়নি।",
   "rail.import.noLines": "ফাইলে কোনো রেখা নেই।",
   "rail.import.tooLarge": "ফাইলটি খুব বড়: সর্বোচ্চ 50 MB, 2000 রেখা ও 20000 কোণার বিন্দু।",
+  "rail.export.title": "সিভিল ও BIM টুলের সঙ্গে আদান-প্রদান",
+  "rail.export.landxml": "LandXML রপ্তানি করুন",
+  "rail.export.ifc": "IFC 4.3 রপ্তানি করুন",
+  "rail.export.hint":
+    "প্রতিটি ট্র্যাক ও স্টেশন ট্র্যাক সরলরেখা, ক্লোথয়েড ও বৃত্তচাপের অ্যালাইনমেন্ট হিসেবে, ভূমির উচ্চতা থেকে তার উল্লম্ব প্রোফাইলসহ, অঙ্কনের UTM জোনে।",
+  "rail.export.failed": "ফাইলটি তৈরি করা যায়নি: {error}",
+  "rail.export.noHeights": "উল্লম্ব প্রোফাইল ছাড়াই রপ্তানি হয়েছে: ভূমির উচ্চতা লোড হয়নি ({reason})।",
   "rail.accept.title": "যে পর্যবেক্ষণগুলো আপনি গ্রহণ করতে পারেন",
   "rail.accept.button": "কারণসহ গ্রহণ করুন",
   "rail.accept.reason": "কারণ",

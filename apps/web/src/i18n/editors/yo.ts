@@ -49,6 +49,13 @@ export const editorsYo = {
   "rail.import.unreadable": "A kò lè ka fáìlì náà gẹ́gẹ́ bí GeoJSON, KML tàbí KMZ.",
   "rail.import.noLines": "Fáìlì náà kò ní ìlà kankan.",
   "rail.import.tooLarge": "Fáìlì náà tóbi jù: kò ju 50 MB, ìlà 2,000 àti ojú igun 20,000 lọ.",
+  "rail.export.title": "Pàṣípààrọ̀ pẹ̀lú àwọn irinṣẹ́ ìmọ̀-ẹ̀rọ ìkọ́lé àti BIM",
+  "rail.export.landxml": "Gbé LandXML jáde",
+  "rail.export.ifc": "Gbé IFC 4.3 jáde",
+  "rail.export.hint":
+    "Ọ̀nà ọkọ̀ ojú-irin kọ̀ọ̀kan àti ọ̀nà ibùdókọ̀ gẹ́gẹ́ bí ìtòlẹ́sẹẹsẹ ìlà títọ́, clothoid àti àgbá, pẹ̀lú àwòrán gígùn rẹ̀ láti gíga ilẹ̀, ní agbègbè UTM ti àwòrán náà.",
+  "rail.export.failed": "A kò lè ṣe fáìlì náà: {error}",
+  "rail.export.noHeights": "A gbé e jáde láìsí àwòrán gígùn: gíga ilẹ̀ kò gbé wọlé ({reason}).",
   "rail.accept.title": "Àwọn àwárí tí o lè gbà",
   "rail.accept.button": "Gbà pẹ̀lú ìdí",
   "rail.accept.reason": "Ìdí",

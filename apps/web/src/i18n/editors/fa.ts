@@ -50,6 +50,13 @@ export const editorsFa = {
   "rail.import.unreadable": "فایل به‌صورت GeoJSON، KML یا KMZ خوانده نشد.",
   "rail.import.noLines": "فایل هیچ خطی ندارد.",
   "rail.import.tooLarge": "فایل بیش از حد بزرگ است: حداکثر ۵۰ مگابایت، ۲۰۰۰ خط و ۲۰۰۰۰ نقطهٔ گوشه.",
+  "rail.export.title": "تبادل با ابزارهای مهندسی عمران و BIM",
+  "rail.export.landxml": "خروجی LandXML",
+  "rail.export.ifc": "خروجی IFC 4.3",
+  "rail.export.hint":
+    "هر خط و خط ایستگاه به‌صورت مسیری از خطوط مستقیم، کلوتوئیدها و قوس‌ها، با نیم‌رخ طولی از ارتفاع زمین، در ناحیهٔ UTM نقشه.",
+  "rail.export.failed": "ساخت فایل ممکن نشد: {error}",
+  "rail.export.noHeights": "بدون نیم‌رخ طولی خروجی گرفته شد: ارتفاع‌های زمین بارگیری نشد ({reason}).",
   "rail.accept.title": "یافته‌هایی که می‌توانید بپذیرید",
   "rail.accept.button": "پذیرش با ذکر دلیل",
   "rail.accept.reason": "دلیل",

@@ -49,6 +49,13 @@ export const editorsVi = {
   "rail.import.unreadable": "Không đọc được tệp dưới dạng GeoJSON, KML hoặc KMZ.",
   "rail.import.noLines": "Tệp không có đường nào.",
   "rail.import.tooLarge": "Tệp quá lớn: tối đa 50 MB, 2.000 đường và 20.000 điểm góc.",
+  "rail.export.title": "Trao đổi với công cụ xây dựng và BIM",
+  "rail.export.landxml": "Xuất LandXML",
+  "rail.export.ifc": "Xuất IFC 4.3",
+  "rail.export.hint":
+    "Mỗi đường ray và đường ray ga dưới dạng tuyến gồm đoạn thẳng, clothoid và cung tròn, kèm trắc dọc từ cao độ mặt đất, trong múi UTM của bản vẽ.",
+  "rail.export.failed": "Không thể tạo tệp: {error}",
+  "rail.export.noHeights": "Đã xuất không có trắc dọc: cao độ mặt đất chưa tải được ({reason}).",
   "rail.accept.title": "Các phát hiện bạn có thể chấp nhận",
   "rail.accept.button": "Chấp nhận kèm lý do",
   "rail.accept.reason": "Lý do",

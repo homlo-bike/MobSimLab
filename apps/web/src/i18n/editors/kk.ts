@@ -49,6 +49,13 @@ export const editorsKk = {
   "rail.import.unreadable": "Файлды GeoJSON, KML немесе KMZ ретінде оқу мүмкін болмады.",
   "rail.import.noLines": "Файлда сызық жоқ.",
   "rail.import.tooLarge": "Файл тым үлкен: ең көбі 50 МБ, 2000 сызық және 20 000 бұрыш нүктесі.",
+  "rail.export.title": "Құрылыс және BIM құралдарымен алмасу",
+  "rail.export.landxml": "LandXML экспорттау",
+  "rail.export.ifc": "IFC 4.3 экспорттау",
+  "rail.export.hint":
+    "Әр жол мен станция жолы түзулерден, клотоидтардан және доғалардан тұратын трасса ретінде, жер биіктіктерінен алынған бойлық профилімен, сызбаның UTM аймағында.",
+  "rail.export.failed": "Файлды жасау мүмкін болмады: {error}",
+  "rail.export.noHeights": "Бойлық профильдерсіз экспортталды: жер биіктіктері жүктелмеді ({reason}).",
   "rail.accept.title": "Қабылдауға болатын ескертпелер",
   "rail.accept.button": "Себебін көрсетіп қабылдау",
   "rail.accept.reason": "Себебі",

@@ -51,6 +51,13 @@ export const editorsTe = {
   "rail.import.unreadable": "ఫైల్‌ను GeoJSON, KML లేదా KMZ గా చదవలేకపోయాం.",
   "rail.import.noLines": "ఫైల్‌లో గీతలు లేవు.",
   "rail.import.tooLarge": "ఫైల్ చాలా పెద్దది: గరిష్ఠంగా 50 MB, 2000 గీతలు, 20000 మూల బిందువులు.",
+  "rail.export.title": "సివిల్ మరియు BIM సాధనాలతో మార్పిడి",
+  "rail.export.landxml": "LandXML ఎగుమతి",
+  "rail.export.ifc": "IFC 4.3 ఎగుమతి",
+  "rail.export.hint":
+    "ప్రతి ట్రాక్ మరియు స్టేషన్ ట్రాక్ సరళరేఖలు, క్లోథాయిడ్‌లు, చాపాలతో కూడిన అలైన్‌మెంట్‌గా, నేల ఎత్తుల నుండి దాని నిలువు ప్రొఫైల్‌తో, డ్రాయింగ్ యొక్క UTM జోన్‌లో.",
+  "rail.export.failed": "ఫైల్‌ను తయారు చేయలేకపోయాం: {error}",
+  "rail.export.noHeights": "నిలువు ప్రొఫైల్‌లు లేకుండా ఎగుమతి చేయబడింది: నేల ఎత్తులు లోడ్ కాలేదు ({reason}).",
   "rail.accept.title": "మీరు అంగీకరించగల గుర్తింపులు",
   "rail.accept.button": "కారణంతో అంగీకరించు",
   "rail.accept.reason": "కారణం",

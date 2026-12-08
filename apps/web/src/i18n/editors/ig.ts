@@ -48,6 +48,13 @@ export const editorsIg = {
   "rail.import.unreadable": "E nweghị ike ịgụ faịlụ ahụ dị ka GeoJSON, KML ma ọ bụ KMZ.",
   "rail.import.noLines": "Faịlụ ahụ enweghị ahịrị.",
   "rail.import.tooLarge": "Faịlụ ahụ buru oke ibu: kacha 50 MB, ahịrị 2,000 na isi akụkụ 20,000.",
+  "rail.export.title": "Mgbanwe na ngwaọrụ injinịa obodo na BIM",
+  "rail.export.landxml": "Bupụ LandXML",
+  "rail.export.ifc": "Bupụ IFC 4.3",
+  "rail.export.hint":
+    "Ụzọ ụgbọ oloko ọ bụla na ụzọ ọdụ dị ka ndokwa nke ahịrị kwụ ọtọ, clothoid na arc, ya na profaịlụ ogologo ya site n'ịdị elu ala, n'ime mpaghara UTM nke eserese ahụ.",
+  "rail.export.failed": "Enweghị ike ịmepụta faịlụ ahụ: {error}",
+  "rail.export.noHeights": "Ebupụrụ na-enweghị profaịlụ ogologo: ịdị elu ala ebubataghị ({reason}).",
   "rail.accept.title": "Ihe achọpụtara ị nwere ike ịnabata",
   "rail.accept.button": "Nabata ya na ihe kpatara ya",
   "rail.accept.reason": "Ihe kpatara ya",

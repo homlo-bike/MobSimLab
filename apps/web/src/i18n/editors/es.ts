@@ -50,6 +50,14 @@ export const editorsEs = {
   "rail.import.noLines": "El archivo no contiene líneas.",
   "rail.import.tooLarge":
     "El archivo es demasiado grande: como máximo 50 MB, 2.000 líneas y 20.000 vértices.",
+  "rail.export.title": "Intercambio con herramientas de obra civil y BIM",
+  "rail.export.landxml": "Exportar LandXML",
+  "rail.export.ifc": "Exportar IFC 4.3",
+  "rail.export.hint":
+    "Cada vía y vía de estación como un eje de rectas, clotoides y arcos, con su perfil longitudinal según las alturas del terreno, en la zona UTM del dibujo.",
+  "rail.export.failed": "No se pudo crear el archivo: {error}",
+  "rail.export.noHeights":
+    "Exportado sin perfiles longitudinales: no se cargaron las alturas del terreno ({reason}).",
   "rail.accept.title": "Hallazgos que puede aceptar",
   "rail.accept.button": "Aceptar con un motivo",
   "rail.accept.reason": "Motivo",

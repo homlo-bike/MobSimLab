@@ -51,6 +51,14 @@ export const editorsFr = {
   "rail.import.unreadable": "Le fichier n'a pas pu être lu comme GeoJSON, KML ou KMZ.",
   "rail.import.noLines": "Le fichier ne contient aucune ligne.",
   "rail.import.tooLarge": "Le fichier est trop grand : au plus 50 Mo, 2 000 lignes et 20 000 sommets.",
+  "rail.export.title": "Échange avec les outils de génie civil et BIM",
+  "rail.export.landxml": "Exporter en LandXML",
+  "rail.export.ifc": "Exporter en IFC 4.3",
+  "rail.export.hint":
+    "Chaque voie et voie de station comme un tracé de droites, clothoïdes et arcs, avec son profil en long tiré des altitudes du terrain, dans la zone UTM du dessin.",
+  "rail.export.failed": "Le fichier n'a pas pu être créé : {error}",
+  "rail.export.noHeights":
+    "Exporté sans profils en long : les altitudes du terrain n'ont pas été chargées ({reason}).",
   "rail.accept.title": "Constats que vous pouvez accepter",
   "rail.accept.button": "Accepter avec un motif",
   "rail.accept.reason": "Motif",

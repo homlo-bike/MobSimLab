@@ -48,6 +48,13 @@ export const editorsJa = {
   "rail.import.unreadable": "ファイルを GeoJSON、KML、KMZ として読み込めませんでした。",
   "rail.import.noLines": "ファイルにラインがありません。",
   "rail.import.tooLarge": "ファイルが大きすぎます。最大 50 MB、2,000 ライン、折れ点 20,000 点までです。",
+  "rail.export.title": "土木・BIM ツールとのデータ交換",
+  "rail.export.landxml": "LandXML を書き出す",
+  "rail.export.ifc": "IFC 4.3 を書き出す",
+  "rail.export.hint":
+    "各線路と駅構内線を、直線・クロソイド・円曲線からなる線形として、地盤高から求めた縦断とともに、図面の UTM 帯の座標で書き出します。",
+  "rail.export.failed": "ファイルを作成できませんでした: {error}",
+  "rail.export.noHeights": "縦断なしで書き出しました。地盤高を読み込めませんでした ({reason})。",
   "rail.accept.title": "受け入れ可能な指摘",
   "rail.accept.button": "理由を付けて受け入れる",
   "rail.accept.reason": "理由",

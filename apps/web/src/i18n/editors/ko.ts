@@ -48,6 +48,13 @@ export const editorsKo = {
   "rail.import.unreadable": "파일을 GeoJSON, KML 또는 KMZ로 읽을 수 없습니다.",
   "rail.import.noLines": "파일에 선이 없습니다.",
   "rail.import.tooLarge": "파일이 너무 큽니다. 최대 50 MB, 선 2,000개, 꺾임점 20,000개까지입니다.",
+  "rail.export.title": "토목 및 BIM 도구와 교환",
+  "rail.export.landxml": "LandXML 내보내기",
+  "rail.export.ifc": "IFC 4.3 내보내기",
+  "rail.export.hint":
+    "모든 선로와 역 선로를 직선, 클로소이드, 원곡선으로 이루어진 선형으로, 지반고에서 얻은 종단면과 함께 도면의 UTM 구역 좌표로 내보냅니다.",
+  "rail.export.failed": "파일을 만들 수 없습니다: {error}",
+  "rail.export.noHeights": "종단면 없이 내보냈습니다. 지반고를 불러오지 못했습니다({reason}).",
   "rail.accept.title": "수용할 수 있는 지적 사항",
   "rail.accept.button": "사유와 함께 수용",
   "rail.accept.reason": "사유",

@@ -1171,6 +1171,42 @@ describe("Railway editor", () => {
     expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
   });
 
+  it("downloads the tracks as LandXML and IFC for civil and BIM tools (#291)", async () => {
+    const [saved] = addStation(lineAcross("tram"), [0, 0], {
+      level: "street",
+      sides: 2,
+      islands: 0,
+      platformLength: 40,
+      name: "Old Town",
+    });
+    const save = vi.fn();
+    const { map } = fakeMap();
+    render(
+      <RailwayEditor
+        map={map}
+        fetchTile={() => Promise.reject(new Error("offline"))}
+        fetchHeights={(pts) => Promise.resolve(pts.map(() => 50))}
+        loadEngine={loadRailEngine}
+        initial={saved}
+        projectName="Tram plan"
+        save={save}
+      />,
+    );
+    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
+    fireEvent.click(screen.getByRole("button", { name: "Export LandXML" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    const [blob, name] = save.mock.calls[0]! as [Blob, string];
+    expect(name).toBe("tram-plan-alignments.xml");
+    const xml = await blob.text();
+    expect(xml).toContain("<Alignment ");
+    // The ground heights loaded, so the tracks have their vertical profiles.
+    expect(xml).toContain("<ProfAlign");
+    fireEvent.click(screen.getByRole("button", { name: "Export IFC 4.3" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
+    expect(save.mock.calls[1]![1]).toBe("tram-plan-alignments.ifc");
+    expect(await (save.mock.calls[1]![0] as Blob).text()).toContain("IFCALIGNMENT(");
+  });
+
   it("does not save a drawing repaired as it opens until the next change (B102)", async () => {
     const [sound] = addStation(lineAcross("tram"), [0, 0], {
       level: "street",

@@ -357,6 +357,26 @@ export function RailPanel(props: Props) {
 
       {lists && view.level_crossings.length > 0 && <LevelCrossingsSection view={view} actions={a} />}
 
+      {lists && doc.tracks.length + doc.stations.length > 0 && (
+        <Section title={t("rail.export.title")}>
+          <div className="flex flex-wrap gap-2">
+            {(["landxml", "ifc"] as const).map((f) => (
+              <button
+                key={f}
+                type="button"
+                disabled={props.exporting !== null}
+                aria-busy={props.exporting === f}
+                onClick={() => a.exportAlignments(f)}
+                className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100 disabled:opacity-60"
+              >
+                {t(f === "landxml" ? "rail.export.landxml" : "rail.export.ifc")}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-slate-600">{t("rail.export.hint")}</p>
+        </Section>
+      )}
+
       {checksElsewhere ? null : (
         <ChecksSection
           view={view}

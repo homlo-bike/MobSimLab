@@ -48,6 +48,13 @@ export const editorsId = {
   "rail.import.unreadable": "Berkas tidak dapat dibaca sebagai GeoJSON, KML, atau KMZ.",
   "rail.import.noLines": "Berkas tidak berisi garis.",
   "rail.import.tooLarge": "Berkas terlalu besar: paling banyak 50 MB, 2.000 garis, dan 20.000 titik sudut.",
+  "rail.export.title": "Pertukaran dengan perangkat sipil dan BIM",
+  "rail.export.landxml": "Ekspor LandXML",
+  "rail.export.ifc": "Ekspor IFC 4.3",
+  "rail.export.hint":
+    "Setiap jalur dan jalur stasiun sebagai alinyemen dari garis lurus, klotoid, dan busur, dengan profil memanjangnya dari ketinggian tanah, dalam zona UTM gambar.",
+  "rail.export.failed": "Berkas tidak dapat dibuat: {error}",
+  "rail.export.noHeights": "Diekspor tanpa profil memanjang: ketinggian tanah tidak termuat ({reason}).",
   "rail.accept.title": "Temuan yang dapat Anda terima",
   "rail.accept.button": "Terima dengan alasan",
   "rail.accept.reason": "Alasan",

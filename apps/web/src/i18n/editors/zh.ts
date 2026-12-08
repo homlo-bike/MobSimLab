@@ -47,6 +47,13 @@ export const editorsZh = {
   "rail.import.unreadable": "无法将文件读取为 GeoJSON、KML 或 KMZ。",
   "rail.import.noLines": "文件中没有线。",
   "rail.import.tooLarge": "文件过大：最多 50 MB、2000 条线和 20000 个折点。",
+  "rail.export.title": "与土木和 BIM 工具交换",
+  "rail.export.landxml": "导出 LandXML",
+  "rail.export.ifc": "导出 IFC 4.3",
+  "rail.export.hint":
+    "每条线路轨道和车站轨道都作为由直线、缓和曲线（回旋线）和圆曲线组成的线形导出，并附带根据地面高程得出的纵断面，坐标采用图纸所在的 UTM 分带。",
+  "rail.export.failed": "无法生成文件：{error}",
+  "rail.export.noHeights": "已导出，但不含纵断面：地面高程未能加载（{reason}）。",
   "rail.accept.title": "可以接受的检查结果",
   "rail.accept.button": "说明理由并接受",
   "rail.accept.reason": "理由",

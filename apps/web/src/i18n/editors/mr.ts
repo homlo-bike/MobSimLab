@@ -49,6 +49,13 @@ export const editorsMr = {
   "rail.import.unreadable": "फाइल GeoJSON, KML किंवा KMZ म्हणून वाचता आली नाही.",
   "rail.import.noLines": "फाइलमध्ये एकही रेषा नाही.",
   "rail.import.tooLarge": "फाइल खूप मोठी आहे: जास्तीत जास्त 50 MB, 2000 रेषा आणि 20000 कोपऱ्याचे बिंदू.",
+  "rail.export.title": "सिव्हिल आणि BIM साधनांशी देवाणघेवाण",
+  "rail.export.landxml": "LandXML निर्यात करा",
+  "rail.export.ifc": "IFC 4.3 निर्यात करा",
+  "rail.export.hint":
+    "प्रत्येक ट्रॅक आणि स्टेशन ट्रॅक सरळ रेषा, क्लोथॉइड आणि कंस यांच्या संरेखनाच्या रूपात, जमिनीच्या उंचीवरून त्याच्या उभ्या प्रोफाइलसह, रेखाचित्राच्या UTM झोनमध्ये.",
+  "rail.export.failed": "फाइल तयार करता आली नाही: {error}",
+  "rail.export.noHeights": "उभ्या प्रोफाइलशिवाय निर्यात केले: जमिनीच्या उंची लोड झाल्या नाहीत ({reason}).",
   "rail.accept.title": "तुम्ही स्वीकारू शकता असे निष्कर्ष",
   "rail.accept.button": "कारणासह स्वीकारा",
   "rail.accept.reason": "कारण",

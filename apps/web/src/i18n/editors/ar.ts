@@ -54,6 +54,13 @@ export const editorsAr = {
   "rail.import.unreadable": "تعذّرت قراءة الملف بصيغة GeoJSON أو KML أو KMZ.",
   "rail.import.noLines": "لا يحتوي الملف على خطوط.",
   "rail.import.tooLarge": "الملف كبير جدًا: 50 ميغابايت و2000 خط و20000 نقطة زاوية على الأكثر.",
+  "rail.export.title": "التبادل مع أدوات الهندسة المدنية وBIM",
+  "rail.export.landxml": "تصدير LandXML",
+  "rail.export.ifc": "تصدير IFC 4.3",
+  "rail.export.hint":
+    "كل مسار ومسار محطة كمحور من خطوط مستقيمة وكلوثويدات وأقواس، مع مقطعه الطولي من ارتفاعات الأرض، في نطاق UTM للرسم.",
+  "rail.export.failed": "تعذر إنشاء الملف: {error}",
+  "rail.export.noHeights": "صُدّر بدون مقاطع طولية: لم تُحمَّل ارتفاعات الأرض ({reason}).",
   "rail.accept.title": "ملاحظات يمكنك قبولها",
   "rail.accept.button": "قبول مع ذكر السبب",
   "rail.accept.reason": "السبب",

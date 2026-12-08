@@ -52,6 +52,14 @@ export const editorsRu = {
   "rail.import.unreadable": "Файл не удалось прочитать как GeoJSON, KML или KMZ.",
   "rail.import.noLines": "В файле нет линий.",
   "rail.import.tooLarge": "Файл слишком велик: не более 50 МБ, 2000 линий и 20 000 вершин.",
+  "rail.export.title": "Обмен с программами для проектирования и BIM",
+  "rail.export.landxml": "Экспорт в LandXML",
+  "rail.export.ifc": "Экспорт в IFC 4.3",
+  "rail.export.hint":
+    "Каждый путь и станционный путь как трасса из прямых, клотоид и кривых с продольным профилем по отметкам рельефа, в зоне UTM чертежа.",
+  "rail.export.failed": "Не удалось создать файл: {error}",
+  "rail.export.noHeights":
+    "Экспортировано без продольных профилей: отметки рельефа не загрузились ({reason}).",
   "rail.accept.title": "Замечания, которые можно принять",
   "rail.accept.button": "Принять с обоснованием",
   "rail.accept.reason": "Обоснование",

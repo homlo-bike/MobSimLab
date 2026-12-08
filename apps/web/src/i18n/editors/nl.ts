@@ -51,6 +51,14 @@ export const editorsNl = {
   "rail.import.unreadable": "Het bestand kon niet als GeoJSON, KML of KMZ worden gelezen.",
   "rail.import.noLines": "Het bestand bevat geen lijnen.",
   "rail.import.tooLarge": "Het bestand is te groot: hoogstens 50 MB, 2.000 lijnen en 20.000 hoekpunten.",
+  "rail.export.title": "Uitwisselen met civiele en BIM-software",
+  "rail.export.landxml": "LandXML exporteren",
+  "rail.export.ifc": "IFC 4.3 exporteren",
+  "rail.export.hint":
+    "Elk spoor en stationsspoor als alignement van rechtstanden, clothoïdes en bogen, met het lengteprofiel uit de terreinhoogten, in de UTM-zone van de tekening.",
+  "rail.export.failed": "Het bestand kon niet worden gemaakt: {error}",
+  "rail.export.noHeights":
+    "Geëxporteerd zonder lengteprofielen: de terreinhoogten zijn niet geladen ({reason}).",
   "rail.accept.title": "Bevindingen die u kunt accepteren",
   "rail.accept.button": "Accepteren met een reden",
   "rail.accept.reason": "Reden",

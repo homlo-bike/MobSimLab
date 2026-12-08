@@ -51,6 +51,13 @@ export const editorsPl = {
   "rail.import.unreadable": "Pliku nie udało się odczytać jako GeoJSON, KML ani KMZ.",
   "rail.import.noLines": "Plik nie zawiera linii.",
   "rail.import.tooLarge": "Plik jest za duży: najwyżej 50 MB, 2000 linii i 20 000 wierzchołków.",
+  "rail.export.title": "Wymiana z programami inżynierskimi i BIM",
+  "rail.export.landxml": "Eksportuj LandXML",
+  "rail.export.ifc": "Eksportuj IFC 4.3",
+  "rail.export.hint":
+    "Każdy tor i tor stacyjny jako oś z prostych, klotoid i łuków, z profilem podłużnym z wysokości terenu, w strefie UTM rysunku.",
+  "rail.export.failed": "Nie udało się utworzyć pliku: {error}",
+  "rail.export.noHeights": "Wyeksportowano bez profili podłużnych: nie wczytano wysokości terenu ({reason}).",
   "rail.accept.title": "Uwagi, które można zaakceptować",
   "rail.accept.button": "Zaakceptuj z uzasadnieniem",
   "rail.accept.reason": "Uzasadnienie",

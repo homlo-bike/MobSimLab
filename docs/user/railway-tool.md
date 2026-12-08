@@ -87,6 +87,16 @@ A network drawn in a GIS tool does not have to be clicked in again. Choose **Tra
 - If nothing is drawn yet, the drawing moves to where the file is, and the map shows the imported tracks.
 - Limits: 50 MB, 2,000 lines, 20,000 corner points after thinning. Heights in the file are not used; the track takes its level from the setting and its heights from the terrain.
 
+### Export alignments for civil and BIM tools
+
+With **Select and move** chosen and nothing selected, the panel has **Exchange with civil and BIM tools** with two buttons. They download the drawing for tools such as 12d, OpenRoads Designer, Carlson Civil and BIM viewers.
+
+- **Export LandXML** writes a LandXML 1.2 file (`<project>-alignments.xml`). Each track is one alignment along its centre line (the middle between the two tracks of a double track), and each station track is a straight alignment of its own. The horizontal geometry is the straights, clothoids and circular arcs the tool fitted. Where the ground heights loaded, each alignment has a vertical profile of the rail top: PVIs with parabolic vertical curves. A `Feature` keeps what LandXML has no place for: single or double track, the track centre distance, and whether it is a station track.
+- **Export IFC 4.3** writes an IFC 4.3 file (`IFC4X3_ADD2`, `<project>-alignments.ifc`). It has the same alignments as `IfcAlignment`, with a horizontal layout and, where there are heights, a vertical layout. The railway is an `IfcRailway`. Each track is a railway part of type TRACK, positioned by its alignment. Each station is a railway part that holds its station tracks and its platforms (boxes of the platform's length, width and height).
+- Both files are in the UTM zone of the drawing's origin on WGS 84, for example EPSG:32633. LandXML gives grid coordinates, and its lengths and radii are grid lengths: the true length times the zone's scale factor there, about 0.9996 to 1.0004. The IFC file keeps the drawing's true metres and georeferences them with a map conversion to the UTM zone. That conversion is exact at the origin and within a few centimetres for 5 km around it.
+- Before the file is made, the ground heights the drawing needs are loaded. If they do not load, the file is still made without vertical profiles and a note says why.
+- Heights are metres above sea level (the geoid) from the terrain source.
+
 ## Heights and gradients
 
 Once a drawing has tracks or stations, the tool loads the ground heights under them. They come from Copernicus GLO-30, the same source the cable car tool uses. Every track then gets a vertical profile:

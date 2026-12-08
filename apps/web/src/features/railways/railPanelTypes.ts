@@ -1,7 +1,18 @@
 import type { ServiceCalendar } from "../../workspace/calendar";
 import type { Selection } from "./editorState";
 import type { NetworkCheckState, Publication } from "./ServiceLinesPanel";
-import type { IssueView, Level, LonLat, Network, Power, RailMode, RailView, Track, TrackUse } from "./types";
+import type {
+  AlignmentFormat,
+  IssueView,
+  Level,
+  LonLat,
+  Network,
+  Power,
+  RailMode,
+  RailView,
+  Track,
+  TrackUse,
+} from "./types";
 
 /** Railway editing tools, as in the mockup. */
 export type RailTool = "select" | "station" | "track" | "turnout" | "crossover" | "signal" | "pan" | "line";
@@ -49,6 +60,8 @@ export interface RailPanelActions {
   resetSignals: () => void;
   /** Add the lines of a GeoJSON, KML or KMZ file as tracks with the settings for new tracks (#324). */
   importGeometry: (file: File) => void;
+  /** Download the tracks and station tracks as alignments for civil and BIM tools (#291). */
+  exportAlignments: (format: AlignmentFormat) => void;
 }
 
 /** What the railway side panel and its inspectors are given. */
@@ -74,6 +87,8 @@ export interface RailPanelProps {
   drawnIssues?: IssueView[];
   /** A build of a newer drawing is under way: the checks shown are of the drawing as it was a moment ago. */
   checking?: boolean;
+  /** The alignment file being made for download, or null. */
+  exporting: AlignmentFormat | null;
   /** Service lines: the last publication, publishing, and picking stops on the map. */
   service: {
     /** The project's design rules (Project preferences), for the platform access check. */

@@ -49,6 +49,13 @@ export const editorsUr = {
   "rail.import.unreadable": "فائل کو GeoJSON، KML یا KMZ کے طور پر نہیں پڑھا جا سکا۔",
   "rail.import.noLines": "فائل میں کوئی لکیر نہیں۔",
   "rail.import.tooLarge": "فائل بہت بڑی ہے: زیادہ سے زیادہ 50 MB، 2000 لکیریں اور 20000 کونے کے نقطے۔",
+  "rail.export.title": "سول اور BIM ٹولز کے ساتھ تبادلہ",
+  "rail.export.landxml": "LandXML برآمد کریں",
+  "rail.export.ifc": "IFC 4.3 برآمد کریں",
+  "rail.export.hint":
+    "ہر ٹریک اور اسٹیشن ٹریک سیدھی لائنوں، کلوتھوئیڈز اور قوسوں کی الائنمنٹ کے طور پر، زمین کی بلندیوں سے اس کے عمودی پروفائل کے ساتھ، ڈرائنگ کے UTM زون میں۔",
+  "rail.export.failed": "فائل نہیں بن سکی: {error}",
+  "rail.export.noHeights": "عمودی پروفائل کے بغیر برآمد کیا گیا: زمین کی بلندیاں لوڈ نہیں ہوئیں ({reason})۔",
   "rail.accept.title": "وہ نتائج جنہیں آپ قبول کر سکتے ہیں",
   "rail.accept.button": "وجہ کے ساتھ قبول کریں",
   "rail.accept.reason": "وجہ",

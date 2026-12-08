@@ -51,6 +51,14 @@ export const editorsIt = {
   "rail.import.unreadable": "Non è stato possibile leggere il file come GeoJSON, KML o KMZ.",
   "rail.import.noLines": "Il file non contiene linee.",
   "rail.import.tooLarge": "Il file è troppo grande: al massimo 50 MB, 2.000 linee e 20.000 vertici.",
+  "rail.export.title": "Scambio con strumenti di ingegneria civile e BIM",
+  "rail.export.landxml": "Esporta LandXML",
+  "rail.export.ifc": "Esporta IFC 4.3",
+  "rail.export.hint":
+    "Ogni binario e binario di stazione come tracciato di rettifili, clotoidi e archi, con il suo profilo longitudinale dalle quote del terreno, nel fuso UTM del disegno.",
+  "rail.export.failed": "Non è stato possibile creare il file: {error}",
+  "rail.export.noHeights":
+    "Esportato senza profili longitudinali: le quote del terreno non sono state caricate ({reason}).",
   "rail.accept.title": "Rilievi che puoi accettare",
   "rail.accept.button": "Accetta con una motivazione",
   "rail.accept.reason": "Motivazione",

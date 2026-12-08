@@ -49,6 +49,13 @@ export const editorsAm = {
   "rail.import.unreadable": "ፋይሉን እንደ GeoJSON፣ KML ወይም KMZ ማንበብ አልተቻለም።",
   "rail.import.noLines": "ፋይሉ ምንም መስመር የለውም።",
   "rail.import.tooLarge": "ፋይሉ በጣም ትልቅ ነው፦ ቢበዛ 50 ሜባ፣ 2,000 መስመሮች እና 20,000 የማዕዘን ነጥቦች።",
+  "rail.export.title": "ከሲቪል እና BIM መሣሪያዎች ጋር መለዋወጥ",
+  "rail.export.landxml": "LandXML ላክ",
+  "rail.export.ifc": "IFC 4.3 ላክ",
+  "rail.export.hint":
+    "እያንዳንዱ ሐዲድ እና የጣቢያ ሐዲድ ከቀጥታ መስመሮች፣ ክሎቶይዶች እና ቅስቶች የተሠራ አሰላለፍ ሆኖ፣ ከመሬት ከፍታዎች በተገኘ ቁመታዊ መገለጫው ጋር፣ በሥዕሉ UTM ዞን ውስጥ።",
+  "rail.export.failed": "ፋይሉን መፍጠር አልተቻለም፦ {error}",
+  "rail.export.noHeights": "ያለ ቁመታዊ መገለጫ ተልኳል፦ የመሬት ከፍታዎች አልተጫኑም ({reason})።",
   "rail.accept.title": "መቀበል የሚችሏቸው ግኝቶች",
   "rail.accept.button": "ከምክንያት ጋር ተቀበል",
   "rail.accept.reason": "ምክንያት",
