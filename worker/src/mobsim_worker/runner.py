@@ -11,7 +11,7 @@ import json
 import threading
 import time
 from collections.abc import Callable
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 import structlog
 from psycopg.types.json import Jsonb
@@ -19,9 +19,11 @@ from psycopg.types.json import Jsonb
 from mobsim_worker.jobs.calendar import run_calendar
 from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
 from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles
-from mobsim_worker.jobs.line_design import DemandLoader, db_loader, run_line_design_job
 from mobsim_worker.jobs.sweep import run_sweep
 from mobsim_worker.queue import Connection, Job, Queue
+
+if TYPE_CHECKING:
+    from mobsim_worker.jobs.line_design import DemandLoader
 
 #: Runs the road simulation: settings, scenario, street tiles, reporter (``jobs/road/job.py`` ``run_road``).
 RoadRunner = Callable[[Any, Any, list[str], Any], tuple[str, dict[str, Any], bytes | None]]
@@ -220,6 +222,12 @@ def process(
             if kind == "demand":
                 outcome, result, files = run_demand_job(network, lines, settings, reporter)
             elif kind == "line_design":
+                # numpy and scipy are in the worker's `demand` extra, like AequilibraE: imported only here.
+                from mobsim_worker.jobs.line_design import (  # noqa: PLC0415
+                    db_loader,
+                    run_line_design_job,
+                )
+
                 outcome, result = run_line_design_job(
                     dict(settings.get("lineDesign") or {}), reporter, demand_runs or db_loader(conn)
                 )
