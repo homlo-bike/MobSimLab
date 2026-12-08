@@ -72,6 +72,7 @@ export type TablesTabProps = {
   costInfo: (NonNullable<P<typeof BenefitTables>["costs"]> & { fx?: number }) | null;
   onBenefitEstimate: P<typeof BenefitTables>["onEstimate"];
   usedRidership: P<typeof AppraisalSection>["demand"];
+  accessResult: P<typeof AppraisalSection>["access"];
   demandRuns: P<typeof DemandSection>["runs"];
   setups: P<typeof DemandSection>["streetSetups"];
   stopAccess: P<typeof DemandSection>["stopAccess"];
@@ -124,6 +125,7 @@ export function TablesTab({
   costInfo,
   onBenefitEstimate,
   usedRidership,
+  accessResult,
   demandRuns,
   setups,
   stopAccess,
@@ -320,6 +322,8 @@ export function TablesTab({
                       energy={energyEst}
                       facts={appraisalFacts}
                       demand={usedRidership}
+                      regions={regions}
+                      access={accessResult}
                       preferences={calcPreferences}
                       onPreferences={setPreferencesInTab}
                       doc={drawings.doc<AppraisalDoc>("appraisal")}

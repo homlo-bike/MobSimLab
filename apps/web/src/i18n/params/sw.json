@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "Muda ambao basi hupoteza likipunguza mwendo kwa kivuko cha pundamilia ambapo watembea kwa miguu hutangulia",
     "street.zebra_person_hold_s": "Mtu mmoja kwenye kivuko cha pundamilia hulizuia basi kwa muda gani",
     "street.mixed_traffic_signal_share": "Sehemu ya ucheleweshaji katika msongamano wa barabara kuu ambayo ni kusubiri kwenye taa",
+    "appraisal.health.count": "Faida ya afya ya kutembea hadi usafiri wa umma: 1 inahesabiwa, 0 haihesabiwi",
+    "appraisal.health.rr_walk": "Hatari linganishi ya kufa kwa sababu yoyote kwa dakika 168 za kutembea kwa wiki (HEAT)",
+    "appraisal.health.rr_cap": "Hatari linganishi ya chini kabisa ambayo kutembea kunaweza kuleta (kikomo cha faida ya afya)",
+    "appraisal.health.mortality": "Vifo kwa mwaka kwa kila mtembeaji kabla ya mradi (sababu zote, umri wote; watoto na walio zaidi ya 80 ni 0)",
+    "appraisal.health.trips_per_walker": "Safari kwa siku kwa kila mtembeaji (mbili kwa kwenda na kurudi)",
+    "appraisal.health.vsl": "Thamani ya maisha ya kitakwimu katika EU, kwa faida ya afya",
+    "appraisal.fuel_tax.duty": "Kodi ya mafuta kwa lita ambayo serikali inapoteza safari za magari zinapohama (0: haihesabiwi)",
+    "appraisal.fuel_tax.litres_per_km": "Mafuta ambayo gari hutumia kwa kilomita, kwa kodi inayopotea",
+    "appraisal.equity.count": "Uzito wa usawa kwenye faida ya watumiaji: 1 inaonyeshwa kando ya matokeo yasiyo na uzito, 0 haihesabiwi",
+    "appraisal.equity.elasticity": "Unyumbufu wa manufaa ya ziada ya kipato katika uzito wa usawa",
     "demand.transit.crowding.start_load_factor": "Ugawaji wa usafiri wa umma: kiwango cha mzigo ambapo msongamano huanza kulemea safari",
     "demand.transit.crowding.full_multiplier": "Ugawaji wa usafiri wa umma: uzito wa dakika moja garini nafasi zote zikijaa",
     "demand.transit.crowding.max_multiplier": "Ugawaji wa usafiri wa umma: uzito wa juu wa dakika moja garini lililojaa kupita kiasi",
@@ -795,6 +805,12 @@
     "boardings per route-km a day": "upandaji kwa km ya njia kwa siku",
     "boardings per vehicle a day": "upandaji kwa gari linalotoa huduma kwa siku",
     "trips/bus-hour": "safari/saa-basi",
-    "people/h": "watu/saa"
+    "people/h": "watu/saa",
+    "relative risk": "hatari linganishi",
+    "deaths per person a year": "vifo kwa mtu kwa mwaka",
+    "trips a day": "safari kwa siku",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ kwa lita (2023, PPP)",
+    "litres per car-km": "lita kwa kilomita ya gari"
   }
 }

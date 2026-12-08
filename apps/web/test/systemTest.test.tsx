@@ -325,6 +325,7 @@ describe("passenger loads from the demand model", () => {
           s2: { name: "B", boardings: 0, alightings: 10 },
         },
       },
+      zones: [],
       period_hours: { am: 2, md: 6, pm: 3, ev: 4, nt: 9 },
       uncalibrated: true,
     } as unknown as DemandResult;

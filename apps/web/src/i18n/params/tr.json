@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "Bir otobüsün, yayaların öncelikli olduğu bir yaya geçidi için yavaşlarken kaybettiği süre",
     "street.zebra_person_hold_s": "Yaya geçidindeki bir kişinin bir otobüsü ne kadar beklettiği",
     "street.mixed_traffic_signal_share": "Ana yol trafiğindeki gecikmenin trafik ışıklarında beklemeye düşen payı",
+    "appraisal.health.count": "Toplu taşımaya yürümenin sağlık faydası: 1 sayılır, 0 sayılmaz",
+    "appraisal.health.rr_walk": "Haftada 168 dakika yürüyüşte herhangi bir nedenle ölüm göreli riski (HEAT)",
+    "appraisal.health.rr_cap": "Yürümenin sağlayabileceği en düşük göreli risk (sağlık faydasının tavanı)",
+    "appraisal.health.mortality": "Projeden önce yürüyen kişi başına yıllık ölüm (tüm nedenler, tüm yaşlar; çocuklar ve 80 yaş üstü 0)",
+    "appraisal.health.trips_per_walker": "Yürüyen kişi başına günlük yolculuk (gidiş-dönüş için iki)",
+    "appraisal.health.vsl": "AB'de istatistiksel yaşam değeri, sağlık faydası için",
+    "appraisal.fuel_tax.duty": "Araba yolculukları değiştiğinde devletin kaybettiği litre başına akaryakıt vergisi (0: sayılmaz)",
+    "appraisal.fuel_tax.litres_per_km": "Bir otomobilin km başına yaktığı yakıt, kaybedilen vergi için",
+    "appraisal.equity.count": "Kullanıcı faydasına hakkaniyet ağırlıkları: 1 ağırlıksız sonuçların yanında gösterilir, 0 dahil değil",
+    "appraisal.equity.elasticity": "Hakkaniyet ağırlıklarında gelirin marjinal faydasının esnekliği",
     "demand.transit.crowding.start_load_factor": "Toplu taşıma ataması: kalabalığın yolculuğu ağırlaştırmaya başladığı doluluk oranı",
     "demand.transit.crowding.full_multiplier": "Toplu taşıma ataması: tüm yerler doluyken araçta bir dakikanın ağırlığı",
     "demand.transit.crowding.max_multiplier": "Toplu taşıma ataması: aşırı dolu araçta bir dakikanın en yüksek ağırlığı",
@@ -795,6 +805,12 @@
     "boardings per route-km a day": "günde hat-km başına biniş",
     "boardings per vehicle a day": "günde hizmetteki araç başına biniş",
     "trips/bus-hour": "yolculuk/otobüs-saat",
-    "people/h": "kişi/sa"
+    "people/h": "kişi/sa",
+    "relative risk": "göreli risk",
+    "deaths per person a year": "kişi başına yıllık ölüm",
+    "trips a day": "günlük yolculuk",
+    "US$ (2023, PPP)": "US$ (2023, SAGP)",
+    "US$ per litre (2023, PPP)": "litre başına US$ (2023, SAGP)",
+    "litres per car-km": "otomobil-km başına litre"
   }
 }

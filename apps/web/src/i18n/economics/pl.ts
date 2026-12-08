@@ -817,6 +817,72 @@ export const economicsPl = {
   "apr.bd.carbonCar": "Klimat: gazy cieplarniane zaoszczędzonych pojazdokilometrów",
   "apr.bd.carbonService": "Klimat: emisje z energii elektrycznej i paliwa nowej usługi",
   "apr.bd.carbonBuild": "Klimat: emisje z budowy linii",
+  "apr.item.health": "Zdrowie dzięki chodzeniu",
+  "apr.bd.health":
+    "Zdrowie: pasażerowie, którzy wcześniej jeździli autem, chodzą pieszo do przystanków i z nich (WHO HEAT)",
+  "apr.bd.healthOff": "Zdrowie dzięki chodzeniu: pominięte (preferencje projektu)",
+  "apr.col.health": "Zdrowie",
+  "apr.bd.fuelTax": "Utracona akcyza paliwowa od zaoszczędzonych samochodokilometrów",
+  "apr.bd.fuelTaxNote":
+    "Transfer, poza ENPV: koszt dla budżetu publicznego we wskaźniku do kosztu netto dla państwa. 0, dopóki nie wpiszesz akcyzy paliwowej.",
+  "apr.note.noWalk":
+    "Ten przebieg modelu popytu powstał, zanim ocena zaczęła liczyć dojścia do przystanków, więc korzyść zdrowotna jest pusta. Uruchom model popytu ponownie, aby ją policzyć.",
+  "apr.group.health": "Zdrowie dzięki chodzeniu i utracona akcyza paliwowa",
+  "apr.choice.health.0": "Pominięte",
+  "apr.choice.health.1": "Liczone",
+  "apr.gains.title": "Kto zyskuje",
+  "apr.gains.note":
+    "Korzyść użytkowników z obliczenia popytu według dochodu strefy, w której zaczynają się podróże (dom, przy podróżach z domu). Dochód strefy to PKB na mieszkańca regionu, który ją obejmuje, ustawiony w karcie GIS, w porównaniu z krajowym: średnia produkcji wszystkich, nie dochód gospodarstw domowych z badań.",
+  "apr.gains.national":
+    "Grupy to kwintyle dochodowe kraju (Bank Światowy): każda strefa trafia do kwintyla, którego średni dochód jest najbliższy jej własnemu.",
+  "apr.gains.area":
+    "Kwintyle dochodowe kraju nie są znane, więc grupy to piąte części ludności obszaru projektu, od najniższego dochodu.",
+  "apr.gains.none":
+    "Żadna strefa nie leży w regionie z PKB na mieszkańca. Ustaw PKB na mieszkańca dla regionów w karcie GIS, aby podzielić korzyść użytkowników według dochodu.",
+  "apr.gains.noZones":
+    "To obliczenie popytu nie dzieli korzyści użytkowników na strefy. Uruchom model popytu ponownie, aby zobaczyć, kto zyskuje.",
+  "apr.gains.lowestTwo":
+    "{share} korzyści użytkowników trafia do dwóch najniższych grup dochodowych, w których mieszka {people} ludzi.",
+  "apr.gains.col.band": "Grupa dochodowa",
+  "apr.gains.col.income": "PKB na mieszkańca wobec krajowego",
+  "apr.gains.col.people": "Udział ludzi",
+  "apr.gains.col.benefit": "Korzyść użytkowników na dzień roboczy",
+  "apr.gains.col.benefitShare": "Udział w korzyści",
+  "apr.gains.col.score": "Udział w korzyści ÷ udział ludzi",
+  "apr.gains.col.grade": "Ocena TAG",
+  "apr.gains.col.weight": "Waga sprawiedliwości",
+  "apr.gains.unknown": "Bez ustawionego dochodu",
+  "apr.gains.band.1": "Najniższa",
+  "apr.gains.band.2": "Druga",
+  "apr.gains.band.3": "Środkowa",
+  "apr.gains.band.4": "Czwarta",
+  "apr.gains.band.5": "Najwyższa",
+  "apr.gains.grade.3": "Duży korzystny",
+  "apr.gains.grade.2": "Umiarkowany korzystny",
+  "apr.gains.grade.1": "Niewielki korzystny",
+  "apr.gains.grade.0": "Neutralny",
+  "apr.gains.grade.-1": "Niewielki niekorzystny",
+  "apr.gains.grade.-2": "Umiarkowany niekorzystny",
+  "apr.gains.grade.-3": "Duży niekorzystny",
+  "apr.gains.gradeNote":
+    "Ocena TAG A4.2: udział grupy w korzyści wobec jej udziału w ludności; różnica do 5 punktów liczy się jako zgodna.",
+  "apr.gains.weighted":
+    "Z wagami sprawiedliwości (Green Book, elastyczność {e}): ENPV {weighted}, obok {enpv} bez nich. Wagi mnożą korzyść użytkowników przez {factor}; strefy bez dochodu zachowują wagę 1.",
+  "apr.group.equity": "Kto zyskuje",
+  "apr.choice.equity.0": "Pominięte",
+  "apr.choice.equity.1": "Pokazane obok wyników",
+  "apr.gains.access.title": "Dostępność w 45 minut transportem publicznym, według grupy dochodowej",
+  "apr.gains.access.note":
+    "Średni zasięg mieszkańców każdej grupy, przed → po scenariuszu, z dostępności celów w karcie GIS.",
+  "apr.gains.access.none":
+    "Uruchom “{tool}” w Strefach popytu w karcie GIS, aby dodać miejsca pracy, szkoły i szpitale osiągalne dla każdej grupy.",
+  "apr.gains.access.jobs": "Miejsca pracy",
+  "apr.gains.access.schools": "Szkoły",
+  "apr.gains.access.hospitals": "Szpitale",
+  "apr.gains.access.gaining": "Mieszkańcy, którzy docierają do większej liczby miejsc pracy",
+  "apr.perLitreUnit": "{currency} za litr",
+  "apr.healthOff": "nieużywane: korzyść zdrowotna jest pominięta",
+  "apr.mortalityFactor": "× {factor} za umieralność dorosłych w kraju względem Wielkiej Brytanii",
   "apr.col.carbon": "Klimat, netto",
   "apr.carbon.tonnes":
     "Gazy cieplarniane w okresie: {net} t CO2e zaoszczędzone netto ({car} t dzięki zaoszczędzonym pojazdokilometrom, minus {service} t emitowane przez nową usługę i {build} t przez budowę); {year} t rocznie netto w pierwszym roku eksploatacji.",

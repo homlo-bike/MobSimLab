@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "Isikhathi ibhasi elisilahlekelwayo lapho lehlisa ijubane endaweni yokuwela lapho abahamba ngezinyawo beqala khona",
     "street.zebra_person_hold_s": "Umuntu oyedwa endaweni yokuwela ulibamba isikhathi esingakanani ibhasi",
     "street.mixed_traffic_signal_share": "Ingxenye yokubambezeleka ethrafikini yomgwaqo omkhulu okungukulinda emarobhothini",
+    "appraisal.health.count": "Inzuzo yezempilo yokuhamba ngezinyawo uya ezokuthutha zomphakathi: 1 iyabalwa, 0 ayibalwa",
+    "appraisal.health.rr_walk": "Ingozi ehlobene yokufa nganoma yisiphi isizathu ngemizuzu engu-168 yokuhamba ngezinyawo ngesonto (HEAT)",
+    "appraisal.health.rr_cap": "Ingozi ehlobene ephansi kakhulu ukuhamba ngezinyawo okungayiletha (umkhawulo wenzuzo yezempilo)",
+    "appraisal.health.mortality": "Ukufa ngonyaka komuntu ngamunye ohamba ngezinyawo ngaphambi kwephrojekthi (zonke izizathu nobudala; izingane nabangaphezu kuka-80 bangu-0)",
+    "appraisal.health.trips_per_walker": "Uhambo ngosuku ngomuntu ngamunye ohamba ngezinyawo (ezimbili zokuya nokubuya)",
+    "appraisal.health.vsl": "Inani lempilo yezibalo e-EU, lenzuzo yezempilo",
+    "appraisal.fuel_tax.duty": "Intela kaphethiloli ngelitha ahulumeni ayilahlekelwayo lapho uhambo lwezimoto lushintsha (0: ayibalwa)",
+    "appraisal.fuel_tax.litres_per_km": "Uphethiloli imoto ewushisayo ngekhilomitha, ngentela elahlekile",
+    "appraisal.equity.count": "Izisindo zobulungiswa enzuzweni yabasebenzisi: 1 kuboniswa eduze kwemiphumela engenasisindo, 0 akubalwa",
+    "appraisal.equity.elasticity": "Ukuguquguquka kosizo olwengeziwe lweholo ezisindweni zobulungiswa",
     "demand.transit.crowding.start_load_factor": "Ukwabiwa kwezokuthutha zomphakathi: izinga lomthwalo lapho isixuku siqala ukusinda ohambweni",
     "demand.transit.crowding.full_multiplier": "Ukwabiwa kwezokuthutha zomphakathi: isisindo somzuzu emotweni lapho zonke izindawo zigcwele",
     "demand.transit.crowding.max_multiplier": "Ukwabiwa kwezokuthutha zomphakathi: isisindo esiphezulu somzuzu emotweni egcwele ngokweqile",
@@ -795,6 +805,12 @@
     "boardings per route-km a day": "ukugibela nge-km yomzila ngosuku",
     "boardings per vehicle a day": "ukugibela ngemoto ekusebenzeni ngosuku",
     "trips/bus-hour": "uhambo/ihora-lebhasi",
-    "people/h": "abantu/ihora"
+    "people/h": "abantu/ihora",
+    "relative risk": "ingozi ehlobene",
+    "deaths per person a year": "ukufa ngomuntu ngamunye ngonyaka",
+    "trips a day": "uhambo ngosuku",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ ngelitha (2023, PPP)",
+    "litres per car-km": "amalitha ngekhilomitha yemoto"
   }
 }

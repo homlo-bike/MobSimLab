@@ -802,6 +802,72 @@ export const economicsSw = {
   "apr.bd.carbonCar": "Tabianchi: gesi joto za gari-km zilizookolewa",
   "apr.bd.carbonService": "Tabianchi: uzalishaji wa umeme na mafuta wa huduma mpya",
   "apr.bd.carbonBuild": "Tabianchi: uzalishaji wa ujenzi wa njia",
+  "apr.item.health": "Afya kutokana na kutembea",
+  "apr.bd.health":
+    "Afya: abiria waliokuwa wakiendesha magari sasa wanatembea kwenda na kutoka vituoni (WHO HEAT)",
+  "apr.bd.healthOff": "Afya kutokana na kutembea: haihesabiwi (mapendeleo ya mradi)",
+  "apr.col.health": "Afya",
+  "apr.bd.fuelTax": "Kodi ya mafuta inayopotea kwenye kilomita za magari zilizookolewa",
+  "apr.bd.fuelTaxNote":
+    "Uhamisho, si sehemu ya ENPV: gharama kwa bajeti ya umma katika uwiano na gharama halisi kwa serikali. Ni 0 hadi uweke kodi ya mafuta.",
+  "apr.note.noWalk":
+    "Uendeshaji huu wa mahitaji ulifanywa kabla tathmini haijaanza kuhesabu kutembea hadi vituoni, kwa hiyo faida ya afya iko tupu. Endesha tena modeli ya mahitaji ili kuihesabu.",
+  "apr.group.health": "Afya kutokana na kutembea na kodi ya mafuta inayopotea",
+  "apr.choice.health.0": "Haihesabiwi",
+  "apr.choice.health.1": "Inahesabiwa",
+  "apr.gains.title": "Nani ananufaika",
+  "apr.gains.note":
+    "Faida ya watumiaji kutoka hesabu ya mahitaji kwa kipato cha eneo ambako safari zinaanzia (nyumbani, kwa safari kutoka nyumbani). Kipato cha eneo ni Pato la Taifa kwa kila mtu la mkoa unaolizunguka, lililowekwa kwenye kichupo cha GIS, likilinganishwa na la nchi: wastani wa uzalishaji wa kila mtu, si kipato cha kaya kutoka tafiti.",
+  "apr.gains.national":
+    "Makundi ni sehemu tano za kipato za nchi (Benki ya Dunia): kila eneo linaingia sehemu ambayo kipato chake cha wastani kiko karibu zaidi na chake.",
+  "apr.gains.area":
+    "Sehemu tano za kipato za nchi hazijulikani, kwa hiyo makundi ni sehemu tano za watu wa eneo la mradi, kuanzia kipato cha chini kabisa.",
+  "apr.gains.none":
+    "Hakuna eneo lililo katika mkoa wenye Pato la Taifa kwa kila mtu. Weka Pato la Taifa kwa kila mtu kwa mikoa kwenye kichupo cha GIS ili kugawa faida ya watumiaji kwa kipato.",
+  "apr.gains.noZones":
+    "Hesabu hii ya mahitaji haigawi faida ya watumiaji kwa eneo. Endesha tena modeli ya mahitaji kuona nani ananufaika.",
+  "apr.gains.lowestTwo":
+    "{share} ya faida ya watumiaji inakwenda kwa makundi mawili ya kipato cha chini kabisa, yenye {people} ya watu.",
+  "apr.gains.col.band": "Kundi la kipato",
+  "apr.gains.col.income": "Pato la Taifa kwa kila mtu ukilinganisha na la nchi",
+  "apr.gains.col.people": "Sehemu ya watu",
+  "apr.gains.col.benefit": "Faida ya watumiaji kwa siku ya kazi",
+  "apr.gains.col.benefitShare": "Sehemu ya faida",
+  "apr.gains.col.score": "Sehemu ya faida ÷ sehemu ya watu",
+  "apr.gains.col.grade": "Daraja la TAG",
+  "apr.gains.col.weight": "Uzito wa usawa",
+  "apr.gains.unknown": "Hakuna kipato kilichowekwa",
+  "apr.gains.band.1": "Chini kabisa",
+  "apr.gains.band.2": "Pili",
+  "apr.gains.band.3": "Kati",
+  "apr.gains.band.4": "Nne",
+  "apr.gains.band.5": "Juu kabisa",
+  "apr.gains.grade.3": "Manufaa makubwa",
+  "apr.gains.grade.2": "Manufaa ya wastani",
+  "apr.gains.grade.1": "Manufaa kidogo",
+  "apr.gains.grade.0": "Hakuna upande",
+  "apr.gains.grade.-1": "Hasara kidogo",
+  "apr.gains.grade.-2": "Hasara ya wastani",
+  "apr.gains.grade.-3": "Hasara kubwa",
+  "apr.gains.gradeNote":
+    "Daraja la TAG A4.2: sehemu ya kundi katika faida dhidi ya sehemu yake ya watu; tofauti hadi pointi 5 inahesabiwa kuwa sawa.",
+  "apr.gains.weighted":
+    "Pamoja na uzito wa usawa (Green Book, unyumbufu {e}): ENPV {weighted}, kando ya {enpv} bila huo. Uzito unazidisha faida ya watumiaji kwa {factor}; maeneo yasiyo na kipato yanabaki na uzito 1.",
+  "apr.group.equity": "Nani ananufaika",
+  "apr.choice.equity.0": "Haihesabiwi",
+  "apr.choice.equity.1": "Inaonyeshwa kando ya matokeo",
+  "apr.gains.access.title": "Ufikiaji ndani ya dakika 45 kwa usafiri wa umma, kwa kundi la kipato",
+  "apr.gains.access.note":
+    "Wastani wa ufikiaji wa wakazi wa kila kundi, kabla → baada ya hali, kutoka ufikiaji wa fursa kwenye kichupo cha GIS.",
+  "apr.gains.access.none":
+    "Endesha “{tool}” chini ya Maeneo ya mahitaji kwenye kichupo cha GIS ili kuongeza kazi, shule na hospitali ambazo kila kundi linafikia.",
+  "apr.gains.access.jobs": "Kazi",
+  "apr.gains.access.schools": "Shule",
+  "apr.gains.access.hospitals": "Hospitali",
+  "apr.gains.access.gaining": "Wakazi wanaofikia kazi zaidi",
+  "apr.perLitreUnit": "{currency} kwa lita",
+  "apr.healthOff": "haitumiki: faida ya afya haihesabiwi",
+  "apr.mortalityFactor": "× {factor} kwa vifo vya watu wazima nchini ukilinganisha na Uingereza",
   "apr.col.carbon": "Tabianchi, halisi",
   "apr.carbon.tonnes":
     "Gesi joto katika kipindi: tani {net} CO2e zimeokolewa, halisi (tani {car} kwa gari-km zilizookolewa, ukiondoa tani {service} zinazotolewa na huduma mpya na tani {build} za ujenzi); tani {year} halisi katika mwaka wa kwanza wa uendeshaji.",

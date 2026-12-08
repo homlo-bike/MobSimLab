@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "Tijd die een bus verliest door af te remmen voor een zebrapad waar voetgangers voorrang hebben",
     "street.zebra_person_hold_s": "Hoe lang één persoon op een zebrapad een bus ophoudt",
     "street.mixed_traffic_signal_share": "Deel van de vertraging in het verkeer van een hoofdweg dat wachten bij verkeerslichten is",
+    "appraisal.health.count": "Gezondheidsbaat van lopen naar het openbaar vervoer: 1 meegeteld, 0 niet meegeteld",
+    "appraisal.health.rr_walk": "Relatief risico om aan een willekeurige oorzaak te overlijden bij 168 minuten lopen per week (HEAT)",
+    "appraisal.health.rr_cap": "Laagste relatieve risico dat lopen kan geven (plafond van de gezondheidsbaat)",
+    "appraisal.health.mortality": "Sterfgevallen per jaar per loper vóór het project (alle oorzaken, alle leeftijden; kinderen en 80-plussers als 0)",
+    "appraisal.health.trips_per_walker": "Verplaatsingen per dag per loper (twee voor heen en terug)",
+    "appraisal.health.vsl": "Waarde van een statistisch leven in de EU, voor de gezondheidsbaat",
+    "appraisal.fuel_tax.duty": "Brandstofaccijns per liter die de overheid misloopt als autoritten overstappen (0: niet meegeteld)",
+    "appraisal.fuel_tax.litres_per_km": "Brandstof die een auto per km verbruikt, voor de gederfde accijns",
+    "appraisal.equity.count": "Verdelingsgewichten op het reizigersvoordeel: 1 naast de ongewogen resultaten getoond, 0 niet meegeteld",
+    "appraisal.equity.elasticity": "Elasticiteit van het marginale nut van inkomen in de verdelingsgewichten",
     "demand.transit.crowding.start_load_factor": "OV-toedeling: bezettingsgraad vanaf waar drukte de rit zwaarder maakt",
     "demand.transit.crowding.full_multiplier": "OV-toedeling: gewicht van een minuut aan boord als elke plaats bezet is",
     "demand.transit.crowding.max_multiplier": "OV-toedeling: hoogste gewicht van een minuut aan boord in een overvol voertuig",
@@ -795,6 +805,12 @@
     "boardings per route-km a day": "instappen per lijnkm per dag",
     "boardings per vehicle a day": "instappen per voertuig in dienst per dag",
     "trips/bus-hour": "verplaatsingen/busuur",
-    "people/h": "pers./u"
+    "people/h": "pers./u",
+    "relative risk": "relatief risico",
+    "deaths per person a year": "sterfgevallen per persoon per jaar",
+    "trips a day": "verplaatsingen per dag",
+    "US$ (2023, PPP)": "US$ (2023, KKP)",
+    "US$ per litre (2023, PPP)": "US$ per liter (2023, KKP)",
+    "litres per car-km": "liter per auto-km"
   }
 }

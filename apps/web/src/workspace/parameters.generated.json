@@ -10582,6 +10582,146 @@
    }
   },
   {
+   "id": "appraisal.health.count",
+   "label": "Health benefit of walking to public transport: 1 counted, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.rr_walk",
+   "label": "Relative risk of dying from any cause for 168 minutes of walking a week (HEAT)",
+   "group": "Appraisal",
+   "unit": "relative risk",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.83,
+     0.89,
+     0.96
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.rr_cap",
+   "label": "Lowest relative risk walking can bring (cap on the health benefit)",
+   "group": "Appraisal",
+   "unit": "relative risk",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.mortality",
+   "label": "Deaths a year per walker before the scheme (all causes, all ages, children and the over-80s counted as 0)",
+   "group": "Appraisal",
+   "unit": "deaths per person a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.0025,
+     0.0033,
+     0.0045
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.trips_per_walker",
+   "label": "Trips a day per walker (two for a return journey)",
+   "group": "Appraisal",
+   "unit": "trips a day",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     1.82,
+     2
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.vsl",
+   "label": "Value of a statistical life in the EU, for the health benefit",
+   "group": "Appraisal",
+   "unit": "US$ (2023, PPP)",
+   "kind": "number",
+   "values": {
+    "*": [
+     2700000,
+     5400000,
+     8100000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.fuel_tax.duty",
+   "label": "Fuel duty per litre the government loses when car trips switch (0: not counted)",
+   "group": "Appraisal",
+   "unit": "US$ per litre (2023, PPP)",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.fuel_tax.litres_per_km",
+   "label": "Fuel a car burns per km, for the fuel tax lost",
+   "group": "Appraisal",
+   "unit": "litres per car-km",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.05,
+     0.07,
+     0.1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.equity.count",
+   "label": "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.equity.elasticity",
+   "label": "Elasticity of marginal utility of income in the equity weights",
+   "group": "Appraisal",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     1.25,
+     1.5
+    ]
+   }
+  },
+  {
    "id": "noise.receiver_height_m",
    "label": "Receiver height above ground",
    "group": "Noise",
