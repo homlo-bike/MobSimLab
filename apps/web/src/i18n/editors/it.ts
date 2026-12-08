@@ -1808,4 +1808,66 @@ export const editorsIt = {
   "suggest.notRouted":
     "{name}: non è stato trovato un percorso completo sulle strade. Apri la linea e sposta le fermate rosse su strade che l'autobus può percorrere.",
   "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Accesso alle opportunità",
+  "acc.intro":
+    "Quanti posti di lavoro, scuole, università, ospedali e ambulatori le persone di ogni zona di domanda raggiungono con il trasporto pubblico e a piedi in 30, 45 e 60 minuti, prima e dopo le linee del progetto. I tempi sono porta a porta dal centro della zona, in media sulle partenze ogni 10 minuti dalle 07:00 alle 09:00.",
+  "acc.beforeGtfs":
+    "Prima: la rete esistente importata da GTFS ({count} feed). Dopo: le linee del progetto e la rete esistente.",
+  "acc.beforeWalk":
+    "Prima: solo a piedi, perché nessuna rete esistente è importata da GTFS. Dopo: le linee del progetto.",
+  "acc.drawFirst": "Disegna prima una linea stradale o pubblica linee ferroviarie.",
+  "acc.compute": "Calcola l'accesso",
+  "acc.computeAgain": "Calcola di nuovo",
+  "acc.step.zones": "Caricamento di abitanti, posti di lavoro e luoghi delle zone…",
+  "acc.step.before": "Tempi di viaggio prima…",
+  "acc.step.after": "Tempi di viaggio dopo…",
+  "acc.stale":
+    "Linee, zone o destinazioni sono cambiate da questo calcolo. Calcola di nuovo per aggiornarlo.",
+  "acc.what": "Destinazioni",
+  "acc.within": "Entro",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Posti di lavoro",
+  "acc.kind.schools": "Scuole",
+  "acc.kind.universities": "Università e istituti superiori",
+  "acc.kind.hospitals": "Ospedali",
+  "acc.kind.clinics": "Cliniche e medici",
+  "acc.headline": "Un residente raggiunge in media {after} {what} in {minutes} min, contro {before} prima.",
+  "acc.gaining":
+    "{people} di {total} residenti raggiungono più di prima; {newly} ne raggiungono per la prima volta.",
+  "acc.showOnMap": "Mostra sulla mappa",
+  "acc.mapShows": "La mappa mostra",
+  "acc.show.after": "Dopo",
+  "acc.show.before": "Prima",
+  "acc.show.gain": "Guadagno",
+  "acc.legend.none": "nessuno",
+  "acc.legend.noGain": "nessun guadagno",
+  "acc.selected": "{name}: {people} residenti raggiungono {after} {what} in {minutes} min ({before} prima).",
+  "acc.table": "Accesso per zona",
+  "acc.tableCaption": "{what} entro {minutes} min, guadagno maggiore per primo. Tocca una zona per andarci.",
+  "acc.col.zone": "Zona",
+  "acc.col.people": "Residenti",
+  "acc.col.before": "Prima",
+  "acc.col.after": "Dopo",
+  "acc.col.gain": "Guadagno",
+  "acc.prev": "Precedente",
+  "acc.next": "Successiva",
+  "acc.page": "Pagina {page} di {pages}",
+  "acc.note":
+    "Misura delle opportunità cumulative (Geurs e van Wee 2004). Posti di lavoro, scuole, ospedali e gli altri luoghi provengono dalle zone di domanda: i valori propri del progetto, altrimenti WorldPop e OpenStreetMap. I tratti a piedi da e verso le fermate sono linee rette per il fattore di deviazione, alla velocità a piedi del pianificatore di viaggio.",
+  "acc.note.capped":
+    "{count} riquadri di edifici e luoghi sono stati esclusi: le zone coprono un'area troppo grande.",
+  "acc.note.outside": "{count} destinazioni caricate sono fuori da ogni zona e non vengono contate.",
+  "acc.note.noCountry":
+    "La quota di occupati del paese non è stata caricata, quindi si usa una quota consueta.",
+  "acc.upload.title": "Le tue destinazioni",
+  "acc.upload.hint":
+    "Carica un file GeoJSON di punti. La categoria viene da una proprietà category, kind, type o amenity, il numero da count, jobs, capacity, weight o value (1 se assente).",
+  "acc.upload.button": "Carica destinazioni",
+  "acc.upload.replace": "Sostituisci",
+  "acc.upload.remove": "Rimuovi",
+  "acc.upload.loaded": "{name}: {count} punti ({kinds})",
+  "acc.upload.notGeoJson": "Questo non è un file GeoJSON con elementi.",
+  "acc.upload.noPoints": "Il file non contiene punti.",
+  "acc.upload.skipped":
+    "{count} elementi sono stati esclusi: senza posizione, più di 10.000 punti o più di 12 categorie.",
 } satisfies EditorMessages;
