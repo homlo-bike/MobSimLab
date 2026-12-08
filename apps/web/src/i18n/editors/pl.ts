@@ -51,6 +51,11 @@ export const editorsPl = {
   "rail.import.unreadable": "Pliku nie udało się odczytać jako GeoJSON, KML ani KMZ.",
   "rail.import.noLines": "Plik nie zawiera linii.",
   "rail.import.tooLarge": "Plik jest za duży: najwyżej 50 MB, 2000 linii i 20 000 wierzchołków.",
+  "rail.landxml.button": "Importuj LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 w UTM lub w popularnym układzie krajowym. Każda oś staje się torem z łukami, długościami krzywych przejściowych i profilem podłużnym jako stałymi wysokościami projektowymi; poziom, zasilanie i przeznaczenie pochodzą z ustawień powyżej.",
+  "rail.landxml.done":
+    "Zaimportowano z {crs}. Tory: {tracks}. Pominięte (tory stacyjne, osie bez geometrii w planie): {skipped}.",
   "rail.export.title": "Wymiana z programami inżynierskimi i BIM",
   "rail.export.landxml": "Eksportuj LandXML",
   "rail.export.ifc": "Eksportuj IFC 4.3",
@@ -257,6 +262,7 @@ export const editorsPl = {
   "rail.pointN": "Punkt {n}",
   "rail.pointLevel": "Poziom punktu",
   "rail.radiusEmpty": "Promień (puste = jak największy)",
+  "rail.transitionEmpty": "Krzywa przejściowa (puste = z prędkości i przechyłki)",
   "rail.curveRadius": "Promień łuku",
   "rail.removePoint": "Usuń punkt",
   "rail.curve": "Łuk",

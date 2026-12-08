@@ -50,6 +50,11 @@ export const editorsFa = {
   "rail.import.unreadable": "فایل به‌صورت GeoJSON، KML یا KMZ خوانده نشد.",
   "rail.import.noLines": "فایل هیچ خطی ندارد.",
   "rail.import.tooLarge": "فایل بیش از حد بزرگ است: حداکثر ۵۰ مگابایت، ۲۰۰۰ خط و ۲۰۰۰۰ نقطهٔ گوشه.",
+  "rail.landxml.button": "وارد کردن LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 در UTM یا یک سیستم ملی رایج. هر محور با قوس‌ها، طول قوس‌های انتقالی و نیم‌رخ طولی‌اش به‌صورت ارتفاع‌های طراحی ثابت یک خط می‌شود؛ تراز، برق و کاربری از تنظیمات بالا می‌آیند.",
+  "rail.landxml.done":
+    "از {crs} وارد شد. خطوط: {tracks}. کنار گذاشته (خطوط ایستگاه، محورهای بدون هندسهٔ افقی): {skipped}.",
   "rail.export.title": "تبادل با ابزارهای مهندسی عمران و BIM",
   "rail.export.landxml": "خروجی LandXML",
   "rail.export.ifc": "خروجی IFC 4.3",
@@ -210,6 +215,7 @@ export const editorsFa = {
   "rail.pointN": "نقطهٔ {n}",
   "rail.pointLevel": "تراز نقطه",
   "rail.radiusEmpty": "شعاع (خالی = بزرگ‌ترین ممکن)",
+  "rail.transitionEmpty": "قوس انتقال (خالی = از سرعت و دور)",
   "rail.curveRadius": "شعاع قوس",
   "rail.removePoint": "حذف نقطه",
   "rail.curve": "قوس",

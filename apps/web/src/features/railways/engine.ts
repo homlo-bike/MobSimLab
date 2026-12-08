@@ -121,6 +121,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
     networkCheck: (lines) => JSON.parse(d().network_check(JSON.stringify(lines))),
     exportAlignments: (format, project, fileName, stamp) =>
       d().export_alignments(format, project, fileName, stamp),
+    readLandXml: (xml, origin) => JSON.parse(wasm.RailDesigner.read_landxml(xml, JSON.stringify(origin))),
     publishLines: (lines, serviceId, options) =>
       JSON.parse(
         c.publishLines(JSON.stringify(lines), serviceId, options ? JSON.stringify(options) : undefined),

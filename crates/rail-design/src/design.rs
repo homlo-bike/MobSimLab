@@ -1827,6 +1827,7 @@ mod tests {
             storage_role: None,
             renews_existing: false,
             single: Vec::new(),
+            design_profile: None,
         }
     }
 
@@ -1840,12 +1841,14 @@ mod tests {
                 x: 100.0,
                 y: 0.0,
                 radius_m: None,
+                transition_m: None,
                 level: None,
             },
             Pi {
                 x: 120.0,
                 y: 100.0,
                 radius_m: None,
+                transition_m: None,
                 level: None,
             },
         ];
@@ -1961,6 +1964,7 @@ mod tests {
             x,
             y,
             radius_m: None,
+            transition_m: None,
             level: None,
         };
         let stacked = |points: Vec<Pi>| {
@@ -1998,6 +2002,7 @@ mod tests {
                 x: 2000.0,
                 y: 400.0,
                 radius_m: Some(radius),
+                transition_m: None,
                 level: None,
             }];
             net.tracks.push(t);
@@ -2162,6 +2167,7 @@ mod tests {
             x: 300.0,
             y: 0.0,
             radius_m: Some(100.0),
+            transition_m: None,
             level: None,
         }];
         net.tracks.push(t);
@@ -2212,6 +2218,7 @@ mod tests {
             x: 300.0,
             y: 0.0,
             radius_m: Some(300.0),
+            transition_m: None,
             level: None,
         }];
         net.tracks.push(t);
@@ -2370,6 +2377,7 @@ mod tests {
             x: via.0,
             y: via.1,
             radius_m: None,
+            transition_m: None,
             level: None,
         }];
         net.tracks.push(b);

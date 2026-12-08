@@ -727,6 +727,22 @@ export function DepotEditor({
                     {t("depot.chargers")}
                   </label>
                 </div>
+                <label className="mt-1 flex flex-wrap items-center gap-2">
+                  <span>{t("depot.ends")}</span>
+                  <select
+                    className="rounded border border-slate-300 bg-white px-1"
+                    value={lane.dead_end ?? ""}
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      const dead_end = v === "back_in" || v === "back_out" ? v : undefined;
+                      setLanes((ls) => ls.map((x) => (x.id === lane.id ? { ...x, dead_end } : x)));
+                    }}
+                  >
+                    <option value="">{t("depot.driveThrough")}</option>
+                    <option value="back_in">{t("depot.backIn")}</option>
+                    <option value="back_out">{t("depot.backOut")}</option>
+                  </select>
+                </label>
                 {tool.kind === "move" || tool.kind === "copy" ? null : (
                   <div className="mt-1 flex flex-wrap gap-2">
                     <button type="button" className="btn min-h-10" onClick={() => setTool({ kind: "move" })}>

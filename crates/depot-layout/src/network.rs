@@ -2,14 +2,14 @@
 //! (07-simulation §6: aisles as lanes, slots as parking areas) and so the planner learns which lanes cannot
 //! be reached from an entrance or left to an exit.
 //!
-//! Aisles are one-way, lanes are one-way drive-through, and drives join the gates and the aisle ends in
+//! Aisles are one-way, lanes are one-way drive-through or two-way dead ends (#292), and drives join the gates and the aisle ends in
 //! straight lines through open yard space (inside the outline, clear of parked vehicles). Only the drives
 //! on the shortest routes between the gates and the lanes are kept.
 
 use crate::geom::{
     bbox, boxes_near, contains, dist_point_segment, dist_segments, segments_meet, V2,
 };
-use crate::model::{GateKind, LonLat, Proj};
+use crate::model::{DeadEnd, GateKind, LonLat, Proj};
 use serde::Serialize;
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
@@ -17,7 +17,8 @@ use std::collections::BinaryHeap;
 /// A node of the depot network.
 #[derive(Debug, Clone, Serialize)]
 pub struct Node {
-    /// Stable within one report: `gate:<id>`, `aisle:<id>:<n>` or `yard:<n>`.
+    /// Stable within one report: `gate:<id>`, `aisle:<id>:<n>`, `yard:<n>`, or `lane:<id>` at the closed
+    /// end of a dead-end lane.
     pub id: String,
     /// Where it is.
     pub lonlat: LonLat,
@@ -54,8 +55,32 @@ pub struct Network {
     pub edges: Vec<Edge>,
 }
 
-/// A lane for the network: id, entry, exit, aisle index in, aisle index out.
-pub type NetLane = (String, V2, V2, Option<usize>, Option<usize>);
+/// A lane for the network.
+#[derive(Debug, Clone)]
+pub struct NetLane {
+    /// Lane id.
+    pub id: String,
+    /// Middle of the entry end.
+    pub entry: V2,
+    /// Middle of the exit end.
+    pub exit: V2,
+    /// Aisle index it is entered from (a dead-end lane: the aisle at its open end).
+    pub aisle_in: Option<usize>,
+    /// Aisle index it is left into (a dead-end lane: the aisle at its open end).
+    pub aisle_out: Option<usize>,
+    /// Closed at one end (#292).
+    pub dead_end: Option<DeadEnd>,
+}
+
+impl NetLane {
+    /// Purpose: the open end of a dead-end lane, and its closed end.
+    fn dead_ends(&self) -> Option<(V2, V2)> {
+        match self.dead_end? {
+            DeadEnd::BackIn => Some((self.exit, self.entry)),
+            DeadEnd::BackOut => Some((self.entry, self.exit)),
+        }
+    }
+}
 
 /// Inputs in local metres.
 pub struct NetInput<'a> {
@@ -297,14 +322,19 @@ pub fn build(inp: &NetInput) -> (Network, Vec<Reach>) {
         if t1 < 1.0 {
             stops.push((t1, None));
         }
-        for (li, (_, entry, exit, ain, aout)) in inp.lanes.iter().enumerate() {
-            if *ain == Some(ai) {
+        for (li, l) in inp.lanes.iter().enumerate() {
+            // A dead-end lane is entered and left at its open end.
+            let (entry, exit) = match l.dead_ends() {
+                Some((open, _)) => (open, open),
+                None => (l.entry, l.exit),
+            };
+            if l.aisle_in == Some(ai) {
                 stops.push((
                     (entry.sub(*a).dot(d) / len2).clamp(0.0, 1.0),
                     Some((li, true)),
                 ));
             }
-            if *aout == Some(ai) {
+            if l.aisle_out == Some(ai) {
                 stops.push((
                     (exit.sub(*a).dot(d) / len2).clamp(0.0, 1.0),
                     Some((li, false)),
@@ -366,10 +396,28 @@ pub fn build(inp: &NetInput) -> (Network, Vec<Reach>) {
             terminals.push(l);
         }
     }
-    // Lanes: one-way from the junction on their entry aisle to the one on their exit aisle.
-    for (li, (lid, entry, exit, _, _)) in inp.lanes.iter().enumerate() {
+    // Lanes: one-way from the junction on their entry aisle to the one on their exit aisle; a dead-end
+    // lane two-way from the junction at its open end to its closed end.
+    for (li, l) in inp.lanes.iter().enumerate() {
+        if let (Some((open, closed)), Some(a)) = (l.dead_ends(), lane_in[li]) {
+            let end = add_node(&mut pts, &mut ids, closed, format!("lane:{}", l.id));
+            let shape = vec![pts[a], open, closed];
+            add_edge(
+                &pts,
+                &ids,
+                &mut cand,
+                &mut arcs,
+                a,
+                end,
+                "lane",
+                false,
+                shape,
+                Some(l.id.clone()),
+            );
+            continue;
+        }
         if let (Some(a), Some(b)) = (lane_in[li], lane_out[li]) {
-            let shape = vec![pts[a], *entry, *exit, pts[b]];
+            let shape = vec![pts[a], l.entry, l.exit, pts[b]];
             add_edge(
                 &pts,
                 &ids,
@@ -380,7 +428,7 @@ pub fn build(inp: &NetInput) -> (Network, Vec<Reach>) {
                 "lane",
                 true,
                 shape,
-                Some(lid.clone()),
+                Some(l.id.clone()),
             );
         }
     }
@@ -435,7 +483,7 @@ pub fn build(inp: &NetInput) -> (Network, Vec<Reach>) {
         }
     };
     let mut reach = Vec::new();
-    for (li, (lid, ..)) in inp.lanes.iter().enumerate() {
+    for (li, NetLane { id: lid, .. }) in inp.lanes.iter().enumerate() {
         let a = lane_in[li];
         let b = lane_out[li];
         let in_m = a.map(|a| din[a]).filter(|d| d.is_finite());

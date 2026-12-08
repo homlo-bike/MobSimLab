@@ -29,6 +29,7 @@ fn track(id: u32, start: Anchor, end: Anchor, points: Vec<Pi>, ntracks: u8) -> T
         storage_role: None,
         renews_existing: false,
         single: Vec::new(),
+        design_profile: None,
     }
 }
 
@@ -37,6 +38,7 @@ fn pi(x: f64, y: f64, r: Option<f64>) -> Pi {
         x,
         y,
         radius_m: r,
+        transition_m: None,
         level: None,
     }
 }
@@ -262,4 +264,193 @@ fn guids_are_22_characters_and_differ() {
     assert_eq!(a.len(), 22);
     assert_ne!(a, b);
     assert!(matches!(a.as_bytes()[0], b'0'..=b'3'));
+}
+
+/// Purpose: a track of the design from an imported alignment, as the web app adds it.
+fn from_import(id: u32, t: &landxml_read::ImportedTrack) -> Track {
+    let mut tr = track(
+        id,
+        free(t.start[0], t.start[1]),
+        free(t.end[0], t.end[1]),
+        t.points
+            .iter()
+            .map(|p| Pi {
+                x: p.x,
+                y: p.y,
+                radius_m: Some(p.radius_m),
+                transition_m: Some(p.transition_m),
+                level: None,
+            })
+            .collect(),
+        t.tracks.unwrap_or(1),
+    );
+    tr.name = t.name.clone();
+    tr.design_profile = t.design_profile.clone();
+    tr
+}
+
+#[test]
+fn landxml_exported_here_imports_as_the_same_tracks() {
+    let net = network();
+    let dz = on_slope(&net);
+    let ex = collect(&dz);
+    let grid = Grid::for_origin(ex.origin);
+    let x = landxml::write(&ex, &grid, "Test", "2026-12-08", "10:00:00");
+    let imp = landxml_read::read(&x, Some(net.origin)).unwrap();
+    assert_eq!(imp.crs, "EPSG:32633");
+    // The station track is left out; the two drawn tracks come back.
+    assert_eq!(
+        imp.skipped,
+        ex.alignments.iter().filter(|a| a.station_track).count()
+    );
+    assert_eq!(imp.tracks.len(), 2);
+    let t3 = imp.tracks.iter().find(|t| t.name == "Line 3").unwrap();
+    assert_eq!(t3.tracks, Some(1));
+    assert!(
+        (t3.start[0] + 500.0).abs() < 0.01 && (t3.start[1] + 800.0).abs() < 0.01,
+        "{:?}",
+        t3.start
+    );
+    assert_eq!(t3.points.len(), 1);
+    let p = &t3.points[0];
+    assert!(
+        (p.x + 1500.0).abs() < 0.01 && (p.y + 1600.0).abs() < 0.01,
+        "{p:?}"
+    );
+    let g3 = dz.track(3).unwrap();
+    assert!((p.radius_m - g3.curves[0].radius).abs() < 0.01, "{p:?}");
+    assert!(
+        (p.transition_m - g3.curves[0].transition).abs() < 0.01,
+        "{p:?}"
+    );
+    let t2 = imp.tracks.iter().find(|t| t.name == "Line 2").unwrap();
+    assert_eq!(t2.tracks, Some(2));
+    assert_eq!(t2.points.len(), 2);
+    assert!((t2.points[1].radius_m - 1500.0).abs() < 0.01);
+
+    // Built again from the import, the tracks have the same curves and heights.
+    let mut again = Network::new(RailMode::RegionalRail, net.origin);
+    again.tracks = imp
+        .tracks
+        .iter()
+        .enumerate()
+        .map(|(i, t)| from_import(10 + i as u32, t))
+        .collect();
+    let dz2 = crate::design::build_with_terrain(
+        &again,
+        None,
+        &[],
+        &[],
+        &BTreeMap::new(),
+        &Terrain::new(),
+    );
+    let g = dz2
+        .tracks
+        .iter()
+        .find(|g| dz2.doc_track(g.id).unwrap().name == "Line 3")
+        .unwrap();
+    assert!(
+        (g.length - g3.length).abs() < 0.05,
+        "{} vs {}",
+        g.length,
+        g3.length
+    );
+    assert!((g.curves[0].transition - g3.curves[0].transition).abs() < 0.01);
+    let (h0, h1) = (&dz.heights.tracks[&3], &dz2.heights.tracks[&g.id]);
+    for s in [100.0, g3.length / 2.0, g3.length - 100.0] {
+        assert!(
+            (h0.rail_at(s) - h1.rail_at(s)).abs() < 0.3,
+            "{s}: {} vs {}",
+            h0.rail_at(s),
+            h1.rail_at(s)
+        );
+    }
+}
+
+#[test]
+fn landxml_in_a_national_grid_imports_in_place() {
+    // A straight, a curve with spirals, a straight, in DHDN / Gauss-Krüger zone 4 (EPSG 31468), feet.
+    let gk = grids::MapGrid::from_epsg(31468).unwrap();
+    let o = gk.to_grid([11.58, 48.14]);
+    let ft = 0.3048;
+    let p = |e: f64, n: f64| format!("{:.4} {:.4}", (o[1] + n) / ft, (o[0] + e) / ft);
+    // Turning left by 90° round a 300 m arc with 60 m spirals: built from the clothoid.
+    let (r, ls) = (300.0, 60.0);
+    let (cx, cy) = clothoid(ls, r, ls);
+    let th = ls / (2.0 * r);
+    let shift = cy - r * (1.0 - th.cos());
+    let t = (r + shift) * (std::f64::consts::FRAC_PI_4).tan() + cx - r * th.sin();
+    // PI at (1000, 0); the curve starts t before it and ends t after it, heading north.
+    let ts = 1000.0 - t;
+    let sc = (ts + cx, cy);
+    let cs = (1000.0 - cy, t - cx);
+    let st = (1000.0, t);
+    let centre = (sc.0 - r * th.sin(), sc.1 + r * th.cos());
+    let x = format!(
+        r#"<?xml version="1.0"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2">
+  <Units><Imperial linearUnit="USSurveyFoot" areaUnit="squareFoot" volumeUnit="cubicYard"/></Units>
+  <CoordinateSystem name="DHDN / 3-degree Gauss-Kruger zone 4" epsgCode="31468"/>
+  <Alignments>
+    <Alignment name="Branch" length="0" staStart="0">
+      <CoordGeom>
+        <Line><Start>{a}</Start><End>{b}</End></Line>
+        <Spiral length="{l}" radiusStart="INF" radiusEnd="{rr}" rot="ccw" spiType="clothoid"><Start>{b}</Start><End>{c}</End></Spiral>
+        <Curve rot="ccw" radius="{rr}"><Start>{c}</Start><Center>{m}</Center><End>{d}</End></Curve>
+        <Spiral length="{l}" radiusStart="{rr}" radiusEnd="INF" rot="ccw" spiType="clothoid"><Start>{d}</Start><End>{e}</End></Spiral>
+        <Line><Start>{e}</Start><End>{f}</End></Line>
+      </CoordGeom>
+    </Alignment>
+  </Alignments>
+</LandXML>"#,
+        a = p(0.0, 0.0),
+        b = p(ts, 0.0),
+        c = p(sc.0, sc.1),
+        m = p(centre.0, centre.1),
+        d = p(cs.0, cs.1),
+        e = p(st.0, st.1),
+        f = p(1000.0, 1000.0),
+        l = ls / ft,
+        rr = r / ft,
+    );
+    let imp = landxml_read::read(&x, None).unwrap();
+    assert_eq!(imp.crs, "EPSG:31468");
+    let t = &imp.tracks[0];
+    assert_eq!(t.name, "Branch");
+    assert_eq!(t.points.len(), 1);
+    let pi = &t.points[0];
+    // Gauss-Krüger zone 4 has scale 1 on 12° E; at 11.58° E it is 1.0000013: well under a centimetre here.
+    assert!((pi.radius_m - r).abs() < 0.01, "{pi:?}");
+    assert!((pi.transition_m - ls).abs() < 0.01, "{pi:?}");
+    // The PI sits 1 km east of the start, the end 1 km north of the PI, in true metres on the ground.
+    let d = |a: [f64; 2], b: [f64; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
+    assert!(
+        (d(t.start, [pi.x, pi.y]) - 1000.0).abs() < 0.05,
+        "{} {} {:?} {:?}",
+        d(t.start, [pi.x, pi.y]),
+        d([pi.x, pi.y], t.end),
+        t,
+        imp.origin
+    );
+    assert!((d([pi.x, pi.y], t.end) - 1000.0).abs() < 0.05);
+    // The origin is in the middle of the file, where 11.58° E 48.14° N is near.
+    assert!(
+        (imp.origin[0] - 11.585).abs() < 0.02 && (imp.origin[1] - 48.144).abs() < 0.02,
+        "{:?}",
+        imp.origin
+    );
+}
+
+#[test]
+fn landxml_without_a_known_grid_says_why() {
+    let no = landxml_read::read(r#"<LandXML><Alignments/></LandXML>"#, None).unwrap_err();
+    assert_eq!(no.key, "rail.landxml.no_crs");
+    let unknown = landxml_read::read(
+        r#"<LandXML><CoordinateSystem epsgCode="5514"/><Alignments/></LandXML>"#,
+        None,
+    )
+    .unwrap_err();
+    assert_eq!(unknown.key, "rail.landxml.crs_unsupported");
+    let not = landxml_read::read("<kml/>", None).unwrap_err();
+    assert_eq!(not.key, "rail.landxml.not_landxml");
 }

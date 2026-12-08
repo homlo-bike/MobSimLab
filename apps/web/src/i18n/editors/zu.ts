@@ -52,6 +52,11 @@ export const editorsZu = {
   "rail.import.noLines": "Ifayela alinayo imigqa.",
   "rail.import.tooLarge":
     "Ifayela likhulu kakhulu: okungenani kube ngu-50 MB, imigqa engu-2,000 namaphoyinti ekhona angu-20,000.",
+  "rail.landxml.button": "Ngenisa i-LandXML…",
+  "rail.landxml.hint":
+    "I-LandXML 1.2 nge-UTM noma igridi kazwelonke evamile. Umzila ngamunye uba yithrekhi enamajika awo, ubude bamajika okushintsha kanye nephrofayela eqondile njengokuphakama kwedizayini okungaguquki; izinga, ugesi nokusetshenziswa kuvela kuzilungiselelo ezingenhla.",
+  "rail.landxml.done":
+    "Kungeniswe kusuka ku-{crs}. Amathrekhi: {tracks}. Okushiyiwe (amathrekhi esiteshi, imizila engenayo ijometri evundlile): {skipped}.",
   "rail.export.title": "Ukushintshana namathuluzi obunjiniyela bezakhiwo ne-BIM",
   "rail.export.landxml": "Thumela i-LandXML",
   "rail.export.ifc": "Thumela i-IFC 4.3",
@@ -231,6 +236,7 @@ export const editorsZu = {
   "rail.pointN": "Iphoyinti {n}",
   "rail.pointLevel": "Izinga lephoyinti",
   "rail.radiusEmpty": "Irediyasi (akulutho = enkulu kunazo zonke efanelekayo)",
+  "rail.transitionEmpty": "Ijika lokushintsha (lingenalutho = ngejubane nokutshekisa)",
   "rail.curveRadius": "Irediyasi yejika",
   "rail.removePoint": "Susa iphoyinti",
   "rail.curve": "Ijika",

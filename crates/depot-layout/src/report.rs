@@ -3,11 +3,11 @@
 //! the whole outline several times.
 
 use crate::capacity::{assign, Capacity};
-use crate::check::{drive_in, drive_out, near, AisleGeo, Around, Fail, LaneGeo};
+use crate::check::{back_in, back_out, drive_in, drive_out, near, AisleGeo, Around, Fail, LaneGeo};
 use crate::geom::{centroid, clean_ring, dist_point_segment, V2};
 use crate::layout::{design_vehicle, parked, Issue};
-use crate::model::{heading_rad, DepotInput, Layout, LonLat, Proj, ZoneKind};
-use crate::network::{build, NetInput, Network, Reach};
+use crate::model::{heading_rad, DeadEnd, DepotInput, Layout, LonLat, Proj, ZoneKind};
+use crate::network::{build, NetInput, NetLane, Network, Reach};
 use crate::sweep::Path;
 use crate::vehicle::{body, Body, VehicleSpec};
 use engine_msg::{msg, Msg};
@@ -55,13 +55,16 @@ pub struct Prepared {
     pub lanes: Vec<LaneGeo>,
     /// Aisles.
     pub aisles: Vec<AisleGeo>,
-    /// Per lane: aisle index in and out.
+    /// Per lane: aisle index in and out (a dead-end lane's open aisle for both).
     pub lane_aisles: Vec<(Option<usize>, Option<usize>)>,
+    /// Per lane: closed at one end (#292).
+    pub lane_dead: Vec<Option<DeadEnd>>,
     /// Per lane: the vehicle checked and its body.
     pub lane_vehicle: Vec<(VehicleSpec, Body)>,
 }
 
-/// Purpose: the layout in local metres. Lanes without a saved aisle take the nearest aisle at each end.
+/// Purpose: the layout in local metres. Lanes without a saved aisle take the nearest aisle at each end;
+/// a dead-end lane only at its open end.
 pub fn prepare(input: &DepotInput, layout: &Layout) -> Prepared {
     let proj = Proj::around(&input.boundary);
     let boundary = clean_ring(
@@ -84,6 +87,7 @@ pub fn prepare(input: &DepotInput, layout: &Layout) -> Prepared {
     let mut lanes = Vec::new();
     let mut lane_aisles = Vec::new();
     let mut lane_vehicle = Vec::new();
+    let mut lane_dead = Vec::new();
     for l in &layout.lanes {
         let zone = input.zones.iter().find(|z| z.id == l.zone);
         let v = design_vehicle(zone, &input.vehicles, &input.fleet);
@@ -115,7 +119,18 @@ pub fn prepare(input: &DepotInput, layout: &Layout) -> Prepared {
                 .min_by(|x, y| x.1.total_cmp(&y.1))
                 .map(|(i, ..)| i)
         };
-        lane_aisles.push((find(&l.aisle_in, entry), find(&l.aisle_out, exit)));
+        lane_aisles.push(match l.dead_end {
+            None => (find(&l.aisle_in, entry), find(&l.aisle_out, exit)),
+            Some(DeadEnd::BackIn) => {
+                let a = find(&l.aisle_out, exit);
+                (a, a)
+            }
+            Some(DeadEnd::BackOut) => {
+                let a = find(&l.aisle_in, entry);
+                (a, a)
+            }
+        });
+        lane_dead.push(l.dead_end);
         lanes.push(LaneGeo {
             entry,
             exit,
@@ -130,12 +145,20 @@ pub fn prepare(input: &DepotInput, layout: &Layout) -> Prepared {
         lanes,
         aisles,
         lane_aisles,
+        lane_dead,
         lane_vehicle,
     }
 }
 
-fn why(f: Fail, into: bool) -> Msg {
+/// Purpose: why a lane cannot be driven into (`into`) or out of; `reverse` for a move that backs.
+fn why(f: Fail, into: bool, reverse: bool) -> Msg {
     match (f, into) {
+        (Fail::NoRoom, true) if reverse => msg!("depot.lane.no_room_back_in"),
+        (Fail::NoRoom, false) if reverse => msg!("depot.lane.no_room_back_out"),
+        (Fail::Obstacle, true) if reverse => msg!("depot.lane.obstacle_back_in"),
+        (Fail::Obstacle, false) if reverse => msg!("depot.lane.obstacle_back_out"),
+        (Fail::Outside, true) if reverse => msg!("depot.lane.outside_back_in"),
+        (Fail::Outside, false) if reverse => msg!("depot.lane.outside_back_out"),
         (Fail::NoAisle, true) => msg!("depot.lane.no_aisle_entry"),
         (Fail::NoAisle, false) => msg!("depot.lane.no_aisle_exit"),
         (Fail::TooSharp, _) => msg!("depot.lane.too_sharp"),
@@ -148,7 +171,8 @@ fn why(f: Fail, into: bool) -> Msg {
     }
 }
 
-/// Purpose: the swept-path manoeuvres of one lane: (in, out).
+/// Purpose: the swept-path manoeuvres of one lane: (in, out). A dead-end lane's reverse move is swept
+/// as the forward drive through the same poses ([`back_in`], [`back_out`]).
 pub fn manoeuvres(
     p: &Prepared,
     i: usize,
@@ -161,48 +185,23 @@ pub fn manoeuvres(
     };
     let b = &p.lane_vehicle[i].1;
     let (ain, aout) = p.lane_aisles[i];
+    let (lane, dead) = (&p.lanes[i], p.lane_dead[i]);
     let rin = match ain {
-        Some(a) => drive_in(b, &p.lanes[i], &p.aisles[a], &around),
+        Some(a) if dead == Some(DeadEnd::BackIn) => back_in(b, lane, &p.aisles[a], &around),
+        Some(a) => drive_in(b, lane, &p.aisles[a], &around),
         None => Err(Fail::NoAisle),
     };
     let rout = match aout {
-        Some(a) => drive_out(b, &p.lanes[i], &p.aisles[a], &around),
+        Some(a) if dead == Some(DeadEnd::BackOut) => back_out(b, lane, &p.aisles[a], &around),
+        Some(a) => drive_out(b, lane, &p.aisles[a], &around),
         None => Err(Fail::NoAisle),
     };
     (rin, rout)
 }
 
-/// Purpose: all checks of a depot with its current layout.
-pub fn analyse(input: &DepotInput) -> Report {
-    let layout = input.layout.clone().unwrap_or_default();
-    let mut issues: Vec<Issue> = Vec::new();
-    if input.boundary.len() < 3 {
-        issues.push(Issue::new("error", None, msg!("depot.outline_first")));
-    }
-    let p = prepare(input, &layout);
+/// Purpose: the driving network of a layout from the gates, and which lanes it reaches.
+pub fn drives(input: &DepotInput, layout: &Layout, p: &Prepared) -> (Network, Vec<Reach>) {
     let clearance = input.rules.swept_clearance_m;
-    let mut lanes = Vec::new();
-    for (i, l) in layout.lanes.iter().enumerate() {
-        let (rin, rout) = manoeuvres(&p, i, clearance);
-        let message_msg = match (&rin, &rout) {
-            (Err(f), _) => Some(why(*f, true)),
-            (_, Err(f)) => Some(why(*f, false)),
-            _ => None,
-        };
-        let message = message_msg.as_ref().map(Msg::english);
-        if let Some(m) = &message_msg {
-            issues.push(Issue::new("error", Some(&l.id), m.clone()));
-        }
-        lanes.push(LaneCheck {
-            lane: l.id.clone(),
-            vehicle: p.lane_vehicle[i].0.key.clone(),
-            entry_ok: rin.is_ok(),
-            exit_ok: rout.is_ok(),
-            message,
-            message_msg,
-        });
-    }
-    // Driving network from the gates.
     let widest = input
         .vehicles
         .iter()
@@ -246,7 +245,14 @@ pub fn analyse(input: &DepotInput) -> Report {
             .iter()
             .zip(&p.lanes)
             .zip(&p.lane_aisles)
-            .map(|((l, g), (ai, ao))| (l.id.clone(), g.entry, g.exit, *ai, *ao))
+            .map(|((l, g), (ai, ao))| NetLane {
+                id: l.id.clone(),
+                entry: g.entry,
+                exit: g.exit,
+                aisle_in: *ai,
+                aisle_out: *ao,
+                dead_end: l.dead_end,
+            })
             .collect(),
         parked: p
             .lanes
@@ -258,6 +264,45 @@ pub fn analyse(input: &DepotInput) -> Report {
         perimeter_inset: input.rules.aisle_width_m / 2.0,
     };
     let (network, reach) = build(&net_in);
+    (network, reach)
+}
+
+/// Purpose: all checks of a depot with its current layout.
+pub fn analyse(input: &DepotInput) -> Report {
+    let layout = input.layout.clone().unwrap_or_default();
+    let mut issues: Vec<Issue> = Vec::new();
+    if input.boundary.len() < 3 {
+        issues.push(Issue::new("error", None, msg!("depot.outline_first")));
+    }
+    let p = prepare(input, &layout);
+    let clearance = input.rules.swept_clearance_m;
+    let mut lanes = Vec::new();
+    for (i, l) in layout.lanes.iter().enumerate() {
+        let (rin, rout) = manoeuvres(&p, i, clearance);
+        let dead = p.lane_dead[i];
+        let message_msg = match (&rin, &rout) {
+            // A dead-end lane has an aisle at its open end only.
+            (Err(Fail::NoAisle), _) if dead == Some(DeadEnd::BackIn) => {
+                Some(why(Fail::NoAisle, false, false))
+            }
+            (Err(f), _) => Some(why(*f, true, dead == Some(DeadEnd::BackIn))),
+            (_, Err(f)) => Some(why(*f, false, dead == Some(DeadEnd::BackOut))),
+            _ => None,
+        };
+        let message = message_msg.as_ref().map(Msg::english);
+        if let Some(m) = &message_msg {
+            issues.push(Issue::new("error", Some(&l.id), m.clone()));
+        }
+        lanes.push(LaneCheck {
+            lane: l.id.clone(),
+            vehicle: p.lane_vehicle[i].0.key.clone(),
+            entry_ok: rin.is_ok(),
+            exit_ok: rout.is_ok(),
+            message,
+            message_msg,
+        });
+    }
+    let (network, reach) = drives(input, &layout, &p);
     if !input.gates.iter().any(|g| g.kind.enters()) {
         issues.push(Issue::new("error", None, msg!("depot.no_entrance")));
     }
@@ -317,6 +362,12 @@ pub fn envelope(input: &DepotInput, lane_id: &str) -> Vec<Vec<LonLat>> {
     let (rin, rout) = manoeuvres(&p, i, input.rules.swept_clearance_m);
     let b = &p.lane_vehicle[i].1;
     let mut out = Vec::new();
+    // A dead-end lane's two moves pass the same poses: draw them once.
+    let rout = if p.lane_dead[i].is_some() {
+        Err(Fail::NoAisle)
+    } else {
+        rout
+    };
     for mut path in [rin.ok(), rout.ok()].into_iter().flatten() {
         // Draw until the vehicle is straight again, not the whole run along the aisle.
         let keep = (path.arc_to + 30).min(path.pts.len());

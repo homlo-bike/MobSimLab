@@ -51,6 +51,11 @@ export const editorsIt = {
   "rail.import.unreadable": "Non è stato possibile leggere il file come GeoJSON, KML o KMZ.",
   "rail.import.noLines": "Il file non contiene linee.",
   "rail.import.tooLarge": "Il file è troppo grande: al massimo 50 MB, 2.000 linee e 20.000 vertici.",
+  "rail.landxml.button": "Importa LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 in UTM o in un sistema nazionale comune. Ogni tracciato diventa un binario con le sue curve, le lunghezze delle clotoidi e il profilo longitudinale come quote di progetto fisse; livello, alimentazione e uso vengono dalle impostazioni sopra.",
+  "rail.landxml.done":
+    "Importato da {crs}. Binari: {tracks}. Esclusi (binari di stazione, tracciati senza planimetria): {skipped}.",
   "rail.export.title": "Scambio con strumenti di ingegneria civile e BIM",
   "rail.export.landxml": "Esporta LandXML",
   "rail.export.ifc": "Esporta IFC 4.3",
@@ -228,6 +233,7 @@ export const editorsIt = {
   "rail.pointN": "Punto {n}",
   "rail.pointLevel": "Livello del punto",
   "rail.radiusEmpty": "Raggio (vuoto = il più ampio possibile)",
+  "rail.transitionEmpty": "Raccordo progressivo (vuoto = da velocità e sopraelevazione)",
   "rail.curveRadius": "Raggio di curva",
   "rail.removePoint": "Rimuovi punto",
   "rail.curve": "Curva",

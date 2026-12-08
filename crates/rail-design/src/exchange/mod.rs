@@ -9,8 +9,10 @@
 //! from the rail heights the terrain gave ([`crate::terrain`]); without terrain there is none.
 
 pub mod crs;
+pub mod grids;
 pub mod ifc;
 pub mod landxml;
+pub mod landxml_read;
 
 use crate::alignment::TrackGeo;
 use crate::design::Design;

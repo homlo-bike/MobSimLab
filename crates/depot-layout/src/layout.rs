@@ -3,17 +3,19 @@
 //! heuristic. Lane lengths come from the vehicle the zone is sized for; aisle widths from that vehicle's
 //! swept path. Lanes whose swept path fails in the final layout are dropped.
 
-use crate::check::{drive_in, drive_out, near, AisleGeo, Around, LaneGeo};
+use crate::check::{back_in, back_out, drive_in, drive_out, near, AisleGeo, Around, LaneGeo};
 use crate::geom::{
     bbox, boxes_near, clean_ring, contains, inside_margin, line_span, rect, ring_distance, V2,
 };
 use crate::model::{
-    bearing_deg, heading_rad, Aisle, DepotInput, FleetGroup, Lane, Layout, Proj, Rules, Slot, Zone,
-    ZoneKind,
+    bearing_deg, heading_rad, Aisle, DeadEnd, DepotInput, FleetGroup, Lane, Layout, Proj, Rules,
+    Slot, Zone, ZoneKind,
 };
+use crate::report::{drives, prepare};
 use crate::vehicle::{body, Body, VehicleSpec};
 use engine_msg::{msg, Msg};
 use serde::Serialize;
+use std::collections::{HashMap, HashSet};
 
 /// A message about the layout.
 #[derive(Debug, Clone, Serialize, PartialEq)]
@@ -268,6 +270,19 @@ struct Placed {
     exit: V2,
     /// Index of the aisle strip it is entered from (the next one is its exit aisle).
     strip: i64,
+    /// Closed at the end where no aisle fits (#292); None: an aisle at both ends.
+    dead: Option<DeadEnd>,
+}
+
+impl Placed {
+    /// Purpose: the aisle strips in front of its open ends.
+    fn strips(&self) -> Vec<i64> {
+        match self.dead {
+            None => vec![self.strip, self.strip + 1],
+            Some(DeadEnd::BackOut) => vec![self.strip],
+            Some(DeadEnd::BackIn) => vec![self.strip + 1],
+        }
+    }
 }
 
 /// Purpose: lay one pattern into a zone in a frame turned by `alpha`, with offsets.
@@ -315,19 +330,27 @@ fn place(
                     (a.0.min(q.x), a.1.max(q.x))
                 });
             let next = band + p.depth;
-            let aprons = [
+            let apron_in = [
                 V2::new(ul, aisle_lo),
                 V2::new(uh, aisle_lo),
                 V2::new(ul, band),
                 V2::new(uh, band),
+            ];
+            let apron_out = [
                 V2::new(ul, next),
                 V2::new(uh, next),
                 V2::new(ul, next + p.aisle),
                 V2::new(uh, next + p.aisle),
             ];
-            if outline_l.iter().all(|q| contains(&local, *q))
-                && aprons.iter().all(|q| contains(&local, *q))
-            {
+            let open_in = apron_in.iter().all(|q| contains(&local, *q));
+            let open_out = apron_out.iter().all(|q| contains(&local, *q));
+            // Where no aisle fits behind a lane, it is closed there and vehicles reverse (#292).
+            let dead = match (open_in, open_out) {
+                (true, false) => Some(DeadEnd::BackOut),
+                (false, true) => Some(DeadEnd::BackIn),
+                _ => None,
+            };
+            if outline_l.iter().all(|q| contains(&local, *q)) && (open_in || open_out) {
                 let outline: Vec<V2> = outline_l.iter().map(|q| from_frame(*q)).collect();
                 let ob = bbox(&outline);
                 if inside_margin(&outline, boundary) >= clearance.min(0.05)
@@ -340,6 +363,7 @@ fn place(
                         entry: from_frame(entry_l),
                         exit: from_frame(exit_l),
                         strip,
+                        dead,
                     });
                 }
             }
@@ -440,6 +464,9 @@ pub fn generate(input: &DepotInput) -> Generated {
     let mut aisles_xy: Vec<AisleGeo> = Vec::new();
     let mut lane_aisles: Vec<(usize, usize)> = Vec::new();
     let mut lanes_xy: Vec<LaneGeo> = Vec::new();
+    let mut lane_dead: Vec<Option<DeadEnd>> = Vec::new();
+    // Dead-end lanes by zone, band and open end, for keeping them only where they leave the drives open.
+    let mut dead_group: HashMap<String, (String, i64, bool)> = HashMap::new();
     for zone in input.zones.iter().filter(|z| z.kind.has_slots()) {
         let ring = clean_ring(&zone.ring.iter().map(|p| proj.xy(*p)).collect::<Vec<_>>());
         if ring.len() < 3 {
@@ -511,21 +538,25 @@ pub fn generate(input: &DepotInput) -> Generated {
         }
         // Aisles: one per strip that has lanes, across the whole zone.
         let ax = V2::dir(alpha);
-        let mut strips: Vec<i64> = placed.iter().flat_map(|l| [l.strip, l.strip + 1]).collect();
+        let mut strips: Vec<i64> = placed.iter().flat_map(Placed::strips).collect();
         strips.sort_unstable();
         strips.dedup();
         let mut strip_aisle = std::collections::HashMap::new();
         for s in strips {
             // A point on the strip's centreline: in front of a lane that uses it.
-            let Some(at) = placed.iter().find_map(|l| {
-                if l.strip == s {
-                    Some(project_on_strip(l.entry, ax, &p, true))
-                } else if l.strip + 1 == s {
-                    Some(project_on_strip(l.exit, ax, &p, false))
-                } else {
-                    None
-                }
-            }) else {
+            let Some(at) = placed
+                .iter()
+                .filter(|l| l.strips().contains(&s))
+                .find_map(|l| {
+                    if l.strip == s {
+                        Some(project_on_strip(l.entry, ax, &p, true))
+                    } else if l.strip + 1 == s {
+                        Some(project_on_strip(l.exit, ax, &p, false))
+                    } else {
+                        None
+                    }
+                })
+            else {
                 continue;
             };
             let (t0, t1) = line_span(&ring, at, ax, 0.0).unwrap_or((-p.pitch, p.pitch));
@@ -570,8 +601,22 @@ pub fn generate(input: &DepotInput) -> Generated {
                     }
                 })
                 .collect();
-            let ain = strip_aisle[&l.strip];
-            let aout = strip_aisle[&(l.strip + 1)];
+            // A dead-end lane has its open end's aisle for both moves.
+            let ain = strip_aisle.get(&l.strip).copied();
+            let aout = strip_aisle.get(&(l.strip + 1)).copied();
+            let (ain, aout) = match l.dead {
+                None => (ain, aout),
+                Some(DeadEnd::BackOut) => (ain, ain),
+                Some(DeadEnd::BackIn) => (aout, aout),
+            };
+            let (Some(ain), Some(aout)) = (ain, aout) else {
+                continue;
+            };
+            let (save_in, save_out) = match l.dead {
+                None => (Some(ain), Some(aout)),
+                Some(DeadEnd::BackOut) => (Some(ain), None),
+                Some(DeadEnd::BackIn) => (None, Some(aout)),
+            };
             layout.lanes.push(Lane {
                 id,
                 zone: zone.id.clone(),
@@ -579,14 +624,24 @@ pub fn generate(input: &DepotInput) -> Generated {
                 entry: proj.ll(l.entry),
                 exit: proj.ll(l.exit),
                 width_m: round2(p.lane_w),
-                aisle_in: Some(layout.aisles[ain].id.clone()),
-                aisle_out: Some(layout.aisles[aout].id.clone()),
+                aisle_in: save_in.map(|a| layout.aisles[a].id.clone()),
+                aisle_out: save_out.map(|a| layout.aisles[a].id.clone()),
                 slots,
+                dead_end: l.dead,
             });
             let g = lane_geo(l.entry, l.exit, &p, &v);
             taken.push(g.outline());
             lanes_xy.push(g);
             lane_aisles.push((ain, aout));
+            lane_dead.push(l.dead);
+            if let Some(d) = l.dead {
+                let id = layout
+                    .lanes
+                    .last()
+                    .map(|x| x.id.clone())
+                    .unwrap_or_default();
+                dead_group.insert(id, (zone.id.clone(), l.strip, d == DeadEnd::BackIn));
+            }
             meta.push((p, v.clone(), b.clone()));
         }
     }
@@ -600,8 +655,21 @@ pub fn generate(input: &DepotInput) -> Generated {
             clearance: rules.swept_clearance_m,
         };
         let (ain, aout) = lane_aisles[i];
-        let ri = drive_in(b, &lanes_xy[i], &aisles_xy[ain], &around);
-        let ro = drive_out(b, &lanes_xy[i], &aisles_xy[aout], &around);
+        let (lane, ai, ao) = (&lanes_xy[i], &aisles_xy[ain], &aisles_xy[aout]);
+        let (ri, ro) = match lane_dead[i] {
+            None => (
+                drive_in(b, lane, ai, &around),
+                drive_out(b, lane, ao, &around),
+            ),
+            Some(DeadEnd::BackIn) => (
+                back_in(b, lane, ai, &around),
+                drive_out(b, lane, ao, &around),
+            ),
+            Some(DeadEnd::BackOut) => (
+                drive_in(b, lane, ai, &around),
+                back_out(b, lane, ao, &around),
+            ),
+        };
         if ri.is_err() || ro.is_err() {
             keep[i] = false;
         }
@@ -620,6 +688,7 @@ pub fn generate(input: &DepotInput) -> Generated {
     }
     let mut k = keep.iter();
     layout.lanes.retain(|_| *k.next().unwrap_or(&true));
+    keep_reachable_dead_ends(input, &mut layout, &dead_group);
     // Aisles no lane uses any more go too.
     let used: std::collections::HashSet<String> = layout
         .lanes
@@ -632,6 +701,73 @@ pub fn generate(input: &DepotInput) -> Generated {
         issues.push(Issue::new("warning", None, msg!("depot.draw_zone")));
     }
     Generated { layout, issues }
+}
+
+/// Purpose: keep the auto layout's dead-end lanes (#292) only where they block no drive: a band of them
+/// along a fence can close the way between the gates and the other lanes. Bands are added one at a time
+/// and kept when every lane reached before is still reached; of a kept band, only the lanes reached stay.
+/// Without both an entrance and an exit nothing can be judged, and all are kept.
+fn keep_reachable_dead_ends(
+    input: &DepotInput,
+    layout: &mut Layout,
+    group: &HashMap<String, (String, i64, bool)>,
+) {
+    let gates =
+        input.gates.iter().any(|g| g.kind.enters()) && input.gates.iter().any(|g| g.kind.leaves());
+    if !gates || group.is_empty() {
+        return;
+    }
+    let reached = |lanes: &HashSet<String>| -> HashSet<String> {
+        let trial = Layout {
+            lanes: layout
+                .lanes
+                .iter()
+                .filter(|l| lanes.contains(&l.id))
+                .cloned()
+                .collect(),
+            ..layout.clone()
+        };
+        let p = prepare(input, &trial);
+        drives(input, &trial, &p)
+            .1
+            .into_iter()
+            .filter(|r| r.from_entrance && r.to_exit)
+            .map(|r| r.lane)
+            .collect()
+    };
+    let mut kept: HashSet<String> = layout
+        .lanes
+        .iter()
+        .filter(|l| !group.contains_key(&l.id))
+        .map(|l| l.id.clone())
+        .collect();
+    let mut ok = reached(&kept);
+    let mut bands: Vec<&(String, i64, bool)> = Vec::new();
+    for l in &layout.lanes {
+        if let Some(g) = group.get(&l.id) {
+            if !bands.contains(&g) {
+                bands.push(g);
+            }
+        }
+    }
+    for band in bands {
+        let mine: Vec<&String> = layout
+            .lanes
+            .iter()
+            .filter(|l| group.get(&l.id) == Some(band))
+            .map(|l| &l.id)
+            .collect();
+        let mut trial = kept.clone();
+        trial.extend(mine.iter().map(|id| (*id).clone()));
+        let now = reached(&trial);
+        if ok.is_subset(&now) {
+            for id in mine.into_iter().filter(|id| now.contains(*id)) {
+                kept.insert(id.clone());
+            }
+            ok = now.intersection(&kept).cloned().collect();
+        }
+    }
+    layout.lanes.retain(|l| kept.contains(&l.id));
 }
 
 /// Purpose: the point on an aisle strip's centreline in front of a lane end.

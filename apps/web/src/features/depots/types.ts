@@ -40,7 +40,10 @@ export interface Slot {
   charger: boolean;
 }
 
-/** A drive-through lane: in at `entry`, out at `exit`; slots from the exit end. */
+/**
+ * A lane of slots: parked vehicles face from `entry` to `exit`; slots from the exit end. Drive-through: in at `entry`,
+ * out at `exit`. Dead end (#292): open at one end only, where vehicles reverse.
+ */
 export interface Lane {
   id: string;
   zone: string;
@@ -51,6 +54,11 @@ export interface Lane {
   aisle_in: string | null;
   aisle_out: string | null;
   slots: Slot[];
+  /**
+   * Closed at one end (#292): "back_in" is open at the exit (vehicles back in from `aisle_out` and drive out),
+   * "back_out" at the entry (vehicles drive in from `aisle_in` and back out); absent = drive-through.
+   */
+  dead_end?: "back_in" | "back_out" | null;
 }
 
 export interface Aisle {

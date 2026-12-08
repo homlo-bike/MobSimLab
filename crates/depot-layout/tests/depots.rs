@@ -366,3 +366,82 @@ fn a_zone_for_coaches_gets_its_own_slots() {
         longest("park")
     );
 }
+
+/// A zone with room for one aisle only (#292): its lanes are closed where no aisle fits behind them, the
+/// reverse move at the open end passes the swept-path check, and the network drives in and out there.
+#[test]
+fn lanes_without_room_for_an_aisle_behind_are_dead_ends() {
+    use depot_layout::layout::{min_aisle, pattern};
+    use depot_layout::model::DeadEnd;
+    use depot_layout::vehicle::body;
+    let p = Proj::around(&[ORIGIN]);
+    let rules = Rules::default();
+    let v = &vehicles()[1];
+    let aisle = min_aisle(v, &body(v, rules.turning_circle_m), 90.0, 1, &rules).unwrap();
+    let pat = pattern(v, 90.0, 1, aisle, &rules);
+    let h = pat.depth + aisle + 2.0;
+    let mut z = zone(
+        "edge",
+        ZoneKind::Parking,
+        ring(
+            &p,
+            &[(10., 10.), (170., 10.), (170., 10. + h), (10., 10. + h)],
+        ),
+        90.0,
+        Some("d18"),
+    );
+    z.vehicles_per_lane = Some(1);
+    z.heading_deg = Some(90.0);
+    let mut d = depot(
+        &[(0., 0.), (200., 0.), (200., h + 60.), (0., h + 60.)],
+        &[
+            (200., 20., GateKind::Entrance),
+            (200., h + 40., GateKind::Exit),
+        ],
+        vec![z],
+        fleet(4, 0),
+    );
+    let g = generate(&d);
+    assert!(!g.layout.lanes.is_empty(), "{:?}", g.issues);
+    assert!(
+        g.layout.lanes.iter().all(|l| l.dead_end.is_some()),
+        "{:?}",
+        g.layout
+            .lanes
+            .iter()
+            .map(|l| l.dead_end)
+            .collect::<Vec<_>>()
+    );
+    for l in &g.layout.lanes {
+        match l.dead_end {
+            Some(DeadEnd::BackIn) => assert!(l.aisle_in.is_none() && l.aisle_out.is_some()),
+            Some(DeadEnd::BackOut) => assert!(l.aisle_in.is_some() && l.aisle_out.is_none()),
+            None => unreachable!(),
+        }
+    }
+    assert_eq!(g.layout.aisles.len(), 1);
+    check(d.clone(), 4);
+    d.layout = Some(g.layout.clone());
+    let r = analyse(&d);
+    let lane_edges: Vec<_> = r
+        .network
+        .edges
+        .iter()
+        .filter(|e| e.kind == "lane")
+        .collect();
+    assert_eq!(lane_edges.len(), g.layout.lanes.len());
+    assert!(lane_edges
+        .iter()
+        .all(|e| !e.one_way && e.to.starts_with("lane:")));
+    // The same lanes as drive-through have no aisle behind them.
+    let mut through = g.layout.clone();
+    for l in &mut through.lanes {
+        l.dead_end = None;
+    }
+    d.layout = Some(through);
+    let r = analyse(&d);
+    assert!(r.lanes.iter().all(|l| l
+        .message_msg
+        .as_ref()
+        .is_some_and(|m| m.key.starts_with("depot.lane.no_aisle"))));
+}

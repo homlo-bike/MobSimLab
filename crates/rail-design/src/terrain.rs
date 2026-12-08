@@ -379,7 +379,8 @@ fn parents(dz: &Design, id: u32) -> Vec<u32> {
 /// Purpose: give every station and track its heights from the terrain and check the gradients.
 /// Side effects: sets `dz.heights` and adds findings to `dz.issues`. Does nothing without terrain.
 pub fn profiles(dz: &mut Design, terrain: &Terrain) {
-    if terrain.is_empty() {
+    let designed = dz.network.tracks.iter().any(|t| t.design_profile.is_some());
+    if terrain.is_empty() && !designed {
         return;
     }
     let mut h = Heights::default();
@@ -581,6 +582,10 @@ fn track_profile(
     let p = dz.track_params(id);
     let s = stations_along(g.length);
     let raw: Vec<Option<f64>> = s.iter().map(|x| ground(at_s(&g.centre, *x).p)).collect();
+    // An imported design keeps its own rail top (#291), with or without the ground under it.
+    if let Some(dp) = t.design_profile.as_ref().filter(|d| !d.pvis.is_empty()) {
+        return Some(design_profile(dp, g, p, id, s, raw, issues));
+    }
     let filled = fill(&s, &raw)?;
     let sm = smooth(&s, &filled, p.terrain_smoothing_window_m);
     let mut rail: Vec<f64> = s
@@ -718,6 +723,61 @@ fn track_profile(
     })
 }
 
+/// Purpose: the profile of a track whose rail top an imported design fixes: the design's heights along
+/// the fitted track (its chainages stretched onto the track's length), with the ground where there is
+/// some for the earthworks and street-level findings. Grades above the mode's maximum are reported.
+fn design_profile(
+    dp: &crate::model::DesignProfile,
+    g: &TrackGeo,
+    p: &crate::params::ModeParams,
+    id: u32,
+    s: Vec<f64>,
+    raw: Vec<Option<f64>>,
+    issues: &mut Vec<Issue>,
+) -> Profile {
+    let k = if dp.length_m > 0.0 && g.length > 0.0 {
+        dp.length_m / g.length
+    } else {
+        1.0
+    };
+    let rail: Vec<f64> = s.iter().map(|x| dp.height_at(x * k)).collect();
+    let sm = match fill(&s, &raw) {
+        Some(f) => smooth(&s, &f, p.terrain_smoothing_window_m),
+        None => rail.clone(),
+    };
+    let grade: Vec<f64> = s
+        .windows(2)
+        .zip(rail.windows(2))
+        .map(|(a, b)| 1000.0 * (b[1] - b[0]) / (a[1] - a[0]).max(1e-9))
+        .collect();
+    let limit = p.max_gradient_permille + GRADIENT_TOLERANCE_PERMILLE;
+    if let Some((i, gw)) = grade
+        .iter()
+        .enumerate()
+        .max_by(|a, b| a.1.abs().total_cmp(&b.1.abs()))
+        .filter(|(_, gw)| gw.abs() > limit)
+    {
+        issues.push(Issue::warning(
+            crate::issue::Msg::new("rail.terrain.design_steep")
+                .arg("gradient", format!("{:.1} ‰", gw.abs()))
+                .arg("at", format!("{:.2}", s[i] / 1000.0))
+                .arg("max", format!("{:.1} ‰", p.max_gradient_permille)),
+            Some(at_s(&g.centre, (s[i] + s[i + 1]) / 2.0).p),
+            id,
+        ));
+    }
+    if raw.iter().any(|z| z.is_some()) {
+        earthworks(g, id, &s, &rail, &sm, p, issues);
+    }
+    Profile {
+        s,
+        ground: raw,
+        ground_smooth: sm,
+        rail,
+        grade_permille: grade,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -729,6 +789,38 @@ mod tests {
             .map(|[lon, _]| Some(base + k * (lon - x as f64 * TILE_DEG)))
             .collect();
         t.add_tile(x, y, &h).unwrap();
+    }
+
+    #[test]
+    fn a_design_profile_rounds_its_grade_changes() {
+        use crate::model::{DesignProfile, DesignPvi};
+        let dp = DesignProfile {
+            length_m: 1000.0,
+            pvis: vec![
+                DesignPvi {
+                    s_m: 0.0,
+                    z_m: 100.0,
+                    curve_m: 0.0,
+                },
+                DesignPvi {
+                    s_m: 500.0,
+                    z_m: 110.0,
+                    curve_m: 200.0,
+                },
+                DesignPvi {
+                    s_m: 1000.0,
+                    z_m: 110.0,
+                    curve_m: 0.0,
+                },
+            ],
+        };
+        assert!((dp.height_at(200.0) - 104.0).abs() < 1e-9);
+        assert!((dp.height_at(800.0) - 110.0).abs() < 1e-9);
+        // Mid curve: the PVI less a quarter of the grade change times an eighth of the length.
+        assert!((dp.height_at(500.0) - (110.0 - 0.02 * 200.0 / 8.0)).abs() < 1e-9);
+        // Tangent at both ends of the curve.
+        assert!((dp.height_at(400.0) - 108.0).abs() < 1e-9);
+        assert!((dp.height_at(600.0) - 110.0).abs() < 1e-9);
     }
 
     #[test]

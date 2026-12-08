@@ -113,8 +113,9 @@ pub struct Slot {
     pub charger: bool,
 }
 
-/// A drive-through lane of slots one behind the other: vehicles come in at `entry` and leave at `exit`
-/// (first in, first out). Slots are listed from the exit end.
+/// A lane of slots one behind the other. Parked vehicles face from `entry` to `exit`. A drive-through
+/// lane is entered at `entry` and left at `exit` (first in, first out); a dead-end lane (`dead_end`) is
+/// open at one end only and vehicles reverse there (#292). Slots are listed from the exit end.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Lane {
     /// Stable id.
@@ -137,6 +138,20 @@ pub struct Lane {
     pub aisle_out: Option<String>,
     /// The slots, exit end first.
     pub slots: Vec<Slot>,
+    /// Closed at one end, with the move that reverses (#292); None: drive-through.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dead_end: Option<DeadEnd>,
+}
+
+/// How vehicles use a lane that is closed at one end (#292).
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum DeadEnd {
+    /// Open at the exit end: vehicles back in from the aisle there (`aisle_out`) and drive out forwards.
+    BackIn,
+    /// Open at the entry end: vehicles drive in forwards from the aisle there (`aisle_in`) and back out
+    /// into it.
+    BackOut,
 }
 
 /// A one-way aisle along the lane ends; vehicles drive from the first to the last point.

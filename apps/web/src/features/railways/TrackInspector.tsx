@@ -275,6 +275,22 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
               className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
             />
           </Row>
+          <Row label={tr("rail.transitionEmpty")}>
+            <input
+              type="number"
+              aria-label={tr("rail.transition")}
+              value={pi.transition_m ?? ""}
+              min={0}
+              onChange={(e) => {
+                const v = e.target.value === "" ? null : Math.max(0, Number(e.target.value));
+                set((x) => ({
+                  ...x,
+                  points: x.points.map((q, i) => (i === sel.pi ? { ...q, transition_m: v } : q)),
+                }));
+              }}
+              className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
+            />
+          </Row>
           <button
             type="button"
             className="rounded border border-red-300 px-2 py-1 text-red-700"

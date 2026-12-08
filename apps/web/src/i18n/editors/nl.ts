@@ -51,6 +51,11 @@ export const editorsNl = {
   "rail.import.unreadable": "Het bestand kon niet als GeoJSON, KML of KMZ worden gelezen.",
   "rail.import.noLines": "Het bestand bevat geen lijnen.",
   "rail.import.tooLarge": "Het bestand is te groot: hoogstens 50 MB, 2.000 lijnen en 20.000 hoekpunten.",
+  "rail.landxml.button": "LandXML importeren…",
+  "rail.landxml.hint":
+    "LandXML 1.2 in UTM of een gangbaar nationaal stelsel. Elk alignement wordt een spoor met zijn bogen, overgangsbooglengtes en lengteprofiel als vaste ontwerphoogten; niveau, stroom en gebruik komen uit de instellingen hierboven.",
+  "rail.landxml.done":
+    "Geïmporteerd uit {crs}. Sporen: {tracks}. Weggelaten (stationssporen, alignementen zonder horizontale geometrie): {skipped}.",
   "rail.export.title": "Uitwisselen met civiele en BIM-software",
   "rail.export.landxml": "LandXML exporteren",
   "rail.export.ifc": "IFC 4.3 exporteren",
@@ -227,6 +232,7 @@ export const editorsNl = {
   "rail.pointN": "Punt {n}",
   "rail.pointLevel": "Niveau van het punt",
   "rail.radiusEmpty": "Boogstraal (leeg = grootste die past)",
+  "rail.transitionEmpty": "Overgangsboog (leeg = uit snelheid en verkanting)",
   "rail.curveRadius": "Boogstraal",
   "rail.removePoint": "Punt verwijderen",
   "rail.curve": "Boog",

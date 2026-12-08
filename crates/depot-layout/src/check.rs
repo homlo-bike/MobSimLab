@@ -253,3 +253,29 @@ pub fn near(lanes: &[LaneGeo], skip: usize, reach: f64) -> Vec<&[V2]> {
         .flat_map(|(_, l)| l.parked.iter().map(|r| r.as_slice()))
         .collect()
 }
+
+/// Purpose: the path of a vehicle backing into a dead-end lane (#292): it drives along the aisle past
+/// the lane and reverses in, to stand facing the open end. The poses are those of driving forwards out
+/// of the lane into the aisle the way it was driven, so that path is swept.
+/// Output: the forward path (from the lane into the aisle), or why there is none.
+pub fn back_in(
+    body: &Body,
+    lane: &LaneGeo,
+    aisle: &AisleGeo,
+    around: &Around,
+) -> Result<Path, Fail> {
+    drive_out(body, lane, aisle, around)
+}
+
+/// Purpose: the path of a vehicle backing out of a dead-end lane (#292) into the aisle at its open end,
+/// to drive on along the aisle. The poses are those of driving forwards from the aisle into the lane,
+/// so that path is swept.
+/// Output: the forward path (from the aisle into the lane), or why there is none.
+pub fn back_out(
+    body: &Body,
+    lane: &LaneGeo,
+    aisle: &AisleGeo,
+    around: &Around,
+) -> Result<Path, Fail> {
+    drive_in(body, lane, aisle, around)
+}
