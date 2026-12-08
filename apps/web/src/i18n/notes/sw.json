@@ -347,7 +347,10 @@
     "cdd1449a": "mapendekezo ya njia",
     "292f4b43": "uigaji wa barabara: vivuko vyenye kipaumbele",
     "d44bd526": "mpangaji wa safari: egesha na usafiri",
-    "352f88c9": "mpangaji wa safari: baiskeli na usafiri"
+    "352f88c9": "mpangaji wa safari: baiskeli na usafiri",
+    "645d7843": "tathmini: faida ya afya",
+    "02807b7f": "tathmini: kodi ya mafuta inayopotea",
+    "26f0b2fe": "tathmini: nani ananufaika"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1252,6 +1255,16 @@
     "47d931eb": "TCQSM sura ya 6: kupanda kupitia mlango wa mbele huku ukimlipa dereva au kuthibitisha tiketi huchukua takriban s 3–4.5 kwa kila abiria, kulingana na njia ya kulipa. Uigaji wa barabara huitumia kwa njia za barabara zinazokusanya nauli ndani ya gari.",
     "6be53286": "Kasi moja kwenye kila barabara iliyo wazi kwa magari, makutano na msongamano yakijumuishwa: karibu km 20/saa katikati ya mji yenye shughuli nyingi, km 30/saa kwenye mitaa ya mjini, km 45/saa kwenye barabara kuu za kutoka mjini.",
     "b17a559e": "Kutafuta nafasi, kuegesha na kutembea hadi jukwaa: dakika chache kwenye maegesho madogo kando ya kituo, kumi au zaidi kwenye makubwa.",
-    "97771411": "Watumiaji wengi wa egesha na usafiri huendesha kilomita chache hadi karibu km 10 hadi kituoni; wachache huenda mbali zaidi kituo cha karibu kikiwa na maegesho."
+    "97771411": "Watumiaji wengi wa egesha na usafiri huendesha kilomita chache hadi karibu km 10 hadi kituoni; wachache huenda mbali zaidi kituo cha karibu kikiwa na maegesho.",
+    "0a61b81b": "Abiria waliokuwa wakiendesha magari sasa wanatembea kwenda na kutoka vituoni; kutembea mara kwa mara hupunguza hatari ya kufa mapema. Kipengele cha TAG A4.1 (sehemu ya 3) na mbinu ya WHO HEAT huhesabu hii kama faida ya miradi ya usafiri. Ni chaguo lako — hubaki thabiti katika uendeshaji wa Monte Carlo.",
+    "708c1f24": "HEAT inachukua matokeo ya kutembea ya uchambuzi-meta wa Kelly na wenzake (2014): dakika 168 za kutembea kwa wiki hupunguza hatari ya kufa kwa sababu yoyote kwa 11 % (hatari linganishi 0.89, muda wa kuaminika wa 95 % kutoka 0.83 hadi 0.96), na upunguzaji huongezeka kulingana na dakika. TAG A4.1 (3.2.11) hutumia utafiti huo huo. Takwimu ni kama zinavyonukuliwa sana; makala yenyewe haikuweza kusomwa.",
+    "ddd643fd": "TAG A4.1 (3.2.11) huweka kikomo cha faida ya kutembea kwenye hatari linganishi ya 0.70, kufuata HEAT, ili kutembea kwa muda mrefu kusihesabiwe zaidi ya ushahidi unavyounga mkono. Hutumika kwa mtembeaji wa wastani.",
+    "2c00f19c": "Jedwali 3.4 la TAG A4.1 linatoa viwango vya vifo vya Uingereza kwa umri na jinsia (GBD 2015) na jedwali 3.1 linaonyesha nani anafanya safari za kutembea. Kupima viwango vya umri wa miaka 20 hadi 80 kwa safari hizo, na kuhesabu safari za walio chini ya 20 na zaidi ya 80 bila faida (HEAT huhesabu kutembea kwa watu wazima wa miaka 20 hadi 74), kunatoa vifo 0.0033 kwa mwaka kwa kila mtembeaji. Tathmini hukirekebisha kwa vifo vya watu wazima nchini (Benki ya Dunia, uwezekano wa kufa kati ya miaka 15 na 60) ukilinganisha na Uingereza. Chini na juu: abiria wadogo zaidi au wazee zaidi.",
+    "78762836": "TAG A4.1 (3.2.7) hudhani kwamba 90 % ya safari za kutembea ni sehemu ya safari ya kwenda na kurudi, hivyo safari 100 hufanywa na watu 45 + 10 = 55, safari 1.82 kila mmoja. Safari chache kwa mtu hugawa kutembea kule kule kwa watu wengi zaidi, kila mmoja mbali zaidi na kikomo.",
+    "ea59db24": "Kitabu cha gharama za nje za usafiri (2019, kiambatisho A) hutumia thamani ya OECD (2012) kwa EU27: US$ milioni 3.6 kwa bei za 2005, kiwango cha milioni 1.8 hadi 5.4, ambayo HEAT pia hutumia. Imepandishwa hadi 2023 kwa kipunguza-bei cha Pato la Taifa la Marekani (116.1 ÷ 77.4). Tathmini huihamisha kwa nchi ya mradi kwa unyumbufu wa mapato wa gharama ya ajali; thamani yako mwenyewe huchukua nafasi ya zote mbili.",
+    "fb0130d6": "Hakuna chanzo huria kinachotoa kodi ya mafuta ya kila nchi, kwa hiyo ni 0 hadi uweke kodi ya nchi yako kwa lita. Ni uhamisho, si hasara kwa jamii: haibadilishi ENPV, na huhesabiwa kama gharama kwa bajeti ya umma katika uwiano wa faida kwa gharama halisi kwa serikali.",
+    "3b9e5ce2": "Gari la wastani hutoa kilo 0.167 za CO2e kwa kilomita kwenye ekzosi (DESNZ 2024) na lita moja ya petroli au dizeli takriban kilo 2.1 hadi 2.5, hivyo takriban lita 0.07 kwa kilomita. Magari ya zamani na barabara zenye msongamano hutumia zaidi.",
+    "eede947a": "Kiasi kilekile cha pesa kina thamani zaidi kwa kaya maskini zaidi. Green Book inaruhusu kupima faida kwa kipato cha wanaozipata, na inataka matokeo yenye uzito yaonyeshwe kando ya yasiyo na uzito, kamwe si badala yake. Imezimwa kwa chaguo-msingi; ni uamuzi wako — haibadiliki katika hesabu ya Monte Carlo.",
+    "86649419": "Green Book (2026) inapima faida ya kundi kwa (kipato cha kati cha nchi ÷ cha kundi) kwa kipeo 1.25. Mapitio yake ya kiwango cha punguzo yanapendekeza 1.25: maoni ya wataalamu yako karibu na 1 na ushahidi wa kitakwimu wa Uingereza karibu na 1.5, ambavyo ni thamani ya chini na ya juu."
   }
 }

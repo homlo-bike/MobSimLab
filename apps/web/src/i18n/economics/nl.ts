@@ -804,6 +804,72 @@ export const economicsNl = {
   "apr.bd.carbonCar": "Klimaat: broeikasgassen van de uitgespaarde voertuig-km",
   "apr.bd.carbonService": "Klimaat: uitstoot van de elektriciteit en brandstof van de nieuwe dienst",
   "apr.bd.carbonBuild": "Klimaat: uitstoot van de aanleg van de lijn",
+  "apr.item.health": "Gezondheid door lopen",
+  "apr.bd.health": "Gezondheid: reizigers die vroeger autoreden lopen naar en van de haltes (WHO HEAT)",
+  "apr.bd.healthOff": "Gezondheid door lopen: niet meegeteld (projectvoorkeuren)",
+  "apr.col.health": "Gezondheid",
+  "apr.bd.fuelTax": "Gederfde brandstofaccijns op de bespaarde auto-km",
+  "apr.bd.fuelTaxNote":
+    "Een overdracht, niet in de ENCW: een kost voor de overheidsbegroting in de verhouding tot de nettokosten voor de overheid. 0 totdat u de brandstofaccijns invult.",
+  "apr.note.noWalk":
+    "Deze vraagberekening is ouder dan het meetellen van lopen naar de haltes, dus de gezondheidsbaat is leeg. Draai het vraagmodel opnieuw om het mee te tellen.",
+  "apr.group.health": "Gezondheid door lopen en gederfde brandstofaccijns",
+  "apr.choice.health.0": "Niet meegeteld",
+  "apr.choice.health.1": "Meegeteld",
+  "apr.gains.title": "Wie wint er",
+  "apr.gains.note":
+    "Het reizigersvoordeel van de vraagberekening naar het inkomen van de zone waar de verplaatsingen beginnen (de woning, bij verplaatsingen van huis). Het inkomen van een zone is het bbp per inwoner van de regio eromheen, ingesteld op het GIS-tabblad, ten opzichte van dat van het land: een gemiddelde van ieders productie, geen huishoudinkomen uit enquêtes.",
+  "apr.gains.national":
+    "De groepen zijn de inkomensvijfden van het land (Wereldbank): elke zone gaat naar het vijfde waarvan het gemiddelde inkomen het dichtst bij het hare ligt.",
+  "apr.gains.area":
+    "De inkomensvijfden van het land zijn niet bekend, dus de groepen zijn vijfden van de bevolking van het projectgebied, laagste inkomen eerst.",
+  "apr.gains.none":
+    "Geen enkele zone ligt in een regio met een bbp per inwoner. Stel op het GIS-tabblad het bbp per inwoner van regio's in om het reizigersvoordeel naar inkomen te verdelen.",
+  "apr.gains.noZones":
+    "Deze vraagberekening verdeelt het reizigersvoordeel niet per zone. Draai het vraagmodel opnieuw om te zien wie er wint.",
+  "apr.gains.lowestTwo":
+    "{share} van het reizigersvoordeel gaat naar de twee laagste inkomensgroepen, waar {people} van de mensen woont.",
+  "apr.gains.col.band": "Inkomensgroep",
+  "apr.gains.col.income": "Bbp per inwoner ten opzichte van dat van het land",
+  "apr.gains.col.people": "Aandeel van de mensen",
+  "apr.gains.col.benefit": "Reizigersvoordeel per werkdag",
+  "apr.gains.col.benefitShare": "Aandeel van het voordeel",
+  "apr.gains.col.score": "Aandeel voordeel ÷ aandeel mensen",
+  "apr.gains.col.grade": "TAG-oordeel",
+  "apr.gains.col.weight": "Verdelingsgewicht",
+  "apr.gains.unknown": "Geen inkomen ingesteld",
+  "apr.gains.band.1": "Laagste",
+  "apr.gains.band.2": "Tweede",
+  "apr.gains.band.3": "Middelste",
+  "apr.gains.band.4": "Vierde",
+  "apr.gains.band.5": "Hoogste",
+  "apr.gains.grade.3": "Sterk gunstig",
+  "apr.gains.grade.2": "Matig gunstig",
+  "apr.gains.grade.1": "Licht gunstig",
+  "apr.gains.grade.0": "Neutraal",
+  "apr.gains.grade.-1": "Licht ongunstig",
+  "apr.gains.grade.-2": "Matig ongunstig",
+  "apr.gains.grade.-3": "Sterk ongunstig",
+  "apr.gains.gradeNote":
+    "TAG A4.2-oordeel: het aandeel van een groep in het voordeel tegenover haar aandeel in de mensen; tot 5 punten verschil telt als gelijk.",
+  "apr.gains.weighted":
+    "Met verdelingsgewichten (Green Book, elasticiteit {e}): ENCW {weighted}, naast {enpv} zonder. De gewichten vermenigvuldigen het reizigersvoordeel met {factor}; zones zonder inkomen houden gewicht 1.",
+  "apr.group.equity": "Wie wint er",
+  "apr.choice.equity.0": "Niet meegeteld",
+  "apr.choice.equity.1": "Naast de resultaten getoond",
+  "apr.gains.access.title": "Bereikbaarheid binnen 45 minuten met het ov, per inkomensgroep",
+  "apr.gains.access.note":
+    "Gemiddeld bereik van de bewoners van elke groep, voor → na het scenario, uit Bereikbaarheid van bestemmingen op het GIS-tabblad.",
+  "apr.gains.access.none":
+    "Draai “{tool}” onder Vraagzones op het GIS-tabblad om de banen, scholen en ziekenhuizen toe te voegen die elke groep bereikt.",
+  "apr.gains.access.jobs": "Banen",
+  "apr.gains.access.schools": "Scholen",
+  "apr.gains.access.hospitals": "Ziekenhuizen",
+  "apr.gains.access.gaining": "Bewoners die meer banen bereiken",
+  "apr.perLitreUnit": "{currency} per liter",
+  "apr.healthOff": "niet gebruikt: de gezondheidsbaat wordt niet meegeteld",
+  "apr.mortalityFactor":
+    "× {factor} voor de sterfte onder volwassenen in het land ten opzichte van het Verenigd Koninkrijk",
   "apr.col.carbon": "Klimaat, netto",
   "apr.carbon.tonnes":
     "Broeikasgassen over de periode: {net} t CO2e netto bespaard ({car} t door de uitgespaarde voertuig-km, min {service} t uitgestoten door de nieuwe dienst en {build} t door de bouw); {year} t per jaar netto in het eerste exploitatiejaar.",

@@ -819,6 +819,72 @@ export const economicsFr = {
   "apr.bd.carbonCar": "Climat : gaz à effet de serre des véhicules-km évités",
   "apr.bd.carbonService": "Climat : émissions de l'électricité et du carburant du nouveau service",
   "apr.bd.carbonBuild": "Climat : émissions de la construction de la ligne",
+  "apr.item.health": "Santé par la marche",
+  "apr.bd.health":
+    "Santé : les usagers qui conduisaient vont à pied vers les arrêts et en reviennent (OMS HEAT)",
+  "apr.bd.healthOff": "Santé par la marche : non comptée (préférences du projet)",
+  "apr.col.health": "Santé",
+  "apr.bd.fuelTax": "Taxe sur les carburants perdue sur les voitures-km évités",
+  "apr.bd.fuelTaxNote":
+    "Un transfert, hors VANE : un coût pour le budget public dans le ratio au coût net pour l'État. 0 tant que vous n'entrez pas la taxe sur les carburants.",
+  "apr.note.noWalk":
+    "Ce calcul de la demande date d'avant que l'évaluation compte la marche vers les arrêts, le bénéfice santé est donc vide. Relancez le modèle de demande pour le compter.",
+  "apr.group.health": "Santé par la marche et taxe sur les carburants perdue",
+  "apr.choice.health.0": "Non compté",
+  "apr.choice.health.1": "Compté",
+  "apr.gains.title": "Qui y gagne",
+  "apr.gains.note":
+    "Le bénéfice des usagers du calcul de la demande selon le revenu de la zone où commencent les déplacements (le domicile, pour les déplacements depuis le domicile). Le revenu d'une zone est le PIB par habitant de la région qui l'entoure, saisi dans l'onglet SIG, rapporté à celui du pays : une moyenne de la production de tous, pas un revenu des ménages issu d'enquêtes.",
+  "apr.gains.national":
+    "Les tranches sont les quintiles de revenu du pays (Banque mondiale) : chaque zone va au quintile dont le revenu moyen est le plus proche du sien.",
+  "apr.gains.area":
+    "Les quintiles de revenu du pays ne sont pas connus : les tranches sont donc des cinquièmes de la population de la zone du projet, du revenu le plus bas au plus haut.",
+  "apr.gains.none":
+    "Aucune zone ne se trouve dans une région avec un PIB par habitant. Saisissez le PIB par habitant des régions dans l'onglet SIG pour répartir le bénéfice des usagers par revenu.",
+  "apr.gains.noZones":
+    "Ce calcul de la demande ne répartit pas le bénéfice des usagers par zone. Relancez le modèle de demande pour voir qui y gagne.",
+  "apr.gains.lowestTwo":
+    "{share} du bénéfice des usagers va aux deux tranches de revenu les plus basses, qui comptent {people} de la population.",
+  "apr.gains.col.band": "Tranche de revenu",
+  "apr.gains.col.income": "PIB par habitant rapporté à celui du pays",
+  "apr.gains.col.people": "Part de la population",
+  "apr.gains.col.benefit": "Bénéfice des usagers par jour ouvré",
+  "apr.gains.col.benefitShare": "Part du bénéfice",
+  "apr.gains.col.score": "Part du bénéfice ÷ part de la population",
+  "apr.gains.col.grade": "Note TAG",
+  "apr.gains.col.weight": "Pondération d'équité",
+  "apr.gains.unknown": "Aucun revenu saisi",
+  "apr.gains.band.1": "La plus basse",
+  "apr.gains.band.2": "Deuxième",
+  "apr.gains.band.3": "Médiane",
+  "apr.gains.band.4": "Quatrième",
+  "apr.gains.band.5": "La plus haute",
+  "apr.gains.grade.3": "Fortement favorable",
+  "apr.gains.grade.2": "Modérément favorable",
+  "apr.gains.grade.1": "Légèrement favorable",
+  "apr.gains.grade.0": "Neutre",
+  "apr.gains.grade.-1": "Légèrement défavorable",
+  "apr.gains.grade.-2": "Modérément défavorable",
+  "apr.gains.grade.-3": "Fortement défavorable",
+  "apr.gains.gradeNote":
+    "Note TAG A4.2 : la part d'une tranche dans le bénéfice face à sa part de la population ; un écart de 5 points au plus compte comme équivalent.",
+  "apr.gains.weighted":
+    "Avec pondérations d'équité (Green Book, élasticité {e}) : VANE {weighted}, à côté de {enpv} sans elles. Les pondérations multiplient le bénéfice des usagers par {factor} ; les zones sans revenu gardent un poids de 1.",
+  "apr.group.equity": "Qui y gagne",
+  "apr.choice.equity.0": "Non comptées",
+  "apr.choice.equity.1": "Affichées à côté des résultats",
+  "apr.gains.access.title": "Accès en 45 minutes en transport public, par tranche de revenu",
+  "apr.gains.access.note":
+    "Accès moyen des habitants de chaque tranche, avant → après le scénario, issu de l'accès aux opportunités dans l'onglet SIG.",
+  "apr.gains.access.none":
+    "Lancez “{tool}” sous Zones de demande dans l'onglet SIG pour ajouter les emplois, écoles et hôpitaux accessibles par tranche.",
+  "apr.gains.access.jobs": "Emplois",
+  "apr.gains.access.schools": "Écoles",
+  "apr.gains.access.hospitals": "Hôpitaux",
+  "apr.gains.access.gaining": "Habitants qui atteignent plus d'emplois",
+  "apr.perLitreUnit": "{currency} par litre",
+  "apr.healthOff": "non utilisé : le bénéfice santé n'est pas compté",
+  "apr.mortalityFactor": "× {factor} pour la mortalité adulte du pays par rapport à celle du Royaume-Uni",
   "apr.col.carbon": "Climat, net",
   "apr.carbon.tonnes":
     "Gaz à effet de serre sur la période : {net} t CO2e évitées, net ({car} t par les véhicules-km évités, moins {service} t émises par le nouveau service et {build} t par la construction) ; {year} t par an net la première année d'exploitation.",

@@ -26,6 +26,7 @@ export const PARAMS = (data as unknown as { params: Record<string, AppraisalPara
 
 /** Values the project decides: the Monte Carlo run keeps them at the project's value. */
 export const POLICY = new Set([
+  "appraisal.equity.count",
   "appraisal.build_years",
   "appraisal.period_years",
   "appraisal.discount.financial",
@@ -67,6 +68,7 @@ export const POLICY = new Set([
   "appraisal.contingency.p90.concept",
   "appraisal.contingency.p50.pre_tender",
   "appraisal.contingency.p90.pre_tender",
+  "appraisal.health.count",
 ]);
 
 /**
@@ -215,6 +217,25 @@ export const DOMESTIC: Record<"civil" | "systems" | "vehicles" | "operating", st
   operating: "benefit.domestic_share.operating",
 };
 
+/** The project setting for the health benefit of walking to public transport (#305): 1 counted, 0 left out. */
+export const HEALTH_COUNT = "appraisal.health.count";
+
+/** The values of the health benefit (WHO HEAT, TAG A4.1), in the order the settings show them. */
+export const HEALTH = {
+  rr: "appraisal.health.rr_walk",
+  cap: "appraisal.health.rr_cap",
+  mortality: "appraisal.health.mortality",
+  trips: "appraisal.health.trips_per_walker",
+  vsl: "appraisal.health.vsl",
+} as const;
+
+/** The minutes of walking a week the relative risk of HEAT is given for. */
+export const HEAT_MINUTES_WEEK = 168;
+
+/** Fuel duty per litre and a car's fuel per km, for the fuel tax the government loses (#305). */
+export const FUEL_DUTY = "appraisal.fuel_tax.duty";
+export const FUEL_PER_KM = "appraisal.fuel_tax.litres_per_km";
+
 /** US GDP deflator, 2023 over 2021 (BEA, 2017 = 100: 122.4 and 110.2): 2021 international $ to 2023. */
 export const PPP_2021_TO_2023 = 1.111;
 
@@ -235,6 +256,12 @@ export interface CountryFacts {
   /** Households' consumption per person a year at PPP (2021 international $), and its shares by fifth (%). */
   consumptionPpp?: number | null;
   quintiles?: number[] | null;
+  /**
+   * Adult mortality (probability of dying between 15 and 60 per 1,000 adults, men and women averaged) of the
+   * country and of the United Kingdom, whose death rates the library's mortality comes from (#305).
+   */
+  adultMortality?: number | null;
+  adultMortalityUk?: number | null;
 }
 
 /** The energy the new service of a line uses a year (energy table). */
@@ -449,7 +476,12 @@ export interface AppraisalLine {
    * The line's riders on a weekday from the demand run (absent or null: a run from before #313): trips, their
    * person-km by road, their door-to-door hours on public transport, and the run's value of time an hour.
    */
-  riders?: { trips: number; personKm: number; hours: number; votHour: number } | null;
+  riders?: { trips: number; personKm: number; hours: number; votHour: number; walkMin?: number } | null;
+  /**
+   * The trips a weekday that would go by car without public transport and the minutes they walk to, between
+   * and from the stops (#305); absent or null: a run from before the health benefit.
+   */
+  carWalk?: { trips: number; minutes: number } | null;
   /** Weekday equivalents a year. */
   days: number;
   /** Yearly change in ridership (fare revenue table). */
@@ -495,6 +527,58 @@ type CountryInput = { country?: CountryFacts | null; prefs: AppraisalInput["pref
 function ownValue(prefs: AppraisalInput["prefs"], id: string): boolean {
   const v = prefs?.[id];
   return typeof v === "number" && Number.isFinite(v);
+}
+
+/**
+ * Purpose: the factor on the library's deaths a year per walker for the country: its adult mortality ÷ the
+ * United Kingdom's (the library's rates are England's). 1 when either is unknown or the project set its own
+ * mortality (which is the country's already).
+ */
+export function mortalityFactor(input: CountryInput): number {
+  const c = input.country;
+  if (!c || !(c.adultMortality && c.adultMortality > 0) || !(c.adultMortalityUk && c.adultMortalityUk > 0))
+    return 1;
+  if (ownValue(input.prefs, HEALTH.mortality)) return 1;
+  return c.adultMortality / c.adultMortalityUk;
+}
+
+/**
+ * Purpose: the factor that transfers the European value of a statistical life to the project's country, with
+ * the income elasticity of the accident cost (most of which is that value). 1 when either GDP is unknown or
+ * the project set its own value.
+ */
+export function vslFactor(pick: Pick, input: CountryInput): number {
+  const c = input.country;
+  if (!c || !(c.gdpPpp && c.gdpPpp > 0) || !(c.gdpPppEu && c.gdpPppEu > 0)) return 1;
+  if (ownValue(input.prefs, HEALTH.vsl)) return 1;
+  const e = pick(TRANSFER.accidents, paramValue(TRANSFER.accidents, "*", input.prefs));
+  return (c.gdpPpp / c.gdpPppEu) ** e;
+}
+
+/**
+ * Purpose: the health benefit of walking (#305, WHO HEAT; TAG A4.1 section 3) a year, in deaths prevented,
+ * for trips that switch from car and the minutes they walk on a weekday. The trips are made by
+ * trips ÷ (trips per walker) people, each walking (minutes ÷ walkers) a weekday on `days` weekdays a year;
+ * each one's risk of dying falls by (1 − RR) × weekly minutes ÷ 168, at most by 1 − the cap.
+ * Inputs: trips and minutes a weekday, weekday equivalents a year, how to pick the values, the project.
+ * Output: deaths prevented a year. No side effects.
+ */
+export function deathsPrevented(
+  trips: number,
+  minutes: number,
+  days: number,
+  pick: Pick,
+  input: CountryInput,
+): number {
+  if (!(trips > 0) || !(minutes > 0) || !(days > 0)) return 0;
+  const v = (k: string) => pick(k, paramValue(k, "*", input.prefs));
+  const perWalker = Math.max(0.1, v(HEALTH.trips));
+  const walkers = trips / perWalker;
+  const week = ((minutes / walkers) * days) / (365.25 / 7);
+  const rr = Math.min(1, Math.max(0, v(HEALTH.rr)));
+  const cap = Math.min(1, Math.max(0, v(HEALTH.cap)));
+  const fall = Math.min(1 - cap, ((1 - rr) * week) / HEAT_MINUTES_WEEK);
+  return walkers * Math.max(0, v(HEALTH.mortality)) * mortalityFactor(input) * fall;
 }
 
 /**
@@ -660,6 +744,13 @@ export interface Present {
   external: number;
   /** The climate value of the vehicle-km saved (cars, or every previous mode with a vehicle). */
   carbonCar: number;
+  /** The health benefit of walking to public transport (#305): 0 when it is left out. */
+  health: number;
+  /**
+   * The fuel tax the government loses on the car-km saved (#305): a transfer, so not in the ENPV; a cost to
+   * the public budget in the ratio to the net cost to government.
+   */
+  fuelTax: number;
   /** The climate cost of the new service's electricity and fuel (a positive number, taken off). */
   carbonService: number;
   /** The climate cost of building the line (positive, taken off; 0 when it is left out). */
@@ -741,6 +832,9 @@ export interface CashYear {
   user: number;
   fares: number;
   external: number;
+  /** Health benefit of walking to public transport (#305) and fuel tax lost on the car-km saved (a transfer). */
+  health: number;
+  fuelTax: number;
   /** Climate value of the vehicle-km saved, cost of the service's and of construction's emissions (positive). */
   carbonCar: number;
   carbonService: number;
@@ -852,6 +946,8 @@ export function cashFlow(
       user: 0,
       fares: 0,
       external: 0,
+      health: 0,
+      fuelTax: 0,
       carbonCar: 0,
       carbonService: 0,
       carbonBuild: 0,
@@ -930,6 +1026,19 @@ export function cashFlow(
   const decline = Math.min(1, Math.max(0, pick(GRID_DECLINE, paramValue(GRID_DECLINE, "*", prefs))));
   const countBuild = pick(BUILD_CARBON, paramValue(BUILD_CARBON, "*", prefs)) >= 0.5;
   const biasKey = biasKeyOf(pick(DESIGN_STAGE, paramValue(DESIGN_STAGE, "*", prefs)));
+  // Health (#305): deaths prevented a year times the value of a statistical life, in the project's currency.
+  const countHealth = pick(HEALTH_COUNT, paramValue(HEALTH_COUNT, "*", prefs)) >= 0.5;
+  const vsl = countHealth
+    ? Math.max(0, pick(HEALTH.vsl, paramValue(HEALTH.vsl, "*", prefs))) * vslFactor(pick, input)
+    : 0;
+  // Fuel tax lost a car-km (a transfer): duty per litre × litres per km, in the project's currency.
+  const dutyPerKm =
+    Math.max(0, pick(FUEL_DUTY, paramValue(FUEL_DUTY, "*", prefs))) *
+    Math.max(0, pick(FUEL_PER_KM, paramValue(FUEL_PER_KM, "*", prefs))) *
+    input.perIntl;
+  const carOcc = shares
+    ? Math.max(1e-6, pick(PREV_OCCUPANCY("car"), paramValue(PREV_OCCUPANCY("car"), "*", prefs)))
+    : 1;
   for (const l of lines) {
     const life = (c: Exclude<(typeof CLASSES)[number], "land">) =>
       Math.max(1, pick(`appraisal.life.${LIKE(c)}`, paramValue(`appraisal.life.${LIKE(c)}`, l.mode, prefs)));
@@ -1018,6 +1127,19 @@ export function cashFlow(
     const riders = perPersonKm && l.riders ? l.riders : null;
     const ridersK = l.annual[1] > 0 ? pick("ridership", l.annual) / l.annual[1] : 1;
     const gdp = pick("input.gdp", l.gdp);
+    // The walking of trips that switch from car, a weekday: the riders' walking times the car's share of the
+    // previous modes, else the run's own count of trips that would drive.
+    const walk =
+      riders && riders.walkMin !== undefined
+        ? { trips: riders.trips * shares!.car, minutes: riders.walkMin * shares!.car }
+        : !riders && l.carWalk
+          ? l.carWalk
+          : null;
+    // Its value a weekday of full ridership: the people walking do not change with ridership, only how many.
+    const healthDay =
+      vsl > 0 && walk
+        ? (deathsPrevented(walk.trips, walk.minutes, l.days, pick, input) * vsl * input.perIntl) / l.days
+        : 0;
     for (let k = 1; k <= tl.period; k++) {
       const y = years[build + k - 1]!;
       const grow = (1 + l.growth + more) ** (k - 1);
@@ -1032,15 +1154,18 @@ export function cashFlow(
         const saved = riders.personKm * hoursPerKm - riders.hours * (1 - shares!.new);
         y.user += saved * riders.votHour * scale * (1 + vot) ** (k - 1);
       } else if (l.userDay !== null) y.user += l.userDay * scale * (1 + vot) ** (k - 1);
+      y.health += healthDay * scale;
       if (riders) {
         const personKm = riders.personKm * scale;
         y.external += personKm * perPersonKm!.ext * input.perIntl;
+        y.fuelTax += ((personKm * shares!.car) / carOcc) * dutyPerKm;
         const tCar = (personKm * perPersonKm!.kg) / 1000;
         y.tCar += tCar;
         y.carbonCar += tCar * perTonne(build + k - 1);
       } else if (l.carKmDay !== null) {
         const carKm = l.carKmDay * scale;
         y.external += carKm * extPer * input.perIntl;
+        y.fuelTax += carKm * dutyPerKm;
         const tCar = (carKm * carKg) / 1000;
         y.tCar += tCar;
         y.carbonCar += tCar * perTonne(build + k - 1);
@@ -1098,6 +1223,8 @@ export function present(
   const carbonService = pv((y) => y.carbonService, rs);
   const carbonBuild = pv((y) => y.carbonBuild, rs);
   const carbon = carbonCar - carbonService - carbonBuild;
+  const health = pv((y) => y.health, rs);
+  const fuelTax = pv((y) => y.fuelTax, rs);
   const gdp = pv((y) => y.gdp, rs);
   const labCap = dw ? pv((y) => y.labourCapital, rs) : 0;
   const labUp = dw ? pv((y) => y.labourUplift, rs) : 0;
@@ -1108,13 +1235,14 @@ export function present(
   const shadow = cf * pv((y) => y.shadow, rs);
   const capitalFin = pv((y) => y.construction + y.renewals - y.residual - y.uplift, rs);
   const operatingFin = pv((y) => y.operating, rs);
-  const benefits = user + fares + external + carbon + gdp;
+  const benefits = user + fares + external + health + carbon + gdp;
   const costs = capital + operating + shadow;
   const econ = years.map(
     (y) =>
       y.user +
       y.fares +
       y.external +
+      y.health +
       y.carbonCar -
       y.carbonService -
       y.carbonBuild +
@@ -1123,10 +1251,11 @@ export function present(
       dw * (y.labourCapital + y.labourUplift + y.labourOperating),
   );
   // The operator's view counts the estimate as it stands: the uplift belongs to the economic case only.
-  // The ratio's costs: all economic costs, or the net cost to government (fares taken off both sides).
+  // The ratio's costs: all economic costs, or the net cost to government (fares taken off both sides, the
+  // fuel tax lost added to its costs).
   const net = one(BCR_NET) >= 0.5;
   const ratio = (b: number) => {
-    const [top, bottom] = net ? [b - fares, costs - fares] : [b, costs];
+    const [top, bottom] = net ? [b - fares, costs - fares + fuelTax] : [b, costs];
     return bottom > 0 ? top / bottom : null;
   };
   const fin = years.map((y) => y.fares - (y.construction + y.renewals - y.residual - y.uplift + y.operating));
@@ -1134,6 +1263,8 @@ export function present(
     user,
     fares,
     external,
+    health,
+    fuelTax,
     carbonCar,
     carbonService,
     carbonBuild,
@@ -1386,7 +1517,12 @@ function tornadoNames(
     if ((key.startsWith("appraisal.external.") || key === "appraisal.vot_growth") && !withDemand) continue;
     // Only the carbon value set the project uses enters the result; the settings are not estimates.
     if (key.startsWith("appraisal.carbon.") && !carbonKeys.has(key)) continue;
-    if (key === BUILD_CARBON || key === CARBON_SET || key === TIME_METHOD) continue;
+    if (key === BUILD_CARBON || key === CARBON_SET || key === TIME_METHOD || key === HEALTH_COUNT) continue;
+    // The health benefit needs a demand run; the fuel tax is a transfer and does not move the ENPV.
+    if (key.startsWith("appraisal.health.") && !withDemand) continue;
+    if (key.startsWith("appraisal.fuel_tax.")) continue;
+    // The equity weights are shown beside the ENPV, never in it (#306).
+    if (key.startsWith("appraisal.equity.")) continue;
     // The previous modes count with riders and a region: only that region's shares, and the speeds only for the
     // time saving from them. Fares saved are shown, not counted.
     if (key.startsWith("appraisal.prev.")) {
@@ -1501,6 +1637,13 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
   // The previous modes need the country's region and a demand run that gives the riders (#313).
   if (withDemand && !regionOf(input.country)) notes.push({ key: "apr.note.noRegion" });
   else if (withDemand && !all.some((l) => l.riders)) notes.push({ key: "apr.note.oldRun" });
+  // The health benefit needs a run that gives the minutes walked (#305).
+  if (
+    withDemand &&
+    paramValue(HEALTH_COUNT, "*", input.prefs)[1] >= 0.5 &&
+    !all.some((l) => l.riders?.walkMin !== undefined || l.carWalk)
+  )
+    notes.push({ key: "apr.note.noWalk" });
   // Tornado: each value at its low and its high, the others at their central.
   const tornado: TornadoBar[] = [];
   for (const name of tornadoNames(all, input.income, withDemand, input.prefs, input.country)) {
@@ -1555,8 +1698,8 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
     sw("opex", "Operating cost", r.operating, true),
     sw(
       "demand",
-      "Ridership: users' benefit, fares and vehicle-km saved",
-      r.user + r.fares + r.external + r.carbonCar,
+      "Ridership: users' benefit, fares, health and vehicle-km saved",
+      r.user + r.fares + r.external + r.health + r.carbonCar,
       false,
     ),
     ...(withDemand ? [sw("user", "Users' benefit (value of time)", r.user, false)] : []),
@@ -1775,6 +1918,9 @@ export function valueSource(
   if (key.startsWith("appraisal.external.") || key === BUS_AIR)
     return own ? "planner" : incomeKnown ? "scaled" : "default";
   if (key === ROAD_DEATHS) return country?.roadDeaths && country.roadDeathsEu ? "country" : "default";
+  if (key === HEALTH.vsl) return own ? "planner" : incomeKnown ? "scaled" : "default";
+  if (key === HEALTH.mortality)
+    return own ? "planner" : country?.adultMortality && country.adultMortalityUk ? "scaled" : "default";
   if (key.startsWith("appraisal.prev.share.") || key === SERF || key === SHADOW_WAGE)
     return own ? "planner" : "default";
   if (key.startsWith("appraisal.discount.social")) return own ? "planner" : "country";
@@ -1843,6 +1989,14 @@ export function appraisalSettingGroups(
     {
       title: "apr.group.benefits",
       keys: ["appraisal.vot_growth", ...EXTERNAL.map((k) => `appraisal.external.${k}`)],
+    },
+    {
+      title: "apr.group.health",
+      keys: [HEALTH_COUNT, ...Object.values(HEALTH), FUEL_DUTY, FUEL_PER_KM],
+    },
+    {
+      title: "apr.group.equity",
+      keys: ["appraisal.equity.count", "appraisal.equity.elasticity"],
     },
     {
       title: "apr.group.transfer",

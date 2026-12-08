@@ -3434,3 +3434,212 @@
       rationale: >-
         Sida Evaluation 06/38 (2006, p. 21): about 950 boardings per bus a day on the BRTC buses in Dhaka. It is
         one system, so the low and high are that value: widen them with systems like the project.
+- key: appraisal.health.count
+  label: "Health benefit of walking to public transport: 1 counted, 0 left out"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: health benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 1
+      high: 1
+      basis: documented
+      sources:
+        - uk-tag-a4-1-2022
+        - who-heat-2024
+      check: read
+      rationale: >-
+        Riders who used to drive walk to and from their stops; regular walking lowers the risk of dying early.
+        TAG unit A4.1 (section 3) and the WHO HEAT method count this as a benefit of transport schemes. Your
+        choice — kept fixed in the Monte Carlo run.
+- key: appraisal.health.rr_walk
+  label: "Relative risk of dying from any cause for 168 minutes of walking a week (HEAT)"
+  group: Appraisal
+  unit: relative risk
+  used_by:
+    - "appraisal: health benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 0.83
+      central: 0.89
+      high: 0.96
+      basis: cited
+      sources:
+        - who-heat-2024
+        - uk-tag-a4-1-2022
+      check: unverified
+      rationale: >-
+        HEAT takes the walking result of the meta-analysis by Kelly et al. (2014): 168 minutes of walking a week
+        lower the risk of dying from any cause by 11 % (relative risk 0.89, 95 % confidence interval 0.83 to
+        0.96), and the reduction grows in proportion to the minutes. TAG A4.1 (3.2.11) uses the same study. The
+        figures are as widely quoted; the paper was not reachable to read.
+- key: appraisal.health.rr_cap
+  label: "Lowest relative risk walking can bring (cap on the health benefit)"
+  group: Appraisal
+  unit: relative risk
+  used_by:
+    - "appraisal: health benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 0.7
+      central: 0.7
+      high: 0.7
+      basis: cited
+      sources:
+        - uk-tag-a4-1-2022
+      check: read
+      rationale: >-
+        TAG A4.1 (3.2.11) caps the benefit of walking at a relative risk of 0.70, following HEAT, so that a
+        long walk does not count beyond what the evidence supports. Applied to the average walker.
+- key: appraisal.health.mortality
+  label: "Deaths a year per walker before the scheme (all causes, all ages, children and the over-80s counted as 0)"
+  group: Appraisal
+  unit: deaths per person a year
+  used_by:
+    - "appraisal: health benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 0.0025
+      central: 0.0033
+      high: 0.0045
+      basis: documented
+      sources:
+        - uk-tag-a4-1-2022
+        - worldbank-adult-mortality
+      check: read
+      rationale: >-
+        TAG A4.1 table 3.4 gives England's death rates by age and gender (GBD 2015) and table 3.1 who makes
+        walking trips. Weighting the rates of ages 20 to 80 by those trips, and counting the trips of people
+        under 20 and over 80 as no benefit (HEAT counts walking for adults 20 to 74), gives 0.0033 deaths a
+        year per walker. The appraisal scales it by the country's adult mortality (World Bank, probability
+        of dying between 15 and 60) against the United Kingdom's. Low and high: a younger or older population
+        of riders.
+- key: appraisal.health.trips_per_walker
+  label: "Trips a day per walker (two for a return journey)"
+  group: Appraisal
+  unit: trips a day
+  used_by:
+    - "appraisal: health benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 1.5
+      central: 1.82
+      high: 2
+      basis: documented
+      sources:
+        - uk-tag-a4-1-2022
+      check: read
+      rationale: >-
+        TAG A4.1 (3.2.7) assumes 90 % of walking trips are part of a return journey, so 100 trips are made by
+        45 + 10 = 55 people, 1.82 trips each. Fewer trips per person spread the same walking over more
+        people, each further from the cap.
+- key: appraisal.health.vsl
+  label: "Value of a statistical life in the EU, for the health benefit"
+  group: Appraisal
+  unit: US$ (2023, PPP)
+  used_by:
+    - "appraisal: health benefit"
+  values:
+    - context:
+        mode: "*"
+      low: 2700000
+      central: 5400000
+      high: 8100000
+      basis: cited
+      sources:
+        - eu-external-costs-2019
+        - oecd-vsl-2012
+      check: secondary
+      rationale: >-
+        The Handbook on the external costs of transport (2019, annex A) uses the OECD (2012) value for the
+        EU27: US$ 3.6 million at 2005 prices, range 1.8 to 5.4 million, which HEAT also uses. Raised to 2023
+        with the US GDP deflator (116.1 ÷ 77.4). The appraisal transfers it to the project's country with the
+        income elasticity of the accident cost; a value of your own replaces both.
+- key: appraisal.fuel_tax.duty
+  label: "Fuel duty per litre the government loses when car trips switch (0: not counted)"
+  group: Appraisal
+  unit: US$ per litre (2023, PPP)
+  used_by:
+    - "appraisal: fuel tax lost"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 0
+      basis: educated-guess
+      sources:
+        - uk-tag-a4-1-2022
+        - mobsimlab-derivation
+      check: unverified
+      rationale: >-
+        No open source gives fuel duty for every country, so it is 0 until you enter your country's duty per
+        litre. It is a transfer, not a loss to society: it does not change the ENPV, and counts as a cost to
+        the public budget in the ratio of benefits to the net cost to government.
+- key: appraisal.fuel_tax.litres_per_km
+  label: "Fuel a car burns per km, for the fuel tax lost"
+  group: Appraisal
+  unit: litres per car-km
+  used_by:
+    - "appraisal: fuel tax lost"
+  values:
+    - context:
+        mode: "*"
+      low: 0.05
+      central: 0.07
+      high: 0.1
+      basis: educated-guess
+      sources:
+        - desnz-ghg-conversion-factors-2024-cars
+      check: unverified
+      rationale: >-
+        An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel
+        about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more.
+- key: appraisal.equity.count
+  label: "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out"
+  group: Appraisal
+  unit: category
+  used_by:
+    - "appraisal: who gains"
+  values:
+    - context:
+        mode: "*"
+      low: 0
+      central: 0
+      high: 1
+      basis: documented
+      sources:
+        - uk-green-book-2026
+        - uk-tag-a4-2-2024
+      check: read
+      rationale: >-
+        A unit of money is worth more to a poorer household. The Green Book lets an appraisal weight benefits by
+        the income of who gets them, and asks for the weighted results to be shown beside the unweighted ones,
+        never in their place. Off by default; your choice — kept fixed in the Monte Carlo run.
+- key: appraisal.equity.elasticity
+  label: "Elasticity of marginal utility of income in the equity weights"
+  group: Appraisal
+  unit: ratio
+  used_by:
+    - "appraisal: who gains"
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 1.25
+      high: 1.5
+      basis: documented
+      sources:
+        - uk-green-book-2026
+      check: read
+      rationale: >-
+        The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power
+        1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical
+        evidence near 1.5, which give the low and high.

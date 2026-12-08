@@ -247,6 +247,7 @@ class DemandModel:
             transit_bike_available=None if tb is None else tb.available,
             shared_walk_min=None if self.shared is None else self.shared[0],
             shared_available=None if self.shared is None else self.shared[1],
+            transit_walk_min=ts.walk_min,
         )
 
     def _assign(self, g: transit.TransitGraph, bike: transit.TransitGraph | None, pr: PeriodResult) -> Any:
@@ -281,7 +282,10 @@ class DemandModel:
             def od_of(share: Floats, p: str = p, pa: Floats = pa) -> Floats:
                 return to_od(b, p, per, pa * share)
 
-            gains[p] = steps.gain(p, sk, money, b.values, ch, od_of)
+            def home_of(share: Floats, pa: Floats = pa) -> Floats:
+                return (pa * share).sum(axis=1)
+
+            gains[p] = steps.gain(p, sk, money, b.values, ch, od_of, home_of)
             by_purpose[p] = {}
             for m in MODES:
                 trips = to_od(b, p, per, pa * ch.shares[m])
@@ -364,6 +368,12 @@ class DemandModel:
             pu: {m: round(sum(res[p].by_purpose[pu][m] for p in ALL_PERIODS), 1) for m in MODES}
             for pu in PURPOSES
         }
+        # Users' benefit of the weekday by the zone where the trips are produced (the home), #306.
+        benefit = np.zeros(len(z))
+        for per in ALL_PERIODS:
+            for g in res[per].gains.values():
+                if g.money_by_home is not None:
+                    benefit += g.money_by_home
         zones = []
         for i, zid in enumerate(z.ids):
             zones.append(
@@ -376,6 +386,7 @@ class DemandModel:
                     "attractions": {p: r1(ends.attractions[p][i]) for p in PURPOSES},
                     "origins": {m: r1(day[m][i, :].sum()) for m in MODES},
                     "destinations": {m: r1(day[m][:, i].sum()) for m in MODES},
+                    "user_benefit": round(float(benefit[i]), 2),
                 }
             )
         # Busiest public transport pairs between different zones (desire lines).
@@ -486,6 +497,9 @@ class DemandModel:
             "transit_trips": round(sum(day(p, "transit_trips") for p in PURPOSES), 1),
             "transit_person_km": round(sum(day(p, "transit_km") for p in PURPOSES), 1),
             "transit_hours": round(hours, 1),
+            # Minutes walked to, between and from the stops: by every rider and by those who would drive.
+            "transit_walk_minutes": round(sum(day(p, "transit_walk_min") for p in PURPOSES), 1),
+            "car_switch_walk_minutes": round(sum(day(p, "car_walk_min") for p in PURPOSES), 1),
             "value_of_time_per_hour": round(sum(day(p, "transit_money") for p in PURPOSES) / hours, 4)
             if hours > 0
             else 0.0,

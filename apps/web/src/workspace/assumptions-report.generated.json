@@ -883,6 +883,12 @@
    "url": "https://www.gov.uk/government/publications/dft-value-for-money-framework",
    "access": "free"
   },
+  "uk-green-book-2026": {
+   "title": "The Green Book (2026), HM Treasury: distributional analysis, distributional weighting: welfare weight of a group = (median equivalised income of the national population ÷ that of the group) ^ 1.25, weighted estimates shown alongside unweighted ones; Green Book Discount Rate Review: Technical Annexes, 8.5.28–8.5.29 (μ = 1.25, the UK empirical synthesis favours about 1.5, expert recommendations centre closer to 1)",
+   "publisher": "HM Treasury",
+   "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+   "access": "free"
+  },
   "uk-green-book-discount-review-2026": {
    "title": "Green Book Discount Rate Review: HM Treasury response (updated 28 October 2026): 3.00 % for years 1 to 30, 2.50 % for years 31 to 75, 2.25 % for years 76 to 125",
    "publisher": "HM Treasury",
@@ -899,6 +905,18 @@
    "title": "TAG unit A1.2 Scheme Costs (May 2025): table 6, stages of scheme development; table 7, recommended optimism bias uplifts (rail 56 %, 33 %, 30 %; roads 46 %, 23 %, 20 %); section 3.2, uplifts for the economic case only",
    "publisher": "Department for Transport",
    "url": "https://www.gov.uk/government/publications/webtag-tag-unit-a1-2-scheme-costs",
+   "access": "free"
+  },
+  "uk-tag-a4-1-2022": {
+   "title": "TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal",
+   "access": "free"
+  },
+  "uk-tag-a4-2-2024": {
+   "title": "TAG unit A4.2 Distributional Impact Appraisal (May 2024): table 5, grading of distributional impacts by a group's share of the impact against its share of the population; 3.4.9, 5 % as a guide to a significant difference; analysis by income quintile",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-unit-a4-2-distributional-impact-appraisal",
    "access": "free"
   },
   "uk-tag-discount-change-2026": {
@@ -991,10 +1009,22 @@
    "url": "https://www.who.int/publications/i/item/9789241564182",
    "access": "free"
   },
+  "who-heat-2024": {
+   "title": "WHO Regional Office for Europe: Health economic assessment tool (HEAT) for walking and for cycling. Methods and user guide on physical activity, air pollution, road fatalities and carbon impact assessments: 2024 update; Kelly et al. (2014), Systematic review and meta-analysis of reduction in all-cause mortality from walking and cycling, IJBNPA 11:132",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/europe/publications/i/item/9789289058377",
+   "access": "free"
+  },
   "who-noise-2018": {
    "title": "WHO Regional Office for Europe, Environmental Noise Guidelines for the European Region (2018)",
    "publisher": "World Health Organization",
    "url": "https://www.who.int/europe/publications/i/item/9789289053563",
+   "access": "free"
+  },
+  "worldbank-adult-mortality": {
+   "title": "World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)",
+   "publisher": "World Bank; United Nations Population Division",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.AMRT.MA",
    "access": "free"
   },
   "worldbank-benefit-wdi": {
@@ -4560,6 +4590,192 @@
    "modes": {
     "*": 0,
     "bus": 1
+   }
+  },
+  "appraisal.health.count": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022",
+      "who-heat-2024"
+     ],
+     "rationale": "Riders who used to drive walk to and from their stops; regular walking lowers the risk of dying early. TAG unit A4.1 (section 3) and the WHO HEAT method count this as a benefit of transport schemes. Your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.rr_walk": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "unverified",
+     "sources": [
+      "who-heat-2024",
+      "uk-tag-a4-1-2022"
+     ],
+     "rationale": "HEAT takes the walking result of the meta-analysis by Kelly et al. (2014): 168 minutes of walking a week lower the risk of dying from any cause by 11 % (relative risk 0.89, 95 % confidence interval 0.83 to 0.96), and the reduction grows in proportion to the minutes. TAG A4.1 (3.2.11) uses the same study. The figures are as widely quoted; the paper was not reachable to read."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.rr_cap": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022"
+     ],
+     "rationale": "TAG A4.1 (3.2.11) caps the benefit of walking at a relative risk of 0.70, following HEAT, so that a long walk does not count beyond what the evidence supports. Applied to the average walker."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.mortality": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022",
+      "worldbank-adult-mortality"
+     ],
+     "rationale": "TAG A4.1 table 3.4 gives England's death rates by age and gender (GBD 2015) and table 3.1 who makes walking trips. Weighting the rates of ages 20 to 80 by those trips, and counting the trips of people under 20 and over 80 as no benefit (HEAT counts walking for adults 20 to 74), gives 0.0033 deaths a year per walker. The appraisal scales it by the country's adult mortality (World Bank, probability of dying between 15 and 60) against the United Kingdom's. Low and high: a younger or older population of riders."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.trips_per_walker": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022"
+     ],
+     "rationale": "TAG A4.1 (3.2.7) assumes 90 % of walking trips are part of a return journey, so 100 trips are made by 45 + 10 = 55 people, 1.82 trips each. Fewer trips per person spread the same walking over more people, each further from the cap."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.vsl": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "eu-external-costs-2019",
+      "oecd-vsl-2012"
+     ],
+     "rationale": "The Handbook on the external costs of transport (2019, annex A) uses the OECD (2012) value for the EU27: US$ 3.6 million at 2005 prices, range 1.8 to 5.4 million, which HEAT also uses. Raised to 2023 with the US GDP deflator (116.1 ÷ 77.4). The appraisal transfers it to the project's country with the income elasticity of the accident cost; a value of your own replaces both."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.fuel_tax.duty": {
+   "used_by": [
+    "appraisal: fuel tax lost"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "uk-tag-a4-1-2022",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No open source gives fuel duty for every country, so it is 0 until you enter your country's duty per litre. It is a transfer, not a loss to society: it does not change the ENPV, and counts as a cost to the public budget in the ratio of benefits to the net cost to government."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.fuel_tax.litres_per_km": {
+   "used_by": [
+    "appraisal: fuel tax lost"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "desnz-ghg-conversion-factors-2024-cars"
+     ],
+     "rationale": "An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.equity.count": {
+   "used_by": [
+    "appraisal: who gains"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-green-book-2026",
+      "uk-tag-a4-2-2024"
+     ],
+     "rationale": "A unit of money is worth more to a poorer household. The Green Book lets an appraisal weight benefits by the income of who gets them, and asks for the weighted results to be shown beside the unweighted ones, never in their place. Off by default; your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.equity.elasticity": {
+   "used_by": [
+    "appraisal: who gains"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-green-book-2026"
+     ],
+     "rationale": "The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power 1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical evidence near 1.5, which give the low and high."
+    }
+   ],
+   "modes": {
+    "*": 0
    }
   },
   "benefit.uplift_inner_share": {

@@ -705,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "Espera prevista de un autobús en un stop en todas direcciones",
     "street.junction_wait_zebra_s": "Tiempo que pierde un autobús al frenar ante un paso de cebra donde los peatones tienen prioridad",
     "street.zebra_person_hold_s": "Cuánto tiempo retiene a un autobús una persona en un paso de cebra",
-    "street.mixed_traffic_signal_share": "Parte del retraso en el tráfico de una vía principal que es espera en semáforos"
+    "street.mixed_traffic_signal_share": "Parte del retraso en el tráfico de una vía principal que es espera en semáforos",
+    "appraisal.health.count": "Beneficio de salud de caminar al transporte público: 1 se cuenta, 0 no se cuenta",
+    "appraisal.health.rr_walk": "Riesgo relativo de morir por cualquier causa con 168 minutos de caminata a la semana (HEAT)",
+    "appraisal.health.rr_cap": "Riesgo relativo más bajo que puede lograr caminar (límite del beneficio de salud)",
+    "appraisal.health.mortality": "Muertes al año por caminante antes del proyecto (todas las causas, todas las edades; niños y mayores de 80 cuentan como 0)",
+    "appraisal.health.trips_per_walker": "Viajes al día por caminante (dos para ida y vuelta)",
+    "appraisal.health.vsl": "Valor de una vida estadística en la UE, para el beneficio de salud",
+    "appraisal.fuel_tax.duty": "Impuesto sobre el combustible por litro que pierde el Estado cuando cambian los viajes en coche (0: no se cuenta)",
+    "appraisal.fuel_tax.litres_per_km": "Combustible que consume un coche por km, para el impuesto perdido",
+    "appraisal.equity.count": "Ponderaciones de equidad del beneficio de los usuarios: 1 junto a los resultados sin ponderar, 0 no se cuentan",
+    "appraisal.equity.elasticity": "Elasticidad de la utilidad marginal del ingreso en las ponderaciones de equidad"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",
@@ -790,6 +800,12 @@
     "boardings per route-km a day": "embarques por km de línea al día",
     "boardings per vehicle a day": "embarques por vehículo en servicio al día",
     "trips/bus-hour": "viajes/hora-autobús",
-    "people/h": "pers./h"
+    "people/h": "pers./h",
+    "relative risk": "riesgo relativo",
+    "deaths per person a year": "muertes por persona al año",
+    "trips a day": "viajes al día",
+    "US$ (2023, PPP)": "US$ (2023, PPA)",
+    "US$ per litre (2023, PPP)": "US$ por litro (2023, PPA)",
+    "litres per car-km": "litros por coche-km"
   }
 }

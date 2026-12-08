@@ -839,6 +839,19 @@ describe("demand model ridership in the project", () => {
     expect(demandStopBoardings(["west", "East"], r, () => 2)).toEqual({ west: 60 });
   });
 
+  it("keeps each zone's users' benefit for who gains (#306), only from runs that split it", () => {
+    expect(demandRidership("r1", null, result()).zones).toBeUndefined();
+    const res = result();
+    const zone = { id: "z", centre: false, productions: {}, attractions: {}, origins: {}, destinations: {} };
+    res.zones = [
+      { ...zone, lonlat: [13.4, 52.5], people: 800, user_benefit: 250 },
+      { ...zone, user_benefit: 5 },
+    ] as unknown as typeof res.zones;
+    expect(demandRidership("r1", null, res).zones).toEqual([
+      { lonlat: [13.4, 52.5], people: 800, benefit: 250 },
+    ]);
+  });
+
   it("puts the model's boardings in the benefit estimate, with the formula's spread, and adds up modes", () => {
     const est: Estimate = {
       rows: [

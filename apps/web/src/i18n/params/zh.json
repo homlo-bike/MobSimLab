@@ -705,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "公交车在全向停车路口的预期等待时间",
     "street.junction_wait_zebra_s": "公交车在行人优先的斑马线前减速所损失的时间",
     "street.zebra_person_hold_s": "斑马线上一个人让公交车停多久",
-    "street.mixed_traffic_signal_share": "主干道交通延误中属于红绿灯等待的比例"
+    "street.mixed_traffic_signal_share": "主干道交通延误中属于红绿灯等待的比例",
+    "appraisal.health.count": "步行前往公共交通的健康效益：1 计入，0 不计入",
+    "appraisal.health.rr_walk": "每周步行 168 分钟时全因死亡的相对风险（HEAT）",
+    "appraisal.health.rr_cap": "步行可带来的最低相对风险（健康效益上限）",
+    "appraisal.health.mortality": "项目前每名步行者每年死亡数（全因、全年龄；儿童和 80 岁以上计为 0）",
+    "appraisal.health.trips_per_walker": "每名步行者每天出行次数（往返为两次）",
+    "appraisal.health.vsl": "欧盟统计生命价值，用于健康效益",
+    "appraisal.fuel_tax.duty": "小汽车出行转移时政府每升损失的燃油税（0：不计入）",
+    "appraisal.fuel_tax.litres_per_km": "小汽车每公里油耗，用于损失的燃油税",
+    "appraisal.equity.count": "使用者效益的公平权重：1 与不加权结果并列显示，0 不计入",
+    "appraisal.equity.elasticity": "公平权重中收入边际效用的弹性"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",
@@ -790,6 +800,12 @@
     "boardings per route-km a day": "每日每线路公里上车人次",
     "boardings per vehicle a day": "每日每辆在用车辆上车人次",
     "trips/bus-hour": "出行/车时",
-    "people/h": "人/小时"
+    "people/h": "人/小时",
+    "relative risk": "相对风险",
+    "deaths per person a year": "每人每年死亡数",
+    "trips a day": "每天出行次数",
+    "US$ (2023, PPP)": "美元（2023，PPP）",
+    "US$ per litre (2023, PPP)": "美元/升（2023，PPP）",
+    "litres per car-km": "升/小汽车公里"
   }
 }

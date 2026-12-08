@@ -803,6 +803,72 @@ export const economicsUz = {
   "apr.bd.carbonCar": "Iqlim: tejalgan avtomobil-km issiqxona gazlari",
   "apr.bd.carbonService": "Iqlim: yangi xizmatning elektr va yoqilg‘i chiqindilari",
   "apr.bd.carbonBuild": "Iqlim: liniyani qurish chiqindilari",
+  "apr.item.health": "Piyoda yurishdan salomatlik",
+  "apr.bd.health":
+    "Salomatlik: avval mashina haydagan yo'lovchilar bekatlarga piyoda borib-kelishadi (JSST HEAT)",
+  "apr.bd.healthOff": "Piyoda yurishdan salomatlik: hisoblanmaydi (loyiha sozlamalari)",
+  "apr.col.health": "Salomatlik",
+  "apr.bd.fuelTax": "Tejalgan avtomobil-km uchun yo'qotilgan yoqilg'i aksizi",
+  "apr.bd.fuelTaxNote":
+    "Transfert, ENPV ga kirmaydi: davlatning sof xarajatiga nisbatda davlat byudjeti xarajati. Yoqilg'i aksizini kiritmaguningizcha 0.",
+  "apr.note.noWalk":
+    "Bu talab hisobi baholash bekatlargacha piyoda yurishni hisoblashdan oldin qilingan, shuning uchun salomatlik foydasi bo'sh. Uni hisoblash uchun talab modelini qayta ishga tushiring.",
+  "apr.group.health": "Piyoda yurishdan salomatlik va yo'qotilgan yoqilg'i aksizi",
+  "apr.choice.health.0": "Hisoblanmaydi",
+  "apr.choice.health.1": "Hisoblanadi",
+  "apr.gains.title": "Kim yutadi",
+  "apr.gains.note":
+    "Talab hisobidagi yo‘lovchilar foydasi safarlar boshlanadigan zonaning daromadi bo‘yicha (uydan boshlangan safarlarda — uy). Zonaning daromadi — GIS yorlig‘ida berilgan uni o‘rab turgan hududning aholi jon boshiga YaIMning mamlakatnikiga nisbati: so‘rovlardagi uy xo‘jaligi daromadi emas, hammaning ishlab chiqarishi o‘rtachasi.",
+  "apr.gains.national":
+    "Guruhlar — mamlakatning daromad beshdan birlari (Jahon banki): har bir zona o‘rtacha daromadi o‘zinikiga eng yaqin bo‘lgan beshdan birga tushadi.",
+  "apr.gains.area":
+    "Mamlakatning daromad beshdan birlari noma’lum, shuning uchun guruhlar loyiha hududi aholisining beshdan birlari, eng past daromaddan boshlab.",
+  "apr.gains.none":
+    "Hech bir zona aholi jon boshiga YaIM berilgan hududda emas. Yo‘lovchilar foydasini daromad bo‘yicha bo‘lish uchun GIS yorlig‘ida hududlarga aholi jon boshiga YaIM bering.",
+  "apr.gains.noZones":
+    "Bu talab hisobi yo‘lovchilar foydasini zonalarga bo‘lmaydi. Kim yutishini ko‘rish uchun talab modelini qayta ishga tushiring.",
+  "apr.gains.lowestTwo":
+    "Yo‘lovchilar foydasining {share} qismi odamlarning {people} qismi yashaydigan eng past ikki daromad guruhiga tushadi.",
+  "apr.gains.col.band": "Daromad guruhi",
+  "apr.gains.col.income": "Aholi jon boshiga YaIMning mamlakatnikiga nisbati",
+  "apr.gains.col.people": "Odamlar ulushi",
+  "apr.gains.col.benefit": "Ish kunidagi yo‘lovchilar foydasi",
+  "apr.gains.col.benefitShare": "Foydadagi ulush",
+  "apr.gains.col.score": "Foyda ulushi ÷ odamlar ulushi",
+  "apr.gains.col.grade": "TAG bahosi",
+  "apr.gains.col.weight": "Adolat vazni",
+  "apr.gains.unknown": "Daromad berilmagan",
+  "apr.gains.band.1": "Eng past",
+  "apr.gains.band.2": "Ikkinchi",
+  "apr.gains.band.3": "O‘rta",
+  "apr.gains.band.4": "To‘rtinchi",
+  "apr.gains.band.5": "Eng yuqori",
+  "apr.gains.grade.3": "Katta ijobiy",
+  "apr.gains.grade.2": "O‘rtacha ijobiy",
+  "apr.gains.grade.1": "Biroz ijobiy",
+  "apr.gains.grade.0": "Neytral",
+  "apr.gains.grade.-1": "Biroz salbiy",
+  "apr.gains.grade.-2": "O‘rtacha salbiy",
+  "apr.gains.grade.-3": "Katta salbiy",
+  "apr.gains.gradeNote":
+    "TAG A4.2 bahosi: guruhning foydadagi ulushi va aholidagi ulushi taqqoslanadi; 5 punktgacha farq mos deb hisoblanadi.",
+  "apr.gains.weighted":
+    "Adolat vaznlari bilan (Green Book, elastiklik {e}): ENPV {weighted}, ularsiz {enpv} yonida. Vaznlar yo‘lovchilar foydasini {factor} ga ko‘paytiradi; daromadi yo‘q zonalar 1 vaznini saqlaydi.",
+  "apr.group.equity": "Kim yutadi",
+  "apr.choice.equity.0": "Hisobga olinmaydi",
+  "apr.choice.equity.1": "Natijalar yonida ko‘rsatiladi",
+  "apr.gains.access.title": "Jamoat transportida 45 daqiqada yetib borish, daromad guruhi bo‘yicha",
+  "apr.gains.access.note":
+    "Har bir guruh aholisining o‘rtacha yetib borishi, ssenariydan oldin → keyin, GIS yorlig‘idagi imkoniyatlarga yetib borishdan.",
+  "apr.gains.access.none":
+    "Har bir guruh yetib boradigan ish joylari, maktablar va shifoxonalarni qo‘shish uchun GIS yorlig‘idagi Talab zonalari bo‘limida “{tool}” ishga tushiring.",
+  "apr.gains.access.jobs": "Ish joylari",
+  "apr.gains.access.schools": "Maktablar",
+  "apr.gains.access.hospitals": "Shifoxonalar",
+  "apr.gains.access.gaining": "Ko‘proq ish joyiga yetib boradigan aholi",
+  "apr.perLitreUnit": "litriga {currency}",
+  "apr.healthOff": "ishlatilmaydi: salomatlik foydasi hisoblanmaydi",
+  "apr.mortalityFactor": "× {factor} mamlakatdagi kattalar o'limi Buyuk Britaniyanikiga nisbatan",
   "apr.col.carbon": "Iqlim, sof",
   "apr.carbon.tonnes":
     "Davr davomidagi issiqxona gazlari: sof {net} t CO2e tejaldi (tejalgan avtomobil-km hisobiga {car} t, yangi xizmat chiqargan {service} t va qurilishning {build} t ayirilgan); foydalanishning birinchi yilida sof {year} t.",

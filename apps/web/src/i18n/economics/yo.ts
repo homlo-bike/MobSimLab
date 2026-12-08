@@ -787,6 +787,71 @@ export const economicsYo = {
   "apr.bd.carbonCar": "Ojú ọjọ́: gáàsì ilé-ewéko ti ọkọ̀-km tí a fi pamọ́",
   "apr.bd.carbonService": "Ojú ọjọ́: èéfín iná mànàmáná àti epo iṣẹ́ tuntun",
   "apr.bd.carbonBuild": "Ojú ọjọ́: èéfín kíkọ́ ọ̀nà náà",
+  "apr.item.health": "Ìlera láti inú rírìn",
+  "apr.bd.health": "Ìlera: àwọn arìnrìn-àjò tí wọ́n ń wa ọkọ̀ tẹ́lẹ̀ ń rìn lọ sí ibùdókọ̀ àti padà (WHO HEAT)",
+  "apr.bd.healthOff": "Ìlera láti inú rírìn: a kò kà á (àwọn ààyò iṣẹ́ akanṣe)",
+  "apr.col.health": "Ìlera",
+  "apr.bd.fuelTax": "Owó-orí epo tí ó sọnù lórí kìlómítà ọkọ̀ tí a fipamọ́",
+  "apr.bd.fuelTaxNote":
+    "Ìyípadà owó ni, kò sí nínú ENPV: iye owó fún ìnáwó ìjọba nínú ìpín sí iye owó àpapọ̀ ìjọba. 0 títí tí ẹ ó fi tẹ owó-orí epo sí.",
+  "apr.note.noWalk":
+    "Ìṣiṣẹ́ ìbéèrè yìí ni a ṣe kí ìgbéléwọ̀n tó bẹ̀rẹ̀ sí í ka rírìn lọ sí ibùdókọ̀, nítorí náà àǹfààní ìlera ṣófo. Ẹ tún ṣiṣẹ́ àwòṣe ìbéèrè láti kà á.",
+  "apr.group.health": "Ìlera láti inú rírìn àti owó-orí epo tí ó sọnù",
+  "apr.choice.health.0": "A kò kà á",
+  "apr.choice.health.1": "A kà á",
+  "apr.gains.title": "Ta ni ó jàǹfààní",
+  "apr.gains.note":
+    "Àǹfààní àwọn olùlò láti ìṣirò ìbéèrè gẹ́gẹ́ bí owó-wíwọlé agbègbè tí ìrìn-àjò ti bẹ̀rẹ̀ (ilé, fún ìrìn-àjò láti ilé). Owó-wíwọlé agbègbè ni GDP fún ẹnìkọ̀ọ̀kan ti ẹkùn tó yí i ká, tí a ṣètò nínú táàbù GIS, ní ìfiwéra pẹ̀lú ti orílẹ̀-èdè: àròpín ohun tí gbogbo ènìyàn ń ṣe, kì í ṣe owó-wíwọlé ìdílé láti inú ìwádìí.",
+  "apr.gains.national":
+    "Àwọn ẹgbẹ́ ni ìdá-karùn-ún owó-wíwọlé orílẹ̀-èdè (Báńkì Àgbáyé): agbègbè kọ̀ọ̀kan ń lọ sí ìdá tí àròpín owó-wíwọlé rẹ̀ súnmọ́ tirẹ̀ jùlọ.",
+  "apr.gains.area":
+    "A kò mọ ìdá-karùn-ún owó-wíwọlé orílẹ̀-èdè, nítorí náà àwọn ẹgbẹ́ ni ìdá-karùn-ún àwọn ènìyàn agbègbè iṣẹ́ náà, láti owó-wíwọlé tó kéré jùlọ.",
+  "apr.gains.none":
+    "Kò sí agbègbè kankan nínú ẹkùn tí ó ní GDP fún ẹnìkọ̀ọ̀kan. Ṣètò GDP fún ẹnìkọ̀ọ̀kan fún àwọn ẹkùn nínú táàbù GIS láti pín àǹfààní àwọn olùlò gẹ́gẹ́ bí owó-wíwọlé.",
+  "apr.gains.noZones":
+    "Ìṣirò ìbéèrè yìí kò pín àǹfààní àwọn olùlò sí agbègbè. Tún ṣe àwòṣe ìbéèrè láti rí ta ni ó jàǹfààní.",
+  "apr.gains.lowestTwo":
+    "{share} nínú àǹfààní àwọn olùlò ń lọ sí ẹgbẹ́ owó-wíwọlé méjì tó kéré jùlọ, níbi tí {people} àwọn ènìyàn ń gbé.",
+  "apr.gains.col.band": "Ẹgbẹ́ owó-wíwọlé",
+  "apr.gains.col.income": "GDP fún ẹnìkọ̀ọ̀kan ní ìfiwéra pẹ̀lú ti orílẹ̀-èdè",
+  "apr.gains.col.people": "Ìpín àwọn ènìyàn",
+  "apr.gains.col.benefit": "Àǹfààní àwọn olùlò ní ọjọ́ iṣẹ́ kan",
+  "apr.gains.col.benefitShare": "Ìpín nínú àǹfààní",
+  "apr.gains.col.score": "Ìpín àǹfààní ÷ ìpín ènìyàn",
+  "apr.gains.col.grade": "Ìpele TAG",
+  "apr.gains.col.weight": "Ìwọ̀n òdodo",
+  "apr.gains.unknown": "A kò ṣètò owó-wíwọlé",
+  "apr.gains.band.1": "Tó kéré jùlọ",
+  "apr.gains.band.2": "Èkejì",
+  "apr.gains.band.3": "Àárín",
+  "apr.gains.band.4": "Ẹ̀kẹrin",
+  "apr.gains.band.5": "Tó ga jùlọ",
+  "apr.gains.grade.3": "Àǹfààní ńlá",
+  "apr.gains.grade.2": "Àǹfààní àárín",
+  "apr.gains.grade.1": "Àǹfààní díẹ̀",
+  "apr.gains.grade.0": "Àìdásí",
+  "apr.gains.grade.-1": "Ìpalára díẹ̀",
+  "apr.gains.grade.-2": "Ìpalára àárín",
+  "apr.gains.grade.-3": "Ìpalára ńlá",
+  "apr.gains.gradeNote":
+    "Ìpele TAG A4.2: ìpín ẹgbẹ́ kan nínú àǹfààní ní ìfiwéra pẹ̀lú ìpín rẹ̀ nínú àwọn ènìyàn; ìyàtọ̀ tó tó ààyè 5 ni a kà sí dọ́gba.",
+  "apr.gains.weighted":
+    "Pẹ̀lú ìwọ̀n òdodo (Green Book, ìrọ̀rùn {e}): ENPV {weighted}, lẹ́gbẹ̀ẹ́ {enpv} láìsí wọn. Àwọn ìwọ̀n ń sọ àǹfààní àwọn olùlò di ìlọ́po {factor}; àwọn agbègbè tí kò ní owó-wíwọlé ń pa ìwọ̀n 1 mọ́.",
+  "apr.group.equity": "Ta ni ó jàǹfààní",
+  "apr.choice.equity.0": "A kò kà á",
+  "apr.choice.equity.1": "A fi hàn lẹ́gbẹ̀ẹ́ àbájáde",
+  "apr.gains.access.title": "Ìráyè láàrin ìṣẹ́jú 45 pẹ̀lú ọkọ̀ ìrìnnà gbogbogbò, gẹ́gẹ́ bí ẹgbẹ́ owó-wíwọlé",
+  "apr.gains.access.note":
+    "Àròpín ohun tí àwọn olùgbé ẹgbẹ́ kọ̀ọ̀kan ń dé, ṣáájú → lẹ́yìn àbá náà, láti ìráyè sí àǹfààní nínú táàbù GIS.",
+  "apr.gains.access.none":
+    "Ṣe “{tool}” lábẹ́ Àwọn agbègbè ìbéèrè nínú táàbù GIS láti fi iṣẹ́, ilé-ìwé àti ilé-ìwòsàn tí ẹgbẹ́ kọ̀ọ̀kan ń dé kún un.",
+  "apr.gains.access.jobs": "Iṣẹ́",
+  "apr.gains.access.schools": "Ilé-ìwé",
+  "apr.gains.access.hospitals": "Ilé-ìwòsàn",
+  "apr.gains.access.gaining": "Àwọn olùgbé tí ó ń dé iṣẹ́ púpọ̀ sí i",
+  "apr.perLitreUnit": "{currency} fún lítà kan",
+  "apr.healthOff": "a kò lò ó: a kò ka àǹfààní ìlera",
+  "apr.mortalityFactor": "× {factor} fún ikú àwọn àgbàlagbà orílẹ̀-èdè ní ìfiwéra pẹ̀lú ti United Kingdom",
   "apr.col.carbon": "Ojú ọjọ́, àpapọ̀",
   "apr.carbon.tonnes":
     "Gáàsì ilé-ewéko ní àsìkò náà: t {net} CO2e tí a fi pamọ́, àpapọ̀ ({car} t láti ọkọ̀-km tí a fi pamọ́, yọ {service} t tí iṣẹ́ tuntun ń tú jáde àti {build} t láti ìkọ́lé kúrò); {year} t àpapọ̀ ní ọdún àkọ́kọ́ iṣẹ́.",

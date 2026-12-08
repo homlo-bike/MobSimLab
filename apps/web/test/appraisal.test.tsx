@@ -47,8 +47,21 @@ import {
   previousModes,
   prevShares,
   valueSource,
+  deathsPrevented,
+  FUEL_DUTY,
+  HEALTH_COUNT,
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
+import {
+  accessByBand,
+  EQUITY_COUNT,
+  EQUITY_ELASTICITY,
+  type GainZone,
+  grade,
+  whoGains,
+  zoneIncomes,
+} from "../src/features/appraisal/equity";
+import type { Region } from "../src/features/benefits/regions";
 
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
@@ -828,7 +841,7 @@ describe("worked example: what riders used before (#313, #335)", () => {
     expect(inEnglish(noRegion).join(" ")).toMatch(/no World Bank region/);
     const old = appraise(inp([{ ...tram, riders: null }]), 20).notes;
     expect(inEnglish(old).join(" ")).toMatch(/Run the demand model again/);
-    expect(inEnglish(appraise(inp([tram]), 20).notes).join(" ")).not.toMatch(/region|again/);
+    expect(inEnglish(appraise(inp([tram]), 20).notes).join(" ")).not.toMatch(/region|previous mode/);
   });
 });
 
@@ -978,6 +991,118 @@ describe("worked example: ridership risk and the shadow wage (#302, #303)", () =
     expect(names).toContain("appraisal.ramp_up.year1");
     expect(names).toContain("appraisal.labour_share.civil");
     expect(names).not.toContain("appraisal.shadow_wage_factor");
+  });
+});
+
+describe("health from walking and fuel tax lost (#305)", () => {
+  // 1,000 trips a weekday switch from car and walk 10 minutes each to, between and from the stops.
+  const walking = line({ carWalk: { trips: 1000, minutes: 10_000 }, carKmDay: 1000, userDay: 0 });
+
+  it("counts deaths prevented by the HEAT method, by hand", () => {
+    // 1,000 ÷ 1.82 = 549.45 walkers, 18.2 minutes a weekday each on 300 weekdays: 104.64 minutes a week.
+    // Risk falls by 11 % × 104.64 ÷ 168 = 6.851 %; 549.45 × 0.0033 × 0.06851 = 0.1242 deaths a year.
+    const d = deathsPrevented(1000, 10_000, 300, central, { prefs: {} });
+    expect(d).toBeCloseTo(0.0033 * 0.11 * (10_000 / 168) * (300 / (365.25 / 7)), 9);
+    expect(d).toBeCloseTo(0.1242, 4);
+    // 100 minutes a trip: the fall is capped at 30 % (relative risk 0.70).
+    expect(deathsPrevented(1000, 100_000, 300, central, { prefs: {} })).toBeCloseTo(
+      (1000 / 1.82) * 0.0033 * 0.3,
+      9,
+    );
+    // The country's adult mortality twice the United Kingdom's doubles it.
+    const country = { gdpPpp: null, gdpPppEu: null, grid: 0, gridFrom: "library" as const };
+    expect(
+      deathsPrevented(1000, 10_000, 300, central, {
+        prefs: {},
+        country: { ...country, adultMortality: 140, adultMortalityUk: 70 },
+      }),
+    ).toBeCloseTo(2 * d, 9);
+  });
+
+  it("values them at the value of a statistical life, transferred by income, as a benefit of its own", () => {
+    const years = cashFlow(input([walking]), [walking], central, null, { build: 1, period: 10 });
+    const perYear = 0.0033 * 0.11 * (10_000 / 168) * (300 / (365.25 / 7)) * 5_400_000;
+    expect(years[1]!.health).toBeCloseTo(perYear, 3);
+    expect(perYear).toBeCloseTo(670_840, -1);
+    const r = present(years, central, input([walking]), [walking]);
+    expect(r.health).toBeCloseTo(
+      npv(
+        years.map((y) => y.health),
+        0.1,
+      ),
+      3,
+    );
+    expect(r.benefits).toBeCloseTo(r.user + r.fares + r.external + r.health + r.carbon + r.gdp, 3);
+    // At half the EU's income and an elasticity of 1, the value of a statistical life is halved.
+    const poorer = {
+      ...input([walking]),
+      country: { gdpPpp: 25_000, gdpPppEu: 50_000, grid: 0, gridFrom: "library" as const },
+    };
+    expect(cashFlow(poorer, [walking], central, null, { build: 1, period: 10 })[1]!.health).toBeCloseTo(
+      perYear / 2,
+      3,
+    );
+    // Switched off, the row is 0 and the rest is unchanged.
+    const off = cashFlow(input([walking], { ...PREFS, [HEALTH_COUNT]: 0 }), [walking], central, null, {
+      build: 1,
+      period: 10,
+    });
+    expect(off.every((y) => y.health === 0)).toBe(true);
+    expect(off[1]!.external).toBeCloseTo(years[1]!.external, 6);
+  });
+
+  it("uses the riders' walking times the car's share of the previous modes when the region's shares apply", () => {
+    const withRiders = line({
+      userDay: 0,
+      riders: { trips: 2000, personKm: 10_000, hours: 1000, votHour: 1, walkMin: 20_000 },
+    });
+    const inp = {
+      ...input([withRiders]),
+      country: { gdpPpp: null, gdpPppEu: null, grid: 0, gridFrom: "library" as const, region: "MEA" },
+    };
+    const car = prevShares(central, inp)!.car;
+    const years = cashFlow(inp, [withRiders], central, null, { build: 1, period: 10 });
+    expect(years[1]!.health).toBeCloseTo(
+      deathsPrevented(2000 * car, 20_000 * car, 300, central, inp) * 5_400_000,
+      3,
+    );
+  });
+
+  it("counts the fuel tax lost as a cost to the public budget only, not in the ENPV", () => {
+    const prefs = { ...PREFS, [FUEL_DUTY]: 0.5 };
+    const years = cashFlow(input([walking], prefs), [walking], central, null, { build: 1, period: 10 });
+    // 1,000 car-km a weekday × 300 × 0.07 litres × 0.5 a litre = 10,500 a year.
+    expect(years[1]!.fuelTax).toBeCloseTo(10_500, 6);
+    const base = present(years, central, input([walking], prefs), [walking]);
+    const none = present(
+      cashFlow(input([walking]), [walking], central, null, { build: 1, period: 10 }),
+      central,
+      input([walking]),
+      [walking],
+    );
+    expect(base.enpv).toBeCloseTo(none.enpv, 6);
+    expect(base.bcr).toBeCloseTo(none.bcr!, 9);
+    // In the ratio to the net cost to government, it adds to the costs.
+    const net = { ...prefs, [BCR_NET]: 1 };
+    const r = present(years, central, input([walking], net), [walking]);
+    expect(r.bcr).toBeCloseTo((r.benefits - r.fares) / (r.costs - r.fares + r.fuelTax), 9);
+    expect(r.fuelTax).toBeCloseTo(
+      npv(
+        years.map((y) => y.fuelTax),
+        0.1,
+      ),
+      6,
+    );
+  });
+
+  it("says when the demand run gives no walking, and keeps the switch out of the tornado chart", () => {
+    const old = line({ carWalk: null });
+    expect(inEnglish(appraise(input([old]), 20).notes).join(" ")).toContain("counted walking to the stops");
+    const a = appraise(input([walking]), 20);
+    expect(inEnglish(a.notes).join(" ")).not.toContain("counted walking to the stops");
+    expect(a.tornado.map((b) => b.name)).not.toContain(HEALTH_COUNT);
+    expect(a.tornado.map((b) => b.name)).toContain("appraisal.health.vsl");
+    expect(POLICY.has(HEALTH_COUNT)).toBe(true);
   });
 });
 
@@ -1220,6 +1345,8 @@ describe("appraisal inputs for the country and greenhouse gases", () => {
       roadDeathsEu: null,
       consumptionPpp: null,
       quintiles: null,
+      adultMortality: null,
+      adultMortalityUk: null,
     });
     // The region, road deaths, consumption and its fifths, for the previous modes and affordability.
     expect(
@@ -1231,6 +1358,8 @@ describe("appraisal inputs for the country and greenhouse gases", () => {
           roadDeathsEu: { year: 2021, value: 4.5 },
           consumptionPpp: { year: 2024, value: 4000 },
           quintiles: { year: 2022, shares: [8, 12, 16, 22, 42] },
+          adultMortality: { year: 2022, value: 160 },
+          adultMortalityUk: { year: 2022, value: 73.6 },
         },
         undefined,
         0.2,
@@ -1241,6 +1370,8 @@ describe("appraisal inputs for the country and greenhouse gases", () => {
       roadDeathsEu: 4.5,
       consumptionPpp: 4000,
       quintiles: [8, 12, 16, 22, 42],
+      adultMortality: 160,
+      adultMortalityUk: 73.6,
     });
     expect(countryFacts(facts, undefined, 0.2)).toMatchObject({ grid: 0.7, gridFrom: "country" });
     expect(countryFacts(null, undefined, 0.2)).toMatchObject({
@@ -1544,6 +1675,15 @@ describe("appraisal inputs", () => {
       hours: 20_000,
       votHour: 6,
     });
+    expect(appraisalLines(COSTS, BENEFITS, newer, undefined, undefined)[0]!.carWalk).toBeNull();
+    // A run with walking (#305) gives the riders' minutes walked and those of the trips that would drive.
+    const walked = {
+      ...newer,
+      appraisal: { ...newer.appraisal, transit_walk_minutes: 400_000, car_switch_walk_minutes: 90_000 },
+    };
+    const w = appraisalLines(COSTS, BENEFITS, walked, undefined, undefined)[0]!;
+    expect(w.riders?.walkMin).toBe(400_000);
+    expect(w.carWalk).toEqual({ trips: DEMAND.appraisal!.car_trips_saved, minutes: 90_000 });
   });
 });
 
@@ -1628,5 +1768,161 @@ describe("appraisal section", () => {
       weight: 1,
       higher: true,
     });
+  });
+});
+
+describe("who gains, by income band (#306)", () => {
+  // National GDP per person 10,000. Three zones lie in regions with their own GDP per person, one in none.
+  const square = (x: number): [number, number][] => [
+    [x, 0],
+    [x + 1, 0],
+    [x + 1, 1],
+    [x, 1],
+    [x, 0],
+  ];
+  const region = (id: string, x: number, gdp: number): Region => ({
+    id,
+    name: id,
+    ring: square(x),
+    source: "drawn",
+    values: { gdpPerCapita: gdp },
+  });
+  const REGIONS = [region("a", 0, 4000), region("b", 1, 6000), region("c", 2, 15_000)];
+  const ZONES: GainZone[] = [
+    { lonlat: [0.5, 0.5], people: 1000, benefit: 100 },
+    { lonlat: [1.5, 0.5], people: 1000, benefit: 300 },
+    { lonlat: [2.5, 0.5], people: 2000, benefit: 200 },
+    { lonlat: [9.5, 0.5], people: 1000, benefit: 400 },
+  ];
+  // World Bank shares by fifth (%): mean incomes 0.3, 0.5, 0.75, 1.1 and 2.35 times the country's.
+  const FIFTHS = [6, 10, 15, 22, 47];
+
+  it("gives each zone the GDP per person of its region against the country's", () => {
+    const z = zoneIncomes(ZONES, REGIONS, 10_000);
+    expect(z.map((x) => x.ratio)).toEqual([0.4, 0.6, 1.5, null]);
+    // Without the country's GDP no zone has an income.
+    expect(zoneIncomes(ZONES, REGIONS, null).every((x) => x.ratio === null)).toBe(true);
+  });
+
+  it("splits the users' benefit by the country's income fifths, by hand", () => {
+    const g = whoGains(zoneIncomes(ZONES, REGIONS, 10_000), FIFTHS, 1.25)!;
+    expect(g.method).toBe("national");
+    // 0.4 and 0.6 are nearest 0.5 on a log scale (fifth 2), 1.5 is nearest 1.1 (fifth 4).
+    const [b1, b2, b3, b4, b5] = g.bands;
+    for (const b of [b1!, b3!, b5!])
+      expect([b.people, b.benefit, b.grade, b.ratio, b.weight]).toEqual([0, 0, 0, null, 1]);
+    expect([b2!.people, b2!.benefit, b2!.peopleShare, b2!.benefitShare]).toEqual([2000, 400, 0.4, 0.4]);
+    expect(b2!.score).toBeCloseTo(1, 9);
+    expect(b2!.grade).toBe(2);
+    expect(b2!.ratio).toBeCloseTo(0.5, 9);
+    expect(b2!.weight).toBeCloseTo(Math.pow(2, 1.25), 9);
+    expect([b4!.people, b4!.benefit, b4!.peopleShare, b4!.benefitShare]).toEqual([2000, 200, 0.4, 0.2]);
+    // 20 % of the benefit for 40 % of the people: more than 5 points less, slight beneficial.
+    expect(b4!.grade).toBe(1);
+    expect(b4!.weight).toBeCloseTo(0.60242, 4);
+    expect(g.unknown).toEqual({ people: 1000, benefit: 400, peopleShare: 0.2, benefitShare: 0.4 });
+    expect(g.lowestTwo).toBeCloseTo(0.4, 9);
+    // 400 × 2.3784 + 200 × 0.6024 + 400 × 1 = 1,471.85 over 1,000.
+    expect(g.weightFactor).toBeCloseTo(1.47185, 4);
+  });
+
+  it("cuts the project area's people into fifths without the country's", () => {
+    const g = whoGains(zoneIncomes(ZONES, REGIONS, 10_000), null, 1.25)!;
+    expect(g.method).toBe("area");
+    // 4,000 people with an income: midpoints at 12.5 %, 37.5 % and 75 %.
+    expect(g.bands.map((b) => b.benefit)).toEqual([100, 300, 0, 200, 0]);
+  });
+
+  it("shows no bands when no zone has an income, and nothing without people or benefit", () => {
+    const g = whoGains(zoneIncomes(ZONES, [], 10_000), FIFTHS, 1.25)!;
+    expect(g.method).toBe("none");
+    expect(g.bands).toEqual([]);
+    expect(g.lowestTwo).toBeNull();
+    expect(g.weightFactor).toBe(1);
+    expect(whoGains([], FIFTHS, 1.25)).toBeNull();
+  });
+
+  it("grades a share of the benefit against the share of the people as TAG A4.2 does", () => {
+    expect(grade(100, 0.3, 0.2)).toBe(3);
+    expect(grade(100, 0.22, 0.2)).toBe(2);
+    expect(grade(100, 0.1, 0.2)).toBe(1);
+    expect(grade(0, 0.3, 0.2)).toBe(0);
+    expect(grade(-100, 0.3, 0.2)).toBe(-3);
+    expect(grade(-100, 0.1, 0.2)).toBe(-1);
+  });
+
+  it("keeps the equity weights out of the ENPV and the tornado, and off by default", () => {
+    expect(POLICY.has(EQUITY_COUNT)).toBe(true);
+    expect(libraryValue(EQUITY_COUNT)).toEqual([0, 0, 1]);
+    expect(libraryValue(EQUITY_ELASTICITY)).toEqual([1, 1.25, 1.5]);
+    const l = line({ userDay: 1000 });
+    const off = appraise(input([l]), 20);
+    const on = appraise(input([l], { ...PREFS, [EQUITY_COUNT]: 1, [EQUITY_ELASTICITY]: 1.5 }), 20);
+    const total = (a: typeof off) => a.rows.find((r) => r.id === "total")!;
+    expect(total(on).central.enpv).toBe(total(off).central.enpv);
+    expect(on.tornado.some((t) => t.name.startsWith("appraisal.equity."))).toBe(false);
+  });
+
+  it("shows the table, the lowest two bands and, when asked, the weighted ENPV beside the unweighted one", () => {
+    const costs = { estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8, perUsd: 0.9 };
+    const facts = { gdpPpp: null, gdpPppEu: null, grid: null, quintiles: { year: 2022, shares: FIFTHS } };
+    const props = {
+      costs,
+      benefits: { ...BENEFITS, gdpPerCapita: 10_000 },
+      fares: null,
+      facts,
+      demand: { ...DEMAND, zones: ZONES },
+      regions: REGIONS,
+      doc: null,
+      draws: 20,
+    };
+    const { unmount } = render(<AppraisalSection {...props} preferences={null} />);
+    const card = screen.getByRole("region", { name: "Who gains" });
+    expect(
+      within(card).getByText(/40 % of the users' benefit goes to the two lowest income bands/),
+    ).toBeTruthy();
+    expect(within(card).getByText("No income set")).toBeTruthy();
+    expect(within(card).queryByText("Equity weight")).toBeNull();
+    unmount();
+    render(<AppraisalSection {...props} preferences={{ values: { [EQUITY_COUNT]: 1 } }} />);
+    const on = screen.getByRole("region", { name: "Who gains" });
+    expect(within(on).getByText("Equity weight")).toBeTruthy();
+    expect(within(on).getByText(/^With equity weights \(Green Book, elasticity 1\.25\)/)).toBeTruthy();
+  });
+
+  it("gives access to jobs, schools and hospitals within 45 minutes by band, from the GIS tab's result", () => {
+    const zones = ZONES.map((z) => ({ at: z.lonlat, population: z.people }));
+    const r = (jobs: number) => ({ jobs: [0, jobs, 0], schools: [0, 2, 0], hospitals: [0, 1, 0] });
+    const before = [r(100), r(200), r(1000), r(50)];
+    const after = [r(300), r(200), r(1000), r(50)];
+    const rows = accessByBand(zones, before, after, REGIONS, 10_000, FIFTHS)!;
+    // Fifth 2 holds zones A and B (1,000 people each): 150 jobs on average before, 250 after; A gains.
+    expect(rows[1]).toEqual({
+      band: 2,
+      people: 2000,
+      before: { jobs: 150, schools: 2, hospitals: 1 },
+      after: { jobs: 250, schools: 2, hospitals: 1 },
+      gainingJobs: 1000,
+    });
+    expect(rows[3]!.gainingJobs).toBe(0);
+    // The zone outside every region comes last, as band 0.
+    expect(rows.at(-1)!.band).toBe(0);
+    expect(rows.at(-1)!.people).toBe(1000);
+    expect(accessByBand([], [], [], REGIONS, 10_000, FIFTHS)).toBeNull();
+  });
+
+  it("asks for a new demand run when the run does not split the benefit by zone", () => {
+    render(
+      <AppraisalSection
+        costs={{ estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8 }}
+        benefits={BENEFITS}
+        fares={null}
+        demand={DEMAND}
+        preferences={null}
+        doc={null}
+        draws={20}
+      />,
+    );
+    expect(screen.getByText(/Run the demand model again to see who gains/)).toBeTruthy();
   });
 });

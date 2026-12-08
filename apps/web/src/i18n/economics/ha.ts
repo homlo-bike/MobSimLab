@@ -800,6 +800,72 @@ export const economicsHa = {
   "apr.bd.carbonCar": "Yanayi: iskar gas mai ɗumama duniya ta mota-km da aka adana",
   "apr.bd.carbonService": "Yanayi: hayaƙin wutar lantarki da man sabon sabis",
   "apr.bd.carbonBuild": "Yanayi: hayaƙin gina layin",
+  "apr.item.health": "Lafiya daga tafiya a ƙafa",
+  "apr.bd.health":
+    "Lafiya: fasinjojin da ke tuƙa mota a da yanzu suna tafiya a ƙafa zuwa tasha da dawowa (WHO HEAT)",
+  "apr.bd.healthOff": "Lafiya daga tafiya a ƙafa: ba a ƙirga ba (zaɓuɓɓukan aiki)",
+  "apr.col.health": "Lafiya",
+  "apr.bd.fuelTax": "Harajin mai da aka rasa a kan kilomitocin mota da aka tanada",
+  "apr.bd.fuelTaxNote":
+    "Canja wuri ne, ba ya cikin ENPV: kuɗi ne ga kasafin gwamnati a cikin rabo da jimillar kuɗin gwamnati. 0 har sai kun shigar da harajin mai.",
+  "apr.note.noWalk":
+    "An yi wannan aikin buƙata kafin kimantawa ta fara ƙirga tafiya a ƙafa zuwa tasha, don haka fa'idar lafiya babu komai. Ku sake gudanar da tsarin buƙata domin ƙirga ta.",
+  "apr.group.health": "Lafiya daga tafiya a ƙafa da harajin mai da aka rasa",
+  "apr.choice.health.0": "Ba a ƙirga ba",
+  "apr.choice.health.1": "An ƙirga",
+  "apr.gains.title": "Wa ke amfana",
+  "apr.gains.note":
+    "Fa'idar masu amfani daga lissafin buƙata bisa kuɗin shigar yankin da tafiye-tafiye ke farawa (gida, ga tafiye-tafiye daga gida). Kuɗin shigar yanki shi ne GDP na kowane mutum na shiyyar da ke kewaye da shi, wanda aka saita a shafin GIS, idan aka kwatanta da na ƙasa: matsakaicin abin da kowa ke samarwa, ba kuɗin shigar gida daga bincike ba.",
+  "apr.gains.national":
+    "Rukunan su ne kashi biyar-biyar na kuɗin shiga na ƙasa (Bankin Duniya): kowane yanki yana shiga kashin da matsakaicin kuɗin shigarsa ya fi kusa da nasa.",
+  "apr.gains.area":
+    "Ba a san kashi biyar-biyar na kuɗin shiga na ƙasa ba, don haka rukunan su ne kashi biyar-biyar na mutanen yankin aikin, daga mafi ƙarancin kuɗin shiga.",
+  "apr.gains.none":
+    "Babu yankin da ke cikin shiyyar da ke da GDP na kowane mutum. Saita GDP na kowane mutum ga shiyyoyi a shafin GIS don raba fa'idar masu amfani bisa kuɗin shiga.",
+  "apr.gains.noZones":
+    "Wannan lissafin buƙata bai raba fa'idar masu amfani bisa yanki ba. Sake gudanar da samfurin buƙata don ganin wa ke amfana.",
+  "apr.gains.lowestTwo":
+    "{share} na fa'idar masu amfani tana zuwa ga rukunan kuɗin shiga biyu mafi ƙasa, inda {people} na mutane ke zaune.",
+  "apr.gains.col.band": "Rukunin kuɗin shiga",
+  "apr.gains.col.income": "GDP na kowane mutum idan aka kwatanta da na ƙasa",
+  "apr.gains.col.people": "Rabon mutane",
+  "apr.gains.col.benefit": "Fa'idar masu amfani a ranar aiki",
+  "apr.gains.col.benefitShare": "Rabon fa'ida",
+  "apr.gains.col.score": "Rabon fa'ida ÷ rabon mutane",
+  "apr.gains.col.grade": "Matakin TAG",
+  "apr.gains.col.weight": "Nauyin adalci",
+  "apr.gains.unknown": "Ba a saita kuɗin shiga ba",
+  "apr.gains.band.1": "Mafi ƙasa",
+  "apr.gains.band.2": "Na biyu",
+  "apr.gains.band.3": "Na tsakiya",
+  "apr.gains.band.4": "Na huɗu",
+  "apr.gains.band.5": "Mafi sama",
+  "apr.gains.grade.3": "Babban amfani",
+  "apr.gains.grade.2": "Matsakaicin amfani",
+  "apr.gains.grade.1": "Ƙaramin amfani",
+  "apr.gains.grade.0": "Tsaka-tsaki",
+  "apr.gains.grade.-1": "Ƙaramin cutarwa",
+  "apr.gains.grade.-2": "Matsakaicin cutarwa",
+  "apr.gains.grade.-3": "Babban cutarwa",
+  "apr.gains.gradeNote":
+    "Matakin TAG A4.2: rabon rukuni a cikin fa'ida idan aka kwatanta da rabonsa a cikin mutane; bambanci har zuwa maki 5 ana ɗaukarsa daidai.",
+  "apr.gains.weighted":
+    "Da nauyin adalci (Green Book, sassauci {e}): ENPV {weighted}, kusa da {enpv} ba tare da su ba. Nauyin yana ninka fa'idar masu amfani da {factor}; yankunan da ba su da kuɗin shiga suna riƙe nauyin 1.",
+  "apr.group.equity": "Wa ke amfana",
+  "apr.choice.equity.0": "Ba a ƙidaya ba",
+  "apr.choice.equity.1": "Ana nunawa kusa da sakamako",
+  "apr.gains.access.title": "Isa cikin minti 45 ta sufuri na jama'a, bisa rukunin kuɗin shiga",
+  "apr.gains.access.note":
+    "Matsakaicin isar mazaunan kowane rukuni, kafin → bayan yanayin, daga isa ga damammaki a shafin GIS.",
+  "apr.gains.access.none":
+    "Gudanar da “{tool}” a ƙarƙashin Yankunan buƙata a shafin GIS don ƙara ayyuka, makarantu da asibitocin da kowane rukuni ke isa.",
+  "apr.gains.access.jobs": "Ayyuka",
+  "apr.gains.access.schools": "Makarantu",
+  "apr.gains.access.hospitals": "Asibitoci",
+  "apr.gains.access.gaining": "Mazaunan da ke isa ga ƙarin ayyuka",
+  "apr.perLitreUnit": "{currency} kan kowace lita",
+  "apr.healthOff": "ba a amfani: ba a ƙirga fa'idar lafiya ba",
+  "apr.mortalityFactor": "× {factor} saboda mace-macen manya a ƙasar idan aka kwatanta da Birtaniya",
   "apr.col.carbon": "Yanayi, tsantsa",
   "apr.carbon.tonnes":
     "Iskar gas mai ɗumama duniya a lokacin: t {net} CO2e da aka adana, tsantsa (t {car} ta mota-km da aka adana, an cire t {service} da sabon sabis ke fitarwa da t {build} ta gini); t {year} tsantsa a shekarar farko ta aiki.",
