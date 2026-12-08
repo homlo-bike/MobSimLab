@@ -4,7 +4,7 @@ import { useI18n } from "../../i18n/i18n";
 import { secs } from "./capacityText";
 import type { LineLoad } from "./loads";
 import type { Boardings } from "./ridership";
-import type { StreetLineResult } from "./streetRun";
+import type { StopResult, StreetLineResult } from "./streetRun";
 
 const pct = (x: number) => (Number.isFinite(x) ? `${Math.round(x * 100)} %` : "–");
 const count = (x: number) => new Intl.NumberFormat().format(Math.round(x));
@@ -65,7 +65,50 @@ export function LoadMetrics({ load }: { load: LineLoad }) {
           {t("capacity.loads.missing", { stops: load.missing.join(", ") })}
         </p>
       )}
+      {load.source === "demand" && (
+        <p className="mt-1 text-xs text-slate-500">{t("capacity.loads.fromDemand")}</p>
+      )}
+      {load.links && load.links.length > 0 && <SectionLoads load={load} />}
     </div>
+  );
+}
+
+/** Purpose: the load factor of every section of a line in its busiest hour, with the riders per vehicle. */
+function SectionLoads({ load }: { load: LineLoad }) {
+  const { t } = useI18n();
+  const b = load.busiest!;
+  return (
+    <details className="mt-1.5">
+      <summary className="cursor-pointer text-xs font-medium text-slate-700">
+        {t("capacity.loads.sections", { time: `${clock(b.hour_s)}–${clock(b.hour_s + 3600)}` })}
+      </summary>
+      <table className="mt-1 w-full text-xs">
+        <thead>
+          <tr className="text-slate-500">
+            <th className="py-0.5 text-start font-normal">{t("capacity.loads.section")}</th>
+            <th className="py-0.5 text-end font-normal">{t("capacity.loads.perTrip")}</th>
+            <th className="py-0.5 text-end font-normal">{t("capacity.loads.factor")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {load.links!.map((l, i) => (
+            <tr key={i} className="border-t border-slate-100">
+              <td className="py-0.5">
+                {l.from} → {l.to}
+              </td>
+              <td className="py-0.5 text-end tabular-nums">
+                {l.per_trip === undefined ? "–" : count(l.per_trip)}
+              </td>
+              <td
+                className={`py-0.5 text-end tabular-nums ${l.occupancy > 1 ? "text-red-800" : l.occupancy > 0.8 ? "text-amber-800" : ""}`}
+              >
+                {pct(l.occupancy)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
   );
 }
 
@@ -187,5 +230,73 @@ export function BoardingsEditor({
         ))}
       </div>
     </details>
+  );
+}
+
+/**
+ * Purpose: the bus queues at the stops the street lines call at, as they ran together: the buses an hour, the
+ * loading areas, how many buses waited for one and how long, and the longest queue. Stops with a queue first.
+ */
+export function StopQueues({ stops }: { stops: StopResult[] }) {
+  const { t } = useI18n();
+  const queued = stops.filter((s) => s.queued_share > 0);
+  const shown = [...stops].sort(
+    (a, b) => b.queued_share - a.queued_share || b.mean_wait_s - a.mean_wait_s || b.per_hour - a.per_hour,
+  );
+  return (
+    <section
+      aria-label={t("capacity.stops.title")}
+      className="rounded-xl border border-slate-200 bg-white p-3.5"
+    >
+      <h4 className="font-semibold">{t("capacity.stops.title")}</h4>
+      <p className={`text-xs ${queued.length ? "text-amber-800" : "text-emerald-800"}`}>
+        {queued.length
+          ? t("capacity.stops.queued", { n: queued.length, total: stops.length })
+          : t("capacity.stops.none")}
+      </p>
+      <details className="mt-1.5" open={queued.length > 0}>
+        <summary className="cursor-pointer text-xs font-medium text-slate-700">
+          {t("capacity.stops.table")}
+        </summary>
+        <div className="overflow-x-auto">
+          <table className="mt-1 w-full text-xs">
+            <thead>
+              <tr className="text-slate-500">
+                <th className="py-0.5 text-start font-normal">{t("capacity.stops.stop")}</th>
+                <th className="py-0.5 text-end font-normal">{t("capacity.stops.areas")}</th>
+                <th className="py-0.5 text-end font-normal">{t("capacity.stops.perHour")}</th>
+                <th className="py-0.5 text-end font-normal">{t("capacity.stops.share")}</th>
+                <th className="py-0.5 text-end font-normal">{t("capacity.stops.wait")}</th>
+                <th className="py-0.5 text-end font-normal">{t("capacity.stops.longest")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((s, i) => (
+                <tr
+                  key={i}
+                  className={`border-t border-slate-100 ${s.queued_share > 0 ? "text-amber-900" : ""}`}
+                >
+                  <td className="py-0.5">
+                    {s.name}
+                    <span className="block text-slate-500">{s.lines.join(", ")}</span>
+                  </td>
+                  <td className="py-0.5 text-end tabular-nums">{s.loading_areas}</td>
+                  <td className="py-0.5 text-end tabular-nums">
+                    {s.per_hour.toFixed(s.per_hour < 10 ? 1 : 0)}
+                  </td>
+                  <td className="py-0.5 text-end tabular-nums">{pct(s.queued_share)}</td>
+                  <td className="py-0.5 text-end tabular-nums">
+                    {s.queued_share > 0
+                      ? t("capacity.stops.waitValue", { mean: mins(s.mean_wait_s), max: mins(s.max_wait_s) })
+                      : "–"}
+                  </td>
+                  <td className="py-0.5 text-end tabular-nums">{s.longest_queue}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
   );
 }

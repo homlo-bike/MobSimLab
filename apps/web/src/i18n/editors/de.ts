@@ -1865,6 +1865,30 @@ export const editorsDe = {
   "suggest.notRouted":
     "{name}: Auf den Straßen wurde keine vollständige Route gefunden. Öffnen Sie die Linie und verschieben Sie ihre roten Haltestellen auf Straßen, die der Bus befahren darf.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Fahrgäste je Abschnitt aus dem Lauf des Nachfragemodells, mit Umstiegen zwischen Linien und Gedränge.",
+  "capacity.loads.sections": "Auslastung je Abschnitt, {time}",
+  "capacity.loads.section": "Abschnitt",
+  "capacity.loads.perTrip": "Fahrgäste je Fahrzeug",
+  "capacity.loads.factor": "Auslastung",
+  "capacity.stops.title": "Busse an den Haltestellen",
+  "capacity.stops.queued":
+    "An {n} von {total} Haltestellen warten Busse hinter der Haltestelle auf einen freien Halteplatz.",
+  "capacity.stops.none":
+    "Kein Bus wartet auf einen Halteplatz: Jede Haltestelle hat Platz für die Busse, die dort halten.",
+  "capacity.stops.table": "Warteschlangen je Haltestelle",
+  "capacity.stops.stop": "Haltestelle und Linien",
+  "capacity.stops.areas": "Halteplätze",
+  "capacity.stops.perHour": "Busse je Stunde",
+  "capacity.stops.share": "Busse, die warten",
+  "capacity.stops.wait": "Wartezeit, min (Mittel, längste)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Längste Schlange",
+  "street.loadingAreas": "Halteplätze",
+  "street.loadingAreasHelp":
+    "Busse, die an dieser Haltestelle gleichzeitig Fahrgäste aufnehmen können. Leer: der Wert der Bibliothek. Teilen sich Linien die Haltestelle, zählt die größte Zahl.",
+  "capacity.street.together":
+    "Alle Straßenlinien fuhren zusammen: Busse verschiedener Linien treffen sich an gemeinsamen Haltestellen und stauen sich, wenn alle Halteplätze belegt sind.",
   "acc.title": "Erreichbarkeit von Zielen",
   "acc.intro":
     "Wie viele Arbeitsplätze, Schulen, Hochschulen, Krankenhäuser und Arztpraxen die Menschen jeder Nachfragezone mit dem ÖPNV und zu Fuß in 30, 45 und 60 Minuten erreichen, vor und nach den Linien des Projekts. Die Zeiten gelten von Tür zu Tür ab der Zonenmitte, gemittelt über Abfahrten alle 10 Minuten von 07:00 bis 09:00.",

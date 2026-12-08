@@ -1833,6 +1833,30 @@ export const editorsId = {
   "suggest.notRouted":
     "{name}: rute lengkap di jalan tidak ditemukan. Buka trayek dan pindahkan halte merahnya ke jalan yang boleh dilalui bus.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Penumpang di tiap ruas dari hasil model permintaan, dengan pindah antarlayanan dan kepadatan.",
+  "capacity.loads.sections": "Faktor muat per ruas, {time}",
+  "capacity.loads.section": "Ruas",
+  "capacity.loads.perTrip": "Penumpang per kendaraan",
+  "capacity.loads.factor": "Faktor muat",
+  "capacity.stops.title": "Bus di halte",
+  "capacity.stops.queued":
+    "Di {n} dari {total} halte, bus menunggu di belakang halte sampai ada tempat naik turun yang kosong.",
+  "capacity.stops.none":
+    "Tidak ada bus yang menunggu tempat naik turun: setiap halte cukup untuk bus yang singgah.",
+  "capacity.stops.table": "Antrean di tiap halte",
+  "capacity.stops.stop": "Halte dan layanan",
+  "capacity.stops.areas": "Tempat naik turun",
+  "capacity.stops.perHour": "Bus per jam",
+  "capacity.stops.share": "Bus yang menunggu",
+  "capacity.stops.wait": "Tunggu, menit (rata-rata, terlama)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Antrean terpanjang",
+  "street.loadingAreas": "Tempat naik turun",
+  "street.loadingAreasHelp":
+    "Jumlah bus yang dapat menaikkan penumpang bersamaan di halte ini. Kosong: nilai pustaka. Jika beberapa layanan berbagi halte, angka terbesar yang dipakai.",
+  "capacity.street.together":
+    "Semua layanan jalan berjalan bersama: bus dari layanan berbeda bertemu di halte bersama dan mengantre saat semua tempat naik turun terisi.",
   "acc.title": "Akses ke tujuan",
   "acc.intro":
     "Berapa banyak pekerjaan, sekolah, perguruan tinggi, rumah sakit, dan klinik yang dapat dicapai penduduk setiap zona permintaan dengan angkutan umum dan berjalan kaki dalam 30, 45, dan 60 menit, sebelum dan sesudah jalur proyek. Waktu dihitung dari pintu ke pintu dari pusat zona, dirata-ratakan atas keberangkatan setiap 10 menit dari 07:00 sampai 09:00.",

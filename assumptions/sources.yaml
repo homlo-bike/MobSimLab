@@ -1119,6 +1119,24 @@
   retrieved: 2026-11-16
   checked_via: none
 
+- id: wardman-whelan-2011
+  title: "Wardman, M. and Whelan, G.: Twenty years of rail crowding valuation studies, Transport Reviews 31(3), 379–398 (2011): crowding multipliers of in-vehicle time"
+  publisher: Taylor & Francis
+  url: https://doi.org/10.1080/01441647.2010.519127
+  licence: © Taylor & Francis; numbers cited as facts
+  access: paywalled
+  retrieved: 2026-12-08
+  checked_via: none
+
+- id: spiess-florian-1989
+  title: "Spiess, H. and Florian, M.: Optimal strategies: a new assignment model for transit networks, Transportation Research B 23(2), 83–102 (1989)"
+  publisher: Elsevier
+  url: https://doi.org/10.1016/0191-2615(89)90034-9
+  licence: © Elsevier; method cited
+  access: paywalled
+  retrieved: 2026-12-08
+  checked_via: none
+
 - id: tag-m2
   title: "TAG unit M2.1: Variable Demand Modelling, illustrative nest scale parameters"
   publisher: UK Department for Transport

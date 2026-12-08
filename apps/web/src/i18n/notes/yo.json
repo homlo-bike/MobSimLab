@@ -350,7 +350,9 @@
     "352f88c9": "olùṣètò ìrìn-àjò: ìgbékẹ̀kẹ́sí-kí-o-wọ̀",
     "645d7843": "ìgbéléwọ̀n: àǹfààní ìlera",
     "02807b7f": "ìgbéléwọ̀n: owó-orí epo tí ó sọnù",
-    "26f0b2fe": "ìgbéléwọ̀n: ta ni ó jàǹfààní"
+    "26f0b2fe": "ìgbéléwọ̀n: ta ni ó jàǹfààní",
+    "29dab964": "ìpín ọkọ̀ ìrìnnà gbogbogbò: ìkún èrò",
+    "08129c5c": "àyẹ̀wò ètò: àwọn ọ̀nà òpópónà ń pàdé ní ibùdókọ̀ tí wọ́n pín"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1265,6 +1267,11 @@
     "fb0130d6": "Kò sí orísun ṣíṣí kankan tí ó fún ni ní owó-orí epo ti gbogbo orílẹ̀-èdè, nítorí náà ó jẹ́ 0 títí tí ẹ ó fi tẹ owó-orí orílẹ̀-èdè yín fún lítà kan sí. Ìyípadà owó ni, kì í ṣe àdánù fún àwùjọ: kò yí ENPV padà, a sì ń kà á sí iye owó fún ìnáwó ìjọba nínú ìpín àǹfààní sí iye owó àpapọ̀ ìjọba.",
     "3b9e5ce2": "Ọkọ̀ àpapọ̀ ń tú kg 0.167 CO2e jáde fún kìlómítà kan láti inú páìpù èéfín (DESNZ 2024), lítà kan pẹtiróòlù tàbí díẹ́sẹ̀lì sì tó kg 2.1 sí 2.5, nítorí náà nǹkan bí lítà 0.07 fún kìlómítà kan. Àwọn ọkọ̀ àtijọ́ àti ojú-ọ̀nà tí ó kún ń jó jù bẹ́ẹ̀ lọ.",
     "eede947a": "Owó kan náà níye lórí jù fún ìdílé tí ó tòṣì jù. Green Book gbà láti wọn àǹfààní gẹ́gẹ́ bí owó-wíwọlé àwọn tí ó gbà á, ó sì ní kí a fi àbájáde oníwọ̀n hàn lẹ́gbẹ̀ẹ́ àwọn aláìní ìwọ̀n, kì í ṣe ní ipò wọn. Ó wà ní pípa ní àìyípadà; ìpinnu yín ni — kò yí padà nínú ìṣirò Monte Carlo.",
-    "86649419": "Green Book (2026) ń wọn àǹfààní ẹgbẹ́ kan pẹ̀lú (owó-wíwọlé àárín orílẹ̀-èdè ÷ ti ẹgbẹ́ náà) sí agbára 1.25. Àtúnyẹ̀wò ìwọ̀n ẹ̀dínwó rẹ̀ dámọ̀ràn 1.25: èrò àwọn amòye súnmọ́ 1, ẹ̀rí ìwádìí Britain sì súnmọ́ 1.5, èyí tí ó jẹ́ iye kékeré àti gíga."
+    "86649419": "Green Book (2026) ń wọn àǹfààní ẹgbẹ́ kan pẹ̀lú (owó-wíwọlé àárín orílẹ̀-èdè ÷ ti ẹgbẹ́ náà) sí agbára 1.25. Àtúnyẹ̀wò ìwọ̀n ẹ̀dínwó rẹ̀ dámọ̀ràn 1.25: èrò àwọn amòye súnmọ́ 1, ẹ̀rí ìwádìí Britain sì súnmọ́ 1.5, èyí tí ó jẹ́ iye kékeré àti gíga.",
+    "0d28cc0c": "Ìwọ̀n ìkún ni iye èrò pín sí iye àyè (ìjókòó àti ìdúró). Ìkún máa ń dààmú nígbà tí ọ̀pọ̀ ìjókòó bá kún, ìdá mẹ́ta sí ìdajì àyè nínú bọ́ọ̀sì àti metro.",
+    "11dc3649": "Àtúnyẹ̀wò Wardman àti Whelan ka ìṣẹ́jú kan ní ìdúró sí bí ìṣẹ́jú 1.5 sí 2 láìsí ìkún. Ìwúwo ń gòkè ní ìlà títọ́ láti 1 ní ìwọ̀n ìbẹ̀rẹ̀ sí iye yìí ní ìwọ̀n ìkún 1.",
+    "575cd455": "Lókè ìwọ̀n ìkún 1 àwọn èrò ń dúró sílẹ̀ dípò kí wọ́n fún ara wọn wọlé, nítorí náà ìwúwo dúró síbí, ọ̀nà tó kún sì ń gbé àwọn tí kò ní ọ̀nà mìíràn.",
+    "207c6728": "Ìyípo kọ̀ọ̀kan ń wọn apá kọ̀ọ̀kan pẹ̀lú ìkún rẹ̀ ó sì tún pín; ẹrù jẹ́ àpapọ̀ àwọn ìyípo, ó sì ń dúró lẹ́yìn díẹ̀. 0 ń pín lẹ́ẹ̀kan láìsí ìkún.",
+    "e830cdc5": "Àyè ìgbéèrò ni ẹ̀gbẹ́ ọ̀nà tí bọ́ọ̀sì kan ti ń gbé èrò (TCQSM orí 6). Ọ̀pọ̀ ibùdókọ̀ ní ọ̀kan, àwọn ibùdókọ̀ tí a pín tí ọwọ́ wọn dí sábà máa ń ní méjì tàbí mẹ́ta. Iye tí ibùdókọ̀ fúnra rẹ̀ ní nínú irinṣẹ́ ọ̀nà òpópónà ló ń borí."
   }
 }

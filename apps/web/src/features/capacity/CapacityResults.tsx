@@ -15,8 +15,8 @@ import {
 } from "./capacityText";
 import { pickStreetParams } from "./loadPlans";
 import type { LineLoad } from "./loads";
-import { STREET_RUN_DEFAULTS, type StreetLineResult, TRAFFIC_FACTOR } from "./streetRun";
-import { LoadMetrics, StreetCard } from "./SystemResults";
+import { STREET_RUN_DEFAULTS, type StopResult, type StreetLineResult, TRAFFIC_FACTOR } from "./streetRun";
+import { LoadMetrics, StopQueues, StreetCard } from "./SystemResults";
 import type { CapacityParams, CapacityRun as Run, LineInfo, Point } from "./types";
 
 /** A rail line's result: its planned service and the other frequencies tried. */
@@ -93,11 +93,14 @@ export function RunResults({
 /** Purpose: the street lines' results, and how the passenger loads were worked out. */
 export function StreetResults({
   results: streetResults,
+  stops = [],
   loads,
   advanced,
   prefs,
 }: {
   results: StreetLineResult[];
+  /** Bus queues at the stops the lines call at. */
+  stops?: StopResult[];
   loads: Record<string, LineLoad>;
   advanced: Partial<CapacityParams>;
   prefs?: Record<string, number>;
@@ -111,6 +114,10 @@ export function StreetResults({
           {streetResults.map((r) => (
             <StreetCard key={r.index} r={r} load={loads[`street:${r.index}`]} />
           ))}
+          {stops.length > 0 && <StopQueues stops={stops} />}
+          {streetResults.length > 1 && (
+            <p className="text-xs text-slate-500">{t("capacity.street.together")}</p>
+          )}
           <p className="text-xs text-slate-500">
             {t("capacity.street.method", {
               runs: pickStreetParams(advanced).stability_runs ?? STREET_RUN_DEFAULTS.stability_runs,

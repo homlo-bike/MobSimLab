@@ -715,7 +715,12 @@
     "appraisal.fuel_tax.duty": "Mineralölsteuer je Liter, die dem Staat entgeht, wenn Autofahrten wechseln (0: nicht gezählt)",
     "appraisal.fuel_tax.litres_per_km": "Kraftstoff, den ein Pkw je km verbraucht, für die entgangene Mineralölsteuer",
     "appraisal.equity.count": "Verteilungsgewichte auf den Nutzen für die Fahrgäste: 1 neben den ungewichteten Ergebnissen gezeigt, 0 nicht berücksichtigt",
-    "appraisal.equity.elasticity": "Elastizität des Grenznutzens des Einkommens in den Verteilungsgewichten"
+    "appraisal.equity.elasticity": "Elastizität des Grenznutzens des Einkommens in den Verteilungsgewichten",
+    "demand.transit.crowding.start_load_factor": "ÖPNV-Umlegung: Auslastung, ab der das Gedränge die Fahrt belastet",
+    "demand.transit.crowding.full_multiplier": "ÖPNV-Umlegung: Gewicht einer Fahrminute, wenn jeder Platz besetzt ist",
+    "demand.transit.crowding.max_multiplier": "ÖPNV-Umlegung: höchstes Gewicht einer Fahrminute in einem überfüllten Fahrzeug",
+    "demand.transit.crowding.rounds": "ÖPNV-Umlegung: Runden der Umlegung mit Gedränge (0 für keine)",
+    "street.stop_loading_areas": "Halteplätze einer Bushaltestelle ohne eigene Angabe (Busse, die gleichzeitig Fahrgäste aufnehmen können)"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

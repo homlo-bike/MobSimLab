@@ -50,6 +50,7 @@ A point sits where you click, on the nearest street the vehicle may use. Each ti
 - New points are **via** points (small circles): they shape the path and carry no passengers. Select a point, in the list or on the map, to make it a **Stop** or an **End stop**, rename it, or delete it. Stops show as numbered squares with their name. A stop takes the street name until you rename it.
 - A selected stop has **Features** to mark what it has (step-free access, ramp, lift, escalator, tactile paving, toilets, bike parking). The [Schematic](schematic.md) tab shows them as symbols.
 - Each stop shows its bus bay to scale on the sidewalk where it is served.
+- A selected stop has **Loading areas**: how many buses can board there at the same time. Left empty, it takes the library's `street.stop_loading_areas` (1). The [system test](simulator.md#street-lines) runs all street lines together; where lines share a stop, the largest number given at it counts, and further buses queue behind the stop.
 - **Optimise** chooses the travel direction at every via point for the shortest whole circuit. **Clear line** removes all points.
 
 ## The panel

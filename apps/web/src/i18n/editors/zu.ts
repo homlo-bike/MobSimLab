@@ -1879,6 +1879,30 @@ export const editorsZu = {
   "suggest.notRouted":
     "{name}: awutholakalanga umzila ophelele emigwaqweni. Vula umzila bese uhambisa izitobhi zawo ezibomvu uziyise emigwaqweni ibhasi elingasebenzisa yona.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Abagibeli engxenyeni ngayinye ngokusebenza kwemodeli yesidingo, kuhlanganise ukushintsha imigqa nesixuku.",
+  "capacity.loads.sections": "Izinga lomthwalo ngengxenye, {time}",
+  "capacity.loads.section": "Ingxenye",
+  "capacity.loads.perTrip": "Abagibeli emotweni ngayinye",
+  "capacity.loads.factor": "Izinga lomthwalo",
+  "capacity.stops.title": "Amabhasi eziteshini",
+  "capacity.stops.queued":
+    "Eziteshini ezingu-{n} kwezingu-{total}, amabhasi alinda ngemuva kwesiteshi kuze kuvuleke indawo yokulayisha.",
+  "capacity.stops.none":
+    "Alikho ibhasi elilinda indawo yokulayisha: isiteshi ngasinye sinendawo yamabhasi ama khona.",
+  "capacity.stops.table": "Imigqa yokulinda esiteshini ngasinye",
+  "capacity.stops.stop": "Isiteshi nemigqa",
+  "capacity.stops.areas": "Izindawo zokulayisha",
+  "capacity.stops.perHour": "Amabhasi ngehora",
+  "capacity.stops.share": "Amabhasi alindayo",
+  "capacity.stops.wait": "Ukulinda, imiz (isilinganiso, okude kakhulu)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Umugqa omude kakhulu",
+  "street.loadingAreas": "Izindawo zokulayisha",
+  "street.loadingAreasHelp":
+    "Amabhasi angalayisha abagibeli kulesi siteshi ngesikhathi esisodwa. Akunalutho: inani lomtapo. Uma imigqa yabelana ngesiteshi, kubalwa inombolo enkulu kakhulu.",
+  "capacity.street.together":
+    "Yonke imigqa yemigwaqo yahamba ndawonye: amabhasi emigqa ehlukene ahlangana eziteshini ezabelwanayo futhi ame emgqeni lapho zonke izindawo zokulayisha zigcwele.",
   "acc.title": "Ukufinyelela ezindaweni",
   "acc.intro":
     "Mangaki imisebenzi, izikole, amanyuvesi, izibhedlela nemitholampilo abantu besigodi ngasinye sesidingo abangafinyelela kuyo ngezokuthutha zomphakathi nangezinyawo phakathi kwemizuzu engu-30, 45 no-60, ngaphambi nangemva kwemizila yephrojekthi. Isikhathi sisuka emnyango kuya emnyango kusukela maphakathi nesigodi, isilinganiso sokuhamba njalo ngemizuzu engu-10 kusukela ku-07:00 kuya ku-09:00.",

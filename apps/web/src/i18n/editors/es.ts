@@ -1853,6 +1853,30 @@ export const editorsEs = {
   "suggest.notRouted":
     "{name}: no se encontró una ruta completa por las calles. Abra la línea y mueva sus paradas rojas a calles que el autobús pueda usar.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Viajeros por tramo según la ejecución del modelo de demanda, con transbordos entre líneas y aglomeración.",
+  "capacity.loads.sections": "Ocupación por tramo, {time}",
+  "capacity.loads.section": "Tramo",
+  "capacity.loads.perTrip": "Viajeros por vehículo",
+  "capacity.loads.factor": "Ocupación",
+  "capacity.stops.title": "Autobuses en las paradas",
+  "capacity.stops.queued":
+    "En {n} de {total} paradas los autobuses esperan detrás de la parada a que quede libre una plaza de parada.",
+  "capacity.stops.none":
+    "Ningún autobús espera plaza: cada parada tiene sitio para los autobuses que paran en ella.",
+  "capacity.stops.table": "Colas en cada parada",
+  "capacity.stops.stop": "Parada y líneas",
+  "capacity.stops.areas": "Plazas de parada",
+  "capacity.stops.perHour": "Autobuses por hora",
+  "capacity.stops.share": "Autobuses que esperan",
+  "capacity.stops.wait": "Espera, min (media, la más larga)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Cola más larga",
+  "street.loadingAreas": "Plazas de parada",
+  "street.loadingAreasHelp":
+    "Autobuses que pueden cargar viajeros en esta parada a la vez. Vacío: el valor de la biblioteca. Si varias líneas comparten la parada, cuenta el número mayor.",
+  "capacity.street.together":
+    "Todas las líneas de calle circularon juntas: los autobuses de distintas líneas coinciden en las paradas compartidas y hacen cola cuando todas las plazas están ocupadas.",
   "acc.title": "Acceso a oportunidades",
   "acc.intro":
     "Cuántos empleos, escuelas, universidades, hospitales y consultorios alcanzan las personas de cada zona de demanda en transporte público y a pie en 30, 45 y 60 minutos, antes y después de las líneas del proyecto. Los tiempos son de puerta a puerta desde el centro de la zona, promediados sobre salidas cada 10 minutos de 07:00 a 09:00.",

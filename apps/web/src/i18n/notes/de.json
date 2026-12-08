@@ -350,7 +350,9 @@
     "352f88c9": "Reiseplaner: Bike and Ride",
     "645d7843": "Bewertung: Gesundheitsnutzen",
     "02807b7f": "Bewertung: entgangene Mineralölsteuer",
-    "26f0b2fe": "Bewertung: wer profitiert"
+    "26f0b2fe": "Bewertung: wer profitiert",
+    "29dab964": "ÖPNV-Umlegung: Gedränge",
+    "08129c5c": "Systemtest: Straßenlinien treffen sich an gemeinsamen Haltestellen"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1265,6 +1267,11 @@
     "fb0130d6": "Keine offene Quelle nennt die Mineralölsteuer für jedes Land, daher ist sie 0, bis Sie die Steuer Ihres Landes je Liter eingeben. Sie ist eine Umverteilung, kein Verlust für die Gesellschaft: Sie ändert den ENPV nicht und zählt als Kosten für den öffentlichen Haushalt im Verhältnis des Nutzens zu den Nettokosten für den Staat.",
     "3b9e5ce2": "Ein durchschnittlicher Pkw stößt am Auspuff 0,167 kg CO2e je km aus (DESNZ 2024), ein Liter Benzin oder Diesel etwa 2,1 bis 2,5 kg, also etwa 0,07 Liter je km. Ältere Autos und verstopfte Straßen verbrauchen mehr.",
     "eede947a": "Ein Geldbetrag ist einem ärmeren Haushalt mehr wert. Das Green Book erlaubt, Nutzen nach dem Einkommen der Empfänger zu gewichten, und verlangt, die gewichteten Ergebnisse neben den ungewichteten zu zeigen, nie an ihrer Stelle. Standardmäßig aus; Ihre Entscheidung — im Monte-Carlo-Lauf festgehalten.",
-    "86649419": "Das Green Book (2026) gewichtet den Nutzen einer Gruppe mit (Medianeinkommen des Landes ÷ dem der Gruppe) hoch 1,25. Seine Überprüfung des Diskontsatzes empfiehlt 1,25: Fachleute liegen um 1, die britische Empirie um 1,5; das ergibt den niedrigen und den hohen Wert."
+    "86649419": "Das Green Book (2026) gewichtet den Nutzen einer Gruppe mit (Medianeinkommen des Landes ÷ dem der Gruppe) hoch 1,25. Seine Überprüfung des Diskontsatzes empfiehlt 1,25: Fachleute liegen um 1, die britische Empirie um 1,5; das ergibt den niedrigen und den hohen Wert.",
+    "0d28cc0c": "Auslastung ist Fahrgäste durch Plätze (Sitz- und Stehplätze). Fahrgäste stört das Gedränge, sobald die meisten Sitze belegt sind, in Bus und Metro etwa ein Drittel bis die Hälfte der Plätze.",
+    "11dc3649": "Die Übersicht von Wardman und Whelan setzt eine Stehminute mit etwa 1,5 bis 2 Minuten ohne Gedränge gleich. Das Gewicht steigt linear von 1 bei der Anfangsauslastung bis zu diesem Wert bei Auslastung 1.",
+    "575cd455": "Über Auslastung 1 bleiben Fahrgäste zurück, statt sich hineinzuzwängen; daher endet das Gewicht hier, und eine überlastete Linie trägt weiter die Fahrgäste ohne andere Wahl.",
+    "207c6728": "Jede Runde gewichtet jeden Abschnitt nach seinem Gedränge und legt neu um; die Belastungen werden über die Runden gemittelt und stehen nach wenigen fest. 0 legt einmal ohne Gedränge um.",
+    "e830cdc5": "Ein Halteplatz ist der Bordsteinplatz, an dem ein Bus Fahrgäste aufnimmt (TCQSM Kapitel 6). Die meisten Haltestellen haben einen, stark genutzte gemeinsame oft zwei oder drei. Die eigene Zahl einer Haltestelle im Straßenlinien-Werkzeug geht vor."
   }
 }

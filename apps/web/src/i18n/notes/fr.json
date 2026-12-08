@@ -350,7 +350,9 @@
     "352f88c9": "planificateur d’itinéraires : vélo et transports en commun",
     "645d7843": "évaluation : bénéfice santé",
     "02807b7f": "évaluation : taxe sur les carburants perdue",
-    "26f0b2fe": "évaluation : qui y gagne"
+    "26f0b2fe": "évaluation : qui y gagne",
+    "29dab964": "affectation TC : affluence",
+    "08129c5c": "test du système : lignes routières se rencontrant aux arrêts communs"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1265,6 +1267,11 @@
     "fb0130d6": "Aucune source ouverte ne donne la taxe sur les carburants de chaque pays ; elle vaut donc 0 tant que vous n'entrez pas celle de votre pays par litre. C'est un transfert, pas une perte pour la société : elle ne change pas la VANE et compte comme un coût pour le budget public dans le ratio des bénéfices au coût net pour l'État.",
     "3b9e5ce2": "Une voiture moyenne émet 0,167 kg CO2e par km à l'échappement (DESNZ 2024) et un litre d'essence ou de gazole environ 2,1 à 2,5 kg, soit environ 0,07 litre par km. Les voitures plus anciennes et les rues encombrées consomment davantage.",
     "eede947a": "Une même somme vaut davantage pour un ménage plus pauvre. Le Green Book permet de pondérer les bénéfices selon le revenu de ceux qui les reçoivent, et demande d'afficher les résultats pondérés à côté des résultats non pondérés, jamais à leur place. Désactivé par défaut ; votre choix — fixe dans le calcul de Monte-Carlo.",
-    "86649419": "Le Green Book (2026) pondère le bénéfice d'un groupe par (revenu médian national ÷ celui du groupe) à la puissance 1,25. Sa révision du taux d'actualisation recommande 1,25 : les avis d'experts se situent vers 1 et les données empiriques britanniques vers 1,5, ce qui donne les valeurs basse et haute."
+    "86649419": "Le Green Book (2026) pondère le bénéfice d'un groupe par (revenu médian national ÷ celui du groupe) à la puissance 1,25. Sa révision du taux d'actualisation recommande 1,25 : les avis d'experts se situent vers 1 et les données empiriques britanniques vers 1,5, ce qui donne les valeurs basse et haute.",
+    "0d28cc0c": "Le taux de charge est le nombre de voyageurs rapporté aux places (assises et debout). L’affluence gêne dès que la plupart des sièges sont pris, soit un tiers à la moitié des places en bus et métro.",
+    "11dc3649": "La revue de Wardman et Whelan évalue une minute debout à environ 1,5 à 2 minutes sans affluence. Le poids croît en ligne droite de 1 au taux de départ jusqu’à cette valeur pour un taux de charge de 1.",
+    "575cd455": "Au-delà d’un taux de charge de 1, des voyageurs restent à quai au lieu de se serrer ; le poids s’arrête donc ici et une ligne surchargée transporte encore ceux qui n’ont pas d’autre choix.",
+    "207c6728": "Chaque tour pondère chaque tronçon par son affluence et affecte à nouveau ; les charges sont moyennées sur les tours, qui se stabilisent en quelques-uns. 0 affecte une fois sans affluence.",
+    "e830cdc5": "Un poste à quai est l’espace de bordure où un bus prend ses voyageurs (TCQSM, chapitre 6). La plupart des arrêts en ont un, les arrêts communs chargés souvent deux ou trois. Le nombre propre à l’arrêt dans l’outil des lignes routières l’emporte."
   }
 }

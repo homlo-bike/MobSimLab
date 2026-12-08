@@ -209,6 +209,22 @@
       check: unverified
       rationale: "Buses and trams in the general traffic of a main road lose time in queues at signals and in jams; at peak, urban bus speeds in mixed traffic are commonly 20–50 % below those in a reserved lane (TCQSM bus running speed and lane type adjustments; HCM urban street speeds). The central 25 % is a planning value until the simulation measures it; set a bus or tram lane in the GIS tab to remove it."
 
+- key: street.stop_loading_areas
+  label: "Loading areas of a bus stop where the planner gave none (buses that can board at the same time)"
+  group: Depots and streets
+  unit: count
+  used_by: ["system test: street lines meeting at shared stops"]
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 1
+      high: 3
+      basis: documented
+      sources: [tcqsm3]
+      check: unverified
+      rationale: "A loading area is the kerb space for one bus to board (TCQSM chapter 6). Most stops have one; busy shared stops often two or three. A stop's own number in the street line tool wins."
+
 - key: street.junction_wait_signals_s
   label: "Expected wait of a bus at traffic lights, per junction passed"
   group: Depots and streets

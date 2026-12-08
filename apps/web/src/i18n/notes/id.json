@@ -350,7 +350,9 @@
     "352f88c9": "perencana perjalanan: bike and ride",
     "645d7843": "penilaian: manfaat kesehatan",
     "02807b7f": "penilaian: pajak bahan bakar yang hilang",
-    "26f0b2fe": "penilaian: siapa yang diuntungkan"
+    "26f0b2fe": "penilaian: siapa yang diuntungkan",
+    "29dab964": "pembebanan angkutan umum: kepadatan",
+    "08129c5c": "uji sistem: layanan jalan bertemu di halte bersama"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1265,6 +1267,11 @@
     "fb0130d6": "Tidak ada sumber terbuka yang memberi pajak bahan bakar setiap negara, jadi nilainya 0 sampai Anda memasukkan pajak per liter negara Anda. Ini transfer, bukan kerugian bagi masyarakat: tidak mengubah ENPV, dan dihitung sebagai biaya anggaran publik dalam rasio manfaat terhadap biaya bersih pemerintah.",
     "3b9e5ce2": "Mobil rata-rata mengeluarkan 0,167 kg CO2e per km dari knalpot (DESNZ 2024) dan satu liter bensin atau solar sekitar 2,1 sampai 2,5 kg, jadi sekitar 0,07 liter per km. Mobil yang lebih tua dan jalan yang macet memakai lebih banyak.",
     "eede947a": "Jumlah uang yang sama lebih berharga bagi rumah tangga yang lebih miskin. Green Book mengizinkan manfaat diberi bobot menurut pendapatan penerimanya, dan meminta hasil berbobot ditampilkan di samping hasil tanpa bobot, tidak pernah menggantikannya. Mati secara bawaan; pilihan Anda — tetap dalam perhitungan Monte Carlo.",
-    "86649419": "Green Book (2026) membobot manfaat suatu kelompok dengan (pendapatan median nasional ÷ pendapatan kelompok) pangkat 1,25. Tinjauan tingkat diskontonya merekomendasikan 1,25: pendapat ahli berkisar 1 dan bukti empiris Inggris berkisar 1,5, yang menjadi nilai rendah dan tinggi."
+    "86649419": "Green Book (2026) membobot manfaat suatu kelompok dengan (pendapatan median nasional ÷ pendapatan kelompok) pangkat 1,25. Tinjauan tingkat diskontonya merekomendasikan 1,25: pendapat ahli berkisar 1 dan bukti empiris Inggris berkisar 1,5, yang menjadi nilai rendah dan tinggi.",
+    "0d28cc0c": "Faktor muat adalah penumpang dibagi tempat (duduk dan berdiri). Kepadatan mulai terasa saat sebagian besar kursi terisi, sekitar sepertiga hingga separuh tempat di bus dan metro.",
+    "11dc3649": "Tinjauan Wardman dan Whelan menilai satu menit berdiri setara sekitar 1,5 hingga 2 menit tanpa kepadatan. Bobot naik lurus dari 1 pada faktor muat awal hingga nilai ini pada faktor muat 1.",
+    "575cd455": "Di atas faktor muat 1 penumpang tertinggal alih-alih berdesakan, jadi bobot berhenti di sini dan layanan yang kelebihan muatan tetap mengangkut yang tidak punya pilihan.",
+    "207c6728": "Tiap putaran membobot setiap ruas menurut kepadatannya lalu membebani ulang; beban adalah rata-rata putaran dan stabil setelah beberapa. 0 membebani sekali tanpa kepadatan.",
+    "e830cdc5": "Tempat naik turun adalah ruang tepi trotoar untuk satu bus menaikkan penumpang (TCQSM bab 6). Kebanyakan halte punya satu, halte bersama yang ramai sering dua atau tiga. Angka halte sendiri di alat layanan jalan yang berlaku."
   }
 }

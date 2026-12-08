@@ -15,6 +15,8 @@ export interface SavedPoint {
   features?: string[];
   /** How a stop is built; absent: curbside. */
   design?: StopDesign;
+  /** Buses that can board at the stop at the same time; absent: the library's `street.stop_loading_areas`. */
+  loading_areas?: number;
 }
 
 /** One street line: what the planner drew and set, plus the route last computed from it. */

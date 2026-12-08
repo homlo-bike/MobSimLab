@@ -1788,6 +1788,28 @@ export const editorsIg = {
   "suggest.notRouted":
     "{name}: a hụghị ụzọ zuru oke n'okporo ụzọ. Mepee ụzọ ahụ ma bugharịa ebe nkwụsị ya na-acha uhie uhie gaa n'okporo ụzọ ụgbọ ala nwere ike iji.",
   "suggest.checkLine": "{name}: {check}",
+  "capacity.loads.fromDemand":
+    "Ndị njem n'akụkụ ọ bụla site na ọrụ ụdị ọchịchọ, gụnyere ịgbanwe ụzọ na ịjụ ọnụ.",
+  "capacity.loads.sections": "Ọkwa ibu n'akụkụ ọ bụla, {time}",
+  "capacity.loads.section": "Akụkụ",
+  "capacity.loads.perTrip": "Ndị njem n'ụgbọ ọ bụla",
+  "capacity.loads.factor": "Ọkwa ibu",
+  "capacity.stops.title": "Bọs n'ọdụ",
+  "capacity.stops.queued": "N'ọdụ {n} n'ime {total}, bọs na-eche n'azụ ọdụ ruo mgbe ebe ibuli ga-adị efu.",
+  "capacity.stops.none": "Ọ dịghị bọs na-eche ebe ibuli: ọdụ ọ bụla nwere ohere maka bọs na-akwụsị.",
+  "capacity.stops.table": "Ahịrị n'ọdụ ọ bụla",
+  "capacity.stops.stop": "Ọdụ na ụzọ",
+  "capacity.stops.areas": "Ebe ibuli",
+  "capacity.stops.perHour": "Bọs kwa awa",
+  "capacity.stops.share": "Bọs na-eche",
+  "capacity.stops.wait": "Nche, nkeji (nkezi, kachasị ogologo)",
+  "capacity.stops.waitValue": "{mean} · {max}",
+  "capacity.stops.longest": "Ahịrị kachasị ogologo",
+  "street.loadingAreas": "Ebe ibuli",
+  "street.loadingAreasHelp":
+    "Ọnụ ọgụgụ bọs nwere ike ibuli ndị njem n'ọdụ a n'otu oge. Efu: uru ọbá akwụkwọ. Ọ bụrụ na ụzọ dị iche iche na-ekerịta ọdụ, a na-agụ ọnụ ọgụgụ kachasị ukwuu.",
+  "capacity.street.together":
+    "Ụzọ okporo ámá niile gbara ọsọ ọnụ: bọs nke ụzọ dị iche iche na-ezute n'ọdụ ha na-ekerịta ma na-akwụ n'ahịrị mgbe ebe ibuli niile juru.",
   "acc.title": "Ịnweta ebe dị iche iche",
   "acc.intro":
     "Ole ọrụ, ụlọ akwụkwọ, mahadum, ụlọ ọgwụ na ebe nlekọta ndị mmadụ nọ n'ógbè ọchịchọ ọ bụla nwere ike iru site n'ụgbọ njem ọha na ije ụkwụ n'ime nkeji 30, 45 na 60, tupu na mgbe ahịrị ọrụ ahụ gasịrị. Oge bụ site n'ọnụ ụzọ ruo n'ọnụ ụzọ site n'etiti ógbè, nkezi nke mbido ọ bụla nkeji 10 site na 07:00 ruo 09:00.",

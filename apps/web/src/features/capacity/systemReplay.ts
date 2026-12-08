@@ -22,6 +22,7 @@ import {
   plannedOffsets,
   random,
   runTrips,
+  type StreetTrip,
   TRAFFIC_FACTOR,
   type Step,
   type StreetRunParams,
@@ -343,7 +344,7 @@ export function streetVehicles(
   p: StreetRunParams,
   begin: number,
   frames: number,
-  opts: { parking?: (vehicle: number) => Parking | null; planned?: boolean } = {},
+  opts: { parking?: (vehicle: number) => Parking | null; planned?: boolean; trips?: StreetTrip[] } = {},
 ): Vehicle[] {
   const steps = circuit(line);
   if (!steps) return [];
@@ -355,7 +356,8 @@ export function streetVehicles(
   // As planned: every trip meets the expected traffic (the factor's most likely value).
   const [lo, mode, hi] = TRAFFIC_FACTOR;
   const rnd = opts.planned ? () => (mode - lo) / (hi - lo) : random(p.seed * 7919 + index * 31);
-  const trips = runTrips(line, steps, deps, planned, vehicles, rnd);
+  // The trips as the street lines ran together when given, else this line on its own.
+  const trips = opts.trips ?? runTrips(line, steps, deps, planned, vehicles, rnd);
   const home: LonLat = steps.at(-1)!.at;
   const out: Vehicle[] = [];
   const last = frames - 1;
@@ -509,7 +511,12 @@ export function systemReplay(
   rail: { replay: RailReplay; locate: Locate; colors: Record<string, string> } | null,
   streets: readonly { line: SavedStreetLine; index: number; color: string }[],
   p: StreetRunParams,
-  opts: { parking?: (line: number, vehicle: number) => Parking | null; planned?: boolean } = {},
+  opts: {
+    parking?: (line: number, vehicle: number) => Parking | null;
+    planned?: boolean;
+    /** The street lines' trips as they ran together, by the line's index among the project's street lines. */
+    trips?: ReadonlyMap<number, StreetTrip[]>;
+  } = {},
 ): Replay | null {
   const streetBegin = p.from_s - p.warmup_s;
   const streetEnd = p.to_s + p.recovery_s;
@@ -532,6 +539,7 @@ export function systemReplay(
     const own = streetVehicles(line, index, li, p, begin, frames, {
       parking: opts.parking ? (v) => opts.parking!(index, v) : undefined,
       planned: opts.planned,
+      trips: opts.planned ? undefined : opts.trips?.get(index),
     });
     if (!own.length) continue;
     lines.push({ index: li, name: line.name, color, mode: line.profile.mode });
