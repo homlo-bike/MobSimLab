@@ -1281,6 +1281,12 @@
     "02bc3802": "HCM tính một xe nặng bằng 2 ô tô (1 cộng hiệu chỉnh 1,0) cho năng lực; xe buýt nối toa dài chiếm nhiều chỗ hơn. Lưu lượng và v/c tính mỗi xe tuyến bằng giá trị này.",
     "a9ad6629": "HCM dừng mọi hướng: khoảng cách xuất phát khoảng 4 giây khi mọi nhánh đều đông, 3,2 giây khi không có dòng xung đột. Báo cáo lấy một ô tô cho mỗi khoảng thời gian này trên mỗi làn, đơn giản hóa chương 21.",
     "b26f1abe": "Không hướng dẫn nào đặt ngưỡng. Một kết quả có độ bất định dựa dưới một phần ba vào các giá trị chưa ai kiểm tra thì chủ yếu dựa trên dữ liệu của bạn và các nguồn đã đọc; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
-    "7f9beb2c": "Không hướng dẫn nào đặt ngưỡng. Khi phần lớn độ bất định của một kết quả dựa vào các giá trị mặc định chưa kiểm tra, kết quả nói về các giá trị đó nhiều hơn là về dự án; hãy chỉnh tỷ lệ theo việc rà soát của bạn."
+    "7f9beb2c": "Không hướng dẫn nào đặt ngưỡng. Khi phần lớn độ bất định của một kết quả dựa vào các giá trị mặc định chưa kiểm tra, kết quả nói về các giá trị đó nhiều hơn là về dự án; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
+    "93c020cd": "Đầu dò ưu tiên xe buýt đặt đủ xa trước vạch dừng để đèn kịp phản ứng, thường 8–15 giây chạy: khoảng 100 m trong đô thị. Mỗi nút giao có thể đặt khoảng cách riêng.",
+    "8932ae81": "TCRP Report 118 và hầu hết hệ thống giới hạn kéo dài xanh ở 10–20 giây, để dòng xe cắt ngang chờ thêm tối đa chừng đó; 15 giây là thiết lập phổ biến.",
+    "497b4ecb": "Xanh sớm không được cắt xanh của hướng khác dưới mức tối thiểu: khoảng 7 giây trong đô thị (5 giây trên phố nhỏ, 10 giây nơi nhiều người đi bộ qua), để không ai nhận xanh quá ngắn.",
+    "264ba0f6": "Pha chèn chỉ cần cho xe buýt hoặc tàu điện đang chờ đi qua: 6–12 giây xanh, rồi chu kỳ tiếp tục từ chỗ đã dừng.",
+    "a13373ec": "Đèn vàng kéo dài 3 giây ở hầu hết thành phố với 50 km/h, đến 4 giây trên đường nhanh hơn; pha chèn có cùng đèn vàng ở hai phía.",
+    "e85e5217": "Ưu tiên có điều kiện thường chỉ dành cho xe trễ 1–3 phút trở lên, để xe đúng giờ không lấy xanh của dòng cắt ngang; 2 phút trùng với ngưỡng trễ của kết quả."
   }
 }

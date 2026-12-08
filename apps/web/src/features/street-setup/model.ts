@@ -2,7 +2,14 @@ import { tNow } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/en";
 import type { DelayShares } from "../street-lines/types";
 import { layoutOf, type Layout } from "./sections";
-import type { JunctionControl, JunctionSetup, StreetInfo, StreetSetup, TramShare } from "./types";
+import type {
+  JunctionControl,
+  JunctionPriority,
+  JunctionSetup,
+  StreetInfo,
+  StreetSetup,
+  TramShare,
+} from "./types";
 
 /** Assumption `street.mixed_traffic_delay_share` (central): extra running time in a main road's traffic. */
 export const MIXED_DELAY = 0.25;
@@ -156,18 +163,21 @@ export interface JunctionPatch {
   main?: number[] | null;
   priority_crossings?: boolean | null;
   pedestrians_per_hour?: number | null;
+  /** Signal priority at its lights; `null`: as the lines set it. */
+  signal_priority?: JunctionPriority | null;
 }
 
 /**
  * Purpose: the list with one junction's setup changed: its control (lights, two-way stop, all-way stop or none),
- * a two-way stop's main road, its priority crossings or how many people walk across them an hour. A part set to `null` goes back to what OSM maps; a setup
+ * a two-way stop's main road, its priority crossings, how many people walk across them an hour, or the signal
+ * priority of its lights for street lines. A part set to `null` goes back to what OSM maps; a setup
  * left with nothing of its own is removed. `signals` follows the control, for the engines that only know lights.
  */
 export function setJunction(
   list: readonly JunctionSetup[],
   junction: Omit<
     JunctionSetup,
-    "signals" | "control" | "main" | "priority_crossings" | "pedestrians_per_hour"
+    "signals" | "control" | "main" | "priority_crossings" | "pedestrians_per_hour" | "signal_priority"
   >,
   patch: JunctionPatch,
 ): JunctionSetup[] {
@@ -178,6 +188,7 @@ export function setJunction(
     main: old?.main,
     crossings: old?.priority_crossings,
     people: old?.pedestrians_per_hour,
+    priority: old?.signal_priority,
   };
   const control = patch.control === undefined ? before.control : (patch.control ?? undefined);
   const main = patch.main === undefined ? before.main : (patch.main ?? undefined);
@@ -185,6 +196,8 @@ export function setJunction(
     patch.priority_crossings === undefined ? before.crossings : (patch.priority_crossings ?? undefined);
   const people =
     patch.pedestrians_per_hour === undefined ? before.people : (patch.pedestrians_per_hour ?? undefined);
+  const priority =
+    patch.signal_priority === undefined ? before.priority : (patch.signal_priority ?? undefined);
   const next: JunctionSetup = { nodes: junction.nodes, lonlat: junction.lonlat };
   if (junction.name) next.name = junction.name;
   if (control) {
@@ -194,7 +207,11 @@ export function setJunction(
   if (control === "two_way_stop" && main?.length) next.main = main;
   if (crossings !== undefined) next.priority_crossings = crossings;
   if (people !== undefined) next.pedestrians_per_hour = people;
-  return next.control || next.priority_crossings !== undefined || next.pedestrians_per_hour !== undefined
+  if (priority !== undefined) next.signal_priority = priority;
+  return next.control ||
+    next.priority_crossings !== undefined ||
+    next.pedestrians_per_hour !== undefined ||
+    next.signal_priority !== undefined
     ? [...rest, next]
     : rest;
 }

@@ -16,7 +16,14 @@ import type { MessageKey } from "../../i18n/messages";
 import { TimeInput } from "../railways/ServiceLinesPanel";
 import { formatLength } from "./geojson";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
-import { defaultFareCollection, type FareCollection, MODE_ORDER, MODES, type Timing } from "./modes";
+import {
+  defaultFareCollection,
+  type FareCollection,
+  MODE_ORDER,
+  MODES,
+  PRIORITY_ACTIONS,
+  type Timing,
+} from "./modes";
 import { vehicleById, vehiclesFor } from "./service";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
@@ -865,6 +872,50 @@ export function LinePanel(props: Props) {
                   ))}
                 </select>
               </label>
+              <label className="flex items-center justify-between gap-2">
+                <span>{t("street.priority")}</span>
+                <select
+                  value={timing.signalPriority?.when ?? "off"}
+                  onChange={(e) => {
+                    const when = e.target.value as "off" | "always" | "late";
+                    a.setTiming({
+                      ...timing,
+                      signalPriority:
+                        when === "off"
+                          ? undefined
+                          : { when, actions: timing.signalPriority?.actions ?? [...PRIORITY_ACTIONS] },
+                    });
+                  }}
+                  className="rounded border border-slate-300 bg-slate-50 p-1"
+                >
+                  {(["off", "always", "late"] as const).map((w) => (
+                    <option key={w} value={w}>
+                      {t(`street.priority.${w}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {timing.signalPriority && (
+                <fieldset className="flex flex-wrap gap-x-3 gap-y-1 ps-2">
+                  <legend className="sr-only">{t("street.priority.actions")}</legend>
+                  {PRIORITY_ACTIONS.map((act) => (
+                    <label key={act} className="flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={timing.signalPriority!.actions.includes(act)}
+                        onChange={(e) => {
+                          const sp = timing.signalPriority!;
+                          const actions = e.target.checked
+                            ? PRIORITY_ACTIONS.filter((x) => x === act || sp.actions.includes(x))
+                            : sp.actions.filter((x) => x !== act);
+                          a.setTiming({ ...timing, signalPriority: { ...sp, actions } });
+                        }}
+                      />
+                      {t(`street.priority.action.${act}`)}
+                    </label>
+                  ))}
+                </fieldset>
+              )}
             </>
           )}
           <label className="flex items-center gap-2">

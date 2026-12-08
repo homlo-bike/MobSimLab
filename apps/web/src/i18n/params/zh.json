@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "路口报告：一辆公交车或有轨电车折算的小汽车数",
     "road.junction_allway_headway_s": "路口报告：全向停车路口同一车道两辆车驶离的间隔",
     "appraisal.confidence.high_below": "可信度等级：结果依赖未核查数值的比例低于此值时为高",
-    "appraisal.confidence.low_from": "可信度等级：结果依赖未核查数值的比例达到此值时为低"
+    "appraisal.confidence.low_from": "可信度等级：结果依赖未核查数值的比例达到此值时为低",
+    "road.tsp_detect_m": "信号优先：公交车或有轨电车在信号灯前发出请求的距离",
+    "road.tsp_max_extension_s": "信号优先：一次绿灯的最长延长",
+    "road.tsp_min_green_s": "信号优先：缩短红灯时留给其他流向的最短绿灯",
+    "road.tsp_insert_green_s": "信号优先：插入相位的绿灯时长",
+    "road.tsp_yellow_s": "信号优先：插入相位前后的黄灯",
+    "road.tsp_late_min": "信号优先：车辆被视为晚点的分钟数"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

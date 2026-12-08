@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "Ripoti ya makutano: magari ambayo basi au tramu moja inalingana nayo",
     "road.junction_allway_headway_s": "Ripoti ya makutano: muda kati ya magari mawili yanayoondoka njia moja kwenye makutano ya kusimama pande zote",
     "appraisal.confidence.high_below": "Kiwango cha uhakika: juu wakati chini ya sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa",
-    "appraisal.confidence.low_from": "Kiwango cha uhakika: chini wakati angalau sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa"
+    "appraisal.confidence.low_from": "Kiwango cha uhakika: chini wakati angalau sehemu hii ya matokeo inategemea thamani ambazo hazijakaguliwa",
+    "road.tsp_detect_m": "Kipaumbele cha taa: umbali kabla ya taa ambapo basi au tramu huomba",
+    "road.tsp_max_extension_s": "Kipaumbele cha taa: muda mrefu zaidi wa kuongeza kijani",
+    "road.tsp_min_green_s": "Kipaumbele cha taa: kijani kifupi zaidi kinachobaki kwa mienendo mingine nyekundu inapofupishwa",
+    "road.tsp_insert_green_s": "Kipaumbele cha taa: kijani cha awamu iliyoingizwa",
+    "road.tsp_yellow_s": "Kipaumbele cha taa: njano kabla na baada ya awamu iliyoingizwa",
+    "road.tsp_late_min": "Kipaumbele cha taa: dakika za kuchelewa ambazo gari huhesabiwa limechelewa"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

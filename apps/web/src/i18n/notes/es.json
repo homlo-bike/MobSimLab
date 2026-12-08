@@ -1281,6 +1281,12 @@
     "02bc3802": "El HCM cuenta un vehículo pesado como 2 coches (1 más su ajuste de 1,0) para la capacidad; los autobuses articulados largos ocupan más. Los volúmenes y la v/c cuentan cada vehículo de línea con este valor.",
     "a9ad6629": "HCM, pare en todos los sentidos: intervalos de salida de unos 4 s cuando todos los accesos están cargados y 3,2 s sin tráfico en conflicto. El informe toma un coche por este intervalo y carril, una simplificación del capítulo 21.",
     "b26f1abe": "Ninguna guía fija un umbral. Un resultado cuya incertidumbre se apoya en menos de un tercio en valores que nadie ha comprobado se basa sobre todo en sus propios datos y en fuentes leídas; ajuste la parte a su revisión.",
-    "7f9beb2c": "Ninguna guía fija un umbral. Cuando la mayor parte de la incertidumbre de un resultado se apoya en valores por defecto sin comprobar, el resultado dice más de esos valores que del proyecto; ajuste la parte a su revisión."
+    "7f9beb2c": "Ninguna guía fija un umbral. Cuando la mayor parte de la incertidumbre de un resultado se apoya en valores por defecto sin comprobar, el resultado dice más de esos valores que del proyecto; ajuste la parte a su revisión.",
+    "93c020cd": "Los detectores de prioridad para autobuses se colocan lo bastante antes de la línea de detención para que el semáforo pueda reaccionar, normalmente 8 a 15 s de recorrido: unos 100 m en ciudad. Una intersección puede fijar su propia distancia.",
+    "8932ae81": "El TCRP Report 118 y la mayoría de los sistemas limitan una extensión de verde a 10–20 s, para que el tráfico transversal espere como mucho eso; 15 s es un ajuste habitual.",
+    "497b4ecb": "Un verde anticipado no puede recortar el verde de otro movimiento por debajo de su mínimo: unos 7 s en ciudad (5 s en calles secundarias, 10 s donde cruzan muchos peatones), para que nadie reciba un verde demasiado corto.",
+    "264ba0f6": "Una fase insertada solo tiene que dejar pasar al autobús o tranvía que espera: 6 a 12 s de verde, y el ciclo sigue donde estaba.",
+    "a13373ec": "El ámbar dura 3 s en la mayoría de las ciudades a 50 km/h, hasta 4 s en calles más rápidas; una fase insertada recibe el mismo ámbar a ambos lados.",
+    "e85e5217": "La prioridad condicional suele atender a vehículos con 1 a 3 minutos o más de retraso, para que los puntuales no quiten verde al tráfico transversal; 2 minutos coincide con el límite de retraso de los resultados."
   }
 }

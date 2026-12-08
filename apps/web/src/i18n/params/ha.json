@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "Rahoton mahadar hanya: motoci nawa bas ko tram ɗaya ke daidai da su",
     "road.junction_allway_headway_s": "Rahoton mahadar hanya: tazara tsakanin motoci biyu da ke barin layi ɗaya a mahadar tsayawa ta kowane gefe",
     "appraisal.confidence.high_below": "Matakin amincewa: babba idan ƙasa da wannan rabo na sakamako ya dogara kan ƙimomin da ba a duba ba",
-    "appraisal.confidence.low_from": "Matakin amincewa: ƙasa idan aƙalla wannan rabo na sakamako ya dogara kan ƙimomin da ba a duba ba"
+    "appraisal.confidence.low_from": "Matakin amincewa: ƙasa idan aƙalla wannan rabo na sakamako ya dogara kan ƙimomin da ba a duba ba",
+    "road.tsp_detect_m": "Fifiko a fitila: nisa kafin fitila inda bas ko tram ke neman fifiko",
+    "road.tsp_max_extension_s": "Fifiko a fitila: mafi tsawon ƙarin kore",
+    "road.tsp_min_green_s": "Fifiko a fitila: mafi ƙanƙantar kore da ke rage wa sauran motsi idan an rage ja",
+    "road.tsp_insert_green_s": "Fifiko a fitila: koren matakin da aka saka",
+    "road.tsp_yellow_s": "Fifiko a fitila: rawaya kafin da bayan matakin da aka saka",
+    "road.tsp_late_min": "Fifiko a fitila: mintunan jinkiri da ake ɗaukar mota ta makara"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

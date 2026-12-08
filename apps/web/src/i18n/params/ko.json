@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "교차로 보고서: 버스 또는 트램 한 대의 승용차 환산",
     "road.junction_allway_headway_s": "교차로 보고서: 전방향 정지 교차로에서 한 차로를 떠나는 두 차량의 간격",
     "appraisal.confidence.high_below": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값보다 작으면 높음",
-    "appraisal.confidence.low_from": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값 이상이면 낮음"
+    "appraisal.confidence.low_from": "신뢰 수준: 결과 중 확인되지 않은 값에 기대는 비율이 이 값 이상이면 낮음",
+    "road.tsp_detect_m": "신호 우선: 버스나 트램이 신호에 요청하는 정지선 앞 거리",
+    "road.tsp_max_extension_s": "신호 우선: 한 번의 녹색 최대 연장",
+    "road.tsp_min_green_s": "신호 우선: 적색을 줄일 때 다른 이동류에 남기는 최소 녹색",
+    "road.tsp_insert_green_s": "신호 우선: 삽입 현시의 녹색",
+    "road.tsp_yellow_s": "신호 우선: 삽입 현시 전후의 황색",
+    "road.tsp_late_min": "신호 우선: 지연으로 보는 늦은 분"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

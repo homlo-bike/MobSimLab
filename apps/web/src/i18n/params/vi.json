@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "Báo cáo nút giao: số ô tô tương đương một xe buýt hoặc tàu điện",
     "road.junction_allway_headway_s": "Báo cáo nút giao: khoảng cách giữa hai ô tô rời một làn tại nút dừng mọi hướng",
     "appraisal.confidence.high_below": "Mức tin cậy: cao khi ít hơn tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
-    "appraisal.confidence.low_from": "Mức tin cậy: thấp khi ít nhất tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra"
+    "appraisal.confidence.low_from": "Mức tin cậy: thấp khi ít nhất tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
+    "road.tsp_detect_m": "Ưu tiên tín hiệu: khoảng cách trước đèn mà xe buýt hoặc tàu điện gửi yêu cầu",
+    "road.tsp_max_extension_s": "Ưu tiên tín hiệu: thời gian kéo dài xanh lâu nhất",
+    "road.tsp_min_green_s": "Ưu tiên tín hiệu: xanh ngắn nhất còn lại cho các hướng khác khi rút ngắn đỏ",
+    "road.tsp_insert_green_s": "Ưu tiên tín hiệu: xanh của pha chèn",
+    "road.tsp_yellow_s": "Ưu tiên tín hiệu: vàng trước và sau pha chèn",
+    "road.tsp_late_min": "Ưu tiên tín hiệu: số phút trễ để xe được coi là trễ"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

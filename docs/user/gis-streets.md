@@ -24,6 +24,10 @@ Say how a street is shared, where OpenStreetMap is missing or wrong, or to test 
 
 From zoom 16 the map draws each street lane by lane, with its junctions, as OpenStreetMap describes it or as you laid it out, in your order and widths. The cross-section then shows the street's own lanes at their widths (parking lanes, kerbs and tram tracks too); zoomed out, it shows a typical street for the setup. Traffic keeps to the project's driving side (**Project preferences → Parameters**, `street.driving_side`).
 
+## Signal priority at a junction
+
+Tap a junction with traffic lights (from zoom 16). Under **Signal priority for street lines**, **As the lines set it** gives the street lines that have signal priority turned on their priority at these lights. **Own setting** picks for this junction what the lights may do (**Hold the green**, **Green sooner**, **Extra green phase**) and the **call distance before the stop line**; leave it empty for the library value (`road.tsp_detect_m`, 100 m). **Off here** gives no priority at this junction. See [Signal priority](road-simulation.md#signal-priority).
+
 On the map, streets are coloured by how well buses and trams are protected from traffic: green for a separated bus or tram lane, blue for a painted one, orange for a main road where they run in traffic, grey for other streets. Streets you set up have a dark outline and are listed under **Streets set up**; tap one in the list to go to it.
 
 ## The street layout on every map tab

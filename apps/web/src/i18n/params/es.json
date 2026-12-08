@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "Informe de intersecciones: coches equivalentes a un autobús o tranvía",
     "road.junction_allway_headway_s": "Informe de intersecciones: intervalo entre dos coches que salen de un pare en todos los sentidos desde un carril",
     "appraisal.confidence.high_below": "Nivel de confianza: alto cuando menos de esta parte de un resultado se apoya en valores sin comprobar",
-    "appraisal.confidence.low_from": "Nivel de confianza: bajo cuando al menos esta parte de un resultado se apoya en valores sin comprobar"
+    "appraisal.confidence.low_from": "Nivel de confianza: bajo cuando al menos esta parte de un resultado se apoya en valores sin comprobar",
+    "road.tsp_detect_m": "Prioridad semafórica: distancia antes del semáforo a la que llama un autobús o tranvía",
+    "road.tsp_max_extension_s": "Prioridad semafórica: mayor extensión de un verde",
+    "road.tsp_min_green_s": "Prioridad semafórica: verde mínimo que queda a los demás movimientos al acortar un rojo",
+    "road.tsp_insert_green_s": "Prioridad semafórica: verde de una fase insertada",
+    "road.tsp_yellow_s": "Prioridad semafórica: ámbar antes y después de una fase insertada",
+    "road.tsp_late_min": "Prioridad semafórica: minutos de retraso desde los que un vehículo va retrasado"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

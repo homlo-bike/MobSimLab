@@ -198,6 +198,27 @@ export const roadEn = {
   "road.junctions.showAll": "Show all {n}",
   "road.junctions.note":
     "Volume, delay and queue are measured in the run over the period, with each bus or tram counted as several cars. Capacity and level of service (LOS) follow the Highway Capacity Manual, 7th edition: the green time at lights, the gaps in the traffic at give way and stop signs, the circulating traffic at roundabouts. F: more traffic than capacity, or a delay beyond the limit.",
+  "road.priority": "Signal priority",
+  "road.priority.lines": "Lines, without → with priority",
+  "road.priority.junctions": "Lights that gave priority",
+  "road.priority.when.always": "Every vehicle",
+  "road.priority.when.late": "Only when late",
+  "road.priority.col.line": "Line",
+  "road.priority.col.cycle": "Circuit",
+  "road.priority.col.saved": "Time saved",
+  "road.priority.col.signals": "Lost at lights, per trip",
+  "road.priority.col.onTime": "On time",
+  "road.priority.col.junction": "Junction",
+  "road.priority.col.calls": "Calls",
+  "road.priority.col.extended": "Green held",
+  "road.priority.col.early": "Green sooner",
+  "road.priority.col.inserted": "Extra phases",
+  "road.priority.col.approach": "Approach",
+  "road.priority.col.delay": "Delay per car, without → with",
+  "road.priority.col.change": "Extra delay",
+  "road.priority.note":
+    "The same run, with the same traffic, was done once more without signal priority. Time saved: the circuit without priority minus with it. Extra delay: how much longer a car waits on that approach with priority, averaged over its car lanes.",
+  "road.step.withoutPriority": "Without signal priority, for comparison: {step}",
 };
 
 /** A language's road simulation messages: every key of the English ones. */

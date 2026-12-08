@@ -728,7 +728,13 @@
     "road.junction_bus_pce": "Kavşak raporu: bir otobüs veya tramvayın otomobil eşdeğeri",
     "road.junction_allway_headway_s": "Kavşak raporu: her yönden dur kavşağında bir şeritten çıkan iki otomobil arasındaki süre",
     "appraisal.confidence.high_below": "Güven düzeyi: bir sonucun bu paydan azı kontrol edilmemiş değerlere dayandığında yüksek",
-    "appraisal.confidence.low_from": "Güven düzeyi: bir sonucun en az bu payı kontrol edilmemiş değerlere dayandığında düşük"
+    "appraisal.confidence.low_from": "Güven düzeyi: bir sonucun en az bu payı kontrol edilmemiş değerlere dayandığında düşük",
+    "road.tsp_detect_m": "Sinyal önceliği: otobüs veya tramvayın çağrı yaptığı ışıktan önceki mesafe",
+    "road.tsp_max_extension_s": "Sinyal önceliği: bir yeşilin en uzun uzatılması",
+    "road.tsp_min_green_s": "Sinyal önceliği: kırmızı kısaltılırken diğer akımlara kalan en kısa yeşil",
+    "road.tsp_insert_green_s": "Sinyal önceliği: eklenen fazın yeşili",
+    "road.tsp_yellow_s": "Sinyal önceliği: eklenen fazdan önce ve sonra sarı",
+    "road.tsp_late_min": "Sinyal önceliği: bir aracın gecikmiş sayıldığı dakika"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

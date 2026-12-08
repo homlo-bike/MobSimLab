@@ -1906,4 +1906,19 @@ export const editorsHi = {
   "acc.upload.noPoints": "फ़ाइल में कोई बिंदु नहीं है।",
   "acc.upload.skipped":
     "{count} फ़ीचर छोड़े गए: स्थिति के बिना, 10,000 से अधिक बिंदु या 12 से अधिक श्रेणियाँ।",
+  "street.priority": "सिग्नल प्राथमिकता",
+  "street.priority.off": "बंद",
+  "street.priority.always": "हर वाहन के लिए",
+  "street.priority.late": "केवल देरी होने पर",
+  "street.priority.actions": "सिग्नल क्या कर सकता है",
+  "street.priority.action.extend": "हरा बनाए रखें",
+  "street.priority.action.early": "जल्दी हरा",
+  "street.priority.action.insert": "अतिरिक्त हरा चरण",
+  "setup.junction.priority": "सड़क लाइनों के लिए सिग्नल प्राथमिकता",
+  "setup.junction.priority.lines": "जैसा लाइनें तय करें",
+  "setup.junction.priority.own": "अपनी सेटिंग",
+  "setup.junction.priority.off": "यहाँ बंद",
+  "setup.junction.priority.detect": "स्टॉप लाइन से पहले कॉल दूरी",
+  "setup.junction.priority.note":
+    "सिग्नल प्राथमिकता वाली लाइनों की बसें और ट्राम स्टॉप लाइन से तय दूरी पहले इस सिग्नल को कॉल करती हैं। खाली दूरी: लाइब्रेरी का मान।",
 } satisfies EditorMessages;
