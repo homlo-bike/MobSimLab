@@ -1609,21 +1609,25 @@ export function Workspace({
             {project && drawings.loaded && calculated.ready ? (
               <>
                 {railwayNotice && <div className="bg-slate-50 px-4 py-2">{railwayNotice}</div>}
-                <div className="min-h-0 flex-1">
-                  <LoadingScreen>
-                    <Schematic
-                      railway={calculated.doc}
-                      streetLines={calcStreetLines}
-                      pluginLines={calcPluginLineList}
-                      pluginTools={calcPluginSaved}
-                      prefs={calcPreferences?.values}
-                      doc={drawings.doc<SchematicDoc>("schematic")}
-                      onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
-                      projectName={project.name}
-                      onCreate={editable ? () => onTab("create") : undefined}
-                    />
-                  </LoadingScreen>
-                </div>
+                {/* Not calculated yet (or the first calculation was cancelled): the notice above says so, and the
+                    schematic does not say "There are no lines" below it (Webtop retest). */}
+                {!calculated.pending && (
+                  <div className="min-h-0 flex-1">
+                    <LoadingScreen>
+                      <Schematic
+                        railway={calculated.doc}
+                        streetLines={calcStreetLines}
+                        pluginLines={calcPluginLineList}
+                        pluginTools={calcPluginSaved}
+                        prefs={calcPreferences?.values}
+                        doc={drawings.doc<SchematicDoc>("schematic")}
+                        onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
+                        projectName={project.name}
+                        onCreate={editable ? () => onTab("create") : undefined}
+                      />
+                    </LoadingScreen>
+                  </div>
+                )}
               </>
             ) : (
               <p role="status" className="mt-6 text-center text-slate-500">

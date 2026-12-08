@@ -861,6 +861,46 @@ describe("Street line saved with the project", () => {
     expect(onSave).not.toHaveBeenCalled();
   });
 
+  it("opens a line saved before junction waits were routed as saved, without saving it (B100 again)", async () => {
+    const engine = fakeEngine();
+    const build = engine.rebuild;
+    engine.rebuild = vi.fn(() => (build(), engine.clear()));
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const fresh = { ...saved, routedWith: routeKey(saved, AROUND) };
+    const junctionTiming = {
+      waits: {
+        signals_s: 25,
+        stop_s: 8,
+        all_way_stop_s: 10,
+        zebra_s: 3,
+        zebra_person_s: 2,
+        people_per_hour: 300,
+      },
+      signal_share: 0.4,
+    };
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+          onSave={onSave}
+          junctions={[]}
+          junctionTiming={junctionTiming}
+        />,
+      ),
+    );
+    expect(await screen.findByText("Street 1")).toBeTruthy();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByText(/Out of date/)).toBeNull();
+    expect(engine.insertPoint).not.toHaveBeenCalled();
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
   it("routes a line saved with a fingerprint again when its route has a leg not found, and saves the fuller route", async () => {
     const engine = fakeEngine();
     const build = engine.rebuild;

@@ -365,29 +365,34 @@ export function StreetLineEditor({
   // Whether the saved route shown no longer matches what it depends on. A project rule the line was saved
   // before is not a change of the line: it opened as out of date, was routed again and saved without any
   // edit (B100: the directness check, added after the line was saved).
-  const savedStale =
-    asSaved && savedRoute0
-      ? routeKey(
-          {
-            ...savedRoute0,
-            rules: {
-              ...savedRoute0.rules,
-              ...Object.fromEntries(
-                Object.entries(JSON.parse(projectRulesKey) as ProjectRules).filter(
-                  ([k]) => k in savedRoute0.rules,
-                ),
+  const savedStale = (() => {
+    if (!asSaved || !savedRoute0) return false;
+    const key = (withJunctions: boolean) =>
+      routeKey(
+        {
+          ...savedRoute0,
+          rules: {
+            ...savedRoute0.rules,
+            ...Object.fromEntries(
+              Object.entries(JSON.parse(projectRulesKey) as ProjectRules).filter(
+                ([k]) => k in savedRoute0.rules,
               ),
-            },
+            ),
           },
-          {
-            setups: setupsJson,
-            delays: delaysJson,
-            gates: gatesKey,
-            crossings: crossingsKey,
-            ...(junctionsKey ? { junctions: junctionsKey } : {}),
-          },
-        ) !== savedRoute0.routedWith
-      : false;
+        },
+        {
+          setups: setupsJson,
+          // Lights at junctions take their share out of the main roads' delay.
+          delays: withJunctions ? delaysJson : delays ? JSON.stringify(delays) : "",
+          gates: gatesKey,
+          crossings: crossingsKey,
+          ...(withJunctions && junctionsKey ? { junctions: junctionsKey } : {}),
+        },
+      );
+    // A line saved before junction waits were part of the route is not out of date for them either: it was
+    // routed again and saved on opening (Webtop retest, B100 again: Line 2 from v1 to v2 without an edit).
+    return key(true) !== savedRoute0.routedWith && key(false) !== savedRoute0.routedWith;
+  })();
 
   // The project's rules as the engine loads; later changes are applied by the effect below.
   const projectRulesNow = useRef(projectRules);

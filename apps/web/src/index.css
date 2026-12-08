@@ -60,7 +60,8 @@ body,
     @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 font-medium whitespace-nowrap text-slate-700;
   }
   .chip[aria-pressed="true"],
-  .chip[aria-selected="true"] {
+  .chip[aria-selected="true"],
+  .chip[aria-checked="true"] {
     @apply border-blue-300 bg-blue-50 text-blue-700;
   }
   .caps {
