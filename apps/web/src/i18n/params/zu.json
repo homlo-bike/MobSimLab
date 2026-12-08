@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Isikhathi esincane kakhulu phakathi kokufika nokusuka okushayisanayo emnyango wesiteshi sokugcina",
     "dwell.door_open_close_s": "Isikhathi sokuvula nokuvala iminyango esitobhini",
     "dwell.board_s_per_pax": "Isikhathi sokugibela umgibeli ngamunye ngokugeleza komnyango ngakunye",
+    "dwell.board_s_per_pax_on_board_fare": "Isikhathi sokugibela umgibeli ngamunye okhokha imali yokugibela ngaphakathi (umnyango wangaphambili)",
     "dwell.alight_s_per_pax": "Isikhathi sokwehla umgibeli ngamunye ngokugeleza komnyango ngakunye",
     "capacity.occupancy_limit_share": "Umkhawulo onconyiwe wokusetshenziswa komthamo ehoreni lokuminyana (UIC 406)",
     "stability.runs": "Inani lokusebenza nokubambezeleka kokuqala okungahleliwe esivivinyweni sokuzinza",

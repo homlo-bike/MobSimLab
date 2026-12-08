@@ -1611,6 +1611,35 @@
      1.0,
      1.5,
      2.5
+    ],
+    "bus": [
+     2.25,
+     2.5,
+     2.75
+    ],
+    "trolleybus": [
+     2.25,
+     2.5,
+     2.75
+    ],
+    "intercity_bus": [
+     2.25,
+     2.5,
+     2.75
+    ]
+   }
+  },
+  {
+   "id": "dwell.board_s_per_pax_on_board_fare",
+   "label": "Boarding time per passenger paying the fare on board (front door)",
+   "group": "Operations",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3.0,
+     3.5,
+     4.5
     ]
    }
   },
@@ -1639,6 +1668,26 @@
      12,
      16,
      24
+    ],
+    "bus": [
+     25,
+     40,
+     50
+    ],
+    "brt": [
+     40,
+     50,
+     60
+    ],
+    "trolleybus": [
+     25,
+     40,
+     50
+    ],
+    "intercity_bus": [
+     8,
+     16,
+     17
     ],
     "tram": [
      16,

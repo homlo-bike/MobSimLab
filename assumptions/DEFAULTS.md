@@ -518,6 +518,15 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 1.0 | 1.5 | 2.5 | documented | unverified | [tcqsm3](#src-tcqsm3) | TCQSM gives passenger service times for level, wide doors of about 1–2 s per passenger per channel; steps and fare payment raise them. |
+| bus, trolleybus, intercity_bus | 2.25 | 2.5 | 2.75 | documented | unverified | [tcqsm3](#src-tcqsm3) | TCQSM chapter 6: boarding a bus with the fare paid before boarding takes about 2.25–2.75 s per passenger per door channel. The road run uses it for street lines that collect fares off board. |
+
+### Boarding time per passenger paying the fare on board (front door)
+
+`dwell.board_s_per_pax_on_board_fare` · unit: s · used by: dwell model
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3.0 | 3.5 | 4.5 | documented | unverified | [tcqsm3](#src-tcqsm3) | TCQSM chapter 6: boarding through the front door while paying the driver or validating a ticket takes about 3–4.5 s per passenger, depending on how people pay. The road run uses it for street lines that collect fares on board. |
 
 ### Alighting time per passenger per door channel
 
@@ -537,6 +546,9 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | metro | 32 | 40 | 48 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels on one side of the train, a door wide enough for two people abreast counting twice; the dwell model divides a train's passengers by them. Counted from typical car layouts, not from a source table: a 20 m metro car with four double doors gives 40 per 100 m, a 30 m tram with three or four double doors about 24, a 25 m regional car with two double doors 16, and a 25 m long-distance car with one or two single doors 8. |
 | tram, light_rail | 16 | 24 | 32 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels on one side of the train, a door wide enough for two people abreast counting twice; the dwell model divides a train's passengers by them. Counted from typical car layouts, not from a source table: a 20 m metro car with four double doors gives 40 per 100 m, a 30 m tram with three or four double doors about 24, a 25 m regional car with two double doors 16, and a 25 m long-distance car with one or two single doors 8. |
 | long_distance_rail, high_speed_rail | 4 | 8 | 12 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels on one side of the train, a door wide enough for two people abreast counting twice; the dwell model divides a train's passengers by them. Counted from typical car layouts, not from a source table: a 20 m metro car with four double doors gives 40 per 100 m, a 30 m tram with three or four double doors about 24, a 25 m regional car with two double doors 16, and a 25 m long-distance car with one or two single doors 8. |
+| bus, trolleybus | 25 | 40 | 50 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels of a city bus (a door two people wide counts twice), counted from typical layouts, not from a source table: a 12 m bus with a single front door and two double doors has 5 (about 40 per 100 m), an 18 m articulated bus with one single and three double doors 7 (about 39). The road run uses it unless a street line sets its own. |
+| brt | 40 | 50 | 60 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels of a BRT vehicle, counted from typical layouts, not from a source table: an 18 m articulated BRT bus with four or five double doors has 8 to 10 (about 45 to 55 per 100 m). |
+| intercity_bus | 8 | 16 | 17 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Door channels of an intercity bus, counted from typical layouts, not from a source table: one or two single doors on a 12 m coach give 1 or 2 (about 8 to 17 per 100 m). |
 
 ### Busiest door channel over an even spread of passengers across the doors
 

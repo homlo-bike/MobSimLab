@@ -60,6 +60,8 @@ export const roadJa = {
   "road.kpi.energy": "エネルギー",
   "road.kpi.lowest": "最低バッテリー残量",
   "road.kpi.ranOut": "電池切れ",
+  "road.kpi.dwell": "停留所の停車時間、路線 / 平均",
+  "road.kpi.longestDwell": "最長の停車時間",
   "road.events": "イベント",
   "road.event.gridlock": "{line}、車両 {n}: {time} に 5 分間動けず",
   "road.event.energy_out": "{line}、車両 {n}: {time} に電池切れ",

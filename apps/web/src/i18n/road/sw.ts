@@ -59,6 +59,8 @@ export const roadSw = {
   "road.kpi.energy": "Nishati",
   "road.kpi.lowest": "Chaji ya chini kabisa ya betri",
   "road.kpi.ranOut": "Chaji iliisha",
+  "road.kpi.dwell": "Kusimama vituoni, ya njia / wastani",
+  "road.kpi.longestDwell": "Kusimama kwa muda mrefu zaidi",
   "road.events": "Matukio",
   "road.event.gridlock": "{line}, gari {n}: lilikwama dakika 5 saa {time}",
   "road.event.energy_out": "{line}, gari {n}: chaji iliisha saa {time}",

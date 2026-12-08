@@ -474,6 +474,10 @@ export const editorsFa = {
   "street.service": "سرویس",
   "street.dwell": "توقف در هر ایستگاه",
   "street.layover": "برگشت در هر پایانه",
+  "street.doorChannels": "جریان‌های در (درها × افراد کنار هم)",
+  "street.fareCollection": "پرداخت کرایه",
+  "street.fare.on_board": "داخل وسیله، در جلو",
+  "street.fare.off_board": "بیرون از وسیله، همه درها",
   "street.showRoads": "نمایش جاده‌هایی که این خودرو می‌تواند استفاده کند",
   "street.greenWire": " (سبز: سیم بالاسری)",
   "street.rulesNote":

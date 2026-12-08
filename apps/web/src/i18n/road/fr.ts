@@ -60,6 +60,8 @@ export const roadFr = {
   "road.kpi.energy": "Énergie",
   "road.kpi.lowest": "Charge de batterie la plus basse",
   "road.kpi.ranOut": "Batterie épuisée",
+  "road.kpi.dwell": "Arrêt aux stations, de la ligne / moyen",
+  "road.kpi.longestDwell": "Arrêt le plus long",
   "road.events": "Événements",
   "road.event.gridlock": "{line}, véhicule {n} : bloqué 5 minutes à {time}",
   "road.event.energy_out": "{line}, véhicule {n} : batterie épuisée à {time}",

@@ -35,6 +35,8 @@ export const ACTIVE_MS = 3_000;
 const QUEUE_CHECK_MS = 1_000;
 /** Largest message, bytes: a large city's railway or a batch of street tiles. */
 const MAX_MESSAGE = 200 * 1024 * 1024;
+/** How long the server waits for a page to answer its heartbeat before it closes the connection, ms. */
+export const PING_TIMEOUT_MS = 90_000;
 
 /** The engines a page may start (apps/web/src/server/computeWorkers.ts). */
 export const ENGINES = [
@@ -99,6 +101,10 @@ interface ComputeData {
   serveClient: false,
   cors: false,
   maxHttpBufferSize: MAX_MESSAGE,
+  // A page busy for a while (a large project being opened) still answers within this: with Socket.IO's 20 s,
+  // the server closed the connection after 45 s, every engine of the page stopped and was started again, and
+  // the project never finished opening.
+  pingTimeout: PING_TIMEOUT_MS,
 })
 export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   /** Engine slots and heap per engine; tests set their own. */

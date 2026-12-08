@@ -1680,5 +1680,274 @@
       },
       "additionalProperties": {}
     }
+  },
+  "other-projects": {
+    "schemaVersion": 1,
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://github.com/homlo-bike/MobSimLab/blob/main/contracts/mslab/drawings/other-projects.schema.json",
+      "title": "Document of a \"other-projects\" drawing (data/other-projects.json, field doc)",
+      "type": "object",
+      "properties": {
+        "layers": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "show": {
+                "type": "object",
+                "properties": {
+                  "lines": {
+                    "type": "boolean"
+                  },
+                  "stops": {
+                    "type": "boolean"
+                  },
+                  "depots": {
+                    "type": "boolean"
+                  },
+                  "tracks": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "lines",
+                  "stops",
+                  "depots",
+                  "tracks"
+                ],
+                "additionalProperties": {}
+              },
+              "takenAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "snapshot": {
+                "type": "object",
+                "properties": {
+                  "lines": {
+                    "maxItems": 50000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "Feature"
+                        },
+                        "properties": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        },
+                        "geometry": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "stops": {
+                    "maxItems": 50000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "Feature"
+                        },
+                        "properties": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        },
+                        "geometry": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "depots": {
+                    "maxItems": 50000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "Feature"
+                        },
+                        "properties": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        },
+                        "geometry": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "tracks": {
+                    "maxItems": 50000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "Feature"
+                        },
+                        "properties": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        },
+                        "geometry": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
+                            },
+                            "coordinates": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": [
+                  "lines",
+                  "stops",
+                  "depots",
+                  "tracks"
+                ],
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "projectId",
+              "name",
+              "show",
+              "takenAt",
+              "snapshot"
+            ],
+            "additionalProperties": {}
+          }
+        }
+      },
+      "required": [
+        "layers"
+      ],
+      "additionalProperties": {}
+    }
   }
 }

@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "종착역 분기부에서 교차하는 도착과 출발 사이 최소 시간",
     "dwell.door_open_close_s": "정차 중 출입문 개폐 시간",
     "dwell.board_s_per_pax": "출입문 흐름당 승객 1인 승차 시간",
+    "dwell.board_s_per_pax_on_board_fare": "차내에서 요금을 내는 승객 1인 승차 시간(앞문)",
     "dwell.alight_s_per_pax": "출입문 흐름당 승객 1인 하차 시간",
     "capacity.occupancy_limit_share": "첨두 시간 용량 사용률 권장 한도(UIC 406)",
     "stability.runs": "안정성 시험에서 무작위 1차 지연을 준 실행 횟수",

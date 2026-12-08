@@ -54,7 +54,7 @@ A point sits where you click, on the nearest street the vehicle may use. Each ti
 
 ## The panel
 
-- **Stat tiles:** circuit length; stops and end stops; cycle time (running time + dwell at every stop + layover at every end stop); vehicles needed for the headway. Headway, dwell and layover are under _Service_.
+- **Stat tiles:** circuit length; stops and end stops; cycle time (running time + dwell at every stop + layover at every end stop); vehicles needed for the headway. Headway, dwell and layover are under _Service_, with the vehicle's **door channels** and how **fares are paid** (on board at the front door, or off board at every door); the [road simulation](road-simulation.md#dwell-at-stops) uses these two for how long the vehicle stands at busy stops.
 - **Route points:** the circuit in order with the length of each leg. The arrow back to point 1 is the closing leg.
 - **Checks:** problems first, then advice. Click a check to select the point it is about.
 - **Directness** (under _Reliability_): for a line with two end stops, each direction's length over the straight distance between its end stops, such as `1.18× Hamra → Antelias`. Above 1.4 the checks warn that riders going end to end take a long way round; straighten the route or split it into two lines. Circular lines and lines whose end stops are less than 1 km apart are not checked.

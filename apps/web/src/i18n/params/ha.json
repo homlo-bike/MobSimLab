@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Mafi ƙarancin lokaci tsakanin isowa da tashi masu karo a mashigar tashar ƙarshe",
     "dwell.door_open_close_s": "Lokacin buɗewa da rufe ƙofofi a tasha",
     "dwell.board_s_per_pax": "Lokacin hawa ga kowane fasinja a kowace kwararar ƙofa",
+    "dwell.board_s_per_pax_on_board_fare": "Lokacin hawa ga kowane fasinja mai biyan kuɗin mota a ciki (ƙofar gaba)",
     "dwell.alight_s_per_pax": "Lokacin sauka ga kowane fasinja a kowace kwararar ƙofa",
     "capacity.occupancy_limit_share": "Iyakar da ake ba da shawara ta amfani da iya ɗauka a awar cunkoso (UIC 406)",
     "stability.runs": "Yawan gudanarwa tare da jinkirin farko na bazata a gwajin kwanciyar hankali",

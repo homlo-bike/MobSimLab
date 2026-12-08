@@ -494,6 +494,10 @@ export const editorsTe = {
   "street.service": "సేవ",
   "street.dwell": "ప్రతి స్టాప్ వద్ద ఆగడం",
   "street.layover": "ప్రతి చివరి స్టాప్ వద్ద విరామం",
+  "street.doorChannels": "తలుపు ప్రవాహాలు (తలుపులు × పక్కపక్కన వ్యక్తులు)",
+  "street.fareCollection": "ఛార్జీ చెల్లింపు",
+  "street.fare.on_board": "వాహనంలో, ముందు తలుపు వద్ద",
+  "street.fare.off_board": "వాహనం బయట, అన్ని తలుపుల వద్ద",
   "street.showRoads": "ఈ వాహనం ఉపయోగించగల వీధులను చూపండి",
   "street.greenWire": "(ఆకుపచ్చ: పై తీగ)",
   "street.rulesNote":

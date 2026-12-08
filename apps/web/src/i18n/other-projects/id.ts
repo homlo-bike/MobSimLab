@@ -1,0 +1,40 @@
+import type { otherProjectsEn } from "./en";
+
+/** Bahasa Indonesia: messages of the other projects shown as read-only map layers. */
+export const otherProjectsId: Record<keyof typeof otherProjectsEn, string> = {
+  "otherProjects.tag": "Proyek lain",
+  "otherProjects.unnamed": "Proyek lain",
+  "otherProjects.add": "Tampilkan proyek lain…",
+  "otherProjects.pick": "Proyek yang ditampilkan",
+  "otherProjects.choose": "Pilih proyek",
+  "otherProjects.none": "Tidak ada proyek lain yang bisa Anda buka",
+  "otherProjects.loading": "Memuat proyek Anda…",
+  "otherProjects.pickHint":
+    "Jaringannya tampil sebagai lapisan baca-saja untuk semua orang di proyek ini. Ini adalah cuplikan: perubahan di sana tampil di sini setelah seseorang memperbaruinya.",
+  "otherProjects.addThis": "Tampilkan",
+  "otherProjects.adding": "Mengambil cuplikan…",
+  "otherProjects.close": "Tutup",
+  "otherProjects.full": "Paling banyak {n} proyek lain dapat ditampilkan.",
+  "otherProjects.snapshot": "Cuplikan tanggal {date}:",
+  "otherProjects.counts": "{lines} jalur, {stops} halte, {stations} stasiun, {depots} depo.",
+  "otherProjects.readOnly":
+    "Baca-saja. Klik jalur, halte, stasiun, depo, atau rel untuk melihat apa itu. Halte dan stasiun baru menempel ke halte dan stasiunnya.",
+  "otherProjects.show": "Tampilkan",
+  "otherProjects.element.lines": "Jalur",
+  "otherProjects.element.stops": "Halte dan stasiun",
+  "otherProjects.element.depots": "Depo",
+  "otherProjects.element.tracks": "Rel kereta",
+  "otherProjects.refresh": "Perbarui cuplikan",
+  "otherProjects.refreshing": "Memperbarui…",
+  "otherProjects.remove": "Hapus",
+  "otherProjects.failed": "Tidak dapat mengambil cuplikan {name}: {error}",
+  "otherProjects.tooLarge":
+    "Cuplikan terlalu besar untuk disimpan dengan proyek ini. Hapus dulu proyek lain.",
+  "otherProjects.kind.line": "Jalur",
+  "otherProjects.kind.stop": "Halte",
+  "otherProjects.kind.station": "Stasiun",
+  "otherProjects.kind.depot": "Depo",
+  "otherProjects.kind.track": "Rel",
+  "otherProjects.click.lines": "Jalur: {lines}",
+  "otherProjects.click.note": "Proyek lain, baca-saja (cuplikan tanggal {date})",
+};
