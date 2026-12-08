@@ -48,6 +48,8 @@ export type GisPanelProps = {
   networkTimetable: P<typeof AccessibilityAnalysis>["timetable"];
   /** The project's population for the zones' people (absent: the shared WorldPop data). */
   benefitsApi?: P<typeof AccessibilityAnalysis>["api"];
+  /** Told each finished access result, for who gains in the appraisal. */
+  onAccess?: P<typeof AccessibilityAnalysis>["onResult"];
 };
 
 /**
@@ -75,6 +77,7 @@ export function GisPanel({
   roadRuns,
   networkTimetable,
   benefitsApi,
+  onAccess,
 }: GisPanelProps) {
   const { t } = useI18n();
   // Access to opportunities, folded away until asked for like Walk to a stop.
@@ -138,6 +141,7 @@ export function GisPanel({
               regions={drawings.doc<RegionsDoc>("regions")?.regions ?? NO_REGIONS}
               country={drawings.doc<{ country?: string | null }>("costs")?.country ?? null}
               api={benefitsApi}
+              onResult={onAccess}
             />
           </LoadingScreen>
         </div>

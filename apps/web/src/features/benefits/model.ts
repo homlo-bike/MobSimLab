@@ -706,6 +706,8 @@ export interface Estimate {
    * and station name (the fare revenue table spreads a line's trips between its stations with them).
    */
   stations: Record<string, Record<string, number>>;
+  /** The country's GDP per person in the project's currency (null when unknown), for who gains (#306). */
+  gdpPerCapita?: number | null;
 }
 
 export interface EstimateInput {
@@ -1080,5 +1082,5 @@ export function estimate(input: EstimateInput): Estimate {
     }
     stations[l.id] = out;
   }
-  return { rows, notes, draws, stations };
+  return { rows, notes, draws, stations, gdpPerCapita: country.gdpPerCapita };
 }

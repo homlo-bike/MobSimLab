@@ -227,6 +227,52 @@ fn stop_on_the_wrong_side_of_a_one_way_street_is_an_error() {
 }
 
 #[test]
+fn end_stop_beside_a_one_way_end_snaps_to_the_cross_street() {
+    // Retest 2026-12-08: an end stop where a divided avenue's eastbound half ends at a two-way
+    // cross street. The nearest road is the eastbound half, whose north sidewalk the doors don't
+    // open to, but the cross street right beside it serves the stop southbound.
+    let mut o = Osm::new();
+    o.node(1, 0.0, 0.0, &[]);
+    o.node(2, 400.0, 0.0, &[]);
+    o.node(3, 400.0, 200.0, &[]);
+    o.node(4, 400.0, -200.0, &[]);
+    o.way(&[1, 2], &[("highway", "primary"), ("oneway", "yes")]);
+    o.way(&[3, 2, 4], &[("highway", "secondary")]);
+    let g = o.graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    let end = add(&mut line, &g, 390.0, 7.0, PointKind::Stop);
+    assert!(
+        line.anchor(end).is_some(),
+        "{:?}",
+        line.view(&g).points[0].message
+    );
+    assert_eq!(heading_deg(&g, &line, end), -90.0, "served southbound");
+}
+
+#[test]
+fn stop_beside_the_near_half_of_a_divided_road_is_not_served_from_the_far_half() {
+    // Eastbound half at y = 10, westbound half at y = −10 (left-hand layout): the north sidewalk
+    // of the eastbound half is on the doors' far side, and the westbound half lies across it.
+    let mut o = Osm::new();
+    o.node(1, 0.0, 10.0, &[]);
+    o.node(2, 400.0, 10.0, &[]);
+    o.node(3, 400.0, -10.0, &[]);
+    o.node(4, 0.0, -10.0, &[]);
+    let half = [("highway", "primary"), ("oneway", "yes")];
+    o.way(&[1, 2], &half);
+    o.way(&[3, 4], &half);
+    let g = o.graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    let bad = add(&mut line, &g, 200.0, 14.0, PointKind::Stop);
+    assert!(line.anchor(bad).is_none());
+    assert!(line.view(&g).points[0]
+        .message
+        .as_deref()
+        .unwrap()
+        .contains("sidewalk cannot be served"));
+}
+
+#[test]
 fn the_planner_can_make_a_street_one_way_or_two_way() {
     let mut o = Osm::new();
     o.node(1, 0.0, 0.0, &[]);

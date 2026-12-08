@@ -347,7 +347,10 @@
     "cdd1449a": "propozycje linii",
     "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem",
     "d44bd526": "planer podróży: parkuj i jedź",
-    "352f88c9": "planer podróży: rower i jedź"
+    "352f88c9": "planer podróży: rower i jedź",
+    "645d7843": "ocena: korzyść zdrowotna",
+    "02807b7f": "ocena: utracona akcyza paliwowa",
+    "26f0b2fe": "ocena: kto zyskuje"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1253,6 +1256,16 @@
     "6be53286": "Jedna prędkość na każdej ulicy dostępnej dla samochodów, z uwzględnieniem skrzyżowań i ruchu: około 20 km/h w zatłoczonym centrum, 30 km/h na ulicach miejskich, 45 km/h na głównych drogach wylotowych.",
     "b17a559e": "Szukanie miejsca, parkowanie i dojście na peron: kilka minut na małym parkingu przy stacji, dziesięć lub więcej na dużym.",
     "97771411": "Większość użytkowników parkingów parkuj i jedź dojeżdża do stacji od kilku kilometrów do około 10 km; niewielu jedzie dalej, gdy bliższa stacja ma parking.",
+    "0a61b81b": "Pasażerowie, którzy wcześniej jeździli autem, chodzą pieszo do przystanków i z nich; regularne chodzenie zmniejsza ryzyko przedwczesnej śmierci. Jednostka TAG A4.1 (rozdział 3) i metoda WHO HEAT liczą to jako korzyść projektów transportowych. Twój wybór — stały w symulacji Monte Carlo.",
+    "708c1f24": "HEAT przyjmuje wynik metaanalizy Kelly i in. (2014) dla chodzenia: 168 minut chodzenia tygodniowo zmniejsza ryzyko zgonu z dowolnej przyczyny o 11 % (ryzyko względne 0,89, 95-procentowy przedział ufności od 0,83 do 0,96), a spadek rośnie proporcjonalnie do minut. TAG A4.1 (3.2.11) korzysta z tego samego badania. Liczby są takie, jak powszechnie cytowane; artykułu nie udało się przeczytać.",
+    "ddd643fd": "TAG A4.1 (3.2.11) ogranicza korzyść z chodzenia do ryzyka względnego 0,70, za HEAT, aby długi spacer nie liczył się ponad to, co potwierdzają dowody. Stosowane do przeciętnej osoby chodzącej.",
+    "2c00f19c": "Tabela 3.4 TAG A4.1 podaje współczynniki zgonów w Anglii według wieku i płci (GBD 2015), a tabela 3.1, kto chodzi pieszo. Ważenie współczynników dla wieku 20–80 tymi podróżami i liczenie bez korzyści podróży osób poniżej 20 i powyżej 80 lat (HEAT liczy chodzenie dorosłych w wieku 20–74) daje 0,0033 zgonu rocznie na osobę chodzącą. Ocena skaluje to umieralnością dorosłych w kraju (Bank Światowy, prawdopodobieństwo zgonu między 15 a 60 rokiem życia) względem Wielkiej Brytanii. Niskie i wysokie: młodsi lub starsi pasażerowie.",
+    "78762836": "TAG A4.1 (3.2.7) zakłada, że 90 % podróży pieszych to część podróży tam i z powrotem, więc 100 podróży odbywa 45 + 10 = 55 osób, po 1,82 podróży. Mniej podróży na osobę rozkłada to samo chodzenie na więcej osób, każdą dalej od limitu.",
+    "ea59db24": "Podręcznik kosztów zewnętrznych transportu (2019, załącznik A) stosuje wartość OECD (2012) dla UE27: 3,6 mln US$ w cenach z 2005 r., zakres 1,8–5,4 mln, której używa też HEAT. Przeliczona na 2023 r. deflatorem PKB USA (116,1 ÷ 77,4). Ocena przenosi ją na kraj projektu z dochodową elastycznością kosztów wypadków; własna wartość zastępuje oba.",
+    "fb0130d6": "Żadne otwarte źródło nie podaje akcyzy paliwowej dla każdego kraju, więc wynosi 0, dopóki nie wpiszesz akcyzy swojego kraju za litr. To transfer, nie strata dla społeczeństwa: nie zmienia ENPV i liczy się jako koszt dla budżetu publicznego we wskaźniku korzyści do kosztu netto dla państwa.",
+    "3b9e5ce2": "Przeciętny samochód emituje 0,167 kg CO2e na km z rury wydechowej (DESNZ 2024), a litr benzyny lub oleju napędowego około 2,1–2,5 kg, czyli około 0,07 litra na km. Starsze auta i zakorkowane ulice spalają więcej.",
+    "eede947a": "Ta sama kwota jest więcej warta dla uboższego gospodarstwa domowego. Green Book pozwala ważyć korzyści dochodem tych, którzy je otrzymują, i wymaga pokazywania wyników ważonych obok nieważonych, nigdy zamiast nich. Domyślnie wyłączone; Twój wybór — stały w obliczeniu Monte Carlo.",
+    "86649419": "Green Book (2026) waży korzyść grupy przez (mediana dochodu w kraju ÷ mediana grupy) do potęgi 1,25. Jego przegląd stopy dyskontowej zaleca 1,25: opinie ekspertów skupiają się wokół 1, a brytyjskie dane empiryczne wokół 1,5, co daje wartość niską i wysoką.",
     "d8ad0b09": "Bazowe natężenie nasycenia wg HCM: 1900 samochodów na godzinę na pas w miastach od 250 000 mieszkańców i 1750 w mniejszych; wąskie pasy, pochylenia i parkowanie je obniżają. Przepustowość na sygnalizacji to ta wartość razy udział czasu zielonego.",
     "8daa0a8f": "Korekta HCM natężenia nasycenia dla chronionego skrętu w lewo: 0,95 dla pasa tylko do skrętu w lewo. Skręt ustępujący pierwszeństwa ruchowi z naprzeciwka traci więcej; raport liczy go z tym współczynnikiem.",
     "b3d7f23f": "Korekta HCM natężenia nasycenia dla skrętu w prawo: 0,85 dla pasa tylko do skrętu w prawo, mniej tam, gdzie przechodzi wielu pieszych. Pasy wspólne dostają przepustowość swojej mieszanki relacji.",

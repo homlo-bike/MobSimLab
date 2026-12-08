@@ -347,7 +347,10 @@
     "cdd1449a": "saran trayek",
     "292f4b43": "simulasi jalan: penyeberangan prioritas",
     "d44bd526": "perencana perjalanan: park and ride",
-    "352f88c9": "perencana perjalanan: bike and ride"
+    "352f88c9": "perencana perjalanan: bike and ride",
+    "645d7843": "penilaian: manfaat kesehatan",
+    "02807b7f": "penilaian: pajak bahan bakar yang hilang",
+    "26f0b2fe": "penilaian: siapa yang diuntungkan"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1253,6 +1256,16 @@
     "6be53286": "Satu kecepatan di setiap jalan yang terbuka untuk mobil, termasuk persimpangan dan lalu lintas: sekitar 20 km/jam di pusat kota yang ramai, 30 km/jam di jalan perkotaan, 45 km/jam di jalan utama keluar kota.",
     "b17a559e": "Mencari tempat, parkir, dan berjalan ke peron: beberapa menit di parkiran kecil di samping stasiun, sepuluh menit atau lebih di parkiran besar.",
     "97771411": "Sebagian besar pengguna park and ride menyetir beberapa kilometer hingga sekitar 10 km ke stasiun; sedikit yang menyetir lebih jauh bila stasiun yang lebih dekat punya parkir.",
+    "0a61b81b": "Penumpang yang dulu menyetir berjalan kaki ke dan dari halte mereka; berjalan kaki secara teratur menurunkan risiko meninggal dini. Unit TAG A4.1 (bagian 3) dan metode WHO HEAT menghitungnya sebagai manfaat proyek transportasi. Pilihan Anda — tetap dalam simulasi Monte Carlo.",
+    "708c1f24": "HEAT memakai hasil berjalan kaki dari meta-analisis Kelly dkk. (2014): 168 menit berjalan kaki per minggu menurunkan risiko meninggal karena sebab apa pun sebesar 11 % (risiko relatif 0,89, interval kepercayaan 95 % 0,83 sampai 0,96), dan penurunannya bertambah sebanding dengan menit. TAG A4.1 (3.2.11) memakai studi yang sama. Angkanya seperti yang banyak dikutip; makalahnya tidak dapat dibaca.",
+    "ddd643fd": "TAG A4.1 (3.2.11) membatasi manfaat berjalan kaki pada risiko relatif 0,70, mengikuti HEAT, agar jalan kaki yang panjang tidak dihitung melebihi yang didukung bukti. Diterapkan pada pejalan kaki rata-rata.",
+    "2c00f19c": "Tabel 3.4 TAG A4.1 memberi angka kematian Inggris menurut usia dan jenis kelamin (GBD 2015) dan tabel 3.1 siapa yang melakukan perjalanan jalan kaki. Membobot angka usia 20 sampai 80 dengan perjalanan itu, dan menghitung perjalanan orang di bawah 20 dan di atas 80 tanpa manfaat (HEAT menghitung jalan kaki orang dewasa 20 sampai 74), menghasilkan 0,0033 kematian per tahun per pejalan kaki. Penilaian menyesuaikannya dengan kematian dewasa negara (Bank Dunia, peluang meninggal antara usia 15 dan 60) dibanding Inggris Raya. Rendah dan tinggi: penumpang lebih muda atau lebih tua.",
+    "78762836": "TAG A4.1 (3.2.7) mengasumsikan 90 % perjalanan jalan kaki adalah bagian dari perjalanan pulang pergi, jadi 100 perjalanan dilakukan oleh 45 + 10 = 55 orang, masing-masing 1,82. Lebih sedikit perjalanan per orang membagi jalan kaki yang sama ke lebih banyak orang, masing-masing lebih jauh dari batas.",
+    "ea59db24": "Buku Panduan biaya eksternal transportasi (2019, lampiran A) memakai nilai OECD (2012) untuk UE27: US$ 3,6 juta pada harga 2005, rentang 1,8 sampai 5,4 juta, yang juga dipakai HEAT. Dinaikkan ke 2023 dengan deflator PDB AS (116,1 ÷ 77,4). Penilaian memindahkannya ke negara proyek dengan elastisitas pendapatan biaya kecelakaan; nilai Anda sendiri menggantikan keduanya.",
+    "fb0130d6": "Tidak ada sumber terbuka yang memberi pajak bahan bakar setiap negara, jadi nilainya 0 sampai Anda memasukkan pajak per liter negara Anda. Ini transfer, bukan kerugian bagi masyarakat: tidak mengubah ENPV, dan dihitung sebagai biaya anggaran publik dalam rasio manfaat terhadap biaya bersih pemerintah.",
+    "3b9e5ce2": "Mobil rata-rata mengeluarkan 0,167 kg CO2e per km dari knalpot (DESNZ 2024) dan satu liter bensin atau solar sekitar 2,1 sampai 2,5 kg, jadi sekitar 0,07 liter per km. Mobil yang lebih tua dan jalan yang macet memakai lebih banyak.",
+    "eede947a": "Jumlah uang yang sama lebih berharga bagi rumah tangga yang lebih miskin. Green Book mengizinkan manfaat diberi bobot menurut pendapatan penerimanya, dan meminta hasil berbobot ditampilkan di samping hasil tanpa bobot, tidak pernah menggantikannya. Mati secara bawaan; pilihan Anda — tetap dalam perhitungan Monte Carlo.",
+    "86649419": "Green Book (2026) membobot manfaat suatu kelompok dengan (pendapatan median nasional ÷ pendapatan kelompok) pangkat 1,25. Tinjauan tingkat diskontonya merekomendasikan 1,25: pendapat ahli berkisar 1 dan bukti empiris Inggris berkisar 1,5, yang menjadi nilai rendah dan tinggi.",
     "d8ad0b09": "Arus jenuh dasar HCM: 1.900 mobil per jam per lajur di kota berpenduduk 250.000 atau lebih dan 1.750 di kota lebih kecil; lajur sempit, tanjakan, dan parkir menurunkannya. Kapasitas di lampu lalu lintas adalah nilai ini dikali porsi waktu hijau.",
     "8daa0a8f": "Penyesuaian arus jenuh HCM untuk belok kiri terlindung: 0,95 untuk lajur khusus belok kiri. Belokan yang memberi jalan pada arus berlawanan kehilangan lebih banyak; laporan menghitungnya dengan faktor ini.",
     "b3d7f23f": "Penyesuaian arus jenuh HCM untuk belok kanan: 0,85 untuk lajur khusus belok kanan, lebih rendah di tempat banyak pejalan kaki menyeberang. Lajur bersama mendapat kapasitas campuran gerakannya.",

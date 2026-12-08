@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "Tempo che un autobus perde rallentando davanti a un attraversamento pedonale dove i pedoni hanno la precedenza",
     "street.zebra_person_hold_s": "Per quanto tempo una persona sulle strisce trattiene un autobus",
     "street.mixed_traffic_signal_share": "Quota del ritardo nel traffico di una strada principale dovuta all’attesa ai semafori",
+    "appraisal.health.count": "Beneficio per la salute del camminare verso il trasporto pubblico: 1 contato, 0 non contato",
+    "appraisal.health.rr_walk": "Rischio relativo di morte per qualsiasi causa con 168 minuti di cammino a settimana (HEAT)",
+    "appraisal.health.rr_cap": "Rischio relativo più basso che il cammino può dare (tetto del beneficio per la salute)",
+    "appraisal.health.mortality": "Decessi all'anno per camminatore prima del progetto (tutte le cause, tutte le età; bambini e over 80 contati come 0)",
+    "appraisal.health.trips_per_walker": "Spostamenti al giorno per camminatore (due per andata e ritorno)",
+    "appraisal.health.vsl": "Valore di una vita statistica nell'UE, per il beneficio per la salute",
+    "appraisal.fuel_tax.duty": "Accisa sui carburanti al litro che lo Stato perde quando cambiano i viaggi in auto (0: non contata)",
+    "appraisal.fuel_tax.litres_per_km": "Carburante consumato da un'auto per km, per l'accisa persa",
+    "appraisal.equity.count": "Pesi di equità sul beneficio degli utenti: 1 mostrati accanto ai risultati non pesati, 0 non contati",
+    "appraisal.equity.elasticity": "Elasticità dell'utilità marginale del reddito nei pesi di equità",
     "road.junction_saturation_pcphpl": "Rapporto incroci: auto che una corsia lascia passare per ora di verde",
     "road.junction_left_turn_factor": "Rapporto incroci: quota del flusso di saturazione di una corsia di svolta a sinistra",
     "road.junction_right_turn_factor": "Rapporto incroci: quota del flusso di saturazione di una corsia di svolta a destra",
@@ -796,6 +806,12 @@
     "boardings per route-km a day": "salite per km di linea al giorno",
     "boardings per vehicle a day": "salite per veicolo in servizio al giorno",
     "trips/bus-hour": "spostamenti/ora-autobus",
-    "people/h": "pers./h"
+    "people/h": "pers./h",
+    "relative risk": "rischio relativo",
+    "deaths per person a year": "decessi per persona all'anno",
+    "trips a day": "spostamenti al giorno",
+    "US$ (2023, PPP)": "US$ (2023, PPA)",
+    "US$ per litre (2023, PPP)": "US$ al litro (2023, PPA)",
+    "litres per car-km": "litri per auto-km"
   }
 }

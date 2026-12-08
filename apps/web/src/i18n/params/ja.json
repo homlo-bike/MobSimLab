@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "歩行者優先の横断歩道の手前で減速してバスが失う時間",
     "street.zebra_person_hold_s": "横断歩道上の1人がバスを止める時間",
     "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合",
+    "appraisal.health.count": "公共交通への歩行による健康便益：1 計上、0 計上しない",
+    "appraisal.health.rr_walk": "週 168 分の歩行における全死因死亡の相対リスク（HEAT）",
+    "appraisal.health.rr_cap": "歩行がもたらしうる最小の相対リスク（健康便益の上限）",
+    "appraisal.health.mortality": "事業前の歩行者 1 人あたり年間死亡数（全死因・全年齢、子どもと 80 歳超は 0）",
+    "appraisal.health.trips_per_walker": "歩行者 1 人あたり 1 日のトリップ数（往復で 2）",
+    "appraisal.health.vsl": "EU における統計的生命価値（健康便益用）",
+    "appraisal.fuel_tax.duty": "車のトリップが転換したときに政府が失う 1 リットルあたりの燃料税（0：計上しない）",
+    "appraisal.fuel_tax.litres_per_km": "乗用車が 1 km に使う燃料（失われる燃料税用）",
+    "appraisal.equity.count": "利用者便益の公平性ウェイト：1 はウェイトなしの結果と並べて表示、0 は含めない",
+    "appraisal.equity.elasticity": "公平性ウェイトにおける所得の限界効用の弾力性",
     "road.junction_saturation_pcphpl": "交差点レポート：車線が青1時間あたりに通す乗用車台数",
     "road.junction_left_turn_factor": "交差点レポート：左折車線の飽和交通流率の割合",
     "road.junction_right_turn_factor": "交差点レポート：右折車線の飽和交通流率の割合",
@@ -796,6 +806,12 @@
     "boardings per route-km a day": "1日の路線km当たり乗車数",
     "boardings per vehicle a day": "1日の運行車両当たり乗車数",
     "trips/bus-hour": "移動/バス時間",
-    "people/h": "人/時"
+    "people/h": "人/時",
+    "relative risk": "相対リスク",
+    "deaths per person a year": "1 人あたり年間死亡数",
+    "trips a day": "1 日あたりトリップ",
+    "US$ (2023, PPP)": "米ドル（2023、PPP）",
+    "US$ per litre (2023, PPP)": "米ドル/リットル（2023、PPP）",
+    "litres per car-km": "リットル/乗用車 km"
   }
 }

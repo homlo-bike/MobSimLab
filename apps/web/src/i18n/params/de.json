@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "Zeit, die ein Bus beim Abbremsen vor einem Zebrastreifen mit Vorrang für Fußgänger verliert",
     "street.zebra_person_hold_s": "Wie lange eine Person auf einem Zebrastreifen einen Bus aufhält",
     "street.mixed_traffic_signal_share": "Anteil der Verzögerung im Verkehr einer Hauptstraße, der Warten an Ampeln ist",
+    "appraisal.health.count": "Gesundheitsnutzen des Gehens zum ÖV: 1 gezählt, 0 nicht gezählt",
+    "appraisal.health.rr_walk": "Relatives Risiko, an irgendeiner Ursache zu sterben, bei 168 Minuten Gehen pro Woche (HEAT)",
+    "appraisal.health.rr_cap": "Niedrigstes relatives Risiko, das Gehen bewirken kann (Obergrenze des Gesundheitsnutzens)",
+    "appraisal.health.mortality": "Todesfälle pro Jahr je gehender Person vor dem Projekt (alle Ursachen, alle Altersgruppen, Kinder und über 80-Jährige mit 0)",
+    "appraisal.health.trips_per_walker": "Wege pro Tag je gehender Person (zwei für Hin- und Rückweg)",
+    "appraisal.health.vsl": "Wert eines statistischen Lebens in der EU, für den Gesundheitsnutzen",
+    "appraisal.fuel_tax.duty": "Mineralölsteuer je Liter, die dem Staat entgeht, wenn Autofahrten wechseln (0: nicht gezählt)",
+    "appraisal.fuel_tax.litres_per_km": "Kraftstoff, den ein Pkw je km verbraucht, für die entgangene Mineralölsteuer",
+    "appraisal.equity.count": "Verteilungsgewichte auf den Nutzen für die Fahrgäste: 1 neben den ungewichteten Ergebnissen gezeigt, 0 nicht berücksichtigt",
+    "appraisal.equity.elasticity": "Elastizität des Grenznutzens des Einkommens in den Verteilungsgewichten",
     "road.junction_saturation_pcphpl": "Knotenbericht: Pkw, die ein Fahrstreifen je Stunde Grün durchlässt",
     "road.junction_left_turn_factor": "Knotenbericht: Anteil der Sättigungsverkehrsstärke bei einem Linksabbiegestreifen",
     "road.junction_right_turn_factor": "Knotenbericht: Anteil der Sättigungsverkehrsstärke bei einem Rechtsabbiegestreifen",
@@ -796,6 +806,12 @@
     "boardings per route-km a day": "Einstiege je Strecken-km und Tag",
     "boardings per vehicle a day": "Einstiege je Fahrzeug im Einsatz und Tag",
     "trips/bus-hour": "Fahrten/Busstunde",
-    "people/h": "Pers./h"
+    "people/h": "Pers./h",
+    "relative risk": "relatives Risiko",
+    "deaths per person a year": "Todesfälle je Person und Jahr",
+    "trips a day": "Wege pro Tag",
+    "US$ (2023, PPP)": "US$ (2023, KKP)",
+    "US$ per litre (2023, PPP)": "US$ je Liter (2023, KKP)",
+    "litres per car-km": "Liter je Pkw-km"
   }
 }

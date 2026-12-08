@@ -706,6 +706,16 @@
     "street.junction_wait_zebra_s": "Oge bọs na-efunahụ mgbe ọ na-ebelata ọsọ n'ihu ebe ngafe zebra ebe ndị na-eji ụkwụ na-ebu ụzọ",
     "street.zebra_person_hold_s": "Ogologo oge otu onye nọ n'ebe ngafe zebra na-ejide bọs",
     "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ",
+    "appraisal.health.count": "Uru ahụike nke ịga ije gaa njem ọha: 1 agụrụ, 0 agụghị",
+    "appraisal.health.rr_walk": "Ihe egwu metụtara ịnwụ n'ihi ihe ọ bụla na nkeji 168 nke ịga ije kwa izu (HEAT)",
+    "appraisal.health.rr_cap": "Ihe egwu metụtara kacha ala ịga ije nwere ike iweta (oke uru ahụike)",
+    "appraisal.health.mortality": "Ọnwụ kwa afọ maka onye ọ bụla na-aga ije tupu ọrụ (ihe niile kpatara ya, afọ niile; ụmụaka na ndị gafere 80 bụ 0)",
+    "appraisal.health.trips_per_walker": "Njem kwa ụbọchị maka onye ọ bụla na-aga ije (abụọ maka ịga na ịlọta)",
+    "appraisal.health.vsl": "Uru ndụ mgbakọ na EU, maka uru ahụike",
+    "appraisal.fuel_tax.duty": "Ụtụ mmanụ kwa lita gọọmentị na-efu mgbe njem ụgbọala gbanwere (0: agụghị)",
+    "appraisal.fuel_tax.litres_per_km": "Mmanụ ụgbọala na-ere kwa kilomita, maka ụtụ furu efu",
+    "appraisal.equity.count": "Ibu nha anya n'uru ndị ọrụ: 1 egosiri n'akụkụ nsonaazụ na-enweghị ibu, 0 agụghị ya",
+    "appraisal.equity.elasticity": "Mgbanwe nke uru mgbakwunye nke ego mbata n'ibu nha anya",
     "road.junction_saturation_pcphpl": "Akụkọ nkwụsị ụzọ: ụgbọ ala otu ụzọ na-ahapụ n'otu awa nke akwụkwọ ndụ",
     "road.junction_left_turn_factor": "Akụkọ nkwụsị ụzọ: òkè nke ọsọ njupụta nke ụzọ ntụgharị aka ekpe",
     "road.junction_right_turn_factor": "Akụkọ nkwụsị ụzọ: òkè nke ọsọ njupụta nke ụzọ ntụgharị aka nri",
@@ -796,6 +806,12 @@
     "boardings per route-km a day": "ịrịgo n'otu km ahịrị n'ụbọchị",
     "boardings per vehicle a day": "ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị",
     "trips/bus-hour": "njem/elekere-ụgbọ",
-    "people/h": "mmadụ/awa"
+    "people/h": "mmadụ/awa",
+    "relative risk": "ihe egwu metụtara",
+    "deaths per person a year": "ọnwụ kwa mmadụ kwa afọ",
+    "trips a day": "njem kwa ụbọchị",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ kwa lita (2023, PPP)",
+    "litres per car-km": "lita kwa kilomita ụgbọala"
   }
 }

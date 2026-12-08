@@ -53,7 +53,13 @@ export function appraisalLines(
           personKm: a.transit_person_km * share(id),
           hours: a.transit_hours * share(id),
           votHour: a.value_of_time_per_hour ?? 0,
+          ...(a.transit_walk_minutes !== undefined ? { walkMin: a.transit_walk_minutes * share(id) } : {}),
         }
+      : null;
+  // The walking of the trips that would drive without public transport (#305), from a run that gives it.
+  const carWalkOf = (id: string) =>
+    a && a.car_switch_walk_minutes !== undefined
+      ? { trips: a.car_trips_saved * share(id), minutes: a.car_switch_walk_minutes * share(id) }
       : null;
   const out: AppraisalLine[] = [];
   for (const id of ids) {
@@ -74,6 +80,7 @@ export function appraisalLines(
       userDay: a ? a.user_benefit * share(id) : null,
       carKmDay: a ? a.car_vehicle_km_saved * share(id) : null,
       riders: ridersOf(id),
+      carWalk: carWalkOf(id),
       days: benefitValue("benefit.ridership.days_per_year", mode, prefs)[1],
       growth: ridershipGrowth(mode, faresOwn),
     });
@@ -242,6 +249,8 @@ export interface AppraisalFacts {
   roadDeathsEu?: { year: number; value: number } | null;
   consumptionPpp?: { year: number; value: number } | null;
   quintiles?: { year: number; shares: number[] } | null;
+  adultMortality?: { year: number; value: number } | null;
+  adultMortalityUk?: { year: number; value: number } | null;
   grid: { year: number; kgPerKwh: number } | null;
 }
 
@@ -267,5 +276,7 @@ export function countryFacts(
     roadDeathsEu: facts?.roadDeathsEu?.value ?? null,
     consumptionPpp: facts?.consumptionPpp?.value ?? null,
     quintiles: facts?.quintiles?.shares ?? null,
+    adultMortality: facts?.adultMortality?.value ?? null,
+    adultMortalityUk: facts?.adultMortalityUk?.value ?? null,
   };
 }
