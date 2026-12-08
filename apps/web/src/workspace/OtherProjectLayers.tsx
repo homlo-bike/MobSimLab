@@ -264,7 +264,7 @@ export function OtherProjectLayers({
         const note = document.createElement("p");
         note.className = "m-0 mt-1 text-xs text-slate-500";
         note.textContent = tr("otherProjects.click.note", {
-          date: new Date(layer.takenAt).toLocaleDateString(lang),
+          date: new Date(layer.takenAt).toLocaleDateString(lang, { dateStyle: "medium" }),
         });
         el.append(note);
       }
