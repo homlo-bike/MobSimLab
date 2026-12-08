@@ -1308,7 +1308,8 @@
   "analysis.cycle_speed_kmh": {
    "used_by": [
     "15-minute city destination counts",
-    "agent tools"
+    "agent tools",
+    "journey planner bike and ride"
    ],
    "entries": [
     {
@@ -8722,6 +8723,7 @@
   },
   "demand.bike_ride.max_m": {
    "used_by": [
+    "journey planner bike and ride",
     "skims and transit assignment: bike-and-ride access for people with a bicycle"
    ],
    "entries": [
@@ -8758,6 +8760,7 @@
   },
   "demand.bike_ride.parking_min": {
    "used_by": [
+    "journey planner bike and ride",
     "skims and transit assignment: bike-and-ride access"
    ],
    "entries": [
@@ -13056,6 +13059,60 @@
       "mobsimlab-derivation"
      ],
      "rationale": "A bus or tram stop named like the railway station beside it is an interchange even when it is farther than an ordinary change walk: station names are shared within the 150 m grouping distance of the platform line, so a long platform's middle can be a few hundred metres from the stop. Lower it where unrelated stops share a name nearby; raise it for large stations with spread-out stops."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "journey.park_ride.max_m": {
+   "used_by": [
+    "journey planner park and ride"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Most park and ride users drive a few kilometres to about 10 km to the station; few drive further when a nearer station has parking."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "journey.park_ride.car_speed_kmh": {
+   "used_by": [
+    "journey planner park and ride"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "One speed on every street open to cars, with junctions and traffic included: about 20 km/h in a busy city centre, 30 km/h on urban streets, 45 km/h on main roads out of town."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "journey.park_ride.parking_min": {
+   "used_by": [
+    "journey planner park and ride"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Finding a space, parking and walking to the platform: a few minutes at a small car park beside the station, ten or more at a large one."
     }
    ],
    "modes": {

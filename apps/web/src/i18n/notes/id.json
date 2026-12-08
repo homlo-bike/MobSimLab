@@ -346,6 +346,8 @@
     "812b3bb1": "Hasil: perjalanan yang dilayani buruk oleh angkutan umum",
     "cdd1449a": "saran trayek",
     "292f4b43": "simulasi jalan: penyeberangan prioritas",
+    "d44bd526": "perencana perjalanan: park and ride",
+    "352f88c9": "perencana perjalanan: bike and ride",
     "29dab964": "pembebanan angkutan umum: kepadatan",
     "08129c5c": "uji sistem: layanan jalan bertemu di halte bersama"
   },
@@ -1250,6 +1252,9 @@
     "a3f17a59": "Aliran pintu bus antarkota, dihitung dari tata letak umum, bukan dari tabel sumber: satu atau dua pintu tunggal pada bus 12 m memberi 1 atau 2 (sekitar 8 sampai 17 per 100 m).",
     "186a5c8f": "TCQSM bab 6: naik bus dengan tarif dibayar sebelum naik memakan sekitar 2,25–2,75 s per penumpang per aliran pintu. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di luar kendaraan.",
     "47d931eb": "TCQSM bab 6: naik lewat pintu depan sambil membayar pengemudi atau memvalidasi tiket memakan sekitar 3–4,5 s per penumpang, tergantung cara membayar. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di dalam kendaraan.",
+    "6be53286": "Satu kecepatan di setiap jalan yang terbuka untuk mobil, termasuk persimpangan dan lalu lintas: sekitar 20 km/jam di pusat kota yang ramai, 30 km/jam di jalan perkotaan, 45 km/jam di jalan utama keluar kota.",
+    "b17a559e": "Mencari tempat, parkir, dan berjalan ke peron: beberapa menit di parkiran kecil di samping stasiun, sepuluh menit atau lebih di parkiran besar.",
+    "97771411": "Sebagian besar pengguna park and ride menyetir beberapa kilometer hingga sekitar 10 km ke stasiun; sedikit yang menyetir lebih jauh bila stasiun yang lebih dekat punya parkir.",
     "0d28cc0c": "Faktor muat adalah penumpang dibagi tempat (duduk dan berdiri). Kepadatan mulai terasa saat sebagian besar kursi terisi, sekitar sepertiga hingga separuh tempat di bus dan metro.",
     "11dc3649": "Tinjauan Wardman dan Whelan menilai satu menit berdiri setara sekitar 1,5 hingga 2 menit tanpa kepadatan. Bobot naik lurus dari 1 pada faktor muat awal hingga nilai ini pada faktor muat 1.",
     "575cd455": "Di atas faktor muat 1 penumpang tertinggal alih-alih berdesakan, jadi bobot berhenti di sini dan layanan yang kelebihan muatan tetap mengangkut yang tidak punya pilihan.",

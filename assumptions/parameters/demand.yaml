@@ -2473,6 +2473,7 @@
   group: Demand
   unit: m
   used_by:
+    - "journey planner bike and ride"
     - "skims and transit assignment: bike-and-ride access for people with a bicycle"
   values:
     - context:
@@ -2509,6 +2510,7 @@
   group: Demand
   unit: min
   used_by:
+    - "journey planner bike and ride"
     - "skims and transit assignment: bike-and-ride access"
   values:
     - context:

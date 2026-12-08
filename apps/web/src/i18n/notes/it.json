@@ -346,6 +346,8 @@
     "812b3bb1": "Risultati: spostamenti serviti male dal trasporto pubblico",
     "cdd1449a": "suggerimenti di linee",
     "292f4b43": "simulazione stradale: attraversamenti con precedenza",
+    "d44bd526": "pianificatore di viaggio: parcheggio di interscambio",
+    "352f88c9": "pianificatore di viaggio: bici più trasporto pubblico",
     "29dab964": "assegnazione TPL: affollamento",
     "08129c5c": "test del sistema: linee stradali che si incontrano alle fermate condivise"
   },
@@ -1250,6 +1252,9 @@
     "a3f17a59": "Varchi porta di un autobus interurbano, contati su allestimenti tipici, non presi da una tabella di fonte: una o due porte singole su un pullman da 12 m danno 1 o 2 (circa 8–17 ogni 100 m).",
     "186a5c8f": "TCQSM, capitolo 6: salire su un autobus con il biglietto pagato prima della salita richiede circa 2,25–2,75 s per passeggero e varco porta. La simulazione stradale lo usa per le linee stradali con pagamento fuori dal veicolo.",
     "47d931eb": "TCQSM, capitolo 6: salire dalla porta anteriore pagando l'autista o convalidando un biglietto richiede circa 3–4,5 s per passeggero, secondo il mezzo di pagamento. La simulazione stradale lo usa per le linee stradali con pagamento a bordo.",
+    "6be53286": "Una sola velocità su ogni strada aperta alle auto, incroci e traffico compresi: circa 20 km/h in un centro città trafficato, 30 km/h sulle strade urbane, 45 km/h sulle strade principali fuori città.",
+    "b17a559e": "Trovare un posto, parcheggiare e raggiungere il binario a piedi: pochi minuti in un piccolo parcheggio accanto alla stazione, dieci o più in uno grande.",
+    "97771411": "La maggior parte di chi usa i parcheggi di interscambio guida da pochi chilometri a circa 10 km fino alla stazione; pochi vanno oltre quando una stazione più vicina ha un parcheggio.",
     "0d28cc0c": "Il coefficiente di carico è passeggeri su posti (seduti e in piedi). L’affollamento pesa quando quasi tutti i sedili sono occupati, da un terzo a metà dei posti su bus e metro.",
     "11dc3649": "La rassegna di Wardman e Whelan stima un minuto in piedi pari a circa 1,5–2 minuti senza affollamento. Il peso cresce in linea retta da 1 al coefficiente iniziale fino a questo valore con coefficiente 1.",
     "575cd455": "Oltre un coefficiente di 1 i passeggeri restano a terra invece di stringersi; il peso si ferma qui e una linea sovraccarica porta ancora chi non ha alternative.",

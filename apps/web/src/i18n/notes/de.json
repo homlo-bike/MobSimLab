@@ -346,6 +346,8 @@
     "812b3bb1": "Ergebnisse: Fahrten, die der ÖPNV schlecht bedient",
     "cdd1449a": "Linienvorschläge",
     "292f4b43": "Straßensimulation: Vorrang-Übergänge",
+    "d44bd526": "Reiseplaner: Park and Ride",
+    "352f88c9": "Reiseplaner: Bike and Ride",
     "29dab964": "ÖPNV-Umlegung: Gedränge",
     "08129c5c": "Systemtest: Straßenlinien treffen sich an gemeinsamen Haltestellen"
   },
@@ -1250,6 +1252,9 @@
     "a3f17a59": "Türkanäle eines Überlandbusses, aus typischen Grundrissen gezählt, nicht aus einer Quellentabelle: eine oder zwei einfache Türen an einem 12-m-Reisebus ergeben 1 oder 2 (etwa 8 bis 17 je 100 m).",
     "186a5c8f": "TCQSM Kapitel 6: Das Einsteigen in einen Bus mit vorher bezahltem Fahrgeld dauert etwa 2,25–2,75 s je Fahrgast und Türkanal. Die Straßensimulation nutzt den Wert für Straßenlinien, deren Fahrgeld vor dem Einsteigen bezahlt wird.",
     "47d931eb": "TCQSM Kapitel 6: Das Einsteigen durch die Vordertür mit Bezahlen beim Fahrer oder Entwerten eines Fahrscheins dauert etwa 3–4,5 s je Fahrgast, je nach Zahlungsart. Die Straßensimulation nutzt den Wert für Straßenlinien, deren Fahrgeld im Fahrzeug bezahlt wird.",
+    "6be53286": "Eine Geschwindigkeit auf jeder für Autos befahrbaren Straße, Knoten und Verkehr eingerechnet: etwa 20 km/h in einer belebten Innenstadt, 30 km/h auf städtischen Straßen, 45 km/h auf Hauptstraßen aus der Stadt hinaus.",
+    "b17a559e": "Platz suchen, parken und zum Bahnsteig gehen: wenige Minuten an einem kleinen Parkplatz neben der Station, zehn oder mehr an einem großen.",
+    "97771411": "Die meisten Park-and-Ride-Nutzer fahren einige Kilometer bis etwa 10 km zur Station; nur wenige fahren weiter, wenn eine nähere Station Parkplätze hat.",
     "0d28cc0c": "Auslastung ist Fahrgäste durch Plätze (Sitz- und Stehplätze). Fahrgäste stört das Gedränge, sobald die meisten Sitze belegt sind, in Bus und Metro etwa ein Drittel bis die Hälfte der Plätze.",
     "11dc3649": "Die Übersicht von Wardman und Whelan setzt eine Stehminute mit etwa 1,5 bis 2 Minuten ohne Gedränge gleich. Das Gewicht steigt linear von 1 bei der Anfangsauslastung bis zu diesem Wert bei Auslastung 1.",
     "575cd455": "Über Auslastung 1 bleiben Fahrgäste zurück, statt sich hineinzuzwängen; daher endet das Gewicht hier, und eine überlastete Linie trägt weiter die Fahrgäste ohne andere Wahl.",

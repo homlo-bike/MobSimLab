@@ -346,6 +346,8 @@
     "812b3bb1": "Wyniki: podróże źle obsługiwane przez transport publiczny",
     "cdd1449a": "propozycje linii",
     "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem",
+    "d44bd526": "planer podróży: parkuj i jedź",
+    "352f88c9": "planer podróży: rower i jedź",
     "29dab964": "rozkład potoków: tłok",
     "08129c5c": "test systemu: linie uliczne spotykające się na wspólnych przystankach"
   },
@@ -1250,6 +1252,9 @@
     "a3f17a59": "Strumienie drzwiowe autobusu międzymiastowego, policzone z typowych układów, nie z tabeli źródłowej: jedne lub dwoje pojedynczych drzwi w autokarze 12 m dają 1 lub 2 (ok. 8–17 na 100 m).",
     "186a5c8f": "TCQSM, rozdział 6: wsiadanie do autobusu z opłatą uiszczoną przed wejściem trwa ok. 2,25–2,75 s na pasażera na strumień drzwiowy. Symulacja drogowa używa tej wartości dla linii ulicznych z opłatą poza pojazdem.",
     "47d931eb": "TCQSM, rozdział 6: wsiadanie przednimi drzwiami z płaceniem kierowcy lub kasowaniem biletu trwa ok. 3–4,5 s na pasażera, zależnie od sposobu płatności. Symulacja drogowa używa tej wartości dla linii ulicznych z opłatą w pojeździe.",
+    "6be53286": "Jedna prędkość na każdej ulicy dostępnej dla samochodów, z uwzględnieniem skrzyżowań i ruchu: około 20 km/h w zatłoczonym centrum, 30 km/h na ulicach miejskich, 45 km/h na głównych drogach wylotowych.",
+    "b17a559e": "Szukanie miejsca, parkowanie i dojście na peron: kilka minut na małym parkingu przy stacji, dziesięć lub więcej na dużym.",
+    "97771411": "Większość użytkowników parkingów parkuj i jedź dojeżdża do stacji od kilku kilometrów do około 10 km; niewielu jedzie dalej, gdy bliższa stacja ma parking.",
     "0d28cc0c": "Napełnienie to pasażerowie podzieleni przez miejsca (siedzące i stojące). Tłok przeszkadza, gdy zajęta jest większość siedzeń, w autobusie i metrze od jednej trzeciej do połowy miejsc.",
     "11dc3649": "Przegląd Wardmana i Whelana wycenia minutę na stojąco na około 1,5–2 minuty bez tłoku. Waga rośnie liniowo od 1 przy napełnieniu początkowym do tej wartości przy napełnieniu 1.",
     "575cd455": "Powyżej napełnienia 1 pasażerowie zostają na przystanku zamiast się wciskać, więc waga kończy się tutaj, a przeciążona linia wciąż wiezie tych, którzy nie mają wyboru.",

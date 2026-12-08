@@ -346,6 +346,8 @@
     "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
     "cdd1449a": "lijnvoorstellen",
     "292f4b43": "wegsimulatie: zebrapaden met voorrang",
+    "d44bd526": "reisplanner: P+R",
+    "352f88c9": "reisplanner: fiets en ov",
     "29dab964": "OV-toedeling: drukte",
     "08129c5c": "systeemtest: straatlijnen die elkaar treffen bij gedeelde haltes"
   },
@@ -1250,6 +1252,9 @@
     "a3f17a59": "Deurstromen van een streekbus, geteld uit gangbare indelingen, niet uit een brontabel: een of twee enkele deuren op een touringcar van 12 m geven 1 of 2 (ongeveer 8 tot 17 per 100 m).",
     "186a5c8f": "TCQSM hoofdstuk 6: instappen in een bus met vooraf betaald vervoerbewijs duurt ongeveer 2,25–2,75 s per reiziger per deurstroom. De wegsimulatie gebruikt dit voor straatlijnen waar buiten het voertuig wordt betaald.",
     "47d931eb": "TCQSM hoofdstuk 6: instappen via de voordeur terwijl men de chauffeur betaalt of een kaartje valideert duurt ongeveer 3–4,5 s per reiziger, afhankelijk van de betaalwijze. De wegsimulatie gebruikt dit voor straatlijnen waar in het voertuig wordt betaald.",
+    "6be53286": "Eén snelheid op elke straat die open is voor auto’s, kruispunten en verkeer inbegrepen: ongeveer 20 km/h in een druk stadscentrum, 30 km/h op stadsstraten, 45 km/h op hoofdwegen de stad uit.",
+    "b17a559e": "Een plek zoeken, parkeren en naar het perron lopen: een paar minuten bij een kleine parkeerplaats naast het station, tien of meer bij een grote.",
+    "97771411": "De meeste P+R-gebruikers rijden een paar kilometer tot ongeveer 10 km naar het station; weinigen rijden verder als een dichterbij station parkeerplaatsen heeft.",
     "0d28cc0c": "Bezettingsgraad is reizigers gedeeld door plaatsen (zit en sta). Drukte stoort zodra de meeste zitplaatsen bezet zijn, in bus en metro een derde tot de helft van de plaatsen.",
     "11dc3649": "Het overzicht van Wardman en Whelan stelt een staande minuut op zo'n 1,5 tot 2 minuten zonder drukte. Het gewicht stijgt rechtlijnig van 1 bij de beginbezetting tot deze waarde bij bezetting 1.",
     "575cd455": "Boven bezetting 1 blijven reizigers achter in plaats van zich erin te persen; het gewicht stopt hier en een overvolle lijn vervoert nog wie geen andere keuze heeft.",

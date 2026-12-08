@@ -305,6 +305,8 @@ pub enum NetworkProfile {
     Walk,
     /// [`cycle_way`]: streets, cycleways and paths open to bicycles; no steps, no motorways.
     Cycle,
+    /// [`drive_way`]: streets open to cars (journey planner: driving to a park and ride station).
+    Drive,
 }
 
 /// Purpose: whether people may cycle along a way (the cycle variant of [`walk_way`], for the
@@ -331,6 +333,44 @@ pub fn cycle_way(t: &Tags) -> Option<bool> {
         "trunk" | "trunk_link" | "footway" | "pedestrian" | "bridleway" | "corridor" => bike_yes,
         _ => false,
     };
+    ok.then_some(false)
+}
+
+/// Purpose: whether people may drive a car along a way (the journey planner's drive to a park and
+/// ride station). Output: `Some(false)` for roads open to cars, `None` otherwise (paths, footways,
+/// cycleways, steps, tracks, ways closed to motor vehicles or private). One-way streets are driven
+/// both ways, as the walk graph has no direction.
+pub fn drive_way(t: &Tags) -> Option<bool> {
+    let hw = tag(t, "highway")?;
+    let car_yes = |k| {
+        matches!(
+            tag(t, k),
+            Some("yes" | "designated" | "permissive" | "destination")
+        )
+    };
+    let closed = |k| matches!(tag(t, k), Some("no" | "private"));
+    let open = car_yes("motor_vehicle") || car_yes("motorcar");
+    if closed("motor_vehicle") || closed("motorcar") || (closed("access") && !open) {
+        return None;
+    }
+    let ok = matches!(
+        hw,
+        "motorway"
+            | "motorway_link"
+            | "trunk"
+            | "trunk_link"
+            | "primary"
+            | "primary_link"
+            | "secondary"
+            | "secondary_link"
+            | "tertiary"
+            | "tertiary_link"
+            | "unclassified"
+            | "residential"
+            | "living_street"
+            | "service"
+            | "road"
+    );
     ok.then_some(false)
 }
 
@@ -481,6 +521,7 @@ impl WalkGraph {
         let keep = match profile {
             NetworkProfile::Walk => walk_way,
             NetworkProfile::Cycle => cycle_way,
+            NetworkProfile::Drive => drive_way,
         };
         let node_by_id: HashMap<i64, usize> = data
             .nodes
@@ -505,6 +546,7 @@ impl WalkGraph {
             return Err(match profile {
                 NetworkProfile::Walk => msg!("street.error.no_walk_paths"),
                 NetworkProfile::Cycle => msg!("street.error.no_cycle_paths"),
+                NetworkProfile::Drive => msg!("street.error.no_drive_roads"),
             });
         }
         let proj = proj.unwrap_or_else(|| LocalProjection::new(lon / n, lat / n));

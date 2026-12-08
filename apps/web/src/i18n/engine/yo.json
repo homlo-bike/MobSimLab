@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "Ibùdókọ̀ ìkẹyìn kò sí lórí òpópónà tó ṣeé lò.",
   "street.error.no_bus_roads": "Kò sí òpópónà tí bọ́ọ̀sì lè lò ní agbègbè yìí.",
   "street.error.no_cycle_paths": "Kò sí òpópónà tàbí ọ̀nà tí ó ṣí sílẹ̀ fún kẹ̀kẹ́ ní agbègbè yìí.",
+  "street.error.no_drive_roads": "Kò sí òpópónà tí ó ṣí sílẹ̀ fún ọkọ̀ ayọ́kẹ́lẹ́ ní agbègbè yìí.",
   "street.error.no_point": "Kò sí ojúàmì tí id rẹ̀ jẹ́ {id}",
   "street.error.no_walk_network": "A kò tíì gbé nẹ́tíwọ́ọ̀kì ìrìn ẹsẹ̀ wọlé fún agbègbè yìí.",
   "street.error.no_walk_paths": "Kò sí òpópónà tàbí ọ̀nà tí a lè rìn ní agbègbè yìí.",

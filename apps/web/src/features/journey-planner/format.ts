@@ -28,6 +28,7 @@ export function duration(s: number): string {
 
 /** The parts of a journey's time in stacking order, with a short label and chart colour (categorical slots 1–6). */
 export const PARTS: { key: keyof Breakdown; label: MessageKey; short: MessageKey; color: string }[] = [
+  { key: "park_ride_s", label: "jp.part.parkRide", short: "jp.part.parkRideShort", color: "#4a3aa7" },
   { key: "walk_s", label: "jp.part.walk", short: "jp.part.walkShort", color: "#2a78d6" },
   { key: "wait_s", label: "jp.part.wait", short: "jp.part.waitShort", color: "#eb6834" },
   { key: "in_vehicle_s", label: "jp.part.onBoard", short: "jp.part.onBoard", color: "#1baf7a" },
@@ -35,6 +36,11 @@ export const PARTS: { key: keyof Breakdown; label: MessageKey; short: MessageKey
   { key: "transfer_wait_s", label: "jp.part.changeWait", short: "jp.part.changeWaitShort", color: "#e87ba4" },
   { key: "early_arrival_s", label: "jp.part.early", short: "jp.part.earlyShort", color: "#008300" },
 ];
+
+/** Purpose: the seconds of one part of a journey's time (0 when the engine left it out). */
+export function part(b: Breakdown, key: keyof Breakdown): number {
+  return b[key] ?? 0;
+}
 
 /** Purpose: whole minutes, rounded, for the part tiles. */
 export function minutes(s: number): number {
