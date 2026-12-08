@@ -1933,4 +1933,19 @@ export const editorsSw = {
   "acc.upload.noPoints": "Faili haina nukta.",
   "acc.upload.skipped":
     "Vipengele {count} viliachwa: bila mahali, zaidi ya nukta 10,000 au zaidi ya aina 12.",
+  "street.priority": "Kipaumbele cha taa",
+  "street.priority.off": "Imezimwa",
+  "street.priority.always": "Kwa kila gari",
+  "street.priority.late": "Tu ikichelewa",
+  "street.priority.actions": "Taa zinaweza kufanya nini",
+  "street.priority.action.extend": "Shikilia kijani",
+  "street.priority.action.early": "Kijani mapema",
+  "street.priority.action.insert": "Awamu ya kijani ya ziada",
+  "setup.junction.priority": "Kipaumbele cha taa kwa njia za barabarani",
+  "setup.junction.priority.lines": "Kama njia zinavyoweka",
+  "setup.junction.priority.own": "Mpangilio wake",
+  "setup.junction.priority.off": "Imezimwa hapa",
+  "setup.junction.priority.detect": "Umbali wa kuita kabla ya mstari wa kusimama",
+  "setup.junction.priority.note":
+    "Mabasi na tramu za njia zenye kipaumbele cha taa huita taa hizi kwa umbali maalum kabla ya mstari wa kusimama. Umbali tupu: thamani ya maktaba.",
 } satisfies EditorMessages;

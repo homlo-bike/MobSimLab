@@ -1925,4 +1925,19 @@ export const editorsId = {
   "acc.upload.noPoints": "Berkas tidak berisi titik.",
   "acc.upload.skipped":
     "{count} fitur dilewati: tanpa posisi, lebih dari 10.000 titik, atau lebih dari 12 kategori.",
+  "street.priority": "Prioritas lampu lalu lintas",
+  "street.priority.off": "Mati",
+  "street.priority.always": "Untuk setiap kendaraan",
+  "street.priority.late": "Hanya saat terlambat",
+  "street.priority.actions": "Yang boleh dilakukan lampu",
+  "street.priority.action.extend": "Tahan hijau",
+  "street.priority.action.early": "Hijau lebih awal",
+  "street.priority.action.insert": "Fase hijau tambahan",
+  "setup.junction.priority": "Prioritas lampu untuk trayek jalan",
+  "setup.junction.priority.lines": "Seperti diatur trayek",
+  "setup.junction.priority.own": "Pengaturan sendiri",
+  "setup.junction.priority.off": "Mati di sini",
+  "setup.junction.priority.detect": "Jarak panggilan sebelum garis henti",
+  "setup.junction.priority.note":
+    "Bus dan trem dari trayek dengan prioritas lampu memanggil lampu ini pada jarak tetap sebelum garis henti. Jarak kosong: nilai pustaka.",
 } satisfies EditorMessages;

@@ -3,7 +3,7 @@
  * worker/src/mobsim_worker/jobs/road): the scenario the panel builds, the result and the replay.
  */
 import type { LonLat, Mode } from "../street-lines/types";
-import type { JunctionControl, Section } from "../street-setup/types";
+import type { JunctionControl, JunctionPriority, Section } from "../street-setup/types";
 import type { RoadMsg, RoadNote } from "./notes";
 
 export type Energy = "battery" | "trolleybus" | "other";
@@ -31,6 +31,8 @@ export interface RoadLine {
    * the people boarding and alighting (`dwells.ts`); absent: every stop takes `dwell_s`.
    */
   stop_dwells?: { hour_s: number; dwell_s: number[] }[];
+  /** Signal priority at the lights on the route: for every vehicle or only late ones, and what the lights may do. */
+  signal_priority?: { when: "always" | "late"; actions: ("extend" | "early" | "insert")[] };
   layover_s: number;
   /** The route points; `design: "bay"` on a stop built as a bus bay (the vehicle pulls off the lane there). */
   points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat; design?: "bay" }[];
@@ -88,6 +90,7 @@ export interface RoadScenario {
     main?: number[];
     priority_crossings?: boolean;
     pedestrians_per_hour?: number;
+    signal_priority?: JunctionPriority;
   }[];
   traffic: {
     defaults: { trunk: number; primary: number; secondary: number; tertiary: number; local: number };
@@ -105,10 +108,64 @@ export interface RoadScenario {
    * post-encroachment time falls below `pet_s`.
    */
   conflicts?: ConflictLimits;
+  /** The signal priority values (`road.tsp_*`), s and m. */
+  signal_priority?: PriorityValues;
   /** The junction report's HCM values (`road.junction_*`). */
   junction_report?: JunctionValues;
   /** The second peak of a run of both peaks: its lines with their departures in that peak. */
   second?: { lines: RoadLine[] };
+}
+
+/** The signal priority values from the assumption library. */
+export interface PriorityValues {
+  detect_m: number;
+  max_extension_s: number;
+  min_green_s: number;
+  insert_green_s: number;
+  yellow_s: number;
+  late_s: number;
+}
+
+/** A line with signal priority, with and without it (worker `priority.summary`). */
+export interface PriorityLine {
+  index: number;
+  name: string;
+  when: "always" | "late";
+  run_cycle_s?: number;
+  without_run_cycle_s?: number;
+  lost_signals_s?: number;
+  without_lost_signals_s?: number;
+  punctuality?: number;
+  without_punctuality?: number;
+  mean_delay_s?: number;
+  without_mean_delay_s?: number;
+  trips_run?: number;
+  without_trips_run?: number;
+}
+
+/** A junction whose lights gave priority, with its approaches' delay with and without it. */
+export interface PriorityJunction {
+  id: string;
+  name: string;
+  lonlat: LonLat;
+  /** Times a street line vehicle called. */
+  calls: number;
+  /** Greens stretched, and the seconds added in all. */
+  extended: number;
+  extended_s: number;
+  /** Reds cut short. */
+  early: number;
+  /** Phases inserted. */
+  inserted: number;
+  delay_s: number;
+  without_delay_s: number | null;
+  approaches: { street: string; from_deg: number; delay_s: number; without_delay_s: number | null }[];
+}
+
+/** The results of signal priority: the lines and lights, with and without it. */
+export interface PriorityResult {
+  lines: PriorityLine[];
+  junctions: PriorityJunction[];
 }
 
 /** The junction report's values from the assumption library. */
@@ -288,6 +345,7 @@ export interface PeakResult {
   emissions?: RoadEmissions;
   conflicts?: RoadConflicts;
   junctions?: JunctionReport[];
+  priority?: PriorityResult;
   run: RoadResult["run"];
 }
 
@@ -324,6 +382,8 @@ export interface RoadResult {
   conflicts?: RoadConflicts;
   /** The junctions the lines drive through, worst first (runs from before it was reported: absent). */
   junctions?: JunctionReport[];
+  /** Signal priority with and without (only runs where a line asked for it). */
+  priority?: PriorityResult;
   /** The second peak of a run of both peaks. */
   second?: PeakResult;
   run: {
@@ -350,7 +410,15 @@ export type RoadStep =
   | { step: "network" | "planning" | "traffic"; period?: 2 }
   /** The server loads the street tiles before the worker takes the run (runs from before it was sent: absent). */
   | { step: "streets"; done: number; of: number }
-  | { step: "simulating"; t: number; begin: number; end: number; period?: 2 };
+  | {
+      step: "simulating";
+      t: number;
+      begin: number;
+      end: number;
+      period?: 2;
+      /** The same run without signal priority, for comparison. */
+      without_priority?: boolean;
+    };
 
 /** The replay (worker `pack_replay`): a track per vehicle, one sample per frame while it is out. */
 export interface Replay {

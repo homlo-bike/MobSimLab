@@ -1984,4 +1984,19 @@ export const editorsUk = {
   "acc.upload.noPoints": "У файлі немає точок.",
   "acc.upload.skipped":
     "Пропущено об'єктів: {count} — без координат, понад 10 000 точок або понад 12 категорій.",
+  "street.priority": "Пріоритет на світлофорах",
+  "street.priority.off": "Вимк.",
+  "street.priority.always": "Для кожного транспорту",
+  "street.priority.late": "Лише при запізненні",
+  "street.priority.actions": "Що може робити світлофор",
+  "street.priority.action.extend": "Подовжити зелений",
+  "street.priority.action.early": "Зелений раніше",
+  "street.priority.action.insert": "Додаткова зелена фаза",
+  "setup.junction.priority": "Пріоритет на світлофорах для вуличних ліній",
+  "setup.junction.priority.lines": "Як задають лінії",
+  "setup.junction.priority.own": "Власне налаштування",
+  "setup.junction.priority.off": "Тут вимк.",
+  "setup.junction.priority.detect": "Відстань виклику до стоп-лінії",
+  "setup.junction.priority.note":
+    "Автобуси й трамваї ліній із пріоритетом викликають цей світлофор на заданій відстані до стоп-лінії. Порожнє поле: значення з бібліотеки.",
 } satisfies EditorMessages;

@@ -621,6 +621,192 @@
     ]
    }
   },
+  "road.tsp_detect_m": {
+   "label": "Signal priority: distance before the light at which a bus or tram calls",
+   "unit": "m",
+   "values": {
+    "*": [
+     50,
+     100,
+     150
+    ],
+    "bus": [
+     50,
+     100,
+     150
+    ],
+    "brt": [
+     50,
+     100,
+     150
+    ],
+    "trolleybus": [
+     50,
+     100,
+     150
+    ],
+    "intercity_bus": [
+     50,
+     100,
+     150
+    ]
+   }
+  },
+  "road.tsp_max_extension_s": {
+   "label": "Signal priority: longest green extension for one green",
+   "unit": "s",
+   "values": {
+    "*": [
+     10,
+     15,
+     20
+    ],
+    "bus": [
+     10,
+     15,
+     20
+    ],
+    "brt": [
+     10,
+     15,
+     20
+    ],
+    "trolleybus": [
+     10,
+     15,
+     20
+    ],
+    "intercity_bus": [
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  "road.tsp_min_green_s": {
+   "label": "Signal priority: shortest green left to the other movements when a red is cut short",
+   "unit": "s",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ],
+    "bus": [
+     5,
+     7,
+     10
+    ],
+    "brt": [
+     5,
+     7,
+     10
+    ],
+    "trolleybus": [
+     5,
+     7,
+     10
+    ],
+    "intercity_bus": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  "road.tsp_insert_green_s": {
+   "label": "Signal priority: green of an inserted phase",
+   "unit": "s",
+   "values": {
+    "*": [
+     6,
+     8,
+     12
+    ],
+    "bus": [
+     6,
+     8,
+     12
+    ],
+    "brt": [
+     6,
+     8,
+     12
+    ],
+    "trolleybus": [
+     6,
+     8,
+     12
+    ],
+    "intercity_bus": [
+     6,
+     8,
+     12
+    ]
+   }
+  },
+  "road.tsp_yellow_s": {
+   "label": "Signal priority: yellow before and after an inserted phase",
+   "unit": "s",
+   "values": {
+    "*": [
+     3,
+     3,
+     4
+    ],
+    "bus": [
+     3,
+     3,
+     4
+    ],
+    "brt": [
+     3,
+     3,
+     4
+    ],
+    "trolleybus": [
+     3,
+     3,
+     4
+    ],
+    "intercity_bus": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  "road.tsp_late_min": {
+   "label": "Signal priority: minutes late from which a vehicle counts as late",
+   "unit": "min",
+   "values": {
+    "*": [
+     1,
+     2,
+     3
+    ],
+    "bus": [
+     1,
+     2,
+     3
+    ],
+    "brt": [
+     1,
+     2,
+     3
+    ],
+    "trolleybus": [
+     1,
+     2,
+     3
+    ],
+    "intercity_bus": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
   "road.conflict_ttc_s": {
    "label": "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict",
    "unit": "s",

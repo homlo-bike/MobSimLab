@@ -1935,4 +1935,19 @@ export const editorsNl = {
   "acc.upload.noPoints": "Het bestand bevat geen punten.",
   "acc.upload.skipped":
     "{count} features zijn weggelaten: zonder positie, meer dan 10.000 punten of meer dan 12 categorieën.",
+  "street.priority": "Verkeerslichtprioriteit",
+  "street.priority.off": "Uit",
+  "street.priority.always": "Voor elk voertuig",
+  "street.priority.late": "Alleen bij vertraging",
+  "street.priority.actions": "Wat de verkeerslichten mogen doen",
+  "street.priority.action.extend": "Groen vasthouden",
+  "street.priority.action.early": "Eerder groen",
+  "street.priority.action.insert": "Extra groenfase",
+  "setup.junction.priority": "Verkeerslichtprioriteit voor straatlijnen",
+  "setup.junction.priority.lines": "Zoals de lijnen het instellen",
+  "setup.junction.priority.own": "Eigen instelling",
+  "setup.junction.priority.off": "Hier uit",
+  "setup.junction.priority.detect": "Aanmeldafstand voor de stopstreep",
+  "setup.junction.priority.note":
+    "Bussen en trams van lijnen met verkeerslichtprioriteit melden zich bij deze lichten aan op een vaste afstand voor de stopstreep. Lege afstand: de waarde uit de bibliotheek.",
 } satisfies EditorMessages;
