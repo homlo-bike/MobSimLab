@@ -6,6 +6,7 @@ import { cargoBikeAr } from "./cargo-bike/ar";
 import { commentsAr } from "./comments/ar";
 import { liveAr } from "./live/ar";
 import { depotsAr } from "./depots/ar";
+import { lineDesignAr } from "./line-design/ar";
 import { geodataAr } from "./geodata/ar";
 import { tablesAr } from "./tables/ar";
 import { economicsAr } from "./economics/ar";
@@ -579,6 +580,7 @@ export const ar: Messages = {
   ...editorsAr,
   ...cargoBikeAr,
   ...depotsAr,
+  ...lineDesignAr,
   ...geodataAr,
   ...tablesAr,
   ...economicsAr,

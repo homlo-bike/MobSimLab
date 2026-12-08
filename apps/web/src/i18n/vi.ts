@@ -6,6 +6,7 @@ import { cargoBikeVi } from "./cargo-bike/vi";
 import { commentsVi } from "./comments/vi";
 import { liveVi } from "./live/vi";
 import { depotsVi } from "./depots/vi";
+import { lineDesignVi } from "./line-design/vi";
 import { geodataVi } from "./geodata/vi";
 import { tablesVi } from "./tables/vi";
 import { economicsVi } from "./economics/vi";
@@ -587,6 +588,7 @@ export const vi: Messages = {
   ...editorsVi,
   ...cargoBikeVi,
   ...depotsVi,
+  ...lineDesignVi,
   ...geodataVi,
   ...tablesVi,
   ...economicsVi,

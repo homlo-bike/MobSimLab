@@ -6,6 +6,7 @@ import { cargoBikeFr } from "./cargo-bike/fr";
 import { commentsFr } from "./comments/fr";
 import { liveFr } from "./live/fr";
 import { depotsFr } from "./depots/fr";
+import { lineDesignFr } from "./line-design/fr";
 import { geodataFr } from "./geodata/fr";
 import { tablesFr } from "./tables/fr";
 import { economicsFr } from "./economics/fr";
@@ -600,6 +601,7 @@ export const fr: Messages = {
   ...editorsFr,
   ...cargoBikeFr,
   ...depotsFr,
+  ...lineDesignFr,
   ...geodataFr,
   ...tablesFr,
   ...economicsFr,

@@ -56,6 +56,7 @@ AGENT_MODE_FIELDS = {
     "layover_min": "timetable.layover_min",
     "spare_share": "mode.spare_share",
     "colour": "mode.colour",
+    "opex_vehicle_hour": "cost.opex.vehicle_hour",
 }
 AGENT_GLOBAL_FIELDS = {
     "walk_speed_kmh": "demand.walk_speed_kmh",
@@ -66,6 +67,9 @@ AGENT_GLOBAL_FIELDS = {
     "min_change_s": "journey.min_change_s",
     "same_name_station_m": "journey.same_name_station_m",
     "walk_slope_k": "journey.walk_slope_k",
+    "directness_warn_ratio": "street.directness_warn_ratio",
+    "opex_overhead_share": "cost.opex.overhead_share",
+    "days_per_year": "cost.days_per_year",
 }
 RAIL_MODES = [
     "tram",
