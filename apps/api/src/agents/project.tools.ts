@@ -533,6 +533,53 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         );
       }),
     );
+    server.registerTool(
+      "get_appraisal",
+      {
+        title: "Get appraisal",
+        description:
+          "The Tables tab's appraisal of the project, worked out now from its saved data as the page works it out " +
+          "after Recalculate, from the cost, benefit, fare revenue and energy tables, the country's facts, the demand " +
+          "run the project picked and the project's appraisal settings: ENPV, ERR, BCR, FNPV and FIRR per line, per " +
+          "mode and in total (Monte Carlo low, medium, high, with the medium case's benefits and costs), the cash " +
+          "flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking of the " +
+          "lines, who gains by income band, fare affordability, confidence, the result in relatable units and the " +
+          "trips' previous modes, in the cost tables' currency. Access by income band is left out, as the GIS tab's " +
+          "access result is not saved with the project. Takes up to a few minutes on a large network. Large answers " +
+          "come back as an attached JSON file; read a part with path.",
+        inputSchema: { project_id: projectId, path },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; path?: (string | number)[] }) => {
+        const r = await tables.appraisalTables(actor, a.project_id);
+        const value = {
+          currency: r.currency,
+          rows: r.rows,
+          cash_flow_by_year: r.years,
+          tornado: r.tornado,
+          switching_values: r.switching,
+          standard_tests: r.tests,
+          draws: r.draws,
+          multi_criteria: r.mca,
+          who_gains: r.whoGains,
+          affordability: r.affordability,
+          confidence: r.confidence,
+          relatable_units: r.units,
+          previous_modes: r.previousModes,
+          base_scenario_not_used_because: r.base,
+          lines_without_costs: r.uncosted,
+          notes: r.notes,
+        };
+        return deliver(
+          `mobsimlab://projects/${a.project_id}/tables/appraisal.json`,
+          {
+            holds: "Tables tab, appraisal, worked out from the saved data now",
+            ...(a.path?.length ? { path: a.path } : {}),
+          },
+          pick(value, a.path),
+        );
+      }),
+    );
   }
 
   server.registerTool(
