@@ -51,8 +51,10 @@ export const editorsPt = {
   "rail.import.noLines": "O ficheiro não contém linhas.",
   "rail.import.tooLarge": "O ficheiro é demasiado grande: no máximo 50 MB, 2000 linhas e 20 000 vértices.",
   "rail.landxml.button": "Importar LandXML…",
-  "rail.landxml.hint": "LandXML 1.2 em UTM ou num sistema nacional comum. Cada eixo torna-se uma via com as suas curvas, comprimentos de transição e perfil longitudinal como cotas de projeto fixas; nível, eletrificação e uso vêm das definições acima.",
-  "rail.landxml.done": "Importado de {crs}. Vias: {tracks}. Deixados de fora (vias de estação, eixos sem geometria em planta): {skipped}.",
+  "rail.landxml.hint":
+    "LandXML 1.2 em UTM ou num sistema nacional comum. Cada eixo torna-se uma via com as suas curvas, comprimentos de transição e perfil longitudinal como cotas de projeto fixas; nível, eletrificação e uso vêm das definições acima.",
+  "rail.landxml.done":
+    "Importado de {crs}. Vias: {tracks}. Deixados de fora (vias de estação, eixos sem geometria em planta): {skipped}.",
   "rail.export.title": "Troca com ferramentas de engenharia civil e BIM",
   "rail.export.landxml": "Exportar LandXML",
   "rail.export.ifc": "Exportar IFC 4.3",

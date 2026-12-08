@@ -52,8 +52,10 @@ export const editorsUz = {
   "rail.import.noLines": "Faylda chiziq yo‘q.",
   "rail.import.tooLarge": "Fayl juda katta: ko‘pi bilan 50 MB, 2000 chiziq va 20 000 burchak nuqtasi.",
   "rail.landxml.button": "LandXML import qilish…",
-  "rail.landxml.hint": "UTM yoki keng tarqalgan milliy tizimdagi LandXML 1.2. Har bir trassa o'z egriliklari, o'tish egri chiziqlari uzunliklari va bo'ylama profili qat'iy loyiha balandliklari sifatida yo'lga aylanadi; daraja, elektrlashtirish va vazifa yuqoridagi sozlamalardan olinadi.",
-  "rail.landxml.done": "{crs} tizimidan import qilindi. Yo'llar: {tracks}. Tashlab ketilgan (stansiya yo'llari, gorizontal geometriyasiz trassalar): {skipped}.",
+  "rail.landxml.hint":
+    "UTM yoki keng tarqalgan milliy tizimdagi LandXML 1.2. Har bir trassa o'z egriliklari, o'tish egri chiziqlari uzunliklari va bo'ylama profili qat'iy loyiha balandliklari sifatida yo'lga aylanadi; daraja, elektrlashtirish va vazifa yuqoridagi sozlamalardan olinadi.",
+  "rail.landxml.done":
+    "{crs} tizimidan import qilindi. Yo'llar: {tracks}. Tashlab ketilgan (stansiya yo'llari, gorizontal geometriyasiz trassalar): {skipped}.",
   "rail.export.title": "Qurilish va BIM vositalari bilan almashish",
   "rail.export.landxml": "LandXML eksport qilish",
   "rail.export.ifc": "IFC 4.3 eksport qilish",

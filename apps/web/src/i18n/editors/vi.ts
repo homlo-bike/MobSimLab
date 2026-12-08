@@ -50,8 +50,10 @@ export const editorsVi = {
   "rail.import.noLines": "Tệp không có đường nào.",
   "rail.import.tooLarge": "Tệp quá lớn: tối đa 50 MB, 2.000 đường và 20.000 điểm góc.",
   "rail.landxml.button": "Nhập LandXML…",
-  "rail.landxml.hint": "LandXML 1.2 ở UTM hoặc một lưới quốc gia thông dụng. Mỗi tuyến thành một đường ray với các đường cong, chiều dài đường cong chuyển tiếp và trắc dọc làm cao độ thiết kế cố định; cao độ đặt, điện khí hóa và công dụng lấy từ cài đặt ở trên.",
-  "rail.landxml.done": "Đã nhập từ {crs}. Đường ray: {tracks}. Bỏ qua (đường ray ga, tuyến không có hình học mặt bằng): {skipped}.",
+  "rail.landxml.hint":
+    "LandXML 1.2 ở UTM hoặc một lưới quốc gia thông dụng. Mỗi tuyến thành một đường ray với các đường cong, chiều dài đường cong chuyển tiếp và trắc dọc làm cao độ thiết kế cố định; cao độ đặt, điện khí hóa và công dụng lấy từ cài đặt ở trên.",
+  "rail.landxml.done":
+    "Đã nhập từ {crs}. Đường ray: {tracks}. Bỏ qua (đường ray ga, tuyến không có hình học mặt bằng): {skipped}.",
   "rail.export.title": "Trao đổi với công cụ xây dựng và BIM",
   "rail.export.landxml": "Xuất LandXML",
   "rail.export.ifc": "Xuất IFC 4.3",

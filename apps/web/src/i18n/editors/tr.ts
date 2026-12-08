@@ -50,8 +50,10 @@ export const editorsTr = {
   "rail.import.noLines": "Dosyada çizgi yok.",
   "rail.import.tooLarge": "Dosya çok büyük: en fazla 50 MB, 2.000 çizgi ve 20.000 köşe noktası.",
   "rail.landxml.button": "LandXML içe aktar…",
-  "rail.landxml.hint": "UTM'de veya yaygın bir ulusal sistemde LandXML 1.2. Her güzergah kurpları, geçiş eğrisi uzunlukları ve sabit proje kotları olarak boy kesitiyle bir hat olur; seviye, elektrik ve kullanım yukarıdaki ayarlardan gelir.",
-  "rail.landxml.done": "{crs} sisteminden içe aktarıldı. Hatlar: {tracks}. Dışarıda bırakılan (istasyon hatları, yatay geometrisi olmayan güzergahlar): {skipped}.",
+  "rail.landxml.hint":
+    "UTM'de veya yaygın bir ulusal sistemde LandXML 1.2. Her güzergah kurpları, geçiş eğrisi uzunlukları ve sabit proje kotları olarak boy kesitiyle bir hat olur; seviye, elektrik ve kullanım yukarıdaki ayarlardan gelir.",
+  "rail.landxml.done":
+    "{crs} sisteminden içe aktarıldı. Hatlar: {tracks}. Dışarıda bırakılan (istasyon hatları, yatay geometrisi olmayan güzergahlar): {skipped}.",
   "rail.export.title": "İnşaat ve BIM araçlarıyla veri alışverişi",
   "rail.export.landxml": "LandXML olarak dışa aktar",
   "rail.export.ifc": "IFC 4.3 olarak dışa aktar",
