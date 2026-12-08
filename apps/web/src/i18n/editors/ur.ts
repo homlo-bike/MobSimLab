@@ -488,6 +488,10 @@ export const editorsUr = {
   "street.service": "سروس",
   "street.dwell": "ہر اسٹاپ پر رکنا",
   "street.layover": "ہر آخری اسٹاپ پر وقفہ",
+  "street.doorChannels": "دروازے کے بہاؤ (دروازے × ساتھ ساتھ لوگ)",
+  "street.fareCollection": "کرایہ کی ادائیگی",
+  "street.fare.on_board": "گاڑی میں، اگلے دروازے پر",
+  "street.fare.off_board": "گاڑی سے باہر، ہر دروازے پر",
   "street.showRoads": "وہ سڑکیں دکھائیں جو یہ گاڑی استعمال کر سکتی ہے",
   "street.greenWire": "(سبز: اوپری تار)",
   "street.rulesNote":

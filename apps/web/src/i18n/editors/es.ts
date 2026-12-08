@@ -498,6 +498,10 @@ export const editorsEs = {
   "street.service": "Servicio",
   "street.dwell": "Tiempo por parada",
   "street.layover": "Regulación por cabecera",
+  "street.doorChannels": "Canales de puerta (puertas × personas en paralelo)",
+  "street.fareCollection": "Pago del billete",
+  "street.fare.on_board": "A bordo, en la puerta delantera",
+  "street.fare.off_board": "Fuera del vehículo, en todas las puertas",
   "street.showRoads": "Mostrar las calles que puede usar este vehículo",
   "street.greenWire": "(verde: línea aérea)",
   "street.rulesNote":

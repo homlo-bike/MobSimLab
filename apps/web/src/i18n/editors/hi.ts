@@ -489,6 +489,10 @@ export const editorsHi = {
   "street.service": "सेवा",
   "street.dwell": "हर स्टॉप पर ठहराव",
   "street.layover": "हर अंतिम स्टॉप पर विश्राम",
+  "street.doorChannels": "दरवाज़े के प्रवाह (दरवाज़े × साथ-साथ लोग)",
+  "street.fareCollection": "किराया भुगतान",
+  "street.fare.on_board": "वाहन में, आगे के दरवाज़े पर",
+  "street.fare.off_board": "वाहन के बाहर, हर दरवाज़े पर",
   "street.showRoads": "यह वाहन जिन सड़कों का इस्तेमाल कर सकता है, वे दिखाएँ",
   "street.greenWire": "(हरा: ऊपरी तार)",
   "street.rulesNote":

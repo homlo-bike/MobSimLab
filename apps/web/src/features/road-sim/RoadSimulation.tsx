@@ -3,7 +3,7 @@
  * background traffic of the GIS tab in SUMO on the server, follow the run, read each line's measures and
  * replay the vehicles on the map (play, pause, reset, speed; FR-SIM-06).
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import { isOpen } from "../capacity/server";
@@ -16,6 +16,10 @@ import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/prefere
 import type { RoadRun, RoadRunDetail, RoadRunsApi } from "./api";
 import { ReplayPlayer } from "./ReplayPlayer";
 import { analysedDepots, buildScenario } from "./scenario";
+import { passengerDwells } from "./dwells";
+import { paramValue } from "../benefits/params";
+import { type Boardings, loadZones, type RidershipInput, type RidershipZones } from "../capacity/ridership";
+import type { DemandRidership } from "../demand/ridership";
 import { roadFindings } from "./advice";
 import { roadNoteText, roadProblemText } from "./notes";
 import { FindingsList } from "../advice/Findings";
@@ -72,6 +76,14 @@ interface Props {
   /** Depot layout engine; tests inject a fake. */
   loadEngine?: DepotEngineLoader;
   pollMs?: number;
+  /** What the Tables tab's ridership estimate needs, for the dwells from passengers. */
+  ridership?: RidershipInput | null;
+  /** The demand model run the planner picked for ridership: its boardings by stop replace the estimate. */
+  demandRidership?: DemandRidership | null;
+  /** The planner's own weekday boardings per station or stop. */
+  ownBoardings?: Boardings;
+  /** Loads the estimate's zones; tests inject a fake. */
+  loadRidership?: (input: RidershipInput) => Promise<RidershipZones>;
 }
 
 /** Purpose: the road simulation panel. */
@@ -88,6 +100,10 @@ export function RoadSimulation({
   visuals,
   loadEngine = loadDepotEngine,
   pollMs = 2000,
+  ridership = null,
+  demandRidership = null,
+  ownBoardings,
+  loadRidership = loadZones,
 }: Props) {
   const { t, language } = useI18n();
   const vehicleVisuals = useMemo(() => vehicleVisualsFrom({ values: {}, visuals }), [visuals]);
@@ -198,12 +214,51 @@ export function RoadSimulation({
     };
   }, [api, viewingId, viewingOpen, listOpen, pollMs]);
 
+  // The estimate's zones, loaded once per published network.
+  const zonesRun = useRef<{ key: string; zones: Promise<RidershipZones | null> } | null>(null);
+
+  /**
+   * Purpose: the dwells from passengers of the ticked lines (`dwells.ts`): their boardings as the system test
+   * has them. Undefined when the project has no boardings at all; an estimate that fails leaves it out.
+   */
+  const stopDwells = async () => {
+    if (!ridership && !demandRidership && !Object.keys(ownBoardings ?? {}).length) return undefined;
+    let zones: RidershipZones | null = null;
+    if (ridership) {
+      const key = JSON.stringify([
+        ridership.timetable,
+        ridership.regions,
+        ridership.prefs,
+        ridership.country,
+      ]);
+      if (zonesRun.current?.key !== key)
+        zonesRun.current = { key, zones: loadRidership(ridership).catch(() => null) };
+      zones = await zonesRun.current.zones;
+    }
+    const lines = streetLines.flatMap((line, index) => (picked(index) ? [{ line, index }] : []));
+    return passengerDwells(
+      {
+        zones: zones?.zones ?? [],
+        demand: demandRidership,
+        own: ownBoardings,
+        doc: ridership?.doc ?? null,
+        prefs,
+      },
+      lines,
+      {
+        peakHour: paramValue("benefit.ridership.peak_hour_share", "*", prefs)[1],
+        peakDirection: paramValue("benefit.ridership.peak_direction_share", "*", prefs)[1],
+      },
+    );
+  };
+
   const start = async () => {
     if (!api || !window) return;
     setSending(true);
     setError(null);
     try {
       const engine = await analysedDepots(await loadEngine(), depots, streetLines, prefs);
+      const dwells = await stopDwells();
       const built = buildScenario({
         lines: streetLines,
         depots,
@@ -217,6 +272,7 @@ export function RoadSimulation({
         warmup,
         picked,
         engine,
+        stopDwells: dwells,
       });
       const s = Math.round(Number(seed));
       const r = await api.start(
@@ -854,6 +910,11 @@ function LineCard({ line }: { line: RoadLineResult }) {
     rows.push([t("road.kpi.bunching"), ifRan(pct(line.bunched_share ?? 0))]);
     rows.push([t("road.kpi.lostTraffic"), ifRan(mins(line.lost_traffic_s ?? 0))]);
     rows.push([t("road.kpi.lostSignals"), ifRan(mins(line.lost_signals_s ?? 0))]);
+    const d = line.dwell;
+    if (d) {
+      rows.push([t("road.kpi.dwell"), `${mins(d.usual_s)} / ${mins(d.mean_s)}`]);
+      if (d.stop) rows.push([t("road.kpi.longestDwell"), `${mins(d.longest_s)} · ${d.stop}`]);
+    }
     const e = line.energy_use;
     if (e) {
       rows.push([t("road.kpi.energy"), `${e.kwh_per_km.toFixed(2)} kWh/km · ${e.kwh.toFixed(0)} kWh`]);

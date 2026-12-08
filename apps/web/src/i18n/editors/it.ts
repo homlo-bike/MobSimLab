@@ -502,6 +502,10 @@ export const editorsIt = {
   "street.service": "Servizio",
   "street.dwell": "Sosta per fermata",
   "street.layover": "Inversione per capolinea",
+  "street.doorChannels": "Varchi porta (porte × persone affiancate)",
+  "street.fareCollection": "Pagamento del biglietto",
+  "street.fare.on_board": "A bordo, alla porta anteriore",
+  "street.fare.off_board": "Fuori dal veicolo, a tutte le porte",
   "street.showRoads": "Mostra le strade che questo veicolo può usare",
   "street.greenWire": " (verde: linea aerea)",
   "street.rulesNote":
