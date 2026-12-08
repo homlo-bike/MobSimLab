@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "终点站不在可用的道路上。",
   "street.error.no_bus_roads": "此区域内没有公交车可以使用的道路。",
   "street.error.no_cycle_paths": "此区域内没有对自行车开放的街道或道路。",
+  "street.error.no_drive_roads": "该区域没有对汽车开放的道路。",
   "street.error.no_point": "没有 id 为 {id} 的点",
   "street.error.no_walk_network": "尚未为此区域加载步行网络。",
   "street.error.no_walk_paths": "此区域内没有可步行的街道或道路。",

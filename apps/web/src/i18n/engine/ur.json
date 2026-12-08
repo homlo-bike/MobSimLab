@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "آخری اسٹاپ کسی قابل استعمال سڑک پر نہیں ہے۔",
   "street.error.no_bus_roads": "اس علاقے میں ایسی کوئی سڑک نہیں جسے بسیں استعمال کر سکیں۔",
   "street.error.no_cycle_paths": "اس علاقے میں سائیکلوں کے لیے کھلی کوئی گلی یا راستہ نہیں۔",
+  "street.error.no_drive_roads": "اس علاقے میں گاڑیوں کے لیے کھلی کوئی سڑک نہیں ہے۔",
   "street.error.no_point": "id {id} والا کوئی نقطہ نہیں",
   "street.error.no_walk_network": "اس علاقے کے لیے ابھی پیدل نیٹ ورک لوڈ نہیں ہوا۔",
   "street.error.no_walk_paths": "اس علاقے میں پیدل چلنے کے قابل کوئی گلی یا راستہ نہیں۔",

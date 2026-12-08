@@ -60,6 +60,8 @@ interface Props {
   regions: Region[];
   /** The country chosen in the cost tables (ISO 3166 alpha-3), for its share of children and workers. */
   country: string | null;
+  /** Told each finished result, for who gains in the appraisal (#306). */
+  onResult?: (r: AccessResult) => void;
   /** Tests inject these. */
   api?: BenefitsApi;
   loadReach?: ReachLoader;
@@ -89,6 +91,13 @@ interface Done {
   notes: string[];
 }
 
+/** A finished accessibility result: the zones and what each reaches before and after the scenario. */
+export interface AccessResult {
+  zones: AccessZone[];
+  before: Reached[];
+  after: Reached[];
+}
+
 type State =
   | { kind: "idle" }
   | { kind: "busy"; step: string; index: number; steps: number; fraction: number | null }
@@ -112,6 +121,7 @@ export function AccessibilityAnalysis({
   onDoc,
   regions,
   country,
+  onResult,
   api = DEFAULT_API,
   loadReach = loadWasmReach,
 }: Props) {
@@ -146,6 +156,9 @@ export function AccessibilityAnalysis({
   );
 
   const [state, setState] = useState<State>({ kind: "idle" });
+  useEffect(() => {
+    if (state.kind === "done") onResult?.({ zones: state.zones, before: state.before, after: state.after });
+  }, [state, onResult]);
   const [kind, setKind] = useState<Kind>("jobs");
   const [limit, setLimit] = useState<LimitIndex>(1);
   const [show, setShow] = useState<Show>("after");

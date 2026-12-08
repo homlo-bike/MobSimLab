@@ -1103,6 +1103,30 @@ export const editorsIt = {
   "jp.noJourney": "Nessun viaggio",
   "jp.walkAll": "A piedi fino a B",
   "jp.walkTo": "Cammina {m} m fino a {to}",
+  "jp.part.parkRide": "In auto o in bici fino alla stazione",
+  "jp.part.parkRideShort": "Alla stazione",
+  "jp.driveTo": "Guidare {km} km fino a {to} · {time}, parcheggiare · {park}",
+  "jp.cycleTo": "Pedalare {km} km fino a {to} · {time}, parcheggiare la bici · {park}",
+  "jp.stepFree": "Solo viaggi senza gradini",
+  "jp.stepFreeNote":
+    "Si usano solo le fermate registrate come senza gradini: accesso senza gradini, ascensore o rampa nella scheda Crea, oppure accesso in sedia a rotelle in un feed GTFS importato. Una fermata senza dati conta come non accessibile. I percorsi a piedi evitano le scale.",
+  "jp.access": "Fino alla prima stazione",
+  "jp.access.walk": "A piedi",
+  "jp.access.bike": "In bici (fermate con parcheggio bici)",
+  "jp.access.car": "In auto (stazioni con parcheggio di interscambio)",
+  "jp.park.loading": "Caricamento delle strade verso le stazioni…",
+  "jp.park.failed":
+    "Non è stato possibile caricare le strade verso le stazioni, quindi il viaggio inizia a piedi.",
+  "jp.park.noneCar":
+    "Nessuna stazione segnata come parcheggio di interscambio (scheda Schema) entro {km} km da A su strada, quindi il viaggio inizia a piedi.",
+  "jp.park.noneBike":
+    "Nessuna fermata con parcheggio bici (scheda Crea) entro {km} km da A in bici, quindi il viaggio inizia a piedi.",
+  "jp.fare.flat": "Tariffa {fare}: un biglietto a tariffa unica, cambi gratuiti",
+  "jp.fare.zonal": "Tariffa {fare}: un biglietto, zone tariffarie attraversate: {zones}, cambi gratuiti",
+  "jp.fare.distance": "Tariffa {fare}: un biglietto per {km} km a bordo, cambi gratuiti",
+  "jp.fareIntl": "{v} $ internazionali",
+  "jp.fareIntlNote":
+    "In dollari internazionali del 2023 (PPA). La valuta del progetto compare quando le tabelle dei costi sono state calcolate.",
   "jp.stepTime": "{what} · {time}",
   "jp.platform": "binario {code}",
   "jp.walkPart": "a piedi {time}",

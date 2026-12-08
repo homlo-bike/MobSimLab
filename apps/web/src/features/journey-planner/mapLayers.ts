@@ -65,23 +65,32 @@ export function stopsToGeoJson(tt: Timetable): FeatureCollection {
 export interface LegPaths {
   walk?(leg: Extract<Leg, { type: "walk" }>): LonLat[] | null | undefined;
   ride?(leg: Extract<Leg, { type: "ride" }>): LonLat[] | null | undefined;
+  /** The drive or ride to the station where the car or bicycle is parked. */
+  park?(leg: Extract<Leg, { type: "park_ride" }>): LonLat[] | null | undefined;
 }
 
 /**
- * Purpose: the legs of a journey: rides in their line colour, walks dashed grey. Walks follow the streets
- * and rides their street line or track where `paths` knows them.
+ * Purpose: the legs of a journey: rides in their line colour, walks dashed grey, the drive or ride to a park
+ * and ride station dark grey. Walks and drives follow the streets and rides their street line or track where
+ * `paths` knows them.
  */
 export function journeyToGeoJson(j: Journey | null, paths: LegPaths = {}): FeatureCollection {
   if (!j) return EMPTY;
   const features: Feature[] = [];
   for (const l of j.legs) {
     if (l.type === "wait") continue;
-    const path = l.type === "walk" ? paths.walk?.(l) : paths.ride?.(l);
+    const path =
+      l.type === "walk" ? paths.walk?.(l) : l.type === "park_ride" ? paths.park?.(l) : paths.ride?.(l);
     features.push({
       type: "Feature",
       properties: {
         walk: l.type === "walk",
-        color: l.type === "ride" ? `#${l.route_color ?? "1f2937"}` : "#475569",
+        color:
+          l.type === "ride"
+            ? `#${l.route_color ?? "1f2937"}`
+            : l.type === "park_ride"
+              ? "#0f172a"
+              : "#475569",
       },
       geometry: {
         type: "LineString",

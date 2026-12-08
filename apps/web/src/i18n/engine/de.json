@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "Die Endhaltestelle liegt nicht auf einer befahrbaren Straße.",
   "street.error.no_bus_roads": "In diesem Gebiet gibt es keine Straßen, die Busse nutzen dürfen.",
   "street.error.no_cycle_paths": "In diesem Gebiet gibt es keine für Fahrräder freigegebenen Straßen oder Wege.",
+  "street.error.no_drive_roads": "In diesem Gebiet gibt es keine für Autos befahrbaren Straßen.",
   "street.error.no_point": "Kein Punkt mit der ID {id}",
   "street.error.no_walk_network": "Für dieses Gebiet ist noch kein Fußwegenetz geladen.",
   "street.error.no_walk_paths": "In diesem Gebiet gibt es keine begehbaren Straßen oder Wege.",

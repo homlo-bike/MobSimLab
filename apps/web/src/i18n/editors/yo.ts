@@ -1065,6 +1065,30 @@ export const editorsYo = {
   "jp.noJourney": "kò sí ìrìn-àjò",
   "jp.walkAll": "Rìn ẹsẹ̀ títí dé B",
   "jp.walkTo": "Rìn ẹsẹ̀ {m} m sí {to}",
+  "jp.part.parkRide": "Pẹ̀lú ọkọ̀ tàbí kẹ̀kẹ́ dé ibùdó",
+  "jp.part.parkRideShort": "Dé ibùdó",
+  "jp.driveTo": "Wa ọkọ̀ {km} km dé {to} · {time}, gbé ọkọ̀ sí ibùdó · {park}",
+  "jp.cycleTo": "Gun kẹ̀kẹ́ {km} km dé {to} · {time}, gbé kẹ̀kẹ́ sí ibùdó · {park}",
+  "jp.stepFree": "Ìrìn-àjò aláìní àtẹ̀gùn nìkan",
+  "jp.stepFreeNote":
+    "Àwọn ibùdókọ̀ tí a kọ sílẹ̀ pé kò ní àtẹ̀gùn nìkan ni a ń lò: ọ̀nà aláìní àtẹ̀gùn, ẹ̀rọ agbéniga tàbí ọ̀nà ìdágẹ̀rẹ̀ ní táàbù Ṣẹ̀dá, tàbí wíwọ̀ ọkọ̀ pẹ̀lú àga onígbá nínú GTFS tí a kó wọlé. Ibùdókọ̀ tí a kò kọ nǹkankan sílẹ̀ fún ni a kà sí ẹni tó ní àtẹ̀gùn. Ìrìn ẹsẹ̀ ń yẹra fún àtẹ̀gùn.",
+  "jp.access": "Dé ibùdó àkọ́kọ́",
+  "jp.access.walk": "Ní ẹsẹ̀",
+  "jp.access.bike": "Pẹ̀lú kẹ̀kẹ́ (ibùdókọ̀ tí ó ní ibi ìgbọ́kọ̀ kẹ̀kẹ́)",
+  "jp.access.car": "Pẹ̀lú ọkọ̀ (ibùdó ìgbọ́kọ̀sí-kí-o-wọ̀)",
+  "jp.park.loading": "Ó ń gbé àwọn òpópónà dé ibùdó wọlé…",
+  "jp.park.failed": "A kò lè gbé àwọn òpópónà dé ibùdó wọlé, nítorí náà ìrìn-àjò bẹ̀rẹ̀ ní ẹsẹ̀.",
+  "jp.park.noneCar":
+    "Kò sí ibùdó tí a sàmì sí ìgbọ́kọ̀sí-kí-o-wọ̀ (táàbù Àwòrán àtòjọ) láàrin {km} km sí A lójú ọ̀nà, nítorí náà ìrìn-àjò bẹ̀rẹ̀ ní ẹsẹ̀.",
+  "jp.park.noneBike":
+    "Kò sí ibùdókọ̀ tí ó ní ibi ìgbọ́kọ̀ kẹ̀kẹ́ (táàbù Ṣẹ̀dá) láàrin {km} km sí A pẹ̀lú kẹ̀kẹ́, nítorí náà ìrìn-àjò bẹ̀rẹ̀ ní ẹsẹ̀.",
+  "jp.fare.flat": "Owó ọkọ̀ {fare}: tíkẹ́ẹ̀tì kan ní owó kan náà, yíyí ọkọ̀ padà jẹ́ ọ̀fẹ́",
+  "jp.fare.zonal":
+    "Owó ọkọ̀ {fare}: tíkẹ́ẹ̀tì kan, àwọn agbègbè owó tí a là kọjá: {zones}, yíyí ọkọ̀ padà jẹ́ ọ̀fẹ́",
+  "jp.fare.distance": "Owó ọkọ̀ {fare}: tíkẹ́ẹ̀tì kan fún {km} km nínú ọkọ̀, yíyí ọkọ̀ padà jẹ́ ọ̀fẹ́",
+  "jp.fareIntl": "Dọ́là àgbáyé {v}",
+  "jp.fareIntlNote":
+    "Ní dọ́là àgbáyé ti 2023 (PPP). Owó iṣẹ́ akanṣe yóò hàn lẹ́yìn tí a bá ti ṣírò àwọn tábìlì ìnáwó.",
   "jp.stepTime": "{what} · {time}",
   "jp.platform": "pẹpẹ {code}",
   "jp.walkPart": "ìrìn ẹsẹ̀ {time}",

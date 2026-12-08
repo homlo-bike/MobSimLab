@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "Son durak kullanılabilir bir yol üzerinde değil.",
   "street.error.no_bus_roads": "Bu alanda otobüslerin kullanabileceği yol yok.",
   "street.error.no_cycle_paths": "Bu alanda bisiklete açık sokak veya yol yok.",
+  "street.error.no_drive_roads": "Bu bölgede otomobillere açık yol yok.",
   "street.error.no_point": "{id} kimlikli nokta yok",
   "street.error.no_walk_network": "Bu alan için henüz yürüme ağı yüklenmedi.",
   "street.error.no_walk_paths": "Bu alanda yürünebilir sokak veya yol yok.",

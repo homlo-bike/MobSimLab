@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "الموقف النهائي ليس على طريق صالح للاستخدام.",
   "street.error.no_bus_roads": "لا طرق يُسمح للحافلات باستخدامها في هذه المنطقة.",
   "street.error.no_cycle_paths": "لا شوارع ولا ممرات مفتوحة للدراجات في هذه المنطقة.",
+  "street.error.no_drive_roads": "لا توجد طرق مفتوحة للسيارات في هذه المنطقة.",
   "street.error.no_point": "لا نقطة بالمعرّف {id}",
   "street.error.no_walk_network": "لم تُحمَّل شبكة مشي لهذه المنطقة بعد.",
   "street.error.no_walk_paths": "لا شوارع ولا ممرات صالحة للمشي في هذه المنطقة.",

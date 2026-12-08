@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "Соңғы аялдама пайдалануға жарамды жолда емес.",
   "street.error.no_bus_roads": "Бұл аумақта автобустар жүре алатын жолдар жоқ.",
   "street.error.no_cycle_paths": "Бұл аумақта велосипедтерге ашық көшелер немесе жолдар жоқ.",
+  "street.error.no_drive_roads": "Бұл аумақта көліктер жүре алатын жол жоқ.",
   "street.error.no_point": "Мұндай id-і бар нүкте жоқ: {id}",
   "street.error.no_walk_network": "Бұл аумақ үшін жаяу жүру желісі әзірге жүктелмеген.",
   "street.error.no_walk_paths": "Бұл аумақта жаяу жүруге болатын көшелер немесе жолдар жоқ.",

@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "Halte terminal tidak berada di jalan yang dapat dilalui.",
   "street.error.no_bus_roads": "Tidak ada jalan yang boleh dilalui bus di area ini.",
   "street.error.no_cycle_paths": "Tidak ada jalan atau jalur yang terbuka untuk sepeda di area ini.",
+  "street.error.no_drive_roads": "Tidak ada jalan yang terbuka untuk mobil di area ini.",
   "street.error.no_point": "Tidak ada titik dengan id {id}",
   "street.error.no_walk_network": "Belum ada jaringan jalan kaki yang dimuat untuk area ini.",
   "street.error.no_walk_paths": "Tidak ada jalan atau jalur yang dapat dilalui pejalan kaki di area ini.",

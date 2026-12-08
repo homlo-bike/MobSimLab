@@ -464,6 +464,7 @@
   "street.depot.terminal_off_road": "The terminal stop is not on a usable road.",
   "street.error.no_bus_roads": "No roads that buses may use in this area.",
   "street.error.no_cycle_paths": "No streets or paths open to bicycles in this area.",
+  "street.error.no_drive_roads": "No roads open to cars in this area.",
   "street.error.no_point": "No point with id {id}",
   "street.error.no_walk_network": "No walk network is loaded for this area yet.",
   "street.error.no_walk_paths": "No walkable streets or paths in this area.",

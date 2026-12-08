@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "La fermata di capolinea non si trova su una strada utilizzabile.",
   "street.error.no_bus_roads": "Nessuna strada percorribile dagli autobus in quest'area.",
   "street.error.no_cycle_paths": "Nessuna strada o percorso aperto alle biciclette in quest'area.",
+  "street.error.no_drive_roads": "Nessuna strada aperta alle auto in quest'area.",
   "street.error.no_point": "Nessun punto con id {id}",
   "street.error.no_walk_network": "Per quest'area non è ancora caricata una rete pedonale.",
   "street.error.no_walk_paths": "Nessuna strada o percorso pedonale in quest'area.",

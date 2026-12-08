@@ -180,6 +180,9 @@
     "journey.min_change_s": "Planejador de viagens: tempo mínimo de transbordo na mesma parada",
     "journey.level_change_s": "Planejador de viagens: tempo adicional para mudar de plataforma em uma estação (escadas, elevadores)",
     "journey.same_name_station_m": "Paradas com o mesmo nome a menos desta distância em linha reta são uma estação",
+    "journey.park_ride.max_m": "Planejador de viagens: trajeto de carro mais longo pelas ruas até uma estação com estacionamento de integração",
+    "journey.park_ride.car_speed_kmh": "Planejador de viagens: velocidade média de carro até uma estação com estacionamento de integração, cruzamentos incluídos",
+    "journey.park_ride.parking_min": "Planejador de viagens: minutos para estacionar e caminhar até a plataforma numa estação com estacionamento de integração",
     "analysis.walk_rule_minutes": "Regra de caminhada: caminhada mais longa até à parada ou estação mais próxima, em minutos (indicador principal de cobertura)",
     "analysis.frequent_headway_min": "Serviço frequente: intervalo mais longo para uma parada contar na cobertura só frequente",
     "walk.crossing_delay_s": "Espera média em uma faixa de pedestres com semáforo",
@@ -702,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "Espera prevista de um autocarro num stop em todas as direções",
     "street.junction_wait_zebra_s": "Tempo que um autocarro perde a abrandar diante de uma passadeira onde os peões têm prioridade",
     "street.zebra_person_hold_s": "Quanto tempo uma pessoa numa passadeira retém um autocarro",
-    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos"
+    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos",
+    "appraisal.health.count": "Benefício de saúde de caminhar até o transporte público: 1 contado, 0 não contado",
+    "appraisal.health.rr_walk": "Risco relativo de morrer por qualquer causa com 168 minutos de caminhada por semana (HEAT)",
+    "appraisal.health.rr_cap": "Menor risco relativo que a caminhada pode trazer (teto do benefício de saúde)",
+    "appraisal.health.mortality": "Mortes por ano por pedestre antes do projeto (todas as causas, todas as idades; crianças e maiores de 80 contados como 0)",
+    "appraisal.health.trips_per_walker": "Viagens por dia por pedestre (duas para ida e volta)",
+    "appraisal.health.vsl": "Valor de uma vida estatística na UE, para o benefício de saúde",
+    "appraisal.fuel_tax.duty": "Imposto sobre combustível por litro que o governo perde quando as viagens de carro mudam (0: não contado)",
+    "appraisal.fuel_tax.litres_per_km": "Combustível que um carro consome por km, para o imposto perdido",
+    "appraisal.equity.count": "Pesos de equidade no benefício dos usuários: 1 mostrados ao lado dos resultados sem peso, 0 não contados",
+    "appraisal.equity.elasticity": "Elasticidade da utilidade marginal da renda nos pesos de equidade"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",
@@ -787,6 +800,12 @@
     "boardings per route-km a day": "embarques por km de linha por dia",
     "boardings per vehicle a day": "embarques por veículo em serviço por dia",
     "trips/bus-hour": "viagens/hora-autocarro",
-    "people/h": "pess./h"
+    "people/h": "pess./h",
+    "relative risk": "risco relativo",
+    "deaths per person a year": "mortes por pessoa por ano",
+    "trips a day": "viagens por dia",
+    "US$ (2023, PPP)": "US$ (2023, PPC)",
+    "US$ per litre (2023, PPP)": "US$ por litro (2023, PPC)",
+    "litres per car-km": "litros por carro-km"
   }
 }

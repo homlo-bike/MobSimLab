@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "Tashar ƙarshe ba ta kan titin da ake iya amfani da shi.",
   "street.error.no_bus_roads": "Babu titunan da bas za su iya amfani da su a wannan yanki.",
   "street.error.no_cycle_paths": "Babu tituna ko hanyoyin da keke zai iya bi a wannan yanki.",
+  "street.error.no_drive_roads": "Babu hanyoyin da mota za ta iya bi a wannan yanki.",
   "street.error.no_point": "Babu wuri mai id {id}",
   "street.error.no_walk_network": "Ba a loda hanyar sadarwar tafiya da ƙafa ga wannan yanki ba tukuna.",
   "street.error.no_walk_paths": "Babu tituna ko hanyoyin da ake iya tafiya da ƙafa a wannan yanki.",

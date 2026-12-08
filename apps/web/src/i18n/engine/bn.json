@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "টার্মিনাল স্টপটি কোনো ব্যবহারযোগ্য রাস্তায় নেই।",
   "street.error.no_bus_roads": "এই এলাকায় বাস ব্যবহার করতে পারে এমন কোনো রাস্তা নেই।",
   "street.error.no_cycle_paths": "এই এলাকায় সাইকেলের জন্য খোলা কোনো রাস্তা বা পথ নেই।",
+  "street.error.no_drive_roads": "এই এলাকায় গাড়ির জন্য খোলা কোনো রাস্তা নেই।",
   "street.error.no_point": "id {id}-এর কোনো বিন্দু নেই",
   "street.error.no_walk_network": "এই এলাকার জন্য এখনো কোনো হাঁটার নেটওয়ার্ক লোড হয়নি।",
   "street.error.no_walk_paths": "এই এলাকায় হাঁটার উপযোগী কোনো রাস্তা বা পথ নেই।",

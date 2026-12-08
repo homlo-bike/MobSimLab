@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "टर्मिनल थांबा वापरण्यायोग्य रस्त्यावर नाही.",
   "street.error.no_bus_roads": "या क्षेत्रात बस वापरू शकतील असे रस्ते नाहीत.",
   "street.error.no_cycle_paths": "या क्षेत्रात सायकलसाठी खुले रस्ते किंवा मार्ग नाहीत.",
+  "street.error.no_drive_roads": "या क्षेत्रात मोटारींसाठी खुले रस्ते नाहीत.",
   "street.error.no_point": "id {id} असलेला बिंदू नाही",
   "street.error.no_walk_network": "या क्षेत्रासाठी अजून चालण्याचे जाळे लोड झालेले नाही.",
   "street.error.no_walk_paths": "या क्षेत्रात चालण्याजोगे रस्ते किंवा मार्ग नाहीत.",

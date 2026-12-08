@@ -1117,6 +1117,31 @@ export const editorsZu = {
   "jp.noJourney": "alukho uhambo",
   "jp.walkAll": "Hamba ngezinyawo kuze kube ku-B",
   "jp.walkTo": "Hamba ngezinyawo {m} m uye ku-{to}",
+  "jp.part.parkRide": "Ngemoto noma ngebhayisikili uye esiteshini",
+  "jp.part.parkRideShort": "Esiteshini",
+  "jp.driveTo": "Shayela u-{km} km uye ku-{to} · {time}, paka · {park}",
+  "jp.cycleTo": "Gibela ibhayisikili u-{km} km uye ku-{to} · {time}, paka ibhayisikili · {park}",
+  "jp.stepFree": "Uhambo olungenazo izitebhisi kuphela",
+  "jp.stepFreeNote":
+    "Kusetshenziswa kuphela iziteshi ezirekhodwe njengezingenazitebhisi: ukungena okungenazitebhisi, ilifti noma irampu kuthebhu ethi Dala, noma ukugibela ngesihlalo esinamasondo kokuphakelayo kwe-GTFS okungenisiwe. Isiteshi esingarekhodiwe lutho sithathwa njengesinezitebhisi. Ukuhamba ngezinyawo kugwema izitebhisi.",
+  "jp.access": "Esiteshini sokuqala",
+  "jp.access.walk": "Ngezinyawo",
+  "jp.access.bike": "Ngebhayisikili (iziteshi ezinendawo yokupaka amabhayisikili)",
+  "jp.access.car": "Ngemoto (iziteshi zokupaka ugibele)",
+  "jp.park.loading": "Kulayishwa imigwaqo eya eziteshini…",
+  "jp.park.failed": "Imigwaqo eya eziteshini ayikwazanga ukulayishwa, ngakho uhambo luqala ngezinyawo.",
+  "jp.park.noneCar":
+    "Asikho isiteshi esimakwe ngokuthi paka ugibele (ithebhu ethi Imephu yesikimu) phakathi kuka-{km} km ukusuka ku-A ngomgwaqo, ngakho uhambo luqala ngezinyawo.",
+  "jp.park.noneBike":
+    "Asikho isiteshi esinendawo yokupaka amabhayisikili (ithebhu ethi Dala) phakathi kuka-{km} km ukusuka ku-A ngebhayisikili, ngakho uhambo luqala ngezinyawo.",
+  "jp.fare.flat": "Imali yokugibela {fare}: ithikithi elilodwa ngenani elifanayo, ukushintsha mahhala",
+  "jp.fare.zonal":
+    "Imali yokugibela {fare}: ithikithi elilodwa, izindawo zentengo ezidlulwe: {zones}, ukushintsha mahhala",
+  "jp.fare.distance":
+    "Imali yokugibela {fare}: ithikithi elilodwa lika-{km} km ngaphakathi, ukushintsha mahhala",
+  "jp.fareIntl": "Amadola omhlaba {v}",
+  "jp.fareIntlNote":
+    "Ngamadola omhlaba ka-2023 (PPP). Uhlobo lwemali lwephrojekthi luvela uma amathebula ezindleko esebaliwe.",
   "jp.stepTime": "{what} · {time}",
   "jp.platform": "ipulatifomu {code}",
   "jp.walkPart": "ukuhamba ngezinyawo {time}",

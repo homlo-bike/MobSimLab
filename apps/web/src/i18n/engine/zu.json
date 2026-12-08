@@ -590,6 +590,7 @@
   "street.depot.terminal_off_road": "Isitobhi sokugcina asikho emgwaqweni osebenzisekayo.",
   "street.error.no_bus_roads": "Ayikho imigwaqo amabhasi angayisebenzisa kule ndawo.",
   "street.error.no_cycle_paths": "Ayikho imigwaqo noma izindlela ezivulekele amabhayisikili kule ndawo.",
+  "street.error.no_drive_roads": "Awekho imigwaqo evulekele izimoto kule ndawo.",
   "street.error.no_point": "Alikho iphuzu ele-id {id}",
   "street.error.no_walk_network": "Ayikakalayishwa inethiwekhi yokuhamba ngezinyawo yale ndawo.",
   "street.error.no_walk_paths": "Ayikho imigwaqo noma izindlela ezihambeka ngezinyawo kule ndawo.",

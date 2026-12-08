@@ -128,6 +128,7 @@ fn journey_rides_the_train_then_changes_to_a_bus_at_the_same_name_stop() {
         parent_station: None,
         platform_code: None,
         elevation_m: None,
+        wheelchair_boarding: None,
     };
     let bus = Timetable {
         stops: vec![

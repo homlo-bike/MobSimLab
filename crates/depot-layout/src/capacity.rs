@@ -75,9 +75,15 @@ pub struct Capacity {
     pub issues: Vec<Issue>,
 }
 
-/// Purpose: whether a vehicle fits a slot (length, and width with 0.3 m to spare).
+/// How much longer than its slot a vehicle may be, m: slots are as long as the vehicle they were laid out
+/// for, with the longitudinal gap (1 m by default) between them, so a 12.135 m eCitaro parks in a 12 m bus's
+/// slot (retest 2026-12-08) and keeps most of that gap.
+pub const SLOT_LENGTH_SLACK_M: f64 = 0.25;
+
+/// Purpose: whether a vehicle fits a slot (length up to `SLOT_LENGTH_SLACK_M` over, and width with 0.3 m
+/// to spare).
 pub fn fits(v: &VehicleSpec, length_m: f64, width_m: f64) -> bool {
-    v.length_m <= length_m + 0.05 && v.width_m <= width_m - 0.3 + 1e-9
+    v.length_m <= length_m + SLOT_LENGTH_SLACK_M + 1e-9 && v.width_m <= width_m - 0.3 + 1e-9
 }
 
 /// Purpose: count slots, check them against the fleet and give every vehicle a slot.
@@ -268,6 +274,24 @@ fn label(g: &FleetGroup) -> String {
 mod tests {
     use super::*;
     use crate::model::{Lane, Slot};
+
+    #[test]
+    fn a_slightly_longer_bus_parks_in_a_12_m_slot() {
+        // Retest 2026-12-08: the 12.135 m eCitaro in slots laid out for a typical 12 m bus.
+        let v = |length_m: f64| VehicleSpec {
+            key: "v".into(),
+            name: "v".into(),
+            length_m,
+            width_m: 2.55,
+            articulations: 0,
+            axles_m: None,
+            turning_circle_m: None,
+        };
+        assert!(fits(&v(12.135), 12.0, 3.55));
+        assert!(fits(&v(12.25), 12.0, 3.55));
+        assert!(!fits(&v(12.5), 12.0, 3.55));
+        assert!(!fits(&v(18.0), 12.0, 3.55));
+    }
 
     fn lane(id: &str, kind: ZoneKind, n: usize, len: f64, charger: bool) -> Lane {
         Lane {

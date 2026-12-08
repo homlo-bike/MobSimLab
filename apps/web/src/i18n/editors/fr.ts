@@ -1114,6 +1114,30 @@ export const editorsFr = {
   "jp.noJourney": "aucun trajet",
   "jp.walkAll": "Marcher jusqu’à B",
   "jp.walkTo": "Marcher {m} m jusqu’à {to}",
+  "jp.part.parkRide": "En voiture ou à vélo jusqu’à la gare",
+  "jp.part.parkRideShort": "Vers la gare",
+  "jp.driveTo": "Rouler {km} km jusqu’à {to} · {time}, se garer · {park}",
+  "jp.cycleTo": "Pédaler {km} km jusqu’à {to} · {time}, garer le vélo · {park}",
+  "jp.stepFree": "Trajets sans marches uniquement",
+  "jp.stepFreeNote":
+    "Seuls les arrêts enregistrés comme accessibles sans marches sont utilisés : accès de plain-pied, ascenseur ou rampe dans l’onglet Créer, ou accès en fauteuil roulant dans un flux GTFS importé. Un arrêt sans information compte comme non accessible. Les marches à pied évitent les escaliers.",
+  "jp.access": "Jusqu’à la première gare",
+  "jp.access.walk": "À pied",
+  "jp.access.bike": "À vélo (arrêts avec stationnement vélos)",
+  "jp.access.car": "En voiture (gares avec parc relais)",
+  "jp.park.loading": "Chargement des rues vers les gares…",
+  "jp.park.failed": "Les rues vers les gares n’ont pas pu être chargées : le trajet commence à pied.",
+  "jp.park.noneCar":
+    "Aucune gare marquée parc relais (onglet Schéma) à moins de {km} km de A par la route : le trajet commence à pied.",
+  "jp.park.noneBike":
+    "Aucun arrêt avec stationnement vélos (onglet Créer) à moins de {km} km de A à vélo : le trajet commence à pied.",
+  "jp.fare.flat": "Tarif {fare} : un billet au tarif unique, correspondances gratuites",
+  "jp.fare.zonal":
+    "Tarif {fare} : un billet, zones tarifaires traversées : {zones}, correspondances gratuites",
+  "jp.fare.distance": "Tarif {fare} : un billet pour {km} km à bord, correspondances gratuites",
+  "jp.fareIntl": "{v} $ internationaux",
+  "jp.fareIntlNote":
+    "En dollars internationaux de 2023 (PPA). La devise du projet s’affiche une fois les tableaux de coûts calculés.",
   "jp.stepTime": "{what} · {time}",
   "jp.platform": "quai {code}",
   "jp.walkPart": "{time} de marche",
