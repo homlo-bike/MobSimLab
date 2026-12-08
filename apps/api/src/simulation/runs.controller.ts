@@ -74,7 +74,7 @@ const share = z.number().finite().min(0).max(100);
  * without streets: the API adds the street tiles of the zones; the worker checks the rest when it reads it),
  * the project's demand values, and the bundle's size for the list.
  */
-const demandBody = z.strictObject({
+export const demandBody = z.strictObject({
   kind: z.literal("demand"),
   bundle: z
     .string()

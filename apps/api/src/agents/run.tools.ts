@@ -25,6 +25,7 @@ import {
 import type { LineDesignService } from "../simulation/line-design.service";
 import type { ProjectRunsService } from "../simulation/project-runs";
 import { calendarParams, calendarPlan } from "../simulation/calendar";
+import { demandBody } from "../simulation/runs.controller";
 import { roadParams, roadScenario } from "../simulation/road";
 import type { Scope } from "./oauth";
 import { AgentRefusal, Raw } from "./raw";
@@ -598,6 +599,50 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
           };
         },
       ),
+    );
+
+    server.registerTool(
+      "start_demand_run",
+      {
+        title: "Start a demand run",
+        description:
+          "Start a run of the project's four-step demand model (Tables tab, Demand section; Owners and Editors), " +
+          "built as the page builds it from the project's saved data: the model area's zones (automatic hexagons " +
+          "round the lines, or the project's own zones) with their people, jobs and students from WorldPop and " +
+          "OpenStreetMap buildings and places and the GIS tab's regions, the network's lines with their capacities " +
+          "and step-free stops, the country's figures in the project's currency, the street setups, the shared-bike " +
+          "feed and the observed figures to calibrate to. Refused as the page refuses it (no lines, no zones, zones " +
+          "where nobody lives, no country figures, too large an area). Returns the run id; follow it with " +
+          "get_run_status. A finished run is what the project can pick for ridership.",
+        inputSchema: { project_id: projectId },
+        annotations: write,
+      },
+      run("simulation:run", async (a: { project_id: string }) => {
+        await d.projects.authorize(actor, a.project_id, "edit");
+        const built = await builder.demandRun(actor, a.project_id);
+        if (built.problem) throw new AgentRefusal(`the demand run cannot start: ${built.problem}`);
+        const body = demandBody.safeParse({
+          kind: "demand",
+          bundle: built.bundle,
+          values: built.values,
+          summary: built.summary,
+          ...(built.gbfsUrl ? { gbfsUrl: built.gbfsUrl } : {}),
+          ...(built.observed ? { observed: built.observed } : {}),
+        });
+        if (!body.success)
+          throw new AgentRefusal(
+            `the demand run is not valid: ${body.error.issues
+              .slice(0, 5)
+              .map((i) => `${i.path.join(".")}: ${i.message}`)
+              .join("; ")}`,
+          );
+        const r = await d.runs.start(actor, a.project_id, body.data, via("start_demand_run"));
+        return {
+          ...started(r),
+          size: built.summary,
+          ...(built.notes.length ? { notes: built.notes } : {}),
+        };
+      }),
     );
   }
 

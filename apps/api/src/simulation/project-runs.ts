@@ -25,7 +25,7 @@ import { RunsService } from "./runs.service";
 
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
- * (MCP `start_road_run`, `start_calendar_run` and the Tables tab tools): the code is the web app's own (apps/web/src/server/projectRuns.ts),
+ * (MCP `start_road_run`, `start_calendar_run`, `start_demand_run` and the Tables tab tools): the code is the web app's own (apps/web/src/server/projectRuns.ts),
  * bundled for Node with the depot layout, rail design, journey planner and energy engines into `<wasm dir>/project-runs` by
  * `vite build -c vite.runs.config.ts`. Each build runs in a worker thread
  * of its own, so the seconds a large network takes do not hold other requests. The data the page asks the API
@@ -282,6 +282,20 @@ export interface CalendarRunBuilt {
   plan: unknown;
   cannotRun: string[];
   missing: string[];
+  problem: string | null;
+  notes: string[];
+}
+
+/** Drawing kinds a demand run reads. */
+const DEMAND_DOCS = [...BENEFIT_DOCS, "street-setups"] as const;
+
+/** What the demand run's build gives back (apps/web/src/server/projectRuns.ts `DemandRunBuilt`). */
+export interface DemandRunBuilt {
+  bundle: string;
+  values: Record<string, number>;
+  summary: { zones: number; stops: number; lines: number };
+  gbfsUrl?: string;
+  observed?: unknown;
   problem: string | null;
   notes: string[];
 }
@@ -552,6 +566,32 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the calendar run could not be built: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: a demand run of the project, built as the Tables tab's Demand section builds it (zones with their
+   * people, jobs and students, the network's lines, the country's figures, street setups, the shared-bike feed
+   * and the observed figures), ready for `RunsService.start`.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
+   */
+  async demandRun(actor: ProjectActor, projectId: string): Promise<DemandRunBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(DEMAND_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const areaCountry = await this.areaCountry(projectId);
+    try {
+      return await buildInThread<DemandRunBuilt>(
+        "demandRun",
+        [docs, plugins, areaCountry],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the demand run could not be built: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }
