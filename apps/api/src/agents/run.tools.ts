@@ -24,6 +24,7 @@ import {
 } from "../simulation/line-design";
 import type { LineDesignService } from "../simulation/line-design.service";
 import type { ProjectRunsService } from "../simulation/project-runs";
+import { calendarParams, calendarPlan } from "../simulation/calendar";
 import { roadParams, roadScenario } from "../simulation/road";
 import type { Scope } from "./oauth";
 import { AgentRefusal, Raw } from "./raw";
@@ -524,6 +525,76 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
             ...(built.skipped.length ? { lines_left_out: built.skipped } : {}),
             ...(built.noDepot.length ? { lines_without_a_depot: built.noDepot } : {}),
             ...(built.dwellNote ? { note: built.dwellNote } : {}),
+          };
+        },
+      ),
+    );
+
+    const day = z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .describe("YYYY-MM-DD");
+    server.registerTool(
+      "start_calendar_run",
+      {
+        title: "Start a calendar run",
+        description:
+          "Start a calendar run of a project (Simulator tab, Calendar run; Owners and Editors), built as the page " +
+          "builds it from the project's saved data: the Tables tab's day figures (vehicle-km and hours, passengers " +
+          "from each line's riders, energy, operating cost) are worked out now, each day type's rail service is run " +
+          "on the worker over its service day, and the figures are counted over the project calendar's days, with " +
+          "the weather of the project's climate. mode years: the simulation years of Project preferences; date: one " +
+          "date; days: every date from `from` to `to` (at most 366). Building takes up to a few minutes on a large " +
+          "network. Returns the run id; follow it with get_run_status.",
+        inputSchema: {
+          project_id: projectId,
+          mode: z.enum(["years", "date", "days"]).default("years"),
+          date: day.optional().describe("the date of a one-date run (mode date); default today"),
+          from: day.optional().describe("first date of a row of dates (mode days); default today"),
+          to: day.optional().describe("last date of a row of dates (mode days); default a week after today"),
+        },
+        annotations: write,
+      },
+      run(
+        "simulation:run",
+        async (a: {
+          project_id: string;
+          mode: "years" | "date" | "days";
+          date?: string;
+          from?: string;
+          to?: string;
+        }) => {
+          await d.projects.authorize(actor, a.project_id, "edit");
+          const built = await builder.calendarRun(actor, a.project_id, {
+            mode: a.mode,
+            ...(a.date ? { date: a.date } : {}),
+            ...(a.from ? { from: a.from } : {}),
+            ...(a.to ? { to: a.to } : {}),
+          });
+          if (built.problem) throw new AgentRefusal(`the calendar run cannot start: ${built.problem}`);
+          const plan = calendarPlan.safeParse(built.plan);
+          const params = calendarParams.safeParse(built.params);
+          if (!plan.success || !params.success)
+            throw new AgentRefusal(
+              `the calendar run is not valid: ${[
+                ...(plan.error?.issues ?? []),
+                ...(params.error?.issues ?? []),
+              ]
+                .slice(0, 5)
+                .map((i) => `${i.path.join(".")}: ${i.message}`)
+                .join("; ")}`,
+            );
+          const r = await d.runs.start(
+            actor,
+            a.project_id,
+            { kind: "calendar", network: built.network, params: params.data, plan: plan.data },
+            via("start_calendar_run"),
+          );
+          return {
+            ...started(r, built.cannotRun),
+            ...(built.missing.length ? { figures_left_empty: built.missing } : {}),
+            ...(built.network ? {} : { rail: "the project has no rail service to run: street figures only" }),
+            ...(built.notes.length ? { notes: built.notes } : {}),
           };
         },
       ),

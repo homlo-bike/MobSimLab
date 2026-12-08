@@ -6,6 +6,7 @@ import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
 import { AGENT_MAX_OPEN_RUNS, summariseResult } from "../src/agents/run.tools";
 import { capacityParams, MAX_SWEEP_VARIANTS, sweepDesign, variantCount } from "../src/simulation/params";
+import { calendarPlan } from "../src/simulation/calendar";
 import { roadScenario } from "../src/simulation/road";
 import type { RunDetail } from "../src/simulation/runs.service";
 
@@ -450,6 +451,62 @@ describe("road runs", () => {
     const r = await call("start_road_run", { project_id: PROJECT });
     expect(r.isError).toBe(true);
     expect(r.text).toContain("no street line can run: B1 (noRoute)");
+  });
+});
+
+describe("calendar runs", () => {
+  const built = (over: Record<string, unknown> = {}) => ({
+    network: {
+      kind: "files",
+      topology: "{}",
+      topologyName: "railway.json",
+      lines: "{}",
+      linesName: "l.json",
+    },
+    params: {},
+    plan: { mode: "years" },
+    cannotRun: ["T9: too steep"],
+    missing: [],
+    problem: null,
+    notes: ["one note"],
+    ...over,
+  });
+
+  it("are built from the project as the simulator tab builds them, then started", async () => {
+    const calendarRun = vi.fn(async () => built());
+    const start = vi.fn(async () => detail({ kind: "calendar" }));
+    const parse = vi.spyOn(calendarPlan, "safeParse").mockReturnValue({
+      success: true,
+      data: { mode: "date" },
+    } as never);
+    const { call } = await connect(["simulation:run"], { start }, {}, { projectRuns: { calendarRun } });
+    const r = await call("start_calendar_run", { project_id: PROJECT, mode: "date", date: "2027-03-15" });
+    parse.mockRestore();
+    expect(r.isError).toBe(false);
+    expect(calendarRun).toHaveBeenCalledWith(expect.anything(), PROJECT, {
+      mode: "date",
+      date: "2027-03-15",
+    });
+    expect(start).toHaveBeenCalledWith(
+      expect.anything(),
+      PROJECT,
+      expect.objectContaining({ kind: "calendar", network: expect.objectContaining({ kind: "files" }) }),
+      expect.objectContaining({ tool: "start_calendar_run" }),
+    );
+    expect(r.json!.lines_that_cannot_run).toEqual(["T9: too steep"]);
+    expect(r.json!.notes).toEqual(["one note"]);
+  });
+
+  it("refuse what the page would not start, and a date that is not one", async () => {
+    const calendarRun = vi.fn(async () => built({ problem: "at most 366 dates in a row (731 asked)" }));
+    const start = vi.fn();
+    const { call } = await connect(["simulation:run"], { start }, {}, { projectRuns: { calendarRun } });
+    const r = await call("start_calendar_run", { project_id: PROJECT, mode: "days" });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("at most 366 dates");
+    const bad = await call("start_calendar_run", { project_id: PROJECT, mode: "date", date: "15.03.2027" });
+    expect(bad.isError).toBe(true);
+    expect(start).not.toHaveBeenCalled();
   });
 });
 
