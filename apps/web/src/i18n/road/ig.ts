@@ -235,4 +235,32 @@ export const roadIg = {
   "road.step.withoutPlan": "Na-enweghị atụmatụ kọridọ, maka ntụnyere: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: ọkụ na-edebe usoro nke ha, na-enweghị akwụkwọ ndụ dị iche maka okporo ụzọ kọridọ: {n}",
+  "road.bg": "Okporo ụzọ ndabere",
+  "road.bg.streets": "Oke okporo ụzọ",
+  "road.bg.demand": "Ụdị ọchịchọ",
+  "road.bg.upload": "Matrix ebulitere",
+  "road.bg.streetsNote": "Ụgbọ ala dabere n'oke ọ bụla okporo ụzọ, n'ụzọ enweghị usoro.",
+  "road.bg.demandNote": "Njem ụgbọ ala nke ọrụ ọchịchọ a họọrọ na taabụ Tebụl, maka oge ọ bụla n'ụbọchị.",
+  "road.bg.uploadNote": "Matrix ụgbọ ala {name} site na taabụ GIS.",
+  "road.bg.counts":
+    "A na-eme ka ụzọ dabara n'ọgụgụ okporo ụzọ ({count}), ụgbọ ala na-achọkwa ụzọ ọhụrụ mgbe ha na-aga.",
+  "road.bg.noCounts":
+    "Taabụ GIS enweghị ọgụgụ okporo ụzọ, ya mere a na-eji matrix otu o si dị. Ụgbọ ala na-achọ ụzọ ọhụrụ mgbe ha na-aga.",
+  "road.bg.noDemand": "Họrọ ọrụ ọchịchọ gwụrụ na taabụ Tebụl iji jiri ụdị ọchịchọ.",
+  "road.bg.unknownZones": "Ụzọ mpaghara ahapụrụ n'ihi mpaghara a na-amaghị: {count}",
+  "road.bg.noZones": "Matrix enweghị ụzọ n'etiti mpaghara a maara.",
+  "road.counts": "Ọgụgụ okporo ụzọ",
+  "road.counts.noneFound": "Enweghị ọgụgụ a pụrụ itinye n'okporo ụzọ e mere ka ha.",
+  "road.counts.summary": "{share}% nke ọgụgụ zuru (GEH n'okpuru {geh}).",
+  "road.counts.cars": "Ụgbọ ala si na matrix: {matrix}; mgbe ndakọrịta: {cars}.",
+  "road.counts.col.place": "Ebe",
+  "road.counts.col.window": "Oge",
+  "road.counts.col.counted": "A gụrụ, ụgbọ/elekere",
+  "road.counts.col.run": "Ọrụ, ụgbọ/elekere",
+  "road.counts.notFound": "achọtaghị",
+  "road.counts.missing": "Ọgụgụ achọtaghị n'okporo ụzọ e mere ka ha: {count}",
+  "road.counts.note":
+    "GEH na-atụnyere ụgbọ ala a gụrụ na nke e mere ka ha kwa elekere ka e kpee obere na nnukwu ọ̀sọ̀ ikpe otu. TAG M3.1 chọrọ GEH n'okpuru 5 n'ihe karịrị 85% nke ọgụgụ.",
+  "road.note.matrixCut": "Matrix chọrọ ihe karịrị ụgbọ ala {max}, ya mere edobere {share}% nke njem ya.",
+  "road.note.countsNotFound": "Ọgụgụ okporo ụzọ achọtaghị n'okporo ụzọ e mere ka ha: {n}",
 } satisfies RoadMessages;

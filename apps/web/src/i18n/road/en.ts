@@ -236,6 +236,35 @@ export const roadEn = {
   "road.step.withoutPlan": "Without the corridor plan, for comparison: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: traffic lights that keep their own program, with no separate green for the corridor street: {n}",
+  "road.bg": "Background traffic",
+  "road.bg.streets": "Street peaks",
+  "road.bg.demand": "Demand model",
+  "road.bg.upload": "Uploaded matrix",
+  "road.bg.streetsNote": "Cars from each street's peak traffic, on random routes.",
+  "road.bg.demandNote":
+    "The car trips of the demand run picked in the Tables tab, for each period of the day.",
+  "road.bg.uploadNote": "The car matrix {name} from the GIS tab.",
+  "road.bg.counts":
+    "Routes are fitted to the traffic counts ({count}), and cars find new routes while driving.",
+  "road.bg.noCounts":
+    "There are no traffic counts in the GIS tab, so the matrix is used as it is. Cars find new routes while driving.",
+  "road.bg.noDemand": "Pick a finished demand run in the Tables tab to use the demand model.",
+  "road.bg.unknownZones": "Zone pairs left out because a zone is unknown: {count}",
+  "road.bg.noZones": "The matrix has no zone pairs between known zones.",
+  "road.counts": "Traffic counts",
+  "road.counts.noneFound": "No count could be placed on the simulated streets.",
+  "road.counts.summary": "{share}% of counts are met (GEH below {geh}).",
+  "road.counts.cars": "Cars from the matrix: {matrix}; after fitting: {cars}.",
+  "road.counts.col.place": "Place",
+  "road.counts.col.window": "Time",
+  "road.counts.col.counted": "Counted, cars/h",
+  "road.counts.col.run": "Run, cars/h",
+  "road.counts.notFound": "not found",
+  "road.counts.missing": "Counts not found on the simulated streets: {count}",
+  "road.counts.note":
+    "GEH compares counted and simulated cars an hour, so that small and large flows are judged alike. TAG M3.1 asks for a GEH below 5 at more than 85% of counts.",
+  "road.note.matrixCut": "The matrix asks for more than {max} cars, so {share}% of its trips were kept.",
+  "road.note.countsNotFound": "Traffic counts not found on the simulated streets: {n}",
 };
 
 /** A language's road simulation messages: every key of the English ones. */

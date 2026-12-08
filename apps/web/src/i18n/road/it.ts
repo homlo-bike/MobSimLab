@@ -240,4 +240,35 @@ export const roadIt = {
   "road.step.withoutPlan": "Senza il piano del corridoio, per confronto: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: semafori che mantengono il proprio programma, senza verde distinto per la strada del corridoio: {n}",
+  "road.bg": "Traffico di fondo",
+  "road.bg.streets": "Punte delle strade",
+  "road.bg.demand": "Modello di domanda",
+  "road.bg.upload": "Matrice caricata",
+  "road.bg.streetsNote": "Auto secondo la punta di ogni strada, su percorsi casuali.",
+  "road.bg.demandNote":
+    "Gli spostamenti in auto del calcolo di domanda scelto nella scheda Tabelle, per ogni fascia del giorno.",
+  "road.bg.uploadNote": "La matrice auto {name} dalla scheda GIS.",
+  "road.bg.counts":
+    "I percorsi sono adattati ai conteggi ({count}) e le auto cercano nuovi percorsi durante la marcia.",
+  "road.bg.noCounts":
+    "La scheda GIS non ha conteggi, quindi la matrice è usata così com’è. Le auto cercano nuovi percorsi durante la marcia.",
+  "road.bg.noDemand":
+    "Scegli un calcolo di domanda concluso nella scheda Tabelle per usare il modello di domanda.",
+  "road.bg.unknownZones": "Coppie di zone escluse perché una zona è sconosciuta: {count}",
+  "road.bg.noZones": "La matrice non ha coppie tra zone note.",
+  "road.counts": "Conteggi",
+  "road.counts.noneFound": "Nessun conteggio si è potuto collocare sulle strade simulate.",
+  "road.counts.summary": "Il {share}% dei conteggi è rispettato (GEH sotto {geh}).",
+  "road.counts.cars": "Auto dalla matrice: {matrix}; dopo l’adattamento: {cars}.",
+  "road.counts.col.place": "Luogo",
+  "road.counts.col.window": "Ora",
+  "road.counts.col.counted": "Contate, auto/h",
+  "road.counts.col.run": "Calcolo, auto/h",
+  "road.counts.notFound": "non trovato",
+  "road.counts.missing": "Conteggi non trovati sulle strade simulate: {count}",
+  "road.counts.note":
+    "Il GEH confronta auto contate e simulate all’ora in modo che flussi piccoli e grandi siano giudicati allo stesso modo. TAG M3.1 chiede un GEH sotto 5 per oltre l’85% dei conteggi.",
+  "road.note.matrixCut":
+    "La matrice chiede più di {max} auto, quindi è stato tenuto il {share}% dei suoi spostamenti.",
+  "road.note.countsNotFound": "Conteggi non trovati sulle strade simulate: {n}",
 } satisfies RoadMessages;

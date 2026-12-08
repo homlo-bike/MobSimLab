@@ -236,4 +236,34 @@ export const roadNl = {
   "road.step.withoutPlan": "Zonder corridorplan, ter vergelijking: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: verkeerslichten die hun eigen programma houden, zonder apart groen voor de corridorstraat: {n}",
+  "road.bg": "Achtergrondverkeer",
+  "road.bg.streets": "Spitsen van de straten",
+  "road.bg.demand": "Vraagmodel",
+  "road.bg.upload": "Geüploade matrix",
+  "road.bg.streetsNote": "Auto’s volgens de spits van elke straat, op willekeurige routes.",
+  "road.bg.demandNote":
+    "De autoritten van de vraagberekening gekozen in het tabblad Tabellen, voor elke periode van de dag.",
+  "road.bg.uploadNote": "De automatrix {name} uit het GIS-tabblad.",
+  "road.bg.counts":
+    "De routes worden aangepast aan de verkeerstellingen ({count}), en auto’s zoeken onderweg nieuwe routes.",
+  "road.bg.noCounts":
+    "Het GIS-tabblad heeft geen verkeerstellingen, dus de matrix wordt gebruikt zoals hij is. Auto’s zoeken onderweg nieuwe routes.",
+  "road.bg.noDemand":
+    "Kies een voltooide vraagberekening in het tabblad Tabellen om het vraagmodel te gebruiken.",
+  "road.bg.unknownZones": "Weggelaten zoneparen met een onbekende zone: {count}",
+  "road.bg.noZones": "De matrix heeft geen zoneparen tussen bekende zones.",
+  "road.counts": "Verkeerstellingen",
+  "road.counts.noneFound": "Geen telling kon op de gesimuleerde straten worden gelegd.",
+  "road.counts.summary": "{share}% van de tellingen is gehaald (GEH onder {geh}).",
+  "road.counts.cars": "Auto’s uit de matrix: {matrix}; na het aanpassen: {cars}.",
+  "road.counts.col.place": "Plaats",
+  "road.counts.col.window": "Tijd",
+  "road.counts.col.counted": "Geteld, auto’s/u",
+  "road.counts.col.run": "Berekening, auto’s/u",
+  "road.counts.notFound": "niet gevonden",
+  "road.counts.missing": "Tellingen niet gevonden op de gesimuleerde straten: {count}",
+  "road.counts.note":
+    "GEH vergelijkt getelde en gesimuleerde auto’s per uur zodat kleine en grote stromen gelijk worden beoordeeld. TAG M3.1 vraagt een GEH onder 5 bij meer dan 85% van de tellingen.",
+  "road.note.matrixCut": "De matrix vraagt meer dan {max} auto’s, dus {share}% van de ritten is bewaard.",
+  "road.note.countsNotFound": "Verkeerstellingen niet gevonden op de gesimuleerde straten: {n}",
 } satisfies RoadMessages;

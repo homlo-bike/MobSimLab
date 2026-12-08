@@ -237,4 +237,34 @@ export const roadHa = {
   "road.step.withoutPlan": "Ba tare da tsarin hanyar wucewa ba, don kwatanta: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: fitilun da ke riƙe shirinsu, ba tare da kore na daban don titin hanyar wucewa ba: {n}",
+  "road.bg": "Zirga-zirgar baya",
+  "road.bg.streets": "Ƙololuwar tituna",
+  "road.bg.demand": "Samfurin buƙata",
+  "road.bg.upload": "Matrix da aka loda",
+  "road.bg.streetsNote": "Motoci bisa ƙololuwar kowane titi, a kan hanyoyi barkatai.",
+  "road.bg.demandNote":
+    "Tafiye-tafiyen mota na lissafin buƙata da aka zaɓa a shafin Teburori, don kowane lokaci na rana.",
+  "road.bg.uploadNote": "Matrix na motoci {name} daga shafin GIS.",
+  "road.bg.counts":
+    "Ana daidaita hanyoyi da ƙidayar zirga-zirga ({count}), kuma motoci suna neman sabbin hanyoyi yayin tuƙi.",
+  "road.bg.noCounts":
+    "Shafin GIS ba shi da ƙidayar zirga-zirga, don haka ana amfani da matrix kamar yadda yake. Motoci suna neman sabbin hanyoyi yayin tuƙi.",
+  "road.bg.noDemand": "Zaɓi lissafin buƙata da ya kammala a shafin Teburori don amfani da samfurin buƙata.",
+  "road.bg.unknownZones": "Nau'i-nau'in yankuna da aka bari saboda yanki da ba a sani ba: {count}",
+  "road.bg.noZones": "Matrix ba shi da nau'i tsakanin yankunan da aka sani.",
+  "road.counts": "Ƙidayar zirga-zirga",
+  "road.counts.noneFound": "Ba a iya sanya wata ƙidaya a titunan kwaikwayo ba.",
+  "road.counts.summary": "{share}% na ƙidaya sun cika (GEH ƙasa da {geh}).",
+  "road.counts.cars": "Motoci daga matrix: {matrix}; bayan daidaitawa: {cars}.",
+  "road.counts.col.place": "Wuri",
+  "road.counts.col.window": "Lokaci",
+  "road.counts.col.counted": "An ƙidaya, mota/awa",
+  "road.counts.col.run": "Lissafi, mota/awa",
+  "road.counts.notFound": "ba a samu ba",
+  "road.counts.missing": "Ƙidayoyin da ba a samu a titunan kwaikwayo ba: {count}",
+  "road.counts.note":
+    "GEH tana kwatanta motocin da aka ƙidaya da na kwaikwayo a awa ta yadda ƙanana da manyan kwarara a yi musu hukunci ɗaya. TAG M3.1 tana buƙatar GEH ƙasa da 5 a sama da 85% na ƙidaya.",
+  "road.note.matrixCut":
+    "Matrix yana buƙatar motoci fiye da {max}, don haka an ajiye {share}% na tafiye-tafiyensa.",
+  "road.note.countsNotFound": "Ƙidayar zirga-zirga da ba a samu a titunan kwaikwayo ba: {n}",
 } satisfies RoadMessages;

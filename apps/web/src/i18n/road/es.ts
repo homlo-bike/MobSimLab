@@ -238,4 +238,35 @@ export const roadEs = {
   "road.step.withoutPlan": "Sin el plan del corredor, para comparar: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: semáforos que mantienen su propio programa, sin verde propio para la calle del corredor: {n}",
+  "road.bg": "Tráfico de fondo",
+  "road.bg.streets": "Puntas de las calles",
+  "road.bg.demand": "Modelo de demanda",
+  "road.bg.upload": "Matriz subida",
+  "road.bg.streetsNote": "Coches según la hora punta de cada calle, en rutas al azar.",
+  "road.bg.demandNote":
+    "Los viajes en coche de la ejecución de demanda elegida en la pestaña Tablas, para cada periodo del día.",
+  "road.bg.uploadNote": "La matriz de coches {name} de la pestaña SIG.",
+  "road.bg.counts":
+    "Las rutas se ajustan a los aforos ({count}) y los coches buscan nuevas rutas mientras circulan.",
+  "road.bg.noCounts":
+    "La pestaña SIG no tiene aforos, así que la matriz se usa tal cual. Los coches buscan nuevas rutas mientras circulan.",
+  "road.bg.noDemand":
+    "Elija una ejecución de demanda terminada en la pestaña Tablas para usar el modelo de demanda.",
+  "road.bg.unknownZones": "Pares de zonas omitidos por una zona desconocida: {count}",
+  "road.bg.noZones": "La matriz no tiene pares entre zonas conocidas.",
+  "road.counts": "Aforos",
+  "road.counts.noneFound": "Ningún aforo pudo situarse en las calles simuladas.",
+  "road.counts.summary": "Se cumple el {share} % de los aforos (GEH bajo {geh}).",
+  "road.counts.cars": "Coches de la matriz: {matrix}; tras el ajuste: {cars}.",
+  "road.counts.col.place": "Lugar",
+  "road.counts.col.window": "Hora",
+  "road.counts.col.counted": "Contado, coches/h",
+  "road.counts.col.run": "Ejecución, coches/h",
+  "road.counts.notFound": "no hallado",
+  "road.counts.missing": "Aforos no hallados en las calles simuladas: {count}",
+  "road.counts.note":
+    "El GEH compara coches contados y simulados por hora de modo que flujos pequeños y grandes se juzguen igual. TAG M3.1 pide un GEH menor que 5 en más del 85 % de los aforos.",
+  "road.note.matrixCut":
+    "La matriz pide más de {max} coches, así que se conservó el {share} % de sus viajes.",
+  "road.note.countsNotFound": "Aforos no hallados en las calles simuladas: {n}",
 } satisfies RoadMessages;

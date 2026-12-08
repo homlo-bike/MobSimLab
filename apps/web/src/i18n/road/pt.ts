@@ -236,4 +236,35 @@ export const roadPt = {
   "road.step.withoutPlan": "Sem o plano do corredor, para comparação: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: semáforos que mantêm o próprio programa, sem verde próprio para a rua do corredor: {n}",
+  "road.bg": "Tráfego de fundo",
+  "road.bg.streets": "Picos das ruas",
+  "road.bg.demand": "Modelo de demanda",
+  "road.bg.upload": "Matriz enviada",
+  "road.bg.streetsNote": "Carros pelo pico de cada rua, em rotas aleatórias.",
+  "road.bg.demandNote":
+    "As viagens de carro da execução de demanda escolhida na aba Tabelas, para cada período do dia.",
+  "road.bg.uploadNote": "A matriz de carros {name} da aba SIG.",
+  "road.bg.counts":
+    "As rotas são ajustadas às contagens ({count}) e os carros procuram novas rotas enquanto circulam.",
+  "road.bg.noCounts":
+    "A aba SIG não tem contagens, então a matriz é usada como está. Os carros procuram novas rotas enquanto circulam.",
+  "road.bg.noDemand":
+    "Escolha uma execução de demanda concluída na aba Tabelas para usar o modelo de demanda.",
+  "road.bg.unknownZones": "Pares de zonas omitidos por zona desconhecida: {count}",
+  "road.bg.noZones": "A matriz não tem pares entre zonas conhecidas.",
+  "road.counts": "Contagens",
+  "road.counts.noneFound": "Nenhuma contagem pôde ser colocada nas ruas simuladas.",
+  "road.counts.summary": "{share}% das contagens são atingidas (GEH abaixo de {geh}).",
+  "road.counts.cars": "Carros da matriz: {matrix}; após o ajuste: {cars}.",
+  "road.counts.col.place": "Local",
+  "road.counts.col.window": "Hora",
+  "road.counts.col.counted": "Contado, carros/h",
+  "road.counts.col.run": "Execução, carros/h",
+  "road.counts.notFound": "não encontrado",
+  "road.counts.missing": "Contagens não encontradas nas ruas simuladas: {count}",
+  "road.counts.note":
+    "O GEH compara carros contados e simulados por hora de modo que fluxos pequenos e grandes sejam julgados por igual. A TAG M3.1 pede GEH abaixo de 5 em mais de 85% das contagens.",
+  "road.note.matrixCut":
+    "A matriz pede mais de {max} carros, então {share}% das suas viagens foram mantidas.",
+  "road.note.countsNotFound": "Contagens não encontradas nas ruas simuladas: {n}",
 } satisfies RoadMessages;

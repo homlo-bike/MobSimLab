@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Nenhuma via liga as paradas no sentido de volta: {gap}.",
   "rail.track.storage_unreached": "Nenhum comboio pode chegar a esta via de resguardo: liga a {station} na via de estação {tracks}, à qual não chega nenhuma via de circulação. Ligue-a a uma via de estação que a linha use, ou à linha com um aparelho de via.",
   "api.simulation.demand_run_not_finished_design": "a execução de demanda não terminou; as linhas são projetadas a partir das suas viagens",
+  "api.simulation.demand_run_not_finished_matrix": "a execução de demanda ainda não terminou; a matriz de carros vem das suas viagens",
   "api.simulation.line_design_no_options": "este projeto de linhas não tem opções para salvar",
   "api.simulation.no_such_demand_run": "não existe essa execução de demanda neste projeto",
   "api.simulation.no_such_line_design": "não existe esse projeto de linhas neste projeto"

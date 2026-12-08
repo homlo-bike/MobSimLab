@@ -1054,6 +1054,99 @@
      5.0
     ]
    }
+  },
+  "road.matrix_connector_m": {
+   "label": "Road simulation background traffic from a matrix: cars of a zone start and end on streets within this distance of the zone's centre",
+   "unit": "m",
+   "values": {
+    "*": [
+     150,
+     300,
+     800
+    ],
+    "bus": [
+     150,
+     300,
+     800
+    ],
+    "brt": [
+     150,
+     300,
+     800
+    ],
+    "trolleybus": [
+     150,
+     300,
+     800
+    ],
+    "intercity_bus": [
+     150,
+     300,
+     800
+    ]
+   }
+  },
+  "road.reroute_period_s": {
+   "label": "Road simulation background traffic from a matrix: how often each car looks for a faster route while driving",
+   "unit": "s",
+   "values": {
+    "*": [
+     30,
+     60,
+     300
+    ],
+    "bus": [
+     30,
+     60,
+     300
+    ],
+    "brt": [
+     30,
+     60,
+     300
+    ],
+    "trolleybus": [
+     30,
+     60,
+     300
+    ],
+    "intercity_bus": [
+     30,
+     60,
+     300
+    ]
+   }
+  },
+  "road.count_geh_ok": {
+   "label": "Road simulation traffic counts: a count is met when the GEH between counted and simulated cars an hour is below this value",
+   "unit": "–",
+   "values": {
+    "*": [
+     3,
+     5,
+     10
+    ],
+    "bus": [
+     3,
+     5,
+     10
+    ],
+    "brt": [
+     3,
+     5,
+     10
+    ],
+    "trolleybus": [
+     3,
+     5,
+     10
+    ],
+    "intercity_bus": [
+     3,
+     5,
+     10
+    ]
+   }
   }
  }
 }

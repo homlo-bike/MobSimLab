@@ -233,4 +233,32 @@ export const roadYo = {
   "road.step.withoutPlan": "Láìsí ètò kọ́rídọ̀, fún ìfiwéra: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: àwọn iná tí ń lo ètò tiwọn, láìsí aláwọ̀ ewé ọ̀tọ̀ fún òpópónà kọ́rídọ̀: {n}",
+  "road.bg": "Ìrìnnà ẹ̀yìn",
+  "road.bg.streets": "Òkè òpópónà",
+  "road.bg.demand": "Àwòṣe ìbéèrè",
+  "road.bg.upload": "Matrix tí a gbé sókè",
+  "road.bg.streetsNote": "Ọkọ̀ gẹ́gẹ́ bí òkè ìrìnnà òpópónà kọ̀ọ̀kan, lórí ọ̀nà àìròtẹ́lẹ̀.",
+  "road.bg.demandNote": "Ìrìn ọkọ̀ ti ìṣirò ìbéèrè tí a yàn ní táàbù Tábìlì, fún àkókò kọ̀ọ̀kan ọjọ́.",
+  "road.bg.uploadNote": "Matrix ọkọ̀ {name} láti táàbù GIS.",
+  "road.bg.counts":
+    "A ń mú ọ̀nà bá kíka ìrìnnà mu ({count}), àwọn ọkọ̀ sì ń wá ọ̀nà tuntun nígbà tí wọ́n ń wakọ̀.",
+  "road.bg.noCounts":
+    "Táàbù GIS kò ní kíka ìrìnnà, nítorí náà a ń lo matrix bí ó ti wà. Àwọn ọkọ̀ ń wá ọ̀nà tuntun nígbà tí wọ́n ń wakọ̀.",
+  "road.bg.noDemand": "Yan ìṣirò ìbéèrè tí ó parí ní táàbù Tábìlì láti lo àwòṣe ìbéèrè.",
+  "road.bg.unknownZones": "Àwọn méjì agbègbè tí a fi sílẹ̀ nítorí agbègbè àìmọ̀: {count}",
+  "road.bg.noZones": "Matrix kò ní méjì láàárín àwọn agbègbè tí a mọ̀.",
+  "road.counts": "Kíka ìrìnnà",
+  "road.counts.noneFound": "A kò lè fi kíka kankan sí àwọn òpópónà àfarawé.",
+  "road.counts.summary": "{share}% kíka ti pé (GEH kéré sí {geh}).",
+  "road.counts.cars": "Ọkọ̀ láti matrix: {matrix}; lẹ́yìn ìbámu: {cars}.",
+  "road.counts.col.place": "Ibi",
+  "road.counts.col.window": "Àkókò",
+  "road.counts.col.counted": "A kà, ọkọ̀/wákàtí",
+  "road.counts.col.run": "Ìṣirò, ọkọ̀/wákàtí",
+  "road.counts.notFound": "a kò rí",
+  "road.counts.missing": "Kíka tí a kò rí lórí àwọn òpópónà àfarawé: {count}",
+  "road.counts.note":
+    "GEH ń fi ọkọ̀ tí a kà àti tí a fara wé ní wákàtí wé ara wọn kí a lè ṣe ìdájọ́ ìṣàn kékeré àti ńlá bákan náà. TAG M3.1 béèrè GEH tí kò tó 5 ní ohun tó ju 85% kíka.",
+  "road.note.matrixCut": "Matrix béèrè ju ọkọ̀ {max} lọ, nítorí náà a pa {share}% ìrìn rẹ̀ mọ́.",
+  "road.note.countsNotFound": "Kíka ìrìnnà tí a kò rí lórí àwọn òpópónà àfarawé: {n}",
 } satisfies RoadMessages;

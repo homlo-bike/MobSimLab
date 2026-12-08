@@ -235,4 +235,34 @@ export const roadTr = {
   "road.step.withoutPlan": "Koridor planı olmadan, karşılaştırma için: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: kendi programını koruyan, koridor sokağı için ayrı yeşili olmayan ışıklar: {n}",
+  "road.bg": "Arka plan trafiği",
+  "road.bg.streets": "Sokak zirveleri",
+  "road.bg.demand": "Talep modeli",
+  "road.bg.upload": "Yüklenen matris",
+  "road.bg.streetsNote": "Her sokağın zirve trafiğine göre otomobiller, rastgele rotalarda.",
+  "road.bg.demandNote":
+    "Tablolar sekmesinde seçilen talep çalıştırmasının otomobil yolculukları, günün her dilimi için.",
+  "road.bg.uploadNote": "GIS sekmesindeki {name} otomobil matrisi.",
+  "road.bg.counts": "Rotalar trafik sayımlarına ({count}) uydurulur ve otomobiller yolda yeni rotalar arar.",
+  "road.bg.noCounts":
+    "GIS sekmesinde trafik sayımı yok, bu yüzden matris olduğu gibi kullanılır. Otomobiller yolda yeni rotalar arar.",
+  "road.bg.noDemand":
+    "Talep modelini kullanmak için Tablolar sekmesinde bitmiş bir talep çalıştırması seçin.",
+  "road.bg.unknownZones": "Bilinmeyen bölge yüzünden dışarıda kalan bölge çifti: {count}",
+  "road.bg.noZones": "Matriste bilinen bölgeler arasında çift yok.",
+  "road.counts": "Trafik sayımları",
+  "road.counts.noneFound": "Hiçbir sayım simüle edilen sokaklara yerleştirilemedi.",
+  "road.counts.summary": "Sayımların %{share} kadarı karşılandı (GEH {geh} altında).",
+  "road.counts.cars": "Matristen otomobil: {matrix}; uydurmadan sonra: {cars}.",
+  "road.counts.col.place": "Yer",
+  "road.counts.col.window": "Saat",
+  "road.counts.col.counted": "Sayılan, oto/sa",
+  "road.counts.col.run": "Çalıştırma, oto/sa",
+  "road.counts.notFound": "bulunamadı",
+  "road.counts.missing": "Simüle edilen sokaklarda bulunamayan sayım: {count}",
+  "road.counts.note":
+    "GEH, küçük ve büyük akımlar aynı biçimde değerlendirilsin diye sayılan ve simüle edilen saatlik otomobilleri karşılaştırır. TAG M3.1 sayımların %85'inden fazlasında 5'in altında GEH ister.",
+  "road.note.matrixCut":
+    "Matris {max} otomobilden fazlasını istiyor, bu yüzden yolculuklarının %{share} kadarı tutuldu.",
+  "road.note.countsNotFound": "Simüle edilen sokaklarda bulunamayan trafik sayımı: {n}",
 } satisfies RoadMessages;
