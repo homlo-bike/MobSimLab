@@ -1252,6 +1252,12 @@
     "47d931eb": "TCQSM, capitolo 6: salire dalla porta anteriore pagando l'autista o convalidando un biglietto richiede circa 3–4,5 s per passeggero, secondo il mezzo di pagamento. La simulazione stradale lo usa per le linee stradali con pagamento a bordo.",
     "6be53286": "Una sola velocità su ogni strada aperta alle auto, incroci e traffico compresi: circa 20 km/h in un centro città trafficato, 30 km/h sulle strade urbane, 45 km/h sulle strade principali fuori città.",
     "b17a559e": "Trovare un posto, parcheggiare e raggiungere il binario a piedi: pochi minuti in un piccolo parcheggio accanto alla stazione, dieci o più in uno grande.",
-    "97771411": "La maggior parte di chi usa i parcheggi di interscambio guida da pochi chilometri a circa 10 km fino alla stazione; pochi vanno oltre quando una stazione più vicina ha un parcheggio."
+    "97771411": "La maggior parte di chi usa i parcheggi di interscambio guida da pochi chilometri a circa 10 km fino alla stazione; pochi vanno oltre quando una stazione più vicina ha un parcheggio.",
+    "d8ad0b09": "Flusso di saturazione base dell'HCM: 1.900 auto all'ora per corsia nelle città da 250.000 abitanti in su e 1.750 in quelle più piccole; corsie strette, pendenze e sosta lo riducono. La capacità ai semafori è questo valore per la quota di tempo di verde.",
+    "8daa0a8f": "Correzione HCM del flusso di saturazione per una svolta a sinistra protetta: 0,95 per una corsia riservata. Una svolta che dà precedenza al traffico opposto perde di più; il rapporto la conta con questo fattore.",
+    "b3d7f23f": "Correzione HCM del flusso di saturazione per una svolta a destra: 0,85 per una corsia riservata, meno dove attraversano molti pedoni. Le corsie condivise hanno la capacità del loro mix di manovre.",
+    "740800b9": "HCM: circa 2 s persi alla partenza delle prime auto e 2 s di giallo non usati, 4 s per fase. Il verde effettivo è il verde e il giallo misurati nella simulazione meno questo valore a ogni accensione del verde.",
+    "02bc3802": "L'HCM conta un veicolo pesante come 2 auto (1 più la correzione di 1,0) per la capacità; gli autobus articolati lunghi occupano di più. Volumi e v/c contano ogni veicolo di linea con questo valore.",
+    "a9ad6629": "HCM, stop in tutte le direzioni: intervalli di partenza di circa 4 s quando tutti gli accessi sono carichi, 3,2 s senza traffico in conflitto. Il rapporto prende un'auto per questo intervallo e corsia, una semplificazione del capitolo 21."
   }
 }

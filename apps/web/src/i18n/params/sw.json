@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Muda unaotarajiwa wa basi kusubiri kwenye makutano ya kusimama pande zote",
     "street.junction_wait_zebra_s": "Muda ambao basi hupoteza likipunguza mwendo kwa kivuko cha pundamilia ambapo watembea kwa miguu hutangulia",
     "street.zebra_person_hold_s": "Mtu mmoja kwenye kivuko cha pundamilia hulizuia basi kwa muda gani",
-    "street.mixed_traffic_signal_share": "Sehemu ya ucheleweshaji katika msongamano wa barabara kuu ambayo ni kusubiri kwenye taa"
+    "street.mixed_traffic_signal_share": "Sehemu ya ucheleweshaji katika msongamano wa barabara kuu ambayo ni kusubiri kwenye taa",
+    "road.junction_saturation_pcphpl": "Ripoti ya makutano: magari ambayo njia moja hupitisha kwa saa ya kijani",
+    "road.junction_left_turn_factor": "Ripoti ya makutano: sehemu ya mtiririko wa kueneza wa njia ya kugeuka kushoto",
+    "road.junction_right_turn_factor": "Ripoti ya makutano: sehemu ya mtiririko wa kueneza wa njia ya kugeuka kulia",
+    "road.junction_lost_time_s": "Ripoti ya makutano: muda wa kijani unaopotea kila taa inapogeuka kijani",
+    "road.junction_bus_pce": "Ripoti ya makutano: magari ambayo basi au tramu moja inalingana nayo",
+    "road.junction_allway_headway_s": "Ripoti ya makutano: muda kati ya magari mawili yanayoondoka njia moja kwenye makutano ya kusimama pande zote"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

@@ -642,6 +642,102 @@
       check: unverified
       rationale: "TCQSM treats headway adherence with a coefficient of variation above about 0.4 as irregular, which corresponds to roughly one gap in ten under half the planned headway; from there passengers see vehicles arriving in pairs."
 
+- key: road.junction_saturation_pcphpl
+  label: "Junction report: cars a lane lets through an hour of green"
+  group: Depots and streets
+  unit: cars/h/lane
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 1700
+      central: 1900
+      high: 2000
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM base saturation flow is 1,900 cars an hour per lane in a city of 250,000 people or more and 1,750 in smaller ones; narrow lanes, slopes and parking lower it. Capacity at lights is this times the share of the time with green."
+
+- key: road.junction_left_turn_factor
+  label: "Junction report: share of the saturation flow left by a lane turning left"
+  group: Depots and streets
+  unit: factor
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 0.9
+      central: 0.95
+      high: 1.0
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM saturation flow adjustment for a protected left turn: 0.95 for a lane of left turns alone. A turn that gives way to oncoming traffic loses more; the report counts it at this factor."
+
+- key: road.junction_right_turn_factor
+  label: "Junction report: share of the saturation flow left by a lane turning right"
+  group: Depots and streets
+  unit: factor
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 0.75
+      central: 0.85
+      high: 0.95
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM saturation flow adjustment for a right turn: 0.85 for a lane of right turns alone, lower where many people cross. Shared lanes get the capacity of their mix of turns."
+
+- key: road.junction_lost_time_s
+  label: "Junction report: green time lost each time a light turns green"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 3.0
+      central: 4.0
+      high: 5.0
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM: about 2 s lost as the first cars start and 2 s of the yellow not used, 4 s per phase. Effective green is the green and yellow measured in the run less this each time it turns green."
+
+- key: road.junction_bus_pce
+  label: "Junction report: cars one bus or tram counts as"
+  group: Depots and streets
+  unit: factor
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 1.5
+      central: 2.0
+      high: 2.5
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM counts a heavy vehicle as 2 passenger cars (1 plus its 1.0 adjustment) for capacity; long articulated buses take more room. Volumes and v/c count each street line vehicle at this value."
+
+- key: road.junction_allway_headway_s
+  label: "Junction report: time between two cars leaving an all-way stop from one lane"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 3.5
+      central: 4.0
+      high: 5.0
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM all-way stops: departure headways of about 4 s when every approach is busy, 3.2 s with no conflicting traffic. The report takes one car per this time per lane, a simplification of chapter 21."
+
 - key: road.conflict_ttc_s
   label: "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict"
   group: Depots and streets

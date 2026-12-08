@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Attente prévue d’un bus à un stop toutes directions",
     "street.junction_wait_zebra_s": "Temps qu’un bus perd en ralentissant devant un passage piéton où les piétons sont prioritaires",
     "street.zebra_person_hold_s": "Durée pendant laquelle une personne sur un passage piéton retient un bus",
-    "street.mixed_traffic_signal_share": "Part du retard dans la circulation d’un axe principal due à l’attente aux feux"
+    "street.mixed_traffic_signal_share": "Part du retard dans la circulation d’un axe principal due à l’attente aux feux",
+    "road.junction_saturation_pcphpl": "Rapport des carrefours : voitures qu'une voie écoule par heure de vert",
+    "road.junction_left_turn_factor": "Rapport des carrefours : part du débit de saturation d'une voie de tourne-à-gauche",
+    "road.junction_right_turn_factor": "Rapport des carrefours : part du débit de saturation d'une voie de tourne-à-droite",
+    "road.junction_lost_time_s": "Rapport des carrefours : temps de vert perdu à chaque passage au vert",
+    "road.junction_bus_pce": "Rapport des carrefours : équivalent en voitures d'un bus ou d'un tram",
+    "road.junction_allway_headway_s": "Rapport des carrefours : intervalle entre deux voitures quittant un arrêt toutes directions par une voie"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

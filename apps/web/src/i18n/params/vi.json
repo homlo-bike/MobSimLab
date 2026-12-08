@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Thời gian chờ dự kiến của xe buýt ở nút giao dừng mọi hướng",
     "street.junction_wait_zebra_s": "Thời gian xe buýt mất khi giảm tốc trước vạch qua đường nơi người đi bộ được ưu tiên",
     "street.zebra_person_hold_s": "Một người trên vạch qua đường giữ xe buýt lại bao lâu",
-    "street.mixed_traffic_signal_share": "Phần trễ trong dòng xe của đường chính là chờ đèn tín hiệu"
+    "street.mixed_traffic_signal_share": "Phần trễ trong dòng xe của đường chính là chờ đèn tín hiệu",
+    "road.junction_saturation_pcphpl": "Báo cáo nút giao: số ô tô một làn cho qua trong một giờ đèn xanh",
+    "road.junction_left_turn_factor": "Báo cáo nút giao: tỷ lệ lưu lượng bão hòa của làn rẽ trái",
+    "road.junction_right_turn_factor": "Báo cáo nút giao: tỷ lệ lưu lượng bão hòa của làn rẽ phải",
+    "road.junction_lost_time_s": "Báo cáo nút giao: thời gian xanh mất mỗi lần đèn chuyển xanh",
+    "road.junction_bus_pce": "Báo cáo nút giao: số ô tô tương đương một xe buýt hoặc tàu điện",
+    "road.junction_allway_headway_s": "Báo cáo nút giao: khoảng cách giữa hai ô tô rời một làn tại nút dừng mọi hướng"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

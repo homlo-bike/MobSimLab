@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Ukulinda okulindelekile kwebhasi empambanweni yokuma kuzo zonke izinhlangothi",
     "street.junction_wait_zebra_s": "Isikhathi ibhasi elisilahlekelwayo lapho lehlisa ijubane endaweni yokuwela lapho abahamba ngezinyawo beqala khona",
     "street.zebra_person_hold_s": "Umuntu oyedwa endaweni yokuwela ulibamba isikhathi esingakanani ibhasi",
-    "street.mixed_traffic_signal_share": "Ingxenye yokubambezeleka ethrafikini yomgwaqo omkhulu okungukulinda emarobhothini"
+    "street.mixed_traffic_signal_share": "Ingxenye yokubambezeleka ethrafikini yomgwaqo omkhulu okungukulinda emarobhothini",
+    "road.junction_saturation_pcphpl": "Umbiko wezimpambano: izimoto umzila owodwa ozidlulisa ngehora eliluhlaza",
+    "road.junction_left_turn_factor": "Umbiko wezimpambano: ingxenye yokugeleza okugcwele komzila wokujikela kwesobunxele",
+    "road.junction_right_turn_factor": "Umbiko wezimpambano: ingxenye yokugeleza okugcwele komzila wokujikela kwesokudla",
+    "road.junction_lost_time_s": "Umbiko wezimpambano: isikhathi esiluhlaza esilahlekayo njalo uma irobhothi liba luhlaza",
+    "road.junction_bus_pce": "Umbiko wezimpambano: izimoto ibhasi noma ithilamu elilodwa elilingana nazo",
+    "road.junction_allway_headway_s": "Umbiko wezimpambano: isikhathi phakathi kwezimoto ezimbili eziphuma emzileni owodwa empambanweni yokuma nxazonke"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Ìdúró tí a retí fún bọ́ọ̀sì ní oríta ìdúró gbogbo ẹ̀gbẹ́",
     "street.junction_wait_zebra_s": "Àkókò tí bọ́ọ̀sì ń pàdánù nígbà tó ń dín eré kù fún ibi ìsọdá zebra tí àwọn arìnrìn-àjò ti ń ṣáájú",
     "street.zebra_person_hold_s": "Bí ẹnì kan lórí ibi ìsọdá zebra ṣe ń dá bọ́ọ̀sì dúró pẹ́ tó",
-    "street.mixed_traffic_signal_share": "Ìpín ìdádúró nínú ìrìnnà òpópónà ńlá tó jẹ́ ìdúró ní iná"
+    "street.mixed_traffic_signal_share": "Ìpín ìdádúró nínú ìrìnnà òpópónà ńlá tó jẹ́ ìdúró ní iná",
+    "road.junction_saturation_pcphpl": "Ìròyìn oríta: ọkọ̀ tí ọ̀nà kan ń jẹ́ kí ó kọjá ní wákàtí ewé kan",
+    "road.junction_left_turn_factor": "Ìròyìn oríta: ìpín ìṣàn kíkún ti ọ̀nà yíyí sí òsì",
+    "road.junction_right_turn_factor": "Ìròyìn oríta: ìpín ìṣàn kíkún ti ọ̀nà yíyí sí ọ̀tún",
+    "road.junction_lost_time_s": "Ìròyìn oríta: àkókò ewé tí ó sọnù ní gbogbo ìgbà tí iná bá di ewé",
+    "road.junction_bus_pce": "Ìròyìn oríta: iye ọkọ̀ ayọ́kẹ́lẹ́ tí bọ́ọ̀sì tàbí tram kan dọ́gba sí",
+    "road.junction_allway_headway_s": "Ìròyìn oríta: àkókò láàrin ọkọ̀ méjì tí ń kúrò ní ọ̀nà kan ní oríta ìdúró gbogbo ẹ̀gbẹ́"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

@@ -1252,6 +1252,12 @@
     "47d931eb": "TCQSM bab 6: naik lewat pintu depan sambil membayar pengemudi atau memvalidasi tiket memakan sekitar 3–4,5 s per penumpang, tergantung cara membayar. Simulasi jalan memakainya untuk jalur jalan yang memungut tarif di dalam kendaraan.",
     "6be53286": "Satu kecepatan di setiap jalan yang terbuka untuk mobil, termasuk persimpangan dan lalu lintas: sekitar 20 km/jam di pusat kota yang ramai, 30 km/jam di jalan perkotaan, 45 km/jam di jalan utama keluar kota.",
     "b17a559e": "Mencari tempat, parkir, dan berjalan ke peron: beberapa menit di parkiran kecil di samping stasiun, sepuluh menit atau lebih di parkiran besar.",
-    "97771411": "Sebagian besar pengguna park and ride menyetir beberapa kilometer hingga sekitar 10 km ke stasiun; sedikit yang menyetir lebih jauh bila stasiun yang lebih dekat punya parkir."
+    "97771411": "Sebagian besar pengguna park and ride menyetir beberapa kilometer hingga sekitar 10 km ke stasiun; sedikit yang menyetir lebih jauh bila stasiun yang lebih dekat punya parkir.",
+    "d8ad0b09": "Arus jenuh dasar HCM: 1.900 mobil per jam per lajur di kota berpenduduk 250.000 atau lebih dan 1.750 di kota lebih kecil; lajur sempit, tanjakan, dan parkir menurunkannya. Kapasitas di lampu lalu lintas adalah nilai ini dikali porsi waktu hijau.",
+    "8daa0a8f": "Penyesuaian arus jenuh HCM untuk belok kiri terlindung: 0,95 untuk lajur khusus belok kiri. Belokan yang memberi jalan pada arus berlawanan kehilangan lebih banyak; laporan menghitungnya dengan faktor ini.",
+    "b3d7f23f": "Penyesuaian arus jenuh HCM untuk belok kanan: 0,85 untuk lajur khusus belok kanan, lebih rendah di tempat banyak pejalan kaki menyeberang. Lajur bersama mendapat kapasitas campuran gerakannya.",
+    "740800b9": "HCM: sekitar 2 dtk hilang saat mobil pertama berangkat dan 2 dtk kuning tidak terpakai, 4 dtk per fase. Hijau efektif adalah hijau dan kuning yang diukur dalam simulasi dikurangi nilai ini setiap kali menjadi hijau.",
+    "02bc3802": "HCM menghitung kendaraan berat sebagai 2 mobil (1 ditambah penyesuaian 1,0) untuk kapasitas; bus gandeng panjang memakan lebih banyak ruang. Volume dan v/c menghitung setiap kendaraan trayek dengan nilai ini.",
+    "a9ad6629": "HCM berhenti semua arah: selang keberangkatan sekitar 4 dtk saat semua kaki simpang ramai, 3,2 dtk tanpa arus konflik. Laporan mengambil satu mobil per waktu ini per lajur, penyederhanaan bab 21."
   }
 }

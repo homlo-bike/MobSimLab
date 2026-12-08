@@ -1252,6 +1252,12 @@
     "47d931eb": "TCQSM, chapitre 6 : monter par la porte avant en payant le conducteur ou en validant un titre prend environ 3–4,5 s par voyageur, selon le moyen de paiement. La simulation routière l'utilise pour les lignes de rue où l'on paie à bord.",
     "6be53286": "Une seule vitesse sur toute rue ouverte aux voitures, carrefours et trafic compris : environ 20 km/h dans un centre-ville animé, 30 km/h en rue urbaine, 45 km/h sur les grands axes sortant de la ville.",
     "b17a559e": "Trouver une place, se garer et marcher jusqu’au quai : quelques minutes dans un petit parking à côté de la gare, dix ou plus dans un grand.",
-    "97771411": "La plupart des usagers des parcs relais roulent de quelques kilomètres à environ 10 km jusqu’à la gare ; peu vont plus loin quand une gare plus proche a un parking."
+    "97771411": "La plupart des usagers des parcs relais roulent de quelques kilomètres à environ 10 km jusqu’à la gare ; peu vont plus loin quand une gare plus proche a un parking.",
+    "d8ad0b09": "Débit de saturation de base du HCM : 1 900 voitures par heure et par voie dans une ville de 250 000 habitants ou plus, 1 750 dans les plus petites ; voies étroites, pentes et stationnement le réduisent. La capacité aux feux est ce débit multiplié par la part du temps au vert.",
+    "8daa0a8f": "Ajustement HCM du débit de saturation pour un tourne-à-gauche protégé : 0,95 pour une voie réservée au tourne-à-gauche. Un mouvement qui cède le passage au trafic opposé perd davantage ; le rapport le compte à ce facteur.",
+    "b3d7f23f": "Ajustement HCM du débit de saturation pour un tourne-à-droite : 0,85 pour une voie réservée, moins là où beaucoup de piétons traversent. Les voies partagées reçoivent la capacité de leur mélange de mouvements.",
+    "740800b9": "HCM : environ 2 s perdues au démarrage des premières voitures et 2 s de jaune non utilisées, 4 s par phase. Le vert effectif est le vert et le jaune mesurés dans la simulation moins cette valeur à chaque passage au vert.",
+    "02bc3802": "Le HCM compte un véhicule lourd comme 2 voitures (1 plus son ajustement de 1,0) pour la capacité ; les bus articulés longs prennent plus de place. Les débits et le v/c comptent chaque véhicule de ligne à cette valeur.",
+    "a9ad6629": "HCM, arrêts toutes directions : intervalles de départ d'environ 4 s quand toutes les approches sont chargées, 3,2 s sans trafic en conflit. Le rapport prend une voiture par cet intervalle et par voie, une simplification du chapitre 21."
   }
 }

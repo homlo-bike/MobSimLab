@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Espera prevista de um autocarro num stop em todas as direções",
     "street.junction_wait_zebra_s": "Tempo que um autocarro perde a abrandar diante de uma passadeira onde os peões têm prioridade",
     "street.zebra_person_hold_s": "Quanto tempo uma pessoa numa passadeira retém um autocarro",
-    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos"
+    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos",
+    "road.junction_saturation_pcphpl": "Relatório de cruzamentos: carros que uma faixa deixa passar por hora de verde",
+    "road.junction_left_turn_factor": "Relatório de cruzamentos: fração do fluxo de saturação de uma faixa de conversão à esquerda",
+    "road.junction_right_turn_factor": "Relatório de cruzamentos: fração do fluxo de saturação de uma faixa de conversão à direita",
+    "road.junction_lost_time_s": "Relatório de cruzamentos: tempo de verde perdido cada vez que o sinal abre",
+    "road.junction_bus_pce": "Relatório de cruzamentos: carros equivalentes a um ônibus ou bonde",
+    "road.junction_allway_headway_s": "Relatório de cruzamentos: intervalo entre dois carros saindo de uma parada obrigatória em todas as direções por uma faixa"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

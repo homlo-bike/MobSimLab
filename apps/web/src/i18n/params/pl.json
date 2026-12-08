@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Oczekiwany czas oczekiwania autobusu na skrzyżowaniu ze stopem ze wszystkich kierunków",
     "street.junction_wait_zebra_s": "Czas, który autobus traci, zwalniając przed przejściem dla pieszych z pierwszeństwem pieszych",
     "street.zebra_person_hold_s": "Jak długo jedna osoba na przejściu dla pieszych zatrzymuje autobus",
-    "street.mixed_traffic_signal_share": "Część opóźnienia w ruchu na drodze głównej, która jest czekaniem na sygnalizacji"
+    "street.mixed_traffic_signal_share": "Część opóźnienia w ruchu na drodze głównej, która jest czekaniem na sygnalizacji",
+    "road.junction_saturation_pcphpl": "Raport skrzyżowań: samochody, które pas przepuszcza na godzinę zielonego",
+    "road.junction_left_turn_factor": "Raport skrzyżowań: część natężenia nasycenia pasa do skrętu w lewo",
+    "road.junction_right_turn_factor": "Raport skrzyżowań: część natężenia nasycenia pasa do skrętu w prawo",
+    "road.junction_lost_time_s": "Raport skrzyżowań: czas zielonego tracony przy każdym zapaleniu zielonego",
+    "road.junction_bus_pce": "Raport skrzyżowań: ile samochodów liczy autobus lub tramwaj",
+    "road.junction_allway_headway_s": "Raport skrzyżowań: odstęp między dwoma samochodami odjeżdżającymi z jednego pasa skrzyżowania ze stopem na wszystkich wlotach"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

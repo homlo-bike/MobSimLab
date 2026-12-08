@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Espera prevista de un autobús en un stop en todas direcciones",
     "street.junction_wait_zebra_s": "Tiempo que pierde un autobús al frenar ante un paso de cebra donde los peatones tienen prioridad",
     "street.zebra_person_hold_s": "Cuánto tiempo retiene a un autobús una persona en un paso de cebra",
-    "street.mixed_traffic_signal_share": "Parte del retraso en el tráfico de una vía principal que es espera en semáforos"
+    "street.mixed_traffic_signal_share": "Parte del retraso en el tráfico de una vía principal que es espera en semáforos",
+    "road.junction_saturation_pcphpl": "Informe de intersecciones: coches que un carril deja pasar por hora de verde",
+    "road.junction_left_turn_factor": "Informe de intersecciones: fracción del flujo de saturación de un carril de giro a la izquierda",
+    "road.junction_right_turn_factor": "Informe de intersecciones: fracción del flujo de saturación de un carril de giro a la derecha",
+    "road.junction_lost_time_s": "Informe de intersecciones: tiempo de verde perdido cada vez que un semáforo pasa a verde",
+    "road.junction_bus_pce": "Informe de intersecciones: coches equivalentes a un autobús o tranvía",
+    "road.junction_allway_headway_s": "Informe de intersecciones: intervalo entre dos coches que salen de un pare en todos los sentidos desde un carril"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

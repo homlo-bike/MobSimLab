@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "አውቶቡስ ከሁሉም አቅጣጫ ቁም ባለበት መገናኛ የሚጠበቀው የመቆያ ጊዜ",
     "street.junction_wait_zebra_s": "እግረኞች ቅድሚያ ባላቸው መሻገሪያ ፊት ፍጥነት ሲቀንስ አውቶቡስ የሚያጣው ጊዜ",
     "street.zebra_person_hold_s": "በመሻገሪያ ላይ ያለ አንድ ሰው አውቶቡስን ለምን ያህል ጊዜ ያቆማል",
-    "street.mixed_traffic_signal_share": "በዋና መንገድ ትራፊክ ውስጥ ካለው መዘግየት በመብራት ላይ መጠበቅ የሆነው ድርሻ"
+    "street.mixed_traffic_signal_share": "በዋና መንገድ ትራፊክ ውስጥ ካለው መዘግየት በመብራት ላይ መጠበቅ የሆነው ድርሻ",
+    "road.junction_saturation_pcphpl": "የመገናኛ ሪፖርት፦ አንድ መስመር በአንድ ሰዓት አረንጓዴ የሚያሳልፋቸው መኪኖች",
+    "road.junction_left_turn_factor": "የመገናኛ ሪፖርት፦ የግራ መታጠፊያ መስመር የሙሌት ፍሰት ድርሻ",
+    "road.junction_right_turn_factor": "የመገናኛ ሪፖርት፦ የቀኝ መታጠፊያ መስመር የሙሌት ፍሰት ድርሻ",
+    "road.junction_lost_time_s": "የመገናኛ ሪፖርት፦ መብራቱ አረንጓዴ በሆነ ቁጥር የሚጠፋ የአረንጓዴ ጊዜ",
+    "road.junction_bus_pce": "የመገናኛ ሪፖርት፦ አንድ አውቶቡስ ወይም ትራም ስንት መኪኖችን ይተካል",
+    "road.junction_allway_headway_s": "የመገናኛ ሪፖርት፦ በሁሉም አቅጣጫ ማቆሚያ መገናኛ ከአንድ መስመር በሚወጡ ሁለት መኪኖች መካከል ያለው ጊዜ"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

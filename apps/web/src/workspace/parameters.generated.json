@@ -5967,6 +5967,90 @@
    }
   },
   {
+   "id": "road.junction_saturation_pcphpl",
+   "label": "Junction report: cars a lane lets through an hour of green",
+   "group": "Depots and streets",
+   "unit": "cars/h/lane",
+   "kind": "number",
+   "values": {
+    "*": [
+     1700,
+     1900,
+     2000
+    ]
+   }
+  },
+  {
+   "id": "road.junction_left_turn_factor",
+   "label": "Junction report: share of the saturation flow left by a lane turning left",
+   "group": "Depots and streets",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.9,
+     0.95,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "road.junction_right_turn_factor",
+   "label": "Junction report: share of the saturation flow left by a lane turning right",
+   "group": "Depots and streets",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.75,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  {
+   "id": "road.junction_lost_time_s",
+   "label": "Junction report: green time lost each time a light turns green",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3.0,
+     4.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "road.junction_bus_pce",
+   "label": "Junction report: cars one bus or tram counts as",
+   "group": "Depots and streets",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     2.0,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "road.junction_allway_headway_s",
+   "label": "Junction report: time between two cars leaving an all-way stop from one lane",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3.5,
+     4.0,
+     5.0
+    ]
+   }
+  },
+  {
    "id": "road.conflict_ttc_s",
    "label": "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict",
    "group": "Depots and streets",

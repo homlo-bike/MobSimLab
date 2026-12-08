@@ -1252,6 +1252,12 @@
     "47d931eb": "TCQSM, rozdział 6: wsiadanie przednimi drzwiami z płaceniem kierowcy lub kasowaniem biletu trwa ok. 3–4,5 s na pasażera, zależnie od sposobu płatności. Symulacja drogowa używa tej wartości dla linii ulicznych z opłatą w pojeździe.",
     "6be53286": "Jedna prędkość na każdej ulicy dostępnej dla samochodów, z uwzględnieniem skrzyżowań i ruchu: około 20 km/h w zatłoczonym centrum, 30 km/h na ulicach miejskich, 45 km/h na głównych drogach wylotowych.",
     "b17a559e": "Szukanie miejsca, parkowanie i dojście na peron: kilka minut na małym parkingu przy stacji, dziesięć lub więcej na dużym.",
-    "97771411": "Większość użytkowników parkingów parkuj i jedź dojeżdża do stacji od kilku kilometrów do około 10 km; niewielu jedzie dalej, gdy bliższa stacja ma parking."
+    "97771411": "Większość użytkowników parkingów parkuj i jedź dojeżdża do stacji od kilku kilometrów do około 10 km; niewielu jedzie dalej, gdy bliższa stacja ma parking.",
+    "d8ad0b09": "Bazowe natężenie nasycenia wg HCM: 1900 samochodów na godzinę na pas w miastach od 250 000 mieszkańców i 1750 w mniejszych; wąskie pasy, pochylenia i parkowanie je obniżają. Przepustowość na sygnalizacji to ta wartość razy udział czasu zielonego.",
+    "8daa0a8f": "Korekta HCM natężenia nasycenia dla chronionego skrętu w lewo: 0,95 dla pasa tylko do skrętu w lewo. Skręt ustępujący pierwszeństwa ruchowi z naprzeciwka traci więcej; raport liczy go z tym współczynnikiem.",
+    "b3d7f23f": "Korekta HCM natężenia nasycenia dla skrętu w prawo: 0,85 dla pasa tylko do skrętu w prawo, mniej tam, gdzie przechodzi wielu pieszych. Pasy wspólne dostają przepustowość swojej mieszanki relacji.",
+    "740800b9": "HCM: około 2 s straty przy ruszaniu pierwszych samochodów i 2 s niewykorzystanego żółtego, 4 s na fazę. Efektywne zielone to zmierzone w symulacji zielone i żółte minus ta wartość przy każdym zapaleniu zielonego.",
+    "02bc3802": "HCM liczy pojazd ciężki jako 2 samochody (1 plus korekta 1,0) dla przepustowości; długie autobusy przegubowe zajmują więcej. Natężenia i v/c liczą każdy pojazd linii z tą wartością.",
+    "a9ad6629": "HCM, stop na wszystkich wlotach: odstępy odjazdów około 4 s przy obciążonych wszystkich wlotach, 3,2 s bez ruchu kolizyjnego. Raport przyjmuje jeden samochód na ten czas na pas, uproszczenie rozdziału 21."
   }
 }

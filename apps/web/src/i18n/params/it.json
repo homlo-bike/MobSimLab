@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Attesa prevista di un autobus a uno stop in tutte le direzioni",
     "street.junction_wait_zebra_s": "Tempo che un autobus perde rallentando davanti a un attraversamento pedonale dove i pedoni hanno la precedenza",
     "street.zebra_person_hold_s": "Per quanto tempo una persona sulle strisce trattiene un autobus",
-    "street.mixed_traffic_signal_share": "Quota del ritardo nel traffico di una strada principale dovuta all’attesa ai semafori"
+    "street.mixed_traffic_signal_share": "Quota del ritardo nel traffico di una strada principale dovuta all’attesa ai semafori",
+    "road.junction_saturation_pcphpl": "Rapporto incroci: auto che una corsia lascia passare per ora di verde",
+    "road.junction_left_turn_factor": "Rapporto incroci: quota del flusso di saturazione di una corsia di svolta a sinistra",
+    "road.junction_right_turn_factor": "Rapporto incroci: quota del flusso di saturazione di una corsia di svolta a destra",
+    "road.junction_lost_time_s": "Rapporto incroci: verde perso a ogni accensione del verde",
+    "road.junction_bus_pce": "Rapporto incroci: auto equivalenti a un autobus o tram",
+    "road.junction_allway_headway_s": "Rapporto incroci: intervallo tra due auto che lasciano uno stop in tutte le direzioni da una corsia"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",

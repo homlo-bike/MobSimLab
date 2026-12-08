@@ -1252,6 +1252,12 @@
     "47d931eb": "TCQSM, capítulo 6: subir por la puerta delantera pagando al conductor o validando un billete lleva unos 3–4,5 s por pasajero, según el medio de pago. La simulación vial lo usa para las líneas de calle que cobran a bordo.",
     "6be53286": "Una velocidad en cada calle abierta a los coches, con cruces y tráfico incluidos: unos 20 km/h en un centro urbano concurrido, 30 km/h en calles urbanas y 45 km/h en carreteras principales hacia fuera de la ciudad.",
     "b17a559e": "Buscar sitio, aparcar y caminar hasta el andén: unos minutos en un aparcamiento pequeño junto a la estación, diez o más en uno grande.",
-    "97771411": "La mayoría de los usuarios de aparcamientos disuasorios conducen de unos pocos kilómetros a unos 10 km hasta la estación; pocos conducen más lejos cuando una estación más cercana tiene aparcamiento."
+    "97771411": "La mayoría de los usuarios de aparcamientos disuasorios conducen de unos pocos kilómetros a unos 10 km hasta la estación; pocos conducen más lejos cuando una estación más cercana tiene aparcamiento.",
+    "d8ad0b09": "Flujo de saturación base del HCM: 1.900 coches por hora y carril en ciudades de 250.000 habitantes o más y 1.750 en las menores; carriles estrechos, pendientes y estacionamiento lo reducen. La capacidad en semáforos es este valor por la fracción de tiempo en verde.",
+    "8daa0a8f": "Ajuste del HCM del flujo de saturación para un giro a la izquierda protegido: 0,95 para un carril exclusivo. Un giro que cede el paso al tráfico opuesto pierde más; el informe lo cuenta con este factor.",
+    "b3d7f23f": "Ajuste del HCM del flujo de saturación para un giro a la derecha: 0,85 para un carril exclusivo, menos donde cruzan muchos peatones. Los carriles compartidos reciben la capacidad de su mezcla de giros.",
+    "740800b9": "HCM: unos 2 s perdidos al arrancar los primeros coches y 2 s de ámbar no usados, 4 s por fase. El verde efectivo es el verde y ámbar medidos en la simulación menos este valor cada vez que pasa a verde.",
+    "02bc3802": "El HCM cuenta un vehículo pesado como 2 coches (1 más su ajuste de 1,0) para la capacidad; los autobuses articulados largos ocupan más. Los volúmenes y la v/c cuentan cada vehículo de línea con este valor.",
+    "a9ad6629": "HCM, pare en todos los sentidos: intervalos de salida de unos 4 s cuando todos los accesos están cargados y 3,2 s sin tráfico en conflicto. El informe toma un coche por este intervalo y carril, una simplificación del capítulo 21."
   }
 }

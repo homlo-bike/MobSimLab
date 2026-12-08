@@ -1252,6 +1252,12 @@
     "47d931eb": "TCQSM, capítulo 6: embarcar pela porta da frente pagando ao motorista ou validando um bilhete leva cerca de 3–4,5 s por passageiro, conforme o meio de pagamento. A simulação rodoviária usa-o nas linhas de rua com pagamento a bordo.",
     "6be53286": "Uma velocidade em cada rua aberta a carros, com cruzamentos e trânsito incluídos: cerca de 20 km/h num centro urbano movimentado, 30 km/h em ruas urbanas, 45 km/h em vias principais saindo da cidade.",
     "b17a559e": "Achar uma vaga, estacionar e caminhar até a plataforma: alguns minutos num estacionamento pequeno ao lado da estação, dez ou mais num grande.",
-    "97771411": "A maioria dos usuários de estacionamentos de integração dirige de alguns quilômetros a cerca de 10 km até a estação; poucos vão mais longe quando uma estação mais próxima tem estacionamento."
+    "97771411": "A maioria dos usuários de estacionamentos de integração dirige de alguns quilômetros a cerca de 10 km até a estação; poucos vão mais longe quando uma estação mais próxima tem estacionamento.",
+    "d8ad0b09": "Fluxo de saturação base do HCM: 1.900 carros por hora por faixa em cidades com 250.000 habitantes ou mais e 1.750 nas menores; faixas estreitas, rampas e estacionamento o reduzem. A capacidade nos semáforos é este valor vezes a fração do tempo em verde.",
+    "8daa0a8f": "Ajuste do HCM do fluxo de saturação para conversão à esquerda protegida: 0,95 para uma faixa exclusiva. Uma conversão que dá preferência ao tráfego oposto perde mais; o relatório a conta com este fator.",
+    "b3d7f23f": "Ajuste do HCM do fluxo de saturação para conversão à direita: 0,85 para uma faixa exclusiva, menos onde muitos pedestres atravessam. Faixas compartilhadas recebem a capacidade da sua mistura de movimentos.",
+    "740800b9": "HCM: cerca de 2 s perdidos na partida dos primeiros carros e 2 s de amarelo não usados, 4 s por fase. O verde efetivo é o verde e o amarelo medidos na simulação menos este valor cada vez que o sinal abre.",
+    "02bc3802": "O HCM conta um veículo pesado como 2 carros (1 mais o ajuste de 1,0) para a capacidade; ônibus articulados longos ocupam mais. Volumes e v/c contam cada veículo de linha com este valor.",
+    "a9ad6629": "HCM, parada obrigatória em todas as direções: intervalos de saída de cerca de 4 s com todas as aproximações carregadas, 3,2 s sem tráfego em conflito. O relatório considera um carro por este intervalo e faixa, uma simplificação do capítulo 21."
   }
 }

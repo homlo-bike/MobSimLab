@@ -1252,6 +1252,12 @@
     "47d931eb": "TCQSM chương 6: lên bằng cửa trước trong khi trả tiền cho tài xế hoặc xác nhận vé mất khoảng 3–4,5 s mỗi hành khách, tùy cách trả tiền. Mô phỏng đường bộ dùng giá trị này cho các tuyến đường phố thu vé trên xe.",
     "6be53286": "Một tốc độ trên mọi đường cho ô tô đi, đã tính nút giao và giao thông: khoảng 20 km/h ở trung tâm đông đúc, 30 km/h trên đường đô thị, 45 km/h trên đường chính ra khỏi thành phố.",
     "b17a559e": "Tìm chỗ, đỗ xe và đi bộ đến sân ga: vài phút ở bãi nhỏ cạnh ga, mười phút trở lên ở bãi lớn.",
-    "97771411": "Phần lớn người dùng gửi xe và đi tiếp lái xe từ vài km đến khoảng 10 km tới ga; ít người đi xa hơn khi ga gần hơn có chỗ đỗ."
+    "97771411": "Phần lớn người dùng gửi xe và đi tiếp lái xe từ vài km đến khoảng 10 km tới ga; ít người đi xa hơn khi ga gần hơn có chỗ đỗ.",
+    "d8ad0b09": "Lưu lượng bão hòa cơ bản theo HCM: 1.900 ô tô mỗi giờ mỗi làn ở thành phố từ 250.000 dân và 1.750 ở thành phố nhỏ hơn; làn hẹp, dốc và đỗ xe làm giảm nó. Năng lực tại đèn tín hiệu là giá trị này nhân tỷ lệ thời gian xanh.",
+    "8daa0a8f": "Hiệu chỉnh HCM cho rẽ trái được bảo vệ: 0,95 cho làn chỉ rẽ trái. Lượt rẽ phải nhường dòng ngược chiều mất nhiều hơn; báo cáo tính nó với hệ số này.",
+    "b3d7f23f": "Hiệu chỉnh HCM cho rẽ phải: 0,85 cho làn chỉ rẽ phải, thấp hơn nơi nhiều người đi bộ qua đường. Làn dùng chung nhận năng lực theo tổ hợp hướng đi của nó.",
+    "740800b9": "HCM: khoảng 2 giây mất khi các xe đầu khởi hành và 2 giây vàng không dùng, 4 giây mỗi pha. Xanh hiệu dụng là xanh và vàng đo trong mô phỏng trừ giá trị này mỗi lần chuyển xanh.",
+    "02bc3802": "HCM tính một xe nặng bằng 2 ô tô (1 cộng hiệu chỉnh 1,0) cho năng lực; xe buýt nối toa dài chiếm nhiều chỗ hơn. Lưu lượng và v/c tính mỗi xe tuyến bằng giá trị này.",
+    "a9ad6629": "HCM dừng mọi hướng: khoảng cách xuất phát khoảng 4 giây khi mọi nhánh đều đông, 3,2 giây khi không có dòng xung đột. Báo cáo lấy một ô tô cho mỗi khoảng thời gian này trên mỗi làn, đơn giản hóa chương 21."
   }
 }

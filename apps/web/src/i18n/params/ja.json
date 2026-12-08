@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "全方向一時停止の交差点でのバスの予想待ち時間",
     "street.junction_wait_zebra_s": "歩行者優先の横断歩道の手前で減速してバスが失う時間",
     "street.zebra_person_hold_s": "横断歩道上の1人がバスを止める時間",
-    "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合"
+    "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合",
+    "road.junction_saturation_pcphpl": "交差点レポート：車線が青1時間あたりに通す乗用車台数",
+    "road.junction_left_turn_factor": "交差点レポート：左折車線の飽和交通流率の割合",
+    "road.junction_right_turn_factor": "交差点レポート：右折車線の飽和交通流率の割合",
+    "road.junction_lost_time_s": "交差点レポート：青になるたびに失われる青時間",
+    "road.junction_bus_pce": "交差点レポート：バスまたは路面電車1台の乗用車換算",
+    "road.junction_allway_headway_s": "交差点レポート：全方向一時停止交差点で1車線から出る2台の間隔"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

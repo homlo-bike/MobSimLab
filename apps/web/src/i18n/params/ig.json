@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Nchere a tụrụ anya nke bọs n'nkwụsị ebe a na-akwụsị n'akụkụ niile",
     "street.junction_wait_zebra_s": "Oge bọs na-efunahụ mgbe ọ na-ebelata ọsọ n'ihu ebe ngafe zebra ebe ndị na-eji ụkwụ na-ebu ụzọ",
     "street.zebra_person_hold_s": "Ogologo oge otu onye nọ n'ebe ngafe zebra na-ejide bọs",
-    "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ"
+    "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ",
+    "road.junction_saturation_pcphpl": "Akụkọ nkwụsị ụzọ: ụgbọ ala otu ụzọ na-ahapụ n'otu awa nke akwụkwọ ndụ",
+    "road.junction_left_turn_factor": "Akụkọ nkwụsị ụzọ: òkè nke ọsọ njupụta nke ụzọ ntụgharị aka ekpe",
+    "road.junction_right_turn_factor": "Akụkọ nkwụsị ụzọ: òkè nke ọsọ njupụta nke ụzọ ntụgharị aka nri",
+    "road.junction_lost_time_s": "Akụkọ nkwụsị ụzọ: oge akwụkwọ ndụ furu efu oge ọ bụla ọkụ gbanwere akwụkwọ ndụ",
+    "road.junction_bus_pce": "Akụkọ nkwụsị ụzọ: ụgbọ ala ole ka otu bọs ma ọ bụ tram ruru",
+    "road.junction_allway_headway_s": "Akụkọ nkwụsị ụzọ: oge n'etiti ụgbọ ala abụọ na-ahapụ otu ụzọ na nkwụsị n'akụkụ niile"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

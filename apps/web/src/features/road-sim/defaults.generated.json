@@ -435,6 +435,192 @@
     ]
    }
   },
+  "road.junction_saturation_pcphpl": {
+   "label": "Junction report: cars a lane lets through an hour of green",
+   "unit": "cars/h/lane",
+   "values": {
+    "*": [
+     1700,
+     1900,
+     2000
+    ],
+    "bus": [
+     1700,
+     1900,
+     2000
+    ],
+    "brt": [
+     1700,
+     1900,
+     2000
+    ],
+    "trolleybus": [
+     1700,
+     1900,
+     2000
+    ],
+    "intercity_bus": [
+     1700,
+     1900,
+     2000
+    ]
+   }
+  },
+  "road.junction_left_turn_factor": {
+   "label": "Junction report: share of the saturation flow left by a lane turning left",
+   "unit": "factor",
+   "values": {
+    "*": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "bus": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "brt": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "trolleybus": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "intercity_bus": [
+     0.9,
+     0.95,
+     1.0
+    ]
+   }
+  },
+  "road.junction_right_turn_factor": {
+   "label": "Junction report: share of the saturation flow left by a lane turning right",
+   "unit": "factor",
+   "values": {
+    "*": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "bus": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "brt": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "trolleybus": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "intercity_bus": [
+     0.75,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  "road.junction_lost_time_s": {
+   "label": "Junction report: green time lost each time a light turns green",
+   "unit": "s",
+   "values": {
+    "*": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "bus": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "brt": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "trolleybus": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "intercity_bus": [
+     3.0,
+     4.0,
+     5.0
+    ]
+   }
+  },
+  "road.junction_bus_pce": {
+   "label": "Junction report: cars one bus or tram counts as",
+   "unit": "factor",
+   "values": {
+    "*": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "bus": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "brt": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "trolleybus": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "intercity_bus": [
+     1.5,
+     2.0,
+     2.5
+    ]
+   }
+  },
+  "road.junction_allway_headway_s": {
+   "label": "Junction report: time between two cars leaving an all-way stop from one lane",
+   "unit": "s",
+   "values": {
+    "*": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "bus": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "brt": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "trolleybus": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "intercity_bus": [
+     3.5,
+     4.0,
+     5.0
+    ]
+   }
+  },
   "road.conflict_ttc_s": {
    "label": "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict",
    "unit": "s",

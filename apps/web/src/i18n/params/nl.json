@@ -705,7 +705,13 @@
     "street.junction_wait_all_way_stop_s": "Verwachte wachttijd van een bus bij een alle-richtingen-stop",
     "street.junction_wait_zebra_s": "Tijd die een bus verliest door af te remmen voor een zebrapad waar voetgangers voorrang hebben",
     "street.zebra_person_hold_s": "Hoe lang één persoon op een zebrapad een bus ophoudt",
-    "street.mixed_traffic_signal_share": "Deel van de vertraging in het verkeer van een hoofdweg dat wachten bij verkeerslichten is"
+    "street.mixed_traffic_signal_share": "Deel van de vertraging in het verkeer van een hoofdweg dat wachten bij verkeerslichten is",
+    "road.junction_saturation_pcphpl": "Kruispuntrapport: auto's die een rijstrook per uur groen doorlaat",
+    "road.junction_left_turn_factor": "Kruispuntrapport: deel van de verzadigingsintensiteit bij een linksafstrook",
+    "road.junction_right_turn_factor": "Kruispuntrapport: deel van de verzadigingsintensiteit bij een rechtsafstrook",
+    "road.junction_lost_time_s": "Kruispuntrapport: groentijd verloren bij elke keer groen",
+    "road.junction_bus_pce": "Kruispuntrapport: aantal auto's waarvoor een bus of tram telt",
+    "road.junction_allway_headway_s": "Kruispuntrapport: tijd tussen twee auto's die een alzijdige stopkruising vanaf één rijstrook verlaten"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",
