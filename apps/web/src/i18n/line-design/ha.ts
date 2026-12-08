@@ -42,7 +42,7 @@ export const lineDesignHa = {
   "ld.step.search": "Ana nema: zagaye {done} cikin {of}…",
   "ld.results": "Zaɓuɓɓukan da aka tsara",
   "ld.summary":
-    "Tafiye-tafiye {trips} a cunkoson safe, hanyoyin takara {candidates}, an kwatanta hanyoyin sadarwa {evaluated}.",
+    "Tafiye-tafiye {trips} a rana, hanyoyin takara {candidates}, an kwatanta hanyoyin sadarwa {evaluated}.",
   "ld.noOptions":
     "Babu zaɓin da ya dace da iyakokin. Ɗaga iyakar motoci ko kuɗi, ko ba da damar tazara mafi tsayi.",
   "ld.reference": "Hanyoyin da aka riga aka zana",

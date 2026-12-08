@@ -14,7 +14,7 @@ from test_demand import Recorder, town  # noqa: E402
 
 from mobsim_worker.demand.inputs import InputError, parse_bundle  # noqa: E402
 from mobsim_worker.demand.model import run_demand  # noqa: E402
-from mobsim_worker.jobs.line_design import DemandRun, morning_trips, run_line_design_job  # noqa: E402
+from mobsim_worker.jobs.line_design import DemandRun, day_trips, run_line_design_job  # noqa: E402
 from mobsim_worker.linedesign.design import Settings, best_options, place_stops  # noqa: E402
 
 RUN_ID = "00000000-0000-4000-8000-000000000001"
@@ -63,6 +63,10 @@ def test_designs_options_within_the_fleet_limit(designed: tuple[str, dict[str, A
     assert outcome == "done"
     assert result["demand_run_id"] == RUN_ID
     assert result["candidates"] > 0
+    # Scored on the whole day: every period's trips count.
+    assert result["period"] == "day"
+    assert set(result["trips_by_period"]) == {"am", "md", "pm", "ev", "nt"}
+    assert result["trips"] == pytest.approx(sum(result["trips_by_period"].values()), abs=5)
     opts = result["options"]
     assert 1 <= len(opts) <= 3
     assert [o["rank"] for o in opts] == list(range(1, len(opts) + 1))
@@ -149,16 +153,18 @@ def test_refuses_bad_settings() -> None:
         Settings.of(settings(weights={"time": 0, "transfers": 0, "coverage": 0, "cost": 0}))
 
 
-def test_reads_the_morning_peak_in_the_bundle_order(demand_run: DemandRun) -> None:
+def test_reads_every_period_of_the_day_in_the_bundle_order(demand_run: DemandRun) -> None:
     assert demand_run.od is not None
     ids = parse_bundle(demand_run.network, {}).zones.ids
-    m = morning_trips(demand_run.od, ids)
-    back = morning_trips(demand_run.od, ids[::-1])
-    assert m.shape == (9, 9)
-    assert m.sum() > 0
-    assert np.allclose(back, m[::-1, ::-1])
+    day = day_trips(demand_run.od, ids)
+    back = day_trips(demand_run.od, ids[::-1])
+    assert list(day) == ["am", "md", "pm", "ev", "nt"]
+    for per, m in day.items():
+        assert m.shape == (9, 9)
+        assert np.allclose(back[per], m[::-1, ::-1])
+    assert day["am"].sum() > 0 and day["md"].sum() > 0
     with pytest.raises(ValueError, match="zones"):
-        morning_trips(demand_run.od, ids[:-1])
+        day_trips(demand_run.od, ids[:-1])
 
 
 def test_places_stops_at_the_spacing_and_at_zones() -> None:
@@ -180,3 +186,26 @@ def test_best_options_skip_headway_only_variants() -> None:
 
     ranked = [d({1: 0}, 0.1), d({1: 1}, 0.2), d({2: 0}, 0.3), d({}, 0.4)]
     assert [o.genes for o in best_options(ranked, 5)] == [{1: 0}, {2: 0}]
+
+
+def test_off_peak_periods_use_the_off_peak_headway(demand_run: DemandRun) -> None:
+    """A design scored on the middle of the day only takes longer journeys than on the morning peak only."""
+    from mobsim_worker.jobs.demand import street_tiles
+    from mobsim_worker.linedesign.design import Settings, evaluate, prepare
+
+    assert demand_run.od is not None
+    bundle = (
+        parse_bundle(demand_run.lines, demand_run.values, street_tiles(demand_run.network))
+        if demand_run.lines
+        else parse_bundle(demand_run.network, demand_run.values)
+    )
+    day = day_trips(demand_run.od, bundle.zones.ids)
+    s = Settings.of(settings())
+    am = prepare(bundle, {"am": day["am"]}, s, Recorder())
+    md = prepare(bundle, {"md": day["am"]}, s, Recorder())
+    assert am is not None and md is not None
+    genes = {0: 0}
+    t_am = evaluate(am, genes)
+    t_md = evaluate(md, genes)
+    assert t_md.journey_min >= t_am.journey_min
+    assert t_md.operating_cost == t_am.operating_cost

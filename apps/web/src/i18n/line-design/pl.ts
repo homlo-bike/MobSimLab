@@ -41,8 +41,7 @@ export const lineDesignPl = {
   "ld.step.reference": "Ocena już narysowanych linii…",
   "ld.step.search": "Szukanie: runda {done} z {of}…",
   "ld.results": "Zaprojektowane opcje",
-  "ld.summary":
-    "Podróże w porannym szczycie: {trips}, linie kandydujące: {candidates}, porównane sieci: {evaluated}.",
+  "ld.summary": "Podróże na dobę: {trips}, linie kandydujące: {candidates}, porównane sieci: {evaluated}.",
   "ld.noOptions":
     "Żadna opcja nie mieści się w limitach. Podnieś limit taboru lub kosztów albo dopuść dłuższe takty.",
   "ld.reference": "Już narysowane linie",

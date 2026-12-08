@@ -21,11 +21,14 @@ chose:
 
 1. A new run kind, `line_design`, runs on the Python worker (`worker/src/mobsim_worker/linedesign`). It reads a
    finished demand run by reference: its zones, street tiles and lines, and its `od.omx`. The design demand is the
-   morning peak's car and public transport trips (`car_am + transit_am`).
+   car and public transport trips of every period of the day (`car_<period> + transit_<period>`).
 2. Candidate lines are shortest bus paths on the streets between the busiest zone pairs, with stops at the mode's
    stop spacing. A seeded genetic search picks lines and peak headways from the planner's list; every network is
    repaired to the fleet and cost limits, which apply to the new lines only.
-3. Each network is evaluated on a frequency-based graph (wait half the headway, a transfer penalty, walking to
+3. Each network is evaluated over the whole day, period by period: in the morning and evening peaks the new
+   lines run at their peak headway, in the other periods at twice that, and the kept lines at their own headway
+   of the period; periods whose lines run alike share one path search. The product owner chose the whole day
+   over the morning peak only (2026-12-08). Each period is evaluated on a frequency-based graph (wait half the headway, a transfer penalty, walking to
    and from stops): journey time, changes per trip, coverage (trip ends within the catchment of a stop) and
    operating cost (vehicle-hours over a service day of 05:00–24:30, off-peak headways twice the peak ones, times
    the mode's cost per vehicle-hour at the project's price level). Each score is scaled to 0–1 and weighted.

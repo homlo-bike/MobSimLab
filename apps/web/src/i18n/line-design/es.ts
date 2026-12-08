@@ -41,8 +41,7 @@ export const lineDesignEs = {
   "ld.step.reference": "Puntuando las líneas ya dibujadas…",
   "ld.step.search": "Buscando: ronda {done} de {of}…",
   "ld.results": "Opciones diseñadas",
-  "ld.summary":
-    "{trips} viajes en la punta de la mañana, {candidates} líneas candidatas, {evaluated} redes comparadas.",
+  "ld.summary": "{trips} viajes al día, {candidates} líneas candidatas, {evaluated} redes comparadas.",
   "ld.noOptions":
     "Ninguna opción cabe en los límites. Suba el límite de flota o de coste, o permita intervalos más largos.",
   "ld.reference": "Líneas ya dibujadas",

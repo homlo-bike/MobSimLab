@@ -41,8 +41,7 @@ export const lineDesignPt = {
   "ld.step.reference": "Avaliando as linhas já desenhadas…",
   "ld.step.search": "Procurando: rodada {done} de {of}…",
   "ld.results": "Opções projetadas",
-  "ld.summary":
-    "{trips} viagens no pico da manhã, {candidates} linhas candidatas, {evaluated} redes comparadas.",
+  "ld.summary": "{trips} viagens por dia, {candidates} linhas candidatas, {evaluated} redes comparadas.",
   "ld.noOptions":
     "Nenhuma opção cabe nos limites. Aumente o limite de frota ou de custo, ou permita intervalos maiores.",
   "ld.reference": "Linhas já desenhadas",

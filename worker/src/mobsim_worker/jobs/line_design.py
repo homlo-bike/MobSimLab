@@ -2,7 +2,7 @@
 
 The run names a demand run of the same project (the API checks it is the same project and finished). The
 worker reads that run's bundle, street tiles, demand values and origin–destination matrices (``od.omx``)
-and designs lines for the morning peak's car and public transport trips (``linedesign.design``).
+and designs lines for the car and public transport trips of every period of the day (``linedesign.design``).
 """
 
 from __future__ import annotations
@@ -63,36 +63,44 @@ def db_loader(conn: Any) -> DemandLoader:
     return load
 
 
-def morning_trips(od: bytes, zone_ids: list[str]) -> np.ndarray:
-    """Car and public transport trips of the morning peak from an ``od.omx``, in the order of ``zone_ids``.
+#: The demand model's periods, in the order of its day (worker ``demand.inputs.ALL_PERIODS``).
+DAY_PERIODS = ("am", "md", "pm", "ev", "nt")
+
+
+def day_trips(od: bytes, zone_ids: list[str]) -> dict[str, np.ndarray]:
+    """Car and public transport trips of each period of the day from an ``od.omx``, in ``zone_ids`` order.
 
     Raises:
         ValueError: The file is not the demand run's matrices, or its zones are not the bundle's.
     """
     import openmatrix as omx  # noqa: PLC0415
 
+    out: dict[str, np.ndarray] = {}
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "od.omx"
         path.write_bytes(od)
         f = omx.open_file(str(path), "r")
         try:
             names = set(f.list_matrices())
-            if not {"car_am", "transit_am"} <= names:
-                raise ValueError(
-                    "the demand run's matrices have no morning peak trips by car or public transport"
-                )
-            m = np.asarray(f["car_am"], dtype=np.float64) + np.asarray(f["transit_am"], dtype=np.float64)
+            for per in DAY_PERIODS:
+                if {f"car_{per}", f"transit_{per}"} <= names:
+                    out[per] = np.asarray(f[f"car_{per}"], dtype=np.float64) + np.asarray(
+                        f[f"transit_{per}"], dtype=np.float64
+                    )
+            if not out:
+                raise ValueError("the demand run's matrices have no trips by car or public transport")
             zones = [z.decode() if isinstance(z, bytes) else str(z) for z in f.mapping("zone")]
         finally:
             f.close()
-    if len(zones) != len(zone_ids) or m.shape != (len(zone_ids), len(zone_ids)):
+    n = len(zone_ids)
+    if len(zones) != n or any(m.shape != (n, n) for m in out.values()):
         raise ValueError("the demand run's matrices do not have the zones of its bundle")
     at = {z: i for i, z in enumerate(zones)}
     try:
         order = np.array([at[z] for z in zone_ids])
     except KeyError as e:
         raise ValueError("the demand run's matrices do not have the zones of its bundle") from e
-    return m[np.ix_(order, order)]
+    return {k: m[np.ix_(order, order)] for k, m in out.items()}
 
 
 def run_line_design_job(
@@ -125,8 +133,8 @@ def run_line_design_job(
         bundle = parse_bundle(dr.lines, dr.values, street_tiles(dr.network), street_bikes(dr.network))
     else:
         bundle = parse_bundle(dr.network, dr.values)
-    demand = morning_trips(dr.od, bundle.zones.ids)
-    outcome, result = run_design(bundle, demand, settings, reporter)
+    trips = day_trips(dr.od, bundle.zones.ids)
+    outcome, result = run_design(bundle, trips, settings, reporter)
     if result:
         result["demand_run_id"] = run_id
     return outcome, result

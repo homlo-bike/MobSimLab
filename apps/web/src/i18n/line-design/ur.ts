@@ -40,7 +40,7 @@ export const lineDesignUr = {
   "ld.step.reference": "پہلے سے بنی لائنوں کو اسکور کیا جا رہا ہے…",
   "ld.step.search": "تلاش: دور {done} از {of}…",
   "ld.results": "ڈیزائن کیے گئے آپشن",
-  "ld.summary": "صبح کے رش میں {trips} سفر، {candidates} امیدوار لائنیں، {evaluated} نیٹ ورکس کا موازنہ۔",
+  "ld.summary": "روزانہ {trips} سفر، {candidates} امیدوار لائنیں، {evaluated} نیٹ ورکس کا موازنہ۔",
   "ld.noOptions": "کوئی آپشن حدود میں نہیں آتا۔ فلیٹ یا لاگت کی حد بڑھائیں، یا لمبے وقفوں کی اجازت دیں۔",
   "ld.reference": "پہلے سے بنی لائنیں",
   "ld.optionN": "آپشن {n}",

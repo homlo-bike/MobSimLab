@@ -3,15 +3,18 @@
 The method follows the transit route network design literature (Guihaire & Hao 2008, *Transportation Research
 A* 42(10); Mandl 1980; Fan & Machemehl 2006) and PTV Visum's line construction procedure:
 
-1. **Candidate lines.** The strongest zone pairs of the demand run's morning peak (car and public
-   transport trips, both directions) are joined by the fastest way on the streets open to buses. A
+1. **Candidate lines.** The strongest zone pairs of the demand run's day (car and public transport trips
+   of every period, both directions) are joined by the fastest way on the streets open to buses. A
    candidate that winds more than the routing rules allow, or is shorter than four stop spacings, is
    dropped, and so is one that runs mostly on the streets of a stronger candidate. Stops are placed along
    it at the mode's stop spacing, and at the stop of every zone it passes.
 2. **Search.** A genetic algorithm with a seeded random generator chooses a set of candidates and a
    headway for each from the headways offered. A set over the fleet limit (vehicles in service at the
    busiest time) or the operating cost limit is repaired: a random line runs less often, or goes.
-3. **Scoring.** Every set is scored on the morning peak trips: the mean door-to-door journey time (walk,
+3. **Scoring.** Every set is scored on the trips of the whole day, period by period: in the morning and
+   evening peaks the new lines run at their peak headway, in the other periods at the off-peak headway, and
+   the kept lines at their own headway of the period. The figures are the day's trips weighted together:
+   the mean door-to-door journey time (walk,
    wait and ride, the fastest of walking and the lines by the demand model's perceived cost), the changes
    per trip that takes a line, the share of trip ends within the mode's walk to a stop, and the operating
    cost a year of the new lines. Each is turned into a number from 0 (best) to 1 before the planner's
@@ -204,7 +207,7 @@ GraphLine = tuple[list[int], list[float], float, bool]
 
 @dataclass
 class Metrics:
-    """What a design achieves on the morning peak trips, and what its new lines cost."""
+    """What a design achieves on the day's trips, and what its new lines cost."""
 
     journey_min: float
     transfers: float
@@ -241,15 +244,31 @@ class Scored:
     score: float
 
 
+#: The demand model's periods in which the new lines run at their peak headway.
+PEAK_PERIODS = frozenset({"am", "pm"})
+
+
+@dataclass
+class Period:
+    """A period of the demand run's day: its name, its car and public transport trips, and if it is a peak."""
+
+    name: str
+    trips: Floats
+    peak: bool
+
+
 @dataclass
 class Problem:
     """Everything the search scores designs against."""
 
     settings: Settings
     bundle: Bundle
-    demand: Floats  # (Z, Z) trips in the period
+    demand: Floats  # (Z, Z) trips of the whole day
+    #: The trips of each period of the day, (Z, Z), the peaks marked.
+    periods: list[Period]
     candidates: list[Candidate]
-    fixed: list[FixedLine]
+    #: The kept lines of each period, at their headway in it.
+    fixed: dict[str, list[FixedLine]]
     #: Evaluation stops as street nodes (-1 for a kept stop not on a street node) and positions.
     stop_lonlat: Floats
     #: Index of each candidate stop node in the evaluation stops.
@@ -548,35 +567,14 @@ def _along(pred: NDArray[np.int32], g: _Graph) -> tuple[Floats, Floats]:
     return real[:, :n], board[:, :n]
 
 
-def evaluate(p: Problem, genes: dict[int, int]) -> Metrics:
-    """The figures of a design: the kept lines and the chosen candidates at their headways."""
-    s = p.settings
+def _paths_of(p: Problem, lines: list[GraphLine]) -> tuple[Floats, Floats, NDArray[np.bool_]]:
+    """Door-to-door seconds, boardings and whether a line is used, zone to zone, with these lines."""
     nz = len(p.demand)
-    lines: list[GraphLine] = [(f.stops, f.run_s, f.headway_s, False) for f in p.fixed]
-    fleet = 0
-    spares = 0
-    hours = 0.0
-    cost = 0.0
-    km = 0.0
-    for ci, hi in sorted(genes.items()):
-        c = p.candidates[ci]
-        hw = s.headways_min[hi]
-        lines.append(([p.stop_of_node[n] for n in c.stops], c.run_s, hw * 60.0, True))
-        veh, h, money = line_cost(c, hw, p)
-        fleet += veh
-        spares += math.ceil(veh * (1 + s.spare_share) - 1e-9)
-        hours += h
-        cost += money
-        km += c.length_m / 1000.0
-    v = p.bundle.values
-    w_walk = v["demand.mode.walk_weight"]
+    w_walk = p.bundle.values["demand.mode.walk_weight"]
     walk_perceived = w_walk * p.zone_walk_s
     time_s = p.zone_walk_s.copy()
     boards = np.zeros_like(time_s)
     uses = np.zeros(time_s.shape, dtype=bool)
-    served_stop = np.zeros(len(p.stop_lonlat), dtype=bool)
-    for stops, _, _, _ in lines:
-        served_stop[stops] = True
     if lines:
         g = _eval_graph(p, lines)
         for c0 in range(0, nz, CHUNK):
@@ -588,18 +586,65 @@ def evaluate(p: Problem, genes: dict[int, int]) -> Metrics:
             uses[src] = better
             time_s[src] = np.where(better, real[:, nz : 2 * nz], time_s[src])
             boards[src] = np.where(better, board[:, nz : 2 * nz], 0.0)
-    d = p.demand.copy()
-    np.fill_diagonal(d, 0.0)
-    total = float(d.sum())
-    journey = float((d * time_s).sum() / total / 60.0) if total > 0 else 0.0
-    by_line = float((d * uses).sum())
-    transfers = float((d * np.maximum(boards - 1.0, 0.0)).sum() / by_line) if by_line > 0 else 0.0
-    ends = d.sum(axis=0) + d.sum(axis=1)
+    return time_s, boards, uses
+
+
+def evaluate(p: Problem, genes: dict[int, int]) -> Metrics:
+    """The figures of a design over the day: the kept lines and the chosen candidates at their headways.
+
+    Each period is scored with the lines as they run in it; periods whose lines run alike share one search.
+    """
+    s = p.settings
+    new: list[tuple[list[int], list[float], float]] = []
+    fleet = 0
+    spares = 0
+    hours = 0.0
+    cost = 0.0
+    km = 0.0
+    for ci, hi in sorted(genes.items()):
+        c = p.candidates[ci]
+        hw = s.headways_min[hi]
+        new.append(([p.stop_of_node[n] for n in c.stops], c.run_s, hw * 60.0))
+        veh, h, money = line_cost(c, hw, p)
+        fleet += veh
+        spares += math.ceil(veh * (1 + s.spare_share) - 1e-9)
+        hours += h
+        cost += money
+        km += c.length_m / 1000.0
+    served_stop = np.zeros(len(p.stop_lonlat), dtype=bool)
+    for stops, _, _ in new:
+        served_stop[stops] = True
+    for fixed in p.fixed.values():
+        for f in fixed:
+            served_stop[f.stops] = True
+    total = 0.0
+    time_sum = 0.0
+    by_line = 0.0
+    changes = 0.0
+    ends: Floats = np.zeros(len(p.demand))
+    done: dict[tuple[Any, ...], tuple[Floats, Floats, NDArray[np.bool_]]] = {}
+    for per in p.periods:
+        d = per.trips.copy()
+        np.fill_diagonal(d, 0.0)
+        if float(d.sum()) <= 0:
+            continue
+        factor = 1.0 if per.peak else s.off_peak_factor
+        lines: list[GraphLine] = [(f.stops, f.run_s, f.headway_s, False) for f in p.fixed.get(per.name, [])]
+        lines += [(st, rs, hw * factor, True) for st, rs, hw in new]
+        sig = tuple((tuple(st), hw, both) for st, _, hw, both in lines)
+        if sig not in done:
+            done[sig] = _paths_of(p, lines)
+        time_s, boards, uses = done[sig]
+        total += float(d.sum())
+        time_sum += float((d * time_s).sum())
+        by_line += float((d * uses).sum())
+        changes += float((d * np.maximum(boards - 1.0, 0.0)).sum())
+        ends = ends + d.sum(axis=0) + d.sum(axis=1)
     near = (p.zone_stop_m <= s.catchment_m) & served_stop[None, :]
     covered = float(ends[near.any(axis=1)].sum() / ends.sum()) if ends.sum() > 0 else 0.0
     return Metrics(
-        journey_min=journey,
-        transfers=transfers,
+        journey_min=time_sum / total / 60.0 if total > 0 else 0.0,
+        transfers=changes / by_line if by_line > 0 else 0.0,
         transit_share=by_line / total if total > 0 else 0.0,
         coverage=covered,
         operating_cost=cost,
@@ -808,7 +853,7 @@ class Reporter(Protocol):
     def should_stop(self) -> bool: ...  # noqa: D102
 
 
-def prepare(bundle: Bundle, demand: Floats, s: Settings, reporter: Reporter) -> Problem | None:
+def prepare(bundle: Bundle, trips: dict[str, Floats], s: Settings, reporter: Reporter) -> Problem | None:
     """Candidates, walks and the reference figures; None when stopped.
 
     Raises:
@@ -819,6 +864,9 @@ def prepare(bundle: Bundle, demand: Floats, s: Settings, reporter: Reporter) -> 
         reporter.report({"step": name}, {})
         return reporter.should_stop()
 
+    nz = len(bundle.zones)
+    periods = [Period(name=k, trips=v, peak=k in PEAK_PERIODS) for k, v in trips.items()]
+    demand: Floats = sum((per.trips for per in periods), np.zeros((nz, nz)))
     proj = Projection(bundle.zones.lonlat)
     if step("streets"):
         return None
@@ -831,7 +879,7 @@ def prepare(bundle: Bundle, demand: Floats, s: Settings, reporter: Reporter) -> 
     zone_node = cand_nodes[j[:, 0]].astype(np.int64)
     zone_ok = d[:, 0] <= 2.0 * s.catchment_m
     if float(demand.sum()) <= 0:
-        raise InputError("the demand run has no car or public transport trips in the morning peak")
+        raise InputError("the demand run has no car or public transport trips")
     if step("candidates"):
         return None
     cands = candidates(demand, zone_node, zone_ok, g, s, reporter.should_stop)
@@ -854,8 +902,9 @@ def prepare(bundle: Bundle, demand: Floats, s: Settings, reporter: Reporter) -> 
         settings=s,
         bundle=bundle,
         demand=demand,
+        periods=periods,
         candidates=cands,
-        fixed=fixed_lines(bundle, s, "am", 0),
+        fixed={per.name: fixed_lines(bundle, s, per.name, 0) for per in periods},
         stop_lonlat=stop_lonlat,
         stop_of_node=stop_of_node,
         zone_stop_m=zs,
@@ -910,13 +959,14 @@ def option_out(p: Problem, d: Scored, rank: int) -> dict[str, Any]:
 
 
 def run_design(
-    bundle: Bundle, demand: Floats, raw: dict[str, Any], reporter: Reporter
+    bundle: Bundle, trips: dict[str, Floats], raw: dict[str, Any], reporter: Reporter
 ) -> tuple[Literal["done", "stopped"], dict[str, Any]]:
-    """Design lines and headways for a demand run's bundle and morning peak trips.
+    """Design lines and headways for a demand run's bundle and the trips of its day.
 
     Args:
         bundle: The demand run's bundle.
-        demand: Car and public transport trips of the morning peak, zone to zone, in the bundle's zone order.
+        trips: Car and public transport trips of each period (``am``, ``md``, ``pm``, ``ev``, ``nt``), zone to
+            zone, in the bundle's zone order.
         raw: The run's settings (``Settings.of``).
         reporter: Where progress goes; a stopped search keeps what it found.
 
@@ -927,16 +977,17 @@ def run_design(
         InputError: A setting or the input cannot be used.
     """
     s = Settings.of(raw)
-    p = prepare(bundle, demand, s, reporter)
+    p = prepare(bundle, trips, s, reporter)
     if p is None:
         return "stopped", {}
     base: dict[str, Any] = {
         "version": 1,
         "currency": bundle.economy.currency,
-        "period": "am",
+        "period": "day",
         "mode": s.mode,
         "keep_existing": s.keep_existing,
-        "trips": round(float(demand.sum())),
+        "trips": round(float(p.demand.sum())),
+        "trips_by_period": {per.name: round(float(per.trips.sum())) for per in p.periods},
         "zones": len(bundle.zones),
         "candidates": len(p.candidates),
         "reference": p.reference.shown() if p.reference else None,

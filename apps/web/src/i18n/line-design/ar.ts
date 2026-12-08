@@ -40,7 +40,7 @@ export const lineDesignAr = {
   "ld.step.reference": "جارٍ تقييم الخطوط المرسومة مسبقًا…",
   "ld.step.search": "البحث: الجولة {done} من {of}…",
   "ld.results": "الخيارات المصممة",
-  "ld.summary": "{trips} رحلة في ذروة الصباح، {candidates} خطًا مرشحًا، {evaluated} شبكة تمت مقارنتها.",
+  "ld.summary": "{trips} رحلة في اليوم، {candidates} خطًا مرشحًا، {evaluated} شبكة تمت مقارنتها.",
   "ld.noOptions": "لا يوجد خيار ضمن الحدود. ارفع حد الأسطول أو التكلفة، أو اسمح بفترات تقاطر أطول.",
   "ld.reference": "الخطوط المرسومة مسبقًا",
   "ld.optionN": "الخيار {n}",

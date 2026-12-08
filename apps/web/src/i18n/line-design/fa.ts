@@ -40,7 +40,7 @@ export const lineDesignFa = {
   "ld.step.reference": "در حال امتیازدهی به خطوط موجود…",
   "ld.step.search": "جست‌وجو: دور {done} از {of}…",
   "ld.results": "گزینه‌های طراحی‌شده",
-  "ld.summary": "{trips} سفر در اوج صبح، {candidates} خط نامزد، {evaluated} شبکه مقایسه شد.",
+  "ld.summary": "{trips} سفر در روز، {candidates} خط نامزد، {evaluated} شبکه مقایسه شد.",
   "ld.noOptions":
     "هیچ گزینه‌ای در محدوده نمی‌گنجد. سقف ناوگان یا هزینه را بالا ببرید یا سرفاصله‌های بلندتر را مجاز کنید.",
   "ld.reference": "خطوط از قبل کشیده‌شده",

@@ -123,7 +123,7 @@ export interface NewCalendarRun {
 
 /**
  * A line design (ADR-0049): street lines and headways designed from a finished demand run of the project, for
- * its morning peak trips, within a fleet or operating cost limit, scored with the planner's weights.
+ * the trips of its whole day, within a fleet or operating cost limit, scored with the planner's weights.
  */
 export interface NewLineDesignRun {
   kind: "line_design";

@@ -40,7 +40,7 @@ export const lineDesignMr = {
   "ld.step.reference": "आधीच काढलेल्या मार्गांना गुण देत आहे…",
   "ld.step.search": "शोध: फेरी {done} / {of}…",
   "ld.results": "आराखडा केलेले पर्याय",
-  "ld.summary": "सकाळच्या गर्दीत {trips} प्रवास, {candidates} उमेदवार मार्ग, {evaluated} जाळ्यांची तुलना.",
+  "ld.summary": "दिवसाला {trips} प्रवास, {candidates} उमेदवार मार्ग, {evaluated} जाळ्यांची तुलना.",
   "ld.noOptions":
     "कोणताही पर्याय मर्यादेत बसत नाही. ताफा किंवा खर्चाची मर्यादा वाढवा, किंवा जास्त अंतराला परवानगी द्या.",
   "ld.reference": "आधीच काढलेले मार्ग",

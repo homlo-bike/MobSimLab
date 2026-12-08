@@ -41,7 +41,7 @@ export const lineDesignEn = {
   "ld.step.reference": "Scoring the lines already drawn…",
   "ld.step.search": "Searching: round {done} of {of}…",
   "ld.results": "Designed options",
-  "ld.summary": "{trips} morning peak trips, {candidates} candidate lines, {evaluated} networks compared.",
+  "ld.summary": "{trips} trips a day, {candidates} candidate lines, {evaluated} networks compared.",
   "ld.noOptions": "No option fits the limits. Raise the fleet or cost limit, or allow longer headways.",
   "ld.reference": "Lines already drawn",
   "ld.optionN": "Option {n}",

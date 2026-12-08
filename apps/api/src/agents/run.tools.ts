@@ -204,7 +204,8 @@ export function summariseResult(r: RunDetail): unknown {
       currency: x.currency,
       mode: x.mode,
       keep_existing: x.keep_existing,
-      trips_morning_peak: x.trips,
+      trips_a_day: x.trips,
+      trips_by_period: x.trips_by_period,
       candidate_lines: x.candidates,
       designs_scored: x.evaluated,
       starting_network: x.reference,
@@ -459,7 +460,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     {
       title: "Design street lines and headways",
       description:
-        "Designs bus-type street lines and their headways automatically from a finished demand run of the project (Tables tab → Demand → Design lines): candidate lines on the streets between the zones with the most morning peak car and public transport trips, then a seeded genetic search for the sets of lines and headways that score best within a fleet limit (vehicles in service at the busiest time) and/or an operating cost limit a year. Each set is scored on journey time, changes, coverage (trip ends within the walk to a stop) and operating cost, each from 0 (best) to 1, weighted as given. Runs on the background worker and keeps the best options; follow it with get_run_status, then save options with save_line_design_options. Returns at once.",
+        "Designs bus-type street lines and their headways automatically from a finished demand run of the project (Tables tab → Demand → Design lines): candidate lines on the streets between the zones with the most car and public transport trips of the day, then a seeded genetic search for the sets of lines and headways that score best within a fleet limit (vehicles in service at the busiest time) and/or an operating cost limit a year. Each set is scored over the whole day (peak headways in the morning and evening peaks, off-peak headways in the other periods) on journey time, changes, coverage (trip ends within the walk to a stop) and operating cost, each from 0 (best) to 1, weighted as given. Runs on the background worker and keeps the best options; follow it with get_run_status, then save options with save_line_design_options. Returns at once.",
       inputSchema: {
         project_id: projectId,
         demand_run_id: z.uuid().describe("a finished demand run of this project (list_runs, kind 'demand')"),

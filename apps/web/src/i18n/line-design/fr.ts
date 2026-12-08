@@ -42,7 +42,7 @@ export const lineDesignFr = {
   "ld.step.search": "Recherche : tour {done} sur {of}…",
   "ld.results": "Options conçues",
   "ld.summary":
-    "{trips} déplacements en pointe du matin, {candidates} lignes candidates, {evaluated} réseaux comparés.",
+    "{trips} déplacements par jour, {candidates} lignes candidates, {evaluated} réseaux comparés.",
   "ld.noOptions":
     "Aucune option ne respecte les limites. Augmentez la limite de flotte ou de coût, ou autorisez des intervalles plus longs.",
   "ld.reference": "Lignes déjà dessinées",

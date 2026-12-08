@@ -40,8 +40,7 @@ export const lineDesignHi = {
   "ld.step.reference": "पहले से बनी लाइनों को अंक दिए जा रहे हैं…",
   "ld.step.search": "खोज: दौर {done} / {of}…",
   "ld.results": "डिज़ाइन किए गए विकल्प",
-  "ld.summary":
-    "सुबह के पीक में {trips} यात्राएँ, {candidates} उम्मीदवार लाइनें, {evaluated} नेटवर्क की तुलना।",
+  "ld.summary": "प्रति दिन {trips} यात्राएँ, {candidates} उम्मीदवार लाइनें, {evaluated} नेटवर्क की तुलना।",
   "ld.noOptions":
     "कोई विकल्प सीमाओं में नहीं आता। बेड़े या लागत की सीमा बढ़ाएँ, या लंबे अंतराल की अनुमति दें।",
   "ld.reference": "पहले से बनी लाइनें",

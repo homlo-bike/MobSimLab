@@ -71,7 +71,10 @@ export interface LineDesignResult {
   currency: string;
   mode: Mode;
   keep_existing: boolean;
+  /** Car and public transport trips of the whole day the design is scored on. */
   trips: number;
+  /** The same by period of the demand model (am, md, pm, ev, nt). */
+  trips_by_period: Record<string, number>;
   candidates: number;
   evaluated?: number;
   reference: DesignMetrics | null;

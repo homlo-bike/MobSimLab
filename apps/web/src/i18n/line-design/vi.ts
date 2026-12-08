@@ -41,8 +41,7 @@ export const lineDesignVi = {
   "ld.step.reference": "Đang chấm điểm các tuyến đã vẽ…",
   "ld.step.search": "Đang tìm: vòng {done} / {of}…",
   "ld.results": "Các phương án đã thiết kế",
-  "ld.summary":
-    "{trips} chuyến đi giờ cao điểm sáng, {candidates} tuyến ứng viên, đã so sánh {evaluated} mạng lưới.",
+  "ld.summary": "{trips} chuyến đi mỗi ngày, {candidates} tuyến ứng viên, đã so sánh {evaluated} mạng lưới.",
   "ld.noOptions":
     "Không phương án nào nằm trong giới hạn. Hãy nâng giới hạn đội xe hoặc chi phí, hoặc cho phép giãn cách dài hơn.",
   "ld.reference": "Các tuyến đã vẽ",

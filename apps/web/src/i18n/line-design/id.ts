@@ -43,7 +43,7 @@ export const lineDesignId = {
   "ld.step.search": "Mencari: putaran {done} dari {of}…",
   "ld.results": "Opsi hasil rancangan",
   "ld.summary":
-    "{trips} perjalanan jam sibuk pagi, {candidates} trayek kandidat, {evaluated} jaringan dibandingkan.",
+    "{trips} perjalanan per hari, {candidates} trayek kandidat, {evaluated} jaringan dibandingkan.",
   "ld.noOptions":
     "Tidak ada opsi yang masuk batas. Naikkan batas armada atau biaya, atau izinkan selang waktu yang lebih panjang.",
   "ld.reference": "Trayek yang sudah digambar",

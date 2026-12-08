@@ -41,7 +41,7 @@ export const lineDesignTr = {
   "ld.step.reference": "Önceden çizilmiş hatlar puanlanıyor…",
   "ld.step.search": "Aranıyor: tur {done} / {of}…",
   "ld.results": "Tasarlanan seçenekler",
-  "ld.summary": "Sabah zirvesinde {trips} yolculuk, {candidates} aday hat, {evaluated} ağ karşılaştırıldı.",
+  "ld.summary": "Günde {trips} yolculuk, {candidates} aday hat, {evaluated} ağ karşılaştırıldı.",
   "ld.noOptions":
     "Hiçbir seçenek sınırlara uymuyor. Filo veya maliyet sınırını yükseltin ya da daha uzun aralıklara izin verin.",
   "ld.reference": "Önceden çizilmiş hatlar",

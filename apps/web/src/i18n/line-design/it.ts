@@ -41,8 +41,7 @@ export const lineDesignIt = {
   "ld.step.reference": "Punteggio delle linee già disegnate…",
   "ld.step.search": "Ricerca: giro {done} di {of}…",
   "ld.results": "Opzioni progettate",
-  "ld.summary":
-    "{trips} spostamenti nella punta del mattino, {candidates} linee candidate, {evaluated} reti confrontate.",
+  "ld.summary": "{trips} spostamenti al giorno, {candidates} linee candidate, {evaluated} reti confrontate.",
   "ld.noOptions":
     "Nessuna opzione rientra nei limiti. Alza il limite di flotta o di costo, o consenti intervalli più lunghi.",
   "ld.reference": "Linee già disegnate",

@@ -42,7 +42,7 @@ export const lineDesignNl = {
   "ld.step.search": "Zoeken: ronde {done} van {of}…",
   "ld.results": "Ontworpen opties",
   "ld.summary":
-    "{trips} verplaatsingen in de ochtendspits, {candidates} kandidaatlijnen, {evaluated} netwerken vergeleken.",
+    "{trips} verplaatsingen per dag, {candidates} kandidaatlijnen, {evaluated} netwerken vergeleken.",
   "ld.noOptions":
     "Geen optie past binnen de grenzen. Verhoog de vloot- of kostengrens of sta langere intervallen toe.",
   "ld.reference": "Al getekende lijnen",

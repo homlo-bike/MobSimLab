@@ -41,8 +41,7 @@ export const lineDesignUz = {
   "ld.step.reference": "Avval chizilgan yoʻnalishlar baholanmoqda…",
   "ld.step.search": "Izlash: {of} ta davradan {done}-si…",
   "ld.results": "Loyihalangan variantlar",
-  "ld.summary":
-    "Ertalabki tigʻiz vaqtda {trips} safar, {candidates} nomzod yoʻnalish, {evaluated} tarmoq solishtirildi.",
+  "ld.summary": "Kuniga {trips} safar, {candidates} nomzod yoʻnalish, {evaluated} tarmoq solishtirildi.",
   "ld.noOptions":
     "Hech bir variant chegaralarga sigʻmaydi. Avtopark yoki xarajat chegarasini oshiring yoki uzunroq oraliqlarga ruxsat bering.",
   "ld.reference": "Avval chizilgan yoʻnalishlar",

@@ -40,7 +40,7 @@ export const lineDesignJa = {
   "ld.step.reference": "描画済みの路線を採点中…",
   "ld.step.search": "探索中：{of} 回中 {done} 回目…",
   "ld.results": "設計案",
-  "ld.summary": "朝ピークのトリップ {trips}、候補路線 {candidates}、比較した路線網 {evaluated}。",
+  "ld.summary": "1日のトリップ {trips}、候補路線 {candidates}、比較した路線網 {evaluated}。",
   "ld.noOptions":
     "上限内に収まる案がありません。車両数や費用の上限を上げるか、より長い運行間隔を許可してください。",
   "ld.reference": "描画済みの路線",

@@ -40,7 +40,7 @@ export const lineDesignZh = {
   "ld.step.reference": "正在为已绘制线路打分…",
   "ld.step.search": "搜索中：第 {done} / {of} 轮…",
   "ld.results": "设计方案",
-  "ld.summary": "早高峰出行 {trips} 次，候选线路 {candidates} 条，已比较 {evaluated} 个线网。",
+  "ld.summary": "每天出行 {trips} 次，候选线路 {candidates} 条，已比较 {evaluated} 个线网。",
   "ld.noOptions": "没有方案满足上限。请提高车队或成本上限，或允许更长的发车间隔。",
   "ld.reference": "已绘制的线路",
   "ld.optionN": "方案 {n}",

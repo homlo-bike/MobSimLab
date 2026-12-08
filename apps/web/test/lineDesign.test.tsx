@@ -59,6 +59,7 @@ function fakeDesigns() {
       mode: "bus",
       keep_existing: true,
       trips: 5400,
+      trips_by_period: { am: 1500, md: 1600, pm: 1500, ev: 600, nt: 200 },
       candidates: 60,
       evaluated: 1200,
       reference: metrics({ journey_min: 40, coverage_pct: 30 }),
@@ -199,7 +200,7 @@ describe("Design lines section", () => {
     );
     expect(await screen.findByText("Option 1")).toBeTruthy();
     expect(screen.getByText("Lines already drawn")).toBeTruthy();
-    expect(screen.getByText(/5,400 morning peak trips/)).toBeTruthy();
+    expect(screen.getByText(/5,400 trips a day/)).toBeTruthy();
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Save as scenario" }));
     });

@@ -40,7 +40,7 @@ export const lineDesignAm = {
   "ld.step.reference": "ቀድሞ የተሳሉ መስመሮችን በመመዘን ላይ…",
   "ld.step.search": "ፍለጋ፦ ዙር {done} ከ{of}…",
   "ld.results": "የተነደፉ አማራጮች",
-  "ld.summary": "በጠዋት ጥድፊያ {trips} ጉዞዎች፣ {candidates} እጩ መስመሮች፣ {evaluated} ኔትወርኮች ተነጻጽረዋል።",
+  "ld.summary": "በቀን {trips} ጉዞዎች፣ {candidates} እጩ መስመሮች፣ {evaluated} ኔትወርኮች ተነጻጽረዋል።",
   "ld.noOptions": "ምንም አማራጭ በገደቡ ውስጥ አይገባም። የተሽከርካሪ ወይም የወጪ ገደቡን ያሳድጉ፣ ወይም ረዘም ያሉ ልዩነቶችን ይፍቀዱ።",
   "ld.reference": "ቀድሞ የተሳሉ መስመሮች",
   "ld.optionN": "አማራጭ {n}",

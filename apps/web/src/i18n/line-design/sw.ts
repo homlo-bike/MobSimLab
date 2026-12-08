@@ -42,7 +42,7 @@ export const lineDesignSw = {
   "ld.step.search": "Inatafuta: duru {done} kati ya {of}…",
   "ld.results": "Chaguo zilizobuniwa",
   "ld.summary":
-    "Safari {trips} za msongamano wa asubuhi, njia {candidates} za kuzingatiwa, mitandao {evaluated} imelinganishwa.",
+    "Safari {trips} kwa siku, njia {candidates} za kuzingatiwa, mitandao {evaluated} imelinganishwa.",
   "ld.noOptions":
     "Hakuna chaguo linaloingia kwenye vikomo. Ongeza kikomo cha magari au gharama, au ruhusu vipindi virefu zaidi.",
   "ld.reference": "Njia zilizochorwa tayari",

@@ -41,7 +41,7 @@ export const lineDesignYo = {
   "ld.step.search": "Ó ń wá: ìyípo {done} nínú {of}…",
   "ld.results": "Àṣàyàn tí a ṣe àgbékalẹ̀",
   "ld.summary":
-    "Ìrìn-àjò {trips} ní àkókò èrò púpọ̀ òwúrọ̀, ọ̀nà olùdíje {candidates}, a fi nẹ́tíwọ̀ọ̀kì {evaluated} wé ara wọn.",
+    "Ìrìn-àjò {trips} lójoojúmọ́, ọ̀nà olùdíje {candidates}, a fi nẹ́tíwọ̀ọ̀kì {evaluated} wé ara wọn.",
   "ld.noOptions":
     "Kò sí àṣàyàn tí ó bá ààlà mu. Gbé ààlà iye ọkọ̀ tàbí owó sókè, tàbí gba àlàfo tí ó gùn jù láàyè.",
   "ld.reference": "Ọ̀nà tí a ti yà",

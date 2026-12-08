@@ -41,8 +41,7 @@ export const lineDesignDe = {
   "ld.step.reference": "Bereits gezeichnete Linien werden bewertet…",
   "ld.step.search": "Suche: Runde {done} von {of}…",
   "ld.results": "Entworfene Optionen",
-  "ld.summary":
-    "{trips} Fahrten in der Morgenspitze, {candidates} Kandidatenlinien, {evaluated} Netze verglichen.",
+  "ld.summary": "{trips} Fahrten am Tag, {candidates} Kandidatenlinien, {evaluated} Netze verglichen.",
   "ld.noOptions":
     "Keine Option passt in die Grenzen. Erhöhen Sie die Flotten- oder Kostengrenze oder erlauben Sie längere Takte.",
   "ld.reference": "Bereits gezeichnete Linien",

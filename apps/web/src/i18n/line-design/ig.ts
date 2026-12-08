@@ -40,8 +40,7 @@ export const lineDesignIg = {
   "ld.step.reference": "Na-enye ụzọ esere akara…",
   "ld.step.search": "Na-achọ: agba {done} n'ime {of}…",
   "ld.results": "Nhọrọ ahaziri",
-  "ld.summary":
-    "Njem {trips} n'oge ọgba aghara ụtụtụ, ụzọ {candidates} a na-atụle, e tụlere netwọk {evaluated}.",
+  "ld.summary": "Njem {trips} kwa ụbọchị, ụzọ {candidates} a na-atụle, e tụlere netwọk {evaluated}.",
   "ld.noOptions": "Ọ dịghị nhọrọ dabara n'oke. Bulie oke ụgbọ ma ọ bụ ego, ma ọ bụ kwe ka oge dị ogologo.",
   "ld.reference": "Ụzọ esere ugbu a",
   "ld.optionN": "Nhọrọ {n}",

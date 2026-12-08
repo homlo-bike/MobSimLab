@@ -42,7 +42,7 @@ export const lineDesignZu = {
   "ld.step.search": "Iyafuna: umzuliswano {done} kwangu-{of}…",
   "ld.results": "Izinketho eziklanyiwe",
   "ld.summary":
-    "Uhambo olungu-{trips} ekuminyaneni kwasekuseni, imizila engaba khona engu-{candidates}, amanethiwekhi angu-{evaluated} aqhathanisiwe.",
+    "Uhambo olungu-{trips} ngosuku, imizila engaba khona engu-{candidates}, amanethiwekhi angu-{evaluated} aqhathanisiwe.",
   "ld.noOptions":
     "Ayikho inketho engena emikhawulweni. Khulisa umkhawulo wezimoto noma wezindleko, noma uvumele izikhawu ezinde.",
   "ld.reference": "Imizila esivele idwetshiwe",

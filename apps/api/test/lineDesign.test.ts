@@ -71,6 +71,7 @@ const result = (keep = true): LineDesignResult =>
     mode: "bus",
     keep_existing: keep,
     trips: 3000,
+    trips_by_period: { am: 1000, md: 1000, pm: 1000 },
     zones: 10,
     candidates: 24,
     reference: null,

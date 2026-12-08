@@ -40,7 +40,7 @@ export const lineDesignKo = {
   "ld.step.reference": "이미 그린 노선의 점수를 매기는 중…",
   "ld.step.search": "탐색 중: {of}회 중 {done}회…",
   "ld.results": "설계된 안",
-  "ld.summary": "오전 첨두 통행 {trips}건, 후보 노선 {candidates}개, 비교한 노선망 {evaluated}개.",
+  "ld.summary": "하루 통행 {trips}건, 후보 노선 {candidates}개, 비교한 노선망 {evaluated}개.",
   "ld.noOptions": "한도에 맞는 안이 없습니다. 차량 수나 비용 한도를 올리거나 더 긴 배차 간격을 허용하세요.",
   "ld.reference": "이미 그린 노선",
   "ld.optionN": "안 {n}",
