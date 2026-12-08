@@ -1908,7 +1908,7 @@ export const editorsBn = {
   "setup.junction.priority.detect": "স্টপ লাইনের আগে কল দূরত্ব",
   "setup.junction.priority.note":
     "সিগন্যাল অগ্রাধিকারসহ লাইনের বাস ও ট্রাম স্টপ লাইনের নির্দিষ্ট দূরত্ব আগে এই সিগন্যালকে কল করে। খালি দূরত্ব: লাইব্রেরির মান।",
-  "corridor.listTitle": "করিডর: {count}",
+  "corridor.listTitle": "করিডর · {count}",
   "corridor.listEmpty":
     "এখনো কোনো করিডর নেই। একটি তৈরি করতে একটি রাস্তার ধারে সিগন্যালযুক্ত দুই বা তার বেশি মোড় বেছে নিন।",
   "corridor.lights": "সিগন্যাল: {count}",

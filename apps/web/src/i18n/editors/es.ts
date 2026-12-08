@@ -1959,7 +1959,7 @@ export const editorsEs = {
   "setup.junction.priority.detect": "Distancia de llamada antes de la línea de detención",
   "setup.junction.priority.note":
     "Los autobuses y tranvías de líneas con prioridad semafórica llaman a este semáforo a una distancia fija antes de la línea de detención. Distancia vacía: el valor de la biblioteca.",
-  "corridor.listTitle": "Corredores: {count}",
+  "corridor.listTitle": "Corredores · {count}",
   "corridor.listEmpty":
     "Aún no hay corredores. Elige dos o más cruces con semáforos a lo largo de una calle para crear uno.",
   "corridor.lights": "Semáforos: {count}",

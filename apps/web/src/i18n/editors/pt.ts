@@ -1947,7 +1947,7 @@ export const editorsPt = {
   "setup.junction.priority.detect": "Distância de chamada antes da linha de paragem",
   "setup.junction.priority.note":
     "Ônibus e bondes das linhas com prioridade semafórica chamam este semáforo a uma distância fixa antes da linha de paragem. Distância vazia: o valor da biblioteca.",
-  "corridor.listTitle": "Corredores: {count}",
+  "corridor.listTitle": "Corredores · {count}",
   "corridor.listEmpty":
     "Ainda não há corredores. Escolha dois ou mais cruzamentos com semáforos ao longo de uma rua para criar um.",
   "corridor.lights": "Semáforos: {count}",

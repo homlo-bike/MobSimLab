@@ -1916,7 +1916,7 @@ export const editorsUr = {
   "setup.junction.priority.detect": "اسٹاپ لائن سے پہلے کال کا فاصلہ",
   "setup.junction.priority.note":
     "سگنل ترجیح والی لائنوں کی بسیں اور ٹرامیں اسٹاپ لائن سے ایک مقررہ فاصلے پر اس سگنل کو کال کرتی ہیں۔ خالی فاصلہ: لائبریری کی قدر۔",
-  "corridor.listTitle": "کوریڈور: {count}",
+  "corridor.listTitle": "کوریڈور · {count}",
   "corridor.listEmpty":
     "ابھی کوئی کوریڈور نہیں۔ ایک بنانے کے لیے کسی سڑک کے ساتھ سگنل والے دو یا زیادہ چوراہے چنیں۔",
   "corridor.lights": "سگنل: {count}",

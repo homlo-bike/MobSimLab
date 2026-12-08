@@ -1888,7 +1888,7 @@ export const editorsFa = {
   "setup.junction.priority.detect": "فاصلهٔ درخواست پیش از خط توقف",
   "setup.junction.priority.note":
     "اتوبوس‌ها و تراموهای خطوط دارای اولویت چراغ، این چراغ را از فاصله‌ای ثابت پیش از خط توقف فرا می‌خوانند. فاصلهٔ خالی: مقدار کتابخانه.",
-  "corridor.listTitle": "کریدورها: {count}",
+  "corridor.listTitle": "کریدورها · {count}",
   "corridor.listEmpty":
     "هنوز کریدوری نیست. برای ساختن یکی، دو یا چند تقاطع چراغ‌دار در امتداد یک خیابان انتخاب کنید.",
   "corridor.lights": "چراغ‌ها: {count}",

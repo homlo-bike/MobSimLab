@@ -1924,7 +1924,7 @@ export const editorsTe = {
   "setup.junction.priority.detect": "స్టాప్ లైన్‌కు ముందు కాల్ దూరం",
   "setup.junction.priority.note":
     "సిగ్నల్ ప్రాధాన్యం ఉన్న లైన్ల బస్సులు, ట్రామ్‌లు స్టాప్ లైన్‌కు నిర్ణీత దూరం ముందే ఈ సిగ్నల్‌ను పిలుస్తాయి. ఖాళీ దూరం: లైబ్రరీ విలువ.",
-  "corridor.listTitle": "కారిడార్లు: {count}",
+  "corridor.listTitle": "కారిడార్లు · {count}",
   "corridor.listEmpty":
     "ఇంకా కారిడార్లు లేవు. ఒకటి చేయడానికి ఒక వీధి వెంట సిగ్నల్ ఉన్న రెండు లేదా ఎక్కువ కూడళ్లను ఎంచుకోండి.",
   "corridor.lights": "సిగ్నల్స్: {count}",

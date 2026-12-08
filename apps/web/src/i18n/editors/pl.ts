@@ -2009,7 +2009,7 @@ export const editorsPl = {
   "setup.junction.priority.detect": "Odległość zgłoszenia przed linią zatrzymania",
   "setup.junction.priority.note":
     "Autobusy i tramwaje linii z priorytetem zgłaszają się do tej sygnalizacji w stałej odległości przed linią zatrzymania. Puste pole: wartość z biblioteki.",
-  "corridor.listTitle": "Korytarze: {count}",
+  "corridor.listTitle": "Korytarze · {count}",
   "corridor.listEmpty":
     "Brak korytarzy. Wybierz dwa lub więcej skrzyżowań z sygnalizacją wzdłuż ulicy, aby utworzyć korytarz.",
   "corridor.lights": "Sygnalizacje: {count}",

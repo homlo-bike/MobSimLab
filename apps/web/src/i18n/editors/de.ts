@@ -1974,7 +1974,7 @@ export const editorsDe = {
   "setup.junction.priority.detect": "Anmeldeabstand vor der Haltlinie",
   "setup.junction.priority.note":
     "Busse und Straßenbahnen von Linien mit Ampelvorrang melden sich bei dieser Ampel in einem festen Abstand vor der Haltlinie an. Leerer Abstand: der Wert aus der Bibliothek.",
-  "corridor.listTitle": "Korridore: {count}",
+  "corridor.listTitle": "Korridore · {count}",
   "corridor.listEmpty":
     "Noch keine Korridore. Wähle zwei oder mehr Kreuzungen mit Ampeln entlang einer Straße, um einen anzulegen.",
   "corridor.lights": "Ampeln: {count}",

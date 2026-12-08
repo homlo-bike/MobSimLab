@@ -1889,7 +1889,7 @@ export const editorsIg = {
   "setup.junction.priority.detect": "Anya oku tupu ahịrị nkwụsị",
   "setup.junction.priority.note":
     "Ụgbọ ala na tram nke ahịrị nwere ihe mbụ n'ọkụ na-akpọ ọkụ ndị a n'anya a kapịrị ọnụ tupu ahịrị nkwụsị. Anya efu: uru ọbá akwụkwọ.",
-  "corridor.listTitle": "Kọridọ: {count}",
+  "corridor.listTitle": "Kọridọ · {count}",
   "corridor.listEmpty":
     "Enweghị kọridọ ọ bụla ugbu a. Họrọ nkwụsị ụzọ abụọ ma ọ bụ karịa nwere ọkụ okporo ụzọ n'akụkụ otu okporo ụzọ iji mepụta otu.",
   "corridor.lights": "Ọkụ: {count}",

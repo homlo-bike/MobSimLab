@@ -1921,7 +1921,7 @@ export const editorsHi = {
   "setup.junction.priority.detect": "स्टॉप लाइन से पहले कॉल दूरी",
   "setup.junction.priority.note":
     "सिग्नल प्राथमिकता वाली लाइनों की बसें और ट्राम स्टॉप लाइन से तय दूरी पहले इस सिग्नल को कॉल करती हैं। खाली दूरी: लाइब्रेरी का मान।",
-  "corridor.listTitle": "कॉरिडोर: {count}",
+  "corridor.listTitle": "कॉरिडोर · {count}",
   "corridor.listEmpty":
     "अभी कोई कॉरिडोर नहीं। एक बनाने के लिए किसी सड़क के साथ सिग्नल वाले दो या अधिक चौराहे चुनें।",
   "corridor.lights": "सिग्नल: {count}",

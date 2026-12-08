@@ -1895,7 +1895,7 @@ export const editorsYo = {
   "setup.junction.priority.detect": "Ìjìnnà ìpè ṣáájú ìlà ìdúró",
   "setup.junction.priority.note":
     "Àwọn bọ́ọ̀sì àti tram ti àwọn ọ̀nà tó ní àkọ́kọ́ níná iná ń pe iná yìí ní ìjìnnà kan pàtó ṣáájú ìlà ìdúró. Ìjìnnà òfo: iye inú ilé ìkàwé.",
-  "corridor.listTitle": "Àwọn kọ́rídọ̀: {count}",
+  "corridor.listTitle": "Àwọn kọ́rídọ̀ · {count}",
   "corridor.listEmpty":
     "Kò sí kọ́rídọ̀ kankan síbẹ̀. Yan ìkóríta méjì tàbí jù bẹ́ẹ̀ lọ tí ó ní iná ọ̀nà lẹ́gbẹ̀ẹ́ òpópónà kan láti ṣe ọ̀kan.",
   "corridor.lights": "Àwọn iná: {count}",

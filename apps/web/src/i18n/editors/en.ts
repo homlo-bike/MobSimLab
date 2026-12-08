@@ -1933,7 +1933,7 @@ export const editorsEn = {
   "setup.junction.priority.detect": "Call distance before the stop line",
   "setup.junction.priority.note":
     "Buses and trams of lines with signal priority call these lights from a set distance before the stop line. Empty distance: the library value.",
-  "corridor.listTitle": "Corridors: {count}",
+  "corridor.listTitle": "Corridors · {count}",
   "corridor.listEmpty":
     "No corridors yet. Pick two or more junctions with traffic lights along a street to make one.",
   "corridor.lights": "Lights: {count}",

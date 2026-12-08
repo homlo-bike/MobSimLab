@@ -1916,7 +1916,7 @@ export const editorsMr = {
   "setup.junction.priority.detect": "थांबा रेषेपूर्वी कॉल अंतर",
   "setup.junction.priority.note":
     "सिग्नल प्राधान्य असलेल्या मार्गांच्या बस आणि ट्राम थांबा रेषेपूर्वी ठरावीक अंतरावर या सिग्नलला कॉल करतात. रिकामे अंतर: लायब्ररीचे मूल्य.",
-  "corridor.listTitle": "कॉरिडॉर: {count}",
+  "corridor.listTitle": "कॉरिडॉर · {count}",
   "corridor.listEmpty":
     "अजून कॉरिडॉर नाही. एक तयार करण्यासाठी रस्त्यालगत सिग्नल असलेले दोन किंवा अधिक चौक निवडा.",
   "corridor.lights": "सिग्नल: {count}",

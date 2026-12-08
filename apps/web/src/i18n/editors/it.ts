@@ -1960,7 +1960,7 @@ export const editorsIt = {
   "setup.junction.priority.detect": "Distanza di chiamata prima della linea d’arresto",
   "setup.junction.priority.note":
     "Autobus e tram delle linee con priorità semaforica chiamano questo semaforo a una distanza fissa prima della linea d’arresto. Distanza vuota: il valore della libreria.",
-  "corridor.listTitle": "Corridoi: {count}",
+  "corridor.listTitle": "Corridoi · {count}",
   "corridor.listEmpty":
     "Ancora nessun corridoio. Scegli due o più incroci semaforizzati lungo una strada per crearne uno.",
   "corridor.lights": "Semafori: {count}",

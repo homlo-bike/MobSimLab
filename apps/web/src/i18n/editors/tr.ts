@@ -1915,7 +1915,7 @@ export const editorsTr = {
   "setup.junction.priority.detect": "Durma çizgisinden önce çağrı mesafesi",
   "setup.junction.priority.note":
     "Sinyal önceliği olan hatların otobüs ve tramvayları bu ışıkları durma çizgisinden belirli bir mesafe önce çağırır. Boş mesafe: kütüphanedeki değer.",
-  "corridor.listTitle": "Koridorlar: {count}",
+  "corridor.listTitle": "Koridorlar · {count}",
   "corridor.listEmpty":
     "Henüz koridor yok. Bir tane oluşturmak için bir sokak boyunca ışıklı iki veya daha fazla kavşak seçin.",
   "corridor.lights": "Işıklar: {count}",

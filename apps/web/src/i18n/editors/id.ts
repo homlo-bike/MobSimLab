@@ -1940,7 +1940,7 @@ export const editorsId = {
   "setup.junction.priority.detect": "Jarak panggilan sebelum garis henti",
   "setup.junction.priority.note":
     "Bus dan trem dari trayek dengan prioritas lampu memanggil lampu ini pada jarak tetap sebelum garis henti. Jarak kosong: nilai pustaka.",
-  "corridor.listTitle": "Koridor: {count}",
+  "corridor.listTitle": "Koridor · {count}",
   "corridor.listEmpty":
     "Belum ada koridor. Pilih dua persimpangan berlampu lalu lintas atau lebih di sepanjang jalan untuk membuatnya.",
   "corridor.lights": "Lampu: {count}",

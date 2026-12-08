@@ -1957,7 +1957,7 @@ export const editorsUz = {
   "setup.junction.priority.detect": "Toʻxtash chizigʻigacha chaqiruv masofasi",
   "setup.junction.priority.note":
     "Svetofor ustuvorligi bor yoʻnalishlarning avtobus va tramvaylari toʻxtash chizigʻidan belgilangan masofada bu svetoforni chaqiradi. Boʻsh masofa: kutubxona qiymati.",
-  "corridor.listTitle": "Koridorlar: {count}",
+  "corridor.listTitle": "Koridorlar · {count}",
   "corridor.listEmpty":
     "Hali koridor yoʻq. Bittasini yaratish uchun koʻcha boʻylab svetoforli ikki yoki undan koʻp chorrahani tanlang.",
   "corridor.lights": "Svetoforlar: {count}",

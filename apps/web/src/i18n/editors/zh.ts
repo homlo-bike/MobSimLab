@@ -1783,7 +1783,7 @@ export const editorsZh = {
   "setup.junction.priority.detect": "停车线前的请求距离",
   "setup.junction.priority.note":
     "设有信号优先的线路的公交车和有轨电车在停车线前固定距离处向此信号灯发出请求。留空：使用资料库的值。",
-  "corridor.listTitle": "走廊：{count}",
+  "corridor.listTitle": "走廊 · {count}",
   "corridor.listEmpty": "还没有走廊。沿一条街道选择两个或更多信号交叉口即可创建。",
   "corridor.lights": "信号灯：{count}",
   "corridor.inRuns": "用于道路模拟",

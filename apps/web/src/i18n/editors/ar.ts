@@ -1961,7 +1961,7 @@ export const editorsAr = {
   "setup.junction.priority.detect": "مسافة الطلب قبل خط التوقف",
   "setup.junction.priority.note":
     "تطلب حافلات وترامات الخطوط ذات أولوية الإشارة هذه الإشارة من مسافة محددة قبل خط التوقف. مسافة فارغة: قيمة المكتبة.",
-  "corridor.listTitle": "الممرات: {count}",
+  "corridor.listTitle": "الممرات · {count}",
   "corridor.listEmpty": "لا توجد ممرات بعد. اختر تقاطعين أو أكثر بإشارات ضوئية على طول شارع لإنشاء ممر.",
   "corridor.lights": "الإشارات: {count}",
   "corridor.inRuns": "في محاكاة الطرق",

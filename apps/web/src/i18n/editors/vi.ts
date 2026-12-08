@@ -1887,7 +1887,7 @@ export const editorsVi = {
   "setup.junction.priority.detect": "Khoảng cách gọi trước vạch dừng",
   "setup.junction.priority.note":
     "Xe buýt và tàu điện của tuyến có ưu tiên đèn gọi đèn này ở một khoảng cách cố định trước vạch dừng. Để trống: giá trị trong thư viện.",
-  "corridor.listTitle": "Hành lang: {count}",
+  "corridor.listTitle": "Hành lang · {count}",
   "corridor.listEmpty":
     "Chưa có hành lang. Chọn hai nút giao có đèn tín hiệu trở lên dọc một con đường để tạo.",
   "corridor.lights": "Đèn: {count}",

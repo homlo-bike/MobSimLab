@@ -1857,7 +1857,7 @@ export const editorsKo = {
   "setup.junction.priority.detect": "정지선 앞 호출 거리",
   "setup.junction.priority.note":
     "신호 우선이 있는 노선의 버스와 트램은 정지선 앞 일정 거리에서 이 신호를 호출합니다. 비워 두면: 라이브러리 값.",
-  "corridor.listTitle": "코리도: {count}",
+  "corridor.listTitle": "코리도 · {count}",
   "corridor.listEmpty":
     "아직 코리도가 없습니다. 도로를 따라 신호 교차로를 두 개 이상 선택하면 만들 수 있습니다.",
   "corridor.lights": "신호: {count}",

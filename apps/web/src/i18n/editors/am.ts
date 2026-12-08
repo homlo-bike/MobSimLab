@@ -1850,7 +1850,7 @@ export const editorsAm = {
   "setup.junction.priority.detect": "ከማቆሚያ መስመሩ በፊት የጥሪ ርቀት",
   "setup.junction.priority.note":
     "የምልክት ቅድሚያ ያላቸው መስመሮች አውቶቡሶችና ትራሞች ከማቆሚያ መስመሩ በፊት በተወሰነ ርቀት እነዚህን መብራቶች ይጠራሉ። ባዶ ርቀት፦ የቤተ መጻሕፍቱ እሴት።",
-  "corridor.listTitle": "ኮሪደሮች: {count}",
+  "corridor.listTitle": "ኮሪደሮች · {count}",
   "corridor.listEmpty": "እስካሁን ኮሪደር የለም። አንድ ለመፍጠር በመንገድ ላይ የትራፊክ መብራት ያላቸውን ሁለት ወይም ከዚያ በላይ መገናኛዎች ይምረጡ።",
   "corridor.lights": "መብራቶች: {count}",
   "corridor.inRuns": "በመንገድ ማስመሰያዎች ውስጥ",

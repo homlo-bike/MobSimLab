@@ -1942,7 +1942,7 @@ export const editorsHa = {
   "setup.junction.priority.detect": "Nisan kira kafin layin tsayawa",
   "setup.junction.priority.note":
     "Bas da taram na layuka masu fifiko a fitila suna kiran waɗannan fitilun a wani ƙayyadadden nisa kafin layin tsayawa. Nisa babu komai: ƙimar ɗakin karatu.",
-  "corridor.listTitle": "Hanyoyin wucewa: {count}",
+  "corridor.listTitle": "Hanyoyin wucewa · {count}",
   "corridor.listEmpty":
     "Babu hanyar wucewa tukuna. Zaɓi mahaɗar hanyoyi biyu ko fiye masu fitilun hanya a kan titi don ƙirƙira ɗaya.",
   "corridor.lights": "Fitilu: {count}",

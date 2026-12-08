@@ -1948,7 +1948,7 @@ export const editorsSw = {
   "setup.junction.priority.detect": "Umbali wa kuita kabla ya mstari wa kusimama",
   "setup.junction.priority.note":
     "Mabasi na tramu za njia zenye kipaumbele cha taa huita taa hizi kwa umbali maalum kabla ya mstari wa kusimama. Umbali tupu: thamani ya maktaba.",
-  "corridor.listTitle": "Korido: {count}",
+  "corridor.listTitle": "Korido · {count}",
   "corridor.listEmpty":
     "Bado hakuna korido. Chagua makutano mawili au zaidi yenye taa za barabarani kando ya barabara ili kuunda moja.",
   "corridor.lights": "Taa: {count}",

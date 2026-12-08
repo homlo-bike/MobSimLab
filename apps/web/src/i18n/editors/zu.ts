@@ -1987,7 +1987,7 @@ export const editorsZu = {
   "setup.junction.priority.detect": "Ibanga lokubiza ngaphambi komugqa wokuma",
   "setup.junction.priority.note":
     "Amabhasi namathilamu emizila enokuphambili emarobhothini abiza la marobhothi ebangeni elinqunyiwe ngaphambi komugqa wokuma. Ibanga elingenalutho: inani lomtapo.",
-  "corridor.listTitle": "Amakhoridi: {count}",
+  "corridor.listTitle": "Amakhoridi · {count}",
   "corridor.listEmpty":
     "Awekho amakhoridi okwamanje. Khetha izimpambanomgwaqo ezimbili noma ngaphezulu ezinamarobhothi eduze komgwaqo ukuze wenze elilodwa.",
   "corridor.lights": "Amarobhothi: {count}",

@@ -1860,7 +1860,7 @@ export const editorsJa = {
   "setup.junction.priority.detect": "停止線手前の感知距離",
   "setup.junction.priority.note":
     "信号優先のある路線のバスや路面電車は、停止線の手前の決まった距離でこの信号に要求を送ります。空欄：ライブラリの値。",
-  "corridor.listTitle": "コリドー：{count}",
+  "corridor.listTitle": "コリドー · {count}",
   "corridor.listEmpty": "コリドーはまだありません。通り沿いの信号交差点を2つ以上選ぶと作成できます。",
   "corridor.lights": "信号：{count}",
   "corridor.inRuns": "道路シミュレーションで使用",

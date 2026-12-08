@@ -1979,7 +1979,7 @@ export const editorsFr = {
   "setup.junction.priority.detect": "Distance d’appel avant la ligne d’arrêt",
   "setup.junction.priority.note":
     "Les bus et trams des lignes avec priorité appellent ces feux à une distance fixe avant la ligne d’arrêt. Distance vide : la valeur de la bibliothèque.",
-  "corridor.listTitle": "Corridors : {count}",
+  "corridor.listTitle": "Corridors · {count}",
   "corridor.listEmpty":
     "Aucun corridor pour l’instant. Choisissez deux carrefours à feux ou plus le long d’une rue pour en créer un.",
   "corridor.lights": "Feux : {count}",

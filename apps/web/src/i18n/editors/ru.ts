@@ -2003,7 +2003,7 @@ export const editorsRu = {
   "setup.junction.priority.detect": "Расстояние вызова до стоп-линии",
   "setup.junction.priority.note":
     "Автобусы и трамваи линий с приоритетом вызывают этот светофор на заданном расстоянии до стоп-линии. Пустое поле: значение из библиотеки.",
-  "corridor.listTitle": "Коридоры: {count}",
+  "corridor.listTitle": "Коридоры · {count}",
   "corridor.listEmpty":
     "Коридоров пока нет. Выберите два или больше перекрёстков со светофорами вдоль улицы, чтобы создать коридор.",
   "corridor.lights": "Светофоры: {count}",

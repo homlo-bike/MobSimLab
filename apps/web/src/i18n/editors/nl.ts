@@ -1950,7 +1950,7 @@ export const editorsNl = {
   "setup.junction.priority.detect": "Aanmeldafstand voor de stopstreep",
   "setup.junction.priority.note":
     "Bussen en trams van lijnen met verkeerslichtprioriteit melden zich bij deze lichten aan op een vaste afstand voor de stopstreep. Lege afstand: de waarde uit de bibliotheek.",
-  "corridor.listTitle": "Corridors: {count}",
+  "corridor.listTitle": "Corridors · {count}",
   "corridor.listEmpty":
     "Nog geen corridors. Kies twee of meer kruispunten met verkeerslichten langs een straat om er een te maken.",
   "corridor.lights": "Verkeerslichten: {count}",

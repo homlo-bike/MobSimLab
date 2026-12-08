@@ -1999,7 +1999,7 @@ export const editorsUk = {
   "setup.junction.priority.detect": "Відстань виклику до стоп-лінії",
   "setup.junction.priority.note":
     "Автобуси й трамваї ліній із пріоритетом викликають цей світлофор на заданій відстані до стоп-лінії. Порожнє поле: значення з бібліотеки.",
-  "corridor.listTitle": "Коридори: {count}",
+  "corridor.listTitle": "Коридори · {count}",
   "corridor.listEmpty":
     "Коридорів ще немає. Виберіть два чи більше перехресть зі світлофорами вздовж вулиці, щоб створити коридор.",
   "corridor.lights": "Світлофори: {count}",
