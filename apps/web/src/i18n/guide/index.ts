@@ -7,7 +7,30 @@ export type { Guide, GuideSection } from "./types";
  * The guide's translations, each its own download, fetched only when the guide opens. A language without one
  * shows the English guide.
  */
-const LOADERS: Record<string, (() => Promise<Guide>) | undefined> = {};
+const LOADERS: Record<string, (() => Promise<Guide>) | undefined> = {
+  am: async () => (await import("./am")).guideAm,
+  bn: async () => (await import("./bn")).guideBn,
+  fa: async () => (await import("./fa")).guideFa,
+  ha: async () => (await import("./ha")).guideHa,
+  id: async () => (await import("./id")).guideId,
+  ig: async () => (await import("./ig")).guideIg,
+  it: async () => (await import("./it")).guideIt,
+  kk: async () => (await import("./kk")).guideKk,
+  ko: async () => (await import("./ko")).guideKo,
+  mr: async () => (await import("./mr")).guideMr,
+  nl: async () => (await import("./nl")).guideNl,
+  pl: async () => (await import("./pl")).guidePl,
+  sw: async () => (await import("./sw")).guideSw,
+  ta: async () => (await import("./ta")).guideTa,
+  te: async () => (await import("./te")).guideTe,
+  tr: async () => (await import("./tr")).guideTr,
+  uk: async () => (await import("./uk")).guideUk,
+  ur: async () => (await import("./ur")).guideUr,
+  uz: async () => (await import("./uz")).guideUz,
+  vi: async () => (await import("./vi")).guideVi,
+  yo: async () => (await import("./yo")).guideYo,
+  zu: async () => (await import("./zu")).guideZu,
+};
 
 /** Purpose: the guide in a language, or in English when it has none (or it fails to load). */
 export async function loadGuide(tag: string): Promise<Guide> {
