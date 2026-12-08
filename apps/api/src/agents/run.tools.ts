@@ -26,7 +26,8 @@ import type { LineDesignService } from "../simulation/line-design.service";
 import type { ProjectRunsService } from "../simulation/project-runs";
 import { roadParams, roadScenario } from "../simulation/road";
 import type { Scope } from "./oauth";
-import { AgentRefusal } from "./raw";
+import { AgentRefusal, Raw } from "./raw";
+import { deliver, pick } from "./project.tools";
 
 /**
  * Agent tools for simulation runs on the background worker (ADR-0035 §7, phase C): the rail capacity run of
@@ -37,6 +38,9 @@ import { AgentRefusal } from "./raw";
 
 /** Most runs one agent connection may have queued or running at once (ADR-0035 §7 "Budgets"). */
 export const AGENT_MAX_OPEN_RUNS = 2;
+
+/** Largest run file attached for an agent, bytes. */
+export const MAX_RUN_FILE_BYTES = 20 * 1024 * 1024;
 
 /** Largest full result returned to an agent, in characters of JSON; larger results come back summarised. */
 export const MAX_FULL_RESULT_CHARS = 400_000;
@@ -525,6 +529,91 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       ),
     );
   }
+
+  server.registerTool(
+    "list_run_files",
+    {
+      title: "List a run's files",
+      description:
+        "What a saved run keeps besides its result: its files (a demand run's trip matrix od.omx and the like), the " +
+        "replay of a road run (the vehicles' positions the simulator tab plays back) and the scenario a road run ran. " +
+        "Read one with read_run_file.",
+      inputSchema: { project_id: projectId, run_id: runId },
+      annotations: read,
+    },
+    run("simulation:run", async (a: { project_id: string; run_id: string }) => {
+      const f = await d.runs.fileList(actor, a.project_id, a.run_id);
+      return {
+        files: f.files.map((x) => ({ name: x.name, media_type: x.mediaType, bytes: x.bytes })),
+        replay: f.replayBytes === null ? null : { name: "replay", bytes_compressed: f.replayBytes },
+        scenario: f.scenarioBytes === null ? null : { name: "scenario", bytes: f.scenarioBytes },
+      };
+    }),
+  );
+
+  server.registerTool(
+    "read_run_file",
+    {
+      title: "Read a run's file",
+      description:
+        `One file of a saved run (list_run_files), attached as a file: a file by its name, "replay" for a road run's ` +
+        `replay (gzip-compressed JSON, as the simulator tab plays it back) or "scenario" for the scenario a road run ` +
+        `ran (JSON; with path, one piece of it). At most ${MAX_RUN_FILE_BYTES / 1024 / 1024} MB.`,
+      inputSchema: {
+        project_id: projectId,
+        run_id: runId,
+        name: z
+          .string()
+          .regex(/^[a-z0-9][a-z0-9._-]{0,63}$/)
+          .describe('a file name from list_run_files, "replay" or "scenario"'),
+        path: z
+          .array(z.union([z.string().max(200), z.number().int().min(0)]))
+          .max(20)
+          .optional()
+          .describe("for the scenario: keys and list positions to read only part of it"),
+      },
+      annotations: read,
+    },
+    run(
+      "simulation:run",
+      async (a: { project_id: string; run_id: string; name: string; path?: (string | number)[] }) => {
+        const uri = `mobsimlab://projects/${a.project_id}/runs/${a.run_id}/${a.name}`;
+        if (a.name === "scenario") {
+          const text = await d.runs.roadScenario(actor, a.project_id, a.run_id);
+          const value = pick(JSON.parse(text), a.path);
+          return deliver(
+            `${uri}.json`,
+            { run_id: a.run_id, name: "scenario", ...(a.path ? { path: a.path } : {}) },
+            value,
+          );
+        }
+        const f =
+          a.name === "replay"
+            ? {
+                name: "replay.json.gz",
+                mediaType: "application/gzip",
+                content: await d.runs.replay(actor, a.project_id, a.run_id),
+              }
+            : await d.runs.file(actor, a.project_id, a.run_id, a.name);
+        if (f.content.length > MAX_RUN_FILE_BYTES)
+          throw new AgentRefusal(
+            `${f.name} is ${f.content.length} bytes, more than an agent can take (${MAX_RUN_FILE_BYTES}); download it in MobSimLab`,
+          );
+        return new Raw([
+          {
+            type: "text",
+            text: JSON.stringify({
+              run_id: a.run_id,
+              name: f.name,
+              media_type: f.mediaType,
+              bytes: f.content.length,
+            }),
+          },
+          { type: "resource", resource: { uri, mimeType: f.mediaType, blob: f.content.toString("base64") } },
+        ]);
+      },
+    ),
+  );
 
   server.registerTool(
     "run_sweep",

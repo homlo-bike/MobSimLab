@@ -649,6 +649,46 @@ export class RunsService implements OnApplicationBootstrap {
   }
 
   /**
+   * Purpose: what a run saved besides its result: its files (name, media type, size), whether it has a replay
+   * and its size, and, for a road run, the size of the scenario it ran. 404 when the run is not in the project.
+   */
+  async fileList(
+    actor: ProjectActor,
+    projectId: string,
+    runId: string,
+  ): Promise<{
+    files: { name: string; mediaType: string; bytes: number }[];
+    replayBytes: number | null;
+    scenarioBytes: number | null;
+  }> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.db
+      .selectFrom("simulation.run as r")
+      .leftJoin("simulation.run_replay as p", "p.run_id", "r.id")
+      .select(["r.kind"])
+      .select((eb) => [
+        eb.fn<number | null>("octet_length", ["p.data"]).as("replay_bytes"),
+        eb.fn<number | null>("octet_length", ["r.lines"]).as("lines_bytes"),
+      ])
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "=", runId)
+      .executeTakeFirst();
+    if (!r) throw new NotFoundException("run not found");
+    const files = await this.db
+      .selectFrom("simulation.run_file")
+      .select(["name", "media_type"])
+      .select((eb) => eb.fn<number>("octet_length", ["content"]).as("bytes"))
+      .where("run_id", "=", runId)
+      .orderBy("name")
+      .execute();
+    return {
+      files: files.map((f) => ({ name: f.name, mediaType: f.media_type, bytes: Number(f.bytes) })),
+      replayBytes: r.replay_bytes === null ? null : Number(r.replay_bytes),
+      scenarioBytes: r.kind === "road" && r.lines_bytes !== null ? Number(r.lines_bytes) : null,
+    };
+  }
+
+  /**
    * Purpose: a file a run saved next to its result (a demand run's `od.omx`). 404 when the run or the file is
    * not there. Every member who can read the project may download it.
    */
