@@ -27,3 +27,7 @@ Under the walk coverage, each line has a card with the median, shortest and long
 Street lines are measured along their route, each direction on its own. Rail service lines are measured in a straight line between stations for now. After the walk coverage is calculated, each marked pair also shows the distance on foot between the two stops.
 
 Cable car and ferry lines from the plugin tools are not saved with the project yet, so they are not counted.
+
+## Access to opportunities
+
+Under **Walk to a stop**, **Access to opportunities** counts the jobs, schools, hospitals and other places each demand zone reaches by public transport within 30, 45 and 60 minutes, before and after the project's lines. See [access to opportunities](gis-access.md).

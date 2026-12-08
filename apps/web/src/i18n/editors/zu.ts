@@ -1829,4 +1829,67 @@ export const editorsZu = {
   "suggest.notRouted":
     "{name}: awutholakalanga umzila ophelele emigwaqweni. Vula umzila bese uhambisa izitobhi zawo ezibomvu uziyise emigwaqweni ibhasi elingasebenzisa yona.",
   "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Ukufinyelela ezindaweni",
+  "acc.intro":
+    "Mangaki imisebenzi, izikole, amanyuvesi, izibhedlela nemitholampilo abantu besigodi ngasinye sesidingo abangafinyelela kuyo ngezokuthutha zomphakathi nangezinyawo phakathi kwemizuzu engu-30, 45 no-60, ngaphambi nangemva kwemizila yephrojekthi. Isikhathi sisuka emnyango kuya emnyango kusukela maphakathi nesigodi, isilinganiso sokuhamba njalo ngemizuzu engu-10 kusukela ku-07:00 kuya ku-09:00.",
+  "acc.beforeGtfs":
+    "Ngaphambi: inethiwekhi ekhona elethwe ku-GTFS (okondla abangu-{count}). Ngemva: imizila yephrojekthi nenethiwekhi ekhona.",
+  "acc.beforeWalk":
+    "Ngaphambi: ukuhamba ngezinyawo kuphela, ngoba ayikho inethiwekhi elethwe ku-GTFS. Ngemva: imizila yephrojekthi.",
+  "acc.drawFirst": "Qala udwebe umzila womgwaqo noma ushicilele imizila yesitimela.",
+  "acc.compute": "Bala ukufinyelela",
+  "acc.computeAgain": "Bala futhi",
+  "acc.step.zones": "Kulayishwa abantu, imisebenzi nezindawo zezigodi…",
+  "acc.step.before": "Izikhathi zohambo ngaphambi…",
+  "acc.step.after": "Izikhathi zohambo ngemva…",
+  "acc.stale":
+    "Imizila, izigodi noma izindawo kushintshile kusukela kulesi sibalo. Bala futhi ukuze kubuyekezwe.",
+  "acc.what": "Izindawo",
+  "acc.within": "Phakathi kwe",
+  "acc.minutes": "imiz {minutes}",
+  "acc.kind.jobs": "Imisebenzi",
+  "acc.kind.schools": "Izikole",
+  "acc.kind.universities": "Amanyuvesi namakolishi",
+  "acc.kind.hospitals": "Izibhedlela",
+  "acc.kind.clinics": "Imitholampilo nodokotela",
+  "acc.headline":
+    "Isakhamuzi sifinyelela ngokwesilinganiso ku-{after} ({what}) phakathi kwemiz {minutes}, uma kuqhathaniswa no-{before} ngaphambili.",
+  "acc.gaining":
+    "Izakhamuzi ezingu-{people} kwezingu-{total} zifinyelela kokuningi kunangaphambili; ezingu-{newly} zifinyelela okuthile okokuqala.",
+  "acc.showOnMap": "Bonisa emephini",
+  "acc.mapShows": "Imephu ibonisa",
+  "acc.show.after": "Ngemva",
+  "acc.show.before": "Ngaphambi",
+  "acc.show.gain": "Inzuzo",
+  "acc.legend.none": "lutho",
+  "acc.legend.noGain": "ayikho inzuzo",
+  "acc.selected":
+    "{name}: izakhamuzi ezingu-{people} zifinyelela ku-{after} ({what}) phakathi kwemiz {minutes} ({before} ngaphambili).",
+  "acc.table": "Ukufinyelela ngesigodi",
+  "acc.tableCaption": "{what} phakathi kwemiz {minutes}, inzuzo enkulu kuqala. Thepha isigodi ukuya kuso.",
+  "acc.col.zone": "Isigodi",
+  "acc.col.people": "Izakhamuzi",
+  "acc.col.before": "Ngaphambi",
+  "acc.col.after": "Ngemva",
+  "acc.col.gain": "Inzuzo",
+  "acc.prev": "Edlule",
+  "acc.next": "Elandelayo",
+  "acc.page": "Ikhasi {page} kwangu-{pages}",
+  "acc.note":
+    "Isilinganiso samathuba aqoqiwe (Geurs no-van Wee 2004). Imisebenzi, izikole, izibhedlela nezinye izindawo zivela ezigodini zesidingo: amanani ephrojekthi uqobo, uma kungenjalo i-WorldPop ne-OpenStreetMap. Ukuhamba uya futhi usuka eziteshini kungumugqa oqondile uphindwe ngesici sokujikeleza, ngesivinini sokuhamba somhleli wohambo.",
+  "acc.note.capped":
+    "Amathayela emephu angu-{count} ezakhiwo nezindawo ashiywe ngaphandle: izigodi zimboza indawo enkulu kakhulu.",
+  "acc.note.outside": "Izindawo ezilayishiwe ezingu-{count} zingaphandle kwazo zonke izigodi futhi azibalwa.",
+  "acc.note.noCountry": "Isabelo sabasebenzi bezwe asilayishekanga, ngakho kusetshenziswa isabelo esivamile.",
+  "acc.upload.title": "Izindawo zakho",
+  "acc.upload.hint":
+    "Layisha ifayela le-GeoJSON lamaphoyinti. Uhlobo luvela kusici esithi category, kind, type noma amenity, inani lisuka ku-count, jobs, capacity, weight noma value (1 uma kungekho).",
+  "acc.upload.button": "Layisha izindawo",
+  "acc.upload.replace": "Faka esikhundleni",
+  "acc.upload.remove": "Susa",
+  "acc.upload.loaded": "{name}: amaphoyinti angu-{count} ({kinds})",
+  "acc.upload.notGeoJson": "Leli akulona ifayela le-GeoJSON elinezici.",
+  "acc.upload.noPoints": "Ifayela alinawo amaphoyinti.",
+  "acc.upload.skipped":
+    "Izici ezingu-{count} zishiywe ngaphandle: azinandawo, amaphoyinti angaphezu kuka-10,000 noma izinhlobo ezingaphezu kweziyi-12.",
 } satisfies EditorMessages;

@@ -1781,6 +1781,68 @@ export const editorsEn = {
   "suggest.notRouted":
     "{name}: no full route was found on the streets. Open the line and move its red stops onto streets the bus may use.",
   "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Access to opportunities",
+  "acc.intro":
+    "How many jobs, schools, universities, hospitals and clinics people in each demand zone can reach by public transport and on foot within 30, 45 and 60 minutes, before and after the project's lines. Times are door to door from the zone's centre, averaged over departures every 10 minutes from 07:00 to 09:00.",
+  "acc.beforeGtfs":
+    "Before: the existing network imported from GTFS ({count} feeds). After: the project's lines and the existing network.",
+  "acc.beforeWalk":
+    "Before: walking only, as no existing network is imported from GTFS. After: the project's lines.",
+  "acc.drawFirst": "Draw a street line or publish rail lines first.",
+  "acc.compute": "Calculate access",
+  "acc.computeAgain": "Calculate again",
+  "acc.step.zones": "Loading people, jobs and places of the zones…",
+  "acc.step.before": "Travel times before…",
+  "acc.step.after": "Travel times after…",
+  "acc.stale":
+    "The lines, zones or destinations changed since this was calculated. Calculate again to update it.",
+  "acc.what": "Destinations",
+  "acc.within": "Within",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Jobs",
+  "acc.kind.schools": "Schools",
+  "acc.kind.universities": "Universities and colleges",
+  "acc.kind.hospitals": "Hospitals",
+  "acc.kind.clinics": "Clinics and doctors",
+  "acc.headline":
+    "A resident reaches on average {after} {what} within {minutes} min, against {before} before.",
+  "acc.gaining":
+    "{people} of {total} residents reach more than before; {newly} reach some for the first time.",
+  "acc.showOnMap": "Show on the map",
+  "acc.mapShows": "The map shows",
+  "acc.show.after": "After",
+  "acc.show.before": "Before",
+  "acc.show.gain": "Gain",
+  "acc.legend.none": "none",
+  "acc.legend.noGain": "no gain",
+  "acc.selected": "{name}: {people} residents reach {after} {what} within {minutes} min ({before} before).",
+  "acc.table": "Access per zone",
+  "acc.tableCaption": "{what} within {minutes} min, largest gain first. Tap a zone to go to it.",
+  "acc.col.zone": "Zone",
+  "acc.col.people": "Residents",
+  "acc.col.before": "Before",
+  "acc.col.after": "After",
+  "acc.col.gain": "Gain",
+  "acc.prev": "Previous",
+  "acc.next": "Next",
+  "acc.page": "Page {page} of {pages}",
+  "acc.note":
+    "Cumulative opportunities measure (Geurs and van Wee 2004). Jobs, schools, hospitals and the other places come from the demand zones: the planner's own values, else WorldPop and OpenStreetMap. Walks to and from stops are straight lines times the detour factor, at the journey planner's walking speed.",
+  "acc.note.capped":
+    "{count} map tiles of buildings and places were left out: the zones cover too large an area.",
+  "acc.note.outside": "{count} uploaded destinations lie outside every zone and are not counted.",
+  "acc.note.noCountry": "The country's share of workers did not load, so a usual share is used.",
+  "acc.upload.title": "Your own destinations",
+  "acc.upload.hint":
+    "Upload a GeoJSON file of points. The category comes from a category, kind, type or amenity property, the number from count, jobs, capacity, weight or value (1 when none).",
+  "acc.upload.button": "Upload destinations",
+  "acc.upload.replace": "Replace",
+  "acc.upload.remove": "Remove",
+  "acc.upload.loaded": "{name}: {count} points ({kinds})",
+  "acc.upload.notGeoJson": "This is not a GeoJSON file with features.",
+  "acc.upload.noPoints": "The file has no points.",
+  "acc.upload.skipped":
+    "{count} features were left out: no position, more than 10,000 points or more than 12 categories.",
 } as const;
 
 /** Keys of the editor messages. */

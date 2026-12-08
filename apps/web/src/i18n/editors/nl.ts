@@ -1794,4 +1794,67 @@ export const editorsNl = {
   "suggest.notRouted":
     "{name}: er is geen volledige route over de straten gevonden. Open de lijn en verplaats de rode haltes naar straten die de bus mag gebruiken.",
   "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Bereikbaarheid van bestemmingen",
+  "acc.intro":
+    "Hoeveel banen, scholen, hogescholen, ziekenhuizen en huisartsen mensen in elke vraagzone met het openbaar vervoer en te voet binnen 30, 45 en 60 minuten bereiken, voor en na de lijnen van het project. Tijden zijn van deur tot deur vanaf het midden van de zone, gemiddeld over vertrekken elke 10 minuten van 07:00 tot 09:00.",
+  "acc.beforeGtfs":
+    "Voor: het bestaande netwerk uit GTFS ({count} feeds). Na: de lijnen van het project en het bestaande netwerk.",
+  "acc.beforeWalk":
+    "Voor: alleen lopen, omdat er geen bestaand netwerk uit GTFS is geïmporteerd. Na: de lijnen van het project.",
+  "acc.drawFirst": "Teken eerst een straatlijn of publiceer spoorlijnen.",
+  "acc.compute": "Bereikbaarheid berekenen",
+  "acc.computeAgain": "Opnieuw berekenen",
+  "acc.step.zones": "Inwoners, banen en plaatsen van de zones laden…",
+  "acc.step.before": "Reistijden voor…",
+  "acc.step.after": "Reistijden na…",
+  "acc.stale":
+    "De lijnen, zones of bestemmingen zijn veranderd sinds deze berekening. Bereken opnieuw om bij te werken.",
+  "acc.what": "Bestemmingen",
+  "acc.within": "Binnen",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Banen",
+  "acc.kind.schools": "Scholen",
+  "acc.kind.universities": "Universiteiten en hogescholen",
+  "acc.kind.hospitals": "Ziekenhuizen",
+  "acc.kind.clinics": "Klinieken en artsen",
+  "acc.headline": "Een inwoner bereikt gemiddeld {after} {what} binnen {minutes} min, tegen {before} ervoor.",
+  "acc.gaining":
+    "{people} van {total} inwoners bereiken meer dan voorheen; {newly} bereiken er voor het eerst een.",
+  "acc.showOnMap": "Op de kaart tonen",
+  "acc.mapShows": "De kaart toont",
+  "acc.show.after": "Na",
+  "acc.show.before": "Voor",
+  "acc.show.gain": "Winst",
+  "acc.legend.none": "geen",
+  "acc.legend.noGain": "geen winst",
+  "acc.selected": "{name}: {people} inwoners bereiken {after} {what} binnen {minutes} min ({before} ervoor).",
+  "acc.table": "Bereikbaarheid per zone",
+  "acc.tableCaption":
+    "{what} binnen {minutes} min, grootste winst eerst. Tik op een zone om ernaartoe te gaan.",
+  "acc.col.zone": "Zone",
+  "acc.col.people": "Inwoners",
+  "acc.col.before": "Voor",
+  "acc.col.after": "Na",
+  "acc.col.gain": "Winst",
+  "acc.prev": "Vorige",
+  "acc.next": "Volgende",
+  "acc.page": "Pagina {page} van {pages}",
+  "acc.note":
+    "Maat van cumulatieve gelegenheden (Geurs en van Wee 2004). Banen, scholen, ziekenhuizen en de andere plaatsen komen uit de vraagzones: de eigen waarden van het project, anders WorldPop en OpenStreetMap. Looproutes van en naar haltes zijn rechte lijnen maal de omrijfactor, op de loopsnelheid van de reisplanner.",
+  "acc.note.capped":
+    "{count} kaarttegels met gebouwen en plaatsen zijn weggelaten: de zones beslaan een te groot gebied.",
+  "acc.note.outside": "{count} geüploade bestemmingen liggen buiten elke zone en tellen niet mee.",
+  "acc.note.noCountry":
+    "Het aandeel werkenden van het land is niet geladen, dus een gebruikelijk aandeel wordt gebruikt.",
+  "acc.upload.title": "Uw eigen bestemmingen",
+  "acc.upload.hint":
+    "Upload een GeoJSON-bestand met punten. De categorie komt uit een eigenschap category, kind, type of amenity, het aantal uit count, jobs, capacity, weight of value (1 als die ontbreekt).",
+  "acc.upload.button": "Bestemmingen uploaden",
+  "acc.upload.replace": "Vervangen",
+  "acc.upload.remove": "Verwijderen",
+  "acc.upload.loaded": "{name}: {count} punten ({kinds})",
+  "acc.upload.notGeoJson": "Dit is geen GeoJSON-bestand met features.",
+  "acc.upload.noPoints": "Het bestand bevat geen punten.",
+  "acc.upload.skipped":
+    "{count} features zijn weggelaten: zonder positie, meer dan 10.000 punten of meer dan 12 categorieën.",
 } satisfies EditorMessages;

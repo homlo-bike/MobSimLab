@@ -1818,4 +1818,68 @@ export const editorsDe = {
   "suggest.notRouted":
     "{name}: Auf den Straßen wurde keine vollständige Route gefunden. Öffnen Sie die Linie und verschieben Sie ihre roten Haltestellen auf Straßen, die der Bus befahren darf.",
   "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Erreichbarkeit von Zielen",
+  "acc.intro":
+    "Wie viele Arbeitsplätze, Schulen, Hochschulen, Krankenhäuser und Arztpraxen die Menschen jeder Nachfragezone mit dem ÖPNV und zu Fuß in 30, 45 und 60 Minuten erreichen, vor und nach den Linien des Projekts. Die Zeiten gelten von Tür zu Tür ab der Zonenmitte, gemittelt über Abfahrten alle 10 Minuten von 07:00 bis 09:00.",
+  "acc.beforeGtfs":
+    "Vorher: das aus GTFS importierte bestehende Netz ({count} Feeds). Nachher: die Linien des Projekts und das bestehende Netz.",
+  "acc.beforeWalk":
+    "Vorher: nur zu Fuß, da kein bestehendes Netz aus GTFS importiert ist. Nachher: die Linien des Projekts.",
+  "acc.drawFirst": "Zeichnen Sie zuerst eine Straßenlinie oder veröffentlichen Sie Bahnlinien.",
+  "acc.compute": "Erreichbarkeit berechnen",
+  "acc.computeAgain": "Erneut berechnen",
+  "acc.step.zones": "Einwohner, Arbeitsplätze und Orte der Zonen werden geladen…",
+  "acc.step.before": "Reisezeiten vorher…",
+  "acc.step.after": "Reisezeiten nachher…",
+  "acc.stale":
+    "Linien, Zonen oder Ziele haben sich seit der Berechnung geändert. Berechnen Sie erneut, um sie zu aktualisieren.",
+  "acc.what": "Ziele",
+  "acc.within": "Innerhalb von",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Arbeitsplätze",
+  "acc.kind.schools": "Schulen",
+  "acc.kind.universities": "Hochschulen",
+  "acc.kind.hospitals": "Krankenhäuser",
+  "acc.kind.clinics": "Arztpraxen und Kliniken",
+  "acc.headline":
+    "Ein Einwohner erreicht im Mittel {after} {what} in {minutes} min, gegenüber {before} vorher.",
+  "acc.gaining":
+    "{people} von {total} Einwohnern erreichen mehr als vorher; {newly} erreichen erstmals überhaupt welche.",
+  "acc.showOnMap": "Auf der Karte zeigen",
+  "acc.mapShows": "Die Karte zeigt",
+  "acc.show.after": "Nachher",
+  "acc.show.before": "Vorher",
+  "acc.show.gain": "Zugewinn",
+  "acc.legend.none": "keine",
+  "acc.legend.noGain": "kein Zugewinn",
+  "acc.selected": "{name}: {people} Einwohner erreichen {after} {what} in {minutes} min ({before} vorher).",
+  "acc.table": "Erreichbarkeit je Zone",
+  "acc.tableCaption":
+    "{what} in {minutes} min, größter Zugewinn zuerst. Tippen Sie auf eine Zone, um zu ihr zu gehen.",
+  "acc.col.zone": "Zone",
+  "acc.col.people": "Einwohner",
+  "acc.col.before": "Vorher",
+  "acc.col.after": "Nachher",
+  "acc.col.gain": "Zugewinn",
+  "acc.prev": "Zurück",
+  "acc.next": "Weiter",
+  "acc.page": "Seite {page} von {pages}",
+  "acc.note":
+    "Maß der kumulierten Gelegenheiten (Geurs und van Wee 2004). Arbeitsplätze, Schulen, Krankenhäuser und die anderen Orte stammen aus den Nachfragezonen: die eigenen Werte der Planung, sonst WorldPop und OpenStreetMap. Fußwege zu und von Haltestellen sind Luftlinien mal Umwegfaktor, bei der Gehgeschwindigkeit des Reiseplaners.",
+  "acc.note.capped":
+    "{count} Kartenkacheln mit Gebäuden und Orten wurden ausgelassen: die Zonen decken eine zu große Fläche ab.",
+  "acc.note.outside": "{count} hochgeladene Ziele liegen außerhalb aller Zonen und werden nicht gezählt.",
+  "acc.note.noCountry":
+    "Der Erwerbstätigenanteil des Landes wurde nicht geladen, daher wird ein üblicher Anteil verwendet.",
+  "acc.upload.title": "Eigene Ziele",
+  "acc.upload.hint":
+    "Laden Sie eine GeoJSON-Datei mit Punkten hoch. Die Kategorie kommt aus einer Eigenschaft category, kind, type oder amenity, die Anzahl aus count, jobs, capacity, weight oder value (1, wenn keine).",
+  "acc.upload.button": "Ziele hochladen",
+  "acc.upload.replace": "Ersetzen",
+  "acc.upload.remove": "Entfernen",
+  "acc.upload.loaded": "{name}: {count} Punkte ({kinds})",
+  "acc.upload.notGeoJson": "Dies ist keine GeoJSON-Datei mit Features.",
+  "acc.upload.noPoints": "Die Datei enthält keine Punkte.",
+  "acc.upload.skipped":
+    "{count} Features wurden ausgelassen: ohne Position, mehr als 10.000 Punkte oder mehr als 12 Kategorien.",
 } satisfies EditorMessages;
