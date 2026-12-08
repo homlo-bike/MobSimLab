@@ -159,6 +159,16 @@ def test_the_matrix_is_routed_and_fitted_to_a_junction_count(tmp_path: Path) -> 
                 "cars": 300,
             }
         ),
+        Count.of(
+            {
+                "id": "file",
+                "kind": "junction",
+                "lonlat": list(lonlat(2, 2)),
+                "from_s": 0,
+                "to_s": H,
+                "cars": 900,
+            }
+        ),
         Count.of({"id": "far", "kind": "street", "lonlat": [9.0, 48.0], "from_s": 0, "to_s": H, "cars": 10}),
     ]
     out = tmp_path / "bg.rou.xml"
@@ -179,6 +189,8 @@ def test_the_matrix_is_routed_and_fitted_to_a_junction_count(tmp_path: Path) -> 
     assert tr.placed.missing == ["far"]
     assert tr.placed.edges["s"] == ["111"]
     assert len(tr.placed.edges["j"]) == 4
+    # A junction count from a file, with only its place, is on the same junction.
+    assert tr.placed.edges["file"] == tr.placed.edges["j"]
     root = ET.parse(out).getroot()  # noqa: S314
     params = {p.get("key"): p.get("value") for p in root.iter("param")}
     assert params == {"has.rerouting.device": "true", "device.rerouting.period": "60"}

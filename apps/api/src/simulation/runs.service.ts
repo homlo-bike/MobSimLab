@@ -395,6 +395,9 @@ export class RunsService implements OnApplicationBootstrap {
    */
   async start(actor: ProjectActor, projectId: string, input: NewRun, via?: AgentVia): Promise<RunDetail> {
     await this.projects.authorize(actor, projectId, "edit");
+    const matrixRun = input.kind === "road" ? input.scenario.traffic.matrix : undefined;
+    if (matrixRun && "demand_run_id" in matrixRun)
+      await this.finishedDemandRun(projectId, matrixRun.demand_run_id);
     // Demand and road runs load their street tiles in the background once the run is saved.
     const streets =
       input.kind === "demand"
@@ -1074,6 +1077,22 @@ export class RunsService implements OnApplicationBootstrap {
     if (r.status !== "done")
       throw new BadRequestException("the demand run has not finished; lines are designed from its trips");
     return { stored: { kind: "line_design", demandRunId: p.demandRunId }, network: "", lines: "" };
+  }
+
+  /**
+   * Purpose: check that a road run's car matrix comes from a finished demand run of the same project (#286);
+   * 404 when there is none, 400 when it has not finished.
+   */
+  private async finishedDemandRun(projectId: string, runId: string): Promise<void> {
+    const r = await this.db
+      .selectFrom("simulation.run")
+      .select(["kind", "status"])
+      .where("project_id", "=", projectId)
+      .where("id", "=", runId)
+      .executeTakeFirst();
+    if (!r || r.kind !== "demand") throw new NotFoundException("no such demand run in this project");
+    if (r.status !== "done")
+      throw new BadRequestException("the demand run has not finished; the car matrix comes from its trips");
   }
 
   /**

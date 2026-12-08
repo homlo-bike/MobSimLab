@@ -183,6 +183,36 @@ describe("road scenario", () => {
     expect(roadScenario.safeParse({ ...ok, signal_plan: { corridors: [extra] } }).success).toBe(false);
   });
 
+  it("takes a car matrix from a demand run or uploaded, with traffic counts, and refuses bad ones", () => {
+    const base = scenario();
+    const withTraffic = (t: object) => ({ ...base, traffic: { ...base.traffic, ...t } });
+    const count = {
+      id: "c1",
+      kind: "street",
+      way: 110,
+      lonlat: [8.54, 47.37],
+      towards_deg: 90,
+      from_s: 25_200,
+      to_s: 28_800,
+      cars: 800,
+    };
+    const run = { demand_run_id: "6b1c7c1e-3f0a-4b8e-9d1a-2f4c5b6a7d8e" };
+    expect(roadScenario.safeParse(withTraffic({ matrix: run, counts: [count] })).success).toBe(true);
+    const upload = {
+      zones: [
+        { id: "A", lonlat: [8.5, 47.3] },
+        { id: "B", lonlat: [8.6, 47.3] },
+      ],
+      trips: [[0, 1, 120]],
+    };
+    expect(roadScenario.safeParse(withTraffic({ matrix: upload, reroute_period_s: 60 })).success).toBe(true);
+    expect(roadScenario.safeParse(withTraffic({ matrix: { demand_run_id: "x" } })).success).toBe(false);
+    expect(roadScenario.safeParse(withTraffic({ matrix: { ...upload, trips: [[0, 1, -5]] } })).success).toBe(
+      false,
+    );
+    expect(roadScenario.safeParse(withTraffic({ counts: [{ ...count, kind: "lane" }] })).success).toBe(false);
+  });
+
   it("needs a leg for every point and at least one line", () => {
     const bad = scenario();
     bad.lines[0]!.legs = [LEG];

@@ -180,6 +180,19 @@ def place_counts(net: RoadNet, counts: Sequence[Count]) -> Placed:
         found: list[str] = []
         if c.kind == "junction":
             nodes = {by_osm[str(n)].getID(): by_osm[str(n)] for n in c.nodes if str(n) in by_osm}
+            if not c.nodes:
+                # A count from a file: the junction nearest to its place.
+                x, y = net.net.convertLonLat2XY(*c.lonlat)
+                near = min(
+                    net.net.getNodes(),
+                    key=lambda n: math.hypot(n.getCoord()[0] - x, n.getCoord()[1] - y),
+                    default=None,
+                )
+                if (
+                    near is not None
+                    and math.hypot(near.getCoord()[0] - x, near.getCoord()[1] - y) <= COUNT_REACH_M
+                ):
+                    nodes = {near.getID(): near}
             for node in nodes.values():
                 found += [
                     e.getID()
@@ -327,7 +340,7 @@ def count_targets(
     A count over several edges (a junction, or both directions of a street) is shared among them as the
     matrix's cars in that window share them (evenly when none pass).
     """
-    windows: dict[tuple[float, float], dict[str, float]] = {}
+    windows: dict[tuple[float, float], dict[str, list[float]]] = {}
     for c in counts:
         edges = placed.edges.get(c.id)
         if not edges:
@@ -342,8 +355,9 @@ def count_targets(
         w = windows.setdefault((c.from_s, c.to_s), {})
         for e in edges:
             share = seen[e] / total if total else 1.0 / len(edges)
-            w[e] = w.get(e, 0.0) + c.cars * share
-    return [(a, b, w) for (a, b), w in sorted(windows.items())]
+            w.setdefault(e, []).append(c.cars * share)
+    # Two counts of the same street in the same window measure the same cars: their mean is the target.
+    return [(a, b, {e: sum(v) / len(v) for e, v in w.items()}) for (a, b), w in sorted(windows.items())]
 
 
 def fit(
