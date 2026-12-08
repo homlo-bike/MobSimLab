@@ -1827,4 +1827,66 @@ export const editorsFr = {
   "suggest.notRouted":
     "{name} : aucun itinéraire complet n'a été trouvé sur les rues. Ouvrez la ligne et déplacez ses arrêts rouges sur des rues que le bus peut emprunter.",
   "suggest.checkLine": "{name} : {check}",
+  "acc.title": "Accès aux destinations",
+  "acc.intro":
+    "Combien d'emplois, d'écoles, d'universités, d'hôpitaux et de cabinets médicaux les habitants de chaque zone de demande atteignent en transport public et à pied en 30, 45 et 60 minutes, avant et après les lignes du projet. Les temps sont de porte à porte depuis le centre de la zone, en moyenne sur les départs toutes les 10 minutes de 07:00 à 09:00.",
+  "acc.beforeGtfs":
+    "Avant : le réseau existant importé de GTFS ({count} flux). Après : les lignes du projet et le réseau existant.",
+  "acc.beforeWalk":
+    "Avant : à pied seulement, car aucun réseau existant n'est importé de GTFS. Après : les lignes du projet.",
+  "acc.drawFirst": "Tracez d'abord une ligne routière ou publiez des lignes ferroviaires.",
+  "acc.compute": "Calculer l'accès",
+  "acc.computeAgain": "Recalculer",
+  "acc.step.zones": "Chargement des habitants, emplois et lieux des zones…",
+  "acc.step.before": "Temps de parcours avant…",
+  "acc.step.after": "Temps de parcours après…",
+  "acc.stale":
+    "Les lignes, les zones ou les destinations ont changé depuis ce calcul. Recalculez pour le mettre à jour.",
+  "acc.what": "Destinations",
+  "acc.within": "En moins de",
+  "acc.minutes": "{minutes} min",
+  "acc.kind.jobs": "Emplois",
+  "acc.kind.schools": "Écoles",
+  "acc.kind.universities": "Universités et établissements supérieurs",
+  "acc.kind.hospitals": "Hôpitaux",
+  "acc.kind.clinics": "Cliniques et médecins",
+  "acc.headline": "Un habitant atteint en moyenne {after} {what} en {minutes} min, contre {before} avant.",
+  "acc.gaining":
+    "{people} des {total} habitants en atteignent plus qu'avant ; {newly} en atteignent pour la première fois.",
+  "acc.showOnMap": "Afficher sur la carte",
+  "acc.mapShows": "La carte montre",
+  "acc.show.after": "Après",
+  "acc.show.before": "Avant",
+  "acc.show.gain": "Gain",
+  "acc.legend.none": "aucun",
+  "acc.legend.noGain": "aucun gain",
+  "acc.selected": "{name} : {people} habitants atteignent {after} {what} en {minutes} min ({before} avant).",
+  "acc.table": "Accès par zone",
+  "acc.tableCaption": "{what} en {minutes} min, plus grand gain d'abord. Touchez une zone pour y aller.",
+  "acc.col.zone": "Zone",
+  "acc.col.people": "Habitants",
+  "acc.col.before": "Avant",
+  "acc.col.after": "Après",
+  "acc.col.gain": "Gain",
+  "acc.prev": "Précédent",
+  "acc.next": "Suivant",
+  "acc.page": "Page {page} sur {pages}",
+  "acc.note":
+    "Mesure des opportunités cumulées (Geurs et van Wee 2004). Les emplois, écoles, hôpitaux et autres lieux viennent des zones de demande : les valeurs propres du projet, sinon WorldPop et OpenStreetMap. Les marches vers et depuis les arrêts sont des lignes droites multipliées par le facteur de détour, à la vitesse de marche du calculateur d'itinéraires.",
+  "acc.note.capped":
+    "{count} tuiles de bâtiments et de lieux ont été laissées de côté : les zones couvrent une trop grande surface.",
+  "acc.note.outside": "{count} destinations importées sont hors de toute zone et ne sont pas comptées.",
+  "acc.note.noCountry":
+    "La part de travailleurs du pays n'a pas été chargée ; une part habituelle est utilisée.",
+  "acc.upload.title": "Vos propres destinations",
+  "acc.upload.hint":
+    "Importez un fichier GeoJSON de points. La catégorie vient d'une propriété category, kind, type ou amenity, le nombre de count, jobs, capacity, weight ou value (1 sinon).",
+  "acc.upload.button": "Importer des destinations",
+  "acc.upload.replace": "Remplacer",
+  "acc.upload.remove": "Retirer",
+  "acc.upload.loaded": "{name} : {count} points ({kinds})",
+  "acc.upload.notGeoJson": "Ce n'est pas un fichier GeoJSON avec des entités.",
+  "acc.upload.noPoints": "Le fichier ne contient aucun point.",
+  "acc.upload.skipped":
+    "{count} entités ont été laissées de côté : sans position, plus de 10 000 points ou plus de 12 catégories.",
 } satisfies EditorMessages;
