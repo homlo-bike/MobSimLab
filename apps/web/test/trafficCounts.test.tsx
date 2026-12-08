@@ -205,7 +205,12 @@ describe("count results", () => {
   };
 
   it("shows the worst counts first and the ones not found", () => {
-    render(<CountReport fit={FIT} traffic={{ cars: 900, matrix_cars: 1000 }} />);
+    render(
+      <CountReport
+        fit={FIT}
+        traffic={{ cars: 900, matrix_cars: 1000, target_car_km: 0, sampled_car_km: 0 }}
+      />,
+    );
     expect(screen.getByText(/50% of counts are met \(GEH below 5\)/)).toBeTruthy();
     const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
     expect(rows.map((r) => r.textContent?.slice(0, 4))).toEqual(["Ring", "Main", "Gone"]);
