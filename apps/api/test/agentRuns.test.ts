@@ -231,8 +231,11 @@ describe("run results for agents", () => {
 
 describe("run tools", () => {
   it("are listed only with the simulation:run permission", async () => {
-    const without = await connect(["project:read"], {});
-    expect((await without.call("list_projects")).text).toContain("simulation:run");
+    const without = await connect(["analysis:run"], {});
+    expect((await without.call("list_projects")).text).toContain("project:read or simulation:run");
+    // list_projects also serves connections that only read projects.
+    const reader = await connect(["project:read"], {});
+    expect((await reader.call("list_projects")).text).not.toContain("permission");
     const { client } = await connect(["simulation:run"], {});
     const names = (await client.listTools()).tools.map((t) => t.name);
     expect(names).toEqual(
