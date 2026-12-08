@@ -267,6 +267,19 @@ export interface NetworkTablesBuilt {
   notes: string[];
 }
 
+/** Drawing kinds the fare revenue table reads (with the benefit tables' own). */
+const FARE_DOCS = [...BENEFIT_DOCS, "schematic", "fares"] as const;
+
+/** What the fare revenue table works out (apps/web/src/server/projectRuns.ts `FareTablesBuilt`). */
+export interface FareTablesBuilt {
+  structure: string;
+  currency: string | null;
+  perIntl: number;
+  zones: number;
+  estimate: { rows: Record<string, unknown>[]; years: Record<string, unknown>[]; draws: number } | null;
+  notes: string[];
+}
+
 /** What a calendar run asks for (apps/web/src/server/projectRuns.ts `CalendarRunAsk`). */
 export interface CalendarRunAsk {
   mode: "years" | "date" | "days";
@@ -537,6 +550,35 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the network tables could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's fare revenue table of the project, worked out as the page works it out from the
+   * project's saved data (as after Recalculate): the benefit tables' boardings, the fare structure and values the
+   * project set, the Schematic tab's tariff zones and the cost tables' currency.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the table failed; 503 when the bundle is missing.
+   */
+  async fareTables(actor: ProjectActor, projectId: string): Promise<FareTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(FARE_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand] = await Promise.all([
+      this.areaCountry(projectId),
+      this.pickedDemandRun(actor, projectId, docs.demand),
+    ]);
+    try {
+      return await buildInThread<FareTablesBuilt>(
+        "fareTables",
+        [docs, plugins, areaCountry, demand],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the fare revenue table could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }

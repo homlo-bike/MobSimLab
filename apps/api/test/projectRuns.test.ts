@@ -236,6 +236,60 @@ describe.skipIf(!projectRunsBuilt())(
   },
 );
 
+type Fares = {
+  structure: string;
+  currency: string | null;
+  zones: number;
+  estimate: {
+    rows: { id: string; scope: string; avgZones: number | null; gross: number[]; net: number[] }[];
+    years: { year: number; net: number[] }[];
+  } | null;
+  notes: string[];
+};
+
+describe.skipIf(!projectRunsBuilt())(
+  "a project's fare revenue table worked out on the server, as the Tables tab does",
+  () => {
+    it("prices each line's boardings at the project's flat fare, year by year", async () => {
+      const r = await buildInThread<Fares>("fareTables", [exampleDocs(), [], null, null], benefitData([]));
+      expect(r.structure).toBe("flat");
+      expect(r.zones).toBe(0);
+      const rows = r.estimate!.rows;
+      expect(rows.filter((x) => x.scope === "line").length).toBeGreaterThan(8);
+      const total = rows.find((x) => x.id === "total")!;
+      expect(total.gross[1]).toBeGreaterThan(0);
+      expect(total.net[1]).toBeLessThan(total.gross[1]!);
+      expect(r.estimate!.years.length).toBe(30);
+    }, 240_000);
+
+    it("counts the Schematic tab's tariff zones for a zonal fare", async () => {
+      const docs = exampleDocs();
+      const sd = docs.schematic as { areas?: unknown[] };
+      const big = 1e7;
+      sd.areas = [
+        ...(sd.areas ?? []),
+        {
+          id: "z1",
+          kind: "zone",
+          points: [
+            [-big, -big],
+            [big, -big],
+            [big, big],
+            [-big, big],
+          ],
+        },
+      ];
+      docs.fares = { structure: "zonal" };
+      const r = await buildInThread<Fares>("fareTables", [docs, [], null, null], benefitData([]));
+      expect(r.structure).toBe("zonal");
+      expect(r.zones).toBe(1);
+      // Every station lies in the one zone: every trip is in one zone.
+      const line = r.estimate!.rows.find((x) => x.scope === "line")!;
+      expect(line.avgZones).toBeCloseTo(1, 9);
+    }, 240_000);
+  },
+);
+
 type Calendar = {
   network: { kind: string; topology: string; lines: string } | null;
   params: unknown;

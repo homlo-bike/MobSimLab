@@ -496,6 +496,43 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         );
       }),
     );
+    server.registerTool(
+      "get_fare_tables",
+      {
+        title: "Get fare revenue tables",
+        description:
+          "The Tables tab's fare revenue table of the project, worked out now from its saved data as the page works " +
+          "it out after Recalculate: boardings a year from the benefit tables, the fare structure the project chose " +
+          "(flat, zonal with the Schematic tab's tariff zones, or distance-based) and its fare values, per line, per " +
+          "mode and in total (boardings before and after the fare's effect, average single fare and fare paid, trip " +
+          "length and zones, fares paid, cost of collecting them and net revenue in the first year, each low, medium " +
+          "and high), and all lines year by year for 30 years, in the cost tables' currency. Takes up to a few " +
+          "minutes on a large network. Large answers come back as an attached JSON file; read a part with path.",
+        inputSchema: { project_id: projectId, path },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; path?: (string | number)[] }) => {
+        const f = await tables.fareTables(actor, a.project_id);
+        const value = {
+          structure: f.structure,
+          currency: f.currency,
+          currency_per_2023_international_dollar: f.perIntl,
+          tariff_zones: f.zones,
+          rows: f.estimate?.rows ?? null,
+          years: f.estimate?.years ?? null,
+          draws: f.estimate?.draws ?? null,
+          notes: f.notes,
+        };
+        return deliver(
+          `mobsimlab://projects/${a.project_id}/tables/fares.json`,
+          {
+            holds: "Tables tab, fare revenue table, worked out from the saved data now",
+            ...(a.path?.length ? { path: a.path } : {}),
+          },
+          pick(value, a.path),
+        );
+      }),
+    );
   }
 
   server.registerTool(

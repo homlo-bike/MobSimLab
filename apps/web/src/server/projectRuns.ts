@@ -54,6 +54,18 @@ import { loadWasmEnergy } from "../features/energy/engine";
 import { energyInTables } from "../features/energy/params";
 import type { EnergyEstimate } from "../features/energy/types";
 import { type LineFact, lineFacts } from "../features/tables/lineFacts";
+import {
+  fareEstimate,
+  type FareEstimate,
+  type FareInput,
+  type FaresDoc,
+  type FareStructure,
+  lineTrips,
+  YEARS as FARE_YEARS,
+} from "../features/fares/model";
+import type { SchematicDoc } from "../features/schematic/common";
+import { defaultOrigin, layout } from "../features/schematic/layout";
+import type { PluginLineInput } from "../features/journey-planner/network";
 import { type Quantities, quantities } from "../features/tables/quantities";
 import {
   catchment,
@@ -165,6 +177,8 @@ export interface ProjectDocs {
   benefits?: unknown;
   costs?: unknown;
   demand?: unknown;
+  schematic?: unknown;
+  fares?: unknown;
 }
 
 /** What a road run asks for, as the Simulator tab's form has it. */
@@ -758,6 +772,110 @@ export async function networkTables(
       energy = await engine.estimate(energyInputs(facts, values, grid?.kgPerKwh ?? null));
     } else notes.push("the energy plugin is off for the project: no energy section");
     return { facts, quantities: q, riders: benefits.riders, energy, grid, benefits, notes };
+  });
+}
+
+/** What the fare revenue table works out. */
+export interface FareTablesBuilt {
+  /** The fare structure the project chose (flat, zonal or distance-based). */
+  structure: FareStructure;
+  /** ISO 4217 code the amounts are in, or null for the country's unknown currency. */
+  currency: string | null;
+  /** Units of the currency per 2023 international dollar (the library's fares are in those). */
+  perIntl: number;
+  /** Tariff zones drawn on the Schematic tab. */
+  zones: number;
+  /** Per line, per mode and in total, and all lines year by year; null without lines to price. */
+  estimate: FareEstimate | null;
+  notes: string[];
+}
+
+/** The fare revenue table's model input, with what it was worked out from (the appraisal reads it). */
+interface FaresWorked extends FareTablesBuilt {
+  input: FareInput | null;
+}
+
+/**
+ * Purpose: the fare revenue table's input and estimate as the page works them out from the benefit tables'
+ * boardings, the Schematic tab's tariff zones (stations placed by the network map's layout, only when there
+ * are zones), the fares the project set and the cost tables' prices.
+ */
+function faresFrom(docs: ProjectDocs, benefits: BenefitTablesBuilt): FaresWorked {
+  const notes: string[] = [];
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const doc = (docs.fares ?? null) as FaresDoc | null;
+  const structure: FareStructure = doc?.structure ?? "flat";
+  const sd = (docs.schematic ?? null) as SchematicDoc | null;
+  const benefitsDoc = (docs.benefits ?? null) as BenefitsDoc | null;
+  const plugin = Object.values(pluginLinesOn(docs))
+    .map((x) => x.line)
+    .filter((l): l is PluginLineInput => l !== null && l !== undefined);
+  const net = schematicNetwork(
+    (docs.railway ?? null) as Network | null,
+    (docs["street-lines"] ?? null) as StreetLinesDoc | null,
+    plugin,
+    prefs?.values,
+  );
+  const areas = sd?.areas ?? [];
+  const zones = areas.filter((a) => a.kind === "zone" && a.points.length >= 3);
+  const [ox, oy] = sd?.origin ?? defaultOrigin(net);
+  const pos = zones.length ? layout(net, [ox, oy], sd?.pins ?? {}, sd?.straighten !== false).pos : [];
+  const trips = lineTrips(net, pos, areas, benefits.estimate?.stations ?? {}, benefitsDoc?.boardings);
+  const { costs } = benefits;
+  const base = {
+    structure,
+    currency: costs.currency,
+    perIntl: costs.perIntl,
+    zones: zones.length,
+    notes,
+  };
+  if (!benefits.estimate) {
+    notes.push("the benefit tables have no estimate: no boardings to price");
+    return { ...base, estimate: null, input: null };
+  }
+  const lines = benefits.estimate.rows
+    .filter((r) => r.scope === "line" && r.mode)
+    .map((r) => ({
+      id: r.id,
+      name: r.name,
+      mode: r.mode!,
+      color: r.color,
+      annual: r.values.ridership_annual,
+    }));
+  if (!lines.length) {
+    notes.push("the benefit tables have no lines: nothing to price");
+    return { ...base, estimate: null, input: null };
+  }
+  const input: FareInput = { structure, own: doc?.values, perIntl: costs.perIntl, lines, trips };
+  return { ...base, estimate: fareEstimate(input, FARE_YEARS), input };
+}
+
+/**
+ * Purpose: the Tables tab's fare revenue table of the project as the page works it out: boardings a year from the
+ * benefit tables, the fare structure and values the project set, the Schematic tab's tariff zones, and the cost
+ * tables' currency.
+ * Inputs: as `benefitTables`. Output: the table, with the benefit and cost estimates' notes. Throws when the
+ * engines were not loaded.
+ */
+export async function fareTables(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  demandRun: DemandRunIn | null,
+  api: CostApi & BenefitsApi,
+): Promise<FareTablesBuilt> {
+  const benefits = await benefitTables(docs, plugins, areaCountry, demandRun, api);
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const w = faresFrom(docs, benefits);
+    return {
+      structure: w.structure,
+      currency: w.currency,
+      perIntl: w.perIntl,
+      zones: w.zones,
+      estimate: w.estimate,
+      notes: [...benefits.costs.notes, ...benefits.notes, ...w.notes],
+    };
   });
 }
 

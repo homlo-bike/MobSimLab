@@ -260,6 +260,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "get_assumptions_report",
         "get_benefit_tables",
         "get_cost_tables",
+        "get_fare_tables",
         "get_network_tables",
         "get_project",
         "get_run_status",
