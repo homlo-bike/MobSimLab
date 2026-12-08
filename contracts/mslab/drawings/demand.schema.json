@@ -157,6 +157,56 @@
           ]
         }
       }
+    },
+    "destinations": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "kinds": {
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "points": {
+          "maxItems": 10000,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11
+              },
+              {
+                "type": "number",
+                "minimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 4,
+            "maxItems": 4
+          }
+        }
+      },
+      "required": [
+        "name",
+        "kinds",
+        "points"
+      ],
+      "additionalProperties": {}
     }
   },
   "required": [

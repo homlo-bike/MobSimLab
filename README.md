@@ -40,7 +40,7 @@ MobSimLab is an open-source, self-hosted web app for public transport planning, 
 **Analyse it**
 
 - **Schematic**: the lines as a transport map and as strip maps, exported as SVG, PNG or PDF. [Guide](docs/user/schematic.md)
-- **GIS**: how streets are shared, walk coverage and stop spacing, population, regions and the noise map. [Streets](docs/user/gis-streets.md), [walk](docs/user/gis-walk.md), [population](docs/user/gis-population.md), [regions](docs/user/gis-regions.md)
+- **GIS**: how streets are shared, walk coverage and stop spacing, access to opportunities, population, regions and the noise map. [Streets](docs/user/gis-streets.md), [walk](docs/user/gis-walk.md), [access](docs/user/gis-access.md), [population](docs/user/gis-population.md), [regions](docs/user/gis-regions.md)
 - **Tables**: network and fleet figures, timetables with vehicle blocks (CSV, PDF and GTFS downloads), costs, benefits, fare revenue and scenario comparison. [Network](docs/user/network-tables.md), [costs](docs/user/cost-tables.md), [benefits](docs/user/benefit-tables.md), [fares](docs/user/fare-revenue.md)
 - **Demand model**: a four-step weekday forecast (generation, distribution, mode choice and assignment) run with AequilibraE. [Guide](docs/user/demand-model.md)
 - **Appraisal**: economic and financial net present value, rates of return, benefit-cost ratio, multi-criteria analysis, sensitivity and Monte Carlo ranges. [Guide](docs/user/appraisal.md)

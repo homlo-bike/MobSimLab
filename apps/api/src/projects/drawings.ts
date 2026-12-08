@@ -248,6 +248,23 @@ const demand = z.looseObject({
     .record(z.string().max(64), zoneValues)
     .refine((v) => Object.keys(v).length <= 3000, "at most 3000 zones")
     .optional(),
+  /** Destinations uploaded for access to opportunities (#287): categories and `[lon, lat, category, count]`. */
+  destinations: z
+    .looseObject({
+      name: z.string().max(200),
+      kinds: z.array(z.string().max(60)).max(12),
+      points: z
+        .array(
+          z.tuple([
+            z.number().finite(),
+            z.number().finite(),
+            z.number().int().min(0).max(11),
+            z.number().finite().min(0),
+          ]),
+        )
+        .max(10000),
+    })
+    .optional(),
 });
 
 /** Cargo bike tab (plugins/cargo-bike): start point, destination and the values the project changed. */

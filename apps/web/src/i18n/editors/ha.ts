@@ -1793,4 +1793,66 @@ export const editorsHa = {
   "suggest.notRouted":
     "{name}: ba a sami cikakkiyar hanya a tituna ba. Buɗe hanyar ka matsar da jajayen tashoshinta zuwa titunan da bas zai iya bi.",
   "suggest.checkLine": "{name}: {check}",
+  "acc.title": "Isa ga wurare",
+  "acc.intro":
+    "Ayyuka, makarantu, jami'o, asibitoci da asibitocin shan magani nawa ne mutanen kowane yankin bukata za su iya isa da sufurin jama'a da ƙafa cikin minti 30, 45 da 60, kafin da bayan layukan aikin. Lokaci daga ƙofa zuwa ƙofa ne daga tsakiyar yanki, matsakaicin tashi kowane minti 10 daga 07:00 zuwa 09:00.",
+  "acc.beforeGtfs":
+    "Kafin: hanyar sadarwa da ke akwai da aka shigo da ita daga GTFS (ciyarwa {count}). Bayan: layukan aikin da hanyar sadarwa da ke akwai.",
+  "acc.beforeWalk":
+    "Kafin: tafiya da ƙafa kawai, domin ba a shigo da hanyar sadarwa daga GTFS ba. Bayan: layukan aikin.",
+  "acc.drawFirst": "Zana layin titi ko wallafa layukan jirgin ƙasa tukuna.",
+  "acc.compute": "Ƙididdige isa",
+  "acc.computeAgain": "Sake ƙididdigewa",
+  "acc.step.zones": "Ana loda mutane, ayyuka da wuraren yankuna…",
+  "acc.step.before": "Lokutan tafiya kafin…",
+  "acc.step.after": "Lokutan tafiya bayan…",
+  "acc.stale": "Layuka, yankuna ko wurare sun canza tun wannan ƙididdiga. Sake ƙididdigewa don sabuntawa.",
+  "acc.what": "Wurare",
+  "acc.within": "Cikin",
+  "acc.minutes": "minti {minutes}",
+  "acc.kind.jobs": "Ayyuka",
+  "acc.kind.schools": "Makarantu",
+  "acc.kind.universities": "Jami'o'i da kwalejoji",
+  "acc.kind.hospitals": "Asibitoci",
+  "acc.kind.clinics": "Asibitocin shan magani da likitoci",
+  "acc.headline":
+    "Mazauni yana isa a matsakaici {after} ({what}) cikin minti {minutes}, idan aka kwatanta da {before} a da.",
+  "acc.gaining":
+    "Mazauna {people} cikin {total} suna isa fiye da da; {newly} suna isa wani wuri a karon farko.",
+  "acc.showOnMap": "Nuna a taswira",
+  "acc.mapShows": "Taswira tana nuna",
+  "acc.show.after": "Bayan",
+  "acc.show.before": "Kafin",
+  "acc.show.gain": "Ƙari",
+  "acc.legend.none": "babu",
+  "acc.legend.noGain": "babu ƙari",
+  "acc.selected": "{name}: mazauna {people} suna isa {after} ({what}) cikin minti {minutes} ({before} a da).",
+  "acc.table": "Isa ga kowane yanki",
+  "acc.tableCaption":
+    "{what} cikin minti {minutes}, mafi girman ƙari da farko. Taɓa yanki don zuwa gare shi.",
+  "acc.col.zone": "Yanki",
+  "acc.col.people": "Mazauna",
+  "acc.col.before": "Kafin",
+  "acc.col.after": "Bayan",
+  "acc.col.gain": "Ƙari",
+  "acc.prev": "Na baya",
+  "acc.next": "Na gaba",
+  "acc.page": "Shafi {page} na {pages}",
+  "acc.note":
+    "Ma'aunin damar tarawa (Geurs da van Wee 2004). Ayyuka, makarantu, asibitoci da sauran wurare suna fitowa daga yankunan bukata: ƙimar aikin da kansa, in ba haka ba WorldPop da OpenStreetMap. Tafiya zuwa da daga tasha layi madaidaici ne sau ma'aunin zagayawa, a saurin tafiya na mai tsara tafiya.",
+  "acc.note.capped":
+    "An bar tayal ɗin taswira {count} na gine-gine da wurare: yankunan sun rufe fili mai girma sosai.",
+  "acc.note.outside": "Wurare {count} da aka ɗora suna wajen dukkan yankuna kuma ba a ƙirga su ba.",
+  "acc.note.noCountry":
+    "Ba a loda kason ma'aikata na ƙasar ba, don haka ana amfani da kaso na yau da kullum.",
+  "acc.upload.title": "Wuraren ku",
+  "acc.upload.hint":
+    "Ɗora fayil ɗin GeoJSON na maki. Rukuni yana fitowa daga kadarar category, kind, type ko amenity, adadi daga count, jobs, capacity, weight ko value (1 idan babu).",
+  "acc.upload.button": "Ɗora wurare",
+  "acc.upload.replace": "Maye gurbi",
+  "acc.upload.remove": "Cire",
+  "acc.upload.loaded": "{name}: maki {count} ({kinds})",
+  "acc.upload.notGeoJson": "Wannan ba fayil ɗin GeoJSON mai abubuwa ba ne.",
+  "acc.upload.noPoints": "Fayil ɗin ba shi da maki.",
+  "acc.upload.skipped": "An bar abubuwa {count}: babu wuri, fiye da maki 10,000 ko fiye da rukuni 12.",
 } satisfies EditorMessages;
