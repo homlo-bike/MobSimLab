@@ -829,6 +829,15 @@ export const economicsJa = {
   "apr.group.equity": "誰が得をするか",
   "apr.choice.equity.0": "含めない",
   "apr.choice.equity.1": "結果と並べて表示",
+  "apr.gains.access.title": "公共交通で 45 分以内のアクセス（所得区分別）",
+  "apr.gains.access.note":
+    "各区分の住民の平均到達数（シナリオ前 → 後）。GIS タブの「機会へのアクセス」から。",
+  "apr.gains.access.none":
+    "各区分が到達できる仕事・学校・病院を加えるには、GIS タブの需要ゾーンで“{tool}”を実行してください。",
+  "apr.gains.access.jobs": "仕事",
+  "apr.gains.access.schools": "学校",
+  "apr.gains.access.hospitals": "病院",
+  "apr.gains.access.gaining": "より多くの仕事に到達できる住民",
   "apr.perLitreUnit": "{currency}/リットル",
   "apr.healthOff": "未使用：健康便益は計上しない",
   "apr.mortalityFactor": "× {factor}（国の成人死亡率の英国との比）",

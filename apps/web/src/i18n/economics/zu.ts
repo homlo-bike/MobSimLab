@@ -863,6 +863,15 @@ export const economicsZu = {
   "apr.group.equity": "Ubani ozuzayo",
   "apr.choice.equity.0": "Akubalwa",
   "apr.choice.equity.1": "Kuboniswa eduze kwemiphumela",
+  "apr.gains.access.title": "Ukufinyelela emizuzwini engu-45 ngezithuthi zomphakathi, ngeqembu leholo",
+  "apr.gains.access.note":
+    "Isilinganiso sokufinyelela kwabahlali beqembu ngalinye, ngaphambi → ngemuva kwesimo, kusuka ekufinyeleleni emathubeni kuthebhu ye-GIS.",
+  "apr.gains.access.none":
+    "Sebenzisa “{tool}” ngaphansi kwe-Izindawo zesidingo kuthebhu ye-GIS ukuze wengeze imisebenzi, izikole nezibhedlela iqembu ngalinye elizifinyelelayo.",
+  "apr.gains.access.jobs": "Imisebenzi",
+  "apr.gains.access.schools": "Izikole",
+  "apr.gains.access.hospitals": "Izibhedlela",
+  "apr.gains.access.gaining": "Abahlali abafinyelela imisebenzi eminingi",
   "apr.perLitreUnit": "{currency} ngelitha",
   "apr.healthOff": "ayisetshenziswa: inzuzo yezempilo ayibalwa",
   "apr.mortalityFactor": "× {factor} ngokufa kwabantu abadala ezweni uma kuqhathaniswa ne-United Kingdom",

@@ -848,6 +848,15 @@ export const economicsId = {
   "apr.group.equity": "Siapa yang diuntungkan",
   "apr.choice.equity.0": "Tidak dihitung",
   "apr.choice.equity.1": "Ditampilkan di samping hasil",
+  "apr.gains.access.title": "Akses dalam 45 menit dengan angkutan umum, menurut kelompok pendapatan",
+  "apr.gains.access.note":
+    "Rata-rata jangkauan penduduk setiap kelompok, sebelum → sesudah skenario, dari akses ke peluang di tab GIS.",
+  "apr.gains.access.none":
+    "Jalankan “{tool}” di Zona permintaan pada tab GIS untuk menambahkan pekerjaan, sekolah, dan rumah sakit yang dijangkau setiap kelompok.",
+  "apr.gains.access.jobs": "Pekerjaan",
+  "apr.gains.access.schools": "Sekolah",
+  "apr.gains.access.hospitals": "Rumah sakit",
+  "apr.gains.access.gaining": "Penduduk yang menjangkau lebih banyak pekerjaan",
   "apr.perLitreUnit": "{currency} per liter",
   "apr.healthOff": "tidak dipakai: manfaat kesehatan tidak dihitung",
   "apr.mortalityFactor": "× {factor} untuk kematian dewasa negara dibanding Inggris Raya",

@@ -863,6 +863,15 @@ export const economicsAr = {
   "apr.group.equity": "من المستفيد",
   "apr.choice.equity.0": "غير محتسبة",
   "apr.choice.equity.1": "معروضة بجانب النتائج",
+  "apr.gains.access.title": "الوصول خلال 45 دقيقة بالنقل العام، حسب فئة الدخل",
+  "apr.gains.access.note":
+    "متوسط ما يصل إليه سكان كل فئة، قبل ← بعد السيناريو، من الوصول إلى الفرص في تبويب GIS.",
+  "apr.gains.access.none":
+    "شغّل “{tool}” ضمن مناطق الطلب في تبويب GIS لإضافة الوظائف والمدارس والمستشفيات التي تصل إليها كل فئة.",
+  "apr.gains.access.jobs": "الوظائف",
+  "apr.gains.access.schools": "المدارس",
+  "apr.gains.access.hospitals": "المستشفيات",
+  "apr.gains.access.gaining": "السكان الذين يصلون إلى وظائف أكثر",
   "apr.perLitreUnit": "{currency} لكل لتر",
   "apr.healthOff": "غير مستخدم: منفعة الصحة غير محتسبة",
   "apr.mortalityFactor": "× {factor} لوفيات البالغين في البلد مقارنة بالمملكة المتحدة",

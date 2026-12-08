@@ -184,7 +184,9 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    Green Book discount rate review's μ; 1 and 1.5 as low and high), zones without an income keep 1, and the
    weighted ENPV is the ENPV plus the present value of the users' benefit × (weighted ÷ unweighted − 1). It is
    shown beside the unweighted ENPV, never in its place, and stays out of the Monte Carlo run and the tornado
-   chart. Access to jobs, schools and hospitals by band waits for the accessibility work (issue #287).
+   chart. With a finished access-to-opportunities result from the GIS tab (issue #287), the card also shows each
+   band's residents' average jobs, schools and hospitals reachable within 45 minutes, before and after, and the
+   residents who reach more jobs; the access zones are banded by the same rule.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on

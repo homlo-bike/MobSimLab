@@ -7,6 +7,7 @@
  * country's: GDP per person stands in for household income, which the model does not have. Zones outside every
  * region with a GDP per person keep no income and are shown apart.
  */
+import { gains } from "../accessibility/model";
 import { regionAt, type Region, usable } from "../benefits/regions";
 
 /** 1 counts the equity weights beside the unweighted results, 0 leaves them out (the default). */
@@ -88,6 +89,46 @@ export function grade(benefit: number, benefitShare: number, peopleShare: number
   return (benefit > 0 ? level : -level) as Grade;
 }
 
+/** Purpose: the mean income of each of the country's fifths against its mean (share × 5), or null. */
+function fifthMeans(quintiles: readonly number[] | null | undefined): number[] | null {
+  return quintiles && quintiles.length === 5 && quintiles.every((q) => q > 0)
+    ? quintiles.map((q) => (q * 5) / 100)
+    : null;
+}
+
+/**
+ * Purpose: each zone's income band, 1 (lowest) to 5, or null without an income. With the country's fifths a
+ * zone goes to the fifth whose mean income is nearest its own on a log scale; without them the zones with an
+ * income are cut into fifths of their people, poorest first (each zone by the middle of its people).
+ * Inputs: the zones with their incomes and people, the country's fifths. Output: one band per zone. Pure.
+ */
+export function bandsOf(
+  zones: readonly { ratio: number | null; people: number }[],
+  quintiles: readonly number[] | null | undefined,
+): (number | null)[] {
+  const means = fifthMeans(quintiles);
+  const out: (number | null)[] = zones.map(() => null);
+  const known = zones.map((z, i) => ({ z, i })).filter(({ z }) => z.ratio !== null && z.ratio > 0);
+  if (means) {
+    for (const { z, i } of known) {
+      let best = 0;
+      for (let q = 1; q < 5; q++)
+        if (Math.abs(Math.log(z.ratio! / means[q]!)) < Math.abs(Math.log(z.ratio! / means[best]!))) best = q;
+      out[i] = best + 1;
+    }
+    return out;
+  }
+  const sorted = [...known].sort((a, b) => a.z.ratio! - b.z.ratio!);
+  const all = sorted.reduce((s, { z }) => s + Math.max(0, z.people), 0);
+  let before = 0;
+  for (const { z, i } of sorted) {
+    const mid = all > 0 ? (before + Math.max(0, z.people) / 2) / all : 0.5;
+    out[i] = Math.min(5, Math.floor(mid * 5) + 1);
+    before += Math.max(0, z.people);
+  }
+  return out;
+}
+
 /**
  * Purpose: who gains. With the country's income fifths (World Bank shares of income or consumption, in %),
  * a zone goes to the fifth whose mean income (share × 5, against the country's mean) is nearest on a log
@@ -104,30 +145,9 @@ export function whoGains(
   const benefit = zones.reduce((s, z) => s + z.benefit, 0);
   if (!(people > 0) && Math.abs(benefit) < 1e-9) return null;
   const known = zones.filter((z) => z.ratio !== null);
-  const means =
-    quintiles && quintiles.length === 5 && quintiles.every((q) => q > 0)
-      ? quintiles.map((q) => (q * 5) / 100)
-      : null;
-  const method = !known.length ? "none" : means ? "national" : "area";
-  const bandOf = new Map<IncomeZone, number>();
-  if (method === "national") {
-    for (const z of known) {
-      let best = 0;
-      for (let q = 1; q < 5; q++)
-        if (Math.abs(Math.log(z.ratio! / means![q]!)) < Math.abs(Math.log(z.ratio! / means![best]!)))
-          best = q;
-      bandOf.set(z, best + 1);
-    }
-  } else if (method === "area") {
-    const sorted = [...known].sort((a, b) => a.ratio! - b.ratio!);
-    const all = sorted.reduce((s, z) => s + Math.max(0, z.people), 0);
-    let before = 0;
-    for (const z of sorted) {
-      const mid = all > 0 ? (before + Math.max(0, z.people) / 2) / all : 0.5;
-      bandOf.set(z, Math.min(5, Math.floor(mid * 5) + 1));
-      before += Math.max(0, z.people);
-    }
-  }
+  const method = !known.length ? "none" : fifthMeans(quintiles) ? "national" : "area";
+  const of = bandsOf(zones, quintiles);
+  const bandOf = new Map(zones.map((z, i) => [z, of[i]] as const));
   const share = (v: number, t: number) => (Math.abs(t) > 1e-9 ? v / t : 0);
   const bands: Band[] = [1, 2, 3, 4, 5].map((band) => {
     const zs = known.filter((z) => bandOf.get(z) === band);
@@ -168,4 +188,65 @@ export function whoGains(
     lowestTwo: method === "none" ? null : share(bands[0]!.benefit + bands[1]!.benefit, benefit),
     weightFactor: Math.abs(benefit) > 1e-9 ? weighted / benefit : 1,
   };
+}
+
+/** The kinds of place whose access by band who gains shows, and the time limit (45 minutes, index 1). */
+export const ACCESS_BY_BAND = ["jobs", "schools", "hospitals"] as const;
+export const ACCESS_LIMIT = 1;
+
+/** One band's residents' average reach of each kind, before and after the scenario, and who gains. */
+export interface AccessBand {
+  /** 1 to 5, or 0 for the zones without an income. */
+  band: number;
+  people: number;
+  before: Record<(typeof ACCESS_BY_BAND)[number], number>;
+  after: Record<(typeof ACCESS_BY_BAND)[number], number>;
+  /** Residents who reach more jobs after than before. */
+  gainingJobs: number;
+}
+
+/**
+ * Purpose: access to jobs, schools and hospitals within 45 minutes by income band (#306, from #287's result):
+ * the residents' average reach before and after, and the residents who reach more jobs. The zones' incomes
+ * come from the planner's regions like the users' benefit's.
+ * Inputs: the access result's zones (centre, people) and reach before and after, the regions, the country's
+ * GDP per person and fifths. Output: the five bands, then the zones without an income (band 0) when there are
+ * any; null when no zone has people. Pure.
+ */
+export function accessByBand(
+  zones: readonly { at: [number, number]; population: number }[],
+  before: readonly Record<string, readonly number[]>[],
+  after: readonly Record<string, readonly number[]>[],
+  regions: readonly Region[],
+  national: number | null | undefined,
+  quintiles: readonly number[] | null | undefined,
+): AccessBand[] | null {
+  const inc = zoneIncomes(
+    zones.map((z) => ({ lonlat: z.at, people: z.population, benefit: 0 })),
+    regions,
+    national,
+  );
+  if (!inc.some((z) => z.people > 0)) return null;
+  const of = bandsOf(inc, quintiles);
+  const reach = (r: Record<string, readonly number[]> | undefined, k: string) => r?.[k]?.[ACCESS_LIMIT] ?? 0;
+  const row = (band: number): AccessBand => {
+    const idx = inc.map((_, i) => i).filter((i) => (of[i] ?? 0) === band);
+    const people = idx.reduce((s, i) => s + Math.max(0, inc[i]!.people), 0);
+    const avg = (rs: readonly Record<string, readonly number[]>[], k: string) =>
+      people > 0 ? idx.reduce((s, i) => s + Math.max(0, inc[i]!.people) * reach(rs[i], k), 0) / people : 0;
+    const pick = (rs: readonly Record<string, readonly number[]>[]) =>
+      Object.fromEntries(ACCESS_BY_BAND.map((k) => [k, avg(rs, k)])) as AccessBand["before"];
+    return {
+      band,
+      people,
+      before: pick(before),
+      after: pick(after),
+      gainingJobs: idx
+        .filter((i) => gains(reach(before[i], "jobs"), reach(after[i], "jobs")))
+        .reduce((s, i) => s + Math.max(0, inc[i]!.people), 0),
+    };
+  };
+  const out = [1, 2, 3, 4, 5].map(row);
+  const none = row(0);
+  return none.people > 0 ? [...out, none] : out;
 }

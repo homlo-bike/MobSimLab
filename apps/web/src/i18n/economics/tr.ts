@@ -855,6 +855,15 @@ export const economicsTr = {
   "apr.group.equity": "Kim kazanıyor",
   "apr.choice.equity.0": "Dahil değil",
   "apr.choice.equity.1": "Sonuçların yanında gösterilir",
+  "apr.gains.access.title": "Toplu taşımayla 45 dakikada erişim, gelir grubuna göre",
+  "apr.gains.access.note":
+    "Her grubun sakinlerinin ortalama erişimi, senaryodan önce → sonra, CBS sekmesindeki fırsatlara erişimden.",
+  "apr.gains.access.none":
+    "Her grubun erişebildiği işleri, okulları ve hastaneleri eklemek için CBS sekmesinde Talep bölgeleri altında “{tool}” çalıştırın.",
+  "apr.gains.access.jobs": "İşler",
+  "apr.gains.access.schools": "Okullar",
+  "apr.gains.access.hospitals": "Hastaneler",
+  "apr.gains.access.gaining": "Daha çok işe erişen sakinler",
   "apr.perLitreUnit": "litre başına {currency}",
   "apr.healthOff": "kullanılmıyor: sağlık faydası sayılmıyor",
   "apr.mortalityFactor": "× {factor}, ülkenin yetişkin ölümlülüğü Birleşik Krallık'ınkine göre",

@@ -53,6 +53,7 @@ import {
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
 import {
+  accessByBand,
   EQUITY_COUNT,
   EQUITY_ELASTICITY,
   type GainZone,
@@ -1887,6 +1888,27 @@ describe("who gains, by income band (#306)", () => {
     const on = screen.getByRole("region", { name: "Who gains" });
     expect(within(on).getByText("Equity weight")).toBeTruthy();
     expect(within(on).getByText(/^With equity weights \(Green Book, elasticity 1\.25\)/)).toBeTruthy();
+  });
+
+  it("gives access to jobs, schools and hospitals within 45 minutes by band, from the GIS tab's result", () => {
+    const zones = ZONES.map((z) => ({ at: z.lonlat, population: z.people }));
+    const r = (jobs: number) => ({ jobs: [0, jobs, 0], schools: [0, 2, 0], hospitals: [0, 1, 0] });
+    const before = [r(100), r(200), r(1000), r(50)];
+    const after = [r(300), r(200), r(1000), r(50)];
+    const rows = accessByBand(zones, before, after, REGIONS, 10_000, FIFTHS)!;
+    // Fifth 2 holds zones A and B (1,000 people each): 150 jobs on average before, 250 after; A gains.
+    expect(rows[1]).toEqual({
+      band: 2,
+      people: 2000,
+      before: { jobs: 150, schools: 2, hospitals: 1 },
+      after: { jobs: 250, schools: 2, hospitals: 1 },
+      gainingJobs: 1000,
+    });
+    expect(rows[3]!.gainingJobs).toBe(0);
+    // The zone outside every region comes last, as band 0.
+    expect(rows.at(-1)!.band).toBe(0);
+    expect(rows.at(-1)!.people).toBe(1000);
+    expect(accessByBand([], [], [], REGIONS, 10_000, FIFTHS)).toBeNull();
   });
 
   it("asks for a new demand run when the run does not split the benefit by zone", () => {

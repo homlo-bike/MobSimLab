@@ -835,6 +835,15 @@ export const economicsUr = {
   "apr.group.equity": "کس کو فائدہ ہوتا ہے",
   "apr.choice.equity.0": "شمار نہیں",
   "apr.choice.equity.1": "نتائج کے ساتھ دکھایا گیا",
+  "apr.gains.access.title": "پبلک ٹرانسپورٹ سے 45 منٹ میں رسائی، آمدنی کے گروپ کے لحاظ سے",
+  "apr.gains.access.note":
+    "ہر گروپ کے رہائشیوں کی اوسط رسائی، منظرنامے سے پہلے ← بعد، GIS ٹیب میں مواقع تک رسائی سے۔",
+  "apr.gains.access.none":
+    "ہر گروپ کی پہنچ میں ملازمتیں، اسکول اور ہسپتال شامل کرنے کے لیے GIS ٹیب میں طلب کے زون کے تحت “{tool}” چلائیں۔",
+  "apr.gains.access.jobs": "ملازمتیں",
+  "apr.gains.access.schools": "اسکول",
+  "apr.gains.access.hospitals": "ہسپتال",
+  "apr.gains.access.gaining": "زیادہ ملازمتوں تک پہنچنے والے رہائشی",
   "apr.perLitreUnit": "{currency} فی لیٹر",
   "apr.healthOff": "استعمال نہیں: صحت کا فائدہ شمار نہیں",
   "apr.mortalityFactor": "× {factor} ملک کی بالغ اموات کے لیے، برطانیہ کے مقابلے میں",

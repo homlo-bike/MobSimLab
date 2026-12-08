@@ -841,6 +841,15 @@ export const economicsMr = {
   "apr.group.equity": "कोणाला फायदा होतो",
   "apr.choice.equity.0": "मोजले नाही",
   "apr.choice.equity.1": "निकालांच्या शेजारी दाखवले",
+  "apr.gains.access.title": "सार्वजनिक वाहतुकीने 45 मिनिटांत पोहोच, उत्पन्न गटानुसार",
+  "apr.gains.access.note":
+    "प्रत्येक गटातील रहिवाशांची सरासरी पोहोच, परिस्थितीपूर्वी → नंतर, GIS टॅबमधील संधींपर्यंत पोहोचमधून.",
+  "apr.gains.access.none":
+    "प्रत्येक गटाला पोहोचता येणाऱ्या नोकऱ्या, शाळा आणि रुग्णालये जोडण्यासाठी GIS टॅबमध्ये मागणी झोन अंतर्गत “{tool}” चालवा.",
+  "apr.gains.access.jobs": "नोकऱ्या",
+  "apr.gains.access.schools": "शाळा",
+  "apr.gains.access.hospitals": "रुग्णालये",
+  "apr.gains.access.gaining": "अधिक नोकऱ्यांपर्यंत पोहोचणारे रहिवासी",
   "apr.perLitreUnit": "प्रति लिटर {currency}",
   "apr.healthOff": "वापरले नाही: आरोग्य लाभ मोजला नाही",
   "apr.mortalityFactor": "× {factor} युनायटेड किंगडमच्या तुलनेत देशाच्या प्रौढ मृत्युदरासाठी",

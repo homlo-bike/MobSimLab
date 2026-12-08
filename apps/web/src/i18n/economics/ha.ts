@@ -854,6 +854,15 @@ export const economicsHa = {
   "apr.group.equity": "Wa ke amfana",
   "apr.choice.equity.0": "Ba a ƙidaya ba",
   "apr.choice.equity.1": "Ana nunawa kusa da sakamako",
+  "apr.gains.access.title": "Isa cikin minti 45 ta sufuri na jama'a, bisa rukunin kuɗin shiga",
+  "apr.gains.access.note":
+    "Matsakaicin isar mazaunan kowane rukuni, kafin → bayan yanayin, daga isa ga damammaki a shafin GIS.",
+  "apr.gains.access.none":
+    "Gudanar da “{tool}” a ƙarƙashin Yankunan buƙata a shafin GIS don ƙara ayyuka, makarantu da asibitocin da kowane rukuni ke isa.",
+  "apr.gains.access.jobs": "Ayyuka",
+  "apr.gains.access.schools": "Makarantu",
+  "apr.gains.access.hospitals": "Asibitoci",
+  "apr.gains.access.gaining": "Mazaunan da ke isa ga ƙarin ayyuka",
   "apr.perLitreUnit": "{currency} kan kowace lita",
   "apr.healthOff": "ba a amfani: ba a ƙirga fa'idar lafiya ba",
   "apr.mortalityFactor": "× {factor} saboda mace-macen manya a ƙasar idan aka kwatanta da Birtaniya",

@@ -840,6 +840,15 @@ export const economicsEn = {
   "apr.group.equity": "Who gains",
   "apr.choice.equity.0": "Left out",
   "apr.choice.equity.1": "Shown beside the results",
+  "apr.gains.access.title": "Access within 45 minutes by public transport, by income band",
+  "apr.gains.access.note":
+    "Each band's residents' average reach, before → after the scenario, from Access to opportunities in the GIS tab.",
+  "apr.gains.access.none":
+    "Run {tool} under Demand zones in the GIS tab to add the jobs, schools and hospitals each band can reach.",
+  "apr.gains.access.jobs": "Jobs",
+  "apr.gains.access.schools": "Schools",
+  "apr.gains.access.hospitals": "Hospitals",
+  "apr.gains.access.gaining": "Residents who reach more jobs",
   "apr.perLitreUnit": "{currency} per litre",
   "apr.healthOff": "not used: the health benefit is left out",
   "apr.mortalityFactor": "× {factor} for the country's adult mortality against the United Kingdom's",

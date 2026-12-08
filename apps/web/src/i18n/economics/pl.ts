@@ -871,6 +871,15 @@ export const economicsPl = {
   "apr.group.equity": "Kto zyskuje",
   "apr.choice.equity.0": "Pominięte",
   "apr.choice.equity.1": "Pokazane obok wyników",
+  "apr.gains.access.title": "Dostępność w 45 minut transportem publicznym, według grupy dochodowej",
+  "apr.gains.access.note":
+    "Średni zasięg mieszkańców każdej grupy, przed → po scenariuszu, z dostępności celów w karcie GIS.",
+  "apr.gains.access.none":
+    "Uruchom “{tool}” w Strefach popytu w karcie GIS, aby dodać miejsca pracy, szkoły i szpitale osiągalne dla każdej grupy.",
+  "apr.gains.access.jobs": "Miejsca pracy",
+  "apr.gains.access.schools": "Szkoły",
+  "apr.gains.access.hospitals": "Szpitale",
+  "apr.gains.access.gaining": "Mieszkańcy, którzy docierają do większej liczby miejsc pracy",
   "apr.perLitreUnit": "{currency} za litr",
   "apr.healthOff": "nieużywane: korzyść zdrowotna jest pominięta",
   "apr.mortalityFactor": "× {factor} za umieralność dorosłych w kraju względem Wielkiej Brytanii",

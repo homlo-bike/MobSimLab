@@ -837,6 +837,15 @@ export const economicsFa = {
   "apr.group.equity": "چه کسی سود می‌برد",
   "apr.choice.equity.0": "شمرده نمی‌شود",
   "apr.choice.equity.1": "در کنار نتایج نشان داده می‌شود",
+  "apr.gains.access.title": "دسترسی در ۴۵ دقیقه با حمل‌ونقل عمومی، بر پایه گروه درآمدی",
+  "apr.gains.access.note":
+    "میانگین دسترسی ساکنان هر گروه، پیش ← پس از سناریو، از دسترسی به فرصت‌ها در زبانه GIS.",
+  "apr.gains.access.none":
+    "برای افزودن شغل‌ها، مدرسه‌ها و بیمارستان‌هایی که هر گروه به آن‌ها می‌رسد، “{tool}” را در بخش ناحیه‌های تقاضا در زبانه GIS اجرا کنید.",
+  "apr.gains.access.jobs": "شغل‌ها",
+  "apr.gains.access.schools": "مدرسه‌ها",
+  "apr.gains.access.hospitals": "بیمارستان‌ها",
+  "apr.gains.access.gaining": "ساکنانی که به شغل‌های بیشتری می‌رسند",
   "apr.perLitreUnit": "{currency} برای هر لیتر",
   "apr.healthOff": "استفاده نمی‌شود: منفعت سلامت حساب نمی‌شود",
   "apr.mortalityFactor": "× {factor} برای مرگ‌ومیر بزرگسالان کشور نسبت به بریتانیا",

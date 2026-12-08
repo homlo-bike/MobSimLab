@@ -24,7 +24,17 @@ import type { EnergyEstimate } from "../energy/types";
 import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
 import { TablePart } from "../tables/sections";
 import { type BackCheckRow, type BackCheckValue, ridershipBackCheck } from "./backcheck";
-import { EQUITY_COUNT, EQUITY_ELASTICITY, whoGains, type WhoGains, zoneIncomes } from "./equity";
+import {
+  ACCESS_BY_BAND,
+  type AccessBand,
+  accessByBand,
+  EQUITY_COUNT,
+  EQUITY_ELASTICITY,
+  whoGains,
+  type WhoGains,
+  zoneIncomes,
+} from "./equity";
+import type { AccessResult } from "../accessibility/AccessibilityAnalysis";
 import type { Region } from "../benefits/regions";
 import {
   type Appraisal,
@@ -101,6 +111,8 @@ interface Props {
   demand: DemandRidership | null;
   /** The planner's regions (GIS tab), for each zone's GDP per person in who gains (#306). */
   regions?: Region[];
+  /** The last access-to-opportunities result of the GIS tab (#287), for access by income band. */
+  access?: AccessResult | null;
   preferences: PreferencesDoc | null;
   onPreferences?: (doc: PreferencesDoc) => void;
   doc: AppraisalDoc | null;
@@ -145,6 +157,7 @@ export function AppraisalSection({
   facts = null,
   demand,
   regions,
+  access = null,
   preferences,
   onPreferences,
   doc,
@@ -194,6 +207,20 @@ export function AppraisalSection({
           )
         : null,
     [demand?.zones, regions, benefits?.gdpPerCapita, country.quintiles, elasticity],
+  );
+  const accessBands = useMemo(
+    () =>
+      access
+        ? accessByBand(
+            access.zones,
+            access.before,
+            access.after,
+            regions ?? [],
+            benefits?.gdpPerCapita,
+            country.quintiles,
+          )
+        : null,
+    [access, regions, benefits?.gdpPerCapita, country.quintiles],
   );
   const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
   const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
@@ -316,6 +343,7 @@ export function AppraisalSection({
             {demand?.appraisal && (
               <WhoGainsTable
                 g={gains}
+                access={accessBands}
                 old={!demand.zones}
                 total={total.central}
                 weights={paramValue(EQUITY_COUNT, "*", prefs)[1] >= 0.5}
@@ -1568,6 +1596,7 @@ function AffordabilityLine({ a, money }: { a: Affordability; money: (v: number) 
  */
 function WhoGainsTable({
   g,
+  access,
   old,
   total,
   weights,
@@ -1575,6 +1604,7 @@ function WhoGainsTable({
   money,
 }: {
   g: WhoGains | null;
+  access: AccessBand[] | null;
   old: boolean;
   total: { enpv: number; user: number };
   weights: boolean;
@@ -1657,6 +1687,7 @@ function WhoGainsTable({
           <p className="mt-2 text-xs text-slate-500">{t("apr.gains.gradeNote")}</p>
         </div>
       )}
+      {banded && <AccessByBand rows={access} />}
       {weights && g && (
         <p className="mt-2 text-sm text-slate-800">
           {t("apr.gains.weighted", {
@@ -1668,6 +1699,54 @@ function WhoGainsTable({
         </p>
       )}
     </section>
+  );
+}
+
+/**
+ * Purpose: access to jobs, schools and hospitals within 45 minutes by income band, from the GIS tab's access
+ * to opportunities (#287): each band's residents' average reach before and after the scenario, and the
+ * residents who reach more jobs. Without a result, a line says where to run it.
+ */
+function AccessByBand({ rows }: { rows: AccessBand[] | null }) {
+  const { t } = useI18n();
+  const n = (v: number) => sig(Math.round(v));
+  if (!rows)
+    return (
+      <p className="mt-3 text-xs text-slate-500">{t("apr.gains.access.none", { tool: t("acc.title") })}</p>
+    );
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <p className="text-sm font-medium text-slate-800">{t("apr.gains.access.title")}</p>
+      <p className="mt-1 text-xs text-slate-500">{t("apr.gains.access.note")}</p>
+      <table className="mt-2 w-full min-w-[40rem] text-sm">
+        <thead>
+          <tr className="border-b border-slate-200">
+            <th className={th}>{t("apr.gains.col.band")}</th>
+            {ACCESS_BY_BAND.map((k) => (
+              <th key={k} className={`${th} text-right`}>
+                {t(`apr.gains.access.${k}` as MessageKey)}
+              </th>
+            ))}
+            <th className={`${th} text-right`}>{t("apr.gains.access.gaining")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.band} className={`border-b border-slate-100${r.band ? "" : " text-slate-500"}`}>
+              <td className={td}>
+                {t(r.band ? (`apr.gains.band.${r.band}` as MessageKey) : "apr.gains.unknown")}
+              </td>
+              {ACCESS_BY_BAND.map((k) => (
+                <td key={k} className={num}>
+                  {r.people > 0 ? `${n(r.before[k])} → ${n(r.after[k])}` : "–"}
+                </td>
+              ))}
+              <td className={num}>{r.people > 0 ? n(r.gainingJobs) : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

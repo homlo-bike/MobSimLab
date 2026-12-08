@@ -846,6 +846,15 @@ export const economicsVi = {
   "apr.group.equity": "Ai được lợi",
   "apr.choice.equity.0": "Không tính",
   "apr.choice.equity.1": "Hiển thị bên cạnh kết quả",
+  "apr.gains.access.title": "Tiếp cận trong 45 phút bằng giao thông công cộng, theo nhóm thu nhập",
+  "apr.gains.access.note":
+    "Mức tiếp cận trung bình của cư dân mỗi nhóm, trước → sau kịch bản, từ khả năng tiếp cận cơ hội trong thẻ GIS.",
+  "apr.gains.access.none":
+    "Chạy “{tool}” trong Vùng nhu cầu ở thẻ GIS để thêm việc làm, trường học và bệnh viện mỗi nhóm tiếp cận được.",
+  "apr.gains.access.jobs": "Việc làm",
+  "apr.gains.access.schools": "Trường học",
+  "apr.gains.access.hospitals": "Bệnh viện",
+  "apr.gains.access.gaining": "Cư dân tiếp cận được nhiều việc làm hơn",
   "apr.perLitreUnit": "{currency} mỗi lít",
   "apr.healthOff": "không dùng: lợi ích sức khỏe không được tính",
   "apr.mortalityFactor": "× {factor} cho tỷ lệ tử vong người trưởng thành của quốc gia so với Vương quốc Anh",

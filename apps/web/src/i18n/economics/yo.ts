@@ -840,6 +840,15 @@ export const economicsYo = {
   "apr.group.equity": "Ta ni ó jàǹfààní",
   "apr.choice.equity.0": "A kò kà á",
   "apr.choice.equity.1": "A fi hàn lẹ́gbẹ̀ẹ́ àbájáde",
+  "apr.gains.access.title": "Ìráyè láàrin ìṣẹ́jú 45 pẹ̀lú ọkọ̀ ìrìnnà gbogbogbò, gẹ́gẹ́ bí ẹgbẹ́ owó-wíwọlé",
+  "apr.gains.access.note":
+    "Àròpín ohun tí àwọn olùgbé ẹgbẹ́ kọ̀ọ̀kan ń dé, ṣáájú → lẹ́yìn àbá náà, láti ìráyè sí àǹfààní nínú táàbù GIS.",
+  "apr.gains.access.none":
+    "Ṣe “{tool}” lábẹ́ Àwọn agbègbè ìbéèrè nínú táàbù GIS láti fi iṣẹ́, ilé-ìwé àti ilé-ìwòsàn tí ẹgbẹ́ kọ̀ọ̀kan ń dé kún un.",
+  "apr.gains.access.jobs": "Iṣẹ́",
+  "apr.gains.access.schools": "Ilé-ìwé",
+  "apr.gains.access.hospitals": "Ilé-ìwòsàn",
+  "apr.gains.access.gaining": "Àwọn olùgbé tí ó ń dé iṣẹ́ púpọ̀ sí i",
   "apr.perLitreUnit": "{currency} fún lítà kan",
   "apr.healthOff": "a kò lò ó: a kò ka àǹfààní ìlera",
   "apr.mortalityFactor": "× {factor} fún ikú àwọn àgbàlagbà orílẹ̀-èdè ní ìfiwéra pẹ̀lú ti United Kingdom",

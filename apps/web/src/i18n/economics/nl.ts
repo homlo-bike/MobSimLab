@@ -857,6 +857,15 @@ export const economicsNl = {
   "apr.group.equity": "Wie wint er",
   "apr.choice.equity.0": "Niet meegeteld",
   "apr.choice.equity.1": "Naast de resultaten getoond",
+  "apr.gains.access.title": "Bereikbaarheid binnen 45 minuten met het ov, per inkomensgroep",
+  "apr.gains.access.note":
+    "Gemiddeld bereik van de bewoners van elke groep, voor → na het scenario, uit Bereikbaarheid van bestemmingen op het GIS-tabblad.",
+  "apr.gains.access.none":
+    "Draai “{tool}” onder Vraagzones op het GIS-tabblad om de banen, scholen en ziekenhuizen toe te voegen die elke groep bereikt.",
+  "apr.gains.access.jobs": "Banen",
+  "apr.gains.access.schools": "Scholen",
+  "apr.gains.access.hospitals": "Ziekenhuizen",
+  "apr.gains.access.gaining": "Bewoners die meer banen bereiken",
   "apr.perLitreUnit": "{currency} per liter",
   "apr.healthOff": "niet gebruikt: de gezondheidsbaat wordt niet meegeteld",
   "apr.mortalityFactor":

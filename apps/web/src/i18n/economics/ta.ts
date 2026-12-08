@@ -860,6 +860,15 @@ export const economicsTa = {
   "apr.group.equity": "யாருக்கு பயன்",
   "apr.choice.equity.0": "சேர்க்கப்படவில்லை",
   "apr.choice.equity.1": "முடிவுகளின் அருகில் காட்டப்படும்",
+  "apr.gains.access.title": "பொதுப் போக்குவரத்தில் 45 நிமிடங்களில் அணுகல், வருமானக் குழுவாரியாக",
+  "apr.gains.access.note":
+    "ஒவ்வொரு குழுவின் குடியிருப்பாளர்களின் சராசரி அணுகல், சூழ்நிலைக்கு முன் → பின், GIS தாவலின் வாய்ப்புகளுக்கான அணுகலிலிருந்து.",
+  "apr.gains.access.none":
+    "ஒவ்வொரு குழுவும் அடையும் வேலைகள், பள்ளிகள், மருத்துவமனைகளைச் சேர்க்க GIS தாவலில் தேவை மண்டலங்களின் கீழ் “{tool}” இயக்கவும்.",
+  "apr.gains.access.jobs": "வேலைகள்",
+  "apr.gains.access.schools": "பள்ளிகள்",
+  "apr.gains.access.hospitals": "மருத்துவமனைகள்",
+  "apr.gains.access.gaining": "அதிக வேலைகளை அடையும் குடியிருப்பாளர்கள்",
   "apr.perLitreUnit": "லிட்டருக்கு {currency}",
   "apr.healthOff": "பயன்படுத்தவில்லை: ஆரோக்கிய நன்மை கணக்கிடப்படவில்லை",
   "apr.mortalityFactor":

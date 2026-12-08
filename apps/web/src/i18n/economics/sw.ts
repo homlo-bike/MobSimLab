@@ -856,6 +856,15 @@ export const economicsSw = {
   "apr.group.equity": "Nani ananufaika",
   "apr.choice.equity.0": "Haihesabiwi",
   "apr.choice.equity.1": "Inaonyeshwa kando ya matokeo",
+  "apr.gains.access.title": "Ufikiaji ndani ya dakika 45 kwa usafiri wa umma, kwa kundi la kipato",
+  "apr.gains.access.note":
+    "Wastani wa ufikiaji wa wakazi wa kila kundi, kabla → baada ya hali, kutoka ufikiaji wa fursa kwenye kichupo cha GIS.",
+  "apr.gains.access.none":
+    "Endesha “{tool}” chini ya Maeneo ya mahitaji kwenye kichupo cha GIS ili kuongeza kazi, shule na hospitali ambazo kila kundi linafikia.",
+  "apr.gains.access.jobs": "Kazi",
+  "apr.gains.access.schools": "Shule",
+  "apr.gains.access.hospitals": "Hospitali",
+  "apr.gains.access.gaining": "Wakazi wanaofikia kazi zaidi",
   "apr.perLitreUnit": "{currency} kwa lita",
   "apr.healthOff": "haitumiki: faida ya afya haihesabiwi",
   "apr.mortalityFactor": "× {factor} kwa vifo vya watu wazima nchini ukilinganisha na Uingereza",

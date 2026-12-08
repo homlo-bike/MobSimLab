@@ -837,6 +837,15 @@ export const economicsHi = {
   "apr.group.equity": "किसे लाभ होता है",
   "apr.choice.equity.0": "नहीं गिना गया",
   "apr.choice.equity.1": "परिणामों के साथ दिखाया गया",
+  "apr.gains.access.title": "सार्वजनिक परिवहन से 45 मिनट में पहुँच, आय समूह के अनुसार",
+  "apr.gains.access.note":
+    "हर समूह के निवासियों की औसत पहुँच, परिदृश्य से पहले → बाद, GIS टैब में अवसरों तक पहुँच से।",
+  "apr.gains.access.none":
+    "हर समूह की पहुँच वाली नौकरियाँ, स्कूल और अस्पताल जोड़ने के लिए GIS टैब में मांग ज़ोन के तहत “{tool}” चलाएँ।",
+  "apr.gains.access.jobs": "नौकरियाँ",
+  "apr.gains.access.schools": "स्कूल",
+  "apr.gains.access.hospitals": "अस्पताल",
+  "apr.gains.access.gaining": "अधिक नौकरियों तक पहुँचने वाले निवासी",
   "apr.perLitreUnit": "{currency} प्रति लीटर",
   "apr.healthOff": "उपयोग नहीं: स्वास्थ्य लाभ नहीं गिना गया",
   "apr.mortalityFactor": "× {factor} देश की वयस्क मृत्यु दर बनाम यूनाइटेड किंगडम के लिए",

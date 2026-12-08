@@ -873,6 +873,15 @@ export const economicsFr = {
   "apr.group.equity": "Qui y gagne",
   "apr.choice.equity.0": "Non comptées",
   "apr.choice.equity.1": "Affichées à côté des résultats",
+  "apr.gains.access.title": "Accès en 45 minutes en transport public, par tranche de revenu",
+  "apr.gains.access.note":
+    "Accès moyen des habitants de chaque tranche, avant → après le scénario, issu de l'accès aux opportunités dans l'onglet SIG.",
+  "apr.gains.access.none":
+    "Lancez “{tool}” sous Zones de demande dans l'onglet SIG pour ajouter les emplois, écoles et hôpitaux accessibles par tranche.",
+  "apr.gains.access.jobs": "Emplois",
+  "apr.gains.access.schools": "Écoles",
+  "apr.gains.access.hospitals": "Hôpitaux",
+  "apr.gains.access.gaining": "Habitants qui atteignent plus d'emplois",
   "apr.perLitreUnit": "{currency} par litre",
   "apr.healthOff": "non utilisé : le bénéfice santé n'est pas compté",
   "apr.mortalityFactor": "× {factor} pour la mortalité adulte du pays par rapport à celle du Royaume-Uni",

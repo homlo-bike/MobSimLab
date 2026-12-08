@@ -870,6 +870,15 @@ export const economicsUk = {
   "apr.group.equity": "Хто виграє",
   "apr.choice.equity.0": "Не враховуються",
   "apr.choice.equity.1": "Показані поряд з результатами",
+  "apr.gains.access.title": "Доступність за 45 хвилин громадським транспортом, за групами доходу",
+  "apr.gains.access.note":
+    "Середня доступність для мешканців кожної групи, до → після сценарію, з доступності об'єктів на вкладці ГІС.",
+  "apr.gains.access.none":
+    "Запустіть “{tool}” у розділі «Зони попиту» на вкладці ГІС, щоб додати робочі місця, школи й лікарні, доступні кожній групі.",
+  "apr.gains.access.jobs": "Робочі місця",
+  "apr.gains.access.schools": "Школи",
+  "apr.gains.access.hospitals": "Лікарні",
+  "apr.gains.access.gaining": "Мешканці, яким доступно більше робочих місць",
   "apr.perLitreUnit": "{currency} за літр",
   "apr.healthOff": "не використовується: вигода для здоров'я не враховується",
   "apr.mortalityFactor": "× {factor} за смертність дорослих у країні порівняно з Великою Британією",

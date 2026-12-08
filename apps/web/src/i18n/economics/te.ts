@@ -844,6 +844,15 @@ export const economicsTe = {
   "apr.group.equity": "ఎవరికి లాభం",
   "apr.choice.equity.0": "లెక్కించలేదు",
   "apr.choice.equity.1": "ఫలితాల పక్కన చూపబడుతుంది",
+  "apr.gains.access.title": "ప్రజా రవాణాతో 45 నిమిషాల్లో చేరువ, ఆదాయ సమూహం వారీగా",
+  "apr.gains.access.note":
+    "ప్రతి సమూహ నివాసుల సగటు చేరువ, సందర్భానికి ముందు → తర్వాత, GIS ట్యాబ్‌లోని అవకాశాలకు చేరువ నుంచి.",
+  "apr.gains.access.none":
+    "ప్రతి సమూహం చేరగల ఉద్యోగాలు, పాఠశాలలు, ఆసుపత్రులను జోడించడానికి GIS ట్యాబ్‌లో డిమాండ్ జోన్ల కింద “{tool}” నడపండి.",
+  "apr.gains.access.jobs": "ఉద్యోగాలు",
+  "apr.gains.access.schools": "పాఠశాలలు",
+  "apr.gains.access.hospitals": "ఆసుపత్రులు",
+  "apr.gains.access.gaining": "ఎక్కువ ఉద్యోగాలకు చేరే నివాసులు",
   "apr.perLitreUnit": "లీటరుకు {currency}",
   "apr.healthOff": "ఉపయోగించలేదు: ఆరోగ్య ప్రయోజనం లెక్కించలేదు",
   "apr.mortalityFactor": "× {factor} యునైటెడ్ కింగ్‌డమ్‌తో పోలిస్తే దేశ వయోజన మరణాల రేటుకు",

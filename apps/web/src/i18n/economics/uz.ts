@@ -857,6 +857,15 @@ export const economicsUz = {
   "apr.group.equity": "Kim yutadi",
   "apr.choice.equity.0": "Hisobga olinmaydi",
   "apr.choice.equity.1": "Natijalar yonida ko‘rsatiladi",
+  "apr.gains.access.title": "Jamoat transportida 45 daqiqada yetib borish, daromad guruhi bo‘yicha",
+  "apr.gains.access.note":
+    "Har bir guruh aholisining o‘rtacha yetib borishi, ssenariydan oldin → keyin, GIS yorlig‘idagi imkoniyatlarga yetib borishdan.",
+  "apr.gains.access.none":
+    "Har bir guruh yetib boradigan ish joylari, maktablar va shifoxonalarni qo‘shish uchun GIS yorlig‘idagi Talab zonalari bo‘limida “{tool}” ishga tushiring.",
+  "apr.gains.access.jobs": "Ish joylari",
+  "apr.gains.access.schools": "Maktablar",
+  "apr.gains.access.hospitals": "Shifoxonalar",
+  "apr.gains.access.gaining": "Ko‘proq ish joyiga yetib boradigan aholi",
   "apr.perLitreUnit": "litriga {currency}",
   "apr.healthOff": "ishlatilmaydi: salomatlik foydasi hisoblanmaydi",
   "apr.mortalityFactor": "× {factor} mamlakatdagi kattalar o'limi Buyuk Britaniyanikiga nisbatan",

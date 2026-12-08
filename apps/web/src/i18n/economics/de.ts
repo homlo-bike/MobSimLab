@@ -869,6 +869,15 @@ export const economicsDe = {
   "apr.group.equity": "Wer profitiert",
   "apr.choice.equity.0": "Nicht berücksichtigt",
   "apr.choice.equity.1": "Neben den Ergebnissen gezeigt",
+  "apr.gains.access.title": "Erreichbarkeit in 45 Minuten mit dem ÖPNV, nach Einkommensgruppe",
+  "apr.gains.access.note":
+    "Durchschnittliche Erreichbarkeit der Bewohner jeder Gruppe, vorher → nachher, aus „Erreichbarkeit von Zielen“ im GIS-Tab.",
+  "apr.gains.access.none":
+    "Starten Sie “{tool}” unter Nachfragezonen im GIS-Tab, um die für jede Gruppe erreichbaren Arbeitsplätze, Schulen und Krankenhäuser zu ergänzen.",
+  "apr.gains.access.jobs": "Arbeitsplätze",
+  "apr.gains.access.schools": "Schulen",
+  "apr.gains.access.hospitals": "Krankenhäuser",
+  "apr.gains.access.gaining": "Bewohner, die mehr Arbeitsplätze erreichen",
   "apr.perLitreUnit": "{currency} je Liter",
   "apr.healthOff": "nicht verwendet: der Gesundheitsnutzen wird nicht gezählt",
   "apr.mortalityFactor":

@@ -864,6 +864,15 @@ export const economicsPt = {
   "apr.group.equity": "Quem ganha",
   "apr.choice.equity.0": "Não contados",
   "apr.choice.equity.1": "Mostrados ao lado dos resultados",
+  "apr.gains.access.title": "Acesso em 45 minutos por transporte público, por faixa de renda",
+  "apr.gains.access.note":
+    "Alcance médio dos moradores de cada faixa, antes → depois do cenário, do acesso a oportunidades na aba SIG.",
+  "apr.gains.access.none":
+    "Execute “{tool}” em Zonas de demanda na aba SIG para incluir os empregos, escolas e hospitais que cada faixa alcança.",
+  "apr.gains.access.jobs": "Empregos",
+  "apr.gains.access.schools": "Escolas",
+  "apr.gains.access.hospitals": "Hospitais",
+  "apr.gains.access.gaining": "Moradores que alcançam mais empregos",
   "apr.perLitreUnit": "{currency} por litro",
   "apr.healthOff": "não usado: o benefício de saúde não é contado",
   "apr.mortalityFactor": "× {factor} pela mortalidade adulta do país em relação à do Reino Unido",

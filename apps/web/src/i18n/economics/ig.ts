@@ -842,6 +842,15 @@ export const economicsIg = {
   "apr.group.equity": "Onye na-erite uru",
   "apr.choice.equity.0": "Agụghị ya",
   "apr.choice.equity.1": "Egosiri n'akụkụ nsonaazụ",
+  "apr.gains.access.title": "Ịnweta n'ime nkeji 45 site n'ụgbọ njem ọha, dịka otu ego mbata",
+  "apr.gains.access.note":
+    "Nkezi ihe ndị bi n'otu ọ bụla na-eru, tupu → mgbe ọnọdụ ahụ gasịrị, site na ịnweta ohere na taabụ GIS.",
+  "apr.gains.access.none":
+    "Mee “{tool}” n'okpuru Mpaghara achọrọ na taabụ GIS iji tinye ọrụ, ụlọ akwụkwọ na ụlọ ọgwụ otu ọ bụla na-eru.",
+  "apr.gains.access.jobs": "Ọrụ",
+  "apr.gains.access.schools": "Ụlọ akwụkwọ",
+  "apr.gains.access.hospitals": "Ụlọ ọgwụ",
+  "apr.gains.access.gaining": "Ndị bi na-eru ọrụ karịa",
   "apr.perLitreUnit": "{currency} kwa lita",
   "apr.healthOff": "ejighi ya: agụghị uru ahụike",
   "apr.mortalityFactor": "× {factor} maka ọnwụ ndị okenye na mba ahụ ma e jiri ya tụnyere United Kingdom",

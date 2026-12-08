@@ -832,6 +832,15 @@ export const economicsBn = {
   "apr.group.equity": "কে লাভবান হয়",
   "apr.choice.equity.0": "গণনা করা হয়নি",
   "apr.choice.equity.1": "ফলাফলের পাশে দেখানো",
+  "apr.gains.access.title": "গণপরিবহনে 45 মিনিটে পৌঁছানো, আয়ের দল অনুযায়ী",
+  "apr.gains.access.note":
+    "প্রতিটি দলের বাসিন্দাদের গড় নাগাল, পরিস্থিতির আগে → পরে, GIS ট্যাবের সুযোগে পৌঁছানো থেকে।",
+  "apr.gains.access.none":
+    "প্রতিটি দলের নাগালের চাকরি, স্কুল ও হাসপাতাল যোগ করতে GIS ট্যাবে চাহিদা জোনের অধীনে “{tool}” চালান।",
+  "apr.gains.access.jobs": "চাকরি",
+  "apr.gains.access.schools": "স্কুল",
+  "apr.gains.access.hospitals": "হাসপাতাল",
+  "apr.gains.access.gaining": "যে বাসিন্দারা বেশি চাকরিতে পৌঁছায়",
   "apr.perLitreUnit": "প্রতি লিটার {currency}",
   "apr.healthOff": "ব্যবহৃত নয়: স্বাস্থ্য সুফল গণনা করা হয়নি",
   "apr.mortalityFactor": "× {factor} যুক্তরাজ্যের তুলনায় দেশের প্রাপ্তবয়স্ক মৃত্যুহারের জন্য",

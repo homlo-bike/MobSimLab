@@ -864,6 +864,15 @@ export const economicsIt = {
   "apr.group.equity": "Chi ci guadagna",
   "apr.choice.equity.0": "Non contati",
   "apr.choice.equity.1": "Mostrati accanto ai risultati",
+  "apr.gains.access.title": "Accessibilità in 45 minuti con il trasporto pubblico, per fascia di reddito",
+  "apr.gains.access.note":
+    "Raggiungibilità media dei residenti di ogni fascia, prima → dopo lo scenario, dall'accesso alle opportunità nella scheda GIS.",
+  "apr.gains.access.none":
+    "Eseguite “{tool}” in Zone di domanda nella scheda GIS per aggiungere posti di lavoro, scuole e ospedali raggiungibili per fascia.",
+  "apr.gains.access.jobs": "Posti di lavoro",
+  "apr.gains.access.schools": "Scuole",
+  "apr.gains.access.hospitals": "Ospedali",
+  "apr.gains.access.gaining": "Residenti che raggiungono più posti di lavoro",
   "apr.perLitreUnit": "{currency} al litro",
   "apr.healthOff": "non usato: il beneficio per la salute non è contato",
   "apr.mortalityFactor": "× {factor} per la mortalità adulta del paese rispetto a quella del Regno Unito",
