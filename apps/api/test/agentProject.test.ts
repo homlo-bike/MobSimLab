@@ -145,40 +145,69 @@ async function connect(
       },
     ]),
   };
+  const costs = (id: string) => {
+    known(id);
+    return {
+      estimate: {
+        items: [
+          {
+            category: "at_grade",
+            mode: "tram",
+            line: null,
+            label: "Track 1, double track",
+            quantity: 2,
+            unit: "km",
+            rate: [1, 2, 3],
+            amount: [2, 4, 6],
+            param: "cost.civil.at_grade_per_km",
+          },
+        ],
+        lines: [{ id: "rail:l1", name: "T1", mode: "tram", lengthKm: 2, fleet: 4 }],
+        modes: ["tram"],
+        notes: ["one note of the estimate"],
+      },
+      construction: [2, 4, 6],
+      operating: [1, 2, 3],
+      currency: "SYP",
+      country: "SY",
+      income: "LIC",
+      rate: 1,
+      prices: { currency: "SYP", ppp: 4, fx: 10, escalation: 1, year: 2023 },
+      perIntl: 4,
+      perUsd: 10,
+      notes: ["one note of the build"],
+    };
+  };
   const projectRuns = {
-    costTables: vi.fn(async (_a: unknown, id: string) => {
-      known(id);
-      return {
-        estimate: {
-          items: [
-            {
-              category: "at_grade",
-              mode: "tram",
-              line: null,
-              label: "Track 1, double track",
-              quantity: 2,
-              unit: "km",
-              rate: [1, 2, 3],
-              amount: [2, 4, 6],
-              param: "cost.civil.at_grade_per_km",
-            },
-          ],
-          lines: [{ id: "rail:l1", name: "T1", mode: "tram", lengthKm: 2, fleet: 4 }],
-          modes: ["tram"],
-          notes: ["one note of the estimate"],
-        },
-        construction: [2, 4, 6],
-        operating: [1, 2, 3],
-        currency: "SYP",
-        country: "SY",
-        income: "LIC",
-        rate: 1,
-        prices: { currency: "SYP", ppp: 4, fx: 10, escalation: 1, year: 2023 },
-        perIntl: 4,
-        perUsd: 10,
-        notes: ["one note of the build"],
-      };
-    }),
+    costTables: vi.fn(async (_a: unknown, id: string) => costs(id)),
+    benefitTables: vi.fn(async (_a: unknown, id: string) => ({
+      estimate: {
+        rows: [
+          {
+            id: "rail:l1",
+            scope: "line",
+            name: "T1",
+            mode: "tram",
+            values: { ridership_daily: [100, 200, 300] },
+          },
+          {
+            id: "total",
+            scope: "total",
+            name: "Total",
+            mode: null,
+            values: { ridership_daily: [100, 200, 300] },
+          },
+        ],
+        notes: [{ key: "not.for.agents" }],
+        draws: 200,
+        stations: { "rail:l1": { Central: 120, Harbour: 80 } },
+        gdpPerCapita: null,
+      },
+      riders: { "rail:l1": [100, 200, 300] },
+      demandRidership: false,
+      costs: costs(id),
+      notes: ["one note of the benefits"],
+    })),
   };
   const deps = {
     scenarios: {},
@@ -221,6 +250,7 @@ describe("project tools", () => {
         "get_value_history",
         "get_assumptions_report",
         "get_cost_tables",
+        "get_benefit_tables",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -323,11 +353,32 @@ describe("Tables tab tools", () => {
     expect(other.text).toContain("Project not found");
   });
 
+  it("give the benefit estimate with each line's riders, whole or in part", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_benefit_tables", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.value).toMatchObject({
+      currency: "SYP",
+      country: "SY",
+      ridership_from: "the benefit formulas",
+      draws: 200,
+      riders_per_weekday: { "rail:l1": [100, 200, 300] },
+      boardings_by_station: { "rail:l1": { Central: 120, Harbour: 80 } },
+      notes: ["one note of the benefits"],
+    });
+    expect(r.json!.value.rows).toHaveLength(2);
+    const part = await call("get_benefit_tables", { project_id: PROJECT, path: ["rows", 1, "values"] });
+    expect(part.json!.value).toEqual({ ridership_daily: [100, 200, 300] });
+    const other = await call("get_benefit_tables", { project_id: OTHER });
+    expect(other.isError).toBe(true);
+  });
+
   it("are not offered where the server cannot work them out", async () => {
     const { client } = await connect(["project:read"], { noTables: true });
     const names = (await client.listTools()).tools.map((t) => t.name);
     expect(names).toContain("get_project");
     expect(names).not.toContain("get_cost_tables");
+    expect(names).not.toContain("get_benefit_tables");
   });
 });
 

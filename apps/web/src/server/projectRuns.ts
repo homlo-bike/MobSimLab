@@ -12,6 +12,21 @@
  */
 import { initSync as initDepot, analyse_depot } from "../wasm/depot-layout/depot_layout_wasm.js";
 import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
+import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
+import {
+  catchment,
+  catchments,
+  estimate as benefitEstimate,
+  type Estimate as BenefitEstimate,
+  prepare,
+  prepareValues,
+} from "../features/benefits/model";
+import { catchmentTiles, loadTiles, MAX_TILES, type PopulationAnswer } from "../features/benefits/data";
+import { networkOf } from "../features/benefits/network";
+import { accessByScenario, spendingFrom } from "../features/benefits/run";
+import { loadWasmReach } from "../features/journey-planner/engine";
+import { withDemandRidership } from "../features/demand/ridership";
+import { tNow } from "../i18n/i18n";
 import { type BenefitIndicators, countryFigures } from "../features/benefits/data";
 import { countryOfCurrency } from "../features/costs/currencies";
 import { chosenCurrency, convertTo, type ProjectCurrency, RATE_PREF } from "../features/costs/currency";
@@ -62,22 +77,27 @@ import {
   designTextsFrom,
   designValuesFrom,
   type PreferencesDoc,
+  sameNameStationM,
   switchChoiceFrom,
 } from "../workspace/preferences";
 
 let depotReady = false;
 let railReady = false;
+let plannerReady = false;
 
 /**
- * Purpose: instantiate the depot layout and rail design engines' WebAssembly modules (once per thread).
- * Inputs: the bytes of depot_layout_wasm_bg.wasm and rail_design_wasm_bg.wasm, which the build copies next to
- * this bundle.
+ * Purpose: instantiate the depot layout, rail design and journey planner engines' WebAssembly modules (once per
+ * thread). The page's loaders then find them ready instead of fetching them.
+ * Inputs: the bytes of depot_layout_wasm_bg.wasm, rail_design_wasm_bg.wasm and journey_planner_wasm_bg.wasm,
+ * which the build copies next to this bundle.
  */
-export function initEngines(depot: Uint8Array, rail?: Uint8Array): void {
+export function initEngines(depot: Uint8Array, rail?: Uint8Array, planner?: Uint8Array): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
   if (rail && !railReady) initRail({ module: rail });
   railReady ||= !!rail;
+  if (planner && !plannerReady) initPlanner({ module: planner });
+  plannerReady ||= !!planner;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
@@ -475,4 +495,116 @@ export async function costTables(
   } finally {
     setProjectRailRules(null);
   }
+}
+
+/** What the benefit tables work out, as the Tables tab hands it to its other sections. */
+export interface BenefitTablesBuilt {
+  /** The rows (each line, each mode, the total) with every metric as low, medium and high; null without service. */
+  estimate: BenefitEstimate | null;
+  /** Weekday riders of each line (low, medium, high), as the service table and the calendar runs read them. */
+  riders: Record<string, Triple> | null;
+  /** Whether the demand run the project picked gives the ridership (else the formulas do). */
+  demandRidership: boolean;
+  /** The cost tables' figures the benefits are worked out with (currency, country, spending). */
+  costs: CostTablesBuilt;
+  /** What kept a part out, and the estimate's own notes, in English. */
+  notes: string[];
+}
+
+/**
+ * Purpose: the Tables tab's benefit estimate of the project as the benefit tables work it out: the network's
+ * timetable (street lines, published trains, plugin lines), each station's zone from the buildings, places,
+ * WorldPop population and the GIS tab's regions, the travel times with and without each line from the journey
+ * planner, the cost tables' spending and country, and the ridership of the demand run the project picked.
+ * Inputs: the project's documents, its plugins, the area's main country (or null), the demand run it picked (or
+ * null), and the data calls answered by the API. Output: the estimate and the riders of each line. Throws when
+ * the engines were not loaded.
+ */
+export async function benefitTables(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  demandRun: DemandRunIn | null,
+  api: CostApi & BenefitsApi,
+): Promise<BenefitTablesBuilt> {
+  if (!plannerReady) throw new Error("the journey planner engine was not loaded");
+  const costs = await costTables(docs, plugins, areaCountry, api);
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const notes: string[] = [];
+    const values = prefs?.values;
+    const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
+      []) as SavedStreetLine[];
+    const timetable = networkTimetable(docs, lines);
+    const doc = (docs.benefits ?? null) as BenefitsDoc | null;
+    const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
+    const none = { estimate: null, riders: null, demandRidership: false, costs, notes };
+    if (!timetable) {
+      notes.push("the project has no published service: nothing to estimate");
+      return none;
+    }
+    const prepPrefs = prepareValues(values);
+    const net = networkOf(timetable, sameNameStationM(values));
+    if (!net.stations.length) {
+      notes.push("the project's timetable has no stations: nothing to estimate");
+      return none;
+    }
+
+    // The country's figures in the project's currency, the population of each station's catchment and the
+    // buildings and places of the catchments' tiles, as the page asks for them.
+    let ind: BenefitIndicators | null = null;
+    if (costs.country)
+      try {
+        ind = await api.indicators(costs.country);
+      } catch (e) {
+        notes.push(`the figures of country ${costs.country} did not load (${errorText(e)})`);
+      }
+    const country = countryFigures(ind, costs.rate);
+    let worldpop: PopulationAnswer["populations"] = {};
+    try {
+      const r = await inBatches(catchments(timetable, prepPrefs), (b) => api.population(b));
+      worldpop = r.populations;
+    } catch (e) {
+      notes.push(`the population did not load (${errorText(e)}): zones count buildings only`);
+    }
+    const st = net.stations.map((x) => ({ at: x.at, radius: catchment(x.modes, values) }));
+    const all = catchmentTiles(st);
+    if (all.length > MAX_TILES)
+      notes.push(
+        `${all.length - MAX_TILES} of ${all.length} map tiles round the stations were left out, as on the page`,
+      );
+    const tiles = await loadTiles(api, all.slice(0, MAX_TILES)).catch(() => ({
+      buildings: [],
+      places: [],
+      failed: all.length,
+    }));
+    if (tiles.failed) notes.push(`${tiles.failed} map tiles of buildings and places did not load`);
+    const prepared = prepare({
+      timetable,
+      buildings: tiles.buildings,
+      places: tiles.places,
+      worldpop,
+      country,
+      regions,
+      prefs: prepPrefs,
+    });
+
+    // The travel times with and without each line, from the journey planner.
+    const access = await accessByScenario(prepared, timetable, loadWasmReach, prepPrefs);
+    const formula = benefitEstimate({
+      prepared,
+      access,
+      spending: spendingFrom(costs.estimate),
+      country,
+      prefs: values,
+      doc,
+    });
+    const demand = usedRidership(demandRun, timetable, prefs);
+    const est = demand ? withDemandRidership(formula, demand, values) : formula;
+    const riders = Object.fromEntries(
+      est.rows.filter((r) => r.scope === "line").map((r) => [r.id, r.values.ridership_daily]),
+    ) as Record<string, Triple>;
+    notes.push(...est.notes.map((n) => tNow(n.key, n.vars)));
+    return { estimate: est, riders, demandRidership: !!demand, costs, notes };
+  });
 }

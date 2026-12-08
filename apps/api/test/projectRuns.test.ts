@@ -153,3 +153,51 @@ describe.skipIf(!projectRunsBuilt())(
     }, 240_000);
   },
 );
+
+type Benefits = {
+  estimate: { rows: { id: string; scope: string; values: Record<string, number[]> }[] } | null;
+  riders: Record<string, number[]> | null;
+  demandRidership: boolean;
+  costs: Costs;
+  notes: string[];
+};
+
+/** Data calls of the benefit tables answered without a network: one country, 2 000 people per station, no map. */
+const benefitData = (calls: string[]) => async (name: string, args: unknown[]) => {
+  calls.push(name);
+  if (name === "population") {
+    const areas = args[0] as { id: string }[];
+    return {
+      year: 2020,
+      populations: Object.fromEntries(areas.map((a) => [a.id, 2000])),
+      failed: 0,
+      reasons: [],
+      source: "test",
+    };
+  }
+  if (name === "buildingTile" || name === "placeTile") return [];
+  return costData([])(name, args);
+};
+
+describe.skipIf(!projectRunsBuilt())(
+  "a project's benefit tables worked out on the server, as the Tables tab does",
+  () => {
+    it("gives each line's riders from the stations' people and the journey planner's travel times", async () => {
+      const calls: string[] = [];
+      const docs = exampleDocs();
+      const r = await buildInThread<Benefits>("benefitTables", [docs, [], null, null], benefitData(calls));
+      expect(r.estimate).not.toBeNull();
+      expect(r.demandRidership).toBe(false);
+      expect(r.costs.currency).toBe("SYP");
+      const lines = r.estimate!.rows.filter((x) => x.scope === "line");
+      expect(lines.length).toBeGreaterThan(0);
+      expect(Object.keys(r.riders!)).toEqual(lines.map((x) => x.id));
+      const total = r.estimate!.rows.find((x) => x.scope === "total")!;
+      expect(total.values.ridership_daily![1]).toBeGreaterThan(0);
+      for (const v of Object.values(r.riders!)) expect(v[0]).toBeLessThanOrEqual(v[2]!);
+      expect(new Set(calls)).toEqual(
+        new Set(["heights", "economy", "indicators", "population", "buildingTile", "placeTile"]),
+      );
+    }, 240_000);
+  },
+);
