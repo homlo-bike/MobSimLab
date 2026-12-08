@@ -167,7 +167,7 @@ impl Frame {
 }
 
 fn ring_xy(f: &Frame, flat: &[f64]) -> Vec<V2> {
-    flat.chunks_exact(2).map(|c| f.xy([c[0], c[1]])).collect()
+    flat.as_chunks::<2>().0.iter().map(|c| f.xy(*c)).collect()
 }
 
 /// An obstacle polygon with what it is.
