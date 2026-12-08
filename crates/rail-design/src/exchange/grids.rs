@@ -61,7 +61,12 @@ enum Projection {
     /// Transverse Mercator (EPSG 9807).
     Tm { lat0: f64, lon0: f64, k0: f64 },
     /// Lambert conic conformal with two standard parallels (EPSG 9802).
-    Lcc2 { lat1: f64, lat2: f64, lat0: f64, lon0: f64 },
+    Lcc2 {
+        lat1: f64,
+        lat2: f64,
+        lat0: f64,
+        lon0: f64,
+    },
     /// Oblique stereographic (EPSG 9809).
     Sterea { lat0: f64, lon0: f64, k0: f64 },
     /// Swiss oblique Mercator (EPSG 9815, swisstopo's formulas).
@@ -122,14 +127,32 @@ impl MapGrid {
             2100 => g(GRS80, tm(0.0, 24.0, 0.9996), 500_000.0, 0.0, Some(GGRS87)),
             31466..=31469 => {
                 let zone = (code - 31464) as f64;
-                g(BESSEL, tm(0.0, 3.0 * zone, 1.0), zone * 1e6 + 500_000.0, 0.0, Some(DHDN))
+                g(
+                    BESSEL,
+                    tm(0.0, 3.0 * zone, 1.0),
+                    zone * 1e6 + 500_000.0,
+                    0.0,
+                    Some(DHDN),
+                )
             }
             31254..=31256 => {
                 let lon0 = 10.0 + 1.0 / 3.0 + 3.0 * (code - 31254) as f64;
                 g(BESSEL, tm(0.0, lon0, 1.0), 0.0, -5_000_000.0, Some(MGI))
             }
-            3003 => g(INTL, tm(0.0, 9.0, 0.9996), 1_500_000.0, 0.0, Some(MONTE_MARIO)),
-            3004 => g(INTL, tm(0.0, 15.0, 0.9996), 2_520_000.0, 0.0, Some(MONTE_MARIO)),
+            3003 => g(
+                INTL,
+                tm(0.0, 9.0, 0.9996),
+                1_500_000.0,
+                0.0,
+                Some(MONTE_MARIO),
+            ),
+            3004 => g(
+                INTL,
+                tm(0.0, 15.0, 0.9996),
+                2_520_000.0,
+                0.0,
+                Some(MONTE_MARIO),
+            ),
             27700 => g(
                 AIRY,
                 tm(49.0, -2.0, 0.999_601_271_7),
@@ -233,7 +256,9 @@ impl MapGrid {
             Projection::Sterea { lat0, lon0, k0 } => {
                 Sterea::new(self.ell, lat0, lon0, k0).forward(lon, lat)
             }
-            Projection::Somerc { lat0, lon0 } => Somerc::new(self.ell, lat0, lon0).forward(lon, lat),
+            Projection::Somerc { lat0, lon0 } => {
+                Somerc::new(self.ell, lat0, lon0).forward(lon, lat)
+            }
         }
     }
 
@@ -483,7 +508,8 @@ impl Sterea {
         let mut lat = 2.0 * psi.exp().atan() - FRAC_PI_2;
         for _ in 0..15 {
             let es = e * lat.sin();
-            let psi_i = ((lat / 2.0 + FRAC_PI_4).tan() * ((1.0 - es) / (1.0 + es)).powf(e / 2.0)).ln();
+            let psi_i =
+                ((lat / 2.0 + FRAC_PI_4).tan() * ((1.0 - es) / (1.0 + es)).powf(e / 2.0)).ln();
             lat -= (psi_i - psi) * lat.cos() * (1.0 - es * es) / (1.0 - e * e);
         }
         (lon, lat)
@@ -525,7 +551,9 @@ impl Somerc {
             + self.k;
         let b = 2.0 * (s.exp().atan() - FRAC_PI_4);
         let l = a * (lon - self.lon0);
-        let l1 = l.sin().atan2(self.b0.sin() * b.tan() + self.b0.cos() * l.cos());
+        let l1 = l
+            .sin()
+            .atan2(self.b0.sin() * b.tan() + self.b0.cos() * l.cos());
         let b1 = (self.b0.cos() * b.sin() - self.b0.sin() * b.cos() * l.cos()).asin();
         (
             self.r * l1,
@@ -537,7 +565,9 @@ impl Somerc {
         let l1 = x / self.r;
         let b1 = 2.0 * ((y / self.r).exp().atan() - FRAC_PI_4);
         let b = (self.b0.cos() * b1.sin() + self.b0.sin() * b1.cos() * l1.cos()).asin();
-        let l = l1.sin().atan2(self.b0.cos() * l1.cos() - self.b0.sin() * b1.tan());
+        let l = l1
+            .sin()
+            .atan2(self.b0.cos() * l1.cos() - self.b0.sin() * b1.tan());
         let lon = self.lon0 + l / a;
         let base = ((FRAC_PI_4 + b / 2.0).tan().ln() - self.k) / a;
         let mut lat = 2.0 * base.exp().atan() - FRAC_PI_2;
@@ -582,7 +612,10 @@ mod tests {
             let g = MapGrid::from_epsg(code).unwrap();
             let [x, y] = g.to_grid([lon, lat]);
             // The datum shift back is the negated one, which PROJ inverts exactly: up to a centimetre off.
-            assert!((x - e).abs() < 0.02 && (y - n).abs() < 0.02, "{code}: {x} {y} vs {e} {n}");
+            assert!(
+                (x - e).abs() < 0.02 && (y - n).abs() < 0.02,
+                "{code}: {x} {y} vs {e} {n}"
+            );
             let [lo, la] = g.to_lonlat(e, n);
             let dx = (lo - lon) * 111_320.0 * lat.to_radians().cos();
             let dy = (la - lat) * 110_600.0;

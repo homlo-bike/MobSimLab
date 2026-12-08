@@ -462,15 +462,15 @@ impl DesignProfile {
             return v[v.len() - 1].z_m;
         }
         // On a vertical curve?
-        for i in 1..v.len() - 1 {
-            let l = v[i].curve_m;
+        for (i, q) in v.iter().enumerate().take(v.len() - 1).skip(1) {
+            let l = q.curve_m;
             if l <= 0.0 {
                 continue;
             }
-            let b = v[i].s_m - l / 2.0;
+            let b = q.s_m - l / 2.0;
             if s >= b && s <= b + l {
                 let (g1, g2) = (grade(i - 1), grade(i));
-                let zb = v[i].z_m - g1 * l / 2.0;
+                let zb = q.z_m - g1 * l / 2.0;
                 let x = s - b;
                 return zb + g1 * x + (g2 - g1) / (2.0 * l) * x * x;
             }
