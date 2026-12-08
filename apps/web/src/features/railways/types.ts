@@ -81,6 +81,8 @@ export interface Pi {
   x: number;
   y: number;
   radius_m?: number | null;
+  /** Length of each transition (clothoid), m; worked out from the speed and cant when absent. */
+  transition_m?: number | null;
   level?: Level | null;
 }
 

@@ -211,6 +211,7 @@ pub fn sample(mode: RailMode, lon: f64, lat: f64) -> Network {
         x: q.p.x,
         y: q.p.y,
         radius_m: None,
+        transition_m: None,
         level: None,
     }];
     net.tracks.push(cross);

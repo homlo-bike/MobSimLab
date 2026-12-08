@@ -256,6 +256,7 @@ export const editorsAr = {
   "rail.pointN": "النقطة {n}",
   "rail.pointLevel": "مستوى النقطة",
   "rail.radiusEmpty": "نصف القطر (فارغ = أكبر ما يتسع)",
+  "rail.transitionEmpty": "منحنى الانتقال (فارغ = حسب السرعة والميل الجانبي)",
   "rail.curveRadius": "نصف قطر المنحنى",
   "rail.removePoint": "إزالة النقطة",
   "rail.curve": "المنحنى",

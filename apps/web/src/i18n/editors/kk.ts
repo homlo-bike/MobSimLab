@@ -224,6 +224,7 @@ export const editorsKk = {
   "rail.pointN": "Нүкте {n}",
   "rail.pointLevel": "Нүкте деңгейі",
   "rail.radiusEmpty": "Радиус (бос = мүмкіндігінше үлкен)",
+  "rail.transitionEmpty": "Өтпелі қисық (бос = жылдамдық пен көтерілімнен)",
   "rail.curveRadius": "Қисық радиусы",
   "rail.removePoint": "Нүктені алып тастау",
   "rail.curve": "Қисық",

@@ -224,6 +224,7 @@ export const editorsBn = {
   "rail.pointN": "বিন্দু {n}",
   "rail.pointLevel": "বিন্দুর স্তর",
   "rail.radiusEmpty": "ব্যাসার্ধ (খালি = যত বড় সম্ভব)",
+  "rail.transitionEmpty": "ট্রানজিশন বক্ররেখা (খালি = গতি ও ক্যান্ট থেকে)",
   "rail.curveRadius": "বাঁকের ব্যাসার্ধ",
   "rail.removePoint": "বিন্দু সরান",
   "rail.curve": "বাঁক",

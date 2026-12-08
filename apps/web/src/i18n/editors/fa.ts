@@ -210,6 +210,7 @@ export const editorsFa = {
   "rail.pointN": "نقطهٔ {n}",
   "rail.pointLevel": "تراز نقطه",
   "rail.radiusEmpty": "شعاع (خالی = بزرگ‌ترین ممکن)",
+  "rail.transitionEmpty": "قوس انتقال (خالی = از سرعت و دور)",
   "rail.curveRadius": "شعاع قوس",
   "rail.removePoint": "حذف نقطه",
   "rail.curve": "قوس",

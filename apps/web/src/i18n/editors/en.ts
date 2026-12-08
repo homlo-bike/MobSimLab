@@ -240,6 +240,7 @@ export const editorsEn = {
   "rail.pointN": "Point {n}",
   "rail.pointLevel": "Point level",
   "rail.radiusEmpty": "Radius (empty = largest that fits)",
+  "rail.transitionEmpty": "Transition (empty = from speed and cant)",
   "rail.curveRadius": "Curve radius",
   "rail.removePoint": "Remove point",
   "rail.curve": "Curve",

@@ -224,6 +224,7 @@ export const editorsId = {
   "rail.pointN": "Titik {n}",
   "rail.pointLevel": "Tingkat titik",
   "rail.radiusEmpty": "Radius (kosong = sebesar mungkin)",
+  "rail.transitionEmpty": "Lengkung peralihan (kosong = dari kecepatan dan peninggian)",
   "rail.curveRadius": "Radius lengkung",
   "rail.removePoint": "Hapus titik",
   "rail.curve": "Lengkung",

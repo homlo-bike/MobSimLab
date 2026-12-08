@@ -225,6 +225,7 @@ export const editorsHi = {
   "rail.pointN": "बिंदु {n}",
   "rail.pointLevel": "बिंदु का स्तर",
   "rail.radiusEmpty": "त्रिज्या (खाली = जितनी बड़ी समा सके)",
+  "rail.transitionEmpty": "संक्रमण वक्र (खाली = गति और कैंट से)",
   "rail.curveRadius": "वक्र त्रिज्या",
   "rail.removePoint": "बिंदु हटाएँ",
   "rail.curve": "वक्र",

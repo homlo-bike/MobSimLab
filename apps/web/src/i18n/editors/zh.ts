@@ -202,6 +202,7 @@ export const editorsZh = {
   "rail.pointN": "点 {n}",
   "rail.pointLevel": "该点的层",
   "rail.radiusEmpty": "半径（留空 = 可容纳的最大半径）",
+  "rail.transitionEmpty": "缓和曲线（留空 = 按速度和超高计算）",
   "rail.curveRadius": "曲线半径",
   "rail.removePoint": "删除该点",
   "rail.curve": "曲线",

@@ -226,6 +226,7 @@ export const editorsSw = {
   "rail.pointN": "Nukta {n}",
   "rail.pointLevel": "Kiwango cha nukta",
   "rail.radiusEmpty": "Kipenyo (tupu = kikubwa kinachotosha)",
+  "rail.transitionEmpty": "Mpito (tupu = kutoka kasi na mwinuko)",
   "rail.curveRadius": "Kipenyo cha mkunjo",
   "rail.removePoint": "Ondoa nukta",
   "rail.curve": "Mkunjo",

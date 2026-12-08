@@ -231,6 +231,7 @@ export const editorsZu = {
   "rail.pointN": "Iphoyinti {n}",
   "rail.pointLevel": "Izinga lephoyinti",
   "rail.radiusEmpty": "Irediyasi (akulutho = enkulu kunazo zonke efanelekayo)",
+  "rail.transitionEmpty": "Ijika lokushintsha (lingenalutho = ngejubane nokutshekisa)",
   "rail.curveRadius": "Irediyasi yejika",
   "rail.removePoint": "Susa iphoyinti",
   "rail.curve": "Ijika",

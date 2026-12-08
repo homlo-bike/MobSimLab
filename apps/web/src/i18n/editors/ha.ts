@@ -226,6 +226,7 @@ export const editorsHa = {
   "rail.pointN": "Wuri {n}",
   "rail.pointLevel": "Matakin wuri",
   "rail.radiusEmpty": "Radius (fanko = mafi girma da ya dace)",
+  "rail.transitionEmpty": "Lanƙwasar canji (babu = daga gudu da karkata)",
   "rail.curveRadius": "Radius na lanƙwasa",
   "rail.removePoint": "Cire wuri",
   "rail.curve": "Lanƙwasa",

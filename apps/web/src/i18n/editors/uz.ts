@@ -226,6 +226,7 @@ export const editorsUz = {
   "rail.pointN": "Nuqta {n}",
   "rail.pointLevel": "Nuqta sathi",
   "rail.radiusEmpty": "Radius (boʻsh = iloji boricha katta)",
+  "rail.transitionEmpty": "O'tish egri chizig'i (bo'sh = tezlik va ko'tarilishdan)",
   "rail.curveRadius": "Egrilik radiusi",
   "rail.removePoint": "Nuqtani olib tashlash",
   "rail.curve": "Egrilik",

@@ -228,6 +228,7 @@ export const editorsPt = {
   "rail.pointN": "Ponto {n}",
   "rail.pointLevel": "Nível do ponto",
   "rail.radiusEmpty": "Raio (vazio = o maior que couber)",
+  "rail.transitionEmpty": "Curva de transição (vazio = pela velocidade e escala)",
   "rail.curveRadius": "Raio da curva",
   "rail.removePoint": "Remover ponto",
   "rail.curve": "Curva",

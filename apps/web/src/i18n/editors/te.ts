@@ -226,6 +226,7 @@ export const editorsTe = {
   "rail.pointN": "బిందువు {n}",
   "rail.pointLevel": "బిందువు స్థాయి",
   "rail.radiusEmpty": "వ్యాసార్ధం (ఖాళీ = సాధ్యమైనంత పెద్దది)",
+  "rail.transitionEmpty": "పరివర్తన వక్రం (ఖాళీ = వేగం మరియు క్యాంట్ నుండి)",
   "rail.curveRadius": "వంపు వ్యాసార్ధం",
   "rail.removePoint": "బిందువు తీసివేయండి",
   "rail.curve": "వంపు",

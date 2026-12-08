@@ -228,6 +228,7 @@ export const editorsIt = {
   "rail.pointN": "Punto {n}",
   "rail.pointLevel": "Livello del punto",
   "rail.radiusEmpty": "Raggio (vuoto = il più ampio possibile)",
+  "rail.transitionEmpty": "Raccordo progressivo (vuoto = da velocità e sopraelevazione)",
   "rail.curveRadius": "Raggio di curva",
   "rail.removePoint": "Rimuovi punto",
   "rail.curve": "Curva",

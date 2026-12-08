@@ -342,6 +342,10 @@ pub struct Pi {
     /// Curve radius; the mode's recommended radius when absent.
     #[serde(default)]
     pub radius_m: Option<f64>,
+    /// Length of each transition (clothoid) of the curve, m; worked out from the speed and cant when absent
+    /// (an imported design keeps its own, #291).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transition_m: Option<f64>,
     /// Level from this point on; the track's level when absent.
     #[serde(default)]
     pub level: Option<Level>,

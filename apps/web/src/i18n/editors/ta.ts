@@ -230,6 +230,7 @@ export const editorsTa = {
   "rail.pointN": "புள்ளி {n}",
   "rail.pointLevel": "புள்ளியின் மட்டம்",
   "rail.radiusEmpty": "ஆரம் (காலி = முடிந்தவரை பெரியது)",
+  "rail.transitionEmpty": "இடைநிலை வளைவு (காலி = வேகம் மற்றும் கேண்டிலிருந்து)",
   "rail.curveRadius": "வளைவு ஆரம்",
   "rail.removePoint": "புள்ளியை அகற்று",
   "rail.curve": "வளைவு",

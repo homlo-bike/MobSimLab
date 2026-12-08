@@ -228,6 +228,7 @@ export const editorsDe = {
   "rail.pointN": "Punkt {n}",
   "rail.pointLevel": "Ebene des Punkts",
   "rail.radiusEmpty": "Radius (leer = größter, der passt)",
+  "rail.transitionEmpty": "Übergangsbogen (leer = aus Geschwindigkeit und Überhöhung)",
   "rail.curveRadius": "Bogenradius",
   "rail.removePoint": "Punkt entfernen",
   "rail.curve": "Bogen",

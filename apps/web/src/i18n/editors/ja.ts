@@ -208,6 +208,7 @@ export const editorsJa = {
   "rail.pointN": "点 {n}",
   "rail.pointLevel": "点の階層",
   "rail.radiusEmpty": "半径（空欄 = 可能な限り大きく）",
+  "rail.transitionEmpty": "緩和曲線（空欄 = 速度とカントから算出）",
   "rail.curveRadius": "曲線半径",
   "rail.removePoint": "点を削除",
   "rail.curve": "曲線",

@@ -224,6 +224,7 @@ export const editorsMr = {
   "rail.pointN": "बिंदू {n}",
   "rail.pointLevel": "बिंदूची पातळी",
   "rail.radiusEmpty": "त्रिज्या (रिकामे = शक्य तितकी मोठी)",
+  "rail.transitionEmpty": "संक्रमण वक्र (रिकामे = वेग आणि कँटवरून)",
   "rail.curveRadius": "वळणाची त्रिज्या",
   "rail.removePoint": "बिंदू काढा",
   "rail.curve": "वळण",

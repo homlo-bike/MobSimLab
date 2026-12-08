@@ -208,6 +208,7 @@ export const editorsIg = {
   "rail.pointN": "Ntụpọ {n}",
   "rail.pointLevel": "Ọkwa ntụpọ",
   "rail.radiusEmpty": "Radius (efu = nke kacha ibu dabara)",
+  "rail.transitionEmpty": "Ntụgharị mgbanwe (efu = site na ọsọ na mkpọda)",
   "rail.curveRadius": "Radius ngbanwe",
   "rail.removePoint": "Wepụ ntụpọ",
   "rail.curve": "Ngbanwe",

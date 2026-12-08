@@ -37,6 +37,7 @@ fn pi(x: f64, y: f64, r: Option<f64>) -> Pi {
         x,
         y,
         radius_m: r,
+        transition_m: None,
         level: None,
     }
 }

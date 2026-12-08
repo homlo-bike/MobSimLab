@@ -257,6 +257,7 @@ export const editorsPl = {
   "rail.pointN": "Punkt {n}",
   "rail.pointLevel": "Poziom punktu",
   "rail.radiusEmpty": "Promień (puste = jak największy)",
+  "rail.transitionEmpty": "Krzywa przejściowa (puste = z prędkości i przechyłki)",
   "rail.curveRadius": "Promień łuku",
   "rail.removePoint": "Usuń punkt",
   "rail.curve": "Łuk",

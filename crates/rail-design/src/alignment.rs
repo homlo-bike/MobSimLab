@@ -506,10 +506,11 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
                 p.recommended_radius_m
             })
             .max(1.0);
-        let ls = if storage {
-            0.0
-        } else {
-            transition_length(r, p, inp.embedded)
+        // The planner's transition length where the curve point has one, else the one speed and cant need.
+        let ls = match pis[i].and_then(|j| t.points[j].transition_m) {
+            Some(l) if l.is_finite() => l.max(0.0),
+            _ if storage => 0.0,
+            _ => transition_length(r, p, inp.embedded),
         };
         let tp = template(r, ls, d.abs());
         info[i] = Some(VertexInfo {
@@ -973,6 +974,7 @@ mod tests {
             x: 1000.0,
             y: 0.0,
             radius_m: None,
+            transition_m: None,
             level: None,
         };
         let t = track(vec![pi], 1);
@@ -995,18 +997,39 @@ mod tests {
     }
 
     #[test]
+    fn a_curve_point_keeps_its_own_transition_length() {
+        let pi = |l: Option<f64>| Pi {
+            x: 1000.0,
+            y: 0.0,
+            radius_m: Some(800.0),
+            transition_m: l,
+            level: None,
+        };
+        let auto = fit_metro(&track(vec![pi(None)], 1), P2::new(1000.0, 1000.0));
+        let own = fit_metro(&track(vec![pi(Some(37.0))], 1), P2::new(1000.0, 1000.0));
+        assert!((auto.curves[0].transition - 37.0).abs() > 1.0);
+        assert!((own.curves[0].transition - 37.0).abs() < 1e-6);
+        assert!((own.curves[0].radius - 800.0).abs() < 1e-6);
+        // None at all: a plain arc.
+        let arc = fit_metro(&track(vec![pi(Some(0.0))], 1), P2::new(1000.0, 1000.0));
+        assert_eq!(arc.curves[0].transition, 0.0);
+    }
+
+    #[test]
     fn tight_points_shrink_the_radius_and_raise_an_error() {
         let pis = vec![
             Pi {
                 x: 100.0,
                 y: 0.0,
                 radius_m: None,
+                transition_m: None,
                 level: None,
             },
             Pi {
                 x: 120.0,
                 y: 100.0,
                 radius_m: None,
+                transition_m: None,
                 level: None,
             },
         ];
@@ -1021,6 +1044,7 @@ mod tests {
             x: 1000.0,
             y: 0.0,
             radius_m: None,
+            transition_m: None,
             level: Some(Level::Underground),
         }];
         let t = track(pis, 2);
@@ -1044,6 +1068,7 @@ mod tests {
             x: 30.0,
             y: 0.0,
             radius_m: None,
+            transition_m: None,
             level: Some(Level::Underground),
         }];
         let t = track(pis, 1);

@@ -224,6 +224,7 @@ export const editorsUr = {
   "rail.pointN": "نقطہ {n}",
   "rail.pointLevel": "نقطے کی سطح",
   "rail.radiusEmpty": "نصف قطر (خالی = جتنا بڑا ممکن ہو)",
+  "rail.transitionEmpty": "عبوری خم (خالی = رفتار اور کینٹ سے)",
   "rail.curveRadius": "خم کا نصف قطر",
   "rail.removePoint": "نقطہ ہٹائیں",
   "rail.curve": "خم",

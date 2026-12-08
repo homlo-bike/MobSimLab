@@ -210,6 +210,7 @@ export const editorsVi = {
   "rail.pointN": "Điểm {n}",
   "rail.pointLevel": "Cao độ điểm",
   "rail.radiusEmpty": "Bán kính (trống = lớn nhất có thể)",
+  "rail.transitionEmpty": "Đường cong chuyển tiếp (để trống = theo tốc độ và siêu cao)",
   "rail.curveRadius": "Bán kính cong",
   "rail.removePoint": "Xóa điểm",
   "rail.curve": "Đường cong",

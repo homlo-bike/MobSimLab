@@ -210,6 +210,7 @@ export const editorsYo = {
   "rail.pointN": "Ojúàmì {n}",
   "rail.pointLevel": "Ìpele ojúàmì",
   "rail.radiusEmpty": "Rédíọ́sì (òfo = èyí tó tóbi jù tó bá a mu)",
+  "rail.transitionEmpty": "Ìyípadà (òfo = láti ìyára àti ìtẹ̀)",
   "rail.curveRadius": "Rédíọ́sì ìtẹ̀",
   "rail.removePoint": "Yọ ojúàmì kúrò",
   "rail.curve": "Ìtẹ̀",

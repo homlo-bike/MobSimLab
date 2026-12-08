@@ -258,6 +258,7 @@ export const editorsRu = {
   "rail.pointN": "Точка {n}",
   "rail.pointLevel": "Уровень точки",
   "rail.radiusEmpty": "Радиус (пусто = наибольший возможный)",
+  "rail.transitionEmpty": "Переходная кривая (пусто = по скорости и возвышению)",
   "rail.curveRadius": "Радиус кривой",
   "rail.removePoint": "Удалить точку",
   "rail.curve": "Кривая",

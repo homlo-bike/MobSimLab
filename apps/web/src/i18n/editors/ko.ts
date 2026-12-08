@@ -206,6 +206,7 @@ export const editorsKo = {
   "rail.pointN": "점 {n}",
   "rail.pointLevel": "점의 층",
   "rail.radiusEmpty": "반경(비우면 = 가능한 한 크게)",
+  "rail.transitionEmpty": "완화곡선 (비움 = 속도와 캔트로 계산)",
   "rail.curveRadius": "곡선 반경",
   "rail.removePoint": "점 삭제",
   "rail.curve": "곡선",

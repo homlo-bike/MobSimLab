@@ -220,6 +220,7 @@ export const editorsAm = {
   "rail.pointN": "ነጥብ {n}",
   "rail.pointLevel": "የነጥብ ደረጃ",
   "rail.radiusEmpty": "ራዲየስ (ባዶ = የሚስማማው ትልቁ)",
+  "rail.transitionEmpty": "የሽግግር ኩርባ (ባዶ = ከፍጥነትና ዘንበል)",
   "rail.curveRadius": "የኩርባ ራዲየስ",
   "rail.removePoint": "ነጥብ አስወግድ",
   "rail.curve": "ኩርባ",

@@ -210,6 +210,7 @@ export const editorsTr = {
   "rail.pointN": "Nokta {n}",
   "rail.pointLevel": "Nokta seviyesi",
   "rail.radiusEmpty": "Yarıçap (boş = olabildiğince büyük)",
+  "rail.transitionEmpty": "Geçiş eğrisi (boş = hız ve dever ile)",
   "rail.curveRadius": "Kurp yarıçapı",
   "rail.removePoint": "Noktayı kaldır",
   "rail.curve": "Kurp",

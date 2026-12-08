@@ -227,6 +227,7 @@ export const editorsNl = {
   "rail.pointN": "Punt {n}",
   "rail.pointLevel": "Niveau van het punt",
   "rail.radiusEmpty": "Boogstraal (leeg = grootste die past)",
+  "rail.transitionEmpty": "Overgangsboog (leeg = uit snelheid en verkanting)",
   "rail.curveRadius": "Boogstraal",
   "rail.removePoint": "Punt verwijderen",
   "rail.curve": "Boog",
