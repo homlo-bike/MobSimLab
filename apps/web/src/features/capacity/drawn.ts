@@ -58,7 +58,11 @@ export async function buildDrawnNetwork(
     const view = await buildWithTerrain(engine, railway, fetchHeights);
     if (view.counts.errors > 0) return "errors";
     const topology = JSON.stringify(engine.topology());
-    const cannotRun = lineCannotRunNotes(engine, railway, engineLines(railway, railway.lines ?? [], values));
+    const cannotRun = await lineCannotRunNotes(
+      engine,
+      railway,
+      engineLines(railway, railway.lines ?? [], values),
+    );
     if (!cal)
       return {
         topology,
