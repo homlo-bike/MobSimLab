@@ -397,6 +397,7 @@ export const sw: Messages = {
   "prefs.demandStep.calibration": "Urekebishaji",
   "prefs.demandAll": "Hatua zote",
   "prefs.paramsTitle": "Vigezo vyote",
+  "prefs.importTitle": "Leta",
   "prefs.paramsIntro":
     "Kila thamani ya maktaba ya dhana. Weka yako kwa njia zote au kwa njia moja; thamani ya njia moja inatangulia ile ya njia zote. Thamani ya maktaba hubaki kando.",
   "prefs.paramsElsewhere":

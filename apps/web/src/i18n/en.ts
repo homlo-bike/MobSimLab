@@ -392,6 +392,7 @@ export const en = {
   "prefs.demandStep.calibration": "Calibration",
   "prefs.demandAll": "All steps",
   "prefs.paramsTitle": "All parameters",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Every value of the assumption library. Set your own for all modes or for one mode; a value for one mode wins over the one for all modes. The library's value stays beside each.",
   "prefs.paramsElsewhere":

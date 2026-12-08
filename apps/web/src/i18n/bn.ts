@@ -395,6 +395,7 @@ export const bn: Messages = {
   "prefs.demandStep.calibration": "ক্রমাঙ্কন",
   "prefs.demandAll": "সব ধাপ",
   "prefs.paramsTitle": "সব প্যারামিটার",
+  "prefs.importTitle": "আমদানি",
   "prefs.paramsIntro":
     "অনুমান লাইব্রেরির প্রতিটি মান। সব মাধ্যম বা একটি মাধ্যমের জন্য নিজের মান দিন; একটি মাধ্যমের মান সব মাধ্যমের মানের চেয়ে অগ্রাধিকার পায়। লাইব্রেরির মান পাশে থাকে।",
   "prefs.paramsElsewhere":

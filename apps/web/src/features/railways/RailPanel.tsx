@@ -231,25 +231,6 @@ export function RailPanel(props: Props) {
             ]}
             onChange={(use) => a.setTrackOpts({ ...props.trackOpts, use })}
           />
-          {!draft && (
-            <div className="flex flex-col gap-1">
-              <label className="cursor-pointer rounded border border-slate-300 px-2 py-1 text-center hover:bg-slate-100 focus-within:ring-2 focus-within:ring-blue-300">
-                {t("rail.import.button")}
-                <input
-                  type="file"
-                  className="sr-only"
-                  accept=".geojson,.json,.kml,.kmz,application/geo+json,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
-                    // The same file can be picked again after a failed try.
-                    e.target.value = "";
-                    if (f) a.importGeometry(f);
-                  }}
-                />
-              </label>
-              <p className="text-xs text-slate-600">{t("rail.import.hint")}</p>
-            </div>
-          )}
           {draft && (
             <div className="flex gap-2">
               <button

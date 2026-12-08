@@ -398,6 +398,7 @@ export const nl: Messages = {
   "prefs.demandStep.calibration": "Kalibratie",
   "prefs.demandAll": "Alle stappen",
   "prefs.paramsTitle": "Alle parameters",
+  "prefs.importTitle": "Importeren",
   "prefs.paramsIntro":
     "Elke waarde uit de aannamebibliotheek. Stel je eigen waarde in voor alle modaliteiten of voor één; een waarde voor één modaliteit gaat voor die voor alle. De waarde van de bibliotheek staat ernaast.",
   "prefs.paramsElsewhere":

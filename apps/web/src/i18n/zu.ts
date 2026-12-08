@@ -403,6 +403,7 @@ export const zu: Messages = {
   "prefs.demandStep.calibration": "Ukulinganisa",
   "prefs.demandAll": "Zonke izinyathelo",
   "prefs.paramsTitle": "Wonke amapharamitha",
+  "prefs.importTitle": "Ngenisa",
   "prefs.paramsIntro":
     "Yonke inani lomtapo wemibono. Setha elakho lazo zonke izindlela noma indlela eyodwa; inani lendlela eyodwa liphambili kunelazo zonke. Inani lomtapo lihlala eceleni.",
   "prefs.paramsElsewhere":

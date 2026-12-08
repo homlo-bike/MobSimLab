@@ -399,6 +399,7 @@ export const id: Messages = {
   "prefs.demandStep.calibration": "Kalibrasi",
   "prefs.demandAll": "Semua langkah",
   "prefs.paramsTitle": "Semua parameter",
+  "prefs.importTitle": "Impor",
   "prefs.paramsIntro":
     "Setiap nilai pustaka asumsi. Tetapkan nilai Anda untuk semua moda atau untuk satu moda; nilai satu moda mengalahkan nilai untuk semua moda. Nilai pustaka tetap di sampingnya.",
   "prefs.paramsElsewhere":

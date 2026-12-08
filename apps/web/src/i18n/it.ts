@@ -397,6 +397,7 @@ export const it: Messages = {
   "prefs.demandStep.calibration": "Calibrazione",
   "prefs.demandAll": "Tutti i passi",
   "prefs.paramsTitle": "Tutti i parametri",
+  "prefs.importTitle": "Importa",
   "prefs.paramsIntro":
     "Ogni valore della libreria delle ipotesi. Imposta il tuo per tutti i modi o per un modo; il valore di un modo prevale su quello per tutti i modi. Il valore della libreria resta accanto.",
   "prefs.paramsElsewhere":

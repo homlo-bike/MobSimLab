@@ -399,6 +399,7 @@ export const uk: Messages = {
   "prefs.demandStep.calibration": "Калібрування",
   "prefs.demandAll": "Усі кроки",
   "prefs.paramsTitle": "Усі параметри",
+  "prefs.importTitle": "Імпорт",
   "prefs.paramsIntro":
     "Кожне значення бібліотеки припущень. Задайте своє для всіх видів транспорту або для одного; значення для виду транспорту важливіше за значення для всіх. Значення бібліотеки показано поруч.",
   "prefs.paramsElsewhere":

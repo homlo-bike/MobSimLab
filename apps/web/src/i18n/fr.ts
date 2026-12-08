@@ -400,6 +400,7 @@ export const fr: Messages = {
   "prefs.demandStep.calibration": "Calage",
   "prefs.demandAll": "Toutes les étapes",
   "prefs.paramsTitle": "Tous les paramètres",
+  "prefs.importTitle": "Importer",
   "prefs.paramsIntro":
     "Chaque valeur de la bibliothèque d'hypothèses. Définissez la vôtre pour tous les modes ou pour un mode ; une valeur pour un mode l'emporte sur celle pour tous les modes. La valeur de la bibliothèque reste affichée à côté.",
   "prefs.paramsElsewhere":

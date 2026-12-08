@@ -78,13 +78,13 @@ For the cost estimate in the Tables tab ([Cost tables](cost-tables.md)), a track
 
 ### Import track geometry
 
-A network drawn in a GIS tool does not have to be clicked in again. Choose **Track** (T), set single or double track, level, electrification and use, and click **Import track geometry…** in the panel. Pick a GeoJSON (`.geojson`, `.json`), KML (`.kml`) or KMZ (`.kmz`) file with coordinates in degrees (WGS 84).
+A network drawn in a GIS tool does not have to be clicked in again. In **Project preferences → Import**, under **Railway**, set single or double track, level, electrification and use, and click **Import track geometry…**. These are the same settings for new tracks as the railway tool's **Track** (T) panel. Pick a GeoJSON (`.geojson`, `.json`), KML (`.kml`) or KMZ (`.kmz`) file with coordinates in degrees (WGS 84).
 
 - Every line of the file becomes one track with free ends and the settings you chose. GeoJSON LineString and MultiLineString and KML LineString (also in a MultiGeometry) and `gx:Track` are read. A track takes the name of its feature or placemark.
 - Points and polygons are passed over: stations and switches are not created. Place stations on the imported tracks and join track ends yourself.
 - The line's vertices become the track's corner points. Vertices that change the course by less than 5 m are left out, and the note after the import says how many were kept.
 - The tool fits a curve at each corner point. A curve that the file draws with many short segments comes out as many short curves, which can be tighter than the drawn line and show up in the checks as radii below the minimum. Remove corner points there or set a radius.
-- If nothing is drawn yet, the drawing moves to where the file is, and the map shows the imported tracks.
+- If nothing is drawn yet, the drawing moves to where the file is. Open the railway tool to see and work on the imported tracks.
 - Limits: 50 MB, 2,000 lines, 20,000 corner points after thinning. Heights in the file are not used; the track takes its level from the setting and its heights from the terrain.
 
 ### Export alignments for civil and BIM tools

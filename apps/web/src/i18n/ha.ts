@@ -398,6 +398,7 @@ export const ha: Messages = {
   "prefs.demandStep.calibration": "Daidaitawa",
   "prefs.demandAll": "Duk matakai",
   "prefs.paramsTitle": "Duk sigogi",
+  "prefs.importTitle": "Shigo da",
   "prefs.paramsIntro":
     "Kowace ƙima ta ɗakin zato. Saka naka don duk hanyoyi ko don hanya ɗaya; ƙimar hanya ɗaya ta fi ta duk hanyoyi. Ƙimar ɗakin tana gefe.",
   "prefs.paramsElsewhere":

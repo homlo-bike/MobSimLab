@@ -395,6 +395,7 @@ export const yo: Messages = {
   "prefs.demandStep.calibration": "Ìṣàtúnṣe",
   "prefs.demandAll": "Gbogbo ìgbésẹ̀",
   "prefs.paramsTitle": "Gbogbo àwọn pàrámítà",
+  "prefs.importTitle": "Gbé wọlé",
   "prefs.paramsIntro":
     "Gbogbo iye inú ibi-ìkàwé àròsọ. Ṣètò tìrẹ fún gbogbo ọ̀nà tàbí fún ọ̀nà kan; iye ọ̀nà kan ló borí ti gbogbo ọ̀nà. Iye ibi-ìkàwé wà lẹ́gbẹ̀ẹ́.",
   "prefs.paramsElsewhere":

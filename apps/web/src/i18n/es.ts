@@ -398,6 +398,7 @@ export const es: Messages = {
   "prefs.demandStep.calibration": "Calibración",
   "prefs.demandAll": "Todos los pasos",
   "prefs.paramsTitle": "Todos los parámetros",
+  "prefs.importTitle": "Importar",
   "prefs.paramsIntro":
     "Cada valor de la biblioteca de supuestos. Define el tuyo para todos los modos o para un modo; el valor de un modo prevalece sobre el de todos los modos. El valor de la biblioteca se muestra al lado.",
   "prefs.paramsElsewhere":

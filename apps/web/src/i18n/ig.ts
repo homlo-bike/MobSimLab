@@ -398,6 +398,7 @@ export const ig: Messages = {
   "prefs.demandStep.calibration": "Nhazi",
   "prefs.demandAll": "Nzọụkwụ niile",
   "prefs.paramsTitle": "Paramita niile",
+  "prefs.importTitle": "Bubata",
   "prefs.paramsIntro":
     "Uru ọ bụla nke ọbá echiche. Tọọ nke gị maka ụzọ niile ma ọ bụ otu ụzọ; uru otu ụzọ na-akarị nke ụzọ niile. Uru ọbá ahụ na-anọ n'akụkụ.",
   "prefs.paramsElsewhere":

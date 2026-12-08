@@ -388,6 +388,7 @@ export const ar: Messages = {
   "prefs.demandStep.calibration": "المعايرة",
   "prefs.demandAll": "كل الخطوات",
   "prefs.paramsTitle": "كل المعاملات",
+  "prefs.importTitle": "استيراد",
   "prefs.paramsIntro":
     "كل قيمة في مكتبة الافتراضات. حدّد قيمتك لكل الأنماط أو لنمط واحد؛ قيمة النمط الواحد تتقدّم على قيمة كل الأنماط. تبقى قيمة المكتبة بجانب كل منها.",
   "prefs.paramsElsewhere":

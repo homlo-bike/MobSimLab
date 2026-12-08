@@ -396,6 +396,7 @@ export const tr: Messages = {
   "prefs.demandStep.calibration": "Kalibrasyon",
   "prefs.demandAll": "Tüm adımlar",
   "prefs.paramsTitle": "Tüm parametreler",
+  "prefs.importTitle": "İçe aktar",
   "prefs.paramsIntro":
     "Varsayım kütüphanesinin her değeri. Tüm türler veya tek bir tür için kendi değerinizi girin; bir türün değeri tüm türler için olandan önce gelir. Kütüphanenin değeri yanında kalır.",
   "prefs.paramsElsewhere":

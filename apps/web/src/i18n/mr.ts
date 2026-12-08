@@ -395,6 +395,7 @@ export const mr: Messages = {
   "prefs.demandStep.calibration": "अंशांकन",
   "prefs.demandAll": "सर्व टप्पे",
   "prefs.paramsTitle": "सर्व पॅरामीटर",
+  "prefs.importTitle": "आयात",
   "prefs.paramsIntro":
     "गृहीतक ग्रंथालयातील प्रत्येक मूल्य. सर्व साधनांसाठी किंवा एका साधनासाठी तुमचे मूल्य द्या; एका साधनाचे मूल्य सर्व साधनांच्या मूल्यापेक्षा वरचढ ठरते. ग्रंथालयाचे मूल्य शेजारी दिसते.",
   "prefs.paramsElsewhere":
