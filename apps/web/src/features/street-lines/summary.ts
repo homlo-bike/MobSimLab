@@ -1,7 +1,7 @@
 import { engineTextNow } from "../../i18n/engine";
 import { tNow } from "../../i18n/i18n";
 import type { Timing } from "./modes";
-import type { DepotTripView, LineView } from "./types";
+import type { DepotTripView, LineView, LonLat } from "./types";
 
 /** Numbers in the panel's stat tiles. */
 export interface LineStats {
@@ -51,6 +51,8 @@ export interface Check {
   sev: Severity;
   text: string;
   point?: number;
+  /** Where on the map the problem is, when that is not a point of the line (a swept path conflict, #292). */
+  at?: LonLat;
 }
 
 /** Purpose: everything the planner should know about the line, worst first. */

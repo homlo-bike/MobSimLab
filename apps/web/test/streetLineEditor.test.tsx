@@ -33,6 +33,7 @@ vi.mock("../src/features/street-lines/mapLayers", () => ({
   drawRoads: vi.fn(),
   drawOtherLines: vi.fn(),
   drawStopNames: vi.fn(),
+  drawSwept: vi.fn(),
 }));
 
 import {
@@ -61,6 +62,7 @@ import { StreetLineEditor } from "../src/features/street-lines/StreetLineEditor"
 import { lineChecks, lineStats, nearestTerminal } from "../src/features/street-lines/summary";
 import { tilesFor, tileX, tileY } from "../src/features/street-lines/tiles";
 import type { LineView, PointKind, StreetEngine, VehicleProfile } from "../src/features/street-lines/types";
+import type { SweptInput } from "../src/features/street-setup/lanes";
 import { consoleText, withConsole } from "./console";
 
 function sampleView(kinds: PointKind[]): LineView {
@@ -526,6 +528,65 @@ describe("Street line editor", () => {
     // No line-own depot gate is being placed.
     expect(screen.getByRole("button", { name: /Bus depot/ }).getAttribute("aria-pressed")).toBe("false");
     expect(engine.setDepot).not.toHaveBeenCalled();
+  });
+
+  it("draws the vehicle's swept path at turns and stops and lists where it hits a kerb (#292)", async () => {
+    const engine = fakeEngine();
+    const { map } = fakeMap(15);
+    const easeTo = vi.fn();
+    (map as unknown as { easeTo: typeof easeTo }).easeTo = easeTo;
+    const fetchTile = vi.fn(async (x: number, y: number) => `<osm tile="${x}/${y}"/>`);
+    const swept = vi.fn(
+      async (_keys: readonly string[], _setups: unknown, _side: string, input: SweptInput) => ({
+        places: [
+          {
+            kind: "stop" as const,
+            stop: input.stops[input.stops.length - 1]!.id,
+            leg: 1,
+            at: [7.002, 50] as [number, number],
+            turn_deg: 0,
+            outlines: [],
+            traces: [],
+            conflicts: [
+              { kind: "kerb" as const, at: [7.0021, 50.0001] as [number, number], depth_m: 0.42 },
+              { kind: "kerb" as const, at: [7.0022, 50.0001] as [number, number], depth_m: 0.2 },
+            ],
+          },
+        ],
+        min_radius_m: 9,
+      }),
+    );
+    const lanes = { addTile: vi.fn(), build: vi.fn(async () => null), swept, dispose: vi.fn() };
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={fetchTile}
+          loadLanes={async () => lanes}
+          prefs={{ "depot.swept_clearance_m": 0.5 }}
+        />,
+      ),
+    );
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Show swept paths at turns and stops" }));
+    await waitFor(() => expect(swept).toHaveBeenCalledTimes(1));
+    const [keys, , side, input] = swept.mock.calls[0]!;
+    // The lanes of the tiles under the route, handed over once each.
+    expect(keys).toContain(`${tileX(7)}/${tileY(50)}`);
+    expect(lanes.addTile).toHaveBeenCalledTimes(keys.length);
+    expect(side).toBe("right");
+    expect(input.vehicle.length_m).toBe(12);
+    expect(input.turning_circle_m).toBe(24);
+    expect(input.clearance_m).toBe(0.5);
+    expect(input.legs).toHaveLength(3);
+    expect(input.stops.map((s) => s.id)).toEqual([1, 3]);
+    const check = await screen.findByText("Swept path at stop 3 · Street 3: over the kerb by 0.4 m");
+    fireEvent.click(check);
+    expect(easeTo).toHaveBeenCalledWith(expect.objectContaining({ center: [7.0021, 50.0001] }));
+    // Off again: nothing more is worked out and the warning goes.
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show swept paths at turns and stops" }));
+    await waitFor(() => expect(screen.queryByText(/Swept path at stop 3/)).toBeNull());
   });
 
   it("shows the mode first, right under the tool choice, and no rules of its own", async () => {
