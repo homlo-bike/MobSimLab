@@ -869,6 +869,23 @@ export const economicsDe = {
   "apr.group.equity": "Wer profitiert",
   "apr.choice.equity.0": "Nicht berücksichtigt",
   "apr.choice.equity.1": "Neben den Ergebnissen gezeigt",
+  "apr.group.confidence": "Vertrauensstufen",
+  "apr.units.title": "In greifbaren Einheiten",
+  "apr.units.perKm":
+    "Bau {value} je km Strecke ({km} km), gegenüber {low} bis {high} für dieselben Bauarten in der Kostenbibliothek (aus dem Transit Costs Project)",
+  "apr.units.perTrip": "volkswirtschaftliche Kosten {value} je Fahrt",
+  "apr.units.perResident": "Nutzen {value} je Einwohner des Projektgebiets und Jahr",
+  "apr.units.tonnes": "{value} t CO2e eingespart pro Jahr",
+  "apr.conf.title": "Wie weit man den Ergebnissen trauen kann",
+  "apr.conf.note":
+    "Jeder Eingangswert des Tornado-Diagramms wird von seinem niedrigen zu seinem hohen Wert bewegt; die Stufe sagt, wie viel der Bewegung des Ergebnisses von Werten kommt, die niemand geprüft hat, gegenüber Werten, die Sie eingegeben haben oder deren Quelle gelesen wurde. Werte aus den Kostentabellen, dem Nachfragelauf und den Nutzentabellen zählen nach dem Anteil geprüfter oder eigener Werte der jeweiligen Tabelle.",
+  "apr.conf.col.result": "Ergebnis",
+  "apr.conf.col.level": "Vertrauen",
+  "apr.conf.col.why": "Warum",
+  "apr.conf.level.high": "Hoch",
+  "apr.conf.level.medium": "Mittel",
+  "apr.conf.level.low": "Niedrig",
+  "apr.conf.why": "{share} beruht auf ungeprüften Werten, vor allem: {inputs}",
   "apr.gains.access.title": "Erreichbarkeit in 45 Minuten mit dem ÖPNV, nach Einkommensgruppe",
   "apr.gains.access.note":
     "Durchschnittliche Erreichbarkeit der Bewohner jeder Gruppe, vorher → nachher, aus „Erreichbarkeit von Zielen“ im GIS-Tab.",

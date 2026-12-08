@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { Fragment, useContext, useMemo } from "react";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -22,7 +22,7 @@ import {
 } from "./inputs";
 import type { EnergyEstimate } from "../energy/types";
 import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
-import { TablePart } from "../tables/sections";
+import { TablePart, TablesGo } from "../tables/sections";
 import { type BackCheckRow, type BackCheckValue, ridershipBackCheck } from "./backcheck";
 import {
   ACCESS_BY_BAND,
@@ -35,6 +35,8 @@ import {
   zoneIncomes,
 } from "./equity";
 import type { AccessResult } from "../accessibility/AccessibilityAnalysis";
+import { type Relatable, relatable } from "./units";
+import { type Confidence, confidence, CONFIDENCE_OF, type ConfidenceOf } from "./confidence";
 import type { Region } from "../benefits/regions";
 import {
   type Appraisal,
@@ -223,6 +225,20 @@ export function AppraisalSection({
     [access, regions, benefits?.gdpPerCapita, country.quintiles],
   );
   const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
+  const conf = useMemo(
+    () => (result ? confidence(result, prefs, !!demand?.appraisal) : null),
+    [result, prefs, demand?.appraisal],
+  );
+  const units = useMemo(() => {
+    const tot = result?.rows.find((r) => r.id === "total");
+    if (!tot) return null;
+    const km = (costs?.estimate.lines ?? []).reduce((s, l) => s + Math.max(0, l.lengthKm), 0);
+    const sum = (i: number) => lines.reduce((s, l) => s + l.spending.civil[i]! + l.spending.systems[i]!, 0);
+    const build: Triple = [sum(0), sum(1), sum(2)];
+    const trips = lines.reduce((s, l) => s + l.annual[1], 0);
+    const residents = demand?.zones ? demand.zones.reduce((s, z) => s + Math.max(0, z.people), 0) : null;
+    return relatable(tot.central, tot.timeline, km, build, trips, residents);
+  }, [result, costs?.estimate.lines, lines, demand?.zones]);
   const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
   const mcaResult = useMemo(() => {
     if (!result) return null;
@@ -324,7 +340,9 @@ export function AppraisalSection({
                 fnpv: money(total.central.fnpv),
               })}
             </p>
+            {units && <UnitsLine u={units} money={money} />}
             {afford && <AffordabilityLine a={afford} money={money} />}
+            {conf && <ConfidenceTable c={conf} demand={!!demand?.appraisal} />}
             <Breakdown
               p={total.central}
               row={total}
@@ -1421,7 +1439,7 @@ function SettingRow({
   const modeName = mode === "*" ? "" : ` (${modeLabel(mode)})`;
   const choices = CHOICES[k];
   return (
-    <tr className="border-b border-slate-100">
+    <tr id={mode === "*" ? settingAnchor(k) : undefined} className="border-b border-slate-100">
       <td className={td}>
         {label}
         {modeName}
@@ -1563,6 +1581,153 @@ function Carbon({ p }: { p: Present }) {
         (x.payback === null
           ? t("apr.carbon.noPayback")
           : t("apr.carbon.payback", { years: x.payback.toFixed(1) }))}
+    </p>
+  );
+}
+
+/** The name of each result in the confidence table: the labels the results already use. */
+const CONF_LABEL: Record<ConfidenceOf, MessageKey> = {
+  enpv: "apr.tile.enpv",
+  bcr: "apr.tile.bcr",
+  user: "apr.item.user",
+  external: "apr.item.external",
+  health: "apr.item.health",
+  carbon: "apr.item.carbon",
+  gdp: "apr.item.gdp",
+  fares: "apr.item.fares",
+  costs: "apr.costs",
+};
+
+/**
+ * Purpose: the confidence label of each headline result and benefit (#314): high, medium or low by the share
+ * of its uncertainty that rests on unchecked values, with the unchecked inputs that weigh most on it.
+ */
+function ConfidenceTable({ c, demand }: { c: Record<ConfidenceOf, Confidence | null>; demand: boolean }) {
+  const { t, language } = useI18n();
+  const go = useContext(TablesGo);
+  const label = (i: { name: string; label: string }) =>
+    hasMessage(`apr.in.${i.name}`)
+      ? t(`apr.in.${i.name}` as MessageKey)
+      : paramLabel(language, i.name, i.label);
+  // Each input links to where its values are (in the Tables tab only).
+  const input = (i: { name: string; label: string }) => {
+    if (!go) return label(i);
+    const [section, anchor] = confidenceTarget(i.name, demand);
+    return (
+      <button
+        type="button"
+        className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+        onClick={() => go(section, anchor)}
+      >
+        {label(i)}
+      </button>
+    );
+  };
+  const MARK = "\u0000";
+  const rows = CONFIDENCE_OF.filter((k) => c[k]);
+  if (!rows.length) return null;
+  return (
+    <section className={card} aria-labelledby="appraisal-confidence">
+      <h3 id="appraisal-confidence" className="caps m-0">
+        {t("apr.conf.title")}
+      </h3>
+      <p className="mt-1 mb-3 text-xs text-slate-500">{t("apr.conf.note")}</p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-sm">
+          <thead>
+            <tr className="border-b border-slate-200">
+              <th className={th}>{t("apr.conf.col.result")}</th>
+              <th className={th}>{t("apr.conf.col.level")}</th>
+              <th className={th}>{t("apr.conf.col.why")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((k) => {
+              const x = c[k]!;
+              return (
+                <tr key={k} className="border-b border-slate-100">
+                  <td className={td}>{t(CONF_LABEL[k])}</td>
+                  <td className={td}>
+                    <span
+                      className={
+                        x.level === "high"
+                          ? "font-medium text-emerald-800"
+                          : x.level === "low"
+                            ? "font-medium text-amber-800"
+                            : "font-medium text-slate-800"
+                      }
+                    >
+                      {t(`apr.conf.level.${x.level}` as MessageKey)}
+                    </span>
+                  </td>
+                  <td className={td}>
+                    {(() => {
+                      const [before, after = ""] = t("apr.conf.why", {
+                        share: `${Math.round(x.unchecked * 100)} %`,
+                        inputs: MARK,
+                      }).split(MARK);
+                      return (
+                        <>
+                          {before}
+                          {x.inputs.length
+                            ? x.inputs.map((i, n) => (
+                                <Fragment key={i.name}>
+                                  {n ? ", " : null}
+                                  {input(i)}
+                                </Fragment>
+                              ))
+                            : "–"}
+                          {after}
+                        </>
+                      );
+                    })()}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** Anchor of a value's row in the appraisal settings (the confidence labels link to it). */
+const settingAnchor = (k: string) => `apr-set-${k}`;
+
+/**
+ * Purpose: where the values of a confidence label's input are: a section of the Tables tab and, for an appraisal
+ * value, its row in the settings.
+ */
+export function confidenceTarget(name: string, demand: boolean): [string, string | undefined] {
+  if (name === "input.opex") return ["costs.operating", undefined];
+  if (name.startsWith("input.") && name !== "input.gdp") return ["costs.construction", undefined];
+  if (name === "ridership") return [demand ? "demand.results" : "benefits.settings", undefined];
+  if (name === "input.gdp") return ["benefits.settings", undefined];
+  return ["appraisal.settings", settingAnchor(name)];
+}
+
+/**
+ * Purpose: relatable units next to the totals (#314): construction cost per km beside the cost library's range
+ * for the same works, the cost per trip, the benefit per resident a year and the tonnes CO2e saved a year.
+ */
+function UnitsLine({ u, money }: { u: Relatable; money: (v: number) => string }) {
+  const { t } = useI18n();
+  const parts = [
+    u.perKm &&
+      t("apr.units.perKm", {
+        value: money(u.perKm[1]),
+        low: money(u.perKm[0]),
+        high: money(u.perKm[2]),
+        km: u.km.toFixed(1),
+      }),
+    u.costPerTrip !== null && t("apr.units.perTrip", { value: money(u.costPerTrip) }),
+    u.benefitPerResident !== null && t("apr.units.perResident", { value: money(u.benefitPerResident) }),
+    t("apr.units.tonnes", { value: sig(Math.round(u.tonnesYear)) }),
+  ].filter(Boolean);
+  return (
+    <p className="mt-2 text-xs text-slate-600">
+      <span className="font-medium text-slate-800">{t("apr.units.title")}:</span> {parts.join(" · ")}
     </p>
   );
 }

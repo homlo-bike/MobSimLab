@@ -727,6 +727,8 @@
     "road.junction_lost_time_s": "Kruispuntrapport: groentijd verloren bij elke keer groen",
     "road.junction_bus_pce": "Kruispuntrapport: aantal auto's waarvoor een bus of tram telt",
     "road.junction_allway_headway_s": "Kruispuntrapport: tijd tussen twee auto's die een alzijdige stopkruising vanaf één rijstrook verlaten",
+    "appraisal.confidence.high_below": "Betrouwbaarheid: hoog als minder dan dit aandeel van een resultaat op ongecontroleerde waarden rust",
+    "appraisal.confidence.low_from": "Betrouwbaarheid: laag als ten minste dit aandeel van een resultaat op ongecontroleerde waarden rust",
     "road.tsp_detect_m": "Prioriteit bij verkeerslichten: afstand voor het licht waarop een bus of tram zich meldt",
     "road.tsp_max_extension_s": "Prioriteit bij verkeerslichten: langste groenverlenging per groen",
     "road.tsp_min_green_s": "Prioriteit bij verkeerslichten: kortste groen dat de andere richtingen houden als rood wordt ingekort",

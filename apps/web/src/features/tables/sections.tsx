@@ -7,6 +7,12 @@ import { createContext, type ReactNode, useContext } from "react";
 export const TablesSection = createContext<string | null>(null);
 
 /**
+ * Opens a section of the Tables tab and scrolls to an element in it (the links of the appraisal's confidence
+ * labels to the values concerned); null outside the Tables tab.
+ */
+export const TablesGo = createContext<((section: string, anchor?: string) => void) | null>(null);
+
+/**
  * Purpose: a part of a table group that shows only while one of its sections is chosen in the Tables tab's side
  * panel. It stays drawn while hidden, so what the group works out is kept (the appraisal reads the other groups).
  * Inputs: the section id or ids the part belongs to, and its content. Output: the content, hidden when another

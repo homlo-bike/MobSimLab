@@ -727,6 +727,8 @@
     "road.junction_lost_time_s": "Akụkọ nkwụsị ụzọ: oge akwụkwọ ndụ furu efu oge ọ bụla ọkụ gbanwere akwụkwọ ndụ",
     "road.junction_bus_pce": "Akụkọ nkwụsị ụzọ: ụgbọ ala ole ka otu bọs ma ọ bụ tram ruru",
     "road.junction_allway_headway_s": "Akụkọ nkwụsị ụzọ: oge n'etiti ụgbọ ala abụọ na-ahapụ otu ụzọ na nkwụsị n'akụkụ niile",
+    "appraisal.confidence.high_below": "Ọkwa ntụkwasị obi: elu mgbe ihe na-erughị òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya",
+    "appraisal.confidence.low_from": "Ọkwa ntụkwasị obi: ala mgbe ọ dịkarịa ala òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya",
     "road.tsp_detect_m": "Mbụ ọkụ: anya tupu ọkụ ebe bọs ma ọ bụ tram na-arịọ",
     "road.tsp_max_extension_s": "Mbụ ọkụ: mgbatị kachasị ogologo nke otu akwụkwọ ndụ",
     "road.tsp_min_green_s": "Mbụ ọkụ: akwụkwọ ndụ kachasị nta fọdụrụ maka mmegharị ndị ọzọ mgbe e mere uhie mkpụmkpụ",

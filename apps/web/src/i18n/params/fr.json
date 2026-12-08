@@ -727,6 +727,8 @@
     "road.junction_lost_time_s": "Rapport des carrefours : temps de vert perdu à chaque passage au vert",
     "road.junction_bus_pce": "Rapport des carrefours : équivalent en voitures d'un bus ou d'un tram",
     "road.junction_allway_headway_s": "Rapport des carrefours : intervalle entre deux voitures quittant un arrêt toutes directions par une voie",
+    "appraisal.confidence.high_below": "Niveau de confiance : élevé quand moins de cette part d'un résultat repose sur des valeurs non vérifiées",
+    "appraisal.confidence.low_from": "Niveau de confiance : faible quand au moins cette part d'un résultat repose sur des valeurs non vérifiées",
     "road.tsp_detect_m": "Priorité aux feux : distance avant le feu à laquelle un bus ou un tram s'annonce",
     "road.tsp_max_extension_s": "Priorité aux feux : plus longue prolongation d'un vert",
     "road.tsp_min_green_s": "Priorité aux feux : vert minimal laissé aux autres mouvements quand un rouge est raccourci",

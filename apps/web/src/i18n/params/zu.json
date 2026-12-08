@@ -727,6 +727,8 @@
     "road.junction_lost_time_s": "Umbiko wezimpambano: isikhathi esiluhlaza esilahlekayo njalo uma irobhothi liba luhlaza",
     "road.junction_bus_pce": "Umbiko wezimpambano: izimoto ibhasi noma ithilamu elilodwa elilingana nazo",
     "road.junction_allway_headway_s": "Umbiko wezimpambano: isikhathi phakathi kwezimoto ezimbili eziphuma emzileni owodwa empambanweni yokuma nxazonke",
+    "appraisal.confidence.high_below": "Izinga lokwethemba: liphezulu uma ngaphansi kwalesi sabelo somphumela kuncike kumanani angahlolwanga",
+    "appraisal.confidence.low_from": "Izinga lokwethemba: liphansi uma okungenani lesi sabelo somphumela kuncike kumanani angahlolwanga",
     "road.tsp_detect_m": "Ukubekwa phambili emarobhothini: ibanga ngaphambi kwerobhothi lapho ibhasi noma ithilamu licela khona",
     "road.tsp_max_extension_s": "Ukubekwa phambili emarobhothini: ukwelulwa okude kakhulu kokuluhlaza",
     "road.tsp_min_green_s": "Ukubekwa phambili emarobhothini: okuluhlaza okufushane kakhulu okusala kokunye ukunyakaza uma okubomvu kufushaniswa",

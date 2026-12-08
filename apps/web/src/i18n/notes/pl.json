@@ -352,7 +352,8 @@
     "02807b7f": "ocena: utracona akcyza paliwowa",
     "26f0b2fe": "ocena: kto zyskuje",
     "29dab964": "rozkład potoków: tłok",
-    "08129c5c": "test systemu: linie uliczne spotykające się na wspólnych przystankach"
+    "08129c5c": "test systemu: linie uliczne spotykające się na wspólnych przystankach",
+    "04549c99": "ocena: poziomy wiarygodności"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1279,6 +1280,8 @@
     "740800b9": "HCM: około 2 s straty przy ruszaniu pierwszych samochodów i 2 s niewykorzystanego żółtego, 4 s na fazę. Efektywne zielone to zmierzone w symulacji zielone i żółte minus ta wartość przy każdym zapaleniu zielonego.",
     "02bc3802": "HCM liczy pojazd ciężki jako 2 samochody (1 plus korekta 1,0) dla przepustowości; długie autobusy przegubowe zajmują więcej. Natężenia i v/c liczą każdy pojazd linii z tą wartością.",
     "a9ad6629": "HCM, stop na wszystkich wlotach: odstępy odjazdów około 4 s przy obciążonych wszystkich wlotach, 3,2 s bez ruchu kolizyjnego. Raport przyjmuje jeden samochód na ten czas na pas, uproszczenie rozdziału 21.",
+    "b26f1abe": "Żaden poradnik nie ustala progu. Wynik, którego niepewność w mniej niż jednej trzeciej opiera się na wartościach, których nikt nie sprawdził, stoi głównie na Twoich danych i przeczytanych źródłach; dostosuj udział do swojego przeglądu.",
+    "7f9beb2c": "Żaden poradnik nie ustala progu. Gdy większość niepewności wyniku opiera się na niesprawdzonych wartościach domyślnych, wynik mówi więcej o tych wartościach niż o projekcie; dostosuj udział do swojego przeglądu.",
     "93c020cd": "Detektory priorytetu dla autobusów leżą na tyle przed linią zatrzymania, by sygnalizacja zdążyła zareagować, zwykle 8–15 s jazdy: około 100 m w mieście. Skrzyżowanie może ustalić własną odległość.",
     "8932ae81": "TCRP Report 118 i większość systemów ograniczają wydłużenie zielonego do 10–20 s, aby ruch poprzeczny czekał najwyżej tyle dłużej; 15 s to częste ustawienie.",
     "497b4ecb": "Wcześniejsze zielone nie może skrócić zielonego innej relacji poniżej minimum: około 7 s w mieście (5 s na ulicach podrzędnych, 10 s przy wielu pieszych), by nikt nie dostał zbyt krótkiego zielonego.",

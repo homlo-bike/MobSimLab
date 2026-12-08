@@ -867,6 +867,23 @@ export const economicsEs = {
   "apr.group.equity": "Quién gana",
   "apr.choice.equity.0": "No se cuentan",
   "apr.choice.equity.1": "Junto a los resultados",
+  "apr.group.confidence": "Niveles de confianza",
+  "apr.units.title": "En unidades comprensibles",
+  "apr.units.perKm":
+    "construcción {value} por km de línea ({km} km), frente a {low} a {high} para las mismas obras en la biblioteca de costes (del Transit Costs Project)",
+  "apr.units.perTrip": "coste económico {value} por viaje",
+  "apr.units.perResident": "beneficios {value} por residente del área del proyecto al año",
+  "apr.units.tonnes": "{value} t CO2e ahorradas al año",
+  "apr.conf.title": "Cuánto fiarse de los resultados",
+  "apr.conf.note":
+    "Cada dato del gráfico de tornado se mueve de su valor bajo a su valor alto; el nivel indica cuánto del movimiento del resultado viene de valores que nadie ha comprobado, frente a valores que usted introdujo o cuya fuente se leyó. Los valores de las tablas de costes, del cálculo de demanda y de las tablas de beneficios cuentan según la parte de los valores de cada tabla comprobados o propios.",
+  "apr.conf.col.result": "Resultado",
+  "apr.conf.col.level": "Confianza",
+  "apr.conf.col.why": "Por qué",
+  "apr.conf.level.high": "Alta",
+  "apr.conf.level.medium": "Media",
+  "apr.conf.level.low": "Baja",
+  "apr.conf.why": "El {share} se apoya en valores sin comprobar, sobre todo: {inputs}",
   "apr.gains.access.title": "Acceso en 45 minutos en transporte público, por tramo de ingreso",
   "apr.gains.access.note":
     "Alcance medio de los residentes de cada tramo, antes → después del escenario, del acceso a oportunidades en la pestaña SIG.",

@@ -352,7 +352,8 @@
     "02807b7f": "baholash: yo'qotilgan yoqilg'i aksizi",
     "26f0b2fe": "baholash: kim yutadi",
     "29dab964": "jamoat transportini taqsimlash: tiqilinch",
-    "08129c5c": "tizim sinovi: ko‘cha yo‘nalishlari umumiy bekatlarda uchrashadi"
+    "08129c5c": "tizim sinovi: ko‘cha yo‘nalishlari umumiy bekatlarda uchrashadi",
+    "04549c99": "baholash: ishonch darajalari"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1279,6 +1280,8 @@
     "740800b9": "HCM: birinchi avtomobillar joyidan qoʻzgʻalganda taxminan 2 s va ishlatilmagan sariqning 2 s, har fazada 4 s yoʻqoladi. Samarali yashil — modellashtirishda oʻlchangan yashil va sariq, har safar yashil yonganda shu qiymat ayirilgan.",
     "02bc3802": "HCM oʻtkazish qobiliyati uchun ogʻir transportni 2 avtomobil (1 qoʻshuv 1,0 tuzatma) deb hisoblaydi; uzun boʻgʻinli avtobuslar koʻproq joy egallaydi. Hajmlar va v/c har bir yoʻnalish transportini shu qiymat bilan hisoblaydi.",
     "a9ad6629": "HCM hamma tomondan toʻxtash: barcha kirishlar band boʻlganda taxminan 4 s, toʻqnashuvchi oqim boʻlmaganda 3,2 s joʻnash oraligʻi. Hisobot har bir yoʻlakka shu vaqtda bitta avtomobil oladi, 21-bobning soddalashtirilishi.",
+    "b26f1abe": "Hech bir qoʻllanma chegara belgilamaydi. Noaniqligining uchdan biridan kami hech kim tekshirmagan qiymatlarga tayanadigan natija asosan sizning maʼlumotlaringiz va oʻqilgan manbalarga tayanadi; ulushni oʻz tekshiruvingizga moslang.",
+    "7f9beb2c": "Hech bir qoʻllanma chegara belgilamaydi. Natija noaniqligining katta qismi tekshirilmagan standart qiymatlarga tayansa, natija loyihadan koʻra oʻsha qiymatlar haqida koʻproq aytadi; ulushni oʻz tekshiruvingizga moslang.",
     "93c020cd": "Avtobus ustuvorligi detektorlari svetofor javob berishga ulgurishi uchun to'xtash chizig'idan yetarlicha oldin qo'yiladi, odatda 8–15 s yo'l: shaharda taxminan 100 m. Chorraha o'z masofasini belgilashi mumkin.",
     "8932ae81": "TCRP Report 118 va ko'p tizimlar yashilni uzaytirishni 10–20 s bilan cheklaydi, kesib o'tuvchi oqim bundan ortiq kutmasligi uchun; 15 s keng tarqalgan sozlama.",
     "497b4ecb": "Erta yashil boshqa oqimning yashilini eng kamidan past qisqartira olmaydi: shaharda taxminan 7 s (kichik ko'chalarda 5, piyodalar ko'p joyda 10), hech kim foydalanib bo'lmaydigan darajada qisqa yashil olmasligi uchun.",

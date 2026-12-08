@@ -7,6 +7,7 @@ import { TerrainModule } from "../terrain/terrain.module";
 import { DrawnNetworkService } from "./drawn-network";
 import { RunQueue } from "./queue";
 import { RunsService } from "./runs.service";
+import { LineDesignService } from "./line-design.service";
 
 /**
  * Simulation runs on the background worker (ADR-0023). One module, so the planners' API and the agent tools
@@ -20,8 +21,9 @@ import { RunsService } from "./runs.service";
     ProjectsService,
     RunQueue,
     RunsService,
+    LineDesignService,
     { provide: GbfsClient, useFactory: () => new GbfsClient() },
   ],
-  exports: [ProjectsService, RunsService, DrawnNetworkService],
+  exports: [ProjectsService, RunsService, DrawnNetworkService, LineDesignService],
 })
 export class SimulationModule {}

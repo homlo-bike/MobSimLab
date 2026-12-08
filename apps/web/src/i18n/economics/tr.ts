@@ -855,6 +855,23 @@ export const economicsTr = {
   "apr.group.equity": "Kim kazanıyor",
   "apr.choice.equity.0": "Dahil değil",
   "apr.choice.equity.1": "Sonuçların yanında gösterilir",
+  "apr.group.confidence": "Güven düzeyleri",
+  "apr.units.title": "Anlaşılır birimlerle",
+  "apr.units.perKm":
+    "hat km başına {value} inşaat ({km} km); maliyet kütüphanesinde aynı işler için {low}–{high} (Transit Costs Project verisi)",
+  "apr.units.perTrip": "yolculuk başına {value} ekonomik maliyet",
+  "apr.units.perResident": "proje alanında yaşayan kişi başına yılda {value} fayda",
+  "apr.units.tonnes": "yılda {value} t CO2e tasarruf",
+  "apr.conf.title": "Sonuçlara ne kadar güvenilir",
+  "apr.conf.note":
+    "Kasırga grafiğindeki her girdi düşük değerinden yüksek değerine kaydırılır; düzey, sonuçtaki değişimin ne kadarının kimsenin kontrol etmediği değerlerden, ne kadarının sizin girdiğiniz ya da kaynağı okunmuş değerlerden geldiğini söyler. Maliyet tablolarından, talep hesabından ve fayda tablolarından gelen değerler, her tablodaki kontrol edilmiş ya da sizin değerlerinizin payına göre sayılır.",
+  "apr.conf.col.result": "Sonuç",
+  "apr.conf.col.level": "Güven",
+  "apr.conf.col.why": "Neden",
+  "apr.conf.level.high": "Yüksek",
+  "apr.conf.level.medium": "Orta",
+  "apr.conf.level.low": "Düşük",
+  "apr.conf.why": "{share} kontrol edilmemiş değerlere dayanıyor, özellikle: {inputs}",
   "apr.gains.access.title": "Toplu taşımayla 45 dakikada erişim, gelir grubuna göre",
   "apr.gains.access.note":
     "Her grubun sakinlerinin ortalama erişimi, senaryodan önce → sonra, CBS sekmesindeki fırsatlara erişimden.",

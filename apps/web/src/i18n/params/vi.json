@@ -727,6 +727,8 @@
     "road.junction_lost_time_s": "Báo cáo nút giao: thời gian xanh mất mỗi lần đèn chuyển xanh",
     "road.junction_bus_pce": "Báo cáo nút giao: số ô tô tương đương một xe buýt hoặc tàu điện",
     "road.junction_allway_headway_s": "Báo cáo nút giao: khoảng cách giữa hai ô tô rời một làn tại nút dừng mọi hướng",
+    "appraisal.confidence.high_below": "Mức tin cậy: cao khi ít hơn tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
+    "appraisal.confidence.low_from": "Mức tin cậy: thấp khi ít nhất tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
     "road.tsp_detect_m": "Ưu tiên tín hiệu: khoảng cách trước đèn mà xe buýt hoặc tàu điện gửi yêu cầu",
     "road.tsp_max_extension_s": "Ưu tiên tín hiệu: thời gian kéo dài xanh lâu nhất",
     "road.tsp_min_green_s": "Ưu tiên tín hiệu: xanh ngắn nhất còn lại cho các hướng khác khi rút ngắn đỏ",

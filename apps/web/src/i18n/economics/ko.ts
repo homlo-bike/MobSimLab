@@ -825,6 +825,23 @@ export const economicsKo = {
   "apr.group.equity": "누가 이득을 보는가",
   "apr.choice.equity.0": "포함하지 않음",
   "apr.choice.equity.1": "결과 옆에 표시",
+  "apr.group.confidence": "신뢰 수준",
+  "apr.units.title": "와닿는 단위로",
+  "apr.units.perKm":
+    "건설비 노선 km당 {value}({km} km), 비용 라이브러리의 같은 공사는 {low}–{high}(Transit Costs Project 자료)",
+  "apr.units.perTrip": "통행 1회당 경제적 비용 {value}",
+  "apr.units.perResident": "사업 지역 주민 1인당 연간 편익 {value}",
+  "apr.units.tonnes": "연간 {value} t CO2e 절감",
+  "apr.conf.title": "결과를 얼마나 믿을 수 있나",
+  "apr.conf.note":
+    "토네이도 도표의 각 입력값을 낮은 값에서 높은 값으로 움직이고, 결과 변화 가운데 아무도 확인하지 않은 값에서 나온 몫이 직접 입력했거나 출처를 읽은 값에서 나온 몫에 비해 얼마인지 보여 줍니다. 비용 표, 수요 계산, 편익 표의 값은 각 표에서 확인되었거나 직접 입력한 값의 비율로 계산합니다.",
+  "apr.conf.col.result": "결과",
+  "apr.conf.col.level": "신뢰도",
+  "apr.conf.col.why": "이유",
+  "apr.conf.level.high": "높음",
+  "apr.conf.level.medium": "중간",
+  "apr.conf.level.low": "낮음",
+  "apr.conf.why": "{share}가 확인되지 않은 값에 기대고 있습니다. 주로: {inputs}",
   "apr.gains.access.title": "대중교통 45분 내 접근성, 소득 구간별",
   "apr.gains.access.note": "각 구간 주민의 평균 도달 수, 시나리오 전 → 후, GIS 탭의 기회 접근성에서.",
   "apr.gains.access.none":

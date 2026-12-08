@@ -727,6 +727,8 @@
     "road.junction_lost_time_s": "Rapporto incroci: verde perso a ogni accensione del verde",
     "road.junction_bus_pce": "Rapporto incroci: auto equivalenti a un autobus o tram",
     "road.junction_allway_headway_s": "Rapporto incroci: intervallo tra due auto che lasciano uno stop in tutte le direzioni da una corsia",
+    "appraisal.confidence.high_below": "Livello di affidabilità: alto quando meno di questa quota di un risultato poggia su valori non verificati",
+    "appraisal.confidence.low_from": "Livello di affidabilità: basso quando almeno questa quota di un risultato poggia su valori non verificati",
     "road.tsp_detect_m": "Priorità semaforica: distanza prima del semaforo a cui un autobus o tram si annuncia",
     "road.tsp_max_extension_s": "Priorità semaforica: estensione massima di un verde",
     "road.tsp_min_green_s": "Priorità semaforica: verde minimo lasciato alle altre manovre quando si accorcia un rosso",

@@ -352,7 +352,8 @@
     "02807b7f": "tathmini: kodi ya mafuta inayopotea",
     "26f0b2fe": "tathmini: nani ananufaika",
     "29dab964": "ugawaji wa usafiri wa umma: msongamano",
-    "08129c5c": "jaribio la mfumo: njia za barabarani hukutana kwenye vituo vya pamoja"
+    "08129c5c": "jaribio la mfumo: njia za barabarani hukutana kwenye vituo vya pamoja",
+    "04549c99": "tathmini: viwango vya uhakika"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1279,6 +1280,8 @@
     "740800b9": "HCM: takriban sekunde 2 hupotea magari ya kwanza yanapoanza na sekunde 2 za njano zisizotumika, sekunde 4 kwa awamu. Kijani halisi ni kijani na njano vilivyopimwa kwenye uigaji ukiondoa thamani hii kila inapogeuka kijani.",
     "02bc3802": "HCM huhesabu gari zito kama magari 2 (1 pamoja na marekebisho 1.0) kwa uwezo; mabasi marefu yenye viungo huchukua nafasi zaidi. Kiasi na v/c huhesabu kila gari la njia kwa thamani hii.",
     "a9ad6629": "HCM kusimama pande zote: muda wa kuondoka wa takriban sekunde 4 wakati njia zote zina msongamano, sekunde 3.2 bila msongamano unaogongana. Ripoti huchukua gari moja kwa muda huu kwa kila njia, kurahisisha sura ya 21.",
+    "b26f1abe": "Hakuna mwongozo unaoweka kizingiti. Matokeo ambayo kutokuwa na uhakika kwake kunategemea chini ya theluthi moja thamani ambazo hakuna aliyezikagua yanasimama hasa juu ya data yako na vyanzo vilivyosomwa; badilisha sehemu kulingana na mapitio yako.",
+    "7f9beb2c": "Hakuna mwongozo unaoweka kizingiti. Wakati sehemu kubwa ya kutokuwa na uhakika kwa matokeo inategemea thamani chaguo-msingi ambazo hazijakaguliwa, matokeo yanasema zaidi kuhusu thamani hizo kuliko kuhusu mradi; badilisha sehemu kulingana na mapitio yako.",
     "93c020cd": "Vigunduzi vya kipaumbele cha basi huwekwa mbali vya kutosha kabla ya mstari wa kusimama ili taa ipate muda wa kujibu, kwa kawaida sekunde 8 hadi 15 za safari: karibu m 100 mjini. Makutano yanaweza kuweka umbali wake.",
     "8932ae81": "TCRP Report 118 na mifumo mingi huweka kikomo cha kuongeza kijani kuwa sekunde 10 hadi 20, ili trafiki ya kukatiza isisubiri zaidi ya hapo; sekunde 15 ni mpangilio wa kawaida.",
     "497b4ecb": "Kijani cha mapema hakiwezi kufupisha kijani cha mwenendo mwingine chini ya kiwango cha chini: karibu sekunde 7 mjini (5 kwenye mitaa midogo, 10 penye watembea kwa miguu wengi), ili mtu asipate kijani kifupi mno.",

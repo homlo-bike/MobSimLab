@@ -20,6 +20,8 @@ import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
 import { RunsService } from "./runs.service";
+import { lineDesignParams } from "./line-design";
+import { LineDesignService } from "./line-design.service";
 import { parse } from "../http/parse";
 
 const uuid = z.uuid();
@@ -112,7 +114,25 @@ const demandBody = z.strictObject({
     .optional(),
 });
 
-const startBody = z.discriminatedUnion("kind", [capacityBody, roadBody, demandBody, calendarBody]);
+/** A line design (ADR-0049): street lines and headways from a finished demand run (./line-design.ts). */
+const lineDesignBody = z.strictObject({
+  kind: z.literal("line_design"),
+  params: lineDesignParams,
+});
+
+const startBody = z.discriminatedUnion("kind", [
+  capacityBody,
+  roadBody,
+  demandBody,
+  calendarBody,
+  lineDesignBody,
+]);
+
+/** Options of a line design to save as Tables tab scenarios, by rank, with optional names in the same order. */
+const saveOptionsBody = z.strictObject({
+  options: z.array(z.number().int().min(1).max(10)).min(1).max(10),
+  names: z.array(z.string().max(120)).max(10).optional(),
+});
 const fileName = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/);
 
 /**
@@ -124,6 +144,7 @@ export class RunsController {
   constructor(
     private readonly runs: RunsService,
     private readonly sessions: SessionService,
+    private readonly designs: LineDesignService,
   ) {}
 
   private actor(req: MslRequest): ProjectActor {
@@ -150,6 +171,7 @@ export class RunsController {
    * `{ kind: "road", params, scenario }` for the road simulation (./road.ts); or
    * `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates (./calendar.ts).
    * `{ kind: "demand", bundle, values, summary }` for the demand model.
+   * `{ kind: "line_design", params }` for street lines and headways designed from a demand run (ADR-0049).
    */
   @Post()
   @Requires("projects.read")
@@ -219,6 +241,29 @@ export class RunsController {
     res.setHeader("Content-Type", "application/json");
     res.setHeader("Cache-Control", "private, no-cache");
     return text;
+  }
+
+  /**
+   * Purpose: save options of a finished line design as Tables tab scenarios (ADR-0049). Body: `{ options: [rank],
+   * names?: [name] }`. Output: the scenarios made and the scenarios drawing's new version.
+   */
+  @Post(":runId/line-design/save")
+  @HttpCode(200)
+  @Requires("projects.read")
+  async saveDesign(
+    @Param("id") id: string,
+    @Param("runId") runId: string,
+    @Body() body: unknown,
+    @Req() req: MslRequest,
+  ) {
+    const b = parse(saveOptionsBody, body);
+    return await this.designs.saveOptions(
+      this.actor(req),
+      parse(uuid, id),
+      parse(uuid, runId),
+      b.options,
+      b.names,
+    );
   }
 
   /** Purpose: run a saved run again with the same network and settings, replacing its result. */

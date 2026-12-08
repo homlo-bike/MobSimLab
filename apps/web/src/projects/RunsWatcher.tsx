@@ -42,6 +42,7 @@ const KIND: Record<string, MessageKey> = {
   road: "console.run.road",
   calendar: "console.run.calendar",
   demand: "console.run.demand",
+  line_design: "console.run.lineDesign",
 };
 
 /** Purpose: how far a run under way is, 0 to 1, from what the worker said; null when it cannot say. */

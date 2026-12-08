@@ -352,7 +352,8 @@
     "02807b7f": "değerlendirme: kaybedilen akaryakıt vergisi",
     "26f0b2fe": "değerlendirme: kim kazanıyor",
     "29dab964": "toplu taşıma ataması: kalabalık",
-    "08129c5c": "sistem testi: ortak duraklarda buluşan cadde hatları"
+    "08129c5c": "sistem testi: ortak duraklarda buluşan cadde hatları",
+    "04549c99": "değerlendirme: güven düzeyleri"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1279,6 +1280,8 @@
     "740800b9": "HCM: ilk otomobillerin kalkışında yaklaşık 2 s ve kullanılmayan sarının 2 s'si kaybolur, faz başına 4 s. Etkin yeşil, simülasyonda ölçülen yeşil ve sarıdan her yeşil yanışında bu değerin çıkarılmasıdır.",
     "02bc3802": "HCM kapasite için ağır taşıtı 2 otomobil sayar (1 artı 1,0 düzeltmesi); uzun körüklü otobüsler daha çok yer kaplar. Hacimler ve v/c her hat aracını bu değerle sayar.",
     "a9ad6629": "HCM her yönden dur kavşağı: tüm kollar yoğunken yaklaşık 4 s, çakışan trafik yokken 3,2 s kalkış aralığı. Rapor şerit başına bu sürede bir otomobil alır; 21. bölümün basitleştirilmesidir.",
+    "b26f1abe": "Hiçbir kılavuz bir eşik koymaz. Belirsizliğinin üçte birinden azı kimsenin kontrol etmediği değerlere dayanan bir sonuç, çoğunlukla sizin verilerinize ve okunmuş kaynaklara dayanır; payı kendi incelemenize göre değiştirin.",
+    "7f9beb2c": "Hiçbir kılavuz bir eşik koymaz. Bir sonucun belirsizliğinin çoğu kontrol edilmemiş varsayılan değerlere dayandığında, sonuç projeden çok bu değerler hakkında bilgi verir; payı kendi incelemenize göre değiştirin.",
     "93c020cd": "Otobüs önceliği dedektörleri, ışığa tepki süresi verecek kadar dur çizgisinden önce konur, genellikle 8–15 s yol: şehirde yaklaşık 100 m. Bir kavşak kendi mesafesini belirleyebilir.",
     "8932ae81": "TCRP Report 118 ve çoğu sistem yeşil uzatmayı 10–20 s ile sınırlar, böylece çapraz trafik en fazla bu kadar uzun bekler; 15 s yaygın bir ayardır.",
     "497b4ecb": "Erken yeşil başka bir akımın yeşilini asgarinin altına düşüremez: şehirde yaklaşık 7 s (ara sokaklarda 5 s, çok yaya geçen yerlerde 10 s), böylece kimse kullanılamayacak kadar kısa yeşil almaz.",

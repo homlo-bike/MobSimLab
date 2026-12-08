@@ -727,6 +727,8 @@
     "road.junction_lost_time_s": "Chorrahalar hisoboti: har safar yashil yonganda yoʻqotiladigan yashil vaqt",
     "road.junction_bus_pce": "Chorrahalar hisoboti: bitta avtobus yoki tramvay necha avtomobilga teng",
     "road.junction_allway_headway_s": "Chorrahalar hisoboti: hamma tomondan toʻxtash chorrahasida bir yoʻlakdan chiqadigan ikki avtomobil orasidagi vaqt",
+    "appraisal.confidence.high_below": "Ishonch darajasi: natijaning shu ulushidan kami tekshirilmagan qiymatlarga tayansa, yuqori",
+    "appraisal.confidence.low_from": "Ishonch darajasi: natijaning kamida shu ulushi tekshirilmagan qiymatlarga tayansa, past",
     "road.tsp_detect_m": "Svetofor ustuvorligi: avtobus yoki tramvay so'rov beradigan svetofordan oldingi masofa",
     "road.tsp_max_extension_s": "Svetofor ustuvorligi: bitta yashilni eng uzoq uzaytirish",
     "road.tsp_min_green_s": "Svetofor ustuvorligi: qizil qisqartirilganda boshqa oqimlarga qoladigan eng qisqa yashil",

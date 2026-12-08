@@ -352,7 +352,8 @@
     "02807b7f": "đánh giá: thuế nhiên liệu mất đi",
     "26f0b2fe": "đánh giá: ai được lợi",
     "29dab964": "phân bổ giao thông công cộng: đông đúc",
-    "08129c5c": "kiểm tra hệ thống: các tuyến đường phố gặp nhau tại điểm dừng chung"
+    "08129c5c": "kiểm tra hệ thống: các tuyến đường phố gặp nhau tại điểm dừng chung",
+    "04549c99": "thẩm định: mức độ tin cậy"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1279,6 +1280,8 @@
     "740800b9": "HCM: khoảng 2 giây mất khi các xe đầu khởi hành và 2 giây vàng không dùng, 4 giây mỗi pha. Xanh hiệu dụng là xanh và vàng đo trong mô phỏng trừ giá trị này mỗi lần chuyển xanh.",
     "02bc3802": "HCM tính một xe nặng bằng 2 ô tô (1 cộng hiệu chỉnh 1,0) cho năng lực; xe buýt nối toa dài chiếm nhiều chỗ hơn. Lưu lượng và v/c tính mỗi xe tuyến bằng giá trị này.",
     "a9ad6629": "HCM dừng mọi hướng: khoảng cách xuất phát khoảng 4 giây khi mọi nhánh đều đông, 3,2 giây khi không có dòng xung đột. Báo cáo lấy một ô tô cho mỗi khoảng thời gian này trên mỗi làn, đơn giản hóa chương 21.",
+    "b26f1abe": "Không hướng dẫn nào đặt ngưỡng. Một kết quả có độ bất định dựa dưới một phần ba vào các giá trị chưa ai kiểm tra thì chủ yếu dựa trên dữ liệu của bạn và các nguồn đã đọc; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
+    "7f9beb2c": "Không hướng dẫn nào đặt ngưỡng. Khi phần lớn độ bất định của một kết quả dựa vào các giá trị mặc định chưa kiểm tra, kết quả nói về các giá trị đó nhiều hơn là về dự án; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
     "93c020cd": "Đầu dò ưu tiên xe buýt đặt đủ xa trước vạch dừng để đèn kịp phản ứng, thường 8–15 giây chạy: khoảng 100 m trong đô thị. Mỗi nút giao có thể đặt khoảng cách riêng.",
     "8932ae81": "TCRP Report 118 và hầu hết hệ thống giới hạn kéo dài xanh ở 10–20 giây, để dòng xe cắt ngang chờ thêm tối đa chừng đó; 15 giây là thiết lập phổ biến.",
     "497b4ecb": "Xanh sớm không được cắt xanh của hướng khác dưới mức tối thiểu: khoảng 7 giây trong đô thị (5 giây trên phố nhỏ, 10 giây nơi nhiều người đi bộ qua), để không ai nhận xanh quá ngắn.",
