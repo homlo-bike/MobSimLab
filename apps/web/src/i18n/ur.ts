@@ -20,6 +20,7 @@ import { resultsUr } from "./results/ur";
 import { consoleUr } from "./console/ur";
 import { pluginsUr } from "./plugins/ur";
 import { mapLayersUr } from "./map-layers/ur";
+import { otherProjectsUr } from "./other-projects/ur";
 import { streetPhotosUr } from "./street-photos/ur";
 import { pluginAdminUr } from "./plugin-admin/ur";
 import type { Messages } from "./en";
@@ -611,5 +612,6 @@ export const ur: Messages = {
   ...pluginsUr,
   ...streetPhotosUr,
   ...mapLayersUr,
+  ...otherProjectsUr,
   ...pluginAdminUr,
 };

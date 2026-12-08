@@ -63,6 +63,7 @@ import {
 } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import { ToolPalette, type Tool } from "./ToolPalette";
+import { snappedOr } from "../other-projects/snap";
 import type {
   CorridorTiles,
   DelayShares,
@@ -955,7 +956,9 @@ export function StreetLineEditor({
         const hits = map.getLayer(HIT_LAYER) ? map.queryRenderedFeatures(box, { layers: [HIT_LAYER] }) : [];
         const hit = hits[0]?.properties?.index;
         const seq = hit === undefined ? v.points.length : Number(hit) + 1;
-        run((e) => e.insertPoint(seq, at, "via"));
+        // Close to a stop or station of another project shown on the map: onto it.
+        const placed = snappedOr(map, at);
+        run((e) => e.insertPoint(seq, placed, "via"));
       } else if (t === "select") {
         // Another line under the click: edit that one.
         const { x, y } = ev.point;
@@ -1061,7 +1064,9 @@ export function StreetLineEditor({
       const m = new Marker({ element: el, draggable }).setLngLat(p.lonlat).addTo(map);
       m.on("dragend", () => {
         const { lng, lat } = m.getLngLat();
-        run((e) => e.movePoint(p.id, [lng, lat]));
+        // A stop dropped close to a stop or station of another project shown on the map goes onto it.
+        const to: LonLat = p.kind === "via" ? [lng, lat] : snappedOr(map, [lng, lat]);
+        run((e) => e.movePoint(p.id, to));
         setSelected(p.id);
       });
       return m;

@@ -20,6 +20,7 @@ import { resultsAr } from "./results/ar";
 import { consoleAr } from "./console/ar";
 import { pluginsAr } from "./plugins/ar";
 import { mapLayersAr } from "./map-layers/ar";
+import { otherProjectsAr } from "./other-projects/ar";
 import { streetPhotosAr } from "./street-photos/ar";
 import { pluginAdminAr } from "./plugin-admin/ar";
 import type { Messages } from "./en";
@@ -597,5 +598,6 @@ export const ar: Messages = {
   ...pluginsAr,
   ...streetPhotosAr,
   ...mapLayersAr,
+  ...otherProjectsAr,
   ...pluginAdminAr,
 };
