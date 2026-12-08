@@ -21,6 +21,7 @@ import { consoleEs } from "./console/es";
 import { pluginsEs } from "./plugins/es";
 import { mapLayersEs } from "./map-layers/es";
 import { otherProjectsEs } from "./other-projects/es";
+import { storyEs } from "./story/es";
 import { streetPhotosEs } from "./street-photos/es";
 import { pluginAdminEs } from "./plugin-admin/es";
 import type { Messages } from "./en";
@@ -616,5 +617,6 @@ export const es: Messages = {
   ...streetPhotosEs,
   ...mapLayersEs,
   ...otherProjectsEs,
+  ...storyEs,
   ...pluginAdminEs,
 };

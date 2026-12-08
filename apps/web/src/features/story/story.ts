@@ -1,0 +1,111 @@
+import type { Map as MapLibreMap } from "maplibre-gl";
+import type { LayerStack } from "../../map/layerStack";
+
+/**
+ * The story map (#290): chapters that present the project one after the other. Each chapter has a title, a
+ * text, the map view it moves to and the map layer list it shows (as the Map layers panel keeps it). Saved with
+ * the project (drawing kind `story`) for all its members and in its `.mslab` file, so the static viewer shows it.
+ */
+
+/** Where the map looks in a chapter. */
+export interface ChapterView {
+  /** [lon, lat] of the centre. */
+  center: [number, number];
+  zoom: number;
+  /** Degrees from north, clockwise. */
+  bearing: number;
+  /** Degrees from looking straight down. */
+  pitch: number;
+}
+
+export interface Chapter {
+  id: string;
+  title: string;
+  /** Plain text; blank lines start a new paragraph. */
+  text: string;
+  view: ChapterView;
+  /** The map layer list the chapter shows. */
+  layers: LayerStack;
+}
+
+/** The project's `story` drawing. */
+export interface StoryDoc {
+  chapters: Chapter[];
+}
+
+/** Limits of the API's outline (apps/api/src/projects/drawings.ts). */
+export const MAX_CHAPTERS = 100;
+export const MAX_TITLE = 200;
+export const MAX_TEXT = 5000;
+
+/** Purpose: a new chapter id, unique within the project. */
+export function newChapterId(): string {
+  return `ch-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+const round = (v: number, digits: number) => {
+  const f = 10 ** digits;
+  return Math.round(v * f) / f;
+};
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+/** Purpose: the map's view now, rounded and within the API's limits. */
+export function viewOf(
+  map: Pick<MapLibreMap, "getCenter" | "getZoom" | "getBearing" | "getPitch">,
+): ChapterView {
+  const c = map.getCenter();
+  return {
+    center: [round(clamp(c.lng, -180, 180), 6), round(clamp(c.lat, -90, 90), 6)],
+    zoom: round(clamp(map.getZoom(), 0, 24), 2),
+    bearing: round(clamp(map.getBearing(), -360, 360), 1),
+    pitch: round(clamp(map.getPitch(), 0, 85), 1),
+  };
+}
+
+/** Purpose: a new chapter showing the map as it is now, with the layer list shown now. */
+export function chapterFrom(view: ChapterView, layers: LayerStack, title: string): Chapter {
+  return {
+    id: newChapterId(),
+    title: title.slice(0, MAX_TITLE),
+    text: "",
+    view,
+    layers: structuredClone(layers),
+  };
+}
+
+/** Purpose: the chapters of a saved document, or none (a missing or odd document). */
+export function chaptersOf(doc: StoryDoc | null | undefined): Chapter[] {
+  return Array.isArray(doc?.chapters) ? doc.chapters : [];
+}
+
+/** Purpose: move chapter `i` by `by` places (−1 up, +1 down); the same list when it cannot move. */
+export function moveChapter(chapters: readonly Chapter[], i: number, by: number): Chapter[] {
+  const j = i + by;
+  if (i < 0 || i >= chapters.length || j < 0 || j >= chapters.length) return [...chapters];
+  const next = [...chapters];
+  [next[i], next[j]] = [next[j]!, next[i]!];
+  return next;
+}
+
+/** Purpose: the paragraphs of a chapter's text (blank lines between them), without empty ones. */
+export function paragraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Purpose: move the map to a chapter's view in a flight (MapLibre jumps instead for people who asked their
+ * system for less motion).
+ * Side effects: moves the map.
+ */
+export function showView(map: Pick<MapLibreMap, "flyTo">, view: ChapterView): void {
+  map.flyTo({
+    center: view.center,
+    zoom: view.zoom,
+    bearing: view.bearing,
+    pitch: view.pitch,
+    duration: 2500,
+  });
+}

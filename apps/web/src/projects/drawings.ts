@@ -22,7 +22,8 @@ export type DrawingKind =
   | "demand"
   | "fares"
   | "appraisal"
-  | "other-projects";
+  | "other-projects"
+  | "story";
 
 /** Every kind, to check a kind that came from elsewhere (the live connection). */
 export const DRAWING_KINDS: ReadonlySet<string> = new Set<DrawingKind>([
@@ -46,6 +47,7 @@ export const DRAWING_KINDS: ReadonlySet<string> = new Set<DrawingKind>([
   "fares",
   "appraisal",
   "other-projects",
+  "story",
 ] satisfies DrawingKind[]);
 
 /** One saved drawing as the API returns it. */

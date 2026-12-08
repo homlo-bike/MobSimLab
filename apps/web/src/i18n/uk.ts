@@ -21,6 +21,7 @@ import { consoleUk } from "./console/uk";
 import { pluginsUk } from "./plugins/uk";
 import { mapLayersUk } from "./map-layers/uk";
 import { otherProjectsUk } from "./other-projects/uk";
+import { storyUk } from "./story/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
 import type { Messages } from "./en";
@@ -615,5 +616,6 @@ export const uk: Messages = {
   ...streetPhotosUk,
   ...mapLayersUk,
   ...otherProjectsUk,
+  ...storyUk,
   ...pluginAdminUk,
 };

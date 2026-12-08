@@ -21,6 +21,7 @@ import { consoleKk } from "./console/kk";
 import { pluginsKk } from "./plugins/kk";
 import { mapLayersKk } from "./map-layers/kk";
 import { otherProjectsKk } from "./other-projects/kk";
+import { storyKk } from "./story/kk";
 import { streetPhotosKk } from "./street-photos/kk";
 import { pluginAdminKk } from "./plugin-admin/kk";
 import type { Messages } from "./en";
@@ -612,5 +613,6 @@ export const kk: Messages = {
   ...streetPhotosKk,
   ...mapLayersKk,
   ...otherProjectsKk,
+  ...storyKk,
   ...pluginAdminKk,
 };

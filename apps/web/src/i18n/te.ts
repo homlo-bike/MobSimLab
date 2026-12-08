@@ -21,6 +21,7 @@ import { consoleTe } from "./console/te";
 import { pluginsTe } from "./plugins/te";
 import { mapLayersTe } from "./map-layers/te";
 import { otherProjectsTe } from "./other-projects/te";
+import { storyTe } from "./story/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
 import type { Messages } from "./en";
@@ -609,5 +610,6 @@ export const te: Messages = {
   ...streetPhotosTe,
   ...mapLayersTe,
   ...otherProjectsTe,
+  ...storyTe,
   ...pluginAdminTe,
 };

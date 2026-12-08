@@ -434,6 +434,29 @@ const otherProjects = z.looseObject({
     .max(10),
 });
 
+/**
+ * The story map (#290): chapters shown one after the other to present the project, each with its title, its
+ * text, the map view it moves to and the map layer list it shows (as the Map layers panel keeps it).
+ */
+const story = z.looseObject({
+  chapters: z
+    .array(
+      z.looseObject({
+        id: z.string().min(1).max(64),
+        title: z.string().max(200),
+        text: z.string().max(5000),
+        view: z.looseObject({
+          center: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
+          zoom: z.number().min(0).max(24),
+          bearing: z.number().min(-360).max(360),
+          pitch: z.number().min(0).max(85),
+        }),
+        layers: z.looseObject({}),
+      }),
+    )
+    .max(100),
+});
+
 /** Drawing kinds with their document outline and current schema version. */
 export const DRAWING_KINDS = {
   /** The street line tool (ADR-0029): bus, BRT, trolleybus and intercity bus lines. */
@@ -476,6 +499,8 @@ export const DRAWING_KINDS = {
   appraisal: { schema: appraisal, schemaVersion: 1 },
   /** Other projects shown as read-only map layers, each with a snapshot of its network (#319). */
   "other-projects": { schema: otherProjects, schemaVersion: 1 },
+  /** The story map (#290): chapters with a map view, map layers and text, to present the project. */
+  story: { schema: story, schemaVersion: 1 },
 } as const satisfies Record<string, { schema: z.ZodType; schemaVersion: number }>;
 
 export type DrawingKind = keyof typeof DRAWING_KINDS;

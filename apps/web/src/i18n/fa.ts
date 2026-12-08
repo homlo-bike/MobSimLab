@@ -21,6 +21,7 @@ import { consoleFa } from "./console/fa";
 import { pluginsFa } from "./plugins/fa";
 import { mapLayersFa } from "./map-layers/fa";
 import { otherProjectsFa } from "./other-projects/fa";
+import { storyFa } from "./story/fa";
 import { streetPhotosFa } from "./street-photos/fa";
 import { pluginAdminFa } from "./plugin-admin/fa";
 import type { Messages } from "./en";
@@ -607,5 +608,6 @@ export const fa: Messages = {
   ...streetPhotosFa,
   ...mapLayersFa,
   ...otherProjectsFa,
+  ...storyFa,
   ...pluginAdminFa,
 };

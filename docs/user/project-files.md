@@ -12,7 +12,7 @@ simulator, with the replays of road runs; the file gets larger. Anyone who can o
 The file holds the project's name, description, area and modes, every drawing saved with the project (railway,
 service line timetables, street lines, depots, street setups, GIS regions, schematic, scenarios, preferences,
 costs, benefits, fares, cargo bike and any other tool that saves with the project), the snapshots of
-[other projects shown as layers](other-projects.md), and which plugins are on.
+[other projects shown as layers](other-projects.md), the [story map](story-map.md), and which plugins are on.
 It does not hold the people with access, the view-only link or the project's history. OpenStreetMap, terrain
 and population data are not copied in: the project refers to them, and MobSimLab loads them again.
 

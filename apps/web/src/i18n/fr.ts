@@ -21,6 +21,7 @@ import { consoleFr } from "./console/fr";
 import { pluginsFr } from "./plugins/fr";
 import { mapLayersFr } from "./map-layers/fr";
 import { otherProjectsFr } from "./other-projects/fr";
+import { storyFr } from "./story/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
 import type { Messages } from "./en";
@@ -620,5 +621,6 @@ export const fr: Messages = {
   ...streetPhotosFr,
   ...mapLayersFr,
   ...otherProjectsFr,
+  ...storyFr,
   ...pluginAdminFr,
 };
