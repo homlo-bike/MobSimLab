@@ -112,6 +112,8 @@ class Skims:
     #: Shared bike between zones: walks to and from the stations (min), and where it can be used.
     shared_walk_min: Floats | None = None
     shared_available: np.ndarray | None = None
+    #: Minutes walked on public transport (to, between and from the stops), for the health benefit.
+    transit_walk_min: Floats | None = None
 
 
 @dataclass
@@ -302,6 +304,9 @@ class Gain:
     the public transport trips with it and their length by road (person-km): the appraisal splits them between
     the modes the riders would otherwise use; ``transit_min`` is their perceived door-to-door time and
     ``transit_money`` that time at the purpose's value of time, for the time saving by previous mode.
+    ``transit_walk_min`` is the minutes the public transport trips walk to, between and from the stops, and
+    ``car_walk_min`` the part of it walked by the trips that would go by car without public transport, for
+    the health benefit of walking (#305).
     """
 
     money: float
@@ -313,6 +318,8 @@ class Gain:
     transit_km: float = 0.0
     transit_min: float = 0.0
     transit_money: float = 0.0
+    transit_walk_min: float = 0.0
+    car_walk_min: float = 0.0
 
 
 def gain(purpose: str, sk: Skims, m: Money, v: Values, ch: Choice, trips: Callable[[Floats], Floats]) -> Gain:
@@ -337,6 +344,11 @@ def gain(purpose: str, sk: Skims, m: Money, v: Values, ch: Choice, trips: Callab
     transit = trips(ch.shares["transit"])
     pt_min = np.where(sk.transit_perceived_min < UNREACHABLE, sk.transit_perceived_min, 0.0)
     transit_min = float((transit * pt_min).sum())
+    walk = (
+        np.zeros_like(pt_min)
+        if sk.transit_walk_min is None
+        else np.where(sk.transit_available, sk.transit_walk_min, 0.0)
+    )
     return Gain(
         money=minutes * m.vot_per_min[purpose],
         minutes=minutes,
@@ -347,6 +359,8 @@ def gain(purpose: str, sk: Skims, m: Money, v: Values, ch: Choice, trips: Callab
         transit_km=float((transit * km).sum()),
         transit_min=transit_min,
         transit_money=transit_min * m.vot_per_min[purpose],
+        transit_walk_min=float((transit * walk).sum()),
+        car_walk_min=float((np.maximum(car_without - car_with, 0.0) * walk).sum()),
     )
 
 

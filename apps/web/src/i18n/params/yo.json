@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "Ìdúró tí a retí fún bọ́ọ̀sì ní oríta ìdúró gbogbo ẹ̀gbẹ́",
     "street.junction_wait_zebra_s": "Àkókò tí bọ́ọ̀sì ń pàdánù nígbà tó ń dín eré kù fún ibi ìsọdá zebra tí àwọn arìnrìn-àjò ti ń ṣáájú",
     "street.zebra_person_hold_s": "Bí ẹnì kan lórí ibi ìsọdá zebra ṣe ń dá bọ́ọ̀sì dúró pẹ́ tó",
-    "street.mixed_traffic_signal_share": "Ìpín ìdádúró nínú ìrìnnà òpópónà ńlá tó jẹ́ ìdúró ní iná"
+    "street.mixed_traffic_signal_share": "Ìpín ìdádúró nínú ìrìnnà òpópónà ńlá tó jẹ́ ìdúró ní iná",
+    "appraisal.health.count": "Àǹfààní ìlera ti rírìn lọ sí ọkọ̀ ìrìnnà gbogbogbò: 1 a kà á, 0 a kò kà á",
+    "appraisal.health.rr_walk": "Ewu ìbátan ti kíkú láti inú ìdí èyíkéyìí pẹ̀lú ìṣẹ́jú 168 ti rírìn ní ọ̀sẹ̀ (HEAT)",
+    "appraisal.health.rr_cap": "Ewu ìbátan tó kéré jùlọ tí rírìn lè mú wá (òkè àǹfààní ìlera)",
+    "appraisal.health.mortality": "Ikú lọ́dún fún arìnrìn kọ̀ọ̀kan ṣáájú iṣẹ́ akanṣe (gbogbo ìdí, gbogbo ọjọ́-orí; àwọn ọmọdé àti àwọn tó ju 80 lọ jẹ́ 0)",
+    "appraisal.health.trips_per_walker": "Ìrìn-àjò lójúmọ́ fún arìnrìn kọ̀ọ̀kan (méjì fún lílọ àti bíbọ̀)",
+    "appraisal.health.vsl": "Iye ìgbésí ayé oníṣirò ní EU, fún àǹfààní ìlera",
+    "appraisal.fuel_tax.duty": "Owó-orí epo fún lítà kan tí ìjọba pàdánù nígbà tí ìrìn-àjò ọkọ̀ bá yí padà (0: a kò kà á)",
+    "appraisal.fuel_tax.litres_per_km": "Epo tí ọkọ̀ ń jó fún kìlómítà kan, fún owó-orí tí ó sọnù"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "ìgòkè fún km ìlà kọ̀ọ̀kan lójúmọ́",
     "boardings per vehicle a day": "ìgòkè fún ọkọ̀ kan tí ń ṣiṣẹ́ lójúmọ́",
     "trips/bus-hour": "ìrìn-àjò/wákàtí-bọ́ọ̀sì",
-    "people/h": "ènìyàn/wákàtí"
+    "people/h": "ènìyàn/wákàtí",
+    "relative risk": "ewu ìbátan",
+    "deaths per person a year": "ikú fún ènìyàn kan lọ́dún",
+    "trips a day": "ìrìn-àjò lójúmọ́",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ fún lítà kan (2023, PPP)",
+    "litres per car-km": "lítà fún kìlómítà ọkọ̀"
   }
 }

@@ -764,6 +764,21 @@ export const economicsAm = {
   "apr.bd.carbonCar": "የአየር ንብረት፡ የተቀነሱ የመኪና-ኪ.ሜ የሙቀት አማቂ ጋዞች",
   "apr.bd.carbonService": "የአየር ንብረት፡ የአዲሱ አገልግሎት የኤሌክትሪክና የነዳጅ ልቀት",
   "apr.bd.carbonBuild": "የአየር ንብረት፡ መስመሩን የመገንባት ልቀት",
+  "apr.item.health": "ከእግር ጉዞ የሚገኝ ጤና",
+  "apr.bd.health": "ጤና፦ ቀደም ብለው መኪና ይነዱ የነበሩ ተሳፋሪዎች ወደ ፌርማታዎች በእግር ይሄዳሉ ይመለሳሉ (WHO HEAT)",
+  "apr.bd.healthOff": "ከእግር ጉዞ የሚገኝ ጤና፦ አልተቆጠረም (የፕሮጀክት ምርጫዎች)",
+  "apr.col.health": "ጤና",
+  "apr.bd.fuelTax": "በተቆጠቡ የመኪና ኪሎ ሜትሮች የጠፋ የነዳጅ ታክስ",
+  "apr.bd.fuelTaxNote":
+    "ዝውውር ነው፣ በ ENPV ውስጥ የለም፦ ከመንግሥት የተጣራ ወጪ ጋር ባለው ጥምርታ ለሕዝብ በጀት ወጪ ነው። የነዳጅ ታክሱን እስኪያስገቡ ድረስ 0።",
+  "apr.note.noWalk":
+    "ይህ የፍላጎት ሩጫ ግምገማው ወደ ፌርማታ የእግር ጉዞን ከመቁጠሩ በፊት የተሠራ ስለሆነ የጤና ጥቅሙ ባዶ ነው። ለመቁጠር የፍላጎት ሞዴሉን እንደገና ያሂዱ።",
+  "apr.group.health": "ከእግር ጉዞ የሚገኝ ጤና እና የጠፋ የነዳጅ ታክስ",
+  "apr.choice.health.0": "አልተቆጠረም",
+  "apr.choice.health.1": "ተቆጥሯል",
+  "apr.perLitreUnit": "{currency} በሊትር",
+  "apr.healthOff": "ጥቅም ላይ አልዋለም፦ የጤና ጥቅሙ አልተቆጠረም",
+  "apr.mortalityFactor": "× {factor} ለአገሪቱ የአዋቂዎች ሞት ከዩናይትድ ኪንግደም ጋር ሲነጻጸር",
   "apr.col.carbon": "የአየር ንብረት፣ የተጣራ",
   "apr.carbon.tonnes":
     "በጊዜው ውስጥ የሙቀት አማቂ ጋዞች፡ የተጣራ {net} t CO2e ተቀንሷል (በተቀነሱ የመኪና-ኪ.ሜ {car} t፣ አዲሱ አገልግሎት የለቀቀው {service} t እና ግንባታው {build} t ተቀንሶ)፤ በመጀመሪያው የሥራ ዓመት የተጣራ {year} t።",

@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "Avtobusning hamma tomondan to‘xtash chorrahasidagi kutilayotgan kutish vaqti",
     "street.junction_wait_zebra_s": "Piyodalar ustuvor bo‘lgan o‘tish joyi oldida sekinlashganda avtobus yo‘qotadigan vaqt",
     "street.zebra_person_hold_s": "O‘tish joyidagi bir kishi avtobusni qancha ushlab turadi",
-    "street.mixed_traffic_signal_share": "Asosiy yo‘l oqimidagi kechikishning svetoforda kutishga to‘g‘ri keladigan ulushi"
+    "street.mixed_traffic_signal_share": "Asosiy yo‘l oqimidagi kechikishning svetoforda kutishga to‘g‘ri keladigan ulushi",
+    "appraisal.health.count": "Jamoat transportigacha piyoda yurishning salomatlik foydasi: 1 hisoblanadi, 0 yo'q",
+    "appraisal.health.rr_walk": "Haftasiga 168 daqiqa piyoda yurishda har qanday sababdan o'lishning nisbiy xavfi (HEAT)",
+    "appraisal.health.rr_cap": "Piyoda yurish bera oladigan eng past nisbiy xavf (salomatlik foydasi chegarasi)",
+    "appraisal.health.mortality": "Loyihadan oldin har bir piyodaga yiliga o'lim (barcha sabablar va yoshlar; bolalar va 80 dan oshganlar 0)",
+    "appraisal.health.trips_per_walker": "Har bir piyodaga kuniga safarlar (borib-kelish uchun ikkita)",
+    "appraisal.health.vsl": "YeIdagi statistik hayot qiymati, salomatlik foydasi uchun",
+    "appraisal.fuel_tax.duty": "Mashina safarlari o'zgarganda davlat litriga yo'qotadigan yoqilg'i aksizi (0: hisoblanmaydi)",
+    "appraisal.fuel_tax.litres_per_km": "Avtomobil km ga yoqadigan yoqilg'i, yo'qotilgan aksiz uchun"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "kuniga yoʻnalishning bir km iga chiqishlar",
     "boardings per vehicle a day": "kuniga xizmatdagi transport vositasiga chiqishlar",
     "trips/bus-hour": "safar/avtobus-soat",
-    "people/h": "kishi/soat"
+    "people/h": "kishi/soat",
+    "relative risk": "nisbiy xavf",
+    "deaths per person a year": "kishiga yiliga o'lim",
+    "trips a day": "kuniga safarlar",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "litriga US$ (2023, PPP)",
+    "litres per car-km": "avtomobil-km ga litr"
   }
 }

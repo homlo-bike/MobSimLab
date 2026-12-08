@@ -142,6 +142,29 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    buses per vehicle (Sida 2006: Dhaka); every other mode is 0, which shows "no reference set" rather than an
    invented range. A result outside the range is a note, not an error. Linked trips come from the demand run's
    public transport trips, shared by boardings, and are labelled apart from boardings.
+   **Health from walking and fuel tax lost (issue #305).** The demand run now also returns the minutes its
+   public transport trips walk to, between and from the stops (`transit_walk_minutes`, from the transit skims'
+   walk time) and the part of them walked by the trips that would go by car without public transport
+   (`car_switch_walk_minutes`), shared between the lines like the rest. The trips that switch from car are the
+   riders times the car's share of the previous modes (or, without them, the run's `car_trips_saved`), and
+   their walking the riders' minutes times the same share (or the run's own count). The WHO HEAT method, as
+   TAG unit A4.1 section 3 uses it, turns them into deaths prevented a year: the trips are made by trips ÷
+   `appraisal.health.trips_per_walker` people (1.82: TAG's 90 % of trips part of a return journey), each
+   walking their share on the line's weekday equivalents a year; each one's risk of dying falls by
+   (1 − `appraisal.health.rr_walk`, 0.89 for 168 minutes a week, Kelly et al. 2014) × weekly minutes ÷ 168, at most
+   by 1 − `appraisal.health.rr_cap` (0.70, TAG A4.1 3.2.11); times `appraisal.health.mortality` (0.0033 a year per
+   walker: TAG A4.1 table 3.4's death rates of England weighted by table 3.1's walking trips, children and the
+   over-80s at 0), scaled by the country's adult mortality ÷ the United Kingdom's (World Bank SP.DYN.AMRT.MA and
+   FE averaged). The deaths are valued at `appraisal.health.vsl` (the OECD's EU value that the EU handbook and
+   HEAT use, US$ 3.6 million at 2005 prices, 5.4 million in 2023), transferred to the country like the accident
+   cost with `appraisal.transfer.accidents`. The health benefit moves with ridership and ramp-up like the
+   vehicle-km saved, is its own row in the benefits, the cash flow and the tornado chart, and is switched off by
+   `appraisal.health.count`. The product owner chose to count it by default (2026-12-08), as a standard TAG item
+   that was missing, so projects with a new demand run gain a benefit; runs made before this change give no
+   walking and the appraisal says so. **Fuel tax lost** is the car-km saved × `appraisal.fuel_tax.litres_per_km`
+   × `appraisal.fuel_tax.duty` (0 by default, since no open source covers every country). It is a transfer: it
+   does not enter the ENPV, and in the ratio to the net cost to government it is added to the costs, as TAG A1.3
+   counts indirect tax revenue in the public accounts.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on

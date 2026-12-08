@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "Espera prevista de um autocarro num stop em todas as direções",
     "street.junction_wait_zebra_s": "Tempo que um autocarro perde a abrandar diante de uma passadeira onde os peões têm prioridade",
     "street.zebra_person_hold_s": "Quanto tempo uma pessoa numa passadeira retém um autocarro",
-    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos"
+    "street.mixed_traffic_signal_share": "Parte do atraso no trânsito de uma via principal que é espera em semáforos",
+    "appraisal.health.count": "Benefício de saúde de caminhar até o transporte público: 1 contado, 0 não contado",
+    "appraisal.health.rr_walk": "Risco relativo de morrer por qualquer causa com 168 minutos de caminhada por semana (HEAT)",
+    "appraisal.health.rr_cap": "Menor risco relativo que a caminhada pode trazer (teto do benefício de saúde)",
+    "appraisal.health.mortality": "Mortes por ano por pedestre antes do projeto (todas as causas, todas as idades; crianças e maiores de 80 contados como 0)",
+    "appraisal.health.trips_per_walker": "Viagens por dia por pedestre (duas para ida e volta)",
+    "appraisal.health.vsl": "Valor de uma vida estatística na UE, para o benefício de saúde",
+    "appraisal.fuel_tax.duty": "Imposto sobre combustível por litro que o governo perde quando as viagens de carro mudam (0: não contado)",
+    "appraisal.fuel_tax.litres_per_km": "Combustível que um carro consome por km, para o imposto perdido"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "embarques por km de linha por dia",
     "boardings per vehicle a day": "embarques por veículo em serviço por dia",
     "trips/bus-hour": "viagens/hora-autocarro",
-    "people/h": "pess./h"
+    "people/h": "pess./h",
+    "relative risk": "risco relativo",
+    "deaths per person a year": "mortes por pessoa por ano",
+    "trips a day": "viagens por dia",
+    "US$ (2023, PPP)": "US$ (2023, PPC)",
+    "US$ per litre (2023, PPP)": "US$ por litro (2023, PPC)",
+    "litres per car-km": "litros por carro-km"
   }
 }

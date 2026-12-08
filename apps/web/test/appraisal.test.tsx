@@ -47,6 +47,9 @@ import {
   previousModes,
   prevShares,
   valueSource,
+  deathsPrevented,
+  FUEL_DUTY,
+  HEALTH_COUNT,
 } from "../src/features/appraisal/model";
 import { type Note, translate } from "../src/i18n/i18n";
 
@@ -828,7 +831,7 @@ describe("worked example: what riders used before (#313, #335)", () => {
     expect(inEnglish(noRegion).join(" ")).toMatch(/no World Bank region/);
     const old = appraise(inp([{ ...tram, riders: null }]), 20).notes;
     expect(inEnglish(old).join(" ")).toMatch(/Run the demand model again/);
-    expect(inEnglish(appraise(inp([tram]), 20).notes).join(" ")).not.toMatch(/region|again/);
+    expect(inEnglish(appraise(inp([tram]), 20).notes).join(" ")).not.toMatch(/region|previous mode/);
   });
 });
 
@@ -978,6 +981,118 @@ describe("worked example: ridership risk and the shadow wage (#302, #303)", () =
     expect(names).toContain("appraisal.ramp_up.year1");
     expect(names).toContain("appraisal.labour_share.civil");
     expect(names).not.toContain("appraisal.shadow_wage_factor");
+  });
+});
+
+describe("health from walking and fuel tax lost (#305)", () => {
+  // 1,000 trips a weekday switch from car and walk 10 minutes each to, between and from the stops.
+  const walking = line({ carWalk: { trips: 1000, minutes: 10_000 }, carKmDay: 1000, userDay: 0 });
+
+  it("counts deaths prevented by the HEAT method, by hand", () => {
+    // 1,000 ÷ 1.82 = 549.45 walkers, 18.2 minutes a weekday each on 300 weekdays: 104.64 minutes a week.
+    // Risk falls by 11 % × 104.64 ÷ 168 = 6.851 %; 549.45 × 0.0033 × 0.06851 = 0.1242 deaths a year.
+    const d = deathsPrevented(1000, 10_000, 300, central, { prefs: {} });
+    expect(d).toBeCloseTo(0.0033 * 0.11 * (10_000 / 168) * (300 / (365.25 / 7)), 9);
+    expect(d).toBeCloseTo(0.1242, 4);
+    // 100 minutes a trip: the fall is capped at 30 % (relative risk 0.70).
+    expect(deathsPrevented(1000, 100_000, 300, central, { prefs: {} })).toBeCloseTo(
+      (1000 / 1.82) * 0.0033 * 0.3,
+      9,
+    );
+    // The country's adult mortality twice the United Kingdom's doubles it.
+    const country = { gdpPpp: null, gdpPppEu: null, grid: 0, gridFrom: "library" as const };
+    expect(
+      deathsPrevented(1000, 10_000, 300, central, {
+        prefs: {},
+        country: { ...country, adultMortality: 140, adultMortalityUk: 70 },
+      }),
+    ).toBeCloseTo(2 * d, 9);
+  });
+
+  it("values them at the value of a statistical life, transferred by income, as a benefit of its own", () => {
+    const years = cashFlow(input([walking]), [walking], central, null, { build: 1, period: 10 });
+    const perYear = 0.0033 * 0.11 * (10_000 / 168) * (300 / (365.25 / 7)) * 5_400_000;
+    expect(years[1]!.health).toBeCloseTo(perYear, 3);
+    expect(perYear).toBeCloseTo(670_840, -1);
+    const r = present(years, central, input([walking]), [walking]);
+    expect(r.health).toBeCloseTo(
+      npv(
+        years.map((y) => y.health),
+        0.1,
+      ),
+      3,
+    );
+    expect(r.benefits).toBeCloseTo(r.user + r.fares + r.external + r.health + r.carbon + r.gdp, 3);
+    // At half the EU's income and an elasticity of 1, the value of a statistical life is halved.
+    const poorer = {
+      ...input([walking]),
+      country: { gdpPpp: 25_000, gdpPppEu: 50_000, grid: 0, gridFrom: "library" as const },
+    };
+    expect(cashFlow(poorer, [walking], central, null, { build: 1, period: 10 })[1]!.health).toBeCloseTo(
+      perYear / 2,
+      3,
+    );
+    // Switched off, the row is 0 and the rest is unchanged.
+    const off = cashFlow(input([walking], { ...PREFS, [HEALTH_COUNT]: 0 }), [walking], central, null, {
+      build: 1,
+      period: 10,
+    });
+    expect(off.every((y) => y.health === 0)).toBe(true);
+    expect(off[1]!.external).toBeCloseTo(years[1]!.external, 6);
+  });
+
+  it("uses the riders' walking times the car's share of the previous modes when the region's shares apply", () => {
+    const withRiders = line({
+      userDay: 0,
+      riders: { trips: 2000, personKm: 10_000, hours: 1000, votHour: 1, walkMin: 20_000 },
+    });
+    const inp = {
+      ...input([withRiders]),
+      country: { gdpPpp: null, gdpPppEu: null, grid: 0, gridFrom: "library" as const, region: "MEA" },
+    };
+    const car = prevShares(central, inp)!.car;
+    const years = cashFlow(inp, [withRiders], central, null, { build: 1, period: 10 });
+    expect(years[1]!.health).toBeCloseTo(
+      deathsPrevented(2000 * car, 20_000 * car, 300, central, inp) * 5_400_000,
+      3,
+    );
+  });
+
+  it("counts the fuel tax lost as a cost to the public budget only, not in the ENPV", () => {
+    const prefs = { ...PREFS, [FUEL_DUTY]: 0.5 };
+    const years = cashFlow(input([walking], prefs), [walking], central, null, { build: 1, period: 10 });
+    // 1,000 car-km a weekday × 300 × 0.07 litres × 0.5 a litre = 10,500 a year.
+    expect(years[1]!.fuelTax).toBeCloseTo(10_500, 6);
+    const base = present(years, central, input([walking], prefs), [walking]);
+    const none = present(
+      cashFlow(input([walking]), [walking], central, null, { build: 1, period: 10 }),
+      central,
+      input([walking]),
+      [walking],
+    );
+    expect(base.enpv).toBeCloseTo(none.enpv, 6);
+    expect(base.bcr).toBeCloseTo(none.bcr!, 9);
+    // In the ratio to the net cost to government, it adds to the costs.
+    const net = { ...prefs, [BCR_NET]: 1 };
+    const r = present(years, central, input([walking], net), [walking]);
+    expect(r.bcr).toBeCloseTo((r.benefits - r.fares) / (r.costs - r.fares + r.fuelTax), 9);
+    expect(r.fuelTax).toBeCloseTo(
+      npv(
+        years.map((y) => y.fuelTax),
+        0.1,
+      ),
+      6,
+    );
+  });
+
+  it("says when the demand run gives no walking, and keeps the switch out of the tornado chart", () => {
+    const old = line({ carWalk: null });
+    expect(inEnglish(appraise(input([old]), 20).notes).join(" ")).toContain("counted walking to the stops");
+    const a = appraise(input([walking]), 20);
+    expect(inEnglish(a.notes).join(" ")).not.toContain("counted walking to the stops");
+    expect(a.tornado.map((b) => b.name)).not.toContain(HEALTH_COUNT);
+    expect(a.tornado.map((b) => b.name)).toContain("appraisal.health.vsl");
+    expect(POLICY.has(HEALTH_COUNT)).toBe(true);
   });
 });
 
@@ -1220,6 +1335,8 @@ describe("appraisal inputs for the country and greenhouse gases", () => {
       roadDeathsEu: null,
       consumptionPpp: null,
       quintiles: null,
+      adultMortality: null,
+      adultMortalityUk: null,
     });
     // The region, road deaths, consumption and its fifths, for the previous modes and affordability.
     expect(
@@ -1231,6 +1348,8 @@ describe("appraisal inputs for the country and greenhouse gases", () => {
           roadDeathsEu: { year: 2021, value: 4.5 },
           consumptionPpp: { year: 2024, value: 4000 },
           quintiles: { year: 2022, shares: [8, 12, 16, 22, 42] },
+          adultMortality: { year: 2022, value: 160 },
+          adultMortalityUk: { year: 2022, value: 73.6 },
         },
         undefined,
         0.2,
@@ -1241,6 +1360,8 @@ describe("appraisal inputs for the country and greenhouse gases", () => {
       roadDeathsEu: 4.5,
       consumptionPpp: 4000,
       quintiles: [8, 12, 16, 22, 42],
+      adultMortality: 160,
+      adultMortalityUk: 73.6,
     });
     expect(countryFacts(facts, undefined, 0.2)).toMatchObject({ grid: 0.7, gridFrom: "country" });
     expect(countryFacts(null, undefined, 0.2)).toMatchObject({
@@ -1544,6 +1665,15 @@ describe("appraisal inputs", () => {
       hours: 20_000,
       votHour: 6,
     });
+    expect(appraisalLines(COSTS, BENEFITS, newer, undefined, undefined)[0]!.carWalk).toBeNull();
+    // A run with walking (#305) gives the riders' minutes walked and those of the trips that would drive.
+    const walked = {
+      ...newer,
+      appraisal: { ...newer.appraisal, transit_walk_minutes: 400_000, car_switch_walk_minutes: 90_000 },
+    };
+    const w = appraisalLines(COSTS, BENEFITS, walked, undefined, undefined)[0]!;
+    expect(w.riders?.walkMin).toBe(400_000);
+    expect(w.carWalk).toEqual({ trips: DEMAND.appraisal!.car_trips_saved, minutes: 90_000 });
   });
 });
 

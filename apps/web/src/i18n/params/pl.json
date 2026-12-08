@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "Oczekiwany czas oczekiwania autobusu na skrzyżowaniu ze stopem ze wszystkich kierunków",
     "street.junction_wait_zebra_s": "Czas, który autobus traci, zwalniając przed przejściem dla pieszych z pierwszeństwem pieszych",
     "street.zebra_person_hold_s": "Jak długo jedna osoba na przejściu dla pieszych zatrzymuje autobus",
-    "street.mixed_traffic_signal_share": "Część opóźnienia w ruchu na drodze głównej, która jest czekaniem na sygnalizacji"
+    "street.mixed_traffic_signal_share": "Część opóźnienia w ruchu na drodze głównej, która jest czekaniem na sygnalizacji",
+    "appraisal.health.count": "Korzyść zdrowotna z chodzenia do transportu publicznego: 1 liczona, 0 pominięta",
+    "appraisal.health.rr_walk": "Ryzyko względne zgonu z dowolnej przyczyny przy 168 minutach chodzenia tygodniowo (HEAT)",
+    "appraisal.health.rr_cap": "Najniższe ryzyko względne, jakie może dać chodzenie (limit korzyści zdrowotnej)",
+    "appraisal.health.mortality": "Zgony rocznie na osobę chodzącą przed projektem (wszystkie przyczyny i wieki; dzieci i osoby po 80. roku życia liczone jako 0)",
+    "appraisal.health.trips_per_walker": "Podróże dziennie na osobę chodzącą (dwie dla tam i z powrotem)",
+    "appraisal.health.vsl": "Wartość życia statystycznego w UE, dla korzyści zdrowotnej",
+    "appraisal.fuel_tax.duty": "Akcyza paliwowa za litr tracona przez państwo, gdy podróże autem się przenoszą (0: nieliczona)",
+    "appraisal.fuel_tax.litres_per_km": "Paliwo zużywane przez samochód na km, dla utraconej akcyzy"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "wsiadania na km linii na dobę",
     "boardings per vehicle a day": "wsiadania na pojazd w służbie na dobę",
     "trips/bus-hour": "podróży/autobusogodzinę",
-    "people/h": "os./h"
+    "people/h": "os./h",
+    "relative risk": "ryzyko względne",
+    "deaths per person a year": "zgony na osobę rocznie",
+    "trips a day": "podróże dziennie",
+    "US$ (2023, PPP)": "US$ (2023, PSN)",
+    "US$ per litre (2023, PPP)": "US$ za litr (2023, PSN)",
+    "litres per car-km": "litry na samochodokilometr"
   }
 }

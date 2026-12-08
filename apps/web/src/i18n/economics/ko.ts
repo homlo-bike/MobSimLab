@@ -772,6 +772,21 @@ export const economicsKo = {
   "apr.bd.carbonCar": "기후: 절감된 차량·km의 온실가스",
   "apr.bd.carbonService": "기후: 새 서비스의 전력 및 연료 배출",
   "apr.bd.carbonBuild": "기후: 노선 건설 배출",
+  "apr.item.health": "걷기의 건강 편익",
+  "apr.bd.health": "건강: 예전에 운전하던 이용자가 정류장까지 걸어서 오감(WHO HEAT)",
+  "apr.bd.healthOff": "걷기의 건강 편익: 제외(프로젝트 설정)",
+  "apr.col.health": "건강",
+  "apr.bd.fuelTax": "절감된 승용차-km에서 잃는 유류세",
+  "apr.bd.fuelTaxNote":
+    "이전(移轉)이므로 ENPV에 포함하지 않음: 정부 순비용 대비 비율에서 공공 예산의 비용. 유류세를 입력하기 전까지 0.",
+  "apr.note.noWalk":
+    "이 수요 실행은 평가가 정류장까지 걷기를 계산하기 전에 만들어져 건강 편익이 비어 있습니다. 반영하려면 수요 모형을 다시 실행하세요.",
+  "apr.group.health": "걷기의 건강 편익과 잃는 유류세",
+  "apr.choice.health.0": "제외",
+  "apr.choice.health.1": "포함",
+  "apr.perLitreUnit": "리터당 {currency}",
+  "apr.healthOff": "사용 안 함: 건강 편익을 제외함",
+  "apr.mortalityFactor": "× {factor}(국가의 성인 사망률을 영국과 비교)",
   "apr.col.carbon": "기후, 순",
   "apr.carbon.tonnes":
     "기간 중 온실가스: 순 {net} t CO2e 절감(절감된 차량·km로 {car} t, 새 서비스가 배출하는 {service} t과 건설의 {build} t 차감). 운영 첫해 연간 순 {year} t.",

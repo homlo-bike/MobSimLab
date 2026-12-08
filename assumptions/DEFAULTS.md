@@ -5084,6 +5084,70 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | all | 0 | 0 | 0 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | No reference set from built systems has been read for this mode yet, so its lines show no check. Enter a low and high from built systems like the project to check its lines against them. |
 | bus | 950 | 950 | 950 | cited | secondary | [sida-2006-dhaka-brtc](#src-sida-2006-dhaka-brtc) | Sida Evaluation 06/38 (2006, p. 21): about 950 boardings per bus a day on the BRTC buses in Dhaka. It is one system, so the low and high are that value: widen them with systems like the project. |
 
+### Health benefit of walking to public transport: 1 counted, 0 left out
+
+`appraisal.health.count` · unit: category · used by: appraisal: health benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 1 | 1 | documented | read | [uk-tag-a4-1-2022](#src-uk-tag-a4-1-2022), [who-heat-2024](#src-who-heat-2024) | Riders who used to drive walk to and from their stops; regular walking lowers the risk of dying early. TAG unit A4.1 (section 3) and the WHO HEAT method count this as a benefit of transport schemes. Your choice — kept fixed in the Monte Carlo run. |
+
+### Relative risk of dying from any cause for 168 minutes of walking a week (HEAT)
+
+`appraisal.health.rr_walk` · unit: relative risk · used by: appraisal: health benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.83 | 0.89 | 0.96 | cited | unverified | [who-heat-2024](#src-who-heat-2024), [uk-tag-a4-1-2022](#src-uk-tag-a4-1-2022) | HEAT takes the walking result of the meta-analysis by Kelly et al. (2014): 168 minutes of walking a week lower the risk of dying from any cause by 11 % (relative risk 0.89, 95 % confidence interval 0.83 to 0.96), and the reduction grows in proportion to the minutes. TAG A4.1 (3.2.11) uses the same study. The figures are as widely quoted; the paper was not reachable to read. |
+
+### Lowest relative risk walking can bring (cap on the health benefit)
+
+`appraisal.health.rr_cap` · unit: relative risk · used by: appraisal: health benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.7 | 0.7 | 0.7 | cited | read | [uk-tag-a4-1-2022](#src-uk-tag-a4-1-2022) | TAG A4.1 (3.2.11) caps the benefit of walking at a relative risk of 0.70, following HEAT, so that a long walk does not count beyond what the evidence supports. Applied to the average walker. |
+
+### Deaths a year per walker before the scheme (all causes, all ages, children and the over-80s counted as 0)
+
+`appraisal.health.mortality` · unit: deaths per person a year · used by: appraisal: health benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.0025 | 0.0033 | 0.0045 | documented | read | [uk-tag-a4-1-2022](#src-uk-tag-a4-1-2022), [worldbank-adult-mortality](#src-worldbank-adult-mortality) | TAG A4.1 table 3.4 gives England's death rates by age and gender (GBD 2015) and table 3.1 who makes walking trips. Weighting the rates of ages 20 to 80 by those trips, and counting the trips of people under 20 and over 80 as no benefit (HEAT counts walking for adults 20 to 74), gives 0.0033 deaths a year per walker. The appraisal scales it by the country's adult mortality (World Bank, probability of dying between 15 and 60) against the United Kingdom's. Low and high: a younger or older population of riders. |
+
+### Trips a day per walker (two for a return journey)
+
+`appraisal.health.trips_per_walker` · unit: trips a day · used by: appraisal: health benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.5 | 1.82 | 2 | documented | read | [uk-tag-a4-1-2022](#src-uk-tag-a4-1-2022) | TAG A4.1 (3.2.7) assumes 90 % of walking trips are part of a return journey, so 100 trips are made by 45 + 10 = 55 people, 1.82 trips each. Fewer trips per person spread the same walking over more people, each further from the cap. |
+
+### Value of a statistical life in the EU, for the health benefit
+
+`appraisal.health.vsl` · unit: US$ (2023, PPP) · used by: appraisal: health benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 2700000 | 5400000 | 8100000 | cited | secondary | [eu-external-costs-2019](#src-eu-external-costs-2019), [oecd-vsl-2012](#src-oecd-vsl-2012) | The Handbook on the external costs of transport (2019, annex A) uses the OECD (2012) value for the EU27: US$ 3.6 million at 2005 prices, range 1.8 to 5.4 million, which HEAT also uses. Raised to 2023 with the US GDP deflator (116.1 ÷ 77.4). The appraisal transfers it to the project's country with the income elasticity of the accident cost; a value of your own replaces both. |
+
+### Fuel duty per litre the government loses when car trips switch (0: not counted)
+
+`appraisal.fuel_tax.duty` · unit: US$ per litre (2023, PPP) · used by: appraisal: fuel tax lost
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 0 | 0 | educated-guess | unverified | [uk-tag-a4-1-2022](#src-uk-tag-a4-1-2022), [mobsimlab-derivation](#src-mobsimlab-derivation) | No open source gives fuel duty for every country, so it is 0 until you enter your country's duty per litre. It is a transfer, not a loss to society: it does not change the ENPV, and counts as a cost to the public budget in the ratio of benefits to the net cost to government. |
+
+### Fuel a car burns per km, for the fuel tax lost
+
+`appraisal.fuel_tax.litres_per_km` · unit: litres per car-km · used by: appraisal: fuel tax lost
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.05 | 0.07 | 0.1 | educated-guess | unverified | [desnz-ghg-conversion-factors-2024-cars](#src-desnz-ghg-conversion-factors-2024-cars) | An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more. |
+
 ## Energy supply systems
 
 Vehicles list the supply systems they support (`supplySystems`); a section can only be run by a vehicle
@@ -5316,3 +5380,6 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-desnz-ghg-conversion-factors-2024-vehicles"></a>`desnz-ghg-conversion-factors-2024-vehicles` | [Greenhouse gas reporting: conversion factors 2024 (flat file v1.1): average diesel van up to 3.5 t 0.25023 kg CO2e per km and 0.06128 well-to-tank; average motorbike 0.11367 and 0.02956; petrol (100 % mineral) 2.35372 kg CO2e per litre and 0.60664 well-to-tank](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024) | free | Open Government Licence v3.0 | 2026-12-01 | direct |
 | <a id="src-shaikh-deulkar-2015-pune"></a>`shaikh-deulkar-2015-pune` | [Shaikh, A. and Deulkar, V. (2015): Pune metro rail project: a review, pp. 5-7: a reasonable previous-mode split of 35 % bus, 40 % two-wheeler, 25 % car; two-wheelers 45 km per litre against 10 for cars](https://github.com/homlo-bike/MobSimLab/issues/335) | free | © the authors; free to read | 2026-12-01 | none |
 | <a id="src-worldbank-road-deaths"></a>`worldbank-road-deaths` | [World Bank World Development Indicators API: SH.STA.TRAF.P5 (mortality caused by road traffic injury per 100,000 population, WHO estimates) for the country and the European Union (EUU)](https://data.worldbank.org/indicator/SH.STA.TRAF.P5) | free | CC BY 4.0 | 2026-12-01 | direct |
+| <a id="src-uk-tag-a4-1-2022"></a>`uk-tag-a4-1-2022` | [TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70](https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal) | free | Open Government Licence v3.0 | 2026-12-08 | direct |
+| <a id="src-who-heat-2024"></a>`who-heat-2024` | [WHO Regional Office for Europe: Health economic assessment tool (HEAT) for walking and for cycling. Methods and user guide on physical activity, air pollution, road fatalities and carbon impact assessments: 2024 update; Kelly et al. (2014), Systematic review and meta-analysis of reduction in all-cause mortality from walking and cycling, IJBNPA 11:132](https://www.who.int/europe/publications/i/item/9789289058377) | free | CC BY-NC-SA 3.0 IGO | 2026-12-08 | none |
+| <a id="src-worldbank-adult-mortality"></a>`worldbank-adult-mortality` | [World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)](https://data.worldbank.org/indicator/SP.DYN.AMRT.MA) | free | CC BY 4.0 | 2026-12-08 | direct |

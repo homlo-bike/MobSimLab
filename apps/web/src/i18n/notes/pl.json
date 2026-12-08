@@ -345,7 +345,9 @@
     "7cec7f07": "koszt budowy: zakup gruntów i nieruchomości",
     "812b3bb1": "Wyniki: podróże źle obsługiwane przez transport publiczny",
     "cdd1449a": "propozycje linii",
-    "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem"
+    "292f4b43": "symulacja drogowa: przejścia z pierwszeństwem",
+    "645d7843": "ocena: korzyść zdrowotna",
+    "02807b7f": "ocena: utracona akcyza paliwowa"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1242,6 +1244,14 @@
     "b46f880e": "Każdy pojazd zatrzymuje się i jedzie po kolei: opóźnienie HCM przy stopie ze wszystkich kierunków wynosi do 10 s przy poziomie swobody A; na ruchliwych skrzyżowaniach czeka się dłużej.",
     "766a8e86": "Kierowca zwalnia, by zobaczyć, czy ktoś zaraz wejdzie na przejście; osoby rzeczywiście na nim liczone są osobno (street.zebra_person_hold_s).",
     "5c70a370": "Przejście przez jeden lub dwa pasy, około 7 m, z prędkością około 1,2 m/s trwa około 6 s. Przy losowych przyjściach autobus zastaje przejście zajęte przez część osoby × czas / 3600 czasu i czeka wtedy średnio pół tego czasu; osoby na godzinę to road.crossing_pedestrians_per_hour lub własna liczba skrzyżowania.",
-    "1eb3202f": "Rozkłady linii drogowych liczą osobno czekanie na każdym skrzyżowaniu z sygnalizacją (street.junction_wait_signals_s), więc ta część street.mixed_traffic_delay_share jest odejmowana od ich opóźnienia w ruchu i sygnalizacja nie jest liczona podwójnie. TCQSM przypisuje sygnalizacji dużą część opóźnienia autobusów w ruchu mieszanym; 40 % to wartość planistyczna."
+    "1eb3202f": "Rozkłady linii drogowych liczą osobno czekanie na każdym skrzyżowaniu z sygnalizacją (street.junction_wait_signals_s), więc ta część street.mixed_traffic_delay_share jest odejmowana od ich opóźnienia w ruchu i sygnalizacja nie jest liczona podwójnie. TCQSM przypisuje sygnalizacji dużą część opóźnienia autobusów w ruchu mieszanym; 40 % to wartość planistyczna.",
+    "0a61b81b": "Pasażerowie, którzy wcześniej jeździli autem, chodzą pieszo do przystanków i z nich; regularne chodzenie zmniejsza ryzyko przedwczesnej śmierci. Jednostka TAG A4.1 (rozdział 3) i metoda WHO HEAT liczą to jako korzyść projektów transportowych. Twój wybór — stały w symulacji Monte Carlo.",
+    "708c1f24": "HEAT przyjmuje wynik metaanalizy Kelly i in. (2014) dla chodzenia: 168 minut chodzenia tygodniowo zmniejsza ryzyko zgonu z dowolnej przyczyny o 11 % (ryzyko względne 0,89, 95-procentowy przedział ufności od 0,83 do 0,96), a spadek rośnie proporcjonalnie do minut. TAG A4.1 (3.2.11) korzysta z tego samego badania. Liczby są takie, jak powszechnie cytowane; artykułu nie udało się przeczytać.",
+    "ddd643fd": "TAG A4.1 (3.2.11) ogranicza korzyść z chodzenia do ryzyka względnego 0,70, za HEAT, aby długi spacer nie liczył się ponad to, co potwierdzają dowody. Stosowane do przeciętnej osoby chodzącej.",
+    "2c00f19c": "Tabela 3.4 TAG A4.1 podaje współczynniki zgonów w Anglii według wieku i płci (GBD 2015), a tabela 3.1, kto chodzi pieszo. Ważenie współczynników dla wieku 20–80 tymi podróżami i liczenie bez korzyści podróży osób poniżej 20 i powyżej 80 lat (HEAT liczy chodzenie dorosłych w wieku 20–74) daje 0,0033 zgonu rocznie na osobę chodzącą. Ocena skaluje to umieralnością dorosłych w kraju (Bank Światowy, prawdopodobieństwo zgonu między 15 a 60 rokiem życia) względem Wielkiej Brytanii. Niskie i wysokie: młodsi lub starsi pasażerowie.",
+    "78762836": "TAG A4.1 (3.2.7) zakłada, że 90 % podróży pieszych to część podróży tam i z powrotem, więc 100 podróży odbywa 45 + 10 = 55 osób, po 1,82 podróży. Mniej podróży na osobę rozkłada to samo chodzenie na więcej osób, każdą dalej od limitu.",
+    "ea59db24": "Podręcznik kosztów zewnętrznych transportu (2019, załącznik A) stosuje wartość OECD (2012) dla UE27: 3,6 mln US$ w cenach z 2005 r., zakres 1,8–5,4 mln, której używa też HEAT. Przeliczona na 2023 r. deflatorem PKB USA (116,1 ÷ 77,4). Ocena przenosi ją na kraj projektu z dochodową elastycznością kosztów wypadków; własna wartość zastępuje oba.",
+    "fb0130d6": "Żadne otwarte źródło nie podaje akcyzy paliwowej dla każdego kraju, więc wynosi 0, dopóki nie wpiszesz akcyzy swojego kraju za litr. To transfer, nie strata dla społeczeństwa: nie zmienia ENPV i liczy się jako koszt dla budżetu publicznego we wskaźniku korzyści do kosztu netto dla państwa.",
+    "3b9e5ce2": "Przeciętny samochód emituje 0,167 kg CO2e na km z rury wydechowej (DESNZ 2024), a litr benzyny lub oleju napędowego około 2,1–2,5 kg, czyli około 0,07 litra na km. Starsze auta i zakorkowane ulice spalają więcej."
   }
 }

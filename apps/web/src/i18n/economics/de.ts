@@ -815,6 +815,23 @@ export const economicsDe = {
   "apr.bd.carbonCar": "Klima: Treibhausgase der eingesparten Fahrzeug-km",
   "apr.bd.carbonService": "Klima: Emissionen aus Strom und Kraftstoff des neuen Angebots",
   "apr.bd.carbonBuild": "Klima: Emissionen aus dem Bau der Linie",
+  "apr.item.health": "Gesundheit durch Gehen",
+  "apr.bd.health":
+    "Gesundheit: Fahrgäste, die früher Auto fuhren, gehen zu den Haltestellen und von ihnen weg (WHO HEAT)",
+  "apr.bd.healthOff": "Gesundheit durch Gehen: nicht gezählt (Projekteinstellungen)",
+  "apr.col.health": "Gesundheit",
+  "apr.bd.fuelTax": "Entgangene Mineralölsteuer auf die eingesparten Pkw-km",
+  "apr.bd.fuelTaxNote":
+    "Eine Umverteilung, nicht im ENPV: Kosten für den öffentlichen Haushalt im Verhältnis zu den Nettokosten für den Staat. 0, bis Sie die Mineralölsteuer eingeben.",
+  "apr.note.noWalk":
+    "Dieser Nachfragelauf entstand, bevor die Bewertung das Gehen zu den Haltestellen zählte, daher ist der Gesundheitsnutzen leer. Führen Sie das Nachfragemodell erneut aus, um ihn zu zählen.",
+  "apr.group.health": "Gesundheit durch Gehen und entgangene Mineralölsteuer",
+  "apr.choice.health.0": "Nicht gezählt",
+  "apr.choice.health.1": "Gezählt",
+  "apr.perLitreUnit": "{currency} je Liter",
+  "apr.healthOff": "nicht verwendet: der Gesundheitsnutzen wird nicht gezählt",
+  "apr.mortalityFactor":
+    "× {factor} für die Erwachsenensterblichkeit des Landes gegenüber der des Vereinigten Königreichs",
   "apr.col.carbon": "Klima, netto",
   "apr.carbon.tonnes":
     "Treibhausgase über den Zeitraum: {net} t CO2e netto eingespart ({car} t durch die eingesparten Fahrzeug-km, abzüglich {service} t aus dem neuen Angebot und {build} t aus dem Bau); {year} t netto pro Jahr im ersten Betriebsjahr.",

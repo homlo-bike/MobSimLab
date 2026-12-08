@@ -810,6 +810,22 @@ export const economicsPt = {
   "apr.bd.carbonCar": "Clima: gases de efeito estufa dos veículos-km poupados",
   "apr.bd.carbonService": "Clima: emissões da eletricidade e do combustível do novo serviço",
   "apr.bd.carbonBuild": "Clima: emissões da construção da linha",
+  "apr.item.health": "Saúde pela caminhada",
+  "apr.bd.health":
+    "Saúde: passageiros que antes dirigiam caminham até as paradas e a partir delas (OMS HEAT)",
+  "apr.bd.healthOff": "Saúde pela caminhada: não contada (preferências do projeto)",
+  "apr.col.health": "Saúde",
+  "apr.bd.fuelTax": "Imposto sobre combustível perdido nos carro-km poupados",
+  "apr.bd.fuelTaxNote":
+    "Uma transferência, fora do VPLE: um custo para o orçamento público na razão ao custo líquido para o governo. 0 até que você informe o imposto sobre combustível.",
+  "apr.note.noWalk":
+    "Esta execução da demanda é anterior à contagem da caminhada até as paradas pela avaliação, por isso o benefício de saúde está vazio. Execute o modelo de demanda novamente para contá-lo.",
+  "apr.group.health": "Saúde pela caminhada e imposto sobre combustível perdido",
+  "apr.choice.health.0": "Não contado",
+  "apr.choice.health.1": "Contado",
+  "apr.perLitreUnit": "{currency} por litro",
+  "apr.healthOff": "não usado: o benefício de saúde não é contado",
+  "apr.mortalityFactor": "× {factor} pela mortalidade adulta do país em relação à do Reino Unido",
   "apr.col.carbon": "Clima, líquido",
   "apr.carbon.tonnes":
     "Gases de efeito estufa no período: {net} t CO2e poupadas, líquidas ({car} t pelos veículos-km poupados, menos {service} t emitidas pelo novo serviço e {build} t pela construção); {year} t por ano líquidas no primeiro ano de exploração.",

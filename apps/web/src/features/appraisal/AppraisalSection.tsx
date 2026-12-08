@@ -68,6 +68,10 @@ import {
   ROAD_DEATHS,
   TIME_METHOD,
   valueSource,
+  HEALTH,
+  HEALTH_COUNT,
+  mortalityFactor,
+  vslFactor,
 } from "./model";
 
 interface Props {
@@ -518,10 +522,12 @@ function Breakdown({
   timeFromShares?: boolean;
 }) {
   const { t } = useI18n();
+  const healthOn = paramValue(HEALTH_COUNT, "*", prefs)[1] >= 0.5;
   const items: [string, number][] = [
     [t(timeFromShares ? "apr.bd.userPrev" : "apr.bd.user"), p.user],
     [t("apr.item.fares"), p.fares],
     [t("apr.bd.external"), p.external],
+    [t(healthOn ? "apr.bd.health" : "apr.bd.healthOff"), p.health],
     [t("apr.bd.carbonCar"), p.carbonCar],
     [t("apr.bd.carbonService"), -p.carbonService],
     ...(p.carbonBuild ? ([[t("apr.bd.carbonBuild"), -p.carbonBuild]] as [string, number][]) : []),
@@ -576,6 +582,14 @@ function Breakdown({
               </tr>
               {costs.map((x) => line(x))}
               {line([t("apr.costs"), p.costs, finTotal], true)}
+              <tr className="border-b border-slate-100">
+                <td className={td}>
+                  {t("apr.bd.fuelTax")}
+                  <span className="block text-xs text-slate-500">{t("apr.bd.fuelTaxNote")}</span>
+                </td>
+                <td className={num}></td>
+                <td className={num}>{money(p.fuelTax)}</td>
+              </tr>
               {p.wage !== 0 && (
                 <tr className="border-b border-slate-100">
                   <td className={`${td} text-xs text-slate-500`} colSpan={3}>
@@ -640,6 +654,7 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                 <th className={`${th} text-right`}>{t("apr.col.user")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.fares")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.external")}</th>
+                <th className={`${th} text-right`}>{t("apr.col.health")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.carbon")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.gdp")}</th>
               </tr>
@@ -663,6 +678,7 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                       y.user,
                       y.fares,
                       y.external,
+                      y.health,
                       y.carbonCar - y.carbonService - y.carbonBuild,
                       y.gdp,
                     ].map((v, i) => (
@@ -1283,6 +1299,7 @@ const CHOICES: Record<string, { values: number[]; of: (v: number) => number; tex
     text: "apr.carbonSet",
   },
   [BUILD_CARBON]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.buildCarbon" },
+  [HEALTH_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.health" },
   [TIME_METHOD]: { values: [1, 2], of: (v) => (v >= 1.5 ? 2 : 1), text: "apr.timeMethod" },
 };
 
@@ -1339,7 +1356,11 @@ function SettingRow({
         ? t("apr.perBusKmUnit", { currency: cur })
         : p.unit.includes("per trip")
           ? t("apr.perTripUnit", { currency: cur })
-          : t("apr.perCarKmUnit", { currency: cur })
+          : p.unit.includes("per litre")
+            ? t("apr.perLitreUnit", { currency: cur })
+            : p.unit.includes("per car-km")
+              ? t("apr.perCarKmUnit", { currency: cur })
+              : cur
     : paramUnit(language, p.unit);
   const modeName = mode === "*" ? "" : ` (${modeLabel(mode)})`;
   const choices = CHOICES[k];
@@ -1429,6 +1450,25 @@ function settingNote(
     if (!country.gdpPpp || !country.gdpPppEu) return null;
     return t("apr.transferNote", { factor: f.toFixed(2), value: money(paramValue(k, "*", prefs)[1] * f) });
   }
+  if (
+    k.startsWith("appraisal.health.") &&
+    k !== HEALTH_COUNT &&
+    paramValue(HEALTH_COUNT, "*", prefs)[1] < 0.5
+  )
+    return t("apr.healthOff");
+  if (k === HEALTH.vsl) {
+    if (typeof prefs?.[k] === "number") return t("apr.transferOwn");
+    if (!country.gdpPpp || !country.gdpPppEu) return null;
+    const f = vslFactor(central, { country, prefs });
+    return t("apr.transferNote", { factor: f.toFixed(2), value: money(paramValue(k, "*", prefs)[1] * f) });
+  }
+  if (
+    k === HEALTH.mortality &&
+    typeof prefs?.[k] !== "number" &&
+    country.adultMortality &&
+    country.adultMortalityUk
+  )
+    return t("apr.mortalityFactor", { factor: mortalityFactor({ country, prefs }).toFixed(2) });
   if (k === ROAD_DEATHS && country.roadDeaths && country.roadDeathsEu)
     return t("apr.roadDeathsFactor", { factor: deathsFactor(central, { country, prefs }).toFixed(2) });
   const set = carbonSetOf(paramValue(CARBON_SET, "*", prefs)[1]);

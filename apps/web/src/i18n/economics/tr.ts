@@ -802,6 +802,21 @@ export const economicsTr = {
   "apr.bd.carbonCar": "İklim: tasarruf edilen taşıt-km'nin sera gazları",
   "apr.bd.carbonService": "İklim: yeni hizmetin elektrik ve yakıt emisyonları",
   "apr.bd.carbonBuild": "İklim: hattın inşaatından kaynaklanan emisyonlar",
+  "apr.item.health": "Yürümenin sağlık faydası",
+  "apr.bd.health": "Sağlık: eskiden araba kullanan yolcular duraklara yürüyerek gidip geliyor (DSÖ HEAT)",
+  "apr.bd.healthOff": "Yürümenin sağlık faydası: sayılmıyor (proje tercihleri)",
+  "apr.col.health": "Sağlık",
+  "apr.bd.fuelTax": "Tasarruf edilen otomobil-km'den kaybedilen akaryakıt vergisi",
+  "apr.bd.fuelTaxNote":
+    "Bir transfer, ENBD'de yok: devletin net maliyetine oranda kamu bütçesi için bir maliyet. Akaryakıt vergisini girene kadar 0.",
+  "apr.note.noWalk":
+    "Bu talep çalıştırması, değerlendirme duraklara yürümeyi saymadan önce yapıldı, bu yüzden sağlık faydası boş. Saymak için talep modelini yeniden çalıştırın.",
+  "apr.group.health": "Yürümenin sağlık faydası ve kaybedilen akaryakıt vergisi",
+  "apr.choice.health.0": "Sayılmıyor",
+  "apr.choice.health.1": "Sayılıyor",
+  "apr.perLitreUnit": "litre başına {currency}",
+  "apr.healthOff": "kullanılmıyor: sağlık faydası sayılmıyor",
+  "apr.mortalityFactor": "× {factor}, ülkenin yetişkin ölümlülüğü Birleşik Krallık'ınkine göre",
   "apr.col.carbon": "İklim, net",
   "apr.carbon.tonnes":
     "Dönem boyunca sera gazları: net {net} t CO2e tasarruf ({car} t tasarruf edilen taşıt-km'den, eksi yeni hizmetin saldığı {service} t ve inşaatın {build} t); işletmenin ilk yılında yılda net {year} t.",

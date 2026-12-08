@@ -1947,6 +1947,94 @@
      950
     ]
    }
+  },
+  "appraisal.health.count": {
+   "label": "Health benefit of walking to public transport: 1 counted, 0 left out",
+   "unit": "category",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  "appraisal.health.rr_walk": {
+   "label": "Relative risk of dying from any cause for 168 minutes of walking a week (HEAT)",
+   "unit": "relative risk",
+   "values": {
+    "*": [
+     0.83,
+     0.89,
+     0.96
+    ]
+   }
+  },
+  "appraisal.health.rr_cap": {
+   "label": "Lowest relative risk walking can bring (cap on the health benefit)",
+   "unit": "relative risk",
+   "values": {
+    "*": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "appraisal.health.mortality": {
+   "label": "Deaths a year per walker before the scheme (all causes, all ages, children and the over-80s counted as 0)",
+   "unit": "deaths per person a year",
+   "values": {
+    "*": [
+     0.0025,
+     0.0033,
+     0.0045
+    ]
+   }
+  },
+  "appraisal.health.trips_per_walker": {
+   "label": "Trips a day per walker (two for a return journey)",
+   "unit": "trips a day",
+   "values": {
+    "*": [
+     1.5,
+     1.82,
+     2
+    ]
+   }
+  },
+  "appraisal.health.vsl": {
+   "label": "Value of a statistical life in the EU, for the health benefit",
+   "unit": "US$ (2023, PPP)",
+   "values": {
+    "*": [
+     2700000,
+     5400000,
+     8100000
+    ]
+   }
+  },
+  "appraisal.fuel_tax.duty": {
+   "label": "Fuel duty per litre the government loses when car trips switch (0: not counted)",
+   "unit": "US$ per litre (2023, PPP)",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "appraisal.fuel_tax.litres_per_km": {
+   "label": "Fuel a car burns per km, for the fuel tax lost",
+   "unit": "litres per car-km",
+   "values": {
+    "*": [
+     0.05,
+     0.07,
+     0.1
+    ]
+   }
   }
  }
 }

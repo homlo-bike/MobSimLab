@@ -819,6 +819,22 @@ export const economicsFr = {
   "apr.bd.carbonCar": "Climat : gaz à effet de serre des véhicules-km évités",
   "apr.bd.carbonService": "Climat : émissions de l'électricité et du carburant du nouveau service",
   "apr.bd.carbonBuild": "Climat : émissions de la construction de la ligne",
+  "apr.item.health": "Santé par la marche",
+  "apr.bd.health":
+    "Santé : les usagers qui conduisaient vont à pied vers les arrêts et en reviennent (OMS HEAT)",
+  "apr.bd.healthOff": "Santé par la marche : non comptée (préférences du projet)",
+  "apr.col.health": "Santé",
+  "apr.bd.fuelTax": "Taxe sur les carburants perdue sur les voitures-km évités",
+  "apr.bd.fuelTaxNote":
+    "Un transfert, hors VANE : un coût pour le budget public dans le ratio au coût net pour l'État. 0 tant que vous n'entrez pas la taxe sur les carburants.",
+  "apr.note.noWalk":
+    "Ce calcul de la demande date d'avant que l'évaluation compte la marche vers les arrêts, le bénéfice santé est donc vide. Relancez le modèle de demande pour le compter.",
+  "apr.group.health": "Santé par la marche et taxe sur les carburants perdue",
+  "apr.choice.health.0": "Non compté",
+  "apr.choice.health.1": "Compté",
+  "apr.perLitreUnit": "{currency} par litre",
+  "apr.healthOff": "non utilisé : le bénéfice santé n'est pas compté",
+  "apr.mortalityFactor": "× {factor} pour la mortalité adulte du pays par rapport à celle du Royaume-Uni",
   "apr.col.carbon": "Climat, net",
   "apr.carbon.tonnes":
     "Gaz à effet de serre sur la période : {net} t CO2e évitées, net ({car} t par les véhicules-km évités, moins {service} t émises par le nouveau service et {build} t par la construction) ; {year} t par an net la première année d'exploitation.",

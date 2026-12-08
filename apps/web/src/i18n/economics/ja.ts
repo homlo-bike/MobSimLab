@@ -777,6 +777,21 @@ export const economicsJa = {
   "apr.bd.carbonCar": "気候：削減された車両キロの温室効果ガス",
   "apr.bd.carbonService": "気候：新サービスの電力と燃料による排出",
   "apr.bd.carbonBuild": "気候：路線建設による排出",
+  "apr.item.health": "歩行による健康",
+  "apr.bd.health": "健康：以前は車を使っていた利用者が停留所まで歩いて行き来する（WHO HEAT）",
+  "apr.bd.healthOff": "歩行による健康：計上しない（プロジェクト設定）",
+  "apr.col.health": "健康",
+  "apr.bd.fuelTax": "削減された乗用車 km で失われる燃料税",
+  "apr.bd.fuelTaxNote":
+    "移転であり ENPV には含まない：政府の純費用に対する比率では公的予算の費用。燃料税を入力するまで 0。",
+  "apr.note.noWalk":
+    "この需要計算は、評価が停留所までの歩行を数える前に行われたため、健康便益は空です。計上するには需要モデルを再実行してください。",
+  "apr.group.health": "歩行による健康と失われる燃料税",
+  "apr.choice.health.0": "計上しない",
+  "apr.choice.health.1": "計上する",
+  "apr.perLitreUnit": "{currency}/リットル",
+  "apr.healthOff": "未使用：健康便益は計上しない",
+  "apr.mortalityFactor": "× {factor}（国の成人死亡率の英国との比）",
   "apr.col.carbon": "気候、純額",
   "apr.carbon.tonnes":
     "期間中の温室効果ガス：正味 {net} t CO2e 削減（削減された車両キロで {car} t、新サービスの排出 {service} t と建設の {build} t を差し引き）。運行初年度は年間正味 {year} t。",

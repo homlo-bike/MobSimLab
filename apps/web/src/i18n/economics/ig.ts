@@ -789,6 +789,21 @@ export const economicsIg = {
   "apr.bd.carbonCar": "Ihu igwe: gas na-ekpo ụwa ọkụ nke ụgbọ ala-km echekwara",
   "apr.bd.carbonService": "Ihu igwe: anwụrụ ọkụ eletrik na mmanụ nke ọrụ ọhụrụ",
   "apr.bd.carbonBuild": "Ihu igwe: anwụrụ sitere n'iwu ahịrị ahụ",
+  "apr.item.health": "Ahụike site n'ịga ije",
+  "apr.bd.health": "Ahụike: ndị njem na-akwọ ụgbọala na mbụ na-aga ije gaa ọdụ ụgbọ na site na ya (WHO HEAT)",
+  "apr.bd.healthOff": "Ahụike site n'ịga ije: agụghị ya (mmasị ọrụ)",
+  "apr.col.health": "Ahụike",
+  "apr.bd.fuelTax": "Ụtụ mmanụ ụgbọala furu efu na kilomita ụgbọala echekwara",
+  "apr.bd.fuelTaxNote":
+    "Mbufe ego, ọ nọghị na ENPV: ọ bụ ụgwọ maka mmefu ego ọha n'oke ya na ụgwọ zuru ezu nke gọọmentị. 0 ruo mgbe ị tinyere ụtụ mmanụ.",
+  "apr.note.noWalk":
+    "E mere ọrụ ọchịchọ a tupu ntụle amalite ịgụ ịga ije gaa ọdụ ụgbọ, ya mere uru ahụike tọgbọrọ chakoo. Gbaa ụdị ọchịchọ ọzọ ka a gụọ ya.",
+  "apr.group.health": "Ahụike site n'ịga ije na ụtụ mmanụ furu efu",
+  "apr.choice.health.0": "Agụghị ya",
+  "apr.choice.health.1": "Agụrụ ya",
+  "apr.perLitreUnit": "{currency} kwa lita",
+  "apr.healthOff": "ejighi ya: agụghị uru ahụike",
+  "apr.mortalityFactor": "× {factor} maka ọnwụ ndị okenye na mba ahụ ma e jiri ya tụnyere United Kingdom",
   "apr.col.carbon": "Ihu igwe, nke fọdụrụ",
   "apr.carbon.tonnes":
     "Gas na-ekpo ụwa ọkụ n'oge ahụ: t {net} CO2e echekwara, nke fọdụrụ (t {car} site n'ụgbọ ala-km echekwara, wepụ t {service} ọrụ ọhụrụ na-ewepụta na t {build} site n'iwu); t {year} fọdụrụ n'afọ mbụ nke ọrụ.",

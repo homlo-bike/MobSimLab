@@ -345,7 +345,9 @@
     "7cec7f07": "costo di costruzione: acquisto di terreni e immobili",
     "812b3bb1": "Risultati: spostamenti serviti male dal trasporto pubblico",
     "cdd1449a": "suggerimenti di linee",
-    "292f4b43": "simulazione stradale: attraversamenti con precedenza"
+    "292f4b43": "simulazione stradale: attraversamenti con precedenza",
+    "645d7843": "valutazione: beneficio per la salute",
+    "02807b7f": "valutazione: accisa sui carburanti persa"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1242,6 +1244,14 @@
     "b46f880e": "Ogni veicolo si ferma e passa a turno: il ritardo HCM agli stop in tutte le direzioni arriva a 10 s al livello di servizio A; gli incroci trafficati attendono di più.",
     "766a8e86": "Il conducente rallenta per vedere se qualcuno sta per salire sulle strisce; le persone che ci sono davvero si contano a parte (street.zebra_person_hold_s).",
     "5c70a370": "Attraversare una o due corsie, circa 7 m, a circa 1,2 m/s richiede circa 6 s. Con arrivi casuali, un autobus trova l’attraversamento occupato per una quota persone × durata / 3600 del tempo e attende allora in media mezza durata; le persone all’ora sono road.crossing_pedestrians_per_hour o il numero proprio dell’incrocio.",
-    "1eb3202f": "Gli orari delle linee stradali contano a parte l’attesa a ogni incrocio semaforizzato (street.junction_wait_signals_s), quindi questa quota di street.mixed_traffic_delay_share viene tolta dal loro ritardo nel traffico e i semafori non sono contati due volte. Il TCQSM attribuisce ai semafori gran parte del ritardo degli autobus nel traffico misto; il 40 % è un valore di pianificazione."
+    "1eb3202f": "Gli orari delle linee stradali contano a parte l’attesa a ogni incrocio semaforizzato (street.junction_wait_signals_s), quindi questa quota di street.mixed_traffic_delay_share viene tolta dal loro ritardo nel traffico e i semafori non sono contati due volte. Il TCQSM attribuisce ai semafori gran parte del ritardo degli autobus nel traffico misto; il 40 % è un valore di pianificazione.",
+    "0a61b81b": "I passeggeri che prima guidavano camminano da e verso le fermate; camminare regolarmente riduce il rischio di morte prematura. L'unità TAG A4.1 (sezione 3) e il metodo HEAT dell'OMS lo contano come beneficio dei progetti di trasporto. Tua scelta — fissa nella simulazione Monte Carlo.",
+    "708c1f24": "HEAT adotta il risultato della meta-analisi di Kelly et al. (2014) per il cammino: 168 minuti di cammino a settimana riducono il rischio di morte per qualsiasi causa dell'11 % (rischio relativo 0,89, intervallo di confidenza al 95 % da 0,83 a 0,96) e la riduzione cresce in proporzione ai minuti. TAG A4.1 (3.2.11) usa lo stesso studio. I valori sono quelli citati comunemente; l'articolo non era consultabile.",
+    "ddd643fd": "TAG A4.1 (3.2.11) limita il beneficio del cammino a un rischio relativo di 0,70, seguendo HEAT, così che una lunga camminata non conti oltre quanto le prove sostengono. Applicato al camminatore medio.",
+    "2c00f19c": "La tabella 3.4 di TAG A4.1 dà i tassi di mortalità dell'Inghilterra per età e sesso (GBD 2015) e la tabella 3.1 chi fa gli spostamenti a piedi. Pesando i tassi dai 20 agli 80 anni con questi spostamenti, e contando senza beneficio quelli di chi ha meno di 20 o più di 80 anni (HEAT conta il cammino degli adulti da 20 a 74 anni), si ottengono 0,0033 decessi all'anno per camminatore. La valutazione lo adatta alla mortalità adulta del paese (Banca Mondiale, probabilità di morire tra 15 e 60 anni) rispetto a quella del Regno Unito. Basso e alto: passeggeri più giovani o più anziani.",
+    "78762836": "TAG A4.1 (3.2.7) assume che il 90 % degli spostamenti a piedi faccia parte di un andata e ritorno, quindi 100 spostamenti sono fatti da 45 + 10 = 55 persone, 1,82 ciascuna. Meno spostamenti per persona distribuiscono lo stesso cammino su più persone, ciascuna più lontana dal tetto.",
+    "ea59db24": "Il Manuale dei costi esterni dei trasporti (2019, allegato A) usa il valore OCSE (2012) per l'UE27: 3,6 milioni di US$ a prezzi 2005, intervallo da 1,8 a 5,4 milioni, usato anche da HEAT. Portato al 2023 con il deflatore del PIL USA (116,1 ÷ 77,4). La valutazione lo trasferisce al paese del progetto con l'elasticità al reddito del costo degli incidenti; un tuo valore sostituisce entrambi.",
+    "fb0130d6": "Nessuna fonte aperta dà l'accisa sui carburanti di ogni paese, quindi è 0 finché non inserisci quella del tuo paese al litro. È un trasferimento, non una perdita per la società: non cambia il VANE e conta come costo per il bilancio pubblico nel rapporto tra benefici e costo netto per lo Stato.",
+    "3b9e5ce2": "Un'auto media emette 0,167 kg di CO2e per km allo scarico (DESNZ 2024) e un litro di benzina o gasolio circa 2,1–2,5 kg, quindi circa 0,07 litri per km. Le auto più vecchie e le strade congestionate consumano di più."
   }
 }

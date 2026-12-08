@@ -345,7 +345,9 @@
     "7cec7f07": "qurilish xarajati: yer va mulkni sotib olish",
     "812b3bb1": "Natijalar: jamoat transporti yomon xizmat koʻrsatadigan qatnovlar",
     "cdd1449a": "yo'nalish takliflari",
-    "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari"
+    "292f4b43": "yo‘l simulyatsiyasi: ustuvor o‘tish joylari",
+    "645d7843": "baholash: salomatlik foydasi",
+    "02807b7f": "baholash: yo'qotilgan yoqilg'i aksizi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1242,6 +1244,14 @@
     "b46f880e": "Har bir transport to‘xtaydi va navbat bilan o‘tadi: HCM bo‘yicha hamma tomondan to‘xtashdagi kechikish A xizmat darajasida 10 s gacha; gavjum chorrahalarda ko‘proq kutiladi.",
     "766a8e86": "Haydovchi kimdir o‘tish joyiga qadam qo‘ymoqchimi, ko‘rish uchun sekinlaydi; haqiqatan ustida turganlar alohida hisoblanadi (street.zebra_person_hold_s).",
     "5c70a370": "Bir yoki ikki yo‘lakni, taxminan 7 m, taxminan 1,2 m/s tezlikda kesib o‘tish taxminan 6 s oladi. Odamlar tasodifiy kelsa, avtobus vaqtning odamlar × davomiylik / 3600 ulushida o‘tish joyini band topadi va shunda o‘rtacha yarim davomiylik kutadi; soatiga odamlar — road.crossing_pedestrians_per_hour yoki chorrahaning o‘z soni.",
-    "1eb3202f": "Yo‘l liniyalarining jadvallari har bir svetoforli chorrahadagi kutishni alohida hisoblaydi (street.junction_wait_signals_s), shuning uchun street.mixed_traffic_delay_share ning bu ulushi ularning oqimdagi kechikishidan chiqariladi va svetoforlar ikki marta hisoblanmaydi. TCQSM aralash oqimdagi avtobus kechikishining katta qismini svetoforlarga bog‘laydi; 40 % — rejalash qiymati."
+    "1eb3202f": "Yo‘l liniyalarining jadvallari har bir svetoforli chorrahadagi kutishni alohida hisoblaydi (street.junction_wait_signals_s), shuning uchun street.mixed_traffic_delay_share ning bu ulushi ularning oqimdagi kechikishidan chiqariladi va svetoforlar ikki marta hisoblanmaydi. TCQSM aralash oqimdagi avtobus kechikishining katta qismini svetoforlarga bog‘laydi; 40 % — rejalash qiymati.",
+    "0a61b81b": "Avval mashina haydagan yo'lovchilar bekatlariga piyoda borib-kelishadi; muntazam piyoda yurish erta o'lim xavfini kamaytiradi. TAG A4.1 bo'limi (3-qism) va JSST HEAT usuli buni transport loyihalarining foydasi sifatida hisoblaydi. Sizning tanlovingiz — Monte-Karlo hisobida o'zgarmaydi.",
+    "708c1f24": "HEAT piyoda yurish natijasini Kelly va hamkasblarining (2014) meta-tahlilidan oladi: haftasiga 168 daqiqa piyoda yurish har qanday sababdan o'lish xavfini 11 % ga kamaytiradi (nisbiy xavf 0,89, 95 % ishonch oralig'i 0,83 dan 0,96 gacha), kamayish esa daqiqalarga mutanosib o'sadi. TAG A4.1 (3.2.11) shu tadqiqotdan foydalanadi. Raqamlar keng iqtibos qilinganidek; maqolani o'qib bo'lmadi.",
+    "ddd643fd": "TAG A4.1 (3.2.11) HEAT ga ergashib piyoda yurish foydasini 0,70 nisbiy xavfda cheklaydi, uzoq yurish dalillar qo'llab-quvvatlaganidan ortiq hisoblanmasligi uchun. O'rtacha piyodaga qo'llaniladi.",
+    "2c00f19c": "TAG A4.1 ning 3.4-jadvali Angliyaning yosh va jins bo'yicha o'lim ko'rsatkichlarini (GBD 2015), 3.1-jadvali esa piyoda safarlarni kim qilishini beradi. 20–80 yoshdagilar ko'rsatkichlarini shu safarlar bilan tortib, 20 dan kichik va 80 dan oshganlarning safarlarini foydasiz hisoblaganda (HEAT 20–74 yoshli kattalarning piyoda yurishini hisoblaydi) har bir piyodaga yiliga 0,0033 o'lim chiqadi. Baholash buni mamlakatdagi kattalar o'limi (Jahon banki, 15 va 60 yosh orasida o'lish ehtimoli) bilan Buyuk Britaniyaga nisbatan moslaydi. Past va yuqori: yoshroq yoki keksaroq yo'lovchilar.",
+    "78762836": "TAG A4.1 (3.2.7) piyoda safarlarning 90 % i borib-kelishning bir qismi deb hisoblaydi, shuning uchun 100 safarni 45 + 10 = 55 kishi qiladi, har biri 1,82 tadan. Kishiga kamroq safar o'sha piyoda yurishni ko'proq odamga taqsimlaydi, har biri chegaradan uzoqroq.",
+    "ea59db24": "Transportning tashqi xarajatlari qo'llanmasi (2019, A ilova) YeI27 uchun OECD (2012) qiymatini qo'llaydi: 2005 yil narxlarida 3,6 mln US$, oraliq 1,8–5,4 mln, uni HEAT ham qo'llaydi. AQSh YaIM deflyatori bilan (116,1 ÷ 77,4) 2023 yilga keltirildi. Baholash uni baxtsiz hodisalar xarajatining daromad elastikligi bilan loyiha mamlakatiga o'tkazadi; o'z qiymatingiz ikkalasining o'rnini bosadi.",
+    "fb0130d6": "Hech bir ochiq manba har bir mamlakatning yoqilg'i aksizini bermaydi, shuning uchun mamlakatingizning litriga aksizini kiritmaguningizcha u 0. Bu transfert, jamiyat uchun yo'qotish emas: ENPV ni o'zgartirmaydi va foydaning davlat sof xarajatiga nisbatida davlat byudjeti xarajati sifatida hisoblanadi.",
+    "3b9e5ce2": "O'rtacha avtomobil chiqindi quvuridan km ga 0,167 kg CO2e chiqaradi (DESNZ 2024), bir litr benzin yoki dizel esa taxminan 2,1–2,5 kg, ya'ni km ga taxminan 0,07 litr. Eski mashinalar va tirband ko'chalar ko'proq yoqadi."
   }
 }

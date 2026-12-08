@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "ہر طرف سے اسٹاپ والے چوراہے پر بس کا متوقع انتظار",
     "street.junction_wait_zebra_s": "وہ وقت جو بس ایسی زیبرا کراسنگ کے لیے رفتار کم کرنے میں کھوتی ہے جہاں پیدل چلنے والوں کو ترجیح ہو",
     "street.zebra_person_hold_s": "زیبرا کراسنگ پر ایک شخص بس کو کتنی دیر روکتا ہے",
-    "street.mixed_traffic_signal_share": "مرکزی سڑک کی ٹریفک میں تاخیر کا وہ حصہ جو ٹریفک لائٹس پر انتظار ہے"
+    "street.mixed_traffic_signal_share": "مرکزی سڑک کی ٹریفک میں تاخیر کا وہ حصہ جو ٹریفک لائٹس پر انتظار ہے",
+    "appraisal.health.count": "پبلک ٹرانسپورٹ تک پیدل چلنے کا صحت فائدہ: 1 شمار، 0 شمار نہیں",
+    "appraisal.health.rr_walk": "ہفتے میں 168 منٹ پیدل چلنے پر کسی بھی وجہ سے موت کا نسبتی خطرہ (HEAT)",
+    "appraisal.health.rr_cap": "پیدل چلنے سے ممکن سب سے کم نسبتی خطرہ (صحت فائدے کی حد)",
+    "appraisal.health.mortality": "منصوبے سے پہلے فی پیدل چلنے والا سالانہ اموات (تمام وجوہات و عمریں؛ بچے اور 80 سے زائد 0)",
+    "appraisal.health.trips_per_walker": "فی پیدل چلنے والا روزانہ سفر (آنے جانے کے لیے دو)",
+    "appraisal.health.vsl": "EU میں شماریاتی زندگی کی قدر، صحت فائدے کے لیے",
+    "appraisal.fuel_tax.duty": "کار کے سفر بدلنے پر حکومت کا فی لیٹر ضائع ایندھن ٹیکس (0: شمار نہیں)",
+    "appraisal.fuel_tax.litres_per_km": "کار فی کلومیٹر جو ایندھن جلاتی ہے، ضائع ٹیکس کے لیے"
   },
   "units": {
     "US$ million each (2023, PPP)": "ملین US$ فی عدد (2023، PPP)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "روزانہ فی روٹ کلومیٹر سوار ہونے کی تعداد",
     "boardings per vehicle a day": "روزانہ سروس میں فی گاڑی سوار ہونے کی تعداد",
     "trips/bus-hour": "سفر/بس گھنٹہ",
-    "people/h": "افراد/گھنٹہ"
+    "people/h": "افراد/گھنٹہ",
+    "relative risk": "نسبتی خطرہ",
+    "deaths per person a year": "فی شخص سالانہ اموات",
+    "trips a day": "روزانہ سفر",
+    "US$ (2023, PPP)": "US$ (2023، PPP)",
+    "US$ per litre (2023, PPP)": "US$ فی لیٹر (2023، PPP)",
+    "litres per car-km": "لیٹر فی کار-کلومیٹر"
   }
 }

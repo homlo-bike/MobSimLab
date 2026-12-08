@@ -345,7 +345,9 @@
     "7cec7f07": "bouwkosten: aankoop van grond en vastgoed",
     "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
     "cdd1449a": "lijnvoorstellen",
-    "292f4b43": "wegsimulatie: zebrapaden met voorrang"
+    "292f4b43": "wegsimulatie: zebrapaden met voorrang",
+    "645d7843": "beoordeling: gezondheidsbaat",
+    "02807b7f": "beoordeling: gederfde brandstofaccijns"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1242,6 +1244,14 @@
     "b46f880e": "Elk voertuig stopt en rijdt om de beurt: de HCM-vertraging bij alle-richtingen-stops is tot 10 s bij kwaliteitsniveau A; drukke kruispunten wachten langer.",
     "766a8e86": "Een bestuurder remt af om te zien of iemand het zebrapad op wil; de mensen die er echt op lopen worden apart geteld (street.zebra_person_hold_s).",
     "5c70a370": "Eén of twee rijstroken oversteken, ongeveer 7 m, met ongeveer 1,2 m/s duurt ongeveer 6 s. Bij willekeurige aankomsten vindt een bus het zebrapad bezet gedurende een deel personen × duur / 3600 van de tijd en wacht dan gemiddeld een halve duur; de personen per uur zijn road.crossing_pedestrians_per_hour of het eigen getal van het kruispunt.",
-    "1eb3202f": "Dienstregelingen van straatlijnen tellen de wachttijd bij elk kruispunt met verkeerslichten apart (street.junction_wait_signals_s), dus dit deel van street.mixed_traffic_delay_share gaat uit hun vertraging in het verkeer en de lichten worden niet dubbel geteld. Het TCQSM schrijft een groot deel van de busvertraging in gemengd verkeer toe aan verkeerslichten; 40 % is een planningswaarde."
+    "1eb3202f": "Dienstregelingen van straatlijnen tellen de wachttijd bij elk kruispunt met verkeerslichten apart (street.junction_wait_signals_s), dus dit deel van street.mixed_traffic_delay_share gaat uit hun vertraging in het verkeer en de lichten worden niet dubbel geteld. Het TCQSM schrijft een groot deel van de busvertraging in gemengd verkeer toe aan verkeerslichten; 40 % is een planningswaarde.",
+    "0a61b81b": "Reizigers die vroeger autoreden lopen naar en van hun haltes; regelmatig lopen verlaagt het risico om vroegtijdig te overlijden. TAG-eenheid A4.1 (paragraaf 3) en de WHO-HEAT-methode tellen dit als baat van vervoersprojecten. Uw keuze — vast in de Monte-Carlo-berekening.",
+    "708c1f24": "HEAT neemt het loopresultaat van de meta-analyse van Kelly e.a. (2014) over: 168 minuten lopen per week verlaagt het risico om aan een willekeurige oorzaak te overlijden met 11 % (relatief risico 0,89, 95 %-betrouwbaarheidsinterval 0,83 tot 0,96), en de daling groeit evenredig met de minuten. TAG A4.1 (3.2.11) gebruikt dezelfde studie. De cijfers zijn zoals ze vaak worden aangehaald; het artikel kon niet worden gelezen.",
+    "ddd643fd": "TAG A4.1 (3.2.11) begrenst de baat van lopen op een relatief risico van 0,70, naar HEAT, zodat een lange wandeling niet meer telt dan het bewijs ondersteunt. Toegepast op de gemiddelde loper.",
+    "2c00f19c": "Tabel 3.4 van TAG A4.1 geeft de sterftecijfers van Engeland naar leeftijd en geslacht (GBD 2015) en tabel 3.1 wie de looptrips maakt. De cijfers van 20 tot 80 jaar gewogen met die trips, en de trips van mensen onder 20 en boven 80 zonder baat (HEAT telt lopen voor volwassenen van 20 tot 74), geeft 0,0033 sterfgevallen per jaar per loper. De beoordeling schaalt dit met de sterfte onder volwassenen in het land (Wereldbank, kans om tussen 15 en 60 te overlijden) ten opzichte van het Verenigd Koninkrijk. Laag en hoog: jongere of oudere reizigers.",
+    "78762836": "TAG A4.1 (3.2.7) neemt aan dat 90 % van de looptrips deel is van een heen-en-terugreis, dus 100 trips worden gemaakt door 45 + 10 = 55 mensen, 1,82 trips elk. Minder trips per persoon verdelen hetzelfde lopen over meer mensen, elk verder van het plafond.",
+    "ea59db24": "Het Handboek externe kosten van vervoer (2019, bijlage A) gebruikt de OESO-waarde (2012) voor de EU27: 3,6 miljoen US$ in prijzen van 2005, bandbreedte 1,8 tot 5,4 miljoen, die ook HEAT gebruikt. Naar 2023 gebracht met de bbp-deflator van de VS (116,1 ÷ 77,4). De beoordeling draagt hem over naar het land van het project met de inkomenselasticiteit van de ongevalskosten; een eigen waarde vervangt beide.",
+    "fb0130d6": "Geen open bron geeft de brandstofaccijns van elk land, dus is die 0 totdat u de accijns van uw land per liter invult. Het is een overdracht, geen verlies voor de samenleving: de ENCW verandert niet, en het telt als kost voor de overheidsbegroting in de verhouding van de baten tot de nettokosten voor de overheid.",
+    "3b9e5ce2": "Een gemiddelde auto stoot 0,167 kg CO2e per km uit bij de uitlaat (DESNZ 2024) en een liter benzine of diesel ongeveer 2,1 tot 2,5 kg, dus ongeveer 0,07 liter per km. Oudere auto's en drukke straten verbruiken meer."
   }
 }

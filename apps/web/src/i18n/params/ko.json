@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "전방향 정지 교차로에서 버스의 예상 대기 시간",
     "street.junction_wait_zebra_s": "보행자 우선 횡단보도 앞에서 감속하며 버스가 잃는 시간",
     "street.zebra_person_hold_s": "횡단보도 위 한 사람이 버스를 붙잡아 두는 시간",
-    "street.mixed_traffic_signal_share": "간선도로 교통 지체 중 신호 대기의 비율"
+    "street.mixed_traffic_signal_share": "간선도로 교통 지체 중 신호 대기의 비율",
+    "appraisal.health.count": "대중교통까지 걷기의 건강 편익: 1 포함, 0 제외",
+    "appraisal.health.rr_walk": "주 168분 걷기 시 모든 원인 사망의 상대위험(HEAT)",
+    "appraisal.health.rr_cap": "걷기로 얻을 수 있는 가장 낮은 상대위험(건강 편익 상한)",
+    "appraisal.health.mortality": "사업 전 보행자 1인당 연간 사망(모든 원인·연령, 어린이와 80세 초과는 0)",
+    "appraisal.health.trips_per_walker": "보행자 1인당 하루 통행(왕복이면 2)",
+    "appraisal.health.vsl": "EU 통계적 생명가치, 건강 편익용",
+    "appraisal.fuel_tax.duty": "승용차 통행이 전환될 때 정부가 잃는 리터당 유류세(0: 제외)",
+    "appraisal.fuel_tax.litres_per_km": "승용차가 km당 쓰는 연료, 잃는 유류세용"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "하루 노선 km당 승차 수",
     "boardings per vehicle a day": "하루 운행 차량당 승차 수",
     "trips/bus-hour": "통행/버스-시간",
-    "people/h": "명/시"
+    "people/h": "명/시",
+    "relative risk": "상대위험",
+    "deaths per person a year": "1인당 연간 사망",
+    "trips a day": "하루 통행",
+    "US$ (2023, PPP)": "달러(2023, PPP)",
+    "US$ per litre (2023, PPP)": "리터당 달러(2023, PPP)",
+    "litres per car-km": "승용차-km당 리터"
   }
 }

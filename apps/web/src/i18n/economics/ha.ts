@@ -800,6 +800,22 @@ export const economicsHa = {
   "apr.bd.carbonCar": "Yanayi: iskar gas mai ɗumama duniya ta mota-km da aka adana",
   "apr.bd.carbonService": "Yanayi: hayaƙin wutar lantarki da man sabon sabis",
   "apr.bd.carbonBuild": "Yanayi: hayaƙin gina layin",
+  "apr.item.health": "Lafiya daga tafiya a ƙafa",
+  "apr.bd.health":
+    "Lafiya: fasinjojin da ke tuƙa mota a da yanzu suna tafiya a ƙafa zuwa tasha da dawowa (WHO HEAT)",
+  "apr.bd.healthOff": "Lafiya daga tafiya a ƙafa: ba a ƙirga ba (zaɓuɓɓukan aiki)",
+  "apr.col.health": "Lafiya",
+  "apr.bd.fuelTax": "Harajin mai da aka rasa a kan kilomitocin mota da aka tanada",
+  "apr.bd.fuelTaxNote":
+    "Canja wuri ne, ba ya cikin ENPV: kuɗi ne ga kasafin gwamnati a cikin rabo da jimillar kuɗin gwamnati. 0 har sai kun shigar da harajin mai.",
+  "apr.note.noWalk":
+    "An yi wannan aikin buƙata kafin kimantawa ta fara ƙirga tafiya a ƙafa zuwa tasha, don haka fa'idar lafiya babu komai. Ku sake gudanar da tsarin buƙata domin ƙirga ta.",
+  "apr.group.health": "Lafiya daga tafiya a ƙafa da harajin mai da aka rasa",
+  "apr.choice.health.0": "Ba a ƙirga ba",
+  "apr.choice.health.1": "An ƙirga",
+  "apr.perLitreUnit": "{currency} kan kowace lita",
+  "apr.healthOff": "ba a amfani: ba a ƙirga fa'idar lafiya ba",
+  "apr.mortalityFactor": "× {factor} saboda mace-macen manya a ƙasar idan aka kwatanta da Birtaniya",
   "apr.col.carbon": "Yanayi, tsantsa",
   "apr.carbon.tonnes":
     "Iskar gas mai ɗumama duniya a lokacin: t {net} CO2e da aka adana, tsantsa (t {car} ta mota-km da aka adana, an cire t {service} da sabon sabis ke fitarwa da t {build} ta gini); t {year} tsantsa a shekarar farko ta aiki.",

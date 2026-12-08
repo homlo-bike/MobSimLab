@@ -811,6 +811,21 @@ export const economicsIt = {
   "apr.bd.carbonCar": "Clima: gas serra dei veicoli-km risparmiati",
   "apr.bd.carbonService": "Clima: emissioni dell'elettricità e del carburante del nuovo servizio",
   "apr.bd.carbonBuild": "Clima: emissioni della costruzione della linea",
+  "apr.item.health": "Salute dal camminare",
+  "apr.bd.health": "Salute: i passeggeri che prima guidavano camminano da e verso le fermate (OMS HEAT)",
+  "apr.bd.healthOff": "Salute dal camminare: non contata (preferenze del progetto)",
+  "apr.col.health": "Salute",
+  "apr.bd.fuelTax": "Accisa sui carburanti persa sugli auto-km risparmiati",
+  "apr.bd.fuelTaxNote":
+    "Un trasferimento, non nel VANE: un costo per il bilancio pubblico nel rapporto al costo netto per lo Stato. 0 finché non inserisci l'accisa sui carburanti.",
+  "apr.note.noWalk":
+    "Questa esecuzione della domanda è precedente al conteggio del cammino verso le fermate, quindi il beneficio per la salute è vuoto. Esegui di nuovo il modello di domanda per contarlo.",
+  "apr.group.health": "Salute dal camminare e accisa sui carburanti persa",
+  "apr.choice.health.0": "Non contato",
+  "apr.choice.health.1": "Contato",
+  "apr.perLitreUnit": "{currency} al litro",
+  "apr.healthOff": "non usato: il beneficio per la salute non è contato",
+  "apr.mortalityFactor": "× {factor} per la mortalità adulta del paese rispetto a quella del Regno Unito",
   "apr.col.carbon": "Clima, netto",
   "apr.carbon.tonnes":
     "Gas serra nel periodo: {net} t CO2e risparmiate, nette ({car} t dai veicoli-km risparmiati, meno {service} t emesse dal nuovo servizio e {build} t dalla costruzione); {year} t all'anno nette nel primo anno di esercizio.",

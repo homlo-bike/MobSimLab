@@ -793,6 +793,21 @@ export const economicsVi = {
   "apr.bd.carbonCar": "Khí hậu: khí nhà kính của xe-km tiết kiệm",
   "apr.bd.carbonService": "Khí hậu: phát thải từ điện và nhiên liệu của dịch vụ mới",
   "apr.bd.carbonBuild": "Khí hậu: phát thải từ việc xây dựng tuyến",
+  "apr.item.health": "Sức khỏe nhờ đi bộ",
+  "apr.bd.health": "Sức khỏe: hành khách trước đây lái xe nay đi bộ đến và rời trạm (WHO HEAT)",
+  "apr.bd.healthOff": "Sức khỏe nhờ đi bộ: không tính (tùy chọn dự án)",
+  "apr.col.health": "Sức khỏe",
+  "apr.bd.fuelTax": "Thuế nhiên liệu mất đi trên số xe-km ô tô tiết kiệm được",
+  "apr.bd.fuelTaxNote":
+    "Một khoản chuyển giao, không nằm trong ENPV: chi phí cho ngân sách công trong tỷ số với chi phí ròng của chính phủ. Bằng 0 cho đến khi bạn nhập thuế nhiên liệu.",
+  "apr.note.noWalk":
+    "Lần chạy nhu cầu này được thực hiện trước khi đánh giá tính việc đi bộ đến trạm, nên lợi ích sức khỏe đang trống. Hãy chạy lại mô hình nhu cầu để tính.",
+  "apr.group.health": "Sức khỏe nhờ đi bộ và thuế nhiên liệu mất đi",
+  "apr.choice.health.0": "Không tính",
+  "apr.choice.health.1": "Có tính",
+  "apr.perLitreUnit": "{currency} mỗi lít",
+  "apr.healthOff": "không dùng: lợi ích sức khỏe không được tính",
+  "apr.mortalityFactor": "× {factor} cho tỷ lệ tử vong người trưởng thành của quốc gia so với Vương quốc Anh",
   "apr.col.carbon": "Khí hậu, ròng",
   "apr.carbon.tonnes":
     "Khí nhà kính trong kỳ: ròng {net} t CO2e tiết kiệm ({car} t từ xe-km tiết kiệm, trừ {service} t do dịch vụ mới phát thải và {build} t do xây dựng); ròng {year} t mỗi năm trong năm vận hành đầu tiên.",

@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "Attente prévue d’un bus à un stop toutes directions",
     "street.junction_wait_zebra_s": "Temps qu’un bus perd en ralentissant devant un passage piéton où les piétons sont prioritaires",
     "street.zebra_person_hold_s": "Durée pendant laquelle une personne sur un passage piéton retient un bus",
-    "street.mixed_traffic_signal_share": "Part du retard dans la circulation d’un axe principal due à l’attente aux feux"
+    "street.mixed_traffic_signal_share": "Part du retard dans la circulation d’un axe principal due à l’attente aux feux",
+    "appraisal.health.count": "Bénéfice santé de la marche vers les transports publics : 1 compté, 0 non compté",
+    "appraisal.health.rr_walk": "Risque relatif de décès toutes causes pour 168 minutes de marche par semaine (HEAT)",
+    "appraisal.health.rr_cap": "Risque relatif le plus bas que la marche peut apporter (plafond du bénéfice santé)",
+    "appraisal.health.mortality": "Décès par an par marcheur avant le projet (toutes causes, tous âges, enfants et plus de 80 ans comptés à 0)",
+    "appraisal.health.trips_per_walker": "Déplacements par jour par marcheur (deux pour un aller-retour)",
+    "appraisal.health.vsl": "Valeur d'une vie statistique dans l'UE, pour le bénéfice santé",
+    "appraisal.fuel_tax.duty": "Taxe sur les carburants par litre que l'État perd quand les trajets en voiture changent de mode (0 : non comptée)",
+    "appraisal.fuel_tax.litres_per_km": "Carburant consommé par une voiture par km, pour la taxe sur les carburants perdue"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "montées par km de ligne et par jour",
     "boardings per vehicle a day": "montées par véhicule en service et par jour",
     "trips/bus-hour": "déplacements/heure-bus",
-    "people/h": "pers./h"
+    "people/h": "pers./h",
+    "relative risk": "risque relatif",
+    "deaths per person a year": "décès par personne et par an",
+    "trips a day": "déplacements par jour",
+    "US$ (2023, PPP)": "US$ (2023, PPA)",
+    "US$ per litre (2023, PPP)": "US$ par litre (2023, PPA)",
+    "litres per car-km": "litres par voiture-km"
   }
 }

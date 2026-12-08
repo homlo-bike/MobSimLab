@@ -221,6 +221,9 @@ def test_values_the_tram_against_no_public_transport(run: tuple[str, dict[str, A
     # Their door-to-door time and its value, for the time saving by previous mode: minutes, not hours.
     assert 1 < a["transit_hours"] * 60 / a["transit_trips"] < 180
     assert a["value_of_time_per_hour"] > 0
+    # Riders walk to and from the stops; those who would drive walk part of those minutes (#305).
+    assert 0 < a["transit_walk_minutes"] / a["transit_trips"] < 60
+    assert 0 < a["car_switch_walk_minutes"] < a["transit_walk_minutes"]
     # Nobody in the town depends on the tram alone: everyone can walk.
     assert a["no_alternative_trips"] == pytest.approx(0, abs=1e-6)
 

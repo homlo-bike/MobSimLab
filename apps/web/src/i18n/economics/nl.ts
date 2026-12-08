@@ -804,6 +804,22 @@ export const economicsNl = {
   "apr.bd.carbonCar": "Klimaat: broeikasgassen van de uitgespaarde voertuig-km",
   "apr.bd.carbonService": "Klimaat: uitstoot van de elektriciteit en brandstof van de nieuwe dienst",
   "apr.bd.carbonBuild": "Klimaat: uitstoot van de aanleg van de lijn",
+  "apr.item.health": "Gezondheid door lopen",
+  "apr.bd.health": "Gezondheid: reizigers die vroeger autoreden lopen naar en van de haltes (WHO HEAT)",
+  "apr.bd.healthOff": "Gezondheid door lopen: niet meegeteld (projectvoorkeuren)",
+  "apr.col.health": "Gezondheid",
+  "apr.bd.fuelTax": "Gederfde brandstofaccijns op de bespaarde auto-km",
+  "apr.bd.fuelTaxNote":
+    "Een overdracht, niet in de ENCW: een kost voor de overheidsbegroting in de verhouding tot de nettokosten voor de overheid. 0 totdat u de brandstofaccijns invult.",
+  "apr.note.noWalk":
+    "Deze vraagberekening is ouder dan het meetellen van lopen naar de haltes, dus de gezondheidsbaat is leeg. Draai het vraagmodel opnieuw om het mee te tellen.",
+  "apr.group.health": "Gezondheid door lopen en gederfde brandstofaccijns",
+  "apr.choice.health.0": "Niet meegeteld",
+  "apr.choice.health.1": "Meegeteld",
+  "apr.perLitreUnit": "{currency} per liter",
+  "apr.healthOff": "niet gebruikt: de gezondheidsbaat wordt niet meegeteld",
+  "apr.mortalityFactor":
+    "× {factor} voor de sterfte onder volwassenen in het land ten opzichte van het Verenigd Koninkrijk",
   "apr.col.carbon": "Klimaat, netto",
   "apr.carbon.tonnes":
     "Broeikasgassen over de periode: {net} t CO2e netto bespaard ({car} t door de uitgespaarde voertuig-km, min {service} t uitgestoten door de nieuwe dienst en {build} t door de bouw); {year} t per jaar netto in het eerste exploitatiejaar.",

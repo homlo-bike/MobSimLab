@@ -809,6 +809,22 @@ export const economicsZu = {
   "apr.bd.carbonCar": "Isimo sezulu: amagesi abamba ukushisa emoto-km ezongiwe",
   "apr.bd.carbonService": "Isimo sezulu: ukukhishwa kukagesi nophethiloli wesevisi entsha",
   "apr.bd.carbonBuild": "Isimo sezulu: ukukhishwa kokwakha umzila",
+  "apr.item.health": "Impilo ngokuhamba ngezinyawo",
+  "apr.bd.health":
+    "Impilo: abagibeli ababeshayela izimoto manje bahamba ngezinyawo beya futhi bebuya eziteshini (WHO HEAT)",
+  "apr.bd.healthOff": "Impilo ngokuhamba ngezinyawo: ayibalwa (okuncamelayo kwephrojekthi)",
+  "apr.col.health": "Impilo",
+  "apr.bd.fuelTax": "Intela kaphethiloli elahlekile kumakhilomitha ezimoto alondoloziwe",
+  "apr.bd.fuelTaxNote":
+    "Ukudluliselwa kwemali, akukho ku-ENPV: izindleko kusabelomali sikahulumeni esilinganisweni nezindleko eziphelele zikahulumeni. Ngu-0 uze ufake intela kaphethiloli.",
+  "apr.note.noWalk":
+    "Lokhu kusebenza kwesidingo kwenziwa ngaphambi kokuba ukuhlolwa kuqale ukubala ukuhamba ngezinyawo kuya eziteshini, ngakho inzuzo yezempilo ayinalutho. Phinda usebenzise imodeli yesidingo ukuze ibalwe.",
+  "apr.group.health": "Impilo ngokuhamba ngezinyawo nentela kaphethiloli elahlekile",
+  "apr.choice.health.0": "Ayibalwa",
+  "apr.choice.health.1": "Iyabalwa",
+  "apr.perLitreUnit": "{currency} ngelitha",
+  "apr.healthOff": "ayisetshenziswa: inzuzo yezempilo ayibalwa",
+  "apr.mortalityFactor": "× {factor} ngokufa kwabantu abadala ezweni uma kuqhathaniswa ne-United Kingdom",
   "apr.col.carbon": "Isimo sezulu, inetha",
   "apr.carbon.tonnes":
     "Amagesi abamba ukushisa esikhathini: t {net} CO2e ezongiwe, inetha ({car} t ngemoto-km ezongiwe, kususwa {service} t ezikhishwa yisevisi entsha kanye no-{build} t wokwakha); {year} t inetha onyakeni wokuqala wokusebenza.",

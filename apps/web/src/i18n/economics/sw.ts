@@ -802,6 +802,22 @@ export const economicsSw = {
   "apr.bd.carbonCar": "Tabianchi: gesi joto za gari-km zilizookolewa",
   "apr.bd.carbonService": "Tabianchi: uzalishaji wa umeme na mafuta wa huduma mpya",
   "apr.bd.carbonBuild": "Tabianchi: uzalishaji wa ujenzi wa njia",
+  "apr.item.health": "Afya kutokana na kutembea",
+  "apr.bd.health":
+    "Afya: abiria waliokuwa wakiendesha magari sasa wanatembea kwenda na kutoka vituoni (WHO HEAT)",
+  "apr.bd.healthOff": "Afya kutokana na kutembea: haihesabiwi (mapendeleo ya mradi)",
+  "apr.col.health": "Afya",
+  "apr.bd.fuelTax": "Kodi ya mafuta inayopotea kwenye kilomita za magari zilizookolewa",
+  "apr.bd.fuelTaxNote":
+    "Uhamisho, si sehemu ya ENPV: gharama kwa bajeti ya umma katika uwiano na gharama halisi kwa serikali. Ni 0 hadi uweke kodi ya mafuta.",
+  "apr.note.noWalk":
+    "Uendeshaji huu wa mahitaji ulifanywa kabla tathmini haijaanza kuhesabu kutembea hadi vituoni, kwa hiyo faida ya afya iko tupu. Endesha tena modeli ya mahitaji ili kuihesabu.",
+  "apr.group.health": "Afya kutokana na kutembea na kodi ya mafuta inayopotea",
+  "apr.choice.health.0": "Haihesabiwi",
+  "apr.choice.health.1": "Inahesabiwa",
+  "apr.perLitreUnit": "{currency} kwa lita",
+  "apr.healthOff": "haitumiki: faida ya afya haihesabiwi",
+  "apr.mortalityFactor": "× {factor} kwa vifo vya watu wazima nchini ukilinganisha na Uingereza",
   "apr.col.carbon": "Tabianchi, halisi",
   "apr.carbon.tonnes":
     "Gesi joto katika kipindi: tani {net} CO2e zimeokolewa, halisi (tani {car} kwa gari-km zilizookolewa, ukiondoa tani {service} zinazotolewa na huduma mpya na tani {build} za ujenzi); tani {year} halisi katika mwaka wa kwanza wa uendeshaji.",

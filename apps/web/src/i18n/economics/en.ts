@@ -787,6 +787,21 @@ export const economicsEn = {
   "apr.bd.carbonCar": "Climate: greenhouse gases of the vehicle-km saved",
   "apr.bd.carbonService": "Climate: emissions of the new service's electricity and fuel",
   "apr.bd.carbonBuild": "Climate: emissions of building the line",
+  "apr.item.health": "Health from walking",
+  "apr.bd.health": "Health: riders who used to drive walk to and from the stops (WHO HEAT)",
+  "apr.bd.healthOff": "Health from walking: left out (Project preferences)",
+  "apr.col.health": "Health",
+  "apr.bd.fuelTax": "Fuel tax lost on the car-km saved",
+  "apr.bd.fuelTaxNote":
+    "A transfer, not in the ENPV: a cost to the public budget in the ratio to the net cost to government. 0 until you enter the fuel duty.",
+  "apr.note.noWalk":
+    "This demand run was made before the appraisal counted walking to the stops, so the health benefit is empty. Run the demand model again to count it.",
+  "apr.group.health": "Health from walking and fuel tax lost",
+  "apr.choice.health.0": "Left out",
+  "apr.choice.health.1": "Counted",
+  "apr.perLitreUnit": "{currency} per litre",
+  "apr.healthOff": "not used: the health benefit is left out",
+  "apr.mortalityFactor": "× {factor} for the country's adult mortality against the United Kingdom's",
   "apr.col.carbon": "Climate, net",
   "apr.carbon.tonnes":
     "Greenhouse gases over the period: {net} t CO2e saved, net ({car} t by the vehicle-km saved, less {service} t emitted by the new service and {build} t by construction); {year} t a year net in the first year of operation.",

@@ -1480,3 +1480,31 @@
   access: free
   retrieved: 2026-12-01
   checked_via: direct
+
+- id: uk-tag-a4-1-2022
+  title: "TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: who-heat-2024
+  title: "WHO Regional Office for Europe: Health economic assessment tool (HEAT) for walking and for cycling. Methods and user guide on physical activity, air pollution, road fatalities and carbon impact assessments: 2024 update; Kelly et al. (2014), Systematic review and meta-analysis of reduction in all-cause mortality from walking and cycling, IJBNPA 11:132"
+  publisher: World Health Organization
+  url: https://www.who.int/europe/publications/i/item/9789289058377
+  licence: "CC BY-NC-SA 3.0 IGO"
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none
+  note: "The methods PDF (iris.who.int) and the Kelly et al. paper were not reachable from the build environment; the walking relative risk 0.89 per 168 minutes a week (95 % CI 0.83–0.96) is as widely quoted, unverified."
+
+- id: worldbank-adult-mortality
+  title: "World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)"
+  publisher: World Bank; United Nations Population Division
+  url: https://data.worldbank.org/indicator/SP.DYN.AMRT.MA
+  licence: CC BY 4.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct

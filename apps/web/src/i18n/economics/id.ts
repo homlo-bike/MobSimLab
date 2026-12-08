@@ -795,6 +795,21 @@ export const economicsId = {
   "apr.bd.carbonCar": "Iklim: gas rumah kaca dari kendaraan-km yang dihemat",
   "apr.bd.carbonService": "Iklim: emisi listrik dan bahan bakar layanan baru",
   "apr.bd.carbonBuild": "Iklim: emisi dari pembangunan jalur",
+  "apr.item.health": "Kesehatan dari berjalan kaki",
+  "apr.bd.health": "Kesehatan: penumpang yang dulu menyetir berjalan kaki ke dan dari halte (WHO HEAT)",
+  "apr.bd.healthOff": "Kesehatan dari berjalan kaki: tidak dihitung (preferensi proyek)",
+  "apr.col.health": "Kesehatan",
+  "apr.bd.fuelTax": "Pajak bahan bakar yang hilang dari mobil-km yang dihemat",
+  "apr.bd.fuelTaxNote":
+    "Transfer, tidak masuk ENPV: biaya bagi anggaran publik dalam rasio terhadap biaya bersih pemerintah. 0 sampai Anda memasukkan pajak bahan bakar.",
+  "apr.note.noWalk":
+    "Jalannya model permintaan ini dibuat sebelum penilaian menghitung berjalan kaki ke halte, sehingga manfaat kesehatan kosong. Jalankan model permintaan lagi untuk menghitungnya.",
+  "apr.group.health": "Kesehatan dari berjalan kaki dan pajak bahan bakar yang hilang",
+  "apr.choice.health.0": "Tidak dihitung",
+  "apr.choice.health.1": "Dihitung",
+  "apr.perLitreUnit": "{currency} per liter",
+  "apr.healthOff": "tidak dipakai: manfaat kesehatan tidak dihitung",
+  "apr.mortalityFactor": "× {factor} untuk kematian dewasa negara dibanding Inggris Raya",
   "apr.col.carbon": "Iklim, bersih",
   "apr.carbon.tonnes":
     "Gas rumah kaca selama periode: neto {net} t CO2e dihemat ({car} t dari kendaraan-km yang dihemat, dikurangi {service} t yang dikeluarkan layanan baru dan {build} t oleh pembangunan); neto {year} t per tahun pada tahun operasi pertama.",

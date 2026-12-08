@@ -813,6 +813,22 @@ export const economicsEs = {
   "apr.bd.carbonCar": "Clima: gases de efecto invernadero de los vehículos-km ahorrados",
   "apr.bd.carbonService": "Clima: emisiones de la electricidad y el combustible del nuevo servicio",
   "apr.bd.carbonBuild": "Clima: emisiones de la construcción de la línea",
+  "apr.item.health": "Salud por caminar",
+  "apr.bd.health":
+    "Salud: los usuarios que antes conducían caminan hacia las paradas y desde ellas (OMS HEAT)",
+  "apr.bd.healthOff": "Salud por caminar: no se cuenta (preferencias del proyecto)",
+  "apr.col.health": "Salud",
+  "apr.bd.fuelTax": "Impuesto sobre el combustible perdido en los vehículo-km de coche ahorrados",
+  "apr.bd.fuelTaxNote":
+    "Una transferencia, fuera del VANE: un coste para el presupuesto público en la razón al coste neto para el Estado. 0 hasta que introduzca el impuesto sobre el combustible.",
+  "apr.note.noWalk":
+    "Esta ejecución de la demanda es anterior a que la evaluación contara la caminata a las paradas, por lo que el beneficio de salud está vacío. Vuelva a ejecutar el modelo de demanda para contarlo.",
+  "apr.group.health": "Salud por caminar e impuesto sobre el combustible perdido",
+  "apr.choice.health.0": "No se cuenta",
+  "apr.choice.health.1": "Se cuenta",
+  "apr.perLitreUnit": "{currency} por litro",
+  "apr.healthOff": "no se usa: el beneficio de salud no se cuenta",
+  "apr.mortalityFactor": "× {factor} por la mortalidad adulta del país frente a la del Reino Unido",
   "apr.col.carbon": "Clima, neto",
   "apr.carbon.tonnes":
     "Gases de efecto invernadero en el período: {net} t CO2e ahorradas, netas ({car} t por los vehículos-km ahorrados, menos {service} t emitidas por el nuevo servicio y {build} t por la construcción); {year} t al año netas en el primer año de operación.",

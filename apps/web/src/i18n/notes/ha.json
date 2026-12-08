@@ -345,7 +345,9 @@
     "7cec7f07": "kuɗin gini: sayen ƙasa da kadarori",
     "812b3bb1": "Sakamako: tafiye-tafiyen da sufurin jama'a ke yi wa mummunan sabis",
     "cdd1449a": "shawarwarin hanyoyi",
-    "292f4b43": "kwaikwayon hanya: mashigai masu fifiko"
+    "292f4b43": "kwaikwayon hanya: mashigai masu fifiko",
+    "645d7843": "kimantawa: fa'idar lafiya",
+    "02807b7f": "kimantawa: harajin mai da aka rasa"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1242,6 +1244,14 @@
     "b46f880e": "Kowace mota tana tsayawa ta wuce bi da bi: jinkirin HCM a tsayawa daga kowane bangare har zuwa 10 s a matakin sabis A; mahadai masu cunkoso suna jira fiye.",
     "766a8e86": "Direba yana rage gudu don ganin ko wani zai taka mashigar; mutanen da ke kanta da gaske ana ƙidaya su daban (street.zebra_person_hold_s).",
     "5c70a370": "Tsallaka layi ɗaya ko biyu, kusan 7 m, a kusan 1.2 m/s yana ɗaukar kusan 6 s. Idan mutane suna zuwa ba tare da tsari ba, bas tana samun mashigar a rike a kason mutane × tsawo / 3600 na lokaci sannan tana jira rabin tsawo a matsakaici; mutane a awa su ne road.crossing_pedestrians_per_hour ko adadin mahadar kanta.",
-    "1eb3202f": "Jadawalin layukan hanya suna ƙidaya jira a kowace mahada mai fitila daban (street.junction_wait_signals_s), don haka ana cire wannan kason na street.mixed_traffic_delay_share daga jinkirin cunkosonsu, kuma ba a ƙidaya fitilu sau biyu. TCQSM yana danganta babban ɓangare na jinkirin bas a cunkoso gauraye da fitilu; 40 % ƙimar tsari ce."
+    "1eb3202f": "Jadawalin layukan hanya suna ƙidaya jira a kowace mahada mai fitila daban (street.junction_wait_signals_s), don haka ana cire wannan kason na street.mixed_traffic_delay_share daga jinkirin cunkosonsu, kuma ba a ƙidaya fitilu sau biyu. TCQSM yana danganta babban ɓangare na jinkirin bas a cunkoso gauraye da fitilu; 40 % ƙimar tsari ce.",
+    "0a61b81b": "Fasinjojin da ke tuƙa mota a da yanzu suna tafiya a ƙafa zuwa tashoshinsu da dawowa; tafiya a ƙafa akai-akai tana rage haɗarin mutuwa da wuri. Sashen TAG A4.1 (sashe na 3) da hanyar WHO HEAT suna ƙirga wannan a matsayin fa'idar ayyukan sufuri. Zaɓinku ne — yana tsayawa a cikin gudanarwar Monte Carlo.",
+    "708c1f24": "HEAT tana ɗaukar sakamakon tafiya a ƙafa daga nazarin Kelly da abokansa (2014): minti 168 na tafiya a ƙafa a mako suna rage haɗarin mutuwa daga kowane dalili da 11 % (haɗarin dangi 0.89, tazarar amincewa ta 95 % daga 0.83 zuwa 0.96), kuma raguwar tana ƙaruwa daidai da mintuna. TAG A4.1 (3.2.11) tana amfani da wannan binciken. Lambobin kamar yadda ake yawan ambato su ne; ba a sami damar karanta takardar ba.",
+    "ddd643fd": "TAG A4.1 (3.2.11) tana iyakance fa'idar tafiya a ƙafa a haɗarin dangi na 0.70, bisa HEAT, domin dogon tafiya kada ta wuce abin da shaida ke goyon baya. Ana amfani da ita ga matsakaicin mai tafiya a ƙafa.",
+    "2c00f19c": "Tebur na 3.4 na TAG A4.1 yana ba da yawan mace-macen Ingila bisa shekaru da jinsi (GBD 2015), tebur na 3.1 kuma yana nuna waɗanda ke tafiya a ƙafa. Auna yawan masu shekara 20 zuwa 80 da waɗannan tafiye-tafiye, da ƙirga tafiye-tafiyen waɗanda ke ƙasa da 20 da sama da 80 ba tare da fa'ida ba (HEAT tana ƙirga tafiyar manya masu shekara 20 zuwa 74), yana ba da mutuwa 0.0033 a shekara ga kowane mai tafiya a ƙafa. Kimantawa tana daidaita shi da mace-macen manya a ƙasar (Bankin Duniya, yiwuwar mutuwa tsakanin shekara 15 da 60) idan aka kwatanta da Birtaniya. Ƙasa da sama: fasinjoji ƙanana ko manya.",
+    "78762836": "TAG A4.1 (3.2.7) tana ɗauka cewa 90 % na tafiye-tafiye a ƙafa wani ɓangare ne na zuwa da dawowa, don haka mutane 45 + 10 = 55 ne ke yin tafiye-tafiye 100, kowanne 1.82. Ƙarancin tafiye-tafiye ga kowane mutum yana raba tafiya ɗaya ga mutane da yawa, kowanne nesa da iyaka.",
+    "ea59db24": "Littafin jagora na kuɗaɗen waje na sufuri (2019, ƙari A) yana amfani da darajar OECD (2012) ga EU27: US$ miliyan 3.6 a farashin 2005, tsakanin miliyan 1.8 zuwa 5.4, wanda HEAT ma ke amfani da shi. An ɗaga shi zuwa 2023 da ma'aunin rage farashin GDP na Amurka (116.1 ÷ 77.4). Kimantawa tana canja shi zuwa ƙasar aikin da sassaucin samun kuɗi na kuɗin haɗari; darajar ku ta kanku tana maye gurbin duka biyun.",
+    "fb0130d6": "Babu wata buɗaɗɗiyar majiya da ke ba da harajin mai na kowace ƙasa, don haka 0 ne har sai kun shigar da harajin ƙasarku kan kowace lita. Canja wuri ne, ba asara ba ga al'umma: ba ya canza ENPV, kuma ana ƙirga shi a matsayin kuɗi ga kasafin gwamnati a cikin rabon fa'idoji da jimillar kuɗin gwamnati.",
+    "3b9e5ce2": "Matsakaiciyar mota tana fitar da kg 0.167 na CO2e a kowace kilomita daga bututun hayaƙi (DESNZ 2024), lita ɗaya ta fetur ko dizal kuma kusan kg 2.1 zuwa 2.5, don haka kusan lita 0.07 a kowace kilomita. Tsofaffin motoci da tituna masu cunkoso suna ƙona fiye da haka."
   }
 }

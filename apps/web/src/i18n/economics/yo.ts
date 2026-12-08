@@ -787,6 +787,21 @@ export const economicsYo = {
   "apr.bd.carbonCar": "Ojú ọjọ́: gáàsì ilé-ewéko ti ọkọ̀-km tí a fi pamọ́",
   "apr.bd.carbonService": "Ojú ọjọ́: èéfín iná mànàmáná àti epo iṣẹ́ tuntun",
   "apr.bd.carbonBuild": "Ojú ọjọ́: èéfín kíkọ́ ọ̀nà náà",
+  "apr.item.health": "Ìlera láti inú rírìn",
+  "apr.bd.health": "Ìlera: àwọn arìnrìn-àjò tí wọ́n ń wa ọkọ̀ tẹ́lẹ̀ ń rìn lọ sí ibùdókọ̀ àti padà (WHO HEAT)",
+  "apr.bd.healthOff": "Ìlera láti inú rírìn: a kò kà á (àwọn ààyò iṣẹ́ akanṣe)",
+  "apr.col.health": "Ìlera",
+  "apr.bd.fuelTax": "Owó-orí epo tí ó sọnù lórí kìlómítà ọkọ̀ tí a fipamọ́",
+  "apr.bd.fuelTaxNote":
+    "Ìyípadà owó ni, kò sí nínú ENPV: iye owó fún ìnáwó ìjọba nínú ìpín sí iye owó àpapọ̀ ìjọba. 0 títí tí ẹ ó fi tẹ owó-orí epo sí.",
+  "apr.note.noWalk":
+    "Ìṣiṣẹ́ ìbéèrè yìí ni a ṣe kí ìgbéléwọ̀n tó bẹ̀rẹ̀ sí í ka rírìn lọ sí ibùdókọ̀, nítorí náà àǹfààní ìlera ṣófo. Ẹ tún ṣiṣẹ́ àwòṣe ìbéèrè láti kà á.",
+  "apr.group.health": "Ìlera láti inú rírìn àti owó-orí epo tí ó sọnù",
+  "apr.choice.health.0": "A kò kà á",
+  "apr.choice.health.1": "A kà á",
+  "apr.perLitreUnit": "{currency} fún lítà kan",
+  "apr.healthOff": "a kò lò ó: a kò ka àǹfààní ìlera",
+  "apr.mortalityFactor": "× {factor} fún ikú àwọn àgbàlagbà orílẹ̀-èdè ní ìfiwéra pẹ̀lú ti United Kingdom",
   "apr.col.carbon": "Ojú ọjọ́, àpapọ̀",
   "apr.carbon.tonnes":
     "Gáàsì ilé-ewéko ní àsìkò náà: t {net} CO2e tí a fi pamọ́, àpapọ̀ ({car} t láti ọkọ̀-km tí a fi pamọ́, yọ {service} t tí iṣẹ́ tuntun ń tú jáde àti {build} t láti ìkọ́lé kúrò); {year} t àpapọ̀ ní ọdún àkọ́kọ́ iṣẹ́.",

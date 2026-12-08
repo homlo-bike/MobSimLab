@@ -701,7 +701,15 @@
     "street.junction_wait_all_way_stop_s": "Jiran da ake tsammani na bas a mahadar tsayawa daga kowane bangare",
     "street.junction_wait_zebra_s": "Lokacin da bas ke rasawa yayin rage gudu don mashigar zebra inda masu tafiya a ƙafa ke da fifiko",
     "street.zebra_person_hold_s": "Tsawon lokacin da mutum ɗaya a kan mashigar zebra ke riƙe bas",
-    "street.mixed_traffic_signal_share": "Kason jinkiri a cunkoson babban titi da ke zama jira a fitilu"
+    "street.mixed_traffic_signal_share": "Kason jinkiri a cunkoson babban titi da ke zama jira a fitilu",
+    "appraisal.health.count": "Fa'idar lafiya ta tafiya a ƙafa zuwa sufurin jama'a: 1 an ƙirga, 0 ba a ƙirga ba",
+    "appraisal.health.rr_walk": "Haɗarin dangi na mutuwa daga kowane dalili da minti 168 na tafiya a ƙafa a mako (HEAT)",
+    "appraisal.health.rr_cap": "Mafi ƙarancin haɗarin dangi da tafiya a ƙafa za ta iya kawowa (iyakar fa'idar lafiya)",
+    "appraisal.health.mortality": "Mutuwa a shekara ga kowane mai tafiya a ƙafa kafin aikin (duk dalilai, duk shekaru; yara da masu shekara sama da 80 su ne 0)",
+    "appraisal.health.trips_per_walker": "Tafiye-tafiye a rana ga kowane mai tafiya a ƙafa (biyu don zuwa da dawowa)",
+    "appraisal.health.vsl": "Darajar rayuwa ta ƙididdiga a EU, don fa'idar lafiya",
+    "appraisal.fuel_tax.duty": "Harajin mai kan kowace lita da gwamnati ke rasawa idan tafiye-tafiyen mota suka sauya (0: ba a ƙirga ba)",
+    "appraisal.fuel_tax.litres_per_km": "Man da mota ke ƙonawa a kowace kilomita, don harajin da aka rasa"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",
@@ -786,6 +794,12 @@
     "boardings per route-km a day": "hawa a kowane km ta hanya a rana",
     "boardings per vehicle a day": "hawa a kowane abin hawa mai aiki a rana",
     "trips/bus-hour": "tafiye-tafiye/awa-bas",
-    "people/h": "mutane/awa"
+    "people/h": "mutane/awa",
+    "relative risk": "haɗarin dangi",
+    "deaths per person a year": "mutuwa ga kowane mutum a shekara",
+    "trips a day": "tafiye-tafiye a rana",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ kan kowace lita (2023, PPP)",
+    "litres per car-km": "lita kan kowace kilomitar mota"
   }
 }

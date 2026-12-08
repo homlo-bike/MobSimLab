@@ -345,7 +345,9 @@
     "7cec7f07": "coût de construction : acquisition de terrains et de biens",
     "812b3bb1": "Résultats : déplacements mal desservis par les transports publics",
     "cdd1449a": "propositions de lignes",
-    "292f4b43": "simulation routière : passages prioritaires"
+    "292f4b43": "simulation routière : passages prioritaires",
+    "645d7843": "évaluation : bénéfice santé",
+    "02807b7f": "évaluation : taxe sur les carburants perdue"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1242,6 +1244,14 @@
     "b46f880e": "Chaque véhicule s’arrête et passe à son tour : le retard HCM aux stops toutes directions va jusqu’à 10 s au niveau de service A ; les carrefours chargés attendent plus.",
     "766a8e86": "Un conducteur ralentit pour voir si quelqu’un va s’engager sur le passage ; les personnes réellement dessus sont comptées à part (street.zebra_person_hold_s).",
     "5c70a370": "Traverser une ou deux voies, environ 7 m, à environ 1,2 m/s prend environ 6 s. Avec des arrivées aléatoires, un bus trouve le passage occupé une part personnes × durée / 3600 du temps et attend alors en moyenne une demi-durée ; les personnes par heure sont road.crossing_pedestrians_per_hour ou le nombre propre du carrefour.",
-    "1eb3202f": "Les horaires des lignes routières comptent à part l’attente à chaque carrefour à feux (street.junction_wait_signals_s) ; cette part de street.mixed_traffic_delay_share est donc retirée de leur retard dans la circulation et les feux ne sont pas comptés deux fois. Le TCQSM attribue une grande partie du retard des bus en circulation mixte aux feux ; 40 % est une valeur de planification."
+    "1eb3202f": "Les horaires des lignes routières comptent à part l’attente à chaque carrefour à feux (street.junction_wait_signals_s) ; cette part de street.mixed_traffic_delay_share est donc retirée de leur retard dans la circulation et les feux ne sont pas comptés deux fois. Le TCQSM attribue une grande partie du retard des bus en circulation mixte aux feux ; 40 % est une valeur de planification.",
+    "0a61b81b": "Les usagers qui conduisaient vont à pied vers leurs arrêts et en reviennent ; la marche régulière réduit le risque de décès prématuré. L'unité TAG A4.1 (section 3) et la méthode HEAT de l'OMS comptent cela comme un bénéfice des projets de transport. Votre choix — fixe dans le tirage Monte-Carlo.",
+    "708c1f24": "HEAT reprend le résultat de la méta-analyse de Kelly et al. (2014) pour la marche : 168 minutes de marche par semaine réduisent le risque de décès toutes causes de 11 % (risque relatif 0,89, intervalle de confiance à 95 % de 0,83 à 0,96), et la réduction croît en proportion des minutes. TAG A4.1 (3.2.11) utilise la même étude. Les chiffres sont ceux largement cités ; l'article n'a pas pu être consulté.",
+    "ddd643fd": "TAG A4.1 (3.2.11) plafonne le bénéfice de la marche à un risque relatif de 0,70, comme HEAT, pour qu'une longue marche ne compte pas au-delà de ce que les données justifient. Appliqué au marcheur moyen.",
+    "2c00f19c": "Le tableau 3.4 de TAG A4.1 donne les taux de décès de l'Angleterre par âge et sexe (GBD 2015) et le tableau 3.1 qui fait les trajets à pied. Pondérer les taux des 20 à 80 ans par ces trajets, et compter sans bénéfice les trajets des moins de 20 ans et des plus de 80 ans (HEAT compte la marche des adultes de 20 à 74 ans), donne 0,0033 décès par an par marcheur. L'évaluation l'ajuste selon la mortalité adulte du pays (Banque mondiale, probabilité de décès entre 15 et 60 ans) par rapport à celle du Royaume-Uni. Bas et haut : des usagers plus jeunes ou plus âgés.",
+    "78762836": "TAG A4.1 (3.2.7) suppose que 90 % des trajets à pied font partie d'un aller-retour : 100 trajets sont faits par 45 + 10 = 55 personnes, soit 1,82 trajet chacune. Moins de trajets par personne répartissent la même marche sur plus de personnes, chacune plus loin du plafond.",
+    "ea59db24": "Le Manuel des coûts externes des transports (2019, annexe A) utilise la valeur de l'OCDE (2012) pour l'UE27 : 3,6 millions US$ aux prix de 2005, fourchette de 1,8 à 5,4 millions, que HEAT utilise aussi. Portée à 2023 avec le déflateur du PIB américain (116,1 ÷ 77,4). L'évaluation la transfère au pays du projet avec l'élasticité-revenu du coût des accidents ; une valeur à vous remplace les deux.",
+    "fb0130d6": "Aucune source ouverte ne donne la taxe sur les carburants de chaque pays ; elle vaut donc 0 tant que vous n'entrez pas celle de votre pays par litre. C'est un transfert, pas une perte pour la société : elle ne change pas la VANE et compte comme un coût pour le budget public dans le ratio des bénéfices au coût net pour l'État.",
+    "3b9e5ce2": "Une voiture moyenne émet 0,167 kg CO2e par km à l'échappement (DESNZ 2024) et un litre d'essence ou de gazole environ 2,1 à 2,5 kg, soit environ 0,07 litre par km. Les voitures plus anciennes et les rues encombrées consomment davantage."
   }
 }

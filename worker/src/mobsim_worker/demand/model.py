@@ -247,6 +247,7 @@ class DemandModel:
             transit_bike_available=None if tb is None else tb.available,
             shared_walk_min=None if self.shared is None else self.shared[0],
             shared_available=None if self.shared is None else self.shared[1],
+            transit_walk_min=ts.walk_min,
         )
 
     def _assign(self, g: transit.TransitGraph, bike: transit.TransitGraph | None, pr: PeriodResult) -> Any:
@@ -486,6 +487,9 @@ class DemandModel:
             "transit_trips": round(sum(day(p, "transit_trips") for p in PURPOSES), 1),
             "transit_person_km": round(sum(day(p, "transit_km") for p in PURPOSES), 1),
             "transit_hours": round(hours, 1),
+            # Minutes walked to, between and from the stops: by every rider and by those who would drive.
+            "transit_walk_minutes": round(sum(day(p, "transit_walk_min") for p in PURPOSES), 1),
+            "car_switch_walk_minutes": round(sum(day(p, "car_walk_min") for p in PURPOSES), 1),
             "value_of_time_per_hour": round(sum(day(p, "transit_money") for p in PURPOSES) / hours, 4)
             if hours > 0
             else 0.0,

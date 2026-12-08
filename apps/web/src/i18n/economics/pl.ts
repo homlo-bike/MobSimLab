@@ -817,6 +817,22 @@ export const economicsPl = {
   "apr.bd.carbonCar": "Klimat: gazy cieplarniane zaoszczędzonych pojazdokilometrów",
   "apr.bd.carbonService": "Klimat: emisje z energii elektrycznej i paliwa nowej usługi",
   "apr.bd.carbonBuild": "Klimat: emisje z budowy linii",
+  "apr.item.health": "Zdrowie dzięki chodzeniu",
+  "apr.bd.health":
+    "Zdrowie: pasażerowie, którzy wcześniej jeździli autem, chodzą pieszo do przystanków i z nich (WHO HEAT)",
+  "apr.bd.healthOff": "Zdrowie dzięki chodzeniu: pominięte (preferencje projektu)",
+  "apr.col.health": "Zdrowie",
+  "apr.bd.fuelTax": "Utracona akcyza paliwowa od zaoszczędzonych samochodokilometrów",
+  "apr.bd.fuelTaxNote":
+    "Transfer, poza ENPV: koszt dla budżetu publicznego we wskaźniku do kosztu netto dla państwa. 0, dopóki nie wpiszesz akcyzy paliwowej.",
+  "apr.note.noWalk":
+    "Ten przebieg modelu popytu powstał, zanim ocena zaczęła liczyć dojścia do przystanków, więc korzyść zdrowotna jest pusta. Uruchom model popytu ponownie, aby ją policzyć.",
+  "apr.group.health": "Zdrowie dzięki chodzeniu i utracona akcyza paliwowa",
+  "apr.choice.health.0": "Pominięte",
+  "apr.choice.health.1": "Liczone",
+  "apr.perLitreUnit": "{currency} za litr",
+  "apr.healthOff": "nieużywane: korzyść zdrowotna jest pominięta",
+  "apr.mortalityFactor": "× {factor} za umieralność dorosłych w kraju względem Wielkiej Brytanii",
   "apr.col.carbon": "Klimat, netto",
   "apr.carbon.tonnes":
     "Gazy cieplarniane w okresie: {net} t CO2e zaoszczędzone netto ({car} t dzięki zaoszczędzonym pojazdokilometrom, minus {service} t emitowane przez nową usługę i {build} t przez budowę); {year} t rocznie netto w pierwszym roku eksploatacji.",

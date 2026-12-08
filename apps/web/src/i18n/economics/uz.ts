@@ -803,6 +803,22 @@ export const economicsUz = {
   "apr.bd.carbonCar": "Iqlim: tejalgan avtomobil-km issiqxona gazlari",
   "apr.bd.carbonService": "Iqlim: yangi xizmatning elektr va yoqilg‘i chiqindilari",
   "apr.bd.carbonBuild": "Iqlim: liniyani qurish chiqindilari",
+  "apr.item.health": "Piyoda yurishdan salomatlik",
+  "apr.bd.health":
+    "Salomatlik: avval mashina haydagan yo'lovchilar bekatlarga piyoda borib-kelishadi (JSST HEAT)",
+  "apr.bd.healthOff": "Piyoda yurishdan salomatlik: hisoblanmaydi (loyiha sozlamalari)",
+  "apr.col.health": "Salomatlik",
+  "apr.bd.fuelTax": "Tejalgan avtomobil-km uchun yo'qotilgan yoqilg'i aksizi",
+  "apr.bd.fuelTaxNote":
+    "Transfert, ENPV ga kirmaydi: davlatning sof xarajatiga nisbatda davlat byudjeti xarajati. Yoqilg'i aksizini kiritmaguningizcha 0.",
+  "apr.note.noWalk":
+    "Bu talab hisobi baholash bekatlargacha piyoda yurishni hisoblashdan oldin qilingan, shuning uchun salomatlik foydasi bo'sh. Uni hisoblash uchun talab modelini qayta ishga tushiring.",
+  "apr.group.health": "Piyoda yurishdan salomatlik va yo'qotilgan yoqilg'i aksizi",
+  "apr.choice.health.0": "Hisoblanmaydi",
+  "apr.choice.health.1": "Hisoblanadi",
+  "apr.perLitreUnit": "litriga {currency}",
+  "apr.healthOff": "ishlatilmaydi: salomatlik foydasi hisoblanmaydi",
+  "apr.mortalityFactor": "× {factor} mamlakatdagi kattalar o'limi Buyuk Britaniyanikiga nisbatan",
   "apr.col.carbon": "Iqlim, sof",
   "apr.carbon.tonnes":
     "Davr davomidagi issiqxona gazlari: sof {net} t CO2e tejaldi (tejalgan avtomobil-km hisobiga {car} t, yangi xizmat chiqargan {service} t va qurilishning {build} t ayirilgan); foydalanishning birinchi yilida sof {year} t.",
