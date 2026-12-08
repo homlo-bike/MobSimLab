@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
+import { gunzipSync } from "node:zlib";
 import {
   BadRequestException,
   Inject,
@@ -22,6 +23,7 @@ import { PluginsService } from "../plugins/plugins.service";
 import { StreetNetworkService } from "../street-network/street-network.service";
 import { wasmDir } from "../agents/wasm";
 import { RunsService } from "./runs.service";
+import { ProjectResultsService } from "../projects/results";
 
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
@@ -280,6 +282,32 @@ export interface FareTablesBuilt {
   notes: string[];
 }
 
+/** Drawing kinds the appraisal reads (with the fare revenue table's own). */
+const APPRAISAL_DOCS = [...FARE_DOCS, "appraisal", "scenarios"] as const;
+
+/** Largest saved archive of system tests read for the appraisal, bytes of JSON. */
+const MAX_ARCHIVE_TEXT = 64 * 1024 * 1024;
+
+/** What the appraisal works out (apps/web/src/server/projectRuns.ts `AppraisalTablesBuilt`). */
+export interface AppraisalTablesBuilt {
+  currency: string | null;
+  rows: Record<string, unknown>[] | null;
+  years: Record<string, unknown>[] | null;
+  tornado: Record<string, unknown>[] | null;
+  switching: Record<string, unknown>[] | null;
+  tests: Record<string, unknown>[] | null;
+  draws: number | null;
+  mca: Record<string, unknown> | null;
+  whoGains: Record<string, unknown> | null;
+  affordability: Record<string, unknown> | null;
+  confidence: Record<string, unknown> | null;
+  units: Record<string, unknown> | null;
+  previousModes: Record<string, unknown>[] | null;
+  base: string | null;
+  uncosted: string[];
+  notes: string[];
+}
+
 /** What a calendar run asks for (apps/web/src/server/projectRuns.ts `CalendarRunAsk`). */
 export interface CalendarRunAsk {
   mode: "years" | "date" | "days";
@@ -328,6 +356,7 @@ export class ProjectRunsService {
     @Optional() private readonly terrain?: TerrainService,
     @Optional() private readonly facts?: AreaFactsService,
     @Optional() @Inject(DATABASE) private readonly db?: Database,
+    @Optional() private readonly results?: ProjectResultsService,
   ) {}
 
   /** Purpose: a figure kept with the project as the page's route keeps it (live without the cache). */
@@ -579,6 +608,48 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the fare revenue table could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /** Purpose: the project's saved archive of system tests as JSON text, or null (none, or it cannot be read). */
+  private async testArchive(actor: ProjectActor, projectId: string): Promise<string | null> {
+    if (!this.results) return null;
+    try {
+      const got = await this.results.get(actor, projectId, "test-archive");
+      if (!got) return null;
+      return gunzipSync(got.body, { maxOutputLength: MAX_ARCHIVE_TEXT }).toString("utf8");
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's appraisal of the project, worked out as the page works it out from the project's
+   * saved data (as after Recalculate): the cost, benefit, fare and energy tables, the country's facts, the demand
+   * run the project picked, the appraisal settings, and the saved system tests for the base scenario.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the appraisal failed; 503 when the bundle is missing.
+   */
+  async appraisalTables(actor: ProjectActor, projectId: string): Promise<AppraisalTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(APPRAISAL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand, archive] = await Promise.all([
+      this.areaCountry(projectId),
+      this.pickedDemandRun(actor, projectId, docs.demand),
+      this.testArchive(actor, projectId),
+    ]);
+    try {
+      return await buildInThread<AppraisalTablesBuilt>(
+        "appraisalTables",
+        [docs, plugins, areaCountry, demand, archive],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the appraisal could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }

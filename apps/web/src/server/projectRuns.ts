@@ -48,7 +48,36 @@ import { dayEngineLines, type DayPublications, publishOptionsFrom } from "../fea
 import { DAY_TYPES, simulationYearsFrom } from "../workspace/calendar";
 import { climateFrom } from "../workspace/climate";
 import { networkPolylines, weightedClimates } from "../workspace/climateZones";
-import type { AppraisalFacts } from "../features/appraisal/inputs";
+import {
+  type AppraisalFacts,
+  appraisalLines,
+  countryFacts,
+  mcaLines,
+  uncostedLines,
+  withEnergyAndBuild,
+} from "../features/appraisal/inputs";
+import {
+  affordability,
+  type Appraisal,
+  type AppraisalDoc,
+  type AppraisalInput,
+  type AppraisalRow,
+  appraise,
+  type Affordability,
+  MCA_CORE,
+  mca,
+  type McaResult,
+  paramValue as appraisalParam,
+  previousModes,
+} from "../features/appraisal/model";
+import { EQUITY_ELASTICITY, whoGains, type WhoGains, zoneIncomes } from "../features/appraisal/equity";
+import { type Confidence, confidence, type ConfidenceOf } from "../features/appraisal/confidence";
+import { type Relatable, relatable } from "../features/appraisal/units";
+import { withBase } from "../features/appraisal/vsBase";
+import { GRID, libraryRange, ownValue as energyOwn } from "../features/energy/params";
+import { networkKey, type TestArchive } from "../features/capacity/testSummary";
+import { resultFromJson } from "../projects/results";
+import type { Scenario as SavedScenario } from "../features/tables/scenarioModel";
 import { energyInputs } from "../features/energy/EnergySection";
 import { loadWasmEnergy } from "../features/energy/engine";
 import { energyInTables } from "../features/energy/params";
@@ -179,6 +208,8 @@ export interface ProjectDocs {
   demand?: unknown;
   schematic?: unknown;
   fares?: unknown;
+  appraisal?: unknown;
+  scenarios?: unknown;
 }
 
 /** What a road run asks for, as the Simulator tab's form has it. */
@@ -875,6 +906,190 @@ export async function fareTables(
       zones: w.zones,
       estimate: w.estimate,
       notes: [...benefits.costs.notes, ...benefits.notes, ...w.notes],
+    };
+  });
+}
+
+/** One row of the appraisal as agents read it: the draws and the year-by-year flows left out. */
+export type AppraisalRowOut = Omit<AppraisalRow, "enpvDraws" | "timeline">;
+
+/** What the appraisal works out, as the Tables tab shows it. */
+export interface AppraisalTablesBuilt {
+  /** ISO 4217 code the amounts are in, or null for the country's unknown currency. */
+  currency: string | null;
+  /** ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total, with the medium case's parts; null without lines. */
+  rows: AppraisalRowOut[] | null;
+  /** All lines' medium case year by year. */
+  years: Appraisal["years"] | null;
+  tornado: Appraisal["tornado"] | null;
+  switching: Appraisal["switching"] | null;
+  /** The standard tests (other rates, costs up, benefits down, delays). */
+  tests: Appraisal["tests"] | null;
+  draws: number | null;
+  /** The multi-criteria analysis of the lines. */
+  mca: McaResult | null;
+  /** Who gains, by income band of the zones (needs the demand run's zones). */
+  whoGains: WhoGains | null;
+  affordability: Affordability | null;
+  confidence: Record<ConfidenceOf, Confidence | null> | null;
+  /** The total in units people relate to (per km, per trip, per resident, tonnes a year). */
+  units: Relatable | null;
+  /** The trips by the mode they were made with before. */
+  previousModes: ReturnType<typeof previousModes> | null;
+  /** Why crowding and reliability against the base scenario are not counted (null when they are). */
+  base: AppraisalInput["base"];
+  /** Lines with riders but no costs, left out of the totals' costs. */
+  uncosted: string[];
+  notes: string[];
+}
+
+/**
+ * Purpose: the Tables tab's appraisal of the project as the page works it out: the cost tables' estimate and
+ * prices, the benefit tables' estimate, the fare revenue table's input, the energy section's estimate, the
+ * country's facts (income, grid, consumption), the demand run the project picked, the GIS tab's regions, the
+ * appraisal settings, and crowding and reliability against the base scenario from the saved system tests.
+ * The GIS tab's last access-to-opportunities result is not saved with the project, so access by income band is
+ * left out (said in `notes`).
+ * Inputs: as `networkTables`, with the saved archive of system tests as the results route keeps it (JSON text,
+ * or null). Output: the appraisal. Throws when the engines were not loaded.
+ */
+export async function appraisalTables(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  demandRun: DemandRunIn | null,
+  archiveText: string | null,
+  api: CostApi & BenefitsApi,
+): Promise<AppraisalTablesBuilt> {
+  const network = await networkTables(docs, plugins, areaCountry, demandRun, api);
+  const { benefits } = network;
+  const { costs } = benefits;
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const notes = [...costs.notes, ...benefits.notes, ...network.notes];
+    const values = prefs?.values;
+    const fares = faresFrom(docs, benefits);
+    notes.push(...fares.notes);
+    const fareInput = fares.input && fares.input.lines.length ? fares.input : null;
+    const timetable = networkTimetable(docs, streetLinesOf(docs));
+    const demand = usedRidership(demandRun, timetable, prefs);
+    const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
+    const doc = (docs.appraisal ?? null) as AppraisalDoc | null;
+    let facts: AppraisalFacts | null = null;
+    if (costs.country)
+      try {
+        facts = await api.appraisal(costs.country);
+      } catch (e) {
+        notes.push(`the appraisal figures of ${costs.country} did not load (${errorText(e)})`);
+      }
+    let archive: TestArchive | null = null;
+    if (archiveText)
+      try {
+        archive = resultFromJson<TestArchive>(archiveText) ?? null;
+      } catch {
+        notes.push("the saved system tests could not be read: no comparison with the base scenario");
+      }
+    const streetDoc = (docs["street-lines"] ?? null) as StreetLinesDoc | null;
+    const scenarios = ((docs.scenarios as { scenarios?: SavedScenario[] } | null)?.scenarios ??
+      []) as SavedScenario[];
+    const { lines, reason } = withBase(
+      withEnergyAndBuild(
+        appraisalLines(costs.estimate, benefits.estimate, demand, values, fareInput?.own),
+        network.energy,
+        costs.estimate,
+      ),
+      {
+        base: doc?.base ?? null,
+        scenarios,
+        archive,
+        now: networkKey(docs.railway ?? null, streetDoc?.lines),
+        votHour: demand?.appraisal?.value_of_time_per_hour ?? null,
+      },
+    );
+    const country = countryFacts(
+      facts,
+      energyOwn(GRID, "*", values),
+      libraryRange(GRID, "bus")?.central ?? 0,
+    );
+    const input = {
+      lines,
+      fares: fareInput,
+      prefs: values,
+      perIntl: costs.perIntl,
+      perUsd: costs.perUsd,
+      income: costs.income,
+      country,
+    };
+    const uncosted = uncostedLines(lines).map((l) => l.name);
+    notes.push(
+      "access by income band is left out: the GIS tab's access result is not saved with the project",
+    );
+    if (demand?.appraisal && costs.currency && demand.appraisal.currency !== costs.currency)
+      notes.push(
+        `the demand run's money is in ${demand.appraisal.currency}, the tables' in ${costs.currency}`,
+      );
+    const empty = {
+      currency: costs.currency,
+      rows: null,
+      years: null,
+      tornado: null,
+      switching: null,
+      tests: null,
+      draws: null,
+      mca: null,
+      whoGains: null,
+      affordability: null,
+      confidence: null,
+      units: null,
+      previousModes: null,
+      base: reason,
+      uncosted,
+      notes,
+    };
+    if (!lines.length) {
+      notes.push("no line has riders and costs: nothing to appraise");
+      return empty;
+    }
+    const result = appraise(input);
+    notes.push(...result.notes.map((n) => tNow(n.key, n.vars)));
+    const total = result.rows.find((r) => r.id === "total");
+    const core = appraisalParam(MCA_CORE, "*", values)[1] >= 0.5;
+    const enpv = new Map(
+      result.rows
+        .filter((r) => r.scope === "line")
+        .map((r) => [r.id, core ? r.central.enpvCore : r.central.enpv]),
+    );
+    const gdp = benefits.estimate?.gdpPerCapita;
+    const elasticity = appraisalParam(EQUITY_ELASTICITY, "*", values)[1];
+    let units: Relatable | null = null;
+    if (total) {
+      const km = costs.estimate.lines.reduce((s, l) => s + Math.max(0, l.lengthKm), 0);
+      const sum = (i: number) => lines.reduce((s, l) => s + l.spending.civil[i]! + l.spending.systems[i]!, 0);
+      const trips = lines.reduce((s, l) => s + l.annual[1], 0);
+      const residents = demand?.zones ? demand.zones.reduce((s, z) => s + Math.max(0, z.people), 0) : null;
+      units = relatable(total.central, total.timeline, km, [sum(0), sum(1), sum(2)], trips, residents);
+    }
+    return {
+      ...empty,
+      rows: result.rows.map((r) => {
+        const o: Partial<AppraisalRow> = { ...r };
+        delete o.enpvDraws;
+        delete o.timeline;
+        return o as AppraisalRowOut;
+      }),
+      years: result.years,
+      tornado: result.tornado,
+      switching: result.switching,
+      tests: result.tests,
+      draws: result.draws,
+      mca: mca(mcaLines(lines, enpv, benefits.estimate), doc, values),
+      whoGains: demand?.zones
+        ? whoGains(zoneIncomes(demand.zones, regions, gdp), country.quintiles, elasticity)
+        : null,
+      affordability: affordability(input),
+      confidence: confidence(result, values, !!demand?.appraisal),
+      units,
+      previousModes: previousModes(input, lines),
     };
   });
 }
