@@ -14,6 +14,13 @@ import { initSync as initDepot, analyse_depot } from "../wasm/depot-layout/depot
 import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
 import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
 import { initSync as initEnergy } from "../wasm/energy/energy_wasm.js";
+import { demandTiles, MAX_DEMAND_TILES } from "../features/demand/api";
+import { estimateZones, lineCapacities, makeBundle, withStepFree } from "../features/demand/bundle";
+import { observedForRun } from "../features/demand/Calibration";
+import { centreTile, loadZoneData } from "../features/demand/load";
+import { demandValue, demandValues } from "../features/demand/params";
+import { activeZones, type DemandDoc, hexZones, linePoints } from "../features/demand/zones";
+import { partStepFree, schematicNetwork } from "../features/schematic/lines";
 import { buildDrawnNetwork, type DrawnNetwork, drawnProblem } from "../features/capacity/drawn";
 import { projectRunSettings } from "../features/capacity/projectSettings";
 import {
@@ -96,7 +103,7 @@ import { setProjectServiceDay } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
 import { passengerDwells } from "../features/road-sim/dwells";
 import { analysedDepots, buildScenario } from "../features/road-sim/scenario";
-import type { SavedStreetLine } from "../features/street-lines/saved";
+import type { SavedStreetLine, StreetLinesDoc } from "../features/street-lines/saved";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import { lineToolId } from "../kits/saved";
 import {
@@ -932,4 +939,128 @@ function switchesIn(topology: string): number {
   } catch {
     return 0;
   }
+}
+
+/** What the demand run's build gives back: the run as the Tables tab's Demand section starts it. */
+export interface DemandRunBuilt {
+  /** The model's input as the worker reads it (JSON text), its size, and the demand values. */
+  bundle: string;
+  values: Record<string, number>;
+  summary: { zones: number; stops: number; lines: number };
+  gbfsUrl?: string;
+  observed?: unknown;
+  /** Why the run cannot start, as the Demand section says it; null when it can. */
+  problem: string | null;
+  /** What the cost tables left out (the currency and country come from them). */
+  notes: string[];
+}
+
+/**
+ * Purpose: a demand run of the project as the Tables tab's Demand section starts it: the model area's zones (the
+ * automatic hexagons round the lines, or the planner's own), their people, jobs and students from WorldPop and
+ * OpenStreetMap buildings and places with the GIS tab's regions, the network's lines with their capacities and
+ * step-free stops, the country's figures in the project's currency, the GIS tab's street setups, the shared-bike
+ * feed and the observed figures to calibrate to.
+ * Inputs: as `costTables`. Output: the run's bundle, values and summary, or why it cannot start. Throws when the
+ * engines were not loaded.
+ */
+export async function demandRun(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  api: CostApi & BenefitsApi,
+): Promise<DemandRunBuilt> {
+  const costs = await costTables(docs, plugins, areaCountry, api);
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const values = prefs?.values;
+    const notes = [...costs.notes];
+    const railway = (docs.railway ?? null) as Network | null;
+    const streetLines = streetLinesOf(docs);
+    const doc = (docs.demand ?? null) as DemandDoc | null;
+    const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
+    const setups = (docs["street-setups"] ?? []) as StreetSetup[];
+    const timetable = networkTimetable(docs, streetLines);
+    const stopAccess = schematicNetwork(
+      railway,
+      (docs["street-lines"] ?? null) as StreetLinesDoc | null,
+    ).stations.flatMap((st) => st.parts.map((p) => ({ lonlat: p.lonlat, stepFree: partStepFree(p) })));
+    const auto = hexZones(
+      linePoints(timetable),
+      demandValue("demand.area_buffer_m", prefs),
+      demandValue("demand.zone_max_count", prefs),
+    );
+    const zones = activeZones(doc, auto.zones);
+    const transit = withStepFree(
+      transitOf(timetable, prefs, lineCapacities(railway, streetLines, values)),
+      stopAccess,
+    );
+    const empty = (problem: string): DemandRunBuilt => ({
+      bundle: "",
+      values: {},
+      summary: { zones: 0, stops: 0, lines: 0 },
+      problem,
+      notes,
+    });
+    if (!transit.lines.length) return empty(tNow("dem.block.noLines"));
+    if (!zones.length) return empty(tNow("dem.block.noZones"));
+
+    // The country's figures in the project's currency, as the Demand section reads them.
+    let ind: BenefitIndicators | null = null;
+    let indError: string | null = null;
+    if (costs.country)
+      try {
+        ind = await api.indicators(costs.country);
+      } catch (e) {
+        indError = errorText(e);
+      }
+    const country = countryFigures(ind, costs.rate);
+    const gdp = country.gdpPerCapita;
+    if (!gdp || !costs.currency)
+      return empty(indError ? tNow("dem.block.noWorldBank", { error: indError }) : tNow("dem.block.waiting"));
+    const economy = {
+      currency: costs.currency,
+      gdp_per_capita: gdp,
+      ppp_per_usd: (costs.prices.ppp ?? 1) * costs.rate,
+    };
+
+    // The zones' people, jobs and students; zones where nobody lives stop the run as on the page.
+    const d = await loadZoneData(api, zones);
+    const est = estimateZones({
+      zones,
+      worldpop: d.worldpop,
+      buildings: d.buildings,
+      places: d.places,
+      covered: (z) => d.loaded.has(centreTile(z)),
+      country,
+      regions,
+      prefs,
+    });
+    const nobody = est.zones.filter((z) => !(z.population > 0)).length;
+    const incomplete = d.failed > 0 || d.popReasons.length > 0;
+    if (est.zones.length && nobody && (nobody === est.zones.length || incomplete))
+      return empty(
+        [
+          tNow("dem.note.noPeople", { count: nobody }),
+          ...d.popReasons.map((r) => `WorldPop: ${r}`),
+          d.failed ? tNow("dem.data.failed", { count: d.failed }) : null,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
+    const { bundle, summary } = makeBundle(est.zones, transit, economy, setups);
+    const tiles = demandTiles(bundle.zones.map((z) => z.centroid));
+    if (tiles.length > MAX_DEMAND_TILES)
+      return empty(tNow("dem.tooLarge", { tiles: tiles.length, max: MAX_DEMAND_TILES }));
+    const observed = observedForRun(doc?.observed);
+    return {
+      bundle: JSON.stringify(bundle),
+      values: demandValues(prefs),
+      summary,
+      ...(doc?.gbfsUrl ? { gbfsUrl: doc.gbfsUrl } : {}),
+      ...(observed ? { observed } : {}),
+      problem: null,
+      notes,
+    };
+  });
 }

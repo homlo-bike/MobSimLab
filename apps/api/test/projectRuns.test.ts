@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { buildInThread, projectRunsBuilt } from "../src/simulation/project-runs";
 import { calendarParams, calendarPlan } from "../src/simulation/calendar";
 import { roadScenario, roadParams } from "../src/simulation/road";
+import { demandBody } from "../src/simulation/runs.controller";
 /** Purpose: the files of a .mslab project (a zip), by name. */
 function unzip(file: string): Map<string, Buffer> {
   const b = readFileSync(file);
@@ -280,6 +281,48 @@ describe.skipIf(!projectRunsBuilt())(
         data([]),
       );
       expect(many.problem).toContain("at most 366 dates");
+    }, 300_000);
+  },
+);
+
+type Demand = {
+  bundle: string;
+  values: Record<string, number>;
+  summary: { zones: number; stops: number; lines: number };
+  problem: string | null;
+};
+
+describe.skipIf(!projectRunsBuilt())(
+  "a project's demand run built on the server, as the Demand section builds it",
+  () => {
+    const indicators = { gdpPerCapita: { value: 1000, year: 2022 } };
+    const data = (calls: string[]) => async (name: string, args: unknown[]) =>
+      name === "indicators" ? (calls.push(name), indicators) : benefitData(calls)(name, args);
+
+    it("gives the zones with their people and the network's lines, valid for the runs route", async () => {
+      const calls: string[] = [];
+      const r = await buildInThread<Demand>("demandRun", [exampleDocs(), [], null], data(calls));
+      expect(r.problem).toBeNull();
+      expect(r.summary.zones).toBeGreaterThan(0);
+      expect(r.summary.lines).toBeGreaterThan(0);
+      const bundle = JSON.parse(r.bundle) as { zones: unknown[]; economy: { currency: string } };
+      expect(bundle.zones.length).toBe(r.summary.zones);
+      expect(bundle.economy.currency).toBe("SYP");
+      expect(
+        demandBody.safeParse({ kind: "demand", bundle: r.bundle, values: r.values, summary: r.summary })
+          .success,
+      ).toBe(true);
+      expect(calls).toContain("population");
+    }, 300_000);
+
+    it("is refused as on the page without the country's figures", async () => {
+      const r = await buildInThread<Demand>(
+        "demandRun",
+        [exampleDocs(), [], null],
+        async (name: string, args: unknown[]) =>
+          name === "indicators" ? Promise.reject(new Error("World Bank down")) : benefitData([])(name, args),
+      );
+      expect(r.problem).toContain("World Bank down");
     }, 300_000);
   },
 );

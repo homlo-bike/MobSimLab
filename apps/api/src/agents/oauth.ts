@@ -15,7 +15,7 @@ export const SCOPES = {
   "analysis:run": "Run analyses: stop spacing, walk coverage, catchments, journeys and benchmarks",
   "scenario:write": "Create agent scenarios and change them (never the base network, sharing or users)",
   "simulation:run":
-    "Read your projects' saved simulation runs, and start, stop and rerun rail capacity runs, settings sweeps, road runs and calendar runs where you are an Owner or Editor",
+    "Read your projects' saved simulation runs, and start, stop and rerun rail capacity runs, settings sweeps, road, calendar and demand runs where you are an Owner or Editor",
 } as const;
 export type Scope = keyof typeof SCOPES;
 export const SCOPE_IDS = Object.keys(SCOPES) as Scope[];
