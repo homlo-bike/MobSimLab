@@ -25,8 +25,8 @@ import { RunsService } from "./runs.service";
 
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
- * (MCP `start_road_run`, `get_cost_tables`): the code is the web app's own (apps/web/src/server/projectRuns.ts),
- * bundled for Node with the depot layout and rail design engines into `<wasm dir>/project-runs` by
+ * (MCP `start_road_run`, `get_cost_tables`, `get_benefit_tables`): the code is the web app's own (apps/web/src/server/projectRuns.ts),
+ * bundled for Node with the depot layout, rail design and journey planner engines into `<wasm dir>/project-runs` by
  * `vite build -c vite.runs.config.ts`. Each build runs in a worker thread
  * of its own, so the seconds a large network takes do not hold other requests. The data the page asks the API
  * for over HTTP (country figures, population, the buildings and places of a tile, terrain heights) the thread asks
@@ -37,6 +37,7 @@ import { RunsService } from "./runs.service";
 const BUNDLE = "project-runs.mjs";
 const DEPOT = "depot_layout_wasm_bg.wasm";
 const RAIL = "rail_design_wasm_bg.wasm";
+const PLANNER = "journey_planner_wasm_bg.wasm";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
@@ -108,7 +109,7 @@ const api = {
 (async () => {
   try {
     const m = await import(workerData.bundle);
-    m.initEngines(readFileSync(workerData.depot), readFileSync(workerData.rail));
+    m.initEngines(readFileSync(workerData.depot), readFileSync(workerData.rail), readFileSync(workerData.planner));
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
   } catch (e) {
@@ -124,7 +125,7 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL].every((f) => existsSync(join(projectRunsDir(), f)));
+  return [BUNDLE, DEPOT, RAIL, PLANNER].every((f) => existsSync(join(projectRunsDir(), f)));
 }
 
 /**
@@ -145,6 +146,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       bundle: pathToFileURL(bundle).href,
       depot: join(dir, DEPOT),
       rail: join(dir, RAIL),
+      planner: join(dir, PLANNER),
       fn,
       args,
     },
@@ -220,6 +222,29 @@ export interface CostTablesBuilt {
   prices: Record<string, unknown>;
   perIntl: number;
   perUsd: number;
+  notes: string[];
+}
+
+/** Drawing kinds the benefit tables read (with the cost tables' own). */
+const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as const;
+
+/** What the benefit tables work out (apps/web/src/server/projectRuns.ts `BenefitTablesBuilt`). */
+export interface BenefitTablesBuilt {
+  estimate: {
+    rows: {
+      id: string;
+      scope: string;
+      name: string;
+      mode: string | null;
+      values: Record<string, number[]>;
+    }[];
+    draws: number;
+    stations: Record<string, Record<string, number>>;
+    gdpPerCapita?: number | null;
+  } | null;
+  riders: Record<string, [number, number, number]> | null;
+  demandRidership: boolean;
+  costs: CostTablesBuilt;
   notes: string[];
 }
 
@@ -333,16 +358,7 @@ export class ProjectRunsService {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(ROAD_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
-    const ridershipRun = (docs.demand as { ridershipRun?: string | null } | null)?.ridershipRun ?? null;
-    let demand: { id: string; finishedAt: string | null; status: string; result: unknown } | null = null;
-    if (ridershipRun)
-      try {
-        const r = await this.runs.get(actor, projectId, ridershipRun);
-        demand = { id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result };
-      } catch {
-        // A demand run deleted since it was picked: the page leaves it out too.
-        demand = null;
-      }
+    const demand = await this.pickedDemandRun(actor, projectId, docs.demand);
     try {
       return await buildInThread<RoadRunBuilt>("roadRun", [docs, plugins, demand, ask], this.data(projectId));
     } catch (e) {
@@ -388,6 +404,53 @@ export class ProjectRunsService {
       return c?.main?.iso2 ?? null;
     } catch {
       return null;
+    }
+  }
+
+  /** Purpose: the demand run the project picked for ridership (Demand section), or null (none, or deleted since). */
+  private async pickedDemandRun(
+    actor: ProjectActor,
+    projectId: string,
+    demandDoc: unknown,
+  ): Promise<{ id: string; finishedAt: string | null; status: string; result: unknown } | null> {
+    const ridershipRun = (demandDoc as { ridershipRun?: string | null } | null)?.ridershipRun ?? null;
+    if (!ridershipRun) return null;
+    try {
+      const r = await this.runs.get(actor, projectId, ridershipRun);
+      return { id: r.id, finishedAt: r.finishedAt, status: r.status, result: r.result };
+    } catch {
+      // A demand run deleted since it was picked: the page leaves it out too.
+      return null;
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's benefit estimate of the project, worked out as the benefit tables work it out from
+   * the project's saved data (as after Recalculate), with the cost estimate it builds on: each station's zone from
+   * the buildings, places, population and regions, the travel times with and without each line from the journey
+   * planner, and the ridership of the demand run the project picked.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the estimate failed; 503 when the bundle is missing.
+   */
+  async benefitTables(actor: ProjectActor, projectId: string): Promise<BenefitTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(BENEFIT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand] = await Promise.all([
+      this.areaCountry(projectId),
+      this.pickedDemandRun(actor, projectId, docs.demand),
+    ]);
+    try {
+      return await buildInThread<BenefitTablesBuilt>(
+        "benefitTables",
+        [docs, plugins, areaCountry, demand],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the benefit estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
     }
   }
 }
