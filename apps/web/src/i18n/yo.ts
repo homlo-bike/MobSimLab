@@ -6,6 +6,7 @@ import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
 import { liveYo } from "./live/yo";
 import { depotsYo } from "./depots/yo";
+import { lineDesignYo } from "./line-design/yo";
 import { geodataYo } from "./geodata/yo";
 import { tablesYo } from "./tables/yo";
 import { economicsYo } from "./economics/yo";
@@ -590,6 +591,7 @@ export const yo: Messages = {
   ...editorsYo,
   ...cargoBikeYo,
   ...depotsYo,
+  ...lineDesignYo,
   ...geodataYo,
   ...tablesYo,
   ...economicsYo,

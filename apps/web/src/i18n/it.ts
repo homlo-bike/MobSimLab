@@ -6,6 +6,7 @@ import { cargoBikeIt } from "./cargo-bike/it";
 import { commentsIt } from "./comments/it";
 import { liveIt } from "./live/it";
 import { depotsIt } from "./depots/it";
+import { lineDesignIt } from "./line-design/it";
 import { geodataIt } from "./geodata/it";
 import { tablesIt } from "./tables/it";
 import { economicsIt } from "./economics/it";
@@ -592,6 +593,7 @@ export const it: Messages = {
   ...editorsIt,
   ...cargoBikeIt,
   ...depotsIt,
+  ...lineDesignIt,
   ...geodataIt,
   ...tablesIt,
   ...economicsIt,

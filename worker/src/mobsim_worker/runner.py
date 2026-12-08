@@ -11,7 +11,7 @@ import json
 import threading
 import time
 from collections.abc import Callable
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 import structlog
 from psycopg.types.json import Jsonb
@@ -21,6 +21,9 @@ from mobsim_worker.jobs.capacity import KernelLoader, load_kernel, run_capacity
 from mobsim_worker.jobs.demand import RunFile, run_demand_job, street_tiles
 from mobsim_worker.jobs.sweep import run_sweep
 from mobsim_worker.queue import Connection, Job, Queue
+
+if TYPE_CHECKING:
+    from mobsim_worker.jobs.line_design import DemandLoader
 
 #: Runs the road simulation: settings, scenario, street tiles, reporter (``jobs/road/job.py`` ``run_road``).
 RoadRunner = Callable[[Any, Any, list[str], Any], tuple[str, dict[str, Any], bytes | None]]
@@ -177,6 +180,7 @@ def process(
     stop: StopSignal,
     loader: KernelLoader = load_kernel,
     road: RoadRunner = _run_road,
+    demand_runs: DemandLoader | None = None,
 ) -> str:
     """Run the job's simulation run and settle the run and the job.
 
@@ -187,6 +191,7 @@ def process(
         stop: Set when the worker is stopping; the run stops between steps.
         loader: Loads the kernel for a network and its lines.
         road: Runs a road simulation.
+        demand_runs: Reads the demand run a line design is based on; the database by default.
 
     Returns:
         How the run ended: ``done``, ``cancelled``, ``failed``, ``stopped`` or ``skipped``.
@@ -205,7 +210,7 @@ def process(
     reporter.start()
     try:
         try:
-            if kind not in ("capacity", "sweep", "road", "demand", "calendar"):
+            if kind not in ("capacity", "sweep", "road", "demand", "calendar", "line_design"):
                 raise ValueError(f"this worker cannot run {kind!r} runs")
             if cancel_requested:
                 settle(conn, run_id, "cancelled", None, None)
@@ -216,6 +221,16 @@ def process(
             replay: bytes | None = None
             if kind == "demand":
                 outcome, result, files = run_demand_job(network, lines, settings, reporter)
+            elif kind == "line_design":
+                # numpy and scipy are in the worker's `demand` extra, like AequilibraE: imported only here.
+                from mobsim_worker.jobs.line_design import (  # noqa: PLC0415
+                    db_loader,
+                    run_line_design_job,
+                )
+
+                outcome, result = run_line_design_job(
+                    dict(settings.get("lineDesign") or {}), reporter, demand_runs or db_loader(conn)
+                )
             elif kind == "road":
                 outcome, result, replay = road(settings, json.loads(lines), street_tiles(network), reporter)
                 if replay is not None and outcome == "done":
@@ -251,7 +266,11 @@ def process(
             queue.complete(job, {"status": "done"})
             bound.info(
                 "run done",
-                verdict=(result.get("run") or {}).get("verdict") if kind not in ("road", "demand") else None,
+                verdict=(
+                    (result.get("run") or {}).get("verdict")
+                    if kind not in ("road", "demand", "line_design")
+                    else None
+                ),
                 variants=len(result.get("variants", [])),
             )
             return "done"

@@ -6,6 +6,7 @@ import { cargoBikeZu } from "./cargo-bike/zu";
 import { commentsZu } from "./comments/zu";
 import { liveZu } from "./live/zu";
 import { depotsZu } from "./depots/zu";
+import { lineDesignZu } from "./line-design/zu";
 import { geodataZu } from "./geodata/zu";
 import { tablesZu } from "./tables/zu";
 import { economicsZu } from "./economics/zu";
@@ -600,6 +601,7 @@ export const zu: Messages = {
   ...editorsZu,
   ...cargoBikeZu,
   ...depotsZu,
+  ...lineDesignZu,
   ...geodataZu,
   ...tablesZu,
   ...economicsZu,

@@ -473,6 +473,10 @@ export function Workspace({
     () => (projectKey && typeof api.demandRuns === "function" ? api.demandRuns(projectKey) : null),
     [api, projectKey],
   );
+  const lineDesigns = useMemo(
+    () => (projectKey && typeof api.lineDesigns === "function" ? api.lineDesigns(projectKey) : null),
+    [api, projectKey],
+  );
   // The project's population layers (GIS tab). `populationVersion` changes when the layer the project uses
   // changes, so the noise map, the walk analysis and the benefit tables fetch their people again.
   const population = useMemo(
@@ -1725,6 +1729,7 @@ export function Workspace({
             usedRidership={usedRidership}
             accessResult={accessResult}
             demandRuns={demandRuns}
+            lineDesigns={lineDesigns}
             setups={setups}
             stopAccess={stopAccess}
             lineCapacities={demandCapacities}

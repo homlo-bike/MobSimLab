@@ -6,6 +6,7 @@ import { cargoBikeKo } from "./cargo-bike/ko";
 import { commentsKo } from "./comments/ko";
 import { liveKo } from "./live/ko";
 import { depotsKo } from "./depots/ko";
+import { lineDesignKo } from "./line-design/ko";
 import { geodataKo } from "./geodata/ko";
 import { tablesKo } from "./tables/ko";
 import { economicsKo } from "./economics/ko";
@@ -582,6 +583,7 @@ export const ko: Messages = {
   ...editorsKo,
   ...cargoBikeKo,
   ...depotsKo,
+  ...lineDesignKo,
   ...geodataKo,
   ...tablesKo,
   ...economicsKo,

@@ -6,6 +6,7 @@ import { cargoBikeTa } from "./cargo-bike/ta";
 import { commentsTa } from "./comments/ta";
 import { liveTa } from "./live/ta";
 import { depotsTa } from "./depots/ta";
+import { lineDesignTa } from "./line-design/ta";
 import { geodataTa } from "./geodata/ta";
 import { tablesTa } from "./tables/ta";
 import { economicsTa } from "./economics/ta";
@@ -600,6 +601,7 @@ export const ta: Messages = {
   ...editorsTa,
   ...cargoBikeTa,
   ...depotsTa,
+  ...lineDesignTa,
   ...geodataTa,
   ...tablesTa,
   ...economicsTa,
