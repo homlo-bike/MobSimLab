@@ -39,7 +39,12 @@ describe("story map chapters (#290)", () => {
       getBearing: () => -27.345,
       getPitch: () => 120,
     };
-    expect(viewOf(map)).toEqual({ center: [36.291235, 33.511235], zoom: 13.46, bearing: -27.3, pitch: 85 });
+    expect(viewOf(map as unknown as Parameters<typeof viewOf>[0])).toEqual({
+      center: [36.291235, 33.511235],
+      zoom: 13.46,
+      bearing: -27.3,
+      pitch: 85,
+    });
   });
 
   it("makes a chapter with its own copy of the layer list", () => {
