@@ -180,6 +180,22 @@ async function connect(
   };
   const projectRuns = {
     costTables: vi.fn(async (_a: unknown, id: string) => costs(id)),
+    networkTables: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        facts: [{ id: "rail:l1", name: "T1", mode: "tram", lengthKm: 2, fleet: 4, kmPerYear: 1000 }],
+        quantities: { rail: [{ mode: "tram", trackKm: 2 }], street: [] },
+        riders: { "rail:l1": [100, 200, 300] },
+        energy: {
+          lines: [{ id: "rail:l1", kwh: 5000 }],
+          by_mode: { tram: { kwh: 5000 } },
+          total: { kwh: 5000 },
+        },
+        grid: { kgPerKwh: 0.5, year: 2023 },
+        benefits: {},
+        notes: ["one note of the network"],
+      };
+    }),
     benefitTables: vi.fn(async (_a: unknown, id: string) => ({
       estimate: {
         rows: [
@@ -251,6 +267,7 @@ describe("project tools", () => {
         "get_assumptions_report",
         "get_cost_tables",
         "get_benefit_tables",
+        "get_network_tables",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -373,12 +390,30 @@ describe("Tables tab tools", () => {
     expect(other.isError).toBe(true);
   });
 
+  it("give the network tables with each line's facts, riders and energy", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("get_network_tables", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.value).toMatchObject({
+      lines: [{ id: "rail:l1", fleet: 4 }],
+      infrastructure: { rail: [{ mode: "tram" }] },
+      riders_per_weekday: { "rail:l1": [100, 200, 300] },
+      energy: { total: { kwh: 5000 } },
+      grid_kg_co2e_per_kwh: { kgPerKwh: 0.5, year: 2023 },
+      notes: ["one note of the network"],
+    });
+    expect(r.json!.value.benefits).toBeUndefined();
+    const part = await call("get_network_tables", { project_id: PROJECT, path: ["energy", "total", "kwh"] });
+    expect(part.json!.value).toBe(5000);
+  });
+
   it("are not offered where the server cannot work them out", async () => {
     const { client } = await connect(["project:read"], { noTables: true });
     const names = (await client.listTools()).tools.map((t) => t.name);
     expect(names).toContain("get_project");
     expect(names).not.toContain("get_cost_tables");
     expect(names).not.toContain("get_benefit_tables");
+    expect(names).not.toContain("get_network_tables");
   });
 });
 

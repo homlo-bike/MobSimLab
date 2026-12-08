@@ -201,3 +201,35 @@ describe.skipIf(!projectRunsBuilt())(
     }, 240_000);
   },
 );
+
+type Network = {
+  facts: { id: string; fleet: number; kmPerYear: number }[];
+  quantities: { rail: unknown[]; street: unknown[] };
+  riders: Record<string, number[]> | null;
+  energy: { lines: { id: string }[]; total: Record<string, number> } | null;
+  grid: { kgPerKwh: number; year: number } | null;
+  notes: string[];
+};
+
+describe.skipIf(!projectRunsBuilt())(
+  "a project's network tables worked out on the server, as the Tables tab does",
+  () => {
+    it("gives each line's facts, the infrastructure, riders and energy with the country's grid", async () => {
+      const calls: string[] = [];
+      const data = async (name: string, args: unknown[]) =>
+        name === "appraisal" ? { grid: { kgPerKwh: 0.6, year: 2022 } } : benefitData(calls)(name, args);
+      const r = await buildInThread<Network>("networkTables", [exampleDocs(), [], null, null], data);
+      expect(r.facts.length).toBeGreaterThan(8);
+      expect(r.quantities.rail.length).toBeGreaterThan(0);
+      expect(r.quantities.street.length).toBe(8);
+      expect(r.riders).not.toBeNull();
+      expect(r.grid).toEqual({ kgPerKwh: 0.6, year: 2022 });
+      expect(r.energy!.lines.map((l) => l.id)).toEqual(r.facts.map((f) => f.id));
+      // The railway is built once for the network, cost and benefit tables: as many heights as the costs alone.
+      const once: string[] = [];
+      await buildInThread("costTables", [exampleDocs(), [], null], costData(once));
+      const heights = (xs: string[]) => xs.filter((c) => c === "heights").length;
+      expect(heights(calls)).toBe(heights(once));
+    }, 240_000);
+  },
+);

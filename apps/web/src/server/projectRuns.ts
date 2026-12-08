@@ -13,6 +13,14 @@
 import { initSync as initDepot, analyse_depot } from "../wasm/depot-layout/depot_layout_wasm.js";
 import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
 import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
+import { initSync as initEnergy } from "../wasm/energy/energy_wasm.js";
+import type { AppraisalFacts } from "../features/appraisal/inputs";
+import { energyInputs } from "../features/energy/EnergySection";
+import { loadWasmEnergy } from "../features/energy/engine";
+import { energyInTables } from "../features/energy/params";
+import type { EnergyEstimate } from "../features/energy/types";
+import { type LineFact, lineFacts } from "../features/tables/lineFacts";
+import { type Quantities, quantities } from "../features/tables/quantities";
 import {
   catchment,
   catchments,
@@ -84,20 +92,28 @@ import {
 let depotReady = false;
 let railReady = false;
 let plannerReady = false;
+let energyReady = false;
 
 /**
- * Purpose: instantiate the depot layout, rail design and journey planner engines' WebAssembly modules (once per
- * thread). The page's loaders then find them ready instead of fetching them.
- * Inputs: the bytes of depot_layout_wasm_bg.wasm, rail_design_wasm_bg.wasm and journey_planner_wasm_bg.wasm,
- * which the build copies next to this bundle.
+ * Purpose: instantiate the depot layout, rail design, journey planner and energy engines' WebAssembly modules
+ * (once per thread). The page's loaders then find them ready instead of fetching them.
+ * Inputs: the bytes of depot_layout_wasm_bg.wasm, rail_design_wasm_bg.wasm, journey_planner_wasm_bg.wasm and
+ * energy_wasm_bg.wasm, which the build copies next to this bundle.
  */
-export function initEngines(depot: Uint8Array, rail?: Uint8Array, planner?: Uint8Array): void {
+export function initEngines(
+  depot: Uint8Array,
+  rail?: Uint8Array,
+  planner?: Uint8Array,
+  energy?: Uint8Array,
+): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
   if (rail && !railReady) initRail({ module: rail });
   railReady ||= !!rail;
   if (planner && !plannerReady) initPlanner({ module: planner });
   plannerReady ||= !!planner;
+  if (energy && !energyReady) initEnergy({ module: energy });
+  energyReady ||= !!energy;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
@@ -323,6 +339,8 @@ export interface CostApi {
   indicators(code: string): Promise<BenefitIndicators>;
   /** Ground heights at points, m (null without data), from the project's terrain source. */
   heights(points: LonLat[]): Promise<(number | null)[]>;
+  /** What the appraisal and the energy section fit to a country (the grid's emission intensity among them). */
+  appraisal(code: string): Promise<AppraisalFacts>;
 }
 
 /** What the cost tables work out, as the Tables tab hands it to its other sections. */
@@ -348,6 +366,60 @@ export interface CostTablesBuilt {
 }
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** The railway as the engine builds it with its terrain heights, with its service lines as published. */
+export interface RailBuilt {
+  rail: { view: RailView; reports: Record<string, LineReport> } | null;
+  /** Why the railway could not be built, when it could not. */
+  note: string | null;
+}
+
+/** Purpose: the project's street lines as saved. */
+function streetLinesOf(docs: ProjectDocs): SavedStreetLine[] {
+  return ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ?? []) as SavedStreetLine[];
+}
+
+/** Purpose: the saved plugin lines of the tools the project has on (call within `inProject`). */
+function pluginLinesOn(docs: ProjectDocs): Record<string, SavedPluginLine> {
+  const on = pluginTools().map((t) => t.id);
+  const saved = ((docs["plugin-lines"] as { tools?: Record<string, SavedPluginLine> } | null)?.tools ??
+    {}) as Record<string, SavedPluginLine>;
+  return Object.fromEntries(Object.entries(saved).filter(([key]) => lineToolId(key, on) !== null));
+}
+
+/**
+ * Purpose: build the project's railway once for the Tables tab, with its design rules, vehicles and plugins set
+ * as the Workspace sets them, its terrain heights from the API and its service lines published on a weekday.
+ * Output: the build, or null without track or when it failed (with why).
+ */
+async function builtRail(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  api: Pick<CostApi, "heights">,
+): Promise<RailBuilt> {
+  const railway = (docs.railway ?? null) as Network | null;
+  if (!railway?.tracks.length) return { rail: null, note: null };
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  setProjectRailRules({
+    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
+    switchChoice: switchChoiceFrom(prefs),
+  });
+  try {
+    return await inProject(prefs, docs.fleet, plugins, async () => {
+      try {
+        const b = await buildRailway(railway, loadRailEngine, (points) => api.heights(points));
+        return { rail: { view: b.view, reports: b.reports }, note: null };
+      } catch (e) {
+        return {
+          rail: null,
+          note: `the railway could not be built (${errorText(e)}): its tracks are measured and costed without the engine's design and service`,
+        };
+      }
+    });
+  } finally {
+    setProjectRailRules(null);
+  }
+}
 
 /**
  * Purpose: the project's currency and its rate per US$, as Project preferences has it: the project's own rate,
@@ -390,111 +462,87 @@ export async function costTables(
   plugins: readonly ProjectPlugin[],
   areaCountry: string | null,
   api: CostApi,
+  built?: RailBuilt,
 ): Promise<CostTablesBuilt> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
-  setProjectRailRules({
-    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
-    switchChoice: switchChoiceFrom(prefs),
-  });
-  try {
-    return await inProject(prefs, docs.fleet, plugins, async () => {
-      const notes: string[] = [];
-      const values = prefs?.values;
-      const railway = (docs.railway ?? null) as Network | null;
-      const streetLines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
-        []) as SavedStreetLine[];
-      const on = pluginTools().map((t) => t.id);
-      const savedTools = ((docs["plugin-lines"] as { tools?: Record<string, SavedPluginLine> } | null)
-        ?.tools ?? {}) as Record<string, SavedPluginLine>;
-      const pluginLines = Object.fromEntries(
-        Object.entries(savedTools).filter(([key]) => lineToolId(key, on) !== null),
-      );
-      const costs = (docs.costs ?? null) as { country?: string | null } | null;
-      const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
+  const { rail, note } = built ?? (await builtRail(docs, plugins, api));
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const notes: string[] = note ? [note] : [];
+    const values = prefs?.values;
+    const railway = (docs.railway ?? null) as Network | null;
+    const streetLines = streetLinesOf(docs);
+    const pluginLines = pluginLinesOn(docs);
+    const costs = (docs.costs ?? null) as { country?: string | null } | null;
+    const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
 
-      // The railway as the engine builds it, with its service lines as published.
-      let rail: { view: RailView; reports: Record<string, LineReport> } | null = null;
-      if (railway?.tracks.length)
-        try {
-          const b = await buildRailway(railway, loadRailEngine, (points) => api.heights(points));
-          rail = { view: b.view, reports: b.reports };
-        } catch (e) {
-          notes.push(
-            `the railway could not be built (${errorText(e)}): its tracks are costed without the engine's design`,
-          );
-        }
+    // The country: the cost tables' own, else the project's (calendar, area), else the one at the drawing.
+    let code = costs?.country ?? calendarFrom(prefs).country ?? areaCountry ?? null;
+    const place = railway?.origin ?? streetLines[0]?.points[0]?.lonlat ?? null;
+    if (!code && place)
+      try {
+        const c = await api.countryAt(place);
+        code = c.iso3 ?? c.iso2;
+      } catch (e) {
+        notes.push(`the country at the project's place was not found (${errorText(e)})`);
+      }
+    let econ: CountryEconomy | null = null;
+    if (code)
+      try {
+        econ = await api.economy(code, BASE_YEAR);
+      } catch (e) {
+        notes.push(
+          `the figures of country ${code} did not load (${errorText(e)}): prices are in base-year US$`,
+        );
+      }
+    else notes.push("no country is known: prices are in base-year international dollars");
 
-      // The country: the cost tables' own, else the project's (calendar, area), else the one at the drawing.
-      let code = costs?.country ?? calendarFrom(prefs).country ?? areaCountry ?? null;
-      const place = railway?.origin ?? streetLines[0]?.points[0]?.lonlat ?? null;
-      if (!code && place)
-        try {
-          const c = await api.countryAt(place);
-          code = c.iso3 ?? c.iso2;
-        } catch (e) {
-          notes.push(`the country at the project's place was not found (${errorText(e)})`);
-        }
-      let econ: CountryEconomy | null = null;
+    // The country's prices, then the same in the project's currency.
+    const local = pricesFrom(econ, values);
+    const conv = convertTo(await projectCurrency(prefs, api, notes), local.currency, local.fx);
+    const prices: Prices =
+      conv.rate === 1 && conv.currency === local.currency
+        ? local
+        : { ...local, currency: conv.currency, ppp: local.ppp * conv.rate, fx: local.fx * conv.rate };
+
+    // Land to buy: only when a track needs it, at the country's GDP per person where no region has a value.
+    let landValue: ReturnType<typeof landValueAt> | null = null;
+    if (railway?.tracks.some((x) => x.land)) {
+      let ind: BenefitIndicators | null = null;
       if (code)
         try {
-          econ = await api.economy(code, BASE_YEAR);
-        } catch (e) {
-          notes.push(
-            `the figures of country ${code} did not load (${errorText(e)}): prices are in base-year US$`,
-          );
+          ind = await api.indicators(code);
+        } catch {
+          ind = null;
         }
-      else notes.push("no country is known: prices are in base-year international dollars");
+      landValue = landValueAt(regions, countryFigures(ind, conv.rate).gdpPerCapita, values);
+    }
 
-      // The country's prices, then the same in the project's currency.
-      const local = pricesFrom(econ, values);
-      const conv = convertTo(await projectCurrency(prefs, api, notes), local.currency, local.fx);
-      const prices: Prices =
-        conv.rate === 1 && conv.currency === local.currency
-          ? local
-          : { ...local, currency: conv.currency, ppp: local.ppp * conv.rate, fx: local.fx * conv.rate };
-
-      // Land to buy: only when a track needs it, at the country's GDP per person where no region has a value.
-      let landValue: ReturnType<typeof landValueAt> | null = null;
-      if (railway?.tracks.some((x) => x.land)) {
-        let ind: BenefitIndicators | null = null;
-        if (code)
-          try {
-            ind = await api.indicators(code);
-          } catch {
-            ind = null;
-          }
-        landValue = landValueAt(regions, countryFigures(ind, conv.rate).gdpPerCapita, values);
-      }
-
-      const est = estimate({
-        railway,
-        view: rail?.view ?? null,
-        reports: rail?.reports ?? {},
-        streetLines,
-        prefs: values,
-        prices,
-        ropeways: ropewayLines(pluginLines, undefined, undefined, values),
-        ferries: ferryLines(pluginLines, undefined, undefined, values),
-        landValueAt: landValue,
-      });
-      return {
-        estimate: est,
-        construction: sum(est.items.filter((x) => isConstruction(x.category)).map((x) => x.amount)),
-        operating: sum(est.items.filter((x) => !isConstruction(x.category)).map((x) => x.amount)),
-        currency: prices.currency,
-        country: code ?? null,
-        income: econ?.country.income ?? null,
-        rate: conv.rate,
-        prices,
-        perIntl: prices.ppp * prices.escalation,
-        perUsd: prices.fx * prices.escalation,
-        notes,
-      };
+    const est = estimate({
+      railway,
+      view: rail?.view ?? null,
+      reports: rail?.reports ?? {},
+      streetLines,
+      prefs: values,
+      prices,
+      ropeways: ropewayLines(pluginLines, undefined, undefined, values),
+      ferries: ferryLines(pluginLines, undefined, undefined, values),
+      landValueAt: landValue,
     });
-  } finally {
-    setProjectRailRules(null);
-  }
+    return {
+      estimate: est,
+      construction: sum(est.items.filter((x) => isConstruction(x.category)).map((x) => x.amount)),
+      operating: sum(est.items.filter((x) => !isConstruction(x.category)).map((x) => x.amount)),
+      currency: prices.currency,
+      country: code ?? null,
+      income: econ?.country.income ?? null,
+      rate: conv.rate,
+      prices,
+      perIntl: prices.ppp * prices.escalation,
+      perUsd: prices.fx * prices.escalation,
+      notes,
+    };
+  });
 }
 
 /** What the benefit tables work out, as the Tables tab hands it to its other sections. */
@@ -526,16 +574,15 @@ export async function benefitTables(
   areaCountry: string | null,
   demandRun: DemandRunIn | null,
   api: CostApi & BenefitsApi,
+  built?: RailBuilt,
 ): Promise<BenefitTablesBuilt> {
   if (!plannerReady) throw new Error("the journey planner engine was not loaded");
-  const costs = await costTables(docs, plugins, areaCountry, api);
+  const costs = await costTables(docs, plugins, areaCountry, api, built);
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return inProject(prefs, docs.fleet, plugins, async () => {
     const notes: string[] = [];
     const values = prefs?.values;
-    const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
-      []) as SavedStreetLine[];
-    const timetable = networkTimetable(docs, lines);
+    const timetable = networkTimetable(docs, streetLinesOf(docs));
     const doc = (docs.benefits ?? null) as BenefitsDoc | null;
     const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
     const none = { estimate: null, riders: null, demandRidership: false, costs, notes };
@@ -606,5 +653,76 @@ export async function benefitTables(
     ) as Record<string, Triple>;
     notes.push(...est.notes.map((n) => tNow(n.key, n.vars)));
     return { estimate: est, riders, demandRidership: !!demand, costs, notes };
+  });
+}
+
+/** What the network tables work out: the Summary, Infrastructure, Service and fleet, and Energy sections. */
+export interface NetworkTablesBuilt {
+  /** Each line's facts: length, stops, trip time, speed, headways, hours, trips, fleet, places, capacity. */
+  facts: LineFact[];
+  /** Infrastructure quantities per rail mode and per street line. */
+  quantities: Quantities;
+  /** Weekday riders of each line (low, medium, high) from the benefit tables, as the service table shows them. */
+  riders: Record<string, Triple> | null;
+  /** Energy and emissions a year per line, per mode and in total; null when the energy plugin is off. */
+  energy: EnergyEstimate | null;
+  /** The grid's emission intensity used, kg CO2e per kWh, and where it comes from. */
+  grid: { kgPerKwh: number; year: number } | null;
+  /** The benefit and cost estimates the tables read (riders, currency, country). */
+  benefits: BenefitTablesBuilt;
+  notes: string[];
+}
+
+/**
+ * Purpose: the Tables tab's network tables of the project as the page works them out: each line's facts from the
+ * railway built with its terrain heights and the street, cable car and ferry lines, the infrastructure quantities,
+ * the riders of the benefit tables, and the energy plugin's energy and emissions a year with the country's grid.
+ * The railway is built once for these, the cost and the benefit tables.
+ * Inputs: as `benefitTables`. Output: the tables, with the benefit and cost estimates they read. Throws when the
+ * engines were not loaded.
+ */
+export async function networkTables(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  demandRun: DemandRunIn | null,
+  api: CostApi & BenefitsApi,
+): Promise<NetworkTablesBuilt> {
+  if (!energyReady) throw new Error("the energy engine was not loaded");
+  const built = await builtRail(docs, plugins, api);
+  const benefits = await benefitTables(docs, plugins, areaCountry, demandRun, api, built);
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const notes: string[] = built.note ? [built.note] : [];
+    const values = prefs?.values;
+    const railway = (docs.railway ?? null) as Network | null;
+    const streetLines = streetLinesOf(docs);
+    const pluginLines = pluginLinesOn(docs);
+    const facts = lineFacts({
+      railway,
+      view: built.rail?.view ?? null,
+      reports: built.rail?.reports ?? {},
+      streetLines,
+      prefs: values,
+      ropeways: ropewayLines(pluginLines, undefined, undefined, values),
+      ferries: ferryLines(pluginLines, undefined, undefined, values),
+    });
+    const q = quantities(railway, built.rail?.view ?? null, streetLines);
+    let energy: EnergyEstimate | null = null;
+    let grid: AppraisalFacts["grid"] = null;
+    if (energyInTables()) {
+      const country = benefits.costs.country;
+      if (country)
+        try {
+          grid = (await api.appraisal(country)).grid ?? null;
+        } catch (e) {
+          notes.push(
+            `the grid's emission intensity of ${country} did not load (${errorText(e)}): the library's is used`,
+          );
+        }
+      const engine = await loadWasmEnergy();
+      energy = await engine.estimate(energyInputs(facts, values, grid?.kgPerKwh ?? null));
+    } else notes.push("the energy plugin is off for the project: no energy section");
+    return { facts, quantities: q, riders: benefits.riders, energy, grid, benefits, notes };
   });
 }

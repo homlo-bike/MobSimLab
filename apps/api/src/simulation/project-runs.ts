@@ -25,8 +25,8 @@ import { RunsService } from "./runs.service";
 
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
- * (MCP `start_road_run`, `get_cost_tables`, `get_benefit_tables`): the code is the web app's own (apps/web/src/server/projectRuns.ts),
- * bundled for Node with the depot layout, rail design and journey planner engines into `<wasm dir>/project-runs` by
+ * (MCP `start_road_run`, `get_cost_tables`, `get_benefit_tables`, `get_network_tables`): the code is the web app's own (apps/web/src/server/projectRuns.ts),
+ * bundled for Node with the depot layout, rail design, journey planner and energy engines into `<wasm dir>/project-runs` by
  * `vite build -c vite.runs.config.ts`. Each build runs in a worker thread
  * of its own, so the seconds a large network takes do not hold other requests. The data the page asks the API
  * for over HTTP (country figures, population, the buildings and places of a tile, terrain heights) the thread asks
@@ -38,6 +38,7 @@ const BUNDLE = "project-runs.mjs";
 const DEPOT = "depot_layout_wasm_bg.wasm";
 const RAIL = "rail_design_wasm_bg.wasm";
 const PLANNER = "journey_planner_wasm_bg.wasm";
+const ENERGY = "energy_wasm_bg.wasm";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
@@ -105,11 +106,17 @@ const api = {
   countryAt: call("countryAt"),
   economy: call("economy"),
   heights: call("heights"),
+  appraisal: call("appraisal"),
 };
 (async () => {
   try {
     const m = await import(workerData.bundle);
-    m.initEngines(readFileSync(workerData.depot), readFileSync(workerData.rail), readFileSync(workerData.planner));
+    m.initEngines(
+      readFileSync(workerData.depot),
+      readFileSync(workerData.rail),
+      readFileSync(workerData.planner),
+      readFileSync(workerData.energy),
+    );
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
   } catch (e) {
@@ -125,7 +132,7 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL, PLANNER].every((f) => existsSync(join(projectRunsDir(), f)));
+  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY].every((f) => existsSync(join(projectRunsDir(), f)));
 }
 
 /**
@@ -147,6 +154,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       depot: join(dir, DEPOT),
       rail: join(dir, RAIL),
       planner: join(dir, PLANNER),
+      energy: join(dir, ENERGY),
       fn,
       args,
     },
@@ -248,6 +256,17 @@ export interface BenefitTablesBuilt {
   notes: string[];
 }
 
+/** What the network tables work out (apps/web/src/server/projectRuns.ts `NetworkTablesBuilt`). */
+export interface NetworkTablesBuilt {
+  facts: Record<string, unknown>[];
+  quantities: { rail: unknown[]; street: unknown[] };
+  riders: Record<string, [number, number, number]> | null;
+  energy: { lines: unknown[]; by_mode: Record<string, unknown>; total: unknown } | null;
+  grid: { kgPerKwh: number; year: number } | null;
+  benefits: BenefitTablesBuilt;
+  notes: string[];
+}
+
 /** Builds the page's runs and table calculations of a project on the server, for agents. */
 @Injectable()
 export class ProjectRunsService {
@@ -313,6 +332,12 @@ export class ProjectRunsService {
           if (!economy) throw new Error("country figures are not available");
           const [code, base] = [String(args[0]), Number(args[1])];
           return this.keptFact(projectId, factKey.economy(code, base), () => economy.economy(code, base));
+        }
+        case "appraisal": {
+          const economy = this.economy;
+          if (!economy) throw new Error("country figures are not available");
+          const code = String(args[0]);
+          return this.keptFact(projectId, factKey.appraisalFacts(code), () => economy.appraisalFacts(code));
         }
         case "heights": {
           const terrain = this.terrain;
@@ -450,6 +475,35 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the benefit estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's network tables of the project (Summary, Infrastructure, Service and fleet with each
+   * line's riders, Energy), worked out as the page works them out from the project's saved data, with the benefit
+   * and cost estimates they read; the railway is built once for all of them.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the tables failed; 503 when the bundle is missing.
+   */
+  async networkTables(actor: ProjectActor, projectId: string): Promise<NetworkTablesBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(BENEFIT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const [areaCountry, demand] = await Promise.all([
+      this.areaCountry(projectId),
+      this.pickedDemandRun(actor, projectId, docs.demand),
+    ]);
+    try {
+      return await buildInThread<NetworkTablesBuilt>(
+        "networkTables",
+        [docs, plugins, areaCountry, demand],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the network tables could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }
