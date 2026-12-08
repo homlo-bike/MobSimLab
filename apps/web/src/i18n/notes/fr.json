@@ -1287,6 +1287,11 @@
     "497b4ecb": "Un vert anticipé ne peut pas réduire le vert d'un autre mouvement sous son minimum : environ 7 s en ville (5 s sur les rues secondaires, 10 s là où beaucoup de piétons traversent), pour que personne n'ait un vert trop court.",
     "264ba0f6": "Une phase insérée doit seulement laisser passer le bus ou le tram en attente : 6 à 12 s de vert, puis le cycle reprend où il en était.",
     "a13373ec": "Le jaune dure 3 s dans la plupart des villes à 50 km/h, jusqu'à 4 s sur les rues plus rapides ; une phase insérée reçoit le même jaune de part et d'autre.",
-    "e85e5217": "La priorité conditionnelle sert surtout les véhicules en retard de 1 à 3 minutes ou plus, pour que les véhicules à l'heure ne prennent pas de vert au trafic transversal ; 2 minutes correspondent à la limite de retard des résultats."
+    "e85e5217": "La priorité conditionnelle sert surtout les véhicules en retard de 1 à 3 minutes ou plus, pour que les véhicules à l'heure ne prennent pas de vert au trafic transversal ; 2 minutes correspondent à la limite de retard des résultats.",
+    "8f302a64": "En ville, les cycles descendent rarement sous 30 à 60 s, pour que chaque phase ait son vert minimal et que les piétons puissent traverser ; le cycle de Webster pour un trafic faible est relevé à cette valeur.",
+    "d90c7410": "Des cycles plus longs ajoutent peu de capacité et font attendre tout le monde plus longtemps ; la plupart des villes plafonnent le cycle à 120 s, jusqu’à 150 s aux carrefours très chargés. Le cycle de Webster d’un carrefour proche de sa capacité est réduit à cette valeur.",
+    "b138e0d3": "Le Signal Timing Manual donne un vert minimal de 5 à 10 s, assez pour que les voitures en attente démarrent et que les piétons s’engagent ; 7 s conviennent à la plupart des rues en ville.",
+    "6619c978": "À 50 km/h, un jaune de 3 à 4 s et un rouge intégral de 1 à 2 s dégagent le carrefour avant la phase suivante : environ 5 s entre deux verts.",
+    "e48520c1": "Une onde verte est calée un peu sous la vitesse limite, pour que les voitures qui la suivent aient le vert : environ 45 km/h dans une rue à 50 km/h. Un corridor peut fixer sa propre vitesse."
   }
 }

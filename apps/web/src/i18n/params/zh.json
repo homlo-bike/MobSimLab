@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "信号优先：缩短红灯时留给其他流向的最短绿灯",
     "road.tsp_insert_green_s": "信号优先：插入相位的绿灯时长",
     "road.tsp_yellow_s": "信号优先：插入相位前后的黄灯",
-    "road.tsp_late_min": "信号优先：车辆被视为晚点的分钟数"
+    "road.tsp_late_min": "信号优先：车辆被视为晚点的分钟数",
+    "road.signal_cycle_min_s": "走廊信号配时：最短周期",
+    "road.signal_cycle_max_s": "走廊信号配时：最长周期",
+    "road.signal_min_green_s": "走廊信号配时：相位最短绿灯",
+    "road.signal_intergreen_s": "走廊信号配时：两相位间的黄灯和全红",
+    "road.green_wave_speed_kmh": "走廊信号配时：汽车绿波速度"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

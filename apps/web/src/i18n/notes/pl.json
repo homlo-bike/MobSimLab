@@ -1287,6 +1287,11 @@
     "497b4ecb": "Wcześniejsze zielone nie może skrócić zielonego innej relacji poniżej minimum: około 7 s w mieście (5 s na ulicach podrzędnych, 10 s przy wielu pieszych), by nikt nie dostał zbyt krótkiego zielonego.",
     "264ba0f6": "Wstawiona faza musi tylko przepuścić czekający autobus lub tramwaj: 6–12 s zielonego, potem cykl toczy się dalej od miejsca, w którym był.",
     "a13373ec": "Żółte trwa 3 s w większości miast przy 50 km/h, do 4 s na szybszych ulicach; wstawiona faza ma to samo żółte z obu stron.",
-    "e85e5217": "Priorytet warunkowy obsługuje zwykle pojazdy spóźnione o 1–3 minuty lub więcej, by punktualne nie zabierały zielonego ruchowi poprzecznemu; 2 minuty odpowiadają granicy spóźnienia w wynikach."
+    "e85e5217": "Priorytet warunkowy obsługuje zwykle pojazdy spóźnione o 1–3 minuty lub więcej, by punktualne nie zabierały zielonego ruchowi poprzecznemu; 2 minuty odpowiadają granicy spóźnienia w wynikach.",
+    "8f302a64": "W mieście cykle rzadko są krótsze niż 30–60 s, by każda faza miała minimalne zielone, a piesi mogli przejść; cykl Webstera dla małego ruchu jest podnoszony do tej wartości.",
+    "d90c7410": "Dłuższe cykle niewiele zwiększają przepustowość, a wszyscy czekają dłużej; większość miast ogranicza cykl do 120 s, do 150 s na bardzo obciążonych skrzyżowaniach. Cykl Webstera dla skrzyżowania bliskiego przepustowości jest skracany do tej wartości.",
+    "b138e0d3": "Signal Timing Manual podaje minimalne zielone 5–10 s, wystarczające, by ruszyły czekające auta i weszli piesi; 7 s pasuje do większości ulic miejskich.",
+    "6619c978": "Przy 50 km/h żółte 3–4 s i wszystkie czerwone 1–2 s opróżniają skrzyżowanie przed następną fazą: około 5 s między dwoma zielonymi.",
+    "e48520c1": "Zieloną falę wyznacza się nieco poniżej dozwolonej prędkości, by auta, które jej się trzymają, miały zielone: około 45 km/h na ulicy z limitem 50 km/h. Korytarz może ustalić własną prędkość."
   }
 }

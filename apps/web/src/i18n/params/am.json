@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "የምልክት ቅድሚያ፦ ቀይ ሲያጥር ለሌሎች እንቅስቃሴዎች የሚቀር አጭሩ አረንጓዴ",
     "road.tsp_insert_green_s": "የምልክት ቅድሚያ፦ የገባው ደረጃ አረንጓዴ",
     "road.tsp_yellow_s": "የምልክት ቅድሚያ፦ ከገባው ደረጃ በፊትና በኋላ ቢጫ",
-    "road.tsp_late_min": "የምልክት ቅድሚያ፦ ተሽከርካሪ እንደዘገየ የሚቆጠርባቸው የዘገየ ደቂቃዎች"
+    "road.tsp_late_min": "የምልክት ቅድሚያ፦ ተሽከርካሪ እንደዘገየ የሚቆጠርባቸው የዘገየ ደቂቃዎች",
+    "road.signal_cycle_min_s": "የኮሪደር የምልክት እቅድ፦ አጭሩ ዑደት",
+    "road.signal_cycle_max_s": "የኮሪደር የምልክት እቅድ፦ ረጅሙ ዑደት",
+    "road.signal_min_green_s": "የኮሪደር የምልክት እቅድ፦ የደረጃ አጭሩ አረንጓዴ",
+    "road.signal_intergreen_s": "የኮሪደር የምልክት እቅድ፦ በሁለት ደረጃዎች መካከል ቢጫ እና ሙሉ ቀይ",
+    "road.green_wave_speed_kmh": "የኮሪደር የምልክት እቅድ፦ ለመኪኖች የአረንጓዴ ማዕበል ፍጥነት"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

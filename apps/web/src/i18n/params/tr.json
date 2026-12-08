@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Sinyal önceliği: kırmızı kısaltılırken diğer akımlara kalan en kısa yeşil",
     "road.tsp_insert_green_s": "Sinyal önceliği: eklenen fazın yeşili",
     "road.tsp_yellow_s": "Sinyal önceliği: eklenen fazdan önce ve sonra sarı",
-    "road.tsp_late_min": "Sinyal önceliği: bir aracın gecikmiş sayıldığı dakika"
+    "road.tsp_late_min": "Sinyal önceliği: bir aracın gecikmiş sayıldığı dakika",
+    "road.signal_cycle_min_s": "Koridor sinyal planı: en kısa devre",
+    "road.signal_cycle_max_s": "Koridor sinyal planı: en uzun devre",
+    "road.signal_min_green_s": "Koridor sinyal planı: bir fazın en kısa yeşili",
+    "road.signal_intergreen_s": "Koridor sinyal planı: iki faz arasında sarı ve tüm kırmızı",
+    "road.green_wave_speed_kmh": "Koridor sinyal planı: otomobiller için yeşil dalga hızı"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

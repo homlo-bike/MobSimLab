@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Mbụ ọkụ: akwụkwọ ndụ kachasị nta fọdụrụ maka mmegharị ndị ọzọ mgbe e mere uhie mkpụmkpụ",
     "road.tsp_insert_green_s": "Mbụ ọkụ: akwụkwọ ndụ nke nkebi etinyere",
     "road.tsp_yellow_s": "Mbụ ọkụ: odo tupu na mgbe nkebi etinyere",
-    "road.tsp_late_min": "Mbụ ọkụ: nkeji ole e ji gụọ ụgbọ dị ka ọ nọ n'azụ oge"
+    "road.tsp_late_min": "Mbụ ọkụ: nkeji ole e ji gụọ ụgbọ dị ka ọ nọ n'azụ oge",
+    "road.signal_cycle_min_s": "Atụmatụ ọkụ nke okporo ụzọ: okirikiri kacha nso",
+    "road.signal_cycle_max_s": "Atụmatụ ọkụ nke okporo ụzọ: okirikiri kacha ogologo",
+    "road.signal_min_green_s": "Atụmatụ ọkụ nke okporo ụzọ: akwụkwọ ndụ kacha nso nke oge",
+    "road.signal_intergreen_s": "Atụmatụ ọkụ nke okporo ụzọ: odo na uhie niile n'etiti oge abụọ",
+    "road.green_wave_speed_kmh": "Atụmatụ ọkụ nke okporo ụzọ: ọsọ ebili mmiri akwụkwọ ndụ maka ụgbọ ala"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

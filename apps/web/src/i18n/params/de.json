@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Signalpriorisierung: kürzestes Grün, das den anderen Strömen beim Verkürzen von Rot bleibt",
     "road.tsp_insert_green_s": "Signalpriorisierung: Grünzeit einer eingefügten Phase",
     "road.tsp_yellow_s": "Signalpriorisierung: Gelb vor und nach einer eingefügten Phase",
-    "road.tsp_late_min": "Signalpriorisierung: Minuten Verspätung, ab denen ein Fahrzeug als verspätet gilt"
+    "road.tsp_late_min": "Signalpriorisierung: Minuten Verspätung, ab denen ein Fahrzeug als verspätet gilt",
+    "road.signal_cycle_min_s": "Signalplan im Korridor: kürzester Umlauf",
+    "road.signal_cycle_max_s": "Signalplan im Korridor: längster Umlauf",
+    "road.signal_min_green_s": "Signalplan im Korridor: kürzestes Grün einer Phase",
+    "road.signal_intergreen_s": "Signalplan im Korridor: Gelb und Alles-Rot zwischen zwei Phasen",
+    "road.green_wave_speed_kmh": "Signalplan im Korridor: Geschwindigkeit der Grünen Welle für Autos"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

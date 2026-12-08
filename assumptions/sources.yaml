@@ -1562,3 +1562,21 @@
   access: free
   retrieved: 2026-12-08
   checked_via: direct
+
+- id: webster-1958
+  title: "Webster, F. V. (1958): Traffic Signal Settings. Road Research Technical Paper No. 39, HMSO, London"
+  publisher: Road Research Laboratory
+  url: https://trid.trb.org/view/113579
+  licence: numbers cited as facts
+  access: paywalled
+  retrieved: 2026-12-08
+  checked_via: none
+
+- id: nchrp-812
+  title: "NCHRP Report 812: Signal Timing Manual, Second Edition (Transportation Research Board, 2015)"
+  publisher: Transportation Research Board
+  url: https://doi.org/10.17226/22097
+  licence: © National Academy of Sciences; numbers cited as facts
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none

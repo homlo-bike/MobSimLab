@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Fifiko a fitila: mafi ƙanƙantar kore da ke rage wa sauran motsi idan an rage ja",
     "road.tsp_insert_green_s": "Fifiko a fitila: koren matakin da aka saka",
     "road.tsp_yellow_s": "Fifiko a fitila: rawaya kafin da bayan matakin da aka saka",
-    "road.tsp_late_min": "Fifiko a fitila: mintunan jinkiri da ake ɗaukar mota ta makara"
+    "road.tsp_late_min": "Fifiko a fitila: mintunan jinkiri da ake ɗaukar mota ta makara",
+    "road.signal_cycle_min_s": "Tsarin fitilu na hanya: mafi gajeren zagaye",
+    "road.signal_cycle_max_s": "Tsarin fitilu na hanya: mafi tsawon zagaye",
+    "road.signal_min_green_s": "Tsarin fitilu na hanya: mafi gajeren kore na wani lokaci",
+    "road.signal_intergreen_s": "Tsarin fitilu na hanya: rawaya da ja duka tsakanin lokuta biyu",
+    "road.green_wave_speed_kmh": "Tsarin fitilu na hanya: saurin raƙuman kore ga motoci"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

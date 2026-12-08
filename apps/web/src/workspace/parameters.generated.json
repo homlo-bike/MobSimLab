@@ -6205,6 +6205,76 @@
    }
   },
   {
+   "id": "road.signal_cycle_min_s",
+   "label": "Corridor signal plan: shortest cycle",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     30,
+     40,
+     60
+    ]
+   }
+  },
+  {
+   "id": "road.signal_cycle_max_s",
+   "label": "Corridor signal plan: longest cycle",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     90,
+     120,
+     150
+    ]
+   }
+  },
+  {
+   "id": "road.signal_min_green_s",
+   "label": "Corridor signal plan: shortest green of a phase",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "id": "road.signal_intergreen_s",
+   "label": "Corridor signal plan: yellow and all-red between two phases",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "road.green_wave_speed_kmh",
+   "label": "Corridor signal plan: speed of the green wave for cars",
+   "group": "Depots and streets",
+   "unit": "km/h",
+   "kind": "number",
+   "values": {
+    "*": [
+     35,
+     45,
+     50
+    ]
+   }
+  },
+  {
    "id": "road.conflict_ttc_s",
    "label": "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict",
    "group": "Depots and streets",

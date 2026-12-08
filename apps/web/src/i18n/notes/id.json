@@ -1287,6 +1287,11 @@
     "497b4ecb": "Hijau awal tidak boleh memangkas hijau gerakan lain di bawah minimumnya: sekitar 7 dtk di kota (5 dtk di jalan kecil, 10 dtk di tempat banyak pejalan kaki), agar tidak ada yang mendapat hijau terlalu pendek.",
     "264ba0f6": "Fase sisipan hanya perlu meloloskan bus atau trem yang menunggu: 6–12 dtk hijau, lalu siklus berlanjut dari tempat semula.",
     "a13373ec": "Kuning berlangsung 3 dtk di kebanyakan kota pada 50 km/jam, hingga 4 dtk di jalan lebih cepat; fase sisipan mendapat kuning yang sama di kedua sisi.",
-    "e85e5217": "Prioritas bersyarat biasanya untuk kendaraan yang terlambat 1–3 menit atau lebih, agar kendaraan tepat waktu tidak mengambil hijau lalu lintas silang; 2 menit sama dengan batas keterlambatan hasil."
+    "e85e5217": "Prioritas bersyarat biasanya untuk kendaraan yang terlambat 1–3 menit atau lebih, agar kendaraan tepat waktu tidak mengambil hijau lalu lintas silang; 2 menit sama dengan batas keterlambatan hasil.",
+    "8f302a64": "Siklus lampu di kota jarang di bawah 30 sampai 60 s, agar setiap fase mendapat hijau minimumnya dan pejalan kaki bisa menyeberang; siklus Webster untuk lalu lintas sepi dinaikkan ke nilai ini.",
+    "d90c7410": "Siklus yang lebih panjang hanya sedikit menambah kapasitas dan membuat semua orang menunggu lebih lama; sebagian besar kota membatasi siklus 120 s, hingga 150 s di simpang yang sangat padat. Siklus Webster untuk simpang mendekati kapasitas dipotong ke nilai ini.",
+    "b138e0d3": "Signal Timing Manual memberi hijau minimum 5 sampai 10 s, cukup bagi mobil yang menunggu untuk berangkat dan pejalan kaki untuk mulai menyeberang; 7 s cocok untuk sebagian besar jalan kota.",
+    "6619c978": "Pada 50 km/jam, kuning 3 sampai 4 s dan semua merah 1 sampai 2 s mengosongkan simpang sebelum fase berikutnya: sekitar 5 s antara dua hijau.",
+    "e48520c1": "Gelombang hijau diatur sedikit di bawah batas kecepatan agar mobil yang mengikutinya mendapat hijau: sekitar 45 km/jam di jalan 50 km/jam. Koridor dapat menetapkan kecepatannya sendiri."
   }
 }

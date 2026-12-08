@@ -1287,6 +1287,11 @@
     "497b4ecb": "Vervroegd groen mag het groen van een andere richting niet onder het minimum inkorten: ongeveer 7 s in de stad (5 s op zijstraten, 10 s waar veel voetgangers oversteken), zodat niemand te kort groen krijgt.",
     "264ba0f6": "Een ingevoegde fase hoeft alleen de wachtende bus of tram door te laten: 6 tot 12 s groen, daarna gaat de cyclus verder waar hij was.",
     "a13373ec": "Geel duurt in de meeste steden bij 50 km/u 3 s, op snellere wegen tot 4 s; een ingevoegde fase krijgt aan beide kanten hetzelfde geel.",
-    "e85e5217": "Voorwaardelijke prioriteit bedient meestal voertuigen die 1 tot 3 minuten of meer te laat zijn, zodat voertuigen op tijd geen groen van het kruisende verkeer nemen; 2 minuten past bij de vertragingsgrens van de resultaten."
+    "e85e5217": "Voorwaardelijke prioriteit bedient meestal voertuigen die 1 tot 3 minuten of meer te laat zijn, zodat voertuigen op tijd geen groen van het kruisende verkeer nemen; 2 minuten past bij de vertragingsgrens van de resultaten.",
+    "8f302a64": "Cycli in de stad zijn zelden korter dan 30 tot 60 s, zodat elke fase haar minimale groen krijgt en voetgangers kunnen oversteken; Websters cyclus voor weinig verkeer wordt hierheen verhoogd.",
+    "d90c7410": "Langere cycli voegen weinig capaciteit toe en laten iedereen langer wachten; de meeste steden begrenzen de cyclus op 120 s, tot 150 s op zeer drukke kruispunten. Websters cyclus voor een kruispunt bij zijn capaciteit wordt hierheen verkort.",
+    "b138e0d3": "Het Signal Timing Manual geeft een minimaal groen van 5 tot 10 s, genoeg om de wachtende auto’s te laten wegrijden en voetgangers te laten vertrekken; 7 s past bij de meeste stadsstraten.",
+    "6619c978": "Bij 50 km/h maken 3 tot 4 s geel en 1 tot 2 s alrood het kruispunt vrij voor de volgende fase: ongeveer 5 s tussen twee keer groen.",
+    "e48520c1": "Een groene golf wordt iets onder de maximumsnelheid gepland, zodat auto’s die hem volgen groen krijgen: ongeveer 45 km/h op een straat van 50 km/h. Een corridor kan een eigen snelheid instellen."
   }
 }

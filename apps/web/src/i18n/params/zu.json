@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Ukubekwa phambili emarobhothini: okuluhlaza okufushane kakhulu okusala kokunye ukunyakaza uma okubomvu kufushaniswa",
     "road.tsp_insert_green_s": "Ukubekwa phambili emarobhothini: okuluhlaza kwesigaba esifakiwe",
     "road.tsp_yellow_s": "Ukubekwa phambili emarobhothini: okuphuzi ngaphambi nangemva kwesigaba esifakiwe",
-    "road.tsp_late_min": "Ukubekwa phambili emarobhothini: imizuzu yokubambezeleka lapho imoto ibalwa njengesephuzile"
+    "road.tsp_late_min": "Ukubekwa phambili emarobhothini: imizuzu yokubambezeleka lapho imoto ibalwa njengesephuzile",
+    "road.signal_cycle_min_s": "Uhlelo lwamarobhothi lomzila: umjikelezo omfushane kakhulu",
+    "road.signal_cycle_max_s": "Uhlelo lwamarobhothi lomzila: umjikelezo omude kakhulu",
+    "road.signal_min_green_s": "Uhlelo lwamarobhothi lomzila: okuluhlaza okufushane kakhulu kwesigaba",
+    "road.signal_intergreen_s": "Uhlelo lwamarobhothi lomzila: okuphuzi nokubomvu konke phakathi kwezigaba ezimbili",
+    "road.green_wave_speed_kmh": "Uhlelo lwamarobhothi lomzila: isivinini segagasi eliluhlaza lezimoto"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

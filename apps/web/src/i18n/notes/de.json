@@ -1287,6 +1287,11 @@
     "497b4ecb": "Ein vorgezogenes Grün darf das Grün eines anderen Stroms nicht unter sein Minimum kürzen: etwa 7 s in Städten (5 s an Nebenstraßen, 10 s bei vielen Fußgängern), damit niemand ein zu kurzes Grün bekommt.",
     "264ba0f6": "Eine eingefügte Phase muss nur den wartenden Bus oder die Tram durchlassen: 6 bis 12 s Grün, danach läuft der Umlauf dort weiter, wo er war.",
     "a13373ec": "Gelb dauert in den meisten Städten bei 50 km/h 3 s, auf schnelleren Straßen bis 4 s; eine eingefügte Phase erhält auf beiden Seiten dasselbe Gelb.",
-    "e85e5217": "Bedingte Priorisierung bedient meist Fahrzeuge mit 1 bis 3 Minuten oder mehr Verspätung, damit pünktliche Fahrzeuge dem Querverkehr keine Grünzeit nehmen; 2 Minuten entsprechen der Verspätungsgrenze der Ergebnisse."
+    "e85e5217": "Bedingte Priorisierung bedient meist Fahrzeuge mit 1 bis 3 Minuten oder mehr Verspätung, damit pünktliche Fahrzeuge dem Querverkehr keine Grünzeit nehmen; 2 Minuten entsprechen der Verspätungsgrenze der Ergebnisse.",
+    "8f302a64": "Umläufe in der Stadt sind selten kürzer als 30 bis 60 s, damit jede Phase ihr Mindestgrün bekommt und Fußgänger queren können; Websters Umlauf für wenig Verkehr wird darauf angehoben.",
+    "d90c7410": "Längere Umläufe bringen kaum mehr Leistung und lassen alle länger warten; die meisten Städte begrenzen den Umlauf auf 120 s, an sehr belasteten Knoten auf 150 s. Websters Umlauf für einen Knoten nahe der Kapazität wird darauf gekürzt.",
+    "b138e0d3": "Das Signal Timing Manual nennt ein Mindestgrün von 5 bis 10 s, genug zum Anfahren der wartenden Autos und zum Losgehen der Fußgänger; 7 s passen zu den meisten Stadtstraßen.",
+    "6619c978": "Bei 50 km/h räumen 3 bis 4 s Gelb und 1 bis 2 s Alles-Rot den Knoten vor der nächsten Phase: etwa 5 s zwischen zwei Grün.",
+    "e48520c1": "Eine Grüne Welle wird etwas unter der zulässigen Geschwindigkeit geplant, damit Autos, die sie halten, Grün bekommen: etwa 45 km/h auf einer Straße mit 50 km/h. Ein Korridor kann eine eigene Geschwindigkeit setzen."
   }
 }

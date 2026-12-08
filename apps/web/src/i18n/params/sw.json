@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Kipaumbele cha taa: kijani kifupi zaidi kinachobaki kwa mienendo mingine nyekundu inapofupishwa",
     "road.tsp_insert_green_s": "Kipaumbele cha taa: kijani cha awamu iliyoingizwa",
     "road.tsp_yellow_s": "Kipaumbele cha taa: njano kabla na baada ya awamu iliyoingizwa",
-    "road.tsp_late_min": "Kipaumbele cha taa: dakika za kuchelewa ambazo gari huhesabiwa limechelewa"
+    "road.tsp_late_min": "Kipaumbele cha taa: dakika za kuchelewa ambazo gari huhesabiwa limechelewa",
+    "road.signal_cycle_min_s": "Mpango wa taa wa korido: mzunguko mfupi zaidi",
+    "road.signal_cycle_max_s": "Mpango wa taa wa korido: mzunguko mrefu zaidi",
+    "road.signal_min_green_s": "Mpango wa taa wa korido: kijani kifupi zaidi cha awamu",
+    "road.signal_intergreen_s": "Mpango wa taa wa korido: njano na nyekundu zote kati ya awamu mbili",
+    "road.green_wave_speed_kmh": "Mpango wa taa wa korido: kasi ya wimbi la kijani kwa magari"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

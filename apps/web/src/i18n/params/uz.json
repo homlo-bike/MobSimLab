@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Svetofor ustuvorligi: qizil qisqartirilganda boshqa oqimlarga qoladigan eng qisqa yashil",
     "road.tsp_insert_green_s": "Svetofor ustuvorligi: qo'shilgan fazaning yashili",
     "road.tsp_yellow_s": "Svetofor ustuvorligi: qo'shilgan fazadan oldin va keyin sariq",
-    "road.tsp_late_min": "Svetofor ustuvorligi: transport kechikkan hisoblanadigan kechikish daqiqalari"
+    "road.tsp_late_min": "Svetofor ustuvorligi: transport kechikkan hisoblanadigan kechikish daqiqalari",
+    "road.signal_cycle_min_s": "Koridor svetofor rejasi: eng qisqa sikl",
+    "road.signal_cycle_max_s": "Koridor svetofor rejasi: eng uzun sikl",
+    "road.signal_min_green_s": "Koridor svetofor rejasi: fazaning eng qisqa yashili",
+    "road.signal_intergreen_s": "Koridor svetofor rejasi: ikki faza orasidagi sariq va umumiy qizil",
+    "road.green_wave_speed_kmh": "Koridor svetofor rejasi: avtomobillar uchun yashil toʻlqin tezligi"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

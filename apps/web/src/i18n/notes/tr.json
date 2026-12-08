@@ -1287,6 +1287,11 @@
     "497b4ecb": "Erken yeşil başka bir akımın yeşilini asgarinin altına düşüremez: şehirde yaklaşık 7 s (ara sokaklarda 5 s, çok yaya geçen yerlerde 10 s), böylece kimse kullanılamayacak kadar kısa yeşil almaz.",
     "264ba0f6": "Eklenen faz yalnızca bekleyen otobüs veya tramvayı geçirmelidir: 6–12 s yeşil, sonra döngü kaldığı yerden sürer.",
     "a13373ec": "Sarı çoğu şehirde 50 km/sa'te 3 s, daha hızlı yollarda 4 s'ye kadar sürer; eklenen faz her iki tarafta aynı sarıyı alır.",
-    "e85e5217": "Koşullu öncelik genellikle 1–3 dakika veya daha fazla gecikmiş araçlara verilir, böylece zamanında olanlar çapraz trafiğin yeşilini almaz; 2 dakika sonuçlardaki gecikme sınırına denk gelir."
+    "e85e5217": "Koşullu öncelik genellikle 1–3 dakika veya daha fazla gecikmiş araçlara verilir, böylece zamanında olanlar çapraz trafiğin yeşilini almaz; 2 dakika sonuçlardaki gecikme sınırına denk gelir.",
+    "8f302a64": "Şehirde devreler nadiren 30–60 s altına iner; böylece her faz en az yeşilini alır ve yayalar karşıya geçebilir. Az trafikte Webster devresi bu değere yükseltilir.",
+    "d90c7410": "Daha uzun devreler kapasiteye az ekler ve herkesi daha uzun bekletir; çoğu şehir devreyi 120 s, çok yoğun kavşaklarda 150 s ile sınırlar. Kapasitesine yakın bir kavşağın Webster devresi bu değere kısaltılır.",
+    "b138e0d3": "Signal Timing Manual 5–10 s en az yeşil verir; bekleyen otomobillerin kalkmasına ve yayaların yola çıkmasına yeter. Çoğu şehir sokağına 7 s uyar.",
+    "6619c978": "50 km/sa hızda 3–4 s sarı ve 1–2 s tüm kırmızı, sonraki fazdan önce kavşağı boşaltır: iki yeşil arasında yaklaşık 5 s.",
+    "e48520c1": "Yeşil dalga hız sınırının biraz altında kurulur; ona uyan otomobiller yeşile denk gelir: 50 km/sa sokakta yaklaşık 45 km/sa. Bir koridor kendi hızını belirleyebilir."
   }
 }

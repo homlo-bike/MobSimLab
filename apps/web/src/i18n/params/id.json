@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Prioritas sinyal: hijau terpendek yang tersisa bagi gerakan lain saat merah dipersingkat",
     "road.tsp_insert_green_s": "Prioritas sinyal: hijau fase sisipan",
     "road.tsp_yellow_s": "Prioritas sinyal: kuning sebelum dan sesudah fase sisipan",
-    "road.tsp_late_min": "Prioritas sinyal: menit keterlambatan yang membuat kendaraan dianggap terlambat"
+    "road.tsp_late_min": "Prioritas sinyal: menit keterlambatan yang membuat kendaraan dianggap terlambat",
+    "road.signal_cycle_min_s": "Rencana sinyal koridor: siklus terpendek",
+    "road.signal_cycle_max_s": "Rencana sinyal koridor: siklus terpanjang",
+    "road.signal_min_green_s": "Rencana sinyal koridor: hijau terpendek suatu fase",
+    "road.signal_intergreen_s": "Rencana sinyal koridor: kuning dan semua merah antara dua fase",
+    "road.green_wave_speed_kmh": "Rencana sinyal koridor: kecepatan gelombang hijau untuk mobil"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "신호 우선: 적색을 줄일 때 다른 이동류에 남기는 최소 녹색",
     "road.tsp_insert_green_s": "신호 우선: 삽입 현시의 녹색",
     "road.tsp_yellow_s": "신호 우선: 삽입 현시 전후의 황색",
-    "road.tsp_late_min": "신호 우선: 지연으로 보는 늦은 분"
+    "road.tsp_late_min": "신호 우선: 지연으로 보는 늦은 분",
+    "road.signal_cycle_min_s": "코리도 신호 계획: 최단 주기",
+    "road.signal_cycle_max_s": "코리도 신호 계획: 최장 주기",
+    "road.signal_min_green_s": "코리도 신호 계획: 현시의 최단 녹색",
+    "road.signal_intergreen_s": "코리도 신호 계획: 두 현시 사이의 황색과 전적색",
+    "road.green_wave_speed_kmh": "코리도 신호 계획: 승용차 녹색 물결 속도"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

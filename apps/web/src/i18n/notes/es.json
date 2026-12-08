@@ -1287,6 +1287,11 @@
     "497b4ecb": "Un verde anticipado no puede recortar el verde de otro movimiento por debajo de su mínimo: unos 7 s en ciudad (5 s en calles secundarias, 10 s donde cruzan muchos peatones), para que nadie reciba un verde demasiado corto.",
     "264ba0f6": "Una fase insertada solo tiene que dejar pasar al autobús o tranvía que espera: 6 a 12 s de verde, y el ciclo sigue donde estaba.",
     "a13373ec": "El ámbar dura 3 s en la mayoría de las ciudades a 50 km/h, hasta 4 s en calles más rápidas; una fase insertada recibe el mismo ámbar a ambos lados.",
-    "e85e5217": "La prioridad condicional suele atender a vehículos con 1 a 3 minutos o más de retraso, para que los puntuales no quiten verde al tráfico transversal; 2 minutos coincide con el límite de retraso de los resultados."
+    "e85e5217": "La prioridad condicional suele atender a vehículos con 1 a 3 minutos o más de retraso, para que los puntuales no quiten verde al tráfico transversal; 2 minutos coincide con el límite de retraso de los resultados.",
+    "8f302a64": "En la ciudad los ciclos rara vez bajan de 30 a 60 s, para que cada fase tenga su verde mínimo y los peatones puedan cruzar; el ciclo de Webster para poco tráfico se eleva a este valor.",
+    "d90c7410": "Los ciclos más largos añaden poca capacidad y hacen esperar más a todos; la mayoría de las ciudades limitan el ciclo a 120 s, hasta 150 s en cruces muy cargados. El ciclo de Webster de un cruce cerca de su capacidad se recorta a este valor.",
+    "b138e0d3": "El Signal Timing Manual da un verde mínimo de 5 a 10 s, suficiente para que arranquen los coches en espera y los peatones empiecen a cruzar; 7 s sirven en la mayoría de las calles urbanas.",
+    "6619c978": "A 50 km/h, un ámbar de 3 a 4 s y un todo rojo de 1 a 2 s despejan el cruce antes de la fase siguiente: unos 5 s entre dos verdes.",
+    "e48520c1": "Una onda verde se calcula algo por debajo del límite de velocidad, para que los coches que la siguen encuentren verde: unos 45 km/h en una calle de 50 km/h. Un corredor puede fijar su propia velocidad."
   }
 }

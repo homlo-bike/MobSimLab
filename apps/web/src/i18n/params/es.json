@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Prioridad semafórica: verde mínimo que queda a los demás movimientos al acortar un rojo",
     "road.tsp_insert_green_s": "Prioridad semafórica: verde de una fase insertada",
     "road.tsp_yellow_s": "Prioridad semafórica: ámbar antes y después de una fase insertada",
-    "road.tsp_late_min": "Prioridad semafórica: minutos de retraso desde los que un vehículo va retrasado"
+    "road.tsp_late_min": "Prioridad semafórica: minutos de retraso desde los que un vehículo va retrasado",
+    "road.signal_cycle_min_s": "Plan semafórico del corredor: ciclo más corto",
+    "road.signal_cycle_max_s": "Plan semafórico del corredor: ciclo más largo",
+    "road.signal_min_green_s": "Plan semafórico del corredor: verde mínimo de una fase",
+    "road.signal_intergreen_s": "Plan semafórico del corredor: ámbar y todo rojo entre dos fases",
+    "road.green_wave_speed_kmh": "Plan semafórico del corredor: velocidad de la onda verde para coches"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

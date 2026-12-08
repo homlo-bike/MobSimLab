@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "Ưu tiên tín hiệu: xanh ngắn nhất còn lại cho các hướng khác khi rút ngắn đỏ",
     "road.tsp_insert_green_s": "Ưu tiên tín hiệu: xanh của pha chèn",
     "road.tsp_yellow_s": "Ưu tiên tín hiệu: vàng trước và sau pha chèn",
-    "road.tsp_late_min": "Ưu tiên tín hiệu: số phút trễ để xe được coi là trễ"
+    "road.tsp_late_min": "Ưu tiên tín hiệu: số phút trễ để xe được coi là trễ",
+    "road.signal_cycle_min_s": "Kế hoạch đèn của hành lang: chu kỳ ngắn nhất",
+    "road.signal_cycle_max_s": "Kế hoạch đèn của hành lang: chu kỳ dài nhất",
+    "road.signal_min_green_s": "Kế hoạch đèn của hành lang: thời gian xanh ngắn nhất của một pha",
+    "road.signal_intergreen_s": "Kế hoạch đèn của hành lang: vàng và đỏ toàn bộ giữa hai pha",
+    "road.green_wave_speed_kmh": "Kế hoạch đèn của hành lang: tốc độ làn sóng xanh cho ô tô"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

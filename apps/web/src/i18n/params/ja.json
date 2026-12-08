@@ -734,7 +734,12 @@
     "road.tsp_min_green_s": "信号優先：赤を短縮するとき他の流れに残す最短の青",
     "road.tsp_insert_green_s": "信号優先：挿入する現示の青",
     "road.tsp_yellow_s": "信号優先：挿入する現示の前後の黄",
-    "road.tsp_late_min": "信号優先：遅れとみなす遅延（分）"
+    "road.tsp_late_min": "信号優先：遅れとみなす遅延（分）",
+    "road.signal_cycle_min_s": "コリドーの信号計画：最短サイクル",
+    "road.signal_cycle_max_s": "コリドーの信号計画：最長サイクル",
+    "road.signal_min_green_s": "コリドーの信号計画：現示の最短青時間",
+    "road.signal_intergreen_s": "コリドーの信号計画：現示間の黄と全赤",
+    "road.green_wave_speed_kmh": "コリドーの信号計画：自動車向け系統速度"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",
