@@ -5200,6 +5200,22 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 1 | 1.25 | 1.5 | documented | read | [uk-green-book-2026](#src-uk-green-book-2026) | The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power 1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical evidence near 1.5, which give the low and high. |
 
+### Confidence label: high when less than this share of a result rests on unchecked values
+
+`appraisal.confidence.high_below` · unit: share · used by: appraisal: confidence labels
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.2 | 0.3 | 0.4 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | No guide sets a threshold. A result whose uncertainty rests less than a third on values nobody has checked is mostly backed by your own data and read sources; change the share to suit your review. |
+
+### Confidence label: low when at least this share of a result rests on unchecked values
+
+`appraisal.confidence.low_from` · unit: share · used by: appraisal: confidence labels
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.5 | 0.6 | 0.7 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | No guide sets a threshold. When most of a result's uncertainty rests on unchecked defaults, the result says more about the defaults than about the project; change the share to suit your review. |
+
 ## Energy supply systems
 
 Vehicles list the supply systems they support (`supplySystems`); a section can only be run by a vehicle

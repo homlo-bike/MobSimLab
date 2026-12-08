@@ -62,6 +62,14 @@ import {
   zoneIncomes,
 } from "../src/features/appraisal/equity";
 import type { Region } from "../src/features/benefits/regions";
+import { annuity, relatable } from "../src/features/appraisal/units";
+import {
+  confidence,
+  CONFIDENCE_HIGH,
+  CONFIDENCE_LOW,
+  inputChecked,
+  tableChecked,
+} from "../src/features/appraisal/confidence";
 
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
@@ -1924,5 +1932,56 @@ describe("who gains, by income band (#306)", () => {
       />,
     );
     expect(screen.getByText(/Run the demand model again to see who gains/)).toBeTruthy();
+  });
+});
+
+describe("confidence labels and relatable units (#314)", () => {
+  it("annualises a present value over the years of operation", () => {
+    // 2 years of works at 5 %: 1.05² × 0.05 ÷ (1 − 1.05^−10) = 0.1428.
+    expect(annuity(0.05, { build: 2, period: 10 })).toBeCloseTo(0.142779, 5);
+    expect(annuity(0, { build: 2, period: 10 })).toBe(0.1);
+  });
+
+  it("gives cost per km against the library's range, cost per trip, benefit per resident and tonnes", () => {
+    const p = appraise(input([line()]), 20).rows.find((r) => r.id === "total")!.central;
+    const t = { build: 1, period: 10 };
+    const u = relatable({ ...p, costs: 1000, benefits: 2000, rate: 0 }, t, 4, [40, 80, 160], 50, 20);
+    expect(u.perKm).toEqual([10, 20, 40]);
+    // 1,000 over 10 years = 100 a year for 50 trips; 2,000 over 10 years for 20 residents.
+    expect(u.costPerTrip).toBeCloseTo(2, 9);
+    expect(u.benefitPerResident).toBeCloseTo(10, 9);
+    expect(relatable(p, t, 0, [1, 1, 1], 0, null)).toMatchObject({
+      perKm: null,
+      costPerTrip: null,
+      benefitPerResident: null,
+    });
+  });
+
+  it("counts an input as checked when the planner entered it or its source was read", () => {
+    expect(inputChecked("appraisal.health.rr_cap", undefined, true)).toBe(1);
+    expect(inputChecked("appraisal.vot_growth", undefined, true)).toBe(0);
+    expect(inputChecked("appraisal.vot_growth", { "appraisal.vot_growth": 0.01 }, true)).toBe(1);
+    // A table's inputs count by its share of checked values: own values raise it.
+    const before = tableChecked("cost.", undefined);
+    expect(before).toBeGreaterThanOrEqual(0);
+    expect(before).toBeLessThan(1);
+    expect(tableChecked("cost.", { "cost.civil.at_grade_per_km": 9 })).toBeGreaterThan(before);
+  });
+
+  it("labels each result by the share of its swings that rests on unchecked values", () => {
+    const a = appraise(input([line({ userDay: 1000 })]), 20);
+    const c = confidence(a, PREFS, true);
+    for (const k of ["enpv", "user", "costs"] as const) {
+      expect(c[k]).not.toBeNull();
+      expect(c[k]!.unchecked).toBeGreaterThanOrEqual(0);
+      expect(c[k]!.unchecked).toBeLessThanOrEqual(1 + 1e-9);
+      expect(["high", "medium", "low"]).toContain(c[k]!.level);
+    }
+    // Moving the thresholds moves the label: everything is high below 100 %, low from 0 %.
+    expect(confidence(a, { ...PREFS, [CONFIDENCE_HIGH]: 1.01 }, true).enpv!.level).toBe("high");
+    expect(confidence(a, { ...PREFS, [CONFIDENCE_HIGH]: 0, [CONFIDENCE_LOW]: 0 }, true).enpv!.level).toBe(
+      "low",
+    );
+    expect(c.health).toBeNull();
   });
 });
