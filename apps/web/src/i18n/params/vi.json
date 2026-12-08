@@ -705,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "Thời gian chờ dự kiến của xe buýt ở nút giao dừng mọi hướng",
     "street.junction_wait_zebra_s": "Thời gian xe buýt mất khi giảm tốc trước vạch qua đường nơi người đi bộ được ưu tiên",
     "street.zebra_person_hold_s": "Một người trên vạch qua đường giữ xe buýt lại bao lâu",
-    "street.mixed_traffic_signal_share": "Phần trễ trong dòng xe của đường chính là chờ đèn tín hiệu"
+    "street.mixed_traffic_signal_share": "Phần trễ trong dòng xe của đường chính là chờ đèn tín hiệu",
+    "appraisal.health.count": "Lợi ích sức khỏe của việc đi bộ đến giao thông công cộng: 1 có tính, 0 không tính",
+    "appraisal.health.rr_walk": "Nguy cơ tương đối tử vong do mọi nguyên nhân với 168 phút đi bộ mỗi tuần (HEAT)",
+    "appraisal.health.rr_cap": "Nguy cơ tương đối thấp nhất mà đi bộ có thể mang lại (mức trần của lợi ích sức khỏe)",
+    "appraisal.health.mortality": "Số ca tử vong mỗi năm trên mỗi người đi bộ trước dự án (mọi nguyên nhân, mọi độ tuổi; trẻ em và người trên 80 tính là 0)",
+    "appraisal.health.trips_per_walker": "Số chuyến mỗi ngày trên mỗi người đi bộ (hai cho chuyến đi và về)",
+    "appraisal.health.vsl": "Giá trị sinh mạng thống kê ở EU, cho lợi ích sức khỏe",
+    "appraisal.fuel_tax.duty": "Thuế nhiên liệu mỗi lít mà chính phủ mất khi các chuyến ô tô chuyển đổi (0: không tính)",
+    "appraisal.fuel_tax.litres_per_km": "Nhiên liệu ô tô đốt mỗi km, cho thuế mất đi",
+    "appraisal.equity.count": "Trọng số công bằng trên lợi ích người sử dụng: 1 hiển thị bên cạnh kết quả không trọng số, 0 không tính",
+    "appraisal.equity.elasticity": "Độ co giãn của độ thỏa dụng biên của thu nhập trong trọng số công bằng"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",
@@ -790,6 +800,12 @@
     "boardings per route-km a day": "lượt lên xe trên mỗi km tuyến mỗi ngày",
     "boardings per vehicle a day": "lượt lên xe trên mỗi phương tiện đang chạy mỗi ngày",
     "trips/bus-hour": "chuyến đi/xe-giờ",
-    "people/h": "người/giờ"
+    "people/h": "người/giờ",
+    "relative risk": "nguy cơ tương đối",
+    "deaths per person a year": "số ca tử vong mỗi người mỗi năm",
+    "trips a day": "chuyến mỗi ngày",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ mỗi lít (2023, PPP)",
+    "litres per car-km": "lít mỗi xe-km ô tô"
   }
 }

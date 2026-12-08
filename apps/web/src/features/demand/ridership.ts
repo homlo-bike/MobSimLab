@@ -18,6 +18,11 @@ export interface DemandRidership {
   stops: Record<string, number>;
   /** The run's users' benefit and car-km saved, for the appraisal (null for runs made before it). */
   appraisal: DemandAppraisal | null;
+  /**
+   * Each zone's place, people and users' benefit of the weekday (by where the trips are produced), for who
+   * gains (#306); absent for runs made before the run split the benefit by zone.
+   */
+  zones?: { lonlat: [number, number]; people: number; benefit: number }[];
   /** Weekday departures per line id in the run (null for runs made before the run kept its headways). */
   departures?: Record<string, number> | null;
   /**
@@ -124,6 +129,21 @@ export function demandRidership(
     stations,
     stops,
     appraisal: result.appraisal ?? null,
+    ...(result.zones.some((z) => z.user_benefit !== undefined)
+      ? {
+          zones: result.zones.flatMap((z) =>
+            !z.lonlat
+              ? []
+              : [
+                  {
+                    lonlat: z.lonlat,
+                    people: z.people ?? 0,
+                    benefit: z.user_benefit ?? 0,
+                  },
+                ],
+          ),
+        }
+      : {}),
     departures: result.transit.lines.some((l) => l.patterns.some((p) => p.headway_s))
       ? lineDepartures(result.transit.lines, result.period_hours)
       : null,

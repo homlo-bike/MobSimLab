@@ -347,7 +347,10 @@
     "cdd1449a": "shawarwarin hanyoyi",
     "292f4b43": "kwaikwayon hanya: mashigai masu fifiko",
     "d44bd526": "mai tsara tafiya: ajiye mota ka hau",
-    "352f88c9": "mai tsara tafiya: ajiye keke ka hau"
+    "352f88c9": "mai tsara tafiya: ajiye keke ka hau",
+    "645d7843": "kimantawa: fa'idar lafiya",
+    "02807b7f": "kimantawa: harajin mai da aka rasa",
+    "26f0b2fe": "kimantawa: wa ke amfana"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1252,6 +1255,16 @@
     "47d931eb": "TCQSM babi na 6: hawa ta ƙofar gaba yayin biyan direba ko tabbatar da tikiti yana ɗaukar kusan 3–4.5 s ga kowane fasinja, gwargwadon yadda ake biya. Kwaikwayon hanya yana amfani da shi ga layukan titi masu karɓar kuɗi a cikin mota.",
     "6be53286": "Saurin ɗaya a kowane titi da mota za ta bi, tare da mahaɗar hanyoyi da cunkoso: kusan km 20/s a cikin gari mai cunkoso, km 30/s a titunan birni, km 45/s a manyan hanyoyin fita daga gari.",
     "b17a559e": "Neman wuri, ajiye mota da tafiya zuwa dandamali: ƴan mintuna a ƙaramin wurin ajiye mota kusa da tasha, goma ko fiye a babba.",
-    "97771411": "Yawancin masu ajiye mota su hau suna tuƙa ƴan kilomita zuwa kusan km 10 zuwa tasha; kaɗan ne ke tuƙa nesa idan tasha mafi kusa tana da wurin ajiye mota."
+    "97771411": "Yawancin masu ajiye mota su hau suna tuƙa ƴan kilomita zuwa kusan km 10 zuwa tasha; kaɗan ne ke tuƙa nesa idan tasha mafi kusa tana da wurin ajiye mota.",
+    "0a61b81b": "Fasinjojin da ke tuƙa mota a da yanzu suna tafiya a ƙafa zuwa tashoshinsu da dawowa; tafiya a ƙafa akai-akai tana rage haɗarin mutuwa da wuri. Sashen TAG A4.1 (sashe na 3) da hanyar WHO HEAT suna ƙirga wannan a matsayin fa'idar ayyukan sufuri. Zaɓinku ne — yana tsayawa a cikin gudanarwar Monte Carlo.",
+    "708c1f24": "HEAT tana ɗaukar sakamakon tafiya a ƙafa daga nazarin Kelly da abokansa (2014): minti 168 na tafiya a ƙafa a mako suna rage haɗarin mutuwa daga kowane dalili da 11 % (haɗarin dangi 0.89, tazarar amincewa ta 95 % daga 0.83 zuwa 0.96), kuma raguwar tana ƙaruwa daidai da mintuna. TAG A4.1 (3.2.11) tana amfani da wannan binciken. Lambobin kamar yadda ake yawan ambato su ne; ba a sami damar karanta takardar ba.",
+    "ddd643fd": "TAG A4.1 (3.2.11) tana iyakance fa'idar tafiya a ƙafa a haɗarin dangi na 0.70, bisa HEAT, domin dogon tafiya kada ta wuce abin da shaida ke goyon baya. Ana amfani da ita ga matsakaicin mai tafiya a ƙafa.",
+    "2c00f19c": "Tebur na 3.4 na TAG A4.1 yana ba da yawan mace-macen Ingila bisa shekaru da jinsi (GBD 2015), tebur na 3.1 kuma yana nuna waɗanda ke tafiya a ƙafa. Auna yawan masu shekara 20 zuwa 80 da waɗannan tafiye-tafiye, da ƙirga tafiye-tafiyen waɗanda ke ƙasa da 20 da sama da 80 ba tare da fa'ida ba (HEAT tana ƙirga tafiyar manya masu shekara 20 zuwa 74), yana ba da mutuwa 0.0033 a shekara ga kowane mai tafiya a ƙafa. Kimantawa tana daidaita shi da mace-macen manya a ƙasar (Bankin Duniya, yiwuwar mutuwa tsakanin shekara 15 da 60) idan aka kwatanta da Birtaniya. Ƙasa da sama: fasinjoji ƙanana ko manya.",
+    "78762836": "TAG A4.1 (3.2.7) tana ɗauka cewa 90 % na tafiye-tafiye a ƙafa wani ɓangare ne na zuwa da dawowa, don haka mutane 45 + 10 = 55 ne ke yin tafiye-tafiye 100, kowanne 1.82. Ƙarancin tafiye-tafiye ga kowane mutum yana raba tafiya ɗaya ga mutane da yawa, kowanne nesa da iyaka.",
+    "ea59db24": "Littafin jagora na kuɗaɗen waje na sufuri (2019, ƙari A) yana amfani da darajar OECD (2012) ga EU27: US$ miliyan 3.6 a farashin 2005, tsakanin miliyan 1.8 zuwa 5.4, wanda HEAT ma ke amfani da shi. An ɗaga shi zuwa 2023 da ma'aunin rage farashin GDP na Amurka (116.1 ÷ 77.4). Kimantawa tana canja shi zuwa ƙasar aikin da sassaucin samun kuɗi na kuɗin haɗari; darajar ku ta kanku tana maye gurbin duka biyun.",
+    "fb0130d6": "Babu wata buɗaɗɗiyar majiya da ke ba da harajin mai na kowace ƙasa, don haka 0 ne har sai kun shigar da harajin ƙasarku kan kowace lita. Canja wuri ne, ba asara ba ga al'umma: ba ya canza ENPV, kuma ana ƙirga shi a matsayin kuɗi ga kasafin gwamnati a cikin rabon fa'idoji da jimillar kuɗin gwamnati.",
+    "3b9e5ce2": "Matsakaiciyar mota tana fitar da kg 0.167 na CO2e a kowace kilomita daga bututun hayaƙi (DESNZ 2024), lita ɗaya ta fetur ko dizal kuma kusan kg 2.1 zuwa 2.5, don haka kusan lita 0.07 a kowace kilomita. Tsofaffin motoci da tituna masu cunkoso suna ƙona fiye da haka.",
+    "eede947a": "Kuɗi ɗaya yana da ƙima fiye ga gidan da ya fi talauci. Green Book tana ba da damar auna fa'idodi bisa kuɗin shigar waɗanda suka samu, kuma tana buƙatar a nuna sakamakon da aka auna kusa da wanda ba a auna ba, ba a madadinsa ba. A kashe ta tsohuwa; zaɓinku ne — ba ya canjawa a lissafin Monte Carlo.",
+    "86649419": "Green Book (2026) tana auna fa'idar rukuni da (tsakiyar kuɗin shigar ƙasa ÷ na rukunin) zuwa ƙarfin 1.25. Bitar ƙimar ragi ta ba da shawarar 1.25: ra'ayoyin masana suna kusa da 1, shaidun gwaji na Birtaniya kuma kusa da 1.5, waɗanda su ne ƙima mafi ƙasa da mafi sama."
   }
 }

@@ -36,12 +36,17 @@ export const APPRAISAL_INDICATORS = {
   population: "SP.POP.TOTL",
   /** Income shares of the five fifths of the population, lowest first (affordability). */
   quintiles: ["SI.DST.FRST.20", "SI.DST.02ND.20", "SI.DST.03RD.20", "SI.DST.04TH.20", "SI.DST.05TH.20"],
+  /** Adult mortality of men and of women (per 1,000 adults dying between 15 and 60): health benefit (#305). */
+  adultMortality: ["SP.DYN.AMRT.MA", "SP.DYN.AMRT.FE"],
 } as const;
+
+/** The country the library's death rates for the health benefit come from (England, TAG A4.1). */
+export const MORTALITY_REFERENCE = "GBR";
 
 export const APPRAISAL_SOURCES = [
   {
     name: "World Bank World Development Indicators",
-    note: "GDP per capita, PPP (NY.GDP.PCAP.PP.KD), road traffic deaths per 100,000 people from WHO estimates (SH.STA.TRAF.P5), households' final consumption, PPP (NE.CON.PRVT.PP.KD), population (SP.POP.TOTL) and income shares by fifth (SI.DST.*.20), latest year available; the European Union as the aggregate EUU.",
+    note: "GDP per capita, PPP (NY.GDP.PCAP.PP.KD), road traffic deaths per 100,000 people from WHO estimates (SH.STA.TRAF.P5), households' final consumption, PPP (NE.CON.PRVT.PP.KD), population (SP.POP.TOTL) and income shares by fifth (SI.DST.*.20) and adult mortality of men and women (SP.DYN.AMRT.MA, SP.DYN.AMRT.FE), latest year available; the European Union as the aggregate EUU, and the United Kingdom as the reference for adult mortality.",
     licence: "CC BY 4.0",
     url: "https://data.worldbank.org/",
   },
@@ -66,6 +71,12 @@ export interface AppraisalFacts {
   consumptionPpp: IndicatorValue | null;
   /** Income shares of the five fifths of the population (percent), lowest first; null when not surveyed. */
   quintiles: { year: number; shares: number[] } | null;
+  /**
+   * Adult mortality (per 1,000 adults dying between 15 and 60, men and women averaged) of the country and of
+   * the United Kingdom; null when either sex has no value.
+   */
+  adultMortality: IndicatorValue | null;
+  adultMortalityUk: IndicatorValue | null;
   /** Emission intensity of the country's electricity. */
   grid: GridIntensity | null;
   sources: typeof APPRAISAL_SOURCES;
@@ -214,6 +225,12 @@ export class EconomyService {
       ? await soft(this.worldBank.range(iso, I.population, consumption.year, consumption.year))
       : null;
     const pop = people?.[0]?.value ?? 0;
+    // Men and women averaged, the older of their two years.
+    const adults = async (code: string): Promise<IndicatorValue | null> => {
+      const [m, f] = await Promise.all(I.adultMortality.map((k) => soft(this.worldBank.latest(code, k))));
+      return m && f ? { year: Math.min(m.year, f.year), value: (m.value + f.value) / 2 } : null;
+    };
+    const [adultMortality, adultMortalityUk] = await Promise.all([adults(iso), adults(MORTALITY_REFERENCE)]);
     const surveyed = fifths.every((f) => f !== null) ? (fifths as IndicatorValue[]) : null;
     return {
       country,
@@ -228,6 +245,8 @@ export class EconomyService {
         surveyed && surveyed.every((f) => f.year === surveyed[0]!.year)
           ? { year: surveyed[0]!.year, shares: surveyed.map((f) => f.value) }
           : null,
+      adultMortality,
+      adultMortalityUk,
       grid,
       sources: APPRAISAL_SOURCES,
     };

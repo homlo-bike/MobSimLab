@@ -705,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "Waktu tunggu yang diharapkan sebuah bus di persimpangan berhenti semua arah",
     "street.junction_wait_zebra_s": "Waktu yang hilang saat bus melambat untuk zebra cross tempat pejalan kaki didahulukan",
     "street.zebra_person_hold_s": "Berapa lama satu orang di zebra cross menahan sebuah bus",
-    "street.mixed_traffic_signal_share": "Bagian tundaan dalam lalu lintas jalan utama yang berupa menunggu di lampu"
+    "street.mixed_traffic_signal_share": "Bagian tundaan dalam lalu lintas jalan utama yang berupa menunggu di lampu",
+    "appraisal.health.count": "Manfaat kesehatan berjalan kaki ke angkutan umum: 1 dihitung, 0 tidak",
+    "appraisal.health.rr_walk": "Risiko relatif meninggal karena sebab apa pun dengan 168 menit berjalan kaki per minggu (HEAT)",
+    "appraisal.health.rr_cap": "Risiko relatif terendah yang bisa dicapai berjalan kaki (batas manfaat kesehatan)",
+    "appraisal.health.mortality": "Kematian per tahun per pejalan kaki sebelum proyek (semua sebab dan usia; anak dan usia di atas 80 dihitung 0)",
+    "appraisal.health.trips_per_walker": "Perjalanan per hari per pejalan kaki (dua untuk pulang pergi)",
+    "appraisal.health.vsl": "Nilai statistik kehidupan di UE, untuk manfaat kesehatan",
+    "appraisal.fuel_tax.duty": "Pajak bahan bakar per liter yang hilang bagi pemerintah saat perjalanan mobil beralih (0: tidak dihitung)",
+    "appraisal.fuel_tax.litres_per_km": "Bahan bakar yang dipakai mobil per km, untuk pajak yang hilang",
+    "appraisal.equity.count": "Bobot keadilan pada manfaat pengguna: 1 ditampilkan di samping hasil tanpa bobot, 0 tidak dihitung",
+    "appraisal.equity.elasticity": "Elastisitas utilitas marginal pendapatan dalam bobot keadilan"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",
@@ -790,6 +800,12 @@
     "boardings per route-km a day": "naik penumpang per km jalur per hari",
     "boardings per vehicle a day": "naik penumpang per kendaraan yang beroperasi per hari",
     "trips/bus-hour": "perjalanan/jam-bus",
-    "people/h": "orang/jam"
+    "people/h": "orang/jam",
+    "relative risk": "risiko relatif",
+    "deaths per person a year": "kematian per orang per tahun",
+    "trips a day": "perjalanan per hari",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ per liter (2023, PPP)",
+    "litres per car-km": "liter per mobil-km"
   }
 }

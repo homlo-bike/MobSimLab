@@ -813,6 +813,72 @@ export const economicsEs = {
   "apr.bd.carbonCar": "Clima: gases de efecto invernadero de los vehículos-km ahorrados",
   "apr.bd.carbonService": "Clima: emisiones de la electricidad y el combustible del nuevo servicio",
   "apr.bd.carbonBuild": "Clima: emisiones de la construcción de la línea",
+  "apr.item.health": "Salud por caminar",
+  "apr.bd.health":
+    "Salud: los usuarios que antes conducían caminan hacia las paradas y desde ellas (OMS HEAT)",
+  "apr.bd.healthOff": "Salud por caminar: no se cuenta (preferencias del proyecto)",
+  "apr.col.health": "Salud",
+  "apr.bd.fuelTax": "Impuesto sobre el combustible perdido en los vehículo-km de coche ahorrados",
+  "apr.bd.fuelTaxNote":
+    "Una transferencia, fuera del VANE: un coste para el presupuesto público en la razón al coste neto para el Estado. 0 hasta que introduzca el impuesto sobre el combustible.",
+  "apr.note.noWalk":
+    "Esta ejecución de la demanda es anterior a que la evaluación contara la caminata a las paradas, por lo que el beneficio de salud está vacío. Vuelva a ejecutar el modelo de demanda para contarlo.",
+  "apr.group.health": "Salud por caminar e impuesto sobre el combustible perdido",
+  "apr.choice.health.0": "No se cuenta",
+  "apr.choice.health.1": "Se cuenta",
+  "apr.gains.title": "Quién gana",
+  "apr.gains.note":
+    "El beneficio de los usuarios del cálculo de demanda según el ingreso de la zona donde empiezan los viajes (el hogar, en los viajes desde casa). El ingreso de una zona es el PIB por habitante de la región que la rodea, fijado en la pestaña SIG, frente al del país: un promedio de la producción de todos, no el ingreso de los hogares según encuestas.",
+  "apr.gains.national":
+    "Los tramos son los quintiles de ingreso del país (Banco Mundial): cada zona va al quintil cuyo ingreso medio está más cerca del suyo.",
+  "apr.gains.area":
+    "No se conocen los quintiles de ingreso del país, así que los tramos son quintos de la población del área del proyecto, de menor a mayor ingreso.",
+  "apr.gains.none":
+    "Ninguna zona está en una región con PIB por habitante. Fije el PIB por habitante de las regiones en la pestaña SIG para repartir el beneficio de los usuarios por ingreso.",
+  "apr.gains.noZones":
+    "Este cálculo de demanda no reparte el beneficio de los usuarios por zona. Vuelva a ejecutar el modelo de demanda para ver quién gana.",
+  "apr.gains.lowestTwo":
+    "El {share} del beneficio de los usuarios va a los dos tramos de ingreso más bajos, donde vive el {people} de la población.",
+  "apr.gains.col.band": "Tramo de ingreso",
+  "apr.gains.col.income": "PIB por habitante frente al del país",
+  "apr.gains.col.people": "Parte de la población",
+  "apr.gains.col.benefit": "Beneficio de los usuarios por día laborable",
+  "apr.gains.col.benefitShare": "Parte del beneficio",
+  "apr.gains.col.score": "Parte del beneficio ÷ parte de la población",
+  "apr.gains.col.grade": "Calificación TAG",
+  "apr.gains.col.weight": "Ponderación de equidad",
+  "apr.gains.unknown": "Sin ingreso fijado",
+  "apr.gains.band.1": "Más bajo",
+  "apr.gains.band.2": "Segundo",
+  "apr.gains.band.3": "Medio",
+  "apr.gains.band.4": "Cuarto",
+  "apr.gains.band.5": "Más alto",
+  "apr.gains.grade.3": "Muy favorable",
+  "apr.gains.grade.2": "Moderadamente favorable",
+  "apr.gains.grade.1": "Ligeramente favorable",
+  "apr.gains.grade.0": "Neutral",
+  "apr.gains.grade.-1": "Ligeramente desfavorable",
+  "apr.gains.grade.-2": "Moderadamente desfavorable",
+  "apr.gains.grade.-3": "Muy desfavorable",
+  "apr.gains.gradeNote":
+    "Calificación TAG A4.2: la parte de un tramo en el beneficio frente a su parte de la población; hasta 5 puntos de diferencia cuenta como en línea.",
+  "apr.gains.weighted":
+    "Con ponderaciones de equidad (Green Book, elasticidad {e}): VANE {weighted}, junto a {enpv} sin ellas. Las ponderaciones multiplican el beneficio de los usuarios por {factor}; las zonas sin ingreso mantienen un peso de 1.",
+  "apr.group.equity": "Quién gana",
+  "apr.choice.equity.0": "No se cuentan",
+  "apr.choice.equity.1": "Junto a los resultados",
+  "apr.gains.access.title": "Acceso en 45 minutos en transporte público, por tramo de ingreso",
+  "apr.gains.access.note":
+    "Alcance medio de los residentes de cada tramo, antes → después del escenario, del acceso a oportunidades en la pestaña SIG.",
+  "apr.gains.access.none":
+    "Ejecute “{tool}” en Zonas de demanda de la pestaña SIG para añadir los empleos, escuelas y hospitales que alcanza cada tramo.",
+  "apr.gains.access.jobs": "Empleos",
+  "apr.gains.access.schools": "Escuelas",
+  "apr.gains.access.hospitals": "Hospitales",
+  "apr.gains.access.gaining": "Residentes que alcanzan más empleos",
+  "apr.perLitreUnit": "{currency} por litro",
+  "apr.healthOff": "no se usa: el beneficio de salud no se cuenta",
+  "apr.mortalityFactor": "× {factor} por la mortalidad adulta del país frente a la del Reino Unido",
   "apr.col.carbon": "Clima, neto",
   "apr.carbon.tonnes":
     "Gases de efecto invernadero en el período: {net} t CO2e ahorradas, netas ({car} t por los vehículos-km ahorrados, menos {service} t emitidas por el nuevo servicio y {build} t por la construcción); {year} t al año netas en el primer año de operación.",

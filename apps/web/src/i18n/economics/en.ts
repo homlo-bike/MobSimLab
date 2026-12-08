@@ -787,6 +787,71 @@ export const economicsEn = {
   "apr.bd.carbonCar": "Climate: greenhouse gases of the vehicle-km saved",
   "apr.bd.carbonService": "Climate: emissions of the new service's electricity and fuel",
   "apr.bd.carbonBuild": "Climate: emissions of building the line",
+  "apr.item.health": "Health from walking",
+  "apr.bd.health": "Health: riders who used to drive walk to and from the stops (WHO HEAT)",
+  "apr.bd.healthOff": "Health from walking: left out (Project preferences)",
+  "apr.col.health": "Health",
+  "apr.bd.fuelTax": "Fuel tax lost on the car-km saved",
+  "apr.bd.fuelTaxNote":
+    "A transfer, not in the ENPV: a cost to the public budget in the ratio to the net cost to government. 0 until you enter the fuel duty.",
+  "apr.note.noWalk":
+    "This demand run was made before the appraisal counted walking to the stops, so the health benefit is empty. Run the demand model again to count it.",
+  "apr.group.health": "Health from walking and fuel tax lost",
+  "apr.choice.health.0": "Left out",
+  "apr.choice.health.1": "Counted",
+  "apr.gains.title": "Who gains",
+  "apr.gains.note":
+    "The users' benefit of the demand run by the income of the zone where the trips start (the home, for trips from home). A zone's income is the GDP per person of the region around it, set in the GIS tab, against the country's: an average of everyone's output, not household income from surveys.",
+  "apr.gains.national":
+    "The bands are the country's income fifths (World Bank): each zone goes to the fifth whose average income is nearest its own.",
+  "apr.gains.area":
+    "The country's income fifths are not known, so the bands are fifths of the project area's people, lowest income first.",
+  "apr.gains.none":
+    "No zone lies in a region with a GDP per person. Set GDP per person on regions in the GIS tab to split the users' benefit by income.",
+  "apr.gains.noZones":
+    "This demand run does not split the users' benefit by zone. Run the demand model again to see who gains.",
+  "apr.gains.lowestTwo":
+    "{share} of the users' benefit goes to the two lowest income bands, which hold {people} of the people.",
+  "apr.gains.col.band": "Income band",
+  "apr.gains.col.income": "GDP per person against the country's",
+  "apr.gains.col.people": "Share of people",
+  "apr.gains.col.benefit": "Users' benefit a weekday",
+  "apr.gains.col.benefitShare": "Share of the benefit",
+  "apr.gains.col.score": "Benefit share ÷ people share",
+  "apr.gains.col.grade": "TAG grade",
+  "apr.gains.col.weight": "Equity weight",
+  "apr.gains.unknown": "No income set",
+  "apr.gains.band.1": "Lowest",
+  "apr.gains.band.2": "Second",
+  "apr.gains.band.3": "Middle",
+  "apr.gains.band.4": "Fourth",
+  "apr.gains.band.5": "Highest",
+  "apr.gains.grade.3": "Large beneficial",
+  "apr.gains.grade.2": "Moderate beneficial",
+  "apr.gains.grade.1": "Slight beneficial",
+  "apr.gains.grade.0": "Neutral",
+  "apr.gains.grade.-1": "Slight adverse",
+  "apr.gains.grade.-2": "Moderate adverse",
+  "apr.gains.grade.-3": "Large adverse",
+  "apr.gains.gradeNote":
+    "TAG A4.2 grade: a band's share of the benefit against its share of the people; within 5 points counts as in line.",
+  "apr.gains.weighted":
+    "With equity weights (Green Book, elasticity {e}): ENPV {weighted}, beside {enpv} without them. The weights multiply the users' benefit by {factor}; zones without an income keep a weight of 1.",
+  "apr.group.equity": "Who gains",
+  "apr.choice.equity.0": "Left out",
+  "apr.choice.equity.1": "Shown beside the results",
+  "apr.gains.access.title": "Access within 45 minutes by public transport, by income band",
+  "apr.gains.access.note":
+    "Each band's residents' average reach, before → after the scenario, from Access to opportunities in the GIS tab.",
+  "apr.gains.access.none":
+    "Run {tool} under Demand zones in the GIS tab to add the jobs, schools and hospitals each band can reach.",
+  "apr.gains.access.jobs": "Jobs",
+  "apr.gains.access.schools": "Schools",
+  "apr.gains.access.hospitals": "Hospitals",
+  "apr.gains.access.gaining": "Residents who reach more jobs",
+  "apr.perLitreUnit": "{currency} per litre",
+  "apr.healthOff": "not used: the health benefit is left out",
+  "apr.mortalityFactor": "× {factor} for the country's adult mortality against the United Kingdom's",
   "apr.col.carbon": "Climate, net",
   "apr.carbon.tonnes":
     "Greenhouse gases over the period: {net} t CO2e saved, net ({car} t by the vehicle-km saved, less {service} t emitted by the new service and {build} t by construction); {year} t a year net in the first year of operation.",

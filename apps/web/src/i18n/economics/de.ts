@@ -815,6 +815,73 @@ export const economicsDe = {
   "apr.bd.carbonCar": "Klima: Treibhausgase der eingesparten Fahrzeug-km",
   "apr.bd.carbonService": "Klima: Emissionen aus Strom und Kraftstoff des neuen Angebots",
   "apr.bd.carbonBuild": "Klima: Emissionen aus dem Bau der Linie",
+  "apr.item.health": "Gesundheit durch Gehen",
+  "apr.bd.health":
+    "Gesundheit: Fahrgäste, die früher Auto fuhren, gehen zu den Haltestellen und von ihnen weg (WHO HEAT)",
+  "apr.bd.healthOff": "Gesundheit durch Gehen: nicht gezählt (Projekteinstellungen)",
+  "apr.col.health": "Gesundheit",
+  "apr.bd.fuelTax": "Entgangene Mineralölsteuer auf die eingesparten Pkw-km",
+  "apr.bd.fuelTaxNote":
+    "Eine Umverteilung, nicht im ENPV: Kosten für den öffentlichen Haushalt im Verhältnis zu den Nettokosten für den Staat. 0, bis Sie die Mineralölsteuer eingeben.",
+  "apr.note.noWalk":
+    "Dieser Nachfragelauf entstand, bevor die Bewertung das Gehen zu den Haltestellen zählte, daher ist der Gesundheitsnutzen leer. Führen Sie das Nachfragemodell erneut aus, um ihn zu zählen.",
+  "apr.group.health": "Gesundheit durch Gehen und entgangene Mineralölsteuer",
+  "apr.choice.health.0": "Nicht gezählt",
+  "apr.choice.health.1": "Gezählt",
+  "apr.gains.title": "Wer profitiert",
+  "apr.gains.note":
+    "Der Nutzen für die Fahrgäste aus dem Nachfragelauf nach dem Einkommen der Zone, in der die Wege beginnen (bei Wegen von zu Hause die Wohnung). Das Einkommen einer Zone ist das BIP pro Kopf der Region um sie, im GIS-Tab gesetzt, gegenüber dem des Landes: ein Durchschnitt der Wirtschaftsleistung aller, kein Haushaltseinkommen aus Erhebungen.",
+  "apr.gains.national":
+    "Die Gruppen sind die Einkommensfünftel des Landes (Weltbank): Jede Zone kommt in das Fünftel, dessen durchschnittliches Einkommen ihrem am nächsten liegt.",
+  "apr.gains.area":
+    "Die Einkommensfünftel des Landes sind nicht bekannt, daher sind die Gruppen Fünftel der Bevölkerung des Projektgebiets, niedrigstes Einkommen zuerst.",
+  "apr.gains.none":
+    "Keine Zone liegt in einer Region mit BIP pro Kopf. Setzen Sie im GIS-Tab das BIP pro Kopf für Regionen, um den Nutzen für die Fahrgäste nach Einkommen aufzuteilen.",
+  "apr.gains.noZones":
+    "Dieser Nachfragelauf teilt den Nutzen für die Fahrgäste nicht nach Zonen auf. Starten Sie das Nachfragemodell erneut, um zu sehen, wer profitiert.",
+  "apr.gains.lowestTwo":
+    "{share} des Nutzens für die Fahrgäste geht an die zwei niedrigsten Einkommensgruppen, in denen {people} der Menschen leben.",
+  "apr.gains.col.band": "Einkommensgruppe",
+  "apr.gains.col.income": "BIP pro Kopf gegenüber dem des Landes",
+  "apr.gains.col.people": "Anteil der Menschen",
+  "apr.gains.col.benefit": "Nutzen für die Fahrgäste je Werktag",
+  "apr.gains.col.benefitShare": "Anteil am Nutzen",
+  "apr.gains.col.score": "Nutzenanteil ÷ Bevölkerungsanteil",
+  "apr.gains.col.grade": "TAG-Bewertung",
+  "apr.gains.col.weight": "Verteilungsgewicht",
+  "apr.gains.unknown": "Kein Einkommen gesetzt",
+  "apr.gains.band.1": "Niedrigste",
+  "apr.gains.band.2": "Zweite",
+  "apr.gains.band.3": "Mittlere",
+  "apr.gains.band.4": "Vierte",
+  "apr.gains.band.5": "Höchste",
+  "apr.gains.grade.3": "Stark positiv",
+  "apr.gains.grade.2": "Mäßig positiv",
+  "apr.gains.grade.1": "Leicht positiv",
+  "apr.gains.grade.0": "Neutral",
+  "apr.gains.grade.-1": "Leicht negativ",
+  "apr.gains.grade.-2": "Mäßig negativ",
+  "apr.gains.grade.-3": "Stark negativ",
+  "apr.gains.gradeNote":
+    "TAG-A4.2-Bewertung: der Anteil einer Gruppe am Nutzen gegenüber ihrem Anteil an den Menschen; bis 5 Prozentpunkte Abstand gilt als gleichauf.",
+  "apr.gains.weighted":
+    "Mit Verteilungsgewichten (Green Book, Elastizität {e}): ENPV {weighted}, neben {enpv} ohne sie. Die Gewichte vervielfachen den Nutzen für die Fahrgäste mit {factor}; Zonen ohne Einkommen behalten das Gewicht 1.",
+  "apr.group.equity": "Wer profitiert",
+  "apr.choice.equity.0": "Nicht berücksichtigt",
+  "apr.choice.equity.1": "Neben den Ergebnissen gezeigt",
+  "apr.gains.access.title": "Erreichbarkeit in 45 Minuten mit dem ÖPNV, nach Einkommensgruppe",
+  "apr.gains.access.note":
+    "Durchschnittliche Erreichbarkeit der Bewohner jeder Gruppe, vorher → nachher, aus „Erreichbarkeit von Zielen“ im GIS-Tab.",
+  "apr.gains.access.none":
+    "Starten Sie “{tool}” unter Nachfragezonen im GIS-Tab, um die für jede Gruppe erreichbaren Arbeitsplätze, Schulen und Krankenhäuser zu ergänzen.",
+  "apr.gains.access.jobs": "Arbeitsplätze",
+  "apr.gains.access.schools": "Schulen",
+  "apr.gains.access.hospitals": "Krankenhäuser",
+  "apr.gains.access.gaining": "Bewohner, die mehr Arbeitsplätze erreichen",
+  "apr.perLitreUnit": "{currency} je Liter",
+  "apr.healthOff": "nicht verwendet: der Gesundheitsnutzen wird nicht gezählt",
+  "apr.mortalityFactor":
+    "× {factor} für die Erwachsenensterblichkeit des Landes gegenüber der des Vereinigten Königreichs",
   "apr.col.carbon": "Klima, netto",
   "apr.carbon.tonnes":
     "Treibhausgase über den Zeitraum: {net} t CO2e netto eingespart ({car} t durch die eingesparten Fahrzeug-km, abzüglich {service} t aus dem neuen Angebot und {build} t aus dem Bau); {year} t netto pro Jahr im ersten Betriebsjahr.",

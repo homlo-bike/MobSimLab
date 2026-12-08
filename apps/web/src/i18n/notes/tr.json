@@ -347,7 +347,10 @@
     "cdd1449a": "hat önerileri",
     "292f4b43": "yol simülasyonu: öncelikli geçitler",
     "d44bd526": "yolculuk planlayıcı: park et devam et",
-    "352f88c9": "yolculuk planlayıcı: bisiklet ve toplu taşıma"
+    "352f88c9": "yolculuk planlayıcı: bisiklet ve toplu taşıma",
+    "645d7843": "değerlendirme: sağlık faydası",
+    "02807b7f": "değerlendirme: kaybedilen akaryakıt vergisi",
+    "26f0b2fe": "değerlendirme: kim kazanıyor"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1252,6 +1255,16 @@
     "47d931eb": "TCQSM bölüm 6: sürücüye ödeyerek veya bilet doğrulatarak ön kapıdan biniş, ödeme şekline göre yolcu başına yaklaşık 3–4,5 s sürer. Yol simülasyonu bunu ücreti araçta alan cadde hatlarında kullanır.",
     "6be53286": "Otomobillere açık her sokakta tek hız, kavşaklar ve trafik dahil: kalabalık şehir merkezinde yaklaşık 20 km/sa, şehir sokaklarında 30 km/sa, şehir dışına çıkan ana yollarda 45 km/sa.",
     "b17a559e": "Yer bulmak, park etmek ve perona yürümek: istasyon yanındaki küçük otoparkta birkaç dakika, büyük otoparkta on veya daha fazla.",
-    "97771411": "Park et devam et kullanıcılarının çoğu istasyona birkaç kilometreden yaklaşık 10 km'ye kadar araç sürer; daha yakın bir istasyonda otopark varsa daha uzağa gidenler azdır."
+    "97771411": "Park et devam et kullanıcılarının çoğu istasyona birkaç kilometreden yaklaşık 10 km'ye kadar araç sürer; daha yakın bir istasyonda otopark varsa daha uzağa gidenler azdır.",
+    "0a61b81b": "Eskiden araba kullanan yolcular duraklarına yürüyerek gidip geliyor; düzenli yürümek erken ölüm riskini azaltır. TAG birimi A4.1 (bölüm 3) ve DSÖ HEAT yöntemi bunu ulaşım projelerinin bir faydası olarak sayar. Sizin seçiminiz — Monte Carlo çalıştırmasında sabit tutulur.",
+    "708c1f24": "HEAT, Kelly ve ark. (2014) meta-analizinin yürüme sonucunu alır: haftada 168 dakika yürümek herhangi bir nedenle ölüm riskini %11 azaltır (göreli risk 0,89, %95 güven aralığı 0,83–0,96) ve azalma dakikalarla orantılı büyür. TAG A4.1 (3.2.11) aynı çalışmayı kullanır. Rakamlar yaygın olarak aktarıldığı gibidir; makale okunamadı.",
+    "ddd643fd": "TAG A4.1 (3.2.11), HEAT'i izleyerek yürümenin faydasını 0,70 göreli riskle sınırlar; böylece uzun bir yürüyüş kanıtların desteklediğinin ötesinde sayılmaz. Ortalama yürüyen kişiye uygulanır.",
+    "2c00f19c": "TAG A4.1 tablo 3.4, İngiltere'nin yaş ve cinsiyete göre ölüm oranlarını (GBD 2015), tablo 3.1 ise yürüme yolculuklarını kimin yaptığını verir. 20–80 yaş oranlarının bu yolculuklarla ağırlıklandırılması ve 20 yaş altı ile 80 yaş üstünün yolculuklarının faydasız sayılması (HEAT 20–74 yaş yetişkinlerin yürüyüşünü sayar), yürüyen kişi başına yılda 0,0033 ölüm verir. Değerlendirme bunu ülkenin yetişkin ölümlülüğüyle (Dünya Bankası, 15 ile 60 yaş arasında ölme olasılığı) Birleşik Krallık'ınkine göre ölçekler. Düşük ve yüksek: daha genç veya daha yaşlı yolcular.",
+    "78762836": "TAG A4.1 (3.2.7) yürüme yolculuklarının %90'ının bir gidiş-dönüşün parçası olduğunu varsayar; 100 yolculuğu 45 + 10 = 55 kişi yapar, kişi başına 1,82. Kişi başına daha az yolculuk aynı yürüyüşü daha çok kişiye yayar, her biri tavandan daha uzak olur.",
+    "ea59db24": "Ulaşımın dışsal maliyetleri el kitabı (2019, ek A), AB27 için OECD (2012) değerini kullanır: 2005 fiyatlarıyla 3,6 milyon US$, aralık 1,8–5,4 milyon; HEAT de bunu kullanır. ABD GSYH deflatörüyle 2023'e taşındı (116,1 ÷ 77,4). Değerlendirme bunu kaza maliyetinin gelir esnekliğiyle projenin ülkesine aktarır; kendi değeriniz ikisinin de yerini alır.",
+    "fb0130d6": "Hiçbir açık kaynak her ülkenin akaryakıt vergisini vermez, bu yüzden ülkenizin litre başına vergisini girene kadar 0'dır. Bu bir transferdir, toplum için kayıp değildir: ENBD'yi değiştirmez ve faydaların devletin net maliyetine oranında kamu bütçesi için maliyet olarak sayılır.",
+    "3b9e5ce2": "Ortalama bir otomobil egzozdan km başına 0,167 kg CO2e salar (DESNZ 2024), bir litre benzin veya dizel yaklaşık 2,1–2,5 kg; yani km başına yaklaşık 0,07 litre. Daha eski arabalar ve sıkışık sokaklar daha fazla yakar.",
+    "eede947a": "Aynı para daha yoksul bir hane için daha değerlidir. Green Book, faydaların onları alanların gelirine göre ağırlıklandırılmasına izin verir ve ağırlıklı sonuçların ağırlıksız sonuçların yerine değil yanında gösterilmesini ister. Varsayılan olarak kapalı; sizin seçiminiz — Monte Carlo hesabında sabit tutulur.",
+    "86649419": "Green Book (2026) bir grubun faydasını (ülkenin medyan geliri ÷ grubunki) üssü 1,25 ile ağırlıklandırır. İskonto oranı incelemesi 1,25 önerir: uzman görüşleri 1 civarında, İngiltere'nin ampirik kanıtı 1,5 civarındadır; bunlar düşük ve yüksek değeri verir."
   }
 }
