@@ -111,6 +111,7 @@ export class McpController {
         results: this.results,
         contents: this.contents,
         plugins: this.plugins,
+        projectRuns: this.projectRuns,
       },
       instanceName: inst.name,
       listing: ([req.body] as unknown[])

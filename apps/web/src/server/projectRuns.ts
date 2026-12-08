@@ -1,14 +1,31 @@
 /**
- * The Simulator tab's road run as the page builds it, for the API (MCP `start_road_run`). Built by
- * `vite build -c vite.runs.config.ts` into apps/api/wasm/project-runs, so an agent's run is the same run a
- * planner starts with the same project: the same lines, depots, street and junction setups, depot layouts and
- * dwells from passengers.
+ * The Simulator tab's road run as the page builds it, for the API (MCP `start_road_run`), and the Tables tab's
+ * cost estimate as the page works it out (MCP `get_cost_tables`). Built by `vite build -c vite.runs.config.ts`
+ * into apps/api/wasm/project-runs, so an agent's run is the same run a planner starts with the same project (the
+ * same lines, depots, street and junction setups, depot layouts and dwells from passengers), and its costs the
+ * costs the planner reads.
  *
  * It runs in a worker thread of the API, one project at a time: the project's weekday service day, own vehicles
  * and plugins are set for the whole module, as the Workspace sets them for the open project. The data the page
- * asks the API for (country figures, population, buildings and places of a tile) the thread asks the API for.
+ * asks the API for (country figures, population, buildings and places of a tile, terrain heights) the thread asks
+ * the API for.
  */
 import { initSync as initDepot, analyse_depot } from "../wasm/depot-layout/depot_layout_wasm.js";
+import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
+import { type BenefitIndicators, countryFigures } from "../features/benefits/data";
+import { countryOfCurrency } from "../features/costs/currencies";
+import { chosenCurrency, convertTo, type ProjectCurrency, RATE_PREF } from "../features/costs/currency";
+import { type CountryEconomy, type PlaceCountry, type Prices, pricesFrom } from "../features/costs/economy";
+import { landValueAt } from "../features/costs/land";
+import { type Estimate as CostEstimate, estimate, isConstruction, sum } from "../features/costs/model";
+import { libraryValue, type Triple } from "../features/costs/params";
+import { loadRailEngine } from "../features/railways/engine";
+import { railValues, setProjectRailRules } from "../features/railways/projectRules";
+import type { LineReport, LonLat, Network, RailView } from "../features/railways/types";
+import { buildRailway } from "../features/tables/railBuild";
+import { ferryLines } from "../features/tables/ferries";
+import { ropewayLines } from "../features/tables/ropeways";
+import type { SavedPluginLine } from "../kits/saved";
 import { type BenefitsApi, inBatches } from "../features/benefits/data";
 import type { BenefitsDoc } from "../features/benefits/formulas";
 import { paramValue as benefitParam } from "../features/benefits/params";
@@ -40,21 +57,32 @@ import {
   setActivePlugins,
 } from "../plugins/registry";
 import { calendarFrom, serviceDayFor } from "../workspace/calendar";
-import type { PreferencesDoc } from "../workspace/preferences";
+import {
+  delaysFrom,
+  designTextsFrom,
+  designValuesFrom,
+  type PreferencesDoc,
+  switchChoiceFrom,
+} from "../workspace/preferences";
 
 let depotReady = false;
+let railReady = false;
 
 /**
- * Purpose: instantiate the depot layout engine's WebAssembly module (once per thread).
- * Inputs: the bytes of depot_layout_wasm_bg.wasm, which the build copies next to this bundle.
+ * Purpose: instantiate the depot layout and rail design engines' WebAssembly modules (once per thread).
+ * Inputs: the bytes of depot_layout_wasm_bg.wasm and rail_design_wasm_bg.wasm, which the build copies next to
+ * this bundle.
  */
-export function initEngines(depot: Uint8Array): void {
+export function initEngines(depot: Uint8Array, rail?: Uint8Array): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
+  if (rail && !railReady) initRail({ module: rail });
+  railReady ||= !!rail;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
 export interface ProjectDocs {
+  railway?: unknown;
   "street-lines"?: unknown;
   depots?: unknown;
   "street-setups"?: unknown;
@@ -260,4 +288,191 @@ export async function roadRun(
       dwellNote,
     };
   });
+}
+
+/** The price base year of the unit costs (as the cost tables have it). */
+const BASE_YEAR = libraryValue("cost.price_base_year", "*")[1];
+
+/** The data the cost tables ask the API for, answered by the API with the project's kept figures. */
+export interface CostApi {
+  /** The country a point lies in. */
+  countryAt(at: LonLat): Promise<PlaceCountry>;
+  /** A country's PPP factor, exchange rate and the US GDP deflator for a price base year. */
+  economy(code: string, baseYear: number): Promise<CountryEconomy>;
+  /** A country's figures for the benefit tables (GDP per person for the value of land). */
+  indicators(code: string): Promise<BenefitIndicators>;
+  /** Ground heights at points, m (null without data), from the project's terrain source. */
+  heights(points: LonLat[]): Promise<(number | null)[]>;
+}
+
+/** What the cost tables work out, as the Tables tab hands it to its other sections. */
+export interface CostTablesBuilt {
+  estimate: CostEstimate;
+  /** Construction and operating totals a year (low, central, high), in the currency. */
+  construction: Triple;
+  operating: Triple;
+  /** ISO 4217 code the amounts are in, or null for the country's unknown currency. */
+  currency: string | null;
+  /** The country the prices are of (ISO code), or null when no place is known. */
+  country: string | null;
+  /** The country's World Bank income group, or null. */
+  income: string | null;
+  /** The factor from the country's currency to the project's. */
+  rate: number;
+  prices: Prices;
+  /** Units of the currency per 2023 international dollar and per 2023 US$. */
+  perIntl: number;
+  perUsd: number;
+  /** What kept a part out: the railway's build, the country's figures, the currency's rate. */
+  notes: string[];
+}
+
+const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/**
+ * Purpose: the project's currency and its rate per US$, as Project preferences has it: the project's own rate,
+ * else the World Bank's exchange rate of the country that uses the currency (the US$ is 1). Null when the
+ * project chose none, or the rate is missing (said in `notes`).
+ */
+async function projectCurrency(
+  prefs: PreferencesDoc | null,
+  api: CostApi,
+  notes: string[],
+): Promise<ProjectCurrency | null> {
+  const chosen = chosenCurrency(prefs);
+  if (!chosen) return null;
+  if (chosen === "USD") return { code: "USD", perUsd: 1, year: null, own: false };
+  const ownRaw = prefs?.values?.[RATE_PREF];
+  if (typeof ownRaw === "number" && Number.isFinite(ownRaw) && ownRaw > 0)
+    return { code: chosen, perUsd: ownRaw, year: null, own: true };
+  const country = countryOfCurrency(chosen);
+  try {
+    const fx = country ? (await api.economy(country, BASE_YEAR)).fx : null;
+    if (fx && fx.value > 0) return { code: chosen, perUsd: fx.value, year: fx.year, own: false };
+  } catch {
+    // Missing below.
+  }
+  notes.push(`no exchange rate for the project's currency ${chosen}: amounts stay in the country's currency`);
+  return null;
+}
+
+/**
+ * Purpose: the Tables tab's cost estimate of the project as the cost tables work it out: the railway built with
+ * its terrain heights and its service lines published, the street lines, the plugin tools' cable car and ferry
+ * lines, the country's prices (the cost tables' country, else the project's, else the country at the drawing)
+ * in the project's currency, and the value of land where tracks need it bought.
+ * Inputs: the project's documents (as saved, not a calculated snapshot), its plugins, the project area's main
+ * country (or null), and the data calls answered by the API. Output: the estimate with its prices and currency.
+ * Throws when the rail engine was not loaded.
+ */
+export async function costTables(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  api: CostApi,
+): Promise<CostTablesBuilt> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  setProjectRailRules({
+    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
+    switchChoice: switchChoiceFrom(prefs),
+  });
+  try {
+    return await inProject(prefs, docs.fleet, plugins, async () => {
+      const notes: string[] = [];
+      const values = prefs?.values;
+      const railway = (docs.railway ?? null) as Network | null;
+      const streetLines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
+        []) as SavedStreetLine[];
+      const on = pluginTools().map((t) => t.id);
+      const savedTools = ((docs["plugin-lines"] as { tools?: Record<string, SavedPluginLine> } | null)
+        ?.tools ?? {}) as Record<string, SavedPluginLine>;
+      const pluginLines = Object.fromEntries(
+        Object.entries(savedTools).filter(([key]) => lineToolId(key, on) !== null),
+      );
+      const costs = (docs.costs ?? null) as { country?: string | null } | null;
+      const regions = ((docs.regions as { regions?: Region[] } | null)?.regions ?? []) as Region[];
+
+      // The railway as the engine builds it, with its service lines as published.
+      let rail: { view: RailView; reports: Record<string, LineReport> } | null = null;
+      if (railway?.tracks.length)
+        try {
+          const b = await buildRailway(railway, loadRailEngine, (points) => api.heights(points));
+          rail = { view: b.view, reports: b.reports };
+        } catch (e) {
+          notes.push(
+            `the railway could not be built (${errorText(e)}): its tracks are costed without the engine's design`,
+          );
+        }
+
+      // The country: the cost tables' own, else the project's (calendar, area), else the one at the drawing.
+      let code = costs?.country ?? calendarFrom(prefs).country ?? areaCountry ?? null;
+      const place = railway?.origin ?? streetLines[0]?.points[0]?.lonlat ?? null;
+      if (!code && place)
+        try {
+          const c = await api.countryAt(place);
+          code = c.iso3 ?? c.iso2;
+        } catch (e) {
+          notes.push(`the country at the project's place was not found (${errorText(e)})`);
+        }
+      let econ: CountryEconomy | null = null;
+      if (code)
+        try {
+          econ = await api.economy(code, BASE_YEAR);
+        } catch (e) {
+          notes.push(
+            `the figures of country ${code} did not load (${errorText(e)}): prices are in base-year US$`,
+          );
+        }
+      else notes.push("no country is known: prices are in base-year international dollars");
+
+      // The country's prices, then the same in the project's currency.
+      const local = pricesFrom(econ, values);
+      const conv = convertTo(await projectCurrency(prefs, api, notes), local.currency, local.fx);
+      const prices: Prices =
+        conv.rate === 1 && conv.currency === local.currency
+          ? local
+          : { ...local, currency: conv.currency, ppp: local.ppp * conv.rate, fx: local.fx * conv.rate };
+
+      // Land to buy: only when a track needs it, at the country's GDP per person where no region has a value.
+      let landValue: ReturnType<typeof landValueAt> | null = null;
+      if (railway?.tracks.some((x) => x.land)) {
+        let ind: BenefitIndicators | null = null;
+        if (code)
+          try {
+            ind = await api.indicators(code);
+          } catch {
+            ind = null;
+          }
+        landValue = landValueAt(regions, countryFigures(ind, conv.rate).gdpPerCapita, values);
+      }
+
+      const est = estimate({
+        railway,
+        view: rail?.view ?? null,
+        reports: rail?.reports ?? {},
+        streetLines,
+        prefs: values,
+        prices,
+        ropeways: ropewayLines(pluginLines, undefined, undefined, values),
+        ferries: ferryLines(pluginLines, undefined, undefined, values),
+        landValueAt: landValue,
+      });
+      return {
+        estimate: est,
+        construction: sum(est.items.filter((x) => isConstruction(x.category)).map((x) => x.amount)),
+        operating: sum(est.items.filter((x) => !isConstruction(x.category)).map((x) => x.amount)),
+        currency: prices.currency,
+        country: code ?? null,
+        income: econ?.country.income ?? null,
+        rate: conv.rate,
+        prices,
+        perIntl: prices.ppp * prices.escalation,
+        perUsd: prices.fx * prices.escalation,
+        notes,
+      };
+    });
+  } finally {
+    setProjectRailRules(null);
+  }
 }

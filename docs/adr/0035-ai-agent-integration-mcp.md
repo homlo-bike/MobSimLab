@@ -229,3 +229,7 @@ The product owner (2026-12-08) chose that agents start the demand, road and cale
 
 Tool set 0.9.0 adds `list_run_files` and `read_run_file` (scope `simulation:run`): a run's files (a demand run's `od.omx`), a road run's replay (gzip-compressed JSON, as stored) and the scenario a road run ran, attached as embedded resources of at most 20 MB; the scenario is JSON and can be read at a `path`.
 
+## Implementation status (2026-12-08): the Tables tab's calculations on the server
+
+The product owner (2026-12-08) chose that the Tables tab's calculations move to the server first, so that the calendar and demand runs, which read them, can be started by agents as the page starts them. Tool set 0.10.0 adds `get_cost_tables` (scope `project:read`): the cost estimate worked out by the web app's own code (`costTables` in `apps/web/src/server/projectRuns.ts`, the same bundle as the road run, now with the rail design engine), from the project's saved drawing as after **Recalculate**: the railway built with its terrain heights and its service lines published, the street lines, the plugin tools' cable car and ferry lines, the country's prices (the cost tables' country, else the calendar's, else the area's main country, else the country at the drawing) in the project's currency, and the value of land where tracks need it bought. The thread asks the API for terrain heights, the country at a point and the country's figures, answered by the same services and kept with the project as the page's routes keep them.
+

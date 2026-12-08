@@ -4,6 +4,7 @@ import type { MslabContentsService } from "../mslab/contents";
 import type { PluginsService } from "../plugins/plugins.service";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
+import type { ProjectRunsService } from "../simulation/project-runs";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
 import { AgentRefusal, Raw } from "./raw";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -22,6 +23,8 @@ export interface ProjectToolDeps {
   results: ProjectResultsService;
   contents: MslabContentsService;
   plugins: PluginsService;
+  /** The Tables tab's calculations made on the server (get_cost_tables); absent: the tool is not offered. */
+  projectRuns?: ProjectRunsService;
 }
 
 /** What each saved part of a project holds, for the agent (apps/api/src/projects/drawings.ts). */
@@ -362,6 +365,52 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       },
     ),
   );
+
+  if (d.projectRuns) {
+    const tables = d.projectRuns;
+    server.registerTool(
+      "get_cost_tables",
+      {
+        title: "Get cost tables",
+        description:
+          "The Tables tab's cost estimate of the project, worked out now from its saved drawing as the cost tables " +
+          "work it out after Recalculate: the railway built with its terrain heights and its service lines published, " +
+          "the street lines, the cable car and ferry lines, priced at the country's prices in the project's currency. " +
+          "Gives construction and operating totals a year (low, central, high), the country, currency, income group " +
+          "and price factors (per_intl: currency units per base-year international $; per_usd: per base-year US$), " +
+          "each line's length, fleet and service hours and km a year, each cost item with its quantity, unit cost, " +
+          "amount and the assumption-library key of its rate, and notes on what was left out. Takes seconds to a " +
+          "minute on a large railway. Large answers come back as an attached JSON file; read a part with path.",
+        inputSchema: { project_id: projectId, path },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; path?: (string | number)[] }) => {
+        const c = await tables.costTables(actor, a.project_id);
+        const value = {
+          country: c.country,
+          currency: c.currency,
+          income_group: c.income,
+          prices: c.prices,
+          per_intl: c.perIntl,
+          per_usd: c.perUsd,
+          construction: c.construction,
+          operating_per_year: c.operating,
+          modes: c.estimate.modes,
+          lines: c.estimate.lines,
+          items: c.estimate.items,
+          notes: [...c.notes, ...c.estimate.notes],
+        };
+        return deliver(
+          `mobsimlab://projects/${a.project_id}/tables/costs.json`,
+          {
+            holds: "Tables tab, cost estimate (low, central, high), worked out from the saved drawing now",
+            ...(a.path?.length ? { path: a.path } : {}),
+          },
+          pick(value, a.path),
+        );
+      }),
+    );
+  }
 
   server.registerTool(
     "get_assumptions_report",
