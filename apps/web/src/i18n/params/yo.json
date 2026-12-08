@@ -721,6 +721,12 @@
     "demand.transit.crowding.max_multiplier": "Ìpín ọkọ̀ ìrìnnà gbogbogbò: ìwúwo tó ga jù ti ìṣẹ́jú kan nínú ọkọ̀ tó kún àkúnwọ́sílẹ̀",
     "demand.transit.crowding.rounds": "Ìpín ọkọ̀ ìrìnnà gbogbogbò: àwọn ìyípo ìpín pẹ̀lú ìkún (0 fún kò sí)",
     "street.stop_loading_areas": "Àyè ìgbéèrò ibùdókọ̀ bọ́ọ̀sì tí a kò fún ní iye (bọ́ọ̀sì tí ó lè gbé èrò ní àkókò kan)",
+    "road.junction_saturation_pcphpl": "Ìròyìn oríta: ọkọ̀ tí ọ̀nà kan ń jẹ́ kí ó kọjá ní wákàtí ewé kan",
+    "road.junction_left_turn_factor": "Ìròyìn oríta: ìpín ìṣàn kíkún ti ọ̀nà yíyí sí òsì",
+    "road.junction_right_turn_factor": "Ìròyìn oríta: ìpín ìṣàn kíkún ti ọ̀nà yíyí sí ọ̀tún",
+    "road.junction_lost_time_s": "Ìròyìn oríta: àkókò ewé tí ó sọnù ní gbogbo ìgbà tí iná bá di ewé",
+    "road.junction_bus_pce": "Ìròyìn oríta: iye ọkọ̀ ayọ́kẹ́lẹ́ tí bọ́ọ̀sì tàbí tram kan dọ́gba sí",
+    "road.junction_allway_headway_s": "Ìròyìn oríta: àkókò láàrin ọkọ̀ méjì tí ń kúrò ní ọ̀nà kan ní oríta ìdúró gbogbo ẹ̀gbẹ́",
     "appraisal.confidence.high_below": "Ìpele ìgbẹ́kẹ̀lé: gíga nígbà tí ó kéré sí ìpín yìí ti àbájáde gbára lé iye tí a kò ṣàyẹ̀wò",
     "appraisal.confidence.low_from": "Ìpele ìgbẹ́kẹ̀lé: kékeré nígbà tí ó kéré tán ìpín yìí ti àbájáde gbára lé iye tí a kò ṣàyẹ̀wò"
   },

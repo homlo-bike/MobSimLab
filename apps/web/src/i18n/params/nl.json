@@ -721,6 +721,12 @@
     "demand.transit.crowding.max_multiplier": "OV-toedeling: hoogste gewicht van een minuut aan boord in een overvol voertuig",
     "demand.transit.crowding.rounds": "OV-toedeling: rondes toedeling met drukte (0 voor geen)",
     "street.stop_loading_areas": "Halteplaatsen van een bushalte zonder eigen waarde (bussen die tegelijk reizigers laten instappen)",
+    "road.junction_saturation_pcphpl": "Kruispuntrapport: auto's die een rijstrook per uur groen doorlaat",
+    "road.junction_left_turn_factor": "Kruispuntrapport: deel van de verzadigingsintensiteit bij een linksafstrook",
+    "road.junction_right_turn_factor": "Kruispuntrapport: deel van de verzadigingsintensiteit bij een rechtsafstrook",
+    "road.junction_lost_time_s": "Kruispuntrapport: groentijd verloren bij elke keer groen",
+    "road.junction_bus_pce": "Kruispuntrapport: aantal auto's waarvoor een bus of tram telt",
+    "road.junction_allway_headway_s": "Kruispuntrapport: tijd tussen twee auto's die een alzijdige stopkruising vanaf één rijstrook verlaten",
     "appraisal.confidence.high_below": "Betrouwbaarheid: hoog als minder dan dit aandeel van een resultaat op ongecontroleerde waarden rust",
     "appraisal.confidence.low_from": "Betrouwbaarheid: laag als ten minste dit aandeel van een resultaat op ongecontroleerde waarden rust"
   },

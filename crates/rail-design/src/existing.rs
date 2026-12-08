@@ -626,6 +626,7 @@ mod tests {
             storage_role: None,
             renews_existing: false,
             single: Vec::new(),
+            design_profile: None,
         });
         net
     }

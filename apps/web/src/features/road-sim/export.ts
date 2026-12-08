@@ -4,12 +4,53 @@
  * places where time was lost. Tables with a place are GeoParquet (points in WGS 84).
  */
 import type { Column } from "./parquet";
-import type { Replay, RoadResult } from "./types";
+import type { JunctionGroup, JunctionReport, Replay, RoadResult } from "./types";
 
 export interface RoadTable {
   /** File name without extension. */
   name: string;
   columns: Column[];
+}
+
+/** A lane group of a junction approach, with its junction and the period it was measured in. */
+interface JunctionExportRow {
+  j: JunctionReport;
+  street: string;
+  fromDeg: number;
+  g: JunctionGroup;
+  run: RoadResult["run"];
+}
+
+function junctionRowsOf(js: JunctionReport[] | undefined, run: RoadResult["run"]): JunctionExportRow[] {
+  return (js ?? []).flatMap((j) =>
+    j.approaches.flatMap((a) => a.groups.map((g) => ({ j, street: a.street, fromDeg: a.from_deg, g, run }))),
+  );
+}
+
+/** The junction report, one row per lane group of an approach; null without rows. */
+function junctionTable(rows: JunctionExportRow[]): RoadTable | null {
+  if (!rows.length) return null;
+  return table("junctions", rows, {
+    peak_from_s: ["double", (r) => r.run?.from_s],
+    peak_to_s: ["double", (r) => r.run?.to_s],
+    junction_id: ["text", (r) => r.j.id],
+    junction: ["text", (r) => r.j.name || null],
+    control: ["text", (r) => r.j.kind],
+    junction_los: ["text", (r) => r.j.los],
+    junction_delay_s: ["double", (r) => r.j.delay_s],
+    approach: ["text", (r) => r.street],
+    approach_from_deg: ["int", (r) => r.fromDeg],
+    turns: ["text", (r) => r.g.turns],
+    bus_lane: ["text", (r) => (r.g.bus ? "yes" : "no")],
+    lanes: ["int", (r) => r.g.lanes],
+    volume_pcph: ["double", (r) => r.g.volume_pcph],
+    capacity_pcph: ["double", (r) => r.g.capacity_pcph],
+    vc: ["double", (r) => r.g.vc],
+    delay_s: ["double", (r) => r.g.delay_s],
+    queue_p95_m: ["double", (r) => r.g.queue_m],
+    los: ["text", (r) => r.g.los],
+    geometry: ["point", (r) => r.j.lonlat],
+  });
 }
 
 const STOP_KINDS = ["along", "first", "back_at_first"] as const;
@@ -36,10 +77,27 @@ function table<R>(
 /**
  * Purpose: the tables of a road run.
  * Inputs: the run's result; its replay (the vehicles' tracks and stop times), or null when it has none.
- * Output: `lines`, `events`, `hotspots`, and with a replay `trajectories` and `stop_times`. Times are seconds
- * after midnight. Tables with no rows are left out.
+ * Output: `lines`, `events`, `hotspots`, `junctions`, and with a replay `trajectories` and `stop_times`. A run
+ * of both peaks adds the second peak's tables with `_peak2` after their name; its junctions are in `junctions`
+ * with their peak. Times are seconds after midnight. Tables with no rows are left out.
  */
 export function roadTables(result: RoadResult, replay: Replay | null): RoadTable[] {
+  const second = result.second;
+  if (second) {
+    const first = roadTables({ ...result, second: undefined }, replay);
+    const own = roadTables({ ...result, ...second, second: undefined }, null).filter(
+      (t) => t.name !== "junctions",
+    );
+    const both = junctionTable([
+      ...junctionRowsOf(result.junctions, result.run),
+      ...junctionRowsOf(second.junctions, second.run),
+    ]);
+    return [
+      ...first.filter((t) => t.name !== "junctions"),
+      ...(both ? [both] : []),
+      ...own.map((t) => ({ ...t, name: `${t.name}_peak2` })),
+    ];
+  }
   const lineName = new Map(result.lines.map((l) => [l.index, l.name]));
   const tables: RoadTable[] = [
     table("lines", result.lines, {
@@ -120,6 +178,8 @@ export function roadTables(result: RoadResult, replay: Replay | null): RoadTable
       }),
     );
   }
+  const junctions = junctionTable(junctionRowsOf(result.junctions, result.run));
+  if (junctions) tables.push(junctions);
   if (replay) {
     const names = new Map(replay.lines.map((l) => [l.index, l.name]));
     const samples: { v: Replay["vehicles"][number]; i: number }[] = [];

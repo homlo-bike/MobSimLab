@@ -48,6 +48,11 @@ export const editorsJa = {
   "rail.import.unreadable": "ファイルを GeoJSON、KML、KMZ として読み込めませんでした。",
   "rail.import.noLines": "ファイルにラインがありません。",
   "rail.import.tooLarge": "ファイルが大きすぎます。最大 50 MB、2,000 ライン、折れ点 20,000 点までです。",
+  "rail.landxml.button": "LandXML を取り込む…",
+  "rail.landxml.hint":
+    "UTM または一般的な国の座標系の LandXML 1.2。各線形は曲線、緩和曲線長、縦断を固定の計画高として持つ線路になります。高さ区分、電化、用途は上の設定から取ります。",
+  "rail.landxml.done":
+    "{crs} から取り込みました。線路：{tracks}。除外（駅の線路、平面線形のない線形）：{skipped}。",
   "rail.export.title": "土木・BIM ツールとのデータ交換",
   "rail.export.landxml": "LandXML を書き出す",
   "rail.export.ifc": "IFC 4.3 を書き出す",
@@ -208,6 +213,7 @@ export const editorsJa = {
   "rail.pointN": "点 {n}",
   "rail.pointLevel": "点の階層",
   "rail.radiusEmpty": "半径（空欄 = 可能な限り大きく）",
+  "rail.transitionEmpty": "緩和曲線（空欄 = 速度とカントから算出）",
   "rail.curveRadius": "曲線半径",
   "rail.removePoint": "点を削除",
   "rail.curve": "曲線",

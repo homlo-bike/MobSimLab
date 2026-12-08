@@ -105,11 +105,27 @@ export interface RoadScenario {
    * post-encroachment time falls below `pet_s`.
    */
   conflicts?: ConflictLimits;
+  /** The junction report's HCM values (`road.junction_*`). */
+  junction_report?: JunctionValues;
+  /** The second peak of a run of both peaks: its lines with their departures in that peak. */
+  second?: { lines: RoadLine[] };
+}
+
+/** The junction report's values from the assumption library. */
+export interface JunctionValues {
+  saturation_pcphpl: number;
+  left_factor: number;
+  right_factor: number;
+  lost_s: number;
+  bus_pce: number;
+  allway_headway_s: number;
 }
 
 export interface RoadParams {
   from_s: number;
   to_s: number;
+  /** A second peak in the same run (the evening peak of a run of both peaks). */
+  second?: { from_s: number; to_s: number };
   warmup_s?: number;
   seed?: number;
   step_s?: number;
@@ -220,6 +236,61 @@ export interface RoadConflicts {
   })[];
 }
 
+/** How a junction of the report is controlled. */
+export type JunctionKind = "signal" | "give_way" | "stop" | "allway_stop" | "roundabout";
+
+/** Level of service, HCM 7th edition. */
+export type Los = "A" | "B" | "C" | "D" | "E" | "F";
+
+/** A lane group of an approach: lanes with the same turns, or the bus lanes (worker `junctions.report`). */
+export interface JunctionGroup {
+  /** The turns its lanes serve: L left, T through, R right. */
+  turns: string;
+  bus: boolean;
+  lanes: number;
+  /** Vehicles through the junction per hour, buses and trams counted as `bus_pce` cars. */
+  volume_pcph: number;
+  capacity_pcph: number;
+  vc: number;
+  /** Time lost per vehicle on the approach and in the junction, s. */
+  delay_s: number;
+  /** 95th percentile of the queue of standing vehicles, m. */
+  queue_m: number;
+  los: Los;
+}
+
+/** A junction a street line drives through, with its approaches (worker `junctions.report`). */
+export interface JunctionReport {
+  id: string;
+  kind: JunctionKind;
+  /** The streets that meet there, empty when OSM names none. */
+  name: string;
+  lonlat: LonLat;
+  /** Delay per vehicle over all approaches, weighted by their vehicles, s. */
+  delay_s: number;
+  /** The worst level of service of its lane groups. */
+  los: Los;
+  approaches: {
+    street: string;
+    /** Where the approach comes from, degrees clockwise from north. */
+    from_deg: number;
+    groups: JunctionGroup[];
+  }[];
+}
+
+/** The results of one peak of a run. */
+export interface PeakResult {
+  notes: RoadNote[];
+  lines: RoadLineResult[];
+  events: RoadEvent[];
+  hotspots?: RoadHotspot[];
+  traffic: { cars: number; target_car_km: number; sampled_car_km: number } | null;
+  emissions?: RoadEmissions;
+  conflicts?: RoadConflicts;
+  junctions?: JunctionReport[];
+  run: RoadResult["run"];
+}
+
 export interface RoadHotspot {
   /** `signal`: waiting at a red light; `street`: standing in traffic; `junction`: standing inside a junction. */
   kind: "signal" | "street" | "junction";
@@ -251,6 +322,10 @@ export interface RoadResult {
   emissions?: RoadEmissions;
   /** Conflicts between vehicles (only runs that were asked to count them). */
   conflicts?: RoadConflicts;
+  /** The junctions the lines drive through, worst first (runs from before it was reported: absent). */
+  junctions?: JunctionReport[];
+  /** The second peak of a run of both peaks. */
+  second?: PeakResult;
   run: {
     begin: number;
     end: number;
@@ -272,10 +347,10 @@ export interface RoadResult {
 
 /** What the worker is doing now. */
 export type RoadStep =
-  | { step: "network" | "planning" | "traffic" }
+  | { step: "network" | "planning" | "traffic"; period?: 2 }
   /** The server loads the street tiles before the worker takes the run (runs from before it was sent: absent). */
   | { step: "streets"; done: number; of: number }
-  | { step: "simulating"; t: number; begin: number; end: number };
+  | { step: "simulating"; t: number; begin: number; end: number; period?: 2 };
 
 /** The replay (worker `pack_replay`): a track per vehicle, one sample per frame while it is out. */
 export interface Replay {

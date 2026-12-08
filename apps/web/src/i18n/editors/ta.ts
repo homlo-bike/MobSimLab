@@ -52,6 +52,11 @@ export const editorsTa = {
   "rail.import.unreadable": "கோப்பை GeoJSON, KML அல்லது KMZ ஆகப் படிக்க முடியவில்லை.",
   "rail.import.noLines": "கோப்பில் கோடுகள் இல்லை.",
   "rail.import.tooLarge": "கோப்பு மிகப் பெரியது: அதிகபட்சம் 50 MB, 2000 கோடுகள், 20000 மூலைப் புள்ளிகள்.",
+  "rail.landxml.button": "LandXML இறக்குமதி…",
+  "rail.landxml.hint":
+    "UTM அல்லது பொதுவான தேசிய கட்டத்தில் LandXML 1.2. ஒவ்வொரு சீரமைப்பும் அதன் வளைவுகள், மாற்று வளைவு நீளங்கள் மற்றும் நீள்வெட்டு சுயவிவரத்தை நிலையான வடிவமைப்பு உயரங்களாகக் கொண்டு ஒரு தடமாகிறது; நிலை, மின்சாரம், பயன்பாடு மேலே உள்ள அமைப்புகளிலிருந்து வரும்.",
+  "rail.landxml.done":
+    "{crs} இலிருந்து இறக்குமதியானது. தடங்கள்: {tracks}. விடப்பட்டவை (நிலையத் தடங்கள், கிடைமட்ட வடிவியல் இல்லாத சீரமைப்புகள்): {skipped}.",
   "rail.export.title": "சிவில் மற்றும் BIM கருவிகளுடன் பரிமாற்றம்",
   "rail.export.landxml": "LandXML ஏற்றுமதி",
   "rail.export.ifc": "IFC 4.3 ஏற்றுமதி",
@@ -230,6 +235,7 @@ export const editorsTa = {
   "rail.pointN": "புள்ளி {n}",
   "rail.pointLevel": "புள்ளியின் மட்டம்",
   "rail.radiusEmpty": "ஆரம் (காலி = முடிந்தவரை பெரியது)",
+  "rail.transitionEmpty": "இடைநிலை வளைவு (காலி = வேகம் மற்றும் கேண்டிலிருந்து)",
   "rail.curveRadius": "வளைவு ஆரம்",
   "rail.removePoint": "புள்ளியை அகற்று",
   "rail.curve": "வளைவு",

@@ -52,6 +52,11 @@ export const editorsRu = {
   "rail.import.unreadable": "Файл не удалось прочитать как GeoJSON, KML или KMZ.",
   "rail.import.noLines": "В файле нет линий.",
   "rail.import.tooLarge": "Файл слишком велик: не более 50 МБ, 2000 линий и 20 000 вершин.",
+  "rail.landxml.button": "Импорт LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 в UTM или распространённой национальной системе. Каждая трасса становится путём со своими кривыми, длинами переходных кривых и продольным профилем как фиксированными проектными отметками; уровень, электрификация и назначение берутся из настроек выше.",
+  "rail.landxml.done":
+    "Импортировано из {crs}. Путей: {tracks}. Пропущено (станционные пути, трассы без плана): {skipped}.",
   "rail.export.title": "Обмен с программами для проектирования и BIM",
   "rail.export.landxml": "Экспорт в LandXML",
   "rail.export.ifc": "Экспорт в IFC 4.3",
@@ -258,6 +263,7 @@ export const editorsRu = {
   "rail.pointN": "Точка {n}",
   "rail.pointLevel": "Уровень точки",
   "rail.radiusEmpty": "Радиус (пусто = наибольший возможный)",
+  "rail.transitionEmpty": "Переходная кривая (пусто = по скорости и возвышению)",
   "rail.curveRadius": "Радиус кривой",
   "rail.removePoint": "Удалить точку",
   "rail.curve": "Кривая",

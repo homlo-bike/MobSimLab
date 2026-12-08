@@ -1274,6 +1274,12 @@
     "575cd455": "Acima de ocupação 1 os passageiros ficam para trás em vez de se espremer; o peso para aqui e uma linha sobrecarregada ainda leva quem não tem outra opção.",
     "207c6728": "Cada rodada pondera cada trecho pela lotação e aloca de novo; as cargas são a média das rodadas, que se estabilizam em poucas. 0 aloca uma vez sem lotação.",
     "e830cdc5": "Uma vaga de embarque é o espaço junto ao meio-fio onde um ônibus embarca passageiros (TCQSM, capítulo 6). A maioria das paradas tem uma; paradas compartilhadas movimentadas, muitas vezes duas ou três. Vale o número próprio da parada na ferramenta de linhas de rua.",
+    "d8ad0b09": "Fluxo de saturação base do HCM: 1.900 carros por hora por faixa em cidades com 250.000 habitantes ou mais e 1.750 nas menores; faixas estreitas, rampas e estacionamento o reduzem. A capacidade nos semáforos é este valor vezes a fração do tempo em verde.",
+    "8daa0a8f": "Ajuste do HCM do fluxo de saturação para conversão à esquerda protegida: 0,95 para uma faixa exclusiva. Uma conversão que dá preferência ao tráfego oposto perde mais; o relatório a conta com este fator.",
+    "b3d7f23f": "Ajuste do HCM do fluxo de saturação para conversão à direita: 0,85 para uma faixa exclusiva, menos onde muitos pedestres atravessam. Faixas compartilhadas recebem a capacidade da sua mistura de movimentos.",
+    "740800b9": "HCM: cerca de 2 s perdidos na partida dos primeiros carros e 2 s de amarelo não usados, 4 s por fase. O verde efetivo é o verde e o amarelo medidos na simulação menos este valor cada vez que o sinal abre.",
+    "02bc3802": "O HCM conta um veículo pesado como 2 carros (1 mais o ajuste de 1,0) para a capacidade; ônibus articulados longos ocupam mais. Volumes e v/c contam cada veículo de linha com este valor.",
+    "a9ad6629": "HCM, parada obrigatória em todas as direções: intervalos de saída de cerca de 4 s com todas as aproximações carregadas, 3,2 s sem tráfego em conflito. O relatório considera um carro por este intervalo e faixa, uma simplificação do capítulo 21.",
     "b26f1abe": "Nenhum guia fixa um limite. Um resultado cuja incerteza se apoia em menos de um terço em valores que ninguém verificou se baseia sobretudo nos seus dados e em fontes lidas; ajuste a parcela à sua revisão.",
     "7f9beb2c": "Nenhum guia fixa um limite. Quando a maior parte da incerteza de um resultado se apoia em valores padrão não verificados, o resultado diz mais sobre esses valores do que sobre o projeto; ajuste a parcela à sua revisão."
   }

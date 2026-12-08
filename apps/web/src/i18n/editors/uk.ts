@@ -52,6 +52,11 @@ export const editorsUk = {
   "rail.import.unreadable": "Файл не вдалося прочитати як GeoJSON, KML або KMZ.",
   "rail.import.noLines": "У файлі немає ліній.",
   "rail.import.tooLarge": "Файл завеликий: щонайбільше 50 МБ, 2000 ліній і 20 000 вершин.",
+  "rail.landxml.button": "Імпорт LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 в UTM або поширеній національній системі. Кожна траса стає колією зі своїми кривими, довжинами перехідних кривих і поздовжнім профілем як фіксованими проєктними відмітками; рівень, електрифікація і призначення беруться з налаштувань вище.",
+  "rail.landxml.done":
+    "Імпортовано з {crs}. Колій: {tracks}. Пропущено (станційні колії, траси без плану): {skipped}.",
   "rail.export.title": "Обмін із програмами для проєктування та BIM",
   "rail.export.landxml": "Експорт у LandXML",
   "rail.export.ifc": "Експорт у IFC 4.3",
@@ -258,6 +263,7 @@ export const editorsUk = {
   "rail.pointN": "Точка {n}",
   "rail.pointLevel": "Рівень точки",
   "rail.radiusEmpty": "Радіус (порожньо = якомога більший)",
+  "rail.transitionEmpty": "Перехідна крива (порожньо = за швидкістю та підвищенням)",
   "rail.curveRadius": "Радіус кривої",
   "rail.removePoint": "Вилучити точку",
   "rail.curve": "Крива",

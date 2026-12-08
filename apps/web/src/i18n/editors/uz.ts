@@ -51,6 +51,11 @@ export const editorsUz = {
   "rail.import.unreadable": "Faylni GeoJSON, KML yoki KMZ sifatida o‘qib bo‘lmadi.",
   "rail.import.noLines": "Faylda chiziq yo‘q.",
   "rail.import.tooLarge": "Fayl juda katta: ko‘pi bilan 50 MB, 2000 chiziq va 20 000 burchak nuqtasi.",
+  "rail.landxml.button": "LandXML import qilish…",
+  "rail.landxml.hint":
+    "UTM yoki keng tarqalgan milliy tizimdagi LandXML 1.2. Har bir trassa o'z egriliklari, o'tish egri chiziqlari uzunliklari va bo'ylama profili qat'iy loyiha balandliklari sifatida yo'lga aylanadi; daraja, elektrlashtirish va vazifa yuqoridagi sozlamalardan olinadi.",
+  "rail.landxml.done":
+    "{crs} tizimidan import qilindi. Yo'llar: {tracks}. Tashlab ketilgan (stansiya yo'llari, gorizontal geometriyasiz trassalar): {skipped}.",
   "rail.export.title": "Qurilish va BIM vositalari bilan almashish",
   "rail.export.landxml": "LandXML eksport qilish",
   "rail.export.ifc": "IFC 4.3 eksport qilish",
@@ -226,6 +231,7 @@ export const editorsUz = {
   "rail.pointN": "Nuqta {n}",
   "rail.pointLevel": "Nuqta sathi",
   "rail.radiusEmpty": "Radius (boʻsh = iloji boricha katta)",
+  "rail.transitionEmpty": "O'tish egri chizig'i (bo'sh = tezlik va ko'tarilishdan)",
   "rail.curveRadius": "Egrilik radiusi",
   "rail.removePoint": "Nuqtani olib tashlash",
   "rail.curve": "Egrilik",

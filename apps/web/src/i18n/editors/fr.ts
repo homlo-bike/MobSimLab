@@ -51,6 +51,11 @@ export const editorsFr = {
   "rail.import.unreadable": "Le fichier n'a pas pu être lu comme GeoJSON, KML ou KMZ.",
   "rail.import.noLines": "Le fichier ne contient aucune ligne.",
   "rail.import.tooLarge": "Le fichier est trop grand : au plus 50 Mo, 2 000 lignes et 20 000 sommets.",
+  "rail.landxml.button": "Importer LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 en UTM ou dans une projection nationale courante. Chaque axe devient une voie avec ses courbes, ses longueurs de raccordement et son profil en long comme altitudes de projet fixes ; niveau, alimentation et usage viennent des réglages ci-dessus.",
+  "rail.landxml.done":
+    "Importé depuis {crs}. Voies : {tracks}. Ignorés (voies de station, axes sans géométrie en plan) : {skipped}.",
   "rail.export.title": "Échange avec les outils de génie civil et BIM",
   "rail.export.landxml": "Exporter en LandXML",
   "rail.export.ifc": "Exporter en IFC 4.3",
@@ -228,6 +233,7 @@ export const editorsFr = {
   "rail.pointN": "Point {n}",
   "rail.pointLevel": "Niveau du point",
   "rail.radiusEmpty": "Rayon (vide = le plus grand possible)",
+  "rail.transitionEmpty": "Raccordement progressif (vide = selon vitesse et dévers)",
   "rail.curveRadius": "Rayon de courbe",
   "rail.removePoint": "Supprimer le point",
   "rail.curve": "Courbe",

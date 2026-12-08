@@ -721,6 +721,12 @@
     "demand.transit.crowding.max_multiplier": "Nkesa njem ọha: ịdị arọ kachasị elu nke otu nkeji n'ụgbọ jupụtara",
     "demand.transit.crowding.rounds": "Nkesa njem ọha: okirikiri nkesa nwere ịjụ ọnụ (0 maka ọ dịghị)",
     "street.stop_loading_areas": "Ebe ibuli nke ọdụ bọs na-enweghị uru nke ya (bọs nwere ike ibuli n'otu oge)",
+    "road.junction_saturation_pcphpl": "Akụkọ nkwụsị ụzọ: ụgbọ ala otu ụzọ na-ahapụ n'otu awa nke akwụkwọ ndụ",
+    "road.junction_left_turn_factor": "Akụkọ nkwụsị ụzọ: òkè nke ọsọ njupụta nke ụzọ ntụgharị aka ekpe",
+    "road.junction_right_turn_factor": "Akụkọ nkwụsị ụzọ: òkè nke ọsọ njupụta nke ụzọ ntụgharị aka nri",
+    "road.junction_lost_time_s": "Akụkọ nkwụsị ụzọ: oge akwụkwọ ndụ furu efu oge ọ bụla ọkụ gbanwere akwụkwọ ndụ",
+    "road.junction_bus_pce": "Akụkọ nkwụsị ụzọ: ụgbọ ala ole ka otu bọs ma ọ bụ tram ruru",
+    "road.junction_allway_headway_s": "Akụkọ nkwụsị ụzọ: oge n'etiti ụgbọ ala abụọ na-ahapụ otu ụzọ na nkwụsị n'akụkụ niile",
     "appraisal.confidence.high_below": "Ọkwa ntụkwasị obi: elu mgbe ihe na-erughị òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya",
     "appraisal.confidence.low_from": "Ọkwa ntụkwasị obi: ala mgbe ọ dịkarịa ala òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya"
   },

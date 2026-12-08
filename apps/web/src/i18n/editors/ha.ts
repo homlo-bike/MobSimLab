@@ -51,6 +51,11 @@ export const editorsHa = {
   "rail.import.noLines": "Fayil ɗin ba shi da layi.",
   "rail.import.tooLarge":
     "Fayil ɗin ya yi girma sosai: a mafi yawa MB 50, layi 2,000 da wuraren kusurwa 20,000.",
+  "rail.landxml.button": "Shigo da LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 a UTM ko grid na ƙasa da aka saba. Kowace hanya ta zama layin dogo tare da lanƙwasanta, tsawon lanƙwasan sauyi da bayanin tsayinta a matsayin tsayin ƙira tsayayye; mataki, wutar lantarki da amfani suna fitowa daga saitunan da ke sama.",
+  "rail.landxml.done":
+    "An shigo daga {crs}. Layukan dogo: {tracks}. Wanda aka bari (layukan tasha, hanyoyi babu fasalin kwance): {skipped}.",
   "rail.export.title": "Musayar bayanai da kayan aikin injiniyan gine-gine da BIM",
   "rail.export.landxml": "Fitar da LandXML",
   "rail.export.ifc": "Fitar da IFC 4.3",
@@ -226,6 +231,7 @@ export const editorsHa = {
   "rail.pointN": "Wuri {n}",
   "rail.pointLevel": "Matakin wuri",
   "rail.radiusEmpty": "Radius (fanko = mafi girma da ya dace)",
+  "rail.transitionEmpty": "Lanƙwasar canji (babu = daga gudu da karkata)",
   "rail.curveRadius": "Radius na lanƙwasa",
   "rail.removePoint": "Cire wuri",
   "rail.curve": "Lanƙwasa",

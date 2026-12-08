@@ -721,6 +721,12 @@
     "demand.transit.crowding.max_multiplier": "Toplu taşıma ataması: aşırı dolu araçta bir dakikanın en yüksek ağırlığı",
     "demand.transit.crowding.rounds": "Toplu taşıma ataması: kalabalıklı atama turları (0: yok)",
     "street.stop_loading_areas": "Kendi değeri verilmemiş otobüs durağının yükleme yerleri (aynı anda yolcu alabilen otobüsler)",
+    "road.junction_saturation_pcphpl": "Kavşak raporu: bir şeridin saatlik yeşilde geçirdiği otomobil",
+    "road.junction_left_turn_factor": "Kavşak raporu: sola dönüş şeridinde doygun akımın payı",
+    "road.junction_right_turn_factor": "Kavşak raporu: sağa dönüş şeridinde doygun akımın payı",
+    "road.junction_lost_time_s": "Kavşak raporu: her yeşil yanışında kaybedilen yeşil süre",
+    "road.junction_bus_pce": "Kavşak raporu: bir otobüs veya tramvayın otomobil eşdeğeri",
+    "road.junction_allway_headway_s": "Kavşak raporu: her yönden dur kavşağında bir şeritten çıkan iki otomobil arasındaki süre",
     "appraisal.confidence.high_below": "Güven düzeyi: bir sonucun bu paydan azı kontrol edilmemiş değerlere dayandığında yüksek",
     "appraisal.confidence.low_from": "Güven düzeyi: bir sonucun en az bu payı kontrol edilmemiş değerlere dayandığında düşük"
   },

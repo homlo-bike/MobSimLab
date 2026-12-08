@@ -81,6 +81,8 @@ export interface Pi {
   x: number;
   y: number;
   radius_m?: number | null;
+  /** Length of each transition (clothoid), m; worked out from the speed and cant when absent. */
+  transition_m?: number | null;
   level?: Level | null;
 }
 
@@ -125,6 +127,11 @@ export interface Track {
    * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).
    */
   single?: [number, number][];
+  /**
+   * Rail top heights fixed by an imported design (#291): points of intersection by chainage, with the length of the
+   * parabolic vertical curve on each; used instead of the profile worked out from the ground.
+   */
+  design_profile?: { length_m: number; pvis: { s_m: number; z_m: number; curve_m: number }[] } | null;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }
@@ -798,7 +805,32 @@ export interface RailEngine {
    * build or with nothing drawn. Absent from older engines.
    */
   exportAlignments?(format: AlignmentFormat, project: string, fileName: string, stamp: string): string;
+  /**
+   * The alignments of a LandXML 1.2 file as tracks to add (#291), in the local metres of `origin` (the drawing's
+   * origin) or, with null, of the file's middle. Throws an engine message for a file without a known grid or
+   * alignments. Absent from older engines.
+   */
+  readLandXml?(xml: string, origin: LonLat | null): LandXmlImport;
   dispose(): void;
+}
+
+/** A track read from a LandXML file (`RailEngine.readLandXml`): ends and curve points in local metres. */
+export interface LandXmlTrack {
+  name: string;
+  /** Single or double track, where the file says. */
+  tracks: 1 | 2 | null;
+  start: [number, number];
+  end: [number, number];
+  points: { x: number; y: number; radius_m: number; transition_m: number }[];
+  design_profile: Track["design_profile"];
+}
+
+/** What a LandXML file gave: the drawing's origin, the file's grid ("EPSG:25832"), the tracks, alignments left out. */
+export interface LandXmlImport {
+  origin: LonLat;
+  crs: string;
+  tracks: LandXmlTrack[];
+  skipped: number;
 }
 
 /** The files alignments are exported as: LandXML 1.2 or IFC 4.3. */

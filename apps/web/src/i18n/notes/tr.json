@@ -1274,6 +1274,12 @@
     "575cd455": "Doluluk 1'in üstünde yolcular sıkışmak yerine geride kalır; ağırlık burada durur ve aşırı yüklü hat başka yolu olmayanları taşımaya devam eder.",
     "207c6728": "Her tur her kesimi kalabalığına göre ağırlıklandırır ve yeniden atar; yükler turların ortalamasıdır ve birkaç turda oturur. 0 kalabalıksız tek atama yapar.",
     "e830cdc5": "Yükleme yeri bir otobüsün yolcu aldığı kaldırım kenarıdır (TCQSM bölüm 6). Çoğu durakta bir tane, yoğun ortak duraklarda çoğunlukla iki veya üç vardır. Cadde hattı aracında durağa verilen sayı önceliklidir.",
+    "d8ad0b09": "HCM temel doygun akımı: 250.000 ve üzeri nüfuslu şehirlerde şerit başına saatte 1.900, daha küçüklerde 1.750 otomobil; dar şeritler, eğimler ve parklanma bunu düşürür. Işıklı kavşak kapasitesi bu değer çarpı yeşil süre payıdır.",
+    "8daa0a8f": "Korumalı sola dönüş için HCM doygun akım düzeltmesi: yalnız sola dönüş şeridi için 0,95. Karşı trafiğe yol veren dönüş daha fazla kaybeder; rapor bunu bu katsayıyla sayar.",
+    "b3d7f23f": "Sağa dönüş için HCM doygun akım düzeltmesi: yalnız sağa dönüş şeridi için 0,85, çok yaya geçen yerlerde daha düşük. Ortak şeritler dönüş karışımlarının kapasitesini alır.",
+    "740800b9": "HCM: ilk otomobillerin kalkışında yaklaşık 2 s ve kullanılmayan sarının 2 s'si kaybolur, faz başına 4 s. Etkin yeşil, simülasyonda ölçülen yeşil ve sarıdan her yeşil yanışında bu değerin çıkarılmasıdır.",
+    "02bc3802": "HCM kapasite için ağır taşıtı 2 otomobil sayar (1 artı 1,0 düzeltmesi); uzun körüklü otobüsler daha çok yer kaplar. Hacimler ve v/c her hat aracını bu değerle sayar.",
+    "a9ad6629": "HCM her yönden dur kavşağı: tüm kollar yoğunken yaklaşık 4 s, çakışan trafik yokken 3,2 s kalkış aralığı. Rapor şerit başına bu sürede bir otomobil alır; 21. bölümün basitleştirilmesidir.",
     "b26f1abe": "Hiçbir kılavuz bir eşik koymaz. Belirsizliğinin üçte birinden azı kimsenin kontrol etmediği değerlere dayanan bir sonuç, çoğunlukla sizin verilerinize ve okunmuş kaynaklara dayanır; payı kendi incelemenize göre değiştirin.",
     "7f9beb2c": "Hiçbir kılavuz bir eşik koymaz. Bir sonucun belirsizliğinin çoğu kontrol edilmemiş varsayılan değerlere dayandığında, sonuç projeden çok bu değerler hakkında bilgi verir; payı kendi incelemenize göre değiştirin."
   }

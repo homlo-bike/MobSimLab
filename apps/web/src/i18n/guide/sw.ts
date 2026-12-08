@@ -1,0 +1,124 @@
+import type { Guide } from "./types";
+
+/** The guide to the whole app in Swahili (see `en.ts`). */
+export const guideSw: Guide = [
+  {
+    id: "start",
+    title: "Kuanza",
+    body: [
+      "MobSimLab hukuruhusu kupanga usafiri wa umma kwenye ramani halisi: chora njia za mabasi, tramu, metro na reli, jaribu kama zinaendeshwa kwa wakati, na kadiria gharama zake na faida zake.",
+      "**Ukurasa wa miradi** huorodhesha miradi unayoweza kufungua. **Mradi mpya** huuliza jina, eneo, unaanzia wapi (mtandao mtupu au nakala ya mradi mwingine) na njia za usafiri unazopanga kutumia; kisha mradi hufunguka kwenye **Unda**. Fungua menyu ya mradi (kitufe cha ⋯, kubofya kulia, au kubonyeza kwa muda kwenye simu) ili kubadilisha jina, kushiriki, kusimamia ufikiaji, kunakili, kuhifadhi kwenye kumbukumbu au kufuta, au chagua **Hifadhi kama faili ya .mslab**, ambayo ina mradi mzima ili uweke nakala au uhamishe kwenda MobSimLab nyingine.",
+      "Wamiliki na wahariri hubadilisha mradi; watoa maoni huongeza maoni; watazamaji hutazama tu. Jukumu lako katika kila mradi huonekana kwenye kadi yake.",
+    ],
+  },
+  {
+    id: "top-bar",
+    title: "Upau wa juu",
+    body: [
+      "**MSL** hukurudisha kwenye ukurasa wa miradi (kwenye simu, mshale wa kurudi hufanya hivyo). Kando yake ni jina la mradi: ikiwa unaruhusiwa kubadilisha mradi, bofya jina ili kulibadilisha, kisha bonyeza Enter au bofya mahali pengine ili kuweka jina jipya, au Escape ili kuliacha kama lilivyokuwa.",
+      "Alama baada ya jina inaonyesha kama kazi yako imehifadhiwa. Kila kitu huhifadhiwa muda mfupi baada ya kila badiliko; hakuna kitufe cha Hifadhi. **Alama ya kuteua ya kijani** inamaanisha imehifadhiwa, **mishale ya kijivu** inamaanisha inahifadhiwa, **onyo la njano** linamaanisha muunganisho umekatika na mabadiliko yako yamewekwa kwenye kifaa hiki huku MobSimLab ikiendelea kujaribu, na **hitilafu nyekundu** inamaanisha seva imekataa badiliko: bofya ili ujaribu tena. Elekeza kielekezi kwenye alama ili kusoma maelezo.",
+      "Vichupo vinafuata: **Kiigaji**, **Unda**, **Mchoro**, **GIS**, **Majedwali** na **Mapendeleo**, pamoja na kichupo kwa kila programu-jalizi ambayo mradi unatumia. Kwenye simu viko chini ya skrini.",
+      "Upande wa kulia ni **Tendua** na **Rudia** (pia ⌘Z au Ctrl+Z, na ⌘⇧Z au Ctrl+Y), **kengele** yenye ukaguzi wa kila njia ya usafiri, na picha yako, inayofungua menyu yako.",
+    ],
+  },
+  {
+    id: "menu",
+    title: "Menyu yako",
+    body: [
+      "Bofya picha yako juu kulia. Picha yako inatoka kwenye kuingia kwa shirika lako (kwa mfano Authentik); unapoibadilisha huko, MobSimLab huonyesha mpya ndani ya saa moja au unapoingia tena. Bila picha unaona herufi za kwanza za jina lako.",
+      "**Mipangilio ya mtumiaji** inaonyesha jina lako, anwani ya barua pepe na jukumu lako kutoka kwenye kuingia, na lugha yako. Kichupo chake cha **Mipangilio ya programu** kina mandhari (nyepesi, nyeusi au ya kifaa), maeneo makubwa ya kugusa, mwendo uliopunguzwa na reli zilizopo kwenye ramani. Mipangilio huhifadhiwa kwenye akaunti yako, kwa hivyo inakufuata kwenye vifaa vingine.",
+      "**Mawakala waliounganishwa** huorodhesha programu za AI ulizounganisha. Wamiliki na wasimamizi pia huona **Mipangilio ya msimamizi**: watumiaji, sheria za kujisajili na kumbukumbu ya ukaguzi.",
+      "**Mwongozo** hufungua maandishi haya, **Anza ziara** (ndani ya mradi) huonyesha kila sehemu ya skrini kwa zamu, na **Kuhusu MobSimLab** hutoa toleo, leseni na viungo vya msimbo chanzo na nyaraka.",
+    ],
+  },
+  {
+    id: "map",
+    title: "Ramani",
+    body: [
+      "Buruta ili kusogeza, tembeza au finya ili kukuza, na buruta kwa kitufe cha kulia au kwa vidole viwili ili kuzungusha na kuinamisha. Kisanduku cha **kutafuta** hupata mji, barabara, stesheni au anwani.",
+      "Kitufe cha **Tabaka** huorodhesha kila tabaka ambalo ramani inaweza kuonyesha: njia, vituo, njia za huduma, vituo vya mabasi, kambi, mipangilio ya barabara na kanda za mradi, tabaka za zana iliyofunguliwa, tabaka saidizi (majengo karibu na mtandao, barabara zinazotumiwa na njia za huduma) na picha. Tabaka la juu huchorwa juu: buruta tabaka kwa mpini wake kubadilisha mpangilio, liwashe au lizime, na ufungue mipangilio yake kwa uwazi (na, kwa picha, hali ya mchanganyiko kama kuzidisha kwa kivuli cha milima). Chini yake, kundi la ramani msingi hufanya kazi vivyo hivyo, daima chini ya tabaka: ramani ya OpenFreeMap (mtindo wake huchaguliwa kwenye mipangilio yake), majina yake ya mahali na barabara, na kila picha ya angani au ya satelaiti. Washa nyingi kadri unavyohitaji na uzipange, kwa mfano picha ya angani juu ya ramani na majina juu yake.",
+    ],
+  },
+  {
+    id: "street-lines",
+    title: "Unda: njia za barabarani",
+    body: [
+      "Katika **Unda**, chagua **Njia ya barabarani** ili kuchora njia za mabasi, BRT, mabasi ya umeme ya nyaya (trolleybus) na mabasi ya mikoani kwenye barabara. Kuza hadi kiwango cha barabara; barabara hupakiwa zenyewe unaposogeza ramani.",
+      "Chagua njia ya usafiri na uipe njia jina, kisha bofya ramani kuweka vituo: njia hufuata barabara ambazo gari linaruhusiwa kutumia, kutoka kituo hadi kituo. Buruta kituo ili kukisogeza. Paneli inaonyesha urefu wa njia, muda wa kuendesha, muda kati ya safari, ratiba na karakana, na huorodhesha matatizo.",
+      "**Karakana** ni sehemu ya zana ya njia ya barabarani: weka karakana na panga maegesho yake na majengo; njia huanza na kumaliza siku yake hapo.",
+    ],
+  },
+  {
+    id: "railways",
+    title: "Unda: reli",
+    body: [
+      "Chagua **Njia ya reli** ili kubuni kwa kipimo njia za tramu, reli nyepesi, metro, abiria wa mijini, za kanda, za mikoani na za kasi kubwa: stesheni, njia za reli, vibadilishio na vivuko.",
+      "Chagua njia ya usafiri kwanza: upana wa reli, umbali kati ya njia, kipenyo cha mikunjo, miteremko, kasi na majukwaa vinatokana nayo. Chora stesheni, kisha njia za reli kati yake, na ongeza vibadilishio mahali njia zinapokutana. Mhariri hukagua mchoro dhidi ya sheria za usanifu za njia ya usafiri unapofanya kazi na kuonyesha urefu na miteremko kando ya reli.",
+      "Njia za huduma huenda juu ya reli: ipe kila moja vituo vyake, treni na muda kati ya safari, kisha **Chapisha ratiba**. Njia zilizochapishwa ndizo zinazosomwa na Kiigaji, Mchoro na Majedwali.",
+      "Zana nyingine za programu-jalizi za mradi, kama magari ya kebo, vivuko au baiskeli za mizigo, huonekana kando ya Njia ya barabarani na Njia ya reli.",
+    ],
+  },
+  {
+    id: "simulator",
+    title: "Kiigaji",
+    body: [
+      "**Jaribu mfumo** huendesha njia za mradi kwa kipindi unachochagua (kilele cha asubuhi, mchana, kilele cha jioni, jioni au nyakati nyingine) na hukuambia kama njia za reli zinatosha kwenye reli, kama treni na mabasi vinaendeshwa kwa wakati, kama ucheleweshaji mdogo hupungua, treni ngapi kila njia inaweza kubeba na kama kila mtu anatosha. Tazama marudio kwenye ramani.",
+      "**Muda wa safari A → B** hupanga safari za mlango hadi mlango kwenye mtandao wako: bofya A, kisha B, na uchague **Ondoka saa** au **Fika kabla ya**.",
+      "**Uigaji wa barabarani** huendesha njia zako za barabarani kwenye msongamano, pamoja na magari na taa za barabarani, kutoka karakana zao na kurudi, kwenye seva. **Miaka** huendesha siku moja ya kawaida ya kila aina ya siku na kuzijumlisha kwa miaka au tarehe unazochagua.",
+      "Matokeo ya uendeshaji huhifadhiwa pamoja na mradi ili wengine wayafungue.",
+    ],
+  },
+  {
+    id: "schematic",
+    title: "Mchoro",
+    body: [
+      "Kichupo cha **Mchoro** huchora njia zote za mradi kama ramani ya usafiri, kwa sehemu zilizonyooka na za 45° na stesheni zinazoshirikiwa kama vituo vya kubadilishia, na kila njia peke yake kama ramani ya mstari. Vituo vya njia tofauti vyenye jina moja vilivyo karibu ni stesheni moja. Hamisha ramani kama picha na uchore kanda za nauli kwenye ramani ya mtandao kwa nauli za kanda.",
+    ],
+  },
+  {
+    id: "gis",
+    title: "GIS",
+    body: [
+      "**Barabara**: gusa barabara ili kuipanga mwenyewe, sehemu kwa sehemu (njia za mabasi, reli za tramu, imefungwa kwa magari), mahali OpenStreetMap ina makosa au ili kujaribu badiliko. Mpangilio wako hutumiwa na zana za njia na uigaji wa barabarani. Mwonekano huo huo hupima **ufikiaji wa kutembea** kuzunguka vituo, **umbali kati ya vituo** kando ya kila njia, na **ramani ya kelele**.",
+      "**Maeneo**: chora au leta maeneo na uweke unachojua kuyahusu (idadi ya watu, ajira, thamani ya ardhi), ambacho kinatangulia data huria. **Kanda za mahitaji** ni kanda za muundo wa mahitaji.",
+      "**Idadi ya watu** huleta WorldPop au GHSL, au faili zako mwenyewe, na huchagua tabaka ambalo mradi unatumia. **Data ya ramani** huweka nakala ya OpenStreetMap na miinuko ya ardhi pamoja na mradi, ili zana ziwe za haraka na kila mtu aone data ileile.",
+    ],
+  },
+  {
+    id: "tables",
+    title: "Majedwali",
+    body: [
+      "Kichupo cha **Majedwali** hufunguka na muhtasari wa mtandao, kiasi cha miundombinu, na huduma na kundi la magari. Kisha huja **majedwali ya gharama** (gharama za ujenzi na za uendeshaji za kila mwaka, chini, kati na juu), **majedwali ya faida** (idadi ya abiria, Pato la Taifa, thamani ya ardhi, mapato ya kodi na ufikiaji wa ajira na huduma), **muundo wa mahitaji**, **mapato ya nauli** na **tathmini**, inayopima gharama dhidi ya faida mwaka kwa mwaka, kwa majaribio ya unyeti na uchambuzi wa vigezo vingi.",
+      "Takwimu ni makadirio yaliyofikiriwa ili kuuweka mradi katika mtazamo, si bajeti wala utabiri. Kila thamani nyuma yake inaweza kubadilishwa kwa mradi, na chanzo chake huonyeshwa kando yake.",
+    ],
+  },
+  {
+    id: "preferences",
+    title: "Mapendeleo",
+    body: [
+      "Kichupo cha **Mapendeleo** kina yale yanayotumika kwa mradi mzima: maelezo yake na eneo, sarafu, muda wa kuendesha kwenye msongamano, sheria za usanifu kwa kila njia ya usafiri, magari (magari ya orodha ambayo mradi unatumia, magari yako mwenyewe na kundi la magari), kalenda na miaka, thamani za muundo wa mahitaji, na programu-jalizi ambazo mradi unatumia. Mabadiliko huko hutumika popote thamani inapotumiwa; **Tumia thamani ya maktaba** hurudisha thamani moja.",
+    ],
+  },
+  {
+    id: "checks",
+    title: "Ukaguzi na maoni",
+    body: [
+      "**Kengele** huorodhesha ukaguzi wa kila njia ya usafiri, makosa kwanza, pamoja na njia, reli na karakana zinazohusika. Chagua moja ili kuifikia.",
+      "Watoa maoni, wahariri na wamiliki wanaweza kuacha maoni kwenye ramani na kwenye michoro; kengele pia hukujulisha maoni mapya katika miradi yako.",
+    ],
+  },
+  {
+    id: "agents",
+    title: "Mawakala wa AI",
+    body: [
+      "Unganisha Claude au programu nyingine inayozungumza Model Context Protocol (MCP) kutoka **Mawakala waliounganishwa** kwenye menyu yako, na uiombe ijenge matukio ya vituo na njia, iyakague kwa kanuni ya kutembea, iyaboreshe na iyalinganishe. Wakala hutumia akaunti yako mwenyewe ya AI; MobSimLab haiendeshi wala kulipia modeli ya AI kamwe. Unaweza kuona wakala alichofanya na kumtenganisha wakati wowote.",
+    ],
+  },
+  {
+    id: "more",
+    title: "Msaada zaidi",
+    body: [
+      "Nyaraka kamili, zenye kila thamani na mbinu, zimeunganishwa kutoka **Kuhusu MobSimLab** kwenye menyu yako. Kama kitu hakifanyi kazi kama ilivyoelezwa, **Ripoti tatizo** pia iko hapo.",
+    ],
+  },
+];

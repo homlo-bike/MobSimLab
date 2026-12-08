@@ -342,6 +342,10 @@ pub struct Pi {
     /// Curve radius; the mode's recommended radius when absent.
     #[serde(default)]
     pub radius_m: Option<f64>,
+    /// Length of each transition (clothoid) of the curve, m; worked out from the speed and cant when absent
+    /// (an imported design keeps its own, #291).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transition_m: Option<f64>,
     /// Level from this point on; the track's level when absent.
     #[serde(default)]
     pub level: Option<Level>,
@@ -413,6 +417,67 @@ pub struct Track {
     /// right track onto the left one (Syria test, B091).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub single: Vec<[f64; 2]>,
+    /// Rail top heights fixed by an imported design (#291), used instead of the profile worked out from
+    /// the ground.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub design_profile: Option<DesignProfile>,
+}
+
+/// A vertical profile given by a design: points of intersection with vertical curves between them.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DesignProfile {
+    /// The track's length the chainages are along, m: they are stretched onto the track as fitted.
+    pub length_m: f64,
+    /// The points of intersection, by chainage.
+    pub pvis: Vec<DesignPvi>,
+}
+
+/// A point of intersection of a design profile.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct DesignPvi {
+    /// Chainage from the track's start, m.
+    pub s_m: f64,
+    /// Rail top, m above the geoid.
+    pub z_m: f64,
+    /// Length of the parabolic vertical curve centred on it, m (0: none).
+    #[serde(default)]
+    pub curve_m: f64,
+}
+
+impl DesignProfile {
+    /// Purpose: the rail top at chainage `s` of the profile's own length: straight grades between the
+    /// points of intersection, rounded by a parabola over each vertical curve; level beyond the ends.
+    pub fn height_at(&self, s: f64) -> f64 {
+        let v = &self.pvis;
+        match v.len() {
+            0 => return 0.0,
+            1 => return v[0].z_m,
+            _ => {}
+        }
+        let grade = |i: usize| (v[i + 1].z_m - v[i].z_m) / (v[i + 1].s_m - v[i].s_m).max(1e-9);
+        if s <= v[0].s_m {
+            return v[0].z_m;
+        }
+        if s >= v[v.len() - 1].s_m {
+            return v[v.len() - 1].z_m;
+        }
+        // On a vertical curve?
+        for (i, q) in v.iter().enumerate().take(v.len() - 1).skip(1) {
+            let l = q.curve_m;
+            if l <= 0.0 {
+                continue;
+            }
+            let b = q.s_m - l / 2.0;
+            if s >= b && s <= b + l {
+                let (g1, g2) = (grade(i - 1), grade(i));
+                let zb = q.z_m - g1 * l / 2.0;
+                let x = s - b;
+                return zb + g1 * x + (g2 - g1) / (2.0 * l) * x * x;
+            }
+        }
+        let i = v.partition_point(|p| p.s_m <= s).clamp(1, v.len() - 1) - 1;
+        v[i].z_m + grade(i) * (s - v[i].s_m)
+    }
 }
 
 fn is_false(v: &bool) -> bool {

@@ -1274,6 +1274,12 @@
     "575cd455": "Trên hệ số tải 1, khách ở lại thay vì chen lên, nên trọng số dừng ở đây và tuyến quá tải vẫn chở người không có lựa chọn khác.",
     "207c6728": "Mỗi vòng gán trọng số từng đoạn theo mức đông rồi phân bổ lại; tải là trung bình các vòng và ổn định sau vài vòng. 0 là phân bổ một lần không tính đông đúc.",
     "e830cdc5": "Chỗ đón khách là phần lề đường nơi một xe buýt đón khách (TCQSM chương 6). Phần lớn điểm dừng có một, điểm dừng chung đông khách thường có hai hoặc ba. Số riêng của điểm dừng trong công cụ tuyến đường phố được ưu tiên.",
+    "d8ad0b09": "Lưu lượng bão hòa cơ bản theo HCM: 1.900 ô tô mỗi giờ mỗi làn ở thành phố từ 250.000 dân và 1.750 ở thành phố nhỏ hơn; làn hẹp, dốc và đỗ xe làm giảm nó. Năng lực tại đèn tín hiệu là giá trị này nhân tỷ lệ thời gian xanh.",
+    "8daa0a8f": "Hiệu chỉnh HCM cho rẽ trái được bảo vệ: 0,95 cho làn chỉ rẽ trái. Lượt rẽ phải nhường dòng ngược chiều mất nhiều hơn; báo cáo tính nó với hệ số này.",
+    "b3d7f23f": "Hiệu chỉnh HCM cho rẽ phải: 0,85 cho làn chỉ rẽ phải, thấp hơn nơi nhiều người đi bộ qua đường. Làn dùng chung nhận năng lực theo tổ hợp hướng đi của nó.",
+    "740800b9": "HCM: khoảng 2 giây mất khi các xe đầu khởi hành và 2 giây vàng không dùng, 4 giây mỗi pha. Xanh hiệu dụng là xanh và vàng đo trong mô phỏng trừ giá trị này mỗi lần chuyển xanh.",
+    "02bc3802": "HCM tính một xe nặng bằng 2 ô tô (1 cộng hiệu chỉnh 1,0) cho năng lực; xe buýt nối toa dài chiếm nhiều chỗ hơn. Lưu lượng và v/c tính mỗi xe tuyến bằng giá trị này.",
+    "a9ad6629": "HCM dừng mọi hướng: khoảng cách xuất phát khoảng 4 giây khi mọi nhánh đều đông, 3,2 giây khi không có dòng xung đột. Báo cáo lấy một ô tô cho mỗi khoảng thời gian này trên mỗi làn, đơn giản hóa chương 21.",
     "b26f1abe": "Không hướng dẫn nào đặt ngưỡng. Một kết quả có độ bất định dựa dưới một phần ba vào các giá trị chưa ai kiểm tra thì chủ yếu dựa trên dữ liệu của bạn và các nguồn đã đọc; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
     "7f9beb2c": "Không hướng dẫn nào đặt ngưỡng. Khi phần lớn độ bất định của một kết quả dựa vào các giá trị mặc định chưa kiểm tra, kết quả nói về các giá trị đó nhiều hơn là về dự án; hãy chỉnh tỷ lệ theo việc rà soát của bạn."
   }

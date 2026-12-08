@@ -721,6 +721,12 @@
     "demand.transit.crowding.max_multiplier": "Assegnazione TPL: peso massimo di un minuto a bordo in un veicolo sovraffollato",
     "demand.transit.crowding.rounds": "Assegnazione TPL: cicli di assegnazione con affollamento (0 per nessuno)",
     "street.stop_loading_areas": "Stalli di una fermata bus senza valore proprio (autobus che caricano passeggeri insieme)",
+    "road.junction_saturation_pcphpl": "Rapporto incroci: auto che una corsia lascia passare per ora di verde",
+    "road.junction_left_turn_factor": "Rapporto incroci: quota del flusso di saturazione di una corsia di svolta a sinistra",
+    "road.junction_right_turn_factor": "Rapporto incroci: quota del flusso di saturazione di una corsia di svolta a destra",
+    "road.junction_lost_time_s": "Rapporto incroci: verde perso a ogni accensione del verde",
+    "road.junction_bus_pce": "Rapporto incroci: auto equivalenti a un autobus o tram",
+    "road.junction_allway_headway_s": "Rapporto incroci: intervallo tra due auto che lasciano uno stop in tutte le direzioni da una corsia",
     "appraisal.confidence.high_below": "Livello di affidabilità: alto quando meno di questa quota di un risultato poggia su valori non verificati",
     "appraisal.confidence.low_from": "Livello di affidabilità: basso quando almeno questa quota di un risultato poggia su valori non verificati"
   },

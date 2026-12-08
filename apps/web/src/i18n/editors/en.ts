@@ -53,6 +53,11 @@ export const editorsEn = {
   "rail.import.unreadable": "The file could not be read as GeoJSON, KML or KMZ.",
   "rail.import.noLines": "The file holds no lines.",
   "rail.import.tooLarge": "The file is too large: at most 50 MB, 2,000 lines and 20,000 corner points.",
+  "rail.landxml.button": "Import LandXML…",
+  "rail.landxml.hint":
+    "LandXML 1.2 in UTM or a common national grid. Each alignment becomes a track with its curves, spiral lengths and vertical profile as fixed design heights; level, power and use come from the settings above.",
+  "rail.landxml.done":
+    "Imported from {crs}. Tracks: {tracks}. Left out (station tracks, alignments without plan geometry): {skipped}.",
   "rail.export.title": "Exchange with civil and BIM tools",
   "rail.export.landxml": "Export LandXML",
   "rail.export.ifc": "Export IFC 4.3",
@@ -240,6 +245,7 @@ export const editorsEn = {
   "rail.pointN": "Point {n}",
   "rail.pointLevel": "Point level",
   "rail.radiusEmpty": "Radius (empty = largest that fits)",
+  "rail.transitionEmpty": "Transition (empty = from speed and cant)",
   "rail.curveRadius": "Curve radius",
   "rail.removePoint": "Remove point",
   "rail.curve": "Curve",

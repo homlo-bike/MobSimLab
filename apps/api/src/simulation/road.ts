@@ -20,8 +20,18 @@ export const roadParams = z
     seed: z.number().int().min(0).max(2_147_483_647).optional(),
     /** SUMO step length, s. */
     step_s: z.number().finite().min(0.1).max(1).optional(),
+    /** A second peak in the same run (a run of both peaks: the evening after the morning). */
+    second: z
+      .strictObject({
+        from_s: z.number().finite().min(0).max(DAY),
+        to_s: z.number().finite().min(0).max(DAY),
+      })
+      .refine((p) => p.to_s > p.from_s, "the second peak must end after it starts")
+      .refine((p) => p.to_s - p.from_s <= 4 * 3600, "a peak covers at most 4 hours")
+      .optional(),
   })
   .refine((p) => p.to_s > p.from_s, "the period must end after it starts")
+  .refine((p) => !p.second || p.second.from_s >= p.to_s, "the second peak must start after the first ends")
   .refine((p) => p.to_s - p.from_s <= 12 * 3600, "a road run covers at most 12 hours");
 export type RoadSettings = z.infer<typeof roadParams>;
 
@@ -229,6 +239,19 @@ export const roadScenario = z.object({
       pet_s: z.number().min(0.1).max(10),
     })
     .optional(),
+  /** The junction report's HCM values (`road.junction_*`); absent: the worker's defaults. */
+  junction_report: z
+    .strictObject({
+      saturation_pcphpl: z.number().min(500).max(3000),
+      left_factor: z.number().min(0.1).max(1),
+      right_factor: z.number().min(0.1).max(1),
+      lost_s: z.number().min(0).max(15),
+      bus_pce: z.number().min(1).max(5),
+      allway_headway_s: z.number().min(1).max(10),
+    })
+    .optional(),
+  /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */
+  second: z.object({ lines: z.array(line).max(200) }).optional(),
 });
 export type RoadScenario = z.infer<typeof roadScenario>;
 
@@ -262,7 +285,7 @@ export function tileOf(lon: number, lat: number): [number, number] {
  */
 export function roadTiles(s: RoadScenario): [number, number][] {
   const paths: [number, number][][] = [];
-  for (const l of s.lines) {
+  for (const l of [...s.lines, ...(s.second?.lines ?? [])]) {
     for (const leg of l.legs) paths.push(leg.coords);
     if (l.pull_out) paths.push(l.pull_out.coords);
     if (l.pull_in) paths.push(l.pull_in.coords);

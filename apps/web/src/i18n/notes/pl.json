@@ -1274,6 +1274,12 @@
     "575cd455": "Powyżej napełnienia 1 pasażerowie zostają na przystanku zamiast się wciskać, więc waga kończy się tutaj, a przeciążona linia wciąż wiezie tych, którzy nie mają wyboru.",
     "207c6728": "Każda runda waży odcinki według tłoku i rozkłada ponownie; obciążenia są średnią z rund, która ustala się po kilku. 0 rozkłada raz bez tłoku.",
     "e830cdc5": "Stanowisko to miejsce przy krawężniku, gdzie jeden autobus przyjmuje pasażerów (TCQSM, rozdział 6). Większość przystanków ma jedno, ruchliwe wspólne często dwa lub trzy. Pierwszeństwo ma liczba podana dla przystanku w narzędziu linii ulicznych.",
+    "d8ad0b09": "Bazowe natężenie nasycenia wg HCM: 1900 samochodów na godzinę na pas w miastach od 250 000 mieszkańców i 1750 w mniejszych; wąskie pasy, pochylenia i parkowanie je obniżają. Przepustowość na sygnalizacji to ta wartość razy udział czasu zielonego.",
+    "8daa0a8f": "Korekta HCM natężenia nasycenia dla chronionego skrętu w lewo: 0,95 dla pasa tylko do skrętu w lewo. Skręt ustępujący pierwszeństwa ruchowi z naprzeciwka traci więcej; raport liczy go z tym współczynnikiem.",
+    "b3d7f23f": "Korekta HCM natężenia nasycenia dla skrętu w prawo: 0,85 dla pasa tylko do skrętu w prawo, mniej tam, gdzie przechodzi wielu pieszych. Pasy wspólne dostają przepustowość swojej mieszanki relacji.",
+    "740800b9": "HCM: około 2 s straty przy ruszaniu pierwszych samochodów i 2 s niewykorzystanego żółtego, 4 s na fazę. Efektywne zielone to zmierzone w symulacji zielone i żółte minus ta wartość przy każdym zapaleniu zielonego.",
+    "02bc3802": "HCM liczy pojazd ciężki jako 2 samochody (1 plus korekta 1,0) dla przepustowości; długie autobusy przegubowe zajmują więcej. Natężenia i v/c liczą każdy pojazd linii z tą wartością.",
+    "a9ad6629": "HCM, stop na wszystkich wlotach: odstępy odjazdów około 4 s przy obciążonych wszystkich wlotach, 3,2 s bez ruchu kolizyjnego. Raport przyjmuje jeden samochód na ten czas na pas, uproszczenie rozdziału 21.",
     "b26f1abe": "Żaden poradnik nie ustala progu. Wynik, którego niepewność w mniej niż jednej trzeciej opiera się na wartościach, których nikt nie sprawdził, stoi głównie na Twoich danych i przeczytanych źródłach; dostosuj udział do swojego przeglądu.",
     "7f9beb2c": "Żaden poradnik nie ustala progu. Gdy większość niepewności wyniku opiera się na niesprawdzonych wartościach domyślnych, wynik mówi więcej o tych wartościach niż o projekcie; dostosuj udział do swojego przeglądu."
   }

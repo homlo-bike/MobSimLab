@@ -1274,6 +1274,12 @@
     "575cd455": "Di atas faktor muat 1 penumpang tertinggal alih-alih berdesakan, jadi bobot berhenti di sini dan layanan yang kelebihan muatan tetap mengangkut yang tidak punya pilihan.",
     "207c6728": "Tiap putaran membobot setiap ruas menurut kepadatannya lalu membebani ulang; beban adalah rata-rata putaran dan stabil setelah beberapa. 0 membebani sekali tanpa kepadatan.",
     "e830cdc5": "Tempat naik turun adalah ruang tepi trotoar untuk satu bus menaikkan penumpang (TCQSM bab 6). Kebanyakan halte punya satu, halte bersama yang ramai sering dua atau tiga. Angka halte sendiri di alat layanan jalan yang berlaku.",
+    "d8ad0b09": "Arus jenuh dasar HCM: 1.900 mobil per jam per lajur di kota berpenduduk 250.000 atau lebih dan 1.750 di kota lebih kecil; lajur sempit, tanjakan, dan parkir menurunkannya. Kapasitas di lampu lalu lintas adalah nilai ini dikali porsi waktu hijau.",
+    "8daa0a8f": "Penyesuaian arus jenuh HCM untuk belok kiri terlindung: 0,95 untuk lajur khusus belok kiri. Belokan yang memberi jalan pada arus berlawanan kehilangan lebih banyak; laporan menghitungnya dengan faktor ini.",
+    "b3d7f23f": "Penyesuaian arus jenuh HCM untuk belok kanan: 0,85 untuk lajur khusus belok kanan, lebih rendah di tempat banyak pejalan kaki menyeberang. Lajur bersama mendapat kapasitas campuran gerakannya.",
+    "740800b9": "HCM: sekitar 2 dtk hilang saat mobil pertama berangkat dan 2 dtk kuning tidak terpakai, 4 dtk per fase. Hijau efektif adalah hijau dan kuning yang diukur dalam simulasi dikurangi nilai ini setiap kali menjadi hijau.",
+    "02bc3802": "HCM menghitung kendaraan berat sebagai 2 mobil (1 ditambah penyesuaian 1,0) untuk kapasitas; bus gandeng panjang memakan lebih banyak ruang. Volume dan v/c menghitung setiap kendaraan trayek dengan nilai ini.",
+    "a9ad6629": "HCM berhenti semua arah: selang keberangkatan sekitar 4 dtk saat semua kaki simpang ramai, 3,2 dtk tanpa arus konflik. Laporan mengambil satu mobil per waktu ini per lajur, penyederhanaan bab 21.",
     "b26f1abe": "Tidak ada pedoman yang menetapkan ambang. Hasil yang ketidakpastiannya kurang dari sepertiga bertumpu pada nilai yang belum diperiksa siapa pun sebagian besar didukung data Anda sendiri dan sumber yang sudah dibaca; sesuaikan porsinya dengan tinjauan Anda.",
     "7f9beb2c": "Tidak ada pedoman yang menetapkan ambang. Bila sebagian besar ketidakpastian suatu hasil bertumpu pada nilai bawaan yang belum diperiksa, hasil itu lebih banyak bercerita tentang nilai bawaan daripada tentang proyek; sesuaikan porsinya dengan tinjauan Anda."
   }
