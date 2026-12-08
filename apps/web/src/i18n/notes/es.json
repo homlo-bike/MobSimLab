@@ -1272,6 +1272,12 @@
     "11dc3649": "La revisión de Wardman y Whelan valora un minuto de pie en unos 1,5 a 2 minutos sin aglomeración. El peso sube en línea recta desde 1 en la ocupación de inicio hasta este valor con ocupación 1.",
     "575cd455": "Por encima de una ocupación de 1 los viajeros se quedan en tierra en vez de apretarse, así que el peso se detiene aquí y una línea saturada sigue llevando a quien no tiene otra opción.",
     "207c6728": "Cada ronda pondera cada tramo por su aglomeración y vuelve a asignar; las cargas se promedian entre rondas, que se estabilizan en pocas. 0 asigna una vez sin aglomeración.",
-    "e830cdc5": "Una plaza de parada es el espacio del bordillo donde un autobús carga viajeros (TCQSM, capítulo 6). La mayoría de las paradas tiene una; las compartidas con mucho uso, a menudo dos o tres. Manda el número propio de la parada en la herramienta de líneas de calle."
+    "e830cdc5": "Una plaza de parada es el espacio del bordillo donde un autobús carga viajeros (TCQSM, capítulo 6). La mayoría de las paradas tiene una; las compartidas con mucho uso, a menudo dos o tres. Manda el número propio de la parada en la herramienta de líneas de calle.",
+    "d8ad0b09": "Flujo de saturación base del HCM: 1.900 coches por hora y carril en ciudades de 250.000 habitantes o más y 1.750 en las menores; carriles estrechos, pendientes y estacionamiento lo reducen. La capacidad en semáforos es este valor por la fracción de tiempo en verde.",
+    "8daa0a8f": "Ajuste del HCM del flujo de saturación para un giro a la izquierda protegido: 0,95 para un carril exclusivo. Un giro que cede el paso al tráfico opuesto pierde más; el informe lo cuenta con este factor.",
+    "b3d7f23f": "Ajuste del HCM del flujo de saturación para un giro a la derecha: 0,85 para un carril exclusivo, menos donde cruzan muchos peatones. Los carriles compartidos reciben la capacidad de su mezcla de giros.",
+    "740800b9": "HCM: unos 2 s perdidos al arrancar los primeros coches y 2 s de ámbar no usados, 4 s por fase. El verde efectivo es el verde y ámbar medidos en la simulación menos este valor cada vez que pasa a verde.",
+    "02bc3802": "El HCM cuenta un vehículo pesado como 2 coches (1 más su ajuste de 1,0) para la capacidad; los autobuses articulados largos ocupan más. Los volúmenes y la v/c cuentan cada vehículo de línea con este valor.",
+    "a9ad6629": "HCM, pare en todos los sentidos: intervalos de salida de unos 4 s cuando todos los accesos están cargados y 3,2 s sin tráfico en conflicto. El informe toma un coche por este intervalo y carril, una simplificación del capítulo 21."
   }
 }

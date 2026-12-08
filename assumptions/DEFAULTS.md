@@ -2770,6 +2770,54 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.05 | 0.1 | 0.2 | educated-guess | unverified | [tcqsm3](#src-tcqsm3), [mobsimlab-derivation](#src-mobsimlab-derivation) | TCQSM treats headway adherence with a coefficient of variation above about 0.4 as irregular, which corresponds to roughly one gap in ten under half the planned headway; from there passengers see vehicles arriving in pairs. |
 
+### Junction report: cars a lane lets through an hour of green
+
+`road.junction_saturation_pcphpl` · unit: cars/h/lane · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1700 | 1900 | 2000 | documented | unverified | [hcm7-junctions](#src-hcm7-junctions) | HCM base saturation flow is 1,900 cars an hour per lane in a city of 250,000 people or more and 1,750 in smaller ones; narrow lanes, slopes and parking lower it. Capacity at lights is this times the share of the time with green. |
+
+### Junction report: share of the saturation flow left by a lane turning left
+
+`road.junction_left_turn_factor` · unit: factor · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.9 | 0.95 | 1.0 | documented | unverified | [hcm7-junctions](#src-hcm7-junctions) | HCM saturation flow adjustment for a protected left turn: 0.95 for a lane of left turns alone. A turn that gives way to oncoming traffic loses more; the report counts it at this factor. |
+
+### Junction report: share of the saturation flow left by a lane turning right
+
+`road.junction_right_turn_factor` · unit: factor · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0.75 | 0.85 | 0.95 | documented | unverified | [hcm7-junctions](#src-hcm7-junctions) | HCM saturation flow adjustment for a right turn: 0.85 for a lane of right turns alone, lower where many people cross. Shared lanes get the capacity of their mix of turns. |
+
+### Junction report: green time lost each time a light turns green
+
+`road.junction_lost_time_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3.0 | 4.0 | 5.0 | documented | unverified | [hcm7-junctions](#src-hcm7-junctions) | HCM: about 2 s lost as the first cars start and 2 s of the yellow not used, 4 s per phase. Effective green is the green and yellow measured in the run less this each time it turns green. |
+
+### Junction report: cars one bus or tram counts as
+
+`road.junction_bus_pce` · unit: factor · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.5 | 2.0 | 2.5 | documented | unverified | [hcm7-junctions](#src-hcm7-junctions) | HCM counts a heavy vehicle as 2 passenger cars (1 plus its 1.0 adjustment) for capacity; long articulated buses take more room. Volumes and v/c count each street line vehicle at this value. |
+
+### Junction report: time between two cars leaving an all-way stop from one lane
+
+`road.junction_allway_headway_s` · unit: s · used by: road simulation results
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 3.5 | 4.0 | 5.0 | documented | unverified | [hcm7-junctions](#src-hcm7-junctions) | HCM all-way stops: departure headways of about 4 s when every approach is busy, 3.2 s with no conflicting traffic. The report takes one car per this time per lane, a simplification of chapter 21. |
+
 ### Road simulation conflicts: two vehicles closer than this time to a collision are in conflict
 
 `road.conflict_ttc_s` · unit: s · used by: road simulation results
@@ -5360,6 +5408,7 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-mutcd-2009-part8"></a>`mutcd-2009-part8` | [Manual on Uniform Traffic Control Devices, 2009 edition, Part 8 (Traffic Control for Railroad and Light Rail Transit Grade Crossings), § 8C.04 gate arms ascend to upright in not more than 12 s](https://mutcd.fhwa.dot.gov/htm/2009/part8/part8c.htm) | free | US Government work, public domain | 2026-11-02 | search-snippet |
 | <a id="src-tobler-1993"></a>`tobler-1993` | [W. Tobler, Three presentations on geographical analysis and modeling: non-isotropic geographic modeling; speculations on the geometry of geography; global spatial analysis, NCGIA Technical Report 93-1 (1993), the hiking function W = 6 exp(-3.5 \|dh/dx + 0.05\|) km/h](https://escholarship.org/uc/item/05r820mz) | free | © the author; numbers cited as facts | 2026-11-22 | none |
 | <a id="src-hcm7"></a>`hcm7` | [Highway Capacity Manual, 7th edition, pedestrian walking speeds](https://www.trb.org/Main/Blurbs/182013.aspx) | paywalled | © National Academy of Sciences; numbers cited as facts | 2026-10-27 | none |
+| <a id="src-hcm7-junctions"></a>`hcm7-junctions` | [Highway Capacity Manual, 7th edition, signalised and unsignalised intersections and roundabouts (chapters 19 to 22)](https://www.trb.org/Main/Blurbs/182013.aspx) | paywalled | © National Academy of Sciences; numbers cited as facts | 2026-12-08 | none |
 | <a id="src-rast06"></a>`rast06` | [FGSV Richtlinien für die Anlage von Stadtstraßen (RASt 06), lane widths](https://www.fgsv-verlag.de/) | paywalled | © FGSV; numbers cited as facts | 2026-10-27 | none |
 | <a id="src-aashto-green-book"></a>`aashto-green-book` | [AASHTO, A Policy on Geometric Design of Highways and Streets (Green Book), 7th edition (12 ft / 3.6 m lanes)](https://store.transportation.org/) | paywalled | © AASHTO; numbers cited as facts | 2026-10-27 | none |
 | <a id="src-vuchic-2007"></a>`vuchic-2007` | [Vuchic, V. R. (2007): Urban Transit Systems and Technology. Wiley (right-of-way categories A, B, C)](https://doi.org/10.1002/9780470168066) | paywalled | © Wiley; categories cited as facts | 2026-10-27 | none |

@@ -720,7 +720,13 @@
     "demand.transit.crowding.full_multiplier": "Rarraba sufurin jama'a: nauyin minti ɗaya a mota idan duk wurare sun cika",
     "demand.transit.crowding.max_multiplier": "Rarraba sufurin jama'a: mafi girman nauyin minti ɗaya a motar da ta cika fiye da kima",
     "demand.transit.crowding.rounds": "Rarraba sufurin jama'a: zagayen rarrabawa tare da cunkoso (0 babu)",
-    "street.stop_loading_areas": "Wuraren ɗauka na tashar bas da ba a ba ta ƙima ba (bas da ke ɗaukar fasinjoji lokaci ɗaya)"
+    "street.stop_loading_areas": "Wuraren ɗauka na tashar bas da ba a ba ta ƙima ba (bas da ke ɗaukar fasinjoji lokaci ɗaya)",
+    "road.junction_saturation_pcphpl": "Rahoton mahadar hanya: motocin da layi ɗaya ke wucewa a awa ɗaya na kore",
+    "road.junction_left_turn_factor": "Rahoton mahadar hanya: kason gudun cikawa na layin juyawa hagu",
+    "road.junction_right_turn_factor": "Rahoton mahadar hanya: kason gudun cikawa na layin juyawa dama",
+    "road.junction_lost_time_s": "Rahoton mahadar hanya: lokacin kore da ake rasawa duk lokacin da fitila ta koma kore",
+    "road.junction_bus_pce": "Rahoton mahadar hanya: motoci nawa bas ko tram ɗaya ke daidai da su",
+    "road.junction_allway_headway_s": "Rahoton mahadar hanya: tazara tsakanin motoci biyu da ke barin layi ɗaya a mahadar tsayawa ta kowane gefe"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

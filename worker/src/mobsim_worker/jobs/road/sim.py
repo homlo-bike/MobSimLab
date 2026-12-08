@@ -148,6 +148,7 @@ def run_sumo(
     report: Callable[[float, float], None],
     should_stop: Callable[[], bool],
     conflicts: ConflictLimits | None = None,
+    each_step: Callable[[Any, float, float], None] | None = None,
 ) -> SimOutcome:
     """Run SUMO from ``begin`` until every street line vehicle has arrived, or ``end``.
 
@@ -162,6 +163,7 @@ def run_sumo(
         should_stop: True when the run must stop (cancelled, or the worker is stopping).
         conflicts: The limits below which an encounter of two vehicles is a conflict; with ``files["ssm"]``
             SUMO's SSM device writes them there. None: conflicts are not looked for.
+        each_step: Called after each step with libsumo, the time and the step length (the junction report).
 
     Returns:
         What happened.
@@ -313,6 +315,8 @@ def run_sumo(
                     )
             if frame:
                 next_frame += frame_s
+            if each_step is not None:
+                each_step(libsumo, t, step_s)
             if t >= next_check:
                 next_check = t + CAR_CHECK_EVERY_S
                 removed_bg += _clear_stuck_cars(libsumo, watches)

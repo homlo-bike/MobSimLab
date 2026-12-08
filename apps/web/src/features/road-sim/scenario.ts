@@ -215,6 +215,11 @@ export function buildScenario(input: {
   from: number;
   to: number;
   warmup: number;
+  /**
+   * A second peak in the same run (the evening when `[from, to)` is the morning): its lines with their
+   * departures and dwells in `[second.from, second.to)`; the run reports both.
+   */
+  second?: { from: number; to: number };
   /** The lines the planner ticked, by their index in `lines`; left out, every line runs. */
   picked?: (index: number) => boolean;
   /** Null for a preview: which lines run and which depots they use, without the depots' networks. */
@@ -237,19 +242,26 @@ export function buildScenario(input: {
   const out: RoadLine[] = [];
   const skipped: BuiltScenario["skipped"] = [];
   const noDepot: BuiltScenario["noDepot"] = [];
-  lines.forEach((line, index) => {
-    if (input.picked && !input.picked(index)) return;
-    const r = roadLine(line, index, input.from - input.warmup, input.to, prefs, ids);
-    const name = line.name || `Street line ${index + 1}`;
-    if (typeof r === "string") skipped.push({ index, name, problem: r });
-    else {
-      const dwells = input.stopDwells?.(line, index, r, input.from - input.warmup, input.to) ?? null;
-      if (dwells) r.stop_dwells = dwells;
-      out.push(r);
-      if (!r.depot) noDepot.push({ index, name });
-    }
-  });
-  const used = new Set(out.map((l) => l.depot).filter((d): d is string => d !== null));
+  const linesOf = (from: number, to: number, report: boolean): RoadLine[] => {
+    const these: RoadLine[] = [];
+    lines.forEach((line, index) => {
+      if (input.picked && !input.picked(index)) return;
+      const r = roadLine(line, index, from - input.warmup, to, prefs, ids);
+      const name = line.name || `Street line ${index + 1}`;
+      if (typeof r === "string") {
+        if (report) skipped.push({ index, name, problem: r });
+      } else {
+        const dwells = input.stopDwells?.(line, index, r, from - input.warmup, to) ?? null;
+        if (dwells) r.stop_dwells = dwells;
+        these.push(r);
+        if (report && !r.depot) noDepot.push({ index, name });
+      }
+    });
+    return these;
+  };
+  out.push(...linesOf(input.from, input.to, true));
+  const second = input.second ? linesOf(input.second.from, input.second.to, false) : [];
+  const used = new Set([...out, ...second].map((l) => l.depot).filter((d): d is string => d !== null));
   const engine = input.engine;
   const depots = engine
     ? laidOut.filter((d) => used.has(d.id)).map((d) => roadDepot(d, lines, prefs, engine))
@@ -293,6 +305,15 @@ export function buildScenario(input: {
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
       crossing_pedestrians_per_hour: central("road.crossing_pedestrians_per_hour", "*", prefs),
       car_emission_class: carEmissionClass(input.choices),
+      junction_report: {
+        saturation_pcphpl: central("road.junction_saturation_pcphpl", "*", prefs),
+        left_factor: central("road.junction_left_turn_factor", "*", prefs),
+        right_factor: central("road.junction_right_turn_factor", "*", prefs),
+        lost_s: central("road.junction_lost_time_s", "*", prefs),
+        bus_pce: central("road.junction_bus_pce", "*", prefs),
+        allway_headway_s: central("road.junction_allway_headway_s", "*", prefs),
+      },
+      ...(second.length ? { second: { lines: second } } : {}),
       ...(input.conflicts
         ? {
             conflicts: {

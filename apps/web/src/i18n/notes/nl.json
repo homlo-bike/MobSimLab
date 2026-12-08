@@ -1272,6 +1272,12 @@
     "11dc3649": "Het overzicht van Wardman en Whelan stelt een staande minuut op zo'n 1,5 tot 2 minuten zonder drukte. Het gewicht stijgt rechtlijnig van 1 bij de beginbezetting tot deze waarde bij bezetting 1.",
     "575cd455": "Boven bezetting 1 blijven reizigers achter in plaats van zich erin te persen; het gewicht stopt hier en een overvolle lijn vervoert nog wie geen andere keuze heeft.",
     "207c6728": "Elke ronde weegt elk baanvak naar zijn drukte en deelt opnieuw toe; de belastingen zijn het gemiddelde van de rondes, dat na enkele vaststaat. 0 deelt eenmaal toe zonder drukte.",
-    "e830cdc5": "Een halteplaats is de ruimte langs de stoeprand waar één bus reizigers laat instappen (TCQSM hoofdstuk 6). De meeste haltes hebben er één, drukke gedeelde haltes vaak twee of drie. Het eigen getal van een halte in de straatlijntool gaat voor."
+    "e830cdc5": "Een halteplaats is de ruimte langs de stoeprand waar één bus reizigers laat instappen (TCQSM hoofdstuk 6). De meeste haltes hebben er één, drukke gedeelde haltes vaak twee of drie. Het eigen getal van een halte in de straatlijntool gaat voor.",
+    "d8ad0b09": "Basisverzadigingsintensiteit volgens het HCM: 1.900 auto's per uur per rijstrook in steden vanaf 250.000 inwoners, 1.750 in kleinere; smalle stroken, hellingen en parkeren verlagen haar. De capaciteit bij verkeerslichten is deze waarde maal het aandeel groen.",
+    "8daa0a8f": "HCM-correctie van de verzadigingsintensiteit voor beschermd linksaf: 0,95 voor een strook alleen voor linksaf. Linksaf dat voorrang geeft aan tegenverkeer verliest meer; het rapport rekent met deze factor.",
+    "b3d7f23f": "HCM-correctie van de verzadigingsintensiteit voor rechtsaf: 0,85 voor een strook alleen voor rechtsaf, lager waar veel voetgangers oversteken. Gedeelde stroken krijgen de capaciteit van hun mix van richtingen.",
+    "740800b9": "HCM: ongeveer 2 s verlies bij het optrekken van de eerste auto's en 2 s ongebruikt geel, 4 s per fase. Effectief groen is het in de run gemeten groen en geel min deze waarde bij elke keer groen.",
+    "02bc3802": "Het HCM telt een zwaar voertuig als 2 auto's (1 plus correctie 1,0) voor de capaciteit; lange gelede bussen nemen meer ruimte. Intensiteiten en v/c tellen elk lijnvoertuig met deze waarde.",
+    "a9ad6629": "HCM, alzijdige stop: vertrekintervallen van ongeveer 4 s als alle takken druk zijn, 3,2 s zonder conflicterend verkeer. Het rapport rekent één auto per deze tijd per strook, een vereenvoudiging van hoofdstuk 21."
   }
 }

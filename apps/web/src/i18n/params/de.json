@@ -720,7 +720,13 @@
     "demand.transit.crowding.full_multiplier": "ÖPNV-Umlegung: Gewicht einer Fahrminute, wenn jeder Platz besetzt ist",
     "demand.transit.crowding.max_multiplier": "ÖPNV-Umlegung: höchstes Gewicht einer Fahrminute in einem überfüllten Fahrzeug",
     "demand.transit.crowding.rounds": "ÖPNV-Umlegung: Runden der Umlegung mit Gedränge (0 für keine)",
-    "street.stop_loading_areas": "Halteplätze einer Bushaltestelle ohne eigene Angabe (Busse, die gleichzeitig Fahrgäste aufnehmen können)"
+    "street.stop_loading_areas": "Halteplätze einer Bushaltestelle ohne eigene Angabe (Busse, die gleichzeitig Fahrgäste aufnehmen können)",
+    "road.junction_saturation_pcphpl": "Knotenbericht: Pkw, die ein Fahrstreifen je Stunde Grün durchlässt",
+    "road.junction_left_turn_factor": "Knotenbericht: Anteil der Sättigungsverkehrsstärke bei einem Linksabbiegestreifen",
+    "road.junction_right_turn_factor": "Knotenbericht: Anteil der Sättigungsverkehrsstärke bei einem Rechtsabbiegestreifen",
+    "road.junction_lost_time_s": "Knotenbericht: verlorene Grünzeit bei jedem Grünbeginn",
+    "road.junction_bus_pce": "Knotenbericht: Pkw-Einheiten je Bus oder Tram",
+    "road.junction_allway_headway_s": "Knotenbericht: Zeitabstand zweier Pkw, die eine Allweg-Stoppkreuzung aus einem Fahrstreifen verlassen"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

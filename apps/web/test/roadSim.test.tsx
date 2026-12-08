@@ -282,6 +282,24 @@ describe("road run options", () => {
     expect(buildScenario(base).scenario.car_emission_class).toBe("HBEFA4/PC_petrol_Euro-4");
   });
 
+  it("sends the junction report's values from the library, and a second peak's lines when asked", () => {
+    const one = buildScenario(base).scenario;
+    expect(one.junction_report).toEqual({
+      saturation_pcphpl: 1900,
+      left_factor: 0.95,
+      right_factor: 0.85,
+      lost_s: 4,
+      bus_pce: 2,
+      allway_headway_s: 4,
+    });
+    expect(one.second).toBeUndefined();
+    const both = buildScenario({ ...base, second: { from: 16 * H, to: 18 * H } }).scenario;
+    expect(both.second?.lines).toHaveLength(1);
+    const deps = both.second!.lines[0]!.departures;
+    expect(Math.min(...deps)).toBeGreaterThanOrEqual(16 * H - base.warmup);
+    expect(Math.min(...both.lines[0]!.departures)).toBeLessThan(9 * H);
+  });
+
   it("counts conflicts only when asked, with the library's limits", () => {
     expect(buildScenario(base).scenario.conflicts).toBeUndefined();
     expect(buildScenario({ ...base, conflicts: true }).scenario.conflicts).toEqual({
@@ -612,6 +630,79 @@ describe("RoadSimulation", () => {
     const scenario = vi.mocked(api.start).mock.calls[0]![1];
     expect(scenario.conflicts).toEqual({ ttc_s: 1.5, drac_mps2: 3.4, pet_s: 2 });
     expect(scenario.car_emission_class).toBe("HBEFA4/PC_diesel_Euro-6d");
+  });
+
+  it("runs both peaks in one run when the planner picks them", async () => {
+    const api = fakeApi();
+    render(
+      <RoadSimulation
+        api={api}
+        canRun
+        streetLines={[bus()]}
+        loadEngine={async () => fakeEngine() as never}
+      />,
+    );
+    fireEvent.click(screen.getByRole("radio", { name: /Morning and evening peaks/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Run on the server and save" }));
+    await waitFor(() => expect(api.start).toHaveBeenCalledTimes(1));
+    const [params, scenario] = vi.mocked(api.start).mock.calls[0]!;
+    expect(params).toMatchObject({ from_s: 7 * H, to_s: 9 * H, second: { from_s: 16 * H, to_s: 18 * H } });
+    expect(scenario.second?.lines).toHaveLength(1);
+  });
+
+  it("shows the junction report of each peak and switches between the peaks", async () => {
+    const junction = (id: string, los: "B" | "F", delay: number) => ({
+      id,
+      kind: "signal" as const,
+      name: `Main / ${id}`,
+      lonlat: [8.5, 47.37] as [number, number],
+      delay_s: delay,
+      los,
+      approaches: [
+        {
+          street: "Main",
+          from_deg: 90,
+          groups: [
+            {
+              turns: "LT",
+              bus: false,
+              lanes: 1,
+              volume_pcph: 640,
+              capacity_pcph: los === "F" ? 600 : 900,
+              vc: los === "F" ? 1.067 : 0.711,
+              delay_s: delay,
+              queue_m: 42,
+              los,
+            },
+          ],
+        },
+      ],
+    });
+    const result = {
+      ...RESULT,
+      junctions: [junction("Elm", "B", 14)],
+      second: {
+        ...RESULT,
+        notes: [],
+        run: { ...RESULT.run!, from_s: 16 * H, to_s: 18 * H },
+        junctions: [junction("Oak", "F", 95)],
+      },
+    } as RoadResult;
+    const api = fakeApi([
+      run({ result, params: { from_s: 7 * H, to_s: 9 * H, second: { from_s: 16 * H, to_s: 18 * H } } }),
+    ]);
+    render(<RoadSimulation api={api} canRun />);
+    fireEvent.click(await screen.findByRole("button", { name: /07:00–09:00, 16:00–18:00/ }));
+    const table = await screen.findByRole("table");
+    expect(within(table).getByText("Main / Elm")).toBeTruthy();
+    expect(within(table).getByText("from the east")).toBeTruthy();
+    expect(within(table).getByRole("img", { name: "left, through" }).textContent).toBe("↰↑");
+    expect(within(table).getByText("0.71")).toBeTruthy();
+    expect(screen.getByText("The replay shows the first peak, 07:00–09:00.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "16:00–18:00" }));
+    expect(await screen.findByText("Main / Oak")).toBeTruthy();
+    expect(screen.queryByText("Main / Elm")).toBeNull();
+    expect(screen.getByText("1.07")).toBeTruthy();
   });
 
   it("runs only the ticked lines", async () => {

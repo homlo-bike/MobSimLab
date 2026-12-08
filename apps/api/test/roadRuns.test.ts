@@ -68,6 +68,19 @@ describe("road run settings", () => {
     expect(roadParams.safeParse({ from_s: 25200, to_s: 32400, warmup_s: 1800, seed: 3 }).success).toBe(true);
   });
 
+  it("takes a second peak after the first, and refuses one that overlaps it or ends before it starts", () => {
+    const morning = { from_s: 7 * 3600, to_s: 9 * 3600 };
+    expect(roadParams.safeParse({ ...morning, second: { from_s: 16 * 3600, to_s: 18 * 3600 } }).success).toBe(
+      true,
+    );
+    expect(roadParams.safeParse({ ...morning, second: { from_s: 8 * 3600, to_s: 10 * 3600 } }).success).toBe(
+      false,
+    );
+    expect(roadParams.safeParse({ ...morning, second: { from_s: 18 * 3600, to_s: 16 * 3600 } }).success).toBe(
+      false,
+    );
+  });
+
   it("refuses a period that ends before it starts or is longer than 12 hours", () => {
     expect(roadParams.safeParse({ from_s: 32400, to_s: 25200 }).success).toBe(false);
     expect(roadParams.safeParse({ from_s: 0, to_s: 13 * 3600 }).success).toBe(false);
@@ -93,6 +106,23 @@ describe("road scenario", () => {
     expect(roadScenario.safeParse({ ...ok, conflicts: { ttc_s: 0, drac_mps2: 3.4, pet_s: 2 } }).success).toBe(
       false,
     );
+  });
+
+  it("takes the junction report's values and the second peak's lines, and refuses values out of range", () => {
+    const values = {
+      saturation_pcphpl: 1900,
+      left_factor: 0.95,
+      right_factor: 0.85,
+      lost_s: 4,
+      bus_pce: 2,
+      allway_headway_s: 4,
+    };
+    const ok = { ...scenario(), junction_report: values, second: { lines: scenario().lines } };
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    expect(roadScenario.safeParse({ ...ok, junction_report: { ...values, left_factor: 2 } }).success).toBe(
+      false,
+    );
+    expect(roadScenario.safeParse({ ...ok, junction_report: { ...values, extra: 1 } }).success).toBe(false);
   });
 
   it("takes each line's dwells from passengers with one per point", () => {

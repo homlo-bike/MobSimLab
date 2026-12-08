@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -1034,3 +1035,79 @@ def test_a_vehicle_without_a_slot_leaves_by_the_gate_without_a_lap_of_the_yard(t
         first_street = next(i for i, e in enumerate(v.route) if e.lstrip("-") not in yard)
         assert all(e.lstrip("-") not in yard for e in v.route[first_street : first_street + 5])
         assert v.route[:first_street] == [f"-{gate}"]
+
+
+def test_junction_level_of_service_follows_the_hcm_limits_and_is_f_over_capacity() -> None:
+    from mobsim_worker.jobs.road.junctions import level  # noqa: PLC0415
+
+    assert level(10.0, 0.5, signal=True) == "A"
+    assert level(30.0, 0.5, signal=True) == "C"
+    assert level(30.0, 0.5, signal=False) == "D"
+    assert level(81.0, 0.5, signal=True) == "F"
+    assert level(51.0, 0.5, signal=False) == "F"
+    assert level(5.0, 1.05, signal=True) == "F"
+
+
+def test_gap_and_roundabout_capacity_fall_as_the_conflicting_flow_grows() -> None:
+    from mobsim_worker.jobs.road.junctions import gap_capacity, roundabout_capacity  # noqa: PLC0415
+
+    # HCM equation 20-36: a side street left turn (7.1 s, 3.5 s) against 500 veh/h, about 484 veh/h.
+    assert gap_capacity(500.0, 7.1, 3.5) == pytest.approx(484.5, abs=0.5)
+    assert gap_capacity(0.0, 6.2, 3.3) == pytest.approx(3600 / 3.3)
+    assert gap_capacity(1000.0, 6.5, 4.0) < gap_capacity(500.0, 6.5, 4.0)
+    assert roundabout_capacity(0.0, 1) == pytest.approx(1380.0)
+    assert roundabout_capacity(600.0, 1) == pytest.approx(1380.0 * math.exp(-1.02e-3 * 600))
+    assert roundabout_capacity(600.0, 2) == pytest.approx(1420.0 * math.exp(-0.85e-3 * 600))
+
+
+def test_junction_values_take_the_scenarios_and_keep_defaults_for_missing_or_bad_ones() -> None:
+    from mobsim_worker.jobs.road.junctions import JunctionValues  # noqa: PLC0415
+
+    v = JunctionValues.of({"saturation_pcphpl": 1800, "bus_pce": -1, "lost_s": "x"})
+    assert v.saturation_pcphpl == 1800.0
+    assert v.bus_pce == 2.0 and v.lost_s == 4.0
+    assert JunctionValues.of(None) == JunctionValues()
+
+
+def test_the_junction_report_covers_both_peaks_of_one_run(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    scenario = {
+        **SCENARIO,
+        "lines": [line(0, "battery")],
+        "depots": [depot()],
+        "second": {"lines": [line(0, "battery")]},
+        "junction_report": {"saturation_pcphpl": 1900, "bus_pce": 2},
+    }
+    settings = {
+        "params": {
+            "from_s": 7 * H,
+            "to_s": 7.5 * H,
+            "warmup_s": 600,
+            "seed": 1,
+            "second": {"from_s": 7 * H, "to_s": 7.5 * H},
+        }
+    }
+    rec = Recorder()
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, replay = run_road(settings, scenario, tiles(), rec, str(tmp_path))
+    assert outcome == "done" and replay
+    assert rec.steps.count("planning") == 2
+    for res in (result, result["second"]):
+        js = res["junctions"]
+        assert js, "the line drives through junctions"
+        kinds = {j["kind"] for j in js}
+        assert kinds <= {"signal", "give_way", "stop", "allway_stop", "roundabout"}
+        assert "signal" in kinds
+        order = ["ABCDEF".index(j["los"]) for j in js]
+        assert order == sorted(order, reverse=True)
+        for j in js:
+            groups = [g for a in j["approaches"] for g in a["groups"]]
+            assert j["los"] == max(g["los"] for g in groups)
+            for g in groups:
+                assert g["capacity_pcph"] > 0 and g["volume_pcph"] >= 0 and g["delay_s"] >= 0
+                assert g["vc"] == pytest.approx(g["volume_pcph"] / g["capacity_pcph"], abs=1e-3)
+                assert set(g["turns"]) <= set("LTR") and g["turns"]
+        assert any(g["volume_pcph"] > 0 for j in js for a in j["approaches"] for g in a["groups"])
+    assert result["second"]["run"]["from_s"] == 7 * H

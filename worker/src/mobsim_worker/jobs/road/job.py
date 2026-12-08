@@ -22,11 +22,12 @@ import os
 import tempfile
 import time
 from collections.abc import Mapping
+from dataclasses import dataclass
 from typing import Any, Literal, Protocol
 
 import structlog
 
-from mobsim_worker.jobs.road import osm, service, sim, traffic
+from mobsim_worker.jobs.road import junctions, osm, service, sim, traffic
 from mobsim_worker.jobs.road.messages import note
 from mobsim_worker.jobs.road.network import (
     RoadNet,
@@ -256,10 +257,6 @@ def run_road(
     p = dict(settings.get("params", {}))
     from_s = float(p["from_s"])
     to_s = float(p["to_s"])
-    warmup = float(p.get("warmup_s", 1800.0))
-    seed = int(p.get("seed", 1))
-    step_s = float(p.get("step_s", 0.5))
-    begin = max(0.0, from_s - warmup)
     result: dict[str, Any] = {
         "notes": [],
         "lines": [],
@@ -391,9 +388,88 @@ def run_road(
             )
         )
 
+    built = _Built(net, net_file, data, depot_ways, wired, crossings, started)
+    outcome, replay = _run_period(
+        built, scenario, lines_of(scenario), p, from_s, to_s, workdir, reporter, result
+    )
+    second = p.get("second")
+    if outcome == "done" and isinstance(second, Mapping) and isinstance(scenario.get("second"), Mapping):
+        # The second peak (the evening when the first is the morning): the same network, its own departures,
+        # traffic and run; its results go in ``second``, without a replay.
+        sub = os.path.join(workdir, "second")
+        os.makedirs(sub, exist_ok=True)
+        res2: dict[str, Any] = {"notes": [], "lines": [], "events": [], "run": None, "traffic": None}
+        result["second"] = res2
+        outcome, _ = _run_period(
+            built,
+            scenario,
+            lines_of(scenario["second"]),
+            p,
+            float(second["from_s"]),
+            float(second["to_s"]),
+            sub,
+            reporter,
+            res2,
+            top=result,
+            period=2,
+        )
+    return outcome, result, replay
+
+
+def lines_of(s: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The street lines of a scenario (or of its second peak)."""
+    return list(s.get("lines", []))
+
+
+@dataclass
+class _Built:
+    """The network a run builds once for both peaks."""
+
+    net: RoadNet
+    net_file: str
+    data: Any
+    depot_ways: dict[str, Any]
+    wired: set[int]
+    crossings: Any
+    started: float
+
+
+def _run_period(
+    built: _Built,
+    scenario: Mapping[str, Any],
+    lines: list[dict[str, Any]],
+    p: Mapping[str, Any],
+    from_s: float,
+    to_s: float,
+    workdir: str,
+    reporter: Reporter,
+    result: dict[str, Any],
+    top: dict[str, Any] | None = None,
+    period: int = 1,
+) -> tuple[Outcome, bytes | None]:
+    """Plan, run and report one period on the built network; fill ``result`` (``top`` gets the progress)."""
+    net, net_file, data, depot_ways, wired, crossings, started = (
+        built.net,
+        built.net_file,
+        built.data,
+        built.depot_ways,
+        built.wired,
+        built.crossings,
+        built.started,
+    )
+    shown = top if top is not None else result
+    warmup = float(p.get("warmup_s", 1800.0))
+    seed = int(p.get("seed", 1))
+    step_s = float(p.get("step_s", 0.5))
+    begin = max(0.0, from_s - warmup)
+
+    def step(name: str, **extra: Any) -> bool:
+        log.info("road run step", step=name, period=period, after_s=round(time.monotonic() - started, 1))
+        reporter.report({"step": name, **({"period": period} if period > 1 else {}), **extra}, shown)
+        return reporter.should_stop()
+
     if step("planning"):
-        return "stopped", result, None
-    lines = list(scenario.get("lines", []))
+        return "stopped", None
     depots = service.Depots(net, scenario.get("depots", []), depot_ways)
     plans: list[service.LinePlan] = []
     for ln in lines:
@@ -406,7 +482,7 @@ def run_road(
             seconds=round(time.monotonic() - t0, 1),
         )
         if reporter.should_stop():
-            return "stopped", result, None
+            return "stopped", None
     for pl in plans:
         if pl.problem:
             result["notes"].append(
@@ -436,7 +512,7 @@ def run_road(
         service.write_wires(net, wired, float(scenario.get("trolley_charge_kw", 120.0)), additional)
 
     if step("traffic"):
-        return "stopped", result, None
+        return "stopped", None
     bg_file = os.path.join(workdir, "background.rou.xml")
     car_class = str(scenario.get("car_emission_class") or sim.CAR_EMISSION_CLASS)
     try:
@@ -455,14 +531,14 @@ def run_road(
             car_class,
         )
     except Stopped:
-        return "stopped", result, None
+        return "stopped", None
     except ToolTimeout as e:
         raise RuntimeError(
             f"Planning the background traffic took longer than {e.timeout_s / 60:.0f} minutes and was "
             "stopped. Run a shorter period or fewer lines, or lower the traffic peaks of the streets"
         ) from None
     if reporter.should_stop():
-        return "stopped", result, None
+        return "stopped", None
     result["traffic"] = {
         "cars": tr.cars,
         "target_car_km": tr.target_car_km,
@@ -470,12 +546,28 @@ def run_road(
     }
 
     def progress(t: float, until: float) -> None:
-        reporter.report({"step": "simulating", "t": t, "begin": begin, "end": until}, result)
+        extra = {"period": period} if period > 1 else {}
+        reporter.report({"step": "simulating", **extra, "t": t, "begin": begin, "end": until}, shown)
 
     # The cars' exhaust per street, added up by SUMO over the run.
     measures = os.path.join(workdir, "measures.add.xml")
     emissions_file = os.path.join(workdir, "emissions.xml")
     sim.write_measures(measures, emissions_file)
+    # The junction report: the junctions the line vehicles drive through, their traffic counted by SUMO per
+    # lane over the period and their queues and green times watched while it runs.
+    report_junctions = junctions.select(net, [v.route for pl in runnable for v in pl.vehicles])
+    lane_data = ""
+    sampler = junctions.Sampler(report_junctions, from_s, to_s)
+    if report_junctions:
+        lane_data = os.path.join(workdir, "junctions.add.xml")
+        junctions.write_lane_data(
+            lane_data,
+            os.path.join(workdir, "junctions_all.xml"),
+            os.path.join(workdir, "junctions_bus.xml"),
+            from_s,
+            to_s,
+            [f"line{pl.index}" for pl in runnable],
+        )
     routes = f"{bg_file},{transit_file}"
     if crossings.walks:
         walks_file = os.path.join(workdir, "crossings.rou.xml")
@@ -484,7 +576,7 @@ def run_road(
     files = {
         "net": net_file,
         "routes": routes,
-        "additional": f"{additional},{measures}" if additional else measures,
+        "additional": ",".join(f for f in (additional, measures, lane_data) if f),
         "stops": os.path.join(workdir, "stops.xml"),
         "tripinfo": os.path.join(workdir, "tripinfo.xml"),
     }
@@ -515,12 +607,21 @@ def run_road(
         report=progress,
         should_stop=reporter.should_stop,
         conflicts=limits,
+        each_step=sampler.step if report_junctions else None,
     )
     stops = sim.read_stops(files["stops"])
     by_index = {int(ln["index"]): ln for ln in lines}
     result["lines"] = [line_results(pl, by_index[pl.index], stops, out, from_s, to_s) for pl in plans]
     result["events"] = out.events[:500]
     result["hotspots"] = sim.hotspot_list(out.hotspots)
+    if report_junctions:
+        result["junctions"] = junctions.report(
+            report_junctions,
+            junctions.read_lane_data(os.path.join(workdir, "junctions_all.xml")),
+            junctions.read_lane_data(os.path.join(workdir, "junctions_bus.xml")),
+            sampler,
+            junctions.JunctionValues.of(scenario.get("junction_report")),
+        )
     emissions = sim.read_emissions(
         emissions_file,
         {e.getID(): (str(e.getName() or ""), float(e.getLength())) for e in net.net.getEdges()},
@@ -571,4 +672,4 @@ def run_road(
             )
         )
     replay = sim.pack_replay(runnable, out, stops, sizes=sim.vehicle_sizes(lines))
-    return ("stopped" if out.stopped else "done"), result, replay
+    return ("stopped" if out.stopped else "done"), replay

@@ -1272,6 +1272,12 @@
     "11dc3649": "Die Übersicht von Wardman und Whelan setzt eine Stehminute mit etwa 1,5 bis 2 Minuten ohne Gedränge gleich. Das Gewicht steigt linear von 1 bei der Anfangsauslastung bis zu diesem Wert bei Auslastung 1.",
     "575cd455": "Über Auslastung 1 bleiben Fahrgäste zurück, statt sich hineinzuzwängen; daher endet das Gewicht hier, und eine überlastete Linie trägt weiter die Fahrgäste ohne andere Wahl.",
     "207c6728": "Jede Runde gewichtet jeden Abschnitt nach seinem Gedränge und legt neu um; die Belastungen werden über die Runden gemittelt und stehen nach wenigen fest. 0 legt einmal ohne Gedränge um.",
-    "e830cdc5": "Ein Halteplatz ist der Bordsteinplatz, an dem ein Bus Fahrgäste aufnimmt (TCQSM Kapitel 6). Die meisten Haltestellen haben einen, stark genutzte gemeinsame oft zwei oder drei. Die eigene Zahl einer Haltestelle im Straßenlinien-Werkzeug geht vor."
+    "e830cdc5": "Ein Halteplatz ist der Bordsteinplatz, an dem ein Bus Fahrgäste aufnimmt (TCQSM Kapitel 6). Die meisten Haltestellen haben einen, stark genutzte gemeinsame oft zwei oder drei. Die eigene Zahl einer Haltestelle im Straßenlinien-Werkzeug geht vor.",
+    "d8ad0b09": "HCM-Basis-Sättigungsverkehrsstärke: 1.900 Pkw je Stunde und Fahrstreifen in Städten ab 250.000 Einwohnern, 1.750 in kleineren; schmale Fahrstreifen, Steigungen und Parken senken sie. Die Kapazität an Ampeln ist dieser Wert mal dem Grünzeitanteil.",
+    "8daa0a8f": "HCM-Anpassung der Sättigungsverkehrsstärke für geschütztes Linksabbiegen: 0,95 für einen reinen Linksabbiegestreifen. Ein Abbieger, der dem Gegenverkehr Vorrang gibt, verliert mehr; der Bericht rechnet mit diesem Faktor.",
+    "b3d7f23f": "HCM-Anpassung der Sättigungsverkehrsstärke für Rechtsabbiegen: 0,85 für einen reinen Rechtsabbiegestreifen, weniger bei vielen querenden Fußgängern. Gemischte Fahrstreifen erhalten die Kapazität ihrer Abbiegemischung.",
+    "740800b9": "HCM: etwa 2 s Verlust beim Anfahren der ersten Pkw und 2 s ungenutztes Gelb, 4 s je Phase. Die effektive Grünzeit ist das im Lauf gemessene Grün und Gelb, abzüglich dieses Werts bei jedem Grünbeginn.",
+    "02bc3802": "Das HCM zählt ein Schwerfahrzeug für die Kapazität als 2 Pkw (1 plus Anpassung 1,0); lange Gelenkbusse brauchen mehr Platz. Verkehrsstärken und v/c zählen jedes Linienfahrzeug mit diesem Wert.",
+    "a9ad6629": "HCM Allweg-Stopp: Abfahrtsabstände von etwa 4 s, wenn alle Zufahrten belastet sind, 3,2 s ohne Konfliktverkehr. Der Bericht nimmt einen Pkw je dieser Zeit und Fahrstreifen an, eine Vereinfachung von Kapitel 21."
   }
 }
