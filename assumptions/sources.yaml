@@ -1535,6 +1535,24 @@
   retrieved: 2026-12-01
   checked_via: direct
 
+- id: uk-tag-a1-3-2026
+  title: "TAG unit A1.3 User and Provider Impacts (May 2026): section 6.5, public transport reliability; 6.5.2, reliability ratio as value of standard deviation of lateness over value of average lateness; 6.5.3, average lateness 2.5 times in-vehicle time and a ratio of 1.4 for all public transport; 6.5.5, lateness factor 2.4 for public transport other than rail; 6.5.6, early arrivals as on time"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/tag-unit-a1-3-user-and-provider-impacts
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: uk-tag-a5-3-2025
+  title: "TAG unit A5.3 Rail Appraisal (November 2025): 3.2.2, PDFH values are the rail industry's and not endorsed; 3.2.3, crowding relief reported as journey quality, a sliding scale with sensitivity tests where evidence is limited; 3.2.4, rule of a half; table 5, value of crowding from PDFH v6.0 section B6 (not public)"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/webtag-tag-unit-a5-3-rail-appraisal-may-2018
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
 - id: uk-tag-a4-1-2022
   title: "TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70"
   publisher: Department for Transport

@@ -734,7 +734,11 @@
     "road.tsp_min_green_s": "Prioritas sinyal: hijau terpendek yang tersisa bagi gerakan lain saat merah dipersingkat",
     "road.tsp_insert_green_s": "Prioritas sinyal: hijau fase sisipan",
     "road.tsp_yellow_s": "Prioritas sinyal: kuning sebelum dan sesudah fase sisipan",
-    "road.tsp_late_min": "Prioritas sinyal: menit keterlambatan yang membuat kendaraan dianggap terlambat"
+    "road.tsp_late_min": "Prioritas sinyal: menit keterlambatan yang membuat kendaraan dianggap terlambat",
+    "appraisal.crowding.count": "Manfaat kepadatan dibanding skenario dasar: 1 dihitung, 0 tidak dihitung",
+    "appraisal.reliability.count": "Manfaat keandalan dibanding skenario dasar: 1 dihitung, 0 tidak dihitung",
+    "appraisal.reliability.ratio": "Rasio keandalan: nilai simpangan baku keterlambatan dibagi nilai keterlambatan rata-rata",
+    "appraisal.reliability.lateness_factor": "Nilai satu menit keterlambatan rata-rata, dalam menit waktu di dalam kendaraan"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

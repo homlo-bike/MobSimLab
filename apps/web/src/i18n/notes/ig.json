@@ -353,7 +353,9 @@
     "26f0b2fe": "ntụle: onye na-erite uru",
     "29dab964": "nkesa njem ọha: ịjụ ọnụ",
     "08129c5c": "nnwale usoro: ụzọ okporo ámá na-ezute n'ọdụ a na-ekerịta",
-    "04549c99": "nyocha: ọkwa ntụkwasị obi"
+    "04549c99": "nyocha: ọkwa ntụkwasị obi",
+    "d70e623e": "nyocha: uru mkpagide dị ala",
+    "8947db2d": "nyocha: uru ntụkwasị obi"
   },
   "rationale": {
     "009596c6": "Ibu ntụaka EN 15663 maka ọrụ obodo/mpụga obodo; 6/m² dị ka mkpagide zuru oke.",
@@ -1287,6 +1289,11 @@
     "497b4ecb": "Akwụkwọ ndụ mbụ enweghị ike ibelata akwụkwọ ndụ mmegharị ọzọ n'okpuru nke kacha nta: ihe dị ka sekọnd 7 n'obodo (5 n'okporo ụzọ nta, 10 ebe ọtụtụ ndị na-aga ụkwụ na-agafe), ka onye ọ bụla ghara inweta akwụkwọ ndụ dị mkpụmkpụ nke ukwuu.",
     "264ba0f6": "Nkebi etinyere naanị kwesịrị ịhapụ bọs ma ọ bụ tram na-eche ka ọ gafee: sekọnd 6 ruo 12 nke akwụkwọ ndụ, mgbe ahụ okirikiri na-aga n'ihu ebe ọ nọ.",
     "a13373ec": "Odo na-adị sekọnd 3 n'ọtụtụ obodo na km 50/awa, ruo 4 n'okporo ụzọ na-aga ọsọ karịa; nkebi etinyere na-enweta otu odo n'akụkụ abụọ.",
-    "e85e5217": "A na-enyekarị mbụ nwere ọnọdụ nye ụgbọ nọ n'azụ oge nkeji 1 ruo 3 ma ọ bụ karịa, ka ndị nọ n'oge ghara iwere akwụkwọ ndụ nke okporo ụzọ na-agafe; nkeji 2 dabara na oke ịnọ n'azụ oge nke nsonaazụ."
+    "e85e5217": "A na-enyekarị mbụ nwere ọnọdụ nye ụgbọ nọ n'azụ oge nkeji 1 ruo 3 ma ọ bụ karịa, ka ndị nọ n'oge ghara iwere akwụkwọ ndụ nke okporo ụzọ na-agafe; nkeji 2 dabara na oke ịnọ n'azụ oge nke nsonaazụ.",
+    "e46c67bd": "Otu nkeji n'ime ụgbọ na-adị arọ karịa mgbe ụgbọ jupụtara. Akụkụ TAG A5.3 (3.2.3, 3.2.4 na tebụl 5) na-agụ mbelata mkpagide dị ka uru ịdị mma njem, site n'iwu ọkara. Ibu dị iche iche dabere n'ọnụọgụ ibu bụ nke ihe nlereanya ọchịchọ (ụkpụrụ demand.transit.crowding), ka nyocha na nkesa kwekọọ. A na-agụ ya naanị ma e jiri ya tụnyere ọnọdụ ntọala nwere ule sistemụ; nhọrọ gị – a naghị agbanwe ya na ngụkọ Monte Carlo.",
+    "badc1fdb": "Ndị njem na-akwanyere ọrụ ha nwere ike ịtụkwasị obi ùgwù. Akụkụ TAG A1.3 (ngalaba 6.5) na-enye mgbasa igbu oge na njem ọha uru ego. A na-agụ ya naanị ma e jiri ya tụnyere ọnọdụ ntọala nwere ule sistemụ; nhọrọ gị – a naghị agbanwe ya na ngụkọ Monte Carlo.",
+    "9187430c": "Akụkụ TAG A1.3 (6.5.3) na-atụ aro 1.4 maka ebumnuche niile na ụzọ njem ọha niile. TAG anaghị enye oke; ala na elu bụ oke MobSimLab, ihe dịka otu ụzọ n'ụzọ atọ n'akụkụ ọ bụla.",
+    "b753537e": "Akụkụ TAG A1.3 (6.5.5): maka njem ọha na-abụghị ụgbọ oloko, ma ọ bụrụ na enweghị ihe akaebe ka mma, uru oge nchere (2.0) gbakwunyere 20 %, ya bụ 2.4. Ala bụ naanị uru oge nchere, elu bụ 2.5 nke njem ọha (6.5.3); oke ahụ bụ nke MobSimLab.",
+    "d05ece7d": "Akụkụ TAG A1.3 (6.5.3), site na Passenger Demand Forecasting Handbook: igbu oge nkezi bara uru ugboro 2.5 nke oge n'ime ụgbọ. Ihe ndị akwụkwọ ahụ n'onwe ya dabere n'ụdị mmiri njem ebipụtaghị; ala na elu bụ oke MobSimLab, ọkara nkeji n'akụkụ ọ bụla."
   }
 }
