@@ -111,6 +111,9 @@ import { RunsWatcher } from "../projects/RunsWatcher";
 import { COMMENT_KIND } from "../shell/CommentNoticeList";
 import type { CommentObjectType } from "../features/comments/api";
 import { OtherModesLayer } from "./OtherModesLayer";
+import { OtherProjectLayers } from "./OtherProjectLayers";
+import { useOtherProjectRows } from "./OtherProjectsPanel";
+import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
 import type { CoreTab, Tab } from "../shell/route";
@@ -876,9 +879,17 @@ export function Workspace({
         : null,
     [api, projectId],
   );
+  // Other projects shown as read-only layers (#319), saved with the project for all its members.
+  const otherProjects = drawings.doc<OtherProjectsDoc>("other-projects");
+  const otherRows = useOtherProjectRows({
+    api,
+    projectId,
+    doc: otherProjects,
+    onDoc: editable && drawings.loaded ? (d) => drawings.set("other-projects", d) : undefined,
+  });
   const stackState = useMemo(
-    () => (project && onLayerStack ? { stack, onStack: onLayerStack, elements } : null),
-    [project, onLayerStack, stack, elements],
+    () => (project && onLayerStack ? { stack, onStack: onLayerStack, elements, projects: otherRows } : null),
+    [project, onLayerStack, stack, elements, otherRows],
   );
   // Street lines saved before lines had ids get one, so their comments stay with them, and before lines had
   // colours a colour of their own, so lines of one mode can be told apart (Owners and Editors save).
@@ -1389,6 +1400,14 @@ export function Workspace({
                   trafficSide={streetRules.traffic_side}
                 />
               </Suspense>
+            )}
+            {/* Other projects picked in Map layers, read-only, from the snapshot saved with this project. */}
+            {project && drawings.loaded && onMap && (otherProjects?.layers.length ?? 0) > 0 && (
+              <OtherProjectLayers
+                map={map}
+                layers={otherProjects!.layers}
+                isOn={(id) => isOn(stack, `project:${id}`)}
+              />
             )}
             {/* The drawn network (track, stations, platforms, street lines and stops, depots) stays in view on
               every map tab: faded under the tool in use on Create, and as the backdrop elsewhere. Each kind of

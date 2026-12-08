@@ -59,6 +59,8 @@ export const roadTe = {
   "road.kpi.energy": "శక్తి",
   "road.kpi.lowest": "అత్యల్ప బ్యాటరీ ఛార్జ్",
   "road.kpi.ranOut": "ఛార్జ్ అయిపోయింది",
+  "road.kpi.dwell": "స్టాప్‌లలో ఆగే సమయం, లైన్ / సగటు",
+  "road.kpi.longestDwell": "అత్యధిక ఆగే సమయం",
   "road.events": "సంఘటనలు",
   "road.event.gridlock": "{line}, వాహనం {n}: {time} కు 5 నిమిషాలు ఇరుక్కుంది",
   "road.event.energy_out": "{line}, వాహనం {n}: {time} కు ఛార్జ్ అయిపోయింది",

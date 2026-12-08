@@ -59,6 +59,8 @@ export const roadPt = {
   "road.kpi.energy": "Energia",
   "road.kpi.lowest": "Carga mínima da bateria",
   "road.kpi.ranOut": "Ficou sem carga",
+  "road.kpi.dwell": "Paragem nas estações, da linha / média",
+  "road.kpi.longestDwell": "Paragem mais longa",
   "road.events": "Eventos",
   "road.event.gridlock": "{line}, veículo {n}: parado 5 minutos às {time}",
   "road.event.energy_out": "{line}, veículo {n}: sem carga às {time}",

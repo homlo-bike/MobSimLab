@@ -20,6 +20,7 @@ import { resultsTr } from "./results/tr";
 import { consoleTr } from "./console/tr";
 import { pluginsTr } from "./plugins/tr";
 import { mapLayersTr } from "./map-layers/tr";
+import { otherProjectsTr } from "./other-projects/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
 import type { Messages } from "./en";
@@ -611,5 +612,6 @@ export const tr: Messages = {
   ...pluginsTr,
   ...streetPhotosTr,
   ...mapLayersTr,
+  ...otherProjectsTr,
   ...pluginAdminTr,
 };

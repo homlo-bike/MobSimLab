@@ -460,6 +460,10 @@ export const editorsZh = {
   "street.service": "运营",
   "street.dwell": "每站停站时间",
   "street.layover": "每个终点站停留时间",
+  "street.doorChannels": "门流（车门 × 并排人数）",
+  "street.fareCollection": "付费方式",
+  "street.fare.on_board": "车上，前门",
+  "street.fare.off_board": "车下，所有车门",
   "street.showRoads": "显示该车辆可行驶的道路",
   "street.greenWire": "（绿色：架空线）",
   "street.rulesNote":

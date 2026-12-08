@@ -532,6 +532,10 @@ export const editorsAr = {
   "street.service": "الخدمة",
   "street.dwell": "التوقف عند كل موقف",
   "street.layover": "الانتظار عند كل موقف نهائي",
+  "street.doorChannels": "تدفقات الأبواب (الأبواب × الأشخاص جنبًا إلى جنب)",
+  "street.fareCollection": "دفع الأجرة",
+  "street.fare.on_board": "داخل المركبة، عند الباب الأمامي",
+  "street.fare.off_board": "خارج المركبة، عند كل الأبواب",
   "street.showRoads": "إظهار الطرق التي يمكن لهذه المركبة استخدامها",
   "street.greenWire": "(بالأخضر: أسلاك علوية)",
   "street.rulesNote":

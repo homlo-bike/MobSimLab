@@ -5,6 +5,7 @@ import { activeLanguage, tNow } from "../../i18n/i18n";
 import { basemapLabels, featuresFromLabels, preferTransitKind } from "../naming/labels";
 import { describeChoice, nameForNewPlace, STATION_PLACE_RADIUS_M } from "../naming/names";
 import { placesOtherThan } from "../naming/registry";
+import { snapToOtherProjects } from "../other-projects/snap";
 import {
   addSignal,
   addStation,
@@ -298,7 +299,9 @@ export function useMapEditing({
           language: activeLanguage(),
         });
         setNote(describeChoice(choice, "station"), "suggestion");
-        const [d, id] = addStation(s.doc, at, {
+        // Close to a stop or station of another project shown on the map: onto it.
+        const snapped = snapToOtherProjects(map, ll);
+        const [d, id] = addStation(s.doc, snapped ? e.toLocal(s.doc.origin, snapped.lonlat) : at, {
           ...s.stationOpts,
           platformLength: params?.platform_length_m ?? 120,
           name: choice.name,

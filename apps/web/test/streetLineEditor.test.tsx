@@ -638,6 +638,38 @@ describe("Street line saved with the project", () => {
     view: sampleView(["end_stop", "via", "stop"]),
   };
 
+  it("shows the vehicle's door channels and the mode's fares, and saves the planner's own", async () => {
+    const engine = fakeEngine();
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={saved}
+          onSave={onSave}
+        />,
+      ),
+    );
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    const field = screen
+      .getByText("Door channels (doors × people abreast)")
+      .parentElement!.querySelector("input")!;
+    expect(field.value).toBe(String(Math.round((40 * saved.profile.length_m) / 100)));
+    const fares = screen.getByRole("combobox", { name: "Fares paid" }) as HTMLSelectElement;
+    expect(fares.value).toBe("on_board");
+    fireEvent.change(field, { target: { value: "7" } });
+    fireEvent.change(fares, { target: { value: "off_board" } });
+    await waitFor(() =>
+      expect(onSave.mock.calls.at(-1)![0]).toMatchObject({
+        timing: { doorChannels: 7, fareCollection: "off_board" },
+      }),
+    );
+  });
+
   it("routes a line saved before routes had a fingerprint again once, and saves it with one", async () => {
     const engine = fakeEngine();
     const onSave = vi.fn();

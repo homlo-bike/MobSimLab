@@ -515,6 +515,10 @@ export const editorsDe = {
   "street.service": "Betrieb",
   "street.dwell": "Haltezeit je Halt",
   "street.layover": "Wendezeit je Endhalt",
+  "street.doorChannels": "Türkanäle (Türen × Personen nebeneinander)",
+  "street.fareCollection": "Fahrgeld bezahlt",
+  "street.fare.on_board": "Im Fahrzeug, an der Vordertür",
+  "street.fare.off_board": "Vor dem Einsteigen, an allen Türen",
   "street.showRoads": "Straßen zeigen, die dieses Fahrzeug nutzen darf",
   "street.greenWire": "(grün: Oberleitung)",
   "street.rulesNote":

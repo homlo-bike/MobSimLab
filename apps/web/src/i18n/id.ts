@@ -20,6 +20,7 @@ import { resultsId } from "./results/id";
 import { consoleId } from "./console/id";
 import { pluginsId } from "./plugins/id";
 import { mapLayersId } from "./map-layers/id";
+import { otherProjectsId } from "./other-projects/id";
 import { streetPhotosId } from "./street-photos/id";
 import { pluginAdminId } from "./plugin-admin/id";
 import type { Messages } from "./en";
@@ -613,5 +614,6 @@ export const id: Messages = {
   ...pluginsId,
   ...streetPhotosId,
   ...mapLayersId,
+  ...otherProjectsId,
   ...pluginAdminId,
 };

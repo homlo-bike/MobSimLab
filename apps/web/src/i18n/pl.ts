@@ -20,6 +20,7 @@ import { resultsPl } from "./results/pl";
 import { consolePl } from "./console/pl";
 import { pluginsPl } from "./plugins/pl";
 import { mapLayersPl } from "./map-layers/pl";
+import { otherProjectsPl } from "./other-projects/pl";
 import { streetPhotosPl } from "./street-photos/pl";
 import { pluginAdminPl } from "./plugin-admin/pl";
 import type { Messages } from "./en";
@@ -612,5 +613,6 @@ export const pl: Messages = {
   ...pluginsPl,
   ...streetPhotosPl,
   ...mapLayersPl,
+  ...otherProjectsPl,
   ...pluginAdminPl,
 };

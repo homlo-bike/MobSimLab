@@ -20,6 +20,7 @@ import { resultsIg } from "./results/ig";
 import { consoleIg } from "./console/ig";
 import { pluginsIg } from "./plugins/ig";
 import { mapLayersIg } from "./map-layers/ig";
+import { otherProjectsIg } from "./other-projects/ig";
 import { streetPhotosIg } from "./street-photos/ig";
 import { pluginAdminIg } from "./plugin-admin/ig";
 import type { Messages } from "./en";
@@ -612,5 +613,6 @@ export const ig: Messages = {
   ...pluginsIg,
   ...streetPhotosIg,
   ...mapLayersIg,
+  ...otherProjectsIg,
   ...pluginAdminIg,
 };

@@ -543,6 +543,10 @@ export const editorsRu = {
   "street.service": "Движение",
   "street.dwell": "Стоянка на остановке",
   "street.layover": "Отстой на конечной",
+  "street.doorChannels": "Дверные потоки (двери × люди в ряд)",
+  "street.fareCollection": "Оплата проезда",
+  "street.fare.on_board": "В салоне, у передней двери",
+  "street.fare.off_board": "До посадки, через все двери",
   "street.showRoads": "Показывать дороги, доступные этой машине",
   "street.greenWire": "(зелёным: контактная сеть)",
   "street.rulesNote":

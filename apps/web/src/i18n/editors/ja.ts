@@ -475,6 +475,10 @@ export const editorsJa = {
   "street.service": "運行",
   "street.dwell": "停留所ごとの停車時間",
   "street.layover": "終点ごとの折返し時間",
+  "street.doorChannels": "ドア流（ドア数 × 横並びの人数）",
+  "street.fareCollection": "運賃の支払い",
+  "street.fare.on_board": "車内、前扉で",
+  "street.fare.off_board": "乗車前、全扉から",
   "street.showRoads": "この車両が通れる道路を表示",
   "street.greenWire": "（緑：架線）",
   "street.rulesNote":

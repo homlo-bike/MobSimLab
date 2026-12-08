@@ -20,6 +20,7 @@ import { resultsYo } from "./results/yo";
 import { consoleYo } from "./console/yo";
 import { pluginsYo } from "./plugins/yo";
 import { mapLayersYo } from "./map-layers/yo";
+import { otherProjectsYo } from "./other-projects/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
 import type { Messages } from "./en";
@@ -609,5 +610,6 @@ export const yo: Messages = {
   ...pluginsYo,
   ...streetPhotosYo,
   ...mapLayersYo,
+  ...otherProjectsYo,
   ...pluginAdminYo,
 };

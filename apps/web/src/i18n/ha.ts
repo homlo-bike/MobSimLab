@@ -20,6 +20,7 @@ import { resultsHa } from "./results/ha";
 import { consoleHa } from "./console/ha";
 import { pluginsHa } from "./plugins/ha";
 import { mapLayersHa } from "./map-layers/ha";
+import { otherProjectsHa } from "./other-projects/ha";
 import { streetPhotosHa } from "./street-photos/ha";
 import { pluginAdminHa } from "./plugin-admin/ha";
 import type { Messages } from "./en";
@@ -612,5 +613,6 @@ export const ha: Messages = {
   ...pluginsHa,
   ...streetPhotosHa,
   ...mapLayersHa,
+  ...otherProjectsHa,
   ...pluginAdminHa,
 };

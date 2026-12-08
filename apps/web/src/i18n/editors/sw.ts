@@ -503,6 +503,10 @@ export const editorsSw = {
   "street.service": "Huduma",
   "street.dwell": "Kusimama kwa kila kituo",
   "street.layover": "Mapumziko kwa kila kituo cha mwisho",
+  "street.doorChannels": "Mikondo ya mlango (milango × watu bega kwa bega)",
+  "street.fareCollection": "Malipo ya nauli",
+  "street.fare.on_board": "Ndani ya gari, mlango wa mbele",
+  "street.fare.off_board": "Nje ya gari, milango yote",
   "street.showRoads": "Onyesha barabara ambazo gari hili linaweza kutumia",
   "street.greenWire": "(kijani: waya wa juu)",
   "street.rulesNote":

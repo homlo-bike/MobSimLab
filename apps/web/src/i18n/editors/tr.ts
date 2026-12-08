@@ -485,6 +485,10 @@ export const editorsTr = {
   "street.service": "Sefer",
   "street.dwell": "Durak başına bekleme",
   "street.layover": "Son durak başına dönüş",
+  "street.doorChannels": "Kapı akışları (kapılar × yan yana kişi)",
+  "street.fareCollection": "Ücret ödemesi",
+  "street.fare.on_board": "Araçta, ön kapıda",
+  "street.fare.off_board": "Araç dışında, tüm kapılarda",
   "street.showRoads": "Bu aracın kullanabileceği yolları göster",
   "street.greenWire": " (yeşil: havai hat)",
   "street.rulesNote":

@@ -505,6 +505,10 @@ export const editorsNl = {
   "street.service": "Dienst",
   "street.dwell": "Halteertijd per halte",
   "street.layover": "Keertijd per eindhalte",
+  "street.doorChannels": "Deurstromen (deuren × personen naast elkaar)",
+  "street.fareCollection": "Betaling",
+  "street.fare.on_board": "In het voertuig, bij de voordeur",
+  "street.fare.off_board": "Buiten het voertuig, bij alle deuren",
   "street.showRoads": "Wegen tonen die dit voertuig mag gebruiken",
   "street.greenWire": "(groen: bovenleiding)",
   "street.rulesNote":

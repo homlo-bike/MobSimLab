@@ -20,6 +20,7 @@ import { resultsUz } from "./results/uz";
 import { consoleUz } from "./console/uz";
 import { pluginsUz } from "./plugins/uz";
 import { mapLayersUz } from "./map-layers/uz";
+import { otherProjectsUz } from "./other-projects/uz";
 import { streetPhotosUz } from "./street-photos/uz";
 import { pluginAdminUz } from "./plugin-admin/uz";
 import type { Messages } from "./en";
@@ -617,5 +618,6 @@ export const uz: Messages = {
   ...pluginsUz,
   ...streetPhotosUz,
   ...mapLayersUz,
+  ...otherProjectsUz,
   ...pluginAdminUz,
 };

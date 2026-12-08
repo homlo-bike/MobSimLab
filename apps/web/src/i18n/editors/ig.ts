@@ -476,6 +476,10 @@ export const editorsIg = {
   "street.service": "Ọrụ",
   "street.dwell": "Nkwụsị kwa ebe nkwụsị",
   "street.layover": "Ezumike kwa ebe nkwụsị ikpeazụ",
+  "street.doorChannels": "Mmiri ụzọ (ụzọ × ndị mmadụ n'akụkụ)",
+  "street.fareCollection": "Ụgwọ ụgbọ",
+  "street.fare.on_board": "N'ime ụgbọ, n'ụzọ n'ihu",
+  "street.fare.off_board": "N'èzí ụgbọ, n'ụzọ niile",
   "street.showRoads": "Gosi okporo ụzọ ụgbọ a nwere ike iji",
   "street.greenWire": "(akwụkwọ ndụ: waya elu)",
   "street.rulesNote":

@@ -516,6 +516,10 @@ export const editorsFr = {
   "street.service": "Service",
   "street.dwell": "Arrêt par station",
   "street.layover": "Battement par terminus",
+  "street.doorChannels": "Passages de porte (portes × personnes de front)",
+  "street.fareCollection": "Paiement du titre",
+  "street.fare.on_board": "À bord, à la porte avant",
+  "street.fare.off_board": "Hors du véhicule, à toutes les portes",
   "street.showRoads": "Afficher les rues que ce véhicule peut emprunter",
   "street.greenWire": "(vert : ligne aérienne)",
   "street.rulesNote":

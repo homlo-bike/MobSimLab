@@ -518,6 +518,10 @@ export const editorsEn = {
   "street.service": "Service",
   "street.dwell": "Dwell per stop",
   "street.layover": "Layover per end stop",
+  "street.doorChannels": "Door channels (doors × people abreast)",
+  "street.fareCollection": "Fares paid",
+  "street.fare.on_board": "On board, at the front door",
+  "street.fare.off_board": "Off board, at every door",
   "street.showRoads": "Show roads this vehicle may use",
   "street.greenWire": "(green: overhead wire)",
   "street.rulesNote":

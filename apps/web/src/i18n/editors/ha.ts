@@ -499,6 +499,10 @@ export const editorsHa = {
   "street.service": "Sabis",
   "street.dwell": "Tsayawa a kowace tasha",
   "street.layover": "Hutu a kowace tasha ta ƙarshe",
+  "street.doorChannels": "Kwararar ƙofa (ƙofofi × mutane gefe da gefe)",
+  "street.fareCollection": "Biyan kuɗin mota",
+  "street.fare.on_board": "A cikin mota, a ƙofar gaba",
+  "street.fare.off_board": "A wajen mota, a kowace ƙofa",
   "street.showRoads": "Nuna titunan da wannan abar hawa za ta iya amfani da su",
   "street.greenWire": "(kore: wayar sama)",
   "street.rulesNote":

@@ -496,6 +496,10 @@ export const editorsMr = {
   "street.service": "सेवा",
   "street.dwell": "प्रत्येक थांब्यावर थांबणे",
   "street.layover": "प्रत्येक शेवटच्या थांब्यावर विश्रांती",
+  "street.doorChannels": "दरवाजाचे प्रवाह (दरवाजे × शेजारी उभे लोक)",
+  "street.fareCollection": "भाडे भरणे",
+  "street.fare.on_board": "वाहनात, पुढच्या दरवाजावर",
+  "street.fare.off_board": "वाहनाबाहेर, सर्व दरवाजांवर",
   "street.showRoads": "हे वाहन वापरू शकणारे रस्ते दाखवा",
   "street.greenWire": "(हिरवा: वरची तार)",
   "street.rulesNote":

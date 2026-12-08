@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Minimale tijd tussen een kruisende aankomst en vertrek in het wisselcomplex van een eindpunt",
     "dwell.door_open_close_s": "Tijd voor het openen en sluiten van de deuren bij een halte",
     "dwell.board_s_per_pax": "Instaptijd per reiziger per deurstroom",
+    "dwell.board_s_per_pax_on_board_fare": "Instaptijd per reiziger die in het voertuig betaalt (voordeur)",
     "dwell.alight_s_per_pax": "Uitstaptijd per reiziger per deurstroom",
     "capacity.occupancy_limit_share": "Aanbevolen grens van het capaciteitsverbruik in de spits (UIC 406)",
     "stability.runs": "Runs met willekeurige primaire vertragingen in de stabiliteitstest",
