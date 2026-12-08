@@ -735,7 +735,21 @@ describe("schematic details", () => {
     };
     const build = {
       view: { tracks: [track] },
-      reports: { M1: { id: "M1", trips: 10, outbound_s: 900, return_s: 960, trains: 7, issues: [] } },
+      reports: {
+        M1: {
+          id: "M1",
+          trips: 10,
+          outbound_s: 900,
+          return_s: 960,
+          trains: 7,
+          issues: [],
+          // Westpark to Museumplein is 2.2 km along the track, more than in a straight line.
+          stations: [
+            { station_id: "group:westpark", name: "Westpark", km: 0 },
+            { station_id: "group:museumplein", name: "Museumplein", km: 2.2 },
+          ],
+        },
+      },
       timetable,
       terrain: "none" as const,
     };
@@ -745,6 +759,10 @@ describe("schematic details", () => {
     expect(m1.service.roundTripMin).toBe(31);
     expect(m1.runS[0]).toBe(90);
     expect(m1.runS[1]).toBeNull();
+    // The strip map's average speed takes the distance along the track (Syria IC1b: 72 km/h for 103 km/h).
+    expect(m1.distM[0]).toBeCloseTo(2200, 6);
+    expect(m1.distM[0]).not.toBeCloseTo(net.lines.find((l) => l.id === "rail:M1")!.distM[0]!, 0);
+    expect(m1.distM[1]).toBe(net.lines.find((l) => l.id === "rail:M1")!.distM[1]);
     expect(m1.levels[0]!.map((x) => x.level)).toEqual(["underground", "ramp", "street"]);
     // Without a build nothing changes.
     expect(withRailDetails(net, RAILWAY, null)).toBe(net);

@@ -302,6 +302,15 @@ export function withRailDetails(
         lengthKm: alongKm > 0 ? alongKm : l.service.lengthKm,
         roundTripMin: roundS !== null ? Math.round(roundS / 60) : l.service.roundTripMin,
       },
+      // Along the track between stations, as the planner measured them: the straight line between two
+      // stations made Damascus Qadam – Homs 140 km for 205 km of track, and the strip map's average speed
+      // 72 km/h for 103 km/h.
+      distM: l.distM.map((m, k) => {
+        const at = (st: number) => rep?.stations?.find((x) => x.name === net.stations[st]!.name)?.km;
+        const a = at(l.stops[k]!);
+        const b = at(l.stops[k + 1]!);
+        return a !== undefined && b !== undefined && a !== b ? Math.abs(b - a) * 1000 : m;
+      }),
       runS: l.runS.map((r, k) => {
         if (r !== null || !build.timetable) return r;
         return timetableRun(
