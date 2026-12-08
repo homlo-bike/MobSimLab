@@ -1294,6 +1294,11 @@
     "badc1fdb": "Hành khách coi trọng dịch vụ mà họ có thể tin cậy. Đơn vị TAG A1.3 (mục 6.5) định giá độ phân tán của trễ giờ trong giao thông công cộng. Chỉ tính so với kịch bản cơ sở có kiểm tra hệ thống; do bạn chọn – cố định trong phép tính Monte Carlo.",
     "9187430c": "Đơn vị TAG A1.3 (6.5.3) khuyến nghị 1,4 cho mọi mục đích và mọi phương thức giao thông công cộng. TAG không nêu khoảng; thấp và cao là khoảng của MobSimLab, khoảng một phần ba mỗi bên.",
     "b753537e": "Đơn vị TAG A1.3 (6.5.5): với giao thông công cộng không phải đường sắt, khi chưa có bằng chứng tốt hơn, giá trị thời gian chờ (2,0) cộng thêm 20 %, là 2,4. Thấp là riêng giá trị thời gian chờ và cao là 2,5 cho giao thông công cộng (6.5.3); khoảng là của MobSimLab.",
-    "d05ece7d": "Đơn vị TAG A1.3 (6.5.3), theo Passenger Demand Forecasting Handbook: trễ giờ trung bình có giá trị gấp 2,5 lần thời gian trên xe. Hệ số riêng của sổ tay theo loại luồng không công khai; thấp và cao là khoảng của MobSimLab, nửa phút mỗi bên."
+    "d05ece7d": "Đơn vị TAG A1.3 (6.5.3), theo Passenger Demand Forecasting Handbook: trễ giờ trung bình có giá trị gấp 2,5 lần thời gian trên xe. Hệ số riêng của sổ tay theo loại luồng không công khai; thấp và cao là khoảng của MobSimLab, nửa phút mỗi bên.",
+    "8f302a64": "Chu kỳ đèn trong thành phố hiếm khi dưới 30 đến 60 s, để mỗi pha có thời gian xanh tối thiểu và người đi bộ có thể sang đường; chu kỳ Webster cho giao thông thưa được nâng lên giá trị này.",
+    "d90c7410": "Chu kỳ dài hơn tăng ít năng lực mà khiến mọi người chờ lâu hơn; hầu hết thành phố giới hạn chu kỳ ở 120 s, tới 150 s ở nút rất đông. Chu kỳ Webster của nút gần năng lực được cắt xuống giá trị này.",
+    "b138e0d3": "Signal Timing Manual cho thời gian xanh tối thiểu 5 đến 10 s, đủ để ô tô đang chờ khởi hành và người đi bộ bắt đầu sang đường; 7 s hợp với phần lớn đường phố.",
+    "6619c978": "Ở 50 km/h, vàng 3 đến 4 s và đỏ toàn bộ 1 đến 2 s giải phóng nút trước pha kế tiếp: khoảng 5 s giữa hai lần xanh.",
+    "e48520c1": "Làn sóng xanh đặt thấp hơn tốc độ giới hạn một chút để ô tô đi theo nó gặp đèn xanh: khoảng 45 km/h trên đường 50 km/h. Mỗi hành lang có thể đặt tốc độ riêng."
   }
 }

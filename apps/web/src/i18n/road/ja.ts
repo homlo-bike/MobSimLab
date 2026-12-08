@@ -217,4 +217,21 @@ export const roadJa = {
   "road.priority.note":
     "同じ交通量で、信号優先なしでもう一度同じシミュレーションを行いました。短縮時間：優先なしの周回から優先ありを引いた値。遅れの増加：優先ありでその流入路の車が何秒長く待つか（自動車車線の平均）。",
   "road.step.withoutPriority": "比較のため信号優先なし：{step}",
+  "road.corridor": "コリドー {name}",
+  "road.corridor.summary": "共通サイクル {cycle}、延長 {km} km。",
+  "road.corridor.lines": "コリドーを通る路線",
+  "road.corridor.col.towards": "方面",
+  "road.corridor.col.time": "通過時間（なし → あり）",
+  "road.corridor.junctions": "信号",
+  "road.corridor.col.greens": "青（主 / 交差）",
+  "road.corridor.col.offset": "オフセット",
+  "road.corridor.col.main": "コリドーの通りの遅れ（なし → あり）",
+  "road.corridor.col.cross": "交差道路の遅れ（なし → あり）",
+  "road.corridor.kept": "独自のプログラムを維持",
+  "road.corridor.from": "{time} から",
+  "road.corridor.note":
+    "同じ交通で同じシミュレーションをコリドー計画なしでもう一度行いました。通過時間：路線の車両が最初の信号から最後の信号まで（または逆）にかかる平均時間。遅れ：その信号の流入路での車1台あたりの平均秒数。",
+  "road.step.withoutPlan": "比較のためコリドー計画なし：{step}",
+  "road.note.corridorLightsKept":
+    "{corridor}：コリドーの通りに独立した青がなく独自のプログラムを維持する信号：{n}",
 } satisfies RoadMessages;

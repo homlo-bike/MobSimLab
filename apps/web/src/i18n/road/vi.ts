@@ -217,4 +217,21 @@ export const roadVi = {
   "road.priority.note":
     "Cùng lượt chạy, cùng giao thông, đã chạy lại một lần không có ưu tiên đèn. Thời gian tiết kiệm: vòng không ưu tiên trừ vòng có ưu tiên. Trễ thêm: ô tô chờ lâu hơn bao nhiêu ở nhánh vào đó khi có ưu tiên, trung bình các làn ô tô.",
   "road.step.withoutPriority": "Không ưu tiên đèn, để so sánh: {step}",
+  "road.corridor": "Hành lang {name}",
+  "road.corridor.summary": "Một chu kỳ chung {cycle}, dài {km} km.",
+  "road.corridor.lines": "Tuyến đi qua hành lang",
+  "road.corridor.col.towards": "Về",
+  "road.corridor.col.time": "Thời gian đi qua, không → có",
+  "road.corridor.junctions": "Đèn tín hiệu",
+  "road.corridor.col.greens": "Xanh, chính / ngang",
+  "road.corridor.col.offset": "Độ lệch pha",
+  "road.corridor.col.main": "Trễ trên đường hành lang, không → có",
+  "road.corridor.col.cross": "Trễ trên đường cắt ngang, không → có",
+  "road.corridor.kept": "Giữ chương trình riêng",
+  "road.corridor.from": "Từ {time}",
+  "road.corridor.note":
+    "Cùng mô phỏng đó, với cùng lưu lượng, được chạy lại không có kế hoạch hành lang. Thời gian đi qua: thời gian trung bình của xe trong tuyến từ đèn đầu đến đèn cuối, hoặc ngược lại. Trễ: số giây trung bình mỗi ô tô ở các nhánh vào của đèn đó.",
+  "road.step.withoutPlan": "Không có kế hoạch hành lang, để so sánh: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: đèn giữ chương trình riêng, không có pha xanh riêng cho đường hành lang: {n}",
 } satisfies RoadMessages;

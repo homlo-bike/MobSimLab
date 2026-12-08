@@ -36,6 +36,8 @@ import type {
 } from "./types";
 import { JunctionTable } from "./JunctionReport";
 import { PriorityReport } from "./PriorityReport";
+import { CorridorReport } from "./CorridorReport";
+import type { SignalCorridor } from "../signal-plan/types";
 import { roadTables } from "./export";
 import { parquetFile } from "./parquet";
 import { zipFiles } from "../gis-export/formats";
@@ -58,6 +60,7 @@ const NO_LINES: readonly SavedStreetLine[] = [];
 const NO_DEPOTS: readonly SavedDepot[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
+const NO_CORRIDORS: readonly SignalCorridor[] = [];
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 const mins = (s: number) => (s < 90 ? withUnit(Math.round(s), "s") : withUnit((s / 60).toFixed(1), "min"));
@@ -72,6 +75,8 @@ interface Props {
   setups?: readonly StreetSetup[];
   /** The GIS tab's junction setups (traffic lights per junction). */
   junctions?: readonly JunctionSetup[];
+  /** The GIS tab's signal corridors. */
+  corridors?: readonly SignalCorridor[];
   prefs?: PreferencesDoc["values"];
   /** The project's choices among the library's options (the cars' emission class). */
   prefChoices?: PreferencesDoc["choices"];
@@ -99,6 +104,7 @@ export function RoadSimulation({
   depots = NO_DEPOTS,
   setups = NO_SETUPS,
   junctions = NO_JUNCTIONS,
+  corridors = NO_CORRIDORS,
   prefs,
   prefChoices,
   visuals,
@@ -270,6 +276,7 @@ export function RoadSimulation({
         depots,
         setups,
         junctions,
+        corridors,
         prefs,
         choices: prefChoices,
         conflicts,
@@ -700,6 +707,7 @@ function Progress({ step }: { step: RoadStep | null }) {
   else if (step) text = t(`road.step.${step.step}`);
   if (step?.step === "simulating" && step.without_priority)
     text = t("road.step.withoutPriority", { step: text });
+  if (step?.step === "simulating" && step.without_plan) text = t("road.step.withoutPlan", { step: text });
   if (step && "period" in step && step.period === 2) text = t("road.step.secondPeak", { step: text });
   return (
     <p role="status" className="flex items-center gap-2 text-sm text-slate-700">
@@ -785,6 +793,9 @@ function Results({
         <JunctionTable junctions={result.junctions} map={map} onShow={show} />
       )}
       {result.priority && <PriorityReport priority={result.priority} onShow={show} />}
+      {result.corridors?.map((c, i) => (
+        <CorridorReport key={i} corridor={c} lines={result.lines} onShow={show} />
+      ))}
       {result.conflicts && <ConflictsTable conflicts={result.conflicts} names={names} onShow={show} />}
       {result.emissions && result.emissions.total.car_km > 0 && (
         <CarEmissionsTable emissions={result.emissions} />

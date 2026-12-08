@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Asosiy ssenariyga nisbatan kamroq tirbandlik foydasi: 1 hisoblanadi, 0 hisoblanmaydi",
     "appraisal.reliability.count": "Asosiy ssenariyga nisbatan ishonchlilik foydasi: 1 hisoblanadi, 0 hisoblanmaydi",
     "appraisal.reliability.ratio": "Ishonchlilik nisbati: kechikish standart chetlanishi qiymatining o'rtacha kechikish qiymatiga nisbati",
-    "appraisal.reliability.lateness_factor": "O'rtacha kechikishning bir daqiqasi qiymati, yo'ldagi vaqt daqiqalarida"
+    "appraisal.reliability.lateness_factor": "O'rtacha kechikishning bir daqiqasi qiymati, yo'ldagi vaqt daqiqalarida",
+    "road.signal_cycle_min_s": "Koridor svetofor rejasi: eng qisqa sikl",
+    "road.signal_cycle_max_s": "Koridor svetofor rejasi: eng uzun sikl",
+    "road.signal_min_green_s": "Koridor svetofor rejasi: fazaning eng qisqa yashili",
+    "road.signal_intergreen_s": "Koridor svetofor rejasi: ikki faza orasidagi sariq va umumiy qizil",
+    "road.green_wave_speed_kmh": "Koridor svetofor rejasi: avtomobillar uchun yashil toʻlqin tezligi"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

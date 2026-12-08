@@ -287,6 +287,7 @@ export const sw: Messages = {
   "drawing.railway": "reli",
   "drawing.street-setups": "mipangilio ya barabara",
   "drawing.junction-setups": "mipangilio ya makutano",
+  "drawing.signal-corridors": "korido za taa",
   "drawing.rail-timetable": "ratiba ya reli",
   "drawing.preferences": "mapendeleo ya mradi",
   "drawing.costs": "mipangilio ya gharama",

@@ -289,6 +289,7 @@ export const uk: Messages = {
   "drawing.railway": "залізницю",
   "drawing.street-setups": "налаштування вулиць",
   "drawing.junction-setups": "налаштування перехресть",
+  "drawing.signal-corridors": "світлофорні коридори",
   "drawing.rail-timetable": "розклад залізниці",
   "drawing.preferences": "параметри проєкту",
   "drawing.costs": "налаштування витрат",

@@ -283,6 +283,7 @@ export const en = {
   "drawing.railway": "railway",
   "drawing.street-setups": "street setups",
   "drawing.junction-setups": "junction setups",
+  "drawing.signal-corridors": "signal corridors",
   "drawing.rail-timetable": "rail timetable",
   "drawing.preferences": "project preferences",
   "drawing.costs": "cost settings",

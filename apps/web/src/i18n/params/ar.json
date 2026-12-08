@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "منفعة تخفيف الازدحام مقارنةً بالسيناريو الأساسي: 1 محتسبة، 0 غير محتسبة",
     "appraisal.reliability.count": "منفعة الموثوقية مقارنةً بالسيناريو الأساسي: 1 محتسبة، 0 غير محتسبة",
     "appraisal.reliability.ratio": "نسبة الموثوقية: قيمة الانحراف المعياري للتأخير إلى قيمة متوسط التأخير",
-    "appraisal.reliability.lateness_factor": "قيمة دقيقة من متوسط التأخير، بدقائق زمن الركوب"
+    "appraisal.reliability.lateness_factor": "قيمة دقيقة من متوسط التأخير، بدقائق زمن الركوب",
+    "road.signal_cycle_min_s": "خطة إشارات الممر: أقصر دورة",
+    "road.signal_cycle_max_s": "خطة إشارات الممر: أطول دورة",
+    "road.signal_min_green_s": "خطة إشارات الممر: أقصر أخضر لمرحلة",
+    "road.signal_intergreen_s": "خطة إشارات الممر: الأصفر والأحمر الكامل بين مرحلتين",
+    "road.green_wave_speed_kmh": "خطة إشارات الممر: سرعة الموجة الخضراء للسيارات"
   },
   "units": {
     "US$ million each (2023, PPP)": "مليون دولار للوحدة (2023، تعادل القوة الشرائية)",

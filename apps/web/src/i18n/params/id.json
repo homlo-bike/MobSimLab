@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Manfaat kepadatan dibanding skenario dasar: 1 dihitung, 0 tidak dihitung",
     "appraisal.reliability.count": "Manfaat keandalan dibanding skenario dasar: 1 dihitung, 0 tidak dihitung",
     "appraisal.reliability.ratio": "Rasio keandalan: nilai simpangan baku keterlambatan dibagi nilai keterlambatan rata-rata",
-    "appraisal.reliability.lateness_factor": "Nilai satu menit keterlambatan rata-rata, dalam menit waktu di dalam kendaraan"
+    "appraisal.reliability.lateness_factor": "Nilai satu menit keterlambatan rata-rata, dalam menit waktu di dalam kendaraan",
+    "road.signal_cycle_min_s": "Rencana sinyal koridor: siklus terpendek",
+    "road.signal_cycle_max_s": "Rencana sinyal koridor: siklus terpanjang",
+    "road.signal_min_green_s": "Rencana sinyal koridor: hijau terpendek suatu fase",
+    "road.signal_intergreen_s": "Rencana sinyal koridor: kuning dan semua merah antara dua fase",
+    "road.green_wave_speed_kmh": "Rencana sinyal koridor: kecepatan gelombang hijau untuk mobil"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

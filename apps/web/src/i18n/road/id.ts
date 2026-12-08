@@ -220,4 +220,21 @@ export const roadId = {
   "road.priority.note":
     "Simulasi yang sama, dengan lalu lintas yang sama, dijalankan sekali lagi tanpa prioritas lampu. Waktu dihemat: putaran tanpa prioritas dikurangi dengan prioritas. Tundaan tambahan: berapa lama lebih mobil menunggu di kaki simpang itu dengan prioritas, rata-rata lajur mobil.",
   "road.step.withoutPriority": "Tanpa prioritas lampu, untuk perbandingan: {step}",
+  "road.corridor": "Koridor {name}",
+  "road.corridor.summary": "Satu siklus bersama {cycle}, panjang {km} km.",
+  "road.corridor.lines": "Trayek melalui koridor",
+  "road.corridor.col.towards": "Ke arah",
+  "road.corridor.col.time": "Waktu lintas, tanpa → dengan",
+  "road.corridor.junctions": "Lampu lalu lintas",
+  "road.corridor.col.greens": "Hijau, utama / melintang",
+  "road.corridor.col.offset": "Offset",
+  "road.corridor.col.main": "Tundaan di jalan koridor, tanpa → dengan",
+  "road.corridor.col.cross": "Tundaan di jalan melintang, tanpa → dengan",
+  "road.corridor.kept": "Tetap memakai programnya sendiri",
+  "road.corridor.from": "Dari {time}",
+  "road.corridor.note":
+    "Simulasi yang sama, dengan lalu lintas yang sama, dijalankan sekali lagi tanpa rencana koridor. Waktu lintas: waktu rata-rata kendaraan trayek dari lampu pertama ke terakhir, atau sebaliknya. Tundaan: detik rata-rata per mobil di kaki simpang lampu itu.",
+  "road.step.withoutPlan": "Tanpa rencana koridor, sebagai pembanding: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: lampu yang tetap memakai programnya sendiri, tanpa hijau terpisah untuk jalan koridor: {n}",
 } satisfies RoadMessages;

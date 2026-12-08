@@ -1294,6 +1294,11 @@
     "badc1fdb": "I passeggeri apprezzano un servizio su cui possono contare. L'unità TAG A1.3 (sezione 6.5) valuta la dispersione dei ritardi nel trasporto pubblico. Contato solo rispetto a uno scenario di base con test di sistema; a tua scelta – fisso nel calcolo Monte Carlo.",
     "9187430c": "L'unità TAG A1.3 (6.5.3) raccomanda 1,4 per tutti i motivi e tutti i modi di trasporto pubblico. TAG non dà un intervallo; il basso e l'alto sono l'intervallo di MobSimLab, circa un terzo per parte.",
     "b753537e": "Unità TAG A1.3 (6.5.5): per il trasporto pubblico diverso dal treno, in mancanza di dati migliori, il valore del tempo di attesa (2,0) maggiorato del 20 %, 2,4. Il basso è il solo valore del tempo di attesa e l'alto il 2,5 del trasporto pubblico (6.5.3); l'intervallo è di MobSimLab.",
-    "d05ece7d": "Unità TAG A1.3 (6.5.3), dal Passenger Demand Forecasting Handbook: il ritardo medio vale 2,5 volte il tempo a bordo. I fattori del manuale per tipo di flusso non sono pubblici; il basso e l'alto sono l'intervallo di MobSimLab, mezzo minuto per parte."
+    "d05ece7d": "Unità TAG A1.3 (6.5.3), dal Passenger Demand Forecasting Handbook: il ritardo medio vale 2,5 volte il tempo a bordo. I fattori del manuale per tipo di flusso non sono pubblici; il basso e l'alto sono l'intervallo di MobSimLab, mezzo minuto per parte.",
+    "8f302a64": "In città i cicli scendono di rado sotto 30–60 s, così ogni fase ha il suo verde minimo e i pedoni possono attraversare; il ciclo di Webster per poco traffico viene alzato a questo valore.",
+    "d90c7410": "Cicli più lunghi aggiungono poca capacità e fanno aspettare di più tutti; la maggior parte delle città limita il ciclo a 120 s, fino a 150 s agli incroci molto carichi. Il ciclo di Webster di un incrocio vicino alla capacità viene ridotto a questo valore.",
+    "b138e0d3": "Il Signal Timing Manual indica un verde minimo di 5–10 s, sufficiente perché le auto in coda partano e i pedoni si avviino; 7 s vanno bene per la maggior parte delle strade urbane.",
+    "6619c978": "A 50 km/h un giallo di 3–4 s e un tutto rosso di 1–2 s liberano l’incrocio prima della fase successiva: circa 5 s tra due verdi.",
+    "e48520c1": "Un’onda verde si calcola poco sotto il limite di velocità, così le auto che la seguono trovano verde: circa 45 km/h su una strada a 50 km/h. Un corridoio può fissare una velocità propria."
   }
 }

@@ -294,6 +294,7 @@ export const de: Messages = {
   "drawing.railway": "die Bahnanlage",
   "drawing.street-setups": "die Straßeneinstellungen",
   "drawing.junction-setups": "die Knotenpunkteinstellungen",
+  "drawing.signal-corridors": "die Signalkorridore",
   "drawing.rail-timetable": "den Fahrplan der Bahnlinien",
   "drawing.preferences": "die Projekteinstellungen",
   "drawing.costs": "die Kosteneinstellungen",
