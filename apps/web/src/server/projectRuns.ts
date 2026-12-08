@@ -70,12 +70,7 @@ import {
   paramValue as appraisalParam,
   previousModes,
 } from "../features/appraisal/model";
-import {
-  EQUITY_ELASTICITY,
-  whoGains,
-  type WhoGains,
-  zoneIncomes,
-} from "../features/appraisal/equity";
+import { EQUITY_ELASTICITY, whoGains, type WhoGains, zoneIncomes } from "../features/appraisal/equity";
 import { type Confidence, confidence, type ConfidenceOf } from "../features/appraisal/confidence";
 import { type Relatable, relatable } from "../features/appraisal/units";
 import { withBase } from "../features/appraisal/vsBase";
