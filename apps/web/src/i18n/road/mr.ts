@@ -220,4 +220,21 @@ export const roadMr = {
   "road.priority.note":
     "तोच रन त्याच वाहतुकीसह सिग्नल प्राधान्याशिवाय पुन्हा एकदा केला. वाचलेला वेळ: प्राधान्याशिवायची फेरी वजा प्राधान्यासह. अतिरिक्त विलंब: प्राधान्यासह त्या प्रवेश मार्गावर कार किती जास्त थांबते, कार लेनची सरासरी.",
   "road.step.withoutPriority": "तुलनेसाठी सिग्नल प्राधान्याशिवाय: {step}",
+  "road.corridor": "कॉरिडॉर {name}",
+  "road.corridor.summary": "एक सामायिक चक्र {cycle}, लांबी {km} किमी.",
+  "road.corridor.lines": "कॉरिडॉरमधून जाणारे मार्ग",
+  "road.corridor.col.towards": "कडे",
+  "road.corridor.col.time": "पार करण्याचा वेळ, विना → सह",
+  "road.corridor.junctions": "सिग्नल",
+  "road.corridor.col.greens": "हिरवा, मुख्य / आडवा",
+  "road.corridor.col.offset": "ऑफसेट",
+  "road.corridor.col.main": "कॉरिडॉरच्या रस्त्यावरील विलंब, विना → सह",
+  "road.corridor.col.cross": "आडव्या रस्त्यांवरील विलंब, विना → सह",
+  "road.corridor.kept": "स्वतःचा प्रोग्राम ठेवतो",
+  "road.corridor.from": "{time} पासून",
+  "road.corridor.note":
+    "तेच सिम्युलेशन त्याच वाहतुकीसह कॉरिडॉर योजनेशिवाय पुन्हा चालवले. पार करण्याचा वेळ: मार्गाच्या वाहनांचा पहिल्या ते शेवटच्या सिग्नलपर्यंत किंवा परत सरासरी वेळ. विलंब: त्या सिग्नलच्या प्रवेश मार्गांवर प्रति कार सरासरी सेकंद.",
+  "road.step.withoutPlan": "कॉरिडॉर योजनेशिवाय, तुलनेसाठी: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: स्वतःचा प्रोग्राम ठेवणारे सिग्नल, कॉरिडॉरच्या रस्त्यासाठी वेगळा हिरवा नसलेले: {n}",
 } satisfies RoadMessages;

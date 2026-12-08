@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
+import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import type { AccessResult } from "../features/accessibility/AccessibilityAnalysis";
 import { railValues, setProjectRailRules } from "../features/railways/projectRules";
 import { useByValue } from "../shell/useByValue";
@@ -1827,6 +1828,7 @@ export function Workspace({
                   fleet={drawings.loaded ? fleet : null}
                   setups={setups}
                   junctionSetups={junctionSetups}
+                  corridors={drawings.doc<SignalCorridorsDoc>("signal-corridors")?.corridors}
                   calendarRuns={calendarRuns}
                   savedStreet={savedStreet}
                   tableFigures={tableFigures}

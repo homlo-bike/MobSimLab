@@ -280,6 +280,7 @@ export const am: Messages = {
   "drawing.railway": "የባቡር መስመር",
   "drawing.street-setups": "የመንገድ ቅንብሮች",
   "drawing.junction-setups": "የመገናኛ ቅንብሮች",
+  "drawing.signal-corridors": "የመብራት ኮሪደሮች",
   "drawing.rail-timetable": "የባቡር የጊዜ ሰሌዳ",
   "drawing.preferences": "የፕሮጀክት ምርጫዎች",
   "drawing.costs": "የወጪ ቅንብሮች",

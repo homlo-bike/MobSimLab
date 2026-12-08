@@ -221,4 +221,21 @@ export const roadEs = {
   "road.priority.note":
     "La misma simulación, con el mismo tráfico, se hizo otra vez sin prioridad semafórica. Tiempo ahorrado: la vuelta sin prioridad menos con ella. Demora extra: cuánto más espera un coche en ese acceso con prioridad, promediado sobre sus carriles de coches.",
   "road.step.withoutPriority": "Sin prioridad semafórica, para comparar: {step}",
+  "road.corridor": "Corredor {name}",
+  "road.corridor.summary": "Un ciclo común de {cycle}, {km} km de largo.",
+  "road.corridor.lines": "Líneas por el corredor",
+  "road.corridor.col.towards": "Hacia",
+  "road.corridor.col.time": "Tiempo de paso, sin → con",
+  "road.corridor.junctions": "Semáforos",
+  "road.corridor.col.greens": "Verde, principal / transversal",
+  "road.corridor.col.offset": "Desfase",
+  "road.corridor.col.main": "Demora en la calle del corredor, sin → con",
+  "road.corridor.col.cross": "Demora en las calles transversales, sin → con",
+  "road.corridor.kept": "Mantiene su propio programa",
+  "road.corridor.from": "Desde {time}",
+  "road.corridor.note":
+    "La misma simulación, con el mismo tráfico, se hizo otra vez sin el plan del corredor. Tiempo de paso: el tiempo medio de los vehículos de una línea del primer al último semáforo, o de vuelta. Demora: segundos medios por coche en los accesos de ese semáforo.",
+  "road.step.withoutPlan": "Sin el plan del corredor, para comparar: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: semáforos que mantienen su propio programa, sin verde propio para la calle del corredor: {n}",
 } satisfies RoadMessages;

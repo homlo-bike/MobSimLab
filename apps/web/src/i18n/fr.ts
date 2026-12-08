@@ -291,6 +291,7 @@ export const fr: Messages = {
   "drawing.railway": "le réseau ferré",
   "drawing.street-setups": "les réglages des rues",
   "drawing.junction-setups": "les réglages des carrefours",
+  "drawing.signal-corridors": "les corridors de feux",
   "drawing.rail-timetable": "l'horaire ferroviaire",
   "drawing.preferences": "les préférences du projet",
   "drawing.costs": "les réglages des coûts",

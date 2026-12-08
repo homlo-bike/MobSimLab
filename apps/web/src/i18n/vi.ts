@@ -286,6 +286,7 @@ export const vi: Messages = {
   "drawing.railway": "đường sắt",
   "drawing.street-setups": "cấu hình đường phố",
   "drawing.junction-setups": "thiết lập nút giao",
+  "drawing.signal-corridors": "hành lang tín hiệu",
   "drawing.rail-timetable": "lịch tàu",
   "drawing.preferences": "tùy chọn dự án",
   "drawing.costs": "cài đặt chi phí",

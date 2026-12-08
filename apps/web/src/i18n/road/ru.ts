@@ -218,4 +218,21 @@ export const roadRu = {
   "road.priority.note":
     "Тот же прогон с тем же движением выполнен ещё раз без приоритета. Сэкономлено: оборот без приоритета минус с ним. Доп. задержка: насколько дольше ждёт автомобиль на этом подходе с приоритетом, в среднем по его полосам для машин.",
   "road.step.withoutPriority": "Без приоритета на светофорах, для сравнения: {step}",
+  "road.corridor": "Коридор {name}",
+  "road.corridor.summary": "Общий цикл {cycle}, длина {km} км.",
+  "road.corridor.lines": "Линии через коридор",
+  "road.corridor.col.towards": "В сторону",
+  "road.corridor.col.time": "Время проезда, без → с",
+  "road.corridor.junctions": "Светофоры",
+  "road.corridor.col.greens": "Зелёный, главный / поперечный",
+  "road.corridor.col.offset": "Сдвиг",
+  "road.corridor.col.main": "Задержка на улице коридора, без → с",
+  "road.corridor.col.cross": "Задержка на поперечных улицах, без → с",
+  "road.corridor.kept": "Сохраняет свою программу",
+  "road.corridor.from": "С {time}",
+  "road.corridor.note":
+    "Тот же прогон с тем же движением был выполнен ещё раз без плана коридора. Время проезда: среднее время машин линии от первого до последнего светофора или обратно. Задержка: средние секунды на автомобиль на подходах к светофору.",
+  "road.step.withoutPlan": "Без плана коридора, для сравнения: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: светофоры, сохраняющие свою программу, без отдельного зелёного для улицы коридора: {n}",
 } satisfies RoadMessages;
