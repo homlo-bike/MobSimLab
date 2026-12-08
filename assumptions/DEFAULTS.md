@@ -5360,6 +5360,39 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 0.05 | 0.07 | 0.1 | educated-guess | unverified | [desnz-ghg-conversion-factors-2024-cars](#src-desnz-ghg-conversion-factors-2024-cars) | An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more. |
 
+### Crowding benefit against the base scenario: 1 counted, 0 left out
+
+`appraisal.crowding.count` · unit: category · used by: appraisal: crowding benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 1 | 1 | documented | read | [uk-tag-a5-3-2025](#src-uk-tag-a5-3-2025) | A minute on board weighs more when the vehicle is crowded. TAG unit A5.3 (3.2.3, 3.2.4 and table 5) counts crowding relief as a journey quality benefit, with the rule of a half. The weights by load factor are the demand model's (demand.transit.crowding values), so the appraisal and the assignment agree. Counted only against a base scenario with a system test; your choice — kept fixed in the Monte Carlo run. |
+
+### Reliability benefit against the base scenario: 1 counted, 0 left out
+
+`appraisal.reliability.count` · unit: category · used by: appraisal: reliability benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 0 | 1 | 1 | documented | read | [uk-tag-a1-3-2026](#src-uk-tag-a1-3-2026) | Riders value a service they can count on. TAG unit A1.3 (section 6.5) values the spread of lateness on public transport. Counted only against a base scenario with a system test; your choice — kept fixed in the Monte Carlo run. |
+
+### Reliability ratio: value of the standard deviation of lateness over the value of average lateness
+
+`appraisal.reliability.ratio` · unit: ratio · used by: appraisal: reliability benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.0 | 1.4 | 1.8 | documented | read | [uk-tag-a1-3-2026](#src-uk-tag-a1-3-2026), [mobsimlab-derivation](#src-mobsimlab-derivation) | TAG unit A1.3 (6.5.3) recommends 1.4 for all purposes and all public transport modes. TAG gives no range; the low and high are MobSimLab's spread of about a third either side. |
+
+### Value of a minute of average lateness, in minutes of in-vehicle time
+
+`appraisal.reliability.lateness_factor` · unit: × · used by: appraisal: reliability benefit
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 2.0 | 2.4 | 2.5 | documented | read | [uk-tag-a1-3-2026](#src-uk-tag-a1-3-2026), [mobsimlab-derivation](#src-mobsimlab-derivation) | TAG unit A1.3 (6.5.5): for public transport other than rail, without better evidence, the value of wait time (2.0) with a 20 % uplift, 2.4. The low is the value of wait time alone and the high the 2.5 for public transport (6.5.3); the range is MobSimLab's. |
+| tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail | 2.0 | 2.5 | 3.0 | documented | read | [uk-tag-a1-3-2026](#src-uk-tag-a1-3-2026), [mobsimlab-derivation](#src-mobsimlab-derivation) | TAG unit A1.3 (6.5.3), from the Passenger Demand Forecasting Handbook: average lateness is worth 2.5 times in-vehicle time. The handbook's own factors by flow are not public; the low and high are MobSimLab's spread of half a minute either side. |
+
 ### Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out
 
 `appraisal.equity.count` · unit: category · used by: appraisal: who gains
@@ -5630,6 +5663,8 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-desnz-ghg-conversion-factors-2024-vehicles"></a>`desnz-ghg-conversion-factors-2024-vehicles` | [Greenhouse gas reporting: conversion factors 2024 (flat file v1.1): average diesel van up to 3.5 t 0.25023 kg CO2e per km and 0.06128 well-to-tank; average motorbike 0.11367 and 0.02956; petrol (100 % mineral) 2.35372 kg CO2e per litre and 0.60664 well-to-tank](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024) | free | Open Government Licence v3.0 | 2026-12-01 | direct |
 | <a id="src-shaikh-deulkar-2015-pune"></a>`shaikh-deulkar-2015-pune` | [Shaikh, A. and Deulkar, V. (2015): Pune metro rail project: a review, pp. 5-7: a reasonable previous-mode split of 35 % bus, 40 % two-wheeler, 25 % car; two-wheelers 45 km per litre against 10 for cars](https://github.com/homlo-bike/MobSimLab/issues/335) | free | © the authors; free to read | 2026-12-01 | none |
 | <a id="src-worldbank-road-deaths"></a>`worldbank-road-deaths` | [World Bank World Development Indicators API: SH.STA.TRAF.P5 (mortality caused by road traffic injury per 100,000 population, WHO estimates) for the country and the European Union (EUU)](https://data.worldbank.org/indicator/SH.STA.TRAF.P5) | free | CC BY 4.0 | 2026-12-01 | direct |
+| <a id="src-uk-tag-a1-3-2026"></a>`uk-tag-a1-3-2026` | [TAG unit A1.3 User and Provider Impacts (May 2026): section 6.5, public transport reliability; 6.5.2, reliability ratio as value of standard deviation of lateness over value of average lateness; 6.5.3, average lateness 2.5 times in-vehicle time and a ratio of 1.4 for all public transport; 6.5.5, lateness factor 2.4 for public transport other than rail; 6.5.6, early arrivals as on time](https://www.gov.uk/government/publications/tag-unit-a1-3-user-and-provider-impacts) | free | Open Government Licence v3.0 | 2026-12-08 | direct |
+| <a id="src-uk-tag-a5-3-2025"></a>`uk-tag-a5-3-2025` | [TAG unit A5.3 Rail Appraisal (November 2025): 3.2.2, PDFH values are the rail industry's and not endorsed; 3.2.3, crowding relief reported as journey quality, a sliding scale with sensitivity tests where evidence is limited; 3.2.4, rule of a half; table 5, value of crowding from PDFH v6.0 section B6 (not public)](https://www.gov.uk/government/publications/webtag-tag-unit-a5-3-rail-appraisal-may-2018) | free | Open Government Licence v3.0 | 2026-12-08 | direct |
 | <a id="src-uk-tag-a4-1-2022"></a>`uk-tag-a4-1-2022` | [TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70](https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal) | free | Open Government Licence v3.0 | 2026-12-08 | direct |
 | <a id="src-who-heat-2024"></a>`who-heat-2024` | [WHO Regional Office for Europe: Health economic assessment tool (HEAT) for walking and for cycling. Methods and user guide on physical activity, air pollution, road fatalities and carbon impact assessments: 2024 update; Kelly et al. (2014), Systematic review and meta-analysis of reduction in all-cause mortality from walking and cycling, IJBNPA 11:132](https://www.who.int/europe/publications/i/item/9789289058377) | free | CC BY-NC-SA 3.0 IGO | 2026-12-08 | none |
 | <a id="src-worldbank-adult-mortality"></a>`worldbank-adult-mortality` | [World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)](https://data.worldbank.org/indicator/SP.DYN.AMRT.MA) | free | CC BY 4.0 | 2026-12-08 | direct |

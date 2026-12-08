@@ -839,7 +839,7 @@ describe("demand model ridership in the project", () => {
     expect(demandStopBoardings(["west", "East"], r, () => 2)).toEqual({ west: 60 });
   });
 
-  it("keeps each zone's users' benefit for who gains (#306), only from runs that split it", () => {
+  it("keeps each zone's users' benefit for who gains (#306), only from runs that split it, with the zone's id for the map (#315)", () => {
     expect(demandRidership("r1", null, result()).zones).toBeUndefined();
     const res = result();
     const zone = { id: "z", centre: false, productions: {}, attractions: {}, origins: {}, destinations: {} };
@@ -848,7 +848,7 @@ describe("demand model ridership in the project", () => {
       { ...zone, user_benefit: 5 },
     ] as unknown as typeof res.zones;
     expect(demandRidership("r1", null, res).zones).toEqual([
-      { lonlat: [13.4, 52.5], people: 800, benefit: 250 },
+      { id: "z", lonlat: [13.4, 52.5], people: 800, benefit: 250 },
     ]);
   });
 

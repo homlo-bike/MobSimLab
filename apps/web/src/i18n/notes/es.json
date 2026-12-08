@@ -353,7 +353,9 @@
     "26f0b2fe": "evaluación: quién gana",
     "29dab964": "asignación de transporte público: aglomeración",
     "08129c5c": "prueba del sistema: líneas de calle que coinciden en paradas compartidas",
-    "04549c99": "evaluación: niveles de confianza"
+    "04549c99": "evaluación: niveles de confianza",
+    "d70e623e": "evaluación: beneficio de aglomeración",
+    "8947db2d": "evaluación: beneficio de fiabilidad"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1288,6 +1290,11 @@
     "264ba0f6": "Una fase insertada solo tiene que dejar pasar al autobús o tranvía que espera: 6 a 12 s de verde, y el ciclo sigue donde estaba.",
     "a13373ec": "El ámbar dura 3 s en la mayoría de las ciudades a 50 km/h, hasta 4 s en calles más rápidas; una fase insertada recibe el mismo ámbar a ambos lados.",
     "e85e5217": "La prioridad condicional suele atender a vehículos con 1 a 3 minutos o más de retraso, para que los puntuales no quiten verde al tráfico transversal; 2 minutos coincide con el límite de retraso de los resultados.",
+    "e46c67bd": "Un minuto a bordo pesa más cuando el vehículo va lleno. La unidad TAG A5.3 (3.2.3, 3.2.4 y tabla 5) cuenta el alivio de la aglomeración como beneficio de calidad del viaje, con la regla de la mitad. Los pesos según el factor de carga son los del modelo de demanda (valores demand.transit.crowding), para que la evaluación y la asignación coincidan. Solo se cuenta frente a un escenario base con prueba del sistema; su elección: fija en la simulación de Monte Carlo.",
+    "badc1fdb": "Los viajeros valoran un servicio con el que pueden contar. La unidad TAG A1.3 (sección 6.5) valora la dispersión de los retrasos en el transporte público. Solo se cuenta frente a un escenario base con prueba del sistema; su elección: fija en la simulación de Monte Carlo.",
+    "9187430c": "La unidad TAG A1.3 (6.5.3) recomienda 1,4 para todos los motivos y todos los modos de transporte público. TAG no da rango; el bajo y el alto son el margen de MobSimLab, alrededor de un tercio a cada lado.",
+    "b753537e": "Unidad TAG A1.3 (6.5.5): para el transporte público distinto del tren, sin mejores datos, el valor del tiempo de espera (2,0) con un recargo del 20 %, 2,4. El bajo es el valor del tiempo de espera solo y el alto el 2,5 del transporte público (6.5.3); el rango es de MobSimLab.",
+    "d05ece7d": "Unidad TAG A1.3 (6.5.3), según el Passenger Demand Forecasting Handbook: el retraso medio vale 2,5 veces el tiempo a bordo. Los factores propios del manual por tipo de flujo no son públicos; el bajo y el alto son el margen de MobSimLab, medio minuto a cada lado.",
     "8f302a64": "En la ciudad los ciclos rara vez bajan de 30 a 60 s, para que cada fase tenga su verde mínimo y los peatones puedan cruzar; el ciclo de Webster para poco tráfico se eleva a este valor.",
     "d90c7410": "Los ciclos más largos añaden poca capacidad y hacen esperar más a todos; la mayoría de las ciudades limitan el ciclo a 120 s, hasta 150 s en cruces muy cargados. El ciclo de Webster de un cruce cerca de su capacidad se recorta a este valor.",
     "b138e0d3": "El Signal Timing Manual da un verde mínimo de 5 a 10 s, suficiente para que arranquen los coches en espera y los peatones empiecen a cruzar; 7 s sirven en la mayoría de las calles urbanas.",

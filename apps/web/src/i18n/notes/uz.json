@@ -353,7 +353,9 @@
     "26f0b2fe": "baholash: kim yutadi",
     "29dab964": "jamoat transportini taqsimlash: tiqilinch",
     "08129c5c": "tizim sinovi: ko‘cha yo‘nalishlari umumiy bekatlarda uchrashadi",
-    "04549c99": "baholash: ishonch darajalari"
+    "04549c99": "baholash: ishonch darajalari",
+    "d70e623e": "baholash: kamroq tirbandlik foydasi",
+    "8947db2d": "baholash: ishonchlilik foydasi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1288,6 +1290,11 @@
     "264ba0f6": "Qo'shilgan faza faqat kutib turgan avtobus yoki tramvayni o'tkazadi: 6–12 s yashil, so'ng sikl to'xtagan joyidan davom etadi.",
     "a13373ec": "Sariq ko'p shaharlarda 50 km/soatda 3 s, tezroq ko'chalarda 4 s gacha; qo'shilgan fazaning ikki tomonida ham xuddi shu sariq.",
     "e85e5217": "Shartli ustuvorlik odatda 1–3 daqiqa yoki undan ko'p kechikkan transportga beriladi, jadval bo'yicha yurganlar kesib o'tuvchi oqim yashilini olmasligi uchun; 2 daqiqa natijalardagi kechikish chegarasiga mos.",
+    "e46c67bd": "Transport tirband bo'lganda yo'ldagi bir daqiqa og'irroq tuyuladi. TAG A5.3 birligi (3.2.3, 3.2.4 va 5-jadval) tirbandlik kamayishini safar sifati foydasi sifatida yarim qoidasi bilan hisoblaydi. To'lish koeffitsienti bo'yicha vaznlar talab modelidan olingan (demand.transit.crowding qiymatlari), shuning uchun baholash va taqsimlash mos keladi. Faqat tizim sinovi bor asosiy ssenariyga nisbatan hisoblanadi; sizning tanlovingiz – Monte-Karlo hisobida o'zgarmas.",
+    "badc1fdb": "Yo'lovchilar ishonsa bo'ladigan xizmatni qadrlaydi. TAG A1.3 birligi (6.5-bo'lim) jamoat transportidagi kechikishlar tarqoqligini baholaydi. Faqat tizim sinovi bor asosiy ssenariyga nisbatan hisoblanadi; sizning tanlovingiz – Monte-Karlo hisobida o'zgarmas.",
+    "9187430c": "TAG A1.3 birligi (6.5.3) barcha maqsadlar va jamoat transportining barcha turlari uchun 1,4 ni tavsiya qiladi. TAG oraliq bermaydi; past va yuqori qiymatlar MobSimLab oralig'i, har ikki tomonga taxminan uchdan bir.",
+    "b753537e": "TAG A1.3 birligi (6.5.5): temir yo'ldan boshqa jamoat transporti uchun, yaxshiroq dalil bo'lmasa, kutish vaqti qiymati (2,0) 20 % ustama bilan, ya'ni 2,4. Past – faqat kutish vaqti qiymati, yuqori – jamoat transportining 2,5 qiymati (6.5.3); oraliq MobSimLab niki.",
+    "d05ece7d": "TAG A1.3 birligi (6.5.3), Passenger Demand Forecasting Handbook bo'yicha: o'rtacha kechikish yo'ldagi vaqtdan 2,5 baravar qimmat. Qo'llanmaning oqim turi bo'yicha o'z koeffitsientlari ochiq emas; past va yuqori qiymatlar MobSimLab oralig'i, har ikki tomonga yarim daqiqa.",
     "8f302a64": "Shaharda svetofor sikli kamdan-kam 30–60 s dan qisqa boʻladi, shunda har bir faza eng kam yashilini oladi va piyodalar oʻta oladi; kam harakatda Vebster sikli shu qiymatgacha koʻtariladi.",
     "d90c7410": "Uzunroq sikllar oʻtkazish qobiliyatini kam oshiradi va hammani koʻproq kuttiradi; aksariyat shaharlar siklni 120 s, juda gavjum chorrahalarda 150 s gacha cheklaydi. Oʻtkazish chegarasiga yaqin chorrahaning Vebster sikli shu qiymatgacha qisqartiriladi.",
     "b138e0d3": "Signal Timing Manual eng kam yashilni 5–10 s deb beradi, kutayotgan avtomobillar joyidan qoʻzgʻalishi va piyodalar oʻtishni boshlashi uchun yetarli; aksariyat shahar koʻchalariga 7 s mos.",

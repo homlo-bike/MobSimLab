@@ -353,7 +353,9 @@
     "26f0b2fe": "Bewertung: wer profitiert",
     "29dab964": "ÖPNV-Umlegung: Gedränge",
     "08129c5c": "Systemtest: Straßenlinien treffen sich an gemeinsamen Haltestellen",
-    "04549c99": "Bewertung: Vertrauensstufen"
+    "04549c99": "Bewertung: Vertrauensstufen",
+    "d70e623e": "Bewertung: Gedrängenutzen",
+    "8947db2d": "Bewertung: Zuverlässigkeitsnutzen"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1288,6 +1290,11 @@
     "264ba0f6": "Eine eingefügte Phase muss nur den wartenden Bus oder die Tram durchlassen: 6 bis 12 s Grün, danach läuft der Umlauf dort weiter, wo er war.",
     "a13373ec": "Gelb dauert in den meisten Städten bei 50 km/h 3 s, auf schnelleren Straßen bis 4 s; eine eingefügte Phase erhält auf beiden Seiten dasselbe Gelb.",
     "e85e5217": "Bedingte Priorisierung bedient meist Fahrzeuge mit 1 bis 3 Minuten oder mehr Verspätung, damit pünktliche Fahrzeuge dem Querverkehr keine Grünzeit nehmen; 2 Minuten entsprechen der Verspätungsgrenze der Ergebnisse.",
+    "e46c67bd": "Eine Minute an Bord wiegt schwerer, wenn das Fahrzeug voll ist. TAG-Einheit A5.3 (3.2.3, 3.2.4 und Tabelle 5) zählt weniger Gedränge als Nutzen der Reisequalität, mit der Halbierungsregel. Die Gewichte nach Auslastung sind die des Nachfragemodells (Werte demand.transit.crowding), sodass Bewertung und Umlegung übereinstimmen. Nur gegenüber einem Basisszenario mit Systemtest gezählt; Ihre Wahl – im Monte-Carlo-Lauf fest.",
+    "badc1fdb": "Fahrgäste schätzen einen Verkehr, auf den sie sich verlassen können. TAG-Einheit A1.3 (Abschnitt 6.5) bewertet die Streuung der Verspätung im öffentlichen Verkehr. Nur gegenüber einem Basisszenario mit Systemtest gezählt; Ihre Wahl – im Monte-Carlo-Lauf fest.",
+    "9187430c": "TAG-Einheit A1.3 (6.5.3) empfiehlt 1,4 für alle Zwecke und alle Verkehrsmittel des öffentlichen Verkehrs. TAG gibt keine Spanne an; niedrig und hoch sind die Spanne von MobSimLab, etwa ein Drittel nach beiden Seiten.",
+    "b753537e": "TAG-Einheit A1.3 (6.5.5): für öffentlichen Verkehr außer der Bahn, ohne bessere Belege, der Wert der Wartezeit (2,0) mit 20 % Aufschlag, 2,4. Niedrig ist der Wert der Wartezeit allein, hoch die 2,5 für den öffentlichen Verkehr (6.5.3); die Spanne ist die von MobSimLab.",
+    "d05ece7d": "TAG-Einheit A1.3 (6.5.3), nach dem Passenger Demand Forecasting Handbook: mittlere Verspätung ist 2,5-mal so viel wert wie Fahrzeit an Bord. Die eigenen Faktoren des Handbuchs nach Relation sind nicht öffentlich; niedrig und hoch sind die Spanne von MobSimLab, eine halbe Minute nach beiden Seiten.",
     "8f302a64": "Umläufe in der Stadt sind selten kürzer als 30 bis 60 s, damit jede Phase ihr Mindestgrün bekommt und Fußgänger queren können; Websters Umlauf für wenig Verkehr wird darauf angehoben.",
     "d90c7410": "Längere Umläufe bringen kaum mehr Leistung und lassen alle länger warten; die meisten Städte begrenzen den Umlauf auf 120 s, an sehr belasteten Knoten auf 150 s. Websters Umlauf für einen Knoten nahe der Kapazität wird darauf gekürzt.",
     "b138e0d3": "Das Signal Timing Manual nennt ein Mindestgrün von 5 bis 10 s, genug zum Anfahren der wartenden Autos und zum Losgehen der Fußgänger; 7 s passen zu den meisten Stadtstraßen.",
